@@ -3,41 +3,41 @@ package com.mcremix.ores;
 /**
  * Hashing and smooth noise for ore bodies, so that every body is a pure function of the world's seed and where it
  * is: a chunk can draw its part of a body that is centred in another chunk, in any order, on any thread, and the parts
- * meet.
+ * meet. The moon's craters are drawn the same way ({@link com.mcremix.moon.MoonTerrain}).
  */
-final class Hash {
+public final class Hash {
 	private Hash() {}
 
 	/** SplitMix64's finaliser: mixes every bit of {@code z} into every bit of the result. */
-	static long mix(long z) {
+	public static long mix(long z) {
 		z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
 		z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
 		return z ^ (z >>> 31);
 	}
 
-	static long mix(long seed, long a, long b, long c) {
+	public static long mix(long seed, long a, long b, long c) {
 		long h = mix(seed ^ 0x9E3779B97F4A7C15L);
 		h = mix(h ^ a * 0x632BE59BD9B4E019L);
 		h = mix(h ^ b * 0x85157AF5L);
 		return mix(h ^ c * 0xD6E8FEB86659FD93L);
 	}
 
-	static long mix(long seed, long a, long b, long c, long d) {
+	public static long mix(long seed, long a, long b, long c, long d) {
 		return mix(mix(seed, a, b, c) ^ d * 0x9E3779B97F4A7C15L);
 	}
 
 	/** A hash as a number in [0, 1). */
-	static double unit(long h) {
+	public static double unit(long h) {
 		return (h >>> 11) * 0x1.0p-53;
 	}
 
 	/** A hash as a number in [-1, 1). */
-	static double signed(long h) {
+	public static double signed(long h) {
 		return unit(h) * 2 - 1;
 	}
 
 	/** Smooth 3D value noise in about [-1, 1], one lattice point per {@code scale} blocks. */
-	static double noise(long seed, double x, double y, double z, double scale) {
+	public static double noise(long seed, double x, double y, double z, double scale) {
 		x /= scale;
 		y /= scale;
 		z /= scale;
@@ -52,7 +52,7 @@ final class Hash {
 	}
 
 	/** Smooth 2D value noise in about [-1, 1]. */
-	static double noise(long seed, double x, double z, double scale) {
+	public static double noise(long seed, double x, double z, double scale) {
 		return noise(seed, x, 0.5 * scale, z, scale);
 	}
 
@@ -69,23 +69,23 @@ final class Hash {
 	}
 
 	/** A small generator of numbers for one ore body, from its hash: the same body always gets the same shape. */
-	static final class Dice {
+	public static final class Dice {
 		private long state;
 
-		Dice(long seed) {
+		public Dice(long seed) {
 			state = seed;
 		}
 
-		double unit() {
+		public double unit() {
 			state += 0x9E3779B97F4A7C15L;
 			return Hash.unit(mix(state));
 		}
 
-		double range(double min, double max) {
+		public double range(double min, double max) {
 			return min + (max - min) * unit();
 		}
 
-		int range(int min, int maxInclusive) {
+		public int range(int min, int maxInclusive) {
 			return min + (int) Math.floor(unit() * (maxInclusive - min + 1));
 		}
 	}

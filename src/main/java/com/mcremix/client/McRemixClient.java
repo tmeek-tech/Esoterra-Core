@@ -7,6 +7,7 @@ import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.ponder.ColumnPonderPlugin;
 import com.mcremix.ponder.AirPonderPlugin;
 import com.mcremix.ponder.CoilingPonderPlugin;
+import com.mcremix.ponder.RocketPonderPlugin;
 import com.mcremix.ponder.OilPonderPlugin;
 import com.mcremix.ponder.DecorPonderPlugin;
 import com.mcremix.ponder.DyePonderPlugin;
@@ -39,12 +40,16 @@ public class McRemixClient {
 		modBus.addListener(McRemixClient::onItemColors);
 		modBus.addListener(FormulaTooltips::onRegisterTooltipFactories);
 		modBus.addListener(FormulaTooltips::onRegisterReloadListeners);
+		modBus.addListener(MoonSky::register);
+		modBus.addListener(MoonAirOverlay::register);
+		modBus.addListener(RocketClient::registerOverlays);
 		PonderIndex.addPlugin(new ModPonderPlugin());
 		PonderIndex.addPlugin(new DecorPonderPlugin());
 		PonderIndex.addPlugin(new ColumnPonderPlugin());
 		PonderIndex.addPlugin(new OilPonderPlugin());
 		PonderIndex.addPlugin(new AirPonderPlugin());
 		PonderIndex.addPlugin(new CoilingPonderPlugin());
+		PonderIndex.addPlugin(new RocketPonderPlugin());
 		PonderIndex.addPlugin(new DyePonderPlugin());
 	}
 

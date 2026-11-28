@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "mcremix:red_mud_brick_slab"
+    "mcremix:red_mud_brick_slab",
+    "mcremix:cobbled_anorthosite_slab",
+    "mcremix:polished_anorthosite_slab",
+    "mcremix:anorthosite_brick_slab"
   ]
 }

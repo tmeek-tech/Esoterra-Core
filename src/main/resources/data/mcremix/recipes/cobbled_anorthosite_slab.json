@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "mcremix:cobbled_anorthosite"
+    }
+  },
+  "result": {
+    "item": "mcremix:cobbled_anorthosite_slab",
+    "count": 6
+  }
+}

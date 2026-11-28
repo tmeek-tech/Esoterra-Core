@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "S": {
+      "item": "mcremix:spark_plug"
+    },
+    "C": {
+      "tag": "forge:plates/copper"
+    },
+    "P": {
+      "item": "create:mechanical_pump"
+    },
+    "T": {
+      "tag": "forge:plates/titanium"
+    },
+    "E": {
+      "tag": "forge:plates/steel"
+    }
+  },
+  "pattern": [
+    " S ",
+    "CPC",
+    "CCC",
+    "TET",
+    "E E"
+  ],
+  "result": {
+    "item": "mcremix:rocket_engine"
+  }
+}

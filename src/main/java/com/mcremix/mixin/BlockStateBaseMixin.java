@@ -13,6 +13,7 @@ import com.mcremix.kinetics.PartSwaps;
 import com.mcremix.kinetics.ShaftSupport;
 import com.mcremix.kinetics.Weathering;
 import com.mcremix.machines.MachineBody;
+import com.mcremix.moon.Moon;
 import com.simibubi.create.content.decoration.bracket.BracketBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
@@ -25,6 +26,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -56,6 +58,9 @@ public abstract class BlockStateBaseMixin {
 			cir.setReturnValue(Brackets.isBolted(level, pos, state));
 		// a held part still answers to its own block's rules, such as Create's for cogs that would clash
 		else if (FrictionPoints.mustBeHeld(state) && ShaftSupport.enabled() && !FrictionPoints.isHeld(level, pos, state))
+			cir.setReturnValue(false);
+		// nothing burns on the moon: fire, from lava or anywhere, goes out as it is set
+		else if (state.getBlock() instanceof BaseFireBlock && Moon.isAirless(level))
 			cir.setReturnValue(false);
 	}
 

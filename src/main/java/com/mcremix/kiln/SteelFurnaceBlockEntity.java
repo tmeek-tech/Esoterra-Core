@@ -6,6 +6,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import com.mcremix.moon.Moon;
 import com.mcremix.electrolysis.Gases;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.Spills;
@@ -106,6 +107,8 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 	/** mB of fuel piped in while lit each of the last ticks, this one included, by game time, and the heat it gave. */
 	private final int[] arrived = new int[FLOW_WINDOW + 1];
 	private final int[] heatArrived = new int[FLOW_WINDOW + 1];
+	/** Ticks its fire has gone short of oxygen where there is no air (the moon). */
+	private int starved;
 	/** mB of oxygen piped in for its fire each of the last ticks, by game time. */
 	private final int[] oxygenArrived = new int[FLOW_WINDOW + 1];
 	/** Whether its fire had oxygen enough, over the last second, to burn twice as hot. */
@@ -186,6 +189,10 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 		flow = mb;
 		heatFlow = heatIn;
 		if (isLit() && now - lastFuel > FLOW_WINDOW)
+			goOut();
+		// on the moon there is no air: it burns only on the oxygen piped in, and goes out a little after that stops
+		starved = isLit() && Moon.isAirless(level) && !rich ? starved + 1 : 0;
+		if (starved > FLOW_WINDOW * 2)
 			goOut();
 		tickEscaping(now);
 		if (sourBurnt >= SteelFurnaceFuels.SULFUR_PER_SOUR_GAS && now % 20 == 0)
@@ -420,6 +427,11 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 	// ---------------------------------------------------------------- lighting
 
 	/** It catches only on fuel: fuel piped in within the last second, or fuel pooled inside. */
+	@Override
+	protected boolean hasAir() {
+		return true;
+	}
+
 	@Override
 	protected boolean hasFuelToLight() {
 		return level != null && (level.getGameTime() - lastFuel <= FLOW_WINDOW || !pool.isEmpty());

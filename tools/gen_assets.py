@@ -4430,12 +4430,17 @@ CHEMICALS = {
     'crude_trichlorosilane': ((0x9C, 0x96, 0x84), (0xD2, 0xCC, 0xB8), (0xF8, 0xF4, 0xE8), 140),
     'trichlorosilane': ((0xB4, 0xB8, 0xB6), (0xE6, 0xEA, 0xE8), (0xFF, 0xFF, 0xFF), 90),
     'neon': ((0xC8, 0xA8, 0x9C), (0xEE, 0xDA, 0xD0), (0xFF, 0xF4, 0xEE), 60),
+    # the rocket (0.46.0, gen_rocket.py): oxygen squeezed as air is, and liquefied, a clear pale blue
+    'hot_compressed_oxygen': ((0xE4, 0xD8, 0xD2), (0xF2, 0xEA, 0xE6), (0xFF, 0xFA, 0xF6), 70),
+    'compressed_oxygen': ((0xC4, 0xD2, 0xEC), (0xE2, 0xEA, 0xF8), (0xFF, 0xFF, 0xFF), 70),
+    'liquid_oxygen': ((0x5C, 0x8E, 0xD0), (0x96, 0xBE, 0xEE), (0xDC, 0xEE, 0xFF), 160),
 }
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
          'titanium_tetrachloride', 'carbon_dioxide', 'sour_gas', 'fuel_gas', 'air', 'hot_compressed_air',
          'compressed_air', 'nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'oxygen', 'argon', 'ammonia',
-         'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon'}
+         'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon', 'hot_compressed_oxygen',
+         'compressed_oxygen'}
 
 
 def liquid_frame(size, phase, waves, palette, shift=0):
@@ -8614,7 +8619,7 @@ def gen_formulas():
                                             'liquid_nitrogen'))
     f.branch(f.atom('N', 0, 0), 'N', 0, 1.2, order=3)
 
-    f = formula('oxygen', 'O2', fluids=mr('oxygen'))
+    f = formula('oxygen', 'O2', fluids=mr('oxygen', 'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen'))
     f.branch(f.atom('O', 0, 0), 'O', 0, 1.2, order=2)
 
     f = formula('ammonia', 'NH3', fluids=mr('ammonia'))
@@ -9597,4 +9602,7 @@ if __name__ == '__main__':
     # rotted wood in ruined villages (0.43.0) adds to the text and tags written above
     import gen_rot
     gen_rot.run(sys.modules[__name__])
+    # the rocket and the moon (0.46.0) add to the text and tags written above
+    import gen_rocket
+    gen_rocket.run(sys.modules[__name__])
     print('generated', len(VARIANTS), 'kinetic variants')

@@ -293,7 +293,17 @@ public enum Chemical {
 	 * Eighteen parts in a million of the air, too light to condense in the air column: drawn off its very top a drop at a
 	 * time. Sealed in a bulb, it glows red-orange. Let loose, it hisses away harmlessly.
 	 */
-	NEON("neon", 0xFFF2E6DE, MapColor.NONE, 0, 9, 290, true, true);
+	NEON("neon", 0xFFF2E6DE, MapColor.NONE, 0, 9, 290, true, true),
+	// the rocket (0.46.0): oxygen liquefied as air and nitrogen are, the oxidiser a rocket engine burns kerosene in
+	/** Oxygen squeezed hot in a Pressurizer, for the liquefier, as air and nitrogen are. */
+	HOT_COMPRESSED_OXYGEN("hot_compressed_oxygen", 0xFFF0EAE8, MapColor.NONE, 2, 10, 420, true, true),
+	/** Squeezed oxygen chilled on coolant, for the expansion valve to turn a fifth of into liquid oxygen. */
+	COMPRESSED_OXYGEN("compressed_oxygen", 0xFFDAE4F6, MapColor.NONE, 3, 10, 290, true, true),
+	/**
+	 * Oxygen liquefied at 90 K: a clear pale blue, heavier than water, and what a rocket engine burns its kerosene in.
+	 * It cracks steel, iron and PVC as liquid air does, and poured out it boils away into oxygen.
+	 */
+	LIQUID_OXYGEN("liquid_oxygen", 0xFF96BEEE, MapColor.COLOR_LIGHT_BLUE, 1141, 190, 90, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */
@@ -327,7 +337,8 @@ public enum Chemical {
 	}
 
 	/**
-	 * Whether it is so cold it cracks steel, iron and PVC, and boils away when poured out: liquid air and liquid nitrogen.
+	 * Whether it is so cold it cracks steel, iron and PVC, and boils away when poured out: liquid air, liquid nitrogen and,
+	 * since 0.46.0, liquid oxygen.
 	 * Other mods' fluids are rated by the {@code mcremix:cryogenic} tag ({@link FluidHeat#cryogenic}).
 	 */
 	public boolean cryogenic() {

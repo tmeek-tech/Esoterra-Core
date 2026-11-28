@@ -4681,3 +4681,116 @@ plain rock there.
 filled with deepslate) and one of redstone ore (all 29 blocks), and checks that redstone, emerald, the Nether's ores and
 real ores are still placed and that the Nether keeps every ore. `oreVeinsOfTheReplacedOresPlaceNothing` runs ore
 features of iron, coal, gold and diamond ore through a block of stone (none changes) and one of redstone ore (placed).
+
+## 64. A rocket to the moon (0.46.0)
+
+Taran, 2026-11-28 (18:06 UTC): "Can you add a rocket that lets you fly to the moon?" The design is in the shared
+design folder (`rocket-moon.md`, with `rocket-moon-build-numbers.md`), and nine cards went to Taran: what the rocket is,
+its fuel, how real its sums are, who flies it, what happens when it can't make it, breathing, what else the vacuum
+does, what makes the moon worth the trip, and coming home. None was answered when this was built, so it is built on
+Claude's pick for each, and an answer that differs changes the build.
+
+**The rocket** (`rocket/`, card 1: built from blocks as a Create contraption). Everything glued to a **Flight
+Computer** is its rocket, found with Create's own contraption search (`RocketContraption`), so super glue, chassis,
+seats and tanks work as on any contraption; the computer rides along. A rocket needs at least one **Rocket Engine**
+(two blocks, a copper chamber and turbopump over a steel bell, placed and broken as one like a door, each half able
+to stand alone so a rocket setting down block by block never loses one), tanks of kerosene and liquid oxygen anywhere
+in it (card 2: kerosene and liquid oxygen), a seat with a player in it, and open sky over every column.
+
+**The sums** (`RocketPlan`, card 3: real). Each engine gives 600 kN, burns 2.56 parts liquid oxygen to one of
+kerosene by mass (72.6 mB of kerosene and 130.4 of liquid oxygen a second) and 2,900 m/s of exhaust speed. Blocks
+weigh what `data/mcremix/rocket_mass` says, by block or tag, and anything else is guessed from its sound and shape
+(`RocketMass`): steel and iron tanks 140 kg, aluminium ones 50, an engine half 500, a block of iron 7,870; fluids weigh
+their density, items 10 kg and riders 100. A trip climbs straight up on full power to the edge of space (y 1,000 over
+Earth, 500 over the moon), crosses out of sight, and arrives 400 blocks over the far ground falling at 40 m/s; the
+crossing spends whatever the trip's delta-v (6,000 m/s out, 1,500 home) leaves after the climb and an allowance for
+the landing. The Flight Computer flies the whole trip in advance with the same code the flight runs (`forecast`), so a
+rocket it passes makes it. One engine lifts up to 55 t on Earth (thrust to weight 1.1); a one-engine rocket of about
+2.2 t dry needs about 15 buckets of fuel to reach the moon and 26 to come back too.
+
+**What the computer says** (card 5: it won't launch, and says why). Goggles on the computer show "Ready for the moon"
+or "Ready to fly home", or "Not ready to launch:" and each reason: no engine, nobody aboard, an engine firing into
+the rocket, aluminium touching an engine (it melts beside one), a block over the rocket, too heavy to lift (thrust to
+weight under 1.1), not enough fuel (its delta-v against the trip's), a landing too hard to survive, or a rocket that
+can't be put together. Below that: its mass full and empty, engines and thrust, thrust to weight on Earth and on the
+moon, delta-v against the trip, kerosene and liquid oxygen on board and seats taken; sneaking adds the flight plan
+(climb, crossing and landing times and speeds) and the blocks it is made of. Two warnings don't stop a launch: fuel of
+one kind with too little of the other to burn it (1,000 mB or more left over), and, on the way out, not enough left for
+the trip home. Using the computer when it isn't ready shows the first reason over the hotbar.
+
+**Launching** (card 4: it flies itself). Using the computer from a seat in the rocket, or a redstone signal, starts a
+ten second count (`FlightComputerBlockEntity`), shown on the goggles; the computer checks the rocket again twice a
+second and stops at the first thing wrong, and using it again from the seat holds the count. At three the engines
+light (Blazing hot, light 13, flame and smoke), and at zero the rocket is assembled and lets go (`RocketEntity`).
+
+**The flight.** It climbs on full power, burning from its tanks every tick; riders can't get off. Above y 350 over
+Earth the sky darkens toward black and the stars come out (`HighSky`, through `ClientLevelMixin`). Near the edge of
+space the screen fades to black, the rocket burns the crossing at once, out of sight, and is saved and built again over
+the same x and z in the other world, 400 blocks above the highest ground under any of its columns, its riders
+teleported across and seated again as Create takes trains through portals; the screen fades in after a second and a
+half. It falls, then brakes on its engines to touch down at 1.5 m/s, lights out, and turns back into blocks, its riders
+still seated as Create leaves them. A rocket that runs dry on the way up falls back and lands as well as it can.
+Under a burning engine (`RocketExhaust`, eight blocks down) grass and paths scorch to dirt, plants burn away, snow and
+ice melt, wood and anything else that burns catches fire (where there is air), footprints in regolith blow away and
+anything standing in it burns; stone, concrete and steel take it, so a pad of them is the floor to launch from. The
+rocket keeps its own chunk loaded and the world it flies in ticking, so it lands with its riders gone too.
+
+**Liquid oxygen** (`Chemical.LIQUID_OXYGEN`, card 2). Oxygen goes through the liquefier as air and nitrogen do:
+squeezed in the Pressurizer from 256 RPM into hot compressed oxygen, chilled on coolant in a steel condenser, and let
+through the expansion valve, where a fifth comes out liquid (90 K, 1.141 kg a litre, a clear pale blue). It is
+cryogenic, so it cracks steel, iron and PVC as liquid air does, and poured out it boils away into oxygen, freezing water
+beside it but leaving fire alight. JEI has an information page for it.
+
+**The moon** (`moon/`, the dimension `mcremix:moon`, reached only by rocket). A world of its own from y 0 to 256:
+regolith a block or three deep over **anorthosite** in the bright highlands, **dark regolith** over smooth basalt in
+the plains with beds of ilmenite a few blocks down, bright regolith round the plains' young craters, boulders round
+crater rims, packed and blue ice under the deepest crater floors (card 8: its real rock and what's in it), and bedrock
+at the bottom (`MoonTerrain`, `MoonChunkGenerator`). Craters come in three sizes from a grid each, as the ore bodies
+do: a few huge basins, many middling ones with flat floors and central peaks, a great many small bowls; the plains,
+younger, have fewer, and rays round their fresh ones. Two biomes, Lunar Highlands and Lunar Mare. No caves,
+structures, water or life. Regolith keeps footprints pointing the way you walked (`RegolithBlock`). Anorthosite mines
+into cobbled anorthosite, which fires back into it, with polished, brick, stair, slab and wall forms; both regoliths
+fire into glass.
+
+- **Sky** (`MoonSky`). Black day and night with the stars always out; the sun a hard white disc; Earth hanging still
+  over the southern horizon, full at the moon's midnight and dark at its noon, lit on the side the sun is on. No
+  clouds, rain or thunder (`LevelMixin`), and no colour at sunrise or sunset.
+- **Gravity.** A sixth of Earth's: you fall six times slower and jump about three times as high, and a fall hurts as
+  one a sixth as high (`MoonRules`); items, arrows and tridents, thrown snowballs, eggs, pearls and potions, falling
+  blocks, lit TNT and experience orbs fall slower too (their mixins).
+- **No air** (card 6: Create's diving helmet and backtank). Without a helmet and a backtank with air in it you run out
+  of breath as if drowning, with no bubbles, and the vacuum hurts (`death.attack.mcremix.vacuum`). The backtank's air
+  shows beside the hunger bar (`MoonAirOverlay`). A spun backtank charges nothing there (`BacktankBlockEntityMixin`),
+  so a Spout fills one with oxygen or air on a depot or belt (`BacktankFilling`): a bucket is a plain backtank's whole
+  load, 900 seconds of breath.
+- **Nothing burns** (card 7: no fire without oxygen, and water boils away). Torches, lanterns, candles and lit jack
+  o'lanterns won't place, a campfire goes down unlit, flint and steel and fire charges strike nothing, fire goes out as
+  it is set (`BlockStateBaseMixin`), anything burning stops, a Furnace won't light and vanilla's furnaces don't burn. A
+  Steel Furnace lights on fuel and burns on the oxygen piped in, going out two seconds after it stops; TNT carries its
+  own. Water poured out boils away (the dimension is ultrawarm, as the Nether is); ice stays ice.
+- **Beds work**, so the moon can be your spawn; dying there sends you to it as anywhere else.
+
+**Coming home** (card 9: the same rocket, on fuel you bring). The rocket lands as blocks, so going home is the same
+again: refuel or bring enough, sit in and count down. Leaving the moon takes a quarter of the delta-v, and the rocket
+comes down at the same x and z on Earth, back on its pad if nothing has been built there since.
+
+**Ponder, JEI and quests.** A Ponder scene on the Rocket Engine and the Flight Computer ("Flying to the moon",
+`RocketScenes`) builds a rocket and launches it. JEI shows the engine's Mechanical Crafting recipe (a spark plug, a
+mechanical pump, copper, titanium and steel plates) and the computer's (Power Grid's CRT and integrated circuit, Bakelite
+and an aluminium casing). The quest book gains a chapter, The Moon: Liquid Oxygen, Rocket Engine, Flight Computer,
+Bring Air, To the Moon (done the moment you arrive), Moon Rock and The Way Home (done back on Earth); 145 quests in 16
+chapters and 2 side roads.
+
+**Known gaps.** One stage only: nothing drops away when empty. The rocket flies straight up and down, and the crossing
+is out of sight, so nothing is simulated between Earth and the moon. Nothing on the moon makes fuel (moon industry,
+oxygen from regolith and water from the ice, is left for later). A rocket landing where blocks were built since it left
+sets down on top of them. Its sounds are vanilla's: a beep each second of the count, a fire charge at ignition, a
+blast at lift-off and the elytra's rush in flight. A mob in a seat isn't crew. Leaving the game in flight is untested.
+
+**Tests.** `RocketTests` (8): the sums (the rocket equation, burn rates, a forecast that lifts and lands, 60 t on one
+engine grounded on Earth but not on the moon), what the computer reports (no engine, no crew, short of fuel, the dry
+mass), a full rocket ready with a player aboard and warned it won't get home, a blocked and a too-heavy rocket, an
+engine firing into the rocket, the countdown from a seat lighting the engines Blazing at three and lifting off at zero
+with the player aboard, a whole flight to the moon with a husk seated (it lands on solid ground on the moon, unlit, with
+the husk alive in its seat, having burnt what the trip takes, and nothing left in the overworld), and the engine's
+halves breaking together into one drop. `QuestBookTests` also checks that every dimension a quest sends you to exists.

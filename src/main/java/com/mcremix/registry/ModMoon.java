@@ -1,0 +1,126 @@
+package com.mcremix.registry;
+
+import static com.mcremix.McRemix.REGISTRATE;
+
+import java.util.function.Supplier;
+
+import com.mcremix.McRemix;
+import com.mcremix.moon.MoonBiomeSource;
+import com.mcremix.moon.MoonChunkGenerator;
+import com.mcremix.moon.RegolithBlock;
+import com.mcremix.ores.Host;
+import com.mcremix.ores.Mineral;
+import com.mojang.serialization.Codec;
+import com.tterrag.registrate.util.entry.BlockEntry;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
+
+/**
+ * The moon (0.46.0, the rocket-and-moon design): its terrain generator and biome source, and its rock: regolith, the
+ * dark regolith of the plains, and anorthosite, the bright rock of the highlands, with cobbled, polished and brick
+ * forms to build with. Its dimension, biomes and damage are data; models, textures, recipes and text come from
+ * tools/gen_rocket.py.
+ */
+public class ModMoon {
+	private static final DeferredRegister<Codec<? extends ChunkGenerator>> GENERATORS = DeferredRegister
+		.create(Registries.CHUNK_GENERATOR, McRemix.ID);
+	private static final DeferredRegister<Codec<? extends BiomeSource>> BIOME_SOURCES = DeferredRegister
+		.create(Registries.BIOME_SOURCE, McRemix.ID);
+
+	public static final RegistryObject<Codec<MoonChunkGenerator>> GENERATOR = GENERATORS.register("moon",
+		() -> MoonChunkGenerator.CODEC);
+	public static final RegistryObject<Codec<MoonBiomeSource>> BIOME_SOURCE = BIOME_SOURCES.register("moon",
+		() -> MoonBiomeSource.CODEC);
+
+	/** The moon's grey dust, a block or three deep over the highlands. */
+	public static final BlockEntry<RegolithBlock> REGOLITH = REGISTRATE.block("regolith", RegolithBlock::new)
+		.initialProperties(() -> Blocks.SAND)
+		.properties(p -> p.mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.SAND).strength(0.5f))
+		.simpleItem()
+		.register();
+
+	/** The darker dust of the plains, ground out of the basalt under it. */
+	public static final BlockEntry<RegolithBlock> DARK_REGOLITH = REGISTRATE.block("dark_regolith", RegolithBlock::new)
+		.initialProperties(() -> Blocks.SAND)
+		.properties(p -> p.mapColor(MapColor.COLOR_GRAY).sound(SoundType.SAND).strength(0.5f))
+		.simpleItem()
+		.register();
+
+	/** The white-grey crystalline rock of the highlands: mined, it breaks into cobbled anorthosite. */
+	public static final BlockEntry<Block> ANORTHOSITE = rock("anorthosite", () -> Blocks.STONE);
+	public static final BlockEntry<Block> COBBLED_ANORTHOSITE = rock("cobbled_anorthosite", () -> Blocks.COBBLESTONE);
+	public static final BlockEntry<StairBlock> COBBLED_ANORTHOSITE_STAIRS = stairs("cobbled_anorthosite",
+		COBBLED_ANORTHOSITE, () -> Blocks.COBBLESTONE_STAIRS);
+	public static final BlockEntry<SlabBlock> COBBLED_ANORTHOSITE_SLAB = slab("cobbled_anorthosite",
+		() -> Blocks.COBBLESTONE_SLAB);
+	public static final BlockEntry<WallBlock> COBBLED_ANORTHOSITE_WALL = wall("cobbled_anorthosite",
+		() -> Blocks.COBBLESTONE_WALL);
+	public static final BlockEntry<Block> POLISHED_ANORTHOSITE = rock("polished_anorthosite",
+		() -> Blocks.POLISHED_DIORITE);
+	public static final BlockEntry<StairBlock> POLISHED_ANORTHOSITE_STAIRS = stairs("polished_anorthosite",
+		POLISHED_ANORTHOSITE, () -> Blocks.POLISHED_DIORITE_STAIRS);
+	public static final BlockEntry<SlabBlock> POLISHED_ANORTHOSITE_SLAB = slab("polished_anorthosite",
+		() -> Blocks.POLISHED_DIORITE_SLAB);
+	public static final BlockEntry<Block> ANORTHOSITE_BRICKS = rock("anorthosite_bricks", () -> Blocks.STONE_BRICKS);
+	public static final BlockEntry<StairBlock> ANORTHOSITE_BRICK_STAIRS = stairs("anorthosite_brick",
+		ANORTHOSITE_BRICKS, () -> Blocks.STONE_BRICK_STAIRS);
+	public static final BlockEntry<SlabBlock> ANORTHOSITE_BRICK_SLAB = slab("anorthosite_brick",
+		() -> Blocks.STONE_BRICK_SLAB);
+	public static final BlockEntry<WallBlock> ANORTHOSITE_BRICK_WALL = wall("anorthosite_brick",
+		() -> Blocks.STONE_BRICK_WALL);
+
+	private static BlockEntry<Block> rock(String id, Supplier<Block> like) {
+		return REGISTRATE.block(id, Block::new)
+			.initialProperties(like::get)
+			.properties(p -> p.mapColor(MapColor.QUARTZ))
+			.simpleItem()
+			.register();
+	}
+
+	private static BlockEntry<StairBlock> stairs(String family, BlockEntry<Block> full, Supplier<Block> like) {
+		return REGISTRATE.block(family + "_stairs", p -> new StairBlock(() -> full.getDefaultState(), p))
+			.initialProperties(like::get)
+			.properties(p -> p.mapColor(MapColor.QUARTZ))
+			.simpleItem()
+			.register();
+	}
+
+	private static BlockEntry<SlabBlock> slab(String family, Supplier<Block> like) {
+		return REGISTRATE.block(family + "_slab", SlabBlock::new)
+			.initialProperties(like::get)
+			.properties(p -> p.mapColor(MapColor.QUARTZ))
+			.simpleItem()
+			.register();
+	}
+
+	private static BlockEntry<WallBlock> wall(String family, Supplier<Block> like) {
+		return REGISTRATE.block(family + "_wall", WallBlock::new)
+			.initialProperties(like::get)
+			.properties(p -> p.mapColor(MapColor.QUARTZ))
+			.simpleItem()
+			.register();
+	}
+
+	/** Ilmenite in smooth basalt, the mod's own ore, in beds under the plains. */
+	public static BlockState ilmeniteOre() {
+		return ModOres.ore(Mineral.ILMENITE, Host.SMOOTH_BASALT).defaultBlockState();
+	}
+
+	public static void register(IEventBus modBus) {
+		GENERATORS.register(modBus);
+		BIOME_SOURCES.register(modBus);
+	}
+}

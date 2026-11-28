@@ -26,6 +26,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
@@ -45,6 +46,7 @@ public class QuestBookTests {
 	private static final Pattern OBSERVE_TYPE = Pattern.compile("^\\s*observe_type: (\\d+)$", Pattern.MULTILINE);
 	private static final Pattern TO_OBSERVE = Pattern.compile("^\\s*to_observe: \"([^\"]+)\"$", Pattern.MULTILINE);
 	private static final Pattern STRUCTURE = Pattern.compile("^\\s*structure: \"#([^\"]+)\"$", Pattern.MULTILINE);
+	private static final Pattern DIMENSION = Pattern.compile("^\\s*dimension: \"([^\"]+)\"$", Pattern.MULTILINE);
 	private static final Pattern ID = Pattern.compile("^\\s*id: \"([0-9A-F]{16})\"$", Pattern.MULTILINE);
 	private static final Pattern DEPENDENCIES = Pattern.compile("dependencies: \\[([^\\]]*)\\]");
 	private static final Pattern QUOTED = Pattern.compile("\"([0-9A-F]{16})\"");
@@ -59,8 +61,8 @@ public class QuestBookTests {
 
 	/**
 	 * Every item a quest asks for or shows exists, every block state a quest looks for parses against its block, every
-	 * block tag it looks for has blocks in it, the structure tag the ruins quest wants exists, and every quest a quest
-	 * waits on is in the book.
+	 * block tag it looks for has blocks in it, the structure tag the ruins quest wants exists, every dimension a quest
+	 * sends you to is in the game (the moon's), and every quest a quest waits on is in the book.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void questBookNamesThingsThatExist(GameTestHelper h) throws IOException {
@@ -68,7 +70,7 @@ public class QuestBookTests {
 		h.assertTrue(book.files().keySet().stream().filter(n -> n.startsWith("chapters/")).count() >= 10,
 			"the book should have its chapters");
 		Set<String> ids = new HashSet<>(), wanted = new HashSet<>();
-		int observations = 0;
+		int observations = 0, dimensions = 0;
 		for (Map.Entry<String, byte[]> file : book.files().entrySet()) {
 			String name = file.getKey(), text = new String(file.getValue(), StandardCharsets.UTF_8);
 			for (String item : all(ITEM, text)) {
@@ -98,12 +100,20 @@ public class QuestBookTests {
 					.getTag(TagKey.create(Registries.STRUCTURE, new ResourceLocation(structure)));
 				h.assertTrue(tag.isPresent() && tag.get().size() > 0, name + " wants a structure tag that's empty: #" + structure);
 			}
+			for (String dimension : all(DIMENSION, text)) {
+				ResourceLocation id = ResourceLocation.tryParse(dimension);
+				h.assertTrue(id != null && h.getLevel().getServer()
+					.getLevel(ResourceKey.create(Registries.DIMENSION, id)) != null,
+					name + " sends you to a dimension that isn't there: " + dimension);
+				dimensions++;
+			}
 			for (String id : all(ID, text))
 				h.assertTrue(ids.add(id), name + " repeats the id " + id);
 			for (String list : all(DEPENDENCIES, text))
 				wanted.addAll(all(QUOTED, list));
 		}
 		h.assertTrue(observations > 0, "the book should have quests that look at a working block");
+		h.assertTrue(dimensions > 0, "the book should have a quest for reaching the moon");
 		wanted.removeAll(ids);
 		h.assertTrue(wanted.isEmpty(), "quests wait on quests that aren't in the book: " + wanted);
 		h.succeed();

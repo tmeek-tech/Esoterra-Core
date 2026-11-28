@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "mcremix:block/cobbled_anorthosite_slab"
+    },
+    "type=top": {
+      "model": "mcremix:block/cobbled_anorthosite_slab_top"
+    },
+    "type=double": {
+      "model": "mcremix:block/cobbled_anorthosite"
+    }
+  }
+}
