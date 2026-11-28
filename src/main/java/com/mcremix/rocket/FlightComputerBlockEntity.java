@@ -99,7 +99,10 @@ public class FlightComputerBlockEntity extends SmartBlockEntity implements IHave
 
 	// ------------------------------------------------------------------------------------------------ launching
 
-	/** Used: from a seat in its rocket, starts or holds the count; from anywhere else, says how the rocket stands. */
+	/**
+	 * Used: during the count, by anyone, holds it, as anyone at a pad can call a hold. Otherwise, from a seat in its
+	 * rocket, starts the count, and from anywhere else, says how the rocket stands.
+	 */
 	void used(Player player) {
 		if (!(level instanceof ServerLevel server))
 			return;

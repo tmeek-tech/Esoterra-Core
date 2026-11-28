@@ -4812,7 +4812,8 @@ Taran, 2026-11-28 (18:06 UTC): "Can you add a rocket that lets you fly to the mo
 design folder (`rocket-moon.md`, with `rocket-moon-build-numbers.md`), and nine cards went to Taran: what the rocket is,
 its fuel, how real its sums are, who flies it, what happens when it can't make it, breathing, what else the vacuum
 does, what makes the moon worth the trip, and coming home. None was answered when this was built, so it is built on
-Claude's pick for each, and an answer that differs changes the build.
+Claude's pick for each, and an answer that differs changes the build. Built on 0.45.0 (tin and lead), merged in before
+its pull request was.
 
 **The rocket** (`rocket/`, card 1: built from blocks as a Create contraption). Everything glued to a **Flight
 Computer** is its rocket, found with Create's own contraption search (`RocketContraption`), so super glue, chassis,
@@ -4844,15 +4845,19 @@ the trip home. Using the computer when it isn't ready shows the first reason ove
 
 **Launching** (card 4: it flies itself). Using the computer from a seat in the rocket, or a redstone signal, starts a
 ten second count (`FlightComputerBlockEntity`), shown on the goggles; the computer checks the rocket again twice a
-second and stops at the first thing wrong, and using it again from the seat holds the count. At three the engines
+second and stops at the first thing wrong, and using it again, from the seat or from beside it, holds the count (anyone
+at a pad can call a hold). At three the engines
 light (Blazing hot, light 13, flame and smoke), and at zero the rocket is assembled and lets go (`RocketEntity`).
 
 **The flight.** It climbs on full power, burning from its tanks every tick; riders can't get off. Above y 350 over
 Earth the sky darkens toward black and the stars come out (`HighSky`, through `ClientLevelMixin`). Near the edge of
 space the screen fades to black, the rocket burns the crossing at once, out of sight, and is saved and built again over
 the same x and z in the other world, 400 blocks above the highest ground under any of its columns, its riders
-teleported across and seated again as Create takes trains through portals; the screen fades in after a second and a
-half. It falls, then brakes on its engines to touch down at 1.5 m/s, lights out, and turns back into blocks, its riders
+teleported across and seated again as Create takes trains through portals (one aboard with no seat of its own, as only
+a command or another mod can put there, is set down on the ground beside it); the screen fades in after a second and a
+half. The crossing burns all it needs or nothing (`burnAll`): a rocket short of it, which the Flight Computer never
+passes, falls back where it came from with all it has. Riders follow the rocket in the level's own passenger tick, not
+as it moves, so a rider's camera stays in its seat; moved with the rocket, it ran a tick ahead, blocks at its speed. It falls, then brakes on its engines to touch down at 1.5 m/s, lights out, and turns back into blocks, its riders
 still seated as Create leaves them. A rocket that runs dry on the way up falls back and lands as well as it can.
 Under a burning engine (`RocketExhaust`, eight blocks down) grass and paths scorch to dirt, plants burn away, snow and
 ice melt, wood and anything else that burns catches fire (where there is air), footprints in regolith blow away and
@@ -4881,7 +4886,8 @@ fire into glass.
   clouds, rain or thunder (`LevelMixin`), and no colour at sunrise or sunset.
 - **Gravity.** A sixth of Earth's: you fall six times slower and jump about three times as high, and a fall hurts as
   one a sixth as high (`MoonRules`); items, arrows and tridents, thrown snowballs, eggs, pearls and potions, falling
-  blocks, lit TNT and experience orbs fall slower too (their mixins).
+  blocks, lit TNT and experience orbs fall slower too (their mixins; thrown things where each tick reads their gravity,
+since potions and bottles o' enchanting have their own).
 - **No air** (card 6: Create's diving helmet and backtank). Without a helmet and a backtank with air in it you run out
   of breath as if drowning, with no bubbles, and the vacuum hurts (`death.attack.mcremix.vacuum`). The backtank's air
   shows beside the hunger bar (`MoonAirOverlay`). A spun backtank charges nothing there (`BacktankBlockEntityMixin`),
@@ -4893,6 +4899,11 @@ fire into glass.
   Steel Furnace lights on fuel and burns on the oxygen piped in, going out two seconds after it stops; TNT carries its
   own. Water poured out boils away (the dimension is ultrawarm, as the Nether is); ice stays ice.
 - **Beds work**, so the moon can be your spawn; dying there sends you to it as anywhere else.
+- **Not experimental** (`WorldDimensionsMixin`). Vanilla calls a world with any dimension past its own three
+  experimental, and warns as it is made and the first time it is opened; the moon is left out of that count, so a world
+  with it and nothing stranger gets no warning. Another mod's dimension still warns.
+- **Biomes** come from the world's own terrain wherever they are looked up: the biome source learns the seed as the
+  moon loads (`MoonRules.load`), not when its first chunk is made, so `/locate biome` is right from the start.
 
 **Coming home** (card 9: the same rocket, on fuel you bring). The rocket lands as blocks, so going home is the same
 again: refuel or bring enough, sit in and count down. Leaving the moon takes a quarter of the delta-v, and the rocket
@@ -4902,8 +4913,8 @@ comes down at the same x and z on Earth, back on its pad if nothing has been bui
 `RocketScenes`) builds a rocket and launches it. JEI shows the engine's Mechanical Crafting recipe (a spark plug, a
 mechanical pump, copper, titanium and steel plates) and the computer's (Power Grid's CRT and integrated circuit, Bakelite
 and an aluminium casing). The quest book gains a chapter, The Moon: Liquid Oxygen, Rocket Engine, Flight Computer,
-Bring Air, To the Moon (done the moment you arrive), Moon Rock and The Way Home (done back on Earth); 145 quests in 16
-chapters and 2 side roads.
+Bring Air, To the Moon (done the moment you arrive), Moon Rock and The Way Home (done back on Earth); 149 quests in 16
+chapters and 2 side roads, with 0.45.0's.
 
 **Known gaps.** One stage only: nothing drops away when empty. The rocket flies straight up and down, and the crossing
 is out of sight, so nothing is simulated between Earth and the moon. Nothing on the moon makes fuel (moon industry,
@@ -4911,10 +4922,21 @@ oxygen from regolith and water from the ice, is left for later). A rocket landin
 sets down on top of them. Its sounds are vanilla's: a beep each second of the count, a fire charge at ignition, a
 blast at lift-off and the elytra's rush in flight. A mob in a seat isn't crew. Leaving the game in flight is untested.
 
-**Tests.** `RocketTests` (8): the sums (the rocket equation, burn rates, a forecast that lifts and lands, 60 t on one
+**Review.** One round, seven findings, each fixed with a test: the crossing's burn drained both fuels in full when one
+ran short (now all or nothing); the computer passed a rocket whose exhaust plays on a block of itself further down than
+the block under the nozzle (it now checks the exhaust's whole reach); the moon's biome source used a seed of 0 until its
+first chunk was made; thrown potions and bottles o' enchanting fell at Earth's gravity on the moon; a rider with no
+seat was left behind at the edge of space; the sums climbed from the rocket's lowest block while the flight climbs from
+the computer's; and anyone can hold the count, which is now what the notes say.
+
+**Tests.** `RocketTests` (9): the sums (the rocket equation, burn rates, a forecast that lifts and lands, 60 t on one
 engine grounded on Earth but not on the moon), what the computer reports (no engine, no crew, short of fuel, the dry
 mass), a full rocket ready with a player aboard and warned it won't get home, a blocked and a too-heavy rocket, an
 engine firing into the rocket, the countdown from a seat lighting the engines Blazing at three and lifting off at zero
 with the player aboard, a whole flight to the moon with a husk seated (it lands on solid ground on the moon, unlit, with
 the husk alive in its seat, having burnt what the trip takes, and nothing left in the overworld), and the engine's
-halves breaking together into one drop. `QuestBookTests` also checks that every dimension a quest sends you to exists.
+halves breaking together into one drop; also the burn that is all or nothing, a leg under the nozzle two blocks down
+stopping a launch, sums that climb from the computer, and a husk with no seat set down beside the rocket on the moon.
+`MoonTests` (3): the moon isn't experimental, an item and a thrown potion fall at a sixth of Earth's gravity there, and
+its biomes far out, looked up before any ground there is asked for, are the ground's. `QuestBookTests` also checks that
+every dimension a quest sends you to exists.

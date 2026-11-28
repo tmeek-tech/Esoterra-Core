@@ -6,6 +6,7 @@ import com.mcremix.McRemix;
 import com.mcremix.kiln.SteelFurnaceBlockEntity;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,6 +36,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -59,6 +61,17 @@ public class MoonRules {
 		Moon.GRAVITY - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
 	/** A jump's push on the moon against on Earth: three times as high, not five, in a heavy suit. */
 	public static final double JUMP = 0.87;
+
+	/**
+	 * The moon's biome source learns the world's seed as the world loads, so a biome looked up where nothing is
+	 * generated yet (as /locate does) lies where the ground will have it, from the first tick.
+	 */
+	@SubscribeEvent
+	public static void load(LevelEvent.Load event) {
+		if (event.getLevel() instanceof ServerLevel level
+			&& level.getChunkSource().getGenerator() instanceof MoonChunkGenerator moon)
+			moon.terrain(level.getChunkSource().randomState());
+	}
 
 	@SubscribeEvent(priority = EventPriority.HIGH)
 	public static void noAir(LivingBreatheEvent event) {

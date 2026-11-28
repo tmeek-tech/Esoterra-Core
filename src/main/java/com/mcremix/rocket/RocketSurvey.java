@@ -102,8 +102,6 @@ public final class RocketSurvey {
 	/** mB of kerosene and of liquid oxygen aboard. */
 	public double kerosene, oxygen;
 	public int seats, seated, players;
-	/** The height of the rocket's lowest block, where its climb starts. */
-	public double bottom;
 	public RocketPlan.Forecast forecast = RocketPlan.Forecast.GROUNDED;
 	/** Whether what's left after landing on the moon takes it home again. */
 	public boolean comesHome;
@@ -190,18 +188,15 @@ public final class RocketSurvey {
 	}
 
 	private void measure(Level level, BlockPos computer, Contraption contraption) {
-		int lowest = Integer.MAX_VALUE;
 		for (StructureBlockInfo info : contraption.getBlocks().values()) {
 			BlockState state = info.state();
 			blocks++;
 			dry += RocketMass.of(state);
-			lowest = Math.min(lowest, info.pos().getY());
 			if (RocketEngineBlock.isNozzle(state)) {
 				engines++;
 				nozzles.add(computer.offset(info.pos()));
 			}
 		}
-		bottom = computer.getY() + (lowest == Integer.MAX_VALUE ? 0 : lowest);
 
 		IFluidHandler fluids = contraption.getStorage().getFluids();
 		for (int tank = 0; tank < fluids.getTanks(); tank++) {
@@ -247,7 +242,7 @@ public final class RocketSurvey {
 			if (!RocketEngineBlock.isEngine(state))
 				continue;
 			BlockPos at = computer.offset(local);
-			if (RocketEngineBlock.isNozzle(state) && contraption.getBlocks().containsKey(local.below()))
+			if (RocketEngineBlock.isNozzle(state) && firesInto(level, contraption, computer, local))
 				problem("fires_into", true, at(at));
 			for (Direction side : Direction.values()) {
 				BlockPos next = at.relative(side);
@@ -278,7 +273,8 @@ public final class RocketSurvey {
 			problem("too_heavy", true, String.format("%.2f", lift), String.format("%.1f", RocketPlan.MIN_LIFT));
 			return;
 		}
-		forecast = RocketPlan.forecast(mass, engines, bottom, route);
+		// from the computer's height, as the flight counts it
+		forecast = RocketPlan.forecast(mass, engines, computer.getY(), route);
 		double usable = usable();
 		if (forecast.burnt() > usable)
 			problem("short", true, whole(deltaV()), whole(needed()));
@@ -318,6 +314,21 @@ public final class RocketSurvey {
 	}
 
 	/** Anything of the mod's aluminium, which melts beside a burning engine. */
+	/**
+	 * Whether a nozzle's exhaust plays on the rocket itself: a block of it under the nozzle, within the exhaust's reach,
+	 * before any other block stops the flame.
+	 */
+	private static boolean firesInto(Level level, Contraption contraption, BlockPos computer, BlockPos nozzle) {
+		for (int down = 1; down <= RocketExhaust.REACH; down++) {
+			BlockPos local = nozzle.below(down);
+			if (contraption.getBlocks().containsKey(local))
+				return true;
+			if (!level.getBlockState(computer.offset(local)).isAir())
+				return false;
+		}
+		return false;
+	}
+
 	public static boolean isAluminium(BlockState state) {
 		if (state.isAir())
 			return false;
@@ -345,7 +356,6 @@ public final class RocketSurvey {
 		tag.putInt("Seats", seats);
 		tag.putInt("Seated", seated);
 		tag.putInt("Players", players);
-		tag.putDouble("Bottom", bottom);
 		if (forecast.lifts()) {
 			CompoundTag f = new CompoundTag();
 			f.putDouble("Burnt", forecast.burnt());
@@ -386,7 +396,6 @@ public final class RocketSurvey {
 		s.seats = tag.getInt("Seats");
 		s.seated = tag.getInt("Seated");
 		s.players = tag.getInt("Players");
-		s.bottom = tag.getDouble("Bottom");
 		if (tag.contains("Forecast")) {
 			CompoundTag f = tag.getCompound("Forecast");
 			s.forecast = new RocketPlan.Forecast(true, f.getDouble("Burnt"), f.getDouble("Climb"), f.getDouble("Crossing"),

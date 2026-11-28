@@ -27,6 +27,7 @@ import com.simibubi.create.content.contraptions.actors.seat.SeatBlock;
 import com.simibubi.create.content.contraptions.actors.seat.SeatEntity;
 import com.simibubi.create.content.contraptions.glue.SuperGlueEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
+import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,6 +45,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.templates.FluidTank;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -199,6 +201,9 @@ public class RocketTests {
 				+ " of " + ready.needed() + " m/s");
 			h.assertTrue(problems(ready).contains("one_way"),
 				"fuelled for one way, it should warn it can't come home: " + problems(ready));
+			h.assertTrue(ready.forecast.equals(RocketPlan.forecast(ready.mass(), ready.engines,
+				h.absolutePos(COMPUTER).getY(), ready.trip.route())),
+				"its sums should climb from the computer's height, as the flight does: " + ready.forecast);
 			double mass = ready.mass();
 			double expected = 1_420 + KEROSENE * 0.8 + OXYGEN * 1.141 + 100;
 			h.assertTrue(Math.abs(mass - expected) < 1, "its mass: " + mass + " kg, not " + expected);
@@ -242,8 +247,37 @@ public class RocketTests {
 		h.runAfterDelay(2, () -> {
 			List<String> keys = problems(survey(h));
 			h.assertTrue(keys.contains("fires_into"), "an engine firing into the rocket should stop it: " + keys);
-			h.succeed();
+			// a leg reaching under the nozzle two blocks down, with air between: the flame still plays on it
+			h.setBlock(NOZZLE.below(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+			for (BlockPos leg : List.of(NOZZLE.east(), NOZZLE.east().below(), NOZZLE.east().below(2), NOZZLE.below(2)))
+				h.setBlock(leg, AllBlocks.ANDESITE_CASING.getDefaultState());
+			h.getLevel().addFreshEntity(new SuperGlueEntity(h.getLevel(),
+				new AABB(h.absolutePos(NOZZLE.below(2))).minmax(new AABB(h.absolutePos(NOZZLE.east())))));
+			h.runAfterDelay(2, () -> {
+				List<String> leg = problems(survey(h));
+				h.assertTrue(leg.contains("fires_into"), "an engine firing onto its own leg should stop it: " + leg);
+				h.succeed();
+			});
 		});
+	}
+
+	/** The crossing's burn takes all it needs of both, or nothing: never one without the other to burn it with. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void crossingBurnsAllOrNothing(GameTestHelper h) {
+		FluidTank kerosene1 = new FluidTank(1_000), kerosene2 = new FluidTank(1_000), oxygen = new FluidTank(1_000);
+		kerosene1.fill(new FluidStack(kerosene(), 30), FluidAction.EXECUTE);
+		kerosene2.fill(new FluidStack(kerosene(), 30), FluidAction.EXECUTE);
+		oxygen.fill(new FluidStack(oxygen(), 40), FluidAction.EXECUTE);
+		CombinedTankWrapper tanks = new CombinedTankWrapper(kerosene1, oxygen, kerosene2);
+		h.assertFalse(RocketEntity.burnAll(tanks, 50, 50), "50 mB of oxygen isn't aboard");
+		h.assertTrue(kerosene1.getFluidAmount() + kerosene2.getFluidAmount() == 60 && oxygen.getFluidAmount() == 40,
+			"short of oxygen, it should burn nothing: " + (kerosene1.getFluidAmount() + kerosene2.getFluidAmount())
+				+ " and " + oxygen.getFluidAmount() + " mB left");
+		h.assertFalse(RocketEntity.burnAll(tanks, 70, 10), "70 mB of kerosene isn't aboard, in two tanks of 30");
+		h.assertTrue(RocketEntity.burnAll(tanks, 50, 40), "50 and 40 mB are aboard");
+		h.assertTrue(kerosene1.getFluidAmount() + kerosene2.getFluidAmount() == 10 && oxygen.isEmpty(),
+			"it should have burnt 50 of kerosene from both tanks and all the oxygen");
+		h.succeed();
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
@@ -311,7 +345,16 @@ public class RocketTests {
 				h.fail("the rocket wouldn't assemble: " + e);
 			}
 			contraption.removeBlocksFromWorld(overworld, BlockPos.ZERO);
-			overworld.addFreshEntity(RocketEntity.launch(overworld, contraption, survey));
+			RocketEntity rocket = RocketEntity.launch(overworld, contraption, survey);
+			overworld.addFreshEntity(rocket);
+			// a second husk aboard with no seat of its own, as a command can put one
+			Husk stowaway = EntityType.HUSK.create(overworld);
+			stowaway.moveTo(rocket.getX(), rocket.getY(), rocket.getZ());
+			stowaway.setNoAi(true);
+			stowaway.setPersistenceRequired();
+			overworld.addFreshEntity(stowaway);
+			h.assertTrue(stowaway.startRiding(rocket, true), "a second husk should get aboard");
+			UUID stowed = stowaway.getUUID();
 			int[] ticks = { 0 };
 			h.succeedWhen(() -> {
 				ticks[0]++;
@@ -337,6 +380,13 @@ public class RocketTests {
 				Entity rider = moon.getEntity(crew);
 				h.assertTrue(rider instanceof Husk && rider.isAlive(), "its husk should be on the moon: " + rider);
 				h.assertTrue(rider.getVehicle() instanceof SeatEntity, "still in its seat: " + rider.getVehicle());
+				Entity second = moon.getEntity(stowed);
+				h.assertTrue(second instanceof Husk && second.isAlive() && !second.isPassenger(),
+					"the husk with no seat should be set down on the moon: " + second);
+				int ground = moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
+					second.getBlockX(), second.getBlockZ());
+				h.assertTrue(Math.abs(second.getY() - ground) < 1.01 && Math.abs(second.getX() - landed.getX()) > 1,
+					"on the ground beside the rocket: " + second.position() + ", ground " + ground);
 				BlockPos oxygenAt = landed.offset(OXYGEN_TANK.subtract(COMPUTER));
 				if (moon.getBlockEntity(oxygenAt) instanceof FluidTankBlockEntity tank) {
 					int left = tank.getControllerBE().getTankInventory().getFluidAmount();

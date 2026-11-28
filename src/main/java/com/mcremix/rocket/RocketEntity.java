@@ -266,6 +266,29 @@ public class RocketEntity extends AbstractContraptionEntity {
 		return fed;
 	}
 
+	/**
+	 * Burns {@code kerosene} and {@code oxygen} mB from wherever they are aboard if there is that much of both, and
+	 * nothing if not.
+	 */
+	public static boolean burnAll(IFluidHandler tanks, int kerosene, int oxygen) {
+		if (aboard(tanks, true) < kerosene || aboard(tanks, false) < oxygen)
+			return false;
+		drain(tanks, true, kerosene);
+		drain(tanks, false, oxygen);
+		return true;
+	}
+
+	/** How many mB of kerosene or of liquid oxygen there are aboard, in every tank. */
+	static int aboard(IFluidHandler tanks, boolean kerosene) {
+		int held = 0;
+		for (int tank = 0; tank < tanks.getTanks(); tank++) {
+			FluidStack fluid = tanks.getFluidInTank(tank);
+			if (kerosene ? RocketSurvey.isKerosene(fluid) : RocketSurvey.isOxygen(fluid))
+				held += fluid.getAmount();
+		}
+		return held;
+	}
+
 	/** Drains up to {@code amount} mB of kerosene or of liquid oxygen from wherever it is aboard. */
 	static int drain(IFluidHandler tanks, boolean kerosene, int amount) {
 		int drained = 0;
@@ -286,15 +309,17 @@ public class RocketEntity extends AbstractContraptionEntity {
 			startLanding(from, false);
 			return;
 		}
-		// the burn, as far as the fuel goes, keeping back what a landing needs
+		// the burn, all of it or none: the route leaves out what the landing needs, so a rocket its Flight Computer
+		// passed always has it. One short of it falls back as it is, with all it has left for the landing
 		double dv = route.crossing(flight.deltaV);
 		double propellant = RocketPlan.propellantFor(flight.mass, dv);
 		int kerosene = (int) Math.ceil(RocketPlan.keroseneIn(propellant));
 		int oxygen = (int) Math.ceil(RocketPlan.oxygenIn(propellant));
-		IFluidHandler tanks = contraption.getStorage().getFluids();
-		double share = Math.min(1, Math.min(drain(tanks, true, kerosene) / Math.max(1.0, kerosene),
-			drain(tanks, false, oxygen) / Math.max(1.0, oxygen)));
-		flight.burn(dv * share);
+		if (!burnAll(contraption.getStorage().getFluids(), kerosene, oxygen)) {
+			startLanding(from, false);
+			return;
+		}
+		flight.burn(dv);
 
 		RocketEntity next = new RocketEntity(ModRocket.ROCKET.get(), to);
 		CompoundTag tag = new CompoundTag();
@@ -315,16 +340,15 @@ public class RocketEntity extends AbstractContraptionEntity {
 		to.resetEmptyTime();
 		to.addFreshEntity(next);
 
+		// riders are seated again as they were; one aboard without a seat of its own (put there by a command or
+		// another mod, as Create never does) is set down on the ground beside where the rocket arrives
 		List<Pair<Entity, Integer>> riders = new ArrayList<>();
-		for (Entity rider : getPassengers()) {
-			Integer seat = contraption.getSeatMapping().get(rider.getUUID());
-			if (seat != null)
-				riders.add(Pair.of(rider, seat));
-		}
+		for (Entity rider : getPassengers())
+			riders.add(Pair.of(rider, contraption.getSeatMapping().get(rider.getUUID())));
 		for (Pair<Entity, Integer> pair : riders) {
 			Entity rider = pair.getFirst();
-			int seat = pair.getSecond();
-			Vec3 at = next.seatPosition(seat);
+			Integer seat = pair.getSecond();
+			Vec3 at = seat != null ? next.seatPosition(seat) : next.besideOnTheGround(to);
 			CROSSING.add(rider.getUUID());
 			try {
 				rider.stopRiding();
@@ -343,13 +367,19 @@ public class RocketEntity extends AbstractContraptionEntity {
 					if (arrived != null && !to.tryAddFreshEntityWithPassengers(arrived))
 						arrived = null;
 				}
-				if (arrived != null)
+				if (arrived != null && seat != null)
 					next.addSittingPassenger(arrived, seat);
 			} finally {
 				CROSSING.remove(rider.getUUID());
 			}
 		}
 		discard();
+	}
+
+	/** On the ground just east of the rocket, clear of it. */
+	private Vec3 besideOnTheGround(Level level) {
+		BlockPos column = BlockPos.containing(getX() + contraption.bounds.maxX + 1.5, 0, getZ() + 0.5);
+		return Vec3.atBottomCenterOf(level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column));
 	}
 
 	private Vec3 seatPosition(int seat) {

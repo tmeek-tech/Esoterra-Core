@@ -30,8 +30,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The Flight Computer (0.46.0): a console with a round green screen, facing the way it was placed. Whatever is glued to
- * it is its rocket. A redstone signal, or using it from a seat in the rocket, starts its countdown; using it again from
- * the seat holds the count. Goggles on it show the rocket's sums ({@link FlightComputerBlockEntity}).
+ * it is its rocket. A redstone signal, or using it from a seat in the rocket, starts its countdown; using it again,
+ * from the seat or from beside it, holds the count. Goggles on it show the rocket's sums ({@link FlightComputerBlockEntity}).
  */
 public class FlightComputerBlock extends Block implements IBE<FlightComputerBlockEntity>, IWrenchable {
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;

@@ -13,8 +13,8 @@ import net.minecraft.world.level.biome.Climate;
 
 /**
  * The moon's two biomes, highlands and plains (maria), wherever {@link MoonTerrain} puts them. Biomes are filled in by
- * {@link MoonChunkGenerator} from the world's own terrain; this answers for places not generated yet once the
- * generator has told it the world's seed.
+ * {@link MoonChunkGenerator} from the world's own terrain; this answers for places not generated yet, from the
+ * world's seed, which the generator tells it as the world loads ({@link MoonRules#load}).
  */
 public class MoonBiomeSource extends BiomeSource {
 	public static final Codec<MoonBiomeSource> CODEC = RecordCodecBuilder.create(i -> i
@@ -35,8 +35,8 @@ public class MoonBiomeSource extends BiomeSource {
 		this.terrain = terrain;
 	}
 
-	/** The biome at quart (x, z): plains where the ground is more plain than highland. */
-	Holder<Biome> biomeAt(MoonTerrain terrain, int quartX, int quartZ) {
+	/** The biome at quart (x, z) of this terrain: plains where the ground is more plain than highland. */
+	public Holder<Biome> biomeAt(MoonTerrain terrain, int quartX, int quartZ) {
 		double x = QuartPos.toBlock(quartX) + 2, z = QuartPos.toBlock(quartZ) + 2;
 		return terrain.plains(x, z) >= 0.5 ? plains : highlands;
 	}
