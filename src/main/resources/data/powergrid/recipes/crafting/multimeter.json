@@ -16,11 +16,15 @@
     },
     "V": {
       "item": "powergrid:voltage_gauge"
+    },
+    "S": {
+      "tag": "forge:wires/solder"
     }
   },
   "pattern": [
     "WRW",
-    "CBV"
+    "CBV",
+    " S "
   ],
   "result": {
     "item": "powergrid:multimeter"

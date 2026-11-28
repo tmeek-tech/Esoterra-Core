@@ -46,7 +46,10 @@ public class CastingCategory extends AbstractRecipeCategory<CastingCategory.Disp
 			return out;
 		}
 
+		/** The casting it breaks out as: nine bars for a block mold of a metal with no block (solder). */
 		ItemStack casting() {
+			if (mold.block && metal.block() == null)
+				return new ItemStack(metal.ingot(), MoltenMetal.BLOCK / MoltenMetal.INGOT);
 			return new ItemStack(mold.block ? metal.block() : metal.ingot());
 		}
 

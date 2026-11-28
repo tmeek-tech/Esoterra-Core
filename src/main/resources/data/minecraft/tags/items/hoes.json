@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mcremix:flint_hoe"
+    "mcremix:flint_hoe",
+    "mcremix:bronze_hoe"
   ]
 }

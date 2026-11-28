@@ -119,6 +119,12 @@ public class ModOres {
 	public static final ItemEntry<Item> ILMENITE = mineral("ilmenite");
 	/** Fool's gold: brassy cubes of iron sulfide, roasted Hot into hematite and sulfur dioxide. */
 	public static final ItemEntry<Item> PYRITE = mineral("pyrite");
+	/** Tin's ore (0.45.0), tin dioxide, heavy and dark brown: fired Hot, the fire's carbon takes its oxygen. */
+	public static final ItemEntry<Item> CASSITERITE = mineral("cassiterite");
+	/** Lead's ore (0.45.0), lead sulfide in grey cubes: roasted Hot into litharge, giving off sulfur dioxide. */
+	public static final ItemEntry<Item> GALENA = mineral("galena");
+	/** Roasted galena, lead oxide: fired Hot into lead. */
+	public static final ItemEntry<Item> LITHARGE = mineral("litharge");
 
 	private static ItemEntry<Item> mineral(String id) {
 		return REGISTRATE.item(id, Item::new).register();

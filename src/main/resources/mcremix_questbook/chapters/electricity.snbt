@@ -43,6 +43,31 @@
 		{
 			dependencies: [
 				"79D3C636DD73D69C"
+				"6D7CDDADA949BC04"
+				"417852A32B92B847"
+			]
+			description: [
+				"Power Grid's resistors, relays, gauges, meters, diodes and transistors are soldered together. Two parts tin to one of lead, melted together, make solder: a campfire under the crucible is enough."
+				""
+				"Cast it into bars and draw them into wire on the Coil Winder."
+			]
+			id: "698AF0BD57A22B9D"
+			rewards: [ ]
+			subtitle: "Tin and lead, in every joint"
+			tasks: [
+				{
+					id: "7FA24D10AE0BF28A"
+					item: "mcremix:solder_wire"
+					type: "item"
+				}
+			]
+			title: "Solder"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"79D3C636DD73D69C"
 			]
 			description: [
 				"Power Grid's coils come off the Coil Winder too: copper wire into a Copper Coil, iron wire round a brick into a Resistive Coil. The faster it turns, the faster it winds. Once you have aluminium, it rolls capacitors as well."

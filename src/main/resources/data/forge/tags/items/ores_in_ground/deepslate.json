@@ -9,6 +9,8 @@
     "mcremix:deepslate_ilmenite_ore",
     "mcremix:deepslate_pyrite_ore",
     "mcremix:deepslate_sulfur_ore",
-    "mcremix:deepslate_coal_ore"
+    "mcremix:deepslate_coal_ore",
+    "mcremix:deepslate_cassiterite_ore",
+    "mcremix:deepslate_galena_ore"
   ]
 }

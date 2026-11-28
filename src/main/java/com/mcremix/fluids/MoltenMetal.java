@@ -10,6 +10,7 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModMetals;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 
@@ -21,9 +22,10 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
- * The metals the crucible melts, each a fluid at its real melting heat: zinc and aluminium Hot; copper, gold and brass
- * Searing; iron, steel and netherite Blazing. Amounts go by the measure most mods with molten metal use: 90 mB an ingot, 10 a nugget,
- * 810 a block. Spilled, a metal runs like slow lava and sets into rough metal that mines back into ingots and nuggets.
+ * The metals the crucible melts, each a fluid at its real melting heat: tin, lead and solder Warm; zinc and aluminium
+ * Hot; copper, gold, brass and bronze Searing; iron, steel and netherite Blazing. Amounts go by the measure most mods
+ * with molten metal use: 90 mB an ingot, 10 a nugget, 810 a block. Spilled, a metal runs like slow lava and sets into
+ * rough metal that mines back into ingots and nuggets. New metals go at the end.
  */
 public enum MoltenMetal {
 	IRON("iron", HeatLevel.BLAZING, 1850, 0xFFFFE7A3, 15, MapColor.METAL,
@@ -45,7 +47,23 @@ public enum MoltenMetal {
 	/** Aluminium melts at 660 °C, Hot like zinc, and pours bright and silvery with only a dull glow. */
 	ALUMINIUM("aluminium", HeatLevel.HOT, 933, 0xFFE4E8EE, 9, MapColor.CLAY,
 		() -> ModItems.ALUMINIUM_INGOT.get(), () -> ModItems.ALUMINIUM_NUGGET.get(),
-		() -> ModBlocks.ALUMINIUM_BLOCK.get().asItem());
+		() -> ModBlocks.ALUMINIUM_BLOCK.get().asItem()),
+	/** Tin melts at 232 °C (0.45.0): a campfire under the crucible melts it, and it pours bright with no glow to speak of. */
+	TIN("tin", HeatLevel.WARM, 550, 0xFFE6EAEC, 3, MapColor.METAL,
+		() -> ModMetals.TIN_INGOT.get(), () -> ModMetals.TIN_NUGGET.get(), () -> ModMetals.TIN_BLOCK.get().asItem()),
+	/** Lead melts at 327 °C, Warm like tin, and pours a dull blue-grey. */
+	LEAD("lead", HeatLevel.WARM, 650, 0xFFA4A8B6, 4, MapColor.TERRACOTTA_CYAN,
+		() -> ModMetals.LEAD_INGOT.get(), () -> ModMetals.LEAD_NUGGET.get(), () -> ModMetals.LEAD_BLOCK.get().asItem()),
+	/** Bronze, copper with a quarter as much tin, melts a little below copper: Searing, as brass does. */
+	BRONZE("bronze", HeatLevel.SEARING, 1400, 0xFFFF9442, 15, MapColor.TERRACOTTA_ORANGE,
+		() -> ModMetals.BRONZE_INGOT.get(), () -> ModMetals.BRONZE_NUGGET.get(),
+		() -> ModMetals.BRONZE_BLOCK.get().asItem()),
+	/**
+	 * Solder, two parts tin to one of lead, melts lower than either, at 183 °C. It casts into bars, and there is no nugget
+	 * or block of it: a block mold fills with nine bars, and what is short of a bar is lost when it sets.
+	 */
+	SOLDER("solder", HeatLevel.WARM, 500, 0xFFDCE0E2, 3, MapColor.METAL,
+		() -> ModMetals.SOLDER_BAR.get(), null, null);
 
 	public static final int INGOT = 90;
 	public static final int NUGGET = 10;
@@ -64,10 +82,11 @@ public enum MoltenMetal {
 	private final Supplier<Item> ingot;
 	@Nullable
 	private final Supplier<Item> nugget;
+	@Nullable
 	private final Supplier<Item> block;
 
 	MoltenMetal(String id, HeatLevel heat, int temperature, int tint, int light, MapColor mapColor, Supplier<Item> ingot,
-		@Nullable Supplier<Item> nugget, Supplier<Item> block) {
+		@Nullable Supplier<Item> nugget, @Nullable Supplier<Item> block) {
 		this.id = id;
 		this.heat = heat;
 		this.temperature = temperature;
@@ -88,8 +107,10 @@ public enum MoltenMetal {
 		return nugget == null ? null : nugget.get();
 	}
 
+	/** The metal's block, or null for one that has none (solder). */
+	@Nullable
 	public Item block() {
-		return block.get();
+		return block == null ? null : block.get();
 	}
 
 	public Fluid fluid() {

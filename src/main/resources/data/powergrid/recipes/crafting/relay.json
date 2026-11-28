@@ -10,6 +10,9 @@
     },
     {
       "item": "mcremix:bakelite"
+    },
+    {
+      "tag": "forge:wires/solder"
     }
   ],
   "result": {

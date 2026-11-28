@@ -4681,3 +4681,119 @@ plain rock there.
 filled with deepslate) and one of redstone ore (all 29 blocks), and checks that redstone, emerald, the Nether's ores and
 real ores are still placed and that the Nether keeps every ore. `oreVeinsOfTheReplacedOresPlaceNothing` runs ore
 features of iron, coal, gold and diamond ore through a block of stone (none changes) and one of redstone ore (placed).
+
+## 64. Tin and lead (0.45.0)
+
+Taran, 2026-11-28 (18:04 UTC): "Can you add tin and lead as their real ores and also some uses for them?" The ores
+follow the realistic ores' answers (section 56: real minerals in a few big bodies, an ore block for each rock it is
+found in, four looks, no hints), so they took no card. Six cards on the uses went up at 18:21; Taran has not answered
+them yet, so this is built on Claude's picks and each is noted where it applies: stream tin under rivers (yes),
+galena with zinc and in veins of its own, bronze tools before iron, solder in every soldered part, a lead-acid battery
+that gasses acid fog when overcharged, and no lead building blocks for now.
+
+**Minerals** (`ores/Mineral`, `ores/Host`, `registry/ModOres`). `CASSITERITE` and `GALENA` appended to the enum (the
+others keep their order), both mined by a flint (stone-tier) pickaxe into one of themselves: cassiterite in stone,
+deepslate, granite, tuff, diorite, andesite, asurine, gravel and sand; galena in stone, deepslate, tuff, granite,
+diorite, andesite, limestone, calcite, dripstone, asurine and ochrum. Sand is a new soft `Host` (dug with a shovel, as
+mud, clay, dirt and gravel are), appended after kimberlite. 20 new ore blocks, 147 in all, each with four looks
+(`tools/gen_ores.py`: cassiterite as squat dark brown crystals with an adamantine glint, galena as bright lead-grey
+cubes, stream tin as rounded brown pebbles in the sand or gravel). Litharge, roasted galena, is a third new item.
+
+**Bodies** (`ores/Formation`). Six formations appended at the end of the enum, so every body planned before is planned
+the same (a formation's ordinal seeds its bodies):
+
+| Formation | Shape | Where |
+| --- | --- | --- |
+| `TIN_LODES` | steep veins (dip 65 to 90°) of cassiterite specks | y -48 to 48, a 208-block grid, a body in 65% of cells under the `ore_bodies/tin` biomes (hills, mountains, taiga, birch forests: granite country) and 25% elsewhere; they stop a block under the ground |
+| `TIN_LODES_DEEP` | longer, richer veins, stacked three high | the Blue Reaches, y -264 to -96, through its deepslate, tuff and asurine |
+| `STREAM_TIN` | a blanket of pebbles 1 to 2 blocks down | the sand and gravel under rivers (`ore_bodies/stream_tin`: `#minecraft:is_river`); planned anywhere, a body in 75% of a 64-block grid's cells as bog iron's, and drawn only in river columns, as black beach sand is drawn only on beach sand (`Spec.columns()`), since a river is too narrow to hold a body's centre |
+| `LEAD_ZINC` | strings of 3 to 5 galena pods with sphalerite through them (a third of the specks) | y -40 to 64, half of a 192-block grid's cells, through stone and the carbonate rocks |
+| `LEAD_ZINC_DEEP` | bigger pods, stacked | the Deep Gardens, y -470 to -300, through its limestone, ochrum and deepslate |
+| `GALENA_VEINS` | steep thin veins of galena | y -56 to 40, 45% of a 208-block grid's cells, stopping a block under the ground |
+
+Without Exploration Remix the two deep formations are under the world and draw nothing. Exploration Remix needs no
+change: its layers' rock is rock these ores are found in, and the bodies are drawn by this mod's own pass.
+
+**Smelting** (`tools/gen_ores.py`). Cassiterite fires Hot into a tin ingot (an oxide, as malachite: the fire's carbon
+takes its oxygen); galena roasts Hot into litharge giving off 100 mB of sulfur dioxide, as chalcopyrite does, and
+litharge fires Hot into a lead ingot. Neither is raw ore (`forge:raw_materials`), so neither melts in the crucible or
+crushes into metal; Create's crushing wheels crush their ore blocks into the mineral (and three quarters of another),
+as every ore. The ore blocks are `forge:ores/tin` and `forge:ores/lead`, so Create's own `crushing/tin_ore` and
+`crushing/lead_ore` (to crushed raw tin and lead, which only other mods wash) are off. Nothing makes raw tin or lead,
+so Create's `crushing/raw_tin` and `raw_lead` stay dead.
+
+**Metals** (`registry/ModMetals`, `fluids/MoltenMetal`, `tools/gen_metals.py`). Tin, lead and bronze ingots, nuggets
+and blocks (`forge:ingots/…`, `nuggets/…`, `storage_blocks/…`), lead sheets pressed from an ingot
+(`forge:plates/lead`), solder bars (`forge:ingots/solder`) and solder wire (`forge:wires/solder`). Four molten metals
+appended to `MoltenMetal` (its "new metals go at the end"): tin (Warm, 550 K), lead (Warm, 650 K), bronze (Searing,
+1,400 K) and solder (Warm, 500 K), each with its fluid, bucket, rough metal and melting recipes from
+`gen_assets.py`'s `MOLTEN`, `ROUGH_METAL` and `METAL_FORMS`. Solder has no nugget or block: `MoltenMetal.block()` is
+null for it, `SandMoldItem.breakOut` breaks a full block mold of it out as nine bars, and JEI's casting page shows nine
+bars. Their textures are drawn as every metal's, from palettes in `PALETTES` (tin a faintly warm white so it does not
+read as aluminium, lead a dull blue-grey, bronze a deep orange-brown).
+
+**Bronze** (the bronze card's pick). Three `forge:ingots/copper`, one `forge:ingots/tin` and a clay ball make a Bronze
+Mix (shapeless), fired Hot (400 ticks) into four bronze ingots; a heated Mechanical Mixer makes four from the same
+ingots, as it makes brass; the crucible alloys 270 mB of copper and 90 of tin into 360 of bronze at Searing. Bronze
+tools (`metals/BronzeTools`): a pickaxe, axe, shovel, hoe and sword in vanilla's shapes on `forge:rods/wooden`, on a
+tier registered after `FlintTools.FLINT` and before `Tiers.IRON` (mining level 1, 200 uses, speed 6, attack bonus 1.5,
+enchantability 12, mended with bronze ingots), with iron's attack numbers: the sword hits 5.5 and the axe 8.5. The
+tier's tag, `mcremix:needs_bronze_tool`, is empty. They melt back for half their bronze, and Better Combat gives the
+sword, axe and pickaxe their kind's moves (`weapon_attributes/bronze_*.json`).
+
+**Solder** (the solder card's pick). The crucible alloys 180 mB of tin and 90 of lead into 270 of solder at Warm, and
+the Coil Winder draws a bar into four solder wire (a processing time of 160, as copper wire's). `tools/gen_powergrid.py` puts
+solder wire in Power Grid's resistor (four for one wire), both relays, the voltage gauge (and so the current gauge,
+converted from it), the multimeter, the diode and the static induction transistor; on the BJTs' lines a deployer
+solders the die into its can between the wafer and the gold bond wire; and `gen_assets.py`'s integrated circuit takes
+two, soldering its leads to the die.
+
+**The lead-acid battery** (the lead-acid card's pick; `battery/LeadAcidBatteryBlock`, `LeadAcidBatteryBlockEntity`,
+`registry/ModPowerGrid`). A `BatteryBlock` of this mod's own with its own spec, as the sodium-sulfur battery is, so it
+is Power Grid's Battery in every other way: multiblock, Device Connector, `BatteryItem`, Display Link, Threshold Switch
+and Redstone Converter. A block holds twice `acidBatteryCapacity` (240 Wh by default) and comes empty. Its voltage is
+11.9 + 0.8 (c - 0.2) / 0.8 V above a fifth of its charge c, and 10.5 + 1.4 c / 0.2 V below; its resistance is
+0.06 + e^(-30 c) Ω, divided by its blocks: 0.06 full, 0.11 at a tenth, 1.06 empty. Power Grid's own spec counts a
+battery's charge by the power through its voltage source, and when empty sets that voltage to 0, so an empty battery
+never charges again; `electricalTick` charges an empty one from the current pushed into it at its empty voltage, and
+`updateParameters` sets its resistance even when empty. It heats as Power Grid models it (`registerThermals`: 100 W,
+thermal mass 4). On the line a Conductive Casing takes a lead sheet (deployed), litharge (deployed) and 250 mB of
+sulfuric acid (spouted), three times round; the incomplete battery shows the casing with its plates.
+
+**Gassing.** Each tick the battery's controller works out how much of the charge pushed into it would have gone past
+full (its charge before the tick, plus what the tick put in, less its capacity) and adds it up; every 10 kJ lets 1,000 mB
+of sulfur trioxide fog loose just over the middle of its top (0.35.0's cloud: 20 seconds, a block and a half round, half a
+heart of damage a second to what breathes it, and a stage of rust or weathering for the iron and copper it touches).
+The total and the last time it gassed are saved with it. Goggles show its charge in Wh, and "Gassing: charged past full"
+in gold for five seconds after it last gassed. Its tooltip says to cut the charge once it is full.
+
+**Looks.** The battery is Power Grid's Battery's four faces recoloured (`tools/powergrid_textures.json`): its copper
+ribs lead grey and its frame hard rubber, connected as Power Grid's are (`ModSpriteShifts.LEAD_ACID_BATTERY`). The
+bronze tools are drawn in `gen_metals.py` on the flint tools' handles; solder wire is a wooden reel with the wire wound
+on it; the bronze mix is the cementation pack's look with copper and tin seams.
+
+**Quests** (`tools/gen_quests.py`, 142 quests). The Hearth gains Tin and Lead (4, 1) after Hot and Bronze (5, 1)
+after it; Electricity gains Solder (1, 1) after Create: Power Grid, Pouring and Tin and Lead; Sulfur and Dyes gains the
+Lead-Acid Battery (2, -1), optional, after Sulfuric Acid and Tin and Lead. Real Ores names tin and lead and where stream
+tin lies, and the crucible's quest their heat and the new alloys.
+
+**Tests** (`TinLeadTests`, eight). `cassiteriteAndGalenaGoTheirOwnWaysToTinAndLead` mines cassiterite in granite with
+a flint pickaxe and stream tin in gravel and sand with a flint shovel, galena in limestone and deepslate, each into one
+of itself; checks the three firings, their heat and the sulfur dioxide; that neither mineral is raw ore or melts; that
+Create's tin and lead ore crushing is off; and that cassiterite ore is `forge:ores/tin`.
+`tinAndLeadMeltOverACampfireAndJoinIntoSolder`: over a lit campfire a crucible melts a tin and a lead ingot into 90 mB
+each but not a bronze ingot, and joins 180 tin and 90 lead into 270 solder; bronze alloys Searing.
+`aBlockMoldOfSolderBreaksOutAsNineBars` (and tin's into a block). `bronzeIsFiredHotIntoToolsBetweenFlintAndIron`: the
+mix, its firing, the tier order, the uses, a bronze pickaxe mining galena and not gold quartz, and each tool's recipe
+and melting. `solderedPartsTakeSolderWire`: the eight recipes, the BJT lines and the Coil Winder.
+`theLeadAcidBatteryHoldsTwicePowerGrids`: capacity, empty, voltage, resistance and the assembly line.
+`chargedPastFullItGassesAcidFog`: half a lot past full lets no fog but shows as gassing, the rest lets one fog loose
+over its top. `onALiveCircuitItChargesFromEmptyAndGassesOnlyPastFull`, on real circuits (a creative voltage source
+wired across each battery): an empty one on 14 V charges from empty, a full one on 14 V gasses and stays full, and a
+full one on 12 V gives charge back and does not. `CompanionTests.betterCombatKnowsFlintTools` also checks the bronze
+sword, axe and pickaxe.
+
+**Known gaps.** Galena carries no silver (a follow-up, if silver is wanted). Chunks generated before 0.45.0 have no
+tin or lead. Another mod's own tin and lead ores still generate where that mod puts them, and machines from mods that
+process `forge:ores/tin` or `forge:ores/lead` take these ores too. The battery gasses by the charge pushed into it
+past full, not by its temperature or voltage.

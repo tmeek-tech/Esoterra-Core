@@ -340,8 +340,13 @@ final class Body {
 			}
 			case HALO -> Rocks.ore(s.halo, old);
 			case CAP -> Rocks.ore(s.cap, old);
-			default -> Rocks.ore(s.mineral, old);
+			default -> s.soft && !isSoft(old) ? null : Rocks.ore(s.mineral, old);
 		};
+	}
+
+	private static boolean isSoft(BlockState state) {
+		Host host = Rocks.host(state);
+		return host != null && host.soft;
 	}
 
 	private static double sq(double t) {

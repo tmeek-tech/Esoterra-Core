@@ -180,6 +180,11 @@ PALETTES = {
     # The tints are faint, the metal's own grey showing through: each colour is two fifths of the way from titanium's
     # grey to the full temper colour
     'titanium': ((0x8E, 0x8A, 0x87), (0x4A, 0x47, 0x46), (0xE2, 0xDE, 0xD9), None),
+    # tin (0.45.0) a bright grey with a touch of yellow, where aluminium is a little blue; lead a dull blue-grey;
+    # bronze a warm golden brown, browner than brass and darker than copper (gen_metals)
+    'tin': ((0xB8, 0xB7, 0xAC), (0x80, 0x7F, 0x75), (0xDE, 0xDD, 0xD3), None),
+    'lead': ((0x6E, 0x73, 0x84), (0x4C, 0x50, 0x5E), (0x96, 0x9A, 0xAC), None),
+    'bronze': ((0xB4, 0x7A, 0x40), (0x7E, 0x50, 0x28), (0xDA, 0xA4, 0x62), None),
     'gold_tinted_titanium': ((0xA3, 0x91, 0x6F), (0x62, 0x52, 0x3A), (0xE4, 0xD5, 0xB3), (0x93, 0x7E, 0x8A)),
     'purple_tinted_titanium': ((0x8D, 0x77, 0x90), (0x51, 0x41, 0x54), (0xD0, 0xBB, 0xD0), (0x7A, 0x82, 0x9E)),
     'blue_tinted_titanium': ((0x74, 0x7E, 0x98), (0x3E, 0x45, 0x5A), (0xBA, 0xC4, 0xD9), (0x87, 0x9B, 0xA8)),
@@ -689,12 +694,12 @@ STEEL_ITEM = ((0x18, 0x19, 0x1C), (0xAE, 0xAC, 0xAE), (0x7A, 0x79, 0x7C), (0x5A,
 CLAY_ITEM = ((0x37, 0x39, 0x44), (0xC4, 0xCA, 0xDA), (0xA1, 0xA7, 0xB1), (0x8A, 0x90, 0x9E), (0x66, 0x6E, 0x80))
 
 
-def cementation_pack_texture(seed):
+def cementation_pack_texture(seed, coke=(0x24, 0x24, 0x28), iron=(0xC8, 0xC8, 0xCC)):
     """Iron bars packed in coal coke in a box of clay, its lid pressed down and sealed: seen like an ingot, from the
-    front and above, with coke and the ends of the bars showing at the seam and thumb marks in the clay on top."""
+    front and above, with coke and the ends of the bars showing at the seam and thumb marks in the clay on top. The
+    bronze mix (gen_metals) is drawn the same, copper and tin at its seam."""
     rnd = random.Random(seed)
     outline, light, top, front, shadow = CLAY_ITEM
-    coke, iron = (0x24, 0x24, 0x28), (0xC8, 0xC8, 0xCC)
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     rows = {4: (4, 12, 't'), 5: (3, 13, 't'), 6: (2, 13, 't'), 12: (2, 13, 's')}
     rows.update({y: (2, 13, 'f') for y in range(7, 12)})
@@ -3087,12 +3092,13 @@ def gen_power_grid_recipes():
         'ingredients': [item('powergrid:unetched_circuit'), {'fluid': 'mcremix:ferric_chloride', 'amount': 250}],
         'results': [item('powergrid:incomplete_circuit')]})
     # an integrated circuit is a silicon die (0.40.0, gen_powergrid) on copper leads, gold bond wires above and below
-    # it, cased in polyethylene
+    # it, cased in polyethylene; since 0.45.0 its leads are soldered to it (the solder card)
     power_grid_recipe('mechanical_crafting/integrated_circuit', {
         'type': 'create:mechanical_crafting', 'acceptMirrored': True,
         'key': {'C': {'tag': 'forge:wires/copper'}, 'G': item('minecraft:gold_nugget'),
-                'P': item('mcremix:polyethylene_pellets'), 'W': item('mcremix:silicon_wafer')},
-        'pattern': [' PGP ', 'CCWCC', ' PGP '], 'result': item('powergrid:integrated_circuit')})
+                'P': item('mcremix:polyethylene_pellets'), 'S': {'tag': 'forge:wires/solder'},
+                'W': item('mcremix:silicon_wafer')},
+        'pattern': [' PGP ', 'CSWSC', ' PGP '], 'result': item('powergrid:integrated_circuit')})
     casing, bakelite = item('powergrid:conductive_casing'), item('mcremix:bakelite')
     for name, parts in (('lv_switch', [item('minecraft:lever'), item('powergrid:pins')]),
                         ('mv_switch', [item('minecraft:lever'), {'tag': 'forge:plates/copper'}]),
@@ -3476,7 +3482,9 @@ TANK_MATERIALS = ['brass', 'iron', 'steel', 'aluminium']
 RUST_STAGES = ['exposed', 'weathered', 'rusted']
 # the molten metals and how hot each is (FluidHeat); MoltenMetal.java holds the rest
 MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zinc', 'hot'), ('brass', 'searing'),
-          ('steel', 'blazing'), ('netherite', 'blazing'), ('aluminium', 'hot')]
+          ('steel', 'blazing'), ('netherite', 'blazing'), ('aluminium', 'hot'),
+          # tin and lead (0.45.0, gen_metals), what they make, and their alloy solder
+          ('tin', 'warm'), ('lead', 'warm'), ('bronze', 'searing'), ('solder', 'warm')]
 # Create's blocks that hold or carry fluid: copper, so rated Hot like this mod's glass pipe
 CREATE_FLUID_BLOCKS = ['create:fluid_pipe', 'create:encased_fluid_pipe', 'create:glass_fluid_pipe',
                        'create:mechanical_pump', 'create:smart_fluid_pipe', 'create:fluid_valve', 'create:fluid_tank',
@@ -3926,6 +3934,11 @@ ROUGH_METAL = {
     'steel': PALETTES['steel'][:3],
     'netherite': ((0x4C, 0x42, 0x46), (0x24, 0x1E, 0x22), (0x74, 0x68, 0x6C)),
     'aluminium': PALETTES['aluminium'][:3],
+    'tin': PALETTES['tin'][:3],
+    'lead': PALETTES['lead'][:3],
+    'bronze': PALETTES['bronze'][:3],
+    # solder, two parts tin to one of lead, is a little duller than tin
+    'solder': ((0xA6, 0xAB, 0xB0), (0x70, 0x75, 0x7C), (0xD0, 0xD4, 0xD7)),
 }
 
 
@@ -5030,14 +5043,21 @@ METAL_FORMS = {
     'steel': {'nugget': True, 'sheet': True, 'raw': False},
     'netherite': {'nugget': False, 'sheet': False, 'raw': False},
     'aluminium': {'nugget': True, 'sheet': True, 'raw': False},
+    # tin and lead (0.45.0, gen_metals): cassiterite and galena are no raw ore, so the crucible doesn't melt them
+    'tin': {'nugget': True, 'sheet': False, 'raw': False},
+    'lead': {'nugget': True, 'sheet': True, 'raw': False},
+    'bronze': {'nugget': True, 'sheet': False, 'raw': False},
+    # solder is cast into bars, and has no nugget or block
+    'solder': {'nugget': False, 'sheet': False, 'raw': False, 'block': False},
 }
 # patterns pressed into sand for a mold: anything ingot-shaped, brick included, or block-shaped
 INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:copper_ingot', 'create:zinc_ingot',
                   'create:brass_ingot', 'mcremix:steel_ingot', 'minecraft:netherite_ingot', 'minecraft:brick',
-                  'mcremix:aluminium_ingot']
+                  'mcremix:aluminium_ingot', 'mcremix:tin_ingot', 'mcremix:lead_ingot', 'mcremix:bronze_ingot',
+                  'mcremix:solder_bar']
 BLOCK_PATTERNS = ['minecraft:iron_block', 'minecraft:gold_block', 'minecraft:copper_block', 'create:zinc_block',
                   'create:brass_block', 'mcremix:steel_block', 'minecraft:netherite_block', 'minecraft:bricks',
-                  'mcremix:aluminium_block']
+                  'mcremix:aluminium_block', 'mcremix:tin_block', 'mcremix:lead_block', 'mcremix:bronze_block']
 
 
 def melting(path, ingredient, metal, amount):
@@ -5079,7 +5099,8 @@ def gen_crucible_data():
     write_json(data('mcremix', 'loot_tables', 'blocks', 'crucible.json'), loot_self('crucible'))
     for metal, forms in METAL_FORMS.items():
         melting(f'{metal}_ingot', {'tag': f'forge:ingots/{metal}'}, metal, 90)
-        melting(f'{metal}_block', {'tag': f'forge:storage_blocks/{metal}'}, metal, 810)
+        if forms.get('block', True):
+            melting(f'{metal}_block', {'tag': f'forge:storage_blocks/{metal}'}, metal, 810)
         if forms['nugget']:
             melting(f'{metal}_nugget', {'tag': f'forge:nuggets/{metal}'}, metal, 10)
         if forms['sheet']:
@@ -9597,4 +9618,7 @@ if __name__ == '__main__':
     # rotted wood in ruined villages (0.43.0) adds to the text and tags written above
     import gen_rot
     gen_rot.run(sys.modules[__name__])
+    # tin and lead (0.45.0) add to the text and tags written above
+    import gen_metals
+    gen_metals.run(sys.modules[__name__])
     print('generated', len(VARIANTS), 'kinetic variants')

@@ -1,0 +1,11 @@
+{
+  "type": "mcremix:firing",
+  "ingredient": {
+    "item": "mcremix:litharge"
+  },
+  "result": {
+    "item": "mcremix:lead_ingot"
+  },
+  "heat": "hot",
+  "time": 200
+}

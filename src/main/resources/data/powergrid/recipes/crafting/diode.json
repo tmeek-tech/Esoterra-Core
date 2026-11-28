@@ -2,6 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "S": {
+      "tag": "forge:wires/solder"
+    },
     "W": {
       "item": "mcremix:silicon_wafer"
     },
@@ -10,7 +13,7 @@
     }
   },
   "pattern": [
-    "WC"
+    "SWC"
   ],
   "result": {
     "item": "powergrid:diode"

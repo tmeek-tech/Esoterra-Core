@@ -21,6 +21,11 @@ import java.util.List;
  * rock laid down as sediment, lapis lazuli in lenses of marble (vanilla's calcite, the mineral marble is made of), and
  * diamonds in pipes of kimberlite, which this mod adds as a rock of its own. They drop vanilla's coal, lapis and
  * diamonds, with vanilla's experience.
+ *
+ * <p>Since 0.45.0 (Taran's ask: tin and lead as their real ores) tin comes from cassiterite (dark brown, heavy, in steep
+ * lodes in and round granite, and as stream tin, washed into the sand and gravel under rivers) and lead from galena
+ * (lead-grey cubes, in pods with sphalerite through limestone, and in veins of its own). Cassiterite fires Hot into tin;
+ * galena is a sulfide, roasted Hot into litharge first.
  */
 public enum Mineral {
 	BOG_IRON("bog_iron", Tier.SHOVEL, "mcremix:bog_iron", 1, 1, MUD, CLAY, DIRT, GRAVEL),
@@ -51,7 +56,11 @@ public enum Mineral {
 		WHITE_TERRACOTTA, ORANGE_TERRACOTTA, YELLOW_TERRACOTTA, RED_TERRACOTTA, BROWN_TERRACOTTA, LIGHT_GRAY_TERRACOTTA,
 		LIMESTONE, OCHRUM),
 	LAPIS("lapis", Tier.STONE, "minecraft:lapis_lazuli", 4, 9, CALCITE),
-	DIAMOND("diamond", Tier.IRON, "minecraft:diamond", 1, 1, KIMBERLITE);
+	DIAMOND("diamond", Tier.IRON, "minecraft:diamond", 1, 1, KIMBERLITE),
+	CASSITERITE("cassiterite", Tier.STONE, "mcremix:cassiterite", 1, 1, STONE, DEEPSLATE, GRANITE, TUFF, DIORITE,
+		ANDESITE, ASURINE, GRAVEL, SAND),
+	GALENA("galena", Tier.STONE, "mcremix:galena", 1, 1, STONE, DEEPSLATE, TUFF, GRANITE, DIORITE, ANDESITE, LIMESTONE,
+		CALCITE, DRIPSTONE, ASURINE, OCHRUM);
 
 	/** What it takes to mine one for its drops: a shovel, a flint (stone-tier) pickaxe, an iron one, or any pickaxe. */
 	public enum Tier { NONE, SHOVEL, STONE, IRON }

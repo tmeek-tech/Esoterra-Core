@@ -67,11 +67,11 @@
 				"39E181355BA6BAE4"
 			]
 			description: [
-				"Iron, copper, zinc, gold, coal, lapis and diamonds come from real minerals now, in a few big ore bodies. An ore takes on the rock it runs through, so a body crossing into granite turns granite."
+				"Iron, copper, zinc, tin, lead, gold, coal, lapis and diamonds come from real minerals now, in a few big ore bodies. An ore takes on the rock it runs through, so a body crossing into granite turns granite."
 				""
 				"Coal lies in flat seams, lapis in lenses of white marble, and diamonds in pipes of dark kimberlite, more of them the deeper you dig."
 				""
-				"Nothing on the surface gives one away: find them in caves, or dig. Swamp mud hides bog iron for a shovel, and gold quartz and diamonds want an iron pickaxe."
+				"Nothing on the surface gives one away: find them in caves, or dig. A shovel turns up bog iron in swamp mud and tin pebbles under some rivers. Gold quartz and diamonds want an iron pickaxe."
 				""
 				"&7Each mineral's tooltip says where it's found.&r"
 			]
@@ -224,6 +224,58 @@
 			title: "Hot: Glass and Copper"
 			x: 7.0d
 			y: 0.0d
+		}
+		{
+			dependencies: [
+				"690A67A6D21199B1"
+			]
+			description: [
+				"Cassiterite fires &6Hot&r straight into tin. Galena roasts into litharge first, fuming like chalcopyrite, and the litharge fires into lead."
+				""
+				"Neither does much alone: tin hardens copper into bronze, and with lead makes solder."
+			]
+			id: "417852A32B92B847"
+			rewards: [ ]
+			subtitle: "Soft metals from heavy ores"
+			tasks: [
+				{
+					id: "144EB1C466A9FB11"
+					item: "mcremix:tin_ingot"
+					type: "item"
+				}
+				{
+					id: "4931DFE34F2CF519"
+					item: "mcremix:lead_ingot"
+					type: "item"
+				}
+			]
+			title: "Tin and Lead"
+			x: 7.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"417852A32B92B847"
+			]
+			description: [
+				"Three copper to one tin, packed in clay as a bronze mix and fired &6Hot&r, come out as four bronze ingots: the tin melts and soaks into the copper. Create's heated mixer and the crucible alloy them too."
+				""
+				"Bronze tools last three times as long as flint, and there's a sword. Gold quartz and diamonds still want iron."
+			]
+			icon: "mcremix:bronze_ingot"
+			id: "44C0EF2D2157F08C"
+			rewards: [ ]
+			subtitle: "The first alloy, before iron"
+			tasks: [
+				{
+					id: "308BCD6D1412EA0A"
+					item: "mcremix:bronze_pickaxe"
+					type: "item"
+				}
+			]
+			title: "Bronze"
+			x: 8.75d
+			y: 1.75d
 		}
 		{
 			dependencies: [

@@ -1,0 +1,20 @@
+{
+  "type": "mcremix:alloying",
+  "fluids": [
+    {
+      "fluid": "mcremix:molten_tin",
+      "amount": 180
+    },
+    {
+      "fluid": "mcremix:molten_lead",
+      "amount": 90
+    }
+  ],
+  "items": [],
+  "result": {
+    "fluid": "mcremix:molten_solder",
+    "amount": 270
+  },
+  "heat": "warm",
+  "time": 40
+}

@@ -1,0 +1,10 @@
+{
+  "type": "mcremix:melting",
+  "ingredient": {
+    "tag": "forge:ingots/solder"
+  },
+  "result": {
+    "fluid": "mcremix:molten_solder",
+    "amount": 90
+  }
+}

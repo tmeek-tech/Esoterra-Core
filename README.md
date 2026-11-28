@@ -1,6 +1,6 @@
 # Minecraft Remix
 
-A Forge 1.20.1 overhaul built on Create. It remixes vanilla progression around flint tools knapped on stone, bread from the millstone, real ores in big ore bodies that match the rock round them, one shared heat scale, shafts and
+A Forge 1.20.1 overhaul built on Create. It remixes vanilla progression around flint tools knapped on stone and bronze ones before iron, bread from the millstone, real ores in big ore bodies that match the rock round them, tin and lead among them, one shared heat scale, shafts and
 cogs that need supports to hold them, in materials that weather, steel that runs to 512 RPM, machines in every
 metal, drills and saws fitted with tool tiers, pipes and tanks in every metal rated for heat, a crucible that melts and pours metal,
 electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine, abandoned villages, eight new dye colours, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
@@ -31,12 +31,21 @@ worldgen would place them. In their place
 are real minerals in a few big ore bodies: banded hematite beds, black magnetite lenses, bog iron in swamp mud,
 porphyry copper capped with green malachite, native copper sheets in basalt, strings of sphalerite pods, steep gold
 quartz veins, ilmenite seams, bauxite under jungles and savannas, rock salt under deserts, coal in flat seams, lapis
-in lenses of white marble, diamonds in pipes of dark kimberlite, pyrite everywhere and sulfur round deep lava. Each
+in lenses of white marble, diamonds in pipes of dark kimberlite, steep lodes of dark cassiterite (tin) and its pebbles
+in the sand and gravel under some rivers, galena (lead) in pods with sphalerite and in veins of its own, pyrite
+everywhere and sulfur round deep lava. Each
 ore comes in every rock it is found in, drawn on that rock, so a body running from stone into granite, tuff or
 Create's stones changes with it, and each block shows one of four layouts, so a body's face does not repeat. Nothing
 on the surface gives a body away: find them in caves, or dig. Each mineral goes its own way to its metal: oxides
 fire into a bloom or the metal, sulfides roast first and give off sulfur dioxide. With Exploration Remix the deep
 layers hold the biggest bodies.
+
+**Tin, lead and bronze.** Cassiterite fires Hot into tin; galena roasts Hot into litharge, giving off sulfur dioxide,
+and the litharge fires into lead. Both come as ingots, nuggets and blocks, lead as pressed sheets too, and both melt
+Warm, so a campfire under a crucible melts them. Three copper and one tin packed in clay are a **Bronze Mix**, fired
+Hot into four bronze ingots (Create's heated mixer and the crucible make bronze too), so bronze comes before iron:
+bronze tools and a sword mine what flint does, as fast, and last three times as long, while gold quartz and diamonds
+still want iron.
 
 **No ore from plain stone.** Create's crushing wheels and millstone get nothing out of tuff, diorite, andesite, granite
 or calcite, nor out of Create's ore stones (asurine, crimsite, ochrum and veridium) or the cut and polished blocks made
@@ -211,10 +220,10 @@ aluminium), draw what Power Grid's draws, and hold, rust or melt as their metal'
 Brass Mechanical Pump's handwheel does its job, and one from an older world is Power Grid's pump.
 
 **The Crucible.** A fired clay pot hung on a shaft. It melts ingots, nuggets, sheets, blocks and raw or crushed ore
-(90 mB an ingot) with the heat under it: zinc and aluminium at Hot; copper, gold and brass at Searing; iron, steel and netherite over
-a superheated Blaze Burner. Metal tools and armour, Create's diving gear among them, melt into half the metal they were
-made of. Metals that meet in it join as brass, steel (iron and a Coal Coke) or netherite (gold and
-netherite scrap). Turning its shaft tips it over to pour whatever rises over its lip into what is in front: a **Sand
+(90 mB an ingot) with the heat under it: tin, lead and solder at Warm; zinc and aluminium at Hot; copper, gold, brass
+and bronze at Searing; iron, steel and netherite over a superheated Blaze Burner. Metal tools and armour, Create's
+diving gear among them, melt into half the metal they were made of. Metals that meet in it join as brass, bronze
+(copper and tin), solder (tin and lead), steel (iron and a Coal Coke) or netherite (gold and netherite scrap). Turning its shaft tips it over to pour whatever rises over its lip into what is in front: a **Sand
 Mold** on a depot or belt (pressed from sand round an ingot or a block), which sets and breaks out as an ingot or a
 block; a tank; another crucible; or the ground, where molten metal runs like slow lava, starts fires and sets into
 rough metal that mines back into ingots. Twenty-seven crucibles placed as a cube join into one big crucible that works
@@ -231,13 +240,18 @@ Grid's coils, draws an ingot of copper, iron or gold into four wire and rolls ca
 paper. A Pressurizer turned the other way pulls a vacuum and seals Power Grid's bulbs and tubes over Hot heat, some
 filled with hydrogen, neon or argon piped into its vessel; neon is a trace that gathers at the top of the air column,
 a mB for every 55 buckets of liquid air. Insulation is PVC, resistors and brushes carbon, magnets steel, varistors zinc
-oxide and insulators glass, and the battery is copper and zinc in salt water. Chips, transistors, diodes and solar
+oxide and insulators glass, and the battery is copper and zinc in salt water. Resistors, relays, gauges, the
+multimeter, diodes, transistors and chips are soldered: two parts tin to one of lead, alloyed in the crucible, cast
+into bars and drawn into **Solder Wire** on the Coil Winder. Chips, transistors, diodes and solar
 panels are made on **silicon wafers**: quartz reduced with coke in the Arc Furnace, worked into trichlorosilane with
 hydrogen chloride in a Steel Furnace, distilled, laid down as polysilicon by hydrogen at Blazing, melted into an ingot
 and sawn. The **Sodium-Sulfur Battery** holds four times what Power Grid's Battery does at a steadier voltage, and comes
 full, but works only hot: it needs Warm heat or hotter under every block of its bottom, and cold it keeps its charge but
 gives and takes none. It is built on the assembly line from a Steel Casing, beta-alumina tubes (alumina and soda ash
-fired at Blazing) and spouted molten sodium and molten sulfur; the crucible melts sulfur.
+fired at Blazing) and spouted molten sodium and molten sulfur; the crucible melts sulfur. The **Lead-Acid Battery**,
+lead sheet pasted with litharge in sulfuric acid on a Conductive Casing, holds twice what Power Grid's Battery does at
+any heat and comes empty, but charged past full it gasses acid fog over its top that stings and rusts what is near, so
+cut the charge once it is full.
 
 **The glass lab.** Glassware on iron retort stands, early enough for a campfire: lab glass takes its heat from what is
 under it, as a basin does, but cracks over Searing heat, and hot glass cracks in rain or beside water, so a lab needs a
@@ -550,8 +564,8 @@ Most textures are drawn procedurally. The shaft and cog textures only reuse the 
 (`tools/uv_masks.json`) so they fit Create's models, which are referenced as parents, and the gearbox, clutch and
 gearshift casings are drawn from scratch to fit Create's models of them. The brass, iron, glass, steel and aluminium
 pipes, pumps and tanks, and the weathered copper and rusted iron ones, are Create's own copper textures recoloured: they are kept as palettes in
-`tools/create_fluid_textures.json` (Create is MIT licensed). The electric pumps and the sodium-sulfur battery are
-Power Grid's own pump and Battery recoloured, kept the same way in `tools/powergrid_textures.json` (Create: Power
+`tools/create_fluid_textures.json` (Create is MIT licensed). The electric pumps and the sodium-sulfur and lead-acid
+batteries are Power Grid's own pump and Battery recoloured, kept the same way in `tools/powergrid_textures.json` (Create: Power
 Grid is Apache-2.0 licensed).
 
 The decorative blocks (catwalks to argon tubes) are written by `tools/gen_decor.py`, which `gen_assets.py` runs last,
@@ -595,6 +609,9 @@ src/main/java/com/mcremix/
   compat/       Immersive Weathering soot, Power Grid heater temperatures (looked up at runtime, no compile dependency),
                 JEI tabs (compiled against JEI's API, loaded only when JEI is installed), and installing the quest
                 book for FTB Quests (plain files, no compile dependency)
+  ores/         The real minerals, their ore blocks in every rock, and the ore bodies laid out by geology
+  metals/       Bronze tools (tin, lead, bronze and solder themselves are in registry/ModMetals)
+  battery/      The sodium-sulfur and lead-acid batteries
   ponder/       Ponder scenes and plugin
   client/       Renderers, Flywheel visuals, partial models, bellows particles and sounds
   mixin/        Kinetic limits, cold furnaces, the heat basins read, fitted bits and blades, Create taking machine
