@@ -3092,13 +3092,14 @@ def gen_power_grid_recipes():
         'ingredients': [item('powergrid:unetched_circuit'), {'fluid': 'mcremix:ferric_chloride', 'amount': 250}],
         'results': [item('powergrid:incomplete_circuit')]})
     # an integrated circuit is a silicon die (0.40.0, gen_powergrid) on copper leads, gold bond wires above and below
-    # it, cased in polyethylene; since 0.45.0 its leads are soldered to it (the solder card)
+    # it, cased in polyethylene; since 0.45.0 its leads are soldered to it (the solder card), two solder wire on top of
+    # the four leads
     power_grid_recipe('mechanical_crafting/integrated_circuit', {
         'type': 'create:mechanical_crafting', 'acceptMirrored': True,
         'key': {'C': {'tag': 'forge:wires/copper'}, 'G': item('minecraft:gold_nugget'),
                 'P': item('mcremix:polyethylene_pellets'), 'S': {'tag': 'forge:wires/solder'},
                 'W': item('mcremix:silicon_wafer')},
-        'pattern': [' PGP ', 'CSWSC', ' PGP '], 'result': item('powergrid:integrated_circuit')})
+        'pattern': [' PGP ', 'CCWCC', 'SPGPS'], 'result': item('powergrid:integrated_circuit')})
     casing, bakelite = item('powergrid:conductive_casing'), item('mcremix:bakelite')
     for name, parts in (('lv_switch', [item('minecraft:lever'), item('powergrid:pins')]),
                         ('mv_switch', [item('minecraft:lever'), {'tag': 'forge:plates/copper'}]),

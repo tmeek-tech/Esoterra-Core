@@ -153,10 +153,10 @@ enum Formation {
 		.columns().soft().depth(1, 2).size(12, 22, 0.6, 1.2, 8, 14).fill(0.5)),
 	/**
 	 * Lead and zinc: pods of galena with sphalerite through them, strung along a trend through limestone and stone, as
-	 * the two lie together in real deposits.
+	 * the two lie together in real deposits. They stop a block under the ground (no hints).
 	 */
 	LEAD_ZINC(new Spec(Shape.PODS, Pattern.SPECKS, Mineral.GALENA).accessory(Mineral.SPHALERITE, 0.35).cell(192)
-		.chance(0.5).y(-40, 64).size(10, 18, 0, 0, 0, 0).pods(3, 5, 4, 8).fill(0.55)),
+		.chance(0.5).y(-40, 64).below(1).size(10, 18, 0, 0, 0, 0).pods(3, 5, 4, 8).fill(0.55)),
 	/** The Deep Gardens' lead and zinc, in bigger pods through its limestone and ochrum. */
 	LEAD_ZINC_DEEP(new Spec(Shape.PODS, Pattern.SPECKS, Mineral.GALENA).accessory(Mineral.SPHALERITE, 0.35).cell(176)
 		.chance(0.6).y(-470, -300).stack(3).size(14, 24, 0, 0, 0, 0).pods(4, 6, 5, 10).fill(0.6)),

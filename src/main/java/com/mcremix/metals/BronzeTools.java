@@ -31,7 +31,7 @@ import net.minecraftforge.common.TierSortingRegistry;
 public final class BronzeTools {
 	public static final int USES = 200;
 	public static final float SPEED = 6f;
-	/** Half a heart short of iron's. */
+	/** Half a point (a quarter of a heart) short of iron's: the sword hits 5.5 to iron's 6. */
 	public static final float ATTACK = 1.5f;
 
 	/**

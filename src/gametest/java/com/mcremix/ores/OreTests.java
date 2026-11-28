@@ -280,6 +280,8 @@ public class OreTests {
 		int ground = 20, clipped = 0;
 		h.assertTrue(Formation.KIMBERLITE.spec.below == 4 && Formation.COAL.spec.below == 1
 			&& Formation.LAPIS.spec.below == 1, "pipes should stop 4 blocks under the ground, seams and lenses 1");
+		h.assertTrue(Formation.TIN_LODES.spec.below == 1 && Formation.LEAD_ZINC.spec.below == 1
+			&& Formation.GALENA_VEINS.spec.below == 1, "tin lodes, lead-zinc pods and galena veins should stop 1 under it");
 		for (Formation formation : Formation.values()) {
 			Spec s = formation.spec;
 			if (s.mode != Mode.HEIGHT)

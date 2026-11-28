@@ -1,7 +1,22 @@
 {
-  "conditions": [
+  "type": "create:crushing",
+  "ingredients": [
     {
-      "type": "forge:false"
+      "tag": "forge:ores/tin"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "mcremix:cassiterite"
+    },
+    {
+      "item": "mcremix:cassiterite",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
     }
   ]
 }

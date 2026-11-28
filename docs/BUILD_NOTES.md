@@ -4706,8 +4706,8 @@ the same (a formation's ordinal seeds its bodies):
 | --- | --- | --- |
 | `TIN_LODES` | steep veins (dip 65 to 90°) of cassiterite specks | y -48 to 48, a 208-block grid, a body in 65% of cells under the `ore_bodies/tin` biomes (hills, mountains, taiga, birch forests: granite country) and 25% elsewhere; they stop a block under the ground |
 | `TIN_LODES_DEEP` | longer, richer veins, stacked three high | the Blue Reaches, y -264 to -96, through its deepslate, tuff and asurine |
-| `STREAM_TIN` | a blanket of pebbles 1 to 2 blocks down | the sand and gravel under rivers (`ore_bodies/stream_tin`: `#minecraft:is_river`); planned anywhere, a body in 75% of a 64-block grid's cells as bog iron's, and drawn only in river columns, as black beach sand is drawn only on beach sand (`Spec.columns()`), since a river is too narrow to hold a body's centre |
-| `LEAD_ZINC` | strings of 3 to 5 galena pods with sphalerite through them (a third of the specks) | y -40 to 64, half of a 192-block grid's cells, through stone and the carbonate rocks |
+| `STREAM_TIN` | a blanket of pebbles 1 to 2 blocks down | the sand and gravel under rivers (`ore_bodies/stream_tin`: `#minecraft:is_river`); planned anywhere, a body in 75% of a 64-block grid's cells as bog iron's, and drawn only in river columns, as black beach sand is drawn only on beach sand (`Spec.columns()`), since a river is too narrow to hold a body's centre; only sand and gravel take it (`Spec.soft()`, new: `Body.place` leaves hard rock be), so the rock under a river bed stays bare (the dev server first showed twice as many cassiterite blocks in that rock as in the sand) |
+| `LEAD_ZINC` | strings of 3 to 5 galena pods with sphalerite through them (a third of the specks) | y -40 to 64, half of a 192-block grid's cells, through stone and the carbonate rocks, stopping a block under the ground (from the review) |
 | `LEAD_ZINC_DEEP` | bigger pods, stacked | the Deep Gardens, y -470 to -300, through its limestone, ochrum and deepslate |
 | `GALENA_VEINS` | steep thin veins of galena | y -56 to 40, 45% of a 208-block grid's cells, stopping a block under the ground |
 
@@ -4718,9 +4718,11 @@ change: its layers' rock is rock these ores are found in, and the bodies are dra
 takes its oxygen); galena roasts Hot into litharge giving off 100 mB of sulfur dioxide, as chalcopyrite does, and
 litharge fires Hot into a lead ingot. Neither is raw ore (`forge:raw_materials`), so neither melts in the crucible or
 crushes into metal; Create's crushing wheels crush their ore blocks into the mineral (and three quarters of another),
-as every ore. The ore blocks are `forge:ores/tin` and `forge:ores/lead`, so Create's own `crushing/tin_ore` and
-`crushing/lead_ore` (to crushed raw tin and lead, which only other mods wash) are off. Nothing makes raw tin or lead,
-so Create's `crushing/raw_tin` and `raw_lead` stay dead.
+as every ore. The ore blocks are `forge:ores/tin` and `forge:ores/lead`, and Create's own `crushing/tin_ore` and
+`crushing/lead_ore` crushed anything in those tags into crushed raw tin and lead, which only other mods wash: both are
+taken over (same ids, written by `gen_ores.py`) to crush any tin or lead ore, another mod's too, into cassiterite or
+galena, and serve as this mod's crushing of its own two (from the review: turned off, another mod's tin ore would not
+crush at all). Nothing makes raw tin or lead, so Create's `crushing/raw_tin` and `raw_lead` stay dead.
 
 **Metals** (`registry/ModMetals`, `fluids/MoltenMetal`, `tools/gen_metals.py`). Tin, lead and bronze ingots, nuggets
 and blocks (`forge:ingots/…`, `nuggets/…`, `storage_blocks/…`), lead sheets pressed from an ingot
@@ -4746,7 +4748,8 @@ the Coil Winder draws a bar into four solder wire (a processing time of 160, as 
 solder wire in Power Grid's resistor (four for one wire), both relays, the voltage gauge (and so the current gauge,
 converted from it), the multimeter, the diode and the static induction transistor; on the BJTs' lines a deployer
 solders the die into its can between the wafer and the gold bond wire; and `gen_assets.py`'s integrated circuit takes
-two, soldering its leads to the die.
+two at the ends of its four copper leads (`[' PGP ', 'CCWCC', 'SPGPS']`; the review caught a first pattern that put
+them in place of two leads).
 
 **The lead-acid battery** (the lead-acid card's pick; `battery/LeadAcidBatteryBlock`, `LeadAcidBatteryBlockEntity`,
 `registry/ModPowerGrid`). A `BatteryBlock` of this mod's own with its own spec, as the sodium-sulfur battery is, so it
@@ -4780,18 +4783,23 @@ tin lies, and the crucible's quest their heat and the new alloys.
 **Tests** (`TinLeadTests`, eight). `cassiteriteAndGalenaGoTheirOwnWaysToTinAndLead` mines cassiterite in granite with
 a flint pickaxe and stream tin in gravel and sand with a flint shovel, galena in limestone and deepslate, each into one
 of itself; checks the three firings, their heat and the sulfur dioxide; that neither mineral is raw ore or melts; that
-Create's tin and lead ore crushing is off; and that cassiterite ore is `forge:ores/tin`.
+Create's tin and lead ore crushing takes the forge tags and gives the minerals, with no second recipe of this mod's;
+and that cassiterite ore is `forge:ores/tin`.
 `tinAndLeadMeltOverACampfireAndJoinIntoSolder`: over a lit campfire a crucible melts a tin and a lead ingot into 90 mB
 each but not a bronze ingot, and joins 180 tin and 90 lead into 270 solder; bronze alloys Searing.
 `aBlockMoldOfSolderBreaksOutAsNineBars` (and tin's into a block). `bronzeIsFiredHotIntoToolsBetweenFlintAndIron`: the
 mix, its firing, the tier order, the uses, a bronze pickaxe mining galena and not gold quartz, and each tool's recipe
 and melting. `solderedPartsTakeSolderWire`: the eight recipes, the BJT lines and the Coil Winder.
+It also checks that the integrated circuit keeps four copper leads.
 `theLeadAcidBatteryHoldsTwicePowerGrids`: capacity, empty, voltage, resistance and the assembly line.
 `chargedPastFullItGassesAcidFog`: half a lot past full lets no fog but shows as gassing, the rest lets one fog loose
 over its top. `onALiveCircuitItChargesFromEmptyAndGassesOnlyPastFull`, on real circuits (a creative voltage source
 wired across each battery): an empty one on 14 V charges from empty, a full one on 14 V gasses and stays full, and a
 full one on 12 V gives charge back and does not. `CompanionTests.betterCombatKnowsFlintTools` also checks the bronze
-sword, axe and pickaxe.
+sword, axe and pickaxe. `OreTests.streamTinLiesOnlyInSandAndGravel`: a stream tin body takes gravel and sand and
+leaves stone, granite, deepslate, clay and water, while a tin lode takes granite;
+`OreTests.bodiesThatStopUnderTheGroundDo` also checks that tin lodes, lead-zinc pods and galena veins stop a block
+under the ground.
 
 **Known gaps.** Galena carries no silver (a follow-up, if silver is wanted). Chunks generated before 0.45.0 have no
 tin or lead. Another mod's own tin and lead ores still generate where that mod puts them, and machines from mods that

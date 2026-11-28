@@ -1134,10 +1134,14 @@ def tags():
     # as sphalerite is roasted first (its old zinc ore still crushes)
     G.disabled('create', 'smelting/zinc_ingot_from_ore')
     G.disabled('create', 'blasting/zinc_ingot_from_ore')
-    # Create crushes any tin or lead ore into its crushed raw tin or lead, which only other mods wash; cassiterite and
-    # galena ores crush into their minerals instead (recipes below), so those are off too
-    G.disabled('create', 'crushing/tin_ore')
-    G.disabled('create', 'crushing/lead_ore')
+    # Create crushes any tin or lead ore (forge:ores/tin, forge:ores/lead, which cassiterite's and galena's ores are)
+    # into its crushed raw tin or lead, which only other mods wash: those two recipes are taken over, so any tin or lead
+    # ore, another mod's too, crushes into cassiterite or galena as this mod's own do (recipes below)
+    for metal, mineral in (('tin', 'cassiterite'), ('lead', 'galena')):
+        G.write_json(G.data('create', 'recipes', 'crushing', f'{metal}_ore.json'), {
+            'type': 'create:crushing', 'ingredients': [{'tag': f'forge:ores/{metal}'}], 'processingTime': 250,
+            'results': [G.item(f'mcremix:{mineral}'), {'item': f'mcremix:{mineral}', 'chance': 0.75},
+                        {'item': 'create:experience_nugget', 'chance': 0.75}]})
 
 
 def firing(path, ingredient, result, heat, time, byproduct=None):
@@ -1181,8 +1185,11 @@ def recipes():
     G.recipe('splashing/ilmenite_sand', {
         'type': 'create:splashing', 'ingredients': [G.item('mcremix:ilmenite_sand')],
         'results': [G.item('mcremix:black_sand'), {'item': 'minecraft:sand', 'chance': 0.5}]})
-    # an ore block (as Silk Touch takes it) crushes into its mineral, more than mining gives, as Create's ores do
+    # an ore block (as Silk Touch takes it) crushes into its mineral, more than mining gives, as Create's ores do;
+    # cassiterite's and galena's are Create's own tin and lead ore crushing, taken over above
     for mineral, (_, drop, low, high, _) in MINERALS.items():
+        if mineral in ('cassiterite', 'galena'):
+            continue
         G.recipe(f'crushing/{mineral}_ore', {
             'type': 'create:crushing', 'ingredients': [{'tag': f'mcremix:ores/{mineral}'}], 'processingTime': 250,
             'results': [G.item(drop, high), {'item': drop, 'chance': 0.75},

@@ -20,8 +20,8 @@
   },
   "pattern": [
     " PGP ",
-    "CSWSC",
-    " PGP "
+    "CCWCC",
+    "SPGPS"
   ],
   "result": {
     "item": "powergrid:integrated_circuit"

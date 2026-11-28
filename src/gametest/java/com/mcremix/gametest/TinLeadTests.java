@@ -10,6 +10,7 @@ import static com.mcremix.gametest.PowerGridRecipeTests.takes;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.patryk3211.powergrid.collections.ModdedItems;
 import org.patryk3211.powergrid.electricity.battery.SimpleBatterySpec;
 
 import com.mcremix.McRemix;
@@ -33,6 +34,7 @@ import com.mcremix.registry.ModMetals;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModPowerGrid;
 import com.simibubi.create.content.kinetics.deployer.DeployerApplicationRecipe;
+import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import com.simibubi.create.content.processing.sequenced.SequencedRecipe;
 
@@ -55,6 +57,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.TierSortingRegistry;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Tin and lead (0.45.0), on the cards' picks: cassiterite and galena mined and smelted their own ways, both metals
@@ -69,7 +72,7 @@ public class TinLeadTests {
 	 * Cassiterite and galena break with a flint pickaxe into themselves, and stream tin in river gravel and sand with a
 	 * flint shovel. Cassiterite fires Hot straight into tin, an oxide as malachite is; galena roasts Hot into litharge,
 	 * giving off sulfur dioxide, and litharge fires Hot into lead. Neither is raw ore, so neither melts or crushes
-	 * straight into metal, and Create's own crushing of tin and lead ores is off.
+	 * straight into metal, and Create's crushing of any tin or lead ore, another mod's too, gives the mineral.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void cassiteriteAndGalenaGoTheirOwnWaysToTinAndLead(GameTestHelper h) {
@@ -99,9 +102,18 @@ public class TinLeadTests {
 				ore + " should not melt straight into metal");
 		}
 		var recipes = h.getLevel().getRecipeManager();
-		for (String path : List.of("crushing/tin_ore", "crushing/lead_ore"))
-			h.assertTrue(recipes.byKey(new ResourceLocation("create", path)).isEmpty(),
-				"Create's " + path + " should be off: the ores crush into their own minerals");
+		record Crush(String metal, Block ore, Item mineral) {}
+		for (Crush crush : List.of(new Crush("tin", ModOres.ore(Mineral.CASSITERITE, Host.GRANITE), ModOres.CASSITERITE.get()),
+			new Crush("lead", ModOres.ore(Mineral.GALENA, Host.LIMESTONE), ModOres.GALENA.get()))) {
+			Recipe<?> recipe = recipes.byKey(new ResourceLocation("create", "crushing/" + crush.metal() + "_ore")).orElse(null);
+			h.assertTrue(recipe instanceof ProcessingRecipe<?> crushing
+				&& crushing.getIngredients().get(0).toJson().toString().contains("forge:ores/" + crush.metal())
+				&& crushing.getIngredients().get(0).test(new ItemStack(crush.ore()))
+				&& crushing.getRollableResults().get(0).getStack().is(crush.mineral()),
+				"Create's crushing of any " + crush.metal() + " ore, " + crush.ore() + " too, should give " + crush.mineral());
+			h.assertTrue(recipes.byKey(McRemix.asResource("crushing/" + ForgeRegistries.ITEMS.getKey(crush.mineral()).getPath()
+				+ "_ore")).isEmpty(), "its ores should have no second crushing recipe");
+		}
 		h.assertTrue(new ItemStack(ModOres.ore(Mineral.CASSITERITE, Host.STONE)).is(
 			ItemTags.create(new ResourceLocation("forge", "ores/tin"))), "cassiterite ore should count as tin ore");
 		h.succeed();
@@ -216,6 +228,9 @@ public class TinLeadTests {
 		for (String path : List.of("crafting/resistor", "crafting/relay", "crafting/relay_dpdt", "crafting/voltage_gauge",
 			"crafting/multimeter", "crafting/diode", "crafting/vfet", "mechanical_crafting/integrated_circuit"))
 			h.assertTrue(takes(recipe(h, path), wire), "Power Grid's " + path + " should take solder wire");
+		ItemStack copper = ModdedItems.WIRE.asStack();
+		h.assertTrue(recipe(h, "mechanical_crafting/integrated_circuit").getIngredients().stream()
+			.filter(i -> i.test(copper)).count() == 4, "the integrated circuit should keep its four copper leads");
 		for (String bjt : List.of("bjt_npn", "bjt_pnp")) {
 			List<SequencedRecipe<?>> steps = ((SequencedAssemblyRecipe) recipe(h, "sequenced_assembly/" + bjt))
 				.getSequence();
