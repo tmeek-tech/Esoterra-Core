@@ -3,7 +3,7 @@
 A Forge 1.20.1 overhaul built on Create. It remixes vanilla progression around flint tools knapped on stone and bronze ones before iron, bread from the millstone, real ores in big ore bodies that match the rock round them, tin and lead among them, one shared heat scale, shafts and
 cogs that need supports to hold them, in materials that weather, steel that runs to 512 RPM, machines in every
 metal, drills and saws fitted with tool tiers, pipes and tanks in every metal rated for heat, a crucible that melts and pours metal,
-electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine, abandoned villages, eight new dye colours, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
+electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine, a rocket that flies to the moon, abandoned villages, eight new dye colours, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
 
 | | |
 |---|---|
@@ -462,6 +462,19 @@ lanterns), weeps a little in hot sun. **Argon tubes** glow violet on a Power Gri
 end. A Spout soaks bare timber in creosote from the glass lab's still (250 mB a stripped log, 100 a plank) into
 creosote timber; argon tubes are creative only until argon can be made.
 
+**The rocket and the moon.** Glue a **Rocket Engine**, tanks of kerosene and **liquid oxygen** (liquefied from the air
+column's oxygen, as liquid air is), a Create seat and a **Flight Computer** together, sit in and use the computer: it
+counts down ten seconds, lights the engines at three and lifts off at zero. Goggles on the computer say whether the
+rocket can make the trip and what's stopping it. It weighs every block, gives each engine 600 kN of thrust and works
+out what the fuel aboard is worth against the 6,000 m/s the moon takes (1,500 home), so build light: one engine and
+about 26 buckets of fuel take a small rocket there and back. It climbs until the sky goes black, crosses over and lands
+on its engines over the same spot, turning back into blocks. Launch from stone, concrete or steel: the exhaust scorches
+grass and sets wood alight. The **moon** is a world of its own, reached only by rocket: bright anorthosite highlands and
+dark basalt plains, craters with ice in the oldest floors, footprints in the dust, and Earth hanging in a black sky
+through its phases. Things fall at a sixth of Earth's gravity and you jump three times as high. There's no air, so wear
+Create's diving helmet and a backtank, which a Spout fills from a bucket of oxygen or air (900 seconds of breath);
+nothing burns but a Steel Furnace fed oxygen, and water boils away. Going home is the same again, on fuel brought out.
+
 **Enchanting and XP** are left vanilla for now, while they are redesigned together.
 
 **Ponder.** Every new interaction has a Ponder scene (hold W over the item): knapping flint, furnace basics, heating from below,
@@ -470,7 +483,7 @@ supports, speed controllers as supports, brackets, casings in every material, wo
 every wood, gearbox materials, clutch and gearshift materials, chain drive materials, machine materials, drill bits, saw blades, the crucible, drawing off tar and wood spirit, the glass lab still and bench, the steel column, reflux and the inline condenser, oil pockets, the diesel engine, cracking naphtha,
 pressing Bakelite, the heat sink, the Electrolyser on a basin and on a vat, lighting a furnace with a Spark Plug, the
 Steel Furnace, mixing in a vat, the Pressurizer, steam engines in every boiler metal, friction heat in aluminium, cooling with water and coolant, titanium's
-heat, colours and burning, and the Arc Furnace. Every metal's machines and every wood's movers also get Create's
+heat, colours and burning, the Arc Furnace, and flying to the moon. Every metal's machines and every wood's movers also get Create's
 own scenes for them. Any scene can be paused, with the button beside Replay or the forward key (W), and a scene
 opened by holding W starts playing.
 
@@ -484,11 +497,11 @@ speed and heat. Boiling and Arc Furnace tabs show what a heated basin boils down
 with the energy it takes, a Casting tab every molten metal poured into a sand mold, and a Cooling Hot Cuts tab what a steel condenser cools at what rate. Every one of these tabs is laid out like Create's basin pages, with the machine drawn at
 work in the middle, over a campfire, lava or a blaze burner when it needs heat, and a bar giving the heat, time, speed,
 charge or energy, with a slot on its end cycling through what heats it that hot. Every metal's machines join Create's tabs for their machine. Information pages explain the Water
-Cooler, the Radiator and warm water, cold water, coolant and hot coolant. Vanilla's furnace, smoker, blast furnace and fuel tabs are hidden while they are
+Cooler, the Radiator and warm water, cold water, coolant, hot coolant and liquid oxygen. Vanilla's furnace, smoker, blast furnace and fuel tabs are hidden while they are
 cold.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 137 quests in 15 chapters, from the first fire to the dye works, with
+time it starts, unless a book is already there: 149 quests in 16 chapters, from the first fire to the moon, with
 the ruins and the decor blocks as side roads. Each quest names a goal, an item in hand or a block seen working, and
 explains why it matters and the rule behind it, pointing to JEI and Ponder for the rest. It never gives a layout or a
 recipe, so how each step is built is yours to work out. Quests give no rewards, and every quest shows from the start,
@@ -612,8 +625,10 @@ src/main/java/com/mcremix/
   ores/         The real minerals, their ore blocks in every rock, and the ore bodies laid out by geology
   metals/       Bronze tools (tin, lead, bronze and solder themselves are in registry/ModMetals)
   battery/      The sodium-sulfur and lead-acid batteries
+  rocket/       The Rocket Engine and Flight Computer, the rocket's mass, sums, checks and flight, and its exhaust
+  moon/         The moon: its terrain, regolith, gravity, air, fire and backtank filling
   ponder/       Ponder scenes and plugin
-  client/       Renderers, Flywheel visuals, partial models, bellows particles and sounds
+  client/       Renderers, Flywheel visuals, partial models, bellows particles and sounds, the moon's sky and air bar
   mixin/        Kinetic limits, cold furnaces, the heat basins read, fitted bits and blades, Create taking machine
                 tiers and wooden movers for its own and drawing them, the drill and
                 saw goggle lines, the random tick every block's weathering passes through, and the hooks into Create's

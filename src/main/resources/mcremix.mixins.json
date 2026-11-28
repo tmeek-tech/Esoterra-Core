@@ -74,6 +74,7 @@
     "ThrowableProjectileMixin",
     "TropicalFishMixin",
     "WhistleBlockEntityMixin",
+    "WorldDimensionsMixin",
     "WorldGenRegionMixin",
     "WrenchableDirectionalBlockMixin"
   ],

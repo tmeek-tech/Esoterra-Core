@@ -527,6 +527,22 @@ Taran's ask of 2026-11-28, "Can you add tin and lead as their real ores and also
 
 Known gaps: galena carries no silver (a follow-up); chunks generated before 0.45.0 have no tin or lead; and a lead-acid battery fogs by the charge pushed into it, not by its temperature.
 
+### The rocket and the moon (0.46.0)
+
+Taran's ask of 2026-11-28, "Can you add a rocket that lets you fly to the moon?". The design is in the shared design folder (`rocket-moon.md`, its numbers in `rocket-moon-build-numbers.md`). Nine cards went to Taran that evening, and this version is built on Claude's pick for each while they wait, each noted below.
+
+- **A rocket built from blocks** (card 1; pick: a Create contraption). Everything glued to a **Flight Computer** flies as one: at least one **Rocket Engine** (a copper chamber and turbopump over a steel bell, two blocks tall, made on Mechanical Crafters), tanks of fuel anywhere in it, a seat with a player in it, and open sky over it. Any size of rocket, any tanks, any decoration: it all has to be lifted.
+- **Kerosene and liquid oxygen** (card 2; pick: these two). Kerosene is the crude oil cut. Liquid oxygen comes out of the liquefier as liquid air does, from the air column's oxygen, and is cryogenic as liquid air is. An engine burns 2.56 parts of oxygen to one of kerosene by mass, nearly two to one by volume.
+- **Real sums** (card 3; pick: real). 600 kN an engine and 2,900 m/s of exhaust speed, and every block weighed (`data/mcremix/rocket_mass`, else guessed from its sound and shape): a block of iron is nearly 8 tonnes, an aluminium tank 50 kg. The moon takes 6,000 m/s and coming home 1,500. The computer flies the whole trip in advance with the flight's own code, so a rocket it passes gets there. One engine and about 26 buckets of fuel take a light rocket there and back.
+- **It flies itself** (card 4). Use the computer from the seat, or give it a redstone signal, and it counts down ten seconds, checking the rocket twice a second. The engines light at three and it lets go at zero. It climbs until the sky goes black, crosses over out of sight, comes down on its engines over the same spot in the other world, and turns back into blocks.
+- **It won't go if it can't make it** (card 5; pick: it won't launch, and says why). Goggles on the computer say "Ready for the moon", or each thing stopping it: no engine, nobody aboard, an engine firing into the rocket, aluminium beside an engine, something overhead, too heavy to lift, not enough fuel, or a landing too hard to live through. Fuel that can't burn for want of the other, and a trip out with no way home, are warnings only.
+- **The moon** (card 8; pick: its real rock). Bright anorthosite highlands, dark basalt plains with ilmenite a few blocks down, craters in three sizes with ice under the oldest floors, footprints in the regolith, and Earth hanging in a black sky through its phases.
+- **Vacuum** (card 6; pick: Create's diving helmet and backtank. Card 7; pick: nothing burns and water boils away). A sixth of Earth's gravity for everything that falls. No air, so a helmet breathes from a backtank as under water, and a Spout fills a backtank from a bucket of oxygen or air. No fire, but a Steel Furnace burns on oxygen piped in. Water boils away. A world with the moon in it isn't "experimental" to vanilla.
+- **Coming home** (card 9; pick: the same rocket, on fuel you bring). Sit in and count down again: leaving the moon takes a quarter of the delta-v, and nothing on the moon makes fuel yet.
+- **Quests.** A chapter, The Moon, of seven quests (149 in all).
+
+Known gaps: one stage only; nothing is simulated between Earth and the moon; nothing on the moon makes fuel; a rocket landing where something was built since it left sets down on top of it.
+
 ## Progression outline
 
 1. **Hearth age.** The first tools are flint, knapped on stone, since wooden and stone ones are gone (0.41.0). Campfires cook food (the only early cooking); bread waits for a millstone to grind its flour. The **Furnace** (crafted exactly like vanilla's, from eight cobblestone) replaces vanilla's: it has vanilla's furnace textures, but its front is cut open and it has no menu. Click things into its upper chamber and fuel into its low firebox; you see them sit on the grate, glow, and wait to be taken out. Wood fuel only reaches Warm: enough for charcoal from logs, bricks from clay, terracotta, drying sponges, cactus and sea pickle dyes.

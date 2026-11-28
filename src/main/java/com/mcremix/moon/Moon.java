@@ -8,6 +8,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.dimension.LevelStem;
 
 /**
  * The moon (0.46.0): a dimension of its own, reached only by rocket. Everything on it falls at a sixth of Earth's
@@ -17,6 +18,8 @@ public final class Moon {
 	private Moon() {}
 
 	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, McRemix.asResource("moon"));
+	/** The moon as one of the world's dimensions, as its save lists them. */
+	public static final ResourceKey<LevelStem> STEM = ResourceKey.create(Registries.LEVEL_STEM, LEVEL.location());
 	/** Running out of air where there is none to breathe. */
 	public static final ResourceKey<DamageType> VACUUM = ResourceKey.create(Registries.DAMAGE_TYPE,
 		McRemix.asResource("vacuum"));
