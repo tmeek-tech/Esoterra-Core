@@ -33,6 +33,14 @@ does. Each look is drawn with as much mineral as the first, in other places, on 
 and deepslate mirrored on two of the four as vanilla mirrors them, and Create's natural stones on their own four
 textures. The first look is each block's 0.44.0 texture, except coal's, whose seam now meets every block's sides at the
 same rows so that any look joins any other into one layer.
+
+0.45.0 (Taran's ask: tin and lead as their real ores, and uses for them): cassiterite, tin's ore, as squat dark brown
+crystals in steep lodes in and round granite, and as stream tin's rounded pebbles in the sand and gravel under some
+rivers (sand is a rock an ore sits in now); galena, lead's ore, as lead-grey cubes in pods with sphalerite through
+limestone and in veins of its own. Cassiterite fires Hot into tin. Galena is a sulfide, so it is roasted Hot into
+litharge, giving off sulfur dioxide, and the litharge fires Hot into lead. Neither is raw ore: cassiterite does not melt
+into tin unless the fire's carbon takes its oxygen, so the crucible does not melt it, and Create's own crushing of tin
+and lead ores (keyed on forge:ores/tin and forge:ores/lead, which these are) is off for this mod's crushing of them.
 """
 import math
 import os
@@ -87,7 +95,7 @@ def read_minerals():
 
 HOSTS = read_hosts()
 MINERALS = read_minerals()
-assert len(HOSTS) == 32 and len(MINERALS) == 14, (len(HOSTS), len(MINERALS))
+assert len(HOSTS) == 33 and len(MINERALS) == 16, (len(HOSTS), len(MINERALS))
 
 
 def block_id(mineral, host):
@@ -100,7 +108,7 @@ def ore_blocks(mineral=None):
 
 # the minerals that are items of their own (sulfur's is the sulfur works' item)
 ITEMS = ['bog_iron', 'hematite', 'magnetite', 'malachite', 'chalcopyrite', 'copper_matte', 'native_copper',
-         'sphalerite', 'zinc_calcine', 'gold_quartz', 'ilmenite', 'pyrite']
+         'sphalerite', 'zinc_calcine', 'gold_quartz', 'ilmenite', 'pyrite', 'cassiterite', 'galena', 'litharge']
 OWN_ROCKS = ['bauxite_ore', 'rock_salt', 'ilmenite_sand', 'kimberlite']
 # how many looks each ore block and own rock has, one picked at random for each block
 VARIANTS = 4
@@ -174,6 +182,11 @@ PAL = {
     'diamond': [(120, 172, 178), (170, 218, 222), (214, 242, 244), (252, 255, 255)],
     'kimberlite': [(54, 64, 66), (66, 78, 79), (80, 93, 92), (96, 108, 104)],
     'olivine': [(82, 106, 74), (102, 128, 86)],
+    # tin's ore is a dark brown with an adamantine shine; lead's a bright bluish lead-grey; litharge, roasted galena,
+    # a yellow-orange
+    'cassiterite': [(54, 40, 34), (76, 56, 46), (102, 76, 62), (140, 110, 92), (234, 226, 214)],
+    'galena': [(62, 64, 74), (80, 83, 94), (112, 116, 128), (178, 182, 194), (238, 241, 248)],
+    'litharge': [(150, 88, 30), (192, 124, 46), (222, 164, 72), (242, 200, 116)],
 }
 
 
@@ -601,10 +614,65 @@ def draw_diamond(face, rng, host):
             face.shade_rock(x + 1, y + 1, 0.78)
 
 
+def draw_cassiterite(face, rng, host):
+    """Cassiterite: squat dark brown crystals, short prisms with pointed ends (one a kneed twin), lit on the facets turned
+    to the light, an adamantine glint on each; in sand and gravel, stream tin's pebbles, worn round by the river."""
+    pal = PAL['cassiterite']
+    if HOSTS[host][2]:
+        for _ in range(rng.randint(5, 6)):
+            r = rng.choice((0.9, 1.2, 1.5))
+            cells = place(face, rng, lambda x, y: disc(x + 0.5, y + 0.5, r) | disc(x + 1.0, y + 0.9, r * 0.8))
+            if cells:
+                face.grain(cells, pal, base=1, glint=min(cells, key=lambda c: (c[0] + c[1], c[1])), shadow=0.76)
+        return
+    shapes = (((1, 0), (0, 1), (1, 1), (2, 1), (0, 2), (1, 2), (2, 2), (1, 3)),
+              ((0, 0), (1, 0), (0, 1), (1, 1), (2, 1), (1, 2)),
+              ((1, 0), (0, 1), (1, 1), (0, 2), (1, 2), (2, 2), (1, 3), (2, 3)),
+              ((0, 0), (0, 1), (1, 1), (1, 2), (2, 2), (2, 3)))
+    for _ in range(rng.randint(4, 5)):
+        shape = rng.choice(shapes)
+        cells = place(face, rng, lambda x, y: {(x + a, y + b) for a, b in shape})
+        if cells:
+            face.grain(cells, pal, base=1, glint=min(cells, key=lambda c: (c[1], c[0])), shadow=0.7)
+
+
+def draw_galena(face, rng, host):
+    """Galena: lead-grey cubes as bright as fresh-cut metal, lit along their top and left edges, their top left corner
+    glinting; a big one broken in a step along its cleavage, the step's edge catching the light."""
+    pal = PAL['galena']
+    for _ in range(rng.randint(3, 4)):
+        w, h = rng.choice(((2, 2), (3, 3), (3, 3), (4, 3), (3, 4), (4, 4)))
+        cells = place(face, rng, lambda x, y: {(x + a, y + b) for a in range(w) for b in range(h)})
+        if not cells:
+            continue
+        x0, y0 = min(cells)
+        for (x, y) in cells:
+            a, b = x - x0, y - y0
+            i = 2
+            if a == 0 or b == 0:
+                i = 3
+            if a == w - 1 or b == h - 1:
+                i = 1
+            if (a, b) in ((0, h - 1), (w - 1, 0)):
+                i = 2
+            if (a, b) == (w - 1, h - 1):
+                i = 0
+            face.put(x, y, pal[i])
+        face.put(x0, y0, pal[4])
+        if w >= 4:
+            # a cleavage step across its face: a lit edge, shadowed under it
+            for b in range(1, h - 1):
+                face.put(x0 + 2, y0 + b, pal[3])
+                face.put(x0 + 3, y0 + b, pal[1]) if x0 + 3 < x0 + w - 1 else None
+        for (x, y) in cells:
+            face.shade_rock(x + 1, y + 1, 0.72)
+
+
 DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_magnetite,
         'malachite': draw_malachite, 'chalcopyrite': draw_chalcopyrite, 'native_copper': draw_native_copper,
         'sphalerite': draw_sphalerite, 'gold_quartz': draw_gold_quartz, 'ilmenite': draw_ilmenite,
-        'pyrite': draw_pyrite, 'sulfur': draw_sulfur, 'lapis': draw_lapis, 'diamond': draw_diamond}
+        'pyrite': draw_pyrite, 'sulfur': draw_sulfur, 'lapis': draw_lapis, 'diamond': draw_diamond,
+        'cassiterite': draw_cassiterite, 'galena': draw_galena}
 
 
 def ore_faces(mineral, host, k=0):
@@ -819,6 +887,56 @@ def item_texture(name):
                 if n not in mask and 0 <= n[0] < 16 and 0 <= n[1] < 16:
                     px[n] = (30, 14, 4, 255)
         return img
+    if name == 'cassiterite':
+        # a squat dark brown crystal: a short prism with a pyramid on top, its left facets lit, an adamantine glint
+        pal = PAL['cassiterite']
+        faces = (((8, 1), (8, 6), (3, 5)), ((3, 5), (8, 6), (8, 14), (3, 12)), ((8, 1), (13, 5), (8, 6)),
+                 ((8, 6), (13, 5), (13, 12), (8, 14)))
+        for y in range(16):
+            for x in range(16):
+                for n, poly in enumerate(faces):
+                    if inside(poly, x + 0.5, y + 0.5):
+                        px[x, y] = pal[(3, 2, 2, 1)[n]] + (255,)
+                        break
+        # the prism's front edge catches the light, and the pyramid's edges meet it
+        for y in range(6, 14):
+            px[8, y] = pal[3] + (255,)
+        for y in range(2, 6):
+            px[8, y] = pal[3] + (255,)
+        for (x, y) in ((6, 3), (7, 3), (5, 4)):
+            px[x, y] = pal[4] + (255,)
+        mask = {(x, y) for x in range(16) for y in range(16) if px[x, y][3]}
+        for (x, y) in mask:
+            for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + d[0], y + d[1])
+                if n not in mask and 0 <= n[0] < 16 and 0 <= n[1] < 16:
+                    px[n] = (34, 24, 20, 255)
+        return img
+    if name == 'galena':
+        # a lead-grey cube seen from above a corner, as pyrite's is, bright as fresh metal, a cleavage step across its
+        # left side catching the light
+        pal = PAL['galena']
+        faces = (((8, 2), (14, 5), (8, 8), (2, 5)), ((2, 5), (8, 8), (8, 14), (2, 11)),
+                 ((8, 8), (14, 5), (14, 11), (8, 14)))
+        for y in range(16):
+            for x in range(16):
+                for n, poly in enumerate(faces):
+                    if inside(poly, x + 0.5, y + 0.5):
+                        px[x, y] = pal[(3, 2, 1)[n]] + (255,)
+                        break
+        for y in range(8, 14):
+            px[8, y] = pal[3] + (255,)
+        for x in range(3, 8):
+            px[x, 8 + (x - 3) // 2] = pal[3] + (255,)
+        for (x, y) in ((5, 4), (6, 4), (7, 3)):
+            px[x, y] = pal[4] + (255,)
+        mask = {(x, y) for x in range(16) for y in range(16) if px[x, y][3]}
+        for (x, y) in mask:
+            for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + d[0], y + d[1])
+                if n not in mask and 0 <= n[0] < 16 and 0 <= n[1] < 16:
+                    px[n] = (40, 42, 50, 255)
+        return img
     if name == 'native_copper':
         # a branching nugget of copper
         pal = PAL['native_copper']
@@ -835,7 +953,8 @@ def item_texture(name):
         return img
     pal = {'bog_iron': PAL['bog_iron'], 'hematite': PAL['hematite_grey'], 'malachite': PAL['malachite'],
            'chalcopyrite': PAL['chalcopyrite'], 'copper_matte': PAL['copper_matte'],
-           'zinc_calcine': PAL['zinc_calcine'], 'gold_quartz': PAL['quartz'], 'ilmenite': PAL['ilmenite']}[name]
+           'zinc_calcine': PAL['zinc_calcine'], 'gold_quartz': PAL['quartz'], 'ilmenite': PAL['ilmenite'],
+           'litharge': PAL['litharge']}[name]
     mask = lump_mask(rng)
     shade_lump(img, mask, pal, rng)
     spots = sorted(mask)
@@ -869,6 +988,10 @@ def item_texture(name):
     elif name == 'bog_iron':
         for (x, y) in rng.sample(spots, 6):
             px[x, y] = PAL['bog_iron'][0] + (255,)
+    elif name == 'litharge':
+        # scaly, flecked with the red of minium where it roasted longest
+        for (x, y) in rng.sample(spots, 6):
+            px[x, y] = (186, 70, 40, 255)
     return img
 
 
@@ -960,8 +1083,9 @@ def loot():
 METAL = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper',
          'chalcopyrite': 'copper', 'native_copper': 'copper', 'sphalerite': 'zinc', 'gold_quartz': 'gold',
          'ilmenite': 'titanium', 'pyrite': 'sulfur', 'sulfur': 'sulfur', 'coal': 'coal', 'lapis': 'lapis',
-         'diamond': 'diamond'}
-# the minerals that are raw ore as vanilla's raw iron, copper and gold are: Create crushes them, the crucible melts them
+         'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead'}
+# the minerals that are raw ore as vanilla's raw iron, copper and gold are: Create crushes them, the crucible melts them.
+# Not cassiterite: tin melts Warm, but its ore only gives it up when the fire's carbon takes its oxygen
 RAW = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper', 'native_copper': 'copper',
        'gold_quartz': 'gold'}
 
@@ -1010,6 +1134,14 @@ def tags():
     # as sphalerite is roasted first (its old zinc ore still crushes)
     G.disabled('create', 'smelting/zinc_ingot_from_ore')
     G.disabled('create', 'blasting/zinc_ingot_from_ore')
+    # Create crushes any tin or lead ore (forge:ores/tin, forge:ores/lead, which cassiterite's and galena's ores are)
+    # into its crushed raw tin or lead, which only other mods wash: those two recipes are taken over, so any tin or lead
+    # ore, another mod's too, crushes into cassiterite or galena as this mod's own do (recipes below)
+    for metal, mineral in (('tin', 'cassiterite'), ('lead', 'galena')):
+        G.write_json(G.data('create', 'recipes', 'crushing', f'{metal}_ore.json'), {
+            'type': 'create:crushing', 'ingredients': [{'tag': f'forge:ores/{metal}'}], 'processingTime': 250,
+            'results': [G.item(f'mcremix:{mineral}'), {'item': f'mcremix:{mineral}', 'chance': 0.75},
+                        {'item': 'create:experience_nugget', 'chance': 0.75}]})
 
 
 def firing(path, ingredient, result, heat, time, byproduct=None):
@@ -1041,6 +1173,11 @@ def recipes():
     firing('zinc_ingot_from_zinc_calcine', 'mcremix:zinc_calcine', 'create:zinc_ingot', 'searing', 200)
     # gold: fired out of its quartz, or crushed (raw gold's recipe, by its tag)
     firing('gold_ingot_from_gold_quartz', 'mcremix:gold_quartz', 'minecraft:gold_ingot', 'hot', 200)
+    # tin: cassiterite fired Hot, the fire's carbon taking its oxygen (0.45.0)
+    firing('tin_ingot_from_cassiterite', 'mcremix:cassiterite', 'mcremix:tin_ingot', 'hot', 200)
+    # lead: galena roasted to litharge, giving off sulfur dioxide, and the litharge fired Hot into lead
+    firing('litharge', 'mcremix:galena', 'mcremix:litharge', 'hot', 200, (SO2, 100))
+    firing('lead_ingot_from_litharge', 'mcremix:litharge', 'mcremix:lead_ingot', 'hot', 200)
     # titanium: ilmenite crushed is black sand, which the electromagnet already sorts
     G.recipe('crushing/black_sand_from_ilmenite', {
         'type': 'create:crushing', 'ingredients': [G.item('mcremix:ilmenite')], 'processingTime': 200,
@@ -1048,8 +1185,11 @@ def recipes():
     G.recipe('splashing/ilmenite_sand', {
         'type': 'create:splashing', 'ingredients': [G.item('mcremix:ilmenite_sand')],
         'results': [G.item('mcremix:black_sand'), {'item': 'minecraft:sand', 'chance': 0.5}]})
-    # an ore block (as Silk Touch takes it) crushes into its mineral, more than mining gives, as Create's ores do
+    # an ore block (as Silk Touch takes it) crushes into its mineral, more than mining gives, as Create's ores do;
+    # cassiterite's and galena's are Create's own tin and lead ore crushing, taken over above
     for mineral, (_, drop, low, high, _) in MINERALS.items():
+        if mineral in ('cassiterite', 'galena'):
+            continue
         G.recipe(f'crushing/{mineral}_ore', {
             'type': 'create:crushing', 'ingredients': [{'tag': f'mcremix:ores/{mineral}'}], 'processingTime': 250,
             'results': [G.item(drop, high), {'item': drop, 'chance': 0.75},
@@ -1096,6 +1236,12 @@ BODY_BIOMES = {
     'lapis': ['#minecraft:is_mountain', '#minecraft:is_hill', 'minecraft:meadow', 'minecraft:cherry_grove',
               {'id': '#forge:is_mountain', 'required': False}, {'id': '#forge:is_peak', 'required': False},
               {'id': '#forge:is_slope', 'required': False}],
+    # tin's granite: hills, mountains and the cold uplands, and the birch forests WWOO lays granite under (0.45.0)
+    'tin': ['#minecraft:is_mountain', '#minecraft:is_hill', '#minecraft:is_taiga', 'minecraft:birch_forest',
+            'minecraft:old_growth_birch_forest', {'id': '#forge:is_mountain', 'required': False},
+            {'id': '#forge:is_peak', 'required': False}, {'id': '#forge:is_slope', 'required': False}],
+    # stream tin: under rivers, every column of it
+    'stream_tin': ['#minecraft:is_river'],
 }
 
 # vanilla's iron, copper and gold ores in the overworld, and Create's zinc: the real minerals replace them (Taran's card)
@@ -1129,7 +1275,8 @@ def worldgen():
 MINERAL_NAMES = {'bog_iron': 'Bog Iron', 'hematite': 'Hematite', 'magnetite': 'Magnetite', 'malachite': 'Malachite',
                  'chalcopyrite': 'Chalcopyrite', 'native_copper': 'Native Copper', 'sphalerite': 'Sphalerite',
                  'gold_quartz': 'Gold Quartz', 'ilmenite': 'Ilmenite', 'pyrite': 'Pyrite', 'sulfur': 'Sulfur',
-                 'coal': 'Coal', 'lapis': 'Lapis Lazuli', 'diamond': 'Diamond'}
+                 'coal': 'Coal', 'lapis': 'Lapis Lazuli', 'diamond': 'Diamond', 'cassiterite': 'Cassiterite',
+                 'galena': 'Galena'}
 # what an ore block of a mineral is called after the rock's name: a block of a coal seam is a coal seam
 ORE_NOUN = {'coal': 'Coal Seam'}
 
@@ -1154,6 +1301,11 @@ SUMMARIES = {
     'ilmenite': 'Black titanium ore, in seams deep in _deepslate_ and _basalt_. Crushed, it is _black sand_.',
     'pyrite': ('_Fool\'s gold_, scattered through the rock. _Roasted Hot_ it turns to _hematite_, giving off '
                '_sulfur dioxide_.'),
+    'cassiterite': ("Tin's ore, dark and heavy: in steep lodes round _granite_, and as pebbles in the sand and gravel "
+                    'under some _rivers_. _Fire_ it _Hot_ into tin.'),
+    'galena': ("Lead's ore, in grey cubes: in pods with _zinc_ through _limestone_, and in veins. _Roast_ it _Hot_ into "
+               '_litharge_, giving off _sulfur dioxide_.'),
+    'litharge': 'Roasted galena. _Fired Hot_, the fire\'s carbon takes its oxygen and leaves _lead_.',
 }
 
 

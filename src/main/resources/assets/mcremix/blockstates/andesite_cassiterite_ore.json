@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "mcremix:block/andesite_cassiterite_ore"
+      },
+      {
+        "model": "mcremix:block/andesite_cassiterite_ore_1"
+      },
+      {
+        "model": "mcremix:block/andesite_cassiterite_ore_2"
+      },
+      {
+        "model": "mcremix:block/andesite_cassiterite_ore_3"
+      }
+    ]
+  }
+}

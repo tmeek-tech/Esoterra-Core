@@ -1,0 +1,10 @@
+{
+  "type": "mcremix:melting",
+  "ingredient": {
+    "tag": "forge:ingots/bronze"
+  },
+  "result": {
+    "fluid": "mcremix:molten_bronze",
+    "amount": 90
+  }
+}

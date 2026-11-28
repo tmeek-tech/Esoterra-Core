@@ -1,0 +1,16 @@
+{
+  "type": "mcremix:coiling",
+  "processingTime": 160,
+  "colour": "#c5c9cb",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/solder"
+    }
+  ],
+  "results": [
+    {
+      "item": "mcremix:solder_wire",
+      "count": 4
+    }
+  ]
+}

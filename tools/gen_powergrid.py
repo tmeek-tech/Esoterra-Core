@@ -294,6 +294,8 @@ def recipes():
     casing, coils, wafer = item('powergrid:conductive_casing'), {'tag': 'forge:copper_coils'}, item(
         'mcremix:silicon_wafer')
     pvc = item('mcremix:pvc_sheet')
+    # tin-lead solder (0.45.0, the solder card: every soldered part), drawn into wire on the Coil Winder (gen_metals)
+    solder = {'tag': 'forge:wires/solder'}
 
     # ---- wire: drawn through a die on the Coil Winder, an ingot into four, in place of sawing plates (card 5)
     for metal, wire, colour in WIRES:
@@ -325,7 +327,7 @@ def recipes():
 
     # ---- resistors are carbon in a Bakelite binder on copper leads; a potentiometer's track is carbon on a Bakelite
     # wafer under a copper wiper; a varistor is a disc of zinc oxide
-    shapeless('resistor', [coke, bakelite, copper_wire, copper_wire], 'powergrid:resistor', 4)
+    shapeless('resistor', [coke, bakelite, copper_wire, copper_wire, solder], 'powergrid:resistor', 4)
     shaped('potentiometer', ['B', 'N', 'K'], {'B': bakelite, 'N': {'tag': 'forge:nuggets/copper'}, 'K': coke},
            'powergrid:potentiometer')
     shapeless('varistor', [item('mcremix:zinc_oxide'), copper_wire, copper_wire], 'powergrid:varistor')
@@ -375,17 +377,18 @@ def recipes():
               deploy(board, wax)], board)
 
     # ---- switches, plugs and gauges: insulated in Bakelite or glass, needles turned against a magnet
-    shapeless('relay', [coils, iron_plate, bakelite], 'powergrid:relay')
-    shapeless('relay_dpdt', [coils, iron_plate, iron_plate, bakelite], 'powergrid:relay_dpdt')
+    shapeless('relay', [coils, iron_plate, bakelite, solder], 'powergrid:relay')
+    shapeless('relay_dpdt', [coils, iron_plate, iron_plate, bakelite, solder], 'powergrid:relay_dpdt')
     shaped('device_connector', [' Z ', 'CBC'], {'Z': {'tag': 'forge:plates/brass'}, 'C': copper_plate, 'B': bakelite},
            'powergrid:device_connector')
     shaped('wire_connector', [' C ', 'CGC'], {'C': {'tag': 'forge:nuggets/copper'}, 'G': {'tag': 'forge:glass/colorless'}},
            'powergrid:wire_connector')
-    shaped('voltage_gauge', ['M', 'c', 'A'], {'M': item('powergrid:magnet'), 'c': coils, 'A': casing},
+    shaped('voltage_gauge', ['M ', 'cS', 'A '], {'M': item('powergrid:magnet'), 'c': coils, 'S': solder, 'A': casing},
            'powergrid:voltage_gauge')
-    shaped('multimeter', ['WRW', 'CBV'], {'W': copper_wire, 'R': item('powergrid:resistor'),
-                                          'C': item('powergrid:current_gauge'), 'B': bakelite,
-                                          'V': item('powergrid:voltage_gauge')}, 'powergrid:multimeter')
+    shaped('multimeter', ['WRW', 'CBV', ' S '], {'W': copper_wire, 'R': item('powergrid:resistor'),
+                                                 'C': item('powergrid:current_gauge'), 'B': bakelite,
+                                                 'V': item('powergrid:voltage_gauge'), 'S': solder},
+           'powergrid:multimeter')
     shaped('factory_light', ['I', 'L', 'G'], {'I': iron_plate, 'L': item('powergrid:light_bulb'),
                                               'G': item('minecraft:glass_pane')}, 'powergrid:factory_light')
 
@@ -428,12 +431,12 @@ def recipes():
     # a die in a metal can with gold bond wire; a chip a die with gold bond wires and copper leads in a polyethylene
     # package (gen_assets' integrated circuit); a solar panel silicon cells in polyethylene under glass, strung with
     # copper ribbon in an aluminium frame
-    shaped('diode', ['WC'], {'W': wafer, 'C': copper_plate}, 'powergrid:diode')
-    shaped('vfet', ['C', 'W', 'I'], {'C': copper_plate, 'W': wafer, 'I': iron_plate}, 'powergrid:vfet')
+    shaped('diode', ['SWC'], {'S': solder, 'W': wafer, 'C': copper_plate}, 'powergrid:diode')
+    shaped('vfet', ['C ', 'WS', 'I '], {'C': copper_plate, 'W': wafer, 'S': solder, 'I': iron_plate}, 'powergrid:vfet')
     for name, other in (('bjt_npn', 'bjt_pnp'), ('bjt_pnp', 'bjt_npn')):
         can = item(f'powergrid:incomplete_{name}')
-        # an NPN die gets its wafer first, a PNP its gold, as Power Grid has them
-        parts = [deploy(can, wafer), deploy(can, gold_wire)]
+        # an NPN die gets its wafer first, a PNP its gold, as Power Grid has them; the die is soldered into the can
+        parts = [deploy(can, wafer), deploy(can, solder), deploy(can, gold_wire)]
         assembly(name, iron_plate, 1, [(f'powergrid:{name}', 100), (f'powergrid:{other}', 10),
                                        ('create:iron_sheet', 3), ('mcremix:silicon_wafer', 3)],
                  (parts if name == 'bjt_npn' else parts[::-1]) + [step('pressing', can)], can)

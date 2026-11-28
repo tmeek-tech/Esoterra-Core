@@ -57,6 +57,12 @@ legacyForge {
         client {
             client()
             gameDirectory = project.file('run')
+            // ./gradlew runClient -PjoinServer=localhost joins that server straight away, as for a check on a dev server
+            // (runServer) driven over RCON
+            if (project.hasProperty('joinServer')) {
+                programArgument '--quickPlayMultiplayer'
+                programArgument project.property('joinServer').toString()
+            }
         }
         server {
             server()

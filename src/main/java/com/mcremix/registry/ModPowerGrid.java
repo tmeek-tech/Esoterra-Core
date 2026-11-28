@@ -5,6 +5,8 @@ import static com.mcremix.McRemix.REGISTRATE;
 import org.patryk3211.powergrid.collections.ModdedDisplaySources;
 import org.patryk3211.powergrid.electricity.battery.BatteryItem;
 
+import com.mcremix.battery.LeadAcidBatteryBlock;
+import com.mcremix.battery.LeadAcidBatteryBlockEntity;
 import com.mcremix.battery.SodiumSulfurBatteryBlock;
 import com.mcremix.battery.SodiumSulfurBatteryBlockEntity;
 import com.mcremix.client.ColumnCTBehaviour;
@@ -33,6 +35,9 @@ import net.minecraft.world.level.material.MapColor;
  * Taran's sodium-sulfur battery came with the battery card's answer: a bigger Battery that only works hot, made of
  * beta-alumina tubes fired from alumina and soda ash, with molten sodium and molten sulfur spouted round them in a Steel
  * Casing.
+ * <p>
+ * The lead-acid battery came with tin and lead (0.45.0): lead sheet pasted with litharge and wet with sulfuric acid in a
+ * Conductive Casing, as Power Grid's Battery is built, holding twice what it does.
  */
 public class ModPowerGrid {
 	/** Zinc burnt in a Searing fire: a white powder, pressed into varistors and fired with quartz into phosphor. */
@@ -101,7 +106,34 @@ public class ModPowerGrid {
 		.validBlocks(SODIUM_SULFUR_BATTERY)
 		.register();
 
+	/** A Conductive Casing part way to a lead-acid battery, on the assembly line. */
+	public static final ItemEntry<SequencedAssemblyItem> INCOMPLETE_LEAD_ACID_BATTERY = REGISTRATE
+		.item("incomplete_lead_acid_battery", SequencedAssemblyItem::new)
+		.register();
+
+	/**
+	 * The lead-acid battery (0.45.0, the lead-acid card's pick): Power Grid's Battery twice over, at any heat, but charged
+	 * past full it gasses acid fog. It joins up across the battery and Display Links read it as Power Grid's does.
+	 */
+	public static final BlockEntry<LeadAcidBatteryBlock> LEAD_ACID_BATTERY = REGISTRATE
+		.block("lead_acid_battery", LeadAcidBatteryBlock::new)
+		.initialProperties(() -> Blocks.IRON_BLOCK)
+		.properties(p -> p.mapColor(MapColor.COLOR_GRAY).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops()
+			.strength(3f, 6f))
+		.transform(DisplaySource.displaySource(ModdedDisplaySources.BATTERY))
+		.onRegister(CreateRegistrate.connectedTextures(
+			() -> new ColumnCTBehaviour(ModSpriteShifts.LEAD_ACID_BATTERY)))
+		.item(BatteryItem::new)
+		.build()
+		.register();
+
+	public static final BlockEntityEntry<LeadAcidBatteryBlockEntity> LEAD_ACID_BATTERY_BE = REGISTRATE
+		.blockEntity("lead_acid_battery", LeadAcidBatteryBlockEntity::new)
+		.validBlocks(LEAD_ACID_BATTERY)
+		.register();
+
 	public static void register() {
 		SodiumSulfurBatteryBlock.registerThermals();
+		LeadAcidBatteryBlock.registerThermals();
 	}
 }

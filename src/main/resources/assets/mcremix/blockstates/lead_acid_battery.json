@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mcremix:block/lead_acid_battery"
+    }
+  }
+}

@@ -11,6 +11,9 @@
     "P": {
       "item": "mcremix:polyethylene_pellets"
     },
+    "S": {
+      "tag": "forge:wires/solder"
+    },
     "W": {
       "item": "mcremix:silicon_wafer"
     }
@@ -18,7 +21,7 @@
   "pattern": [
     " PGP ",
     "CCWCC",
-    " PGP "
+    "SPGPS"
   ],
   "result": {
     "item": "powergrid:integrated_circuit"

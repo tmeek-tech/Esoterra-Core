@@ -1,0 +1,10 @@
+{
+  "type": "mcremix:melting",
+  "ingredient": {
+    "tag": "forge:plates/lead"
+  },
+  "result": {
+    "fluid": "mcremix:molten_lead",
+    "amount": 90
+  }
+}

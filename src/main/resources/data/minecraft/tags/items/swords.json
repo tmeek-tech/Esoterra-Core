@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mcremix:flint_knife"
+    "mcremix:flint_knife",
+    "mcremix:bronze_sword"
   ]
 }

@@ -280,6 +280,8 @@ public class OreTests {
 		int ground = 20, clipped = 0;
 		h.assertTrue(Formation.KIMBERLITE.spec.below == 4 && Formation.COAL.spec.below == 1
 			&& Formation.LAPIS.spec.below == 1, "pipes should stop 4 blocks under the ground, seams and lenses 1");
+		h.assertTrue(Formation.TIN_LODES.spec.below == 1 && Formation.LEAD_ZINC.spec.below == 1
+			&& Formation.GALENA_VEINS.spec.below == 1, "tin lodes, lead-zinc pods and galena veins should stop 1 under it");
 		for (Formation formation : Formation.values()) {
 			Spec s = formation.spec;
 			if (s.mode != Mode.HEIGHT)
@@ -406,6 +408,33 @@ public class OreTests {
 			"kimberlite_diamond_ore");
 		turnsInto(h, at, Blocks.DIAMOND_ORE, ModOres.KIMBERLITE.get(), Blocks.STONE, Mineral.DIAMOND,
 			"kimberlite_diamond_ore");
+		h.succeed();
+	}
+
+	/**
+	 * Stream tin (0.45.0) lies only in the sand and gravel under a river, never in the rock below it, while a tin lode
+	 * takes the rock.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void streamTinLiesOnlyInSandAndGravel(GameTestHelper h) {
+		long seed = 0x5EED0F0AEL;
+		Body.Climate anywhere = (x, z) -> true;
+		Body stream = null, lode = null;
+		for (int i = 0; i < 64 && (stream == null || lode == null); i++) {
+			if (stream == null)
+				stream = Body.plan(Formation.STREAM_TIN, seed, i, 0, 3, anywhere);
+			if (lode == null)
+				lode = Body.plan(Formation.TIN_LODES, seed, i, 0, 3, anywhere);
+		}
+		h.assertTrue(stream != null && lode != null, "a stream tin body and a tin lode should be planned in 64 cells");
+		h.assertTrue(stream.place(Body.MAIN, Blocks.GRAVEL.defaultBlockState()) == Rocks.ore(Mineral.CASSITERITE, Host.GRAVEL)
+			&& stream.place(Body.MAIN, Blocks.SAND.defaultBlockState()) == Rocks.ore(Mineral.CASSITERITE, Host.SAND),
+			"stream tin should lie in river gravel and sand");
+		for (Block rock : List.of(Blocks.STONE, Blocks.GRANITE, Blocks.DEEPSLATE, Blocks.CLAY, Blocks.WATER))
+			h.assertTrue(stream.place(Body.MAIN, rock.defaultBlockState()) == null,
+				"stream tin should leave " + rock + " under a river as it is");
+		h.assertTrue(lode.place(Body.MAIN, Blocks.GRANITE.defaultBlockState()) == Rocks.ore(Mineral.CASSITERITE, Host.GRANITE),
+			"a tin lode should take granite");
 		h.succeed();
 	}
 

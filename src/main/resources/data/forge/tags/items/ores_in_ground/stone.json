@@ -9,6 +9,8 @@
     "mcremix:gold_quartz_ore",
     "mcremix:pyrite_ore",
     "mcremix:sulfur_ore",
-    "mcremix:coal_ore"
+    "mcremix:coal_ore",
+    "mcremix:cassiterite_ore",
+    "mcremix:galena_ore"
   ]
 }

@@ -112,13 +112,15 @@ public class CompanionTests {
 	}
 
 	/**
-	 * Better Combat gives the flint knife a dagger's moves, the hatchet an axe's and the pickaxe a pickaxe's: each preset
-	 * named in data/mcremix/weapon_attributes is one Better Combat has.
+	 * Better Combat gives the flint knife a dagger's moves, the hatchet an axe's and the pickaxe a pickaxe's, and the
+	 * bronze sword, axe and pickaxe (0.45.0) their kind's: each preset named in data/mcremix/weapon_attributes is one
+	 * Better Combat has.
 	 */
 	static void betterCombatKnowsFlintTools(GameTestHelper h) {
 		net.minecraft.server.packs.resources.ResourceManager resources = h.getLevel().getServer().getResourceManager();
 		List<String> wrong = new ArrayList<>();
-		for (String tool : new String[] { "flint_knife", "flint_hatchet", "flint_pickaxe" }) {
+		for (String tool : new String[] { "flint_knife", "flint_hatchet", "flint_pickaxe", "bronze_sword", "bronze_axe",
+			"bronze_pickaxe" }) {
 			var ours = resources.getResource(McRemix.asResource("weapon_attributes/" + tool + ".json"));
 			if (ours.isEmpty()) {
 				wrong.add(tool + " has no weapon attributes");

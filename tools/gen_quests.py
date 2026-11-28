@@ -128,12 +128,12 @@ c.q('flint', 1, 0, 'Flint Tools', 'Wood and stone are out', [
 	"@Ponder: flint.",
 ], [item('mcremix:flint_pickaxe')], deps=['welcome'])
 c.q('ores', 1, 1, 'Real Ores', 'A few big bodies, not specks everywhere', [
-	"Iron, copper, zinc, gold, coal, lapis and diamonds come from real minerals now, in a few big ore bodies. An ore "
-	"takes on the rock it runs through, so a body crossing into granite turns granite.",
+	"Iron, copper, zinc, tin, lead, gold, coal, lapis and diamonds come from real minerals now, in a few big ore "
+	"bodies. An ore takes on the rock it runs through, so a body crossing into granite turns granite.",
 	"Coal lies in flat seams, lapis in lenses of white marble, and diamonds in pipes of dark kimberlite, more of them "
 	"the deeper you dig.",
-	"Nothing on the surface gives one away: find them in caves, or dig. Swamp mud hides bog iron for a shovel, and "
-	"gold quartz and diamonds want an iron pickaxe.",
+	"Nothing on the surface gives one away: find them in caves, or dig. A shovel turns up bog iron in swamp mud and "
+	"tin pebbles under some rivers. Gold quartz and diamonds want an iron pickaxe.",
 	"@Each mineral's tooltip says where it's found.",
 ], [check()], deps=['flint'], icon='mcremix:hematite')
 c.q('campfire', 2, -1, 'Food Goes on the Fire', "Vanilla's furnaces have gone cold", [
@@ -169,6 +169,17 @@ c.q('hot', 4, 0, 'Hot: Glass and Copper', 'Charcoal and coal burn Hot', [
 	"what the Furnace can't hold sinks round it, choking. Roast outdoors, or pipe it off.",
 	"Copper is your first real metal, for Create's parts and the first tier of your own.",
 ], [item('minecraft:glass'), item('minecraft:copper_ingot')], deps=['charcoal', 'light'])
+c.q('tin_lead', 4, 1, 'Tin and Lead', 'Soft metals from heavy ores', [
+	"Cassiterite fires {Hot} straight into tin. Galena roasts into litharge first, fuming like chalcopyrite, and "
+	"the litharge fires into lead.",
+	"Neither does much alone: tin hardens copper into bronze, and with lead makes solder.",
+], [item('mcremix:tin_ingot'), item('mcremix:lead_ingot')], deps=['hot'])
+c.q('bronze', 5, 1, 'Bronze', 'The first alloy, before iron', [
+	"Three copper to one tin, packed in clay as a bronze mix and fired {Hot}, come out as four bronze ingots: the "
+	"tin melts and soaks into the copper. Create's heated mixer and the crucible alloy them too.",
+	"Bronze tools last three times as long as flint, and there's a sword. Gold quartz and diamonds still want "
+	"iron.",
+], [item('mcremix:bronze_pickaxe')], deps=['tin_lead'], icon='mcremix:bronze_ingot')
 c.q('coke', 5, 0, 'Coal Coke', 'Coal baked hotter', [
 	"Fire coal at {Hot} and it cokes into Coal Coke, which burns {Searing} and lasts twice as long.",
 	"Coking also leaves coal tar in a tank inside the Furnace. Past a bucket it burns off at the chimney, so "
@@ -346,11 +357,11 @@ c.q('steel_parts', 4, 0, '512 RPM', 'Fast, unbreakable and heavy', [
 c = Chapter('molten_metal', 'Molten Metal', 'Pipes, heat and the crucible', 'mcremix:crucible')
 c.q('crucible', 0, 0, 'The Crucible', 'Melting by the heat below', [
 	"Clay shaped like a pot and fired {Hot} becomes a crucible. It hangs on a shaft between two posts and melts "
-	"what goes in by the heat underneath: zinc and aluminium at {Hot}, copper, gold and brass at {Searing}, and "
-	"iron, steel and netherite only at {Blazing}, over a superheated Blaze Burner or, later, Power Grid's basin "
-	"heater past 1,200 °C.",
+	"what goes in by the heat underneath: tin and lead at {Warm}, zinc and aluminium at {Hot}, copper, gold, brass "
+	"and bronze at {Searing}, and iron, steel and netherite only at {Blazing}, over a superheated Blaze Burner or, "
+	"later, Power Grid's basin heater past 1,200 °C.",
 	"Old tools and armour melt for half the metal that went into them. Copper and zinc together come out as "
-	"brass.",
+	"brass, copper and tin as bronze.",
 	"@JEI: the Melting and Alloying tabs.",
 ], [item('mcremix:crucible')], deps=['hearth:hot'])
 c.q('molds', 1, 0, 'Pouring', 'Tip it into sand', [
@@ -458,6 +469,11 @@ c.q('power_grid', 0, 0, 'Create: Power Grid', 'Real circuits, volts and amps', [
 	"are etched in ferric chloride.",
 	"@JEI: the Coiling tab. Ponder: the Coil Winder.",
 ], [item('mcremix:coil_winder'), item('powergrid:wire')], deps=['glass_lab:bakelite', 'steel:steel'])
+c.q('solder', 1, 1, 'Solder', 'Tin and lead, in every joint', [
+	"Power Grid's resistors, relays, gauges, meters, diodes and transistors are soldered together. Two parts tin "
+	"to one of lead, melted together, make solder: a campfire under the crucible is enough.",
+	"Cast it into bars and draw them into wire on the Coil Winder.",
+], [item('mcremix:solder_wire')], deps=['power_grid', 'molten_metal:molds', 'hearth:tin_lead'])
 c.q('coils', 1, 0, 'Coils', 'Wound, not crafted', [
 	"Power Grid's coils come off the Coil Winder too: copper wire into a Copper Coil, iron wire round a brick "
 	"into a Resistive Coil. The faster it turns, the faster it winds. Once you have aluminium, it rolls "
@@ -902,6 +918,14 @@ c.q('sodium_sulfur', 1, -1, 'Sodium-Sulfur Battery', 'Four Batteries in one, kep
 	"@Ponder: the Sodium-Sulfur Battery.",
 ], [item('mcremix:sodium_sulfur_battery')],
 	deps=['sulfur', 'titanium:sodium', 'aluminium:alumina', 'steel_furnace:blazing'], optional=True)
+
+c.q('lead_acid', 2, -1, 'Lead-Acid Battery', 'Twice a Battery, and it gasses', [
+	"Lead plates pasted with litharge in sulfuric acid, as in a car battery: twice what Power Grid's Battery "
+	"holds, at any heat. It comes empty.",
+	"Charged past full, it gasses acid fog over its top, which stings and rusts whatever's near. Cut the charge "
+	"once it's full: a Threshold Switch on it can stop the generator through a clutch.",
+	"@Goggles show its charge, and when it's gassing.",
+], [item('mcremix:lead_acid_battery')], deps=['sulfuric', 'hearth:tin_lead'], optional=True)
 
 # ---------------------------------------------------------------- 16. The Moon
 c = Chapter('moon', 'The Moon', 'Up, across and down again', 'mcremix:rocket_engine')

@@ -42,7 +42,7 @@ public enum Host {
 	BROWN_TERRACOTTA("brown_terracotta", "minecraft:brown_terracotta", () -> Blocks.BROWN_TERRACOTTA, Look.CUBE),
 	LIGHT_GRAY_TERRACOTTA("light_gray_terracotta", "minecraft:light_gray_terracotta", () -> Blocks.LIGHT_GRAY_TERRACOTTA,
 		Look.CUBE),
-	// soft ground, for bog iron: dug with a shovel
+	// soft ground, for bog iron (and gravel for stream tin): dug with a shovel
 	MUD("mud", "minecraft:mud", () -> Blocks.MUD, Look.CUBE, true),
 	CLAY("clay", "minecraft:clay", () -> Blocks.CLAY, Look.CUBE, true),
 	DIRT("dirt", "minecraft:dirt", () -> Blocks.DIRT, Look.CUBE, true),
@@ -57,7 +57,9 @@ public enum Host {
 	/** Frothy lava rock: Create's striated bands, and a quarter of Exploration Remix's Wasteland. */
 	SCORIA("scoria", "create:scoria", () -> Blocks.BLACKSTONE, Look.CUBE, MapColor.COLOR_BROWN),
 	/** Kimberlite, the dark rock of the pipes diamonds come up in: a rock of this mod's own ({@link OwnRock}). */
-	KIMBERLITE("kimberlite", "mcremix:kimberlite", () -> Blocks.STONE, Look.CUBE, MapColor.TERRACOTTA_CYAN);
+	KIMBERLITE("kimberlite", "mcremix:kimberlite", () -> Blocks.STONE, Look.CUBE, MapColor.TERRACOTTA_CYAN),
+	/** Sand, soft ground (0.45.0): stream tin lies in the sand and gravel under rivers, dug with a shovel. */
+	SAND("sand", "minecraft:sand", () -> Blocks.SAND, Look.CUBE, true);
 
 	/** How the rock's texture covers a block: one texture, sides and ends, or sandstone's top, side and bottom. */
 	public enum Look { CUBE, COLUMN, PILLAR, SANDSTONE }

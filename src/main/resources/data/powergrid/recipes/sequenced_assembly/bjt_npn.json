@@ -46,6 +46,22 @@
           "item": "powergrid:incomplete_bjt_npn"
         },
         {
+          "tag": "forge:wires/solder"
+        }
+      ],
+      "results": [
+        {
+          "item": "powergrid:incomplete_bjt_npn"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "powergrid:incomplete_bjt_npn"
+        },
+        {
           "tag": "forge:wires/gold"
         }
       ],
