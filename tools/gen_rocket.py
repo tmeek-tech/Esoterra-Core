@@ -347,7 +347,7 @@ def rocket_ponder():
     runs into the pad's west side and one into its north.
     """
     b = {}
-    G.plate(b, 7)
+    G.plate(b, 7, 'plant')
     section_blocks(b, 'launch_pad', 1, powered='false')
     section_blocks(b, 'rocket_engine', 2, lit='false')
     section_blocks(b, 'rocket_kerosene_tank', 4)
@@ -355,12 +355,13 @@ def rocket_ponder():
     section_blocks(b, 'rocket_oxygen_tank', 8)
     section_blocks(b, 'rocket_cargo_hold', 10)
     section_blocks(b, 'rocket_nose', 12)
-    pipe = lambda **sides: ('create:fluid_pipe', {d: 'true' if sides.get(d) else 'false'
-                                                  for d in ('north', 'south', 'east', 'west', 'up', 'down')})
-    b[(0, 1, 3)] = pipe(east=True, west=True)
-    b[(1, 1, 3)] = pipe(east=True, west=True)
-    b[(3, 1, 0)] = pipe(north=True, south=True)
-    b[(3, 1, 1)] = pipe(north=True, south=True)
+    # kerosene in steel from the west; liquid oxygen, which would crack steel, in aluminium from the north
+    for x in (0, 1):
+        b[(x, 1, 3)] = G.axis_pipe('mcremix:steel_fluid_pipe', 'east', 'west')
+    for z in (0, 1):
+        b[(3, 1, z)] = G.axis_pipe('mcremix:aluminium_fluid_pipe', 'north', 'south')
+    G.lamp_post(b, 0, 6)
+    G.lamp_post(b, 6, 0)
     G.save_structure('rocket/intro', (7, 17, 7), b)
 
 

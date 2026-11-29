@@ -809,13 +809,13 @@ def ponder():
     and two lengths of pipe running into its west side at (0, 2, 3) and (1, 2, 3).
     """
     b = {}
-    G.plate(b, 7)
+    G.plate(b, 7, 'plant')
     furnace_blocks(b, (2, 1, 2))
     b[(3, 1, 1)] = ('create:depot', {})
     b[(5, 1, 5)] = ('powergrid:creative_voltage_source', {'facing': 'west'})
     for x in (0, 1):
-        b[(x, 2, 3)] = ('create:fluid_pipe', {d: 'true' if d in ('east', 'west') else 'false'
-                                              for d in ('north', 'south', 'east', 'west', 'up', 'down')})
+        b[(x, 2, 3)] = G.axis_pipe('mcremix:steel_fluid_pipe', 'east', 'west')
+    G.lamp_post(b, 0, 6)
     G.save_structure('arc_furnace/intro', (7, 5, 7), b)
 
 

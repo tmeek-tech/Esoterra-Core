@@ -28,7 +28,7 @@ public class BellowsScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("bellows_intro", "Fanning fires with Bellows");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "bellows/intro");
 		scene.idle(5);
 
 		BlockPos bellows = util.grid().at(1, 1, 2);

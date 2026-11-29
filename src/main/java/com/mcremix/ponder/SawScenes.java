@@ -27,7 +27,7 @@ public class SawScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("saw_blades", "Saw blades");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "saws/blades");
 		scene.idle(5);
 
 		// left to right on screen, the blades they end up with: stone, iron, gold, diamond, driven from the motor on the

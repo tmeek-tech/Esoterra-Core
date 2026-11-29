@@ -238,7 +238,7 @@ def battery():
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['mcremix:' + BATTERY])
     # the Ponder scene: a battery two blocks high, joined into one, on a magma block
     b = {}
-    G.plate(b)
+    G.plate(b, 5, 'plant')
     b[(2, 1, 2)] = ('minecraft:magma_block', {})
     for y in (2, 3):
         nbt = {'id': ('string', 'mcremix:' + BATTERY), 'LastKnownPos': G.block_pos_nbt((2, y, 2))}
@@ -247,6 +247,7 @@ def battery():
         else:
             nbt['Controller'] = G.block_pos_nbt((2, 2, 2))
         b[(2, y, 2)] = ('mcremix:' + BATTERY, {}, nbt)
+    G.lamp_post(b, 0, 4)
     G.save_structure(BATTERY + '/intro', (5, 4, 5), b)
 
 

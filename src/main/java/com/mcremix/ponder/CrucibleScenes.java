@@ -35,7 +35,7 @@ public class CrucibleScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("crucible", "Melting and pouring metal with a Crucible");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "crucible/intro");
 		scene.idle(5);
 
 		BlockPos burner = util.grid().at(2, 1, 2);

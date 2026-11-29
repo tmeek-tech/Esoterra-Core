@@ -89,7 +89,6 @@ public class VatMixerBlock extends HorizontalKineticBlock implements IBE<VatMixe
 				case IRON -> IRON;
 				case STEEL -> STEEL;
 				case ALUMINIUM -> ALUMINIUM;
-				case GLASS -> null;
 			};
 		}
 

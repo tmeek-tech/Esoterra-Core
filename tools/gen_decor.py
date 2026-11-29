@@ -765,7 +765,7 @@ def ponder_schematics():
     the front right.
     """
     b = {}
-    G.plate(b, 7)
+    G.plate(b, 7, 'plant')
     for y in range(1, 7):
         b[(3, y, 3)] = ('mcremix:steel_block', {})
     ladder = [(3, y, 2) for y in range(3, 7)]
@@ -792,7 +792,7 @@ def ponder_schematics():
     G.save_structure('catwalk/intro', (7, 7, 7), b)
 
     b = {}
-    G.plate(b)
+    G.plate(b, 5, 'plant')
     for x in range(5):
         for y in range(1, 4):
             b[(x, y, 3)] = ('minecraft:black_concrete', {})

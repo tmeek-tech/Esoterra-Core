@@ -40,7 +40,7 @@ public class SteelFurnaceScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("steel_furnace", "Burning piped fuel in a Steel Furnace");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "steel_furnace/intro");
 		scene.idle(5);
 
 		BlockPos furnace = util.grid().at(2, 2, 2);

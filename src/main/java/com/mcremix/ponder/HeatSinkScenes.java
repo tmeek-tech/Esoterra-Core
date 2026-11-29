@@ -27,7 +27,7 @@ public class HeatSinkScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("heat_sink", "Cooling Power Grid devices with a Heat Sink");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "heat_sink/intro");
 		scene.idle(5);
 
 		BlockPos motor = util.grid().at(2, 1, 2);

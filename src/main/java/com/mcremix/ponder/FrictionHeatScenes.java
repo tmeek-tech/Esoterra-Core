@@ -32,7 +32,7 @@ public class FrictionHeatScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("friction_heat", "Friction heat in aluminium");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "friction_heat/intro");
 		scene.idle(5);
 
 		BlockPos gearbox = util.grid().at(2, 1, 2);

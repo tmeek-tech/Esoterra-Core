@@ -46,7 +46,7 @@ public class DrillScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("drill_bits", "Drill bits");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "drills/bits");
 		scene.idle(5);
 
 		BlockPos[] targets = { util.grid().at(3, 1, 1), util.grid().at(2, 1, 2), util.grid().at(1, 1, 3),

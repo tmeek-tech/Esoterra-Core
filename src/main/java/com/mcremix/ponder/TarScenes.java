@@ -36,7 +36,7 @@ public class TarScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("kiln_byproducts", "Drawing off coal tar and wood spirit");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kiln/byproducts");
 		scene.idle(5);
 
 		BlockPos kiln = util.grid().at(1, 1, 2);
@@ -110,7 +110,7 @@ public class TarScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("bakelite", "Pressing Bakelite");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kiln/bakelite");
 		scene.idle(5);
 
 		BlockPos burner = util.grid().at(2, 1, 2);

@@ -38,7 +38,7 @@ public class KineticScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("kinetic_tiers", "Shaft and cog materials");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kinetics/tiers");
 		scene.idle(5);
 
 		Selection wood = util.select().fromTo(0, 1, 0, 4, 1, 0);
@@ -155,7 +155,7 @@ public class KineticScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("steel_parts", "Steel parts past 256 RPM");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kinetics/steel");
 		scene.idle(5);
 
 		Selection iron = util.select().fromTo(0, 1, 1, 4, 1, 1);
@@ -237,7 +237,7 @@ public class KineticScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("wooden_parts", "Wooden parts in every wood");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kinetics/woods");
 		scene.idle(5);
 
 		BlockPos box = util.grid().at(2, 1, 2);
@@ -319,7 +319,7 @@ public class KineticScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("gearbox_tiers", "Gearbox materials");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kinetics/gearboxes");
 		scene.idle(5);
 
 		BlockPos box = util.grid().at(2, 1, 2);
@@ -421,7 +421,7 @@ public class KineticScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("clutch_tiers", "Clutch and gearshift materials");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kinetics/clutches");
 		scene.idle(5);
 
 		BlockPos relay = util.grid().at(2, 1, 2);
@@ -525,7 +525,7 @@ public class KineticScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("chain_drive_tiers", "Chain drive materials");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kinetics/chain_drives");
 		scene.idle(5);
 
 		// a row of three chain drives running east, fed from the north at its west end and driving a shaft south

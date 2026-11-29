@@ -1,7 +1,8 @@
 package com.mcremix.ponder;
 
+import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.fluids.Patina;
-import com.simibubi.create.AllBlocks;
+import com.mcremix.registry.ModFluidBlocks;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.ponder.api.PonderPalette;
@@ -24,7 +25,8 @@ public class ColumnScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("steel_column", "Fractionating in a Steel Column");
 		scene.configureBasePlate(0, 0, 7);
-		scene.showBasePlate();
+		// drums of coal tar in the far corner
+		Scenery.showPlate(scene, util, "steel_column/intro");
 		scene.idle(5);
 
 		BlockPos burner = util.grid().at(3, 0, 3);
@@ -39,7 +41,8 @@ public class ColumnScenes {
 		scene.idle(90);
 
 		for (int y = 1; y <= 4; y++) {
-			scene.world().showSection(util.select().position(3, y, 3), Direction.DOWN);
+			scene.world().showSection(util.select().position(3, y, 3).add(util.select().position(3, y, 4)),
+				Direction.DOWN);
 			scene.idle(6);
 		}
 		scene.idle(10);
@@ -64,7 +67,7 @@ public class ColumnScenes {
 			.placeNearTarget();
 		scene.idle(100);
 
-		scene.world().showSection(util.select().position(3, 1, 2), Direction.SOUTH);
+		scene.world().showSection(util.select().fromTo(3, 1, 0, 3, 1, 2), Direction.SOUTH);
 		scene.idle(15);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
@@ -89,7 +92,7 @@ public class ColumnScenes {
 			.placeNearTarget();
 		scene.idle(110);
 
-		scene.world().showSection(util.select().position(5, 1, 3), Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(5, 1, 3, 6, 1, 3), Direction.DOWN);
 		scene.world().setBlock(util.grid().at(4, 0, 3), pipe(Direction.UP, Direction.SOUTH), true);
 		scene.world().setBlock(util.grid().at(4, 0, 4), pipe(Direction.NORTH, Direction.SOUTH), true);
 		scene.idle(15);
@@ -129,12 +132,12 @@ public class ColumnScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("steel_column_reflux", "Reflux in a Steel Column");
 		scene.configureBasePlate(0, 0, 7);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "steel_column/reflux");
 		scene.idle(5);
 
 		BlockPos top = util.grid().at(3, 3, 3);
 		scene.world().showSection(util.select().fromTo(3, 1, 3, 4, 3, 3).add(util.select().position(3, 1, 2))
-			.add(util.select().position(2, 2, 3)).add(util.select().position(5, 1, 3)), Direction.DOWN);
+			.add(util.select().position(2, 2, 3)).add(util.select().fromTo(5, 1, 3, 6, 1, 3)), Direction.DOWN);
 		scene.world().setBlock(util.grid().at(4, 0, 3), pipe(Direction.UP, Direction.NORTH, Direction.SOUTH), false);
 		scene.world().setBlock(util.grid().at(4, 0, 4), pipe(Direction.NORTH, Direction.SOUTH), false);
 		scene.idle(20);
@@ -175,7 +178,7 @@ public class ColumnScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("steel_condenser_inline", "Cooling hot cuts with a Steel Condenser");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "steel_condenser/inline");
 		scene.idle(5);
 
 		BlockPos condenser = util.grid().at(2, 1, 2);
@@ -213,9 +216,9 @@ public class ColumnScenes {
 		scene.markAsFinished();
 	}
 
-	/** A copper fluid pipe open to {@code sides}, for the pipes laid into the floor under an upright condenser. */
+	/** A steel pipe open to {@code sides}, for the pipes laid into the floor under an upright condenser. */
 	private static BlockState pipe(Direction... sides) {
-		BlockState state = AllBlocks.FLUID_PIPE.getDefaultState();
+		BlockState state = ModFluidBlocks.pipe(FluidPartMaterial.STEEL).getDefaultState();
 		for (Direction side : Direction.values())
 			state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side), false);
 		for (Direction side : sides)

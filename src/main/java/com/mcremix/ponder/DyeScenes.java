@@ -50,7 +50,7 @@ public class DyeScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("sour_gas_cleaning", "Cleaning Sour Gas");
 		scene.configureBasePlate(0, 0, 7);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "sour_gas_cleaning/intro");
 		scene.idle(5);
 
 		BlockPos sour = util.grid().at(0, 2, 1);
@@ -177,7 +177,7 @@ public class DyeScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("sulfuric_acid", "Making Sulfuric Acid");
 		scene.configureBasePlate(0, 0, 7);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "sulfuric_acid/intro");
 		scene.idle(5);
 
 		BlockPos kiln = util.grid().at(1, 1, 3);
@@ -268,7 +268,7 @@ public class DyeScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("dye_works", "The Coal Tar Dyes");
 		scene.configureBasePlate(0, 0, 7);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "dye_works/intro");
 		scene.idle(5);
 
 		BlockPos first = util.grid().at(1, 1, 3);

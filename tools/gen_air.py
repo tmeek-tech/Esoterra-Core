@@ -162,47 +162,52 @@ def ponder_schematics():
     air down into a tank south of its bottom, and air out of its top, piped round the north back into the vessel.
     air_column/intro: a 7x7 plate and a one-wide aluminium column seven high at (3,1,3): liquid air fed into its bottom's
     north side, oxygen drawn west from its bottom, argon west from its sixth section, nitrogen west from its top, and
-    liquid nitrogen reflux into its top's north side. cold_lines/intro: a 5x5 plate, a steel pipe line along z=1 and a
-    copper one along z=3, each fed from a tank at its west end.
+    liquid nitrogen reflux into its top's north side. cold_lines/intro: a 5x5 plate, a steel pipe line along z=1 fed
+    from one of Create's tanks, and an aluminium one along z=3 from an aluminium tank, each tank at its line's west end.
     """
     b = {}
-    G.plate(b, 7)
+    G.plate(b, 7, 'plant')
     b[(1, 1, 3)] = ('create:shaft', {'axis': 'x', 'waterlogged': 'false'})
     b[(2, 1, 3)] = ('mcremix:pressurizer', {'facing': 'north', 'vessel': 'true'})
     b[(2, 2, 3)] = ('mcremix:pressurizer_vessel', {'north': 'true', 'east': 'true', 'south': 'false', 'west': 'false'})
     b[(2, 2, 4)] = ('create:encased_fan', {'facing': 'north'})
-    b[(3, 2, 3)] = pipe('east', 'west')
+    # steel where the air is hot and squeezed; aluminium, which cold doesn't crack, from the valve on
+    b[(3, 2, 3)] = pipe('east', 'west', block='mcremix:steel_fluid_pipe')
     b[(4, 2, 3)] = ('mcremix:steel_condenser', {'axis': 'x', 'against': 'none', 'patina': 'none'})
-    b[(4, 3, 3)] = pipe('up', 'down')
-    b[(5, 2, 3)] = pipe('east', 'west')
+    b[(4, 3, 3)] = pipe('up', 'down', block='mcremix:steel_fluid_pipe')
+    b[(5, 2, 3)] = pipe('east', 'west', block='mcremix:steel_fluid_pipe')
     b[(6, 2, 3)] = ('mcremix:expansion_valve', {'facing': 'south', 'frosted': 'false'})
-    b[(6, 1, 3)] = pipe('up', 'south')
-    b[(6, 1, 4)] = ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window'}, G.lone_tank_nbt((6, 1, 4)))
-    b[(6, 3, 3)] = pipe('down', 'north')
-    b[(6, 3, 2)] = pipe('south', 'west')
+    b[(6, 1, 3)] = pipe('up', 'south', block='mcremix:aluminium_fluid_pipe')
+    b[(6, 1, 4)] = G.steel_tank((6, 1, 4), material='aluminium')
+    b[(6, 3, 3)] = pipe('down', 'north', block='mcremix:aluminium_fluid_pipe')
+    b[(6, 3, 2)] = pipe('south', 'west', block='mcremix:aluminium_fluid_pipe')
     for x in (3, 4, 5):
-        b[(x, 3, 2)] = pipe('east', 'west')
-    b[(2, 3, 2)] = pipe('east', 'down')
-    b[(2, 2, 2)] = pipe('up', 'south')
+        b[(x, 3, 2)] = pipe('east', 'west', block='mcremix:aluminium_fluid_pipe')
+    b[(2, 3, 2)] = pipe('east', 'down', block='mcremix:aluminium_fluid_pipe')
+    b[(2, 2, 2)] = pipe('up', 'south', block='mcremix:aluminium_fluid_pipe')
+    G.lamp_post(b, 0, 6)
     G.save_structure('liquefier/intro', (7, 5, 7), b)
 
     b = {}
-    G.plate(b, 7)
+    G.plate(b, 7, 'plant')
     column(b, (3, 1, 3), 7, {(3, 1, 3): ('north', 'west'), (3, 6, 3): ('west',), (3, 7, 3): ('north', 'west')})
-    b[(3, 1, 2)] = pipe('north', 'south')
-    b[(3, 1, 1)] = pipe('north', 'south')
+    # aluminium, like the column, for liquid air and what it splits into
+    b[(3, 1, 2)] = pipe('north', 'south', block='mcremix:aluminium_fluid_pipe')
+    b[(3, 1, 1)] = pipe('north', 'south', block='mcremix:aluminium_fluid_pipe')
     for y in (1, 6, 7):
-        b[(2, y, 3)] = pipe('east', 'west')
-    b[(3, 7, 2)] = pipe('north', 'south')
+        b[(2, y, 3)] = pipe('east', 'west', block='mcremix:aluminium_fluid_pipe')
+    b[(3, 7, 2)] = pipe('north', 'south', block='mcremix:aluminium_fluid_pipe')
+    G.lamp_post(b, 0, 6)
     G.save_structure('air_column/intro', (7, 9, 7), b)
 
     b = {}
-    G.plate(b)
+    G.plate(b, 5, 'plant')
     b[(0, 1, 1)] = ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window'}, G.lone_tank_nbt((0, 1, 1)))
-    b[(0, 1, 3)] = ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window'}, G.lone_tank_nbt((0, 1, 3)))
+    b[(0, 1, 3)] = G.steel_tank((0, 1, 3), material='aluminium')
     for x in (1, 2, 3, 4):
         b[(x, 1, 1)] = pipe('east', 'west', block='mcremix:steel_fluid_pipe')
-        b[(x, 1, 3)] = pipe('east', 'west')
+        b[(x, 1, 3)] = pipe('east', 'west', block='mcremix:aluminium_fluid_pipe')
+    G.lamp_post(b, 0, 4)
     G.save_structure('cold_lines/intro', (5, 3, 5), b)
 
 

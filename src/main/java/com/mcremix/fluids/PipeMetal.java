@@ -23,7 +23,6 @@ public enum PipeMetal {
 	COPPER,
 	BRASS,
 	IRON,
-	GLASS,
 	STEEL,
 	ALUMINIUM,
 	PVC;

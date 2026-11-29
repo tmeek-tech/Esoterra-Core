@@ -34,7 +34,8 @@ public class HeatScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("kiln_intro", "Firing things in a Furnace");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		// logs stacked along the back, and a barrel with a lantern on it in the corner
+		Scenery.showPlate(scene, util, "kiln/intro");
 		scene.idle(5);
 
 		BlockPos kiln = util.grid().at(2, 1, 2);
@@ -161,7 +162,7 @@ public class HeatScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("kiln_heat", "Heating a Furnace from below");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kiln/heat");
 		scene.idle(5);
 
 		BlockPos campfireKiln = util.grid().at(2, 2, 0);
@@ -232,7 +233,7 @@ public class HeatScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("iron_bloom", "Making iron from blooms");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kiln/bloom");
 		scene.idle(5);
 
 		BlockPos kiln = util.grid().at(1, 2, 2);
@@ -332,7 +333,7 @@ public class HeatScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("cementation", "Making blister steel");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kiln/cementation");
 		scene.idle(5);
 
 		BlockPos kiln = util.grid().at(2, 1, 2);

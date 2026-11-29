@@ -187,11 +187,11 @@ down, so dry iron under rustier iron rusts too, never past the block above it. T
 mix are in the server config, which can also switch all of this off.
 
 **Fluids and heat.** Every fluid has a heat on the furnace's scale, and every pipe, pump and tank a limit.
-Aluminium pipes, pumps and tanks hold only Warm fluids; brass, iron and glass ones and Create's copper parts hold up to
+Aluminium pipes, pumps and tanks hold only Warm fluids; brass and iron ones and Create's copper parts hold up to
 Hot, like lava; steel ones hold up to Searing, like molten copper, gold and brass. Nothing carries Blazing iron, steel
 or netherite: those are poured. A part holding something too hot glows and smokes for about three seconds, then bursts
-(glass shatters) and spills what it held; aluminium melts into rough aluminium, and beside anything Hot it melts too.
-Glass pipes carry a quarter as much, never corrode and show the fluid inside. **Brass** pipes are thin and fine, 6 px
+and spills what it held; aluminium melts into rough aluminium, and beside anything Hot it melts too.
+**Brass** pipes are thin and fine, 6 px
 across, and a line with one in it carries half as much. **Iron** pipes, pumps and tanks rust in the weather, never from
 what runs inside, and rusted through they drip until scraped, cleaned with acid or waxed. With `rustedIronLeaks` on in
 the server config (off by default) they also leak: every rusted block loses 1 mB a tick, liquids dripping away and gases
@@ -202,7 +202,7 @@ its supports do). The **Brass Mechanical Pump** has a handwheel: hold right-clic
 through, from 1 to 24 mB a tick, which is all it moves at 96 RPM. Every pipe, pump and tank is crafted as Create's copper ones are, in its own metal, but
 iron's upright grids are Create's chute and item vault, so iron pipes are made across only and an iron tank has its
 sheets either side of the barrel. Create's copper pipes, pumps and tanks weather like copper blocks, for looks only. A pipe joins only pipes of its
-own metal (copper, brass, iron, glass, steel, aluminium or PVC), while pumps, valves and smart pipes join any, so one
+own metal (copper, brass, iron, steel, aluminium or PVC), while pumps, valves and smart pipes join any, so one
 of them goes between two metals. Iron and brass tanks make Create's ordinary
 boilers, aluminium ones none. A boiler of **steel tanks** is compact, a level for every two tanks, and runs only on
 pressurised steam piped in from a Pressurizer, not on water and fire (its goggles show its size and steam). Steam its
@@ -510,7 +510,9 @@ every wood, gearbox materials, clutch and gearshift materials, chain drive mater
 pressing Bakelite, the heat sink, the Electrolyser on a basin and on a vat, lighting a furnace with a Spark Plug, the
 Steel Furnace, mixing in a vat, the Pressurizer, steam engines in every boiler metal, friction heat in aluminium, cooling with water and coolant, titanium's
 heat, colours and burning, the Arc Furnace, flying to the moon, building an off-roader, and tapping jungle trees. Every metal's machines and every wood's movers also get Create's
-own scenes for them. Any scene can be paused, with the button beside Replay or the forward key (W), and a scene
+own scenes for them. Each scene is a small build on a floor that fits it (mud bricks by the Furnace, dark oak in the
+lab, concrete in the plant, grass in the field), with a few props at its back and pipes in the metal that suits what
+they carry. Any scene can be paused, with the button beside Replay or the forward key (W), and a scene
 opened by holding W starts playing.
 
 **JEI.** A Furnace tab lists everything a furnace fires with the heat and time it needs, a Furnace Heat tab shows
@@ -602,7 +604,7 @@ python3 tools/gen_assets.py
 
 Most textures are drawn procedurally. The shaft and cog textures only reuse the shape of Create's UV layout
 (`tools/uv_masks.json`) so they fit Create's models, which are referenced as parents, and the gearbox, clutch and
-gearshift casings are drawn from scratch to fit Create's models of them. The brass, iron, glass, steel and aluminium
+gearshift casings are drawn from scratch to fit Create's models of them. The brass, iron, steel and aluminium
 pipes, pumps and tanks, and the weathered copper and rusted iron ones, are Create's own copper textures recoloured: they are kept as palettes in
 `tools/create_fluid_textures.json` (Create is MIT licensed). The electric pumps and the sodium-sulfur and lead-acid
 batteries are Power Grid's own pump and Battery recoloured, kept the same way in `tools/powergrid_textures.json` (Create: Power
@@ -628,7 +630,7 @@ src/main/java/com/mcremix/
   drilling/     Drill bits and the tiered drill
   sawing/       Saw blades and the tiered saw
   movers/       Wooden bearings, pistons, poles, gantries and rope pulleys
-  fluids/       Fluid heat and part ratings, overheating, brass, iron, glass, steel and aluminium pipes, pumps and
+  fluids/       Fluid heat and part ratings, overheating, brass, iron, steel and aluminium pipes, pumps and
                 tanks, copper patina and iron rust, rusted iron leaking, steel pressure boilers, molten metal, rough metal and spills, the chemicals (coal tar to
                 hydrogen, glycol and coolant), salt water from the sea and cold water where it snows, the chlorine
                 cloud, solvent vapour, sour gas, fuel gas and sulfur dioxide, crude oil and its cuts, the steel column's hot cuts, and warm water and hot coolant poured out

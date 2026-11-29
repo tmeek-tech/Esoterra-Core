@@ -33,7 +33,7 @@ public class VatMixerScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("vat_mixer", "Mixing in a vat");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "vat/mixer");
 		scene.idle(5);
 
 		Selection scaffolding = util.select().fromTo(2, 1, 2, 3, 1, 3);

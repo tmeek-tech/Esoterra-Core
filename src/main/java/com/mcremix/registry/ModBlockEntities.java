@@ -26,7 +26,6 @@ import com.mcremix.client.CrucibleRenderer;
 import com.mcremix.client.SandMoldRenderer;
 import com.mcremix.client.EncasedPartRenderer;
 import com.mcremix.client.EncasedPartVisual;
-import com.mcremix.client.GlassPipeRenderer;
 import com.mcremix.client.KilnRenderer;
 import com.mcremix.client.PressurizerRenderer;
 import com.mcremix.client.PressurizerVisual;
@@ -367,15 +366,7 @@ public class ModBlockEntities {
 	/** This mod's metal pipes are Create's pipe block entity, in a type of their own as they are not Create's blocks. */
 	public static final BlockEntityEntry<FluidPipeBlockEntity> RATED_PIPE = REGISTRATE
 		.blockEntity("fluid_pipe", FluidPipeBlockEntity::new)
-		.validBlocks(blocks(ModFluidBlocks.pipes().stream()
-			.filter(pipe -> pipe != ModFluidBlocks.pipe(FluidPartMaterial.GLASS))))
-		.register();
-
-	/** Glass pipes show the fluid running through them. */
-	public static final BlockEntityEntry<FluidPipeBlockEntity> GLASS_PIPE = REGISTRATE
-		.blockEntity("glass_pipe", FluidPipeBlockEntity::new)
-		.validBlocks(ModFluidBlocks.pipe(FluidPartMaterial.GLASS))
-		.renderer(() -> GlassPipeRenderer::new)
+		.validBlocks(blocks(ModFluidBlocks.pipes().stream()))
 		.register();
 
 	/** PVC pipes and the corner pieces between them. */
@@ -424,8 +415,6 @@ public class ModBlockEntities {
 	/** Brass and iron tanks are boilers as Create's are, steel ones pressure boilers, aluminium ones none. */
 	static {
 		for (FluidPartMaterial material : FluidPartMaterial.values()) {
-			if (!material.hasPumpAndTank())
-				continue;
 			TANKS.put(material, switch (material) {
 				case STEEL -> tank(material, SteelTankBlockEntity::new);
 				case ALUMINIUM -> tank(material, AluminiumTankBlockEntity::new);

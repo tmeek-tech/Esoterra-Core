@@ -62,9 +62,6 @@
         "west": {
           "texture": "#stand"
         },
-        "up": {
-          "texture": "#stand"
-        },
         "down": {
           "texture": "#stand"
         }

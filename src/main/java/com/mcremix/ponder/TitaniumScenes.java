@@ -38,7 +38,7 @@ public class TitaniumScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("titanium_heat", "Titanium's heat, colours and burning");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "titanium/heat");
 		scene.idle(5);
 
 		BlockPos gearbox = util.grid().at(2, 1, 2);
@@ -165,7 +165,7 @@ public class TitaniumScenes {
 		scene.title("arc_furnace", "Melting titanium in the Arc Furnace");
 		scene.configureBasePlate(0, 0, 7);
 		scene.scaleSceneView(0.7f);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "arc_furnace/intro");
 		scene.idle(5);
 
 		// the furnace faces north, its lowest north-west corner at (2, 1, 2): its core, the transformer, is the top of

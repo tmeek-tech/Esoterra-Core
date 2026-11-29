@@ -549,13 +549,27 @@ def column(b, origin, width, height, nozzles=None, condenser=None):
                 b[pos] = section(origin, width, height, pos, nozzles.get(pos, ()), condenser)
 
 
-def pipe(*sides):
-    return ('create:fluid_pipe', dict({d: 'true' if d in sides else 'false'
-                                       for d in ('north', 'south', 'east', 'west', 'up', 'down')}, waterlogged='false'))
+def pipe(*sides, block='mcremix:steel_fluid_pipe'):
+    """A pipe of the plant: steel, which takes every cut hot (0.51.0; Create's copper before)."""
+    return G.axis_pipe(block, *sides)
+
+
+def pvc(face='down', *sides):
+    """A PVC pipe lying on {@code face} of the block beside it, open toward {@code sides}: cold water's pipe."""
+    return ('mcremix:pvc_pipe', dict({d: 'true' if d in sides else 'false'
+                                      for d in ('north', 'south', 'east', 'west', 'up', 'down')},
+                                     face=face, waterlogged='false'))
+
+
+def caged_ladder(b, x, z, ys, facing):
+    """A steel caged ladder up a face, caged from its third rung block, as in catwalk/intro."""
+    for i, y in enumerate(ys):
+        b[(x, y, z)] = ('mcremix:steel_caged_ladder', {'facing': facing, 'ladders_below': str(min(i, 2)),
+                                                       'patina': 'none', 'waterlogged': 'false'})
 
 
 def floor(b, size, heater_at, heater):
-    G.plate(b, size)
+    G.plate(b, size, 'plant')
     b[heater_at] = heater
 
 
@@ -579,10 +593,18 @@ def ponder_schematics():
     column(b, (3, 1, 3), 1, 4, {(3, 1, 3): ('north', 'west'), (3, 2, 3): ('west',), (3, 3, 3): ('west',)},
            condenser=(4, 1, 3))
     b[(4, 1, 3)] = UPRIGHT_AGAINST_WEST
-    b[(3, 1, 2)] = pipe('north', 'south')
+    # the feed comes in along the floor from the front edge
+    for z in (0, 1, 2):
+        b[(3, 1, z)] = pipe('north', 'south')
     for y in (1, 2, 3):
         b[(2, y, 3)] = pipe('east', 'west')
-    b[(5, 1, 3)] = pipe('east', 'west')
+    # cold water in white PVC along the floor from the east edge
+    for x in (5, 6):
+        b[(x, 1, 3)] = pvc('down', 'east', 'west')
+    # a caged ladder up the column's back, and drums of coal tar in the far corner
+    caged_ladder(b, 3, 4, (1, 2, 3, 4), 'south')
+    for pos in ((6, 1, 6), (5, 1, 6), (6, 1, 5)):
+        G.prop(b, pos, G.steel_tank(pos, 'mcremix:coal_tar', 8000, window=False))
     G.save_structure('steel_column/intro', (7, 7, 7), b)
 
     b = {}
@@ -593,20 +615,26 @@ def ponder_schematics():
     b[(4, 1, 3)] = UPRIGHT_AGAINST_WEST
     b[(3, 1, 2)] = pipe('north', 'south')
     b[(2, 2, 3)] = pipe('east', 'west')
-    b[(5, 1, 3)] = pipe('east', 'west')
+    # cold water in white PVC along the floor from the east edge, as in steel_column/intro
+    for x in (5, 6):
+        b[(x, 1, 3)] = pvc('down', 'east', 'west')
     b[(4, 1, 2)] = pipe('down', 'up')
-    b[(4, 2, 2)] = ('create:mechanical_pump', {'facing': 'up', 'waterlogged': 'false'})
+    b[(4, 2, 2)] = ('mcremix:steel_mechanical_pump', {'facing': 'up', 'waterlogged': 'false'})
     b[(4, 3, 2)] = pipe('down', 'west')
     b[(3, 3, 2)] = pipe('east', 'south')
+    G.lamp_post(b, 0, 6)
+    for pos in ((6, 1, 6), (5, 1, 6)):
+        G.prop(b, pos, G.steel_tank(pos, 'mcremix:wood_spirit', 8000, window=False))
     G.save_structure('steel_column/reflux', (7, 6, 7), b)
 
     b = {}
-    G.plate(b)
+    G.plate(b, 5, 'plant')
     b[(2, 1, 2)] = ('mcremix:steel_condenser', {'axis': 'x', 'against': 'none', 'patina': 'none'})
     for x in (0, 1, 3, 4):
         b[(x, 1, 2)] = pipe('east', 'west')
     b[(2, 1, 1)] = pipe('north', 'south')
     b[(2, 1, 3)] = pipe('north', 'south')
+    G.lamp_post(b, 0, 4)
     G.save_structure('steel_condenser/inline', (5, 3, 5), b)
 
 

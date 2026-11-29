@@ -298,9 +298,15 @@ def weapon_attributes():
 def ponder_schematics():
     """flint/knapping: a 5x5 plate, gravel at (1,1,2) to dig and stone at (3,1,2) to strike."""
     b = {}
-    G.plate(b, 5)
+    G.plate(b, 5, 'field')
     b[(1, 1, 2)] = ('minecraft:gravel', {})
     b[(3, 1, 2)] = ('minecraft:stone', {})
+    # a log fallen at the back, and grass and a flower round it
+    for x in (2, 3):
+        G.prop(b, (x, 1, 4), G.log('minecraft:oak_log', 'x'))
+    G.plant(b, (4, 1, 4), 'minecraft:fern')
+    G.plant(b, (4, 1, 1), 'minecraft:grass')
+    G.plant(b, (0, 1, 4), 'minecraft:dandelion')
     G.save_structure('flint/knapping', (5, 3, 5), b)
 
 

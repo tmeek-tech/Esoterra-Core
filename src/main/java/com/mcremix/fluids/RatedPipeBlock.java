@@ -26,11 +26,11 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A fluid pipe in brass, iron, steel, aluminium or glass. It joins and carries fluid exactly as Create's copper pipe,
- * but joins only pipes of its own metal, and fittings of any ({@link PipeMetal}). What differs is how hot a fluid it
- * takes (see {@link FluidHeat}) and what its material does ({@link FluidPartMaterial}): a line through brass carries
- * half as much and through glass a quarter, brass pipes are thinner, and iron and steel ones rust ({@link Rusting}). A wrench
- * takes off a bracket but makes no window: a glass pipe is all window already.
+ * A fluid pipe in brass, iron, steel or aluminium. It joins and carries fluid exactly as Create's copper pipe, but
+ * joins only pipes of its own metal, and fittings of any ({@link PipeMetal}). What differs is how hot a fluid it takes
+ * (see {@link FluidHeat}) and what its material does ({@link FluidPartMaterial}): a line through brass carries half as
+ * much, brass pipes are thinner, and iron and steel ones rust ({@link Rusting}). A wrench takes off a bracket but makes
+ * no window.
  */
 public class RatedPipeBlock extends FluidPipeBlock implements FluidPartMaterial.Part {
 	private final FluidPartMaterial material;
@@ -83,7 +83,7 @@ public class RatedPipeBlock extends FluidPipeBlock implements FluidPartMaterial.
 
 	@Override
 	public BlockEntityType<? extends FluidPipeBlockEntity> getBlockEntityType() {
-		return material == FluidPartMaterial.GLASS ? ModBlockEntities.GLASS_PIPE.get() : ModBlockEntities.RATED_PIPE.get();
+		return ModBlockEntities.RATED_PIPE.get();
 	}
 
 	/**

@@ -5708,3 +5708,63 @@ fits its plate.
 for a few seconds before it gets over. Driven at a steep hill of blocks at 40 km/h or more it can be thrown over the top
 (3 of 40 test hills; the old car 2). It can't climb a long run of blocks one up per one along, only a few with a run-up.
 How wide it should be on these wheels is still on Taran's card.
+
+## 74. Ponder scenes as builds, no glass pipes, clearer lab glass (0.51.0)
+
+Taran, 2026-11-29 18:28 UTC: "Can you make ponder scenes aestheticly pleasing builds? Use materials other than copper
+for pipes when it makes sense. Also get rid of glass pipes and make glassware more transparent." An early look (the
+Furnace, the lab still and the steel column) went to Taran at 19:14 UTC with a card recommending to keep going in that
+style; it is not answered yet, and the rest follows it. Begun on 0.49.0 and merged with 0.50.0 and 0.50.1. What each scene shows
+and says is as it was, and every scene keeps its text keys.
+
+**Floors** (`plate(blocks, size, style)` and `FLOORS` in `tools/gen_assets.py`). Every schematic lays its floor at y 0
+in one of six styles: `hearth`, mud bricks edged with packed mud, for the Furnace, bellows, bloom, cementation, boiler,
+basin, crucible, coal tar and spark plug scenes; `lab`, dark oak planks edged with stripped dark oak on end, for the
+still and the bench; `plant`, light grey concrete edged with polished andesite, for the Steel Furnace, the column, crude
+oil, liquid air, the acid and dye works, Power Grid's devices, the arc furnace, catwalks, argon tubes, the coil winder,
+the Pressurizer, vats, electrolysis, the heat sink, water cooling and the rocket; `create`, Create's own white concrete
+and snow checker, for the kinetics, machine, drill, saw, steam engine, Bakelite, friction heat and titanium scenes, which
+stay plain demonstrations as Create's are; `field`, grass edged with coarse dirt, for knapping, the tree tap and the
+off-roader; and `cave`, deepslate edged with cobbled deepslate, for the oil pocket.
+
+**Props** (`prop()`, `woodpile()`, `lamp_post()`, `plant()`). The few blocks that dress a scene stand along its two back
+edges (high x is the left back as Ponder looks, high z the right back) or in a side corner, never in front of the build
+or where the text points: woodpiles, a barrel of charcoal with a lantern, a water cauldron by the bloom, bookcases with a
+lantern and a brewing stand in the lab, a lamp post (a creosote post with a lantern) on each plant floor, drums of coal
+tar and wood spirit by the column, ferns, grass and a dandelion in the field. A generator sets each with `prop()`, and
+`save_structure` lists those that made it into the schematic in `assets/mcremix/ponder/props.json`, keyed by the
+schematic's name. `Scenery.showPlate(scene, util, schematic)` takes the place of `scene.showBasePlate()` in all 59
+scenes: it shows the plate, then that schematic's props settling onto it, before anything else. Ponder shows only what a
+scene shows, so without the list a prop would never appear; with it, a generator can move a prop without touching Java.
+
+**Supports.** Parts that stood on nothing stand on something now: mud brick piers under the boiler scene's tanks and the
+basin scene's drive, a block of mud bricks under the crucible's motor, andesite casings under the heat sink's devices,
+and a pillar of three under the Bakelite press's motor.
+
+**Pipes and pumps by what they carry.** Steel pipes, pumps and drums (`steel_tank()`) in the column, the oil and gas
+works, the Steel Furnace's fuel line and the arc furnace's water; aluminium for liquid air in the liquefier and the air
+column, the rocket's oxygen, and the water cooler's loop with its two pumps; PVC lying on the floor for the column's cold
+water. Create's copper stays only in the early Furnace scenes (the coal tar pump, the boiler), in the vats, which are
+Create's tanks, and as the copper engine's boiler. In the cold lines scene the line that takes liquid air is aluminium
+now, from an aluminium tank, beside the steel one that cracks; its text names copper, brass and aluminium.
+
+**Glass pipes removed** (Taran reverses the call of 2026-10-20). `FluidPartMaterial.GLASS` and its `SHATTERS` failure,
+`PipeMetal.GLASS`, `hasPumpAndTank()`, the block, item, block entity type and `GlassPipeRenderer`, its blockstate, item
+model, two textures, loot table and recipe, its line in `fluid_ceiling/hot`, its quest task and its lang are gone.
+Worlds lose any they had. The glass column, still head, coil condenser, cow receiver, hot tube and separating funnel
+each took a glass pipe in their recipes and take a colourless glass pane (`forge:glass_panes/colorless`) in its place;
+a pane either side of glass makes nothing now. Create's own windowed copper pipe is untouched and still weathers.
+
+**Clearer lab glass** (`lab_glass_texture`, `lab_models`). The body's alpha is 18 of 255 where it was 44, so it lets
+through about 93% of the light where it let through 83%; the rim 104 (was 150), the edge shading 62 (105), the streak of
+reflection 50 (92), and the coil's 150 and 92 (175 and 120). `drop_hidden_faces()` drops each face of a box that lies
+wholly inside another box of the same piece, or inside the stand's iron, so looking through a piece shows its outer wall
+once; the round flask and separating funnel are built of stacked boxes rather than overlapping ones for it. The coil and
+the thermometer inside the glass keep their faces.
+
+**Checked in game.** A dev client opened every scene and sought to its last keyframe (`ponder <item>` over RCON, a click
+at the end of the progress bar); each was screenshotted and looked at, and the Bakelite press, the cold lines and the
+plant's pumps were changed after. Pictures are in `builds/screenshots/0.51.0`, one per scene under `scenes`.
+
+Known gaps: the kinetics and machine scenes keep their plain checker floors with no props, as Create's own do; the
+bench scene's netherrack under its two fires shows in the floor's edge.

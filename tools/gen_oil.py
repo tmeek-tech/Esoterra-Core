@@ -517,7 +517,7 @@ def worldgen():
 # ------------------------------------------------------------------------------------------------ structures
 
 def pipe(*sides):
-    return ('create:fluid_pipe', dict({d: 'true' if d in sides else 'false'
+    return ('mcremix:steel_fluid_pipe', dict({d: 'true' if d in sides else 'false'
                                        for d in ('north', 'south', 'east', 'west', 'up', 'down')}, waterlogged='false'))
 
 
@@ -534,10 +534,9 @@ def ponder_schematics():
     """
     deep = ('minecraft:deepslate', {'axis': 'y'})
     oil = ('mcremix:crude_oil', {'level': '0'})
-    tank = lambda pos: ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window'},
-                        G.lone_tank_nbt(pos))
+    tank = lambda pos: G.steel_tank(pos)
     b = {}
-    G.plate(b, 7)
+    G.plate(b, 7, 'cave')
     for y in range(1, 5):
         for x in range(7):
             for z in range(2, 7):
@@ -551,24 +550,25 @@ def ponder_schematics():
     b[(3, 5, 3)] = ('create:hose_pulley', {'facing': 'north', 'waterlogged': 'false'})
     b[(4, 5, 3)] = ('create:creative_motor', {'facing': 'west'})
     b[(2, 5, 3)] = pipe('west', 'east')
-    b[(1, 5, 3)] = ('create:mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
+    b[(1, 5, 3)] = ('mcremix:steel_mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
     b[(1, 5, 4)] = ('create:cogwheel', {'axis': 'x', 'waterlogged': 'false'})
     b[(2, 5, 4)] = ('create:creative_motor', {'facing': 'west'})
     b[(0, 5, 3)] = tank((0, 5, 3))
     G.save_structure('oil/pocket', (7, 7, 7), b)
 
     b = {}
-    G.plate(b)
+    G.plate(b, 5, 'plant')
     b[(2, 1, 2)] = ('mcremix:diesel_engine', {'facing': 'north'})
     b[(1, 1, 2)] = ('create:hand_crank', {'facing': 'west', 'waterlogged': 'false'})
     b[(3, 1, 2)] = ('create:shaft', {'axis': 'x', 'waterlogged': 'false'})
     b[(4, 1, 2)] = ('create:gearbox', {'axis': 'y'})
     b[(2, 1, 3)] = pipe('north', 'south')
     b[(2, 1, 4)] = tank((2, 1, 4))
+    G.lamp_post(b, 0, 4)
     G.save_structure('diesel_engine/intro', (5, 3, 5), b)
 
     b = {}
-    G.plate(b)
+    G.plate(b, 5, 'plant')
     b[(2, 1, 2)] = ('mcremix:steel_furnace', {'chimney': 'true', 'facing': 'north', 'heat': 0, 'lit': 'true'})
     b[(1, 1, 2)] = pipe('west', 'east')
     b[(3, 1, 2)] = pipe('west', 'east')
@@ -576,6 +576,7 @@ def ponder_schematics():
         b[(x, 1, 2)] = tank((x, 1, 2))
     b[(2, 2, 2)] = pipe('down', 'south')
     b[(2, 2, 3)] = pipe('north', 'south')
+    G.lamp_post(b, 0, 4)
     G.save_structure('steel_furnace/cracking', (5, 3, 5), b)
 
 

@@ -25,7 +25,7 @@ public class BoilerScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("kiln_boiler", "Heating a steam boiler with a Furnace");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kiln/boiler");
 		scene.idle(5);
 
 		BlockPos kiln = util.grid().at(3, 1, 3);

@@ -281,12 +281,13 @@ def ponder_schematics():
     (0,1,2) through a shaft at (1,1,2), and an andesite funnel on its east side at (3,1,2) to take its coils.
     """
     b = {}
-    G.plate(b, 5)
+    G.plate(b, 5, 'plant')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(1, 1, 2)] = ('create:shaft', {'axis': 'x', 'waterlogged': 'false'})
     b[(2, 1, 2)] = ('mcremix:coil_winder', {'facing': 'north', 'patina': 'none'})
     b[(3, 1, 2)] = ('create:andesite_funnel', {'facing': 'east', 'extracting': 'true', 'powered': 'false',
                                                'waterlogged': 'false'})
+    G.lamp_post(b, 0, 4)
     G.save_structure('coil_winder/intro', (5, 3, 5), b)
 
 

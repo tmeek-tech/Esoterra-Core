@@ -32,7 +32,7 @@ public class FrictionPointScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("friction_points", "Supports");
 		scene.configureBasePlate(0, 0, 9);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kinetics/friction_points");
 		scene.idle(5);
 
 		BlockPos box = util.grid().at(4, 1, 6);
@@ -141,7 +141,7 @@ public class FrictionPointScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("brackets", "Brackets");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kinetics/brackets");
 		scene.idle(5);
 
 		Selection line = util.select().fromTo(0, 1, 2, 4, 1, 2);
@@ -283,7 +283,7 @@ public class FrictionPointScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("encasing", "Casings in every material");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kinetics/encasing");
 		scene.idle(5);
 
 		Selection line = util.select().fromTo(0, 1, 2, 4, 1, 2);
@@ -360,7 +360,7 @@ public class FrictionPointScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("wood_fuse", "Wood as a fuse");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kinetics/wood_fuse");
 		scene.idle(5);
 
 		Selection line = util.select().fromTo(0, 1, 2, 4, 1, 2);
@@ -409,7 +409,7 @@ public class FrictionPointScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("speed_controller", "Speed controllers as supports");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kinetics/speed_controller");
 		scene.idle(5);
 
 		BlockPos controller = util.grid().at(2, 1, 2);

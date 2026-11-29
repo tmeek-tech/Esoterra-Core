@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "BNB",
-    "BTB"
+    "BPB"
   ],
   "key": {
     "B": {
@@ -12,8 +12,8 @@
     "N": {
       "tag": "forge:nuggets/iron"
     },
-    "T": {
-      "item": "mcremix:glass_pipe"
+    "P": {
+      "tag": "forge:glass_panes/colorless"
     }
   },
   "result": {

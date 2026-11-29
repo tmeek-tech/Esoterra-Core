@@ -10,16 +10,15 @@ import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * What this mod's pipes, pumps and tanks are made of: brass, iron, steel or aluminium, or glass (pipes only). Copper
- * ones are Create's own. How hot a fluid each can hold is data, in the {@code mcremix:fluid_ceiling/*} block tags; this
- * decides what the part looks like, how it fails when something too hot goes through it, and what else its metal does:
- * brass pipes are thin and slow a line to half, glass ones to a quarter; iron rusts and, rusted through, leaks
- * ({@link Leaks}); steel rusts too, but never past its first stage; aluminium melts beside anything Hot.
+ * What this mod's pipes, pumps and tanks are made of: brass, iron, steel or aluminium. Copper ones are Create's own.
+ * How hot a fluid each can hold is data, in the {@code mcremix:fluid_ceiling/*} block tags; this decides what the part
+ * looks like, how it fails when something too hot goes through it, and what else its metal does: brass pipes are thin
+ * and slow a line to half; iron rusts and, rusted through, leaks ({@link Leaks}); steel rusts too, but never past its
+ * first stage; aluminium melts beside anything Hot. Glass pipes went in 0.51.0 (Taran).
  */
 public enum FluidPartMaterial {
 	BRASS,
 	IRON,
-	GLASS,
 	STEEL,
 	ALUMINIUM;
 
@@ -27,8 +26,6 @@ public enum FluidPartMaterial {
 	public enum Failure {
 		/** Copper, brass, iron and steel glow, smoke and burst, dropping as an item, as an over-speed shaft does. */
 		BURSTS,
-		/** Glass cracks, then shatters, and nothing is left of it. */
-		SHATTERS,
 		/** PVC softens, droops and drips, then splits; what is left is no use to anyone. */
 		SAGS,
 		/** Aluminium glows and drips, then melts, and runs down to set as rough aluminium where it lands. */
@@ -41,9 +38,9 @@ public enum FluidPartMaterial {
 		this.id = name().toLowerCase(Locale.ROOT);
 	}
 
-	/** {@code iron_fluid_pipe}, or {@code glass_pipe}: glass pipes are all glass, unlike Create's glass-windowed one. */
+	/** {@code iron_fluid_pipe}. */
 	public String pipeName() {
-		return this == GLASS ? "glass_pipe" : id + "_fluid_pipe";
+		return id + "_fluid_pipe";
 	}
 
 	public String pumpName() {
@@ -60,7 +57,7 @@ public enum FluidPartMaterial {
 	 * sets its own flow instead.
 	 */
 	public boolean hasElectricPump() {
-		return hasPumpAndTank() && this != BRASS;
+		return this != BRASS;
 	}
 
 	/** {@code iron_fluid_tank}: the block's name, and the start of its textures' names. */
@@ -68,17 +65,12 @@ public enum FluidPartMaterial {
 		return id + "_fluid_tank";
 	}
 
-	/** Glass comes as pipes alone; every metal as pipes, pumps and tanks. */
-	public boolean hasPumpAndTank() {
-		return this != GLASS;
-	}
-
 	/**
 	 * Every metal whose tanks make a boiler has a steam engine of its own, which goes on its tanks alone (Taran,
 	 * 0.24.0): brass, iron and steel. Aluminium tanks make no boiler, so there is no aluminium engine.
 	 */
 	public boolean hasEngine() {
-		return hasPumpAndTank() && this != ALUMINIUM;
+		return this != ALUMINIUM;
 	}
 
 	/** {@code brass_steam_engine}. */
@@ -88,7 +80,6 @@ public enum FluidPartMaterial {
 
 	public Failure failure() {
 		return switch (this) {
-			case GLASS -> Failure.SHATTERS;
 			case ALUMINIUM -> Failure.MELTS;
 			default -> Failure.BURSTS;
 		};
@@ -96,11 +87,10 @@ public enum FluidPartMaterial {
 
 	/**
 	 * The kinetic material of the same metal, whose top speed its pumps keep to, mechanical or electric: 96 RPM for
-	 * brass, 256 for iron, as for Create's copper pump, 512 for steel and aluminium. Glass makes no pump.
+	 * brass, 256 for iron, as for Create's copper pump, 512 for steel and aluminium.
 	 */
-	@Nullable
 	public KineticMaterial kinetic() {
-		return hasPumpAndTank() ? KineticMaterial.valueOf(name()) : null;
+		return KineticMaterial.valueOf(name());
 	}
 
 	/**
@@ -117,15 +107,11 @@ public enum FluidPartMaterial {
 	}
 
 	/**
-	 * How many times slower fluid goes through a pipe of it than through copper: half in brass, a quarter in glass. A
-	 * line goes at the pace of its slowest pipe.
+	 * How many times slower fluid goes through a pipe of it than through copper: half in brass. A line goes at the
+	 * pace of its slowest pipe.
 	 */
 	public int slowdown() {
-		return switch (this) {
-			case BRASS -> 2;
-			case GLASS -> 4;
-			default -> 1;
-		};
+		return this == BRASS ? 2 : 1;
 	}
 
 	/** Brass pipes are thinner: 6 pixels across to Create's 8. */

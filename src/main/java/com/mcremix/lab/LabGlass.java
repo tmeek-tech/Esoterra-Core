@@ -41,7 +41,7 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
  * <li>A hot piece cracks when rain falls on it or water stands beside it (Taran: a lab needs a roof). Rain falls on it
  * where it would put out a fire: on the top of its stack of glassware, under open sky, so a roof of glass keeps it
  * off as well as one of stone. A piece is hot over any heat from Warm up, and the column and still head above a flask
- * are hot while it boils. Cool glass is safe, and so are glass pipes.</li>
+ * are hot while it boils. Cool glass is safe.</li>
  * <li>A cracked piece hisses and shows its cracks, and {@link #SHATTERS_AFTER} ticks later it shatters, leaving
  * nothing, and what it held spills.</li>
  * </ul>

@@ -43,8 +43,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * Pipes, pumps and tanks in brass, iron, steel and aluminium, and pipes in glass: Create's copper ones in other
- * materials, rated for hotter or colder fluids (see {@link com.mcremix.fluids.FluidHeat}) and each doing what its
+ * Pipes, pumps and tanks in brass, iron, steel and aluminium: Create's copper ones in other materials, rated for hotter or colder fluids (see {@link com.mcremix.fluids.FluidHeat}) and each doing what its
  * material does ({@link FluidPartMaterial}). Models are Create's own, drawn in their textures by
  * {@link FluidPartModels}. Power Grid's electric pump in each metal that has a pump but brass
  * ({@link MetalElectricPumpBlock}).
@@ -66,11 +65,9 @@ public class ModFluidBlocks {
 		for (FluidPartMaterial material : FluidPartMaterial.values())
 			PIPES.put(material, registerPipe(material));
 		for (FluidPartMaterial material : FluidPartMaterial.values())
-			if (material.hasPumpAndTank())
-				PUMPS.put(material, registerPump(material));
+			PUMPS.put(material, registerPump(material));
 		for (FluidPartMaterial material : FluidPartMaterial.values())
-			if (material.hasPumpAndTank())
-				TANKS.put(material, registerTank(material));
+			TANKS.put(material, registerTank(material));
 		for (FluidPartMaterial material : FluidPartMaterial.values())
 			if (material.hasElectricPump())
 				ELECTRIC_PUMPS.put(material, registerElectricPump(material));
@@ -103,29 +100,18 @@ public class ModFluidBlocks {
 			.forceSolidOff();
 	}
 
-	/** Glass as glass; every metal as a metal block, mined with a pickaxe. */
-	private static Block base(FluidPartMaterial material) {
-		return material == FluidPartMaterial.GLASS ? Blocks.GLASS : Blocks.IRON_BLOCK;
-	}
-
 	private static MapColor color(FluidPartMaterial material) {
 		return switch (material) {
 			case BRASS -> MapColor.TERRACOTTA_YELLOW;
 			case IRON -> MapColor.METAL;
 			case STEEL -> MapColor.COLOR_GRAY;
 			case ALUMINIUM -> MapColor.CLAY;
-			case GLASS -> MapColor.NONE;
 		};
-	}
-
-	private static SoundType sound(FluidPartMaterial material) {
-		return material == FluidPartMaterial.GLASS ? SoundType.GLASS : SoundType.METAL;
 	}
 
 	/** How hard a pipe of it is to break; a pump or tank of it is harder by half. */
 	private static float hardness(FluidPartMaterial material) {
 		return switch (material) {
-			case GLASS -> .5f;
 			case BRASS, ALUMINIUM -> 1.5f;
 			case IRON -> 2f;
 			case STEEL -> 3f;
@@ -139,8 +125,8 @@ public class ModFluidBlocks {
 
 	private static BlockEntry<RatedPipeBlock> registerPipe(FluidPartMaterial material) {
 		return REGISTRATE.block(material.pipeName(), p -> RatedPipeBlock.create(p, material))
-			.initialProperties(() -> base(material))
-			.properties(p -> p.mapColor(color(material)).sound(sound(material)).forceSolidOff()
+			.initialProperties(() -> Blocks.IRON_BLOCK)
+			.properties(p -> p.mapColor(color(material)).sound(SoundType.METAL).forceSolidOff()
 				.strength(hardness(material), 6f))
 			.addLayer(() -> RenderType::cutoutMipped)
 			.onRegister(CreateRegistrate.blockModel(() -> model -> FluidPartModels.pipe(model, material)))
@@ -152,8 +138,8 @@ public class ModFluidBlocks {
 
 	private static BlockEntry<RatedPumpBlock> registerPump(FluidPartMaterial material) {
 		return REGISTRATE.block(material.pumpName(), p -> RatedPumpBlock.create(p, material))
-			.initialProperties(() -> base(material))
-			.properties(p -> p.mapColor(color(material)).sound(sound(material)).noOcclusion()
+			.initialProperties(() -> Blocks.IRON_BLOCK)
+			.properties(p -> p.mapColor(color(material)).sound(SoundType.METAL).noOcclusion()
 				.strength(hardness(material) * 1.5f, 6f))
 			.onRegister(CreateRegistrate.blockModel(() -> model -> FluidPartModels.pump(model, material)))
 			// as Create's pump: a light load, whatever it is made of
@@ -166,8 +152,8 @@ public class ModFluidBlocks {
 
 	private static BlockEntry<RatedTankBlock> registerTank(FluidPartMaterial material) {
 		return REGISTRATE.block(material.tankName(), p -> RatedTankBlock.create(p, material))
-			.initialProperties(() -> base(material))
-			.properties(p -> p.mapColor(color(material)).sound(sound(material)).noOcclusion()
+			.initialProperties(() -> Blocks.IRON_BLOCK)
+			.properties(p -> p.mapColor(color(material)).sound(SoundType.METAL).noOcclusion()
 				.isRedstoneConductor((state, level, pos) -> true)
 				.strength(hardness(material) * 1.5f, 6f))
 			.onRegister(CreateRegistrate.blockModel(() -> model -> FluidPartModels.tank(model, material)))
@@ -184,8 +170,8 @@ public class ModFluidBlocks {
 	/** Power Grid's electric pump in a metal, as hard to break as the metal's mechanical pump. */
 	private static BlockEntry<MetalElectricPumpBlock> registerElectricPump(FluidPartMaterial material) {
 		return REGISTRATE.block(material.electricPumpName(), p -> MetalElectricPumpBlock.create(p, material))
-			.initialProperties(() -> base(material))
-			.properties(p -> p.mapColor(color(material)).sound(sound(material)).noOcclusion()
+			.initialProperties(() -> Blocks.IRON_BLOCK)
+			.properties(p -> p.mapColor(color(material)).sound(SoundType.METAL).noOcclusion()
 				.strength(hardness(material) * 1.5f, 6f))
 			.item()
 			.properties(p -> itemProperties(p, material))
@@ -199,8 +185,8 @@ public class ModFluidBlocks {
 	 */
 	private static BlockEntry<MetalSteamEngineBlock> registerEngine(FluidPartMaterial material) {
 		return REGISTRATE.block(material.engineName(), p -> new MetalSteamEngineBlock(p, material))
-			.initialProperties(() -> base(material))
-			.properties(p -> p.mapColor(color(material)).sound(sound(material)).noOcclusion()
+			.initialProperties(() -> Blocks.IRON_BLOCK)
+			.properties(p -> p.mapColor(color(material)).sound(SoundType.METAL).noOcclusion()
 				.strength(hardness(material) * 1.5f, 6f))
 			.onRegister(block -> BlockStressValues.CAPACITIES.register(block,
 				() -> BlockStressValues.getCapacity(AllBlocks.STEAM_ENGINE.get())))

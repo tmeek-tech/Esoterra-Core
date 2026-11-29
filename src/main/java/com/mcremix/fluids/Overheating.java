@@ -104,7 +104,7 @@ public class Overheating {
 				.5f + urgency * .3f);
 	}
 
-	/** Glowing and smoking or dripping metal, cracking glass, or softening plastic, over a part {@code width} wide. */
+	/** Glowing and smoking or dripping metal, or softening plastic, over a part {@code width} wide. */
 	private static void warn(ServerLevel level, BlockPos pos, int width, int height, Failure failure, BlockState state,
 		float urgency) {
 		double x = pos.getX() + width / 2d, y = pos.getY() + height / 2d, z = pos.getZ() + width / 2d;
@@ -126,12 +126,6 @@ public class Overheating {
 					level.sendParticles(ParticleTypes.FALLING_LAVA, x, pos.getY() + .1, z, 1, spreadXZ, 0, spreadXZ, 0);
 				level.playSound(null, pos, SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, volume,
 					.8f + urgency * .6f);
-			}
-			case SHATTERS -> {
-				level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), x, y, z, 1 + count / 3,
-					spreadXZ, spreadY, spreadXZ, .05);
-				level.sendParticles(ParticleTypes.SMOKE, x, y, z, 1 + count / 3, spreadXZ, spreadY, spreadXZ, .01);
-				level.playSound(null, pos, SoundEvents.GLASS_HIT, SoundSource.BLOCKS, volume, 1.2f + urgency * .8f);
 			}
 			case SAGS -> {
 				// soft plastic dripping off it, and a thin acrid smoke
@@ -161,7 +155,6 @@ public class Overheating {
 				level.playSound(null, pos, SoundEvents.ANVIL_BREAK, SoundSource.BLOCKS, .6f, 1.4f);
 				level.destroyBlock(pos, true);
 			}
-			case SHATTERS -> level.destroyBlock(pos, false);
 			case SAGS -> {
 				level.sendParticles(ParticleTypes.LARGE_SMOKE, x, y, z, 3, .2, .2, .2, .02);
 				level.playSound(null, pos, SoundEvents.SLIME_BLOCK_BREAK, SoundSource.BLOCKS, .8f, .6f);

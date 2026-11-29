@@ -26,7 +26,7 @@ public class SparkPlugScenes {
 		PowerGridSceneBuilder scene = new PowerGridSceneBuilder(builder);
 		scene.title("spark_plug", "Lighting a furnace with a Spark Plug");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "spark_plug/intro");
 		scene.idle(5);
 
 		BlockPos kiln = util.grid().at(2, 1, 2);

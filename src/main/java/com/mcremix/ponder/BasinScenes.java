@@ -31,7 +31,7 @@ public class BasinScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("kiln_basin", "Heating a basin with a Furnace");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "kiln/basin");
 		scene.idle(5);
 
 		BlockPos kiln = util.grid().at(2, 1, 2);

@@ -20,7 +20,7 @@ public class BatteryScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("sodium_sulfur_battery", "Running a Sodium-Sulfur Battery");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "sodium_sulfur_battery/intro");
 		scene.idle(5);
 
 		BlockPos heat = util.grid().at(2, 1, 2);
