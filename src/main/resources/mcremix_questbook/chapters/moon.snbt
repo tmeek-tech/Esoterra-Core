@@ -38,7 +38,7 @@
 				"53D6AD1F23844450"
 			]
 			description: [
-				"Two pumps feed a copper chamber over a steel bell, between four fins, and a spark plug lights it. Mechanical Crafters put it together, as they do every part of a rocket."
+				"Two pumps feed a titanium chamber over a steel bell, between four fins, and a spark plug lights it. Mechanical Crafters put it together, as they do every part of a rocket."
 			]
 			id: "6C2E99F90EB05A4C"
 			rewards: [ ]
@@ -60,7 +60,7 @@
 				"695A658C30C5B030"
 			]
 			description: [
-				"Kerosene rides in copper, liquid oxygen in aluminium, which the cold doesn't crack. The engine burns nearly two parts oxygen to one, so stack about two oxygen tanks to each kerosene tank: the wrong mix leaves fuel unburnt."
+				"Kerosene rides in titanium, liquid oxygen in aluminium, which the cold doesn't crack. The engine burns nearly two parts oxygen to one, so stack about two oxygen tanks to each kerosene tank: the wrong mix leaves fuel unburnt."
 			]
 			id: "0142328604892101"
 			rewards: [ ]
@@ -86,7 +86,7 @@
 				"4DB31E8809C122B4"
 			]
 			description: [
-				"A cabin for three under a copper cone. It weighs the whole rocket against the engine's thrust and works out how far the fuel aboard will take it."
+				"A cabin for three under a titanium cone. It weighs the whole rocket against the engine's thrust and works out how far the fuel aboard will take it."
 				""
 				"Reaching the moon takes 4,500 m/s, coming home 1,200, so a rocket that comes back is mostly fuel. Cargo weighs too: 10 kg an item."
 			]

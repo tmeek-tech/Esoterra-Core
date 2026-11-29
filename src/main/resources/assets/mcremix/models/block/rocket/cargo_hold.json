@@ -82,7 +82,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -155,7 +159,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -274,7 +282,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -347,7 +359,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [

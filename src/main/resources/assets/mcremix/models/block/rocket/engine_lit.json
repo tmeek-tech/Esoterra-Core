@@ -1282,7 +1282,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1355,7 +1359,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1474,7 +1482,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1547,7 +1559,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1638,7 +1654,11 @@
           8,
           -9.6777
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1706,7 +1726,11 @@
           8,
           -9.6777
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     }
   ]
 }

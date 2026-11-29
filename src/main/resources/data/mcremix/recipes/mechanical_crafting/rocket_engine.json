@@ -5,9 +5,6 @@
     "S": {
       "item": "mcremix:spark_plug"
     },
-    "C": {
-      "tag": "forge:plates/copper"
-    },
     "P": {
       "item": "create:mechanical_pump"
     },
@@ -20,10 +17,10 @@
   },
   "pattern": [
     "  S  ",
-    " CPC ",
-    "CCPCC",
+    " TPT ",
+    "TTPTT",
     " TET ",
-    "C E C"
+    "T E T"
   ],
   "result": {
     "item": "mcremix:rocket_engine"

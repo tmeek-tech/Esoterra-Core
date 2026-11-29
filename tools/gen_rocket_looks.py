@@ -1,10 +1,16 @@
 """
 The rocket's sections as Create would draw them (0.47.0, Taran's ask of 2026-11-29: "Can you make the rocket look cool
-when assembled in a way that fits Create's aesthetic?"). Bodies are eight-sided, as Create's shafts and cogs are: riveted
-copper kerosene tanks and polished aluminium oxygen tanks between brass bands, a cargo hold in the item vault's navy, an
-engine bay of industrial iron on four brass fins round a steel bell, and a copper nose stepping up to a brass tip, with
-portholes, a hatch and a cabin of three seats inside. The launch pad is a deck of andesite plates with a flame grate in
-its middle and brass clamps that hold the engine's fins.
+when assembled in a way that fits Create's aesthetic?"; titanium in place of copper in 0.47.1: "Can you make it use
+titanium? Get rid of the copper and give it textures that match Create's quality."). Bodies are eight-sided, as Create's
+shafts and cogs are: riveted titanium kerosene tanks and polished aluminium oxygen tanks between brass bands, a cargo
+hold in the item vault's navy, an engine bay of industrial iron on four titanium fins round a steel bell, and a titanium
+nose stepping up to a brass tip, with portholes, a hatch and a cabin of three of Create's seats inside. The launch pad
+is a deck of andesite plates with a grate in its middle for the flame.
+
+Textures are painted as Create paints its own: a few shades of each metal, picked by hand rather than by noise. Each
+flat of a body is shaded as Create shades a face of its fluid tank, dark at its edges and light across its middle, so
+the flats read as the staves of a barrel; seams are a dark groove over a lit row; frames are lit along their top and
+left and shadowed along their bottom and right.
 
 Each section is drawn by its core block alone (RocketSectionBlock), in the core's own frame: the section's middle column
 is the core's, so a body is centred on x = z = 8 and spans -16 to 32. An eight-sided body is four boxes, two square and
@@ -12,7 +18,6 @@ two turned 45 degrees, each drawing only its two ends, which are the octagon's f
 cut to an octagon by its texture, so the models are cutout. Textures are 1 texel to the pixel, as vanilla's are.
 """
 import math
-import random
 
 from PIL import Image
 
@@ -20,24 +25,30 @@ G = None  # gen_assets, set by run()
 
 T8 = math.tan(math.pi / 8)  # an octagon's side over its width across the flats
 
-# Create's own palettes, darkest first: copper (its fluid tank), brass (its brass block), the item vault's navy and its
-# iron bands, industrial iron, andesite (its casing); aluminium from the mod's aluminium block
-COPPER = [(144, 73, 49), (154, 80, 56), (167, 90, 64), (178, 98, 71), (194, 107, 76), (200, 116, 86), (214, 123, 91),
-          (227, 130, 108)]
+# Create's own palettes, darkest first: brass (its brass block), the item vault's navy and its iron bands, industrial
+# iron, andesite (its casing). Titanium is the mod's own warm grey and aluminium the mod's cool white, each in eight
+# shades about as far apart as the eight of Create's copper fluid tank.
+TITANIUM = [(94, 90, 88), (104, 100, 97), (114, 110, 106), (125, 121, 116), (135, 131, 125), (146, 142, 135),
+            (158, 153, 146), (171, 166, 158)]
+ALUMINIUM = [(150, 157, 166), (163, 170, 179), (176, 183, 191), (188, 195, 203), (199, 206, 213), (210, 216, 222),
+             (220, 225, 230), (232, 236, 240)]
 BRASS = [(114, 71, 49), (158, 105, 71), (191, 142, 85), (206, 160, 90), (215, 170, 94), (228, 183, 99),
          (238, 193, 104), (247, 203, 108), (251, 220, 125), (255, 235, 140)]
 NAVY = [(49, 48, 55), (53, 52, 61), (57, 56, 66), (65, 65, 80), (68, 72, 90), (70, 78, 97), (73, 86, 105), (75, 94, 113)]
 VAULT_IRON = [(105, 105, 98), (132, 130, 119), (159, 155, 147), (188, 182, 174)]
-IRON = [(53, 52, 56), (63, 62, 66), (68, 68, 68), (73, 72, 72), (79, 79, 79), (89, 88, 88), (103, 97, 97),
-        (117, 113, 113), (141, 139, 139)]
-ANDESITE = [(80, 83, 81), (88, 91, 88), (96, 99, 95), (104, 108, 104), (112, 117, 112), (130, 135, 132),
-            (143, 150, 145), (154, 164, 157), (168, 179, 171)]
-ALUMINIUM = [(170, 178, 187), (197, 204, 212), (205, 212, 219), (211, 217, 223), (218, 223, 229), (225, 230, 235)]
-SEAT = [(119, 36, 52), (131, 40, 54), (144, 45, 54), (156, 49, 55), (169, 53, 57), (182, 58, 58)]
+IRON = [(43, 43, 46), (53, 52, 56), (63, 62, 66), (68, 68, 68), (73, 72, 72), (79, 79, 79), (89, 88, 88),
+        (103, 97, 97), (117, 113, 113), (141, 139, 139), (152, 151, 151)]
+ANDESITE = [(53, 59, 57), (64, 69, 67), (73, 76, 74), (80, 83, 81), (88, 91, 88), (96, 99, 95), (104, 108, 104),
+            (112, 117, 112), (130, 135, 132), (143, 150, 145), (154, 164, 157), (168, 179, 171)]
 # a bell glowing as it fires, from dull red at its mouth to near white in its throat
 GLOW = [(150, 44, 24), (196, 64, 28), (232, 106, 40), (250, 158, 66), (255, 212, 124), (255, 242, 206)]
 STEEL = [(60, 60, 65), (68, 68, 73), (77, 77, 82), (86, 86, 91), (95, 95, 99), (104, 103, 107), (114, 113, 116),
          (124, 123, 126)]
+# a porthole's glass, darkest first, the last its glint
+GLASS = [(52, 64, 76), (64, 80, 94), (84, 104, 120), (176, 200, 212)]
+# the colours heat leaves on steel, from the bell's throat outward: straw, bronze, purple, blue
+HEAT = [(196, 170, 112), (164, 116, 78), (122, 92, 128), (88, 104, 150)]
+FROST = (238, 243, 247)
 
 CLEAR = (0, 0, 0, 0)
 
@@ -55,55 +66,8 @@ def mix(a, b, k):
     return tuple(round(a[i] + (b[i] - a[i]) * k) for i in range(3))
 
 
-def blend(pal, k):
-    """k of the way along the palette, from its darkest (0) to its lightest (1), blended between its shades."""
-    k = max(0.0, min(1.0, k)) * (len(pal) - 1)
-    i = min(len(pal) - 2, int(k))
-    return mix(pal[i], pal[i + 1], k - i)
-
-
-def times(c, share):
-    return tuple(max(0, min(255, round(v * share))) for v in c[:3])
-
-
-def smooth_noise(seed, size, cells):
-    """Value noise over a size by size texture, tiling, from a cells by cells grid: 0 to 1."""
-    rng = random.Random(seed)
-    grid = [[rng.random() for _ in range(cells)] for _ in range(cells)]
-
-    def at(x, y):
-        fx, fy = x / size * cells, y / size * cells
-        x0, y0 = int(fx) % cells, int(fy) % cells
-        x1, y1 = (x0 + 1) % cells, (y0 + 1) % cells
-        tx, ty = fx - int(fx), fy - int(fy)
-        tx, ty = tx * tx * (3 - 2 * tx), ty * ty * (3 - 2 * ty)
-        top = grid[y0][x0] + (grid[y0][x1] - grid[y0][x0]) * tx
-        bottom = grid[y1][x0] + (grid[y1][x1] - grid[y1][x0]) * tx
-        return top + (bottom - top) * ty
-    return at
-
-
 def sheet(w, h=None, fill=CLEAR):
     return Image.new('RGBA', (w, h or w), fill)
-
-
-def metal(pal, lo, hi, size=32, seed=0, cells=4, grain=0.0):
-    """A plate of one metal: its shades lo to hi of the palette (0 to 1), wandering softly, with a little grain."""
-    img = sheet(size)
-    noise = smooth_noise(seed, size, cells)
-    rng = random.Random(seed + 1)
-    for y in range(size):
-        for x in range(size):
-            k = lo + (hi - lo) * noise(x, y) + (rng.random() - 0.5) * grain
-            img.putpixel((x, y), blend(pal, k) + (255,))
-    return img
-
-
-def darken(img, x, y, share):
-    if 0 <= x < img.width and 0 <= y < img.height:
-        c = img.getpixel((x, y))
-        if c[3]:
-            img.putpixel((x, y), times(c, share) + (255,))
 
 
 def put(img, x, y, colour):
@@ -111,57 +75,85 @@ def put(img, x, y, colour):
         img.putpixel((x, y), tuple(colour[:3]) + (255,))
 
 
-def rivet(img, x, y, light):
-    """A rivet head: a lit pixel and the shadow it casts below it, a share of the plate's own lightness."""
-    put(img, x, y, light)
-    darken(img, x, y + 1, 0.84)
+def paint(img, x, y, pal, i):
+    """A pixel of the palette's shade i, held to the palette's ends."""
+    put(img, x, y, pal[max(0, min(len(pal) - 1, i))])
 
 
-def seam(img, row, share=0.84):
-    for x in range(img.width):
-        darken(img, x, row, share)
+# A body's flat, 19 pixels across, is centred on a 32-texel texture: columns 6 to 25, the outer two half shown. Create's
+# fluid tank shades a face's columns dark at its edges and light across its middle, with a stave or two a shade down;
+# each flat here is shaded the same way (0 at its edges, 5 across its middle).
+STAVE = [0, 2, 3, 3, 4, 4, 5, 4, 5, 5, 5, 5, 4, 5, 4, 4, 3, 3, 2, 0]
+
+
+def stave(x):
+    return STAVE[min(max(x - 6, 0), len(STAVE) - 1)]
+
+
+def fill(img, pal, shade):
+    """Every pixel of the texture, shade(x, y) picking its palette shade."""
+    for y in range(img.height):
+        for x in range(img.width):
+            paint(img, x, y, pal, shade(x, y))
+    return img
+
+
+def light(nx, ny):
+    """How lit an edge facing (nx, ny) on the texture is, from -1 to 1: lit from the top left, as Create lights its
+    bevels."""
+    d = math.hypot(nx, ny) or 1
+    return -(nx + ny) / d / math.sqrt(2)
 
 
 def octagon_mask(img, w, colour_at=None):
-    """Clears everything outside an octagon w across its flats, centred on the texture; colours what is inside."""
+    """Clears everything outside an octagon w across its flats, centred on the texture; colours what is inside,
+    colour_at(x, y, depth, lit) choosing each pixel, where depth is how far in from the edge it is and lit how lit the
+    nearest edge is."""
     size = img.width
     a = w / 2
     for y in range(size):
         for x in range(size):
-            dx, dy = abs(x + 0.5 - size / 2), abs(y + 0.5 - size / 2)
-            inside = dx <= a and dy <= a and dx + dy <= a * math.sqrt(2)
-            if not inside:
+            sx, sy = x + 0.5 - size / 2, y + 0.5 - size / 2
+            dx, dy = abs(sx), abs(sy)
+            depths = (a - dx, a - dy, (a * math.sqrt(2) - dx - dy) / math.sqrt(2))
+            depth = min(depths)
+            if depth < 0:
                 img.putpixel((x, y), CLEAR)
             elif colour_at:
-                c = colour_at(x, y, dx, dy, a)
+                k = depths.index(depth)
+                normal = ((math.copysign(1, sx), 0), (0, math.copysign(1, sy)),
+                          (math.copysign(1, sx), math.copysign(1, sy)))[k]
+                c = colour_at(x, y, depth, light(*normal))
                 if c is not None:
-                    img.putpixel((x, y), tuple(c[:3]) + (255,))
+                    put(img, x, y, c)
     return img
 
 
-def octagon_depth(dx, dy, a):
-    """How far a point is in from the edge of an octagon of apothem a, in pixels."""
-    return min(a - dx, a - dy, (a * math.sqrt(2) - dx - dy) / math.sqrt(2))
-
-
-def ring(img, cx, cy, r_out, r_in, colour_at):
-    """Paints the pixels between two circles round (cx, cy), colour_at(dx, dy) choosing each; inside r_in is cleared
-    if colour_at returns None for it."""
+def ring(img, cx, cy, r_out, r_in, pal, lit=6, shadow=3, clear=True, rim=None):
+    """
+    A round rim between two circles round (cx, cy), raised: its outer half lit on its top left and its inner half on
+    its bottom right, each at most two shades from its own. Inside, cleared (a porthole) unless told not to; outside,
+    rim gives the plate's shade for a pixel of shadow cast under its bottom right.
+    """
     for y in range(img.height):
         for x in range(img.width):
             dx, dy = x + 0.5 - cx, y + 0.5 - cy
             d = math.hypot(dx, dy)
+            k = light(dx, dy)
             if d <= r_in:
-                img.putpixel((x, y), CLEAR)
+                if clear:
+                    img.putpixel((x, y), CLEAR)
             elif d <= r_out:
-                put(img, x, y, colour_at(dx, dy))
+                outer = d > (r_in + r_out) / 2
+                paint(img, x, y, pal, round(lit + 1.5 * k) if outer else round(shadow - 1.5 * k))
+            elif rim and d <= r_out + 1 and k < -0.3:
+                rim(x, y)
 
 
-def lit_round(dx, dy, pal, lo, hi):
-    """A rounded brass rim, lit from the top left."""
-    d = math.hypot(dx, dy) or 1
-    k = 0.5 - 0.5 * (dx + dy) / d / math.sqrt(2)
-    return blend(pal, lo + (hi - lo) * k)
+def bolt(img, x, y, pal, lit, dark):
+    """A bolt head as Create draws one: a lit pixel, and a shadow beside and below it."""
+    paint(img, x, y, pal, lit)
+    paint(img, x + 1, y + 1, pal, dark)
 
 
 def size_for(w):
@@ -178,309 +170,346 @@ def save(img, name):
     G.save_png(img, G.asset('textures', 'block', 'rocket', name + '.png'))
 
 
-def copper_plate(seed=11, seams=(16,), rivets=True):
-    img = metal(COPPER, 0.55, 0.72, seed=seed, cells=4, grain=0.05)
-    for row in seams:
-        seam(img, row, 0.84)
-        if rivets:
-            for x in (10, 16, 22):
-                rivet(img, x, row + 2, COPPER[7])
+# the kerosene tank's two welded seams, as rows down from its top; row 0 sits under the band of the section above
+SEAMS = (9, 19)
+
+
+def titanium_plate():
+    """
+    The kerosene tank, drawn as Create draws its fluid tank but in titanium: three plates welded at two seams, each seam
+    a dark groove over a lit row, with a rivet by each end of a seam.
+    """
+    def shade(x, y):
+        i = stave(x)
+        if y == 0:
+            return i - 1
+        if y in SEAMS:
+            return min(i, 1)
+        if y - 1 in SEAMS:
+            return 1 if i == 0 else i + 2
+        return i
+    img = fill(sheet(32), TITANIUM, shade)
+    for row in SEAMS:
+        for x in (8, 23):
+            bolt(img, x, row + 3, TITANIUM, 7, stave(x + 1) - 2)
     return img
-
-
-def bands():
-    """Every band's three rows, one style to each four rows: brass with rivets, the vault's iron."""
-    img = sheet(32)
-    for x in range(32):
-        put(img, x, 0, BRASS[6])
-        put(img, x, 1, BRASS[4])
-        put(img, x, 2, BRASS[2])
-        put(img, x, 4, VAULT_IRON[3])
-        put(img, x, 5, VAULT_IRON[2])
-        put(img, x, 6, VAULT_IRON[1])
-    for x in range(1, 32, 5):
-        put(img, x, 1, BRASS[8])
-        put(img, x, 5, VAULT_IRON[3])
-    return img
-
-
-def bulkhead(w=48):
-    """A section's top or bottom: a brass rim round an iron plate bolted in a ring."""
-    size = size_for(w)
-    img = metal(IRON, 0.45, 0.62, size=size, seed=21, cells=4, grain=0.04)
-
-    def colour(x, y, dx, dy, a):
-        depth = octagon_depth(dx, dy, a)
-        if depth < 1:
-            return BRASS[3]
-        if depth < 2:
-            return BRASS[5]
-        if depth < 3:
-            return times(img.getpixel((x, y)), 0.86)
-        return None
-    octagon_mask(img, w, colour)
-    c = size / 2
-    for i in range(8):
-        angle = math.pi / 8 + i * math.pi / 4
-        x, y = int(c + math.cos(angle) * (w / 2 - 6)), int(c + math.sin(angle) * (w / 2 - 6))
-        rivet(img, x, y, IRON[8])
-    return img
-
-
-def cap(w, pal, lo, hi, seed, rim=None):
-    """A plain top or bottom of one metal, its edge lit."""
-    size = size_for(w)
-    img = metal(pal, lo, hi, size=size, seed=seed, cells=2, grain=0.04)
-
-    def colour(x, y, dx, dy, a):
-        if rim and octagon_depth(dx, dy, a) < 1:
-            return blend(pal, rim)
-        return None
-    return octagon_mask(img, w, colour)
 
 
 def aluminium_plate():
-    """Polished, as the aluminium columns are: no bolts or seams, brightest toward the top, a little frost low down
-    where the cold settles."""
-    img = metal(ALUMINIUM, 0.35, 0.6, seed=31, cells=3, grain=0.03)
-    noise = smooth_noise(33, 32, 8)
-    for y in range(32):
-        lift = 0.06 * (16 - y) / 16
-        for x in range(32):
-            c = img.getpixel((x, y))
-            c = times(c, 1 + lift)
-            # frost along the bottom of the tank (texture rows 24 to 28, just over its lower band)
-            if y >= 23:
-                frost = max(0.0, (y - 22) / 6) * noise(x, y)
-                c = mix(c, (236, 241, 245), min(0.55, frost))
-            img.putpixel((x, y), c + (255,))
-    return img
-
-
-def iron_plate():
-    img = metal(IRON, 0.45, 0.62, seed=41, cells=4, grain=0.04)
-    for x in (10, 16, 22):
-        rivet(img, x, 6, IRON[8])
-        rivet(img, x, 25, IRON[8])
+    """
+    The oxygen tank's aluminium, polished as the aluminium columns are: no seams or bolts, each flat shaded round with
+    a bright streak left of its middle, and a ragged edge of frost along its foot, where the cold settles.
+    """
+    streak = {10: 1, 11: 2, 12: 2, 13: 1}
+    img = fill(sheet(32), ALUMINIUM, lambda x, y: stave(x) + streak.get(x, 0) - (y == 0))
+    frost = [2, 1, 3, 1, 0, 2, 1, 1, 3, 2, 0, 1, 2, 1, 1, 3, 1, 0, 2, 1, 2, 3, 1, 1, 0, 2, 1, 3, 2, 1, 1, 0]
+    for x in range(32):
+        for y in range(28 - frost[x], 29):
+            put(img, x, y, mix(img.getpixel((x, y)), FROST, 0.6 if y > 28 - frost[x] else 0.35))
     return img
 
 
 def navy_plate(door=False):
-    img = metal(NAVY, 0.45, 0.75, seed=51, cells=4, grain=0.04)
+    """
+    The cargo hold in the item vault's navy, each flat shaded as the vault's sides are, with the vault's iron bolts at
+    its corners; on its north, a door framed in the vault's iron, its panel set back, with a brass handle.
+    """
+    img = fill(sheet(32), NAVY, lambda x, y: stave(x) + 1 - (y == 0))
     if not door:
-        for x in (9, 23):
-            for y in (6, 25):
+        for x in (9, 21):
+            for y in (4, 24):
                 put(img, x, y, VAULT_IRON[3])
                 put(img, x + 1, y, VAULT_IRON[2])
                 put(img, x, y + 1, VAULT_IRON[1])
                 put(img, x + 1, y + 1, VAULT_IRON[0])
         return img
-    # a door, brass framed, its handle on the right
-    x0, x1, y0, y1 = 10, 22, 6, 27
+    x0, x1, y0, y1 = 10, 21, 5, 28
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1):
-            edge = x in (x0, x1) or y in (y0, y1)
-            if edge:
-                put(img, x, y, BRASS[6] if (x == x0 or y == y0) else BRASS[3])
+            if x == x0 or y == y0:
+                put(img, x, y, VAULT_IRON[3 if x < x1 and y < y1 else 2])
+            elif x == x1 or y == y1:
+                put(img, x, y, VAULT_IRON[1])
             else:
-                darken(img, x, y, 0.9)
-    for y in (12, 13, 20, 21):
-        put(img, x0 + 1, y, BRASS[5])
-    put(img, x1 - 2, 16, BRASS[8])
-    put(img, x1 - 2, 17, BRASS[5])
-    darken(img, x1 - 2, 18, 0.8)
+                # set back behind the frame, so in its shadow along its top and left
+                paint(img, x, y, NAVY, stave(x) - (x == x0 + 1 or y == y0 + 1))
+    for y in (9, 23):
+        put(img, x0 - 1, y, VAULT_IRON[2])
+        put(img, x0 - 1, y + 1, VAULT_IRON[0])
+    for y, i in ((15, 8), (16, 6), (17, 3)):
+        paint(img, x1 - 2, y, BRASS, i)
     return img
 
 
+def iron_plate():
+    """
+    The engine bay in Create's industrial iron, each flat shaded round, with a rivet in each corner and three louvres
+    across its middle to let the heat out, each a dark slot over a lit lip.
+    """
+    louvres = (6, 9, 12)
+
+    def shade(x, y):
+        i = stave(x) + 3
+        if y == 0:
+            return i - 1
+        if 9 <= x <= 22:
+            if y in louvres:
+                return 2
+            if y - 1 in louvres:
+                return 8
+        return i
+    img = fill(sheet(32), IRON, shade)
+    for x in (8, 23):
+        for y in (2, 14):
+            bolt(img, x, y, IRON, 10, stave(x + 1) + 1)
+    return img
+
+
+def bands():
+    """A band three rows tall, a pixel proud of the body: brass, lit along its top edge and in shadow along its foot,
+    with a rivet every five pixels; each flat a shade or two down at its edges, as the bodies are."""
+    img = sheet(32)
+    for x in range(32):
+        e = 0 if stave(x) >= 4 else -1 if stave(x) >= 2 else -2
+        for y, i in ((0, 8), (1, 6), (2, 4)):
+            paint(img, x, y, BRASS, i + e)
+    for x in (8, 13, 18, 23):
+        bolt(img, x, 1, BRASS, 9, 2)
+    return img
+
+
+def bulkhead(w=48):
+    """A section's top or bottom: a raised brass rim round a plate of industrial iron, with a ring of eight bolts and a
+    round hatch in its middle."""
+    size = size_for(w)
+    img = sheet(size)
+    c = size / 2
+
+    def colour(x, y, depth, lit):
+        if depth < 1:
+            return BRASS[round(6 + 1.5 * lit)]
+        if depth < 2:
+            return BRASS[round(4 - 1.5 * lit)]
+        if depth < 3 and lit > 0.3:
+            return IRON[4]
+        return IRON[6]
+    octagon_mask(img, w, colour)
+    for i in range(8):
+        angle = math.pi / 8 + i * math.pi / 4
+        r = w / 2 - 5
+        bolt(img, int(c + math.cos(angle) * r), int(c + math.sin(angle) * r), IRON, 10, 4)
+    for y in range(size):
+        for x in range(size):
+            if math.hypot(x + 0.5 - c, y + 0.5 - c) <= 5:
+                put(img, x, y, IRON[5])
+    ring(img, c, c, 7, 5, IRON, lit=9, shadow=4, clear=False, rim=lambda x, y: put(img, x, y, IRON[4]))
+    for x in range(int(c) - 2, int(c) + 2):
+        put(img, x, int(c) - 1, IRON[9])
+        put(img, x, int(c), IRON[3])
+    return img
+
+
+def ledge(w, pal, base):
+    """A step's top, its ledge: lit, its edge a shade up on its top left and a shade down on its bottom right."""
+    return octagon_mask(sheet(size_for(w)), w, lambda x, y, depth, lit: pal[base + (round(lit) if depth < 1 else 0)])
+
+
 def cabin_wall(window=False, hatch=False):
-    """The cabin's copper, between its bands: rows 3 to 20 of the texture are 21 to 4 pixels up the nose. A porthole
-    is a brass ring with nothing in it; the hatch is a door with its own small porthole and a wheel."""
-    img = metal(COPPER, 0.55, 0.72, seed=61, cells=4, grain=0.05)
+    """
+    The cabin's titanium, rows 3 to 20 of the texture (21 to 4 pixels up the nose), shaded as the tanks are. A porthole
+    is a raised brass rim round dark glass with a glint on it; seen from inside, the glass's face is turned away and
+    not drawn, so the crew see out. The hatch is a titanium door, hinged in brass, with a brass wheel in its middle,
+    four spokes to its hub.
+    """
+    img = fill(sheet(32), TITANIUM, lambda x, y: stave(x) - (y == 3))
+
+    def wall(x, y):
+        paint(img, x, y, TITANIUM, stave(x) - 2)
     if window:
-        ring(img, 16, 12, 4.6, 3.0, lambda dx, dy: lit_round(-dx, -dy, BRASS, 0.25, 0.85))
+        for y in range(32):
+            for x in range(32):
+                dx, dy = x + 0.5 - 16, y + 0.5 - 12
+                if math.hypot(dx, dy) <= 3.0:
+                    put(img, x, y, GLASS[2 if light(dx, dy) < -0.5 else 1 if dy > 0 else 0])
+        for x, y in ((14, 10), (15, 10), (14, 11)):
+            put(img, x, y, GLASS[3])
+        ring(img, 16, 12, 4.5, 3.0, BRASS, clear=False, rim=wall)
     if hatch:
-        x0, x1, y0, y1 = 10, 22, 4, 20
+        x0, x1, y0, y1 = 10, 21, 4, 20
         for y in range(y0, y1 + 1):
             for x in range(x0, x1 + 1):
-                corner = (x in (x0, x1)) and (y in (y0, y1))
-                if corner:
+                if x in (x0, x1) and y in (y0, y1):
                     continue
-                if x in (x0, x1) or y in (y0, y1):
-                    darken(img, x, y, 0.78)
-                else:
-                    c = img.getpixel((x, y))
-                    img.putpixel((x, y), times(c, 1.04) + (255,))
-        for y in (6, 7, 16, 17):
-            put(img, x0, y, BRASS[6])
-            put(img, x0 + 1, y, BRASS[3])
-        ring(img, 16, 9, 2.6, 1.4, lambda dx, dy: lit_round(-dx, -dy, BRASS, 0.25, 0.85))
-        ring(img, 16, 15.5, 2.5, 1.5, lambda dx, dy: lit_round(-dx, -dy, BRASS, 0.3, 0.9))
-        # the wheel's hub and spokes
-        for x, y in ((16, 15), (15, 15), (16, 16), (15, 16)):
-            put(img, x, y, BRASS[4])
+                if x == x0 or y == y0:
+                    paint(img, x, y, TITANIUM, 7)
+                elif x == x1 or y == y1:
+                    paint(img, x, y, TITANIUM, 1)
+        for y in (7, 16):
+            put(img, x0 - 1, y, BRASS[7])
+            put(img, x0, y, BRASS[5])
+            put(img, x0 - 1, y + 1, BRASS[4])
+            put(img, x0, y + 1, BRASS[2])
+        ring(img, 16, 12, 3.6, 2.4, BRASS, lit=7, shadow=4, clear=False,
+             rim=lambda x, y: paint(img, x, y, TITANIUM, stave(x) - 1))
+        for x, y, i in ((15, 11, 8), (16, 11, 6), (15, 12, 6), (16, 12, 3), (15, 10, 6), (16, 10, 5), (15, 13, 4),
+                        (16, 13, 3), (14, 11, 6), (14, 12, 5), (17, 11, 4), (17, 12, 3)):
+            put(img, x, y, BRASS[i])
+        for x, y in ((14, 10), (17, 10), (14, 13), (17, 13)):
+            paint(img, x, y, TITANIUM, stave(x) - 2)
     return img
 
 
 def cabin_inside(window=False):
-    """The cabin's walls inside: the vault's navy, quilted, the portholes' brass rims."""
-    img = metal(NAVY, 0.55, 0.8, seed=71, cells=3, grain=0.04)
-    for x in range(1, 32, 5):
-        for y in range(32):
-            darken(img, x, y, 0.9)
+    """The cabin's walls inside, padded in the vault's navy and quilted in squares, a button at each corner, as Create
+    quilts its seats; a porthole's brass rim seen from inside."""
+    def shade(x, y):
+        sx, sy = (x - 1) % 5, (y - 3) % 6
+        if sx == 0 and sy == 0:
+            return 1
+        if sx == 0 or sy == 0:
+            return 3
+        if sx == 1 or sy == 1:
+            return 6
+        return 5
+    img = fill(sheet(32), NAVY, shade)
     if window:
-        ring(img, 16, 12, 4.0, 3.0, lambda dx, dy: lit_round(dx, -dy, BRASS, 0.2, 0.7))
+        ring(img, 16, 12, 4.0, 3.0, BRASS, lit=5, shadow=3)
     return img
 
 
 def cone():
-    """Copper shingles, a row to each 4-pixel step of the cone, their joints staggered; texture rows run down from the
-    top of the part of the cone a model draws, so each step starts on a row a multiple of 4. A step's top row catches
-    the light at its ledge and its bottom row sits in the shadow of the wider step under it."""
-    img = metal(COPPER, 0.5, 0.7, seed=81, cells=4, grain=0.05)
-    for y in range(32):
-        step, row = y // CONE_STEP, y % CONE_STEP
-        for x in range(32):
-            if row == 0:
-                c = img.getpixel((x, y))
-                img.putpixel((x, y), times(c, 1.08) + (255,))
-            elif row == CONE_STEP - 1:
-                darken(img, x, y, 0.9)
-            elif (x + 4 * (step % 2)) % 8 == 0:
-                darken(img, x, y, 0.9)
-    return img
+    """
+    Titanium, a ring of plate to each 4-pixel step of the cone: texture rows run down from the top of the part of the
+    cone a model draws, so each step starts on a row a multiple of 4. A ring is lit along its top edge and a shade down
+    along its foot, where it sits on the ledge of the one under it.
+    """
+    return fill(sheet(32), TITANIUM, lambda x, y: (6, 5, 5, 4)[y % CONE_STEP])
 
 
-def brass(seed=91):
-    img = metal(BRASS, 0.42, 0.62, seed=seed, cells=4, grain=0.04)
-    for y in range(32):
-        for x in range(32):
-            if (x + y) % 11 == 0:
-                c = img.getpixel((x, y))
-                img.putpixel((x, y), times(c, 1.05) + (255,))
-    return img
+def brass_tip():
+    """The nose's tip and the fuel line's clamps: brass, in courses as the cone is."""
+    return fill(sheet(32), BRASS, lambda x, y: (8, 6, 5, 3)[y % CONE_STEP])
 
 
 def fin_texture():
     """
     A fin's side, a texel a pixel: column 0 at its root, 21 pixels out from the section's middle, row 0 at 32 pixels
-    up the engine. Copper, a rivet line near its root, its outline lit a little as the light catches the edge.
+    up the engine. Titanium, a shade down along its root where it meets the body, a line of rivets beside that, and its
+    outline lit as the light catches the edge.
     """
-    img = metal(COPPER, 0.5, 0.68, seed=93, cells=4, grain=0.05)
+    img = fill(sheet(32), TITANIUM, lambda x, y: 2 if x == 0 else 4)
     for y in range(FIN_TOP):
-        row = 31 - y
         edge = fin_reach(y) - FIN_ROOT - 1
-        c = img.getpixel((edge, row))
-        img.putpixel((edge, row), times(c, 1.08) + (255,))
-    for y in (2, 6, 10, 17, 21):
-        rivet(img, 4, 31 - y - 1, COPPER[7])
+        paint(img, edge, 31 - y, TITANIUM, 6)
+        if edge > 2:
+            paint(img, edge - 1, 31 - y, TITANIUM, 5)
+    for y in (2, 6, 10, 14, 18, 22):
+        bolt(img, 2, 31 - y - 1, TITANIUM, 7, 2)
     return img
+
+
+def fin_edge():
+    """A fin's leading and trailing edge: its titanium, lit as the light catches the edge, on one side of its two
+    texels a shade more than the other."""
+    return fill(sheet(32), TITANIUM, lambda x, y: 7 if x % 2 == 0 else 6)
 
 
 def pipe_texture():
-    """A pipe's face four texels across, lit down its middle as a round pipe would be, with a ring every 16 rows."""
-    img = metal(COPPER, 0.55, 0.7, seed=97, cells=3, grain=0.04)
-    shade = [0.86, 1.06, 1.0, 0.9]
-    for y in range(32):
-        for x in range(32):
-            c = img.getpixel((x, y))
-            img.putpixel((x, y), times(c, shade[x % 4]) + (255,))
-    return img
+    """The fuel line, titanium: a face four texels across, lit down its second column as a round pipe is."""
+    return fill(sheet(32), TITANIUM, lambda x, y: (2, 6, 5, 3)[x % 4])
+
+
+# the bell, fired: each ring's top and foot as shades of GLOW, its throat first
+GLOW_RINGS = [(5, 4), (4, 4), (4, 3), (3, 2), (2, 2), (2, 1)]
 
 
 def bell(glow):
-    """The bell's rings, texture row 0 at its throat (16 pixels up) to row 14 at its mouth (2 up): steel, tinted by heat
-    near the throat; firing, it glows from yellow in the throat to dull red at the mouth."""
+    """
+    The bell's rings, two rows each, texture row 2 at its throat (14 pixels up) to row 13 at its mouth (2 up): steel,
+    each ring lit along its top, the four nearest the throat tinted as heat tints steel, blue at the throat out through
+    purple and bronze to straw; firing, it glows from near white in the throat to dull red at the mouth.
+    """
     img = sheet(32)
     for y in range(32):
-        k = max(0.0, min(1.0, y / 14))
+        i = max(0, min(len(BELL) - 1, (y - 2) // 2))
+        top = (y - 2) % 2 == 0
         for x in range(32):
             if glow:
-                c = blend(GLOW, 0.95 - 0.8 * k)
+                c = GLOW[GLOW_RINGS[i][0 if top else 1]]
             else:
-                c = blend(STEEL, 0.4 + 0.25 * k)
-                if k < 0.4:
-                    c = mix(c, (150, 120, 96), 0.18 * (1 - k / 0.4))
-            img.putpixel((x, y), c + (255,))
-    for y in range(0, 32, 2):
-        for x in range(32):
-            if not glow:
-                darken(img, x, y, 0.94)
+                c = STEEL[6 if top else 4]
+                if i < len(HEAT):
+                    c = mix(c, HEAT[i], 0.28)
+            put(img, x, y, c)
     return img
 
 
 def bell_cap(w, glow):
-    """A ring's ledge, or the mouth: its inside dark toward the throat, or glowing."""
-    size = size_for(w)
-    img = sheet(size)
-
-    def colour(x, y, dx, dy, a):
-        depth = octagon_depth(dx, dy, a)
+    """A ring's ledge, or the bell's mouth seen from below: a lit rim round its dark inside, darkest toward the throat;
+    or, firing, glowing brighter toward the throat."""
+    def colour(x, y, depth, lit):
         if glow:
-            return blend(GLOW, 0.35 + 0.6 * min(1.0, depth / max(1.0, a)))
+            return GLOW[1 if depth < 1.5 else 3 if depth < 4 else 4 if depth < 7 else 5]
         if depth < 1.5:
-            return STEEL[5]
-        return blend(STEEL, max(0.0, 0.35 - 0.3 * depth / max(1.0, a)))
-    for y in range(size):
-        for x in range(size):
-            img.putpixel((x, y), (0, 0, 0, 255))
-    return octagon_mask(img, w, colour)
+            return STEEL[round(5 + lit)]
+        return STEEL[2 if depth < 3 else 1 if depth < 6 else 0]
+    return octagon_mask(sheet(size_for(w)), w, colour)
 
 
-def seat_texture():
-    img = metal(SEAT, 0.45, 0.8, seed=101, cells=3, grain=0.06)
-    for x in range(32):
-        darken(img, x, 0, 0.9)
-    return img
+def plate(img, x0, y0, grate=False, bolts=True):
+    """
+    A 16-texel plate of the pad, framed as Create frames its andesite casing: an outer edge, then an inner one lit
+    along its top and left. A deck plate is andesite alloy, bolted at its corners; the middle one is a grate of
+    industrial iron, its bars lit along one side, for the flame to play on.
+    """
+    pal, field = (IRON, None) if grate else (ANDESITE, 7)
+    for y in range(16):
+        for x in range(16):
+            far = x == 15 or y == 15
+            if x in (0, 15) or y in (0, 15):
+                i = 5 if (x, y) in ((0, 15), (15, 0)) else 3 if far else 6
+            elif x in (1, 14) or y in (1, 14):
+                i = 8 if (x == 14 or y == 14) else 10 if not grate else 9
+            elif grate:
+                i = (8, 6, 2)[(x - 2) % 3]
+            else:
+                i = field
+            paint(img, x0 + x, y0 + y, pal, i)
+    if bolts and not grate:
+        for x, y in ((3, 3), (11, 3), (3, 11), (11, 11)):
+            bolt(img, x0 + x, y0 + y, ANDESITE, 11, 4)
 
 
 def pad_top():
-    """The deck, 48 texels across in the middle of 64: nine andesite plates bolted at their corners, the middle one
-    an iron grate the flame plays on."""
-    img = metal(ANDESITE, 0.35, 0.62, size=64, seed=111, cells=6, grain=0.05)
-    o = 8
-    for i in range(4):
-        line = o + i * 16
-        for t in range(o, o + 48):
-            darken(img, line, t, 0.8)
-            darken(img, t, line, 0.8)
-            if i == 3:
-                darken(img, line - 1, t, 0.8)
-                darken(img, t, line - 1, 0.8)
-    for px in range(3):
-        for py in range(3):
-            x0, y0 = o + px * 16, o + py * 16
-            if px == 1 and py == 1:
-                for y in range(y0 + 1, y0 + 16):
-                    for x in range(x0 + 1, x0 + 16):
-                        slot = (x - x0) % 3 == 0
-                        put(img, x, y, blend(IRON, 0.25 if slot else 0.55))
-                continue
-            for bx, by in ((x0 + 2, y0 + 2), (x0 + 13, y0 + 2), (x0 + 2, y0 + 13), (x0 + 13, y0 + 13)):
-                rivet(img, bx, by, ANDESITE[8])
+    """The deck, 48 texels across in the middle of 64: a grate in the middle of eight plates."""
+    img = sheet(64)
+    for py in range(3):
+        for px in range(3):
+            plate(img, 8 + 16 * px, 8 + 16 * py, grate=px == 1 and py == 1)
     return img
 
 
 def pad_side():
-    """A side of the deck, 48 by 16 in the top rows of 64 by 64: andesite under an iron edge, a copper fuel port in
-    its middle."""
-    img = metal(ANDESITE, 0.32, 0.55, size=64, seed=121, cells=6, grain=0.05)
-    for x in range(64):
-        put(img, x, 0, IRON[6])
-        put(img, x, 1, IRON[4])
-        darken(img, x, 15, 0.86)
-    for line in (8, 24, 40, 56):
-        for y in range(2, 16):
-            darken(img, line, y, 0.84)
-    ring(img, 32, 8.5, 4.2, 0.0, lambda dx, dy: lit_round(-dx, -dy, COPPER, 0.2, 0.9))
-    for y in range(64):
+    """A side of the deck, 48 by 16 in the top rows of 64 by 64: three plates, the middle one with a brass-rimmed fuel
+    inlet, where pipes join."""
+    img = sheet(64)
+    for px in range(3):
+        plate(img, 8 + 16 * px, 0)
+    for y in range(16):
         for x in range(64):
-            if math.hypot(x + 0.5 - 32, y + 0.5 - 8.5) <= 2.2:
-                put(img, x, y, COPPER[1])
+            dx, dy = x + 0.5 - 32, y + 0.5 - 8
+            if math.hypot(dx, dy) <= 2.2:
+                put(img, x, y, IRON[4] if light(dx, dy) < -0.3 else IRON[2])
+    ring(img, 32, 8, 3.8, 2.2, BRASS, clear=False, rim=lambda x, y: put(img, x, y, ANDESITE[4]))
     return img
 
 
+def pad_bottom():
+    return fill(sheet(16), ANDESITE, lambda x, y: 3 if x in (0, 15) or y in (0, 15) else 5)
+
+
 def textures():
-    save(copper_plate(), 'copper')
+    save(titanium_plate(), 'titanium')
     save(aluminium_plate(), 'aluminium')
     save(iron_plate(), 'iron')
     save(navy_plate(), 'navy')
@@ -494,18 +523,17 @@ def textures():
     save(cabin_inside(), 'cabin_inside')
     save(cabin_inside(window=True), 'cabin_inside_window')
     save(cone(), 'cone')
-    save(brass(), 'brass')
+    save(brass_tip(), 'brass')
     save(fin_texture(), 'fin')
+    save(fin_edge(), 'fin_edge')
     save(pipe_texture(), 'pipe')
-    save(metal(BRASS, 0.45, 0.6, seed=95, cells=3, grain=0.03), 'fin_edge')
     save(bell(False), 'bell')
     save(bell(True), 'bell_lit')
-    save(seat_texture(), 'seat')
     save(pad_top(), 'pad_top')
     save(pad_side(), 'pad_side')
-    save(metal(ANDESITE, 0.3, 0.5, size=16, seed=131, cells=2, grain=0.04), 'pad_bottom')
+    save(pad_bottom(), 'pad_bottom')
     for w, _, _ in CONE:
-        save(cap(w, BRASS if w <= BRASS_TIP else COPPER, 0.5, 0.7, 140 + w, rim=0.95), f'cone_{w}')
+        save(ledge(w, BRASS, 7) if w <= BRASS_TIP else ledge(w, TITANIUM, 6), f'cone_{w}')
     for w, _, _ in BELL:
         save(bell_cap(w, False), f'bell_{w}')
         save(bell_cap(w, True), f'bell_{w}_lit')
@@ -557,12 +585,21 @@ def face(texture, uv, cull=None):
     return f
 
 
+# A face turned 45 degrees lies between two of the directions Minecraft shades faces by, and which of them it is shaded
+# as comes down to rounding, so one step of the cone could come out darker than the next (0.47.0). Such faces are
+# shaded by hand instead, halfway between a north or south face (0.8) and an east or west one (0.6), as a tint.
+SLANT_SHADE = 'FFB3B3B3'
+
+
 def element(frm, to, faces, angle=0, light=False, origin=(C, C)):
     e = {'from': [round(v, 4) for v in frm], 'to': [round(v, 4) for v in to], 'faces': faces}
     if angle:
         e['rotation'] = {'angle': angle, 'axis': 'y', 'origin': [round(origin[0], 4), 8, round(origin[1], 4)]}
     if light:
         e['forge_data'] = {'block_light': 15, 'sky_light': 15}
+        e['shade'] = False
+    elif abs(angle) == 45:
+        e['forge_data'] = {'color': SLANT_SHADE}
         e['shade'] = False
     return e
 
@@ -651,7 +688,7 @@ FIN_WAYS = {'north': ((0, -1), 'east', 'west'), 'south': ((0, 1), 'west', 'east'
 
 
 def fin(way, centre):
-    """A fin pointing that way from centre (x, z): copper sides, a brass edge; its root is inside the body."""
+    """A fin pointing that way from centre (x, z): titanium, its edge lit; its root is inside the body."""
     (dx, dz), along, back = FIN_WAYS[way]
     cx, cz = centre
     t = FIN_THICK / 2
@@ -730,14 +767,16 @@ def nose_elements():
         top = 80 if y0 >= NOSE_TIP_FROM else NOSE_TIP_FROM
         elements += octagon(w, y0, y1, lambda i, s, y0=y0, y1=y1, texture=texture, top=top: face(
             texture, facet_uv(s, y0, y1, top)), cap_face(f'#cone_{w}', w), None)
-    # three seats across the cabin, their backs to the south
+    # three seats across the cabin, their backs to the south, in Create's own red seat: its quilted top for the
+    # cushion and the backrest, its quilted side for their edges
     for x in (-8, 8, 24):
         elements.append(element((x - 6, 3, C - 5), (x + 6, 6, C + 5), {
-            'up': face('#seat', [2, 2, 8, 7]), 'north': face('#seat', [2, 0, 8, 1.5]),
-            'east': face('#seat', [2, 0, 7, 1.5]), 'west': face('#seat', [2, 0, 7, 1.5])}))
+            'up': face('#seat_top', [2, 3, 14, 13]), 'north': face('#seat_side', [2, 8, 14, 11]),
+            'east': face('#seat_side', [3, 8, 13, 11]), 'west': face('#seat_side', [3, 8, 13, 11])}))
         elements.append(element((x - 6, 3, C + 5), (x + 6, 13, C + 7), {
-            'north': face('#seat', [2, 0, 8, 5]), 'up': face('#seat', [2, 0, 8, 1]),
-            'east': face('#seat', [2, 0, 3, 5]), 'west': face('#seat', [2, 0, 3, 5])}))
+            'north': face('#seat_top', [2, 3, 14, 13]), 'south': face('#seat_top', [2, 3, 14, 13]),
+            'up': face('#seat_side', [2, 8, 14, 10]),
+            'east': face('#seat_side', [7, 8, 9, 16]), 'west': face('#seat_side', [7, 8, 9, 16])}))
     return elements
 
 
@@ -764,15 +803,30 @@ def scaled(elements, k, centre):
     return out
 
 
+def untinted(elements):
+    """The elements as an item draws them: an item in a slot is lit by its faces' own directions, slanted ones
+    included, so the hand-shaded tint of a slanted face would only darken it."""
+    out = []
+    for e in elements:
+        if e.get('forge_data') == {'color': SLANT_SHADE}:
+            e = {k: v for k, v in e.items() if k not in ('forge_data', 'shade')}
+        out.append(e)
+    return out
+
+
 def models():
-    model = lambda name, obj: G.write_json(G.asset('models', 'block', 'rocket', name + '.json'), obj)
+    drawn = {}
+
+    def model(name, obj):
+        drawn[name] = obj
+        G.write_json(G.asset('models', 'block', 'rocket', name + '.json'), obj)
     base = {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'ambientocclusion': False}
     textures = lambda **t: {k: tex(v) for k, v in t.items()}
     section = lambda **t: textures(bands='bands', bulkhead='bulkhead', top='bulkhead_46', **t)
     piped = lambda **t: section(pipe='pipe', clamp='brass', **t)
 
     # tanks and the hold
-    model('kerosene_tank', {**base, 'textures': piped(particle='copper', body='copper'),
+    model('kerosene_tank', {**base, 'textures': piped(particle='titanium', body='titanium'),
                             'elements': body_section('#body', piped=True)})
     model('oxygen_tank', {**base, 'textures': piped(particle='aluminium', body='aluminium'),
                           'elements': body_section('#body', piped=True)})
@@ -792,8 +846,9 @@ def models():
                          'elements': fin('north', (C, C + 16))})
 
     # the nose: from its core a block up, its cabin and the foot of its cone; from two blocks over that, its tip
-    t = section(particle='copper', wall='cabin', window='cabin_window', hatch='cabin_hatch', inside='cabin_inside',
-                inside_window='cabin_inside_window', cone='cone', tip='brass', seat='seat')
+    t = section(particle='cabin', wall='cabin', window='cabin_window', hatch='cabin_hatch', inside='cabin_inside',
+                inside_window='cabin_inside_window', cone='cone', tip='brass')
+    t.update(seat_top='create:block/seat/top_red', seat_side='create:block/seat/side_red')
     for w, _, _ in CONE:
         t[f'cone_{w}'] = tex(f'cone_{w}')
     nose = nose_elements()
@@ -813,21 +868,23 @@ def models():
                          'elements': elements})
 
     # the parts that draw nothing, each with its section's dust
-    for name, particle in (('launch_pad', 'pad_top'), ('engine', 'iron'), ('kerosene_tank', 'copper'),
-                           ('oxygen_tank', 'aluminium'), ('cargo_hold', 'navy'), ('nose', 'copper')):
+    for name, particle in (('launch_pad', 'pad_top'), ('engine', 'iron'), ('kerosene_tank', 'titanium'),
+                           ('oxygen_tank', 'aluminium'), ('cargo_hold', 'navy'), ('nose', 'cabin')):
         model(name + '_part', {'textures': {'particle': tex(particle)}})
 
     # the items: the whole section, the engine with its fins and the nose with its tip, at half size to fit a model
     item_model = lambda name, obj: G.write_json(G.asset('models', 'item', name + '.json'), obj)
     engine = engine_core(False) + [e for way in FIN_WAYS for e in fin(way, (C, C))]
     item_model('rocket_engine', {**base, 'textures': {**engine_textures[False], 'fin': tex('fin'), 'edge': tex('fin_edge')},
-                                 'elements': scaled(engine, 0.5, (C, 16, C)), 'display': display(0.5, 16, 0.17, 45)})
-    item_model('rocket_nose', {**base, 'textures': t, 'elements': scaled(shifted(nose, -32), 0.5, (C, 8, C)),
+                                 'elements': untinted(scaled(engine, 0.5, (C, 16, C))),
+                                 'display': display(0.5, 16, 0.17, 45)})
+    item_model('rocket_nose', {**base, 'textures': t, 'elements': untinted(scaled(shifted(nose, -32), 0.5, (C, 8, C))),
                                'display': display(0.5, 8, 0.16)})
     for block, name, middle, turn in (('rocket_kerosene_tank', 'kerosene_tank', 16, 45),
                                       ('rocket_oxygen_tank', 'oxygen_tank', 16, 45),
                                       ('rocket_cargo_hold', 'cargo_hold', 16, 225), ('launch_pad', 'launch_pad', 8, 225)):
-        item_model(block, {'parent': f'mcremix:block/rocket/{name}', 'display': display(1, middle, 0.24, turn)})
+        item_model(block, {**drawn[name], 'elements': untinted(drawn[name]['elements']),
+                           'display': display(1, middle, 0.24, turn)})
 
     blockstates()
 

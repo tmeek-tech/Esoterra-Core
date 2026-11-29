@@ -5,8 +5,8 @@
     "B": {
       "tag": "forge:plates/brass"
     },
-    "C": {
-      "tag": "forge:plates/copper"
+    "T": {
+      "tag": "forge:plates/titanium"
     },
     "R": {
       "item": "powergrid:crt"
@@ -23,10 +23,10 @@
   },
   "pattern": [
     "  B  ",
-    " CRC ",
-    "CGIGC",
-    "CSSSC",
-    "CCCCC"
+    " TRT ",
+    "TGIGT",
+    "TSSST",
+    "TTTTT"
   ],
   "result": {
     "item": "mcremix:rocket_nose"
