@@ -32,7 +32,7 @@ public class MachineScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("machine_tiers", "Machine materials");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "machines/tiers");
 		scene.idle(5);
 
 		// left to right on screen: andesite (Create's own), copper, iron, steel, aluminium, driven from the right

@@ -37,7 +37,7 @@ public class CarScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("offroader", "Building an Off-Roader");
 		scene.configureBasePlate(0, 0, 7);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "offroader/build");
 		scene.idle(10);
 
 		// body frame to the scene: its left is west, its front north, its middle its rest height over the plate
@@ -178,7 +178,7 @@ public class CarScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("tree_tap", "Tapping jungle trees");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "tree_tap/intro");
 		scene.idle(10);
 
 		BlockPos tap = util.grid().at(1, 2, 2);

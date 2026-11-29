@@ -37,7 +37,7 @@ public class ElectrolysisScenes {
 		PowerGridSceneBuilder scene = new PowerGridSceneBuilder(builder);
 		scene.title("electrolyser_basin", "Electrolysis in a basin");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "electrolysis/basin");
 		scene.idle(5);
 
 		BlockPos basin = util.grid().at(2, 1, 2);
@@ -164,7 +164,7 @@ public class ElectrolysisScenes {
 		PowerGridSceneBuilder scene = new PowerGridSceneBuilder(builder);
 		scene.title("vat", "Settling and electrolysis in a vat");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "electrolysis/vat");
 		scene.idle(5);
 
 		Selection scaffolding = util.select().fromTo(1, 1, 1, 2, 1, 2);

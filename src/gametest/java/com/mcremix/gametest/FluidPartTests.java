@@ -12,6 +12,7 @@ import com.mcremix.fluids.RatedPumpBlock;
 import com.mcremix.fluids.RatedPumpBlockEntity;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kinetics.KineticFamilies;
+import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluidBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
@@ -24,6 +25,7 @@ import com.simibubi.create.content.fluids.tank.CreativeFluidTankBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -132,8 +134,6 @@ public class FluidPartTests {
 		h.assertTrue(FluidHeat.ceiling(AllBlocks.FLUID_PIPE.getDefaultState()) == HeatLevel.HOT,
 			"Create's copper pipe takes Hot fluids");
 		h.assertTrue(FluidHeat.ceiling(AllBlocks.SPOUT.getDefaultState()) == HeatLevel.HOT, "so does its spout");
-		h.assertTrue(FluidHeat.ceiling(pipe(FluidPartMaterial.GLASS).defaultBlockState()) == HeatLevel.HOT,
-			"glass pipes take Hot fluids");
 		h.assertTrue(FluidHeat.ceiling(pump(FluidPartMaterial.STEEL).defaultBlockState()) == HeatLevel.SEARING,
 			"steel pumps take Searing fluids");
 		h.assertTrue(FluidHeat.ceiling(AllBlocks.BASIN.getDefaultState()) == null, "basins are not rated");
@@ -277,22 +277,24 @@ public class FluidPartTests {
 		});
 	}
 
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
-	public static void glassPipesCarryAQuarterAsFast(GameTestHelper h) {
-		Block pump = AllBlocks.MECHANICAL_PUMP.get(), cog = AllBlocks.COGWHEEL.get(), copper = AllBlocks.FLUID_PIPE.get();
-		Block glass = pipe(FluidPartMaterial.GLASS);
-		BlockPos copperEnd = line(h, p(3, 2, 4), Fluids.WATER, pump, cog, 64, AllBlocks.FLUID_TANK.get(), copper,
-			copper, copper);
-		BlockPos glassEnd = line(h, p(3, 2, 11), Fluids.WATER, pump, cog, 64, AllBlocks.FLUID_TANK.get(), glass, glass,
-			glass);
-		h.runAtTickTime(280, () -> {
-			int throughCopper = tankAt(h, copperEnd).getTankInventory().getFluidAmount();
-			int throughGlass = tankAt(h, glassEnd).getTankInventory().getFluidAmount();
-			h.assertTrue(throughGlass > 0, "water should get through glass");
-			h.assertTrue(throughGlass * 2 < throughCopper,
-				"glass should carry far less: " + throughGlass + " mB through glass, " + throughCopper + " through copper");
-			h.succeed();
-		});
+	/**
+	 * Glass pipes went in 0.51.0 (Taran): there is no such block, panes either side of glass make nothing, and the lab
+	 * glass they went into takes a pane where it took a pipe.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void glassPipesAreGone(GameTestHelper h) {
+		h.assertFalse(BuiltInRegistries.BLOCK.containsKey(McRemix.asResource("glass_pipe")), "there is no glass pipe");
+		ItemLike pane = Items.GLASS_PANE, nugget = Items.IRON_NUGGET, bottle = Items.GLASS_BOTTLE;
+		h.assertTrue(GT.craft(h, pane, Items.GLASS, pane).isEmpty(), "panes either side of glass should make nothing");
+		h.assertTrue(GT.craft(h, pane, null, null, Items.GLASS, null, null, pane).isEmpty(), "nor upright");
+		ItemLike flask = ModBlocks.ROUND_FLASK.get();
+		expectCraft(h, ModBlocks.GLASS_COLUMN.get(), 1, pane, pane, pane, nugget);
+		expectCraft(h, ModBlocks.STILL_HEAD.get(), 1, flask, pane, Items.REDSTONE);
+		expectCraft(h, ModBlocks.COIL_CONDENSER.get(), 1, pane, nugget, pane, pane, pane, pane);
+		expectCraft(h, ModBlocks.COW_RECEIVER.get(), 1, bottle, nugget, bottle, bottle, pane, bottle);
+		expectCraft(h, ModBlocks.HOT_TUBE.get(), 1, pane, pane, nugget);
+		expectCraft(h, ModBlocks.SEPARATING_FUNNEL.get(), 1, flask, null, null, pane);
+		h.succeed();
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
@@ -403,8 +405,8 @@ public class FluidPartTests {
 		FluidPipeBlock iron = (FluidPipeBlock) pipe(FluidPartMaterial.IRON);
 		BlockState ironPipe = iron.getAxisState(Direction.Axis.X), copperPipe = copper.getAxisState(Direction.Axis.X);
 		h.assertTrue(PipeMetal.clash(ironPipe, copperPipe), "iron and copper pipes should not join");
-		h.assertTrue(PipeMetal.clash(pipe(FluidPartMaterial.GLASS).defaultBlockState(), copperPipe),
-			"glass pipes should not join copper ones");
+		h.assertTrue(PipeMetal.clash(pipe(FluidPartMaterial.STEEL).defaultBlockState(), ironPipe),
+			"steel pipes should not join iron ones");
 		h.assertTrue(PipeMetal.clash(ModFluidBlocks.PVC_PIPE.getDefaultState(), copperPipe),
 			"PVC should not join copper pipes");
 		h.assertFalse(PipeMetal.clash(copperPipe, AllBlocks.GLASS_FLUID_PIPE.getDefaultState()),
@@ -464,8 +466,7 @@ public class FluidPartTests {
 		Object[][] metals = { { FluidPartMaterial.BRASS, AllItems.BRASS_SHEET.get(), AllItems.BRASS_INGOT.get() },
 			{ FluidPartMaterial.IRON, AllItems.IRON_SHEET.get(), Items.IRON_INGOT },
 			{ FluidPartMaterial.STEEL, ModItems.STEEL_SHEET.get(), ModItems.STEEL_INGOT.get() },
-			{ FluidPartMaterial.ALUMINIUM, ModItems.ALUMINIUM_SHEET.get(), ModItems.ALUMINIUM_INGOT.get() },
-			{ FluidPartMaterial.GLASS, Items.GLASS_PANE, Items.GLASS } };
+			{ FluidPartMaterial.ALUMINIUM, ModItems.ALUMINIUM_SHEET.get(), ModItems.ALUMINIUM_INGOT.get() } };
 		for (Object[] metal : metals) {
 			FluidPartMaterial material = (FluidPartMaterial) metal[0];
 			ItemLike sheet = (ItemLike) metal[1], ingot = (ItemLike) metal[2];
@@ -475,8 +476,6 @@ public class FluidPartTests {
 				expectCraft(h, AllBlocks.CHUTE.get(), 4, sheet, null, null, ingot, null, null, sheet);
 			else
 				expectCraft(h, pipe, 4, sheet, null, null, ingot, null, null, sheet);
-			if (!material.hasPumpAndTank())
-				continue;
 			ItemLike cog = KineticFamilies.get(material.id + "_cogwheel").get();
 			if (material == FluidPartMaterial.ALUMINIUM) {
 				expectCraft(h, pump(material), 1, cog, pipe, ModItems.POLYETHYLENE_BUSHING.get());

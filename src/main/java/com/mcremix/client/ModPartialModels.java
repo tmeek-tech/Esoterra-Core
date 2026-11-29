@@ -168,8 +168,7 @@ public class ModPartialModels {
 			SAW_BLADES.put(blades, models);
 		}
 		for (FluidPartMaterial material : FluidPartMaterial.values())
-			if (material.hasPumpAndTank())
-				PUMP_COGS.put(material, PartialModel.of(McRemix.asResource("block/" + material.pumpName() + "/cog")));
+			PUMP_COGS.put(material, PartialModel.of(McRemix.asResource("block/" + material.pumpName() + "/cog")));
 		for (WeatherState stage : WeatherState.values()) {
 			List<String> prefixes = new ArrayList<>(List.of(gaugePrefix(null, stage)));
 			for (FluidPartMaterial material : FluidPartMaterial.values())

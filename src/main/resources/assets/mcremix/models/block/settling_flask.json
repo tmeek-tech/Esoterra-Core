@@ -64,9 +64,6 @@
         },
         "up": {
           "texture": "#glass"
-        },
-        "down": {
-          "texture": "#glass"
         }
       }
     },
@@ -95,9 +92,6 @@
           "texture": "#glass"
         },
         "up": {
-          "texture": "#glass"
-        },
-        "down": {
           "texture": "#glass"
         }
       }
@@ -150,9 +144,6 @@
           "texture": "#stand"
         },
         "south": {
-          "texture": "#stand"
-        },
-        "east": {
           "texture": "#stand"
         },
         "west": {

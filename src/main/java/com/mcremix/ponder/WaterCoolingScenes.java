@@ -19,7 +19,7 @@ public class WaterCoolingScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("water_cooling", "Cooling with water and coolant");
 		scene.configureBasePlate(0, 0, 7);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "water_cooling/intro");
 		scene.idle(5);
 
 		BlockPos gearbox = util.grid().at(1, 1, 3);

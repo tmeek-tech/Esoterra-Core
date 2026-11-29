@@ -3,14 +3,14 @@
   "category": "misc",
   "pattern": [
     "F",
-    "T"
+    "P"
   ],
   "key": {
     "F": {
       "item": "mcremix:round_flask"
     },
-    "T": {
-      "item": "mcremix:glass_pipe"
+    "P": {
+      "tag": "forge:glass_panes/colorless"
     }
   },
   "result": {

@@ -3,10 +3,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "mcremix:glass_pipe"
+      "tag": "forge:glass_panes/colorless"
     },
     {
-      "item": "mcremix:glass_pipe"
+      "tag": "forge:glass_panes/colorless"
     },
     {
       "tag": "forge:nuggets/iron"

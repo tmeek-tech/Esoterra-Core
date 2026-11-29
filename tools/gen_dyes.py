@@ -255,14 +255,15 @@ def loot():
 
 # ------------------------------------------------------------------------------------------------ structures
 
-def pipe(*sides, block='create:fluid_pipe'):
+def pipe(*sides, block='mcremix:steel_fluid_pipe'):
+    """A pipe of the gas works: steel (0.51.0; Create's copper before)."""
     return (block, dict({d: 'true' if d in sides else 'false'
                          for d in ('north', 'south', 'east', 'west', 'up', 'down')}, waterlogged='false'))
 
 
 def tank(pos):
-    """A lone window tank of Create's."""
-    return ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window'}, G.lone_tank_nbt(pos))
+    """A lone window tank in steel, as the gas works keeps its gases and fuel."""
+    return G.steel_tank(pos)
 
 
 def vat(b, pos):
@@ -309,7 +310,7 @@ def ponder_schematics():
     it, ice either side of the second at (3,1,2) and (3,1,4), and an open basin at (5,1,3).
     """
     b = {}
-    G.plate(b, 7)
+    G.plate(b, 7, 'plant')
     for z in (1, 4):
         raised_tank(b, (0, 2, z))
         b[(1, 2, z)] = pipe('east', 'west')
@@ -322,10 +323,11 @@ def ponder_schematics():
     b[(6, 2, 4)] = steel_furnace()
     b[(6, 1, 4)] = pipe('up', 'south')
     vat_mixer(b, (2, 2, 4))
+    G.lamp_post(b, 0, 6)
     G.save_structure('sour_gas_cleaning/intro', (7, 4, 7), b)
 
     b = {}
-    G.plate(b, 7)
+    G.plate(b, 7, 'plant')
     b[(1, 1, 3)] = G.kiln_state('south', chimney=False)
     b[(2, 1, 3)] = pipe('west', 'up')
     b[(2, 2, 3)] = pipe('down', 'east')
@@ -335,10 +337,11 @@ def ponder_schematics():
     b[(4, 2, 3)] = pipe('east', 'west')
     vat(b, (5, 2, 3))
     vat_mixer(b, (5, 2, 3))
+    G.lamp_post(b, 0, 6)
     G.save_structure('sulfuric_acid/intro', (7, 4, 7), b)
 
     b = {}
-    G.plate(b, 7)
+    G.plate(b, 7, 'plant')
     for x in (1, 3):
         b[(x, 1, 3)] = ('create:basin', {'facing': 'down'})
         b[(x, 3, 3)] = ('create:mechanical_mixer', {})
@@ -346,6 +349,7 @@ def ponder_schematics():
     b[(3, 1, 2)] = ('minecraft:ice', {})
     b[(3, 1, 4)] = ('minecraft:ice', {})
     b[(5, 1, 3)] = ('create:basin', {'facing': 'down'})
+    G.lamp_post(b, 0, 6)
     G.save_structure('dye_works/intro', (7, 5, 7), b)
 
 

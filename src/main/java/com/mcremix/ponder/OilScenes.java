@@ -35,7 +35,7 @@ public class OilScenes {
 		scene.configureBasePlate(0, 0, 7);
 		// the hose pulley stands high over the pocket: draw the scene smaller so it is in view
 		scene.scaleSceneView(0.75f);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "oil/pocket");
 		scene.idle(5);
 
 		Selection rock = util.select().fromTo(0, 1, 2, 6, 4, 6);
@@ -111,7 +111,7 @@ public class OilScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("diesel_engine", "Running a Diesel Engine");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "diesel_engine/intro");
 		scene.idle(5);
 
 		BlockPos engine = util.grid().at(2, 1, 2);
@@ -198,7 +198,7 @@ public class OilScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("naphtha_cracking", "Cracking Naphtha in a Steel Furnace");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "steel_furnace/cracking");
 		scene.idle(5);
 
 		BlockPos furnace = util.grid().at(2, 1, 2);

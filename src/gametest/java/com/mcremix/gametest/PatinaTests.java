@@ -75,7 +75,7 @@ public class PatinaTests {
 				"a waxed " + block + " stays as it is");
 		}
 		for (Block block : new Block[] { AllBlocks.CREATIVE_FLUID_TANK.get(), AllBlocks.ENCASED_FLUID_PIPE.get(),
-			FluidPartTests.pipe(FluidPartMaterial.BRASS), FluidPartTests.pipe(FluidPartMaterial.GLASS),
+			FluidPartTests.pipe(FluidPartMaterial.BRASS), FluidPartTests.pipe(FluidPartMaterial.ALUMINIUM),
 			FluidPartTests.pump(FluidPartMaterial.ALUMINIUM), FluidPartTests.tank(FluidPartMaterial.ALUMINIUM) })
 			h.assertFalse(Patina.has(block.defaultBlockState()), block + " should not take a patina");
 		h.succeed();

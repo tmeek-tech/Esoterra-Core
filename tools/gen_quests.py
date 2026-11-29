@@ -384,7 +384,7 @@ c.q('big', 2, 0, 'The Big Crucible', 'Twenty-seven as one', [
 	optional=True)
 c.q('pipes', 0, 1, 'Every Pipe Has a Ceiling', 'Fluids are hot or cold too', [
 	"Fluids sit on the same heat scale as fires: water is {Cold}, lava {Hot}, molten metal as hot as it melts. "
-	"Every pipe, pump and tank has a ceiling: brass, glass, copper and iron take up to {Hot}, steel {Searing}, "
+	"Every pipe, pump and tank has a ceiling: brass, copper and iron take up to {Hot}, steel {Searing}, "
 	"aluminium only {Warm} and PVC only {Cold}. Past it, a part glows, then bursts or melts and spills.",
 	"Plain pipes only join pipes of their own metal. Pumps, valves and smart pipes join anything, so use one as "
 	"the adapter. Tanks of different metals never join.",
@@ -819,7 +819,7 @@ c.q('valve', 0, 0, 'The Liquefier', 'Squeeze, chill, let go', [
 	'steel_furnace:pressurizer'])
 c.q('liquid', 1, 0, 'Liquid Air', 'Cold enough to crack steel', [
 	"Liquid air is cryogenic. Steel and iron pipes, pumps and tanks frost white, then crack and burst, and PVC "
-	"fares no better. Copper, aluminium and glass take it, and tooltips say what cracks.",
+	"fares no better. Copper, brass and aluminium take it, and tooltips say what cracks.",
 	"Spilt, it boils off in seconds, freezing the water beside it.",
 ], [item('mcremix:liquid_air_bucket')], deps=['valve'])
 c.q('air_column', 2, 0, 'The Air Column', "Boiled by the world's warmth", [

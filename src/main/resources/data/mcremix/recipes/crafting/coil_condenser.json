@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "PNP",
-    "PTP"
+    "PPP"
   ],
   "key": {
     "P": {
@@ -11,9 +11,6 @@
     },
     "N": {
       "tag": "forge:nuggets/iron"
-    },
-    "T": {
-      "item": "mcremix:glass_pipe"
     }
   },
   "result": {

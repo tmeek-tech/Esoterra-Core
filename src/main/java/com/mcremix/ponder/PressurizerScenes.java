@@ -31,7 +31,7 @@ public class PressurizerScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("pressurizer", "Squeezing fluids with a Pressurizer");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "pressurizer/intro");
 		scene.idle(5);
 
 		BlockPos pressurizer = util.grid().at(2, 3, 2);
@@ -165,7 +165,7 @@ public class PressurizerScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("pressurizer_vacuum", "Sealing in a vacuum with a Pressurizer");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "pressurizer/intro");
 		scene.idle(5);
 
 		BlockPos pressurizer = util.grid().at(2, 3, 2);

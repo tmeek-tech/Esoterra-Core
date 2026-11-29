@@ -28,7 +28,7 @@ public class SteamEngineScenes {
 		scene.title("steam_engine_metals", "Steam engines in every boiler metal");
 		scene.configureBasePlate(0, 0, 9);
 		scene.scaleSceneView(.8f);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "steam_engine/metals");
 		scene.idle(5);
 
 		Selection shafts = util.select().fromTo(BOILERS[0], 1, 1, BOILERS[BOILERS.length - 1], 1, 1);

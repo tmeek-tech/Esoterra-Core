@@ -12,8 +12,8 @@ import net.minecraftforge.fluids.FluidStack;
 /**
  * How hot a fluid is, and how hot a fluid a pipe, pump or tank can hold, both on the Furnace's heat scale. Lava is Hot,
  * and molten metals go by their real melting points: zinc Hot; copper, gold and brass Searing; iron, steel and netherite
- * Blazing. PVC holds only cold fluids, aluminium up to Warm, glass, brass, iron and copper (Create's own fluid blocks) up
- * to Hot, steel up to Searing, and nothing is piped at Blazing: the crucible pours those. Both are tags, so packs can
+ * Blazing. PVC holds only cold fluids, aluminium up to Warm, brass, iron and copper (Create's own fluid blocks) up to
+ * Hot, steel up to Searing, and nothing is piped at Blazing: the crucible pours those. Both are tags, so packs can
  * rate other mods' fluids and blocks.
  * <p>
  * The cold end (stage 4): liquid air and liquid nitrogen are cryogenic, colder than {@link #CRYOGENIC_BELOW} K or

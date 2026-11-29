@@ -34,7 +34,7 @@ public class CoilingScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("coil_winder", "Winding coils with a Coil Winder");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "coil_winder/intro");
 		scene.idle(5);
 
 		BlockPos winder = util.grid().at(2, 1, 2);

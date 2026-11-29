@@ -266,11 +266,14 @@ def ponder():
     tree tap on its west side, toward the viewer, already dripping, and a basin under it.
     """
     b = {}
-    G.plate(b, 7)
+    G.plate(b, 7, 'field')
+    G.plant(b, (6, 1, 6), 'minecraft:fern')
+    G.plant(b, (6, 1, 5), 'minecraft:grass')
+    G.plant(b, (0, 1, 6), 'minecraft:grass')
     G.save_structure('offroader/build', (7, 4, 7), b)
 
     b = {}
-    G.plate(b, 5)
+    G.plate(b, 5, 'field')
     for y in range(1, 6):
         b[(2, y, 2)] = ('minecraft:jungle_log', {'axis': 'y'})
     leaves = lambda distance: ('minecraft:jungle_leaves', {'distance': str(distance), 'persistent': 'false',
@@ -284,6 +287,9 @@ def ponder():
     b[(1, 2, 2)] = ('mcremix:tree_tap', {'facing': 'west'},
                     {'id': ('string', 'mcremix:tree_tap'), 'Living': ('byte', 1)})
     b[(1, 1, 2)] = ('create:basin', {'facing': 'down'})
+    G.plant(b, (4, 1, 4), 'minecraft:fern')
+    G.plant(b, (3, 1, 4), 'minecraft:grass')
+    G.plant(b, (4, 1, 1), 'minecraft:grass')
     G.save_structure('tree_tap/intro', (5, 7, 5), b)
 
 

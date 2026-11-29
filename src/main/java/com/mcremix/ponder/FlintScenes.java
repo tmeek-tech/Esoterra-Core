@@ -24,7 +24,7 @@ public class FlintScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("knapping", "Knapping flint");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "flint/knapping");
 		scene.idle(5);
 
 		BlockPos gravel = util.grid().at(1, 1, 2);

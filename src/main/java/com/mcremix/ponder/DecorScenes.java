@@ -30,7 +30,7 @@ public class DecorScenes {
 		PowerGridSceneBuilder scene = new PowerGridSceneBuilder(builder);
 		scene.title("catwalks", "Building walkways with Catwalks, Railings and Caged Ladders");
 		scene.configureBasePlate(0, 0, 7);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "catwalk/intro");
 		scene.idle(5);
 
 		BlockPos column = util.grid().at(3, 1, 3);
@@ -107,7 +107,7 @@ public class DecorScenes {
 		PowerGridSceneBuilder scene = new PowerGridSceneBuilder(builder);
 		scene.title("argon_tube", "Lighting Argon Tubes");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "argon_tube/intro");
 		scene.idle(5);
 
 		BlockPos left = util.grid().at(1, 2, 2), middle = util.grid().at(2, 2, 2), right = util.grid().at(3, 2, 2);

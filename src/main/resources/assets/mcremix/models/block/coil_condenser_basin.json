@@ -92,9 +92,6 @@
         "east": {
           "texture": "#glass"
         },
-        "west": {
-          "texture": "#glass"
-        },
         "up": {
           "texture": "#glass"
         },
@@ -121,9 +118,6 @@
         "south": {
           "texture": "#glass"
         },
-        "east": {
-          "texture": "#glass"
-        },
         "west": {
           "texture": "#glass"
         },
@@ -148,9 +142,6 @@
       ],
       "faces": {
         "north": {
-          "texture": "#glass"
-        },
-        "south": {
           "texture": "#glass"
         },
         "east": {
@@ -215,9 +206,6 @@
           "texture": "#stand"
         },
         "south": {
-          "texture": "#stand"
-        },
-        "east": {
           "texture": "#stand"
         },
         "west": {

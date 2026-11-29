@@ -31,7 +31,7 @@ public class RocketScenes {
 		// a rocket 16 blocks tall on its pad: drawn small and low, so its nose and the notes on it stay on screen
 		scene.scaleSceneView(0.35f);
 		scene.setSceneOffsetY(-4);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "rocket/intro");
 		scene.idle(5);
 
 		// each section's west face, half way along it, at the height of its foot

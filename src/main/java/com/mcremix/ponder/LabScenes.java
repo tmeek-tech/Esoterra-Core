@@ -29,7 +29,8 @@ public class LabScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("lab_still", "Distilling in the glass lab");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		// a bookcase, a brewing stand and a barrel at the back of the bench
+		Scenery.showPlate(scene, util, "lab/still");
 		scene.idle(5);
 
 		BlockPos fire = util.grid().at(1, 1, 2);
@@ -63,7 +64,7 @@ public class LabScenes {
 
 		scene.world().showSection(util.select().position(condenser), Direction.WEST);
 		scene.idle(10);
-		scene.world().showSection(util.select().position(receiver), Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(2, 1, 2, 2, 3, 2), Direction.DOWN);
 		scene.idle(15);
 		scene.overlay().showText(90)
 			.attachKeyFrame()
@@ -128,7 +129,7 @@ public class LabScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("lab_bench", "The bench glassware");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "lab/bench");
 		scene.idle(5);
 
 		BlockPos tube = util.grid().at(0, 2, 2);

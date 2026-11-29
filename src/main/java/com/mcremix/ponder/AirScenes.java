@@ -29,7 +29,7 @@ public class AirScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("liquefier", "Liquefying Air");
 		scene.configureBasePlate(0, 0, 7);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "liquefier/intro");
 		scene.idle(5);
 
 		BlockPos pressurizer = util.grid().at(2, 1, 3);
@@ -119,7 +119,7 @@ public class AirScenes {
 		scene.configureBasePlate(0, 0, 7);
 		scene.scaleSceneView(0.6f);
 		scene.setSceneOffsetY(-1);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "air_column/intro");
 		scene.idle(5);
 
 		BlockPos bottom = util.grid().at(3, 1, 3);
@@ -192,7 +192,7 @@ public class AirScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("cold_lines", "Piping Liquid Air and Nitrogen");
 		scene.configureBasePlate(0, 0, 5);
-		scene.showBasePlate();
+		Scenery.showPlate(scene, util, "cold_lines/intro");
 		scene.idle(5);
 
 		Selection steel = util.select().fromTo(1, 1, 1, 4, 1, 1);
@@ -227,7 +227,7 @@ public class AirScenes {
 		scene.overlay().showText(110)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("Copper, aluminium and glass don't mind, nor do the air column and the valve. Tooltips say what cracks")
+			.text("Copper, brass and aluminium don't mind, nor do the air column and the valve. Tooltips say what cracks")
 			.pointAt(util.vector().blockSurface(util.grid().at(2, 1, 3), Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(120);

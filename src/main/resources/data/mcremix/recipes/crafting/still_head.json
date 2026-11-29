@@ -6,7 +6,7 @@
       "item": "mcremix:round_flask"
     },
     {
-      "item": "mcremix:glass_pipe"
+      "tag": "forge:glass_panes/colorless"
     },
     {
       "tag": "forge:dusts/redstone"

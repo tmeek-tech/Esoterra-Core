@@ -152,9 +152,6 @@
         "south": {
           "texture": "#stand"
         },
-        "east": {
-          "texture": "#stand"
-        },
         "west": {
           "texture": "#stand"
         },

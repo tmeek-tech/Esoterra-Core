@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.event.ModelEvent;
 
 /**
- * Brass, iron, steel, aluminium and glass pipes, pumps and tanks are Create's copper ones drawn in their own textures:
+ * Brass, iron, steel and aluminium pipes, pumps and tanks are Create's copper ones drawn in their own textures:
  * Create's models, with its pipe rims and tank connected textures, swapped onto this mod's sprites by a
  * {@link SpriteSwapModel}, and brass pipes thinned ({@link ThinPipeModel}). Create's own copper ones are drawn the same
  * way in weathered copper while they have a {@link Patina}, and iron and steel ones in rusting metal. Every tank also draws what a
@@ -161,7 +161,6 @@ public class FluidPartModels {
 	/** What breaking one throws up: its metal's block, or glass. */
 	private static ResourceLocation particle(FluidPartMaterial material) {
 		return switch (material) {
-			case GLASS -> new ResourceLocation("block/glass");
 			case IRON -> new ResourceLocation("block/iron_block");
 			case BRASS -> Create.asResource("block/brass_block");
 			case STEEL, ALUMINIUM -> McRemix.asResource("block/" + material.id + "_block");

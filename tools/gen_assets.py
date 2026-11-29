@@ -3023,10 +3023,112 @@ def structure(size, blocks):
     return NBT.file(root)
 
 
-def plate(blocks, size=5):
+# ------------------------------------------------------------------------------------------------ ponder set dressing
+# Taran, 0.51.0: every Ponder scene a tidy little build. Each stands on a floor that suits where it would be built,
+# edged so it reads as a plinth, with a few props at its back, away from the camera and from what the text points at:
+# Ponder looks from the north-west, so the back is the east (high x) and south (high z) edges. Props are set with
+# prop(), which lists them in ponder/props.json so the scene shows them with its plate (Scenery.showPlate).
+
+FLOORS = {
+    # Create's own scenes stand on this checker, so its parts and machines do too
+    'create': ('minecraft:white_concrete', 'minecraft:snow_block', 'checker'),
+    # the Furnace, the bellows, the anvil and the crucible: a mud brick hearth
+    'hearth': ('minecraft:mud_bricks', 'minecraft:packed_mud', 'edged'),
+    # the glass lab: a dark wooden bench, which the glass shows up against
+    'lab': ('minecraft:dark_oak_planks', 'minecraft:stripped_dark_oak_wood', 'edged'),
+    # the plant (steel, oil, air, acids and power): a concrete pad with a stone kerb
+    'plant': ('minecraft:light_gray_concrete', 'minecraft:polished_andesite', 'edged'),
+    # out of doors: grass, worn to coarse dirt round its edge
+    'field': ('minecraft:grass_block', 'minecraft:coarse_dirt', 'edged'),
+    # deep underground, under the oil pocket
+    'cave': ('minecraft:deepslate', 'minecraft:cobbled_deepslate', 'edged'),
+}
+FLOOR_STATES = {'minecraft:grass_block': {'snowy': 'false'}, 'minecraft:stripped_dark_oak_wood': {'axis': 'y'},
+                'minecraft:deepslate': {'axis': 'y'}}
+
+
+def plate(blocks, size=5, style='plant'):
+    """The scene's floor at y 0, {@code size} square, in one of FLOORS."""
+    field, edge, kind = FLOORS[style]
     for x in range(size):
         for z in range(size):
-            blocks[(x, 0, z)] = ('minecraft:smooth_stone', {})
+            if kind == 'checker':
+                name = field if (x + z) % 2 == 0 else edge
+            else:
+                name = edge if x in (0, size - 1) or z in (0, size - 1) else field
+            blocks[(x, 0, z)] = (name, dict(FLOOR_STATES.get(name, {})))
+
+
+# each schematic's props, as save_structure meets them (written to ponder/props.json for Scenery.showPlate)
+PROPS = {}
+_props_since_save = []
+
+
+def prop(blocks, pos, state):
+    """Sets a prop: a block of set dressing, which its scene shows with the plate rather than as part of the build."""
+    blocks[pos] = state
+    _props_since_save.append(tuple(pos))
+
+
+def props(blocks, placed):
+    """Sets several props, {pos: state}."""
+    for pos, state in placed.items():
+        prop(blocks, pos, state)
+
+
+def write_props():
+    write_json(asset('ponder', 'props.json'), {k: [list(p) for p in v] for k, v in sorted(PROPS.items())})
+
+
+def lamp_post(blocks, x, z, height=2):
+    """A creosote post {@code height} high with a lantern on top: the plant's lighting."""
+    for y in range(1, height + 1):
+        prop(blocks, (x, y, z), ('mcremix:creosote_post', dict({d: 'false' for d in
+                                                                ('north', 'east', 'south', 'west', 'up', 'down')},
+                                                               axis='y', chain='false', waterlogged='false')))
+    prop(blocks, (x, height + 1, z), lantern())
+
+
+def railing(blocks, pos, *sides):
+    """A steel railing along {@code sides} of {@code pos}."""
+    prop(blocks, pos, ('mcremix:steel_railing', dict({s: 'true' if s in sides else 'false'
+                                                      for s in ('north', 'east', 'south', 'west')},
+                                                     patina='none', waterlogged='false')))
+
+
+def back_railing(blocks, size, skip=()):
+    """Railings along the plate's two back edges (east and south), a block up, but where something stands."""
+    for i in range(size):
+        for pos, side in (((size - 1, 1, i), 'east'), ((i, 1, size - 1), 'south')):
+            if pos in skip or (pos in blocks and pos not in _props_since_save):
+                continue
+            sides = {side}
+            if pos == (size - 1, 1, size - 1):
+                sides = {'east', 'south'}
+            railing(blocks, pos, *sides)
+
+
+def plant(blocks, pos, name):
+    """A plant for a field: grass, a fern or a flower."""
+    prop(blocks, pos, (name, {}))
+
+
+def axis_pipe(block, *sides, **props):
+    """A plain pipe of {@code block} open toward {@code sides} (Create's and this mod's metal pipes share states)."""
+    return (block, dict({d: 'true' if d in sides else 'false' for d in ('north', 'south', 'east', 'west', 'up', 'down')},
+                        waterlogged='false', **props))
+
+
+def lantern(hanging=False):
+    return ('minecraft:lantern', {'hanging': 'true' if hanging else 'false', 'waterlogged': 'false'})
+
+
+def barrel(facing='up'):
+    return ('minecraft:barrel', {'facing': facing, 'open': 'false'})
+
+
+def log(name='minecraft:oak_log', axis='x'):
+    return (name, {'axis': axis})
 
 
 def bracketed(part, bracket, axis='x', facing='up'):
@@ -3045,6 +3147,10 @@ def bracketed(part, bracket, axis='x', facing='up'):
 
 
 def save_structure(path, size, blocks):
+    placed = sorted({p for p in _props_since_save if p in blocks})
+    _props_since_save.clear()
+    if placed:
+        PROPS[path] = placed
     full = asset('ponder', path + '.nbt')
     os.makedirs(os.path.dirname(full), exist_ok=True)
     buf = io.BytesIO()
@@ -3110,45 +3216,69 @@ def gen_power_grid_recipes():
             'ingredients': parts + [casing, bakelite], 'result': item(f'powergrid:{name}')})
 
 
+def woodpile(b, cells, axis, name='minecraft:oak_log'):
+    """Logs a block up at each (x, z) of {@code cells}, lying along {@code axis}, one more laid on the middle of them.
+    Laid along the edge they stand on, they show the camera their bark and the front one its rings."""
+    for x, z in cells:
+        prop(b, (x, 1, z), log(name, axis))
+    x, z = cells[len(cells) // 2]
+    prop(b, (x, 2, z), log(name, axis))
+
+
 def gen_ponder():
+    # the Furnace in a corner of a workshop: logs stacked behind it, and a barrel of charcoal with a lantern on it
     b = {}
-    plate(b)
+    plate(b, style='hearth')
     b[(2, 1, 2)] = kiln_state()
+    woodpile(b, [(4, 1), (4, 2), (4, 3)], 'z')
+    prop(b, (4, 1, 4), barrel())
+    prop(b, (4, 2, 4), lantern())
     save_structure('kiln/intro', (5, 3, 5), b)
 
     b = {}
-    plate(b)
+    plate(b, 5, 'hearth')
     b[(2, 1, 0)] = ('minecraft:campfire', {'lit': 'true', 'facing': 'west'})
     b[(2, 1, 2)] = ('minecraft:lava', {'level': 0})
     b[(2, 1, 4)] = ('create:blaze_burner', {'blaze': 'smouldering', 'facing': 'west'})
     for z in (0, 2, 4):
         b[(2, 2, z)] = kiln_state()
+    woodpile(b, [(4, 0), (4, 1)], 'z')
+    prop(b, (4, 1, 3), barrel())
+    prop(b, (4, 2, 3), lantern())
     save_structure('kiln/heat', (5, 4, 5), b)
 
     b = {}
-    plate(b)
+    plate(b, 5, 'hearth')
     b[(1, 1, 2)] = ('create:blaze_burner', {'blaze': 'kindled', 'facing': 'west'})
     b[(1, 2, 2)] = kiln_state()
     b[(3, 1, 2)] = ('mcremix:stone_anvil', {'facing': 'west'})
+    # a quench tub behind the anvil, and a barrel with a lantern on it
+    prop(b, (4, 1, 3), ('minecraft:water_cauldron', {'level': '3'}))
+    prop(b, (4, 1, 4), barrel())
+    prop(b, (4, 2, 4), lantern())
     save_structure('kiln/bloom', (5, 4, 5), b)
 
     b = {}
-    plate(b)
+    plate(b, 5, 'hearth')
     b[(2, 1, 2)] = kiln_state()
+    woodpile(b, [(1, 4), (2, 4), (3, 4)], 'x')
+    prop(b, (4, 1, 4), barrel())
+    prop(b, (4, 2, 4), lantern())
     save_structure('kiln/cementation', (5, 3, 5), b)
 
     b = {}
-    plate(b)
+    plate(b, 5, 'hearth')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(1, 1, 2)] = ('mcremix:bellows', {'facing': 'east'})
     b[(2, 1, 2)] = ('minecraft:campfire', {'lit': 'true', 'facing': 'west'})
     b[(2, 2, 2)] = kiln_state()
+    woodpile(b, [(4, 1), (4, 2), (4, 3)], 'z')
     save_structure('bellows/intro', (5, 3, 5), b)
 
     # a line of each material, slowest at the front, held by brackets of its own material bolted to the floor under
     # every other part
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     rows = {0: ('mcremix:oak_shaft', 'mcremix:oak_bracket'), 1: ('mcremix:brass_shaft', 'mcremix:brass_bracket'),
             2: ('create:shaft', 'create:metal_bracket'), 3: ('mcremix:copper_shaft', 'mcremix:copper_bracket'),
             4: ('mcremix:iron_shaft', 'mcremix:iron_bracket')}
@@ -3160,7 +3290,7 @@ def gen_ponder():
     # an iron line in front of a steel one, in brackets of their own; the scene casts a stripped log into Steel
     # Casing at the back
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     for x in range(5):
         b[(x, 1, 1)] = bracketed('mcremix:iron_shaft', 'mcremix:iron_bracket') if x % 2 == 0 \
             else ('mcremix:iron_shaft', {'axis': 'x'})
@@ -3172,7 +3302,7 @@ def gen_ponder():
     # a copper gearbox holding copper shafts to the west, oak ones to the east and steel ones to the north, each as far
     # as its material reaches (4, 2 and 6 since 0.27.0), and the shaft of a motor to the south
     b = {}
-    plate(b, 9)
+    plate(b, 9, 'create')
     b[(4, 1, 6)] = ('mcremix:copper_gearbox', {'axis': 'y'})
     for x in range(4):
         b[(x, 1, 6)] = ('mcremix:copper_shaft', {'axis': 'x'})
@@ -3186,7 +3316,7 @@ def gen_ponder():
 
     # a copper line on the floor, and an iron one up on a post at the back; the scene fits the brackets
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     for x in range(5):
         b[(x, 1, 2)] = ('mcremix:copper_shaft', {'axis': 'x'})
     b[(2, 1, 0)] = ('minecraft:stone_bricks', {})
@@ -3197,7 +3327,7 @@ def gen_ponder():
     # a motor turning an andesite shaft into Create's speed controller, a steel large cog in its top slot and steel
     # shafts along the cog's axis (FrictionPointScenes.speedController)
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(1, 1, 2)] = ('create:shaft', {'axis': 'x'})
     b[(2, 1, 2)] = ('create:rotation_speed_controller', {'axis': 'x'})
@@ -3208,7 +3338,7 @@ def gen_ponder():
 
     # a motor turning copper shafts either side of a copper gearbox; the scene encases them
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(1, 1, 2)] = ('mcremix:copper_shaft', {'axis': 'x'})
     b[(2, 1, 2)] = ('mcremix:copper_gearbox', {'axis': 'y'})
@@ -3218,7 +3348,7 @@ def gen_ponder():
 
     # a wooden shaft between a bracketed copper one on the motor's side and a bracketed andesite one on the fan's
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(1, 1, 2)] = bracketed('mcremix:copper_shaft', 'mcremix:copper_bracket')
     b[(2, 1, 2)] = ('mcremix:oak_shaft', {'axis': 'x'})
@@ -3229,7 +3359,7 @@ def gen_ponder():
     # oak parts fed from the west: a shaft into a gearbox, a clutch to the east and a gearshift to the south, each
     # shaft a block from what holds it, as far as wood reaches. The scene cuts them from each wood in turn
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(1, 1, 2)] = ('mcremix:oak_shaft', {'axis': 'x'})
     b[(2, 1, 2)] = ('mcremix:oak_gearbox', {'axis': 'y'})
@@ -3241,7 +3371,7 @@ def gen_ponder():
     save_structure('kinetics/woods', (5, 3, 5), b)
 
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(2, 1, 2)] = ('create:gearbox', {'axis': 'y'})
     for x in (1, 3, 4):
@@ -3254,7 +3384,7 @@ def gen_ponder():
 
     # the scene swaps Create's clutch for ours; the lever beside it is shown later
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(2, 1, 2)] = ('create:clutch', {'axis': 'x', 'powered': 'false'})
     for x in (1, 3, 4):
@@ -3265,7 +3395,7 @@ def gen_ponder():
     # a row of Create's chain drives running east, fed from the north at its west end, driving a shaft south from its
     # east end; the scene swaps in ours, and the lever is shown later
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(1, 1, 0)] = ('create:creative_motor', {'facing': 'south'})
     b[(1, 1, 1)] = ('mcremix:copper_shaft', {'axis': 'z'})
     for x, part in ((1, 'start'), (2, 'middle'), (3, 'end')):
@@ -3280,7 +3410,7 @@ def gen_drill_ponder():
     """Four of Create's drills facing down onto a block each, a creative motor on top, all with the iron bits a drill
     comes with: the scene fits the others (DrillScenes). They stand on a line of equal depth so none hides another."""
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     for x, z in [(3, 1), (2, 2), (1, 3), (0, 4)]:
         b[(x, 1, z)] = ('minecraft:stone', {})
         b[(x, 2, z)] = ('create:mechanical_drill', {'facing': 'down', 'waterlogged': 'false'})
@@ -3293,7 +3423,7 @@ def gen_saw_ponder():
     all with the iron blade a saw comes with: the scene fits the others (SawScenes). Items cross them towards the
     front (north)."""
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(4, 1, 2)] = ('create:creative_motor', {'facing': 'west'})
     for x in (3, 2, 1, 0):
         b[(x, 1, 2)] = ('create:mechanical_saw', {'axis_along_first': 'true', 'facing': 'up', 'flipped': 'false'})
@@ -3305,7 +3435,7 @@ def gen_machine_ponder():
     steel and aluminium: the scene breaks the andesite one, makes the iron one steel and weathers the copper one
     (MachineScenes)."""
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(4, 1, 2)] = ('create:mechanical_press', {'facing': 'west'})
     for x, material in ((3, 'copper'), (2, 'iron'), (1, 'steel'), (0, 'aluminium')):
         b[(x, 1, 2)] = (f'mcremix:{material}_mechanical_press', {'facing': 'west', 'patina': 'none'})
@@ -3321,7 +3451,7 @@ def gen_boiler_ponder():
     entity data joins the four tanks into one boiler with the engine attached, as Create's own steam engine scene
     does, so the boiler's gauge shows and the engine's shaft knows its engine."""
     b = {}
-    plate(b)
+    plate(b, 5, 'hearth')
     b[(3, 1, 3)] = kiln_state(chimney=False)
     controller = (3, 2, 3)
     for x in (3, 4):
@@ -3345,6 +3475,10 @@ def gen_boiler_ponder():
                     {'id': ('string', 'create:powered_shaft'), 'Direction': ('int', 1),
                      'EnginePos': block_pos_nbt((0, 0, -2)), 'EnginePower': ('float', 0.0),
                      'EngineType': ('string', 'create:steam_engine')})
+    # mud brick piers under the boiler's other corners, and logs for the Furnace
+    for pier in ((4, 1, 3), (3, 1, 4), (4, 1, 4)):
+        prop(b, pier, ('minecraft:mud_bricks', {}))
+    woodpile(b, [(0, 4), (1, 4), (2, 4)], 'x')
     save_structure('kiln/boiler', (5, 4, 5), b)
 
 
@@ -3353,12 +3487,16 @@ def gen_basin_ponder():
     from the camera) on a creative motor; encased, the cog is its own support. The basin has no spout, so what
     it makes stays in it."""
     b = {}
-    plate(b)
+    plate(b, 5, 'hearth')
     b[(2, 1, 2)] = kiln_state(chimney=False)
     b[(2, 2, 2)] = ('create:basin', {'facing': 'down'})
     b[(2, 4, 2)] = ('create:mechanical_mixer', {})
     b[(3, 4, 2)] = ('create:andesite_encased_cogwheel', {'axis': 'y', 'top_shaft': 'true', 'bottom_shaft': 'false'})
     b[(3, 5, 2)] = ('create:creative_motor', {'facing': 'down'})
+    # a mud brick pier holding up the mixer's drive, and logs for the Furnace
+    for y in (1, 2, 3):
+        prop(b, (3, y, 2), ('minecraft:mud_bricks', {}))
+    woodpile(b, [(1, 4), (2, 4), (3, 4)], 'x')
     save_structure('kiln/basin', (5, 6, 5), b)
 
 
@@ -3366,14 +3504,24 @@ def gen_crucible_ponder():
     """A crucible over a fed Blaze Burner, its lip to the west, turned by a creative motor through a shaft on its south
     side; a depot under the lip, and rough brass spilt beside it."""
     b = {}
-    plate(b)
+    plate(b, 5, 'hearth')
     b[(2, 1, 2)] = ('create:blaze_burner', {'blaze': 'kindled', 'facing': 'north'})
     b[(2, 2, 2)] = ('mcremix:crucible', {'facing': 'west', 'formed': 'false'})
     b[(2, 2, 3)] = ('create:shaft', {'axis': 'z', 'waterlogged': 'false'})
     b[(2, 2, 4)] = ('create:creative_motor', {'facing': 'north'})
     b[(1, 1, 2)] = ('create:depot', {})
     b[(1, 1, 1)] = ('mcremix:rough_brass', {'layers': 3})
+    # the motor on a block of mud brick, and a barrel with a lantern on it
+    prop(b, (2, 1, 4), ('minecraft:mud_bricks', {}))
+    prop(b, (4, 1, 3), barrel())
+    prop(b, (4, 2, 3), lantern())
     save_structure('crucible/intro', (5, 4, 5), b)
+
+
+def steel_tank(pos, fluid=None, amount=0, material='steel', window=True):
+    """A one-block tank of this mod's {@code material}, its own controller, holding {@code amount} of {@code fluid}."""
+    return (f'mcremix:{material}_fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window' if window else 'plain'},
+            tank_nbt(pos, pos, 1, 1, fluid, amount, be=f'mcremix:{material}_fluid_tank', window=window))
 
 
 def lone_tank_nbt(pos):
@@ -3390,20 +3538,25 @@ def gen_tar_ponder():
     (north), held by a bracket bolted to the floor, on a creative motor. Then a basin on a fed Blaze Burner, under a
     mechanical press turned by a creative motor behind it (east)."""
     b = {}
-    plate(b)
+    plate(b, 5, 'hearth')
     b[(1, 1, 2)] = kiln_state()
     b[(2, 1, 2)] = ('create:mechanical_pump', {'facing': 'east', 'waterlogged': 'false'})
     b[(2, 1, 1)] = bracketed('create:cogwheel', 'create:metal_bracket')
     b[(3, 1, 1)] = ('create:creative_motor', {'facing': 'west'})
     b[(3, 1, 2)] = ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window'}, lone_tank_nbt((3, 1, 2)))
+    woodpile(b, [(0, 4), (1, 4), (2, 4)], 'x')
+    prop(b, (4, 1, 4), barrel())
+    prop(b, (4, 2, 4), lantern())
     save_structure('kiln/byproducts', (5, 3, 5), b)
 
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(2, 1, 2)] = ('create:blaze_burner', {'blaze': 'kindled', 'facing': 'north'})
     b[(2, 2, 2)] = ('create:basin', {'facing': 'down'})
     b[(2, 4, 2)] = ('create:mechanical_press', {'facing': 'east'})
     b[(3, 4, 2)] = ('create:creative_motor', {'facing': 'west'})
+    for y in range(1, 4):  # a pillar holds the motor, and the press with it
+        prop(b, (3, y, 2), ('create:andesite_casing', {}))
     save_structure('kiln/bakelite', (5, 5, 5), b)
 
 
@@ -3411,11 +3564,15 @@ def gen_heat_sink_ponder():
     """A Power Grid electric motor with a heat sink on top, and a fan behind the sink (north) blowing through its fins
     toward the camera, on a creative motor."""
     b = {}
-    plate(b)
+    plate(b, 5, 'plant')
     b[(2, 1, 2)] = ('powergrid:electric_motor', {'facing': 'east'})
     b[(2, 2, 2)] = ('mcremix:heat_sink', {'facing': 'down'})
     b[(2, 2, 1)] = ('create:encased_fan', {'facing': 'south'})
     b[(2, 2, 0)] = ('create:creative_motor', {'facing': 'south'})
+    # casings under the fan and its motor, and a lamp
+    prop(b, (2, 1, 1), ('create:andesite_casing', {}))
+    prop(b, (2, 1, 0), ('create:andesite_casing', {}))
+    lamp_post(b, 0, 4)
     save_structure('heat_sink/intro', (5, 4, 5), b)
 
 
@@ -3427,7 +3584,7 @@ def gen_cooling_ponder():
     each column on a creative motor set in the floor, and a second pump brings the cold water back over the top into
     the cooler. Each pump is turned by a cogwheel beside it on a creative motor."""
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     for x in (1, 3, 4):
         b[(x, 1, 2)] = ('mcremix:aluminium_shaft', {'axis': 'x'})
@@ -3438,18 +3595,17 @@ def gen_cooling_ponder():
         b[(2, y, 0)] = ('create:creative_motor', {'facing': 'south'})
     save_structure('friction_heat/intro', (5, 4, 5), b)
 
+    # the loop in aluminium, which holds warm water and goes with the cooler and the radiators
     def pipe(*sides):
-        return ('create:fluid_pipe', dict({d: 'true' if d in sides else 'false'
-                                           for d in ('north', 'south', 'east', 'west', 'up', 'down')},
-                                          waterlogged='false'))
+        return axis_pipe('mcremix:aluminium_fluid_pipe', *sides)
     b = {}
-    plate(b, 7)
+    plate(b, 7, 'plant')
     b[(0, 1, 3)] = ('create:creative_motor', {'facing': 'east'})
     b[(1, 1, 3)] = ('mcremix:aluminium_gearbox', {'axis': 'y'})
     b[(1, 2, 3)] = ('mcremix:water_cooler', {'facing': 'down'})
     # warm water out of the cooler's side and east into the panel
     b[(2, 2, 3)] = pipe('east', 'west')
-    b[(3, 2, 3)] = ('create:mechanical_pump', {'facing': 'east', 'waterlogged': 'false'})
+    b[(3, 2, 3)] = ('mcremix:aluminium_mechanical_pump', {'facing': 'east', 'waterlogged': 'false'})
     b[(3, 2, 2)] = ('create:cogwheel', {'axis': 'x'})
     b[(2, 2, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(4, 2, 3)] = pipe('east', 'west')
@@ -3460,20 +3616,21 @@ def gen_cooling_ponder():
         b[(5, 1, z)] = ('create:encased_fan', {'facing': 'up'})
         b[(5, 0, z)] = ('create:creative_motor', {'facing': 'up'})
     # cold water back out of the panel's top row and over into the top of the cooler
-    b[(4, 3, 3)] = ('create:mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
+    b[(4, 3, 3)] = ('mcremix:aluminium_mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
     b[(4, 3, 4)] = ('create:cogwheel', {'axis': 'x'})
     b[(3, 3, 4)] = ('create:creative_motor', {'facing': 'east'})
     b[(3, 3, 3)] = pipe('east', 'west')
     b[(2, 3, 3)] = pipe('east', 'west')
     b[(1, 3, 3)] = pipe('east', 'down')
+    lamp_post(b, 0, 6)
     save_structure('water_cooling/intro', (7, 5, 7), b)
 
 
 # ------------------------------------------------------------------------------------------------ fluids (stage 2)
 
-# pipes come in brass, iron, glass, steel and aluminium; pumps and tanks in the four metals. Copper ones are Create's
-# own. Brass pipes are thin, and iron rusts (FluidPartMaterial)
-FLUID_MATERIALS = ['brass', 'iron', 'glass', 'steel', 'aluminium']
+# pipes, pumps and tanks come in brass, iron, steel and aluminium. Copper ones are Create's own. Brass pipes are thin,
+# and iron rusts (FluidPartMaterial). Glass pipes went in 0.51.0 (Taran)
+FLUID_MATERIALS = ['brass', 'iron', 'steel', 'aluminium']
 PUMP_MATERIALS = ['brass', 'iron', 'steel', 'aluminium']
 # Power Grid's electric pump in each metal with a pump but brass, whose went in 0.26.0: the Brass Mechanical Pump sets its
 # own flow instead (Taran)
@@ -3486,7 +3643,7 @@ MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zin
           ('steel', 'blazing'), ('netherite', 'blazing'), ('aluminium', 'hot'),
           # tin and lead (0.45.0, gen_metals), what they make, and their alloy solder
           ('tin', 'warm'), ('lead', 'warm'), ('bronze', 'searing'), ('solder', 'warm')]
-# Create's blocks that hold or carry fluid: copper, so rated Hot like this mod's glass pipe
+# Create's blocks that hold or carry fluid: copper, so rated Hot
 CREATE_FLUID_BLOCKS = ['create:fluid_pipe', 'create:encased_fluid_pipe', 'create:glass_fluid_pipe',
                        'create:mechanical_pump', 'create:smart_fluid_pipe', 'create:fluid_valve', 'create:fluid_tank',
                        'create:spout', 'create:item_drain', 'powergrid:electric_pump']
@@ -3513,15 +3670,16 @@ def gen_electrolysis_ponder():
     standing vat's are, two Electrolysers on its west side (toward the camera) with a creative voltage source below
     them, a chest beside the scaffolding and two pipes on top."""
     b = {}
-    plate(b)
+    plate(b, 5, 'plant')
     b[(2, 1, 2)] = ('create:basin', {'facing': 'down'})
     b[(1, 1, 2)] = ('mcremix:electrolyser', {'facing': 'east', 'anode': 'false', 'cathode': 'false'})
     b[(1, 1, 0)] = ('powergrid:creative_voltage_source', {'facing': 'west'})
     b[(1, 2, 2)] = ('mcremix:heat_sink', {'facing': 'down'})
+    lamp_post(b, 0, 4)
     save_structure('electrolysis/basin', (5, 4, 5), b)
 
     b = {}
-    plate(b)
+    plate(b, 5, 'plant')
     controller = (1, 2, 1)
     for x in (1, 2):
         for z in (1, 2):
@@ -3538,10 +3696,9 @@ def gen_electrolysis_ponder():
     # pulling out what the vat makes (0.28.0)
     b[(0, 1, 1)] = ('create:andesite_funnel', {'facing': 'west', 'extracting': 'true', 'powered': 'false',
                                                'waterlogged': 'false'})
-    pipe = {'north': 'false', 'south': 'false', 'east': 'false', 'west': 'false', 'up': 'true', 'down': 'true',
-            'waterlogged': 'false'}
-    b[(1, 4, 1)] = ('create:fluid_pipe', pipe)
-    b[(2, 4, 2)] = ('create:fluid_pipe', pipe)
+    b[(1, 4, 1)] = axis_pipe('mcremix:steel_fluid_pipe', 'up', 'down')
+    b[(2, 4, 2)] = axis_pipe('mcremix:steel_fluid_pipe', 'up', 'down')
+    lamp_post(b, 0, 4)
     save_structure('electrolysis/vat', (5, 5, 5), b)
 
 
@@ -3554,25 +3711,26 @@ def gen_stage4_ponder():
     steel gearbox and a steel large cogwheel to the small steel cogwheel on its shaft at its west side, the gearbox and
     motor on stands of their own so the large cogwheel clears the floor, and a pipe to its vessel's west side."""
     b = {}
-    plate(b)
+    plate(b, 5, 'hearth')
     b[(2, 1, 2)] = kiln_state()
     b[(2, 1, 1)] = ('mcremix:spark_plug', {'facing': 'south'})
     b[(4, 1, 1)] = ('powergrid:creative_voltage_source', {'facing': 'west'})
+    woodpile(b, [(1, 4), (2, 4), (3, 4)], 'x')
     save_structure('spark_plug/intro', (5, 3, 5), b)
 
     b = {}
-    plate(b)
+    plate(b, 5, 'plant')
     b[(2, 2, 2)] = kiln_state()
-    b[(2, 1, 2)] = ('create:fluid_pipe', {'north': 'false', 'south': 'false', 'east': 'true', 'west': 'false',
-                                          'up': 'true', 'down': 'false', 'waterlogged': 'false'})
-    b[(3, 1, 2)] = ('create:mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
+    b[(2, 1, 2)] = axis_pipe('mcremix:steel_fluid_pipe', 'east', 'up')
+    b[(3, 1, 2)] = ('mcremix:steel_mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
     b[(3, 1, 3)] = bracketed('create:cogwheel', 'create:metal_bracket')
     b[(4, 1, 3)] = ('create:creative_motor', {'facing': 'west'})
-    b[(4, 1, 2)] = ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window'}, lone_tank_nbt((4, 1, 2)))
+    b[(4, 1, 2)] = steel_tank((4, 1, 2))
+    lamp_post(b, 0, 4)
     save_structure('steel_furnace/intro', (5, 4, 5), b)
 
     b = {}
-    plate(b)
+    plate(b, 5, 'plant')
     controller = (2, 2, 2)
     for x in (2, 3):
         for z in (2, 3):
@@ -3588,13 +3746,14 @@ def gen_stage4_ponder():
     b[(1, 2, 0)] = ('create:creative_motor', {'facing': 'south'})
     b[(1, 1, 1)] = ('create:andesite_casing', {})
     b[(1, 1, 0)] = ('create:andesite_casing', {})
+    lamp_post(b, 4, 0)
     save_structure('vat/mixer', (5, 4, 5), b)
 
     # the Pressurizer faces north, its dial to the camera, over a Blaze Burner; its shaft is driven from its west side
     # by a small cog, which a large cog behind it turns at twice a creative motor's speed through a gearbox; a pipe
     # comes in at its vessel's west side (the scene puts out the vessel's nozzle to it as it shows the pipe)
     b = {}
-    plate(b)
+    plate(b, 5, 'plant')
     for stand in ((2, 1, 2), (0, 1, 3), (0, 1, 4)):
         b[stand] = ('create:industrial_iron_block', {})
     b[(2, 2, 2)] = ('create:blaze_burner', {'blaze': 'kindled', 'facing': 'north'})
@@ -3605,14 +3764,13 @@ def gen_stage4_ponder():
     b[(0, 2, 3)] = ('mcremix:steel_gearbox', {'axis': 'y'})
     b[(0, 2, 4)] = ('create:creative_motor', {'facing': 'north'})
     for x in (0, 1):
-        b[(x, 4, 2)] = ('create:fluid_pipe', dict({d: 'true' if d in ('east', 'west') else 'false'
-                                                   for d in ('north', 'south', 'east', 'west', 'up', 'down')},
-                                                  waterlogged='false'))
+        b[(x, 4, 2)] = axis_pipe('mcremix:steel_fluid_pipe', 'east', 'west')
+    lamp_post(b, 4, 0)
     save_structure('pressurizer/intro', (5, 5, 5), b)
 
 
 def pipe_name(m):
-    return 'glass_pipe' if m == 'glass' else f'{m}_fluid_pipe'
+    return f'{m}_fluid_pipe'
 
 
 def pump_name(m):
@@ -3640,8 +3798,8 @@ def fluid_blocks(material):
 
 
 def fluid_pickaxe_blocks():
-    """The metal pipes, pumps and tanks and the rest of the fluid blocks a pickaxe mines; glass breaks by hand."""
-    metal = [b for m in FLUID_MATERIALS if m != 'glass' for b in fluid_blocks(m)]
+    """The metal pipes, pumps and tanks and the rest of the fluid blocks a pickaxe mines."""
+    metal = [b for m in FLUID_MATERIALS for b in fluid_blocks(m)]
     metal += [f'mcremix:{engine_name(m)}' for m in ENGINE_MATERIALS]
     return (metal + ['mcremix:steel_block', 'mcremix:aluminium_block', 'mcremix:crucible']
             + [f'mcremix:rough_{m}' for m, _ in MOLTEN] + PVC_BLOCKS)
@@ -3732,38 +3890,31 @@ def ramp(palette, t):
 
 
 def recolour(name, material, seed, greys=True):
-    """Create's copper texture `name` in another metal, glass, a weathered copper or a rusting iron: each copper shade
-    moves to the same place along the material's palette, and the shadows in the pipe ends darken its dark. Window
-    glass, black and anything else stays as it is, and so does the pump's grey cog in weathered copper; in the other
-    metals the cog is the metal's own, darker, unless `greys` is off (the electric pump's grey motor). A palette's
-    specks (rust on iron) dot it. Glass pipes are clear, with pale glass where the copper's edges and glints are, so
-    the fluid shows through."""
+    """Create's copper texture `name` in another metal, a weathered copper or a rusting iron: each copper shade moves
+    to the same place along the material's palette, and the shadows in the pipe ends darken its dark. Window glass,
+    black and anything else stays as it is, and so does the pump's grey cog in weathered copper; in the other metals
+    the cog is the metal's own, darker, unless `greys` is off (the electric pump's grey motor). A palette's specks
+    (rust on iron) dot it."""
     rows = create_texture(name)
     rnd = random.Random(seed)
     img = Image.new('RGBA', (len(rows[0]), len(rows)), (0, 0, 0, 0))
-    palette = None if material == 'glass' else PALETTES[material]
+    palette = PALETTES[material]
     for y, row in enumerate(rows):
         for x, px in enumerate(row):
             rgb, a = px[:3], px[3]
             col = px
             if a and rgb in COPPER_RAMP:
                 i = COPPER_RAMP.index(rgb)
-                if palette is None:
-                    col = (GLASS[i + 1] + (255,)) if i < 3 else (GLASS[3] + (255,)) if i == 7 else (0, 0, 0, 0)
-                else:
-                    t = i / (len(COPPER_RAMP) - 1)
-                    c = ramp(palette, t)
-                    if palette[3] and rnd.random() < 0.1:
-                        c = mix(c, palette[3], 0.6)
-                    col = c + (255,)
+                t = i / (len(COPPER_RAMP) - 1)
+                c = ramp(palette, t)
+                if palette[3] and rnd.random() < 0.1:
+                    c = mix(c, palette[3], 0.6)
+                col = c + (255,)
             elif a and rgb in COPPER_SHADOWS:
                 k = COPPER_SHADOWS.index(rgb)
-                if palette is None:
-                    col = (GLASS[0] + (255,)) if k == 0 else (0, 0, 0, 0)
-                else:
-                    col = mix((0, 0, 0), palette[1], (0.82, 0.6, 0.4)[k]) + (255,)
+                col = mix((0, 0, 0), palette[1], (0.82, 0.6, 0.4)[k]) + (255,)
             elif a and greys and rgb not in GLASS and max(rgb) - min(rgb) < 20 and max(rgb) > 40 \
-                    and palette is not None and 'copper' not in material:
+                    and 'copper' not in material:
                 t = (sum(rgb) / 3 - 90) / 90
                 col = mix(mix((0, 0, 0), palette[1], 0.7), mix(palette[1], palette[0], 0.5), max(0.0, min(1.0, t))) \
                     + (255,)
@@ -4610,7 +4761,7 @@ def andesite_bar_texture(seed):
 
 
 def gen_fluid_textures():
-    """Pipes, pumps and tanks in brass, iron, glass, steel and aluminium, iron's rusting, Create's copper ones
+    """Pipes, pumps and tanks in brass, iron, steel and aluminium, iron's rusting, Create's copper ones
     weathered, and the molten metals, rough metals, steel block and crucible."""
     for n, m in enumerate(FLUID_MATERIALS):
         seed = 900 + 10 * n
@@ -4686,9 +4837,8 @@ TANK_SHAPES = {'plain': '', 'window': '_window', 'window_ne': '_window_ne', 'win
 
 
 def fluid_particle(m):
-    """What breaking one throws up: its metal's block, or glass (FluidPartModels.particle)."""
-    return {'glass': 'minecraft:block/glass', 'iron': 'minecraft:block/iron_block',
-            'brass': 'create:block/brass_block'}.get(m, f'mcremix:block/{m}_block')
+    """What breaking one throws up: its metal's block (FluidPartModels.particle)."""
+    return {'iron': 'minecraft:block/iron_block', 'brass': 'create:block/brass_block'}.get(m, f'mcremix:block/{m}_block')
 
 
 def cell_box(frm, to, textures):
@@ -5188,10 +5338,6 @@ def fluid_lang():
     lang['block.mcremix.aluminium_fluid_tank.tooltip.summary'] = (
         'Makes _no boiler_, so no steam engine goes on it, and a vat of aluminium tanks takes only an _aluminium '
         'mixer_. ' + melts)
-    lang['block.mcremix.glass_pipe'] = 'Glass Pipe'
-    lang['block.mcremix.glass_pipe.tooltip.summary'] = (
-        'Shows the fluid _running through it_ and never corrodes, but carries only _a quarter_ as much as copper. '
-        'Holds fluids up to _Hot_, like lava.')
     lang['block.mcremix.steel_fluid_pipe'] = 'Steel Fluid Pipe'
     lang['block.mcremix.steel_fluid_pipe.tooltip.summary'] = (
         'Holds fluids up to _Searing_: molten copper, gold and brass. Iron, steel and netherite are too hot for any '
@@ -5266,15 +5412,12 @@ def fluid_lang():
 def gen_fluid_part_recipes():
     """Pipes, pumps and tanks made as Create makes its copper ones, in their own metal: a sheet either side of an ingot
     makes four pipes, a pipe and the metal's cog a pump, and a sheet above and below a barrel a tank. The aluminium pump
-    takes a polyethylene bushing too, as every aluminium support does. Glass pipes are panes either side of a
-    block of glass. Create's chute is iron's sheet, ingot and sheet upright and its item vault iron's sheet, barrel and
-    sheet, so iron pipes are made only across and an iron tank has its sheets either side of the barrel."""
+    takes a polyethylene bushing too, as every aluminium support does. Create's chute is iron's sheet, ingot and
+    sheet upright and its item vault iron's sheet, barrel and sheet, so iron pipes are made only across and an iron
+    tank has its sheets either side of the barrel."""
     for m in FLUID_MATERIALS:
         pipe = f'mcremix:{pipe_name(m)}'
-        if m == 'glass':
-            keys = {'S': {'tag': 'forge:glass_panes/colorless'}, 'C': {'tag': 'forge:glass/colorless'}}
-        else:
-            keys = {'S': {'tag': f'forge:plates/{m}'}, 'C': {'tag': f'forge:ingots/{m}'}}
+        keys = {'S': {'tag': f'forge:plates/{m}'}, 'C': {'tag': f'forge:ingots/{m}'}}
         patterns = [(pipe_name(m), ['SCS'])]
         if m != 'iron':
             patterns.append((pipe_name(m) + '_vertical', ['S', 'C', 'S']))
@@ -5312,7 +5455,7 @@ def gen_fluid_data():
     write_json(data('mcremix', 'tags', 'blocks', 'fluid_ceiling', 'cold.json'), tag(PVC_BLOCKS))
     write_json(data('mcremix', 'tags', 'blocks', 'fluid_ceiling', 'warm.json'), tag(fluid_blocks('aluminium')))
     write_json(data('mcremix', 'tags', 'blocks', 'fluid_ceiling', 'hot.json'),
-               tag(CREATE_FLUID_BLOCKS + fluid_blocks('glass') + fluid_blocks('brass') + fluid_blocks('iron')))
+               tag(CREATE_FLUID_BLOCKS + fluid_blocks('brass') + fluid_blocks('iron')))
     write_json(data('mcremix', 'tags', 'blocks', 'fluid_ceiling', 'searing.json'), tag(fluid_blocks('steel')))
     gen_fluid_part_recipes()
     # how hot each fluid is (FluidHeat.of); fluids with no tag go by their temperature
@@ -5525,7 +5668,7 @@ def gen_steam_engine_ponder():
     boiler, at the end. The block entity data makes each tank a boiler with its engine attached, so its gauge shows,
     and tells each shaft its engine."""
     b = {}
-    plate(b, 9)
+    plate(b, 9, 'create')
     for x, m in zip((0, 2, 4, 6), ['copper'] + ENGINE_MATERIALS):
         tank = 'create:fluid_tank' if m == 'copper' else f'mcremix:{tank_name(m)}'
         engine = 'create:steam_engine' if m == 'copper' else f'mcremix:{engine_name(m)}'
@@ -7764,7 +7907,7 @@ def gen_titanium_ponder():
     of titanium plating in each colour along the back. (The Arc Furnace's, a multiblock since 0.49.0, is
     gen_arc_furnace.py's.)"""
     b = {}
-    plate(b)
+    plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     for x in (1, 3, 4):
         b[(x, 1, 2)] = ('mcremix:titanium_shaft', {'axis': 'x'})
@@ -8842,18 +8985,20 @@ LAB_POWDERS = {
 
 def lab_glass_texture(seed, cracked=False):
     """Clear lab glass: barely there, a cool tint, bright along its top and left edges where it catches the light and
-    a soft streak of reflection across it. Cracked, white fractures run out from a point near the middle."""
+    a faint streak of reflection across it. Kept thin (Taran, 2026-11-29: more see-through) so a flask reads as
+    glass with what is in it showing, not as a milky box. Cracked, white fractures run out from a point near the
+    middle."""
     rnd = random.Random(seed)
     img = Image.new('RGBA', (16, 16))
     for y in range(16):
         for x in range(16):
-            col, a = (0xDC, 0xEC, 0xF4), 44
+            col, a = (0xDC, 0xEC, 0xF4), 18
             if x == 0 or y == 0:
-                col, a = (0xFF, 0xFF, 0xFF), 150
+                col, a = (0xFF, 0xFF, 0xFF), 104
             elif x == 15 or y == 15:
-                col, a = (0xB0, 0xC4, 0xD0), 105
+                col, a = (0xB8, 0xCA, 0xD6), 62
             elif abs(x + y - 9) < 1.1 or abs(x + y - 12) < 0.6:
-                col, a = (0xF4, 0xFA, 0xFF), 92
+                col, a = (0xF4, 0xFA, 0xFF), 50
             img.putpixel((x, y), col + (a,))
     if cracked:
         cx, cy = 7 + rnd.uniform(-1, 1), 8 + rnd.uniform(-1, 1)
@@ -8887,9 +9032,9 @@ def lab_coil_texture():
     for y in range(16):
         for x in range(16):
             if (y + x // 4) % 4 == 0:
-                img.putpixel((x, y), (0xE6, 0xF2, 0xFA, 175))
+                img.putpixel((x, y), (0xE6, 0xF2, 0xFA, 150))
             elif (y + x // 4) % 4 == 1:
-                img.putpixel((x, y), (0xA8, 0xBC, 0xC8, 120))
+                img.putpixel((x, y), (0xA8, 0xBC, 0xC8, 92))
     return img
 
 
@@ -8931,7 +9076,9 @@ def lab_models():
     """Each piece of lab glass as elements, in #glass (and #stand for its iron), facing north where it faces."""
     g = '#glass'
     m = {}
-    m['round_flask'] = [lab_box([4, 0.5, 4], [12, 9.5, 12], g), lab_box([3, 2.5, 3], [13, 7.5, 13], g),
+    # stacked rather than overlapped, so no wall stands inside another
+    m['round_flask'] = [lab_box([4, 0.5, 4], [12, 2.5, 12], g), lab_box([3, 2.5, 3], [13, 7.5, 13], g),
+                        lab_box([4, 7.5, 4], [12, 9.5, 12], g),
                         lab_box([6.5, 9.5, 6.5], [9.5, 16, 9.5], g)] + retort_rod(12)
     m['glass_column'] = [lab_box([6, 0, 6], [10, 16, 10], g), lab_box([5.5, 4, 5.5], [10.5, 5, 10.5], g),
                          lab_box([5.5, 11, 5.5], [10.5, 12, 10.5], g)] + retort_rod(8)
@@ -8958,12 +9105,45 @@ def lab_models():
                      lab_box([5, 5, 6], [11, 6, 10], '#stand')]
     m['settling_flask'] = [lab_box([2, 0.5, 2], [14, 6.5, 14], g), lab_box([4, 6.5, 4], [12, 10, 12], g),
                            lab_box([6, 10, 6], [10, 16, 10], g)] + retort_rod(12)
-    m['separating_funnel'] = [lab_box([4, 5, 4], [12, 13, 12], g), lab_box([5, 4, 5], [11, 14, 11], g),
+    m['separating_funnel'] = [lab_box([4, 5, 4], [12, 13, 12], g), lab_box([5, 4, 5], [11, 5, 11], g),
+                              lab_box([5, 13, 5], [11, 14, 11], g),
                               lab_box([7.5, 0, 7.5], [8.5, 4, 8.5], g), lab_box([6, 1.5, 7.5], [10, 2.5, 8.5], '#stand'),
                               lab_box([6.5, 14, 6.5], [9.5, 16, 9.5], '#stand'),
                               lab_box([3.5, 9, 3.5], [12.5, 9.5, 12.5], '#stand', skip=('up', 'down'))] \
         + retort_rod(9)
-    return m
+    return {name: drop_hidden_faces(elements) for name, elements in m.items()}
+
+
+def drop_hidden_faces(elements):
+    """Drops every face of a box that lies wholly inside another box of the same stuff (glass in glass, iron in
+    iron) or inside the stand's iron, so looking through a piece shows its outer wall once, not each box's wall
+    stacked up. The coil and thermometer inside the glass keep theirs. Turned boxes are left as they are."""
+    axes = {'west': 0, 'east': 0, 'down': 1, 'up': 1, 'north': 2, 'south': 2}
+
+    def holds(other, lo, hi):
+        return all(other['from'][k] <= lo[k] and hi[k] <= other['to'][k] for k in range(3))
+
+    out = []
+    for i, e in enumerate(elements):
+        if 'rotation' in e:
+            out.append(e)
+            continue
+        faces = {}
+        for d, f in e['faces'].items():
+            lo, hi = list(e['from']), list(e['to'])
+            k = axes[d]
+            if d in ('east', 'up', 'south'):
+                lo[k] = hi[k]
+            else:
+                hi[k] = lo[k]
+            hidden = any(j != i and 'rotation' not in o and holds(o, lo, hi)
+                         and ({f['texture'], '#stand'} & {of['texture'] for of in o['faces'].values()})
+                         for j, o in enumerate(elements))
+            if not hidden:
+                faces[d] = f
+        if faces:
+            out.append(dict(e, faces=faces))
+    return out
 
 
 def loot_unless_cracked(name):
@@ -9031,8 +9211,9 @@ def gen_glass_lab():
                    {'parent': f'mcremix:block/{name}_upright' if name == 'coil_condenser' else f'mcremix:block/{name}'})
         write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_unless_cracked(name))
 
-    # every piece stands on an iron retort stand, so each takes an iron nugget
-    glass, pane, pipe = {'tag': 'forge:glass/colorless'}, {'tag': 'forge:glass_panes/colorless'}, item('mcremix:glass_pipe')
+    # every piece stands on an iron retort stand, so each takes an iron nugget; a pane goes where a glass tube does
+    # (the glass pipe these took went in 0.51.0)
+    glass, pane = {'tag': 'forge:glass/colorless'}, {'tag': 'forge:glass_panes/colorless'}
     nugget, flask = {'tag': 'forge:nuggets/iron'}, item('mcremix:round_flask')
 
     def shaped(name, pattern, key, count=1, rid=None):
@@ -9044,13 +9225,13 @@ def gen_glass_lab():
         recipe('crafting/' + name, {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
                                     'ingredients': ingredients, 'result': item(f'mcremix:{name}')})
     shaped('round_flask', [' N ', 'G G', 'GGG'], {'N': nugget, 'G': glass})
-    shapeless('glass_column', [pane, pane, pipe, nugget])
-    shapeless('still_head', [flask, pipe, {'tag': 'forge:dusts/redstone'}])
-    shaped('coil_condenser', ['PNP', 'PTP'], {'P': pane, 'N': nugget, 'T': pipe})
-    shaped('cow_receiver', ['BNB', 'BTB'], {'B': item('minecraft:glass_bottle'), 'N': nugget, 'T': pipe})
-    shapeless('hot_tube', [pipe, pipe, nugget])
+    shapeless('glass_column', [pane, pane, pane, nugget])
+    shapeless('still_head', [flask, pane, {'tag': 'forge:dusts/redstone'}])
+    shaped('coil_condenser', ['PNP', 'PPP'], {'P': pane, 'N': nugget})
+    shaped('cow_receiver', ['BNB', 'BPB'], {'B': item('minecraft:glass_bottle'), 'N': nugget, 'P': pane})
+    shapeless('hot_tube', [pane, pane, nugget])
     shapeless('settling_flask', [glass, glass, glass, pane, nugget])
-    shaped('separating_funnel', ['F', 'T'], {'F': flask, 'T': pipe})
+    shaped('separating_funnel', ['F', 'P'], {'F': flask, 'P': pane})
     # Create's presses pack any square recipe of one ingredient; an id ending _manual_only keeps them from pressing
     # loose copper nuggets into mesh
     shaped('copper_mesh', ['NN', 'NN'], {'N': {'tag': 'forge:nuggets/copper'}}, rid='copper_mesh_manual_only')
@@ -9141,7 +9322,7 @@ def gen_lab_ponder():
     fire with a coil condenser standing on it: both need Hot, which a campfire is not, so their fires burn on
     netherrack set into the plate."""
     b = {}
-    plate(b)
+    plate(b, style='lab')
     b[(1, 1, 2)] = ('minecraft:campfire', {'facing': 'north', 'lit': 'true', 'signal_fire': 'false',
                                           'waterlogged': 'false'})
     b[(1, 2, 2)] = ('mcremix:round_flask', {'cracked': 'false'})
@@ -9149,10 +9330,21 @@ def gen_lab_ponder():
     b[(1, 4, 2)] = ('mcremix:still_head', {'cracked': 'false', 'facing': 'east', 'powered': 'false'})
     b[(2, 4, 2)] = ('mcremix:coil_condenser', {'cracked': 'false', 'facing': 'west', 'shape': 'still'})
     b[(2, 3, 2)] = ('mcremix:cow_receiver', {'cracked': 'false', 'facing': 'east', 'turn': '0', 'powered': 'false'})
+    # the receiver on a wooden post
+    for y in (1, 2):
+        b[(2, y, 2)] = ('minecraft:dark_oak_fence', {'north': 'false', 'east': 'false', 'south': 'false',
+                                                     'west': 'false', 'waterlogged': 'false'})
+    # a lab's corner, off to the left where nothing shows through the glass: two bookcases with a lantern and a
+    # brewing stand on them
+    prop(b, (4, 1, 0), ('minecraft:bookshelf', {}))
+    prop(b, (4, 1, 1), ('minecraft:bookshelf', {}))
+    prop(b, (4, 2, 0), lantern())
+    prop(b, (4, 2, 1), ('minecraft:brewing_stand', {'has_bottle_0': 'true', 'has_bottle_1': 'false',
+                                                    'has_bottle_2': 'true'}))
     save_structure('lab/still', (5, 6, 5), b)
 
     b = {}
-    plate(b)
+    plate(b, 5, 'lab')
     fire = ('minecraft:fire', {'age': '0', 'north': 'false', 'east': 'false', 'south': 'false', 'west': 'false',
                                'up': 'false'})
     b[(0, 0, 2)], b[(0, 1, 2)] = ('minecraft:netherrack', {}), fire
@@ -9163,6 +9355,11 @@ def gen_lab_ponder():
     b[(4, 0, 2)], b[(4, 1, 2)] = ('minecraft:netherrack', {}), fire
     b[(4, 2, 2)] = ('mcremix:round_flask', {'cracked': 'false'})
     b[(4, 3, 2)] = ('mcremix:coil_condenser', {'cracked': 'false', 'facing': 'down', 'shape': 'upright'})
+    # bookcases in the right-hand corner, a lantern and a brewing stand on them
+    prop(b, (0, 1, 4), ('minecraft:bookshelf', {}))
+    prop(b, (1, 1, 4), ('minecraft:bookshelf', {}))
+    prop(b, (0, 2, 4), lantern())
+    prop(b, (1, 2, 4), ('minecraft:brewing_stand', {'has_bottle_0': 'false', 'has_bottle_1': 'true', 'has_bottle_2': 'true'}))
     save_structure('lab/bench', (5, 5, 5), b)
 
 
@@ -9424,4 +9621,6 @@ if __name__ == '__main__':
     # the Arc Furnace as a multiblock (0.49.0) adds to the text, tags and schematics written above
     import gen_arc_furnace
     gen_arc_furnace.run(sys.modules[__name__])
+    # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
+    write_props()
     print('generated', len(VARIANTS), 'kinetic variants')
