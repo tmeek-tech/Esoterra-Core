@@ -6,17 +6,12 @@ import static com.mcremix.gametest.ElectrolysisTests.vat;
 import static com.mcremix.gametest.GT.p;
 
 import com.mcremix.McRemix;
-import com.mcremix.arcfurnace.ArcFurnaceBlock;
-import com.mcremix.arcfurnace.ArcFurnaceBlockEntity;
-import com.mcremix.cooling.CoolantTanks;
 import com.mcremix.crucible.MeltingRecipe;
-import com.mcremix.electrolysis.CarbonElectrodeItem;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.HydrogenChlorideMist;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.SteelFurnaceBlockEntity;
 import com.mcremix.kinetics.KineticMaterial;
-import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModRecipes;
@@ -29,7 +24,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -46,8 +40,8 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
  * Titanium's chain (Taran, stage 5): salt boiled out of salt water in a heated basin, melted in the crucible and split
  * by an Electrolyser into molten sodium and chlorine; rutile pressed with coke into briquettes, which chlorine turns
  * into titanium tetrachloride in a Steel Furnace at Blazing; sodium stirred into that in a vat, leaving titanium sponge
- * and the salt back; and the Arc Furnace, which melts the sponge into ingots on a water-cooled copper hearth. Molten
- * sodium meeting water goes off with a bang and a fire, breaking nothing, and escaped titanium tetrachloride fumes.
+ * and the salt back (the Arc Furnace that melts it into ingots is ArcFurnaceTests's). Molten sodium meeting water
+ * goes off with a bang and a fire, breaking nothing, and escaped titanium tetrachloride fumes.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -181,115 +175,6 @@ public class TitaniumChainTests {
 					&& amount(pipes, Chemical.MOLTEN_SODIUM) == 0, "the tetrachloride and sodium should be used up");
 			})
 			.thenSucceed();
-	}
-
-	static ArcFurnaceBlockEntity arcFurnace(GameTestHelper h, BlockPos rel) {
-		h.setBlock(rel, ModBlocks.ARC_FURNACE.getDefaultState());
-		return (ArcFurnaceBlockEntity) h.getBlockEntity(rel);
-	}
-
-	/** A water cooler on the north of {@code rel}, fed water and its warm water drawn off every tick. */
-	static void cooled(GameTestHelper h, BlockPos rel) {
-		CoolantTanks tanks = CoolingTests.cooler(h, rel.north(), Direction.SOUTH).tanks();
-		h.onEachTick(() -> {
-			tanks.feed.fill(CoolingTests.water(1000), FluidAction.EXECUTE);
-			tanks.output.drain(1000, FluidAction.EXECUTE);
-		});
-	}
-
-	static float temperature(GameTestHelper h, BlockPos rel) {
-		return FrictionHeatTests.air(h, rel) + CoolingTests.rise(h, rel);
-	}
-
-	/**
-	 * An Arc Furnace clicked full of Carbon Electrodes and sponge, wired across 16 V (64 A, about 1 kW) with a water
-	 * cooler on water, melts the sponge into ingots for a hopper under it to take, its hearth held well under
-	 * overheating and lit white while it melts; both electrodes wear alike. One across 8 V is too weak an arc to melt
-	 * anything, and one with no water cooler heats up far faster.
-	 */
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
-	public static void anArcFurnaceMeltsSpongeIntoIngots(GameTestHelper h) {
-		BlockPos at = p(3, 3, 3), weak = p(3, 3, 9), hot = p(9, 3, 9);
-		BlockPos source = p(7, 2, 3), weakSource = p(7, 2, 7), hotSource = p(12, 2, 7);
-		h.setBlock(at.below(), Blocks.HOPPER);
-		ArcFurnaceBlockEntity furnace = arcFurnace(h, at);
-		TestPlayer player = GT.player(h, p(3, 2, 1));
-		ItemStack held = ModItems.CARBON_ELECTRODE.asStack(2);
-		GT.click(h, player, at, Direction.UP, 0, held);
-		GT.click(h, player, at, Direction.UP, 0, held);
-		h.assertTrue(!furnace.left().isEmpty() && !furnace.right().isEmpty() && held.isEmpty(),
-			"two electrodes clicked in should go into both holders");
-		ItemStack sponge = ModItems.TITANIUM_SPONGE.asStack(2);
-		GT.click(h, player, at, Direction.UP, 0, sponge);
-		h.assertTrue(furnace.charge().getCount() == 2 && sponge.isEmpty(), "the sponge should go into the hearth");
-		h.assertTrue(h.getBlockState(at).getValue(ArcFurnaceBlock.LOADED), "the hearth should show its sponge");
-		// most of the way through melting the first
-		CompoundTag tag = furnace.saveWithoutMetadata();
-		tag.putDouble("Energy", 12000);
-		furnace.load(tag);
-		cooled(h, at);
-		ElectrolysisTests.source(h, source, 16);
-		ElectrolysisTests.wireUp(h, source, at);
-
-		ArcFurnaceBlockEntity tooWeak = arcFurnace(h, weak), uncooled = arcFurnace(h, hot);
-		for (BlockPos pos : new BlockPos[] { weak, hot })
-			ElectrolysisTests.feed(h, pos, ElectrolysisTests.electrode(), ElectrolysisTests.electrode(),
-				ModItems.TITANIUM_SPONGE.asStack(4));
-		cooled(h, weak);
-		ElectrolysisTests.source(h, weakSource, 8);
-		ElectrolysisTests.wireUp(h, weakSource, weak);
-		ElectrolysisTests.source(h, hotSource, 16);
-		ElectrolysisTests.wireUp(h, hotSource, hot);
-
-		h.runAtTickTime(60, () -> {
-			h.assertTrue(furnace.status() == ArcFurnaceBlockEntity.Status.WORKING,
-				"the cooled furnace should be melting, but is " + furnace.status() + " at " + furnace.watts() + " W");
-			h.assertTrue(h.getBlockState(at).getValue(ArcFurnaceBlock.LIT), "it should be lit while it melts");
-			h.assertTrue(furnace.watts() > 800 && furnace.watts() < 1100, "16 V across a quarter ohm should be about "
-				+ "1 kW, less what the wires drop, not " + furnace.watts() + " W");
-			h.assertTrue(tooWeak.status() == ArcFurnaceBlockEntity.Status.TOO_WEAK && tooWeak.progress() == 0,
-				"8 V should be too weak an arc to melt anything, but it is " + tooWeak.status() + " at " + tooWeak.watts()
-					+ " W");
-		});
-		h.runAtTickTime(170, () -> {
-			float cool = temperature(h, at), unc = temperature(h, hot);
-			McRemix.LOGGER.info("[gametest] arc furnaces at about 1 kW after 8 s: cooled {} °C, uncooled {} °C", cool, unc);
-			h.assertTrue(cool < 100, "the water cooler should hold the hearth well under overheating, it is at " + cool);
-			h.assertTrue(unc > cool + 40, "with nothing cooling it the hearth should be far hotter, at " + unc
-				+ " against " + cool);
-			// before it overheats and bursts
-			h.setBlock(hot, Blocks.AIR);
-			h.setBlock(hotSource, Blocks.AIR);
-		});
-		h.succeedWhen(() -> {
-			h.assertTrue(h.getBlockState(hot).isAir(), "waiting for the uncooled furnace to be taken away");
-			Container hopper = (Container) h.getBlockEntity(at.below());
-			int ingots = hopper.countItem(ModItems.TITANIUM_INGOT.get()) + furnace.made().getCount();
-			h.assertTrue(ingots >= 1, "the first sponge should melt into an ingot, " + furnace.status() + ", "
-				+ Math.round(100 * furnace.progress()) + "% through");
-			h.assertTrue(hopper.countItem(ModItems.TITANIUM_INGOT.get()) >= 1, "the hopper should take the ingot");
-			float a = CarbonElectrodeItem.wear(furnace.left()), b = CarbonElectrodeItem.wear(furnace.right());
-			h.assertTrue(a > 0 && Math.abs(a - b) < 1e-6, "both electrodes should wear alike, wore " + a + " and " + b);
-		});
-	}
-
-	/** An Arc Furnace whose electrodes burn out stops until new ones go in. */
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
-	public static void anArcFurnaceStopsWhenAnElectrodeBurnsOut(GameTestHelper h) {
-		BlockPos at = p(3, 3, 4), source = p(7, 2, 4);
-		ArcFurnaceBlockEntity furnace = arcFurnace(h, at);
-		ItemStack worn = ElectrolysisTests.electrode();
-		CarbonElectrodeItem.setWear(worn, 0.9999f);
-		ElectrolysisTests.feed(h, at, worn, ElectrolysisTests.electrode(), ModItems.TITANIUM_SPONGE.asStack(4));
-		cooled(h, at);
-		ElectrolysisTests.source(h, source, 16);
-		ElectrolysisTests.wireUp(h, source, at);
-		h.succeedWhen(() -> {
-			h.assertTrue(furnace.left().isEmpty(), "the worn electrode should burn out");
-			h.assertTrue(furnace.status() == ArcFurnaceBlockEntity.Status.NO_ELECTRODES && furnace.amps() == 0,
-				"with an electrode gone it should stop, but is " + furnace.status() + " at " + furnace.amps() + " A");
-			h.assertTrue(!h.getBlockState(at).getValue(ArcFurnaceBlock.LEFT), "it should show the electrode gone");
-		});
 	}
 
 	/**

@@ -6,6 +6,8 @@ import javax.annotation.Nullable;
 
 import org.patryk3211.powergrid.electricity.base.ThermalBehaviour;
 
+import com.mcremix.arcfurnace.ArcFurnaceBlockEntity;
+import com.mcremix.arcfurnace.ArcFurnacePartBlockEntity;
 import com.mcremix.cooling.RadiatorBlockEntity;
 import com.mcremix.kinetics.AluminiumMelting;
 import com.mcremix.kinetics.FrictionHeatBehaviour;
@@ -81,11 +83,16 @@ public class HeatSinkBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	/**
 	 * What keeps the temperature of the block at {@code at}, for a heat sink or water cooler bolted to it: a Power Grid
-	 * device (or the part of it that keeps its temperature), a friction point that heats up, or another heat sink; null
-	 * if there is nothing there that heats.
+	 * device (or the part of it that keeps its temperature, as an Arc Furnace's core does for all its blocks), a
+	 * friction point that heats up, or another heat sink; null if there is nothing there that heats.
 	 */
 	@Nullable
 	public static ThermalBehaviour deviceAt(Level level, BlockPos at) {
+		// every block of an Arc Furnace (0.49.0) keeps its core's temperature
+		if (level.getBlockEntity(at) instanceof ArcFurnacePartBlockEntity part) {
+			ArcFurnaceBlockEntity core = part.core();
+			return core == null ? null : core.thermal();
+		}
 		ThermalBehaviour device = BlockEntityBehaviour.get(level, at, ThermalBehaviour.TYPE);
 		// every kinetic block keeps a temperature, but only one that heats up needs cooling; a radiator's only counts
 		// the air blown through it

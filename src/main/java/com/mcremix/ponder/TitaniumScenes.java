@@ -3,6 +3,7 @@ package com.mcremix.ponder;
 import org.patryk3211.powergrid.ponder.base.PowerGridSceneBuilder;
 
 import com.mcremix.arcfurnace.ArcFurnaceBlock;
+import com.mcremix.arcfurnace.ArcFurnaceBlockEntity;
 import com.mcremix.cooling.WaterCoolerBlock;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.registry.ModBlocks;
@@ -19,10 +20,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -161,94 +163,130 @@ public class TitaniumScenes {
 	public static void arcFurnace(SceneBuilder builder, SceneBuildingUtil util) {
 		PowerGridSceneBuilder scene = new PowerGridSceneBuilder(builder);
 		scene.title("arc_furnace", "Melting titanium in the Arc Furnace");
-		scene.configureBasePlate(0, 0, 5);
+		scene.configureBasePlate(0, 0, 7);
+		scene.scaleSceneView(0.7f);
 		scene.showBasePlate();
 		scene.idle(5);
 
-		BlockPos furnace = util.grid().at(2, 2, 2);
-		BlockPos cooler = util.grid().at(3, 2, 2);
-		BlockPos chest = util.grid().at(1, 1, 2);
-		BlockPos source = util.grid().at(0, 1, 4);
-		Selection below = util.select().fromTo(1, 1, 2, 2, 1, 2);
-		Vec3 front = util.vector().blockSurface(furnace, Direction.WEST);
-		Vec3 hearth = util.vector().of(2.5, 2.4, 2.5);
+		// the furnace faces north, its lowest north-west corner at (2, 1, 2): its core, the transformer, is the top of
+		// its back east corner, and its vessel's middle block is a block in and up
+		BlockPos core = util.grid().at(4, 4, 4);
+		BlockPos vessel = util.grid().at(3, 2, 3);
+		Selection furnace = util.select().fromTo(2, 1, 2, 4, 4, 4);
+		Selection coreBlock = util.select().position(core);
+		BlockPos depot = util.grid().at(3, 1, 1);
+		BlockPos source = util.grid().at(5, 1, 5);
+		Selection pipe = util.select().fromTo(0, 2, 3, 1, 2, 3);
+		Vec3 front = util.vector().of(3.5, 2.75, 2.3);
+		Vec3 clamps = util.vector().of(3.5, 4.4, 3.5);
+		Vec3 roof = util.vector().of(3.5, 3.7, 3.5);
 
-		scene.world().showSection(below, Direction.DOWN);
-		scene.idle(10);
-		scene.world().showSection(util.select().position(furnace), Direction.DOWN);
-		scene.idle(15);
-		scene.overlay().showText(90)
+		scene.world().showSection(furnace, Direction.DOWN);
+		scene.idle(20);
+		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("The Arc Furnace melts titanium sponge into ingots. Molten titanium eats through any crucible, so it melts on a cooled copper hearth instead")
+			.text("Its item sets the whole furnace down, spout towards you. Molten titanium eats through any crucible, so it melts in a water-cooled copper vessel instead")
 			.pointAt(front)
 			.placeNearTarget();
-		scene.idle(100);
+		scene.idle(110);
 
-		fitElectrode(scene, util, furnace, ArcFurnaceBlock.LEFT);
-		scene.idle(15);
-		fitElectrode(scene, util, furnace, ArcFurnaceBlock.RIGHT);
+		for (int count = 1; count <= ArcFurnaceBlockEntity.ELECTRODES; count++) {
+			int fitted = count;
+			scene.overlay().showControls(clamps, Pointing.DOWN, 15)
+				.rightClick()
+				.withItem(ModItems.CARBON_ELECTRODE.asStack());
+			scene.idle(8);
+			scene.world().modifyBlockEntityNBT(coreBlock, ArcFurnaceBlockEntity.class, nbt -> electrodes(nbt, fitted));
+			scene.idle(10);
+		}
 		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("Fit a Carbon Electrode under each terminal. The arc runs down one, through whatever's in the hearth, and back up the other")
-			.pointAt(util.vector().topOf(furnace))
+			.text("Fit a Carbon Electrode in each of its three clamps, by hand or by funnel or arm on any of its blocks")
+			.pointAt(clamps)
 			.placeNearTarget();
 		scene.idle(100);
 
 		scene.world().showSection(util.select().position(source), Direction.DOWN);
 		scene.idle(15);
-		scene.electric().connect(source, 0, furnace, 0, DyeColor.ORANGE);
+		scene.electric().connect(source, 0, core, 0, DyeColor.ORANGE);
 		scene.idle(10);
-		scene.electric().connect(source, 1, furnace, 1, DyeColor.ORANGE);
+		scene.electric().connect(source, 1, core, 1, DyeColor.ORANGE);
 		scene.idle(15);
 		scene.overlay().showText(110)
 			.attachKeyFrame()
-			.text("Wire the terminals across a Power Grid source, either way round. The arc is a heavy quarter-ohm load: 20 V drives 80 A, 1.6 kW")
-			.pointAt(util.vector().topOf(source))
+			.text("Wire the transformer's two terminals across a Power Grid source, either way round. The arc is a quarter-ohm load: 20 V drives 80 A, 1.6 kW")
+			.pointAt(util.vector().topOf(core))
 			.placeNearTarget();
 		scene.idle(120);
 		scene.overlay().showText(100)
 			.colored(PonderPalette.RED)
-			.text("It melts nothing below 400 W, and its hearth sheds only 150 W by itself, so left alone it soon overheats")
+			.text("It melts nothing under 400 W, and sheds only 150 W by itself, so run dry it soon overheats")
 			.pointAt(front)
 			.placeNearTarget();
 		scene.idle(110);
 
-		scene.world().showSection(util.select().position(cooler), Direction.WEST);
+		scene.world().showSection(pipe, Direction.EAST);
 		scene.idle(15);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("A Water Cooler bolted on takes the heat away. One on water holds it to about 2.5 kW")
-			.pointAt(util.vector().topOf(cooler))
+			.text("Pipe water, cold water or coolant into any side. Its jacket carries off about 2.5 kW on water and hands the water back warm")
+			.pointAt(util.vector().blockSurface(util.grid().at(1, 2, 3), Direction.WEST))
 			.placeNearTarget();
 		scene.idle(110);
 
-		scene.overlay().showControls(util.vector().topOf(furnace), Pointing.DOWN, 30)
+		scene.overlay().showControls(front, Pointing.DOWN, 30)
 			.rightClick()
-			.withItem(ModItems.TITANIUM_SPONGE.asStack(4));
+			.withItem(ModItems.TITANIUM_SPONGE.asStack(8));
 		scene.idle(10);
-		scene.world().modifyBlock(furnace, s -> s.setValue(ArcFurnaceBlock.LOADED, true), false);
-		scene.idle(15);
-		scene.world().modifyBlock(furnace, s -> s.setValue(ArcFurnaceBlock.LIT, true), false);
-		scene.overlay().showText(100)
+		scene.world().modifyBlockEntityNBT(coreBlock, ArcFurnaceBlockEntity.class,
+			nbt -> nbt.putInt("Status", ArcFurnaceBlockEntity.Status.WORKING.ordinal()));
+		scene.world().modifyBlock(core, s -> s.setValue(ArcFurnaceBlock.LIT, true), false);
+		scene.world().modifyBlock(vessel, s -> s.setValue(ArcFurnaceBlock.LIT, true), false);
+		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("Load sponge by hand, funnel or arm. Each takes 16 kJ to melt, and a hopper below takes the ingots out")
-			.pointAt(hearth)
+			.text("Load sponge by hand, funnel or arm. Each takes 16 kJ to melt")
+			.pointAt(roof)
 			.placeNearTarget();
-		sparks(scene, hearth, 6);
-		scene.overlay().showControls(util.vector().topOf(chest), Pointing.DOWN, 30)
-			.withItem(ModItems.TITANIUM_INGOT.asStack());
-		sparks(scene, hearth, 5);
+		scene.idle(100);
 
-		scene.world().modifyBlock(furnace, s -> s.setValue(ArcFurnaceBlock.LIT, false).setValue(ArcFurnaceBlock.LEFT,
-			false), false);
+		scene.world().showSection(util.select().position(depot), Direction.DOWN);
+		scene.idle(15);
+		scene.world().modifyBlockEntityNBT(coreBlock, ArcFurnaceBlockEntity.class, nbt -> {
+			nbt.putInt("Status", ArcFurnaceBlockEntity.Status.POURING.ordinal());
+			nbt.putInt("Pour", 0);
+			nbt.put("Pouring", ModItems.TITANIUM_INGOT.asStack(12).save(new CompoundTag()));
+		});
+		scene.world().modifyBlock(core, s -> s.setValue(ArcFurnaceBlock.LIT, false), false);
+		scene.world().modifyBlock(vessel, s -> s.setValue(ArcFurnaceBlock.LIT, false), false);
+		scene.overlay().showText(110)
+			.attachKeyFrame()
+			.text("With 16 made or nothing left to melt, it tips and pours onto a depot, belt or chest under its spout. Funnels can pull from any side too")
+			.pointAt(util.vector().topOf(depot))
+			.placeNearTarget();
+		scene.idle(ArcFurnaceBlockEntity.POUR_LANDS);
+		scene.world().createItemOnBeltLike(depot, Direction.UP, ModItems.TITANIUM_INGOT.asStack(12));
+		scene.idle(120 - ArcFurnaceBlockEntity.POUR_LANDS);
+
+		scene.world().modifyBlockEntityNBT(coreBlock, ArcFurnaceBlockEntity.class, nbt -> {
+			nbt.putInt("Status", ArcFurnaceBlockEntity.Status.NO_ELECTRODES.ordinal());
+			electrodes(nbt, 2);
+		});
 		scene.overlay().showText(100)
 			.colored(PonderPalette.RED)
-			.text("Both electrodes burn away as it works, 160 kJ each. When one's gone, the arc goes out until you fit another")
-			.pointAt(util.vector().topOf(furnace))
+			.text("All three electrodes burn away as it works, 240 kJ each. When one's gone, the arc goes out until you fit another")
+			.pointAt(clamps)
 			.placeNearTarget();
 		scene.idle(110);
 		scene.markAsFinished();
+	}
+
+	/** The furnace's clamps holding {@code count} new electrodes, west first. */
+	private static void electrodes(CompoundTag nbt, int count) {
+		ListTag list = new ListTag();
+		for (int i = 0; i < ArcFurnaceBlockEntity.ELECTRODES; i++)
+			list.add((i < count ? ModItems.CARBON_ELECTRODE.asStack() : ItemStack.EMPTY).save(new CompoundTag()));
+		nbt.put("Electrodes", list);
 	}
 
 	/** A white-hot spray of sparks and white smoke, for {@code cycles} half-seconds. */
@@ -260,25 +298,5 @@ public class TitaniumScenes {
 				new Vec3(0, .02, 0)), 1, 1);
 			scene.idle(10);
 		}
-	}
-
-	/** The arc crackling in the hearth for {@code cycles} half-seconds. */
-	private static void sparks(CreateSceneBuilder scene, Vec3 at, int cycles) {
-		for (int i = 0; i < cycles; i++) {
-			scene.effects().emitParticles(at, scene.effects().simpleParticleEmitter(ParticleTypes.ELECTRIC_SPARK,
-				new Vec3(0, .05, 0)), 3, 1);
-			scene.effects().emitParticles(at, scene.effects().simpleParticleEmitter(ParticleTypes.END_ROD,
-				new Vec3(0, .03, 0)), 1, 1);
-			scene.idle(10);
-		}
-	}
-
-	private static void fitElectrode(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos furnace,
-		BooleanProperty holder) {
-		scene.overlay().showControls(util.vector().topOf(furnace), Pointing.DOWN, 30)
-			.rightClick()
-			.withItem(ModItems.CARBON_ELECTRODE.asStack());
-		scene.idle(10);
-		scene.world().modifyBlock(furnace, (BlockState s) -> s.setValue(holder, true), false);
 	}
 }

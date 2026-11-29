@@ -701,13 +701,14 @@ c.q('sponge', 3, 1, 'Titanium Sponge', 'Chlorine, then sodium', [
 	"Stir it in a vat with molten sodium for titanium sponge and salt. The salt goes round again.",
 ], [item('mcremix:titanium_sponge')], deps=['briquette', 'sodium', 'steel_furnace:blazing'])
 c.q('arc', 3, -1, 'The Arc Furnace', 'An arc over a cooled hearth', [
-	"The Arc Furnace is a Power Grid device: a copper hearth under a Bakelite beam, a Carbon Electrode hanging "
-	"from each terminal. Its arc melts nothing until enough power runs through it.",
-	"On its own the hearth overheats fast, so give it a water cooler. Both electrodes burn away as it works.",
+	"The Arc Furnace is a Power Grid multiblock, three across and four tall, that its item sets down whole. Three "
+	"Carbon Electrodes hang from its gantry, and its arc melts nothing until enough power runs through it.",
+	"Run dry, it overheats fast, so pipe water into its jacket. All three electrodes burn away as it works.",
 	"@Ponder: the Arc Furnace. JEI: the Arc Furnace tab.",
 ], [item('mcremix:arc_furnace')], deps=['electricity:transformer', 'cooling:water_cooler'])
 c.q('titanium', 4, 0, 'Titanium', 'Sponge, melted down', [
-	"The arc melts titanium sponge into ingots. Load it by hand, funnel or arm, and let a hopper empty it.",
+	"The arc melts titanium sponge into ingots. Load it by hand, funnel or arm, and park a depot, belt or chest "
+	"under its spout to catch the pour.",
 ], [item('mcremix:titanium_ingot')], deps=['sponge', 'arc'], **MILESTONE)
 c.q('crude_silicon', 4, -1, 'Crude Silicon', 'Quartz, robbed of its oxygen', [
 	"A press binds quartz and coke with pitch into a briquette, and in the arc the coke takes the quartz's "

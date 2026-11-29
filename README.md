@@ -431,9 +431,11 @@ leaving **rutile**. Salt water in a heated basin with nothing working it boils d
 an Electrolyser splits it into **molten sodium** and chlorine (sodium meeting water goes off with a bang and a burst of
 fire). Rutile and coal coke pressed with pitch make **Rutile Briquettes**, and chlorine run over one in a Steel
 Furnace at Blazing gives **titanium tetrachloride**, which fumes into white smoke and acid mist if it escapes. Stirred
-with molten sodium in a steel vat it leaves **titanium sponge** and salt. The **Arc Furnace**, a Power Grid device,
-strikes an arc between two Carbon Electrodes through the sponge in its copper hearth and melts it into **titanium
-ingots**: a quarter-ohm load, 20 V for 1.6 kW, melting only from 400 W, and its hearth needs a water cooler.
+with molten sodium in a steel vat it leaves **titanium sponge** and salt. The **Arc Furnace** melts it into **titanium
+ingots**. It's a Power Grid multiblock three blocks across and four tall that its item sets down whole: a vessel on
+rockers under a gantry of Create's girders, with three Carbon Electrodes hanging from copper arms. Its arc is a
+quarter-ohm load, 20 V for 1.6 kW, melting only from 400 W. Water piped into its jacket keeps it from overheating, and
+once it has made 16 it tips and pours them onto a depot, belt or chest under its spout.
 
 **New colours.** Eight dye colours join vanilla's sixteen, the coal tar colours: **mauve**, **indigo**, **malachite
 green** and **maroon**, and a pale shade of each, mixed with white dye as vanilla mixes pink: **lilac**, **periwinkle**,
@@ -539,9 +541,10 @@ head with tinned clamps and a thin red or blue band on each terminal. Titanium i
 between iron and aluminium, and titanium's gold, purple and blue tempers are faint washes over its own pale grey
 instead of full colours. Red mud bricks are vanilla's own mud bricks under a red tint, so they keep vanilla's brick
 pattern and any resource pack that retextures mud bricks carries straight over to them. The Heat Sink is a small
-finned plate, twelve pixels across and half a block tall, where it used to fill its face. Heat sinks, Water Coolers,
-Radiators and the Arc Furnace are drawn from several textures each, so their fins, bolted ledges, water ports,
-louvres, tube ends, hammered copper shell and sooty refractory lining all read close up.
+finned plate, twelve pixels across and half a block tall, where it used to fill its face. Heat sinks, Water Coolers
+and Radiators are drawn from several textures each, so their fins, bolted ledges, water ports, louvres and tube ends
+all read close up. The Arc Furnace is painted as Create paints its own: dark steel, copper water panels and Create's
+girders.
 
 All balance numbers are in the server config (`serverconfig/mcremix-server.toml` in each world); speed and load limits
 and heat sources are block tags so packs can retune them.

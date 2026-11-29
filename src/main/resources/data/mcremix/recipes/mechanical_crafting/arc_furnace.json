@@ -1,0 +1,33 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "G": {
+      "item": "create:metal_girder"
+    },
+    "B": {
+      "item": "mcremix:bakelite"
+    },
+    "T": {
+      "item": "powergrid:transformer_core"
+    },
+    "P": {
+      "tag": "forge:plates/copper"
+    },
+    "R": {
+      "item": "mcremix:red_mud_bricks"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    }
+  },
+  "pattern": [
+    "G   G",
+    "GBTBG",
+    "SPRPS",
+    "SSSSS"
+  ],
+  "result": {
+    "item": "mcremix:arc_furnace"
+  }
+}
