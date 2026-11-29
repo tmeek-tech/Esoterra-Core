@@ -1,0 +1,433 @@
+package com.mcremix.gametest;
+
+import static com.mcremix.gametest.GT.p;
+
+import org.joml.Vector3d;
+
+import com.mcremix.McRemix;
+import com.mcremix.car.CarNetwork;
+import com.mcremix.car.OffRoader;
+import com.mcremix.car.TreeTapBlock;
+import com.mcremix.car.TreeTapBlockEntity;
+import com.mcremix.fluids.Chemical;
+import com.mcremix.registry.ModCar;
+import com.mcremix.registry.ModFluids;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.processing.basin.BasinBlockEntity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * The off-roader (0.48.0): set down where there's room, built up part by part in its order and taken apart again by a
+ * wrench; fuelled by the bucket, its boot opened; driven by the server, braking, and running a mob down; set down in
+ * the ground, climbing out without being thrown or turned; followed where its driver's game takes it, within reason;
+ * falling when dug out from under; and the tree tap, which drips latex into a basin from a living jungle tree only.
+ * Its physics in more detail is checked off the game, on a bench of its own.
+ */
+@GameTestHolder(McRemix.ID)
+@PrefixGameTestTemplate(false)
+public class CarTests {
+	static final BlockPos MIDDLE = p(8, 2, 8);
+
+	/** A bare chassis set down on the floor at {@code at}, facing {@code yaw} (0: south). */
+	static OffRoader car(GameTestHelper h, BlockPos at, float yaw) {
+		Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
+		OffRoader car = OffRoader.place(h.getLevel(), v.x, v.y, v.z, yaw);
+		h.getLevel().addFreshEntity(car);
+		return car;
+	}
+
+	/** Clicks the car holding {@code held}, at a point in its own frame: x to its left, y up, z forward. */
+	static InteractionResult use(OffRoader car, Player player, ItemStack held, double x, double y, double z) {
+		player.setItemInHand(InteractionHand.MAIN_HAND, held);
+		Vector3d at = car.toWorld(x, y, z, new Vector3d());
+		return car.interactAt(player, new Vec3(at.x - car.getX(), at.y - car.getY(), at.z - car.getZ()),
+			InteractionHand.MAIN_HAND);
+	}
+
+	static java.util.List<OffRoader> cars(GameTestHelper h) {
+		return h.getLevel().getEntitiesOfClass(OffRoader.class, new AABB(h.absolutePos(p(8, 2, 8))).inflate(8));
+	}
+
+	static TestPlayer survival(GameTestHelper h) {
+		TestPlayer player = GT.player(h, p(3, 2, 3));
+		player.setGameMode(GameType.SURVIVAL);
+		return player;
+	}
+
+	static float yaw(OffRoader car) {
+		Vector3d f = new org.joml.Quaterniond(car.rotation.x, car.rotation.y, car.rotation.z, car.rotation.w)
+			.transform(new Vector3d(0, 0, 1));
+		return (float) Math.toDegrees(-Math.atan2(f.x, f.z));
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aChassisGoesDownOnlyWhereTheCarFits(GameTestHelper h) {
+		TestPlayer player = survival(h);
+		// boxed in by a wall across its front: no room
+		for (int x = 6; x <= 10; x++)
+			h.setBlock(p(x, 3, 10), Blocks.STONE);
+		InteractionResult walled = GT.click(h, player, p(8, 1, 8), Direction.UP, 0, ModCar.CHASSIS.asStack());
+		h.assertTrue(walled == InteractionResult.FAIL, "set down into a wall: " + walled);
+		h.assertTrue(player.getMainHandItem().getCount() == 1, "a chassis that didn't go down was used up");
+		h.assertTrue(cars(h).isEmpty(), "a car in the wall");
+		h.assertTrue(player.actionBar.stream().anyMatch(m -> m.getString().contains("room")), "no word why");
+		// in the open
+		for (int x = 6; x <= 10; x++)
+			h.setBlock(p(x, 3, 10), Blocks.AIR);
+		InteractionResult open = GT.click(h, player, p(8, 1, 8), Direction.UP, 0, ModCar.CHASSIS.asStack());
+		h.assertTrue(open.consumesAction(), "not set down in the open: " + open);
+		var cars = cars(h);
+		h.assertTrue(cars.size() == 1 && cars.get(0).parts() == 0, "not one bare chassis: " + cars.size());
+		h.assertTrue(player.getMainHandItem().isEmpty(), "the chassis wasn't used up");
+		h.succeed();
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void partsGoOnInTheirOrder(GameTestHelper h) {
+		TestPlayer player = survival(h);
+		OffRoader car = car(h, MIDDLE, 0);
+		// a seat wants a body to sit in
+		use(car, player, AllBlocks.SEATS.get(DyeColor.RED).asStack(), 0.4, 0.3, -0.2);
+		h.assertFalse(car.hasSeat(0), "a seat went on a bare chassis");
+		// each wheel goes where it was clicked on
+		double[][] hubs = { { 0.78, 1.175 }, { -0.78, 1.175 }, { 0.78, -1.325 }, { -0.78, -1.325 } };
+		for (int w = 0; w < 4; w++) {
+			ItemStack wheel = ModCar.WHEEL.asStack();
+			use(car, player, wheel, hubs[w][0] * 1.2, -0.35, hubs[w][1]);
+			h.assertTrue(car.hasWheel(w) && wheel.isEmpty(), "wheel " + w + " didn't go on where it was clicked");
+		}
+		ItemStack engine = ModCar.ENGINE.asStack();
+		use(car, player, engine, 0, 0.5, 1.2);
+		h.assertTrue(car.has(OffRoader.ENGINE) && engine.isEmpty(), "the engine didn't go in");
+		ItemStack body = ModCar.BODY.asStack();
+		use(car, player, body, 0, 0.5, 0);
+		h.assertTrue(car.has(OffRoader.BODY) && body.isEmpty(), "the body didn't go on");
+		// seats, where they were clicked
+		use(car, player, AllBlocks.SEATS.get(DyeColor.RED).asStack(), -0.4, 0.3, -1.25);
+		use(car, player, AllBlocks.SEATS.get(DyeColor.BLUE).asStack(), 0.4, 0.3, -0.2);
+		h.assertTrue(car.seat(3) == DyeColor.RED && car.seat(0) == DyeColor.BLUE && !car.hasSeat(1),
+			"seats not where they were clicked: " + car.seat(0) + " " + car.seat(3));
+		// once the body's on, the engine can't go in
+		OffRoader other = car(h, p(8, 2, 2), 0);
+		use(other, player, ModCar.BODY.asStack(), 0, 0.5, 0);
+		ItemStack late = ModCar.ENGINE.asStack();
+		use(other, player, late, 0, 0.5, 1.2);
+		h.assertTrue(!other.has(OffRoader.ENGINE) && late.getCount() == 1, "the engine went in under a body");
+		h.succeed();
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aWrenchTakesItApartAgain(GameTestHelper h) {
+		TestPlayer player = survival(h);
+		OffRoader car = car(h, MIDDLE, 0);
+		car.fitEverything(DyeColor.BROWN, 0);
+		for (int i = 0; i < 20 && (car.parts() != 0 || car.hasSeat(0) || car.hasSeat(1) || car.hasSeat(2)
+			|| car.hasSeat(3)); i++)
+			use(car, player, AllItems.WRENCH.asStack(), 0, 0.3, 0);
+		h.assertTrue(car.parts() == 0, "parts left on: " + car.parts());
+		h.assertTrue(GT.count(player, AllBlocks.SEATS.get(DyeColor.BROWN).asItem()) == 4, "seats not given back");
+		h.assertTrue(GT.count(player, ModCar.WHEEL.get()) == 4, "wheels not given back");
+		h.assertTrue(GT.count(player, ModCar.ENGINE.get()) == 1 && GT.count(player, ModCar.BODY.get()) == 1,
+			"engine or body not given back");
+		// sneaking, it picks up the bare chassis
+		player.setShiftKeyDown(true);
+		use(car, player, AllItems.WRENCH.asStack(), 0, 0.3, 0);
+		h.assertTrue(car.isRemoved() && GT.count(player, ModCar.CHASSIS.get()) == 1, "the chassis wasn't picked up");
+		h.succeed();
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void itTakesDieselByTheBucketAndOpensItsBoot(GameTestHelper h) {
+		TestPlayer player = survival(h);
+		OffRoader car = car(h, MIDDLE, 0);
+		car.fitEverything(null, 0);
+		use(car, player, ModFluids.chemical(Chemical.DIESEL).bucket().asStack(), 0.9, 0.3, -1.5);
+		h.assertTrue(Math.abs(car.tankFuel() - 1000) < 1, "a bucket of diesel didn't go in: " + car.tankFuel());
+		h.assertTrue(player.getMainHandItem().is(Items.BUCKET), "the bucket wasn't emptied");
+		InteractionResult water = use(car, player, new ItemStack(Items.WATER_BUCKET), 0.9, 0.3, -1.5);
+		h.assertTrue(Math.abs(car.tankFuel() - 1000) < 1 && player.getMainHandItem().is(Items.WATER_BUCKET),
+			"it took water: " + water);
+		player.setShiftKeyDown(true);
+		use(car, player, ItemStack.EMPTY, 0, 0.5, -1.8);
+		h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getRowCount() == 2,
+			"sneaking didn't open its boot");
+		h.succeed();
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 140)
+	public static void itDrivesStraightAndBrakesToAStop(GameTestHelper h) {
+		OffRoader car = car(h, p(8, 2, 2), 0);
+		car.fitEverything(null, 2000);
+		double startZ = car.getZ();
+		car.testDrive(1, 0, false);
+		// on the brake (held on, it would back up) until nearly stopped, then hands off: it holds itself still
+		int[] phase = { 0 };
+		h.onEachTick(() -> {
+			if (phase[0] == 1 && car.speed() < 1) {
+				car.testDrive(0, 0, false);
+				phase[0] = 2;
+			}
+		});
+		h.runAfterDelay(40, () -> {
+			h.assertTrue(car.getZ() - startZ > 4, "it didn't get going: " + (car.getZ() - startZ));
+			h.assertTrue(Math.abs(yaw(car)) < 3, "it pulled to a side: " + yaw(car));
+			h.assertTrue(car.tankFuel() < 2000, "it burnt no fuel");
+			car.testDrive(-1, 0, false);
+			phase[0] = 1;
+		});
+		h.runAfterDelay(120, () -> {
+			h.assertTrue(phase[0] == 2, "the brakes didn't slow it");
+			h.assertTrue(car.speed() < 0.3, "it didn't stop: " + car.speed());
+			h.succeed();
+		});
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 120)
+	public static void itRunsDownAMobInItsWay(GameTestHelper h) {
+		OffRoader car = car(h, p(8, 2, 1), 0);
+		car.fitEverything(null, 2000);
+		Pig pig = h.spawn(EntityType.PIG, p(8, 2, 12));
+		pig.setNoAi(true);
+		car.testDrive(1, 0, false);
+		h.succeedWhen(() -> h.assertTrue(pig.getHealth() < pig.getMaxHealth(), "the pig wasn't hit"));
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 80)
+	public static void setDownInTheGroundItClimbsOutStraight(GameTestHelper h) {
+		OffRoader car = car(h, MIDDLE, 0);
+		car.fitEverything(null, 0);
+		double rest = car.getY();
+		// as /summon can leave it: its frame and wheels half a block into the floor
+		car.setPos(car.getX(), rest - 0.7, car.getZ());
+		double[] highest = { Double.NEGATIVE_INFINITY };
+		h.onEachTick(() -> highest[0] = Math.max(highest[0], car.getY()));
+		h.runAfterDelay(70, () -> {
+			h.assertTrue(Math.abs(car.getY() - rest) < 0.1, "not back at rest: " + (car.getY() - rest));
+			h.assertTrue(highest[0] < rest + 0.5, "thrown up out of the ground: " + (highest[0] - rest));
+			h.assertTrue(Math.abs(yaw(car)) < 1, "turned as it climbed out: " + yaw(car));
+			h.succeed();
+		});
+	}
+
+	/** What a driver's game sends after rolling the car {@code ahead} m on at {@code speed} m/s, feeling a jolt. */
+	static CarNetwork.DriveState drivenOn(OffRoader car, double ahead, double speed, double jolt) {
+		CarNetwork.DriveState s = new CarNetwork.DriveState();
+		s.id = car.getId();
+		Vector3d f = car.sim.forward(new Vector3d());
+		s.x = car.getX() + f.x * ahead;
+		s.y = car.getY();
+		s.z = car.getZ() + f.z * ahead;
+		var q = car.sim.body.rot;
+		s.qx = (float) q.x;
+		s.qy = (float) q.y;
+		s.qz = (float) q.z;
+		s.qw = (float) q.w;
+		s.vx = (float) (f.x * speed);
+		s.vz = (float) (f.z * speed);
+		s.rpm = 1500;
+		s.burnt = 0.01f;
+		s.jolt = (float) jolt;
+		s.traction = 1;
+		s.gear = 1;
+		for (int i = 0; i < 4; i++) {
+			s.extension[i] = (float) (OffRoader.SPEC.travel - OffRoader.SPEC.restCompression);
+			s.spin[i] = (float) (speed / OffRoader.SPEC.wheelRadius);
+		}
+		return s;
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void theServerFollowsWhereItsDriversGameTookIt(GameTestHelper h) {
+		OffRoader car = car(h, p(8, 2, 3), 0);
+		car.fitEverything(null, 2000);
+		TestPlayer driver = survival(h);
+		h.assertTrue(driver.startRiding(car) && car.driver() == driver, "no one at the wheel");
+		double startZ = car.getZ();
+		// its game says it rolled on half a metre each tick, for a second
+		int[] sent = { 0 };
+		h.onEachTick(() -> {
+			if (sent[0] < 20) {
+				sent[0]++;
+				car.acceptDrive(drivenOn(car, 0.5, 10, 0));
+			}
+		});
+		h.runAfterDelay(25, () -> {
+			h.assertTrue(Math.abs(car.getZ() - startZ - 10) < 0.01, "the server didn't follow: " + (car.getZ() - startZ));
+			h.assertTrue(car.tankFuel() < 2000, "it burnt nothing");
+			// a hundred metres in a tick is further than it goes
+			double z = car.getZ();
+			car.acceptDrive(drivenOn(car, 100, 10, 0));
+			h.assertTrue(Math.abs(car.getZ() - z) < 1e-6, "it took a hundred metres in a tick");
+			h.succeed();
+		});
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void itFeelsAJoltNoHarderThanItsSpeedChanged(GameTestHelper h) {
+		OffRoader car = car(h, p(8, 2, 3), 0);
+		car.fitEverything(null, 2000);
+		TestPlayer driver = survival(h);
+		driver.startRiding(car);
+		Pig pig = h.spawn(EntityType.PIG, p(3, 2, 8));
+		h.assertTrue(pig.startRiding(car), "the pig didn't get in");
+		car.acceptDrive(drivenOn(car, 0.5, 10, 0));
+		// its driver's game says it crashed, going on at the same speed
+		car.acceptDrive(drivenOn(car, 0.5, 10, 40));
+		h.runAfterDelay(2, () -> {
+			h.assertTrue(pig.getHealth() == pig.getMaxHealth(), "hurt by a crash at a steady speed");
+			// a stop from 10 m/s in a tick, though, hurts
+			car.acceptDrive(drivenOn(car, 0, 0, 10));
+		});
+		h.runAfterDelay(4, () -> {
+			h.assertTrue(pig.getHealth() < pig.getMaxHealth(), "a stop from 10 m/s in a tick didn't hurt");
+			h.succeed();
+		});
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void aParkedCarFallsWhenItsGroundIsDugOut(GameTestHelper h) {
+		for (int x = 6; x <= 10; x++)
+			for (int z = 5; z <= 11; z++)
+				h.setBlock(p(x, 2, z), Blocks.STONE);
+		OffRoader car = car(h, p(8, 3, 8), 0);
+		car.fitEverything(null, 0);
+		double[] parked = { 0 };
+		h.runAfterDelay(40, () -> {
+			h.assertTrue(car.sim.asleep, "it never went still");
+			parked[0] = car.getY();
+			for (int x = 6; x <= 10; x++)
+				for (int z = 5; z <= 11; z++)
+					h.setBlock(p(x, 2, z), Blocks.AIR);
+		});
+		h.runAfterDelay(80, () -> {
+			h.assertTrue(car.getY() < parked[0] - 0.8, "it hangs where its ground was: " + (car.getY() - parked[0]));
+			h.succeed();
+		});
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aCreativeBlowLeavesWhatWasInItsBoot(GameTestHelper h) {
+		OffRoader car = car(h, MIDDLE, 0);
+		car.fitEverything(null, 0);
+		car.boot().setItem(0, new ItemStack(Items.DIAMOND, 3));
+		TestPlayer player = GT.player(h, p(3, 2, 3));
+		player.setGameMode(GameType.CREATIVE);
+		h.assertTrue(car.hurt(player.damageSources().playerAttack(player), 1) && car.isRemoved(),
+			"a creative blow didn't take it away");
+		var dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(MIDDLE)).inflate(4));
+		h.assertTrue(dropped.stream().anyMatch(e -> e.getItem().is(Items.DIAMOND) && e.getItem().getCount() == 3),
+			"the diamonds in its boot went with it");
+		dropped.forEach(Entity::discard);
+		h.succeed();
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aRiderForcedInWithNoSeatGetsOut(GameTestHelper h) {
+		OffRoader car = car(h, MIDDLE, 0);
+		car.forPonder(OffRoader.ALL_WHEELS | OffRoader.ENGINE | OffRoader.BODY, 0, null);
+		Pig pig = h.spawn(EntityType.PIG, p(3, 2, 3));
+		h.assertTrue(pig.startRiding(car, true), "it couldn't be forced in");
+		h.runAfterDelay(2, () -> {
+			h.assertFalse(pig.isPassenger(), "it rides with no seat to sit in");
+			h.succeed();
+		});
+	}
+
+	/** A jungle trunk five high at x 8, z 8 with its own leaves on top, or placed ones; a tap on its west side. */
+	static BlockPos tree(GameTestHelper h, boolean grown) {
+		for (int y = 2; y <= 6; y++)
+			h.setBlock(p(8, y, 8), Blocks.JUNGLE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS,
+				Direction.Axis.Y));
+		BlockState leaves = Blocks.JUNGLE_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, !grown)
+			.setValue(LeavesBlock.DISTANCE, 1);
+		for (int x = 7; x <= 9; x++)
+			for (int z = 7; z <= 9; z++) {
+				if (x != 8 || z != 8)
+					h.setBlock(p(x, 6, z), leaves);
+				h.setBlock(p(x, 7, z), leaves);
+			}
+		BlockPos tap = p(7, 3, 8);
+		h.setBlock(tap, ModCar.TREE_TAP.getDefaultState().setValue(TreeTapBlock.FACING, Direction.WEST));
+		h.setBlock(p(7, 2, 8), AllBlocks.BASIN.getDefaultState());
+		return tap;
+	}
+
+	static int latex(GameTestHelper h) {
+		BasinBlockEntity basin = (BasinBlockEntity) h.getBlockEntity(p(7, 2, 8));
+		FluidStack in = basin.getTanks().getFirst().getPrimaryHandler().getFluid();
+		return in.getFluid().isSame(ModFluids.chemical(Chemical.LATEX).source().get()) ? in.getAmount() : 0;
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aTapOnALivingJungleTreeDripsLatexIntoABasin(GameTestHelper h) {
+		tree(h, true);
+		h.succeedWhen(() -> h.assertTrue(latex(h) >= TreeTapBlockEntity.PER_DRIP, "no latex in the basin"));
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 260)
+	public static void aTapGetsNothingFromLogsAndLeavesPlaced(GameTestHelper h) {
+		BlockPos tap = tree(h, false);
+		h.runAfterDelay(250, () -> {
+			h.assertTrue(latex(h) == 0, "latex from placed logs and leaves: " + latex(h));
+			h.assertFalse(((TreeTapBlockEntity) h.getBlockEntity(tap)).living(), "a placed tree counted as living");
+			h.succeed();
+		});
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aTapGoesOnlyOnAJungleTrunksSide(GameTestHelper h) {
+		TestPlayer player = survival(h);
+		h.setBlock(p(4, 2, 4), Blocks.OAK_LOG);
+		GT.click(h, player, p(4, 2, 4), Direction.WEST, 0.5, ModCar.TREE_TAP.asStack());
+		GT.assertIs(h, p(3, 2, 4), Blocks.AIR);
+		h.setBlock(p(8, 2, 4), Blocks.JUNGLE_LOG);
+		GT.click(h, player, p(8, 2, 4), Direction.UP, 0, ModCar.TREE_TAP.asStack());
+		GT.assertIs(h, p(8, 3, 4), Blocks.AIR);
+		GT.click(h, player, p(8, 2, 4), Direction.WEST, 0.5, ModCar.TREE_TAP.asStack());
+		GT.assertIs(h, p(7, 2, 4), ModCar.TREE_TAP.get());
+		h.assertTrue(h.getBlockState(p(7, 2, 4)).getValue(TreeTapBlock.FACING) == Direction.WEST,
+			"its spout doesn't face away from the trunk");
+		// it comes off with the trunk
+		h.setBlock(p(8, 2, 4), Blocks.AIR);
+		GT.assertIs(h, p(7, 2, 4), Blocks.AIR);
+		h.succeed();
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void theCarAndRubberRecipesLoad(GameTestHelper h) {
+		var recipes = h.getLevel().getRecipeManager();
+		for (String id : new String[] { "crafting/tree_tap", "mixing/raw_rubber", "mixing/rubber", "compacting/tyre",
+			"mechanical_crafting/offroader_wheel", "mechanical_crafting/offroader_chassis",
+			"mechanical_crafting/offroader_engine", "mechanical_crafting/offroader_body" })
+			h.assertTrue(recipes.byKey(McRemix.asResource(id)).isPresent(), "no recipe " + id);
+		h.assertTrue(h.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+			.containsKey(McRemix.asResource("run_over")), "no run_over damage type");
+		h.succeed();
+	}
+}

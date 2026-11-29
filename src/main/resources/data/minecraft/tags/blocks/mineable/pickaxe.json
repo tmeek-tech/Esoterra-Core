@@ -619,6 +619,7 @@
     "mcremix:rocket_kerosene_tank",
     "mcremix:rocket_oxygen_tank",
     "mcremix:rocket_cargo_hold",
-    "mcremix:rocket_nose"
+    "mcremix:rocket_nose",
+    "mcremix:tree_tap"
   ]
 }

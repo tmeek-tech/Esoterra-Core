@@ -1,0 +1,20 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "T": {
+      "item": "mcremix:tyre"
+    }
+  },
+  "pattern": [
+    " S ",
+    "STS",
+    " S "
+  ],
+  "result": {
+    "item": "mcremix:offroader_wheel"
+  }
+}

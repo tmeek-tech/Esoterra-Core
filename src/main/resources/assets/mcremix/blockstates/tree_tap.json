@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "mcremix:block/tree_tap"
+    },
+    "facing=west": {
+      "model": "mcremix:block/tree_tap",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "mcremix:block/tree_tap",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mcremix:block/tree_tap",
+      "y": 270
+    }
+  }
+}

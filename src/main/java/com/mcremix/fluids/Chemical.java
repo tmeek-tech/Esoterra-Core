@@ -303,7 +303,10 @@ public enum Chemical {
 	 * Oxygen liquefied at 90 K: a clear pale blue, heavier than water, and what a rocket engine burns its kerosene in.
 	 * It cracks steel, iron and PVC as liquid air does, and poured out it boils away into oxygen.
 	 */
-	LIQUID_OXYGEN("liquid_oxygen", 0xFF96BEEE, MapColor.COLOR_LIGHT_BLUE, 1141, 190, 90, true);
+	LIQUID_OXYGEN("liquid_oxygen", 0xFF96BEEE, MapColor.COLOR_LIGHT_BLUE, 1141, 190, 90, true),
+	// the off-roader (0.48.0): its tyres' rubber
+	/** The milky sap a tree tap drips from a living jungle tree. Vinegar sets it into raw rubber. */
+	LATEX("latex", 0xFFF2EEE2, MapColor.SNOW, 980, 1800, 300, false);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

@@ -80,6 +80,11 @@ def look_tag(tag, title, icon):
 	return {'type': 'observation', 'observe_type': 1, 'to_observe': tag, 'timer': Long(10), 'title': title, 'icon': icon}
 
 
+def look_entity(entity, title, icon):
+	"""An observation task: look at an entity of this type."""
+	return {'type': 'observation', 'observe_type': 5, 'to_observe': entity, 'timer': Long(10), 'title': title, 'icon': icon}
+
+
 def structure(tag, title, icon):
 	return {'type': 'structure', 'structure': tag, 'title': title, 'icon': icon}
 
@@ -1017,6 +1022,40 @@ c.q('tiles', 4, 0, 'Encaustic Tiles', 'Four make a figure', [
 	"Each new colour's glazed terracotta is a Victorian encaustic tile. Place four facing round and they join "
 	"into a bigger figure, as vanilla's do.",
 ], [item('mcremix:mauve_glazed_terracotta')], deps=['dyes:mauve'], optional=True)
+
+c = Chapter('offroad', 'Off-Road', 'Big wheels, high suspension', 'mcremix:offroader_wheel', side=True)
+c.q('tap', 0, 0, 'Tree Tap', 'Jungle trees bleed', [
+	"Latex runs under a jungle tree's bark. Fit a Tree Tap to a living trunk, one with its own leaves on top, and "
+	"it drips into a basin or tank below.",
+	"A millibucket a second, so tap a grove, not a tree.",
+	"@Ponder: the tree tap.",
+], [item('mcremix:latex_bucket')])
+c.q('rubber', 1, 0, 'Rubber', 'Set, then cured', [
+	"A splash of vinegar sets latex into raw rubber: soft, sticky and no good on a wheel yet. Mixed hot with "
+	"sulfur, it cures tough and springy.",
+], [item('mcremix:rubber')], deps=['tap', 'glass_lab:spirit_cuts', 'dyes:sulfur'])
+c.q('wheel', 2, -1, 'Wheels', 'Tyres on steel rims', [
+	"Rubber pressed hot round a steel bead makes a tyre, and a tyre on a steel rim makes a wheel. A car takes "
+	"four.",
+], [item('mcremix:offroader_wheel', 4)], deps=['rubber', 'steel:steel'])
+c.q('chassis', 2, 0, 'Chassis', "The frame it's built on", [
+	"A steel ladder frame with its gearbox and shafts already in. Set it down where the car will stand: "
+	"everything else is fitted on the spot.",
+], [item('mcremix:offroader_chassis')], deps=['steel:steel'])
+c.q('engine', 2, 1, 'Off-Roader Engine', 'A diesel under the hood', [
+	"A small diesel engine with a battery to start it. It runs on diesel or, weaker, kerosene.",
+], [item('mcremix:offroader_engine')], deps=['crude_oil:engine', 'dyes:lead_acid'])
+c.q('body', 2, 2, 'Body', 'Open top, roll cage', [
+	"Steel panels, a windscreen, lamps and a roll cage. The seats are Create's, fitted by hand, four at most.",
+], [item('mcremix:offroader_body')], deps=['steel:steel'])
+c.q('drive', 3, 0, 'Off-Roader', 'Built where it stands', [
+	"Set the chassis down, then click on four wheels, the engine, the body and a seat or four. Pour in diesel "
+	"and climb in.",
+	"It drives as a real one does: it leans into corners, slides on ice and crawls up hills a block at a time. "
+	"Hit something hard and you'll feel it, and so will any mob in the way.",
+	"@Ponder: any part of the car.",
+], [look_entity('mcremix:offroader', 'Build an Off-Roader', 'mcremix:offroader_chassis')],
+	deps=['wheel', 'chassis', 'engine', 'body'], **MILESTONE)
 
 
 # ---------------------------------------------------------------- SNBT

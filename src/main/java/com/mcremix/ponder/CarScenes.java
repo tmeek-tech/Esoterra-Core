@@ -1,0 +1,247 @@
+package com.mcremix.ponder;
+
+import com.mcremix.car.OffRoader;
+import com.mcremix.fluids.Chemical;
+import com.mcremix.registry.ModCar;
+import com.mcremix.registry.ModFluids;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+
+import net.createmod.catnip.math.Pointing;
+import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.EntityElement;
+import net.createmod.ponder.api.scene.SceneBuilder;
+import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.fluids.FluidStack;
+
+/**
+ * Ponder scenes for the off-roader (0.48.0): building one where it stands, and tapping jungle trees for the latex its
+ * tyres are made of. The car is an entity, so nothing simulates it here: {@link OffRoader#forPonder} shows the parts
+ * fitted so far, and it is rolled forward by hand. The schematics are tools/gen_car.py's; the camera looks from the
+ * north-west, so the car faces north with its driver's side, the west, to the viewer.
+ */
+public class CarScenes {
+	/** The car's middle, on the plate; it faces north. */
+	private static final double X = 3.5, Z = 3.5;
+	private static final float FACING_NORTH = 180;
+
+	public static void build(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("offroader", "Building an Off-Roader");
+		scene.configureBasePlate(0, 0, 7);
+		scene.showBasePlate();
+		scene.idle(10);
+
+		// body frame to the scene: its left is west, its front north, its middle 0.8 over the plate when built
+		Vec3 ground = util.vector().of(X, 1, Z);
+		scene.overlay().showControls(ground, Pointing.DOWN, 30).rightClick().withItem(ModCar.CHASSIS.asStack());
+		scene.idle(10);
+		ElementLink<EntityElement> car = scene.world().createEntity(level -> {
+			OffRoader c = OffRoader.place(level, X, 1, Z, FACING_NORTH);
+			c.forPonder(0, 0, null);
+			return c;
+		});
+		scene.idle(15);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("Off-Roaders are built where they'll stand. Set the Chassis down on open ground, facing the way it should go")
+			.pointAt(at(0.75, -0.05, -0.3))
+			.placeNearTarget();
+		scene.idle(90);
+
+		// the wheels, front left first: left is west, front north
+		ItemStack wheel = ModCar.WHEEL.asStack();
+		int[] order = { 0, 2, 1, 3 };
+		int parts = 0;
+		for (int i = 0; i < order.length; i++) {
+			int w = order[i];
+			Vec3 hub = wheel(w);
+			scene.overlay().showControls(hub, w % 2 == 0 ? Pointing.LEFT : Pointing.RIGHT, 15).rightClick()
+				.withItem(wheel);
+			scene.idle(8);
+			int fitted = parts |= 1 << w;
+			scene.world().modifyEntity(car, e -> ((OffRoader) e).forPonder(fitted, 0, null));
+			if (i == 0) {
+				scene.overlay().showText(60)
+					.attachKeyFrame()
+					.text("Click each Wheel on where it goes")
+					.pointAt(hub)
+					.placeNearTarget();
+				scene.idle(40);
+			} else
+				scene.idle(12);
+		}
+		scene.idle(30);
+
+		Vec3 engine = at(0, 0.45, OffRoader.ENGINE_Z);
+		scene.overlay().showControls(engine, Pointing.DOWN, 20).rightClick().withItem(ModCar.ENGINE.asStack());
+		scene.idle(8);
+		scene.world().modifyEntity(car, e -> ((OffRoader) e).forPonder(OffRoader.ALL_WHEELS | OffRoader.ENGINE, 0, null));
+		scene.overlay().showText(60)
+			.attachKeyFrame()
+			.text("The Engine drops in next, while there's no body in the way")
+			.pointAt(engine)
+			.placeNearTarget();
+		scene.idle(70);
+
+		Vec3 body = at(0.9, 0.5, -0.7);
+		scene.overlay().showControls(body, Pointing.LEFT, 20).rightClick().withItem(ModCar.BODY.asStack());
+		scene.idle(8);
+		int built = OffRoader.ALL_WHEELS | OffRoader.ENGINE | OffRoader.BODY;
+		scene.world().modifyEntity(car, e -> ((OffRoader) e).forPonder(built, 0, null));
+		scene.overlay().showText(50)
+			.attachKeyFrame()
+			.text("Then the Body")
+			.pointAt(body)
+			.placeNearTarget();
+		scene.idle(60);
+
+		ItemStack seat = AllBlocks.SEATS.get(DyeColor.BROWN).asStack();
+		for (int s = 0; s < OffRoader.SEATS; s++) {
+			Vec3 at = at(OffRoader.SEAT[s][0], OffRoader.SEAT[s][1] + 0.2, OffRoader.SEAT[s][2]);
+			scene.overlay().showControls(at, Pointing.DOWN, 12).rightClick().withItem(seat);
+			scene.idle(6);
+			int fitted = s + 1;
+			scene.world().modifyEntity(car, e -> ((OffRoader) e).forPonder(built, fitted, null));
+			if (s == 0) {
+				scene.overlay().showText(70)
+					.attachKeyFrame()
+					.text("Seats are Create's, in any colour. The front left one is the driver's")
+					.pointAt(at)
+					.placeNearTarget();
+				scene.idle(50);
+			} else
+				scene.idle(10);
+		}
+		scene.idle(30);
+
+		Vec3 tank = at(0.9, 0.35, -1.6);
+		scene.overlay().showControls(tank, Pointing.LEFT, 30).rightClick()
+			.withItem(ModFluids.chemical(Chemical.DIESEL).bucket().asStack());
+		scene.idle(8);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("It runs on Diesel or Kerosene, poured in by the bucket. Sneak and click to open its boot")
+			.pointAt(tank)
+			.placeNearTarget();
+		scene.idle(90);
+
+		Vec3 driver = at(OffRoader.SEAT[0][0], OffRoader.SEAT[0][1] + 0.3, OffRoader.SEAT[0][2]);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Climb in and drive with the movement keys. Jump is the handbrake, and the gears change themselves")
+			.pointAt(driver)
+			.placeNearTarget();
+		scene.idle(40);
+		// it rolls off a little way, its wheels turning, and stops
+		for (int t = 1; t <= 24; t++) {
+			double ahead = -1.2 * (1 - Math.cos(Math.PI * t / 24)) / 2;
+			scene.world().modifyEntity(car, e -> e.lerpTo(X, e.getY(), Z + ahead, 0, 0, 1, false));
+			scene.idle(1);
+		}
+		scene.idle(40);
+
+		Vec3 hood = at(0, 0.72, 1.3);
+		scene.overlay().showControls(hood, Pointing.DOWN, 30).rightClick().withItem(new ItemStack(Items.GREEN_DYE));
+		scene.idle(8);
+		scene.world().modifyEntity(car, e -> ((OffRoader) e).forPonder(built, OffRoader.SEATS, DyeColor.GREEN));
+		scene.overlay().showText(60)
+			.attachKeyFrame()
+			.text("Any dye paints it")
+			.pointAt(hood.add(0, 0, -1.2))
+			.placeNearTarget();
+		scene.idle(70);
+
+		Vec3 front = wheel(0).add(0, 0, -1.2);
+		scene.overlay().showControls(front, Pointing.LEFT, 30).rightClick().withItem(AllItems.WRENCH.asStack());
+		scene.idle(8);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("A Wrench takes off the part nearest where you click, seats first, down to the bare Chassis")
+			.pointAt(front)
+			.placeNearTarget();
+		scene.idle(90);
+		scene.markAsFinished();
+	}
+
+	public static void treeTap(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("tree_tap", "Tapping jungle trees");
+		scene.configureBasePlate(0, 0, 5);
+		scene.showBasePlate();
+		scene.idle(10);
+
+		BlockPos tap = util.grid().at(1, 2, 2);
+		BlockPos basin = util.grid().at(1, 1, 2);
+		BlockPos log = util.grid().at(2, 2, 2);
+		scene.world().showSection(util.select().fromTo(2, 1, 2, 2, 5, 2), Direction.DOWN);
+		scene.idle(10);
+		scene.world().showSection(util.select().fromTo(1, 5, 1, 3, 6, 3).substract(util.select().position(2, 5, 2)),
+			Direction.DOWN);
+		scene.idle(20);
+
+		scene.overlay().showControls(util.vector().blockSurface(log, Direction.WEST), Pointing.LEFT, 30).rightClick()
+			.withItem(ModCar.TREE_TAP.asStack());
+		scene.idle(8);
+		scene.world().showSection(util.select().position(tap), Direction.EAST);
+		scene.idle(15);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("Jungle trees bleed latex. Fit a Tree Tap to the trunk of a living one")
+			.pointAt(util.vector().blockSurface(tap, Direction.WEST))
+			.placeNearTarget();
+		scene.idle(90);
+
+		scene.world().showSection(util.select().position(basin), Direction.DOWN);
+		scene.idle(15);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("It drips into what stands under it, a millibucket a second. Basins and tanks catch it")
+			.pointAt(util.vector().blockSurface(basin, Direction.WEST))
+			.placeNearTarget();
+		for (int mb = 50; mb <= 250; mb += 50) {
+			ElectrolysisScenes.setBasin(scene, basin, Chemical.LATEX.stack(mb), FluidStack.EMPTY);
+			scene.idle(20);
+		}
+		scene.idle(10);
+
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("Only living trees bleed: a trunk topped with leaves that grew there. Logs and leaves you've placed won't do")
+			.pointAt(util.vector().topOf(util.grid().at(2, 6, 2)))
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("It's slow, so tap plenty of trees. Vinegar sets latex into Raw Rubber, and sulfur and heat cure that")
+			.pointAt(util.vector().topOf(basin))
+			.placeNearTarget();
+		scene.idle(90);
+		scene.markAsFinished();
+	}
+
+	/** A point on the car, body frame, in the scene: its left is west, its front north. */
+	private static Vec3 at(double x, double y, double z) {
+		return new Vec3(X - x, 1 + 0.8 + y, Z - z);
+	}
+
+	/** A wheel's hub, where it hangs at rest. */
+	private static Vec3 wheel(int w) {
+		boolean front = w < 2, left = w % 2 == 0;
+		return at(left ? OffRoader.SPEC.halfTrack : -OffRoader.SPEC.halfTrack, -0.35,
+			front ? OffRoader.SPEC.frontAxle : OffRoader.SPEC.rearAxle);
+	}
+}

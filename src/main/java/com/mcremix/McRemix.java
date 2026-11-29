@@ -37,6 +37,8 @@ import com.mcremix.registry.ModOil;
 import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModRocket;
+import com.mcremix.registry.ModCar;
+import com.mcremix.car.CarNetwork;
 import com.mcremix.rocket.RocketSectionBlock;
 import com.mcremix.registry.ModStructureProcessors;
 import com.mojang.logging.LogUtils;
@@ -93,6 +95,8 @@ public class McRemix {
 		BronzeTools.register();
 		ModMoon.register(modBus);
 		ModRocket.register(modBus);
+		ModCar.register(modBus);
+		CarNetwork.register();
 		ColourBlocks.register();
 		ModBlockEntities.register();
 		ModEntities.register();

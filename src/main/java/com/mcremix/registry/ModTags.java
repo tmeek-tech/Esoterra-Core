@@ -56,6 +56,8 @@ public class ModTags {
 		public static final TagKey<Block> NEEDS_BRONZE_TOOL = tag("needs_bronze_tool");
 		/** Blocks only an axe makes headway on (see {@link com.mcremix.flint.LogsNeedAnAxe}): every log. */
 		public static final TagKey<Block> NEEDS_AN_AXE = tag("needs_an_axe");
+		/** Logs a tree tap goes into, latex dripping from them while their tree lives (0.48.0). */
+		public static final TagKey<Block> LATEX_LOGS = tag("latex_logs");
 		/**
 		 * What a ruined village's houses have been stripped of, about half of it gone (see
 		 * {@link com.mcremix.village.Collapse}): beds, chests, barrels and workstations. Bells are left.

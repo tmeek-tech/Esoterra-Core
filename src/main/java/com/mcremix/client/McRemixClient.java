@@ -1,11 +1,13 @@
 package com.mcremix.client;
 
 import com.mcremix.McRemix;
+import com.mcremix.client.car.CarClient;
 import com.mcremix.crucible.SandMoldItem;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.ponder.ColumnPonderPlugin;
 import com.mcremix.ponder.AirPonderPlugin;
+import com.mcremix.ponder.CarPonderPlugin;
 import com.mcremix.ponder.CoilingPonderPlugin;
 import com.mcremix.ponder.RocketPonderPlugin;
 import com.mcremix.ponder.OilPonderPlugin;
@@ -43,6 +45,7 @@ public class McRemixClient {
 		modBus.addListener(MoonSky::register);
 		modBus.addListener(MoonAirOverlay::register);
 		modBus.addListener(RocketClient::registerOverlays);
+		CarClient.init(modBus);
 		PonderIndex.addPlugin(new ModPonderPlugin());
 		PonderIndex.addPlugin(new DecorPonderPlugin());
 		PonderIndex.addPlugin(new ColumnPonderPlugin());
@@ -50,6 +53,7 @@ public class McRemixClient {
 		PonderIndex.addPlugin(new AirPonderPlugin());
 		PonderIndex.addPlugin(new CoilingPonderPlugin());
 		PonderIndex.addPlugin(new RocketPonderPlugin());
+		PonderIndex.addPlugin(new CarPonderPlugin());
 		PonderIndex.addPlugin(new DyePonderPlugin());
 	}
 

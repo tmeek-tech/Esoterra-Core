@@ -82,7 +82,12 @@ public class QuestBookTests {
 			h.assertTrue(types.size() == targets.size(), name + " should give each observation one thing to look at");
 			for (int i = 0; i < types.size(); i++, observations++) {
 				String target = targets.get(i);
-				if (target.startsWith("#")) {
+				if (types.get(i).equals("5")) {
+					// an entity type: the off-roader's quest (0.48.0) looks at a car
+					ResourceLocation id = ResourceLocation.tryParse(target);
+					h.assertTrue(id != null && ForgeRegistries.ENTITY_TYPES.containsKey(id),
+						name + " looks for an entity that doesn't exist: " + target);
+				} else if (target.startsWith("#")) {
 					h.assertTrue(types.get(i).equals("1"), name + " should look for " + target + " as a block tag");
 					var tag = BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK, new ResourceLocation(target.substring(1))));
 					h.assertTrue(tag.isPresent() && tag.get().size() > 0, name + " looks for an empty block tag: " + target);
