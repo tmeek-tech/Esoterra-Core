@@ -5,17 +5,17 @@
     "B": {
       "tag": "forge:plates/brass"
     },
-    "C": {
-      "tag": "forge:plates/copper"
-    },
     "T": {
+      "tag": "forge:plates/titanium"
+    },
+    "F": {
       "item": "create:fluid_tank"
     }
   },
   "pattern": [
-    "BCB",
-    "CTC",
-    "BCB"
+    "BTB",
+    "TFT",
+    "BTB"
   ],
   "result": {
     "item": "mcremix:rocket_kerosene_tank"

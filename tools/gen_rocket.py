@@ -381,27 +381,27 @@ def recipes():
         'ingredients': [fluid('oxygen', 100)], 'results': [fluid('hot_compressed_oxygen', 100)]})
 
     # the rocket's sections, each built on the mechanical crafter: the pad a steel deck with fuel lines through it, the
-    # engine a copper chamber and pumps over a steel bell between its fins, the tanks plated round a fluid tank, the
-    # hold plated round two chests, the nose a copper cone over a cabin of three seats with its windows, circuit and
-    # screen (the countdown and the sums are the nose's)
+    # engine a titanium chamber and pumps over a steel bell between its fins, the tanks plated round a fluid tank, the
+    # hold plated round two chests, the nose a titanium cone over a cabin of three seats with its windows, circuit and
+    # screen (the countdown and the sums are the nose's). No copper (Taran, 0.47.1): titanium in its place.
     crafted = lambda name, pattern, key: G.recipe(f'mechanical_crafting/{name}', {
         'type': 'create:mechanical_crafting', 'acceptMirrored': True, 'key': key, 'pattern': pattern,
         'result': item(name)})
     plates = lambda metal: {'tag': f'forge:plates/{metal}'}
     crafted('launch_pad', ['SSS', 'PAP', 'SSS'],
             {'S': plates('steel'), 'P': item('create:fluid_pipe'), 'A': item('create:andesite_casing')})
-    crafted('rocket_engine', ['  S  ', ' CPC ', 'CCPCC', ' TET ', 'C E C'],
-            {'S': item('spark_plug'), 'C': plates('copper'), 'P': item('create:mechanical_pump'),
-             'T': plates('titanium'), 'E': plates('steel')})
-    crafted('rocket_kerosene_tank', ['BCB', 'CTC', 'BCB'],
-            {'B': plates('brass'), 'C': plates('copper'), 'T': item('create:fluid_tank')})
+    crafted('rocket_engine', ['  S  ', ' TPT ', 'TTPTT', ' TET ', 'T E T'],
+            {'S': item('spark_plug'), 'P': item('create:mechanical_pump'), 'T': plates('titanium'),
+             'E': plates('steel')})
+    crafted('rocket_kerosene_tank', ['BTB', 'TFT', 'BTB'],
+            {'B': plates('brass'), 'T': plates('titanium'), 'F': item('create:fluid_tank')})
     crafted('rocket_oxygen_tank', ['BAB', 'ATA', 'BAB'],
             {'B': plates('brass'), 'A': plates('aluminium'), 'T': item('aluminium_fluid_tank')})
     crafted('rocket_cargo_hold', ['EBE', 'CEC', 'EBE'],
             {'E': plates('steel'), 'B': plates('brass'), 'C': {'tag': 'forge:chests/wooden'}})
-    crafted('rocket_nose', ['  B  ', ' CRC ', 'CGIGC', 'CSSSC', 'CCCCC'],
-            {'B': plates('brass'), 'C': plates('copper'), 'R': item('powergrid:crt'), 'G': item('minecraft:glass_pane'),
-             'I': item('powergrid:integrated_circuit'), 'S': {'tag': 'create:seats'}})
+    crafted('rocket_nose', ['  B  ', ' TRT ', 'TGIGT', 'TSSST', 'TTTTT'],
+            {'B': plates('brass'), 'T': plates('titanium'), 'R': item('powergrid:crt'),
+             'G': item('minecraft:glass_pane'), 'I': item('powergrid:integrated_circuit'), 'S': {'tag': 'create:seats'}})
 
     shaped = lambda name, pattern, key, count=1: G.recipe(name, {
         'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': pattern, 'key': key,

@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 /**
- * The engine section (0.47.0): the rocket's bottom, three blocks across and two tall. One big engine, a copper
+ * The engine section (0.47.0): the rocket's bottom, three blocks across and two tall. One big engine, a titanium
  * chamber and turbopump over a steel bell, inside a body standing on four fins that are its legs, so it lands where
  * there is no pad. It burns while {@link #LIT}, Blazing hot: the nose lights it three seconds before lift-off, and it
  * goes out when the rocket lands.
