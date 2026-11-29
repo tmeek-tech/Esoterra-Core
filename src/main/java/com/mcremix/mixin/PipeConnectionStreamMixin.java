@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
- * On the client, an open pipe end that throws a stream ({@link OpenEndStream}) has it drawn
+ * On the client, an open pipe end that throws a stream ({@link OpenEndStream}) throws it as drops
  * ({@link PipeStreamsClient}), in place of Create's few drops poured just in front of the end.
  */
 @Mixin(value = PipeConnection.class, remap = false)

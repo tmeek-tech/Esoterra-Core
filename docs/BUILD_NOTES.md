@@ -5789,3 +5789,54 @@ body. Only the model and its texture changed, and every GameTest still passes: 6
 companions and 612 of 612 with FTB Quests.
 
 Known gaps: none new; how wide the car should be is still on Taran's card.
+
+## 76. Pipe streams as falling drops (0.51.2)
+
+Taran, 2026-11-29 21:40 UTC, of 0.50.0's streams: "Can you make it particles and fall more than like an arc?" Read as:
+draw the stream as drops of the liquid rather than a solid ribbon, and have it pour out and fall away steeply rather
+than arc far out. Begun on 0.51.0 and merged with 0.51.1. The three 0.50.0 cards are still open; this answers the reach
+one in part.
+
+**How it moves** (`PipeStreams.trace`, `GRAVITY`, `DRAG`). The stream moves as the game's own drops of liquid do, a tick
+at a time in the order `Particle.tick` moves them: 0.04 blocks a tick faster down each tick, then it moves, then the air
+leaves it 98% of its speed. The server's path is those same steps, a point each tick, with `Level.clip` between each
+two, so the drops the client throws come down where the fluid lands. 0.50.0 fell at real gravity, 0.0245 blocks a tick
+each tick, with nothing slowing it, along an exact parabola in quarter-block steps.
+
+**How hard** (`speed`, `POUR`, `fountainOut`, `thrown`). A fountain rises as high as before, 8 blocks at 128 mB a tick
+and half the flow half as high: the speed that takes is found by halving between two guesses along the same steps
+(`rise`), 0.93 blocks a tick for 8 blocks where no air would take 0.80. Its sideways speed is what brings it back down 1
+to 3 blocks from the pipe at the height it left (`fountainSpread`, now taking the height). Out of the side or the bottom
+of a pipe it pours at a third of a fountain's speed (`POUR`): from 2.5 blocks above the ground 32 mB a tick (a pump at
+64 RPM) lands 1.5 blocks out (it was 4.5), 64 mB a tick 2.15 (6.3) and 128 mB a tick 3.1 (8.9), and they come down at
+75°, 68° and 60° from level. `thrown(side, flow, angle)` gives the speed and way out for the server's paths and the
+client's drops alike.
+
+**Drawn as drops** (`StreamDrop`, `PipeStreamsClient`). The ribbon, its glossy core and the drops breaking off it are
+gone. Each tick a stream within 96 blocks of the camera throws one drop and one more for each 16 mB a tick, up to 8, and
+a fountain twice as many, all round it; half as many with particles set to Decreased and a quarter at Minimal. Each
+comes from somewhere across 70% of the bore and starts part way along its first tick, so they leave as a stream rather
+than in puffs, and is thrown as `thrown` says with a little scatter: 0.006 blocks a tick and 4% of its speed for a pour,
+so it spreads and breaks up as it falls, and 0.004 and 1.5% for a fountain, which rises as one jet and opens at the top.
+A drop is a `TextureSheetParticle` the client adds to the particle engine itself, so no particle type is registered. It
+shows a quarter of the liquid's still texture in its tint and glows as the liquid does; it is 0.55 of the bore across
+(0.45 in a fountain), give or take a quarter, and thins to 0.6 of that as it falls faster. Its box is 0.04 across, so it
+meets what it lands on where its middle does. It goes when it lands on something, meets a ceiling, stops, or falls below
+the surface of a liquid. One in three landing in a liquid throw up white water, one in four throw a smaller drop of
+themselves back up the way they came, and a hot one now and then throws a spark. The landing is heard as before.
+
+**In a dev client** (a dev server driven over RCON, a client joined to it): a wall spout at 128 RPM into a pond, a
+fountain at 256 RPM, honey into water and lava into water. The first look had the pour thin and the fountain a wide
+cloud of drops; the pour was given more and bigger drops (from 0.6 and one for each 24 mB a tick, up to 5, at half the
+bore) and the fountain less scatter (it had a pour's). Pictures and two short clips are in `builds/screenshots/0.51.2`.
+
+**Tests** (`PipeStreamTests`, 13, one new). The pours land 1.5 and 2.15 blocks out and come down steeper than 56°; the
+basins they land in start a block nearer the pipes, so the shorter pours land inside them; lava into a pond lands 1.2
+out; the stream that shoves a burning pig is 128 mB a tick, so it clears the pig's pillar and lands beyond; and
+`aFountainRisesAsHighAsItsFlowThrowsIt` checks a fountain rises 4 and 8 blocks at 64 and 128 mB a tick. 613 of 613
+plain, 620 of 620 with companions and 613 of 613 with FTB Quests.
+
+Known gaps: drops are thrown only within 96 blocks of the camera, so a stream further off is not seen; each drop is
+scattered a little, and the fluid lands where the unscattered stream does, so a drop can come down a little to one side
+of where its bucket lands; Ponder scenes still draw Create's own drops at an open end; lava lying on water spreads over
+it, as the game lets it, after the first bucket has set the water it landed in to stone.
