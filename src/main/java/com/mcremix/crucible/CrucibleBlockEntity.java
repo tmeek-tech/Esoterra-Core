@@ -78,9 +78,9 @@ import net.minecraftforge.items.ItemStackHandler;
  * <li><b>Tipping</b>: a full turn of the shaft lays the crucible on its side, and turning back stands it up again. It
  * pours whatever rises over the lip, so it can be tipped just far enough to pour a little, and the oldest metal goes
  * first.</li>
- * <li><b>Pouring</b>: the stream falls in front of the lip onto the first thing under it. Sand molds on a depot or belt
- * fill and set there; a tank, basin or another crucible takes it in; anything else, or what those cannot take, is a
- * spill that runs like slow lava a bucket at a time and sets as rough metal.</li>
+ * <li><b>Pouring</b>: the stream falls in front of the lip onto the first thing under it. Sand molds, set down or on a
+ * depot or belt, fill and set there; a tank, basin or another crucible takes it in; anything else, or what those cannot
+ * take, is a spill that runs like slow lava a bucket at a time and sets as rough metal.</li>
  * </ul>
  * A big crucible is 27 crucibles placed as a 3x3x3 cube. Its contents are kept by the block at its lowest corner, and
  * it hangs on shafts at the middles of its two sides, which turn together as one.
@@ -443,12 +443,23 @@ public class CrucibleBlockEntity extends KineticBlockEntity {
 		return null;
 	}
 
+	/**
+	 * How high up a block the stream lands: on top of it, or in the runner of a sand mold turned to this crucible, below
+	 * its rim.
+	 */
 	private double top(BlockPos pos) {
-		VoxelShape shape = level.getBlockState(pos).getCollisionShape(level, pos);
+		BlockState state = level.getBlockState(pos);
+		if (state.getBlock() instanceof SandMoldBlock mold
+			&& state.getValue(SandMoldBlock.FACING) == facing().getOpposite())
+			return mold.runnerFloor();
+		VoxelShape shape = state.getCollisionShape(level, pos);
 		return shape.isEmpty() ? 0 : shape.max(Axis.Y);
 	}
 
-	/** Whatever the stream lands on takes what it can: molds, another crucible, a tank or basin. Returns how much. */
+	/**
+	 * Whatever the stream lands on takes what it can: molds on a depot or belt, another crucible, or what takes fluid
+	 * from above, as a tank, basin or sand mold set down does. Returns how much.
+	 */
 	private int catchAt(BlockPos solid, FluidStack poured) {
 		if (level.getBlockEntity(solid) instanceof CrucibleBlockEntity other) {
 			CrucibleBlockEntity into = other.controller();

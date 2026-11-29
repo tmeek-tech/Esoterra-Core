@@ -17,6 +17,8 @@ import com.mcremix.bellows.BellowsBlock;
 import com.mcremix.client.ModSpriteShifts;
 import com.mcremix.config.RemixConfig;
 import com.mcremix.crucible.CrucibleBlock;
+import com.mcremix.crucible.SandMoldBlock;
+import com.mcremix.crucible.SandMoldItem;
 import com.mcremix.electrolysis.ElectrolyserBlock;
 import com.mcremix.cooling.RadiatorBlock;
 import com.mcremix.cooling.WaterCoolerBlock;
@@ -345,6 +347,21 @@ public class ModBlocks {
 		.onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 2.0))
 		.simpleItem()
 		.register();
+
+	/** Sand rammed round an ingot, or a block, by a Mechanical Press; set down, or carried as an item. */
+	public static final BlockEntry<SandMoldBlock> SAND_INGOT_MOLD = sandMold("sand_ingot_mold", false);
+	public static final BlockEntry<SandMoldBlock> SAND_BLOCK_MOLD = sandMold("sand_block_mold", true);
+
+	private static BlockEntry<SandMoldBlock> sandMold(String name, boolean castsBlock) {
+		return REGISTRATE.block(name, p -> new SandMoldBlock(p, castsBlock))
+			.initialProperties(() -> Blocks.SAND)
+			.properties(p -> p.mapColor(MapColor.SAND).strength(.5f).sound(SoundType.SAND).noOcclusion()
+				.forceSolidOn())
+			.item(SandMoldItem::new)
+			.properties(p -> p.stacksTo(16))
+			.build()
+			.register();
+	}
 
 	// The glass lab (the distillation design): lab glass on iron retort stands. See com.mcremix.lab.
 	public static final BlockEntry<RoundFlaskBlock> ROUND_FLASK = labGlass("round_flask", RoundFlaskBlock::new);

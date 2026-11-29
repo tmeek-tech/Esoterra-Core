@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 import com.mcremix.fluids.MoltenMetal;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -20,21 +21,24 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.items.ItemHandlerHelper;
 
 /**
- * A mold of rammed sand with an ingot, or a block, pressed into it. Set under a tipping crucible's stream it fills with
- * molten metal, one metal to a mold. Full, it steams for two seconds as the metal sets, then the casting breaks out and
- * the sand falls away, to be pressed into a new mold. A mold the stream left short holds what it got and can be topped
- * up later; used in the hand, it breaks open for its metal as nuggets.
+ * A mold of rammed sand with an ingot, or a block, pressed into it. Set under a tipping crucible's stream, on a depot or
+ * belt or set down as a block ({@link SandMoldBlock}), it fills with molten metal, one metal to a mold. Full, it steams
+ * for two seconds as the metal sets, then the casting breaks out and the sand falls away, to be pressed into a new
+ * mold. A mold the stream left short holds what it got and can be topped up later; used in the hand, it breaks open for
+ * its metal as nuggets.
  */
-public class SandMoldItem extends Item {
+public class SandMoldItem extends BlockItem {
 	public static final int COOLING_TICKS = 40;
 	private static final String METAL = "Metal", AMOUNT = "Amount", COOLING = "Cooling";
 
@@ -43,13 +47,13 @@ public class SandMoldItem extends Item {
 	/** How much sand it was rammed from, and gives back. */
 	public final int sand;
 	/** Whether it casts a block, not an ingot. */
-	public final boolean block;
+	public final boolean castsBlock;
 
-	public SandMoldItem(Properties properties, boolean block) {
-		super(properties);
-		this.block = block;
-		this.capacity = block ? MoltenMetal.BLOCK : MoltenMetal.INGOT;
-		this.sand = block ? 4 : 1;
+	public SandMoldItem(SandMoldBlock block, Properties properties) {
+		super(block, properties);
+		this.castsBlock = block.castsBlock;
+		this.capacity = castsBlock ? MoltenMetal.BLOCK : MoltenMetal.INGOT;
+		this.sand = castsBlock ? 4 : 1;
 	}
 
 	@Nullable
@@ -107,7 +111,7 @@ public class SandMoldItem extends Item {
 		List<ItemStack> out = new ArrayList<>();
 		MoltenMetal metal = metal(stack);
 		if (metal != null) {
-			Item casting = block ? metal.block() : metal.ingot();
+			Item casting = castsBlock ? metal.block() : metal.ingot();
 			// a metal with no block (solder) sets in a block mold as nine bars
 			if (isFull(stack) && casting != null)
 				out.add(new ItemStack(casting));
@@ -158,6 +162,15 @@ public class SandMoldItem extends Item {
 			level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), rest));
 		hiss(level, entity.position());
 		return false;
+	}
+
+	/** A mold set down keeps the metal it held, setting or not. */
+	@Override
+	protected boolean updateCustomBlockEntityTag(BlockPos pos, Level level, @Nullable Player player, ItemStack stack,
+		BlockState state) {
+		if (stack.hasTag() && level.getBlockEntity(pos) instanceof SandMoldBlockEntity mold)
+			mold.setMold(stack);
+		return super.updateCustomBlockEntityTag(pos, level, player, stack, state);
 	}
 
 	/** Breaks open a mold the stream left short, for the metal in it. */

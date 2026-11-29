@@ -153,12 +153,16 @@ public class MoonTests {
 
 	/**
 	 * A place high over the moon, over this test's own place on Earth, in a chunk kept loaded and ticking for it until
-	 * {@link #leave}: each test's place on Earth is a platform apart, so no two tests share one.
+	 * {@link #leave}: each test's place on Earth is a platform apart, so no two tests share one. The chunks round it are
+	 * loaded at once too, as what a test sets near its chunk's edge can look into them: a jack o'lantern looking about it
+	 * for a golem's iron throws on a chunk not loaded yet (0.47.2, where the tests' places moved).
 	 */
 	static BlockPos above(GameTestHelper h, ServerLevel moon) {
 		BlockPos over = h.absolutePos(p(2, 2, 2));
 		ChunkPos chunk = new ChunkPos(over);
-		moon.getChunk(chunk.x, chunk.z);
+		for (int x = -1; x <= 1; x++)
+			for (int z = -1; z <= 1; z++)
+				moon.getChunk(chunk.x + x, chunk.z + z);
 		moon.setChunkForced(chunk.x, chunk.z, true);
 		return new BlockPos(over.getX(), moon.getMaxBuildHeight() - 24, over.getZ());
 	}

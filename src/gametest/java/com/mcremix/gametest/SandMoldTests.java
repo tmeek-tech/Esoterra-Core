@@ -1,0 +1,135 @@
+package com.mcremix.gametest;
+
+import static com.mcremix.gametest.GT.p;
+
+import java.util.List;
+
+import com.mcremix.McRemix;
+import com.mcremix.crucible.CrucibleBlockEntity;
+import com.mcremix.crucible.SandMoldBlock;
+import com.mcremix.crucible.SandMoldBlockEntity;
+import com.mcremix.crucible.SandMoldItem;
+import com.mcremix.fluids.MoltenMetal;
+import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModMetals;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/** 0.47.2 (Taran: the molds as blocks): a sand mold set down takes metal from above, sets and breaks out. */
+@GameTestHolder(McRemix.ID)
+@PrefixGameTestTemplate(false)
+public class SandMoldTests {
+
+	/**
+	 * Set down in front of a crucible, a mold turns its runner to the lip, whichever way its setter faced; tipped, the
+	 * crucible pours into the runner, the mold fills and sets, and the ingot and the sand are left where it stood.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aMoldSetDownTakesTheStreamAndBreaksOut(GameTestHelper h) {
+		BlockPos at = p(5, 3, 4), mold = p(5, 2, 5);
+		CrucibleBlockEntity crucible = CrucibleTests.crucible(h, at, Direction.SOUTH);
+		h.setBlock(at.below(), Blocks.STONE);
+		crucible.add(MoltenMetal.COPPER.stack(90));
+		TestPlayer player = GT.player(h, p(2, 2, 5));
+		player.setYRot(-90); // looking east, across the crucible's front
+		GT.click(h, player, mold.below(), Direction.UP, 0, ModBlocks.SAND_INGOT_MOLD.asStack());
+		GT.assertIs(h, mold, ModBlocks.SAND_INGOT_MOLD.get());
+		h.assertTrue(h.getBlockState(mold).getValue(SandMoldBlock.FACING) == Direction.NORTH,
+			"set down in front of the crucible, its runner should face it (north), not "
+				+ h.getBlockState(mold).getValue(SandMoldBlock.FACING));
+		h.runAtTickTime(5, () -> GT.motor(h, at.west(), Direction.EAST, 32));
+		h.runAtTickTime(60, () -> {
+			h.assertTrue(crucible.stored() == 0, "it should have poured all of it, not kept " + crucible.stored());
+			SandMoldBlockEntity be = (SandMoldBlockEntity) h.getBlockEntity(mold);
+			h.assertTrue(be.amount() == 90 && be.metal() == MoltenMetal.COPPER,
+				"the mold should be full of copper, not hold " + be.amount() + " mB of " + be.metal());
+			float runner = h.absolutePos(mold).getY() + 4 / 16f;
+			h.assertTrue(crucible.getStreamBottom() == runner, "the stream should fall into the runner, at y "
+				+ runner + ", not " + crucible.getStreamBottom());
+		});
+		h.runAtTickTime(130, () -> {
+			GT.assertIs(h, mold, Blocks.AIR);
+			List<ItemStack> left = itemsAround(h, mold);
+			h.assertTrue(count(left, Items.COPPER_INGOT) == 1 && count(left, Items.SAND) == 1,
+				"a copper ingot and a sand should be left where the mold stood, not " + left);
+			h.succeed();
+		});
+	}
+
+	/**
+	 * A mold takes molten metal from above only, one metal; mined, it keeps what it holds (and an empty one stacks with
+	 * new ones); set down again, it still holds it, and topped up it sets and a block breaks out.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aMoldKeepsItsMetalWhenMinedAndSetDownAgain(GameTestHelper h) {
+		BlockPos mold = p(2, 2, 2), again = p(6, 2, 6);
+		h.setBlock(mold, ModBlocks.SAND_BLOCK_MOLD.getDefaultState());
+		h.assertFalse(h.getBlockEntity(mold).getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.NORTH).isPresent(),
+			"a mold should take metal from above only");
+		IFluidHandler top = inlet(h, mold);
+		h.assertTrue(top.fill(new FluidStack(Fluids.WATER, 100), FluidAction.EXECUTE) == 0, "a mold takes no water");
+		h.assertTrue(top.fill(MoltenMetal.TIN.stack(405), FluidAction.EXECUTE) == 405, "it should take 405 mB of tin");
+		h.assertTrue(top.fill(MoltenMetal.LEAD.stack(90), FluidAction.EXECUTE) == 0, "a mold of tin takes no lead");
+		GT.reload(h, mold);
+		List<ItemStack> drops = GT.breakWith(h, mold, new ItemStack(Items.IRON_SHOVEL));
+		h.assertTrue(drops.size() == 1 && drops.get(0).is(ModBlocks.SAND_BLOCK_MOLD.asItem())
+				&& SandMoldItem.metal(drops.get(0)) == MoltenMetal.TIN && SandMoldItem.amount(drops.get(0)) == 405,
+			"mined, it should come away whole with its 405 mB of tin, not " + drops + " "
+				+ drops.stream().map(ItemStack::getTag).toList());
+
+		h.setBlock(mold, ModBlocks.SAND_BLOCK_MOLD.getDefaultState());
+		List<ItemStack> empty = GT.breakWith(h, mold, ItemStack.EMPTY);
+		h.assertTrue(empty.size() == 1 && empty.get(0).is(ModBlocks.SAND_BLOCK_MOLD.asItem()) && !empty.get(0).hasTag(),
+			"an empty mold should come away with no metal on it, to stack with new ones, not " + empty);
+
+		TestPlayer player = GT.player(h, p(6, 2, 3)); // looking south, at nothing that pours
+		GT.click(h, player, again.below(), Direction.UP, 0, drops.get(0));
+		h.assertTrue(h.getBlockState(again).getValue(SandMoldBlock.FACING) == Direction.SOUTH,
+			"with no crucible about, its runner should face where its setter looked (south), not "
+				+ h.getBlockState(again).getValue(SandMoldBlock.FACING));
+		SandMoldBlockEntity be = (SandMoldBlockEntity) h.getBlockEntity(again);
+		h.assertTrue(be.metal() == MoltenMetal.TIN && be.amount() == 405,
+			"set down again it should hold its 405 mB of tin, not " + be.amount() + " mB of " + be.metal());
+		h.assertTrue(inlet(h, again).fill(MoltenMetal.TIN.stack(1000), FluidAction.EXECUTE) == 405,
+			"topped up, it should take the 405 mB it lacks");
+		h.runAfterDelay(SandMoldItem.COOLING_TICKS + 5, () -> {
+			GT.assertIs(h, again, Blocks.AIR);
+			List<ItemStack> left = itemsAround(h, again);
+			h.assertTrue(count(left, ModMetals.TIN_BLOCK.get()) == 1 && count(left, Items.SAND) == 4,
+				"a block of tin and four sand should be left where the mold stood, not " + left);
+			h.succeed();
+		});
+	}
+
+	private static IFluidHandler inlet(GameTestHelper h, BlockPos rel) {
+		return h.getBlockEntity(rel).getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.UP)
+			.orElseThrow(IllegalStateException::new);
+	}
+
+	private static List<ItemStack> itemsAround(GameTestHelper h, BlockPos rel) {
+		return h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(rel)).inflate(1.5)).stream()
+			.map(ItemEntity::getItem).toList();
+	}
+
+	private static int count(List<ItemStack> stacks, ItemLike item) {
+		Item it = item.asItem();
+		return stacks.stream().filter(s -> s.is(it)).mapToInt(ItemStack::getCount).sum();
+	}
+}

@@ -14,7 +14,6 @@ import com.mcremix.ponder.DyePonderPlugin;
 import com.mcremix.ponder.ModPonderPlugin;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluids;
-import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllBlockEntityTypes;
 
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
@@ -72,7 +71,7 @@ public class McRemixClient {
 				ItemBlockRenderTypes.setRenderLayer(ModFluids.chemical(chemical).source().get(), RenderType.translucent());
 				ItemBlockRenderTypes.setRenderLayer(ModFluids.chemical(chemical).flowing().get(), RenderType.translucent());
 			}
-			for (Item mold : new Item[] { ModItems.SAND_INGOT_MOLD.get(), ModItems.SAND_BLOCK_MOLD.get() })
+			for (Item mold : new Item[] { ModBlocks.SAND_INGOT_MOLD.asItem(), ModBlocks.SAND_BLOCK_MOLD.asItem() })
 				ItemProperties.register(mold, McRemix.asResource("filled"),
 					(stack, level, entity, seed) -> SandMoldItem.amount(stack) > 0 ? 1 : 0);
 		});
@@ -101,6 +100,6 @@ public class McRemixClient {
 		event.register((stack, layer) -> {
 			MoltenMetal metal = SandMoldItem.metal(stack);
 			return layer == 1 && metal != null ? metal.tint : -1;
-		}, ModItems.SAND_INGOT_MOLD.get(), ModItems.SAND_BLOCK_MOLD.get());
+		}, ModBlocks.SAND_INGOT_MOLD.asItem(), ModBlocks.SAND_BLOCK_MOLD.asItem());
 	}
 }

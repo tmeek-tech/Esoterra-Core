@@ -29,7 +29,7 @@ import com.mcremix.kiln.KilnProcessing;
 import com.mcremix.metals.BronzeTools;
 import com.mcremix.ores.Host;
 import com.mcremix.ores.Mineral;
-import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModMetals;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModPowerGrid;
@@ -177,7 +177,7 @@ public class TinLeadTests {
 	/** Solder has no block: a full block mold of it breaks out as nine bars, and JEI shows it so. */
 	@GameTest(template = GT.PLATFORM)
 	public static void aBlockMoldOfSolderBreaksOutAsNineBars(GameTestHelper h) {
-		SandMoldItem mold = ModItems.SAND_BLOCK_MOLD.get();
+		SandMoldItem mold = ModBlocks.SAND_BLOCK_MOLD.get().item();
 		ItemStack full = new ItemStack(mold);
 		mold.fill(full, MoltenMetal.SOLDER, mold.capacity);
 		List<ItemStack> out = mold.breakOut(full);
