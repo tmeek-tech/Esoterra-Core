@@ -17,27 +17,28 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 
 /**
- * Draws an off-roader (0.48.0) from the parts in {@link CarModel}: its chassis, engine and body as fitted, its seats in
- * their colours, and its running gear where its springs hold it: a solid axle at each end, swinging as its wheels ride
- * up and down, with a coil spring and a damper at each corner, the front wheels steering and every wheel turning as it
- * rolls. The body takes its paint; lamps light with the engine, the brakes and reverse.
+ * Draws an off-roader (0.48.0; two-block tyres set wide since 0.50.1) from the parts in {@link CarModel}: its chassis,
+ * engine and body as fitted, its seats in their colours, and its running gear where its springs hold it: a solid axle at
+ * each end, swinging as its wheels ride up and down, with a coil spring and a damper at each corner, the front wheels
+ * steering and every wheel turning as it rolls. The body takes its paint; lamps light with the engine, the brakes and
+ * reverse.
  */
 public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	private static final CarSpec SPEC = OffRoader.SPEC;
 	/** Where the springs and dampers sit across the car, and how high the frame they push on is. */
-	private static final float SPRING_X = 0.50f, SHOCK_X = 0.60f, SHOCK_Z = 0.16f, FRAME_Y = 0.02f, AXLE_TOP = 0.07f;
+	private static final float SPRING_X = 0.50f, SHOCK_X = 0.66f, SHOCK_Z = 0.20f, FRAME_Y = 0.02f, AXLE_TOP = 0.08f;
 	/** The steering wheel's hub, body frame, its tilt and how far it turns for the front wheels' full lock. */
 	private static final float WHEEL_X = (float) OffRoader.SEAT[0][0], WHEEL_Y = 0.43f, WHEEL_Z = 0.16f;
 	private static final float WHEEL_TILT = (float) Math.toRadians(28), WHEEL_TURNS = 3.2f;
-	/** The spare on the tailgate; where the driveshafts leave the transfer case, and the differentials' place. */
-	private static final float SPARE_Y = 0.30f, SPARE_Z = -2.28f, SHAFT_Y = -0.14f, DIFF_X = -0.12f, DIFF_Z = 0.15f;
+	/** Where the driveshafts leave the transfer case, and the differentials' place. */
+	private static final float SHAFT_Y = -0.14f, DIFF_X = -0.12f, DIFF_Z = 0.16f;
 
 	private final Quaternionf turn = new Quaternionf();
 	private final CarModel.Look look = new CarModel.Look();
 
 	public OffRoaderRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		shadowRadius = 1.3f;
+		shadowRadius = 2.0f;
 		shadowStrength = 0.8f;
 	}
 
@@ -85,12 +86,6 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 			pose.mulPose(Axis.XP.rotation(WHEEL_TILT));
 			pose.mulPose(Axis.ZP.rotation(-steer * WHEEL_TURNS));
 			model.draw("steering_wheel", pose.last(), out, look, glass);
-			pose.popPose();
-			// the spare, on the tailgate
-			pose.pushPose();
-			pose.translate(0, SPARE_Y, SPARE_Z);
-			pose.mulPose(Axis.YP.rotation((float) (-Math.PI / 2)));
-			model.draw("wheel", pose.last(), out, look, glass);
 			pose.popPose();
 		}
 		float[] hub = new float[4];

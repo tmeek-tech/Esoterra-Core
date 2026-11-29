@@ -5644,3 +5644,67 @@ Known gaps: a stream passes through mobs and players, which it shoves but doesn'
 dropped within half a minute rather than at once; past 16,384 coloured blocks in a dimension, colour spreading into more
 water is lost; three liquids in one block keep the two strongest; shaders and Embeddium may draw water their own way and
 not show its colour; Ponder scenes draw Create's own drops, not the stream.
+
+## 73. A bigger, brighter off-roader (0.50.1)
+
+Taran, 2026-11-29 18:19 UTC: "Can you make it look more fun, make the wheels bigger, and make the front pixel art?"; and
+at 18:34: "The wheels should be big enough that it doesn't look jaring for cars to roll up blocky hills." Pictures of
+the new look went to Taran first (`design/offroader-v2/`), with a card on how wide the car should be on wheels that big
+(pick: three blocks, to stay up on slopes); this is built on the pick while it waits. Built on 0.49.0, with 0.50.0
+(pipe streams) merged in.
+
+**Wheels two blocks tall, set wide.** The tyres are 2 m across on cream steel rims (0.9 m before), so a block-high step
+comes up to the axle, and a tyre rolling up a staircase looks like a tyre rolling over a kerb: the ground probe's ramp
+lifts a front tyre with its tread 0.76 m short of a step, where the old tyre floated up 1.18 m short of it over nothing.
+On the old 1.56 m track tyres that tall would roll it over on a gentle slope, so they stand 2.34 m apart and the car is
+three blocks wide (2.94 m over the tyres, 3.12 m over the flares), 4.56 m long and 2.83 m tall. Its centre of mass
+stands 1.40 m over the ground (`CarSpec.restHeight`, which its bounding box, mob strikes, the Ponder scene and the tests
+now read).
+
+**The physics for the bigger car** (`CarSpec`). 2,400 kg with inertia to match; springs of 39 and 34 kN/m over 0.40 m of
+travel, with dampers and stops scaled to the weight; 40 kg·m² a wheel; 620 Nm from the engine through a 9.1 final drive,
+which turns tyres twice as tall at the same road speeds; a stronger limited slip and brakes; and the tyres' forces
+raised to 0.50 m, so it leans in a corner as much as before on its taller stance. 0 to 60 km/h in 4.7 s, 100 to 0 in 48
+m.
+
+**Climbing blocky hills.** In the dev client the new car bucked up a short steep bit the old one had climbed and flipped
+over backwards, and the bench found why: a wheel that left the ground with its suspension bottomed kept pushing the body
+up on its stop (`CarSim.suspension` reset the push only for a wheel on the ground), so the front, in the air, went on
+lifting. That was in 0.48.0 too, and flipped the old car on 5 of 40 random blocky hills from a standstill. With it
+fixed, four more changes make a tall car climb well: traction control lifts off while the nose rears up with the front
+wheels off the ground, as a driver would; at a crawl (under 3 m/s) it no longer eases the throttle for a spinning wheel
+(the drive still goes to the wheels that grip), since easing off stalled every climb; a tyre on a block's edge or a
+staircase grips 1.3 times as well as on the block's top (`edgeGrip`: its lugs bite the edges); and the hard stop past
+full travel soaks up the speed of a hit rather than kicking it back (the tall sidewall), so bottoming at speed lifts the
+car instead of throwing it. On 40 random hills of one-block steps, one to four blocks long, the new car tops 38 from a
+standstill and goes over on none (the old car 21 and 5); from 15 m back, 38 and 2 (old 22 and 9); from 40 m back, at
+about 45 km/h, 37 and 3 (old 34 and 2). It climbs a hill one up per two along for 20 blocks, and holds parked on one.
+
+**The pixel-art front.** `tools/gen_car_model.py` draws pictures in relief: a picture is rows of characters, each a
+pixel of a kind (paint, chrome, lamp, grille slot), drawn one texel to a sixteenth of a block and standing out from its
+surface by its kind's depth, with its sides drawn where it stands proud of its neighbours. The face is 24 by 10 pixels:
+two round lamps in chrome rings standing out half a pixel, a slotted grille between them and amber indicators under
+them. The bumper is a picture too, with a winch, its rope and hook in the middle and tow hooks at its ends; and a bar of
+four lamps sits on the windscreen.
+
+**Brighter.** The paints are as bright as a toy truck's, and a bare car comes in sunny yellow rather than primer grey
+(`OffRoaderPaint`); lamps when off are pale rather than grey; the fenders are painted shelves over the tyres with a thin
+rubber edge, sweeping down at their ends; and the spare is gone from the tailgate. The wheel's tooltip says how big it
+is.
+
+**Tests.** `itClimbsABlockyHillWithoutRearingOver` drives a car from a standstill up a hill of one block per two along,
+a steep block of one along and a top three blocks up: it must get to the top, never pitch past 65° and stand level there
+(0.48.0's car, its stop pushing on a wheel in the air, went over). `partsGoOnInTheirOrder` clicks each wheel on where
+`CarSpec` hangs it. The climbing test and `itRunsDownAMobInItsWay` now put the handbrake on once they pass, so a car
+driven at full throttle doesn't drive on into the tests round it. On the code with 0.50.0 merged in, 612 of 612 plain,
+619 of 619 with companions and 612 of 612 with FTB Quests (before the merge, 600, 607 and 600, the plain run before that
+change). In the dev client the car climbed the hill the new car had flipped on, from a standstill, and came down its far
+side at 41 km/h; filmed side on, by running that GameTest on the dev server (game tests switched on for the dev server
+alone, and off again before committing), it rolls up a hill of one block per two along in about two seconds, its tyres
+riding the blocks' edges, and it holds parked nose down on one (`builds/screenshots/0.50.1/`). Its Ponder scene still
+fits its plate.
+
+**Known gaps.** On the steepest short climbs, three blocks up in three along, it rears to about 50° and spins its wheels
+for a few seconds before it gets over. Driven at a steep hill of blocks at 40 km/h or more it can be thrown over the top
+(3 of 40 test hills; the old car 2). It can't climb a long run of blocks one up per one along, only a few with a run-up.
+How wide it should be on these wheels is still on Taran's card.

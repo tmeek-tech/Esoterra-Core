@@ -9,6 +9,7 @@ import com.mcremix.car.CarNetwork;
 import com.mcremix.car.OffRoader;
 import com.mcremix.car.TreeTapBlock;
 import com.mcremix.car.TreeTapBlockEntity;
+import com.mcremix.car.physics.CarSpec;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModFluids;
@@ -117,10 +118,13 @@ public class CarTests {
 		use(car, player, AllBlocks.SEATS.get(DyeColor.RED).asStack(), 0.4, 0.3, -0.2);
 		h.assertFalse(car.hasSeat(0), "a seat went on a bare chassis");
 		// each wheel goes where it was clicked on
-		double[][] hubs = { { 0.78, 1.175 }, { -0.78, 1.175 }, { 0.78, -1.325 }, { -0.78, -1.325 } };
+		CarSpec spec = OffRoader.SPEC;
+		double hubY = spec.hardpointY - (spec.travel - spec.restCompression);
+		double[][] hubs = { { spec.halfTrack, spec.frontAxle }, { -spec.halfTrack, spec.frontAxle },
+			{ spec.halfTrack, spec.rearAxle }, { -spec.halfTrack, spec.rearAxle } };
 		for (int w = 0; w < 4; w++) {
 			ItemStack wheel = ModCar.WHEEL.asStack();
-			use(car, player, wheel, hubs[w][0] * 1.2, -0.35, hubs[w][1]);
+			use(car, player, wheel, hubs[w][0] * 1.2, hubY, hubs[w][1]);
 			h.assertTrue(car.hasWheel(w) && wheel.isEmpty(), "wheel " + w + " didn't go on where it was clicked");
 		}
 		ItemStack engine = ModCar.ENGINE.asStack();
@@ -216,7 +220,11 @@ public class CarTests {
 		Pig pig = h.spawn(EntityType.PIG, p(8, 2, 12));
 		pig.setNoAi(true);
 		car.testDrive(1, 0, false);
-		h.succeedWhen(() -> h.assertTrue(pig.getHealth() < pig.getMaxHealth(), "the pig wasn't hit"));
+		h.succeedWhen(() -> {
+			h.assertTrue(pig.getHealth() < pig.getMaxHealth(), "the pig wasn't hit");
+			// the handbrake on, so it doesn't drive on into other tests
+			car.testDrive(0, 0, true);
+		});
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 80)
@@ -233,6 +241,37 @@ public class CarTests {
 			h.assertTrue(highest[0] < rest + 0.5, "thrown up out of the ground: " + (highest[0] - rest));
 			h.assertTrue(Math.abs(yaw(car)) < 1, "turned as it climbed out: " + yaw(car));
 			h.succeed();
+		});
+	}
+
+	static float pitch(OffRoader car) {
+		Vector3d f = new org.joml.Quaterniond(car.rotation.x, car.rotation.y, car.rotation.z, car.rotation.w)
+			.transform(new Vector3d(0, 0, 1));
+		return (float) Math.toDegrees(Math.asin(Math.max(-1, Math.min(1, f.y))));
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 240)
+	public static void itClimbsABlockyHillWithoutRearingOver(GameTestHelper h) {
+		// up from a standstill: one up per two along, then a steep bit of one along, then onto the top (0.50.1: a wheel
+		// off the ground kept pushing on its bump stop, and once the nose had reared the throttle flipped it over)
+		int[][] steps = { { 6, 7, 1 }, { 8, 8, 2 }, { 9, 15, 3 } };
+		for (int[] s : steps)
+			for (int z = s[0]; z <= s[1]; z++)
+				for (int x = 4; x <= 12; x++)
+					for (int y = 2; y < 2 + s[2]; y++)
+						h.setBlock(p(x, y, z), y == 1 + s[2] ? Blocks.GRASS_BLOCK : Blocks.DIRT);
+		OffRoader car = car(h, p(8, 2, 2), 0);
+		car.fitEverything(null, 2000);
+		double startY = car.getY();
+		double[] steepest = { 0 };
+		h.onEachTick(() -> steepest[0] = Math.max(steepest[0], Math.abs(pitch(car))));
+		car.testDrive(1, 0, false);
+		h.succeedWhen(() -> {
+			h.assertTrue(steepest[0] < 65, "it reared up to " + steepest[0] + " degrees");
+			h.assertTrue(car.getY() - startY > 2.8, "not up the hill: " + (car.getY() - startY));
+			h.assertTrue(Math.abs(pitch(car)) < 8, "not level on top: " + pitch(car));
+			// the handbrake on, so it doesn't drive on into other tests
+			car.testDrive(0, 0, true);
 		});
 	}
 

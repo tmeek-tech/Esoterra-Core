@@ -113,7 +113,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	/** Each seat's colour, five bits a seat: 0 none, else the dye's id plus one. */
 	private static final EntityDataAccessor<Integer> DATA_SEATS = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.INT);
-	/** The body's paint: a dye's id, or -1 for its grey primer. */
+	/** The body's paint: a dye's id, or -1 for the yellow it comes in. */
 	private static final EntityDataAccessor<Integer> DATA_PAINT = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Quaternionf> DATA_ROTATION = SynchedEntityData.defineId(OffRoader.class,
@@ -268,7 +268,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		return seat(seat) != null;
 	}
 
-	/** The body's paint, or null for its primer. */
+	/** The body's paint, or null for the yellow it comes in. */
 	@Nullable
 	public DyeColor paint() {
 		int p = entityData.get(DATA_PAINT);
@@ -435,7 +435,8 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		double side = SEAT[seat][0] > 0 ? 1 : -1;
 		Quaterniond q = new Quaterniond(rotation.x, rotation.y, rotation.z, rotation.w);
 		// out its own side, else the other, else off the front or back, else on top
-		double[][] tries = { { side * 1.45, SEAT[seat][2] }, { -side * 1.45, SEAT[seat][2] }, { 0, SPEC.boxFront + 0.6 },
+		double out = SPEC.halfWidth + 0.5;
+		double[][] tries = { { side * out, SEAT[seat][2] }, { -side * out, SEAT[seat][2] }, { 0, SPEC.boxFront + 0.6 },
 			{ 0, SPEC.boxBack - 0.6 } };
 		Vector3d p = new Vector3d();
 		for (double[] at : tries) {
@@ -727,7 +728,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			sim.body.pointToBody(local.set(c.x, c.y, c.z), local);
 			double r = mob.getBbWidth() / 2 + 0.15;
 			if (Math.abs(local.x) > SPEC.halfWidth + r || local.z > SPEC.boxFront + r || local.z < SPEC.boxBack - r
-				|| local.y > SPEC.boxTop + mob.getBbHeight() / 2 || local.y < SPEC.boxBottom - 0.6 - mob.getBbHeight() / 2)
+				|| local.y > SPEC.boxTop + mob.getBbHeight() / 2 || local.y < -SPEC.restHeight() - mob.getBbHeight() / 2)
 				continue;
 			Vec3 mv = mob.getDeltaMovement().scale(20);
 			double cx = v.x - mv.x, cy = v.y - mv.y, cz = v.z - mv.z;
@@ -915,7 +916,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		Vector3d p = new Vector3d();
 		for (int i = 0; i < 8; i++) {
 			q.transform(p.set((i & 1) == 0 ? -SPEC.halfWidth : SPEC.halfWidth,
-				(i & 2) == 0 ? -0.85 : SPEC.boxTop, (i & 4) == 0 ? SPEC.boxBack : SPEC.boxFront));
+				(i & 2) == 0 ? -SPEC.restHeight() - 0.05 : SPEC.boxTop, (i & 4) == 0 ? SPEC.boxBack : SPEC.boxFront));
 			minX = Math.min(minX, p.x);
 			minY = Math.min(minY, p.y);
 			minZ = Math.min(minZ, p.z);

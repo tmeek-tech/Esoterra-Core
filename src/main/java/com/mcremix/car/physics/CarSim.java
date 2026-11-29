@@ -25,6 +25,10 @@ public final class CarSim {
 	private static final double RISE = 2, MAX_RATE = 5;
 	/** How far past its travel a wheel's hard stop springs back; past that it is a solid stop. */
 	private static final double HARD_STOP_REACH = 0.03;
+	/** How fast the nose rising (rad/s) with the front wheels off the ground makes traction control lift off. */
+	private static final double REARING = 0.3;
+	/** The speed (m/s) under which traction control leaves the throttle be. */
+	private static final double CRAWL = 3;
 
 	public final CarSpec spec;
 	public final RigidBody body = new RigidBody();
@@ -136,7 +140,7 @@ public final class CarSim {
 
 	/** How high its centre of mass stands over flat ground at rest. */
 	public double restHeight() {
-		return spec.wheelRadius - (spec.hardpointY - (spec.travel - spec.restCompression));
+		return spec.restHeight();
 	}
 
 	public void updateMass() {
@@ -314,8 +318,18 @@ public final class CarSim {
 		boolean spinning = false;
 		for (Wheel w : wheels)
 			spinning |= tyre(w);
-		// traction control eases the throttle while a driven wheel spins up, and gives it back as they grip
-		traction = spinning ? Math.max(0.05, traction - 3 * DT) : Math.min(1, traction + 0.8 * DT);
+		// traction control eases the throttle while a driven wheel spins up, and gives it back as they grip (at a crawl
+		// it leaves the throttle be: the drive goes to the wheels that grip, and easing off would stall a climb); and like
+		// a driver it lifts off while the nose rears up with the front wheels off the ground, before the car goes over
+		b.toWorld(1, 0, 0, tmp);
+		boolean rearing = !wheels[Wheel.FRONT_LEFT].grounded && !wheels[Wheel.FRONT_RIGHT].grounded
+			&& (wheels[Wheel.REAR_LEFT].grounded || wheels[Wheel.REAR_RIGHT].grounded) && b.spin.dot(tmp) < -REARING;
+		if (rearing)
+			traction = Math.max(0.05, traction - 12 * DT);
+		else if (spinning && Math.abs(forwardSpeed) > CRAWL)
+			traction = Math.max(0.05, traction - 3 * DT);
+		else
+			traction = Math.min(1, traction + 0.8 * DT);
 
 		b.integrateForces(DT);
 		collision.detect(b, world);
@@ -333,6 +347,8 @@ public final class CarSim {
 		RigidBody b = body;
 		double r = spec.wheelRadius;
 		b.pointToWorld(w.hardX, w.hardY, w.hardZ, hard);
+		// a wheel off the ground, or gone, no longer holds the body up on its stop
+		w.bottomed = 0;
 		if (!w.fitted) {
 			w.grounded = false;
 			w.held = Double.NaN;
@@ -381,7 +397,6 @@ public final class CarSim {
 			double in = Math.min(x, spec.travel) - spec.bumpStop;
 			fs += spec.bumpStopRate * in * in * (spec.bumpStopReturn + (1 - spec.bumpStopReturn) * letGo);
 		}
-		w.bottomed = 0;
 		if (x > spec.travel) {
 			// the stop springs back only from its first few centimetres: deeper, as set down in the ground, the body
 			// is pushed out without being thrown
@@ -517,7 +532,8 @@ public final class CarSim {
 		double load = Math.max(0, (w.springForce - w.tyreLift) / nu);
 		w.load = load;
 		Surface surface = w.surface;
-		double grip = surface.grip();
+		// on a block's edge, or a staircase of them, the tread bites
+		double grip = surface.grip() * (w.normal.y < 0.995 ? spec.edgeGrip : 1);
 
 		double cornerMass = b.mass / 4;
 		double vroll = Math.abs(w.spin) * r;
