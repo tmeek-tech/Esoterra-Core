@@ -10,10 +10,12 @@ import com.mcremix.registry.ModBlockEntities;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -23,41 +25,38 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The Arc Furnace (Taran, stage 5: an arc over a cooled copper hearth): a copper hearth with a Bakelite beam over it on
- * steel posts, two terminals on the beam and a Carbon Electrode hanging from under each into the hearth. It is a
- * Power Grid device; see {@link ArcFurnaceBlockEntity}. Its model is drawn facing north and turned for the others.
- * Its copper weathers by its {@link Patina}, for looks only (Taran, 0.23.0).
+ * The Arc Furnace's core (0.49.0): the transformer on the east end of its gantry, with the furnace's two terminals on
+ * top, where Power Grid's wires go. It is the furnace's Power Grid device and holds everything the furnace holds
+ * ({@link ArcFurnaceBlockEntity}); its other blocks are {@link ArcFurnacePartBlock}s. Its item places the whole furnace
+ * ({@link ArcFurnaceItem}), and breaking any block of it breaks it all. The copper on its vessel, arms and bus bars
+ * weathers by its {@link Patina}, for looks only (Taran, 0.23.0), which every part carries alike: the core alone takes
+ * random ticks for it, so the whole weathers as fast as one block, and waxing or scraping any part does them all.
  */
 public class ArcFurnaceBlock extends HorizontalElectricBlock implements IBE<ArcFurnaceBlockEntity> {
-	/** Whether an electrode hangs under the west and the east terminal, as drawn facing north. */
-	public static final BooleanProperty LEFT = BooleanProperty.create("left");
-	public static final BooleanProperty RIGHT = BooleanProperty.create("right");
-	/** Whether there is something in the hearth to melt. */
-	public static final BooleanProperty LOADED = BooleanProperty.create("loaded");
-	/** Whether the arc is burning hot enough to melt it, lighting the hearth white. */
+	/** Whether the arc is burning hot enough to melt, lighting the furnace white. */
 	public static final BooleanProperty LIT = BooleanProperty.create("lit");
 
-	private static final VoxelShape SHAPE = Shapes.or(box(1, 0, 1, 15, 7, 15), box(1, 7, 7, 3, 11, 9),
-		box(13, 7, 7, 15, 11, 9), box(1, 11, 6, 15, 14, 10)).optimize();
+	/** The terminals on top of the transformer, one behind the other, as drawn facing north. */
 	private static final TerminalBoundingBox[] TERMINALS = {
-		new TerminalBoundingBox(IDecoratedTerminal.CONNECTOR, 3, 14, 6, 7, 16, 10),
-		new TerminalBoundingBox(IDecoratedTerminal.CONNECTOR, 9, 14, 6, 13, 16, 10) };
+		new TerminalBoundingBox(IDecoratedTerminal.CONNECTOR, 6, 14, 3, 10, 16, 7),
+		new TerminalBoundingBox(IDecoratedTerminal.CONNECTOR, 6, 14, 8, 10, 16, 12) };
 
 	public ArcFurnaceBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(defaultBlockState().setValue(LEFT, false).setValue(RIGHT, false).setValue(LOADED, false)
-			.setValue(LIT, false));
-		setTerminalCollection(horizontalNorthTerminals(this, TERMINALS, SHAPE));
+		registerDefaultState(defaultBlockState().setValue(LIT, false).setValue(Patina.PROPERTY, Patina.NONE));
+		setTerminalCollection(horizontalNorthTerminals(this, TERMINALS,
+			ArcFurnaceLayout.shape(ArcFurnaceLayout.CORE, Direction.NORTH)));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
-		builder.add(LEFT, RIGHT, LOADED, LIT, Patina.PROPERTY);
+		builder.add(LIT, Patina.PROPERTY);
 	}
 
 	/** It carries a heavy current, so it takes any of Power Grid's wires. */
@@ -66,15 +65,65 @@ public class ArcFurnaceBlock extends HorizontalElectricBlock implements IBE<ArcF
 		return true;
 	}
 
-	/**
-	 * A Carbon Electrode in hand goes into an empty holder, something it melts into the hearth; an empty hand takes out
-	 * the ingots, then what is still to melt, then an electrode.
-	 */
+	public static Direction facing(BlockState state) {
+		return state.getValue(HORIZONTAL_FACING);
+	}
+
+	/** The furnace's square's lowest north-west corner. */
+	public static BlockPos origin(BlockPos core, BlockState state) {
+		return ArcFurnaceLayout.origin(core, ArcFurnaceLayout.CORE, facing(state));
+	}
+
 	@Override
 	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
 		BlockHitResult hit) {
-		ItemStack held = player.getItemInHand(hand);
-		return onBlockEntityUse(level, pos, be -> held.isEmpty() ? be.takeOut(player) : be.putIn(player, held));
+		return ArcFurnaceParts.use(level, pos, player, hand, hit);
+	}
+
+	/**
+	 * Taking it away takes the rest of the furnace with it, which drops nothing: the furnace drops once, from here. Not
+	 * while moving, when Create lifts a contraption's blocks one at a time.
+	 */
+	@Override
+	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
+		if (!moving && !newState.is(this))
+			ArcFurnaceParts.removeAll(level, origin(pos, state), facing(state), pos);
+		// Power Grid's block hands this on to the block entity, which drops what the furnace holds
+		super.onRemove(state, level, pos, newState, moving);
+	}
+
+	/** Weathered, waxed or scraped, the whole furnace follows. */
+	@Override
+	public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+		super.onPlace(state, level, pos, old, moving);
+		if (old.is(this) && old.getValue(Patina.PROPERTY) != state.getValue(Patina.PROPERTY))
+			ArcFurnaceParts.patinaChanged(level, origin(pos, state), facing(state), state.getValue(Patina.PROPERTY));
+	}
+
+	@Override
+	public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return ArcFurnaceLayout.shape(ArcFurnaceLayout.CORE, facing(state));
+	}
+
+	@Override
+	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+		return InteractionResult.PASS;
+	}
+
+	@Override
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
+		Player player) {
+		return new ItemStack(this);
+	}
+
+	@Override
+	public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+		return true;
+	}
+
+	@Override
+	public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+		return 1;
 	}
 
 	@Override
@@ -82,7 +131,7 @@ public class ArcFurnaceBlock extends HorizontalElectricBlock implements IBE<ArcF
 		return false;
 	}
 
-	/** Whether {@code stack} is a Carbon Electrode, which goes into a holder rather than the hearth. */
+	/** Whether {@code stack} is a Carbon Electrode, which goes into a clamp rather than the vessel. */
 	static boolean isElectrode(ItemStack stack) {
 		return stack.getItem() instanceof CarbonElectrodeItem;
 	}

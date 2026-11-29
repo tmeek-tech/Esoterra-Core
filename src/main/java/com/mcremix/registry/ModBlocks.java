@@ -13,6 +13,8 @@ import static com.mcremix.McRemix.REGISTRATE;
 import java.util.function.Supplier;
 
 import com.mcremix.arcfurnace.ArcFurnaceBlock;
+import com.mcremix.arcfurnace.ArcFurnaceItem;
+import com.mcremix.arcfurnace.ArcFurnacePartBlock;
 import com.mcremix.bellows.BellowsBlock;
 import com.mcremix.client.ModSpriteShifts;
 import com.mcremix.config.RemixConfig;
@@ -243,14 +245,33 @@ public class ModBlocks {
 		.simpleItem()
 		.register();
 
-	/** A copper hearth with two Carbon Electrodes hanging over it: a Power Grid device, lit white while it melts. */
+	/**
+	 * The Arc Furnace (0.49.0): a vessel on rockers under a girder gantry, three blocks across and four tall, placed whole
+	 * by its item. This is its core, the transformer, and the furnace's Power Grid device; its other blocks are
+	 * {@link #ARC_FURNACE_PART}s. It lets light through, never smothers anyone, can't be pushed, needs a pickaxe and
+	 * lights up white while the arc burns.
+	 */
 	public static final BlockEntry<ArcFurnaceBlock> ARC_FURNACE = REGISTRATE.block("arc_furnace", ArcFurnaceBlock::new)
-		.initialProperties(() -> Blocks.COPPER_BLOCK)
-		.properties(p -> p.mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER).strength(3f, 6f).noOcclusion()
-			.lightLevel(state -> state.getValue(ArcFurnaceBlock.LIT) ? 15 : 0))
+		.initialProperties(() -> Blocks.IRON_BLOCK)
+		.properties(ModBlocks::arcFurnace)
 		.addLayer(() -> RenderType::cutoutMipped)
-		.simpleItem()
+		.item(ArcFurnaceItem::new)
+		.build()
 		.register();
+
+	/** Every block of an Arc Furnace but its core; it has no item of its own. */
+	public static final BlockEntry<ArcFurnacePartBlock> ARC_FURNACE_PART = REGISTRATE
+		.block("arc_furnace_part", ArcFurnacePartBlock::new)
+		.initialProperties(() -> Blocks.IRON_BLOCK)
+		.properties(ModBlocks::arcFurnace)
+		.addLayer(() -> RenderType::cutoutMipped)
+		.register();
+
+	private static BlockBehaviour.Properties arcFurnace(BlockBehaviour.Properties p) {
+		return p.mapColor(MapColor.METAL).sound(SoundType.NETHERITE_BLOCK).strength(5f, 6f).noOcclusion()
+			.requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK).isSuffocating((s, l, pos) -> false)
+			.isViewBlocking((s, l, pos) -> false).lightLevel(state -> state.getValue(ArcFurnaceBlock.LIT) ? 15 : 0);
+	}
 
 	/** Nine aluminium ingots. Aluminium is soft, so its block breaks with a stone pickaxe, faster than iron's. */
 	public static final BlockEntry<Block> ALUMINIUM_BLOCK = REGISTRATE.block("aluminium_block", Block::new)

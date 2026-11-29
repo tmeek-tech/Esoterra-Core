@@ -115,6 +115,8 @@
     "mcremix:bronze_block",
     "mcremix:rough_tin",
     "mcremix:rough_lead",
-    "mcremix:rough_bronze"
+    "mcremix:rough_bronze",
+    "mcremix:arc_furnace",
+    "mcremix:arc_furnace_part"
   ]
 }

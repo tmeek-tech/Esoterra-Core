@@ -90,6 +90,28 @@ public class ModPartialModels {
 	}
 
 	/** The diesel engine's shaft and flywheel, modelled upright with the flywheel at the top. */
+	/**
+	 * The Arc Furnace's moving parts, modelled facing north (ArcFurnaceRenderer): its vessel, in its cradle on its
+	 * rockers under its roof, at each weathering stage of its copper, round the middle of the furnace's second layer;
+	 * its spout, round the middle of the front of that layer; and the glow of its arc through its slag door and round
+	 * its electrodes, as the vessel is.
+	 */
+	private static final PartialModel[] ARC_FURNACE_VESSEL = new PartialModel[4];
+
+	static {
+		String[] stages = { "", "_exposed", "_weathered", "_oxidized" };
+		for (int i = 0; i < stages.length; i++)
+			ARC_FURNACE_VESSEL[i] = PartialModel.of(McRemix.asResource("block/arc_furnace/vessel" + stages[i]));
+	}
+
+	public static final PartialModel ARC_FURNACE_SPOUT = PartialModel.of(McRemix.asResource("block/arc_furnace/spout"));
+	public static final PartialModel ARC_FURNACE_GLOW = PartialModel.of(McRemix.asResource("block/arc_furnace/glow"));
+
+	/** The vessel with its copper at a weathering stage, waxed or not. */
+	public static PartialModel arcFurnaceVessel(WeatherState stage) {
+		return ARC_FURNACE_VESSEL[stage.ordinal()];
+	}
+
 	public static final PartialModel DIESEL_FLYWHEEL = PartialModel.of(McRemix.asResource("block/diesel_engine/flywheel"));
 	/** The steel flywheel's wheel without its shaft, fresh and rusted, modelled turning about y (SteelFlywheelVisual). */
 	public static final PartialModel STEEL_FLYWHEEL = PartialModel.of(McRemix.asResource("block/steel_flywheel/block"));

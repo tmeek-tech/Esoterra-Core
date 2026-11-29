@@ -5458,3 +5458,100 @@ Known gaps: cars bump each other as boxes, and a parked car isn't pushed by one 
 lights switch or radio; a car the driver's game stops talking about for half a second is taken over by the server from
 where it last was; the server checks only how far and fast the driver's game says the car went, not what it went
 through, so a modified game could still drive it through a wall or burn no more than idling.
+
+## 71. The Arc Furnace as a multiblock (0.49.0)
+
+Taran, 2026-11-29 15:45 UTC: "Can you make the arc furnace a cool, industrial-looking multiblock?" Six cards went to
+Taran with it (how it's built, its size, its electrodes, how it gives up what it makes, its cooling, its look); none is
+answered yet, so this is built on Claude's pick for each (`arc-furnace-multiblock-cards.md` in project memory). Begun on
+0.47.1 and rebased onto 0.48.0. What it melts (sponge, quartz briquettes and the rest of `ArcFurnaceRecipe`), its
+circuit and argon's half again are as they were.
+
+**The blocks** (`ArcFurnaceLayout`, `ArcFurnaceBlock`, `ArcFurnacePartBlock`). The furnace is three blocks across,
+three deep and four tall, drawn facing north with its spout to the north: a steel deck with two rails, the vessel in a
+cradle on rockers on the rails, a gantry of Create's girders on four corner posts with a crossbeam behind the vessel,
+three copper arms reaching forward from the bus bars in the crossbeam to the clamps the electrodes hang in, and the
+transformer where the crossbeam meets the east beam, with the furnace's two terminals on top. Its blocks are its parts,
+numbered `x + 3z + 9y` from the lowest north-west corner as drawn facing north; faced another way the whole turns about
+its middle column. Part 35, the transformer's block, is the core: still `mcremix:arc_furnace`, the Power Grid device,
+holding everything the furnace holds. The other 35 are `mcremix:arc_furnace_part` (`part`, `facing`, `lit`, `patina`),
+each with its share of the furnace's shape, and a `ArcFurnacePartBlockEntity` that passes on to the core whatever is
+asked of it: item and fluid capabilities, goggles, clicks, and the temperature a Heat Sink or Water Cooler bolted to it
+reads (`HeatSinkBlockEntity.deviceAt`). Pipes reach its fluids from the sides only. All 36 let light through, never
+smother, can't be pushed by pistons, need a pickaxe, and light up while the arc burns.
+
+**Placing and breaking** (`ArcFurnaceItem`, `ArcFurnaceParts`). The item sets the whole furnace down, its middle column
+where it is put and its spout towards whoever places it, if every block it fills is free; if one isn't, it names it on
+the action bar and nothing is used up. Taking any block away takes the rest quietly, so whatever broke it drops the
+furnace once: a player's pickaxe on any block breaks the core, which drops it; a drill or an explosion drops it from
+the block it hit; a sneaking wrench on any block picks it up whole into the hand, as if from the core. What it held
+(electrodes, charge and what it made) spills. A Create contraption that takes one block takes them all, each holding
+on to the rest (`BlockMovementChecks`). It is made on Mechanical Crafters: two of Create's girders over a row of girder,
+Bakelite, transformer core, Bakelite and girder, then steel, copper plate, red mud bricks, copper plate and steel, on a
+row of five steel plates, where until now it was crafted from copper and steel.
+
+**The arc and the electrodes.** Its circuit is as before, a quarter of an ohm switched across the transformer's two
+terminals, closed only while all three clamps hold an electrode and there is something to melt with room for what it
+makes, and open while it pours. The three electrodes burn away alike by the energy through them, 240 kJ each, so it
+burns as much carbon an ingot as the one-block furnace's two of 160 kJ. Funnels, chutes and arms put electrodes into an
+empty clamp, the west one first, and what it melts into the vessel (16 at most); hoppers, funnels and arms take out only
+what it has made; an empty hand takes out what it made, then what is left to melt, then an electrode.
+
+**Pouring.** It holds 16 made. Once it has made 16, or has nothing left to melt, and something with slots stands under
+its spout (the block in front of its middle, on the ground: a depot, a belt, a chest), it pours, in 90 ticks: the
+electrodes rise 30 pixels out of the roof, the vessel tips forward 12° on its rockers, what it made runs out of the
+spout and lands 38 ticks in, with a hiss and smoke, and it tips back and lowers its electrodes. What doesn't fit stays,
+and with nothing under the spout it keeps it all. A pour carries on through a reload. Clients count a pour along from
+when the server says it starts.
+
+**The water jacket.** The vessel sheds 150 W by itself and overheats at Power Grid's 175 °C as before; water, cold water
+or coolant piped into any side now cools it as one Water Cooler does (`CoolantTanks`, about 2.5 kW on water), turning
+it warm for pipes to draw off, and a bucket fills or empties it. Once its warm side is full it cools no more. Argon goes
+in the same way, into its own tank of 1,000 mB.
+
+**What is drawn.** The deck, gantry, arms and bus bars are block models, drawn by the middle block of the bottom layer
+and of the third (each model reaches a block either side of the block that draws it), and the transformer by the core.
+`ArcFurnaceRenderer` draws what moves: the vessel and spout as partial models in their weathering stage, tipping as it
+pours; the glow of the arc in the slag door and round the electrode ports; each electrode as long as it has left (from
+72 pixels up, new, to 58, spent), lifted for a pour; and the stream of molten metal from the spout onto a depot.
+`ArcFurnaceEffects` adds Power Grid's arc crackle and the transformer's hum, sparks and smoke at the roof while the arc
+burns, and sparks and smoke where a pour lands. The item is the whole furnace at half size. Catnip caches a partial's
+buffer by its model alone, with the light the state it was first built from gives off baked in, so the partials are
+built from the core's state unlit: built first from a lit furnace, the vessel glowed in the dark for good.
+
+**Textures** (`tools/gen_arc_furnace.py`, called last by `gen_assets.py`, which also writes the furnace's models,
+blockstates, loot, recipe and Ponder schematic). Painted as Create paints its own, as the rocket's are, from a few shades
+of each metal picked by hand: Create's industrial iron for the deck, a darker blue-grey steel for the vessel's bands and
+the transformer, the mod's copper at each weathering stage for the panels, roof, bus bars, arms and clamps, pale
+refractory for the lining and the roof's strip, and graphite, a mid grey, for the electrodes. The girders are Create's
+own. The clamps are plain water-cooled copper lit along the top with the seam between their halves; at first they had
+bolts, which in the game read as faces. The one-block furnace's 18 textures are gone.
+
+**Weathering.** The copper weathers for looks only, as since 0.23.0, but as one: only the core takes random ticks and
+every block takes its patina, so the whole weathers as fast as one block, and honeycomb or an axe on any block waxes or
+scrapes them all.
+
+**Elsewhere.** JEI's Arc Furnace tab draws the furnace as its item. The Ponder scene is rebuilt on the multiblock: set
+down whole, three electrodes fitted, the transformer wired across a source, the red warning about running dry, water
+piped into the jacket, sponge loaded and melting, a pour onto a depot, and an electrode burnt out. The Arc Furnace and
+Titanium quests say what changed (book `0efcd89665f8cb01`, still 158 quests).
+
+**Review** (one round). It found the item setting a furnace down without counting as placing a block for advancements,
+fixed; and the two gaps below, left as known. In a dev client the clamps' bolts and the vessel glowing in the dark were
+found and fixed as above.
+
+**Tests** (`ArcFurnaceTests`, 7 new, in place of the two in `TitaniumChainTests`). Its item sets it down whole facing
+whoever sets it down (tried north and east), and a block in the way keeps it out and is named; any block broken breaks it
+all and it drops once, from the core for a pickaxe, from the block for a drill or an explosion, into the hand for a
+wrench and not at all by hand, spilling what it held; funnels, hoppers, pipes, a hand, goggles, a Heat Sink and a Water
+Cooler reach it from any of its blocks (pipes from the sides only); wired across 16 V with water in its jacket it melts
+sponge lit white, held well under overheating, its water coming back warm and its electrodes wearing alike, and pours
+the ingot onto a depot, while 8 V is too weak and a dry jacket heats far faster; a full furnace waits for something under
+its spout and pours into a chest set there; it stops when an electrode burns out until a new one goes in; and it
+weathers as one, waxed and scraped from any block. The argon test (`LiquidAirTests`) builds the multiblock, and the
+weathering test in `PatinaTests` no longer takes the furnace. 599 of 599 plain, 606 of 606 with companions and 599 of
+599 with FTB Quests.
+
+Known gaps: a schematic mirrored left to right puts the furnace's blocks back wrongly (turned, it is right); new
+electrodes reach half a block above the furnace's top, and over two blocks above it while it pours, where nothing
+collides with them and they are drawn through any block in the way.

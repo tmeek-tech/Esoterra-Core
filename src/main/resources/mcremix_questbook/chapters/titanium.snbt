@@ -155,9 +155,9 @@
 				"219624AEE35DA726"
 			]
 			description: [
-				"The Arc Furnace is a Power Grid device: a copper hearth under a Bakelite beam, a Carbon Electrode hanging from each terminal. Its arc melts nothing until enough power runs through it."
+				"The Arc Furnace is a Power Grid multiblock, three across and four tall, that its item sets down whole. Three Carbon Electrodes hang from its gantry, and its arc melts nothing until enough power runs through it."
 				""
-				"On its own the hearth overheats fast, so give it a water cooler. Both electrodes burn away as it works."
+				"Run dry, it overheats fast, so pipe water into its jacket. All three electrodes burn away as it works."
 				""
 				"&7Ponder: the Arc Furnace. JEI: the Arc Furnace tab.&r"
 			]
@@ -181,7 +181,7 @@
 				"488876A9C1DE16B0"
 			]
 			description: [
-				"The arc melts titanium sponge into ingots. Load it by hand, funnel or arm, and let a hopper empty it."
+				"The arc melts titanium sponge into ingots. Load it by hand, funnel or arm, and park a depot, belt or chest under its spout to catch the pour."
 			]
 			id: "26629077D11A6817"
 			rewards: [ ]

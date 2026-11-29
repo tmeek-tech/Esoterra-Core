@@ -105,19 +105,20 @@ public class PatinaTests {
 	}
 
 	/**
-	 * The copper on water coolers, radiators and arc furnaces weathers too, for looks only (Taran, 0.23.0): each to a
-	 * final stage of its own, staying the same block, and an oxidized radiator still joins a fresh one's panel.
+	 * The copper on water coolers and radiators weathers too, for looks only (Taran, 0.23.0): each to a final stage of
+	 * its own, staying the same block, and an oxidized radiator still joins a fresh one's panel. (The Arc Furnace's,
+	 * a multiblock since 0.49.0, weathers as one: ArcFurnaceTests.)
 	 */
 	@GameTest(template = GT.PLATFORM)
-	public static void coolersRadiatorsAndArcFurnacesWeather(GameTestHelper h) {
-		Block[] blocks = { ModBlocks.WATER_COOLER.get(), ModBlocks.RADIATOR.get(), ModBlocks.ARC_FURNACE.get() };
-		BlockPos[] spots = new BlockPos[9];
+	public static void coolersAndRadiatorsWeather(GameTestHelper h) {
+		Block[] blocks = { ModBlocks.WATER_COOLER.get(), ModBlocks.RADIATOR.get() };
+		BlockPos[] spots = new BlockPos[8];
 		for (int i = 0; i < spots.length; i++) {
-			spots[i] = p(2 + (i % 3) * 3, 2, 2 + (i / 3) * 3);
-			h.setBlock(spots[i], blocks[i % 3]);
+			spots[i] = p(2 + (i % 4) * 3, 2, 2 + (i / 4) * 3);
+			h.setBlock(spots[i], blocks[i % 2]);
 			h.assertTrue(patina(h, spots[i]) == Patina.NONE && h.getBlockState(spots[i]).isRandomlyTicking(),
-				blocks[i % 3] + " should start fresh and weather");
-			h.assertFalse(Patina.rusts(h.getBlockState(spots[i])), blocks[i % 3] + " is copper, which does not rust");
+				blocks[i % 2] + " should start fresh and weather");
+			h.assertFalse(Patina.rusts(h.getBlockState(spots[i])), blocks[i % 2] + " is copper, which does not rust");
 		}
 		RandomSource random = RandomSource.create(5);
 		for (int tick = 0; tick < 200; tick++)
@@ -126,7 +127,7 @@ public class PatinaTests {
 		for (int i = 0; i < spots.length; i++) {
 			h.assertTrue(patina(h, spots[i]).stage().ordinal() == Weathering.finalStage(h.getLevel(),
 				h.absolutePos(spots[i])), h.getBlockState(spots[i]) + " should have weathered to its own final stage");
-			GT.assertIs(h, spots[i], blocks[i % 3]);
+			GT.assertIs(h, spots[i], blocks[i % 2]);
 		}
 
 		BlockPos fresh = p(4, 2, 12), oxidized = p(5, 2, 12);

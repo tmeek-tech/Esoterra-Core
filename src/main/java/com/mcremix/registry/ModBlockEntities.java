@@ -18,8 +18,10 @@ import com.mcremix.lab.SeparatingFunnelBlockEntity;
 import com.mcremix.lab.SettlingFlaskBlockEntity;
 import com.mcremix.lab.StillHeadBlockEntity;
 import com.mcremix.arcfurnace.ArcFurnaceBlockEntity;
+import com.mcremix.arcfurnace.ArcFurnacePartBlockEntity;
 import com.mcremix.bellows.BellowsBlockEntity;
 import com.mcremix.client.BellowsRenderer;
+import com.mcremix.client.ArcFurnaceRenderer;
 import com.mcremix.client.CrucibleRenderer;
 import com.mcremix.client.SandMoldRenderer;
 import com.mcremix.client.EncasedPartRenderer;
@@ -176,6 +178,12 @@ public class ModBlockEntities {
 	public static final BlockEntityEntry<ArcFurnaceBlockEntity> ARC_FURNACE = REGISTRATE
 		.blockEntity("arc_furnace", ArcFurnaceBlockEntity::new)
 		.validBlocks(ModBlocks.ARC_FURNACE)
+		.renderer(() -> ArcFurnaceRenderer::new)
+		.register();
+
+	public static final BlockEntityEntry<ArcFurnacePartBlockEntity> ARC_FURNACE_PART = REGISTRATE
+		.blockEntity("arc_furnace_part", ArcFurnacePartBlockEntity::new)
+		.validBlocks(ModBlocks.ARC_FURNACE_PART)
 		.register();
 
 	public static final BlockEntityEntry<BellowsBlockEntity> BELLOWS = REGISTRATE

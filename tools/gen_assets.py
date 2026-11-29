@@ -7714,175 +7714,6 @@ def titanium_lang():
 
 # ------------------------------------------------------------------------------------------------ titanium's chain
 
-# the refractory brick an Arc Furnace's hearth is lined with: dark, base, light, and the mortar between
-REFRACTORY = ((0x6E, 0x5C, 0x4C), (0xA6, 0x92, 0x7A), (0xCC, 0xBC, 0xA4))
-REFRACTORY_MORTAR = (0x58, 0x4C, 0x42)
-
-
-def arc_furnace_shell_texture(seed, stage='unaffected'):
-    """The outside of the Arc Furnace's hearth: thick copper, hammered into shallow dents, each lit on its upper left.
-    Rows 9 to 15 are its side: the lit lip of the wall, a water pipe running round it to carry the heat away (lit
-    over its shadow), the seams between the wall's panels, the floor plate's riveted edge and its dark foot. The copper
-    at a weathering stage."""
-    palette = PALETTES[copper_look(stage)]
-    rnd, specks = random.Random(seed), random.Random(seed + 7919)
-    dents = [(rnd.uniform(0, 16), rnd.uniform(0, 9), rnd.uniform(1.5, 3)) for _ in range(6)]
-    side = {9: 0.86, 10: 0.52, 11: 0.82, 12: 0.26, 13: 0.5, 14: 0.44, 15: 0.18}
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            n = rnd.uniform(-0.04, 0.04)
-            if y in side:
-                t = side[y]
-                if y in (10, 13, 14) and x in (4, 11):
-                    t = 0.24  # a seam between the wall's panels, which the pipe runs on over
-                elif y == 14 and x in (2, 7, 13):
-                    t = 0.9  # a rivet in the floor plate, lit
-            else:
-                t = 0.5
-                for dx0, dy0, r in dents:
-                    dx, dy = (x - dx0 + 8) % 16 - 8, y - dy0
-                    d = math.hypot(dx, dy)
-                    if d < r:
-                        t += 0.18 * (dx + dy) / (2 * r) * (1 - d / r)
-            img.putpixel((x, y), speckle(ramp(palette, t + n), palette, specks) + (255,))
-    return img
-
-
-def arc_furnace_lining_texture(seed):
-    """The inside of the hearth, its walls and floor: refractory brick in courses two pixels high, every other one set
-    half a brick over, scorched black towards the middle where the arc burns."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    tones = [rnd.uniform(-0.12, 0.12) for _ in range(24)]
-    for y in range(16):
-        for x in range(16):
-            course = y // 3
-            if y % 3 == 2:
-                col = REFRACTORY_MORTAR
-            else:
-                brick = (x + (3 if course % 2 else 0)) // 6
-                if (x + (3 if course % 2 else 0)) % 6 == 5:
-                    col = REFRACTORY_MORTAR
-                else:
-                    t = 0.5 + tones[(course * 4 + brick) % 24] + (0.14 if y % 3 == 0 else -0.06)
-                    col = shade(REFRACTORY, t + rnd.uniform(-0.05, 0.05))
-            # soot, heaviest in the middle of the hearth
-            soot = max(0.0, 1 - math.hypot(x - 7.5, y - 7.5) / 7.5)
-            col = mix(col, (0x1E, 0x1A, 0x18), min(0.85, soot * 1.1 + rnd.uniform(-0.08, 0.08)))
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def arc_furnace_rim_texture(seed, stage='unaffected'):
-    """The top of the hearth's walls (the ring two pixels in from the edge): the copper shell on the outside, lit on
-    the upper left, and the refractory brick lining inside it. The copper at a weathering stage."""
-    palette = PALETTES[copper_look(stage)]
-    rnd, specks = random.Random(seed), random.Random(seed + 7919)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            n = rnd.uniform(-0.04, 0.04)
-            edge = min(x, y, 15 - x, 15 - y)
-            if edge <= 1:
-                col = speckle(ramp(palette, (0.86 if x <= 1 or y <= 1 else 0.44) + n), palette, specks)
-            elif edge == 2:
-                col = shade(REFRACTORY, (0.62 if x == 2 or y == 2 else 0.4) + n)
-            else:
-                col = speckle(ramp(palette, 0.5 + n), palette, specks)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def arc_furnace_post_texture(seed, stage='unaffected'):
-    """The Arc Furnace's steel posts: columns 0 and 1, rows 0 to 3, are a post's side, lit down its left; a copper clamp
-    round the top, where the beam is bolted on, and a bolt head near its foot. The clamp's copper at a weathering
-    stage."""
-    steel, copper = PALETTES['steel'], PALETTES[copper_look(stage)]
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            n = rnd.uniform(-0.04, 0.04)
-            lit = x % 2 == 0
-            if y % 4 == 0:
-                col = ramp(copper, (0.8 if lit else 0.45) + n)
-            elif y % 4 == 2 and lit:
-                col = ramp(steel, 0.95 + n)
-            else:
-                col = ramp(steel, (0.62 if lit else 0.32) + n)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def arc_melt_texture(seed):
-    """Titanium melting under the arc: white-hot in the middle, going yellow and orange where it meets the copper."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            d = math.hypot(x - 7.5, y - 7.5) / 8 + rnd.uniform(-0.08, 0.08)
-            col = mix((0xFF, 0xFF, 0xF4), (0xFF, 0xD8, 0x6A), min(1.0, d * 1.4))
-            if d > 0.7:
-                col = mix(col, (0xF0, 0x80, 0x28), min(1.0, (d - 0.7) * 3))
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def arc_furnace_model():
-    """Drawn facing north: a copper hearth lined with refractory brick, a Bakelite beam over it on two steel posts,
-    and on the beam two terminals, copper studs in copper collars. ArcFurnaceBlock's shape and terminals are the same
-    boxes."""
-    sh, ln, rm, p, b, t = '#shell', '#lining', '#rim', '#post', '#bakelite', '#terminals'
-    sides = ('north', 'south', 'east', 'west')
-    hearth = lambda frm, to, **faces: box(frm, to, {d: {'texture': tex} for d, tex in faces.items()})
-    elements = [
-        hearth([1, 0, 1], [15, 2, 15], up=ln, down=sh, north=sh, south=sh, east=sh, west=sh),
-        # the walls, each lined on the side facing in
-        hearth([1, 2, 1], [15, 7, 3], north=sh, south=ln, east=sh, west=sh, up=rm),
-        hearth([1, 2, 13], [15, 7, 15], north=ln, south=sh, east=sh, west=sh, up=rm),
-        hearth([1, 2, 3], [3, 7, 13], east=ln, west=sh, up=rm),
-        hearth([13, 2, 3], [15, 7, 13], east=sh, west=ln, up=rm),
-        box([1, 7, 7], [3, 11, 9], {d: {'uv': [0, 0, 2, 4], 'texture': p} for d in sides}),
-        box([13, 7, 7], [15, 11, 9], {d: {'uv': [0, 0, 2, 4], 'texture': p} for d in sides}),
-        box([1, 11, 6], [15, 14, 10], {
-            'up': {'uv': [1, 0, 15, 4], 'texture': b}, 'down': {'uv': [1, 0, 15, 4], 'texture': b},
-            'north': {'uv': [1, 8, 15, 11], 'texture': b}, 'south': {'uv': [1, 8, 15, 11], 'texture': b},
-            'east': {'uv': [4, 8, 8, 11], 'texture': b}, 'west': {'uv': [4, 8, 8, 11], 'texture': b}}),
-    ]
-    for x in (3, 9):
-        elements.append(box([x, 14, 6], [x + 4, 15, 10], dict(
-            {'up': {'uv': [0, 12, 4, 16], 'texture': t}},
-            **{side: {'uv': [4, 12, 8, 13], 'texture': t} for side in sides})))
-        elements.append(box([x + 1, 15, 7], [x + 3, 16, 9], dict(
-            {'up': {'uv': [0, 0, 2, 2], 'texture': t}},
-            **{side: {'uv': [0, 2, 2, 3], 'texture': t} for side in sides})))
-    return {'parent': 'minecraft:block/block',
-            'textures': {'shell': 'mcremix:block/arc_furnace_shell', 'lining': 'mcremix:block/arc_furnace_lining',
-                         'rim': 'mcremix:block/arc_furnace_rim', 'post': 'mcremix:block/arc_furnace_post',
-                         'bakelite': 'mcremix:block/electrolyser_bakelite',
-                         'terminals': 'mcremix:block/electrolyser_terminals',
-                         'particle': 'mcremix:block/arc_furnace_shell'},
-            'elements': elements}
-
-
-def arc_electrode_model(x):
-    """A Carbon Electrode hanging from under one of the Arc Furnace's terminals down into its hearth."""
-    r = '#rod'
-    return {'textures': {'rod': 'mcremix:block/carbon_electrode', 'particle': 'mcremix:block/carbon_electrode'},
-            'elements': [box([x, 3, 7], [x + 2, 11, 9], dict(
-                {'down': {'uv': [x, 0, x + 2, 2], 'texture': r}},
-                **{side: {'uv': [x, 8, x + 2, 16], 'texture': r} for side in ('north', 'south', 'east', 'west')}))]}
-
-
-def arc_hearth_contents_model(name, texture, height):
-    """What lies in the hearth: the white-hot melt under the arc, or the sponge still to melt."""
-    tex = '#contents'
-    return {'textures': {'contents': texture, 'particle': texture},
-            'elements': [box([3, 2, 3], [13, 2 + height, 13],
-                             {d: {'texture': tex} for d in ('up', 'north', 'south', 'east', 'west')})]}
-
-
 def gen_titanium_chain():
     """Stage 5's chain: salt boiled from salt water, melted and split into sodium and chlorine; rutile pressed into
     briquettes with coke, which chlorine turns into titanium tetrachloride in a Steel Furnace; sodium stirred into it in
@@ -7891,55 +7722,6 @@ def gen_titanium_chain():
              asset('textures', 'item', 'rutile_briquette.png'))
     write_json(asset('models', 'item', 'rutile_briquette.json'),
                {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'mcremix:item/rutile_briquette'}})
-
-    # its copper weathers by its patina, for looks only (Taran, 0.23.0): a model for each stage, which waxed ones keep
-    for stage in COPPER_STAGES:
-        sfx = look_suffix(stage)
-        save_png(arc_furnace_shell_texture(1297, stage), asset('textures', 'block', f'arc_furnace_shell{sfx}.png'))
-        save_png(arc_furnace_rim_texture(1360, stage), asset('textures', 'block', f'arc_furnace_rim{sfx}.png'))
-        save_png(arc_furnace_post_texture(1361, stage), asset('textures', 'block', f'arc_furnace_post{sfx}.png'))
-        if sfx:
-            base, dark, light = PALETTES[copper_look(stage)][:3]
-            save_png(terminals_texture(1292, (dark, base, light)),
-                     asset('textures', 'block', f'arc_furnace_terminals{sfx}.png'))
-            write_json(asset('models', 'block', f'arc_furnace{sfx}.json'), {
-                'parent': 'mcremix:block/arc_furnace',
-                'textures': {'shell': f'mcremix:block/arc_furnace_shell{sfx}', 'rim': f'mcremix:block/arc_furnace_rim{sfx}',
-                             'post': f'mcremix:block/arc_furnace_post{sfx}',
-                             'terminals': f'mcremix:block/arc_furnace_terminals{sfx}',
-                             'particle': f'mcremix:block/arc_furnace_shell{sfx}'}})
-    save_png(arc_furnace_lining_texture(1299), asset('textures', 'block', 'arc_furnace_lining.png'))
-    save_png(arc_melt_texture(1298), asset('textures', 'block', 'arc_furnace_melt.png'))
-    write_json(asset('models', 'block', 'arc_furnace.json'), arc_furnace_model())
-    for side, x in (('left', 4), ('right', 10)):
-        write_json(asset('models', 'block', f'arc_furnace_{side}.json'), arc_electrode_model(x))
-    write_json(asset('models', 'block', 'arc_furnace_melt.json'),
-               arc_hearth_contents_model('melt', 'mcremix:block/arc_furnace_melt', 1))
-    write_json(asset('models', 'block', 'arc_furnace_charge.json'),
-               arc_hearth_contents_model('charge', 'mcremix:item/titanium_sponge', 2))
-    write_json(asset('models', 'item', 'arc_furnace.json'), {'parent': 'mcremix:block/arc_furnace'})
-    parts = []
-    for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
-        rot = {'y': y} if y else {}
-        for stage in COPPER_STAGES:
-            parts.append({'when': {'facing': facing, 'patina': patina_keys(stage)},
-                          'apply': dict({'model': f'mcremix:block/arc_furnace{look_suffix(stage)}'}, **rot)})
-        for side in ('left', 'right'):
-            parts.append({'when': {'facing': facing, side: 'true'},
-                          'apply': dict({'model': f'mcremix:block/arc_furnace_{side}'}, **rot)})
-        parts.append({'when': {'facing': facing, 'lit': 'true'},
-                      'apply': dict({'model': 'mcremix:block/arc_furnace_melt'}, **rot)})
-        parts.append({'when': {'facing': facing, 'loaded': 'true', 'lit': 'false'},
-                      'apply': dict({'model': 'mcremix:block/arc_furnace_charge'}, **rot)})
-    write_json(asset('blockstates', 'arc_furnace.json'), {'multipart': parts})
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'arc_furnace.json'), loot_self('arc_furnace'))
-    # copper terminals on a Bakelite beam, on steel posts over a copper hearth
-    recipe('arc_furnace', {
-        'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['CBC', 'S S', 'PKP'],
-        'key': {'C': {'tag': 'forge:ingots/copper'}, 'B': item('mcremix:bakelite'),
-                'S': {'tag': 'forge:plates/steel'}, 'P': {'tag': 'forge:plates/copper'},
-                'K': {'tag': 'forge:storage_blocks/copper'}},
-        'result': item('mcremix:arc_furnace')})
 
     # salt water boiled down in a heated basin nothing works leaves its salt
     recipe('boiling/salt', {
@@ -7979,8 +7761,8 @@ def gen_titanium_chain():
 def gen_titanium_ponder():
     """Titanium's heat: a creative motor turning a titanium gearbox through titanium shafts, oak planks two blocks in
     front of the gearbox (north, toward the camera) for its burning to light, a water cooler on the gearbox, and a row
-    of titanium plating in each colour along the back. The Arc Furnace: one facing north on a hopper that feeds a chest
-    to its west, a water cooler bolted to its east side and a creative voltage source in the south-west corner."""
+    of titanium plating in each colour along the back. (The Arc Furnace's, a multiblock since 0.49.0, is
+    gen_arc_furnace.py's.)"""
     b = {}
     plate(b)
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
@@ -7993,16 +7775,6 @@ def gen_titanium_ponder():
         b[(x, 1, 4)] = (f'mcremix:{prefix}titanium_plating', {})
     save_structure('titanium/heat', (5, 3, 5), b)
 
-    b = {}
-    plate(b)
-    b[(2, 2, 2)] = ('mcremix:arc_furnace', {'facing': 'north', 'left': 'false', 'right': 'false', 'loaded': 'false',
-                                            'lit': 'false'})
-    b[(2, 1, 2)] = ('minecraft:hopper', {'enabled': 'true', 'facing': 'west'})
-    b[(1, 1, 2)] = ('minecraft:chest', {'facing': 'north', 'type': 'single', 'waterlogged': 'false'})
-    b[(3, 2, 2)] = ('mcremix:water_cooler', {'facing': 'west'})
-    b[(0, 1, 4)] = ('powergrid:creative_voltage_source', {'facing': 'east'})
-    save_structure('arc_furnace/intro', (5, 4, 5), b)
-
 
 def titanium_chain_lang():
     return {
@@ -8011,32 +7783,9 @@ def titanium_chain_lang():
             '_Rutile_ and _coal coke_ bound with _pitch_ by a press. _Chlorine_ run over it in a _Steel Furnace_ at '
             '_Blazing_ heat comes off as _titanium tetrachloride_, the coke taking the rutile\'s oxygen; one wears away '
             'for each batch.'),
-        'block.mcremix.arc_furnace': 'Arc Furnace',
-        'block.mcremix.arc_furnace.tooltip.summary': (
-            'A _Power Grid_ device. It strikes an _arc_ from one _Carbon Electrode_ down through what lies in its copper '
-            'hearth and back up the other, melting _titanium sponge_ into _ingots_, a _quartz briquette_ down to '
-            '_crude silicon_ and _polysilicon_ into a _silicon ingot_. Molten titanium dissolves any other crucible, so '
-            'the hearth is copper, kept cool by _water_.'),
-        'block.mcremix.arc_furnace.tooltip.condition1': 'When powered',
-        'block.mcremix.arc_furnace.tooltip.behaviour1': (
-            'The arc is a heavy load of _a quarter ohm_, with no + or -: _20 V_ drive _80 A_, _1.6 kW_. It melts only '
-            'from _400 W_, each sponge or polysilicon taking _16 kJ_ and a briquette _32 kJ_, and its hearth sheds only '
-            '_150 W_ by itself, so it _overheats_ unless a _water cooler_ takes the heat: one on water holds it to about '
-            '_2.5 kW_.'),
-        'block.mcremix.arc_furnace.tooltip.condition2': 'When used',
-        'block.mcremix.arc_furnace.tooltip.behaviour2': (
-            'A _Carbon Electrode_ goes into an empty holder and what it melts into the hearth; an empty hand takes out '
-            'what it _made_, then the rest of the charge, then an electrode. Funnels and arms put them in; hoppers take '
-            'what it made out. Both electrodes burn away as it works.'),
-        'mcremix.goggles.arc_furnace.electrode': 'Electrode: %s%% left',
-        'mcremix.goggles.arc_furnace.no_electrode': 'No electrode',
         'mcremix.goggles.arc_furnace.reading': '%s V, %s A, %s W',
-        'mcremix.goggles.arc_furnace.temperature': 'Hearth: %s °C',
         'mcremix.goggles.arc_furnace.melting': 'Melting %s × %s: %s%%',
         'mcremix.goggles.arc_furnace.made': 'Made: %s × %s',
-        'mcremix.goggles.arc_furnace.no_electrodes': 'Needs two Carbon Electrodes',
-        'mcremix.goggles.arc_furnace.nothing_to_melt': 'Nothing in the hearth to melt',
-        'mcremix.goggles.arc_furnace.full': 'Full: take out what it has made',
         'mcremix.goggles.arc_furnace.no_current': 'No current',
         'mcremix.goggles.arc_furnace.too_weak': 'Too weak an arc to melt anything: it takes %s W',
         'mcremix.jei.arc_furnace': 'Arc Furnace',
@@ -9672,4 +9421,7 @@ if __name__ == '__main__':
     # the off-roader (0.48.0) adds to the text and tags written above
     import gen_car
     gen_car.run(sys.modules[__name__])
+    # the Arc Furnace as a multiblock (0.49.0) adds to the text, tags and schematics written above
+    import gen_arc_furnace
+    gen_arc_furnace.run(sys.modules[__name__])
     print('generated', len(VARIANTS), 'kinetic variants')

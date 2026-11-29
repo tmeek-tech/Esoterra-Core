@@ -686,14 +686,14 @@ public class LiquidAirTests {
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void argonGivesAnArcFurnaceHalfAgain(GameTestHelper h) {
-		BlockPos owed = p(3, 3, 3), first = p(3, 3, 9), nearlyFull = p(10, 3, 9);
-		BlockPos[] sources = { p(7, 2, 3), p(7, 2, 9), p(14, 2, 9) };
+		BlockPos owed = p(1, 2, 2), first = p(6, 2, 2), nearlyFull = p(11, 2, 2);
+		BlockPos[] sources = { p(2, 2, 7), p(7, 2, 7), p(12, 2, 7) };
 		BlockPos[] at = { owed, first, nearlyFull };
 		ArcFurnaceBlockEntity[] furnaces = new ArcFurnaceBlockEntity[3];
 		for (int i = 0; i < 3; i++) {
-			furnaces[i] = TitaniumChainTests.arcFurnace(h, at[i]);
-			ElectrolysisTests.feed(h, at[i], ElectrolysisTests.electrode(), ElectrolysisTests.electrode(),
-				ModItems.TITANIUM_SPONGE.asStack(2));
+			furnaces[i] = ArcFurnaceTests.build(h, at[i]);
+			ArcFurnaceTests.load(h, at[i], ArcFurnaceTests.three());
+			ArcFurnaceTests.load(h, at[i], ModItems.TITANIUM_SPONGE.asStack(2));
 			IFluidHandler inlet = side(furnaces[i], Direction.EAST);
 			h.assertTrue(inlet.fill(Chemical.ARGON.stack(100), FluidAction.EXECUTE) == 100
 				&& inlet.fill(Chemical.NITROGEN.stack(100), FluidAction.SIMULATE) == 0,
@@ -704,9 +704,8 @@ public class LiquidAirTests {
 			if (i == 2)
 				tag.put("Made", ModItems.TITANIUM_INGOT.asStack(ArcFurnaceBlockEntity.HOLDS - 1).save(new net.minecraft.nbt.CompoundTag()));
 			furnaces[i].load(tag);
-			TitaniumChainTests.cooled(h, at[i]);
-			ElectrolysisTests.source(h, sources[i], 16);
-			ElectrolysisTests.wireUp(h, sources[i], at[i]);
+			ArcFurnaceTests.jacketed(h, furnaces[i]);
+			ArcFurnaceTests.powered(h, sources[i], at[i], 16);
 		}
 		h.succeedWhen(() -> {
 			h.assertTrue(furnaces[0].made().getCount() == 2, "the furnace owed a half should give two ingots, gives "

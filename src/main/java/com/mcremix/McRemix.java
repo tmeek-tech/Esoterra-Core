@@ -1,5 +1,6 @@
 package com.mcremix;
 
+import com.mcremix.arcfurnace.ArcFurnacePartBlock;
 import com.mcremix.client.McRemixClient;
 import com.mcremix.colour.ColourBlocks;
 import com.mcremix.colour.Colours;
@@ -111,6 +112,7 @@ public class McRemix {
 			Brackets.registerMovementChecks();
 			PressurizerVesselBlock.registerMovementChecks();
 			RocketSectionBlock.registerMovementChecks();
+			ArcFurnacePartBlock.registerMovementChecks();
 			MetalElectricPumpBlock.registerResistance();
 			ModFluids.registerInteractions();
 			Colours.setup();
