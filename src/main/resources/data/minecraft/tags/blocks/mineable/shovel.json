@@ -18,6 +18,8 @@
     "mcremix:sand_cassiterite_ore",
     "mcremix:ilmenite_sand",
     "mcremix:regolith",
-    "mcremix:dark_regolith"
+    "mcremix:dark_regolith",
+    "mcremix:sand_ingot_mold",
+    "mcremix:sand_block_mold"
   ]
 }

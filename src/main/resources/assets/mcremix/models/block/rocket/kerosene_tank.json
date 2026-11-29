@@ -8,8 +8,8 @@
     "top": "mcremix:block/rocket/bulkhead_46",
     "pipe": "mcremix:block/rocket/pipe",
     "clamp": "mcremix:block/rocket/brass",
-    "particle": "mcremix:block/rocket/copper",
-    "body": "mcremix:block/rocket/copper"
+    "particle": "mcremix:block/rocket/titanium",
+    "body": "mcremix:block/rocket/titanium"
   },
   "elements": [
     {
@@ -83,7 +83,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -156,7 +160,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -275,7 +283,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -348,7 +360,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -439,7 +455,11 @@
           8,
           -9.6777
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -507,7 +527,11 @@
           8,
           -9.6777
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     }
   ]
 }

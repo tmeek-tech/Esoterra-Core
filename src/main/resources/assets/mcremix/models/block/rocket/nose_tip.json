@@ -6,7 +6,7 @@
     "bands": "mcremix:block/rocket/bands",
     "bulkhead": "mcremix:block/rocket/bulkhead",
     "top": "mcremix:block/rocket/bulkhead_46",
-    "particle": "mcremix:block/rocket/copper",
+    "particle": "mcremix:block/rocket/cabin",
     "wall": "mcremix:block/rocket/cabin",
     "window": "mcremix:block/rocket/cabin_window",
     "hatch": "mcremix:block/rocket/cabin_hatch",
@@ -14,7 +14,8 @@
     "inside_window": "mcremix:block/rocket/cabin_inside_window",
     "cone": "mcremix:block/rocket/cone",
     "tip": "mcremix:block/rocket/brass",
-    "seat": "mcremix:block/rocket/seat",
+    "seat_top": "create:block/seat/top_red",
+    "seat_side": "create:block/seat/side_red",
     "cone_45": "mcremix:block/rocket/cone_45",
     "cone_42": "mcremix:block/rocket/cone_42",
     "cone_40": "mcremix:block/rocket/cone_40",
@@ -102,7 +103,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -175,7 +180,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -271,7 +280,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -344,7 +357,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -440,7 +457,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -513,7 +534,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -609,7 +634,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -682,7 +711,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -778,7 +811,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -851,7 +888,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -947,7 +988,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1020,7 +1065,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1116,7 +1165,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1189,7 +1242,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1285,7 +1342,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1358,7 +1419,11 @@
           8,
           8
         ]
-      }
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [

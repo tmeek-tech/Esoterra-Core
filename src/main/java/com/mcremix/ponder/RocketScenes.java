@@ -70,7 +70,7 @@ public class RocketScenes {
 		scene.idle(15);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("Then the tanks: kerosene in copper, liquid oxygen in aluminium. About two oxygen tanks burn with each kerosene tank, or some fuel goes unburnt")
+			.text("Then the tanks: kerosene in titanium, liquid oxygen in aluminium. About two oxygen tanks burn with each kerosene tank, or some fuel goes unburnt")
 			.pointAt(util.vector().blockSurface(oxygen, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(110);

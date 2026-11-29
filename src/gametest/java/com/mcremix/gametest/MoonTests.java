@@ -153,12 +153,16 @@ public class MoonTests {
 
 	/**
 	 * A place high over the moon, over this test's own place on Earth, in a chunk kept loaded and ticking for it until
-	 * {@link #leave}: each test's place on Earth is a platform apart, so no two tests share one.
+	 * {@link #leave}: each test's place on Earth is a platform apart, so no two tests share one. The chunks round it are
+	 * loaded at once too, as what a test sets near its chunk's edge can look into them: a jack o'lantern looking about it
+	 * for a golem's iron throws on a chunk not loaded yet (0.47.2, where the tests' places moved).
 	 */
 	static BlockPos above(GameTestHelper h, ServerLevel moon) {
 		BlockPos over = h.absolutePos(p(2, 2, 2));
 		ChunkPos chunk = new ChunkPos(over);
-		moon.getChunk(chunk.x, chunk.z);
+		for (int x = -1; x <= 1; x++)
+			for (int z = -1; z <= 1; z++)
+				moon.getChunk(chunk.x + x, chunk.z + z);
 		moon.setChunkForced(chunk.x, chunk.z, true);
 		return new BlockPos(over.getX(), moon.getMaxBuildHeight() - 24, over.getZ());
 	}
@@ -261,9 +265,10 @@ public class MoonTests {
 
 	/**
 	 * A Furnace that reaches the moon lit, flown there on a rocket, goes out with no air, and its part-burnt fuel keeps
-	 * its heat, to burn as hot once it is lit again back on Earth.
+	 * its heat, to burn as hot once it is lit again back on Earth. A moon chunk just loaded may take a while to tick (it
+	 * failed once in a full run, 0.47.1, checked after a fixed half second), so the test waits for it to go out.
 	 */
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
 	public static void aFurnaceGoingOutOnTheMoonKeepsItsFuelsHeat(GameTestHelper h) {
 		ServerLevel moon = h.getLevel().getServer().getLevel(Moon.LEVEL);
 		h.assertTrue(moon != null, "the moon should be there");
@@ -276,15 +281,13 @@ public class MoonTests {
 		lit.putInt("BurnTimeTotal", 1600);
 		lit.putInt("FuelHeat", HeatLevel.HOT.ordinal());
 		kiln.load(lit);
-		h.runAfterDelay(10, () -> {
-			boolean out = !kiln.isLit();
+		h.succeedWhen(() -> {
+			h.assertTrue(!kiln.isLit(), "with no air on the moon it should go out");
 			CompoundTag saved = kiln.saveWithoutMetadata();
-			leave(moon, at);
-			h.assertTrue(out, "with no air on the moon it should go out");
 			h.assertTrue(saved.getInt("BurnTime") > 0, "its part-burnt fuel should still be in it");
 			h.assertTrue(saved.getInt("FuelHeat") == HeatLevel.HOT.ordinal(), "the fuel should keep its heat, has "
 				+ HeatLevel.byId(saved.getInt("FuelHeat")));
-			h.succeed();
+			leave(moon, at);
 		});
 	}
 

@@ -2310,7 +2310,7 @@ def gen_lang():
         'mcremix.jei.alloying': 'Alloying',
         'mcremix.jei.casting': 'Casting',
         'mcremix.jei.casting.sets': 'Sets in %ss',
-        'mcremix.jei.casting.how': 'Tip a Crucible to pour over a Sand Mold on a depot or belt. Full, the mold sets, then the casting breaks out and the sand falls away',
+        'mcremix.jei.casting.how': 'Tip a Crucible to pour over a Sand Mold, set down in front of it or on a depot or belt. Full, the mold sets, then the casting breaks out and the sand falls away',
         'mcremix.jei.settling': 'Settling',
         'mcremix.jei.settling.time': 'Left to stand %ss',
         'mcremix.jei.settling.basin': 'In a basin with no heat under it and no mixer or press over it, or in a vat',
@@ -4609,41 +4609,9 @@ def andesite_bar_texture(seed):
     return img
 
 
-SAND = ((0xDA, 0xCF, 0xA3), (0xB8, 0xA2, 0x70), (0xEC, 0xE6, 0xC0))
-
-
-def sand_mold_textures(block):
-    """A sand mold seen from above and in front: rammed sand with the pattern's shape sunk into its top, and that
-    shape alone as the metal, in grey for each metal's colour to tint."""
-    rnd = random.Random(70 + block)
-    base, dark, light = SAND
-    hollow = (0x8A, 0x74, 0x4A)
-    mold = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    metal = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    top, front, bottom = (4, 11, 13) if not block else (2, 11, 13)
-    x0, y0, x1, y1 = (4, 6, 11, 9) if not block else (4, 4, 11, 9)  # the hollow, on the top
-    for y in range(top, bottom + 1):
-        for x in range(1, 15):
-            t = 0.55 + rnd.uniform(-0.15, 0.15)
-            col = mix(dark, base, t * 2) if t < 0.5 else mix(base, light, t * 2 - 1)
-            if y >= front:
-                col = mix(col, dark, 0.35)  # the front face, out of the light
-            if y in (top, bottom) or x in (1, 14):
-                col = mix(col, (0x5A, 0x4A, 0x30), 0.75)  # outline
-            if x0 <= x <= x1 and y0 <= y <= y1:
-                # the far wall of the hollow faces the light; its floor is shadowed by the left and far rims
-                col = mix(col, light, 0.3) if y == y0 else mix(col, hollow, 0.85 if x == x0 or y == y0 + 1 else 0.6)
-                g = 240 if y == y0 else 215 - (20 if x == x1 or y == y1 else 0) + (15 if x == x0 + 1 else 0)
-                metal.putpixel((x, y), (g, g, g, 255))
-            elif y == y1 + 1 and x0 <= x <= x1:
-                col = mix(col, light, 0.35)  # the near rim catches the light
-            mold.putpixel((x, y), col + (255,))
-    return mold, metal
-
-
 def gen_fluid_textures():
     """Pipes, pumps and tanks in brass, iron, glass, steel and aluminium, iron's rusting, Create's copper ones
-    weathered, and the molten metals, rough metals, steel block, crucible and sand molds."""
+    weathered, and the molten metals, rough metals, steel block and crucible."""
     for n, m in enumerate(FLUID_MATERIALS):
         seed = 900 + 10 * n
         save_png(recolour('pipes', m, seed), asset('textures', 'block', m + '_pipes.png'))
@@ -4704,10 +4672,7 @@ def gen_fluid_textures():
     save_png(andesite_bar_texture(1235), asset('textures', 'block', 'crucible_frame.png'))
     save_png(clay_texture(1232, (0xA0, 0xA6, 0xB2), (0x84, 0x8A, 0x98), (0xB6, 0xBC, 0xCA)),
              asset('textures', 'block', 'unfired_crucible.png'))
-    for block, name in ((False, 'sand_ingot_mold'), (True, 'sand_block_mold')):
-        mold, metal = sand_mold_textures(block)
-        save_png(mold, asset('textures', 'item', name + '.png'))
-        save_png(metal, asset('textures', 'item', name + '_metal.png'))
+    # the sand molds' textures are gen_molds.py's (0.47.2: the molds are blocks)
 
 
 # the sides of a pipe a multipart piece of Create's pipe model joins, per axis: left, right, up and down
@@ -5031,14 +4996,7 @@ def gen_fluid_models():
         'parent': 'mcremix:block/crucible/pot',
         'textures': {'pot': 'mcremix:block/unfired_crucible', 'inside': 'mcremix:block/unfired_crucible',
                      'particle': 'mcremix:block/unfired_crucible'}})
-    # a mold with metal in it shows the metal, in the metal's colour (McRemixClient)
-    for name in ('sand_ingot_mold', 'sand_block_mold'):
-        write_json(asset('models', 'item', name + '.json'), {
-            'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'},
-            'overrides': [{'predicate': {'mcremix:filled': 1}, 'model': f'mcremix:item/{name}_filled'}]})
-        write_json(asset('models', 'item', name + '_filled.json'), {
-            'parent': 'minecraft:item/generated',
-            'textures': {'layer0': f'mcremix:item/{name}', 'layer1': f'mcremix:item/{name}_metal'}})
+    # the sand molds' models are gen_molds.py's (0.47.2: the molds are blocks)
 
 # what each metal's ingot, nugget, block, sheet, raw ore and crushed ore are called, as tags or items; None where
 # there is none. The crucible melts them all, an ingot's worth (90 mB) apiece, a block's nine
@@ -5273,14 +5231,16 @@ def fluid_lang():
         'item.mcremix.unfired_crucible': 'Unfired Crucible',
         'item.mcremix.unfired_crucible.tooltip.summary': 'Clay shaped into a pot. Fire it _Hot_ in a furnace for a '
                                                          '_Crucible_.',
-        'item.mcremix.sand_ingot_mold': 'Sand Ingot Mold',
-        'item.mcremix.sand_ingot_mold.tooltip.summary': (
-            'Sand rammed round an ingot, or a brick, by a _Mechanical Press_ in a basin. Under a crucible\'s stream '
-            'it takes _90 mB_ of metal; full, it _sets_, and an _ingot_ breaks out of the sand.'),
-        'item.mcremix.sand_block_mold': 'Sand Block Mold',
-        'item.mcremix.sand_block_mold.tooltip.summary': (
-            'Sand rammed round a block by a _Mechanical Press_ in a basin. Under a crucible\'s stream it takes '
-            '_810 mB_ of metal; full, it _sets_, and a _block_ breaks out of the sand.'),
+        'block.mcremix.sand_ingot_mold': 'Sand Ingot Mold',
+        'block.mcremix.sand_ingot_mold.tooltip.summary': (
+            'Sand rammed round an ingot, or a brick, by a _Mechanical Press_ in a basin. Set it down, or on a depot '
+            'or belt, under a crucible\'s stream: it takes _90 mB_ of metal; full, it _sets_, and an _ingot_ breaks '
+            'out of the sand.'),
+        'block.mcremix.sand_block_mold': 'Sand Block Mold',
+        'block.mcremix.sand_block_mold.tooltip.summary': (
+            'Sand rammed round a block by a _Mechanical Press_ in a basin. Set it down, or on a depot or belt, under '
+            'a crucible\'s stream: it takes _810 mB_ of metal; full, it _sets_, and a _block_ breaks out of the '
+            'sand.'),
         'mcremix.mold.empty': 'Empty: takes %s mB',
         'mcremix.mold.holds': 'Holds %s of %s mB of %s',
         'mcremix.mold.setting': 'Full of %s, setting',
@@ -9706,6 +9666,9 @@ if __name__ == '__main__':
     # the rocket and the moon (0.46.0) add to the text and tags written above
     import gen_rocket
     gen_rocket.run(sys.modules[__name__])
+
+    import gen_molds
+    gen_molds.run(sys.modules[__name__])
     # the off-roader (0.48.0) adds to the text and tags written above
     import gen_car
     gen_car.run(sys.modules[__name__])

@@ -371,8 +371,8 @@ c.q('crucible', 0, 0, 'The Crucible', 'Melting by the heat below', [
 ], [item('mcremix:crucible')], deps=['hearth:hot'])
 c.q('molds', 1, 0, 'Pouring', 'Tip it into sand', [
 	"Turn the crucible's shaft to tip it. It pours whatever rises over the lip onto what's in front: a Sand Mold "
-	"on a depot or belt, a tank, another crucible, or the floor, where it spills and sets as rough metal. Aim "
-	"carefully.",
+	"set down or on a depot or belt, a tank, another crucible, or the floor, where it spills and sets as rough "
+	"metal. Aim carefully.",
 	"A press in a basin rams sand round an ingot or block to make a mold. A full mold sets in two seconds and "
 	"the casting breaks out.",
 	"@JEI: the Casting tab. Ponder: the crucible.",
@@ -940,15 +940,15 @@ c.q('lox', 0, 0, 'Liquid Oxygen', 'Most of a rocket', [
 	"A rocket is mostly fuel at lift-off, and most of its fuel is liquid oxygen, so give the plant a head start.",
 ], [item('mcremix:liquid_oxygen_bucket')], deps=['liquid_air:air_column'])
 c.q('engine', 1, -1, 'Rocket Engine', 'Lit by a spark plug', [
-	"Two pumps feed a copper chamber over a steel bell, between four fins, and a spark plug lights it. Mechanical "
+	"Two pumps feed a titanium chamber over a steel bell, between four fins, and a spark plug lights it. Mechanical "
 	"Crafters put it together, as they do every part of a rocket.",
 ], [item('mcremix:rocket_engine')], deps=['titanium:titanium', 'electricity:spark_plug'])
 c.q('tanks', 1, 0, 'Fuel Tanks', 'Two of oxygen to one of kerosene', [
-	"Kerosene rides in copper, liquid oxygen in aluminium, which the cold doesn't crack. The engine burns nearly two "
+	"Kerosene rides in titanium, liquid oxygen in aluminium, which the cold doesn't crack. The engine burns nearly two "
 	"parts oxygen to one, so stack about two oxygen tanks to each kerosene tank: the wrong mix leaves fuel unburnt.",
 ], [item('mcremix:rocket_kerosene_tank'), item('mcremix:rocket_oxygen_tank')], deps=['lox', 'crude_oil:cuts'])
 c.q('nose', 1, 1, 'Rocket Nose', 'It does the sums', [
-	"A cabin for three under a copper cone. It weighs the whole rocket against the engine's thrust and works out "
+	"A cabin for three under a titanium cone. It weighs the whole rocket against the engine's thrust and works out "
 	"how far the fuel aboard will take it.",
 	"Reaching the moon takes 4,500 m/s, coming home 1,200, so a rocket that comes back is mostly fuel. Cargo "
 	"weighs too: 10 kg an item.",

@@ -5259,3 +5259,102 @@ engine put out by the nose broken or the engine cut off in the count; a whole fl
 after lift-off, with 6,058 mB of kerosene and 3,796 of liquid oxygen left in its tanks, the lowest kept fullest, its
 husk crew seated, its diamonds in the hold and a stowaway with no seat set down beside it; a rocket on the moon needing no pad; and
 the ground beside an arriving rocket found unloaded.
+
+## 68. A titanium rocket, painted as Create paints (0.47.1)
+
+Taran, 2026-11-29 14:13 UTC, after 0.47.0: "Can you make it use titanium? Get rid of the copper and give it textures
+that match Create's quality." Pictures went to Taran at 14:50 UTC (`design/rocket-0.47.1-looks/` in the shared folder).
+Built on 0.47.0; nothing but the look, three recipes and some text changes.
+
+**Titanium for copper.** Wherever the rocket was copper it is titanium: the kerosene tanks, the cabin and its hatch, the
+cone, the fins and the fuel line. The oxygen tanks stay aluminium, which keeps the two kinds of tank apart at a glance,
+and the bands, the fuel line's clamps and the tip stay brass. The fins' edges are lit titanium now, since brass along
+their stepped edges read as a saw. The recipes follow: the engine, the kerosene tank and the nose take titanium plates
+where they took copper (the engine took two titanium plates already). The Ponder scene and the quests say titanium (book
+`f98073172b93468d`, still 151 quests).
+
+**Painted as Create paints** (`tools/gen_rocket_looks.py`). 0.47.0's textures were smooth noise in each metal's colours;
+Create's are a few shades of each metal, picked pixel by pixel. Every rocket texture is painted that way now, with no
+noise:
+- each flat of a body is shaded as Create shades a face of its fluid tank (`STAVE`): a shade down at its edges and light
+  across its middle, a stave or two a shade less, so the octagon reads as a barrel's staves;
+- the kerosene tank is three titanium plates welded at two seams, each a dark groove over a lit row as the fluid
+  tank's bands are, with a rivet by each end;
+- the oxygen tank is polished aluminium with a bright streak and a ragged edge of frost at its foot, and no seams (as
+  Taran asked of aluminium in 0.36.3: "shiny, not bricks");
+- the hold is the item vault's navy with its iron bolts, its door framed in the vault's iron with a brass handle;
+- the engine bay is Create's industrial iron with three louvres and a rivet in each corner;
+- the bands are brass, lit along the top and in shadow along the foot, riveted every five pixels;
+- the cone is rings of titanium, each lit along its top, in place of staggered shingles, which read as bricks;
+- the portholes are dark glass with a glint in a raised brass rim; 0.47.0's were open, and the red seat behind one
+  showed as a red square. Seen from inside, the glass's face is turned away and not drawn, so the crew still see out.
+  The hatch is a door with a brass wheel and no porthole;
+- the bell's rings are lit along their tops and tinted by heat toward the throat: straw, bronze, purple, then blue;
+- the pad's plates are framed as Create frames its andesite casing and bolted at their corners, round an iron grate,
+  with a brass-rimmed fuel inlet in each side;
+- the seats are Create's own red seats (`create:block/seat/top_red` and `side_red`), backed on both sides.
+
+Titanium is the mod's warm grey in eight shades, about as far apart as the eight of Create's copper fluid tank, and
+darker than the aluminium. Measured over what is drawn, the titanium's spread (standard deviation over mean lightness)
+is 0.145 and its darkest 2% sit at 0.72 of its mean, against 0.161 and 0.74 for Create's fluid tank; the hold's spread
+is 0.20 (the vault's 0.35), the engine bay's 0.21 (industrial iron's 0.25) and the pad's 0.20 (andesite casing's 0.29).
+
+**Slanted faces shaded by hand.** A face of an element turned 45 degrees lies halfway between two of the directions
+Minecraft shades by (0.8 for north and south, 0.6 for east and west), and `FaceBakery.calculateFacing` picks one by
+rounding, so in 0.47.0 one ring of the cone came out darker than the others. Such elements now have `shade: false`
+and a Forge face colour of `FFB3B3B3` (0.7), the same on every one. Item models take it off again (`untinted`), since an
+item in a slot is lit by its faces' own directions.
+
+**Tests.** No test changed for the look: 576 of 576 plain, 583 of 583 with companions and 576 of 576 with FTB Quests.
+One run with companions failed `aFurnaceGoingOutOnTheMoonKeepsItsFuelsHeat` (0.46.1), which checked a furnace on the
+moon after a fixed 10 ticks while the moon chunk it had just forced was not ticking yet; it now waits for the furnace to
+go out (`succeedWhen`, up to 100 ticks), as the moon's water test does.
+
+## 69. Sand molds as blocks (0.47.2)
+
+Taran, 2026-11-29 15:43 UTC: "Can you make the sand block mold and the sand ingot mold 3d blocks instead of items?"
+Built on 0.47.1. The two molds are blocks now, with their items the blocks' own; everything a mold did as an item it
+still does.
+
+**The blocks** (`SandMoldBlock`, `SandMoldBlockEntity`). A mold is rammed sand with its pattern's hollow sunk in the
+top and a runner cut through its front wall from the edge to the hollow, as a foundry's molds have, for the crucible's
+stream to fall in. The ingot mold is 12 by 16 pixels and 6 high, its hollow 6 by 9 and 3 deep; the block mold is a full
+block 14 high, its hollow 10 by 10 and 10 deep. Their shapes are the sand alone, hollow and runner cut out, and a wrench
+turns them. They are mined with a shovel and come away whole with the metal in them (the loot table copies `Metal`,
+`Amount` and `Cooling` from the block entity), so an empty one still stacks with new ones. Set down, a mold holding
+metal keeps it, setting or not.
+
+**Under the stream.** The stream leaves the lip just in front of the crucible, so it lands at the edge of the block in
+front. A mold set there, or below it as far as a stream falls (`CrucibleBlockEntity.MAX_FALL`), turns its runner to
+the crucible, whichever way its setter faced; with no crucible about, its runner faces where the setter looked. The
+stream falls onto the runner's floor rather than the mold's top (onto its rim if it was wrenched round), and the mold
+takes the metal through its top as a tank would: one metal, until full, and nothing from its sides. Full, it steams for two seconds as the metal sets, then
+the sand falls away with a hiss and leaves the casting and the sand it was rammed from (an ingot and one sand, or a
+block and four) lying where it stood. On a depot or belt, in the hand and as a dropped item it works as before.
+
+**What is drawn.** `SandMoldRenderer` draws the metal, molten and glowing, up the hollow as it fills; while metal is
+coming in (for half a second after the last of it) a skin of it runs along the runner, and once the hollow is full to
+the runner's floor the runner fills too. As an item the mold is its block, at half a block on a depot or belt (Create
+draws items there at half their fixed size); a filled one shows a glowing face of metal in its hollow and runner, in the
+metal's colour, as the flat item's metal did.
+
+**Textures** (`tools/gen_molds.py`, called by `gen_assets.py` after the rocket). Vanilla's sand, packed: each pixel's
+lightness drawn toward the mean (to 0.75 of its distance from it, or 0.45 inside), then darkened to 0.92 of itself (0.84
+inside, where the pattern pressed the sand and the light reaches less). Darkened as it is, sand goes olive, so its yellow
+is let down a little and it is warmed toward brown, as damp sand is. The four item textures of the flat molds are gone.
+
+**Elsewhere.** JEI's casting page draws the mold set down under a tipped crucible, full, with the stream falling into
+its runner. The crucible's Ponder scene (still listed under both molds), the molds' tooltips, JEI's how-to and the
+casting quest say a mold can be set down (book `32d74132a62ef4f6`, still 151 quests). The molds now sit after the
+crucible in the creative tab. Their names and tooltips moved to `block.mcremix.*` keys, as a block's item has them.
+
+**Tests** (`SandMoldTests`, 2 new). A mold set down in front of a crucible by a player looking across it turns its
+runner to the crucible; tipped, the crucible pours 90 mB of copper into the runner, the mold fills and sets, and an
+ingot and a sand are left where it stood. A block mold takes 405 mB of tin from above, refuses water, lead and anything
+from its side, keeps the tin through a reload and being mined, and set down again by a player looking south (no crucible
+about) faces south; topped up, it sets and leaves a block of tin and four sand. The crucible's and tin's tests now take
+the molds from `ModBlocks`. With two tests more, every test's place moved, and in the run with companions
+`nothingSetDownBurningOnTheMoonStaysLit` (0.46.1) failed: its jack o'lantern, set down near the edge of the moon chunk
+the test had loaded, looked about it for a golem's iron into the next chunk, not loaded yet, and vanilla's check threw
+(`CarvedPumpkinBlock`'s pattern takes a block in an unloaded chunk as null). The moon tests now load the chunks round
+their own at once (`MoonTests.above`). 578 of 578 plain, 585 of 585 with companions and 578 of 578 with FTB Quests.

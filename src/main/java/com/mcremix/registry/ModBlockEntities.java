@@ -21,6 +21,7 @@ import com.mcremix.arcfurnace.ArcFurnaceBlockEntity;
 import com.mcremix.bellows.BellowsBlockEntity;
 import com.mcremix.client.BellowsRenderer;
 import com.mcremix.client.CrucibleRenderer;
+import com.mcremix.client.SandMoldRenderer;
 import com.mcremix.client.EncasedPartRenderer;
 import com.mcremix.client.EncasedPartVisual;
 import com.mcremix.client.GlassPipeRenderer;
@@ -40,6 +41,7 @@ import com.mcremix.client.TieredSplitShaftRenderer;
 import com.mcremix.client.TieredSplitShaftVisual;
 import com.mcremix.client.VatMixerRenderer;
 import com.mcremix.crucible.CrucibleBlockEntity;
+import com.mcremix.crucible.SandMoldBlockEntity;
 import com.mcremix.electrolysis.ElectrolyserBlockEntity;
 import com.mcremix.electrolysis.VatMixerBlockEntity;
 import com.mcremix.fluids.AluminiumTankBlockEntity;
@@ -339,6 +341,13 @@ public class ModBlockEntities {
 		.blockEntity("crucible", CrucibleBlockEntity::new)
 		.validBlocks(ModBlocks.CRUCIBLE)
 		.renderer(() -> CrucibleRenderer::new)
+		.register();
+
+	/** What a sand mold set down holds; its metal is drawn in its hollow. */
+	public static final BlockEntityEntry<SandMoldBlockEntity> SAND_MOLD = REGISTRATE
+		.blockEntity("sand_mold", SandMoldBlockEntity::new)
+		.validBlocks(ModBlocks.SAND_INGOT_MOLD, ModBlocks.SAND_BLOCK_MOLD)
+		.renderer(() -> SandMoldRenderer::new)
 		.register();
 
 	/** How much metal a block of rough metal holds. */
