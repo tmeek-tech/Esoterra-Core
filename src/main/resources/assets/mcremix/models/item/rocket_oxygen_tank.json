@@ -1,0 +1,124 @@
+{
+  "parent": "mcremix:block/rocket/oxygen_tank",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        -1.663,
+        -0.96
+      ],
+      "scale": [
+        0.24,
+        0.24,
+        0.24
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        -1.536,
+        -0.0
+      ],
+      "scale": [
+        0.192,
+        0.192,
+        0.192
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2.232,
+        -0.0
+      ],
+      "scale": [
+        0.096,
+        0.096,
+        0.096
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.202,
+        -1.113
+      ],
+      "scale": [
+        0.144,
+        0.144,
+        0.144
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.202,
+        -1.113
+      ],
+      "scale": [
+        0.144,
+        0.144,
+        0.144
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        -1.229,
+        -0.0
+      ],
+      "scale": [
+        0.1536,
+        0.1536,
+        0.1536
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -1.229,
+        -0.0
+      ],
+      "scale": [
+        0.1536,
+        0.1536,
+        0.1536
+      ]
+    }
+  }
+}

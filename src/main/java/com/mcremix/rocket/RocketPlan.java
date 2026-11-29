@@ -1,12 +1,15 @@
 package com.mcremix.rocket;
 
 /**
- * The rocket's sums, the same for the Flight Computer's forecast and for the flight itself, so a rocket the computer
- * passes makes the trip: a block is a metre and a tick a twentieth of a second.
+ * The rocket's sums, the same for its nose's forecast and for the flight itself, so a rocket the nose passes makes the
+ * trip: a block is a metre and a tick a twentieth of a second.
  * <ul>
- * <li>Each Rocket Engine pushes {@link #THRUST} newtons at full power and burns kerosene and liquid oxygen at
+ * <li>The engine section pushes {@link #THRUST} newtons at full power and burns kerosene and liquid oxygen at
  * {@link #MIXTURE} parts oxygen to one of kerosene by mass, {@link #KEROSENE_PER_TICK} and {@link #OXYGEN_PER_TICK} mB
  * a tick, giving the rocket {@link #EXHAUST_SPEED} m/s for every kilogram it throws out.</li>
+ * <li>Each section weighs what it is made of, empty ({@link #ENGINE_MASS} and the rest), and each tank holds
+ * {@link #TANK_CAPACITY} mB, about what a tank three blocks across and two tall really would: so nearly two oxygen
+ * tanks burn with each kerosene tank (0.47.0).</li>
  * <li>A trip ({@link Route}) climbs straight up on full power to the edge of space, crosses out of sight, and comes down
  * {@link #ARRIVAL_HEIGHT} blocks over the far ground, braking on its engines to land. The crossing spends whatever the
  * trip's delta-v leaves after the climb and an allowance for the landing.</li>
@@ -16,8 +19,8 @@ package com.mcremix.rocket;
 public final class RocketPlan {
 	public static final double DT = 0.05;
 
-	/** One engine's thrust at full power, in newtons. */
-	public static final double THRUST = 600_000;
+	/** The engine section's thrust at full power, in newtons. */
+	public static final double THRUST = 1_500_000;
 	/** Exhaust speed, m/s: a kerosene and oxygen engine's, near enough. */
 	public static final double EXHAUST_SPEED = 2_900;
 	/** Kilograms of propellant one engine burns a second at full power. */
@@ -26,13 +29,26 @@ public final class RocketPlan {
 	public static final double MIXTURE = 2.56;
 	/** Kilograms in a mB: the mod's kerosene and liquid oxygen. */
 	public static final double KEROSENE_DENSITY = 0.800, OXYGEN_DENSITY = 1.141;
-	/** mB one engine burns a tick at full power: about 3.6 of kerosene and 6.5 of liquid oxygen. */
+	/** mB the engine burns a tick at full power: about 9.1 of kerosene and 16.3 of liquid oxygen. */
 	public static final double KEROSENE_PER_TICK = MASS_FLOW * DT / (1 + MIXTURE) / KEROSENE_DENSITY;
 	public static final double OXYGEN_PER_TICK = MASS_FLOW * DT * MIXTURE / (1 + MIXTURE) / OXYGEN_DENSITY;
 
 	public static final double EARTH_G = 9.81, MOON_G = 1.62;
-	/** Delta-v for the whole trip from launch to landing, scaled down from the real 15 km/s so one stage can do it. */
-	public static final double TO_MOON = 6_000, TO_EARTH = 1_500;
+	/**
+	 * Delta-v for the whole trip from launch to landing, scaled down from the real 15 km/s so one stage can do it, and so
+	 * a rocket of five tanks flies there and back (0.47.0: 4,500 and 1,200, from 6,000 and 1,500, as tanks of a true size
+	 * would otherwise stand twenty blocks tall).
+	 */
+	public static final double TO_MOON = 4_500, TO_EARTH = 1_200;
+
+	/** mB of kerosene or of liquid oxygen a tank section holds. */
+	public static final int TANK_CAPACITY = 12_000;
+	/** Kilograms the sections weigh empty: the engine with its fins, a tank, a cargo hold, the nose and its seats. */
+	public static final double ENGINE_MASS = 1_200, TANK_MASS = 350, CARGO_MASS = 500, NOSE_MASS = 1_000;
+	/** Kilograms an item in a cargo hold weighs, and a rider. */
+	public static final double ITEM_MASS = 10, RIDER_MASS = 100;
+	/** The nose seats three, as Apollo's capsule did; a cargo hold holds as much as a double chest. */
+	public static final int NOSE_SEATS = 3, CARGO_SLOTS = 54;
 	/** Where the climb ends and the crossing begins. */
 	public static final double EARTH_EDGE = 1_000, MOON_EDGE = 500;
 	/** The crossing hands the rocket over this far above the ground it lands on, falling this fast. */

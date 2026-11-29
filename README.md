@@ -462,13 +462,17 @@ lanterns), weeps a little in hot sun. **Argon tubes** glow violet on a Power Gri
 end. A Spout soaks bare timber in creosote from the glass lab's still (250 mB a stripped log, 100 a plank) into
 creosote timber; argon tubes are creative only until argon can be made.
 
-**The rocket and the moon.** Glue a **Rocket Engine**, tanks of kerosene and **liquid oxygen** (liquefied from the air
-column's oxygen, as liquid air is), a Create seat and a **Flight Computer** together, sit in and use the computer: it
-counts down ten seconds, lights the engines at three and lifts off at zero. Goggles on the computer say whether the
-rocket can make the trip and what's stopping it. It weighs every block, gives each engine 600 kN of thrust and works
-out what the fuel aboard is worth against the 6,000 m/s the moon takes (1,500 home), so build light: one engine and
-about 26 buckets of fuel take a small rocket there and back. It climbs until the sky goes black, crosses over and lands
-on its engines over the same spot, turning back into blocks. Launch from stone, concrete or steel: the exhaust scorches
+**The rocket and the moon.** A rocket is built of sections three blocks across, each placed and broken whole and
+stacked square on the one under it: a **Launch Pad**, a **Rocket Engine** standing on its fins, **Rocket Kerosene
+Tanks** and **Rocket Oxygen Tanks** (liquid oxygen is liquefied from the air column's oxygen, as liquid air is), a
+**Rocket Cargo Hold** that holds a double chest, and a **Rocket Nose** with three seats in its cabin. Pipes into the pad
+fill the tanks, the lowest first, and about two oxygen tanks burn with each kerosene tank. Use the rocket to climb
+aboard, then use it from your seat (or power the pad) to start the count: ten seconds, the engine lit at three, lift-off
+at zero. Goggles on any part say whether it can make the trip and what's stopping it. It weighs each section and what
+it holds, gives the engine 1,500 kN of thrust and works out what the fuel aboard is worth against the 4,500 m/s the moon
+takes (1,200 home): an engine, two kerosene tanks, three oxygen tanks, a hold and the nose go there and back. It climbs
+until the sky goes black, crosses over and lands on its fins over the same spot, turning back into blocks with what is
+left of its fuel in its tanks. Launch from stone, concrete or steel: the exhaust scorches
 grass and sets wood alight. The **moon** is a world of its own, reached only by rocket: bright anorthosite highlands and
 dark basalt plains, craters with ice in the oldest floors, footprints in the dust, and Earth hanging in a black sky
 through its phases. Things fall at a sixth of Earth's gravity and you jump three times as high. There's no air, so wear
@@ -501,7 +505,7 @@ Cooler, the Radiator and warm water, cold water, coolant, hot coolant and liquid
 cold.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 149 quests in 16 chapters, from the first fire to the moon, with
+time it starts, unless a book is already there: 151 quests in 16 chapters, from the first fire to the moon, with
 the ruins and the decor blocks as side roads. Each quest names a goal, an item in hand or a block seen working, and
 explains why it matters and the rule behind it, pointing to JEI and Ponder for the rest. It never gives a layout or a
 recipe, so how each step is built is yours to work out. Quests give no rewards, and every quest shows from the start,
@@ -625,7 +629,7 @@ src/main/java/com/mcremix/
   ores/         The real minerals, their ore blocks in every rock, and the ore bodies laid out by geology
   metals/       Bronze tools (tin, lead, bronze and solder themselves are in registry/ModMetals)
   battery/      The sodium-sulfur and lead-acid batteries
-  rocket/       The Rocket Engine and Flight Computer, the rocket's mass, sums, checks and flight, and its exhaust
+  rocket/       The rocket's sections and stack, its sums, checks and flight, and its exhaust
   moon/         The moon: its terrain, regolith, gravity, air, fire and backtank filling
   ponder/       Ponder scenes and plugin
   client/       Renderers, Flywheel visuals, partial models, bellows particles and sounds, the moon's sky and air bar

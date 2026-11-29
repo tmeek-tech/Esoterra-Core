@@ -19,11 +19,11 @@
     }
   },
   "pattern": [
-    " S ",
-    "CPC",
-    "CCC",
-    "TET",
-    "E E"
+    "  S  ",
+    " CPC ",
+    "CCPCC",
+    " TET ",
+    "C E C"
   ],
   "result": {
     "item": "mcremix:rocket_engine"

@@ -8,26 +8,34 @@ import com.simibubi.create.content.contraptions.TranslatingContraption;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 
 /**
- * A rocket as a contraption: everything glued to its Flight Computer, which rides along too (unlike a bearing, it is
- * part of what moves). Its blocks are found with Create's own search, so super glue, chassis, seats and storage all work
- * as on any contraption. The same search, never removing anything, is how the Flight Computer sizes up the rocket for
- * its goggles and launch checks.
+ * A rocket as a contraption (0.47.0): the sections of its stack, without its pad, anchored at the lowest north-west
+ * corner of its engine. What its tanks and hold hold goes with their blocks, and its nose's seats are its seats.
  */
 public class RocketContraption extends TranslatingContraption {
 	@Override
 	public boolean assemble(Level level, BlockPos pos) throws AssemblyException {
-		if (!searchMovedStructure(level, pos, null))
-			return false;
-		startMoving(level);
-		return !blocks.isEmpty();
+		return assemble(level, RocketStack.of(level, pos));
 	}
 
-	/** The Flight Computer goes with the rocket. */
-	@Override
-	protected boolean isAnchoringBlockAt(BlockPos pos) {
-		return false;
+	public boolean assemble(Level level, RocketStack stack) throws AssemblyException {
+		RocketStack.Section bottom = stack.bottom();
+		if (bottom == null)
+			return false;
+		anchor = bottom.origin();
+		bounds = new AABB(BlockPos.ZERO);
+		for (RocketStack.Section section : stack.sections)
+			for (BlockPos part : section.parts())
+				if (level.getBlockState(part).getBlock() instanceof RocketSectionBlock)
+					addBlock(level, part, capture(level, part));
+		RocketStack.Section nose = stack.nose();
+		if (nose != null)
+			for (BlockPos seat : RocketSection.seats(nose.facing()))
+				getSeats().add(toLocalPos(nose.origin().offset(seat)));
+		startMoving(level);
+		return !blocks.isEmpty();
 	}
 
 	@Override

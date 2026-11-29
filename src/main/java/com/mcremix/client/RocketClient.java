@@ -7,8 +7,8 @@ import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 
 import com.mcremix.moon.Moon;
-import com.mcremix.rocket.FlightComputerBlockEntity;
 import com.mcremix.rocket.RocketEntity;
+import com.mcremix.rocket.RocketNoseBlockEntity;
 import com.mcremix.rocket.RocketSurvey;
 
 import net.minecraft.client.Minecraft;
@@ -34,7 +34,7 @@ import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
  */
 public final class RocketClient {
 	/**
-	 * The roar playing for each rocket and each counting Flight Computer. A roar holds on to what it follows, so stopped
+	 * The roar playing for each rocket and each counting nose. A roar holds on to what it follows, so stopped
 	 * ones are let go as new ones start, and all of them when the world is left ({@link #forget}).
 	 */
 	private static final Map<Object, RocketSound> SOUNDS = new HashMap<>();
@@ -70,23 +70,23 @@ public final class RocketClient {
 			plume(level, mouth, throttle, air);
 	}
 
-	/** The engines lit on the pad, from three seconds before lift-off: their flames grow as they spool up. */
-	public static void computerTick(FlightComputerBlockEntity computer) {
-		int countdown = computer.countdown();
-		RocketSurvey survey = computer.survey();
-		if (countdown < 0 || countdown > FlightComputerBlockEntity.IGNITION || survey == null)
+	/** The engine lit on the pad, from three seconds before lift-off: its flame grows as it spools up. */
+	public static void noseTick(RocketNoseBlockEntity nose) {
+		int countdown = nose.countdown();
+		RocketSurvey survey = nose.survey();
+		if (countdown < 0 || countdown > RocketNoseBlockEntity.IGNITION || survey == null || survey.nozzles.isEmpty())
 			return;
-		Level level = computer.getLevel();
-		Vec3 at = Vec3.atCenterOf(computer.getBlockPos());
-		sound(computer, () -> at, () -> spool(computer), () -> !computer.isRemoved() && computer.countdown() >= 0);
+		Level level = nose.getLevel();
+		Vec3 at = Vec3.atCenterOf(survey.nozzles.get(0));
+		sound(nose, () -> at, () -> spool(nose), () -> !nose.isRemoved() && nose.countdown() >= 0);
 		boolean air = level != null && !Moon.isAirless(level);
 		for (BlockPos nozzle : survey.nozzles)
-			plume(level, Vec3.atBottomCenterOf(nozzle), spool(computer), air);
+			plume(level, Vec3.atBottomCenterOf(nozzle), spool(nose), air);
 	}
 
-	/** How far the engines on the pad have spooled up: a third at ignition, all the way at lift-off. */
-	private static float spool(FlightComputerBlockEntity computer) {
-		return 0.3f + 0.7f * (1 - Math.max(0, computer.countdown()) / (float) FlightComputerBlockEntity.IGNITION);
+	/** How far the engine on the pad has spooled up: a third at ignition, all the way at lift-off. */
+	private static float spool(RocketNoseBlockEntity nose) {
+		return 0.3f + 0.7f * (1 - Math.max(0, nose.countdown()) / (float) RocketNoseBlockEntity.IGNITION);
 	}
 
 	private static void sound(Object source, Supplier<Vec3> where, DoubleSupplier loudness, BooleanSupplier alive) {

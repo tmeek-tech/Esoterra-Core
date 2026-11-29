@@ -1,0 +1,90 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "part": "0|1|2|3|4|5|6|7|8|9|10|11|12|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|32|33|34|35|36|37|38|39|40|41|42|43|44"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/nose_part"
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/nose"
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/nose",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/nose",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/nose",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/nose_tip"
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/nose_tip",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/nose_tip",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/nose_tip",
+        "y": 270
+      }
+    }
+  ]
+}
