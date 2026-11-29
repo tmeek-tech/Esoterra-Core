@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcremix:block/flight_computer"
+    },
+    "facing=east": {
+      "model": "mcremix:block/flight_computer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mcremix:block/flight_computer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mcremix:block/flight_computer",
+      "y": 270
+    }
+  }
+}

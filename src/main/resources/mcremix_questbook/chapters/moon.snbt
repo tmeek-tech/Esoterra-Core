@@ -1,0 +1,192 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "moon"
+	group: ""
+	icon: "mcremix:rocket_engine"
+	id: "17CEC49D482D3D41"
+	images: [ ]
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"4A92C81CCC100231"
+			]
+			description: [
+				"The liquefier takes the air column's oxygen as it takes air: squeezed, chilled and let through the Expansion Valve, a fifth of it comes out liquid. It cracks steel and iron, as liquid air does."
+				""
+				"A rocket is mostly fuel at lift-off, and most of its fuel is liquid oxygen, so give the plant a head start."
+			]
+			id: "34AEA39C3F5BFEAF"
+			rewards: [ ]
+			subtitle: "Most of a rocket"
+			tasks: [
+				{
+					id: "69776F39950DEBFA"
+					item: "mcremix:liquid_oxygen_bucket"
+					type: "item"
+				}
+			]
+			title: "Liquid Oxygen"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"26629077D11A6817"
+				"53D6AD1F23844450"
+			]
+			description: [
+				"A copper chamber with a pump to feed it and a spark plug to light it, over a steel bell with a titanium throat. Mechanical Crafters put it together."
+				""
+				"Launch from stone, concrete or steel: the exhaust scorches grass to dirt and sets wood alight."
+			]
+			id: "6C2E99F90EB05A4C"
+			rewards: [ ]
+			subtitle: "Lit by a spark plug"
+			tasks: [
+				{
+					id: "5B49C1B5440E5826"
+					item: "mcremix:rocket_engine"
+					type: "item"
+				}
+			]
+			title: "Rocket Engine"
+			x: 1.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"4DB31E8809C122B4"
+				"29CC8F5AB0429C0C"
+				"22308AEB6DC1499F"
+			]
+			description: [
+				"It weighs every block glued to it against the engines' thrust, and works out how far the fuel on board will take it."
+				""
+				"Reaching the moon takes 6,000 m/s, coming home 1,500, so a rocket that comes back is nearly all fuel. Build light: a block of iron weighs nearly 8 tonnes."
+			]
+			id: "4F9F7E86EF7D4B59"
+			rewards: [ ]
+			subtitle: "It does the sums"
+			tasks: [
+				{
+					id: "0ABA59797C7F5230"
+					item: "mcremix:flight_computer"
+					type: "item"
+				}
+			]
+			title: "Flight Computer"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"4A92C81CCC100231"
+			]
+			description: [
+				"Create's diving helmet breathes from a backtank on the moon as it does under water, but there's no air to top it up from. A Spout fills one with oxygen or air on a depot or belt: a bucket is a full load, fifteen minutes of breath."
+				""
+				"Nothing burns there either, so bring glowstone or lamps, not torches."
+			]
+			icon: "create:copper_backtank"
+			id: "2572C9F375A2AA39"
+			rewards: [ ]
+			subtitle: "There's none up there"
+			tasks: [
+				{
+					id: "5C55E9E8A0F68770"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Bring Air"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"34AEA39C3F5BFEAF"
+				"6C2E99F90EB05A4C"
+				"4F9F7E86EF7D4B59"
+				"2572C9F375A2AA39"
+				"695A658C30C5B030"
+			]
+			description: [
+				"Glue it all together, sit in and start the countdown. The rocket climbs until the sky goes black, crosses over and comes down on its engines, over the spot it left from."
+				""
+				"Up there you fall six times slower and jump three times as high."
+				""
+				"&7Ponder: the Rocket Engine.&r"
+			]
+			id: "2A4BD427D5333ADB"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Ten, nine, eight..."
+			tasks: [
+				{
+					dimension: "mcremix:moon"
+					icon: "mcremix:regolith"
+					id: "1EE3941997038120"
+					title: "Reach the moon"
+					type: "dimension"
+				}
+			]
+			title: "To the Moon"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2A4BD427D5333ADB"
+			]
+			description: [
+				"The highlands are white anorthosite. The plains are basalt under darker dust, with ilmenite a few blocks down, where on Earth it lies deep. The oldest, deepest craters keep ice in their floors, the moon's only water."
+			]
+			id: "628BC5128776B07B"
+			rewards: [ ]
+			subtitle: "Bright highlands, dark plains"
+			tasks: [
+				{
+					id: "06C731E9ACA9F04E"
+					item: "mcremix:cobbled_anorthosite"
+					type: "item"
+				}
+			]
+			title: "Moon Rock"
+			x: 5.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"2A4BD427D5333ADB"
+			]
+			description: [
+				"The rocket lands as blocks, so going home is the same again: sit in and count down. Nothing on the moon makes kerosene, so the fuel home rides out in the tanks."
+				""
+				"It comes down where it left from, back on its pad if nothing's been built there since."
+			]
+			id: "511665CF7F2F63B5"
+			rewards: [ ]
+			subtitle: "A quarter of the way out"
+			tasks: [
+				{
+					dimension: "minecraft:overworld"
+					icon: "minecraft:grass_block"
+					id: "358D56E87642F8EE"
+					title: "Get back to Earth"
+					type: "dimension"
+				}
+			]
+			title: "The Way Home"
+			x: 5.25d
+			y: 1.75d
+		}
+	]
+	subtitle: [
+		"Up, across and down again"
+	]
+	title: "The Moon"
+}

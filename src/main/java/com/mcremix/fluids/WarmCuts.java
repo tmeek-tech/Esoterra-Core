@@ -42,6 +42,7 @@ public final class WarmCuts {
 		// squeezed gases (stage 4), which only coolant chills cold enough
 		squeezed(Chemical.COMPRESSED_AIR, Chemical.HOT_COMPRESSED_AIR);
 		squeezed(Chemical.COMPRESSED_NITROGEN, Chemical.HOT_COMPRESSED_NITROGEN);
+		squeezed(Chemical.COMPRESSED_OXYGEN, Chemical.HOT_COMPRESSED_OXYGEN);
 	}
 
 	private static void squeezed(Chemical plain, Chemical warm) {

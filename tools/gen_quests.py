@@ -88,6 +88,11 @@ def check(title='Got it'):
 	return {'type': 'checkmark', 'title': title}
 
 
+def dimension(dim, title, icon):
+	"""Be in this dimension: done the moment you arrive."""
+	return {'type': 'dimension', 'dimension': dim, 'title': title, 'icon': icon}
+
+
 # ---- chapters and quests
 
 CHAPTERS = []
@@ -921,6 +926,48 @@ c.q('lead_acid', 2, -1, 'Lead-Acid Battery', 'Twice a Battery, and it gasses', [
 	"once it's full: a Threshold Switch on it can stop the generator through a clutch.",
 	"@Goggles show its charge, and when it's gassing.",
 ], [item('mcremix:lead_acid_battery')], deps=['sulfuric', 'hearth:tin_lead'], optional=True)
+
+# ---------------------------------------------------------------- 16. The Moon
+c = Chapter('moon', 'The Moon', 'Up, across and down again', 'mcremix:rocket_engine')
+c.q('lox', 0, 0, 'Liquid Oxygen', 'Most of a rocket', [
+	"The liquefier takes the air column's oxygen as it takes air: squeezed, chilled and let through the Expansion "
+	"Valve, a fifth of it comes out liquid. It cracks steel and iron, as liquid air does.",
+	"A rocket is mostly fuel at lift-off, and most of its fuel is liquid oxygen, so give the plant a head start.",
+], [item('mcremix:liquid_oxygen_bucket')], deps=['liquid_air:air_column'])
+c.q('engine', 1, -1, 'Rocket Engine', 'Lit by a spark plug', [
+	"A copper chamber with a pump to feed it and a spark plug to light it, over a steel bell with a titanium "
+	"throat. Mechanical Crafters put it together.",
+	"Launch from stone, concrete or steel: the exhaust scorches grass to dirt and sets wood alight.",
+], [item('mcremix:rocket_engine')], deps=['titanium:titanium', 'electricity:spark_plug'])
+c.q('computer', 1, 1, 'Flight Computer', 'It does the sums', [
+	"It weighs every block glued to it against the engines' thrust, and works out how far the fuel on board will "
+	"take it.",
+	"Reaching the moon takes 6,000 m/s, coming home 1,500, so a rocket that comes back is nearly all fuel. Build "
+	"light: a block of iron weighs nearly 8 tonnes.",
+], [item('mcremix:flight_computer')], deps=['titanium:wafers', 'glass_lab:bakelite', 'steel_furnace:al_casing'])
+c.q('air', 2, 1, 'Bring Air', "There's none up there", [
+	"Create's diving helmet breathes from a backtank on the moon as it does under water, but there's no air to "
+	"top it up from. A Spout fills one with oxygen or air on a depot or belt: a bucket is a full load, fifteen "
+	"minutes of breath.",
+	"Nothing burns there either, so bring glowstone or lamps, not torches.",
+], [check()], deps=['liquid_air:air_column'], icon='create:copper_backtank')
+c.q('launch', 2, 0, 'To the Moon', 'Ten, nine, eight...', [
+	"Glue it all together, sit in and start the countdown. The rocket climbs until the sky goes black, crosses "
+	"over and comes down on its engines, over the spot it left from.",
+	"Up there you fall six times slower and jump three times as high.",
+	"@Ponder: the Rocket Engine.",
+], [dimension('mcremix:moon', 'Reach the moon', 'mcremix:regolith')],
+	deps=['lox', 'engine', 'computer', 'air', 'crude_oil:cuts'], **MILESTONE)
+c.q('rock', 3, -1, 'Moon Rock', 'Bright highlands, dark plains', [
+	"The highlands are white anorthosite. The plains are basalt under darker dust, with ilmenite a few blocks "
+	"down, where on Earth it lies deep. The oldest, deepest craters keep ice in their floors, the moon's only "
+	"water.",
+], [item('mcremix:cobbled_anorthosite')], deps=['launch'])
+c.q('home', 3, 1, 'The Way Home', 'A quarter of the way out', [
+	"The rocket lands as blocks, so going home is the same again: sit in and count down. Nothing on the moon "
+	"makes kerosene, so the fuel home rides out in the tanks.",
+	"It comes down where it left from, back on its pad if nothing's been built there since.",
+], [dimension('minecraft:overworld', 'Get back to Earth', 'minecraft:grass_block')], deps=['launch'])
 
 # ---------------------------------------------------------------- side roads
 c = Chapter('ruins', 'Ruins', 'The villages are empty', 'minecraft:mossy_cobblestone', side=True)

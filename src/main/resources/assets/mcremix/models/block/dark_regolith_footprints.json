@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "mcremix:block/dark_regolith_footprints",
+    "side": "mcremix:block/dark_regolith",
+    "bottom": "mcremix:block/dark_regolith"
+  }
+}

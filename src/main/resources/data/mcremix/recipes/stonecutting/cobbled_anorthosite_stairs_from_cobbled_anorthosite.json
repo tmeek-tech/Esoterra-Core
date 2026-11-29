@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "mcremix:cobbled_anorthosite"
+  },
+  "result": "mcremix:cobbled_anorthosite_stairs",
+  "count": 1
+}

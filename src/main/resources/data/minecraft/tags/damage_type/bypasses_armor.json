@@ -10,6 +10,7 @@
     "mcremix:nitrogen",
     "mcremix:argon",
     "mcremix:hydrogen_sulfide",
-    "mcremix:acid_fog"
+    "mcremix:acid_fog",
+    "mcremix:vacuum"
   ]
 }

@@ -97,9 +97,9 @@ public class ModFluids {
 					: chemical == Chemical.VINEGAR ? new VinegarBlock(source, p)
 					: chemical == Chemical.MOLTEN_SODIUM ? new SodiumBlock(source, p)
 					: chemical == Chemical.CRUDE_OIL ? new CrudeOilBlock(source, p)
-					// liquid air and liquid nitrogen boil away, into air and nitrogen, freezing what they touch
-					: chemical.cryogenic() ? new CryogenicLiquidBlock(source,
-						() -> (chemical == Chemical.LIQUID_NITROGEN ? Chemical.NITROGEN : Chemical.AIR).stack(1000), p)
+					// liquid air, nitrogen and oxygen boil away, into air, nitrogen and oxygen, freezing what they touch
+					: chemical.cryogenic() ? new CryogenicLiquidBlock(source, () -> boilsInto(chemical).stack(1000),
+						chemical != Chemical.LIQUID_OXYGEN, p)
 					: chemical.poursAs() != null ? new AmbientLiquidBlock(source, chemical.poursAs(), p)
 					: new LiquidBlock(source, p))
 			.initialProperties(() -> Blocks.WATER)
@@ -112,6 +112,15 @@ public class ModFluids {
 				.register();
 		self[0] = new Liquid(type, source, flowing, block, bucket);
 		return self[0];
+	}
+
+	/** The gas a cryogenic liquid boils into when it is poured out. */
+	private static Chemical boilsInto(Chemical liquid) {
+		return switch (liquid) {
+			case LIQUID_NITROGEN -> Chemical.NITROGEN;
+			case LIQUID_OXYGEN -> Chemical.OXYGEN;
+			default -> Chemical.AIR;
+		};
 	}
 
 	public static Liquid chemical(Chemical chemical) {

@@ -16,6 +16,8 @@
     "mcremix:gravel_bog_iron_ore",
     "mcremix:gravel_cassiterite_ore",
     "mcremix:sand_cassiterite_ore",
-    "mcremix:ilmenite_sand"
+    "mcremix:ilmenite_sand",
+    "mcremix:regolith",
+    "mcremix:dark_regolith"
   ]
 }

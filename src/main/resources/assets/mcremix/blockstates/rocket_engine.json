@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "half=lower,lit=false": {
+      "model": "mcremix:block/rocket_engine/nozzle"
+    },
+    "half=lower,lit=true": {
+      "model": "mcremix:block/rocket_engine/nozzle_lit"
+    },
+    "half=upper": {
+      "model": "mcremix:block/rocket_engine/chamber"
+    }
+  }
+}

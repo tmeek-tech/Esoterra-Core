@@ -601,6 +601,20 @@
     "mcremix:tin_block",
     "mcremix:lead_block",
     "mcremix:bronze_block",
-    "mcremix:lead_acid_battery"
+    "mcremix:lead_acid_battery",
+    "mcremix:anorthosite",
+    "mcremix:cobbled_anorthosite",
+    "mcremix:polished_anorthosite",
+    "mcremix:anorthosite_bricks",
+    "mcremix:cobbled_anorthosite_stairs",
+    "mcremix:polished_anorthosite_stairs",
+    "mcremix:anorthosite_brick_stairs",
+    "mcremix:cobbled_anorthosite_slab",
+    "mcremix:polished_anorthosite_slab",
+    "mcremix:anorthosite_brick_slab",
+    "mcremix:cobbled_anorthosite_wall",
+    "mcremix:anorthosite_brick_wall",
+    "mcremix:rocket_engine",
+    "mcremix:flight_computer"
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "mcremix:block/polished_anorthosite",
+    "top": "mcremix:block/polished_anorthosite",
+    "side": "mcremix:block/polished_anorthosite"
+  }
+}

@@ -17,6 +17,7 @@ import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
+import com.mcremix.moon.Moon;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -237,6 +238,8 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		HeatLevel below = HeatSources.heatBelow(level, worldPosition);
 		HeatLevel fireBelow = HeatSources.fireAt(level, worldPosition.below());
 
+		if (lit && !hasAir())
+			goOut();
 		if (lit) {
 			if (burnTime > 0) {
 				// bellows fanning the fire make it burn twice as fast
@@ -285,7 +288,15 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 
 	/** Whether a flame put to it now would light it. */
 	public boolean canLight() {
-		return !lit && hasFuelToLight();
+		return !lit && hasFuelToLight() && hasAir();
+	}
+
+	/**
+	 * Whether its fire has air to burn in: not on the moon (0.46.0), where a kiln won't light. A Steel Furnace can be
+	 * fed oxygen, so it lights there and goes out without it.
+	 */
+	protected boolean hasAir() {
+		return !Moon.isAirless(level);
 	}
 
 	/** Lights it, as flint and steel, a fire charge or a spark plug does; false if it is lit or has nothing to burn. */

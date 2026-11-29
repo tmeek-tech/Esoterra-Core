@@ -23,7 +23,9 @@ public final class Liquefying {
 
 	public static final List<Liquefied> ALL = List.of(
 		new Liquefied(Chemical.COMPRESSED_AIR, Chemical.LIQUID_AIR, Chemical.AIR),
-		new Liquefied(Chemical.COMPRESSED_NITROGEN, Chemical.LIQUID_NITROGEN, Chemical.NITROGEN));
+		new Liquefied(Chemical.COMPRESSED_NITROGEN, Chemical.LIQUID_NITROGEN, Chemical.NITROGEN),
+		// the rocket's oxidiser (0.46.0)
+		new Liquefied(Chemical.COMPRESSED_OXYGEN, Chemical.LIQUID_OXYGEN, Chemical.OXYGEN));
 
 	private Liquefying() {}
 

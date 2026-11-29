@@ -1,7 +1,10 @@
 {
   "formula": "O2",
   "fluids": [
-    "mcremix:oxygen"
+    "mcremix:oxygen",
+    "mcremix:hot_compressed_oxygen",
+    "mcremix:compressed_oxygen",
+    "mcremix:liquid_oxygen"
   ],
   "atoms": [
     {
