@@ -252,7 +252,7 @@ public class CarTests {
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 240)
 	public static void itClimbsABlockyHillWithoutRearingOver(GameTestHelper h) {
-		// up from a standstill: one up per two along, then a steep bit of one along, then onto the top (0.49.1: a wheel
+		// up from a standstill: one up per two along, then a steep bit of one along, then onto the top (0.50.1: a wheel
 		// off the ground kept pushing on its bump stop, and once the nose had reared the throttle flipped it over)
 		int[][] steps = { { 6, 7, 1 }, { 8, 8, 2 }, { 9, 15, 3 } };
 		for (int[] s : steps)

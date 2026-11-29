@@ -1,5 +1,5 @@
 """
-The off-roader's look (0.48.0; reworked in 0.49.1 to Taran's "make it look more fun, make the wheels bigger, and make
+The off-roader's look (0.48.0; reworked in 0.50.1 to Taran's "make it look more fun, make the wheels bigger, and make
 the front pixel art", and wheels "big enough that it doesn't look jarring for cars to roll up blocky hills"): its parts
 built from boxes and prisms in metres, every face packed into one texture at 16 texels a metre (a block's), and written
 as models/entity/offroader.json for CarModel.java to read and OffRoaderRenderer.java to place. gen_car.py calls run().

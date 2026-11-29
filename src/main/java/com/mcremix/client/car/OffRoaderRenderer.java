@@ -17,7 +17,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 
 /**
- * Draws an off-roader (0.48.0; two-block tyres set wide since 0.49.1) from the parts in {@link CarModel}: its chassis,
+ * Draws an off-roader (0.48.0; two-block tyres set wide since 0.50.1) from the parts in {@link CarModel}: its chassis,
  * engine and body as fitted, its seats in their colours, and its running gear where its springs hold it: a solid axle at
  * each end, swinging as its wheels ride up and down, with a coil spring and a damper at each corner, the front wheels
  * steering and every wheel turning as it rolls. The body takes its paint; lamps light with the engine, the brakes and

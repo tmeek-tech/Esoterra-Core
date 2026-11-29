@@ -1,7 +1,7 @@
 package com.mcremix.car.physics;
 
 /**
- * The off-roader's numbers (0.48.0), as a lifted, open-topped four-by-four with a turbo diesel is built; in 0.49.1 on
+ * The off-roader's numbers (0.48.0), as a lifted, open-topped four-by-four with a turbo diesel is built; in 0.50.1 on
  * tyres two blocks tall (Taran: big enough that rolling up blocky hills doesn't look jarring), set wide to stay up.
  * Lengths are metres (a block is a metre), masses kilograms, forces newtons, torques newton-metres.
  * <p>
@@ -44,7 +44,7 @@ public final class CarSpec {
 	public final double bumpStop = 0.32, bumpStopRate = 5.2e6, bumpStopReturn = 0.4;
 	/**
 	 * Past full compression: metal on metal, the tyre squashing and the frame flexing, which give back little; the tall
-	 * tyre's sidewall soaks up the speed of a hard hit (0.49.1), so bottoming at speed lifts the car rather than kicks it.
+	 * tyre's sidewall soaks up the speed of a hard hit (0.50.1), so bottoming at speed lifts the car rather than kicks it.
 	 */
 	public final double hardStop = 780000, hardStopDamping = 2000, hardStopReturn = 0.25;
 	/** Damping in bump and rebound below the knee, the knee itself in m/s, the slope above it as a share, and a cap. */
@@ -70,7 +70,7 @@ public final class CarSpec {
 	public final double slidingGrip = 0.85;
 	/**
 	 * A tyre's grip on a block's edge, or on a staircase of them, as a share of the block's own: its lugs bite the
-	 * edges, so it climbs blocky hills steeper than the surface alone would let it (0.49.1).
+	 * edges, so it climbs blocky hills steeper than the surface alone would let it (0.50.1).
 	 */
 	public final double edgeGrip = 1.3;
 

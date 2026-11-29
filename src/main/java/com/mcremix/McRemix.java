@@ -40,6 +40,7 @@ import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModRocket;
 import com.mcremix.registry.ModCar;
 import com.mcremix.car.CarNetwork;
+import com.mcremix.fluids.TintNetwork;
 import com.mcremix.rocket.RocketSectionBlock;
 import com.mcremix.registry.ModStructureProcessors;
 import com.mojang.logging.LogUtils;
@@ -98,6 +99,7 @@ public class McRemix {
 		ModRocket.register(modBus);
 		ModCar.register(modBus);
 		CarNetwork.register();
+		TintNetwork.register();
 		ColourBlocks.register();
 		ModBlockEntities.register();
 		ModEntities.register();

@@ -8,7 +8,7 @@ import javax.annotation.Nullable;
 import net.minecraft.world.item.DyeColor;
 
 /**
- * The off-roader's paints (0.48.0; bright since 0.49.1, as a toy truck's are): each dye as a car would be painted in
+ * The off-roader's paints (0.48.0; bright since 0.50.1, as a toy truck's are): each dye as a car would be painted in
  * it, and the sunny yellow it comes in before any. Painted faces are drawn light grey ({@link #BASE}), so each is the
  * tint that turns that grey into the paint. Seats' cushions take their seat's colour the same way.
  */

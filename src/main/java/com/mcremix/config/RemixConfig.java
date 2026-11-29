@@ -27,6 +27,8 @@ public class RemixConfig {
 	public static final ForgeConfigSpec.BooleanValue DISABLE_VILLAGER_BREEDING;
 	public static final ForgeConfigSpec.BooleanValue RUINED_VILLAGES;
 	public static final ForgeConfigSpec.BooleanValue ZOMBIE_VILLAGERS_IN_RUINS;
+	public static final ForgeConfigSpec.BooleanValue PIPE_STREAMS;
+	public static final ForgeConfigSpec.BooleanValue WATER_TINTS;
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -106,6 +108,16 @@ public class RemixConfig {
 		ZOMBIE_VILLAGERS_IN_RUINS = b.comment("Every zombie and husk that spawns in a village (in the dark, so mostly at night) is a zombie villager",
 				"instead, of the village's kind.")
 			.define("zombieVillagersInRuins", true);
+		b.pop();
+
+		b.push("fluids");
+		PIPE_STREAMS = b.comment("A liquid pushed out of an open pipe end leaves as a stream, thrown out in an arc from an end facing sideways",
+				"and up as a fountain from one facing up, as far as the flow out of it throws it (8 blocks up at 128 mB a tick),",
+				"and each bucket's worth lands where the stream does. Off, open ends pour into the block in front, as in Create.")
+			.define("pipeStreams", true);
+		WATER_TINTS = b.comment("A stream of a liquid landing in water colours the water, the colour spreading through the water joined to it: a closed",
+				"pond keeps it, a lake or the sea thins it until it is gone. Off, it just disappears into the water.")
+			.define("waterTints", true);
 		b.pop();
 
 		SPEC = b.build();

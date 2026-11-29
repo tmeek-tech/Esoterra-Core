@@ -2,6 +2,8 @@ package com.mcremix.client;
 
 import com.mcremix.McRemix;
 import com.mcremix.client.car.CarClient;
+import com.mcremix.client.fluids.FluidColours;
+import com.mcremix.client.fluids.TintedWater;
 import com.mcremix.crucible.SandMoldItem;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.MoltenMetal;
@@ -27,6 +29,7 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.client.model.DynamicFluidContainerModel;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -44,6 +47,7 @@ public class McRemixClient {
 		modBus.addListener(MoonSky::register);
 		modBus.addListener(MoonAirOverlay::register);
 		modBus.addListener(RocketClient::registerOverlays);
+		modBus.addListener((TextureStitchEvent.Post event) -> FluidColours.forget());
 		CarClient.init(modBus);
 		PonderIndex.addPlugin(new ModPonderPlugin());
 		PonderIndex.addPlugin(new DecorPonderPlugin());
@@ -75,6 +79,7 @@ public class McRemixClient {
 				ItemBlockRenderTypes.setRenderLayer(ModFluids.chemical(chemical).source().get(), RenderType.translucent());
 				ItemBlockRenderTypes.setRenderLayer(ModFluids.chemical(chemical).flowing().get(), RenderType.translucent());
 			}
+			TintedWater.install();
 			for (Item mold : new Item[] { ModBlocks.SAND_INGOT_MOLD.asItem(), ModBlocks.SAND_BLOCK_MOLD.asItem() })
 				ItemProperties.register(mold, McRemix.asResource("filled"),
 					(stack, level, entity, seed) -> SandMoldItem.amount(stack) > 0 ? 1 : 0);
