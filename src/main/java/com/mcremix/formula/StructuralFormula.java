@@ -32,7 +32,8 @@ public record StructuralFormula(String formula, List<ResourceLocation> items, Li
 	 * red, chlorine green, sodium violet, iron orange, titanium silver, aluminium pink, silicon tan, calcium pale green
 	 * and phosphorus orange, then (0.26.0, for metals shown on their own) copper's copper, gold's gold and zinc's
 	 * lavender, lightened where they would vanish on a tooltip's dark ground; (0.34.0, the liquid air plant)
-	 * nitrogen blue, argon cyan and platinum's pale grey; and (0.40.0) neon's paler blue.
+	 * nitrogen blue, argon cyan and platinum's pale grey; (0.40.0) neon's paler blue; and (0.46.1) tin's grey-green and
+	 * lead's slate, as chemists draw them, lightened.
 	 */
 	public static final Map<String, Integer> COLOURS = Map.ofEntries(Map.entry("H", 0xFFFFFFFF),
 		Map.entry("C", 0xFF909090), Map.entry("O", 0xFFFF4A4A), Map.entry("Cl", 0xFF3FE03F), Map.entry("Na", 0xFFAB5CF2),
@@ -40,7 +41,7 @@ public record StructuralFormula(String formula, List<ResourceLocation> items, Li
 		Map.entry("Ca", 0xFFA8E6A0), Map.entry("P", 0xFFFF8000), Map.entry("Cu", 0xFFE08A48),
 		Map.entry("Au", 0xFFFFD123), Map.entry("Zn", 0xFFA8ACD8), Map.entry("S", 0xFFE8D838),
 		Map.entry("N", 0xFF6F8CFF), Map.entry("Ar", 0xFF80D1E3), Map.entry("Pt", 0xFFD8D8E4),
-		Map.entry("Ne", 0xFFB3E3F5));
+		Map.entry("Ne", 0xFFB3E3F5), Map.entry("Sn", 0xFF9FB8B8), Map.entry("Pb", 0xFF9497AE));
 
 	/**
 	 * An atom or group written as its label ("" for a point a bond runs out of the drawing to), centred on its first

@@ -128,6 +128,20 @@ public final class Fittings {
 		return -1;
 	}
 
+	/**
+	 * A drill or saw going with no drop of its own, melted or burnt away, gives back bits or a blade fitted in place of the
+	 * iron it came with: they neither melt nor burn with its frame (0.46.1: they went with it).
+	 */
+	public static void dropFitted(Level level, BlockPos pos) {
+		BlockEntity be = level.getBlockEntity(pos);
+		DrillBits bits = be instanceof DrillBlockEntity drill ? DrillBits.of(drill) : null;
+		SawBlades blades = be instanceof SawBlockEntity saw ? SawBlades.of(saw) : null;
+		if (bits != null && bits != DrillBits.IRON)
+			Block.popResource(level, pos, new ItemStack(bits.item()));
+		if (blades != null && blades != SawBlades.IRON)
+			Block.popResource(level, pos, new ItemStack(blades.item()));
+	}
+
 	/** Bits or a blade were fitted to a drill or saw a client has: draw it with them. */
 	public static void refitted(BlockEntity be) {
 		DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Revisualize.blockEntity(be));

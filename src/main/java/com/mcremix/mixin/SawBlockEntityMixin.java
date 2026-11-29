@@ -142,7 +142,8 @@ public abstract class SawBlockEntityMixin implements FittedBlade {
 		inventory.recipeDuration = inventory.remainingTime;
 	}
 
-	@Inject(method = "tick", at = @At("TAIL"))
+	/** At every return: while an item skates, Create's tick goes back before its end, waiting for the time to run down. */
+	@Inject(method = "tick", at = @At("RETURN"))
 	private void mcremix$skatingParticles(CallbackInfo ci) {
 		SawBlockEntity self = mcremix$self();
 		if (self.getLevel() != null && self.getLevel().isClientSide && mcremix$skating && self.getSpeed() != 0
@@ -167,7 +168,8 @@ public abstract class SawBlockEntityMixin implements FittedBlade {
 				.1, along.z * .1);
 	}
 
-	@Inject(method = "write", at = @At("TAIL"))
+	/** At every return: Create's write goes back early for saves and for syncs that carry no cutting sound. */
+	@Inject(method = "write", at = @At("RETURN"))
 	private void mcremix$writeBlade(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
 		if (mcremix$blades != SawBlades.IRON)
 			compound.putString(SawBlades.TAG, mcremix$blades.id());

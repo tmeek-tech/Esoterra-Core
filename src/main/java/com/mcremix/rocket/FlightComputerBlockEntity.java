@@ -43,6 +43,11 @@ public class FlightComputerBlockEntity extends SmartBlockEntity implements IHave
 	private RocketSurvey survey;
 	private int countdown = -1;
 	private boolean dirty;
+	/**
+	 * The engine halves this count lit, put out whatever becomes of the rocket before lift-off: an engine cut off from it
+	 * is in no new survey (0.46.1: one left burning for good, as free Blazing heat).
+	 */
+	private final List<BlockPos> lit = new ArrayList<>();
 
 	public FlightComputerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -215,23 +220,42 @@ public class FlightComputerBlockEntity extends SmartBlockEntity implements IHave
 		}
 		tellNear(server, Component.translatable("mcremix.rocket.lift_off").withStyle(ChatFormatting.AQUA));
 		server.playSound(null, worldPosition, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.5f, 0.5f);
+		// its engines go up burning
+		lit.clear();
 		contraption.removeBlocksFromWorld(server, BlockPos.ZERO);
 		RocketEntity rocket = RocketEntity.launch(server, contraption, survey);
 		server.addFreshEntity(rocket);
 	}
 
-	/** Lights or puts out every engine of the rocket. */
-	private void light(ServerLevel server, boolean lit) {
-		if (survey == null)
-			return;
-		for (BlockPos nozzle : survey.nozzles)
-			for (BlockPos half : new BlockPos[] { nozzle, nozzle.above() }) {
-				BlockState state = server.getBlockState(half);
-				if (RocketEngineBlock.isEngine(state) && state.getValue(RocketEngineBlock.LIT) != lit)
-					server.setBlock(half, state.setValue(RocketEngineBlock.LIT, lit), Block.UPDATE_ALL);
+	/** Lights every engine of the rocket, or puts out every one it lit and any of the rocket's still burning. */
+	private void light(ServerLevel server, boolean on) {
+		List<BlockPos> halves = new ArrayList<>(on ? List.of() : lit);
+		if (survey != null)
+			for (BlockPos nozzle : survey.nozzles) {
+				halves.add(nozzle);
+				halves.add(nozzle.above());
 			}
-		if (lit)
+		if (!on)
+			lit.clear();
+		for (BlockPos half : halves) {
+			BlockState state = server.getBlockState(half);
+			if (!RocketEngineBlock.isEngine(state))
+				continue;
+			if (state.getValue(RocketEngineBlock.LIT) != on)
+				server.setBlock(half, state.setValue(RocketEngineBlock.LIT, on), Block.UPDATE_ALL);
+			if (on && !lit.contains(half))
+				lit.add(half.immutable());
+		}
+		if (on)
 			server.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 2, 0.5f);
+	}
+
+	/** Broken or wrenched off in the count, it leaves none of the engines it lit burning. */
+	@Override
+	public void remove() {
+		super.remove();
+		if (level instanceof ServerLevel server && !lit.isEmpty())
+			light(server, false);
 	}
 
 	private void beep(ServerLevel server, float pitch) {

@@ -38,12 +38,16 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import com.simibubi.create.content.processing.sequenced.SequencedRecipe;
 
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.critereon.ItemUsedOnLocationTrigger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -53,6 +57,10 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.TierSortingRegistry;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -215,6 +223,39 @@ public class TinLeadTests {
 					.isSame(MoltenMetal.BRONZE.fluid())).orElse(false),
 				tool.getId() + " should be crafted and melt back into bronze");
 		h.succeed();
+	}
+
+	/**
+	 * The bronze axe scrapes the wax off copper as any axe does, and Wax Off counts it. A test player earns no
+	 * advancements (Forge's fake players never do), so the test asks the advancement's criterion itself what the axe's
+	 * click asks it, with the copper still waxed.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void theBronzeAxeScrapesWaxOffForWaxOff(GameTestHelper h) {
+		BlockPos copper = p(4, 2, 4);
+		h.setBlock(copper, Blocks.WAXED_COPPER_BLOCK);
+		TestPlayer player = GT.player(h, p(4, 2, 6));
+		ItemStack axe = BronzeTools.AXE.asStack();
+		Advancement waxOff = h.getLevel().getServer().getAdvancements()
+			.getAdvancement(new ResourceLocation("husbandry/wax_off"));
+		h.assertTrue(waxOff != null
+			&& waxOff.getCriteria().get("wax_off").getTrigger() instanceof ItemUsedOnLocationTrigger.TriggerInstance trigger
+			&& trigger.matches(usedOn(h, player, copper, axe)),
+			"scraping wax off with the bronze axe should count for Wax Off");
+		GT.click(h, player, copper, Direction.UP, 0, axe);
+		GT.assertIs(h, copper, Blocks.COPPER_BLOCK);
+		h.succeed();
+	}
+
+	/** What an item used on a block tells the advancements, as vanilla's trigger for it puts it together. */
+	private static LootContext usedOn(GameTestHelper h, ServerPlayer player, BlockPos rel, ItemStack stack) {
+		ServerLevel level = h.getLevel();
+		BlockPos pos = h.absolutePos(rel);
+		LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, pos.getCenter())
+			.withParameter(LootContextParams.THIS_ENTITY, player)
+			.withParameter(LootContextParams.BLOCK_STATE, level.getBlockState(pos))
+			.withParameter(LootContextParams.TOOL, stack).create(LootContextParamSets.ADVANCEMENT_LOCATION);
+		return new LootContext.Builder(params).create(null);
 	}
 
 	/**

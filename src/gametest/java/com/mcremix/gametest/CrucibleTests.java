@@ -14,16 +14,23 @@ import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
+import com.simibubi.create.foundation.utility.BlockHelper;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.ComparatorBlock;
+import net.minecraft.world.level.block.entity.ComparatorBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -201,6 +208,115 @@ public class CrucibleTests {
 			GT.assertIs(h, landed, ModFluids.molten(MoltenMetal.COPPER).rough().get());
 			int amount = ((RoughMetalBlockEntity) h.getBlockEntity(landed)).amount;
 			h.assertTrue(amount == 810, "the rough copper should hold all 810 mB, not " + amount);
+			h.succeed();
+		});
+	}
+
+	/**
+	 * Molten metal that lands on a single block of water sets on it at once, as on a pool, and the water stays: it
+	 * does not fall in and drain it, unset.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
+	public static void metalOverALoneBlockOfWaterSetsOnIt(GameTestHelper h) {
+		BlockPos water = p(7, 2, 7);
+		for (Direction d : Direction.Plane.HORIZONTAL)
+			h.setBlock(water.relative(d), Blocks.STONE);
+		h.setBlock(water, Blocks.WATER);
+		h.setBlock(water.above(), ModFluids.molten(MoltenMetal.IRON).block().getDefaultState());
+		// past the metal's first flow, 30 ticks on
+		h.runAtTickTime(40, () -> {
+			GT.assertIs(h, water, Blocks.WATER);
+			GT.assertIs(h, water.above(), ModFluids.molten(MoltenMetal.IRON).rough().get());
+			int amount = ((RoughMetalBlockEntity) h.getBlockEntity(water.above())).amount;
+			h.assertTrue(amount == 1000, "the rough iron should hold the bucket's 1000 mB, not " + amount);
+			h.succeed();
+		});
+	}
+
+	/** Twenty-seven crucibles with their lips to {@code lip}, placed as a cube from {@code corner}. */
+	static void cube(GameTestHelper h, BlockPos corner, Direction lip) {
+		for (BlockPos rel : BlockPos.betweenClosed(BlockPos.ZERO, new BlockPos(2, 2, 2)))
+			h.setBlock(corner.offset(rel), ModBlocks.CRUCIBLE.getDefaultState().setValue(CrucibleBlock.FACING, lip));
+	}
+
+	static int signal(GameTestHelper h, BlockPos comparator) {
+		return ((ComparatorBlockEntity) h.getBlockEntity(comparator)).getOutputSignal();
+	}
+
+	/**
+	 * A comparator reads how full a big crucible is from any of its blocks, and hears it fill (0.46.1: only those by
+	 * its controller's block were told, so one anywhere else read it as it was when placed).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
+	public static void comparatorsReadABigCrucibleFromAnyOfItsBlocks(GameTestHelper h) {
+		BlockPos corner = p(4, 3, 4);
+		cube(h, corner, Direction.NORTH);
+		// one at the middle of its north side, and one by the controller's own block, to its west
+		BlockPos side = corner.offset(1, 0, -1), own = corner.offset(-1, 0, 0);
+		h.setBlock(side.below(), Blocks.STONE);
+		h.setBlock(own.below(), Blocks.STONE);
+		h.setBlock(side, Blocks.COMPARATOR.defaultBlockState().setValue(ComparatorBlock.FACING, Direction.SOUTH));
+		h.setBlock(own, Blocks.COMPARATOR.defaultBlockState().setValue(ComparatorBlock.FACING, Direction.EAST));
+		h.runAtTickTime(5, () -> {
+			h.assertTrue(at(h, corner).isFormed(), "the cube should have joined into one");
+			at(h, corner).add(MoltenMetal.GOLD.stack(27 * 810));
+		});
+		h.runAtTickTime(15, () -> {
+			h.assertTrue(signal(h, own) == 15, "the comparator by its controller should read it full: " + signal(h, own));
+			h.assertTrue(signal(h, side) == 15, "and so should one by any other of its blocks: " + signal(h, side));
+			h.succeed();
+		});
+	}
+
+	/**
+	 * A bucket of molten metal a crucible has no room for stays full in the hand: refused, it is not poured out on top
+	 * of the crucible instead (0.46.1). A crucible of its own never has room for a bucket's 1,000 mB.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void aBucketACrucibleHasNoRoomForStaysFull(GameTestHelper h) {
+		BlockPos at = p(4, 2, 4);
+		crucible(h, at, Direction.SOUTH);
+		TestPlayer player = GT.player(h, at.above());
+		player.setXRot(90);
+		ItemStack bucket = ModFluids.molten(MoltenMetal.COPPER).bucket().asStack();
+		InteractionResult result = GT.click(h, player, at, Direction.UP, 0, bucket);
+		// a client goes on to use the item by itself only when the block passes
+		if (!result.consumesAction())
+			player.gameMode.useItem(player, h.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
+		h.runAtTickTime(5, () -> {
+			GT.assertIs(h, at.above(), Blocks.AIR);
+			h.assertTrue(player.getMainHandItem().is(ModFluids.molten(MoltenMetal.COPPER).bucket().get()),
+				"the bucket should still be full: " + player.getMainHandItem());
+			h.assertTrue(at(h, at).stored() == 0, "and the crucible empty");
+			h.succeed();
+		});
+	}
+
+	/**
+	 * Printed from a schematic, a big crucible joins as one again as its last block goes down, hung by the middles of its
+	 * sides (0.46.1: each printed block was a big crucible of its own, that never tipped).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
+	public static void aBigCruciblePrintedFromASchematicJoinsAgain(GameTestHelper h) {
+		BlockPos from = p(1, 3, 1), to = p(9, 3, 9);
+		cube(h, from, Direction.NORTH);
+		h.runAtTickTime(5, () -> {
+			h.assertTrue(at(h, from).isFormed(), "the cube to copy should have joined into one");
+			for (BlockPos rel : BlockPos.betweenClosed(BlockPos.ZERO, new BlockPos(2, 2, 2))) {
+				BlockState state = h.getBlockState(from.offset(rel));
+				// what a schematicannon prints: the state, and only what Create keeps of the block entity
+				CompoundTag data = BlockHelper.prepareBlockEntityData(state, h.getBlockEntity(from.offset(rel)));
+				BlockHelper.placeSchematicBlock(h.getLevel(), state, h.absolutePos(to.offset(rel)),
+					new ItemStack(ModBlocks.CRUCIBLE.get()), data);
+			}
+		});
+		h.runAtTickTime(10, () -> {
+			CrucibleBlockEntity controller = at(h, to);
+			h.assertTrue(controller.isFormed() && controller.capacity() == 27 * 810,
+				"the printed cube should be one big crucible, holding " + controller.capacity());
+			h.assertTrue(at(h, to.offset(2, 1, 1)).controller() == controller, "any block leads to its controller");
+			h.assertTrue(at(h, to.offset(0, 1, 1)).hubFace() == Direction.WEST
+				&& at(h, to.offset(2, 1, 1)).hubFace() == Direction.EAST, "it hangs by the middles of its sides");
 			h.succeed();
 		});
 	}

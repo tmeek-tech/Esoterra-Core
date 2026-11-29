@@ -550,7 +550,7 @@ public class KineticScenes {
 		scene.idle(10);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
-			.text("Chain drives come in brass, copper, iron and steel too. Each is a support with its material's top speed")
+			.text("Chain drives come in brass, copper, iron, steel, aluminium and titanium too. Each is a support with its material's top speed")
 			.pointAt(util.vector().topOf(middle))
 			.placeNearTarget();
 		scene.idle(90);

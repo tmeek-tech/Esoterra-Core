@@ -323,6 +323,55 @@ public class DyesSulfurTests {
 	}
 
 	/**
+	 * Aniline and methanol over alumina in a Steel Furnace give dimethylaniline and water. Methanol, formaldehyde's feed,
+	 * goes in as the second fluid: piped in after the aniline, or before it with the alumina in. Until 0.46.1 the furnace
+	 * refused it, so no dimethylaniline, malachite green or mint dye could be made. Methanol alone over copper mesh still
+	 * goes in first, for formaldehyde.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void theSteelFurnaceTakesMethanolForDimethylaniline(GameTestHelper h) {
+		// coal tar at 1 mB a tick burns Hot
+		SteelFurnaceBlockEntity after = SteelFurnaceTests.fed(h, p(2, 2, 4), Chemical.COAL_TAR.stack(1),
+			Chemical.ANILINE.stack(100));
+		after.insertIntoChamber(ModItems.ALUMINA.asStack());
+		int in = SteelFurnaceTests.pipes(after).fill(Chemical.METHANOL.stack(200), FluidAction.EXECUTE);
+		h.assertTrue(in == 200 && after.coFeed().getAmount() == 200,
+			"methanol piped in after the aniline should go in as its second fluid, " + in + " mB went in");
+
+		BlockPos at = p(7, 2, 4);
+		h.setBlock(at, ModBlocks.STEEL_FURNACE.getDefaultState());
+		SteelFurnaceBlockEntity before = SteelFurnaceTests.furnace(h, at);
+		before.insertIntoChamber(ModItems.ALUMINA.asStack());
+		IFluidHandler pipes = SteelFurnaceTests.pipes(before);
+		h.assertTrue(pipes.fill(Chemical.METHANOL.stack(200), FluidAction.EXECUTE) == 200 && before.feed().isEmpty()
+			&& before.coFeed().getAmount() == 200, "over alumina, methanol piped in first should wait as the second fluid");
+		h.assertTrue(pipes.fill(Chemical.ANILINE.stack(100), FluidAction.EXECUTE) == 100, "and then take the aniline");
+		h.onEachTick(() -> {
+			SteelFurnaceTests.burner(before).fill(Chemical.COAL_TAR.stack(1), FluidAction.EXECUTE);
+			SteelFurnaceTests.keepLit(before);
+		});
+
+		SteelFurnaceBlockEntity formaldehyde = SteelFurnaceTests.fed(h, p(12, 2, 4), Chemical.COAL_TAR.stack(1),
+			Chemical.METHANOL.stack(250));
+		h.assertTrue(formaldehyde.feed().getAmount() == 250, "methanol alone should go in first, for formaldehyde");
+		formaldehyde.insertIntoChamber(ModItems.COPPER_MESH.asStack());
+
+		h.succeedWhen(() -> {
+			for (SteelFurnaceBlockEntity furnace : List.of(after, before)) {
+				h.assertTrue(furnace.feed().isEmpty() && furnace.coFeed().isEmpty(), "waiting for the aniline and "
+					+ "methanol to be worked, " + furnace.job() + " at " + furnace.getHeat());
+				h.assertTrue(furnace.product(0).isFluidEqual(Chemical.DIMETHYLANILINE.stack(1))
+					&& furnace.product(0).getAmount() == 100 && furnace.product(1).isFluidEqual(water(1))
+					&& furnace.product(1).getAmount() == 200, "100 mB of aniline and 200 of methanol should give 100 of "
+						+ "dimethylaniline and 200 of water");
+			}
+			h.assertTrue(formaldehyde.product(0).isFluidEqual(Chemical.FORMALDEHYDE.stack(1))
+				&& formaldehyde.product(0).getAmount() == 250, "250 mB of methanol over copper mesh should give 250 of "
+					+ "formaldehyde");
+		});
+	}
+
+	/**
 	 * Sulfur trioxide stirred into water in a vat makes sulfuric acid, half of it fogging off the top as an acid fog
 	 * (Taran's pick). With sulfuric acid piped in too it all soaks in: 250 mB each give 750 of acid, and nothing fogs.
 	 */

@@ -11,6 +11,8 @@ import com.mcremix.pressurizer.PressurizerBlockEntity;
 import com.mcremix.pressurizer.PressurizerBlockEntity.Job;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
+import com.simibubi.create.foundation.utility.BlockHelper;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,6 +23,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -249,6 +253,37 @@ public class VacuumSealingTests {
 				"it should keep the way it squeezes when saved: " + saved);
 			h.assertTrue(!after.squeezing() && after.pressure() < 0 && after.job() == Job.TURN_TO_SQUEEZE,
 				"a new one turned that way should pull a vacuum and say to turn it back, it is " + after.job());
+			h.succeed();
+		});
+	}
+
+	/**
+	 * Printed from a schematic, a Pressurizer is a new one, not one saved before 0.37.0: turned the vacuum way, it pulls
+	 * a vacuum (0.46.1: Create keeps none of what it saves, and printed with nothing it squeezed whichever way it was
+	 * first turned).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void aPressurizerPrintedFromASchematicStillPullsAVacuum(GameTestHelper h) {
+		BlockPos source = p(4, 3, 3), printed = p(4, 3, 9);
+		PressurizerTests.turned(h, source, -256);
+		GT.motor(h, printed.west(), Direction.EAST, -256);
+		h.runAtTickTime(5, () -> {
+			for (BlockPos part : new BlockPos[] { BlockPos.ZERO, BlockPos.ZERO.above() }) {
+				BlockState state = h.getBlockState(source.offset(part));
+				BlockEntity be = h.getBlockEntity(source.offset(part));
+				// what a schematicannon prints: the state, and only what Create keeps of the block entity
+				CompoundTag data = be == null ? null : BlockHelper.prepareBlockEntityData(state, be);
+				BlockHelper.placeSchematicBlock(h.getLevel(), state, h.absolutePos(printed.offset(part)),
+					new ItemStack(state.getBlock()), data);
+			}
+		});
+		h.runAtTickTime(70, () -> {
+			PressurizerBlockEntity copy = PressurizerTests.pressurizer(h, printed);
+			h.assertTrue(h.getBlockState(printed).getValue(HorizontalKineticBlock.HORIZONTAL_FACING) == Direction.NORTH,
+				"the printed one should face as the one it was copied from");
+			h.assertTrue(!copy.squeezing() && copy.pressure() < 0,
+				"turned the vacuum way it should pull a vacuum, it reads " + copy.pressure());
+			h.assertTrue(copy.saveWithoutMetadata().getBoolean("Sense"), "and know which way it squeezes");
 			h.succeed();
 		});
 	}

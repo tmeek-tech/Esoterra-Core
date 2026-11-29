@@ -106,6 +106,19 @@ public class CoilCondenserBlock extends LabGlassBlock implements IBE<CoilCondens
 		return state.setValue(SHAPE, shapeFor(context.getLevel(), context.getClickedPos(), facing));
 	}
 
+	/**
+	 * A wrench turns it as it turns Create's parts, but a turn that would face it up, where it serves nothing yet looks
+	 * just as it does standing on a flask, stands it facing down instead, as placing it does (0.46.1). So a click on a
+	 * side lays it on its side, and another on the same side stands it back up on the flask.
+	 */
+	@Override
+	public BlockState getRotatedBlockState(BlockState original, Direction targetedFace) {
+		BlockState turned = super.getRotatedBlockState(original, targetedFace);
+		return turned.hasProperty(FACING) && turned.getValue(FACING) == Direction.UP
+			? turned.setValue(FACING, Direction.DOWN)
+			: turned;
+	}
+
 	static Shape shapeFor(BlockGetter level, BlockPos pos, Direction facing) {
 		if (facing == Direction.DOWN)
 			return Shape.UPRIGHT;

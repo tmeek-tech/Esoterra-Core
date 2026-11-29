@@ -2,6 +2,7 @@ package com.mcremix.kinetics;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.WeakHashMap;
 
 import javax.annotation.Nullable;
@@ -15,9 +16,11 @@ import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedShaftBlo
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -25,7 +28,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * A shaft or cog that only changes, weathering a stage, waxed with honeycomb or scraped with an axe, keeps its bracket
  * and stays held. The change swaps the block, which replaces the block entity that keeps both, and Create pops a
  * part's bracket off whenever its block changes; so they are lifted off the old block entity just before it goes
- * ({@code BlockStateBaseMixin}) and put on the new one as soon as it is there ({@code LevelMixin}).
+ * ({@code BlockStateBaseMixin}) and put on the new one as soon as it is there ({@code LevelMixin}). Honeycomb waxes the
+ * bracket with its part, and an axe scrapes it or takes its wax off with its part (0.46.1; until then the bracket was
+ * put back as it was, and went on weathering by a waxed part); weathering goes its own way.
  * <p>
  * A part left behind by its casing, taken off with a wrench or given way, was held by it: it counts as held, so it
  * drops off at once if nothing else holds it. So does Create's shaft as a steam engine takes it or lets it go.
@@ -33,7 +38,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class PartSwaps {
 	private PartSwaps() {}
 
-	private record Carried(@Nullable BlockState bracket, boolean held) {}
+	/** What a part carried over a swap, and the part it was before. */
+	private record Carried(@Nullable BlockState bracket, boolean held, @Nullable BlockState was) {}
 
 	private static final Map<Level, Map<BlockPos, Carried>> CARRIED = new WeakHashMap<>();
 
@@ -42,7 +48,7 @@ public final class PartSwaps {
 		if (isMoving || level.isClientSide)
 			return;
 		if (unwrapped(old, next)) {
-			CARRIED.computeIfAbsent(level, l -> new HashMap<>()).put(pos.immutable(), new Carried(null, true));
+			CARRIED.computeIfAbsent(level, l -> new HashMap<>()).put(pos.immutable(), new Carried(null, true, null));
 			return;
 		}
 		boolean powered = powered(old, next);
@@ -58,7 +64,7 @@ public final class PartSwaps {
 			return;
 		if (bracket != null)
 			((BracketedBlockEntityBehaviourAccessor) behaviour).mcremix$setBracket(null);
-		CARRIED.computeIfAbsent(level, l -> new HashMap<>()).put(pos.immutable(), new Carried(bracket, held));
+		CARRIED.computeIfAbsent(level, l -> new HashMap<>()).put(pos.immutable(), new Carried(bracket, held, old));
 	}
 
 	/** A block has been set: give a part that only changed back what it carried. */
@@ -78,10 +84,32 @@ public final class PartSwaps {
 			return;
 		BracketedBlockEntityBehaviour behaviour =
 			be instanceof SmartBlockEntity smart ? smart.getBehaviour(BracketedBlockEntityBehaviour.TYPE) : null;
+		BlockState bracket = carried.was() == null ? carried.bracket()
+			: followed(carried.bracket(), carried.was(), level.getBlockState(pos));
 		if (behaviour != null && behaviour.canHaveBracket())
-			behaviour.applyBracket(carried.bracket());
+			behaviour.applyBracket(bracket);
 		else
-			Block.popResource(level, pos, new ItemStack(carried.bracket().getBlock()));
+			Block.popResource(level, pos, new ItemStack(bracket.getBlock()));
+	}
+
+	/**
+	 * The bracket as the part's change leaves it: waxed with it, its wax taken off with it, or scraped a stage with it.
+	 * A part that weathered a stage, or came back to its last stage, leaves it as it was.
+	 */
+	private static BlockState followed(BlockState bracket, BlockState was, BlockState now) {
+		if (!(was.getBlock() instanceof TieredKinetic a) || !(now.getBlock() instanceof TieredKinetic b)
+			|| !(bracket.getBlock() instanceof TieredKinetic))
+			return bracket;
+		KineticVariant before = a.variant(), after = b.variant();
+		Optional<BlockState> changed = Optional.empty();
+		if (!before.waxed() && after.waxed())
+			changed = HoneycombItem.getWaxed(bracket);
+		else if (before.waxed() && !after.waxed())
+			changed = Optional.ofNullable(HoneycombItem.WAX_OFF_BY_BLOCK.get().get(bracket.getBlock()))
+				.map(off -> off.withPropertiesOf(bracket));
+		else if (after.stage().ordinal() < before.stage().ordinal() && !Weathering.pastLastStage(was))
+			changed = WeatheringCopper.getPrevious(bracket);
+		return changed.orElse(bracket);
 	}
 
 	/** Forgets anything not given back by the end of a tick, so it can never land on a later block. */

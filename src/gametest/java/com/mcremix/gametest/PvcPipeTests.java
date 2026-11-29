@@ -9,11 +9,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.mcremix.McRemix;
+import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.fluids.PvcPipeBlock;
+import com.mcremix.fluids.PvcPipeBlockEntity;
 import com.mcremix.fluids.PvcPipes;
 import com.mcremix.registry.ModFluidBlocks;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.fluids.FluidPropagator;
 import com.simibubi.create.content.fluids.FluidTransportBehaviour;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlock;
@@ -26,6 +29,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluid;
@@ -120,6 +125,33 @@ public class PvcPipeTests {
 			.thenSucceed();
 	}
 
+	/**
+	 * Moved on a contraption, a pipe's cut joints turn with it as its arms do: a quarter turn takes the cut on its east
+	 * end round to the south, and a mirror north to south takes it on to the north.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void cutJointsTurnWithAPipeOnAContraption(GameTestHelper h) {
+		TestPlayer player = GT.player(h, p(1, 2, 13));
+		BlockPos middle = p(3, 2, 8);
+		for (int x = 2; x <= 4; x++)
+			lay(h, player, p(x, 1, 8), Direction.UP);
+		h.runAfterDelay(2, () -> {
+			assertPipe(h, middle, Direction.DOWN, Direction.WEST, Direction.EAST);
+			PvcPipeBlockEntity pipe = (PvcPipeBlockEntity) h.getBlockEntity(middle);
+			pipe.setCut(Direction.EAST, true);
+			StructureTransform turn = new StructureTransform(BlockPos.ZERO, Direction.Axis.Y, Rotation.CLOCKWISE_90,
+				Mirror.NONE);
+			BlockState turned = turn.apply(h.getBlockState(middle));
+			turn.apply(pipe);
+			h.assertTrue(PvcPipes.open(turned, Direction.SOUTH) && pipe.isCut(Direction.SOUTH)
+				&& !pipe.isCut(Direction.EAST), "a quarter turn should take the east cut round to the south, with its arm");
+			new StructureTransform(BlockPos.ZERO, Direction.Axis.Y, Rotation.NONE, Mirror.LEFT_RIGHT).apply(pipe);
+			h.assertTrue(pipe.isCut(Direction.NORTH) && !pipe.isCut(Direction.SOUTH),
+				"mirrored north to south, the cut should go to the north");
+			h.succeed();
+		});
+	}
+
 	/** A U-shaped run of twenty pipes from the pump east of {@code start}, ending beside a tank. */
 	static List<BlockPos> uRun(BlockPos start) {
 		List<BlockPos> run = new ArrayList<>();
@@ -181,6 +213,40 @@ public class PvcPipeTests {
 			})
 			.thenExecute(() -> h.assertTrue(tankAt(h, copperTank).getTankInventory().isEmpty(),
 				"twenty copper pipes should be out of the pump's reach"))
+			.thenSucceed();
+	}
+
+	/**
+	 * An electric pump reaches twice as far through PVC as well. Power Grid gives it a range of 24 pipes; thirty PVC
+	 * pipes from a steel one, doubling back on themselves, fill the tank at the end.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 600)
+	public static void electricPumpsReachTwiceAsFarThroughPvc(GameTestHelper h) {
+		TestPlayer player = GT.player(h, p(7, 2, 14));
+		BlockPos start = p(0, 2, 1);
+		List<BlockPos> run = new ArrayList<>();
+		for (int x = 2; x <= 14; x++)
+			run.add(start.offset(x, 0, 0));
+		for (int z = 1; z <= 3; z++)
+			run.add(start.offset(14, 0, z));
+		for (int x = 13; x >= 1; x--)
+			run.add(start.offset(x, 0, 3));
+		run.add(start.offset(1, 0, 4));
+		source(h, start, Fluids.WATER);
+		BlockPos pump = start.east();
+		ElectricPumpTests.powered(h, pump, ElectricPumpTests.electricPump(FluidPartMaterial.STEEL), p(8, 2, 11),
+			ElectricPumpTests.volts(256, 1));
+		BlockPos tank = start.offset(1, 0, 5);
+		h.setBlock(tank, AllBlocks.FLUID_TANK.get());
+		for (BlockPos at : run)
+			lay(h, player, at.below(), Direction.UP);
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(ElectricPumpTests.speed(h, pump) > 0, "the electric pump should run"))
+			.thenWaitUntil(() -> h.assertTrue(tankAt(h, tank).getTankInventory().getFluidAmount() > 0,
+				"water should reach the tank through " + run.size() + " PVC pipes; pressure ends at pipe "
+					+ run.stream().filter(at -> pressed(h, at)).count()))
+			.thenExecute(() -> h.assertTrue(pressed(h, run.get(run.size() - 1)),
+				"the electric pump should push through all " + run.size() + " PVC pipes"))
 			.thenSucceed();
 	}
 

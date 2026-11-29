@@ -1,0 +1,18 @@
+{
+  "formula": "Sn",
+  "items": [
+    "mcremix:tin_ingot",
+    "mcremix:tin_nugget",
+    "mcremix:tin_block"
+  ],
+  "fluids": [
+    "mcremix:molten_tin"
+  ],
+  "atoms": [
+    {
+      "l": "Sn",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

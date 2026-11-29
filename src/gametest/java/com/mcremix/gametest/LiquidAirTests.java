@@ -58,6 +58,8 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
@@ -357,6 +359,18 @@ public class LiquidAirTests {
 		});
 	}
 
+	/** An expansion valve beside lava melts as the column does, and its aluminium sets as rough aluminium. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void anExpansionValveMeltsIntoRoughAluminium(GameTestHelper h) {
+		BlockPos at = p(4, 3, 4);
+		KilnTests.walledLava(h, at.below());
+		valve(h, at);
+		h.succeedWhen(() -> {
+			h.assertFalse(h.getBlockState(at).getBlock() instanceof ExpansionValveBlock, "waiting for it to melt");
+			h.assertTrue(FluidPartTests.roughAluminiumNear(h, at), "it should set as rough aluminium");
+		});
+	}
+
 	// ---------------------------------------------------------------- the cold
 
 	/**
@@ -603,6 +617,38 @@ public class LiquidAirTests {
 				"waiting for 8 urea, have " + pressurizer.made() + ", " + pressurizer.job());
 			h.assertTrue(pressurizer.output().getFluid().isSame(net.minecraft.world.level.material.Fluids.WATER)
 				&& pressurizer.output().getAmount() == 100, "and 100 mB of water, have " + of(pressurizer.output()));
+		});
+	}
+
+	/**
+	 * Urea grows seagrass in still water as bone meal does, used by hand on the sand under the water or from a
+	 * dispenser facing the water. The pools lie ten blocks apart, past where one's bone meal can spread seagrass to the
+	 * other.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
+	public static void ureaGrowsSeagrassAsBoneMealDoes(GameTestHelper h) {
+		BlockPos byHand = p(2, 2, 4), dispensed = p(12, 2, 4);
+		for (BlockPos water : new BlockPos[] { byHand, dispensed }) {
+			// sand on stone, as on a sea floor: over the air under the platform it falls, and the seagrass with it
+			h.setBlock(water.below(2), Blocks.STONE);
+			h.setBlock(water.below(), Blocks.SAND);
+			for (Direction d : Direction.Plane.HORIZONTAL)
+				h.setBlock(water.relative(d), Blocks.GLASS);
+			h.setBlock(water, Blocks.WATER);
+		}
+		TestPlayer player = GT.player(h, p(2, 2, 7));
+		ItemStack urea = ModAir.UREA.asStack(2);
+		GT.click(h, player, byHand.below(), Direction.UP, 0.5, urea);
+		GT.assertIs(h, byHand, Blocks.SEAGRASS);
+		h.assertTrue(urea.getCount() == 1, "growing it should use one urea, " + urea.getCount() + " left");
+		BlockPos dispenser = dispensed.west();
+		h.setBlock(dispenser, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, Direction.EAST));
+		((DispenserBlockEntity) h.getBlockEntity(dispenser)).setItem(0, ModAir.UREA.asStack(2));
+		h.setBlock(dispenser.above(), Blocks.REDSTONE_BLOCK);
+		h.succeedWhen(() -> {
+			GT.assertIs(h, dispensed, Blocks.SEAGRASS);
+			ItemStack left = ((DispenserBlockEntity) h.getBlockEntity(dispenser)).getItem(0);
+			h.assertTrue(left.getCount() == 1, "the dispenser should use one urea, " + left + " left");
 		});
 	}
 

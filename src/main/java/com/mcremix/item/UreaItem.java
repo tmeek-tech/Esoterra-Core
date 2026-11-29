@@ -2,6 +2,7 @@ package com.mcremix.item;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockSource;
+import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -19,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Urea (the distillation design, stage 4; Taran: bulk bone meal): squeezed hot out of ammonia and CO2. On a crop it
  * grows it one stage, every time, where bone meal grows several by chance; on anything else bone meal works on it does
- * what one bone meal does. Dispensers use it as they use bone meal.
+ * what one bone meal does, seagrass and coral under water too. Dispensers use it as they use bone meal.
  */
 public class UreaItem extends Item {
 	public UreaItem(Properties properties) {
@@ -33,6 +34,15 @@ public class UreaItem extends Item {
 		if (feed(context.getItemInHand(), level, pos, context.getPlayer())) {
 			if (!level.isClientSide)
 				level.levelEvent(1505, pos, 0);
+			return InteractionResult.sidedSuccess(level.isClientSide);
+		}
+		// as bone meal does: on the floor of still water it grows seagrass, or coral in a warm sea
+		Direction face = context.getClickedFace();
+		BlockPos beside = pos.relative(face);
+		if (level.getBlockState(pos).isFaceSturdy(level, pos, face)
+			&& BoneMealItem.growWaterPlant(context.getItemInHand(), level, beside, face)) {
+			if (!level.isClientSide)
+				level.levelEvent(1505, beside, 0);
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
 		return InteractionResult.PASS;
@@ -61,7 +71,7 @@ public class UreaItem extends Item {
 			protected ItemStack execute(BlockSource source, ItemStack stack) {
 				ServerLevel level = source.getLevel();
 				BlockPos pos = source.getPos().relative(source.getBlockState().getValue(DispenserBlock.FACING));
-				setSuccess(feed(stack, level, pos, null));
+				setSuccess(feed(stack, level, pos, null) || BoneMealItem.growWaterPlant(stack, level, pos, null));
 				if (isSuccess())
 					level.levelEvent(1505, pos, 0);
 				return stack;

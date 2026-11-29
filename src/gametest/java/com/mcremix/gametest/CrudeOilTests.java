@@ -27,6 +27,7 @@ import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.CrudeOilBlock;
 import com.mcremix.fluids.FuelGasCloud;
 import com.mcremix.fluids.GasCloud;
+import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.fluids.SourGasCloud;
 import com.mcremix.fluids.SulfurDioxideCloud;
 import com.mcremix.fluids.FluidPartMaterial;
@@ -59,6 +60,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
@@ -81,6 +83,7 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Crude oil (stage 3 of the distillation design, 0.33.0): pockets of it sealed in the rock; a hose pulley that draws it
@@ -308,6 +311,29 @@ public class CrudeOilTests {
 		});
 	}
 
+	/**
+	 * Oil lying on a pool of lava goes up as well as oil beside it: Forge asks a fluid only about its sides and the
+	 * block above. Molten metal, hotter than lava, lights oil beside it too.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void crudeOilOnLavaOrBesideMoltenMetalGoesUp(GameTestHelper h) {
+		BlockPos lava = p(4, 2, 4), metal = p(8, 2, 4), oil = metal.east();
+		for (Direction d : Direction.Plane.HORIZONTAL)
+			h.setBlock(lava.relative(d), Blocks.STONE);
+		h.setBlock(lava, Blocks.LAVA);
+		h.setBlock(lava.above(), crude());
+		for (BlockPos at : new BlockPos[] { metal.west(), oil.east(), metal.north(), metal.south(), oil.north(), oil.south() })
+			h.setBlock(at, Blocks.STONE);
+		h.setBlock(metal, ModFluids.molten(MoltenMetal.IRON).block().getDefaultState());
+		h.setBlock(oil, crude());
+		// before either fluid's first flow, 30 ticks on
+		h.runAtTickTime(10, () -> {
+			h.assertTrue(!isCrude(h, lava.above()), "oil lying on lava should go up, there is " + h.getBlockState(lava.above()));
+			h.assertTrue(!isCrude(h, oil), "oil beside molten iron should go up, there is " + h.getBlockState(oil));
+			h.succeed();
+		});
+	}
+
 	// ---------------------------------------------------------------- splitting it
 
 	/**
@@ -504,6 +530,14 @@ public class CrudeOilTests {
 		ChainDriveTests.expectCraft(h, KineticTests.part("waxed_copper_chain_drive"),
 			KineticTests.part("copper_chain_drive"), ModItems.PARAFFIN_WAX.get());
 		ChainDriveTests.expectCraft(h, Items.CANDLE, Items.STRING, null, null, ModItems.PARAFFIN_WAX.get());
+		// Create's copper shingles and tiles too, at every stage, as with honeycomb
+		for (String stage : new String[] { "", "exposed_", "weathered_", "oxidized_" })
+			for (String shape : new String[] { "shingles", "shingle_slab", "shingle_stairs", "tiles", "tile_slab", "tile_stairs" }) {
+				Item bare = ForgeRegistries.ITEMS.getValue(new ResourceLocation("create", stage + "copper_" + shape));
+				Item waxed = ForgeRegistries.ITEMS.getValue(new ResourceLocation("create", "waxed_" + stage + "copper_" + shape));
+				ChainDriveTests.expectCraft(h, waxed, bare, ModItems.PARAFFIN_WAX.get());
+				ChainDriveTests.expectCraft(h, waxed, bare, Items.HONEYCOMB);
+			}
 		ItemStack coke = ModItems.PETROLEUM_COKE.asStack();
 		h.assertTrue(coke.is(itemTag("coke")) && ModItems.COAL_COKE.asStack().is(itemTag("coke")),
 			"the coke tag should hold both cokes");

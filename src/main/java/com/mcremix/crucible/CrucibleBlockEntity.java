@@ -137,6 +137,9 @@ public class CrucibleBlockEntity extends KineticBlockEntity {
 	private BlockPos spillAt;
 	private boolean syncQueued;
 
+	/** What comparators last read from it, so a big crucible tells those on all its blocks only when it changes. */
+	private int lastSignal;
+
 	public CrucibleBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
 	}
@@ -614,6 +617,17 @@ public class CrucibleBlockEntity extends KineticBlockEntity {
 	private void contentsChanged() {
 		setChanged();
 		syncQueued = true;
+		// setChanged tells only this block's comparators: those on a big crucible's other blocks read it too (0.46.1)
+		int now = signal();
+		if (level != null && isFormed() && now != lastSignal)
+			for (BlockPos part : BlockPos.betweenClosed(worldPosition, worldPosition.offset(2, 2, 2)))
+				level.updateNeighbourForOutputSignal(part, getBlockState().getBlock());
+		lastSignal = now;
+	}
+
+	/** What a comparator reads from it: nothing when empty, 1 to 15 as it fills. */
+	public int signal() {
+		return stored() == 0 ? 0 : 1 + Math.round(14f * stored() / capacity());
 	}
 
 	/** Metal still to come from the items waiting to melt. */
@@ -688,8 +702,9 @@ public class CrucibleBlockEntity extends KineticBlockEntity {
 			return InteractionResult.PASS;
 		}
 		if (held.getItem() instanceof BucketItem bucket && MoltenMetal.of(bucket.getFluid()) != null) {
+			// with no room for a bucket it stays full: passed on, it would empty itself out on top (0.46.1)
 			if (capacity() - stored() < MoltenMetal.SOURCE)
-				return InteractionResult.PASS;
+				return InteractionResult.sidedSuccess(level.isClientSide);
 			if (!level.isClientSide) {
 				add(new FluidStack(bucket.getFluid(), MoltenMetal.SOURCE));
 				if (!player.isCreative())

@@ -1,6 +1,9 @@
 package com.mcremix.crucible;
 
+import javax.annotation.Nullable;
+
 import com.mcremix.registry.ModBlockEntities;
+import com.simibubi.create.api.schematic.state.SchematicStateFilter;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -17,6 +20,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -35,7 +39,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * of the lip; turning the shaft back stands it up again. Twenty-seven of them placed as a 3x3x3 cube join into one big
  * crucible, hung on the shafts at the middles of its two sides; see {@link CrucibleBlockEntity}.
  */
-public class CrucibleBlock extends KineticBlock implements IBE<CrucibleBlockEntity> {
+public class CrucibleBlock extends KineticBlock implements IBE<CrucibleBlockEntity>, SchematicStateFilter {
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 	/** Part of a 3x3x3 crucible. */
 	public static final BooleanProperty FORMED = BooleanProperty.create("formed");
@@ -123,9 +127,18 @@ public class CrucibleBlock extends KineticBlock implements IBE<CrucibleBlockEnti
 	/** How full it is, as a tank reads. */
 	@Override
 	public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
-		return getBlockEntityOptional(level, pos).map(CrucibleBlockEntity::controller)
-			.map(c -> c.stored() == 0 ? 0 : 1 + Math.round(14f * c.stored() / c.capacity()))
+		return getBlockEntityOptional(level, pos).map(CrucibleBlockEntity::controller).map(CrucibleBlockEntity::signal)
 			.orElse(0);
+	}
+
+	/**
+	 * Printed from a schematic, a big crucible's blocks go down as plain crucibles and join as the last one lands, as
+	 * when placed by hand: Create carries over none of what ties a block to its corner (0.46.1: each printed block was a
+	 * big crucible of its own, that never tipped).
+	 */
+	@Override
+	public BlockState filterStates(@Nullable BlockEntity be, BlockState state) {
+		return state.setValue(FORMED, false);
 	}
 
 	@Override

@@ -54,6 +54,9 @@ public abstract class AirCurrentMixin {
 		if (reach != maxDistance || reach >= range)
 			return;
 		BlockPos hit = source.getAirCurrentPos().relative(direction, reach + 1);
+		// the edge of the loaded world stops the air too: what lies past it is not to be loaded for a look
+		if (!level.isLoaded(hit))
+			return;
 		if (!(BlockEntityBehaviour.get(level, hit, ThermalBehaviour.TYPE) instanceof FrictionHeatBehaviour heat))
 			return;
 		float strength = Math.abs(source.getSpeed()) * ModdedConfigs.server().kinetics.encasedFanCoolingStrength.getF()

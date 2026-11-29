@@ -2,6 +2,7 @@ package com.mcremix.kinetics;
 
 import org.patryk3211.powergrid.electricity.base.ThermalBehaviour;
 
+import com.mcremix.machines.Fittings;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.content.decoration.bracket.BracketedBlockEntityBehaviour;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -84,17 +85,21 @@ public final class TitaniumBurning {
 		int metal = 0;
 		if (FrictionPoints.isBare(state)) {
 			BracketedBlockEntityBehaviour brackets = FrictionPoints.brackets(level, pos);
-			if (brackets != null && brackets.isBracketPresent()
-				&& KineticMaterials.of(brackets.getBracket()) == KineticMaterial.TITANIUM
-				&& brackets.removeBracket(false) != null)
-				metal = AluminiumMelting.metalIn(KineticPart.BRACKET);
+			// with no titanium bracket left on it there is nothing to burn, and no powder (0.46.1)
+			if (brackets == null || !brackets.isBracketPresent()
+				|| KineticMaterials.of(brackets.getBracket()) != KineticMaterial.TITANIUM
+				|| brackets.removeBracket(false) == null)
+				return;
+			metal = AluminiumMelting.metalIn(KineticPart.BRACKET);
 		} else {
 			BlockState inner = FrictionPoints.innerPart(be);
 			metal = AluminiumMelting.metalIn(state);
 			if (inner != null)
 				KineticBlockEntity.switchToBlockState(level, pos, inner);
-			else
+			else {
+				Fittings.dropFitted(level, pos);
 				level.removeBlock(pos, false);
+			}
 		}
 		// what is left behind is at the air's temperature, as when aluminium melts off
 		FrictionHeatBehaviour left = level.getBlockEntity(pos) instanceof KineticBlockEntity kinetic

@@ -3,18 +3,27 @@ package com.mcremix.fluids;
 import javax.annotation.Nullable;
 
 import com.mcremix.McRemix;
+import com.mcremix.mixin.DispenserBlockAccessor;
 import com.mcremix.registry.ModFluids;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BucketPickup;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluids;
@@ -62,6 +71,39 @@ public class WildWater {
 			return stack;
 		Chemical kind = kind(level, pos);
 		return kind == null ? stack : kind.stack(stack.getAmount());
+	}
+
+	/**
+	 * A dispenser's empty bucket dipped in the sea comes up full of salt water too, and dipped where it snows cold water:
+	 * vanilla's dispensers pick water up with no {@link FillBucketEvent}, so they came up with plain water (0.46.1).
+	 * Anything else they do as before. On the common setup's main-thread work. (A dispenser on one of Create's
+	 * contraptions still comes up with plain water.)
+	 */
+	public static void setup() {
+		DispenseItemBehavior plain = ((DispenserBlockAccessor) Blocks.DISPENSER)
+			.mcremix$getDispenseMethod(new ItemStack(Items.BUCKET));
+		DefaultDispenseItemBehavior dropping = new DefaultDispenseItemBehavior();
+		DispenserBlock.registerBehavior(Items.BUCKET, (source, stack) -> {
+			ServerLevel level = source.getLevel();
+			Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
+			BlockPos pos = source.getPos().relative(facing);
+			BlockState state = level.getBlockState(pos);
+			Chemical kind = kind(level, pos);
+			if (kind == null || !state.getFluidState().is(Fluids.WATER) || !(state.getBlock() instanceof BucketPickup pickup)
+				|| pickup.pickupBlock(level, pos, state).isEmpty())
+				return plain.dispense(source, stack);
+			level.gameEvent(null, GameEvent.FLUID_PICKUP, pos);
+			// the click and the puff of smoke vanilla's makes
+			level.levelEvent(LevelEvent.SOUND_DISPENSER_DISPENSE, source.getPos(), 0);
+			level.levelEvent(LevelEvent.PARTICLES_SHOOT, source.getPos(), facing.get3DDataValue());
+			ItemStack filled = new ItemStack(ModFluids.chemical(kind).bucket().get());
+			stack.shrink(1);
+			if (stack.isEmpty())
+				return filled;
+			if (((DispenserBlockEntity) source.getEntity()).addItem(filled) < 0)
+				dropping.dispense(source, filled);
+			return stack;
+		});
 	}
 
 	/** An empty bucket dipped in the sea comes up full of salt water, and dipped where it snows cold water. */

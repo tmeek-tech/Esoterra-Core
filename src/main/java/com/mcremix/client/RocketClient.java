@@ -1,7 +1,7 @@
 package com.mcremix.client;
 
+import java.util.HashMap;
 import java.util.Map;
-import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
@@ -33,9 +33,18 @@ import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
  * crossing from its riders.
  */
 public final class RocketClient {
-	private static final Map<Object, RocketSound> SOUNDS = new WeakHashMap<>();
+	/**
+	 * The roar playing for each rocket and each counting Flight Computer. A roar holds on to what it follows, so stopped
+	 * ones are let go as new ones start, and all of them when the world is left ({@link #forget}).
+	 */
+	private static final Map<Object, RocketSound> SOUNDS = new HashMap<>();
 
 	private RocketClient() {}
+
+	/** Lets every roar go, as the client's world unloads. */
+	public static void forget() {
+		SOUNDS.clear();
+	}
 
 	public static void registerOverlays(RegisterGuiOverlaysEvent event) {
 		event.registerAboveAll("rocket_fade", (gui, graphics, partialTick, width, height) -> {
@@ -68,18 +77,23 @@ public final class RocketClient {
 		if (countdown < 0 || countdown > FlightComputerBlockEntity.IGNITION || survey == null)
 			return;
 		Level level = computer.getLevel();
-		float spool = 0.3f + 0.7f * (1 - countdown / (float) FlightComputerBlockEntity.IGNITION);
 		Vec3 at = Vec3.atCenterOf(computer.getBlockPos());
-		sound(computer, () -> at, () -> spool, () -> !computer.isRemoved() && computer.countdown() >= 0);
+		sound(computer, () -> at, () -> spool(computer), () -> !computer.isRemoved() && computer.countdown() >= 0);
 		boolean air = level != null && !Moon.isAirless(level);
 		for (BlockPos nozzle : survey.nozzles)
-			plume(level, Vec3.atBottomCenterOf(nozzle), spool, air);
+			plume(level, Vec3.atBottomCenterOf(nozzle), spool(computer), air);
+	}
+
+	/** How far the engines on the pad have spooled up: a third at ignition, all the way at lift-off. */
+	private static float spool(FlightComputerBlockEntity computer) {
+		return 0.3f + 0.7f * (1 - Math.max(0, computer.countdown()) / (float) FlightComputerBlockEntity.IGNITION);
 	}
 
 	private static void sound(Object source, Supplier<Vec3> where, DoubleSupplier loudness, BooleanSupplier alive) {
 		RocketSound playing = SOUNDS.get(source);
 		if (playing != null && !playing.isStopped())
 			return;
+		SOUNDS.values().removeIf(RocketSound::isStopped);
 		RocketSound sound = new RocketSound(where, loudness, alive);
 		SOUNDS.put(source, sound);
 		Minecraft.getInstance().getSoundManager().play(sound);
@@ -143,7 +157,9 @@ public final class RocketClient {
 			this.looping = true;
 			this.delay = 0;
 			this.pitch = 0.5f;
-			this.volume = 0.01f;
+			// how far a sound carries is set as it starts, 16 blocks to each unit of volume over one: the roar carries 64
+			// (what is heard is no louder than at one)
+			this.volume = 4f;
 			Vec3 at = where.get();
 			this.x = at.x;
 			this.y = at.y;

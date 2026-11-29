@@ -26,6 +26,7 @@ import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -53,6 +54,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
@@ -377,6 +379,39 @@ public class GlassLabTests {
 	}
 
 	/**
+	 * Players are told what an incomplete still lacks as pieces go on, while it stays incomplete: with its condenser put
+	 * on, the goggles move on from the condenser to the cow receiver it still lacks.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void anIncompleteStillTellsPlayersWhatItLacksNow(GameTestHelper h) {
+		BlockPos flask = p(4, 3, 4), head = flask.above();
+		campfire(h, flask.below());
+		h.setBlock(flask, ModBlocks.ROUND_FLASK.getDefaultState());
+		h.setBlock(head, ModBlocks.STILL_HEAD.getDefaultState().setValue(StillHeadBlock.FACING, Direction.EAST));
+		roof(h, head, head.east());
+		RoundFlaskBlockEntity still = (RoundFlaskBlockEntity) h.getBlockEntity(flask);
+		still.handler().fill(Chemical.WOOD_SPIRIT.stack(1000), FluidAction.EXECUTE);
+		String[] told = { "" };
+		h.onEachTick(() -> {
+			if (GT.toldClients(h, flask))
+				told[0] = h.getBlockEntity(flask).getUpdateTag().getString("Missing");
+		});
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(still.job() == Job.INCOMPLETE && "condenser".equals(told[0]),
+				"players should be told the still lacks its condenser, they were told '" + told[0] + "'"))
+			.thenIdle(10)
+			.thenExecute(() -> condenser(h, head.east(), Direction.WEST, CoilCondenserBlock.Shape.STILL,
+				Chemical.COLD_WATER.stack(1000)))
+			.thenWaitUntil(() -> {
+				h.assertTrue(still.missing().equals("receiver"), "with its condenser on it should lack its receiver, it lacks "
+					+ still.missing());
+				h.assertTrue("receiver".equals(told[0]), "players should be told it lacks its receiver now, they were told '"
+					+ told[0] + "'");
+			})
+			.thenSucceed();
+	}
+
+	/**
 	 * Wood spirit poured in after a bucket of water, so it sits in the flask's second tank, still distils once a bucket
 	 * takes the water back out.
 	 */
@@ -683,6 +718,74 @@ public class GlassLabTests {
 				&& reflux.input(0).getAmount() == 250 && reflux.input(1).isEmpty(),
 				"the spare 250 mB of dichloride should all be left, and the caustic soda used up: it holds "
 					+ reflux.input(0).getAmount() + " mB of " + reflux.input(0).getDisplayName().getString());
+		});
+	}
+
+	/**
+	 * A wrench never turns a coil condenser to face up, where it would look as it does standing on a flask and serve
+	 * nothing: clicked on a side it lies down, and clicked there again it stands back up facing down, on the flask, which
+	 * then refluxes. Until 0.46.1 the second click faced it up, and the flask sat idle under it.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void aWrenchNeverTurnsACondenserToFaceUp(GameTestHelper h) {
+		CoilCondenserBlock block = (CoilCondenserBlock) ModBlocks.COIL_CONDENSER.get();
+		for (Direction facing : Direction.values())
+			for (Direction clicked : Direction.values()) {
+				if (facing == Direction.UP)
+					continue;
+				BlockState turned = block.getRotatedBlockState(
+					block.defaultBlockState().setValue(CoilCondenserBlock.FACING, facing), clicked);
+				h.assertTrue(turned.getValue(CoilCondenserBlock.FACING) != Direction.UP,
+					"a wrench on its " + clicked + " side should not turn one facing " + facing + " to face up");
+			}
+		BlockPos flask = p(4, 3, 4);
+		fire(h, flask.below());
+		h.setBlock(flask, ModBlocks.ROUND_FLASK.getDefaultState());
+		condenser(h, flask.above(), Direction.DOWN, CoilCondenserBlock.Shape.UPRIGHT, new FluidStack(Fluids.WATER, 1000));
+		roof(h, flask.above());
+		TestPlayer player = GT.player(h, p(4, 4, 2));
+		GT.click(h, player, flask.above(), Direction.NORTH, .5, AllItems.WRENCH.asStack());
+		Direction laid = h.getBlockState(flask.above()).getValue(CoilCondenserBlock.FACING);
+		h.assertTrue(laid.getAxis().isHorizontal(), "a wrench on its side should lay it down, it faces " + laid);
+		GT.click(h, player, flask.above(), Direction.NORTH, .5, AllItems.WRENCH.asStack());
+		Direction stood = h.getBlockState(flask.above()).getValue(CoilCondenserBlock.FACING);
+		h.assertTrue(stood == Direction.DOWN, "on the same side again it should stand back up, facing down, it faces "
+			+ stood);
+		RoundFlaskBlockEntity reflux = (RoundFlaskBlockEntity) h.getBlockEntity(flask);
+		reflux.handler().fill(Chemical.ETHYLENE_DICHLORIDE.stack(250), FluidAction.EXECUTE);
+		reflux.handler().fill(Chemical.CAUSTIC_SODA.stack(250), FluidAction.EXECUTE);
+		h.succeedWhen(() -> h.assertTrue(amount(fluids(reflux, Direction.NORTH), Chemical.ETHYLENE_GLYCOL) == 250,
+			"stood back up, it should serve the flask, which should make glycol"));
+	}
+
+	/**
+	 * Goggles on lab glass follow its work: while a hot tube's batch runs, players are told how far on it is at least
+	 * once a second. Until 0.46.1 they were told only when its job, heat or tanks changed, and read 1 to 5% throughout.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void labGlassTellsPlayersHowFarOnItIs(GameTestHelper h) {
+		BlockPos tube = p(4, 3, 4);
+		fire(h, tube.below());
+		h.setBlock(tube, ModBlocks.HOT_TUBE.getDefaultState());
+		roof(h, tube);
+		fluids(h.getBlockEntity(tube), Direction.NORTH).fill(Chemical.METHANOL.stack(250), FluidAction.EXECUTE);
+		h.getBlockEntity(tube).getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(
+			slots -> slots.insertItem(0, ModItems.COPPER_MESH.asStack(), false));
+		// what players were last told: how far on it was and how far it had to go
+		int[] told = { 0, 0 };
+		h.onEachTick(() -> {
+			if (GT.toldClients(h, tube)) {
+				CompoundTag tag = h.getBlockEntity(tube).getUpdateTag();
+				told[0] = tag.getInt("Progress");
+				told[1] = tag.getInt("Required");
+			}
+		});
+		h.succeedWhen(() -> {
+			CompoundTag now = h.getBlockEntity(tube).saveWithoutMetadata();
+			int progress = now.getInt("Progress"), required = now.getInt("Required");
+			h.assertTrue(required > 0 && progress * 100 >= required * 90, "the batch should be nearly done");
+			h.assertTrue(told[1] > 0 && told[0] * 100 >= told[1] * 70, "players should have been told it is at least 70% "
+				+ "on, they were told " + told[0] + " of " + told[1] + " while it was " + progress + " of " + required);
 		});
 	}
 

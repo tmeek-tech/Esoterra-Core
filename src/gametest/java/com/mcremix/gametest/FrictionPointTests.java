@@ -19,6 +19,7 @@ import com.mcremix.kinetics.KineticRatings.Stability;
 import com.mcremix.kinetics.KineticRatings.Strength;
 import com.mcremix.kinetics.ShaftSupport;
 import com.mcremix.kinetics.TieredKinetic;
+import com.mcremix.mixin.BracketedBlockEntityBehaviourAccessor;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllBlocks;
@@ -26,6 +27,8 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.decoration.bracket.BracketBlock;
 import com.simibubi.create.content.decoration.bracket.BracketBlock.BracketType;
+import com.simibubi.create.content.decoration.bracket.BracketedBlockEntityBehaviour;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.content.kinetics.speedController.SpeedControllerBlock;
@@ -37,6 +40,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.locale.Language;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -44,6 +48,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -572,6 +577,73 @@ public class FrictionPointTests {
 			h.assertTrue(GT.bracketOn(h, weathering) != null, "the weathered shaft should keep its bracket once the change has settled");
 			h.assertItemEntityNotPresent(part("copper_bracket").asItem(), waxed, 3);
 			h.assertItemEntityNotPresent(part("brass_bracket").asItem(), weathering, 3);
+			h.succeed();
+		});
+	}
+
+	/**
+	 * Honeycomb waxes a bracket with its part, and an axe takes the wax off both, or scrapes both a stage. Until 0.46.1
+	 * the bracket was put back as it was, so a copper one went on weathering by a waxed shaft.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void honeycombAndAnAxeWorkOnABracketWithItsPart(GameTestHelper h) {
+		BlockPos waxed = p(4, 2, 4), scraped = p(8, 2, 4);
+		GT.bracketedX(h, waxed, part("copper_shaft"), part("copper_bracket"));
+		GT.bracketedX(h, scraped, part("weathered_copper_shaft"), part("weathered_copper_bracket"));
+		h.runAtTickTime(3, () -> {
+			TestPlayer player = GT.player(h, p(6, 2, 10));
+			GT.click(h, player, waxed, Direction.UP, 0, new ItemStack(Items.HONEYCOMB));
+			GT.assertIs(h, waxed, part("waxed_copper_shaft"));
+			h.assertTrue(isWaxed(GT.bracketOn(h, waxed)), "honeycomb should wax the bracket with its part, it has "
+				+ GT.bracketOn(h, waxed));
+			GT.click(h, player, waxed, Direction.UP, 0, new ItemStack(Items.IRON_AXE));
+			GT.assertIs(h, waxed, part("copper_shaft"));
+			BlockState unwaxed = GT.bracketOn(h, waxed);
+			h.assertTrue(unwaxed != null && !isWaxed(unwaxed), "an axe should take the wax off both, it has " + unwaxed);
+
+			// the bracket can weather a stage in the ticks before, at a random tick's odds
+			BlockState before = GT.bracketOn(h, scraped);
+			GT.click(h, player, scraped, Direction.UP, 0, new ItemStack(Items.IRON_AXE));
+			GT.assertIs(h, scraped, part("exposed_copper_shaft"));
+			BlockState after = GT.bracketOn(h, scraped);
+			h.assertTrue(before != null && after != null
+				&& after.getBlock() == WeatheringCopper.getPrevious(before.getBlock()).orElse(null),
+				"an axe should scrape the bracket a stage with its part, from " + before + " it is " + after);
+			h.succeed();
+		});
+	}
+
+	private static boolean isWaxed(BlockState bracket) {
+		return bracket != null && bracket.getBlock() instanceof TieredKinetic tiered && tiered.variant().waxed();
+	}
+
+	/**
+	 * A bracket taken off on the server alone, here because the block it is bolted to goes, comes off on clients too:
+	 * told of its part with no bracket written, a client takes its own copy's off. Until 0.46.1 it stayed drawn there,
+	 * and counted in their goggles.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void aBracketThatComesOffComesOffOnClientsToo(GameTestHelper h) {
+		BlockPos held = p(5, 2, 4), loose = p(6, 2, 4);
+		GT.bracketedX(h, held, part("copper_shaft"), part("copper_bracket"));
+		GT.bracketedX(h, loose, part("copper_shaft"), part("copper_bracket"));
+		BlockState[] fitted = new BlockState[1];
+		h.runAtTickTime(5, () -> {
+			fitted[0] = GT.bracketOn(h, loose);
+			h.assertTrue(fitted[0] != null, "the bracket should be on");
+			h.setBlock(loose.below(), Blocks.AIR);
+		});
+		h.runAtTickTime(15, () -> {
+			h.assertTrue(GT.bracketOn(h, loose) == null, "with the block it is bolted to gone, the bracket should come off");
+			GT.assertIs(h, loose, part("copper_shaft"));
+			KineticBlockEntity be = GT.kinetic(h, loose);
+			CompoundTag sent = be.getUpdateTag();
+			BracketedBlockEntityBehaviour behaviour = be.getBehaviour(BracketedBlockEntityBehaviour.TYPE);
+			// a client's copy, with the bracket it was last told of
+			((BracketedBlockEntityBehaviourAccessor) behaviour).mcremix$setBracket(fitted[0]);
+			be.handleUpdateTag(sent);
+			h.assertTrue(behaviour.getBracket() == null, "told of the part with no bracket, a client should take its "
+				+ "bracket off too, it has " + behaviour.getBracket());
 			h.succeed();
 		});
 	}

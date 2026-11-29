@@ -866,6 +866,8 @@ def lang():
             'Burns _kerosene_ in _liquid oxygen_ for _600 kN_ of thrust: enough to lift a rocket of up to _55 '
             'tonnes_ off the ground. _Glue_ it under a rocket with tanks of both, a _seat_ and a _Flight Computer_. '
             "_Blazing_ hot while it burns, so keep _aluminium_ away from it."),
+        # JEI's Furnace heat page notes when it heats from below (0.46.1)
+        'mcremix.jei.below.rocket_engine': 'Only while it burns, from three seconds before lift-off',
         'block.mcremix.rocket_engine.tooltip.condition1': 'Burning',
         'block.mcremix.rocket_engine.tooltip.behaviour1': (
             "Drinks _73 mB_ of kerosene and _130 mB_ of liquid oxygen a second from the rocket's tanks: nearly _two "

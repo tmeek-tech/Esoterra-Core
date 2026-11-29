@@ -1,10 +1,14 @@
 package com.mcremix.moon;
 
+import java.util.Map;
 import java.util.UUID;
+import java.util.WeakHashMap;
 
 import com.mcremix.McRemix;
 import com.mcremix.kiln.SteelFurnaceBlockEntity;
 
+import it.unimi.dsi.fastutil.longs.LongLinkedOpenHashSet;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -30,6 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingBreatheEvent;
 import net.minecraftforge.event.entity.living.LivingDrownEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -51,7 +56,8 @@ import net.minecraftforge.fml.common.Mod;
  * bubbles, and the vacuum hurts you.</li>
  * <li>Nothing burns: torches, lanterns and lit jack o'lanterns won't place, a campfire is placed out, flint and steel
  * and fire charges strike nothing (but a Steel Furnace, which can be fed oxygen, and TNT, which carries its own),
- * fire goes out at once (BlockStateBaseMixin) and anything burning stops.</li>
+ * fire goes out at once (BlockStateBaseMixin) and anything burning stops. Whatever is set down burning some other
+ * way, lit by a dispenser or a burning arrow or landed by a rocket, goes out or drops at the end of the tick.</li>
  * </ul>
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID)
@@ -140,6 +146,49 @@ public class MoonRules {
 			return false;
 		return state.getBlock() instanceof TorchBlock || state.getBlock() instanceof LanternBlock
 			|| state.getBlock() instanceof BaseFireBlock || state.is(Blocks.JACK_O_LANTERN);
+	}
+
+	/** Where something was just set down burning, in each moon level, to be put out at the end of the tick. */
+	private static final Map<ServerLevel, LongLinkedOpenHashSet> BURNING = new WeakHashMap<>();
+
+	/** Whether this is burning: a torch, lantern or lit jack o'lantern, or a lit campfire or candle. Fire goes by itself. */
+	static boolean burning(BlockState state) {
+		if (state.getBlock() instanceof BaseFireBlock)
+			return false;
+		return flame(state) || (state.getBlock() instanceof CampfireBlock || state.getBlock() instanceof AbstractCandleBlock)
+			&& state.hasProperty(BlockStateProperties.LIT) && state.getValue(BlockStateProperties.LIT);
+	}
+
+	/**
+	 * A block was set down, however it got there (BlockStateBaseMixin): by a dispenser's flint and steel, a burning arrow
+	 * or fireball, a rocket landing, a schematic. On the moon, burning, it is put out at the end of the tick, once
+	 * whatever set it down is done with it: a campfire or candle goes out, a torch, lantern or jack o'lantern drops
+	 * (0.46.1: only one placed or lit by hand was stopped).
+	 */
+	public static void placed(Level level, BlockPos pos, BlockState state) {
+		if (level instanceof ServerLevel server && Moon.is(server) && burning(state))
+			BURNING.computeIfAbsent(server, l -> new LongLinkedOpenHashSet()).add(pos.asLong());
+	}
+
+	@SubscribeEvent
+	public static void putOut(TickEvent.LevelTickEvent event) {
+		if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level))
+			return;
+		LongLinkedOpenHashSet queue = BURNING.get(level);
+		if (queue == null || queue.isEmpty())
+			return;
+		long[] batch = queue.toLongArray();
+		queue.clear();
+		for (long at : batch) {
+			BlockPos pos = BlockPos.of(at);
+			BlockState state = level.isLoaded(pos) ? level.getBlockState(pos) : null;
+			if (state == null || !burning(state))
+				continue;
+			if (flame(state))
+				level.destroyBlock(pos, true);
+			else
+				level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.LIT, false));
+		}
 	}
 
 	@SubscribeEvent

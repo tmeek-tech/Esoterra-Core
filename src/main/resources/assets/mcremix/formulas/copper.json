@@ -5,7 +5,8 @@
     "minecraft:copper_block",
     "create:copper_nugget",
     "create:copper_sheet",
-    "mcremix:copper_mesh"
+    "mcremix:copper_mesh",
+    "mcremix:native_copper"
   ],
   "fluids": [
     "mcremix:molten_copper"

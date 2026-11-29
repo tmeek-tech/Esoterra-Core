@@ -69,6 +69,20 @@ public class VillageTests {
 		h.succeed();
 	}
 
+	/**
+	 * With breeding off, a villager with plenty of food is still never ready to breed, so a pair never start: they keep
+	 * their food, and take no bed for a baby that would never be let into the world (0.46.1: vanilla gives that bed back
+	 * only when the baby is born, so each try used up a spare bed for good).
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void aFedVillagerIsNeverReadyToBreed(GameTestHelper h) {
+		Villager villager = h.spawn(EntityType.VILLAGER, p(4, 2, 4));
+		villager.getInventory().addItem(new ItemStack(Items.BREAD, 12));
+		h.assertTrue(villager.getAge() == 0 && !villager.isSleeping(), "a grown villager, awake");
+		h.assertFalse(villager.canBreed(), "it should never be ready to breed, however well fed");
+		h.succeed();
+	}
+
 	record SpawnCase(EntityType<?> type, MobSpawnType reason, boolean added) {}
 
 	@GameTest(template = GT.PLATFORM)

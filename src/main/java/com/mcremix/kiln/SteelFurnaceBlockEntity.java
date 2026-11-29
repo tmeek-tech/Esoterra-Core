@@ -89,7 +89,7 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 			contentsChanged();
 		}
 	};
-	/** The second fluid its recipe takes, if it takes one: a fluid only a recipe's second fluid is, kept apart. */
+	/** The second fluid its recipe takes, if it takes one, kept apart ({@link #takesCoFeed}). */
 	protected final FluidTank coFeed = new FluidTank(FEED_CAPACITY, this::takesCoFeed) {
 		@Override
 		protected void onContentsChanged() {
@@ -607,16 +607,33 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 	}
 
 	/**
-	 * The second feed tank takes a fluid some recipe takes second, and never one a recipe takes first; while the feed
-	 * tank holds something, only what its recipe takes second.
+	 * The second feed tank takes, while the feed tank holds something, what its recipe takes second, even a fluid another
+	 * recipe takes first: methanol is formaldehyde's feed and dimethylaniline's second fluid (0.46.1; it was refused, so
+	 * no dimethylaniline could be made). While the feed tank is empty, a fluid some recipe takes second and none first,
+	 * or one a recipe takes second whose catalyst lies in the chamber, when the catalyst of the recipe that takes it first
+	 * does not (methanol with alumina there), to wait for the fluid its recipe takes first.
 	 */
 	private boolean takesCoFeed(FluidStack stack) {
-		if (SteelFurnaceRecipe.find(level, stack).isPresent())
-			return false;
 		SteelFurnaceRecipe r = recipe();
 		if (r != null)
 			return r.coFeed() != null && r.coFeed().test(stack);
-		return SteelFurnaceRecipe.anyCoFeed(level, stack);
+		if (!SteelFurnaceRecipe.anyCoFeed(level, stack))
+			return false;
+		SteelFurnaceRecipe first = SteelFurnaceRecipe.find(level, stack).orElse(null);
+		return first == null || !catalystIn(first) && takenSecondOverCatalystIn(stack);
+	}
+
+	/** Whether what {@code r} runs over lies in the chamber, or it runs over nothing. */
+	private boolean catalystIn(SteelFurnaceRecipe r) {
+		return r.catalyst() == null || catalystSlot(r.catalyst()) >= 0;
+	}
+
+	/** Whether a recipe that runs over something in the chamber takes {@code stack} as its second fluid. */
+	private boolean takenSecondOverCatalystIn(FluidStack stack) {
+		for (SteelFurnaceRecipe r : level.getRecipeManager().getAllRecipesFor(ModRecipes.STEEL_FURNACE_TYPE.get()))
+			if (r.coFeed() != null && r.coFeed().test(stack) && r.catalyst() != null && catalystSlot(r.catalyst()) >= 0)
+				return true;
+		return false;
 	}
 
 	/**
@@ -1016,8 +1033,10 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 		}
 
 		/**
-		 * What a recipe takes first goes into the feed tank, and what one takes second into the second feed tank.
-		 * Oxygen goes to the fire, but for what the job in hand takes second.
+		 * What a recipe takes first goes into the feed tank, and what one takes second into the second feed tank; what
+		 * the job in hand, or the catalyst in the chamber, takes second goes there though another recipe takes it first
+		 * ({@link SteelFurnaceBlockEntity#takesCoFeed}). Oxygen goes to the fire, but for what the job in hand takes
+		 * second.
 		 */
 		@Override
 		public int fill(FluidStack resource, FluidAction action) {
@@ -1025,6 +1044,8 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 				int job = !feed.isEmpty() && coFeed.isFluidValid(resource) ? coFeed.fill(resource, action) : 0;
 				return job + takeOxygen(new FluidStack(resource, resource.getAmount() - job), action);
 			}
+			if (!feed.getFluid().isFluidEqual(resource) && coFeed.isFluidValid(resource))
+				return coFeed.fill(resource, action);
 			return feed.isFluidValid(resource) ? feed.fill(resource, action) : coFeed.fill(resource, action);
 		}
 

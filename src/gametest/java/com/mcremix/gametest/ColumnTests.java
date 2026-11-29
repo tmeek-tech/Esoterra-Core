@@ -688,6 +688,59 @@ public class ColumnTests {
 	}
 
 	/**
+	 * A column that comes to be shorter with blocks of it still standing above hands those blocks' cuts to the column they
+	 * stand as now: broken in the middle, the top two blocks of five keep the cuts of their layers; widened at the bottom,
+	 * which Create makes a wide column of its own, the three blocks above keep theirs; and a wide column whose
+	 * controller is broken keeps its upper cuts in the wide column its upper layers stand as (0.46.1: all were lost).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void cutsStayWithTheBlocksAColumnShrinksFrom(GameTestHelper h) {
+		BlockPos tall = p(2, 2, 3), widened = p(8, 2, 3), wide = p(3, 2, 9);
+		ColumnSectionBlockEntity five = column(h, tall, 1, 5);
+		five.column().section(3).fill(Chemical.KEROSENE.stack(600), FluidAction.EXECUTE);
+		five.column().section(4).fill(Chemical.NAPHTHA.stack(400), FluidAction.EXECUTE);
+		ColumnSectionBlockEntity four = column(h, widened, 1, 4);
+		four.column().section(1).fill(Chemical.WARM_WATER.stack(100), FluidAction.EXECUTE);
+		four.column().section(2).fill(Chemical.METHANOL.stack(50), FluidAction.EXECUTE);
+		four.column().section(3).fill(Chemical.KEROSENE.stack(200), FluidAction.EXECUTE);
+		ColumnSectionBlockEntity twoAcross = column(h, wide, 2, 3);
+		twoAcross.column().section(1).fill(Chemical.WARM_WATER.stack(1000), FluidAction.EXECUTE);
+		twoAcross.column().section(2).fill(Chemical.METHANOL.stack(1000), FluidAction.EXECUTE);
+		h.setBlock(tall.above(2), Blocks.AIR);
+		for (BlockPos beside : new BlockPos[] { widened.east(), widened.south(), widened.south().east() })
+			h.setBlock(beside, ModColumn.COLUMN_SECTION.getDefaultState());
+		h.setBlock(wide, Blocks.AIR);
+		h.startSequence()
+			.thenWaitUntil(() -> {
+				ColumnSectionBlockEntity top = section(h, tall.above(3)), upper = section(h, widened.above()),
+					upperWide = section(h, wide.above());
+				h.assertTrue(top.isController() && top.getHeight() == 2, "waiting for the top two to stand as a column");
+				h.assertTrue(upper.isController() && upper.getHeight() == 3 && section(h, widened).getWidth() == 2,
+					"waiting for the widened bottom to stand as a column of its own, under one of three");
+				h.assertTrue(upperWide.isController() && upperWide.getWidth() == 2 && upperWide.getHeight() == 2,
+					"waiting for the wide column's upper layers to stand as one");
+			})
+			// a tick more, for the columns below to trim what they no longer hold
+			.thenExecuteAfter(2, () -> {
+				Column top = section(h, tall.above(3)).column(), upper = section(h, widened.above()).column(),
+					upperWide = section(h, wide.above()).column();
+				h.assertTrue(holds(top.section(0).getFluid(), Chemical.KEROSENE, 600)
+					&& holds(top.section(1).getFluid(), Chemical.NAPHTHA, 400), "broken in the middle, the top two should "
+						+ "keep their cuts, not " + of(top.section(0).getFluid()) + " and " + of(top.section(1).getFluid()));
+				h.assertTrue(holds(upper.section(0).getFluid(), Chemical.WARM_WATER, 100)
+					&& holds(upper.section(1).getFluid(), Chemical.METHANOL, 50)
+					&& holds(upper.section(2).getFluid(), Chemical.KEROSENE, 200), "widened at the bottom, the three above "
+						+ "should keep theirs, not " + of(upper.section(0).getFluid()) + ", "
+						+ of(upper.section(1).getFluid()) + " and " + of(upper.section(2).getFluid()));
+				h.assertTrue(holds(upperWide.section(0).getFluid(), Chemical.WARM_WATER, 1000)
+					&& holds(upperWide.section(1).getFluid(), Chemical.METHANOL, 1000), "with its controller broken, the "
+						+ "wide column above should keep its cuts, not " + of(upperWide.section(0).getFluid()) + " and "
+						+ of(upperWide.section(1).getFluid()));
+			})
+			.thenSucceed();
+	}
+
+	/**
 	 * Where a column puts each cut: wood spirit's close pair needs two extra sections with no reflux, one with a ratio of
 	 * 1/2 and none with 1, and short of them part of the acetone escapes, half when one short; spare sections stand just
 	 * under the top; and a column too short for coal tar lets its two lightest cuts escape, the creosote going over.

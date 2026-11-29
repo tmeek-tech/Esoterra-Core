@@ -22,7 +22,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -87,6 +89,32 @@ public class SeaWaterTests {
 		ItemStack bucket = dip(h, pos);
 		h.assertTrue(bucket.is(Items.WATER_BUCKET), "a bucket dipped inland should come up full of water, has " + bucket);
 		h.succeed();
+	}
+
+	/**
+	 * A dispenser's empty bucket dipped in the sea comes up with salt water, as a player's does, and one inland with
+	 * water. Until 0.46.1 vanilla's dispensers picked water up with no event, and came up with plain water at sea.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void aDispenserDipsItsBucketInTheSeaForSaltWater(GameTestHelper h) {
+		BlockPos sea = p(4, 2, 8), inland = p(12, 2, 8);
+		sea(h, sea);
+		h.assertFalse(WildWater.isSea(h.getLevel(), h.absolutePos(inland)), "the plains should not be sea");
+		for (BlockPos pool : new BlockPos[] { sea, inland }) {
+			pool(h, pool, Direction.UP);
+			BlockPos at = pool.above();
+			h.setBlock(at, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, Direction.DOWN));
+			((DispenserBlockEntity) h.getBlockEntity(at)).setItem(0, new ItemStack(Items.BUCKET));
+			h.setBlock(at.above(), Blocks.REDSTONE_BLOCK);
+		}
+		h.succeedWhen(() -> {
+			ItemStack salt = ((DispenserBlockEntity) h.getBlockEntity(sea.above())).getItem(0);
+			ItemStack plain = ((DispenserBlockEntity) h.getBlockEntity(inland.above())).getItem(0);
+			h.assertTrue(plain.is(Items.WATER_BUCKET), "inland a dispenser's bucket should come up with water, has " + plain);
+			h.assertTrue(salt.is(ModFluids.chemical(Chemical.SALT_WATER).bucket().get()),
+				"in the sea it should come up with salt water, has " + salt);
+			h.assertBlockPresent(Blocks.AIR, sea);
+		});
 	}
 
 	/** A pump drawing through an open pipe end from a pool in the sea fills a fluid tank with salt water. */

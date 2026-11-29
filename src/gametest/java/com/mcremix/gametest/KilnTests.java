@@ -21,6 +21,7 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
@@ -45,6 +46,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemStackHandler;
 
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -403,6 +405,69 @@ public class KilnTests {
 					"the deployer's shovel should put the planks out and leave them in");
 			})
 			.thenSucceed();
+	}
+
+	/**
+	 * A lava bucket burnt in a Furnace whose tray is full: its empty bucket comes out of the firebox door, where it used to
+	 * be lost (0.46.1).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void aFullTrayDoesNotLoseTheEmptyBucket(GameTestHelper h) {
+		BlockPos pos = p(4, 2, 4);
+		h.setBlock(pos, ModBlocks.KILN.getDefaultState());
+		KilnBlockEntity kiln = kiln(h, pos);
+		CompoundTag tag = kiln.saveWithoutMetadata();
+		ItemStackHandler full = new ItemStackHandler(9);
+		for (int i = 0; i < full.getSlots(); i++)
+			full.setStackInSlot(i, new ItemStack(Items.CHARCOAL, 64));
+		tag.put("Tray", full.serializeNBT());
+		kiln.load(tag);
+		h.assertTrue(trayCount(kiln, Items.CHARCOAL) == 9 * 64, "the tray should start full");
+		lit(h, pos, new ItemStack(Items.LAVA_BUCKET));
+		h.succeedWhen(() -> {
+			h.assertTrue(kiln.isBurningFuel() && kiln.getFuelItem().isEmpty(), "waiting for the lava to burn");
+			h.assertItemEntityPresent(Items.BUCKET, pos.north(), 1.5);
+			h.assertTrue(trayCount(kiln, Items.CHARCOAL) == 9 * 64 && trayCount(kiln, Items.BUCKET) == 0,
+				"the full tray should be left as it was");
+		});
+	}
+
+	/** With room in the tray the empty bucket goes there, as it always has. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void theEmptyBucketGoesInTheTray(GameTestHelper h) {
+		BlockPos pos = p(4, 2, 4);
+		h.setBlock(pos, ModBlocks.KILN.getDefaultState());
+		KilnBlockEntity kiln = lit(h, pos, new ItemStack(Items.LAVA_BUCKET));
+		h.succeedWhen(() -> {
+			h.assertTrue(kiln.isBurningFuel() && trayCount(kiln, Items.BUCKET) == 1,
+				"the empty bucket should land in the tray, it holds " + trayCount(kiln, Items.BUCKET));
+			h.assertItemEntityNotPresent(Items.BUCKET, pos.north(), 2);
+		});
+	}
+
+	/**
+	 * Goggles on a lit Furnace with nothing in its chamber count its fuel down: players are told how much is left at least
+	 * once a second while it burns. Until 0.46.1 they were told only when something changed, so the reading stood at the
+	 * fuel's full time (160 seconds for Coal Coke) until the next fuel was taken.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void aLitFurnaceTellsPlayersHowMuchFuelIsLeft(GameTestHelper h) {
+		BlockPos pos = p(4, 2, 4);
+		h.setBlock(pos, ModBlocks.KILN.getDefaultState());
+		KilnBlockEntity kiln = lit(h, pos, new ItemStack(ModItems.COAL_COKE.get()));
+		// what players were last told
+		int[] told = { -1 };
+		h.onEachTick(() -> {
+			if (GT.toldClients(h, pos))
+				told[0] = kiln.getUpdateTag().getInt("BurnTime");
+		});
+		h.runAtTickTime(70, () -> {
+			int left = kiln.getUpdateTag().getInt("BurnTime");
+			h.assertTrue(left > 0 && left < 3200, "the Coal Coke should be burning, with " + left + " ticks left");
+			h.assertTrue(told[0] >= left && told[0] - left <= 20, "players should have been told it has about " + left
+				+ " ticks of fuel left, they were told " + told[0]);
+			h.succeed();
+		});
 	}
 
 	/**

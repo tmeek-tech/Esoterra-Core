@@ -234,16 +234,65 @@ public class Column {
 	}
 
 	/**
-	 * What no longer fits after it shrank, cut back: the sections above its top are lost with the blocks they were in,
-	 * and each tank keeps what its size holds.
+	 * What no longer fits after it shrank, cut back: each tank keeps what its size holds, and the sections above its top
+	 * go to the column the blocks they were in are part of now ({@link #handOnAbove}), or are lost with those blocks.
 	 */
 	void settle() {
-		if (sections.length > height)
+		if (sections.length > height) {
+			handOnAbove();
 			sections = java.util.Arrays.copyOf(sections, height);
+		}
 		for (FluidTank section : sections)
 			trim(section);
 		trim(feed);
 		trim(reflux);
+	}
+
+	/**
+	 * Before what is above its top is cut away, the cuts of the layers above it whose blocks still stand go to the column
+	 * those blocks are part of now, with the reflux and the trace that sit at the very top: only a layer whose blocks
+	 * are gone loses its cut. A column comes to be shorter with blocks of it standing above when a block in its middle
+	 * is broken, when its bottom is widened and Create makes a wide column of that layer alone, and when a wide one's
+	 * controller is broken and the block that took what it held is left a column of one (0.46.1: all of those lost the
+	 * cuts above). A column above that has not formed yet takes them in its lowest block, which hands them on as it
+	 * joins one ({@link ColumnSectionBlockEntity#setController}).
+	 */
+	private void handOnAbove() {
+		Level level = be.getLevel();
+		if (level == null || level.isClientSide)
+			return;
+		BlockPos base = be.getBlockPos();
+		for (int i = height; i < sections.length; i++) {
+			if (!(level.getBlockEntity(base.above(i)) instanceof ColumnSectionBlockEntity above)
+				|| above.getType() != be.getType())
+				continue;
+			ColumnSectionBlockEntity keeper = above.isController() ? above : above.getControllerBE();
+			if (keeper == null || keeper == be)
+				continue;
+			Column to = keeper.column();
+			int up = base.getY() - keeper.getBlockPos().getY();
+			for (int j = i; j < sections.length; j++) {
+				int at = j + up;
+				if (at < 0 || sections[j].isEmpty())
+					continue;
+				if (at >= to.sections.length) {
+					FluidTank[] grown = java.util.Arrays.copyOf(to.sections, at + 1);
+					for (int k = to.sections.length; k < grown.length; k++)
+						grown[k] = to.tank(CUT_PER_BLOCK);
+					to.sections = grown;
+				}
+				pour(to.sections[at], sections[j]);
+				sections[j].setFluid(FluidStack.EMPTY);
+			}
+			for (FluidTank[] top : new FluidTank[][] { { to.reflux, reflux }, { to.trace, trace } }) {
+				pour(top[0], top[1]);
+				top[1].setFluid(FluidStack.EMPTY);
+			}
+			to.changed = true;
+			keeper.setChanged();
+			changed = true;
+			return;
+		}
 	}
 
 	private void trim(FluidTank tank) {

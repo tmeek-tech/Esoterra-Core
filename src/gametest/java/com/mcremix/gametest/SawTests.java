@@ -31,6 +31,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -148,10 +149,14 @@ public class SawTests {
 		BlockPos golden = p(4, 2, 4), stone = p(4, 2, 11);
 		upwardSaw(h, golden, body(KineticMaterial.COPPER), SawBlades.GOLD, 32);
 		upwardSaw(h, stone, SawBlades.STONE, 32);
-		boolean[] skated = { false };
+		boolean[] skated = { false }, told = { false };
 		h.onEachTick(() -> {
-			if (skating(h, golden))
+			if (skating(h, golden)) {
 				skated[0] = true;
+				// what goes to clients, who draw the sparks
+				if (sawAt(h, golden).getUpdateTag().getBoolean("McRemixSkating"))
+					told[0] = true;
+			}
 		});
 		h.startSequence()
 			.thenExecuteAfter(5, () -> {
@@ -164,6 +169,7 @@ public class SawTests {
 			})
 			.thenExecute(() -> {
 				h.assertTrue(skated[0], "the stone should skate across the golden blade");
+				h.assertTrue(told[0], "clients should be told the stone is skating, to throw its sparks");
 				h.assertTrue(itemsAround(h, golden, Items.SMOOTH_STONE) == 1 && itemsAround(h, golden, Items.SMOOTH_STONE_SLAB) == 0,
 					"the stone should come off the golden saw uncut");
 				h.assertTrue(feed(h, golden, new ItemStack(Items.OAK_LOG)).isEmpty(), "the golden saw should take the log");
@@ -249,8 +255,12 @@ public class SawTests {
 				}
 			})
 			.thenExecute(() -> {
-				for (int i = 0; i < ALL.length; i++)
+				for (int i = 0; i < ALL.length; i++) {
 					h.assertTrue(itemsAround(h, p(7, 2, rows[i]), Items.OAK_LOG) == 2, ALL[i] + " saw should drop both logs");
+					// the saw went onto the contraption and back as its saved data
+					h.assertTrue(SawBlades.of(sawAt(h, p(8, 2, rows[i]))) == ALL[i],
+						ALL[i] + " saw should still have its blade once the piston stops, has " + SawBlades.of(sawAt(h, p(8, 2, rows[i]))));
+				}
 			})
 			.thenSucceed();
 	}
@@ -379,6 +389,24 @@ public class SawTests {
 				h.assertTrue(itemsAround(h, saw, SawBlades.GOLD.item()) == 1, "the gold blade should pop out");
 			})
 			.thenSucceed();
+	}
+
+	/**
+	 * A saw's blade goes into what it saves and what it tells clients, so a golden saw is still golden after its chunk
+	 * reloads, and clients draw the blade it has. Create's own write goes back early for both.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
+	public static void aSawKeepsItsBladeThroughASave(GameTestHelper h) {
+		BlockPos pos = p(4, 2, 4);
+		upwardSaw(h, pos, body(KineticMaterial.COPPER), SawBlades.GOLD, 0);
+		SawBlockEntity saw = sawAt(h, pos);
+		CompoundTag saved = saw.saveWithoutMetadata();
+		h.assertTrue(SawBlades.of(saved) == SawBlades.GOLD, "a saved golden saw should name its blade, saved " + saved);
+		h.assertTrue(SawBlades.of(saw.getUpdateTag()) == SawBlades.GOLD, "clients should be told the saw's blade");
+		fit(h, pos, SawBlades.IRON);
+		saw.load(saved);
+		h.assertTrue(SawBlades.of(saw) == SawBlades.GOLD, "a golden saw loaded from its save should be golden, is " + SawBlades.of(saw));
+		h.succeed();
 	}
 
 	/** A deployer holding a blade fits it to the saw it faces; a broken saw keeps its blade. */

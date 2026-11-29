@@ -11,6 +11,7 @@ import com.mcremix.kiln.KilnBlock;
 import com.mcremix.kiln.KilnFuels;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModTags;
+import com.mcremix.rocket.RocketEngineBlock;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -70,7 +71,7 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 
 	/**
 	 * What heats a machine as hot as {@code heat} from below it, noting in {@code notes} the less obvious: lava as its
-	 * bucket, fire as what lights it, a blaze burner's state, a heater's temperature.
+	 * bucket, fire as what lights it, a blaze burner's state, a heater's temperature, a rocket engine only burning.
 	 */
 	static List<ItemStack> below(HeatLevel heat, Map<Item, Component> notes) {
 		List<ItemStack> below = new ArrayList<>();
@@ -88,6 +89,8 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 				add(below, notes, Items.FLINT_AND_STEEL, "mcremix.jei.below.fire");
 			else if (block == Blocks.SOUL_FIRE)
 				add(below, notes, Items.SOUL_SOIL, "mcremix.jei.below.soul_fire");
+			else if (block instanceof RocketEngineBlock && block.asItem() != Items.AIR)
+				add(below, notes, block.asItem(), "mcremix.jei.below.rocket_engine");
 			else if (block.asItem() != Items.AIR)
 				add(below, notes, block.asItem(), null);
 		}

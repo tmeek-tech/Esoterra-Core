@@ -12,10 +12,13 @@ import com.mcremix.config.RemixConfig;
 import com.mcremix.drilling.DrillBits;
 import com.mcremix.drilling.FittedBits;
 import com.mcremix.drilling.TieredDrillBlock;
+import com.mcremix.kinetics.FrictionHeat;
 import com.mcremix.kinetics.KineticMaterial;
 import com.mcremix.machines.Fittings;
 import com.mcremix.machines.MachineKind;
 import com.mcremix.registry.ModMachines;
+import com.mcremix.sawing.FittedBlade;
+import com.mcremix.sawing.SawBlades;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllTags;
 import com.simibubi.create.api.stress.BlockStressValues;
@@ -23,10 +26,12 @@ import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import com.simibubi.create.content.contraptions.bearing.MechanicalBearingBlockEntity;
 import com.simibubi.create.content.contraptions.piston.LinearActuatorBlockEntity;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.drill.DrillBlock;
 import com.simibubi.create.content.kinetics.drill.DrillBlockEntity;
 import com.simibubi.create.content.kinetics.drill.DrillMovementBehaviour;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
+import com.simibubi.create.content.kinetics.saw.SawBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -496,5 +501,33 @@ public class DrillTests {
 			AllBlocks.ANDESITE_CASING.get(), null);
 		h.assertTrue(DrillBits.of(new ItemStack(AllBlocks.MECHANICAL_DRILL.get())) == DrillBits.IRON, "a new drill has iron bits");
 		h.succeed();
+	}
+
+	/**
+	 * Bits or a blade fitted in place of the iron ones outlive their drill or saw when it melts or burns away: an
+	 * aluminium drill melting from its own heat, an aluminium saw by a soul campfire and a titanium drill burning each
+	 * give theirs back (0.46.1: they went with the frame).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
+	public static void fittingsOutliveADrillOrSawThatMeltsOrBurns(GameTestHelper h) {
+		BlockPos melted = p(3, 2, 3), byFire = p(9, 2, 3), burnt = p(4, 2, 10);
+		h.setBlock(melted, body(KineticMaterial.ALUMINIUM).defaultBlockState().setValue(DrillBlock.FACING, Direction.UP));
+		fit(h, melted, DrillBits.DIAMOND);
+		h.setBlock(byFire, ModMachines.get(MachineKind.SAW, KineticMaterial.ALUMINIUM).get().defaultBlockState()
+			.setValue(SawBlock.FACING, Direction.UP));
+		((FittedBlade) h.getBlockEntity(byFire)).mcremix$setBlades(SawBlades.DIAMOND);
+		CrucibleTests.searing(h, byFire.south());
+		fixedDrill(h, burnt, body(KineticMaterial.TITANIUM), DrillBits.GOLD, Direction.EAST, 256);
+		h.runAtTickTime(5, () -> FrictionHeat.melt(GT.kinetic(h, melted)));
+		h.runAtTickTime(40, () -> FrictionHeatTests.warmTo(h, burnt,
+			FrictionHeat.BURNS_AT - 6 - FrictionHeatTests.air(h, burnt)));
+		h.succeedWhen(() -> {
+			for (BlockPos gone : new BlockPos[] { melted, byFire, burnt })
+				h.assertFalse(h.getBlockEntity(gone) instanceof KineticBlockEntity, "the machine at " + gone
+					+ " should have gone");
+			h.assertItemEntityPresent(DrillBits.DIAMOND.item(), melted, 2);
+			h.assertItemEntityPresent(SawBlades.DIAMOND.item(), byFire, 2);
+			h.assertItemEntityPresent(DrillBits.GOLD.item(), burnt, 2);
+		});
 	}
 }

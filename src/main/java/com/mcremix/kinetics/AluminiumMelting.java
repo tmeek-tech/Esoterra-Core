@@ -2,6 +2,7 @@ package com.mcremix.kinetics;
 
 import org.joml.Vector3f;
 
+import com.mcremix.air.ExpansionValveBlock;
 import com.mcremix.fluids.FluidHeat;
 import com.mcremix.fluids.MetalElectricPumpBlock;
 import com.mcremix.fluids.MoltenMetal;
@@ -12,6 +13,7 @@ import com.mcremix.fluids.Spills;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.heat.HeatSources;
 import com.mcremix.kiln.KilnBlock;
+import com.mcremix.machines.Fittings;
 import com.mcremix.machines.MachineBody;
 import com.simibubi.create.content.decoration.bracket.BracketedBlockEntityBehaviour;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -86,6 +88,7 @@ public class AluminiumMelting {
 			} else {
 				if (inner != null)
 					metal += metalIn(inner);
+				Fittings.dropFitted(level, pos);
 				level.removeBlock(pos, false);
 			}
 		}
@@ -138,7 +141,8 @@ public class AluminiumMelting {
 	/**
 	 * The aluminium in a block that melts: a part's as below, a casing's (or a machine's, whose body is its casing) a
 	 * sheet, and a pipe's, pump's or tank's as their recipes put it in: two sheets and an ingot to four pipes, a pipe
-	 * and a cog to a pump, a pipe to an electric pump (with a motor), and two sheets to a tank.
+	 * and a cog to a pump, a pipe to an electric pump (with a motor), two sheets to a tank, and an expansion valve's tank
+	 * and two sheets more.
 	 */
 	public static int metalIn(BlockState state) {
 		if (state.getBlock() instanceof TieredKinetic tiered)
@@ -153,6 +157,8 @@ public class AluminiumMelting {
 			return PIPE_METAL;
 		if (state.getBlock() instanceof RatedTankBlock)
 			return 2 * FrictionHeat.CASING_METAL;
+		if (state.getBlock() instanceof ExpansionValveBlock)
+			return 4 * FrictionHeat.CASING_METAL;
 		return 0;
 	}
 

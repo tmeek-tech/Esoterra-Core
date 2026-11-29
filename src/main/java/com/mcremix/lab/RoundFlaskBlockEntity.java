@@ -258,6 +258,7 @@ public class RoundFlaskBlockEntity extends SmartBlockEntity implements IHaveGogg
 		Job before = job;
 		HeatLevel heatBefore = heat;
 		int vapourBefore = vapour;
+		String missingBefore = missing;
 		heat = LabGlass.heatUnder(level, worldPosition);
 		if (LabGlass.cracked(getBlockState()))
 			job = Job.CRACKED;
@@ -273,7 +274,8 @@ public class RoundFlaskBlockEntity extends SmartBlockEntity implements IHaveGogg
 		}
 		if (!job.boiling())
 			vapour = 0; // the thermometer reads only while something boils
-		if (job != before || heat != heatBefore || vapour != vapourBefore)
+		// what an incomplete still lacks changes as pieces go on and off, with its job the same
+		if (job != before || heat != heatBefore || vapour != vapourBefore || !missing.equals(missingBefore))
 			syncQueued = true;
 		if (syncQueued && level.getGameTime() % 5 == 0) {
 			syncQueued = false;

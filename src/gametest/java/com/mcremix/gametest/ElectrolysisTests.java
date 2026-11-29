@@ -319,6 +319,34 @@ public class ElectrolysisTests {
 		});
 	}
 
+	/** An Electrolyser part-way through a basin's batch keeps the charge it has put in through a load (0.46.1). */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void anElectrolyserKeepsItsBatchThroughALoad(GameTestHelper h) {
+		BlockPos at = p(3, 2, 4), sourceAt = p(8, 2, 4);
+		BasinBlockEntity basin = basin(h, p(4, 2, 4), FluidStack.EMPTY);
+		basin.getInputInventory().insertItem(0, ModItems.ALUMINA.asStack(), false);
+		electrolyser(h, at, Direction.EAST);
+		feed(h, at, electrode(), electrode());
+		source(h, sourceAt, VOLTS);
+		wireUp(h, sourceAt, at);
+		double[] before = new double[1];
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(charge(h, at) > 50, "waiting for it to put some charge in, has " + charge(h, at)))
+			.thenExecute(() -> {
+				before[0] = charge(h, at);
+				GT.reload(h, at);
+			})
+			.thenIdle(5)
+			.thenExecute(() -> h.assertTrue(charge(h, at) >= before[0],
+				"loaded again, it should keep the " + before[0] + " C it put in, has " + charge(h, at)))
+			.thenSucceed();
+	}
+
+	/** The coulombs the Electrolyser at {@code at} has put into its basin's next batch, as it saves them. */
+	static double charge(GameTestHelper h, BlockPos at) {
+		return h.getBlockEntity(at).saveWithoutMetadata().getDouble("Charge");
+	}
+
 	/**
 	 * Tanks over a whole layer of andesite scaffolding are a vat, whether one block or two across; tanks over part of a
 	 * layer, or on the ground, are not. Taking a block of the scaffolding away breaks the vat up.

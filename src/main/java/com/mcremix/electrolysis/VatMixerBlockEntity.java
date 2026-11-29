@@ -111,6 +111,9 @@ public class VatMixerBlockEntity extends KineticBlockEntity {
 		super.write(compound, clientPacket);
 		compound.putString("Doing", doing.name());
 		compound.putInt("Stirred", stirred);
+		// what it is stirring, so a stir part-way through carries on after a load (0.46.1)
+		if (stirring != null)
+			compound.putString("Stirring", stirring.toString());
 	}
 
 	@Override
@@ -122,6 +125,7 @@ public class VatMixerBlockEntity extends KineticBlockEntity {
 			doing = Doing.STILL;
 		}
 		stirred = compound.getInt("Stirred");
+		stirring = compound.contains("Stirring") ? ResourceLocation.tryParse(compound.getString("Stirring")) : null;
 	}
 
 	@Override

@@ -738,6 +738,20 @@ public class PressurizerBlockEntity extends KineticBlockEntity {
 		tag.putBoolean("Reversed", reversed);
 	}
 
+	/**
+	 * What a schematic keeps of it. Create keeps none of what it saves, and printed with nothing it took itself for one
+	 * saved before 0.37.0, and squeezed whichever way it was turned (0.46.1).
+	 */
+	@Override
+	public void writeSafe(CompoundTag tag) {
+		super.writeSafe(tag);
+		tag.putBoolean("TwoBlock", true);
+		tag.putBoolean("SideShaft", true);
+		if (senseKnown)
+			tag.putBoolean("Sense", true);
+		tag.putBoolean("Reversed", reversed);
+	}
+
 	@Override
 	protected void read(CompoundTag tag, boolean clientPacket) {
 		super.read(tag, clientPacket);
