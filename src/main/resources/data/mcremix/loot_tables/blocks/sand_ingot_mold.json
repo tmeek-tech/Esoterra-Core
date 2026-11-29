@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mcremix:sand_ingot_mold",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "Metal",
+                  "target": "Metal",
+                  "op": "replace"
+                },
+                {
+                  "source": "Amount",
+                  "target": "Amount",
+                  "op": "replace"
+                },
+                {
+                  "source": "Cooling",
+                  "target": "Cooling",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mcremix:blocks/sand_ingot_mold"
+}

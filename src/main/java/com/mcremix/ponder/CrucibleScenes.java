@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.mcremix.crucible.CrucibleBlockEntity;
 import com.mcremix.fluids.MoltenMetal;
-import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
@@ -96,7 +96,7 @@ public class CrucibleScenes {
 			.placeNearTarget();
 		scene.idle(100);
 
-		ItemStack mold = ModItems.SAND_INGOT_MOLD.asStack();
+		ItemStack mold = ModBlocks.SAND_INGOT_MOLD.asStack();
 		scene.world().showSection(util.select().position(depot), Direction.DOWN);
 		scene.idle(10);
 		scene.world().createItemOnBeltLike(depot, Direction.UP, mold);
@@ -115,11 +115,11 @@ public class CrucibleScenes {
 		pour(scene, pot, MoltenMetal.BRASS);
 		scene.idle(3);
 		ItemStack filling = mold.copy();
-		ModItems.SAND_INGOT_MOLD.get().fill(filling, MoltenMetal.BRASS, 45);
+		ModBlocks.SAND_INGOT_MOLD.get().item().fill(filling, MoltenMetal.BRASS, 45);
 		swap(scene, depot, filling);
 		scene.idle(3);
 		ItemStack full = mold.copy();
-		ModItems.SAND_INGOT_MOLD.get().fill(full, MoltenMetal.BRASS, 90);
+		ModBlocks.SAND_INGOT_MOLD.get().item().fill(full, MoltenMetal.BRASS, 90);
 		swap(scene, depot, full);
 		contents(scene, pot, List.of(MoltenMetal.BRASS.stack(270)));
 		stopPouring(scene, pot);
@@ -127,7 +127,7 @@ public class CrucibleScenes {
 
 		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("A Sand Mold on a depot or belt under the stream fills with one metal, sets, and the casting breaks out")
+			.text("A Sand Mold under the stream, set down or on a depot or belt, fills with one metal, sets, and the casting breaks out")
 			.pointAt(util.vector().topOf(depot))
 			.placeNearTarget();
 		scene.idle(40);

@@ -106,7 +106,7 @@ public class ModPonderPlugin implements PonderPlugin {
 			.addStoryBoard("kiln/cementation", HeatScenes::cementation, HEAT);
 		entries.forComponents(ModBlocks.STONE_ANVIL, ModBlocks.CHIPPED_STONE_ANVIL, ModBlocks.DAMAGED_STONE_ANVIL)
 			.addStoryBoard("kiln/bloom", HeatScenes::ironBloom, HEAT);
-		entries.forComponents(ModBlocks.CRUCIBLE, ModItems.SAND_INGOT_MOLD, ModItems.SAND_BLOCK_MOLD)
+		entries.forComponents(ModBlocks.CRUCIBLE, ModBlocks.SAND_INGOT_MOLD, ModBlocks.SAND_BLOCK_MOLD)
 			.addStoryBoard("crucible/intro", CrucibleScenes::intro, HEAT, AllCreatePonderTags.KINETIC_APPLIANCES);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();

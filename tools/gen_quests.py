@@ -366,8 +366,8 @@ c.q('crucible', 0, 0, 'The Crucible', 'Melting by the heat below', [
 ], [item('mcremix:crucible')], deps=['hearth:hot'])
 c.q('molds', 1, 0, 'Pouring', 'Tip it into sand', [
 	"Turn the crucible's shaft to tip it. It pours whatever rises over the lip onto what's in front: a Sand Mold "
-	"on a depot or belt, a tank, another crucible, or the floor, where it spills and sets as rough metal. Aim "
-	"carefully.",
+	"set down or on a depot or belt, a tank, another crucible, or the floor, where it spills and sets as rough "
+	"metal. Aim carefully.",
 	"A press in a basin rams sand round an ingot or block to make a mold. A full mold sets in two seconds and "
 	"the casting breaks out.",
 	"@JEI: the Casting tab. Ponder: the crucible.",

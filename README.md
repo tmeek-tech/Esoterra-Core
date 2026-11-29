@@ -224,8 +224,8 @@ Brass Mechanical Pump's handwheel does its job, and one from an older world is P
 and bronze at Searing; iron, steel and netherite over a superheated Blaze Burner. Metal tools and armour, Create's
 diving gear among them, melt into half the metal they were made of. Metals that meet in it join as brass, bronze
 (copper and tin), solder (tin and lead), steel (iron and a Coal Coke) or netherite (gold and netherite scrap). Turning its shaft tips it over to pour whatever rises over its lip into what is in front: a **Sand
-Mold** on a depot or belt (pressed from sand round an ingot or a block), which sets and breaks out as an ingot or a
-block; a tank; another crucible; or the ground, where molten metal runs like slow lava, starts fires and sets into
+Mold** set down in front of it or on a depot or belt (pressed from sand round an ingot or a block; set down, it turns
+its runner to the stream), which sets and breaks out as an ingot or a block; a tank; another crucible; or the ground, where molten metal runs like slow lava, starts fires and sets into
 rough metal that mines back into ingots. Twenty-seven crucibles placed as a cube join into one big crucible that works
 nine times as fast.
 

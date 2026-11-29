@@ -176,14 +176,14 @@ public class CrucibleTests {
 		h.setBlock(depot, AllBlocks.DEPOT.getDefaultState());
 		IItemHandler depotItems = h.getBlockEntity(depot).getCapability(ForgeCapabilities.ITEM_HANDLER)
 			.orElseThrow(IllegalStateException::new);
-		depotItems.insertItem(0, new ItemStack(ModItems.SAND_INGOT_MOLD.get()), false);
+		depotItems.insertItem(0, ModBlocks.SAND_INGOT_MOLD.asStack(), false);
 		h.runAtTickTime(5, () -> GT.motor(h, at.west(), Direction.EAST, 32));
 		h.runAtTickTime(60, () -> {
 			h.assertTrue(crucible.tilt > 80, "a crucible on a turning shaft should tip over, not stand at "
 				+ crucible.tilt);
 			h.assertTrue(crucible.stored() == 0, "it should have poured all of it, not kept " + crucible.stored());
 			ItemStack mold = depotItems.getStackInSlot(0);
-			h.assertTrue(mold.is(ModItems.SAND_INGOT_MOLD.get()) && SandMoldItem.amount(mold) == 90,
+			h.assertTrue(mold.is(ModBlocks.SAND_INGOT_MOLD.asItem()) && SandMoldItem.amount(mold) == 90,
 				"the mold should be full, not " + mold + " " + mold.getTag());
 		});
 		h.runAtTickTime(130, () -> {

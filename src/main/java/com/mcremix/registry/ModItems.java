@@ -6,7 +6,6 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 
-import com.mcremix.crucible.SandMoldItem;
 import com.mcremix.drilling.DrillBits;
 import com.mcremix.electrolysis.CarbonElectrodeItem;
 import com.mcremix.item.FuelItem;
@@ -139,17 +138,6 @@ public class ModItems {
 
 	/** Seven clay balls shaped into a pot, to fire in the Furnace into a crucible. */
 	public static final ItemEntry<Item> UNFIRED_CRUCIBLE = REGISTRATE.item("unfired_crucible", Item::new)
-		.register();
-
-	/** Sand rammed round an ingot, or a block, by a Mechanical Press; see {@link SandMoldItem}. */
-	public static final ItemEntry<SandMoldItem> SAND_INGOT_MOLD = REGISTRATE
-		.item("sand_ingot_mold", p -> new SandMoldItem(p, false))
-		.properties(p -> p.stacksTo(16))
-		.register();
-
-	public static final ItemEntry<SandMoldItem> SAND_BLOCK_MOLD = REGISTRATE
-		.item("sand_block_mold", p -> new SandMoldItem(p, true))
-		.properties(p -> p.stacksTo(16))
 		.register();
 
 	/** Ethylene squeezed in steel sets into these: milky, translucent and waxy. Pressed into bushings. */
