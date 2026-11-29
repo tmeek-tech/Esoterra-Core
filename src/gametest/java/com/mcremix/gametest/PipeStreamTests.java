@@ -42,24 +42,26 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * A liquid pushed out of an open pipe end leaves as a stream (0.50.0, Taran): thrown out as far as its flow throws it,
- * up as a fountain that falls back round its pipe, each bucket's worth landing where the stream does; into water it
- * colours the water, lava makes stone and molten metal sinks and sets; what stands in it is shoved and splashed.
+ * A liquid pushed out of an open pipe end leaves as a stream (0.50.0, Taran): poured out of the side of a pipe as far as
+ * its flow throws it, falling steeply (0.51.2), up as a fountain that falls back round its pipe, each bucket's worth
+ * landing where the stream does; into water it colours the water, lava makes stone and molten metal sinks and sets;
+ * what stands in it is shoved and splashed.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
 public class PipeStreamTests {
 	/**
 	 * A line along +x at height {@code y} in row {@code z}: a source of {@code fluid}, Create's pump pushing east (its
-	 * cog beside it, south, turning at {@code rpm}) and two copper pipes, the last open at its east end. Returns that
-	 * pipe.
+	 * cog beside it, south, turning at {@code rpm}: steel past 128 RPM) and two copper pipes, the last open at its east
+	 * end. Returns that pipe.
 	 */
 	static BlockPos jet(GameTestHelper h, int y, int z, Fluid fluid, int rpm) {
 		BlockPos start = p(1, y, z);
 		FluidPartTests.source(h, start, fluid);
 		BlockPos pump = start.east();
 		h.setBlock(pump, AllBlocks.MECHANICAL_PUMP.getDefaultState().setValue(PumpBlock.FACING, Direction.EAST));
-		h.setBlock(pump.south(), AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+		Block cog = rpm > 128 ? KineticFamilies.get("steel_cogwheel").get() : AllBlocks.COGWHEEL.get();
+		h.setBlock(pump.south(), cog.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
 		GT.motor(h, start.south(), Direction.EAST, rpm);
 		FluidPipeBlock pipe = (FluidPipeBlock) AllBlocks.FLUID_PIPE.get();
 		h.setBlock(pump.east(), pipe.getAxisState(Direction.Axis.X));
@@ -124,14 +126,15 @@ public class PipeStreamTests {
 	}
 
 	/**
-	 * 32 mB a tick (a pump at 64 RPM) throws a stream 2 blocks up's worth: from 2.5 blocks above the floor it lands
-	 * 4.5 blocks out from the end, and 64 mB a tick 6.3 out; nothing is poured just in front of the end, as Create would.
+	 * 32 mB a tick (a pump at 64 RPM) pours out of the side of a pipe 2.5 blocks above the floor and lands 1.5 blocks
+	 * out from the end, and 64 mB a tick 2.15 out, coming down steeply; nothing is poured just in front of the end, as
+	 * Create would.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void aStreamLandsAsFarAsItsFlowThrowsIt(GameTestHelper h) {
 		BlockPos slow = jet(h, 4, 4, Fluids.WATER, 64), fast = jet(h, 4, 11, Fluids.WATER, 128);
-		basin(h, 6, 15, 1, 7, 1);
-		basin(h, 6, 15, 8, 14, 1);
+		basin(h, 5, 15, 1, 7, 1);
+		basin(h, 5, 15, 8, 14, 1);
 		int[] landed = { -1, -1 };
 		h.onEachTick(() -> {
 			for (int i = 0; i < 2; i++)
@@ -142,9 +145,14 @@ public class PipeStreamTests {
 		h.runAtTickTime(180, () -> {
 			h.assertTrue(landed[0] >= 0 && landed[1] >= 0, "both streams should have landed, at " + landed[0] + " and "
 				+ landed[1]);
-			h.assertTrue(landed[0] >= 8 && landed[0] <= 10, "the slower stream should land about 4.5 blocks out, at x 9, not "
+			h.assertTrue(landed[0] >= 6 && landed[0] <= 7, "the slower stream should land about 1.5 blocks out, at x 6, not "
 				+ landed[0]);
-			h.assertTrue(landed[1] >= 10 && landed[1] <= 12, "the faster about 6.3 out, at x 11, not " + landed[1]);
+			h.assertTrue(landed[1] >= 7 && landed[1] <= 8 && landed[1] > landed[0], "the faster about 2.15 out, at x 7, not "
+				+ landed[1]);
+			List<Vec3> points = PipeStreams.paths(h.getLevel(), h.absolutePos(fast), Direction.EAST, 64).get(0).points();
+			Vec3 last = points.get(points.size() - 1).subtract(points.get(points.size() - 2));
+			h.assertTrue(-last.y > 1.5 * Math.abs(last.x), "it should come down steeply, falling more than it goes out, not "
+				+ last);
 			for (BlockPos end : new BlockPos[] { slow, fast }) {
 				h.assertTrue(fluid(h, end.east()).isEmpty(), "nothing should be poured just in front of the end");
 				h.assertTrue(stream(h, end, Direction.EAST).rate(h.getLevel()) > 0, "the end should be pouring still");
@@ -160,7 +168,7 @@ public class PipeStreamTests {
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 260)
 	public static void aStreamIsThrownAsHardThroughEachBucket(GameTestHelper h) {
 		BlockPos end = jet(h, 4, 4, Fluids.WATER, 128);
-		basin(h, 6, 15, 1, 7, 1);
+		basin(h, 5, 15, 1, 7, 1);
 		int[] least = { Integer.MAX_VALUE }, going = { 0 };
 		h.onEachTick(() -> {
 			OpenEndStream stream = streamIfAny(h, end, Direction.EAST);
@@ -210,14 +218,14 @@ public class PipeStreamTests {
 	public static void aStreamColoursTheWaterItLandsIn(GameTestHelper h) {
 		Fluid honey = AllFluids.HONEY.get().getSource();
 		jet(h, 4, 4, honey, 64);
-		basin(h, 6, 15, 1, 7, 1);
-		water(h, 7, 14, 2, 6, 2, 2);
+		basin(h, 5, 15, 1, 7, 1);
+		water(h, 6, 14, 2, 6, 2, 2);
 		FluidStack poured = new FluidStack(honey, 1000);
 		h.succeedWhen(() -> {
 			WaterTints tints = WaterTints.get(h.getLevel());
 			float total = 0;
 			int coloured = 0;
-			for (int x = 7; x <= 14; x++)
+			for (int x = 6; x <= 14; x++)
 				for (int z = 2; z <= 6; z++) {
 					BlockPos at = p(x, 2, z);
 					h.assertTrue(fluid(h, at).is(net.minecraft.tags.FluidTags.WATER), "the pond should still be water at "
@@ -236,11 +244,11 @@ public class PipeStreamTests {
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 240)
 	public static void lavaPouredIntoWaterTurnsItToStone(GameTestHelper h) {
 		jet(h, 4, 4, Fluids.LAVA, 64);
-		basin(h, 6, 15, 1, 7, 1);
-		water(h, 7, 14, 2, 6, 2, 2);
+		basin(h, 5, 15, 1, 7, 1);
+		water(h, 6, 14, 2, 6, 2, 2);
 		BlockPos[] first = { null };
 		h.onEachTick(() -> {
-			for (int x = 7; x <= 14 && first[0] == null; x++)
+			for (int x = 6; x <= 14 && first[0] == null; x++)
 				for (int z = 2; z <= 6 && first[0] == null; z++)
 					if (!h.getBlockState(p(x, 2, z)).is(Blocks.WATER))
 						first[0] = p(x, 2, z);
@@ -248,9 +256,9 @@ public class PipeStreamTests {
 		h.succeedWhen(() -> {
 			h.assertTrue(first[0] != null, "the lava should have landed in the pond");
 			GT.assertIs(h, first[0], Blocks.STONE);
-			// from 1.6 blocks above the water, 32 mB a tick lands 3.6 out from the end
-			h.assertTrue(first[0].getX() >= 8 && first[0].getX() <= 9 && first[0].getZ() == 4,
-				"it should land about 3.6 blocks out from the end, not at " + first[0]);
+			// from 1.6 blocks above the water, 32 mB a tick lands 1.2 out from the end
+			h.assertTrue(first[0].getX() >= 6 && first[0].getX() <= 7 && first[0].getZ() == 4,
+				"it should land about 1.2 blocks out from the end, not at " + first[0]);
 		});
 	}
 
@@ -258,18 +266,18 @@ public class PipeStreamTests {
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 240)
 	public static void moltenMetalSinksAndSetsOnTheBottom(GameTestHelper h) {
 		jet(h, 5, 4, MoltenMetal.ZINC.fluid(), 64);
-		basin(h, 6, 15, 1, 7, 2);
-		water(h, 7, 14, 2, 6, 2, 3);
+		basin(h, 5, 15, 1, 7, 2);
+		water(h, 6, 14, 2, 6, 2, 3);
 		Block rough = ModFluids.molten(MoltenMetal.ZINC).rough().get();
 		h.succeedWhen(() -> {
 			BlockPos set = null;
-			for (int x = 7; x <= 14 && set == null; x++)
+			for (int x = 6; x <= 14 && set == null; x++)
 				for (int z = 2; z <= 6 && set == null; z++)
 					if (h.getBlockState(p(x, 2, z)).is(rough))
 						set = p(x, 2, z);
 			h.assertTrue(set != null, "rough zinc should have set on the bottom of the pond");
 			h.assertTrue(h.getBlockState(set.above()).is(Blocks.WATER), "with the water still over it");
-			for (int x = 7; x <= 14; x++)
+			for (int x = 6; x <= 14; x++)
 				for (int z = 2; z <= 6; z++)
 					h.assertFalse(h.getBlockState(p(x, 3, z)).is(rough), "nothing should set at the top of the water");
 		});
@@ -278,8 +286,9 @@ public class PipeStreamTests {
 	/** What stands in a stream of water is shoved along it, and put out if it was burning. */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void aStreamShovesAndDousesWhatStandsInIt(GameTestHelper h) {
-		BlockPos end = jet(h, 4, 4, Fluids.WATER, 64);
-		basin(h, 7, 15, 1, 7, 1);
+		// 128 mB a tick, which clears the pillar and lands beyond it, 3.1 out
+		BlockPos end = jet(h, 4, 4, Fluids.WATER, 256);
+		basin(h, 4, 15, 1, 7, 1);
 		// a pig on a pillar just in front of the end, in the stream's way
 		h.setBlock(p(5, 2, 4), Blocks.STONE);
 		h.setBlock(p(5, 3, 4), Blocks.STONE);
@@ -299,11 +308,11 @@ public class PipeStreamTests {
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 260)
 	public static void aStreamIntoABigBodyIsTakenIn(GameTestHelper h) {
 		BlockPos end = jet(h, 5, 4, Fluids.WATER, 64);
-		basin(h, 6, 15, 0, 8, 2);
-		// 8 by 7, 2 deep: more than a small pool
-		water(h, 7, 14, 1, 7, 2, 3);
+		basin(h, 5, 15, 0, 8, 2);
+		// 9 by 7, 2 deep: more than a small pool
+		water(h, 6, 14, 1, 7, 2, 3);
 		h.runAtTickTime(240, () -> {
-			for (int x = 6; x <= 15; x++)
+			for (int x = 5; x <= 15; x++)
 				for (int z = 0; z <= 8; z++)
 					h.assertTrue(fluid(h, p(x, 4, z)).isEmpty(), "nothing should pile up on the lake, but at " + p(x, 4, z));
 			h.assertTrue(stream(h, end, Direction.EAST).rate(h.getLevel()) > 0, "the pipe should still be pouring");
@@ -347,6 +356,27 @@ public class PipeStreamTests {
 		PipeStreams.Outcome landed = PipeStreams.land(h.getLevel(), path, new FluidStack(Fluids.WATER, 1000), false);
 		h.assertTrue(landed == PipeStreams.Outcome.PLACED, "it should have landed, not " + landed);
 		h.assertTrue(fluid(h, p(8, 3, 8)).isSource(), "it should be on top of the block it hit");
+		h.succeed();
+	}
+
+	/**
+	 * A fountain rises as high as its flow throws it, 8 blocks at 128 mB a tick and half as high at half the flow, slowed
+	 * by the air as the game's drops are.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aFountainRisesAsHighAsItsFlowThrowsIt(GameTestHelper h) {
+		BlockPos pipe = p(8, 2, 8);
+		h.setBlock(pipe, ((FluidPipeBlock) AllBlocks.FLUID_PIPE.get()).getAxisState(Direction.Axis.Y));
+		BlockPos at = h.absolutePos(pipe);
+		for (int flow : new int[] { 64, 128 }) {
+			double top = Double.NEGATIVE_INFINITY;
+			for (PipeStreams.Path path : PipeStreams.paths(h.getLevel(), at, Direction.UP, flow))
+				for (Vec3 point : path.points())
+					top = Math.max(top, point.y);
+			double rose = top - (at.getY() + 1), want = flow / 16.0;
+			h.assertTrue(Math.abs(rose - want) < .3, "at " + flow + " mB a tick it should rise " + want + " blocks, not "
+				+ rose);
+		}
 		h.succeed();
 	}
 

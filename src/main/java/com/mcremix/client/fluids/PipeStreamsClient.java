@@ -5,45 +5,27 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import org.joml.Matrix3f;
-import org.joml.Matrix4f;
-
 import com.mcremix.McRemix;
 import com.mcremix.fluids.FluidHeat;
 import com.mcremix.fluids.OpenEndStream;
 import com.mcremix.fluids.PipeStreams;
 import com.mcremix.fluids.PipeStreams.Path;
 import com.mcremix.heat.HeatLevel;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.simibubi.create.content.fluids.FluidFX;
 import com.simibubi.create.foundation.fluid.FluidHelper;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.event.level.LevelEvent;
@@ -52,22 +34,23 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * The streams out of open pipe ends, drawn ({@link PipeStreams}): Create's pipe says each tick that fluid goes out of an
- * end, and how fast it is going out, and the stream is drawn along the way it goes, as thick as the pipe's bore and
- * thinning as it falls faster, in the fluid's own flowing texture; where it lands it splashes. The way it goes is worked
- * out as the server works it out, so it is drawn landing where its fluid lands.
+ * The streams out of open pipe ends, drawn as drops ({@link PipeStreams}, 0.51.2, Taran: "Can you make it particles and
+ * fall more than like an arc?"): Create's pipe says each tick that fluid goes out of an end, and how fast as the server
+ * last said, and the end throws out drops of the liquid ({@link StreamDrop}), as many as the flow is strong, from across
+ * its bore and spread through the tick so they come out as a stream. Each is thrown as the server throws the stream,
+ * scattered a little, and falls as it works the stream out to fall, so the drops come down where the fluid lands;
+ * there they splash, and the stream is heard.
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID, value = Dist.CLIENT)
 public final class PipeStreamsClient {
-	/** How long a stream is still drawn after it was last said to flow, in ticks. */
+	/** How long a stream still pours after it was last said to flow, in ticks. */
 	private static final int KEPT = 3;
-	/** How far off a stream is still drawn, in blocks. */
-	private static final double DRAWN = 128;
-	/** How far off it splashes and is heard. */
+	/** How far off a stream's drops are thrown, in blocks. */
+	private static final double SHOWN = 96;
+	/** How far off it is heard. */
 	private static final double HEARD = 48;
-	/** How much of the flowing texture a block of stream takes, as the game's own water running down a block side. */
-	private static final float TEXTURE_PER_BLOCK = .5f;
-	private static final RenderType TYPE = RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS);
+	/** The most drops a stream throws a tick, at full flow; a fountain throws twice as many, all round. */
+	private static final double MOST_DROPS = 8;
 
 	private record Key(long pipe, Direction side) {}
 
@@ -94,7 +77,7 @@ public final class PipeStreamsClient {
 
 	/**
 	 * Create's pipe, on the client, each tick fluid goes out of its open end toward {@code side}, at {@code rate} mB a
-	 * tick as the server last said: whether this draws it, and Create's own pouring is left out.
+	 * tick as the server last said: whether this throws it as drops, and Create's own pouring is left out.
 	 */
 	public static boolean pouring(Level level, BlockPos pipe, Direction side, FluidStack fluid, int rate) {
 		if (level != Minecraft.getInstance().level || rate <= 0 || !PipeStreams.streams(fluid))
@@ -108,12 +91,12 @@ public final class PipeStreamsClient {
 		return true;
 	}
 
-	/** Whether the stream out of the end of {@code pipe} toward {@code side} is being drawn. */
+	/** Whether the stream out of the end of {@code pipe} toward {@code side} is being thrown as drops. */
 	public static boolean drawn(Level level, BlockPos pipe, Direction side) {
 		return level == Minecraft.getInstance().level && STREAMS.containsKey(new Key(pipe.asLong(), side));
 	}
 
-	/** How many streams are drawn, for the tests. */
+	/** How many streams are pouring, for the tests. */
 	public static int count() {
 		return STREAMS.size();
 	}
@@ -148,205 +131,79 @@ public final class PipeStreamsClient {
 				it.remove();
 				continue;
 			}
-			if (stream.pipe.distToCenterSqr(camera) < HEARD * HEARD)
-				splash(level, stream);
+			double far = stream.pipe.distToCenterSqr(camera);
+			if (far < SHOWN * SHOWN)
+				spray(level, stream);
+			if (far < HEARD * HEARD)
+				sound(level, stream);
 		}
 	}
 
 	/**
-	 * Drops fly off a stream as it goes, more the harder it is thrown, and where it lands it splashes: drops of itself
-	 * thrown up and back the way it came, and white water where it lands in a liquid. It is heard where it lands.
+	 * One tick's drops out of the end: more the stronger the flow (fewer with fewer particles set), each from somewhere
+	 * across the bore, thrown as the server throws the stream, a fountain's all round it, and scattered a little, more
+	 * the harder it is thrown, so the stream spreads and breaks up as it falls; a fountain's less, so it rises as one
+	 * jet and opens at the top.
 	 */
-	private static void splash(ClientLevel level, Stream stream) {
-		List<Path> paths = paths(level, stream);
-		if (paths.isEmpty())
+	private static void spray(ClientLevel level, Stream stream) {
+		RandomSource random = level.random;
+		Minecraft mc = Minecraft.getInstance();
+		boolean fountain = stream.side == Direction.UP;
+		double share = switch (mc.options.particles().get()) {
+			case ALL -> 1;
+			case DECREASED -> .5;
+			case MINIMAL -> .25;
+		};
+		double count = Mth.clamp(1 + stream.rate / 16.0, 1, MOST_DROPS) * (fountain ? 2 : 1) * share;
+		int drops = (int) count + (random.nextDouble() < count % 1 ? 1 : 0);
+		if (drops == 0)
+			return;
+		double bore = PipeStreams.radius(level.getBlockState(stream.pipe), stream.rate);
+		Direction side = stream.side;
+		Vec3 out = Vec3.atLowerCornerOf(side.getNormal());
+		Vec3 across = side.getAxis() == Direction.Axis.X ? new Vec3(0, 0, 1) : new Vec3(1, 0, 0);
+		Vec3 along = side.getAxis() == Direction.Axis.Y ? new Vec3(0, 0, 1) : new Vec3(0, 1, 0);
+		// clear of the end: a drop's box sits on its middle, and hangs from it under an end facing down
+		Vec3 start = PipeStreams.start(level, stream.pipe, side).add(out.scale(.03));
+		if (side == Direction.DOWN)
+			start = start.add(0, -.04, 0);
+		for (int i = 0; i < drops; i++) {
+			Vec3 v = PipeStreams.thrown(side, stream.rate, random.nextDouble() * Math.PI * 2);
+			// a fountain's jet holds together till it opens at the top
+			double scatter = fountain ? .004 + v.length() * .015 : .006 + v.length() * .04;
+			v = v.add(random.nextGaussian() * scatter, random.nextGaussian() * scatter, random.nextGaussian() * scatter);
+			double r = Math.sqrt(random.nextDouble()) * bore * .7, turn = random.nextDouble() * Math.PI * 2;
+			Vec3 at = start.add(across.scale(Math.cos(turn) * r)).add(along.scale(Math.sin(turn) * r));
+			// spread through the tick, so they come out as a stream and not in puffs
+			at = at.add(v.scale((i + random.nextDouble()) / drops));
+			float size = (float) (bore * (fountain ? .45 : .55) * (.8 + random.nextDouble() * .5));
+			mc.particleEngine.add(new StreamDrop(level, stream.fluid, at, v, size, true));
+		}
+	}
+
+	/** Where the stream lands it is heard, as a splash into a liquid, pouring onto a block, or popping if it is hot. */
+	private static void sound(ClientLevel level, Stream stream) {
+		if (--stream.sound > 0)
+			return;
+		Path landing = null;
+		for (Path path : paths(level, stream))
+			if (path.hit() != null) {
+				landing = path;
+				break;
+			}
+		if (landing == null)
 			return;
 		RandomSource random = level.random;
-		double strength = Mth.clamp(stream.rate / 128.0, .1, 2);
-		ParticleOptions drop = FluidFX.getFluidParticle(stream.fluid);
-		boolean water = FluidHelper.isWater(stream.fluid.getFluid());
-		boolean hot = FluidHelper.isLava(stream.fluid.getFluid()) || FluidHeat.of(stream.fluid).isAtLeast(HeatLevel.HOT);
-		// what one tick's flow throws off, shared among the ways a fountain goes
-		int spray = random.nextFloat() < strength * 2 ? 1 + random.nextInt(1 + (int) (strength * 3)) : 0;
-		for (int i = 0; i < spray; i++) {
-			List<Vec3> points = paths.get(random.nextInt(paths.size())).points();
-			if (points.size() < 4)
-				continue;
-			// mostly from the far half, where a stream breaks up
-			int at = points.size() / 3 + random.nextInt(points.size() * 2 / 3 - 1);
-			Vec3 p = points.get(at), going = points.get(at + 1).subtract(p);
-			level.addParticle(drop, p.x, p.y, p.z, going.x * 3 + (random.nextDouble() - .5) * .08,
-				going.y * 3 + random.nextDouble() * .05, going.z * 3 + (random.nextDouble() - .5) * .08);
-		}
-		Vec3 heard = null;
-		boolean intoLiquid = false;
-		for (Path path : paths) {
-			BlockHitResult hit = path.hit();
-			if (hit == null)
-				continue;
-			Vec3 end = path.end();
-			Vec3 coming = PipeStreams.velocityAtEnd(path);
-			boolean liquid = !level.getFluidState(hit.getBlockPos()).isEmpty();
-			double share = strength * 2 / paths.size();
-			// drops thrown up and back the way it came, more and higher the harder it lands
-			int drops = (int) share + (random.nextFloat() < share % 1 ? 1 : 0) + (random.nextInt(3) == 0 ? 1 : 0);
-			for (int i = 0; i < drops; i++) {
-				double up = .1 + random.nextDouble() * (.12 + .15 * strength);
-				level.addParticle(drop, end.x, end.y + .05, end.z, -coming.x * .3 + (random.nextDouble() - .5) * .25, up,
-					-coming.z * .3 + (random.nextDouble() - .5) * .25);
-			}
-			if (liquid || water)
-				for (int i = 0; i < 1 + share * 2; i++)
-					level.addParticle(ParticleTypes.SPLASH, end.x + (random.nextDouble() - .5) * .6, end.y + .1,
-						end.z + (random.nextDouble() - .5) * .6, (random.nextDouble() - .5) * .1, .15, (random.nextDouble() - .5) * .1);
-			if (hot && random.nextInt(8) == 0)
-				level.addParticle(ParticleTypes.LAVA, end.x, end.y + .1, end.z, 0, 0, 0);
-			if (heard == null) {
-				heard = end;
-				intoLiquid = liquid;
-			}
-		}
-		if (heard == null || --stream.sound > 0)
-			return;
 		stream.sound = 10 + random.nextInt(14);
+		double strength = Mth.clamp(stream.rate / 128.0, .1, 2);
+		BlockHitResult hit = landing.hit();
+		boolean intoLiquid = !level.getFluidState(hit.getBlockPos()).isEmpty();
+		boolean hot = FluidHelper.isLava(stream.fluid.getFluid()) || FluidHeat.of(stream.fluid).isAtLeast(HeatLevel.HOT);
 		SoundEvent sound = hot ? SoundEvents.LAVA_POP : intoLiquid ? SoundEvents.GENERIC_SPLASH : SoundEvents.BUCKET_EMPTY;
 		float volume = (float) (hot ? .3 : intoLiquid ? .06 + .1 * Math.min(1, strength) : .12 + .12 * Math.min(1, strength));
-		level.playLocalSound(heard.x, heard.y, heard.z, sound, SoundSource.BLOCKS, volume,
-			1.2f + random.nextFloat() * .4f, false);
-	}
-
-	@SubscribeEvent
-	public static void onRenderLevel(RenderLevelStageEvent event) {
-		if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || STREAMS.isEmpty())
-			return;
-		Minecraft mc = Minecraft.getInstance();
-		ClientLevel level = mc.level;
-		if (level == null)
-			return;
-		Vec3 camera = event.getCamera().getPosition();
-		PoseStack ms = event.getPoseStack();
-		MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-		VertexConsumer out = buffers.getBuffer(TYPE);
-		float time = (level.getGameTime() % 24000) + event.getPartialTick();
-		PoseStack.Pose pose = ms.last();
-		for (Stream stream : STREAMS.values())
-			if (stream.pipe.distToCenterSqr(camera) < DRAWN * DRAWN)
-				draw(level, stream, out, pose.pose(), pose.normal(), camera, time);
-		buffers.endBatch(TYPE);
-	}
-
-	/** Draws a stream as a ribbon along each way it goes, turned to face the eye, the flowing texture running along it. */
-	private static void draw(ClientLevel level, Stream stream, VertexConsumer out, Matrix4f pose, Matrix3f normal,
-		Vec3 camera, float time) {
-		List<Path> paths = paths(level, stream);
-		IClientFluidTypeExtensions client = IClientFluidTypeExtensions.of(stream.fluid.getFluid());
-		TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-			.apply(client.getFlowingTexture(stream.fluid));
-		int tint = client.getTintColor(stream.fluid);
-		int r = tint >> 16 & 255, g = tint >> 8 & 255, b = tint & 255;
-		boolean clear = ItemBlockRenderTypes.getRenderLayer(stream.fluid.getFluid().defaultFluidState()) == RenderType
-			.translucent();
-		int alpha = Math.round((tint >>> 24 & 255) * (clear ? .84f : .97f));
-		int glow = stream.fluid.getFluid().getFluidType().getLightLevel(stream.fluid);
-		double speed = PipeStreams.speed(stream.rate);
-		double bore = PipeStreams.radius(level.getBlockState(stream.pipe), stream.rate);
-		// a fountain's ways rise together: thinner each, they look one jet till they part
-		if (paths.size() > 1)
-			bore *= .5;
-		// the texture slides along as fast as the stream goes, up to what still looks like flow
-		float slide = (float) Math.min(.12, speed * TEXTURE_PER_BLOCK) * time;
-		// a glossy core, lighter, down the middle of each, so it reads as a round jet and not a flat strip
-		int cr = r + (255 - r) * 2 / 5, cg = g + (255 - g) * 2 / 5, cb = b + (255 - b) * 2 / 5;
-		for (Path path : paths) {
-			ribbon(level, path, out, pose, normal, camera, sprite, r, g, b, alpha, glow, speed, bore, 0, slide);
-			// on the jet's near side, so it is drawn over it, not into it
-			ribbon(level, path, out, pose, normal, camera, sprite, cr, cg, cb, alpha / 2, glow, speed, bore * .38,
-				bore * .6, slide * 1.3f);
-		}
-	}
-
-	private static void ribbon(ClientLevel level, Path path, VertexConsumer out, Matrix4f pose, Matrix3f normal,
-		Vec3 camera, TextureAtlasSprite sprite, int r, int g, int b, int alpha, int glow, double speed, double bore,
-		double near, float slide) {
-		List<Vec3> points = path.points();
-		int n = points.size();
-		if (n < 2)
-			return;
-		double startY = points.get(0).y;
-		Vec3[] across = new Vec3[n];
-		Vec3[] lifted = new Vec3[n];
-		int[] light = new int[n];
-		float[] along = new float[n];
-		float length = 0;
-		for (int i = 0; i < n; i++) {
-			Vec3 p = points.get(i);
-			if (i > 0)
-				length += (float) p.distanceTo(points.get(i - 1));
-			along[i] = length;
-			Vec3 tangent = points.get(Math.min(n - 1, i + 1)).subtract(points.get(Math.max(0, i - 1)));
-			Vec3 eye = camera.subtract(p);
-			Vec3 side = tangent.cross(eye);
-			if (side.lengthSqr() < 1e-8)
-				side = tangent.cross(new Vec3(0, 1, 0));
-			if (side.lengthSqr() < 1e-8)
-				side = new Vec3(1, 0, 0);
-			// as it falls faster it thins, as much flows through less
-			double fast = Math.sqrt(speed * speed + 2 * PipeStreams.GRAVITY * Math.max(0, startY - p.y));
-			double thick = bore * Mth.clamp(Math.sqrt(Math.max(speed, .02) / Math.max(fast, .02)), .6, 1.6);
-			// it starts at the pipe's full bore, and the last bit spreads as it lands
-			if (i == n - 1 && path.hit() != null)
-				thick *= 1.35;
-			across[i] = side.normalize().scale(thick);
-			if (near > 0)
-				lifted[i] = eye.lengthSqr() > near * near * 4 ? eye.normalize().scale(near) : Vec3.ZERO;
-			int packed = LevelRenderer.getLightColor(level, BlockPos.containing(p));
-			int block = Math.max(LightTexture.block(packed), glow), sky = LightTexture.sky(packed);
-			light[i] = LightTexture.pack(block, sky);
-		}
-		float u0 = sprite.getU(4), u1 = sprite.getU(12);
-		for (int i = 0; i + 1 < n; i++) {
-			// where along the texture each end of this bit is, split where the texture repeats
-			float t0 = along[i] * TEXTURE_PER_BLOCK - slide, t1 = along[i + 1] * TEXTURE_PER_BLOCK - slide;
-			if (t1 <= t0)
-				continue;
-			float from = t0;
-			while (from < t1) {
-				float tile = (float) Math.floor(from);
-				float to = Math.min(t1, tile + 1);
-				float f0 = (from - t0) / (t1 - t0), f1 = (to - t0) / (t1 - t0);
-				Vec3 a = lerp(points.get(i), points.get(i + 1), f0), c = lerp(points.get(i), points.get(i + 1), f1);
-				if (near > 0) {
-					a = a.add(lerp(lifted[i], lifted[i + 1], f0));
-					c = c.add(lerp(lifted[i], lifted[i + 1], f1));
-				}
-				Vec3 wa = lerp(across[i], across[i + 1], f0), wc = lerp(across[i], across[i + 1], f1);
-				float v0 = sprite.getV((from - tile) * 16), v1 = sprite.getV((to - tile) * 16);
-				int la = f0 < .5f ? light[i] : light[i + 1], lc = f1 < .5f ? light[i] : light[i + 1];
-				// drawn from the eye, so far from the world's middle it doesn't shake
-				a = a.subtract(camera);
-				c = c.subtract(camera);
-				vertex(out, pose, normal, a.subtract(wa), r, g, b, alpha, u0, v0, la);
-				vertex(out, pose, normal, a.add(wa), r, g, b, alpha, u1, v0, la);
-				vertex(out, pose, normal, c.add(wc), r, g, b, alpha, u1, v1, lc);
-				vertex(out, pose, normal, c.subtract(wc), r, g, b, alpha, u0, v1, lc);
-				from = to;
-			}
-		}
-	}
-
-	private static Vec3 lerp(Vec3 a, Vec3 b, float t) {
-		return new Vec3(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t);
-	}
-
-	private static void vertex(VertexConsumer out, Matrix4f pose, Matrix3f normal, Vec3 at, int r, int g, int b, int a,
-		float u, float v, int light) {
-		out.vertex(pose, (float) at.x, (float) at.y, (float) at.z)
-			.color(r, g, b, a)
-			.uv(u, v)
-			.overlayCoords(OverlayTexture.NO_OVERLAY)
-			.uv2(light)
-			.normal(normal, 0, 1, 0)
-			.endVertex();
+		Vec3 end = landing.end();
+		level.playLocalSound(end.x, end.y, end.z, sound, SoundSource.BLOCKS, volume, 1.2f + random.nextFloat() * .4f,
+			false);
 	}
 
 	@SubscribeEvent

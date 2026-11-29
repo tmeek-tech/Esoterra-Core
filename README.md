@@ -209,10 +209,10 @@ pressurised steam piped in from a Pressurizer, not on water and fire (its goggle
 engines do not use builds pressure: a steam whistle vents it, screaming, and without one the boiler bursts and scalds
 whoever is near.
 
-**Pipe streams.** A liquid pushed out of an open pipe end leaves as a stream: in an arc from an end facing sideways,
-as a fountain from one facing up, opening into eight streams that fall back round the pipe, and straight down from one
-facing down. The harder it is pushed the further it goes: 128 mB a tick, a pump at 256 RPM, throws a fountain 8 blocks
-up. Each bucket's worth is a source block where the stream lands, run down to rest on what is under it, and a lake or
+**Pipe streams.** A liquid pushed out of an open pipe end leaves as a stream of drops of itself: poured out of an end
+facing sideways and falling away steeply, thrown up as a fountain from one facing up that falls back all round the pipe,
+and straight down from one facing down. The harder it is pushed the further it goes: 128 mB a tick, a pump at 256 RPM,
+throws a fountain 8 blocks up, and pours 3 blocks out from the side of a pipe 2.5 blocks up. Each bucket's worth is a source block where the stream lands, run down to rest on what is under it, and a lake or
 the sea takes it in. A liquid landing in water colours it, and the colour clouds out through the water: a closed pond
 ends up evenly coloured, while in a lake or the sea it thins away. Lava landing in water makes stone, molten metal
 sinks and sets on the bottom, and liquid air freezes it. Whatever stands in a stream is shoved along it and splashed:

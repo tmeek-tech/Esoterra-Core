@@ -42,29 +42,31 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
- * Fluid pushed out of an open pipe end leaves as a stream (0.50.0, Taran): thrown out in an arc from an end facing
- * sideways, straight up as a fountain that falls back round the pipe from one facing up, or straight down. How far it
- * goes follows the flow out of the end ({@link #speed}): 128 mB a tick, Create's pump at 256 RPM through copper, throws
- * a fountain 8 blocks up, and half the flow half as high, so a trickle just pours over the rim. Every bucket's worth
- * lands where the stream does ({@link #land}): a source block there, the pool it lands in growing outward; into water
- * it tints the water ({@link WaterTints}), lava turns the water to stone and molten metal sinks and sets on the
- * bottom. Gases still vent at the end, as clouds.
+ * Fluid pushed out of an open pipe end leaves as a stream (0.50.0, Taran): poured out of an end facing sideways or
+ * down, falling steeply away from it (0.51.2, Taran: "fall more than like an arc"), or thrown straight up as a fountain
+ * that falls back round the pipe from one facing up. How hard follows the flow out of the end ({@link #speed}): 128 mB
+ * a tick, Create's pump at 256 RPM through copper, throws a fountain 8 blocks up, and half the flow half as high; out of
+ * the side of a pipe it pours at a third of that speed ({@link #POUR}). Every bucket's worth lands where the stream does
+ * ({@link #land}): a source block there, the pool it lands in growing outward; into water it tints the water
+ * ({@link WaterTints}), lava turns the water to stone and molten metal sinks and sets on the bottom. Gases still vent
+ * at the end, as clouds.
  * <p>
- * The path is the same on both sides, worked out from where the end is and how fast the fluid leaves it, so what a
- * player sees is where the fluid goes. The game ticks are real time and a block is a metre, so the stream falls at real
- * gravity.
+ * The stream moves as the game's own drops of liquid do, a tick at a time ({@link #trace}), and the client draws it as
+ * drops thrown out of the end that move the same way, so they land where its fluid does.
  */
 public final class PipeStreams {
 	private PipeStreams() {}
 
-	/** Real gravity, in blocks a tick, each tick. */
-	public static final double GRAVITY = 9.81 / 400;
+	/** How much faster a stream falls each tick, in blocks a tick: the game's own pull on its drops of liquid. */
+	public static final double GRAVITY = .04;
+	/** What a stream keeps of its speed each tick, as the game's drops do: the air slows it, so it falls away steeply. */
+	public static final double DRAG = .98;
+	/** How fast a stream pours out of the side or the bottom of a pipe, against a fountain thrown up at the same flow. */
+	public static final double POUR = 1 / 3.0;
 	/** How high a fountain rises for each mB a tick through the end. */
 	public static final double HEIGHT_PER_FLOW = 8.0 / 128;
 	/** The highest any stream is thrown, whatever pushes it. */
 	public static final double MAX_HEIGHT = 32;
-	/** How far the path is followed between checks for what it meets, in blocks. */
-	private static final double STEP = .25;
 	/** The longest a stream is followed, in ticks of flight, and the furthest it falls. */
 	private static final double MAX_FLIGHT = 240, MAX_FALL = 160;
 	/** How many ways a fountain falls back round its pipe: each bucket goes the next way round. */
@@ -116,9 +118,38 @@ public final class PipeStreams {
 		return level.getBlockState(front).canBeReplaced();
 	}
 
-	/** How fast fluid leaves an end at {@code flow} mB a tick, in blocks a tick: fast enough to rise {@link #height}. */
+	/** How fast a fountain at {@code flow} mB a tick is thrown up, in blocks a tick: fast enough to rise {@link #height}. */
 	public static double speed(double flow) {
-		return Math.sqrt(2 * GRAVITY * height(flow));
+		double height = height(flow);
+		if (height <= 0)
+			return 0;
+		double low = 0, high = 4;
+		for (int i = 0; i < 40; i++) {
+			double mid = (low + high) / 2;
+			if (rise(mid) < height)
+				low = mid;
+			else
+				high = mid;
+		}
+		return (low + high) / 2;
+	}
+
+	/** How fast {@code flow} mB a tick leaves an end toward {@code side}: up as a fountain, or poured out at {@link #POUR}. */
+	public static double speed(double flow, Direction side) {
+		return side == Direction.UP ? speed(flow) : speed(flow) * POUR;
+	}
+
+	/** How high a drop thrown straight up at {@code speed} rises, moving a tick at a time as {@link #trace} does. */
+	static double rise(double speed) {
+		double y = 0, v = speed;
+		for (int i = 0; i < 1000; i++) {
+			v -= GRAVITY;
+			if (v <= 0)
+				break;
+			y += v;
+			v *= DRAG;
+		}
+		return y;
 	}
 
 	/** How high a fountain at {@code flow} mB a tick rises. */
@@ -142,8 +173,8 @@ public final class PipeStreams {
 	}
 
 	/**
-	 * How thick a stream is, half across, in blocks: as thick as the bore of the pipe at full flow (thinner for a brass
-	 * pipe, thinner still for PVC), and thinner as the flow drops.
+	 * How thick a stream is, half across, in blocks, which sets how big its drops are drawn: as thick as the bore of the
+	 * pipe at full flow (thinner for a brass pipe, thinner still for PVC), and thinner as the flow drops.
 	 */
 	public static double radius(BlockState pipe, double flow) {
 		double bore = PvcPipes.isPipe(pipe) ? 1.25 / 16 : FluidPartMaterial.of(pipe) == FluidPartMaterial.BRASS ? 2 / 16.
@@ -152,12 +183,51 @@ public final class PipeStreams {
 	}
 
 	/**
-	 * How far from the pipe a fountain at {@code speed} falls back, at the height it left: 1 block for a low one, up
-	 * to 3 for the highest.
+	 * How far from the pipe a fountain rising {@code height} blocks falls back, at the height it left: 1 block for a low
+	 * one, up to 3 for the highest.
 	 */
-	static double fountainSpread(double speed) {
-		double height = speed * speed / (2 * GRAVITY);
+	static double fountainSpread(double height) {
 		return Math.max(1, Math.min(3, 1 + height / 8));
+	}
+
+	/**
+	 * How fast a fountain thrown up at {@code up} goes out sideways, so that it comes back down to the height it left
+	 * {@code spread} blocks from the pipe, moving a tick at a time as {@link #trace} does.
+	 */
+	static double fountainOut(double up, double spread) {
+		double y = 0, v = up, out = 0, kept = 1;
+		for (int i = 0; i < 1000; i++) {
+			v -= GRAVITY;
+			double was = y;
+			y += v;
+			if (y <= 0) {
+				// back down part way through this tick
+				out += kept * (was <= 0 ? 0 : was / (was - y));
+				break;
+			}
+			out += kept;
+			kept *= DRAG;
+			v *= DRAG;
+		}
+		// thrown up too slowly to rise at all, it only spills over the rim
+		return out <= 0 ? 0 : spread / out;
+	}
+
+	/**
+	 * How fast and which way a stream leaves the end toward {@code side} at {@code flow} mB a tick: straight out of it,
+	 * or for a fountain, up and out toward {@code angle}, in radians round from north, clockwise as seen from above.
+	 */
+	public static Vec3 thrown(Direction side, double flow, double angle) {
+		if (side != Direction.UP)
+			return Vec3.atLowerCornerOf(side.getNormal()).scale(speed(flow, side));
+		double up = speed(flow);
+		double out = fountainOut(up, fountainSpread(height(flow)));
+		return new Vec3(Math.sin(angle) * out, up, -Math.cos(angle) * out);
+	}
+
+	/** Where a stream out of the end of {@code pipe} toward {@code side} starts: a hair outside the end, clear of it. */
+	public static Vec3 start(BlockGetter level, BlockPos pipe, Direction side) {
+		return origin(level, pipe, side).add(Vec3.atLowerCornerOf(side.getNormal()).scale(.02));
 	}
 
 	/**
@@ -165,32 +235,29 @@ public final class PipeStreams {
 	 * a fountain, which falls back round the pipe, one each way it falls.
 	 */
 	public static List<Path> paths(Level level, BlockPos pipe, Direction side, double flow) {
-		Vec3 from = origin(level, pipe, side);
-		double v = speed(flow);
-		Vec3 out = Vec3.atLowerCornerOf(side.getNormal());
 		// a hair outside the pipe, so the path never meets the pipe it comes out of
-		Vec3 start = from.add(out.scale(.02));
+		Vec3 start = start(level, pipe, side);
 		if (side != Direction.UP)
-			return List.of(trace(level, start, out.scale(v)));
-		double spread = fountainSpread(v) * GRAVITY / (2 * Math.max(v, .05));
+			return List.of(trace(level, start, thrown(side, flow, 0)));
 		List<Path> paths = new ArrayList<>(FOUNTAIN_WAYS);
-		for (int i = 0; i < FOUNTAIN_WAYS; i++) {
-			// north first, then round clockwise as seen from above
-			double angle = Math.PI * 2 * i / FOUNTAIN_WAYS;
-			paths.add(trace(level, start, new Vec3(Math.sin(angle) * spread, v, -Math.cos(angle) * spread)));
-		}
+		// north first, then round clockwise as seen from above
+		for (int i = 0; i < FOUNTAIN_WAYS; i++)
+			paths.add(trace(level, start, thrown(side, flow, Math.PI * 2 * i / FOUNTAIN_WAYS)));
 		return paths;
 	}
 
-	/** Follows a stream thrown from {@code from} at {@code velocity} until it meets a block or fluid. */
+	/**
+	 * Follows a stream thrown from {@code from} at {@code velocity} until it meets a block or fluid, a tick at a time
+	 * as the game moves its drops: {@link #GRAVITY} pulls it down, it moves, then the air takes some of its speed
+	 * ({@link #DRAG}). Its points are where it is each tick, and the last where it hit.
+	 */
 	public static Path trace(Level level, Vec3 from, Vec3 velocity) {
 		List<Vec3> points = new ArrayList<>();
 		points.add(from);
 		Vec3 at = from, v = velocity;
-		double flown = 0;
-		while (flown < MAX_FLIGHT && at.y > from.y - MAX_FALL && at.y > level.getMinBuildHeight()) {
-			double dt = Math.min(1, STEP / Math.max(v.length(), 1e-3));
-			Vec3 next = new Vec3(at.x + v.x * dt, at.y + v.y * dt - GRAVITY * dt * dt / 2, at.z + v.z * dt);
+		for (int tick = 0; tick < MAX_FLIGHT && at.y > from.y - MAX_FALL && at.y > level.getMinBuildHeight(); tick++) {
+			v = v.add(0, -GRAVITY, 0);
+			Vec3 next = at.add(v);
 			if (!level.isLoaded(BlockPos.containing(next)))
 				return new Path(points, null, true);
 			BlockHitResult hit = level.clip(new ClipContext(at, next, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY,
@@ -201,18 +268,9 @@ public final class PipeStreams {
 			}
 			points.add(next);
 			at = next;
-			v = v.add(0, -GRAVITY * dt, 0);
-			flown += dt;
+			v = v.scale(DRAG);
 		}
 		return new Path(points, null, false);
-	}
-
-	/** How fast the stream is going at the end of {@code path}, from its last two points. */
-	public static Vec3 velocityAtEnd(Path path) {
-		List<Vec3> points = path.points();
-		if (points.size() < 2)
-			return Vec3.ZERO;
-		return points.get(points.size() - 1).subtract(points.get(points.size() - 2));
 	}
 
 	/** Where a bucket's worth landing at the end of {@code path} splashes what it lands on: the block it lands in. */

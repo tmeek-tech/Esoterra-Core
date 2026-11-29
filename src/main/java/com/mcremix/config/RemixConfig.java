@@ -111,7 +111,7 @@ public class RemixConfig {
 		b.pop();
 
 		b.push("fluids");
-		PIPE_STREAMS = b.comment("A liquid pushed out of an open pipe end leaves as a stream, thrown out in an arc from an end facing sideways",
+		PIPE_STREAMS = b.comment("A liquid pushed out of an open pipe end leaves as a stream of drops, poured out of an end facing sideways",
 				"and up as a fountain from one facing up, as far as the flow out of it throws it (8 blocks up at 128 mB a tick),",
 				"and each bucket's worth lands where the stream does. Off, open ends pour into the block in front, as in Create.")
 			.define("pipeStreams", true);
