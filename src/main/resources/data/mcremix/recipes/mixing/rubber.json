@@ -1,0 +1,27 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "mcremix:raw_rubber"
+    },
+    {
+      "item": "mcremix:raw_rubber"
+    },
+    {
+      "item": "mcremix:raw_rubber"
+    },
+    {
+      "item": "mcremix:raw_rubber"
+    },
+    {
+      "tag": "forge:dusts/sulfur"
+    }
+  ],
+  "results": [
+    {
+      "item": "mcremix:rubber",
+      "count": 4
+    }
+  ]
+}

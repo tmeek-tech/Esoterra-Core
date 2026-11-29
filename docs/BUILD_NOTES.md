@@ -5358,3 +5358,103 @@ the molds from `ModBlocks`. With two tests more, every test's place moved, and i
 the test had loaded, looked about it for a golem's iron into the next chunk, not loaded yet, and vanilla's check threw
 (`CarvedPumpkinBlock`'s pattern takes a block in an unloaded chunk as null). The moon tests now load the chunks round
 their own at once (`MoonTests.above`). 578 of 578 plain, 585 of 585 with companions and 578 of 578 with FTB Quests.
+
+## 70. The off-roader (0.48.0)
+
+Taran, 2026-11-29 14:07 UTC: "Can you add cars with realistic physics? They should look like Jeeps and have big wheels
+and high suspension." Six cards went to Taran with it (fuel, how it's built, its tier, its tyres, seats and storage,
+crashes); none is answered yet, so this is built on Claude's pick for each (`offroader-cards.md` in project memory).
+Built on 0.47.0, with 0.47.1 and 0.47.2 merged in.
+
+**The car** (`car/OffRoader`, an entity). An open-topped, lifted four-by-four of our own, with no maker's grille, name
+or badge: a boxy steel tub with flared arches, a raked windscreen, a roll cage, round headlamps and a spare on the
+tailgate, on 0.9 m wheels with solid axles and coil springs. `tools/gen_car_model.py` draws it as one entity model and
+texture of named parts, which `OffRoaderRenderer` draws as the car stands: the body turned by its quaternion, each axle
+tilted to its two wheels, springs and dampers stretched between frame and axle, driveshafts following the axles, the
+front wheels steered and every wheel rolled. The body takes any dye (`OffRoaderPaint`), primer grey bare. Its bounding
+box is the body's turned box; it is pickable but not collidable, so players stand on blocks, not on it.
+
+**Built where it stands** (card 2). `ChassisItem` sets a bare chassis down on the clicked ground facing where the
+player looks, only where the whole car fits (else it says why on the action bar). Each click fits a part where it lands:
+a wheel at the nearest empty hub, the engine (only while no body covers it), the body, and Create's seats, in their own
+colours, at the nearest empty seat. A wrench takes off the part nearest the click of those nothing covers (seats first,
+the body only once the seats are off, spilling the boot; the engine only with the body off) and gives it back;
+sneaking, it picks up a bare chassis. The car never drops as an item and never breaks; a creative player's blow takes it
+away, spilling its boot. Diesel or kerosene goes in by the bucket or anything holding it (`FluidUtil`), up to 2,000 mB.
+
+**Physics** (`car/physics`, with no Minecraft classes in it, so a bench of its own ran it off the game while it was
+tuned). A rigid body of 1,850 kg with real inertia, stepped ten times a tick. Each wheel hangs on a spring (30 and 26
+kN/m), a damper with a knee, a progressive rubber bump stop, a hard stop past that and an anti-roll bar, with 0.30 m of
+travel. A ground probe under each wheel finds the block tops it rolls over, rising onto a step at a tyre's pace, so it
+climbs a block a wheel at a time. The tyres have slip and cornering stiffness, a tread that deflects and relaxes as it
+rolls, and slide past their peak to 85% grip. A 460 Nm turbo diesel drives through a torque converter, five gears that
+change themselves by speed and throttle, a 4.1 final drive and limited-slip four-wheel drive, with traction control and
+anti-lock brakes; drag holds it to 105 km/h. What it rolls on has its own grip, rolling resistance and sink, from stone
+and planks to dirt, sand, mud, snow and three kinds of ice (`CarSurfaces`); water drags it and floods its intake, and the
+moon's gravity is its own. The body's boxes collide with blocks and with
+other cars as boxes, with split impulses so it is pushed out of what it hits without being thrown. Set down partly in
+the ground (by `/summon`, say), a wheel squashed past its hard stop pushes the body up only by its position, never its
+speed, so it climbs out without being launched or turned. With nobody at the wheel it is parked, in gear with its
+brakes on, and goes to sleep once still.
+
+**Driving and the network** (`CarNetwork`, `client/car/CarClient`). The driver's own game steps the physics each tick
+from their keys, so the car answers at once, and sends the server where it went (`DriveState`): its pose and velocity,
+its wheels, engine and gear, the fuel it burnt and the hardest jolt it felt. The server takes its word within reason: no
+further than the car could have got since (4 m a tick on average, at most 64 m after a lag), no faster than 50 m/s or
+20 rad/s, burning at least what the engine idles on, and jolted no harder than its velocity really changed. Asked for
+more, or moved by the server itself (a `/tp`), it sends the driver's game a `Correction` to drive on from, and counts
+them in the car's synced data; a state sent before the driver's game was put right carries the old count and is
+dropped. Everyone else sees the car the server has, eased between updates. With no driver, or none heard from for half a
+second, the server runs the physics; a parked car asleep looks at the blocks round it every half second and wakes when
+they change, so it falls when dug out from under.
+
+**Riding.** The front left seat drives: a player getting in takes the wheel if it's free, and a mob takes a back seat
+first. Riders face forward, look round to 120° either side, and lean with the car; the driver's view rolls with it, and a
+dial over the hotbar shows speed, gear and fuel. Sneaking and clicking opens the 18-slot boot, or the inventory key
+from a seat. Getting out puts a rider beside their seat, else on the other side, else off the front or back. A rider
+forced in with no seat of its own (by `/ride`) is put out again.
+
+**Crashes** (card 6). A jolt over 8 m/s in a tick hurts everyone aboard 1.2 for each m/s past it
+(`mcremix:car_crash`); a mob the car drives into at over 3.5 m/s is hurt 1.5 for each m/s past that and thrown
+(`mcremix:run_over`, credited to the driver), and slows the car by what it weighs.
+
+**Sounds** (`tools/gen_car_sounds.py`). Low and high engine loops, crossfaded and pitched by the engine's speed, and a
+starter's turn as it fires; made by the script as OGG files.
+
+**Rubber** (card 4). A **Tree Tap** (a copper plate and an iron nugget make two) goes on the side of a jungle log, its
+spout away from the trunk. While its trunk is living, logs up to leaves that grew there rather than ones placed, it
+drips **latex** at 1 mB a second into whatever holds fluid under it. Latex mixed with vinegar (250 and 25 mB) sets
+into **Raw Rubber**; four, mixed heated with sulfur, cure into four **Rubber**; six, compacted heated round two steel
+nuggets, make a **Tyre**. The parts are made on Mechanical Crafters: a wheel is a tyre in four steel plates; the chassis
+steel ingots round two shafts and a gearbox; the engine a diesel engine, a steel flywheel and a lead-acid battery in
+copper and steel plates; the body steel ingots and plates, a glass pane and two redstone lamps. Latex, raw rubber,
+rubber and tyres show polyisoprene's formula.
+
+**Ponder, quests and text.** Two scenes (`CarScenes`): building an Off-Roader, listed under its four parts (the chassis
+set down, wheels, engine, body and seats clicked on, fuel poured in, a short drive, paint and the wrench), and tapping
+jungle trees, under the tap, latex and raw rubber (the tap on a trunk, the basin filling, and why a placed tree gives
+nothing). A side chapter of the quest book, Off-Road, holds seven quests: the tap, rubber, wheels, the chassis, the
+engine, the body, and the Off-Roader milestone, which asks for 100 m driven, counted by a new stat
+(`mcremix:offroader_one_cm`, "Distance by Off-Roader" in the statistics screen) as vanilla counts a boat's (book
+`d6129cc80f4655a2`, 158 quests). Tooltips for each part, the tap and the rubber, and JEI's how-to for latex.
+
+**Review** (one round, medium). It found the server not following a driven car at all (the server reset its physics to
+where the entity stood before taking the driver's word, so it never moved), the server trusting the driver's game with
+speed, fuel and jolts, no way to put a driver's game right, a parked car hanging in the air when its ground was dug out,
+a creative blow losing the boot, and stale wheel state when the server took over. All fixed as above. In a dev client
+afterwards a `/tp` of a driven car was pulled straight back by the driver's game, which the correction count fixed.
+
+**Tests** (`CarTests`, 16). A chassis goes down only where the car fits; parts go on in their order and where clicked,
+and a wrench takes them all off and picks up the chassis; diesel goes in by the bucket and water doesn't, and sneaking
+opens the boot; driven by the server it goes straight, burns fuel and brakes to a stop; it runs down a pig in its way;
+set down 0.7 m into the floor it climbs out without being thrown or turned; the server follows where its driver's game
+takes it (and counts the driver's distance), but not 100 m in a tick; a crash claimed at a steady speed hurts nobody, and
+a real stop from 10 m/s does; a parked car falls when its ground is dug out; a creative blow leaves the boot's things;
+a rider forced in with no seat gets out; a tap on a living jungle tree drips latex into a basin, gets nothing from placed
+logs and leaves, and goes only on a jungle trunk's side; and the recipes load. The quest book test now checks every stat
+a quest counts is one the game keeps. 594 of 594 plain, 601 of 601 with companions and 594 of 594 with FTB Quests.
+
+Known gaps: cars bump each other as boxes, and a parked car isn't pushed by one driving into it; there's no horn,
+lights switch or radio; a car the driver's game stops talking about for half a second is taken over by the server from
+where it last was; the server checks only how far and fast the driver's game says the car went, not what it went
+through, so a modified game could still drive it through a wall or burn no more than idling.

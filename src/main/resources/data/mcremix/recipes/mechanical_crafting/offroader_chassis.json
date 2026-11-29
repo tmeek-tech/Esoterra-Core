@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "I": {
+      "tag": "forge:ingots/steel"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "G": {
+      "item": "create:gearbox"
+    }
+  },
+  "pattern": [
+    "IIIII",
+    "S G S",
+    "IIIII"
+  ],
+  "result": {
+    "item": "mcremix:offroader_chassis"
+  }
+}

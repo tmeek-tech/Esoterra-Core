@@ -4448,6 +4448,8 @@ CHEMICALS = {
     'hot_compressed_oxygen': ((0xE4, 0xD8, 0xD2), (0xF2, 0xEA, 0xE6), (0xFF, 0xFA, 0xF6), 70),
     'compressed_oxygen': ((0xC4, 0xD2, 0xEC), (0xE2, 0xEA, 0xF8), (0xFF, 0xFF, 0xFF), 70),
     'liquid_oxygen': ((0x5C, 0x8E, 0xD0), (0x96, 0xBE, 0xEE), (0xDC, 0xEE, 0xFF), 160),
+    # the off-roader (0.48.0, gen_car.py): latex, milky white with the faintest cream in it
+    'latex': ((0xC8, 0xC2, 0xB0), (0xF2, 0xEE, 0xE2), (0xFF, 0xFF, 0xFA), 255),
 }
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -8495,6 +8497,18 @@ def gen_formulas():
     f.stub(c2, 0, 1.0)
     f.bracket(sub='n', x0=-0.6, x1=1.8)
 
+    # natural rubber (0.48.0): cis-polyisoprene, its chain kinked at each double bond, the methyl standing off it;
+    # latex is its milk, raw rubber its curds and rubber the same chain cured hot with sulfur
+    f = formula('polyisoprene', '(C5H8)n', mr('raw_rubber', 'rubber', 'tyre'), mr('latex'))
+    dx = math.cos(math.radians(30))
+    chain = [f.atom('C', i * dx, -0.5 if i % 2 else 0, h=h, hide=True) for i, h in enumerate((2, 0, 1, 2))]
+    for i, (a, b) in enumerate(zip(chain, chain[1:])):
+        f.bond(a, b, 2 if i == 1 else 1)
+    f.branch(chain[1], 'CH3', 90)
+    f.stub(chain[0], 210)
+    f.stub(chain[3], 330)
+    f.bracket(sub='n', x0=-0.45, x1=3 * dx + 0.45)
+
     # Bakelite: phenol rings joined by methylene bridges, a ring and a bridge to each unit
     f = formula('bakelite', '(C7H6O)n', mr('bakelite'))
     ring = [f.atom('C', math.cos(math.radians(a)), -math.sin(math.radians(a)), h=h, hide=True)
@@ -9655,4 +9669,7 @@ if __name__ == '__main__':
 
     import gen_molds
     gen_molds.run(sys.modules[__name__])
+    # the off-roader (0.48.0) adds to the text and tags written above
+    import gen_car
+    gen_car.run(sys.modules[__name__])
     print('generated', len(VARIANTS), 'kinetic variants')

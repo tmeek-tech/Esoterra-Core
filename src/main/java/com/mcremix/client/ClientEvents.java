@@ -1,6 +1,7 @@
 package com.mcremix.client;
 
 import com.mcremix.McRemix;
+import com.mcremix.client.car.CarClient;
 import com.mcremix.drilling.DrillBits;
 import com.mcremix.fluids.FluidHeat;
 import com.mcremix.fluids.Patina;
@@ -20,11 +21,13 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = McRemix.ID, value = Dist.CLIENT)
 public class ClientEvents {
 
-	/** The rockets' roars follow what is in the client's world, so they go with it. */
+	/** The rockets' roars and the cars' engines follow what is in the client's world, so they go with it. */
 	@SubscribeEvent
 	public static void onLevelUnload(LevelEvent.Unload event) {
-		if (event.getLevel().isClientSide())
+		if (event.getLevel().isClientSide()) {
 			RocketClient.forget();
+			CarClient.forget();
+		}
 	}
 
 	/**

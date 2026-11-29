@@ -1,0 +1,26 @@
+{
+  "offroader.engine_low": {
+    "sounds": [
+      {
+        "name": "mcremix:offroader/engine_low"
+      }
+    ],
+    "subtitle": "subtitles.mcremix.offroader.engine"
+  },
+  "offroader.engine_high": {
+    "sounds": [
+      {
+        "name": "mcremix:offroader/engine_high"
+      }
+    ],
+    "subtitle": "subtitles.mcremix.offroader.engine"
+  },
+  "offroader.engine_start": {
+    "sounds": [
+      {
+        "name": "mcremix:offroader/engine_start"
+      }
+    ],
+    "subtitle": "subtitles.mcremix.offroader.engine_start"
+  }
+}

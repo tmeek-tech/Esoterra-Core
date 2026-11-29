@@ -20,6 +20,7 @@ import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModCoiling;
 import com.mcremix.registry.ModColumn;
 import com.mcremix.registry.ModFluidBlocks;
+import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMachines;
@@ -162,6 +163,11 @@ public class RemixJeiPlugin implements IModPlugin {
 		for (Chemical chemical : new Chemical[] { Chemical.HYDROGEN_SULFIDE, Chemical.SULFUR_TRIOXIDE })
 			registration.addIngredientInfo(List.of(chemical.stack(1000)), ForgeTypes.FLUID_STACK,
 				Component.translatable("mcremix.jei.info." + chemical.id));
+		// the off-roader (0.48.0): latex comes from a tree tap, which no recipe shows
+		registration.addIngredientInfo(List.of(Chemical.LATEX.stack(1000)), ForgeTypes.FLUID_STACK,
+			Component.translatable("mcremix.jei.info.latex"));
+		registration.addItemStackInfo(List.of(ModFluids.chemical(Chemical.LATEX).bucket().asStack(),
+			ModCar.TREE_TAP.asStack()), Component.translatable("mcremix.jei.info.latex"));
 	}
 
 	/** Mirrors {@link com.mcremix.kiln.KilnProcessing#find}: firing recipes first, then smelting that is not food. */

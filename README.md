@@ -3,7 +3,7 @@
 A Forge 1.20.1 overhaul built on Create. It remixes vanilla progression around flint tools knapped on stone and bronze ones before iron, bread from the millstone, real ores in big ore bodies that match the rock round them, tin and lead among them, one shared heat scale, shafts and
 cogs that need supports to hold them, in materials that weather, steel that runs to 512 RPM, machines in every
 metal, drills and saws fitted with tool tiers, pipes and tanks in every metal rated for heat, a crucible that melts and pours metal,
-electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine, a rocket that flies to the moon, abandoned villages, eight new dye colours, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
+electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine, a rocket that flies to the moon, a lifted off-roader with real physics, abandoned villages, eight new dye colours, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
 
 | | |
 |---|---|
@@ -479,6 +479,16 @@ through its phases. Things fall at a sixth of Earth's gravity and you jump three
 Create's diving helmet and a backtank, which a Spout fills from a bucket of oxygen or air (900 seconds of breath);
 nothing burns but a Steel Furnace fed oxygen, and water boils away. Going home is the same again, on fuel brought out.
 
+**The off-roader.** An open-topped, lifted four-by-four of the mod's own, built where it stands: set a **Chassis** down
+on open ground, then click on four **Wheels**, an **Engine** (before the body covers it), a **Body** and up to four of
+Create's seats; a wrench takes them off again, and dye paints it. It runs on diesel or kerosene poured in by the bucket,
+and has an 18-slot boot. The front left seat drives: the movement keys drive and steer, jump is the handbrake, and five
+gears change themselves. It's simulated as a real car is: 1,850 kg on four springs with 30 cm of travel, tyres that grip
+and slide, a 460 Nm diesel through a torque converter and four-wheel drive. It climbs steps a wheel at a time, leans and
+can tip, slides on ice, and stalls in deep water; 0 to 60 km/h takes 4.5 seconds, and it tops out at 105. A hard crash
+hurts its riders and a mob it hits, but never breaks the car. Its tyres are rubber from jungle trees: a **Tree Tap** on a
+living jungle trunk drips latex into a basin below, vinegar sets it into raw rubber, and sulfur and heat cure it.
+
 **Enchanting and XP** are left vanilla for now, while they are redesigned together.
 
 **Ponder.** Every new interaction has a Ponder scene (hold W over the item): knapping flint, furnace basics, heating from below,
@@ -487,7 +497,7 @@ supports, speed controllers as supports, brackets, casings in every material, wo
 every wood, gearbox materials, clutch and gearshift materials, chain drive materials, machine materials, drill bits, saw blades, the crucible, drawing off tar and wood spirit, the glass lab still and bench, the steel column, reflux and the inline condenser, oil pockets, the diesel engine, cracking naphtha,
 pressing Bakelite, the heat sink, the Electrolyser on a basin and on a vat, lighting a furnace with a Spark Plug, the
 Steel Furnace, mixing in a vat, the Pressurizer, steam engines in every boiler metal, friction heat in aluminium, cooling with water and coolant, titanium's
-heat, colours and burning, the Arc Furnace, and flying to the moon. Every metal's machines and every wood's movers also get Create's
+heat, colours and burning, the Arc Furnace, flying to the moon, building an off-roader, and tapping jungle trees. Every metal's machines and every wood's movers also get Create's
 own scenes for them. Any scene can be paused, with the button beside Replay or the forward key (W), and a scene
 opened by holding W starts playing.
 
