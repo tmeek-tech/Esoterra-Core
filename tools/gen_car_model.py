@@ -9,8 +9,8 @@ The body's parts are in that frame; a seat's is its cushion's top middle at the 
 axle along x with the outer face to +x; an axle's its middle, along x; a spring and a damper stand a metre tall from
 their foot (the renderer stretches them); the steering wheel's rim lies in its own x-y plane round its hub.
 
-The look is an original lifted, open-topped four-by-four on tyres two blocks tall, set wide outside a flat-sided tub:
-broad painted fenders over each tyre, a flat hood, a fold-down-style windscreen with a bar of lamps on top, a tube roll
+The look is an original lifted, open-topped four-by-four on tyres two blocks tall, set wide and bare (no fenders since
+0.51.1) outside a flat-sided tub: a flat hood, a fold-down-style windscreen with a bar of lamps on top, a tube roll
 cage, a step between the tyres, red coil springs and yellow dampers on solid axles. Its front is pixel art in relief
 (Picture and relief(): one texel a pixel, each pixel standing out by its kind's depth): round lamps in chrome rings
 either side of a slatted grille, amber lamps under them, and a steel bumper with a winch and tow hooks.
@@ -388,24 +388,10 @@ def body():
         m.box((x0, 0.04, -2.06), (x1, 0.66, -0.46), p, flags=TINT)
         # the cowl's side, ahead of the doorway
         m.box((x0, 0.04, 0.42), (x1, 0.70, 0.62), p, flags=TINT)
-        # the front fender's inside, flat on top beside the hood, and the engine bay's wall under it
-        ffx0, ffx1 = xs(0.75, 0.86)
-        m.box((ffx0, 0.38, 0.62), (ffx1, 0.44, 1.84), p, flags=TINT)
-        wx0, wx1 = xs(0.50, 0.54)
-        m.box((wx0, 0.20, 0.62), (wx1, 0.44, 1.75), p, flags=TINT)
-        # over each tyre a broad fender on a wall up from the body, its ends swept down round the tread
-        for z in (FRONT_AXLE, REAR_AXLE):
-            base = 0.44 if z > 0 else 0.66
-            m.box((x0, base, z - 0.74), (x1, 0.90, z + 0.74), p, flags=TINT)
-            fx0, fx1 = xs(0.80, 1.54)
-            m.box((fx0, 0.90, z - 0.74), (fx1, 1.00, z + 0.74), p, flags=TINT)
-            # its edge turned down over the tread, in black rubber
-            lx0, lx1 = xs(1.50, 1.56)
-            m.box((lx0, 0.84, z - 0.74), (lx1, 1.00, z + 0.74), 'flare')
-            for end, turn in ((z + 0.74, -22), (z - 0.74, 22)):
-                ex0, ex1 = xs(0.86, 1.56)
-                m.box((ex0, 0.30, end - 0.05), (ex1, 0.98, end + 0.05), p, flags=TINT,
-                      turn=('x', turn, (0, 0.95, end)))
+        # the engine bay's side, flat up to the hood and flush with the face; the tyres stand bare outside it, with no
+        # fenders over them (0.51.1, Taran: "maybe it would look better without the rims over the tires")
+        bx0, bx1 = xs(0.75, 0.86)
+        m.box((bx0, 0.04, 0.62), (bx1, 0.6875, 1.875), p, flags=TINT)
         # a step up into the doorway, between the tyres
         sx0, sx1 = xs(0.86, 1.02)
         m.box((sx0, -0.02, -0.26), (sx1, 0.04, 0.12), 'frame')
@@ -572,7 +558,7 @@ PARTS = {
 COLOURS = {
     'paint': (232, 232, 232), 'floor': (98, 100, 104), 'frame': (86, 88, 92), 'frame_dark': (74, 76, 80),
     'bumper': (82, 84, 88), 'tow': (178, 60, 50), 'rubber': (72, 72, 74), 'tank': (88, 90, 94),
-    'exhaust': (130, 122, 112), 'flare': (76, 78, 82), 'grille': (70, 72, 76), 'chrome': (196, 198, 202),
+    'exhaust': (130, 122, 112), 'grille': (70, 72, 76), 'chrome': (196, 198, 202),
     'glass': (188, 210, 218), 'lamp_head': (240, 238, 224), 'lamp_red': (206, 60, 50), 'lamp_white': (234, 234, 228),
     'lamp_amber': (230, 154, 58), 'dash': (90, 92, 96), 'dial': (228, 224, 208), 'tube': (76, 78, 82),
     'engine': (118, 120, 124), 'engine_dark': (94, 96, 100), 'brass': (206, 170, 98), 'radiator': (92, 94, 98),

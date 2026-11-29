@@ -5689,7 +5689,7 @@ four lamps sits on the windscreen.
 
 **Brighter.** The paints are as bright as a toy truck's, and a bare car comes in sunny yellow rather than primer grey
 (`OffRoaderPaint`); lamps when off are pale rather than grey; the fenders are painted shelves over the tyres with a thin
-rubber edge, sweeping down at their ends; and the spare is gone from the tailgate. The wheel's tooltip says how big it
+rubber edge, sweeping down at their ends (taken off in 0.51.1, section 75); and the spare is gone from the tailgate. The wheel's tooltip says how big it
 is.
 
 **Tests.** `itClimbsABlockyHillWithoutRearingOver` drives a car from a standstill up a hill of one block per two along,
@@ -5768,3 +5768,24 @@ plant's pumps were changed after. Pictures are in `builds/screenshots/0.51.0`, o
 
 Known gaps: the kinetics and machine scenes keep their plain checker floors with no props, as Create's own do; the
 bench scene's netherrack under its two fires shows in the floor's edge.
+
+## 75. The off-roader without fenders (0.51.1)
+
+Taran, 2026-11-29 21:41 UTC: "Maybe it would look better without the rims over the tires." Read as the yellow fenders
+over the tyres; the steel rims inside the tyres stay. Pictures of it in the game went to Taran before the build, with a
+line asking whether those rims were meant instead. Built on 0.51.0.
+
+**Bare tyres** (`body()` in `tools/gen_car_model.py`). The fender over each tyre is gone, with its shelf, the wall under
+it, its rubber edge, its swept ends and the rubber colour in the texture. The engine bay's side now runs flat from the
+cowl to the face, flush with it and up to the hood, where the fender's inner wall and a narrower bay wall stood, and the
+tyres stand bare outside the body. The car is widest over its tyres now, 2.94 m (3.12 m over the flares before); its
+bounding box was already set by the tyres, so it and the physics are as they were. The body's item icon never showed
+fenders and is unchanged.
+
+**Checked in game.** In a dev client, four paints in a row and a car parked nose down on a staircase were shot from
+where 0.50.1's pictures were taken, and put beside them, with a three-quarter front and a side view
+(`builds/screenshots/0.51.1/`). From the side the seats show over the tub; from the front the tyres stand clear of the
+body. Only the model and its texture changed, and every GameTest still passes: 612 of 612 plain, 619 of 619 with
+companions and 612 of 612 with FTB Quests.
+
+Known gaps: none new; how wide the car should be is still on Taran's card.

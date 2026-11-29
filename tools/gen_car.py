@@ -133,8 +133,7 @@ def draw_engine():
 
 
 def draw_body():
-    """The body side on, in the yellow it comes in: the tub with its fenders, the hood, the windscreen and the roll
-    cage."""
+    """The body side on, in the yellow it comes in: the tub, the hood, the windscreen and the roll cage."""
     img = canvas()
     px = img.load()
     paint, tube, glass = (232, 176, 48), (76, 78, 82), (188, 210, 218)
