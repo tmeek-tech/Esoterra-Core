@@ -4688,7 +4688,7 @@
   "item.mcremix.offroader_engine": "Off-Roader Engine",
   "item.mcremix.offroader_engine.tooltip.summary": "Goes on a _chassis_ before its body does. Runs on _diesel_ or _kerosene_, poured into the car from a bucket or tank: _2,000 mB_ fills it.",
   "item.mcremix.offroader_wheel": "Off-Roader Wheel",
-  "item.mcremix.offroader_wheel.tooltip.summary": "A _35-inch tyre_ on a steel rim. A chassis takes _four_; each rides on its own spring, with a hand's width of travel either way.",
+  "item.mcremix.offroader_wheel.tooltip.summary": "A _tyre two blocks tall_ on a steel rim: big enough to roll up a block without a bump. A chassis takes _four_, each on its own spring.",
   "item.mcremix.offroader_body": "Off-Roader Body",
   "item.mcremix.offroader_body.tooltip.summary": "Covers the engine and takes up to _four seats_. _Dye_ paints it, and it hides an _18-slot boot_.",
   "item.mcremix.raw_rubber": "Raw Rubber",

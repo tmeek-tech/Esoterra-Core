@@ -40,7 +40,7 @@ public class CarScenes {
 		scene.showBasePlate();
 		scene.idle(10);
 
-		// body frame to the scene: its left is west, its front north, its middle 0.8 over the plate when built
+		// body frame to the scene: its left is west, its front north, its middle its rest height over the plate
 		Vec3 ground = util.vector().of(X, 1, Z);
 		scene.overlay().showControls(ground, Pointing.DOWN, 30).rightClick().withItem(ModCar.CHASSIS.asStack());
 		scene.idle(10);
@@ -92,7 +92,7 @@ public class CarScenes {
 			.placeNearTarget();
 		scene.idle(70);
 
-		Vec3 body = at(0.9, 0.5, -0.7);
+		Vec3 body = at(1.2, 1.0, OffRoader.SPEC.rearAxle);
 		scene.overlay().showControls(body, Pointing.LEFT, 20).rightClick().withItem(ModCar.BODY.asStack());
 		scene.idle(8);
 		int built = OffRoader.ALL_WHEELS | OffRoader.ENGINE | OffRoader.BODY;
@@ -123,7 +123,7 @@ public class CarScenes {
 		}
 		scene.idle(30);
 
-		Vec3 tank = at(0.9, 0.35, -1.6);
+		Vec3 tank = at(0.86, 0.2, 0);
 		scene.overlay().showControls(tank, Pointing.LEFT, 30).rightClick()
 			.withItem(ModFluids.chemical(Chemical.DIESEL).bucket().asStack());
 		scene.idle(8);
@@ -161,7 +161,7 @@ public class CarScenes {
 			.placeNearTarget();
 		scene.idle(70);
 
-		Vec3 front = wheel(0).add(0, 0, -1.2);
+		Vec3 front = wheel(0).add(0, 0, -OffRoader.SPEC.wheelRadius - 0.1);
 		scene.overlay().showControls(front, Pointing.LEFT, 30).rightClick().withItem(AllItems.WRENCH.asStack());
 		scene.idle(8);
 		scene.overlay().showText(80)
@@ -236,13 +236,14 @@ public class CarScenes {
 
 	/** A point on the car, body frame, in the scene: its left is west, its front north. */
 	private static Vec3 at(double x, double y, double z) {
-		return new Vec3(X - x, 1 + 0.8 + y, Z - z);
+		return new Vec3(X - x, 1 + OffRoader.SPEC.restHeight() + y, Z - z);
 	}
 
 	/** A wheel's hub, where it hangs at rest. */
 	private static Vec3 wheel(int w) {
 		boolean front = w < 2, left = w % 2 == 0;
-		return at(left ? OffRoader.SPEC.halfTrack : -OffRoader.SPEC.halfTrack, -0.35,
-			front ? OffRoader.SPEC.frontAxle : OffRoader.SPEC.rearAxle);
+		var spec = OffRoader.SPEC;
+		return at(left ? spec.halfTrack : -spec.halfTrack, spec.hardpointY - (spec.travel - spec.restCompression),
+			front ? spec.frontAxle : spec.rearAxle);
 	}
 }

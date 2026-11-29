@@ -56,10 +56,11 @@ def canvas():
 
 
 def draw_wheel(img, rim=True):
-    """A big tyre seen side on, its tread blocks round the edge and, on a wheel, a steel rim with six holes."""
+    """A big tyre seen side on, its tread blocks round the edge and, on a wheel, a cream rim with five holes and the
+    bolted ring that clamps the tyre's bead."""
     px = img.load()
     rubber = (74, 74, 76)
-    steel = (150, 152, 156)
+    cream = (230, 228, 218)
     for y in range(16):
         for x in range(16):
             dx, dy = x - 7.5, y - 7.5
@@ -75,11 +76,11 @@ def draw_wheel(img, rim=True):
             elif not rim:
                 continue
             elif r > 3.6:
-                px[x, y] = shade(steel, 0.82)
+                px[x, y] = shade(cream, 0.9)
             elif r > 1.2:
-                hole = any(math.hypot(dx - 2.3 * math.cos(k * math.pi / 3), dy - 2.3 * math.sin(k * math.pi / 3)) < 0.7
-                           for k in range(6))
-                px[x, y] = shade(steel, 0.7 if hole else (1.06 if dy < 0 else 0.96))
+                hole = any(math.hypot(dx - 2.3 * math.cos(k * 2 * math.pi / 5 - math.pi / 2),
+                                      dy - 2.3 * math.sin(k * 2 * math.pi / 5 - math.pi / 2)) < 0.7 for k in range(5))
+                px[x, y] = shade(cream, 0.72 if hole else (1.0 if dy < 0 else 0.94))
             else:
                 px[x, y] = shade((176, 178, 182), 1.0)
     return img
@@ -132,10 +133,11 @@ def draw_engine():
 
 
 def draw_body():
-    """The body side on, in primer: the tub with its wheel arches, the hood, the windscreen and the roll cage."""
+    """The body side on, in the yellow it comes in: the tub with its fenders, the hood, the windscreen and the roll
+    cage."""
     img = canvas()
     px = img.load()
-    paint, tube, glass = (140, 142, 136), (76, 78, 82), (188, 210, 218)
+    paint, tube, glass = (232, 176, 48), (76, 78, 82), (188, 210, 218)
     for y in range(8, 13):
         for x in range(1, 15):
             # the arches over the wheels
@@ -378,8 +380,8 @@ def lang():
             'bucket or tank: _2,000 mB_ fills it.'),
         'item.mcremix.offroader_wheel': 'Off-Roader Wheel',
         'item.mcremix.offroader_wheel.tooltip.summary': (
-            'A _35-inch tyre_ on a steel rim. A chassis takes _four_; each rides on its own spring, with a hand\'s '
-            'width of travel either way.'),
+            'A _tyre two blocks tall_ on a steel rim: big enough to roll up a block without a bump. A chassis takes '
+            '_four_, each on its own spring.'),
         'item.mcremix.offroader_body': 'Off-Roader Body',
         'item.mcremix.offroader_body.tooltip.summary': (
             'Covers the engine and takes up to _four seats_. _Dye_ paints it, and it hides an _18-slot boot_.'),

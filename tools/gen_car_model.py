@@ -1,17 +1,19 @@
 """
-The off-roader's look (0.48.0): its parts built from boxes and prisms in metres, every face packed into one texture
-at 16 texels a metre (a block's), and written as models/entity/offroader.json for CarModel.java to read and
-OffRoaderRenderer.java to place. gen_car.py calls run().
+The off-roader's look (0.48.0; reworked in 0.49.1 to Taran's "make it look more fun, make the wheels bigger, and make
+the front pixel art", and wheels "big enough that it doesn't look jarring for cars to roll up blocky hills"): its parts
+built from boxes and prisms in metres, every face packed into one texture at 16 texels a metre (a block's), and written
+as models/entity/offroader.json for CarModel.java to read and OffRoaderRenderer.java to place. gen_car.py calls run().
 
-Frames, as in the Java: x to the car's left, y up from its centre of mass (0.80 m over flat ground at rest), z forward.
+Frames, as in the Java: x to the car's left, y up from its centre of mass (1.40 m over flat ground at rest), z forward.
 The body's parts are in that frame; a seat's is its cushion's top middle at the rider's hips; a wheel's its hub, the
 axle along x with the outer face to +x; an axle's its middle, along x; a spring and a damper stand a metre tall from
 their foot (the renderer stretches them); the steering wheel's rim lies in its own x-y plane round its hub.
 
-The look is an original lifted, open-topped four-by-four: a flat-sided tub on a ladder frame with no doors, a long
-flat hood, flat-topped fenders with plastic flares, a grille of plain horizontal bars between round lamps, a
-fold-down-style windscreen, a tube roll cage, rock sliders, steel bumpers with red tow hooks and a spare on the
-tailgate, on big chunky tyres, solid axles, red coil springs and yellow dampers.
+The look is an original lifted, open-topped four-by-four on tyres two blocks tall, set wide outside a flat-sided tub:
+broad painted fenders over each tyre, a flat hood, a fold-down-style windscreen with a bar of lamps on top, a tube roll
+cage, a step between the tyres, red coil springs and yellow dampers on solid axles. Its front is pixel art in relief
+(Picture and relief(): one texel a pixel, each pixel standing out by its kind's depth): round lamps in chrome rings
+either side of a slatted grille, amber lamps under them, and a steel bumper with a winch and tow hooks.
 """
 import json
 import math
@@ -22,9 +24,11 @@ PX = 16  # texels a metre
 TINT, HEADLIGHT, BRAKE, REVERSE, GLASS = 1, 2, 4, 8, 16
 
 # the car's sizes, as in CarSpec.java and OffRoader.java
-HALF_TRACK = 0.78
+HALF_TRACK = 1.17
 FRONT_AXLE, REAR_AXLE = 1.175, -1.325
-WHEEL_R, WHEEL_W = 0.45, 0.32
+WHEEL_R, WHEEL_W = 1.0, 0.60
+RIM_R = 0.52  # the rim's edge, inside the tyre's sidewall
+WHEEL_SIDES = 20
 SEAT_Y = 0.22
 SEATS = [(0.40, SEAT_Y, -0.20), (-0.40, SEAT_Y, -0.20), (0.40, SEAT_Y, -1.25), (-0.40, SEAT_Y, -1.25)]
 
@@ -197,7 +201,141 @@ class Mesh:
             self.face(end, cross(top, normal), top, thick, thick, material, flags)
 
 
+# ------------------------------------------------------------------------------------------------ pictures in relief
+
+PICTURES = {}
+
+
+class Picture:
+    """A pixel-art picture drawn a pixel at a time, one texel a pixel (a sixteenth of a metre, as a block's): rows of
+    characters, the top first, each standing for a pixel's colour and its kind; ' ' and '.' are empty. A kind is
+    (material its edges are drawn in, how many pixels it stands out, flags)."""
+
+    def __init__(self, name, rows, pixels, kinds):
+        self.name, self.rows, self.pixels, self.kinds = name, rows, pixels, kinds
+        self.w, self.h = len(rows[0]), len(rows)
+        for row in rows:
+            assert len(row) == self.w, (name, row)
+            for c in row:
+                assert c in ' .' or c in pixels, (name, c)
+        PICTURES[name] = self
+
+    def kind(self, x, y):
+        if not (0 <= x < self.w and 0 <= y < self.h) or self.rows[y][x] in ' .':
+            return None
+        return self.pixels[self.rows[y][x]][0]
+
+    def draw(self):
+        img = Image.new('RGBA', (self.w, self.h), (0, 0, 0, 0))
+        for y, row in enumerate(self.rows):
+            for x, c in enumerate(row):
+                if c not in ' .':
+                    img.putpixel((x, y), tuple(self.pixels[c][1]) + (255,))
+        return img
+
+
+def relief(m, pic, origin, right, up, back=2):
+    """Builds a picture in relief: each pixel stands out of the plane through origin (the picture's bottom-left corner;
+    right and up its unit axes, its outside right x up) by its kind's depth, in pixels, on a slab `back` pixels deep.
+    A row's run of one kind is one box, its front showing the picture's own pixels and its edges, where what is beside
+    them stands less far out, its kind's plain colour."""
+    out = norm(cross(right, up))
+    p = 1 / PX
+
+    def at(x, y, d):
+        return add(add(add(origin, mul(right, x * p)), mul(up, (pic.h - y) * p)), mul(out, d * p))
+
+    def depth(x, y):
+        k = pic.kind(x, y)
+        return -back if k is None else pic.kinds[k][1]
+
+    request = (pic.name, 'picture', pic.w, pic.h)
+    for y in range(pic.h):
+        x = 0
+        while x < pic.w:
+            k = pic.kind(x, y)
+            if k is None:
+                x += 1
+                continue
+            x1 = x
+            while x1 < pic.w and pic.kind(x1, y) == k:
+                x1 += 1
+            material, d, flags = pic.kinds[k]
+            m.quad([at(x, y, d), at(x, y + 1, d), at(x1, y + 1, d), at(x1, y, d)], out, request,
+                   [(x / pic.w, y / pic.h), (x / pic.w, (y + 1) / pic.h), (x1 / pic.w, (y + 1) / pic.h),
+                    (x1 / pic.w, y / pic.h)], flags)
+            # its two ends
+            for edge, beside, face_right in ((x, x - 1, out), (x1, x1, mul(out, -1))):
+                nd = depth(beside, y)
+                if nd < d:
+                    m.face(at(edge, y + 0.5, (d + nd) / 2), face_right, up, (d - nd) * p, p, material, flags)
+            # its top and its foot, pixel by pixel, merged where what is beside them is as deep
+            for beside_y, face_up, kind in ((y - 1, mul(out, -1), 'top'), (y + 1, out, 'bottom')):
+                i = x
+                while i < x1:
+                    nd = depth(i, beside_y)
+                    j = i
+                    while j < x1 and depth(j, beside_y) == nd:
+                        j += 1
+                    if nd < d:
+                        edge_y = y if kind == 'top' else y + 1
+                        m.face(at((i + j) / 2, edge_y, (d + nd) / 2), right, face_up, (j - i) * p, (d - nd) * p,
+                               material, flags, kind)
+                    i = j
+            x = x1
+
+
 # ------------------------------------------------------------------------------------------------ the parts
+
+# the grille panel, seen from ahead: round lamps either side of a slatted grille, amber lamps under them
+FACE = Picture('face', [
+    'QQQQQQQQQQQQQQQQQQQQQQQQ',
+    'PPPcCcPPPggggggPPPPcCcPP',
+    'PPcHHLcPPBBBBBBPPPcHHLcP',
+    'PcHHLLLcPggggggPPcHHLLLc',
+    'PcHLLLLcPBBBBBBPPcHLLLLc',
+    'PcLLLLlcPggggggPPcLLLLlc',
+    'PPcLLlcPPBBBBBBPPPcLLlcP',
+    'PPPkkkPPPggggggPPPPkkkPP',
+    'PPPAaaPPPPPPPPPPPPPAaaPP',
+    'pppppppppppppppppppppppp',
+], {
+    'P': ('paint', (232, 232, 232)), 'Q': ('paint', (244, 244, 244)), 'p': ('paint', (206, 206, 206)),
+    'c': ('ring', (200, 202, 206)), 'C': ('ring', (226, 228, 232)), 'k': ('ring', (164, 166, 170)),
+    'L': ('lamp', (236, 234, 220)), 'H': ('lamp', (255, 254, 244)), 'l': ('lamp', (216, 214, 200)),
+    'B': ('bar', (188, 190, 194)), 'g': ('slot', (78, 80, 84)),
+    'A': ('amber', (244, 182, 96)), 'a': ('amber', (230, 154, 58)),
+}, {
+    'paint': ('paint', 0, TINT), 'ring': ('chrome', 1, 0), 'lamp': ('lamp_head', 0.5, HEADLIGHT),
+    'bar': ('chrome', 0, 0), 'slot': ('grille', -1, 0), 'amber': ('lamp_amber', 0.5, 0),
+})
+
+# the front bumper: a steel bar with a winch in its middle, its hook hanging, and a tow hook either side
+BUMPER = Picture('bumper', [
+    'TTTTTTTTTTWWWWWWTTTTTTTTTT',
+    'SSSSSSSSSSWRRRRWSSSSSSSSSS',
+    'SSSOOSSSSSWWKKWWSSSSSOOSSS',
+    'ssssssssssssKKssssssssssss',
+], {
+    'S': ('steel', (112, 114, 118)), 'T': ('steel', (124, 126, 130)), 's': ('steel', (98, 100, 104)),
+    'W': ('winch', (88, 90, 94)), 'R': ('rope', (198, 180, 142)), 'K': ('hook', (190, 66, 54)),
+    'O': ('tow', (190, 66, 54)),
+}, {
+    'steel': ('bumper', 0, 0), 'winch': ('frame_dark', 1, 0), 'rope': ('rope', 1, 0), 'hook': ('tow', 2, 0),
+    'tow': ('tow', 1, 0),
+})
+
+# the lamps along the roll cage's top
+LIGHT_BAR = Picture('light_bar', [
+    'fHLffHLffHLffHLf',
+    'fLlffLlffLlffLlf',
+], {
+    'f': ('frame', (90, 92, 96)), 'H': ('lamp', (255, 254, 244)), 'L': ('lamp', (236, 234, 220)),
+    'l': ('lamp', (216, 214, 200)),
+}, {
+    'frame': ('frame_dark', 0, 0), 'lamp': ('lamp_head', 0.5, HEADLIGHT),
+})
+
 
 def chassis():
     m = Mesh()
@@ -222,11 +360,8 @@ def chassis():
     # the exhaust down the right rail, out under the back
     m.box((-0.31, -0.08, -2.10), (-0.25, -0.02, 0.70), 'exhaust')
     m.box((-0.35, -0.12, -1.70), (-0.21, 0.00, -1.20), 'exhaust')  # the silencer
-    # bumpers, on the frame's ends, with tow hooks
-    m.box((-0.92, -0.10, 1.86), (0.92, 0.08, 1.98), 'bumper')
-    for side in (1, -1):
-        x0, x1 = sorted((side * 0.50, side * 0.58))
-        m.box((x0, -0.06, 1.98), (x1, 0.04, 2.03), 'tow')
+    # bumpers, on the frame's ends: the front one with its winch and tow hooks drawn a pixel at a time
+    relief(m, BUMPER, (-BUMPER.w / PX / 2, -0.1875, 2.0), (1, 0, 0), (0, 1, 0))
     m.box((-0.86, -0.08, -2.12), (0.86, 0.06, -2.04), 'bumper')
     for side in (1, -1):
         x0, x1 = sorted((side * 0.30, side * 0.38))
@@ -239,10 +374,8 @@ def chassis():
 def body():
     m = Mesh()
     p = 'paint'
-    # the tub's floor, cut away over the rear wheels
-    m.box((-0.80, 0.04, -2.00), (0.80, 0.08, -1.82), 'floor', skip='d')
-    m.box((-0.56, 0.04, -1.82), (0.56, 0.08, -0.82), 'floor', skip='d')
-    m.box((-0.80, 0.04, -0.82), (0.80, 0.08, 0.40), 'floor', skip='d')
+    # the tub's floor
+    m.box((-0.80, 0.04, -2.00), (0.80, 0.08, 0.40), 'floor', skip='d')
     for side in (1, -1):
         s = side
 
@@ -250,63 +383,49 @@ def body():
             return sorted((s * a, s * b))
 
         x0, x1 = xs(0.80, 0.86)
-        # the side: a sill under the doorway, full height behind it, over the rear arch, full height behind that
+        # the side: a sill under the doorway and full height behind it; the tyres stand outside it
         m.box((x0, 0.04, -0.46), (x1, 0.30, 0.42), p, flags=TINT)
-        m.box((x0, 0.04, -0.82), (x1, 0.66, -0.46), p, flags=TINT)
-        m.box((x0, 0.42, -1.82), (x1, 0.66, -0.82), p, flags=TINT)
-        m.box((x0, 0.04, -2.06), (x1, 0.66, -1.82), p, flags=TINT)
-        # the rear wheel's tub inside, and its flare
-        ix0, ix1 = xs(0.56, 0.60)
-        m.box((ix0, 0.04, -1.82), (ix1, 0.42, -0.82), p, flags=TINT)
-        tx0, tx1 = xs(0.56, 0.80)
-        m.box((tx0, 0.38, -1.82), (tx1, 0.42, -0.82), p, flags=TINT)
-        fx0, fx1 = xs(0.86, 0.96)
-        m.box((fx0, 0.36, -1.80), (fx1, 0.42, -0.84), 'flare')
-        for z, turn in ((-0.84, -50), (-1.80, 50)):
-            m.box((fx0, 0.20, z - 0.04), (fx1, 0.40, z + 0.04), 'flare',
-                  turn=('x', turn, (0, 0.38, z)))
+        m.box((x0, 0.04, -2.06), (x1, 0.66, -0.46), p, flags=TINT)
         # the cowl's side, ahead of the doorway
         m.box((x0, 0.04, 0.42), (x1, 0.70, 0.62), p, flags=TINT)
-        # the front fender, flat on top, its flare round the wheel, and the engine bay's wall under the hood
-        ffx0, ffx1 = xs(0.62, 0.92)
+        # the front fender's inside, flat on top beside the hood, and the engine bay's wall under it
+        ffx0, ffx1 = xs(0.75, 0.86)
         m.box((ffx0, 0.38, 0.62), (ffx1, 0.44, 1.84), p, flags=TINT)
-        fl0, fl1 = xs(0.92, 0.98)
-        m.box((fl0, 0.34, 0.78), (fl1, 0.44, 1.58), 'flare')
-        for z, turn in ((1.58, -50), (0.78, 50)):
-            m.box((fl0, 0.18, z - 0.04), (fl1, 0.40, z + 0.04), 'flare',
-                  turn=('x', turn, (0, 0.40, z)))
-        # the fender's front, coming down ahead of the wheel
-        m.box((ffx0, 0.20, 1.78), (ffx1, 0.38, 1.84), p, flags=TINT)
-        wx0, wx1 = xs(0.54, 0.58)
-        m.box((wx0, 0.20, 0.62), (wx1, 0.62, 1.84), p, flags=TINT)
-        # rock sliders under the doorway
-        rx0, rx1 = xs(0.84, 0.94)
-        m.box((rx0, -0.02, -0.80), (rx1, 0.06, 0.56), 'frame')
+        wx0, wx1 = xs(0.50, 0.54)
+        m.box((wx0, 0.20, 0.62), (wx1, 0.44, 1.75), p, flags=TINT)
+        # over each tyre a broad fender on a wall up from the body, its ends swept down round the tread
+        for z in (FRONT_AXLE, REAR_AXLE):
+            base = 0.44 if z > 0 else 0.66
+            m.box((x0, base, z - 0.74), (x1, 0.90, z + 0.74), p, flags=TINT)
+            fx0, fx1 = xs(0.80, 1.54)
+            m.box((fx0, 0.90, z - 0.74), (fx1, 1.00, z + 0.74), p, flags=TINT)
+            # its edge turned down over the tread, in black rubber
+            lx0, lx1 = xs(1.50, 1.56)
+            m.box((lx0, 0.84, z - 0.74), (lx1, 1.00, z + 0.74), 'flare')
+            for end, turn in ((z + 0.74, -22), (z - 0.74, 22)):
+                ex0, ex1 = xs(0.86, 1.56)
+                m.box((ex0, 0.30, end - 0.05), (ex1, 0.98, end + 0.05), p, flags=TINT,
+                      turn=('x', turn, (0, 0.95, end)))
+        # a step up into the doorway, between the tyres
+        sx0, sx1 = xs(0.86, 1.02)
+        m.box((sx0, -0.02, -0.26), (sx1, 0.04, 0.12), 'frame')
         # a mirror on an arm off the windscreen's post
         arm = rotate((s * 0.80, 0.95, 0.57), 'x', -10, (0, 0.72, 0.56))
-        m.bar(arm, (s * 0.90, arm[1], arm[2]), 0.025, 'frame')
-        mx0, mx1 = xs(0.90, 0.98)
+        m.bar(arm, (s * 0.92, arm[1], arm[2]), 0.025, 'frame')
+        mx0, mx1 = xs(0.92, 1.00)
         m.box((mx0, arm[1] - 0.06, arm[2] - 0.03), (mx1, arm[1] + 0.06, arm[2] + 0.01), 'frame')
         # the tail lamp: red over white
-        lx0, lx1 = xs(0.66, 0.78)
+        lx0, lx1 = xs(0.62, 0.76)
         m.box((lx0, 0.40, -2.075), (lx1, 0.58, -2.06), 'lamp_red', flags=BRAKE, skip='f')
         m.box((lx0, 0.32, -2.075), (lx1, 0.40, -2.06), 'lamp_white', flags=REVERSE, skip='f')
-        # the round headlamp in its bezel, and an amber lamp under it
-        m.prism((s * 0.47, 0.46, 1.905), 'z', 0.095, 0.03, 10, 'chrome', cap='lamp_head', cap_flags=HEADLIGHT,
-                caps='far')
-        m.box((s * 0.47 - 0.05, 0.25, 1.88), (s * 0.47 + 0.05, 0.31, 1.91), 'lamp_amber', skip='b')
     # the tailgate
     m.box((-0.80, 0.04, -2.06), (0.80, 0.66, -2.00), p, flags=TINT)
-    # the spare's carrier
-    m.box((-0.06, 0.14, -2.12), (0.06, 0.46, -2.06), 'frame')
-    # the hood, its cowl, and the grille panel with its bars
-    m.box((-0.66, 0.62, 0.62), (0.66, 0.70, 1.88), p, flags=TINT)
+    # the hood over the engine bay, standing on the fenders, and the cowl behind it
+    face_back = 1.875 - 2 / PX
+    m.box((-0.75, 0.44, 0.62), (0.75, 0.6875, face_back), p, flags=TINT, skip='f')
     m.box((-0.80, 0.62, 0.42), (0.80, 0.72, 0.62), p, flags=TINT)
-    m.box((-0.62, 0.10, 1.84), (0.62, 0.66, 1.88), 'grille')
-    for y in (0.32, 0.40, 0.48, 0.56):
-        m.box((-0.34, y - 0.02, 1.88), (0.34, y + 0.02, 1.90), 'chrome', skip='b')
-    m.box((-0.62, 0.62, 1.88), (0.62, 0.66, 1.90), p, flags=TINT, skip='b')
-    m.box((-0.62, 0.10, 1.88), (0.62, 0.16, 1.90), p, flags=TINT, skip='b')
+    # the grille panel ahead of it, drawn a pixel at a time
+    relief(m, FACE, (-FACE.w / PX / 2, 0.6875 - FACE.h / PX, 1.875), (1, 0, 0), (0, 1, 0))
     # the windscreen: its frame and glass, raked back about its foot
     rake = ('x', -10, (0, 0.72, 0.56))
     m.box((-0.80, 0.72, 0.54), (0.80, 0.78, 0.60), p, flags=TINT, turn=rake)
@@ -316,6 +435,12 @@ def body():
         m.box((x0, 0.78, 0.54), (x1, 1.20, 0.60), p, flags=TINT, turn=rake)
     # one pane, not a box: looked through from the seat, two faces would cloud it twice
     m.box((-0.74, 0.78, 0.565), (0.74, 1.20, 0.575), 'glass', flags=GLASS, turn=rake, skip='blrud')
+    # a bar of lamps on the windscreen's top, on two short legs
+    bar_origin = rotate((-LIGHT_BAR.w / PX / 2, 1.30, 0.60), 'x', -10, (0, 0.72, 0.56))
+    relief(m, LIGHT_BAR, bar_origin, (1, 0, 0), rotate((0, 1, 0), 'x', -10))
+    for side in (1, -1):
+        x0, x1 = sorted((side * 0.30, side * 0.36))
+        m.box((x0, 1.26, 0.55), (x1, 1.30, 0.59), 'frame_dark', turn=rake)
     # the dashboard, with two dials before the driver
     m.box((-0.80, 0.46, 0.40), (0.80, 0.66, 0.54), 'dash')
     for x in (0.31, 0.49):
@@ -365,49 +490,49 @@ def seat():
 
 def wheel():
     m = Mesh()
-    segments = 16
+    segments = WHEEL_SIDES
     hw = WHEEL_W / 2
-    # the tread, its sidewalls and the steel rim sunk into the outside, with its hub
+    # the tread, its sidewalls and the rim sunk into the outside, with its hub
     m.prism((0, 0, 0), 'x', WHEEL_R, WHEEL_W, segments, 'tread', side_kind='tread')
-    m.ring((hw, 0, 0), 'x', 0.30, WHEEL_R, segments, 'wheel', disc_radius=WHEEL_R)
-    m.ring((-hw, 0, 0), 'x', 0.30, WHEEL_R, segments, 'wheel', facing=-1, disc_radius=WHEEL_R)
-    m.prism((hw - 0.04, 0, 0), 'x', 0.30, 0.08, segments, 'rim_lip', cap=None)
-    m.ring((hw - 0.08, 0, 0), 'x', 0.0, 0.30, segments, 'wheel', disc_radius=WHEEL_R)
-    m.ring((-hw + 0.02, 0, 0), 'x', 0.0, 0.30, segments, 'wheel', facing=-1, disc_radius=WHEEL_R)
-    m.prism((hw - 0.06, 0, 0), 'x', 0.07, 0.04, 8, 'chrome', cap='hub')
+    m.ring((hw, 0, 0), 'x', RIM_R, WHEEL_R, segments, 'wheel', disc_radius=WHEEL_R)
+    m.ring((-hw, 0, 0), 'x', RIM_R, WHEEL_R, segments, 'wheel', facing=-1, disc_radius=WHEEL_R)
+    m.prism((hw - 0.04, 0, 0), 'x', RIM_R, 0.08, segments, 'rim_lip', cap=None)
+    m.ring((hw - 0.08, 0, 0), 'x', 0.0, RIM_R, segments, 'wheel', disc_radius=WHEEL_R)
+    m.ring((-hw + 0.02, 0, 0), 'x', 0.0, RIM_R, segments, 'wheel', facing=-1, disc_radius=WHEEL_R)
+    m.prism((hw - 0.06, 0, 0), 'x', 0.12, 0.06, 8, 'chrome', cap='hub')
     return m
 
 
 def axle(front):
     m = Mesh()
-    # the tube, the differential's housing a little off the middle with its cover, and the hub ends
-    m.box((-0.66, -0.05, -0.05), (0.66, 0.05, 0.05), 'axle')
+    # the tube, the differential's housing a little off the middle with its cover, and the hub ends in the wheels
+    m.box((-1.06, -0.07, -0.07), (1.06, 0.07, 0.07), 'axle')
     dx = -0.12
-    m.prism((dx, 0, 0), 'z', 0.15, 0.24, 10, 'axle', cap='diff')
-    m.prism((dx, 0, -0.14 if front else 0.14), 'z', 0.11, 0.04, 10, 'axle', cap='diff_cover')
+    m.prism((dx, 0, 0), 'z', 0.22, 0.32, 10, 'axle', cap='diff')
+    m.prism((dx, 0, -0.18 if front else 0.18), 'z', 0.16, 0.05, 10, 'axle', cap='diff_cover')
     for side in (1, -1):
-        x0, x1 = sorted((side * 0.58, side * 0.66))
-        m.box((x0, -0.10, -0.08), (x1, 0.10, 0.08), 'axle')
+        x0, x1 = sorted((side * 0.96, side * 1.08))
+        m.box((x0, -0.14, -0.12), (x1, 0.14, 0.12), 'axle')
         # the spring's seat
-        sx0, sx1 = sorted((side * 0.42, side * 0.58))
-        m.box((sx0, 0.05, -0.07), (sx1, 0.07, 0.07), 'frame')
+        sx0, sx1 = sorted((side * 0.40, side * 0.60))
+        m.box((sx0, 0.07, -0.09), (sx1, 0.09, 0.09), 'frame')
     if front:
         # the track bar across, ahead of the axle
-        m.box((-0.60, -0.03, 0.12), (0.60, 0.01, 0.16), 'frame')
+        m.box((-0.96, -0.04, 0.16), (0.96, 0.01, 0.21), 'frame')
     return m
 
 
 def spring():
     m = Mesh()
-    m.prism((0, 0.5, 0), 'y', 0.075, 1.0, 8, 'spring', side_kind='coil')
+    m.prism((0, 0.5, 0), 'y', 0.09, 1.0, 8, 'spring', side_kind='coil')
     return m
 
 
 def shock():
     m = Mesh()
     # the yellow body below and the bright rod above, a metre tall all told; the renderer stretches it
-    m.prism((0, 0.30, 0), 'y', 0.035, 0.60, 6, 'shock')
-    m.prism((0, 0.80, 0), 'y', 0.015, 0.40, 6, 'chrome')
+    m.prism((0, 0.30, 0), 'y', 0.045, 0.60, 6, 'shock')
+    m.prism((0, 0.80, 0), 'y', 0.02, 0.40, 6, 'chrome')
     return m
 
 
@@ -452,7 +577,8 @@ COLOURS = {
     'lamp_amber': (230, 154, 58), 'dash': (90, 92, 96), 'dial': (228, 224, 208), 'tube': (76, 78, 82),
     'engine': (118, 120, 124), 'engine_dark': (94, 96, 100), 'brass': (206, 170, 98), 'radiator': (92, 94, 98),
     'fan': (86, 88, 92), 'seat': (226, 226, 226), 'seat_top': (226, 226, 226), 'seat_frame': (88, 90, 94),
-    'tread': (72, 72, 74), 'wheel': (74, 74, 76), 'rim_lip': (148, 150, 154), 'hub': (172, 174, 178),
+    'tread': (72, 72, 74), 'wheel': (74, 74, 76), 'rim': (230, 228, 218), 'rim_lip': (190, 188, 180),
+    'hub': (172, 174, 178), 'rope': (198, 180, 142),
     'axle': (90, 92, 96), 'diff': (98, 100, 104), 'diff_cover': (124, 126, 130), 'spring': (192, 84, 58),
     'shock': (214, 182, 68), 'grip': (74, 76, 80),
 }
@@ -465,6 +591,8 @@ def shade(rgb, k):
 def paint_region(material, kind, w, h):
     """The picture of one face: clean and quiet, its edges a touch lighter on top and darker below, as Create's parts
     are shaded, and each mark a share darker than what it is on."""
+    if kind == 'picture':
+        return PICTURES[material].draw()
     base = COLOURS[material]
     img = Image.new('RGBA', (w, h), base + (255,))
     px = img.load()
@@ -485,11 +613,13 @@ def paint_region(material, kind, w, h):
             put(w // 3 + i, i, 1.08, 84)
         return img
     if kind == 'tread':
-        # chunky blocks across the tread, staggered round the tyre, the grooves between them sunk
+        # chunky blocks across the tread, the shoulders' staggered from the middle's, the grooves between them sunk
+        third = max(1, h // 3)
         for y in range(h):
             for x in range(w):
-                groove = (x == w // 2 and y % 2 == 0) or (x in (0, w - 1) and y % 2 == 1)
-                put(x, y, 0.86 if groove else 1.0)
+                middle = third <= y < h - third
+                groove = x == (0 if middle else w - 1)
+                put(x, y, 0.84 if groove else 1.0)
         return img
     if kind == 'coil':
         # the coil's turns, a band climbing round it, with the gaps between them in shadow
@@ -570,22 +700,30 @@ def paint_disc(material, size):
             col = base
             if material == 'wheel':
                 metres = r * WHEEL_R
-                if metres > 0.40:
-                    col = shade(COLOURS['tread'], 1.0)
-                elif metres > 0.31:
+                rim = COLOURS['rim']
+                if metres > WHEEL_R - 0.10:
+                    # the tread's blocks, wrapped over the shoulder
+                    block = int((t + math.pi) / (2 * math.pi) * WHEEL_SIDES + 0.5) % 2 == 0
+                    col = shade(COLOURS['tread'], 1.0 if block else 0.88)
+                elif metres > RIM_R + 0.04:
                     col = shade(base, 1.04)
-                elif metres > 0.27:
-                    col = shade(COLOURS['rim_lip'], 0.84)
-                elif metres > 0.08:
-                    col = COLOURS['rim_lip']
-                    # six holes round the rim's face, sunk dark
-                    for k in range(6):
-                        hx = 0.18 * math.cos(k * math.pi / 3) / WHEEL_R
-                        hy = 0.18 * math.sin(k * math.pi / 3) / WHEEL_R
-                        if math.hypot(dx - hx, dy - hy) < 0.12:
-                            col = shade(COLOURS['rim_lip'], 0.72)
+                elif metres > RIM_R - 0.06:
+                    # the bead's clamping ring, with its bolts
+                    col = shade(rim, 1.05)
+                    for k in range(10):
+                        a = k * math.pi / 5
+                        bx, by = (RIM_R - 0.01) * math.cos(a) / WHEEL_R, (RIM_R - 0.01) * math.sin(a) / WHEEL_R
+                        if math.hypot(dx - bx, dy - by) < 0.035:
+                            col = shade(rim, 0.82)
+                elif metres > 0.17:
+                    col = rim
+                    # five round holes in the rim's face, sunk
+                    for k in range(5):
+                        a = k * 2 * math.pi / 5 - math.pi / 2
+                        if math.hypot(dx - 0.33 * math.cos(a) / WHEEL_R, dy - 0.33 * math.sin(a) / WHEEL_R) < 0.095:
+                            col = shade(rim, 0.72)
                 else:
-                    col = COLOURS['hub']
+                    col = shade(COLOURS['hub'], 0.86) if metres < 0.07 else COLOURS['hub']
             elif material == 'lamp_head':
                 col = shade(base, 1.0) if r < 0.62 else shade(base, 0.86) if r < 0.85 else COLOURS['chrome']
             elif material == 'dial':

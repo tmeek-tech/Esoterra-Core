@@ -60,7 +60,7 @@ public class ModCar {
 
 	public static final EntityEntry<OffRoader> OFF_ROADER = REGISTRATE
 		.<OffRoader>entity("offroader", OffRoader::new, MobCategory.MISC)
-		.properties(b -> b.sized(1.9f, 1.85f).setTrackingRange(10).setUpdateInterval(1)
+		.properties(b -> b.sized(2.9f, 2.8f).setTrackingRange(10).setUpdateInterval(1)
 			.setShouldReceiveVelocityUpdates(false).fireImmune())
 		.renderer(() -> OffRoaderRenderer::new)
 		.register();

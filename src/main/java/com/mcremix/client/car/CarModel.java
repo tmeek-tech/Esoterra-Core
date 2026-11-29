@@ -114,9 +114,11 @@ public final class CarModel implements ResourceManagerReloadListener {
 				if (lit)
 					light = LightTexture.FULL_BRIGHT;
 				else {
-					r *= 0.62f;
-					g *= 0.62f;
-					b *= 0.62f;
+					// a headlamp's glass still looks like glass by day; a red or white lamp's colour sinks
+					float dim = (flags & HEADLIGHT) != 0 ? 0.85f : 0.62f;
+					r *= dim;
+					g *= dim;
+					b *= dim;
 				}
 			}
 			float nx = data[o + 20], ny = data[o + 21], nz = data[o + 22];
