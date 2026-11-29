@@ -8,14 +8,17 @@
     "c": {
       "tag": "forge:copper_coils"
     },
+    "S": {
+      "tag": "forge:wires/solder"
+    },
     "A": {
       "item": "powergrid:conductive_casing"
     }
   },
   "pattern": [
-    "M",
-    "c",
-    "A"
+    "M ",
+    "cS",
+    "A "
   ],
   "result": {
     "item": "powergrid:voltage_gauge"

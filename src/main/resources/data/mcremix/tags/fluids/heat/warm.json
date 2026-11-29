@@ -1,4 +1,11 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "mcremix:molten_tin",
+    "mcremix:flowing_molten_tin",
+    "mcremix:molten_lead",
+    "mcremix:flowing_molten_lead",
+    "mcremix:molten_solder",
+    "mcremix:flowing_molten_solder"
+  ]
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "mcremix:block/lead_acid_battery_side",
+    "end": "mcremix:block/lead_acid_battery_top",
+    "particle": "mcremix:block/lead_acid_battery_side"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "mcremix:lead_block"
+    }
+  ],
+  "results": [
+    {
+      "item": "mcremix:sand_block_mold"
+    },
+    {
+      "item": "mcremix:lead_block"
+    }
+  ]
+}

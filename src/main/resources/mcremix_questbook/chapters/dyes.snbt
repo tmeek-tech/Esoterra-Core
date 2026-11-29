@@ -268,6 +268,33 @@
 			x: 1.75d
 			y: -1.75d
 		}
+		{
+			dependencies: [
+				"6B61D77A597EB929"
+				"417852A32B92B847"
+			]
+			description: [
+				"Lead plates pasted with litharge in sulfuric acid, as in a car battery: twice what Power Grid's Battery holds, at any heat. It comes empty."
+				""
+				"Charged past full, it gasses acid fog over its top, which stings and rusts whatever's near. Cut the charge once it's full: a Threshold Switch on it can stop the generator through a clutch."
+				""
+				"&7Goggles show its charge, and when it's gassing.&r"
+			]
+			id: "717E0F1FFA469FAD"
+			optional: true
+			rewards: [ ]
+			subtitle: "Twice a Battery, and it gasses"
+			tasks: [
+				{
+					id: "40F7D4AB8CEBC1F3"
+					item: "mcremix:lead_acid_battery"
+					type: "item"
+				}
+			]
+			title: "Lead-Acid Battery"
+			x: 3.5d
+			y: -1.75d
+		}
 	]
 	subtitle: [
 		"The last chemistry, and four new colours"

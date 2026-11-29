@@ -52,6 +52,8 @@ public class ModTags {
 		public static final TagKey<Block> KNAPPING_STONES = tag("knapping_stones");
 		/** Blocks only flint tools or better mine for drops: none, unless a pack adds some. */
 		public static final TagKey<Block> NEEDS_FLINT_TOOL = tag("needs_flint_tool");
+		/** Blocks only bronze tools or better mine for drops: none, unless a pack adds some. */
+		public static final TagKey<Block> NEEDS_BRONZE_TOOL = tag("needs_bronze_tool");
 		/** Blocks only an axe makes headway on (see {@link com.mcremix.flint.LogsNeedAnAxe}): every log. */
 		public static final TagKey<Block> NEEDS_AN_AXE = tag("needs_an_axe");
 		/**

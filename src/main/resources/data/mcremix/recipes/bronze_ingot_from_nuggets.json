@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "mcremix:bronze_nugget"
+    }
+  },
+  "result": {
+    "item": "mcremix:bronze_ingot"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "mcremix:melting",
+  "ingredient": {
+    "tag": "forge:ingots/tin"
+  },
+  "result": {
+    "fluid": "mcremix:molten_tin",
+    "amount": 90
+  }
+}

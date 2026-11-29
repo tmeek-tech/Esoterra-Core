@@ -129,7 +129,40 @@ enum Formation {
 		.y(-40, -10).below(4).size(6, 10, 34, 46, 5, 9).taper(0.25).dip(8).fill(0.015)),
 	/** The Blue Reaches' pipes, wider and richer (deeper is richer). */
 	KIMBERLITE_DEEP(new Spec(Shape.PIPE, Pattern.SCATTER, Mineral.DIAMOND).in(OwnRock.KIMBERLITE).cell(192)
-		.chance(0.6).y(-230, -170).size(9, 14, 55, 70, 8, 12).taper(0.22).dip(8).fill(0.022));
+		.chance(0.6).y(-230, -170).size(9, 14, 55, 70, 8, 12).taper(0.22).dip(8).fill(0.022)),
+
+	// ------------------------------------------------------------------------------------ tin and lead (0.45.0)
+	// (new formations go at the end: a formation's place in this list seeds its bodies, so one put in between would
+	// move every body after it in worlds already made)
+	/**
+	 * Tin lodes: steep veins of cassiterite in and round granite, under hills, mountains and the cold uplands most. They
+	 * stop a block under the ground, as nothing shows from above (Taran's card: no hints).
+	 */
+	TIN_LODES(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.CASSITERITE).cell(208).biomes("tin", 0.65, 0.25).y(-48, 48)
+		.below(1).size(14, 26, 12, 22, 0.8, 1.6).dip(65, 90).fill(0.7)),
+	/** The Blue Reaches' tin lodes, longer and richer, through its deepslate, tuff and asurine. */
+	TIN_LODES_DEEP(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.CASSITERITE).cell(160).chance(0.7).y(-264, -96)
+		.stack(3).size(20, 34, 14, 26, 1, 2).dip(60, 90).fill(0.75)),
+	/**
+	 * Stream tin: cassiterite pebbles worn out of the lodes and left in the sand and gravel a block or two under some
+	 * rivers, the first tin. A river is too narrow for a body's centre to be likely in one, so a body is planned anywhere
+	 * and drawn only under the river it reaches, as black beach sand is; as many as bog iron's, as it is dug as early.
+	 * Only the sand and gravel take it: the rock under a river bed is left be.
+	 */
+	STREAM_TIN(new Spec(Shape.BLANKET, Pattern.SPECKS, Mineral.CASSITERITE).cell(64).biomes("stream_tin", 0.75, 0.75)
+		.columns().soft().depth(1, 2).size(12, 22, 0.6, 1.2, 8, 14).fill(0.5)),
+	/**
+	 * Lead and zinc: pods of galena with sphalerite through them, strung along a trend through limestone and stone, as
+	 * the two lie together in real deposits. They stop a block under the ground (no hints).
+	 */
+	LEAD_ZINC(new Spec(Shape.PODS, Pattern.SPECKS, Mineral.GALENA).accessory(Mineral.SPHALERITE, 0.35).cell(192)
+		.chance(0.5).y(-40, 64).below(1).size(10, 18, 0, 0, 0, 0).pods(3, 5, 4, 8).fill(0.55)),
+	/** The Deep Gardens' lead and zinc, in bigger pods through its limestone and ochrum. */
+	LEAD_ZINC_DEEP(new Spec(Shape.PODS, Pattern.SPECKS, Mineral.GALENA).accessory(Mineral.SPHALERITE, 0.35).cell(176)
+		.chance(0.6).y(-470, -300).stack(3).size(14, 24, 0, 0, 0, 0).pods(4, 6, 5, 10).fill(0.6)),
+	/** Galena in steep thin veins of its own, through stone and granite, stopping a block under the ground. */
+	GALENA_VEINS(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.GALENA).cell(208).chance(0.45).y(-56, 40).below(1)
+		.size(14, 26, 10, 20, 0.8, 1.5).dip(60, 90).fill(0.7));
 
 	/**
 	 * The order bodies are drawn in: the kimberlite pipes first, then the marble lenses, then the rest. A body only
@@ -205,6 +238,8 @@ enum Formation {
 		double chanceIn, chanceOut;
 		/** Whether every column of the body must also be in the biome, not only its centre (a blanket's edge follows it). */
 		boolean columns;
+		/** Whether it takes only soft ground (sand, gravel, mud, clay, dirt): pebbles left by water, not ore in rock. */
+		boolean soft;
 		Mode mode = Mode.HEIGHT;
 		int vMin, vMax, stack = 1;
 		/** How many blocks under the ground a body set by height stops (Taran's card: no hints), or 0 where it may not. */
@@ -267,6 +302,11 @@ enum Formation {
 
 		Spec columns() {
 			columns = true;
+			return this;
+		}
+
+		Spec soft() {
+			soft = true;
 			return this;
 		}
 

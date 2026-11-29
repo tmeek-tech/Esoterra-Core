@@ -8,14 +8,17 @@
     "W": {
       "item": "mcremix:silicon_wafer"
     },
+    "S": {
+      "tag": "forge:wires/solder"
+    },
     "I": {
       "tag": "forge:plates/iron"
     }
   },
   "pattern": [
-    "C",
-    "W",
-    "I"
+    "C ",
+    "WS",
+    "I "
   ],
   "result": {
     "item": "powergrid:vfet"

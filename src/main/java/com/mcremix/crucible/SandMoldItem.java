@@ -99,13 +99,18 @@ public class SandMoldItem extends Item {
 		return left == 1;
 	}
 
-	/** What breaking the mold leaves: the casting and the sand for a full one, nuggets and the sand for one that is not. */
+	/**
+	 * What breaking the mold leaves: the casting and the sand for a full one, nuggets and the sand for one that is not.
+	 * A full block mold of a metal with no block (solder) breaks out as nine bars.
+	 */
 	public List<ItemStack> breakOut(ItemStack stack) {
 		List<ItemStack> out = new ArrayList<>();
 		MoltenMetal metal = metal(stack);
 		if (metal != null) {
-			if (isFull(stack))
-				out.add(new ItemStack(block ? metal.block() : metal.ingot()));
+			Item casting = block ? metal.block() : metal.ingot();
+			// a metal with no block (solder) sets in a block mold as nine bars
+			if (isFull(stack) && casting != null)
+				out.add(new ItemStack(casting));
 			else
 				out.addAll(metal.asItems(amount(stack)));
 		}

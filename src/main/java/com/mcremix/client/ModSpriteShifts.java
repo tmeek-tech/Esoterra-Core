@@ -45,6 +45,13 @@ public class ModSpriteShifts {
 		CTSpriteShifter.getCT(AllCTTypes.RECTANGLE, McRemix.asResource("block/sodium_sulfur_battery_top"),
 			McRemix.asResource("block/sodium_sulfur_battery_top_connected")));
 
+	/** The lead-acid battery's side and top, joined up the same way (tools/gen_metals.py). */
+	public static final List<CTSpriteShiftEntry> LEAD_ACID_BATTERY = List.of(
+		CTSpriteShifter.getCT(AllCTTypes.RECTANGLE, McRemix.asResource("block/lead_acid_battery_side"),
+			McRemix.asResource("block/lead_acid_battery_side_connected")),
+		CTSpriteShifter.getCT(AllCTTypes.RECTANGLE, McRemix.asResource("block/lead_acid_battery_top"),
+			McRemix.asResource("block/lead_acid_battery_top_connected")));
+
 	/** A column section's side and top in each of its looks, the first look's side first. */
 	private static List<CTSpriteShiftEntry> column(String metal, String... looks) {
 		List<CTSpriteShiftEntry> shifts = new ArrayList<>();

@@ -46,6 +46,22 @@
           "item": "powergrid:incomplete_bjt_pnp"
         },
         {
+          "tag": "forge:wires/solder"
+        }
+      ],
+      "results": [
+        {
+          "item": "powergrid:incomplete_bjt_pnp"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "powergrid:incomplete_bjt_pnp"
+        },
+        {
           "item": "mcremix:silicon_wafer"
         }
       ],

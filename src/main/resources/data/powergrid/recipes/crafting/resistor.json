@@ -13,6 +13,9 @@
     },
     {
       "tag": "forge:wires/copper"
+    },
+    {
+      "tag": "forge:wires/solder"
     }
   ],
   "result": {

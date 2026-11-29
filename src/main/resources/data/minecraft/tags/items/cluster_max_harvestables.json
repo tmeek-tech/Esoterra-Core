@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mcremix:flint_pickaxe"
+    "mcremix:flint_pickaxe",
+    "mcremix:bronze_pickaxe"
   ]
 }

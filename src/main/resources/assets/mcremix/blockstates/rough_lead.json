@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "layers=1": {
+      "model": "mcremix:block/rough_lead_height2"
+    },
+    "layers=2": {
+      "model": "mcremix:block/rough_lead_height4"
+    },
+    "layers=3": {
+      "model": "mcremix:block/rough_lead_height6"
+    },
+    "layers=4": {
+      "model": "mcremix:block/rough_lead_height8"
+    },
+    "layers=5": {
+      "model": "mcremix:block/rough_lead_height10"
+    },
+    "layers=6": {
+      "model": "mcremix:block/rough_lead_height12"
+    },
+    "layers=7": {
+      "model": "mcremix:block/rough_lead_height14"
+    },
+    "layers=8": {
+      "model": "mcremix:block/rough_lead"
+    }
+  }
+}
