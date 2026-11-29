@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "B": {
+      "tag": "forge:plates/brass"
+    },
+    "C": {
+      "tag": "forge:plates/copper"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "CTC",
+    "BCB"
+  ],
+  "result": {
+    "item": "mcremix:rocket_kerosene_tank"
+  }
+}

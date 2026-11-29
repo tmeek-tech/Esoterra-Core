@@ -37,7 +37,7 @@ import com.mcremix.registry.ModOil;
 import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModRocket;
-import com.mcremix.rocket.RocketEngineBlock;
+import com.mcremix.rocket.RocketSectionBlock;
 import com.mcremix.registry.ModStructureProcessors;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
@@ -106,7 +106,7 @@ public class McRemix {
 			EncasedParts.registerVariants();
 			Brackets.registerMovementChecks();
 			PressurizerVesselBlock.registerMovementChecks();
-			RocketEngineBlock.registerMovementChecks();
+			RocketSectionBlock.registerMovementChecks();
 			MetalElectricPumpBlock.registerResistance();
 			ModFluids.registerInteractions();
 			Colours.setup();

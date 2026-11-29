@@ -543,6 +543,20 @@ Taran's ask of 2026-11-28, "Can you add a rocket that lets you fly to the moon?"
 
 Known gaps: one stage only; nothing is simulated between Earth and the moon; nothing on the moon makes fuel; a rocket landing where something was built since it left sets down on top of it.
 
+### The rocket of sections (0.47.0)
+
+Taran's answers of 2026-11-29 replace the glued rocket and its Flight Computer (card 1: "Sections stacked as a multiblock"); the sums, the flight and the moon stay, and the other cards stand.
+
+- **Sections stacked as a multiblock** (card 1). A rocket is sections three blocks across, each placed and broken whole and stacked square on the one under it: a **Launch Pad** (one tall), a **Rocket Engine** standing on four fins (two tall), tanks (two tall), any **Rocket Cargo Holds** (two tall) and a **Rocket Nose** (five tall) on top. Any part answers for the section: goggles, pipes, funnels, a click, a pickaxe or a wrench.
+- **Three wide, a cabin inside** (Taran's card, the pick). The nose is a cabin with three seats side by side under a copper cone; using the rocket from outside takes you to a free seat, and using it from a seat starts the count.
+- **A cargo section** (Taran's card, the pick). A hold of a double chest's 54 slots, reached by funnels and chutes from any side; what it holds weighs 10 kg an item, flies with the rocket and comes down with it.
+- **Separate kerosene and oxygen tanks** (Taran's card; the pick was one tank of both). Each tank holds 12,000 mB of one fuel. The engine burns 2.56 parts of oxygen to one of kerosene by mass, so about two oxygen tanks burn with each kerosene tank, and the wrong mix leaves fuel unburnt (a warning on goggles).
+- **The sums, rescaled.** Sections weigh what they are made of, empty (the engine 1,200 kg, a tank 350, a hold 500, the nose 1,000), not block by block. The engine gives 1,500 kN. A tank of a true size for three blocks across would stand twenty blocks tall, so the trip shrinks again: 4,500 m/s to the moon and 1,200 home. An engine, two kerosene tanks, three oxygen tanks, a hold and the nose go there and back.
+- **The pad** fills the rocket on it from pipes into any side, each fuel into its own tanks, lowest first, and a redstone signal into it starts the count. On the moon there is no pad, and none is needed.
+- **The look** (Taran's ask: "look cool when assembled in a way that fits Create's aesthetic"). Octagonal bodies with riveted brass bands: copper kerosene tanks, aluminium oxygen tanks, a navy hold, a dark iron engine bay over a steel bell that glows when lit, swept copper fins, a copper fuel line clamped in brass, and a shingled copper cone with a brass tip.
+
+Known gaps: one engine and one stage (a second engine is out of place); nothing is simulated between Earth and the moon; nothing on the moon makes fuel; a rocket landing where something was built since it left sets down on top of it.
+
 ## Progression outline
 
 1. **Hearth age.** The first tools are flint, knapped on stone, since wooden and stone ones are gone (0.41.0). Campfires cook food (the only early cooking); bread waits for a millstone to grind its flour. The **Furnace** (crafted exactly like vanilla's, from eight cobblestone) replaces vanilla's: it has vanilla's furnace textures, but its front is cut open and it has no menu. Click things into its upper chamber and fuel into its low firebox; you see them sit on the grate, glow, and wait to be taken out. Wood fuel only reaches Warm: enough for charcoal from logs, bricks from clay, terracotta, drying sponges, cactus and sea pickle dyes.

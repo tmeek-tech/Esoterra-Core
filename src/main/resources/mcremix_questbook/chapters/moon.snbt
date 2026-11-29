@@ -3,7 +3,7 @@
 	default_quest_shape: ""
 	filename: "moon"
 	group: ""
-	icon: "mcremix:rocket_engine"
+	icon: "mcremix:rocket_nose"
 	id: "17CEC49D482D3D41"
 	images: [ ]
 	order_index: 15
@@ -38,9 +38,7 @@
 				"53D6AD1F23844450"
 			]
 			description: [
-				"A copper chamber with a pump to feed it and a spark plug to light it, over a steel bell with a titanium throat. Mechanical Crafters put it together."
-				""
-				"Launch from stone, concrete or steel: the exhaust scorches grass to dirt and sets wood alight."
+				"Two pumps feed a copper chamber over a steel bell, between four fins, and a spark plug lights it. Mechanical Crafters put it together, as they do every part of a rocket."
 			]
 			id: "6C2E99F90EB05A4C"
 			rewards: [ ]
@@ -58,28 +56,74 @@
 		}
 		{
 			dependencies: [
-				"4DB31E8809C122B4"
-				"29CC8F5AB0429C0C"
-				"22308AEB6DC1499F"
+				"34AEA39C3F5BFEAF"
+				"695A658C30C5B030"
 			]
 			description: [
-				"It weighs every block glued to it against the engines' thrust, and works out how far the fuel on board will take it."
-				""
-				"Reaching the moon takes 6,000 m/s, coming home 1,500, so a rocket that comes back is nearly all fuel. Build light: a block of iron weighs nearly 8 tonnes."
+				"Kerosene rides in copper, liquid oxygen in aluminium, which the cold doesn't crack. The engine burns nearly two parts oxygen to one, so stack about two oxygen tanks to each kerosene tank: the wrong mix leaves fuel unburnt."
 			]
-			id: "4F9F7E86EF7D4B59"
+			id: "0142328604892101"
+			rewards: [ ]
+			subtitle: "Two of oxygen to one of kerosene"
+			tasks: [
+				{
+					id: "7AE1045816238FEB"
+					item: "mcremix:rocket_kerosene_tank"
+					type: "item"
+				}
+				{
+					id: "21E13F00137C1529"
+					item: "mcremix:rocket_oxygen_tank"
+					type: "item"
+				}
+			]
+			title: "Fuel Tanks"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4DB31E8809C122B4"
+			]
+			description: [
+				"A cabin for three under a copper cone. It weighs the whole rocket against the engine's thrust and works out how far the fuel aboard will take it."
+				""
+				"Reaching the moon takes 4,500 m/s, coming home 1,200, so a rocket that comes back is mostly fuel. Cargo weighs too: 10 kg an item."
+			]
+			id: "55176002C11AAA1B"
 			rewards: [ ]
 			subtitle: "It does the sums"
 			tasks: [
 				{
-					id: "0ABA59797C7F5230"
-					item: "mcremix:flight_computer"
+					id: "3E924B8332597C40"
+					item: "mcremix:rocket_nose"
 					type: "item"
 				}
 			]
-			title: "Flight Computer"
+			title: "Rocket Nose"
 			x: 1.75d
 			y: 1.75d
+		}
+		{
+			dependencies: [
+				"77A54992179DB0AA"
+			]
+			description: [
+				"A steel deck to stack the rocket on. Pipe kerosene and liquid oxygen into its sides and each goes up to its own tanks, lowest first."
+			]
+			id: "55397611A01627D9"
+			rewards: [ ]
+			subtitle: "Fuelled from below"
+			tasks: [
+				{
+					id: "3B013375D5DF4EF2"
+					item: "mcremix:launch_pad"
+					type: "item"
+				}
+			]
+			title: "Launch Pad"
+			x: 3.5d
+			y: -1.75d
 		}
 		{
 			dependencies: [
@@ -107,18 +151,18 @@
 		}
 		{
 			dependencies: [
-				"34AEA39C3F5BFEAF"
 				"6C2E99F90EB05A4C"
-				"4F9F7E86EF7D4B59"
+				"0142328604892101"
+				"55176002C11AAA1B"
+				"55397611A01627D9"
 				"2572C9F375A2AA39"
-				"695A658C30C5B030"
 			]
 			description: [
-				"Glue it all together, sit in and start the countdown. The rocket climbs until the sky goes black, crosses over and comes down on its engines, over the spot it left from."
+				"Stack the engine, the tanks and the nose on the pad, fill it up, sit in and start the countdown. The rocket climbs until the sky goes black, crosses over and comes down on its engine, over the spot it left from."
 				""
 				"Up there you fall six times slower and jump three times as high."
 				""
-				"&7Ponder: the Rocket Engine.&r"
+				"&7Ponder: any part of the rocket.&r"
 			]
 			id: "2A4BD427D5333ADB"
 			rewards: [ ]
@@ -164,7 +208,7 @@
 				"2A4BD427D5333ADB"
 			]
 			description: [
-				"The rocket lands as blocks, so going home is the same again: sit in and count down. Nothing on the moon makes kerosene, so the fuel home rides out in the tanks."
+				"The rocket lands whole, so going home is the same again: sit in and count down. Nothing on the moon makes kerosene, so the fuel home rides out in the tanks."
 				""
 				"It comes down where it left from, back on its pad if nothing's been built there since."
 			]

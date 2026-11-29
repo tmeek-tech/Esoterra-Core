@@ -11,6 +11,10 @@ The moon is a dimension of its own (MoonChunkGenerator.java draws its ground): r
 and anorthosite, the highlands' white-grey rock, with cobbled, polished and brick forms. Their textures are vanilla's
 sand, diorite, cobblestone, polished diorite and stone bricks recoloured, so the grain is vanilla's and the contrast
 low. Regolith takes footprints, drawn as boot treads pressed into its top. The sky's sun and Earth are drawn here too.
+
+The rocket (0.47.0, Taran's card answer "Sections stacked as a multiblock"): six blocks, each a section three blocks
+across placed whole, stacked on a launch pad. gen_rocket_looks.py draws them; this file gives them their recipes,
+loot, tags, text and Ponder schematic.
 """
 import math
 import random
@@ -20,6 +24,7 @@ from PIL import Image
 import gen_colours as C
 import gen_decor as D
 import gen_ores as O
+import gen_rocket_looks
 
 G = None  # gen_assets, set by run()
 
@@ -30,8 +35,7 @@ def run(gen):
     moon_textures()
     moon_models()
     moon_data()
-    rocket_textures()
-    rocket_models()
+    gen_rocket_looks.run(gen)
     rocket_data()
     rocket_ponder()
     recipes()
@@ -313,426 +317,59 @@ def moon_data():
     D.add_tag('minecraft', 'damage_type', 'no_impact', ['mcremix:vacuum'])
 
 
-# ------------------------------------------------------------------------------------------------ the rocket's looks
-
-# vanilla's copper block and the steel block, darkest first
-COPPER = [(144, 73, 49), (154, 80, 56), (167, 90, 64), (178, 98, 71), (194, 107, 76), (200, 116, 86), (214, 123, 91),
-          (227, 130, 108)]
-STEEL = [(60, 60, 65), (68, 68, 73), (77, 77, 82), (86, 86, 91), (95, 95, 99), (104, 103, 107), (114, 113, 116),
-         (124, 123, 126)]
-# a nozzle glowing as it fires, from dull red at its mouth to yellow at its throat; white-hot inside the throat
-GLOW = [(150, 44, 24), (196, 64, 28), (232, 106, 40), (250, 158, 66), (255, 212, 124), (255, 242, 206)]
-# steel's heat tints under the throat, hottest first: straw, bronze, purple, blue; and how much of each shows
-HEAT_TINT = [((196, 168, 112), 0.16), ((196, 168, 112), 0.14), ((164, 118, 86), 0.12), ((164, 118, 86), 0.11),
-             ((120, 96, 128), 0.1), ((120, 96, 128), 0.09), ((86, 104, 148), 0.08), ((86, 104, 148), 0.06)]
-# Bakelite, from its item: the plate, mottled; cream keys on it and a red launch key
-BAKELITE = [(118, 52, 23), (130, 58, 26), (142, 66, 30)]
-KEY = (226, 214, 190)
-LAUNCH_KEY = [(178, 50, 42), (206, 76, 62)]
-# the screen's green glow, dimmest first
-PHOSPHOR = [(42, 72, 52), (52, 88, 64), (96, 186, 118), (150, 240, 166), (210, 255, 216)]
-
-# the bell, from its throat at the top of the block down to its mouth: (bottom, top, half width) of each ring
-BELL = [(14, 16, 3), (12, 14, 3.75), (10, 12, 4.5), (8, 10, 5.25), (6, 8, 5.75), (4, 6, 6.25), (2, 4, 6.75), (0, 2, 7)]
-
-
-def round_light(t):
-    """How lit a cylinder is t of its radius across from its middle (-1 its left edge, 1 its right), seen side on and
-    lit from the front left: a third where the light misses it, full where it falls square."""
-    t = max(-1.0, min(1.0, t))
-    return 0.35 + 0.65 * max(0.0, 0.893 * math.sqrt(1 - t * t) - 0.45 * t)
-
-
-def ramp(pal, k):
-    """The palette's shade k of the way from its darkest (0) to its lightest (1)."""
-    return pal[max(0, min(len(pal) - 1, round(k * (len(pal) - 1))))]
-
-
-def blend(pal, k):
-    """k of the way along the palette, blended between its shades."""
-    k = max(0.0, min(1.0, k)) * (len(pal) - 1)
-    i = min(len(pal) - 2, int(k))
-    return mix(pal[i], pal[i + 1], k - i)
-
-
-def mix(a, b, k):
-    return tuple(round(a[i] + (b[i] - a[i]) * k) for i in range(3))
-
-
-def times(c, share):
-    return tuple(max(0, min(255, round(v * share))) for v in c)
-
-
-def painted(fn, seed=None):
-    """A 16 by 16 texture, each pixel fn(u, v), or fn(u, v, rng) given a seed."""
-    rng = random.Random(seed) if seed is not None else None
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
-    for v in range(16):
-        for u in range(16):
-            px[u, v] = (fn(u, v, rng) if rng else fn(u, v)) + (255,)
-    return img
-
-
-def bell_half_width(v):
-    """The half width of the ring of the bell that texture row v wraps (row 0 at the top of the block)."""
-    y = 15.5 - v
-    return next(hw for y0, y1, hw in BELL if y0 <= y < y1)
-
-
-def nozzle_texture(glow):
-    """
-    The bell's outside, each ring shaded round across its own width. Cold, it is steel, tinted straw, bronze, purple
-    and blue under the throat where it runs hottest; firing, it glows from yellow at the throat to dull red at the
-    mouth, still shaded round.
-    """
-    def colour(u, v):
-        k = round_light((u + 0.5 - 8) / bell_half_width(v))
-        if glow:
-            return times(blend(GLOW[:5], 1 - 0.85 * v / 15), 0.8 + 0.2 * k)
-        c = ramp(STEEL, k)
-        if v < len(HEAT_TINT):
-            c = mix(c, *HEAT_TINT[v])
-        return c
-    return painted(colour)
-
-
-def nozzle_mouth(glow):
-    """The bell seen from below: a square rim round its round mouth, then its inside narrowing up to the throat, darker
-    the deeper it goes. Firing, its inside glows, white-hot at the throat."""
-    def colour(u, v):
-        r = math.hypot(u + 0.5 - 8, v + 0.5 - 8)
-        if r >= 6.3:
-            return blend(GLOW, 0.35) if glow else ramp(STEEL, 0.75)
-        depth = min(1.0, (6.3 - r) / 3.3)
-        if glow:
-            return blend(GLOW, 0.5 + 0.5 * depth)
-        return times(ramp(STEEL, 0.6), 0.86 - 0.3 * depth)
-    return painted(colour)
-
-
-def nozzle_ledge(glow):
-    """The narrow tops of the bell's rings: steel catching the light, or glowing with the rest of it."""
-    def colour(u, v, rng):
-        if glow:
-            return blend(GLOW[:5], 0.55 + rng.uniform(-0.04, 0.04))
-        return ramp(STEEL, 0.72 + (0.14 if rng.random() < 0.12 else 0) - (0.14 if rng.random() < 0.12 else 0))
-    return painted(colour, 4611)
-
-
-def chamber_texture():
-    """The combustion chamber's copper, shaded round across its ten pixels (the dome's eight above them), with two
-    raised bands of its cooling jacket, each lit along its top and shadowed under."""
-    def colour(u, v):
-        c = ramp(COPPER, round_light((u + 0.5 - 8) / (4 if v < 3 else 5)))
-        if v in (4, 10):
-            return times(c, 1.07)
-        if v in (5, 11):
-            return times(c, 0.86)
-        return c
-    return painted(colour)
-
-
-def engine_top():
-    """The engine from above: the chamber's copper shoulder, the dome's, and in the middle the steel injector plate
-    with the port the rocket's tanks feed."""
-    def colour(u, v):
-        d = max(abs(u + 0.5 - 8), abs(v + 0.5 - 8))
-        if d > 4:
-            return ramp(COPPER, 0.7)
-        if d > 2.5:
-            return ramp(COPPER, 0.85)
-        return ramp(STEEL, 0.85 if d > 1 else 0.45)
-    return painted(colour)
-
-
-# the engine's small steel parts, each in a band of rows shaded round across its own width: (first row, rows, half
-# width); the turbopump's end is drawn at its own place beside them
-STEEL_PARTS = {'injector': (0, 2, 2.5), 'throat': (2, 2, 3), 'flange': (4, 1, 4), 'pump': (5, 5, 2.5)}
-PUMP_END = (8, 5)  # top left corner of the pump's 5 by 5 end
-
-
-def engine_steel():
-    """The engine's steel parts: its injector, its throat, the flange the bell hangs from and the turbopump on its
-    side, whose end is a bolted cap."""
-    def colour(u, v):
-        ex, ey = PUMP_END
-        if ex <= u < ex + 5 and ey <= v < ey + 5:
-            r = math.hypot(u - ex - 2, v - ey - 2)
-            return ramp(STEEL, 0.4 if r < 0.5 else 0.85 if r < 1.5 else 0.6)
-        for first, rows, hw in STEEL_PARTS.values():
-            if first <= v < first + rows:
-                if first == STEEL_PARTS['pump'][0]:
-                    # the pump lies on its side: round across its rows, lit from above
-                    return ramp(STEEL, round_light((v + 0.5 - first - rows / 2) / hw))
-                return ramp(STEEL, round_light((u + 0.5 - 8) / hw))
-        return ramp(STEEL, 0.6)
-    return painted(colour)
-
-
-def computer_screen():
-    """The Flight Computer's screen, in the top left 10 by 7: dim green glass, darker into its curved corners, with
-    Earth low on the left, the moon high on the right, and the way between them."""
-    marks = {(1, 4): 3, (2, 4): 3, (1, 5): 3, (2, 5): 3,
-             (3, 3): 2, (4, 2): 2, (5, 2): 2, (6, 1): 2, (7, 1): 2, (8, 1): 4}
-    corners = {(0, 0), (1, 0), (0, 1), (9, 0), (8, 0), (9, 1), (0, 6), (1, 6), (0, 5), (9, 6), (8, 6), (9, 5)}
-
-    def colour(u, v):
-        if (u, v) in marks:
-            return PHOSPHOR[marks[u, v]]
-        return PHOSPHOR[0] if (u, v) in corners else PHOSPHOR[1]
-    return painted(colour)
-
-
-def computer_keys():
-    """Bakelite, mottled, for the screen's bezel and the keypad; the keys sit at the keypad's place, rows 2 and 3:
-    eight cream keys and a red one to launch."""
-    def colour(u, v, rng):
-        if v in (2, 3):
-            if u in (3, 4):
-                return LAUNCH_KEY[1] if (u, v) == (3, 2) else LAUNCH_KEY[0]
-            if u in (6, 8, 10, 12):
-                return KEY if v == 2 else times(KEY, 0.9)
-        return BAKELITE[1 + (rng.random() < 0.15) - (rng.random() < 0.15)]
-    return painted(colour, 4612)
-
-
-def rocket_textures():
-    png = lambda img, name: G.save_png(img, G.asset('textures', 'block', name + '.png'))
-    for glow, suffix in ((False, ''), (True, '_lit')):
-        png(nozzle_texture(glow), 'rocket_engine_nozzle' + suffix)
-        png(nozzle_mouth(glow), 'rocket_engine_nozzle_mouth' + suffix)
-        png(nozzle_ledge(glow), 'rocket_engine_nozzle_ledge' + suffix)
-    png(chamber_texture(), 'rocket_engine_chamber')
-    png(engine_top(), 'rocket_engine_top')
-    png(engine_steel(), 'rocket_engine_steel')
-    png(computer_screen(), 'flight_computer_screen')
-    png(computer_keys(), 'flight_computer_keys')
-
-
-# ------------------------------------------------------------------------------------------------ the rocket's models
-
-def el(frm, to, faces, light=False):
-    e = {'from': list(frm), 'to': list(to), 'faces': faces}
-    if light:
-        # full bright, whatever the light round it: it glows
-        e['forge_data'] = {'block_light': 15, 'sky_light': 15}
-        e['shade'] = False
-    return e
-
-
-def f(tex, uv=None, cull=None):
-    face = {'texture': tex}
-    if uv is not None:
-        face['uv'] = list(uv)
-    if cull:
-        face['cullface'] = cull
-    return face
-
-
-SIDES = ('north', 'south', 'east', 'west')
-
-
-def nozzle_elements(glow, dy=0):
-    """The bell, ring by ring, its throat at the top meeting the chamber above. Its mouth is a face of its own, so that
-    it can glow; the ring's tops are its narrow ledges. Firing, all of it glows."""
-    elements = []
-    for y0, y1, hw in BELL:
-        a, b = 8 - hw, 8 + hw
-        faces = {d: f('#bell') for d in SIDES}
-        if y1 < 16:
-            faces['up'] = f('#ledge')
-        elements.append(el((a, y0 + dy, a), (b, y1 + dy, b), faces, light=glow))
-    elements.append(el((1, dy, 1), (15, dy, 15), {'down': f('#mouth')}, light=glow))
-    return elements
-
-
-def chamber_elements(dy=0):
-    """
-    The chamber over the bell: the throat, the flange it hangs the bell from, the copper chamber with its dome, the
-    injector on top that the tanks above feed, and the turbopump on its west side. The small steel parts take their
-    rows of the steel texture (STEEL_PARTS), so each is shaded round across its own width.
-    """
-    def band(part, a, b):
-        first, rows, _ = STEEL_PARTS[part]
-        return (a, first, b, first + rows)
-
-    def steel(frm, to, part, ends=None):
-        faces = {d: f('#steel', band(part, frm[0], to[0]) if d in ('north', 'south') else band(part, frm[2], to[2]))
-                 for d in SIDES}
-        if ends:
-            faces.update(ends)
-        return el((frm[0], frm[1] + dy, frm[2]), (to[0], to[1] + dy, to[2]), faces)
-
-    pump_first = STEEL_PARTS['pump'][0]
-    ex, ey = PUMP_END
-    # the copper's sides are mapped where they stand in the block, given so that the item, which lifts the chamber
-    # a block, maps them the same
-    return [
-        steel((5, 0, 5), (11, 2, 11), 'throat'),
-        steel((4, 2, 4), (12, 3, 12), 'flange', {'down': f('#ledge')}),
-        el((3, 3 + dy, 3), (13, 13 + dy, 13), {**{d: f('#chamber', (3, 3, 13, 13)) for d in SIDES},
-                                               'down': f('#chamber', (3, 3, 13, 13)), 'up': f('#top')}),
-        el((4, 13 + dy, 4), (12, 14.5 + dy, 12), {**{d: f('#chamber', (4, 1.5, 12, 3)) for d in SIDES},
-                                                  'up': f('#top')}),
-        steel((5.5, 14.5, 5.5), (10.5, 16, 10.5), 'injector', {'up': f('#top', cull='up')}),
-        # the turbopump, lying along the chamber's west side
-        el((1, 5.5 + dy, 5.5), (3, 10.5 + dy, 10.5), {
-            'west': f('#steel', (ex, ey, ex + 5, ey + 5)),
-            'north': f('#steel', (0, pump_first, 2, pump_first + 5)),
-            'south': f('#steel', (0, pump_first, 2, pump_first + 5)),
-            'up': f('#steel', (0, pump_first, 2, pump_first + 5), None),
-            'down': f('#steel', (0, pump_first, 2, pump_first + 5))}),
-    ]
-
-
-def engine_textures(glow, particle='rocket_engine_chamber'):
-    lit = '_lit' if glow else ''
-    return {'particle': f'mcremix:block/{particle}', 'bell': f'mcremix:block/rocket_engine_nozzle{lit}',
-            'mouth': f'mcremix:block/rocket_engine_nozzle_mouth{lit}',
-            'ledge': f'mcremix:block/rocket_engine_nozzle_ledge{lit}', 'chamber': 'mcremix:block/rocket_engine_chamber',
-            'top': 'mcremix:block/rocket_engine_top', 'steel': 'mcremix:block/rocket_engine_steel'}
-
-
-def used(textures, elements):
-    names = {'particle'} | {face['texture'][1:] for e in elements for face in e['faces'].values()}
-    return {k: v for k, v in textures.items() if k in names}
-
-
-def computer_elements():
-    """
-    The Flight Computer, facing north: an aluminium plinth, the console standing on its back two thirds, a Bakelite
-    bezel round its screen and a Bakelite keypad in front, the launch key on its right as you face it. The screen is a
-    face of its own, glowing.
-    """
-    C, P, K = '#casing', '#panel', '#keys'
-    return [
-        el((0, 0, 0), (16, 6, 16), {**{d: f(C, cull=d) for d in SIDES}, 'down': f(C, cull='down'), 'up': f(C)}),
-        el((1, 6, 5), (15, 16, 15), {**{d: f(P) for d in SIDES}, 'up': f(P, cull='up')}),
-        el((2, 7, 4.5), (14, 16, 5), {'north': f(K, (2, 6, 14, 15)), 'east': f(K, (0, 6, 0.5, 15)),
-                                      'west': f(K, (0, 6, 0.5, 15)), 'down': f(K, (2, 6, 14, 6.5)),
-                                      'up': f(K, (2, 6, 14, 6.5), 'up')}),
-        el((3, 8, 4.45), (13, 15, 4.45), {'north': f('#screen', (0, 0, 10, 7))}, light=True),
-        el((2, 6, 1), (14, 7, 5), {'up': f(K, (2, 1, 14, 5)), 'north': f(K, (2, 8, 14, 9)),
-                                   'east': f(K, (1, 8, 5, 9)), 'west': f(K, (1, 8, 5, 9))}),
-    ]
-
-
-TWO_TALL_DISPLAY = {
-    'gui': {'rotation': [30, 225, 0], 'translation': [0, -3.2, 0], 'scale': [0.4, 0.4, 0.4]},
-    'ground': {'rotation': [0, 0, 0], 'translation': [0, 1, 0], 'scale': [0.18, 0.18, 0.18]},
-    'fixed': {'rotation': [0, 0, 0], 'translation': [0, -2.8, 0], 'scale': [0.35, 0.35, 0.35]},
-    'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 1.5, 0], 'scale': [0.25, 0.25, 0.25]},
-    'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, -1.5, 0], 'scale': [0.28, 0.28, 0.28]},
-    'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, -1.5, 0], 'scale': [0.28, 0.28, 0.28]}}
-
-
-def rocket_models():
-    model = lambda name, obj: G.write_json(G.asset('models', 'block', name + '.json'), obj)
-    for glow, suffix in ((False, ''), (True, '_lit')):
-        elements = nozzle_elements(glow)
-        model('rocket_engine/nozzle' + suffix, {'parent': 'minecraft:block/block', 'ambientocclusion': False,
-                                                'textures': used(engine_textures(glow, 'rocket_engine_nozzle'),
-                                                                 elements),
-                                                'elements': elements})
-    elements = chamber_elements()
-    model('rocket_engine/chamber', {'parent': 'minecraft:block/block', 'ambientocclusion': False,
-                                    'textures': used(engine_textures(False), elements), 'elements': elements})
-    G.write_json(G.asset('blockstates', 'rocket_engine.json'), {'variants': {
-        'half=lower,lit=false': {'model': 'mcremix:block/rocket_engine/nozzle'},
-        'half=lower,lit=true': {'model': 'mcremix:block/rocket_engine/nozzle_lit'},
-        'half=upper': {'model': 'mcremix:block/rocket_engine/chamber'}}})
-    # the item: the whole engine, the chamber on the bell, shrunk to fit a slot
-    elements = nozzle_elements(False) + chamber_elements(16)
-    G.write_json(G.asset('models', 'item', 'rocket_engine.json'), {
-        'parent': 'minecraft:block/block', 'textures': used(engine_textures(False), elements), 'elements': elements,
-        'display': TWO_TALL_DISPLAY})
-
-    elements = computer_elements()
-    model('flight_computer', {'parent': 'minecraft:block/block', 'textures': {
-        'particle': 'mcremix:block/aluminium_casing', 'casing': 'mcremix:block/aluminium_casing',
-        'panel': 'mcremix:block/aluminium_block', 'keys': 'mcremix:block/flight_computer_keys',
-        'screen': 'mcremix:block/flight_computer_screen'}, 'elements': elements})
-    G.write_json(G.asset('blockstates', 'flight_computer.json'), {'variants': {
-        f'facing={facing}': ({'model': 'mcremix:block/flight_computer', 'y': y} if y else
-                             {'model': 'mcremix:block/flight_computer'})
-        for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
-    G.write_json(G.asset('models', 'item', 'flight_computer.json'), {'parent': 'mcremix:block/flight_computer'})
-
-
 # ------------------------------------------------------------------------------------------------ the rocket's data
 
-# kilograms a block, for RocketMass: what a rocket is built of. Anything not here is guessed from its sound and shape.
-# Machines and casings are mostly air; a block of solid metal is a cubic metre of it.
-ROCKET_MASS = {
-    'mcremix:rocket_engine': 500,  # each half: a tonne an engine
-    'mcremix:flight_computer': 100,
-    '#create:seats': 20,
-    'create:fluid_tank': 160,
-    'mcremix:aluminium_fluid_tank': 50,
-    'mcremix:steel_fluid_tank': 140,
-    'mcremix:iron_fluid_tank': 140,
-    'mcremix:brass_fluid_tank': 150,
-    'create:andesite_casing': 400,
-    'create:brass_casing': 500,
-    'create:copper_casing': 500,
-    'create:railway_casing': 500,
-    'mcremix:aluminium_casing': 170,
-    'mcremix:titanium_casing': 280,
-    'mcremix:steel_casing': 500,
-    'mcremix:iron_casing': 500,
-    'mcremix:titanium_plating': 450,
-    'mcremix:blue_tinted_titanium_plating': 450,
-    'mcremix:gold_tinted_titanium_plating': 450,
-    'mcremix:purple_tinted_titanium_plating': 450,
-    'mcremix:steel_catwalk': 150,
-    'mcremix:steel_catwalk_stairs': 150,
-    'mcremix:aluminium_block': 2700,
-    'mcremix:titanium_block': 4500,
-    'mcremix:steel_block': 7850,
-    'minecraft:iron_block': 7870,
-    'minecraft:copper_block': 8960,
-    'minecraft:gold_block': 19300,
-    'minecraft:netherite_block': 20000,
-    'minecraft:diamond_block': 3500,
-    'minecraft:emerald_block': 2700,
-    'minecraft:lapis_block': 2800,
-    'minecraft:redstone_block': 5000,
-    'minecraft:coal_block': 1400,
+# the rocket's sections: block, (height, the core part that drops it, faces a way)
+SECTIONS = {
+    'launch_pad': (1, 4, False),
+    'rocket_engine': (2, 4, False),
+    'rocket_kerosene_tank': (2, 4, False),
+    'rocket_oxygen_tank': (2, 4, False),
+    'rocket_cargo_hold': (2, 4, True),
+    'rocket_nose': (5, 13, True),
 }
+
+
+def section_blocks(b, name, y, facing='west', **props):
+    """A whole section into a Ponder schematic, its lowest north-west corner at (2, y, 2)."""
+    height, _, faces = SECTIONS[name]
+    for part in range(9 * height):
+        state = {'part': str(part), **props}
+        if faces:
+            state['facing'] = facing
+        b[(2 + part % 3, y + part // 9, 2 + part // 3 % 3)] = (f'mcremix:{name}', state)
 
 
 def rocket_ponder():
     """
-    rocket/intro: a 5x5 plate and a rocket one block across in its middle: the engine's nozzle at (2,1,2) and chamber
-    over it, a copper tank (liquid oxygen) and a steel tank (kerosene) on that, a seat on top, and the Flight Computer
-    east of the seat facing west, its screen to the seat.
+    rocket/intro: a 7 by 7 plate with a launch pad in its middle and a rocket stacked on it: engine, a kerosene tank,
+    two oxygen tanks, a cargo hold and the nose, the hold's door and the nose's hatch facing west, to the viewer. A pipe
+    runs into the pad's west side and one into its north.
     """
     b = {}
-    G.plate(b)
-    b[(2, 1, 2)] = ('mcremix:rocket_engine', {'half': 'lower', 'lit': 'false'})
-    b[(2, 2, 2)] = ('mcremix:rocket_engine', {'half': 'upper', 'lit': 'false'})
-    b[(2, 3, 2)] = ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window'}, G.lone_tank_nbt((2, 3, 2)))
-    steel = dict(G.lone_tank_nbt((2, 4, 2)))
-    steel['id'] = ('string', 'mcremix:steel_fluid_tank')
-    b[(2, 4, 2)] = ('mcremix:steel_fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window'}, steel)
-    b[(2, 5, 2)] = ('create:white_seat', {})
-    b[(3, 5, 2)] = ('mcremix:flight_computer', {'facing': 'west', 'powered': 'false'})
-    G.save_structure('rocket/intro', (5, 7, 5), b)
+    G.plate(b, 7)
+    section_blocks(b, 'launch_pad', 1, powered='false')
+    section_blocks(b, 'rocket_engine', 2, lit='false')
+    section_blocks(b, 'rocket_kerosene_tank', 4)
+    section_blocks(b, 'rocket_oxygen_tank', 6)
+    section_blocks(b, 'rocket_oxygen_tank', 8)
+    section_blocks(b, 'rocket_cargo_hold', 10)
+    section_blocks(b, 'rocket_nose', 12)
+    pipe = lambda **sides: ('create:fluid_pipe', {d: 'true' if sides.get(d) else 'false'
+                                                  for d in ('north', 'south', 'east', 'west', 'up', 'down')})
+    b[(0, 1, 3)] = pipe(east=True, west=True)
+    b[(1, 1, 3)] = pipe(east=True, west=True)
+    b[(3, 1, 0)] = pipe(north=True, south=True)
+    b[(3, 1, 1)] = pipe(north=True, south=True)
+    G.save_structure('rocket/intro', (7, 17, 7), b)
 
 
 def rocket_data():
     loot = lambda name, obj: G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), obj)
-    # one engine for its two halves: only the bell drops it, breaking the chamber breaks the bell with it
-    loot('rocket_engine', {
-        'type': 'minecraft:block',
-        'pools': [{'rolls': 1, 'bonus_rolls': 0,
-                   'entries': [{'type': 'minecraft:item', 'name': 'mcremix:rocket_engine'}],
-                   'conditions': [{'condition': 'minecraft:block_state_property', 'block': 'mcremix:rocket_engine',
-                                   'properties': {'half': 'lower'}},
-                                  {'condition': 'minecraft:survives_explosion'}]}]})
-    loot('flight_computer', G.loot_self('flight_computer'))
-    G.write_json(G.data('mcremix', 'rocket_mass', 'default.json'), {'blocks': ROCKET_MASS})
+    # a section drops once, from whichever part is broken: the rest go with it, dropping nothing (a player's break
+    # drops from the core instead), so a drill or an explosion that takes one part still leaves the section's item
+    for name in SECTIONS:
+        loot(name, G.loot_self(name))
 
 
 # ------------------------------------------------------------------------------------------------ recipes
@@ -743,18 +380,28 @@ def recipes():
         'type': 'mcremix:pressurizing', 'heat': 'cold', 'min_speed': 256, 'processingTime': 10,
         'ingredients': [fluid('oxygen', 100)], 'results': [fluid('hot_compressed_oxygen', 100)]})
 
-    # the rocket engine: a spark plug to light it, a pump to feed it, a copper chamber, a titanium throat and a steel
-    # bell
-    G.recipe('mechanical_crafting/rocket_engine', {
-        'type': 'create:mechanical_crafting', 'acceptMirrored': True,
-        'key': {'S': item('spark_plug'), 'C': {'tag': 'forge:plates/copper'}, 'P': item('create:mechanical_pump'),
-                'T': {'tag': 'forge:plates/titanium'}, 'E': {'tag': 'forge:plates/steel'}},
-        'pattern': [' S ', 'CPC', 'CCC', 'TET', 'E E'], 'result': item('rocket_engine')})
-    G.recipe('flight_computer', {
-        'type': 'minecraft:crafting_shaped', 'category': 'redstone', 'pattern': [' C ', 'BIB', 'BAB'],
-        'key': {'C': item('powergrid:crt'), 'I': item('powergrid:integrated_circuit'), 'B': item('bakelite'),
-                'A': item('aluminium_casing')},
-        'result': item('flight_computer')})
+    # the rocket's sections, each built on the mechanical crafter: the pad a steel deck with fuel lines through it, the
+    # engine a copper chamber and pumps over a steel bell between its fins, the tanks plated round a fluid tank, the
+    # hold plated round two chests, the nose a copper cone over a cabin of three seats with its windows, circuit and
+    # screen (the countdown and the sums are the nose's)
+    crafted = lambda name, pattern, key: G.recipe(f'mechanical_crafting/{name}', {
+        'type': 'create:mechanical_crafting', 'acceptMirrored': True, 'key': key, 'pattern': pattern,
+        'result': item(name)})
+    plates = lambda metal: {'tag': f'forge:plates/{metal}'}
+    crafted('launch_pad', ['SSS', 'PAP', 'SSS'],
+            {'S': plates('steel'), 'P': item('create:fluid_pipe'), 'A': item('create:andesite_casing')})
+    crafted('rocket_engine', ['  S  ', ' CPC ', 'CCPCC', ' TET ', 'C E C'],
+            {'S': item('spark_plug'), 'C': plates('copper'), 'P': item('create:mechanical_pump'),
+             'T': plates('titanium'), 'E': plates('steel')})
+    crafted('rocket_kerosene_tank', ['BCB', 'CTC', 'BCB'],
+            {'B': plates('brass'), 'C': plates('copper'), 'T': item('create:fluid_tank')})
+    crafted('rocket_oxygen_tank', ['BAB', 'ATA', 'BAB'],
+            {'B': plates('brass'), 'A': plates('aluminium'), 'T': item('aluminium_fluid_tank')})
+    crafted('rocket_cargo_hold', ['EBE', 'CEC', 'EBE'],
+            {'E': plates('steel'), 'B': plates('brass'), 'C': {'tag': 'forge:chests/wooden'}})
+    crafted('rocket_nose', ['  B  ', ' CRC ', 'CGIGC', 'CSSSC', 'CCCCC'],
+            {'B': plates('brass'), 'C': plates('copper'), 'R': item('powergrid:crt'), 'G': item('minecraft:glass_pane'),
+             'I': item('powergrid:integrated_circuit'), 'S': {'tag': 'create:seats'}})
 
     shaped = lambda name, pattern, key, count=1: G.recipe(name, {
         'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': pattern, 'key': key,
@@ -801,9 +448,10 @@ def tags():
     D.add_tag('minecraft', 'blocks', 'mineable/shovel', ['mcremix:regolith', 'mcremix:dark_regolith'])
     rock = [f'mcremix:{name}' for name, _, _ in ROCKS]
     shapes = shaped_ids()
+    sections = [f'mcremix:{name}' for name in SECTIONS]
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', rock + shapes['stairs'] + shapes['slab'] + shapes['wall']
-              + ['mcremix:rocket_engine', 'mcremix:flight_computer'])
-    D.add_tag('minecraft', 'blocks', 'needs_iron_tool', ['mcremix:rocket_engine'])
+              + sections)
+    D.add_tag('minecraft', 'blocks', 'needs_iron_tool', sections)
     # a burning engine is Blazing (HeatSources reads its lit property): aluminium beside it melts
     D.add_tag('mcremix', 'blocks', 'heat_sources/blazing', ['mcremix:rocket_engine'])
     for kind in ('blocks', 'items'):
@@ -860,53 +508,79 @@ def lang():
         'death.attack.mcremix.vacuum': '%1$s ran out of air',
         'death.attack.mcremix.vacuum.player': '%1$s ran out of air while fighting %2$s',
         'mcremix.moon.no_fire': 'Nothing burns without air',
-        # the rocket
+        # the rocket (0.47.0): its sections
+        'block.mcremix.launch_pad': 'Launch Pad',
+        'block.mcremix.launch_pad.tooltip.summary': (
+            'Where a rocket _stands_ and _fuels_. Stack its sections on it, _engine first_. Pipe _kerosene_ and '
+            '_liquid oxygen_ into its _sides_: each goes up to its own tanks, lowest first.'),
+        'block.mcremix.launch_pad.tooltip.condition1': 'Given a redstone signal',
+        'block.mcremix.launch_pad.tooltip.behaviour1': (
+            'Starts the _10 second_ countdown, if someone sits in the nose and the rocket can make the trip.'),
         'block.mcremix.rocket_engine': 'Rocket Engine',
         'block.mcremix.rocket_engine.tooltip.summary': (
-            'Burns _kerosene_ in _liquid oxygen_ for _600 kN_ of thrust: enough to lift a rocket of up to _55 '
-            'tonnes_ off the ground. _Glue_ it under a rocket with tanks of both, a _seat_ and a _Flight Computer_. '
-            "_Blazing_ hot while it burns, so keep _aluminium_ away from it."),
+            'Burns _kerosene_ in _liquid oxygen_ for _1,500 kN_ of thrust: enough to lift a rocket of up to _139 '
+            "tonnes_ off the ground. Goes at the _bottom_ of a rocket, on its fins. _Blazing_ hot while it burns."),
         # JEI's Furnace heat page notes when it heats from below (0.46.1)
         'mcremix.jei.below.rocket_engine': 'Only while it burns, from three seconds before lift-off',
         'block.mcremix.rocket_engine.tooltip.condition1': 'Burning',
         'block.mcremix.rocket_engine.tooltip.behaviour1': (
-            "Drinks _73 mB_ of kerosene and _130 mB_ of liquid oxygen a second from the rocket's tanks: nearly _two "
+            "Drinks _182 mB_ of kerosene and _326 mB_ of liquid oxygen a second from the rocket's tanks: nearly _two "
             'parts oxygen to one_. Whatever is under it gets _scorched_.'),
-        'block.mcremix.flight_computer': 'Flight Computer',
-        'block.mcremix.flight_computer.tooltip.summary': (
-            "A rocket's brains: everything _glued_ to it flies with it. Wear _Goggles_ to see whether the rocket can "
-            'make the trip, and why not; _sneak_ for the whole flight plan.'),
-        'block.mcremix.flight_computer.tooltip.condition1': 'Launching',
-        'block.mcremix.flight_computer.tooltip.behaviour1': (
-            'Sit in the rocket and _use_ it, or give it a _redstone signal_, to start a _10 second_ countdown. Use it '
-            'again to _hold_.'),
-        'block.mcremix.flight_computer.tooltip.condition2': 'Flying',
-        'block.mcremix.flight_computer.tooltip.behaviour2': (
-            'It flies itself, from Earth to the _moon_ or back, and lands at the _same spot_ on the other side. Bring '
-            'fuel for the _way home_.'),
+        'block.mcremix.rocket_kerosene_tank': 'Rocket Kerosene Tank',
+        'block.mcremix.rocket_kerosene_tank.tooltip.summary': (
+            'Holds _12,000 mB_ of _kerosene_. Stacks between a rocket\'s _engine_ and its _nose_; about _two oxygen '
+            'tanks_ burn with each one.'),
+        'block.mcremix.rocket_oxygen_tank': 'Rocket Oxygen Tank',
+        'block.mcremix.rocket_oxygen_tank.tooltip.summary': (
+            'Holds _12,000 mB_ of _liquid oxygen_, in aluminium, which the cold doesn\'t crack. Stacks between a '
+            "rocket's _engine_ and its _nose_, about _two_ to each kerosene tank."),
+        'block.mcremix.rocket_cargo_hold': 'Rocket Cargo Hold',
+        'block.mcremix.rocket_cargo_hold.tooltip.summary': (
+            'Holds as much as a _double chest_ and keeps it through the flight. Goes over a rocket\'s _tanks_, under '
+            'its _nose_. Every item aboard weighs _10 kg_.'),
+        'block.mcremix.rocket_nose': 'Rocket Nose',
+        'block.mcremix.rocket_nose.tooltip.summary': (
+            "The top of a rocket, with a _cabin_ for _three_. Wear _Goggles_ to see whether the rocket can make the "
+            'trip, and why not; _sneak_ for the whole flight plan.'),
+        'block.mcremix.rocket_nose.tooltip.condition1': 'Boarding',
+        'block.mcremix.rocket_nose.tooltip.behaviour1': (
+            '_Use_ it to take a seat. Use it again from your seat, or power the _pad_, to start the _10 second_ '
+            'countdown. Anyone using it then _holds_ the launch.'),
+        'block.mcremix.rocket_nose.tooltip.condition2': 'Flying',
+        'block.mcremix.rocket_nose.tooltip.behaviour2': (
+            'It flies itself, from Earth to the _moon_ or back, and lands over the _same spot_ on the other side. '
+            'Bring fuel for the _way home_.'),
         'entity.mcremix.rocket': 'Rocket',
-        'mcremix.goggles.flight_computer.ready.to_moon': 'Ready for the moon',
-        'mcremix.goggles.flight_computer.ready.to_earth': 'Ready to fly home',
-        'mcremix.goggles.flight_computer.not_ready': 'Not ready to launch:',
-        'mcremix.goggles.flight_computer.mass': 'Mass: %s t full, %s t empty',
-        'mcremix.goggles.flight_computer.thrust': 'Engines: %2$s, thrust %1$s kN',
-        'mcremix.goggles.flight_computer.lift': 'Thrust to weight: %s on Earth, %s on the moon',
-        'mcremix.goggles.flight_computer.delta_v.to_moon': 'Delta-v: %s of %s m/s to the moon',
-        'mcremix.goggles.flight_computer.delta_v.to_earth': 'Delta-v: %s of %s m/s home',
-        'mcremix.goggles.flight_computer.fuel': 'Kerosene %s mB, liquid oxygen %s mB',
-        'mcremix.goggles.flight_computer.seats': 'Seats: %s of %s taken',
-        'mcremix.goggles.flight_computer.climb': 'Climb: %s s, %s m/s',
-        'mcremix.goggles.flight_computer.crossing': 'Crossing: %s m/s',
-        'mcremix.goggles.flight_computer.landing': 'Landing: %s s, %s m/s',
-        'mcremix.goggles.flight_computer.blocks': '%s blocks: %s t of rocket, %s t of fluid, %s t of cargo and crew',
-        'mcremix.goggles.flight_computer.counting': 'Lift-off in %s',
-        'mcremix.goggles.flight_computer.surveying': 'Sizing up the rocket...',
-        'mcremix.rocket.problem.assembly': "Can't put the rocket together: %s",
+        'entity.mcremix.rocket_seat': 'Rocket Seat',
+        'mcremix.goggles.rocket.title': 'Rocket',
+        'mcremix.goggles.rocket.ready.to_moon': 'Ready for the moon',
+        'mcremix.goggles.rocket.ready.to_earth': 'Ready to fly home',
+        'mcremix.goggles.rocket.not_ready': 'Not ready to launch:',
+        'mcremix.goggles.rocket.mass': 'Mass: %s t full, %s t empty',
+        'mcremix.goggles.rocket.thrust': 'Thrust: %s kN',
+        'mcremix.goggles.rocket.lift': 'Thrust to weight: %s on Earth, %s on the moon',
+        'mcremix.goggles.rocket.delta_v.to_moon': 'Delta-v: %s of %s m/s to the moon',
+        'mcremix.goggles.rocket.delta_v.to_earth': 'Delta-v: %s of %s m/s home',
+        'mcremix.goggles.rocket.fuel': 'Kerosene %s mB (tanks: %s), liquid oxygen %s mB (tanks: %s)',
+        'mcremix.goggles.rocket.seats': 'Seats: %s of %s taken',
+        'mcremix.goggles.rocket.climb': 'Climb: %s s, %s m/s',
+        'mcremix.goggles.rocket.crossing': 'Crossing: %s m/s',
+        'mcremix.goggles.rocket.landing': 'Landing: %s s, %s m/s',
+        'mcremix.goggles.rocket.weights': '%s sections: %s t of rocket, %s t of fuel, %s t of cargo and crew',
+        'mcremix.goggles.rocket.counting': 'Lift-off in %s',
+        'mcremix.goggles.rocket.surveying': 'Sizing up the rocket...',
+        'mcremix.goggles.rocket.tank': '%s of %s mB',
+        'mcremix.goggles.rocket.hold': 'Holds a double chest of cargo',
+        'mcremix.goggles.rocket.no_nose': 'Put a Rocket Nose on top to see its sums',
         'mcremix.rocket.problem.nowhere': 'Rockets only fly between Earth and the moon',
-        'mcremix.rocket.problem.no_engine': 'No Rocket Engine glued on',
-        'mcremix.rocket.problem.no_crew': 'Nobody aboard: someone has to sit in a seat',
-        'mcremix.rocket.problem.fires_into': 'The engine at %s fires into the rocket',
-        'mcremix.rocket.problem.aluminium': 'Aluminium at %s would melt beside an engine',
+        'mcremix.rocket.problem.no_engine': 'No Rocket Engine at the bottom',
+        'mcremix.rocket.problem.no_nose': 'No Rocket Nose on top',
+        'mcremix.rocket.problem.out_of_order': (
+            '%s at %s is out of place: the engine, then tanks, any holds, and the nose on top'),
+        'mcremix.rocket.problem.no_kerosene_tank': 'No kerosene tank',
+        'mcremix.rocket.problem.no_oxygen_tank': 'No liquid oxygen tank',
+        'mcremix.rocket.problem.no_pad': 'Not standing on a Launch Pad',
+        'mcremix.rocket.problem.no_crew': 'Nobody aboard: someone has to sit in the nose',
         'mcremix.rocket.problem.blocked': "Something's in the way above, at %s",
         'mcremix.rocket.problem.too_heavy': 'Too heavy to lift off: thrust to weight %s, needs %s',
         'mcremix.rocket.problem.short': 'Not enough fuel: %s of %s m/s',
@@ -914,8 +588,9 @@ def lang():
         'mcremix.rocket.problem.spare_kerosene': "%s mB of kerosene won't burn: not enough liquid oxygen for it",
         'mcremix.rocket.problem.spare_oxygen': "%s mB of liquid oxygen won't burn: not enough kerosene for it",
         'mcremix.rocket.problem.one_way': 'Not enough fuel left for the trip home',
+        'mcremix.rocket.no_room': 'No room for it: %s is in the way',
+        'mcremix.rocket.full': 'Every seat is taken',
         'mcremix.rocket.held': 'Launch held',
-        'mcremix.rocket.ready_to_board': 'Ready: sit in the rocket and use this, or give it a redstone signal',
         'mcremix.rocket.countdown': 'Lift-off in %s',
         'mcremix.rocket.aborted': 'Launch aborted: %s',
         'mcremix.rocket.ignition': 'Ignition',

@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "E": {
+      "tag": "forge:plates/steel"
+    },
+    "B": {
+      "tag": "forge:plates/brass"
+    },
+    "C": {
+      "tag": "forge:chests/wooden"
+    }
+  },
+  "pattern": [
+    "EBE",
+    "CEC",
+    "EBE"
+  ],
+  "result": {
+    "item": "mcremix:rocket_cargo_hold"
+  }
+}

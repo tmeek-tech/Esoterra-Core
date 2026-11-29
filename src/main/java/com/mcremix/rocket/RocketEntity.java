@@ -14,6 +14,7 @@ import com.mcremix.registry.ModRocket;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Pair;
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
+import com.simibubi.create.content.contraptions.Contraption;
 import com.simibubi.create.content.contraptions.StructureTransform;
 
 import dev.engine_room.flywheel.lib.transform.TransformStack;
@@ -39,11 +40,10 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fml.DistExecutor;
 
 /**
- * A rocket in flight (0.46.0): the contraption its Flight Computer assembled, flying itself.
+ * A rocket in flight (0.46.0; its sections since 0.47.0): the contraption its nose assembled, flying itself.
  * <ol>
  * <li>{@link Phase#CLIMB}: straight up on full power, burning from its tanks, until the edge of space
  * ({@link RocketPlan.Route#edge()}).</li>
@@ -84,6 +84,8 @@ public class RocketEntity extends AbstractContraptionEntity {
 	private double ground;
 	private boolean burning;
 	private boolean dry;
+	/** mB of kerosene and liquid oxygen aboard, burnt as it flies and put back in its tanks when it lands. */
+	private double kerosene, oxygen;
 	private double keroseneOwed, oxygenOwed;
 	private int hold;
 
@@ -96,7 +98,7 @@ public class RocketEntity extends AbstractContraptionEntity {
 		super(type, level);
 	}
 
-	/** A new rocket, lifting off with the numbers its Flight Computer last worked out. */
+	/** A new rocket, lifting off with the numbers its nose last worked out, and the fuel its tanks hold. */
 	public static RocketEntity launch(Level level, RocketContraption contraption, RocketSurvey survey) {
 		RocketEntity rocket = new RocketEntity(ModRocket.ROCKET.get(), level);
 		rocket.setContraption(contraption);
@@ -105,8 +107,35 @@ public class RocketEntity extends AbstractContraptionEntity {
 		rocket.trip = survey.trip;
 		rocket.engines = survey.engines;
 		rocket.flight = new RocketPlan.Flight(survey.mass(), anchor.getY(), 0);
+		for (StructureBlockInfo tank : tanks(contraption)) {
+			FluidStack held = FluidStack.loadFluidStackFromNBT(tank.nbt().getCompound("Tank"));
+			if (RocketSurvey.isKerosene(held) && holdsKerosene(tank))
+				rocket.kerosene += held.getAmount();
+			else if (RocketSurvey.isOxygen(held) && !holdsKerosene(tank))
+				rocket.oxygen += held.getAmount();
+		}
 		rocket.setThrottle(1);
 		return rocket;
+	}
+
+	/** Its tank sections' cores, as they went up, lowest first. */
+	static List<StructureBlockInfo> tanks(Contraption contraption) {
+		List<StructureBlockInfo> tanks = new ArrayList<>();
+		for (StructureBlockInfo info : contraption.getBlocks().values())
+			if (info.state().getBlock() instanceof RocketTankBlock tank && tank.isCore(info.state())
+				&& info.nbt() != null)
+				tanks.add(info);
+		tanks.sort(Comparator.comparingInt(info -> info.pos().getY()));
+		return tanks;
+	}
+
+	private static boolean holdsKerosene(StructureBlockInfo tank) {
+		return ((RocketTankBlock) tank.state().getBlock()).kind == RocketSection.Kind.KEROSENE_TANK;
+	}
+
+	/** mB of kerosene, or of liquid oxygen, aboard. */
+	public double aboard(boolean kerosene) {
+		return kerosene ? this.kerosene : oxygen;
 	}
 
 	@Override
@@ -238,68 +267,64 @@ public class RocketEntity extends AbstractContraptionEntity {
 			server.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 2,
 				0.7f);
 		}
-		// the engines go out as it settles
+		// the engines go out as it settles, and what fuel is left is back in its tanks, the lowest kept fullest
 		Map<BlockPos, StructureBlockInfo> blocks = contraption.getBlocks();
 		blocks.replaceAll((pos, info) -> RocketEngineBlock.isLit(info.state())
 			? new StructureBlockInfo(info.pos(), info.state().setValue(RocketEngineBlock.LIT, false), info.nbt())
 			: info);
+		double[] left = {kerosene, oxygen};
+		for (StructureBlockInfo tank : tanks(contraption)) {
+			int i = holdsKerosene(tank) ? 0 : 1;
+			FluidStack held = FluidStack.loadFluidStackFromNBT(tank.nbt().getCompound("Tank"));
+			int keep = (int) Math.min(held.getAmount(), Math.floor(left[i] + 1e-6));
+			left[i] -= keep;
+			held.setAmount(keep);
+			tank.nbt().put("Tank", (keep > 0 ? held : FluidStack.EMPTY).writeToNBT(new CompoundTag()));
+		}
+		// its crew stay in their seats, which are the nose's again
+		List<Pair<Entity, Integer>> crew = new ArrayList<>();
+		for (Entity rider : getPassengers()) {
+			Integer seat = contraption.getSeatMapping().get(rider.getUUID());
+			if (seat != null)
+				crew.add(Pair.of(rider, seat));
+		}
+		BlockPos landed = BlockPos.containing(getAnchorVec().add(.5, .5, .5));
+		List<BlockPos> seats = contraption.getSeats();
 		disassemble();
+		for (Pair<Entity, Integer> pair : crew) {
+			Entity rider = pair.getFirst();
+			if (pair.getSecond() < seats.size() && rider.isAlive() && rider.level() == server && !rider.isPassenger())
+				RocketSeat.sitDown(server, landed.offset(seats.get(pair.getSecond())), rider);
+		}
 	}
 
 	/**
-	 * Takes a tick's propellant at this share of full power from the tanks; false, and dry from then on, once either
-	 * kerosene or oxygen runs out.
+	 * Takes a tick's propellant at this share of full power from what is aboard; false, and dry from then on, once
+	 * either kerosene or oxygen runs out.
 	 */
 	private boolean feed(double throttle) {
 		if (dry)
 			return false;
 		keroseneOwed += RocketPlan.KEROSENE_PER_TICK * engines * throttle;
 		oxygenOwed += RocketPlan.OXYGEN_PER_TICK * engines * throttle;
-		int kerosene = (int) keroseneOwed, oxygen = (int) oxygenOwed;
-		IFluidHandler tanks = contraption.getStorage().getFluids();
-		boolean fed = (kerosene == 0 || drain(tanks, true, kerosene) >= kerosene)
-			& (oxygen == 0 || drain(tanks, false, oxygen) >= oxygen);
-		keroseneOwed -= kerosene;
-		oxygenOwed -= oxygen;
+		int k = (int) keroseneOwed, o = (int) oxygenOwed;
+		boolean fed = kerosene >= k && oxygen >= o;
+		kerosene = Math.max(0, kerosene - k);
+		oxygen = Math.max(0, oxygen - o);
+		keroseneOwed -= k;
+		oxygenOwed -= o;
 		if (!fed)
 			dry = true;
 		return fed;
 	}
 
-	/**
-	 * Burns {@code kerosene} and {@code oxygen} mB from wherever they are aboard if there is that much of both, and
-	 * nothing if not.
-	 */
-	public static boolean burnAll(IFluidHandler tanks, int kerosene, int oxygen) {
-		if (aboard(tanks, true) < kerosene || aboard(tanks, false) < oxygen)
+	/** Burns {@code k} mB of kerosene and {@code o} of oxygen if there is that much of both aboard, and nothing if not. */
+	public boolean burnAll(int k, int o) {
+		if (kerosene < k || oxygen < o)
 			return false;
-		drain(tanks, true, kerosene);
-		drain(tanks, false, oxygen);
+		kerosene -= k;
+		oxygen -= o;
 		return true;
-	}
-
-	/** How many mB of kerosene or of liquid oxygen there are aboard, in every tank. */
-	static int aboard(IFluidHandler tanks, boolean kerosene) {
-		int held = 0;
-		for (int tank = 0; tank < tanks.getTanks(); tank++) {
-			FluidStack fluid = tanks.getFluidInTank(tank);
-			if (kerosene ? RocketSurvey.isKerosene(fluid) : RocketSurvey.isOxygen(fluid))
-				held += fluid.getAmount();
-		}
-		return held;
-	}
-
-	/** Drains up to {@code amount} mB of kerosene or of liquid oxygen from wherever it is aboard. */
-	static int drain(IFluidHandler tanks, boolean kerosene, int amount) {
-		int drained = 0;
-		for (int tank = 0; tank < tanks.getTanks() && drained < amount; tank++) {
-			FluidStack held = tanks.getFluidInTank(tank);
-			if (kerosene ? !RocketSurvey.isKerosene(held) : !RocketSurvey.isOxygen(held))
-				continue;
-			FluidStack want = new FluidStack(held, amount - drained);
-			drained += tanks.drain(want, IFluidHandler.FluidAction.EXECUTE).getAmount();
-		}
-		return drained;
 	}
 
 	/** The crossing: its burn, then the rocket and its riders built again in the other world. */
@@ -309,13 +334,13 @@ public class RocketEntity extends AbstractContraptionEntity {
 			startLanding(from, false);
 			return;
 		}
-		// the burn, all of it or none: the route leaves out what the landing needs, so a rocket its Flight Computer
-		// passed always has it. One short of it falls back as it is, with all it has left for the landing
+		// the burn, all of it or none: the route leaves out what the landing needs, so a rocket its nose passed always
+		// has it. One short of it falls back as it is, with all it has left for the landing
 		double dv = route.crossing(flight.deltaV);
 		double propellant = RocketPlan.propellantFor(flight.mass, dv);
-		int kerosene = (int) Math.ceil(RocketPlan.keroseneIn(propellant));
-		int oxygen = (int) Math.ceil(RocketPlan.oxygenIn(propellant));
-		if (!burnAll(contraption.getStorage().getFluids(), kerosene, oxygen)) {
+		int k = (int) Math.ceil(RocketPlan.keroseneIn(propellant));
+		int o = (int) Math.ceil(RocketPlan.oxygenIn(propellant));
+		if (!burnAll(k, o)) {
 			startLanding(from, false);
 			return;
 		}
@@ -425,12 +450,13 @@ public class RocketEntity extends AbstractContraptionEntity {
 		return mouths;
 	}
 
+	/** Its engine's bell: the middle of its bottom layer, the engine section's core. */
 	public List<BlockPos> nozzles() {
 		if (nozzles == null) {
 			nozzles = new ArrayList<>();
 			if (contraption != null)
 				contraption.getBlocks().forEach((pos, info) -> {
-					if (RocketEngineBlock.isNozzle(info.state()))
+					if (info.state().getBlock() instanceof RocketEngineBlock engine && engine.isCore(info.state()))
 						nozzles.add(pos);
 				});
 		}
@@ -517,6 +543,13 @@ public class RocketEntity extends AbstractContraptionEntity {
 		TransformStack.of(matrixStack).nudge(getId());
 	}
 
+	/** The crew sit as low as they do in a nose standing on its pad, so their eyes are inside the cabin. */
+	@Override
+	public Vec3 getPassengerPosition(Entity passenger, float partialTicks) {
+		Vec3 at = super.getPassengerPosition(passenger, partialTicks);
+		return at == null ? null : at.subtract(0, RocketSeat.SIT_LOWER, 0);
+	}
+
 	@Override
 	public boolean canChangeDimensions() {
 		return false;
@@ -546,6 +579,8 @@ public class RocketEntity extends AbstractContraptionEntity {
 		tag.putDouble("Ground", ground);
 		tag.putBoolean("Burning", burning);
 		tag.putBoolean("Dry", dry);
+		tag.putDouble("Kerosene", kerosene);
+		tag.putDouble("Oxygen", oxygen);
 		tag.putDouble("KeroseneOwed", keroseneOwed);
 		tag.putDouble("OxygenOwed", oxygenOwed);
 		tag.putInt("Hold", hold);
@@ -574,6 +609,8 @@ public class RocketEntity extends AbstractContraptionEntity {
 		ground = tag.getDouble("Ground");
 		burning = tag.getBoolean("Burning");
 		dry = tag.getBoolean("Dry");
+		kerosene = tag.getDouble("Kerosene");
+		oxygen = tag.getDouble("Oxygen");
 		keroseneOwed = tag.getDouble("KeroseneOwed");
 		oxygenOwed = tag.getDouble("OxygenOwed");
 		hold = tag.getInt("Hold");

@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "B": {
+      "tag": "forge:plates/brass"
+    },
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "T": {
+      "item": "mcremix:aluminium_fluid_tank"
+    }
+  },
+  "pattern": [
+    "BAB",
+    "ATA",
+    "BAB"
+  ],
+  "result": {
+    "item": "mcremix:rocket_oxygen_tank"
+  }
+}

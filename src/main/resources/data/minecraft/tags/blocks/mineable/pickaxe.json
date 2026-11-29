@@ -614,7 +614,11 @@
     "mcremix:anorthosite_brick_slab",
     "mcremix:cobbled_anorthosite_wall",
     "mcremix:anorthosite_brick_wall",
+    "mcremix:launch_pad",
     "mcremix:rocket_engine",
-    "mcremix:flight_computer"
+    "mcremix:rocket_kerosene_tank",
+    "mcremix:rocket_oxygen_tank",
+    "mcremix:rocket_cargo_hold",
+    "mcremix:rocket_nose"
   ]
 }

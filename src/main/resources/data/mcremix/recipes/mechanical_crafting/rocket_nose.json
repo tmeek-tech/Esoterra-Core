@@ -1,0 +1,34 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "B": {
+      "tag": "forge:plates/brass"
+    },
+    "C": {
+      "tag": "forge:plates/copper"
+    },
+    "R": {
+      "item": "powergrid:crt"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "S": {
+      "tag": "create:seats"
+    }
+  },
+  "pattern": [
+    "  B  ",
+    " CRC ",
+    "CGIGC",
+    "CSSSC",
+    "CCCCC"
+  ],
+  "result": {
+    "item": "mcremix:rocket_nose"
+  }
+}

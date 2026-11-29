@@ -28,6 +28,11 @@
     "mcremix:scorchia_gold_quartz_ore",
     "mcremix:scoria_gold_quartz_ore",
     "mcremix:kimberlite_diamond_ore",
-    "mcremix:rocket_engine"
+    "mcremix:launch_pad",
+    "mcremix:rocket_engine",
+    "mcremix:rocket_kerosene_tank",
+    "mcremix:rocket_oxygen_tank",
+    "mcremix:rocket_cargo_hold",
+    "mcremix:rocket_nose"
   ]
 }

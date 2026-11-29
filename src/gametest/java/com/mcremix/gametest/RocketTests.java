@@ -3,31 +3,34 @@ package com.mcremix.gametest;
 import static com.mcremix.gametest.GT.p;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.IntStream;
 
 import com.mcremix.McRemix;
 import com.mcremix.fluids.Chemical;
-import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.heat.HeatSources;
 import com.mcremix.moon.Moon;
-import com.mcremix.registry.ModFluidBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModRocket;
-import com.mcremix.rocket.FlightComputerBlock;
-import com.mcremix.rocket.FlightComputerBlockEntity;
+import com.mcremix.rocket.LaunchPadBlock;
+import com.mcremix.rocket.RocketCargoBlockEntity;
 import com.mcremix.rocket.RocketContraption;
 import com.mcremix.rocket.RocketEngineBlock;
 import com.mcremix.rocket.RocketEntity;
+import com.mcremix.rocket.RocketNoseBlockEntity;
+import com.mcremix.rocket.RocketPartBlockEntity;
 import com.mcremix.rocket.RocketPlan;
+import com.mcremix.rocket.RocketSeat;
+import com.mcremix.rocket.RocketSection;
+import com.mcremix.rocket.RocketSection.Kind;
+import com.mcremix.rocket.RocketSectionBlock;
+import com.mcremix.rocket.RocketStack;
 import com.mcremix.rocket.RocketSurvey;
-import com.simibubi.create.AllBlocks;
-import com.simibubi.create.content.contraptions.actors.seat.SeatBlock;
-import com.simibubi.create.content.contraptions.actors.seat.SeatEntity;
-import com.simibubi.create.content.contraptions.glue.SuperGlueEntity;
-import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
-import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
+import com.mcremix.rocket.RocketTankBlockEntity;
+import com.simibubi.create.content.contraptions.AssemblyException;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,92 +38,230 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Husk;
-import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.entity.monster.Silverfish;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.items.IItemHandler;
 
 /**
- * The rocket (0.46.0): its sums, what its Flight Computer refuses to launch and says why, its countdown from a seat,
- * a whole flight to the moon and back down onto it, and its engine.
+ * The rocket of stacked sections (0.47.0): its sums; a stack found from any part, sized up, and what stops it; sections
+ * placed and broken whole; fuel piped in through the pad; boarding, and the count from a seat or by redstone, held by
+ * anyone; a whole flight to the moon and down onto it, crew and cargo aboard; and its engine going out whenever a count
+ * stops.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
 public class RocketTests {
 	/**
-	 * The test rocket, one block across: an engine, a copper tank of liquid oxygen on it, a steel tank of kerosene on
-	 * that, and a seat on top with the Flight Computer beside it, facing east. Glued.
+	 * The test rocket, by its sections' lowest north-west corners: on its pad, an engine, two kerosene tanks, three of
+	 * liquid oxygen, a cargo hold and the nose, its hatch to the west; 20 blocks tall, its middle at x 7, z 7. Full, it
+	 * flies to the moon and back.
 	 */
-	static final BlockPos NOZZLE = p(7, 2, 7), CHAMBER = p(7, 3, 7), OXYGEN_TANK = p(7, 4, 7),
-		KEROSENE_TANK = p(7, 5, 7), SEAT = p(7, 6, 7), COMPUTER = p(6, 6, 7);
-	/** Enough for the moon with a little over: what the sums say it needs is about 4,100 and 7,400 mB. */
-	static final int KEROSENE = 4_500, OXYGEN = 8_000;
+	static final BlockPos PAD = p(6, 2, 6), ENGINE = p(6, 3, 6), KEROSENE = p(6, 5, 6), OXYGEN = p(6, 9, 6),
+		HOLD = p(6, 15, 6), NOSE = p(6, 17, 6);
+	static final Direction HATCH = Direction.WEST;
+	static final List<Kind> TEST_ROCKET = List.of(Kind.ENGINE, Kind.KEROSENE_TANK, Kind.KEROSENE_TANK,
+		Kind.OXYGEN_TANK, Kind.OXYGEN_TANK, Kind.OXYGEN_TANK, Kind.CARGO, Kind.NOSE);
+	static final int KEROSENE_TANKS = 2, OXYGEN_TANKS = 3;
+	/** What its sections weigh, empty. */
+	static final double DRY = RocketPlan.ENGINE_MASS + (KEROSENE_TANKS + OXYGEN_TANKS) * RocketPlan.TANK_MASS
+		+ RocketPlan.CARGO_MASS + RocketPlan.NOSE_MASS;
+	/** Where someone stands to board it, west of its pad. */
+	static final BlockPos BESIDE = p(4, 2, 7);
+	/** Ticks from the start of a count to just after its engine lights. */
+	static final int LIT_BY = RocketNoseBlockEntity.COUNTDOWN - RocketNoseBlockEntity.IGNITION + 5;
 
-	static Fluid kerosene() {
-		return ModFluids.chemical(Chemical.KEROSENE).source().get();
+	static RocketSectionBlock<?> pad() {
+		return ModRocket.LAUNCH_PAD.get();
 	}
 
-	static Fluid oxygen() {
-		return ModFluids.chemical(Chemical.LIQUID_OXYGEN).source().get();
+	static RocketSectionBlock<?> engine() {
+		return ModRocket.ROCKET_ENGINE.get();
 	}
 
-	/** Builds the test rocket, with or without its engine, and fills its tanks. */
-	static void build(GameTestHelper h, boolean engine, int kerosene, int oxygen) {
-		if (engine) {
-			h.setBlock(NOZZLE, ModRocket.ROCKET_ENGINE.getDefaultState());
-			h.setBlock(CHAMBER, ModRocket.ROCKET_ENGINE.getDefaultState()
-				.setValue(RocketEngineBlock.HALF, DoubleBlockHalf.UPPER));
+	static RocketSectionBlock<?> keroseneTank() {
+		return ModRocket.KEROSENE_TANK.get();
+	}
+
+	static RocketSectionBlock<?> oxygenTank() {
+		return ModRocket.OXYGEN_TANK.get();
+	}
+
+	static RocketSectionBlock<?> hold() {
+		return ModRocket.CARGO_HOLD.get();
+	}
+
+	static RocketSectionBlock<?> nose() {
+		return ModRocket.NOSE.get();
+	}
+
+	static FluidStack kerosene(int mb) {
+		return new FluidStack(ModFluids.chemical(Chemical.KEROSENE).source().get(), mb);
+	}
+
+	static FluidStack oxygen(int mb) {
+		return new FluidStack(ModFluids.chemical(Chemical.LIQUID_OXYGEN).source().get(), mb);
+	}
+
+	/** Sets a whole section down with its lowest north-west corner at {@code origin}, part by part, facing west. */
+	static void section(GameTestHelper h, RocketSectionBlock<?> block, BlockPos origin) {
+		List<BlockPos> parts = RocketSection.parts(block.kind, origin);
+		for (int part = 0; part < parts.size(); part++)
+			h.setBlock(parts.get(part), block.partState(part, HATCH));
+	}
+
+	/** Stacks these sections from {@code origin} up, each square on the last: their origins, bottom first. */
+	static List<BlockPos> stack(GameTestHelper h, BlockPos origin, RocketSectionBlock<?>... blocks) {
+		List<BlockPos> origins = new ArrayList<>();
+		BlockPos at = origin;
+		for (RocketSectionBlock<?> block : blocks) {
+			section(h, block, at);
+			origins.add(at);
+			at = at.above(block.kind.height);
 		}
-		h.setBlock(OXYGEN_TANK, AllBlocks.FLUID_TANK.getDefaultState());
-		h.setBlock(KEROSENE_TANK, ModFluidBlocks.tank(FluidPartMaterial.STEEL).getDefaultState());
-		h.setBlock(SEAT, AllBlocks.SEATS.get(DyeColor.WHITE).getDefaultState());
-		h.setBlock(COMPUTER, ModRocket.FLIGHT_COMPUTER.getDefaultState().setValue(FlightComputerBlock.FACING,
-			Direction.EAST));
-		if (kerosene > 0)
-			tank(h, KEROSENE_TANK).getTankInventory().fill(new FluidStack(kerosene(), kerosene), FluidAction.EXECUTE);
-		if (oxygen > 0)
-			tank(h, OXYGEN_TANK).getTankInventory().fill(new FluidStack(oxygen(), oxygen), FluidAction.EXECUTE);
-		BlockPos from = h.absolutePos(engine ? NOZZLE : OXYGEN_TANK);
-		BlockPos to = h.absolutePos(SEAT);
-		// the glue's box runs from the rocket's lowest corner to past its highest, the computer's column included
-		AABB box = new AABB(Math.min(from.getX(), h.absolutePos(COMPUTER).getX()), from.getY(), from.getZ(),
-			to.getX() + 1, to.getY() + 1, to.getZ() + 1);
-		h.getLevel().addFreshEntity(new SuperGlueEntity(h.getLevel(), box));
+		return origins;
 	}
 
-	static FluidTankBlockEntity tank(GameTestHelper h, BlockPos pos) {
-		if (h.getBlockEntity(pos) instanceof FluidTankBlockEntity tank)
-			return tank.getControllerBE();
-		throw new IllegalStateException("no fluid tank at " + pos);
+	/** The test rocket on its pad, its tanks filled through the pad, or empty. */
+	static void build(GameTestHelper h, boolean full) {
+		stack(h, PAD, pad(), engine(), keroseneTank(), keroseneTank(), oxygenTank(), oxygenTank(), oxygenTank(), hold(),
+			nose());
+		if (full) {
+			IFluidHandler lines = fluids(h, PAD.south(), HATCH);
+			lines.fill(kerosene(KEROSENE_TANKS * RocketPlan.TANK_CAPACITY), FluidAction.EXECUTE);
+			lines.fill(oxygen(OXYGEN_TANKS * RocketPlan.TANK_CAPACITY), FluidAction.EXECUTE);
+		}
 	}
 
-	static RocketSurvey survey(GameTestHelper h) {
-		return RocketSurvey.of(h.getLevel(), h.absolutePos(COMPUTER));
+	static BlockPos core(RocketSectionBlock<?> block, BlockPos origin) {
+		return origin.offset(RocketSection.offset(block.kind.core()));
+	}
+
+	static IFluidHandler fluids(GameTestHelper h, BlockPos rel, Direction side) {
+		BlockEntity be = h.getBlockEntity(rel);
+		IFluidHandler handler = be == null ? null
+			: be.getCapability(ForgeCapabilities.FLUID_HANDLER, side).orElse(null);
+		if (handler == null)
+			h.fail("no fuel line into " + rel + " from the " + side);
+		return handler;
+	}
+
+	static IItemHandler items(BlockEntity be) {
+		IItemHandler handler = be == null ? null : be.getCapability(ForgeCapabilities.ITEM_HANDLER, null).orElse(null);
+		if (handler == null)
+			throw new IllegalStateException("no items in " + be);
+		return handler;
+	}
+
+	/** mB a tank section holds, by its origin. */
+	static int held(GameTestHelper h, BlockPos origin) {
+		return ((RocketTankBlockEntity) h.getBlockEntity(core(keroseneTank(), origin))).fluid().getAmount();
+	}
+
+	static RocketNoseBlockEntity noseAt(GameTestHelper h, BlockPos origin) {
+		return (RocketNoseBlockEntity) h.getBlockEntity(core(nose(), origin));
+	}
+
+	static RocketSurvey survey(GameTestHelper h, BlockPos rel) {
+		return RocketSurvey.of(h.getLevel(), h.absolutePos(rel));
 	}
 
 	static List<String> problems(RocketSurvey survey) {
-		List<String> keys = new ArrayList<>();
-		for (RocketSurvey.Problem problem : survey.problems)
-			keys.add(problem.key());
-		return keys;
+		return survey.problems.stream().map(RocketSurvey.Problem::key).toList();
 	}
 
-	/** Sits {@code rider} in the rocket's seat. */
-	static void seat(GameTestHelper h, Entity rider) {
-		SeatBlock.sitDown(h.getLevel(), h.absolutePos(SEAT), rider);
+	static RocketSurvey.Problem problem(RocketSurvey survey, String key) {
+		return survey.problems.stream().filter(p -> p.key().equals(key)).findFirst().orElse(null);
 	}
+
+	static List<Kind> kinds(RocketStack stack) {
+		return stack.sections.stream().map(RocketStack.Section::kind).toList();
+	}
+
+	static String at(BlockPos pos) {
+		return pos.getX() + " " + pos.getY() + " " + pos.getZ();
+	}
+
+	static List<String> actionBar(TestPlayer player) {
+		return player.actionBar.stream().map(Keys::of).toList();
+	}
+
+	/** Uses the nose whose lowest north-west corner is at {@code origin}, on its hatch side, empty-handed. */
+	static void use(GameTestHelper h, TestPlayer player, BlockPos origin) {
+		GT.click(h, player, core(nose(), origin), HATCH, 0.5, ItemStack.EMPTY);
+	}
+
+	/** A player beside the rocket who climbs into its nose by using it. */
+	static TestPlayer board(GameTestHelper h, BlockPos origin) {
+		TestPlayer player = GT.player(h, BESIDE);
+		use(h, player, origin);
+		h.assertTrue(noseAt(h, origin).seatedHere(player), "using the nose should seat them: " + player.getVehicle()
+			+ ", " + actionBar(player));
+		return player;
+	}
+
+	/** Boards the test rocket and starts the count from the seat. */
+	static TestPlayer countDown(GameTestHelper h) {
+		TestPlayer player = board(h, NOSE);
+		use(h, player, NOSE);
+		int countdown = noseAt(h, NOSE).countdown();
+		h.assertTrue(countdown == RocketNoseBlockEntity.COUNTDOWN, "using it from the seat should start the count: "
+			+ countdown + ", " + actionBar(player));
+		return player;
+	}
+
+	static boolean lit(GameTestHelper h) {
+		return RocketEngineBlock.isLit(h.getBlockState(core(engine(), ENGINE)));
+	}
+
+	static void assertEngineOut(GameTestHelper h, String why) {
+		for (BlockPos part : RocketSection.parts(Kind.ENGINE, ENGINE))
+			h.assertFalse(RocketEngineBlock.isLit(h.getBlockState(part)), why + " (" + part + " is still lit)");
+		h.assertTrue(HeatSources.heatOf(h.getBlockState(core(engine(), ENGINE))) == HeatLevel.COLD,
+			"an engine out is cold");
+	}
+
+	static int count(GameTestHelper h, Item item) {
+		int count = 0;
+		for (ItemEntity entity : h.getLevel().getEntitiesOfClass(ItemEntity.class,
+			new AABB(h.absolutePos(p(0, 0, 0))).minmax(new AABB(h.absolutePos(p(15, 8, 15))))))
+			if (entity.getItem().is(item))
+				count += entity.getItem().getCount();
+		return count;
+	}
+
+	static Husk husk(ServerLevel level, Vec3 at) {
+		Husk husk = EntityType.HUSK.create(level);
+		husk.moveTo(at.x, at.y, at.z);
+		husk.setNoAi(true);
+		husk.setPersistenceRequired();
+		level.addFreshEntity(husk);
+		return husk;
+	}
+
+	// ------------------------------------------------------------------------------------------------ sums
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void rocketSumsAddUp(GameTestHelper h) {
@@ -137,333 +278,640 @@ public class RocketTests {
 			"short of kerosene, kerosene should set what burns: " + both);
 		h.assertTrue(Math.abs(RocketPlan.keroseneIn(both) - 1_000) < 1e-6,
 			"the kerosene in what burns isn't what there was: " + RocketPlan.keroseneIn(both));
-		// a ten second burn of one engine takes 73 mB of kerosene and 130 mB of oxygen a second
-		h.assertTrue(Math.abs(RocketPlan.KEROSENE_PER_TICK * 20 - 72.6) < 0.1
-			&& Math.abs(RocketPlan.OXYGEN_PER_TICK * 20 - 130.4) < 0.1, "burn rates: "
+		// about two tanks of liquid oxygen burn with each of kerosene (Taran's card)
+		double share = RocketPlan.oxygenIn(both) / RocketPlan.keroseneIn(both);
+		h.assertTrue(share > 1.7 && share < 1.9, "about 1.8 mB of oxygen should burn with each of kerosene: " + share);
+		// one engine burns about 182 mB of kerosene and 326 of oxygen a second
+		h.assertTrue(Math.abs(RocketPlan.KEROSENE_PER_TICK * 20 - 181.6) < 0.1
+			&& Math.abs(RocketPlan.OXYGEN_PER_TICK * 20 - 326.0) < 0.1, "burn rates: "
 				+ RocketPlan.KEROSENE_PER_TICK * 20 + " and " + RocketPlan.OXYGEN_PER_TICK * 20 + " mB/s");
 
-		// the test rocket's trip: off the ground, a soft landing, and about 6,000 m/s
-		RocketPlan.Forecast trip = RocketPlan.forecast(12_400, 1, 64, RocketPlan.Route.OUT);
-		h.assertTrue(trip.lifts(), "a 12 tonne rocket on one engine should lift off");
+		// the test rocket, full, with one aboard: off the ground, about 4,500 m/s to the moon, a soft landing there,
+		// and fuel to spare
+		double full = DRY + 24_000 * RocketPlan.KEROSENE_DENSITY + 36_000 * RocketPlan.OXYGEN_DENSITY
+			+ RocketPlan.RIDER_MASS;
+		RocketPlan.Forecast trip = RocketPlan.forecast(full, 1, 64, RocketPlan.Route.OUT);
+		h.assertTrue(trip.lifts(), "the full test rocket (" + full + " kg) should lift off");
 		h.assertTrue(Math.abs(trip.deltaV() - RocketPlan.TO_MOON) < 100,
 			"the trip to the moon should take about " + RocketPlan.TO_MOON + " m/s: " + trip.deltaV());
 		h.assertTrue(trip.touchdown() <= RocketPlan.TOUCHDOWN + 0.5,
 			"the landing should be soft: it hits at " + trip.touchdown() + " m/s");
-		h.assertTrue(trip.burnt() < 12_400 - 1_500, "it burns more than all its fuel: " + trip.burnt());
-		// too heavy for its engines: it never leaves
-		h.assertFalse(RocketPlan.forecast(60_000, 1, 64, RocketPlan.Route.OUT).lifts(),
-			"60 tonnes on one engine (thrust to weight 1.02) shouldn't lift off");
-		h.assertTrue(RocketPlan.forecast(60_000, 1, 64, RocketPlan.Route.HOME).lifts(),
-			"60 tonnes on one engine lifts off the moon");
+		double usable = RocketPlan.usable(24_000, 36_000);
+		h.assertTrue(trip.burnt() < usable, "it should have fuel to spare: it burns " + trip.burnt() + " of " + usable
+			+ " kg");
+		// the most one engine lifts off Earth is 139 tonnes, a tenth over its weight; off the moon, far more
+		h.assertTrue(RocketPlan.forecast(138_000, 1, 64, RocketPlan.Route.OUT).lifts(),
+			"138 tonnes on one engine should lift off");
+		h.assertFalse(RocketPlan.forecast(140_000, 1, 64, RocketPlan.Route.OUT).lifts(),
+			"140 tonnes on one engine (thrust to weight 1.09) shouldn't lift off");
+		h.assertTrue(RocketPlan.forecast(140_000, 1, 64, RocketPlan.Route.HOME).lifts(),
+			"140 tonnes on one engine lifts off the moon");
+		h.succeed();
+	}
+
+	// ------------------------------------------------------------------------------------------------ the stack
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void aRocketIsFoundFromAnyPartAndSizedUp(GameTestHelper h) {
+		build(h, true);
+		// from its pad, a corner of a tank and the tip of its nose: the same rocket, on the same pad
+		for (BlockPos from : List.of(PAD.offset(2, 0, 0), OXYGEN.offset(2, 1, 0), NOSE.offset(1, 4, 1))) {
+			RocketStack stack = RocketStack.of(h.getLevel(), h.absolutePos(from));
+			h.assertTrue(kinds(stack).equals(TEST_ROCKET), "from " + from + " it should be the whole rocket: "
+				+ kinds(stack));
+			h.assertTrue(stack.pad != null && stack.pad.origin().equals(h.absolutePos(PAD)),
+				"from " + from + " it should stand on its pad: " + stack.pad);
+		}
+
+		RocketSurvey empty = survey(h, PAD);
+		h.assertTrue(problems(empty).equals(List.of("no_crew", "spare_kerosene")),
+			"full, it should want only a crew, and say it carries more kerosene than it can burn: " + problems(empty));
+		h.assertTrue(empty.sections == 8 && empty.engines == 1 && empty.keroseneTanks == KEROSENE_TANKS
+			&& empty.oxygenTanks == OXYGEN_TANKS && empty.holds == 1 && empty.seats == RocketPlan.NOSE_SEATS,
+			"its sections: " + empty.sections + ", " + empty.keroseneTanks + " and " + empty.oxygenTanks + " tanks, "
+				+ empty.holds + " holds, " + empty.seats + " seats");
+		h.assertTrue(empty.kerosene == 24_000 && empty.oxygen == 36_000,
+			"it should count its fuel: " + empty.kerosene + ", " + empty.oxygen);
+		h.assertTrue(Math.abs(empty.dry - DRY) < 1e-6, "its sections should weigh " + DRY + " kg: " + empty.dry);
+		double fuel = 24_000 * RocketPlan.KEROSENE_DENSITY + 36_000 * RocketPlan.OXYGEN_DENSITY;
+		h.assertTrue(Math.abs(empty.mass() - DRY - fuel) < 1e-6, "its mass: " + empty.mass() + " kg");
+		// three oxygen tanks burn with about 20,000 of its 24,000 mB of kerosene
+		int spare = Integer.parseInt(problem(empty, "spare_kerosene").args().get(0).replaceAll("[^0-9]", ""));
+		h.assertTrue(spare > 3_900 && spare < 4_000, "about 3,940 mB of kerosene should go unburnt: " + spare);
+
+		// with someone aboard it is ready, with fuel enough to come home
+		TestPlayer player = board(h, NOSE);
+		RocketSurvey ready = survey(h, PAD);
+		h.assertTrue(problems(ready).equals(List.of("spare_kerosene")) && ready.canLaunch(),
+			"with someone aboard it should be ready: " + problems(ready));
+		h.assertTrue(ready.trip == RocketSurvey.Trip.TO_MOON, "from Earth it flies to the moon: " + ready.trip);
+		h.assertTrue(ready.players == 1 && ready.seated == 1 && ready.crew == RocketPlan.RIDER_MASS,
+			"one aboard: " + ready.players + ", " + ready.seated + ", " + ready.crew + " kg");
+		h.assertTrue(ready.deltaV() >= ready.needed(), "its fuel should cover the trip: " + ready.deltaV() + " of "
+			+ ready.needed() + " m/s");
+		h.assertTrue(ready.comesHome, "full, it should have what it takes to come home");
+		h.assertTrue(ready.forecast.equals(RocketPlan.forecast(ready.mass(), 1, h.absolutePos(ENGINE).getY(),
+			RocketPlan.Route.OUT)), "its sums should climb from its engine's foot, as the flight does: "
+				+ ready.forecast);
+		player.stopRiding();
 		h.succeed();
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
-	public static void flightComputerSaysWhatsMissing(GameTestHelper h) {
-		build(h, false, 0, 0);
-		h.runAfterDelay(2, () -> {
-			RocketSurvey bare = survey(h);
-			List<String> keys = problems(bare);
-			h.assertTrue(keys.contains("no_engine") && keys.contains("no_crew"),
-				"a rocket with no engine and nobody aboard should say so: " + keys);
-			h.assertFalse(bare.canLaunch(), "it shouldn't launch");
-			h.assertTrue(bare.blocks == 4, "it should be the two tanks, the seat and the computer: " + bare.blocks);
+	public static void aRocketSaysWhatStopsIt(GameTestHelper h) {
+		// an engine and a nose on the ground: no tanks, no pad, nobody aboard
+		stack(h, p(1, 2, 1), engine(), nose());
+		List<String> bare = problems(survey(h, p(1, 2, 1)));
+		h.assertTrue(bare.containsAll(List.of("no_kerosene_tank", "no_oxygen_tank", "no_pad", "no_crew"))
+			&& !bare.contains("no_engine") && !bare.contains("no_nose") && !bare.contains("out_of_order"),
+			"it should say what it lacks: " + bare);
+		// tanks on an engine on a pad, with no nose
+		stack(h, p(11, 2, 1), pad(), engine(), keroseneTank(), oxygenTank());
+		List<String> headless = problems(survey(h, p(11, 2, 1)));
+		h.assertTrue(headless.contains("no_nose") && !headless.contains("no_crew"),
+			"with no nose it should want one, and no crew to sit in it: " + headless);
 
-			build(h, true, 0, 0);
-			h.runAfterDelay(2, () -> {
-				RocketSurvey dry = survey(h);
-				List<String> dryKeys = problems(dry);
-				h.assertTrue(dry.engines == 1 && dryKeys.contains("short") && !dryKeys.contains("no_engine"),
-					"an engine with empty tanks is short of fuel: " + dryKeys);
-				// the engine's two halves weigh a tonne, the copper tank 160 kg, the steel one 140, the seat 20 and
-				// the computer 100
-				h.assertTrue(Math.abs(dry.dry - 1_420) < 1, "its blocks should weigh 1,420 kg: " + dry.dry);
-				h.succeed();
-			});
-		});
+		// a tank under the engine, named and placed
+		List<BlockPos> engineHigh = stack(h, p(6, 2, 1), pad(), keroseneTank(), engine(), oxygenTank(), nose());
+		RocketSurvey.Problem low = problem(survey(h, p(6, 2, 1)), "out_of_order");
+		h.assertTrue(low != null && low.args().equals(List.of("block.mcremix.rocket_kerosene_tank",
+			at(h.absolutePos(engineHigh.get(1).offset(1, 0, 1))))), "the tank under its engine is out of order: " + low);
+		// a tank over a cargo hold
+		stack(h, p(1, 2, 6), pad(), engine(), keroseneTank(), hold(), oxygenTank(), nose());
+		RocketSurvey.Problem overHold = problem(survey(h, p(1, 2, 6)), "out_of_order");
+		h.assertTrue(overHold != null && overHold.args().get(0).equals("block.mcremix.rocket_oxygen_tank"),
+			"a tank over a hold is out of order: " + overHold);
+		// anything on the nose
+		stack(h, p(11, 2, 6), pad(), engine(), keroseneTank(), oxygenTank(), nose(), hold());
+		RocketSurvey.Problem topped = problem(survey(h, p(11, 2, 6)), "out_of_order");
+		h.assertTrue(topped != null && topped.args().get(0).equals("block.mcremix.rocket_cargo_hold"),
+			"the nose belongs on top: " + topped);
+
+		// a tank of kerosene and two of oxygen: empty, short of the trip; full, it gets there and no further
+		List<BlockPos> small = stack(h, p(6, 2, 11), pad(), engine(), keroseneTank(), oxygenTank(), oxygenTank(),
+			nose());
+		TestPlayer player = board(h, small.get(5));
+		List<String> dry = problems(survey(h, p(6, 2, 11)));
+		h.assertTrue(dry.equals(List.of("short")), "with empty tanks it should be short of the trip: " + dry);
+		IFluidHandler lines = fluids(h, p(6, 2, 12), HATCH);
+		lines.fill(kerosene(RocketPlan.TANK_CAPACITY), FluidAction.EXECUTE);
+		lines.fill(oxygen(2 * RocketPlan.TANK_CAPACITY), FluidAction.EXECUTE);
+		RocketSurvey oneWay = survey(h, p(6, 2, 11));
+		h.assertTrue(oneWay.canLaunch() && problems(oneWay).equals(List.of("spare_oxygen", "one_way")),
+			"full, it should launch, warned that it can't come home: " + problems(oneWay));
+		player.stopRiding();
+		h.succeed();
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
-	public static void fullRocketIsReadyWithSomeoneAboard(GameTestHelper h) {
-		build(h, true, KEROSENE, OXYGEN);
-		h.runAfterDelay(2, () -> {
-			RocketSurvey empty = survey(h);
-			h.assertTrue(problems(empty).equals(List.of("no_crew", "spare_kerosene")) || problems(empty).equals(
-				List.of("no_crew")), "fuelled, it only wants a crew: " + problems(empty));
-			h.assertTrue(empty.kerosene == KEROSENE && empty.oxygen == OXYGEN,
-				"it should count its fuel: " + empty.kerosene + ", " + empty.oxygen);
+	public static void tooHeavyOrBlockedItWontLaunch(GameTestHelper h) {
+		// four holds full of cobblestone, 138 tonnes of it, over empty tanks
+		List<BlockPos> at = stack(h, PAD, pad(), engine(), keroseneTank(), oxygenTank(), hold(), hold(), hold(), hold(),
+			nose());
+		for (int i = 4; i < 8; i++) {
+			IItemHandler items = items(h.getBlockEntity(core(hold(), at.get(i))));
+			for (int slot = 0; slot < items.getSlots(); slot++)
+				items.insertItem(slot, new ItemStack(Items.COBBLESTONE, 64), false);
+		}
+		RocketSurvey heavy = survey(h, PAD);
+		h.assertTrue(heavy.holds == 4 && heavy.cargo == 4 * RocketPlan.CARGO_SLOTS * 64 * RocketPlan.ITEM_MASS,
+			"its holds should weigh what they hold: " + heavy.cargo + " kg");
+		h.assertTrue(problems(heavy).contains("too_heavy"), "138 tonnes of cargo should be too much for one engine: "
+			+ problems(heavy));
+		// a block over its nose, named
+		BlockPos lid = at.get(8).offset(2, 7, 2);
+		h.setBlock(lid, Blocks.STONE.defaultBlockState());
+		RocketSurvey.Problem blocked = problem(survey(h, PAD), "blocked");
+		h.assertTrue(blocked != null && blocked.args().equals(List.of(at(h.absolutePos(lid)))),
+			"a block over it should stop it: " + blocked);
+		h.succeed();
+	}
 
-			TestPlayer player = GT.player(h, SEAT.east());
-			seat(h, player);
-			RocketSurvey ready = survey(h);
-			h.assertTrue(ready.canLaunch(), "with someone in its seat it should launch: " + problems(ready));
-			h.assertTrue(ready.trip == RocketSurvey.Trip.TO_MOON, "from Earth it flies to the moon: " + ready.trip);
-			h.assertTrue(ready.players == 1 && ready.seated == 1, "one player aboard: " + ready.players);
-			h.assertTrue(ready.deltaV() >= ready.needed(), "its fuel should cover the trip: " + ready.deltaV()
-				+ " of " + ready.needed() + " m/s");
-			h.assertTrue(problems(ready).contains("one_way"),
-				"fuelled for one way, it should warn it can't come home: " + problems(ready));
-			h.assertTrue(ready.forecast.equals(RocketPlan.forecast(ready.mass(), ready.engines,
-				h.absolutePos(COMPUTER).getY(), ready.trip.route())),
-				"its sums should climb from the computer's height, as the flight does: " + ready.forecast);
-			double mass = ready.mass();
-			double expected = 1_420 + KEROSENE * 0.8 + OXYGEN * 1.141 + 100;
-			h.assertTrue(Math.abs(mass - expected) < 1, "its mass: " + mass + " kg, not " + expected);
+	// ------------------------------------------------------------------------------------------------ whole sections
 
-			List<Component> lines = new ArrayList<>();
-			((FlightComputerBlockEntity) h.getBlockEntity(COMPUTER)).addToGoggleTooltip(lines, true);
-			player.stopRiding();
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void sectionsArePlacedWholeAndSquare(GameTestHelper h) {
+		TestPlayer player = GT.player(h, BESIDE);
+		// a pad put on the floor goes round where it was put
+		GT.click(h, player, p(7, 1, 7), Direction.UP, 1, new ItemStack(pad()));
+		assertWhole(h, pad(), PAD);
+		// an engine put on the pad's corner, and a tank on the engine's, sit square on what they stand on
+		GT.click(h, player, p(8, 2, 8), Direction.UP, 1, new ItemStack(engine()));
+		assertWhole(h, engine(), ENGINE);
+		GT.click(h, player, p(6, 4, 8), Direction.UP, 1, new ItemStack(keroseneTank()));
+		assertWhole(h, keroseneTank(), KEROSENE);
+		RocketStack stack = RocketStack.of(h.getLevel(), h.absolutePos(PAD));
+		h.assertTrue(kinds(stack).equals(List.of(Kind.ENGINE, Kind.KEROSENE_TANK)) && stack.pad != null,
+			"they should stack: " + kinds(stack));
+		// a block where a tank would go keeps it out, and is named
+		h.setBlock(p(8, 8, 8), Blocks.STONE.defaultBlockState());
+		GT.click(h, player, p(7, 6, 7), Direction.UP, 1, new ItemStack(oxygenTank()));
+		h.assertBlockNotPresent(oxygenTank(), p(6, 7, 6));
+		h.assertBlockNotPresent(oxygenTank(), p(7, 7, 7));
+		h.assertTrue(player.getMainHandItem().getCount() == 1, "a tank that didn't go down shouldn't be used up");
+		h.assertTrue(actionBar(player).stream().anyMatch(m -> m.startsWith("[mcremix.rocket.no_room]")
+			&& m.contains(at(h.absolutePos(p(8, 8, 8))))), "it should say what is in the way: " + actionBar(player));
+		h.succeed();
+	}
+
+	/** A mob inside where a section would stand keeps it out, but not one in the air beside the nose's tip. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void onlyAMobInsideItsShapeKeepsASectionOut(GameTestHelper h) {
+		TestPlayer player = GT.player(h, BESIDE);
+		Silverfish bug = EntityType.SILVERFISH.create(h.getLevel());
+		bug.setNoAi(true);
+		bug.setNoGravity(true);
+		Vec3 inside = h.absoluteVec(new Vec3(7.5, 2.05, 7.5));
+		bug.moveTo(inside.x, inside.y, inside.z);
+		h.getLevel().addFreshEntity(bug);
+		GT.click(h, player, p(7, 1, 7), Direction.UP, 1, new ItemStack(nose()));
+		h.assertBlockNotPresent(nose(), p(7, 2, 7));
+		h.assertTrue(player.getMainHandItem().getCount() == 1, "a nose over a mob shouldn't go down");
+		// the top corner of a nose is open air but for the cone at its middle, so a mob there is out of the way
+		Vec3 beside = h.absoluteVec(new Vec3(6.75, 6.05, 6.75));
+		bug.moveTo(beside.x, beside.y, beside.z);
+		GT.click(h, player, p(7, 1, 7), Direction.UP, 1, new ItemStack(nose()));
+		assertWhole(h, nose(), p(6, 2, 6));
+		bug.discard();
+		h.succeed();
+	}
+
+	static void assertWhole(GameTestHelper h, RocketSectionBlock<?> block, BlockPos origin) {
+		List<BlockPos> parts = RocketSection.parts(block.kind, origin);
+		for (int part = 0; part < parts.size(); part++) {
+			BlockState state = h.getBlockState(parts.get(part));
+			h.assertTrue(state.is(block) && block.part(state) == part,
+				"part " + part + " of the " + block.kind + " should be at " + parts.get(part) + ": " + state);
+		}
+	}
+
+	static void assertGone(GameTestHelper h, RocketSectionBlock<?> block, BlockPos origin) {
+		for (BlockPos part : RocketSection.parts(block.kind, origin))
+			h.assertBlockNotPresent(block, part);
+	}
+
+	/**
+	 * Any part broken breaks the whole section, which drops once: from its core for a player with the right tool,
+	 * from the part itself when something else breaks it, as a drill or an explosion does, and not at all by hand.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void aSectionBreaksWholeAndDropsOnce(GameTestHelper h) {
+		BlockPos tank = p(1, 2, 1), lox = p(6, 2, 1), cargo = p(11, 2, 1);
+		section(h, keroseneTank(), tank);
+		section(h, oxygenTank(), lox);
+		section(h, hold(), cargo);
+		items(h.getBlockEntity(core(hold(), cargo))).insertItem(0, new ItemStack(Items.APPLE, 3), false);
+		TestPlayer player = GT.player(h, p(7, 2, 7));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
+		player.gameMode.destroyBlock(h.absolutePos(tank.offset(2, 1, 2)));
+		h.getLevel().destroyBlock(h.absolutePos(lox.offset(0, 1, 0)), true);
+		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		player.gameMode.destroyBlock(h.absolutePos(cargo.offset(2, 0, 0)));
+		h.runAfterDelay(1, () -> {
+			assertGone(h, keroseneTank(), tank);
+			assertGone(h, oxygenTank(), lox);
+			assertGone(h, hold(), cargo);
+			int tanks = count(h, keroseneTank().asItem()), loxTanks = count(h, oxygenTank().asItem());
+			h.assertTrue(tanks == 1, "a kerosene tank broken at a corner with a pickaxe should drop once: " + tanks);
+			h.assertTrue(loxTanks == 1, "an oxygen tank broken at a corner by anything else should drop once: "
+				+ loxTanks);
+			h.assertTrue(count(h, hold().asItem()) == 0, "a hold broken by hand shouldn't drop");
+			h.assertTrue(count(h, Items.APPLE) == 3, "what a hold held should spill: " + count(h, Items.APPLE));
 			h.succeed();
 		});
 	}
 
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
-	public static void tooHeavyOrBlockedWontLaunch(GameTestHelper h) {
-		build(h, true, KEROSENE, OXYGEN);
-		// a lid over the rocket
-		h.setBlock(SEAT.above(3), AllBlocks.ANDESITE_CASING.getDefaultState());
-		h.runAfterDelay(2, () -> {
-			List<String> keys = problems(survey(h));
-			h.assertTrue(keys.contains("blocked"), "something over it should stop it: " + keys);
-			h.setBlock(SEAT.above(3), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
-			// fifty tonnes of iron in its cargo: thrust to weight under 1.1
-			for (int i = 0; i < 6; i++)
-				h.setBlock(p(8, 2 + i, 7), net.minecraft.world.level.block.Blocks.IRON_BLOCK.defaultBlockState());
-			h.getLevel().addFreshEntity(new SuperGlueEntity(h.getLevel(),
-				new AABB(h.absolutePos(p(7, 2, 7))).minmax(new AABB(h.absolutePos(p(8, 7, 7))))));
-			h.runAfterDelay(2, () -> {
-				List<String> heavy = problems(survey(h));
-				h.assertTrue(heavy.contains("too_heavy"), "47 tonnes of iron should be too much: " + heavy);
-				h.succeed();
-			});
-		});
-	}
-
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
-	public static void engineFiringIntoTheRocketWontLaunch(GameTestHelper h) {
-		build(h, true, KEROSENE, OXYGEN);
-		// a block under the nozzle, glued on
-		h.setBlock(NOZZLE.below(), AllBlocks.ANDESITE_CASING.getDefaultState());
-		h.getLevel().addFreshEntity(new SuperGlueEntity(h.getLevel(),
-			new AABB(h.absolutePos(NOZZLE.below())).minmax(new AABB(h.absolutePos(NOZZLE)))));
-		h.runAfterDelay(2, () -> {
-			List<String> keys = problems(survey(h));
-			h.assertTrue(keys.contains("fires_into"), "an engine firing into the rocket should stop it: " + keys);
-			// a leg reaching under the nozzle two blocks down, with air between: the flame still plays on it
-			h.setBlock(NOZZLE.below(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
-			for (BlockPos leg : List.of(NOZZLE.east(), NOZZLE.east().below(), NOZZLE.east().below(2), NOZZLE.below(2)))
-				h.setBlock(leg, AllBlocks.ANDESITE_CASING.getDefaultState());
-			h.getLevel().addFreshEntity(new SuperGlueEntity(h.getLevel(),
-				new AABB(h.absolutePos(NOZZLE.below(2))).minmax(new AABB(h.absolutePos(NOZZLE.east())))));
-			h.runAfterDelay(2, () -> {
-				List<String> leg = problems(survey(h));
-				h.assertTrue(leg.contains("fires_into"), "an engine firing onto its own leg should stop it: " + leg);
-				h.succeed();
-			});
-		});
-	}
-
-	/** The crossing's burn takes all it needs of both, or nothing: never one without the other to burn it with. */
+	/** A hold used at any part opens as a double chest: a stack shift-clicked in stays, and comes back out by hand. */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
-	public static void crossingBurnsAllOrNothing(GameTestHelper h) {
-		FluidTank kerosene1 = new FluidTank(1_000), kerosene2 = new FluidTank(1_000), oxygen = new FluidTank(1_000);
-		kerosene1.fill(new FluidStack(kerosene(), 30), FluidAction.EXECUTE);
-		kerosene2.fill(new FluidStack(kerosene(), 30), FluidAction.EXECUTE);
-		oxygen.fill(new FluidStack(oxygen(), 40), FluidAction.EXECUTE);
-		CombinedTankWrapper tanks = new CombinedTankWrapper(kerosene1, oxygen, kerosene2);
-		h.assertFalse(RocketEntity.burnAll(tanks, 50, 50), "50 mB of oxygen isn't aboard");
-		h.assertTrue(kerosene1.getFluidAmount() + kerosene2.getFluidAmount() == 60 && oxygen.getFluidAmount() == 40,
-			"short of oxygen, it should burn nothing: " + (kerosene1.getFluidAmount() + kerosene2.getFluidAmount())
-				+ " and " + oxygen.getFluidAmount() + " mB left");
-		h.assertFalse(RocketEntity.burnAll(tanks, 70, 10), "70 mB of kerosene isn't aboard, in two tanks of 30");
-		h.assertTrue(RocketEntity.burnAll(tanks, 50, 40), "50 and 40 mB are aboard");
-		h.assertTrue(kerosene1.getFluidAmount() + kerosene2.getFluidAmount() == 10 && oxygen.isEmpty(),
-			"it should have burnt 50 of kerosene from both tanks and all the oxygen");
+	public static void aHoldOpensAsADoubleChest(GameTestHelper h) {
+		BlockPos origin = p(6, 2, 6);
+		section(h, hold(), origin);
+		TestPlayer player = GT.player(h, BESIDE);
+		GT.click(h, player, origin.offset(0, 1, 0), HATCH, 0.5, ItemStack.EMPTY);
+		h.assertTrue(player.containerMenu instanceof ChestMenu, "using a hold should open it: " + player.containerMenu);
+		ChestMenu menu = (ChestMenu) player.containerMenu;
+		h.assertTrue(menu.getContainer().getContainerSize() == RocketPlan.CARGO_SLOTS
+			&& menu.getContainer().getMaxStackSize() == 64, "it should hold a double chest, a full stack a slot: "
+				+ menu.getContainer().getContainerSize() + " of " + menu.getContainer().getMaxStackSize());
+		IItemHandler held = items(h.getBlockEntity(core(hold(), origin)));
+		// shift-clicked in from the first hotbar slot, after the hold's slots and the inventory's three rows
+		player.getInventory().setItem(0, new ItemStack(Items.APPLE, 64));
+		menu.clicked(RocketPlan.CARGO_SLOTS + 27, 0, ClickType.QUICK_MOVE, player);
+		h.assertTrue(held.getStackInSlot(0).getCount() == 64 && player.getInventory().getItem(0).isEmpty(),
+			"a stack shift-clicked in should go in whole: " + held.getStackInSlot(0));
+		// half picked up, then put down in the next slot
+		menu.clicked(0, 1, ClickType.PICKUP, player);
+		h.assertTrue(menu.getCarried().getCount() == 32 && held.getStackInSlot(0).getCount() == 32,
+			"half should come out: " + menu.getCarried() + ", " + held.getStackInSlot(0));
+		menu.clicked(1, 0, ClickType.PICKUP, player);
+		h.assertTrue(held.getStackInSlot(1).getCount() == 32 && menu.getCarried().isEmpty(),
+			"and go back in: " + held.getStackInSlot(1));
+		player.closeContainer();
 		h.succeed();
 	}
 
+	// ------------------------------------------------------------------------------------------------ fuel
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void thePadFillsEachTankLowestFirst(GameTestHelper h) {
+		section(h, pad(), PAD);
+		IFluidHandler lines = fluids(h, PAD.south(), HATCH);
+		h.assertTrue(lines.fill(kerosene(1_000), FluidAction.EXECUTE) == 0, "a pad with no rocket on it takes nothing");
+		// kerosene and oxygen tanks in turn, so each fuel has to find its own
+		List<BlockPos> at = stack(h, ENGINE, engine(), keroseneTank(), oxygenTank(), keroseneTank(), oxygenTank());
+		BlockPos k1 = at.get(1), o1 = at.get(2), k2 = at.get(3), o2 = at.get(4);
+		h.assertTrue(lines.fill(kerosene(15_000), FluidAction.EXECUTE) == 15_000, "15,000 mB of kerosene should go in");
+		h.assertTrue(held(h, k1) == 12_000 && held(h, k2) == 3_000 && held(h, o1) == 0 && held(h, o2) == 0,
+			"kerosene should fill the lowest kerosene tank first: " + held(h, k1) + ", " + held(h, k2));
+		h.assertTrue(lines.fill(oxygen(30_000), FluidAction.EXECUTE) == 24_000,
+			"it should take as much oxygen as there is room for");
+		h.assertTrue(held(h, o1) == 12_000 && held(h, o2) == 12_000, "both oxygen tanks should be full: "
+			+ held(h, o1) + ", " + held(h, o2));
+		// nothing else goes in, and nothing comes back out
+		h.assertTrue(lines.fill(new FluidStack(Fluids.WATER, 1_000), FluidAction.EXECUTE) == 0, "water has no tank");
+		h.assertTrue(lines.drain(1_000, FluidAction.EXECUTE).isEmpty()
+			&& lines.drain(kerosene(1_000), FluidAction.EXECUTE).isEmpty(), "the pad gives nothing back");
+		h.assertTrue(lines.getFluidInTank(0).getAmount() == 15_000 && lines.getTankCapacity(0) == 24_000
+			&& lines.getFluidInTank(1).getAmount() == 24_000, "the pad should show the fuel aboard and its room: "
+				+ lines.getFluidInTank(0).getAmount() + " of " + lines.getTankCapacity(0));
+		// none from on top, where the rocket stands
+		h.assertFalse(h.getBlockEntity(PAD.offset(1, 0, 1)).getCapability(ForgeCapabilities.FLUID_HANDLER,
+			Direction.UP).isPresent(), "a pad has no fuel line on top");
+		// a tank piped straight takes its own fuel only, at any part, into its core
+		IFluidHandler corner = fluids(h, k2.offset(2, 1, 0), Direction.EAST);
+		h.assertTrue(corner.fill(oxygen(1_000), FluidAction.EXECUTE) == 0, "a kerosene tank takes no oxygen");
+		h.assertTrue(corner.fill(kerosene(1_000), FluidAction.EXECUTE) == 1_000 && held(h, k2) == 4_000,
+			"a kerosene tank piped at a corner should fill: " + held(h, k2));
+		RocketSurvey survey = survey(h, PAD);
+		h.assertTrue(survey.kerosene == 16_000 && survey.oxygen == 24_000,
+			"the rocket should count it all: " + survey.kerosene + ", " + survey.oxygen);
+		// goggles on a tank of a rocket with no nose yet show that tank
+		List<Component> lines2 = new ArrayList<>();
+		((RocketPartBlockEntity) h.getBlockEntity(k2.offset(2, 1, 0))).addToGoggleTooltip(lines2, false);
+		String shown = Keys.of(lines2);
+		h.assertTrue(shown.contains("[mcremix.goggles.rocket.tank]4,000") || shown.contains("[mcremix.goggles.rocket.tank]4000"),
+			"goggles should show the tank's fuel: " + shown);
+		h.assertTrue(shown.contains("[mcremix.goggles.rocket.no_nose]"), "and that it has no nose yet: " + shown);
+		h.succeed();
+	}
+
+	/** A bucket of fuel used on a tank or on the pad pours in, only into the tank for it, and boards no one. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aBucketPoursFuelInWithoutBoarding(GameTestHelper h) {
+		build(h, false);
+		TestPlayer player = GT.player(h, BESIDE);
+		ItemStack kerosene = new ItemStack(ModFluids.chemical(Chemical.KEROSENE).bucket().get());
+		ItemStack oxygen = new ItemStack(ModFluids.chemical(Chemical.LIQUID_OXYGEN).bucket().get());
+		GT.click(h, player, KEROSENE.above(), HATCH, 0.5, kerosene.copy());
+		h.assertTrue(held(h, KEROSENE) == 1_000, "kerosene poured on a tank should go in: " + held(h, KEROSENE));
+		h.assertTrue(player.getMainHandItem().is(Items.BUCKET), "leaving the bucket empty: " + player.getMainHandItem());
+		GT.click(h, player, OXYGEN.above(), HATCH, 0.5, kerosene.copy());
+		h.assertTrue(held(h, OXYGEN) == 0 && player.getMainHandItem().is(kerosene.getItem()),
+			"an oxygen tank takes no kerosene: " + held(h, OXYGEN) + ", " + player.getMainHandItem());
+		// the pad hands a bucket on to the lowest tank of its fuel
+		GT.click(h, player, PAD, HATCH, 0.5, oxygen.copy());
+		h.assertTrue(held(h, OXYGEN) == 1_000 && player.getMainHandItem().is(Items.BUCKET),
+			"oxygen poured on the pad should fill the lowest oxygen tank: " + held(h, OXYGEN));
+		h.assertFalse(player.isPassenger(), "a bucket used on the rocket shouldn't board it: " + player.getVehicle());
+		h.succeed();
+	}
+
+	/** A rocket lifts off with the fuel its tanks held, and burns all it is asked for, or nothing. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aRocketCarriesItsTanksFuelAndBurnsAllOrNothing(GameTestHelper h) {
+		List<BlockPos> at = stack(h, PAD, pad(), engine(), keroseneTank(), oxygenTank(), keroseneTank(), nose());
+		IFluidHandler lines = fluids(h, PAD.south(), HATCH);
+		lines.fill(kerosene(3_000), FluidAction.EXECUTE);
+		lines.fill(oxygen(5_000), FluidAction.EXECUTE);
+		fluids(h, at.get(4), HATCH).fill(kerosene(500), FluidAction.EXECUTE);
+		RocketSurvey survey = survey(h, PAD);
+		RocketContraption contraption = new RocketContraption();
+		try {
+			h.assertTrue(contraption.assemble(h.getLevel(), survey.stack), "the rocket should assemble");
+		} catch (AssemblyException e) {
+			h.fail("the rocket wouldn't assemble: " + e.getMessage());
+		}
+		h.assertTrue(contraption.getBlocks().size() == 4 * 18 + 45,
+			"it should take its sections and leave its pad: " + contraption.getBlocks().size() + " blocks");
+		RocketEntity rocket = RocketEntity.launch(h.getLevel(), contraption, survey);
+		h.assertTrue(rocket.aboard(true) == 3_500 && rocket.aboard(false) == 5_000,
+			"it should carry its tanks' fuel: " + rocket.aboard(true) + ", " + rocket.aboard(false));
+		h.assertFalse(rocket.burnAll(3_501, 10), "3,501 mB of kerosene isn't aboard");
+		h.assertFalse(rocket.burnAll(10, 5_001), "5,001 mB of oxygen isn't aboard");
+		h.assertTrue(rocket.aboard(true) == 3_500 && rocket.aboard(false) == 5_000,
+			"short of either it should burn nothing: " + rocket.aboard(true) + ", " + rocket.aboard(false));
+		h.assertTrue(rocket.burnAll(3_000, 5_000), "3,000 and 5,000 mB are aboard");
+		h.assertTrue(rocket.aboard(true) == 500 && rocket.aboard(false) == 0,
+			"it should have burnt them: " + rocket.aboard(true) + ", " + rocket.aboard(false));
+		h.succeed();
+	}
+
+	// ------------------------------------------------------------------------------------------------ the count
+
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
-	public static void countdownFromTheSeatLaunchesIt(GameTestHelper h) {
-		build(h, true, KEROSENE, OXYGEN);
-		h.runAfterDelay(2, () -> {
-			TestPlayer player = GT.player(h, SEAT.east());
-			seat(h, player);
-			FlightComputerBlockEntity computer = (FlightComputerBlockEntity) h.getBlockEntity(COMPUTER);
-			GT.click(h, player, COMPUTER, Direction.UP, 1, net.minecraft.world.item.ItemStack.EMPTY);
-			h.assertTrue(computer.countdown() == FlightComputerBlockEntity.COUNTDOWN,
-				"using it from the seat should start the count: " + computer.countdown() + ", "
-					+ player.actionBar.stream().map(Keys::of).toList());
-			h.runAfterDelay(FlightComputerBlockEntity.COUNTDOWN - FlightComputerBlockEntity.IGNITION + 5, () -> {
-				BlockState nozzle = h.getBlockState(NOZZLE);
-				h.assertTrue(RocketEngineBlock.isLit(nozzle), "the engine should light three seconds out");
-				h.assertTrue(HeatSources.heatOf(nozzle) == HeatLevel.BLAZING, "a burning engine is Blazing");
-			});
-			h.runAfterDelay(FlightComputerBlockEntity.COUNTDOWN + 20, () -> {
-				h.assertBlockNotPresent(ModRocket.FLIGHT_COMPUTER.get(), COMPUTER);
-				h.assertBlockNotPresent(ModRocket.ROCKET_ENGINE.get(), NOZZLE);
-				List<RocketEntity> rockets = h.getLevel().getEntitiesOfClass(RocketEntity.class,
-					new AABB(h.absolutePos(COMPUTER)).inflate(4, 400, 4));
-				h.assertTrue(rockets.size() == 1, "one rocket should be climbing: " + rockets.size());
-				RocketEntity rocket = rockets.get(0);
-				h.assertTrue(rocket.getY() > h.absolutePos(COMPUTER).getY() + 10,
-					"a second after lift-off it should be well up: " + rocket.getY());
-				h.assertTrue(rocket.getPassengers().contains(player), "its pilot should be aboard");
-				h.assertTrue(rocket.throttle() == 1, "it climbs on full power: " + rocket.throttle());
-				player.stopRiding();
-				rocket.discard();
-				h.succeed();
-			});
+	public static void theCountFromASeatLaunchesTheRocket(GameTestHelper h) {
+		build(h, true);
+		RocketNoseBlockEntity nose = noseAt(h, NOSE);
+		// three take a seat each; a fourth finds it full
+		TestPlayer pilot = board(h, NOSE), second = board(h, NOSE), third = board(h, NOSE);
+		h.assertTrue(pilot.getVehicle().blockPosition().equals(nose.seats().get(0))
+			&& !second.getVehicle().blockPosition().equals(third.getVehicle().blockPosition()),
+			"each should have a seat of their own, the first the middle one");
+		TestPlayer fourth = GT.player(h, BESIDE);
+		use(h, fourth, NOSE);
+		h.assertTrue(!fourth.isPassenger() && actionBar(fourth).contains("[mcremix.rocket.full]"),
+			"a fourth should find it full: " + actionBar(fourth));
+		RocketSurvey three = survey(h, PAD);
+		h.assertTrue(three.seated == 3 && three.players == 3 && three.crew == 3 * RocketPlan.RIDER_MASS,
+			"three should be aboard: " + three.seated);
+		second.stopRiding();
+		third.stopRiding();
+
+		// from a seat, using it starts the count, again holds it, and again starts it
+		use(h, pilot, NOSE);
+		h.assertTrue(nose.countdown() == RocketNoseBlockEntity.COUNTDOWN, "the count should start: "
+			+ nose.countdown() + ", " + actionBar(pilot));
+		use(h, pilot, NOSE);
+		h.assertTrue(nose.countdown() < 0, "using it in the count should hold it: " + nose.countdown());
+		use(h, pilot, NOSE);
+		h.assertTrue(nose.countdown() == RocketNoseBlockEntity.COUNTDOWN, "the count should start again");
+		// goggles on any part show the count, and the rocket's sums
+		List<Component> lines = new ArrayList<>();
+		((RocketPartBlockEntity) h.getBlockEntity(OXYGEN.offset(2, 1, 0))).addToGoggleTooltip(lines, false);
+		String shown = Keys.of(lines);
+		h.assertTrue(shown.contains("[mcremix.goggles.rocket.counting]")
+			&& shown.contains("[mcremix.goggles.rocket.ready.to_moon]"), "goggles should show the count: " + shown);
+
+		h.runAfterDelay(LIT_BY, () -> {
+			h.assertTrue(lit(h), "the engine should light three seconds out");
+			h.assertTrue(HeatSources.heatOf(h.getBlockState(core(engine(), ENGINE))) == HeatLevel.BLAZING,
+				"a burning engine is Blazing");
+		});
+		h.runAfterDelay(RocketNoseBlockEntity.COUNTDOWN + 20, () -> {
+			h.assertBlockNotPresent(nose(), core(nose(), NOSE));
+			h.assertBlockNotPresent(engine(), core(engine(), ENGINE));
+			assertWhole(h, pad(), PAD);
+			List<RocketEntity> rockets = h.getLevel().getEntitiesOfClass(RocketEntity.class,
+				new AABB(h.absolutePos(PAD)).inflate(4, 400, 4));
+			h.assertTrue(rockets.size() == 1, "one rocket should be climbing: " + rockets.size());
+			RocketEntity rocket = rockets.get(0);
+			h.assertTrue(rocket.getY() > h.absolutePos(ENGINE).getY() + 3,
+				"a second after lift-off it should be well up: " + rocket.getY());
+			h.assertTrue(rocket.getPassengers().contains(pilot), "its pilot should be aboard");
+			h.assertTrue(rocket.throttle() == 1, "it climbs on full power: " + rocket.throttle());
+			pilot.stopRiding();
+			rocket.discard();
+			h.succeed();
+		});
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void redstoneIntoThePadStartsTheCountAndAnyoneHoldsIt(GameTestHelper h) {
+		build(h, true);
+		RocketNoseBlockEntity nose = noseAt(h, NOSE);
+		BlockPos signal = PAD.south().west();
+		// nobody aboard: no count
+		h.setBlock(signal, Blocks.REDSTONE_BLOCK.defaultBlockState());
+		h.assertTrue(h.getBlockState(PAD.south()).getValue(LaunchPadBlock.POWERED), "the pad should be powered");
+		h.assertTrue(nose.countdown() < 0, "with nobody aboard it shouldn't count: " + nose.countdown());
+		h.setBlock(signal, Blocks.AIR.defaultBlockState());
+		TestPlayer pilot = board(h, NOSE);
+		h.setBlock(signal, Blocks.REDSTONE_BLOCK.defaultBlockState());
+		h.assertTrue(nose.countdown() == RocketNoseBlockEntity.COUNTDOWN,
+			"a signal into the pad should start the count: " + nose.countdown());
+		h.runAfterDelay(LIT_BY, () -> {
+			h.assertTrue(lit(h), "the engine should be lit by now");
+			// anyone at the pad can call a hold, and the engine goes out
+			TestPlayer ground = GT.player(h, BESIDE);
+			GT.click(h, ground, PAD.south(), Direction.WEST, 0.5, ItemStack.EMPTY);
+			h.assertTrue(nose.countdown() < 0, "using the pad in the count should hold it: " + nose.countdown());
+			assertEngineOut(h, "held, the engine should go out");
+			pilot.stopRiding();
+			h.succeed();
 		});
 	}
 
 	/**
-	 * A whole flight: lift-off, the climb to the edge of space, the crossing to the moon and the landing there, with a
-	 * husk (which needs no air and doesn't burn in the sun) in its seat. Launched straight from the computer's sums,
-	 * as the count would at zero: only a player can start a count, and a test has none to send to the moon.
+	 * The nose broken in the count, after the engine is lit, leaves it burning no longer (0.46.1, for its Flight
+	 * Computer: it burnt on for good, Blazing hot).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void theEngineGoesOutWithTheNoseBrokenInTheCount(GameTestHelper h) {
+		build(h, true);
+		TestPlayer pilot = countDown(h);
+		h.runAfterDelay(LIT_BY, () -> {
+			h.assertTrue(lit(h), "the engine should be lit by now");
+			h.destroyBlock(NOSE);
+		});
+		h.runAfterDelay(LIT_BY + 20, () -> {
+			assertGone(h, nose(), NOSE);
+			assertEngineOut(h, "with the nose gone the engine should be out");
+			pilot.stopRiding();
+			h.succeed();
+		});
+	}
+
+	/**
+	 * The engine cut off from the rocket after it is lit, the tank over it broken out, goes out as the count stops,
+	 * though it is no longer part of the rocket the nose finds.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void anEngineCutOffInTheCountGoesOut(GameTestHelper h) {
+		build(h, true);
+		TestPlayer pilot = countDown(h);
+		RocketNoseBlockEntity nose = noseAt(h, NOSE);
+		h.runAfterDelay(LIT_BY, () -> {
+			h.assertTrue(lit(h), "the engine should be lit by now");
+			h.destroyBlock(core(keroseneTank(), KEROSENE));
+		});
+		h.runAfterDelay(LIT_BY + 20, () -> {
+			h.assertTrue(nose.countdown() < 0, "with no engine under it the count should stop: " + nose.countdown());
+			assertEngineOut(h, "the engine cut off should be out");
+			pilot.stopRiding();
+			h.succeed();
+		});
+	}
+
+	// ------------------------------------------------------------------------------------------------ the flight
+
+	/**
+	 * A whole flight: lift-off, the climb to the edge of space, the crossing to the moon and the landing there, with
+	 * a husk (which needs no air and doesn't burn in the sun) in its seat and five diamonds in its hold. Launched as
+	 * its nose does at the end of a count: only a player can start one, and a test has none to send to the moon.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 3_000)
-	public static void rocketFliesToTheMoonAndLands(GameTestHelper h) {
-		build(h, true, KEROSENE, OXYGEN);
+	public static void theRocketFliesToTheMoonAndLandsWithCrewAndCargo(GameTestHelper h) {
+		build(h, true);
 		ServerLevel overworld = h.getLevel();
 		ServerLevel moon = overworld.getServer().getLevel(Moon.LEVEL);
 		h.assertTrue(moon != null, "the moon should be there");
-		Husk husk = EntityType.HUSK.create(overworld);
-		BlockPos seatAt = h.absolutePos(SEAT);
-		husk.moveTo(seatAt.getX() + .5, seatAt.getY() + .5, seatAt.getZ() + .5);
-		husk.setNoAi(true);
-		husk.setPersistenceRequired();
-		overworld.addFreshEntity(husk);
+		items(h.getBlockEntity(core(hold(), HOLD))).insertItem(0, new ItemStack(Items.DIAMOND, 5), false);
+		Husk husk = husk(overworld, Vec3.atBottomCenterOf(h.absolutePos(BESIDE)));
+		RocketSeat.sitDown(overworld, noseAt(h, NOSE).seats().get(0), husk);
 		UUID crew = husk.getUUID();
-		BlockPos computerAt = h.absolutePos(COMPUTER);
+		BlockPos column = h.absolutePos(core(engine(), ENGINE));
 		h.runAfterDelay(2, () -> {
-			seat(h, husk);
-			RocketSurvey survey = survey(h);
-			h.assertTrue(problems(survey).equals(List.of("no_crew")),
+			RocketSurvey survey = survey(h, PAD);
+			h.assertTrue(problems(survey).equals(List.of("no_crew", "spare_kerosene")),
 				"a husk isn't crew, but nothing else should be wrong: " + problems(survey));
+			h.assertTrue(survey.seated == 1 && survey.cargo == 5 * RocketPlan.ITEM_MASS,
+				"a husk should be aboard and five diamonds in its hold: " + survey.seated + ", " + survey.cargo);
 			RocketContraption contraption = new RocketContraption();
 			try {
-				h.assertTrue(contraption.assemble(overworld, computerAt), "the rocket should assemble");
-			} catch (Exception e) {
-				h.fail("the rocket wouldn't assemble: " + e);
+				h.assertTrue(contraption.assemble(overworld, survey.stack), "the rocket should assemble");
+			} catch (AssemblyException e) {
+				h.fail("the rocket wouldn't assemble: " + e.getMessage());
 			}
+			husk.removeVehicle();
 			contraption.removeBlocksFromWorld(overworld, BlockPos.ZERO);
 			RocketEntity rocket = RocketEntity.launch(overworld, contraption, survey);
 			overworld.addFreshEntity(rocket);
+			rocket.addSittingPassenger(husk, 0);
 			// a second husk aboard with no seat of its own, as a command can put one
-			Husk stowaway = EntityType.HUSK.create(overworld);
-			stowaway.moveTo(rocket.getX(), rocket.getY(), rocket.getZ());
-			stowaway.setNoAi(true);
-			stowaway.setPersistenceRequired();
-			overworld.addFreshEntity(stowaway);
+			Husk stowaway = husk(overworld, rocket.position());
 			h.assertTrue(stowaway.startRiding(rocket, true), "a second husk should get aboard");
 			UUID stowed = stowaway.getUUID();
 			int[] ticks = { 0 };
 			h.succeedWhen(() -> {
 				ticks[0]++;
 				// down on the moon, in blocks again, over the same spot
-				moon.getChunk(computerAt.getX() >> 4, computerAt.getZ() >> 4);
+				moon.getChunk(column.getX() >> 4, column.getZ() >> 4);
 				BlockPos landed = null;
 				for (int y = moon.getMaxBuildHeight() - 1; y > moon.getMinBuildHeight(); y--) {
-					BlockPos at = new BlockPos(computerAt.getX(), y, computerAt.getZ());
-					if (moon.getBlockState(at).is(ModRocket.FLIGHT_COMPUTER.get())) {
+					BlockPos at = new BlockPos(column.getX(), y, column.getZ());
+					BlockState state = moon.getBlockState(at);
+					if (state.is(engine()) && engine().isCore(state)) {
 						landed = at;
 						break;
 					}
 				}
 				h.assertTrue(landed != null, "the rocket should be down on the moon");
-				BlockPos nozzle = landed.offset(NOZZLE.subtract(COMPUTER));
-				h.assertTrue(moon.getBlockState(nozzle).is(ModRocket.ROCKET_ENGINE.get()),
-					"its engine should have landed with it");
-				h.assertFalse(RocketEngineBlock.isLit(moon.getBlockState(nozzle)), "its engine should be out");
-				h.assertTrue(moon.getBlockState(nozzle.below()).isSolid(),
-					"it should stand on the ground: " + moon.getBlockState(nozzle.below()));
-				h.assertTrue(moon.getBlockState(nozzle.below(2)).isSolid(),
-					"it shouldn't have landed a block up in the air");
+				RocketStack stack = RocketStack.of(moon, landed);
+				h.assertTrue(kinds(stack).equals(TEST_ROCKET) && stack.pad == null,
+					"the whole rocket should have landed, without its pad: " + kinds(stack));
+				for (BlockPos part : stack.engine().parts())
+					h.assertFalse(RocketEngineBlock.isLit(moon.getBlockState(part)), "its engine should be out");
+				int foot = landed.getY();
+				h.assertTrue(stack.engine().parts().stream().anyMatch(p -> p.getY() == foot
+					&& moon.getBlockState(p.below()).isSolid()), "it should stand on the ground, not in the air");
+
+				// its husk back in its seat in the nose that landed; the one with no seat set down beside it
 				Entity rider = moon.getEntity(crew);
+				RocketNoseBlockEntity nose = stack.noseEntity(moon);
 				h.assertTrue(rider instanceof Husk && rider.isAlive(), "its husk should be on the moon: " + rider);
-				h.assertTrue(rider.getVehicle() instanceof SeatEntity, "still in its seat: " + rider.getVehicle());
+				h.assertTrue(nose != null && nose.seatedHere(rider), "in its seat: " + rider.getVehicle());
 				Entity second = moon.getEntity(stowed);
 				h.assertTrue(second instanceof Husk && second.isAlive() && !second.isPassenger(),
 					"the husk with no seat should be set down on the moon: " + second);
-				int ground = moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
-					second.getBlockX(), second.getBlockZ());
-				h.assertTrue(Math.abs(second.getY() - ground) < 1.01 && Math.abs(second.getX() - landed.getX()) > 1,
+				int ground = moon.getHeight(Heightmap.Types.MOTION_BLOCKING, second.getBlockX(), second.getBlockZ());
+				h.assertTrue(Math.abs(second.getY() - ground) < 1.01 && second.getX() > landed.getX() + 2,
 					"on the ground beside the rocket: " + second.position() + ", ground " + ground);
-				BlockPos oxygenAt = landed.offset(OXYGEN_TANK.subtract(COMPUTER));
-				if (moon.getBlockEntity(oxygenAt) instanceof FluidTankBlockEntity tank) {
-					int left = tank.getControllerBE().getTankInventory().getFluidAmount();
-					h.assertTrue(left > 0 && left < OXYGEN - 6_000, "it should have burnt most of its oxygen: " + left);
-				} else
-					h.fail("its oxygen tank should have landed with it");
+
+				// what it didn't burn back in its tanks, the lowest kept fullest; its cargo with it
+				int[] kero = amounts(moon, stack.of(Kind.KEROSENE_TANK)), lox = amounts(moon,
+					stack.of(Kind.OXYGEN_TANK));
+				int keroLeft = IntStream.of(kero).sum(), loxLeft = IntStream.of(lox).sum();
+				h.assertTrue(lowestFullest(kero) && lowestFullest(lox), "the lowest tanks should be kept fullest: "
+					+ Arrays.toString(kero) + ", " + Arrays.toString(lox));
+				h.assertTrue(loxLeft > 1_000 && loxLeft < 8_000, "it should have burnt most of its oxygen: "
+					+ Arrays.toString(lox));
+				h.assertTrue(keroLeft > 3_000 && keroLeft < 10_000, "it should have kerosene left: "
+					+ Arrays.toString(kero));
+				BlockEntity hold = moon.getBlockEntity(stack.of(Kind.CARGO).get(0).core());
+				h.assertTrue(hold instanceof RocketCargoBlockEntity cargo && cargo.itemCount() == 5
+					&& items(cargo).getStackInSlot(0).is(Items.DIAMOND), "its diamonds should have come too");
 				h.assertTrue(overworld.getEntitiesOfClass(RocketEntity.class,
-					new AABB(computerAt).inflate(8, 2_000, 8)).isEmpty(), "nothing should be left flying on Earth");
-				McRemix.LOGGER.info("[gametest] the test rocket landed on the moon at y {}, {} s after lift-off",
-					landed.getY(), ticks[0] / 20);
+					new AABB(column).inflate(8, 2_000, 8)).isEmpty(), "nothing should be left flying on Earth");
+				McRemix.LOGGER.info("[gametest] the test rocket landed on the moon at y {}, {} s after lift-off, "
+					+ "with {} mB of kerosene and {} of liquid oxygen left", foot, ticks[0] / 20, keroLeft, loxLeft);
+
+				// nothing left on the moon for the next run
+				rider.stopRiding();
+				rider.discard();
+				second.discard();
+				for (RocketStack.Section section : stack.sections)
+					for (BlockPos part : section.parts())
+						moon.setBlock(part, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_MOVE_BY_PISTON);
 			});
 		});
 	}
 
-	/** Starts the count from the seat, as a player sitting in it would. */
-	static TestPlayer countDown(GameTestHelper h) {
-		TestPlayer player = GT.player(h, SEAT.east());
-		seat(h, player);
-		GT.click(h, player, COMPUTER, Direction.UP, 1, net.minecraft.world.item.ItemStack.EMPTY);
-		int countdown = ((FlightComputerBlockEntity) h.getBlockEntity(COMPUTER)).countdown();
-		h.assertTrue(countdown == FlightComputerBlockEntity.COUNTDOWN, "the count should have started: " + countdown);
-		return player;
+	/** mB in each tank section, bottom first; -1 for one with no tank. */
+	static int[] amounts(ServerLevel level, List<RocketStack.Section> tanks) {
+		return tanks.stream().mapToInt(s -> level.getBlockEntity(s.core()) instanceof RocketTankBlockEntity tank
+			? tank.fluid().getAmount() : -1).toArray();
 	}
 
-	static final int LIT_BY = FlightComputerBlockEntity.COUNTDOWN - FlightComputerBlockEntity.IGNITION + 5;
-
-	static void assertEnginesOut(GameTestHelper h, String why) {
-		for (BlockPos half : new BlockPos[] { NOZZLE, CHAMBER })
-			h.assertFalse(RocketEngineBlock.isLit(h.getBlockState(half)), why);
-		h.assertTrue(HeatSources.heatOf(h.getBlockState(NOZZLE)) == HeatLevel.COLD, "an engine out is cold");
+	static boolean lowestFullest(int[] amounts) {
+		for (int i = 0; i < amounts.length; i++)
+			if (amounts[i] < 0 || i > 0 && amounts[i] > amounts[i - 1])
+				return false;
+		return true;
 	}
 
-	/**
-	 * Broken in the count, after the engines are lit, the Flight Computer leaves none of them burning (0.46.1: they
-	 * burnt on for good, Blazing hot).
-	 */
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
-	public static void theEnginesGoOutWithTheComputerBrokenInTheCount(GameTestHelper h) {
-		build(h, true, KEROSENE, OXYGEN);
-		h.runAfterDelay(2, () -> {
-			TestPlayer player = countDown(h);
-			h.runAfterDelay(LIT_BY, () -> {
-				h.assertTrue(RocketEngineBlock.isLit(h.getBlockState(NOZZLE)), "the engine should be lit by now");
-				h.destroyBlock(COMPUTER);
-			});
-			h.runAfterDelay(LIT_BY + 20, () -> {
-				assertEnginesOut(h, "with the computer gone the engine should be out");
-				player.stopRiding();
-				h.succeed();
-			});
-		});
-	}
-
-	/**
-	 * An engine cut off from the rocket after it is lit, its tank broken out from over it, goes out as the count stops,
-	 * though it is no longer part of the rocket the computer finds (0.46.1: it burnt on for good).
-	 */
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
-	public static void anEngineCutOffInTheCountGoesOut(GameTestHelper h) {
-		build(h, true, KEROSENE, OXYGEN);
-		h.runAfterDelay(2, () -> {
-			TestPlayer player = countDown(h);
-			FlightComputerBlockEntity computer = (FlightComputerBlockEntity) h.getBlockEntity(COMPUTER);
-			h.runAfterDelay(LIT_BY, () -> {
-				h.assertTrue(RocketEngineBlock.isLit(h.getBlockState(NOZZLE)), "the engine should be lit by now");
-				h.destroyBlock(OXYGEN_TANK);
-			});
-			h.runAfterDelay(LIT_BY + 20, () -> {
-				h.assertTrue(computer.countdown() < 0, "with no engine left on it the count should stop: "
-					+ computer.countdown());
-				assertEnginesOut(h, "the engine cut off should be out");
-				player.stopRiding();
-				h.succeed();
-			});
-		});
+	/** On the moon a rocket needs no pad: there is none to build, and it flies home off the ground. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aRocketOnTheMoonNeedsNoPad(GameTestHelper h) {
+		ServerLevel moon = h.getLevel().getServer().getLevel(Moon.LEVEL);
+		h.assertTrue(moon != null, "the moon should be there");
+		BlockPos over = h.absolutePos(PAD);
+		BlockPos origin = new BlockPos(over.getX(), moon.getMaxBuildHeight() - 24, over.getZ());
+		List<BlockPos> placed = new ArrayList<>();
+		BlockPos at = origin;
+		for (RocketSectionBlock<?> block : List.of(engine(), keroseneTank(), oxygenTank(), nose())) {
+			List<BlockPos> parts = RocketSection.parts(block.kind, at);
+			for (int part = 0; part < parts.size(); part++)
+				moon.setBlock(parts.get(part), block.partState(part, HATCH), Block.UPDATE_ALL);
+			placed.addAll(parts);
+			at = at.above(block.kind.height);
+		}
+		RocketSurvey survey = RocketSurvey.of(moon, origin);
+		for (BlockPos pos : placed)
+			moon.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_MOVE_BY_PISTON);
+		h.assertTrue(survey.trip == RocketSurvey.Trip.TO_EARTH, "from the moon it flies to Earth: " + survey.trip);
+		h.assertTrue(problems(survey).equals(List.of("no_crew", "short")),
+			"empty and with nobody aboard, it should need no pad: " + problems(survey));
+		h.succeed();
 	}
 
 	/**
@@ -480,26 +928,5 @@ public class RocketTests {
 		h.assertTrue(ground.y == top && top > moon.getMinBuildHeight() + 2,
 			"it should be on the ground at y " + top + ", not at y " + ground.y);
 		h.succeed();
-	}
-
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
-	public static void engineHalvesBreakTogether(GameTestHelper h) {
-		h.setBlock(NOZZLE, ModRocket.ROCKET_ENGINE.getDefaultState());
-		h.setBlock(CHAMBER, ModRocket.ROCKET_ENGINE.getDefaultState()
-			.setValue(RocketEngineBlock.HALF, DoubleBlockHalf.UPPER));
-		h.destroyBlock(CHAMBER);
-		h.runAfterDelay(1, () -> {
-			h.assertBlockNotPresent(ModRocket.ROCKET_ENGINE.get(), NOZZLE);
-			h.assertBlockNotPresent(ModRocket.ROCKET_ENGINE.get(), CHAMBER);
-			int engines = 0;
-			for (ItemEntity item : h.getLevel().getEntitiesOfClass(ItemEntity.class,
-				new AABB(h.absolutePos(NOZZLE)).inflate(2)))
-				if (item.getItem().is(ModRocket.ROCKET_ENGINE.get().asItem()))
-					engines += item.getItem().getCount();
-			h.assertTrue(engines == 1, "breaking one half should drop one engine: " + engines);
-			h.assertTrue(HeatSources.heatOf(ModRocket.ROCKET_ENGINE.getDefaultState()) == HeatLevel.COLD,
-				"an engine that isn't burning is cold");
-			h.succeed();
-		});
 	}
 }

@@ -5137,3 +5137,125 @@ that could take long enough for the item on Earth to land first); `SawTests.gold
 that clients are told the stone skates, and `sawsOnAPistonCutWhatTheyArePushedInto` that each saw keeps its blade
 through the contraption; `CrudeOilTests.paraffinWaxAndPetroleumCokeStandInForHoneycombAndCoke` waxes Create's copper
 shingles and tiles at every stage with paraffin and honeycomb.
+
+## 67. A rocket of stacked sections (0.47.0)
+
+Taran's answers, 2026-11-29: card 1, "Sections stacked as a multiblock" (11:07 UTC, against Claude's pick of a glued
+contraption); on the cards that followed, three wide with a cabin inside the nose and a cargo section holding a double
+chest (the picks), and separate kerosene and liquid oxygen tank sections (not the pick); and "Can you make the rocket
+look cool when assembled in a way that fits Create's aesthetic?" (11:11 UTC). Pictures of the look went to Taran at
+12:40 UTC (`design/rocket-0.47.0-looks/` in the shared folder). This replaces 0.46.0's glued rocket and its Flight
+Computer; the sums, the flight and the moon stay, and cards 2 to 9 stand. Built on 0.46.1.
+
+**The sections** (`rocket/`: `RocketSection`, `RocketSectionBlock`, `RocketSectionItem`). Six blocks, each a section
+three blocks across that its item places whole: set on top of another section it sits square on it, so a rocket
+stacks straight wherever on its top it is clicked; anywhere else its middle goes where it was put; and with anything in
+the way it isn't placed and says what is ("No room for it: x y z is in the way"). Each block has a `part` property
+(`x + 3z + 9y` from the section's lowest north-west corner). Only the core, the middle of the bottom layer (the middle
+of the nose's second), draws the section, ticks and holds what it holds; every other part passes on what is asked of
+it (`RocketPartBlockEntity`), so a pipe or a funnel on any part reaches the core. Breaking any part breaks the whole
+section, which drops once: from its core for a player with an iron pickaxe or better (nothing by hand), or from the
+part broken when anything else breaks it, as a drill or an explosion does (every part's loot is the section's item, and
+the parts that go with it drop nothing). A wrench picks up the whole section from any part. The sections let light
+through, never smother anyone inside and can't be pushed.
+
+- **Launch Pad** (one block tall): a steel deck over fuel lines (`LaunchPadBlockEntity`). Pipes into any side of any part
+  fill the rocket standing on it, kerosene into its kerosene tanks and liquid oxygen into its oxygen tanks, the lowest
+  of each first, and a bucket used on it pours into them the same way; it holds nothing itself and gives nothing back,
+  and there is no line through its top. A redstone signal coming on into any part starts the count.
+- **Rocket Engine** (two tall, 1.2 t): one big engine in a body standing on four fins, which are its legs, so it lands
+  where there is no pad. 1,500 kN of thrust (0.46.0's engines gave 600 kN each), burning 182 mB of kerosene and 326 of
+  liquid oxygen a second. Lit, every part is Blazing hot and its bell glows (light 15).
+- **Rocket Kerosene Tank** and **Rocket Oxygen Tank** (two tall, 350 kg empty, 12,000 mB each; `RocketTankBlockEntity`):
+  one fuel each, taken at any part, from a pipe or a bucket.
+- **Rocket Cargo Hold** (two tall, 500 kg; `RocketCargoBlockEntity`): a double chest's 54 slots, opened from any part
+  and reached by funnels and chutes from any side. What it holds weighs 10 kg an item, flies with it, and spills where
+  it stood if it is broken.
+- **Rocket Nose** (five tall, 1 t; `RocketNoseBlockEntity`, `RocketSeat`): a cabin with three seats side by side under a
+  copper cone, its hatch facing the way it was placed. It does 0.46.0's Flight Computer's work.
+
+**The stack** (`RocketStack`, `RocketSurvey`). A rocket is the sections stacked square on one another, found from any
+part: bottom up, the engine, its tanks in any order, any holds and the nose, standing on a pad on Earth (on the moon
+there is none to build, and none is needed). Goggles on any part show the rocket's sums from its nose, or, on a stack
+with no nose yet, what that section holds. The nose sizes up its rocket every two seconds while anyone is within 32
+blocks of it. What stops a launch: no engine at the bottom, no nose on top, a section out of place (the first one out
+of order, named, with where it is; one missing has its own reason, so a nose straight on an engine is short of tanks,
+not out of place), no kerosene or no oxygen tank, no pad under it on Earth, nobody aboard (a player has to sit in the
+nose), something overhead, too heavy to lift, short of fuel for the trip, or a landing too hard. Two warnings don't
+stop it: 1,000 mB or more of one fuel left unburnt for want of the other, and, going out, too little left to come home.
+0.46.0's "an engine firing into the rocket" and "aluminium beside an engine" are gone: the engine is always at the
+bottom, over the pad, and the sections aren't Create parts that melt.
+
+**The sums** (`RocketPlan`). Sections weigh what they are made of, empty: the engine 1,200 kg, a tank 350, a hold 500
+and the nose 1,000; fuel weighs its density (0.800 and 1.141 kg a litre), an item in a hold 10 kg and a rider 100.
+0.46.0's block-by-block weights (`RocketMass` and `data/mcremix/rocket_mass`) are gone. A tank holds 12,000 mB, about
+what one three blocks across and two tall really would, so the trip is scaled down again to let a rocket of five tanks
+go there and back: 4,500 m/s to the moon (0.46.0: 6,000) and 1,200 home (1,500). The engine burns 2.56 parts of oxygen
+to one of kerosene by mass, 1.8 to one by volume, so about two oxygen tanks burn with each kerosene tank (Taran's card).
+The default rocket in the Ponder scene and the tests, an engine, two kerosene tanks, three of oxygen, a hold and the
+nose (64.7 t full with one aboard), reaches the moon with about 6,000 mB of kerosene and 3,800 of oxygen left, which
+takes it home; it carries about 3,900 mB of kerosene it can't burn. One engine lifts up to 139 t off Earth.
+
+**Launching.** Using any part of the rocket from outside takes you aboard, to the first free seat (or "Every seat is
+taken"), unless it is a bucket or another fluid container used on a tank or the pad, which pours in or fills up there;
+from a seat, using it starts the ten second count; during the count anyone using any part of it, the pad included,
+holds it. A redstone signal into the pad starts the count too, if someone sits in the nose. The nose checks the rocket
+again twice a second and stops at the first thing wrong, lights the engine at three, and at zero lifts the whole stack
+but its pad as one contraption (`RocketContraption`), its crew taken from their seats in the nose to the same seats
+aloft. An engine lit by a count that stops goes out, the nose broken or the engine cut off from it.
+
+**The flight** (`RocketEntity`) flies as 0.46.0's did, but for its fuel: what the tanks hold goes up as two sums,
+kerosene and oxygen, burnt as it flies, and what is left is put back in the tanks as it lands, the lowest of each kept
+fullest. It comes down standing on its fins, whole, its hold's goods with it and its crew seated again in the nose,
+since Create seats nobody outside its own seats when a contraption comes apart. Riders sit 5/16 of a block lower than
+Create seats them, on the ground and in flight, so their eyes are under the cabin's ceiling.
+
+**The look** (`tools/gen_rocket_looks.py`, Taran's ask). Octagonal bodies 46 px across, each drawn by its core, with a
+riveted brass band at its foot: copper kerosene tanks, aluminium oxygen tanks, a navy cargo hold, and a dark iron engine
+bay over a stepped steel bell that glows when lit. Four swept copper fins edged in brass stand round the engine, each
+drawn by the middle part of its side (one model turned four ways). A copper fuel line clamped in brass runs up the
+north-east flat of the engine and the tanks. The nose is a cabin with portholes and a brass-wheeled hatch under a cone
+of copper shingles in 4 px steps with a brass tip; part 31 draws the cone's top, since a model reaches only a block
+past the one it is drawn for. The pad is a riveted steel deck. Each item is its section scaled to fit, and each part's
+shape is its share of the octagon, the fins' feet, the bell or the cone's steps.
+
+**Recipes**, all on Mechanical Crafters: the pad from steel plates, fluid pipes and andesite casing; the engine from a
+spark plug, two mechanical pumps and copper, titanium and steel plates; the kerosene tank from brass and copper plates
+round a fluid tank; the oxygen tank from brass and aluminium plates round an aluminium fluid tank; the hold from steel
+and brass plates round two chests; the nose from Power Grid's CRT and integrated circuit, two glass panes, three
+Create seats and brass and copper plates.
+
+**Ponder and quests.** The Ponder scene, "Flying to the moon" (`RocketScenes`, on every section), stacks a rocket on its
+pad section by section, pipes in its fuel, reads its goggles, boards it and launches it. The Moon chapter gains Fuel
+Tanks and Launch Pad, and the Flight Computer's quest is now the Rocket Nose's: Liquid Oxygen, Rocket Engine, Fuel
+Tanks, Rocket Nose, Launch Pad, Bring Air, To the Moon, Moon Rock and The Way Home, 151 quests in all (book
+`23b1b1aecee28fe8`).
+
+**Old worlds.** A 0.46.0 rocket's Rocket Engines and Flight Computer load as nothing. Every world so far is a test world
+(Taran, 2026-11-28), so nothing carries them over.
+
+**Known gaps.** One engine and one stage: a second engine anywhere in the stack is out of place. The rocket flies
+straight up and down, and nothing between Earth and the moon is simulated. A rocket landing where something was built
+since it left sets down on top of it. Nothing on the moon makes fuel.
+
+**Review.** One round over the new code, three finds, each fixed with a test. The hold's chest screen took nothing:
+Forge's `RecipeWrapper`, which it was shown through, has a stack limit of 0, so a slot took no item and a shift-click
+into it went round for ever, and it marked nothing changed; the hold now shows its items with a limit of 64 and marks
+itself changed when one is taken. A bucket, or any fluid container, used on a tank or the pad boarded the rocket; now
+it pours in or fills up there, and boards no one. And the room check for placing a section tested every block it
+fills with the shape of its first part; it tests each part's own now, so only a mob inside the section's shape keeps
+it out. In a dev client the Ponder scene played through, but the rocket's top and the notes on the nose sat off the top
+of the screen, so it is drawn smaller and lower (`scaleSceneView(0.35f)`, `setSceneOffsetY(-4)`).
+
+**Tests** (`RocketTests`, 18, replacing 0.46.0's 12): the sums both ways, the forecast and the lift limits; a rocket
+found from a pad part, a tank's corner and the nose's tip, sized up the same as its forecast; what stops it, with the
+section out of place named; too heavy and blocked; sections placed whole and square, kept out by a block in the way
+or a mob in their shape and not by one in the air beside the cone; any part broken dropping the section once, by
+pickaxe, by anything else and not by hand, a hold spilling; the hold's chest screen; the pad filling the lowest tank
+of each fuel first, refusing water and giving nothing back; a bucket pouring in at a tank or the pad; fuel carried up
+and burnt all or nothing; the count from a seat, a fourth player told every seat is taken, a hold, the engine lit at
+three and the stack lifted off its pad with its pilot aboard; redstone into the pad, held by a click on the pad; the
+engine put out by the nose broken or the engine cut off in the count; a whole flight to the moon, landing at y 86, 24 s
+after lift-off, with 6,058 mB of kerosene and 3,796 of liquid oxygen left in its tanks, the lowest kept fullest, its
+husk crew seated, its diamonds in the hold and a stowaway with no seat set down beside it; a rocket on the moon needing no pad; and
+the ground beside an arriving rocket found unloaded.
