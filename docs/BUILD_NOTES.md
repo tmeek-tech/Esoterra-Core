@@ -5555,3 +5555,92 @@ weathering test in `PatinaTests` no longer takes the furnace. 599 of 599 plain, 
 Known gaps: a schematic mirrored left to right puts the furnace's blocks back wrongly (turned, it is right); new
 electrodes reach half a block above the furnace's top, and over two blocks above it while it pours, where nothing
 collides with them and they are drawn through any block in the way.
+
+## 72. Pipe streams (0.50.0)
+
+Taran, 2026-11-29 18:16 UTC: "Can you make fluid flowing out of an open pipe splash dramatically in an arc or a fountain
+and place the fluid source block where the stream lands? If it lands in water then have it change the water color to the
+fluid's color." Three cards went to Taran with it (how far a stream is thrown, how the colour behaves in water, what it
+does to mobs in it); none is answered yet, so this is built on Claude's pick for each (`pipe-spray-cards.md` in project
+memory). Glass pipes are being taken out in another thread, so nothing here is made for them.
+
+**The stream** (`PipeStreams`, `OpenEndStream`, `OpenEndedPipeMixin`, `OpenEndFluidHandlerMixin`). Create's open pipe
+end keeps a 1,000 mB tank and lets a bucket out into the block in front each time it fills. A liquid with a block now
+leaves as a stream instead, when the block in front could be filled (air, grass, running fluid; a waterloggable block
+stays Create's): the end's `provideFluidToSpace` is answered by `OpenEndStream.provide`, which lands the bucket where
+the stream does. How hard it is thrown is how hard Create's network pushes it: the amount it offers the end each tick,
+read from the network's asking pass, since right after each bucket the end takes a single mB, and a potion only ever
+one. The flow sets the height a fountain would reach, 8 blocks at 128 mB a tick (`HEIGHT_PER_FLOW`), up to 32, and the
+speed is what reaching that height takes at real gravity, 9.81 m/s² at 20 ticks a second. The path is followed in
+quarter-block steps from just outside the middle of the end (for PVC, the middle of its end against its face) with
+`Level.clip`, colliders and any fluid, until it meets something or flies 240 ticks; out of loaded ground it backs up.
+Sideways and down it is one path; up it is eight, round the compass from north, falling back 1 block from the pipe for a
+low fountain and up to 3 for the highest, and each bucket goes the next way round. The paths are kept 10 ticks, and
+worked out again after each landing. The end works its paths out at the rate it last told the players near, so the
+stream they see lands where its fluid does; it tells them at once when the flow starts or stops, and when it changes by
+more than a twelfth at most every half second, in the pipe's own sync (`McRemixStream` in the open end's NBT).
+
+**Landing** (`PipeStreams.land`). Into a liquid of its own, it fills the pool: a breadth-first look through the pool's
+sources, down before sideways, puts a source in the first running fluid or open edge it finds, so holes fill first and
+the pool grows outward, a small pool with no room rises (into the layer above, if it has risen already), and past 64
+sources (a lake or the sea) it is taken in. Onto a block it runs down from the face it hit to rest on what is under it
+(on top, if it grazed a corner), washing away grass and the like, which drop. Into another liquid, Create's
+`PipeCollisionEvent.Spill` decides what it makes, as Create's spills do: lava into water makes stone, into running water
+cobblestone, and into Create's honey or chocolate limestone or scoria. With nothing made it lies on top. Into water:
+molten metal (`MoltenMetal`) sinks to the bottom and sets as rough metal; liquid air and nitrogen freeze the block they
+land in to ice; anything else colours the water. Water boils away in the Nether and Create's
+`pipesPlaceFluidSourceBlocks` off lets nothing be placed, as with Create's own ends. A simulated landing is checked at
+most every 10 ticks; with nowhere to go the end backs up.
+
+**Coloured water** (`WaterTints`, `TintNetwork`, `StreamEvents`). Kept for each dimension with the world
+(`mcremix_water_tints`): for each block of coloured water, up to two liquids and how many buckets of each. A bucket
+landing adds itself to the block it lands in, and every half second each block still changing passes 12% of the
+difference to each watery neighbour, of each liquid, every pair worked out once from how things stood, so nothing is
+made or lost; plain water next to coloured is looked at and taken in. A closed pond ends up evenly coloured and stays
+so; in a lake or the sea it thins until under a thousandth of a bucket, and is gone. A block settles once it changes by
+less than a ten-thousandth, until something near changes or the next look over everything every 30 s, which also drops
+the colour of blocks no longer water. At most 16,384 blocks are kept for each dimension. Players are told a chunk at a
+time, all its coloured water at once, when they start to see it and each second something they would see changed:
+strength as `1 - e^(-18.7 x)` for x buckets (a bucket in 27 blocks shows half), to a 64th, and the second liquid's share
+to a 32nd.
+
+**Drawn** (`client.fluids`). `PipeConnectionStreamMixin` keeps Create's drops at the end and its splash on the rim away
+from an end throwing a stream, and has `PipeStreamsClient` draw it instead: along each path, in the liquid's own flowing
+texture running down it as fast as it goes, as wide as the pipe's bore (3 px each side, 2 for brass, 1.25 for PVC,
+thinner at low flow, a fountain's eight half as wide), thinning to 0.6 as it falls faster, a lighter glossy core down
+the middle on its near side, and spreading where it lands. Drops break off its far two thirds, more the harder it is
+thrown, and where it lands it throws drops of itself back, white water into a liquid, sparks from lava, and is heard.
+`TintedWater` wraps Forge's client extension for water (`FluidTypeAccessor` sets it): water the server says is coloured
+is drawn in that colour, mixed into the biome's water colour by its strength, and the fog under it follows. The colour
+is worked out on the client (`FluidColours`): the average of the liquid's still texture as tinted, brightened by as much
+as water's own grey texture darkens what it is drawn in. Ponder scenes and schematics are left alone. `pipeStreams` and
+`waterTints` in the server config's `fluids` section turn each off.
+
+**In a dev client** the first fountain looked like four wire loops and the jets faint; it was given eight ways, a
+thicker, more opaque stream with the glossy core, and the drops and splashes. A fountain also flickered to a dribble:
+the end measured what went in each tick, and in the tick after each bucket Create pours a single mB, which the end told
+the players as the flow. It now reads the push from Create's asking pass.
+
+**Review** (one round). It found a fountain shoving a mob standing over it once for each of its eight ways, enough to
+lift it, fixed to once; a stream grazing a corner finding the block beside the face it hit filled and backing up, fixed
+to land on top; and colour shared into a block of water gone that step, from a neighbour worked out first, and kept
+there, fixed by dropping what is no longer water before any is shared. The test written for the fountain's flicker found
+a stream stalling once its pond had filled a layer: a bucket landing in the full first layer, with the pond already
+risen over that spot, found no room and the pipe backed up for half a second at a time. It goes into the layer above
+now, and an end with nowhere to land looks again every 4 ticks rather than 10.
+
+**Tests** (`PipeStreamTests`, 12 new). At 64 RPM a stream from 2.5 blocks up lands 4.5 blocks out and at 128 RPM 6.3,
+with nothing poured just in front of the end; at 128 RPM it is thrown at 64 mB a tick through every bucket for 240
+ticks; a fountain falls back north, east, south and west of its pipe with nothing on top; a bucket landing in a full
+first layer under a risen pond goes into the layer above, one grazing a corner lands on top of what it hit, and a lake
+takes in what lands in it while the pipe keeps pouring; honey colours a pond, two buckets of it spread through twelve
+blocks or more and no honey set down; lava makes stone in water; molten zinc sinks and sets on the bottom; a burning pig
+in a stream is put out and shoved, and a pig over a fountain is shoved up once, not lifted; colour spreads up and out
+through a closed pond, water gone loses its colour, 300 steps keep it all within 0.005 bucket and even within 10%, none
+gets into glass or air, and it is kept with the world. 611 of 611 plain, 618 of 618 with companions and 611 of 611 with
+FTB Quests.
+
+Known gaps: a stream passes through mobs and players, which it shoves but doesn't stop; colour in water that goes is
+dropped within half a minute rather than at once; past 16,384 coloured blocks in a dimension, colour spreading into more
+water is lost; three liquids in one block keep the two strongest; shaders and Embeddium may draw water their own way and
+not show its colour; Ponder scenes draw Create's own drops, not the stream.
