@@ -80,9 +80,9 @@ def look_tag(tag, title, icon):
 	return {'type': 'observation', 'observe_type': 1, 'to_observe': tag, 'timer': Long(10), 'title': title, 'icon': icon}
 
 
-def look_entity(entity, title, icon):
-	"""An observation task: look at an entity of this type."""
-	return {'type': 'observation', 'observe_type': 5, 'to_observe': entity, 'timer': Long(10), 'title': title, 'icon': icon}
+def stat(stat, value, title, icon):
+	"""A statistic task: one of the game's own counts (Stats.CUSTOM) reaching a value."""
+	return {'type': 'stat', 'stat': stat, 'value': value, 'title': title, 'icon': icon}
 
 
 def structure(tag, title, icon):
@@ -1054,7 +1054,7 @@ c.q('drive', 3, 0, 'Off-Roader', 'Built where it stands', [
 	"It drives as a real one does: it leans into corners, slides on ice and crawls up hills a block at a time. "
 	"Hit something hard and you'll feel it, and so will any mob in the way.",
 	"@Ponder: any part of the car.",
-], [look_entity('mcremix:offroader', 'Build an Off-Roader', 'mcremix:offroader_chassis')],
+], [stat('mcremix:offroader_one_cm', 10000, 'Drive 100 m', 'mcremix:offroader_chassis')],
 	deps=['wheel', 'chassis', 'engine', 'body'], **MILESTONE)
 
 

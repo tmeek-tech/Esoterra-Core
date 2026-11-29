@@ -209,7 +209,8 @@ public class CarScenes {
 			.text("It drips into what stands under it, a millibucket a second. Basins and tanks catch it")
 			.pointAt(util.vector().blockSurface(basin, Direction.WEST))
 			.placeNearTarget();
-		for (int mb = 50; mb <= 250; mb += 50) {
+		// a quarter hour's drip, sped up; a low layer would hide behind the basin's near wall from up here
+		for (int mb = 200; mb <= 1000; mb += 200) {
 			ElectrolysisScenes.setBasin(scene, basin, Chemical.LATEX.stack(mb), FluidStack.EMPTY);
 			scene.idle(20);
 		}
@@ -219,7 +220,7 @@ public class CarScenes {
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
 			.text("Only living trees bleed: a trunk topped with leaves that grew there. Logs and leaves you've placed won't do")
-			.pointAt(util.vector().topOf(util.grid().at(2, 6, 2)))
+			.pointAt(util.vector().blockSurface(util.grid().at(2, 5, 2), Direction.WEST))
 			.placeNearTarget();
 		scene.idle(100);
 

@@ -118,6 +118,7 @@ public class McRemix {
 			CreosoteBlocks.setup();
 			RottedWood.setup();
 			ModAir.setup();
+			ModCar.setup();
 			QuestBook.install();
 		}));
 		modBus.addListener(Colours::fillTabs);

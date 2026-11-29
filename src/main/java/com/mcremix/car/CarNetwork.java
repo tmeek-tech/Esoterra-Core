@@ -40,9 +40,12 @@ public final class CarNetwork {
 			.add();
 	}
 
-	/** Where the car is, how it moves and what its wheels and engine are doing, after the tick its driver stepped. */
+	/**
+	 * Where the car is, how it moves and what its wheels and engine are doing, after the tick its driver stepped; and
+	 * how many times the server had put it right by then.
+	 */
 	public static final class DriveState {
-		public int id;
+		public int id, correction;
 		public double x, y, z;
 		public float qx, qy, qz, qw, vx, vy, vz, sx, sy, sz;
 		public float steer, rpm, burnt, jolt, impact, traction, throttle, brake;
@@ -52,6 +55,7 @@ public final class CarNetwork {
 
 		public void write(FriendlyByteBuf buf) {
 			buf.writeVarInt(id);
+			buf.writeVarInt(correction);
 			buf.writeDouble(x);
 			buf.writeDouble(y);
 			buf.writeDouble(z);
@@ -69,6 +73,7 @@ public final class CarNetwork {
 		public static DriveState read(FriendlyByteBuf buf) {
 			DriveState s = new DriveState();
 			s.id = buf.readVarInt();
+			s.correction = buf.readVarInt();
 			s.x = buf.readDouble();
 			s.y = buf.readDouble();
 			s.z = buf.readDouble();

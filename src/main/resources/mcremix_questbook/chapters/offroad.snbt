@@ -165,11 +165,10 @@
 				{
 					icon: "mcremix:offroader_chassis"
 					id: "2804E1C4E75D5FB7"
-					observe_type: 5
-					timer: 10L
-					title: "Build an Off-Roader"
-					to_observe: "mcremix:offroader"
-					type: "observation"
+					stat: "mcremix:offroader_one_cm"
+					title: "Drive 100 m"
+					type: "stat"
+					value: 10000
 				}
 			]
 			title: "Off-Roader"

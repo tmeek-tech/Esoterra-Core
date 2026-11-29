@@ -138,6 +138,12 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<Float> DATA_FUEL_POWER = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.FLOAT);
+	/**
+	 * How many times the server has put the car back in its driver's game. The driver's game sends it with where the car
+	 * went, so the server knows what was sent before the driver's game was put right.
+	 */
+	private static final EntityDataAccessor<Integer> DATA_CORRECTION = SynchedEntityData.defineId(OffRoader.class,
+		EntityDataSerializers.INT);
 	/** Who sits in each seat, by entity id: -1 for no one. */
 	@SuppressWarnings("unchecked")
 	private static final EntityDataAccessor<Integer>[] DATA_RIDER = new EntityDataAccessor[SEATS];
@@ -220,6 +226,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		entityData.define(DATA_GEAR, 1);
 		entityData.define(DATA_FUEL, 0f);
 		entityData.define(DATA_FUEL_POWER, 1f);
+		entityData.define(DATA_CORRECTION, 0);
 		for (EntityDataAccessor<Integer> rider : DATA_RIDER)
 			entityData.define(rider, -1);
 	}
@@ -481,25 +488,13 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	}
 
 	private void tickServer() {
-		// moved from outside since last tick (summoned, teleported): the physics starts again from there
-		boolean moved = sim.body.pos.distanceSquared(getX(), getY(), getZ()) > 1e-6;
-		if (moved) {
-			sim.body.pos.set(getX(), getY(), getZ());
-			sim.body.vel.zero();
-			sim.body.spin.zero();
-			sim.body.updateFrame();
-			for (Wheel w : sim.wheels)
-				w.held = Double.NaN;
-			sim.wake();
-		}
+		resync();
 		// a rider forced in with no seat to sit in gets out again
 		for (Entity rider : getPassengers())
 			if (seated(rider) < 0)
 				rider.stopRiding();
 		fit();
 		Player driver = driver();
-		if (moved && driver instanceof ServerPlayer player)
-			correct(player);
 		driveBudget = Math.min(DRIVE_BUDGET, driveBudget + DRIVE_REACH);
 		sim.driver = driver != null || testDriving;
 		sim.parked = !sim.driver;
@@ -588,7 +583,8 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	 * and jolted no harder than its speed changed. Asked to go further, it puts the car back in the driver's game.
 	 */
 	public void acceptDrive(CarNetwork.DriveState s) {
-		if (!s.sane())
+		// sent before its game was put right, or moved by the server since: not taken
+		if (!s.sane() || s.correction != entityData.get(DATA_CORRECTION) || resync())
 			return;
 		double moved = Math.sqrt(sim.body.pos.distanceSquared(s.x, s.y, s.z));
 		if (moved > driveBudget) {
@@ -598,6 +594,12 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		}
 		driveBudget -= moved;
 		lastDrive = tickCount;
+		if (driver() instanceof ServerPlayer player) {
+			double dx = s.x - sim.body.pos.x, dz = s.z - sim.body.pos.z;
+			int cm = (int) Math.round(Math.sqrt(dx * dx + dz * dz) * 100);
+			if (cm > 0)
+				player.awardStat(ModCar.DRIVEN.get(), cm);
+		}
 		Vector3d before = new Vector3d(sim.body.vel);
 		Vector3d vel = new Vector3d(s.vx, s.vy, s.vz);
 		if (vel.length() > MAX_SPEED)
@@ -639,9 +641,29 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		pose();
 	}
 
+	/**
+	 * If it was moved from outside since the physics last moved it (summoned, teleported), the physics starts again from
+	 * there, and its driver's game is told.
+	 */
+	private boolean resync() {
+		if (sim.body.pos.distanceSquared(getX(), getY(), getZ()) <= 1e-6)
+			return false;
+		sim.body.pos.set(getX(), getY(), getZ());
+		sim.body.vel.zero();
+		sim.body.spin.zero();
+		sim.body.updateFrame();
+		for (Wheel w : sim.wheels)
+			w.held = Double.NaN;
+		sim.wake();
+		if (driver() instanceof ServerPlayer player)
+			correct(player);
+		return true;
+	}
+
 	/** Puts the car back where the server has it, in its driver's game. */
 	private void correct(ServerPlayer driver) {
 		lastCorrection = tickCount;
+		entityData.set(DATA_CORRECTION, entityData.get(DATA_CORRECTION) + 1);
 		CarNetwork.Correction c = new CarNetwork.Correction();
 		c.id = getId();
 		c.x = sim.body.pos.x;
@@ -818,6 +840,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	private CarNetwork.DriveState state() {
 		CarNetwork.DriveState s = new CarNetwork.DriveState();
 		s.id = getId();
+		s.correction = entityData.get(DATA_CORRECTION);
 		s.x = sim.body.pos.x;
 		s.y = sim.body.pos.y;
 		s.z = sim.body.pos.z;

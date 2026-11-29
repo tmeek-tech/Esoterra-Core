@@ -46,6 +46,7 @@ public class QuestBookTests {
 	private static final Pattern OBSERVE_TYPE = Pattern.compile("^\\s*observe_type: (\\d+)$", Pattern.MULTILINE);
 	private static final Pattern TO_OBSERVE = Pattern.compile("^\\s*to_observe: \"([^\"]+)\"$", Pattern.MULTILINE);
 	private static final Pattern STRUCTURE = Pattern.compile("^\\s*structure: \"#([^\"]+)\"$", Pattern.MULTILINE);
+	private static final Pattern STAT = Pattern.compile("^\\s*stat: \"([^\"]+)\"$", Pattern.MULTILINE);
 	private static final Pattern DIMENSION = Pattern.compile("^\\s*dimension: \"([^\"]+)\"$", Pattern.MULTILINE);
 	private static final Pattern ID = Pattern.compile("^\\s*id: \"([0-9A-F]{16})\"$", Pattern.MULTILINE);
 	private static final Pattern DEPENDENCIES = Pattern.compile("dependencies: \\[([^\\]]*)\\]");
@@ -61,8 +62,9 @@ public class QuestBookTests {
 
 	/**
 	 * Every item a quest asks for or shows exists, every block state a quest looks for parses against its block, every
-	 * block tag it looks for has blocks in it, the structure tag the ruins quest wants exists, every dimension a quest
-	 * sends you to is in the game (the moon's), and every quest a quest waits on is in the book.
+	 * block tag it looks for has blocks in it, every stat it counts is one the game keeps (the off-roader's distance),
+	 * the structure tag the ruins quest wants exists, every dimension a quest sends you to is in the game (the moon's),
+	 * and every quest a quest waits on is in the book.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void questBookNamesThingsThatExist(GameTestHelper h) throws IOException {
@@ -82,12 +84,7 @@ public class QuestBookTests {
 			h.assertTrue(types.size() == targets.size(), name + " should give each observation one thing to look at");
 			for (int i = 0; i < types.size(); i++, observations++) {
 				String target = targets.get(i);
-				if (types.get(i).equals("5")) {
-					// an entity type: the off-roader's quest (0.48.0) looks at a car
-					ResourceLocation id = ResourceLocation.tryParse(target);
-					h.assertTrue(id != null && ForgeRegistries.ENTITY_TYPES.containsKey(id),
-						name + " looks for an entity that doesn't exist: " + target);
-				} else if (target.startsWith("#")) {
+				if (target.startsWith("#")) {
 					h.assertTrue(types.get(i).equals("1"), name + " should look for " + target + " as a block tag");
 					var tag = BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK, new ResourceLocation(target.substring(1))));
 					h.assertTrue(tag.isPresent() && tag.get().size() > 0, name + " looks for an empty block tag: " + target);
@@ -99,6 +96,11 @@ public class QuestBookTests {
 						throw new AssertionError(name + " looks for a block state that can't be: " + target + " (" + e.getMessage() + ")");
 					}
 				}
+			}
+			for (String stat : all(STAT, text)) {
+				ResourceLocation id = ResourceLocation.tryParse(stat);
+				h.assertTrue(id != null && BuiltInRegistries.CUSTOM_STAT.containsKey(id),
+					name + " counts a stat the game doesn't keep: " + stat);
 			}
 			for (String structure : all(STRUCTURE, text)) {
 				var tag = h.getLevel().registryAccess().registryOrThrow(Registries.STRUCTURE)

@@ -17,7 +17,10 @@ import com.tterrag.registrate.util.entry.ItemEntry;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.stats.StatFormatter;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -37,11 +40,17 @@ import net.minecraftforge.registries.RegistryObject;
  */
 public class ModCar {
 	private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, McRemix.ID);
+	private static final DeferredRegister<ResourceLocation> STATS = DeferredRegister.create(Registries.CUSTOM_STAT,
+		McRemix.ID);
 
 	/** The engine's two loops, low and high, crossfaded by its speed, and the starter's turn as it fires. */
 	public static final RegistryObject<SoundEvent> ENGINE_LOW = sound("offroader.engine_low");
 	public static final RegistryObject<SoundEvent> ENGINE_HIGH = sound("offroader.engine_high");
 	public static final RegistryObject<SoundEvent> ENGINE_START = sound("offroader.engine_start");
+
+	/** How far a player has driven one, counted as vanilla counts a boat's: the milestone quest asks for 100 m. */
+	public static final RegistryObject<ResourceLocation> DRIVEN = STATS.register("offroader_one_cm",
+		() -> McRemix.asResource("offroader_one_cm"));
 
 	/** Thrown about in a crash, and run down by a car. */
 	public static final ResourceKey<DamageType> CRASH = ResourceKey.create(Registries.DAMAGE_TYPE,
@@ -114,5 +123,11 @@ public class ModCar {
 
 	public static void register(IEventBus modBus) {
 		SOUNDS.register(modBus);
+		STATS.register(modBus);
+	}
+
+	/** Shows the distance stat in metres and kilometres, as vanilla's own distances are. */
+	public static void setup() {
+		Stats.CUSTOM.get(DRIVEN.get(), StatFormatter.DISTANCE);
 	}
 }

@@ -20,6 +20,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -280,6 +281,8 @@ public class CarTests {
 		h.runAfterDelay(25, () -> {
 			h.assertTrue(Math.abs(car.getZ() - startZ - 10) < 0.01, "the server didn't follow: " + (car.getZ() - startZ));
 			h.assertTrue(car.tankFuel() < 2000, "it burnt nothing");
+			int cm = driver.stats.getOrDefault(Stats.CUSTOM.get(ModCar.DRIVEN.get()), 0);
+			h.assertTrue(Math.abs(cm - 1000) <= 20, "its driver wasn't counted 10 m driven: " + cm + " cm");
 			// a hundred metres in a tick is further than it goes
 			double z = car.getZ();
 			car.acceptDrive(drivenOn(car, 100, 10, 0));

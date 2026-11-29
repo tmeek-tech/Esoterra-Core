@@ -417,5 +417,6 @@ def lang():
         'death.attack.mcremix.car_crash.player': '%1$s crashed while fighting %2$s',
         'death.attack.mcremix.run_over': '%1$s was run over by %2$s',
         'death.attack.mcremix.run_over.item': '%1$s was run over by %2$s using %3$s',
+        'stat.mcremix.offroader_one_cm': 'Distance by Off-Roader',
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))
