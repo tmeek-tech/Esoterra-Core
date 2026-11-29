@@ -155,6 +155,22 @@ public class FormulaTests {
 			h.assertTrue(formula != null && formula.isElement() && formula.formula().equals(symbol),
 				item + " should show " + symbol + " alone, not " + (formula == null ? "nothing" : formula.formula()));
 		});
+		// tin and lead (0.45.0), and native copper (0.42.0), which went without until 0.46.1
+		Map.of("tin_ingot", "Sn", "tin_block", "Sn", "molten_tin_bucket", "Sn", "lead_sheet", "Pb", "lead_nugget", "Pb",
+			"molten_lead_bucket", "Pb", "native_copper", "Cu").forEach((id, symbol) -> {
+				StructuralFormula formula = index.of(new ItemStack(ForgeRegistries.ITEMS.getValue(McRemix.asResource(id))));
+				h.assertTrue(formula != null && formula.isElement() && formula.formula().equals(symbol),
+					id + " should show " + symbol + " alone, not " + (formula == null ? "nothing" : formula.formula()));
+			});
+		// and the ores' minerals show theirs, as rutile always has (0.46.1)
+		Map<String, String> minerals = new java.util.TreeMap<>(Map.of("hematite", "Fe2O3", "magnetite", "Fe3O4",
+			"pyrite", "FeS2", "chalcopyrite", "CuFeS2", "malachite", "Cu2CO3(OH)2", "sphalerite", "ZnS", "ilmenite",
+			"FeTiO3", "cassiterite", "SnO2", "galena", "PbS", "litharge", "PbO"));
+		minerals.forEach((id, written) -> {
+			StructuralFormula formula = index.of(new ItemStack(ForgeRegistries.ITEMS.getValue(McRemix.asResource(id))));
+			h.assertTrue(formula != null && formula.formula().equals(written),
+				id + " should show " + written + ", not " + (formula == null ? "nothing" : formula.formula()));
+		});
 		h.succeed();
 	}
 }

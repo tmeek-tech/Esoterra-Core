@@ -36,6 +36,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -360,6 +361,35 @@ public class TitaniumTests {
 			h.assertItemEntityCountIs(ModItems.TITANIUM_DIOXIDE.get(), gearbox, 2, TitaniumBurning.powderFrom(570));
 			h.assertItemEntityPresent(ModItems.TITANIUM_DIOXIDE.get(), encased, 2);
 			h.assertItemEntityPresent(ModItems.TITANIUM_DIOXIDE.get(), bracketed, 2);
+		});
+	}
+
+	/**
+	 * A titanium bracket wrenched off its shaft as it flares comes back whole and leaves nothing to burn: the steel shaft,
+	 * held by the gearbox beyond it, stops flaring and turns on, and no powder is left. Until 0.46.1 the shaft flared on
+	 * and crumbled into titanium dioxide with no titanium in it.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void aTitaniumBracketWrenchedOffAsItFlaresLeavesNothingToBurn(GameTestHelper h) {
+		BlockPos shaft = p(3, 2, 4);
+		GT.motor(h, shaft.west(), Direction.EAST, 256);
+		GearboxTests.gearbox(h, shaft.east(), part("steel_gearbox"), Axis.Y);
+		GT.bracketedX(h, shaft, part("steel_shaft"), part("titanium_bracket"));
+		h.runAtTickTime(5, () -> {
+			// as when it has just burst into flame
+			CompoundTag flaring = new CompoundTag();
+			flaring.putInt("Burning", 20);
+			FrictionHeatTests.heat(h, shaft).read(flaring, false);
+			h.assertTrue(FrictionHeatTests.heat(h, shaft).burning(), "the bracket should be flaring");
+			GT.click(h, GT.player(h, p(3, 2, 7)), shaft, Direction.UP, .5, AllItems.WRENCH.asStack());
+			h.assertTrue(GT.bracketOn(h, shaft) == null, "a wrench should take the bracket off");
+		});
+		h.runAtTickTime(8, () -> h.assertFalse(FrictionHeatTests.heat(h, shaft).burning(),
+			"with no titanium on it any more, the shaft should stop flaring"));
+		h.runAtTickTime(40, () -> {
+			GT.assertIs(h, shaft, part("steel_shaft"));
+			h.assertItemEntityNotPresent(ModItems.TITANIUM_DIOXIDE.get(), shaft, 3);
+			h.succeed();
 		});
 	}
 

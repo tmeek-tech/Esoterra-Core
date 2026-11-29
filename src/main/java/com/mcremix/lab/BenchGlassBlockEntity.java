@@ -149,7 +149,8 @@ public abstract class BenchGlassBlockEntity extends SmartBlockEntity implements 
 			job = "cracked";
 		else
 			job = work();
-		if (!job.equals(before) || heat != heatBefore)
+		// and once a second while it works, so goggles follow its progress (0.46.1: they stood still)
+		if (!job.equals(before) || heat != heatBefore || "working".equals(job) && level.getGameTime() % 20 == 0)
 			syncQueued = true;
 		if (syncQueued && level.getGameTime() % 5 == 0) {
 			syncQueued = false;

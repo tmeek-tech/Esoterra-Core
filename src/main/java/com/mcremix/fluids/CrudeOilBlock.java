@@ -23,9 +23,9 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Crude oil standing in the world (the distillation design, stage 3; Taran: sticky and flammable). It slows you and mobs
  * as a cobweb does, and it burns: it counts as a burning block to fire, so fire beside it lights the air over it and
- * eats into it, a block at a time, and a spill once lit burns itself out. Lava touching it sets it alight
- * ({@code ModFluids.registerInteractions}), and so does anything on fire wading into it. It never puts out what is
- * alight in it.
+ * eats into it, a block at a time, and a spill once lit burns itself out. Lava or molten metal touching it sets it
+ * alight, beside it or under it ({@code ModFluids.registerInteractions}), and so does anything on fire wading into it.
+ * It never puts out what is alight in it.
  */
 public class CrudeOilBlock extends LiquidBlock {
 	/** How much it slows what is in it, across and up: a cobweb's across, a little freer up, to climb out of a spill. */
@@ -82,10 +82,10 @@ public class CrudeOilBlock extends LiquidBlock {
 				pos.getY() + 1.6, pos.getZ() + random.nextDouble(), 0, 0.07, 0);
 	}
 
-	/** Lava that meets crude oil sets it alight where they touch. */
+	/** Lava that meets crude oil sets it alight where they touch, and so does molten metal, hotter still. */
 	public static boolean meetsLava(Level level, BlockPos relative) {
 		FluidState fluid = level.getFluidState(relative);
-		return fluid.is(Fluids.LAVA) || fluid.is(Fluids.FLOWING_LAVA);
+		return fluid.is(Fluids.LAVA) || fluid.is(Fluids.FLOWING_LAVA) || fluid.getType() instanceof MoltenMetalFluid;
 	}
 
 	/** The oil lava touched goes up: a fire takes its place. */

@@ -440,7 +440,7 @@ def recipes():
     G.recipe('boiling/petroleum_coke', {
         'type': 'mcremix:boiling', 'heatRequirement': 'heated', 'processingTime': 200,
         'ingredients': [{'fluid': 'mcremix:bitumen', 'amount': 250}], 'results': [item('mcremix:petroleum_coke', 2)]})
-    # paraffin wax does what honeycomb does: a candle on string, and vanilla's waxed copper
+    # paraffin wax does what honeycomb does: a candle on string, and vanilla's and Create's waxed copper
     G.recipe('crafting/candle_from_paraffin_wax', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['S', 'W'],
         'key': {'S': item('minecraft:string'), 'W': item('mcremix:paraffin_wax')}, 'result': item('minecraft:candle')})
@@ -455,6 +455,13 @@ def recipes():
                 'type': 'minecraft:crafting_shapeless', 'category': 'building',
                 'ingredients': [item(f'minecraft:{name}'), item('mcremix:paraffin_wax')],
                 'result': item(f'minecraft:waxed_{name}')})
+        # and Create's copper shingles and tiles, as its own honeycomb recipes wax them (0.46.1)
+        for shape in ('shingles', 'shingle_slab', 'shingle_stairs', 'tiles', 'tile_slab', 'tile_stairs'):
+            name = f'{stage}copper_{shape}'
+            G.recipe(f'waxing/waxed_{name}_from_paraffin_wax', {
+                'type': 'minecraft:crafting_shapeless', 'category': 'building',
+                'ingredients': [item(f'create:{name}'), item('mcremix:paraffin_wax')],
+                'result': item(f'create:waxed_{name}')})
     # the steel flywheel, as Create's brass one is made: eight ingots round a shaft, in steel
     G.recipe('steel_flywheel', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['CCC', 'CAC', 'CCC'],
@@ -598,6 +605,11 @@ def lang():
         'block.mcremix.diesel_engine.tooltip.condition2': 'Stalling',
         'block.mcremix.diesel_engine.tooltip.behaviour2': (
             'It _stalls_ when it runs _dry_, or when what it drives is _too much_ for it, and must be cranked again.'),
+        # 0.46.1, Taran's card: there is no air on the moon to burn diesel in
+        'block.mcremix.diesel_engine.tooltip.condition3': 'On the moon',
+        'block.mcremix.diesel_engine.tooltip.behaviour3': (
+            'There is no _air_ to burn in: pipe _oxygen_ in with the fuel, _half_ as much as the fuel it burns, or it '
+            'won\'t catch, and it _stalls_ when the oxygen runs out.'),
         'mcremix.goggles.diesel_engine.running': 'Running on %s',
         'mcremix.goggles.diesel_engine.running_weaker': 'Running on %s: three quarters of its power',
         'mcremix.goggles.diesel_engine.stalled_dry': 'Stalled: it ran dry',
@@ -606,6 +618,9 @@ def lang():
         'mcremix.goggles.diesel_engine.catching': 'Catching: %s%%',
         'mcremix.goggles.diesel_engine.crank': 'Crank it to start: its shaft at %s RPM or more for %s seconds',
         'mcremix.goggles.diesel_engine.fuel': '%s %s / %s mB, %s seconds',
+        'mcremix.goggles.diesel_engine.stalled_no_oxygen': 'Stalled: it ran out of oxygen',
+        'mcremix.goggles.diesel_engine.no_air': 'No air to burn in: pipe in oxygen with the fuel',
+        'mcremix.goggles.diesel_engine.oxygen': 'Oxygen %s / %s mB, %s seconds',
         # gases
         'entity.mcremix.sour_gas_cloud': 'Sour Gas',
         'entity.mcremix.fuel_gas_cloud': 'Fuel Gas',

@@ -8961,12 +8961,71 @@ def gen_formulas():
         if dye:
             f.atom('Cl', 4.6, -1.0, charge='-')
 
+    # the ores' minerals (0.42.0, 0.45.0), drawn in 0.46.1 as card E has every mineral drawn: their ions, as rutile's
+    f = formula('hematite', 'Fe2O3', mr('hematite'))
+    fe = [f.atom('Fe', 0.85 + 1.7 * i, 0, charge='3+') for i in range(2)]
+    o = [f.atom('O', 1.7 * i, 1.4, charge='2-') for i in range(3)]
+    for i, a in enumerate(fe):
+        f.bond(a, o[i], 0)
+        f.bond(a, o[i + 1], 0)
+
+    # magnetite holds iron of both charges, one ferrous to two ferric
+    f = formula('magnetite', 'Fe3O4', mr('magnetite'))
+    f.atom('Fe', 0, 0, charge='2+')
+    f.atom('Fe', 2.2, 0, charge='3+', count='2')
+    f.atom('O', 4.4, 0, charge='2-', count='4')
+
+    # pyrite's sulfur comes in pairs, as disulfide ions
+    f = formula('pyrite', 'FeS2', mr('pyrite'))
+    f.atom('Fe', 0, 0, charge='2+')
+    s = f.atom('S', 2.2, 0)
+    f.bracket([s, f.branch(s, 'S', 0, 1.3)], sup='2-')
+
+    # chalcopyrite: each sulfide between a copper and an iron
+    f = formula('chalcopyrite', 'CuFeS2', mr('chalcopyrite'))
+    cu = f.atom('Cu', 0, 0, charge='+')
+    fe = f.atom('Fe', 2.6, 0, charge='3+')
+    for y in (1.3, -1.3):
+        sulfide = f.atom('S', 1.3, y, charge='2-')
+        f.bond(cu, sulfide, 0)
+        f.bond(fe, sulfide, 0)
+
+    f = formula('malachite', 'Cu2CO3(OH)2', mr('malachite'))
+    f.atom('Cu', 0, 0, charge='2+', count='2')
+    c = f.atom('C', 2.8, 0.2)
+    f.branch(c, 'O', 90, order=2)
+    for angle in (210, 330):
+        f.branch(c, 'O', angle, charge='-')
+    f.atom('OH', 5.3, 0, charge='-', count='2')
+
+    f = formula('sphalerite', 'ZnS', mr('sphalerite'))
+    f.bond(f.atom('Zn', 0, 0, charge='2+'), f.atom('S', 1.8, 0, charge='2-'), 0)
+
+    f = formula('ilmenite', 'FeTiO3', mr('ilmenite'))
+    metals = [f.atom('Fe', 0.85, 0, charge='2+'), f.atom('Ti', 2.55, 0, charge='4+')]
+    o = [f.atom('O', 1.7 * i, 1.4, charge='2-') for i in range(3)]
+    for i, a in enumerate(metals):
+        f.bond(a, o[i], 0)
+        f.bond(a, o[i + 1], 0)
+
+    f = formula('cassiterite', 'SnO2', mr('cassiterite'))
+    sn = f.atom('Sn', 0, 0, charge='4+')
+    for x in (-1.7, 1.8):
+        f.bond(sn, f.atom('O', x, 0, charge='2-'), 0)
+
+    f = formula('galena', 'PbS', mr('galena'))
+    f.bond(f.atom('Pb', 0, 0, charge='2+'), f.atom('S', 1.8, 0, charge='2-'), 0)
+
+    # litharge, galena roasted: lead oxide
+    f = formula('litharge', 'PbO', mr('litharge'))
+    f.bond(f.atom('Pb', 0, 0, charge='2+'), f.atom('O', 1.8, 0, charge='2-'), 0)
+
     # materials of one element (Taran, 0.26.0): the symbol alone, in its colour, on the metal's ingots, nuggets, sheets
     # and blocks, on its melt and that melt's bucket; and carbon on diamond and on a baked carbon electrode's graphite
     elements = {
         'Fe': ('iron', mc('iron_ingot', 'iron_nugget', 'iron_block') + cr('iron_sheet'), mr('molten_iron')),
-        'Cu': ('copper', mc('copper_ingot', 'copper_block') + cr('copper_nugget', 'copper_sheet') + mr('copper_mesh'),
-               mr('molten_copper')),
+        'Cu': ('copper', mc('copper_ingot', 'copper_block') + cr('copper_nugget', 'copper_sheet')
+               + mr('copper_mesh', 'native_copper'), mr('molten_copper')),
         'Au': ('gold', mc('gold_ingot', 'gold_nugget', 'gold_block') + cr('golden_sheet'), mr('molten_gold')),
         'Zn': ('zinc', cr('zinc_ingot', 'zinc_nugget', 'zinc_block'), mr('molten_zinc')),
         'Al': ('aluminium', mr('aluminium_ingot', 'aluminium_nugget', 'aluminium_sheet', 'aluminium_block'),
@@ -8980,6 +9039,9 @@ def gen_formulas():
         'Ar': ('argon', [], mr('argon')),
         'Si': ('silicon', mr('crude_silicon', 'polysilicon', 'silicon_ingot', 'silicon_wafer'), []),
         'Ne': ('neon', [], mr('neon')),
+        # tin and lead (0.45.0), given their symbols in 0.46.1
+        'Sn': ('tin', mr('tin_ingot', 'tin_nugget', 'tin_block'), mr('molten_tin')),
+        'Pb': ('lead', mr('lead_ingot', 'lead_nugget', 'lead_sheet', 'lead_block'), mr('molten_lead')),
     }
     for symbol, (name, items, fluids) in elements.items():
         formula(name, symbol, items, fluids).atom(symbol, 0, 0)

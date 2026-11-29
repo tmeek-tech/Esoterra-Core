@@ -171,18 +171,21 @@ public class ModFluids {
 	}
 
 	/**
-	 * Molten metal that meets water sets at once, with a hiss, the whole spill with it. Crude oil that meets lava goes up
-	 * in flame where they touch.
+	 * Molten metal that meets water sets at once, with a hiss, the whole spill with it. Crude oil that meets lava or
+	 * molten metal goes up in flame where they touch. Both count what they lie on: Forge asks a fluid about its sides and
+	 * the block above, never the one below, so metal over a lone block of water would fall in and drain it unset.
 	 */
 	public static void registerInteractions() {
 		FluidInteractionRegistry.addInteraction(chemical(Chemical.CRUDE_OIL).type().get(),
 			new FluidInteractionRegistry.InteractionInformation(
-				(level, pos, relative, fluid) -> CrudeOilBlock.meetsLava(level, relative),
+				(level, pos, relative, fluid) -> CrudeOilBlock.meetsLava(level, relative)
+					|| CrudeOilBlock.meetsLava(level, pos.below()),
 				(level, pos, relative, fluid) -> CrudeOilBlock.burnBy(level, pos)));
 		for (MoltenMetal metal : MoltenMetal.values())
 			FluidInteractionRegistry.addInteraction(molten(metal).type().get(),
 				new FluidInteractionRegistry.InteractionInformation(
-					(level, pos, relative, fluid) -> level.getFluidState(relative).getFluidType() == ForgeMod.WATER_TYPE.get(),
+					(level, pos, relative, fluid) -> level.getFluidState(relative).getFluidType() == ForgeMod.WATER_TYPE.get()
+						|| level.getFluidState(pos.below()).getFluidType() == ForgeMod.WATER_TYPE.get(),
 					(level, pos, relative, fluid) -> {
 						if (level instanceof ServerLevel server)
 							Spills.quench(server, pos, metal);

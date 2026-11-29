@@ -18,12 +18,15 @@ import com.mcremix.kinetics.KineticPart;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluids;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
+import net.minecraft.core.SectionPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -74,6 +77,35 @@ public class FrictionHeatTests {
 	static void fan(GameTestHelper h, BlockPos rel, Direction blowing, int rpm) {
 		h.setBlock(rel, AllBlocks.ENCASED_FAN.getDefaultState().setValue(BlockStateProperties.FACING, blowing));
 		GT.motor(h, rel.relative(blowing.getOpposite()), blowing, rpm);
+	}
+
+	/**
+	 * A fan whose air runs to the edge of the loaded world stops there, as at a wall, and leaves the chunk past it
+	 * unloaded: looking for a friction point to cool on the far side would load it. Found by walking east from the
+	 * test to the first chunk not loaded, with the fan in the chunk two short of it, 19 blocks of air short of the edge.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aFanBlowingToTheEdgeOfTheWorldLoadsNothingPastIt(GameTestHelper h) {
+		ServerLevel level = h.getLevel();
+		BlockPos origin = h.absolutePos(p(0, 4, 0));
+		int cz = SectionPos.blockToSectionCoord(origin.getZ()), cx = SectionPos.blockToSectionCoord(origin.getX());
+		for (int i = 0; i < 200 && level.getChunkSource().hasChunk(cx, cz); i++)
+			cx++;
+		h.assertFalse(level.getChunkSource().hasChunk(cx, cz), "there should be an unloaded chunk east of the test");
+		int edge = cx;
+		BlockPos at = new BlockPos(SectionPos.sectionToBlockCoord(edge - 2) + 12, origin.getY(), origin.getZ());
+		level.setBlock(at, AllBlocks.ENCASED_FAN.getDefaultState().setValue(BlockStateProperties.FACING, Direction.EAST),
+			Block.UPDATE_ALL);
+		EncasedFanBlockEntity fan = (EncasedFanBlockEntity) level.getBlockEntity(at);
+		fan.setSpeed(256);
+		fan.airCurrent.rebuild();
+		float reach = fan.airCurrent.maxDistance, range = fan.getMaxDistance();
+		boolean loaded = level.getChunkSource().hasChunk(edge, cz);
+		level.removeBlock(at, false);
+		h.assertTrue(reach == 19 && range == 20, "the air should stop at the edge, 19 of its 20 blocks out: " + reach
+			+ " of " + range);
+		h.assertFalse(loaded, "the chunk past the edge should stay unloaded");
+		h.succeed();
 	}
 
 	/**

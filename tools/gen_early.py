@@ -275,13 +275,13 @@ def advancements():
         'weathered_cut_copper', 'oxidized_cut_copper', 'cut_copper_slab', 'exposed_cut_copper_slab',
         'weathered_cut_copper_slab', 'oxidized_cut_copper_slab', 'cut_copper_stairs', 'exposed_cut_copper_stairs',
         'weathered_cut_copper_stairs', 'oxidized_cut_copper_stairs')]
-    axes = ['minecraft:wooden_axe', 'minecraft:golden_axe', 'minecraft:stone_axe', 'minecraft:iron_axe',
-            'minecraft:diamond_axe', 'minecraft:netherite_axe', 'mcremix:flint_hatchet']
+    # any axe: vanilla's, the flint hatchet and the bronze axe (0.46.1: a list by name had left the bronze one out)
+    axes = {'tag': 'minecraft:axes'}
     G.write_json(G.data('minecraft', 'advancements', 'husbandry', 'wax_off.json'), {
         'parent': 'minecraft:husbandry/wax_on',
         'criteria': {'wax_off': {'conditions': {'location': [
             {'condition': 'minecraft:location_check', 'predicate': {'block': {'blocks': waxed}}},
-            {'condition': 'minecraft:match_tool', 'predicate': {'items': axes}}]},
+            {'condition': 'minecraft:match_tool', 'predicate': axes}]},
             'trigger': 'minecraft:item_used_on_block'}},
         'display': {'announce_to_chat': True, 'description': {'translate': 'advancements.husbandry.wax_off.description'},
                     'frame': 'task', 'hidden': False, 'icon': {'item': 'mcremix:flint_hatchet', 'nbt': '{Damage:0}'},

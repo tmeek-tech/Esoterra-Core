@@ -216,7 +216,9 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		if (level.getGameTime() % 10 == 0)
 			pushOutputDown();
 
-		if (syncQueued || (level.getGameTime() % 20 == 0 && isWorking())) {
+		// once a second while it fires or burns, so goggles follow the work and the fuel left (0.46.1: lit with nothing
+		// firing, they kept the fuel's full time until the next fuel was taken)
+		if (syncQueued || (level.getGameTime() % 20 == 0 && (isWorking() || lit))) {
 			syncQueued = false;
 			sendData();
 			setChanged();
@@ -268,8 +270,12 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		ItemStack remainder = fuel.getCraftingRemainingItem();
 		fuel.shrink(1);
 		firebox.setStackInSlot(0, fuel.isEmpty() ? ItemStack.EMPTY : fuel);
-		if (!remainder.isEmpty())
-			ItemHandlerHelper.insertItemStacked(tray, remainder, false);
+		if (!remainder.isEmpty()) {
+			// a lava bucket's empty bucket goes in the tray, or out of the firebox door when the tray is full (0.46.1)
+			ItemStack left = ItemHandlerHelper.insertItemStacked(tray, remainder, false);
+			if (!left.isEmpty())
+				Block.popResourceFromFace(level, worldPosition, getBlockState().getValue(KilnBlock.FACING), left);
+		}
 		level.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4f, 1.4f);
 		syncQueued = true;
 		return true;
@@ -323,9 +329,13 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		return true;
 	}
 
-	/** Its fuel is gone and the fire dies: it has to be lit again. */
+	/**
+	 * The fire dies, its fuel gone or, on the moon, its air: it has to be lit again. Fuel left part-burnt (a Furnace
+	 * flown to the moon lit) keeps its heat, to burn as hot when it is lit again, as after a shovel puts it out.
+	 */
 	protected void goOut() {
-		fuelHeat = HeatLevel.COLD;
+		if (burnTime <= 0)
+			fuelHeat = HeatLevel.COLD;
 		setLit(false);
 		level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.3f, 1.6f);
 	}

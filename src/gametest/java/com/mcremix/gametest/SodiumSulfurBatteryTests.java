@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.patryk3211.powergrid.collections.ModdedBlocks;
+import org.patryk3211.powergrid.electricity.creative.CreativeSourceBlockEntity;
 import org.patryk3211.powergrid.electricity.battery.MultiBlockBatteryEntity;
 import org.patryk3211.powergrid.electricity.battery.SimpleBatterySpec;
 
@@ -137,6 +138,33 @@ public class SodiumSulfurBatteryTests {
 				h.assertTrue(!on.isHot() && cold(on),
 					"with its heat taken away it should stop");
 			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Drained to empty on a live circuit, a hot battery charges again once the circuit pushes current back in: Power Grid
+	 * takes an empty battery's voltage away, which would leave it empty for good.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void aDrainedHotBatteryChargesAgain(GameTestHelper h) {
+		BlockPos at = p(2, 3, 3), source = at.south(6);
+		h.setBlock(at.below(), Blocks.MAGMA_BLOCK);
+		h.setBlock(at, ModPowerGrid.SODIUM_SULFUR_BATTERY.get());
+		ElectrolysisTests.source(h, source, 12);
+		ElectrolysisTests.wireUp(h, source, at);
+		h.startSequence()
+			.thenIdle(10)
+			.thenExecute(() -> {
+				h.assertTrue(battery(h, at).isHot(), "on magma it should be hot");
+				battery(h, at).setEnergy(1);
+				((CreativeSourceBlockEntity) h.getBlockEntity(source)).setValue(0);
+			})
+			.thenWaitUntil(() -> h.assertTrue(battery(h, at).getEnergy() <= 0,
+				"into 0 V it should drain to empty, has " + battery(h, at).getEnergy()))
+			.thenExecute(() -> ((CreativeSourceBlockEntity) h.getBlockEntity(source)).setValue(14))
+			.thenIdle(40)
+			.thenExecute(() -> h.assertTrue(battery(h, at).getEnergy() > 0,
+				"a drained hot battery on 14 V should charge again, has " + battery(h, at).getEnergy()))
 			.thenSucceed();
 	}
 

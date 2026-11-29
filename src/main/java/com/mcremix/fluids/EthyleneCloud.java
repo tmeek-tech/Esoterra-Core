@@ -10,6 +10,7 @@ import com.mcremix.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
@@ -103,5 +104,17 @@ public class EthyleneCloud extends GasCloud {
 			if (property instanceof IntegerProperty age && age.getName().equals("age"))
 				return age;
 		return null;
+	}
+
+	@Override
+	protected void readAdditionalSaveData(CompoundTag tag) {
+		super.readAdditionalSaveData(tag);
+		getPlaces(tag, "Ripened", ripened);
+	}
+
+	@Override
+	protected void addAdditionalSaveData(CompoundTag tag) {
+		super.addAdditionalSaveData(tag);
+		putPlaces(tag, "Ripened", ripened);
 	}
 }

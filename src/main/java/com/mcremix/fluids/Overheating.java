@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.joml.Vector3f;
 
+import com.mcremix.electrolysis.VatHolder;
 import com.mcremix.fluids.FluidPartMaterial.Failure;
 import com.mcremix.kinetics.AluminiumMelting;
 import com.simibubi.create.content.fluids.tank.FluidTankBlock;
@@ -181,8 +182,10 @@ public class Overheating {
 	}
 
 	/**
-	 * A whole tank giving way, every block of it, and what it held spilling where it stood, from the bottom up. An
-	 * aluminium one's metal runs out after what it held, and sets on top of the spill or beside it.
+	 * A whole tank giving way, every block of it, and what it held spilling where it stood, from the bottom up. A vat's
+	 * other liquids spill after its tank's own, out of the gap and beside it where that has filled the gap (0.46.1;
+	 * before, they went with the vat as it broke up). An aluminium one's metal runs out after what it held, and sets on
+	 * top of the spill or beside it.
 	 */
 	public static void giveWay(ServerLevel level, FluidTankBlockEntity controller) {
 		BlockPos origin = controller.getBlockPos();
@@ -190,11 +193,22 @@ public class Overheating {
 		int height = controller.getHeight();
 		// emptied first, so none of it moves into what is left of the tank as the blocks go
 		FluidStack held = controller.getTankInventory().drain(Integer.MAX_VALUE, FluidAction.EXECUTE);
+		List<FluidStack> others = ((VatHolder) controller).mcremix$vat().drainLiquids();
 		List<BlockPos> spots = new ArrayList<>();
-		for (int y = 0; y < height; y++)
+		// the gap, and round it, a level at a time from the bottom up
+		List<BlockPos> beside = new ArrayList<>();
+		for (int y = 0; y < height; y++) {
 			for (int x = 0; x < width; x++)
 				for (int z = 0; z < width; z++)
 					spots.add(origin.offset(x, y, z));
+			for (int x = 0; x < width; x++)
+				for (int z = 0; z < width; z++)
+					beside.add(origin.offset(x, y, z));
+			for (int x = -1; x <= width; x++)
+				for (int z = -1; z <= width; z++)
+					if (x < 0 || z < 0 || x == width || z == width)
+						beside.add(origin.offset(x, y, z));
+		}
 		List<BlockPos> melted = new ArrayList<>();
 		int metal = 0;
 		for (BlockPos pos : spots) {
@@ -209,6 +223,8 @@ public class Overheating {
 				giveWay(level, pos, state);
 		}
 		Spills.spill(level, spots, held);
+		for (FluidStack other : others)
+			Spills.spill(level, beside, other);
 		for (BlockPos pos : melted)
 			AluminiumMelting.melt(level, pos, metal);
 	}

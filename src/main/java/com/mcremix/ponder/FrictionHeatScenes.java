@@ -48,7 +48,7 @@ public class FrictionHeatScenes {
 		scene.world().setKineticSpeed(line, 64);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("Aluminium supports, from gearboxes and machines to brackets and casings, warm up as they turn: the faster, the hotter. Titanium heats twice as much")
+			.text("Aluminium supports, from gearboxes and machines to brackets and casings, warm up as they turn: the faster, the hotter. Titanium heats three times as much")
 			.pointAt(util.vector().blockSurface(gearbox, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(110);

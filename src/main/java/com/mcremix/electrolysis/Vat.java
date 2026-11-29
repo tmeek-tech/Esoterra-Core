@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 import javax.annotation.Nullable;
 
@@ -395,7 +396,10 @@ public class Vat {
 		hadWindows = false;
 	}
 
-	/** The controller is going, with its tanks or the scaffolding under them: what it held drops or escapes. */
+	/**
+	 * The controller is going, or one of its tanks, or the scaffolding under them: what it held drops or escapes. (A vat
+	 * that grows keeps what it holds, as Create takes its tanks apart and puts them together again bigger.)
+	 */
 	public void breakUp() {
 		if (!formed)
 			return;
@@ -403,6 +407,77 @@ public class Vat {
 		formed = false;
 		refreshCapabilities();
 		changed();
+	}
+
+	/**
+	 * Another vat's controller joins this one's tanks as one of them, as a vat grows into a bigger one whose controller
+	 * stands in another corner (0.46.1: what it held was stranded there, never saved again): what it held comes over,
+	 * and it is no vat any more. This one counts as a vat from then on, and its controller's next look over it keeps it
+	 * so, or breaks it up, dropping and letting out what it holds.
+	 */
+	public void absorb(Vat from) {
+		if (from == this || !from.formed)
+			return;
+		Level level = level();
+		BlockPos at = from.tank.getBlockPos();
+		for (ItemStackHandler[] pair : new ItemStackHandler[][] { { from.inputs, inputs }, { from.outputs, outputs } })
+			for (int slot = 0; slot < pair[0].getSlots(); slot++) {
+				ItemStack left = ItemHandlerHelper.insertItemStacked(pair[1], pair[0].getStackInSlot(slot), false);
+				pair[0].setStackInSlot(slot, ItemStack.EMPTY);
+				if (!left.isEmpty() && level != null)
+					Containers.dropItemStack(level, at.getX() + .5, at.getY(), at.getZ() + .5, left);
+			}
+		List<FluidStack> gases = new ArrayList<>();
+		for (FluidTank[] pair : new FluidTank[][] { from.layers, from.products })
+			for (FluidTank held : pair) {
+				FluidStack left = takeIn(held.getFluid(), pair == from.layers ? layers : products, pair == from.products);
+				held.setFluid(FluidStack.EMPTY);
+				if (Chemical.isGas(left))
+					gases.add(left);
+			}
+		if (level instanceof ServerLevel server && !gases.isEmpty())
+			Gases.escape(server, Vec3.atCenterOf(at), gases);
+		if (workingId == null && from.workingId != null) {
+			charge = from.charge;
+			settled = from.settled;
+			working = from.working;
+			workingId = from.workingId;
+			splitting = from.splitting;
+			fermenting = from.fermenting;
+			airing = from.airing;
+			mixing = from.mixing;
+		}
+		hadWindows |= from.hadWindows;
+		from.formed = false;
+		from.charge = 0;
+		from.settled = 0;
+		from.working = null;
+		from.workingId = null;
+		from.hadWindows = false;
+		from.refreshCapabilities();
+		from.changed();
+		if (!formed) {
+			formed = true;
+			refreshCapabilities();
+		}
+		changed();
+	}
+
+	/**
+	 * {@code stack} put in with the same fluid, or else in an empty one of {@code tanks}, a product tank made room for
+	 * when {@code grow} (as it grows, {@link #resize} fits it to the vat); what will not go in.
+	 */
+	private static FluidStack takeIn(FluidStack stack, FluidTank[] tanks, boolean grow) {
+		FluidStack left = stack.copy();
+		for (int pass = 0; pass < 2 && !left.isEmpty(); pass++)
+			for (FluidTank into : tanks) {
+				if (left.isEmpty() || (pass == 0 ? !into.getFluid().isFluidEqual(left) : !into.isEmpty()))
+					continue;
+				if (grow)
+					into.setCapacity(Math.max(into.getCapacity(), into.getFluidAmount() + left.getAmount()));
+				left.shrink(into.fill(left, IFluidHandler.FluidAction.EXECUTE));
+			}
+		return left;
 	}
 
 	private void resize() {
@@ -435,8 +510,25 @@ public class Vat {
 	}
 
 	/**
+	 * Its liquids past the tank's own, the layers it was filled with and the liquids it made, taken out of it, for a vat
+	 * giving way to spill them as it goes ({@code Overheating.giveWay}) rather than lose them as it breaks up. Its gases
+	 * stay, to escape then. None if it is no vat.
+	 */
+	public List<FluidStack> drainLiquids() {
+		List<FluidStack> liquids = new ArrayList<>();
+		if (!formed)
+			return liquids;
+		for (FluidTank[] tanks : new FluidTank[][] { layers, products })
+			for (FluidTank held : tanks)
+				if (!held.isEmpty() && !Chemical.isGas(held.getFluid()))
+					liquids.add(held.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.EXECUTE));
+		return liquids;
+	}
+
+	/**
 	 * Breaking up drops the items it held at its foot and lets out the gases it made or held past the tank's own; the
-	 * liquids among them go with it, and the tank keeps its own fluid.
+	 * liquids among them go with it, and the tank keeps its own fluid. (A vat giving way spills its liquids first:
+	 * {@link #drainLiquids}.)
 	 */
 	private void empty() {
 		if (level() instanceof ServerLevel level) {
@@ -479,6 +571,20 @@ public class Vat {
 		return false;
 	}
 
+	/**
+	 * Whether anything it holds past the tank's own fluid, or made, is so cold it cracks the tanks it is made of (0.46.1:
+	 * only the tank's own fluid was looked at, so liquid nitrogen in a layer over water never cracked a steel vat).
+	 */
+	public boolean tooCold(BlockState tankState) {
+		if (!formed)
+			return false;
+		for (FluidTank[] tanks : new FluidTank[][] { layers, products })
+			for (FluidTank held : tanks)
+				if (FluidHeat.tooCold(tankState, held.getFluid()))
+					return true;
+		return false;
+	}
+
 	// working
 
 	/** The controller's tick, on the server. */
@@ -486,13 +592,14 @@ public class Vat {
 		Level level = level();
 		if (!formed || !(level instanceof ServerLevel))
 			return;
+		findWorking();
 		amps = (float) (delivered * 20);
 		delivered = 0;
 		if (--recheck <= 0) {
 			recheck = 10;
 			BasinRecipe found = findWork();
 			if (found != working) {
-				if (found == null || working == null || !found.getId().equals(working.getId())) {
+				if (found == null || workingId == null || !found.getId().equals(workingId)) {
 					charge = 0;
 					settled = 0;
 				}
@@ -516,6 +623,16 @@ public class Vat {
 			dirty = false;
 			tank.sendData();
 		}
+	}
+
+	/**
+	 * Loaded, it knows only the id of what it was working on: the recipe itself is found again from that, on the server,
+	 * so the batch it was part-way through carries on (0.46.1).
+	 */
+	private void findWorking() {
+		if (working == null && workingId != null && level() instanceof ServerLevel server
+			&& server.getRecipeManager().byKey(workingId).orElse(null) instanceof BasinRecipe recipe)
+			working = recipe;
 	}
 
 	/** A diazo salt in it, made there or piped in, breaks down a part at a time unless ice or snow touches it. */
@@ -617,6 +734,7 @@ public class Vat {
 		Level level = level();
 		if (level != null)
 			askedAt = level.getGameTime();
+		findWorking();
 		return formed && working instanceof ElectrolysisRecipe recipe && canRun(recipe);
 	}
 
@@ -629,11 +747,13 @@ public class Vat {
 		Level level = level();
 		if (level != null)
 			stirredAt = level.getGameTime();
+		findWorking();
 		return formed && isMixing(working) && canRun(working) ? working : null;
 	}
 
 	/** A Vat Mixer has stirred through a turn: up to {@code batches} batches of what it is mixing. */
 	public void mix(int batches) {
+		findWorking();
 		if (!isMixing(working))
 			return;
 		for (int i = 0; i < batches; i++)
@@ -916,7 +1036,13 @@ public class Vat {
 			charge = tag.getDouble("Charge");
 			settled = tag.getInt("Settled");
 			amps = tag.getFloat("Amps");
-			workingId = tag.contains("Working") ? ResourceLocation.tryParse(tag.getString("Working")) : null;
+			ResourceLocation id = tag.contains("Working") ? ResourceLocation.tryParse(tag.getString("Working")) : null;
+			if (!Objects.equals(id, workingId))
+				working = null;
+			workingId = id;
+			// loaded, it looks for work again only once whatever is fitted to it has asked, so it finds what it was doing
+			if (!clientPacket)
+				recheck = FITTED_FOR + 1;
 			splitting = tag.getBoolean("Splitting");
 			fermenting = tag.getBoolean("Fermenting");
 			airing = tag.getBoolean("Airing");

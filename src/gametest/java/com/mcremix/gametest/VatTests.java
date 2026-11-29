@@ -19,12 +19,16 @@ import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.ChlorineCloud;
 import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.fluids.HydrogenChlorideMist;
+import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.fluids.Patina;
+import com.mcremix.fluids.RoughMetalBlock;
+import com.mcremix.fluids.RoughMetalBlockEntity;
 import com.mcremix.kinetics.FrictionPoints;
 import com.mcremix.kinetics.KineticMaterial;
 import com.mcremix.machines.MachineKind;
 import com.mcremix.machines.MachineTiers;
 import com.mcremix.registry.ModFluidBlocks;
+import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -43,6 +47,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -163,6 +168,58 @@ public class VatTests {
 					&& amount(loaded, Chemical.ETHYLENE.stack(1)) == 500 && amount(loaded, water(1)) == 2000,
 					"loaded again, it should hold its water, chlorine and ethylene");
 			})
+			.thenSucceed();
+	}
+
+	/**
+	 * A vat that gives way spills every liquid it holds, not only its tank's own: molten copper poured into a vat of
+	 * Create's tank as a layer over a little water bursts it, and sets as rough copper where it stood. Until 0.46.1 only
+	 * the tank's own fluid spilled, and the rest went with the vat as it broke up.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aVatThatGivesWaySpillsAllItHeld(GameTestHelper h) {
+		BlockPos tank = p(4, 3, 4);
+		smallVat(h, tank.below());
+		RoughMetalBlock rough = ModFluids.molten(MoltenMetal.COPPER).rough().get();
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(vat(h, tank) != null, "the vat should form"))
+			.thenExecute(() -> {
+				IFluidHandler pipes = fluids(h.getBlockEntity(tank));
+				// the tank's own, under a bucket's worth, so it leaves no source block and the copper has room
+				h.assertTrue(pipes.fill(water(100), FluidAction.EXECUTE) == 100, "it should take water");
+				h.assertTrue(pipes.fill(new FluidStack(MoltenMetal.COPPER.fluid(), 900), FluidAction.EXECUTE) == 900,
+					"and molten copper");
+				h.assertTrue(vat(h, tank).layers().size() == 2, "the copper should be a layer of its own");
+			})
+			.thenWaitUntil(() -> h.assertFalse(h.getBlockState(tank).is(AllBlocks.FLUID_TANK.get()),
+				"molten copper is too hot for Create's tank: it should give way"))
+			.thenWaitUntil(() -> h.assertBlockPresent(rough, tank))
+			.thenExecute(() -> {
+				int set = ((RoughMetalBlockEntity) h.getBlockEntity(tank)).amount;
+				h.assertTrue(set == 900, "all 900 mB of the copper should set where the vat stood, set " + set);
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Liquid nitrogen cracks a steel vat whichever of its fluids it is, here a layer over water. Until 0.46.1 only the
+	 * tank's own fluid was looked at, so it held the nitrogen for ever.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void aLayerOfLiquidNitrogenCracksASteelVat(GameTestHelper h) {
+		BlockPos tank = p(4, 3, 4);
+		steelVat(h, tank.below());
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(vat(h, tank) != null, "the vat should form"))
+			.thenExecute(() -> {
+				IFluidHandler pipes = fluids(h.getBlockEntity(tank));
+				h.assertTrue(pipes.fill(water(1000), FluidAction.EXECUTE) == 1000, "it should take water");
+				h.assertTrue(pipes.fill(Chemical.LIQUID_NITROGEN.stack(1000), FluidAction.EXECUTE) == 1000,
+					"and liquid nitrogen");
+				h.assertTrue(vat(h, tank).layers().size() == 2, "the nitrogen should be a layer of its own");
+			})
+			.thenWaitUntil(() -> h.assertFalse(h.getBlockState(tank).is(ModFluidBlocks.tank(FluidPartMaterial.STEEL).get()),
+				"liquid nitrogen in a layer should crack a steel vat"))
 			.thenSucceed();
 	}
 
@@ -347,6 +404,137 @@ public class VatTests {
 			})
 			.thenWaitUntil(() -> h.assertTrue(mixer.doing() == Doing.IDLE, "with nothing left it should idle"))
 			.thenSucceed();
+	}
+
+	/**
+	 * A vat keeps what it holds as it grows (0.46.1): a tank put on top of one two high makes it three high, with its
+	 * chlorine and what was put in it still there and nothing dropped or let out.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aVatKeepsWhatItHoldsAsItGrows(GameTestHelper h) {
+		BlockPos tank = p(4, 3, 4);
+		smallVat(h, tank.below());
+		h.setBlock(tank.above(), AllBlocks.FLUID_TANK.getDefaultState());
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(vat(h, tank) != null && vat(h, tank).tank().getHeight() == 2,
+				"the vat should form two high"))
+			.thenExecute(() -> {
+				IFluidHandler pipes = fluids(h.getBlockEntity(tank));
+				pipes.fill(water(1000), FluidAction.EXECUTE);
+				pipes.fill(Chemical.CHLORINE.stack(1000), FluidAction.EXECUTE);
+				vat(h, tank).inputs().insertItem(0, new ItemStack(Items.STICK, 4), false);
+				h.setBlock(tank.above(2), AllBlocks.FLUID_TANK.getDefaultState());
+			})
+			.thenWaitUntil(() -> h.assertTrue(vat(h, tank) != null && vat(h, tank).tank().getHeight() == 3,
+				"the vat should grow three high"))
+			.thenExecute(() -> keptWhatItHeld(h, tank))
+			.thenSucceed();
+	}
+
+	/**
+	 * A vat one block across in the south-east corner of a layer of scaffolding, joined by three more tanks into one two
+	 * across with its controller in the north-west, hands that one what it held (0.46.1).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aSmallVatJoinedIntoAWiderOneKeepsWhatItHolds(GameTestHelper h) {
+		BlockPos northWest = p(4, 3, 4), southEast = northWest.offset(1, 0, 1);
+		for (int x = 0; x < 2; x++)
+			for (int z = 0; z < 2; z++)
+				h.setBlock(northWest.below().offset(x, 0, z), AllBlocks.ANDESITE_SCAFFOLD.getDefaultState());
+		h.setBlock(southEast, AllBlocks.FLUID_TANK.getDefaultState());
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(vat(h, southEast) != null, "the small vat should form"))
+			.thenExecute(() -> {
+				IFluidHandler pipes = fluids(h.getBlockEntity(southEast));
+				pipes.fill(water(1000), FluidAction.EXECUTE);
+				pipes.fill(Chemical.CHLORINE.stack(1000), FluidAction.EXECUTE);
+				vat(h, southEast).inputs().insertItem(0, new ItemStack(Items.STICK, 4), false);
+				h.setBlock(northWest.east(), AllBlocks.FLUID_TANK.getDefaultState());
+				h.setBlock(northWest.south(), AllBlocks.FLUID_TANK.getDefaultState());
+				h.setBlock(northWest, AllBlocks.FLUID_TANK.getDefaultState());
+			})
+			.thenWaitUntil(() -> h.assertTrue(vat(h, northWest) != null && vat(h, northWest) == vat(h, southEast)
+				&& vat(h, northWest).tank().getWidth() == 2, "the tanks should make one vat two across"))
+			.thenExecute(() -> keptWhatItHeld(h, northWest))
+			.thenSucceed();
+	}
+
+	/** The vat over {@code tank} still holds the chlorine and sticks put in it, and nothing dropped or got out. */
+	private static void keptWhatItHeld(GameTestHelper h, BlockPos tank) {
+		Vat vat = vat(h, tank);
+		int chlorine = amount(fluids(h.getBlockEntity(tank)), Chemical.CHLORINE);
+		h.assertTrue(chlorine == 1000, "it should keep its chlorine, has " + chlorine + " mB");
+		h.assertTrue(vat.inputs().getStackInSlot(0).is(Items.STICK) && vat.inputs().getStackInSlot(0).getCount() == 4,
+			"it should keep what was put in it, has " + vat.inputs().getStackInSlot(0));
+		AABB round = new AABB(h.absolutePos(tank)).inflate(4);
+		h.assertTrue(h.getLevel().getEntitiesOfClass(ItemEntity.class, round).isEmpty(), "nothing should drop");
+		h.assertFalse(ElectrolysisTests.anyChlorine(h), "no chlorine should get out");
+	}
+
+	/**
+	 * A stir part-way through carries on after the vat and its mixer are loaded again (0.46.1), rather than starting
+	 * over.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aVatMixerGoesOnStirringAfterALoad(GameTestHelper h) {
+		BlockPos tank = p(6, 3, 4);
+		smallVat(h, tank.below());
+		mixer(h, tank, 128);
+		int[] before = new int[1];
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(vat(h, tank) != null, "the vat should form"))
+			.thenExecute(() -> {
+				IFluidHandler pipes = fluids(h.getBlockEntity(tank));
+				pipes.fill(Chemical.HYDROGEN_CHLORIDE.stack(1000), FluidAction.EXECUTE);
+				pipes.fill(water(1000), FluidAction.EXECUTE);
+			})
+			.thenWaitUntil(() -> h.assertTrue(stirred(h, tank) >= 10, "waiting for it to stir a while, at " + stirred(h, tank)))
+			.thenExecute(() -> {
+				before[0] = stirred(h, tank);
+				GT.reload(h, tank);
+				GT.reload(h, tank.west());
+			})
+			.thenIdle(2)
+			.thenExecute(() -> h.assertTrue(stirred(h, tank) > before[0],
+				"loaded again, it should go on stirring from " + before[0] + ", is at " + stirred(h, tank)))
+			.thenSucceed();
+	}
+
+	/** How far the mixer west of {@code tank} is through its stir, as it saves it. */
+	static int stirred(GameTestHelper h, BlockPos tank) {
+		return h.getBlockEntity(tank.west()).saveWithoutMetadata().getInt("Stirred");
+	}
+
+	/**
+	 * A vat part-way through a batch carries on with it after a load (0.46.1): wash 400 ticks into its 600 comes about
+	 * 200 ticks after the vat is loaded again, not 600.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 760)
+	public static void aVatGoesOnWithItsBatchAfterALoad(GameTestHelper h) {
+		BlockPos tank = p(4, 3, 4);
+		smallVat(h, tank.below());
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(vat(h, tank) != null, "the vat should form"))
+			.thenExecute(() -> {
+				fluids(h.getBlockEntity(tank)).fill(water(1000), FluidAction.EXECUTE);
+				vat(h, tank).inputs().insertItem(0, new ItemStack(Items.SUGAR, 2), false);
+			})
+			.thenIdle(400)
+			.thenExecute(() -> {
+				h.assertTrue(settled(h, tank) >= 390, "the wash should be about 400 ticks in, is " + settled(h, tank));
+				GT.reload(h, tank);
+			})
+			.thenIdle(5)
+			.thenExecute(() -> h.assertTrue(settled(h, tank) >= 390,
+				"loaded again, it should go on from where it was, is " + settled(h, tank)))
+			.thenWaitUntil(() -> h.assertTrue(amount(fluids(h.getBlockEntity(tank)), Chemical.WASH) >= 1000,
+				"waiting for the wash"))
+			.thenSucceed();
+	}
+
+	/** Ticks the vat over {@code tank} has stood its batches, as it saves them. */
+	static int settled(GameTestHelper h, BlockPos tank) {
+		return h.getBlockEntity(tank).saveWithoutMetadata().getCompound("Vat").getInt("Settled");
 	}
 
 	/** Chlorine and ethylene join over ferric chloride into ethylene dichloride, using it up only slowly. */

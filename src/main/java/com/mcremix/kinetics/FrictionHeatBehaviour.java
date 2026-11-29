@@ -109,7 +109,14 @@ public class FrictionHeatBehaviour extends ThermalBehaviour {
 			return;
 		ServerLevel serverLevel = (ServerLevel) level;
 		if (burning > 0) {
-			// burning titanium burns through: nothing puts it out
+			// burning titanium burns through: nothing puts it out. But with no titanium holding the part any more, its
+			// bracket wrenched off or swapped, or a casing swapped, nothing is left to burn (0.46.1: what was there
+			// burnt in its place, and crumbled into powder)
+			if (FrictionHeat.heating(kinetic) != KineticMaterial.TITANIUM) {
+				burning = 0;
+				kinetic.sendData();
+				return;
+			}
 			TitaniumBurning.flare(serverLevel, pos, burning);
 			if (--burning == 0)
 				TitaniumBurning.crumble(kinetic);

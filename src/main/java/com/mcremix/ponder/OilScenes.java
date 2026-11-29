@@ -184,6 +184,12 @@ public class OilScenes {
 			.pointAt(util.vector().topOf(engine))
 			.placeNearTarget();
 		scene.idle(120);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("No air on the moon: pipe in oxygen with the fuel, half as much as the fuel it burns")
+			.pointAt(util.vector().blockSurface(util.grid().at(2, 1, 3), Direction.UP))
+			.placeNearTarget();
+		scene.idle(110);
 		scene.markAsFinished();
 	}
 

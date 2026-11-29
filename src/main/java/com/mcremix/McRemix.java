@@ -10,6 +10,7 @@ import com.mcremix.flint.FlintTools;
 import com.mcremix.metals.BronzeTools;
 import com.mcremix.flint.OldTools;
 import com.mcremix.fluids.MetalElectricPumpBlock;
+import com.mcremix.fluids.WildWater;
 import com.mcremix.kinetics.Brackets;
 import com.mcremix.kinetics.EncasedParts;
 import com.mcremix.pressurizer.PressurizerVesselBlock;
@@ -109,6 +110,7 @@ public class McRemix {
 			MetalElectricPumpBlock.registerResistance();
 			ModFluids.registerInteractions();
 			Colours.setup();
+			WildWater.setup();
 			CreosoteBlocks.setup();
 			RottedWood.setup();
 			ModAir.setup();

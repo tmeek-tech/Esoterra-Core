@@ -14,6 +14,7 @@ import com.mcremix.kinetics.ShaftSupport;
 import com.mcremix.kinetics.Weathering;
 import com.mcremix.machines.MachineBody;
 import com.mcremix.moon.Moon;
+import com.mcremix.moon.MoonRules;
 import com.simibubi.create.content.decoration.bracket.BracketBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
@@ -41,6 +42,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <p>
  * A bracket standing on its own ({@link Brackets}) stands only while bolted to a solid face, falls off when that goes,
  * has the shape of its plate and upright, and makes way for a shaft or cog placed into it.
+ * <p>
+ * Fire set on the moon goes out as it is set, and anything else set down burning there goes out at the end of the
+ * tick, however it got there ({@link MoonRules#placed}).
  */
 @Mixin(BlockBehaviour.BlockStateBase.class)
 public abstract class BlockStateBaseMixin {
@@ -98,6 +102,7 @@ public abstract class BlockStateBaseMixin {
 			be.setBlockState(state);
 			FrictionPoints.frictionChanged(be);
 		}
+		MoonRules.placed(level, pos, state);
 	}
 
 	@Inject(method = "updateShape", at = @At("HEAD"), cancellable = true)

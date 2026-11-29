@@ -40,7 +40,8 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
  * drips it ({@link Leaks}).
  * <p>
  * And tanks standing on andesite scaffolding make a vat, kept by their controller as a boiler is ({@link Vat}): it
- * forms and breaks up as the controller checks now and then, works on the controller's tick, hands out its own fluids
+ * forms and breaks up as the controller checks now and then, keeps what it holds as it grows, works on the
+ * controller's tick, hands out its own fluids
  * and items from every tank of it, is saved and sent with the controller, and shows itself through goggles. On a client
  * its blocks are drawn again when the controller goes.
  * <p>
@@ -89,7 +90,7 @@ public abstract class FluidTankBlockEntityMixin implements VatHolder {
 		boolean tooHot = FluidHeat.tooHot(state, self.getTankInventory().getFluid()) || mcremix$vat().tooHot(state)
 			|| FluidPartMaterial.failureOf(state) == Failure.MELTS
 				&& AluminiumMelting.besideHeat(level, pos, self.getWidth(), self.getHeight());
-		boolean tooCold = FluidHeat.tooCold(state, self.getTankInventory().getFluid());
+		boolean tooCold = FluidHeat.tooCold(state, self.getTankInventory().getFluid()) || mcremix$vat().tooCold(state);
 		ServerLevel server = (ServerLevel) level;
 		mcremix$overheat = Overheating.check(server, pos, state, self.getWidth(), self.getHeight(), tooHot, tooCold,
 			mcremix$overheat, () -> Overheating.giveWay(server, self));
@@ -120,11 +121,23 @@ public abstract class FluidTankBlockEntityMixin implements VatHolder {
 			mcremix$vat().evaluate();
 	}
 
-	@Inject(method = "removeController", at = @At("HEAD"))
-	private void mcremix$breakUpVat(boolean keepFluids, CallbackInfo ci) {
+	/**
+	 * A vat's controller joining another tank's multiblock as one of its tanks, as a vat grows into a bigger one with its
+	 * controller in another corner, hands what it held to that one's vat (0.46.1: it was stranded, never saved again).
+	 * Create takes a growing vat's tanks apart and puts them together again bigger, which no longer breaks it up: only
+	 * a tank broken does ({@code FluidTankBlockMixin}).
+	 */
+	@Inject(method = "setController", at = @At("HEAD"))
+	private void mcremix$handOverVat(BlockPos to, CallbackInfo ci) {
 		FluidTankBlockEntity self = (FluidTankBlockEntity) (Object) this;
-		if (self.getLevel() != null && !self.getLevel().isClientSide && self.isController())
-			mcremix$vat().breakUp();
+		Level level = self.getLevel();
+		if (level == null || level.isClientSide || mcremix$vat == null || !mcremix$vat.formed() || !self.isController()
+			|| to.equals(self.getBlockPos()))
+			return;
+		if (level.getBlockEntity(to) instanceof VatHolder heir)
+			heir.mcremix$vat().absorb(mcremix$vat);
+		else
+			mcremix$vat.breakUp();
 	}
 
 	// on a client, a vat's controller going takes its look with it, so its blocks and scaffolding are drawn again

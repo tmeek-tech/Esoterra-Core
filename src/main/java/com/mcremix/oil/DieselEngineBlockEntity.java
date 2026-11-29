@@ -5,6 +5,9 @@ import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import com.mcremix.fluids.Chemical;
+import com.mcremix.kiln.SteelFurnaceBlockEntity;
+import com.mcremix.moon.Moon;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
@@ -39,16 +42,21 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
  * it was cranked, so it never fights the crank.</li>
  * <li>It stalls when it runs dry, and when what it drives is more than it can turn for {@link #STALL_TICKS} ticks, and
  * must be cranked again.</li>
+ * <li>Where there is no air, on the moon, it burns only on oxygen piped in with its fuel (Taran, 0.46.1): a mB for
+ * every {@link SteelFurnaceBlockEntity#FUEL_PER_OXYGEN} mB of fuel, as a Steel Furnace takes it, held in a tank of
+ * {@link #OXYGEN_TANK} mB. Without it it won't catch, and it stalls when the oxygen runs out.</li>
  * </ul>
  */
 public class DieselEngineBlockEntity extends GeneratingKineticBlockEntity {
 	public static final int TANK = 1000, BURN = 1, SPEED = 32, CRANK_SPEED = 8, CRANK_TICKS = 40, STALL_TICKS = 20;
+	/** mB of oxygen it holds to burn its fuel in where there is no air. */
+	public static final int OXYGEN_TANK = 1000;
 	/** Capacity a RPM at full power: 16,384 su at 32 RPM, as a full-size steam engine gives. */
 	public static final float SU_PER_RPM = 512;
 
 	/** Why it stopped, for the goggles. */
 	public enum Stall {
-		NONE, DRY, OVERLOADED
+		NONE, DRY, OVERLOADED, NO_OXYGEN
 	}
 
 	private final SmartFluidTank tank = new SmartFluidTank(TANK, f -> fuelChanged()) {
@@ -57,7 +65,15 @@ public class DieselEngineBlockEntity extends GeneratingKineticBlockEntity {
 			return DieselFuels.power(stack) > 0;
 		}
 	};
+	private final SmartFluidTank oxygen = new SmartFluidTank(OXYGEN_TANK, f -> fuelChanged()) {
+		@Override
+		public boolean isFluidValid(FluidStack stack) {
+			return isOxygen(stack);
+		}
+	};
 	private final LazyOptional<IFluidHandler> intake = LazyOptional.of(Intake::new);
+	/** mB of fuel the oxygen it last drew will still burn, where there is no air. */
+	private int oxygenFor;
 
 	private boolean running;
 	/** The way it turns, running: the way it was cranked. */
@@ -88,6 +104,24 @@ public class DieselEngineBlockEntity extends GeneratingKineticBlockEntity {
 
 	public SmartFluidTank tank() {
 		return tank;
+	}
+
+	public SmartFluidTank oxygen() {
+		return oxygen;
+	}
+
+	private static boolean isOxygen(FluidStack stack) {
+		return !stack.isEmpty() && stack.getFluid().isSame(Chemical.OXYGEN.fluid());
+	}
+
+	/** Whether there is no air here, on the moon, so it needs oxygen piped in. */
+	public boolean airless() {
+		return Moon.isAirless(level);
+	}
+
+	/** Whether it has something to burn its fuel in: the air, or where there is none, oxygen in it. */
+	public boolean hasAir() {
+		return !airless() || oxygenFor >= BURN || !oxygen.getFluid().isEmpty();
 	}
 
 	public boolean running() {
@@ -132,13 +166,17 @@ public class DieselEngineBlockEntity extends GeneratingKineticBlockEntity {
 		}
 	}
 
-	/** Burns its fuel, and stalls if it is out or overloaded. Its power follows the fuel it burns. */
+	/** Burns its fuel, and stalls if it is out of it or of oxygen, or overloaded. Its power follows the fuel it burns. */
 	private void run() {
-		FluidStack burnt = tank.drain(BURN, IFluidHandler.FluidAction.EXECUTE);
-		if (burnt.isEmpty()) {
+		if (tank.drain(BURN, IFluidHandler.FluidAction.SIMULATE).isEmpty()) {
 			stop(Stall.DRY);
 			return;
 		}
+		if (!breathe()) {
+			stop(Stall.NO_OXYGEN);
+			return;
+		}
+		FluidStack burnt = tank.drain(BURN, IFluidHandler.FluidAction.EXECUTE);
 		float now = DieselFuels.power(burnt);
 		if (now != power) {
 			// run dry and given another fuel in the same tick, it never stopped
@@ -153,10 +191,26 @@ public class DieselEngineBlockEntity extends GeneratingKineticBlockEntity {
 			straining = 0;
 	}
 
-	/** Turned by something else, with fuel in it: after long enough, it catches. */
+	/**
+	 * Where there is no air, draws the oxygen this tick's fuel burns in: a mB of it for every
+	 * {@link SteelFurnaceBlockEntity#FUEL_PER_OXYGEN} mB of fuel. False if there is none left.
+	 */
+	private boolean breathe() {
+		if (!airless())
+			return true;
+		if (oxygenFor < BURN) {
+			if (oxygen.drain(1, IFluidHandler.FluidAction.EXECUTE).isEmpty())
+				return false;
+			oxygenFor += SteelFurnaceBlockEntity.FUEL_PER_OXYGEN;
+		}
+		oxygenFor -= BURN;
+		return true;
+	}
+
+	/** Turned by something else, with fuel in it, and air or oxygen: after long enough, it catches. */
 	private void crank() {
 		boolean turned = hasSource() && Math.abs(getSpeed()) >= CRANK_SPEED && !isOverStressed();
-		if (!turned || DieselFuels.power(tank.getFluid()) <= 0) {
+		if (!turned || DieselFuels.power(tank.getFluid()) <= 0 || !hasAir()) {
 			if (cranked > 0) {
 				cranked = 0;
 				sendData();
@@ -232,10 +286,15 @@ public class DieselEngineBlockEntity extends GeneratingKineticBlockEntity {
 			tooltip.add(Component.literal("    ").append(lang(key, fuel.getDisplayName()).withStyle(ChatFormatting.GREEN)));
 		} else {
 			if (stall != Stall.NONE)
-				tooltip.add(Component.literal("    ").append(lang(stall == Stall.DRY ? "stalled_dry" : "stalled_overloaded")
-					.withStyle(ChatFormatting.RED)));
+				tooltip.add(Component.literal("    ").append(lang(switch (stall) {
+					case DRY -> "stalled_dry";
+					case NO_OXYGEN -> "stalled_no_oxygen";
+					default -> "stalled_overloaded";
+				}).withStyle(ChatFormatting.RED)));
 			if (fuel.isEmpty())
 				tooltip.add(Component.literal("    ").append(lang("no_fuel").withStyle(ChatFormatting.GOLD)));
+			else if (!hasAir())
+				tooltip.add(Component.literal("    ").append(lang("no_air").withStyle(ChatFormatting.GOLD)));
 			else if (cranked > 0)
 				tooltip.add(Component.literal("    ").append(lang("catching", 100 * cranked / CRANK_TICKS)
 					.withStyle(ChatFormatting.YELLOW)));
@@ -246,6 +305,10 @@ public class DieselEngineBlockEntity extends GeneratingKineticBlockEntity {
 		if (!fuel.isEmpty())
 			tooltip.add(Component.literal("    ").append(lang("fuel", fuel.getDisplayName(), fuel.getAmount(), TANK,
 				fuel.getAmount() / BURN / 20).withStyle(ChatFormatting.GRAY)));
+		if (airless() || !oxygen.isEmpty())
+			tooltip.add(Component.literal("    ").append(lang("oxygen", oxygen.getFluidAmount(), OXYGEN_TANK,
+				(oxygen.getFluidAmount() * SteelFurnaceBlockEntity.FUEL_PER_OXYGEN + oxygenFor) / BURN / 20)
+				.withStyle(ChatFormatting.GRAY)));
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		return true;
 	}
@@ -256,6 +319,8 @@ public class DieselEngineBlockEntity extends GeneratingKineticBlockEntity {
 	protected void write(CompoundTag tag, boolean clientPacket) {
 		super.write(tag, clientPacket);
 		tag.put("Tank", tank.writeToNBT(new CompoundTag()));
+		tag.put("Oxygen", oxygen.writeToNBT(new CompoundTag()));
+		tag.putInt("OxygenFor", oxygenFor);
 		tag.putBoolean("Running", running);
 		tag.putInt("Direction", direction);
 		tag.putFloat("Power", power);
@@ -268,6 +333,8 @@ public class DieselEngineBlockEntity extends GeneratingKineticBlockEntity {
 	protected void read(CompoundTag tag, boolean clientPacket) {
 		super.read(tag, clientPacket);
 		tank.readFromNBT(tag.getCompound("Tank"));
+		oxygen.readFromNBT(tag.getCompound("Oxygen"));
+		oxygenFor = tag.getInt("OxygenFor");
 		running = tag.getBoolean("Running");
 		direction = tag.getInt("Direction") < 0 ? -1 : 1;
 		power = tag.getFloat("Power");
@@ -276,7 +343,7 @@ public class DieselEngineBlockEntity extends GeneratingKineticBlockEntity {
 		stall = Stall.values()[Math.min(Math.max(0, tag.getInt("Stall")), Stall.values().length - 1)];
 	}
 
-	/** Fuel goes in at its back and bottom; nothing comes out. */
+	/** Fuel goes in at its back and bottom, and on the moon oxygen with it; nothing comes out. */
 	@Nonnull
 	@Override
 	public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
@@ -292,30 +359,33 @@ public class DieselEngineBlockEntity extends GeneratingKineticBlockEntity {
 		intake.invalidate();
 	}
 
+	/** Its fuel tank, and the oxygen it takes only where there is no air to burn in. */
 	private class Intake implements IFluidHandler {
 		@Override
 		public int getTanks() {
-			return 1;
+			return 2;
 		}
 
 		@Nonnull
 		@Override
 		public FluidStack getFluidInTank(int index) {
-			return tank.getFluid();
+			return index == 1 ? oxygen.getFluid() : tank.getFluid();
 		}
 
 		@Override
 		public int getTankCapacity(int index) {
-			return TANK;
+			return index == 1 ? OXYGEN_TANK : TANK;
 		}
 
 		@Override
 		public boolean isFluidValid(int index, @Nonnull FluidStack stack) {
-			return tank.isFluidValid(stack);
+			return index == 1 ? airless() && oxygen.isFluidValid(stack) : tank.isFluidValid(stack);
 		}
 
 		@Override
 		public int fill(FluidStack resource, FluidAction action) {
+			if (isOxygen(resource))
+				return airless() ? oxygen.fill(resource, action) : 0;
 			return tank.fill(resource, action);
 		}
 

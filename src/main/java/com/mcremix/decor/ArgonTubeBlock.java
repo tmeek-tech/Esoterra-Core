@@ -1,7 +1,7 @@
 package com.mcremix.decor;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nullable;
 
@@ -45,7 +45,8 @@ public class ArgonTubeBlock extends ElectricBlock implements IBE<ArgonTubeBlockE
 		JOINS_POS = BooleanProperty.create("joins_pos");
 	/** Power Grid's colours for the + and - terminals. */
 	private static final int RED = 16726843, BLUE = 3899647;
-	private static final Map<BlockState, VoxelShape> SHAPES = new HashMap<>();
+	/** Filled as shapes are asked for, by the server and, in single player, the client at once (0.46.1). */
+	private static final Map<BlockState, VoxelShape> SHAPES = new ConcurrentHashMap<>();
 
 	public ArgonTubeBlock(Properties properties) {
 		super(properties);

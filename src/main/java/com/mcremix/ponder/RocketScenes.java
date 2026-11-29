@@ -55,7 +55,7 @@ public class RocketScenes {
 		scene.idle(15);
 		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("Then its fuel: liquid oxygen in copper, aluminium or glass, as it cracks steel and iron, and kerosene in anything")
+			.text("Then its fuel: liquid oxygen in copper, brass or aluminium, as it cracks steel and iron, and kerosene in anything. Keep aluminium off the engine: it melts")
 			.pointAt(util.vector().blockSurface(oxygen, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(100);

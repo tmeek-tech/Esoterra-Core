@@ -17,7 +17,8 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 /**
  * A shapeless recipe that gives back the glass bottle a water bottle was poured from, as a bucket recipe gives back the
  * bucket: flour and a water bottle knead into dough (0.41.0), so bread need not wait for iron for a bucket. Written as
- * {@code mcremix:crafting_shapeless_keep_bottle}, otherwise exactly as vanilla's shapeless recipes.
+ * {@code mcremix:crafting_shapeless_keep_bottle}, otherwise exactly as vanilla's shapeless recipes. Create's mixer gives
+ * the bottle back through this; its Mechanical Crafter through {@code MechanicalCrafterBlockEntityMixin}.
  */
 public class KeepBottleRecipe extends ShapelessRecipe {
 	public KeepBottleRecipe(ShapelessRecipe base) {
@@ -29,9 +30,18 @@ public class KeepBottleRecipe extends ShapelessRecipe {
 	public NonNullList<ItemStack> getRemainingItems(CraftingContainer container) {
 		NonNullList<ItemStack> left = super.getRemainingItems(container);
 		for (int i = 0; i < left.size(); i++)
-			if (left.get(i).isEmpty() && container.getItem(i).getItem() instanceof PotionItem)
-				left.set(i, new ItemStack(Items.GLASS_BOTTLE));
+			if (left.get(i).isEmpty() && givesBack(container.getItem(i)))
+				left.set(i, bottle());
 		return left;
+	}
+
+	/** Whether what went in leaves a glass bottle here: a potion, which of itself leaves nothing. */
+	public static boolean givesBack(ItemStack stack) {
+		return stack.getItem() instanceof PotionItem && !stack.hasCraftingRemainingItem();
+	}
+
+	public static ItemStack bottle() {
+		return new ItemStack(Items.GLASS_BOTTLE);
 	}
 
 	@Override

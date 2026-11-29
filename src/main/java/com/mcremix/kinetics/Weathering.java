@@ -9,6 +9,7 @@ import com.mcremix.config.RemixConfig;
 import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.fluids.Patina;
 import com.mcremix.machines.MachineBody;
+import com.mcremix.moon.Moon;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
 import net.minecraft.core.BlockPos;
@@ -31,7 +32,8 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  * iron pipes, pumps and tanks with their {@link Patina}, Immersive Weathering's iron, this mod's kinetic parts), moves on a stage now and then at the pace set in the server config, without waiting for the blocks around it as vanilla copper does, and stops at a final
  * stage of its own, the second to last or the last, so a build weathers into a mix. Iron only rusts while wet, or under rustier iron that rust runs down
  * from ({@link #rustierAbove}), though Immersive Weathering's iron rusts anywhere with {@code ironRustsWhenDry} on.
- * Steel rusts where this mod's iron does, but never past its first stage ({@link #lastStage}).
+ * Steel rusts where this mod's iron does, but never past its first stage ({@link #lastStage}). Nothing weathers on
+ * the moon, where there is no air (0.46.1).
  * Every random tick passes through {@link #randomTick} (see
  * {@code BlockStateBaseMixin}); with {@code fastWeathering} off each block keeps its own mod's rules, which for this
  * mod's parts are {@link #mayWeather} and {@link #rust}, and for Create's copper pipes, pumps and tanks, which have
@@ -60,6 +62,9 @@ public class Weathering {
 		Enum<?> stage = stage(state);
 		if (stage == null)
 			return false;
+		// with no air on the moon nothing tarnishes or rusts, in either mode, whoever's block it is (Taran, 0.46.1)
+		if (Moon.isAirless(level))
+			return true;
 		if (!RemixConfig.get(RemixConfig.FAST_WEATHERING)) {
 			if (!Patina.has(state))
 				return false;

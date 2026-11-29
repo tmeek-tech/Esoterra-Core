@@ -1,0 +1,19 @@
+{
+  "formula": "Pb",
+  "items": [
+    "mcremix:lead_ingot",
+    "mcremix:lead_nugget",
+    "mcremix:lead_sheet",
+    "mcremix:lead_block"
+  ],
+  "fluids": [
+    "mcremix:molten_lead"
+  ],
+  "atoms": [
+    {
+      "l": "Pb",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

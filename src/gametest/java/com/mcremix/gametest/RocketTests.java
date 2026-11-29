@@ -42,8 +42,10 @@ import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
@@ -399,6 +401,85 @@ public class RocketTests {
 					landed.getY(), ticks[0] / 20);
 			});
 		});
+	}
+
+	/** Starts the count from the seat, as a player sitting in it would. */
+	static TestPlayer countDown(GameTestHelper h) {
+		TestPlayer player = GT.player(h, SEAT.east());
+		seat(h, player);
+		GT.click(h, player, COMPUTER, Direction.UP, 1, net.minecraft.world.item.ItemStack.EMPTY);
+		int countdown = ((FlightComputerBlockEntity) h.getBlockEntity(COMPUTER)).countdown();
+		h.assertTrue(countdown == FlightComputerBlockEntity.COUNTDOWN, "the count should have started: " + countdown);
+		return player;
+	}
+
+	static final int LIT_BY = FlightComputerBlockEntity.COUNTDOWN - FlightComputerBlockEntity.IGNITION + 5;
+
+	static void assertEnginesOut(GameTestHelper h, String why) {
+		for (BlockPos half : new BlockPos[] { NOZZLE, CHAMBER })
+			h.assertFalse(RocketEngineBlock.isLit(h.getBlockState(half)), why);
+		h.assertTrue(HeatSources.heatOf(h.getBlockState(NOZZLE)) == HeatLevel.COLD, "an engine out is cold");
+	}
+
+	/**
+	 * Broken in the count, after the engines are lit, the Flight Computer leaves none of them burning (0.46.1: they
+	 * burnt on for good, Blazing hot).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void theEnginesGoOutWithTheComputerBrokenInTheCount(GameTestHelper h) {
+		build(h, true, KEROSENE, OXYGEN);
+		h.runAfterDelay(2, () -> {
+			TestPlayer player = countDown(h);
+			h.runAfterDelay(LIT_BY, () -> {
+				h.assertTrue(RocketEngineBlock.isLit(h.getBlockState(NOZZLE)), "the engine should be lit by now");
+				h.destroyBlock(COMPUTER);
+			});
+			h.runAfterDelay(LIT_BY + 20, () -> {
+				assertEnginesOut(h, "with the computer gone the engine should be out");
+				player.stopRiding();
+				h.succeed();
+			});
+		});
+	}
+
+	/**
+	 * An engine cut off from the rocket after it is lit, its tank broken out from over it, goes out as the count stops,
+	 * though it is no longer part of the rocket the computer finds (0.46.1: it burnt on for good).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void anEngineCutOffInTheCountGoesOut(GameTestHelper h) {
+		build(h, true, KEROSENE, OXYGEN);
+		h.runAfterDelay(2, () -> {
+			TestPlayer player = countDown(h);
+			FlightComputerBlockEntity computer = (FlightComputerBlockEntity) h.getBlockEntity(COMPUTER);
+			h.runAfterDelay(LIT_BY, () -> {
+				h.assertTrue(RocketEngineBlock.isLit(h.getBlockState(NOZZLE)), "the engine should be lit by now");
+				h.destroyBlock(OXYGEN_TANK);
+			});
+			h.runAfterDelay(LIT_BY + 20, () -> {
+				h.assertTrue(computer.countdown() < 0, "with no engine left on it the count should stop: "
+					+ computer.countdown());
+				assertEnginesOut(h, "the engine cut off should be out");
+				player.stopRiding();
+				h.succeed();
+			});
+		});
+	}
+
+	/**
+	 * The ground beside a rocket arriving where nothing is loaded yet is found where it is, so a rider with no seat is
+	 * set down on it (0.46.1: unloaded, the spot read as the bottom of the world, the moon's bedrock).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void theGroundBesideAnArrivingRocketIsFoundUnloaded(GameTestHelper h) {
+		ServerLevel moon = h.getLevel().getServer().getLevel(Moon.LEVEL);
+		BlockPos far = h.absolutePos(p(8, 0, 8)).offset(20_000, 0, 20_000);
+		h.assertFalse(moon.hasChunk(far.getX() >> 4, far.getZ() >> 4), "that far out nothing should be loaded yet");
+		Vec3 ground = RocketEntity.groundAt(moon, far.getX() + .5, far.getZ() + .5);
+		int top = moon.getHeight(Heightmap.Types.MOTION_BLOCKING, far.getX(), far.getZ());
+		h.assertTrue(ground.y == top && top > moon.getMinBuildHeight() + 2,
+			"it should be on the ground at y " + top + ", not at y " + ground.y);
+		h.succeed();
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)

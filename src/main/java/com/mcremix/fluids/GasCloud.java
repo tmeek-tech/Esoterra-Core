@@ -2,6 +2,7 @@ package com.mcremix.fluids;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -170,6 +171,19 @@ public abstract class GasCloud extends Entity {
 	protected void readAdditionalSaveData(CompoundTag tag) {
 		life = tag.getInt("Life");
 		entityData.set(RADIUS, radiusFor(life));
+	}
+
+	/**
+	 * Saves the places a cloud has already acted on, so one loaded again with its chunk acts on each once all the same.
+	 */
+	protected static void putPlaces(CompoundTag tag, String key, Set<BlockPos> places) {
+		tag.putLongArray(key, places.stream().mapToLong(BlockPos::asLong).toArray());
+	}
+
+	protected static void getPlaces(CompoundTag tag, String key, Set<BlockPos> places) {
+		places.clear();
+		for (long packed : tag.getLongArray(key))
+			places.add(BlockPos.of(packed));
 	}
 
 	@Override

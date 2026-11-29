@@ -775,6 +775,62 @@ public class RuinTests {
 		h.succeed();
 	}
 
+	/**
+	 * A bed with one half still on its floor stays, held up by it, though the other half hangs over a drop: beds against
+	 * the edge of a loft over a room, their heads out over the room, are left whole as often as salvage is (0.46.1: a
+	 * bed whose floor gave way under only one half was lost, as if it had nowhere to land).
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void aBedWithAHalfStillOnItsFloorStays(GameTestHelper h) {
+		BlockState stone = Blocks.STONE.defaultBlockState(), planks = Blocks.OAK_PLANKS.defaultBlockState();
+		BlockState air = Blocks.AIR.defaultBlockState();
+		BlockState foot = Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.EAST);
+		int houses = 0, beds = 0, kept = 0, broken = 0;
+		for (int copy = 0; houses < 8 && copy < 400; copy++) {
+			BlockPos origin = new BlockPos(100_000 + 32 * copy, 100, 180_000);
+			// young enough that its walls stand, so only the drop under the beds' heads is in question
+			if (RuinProcessor.decay(origin, origin) > 0.35f || burns(h, origin))
+				continue;
+			houses++;
+			// a 12 by 12 room, stone floored and plank walled and roofed, with a loft over its west half four high
+			Map<BlockPos, BlockState> blocks = new LinkedHashMap<>();
+			for (int x = 0; x < 12; x++)
+				for (int z = 0; z < 12; z++)
+					for (int y = 0; y <= 6; y++) {
+						boolean wall = x == 0 || x == 11 || z == 0 || z == 11, loft = y == 3 && x <= 5;
+						blocks.put(origin.offset(x, y, z), y == 0 ? stone : y == 6 || wall || loft ? planks : air);
+					}
+			for (int z = 1; z < 11; z += 2) {
+				blocks.put(origin.offset(5, 4, z), foot.setValue(BedBlock.PART, BedPart.FOOT));
+				blocks.put(origin.offset(6, 4, z), foot.setValue(BedBlock.PART, BedPart.HEAD));
+				beds++;
+			}
+			List<StructureBlockInfo> infos = new ArrayList<>();
+			blocks.forEach((pos, state) -> infos.add(new StructureBlockInfo(pos, state, null)));
+			StructurePlaceSettings settings = new StructurePlaceSettings()
+				.setBoundingBox(BoundingBox.fromCorners(origin.offset(-2, -2, -2), origin.offset(13, 8, 13)));
+			Map<BlockPos, BlockState> out = new HashMap<>();
+			for (StructureBlockInfo info : RuinProcessor.HOUSE.finalizeProcessing(h.getLevel(), origin, origin, infos, infos,
+				settings))
+				out.put(info.pos(), info.state());
+			for (int z = 1; z < 11; z += 2) {
+				boolean footLeft = out.get(origin.offset(5, 4, z)).is(Blocks.RED_BED);
+				boolean headLeft = out.get(origin.offset(6, 4, z)).is(Blocks.RED_BED);
+				if (footLeft != headLeft)
+					broken++;
+				else if (footLeft)
+					kept++;
+			}
+		}
+		McRemix.LOGGER.info("[gametest] beds on a loft's edge in {} young houses: {} of {} left whole", houses, kept,
+			beds);
+		h.assertTrue(houses == 8, "only " + houses + " young houses found");
+		h.assertTrue(broken == 0, broken + " beds lost one half");
+		h.assertTrue(kept >= beds / 3, "a bed with its foot on the loft should be left as often as salvage is: " + kept
+			+ " of " + beds);
+		h.succeed();
+	}
+
 	/** A street placed as built and then as a ruin, and the ruin's census and faults it did not have as built. */
 	static Map<String, Integer> street(GameTestHelper h, String street, Map<String, Integer> built, List<String> faults) {
 		BlockPos at = h.absolutePos(p(0, 2, 0));

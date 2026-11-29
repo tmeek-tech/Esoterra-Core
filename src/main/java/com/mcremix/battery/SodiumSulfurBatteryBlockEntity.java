@@ -30,6 +30,8 @@ public class SodiumSulfurBatteryBlockEntity extends MultiBlockBatteryEntity impl
 	/** Power Grid's own Battery's resistance when empty: at 12 V, about a milliamp. */
 	public static final float COLD_RESISTANCE = 10000f;
 	public static final int CHECK_EVERY = 10;
+	/** Seconds a tick, as Power Grid counts a battery's charge. */
+	private static final double TICK = .05;
 
 	private boolean hot;
 	private int checkIn;
@@ -51,6 +53,26 @@ public class SodiumSulfurBatteryBlockEntity extends MultiBlockBatteryEntity impl
 		updateParameters();
 		setChanged();
 		sendData();
+	}
+
+	/**
+	 * Power Grid's own, but a hot battery drained to empty still charges: Power Grid counts charge by the battery's
+	 * voltage and takes that away once it is empty, so current pushed in then charges it from empty, as the lead-acid
+	 * battery's does.
+	 */
+	@Override
+	public void electricalTick() {
+		if (sourceCoupling == null || level == null || level.isClientSide) {
+			super.electricalTick();
+			return;
+		}
+		double before = energy, current = sourceCoupling.getCurrent();
+		super.electricalTick();
+		if (isController() && hot && before <= 0 && current > 0 && capacity > 0) {
+			energy = Math.min(capacity, current * spec.calculateVoltage(0f) * TICK);
+			updateParameters();
+			setChanged();
+		}
 	}
 
 	/** Whether every block of the bottom of this controller's battery stands on {@link #NEEDS} heat or hotter. */
@@ -77,7 +99,8 @@ public class SodiumSulfurBatteryBlockEntity extends MultiBlockBatteryEntity impl
 
 	/**
 	 * Power Grid's own, but hot or cold: the voltage and resistance its charge gives while hot, the cold resistance
-	 * otherwise. Unlike Power Grid's it sets the resistance even when empty, so an empty battery warmed up again charges.
+	 * otherwise. Unlike Power Grid's it sets the resistance even when empty, so an empty battery warmed up again charges
+	 * ({@link #electricalTick}).
 	 */
 	@Override
 	public void updateParameters() {

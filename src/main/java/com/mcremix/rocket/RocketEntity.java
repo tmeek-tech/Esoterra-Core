@@ -378,7 +378,17 @@ public class RocketEntity extends AbstractContraptionEntity {
 
 	/** On the ground just east of the rocket, clear of it. */
 	private Vec3 besideOnTheGround(Level level) {
-		BlockPos column = BlockPos.containing(getX() + contraption.bounds.maxX + 1.5, 0, getZ() + 0.5);
+		return groundAt(level, getX() + contraption.bounds.maxX + 1.5, getZ() + 0.5);
+	}
+
+	/**
+	 * On top of the ground at a spot, its chunk loaded first: beside a rocket that has just crossed, it may be in a
+	 * chunk nothing has loaded yet, whose height reads as the bottom of the world (0.46.1: a rider with no seat was set
+	 * down in the bedrock when that spot was in the next chunk over).
+	 */
+	public static Vec3 groundAt(Level level, double x, double z) {
+		BlockPos column = BlockPos.containing(x, 0, z);
+		level.getChunk(SectionPos.blockToSectionCoord(column.getX()), SectionPos.blockToSectionCoord(column.getZ()));
 		return Vec3.atBottomCenterOf(level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column));
 	}
 

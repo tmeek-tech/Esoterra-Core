@@ -13,6 +13,7 @@ import com.mcremix.McRemix;
 import com.mcremix.electrolysis.Gases;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.EthyleneCloud;
+import com.mcremix.fluids.GasCloud;
 import com.mcremix.fluids.HydrogenChlorideMist;
 import com.mcremix.fluids.VinylChlorideHaze;
 import com.mcremix.kinetics.KineticFamilies;
@@ -23,8 +24,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
@@ -129,13 +132,29 @@ public class PlasticsTests {
 		Gases.escape((ServerLevel) h.getLevel(), h.absoluteVec(Vec3.atBottomCenterOf(at)), List.of(gas.stack(amount)));
 	}
 
+	/**
+	 * Saves the cloud of {@code kind} over {@code at} and loads it again in its place, as its chunk going and coming
+	 * back does: the copy is a new cloud, with only what was saved.
+	 */
+	static void reload(GameTestHelper h, Class<? extends GasCloud> kind, BlockPos at) {
+		List<? extends GasCloud> clouds = h.getLevel().getEntitiesOfClass(kind, new AABB(h.absolutePos(at)).inflate(4));
+		h.assertTrue(clouds.size() == 1, "there should be one cloud to reload, there are " + clouds.size());
+		GasCloud cloud = clouds.get(0);
+		CompoundTag saved = cloud.saveWithoutId(new CompoundTag());
+		cloud.discard();
+		Entity copy = cloud.getType().create(h.getLevel());
+		copy.load(saved);
+		h.assertTrue(h.getLevel().addFreshEntity(copy), "the reloaded cloud should go back in");
+	}
+
 	static int age(GameTestHelper h, BlockPos wheat) {
 		return h.getBlockState(wheat).getValue(CropBlock.AGE);
 	}
 
 	/**
 	 * A bucket of ethylene let loose over a wheat field grows the wheat under it one stage, and only one however long it
-	 * hangs there, and is gone in five seconds. Wheat out of its reach doesn't grow.
+	 * hangs there, saved and loaded again with its chunk too, and is gone in five seconds. Wheat out of its reach doesn't
+	 * grow.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void ethyleneRipensCropsOnceACloud(GameTestHelper h) {
@@ -148,6 +167,7 @@ public class PlasticsTests {
 		h.runAtTickTime(30, () -> {
 			h.assertTrue(age(h, under) == 1 && age(h, beside) == 1, "the wheat under the cloud should grow a stage");
 			h.assertTrue(age(h, far) == 0, "wheat out of its reach should not grow");
+			reload(h, EthyleneCloud.class, under);
 		});
 		h.runAtTickTime(90, () -> h.assertTrue(age(h, under) == 1 && age(h, beside) == 1,
 			"each crop should grow only once for each cloud"));
@@ -178,7 +198,8 @@ public class PlasticsTests {
 
 	/**
 	 * A bucket of hydrogen chloride let loose over metal rusts the iron shaft and weathers the copper under it a stage,
-	 * once for the mist however long it hangs there. Waxed copper under it, and copper out of its reach, stay as they are.
+	 * once for the mist however long it hangs there, saved and loaded again with its chunk too. Waxed copper under it, and
+	 * copper out of its reach, stay as they are.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void hydrogenChlorideMistRustsMetalOnce(GameTestHelper h) {
@@ -193,6 +214,7 @@ public class PlasticsTests {
 			GT.assertIs(h, shaft, KineticFamilies.get("exposed_iron_shaft").get());
 			GT.assertIs(h, waxed, Blocks.WAXED_COPPER_BLOCK);
 			GT.assertIs(h, far, Blocks.COPPER_BLOCK);
+			reload(h, HydrogenChlorideMist.class, copper.above());
 		});
 		h.runAtTickTime(90, () -> {
 			GT.assertIs(h, copper, Blocks.EXPOSED_COPPER);

@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 
 import com.mcremix.config.RemixConfig;
 import com.mcremix.decor.CreosoteBlocks;
+import com.mcremix.moon.Moon;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.contraption.BlockMovementChecks;
 import com.simibubi.create.api.contraption.BlockMovementChecks.CheckResult;
@@ -351,7 +352,8 @@ public final class Brackets {
 			behaviour.applyBracket(back.get());
 			return;
 		}
-		if (!tiered.variant().canWeather())
+		// nor on the moon, with no air (0.46.1)
+		if (!tiered.variant().canWeather() || Moon.isAirless(level))
 			return;
 		int speed = level.getGameRules().getInt(GameRules.RULE_RANDOMTICKING);
 		if (speed <= 0 || level.random.nextInt(4096) >= speed)

@@ -13,11 +13,19 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = McRemix.ID, value = Dist.CLIENT)
 public class ClientEvents {
+
+	/** The rockets' roars follow what is in the client's world, so they go with it. */
+	@SubscribeEvent
+	public static void onLevelUnload(LevelEvent.Unload event) {
+		if (event.getLevel().isClientSide())
+			RocketClient.forget();
+	}
 
 	/**
 	 * Every drill names the bits it goes down with, and every saw its blade, under its name: iron for a new one, Create's

@@ -18,8 +18,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Breaking a vat's controller breaks up the vat before Create takes the tank apart: what it held drops and its gases
- * escape. (Breaking any other of its tanks reaches the controller through Create's own split.) A tank moved by a
+ * Breaking any of a vat's tanks breaks up the vat before Create takes the tank apart: what it held drops and its gases
+ * escape. (Until 0.46.1 any other of its tanks reached the controller through Create's own split, which a vat growing
+ * runs too, so growing one emptied it.) A tank moved by a
  * contraption keeps its vat's contents, which go with it. A standing vat's windows stay shut: a wrench does nothing to
  * them until it is taken apart.
  */
@@ -31,8 +32,11 @@ public abstract class FluidTankBlockMixin {
 		CallbackInfo ci) {
 		if (level.isClientSide || moving || state.is(newState.getBlock()))
 			return;
-		if (level.getBlockEntity(pos) instanceof FluidTankBlockEntity tank && tank.isController())
-			((VatHolder) tank).mcremix$vat().breakUp();
+		if (!(level.getBlockEntity(pos) instanceof FluidTankBlockEntity tank))
+			return;
+		FluidTankBlockEntity controller = tank.isController() ? tank : tank.getControllerBE();
+		if (controller != null)
+			((VatHolder) controller).mcremix$vat().breakUp();
 	}
 
 	@Inject(method = "onWrenched", at = @At("HEAD"), cancellable = true)

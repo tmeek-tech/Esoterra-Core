@@ -4940,3 +4940,200 @@ stopping a launch, sums that climb from the computer, and a husk with no seat se
 `MoonTests` (3): the moon isn't experimental, an item and a thrown potion fall at a sixth of Earth's gravity there, and
 its biomes far out, looked up before any ground there is asked for, are the ground's. `QuestBookTests` also checks that
 every dimension a quest sends you to exists.
+
+## 66. Review fixes (0.46.1)
+
+Taran's ask of 2026-11-28, "Can you go through the whole mod to look for ways to improve it? Also fix any bugs you
+find." One review pass over the whole mod, on top of 0.46.0. Each bug it found is fixed with a test; the ways to improve
+it went to Taran on two cards (project memory, `mod-review-cards.md`). Taran answered both on 2026-11-29: the moon's
+vacuum should also stop diesel engines and copper weathering ("Yes, both", built below), and old chunks keep the ores
+they were made with ("Leave old chunks as they are"; Taran's worlds so far are all test worlds).
+
+**On the moon a diesel engine needs piped oxygen, and nothing weathers** (Taran's card). The engine
+(`DieselEngineBlockEntity`) gets a second tank, for oxygen, that its inlet fills only where the level is airless; on
+Earth the inlet takes no oxygen. There it burns a mB of oxygen for every `SteelFurnaceBlockEntity.FUEL_PER_OXYGEN` (2)
+mB of fuel, as the Steel Furnace does: with fuel and no oxygen it won't catch however long it is cranked, and when the
+oxygen runs out it stalls ("Stalled: it ran out of oxygen") and must be cranked again once there is more. The goggles
+show the oxygen and how many seconds it lasts, its tooltip and Ponder scene say so, and it keeps its oxygen in NBT.
+`Weathering.randomTick` returns early on the moon for every block, so neither the mod's tiered parts nor vanilla's or
+Create's copper ages there, in either weathering mode; a bracket (`Brackets.weather`) doesn't either. Blaze burners keep
+burning, as the card said.
+
+**A Furnace lost its empty bucket when its tray was full** (`KilnBlockEntity.takeFuel`). A lava bucket burnt as fuel
+leaves its bucket in the output tray; with the tray full, the bucket was gone. It now comes out of the firebox door.
+
+**Tin, lead and the ores' minerals show their formulas** (`tools/gen_assets.py`). 0.45.0's tin and lead had no symbol,
+though Taran's 0.26.0 rule gives one to every material of one element, and 0.42.0's native copper had none either: tin's
+ingot, nugget and block and molten tin now show Sn, lead's ingot, nugget, sheet and block and molten lead Pb, and native
+copper Cu. Tin is drawn grey-green and lead slate (`StructuralFormula.COLOURS`). The ores' minerals had no formula,
+though card E draws one on every mineral and rutile always had its own: hematite Fe2O3, magnetite Fe3O4 (one ferrous
+iron to two ferric), pyrite FeS2 (its sulfur in pairs, as disulfide), chalcopyrite CuFeS2, malachite Cu2CO3(OH)2,
+sphalerite ZnS, ilmenite FeTiO3, cassiterite SnO2, galena PbS and litharge PbO, each drawn as its ions. Ore blocks,
+bauxite and ilmenite sand are rock with the mineral in it, and show none.
+
+**The argon tube's shapes** (`ArgonTubeBlock`) were kept in a plain map, filled the first time each was asked for, which
+in single player the server and the client can do at once. It is now a concurrent map. No test: it is a race.
+
+**Goggles follow the work.** A Furnace sent its state once a second only while it fired, so one lit with nothing to fire
+kept showing its fuel's full time until it took the next (`KilnBlockEntity`); bench glass sent nothing while it worked
+(`BenchGlassBlockEntity`), and an incomplete still nothing as its pieces went on and off (`RoundFlaskBlockEntity`). They
+now send it once a second while lit or working, and the still whenever what it lacks changes. A Furnace that goes out on
+the moon with fuel part-burnt keeps that fuel's heat for when it is lit again, as one put out with a shovel always did
+(`goOut`).
+
+**A wrench never turns a coil condenser to face up** (`CoilCondenserBlock.getRotatedBlockState`): facing up it serves
+nothing but looks just as it does standing on a flask, so a turn that would face it up faces it down, as placing does.
+
+**Vats.** Create takes a growing tank apart and puts it together again bigger, and that split broke the vat up, so a vat
+that grew dropped its items, let out its gases and lost its other liquids, keeping only its tank's own fluid. Now only a
+tank broken breaks a vat up, any of its tanks (`FluidTankBlockMixin`), and a vat whose controller joins another's tanks
+as it grows hands what it held to that one (`FluidTankBlockEntityMixin`, `Vat.absorb`). A vat that gives way to heat or
+cold spills its other liquids beside its tank's own instead of losing them (`Vat.drainLiquids`, `Overheating.giveWay`),
+and liquid nitrogen in a layer over water now cracks a steel vat: only the tank's own fluid was looked at
+(`Vat.tooCold`). A vat, a Vat Mixer and an Electrolyser on a basin keep the id of what they were working on ("Working",
+"Stirring", "Splitting") and find the recipe again after a load, so a batch part-way through carries on.
+
+**The Steel Furnace takes methanol for dimethylaniline** (`SteelFurnaceBlockEntity.takesCoFeed`). Its second feed tank
+refused any fluid some recipe takes first, and methanol is formaldehyde's feed, so dimethylaniline could not be made.
+While the feed tank holds something it now takes whatever that job takes second; while it is empty, a fluid some recipe
+takes second and none first, as before, or one a recipe takes second whose catalyst lies in the chamber when the
+catalyst of the recipe that takes it first does not (methanol with alumina there and no copper mesh).
+
+**Brackets.** Honeycomb waxes a bracket with its part, and an axe scrapes it or takes its wax off with it
+(`PartSwaps.followed`); the bracket was put back as it was, and went on weathering on a waxed part. A bracket taken off
+on the server alone (ground off, burnt, melted away) came off on clients too late or never, still drawn and counted in
+their goggles: a client told of a part with no bracket now takes it off (`BracketedBlockEntityBehaviourMixin`). A
+titanium bracket wrenched off as it flares leaves nothing to burn, and no powder (`FrictionHeatBehaviour`,
+`TitaniumBurning`).
+
+**Fittings outlive their machine.** Bits or a blade fitted to a drill or saw that melts (aluminium) or burns (titanium)
+drop as items with the frame's metal (`Fittings.dropFitted`, from `AluminiumMelting`, `FrictionHeat.melt` and
+`TitaniumBurning`); they went with it. An expansion valve melts into the rough aluminium of its tank and two sheets
+(`AluminiumMelting.metalIn`). A saw keeps its blade through a save: Create's `write` returns early for a save and for a
+sync with no cutting sound, so the mixin's tail never ran for a save (`SawBlockEntityMixin`, at every return now). The
+same kept the golden saw's sparks from showing: clients were never told a stone skated on it, and Create's `tick`
+returns early while one does (at every return too).
+
+**Fans, pipes and pumps.** A fan blowing to the edge of the loaded world loaded the chunk past it to see what it cooled;
+it now stops there (`AirCurrentMixin`). A PVC pipe on a contraption turns its cut joints with it (`PvcPipeBlockEntity`
+is a `TransformableBlockEntity`), and an electric pump, Power Grid's and this mod's, reaches twice its own range through
+PVC, as Create's pump does (`ElectricPumpBlockEntityMixin`, counted in half-blocks as `PumpBlockEntityMixin` counts).
+
+**Spills.** A gas cloud saves where it has already acted, so one loaded again with its chunk acts on each block once, as
+before (`GasCloud.putPlaces`: ethylene's ripened crops, hydrogen chloride's and sulfur trioxide's eaten blocks). Molten
+metal over a lone block of water sets on it, and crude oil on lava or beside molten metal goes up: Forge asks a fluid
+about its sides and the block above, never the one below (`ModFluids.registerInteractions`, `CrudeOilBlock.meetsLava`).
+Warm and cold water boil off on the moon and in the Nether as plain water does (`AmbientLiquidBlock`; set to air, since
+removing a liquid's block only puts the liquid back).
+
+**Water, wax and bottles.** Urea grows seagrass and coral under water as bone meal does, by hand on the floor of a pool
+or from a dispenser facing the water (`UreaItem`). A dispenser's empty bucket dipped in the sea comes up with salt
+water, and where it snows with cold water, as a player's does: vanilla's dispensers fire no `FillBucketEvent`
+(`WildWater.setup`). Mechanical Crafters kneading flour and a water bottle give the bottle back with the dough, as a
+crafting table does: Create's crafter gives back only what an item leaves of itself
+(`MechanicalCrafterBlockEntityMixin`, `KeepBottleRecipe.givesBack`). Paraffin wax waxes Create's copper shingles and
+tiles, as honeycomb does (24 recipes, `tools/gen_oil.py`). Wax Off counts any axe in `minecraft:axes`, so the bronze axe
+as well as the flint hatchet (`tools/gen_early.py`).
+
+**A hot sodium-sulfur battery drained to empty charges again** (`SodiumSulfurBatteryBlockEntity.electricalTick`). Power
+Grid counts charge by the battery's voltage and takes it away at empty, so current pushed in never charged it; it now
+charges from empty, as the lead-acid battery does.
+
+**Crucibles.** A comparator by any block of a big crucible reads it, not only one by the block that holds it (the
+crucible tells its other blocks' comparators). A bucket of molten metal a crucible has no room for stays full: passed
+on, it emptied itself on top. A big crucible printed from a schematic goes down as plain crucibles that join again as
+the last lands (`CrucibleBlock.filterStates`); each printed block was a big crucible of its own that never tipped.
+
+**A Pressurizer printed from a schematic still pulls a vacuum** (`PressurizerBlockEntity.writeSafe`). A schematic keeps
+only what a block writes safely, so the copy read as one saved before 0.37.0, lost the way it was turned and squeezed
+whichever way its shaft turned.
+
+**The rocket.** Engines lit by the countdown go out when the count stops, whether its Flight Computer is broken or an
+engine cut off stops it (`FlightComputerBlockEntity` remembers what it lit); one stayed lit for good, free Blazing heat.
+A rider set down beside an arriving rocket finds the ground in a chunk nothing has loaded yet (`RocketEntity.groundAt`
+loads it): its height read as the bottom of the world. On clients a stopped roar is let go as the next one starts, and
+every one as the world unloads (they were never let go); a roar carries 64 blocks, and on the pad it grows as the
+engines spool up, from a third at ignition to full at lift-off (it stayed as loud as it started; `RocketClient`). JEI's
+Furnace heat page notes that the rocket engine heats from below only while it burns, from three seconds before lift-off
+(`KilnHeatCategory`).
+
+**Nothing set down burning stays lit on the moon** (`MoonRules.placed`, from `BlockStateBaseMixin`). Fire itself always
+went out there, but only a torch, lantern or campfire placed by hand, or a campfire or candle lit by hand, was stopped:
+a campfire or candle that a dispenser's flint and steel or a burning arrow lit, and anything burning that a rocket
+landed or a schematic printed, kept burning. Whatever is set down burning there now goes out or drops at the end of the
+tick: campfires, soul campfires and candles go out, and torches, lanterns and jack o'lanterns drop (redstone torches
+stay).
+
+**Villages.** With breeding off, a fed villager was still "ready to breed" and took a spare bed for a child that never
+came, holding it for good; it is now never ready (`VillagerMixin`, `Villager.canBreed`). A ruined house's bed with one
+half still resting on its floor stays; both halves were lost, as if they had nowhere to land (`Collapse.drop`).
+
+**Distillation columns keep their cuts as they shrink** (`Column.settle`). A column broken in the middle, widened, or
+whose wide controller is broken re-forms smaller, and the sections above where it ends now pour their cuts, reflux and
+trace into the column that takes those blocks; they were lost.
+
+**Ponder text.** Titanium heats three times as much as aluminium, as `FrictionHeat` has it; chain drives come in
+aluminium and titanium too; the rocket's liquid oxygen goes in copper, brass or aluminium (not glass), and aluminium
+melts beside a burning engine.
+
+**Read and left as they were.** The lead-acid battery, a basin's settling (`BasinSettling`), the Pressurizer's and Coil
+Winder's inserting (each checks what fits before it inserts), the flint tools and the logs that need a hatchet, the
+shaft supports, the config and JEI's plugin (`RemixJeiPlugin`; of JEI's pages only the Furnace heat page changed,
+above). The "invalid dist" line in a GameTest log comes from a test calling the goggles on the server, not from the mod.
+
+**Known gaps.** A dispenser on one of Create's contraptions still comes up with plain water. Honeycomb on a part already
+waxed can't wax a bracket fitted to it after. A Flight Computer saved mid-count forgets the count and which engines it
+lit: its rocket's engines burn on until a player comes near and it looks the rocket over, and one cut off from the
+rocket first, or all of them if the computer is broken first, stay lit. So does an engine cut off from a rocket that
+still lifts off without it. Merging two full vats can lose the leftover liquids when the layers run out. A casing in
+hand clicked on a deployer's filter slot swaps its casing rather than setting the filter. A part a contraption sets down
+as it is taken apart comes down unheld, as one machinery places does (Create's `read` returns early for moved blocks).
+On a contraption turning about a level axis a PVC pipe's cuts stay as they were, as its block state's arms do. The gold
+saw's sparks, the rockets' roars and JEI's rocket engine note are on clients only and untested, and rocket-landing
+flames are tested by setting the blocks down, not by a flight.
+
+**Tests.** 570 in the plain set, 45 of them new:
+- `KilnTests`: `aFullTrayDoesNotLoseTheEmptyBucket` (a lava bucket burnt with nine full stacks in the tray lies by the
+  door, the tray as it was), `theEmptyBucketGoesInTheTray` and `aLitFurnaceTellsPlayersHowMuchFuelIsLeft`.
+- `FormulaTests.compoundsShowTheirFormulas` checks tin, lead, their melts' buckets, native copper and the ten minerals.
+- `MoonTests`: `aDieselEngineOnTheMoonBurnsOnPipedOxygen` (on Earth the engine refuses oxygen and runs on air; on the
+  moon it won't catch on diesel alone, catches on 100 mB of oxygen, burns 200 mB of diesel on it and stalls, and stays
+  stalled under the crank), `nothingWeathersOnTheMoon` (copper, exposed copper, Create's copper shingles and a fluid
+  pipe stay as they are through 300 random ticks, while copper on Earth weathers),
+  `aFurnaceGoingOutOnTheMoonKeepsItsFuelsHeat`, `warmAndColdWaterBoilOffOnTheMoon` and
+  `nothingSetDownBurningOnTheMoonStaysLit` (a campfire a dispenser lights, a lit candle, a soul campfire, a torch and a
+  jack o'lantern).
+- `GlassLabTests`: `anIncompleteStillTellsPlayersWhatItLacksNow`, `aWrenchNeverTurnsACondenserToFaceUp`,
+  `labGlassTellsPlayersHowFarOnItIs`.
+- `VatTests`: `aVatThatGivesWaySpillsAllItHeld`, `aLayerOfLiquidNitrogenCracksASteelVat`,
+  `aVatKeepsWhatItHoldsAsItGrows`, `aSmallVatJoinedIntoAWiderOneKeepsWhatItHolds`, `aVatMixerGoesOnStirringAfterALoad`,
+  `aVatGoesOnWithItsBatchAfterALoad`; `ElectrolysisTests.anElectrolyserKeepsItsBatchThroughALoad`;
+  `DyesSulfurTests.theSteelFurnaceTakesMethanolForDimethylaniline`.
+- `FrictionPointTests`: `honeycombAndAnAxeWorkOnABracketWithItsPart`, `aBracketThatComesOffComesOffOnClientsToo`;
+  `TitaniumTests.aTitaniumBracketWrenchedOffAsItFlaresLeavesNothingToBurn`.
+- `DrillTests.fittingsOutliveADrillOrSawThatMeltsOrBurns` (an aluminium drill melted, an aluminium saw by searing heat,
+  a titanium drill burnt: none left, and their diamond and gold fittings lie there); `LiquidAirTests`:
+  `anExpansionValveMeltsIntoRoughAluminium`, `ureaGrowsSeagrassAsBoneMealDoes`;
+  `SawTests.aSawKeepsItsBladeThroughASave`.
+- `FrictionHeatTests.aFanBlowingToTheEdgeOfTheWorldLoadsNothingPastIt`; `PvcPipeTests`:
+  `cutJointsTurnWithAPipeOnAContraption`, `electricPumpsReachTwiceAsFarThroughPvc`.
+- `PlasticsTests`' ethylene and hydrogen chloride tests reload their clouds part-way (`PlasticsTests.reload`);
+  `CrudeOilTests`: `crudeOilOnLavaOrBesideMoltenMetalGoesUp`; `CrucibleTests`: `metalOverALoneBlockOfWaterSetsOnIt`,
+  `comparatorsReadABigCrucibleFromAnyOfItsBlocks`, `aBucketACrucibleHasNoRoomForStaysFull`,
+  `aBigCruciblePrintedFromASchematicJoinsAgain`.
+- `SeaWaterTests.aDispenserDipsItsBucketInTheSeaForSaltWater`; `BreadTests.mechanicalCraftersGiveTheBottleBackToo`;
+  `TinLeadTests.theBronzeAxeScrapesWaxOffForWaxOff` (a fake player earns no advancements, so it asks Wax Off's criterion
+  itself); `SodiumSulfurBatteryTests.aDrainedHotBatteryChargesAgain`.
+- `VacuumSealingTests.aPressurizerPrintedFromASchematicStillPullsAVacuum`; `RocketTests`:
+  `theEnginesGoOutWithTheComputerBrokenInTheCount`, `anEngineCutOffInTheCountGoesOut`,
+  `theGroundBesideAnArrivingRocketIsFoundUnloaded`.
+- `VillageTests.aFedVillagerIsNeverReadyToBreed`; `RuinTests.aBedWithAHalfStillOnItsFloorStays` (eight young houses with
+  five beds each on the edge of a loft, their heads out over the room: none broken, and a third or more kept);
+  `ColumnTests.cutsStayWithTheBlocksAColumnShrinksFrom` (a column broken in the middle, one widened at the bottom, a
+  wide one whose controller is broken).
+
+Changed: `MoonTests.thingsFallSlowlyOnTheMoon` now sets everything falling once the moon's chunk ticks (in a full run
+that could take long enough for the item on Earth to land first); `SawTests.goldenSawSkatesStoneAndStripsLogs` checks
+that clients are told the stone skates, and `sawsOnAPistonCutWhatTheyArePushedInto` that each saw keeps its blade
+through the contraption; `CrudeOilTests.paraffinWaxAndPetroleumCokeStandInForHoneycombAndCoke` waxes Create's copper
+shingles and tiles at every stage with paraffin and honeycomb.

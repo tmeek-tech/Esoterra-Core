@@ -12,6 +12,7 @@ import com.mcremix.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
@@ -70,5 +71,17 @@ public class HydrogenChlorideMist extends GasCloud {
 		Optional<BlockState> next = Weathering.next(state);
 		next.ifPresent(rusted -> level.setBlockAndUpdate(pos, rusted));
 		return next.isPresent();
+	}
+
+	@Override
+	protected void readAdditionalSaveData(CompoundTag tag) {
+		super.readAdditionalSaveData(tag);
+		getPlaces(tag, "Eaten", eaten);
+	}
+
+	@Override
+	protected void addAdditionalSaveData(CompoundTag tag) {
+		super.addAdditionalSaveData(tag);
+		putPlaces(tag, "Eaten", eaten);
 	}
 }

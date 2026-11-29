@@ -59,7 +59,7 @@ public class TitaniumScenes {
 			.placeNearTarget();
 		scene.idle(110);
 		scene.overlay().showText(100)
-			.text("The catch: like aluminium they warm as they turn, but twice as much, so they need twice the cooling. Bare, this gearbox holds only about 128 RPM")
+			.text("The catch: like aluminium they warm as they turn, three times as much. Standing 1,000 °C, they need just twice the cooling. Bare, this gearbox holds only about 128 RPM")
 			.pointAt(util.vector().topOf(gearbox))
 			.placeNearTarget();
 		scene.idle(110);

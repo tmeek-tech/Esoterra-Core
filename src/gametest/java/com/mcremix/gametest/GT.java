@@ -7,6 +7,8 @@ import com.simibubi.create.content.decoration.bracket.BracketedBlockEntityBehavi
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -15,9 +17,15 @@ import java.util.Set;
 
 import javax.annotation.Nullable;
 
+import it.unimi.dsi.fastutil.shorts.ShortSet;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ChunkHolder;
+import net.minecraft.server.level.ChunkMap;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -28,9 +36,11 @@ import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
@@ -156,6 +166,37 @@ public final class GT {
 		return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, container, level)
 			.map(recipe -> recipe.assemble(container, level.registryAccess()))
 			.orElse(ItemStack.EMPTY);
+	}
+
+	/**
+	 * Whether the block at {@code rel} is to be sent to players at the start of the next tick: what a block entity's
+	 * sendData queues, the next tick sending its update tag. Read from its chunk's holder by reflection, for tests of
+	 * what clients are told (their copy is what that tag says, and goggles read it). Mojang's names: tests run only in
+	 * the development environment.
+	 */
+	public static boolean toldClients(GameTestHelper h, BlockPos rel) {
+		ServerLevel level = h.getLevel();
+		BlockPos at = h.absolutePos(rel);
+		try {
+			Method visible = ChunkMap.class.getDeclaredMethod("getVisibleChunkIfPresent", long.class);
+			visible.setAccessible(true);
+			ChunkHolder holder = (ChunkHolder) visible.invoke(level.getChunkSource().chunkMap, ChunkPos.asLong(at));
+			Field changed = ChunkHolder.class.getDeclaredField("changedBlocksPerSection");
+			changed.setAccessible(true);
+			ShortSet section = ((ShortSet[]) changed.get(holder))[level.getSectionIndex(at.getY())];
+			return section != null && section.contains(SectionPos.sectionRelativePos(at));
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException("can't read what goes out to players", e);
+		}
+	}
+
+	/**
+	 * Puts a fresh block entity, loaded from the save of the one at {@code rel}, in its place: what a chunk loading again
+	 * does, as nothing kept only in memory carries over.
+	 */
+	public static void reload(GameTestHelper h, BlockPos rel) {
+		h.getLevel().setBlockEntity(BlockEntity.loadStatic(h.absolutePos(rel), h.getBlockState(rel),
+			h.getBlockEntity(rel).saveWithFullMetadata()));
 	}
 
 	/** Breaks a block the way a survival player holding {@code tool} does, and returns (and removes) what it dropped. */

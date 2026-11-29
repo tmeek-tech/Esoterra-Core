@@ -1,18 +1,28 @@
 package com.mcremix.gametest;
 
+import static com.mcremix.gametest.GT.p;
+
 import java.util.Optional;
 
 import com.mcremix.McRemix;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.content.kinetics.crafter.MechanicalCrafterBlock;
+import com.simibubi.create.content.kinetics.crafter.MechanicalCrafterBlockEntity;
 
+import net.createmod.catnip.math.Pointing;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.TransientCraftingContainer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionUtils;
@@ -20,6 +30,9 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -95,5 +108,54 @@ public class BreadTests {
 		h.assertTrue(create != null && create.getRemainingItems(bucket).get(1).is(Items.BUCKET),
 			"Create's dough from a water bucket should stay, giving the bucket back");
 		h.succeed();
+	}
+
+	/** What lies dropped within a few blocks of {@code rel}. */
+	static int dropped(GameTestHelper h, BlockPos rel, Item item) {
+		return h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(rel)).inflate(3),
+			e -> e.getItem().is(item)).stream().mapToInt(e -> e.getItem().getCount()).sum();
+	}
+
+	/** A Mechanical Crafter facing north whose items go {@code to}. */
+	static BlockState crafter(Direction to) {
+		for (Pointing pointing : Pointing.values()) {
+			BlockState state = AllBlocks.MECHANICAL_CRAFTER.getDefaultState()
+				.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)
+				.setValue(MechanicalCrafterBlock.POINTING, pointing);
+			if (MechanicalCrafterBlock.getTargetDirection(state) == to)
+				return state;
+		}
+		throw new IllegalArgumentException("no crafter points " + to);
+	}
+
+	/**
+	 * Two Mechanical Crafters knead flour and a water bottle into dough and give the bottle back, as a crafting table
+	 * does: Create's crafter gives back only what an item leaves of itself, which a water bottle doesn't.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void mechanicalCraftersGiveTheBottleBackToo(GameTestHelper h) {
+		BlockPos first = p(4, 3, 4), last = p(5, 3, 4);
+		h.setBlock(first, crafter(Direction.EAST));
+		h.setBlock(last, crafter(Direction.DOWN));
+		// a crafter turns as a cog does, so from a cogwheel beside it: no shaft goes into one
+		h.setBlock(first.west(), AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+		GT.motor(h, first.west().south(), Direction.NORTH, 64);
+		h.startSequence()
+			.thenExecuteAfter(5, () -> {
+				ItemStack water = PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.WATER);
+				for (Object[] fill : new Object[][] { { first, new ItemStack(AllItems.WHEAT_FLOUR.get()) }, { last, water } }) {
+					ItemStack left = ((MechanicalCrafterBlockEntity) h.getBlockEntity((BlockPos) fill[0])).getInventory()
+						.insertItem(0, (ItemStack) fill[1], false);
+					h.assertTrue(left.isEmpty(), "the crafter should take " + fill[1] + ", left " + left);
+				}
+			})
+			.thenWaitUntil(() -> h.assertTrue(dropped(h, first, AllItems.DOUGH.get()) == 1,
+				"waiting for the crafters to knead the dough"))
+			.thenExecuteAfter(5, () -> {
+				int bottles = dropped(h, first, Items.GLASS_BOTTLE), water = dropped(h, first, Items.POTION);
+				h.assertTrue(bottles == 1 && water == 0, "the crafters should give the glass bottle back, gave " + bottles
+					+ " and " + water + " water bottles");
+			})
+			.thenSucceed();
 	}
 }

@@ -385,10 +385,10 @@ final class Collapse {
 				}
 				if (!unsupported(view, leansOn(state, pos, lean)))
 					continue;
-				if (falls(state))
-					drop(view, pos, state);
-				else
+				if (!falls(state))
 					view.remove(pos);
+				else if (!drop(view, pos, state))
+					continue;
 				changed = true;
 			}
 			if (!changed)
@@ -405,34 +405,47 @@ final class Collapse {
 
 	/**
 	 * Drops a bed, chest, workstation or bell whose floor gave way onto the floor below, both halves of a bed or double
-	 * chest together. One with nowhere whole to land is lost.
+	 * chest together. One with a half still resting on something whole stays, held up by it, and one hanging over
+	 * something whole is set down where it is (0.46.1: both were lost, as if they had nowhere to land). One with nowhere
+	 * whole to land is lost. Returns whether anything changed.
 	 */
-	private static void drop(PieceView view, BlockPos pos, BlockState state) {
+	private static boolean drop(PieceView view, BlockPos pos, BlockState state) {
 		BlockPos partner = partner(state, pos);
 		if (partner != null && !(view.worldState(partner).getBlock() == state.getBlock()))
 			partner = null;
 		int depth = depth(view, pos);
-		if (partner != null)
-			depth = Math.min(depth, depth(view, partner));
-		if (depth <= 0) {
+		if (partner != null) {
+			int other = depth(view, partner);
+			if (depth == 0 || other == 0)
+				return false;
+			depth = depth < 0 || other < 0 ? -1 : Math.min(depth, other);
+		}
+		if (depth < 0) {
 			view.remove(pos);
 			if (partner != null)
 				view.remove(partner);
-			return;
+			return true;
 		}
 		BlockState landed = state;
 		if (state.getBlock() instanceof BellBlock)
 			landed = state.setValue(BellBlock.ATTACHMENT, BellAttachType.FLOOR);
 		else if (state.getBlock() instanceof FaceAttachedHorizontalDirectionalBlock)
 			landed = state.setValue(FaceAttachedHorizontalDirectionalBlock.FACE, AttachFace.FLOOR);
-		view.move(pos, pos.below(depth));
+		if (depth == 0 && landed == state)
+			return false;
+		if (depth > 0)
+			view.move(pos, pos.below(depth));
 		if (landed != state)
 			view.setWorld(pos.below(depth), landed);
 		if (partner != null)
 			view.move(partner, partner.below(depth));
+		return true;
 	}
 
-	/** How far a block falls before it rests on something whole, or 0 if it never does inside the piece. */
+	/**
+	 * How far a block falls before it rests on something whole: 0 if it rests where it is, -1 if it never does inside
+	 * the piece.
+	 */
 	private static int depth(PieceView view, BlockPos pos) {
 		BlockPos.MutableBlockPos at = pos.mutable();
 		for (int y = pos.getY() - 1; y >= view.minY; y--) {
@@ -440,9 +453,9 @@ final class Collapse {
 			if (view.empty(at))
 				continue;
 			BlockState under = view.worldState(at);
-			return under.isFaceSturdy(view, at, Direction.UP) && !falls(under) ? pos.getY() - 1 - y : 0;
+			return under.isFaceSturdy(view, at, Direction.UP) && !falls(under) ? pos.getY() - 1 - y : -1;
 		}
-		return 0;
+		return -1;
 	}
 
 	/**

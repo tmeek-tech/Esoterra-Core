@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -72,5 +73,17 @@ public class SulfurTrioxideFog extends GasCloud {
 		for (BlockPos pos : under(radius))
 			if (!eaten.contains(pos) && HydrogenChlorideMist.corrode(level(), pos))
 				eaten.add(pos);
+	}
+
+	@Override
+	protected void readAdditionalSaveData(CompoundTag tag) {
+		super.readAdditionalSaveData(tag);
+		getPlaces(tag, "Eaten", eaten);
+	}
+
+	@Override
+	protected void addAdditionalSaveData(CompoundTag tag) {
+		super.addAdditionalSaveData(tag);
+		putPlaces(tag, "Eaten", eaten);
 	}
 }

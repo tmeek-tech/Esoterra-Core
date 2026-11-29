@@ -7,6 +7,7 @@ import org.patryk3211.powergrid.electricity.base.ThermalBehaviour;
 import com.mcremix.McRemix;
 import com.mcremix.config.RemixConfig;
 import com.mcremix.heatsink.HeatSinkBlockEntity;
+import com.mcremix.machines.Fittings;
 import com.simibubi.create.api.event.BlockEntityBehaviourEvent;
 import com.simibubi.create.content.decoration.bracket.BracketedBlockEntityBehaviour;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -185,8 +186,10 @@ public final class FrictionHeat {
 			metal = AluminiumMelting.metalIn(state);
 			if (inner != null)
 				KineticBlockEntity.switchToBlockState(level, pos, inner);
-			else
+			else {
+				Fittings.dropFitted(level, pos);
 				level.removeBlock(pos, false);
+			}
 		}
 		// the heat runs off with the molten aluminium: a part left behind is at the air's temperature
 		FrictionHeatBehaviour left = level.getBlockEntity(pos) instanceof KineticBlockEntity kinetic ? of(kinetic) : null;

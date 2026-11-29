@@ -22,6 +22,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -86,6 +87,9 @@ public class ElectrolyserBlockEntity extends ElectricBlockEntity implements IHav
 	/** What the basin it is fixed to is splitting, and the charge towards its next batch. */
 	@Nullable
 	private ElectrolysisRecipe basinRecipe;
+	/** The id of what it splits in a basin, saved with its charge so a batch carries on after a load (0.46.1). */
+	@Nullable
+	private ResourceLocation basinRecipeId;
 	private double basinCharge;
 	private int recheck;
 	private float amps, volts;
@@ -180,13 +184,15 @@ public class ElectrolyserBlockEntity extends ElectricBlockEntity implements IHav
 			if (--recheck <= 0) {
 				recheck = 10;
 				ElectrolysisRecipe found = BasinElectrolysis.find(basin);
-				if (found == null || basinRecipe == null || !found.getId().equals(basinRecipe.getId()))
+				if (found == null || !found.getId().equals(basinRecipeId))
 					basinCharge = 0;
 				basinRecipe = found;
+				basinRecipeId = found == null ? null : found.getId();
 			}
 			return basinRecipe != null;
 		}
 		basinRecipe = null;
+		basinRecipeId = null;
 		return vessel instanceof Vat vat && vat.wantsCurrent();
 	}
 
@@ -307,6 +313,8 @@ public class ElectrolyserBlockEntity extends ElectricBlockEntity implements IHav
 		tag.put("Anode", anode.save(new CompoundTag()));
 		tag.put("Cathode", cathode.save(new CompoundTag()));
 		tag.putDouble("Charge", basinCharge);
+		if (basinRecipeId != null)
+			tag.putString("Splitting", basinRecipeId.toString());
 		if (clientPacket) {
 			tag.putFloat("Amps", amps);
 			tag.putFloat("Volts", volts);
@@ -320,6 +328,7 @@ public class ElectrolyserBlockEntity extends ElectricBlockEntity implements IHav
 		anode = ItemStack.of(tag.getCompound("Anode"));
 		cathode = ItemStack.of(tag.getCompound("Cathode"));
 		basinCharge = tag.getDouble("Charge");
+		basinRecipeId = tag.contains("Splitting") ? ResourceLocation.tryParse(tag.getString("Splitting")) : null;
 		if (clientPacket) {
 			amps = tag.getFloat("Amps");
 			volts = tag.getFloat("Volts");
