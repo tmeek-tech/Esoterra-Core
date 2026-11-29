@@ -5696,12 +5696,13 @@ is.
 a steep block of one along and a top three blocks up: it must get to the top, never pitch past 65° and stand level there
 (0.48.0's car, its stop pushing on a wheel in the air, went over). `partsGoOnInTheirOrder` clicks each wheel on where
 `CarSpec` hangs it. The climbing test and `itRunsDownAMobInItsWay` now put the handbrake on once they pass, so a car
-driven at full throttle doesn't drive on into the tests round it. 600 of 600 plain (run before that change), 607 of 607
-with companions and 600 of 600 with FTB Quests. In the dev client the car climbed the hill the new car had flipped on,
-from a standstill, and came down its far side at 41 km/h; filmed side on, by running that GameTest on the dev server
-(game tests switched on for the dev server alone, and off again before committing), it rolls up a hill of one block per
-two along in about two seconds, its tyres riding the blocks' edges, and it holds parked nose down on one
-(`builds/screenshots/0.50.1/`). Its Ponder scene still fits its plate.
+driven at full throttle doesn't drive on into the tests round it. On the code with 0.50.0 merged in, 612 of 612 plain,
+619 of 619 with companions and 612 of 612 with FTB Quests (before the merge, 600, 607 and 600, the plain run before that
+change). In the dev client the car climbed the hill the new car had flipped on, from a standstill, and came down its far
+side at 41 km/h; filmed side on, by running that GameTest on the dev server (game tests switched on for the dev server
+alone, and off again before committing), it rolls up a hill of one block per two along in about two seconds, its tyres
+riding the blocks' edges, and it holds parked nose down on one (`builds/screenshots/0.50.1/`). Its Ponder scene still
+fits its plate.
 
 **Known gaps.** On the steepest short climbs, three blocks up in three along, it rears to about 50° and spins its wheels
 for a few seconds before it gets over. Driven at a steep hill of blocks at 40 km/h or more it can be thrown over the top

@@ -12,19 +12,19 @@ make the front pixel art?" and "The wheels should be big enough that it doesn't 
 hills"; and the fix for a car rearing over on short steep climbs. Built on 0.49.0 with 0.50.0 merged in, and on Claude's
 pick for the width card, not yet answered. Tested on 2026-11-29 against the same versions as 0.46.1.
 
-**Result:** 0.50.1 built with no errors and passed every GameTest in a fresh test world: 600 of 600 plain, 607 of 607
-with `-Pcompanions` and 600 of 600 with `-Pquests`, where FTB Quests loaded 158 quests. In a dev client the car climbed
-a blocky hill from a standstill and came down its far side, was filmed side on rolling up a hill of one block per two
-along, held parked nose down on it, and was lined up in four paints; its Ponder scene played through. Not checked: the
-jar on a real Forge server.
+**Result:** 0.50.1 built with no errors and passed every GameTest in a fresh test world on the merged code: 612 of 612
+plain, 619 of 619 with `-Pcompanions` and 612 of 612 with `-Pquests`, where FTB Quests loaded 158 quests. In a dev
+client the car climbed a blocky hill from a standstill and came down its far side, was filmed side on rolling up a hill
+of one block per two along, held parked nose down on it, and was lined up in four paints; its Ponder scene played
+through. Not checked: the jar on a real Forge server.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.50.1.jar`, 9,535,057 bytes, SHA-256 `f4ad9b94…3dc87cb1`; `builds/mcremix-1.20.1-0.50.1.zip` holds the same jar. Its `mods.toml` says 0.50.1; it carries book `0efcd89665f8cb01`; none of its 2,743 PNGs carries a `caBX` chunk; no GameTest class is in it; every resource in it but the templated `mods.toml` and `pack.mcmeta` and the mixin refmap matches the source |
+| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.50.1.jar`, 9,593,791 bytes, SHA-256 `d5e0ed0c…b6fc9e1b`; `builds/mcremix-1.20.1-0.50.1.zip` holds the same jar. Its `mods.toml` says 0.50.1; it carries book `0efcd89665f8cb01`; none of its 2,743 PNGs carries a `caBX` chunk; no GameTest class is in it; every resource in it but the templated `mods.toml` and `pack.mcmeta` and the mixin refmap matches the source |
 | Generator | Pass | `tools/gen_assets.py` and `tools/gen_quests.py` run in full on the final tree: nothing changed |
-| GameTests, plain | Pass | 600 of 600: 599 as before and `itClimbsABlockyHillWithoutRearingOver`; run before two driving tests were made to put their handbrakes on once they pass, which the other two runs had |
-| GameTests, with companions | Pass | 607 of 607 |
-| GameTests, with FTB Quests | Pass | 600 of 600 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 158 quests, 0 reward tables" |
+| GameTests, plain | Pass | 612 of 612 on the merged code: 611 as in 0.50.0 and `itClimbsABlockyHillWithoutRearingOver`. Before the merge, on 0.49.0: 600 of 600, run before two driving tests were made to put their handbrakes on once they pass, which every later run had |
+| GameTests, with companions | Pass | 619 of 619 on the merged code (607 of 607 before the merge) |
+| GameTests, with FTB Quests | Pass | 612 of 612 with `-Pquests` on the merged code (600 of 600 before the merge): "Loaded 2 chapter groups, 19 chapters, 158 quests, 0 reward tables" |
 | Climbing blocky hills | Pass | `itClimbsABlockyHillWithoutRearingOver`: from a standstill up one block per two along, a steep block and a top three blocks up, it gets there level and never pitches past 65°. On the physics bench, 40 random hills of one-block steps: from a standstill 38 topped and none went over (0.48.0's car 21 and 5); from 15 m back 38 and 2 (22 and 9); from 40 m back 37 and 3 (34 and 2) |
 | Driving numbers | Pass | On the bench: 0 to 60 km/h in 4.7 s, 102 km/h after 40 s on the throttle, 100 to 0 in 48 m; at rest its centre of mass stands 1.40 m up, as `CarSpec.restHeight` says |
 | Building | Pass | `partsGoOnInTheirOrder` clicks each wheel on where `CarSpec` now hangs it; the other car and tree tap tests as before |
