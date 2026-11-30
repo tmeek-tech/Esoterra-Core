@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/bamboo_planks",
+    "up": "mcremix:block/bamboo_crafting_table_top",
+    "north": "mcremix:block/bamboo_crafting_table_front",
+    "west": "mcremix:block/bamboo_crafting_table_front",
+    "east": "mcremix:block/bamboo_crafting_table_side",
+    "south": "mcremix:block/bamboo_crafting_table_side",
+    "particle": "mcremix:block/bamboo_crafting_table_front"
+  }
+}

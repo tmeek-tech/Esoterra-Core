@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "mcremix:crimson_chest",
+    "mcremix:crimson_trapped_chest",
+    "mcremix:crimson_crafting_table",
+    "mcremix:warped_chest",
+    "mcremix:warped_trapped_chest",
+    "mcremix:warped_crafting_table"
+  ]
+}
