@@ -7937,8 +7937,10 @@ oxygen tank's core: goggles name the casing wanted and the blocked cell) and
 and cold furnace lines.
 
 **Checked** with the GameTests (699 of 699 plain, 706 of 706 with `-Pcompanions` and 699 of 699 with `-Pquests`, 173
-quests) and with `tools/gen_assets.py` and `tools/gen_quests.py` run again, which changed nothing. Like section 105, the
-change only takes text away, so it had no review round or dev client look of its own.
+quests), again on the tree merged with main at 0.69.3 (fb0f980f, argon tubes coloured by spines), which landed first
+(700 of 700, 707 of 707 and 700 of 700; the merged tree takes 0.69.3's number), and with `tools/gen_assets.py` and
+`tools/gen_quests.py` run again, which changed nothing. Like section 105, the change only takes text away, so it had no
+review round or dev client look of its own.
 
 ## 107. Chimney Spider Spines colour argon tubes (0.69.3)
 
