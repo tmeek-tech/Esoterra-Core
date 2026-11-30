@@ -6,27 +6,31 @@
       "tag": "forge:plates/brass"
     },
     "T": {
-      "tag": "forge:plates/titanium"
+      "item": "mcremix:titanium_plating"
+    },
+    "X": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "O": {
+      "item": "minecraft:glass_pane"
     },
     "R": {
       "item": "powergrid:crt"
-    },
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "I": {
-      "item": "powergrid:integrated_circuit"
     },
     "S": {
       "tag": "create:seats"
     }
   },
   "pattern": [
-    "  B  ",
-    " TRT ",
-    "TGIGT",
-    "TSSST",
-    "TTTTT"
+    "   B   ",
+    "   T   ",
+    "  TTT  ",
+    " TTTTT ",
+    "BBBBBBB",
+    "TTTXTTT",
+    "TOTRTOT",
+    "TTSSSTT",
+    "BBBBBBB"
   ],
   "result": {
     "item": "mcremix:rocket_nose"
