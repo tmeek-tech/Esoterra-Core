@@ -40,6 +40,15 @@
     },
     {
       "when": {
+        "part": "24",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/stove_smooth_north"
+      }
+    },
+    {
+      "when": {
         "part": "0",
         "facing": "east",
         "lit": "false"
@@ -78,6 +87,15 @@
       "apply": {
         "model": "mcremix:block/blast_furnace/stove_dome",
         "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "24",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/stove_smooth_east"
       }
     },
     {
@@ -124,6 +142,15 @@
     },
     {
       "when": {
+        "part": "24",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/stove_smooth_south"
+      }
+    },
+    {
+      "when": {
         "part": "0",
         "facing": "west",
         "lit": "false"
@@ -162,6 +189,15 @@
       "apply": {
         "model": "mcremix:block/blast_furnace/stove_dome",
         "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "24",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/stove_smooth_west"
       }
     },
     {

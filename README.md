@@ -92,11 +92,12 @@ by its item: a **Hearth**, a **Bosh**, one to four **Stack Rings** and a **Top**
 (or calcite, chalk or quicklime) at the top, blow air into the bosh with an Encased Fan (1 mB a tick for every 16 RPM)
 and light it with flint and steel. Each ore runs down into the hearth as an ingot's worth of molten **Pig Iron**,
 every two give a Slag out of the notch, and the taphole pours into whatever stands under its runner: Sand Molds, a
-crucible or a converter. Each ring past the first gets half an ore more out of a coke. Its top gas, piped off, feeds
-**Hot Blast Stoves**, two across and seven tall, which burn it to heat their checker bricks and blow air through them
-as Searing hot blast: piped into the bosh through steel, it smelts twice as fast on the same coke. Top gas nothing
-draws burns off at the top. A **Bessemer Converter** on a shaft takes the pig iron and blows air through it, or
-oxygen five times as fast; the carbon burning keeps it molten, and tipped, it pours steel.
+crucible or a converter. Each ring past the first gets half an ore more out of a coke. Its top gas, piped off the
+ducts on the sides of the top's smooth steel cone, feeds **Hot Blast Stoves**, two across and seven tall, which burn
+it to heat their checker bricks and blow air through them as Searing hot blast: piped into the bosh through steel, it
+smelts twice as fast on the same coke. Top gas nothing draws burns off at the bleeders. A **Bessemer Converter** on a
+shaft takes the pig iron and blows air through it, or oxygen five times as fast; the carbon burning keeps it molten,
+and tipped, it pours steel.
 
 **Supports.** Shafts and cogs no longer hang in the air. Each is held by a **support**: a machine,
 gearbox, clutch, gearshift, chain drive, encased shaft or cog, or a shaft or cog with a **bracket** bolted to a solid

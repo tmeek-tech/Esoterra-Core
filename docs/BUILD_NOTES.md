@@ -6303,7 +6303,63 @@ with FTB Quests; with 0.53.2 merged in, as the shared source and the jar in buil
 ball and the blister steel it fires into, the bronze mix between a copper ingot, a tin ingot and a clay ball and a
 bronze ingot, both again in the hotbar, and the ten ore items and the PVC pipe in item frames.
 
-## 86. The vapour line solid (0.53.7)
+## 86. Smooth cones on the blast furnace and its stoves (0.53.6)
+
+Of 0.53.0's furnace and the rocket's nose, Taran said: "I don't like the staggered roof on the rocket or the blast
+furnace but what could it be instead?", then, of the ideas offered: "Can you make the cones on the rocket and blast
+furnace?" The rocket's thread does its nose; this does the furnace. "The staggered roof" was read as both the top
+section, a deck of plates over the throat stepping in to the hopper with Create's girders round it, and the stoves'
+domes, which stepped in three times.
+
+**How a cone is drawn.** Block model JSON draws boxes turned on one axis by at most 45 degrees, so a cone of boxes steps
+in. Forge 1.20.1 loads OBJ meshes (`"loader": "forge:obj"`, as Create loads its flywheel), which can slope, with no
+code of the mod's own. `tools/gen_obj.py`, written with the rocket's thread and committed by both byte for byte, turns
+a profile, (y, r) pairs from the foot up, about an upright axis into an eight-sided mesh: its flats face north,
+north-east and so on as the sections' octagons do, its shading is baked into its vertex colours with Forge's diffuse
+formula (`shade_quads: false`, so the game doesn't shade it again), its normals are averaged across gentle bends so a
+curve shades smoothly, and its texture is unrolled a flat at a time (FACET), one flat's drawing shown on every flat.
+`gen_blast_furnace.write_obj` puts several shapes into one OBJ, each with its own material and texture, and can lay
+one on its side (the ducts), turning its normals and baked shading with it. An item draws an OBJ copy without colours,
+lit by its normals as items are; the stove's item is a `forge:composite` of its box models and that copy.
+
+**Never turned.** A blockstate's y rotation turns an OBJ's faces and normals but not the shading baked into its
+colours, so a model turned a quarter would shade its east and west flats as its north and south ones. So no smooth
+model is turned: the top's shapes stand about the middle of the block that draws them and look the same whichever way
+the furnace faces, so one model serves every facing (`UNTURNED`), and the stove's cone, whose axis is a corner of the
+block that draws it, has a model for each facing with its axis at the corner that facing puts the stove's middle at
+(`STOVE_TOP_BLOCK`).
+
+**The top.** A cone from the stack ring's edge (19 pixels from the axis) up at 45 degrees to the charging hopper's neck
+(7 at 12 pixels up), and the hopper flaring out over it to its rim (8) at 16, so a chute or funnel still sits on its
+middle; looking in, its mouth shows the charging bell. Plated in three courses up its slant, each lit along its top and
+shadowed along its foot, and each flat a shade darker at its edges, as the rings' flats are. Four uptakes, five pixels
+across, rise out of the cone where its corners are to a flange and the bleeders' open mouths at 25 pixels, where
+unpiped gas burns (`BlastFurnaceSection.BLEEDERS` moved there). A round duct comes out of the middle of each side at a
+pipe's height, from inside the cone to a blind flange at the section's edge, where a pipe joins it: any side of the top
+still gives top gas, as before, but a pipe on the middle of a side now meets something. The deck, its plates and the
+girders are gone (the top's recipe keeps its girders). The rough shape follows: the cone in steps of two pixels, the
+hopper, the uptakes and the ducts.
+
+**The stoves.** A riveted band round the shell's top (14.75 pixels from the axis, 99 to 101 up), a cone from it at 45
+degrees to 4 at 111, the flue (2.5) and a lip round its dark mouth at 114.5, where the smoke comes out as before
+(`HotBlastStove.FLUE`). Plated in two courses. The rough shape follows in steps of two pixels.
+
+**Ponder.** The stove scene's top gas pipe leaves by the duct on the middle of the top's west side, where 0.53.0's left
+from its corner; the intro scene's last step points at a bleeder where it is now.
+
+**Tests.** No test changed: the furnace and its stoves work as in 0.53.5, and only their drawings and rough shapes
+moved. 637 of 637 plain, 644 of 644 with companions and 637 of 637 with FTB Quests (162 quests); with 0.53.2 merged in,
+as the shared source and the jar in builds hold both, 638, 645 and 638. Two runs stopped at start-up on Registrate's
+"Found unused register callbacks", the known dev-only flake, and passed when started again.
+
+**Checked in game.** In a dev client: a furnace with a stove beside it, from above and from the front, after and
+before (0.53.5's assets loaded into the same client); four stoves, one facing each way, their cones shaded alike; the
+items in the hotbar; JEI's Blast Furnace and Hot Blast Stove drawings; the Ponder intro, its last step pointing at the
+front uptake's bleeder with a chute on the hopper, and the stove scene, its gas pipe meeting the west duct. Not seen:
+the bleeder flames, placed by the numbers at the uptakes' new mouths, since the furnace has to be blown with its gas
+tank full for them.
+
+## 87. The vapour line solid (0.53.7)
 
 Taran asked "Can you make the pipe that comes off of the tops of distillation columns solid?", then "I meant solid so
 you can't walk through it." That pipe is the steel condenser's vapour line, up the column's side from the condenser and
@@ -6323,19 +6379,58 @@ bend over the column's top, turning back and down into it.
 
 **Kept in step.** Every server tick a condenser works out its run (`SteelCondenserBlockEntity.lineRun`). When the run
 has moved, or every 20 ticks, it lays what is open, sets each block of line to its piece and look, and takes up the
-blocks of its last run that no condenser's run passes through any more (`VapourLine.lay`). A column that has just
-formed again has not yet looked for its condenser, and until it has, nothing is laid or taken up (`Run.sure`), so
-growing or shrinking a column never takes the line up to lay it again. Taken away by any means, a condenser takes its
+blocks of its last run that no condenser's run passes through any more (`VapourLine.lay`). A piece is never laid into
+anyone standing where it goes (a player, a mob, an armor stand: `Level.isUnobstructed`); it goes in on a later go, once
+they have moved. When a block of a column comes or goes, the column forms again, and for a tick each of its blocks
+stands as a column a block high (`ColumnSectionBlockEntity.forming`); once formed, it has yet to look for its
+condenser. Until it has, nothing is laid or taken up (`Run.sure`), and while it forms, every block of line over the
+condenser counts as its (`Run.unknown`), so growing or shrinking a column never takes the line up to lay it again.
+Taken away by any means, a condenser takes its
 line up with it (`SteelCondenserBlock.onRemove`, `VapourLine.clear`). A block of line through which no condenser runs
 goes by itself two ticks after it is placed or anything beside it changes, and on random ticks (`VapourLineBlock.tick`),
 so none is left floating if its condenser goes some way nothing sees. The owner of a block of line is found from the
 block itself (`VapourLine.owner`): a straight length or the bend over the condenser stands straight over it, the bend
 over the column a block along its arm, so nothing about the line is saved.
 
-**Using it.** It has no item. Mined, it mines its condenser, which drops as it would for the tool (as the Arc Furnace's
-parts do, and Create's large water wheel); picked, it gives the condenser; sneaking with a wrench picks the condenser up
-from it. A column section placed on the bend over the column's top goes in its place, so a column still grows upward,
-and the line moves up with the top; nothing else goes in place of any of it. It mines as steel does, with a pickaxe,
+**Using it.** It has no item. Mined, it mines its condenser as its miner would mine it (as the Arc Furnace's parts do,
+and Create's large water wheel), through the player's own breaking (`ServerPlayerGameMode.destroyBlock`): the condenser
+drops as it would for their tool, enchantments and all, and where they may not break it (a claim over it, adventure
+mode) only the block mined goes, and the condenser lays it again. Picked, it gives the condenser; sneaking with a wrench
+picks the condenser up from it. A section of the column placed on the bend over the column's top goes in its place, so
+a column still grows upward, and the line moves up with the top; nothing else goes in place of any of it, an aluminium
+section included. It mines as steel does, with a pickaxe,
 lets light through, can't be pushed by a piston, and is left where it is by a contraption, which counts it as air: the
 condenser lays it again wherever it lands. An explosion that takes a block of it takes nothing else, and the condenser
 lays it again.
+
+**Review.** One round (medium), seven finds; five fixed by four changes, each with a test, and the three tests failed
+before the fixes. A condenser
+ticking before its column took a column forming again for one a block high and laid its line that short for a tick,
+taking the rest up under anyone standing on it, then laid it all again: the run is now unknown while the column forms
+(`aVapourLineHoldsWhileItsColumnFormsAgain`). A piece could be laid into someone standing where it goes, a player on
+the column's top when it grows: it now waits for them to move (in `aVapourLineGoesRoundWhatStandsInItsWay`, with an
+armor stand). Mining the line broke the condenser with `Level.destroyBlock`, past a claim over the condenser and without
+the tool's enchantments: it is now mined through the player's own breaking (in `miningAVapourLineMinesItsCondenser`,
+with a claim cancelling the condenser's break). An aluminium section could go in place of the bend over a steel column,
+since it is a column section too: only a section of the column's own kind goes there now (the same test). Left as they
+are: a pipe no longer goes on a one-wide steel column's top while the bend is there, but a steel column gathers no
+trace there for a pipe to draw (only liquid air has one, in the air column); and two condensers whose runs cross would
+each set the block where they cross to their own piece every second, which takes a column built through another's
+line.
+
+**Tests.** Four GameTests in `ColumnTests`. `aCondenserLaysItsVapourLineAsSolidPipe`: a condenser serving a column
+three high lays two straight lengths and the two bends, each solid where its pipe is and open beside it, turned the
+right way; a section put on the column's top goes in the bend's place and the line moves up; taken off, the line comes
+back down; with the condenser gone, so is the line. `aVapourLineGoesRoundWhatStandsInItsWay`: stone in its way stays
+and an armor stand on the column's top keeps the bend out, both filled in once gone; a stray block of line goes by
+itself. `aVapourLineHoldsWhileItsColumnFormsAgain`: with the condenser placed first, so that it ticks first, the line
+stays as it was for the ten ticks after a section comes off, then comes down. `miningAVapourLineMinesItsCondenser`:
+picking gives the condenser; stone, a condenser, a steel section and an aluminium section can't go in place of a bend
+but where they may; a pickaxe mining the line drops the condenser once and the line goes; under a claim on the
+condenser only the block mined goes and is laid again; a wrench puts the condenser in hand.
+
+**Checked in game.** On a dev server with a client: three steel columns four high side by side, one with barriers where
+its line runs so that the renderer draws it, one rusted. The laid line looks as the drawn one, fresh and rusted. A
+player walking into the line from the side stopped against the flange at its foot (x 2.11, the flange's edge 13/16 of
+the way across plus half a player); dropped onto either bend, they stood on it, 12/16 of the way up its block. Pictures
+in `builds/screenshots/0.53.7`.

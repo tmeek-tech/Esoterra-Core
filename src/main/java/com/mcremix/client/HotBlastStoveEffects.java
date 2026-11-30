@@ -12,7 +12,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * A hot blast stove's look as it works (0.53.0): a flame at its burner's peephole while it burns, a low roar, and smoke
- * from the flue atop its dome; lit but at its hottest, the flame burns low.
+ * from the flue atop its cone; lit but at its hottest, the flame burns low.
  */
 public final class HotBlastStoveEffects {
 	private HotBlastStoveEffects() {}
