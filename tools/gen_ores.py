@@ -194,8 +194,6 @@ PAL = {
     'litharge': [(150, 88, 30), (192, 124, 46), (222, 164, 72), (242, 200, 116)],
     # armalcolite (0.54.0): grey-brown, a little lighter than the basalt's shadows, with a bronze shine
     'armalcolite': [(58, 50, 46), (76, 66, 60), (98, 86, 76), (132, 116, 100), (178, 160, 134)],
-    # its item, a darker lump of it, the laths' edges the lighter shades
-    'armalcolite_lump': [(50, 43, 40), (60, 52, 48), (72, 63, 57), (88, 77, 69), (106, 93, 83)],
 }
 
 
@@ -853,8 +851,8 @@ def shade_lump(img, mask, pal, rng, cx=7.5, cy=8.0, jitter=0.2):
 # much as the mineral's own colour allows). Bog iron is raw iron's nodules, hematite raw gold's glossy lumps with red in
 # their hollows, pyrite raw zinc's facets, galena prismarine crystals' cleaved blocks, cassiterite flint's dark glassy
 # lump, ilmenite lapis's flat grain, sphalerite rose quartz's resinous crystal, gold quartz nether quartz's milky
-# crystals flecked with gold, copper matte charcoal's lump with copper glints, and chalcopyrite raw copper with its
-# patina the peacock tarnish chalcopyrite takes.
+# crystals flecked with gold, copper matte charcoal's lump with copper glints, chalcopyrite raw copper with its
+# patina the peacock tarnish chalcopyrite takes, and armalcolite (0.54.0) one lath of it: amethyst's shard, grey-brown.
 ITEM_DRAWINGS = {
     'bog_iron': ('minecraft:item/raw_iron', PAL['bog_iron'][2], 1.0, None),
     'hematite': ('minecraft:item/raw_gold', PAL['hematite_grey'][2], 1.0, None),
@@ -866,6 +864,7 @@ ITEM_DRAWINGS = {
     'gold_quartz': ('minecraft:item/quartz', PAL['quartz'][2], 1.0, None),
     'copper_matte': ('minecraft:item/charcoal', (70, 58, 50), 1.0, None),
     'chalcopyrite': ('minecraft:item/raw_copper', PAL['chalcopyrite'][2], 1.0, None),
+    'armalcolite': ('minecraft:item/amethyst_shard', (84, 72, 64), 1.0, None),
 }
 
 
@@ -933,8 +932,7 @@ def item_texture(name):
         for (x, y) in list(mask)[:2]:
             px[x, y] = PAL['patina'][0] + (255,)
         return img
-    pal = {'malachite': PAL['malachite'], 'zinc_calcine': PAL['zinc_calcine'], 'litharge': PAL['litharge'],
-           'armalcolite': PAL['armalcolite_lump']}[name]
+    pal = {'malachite': PAL['malachite'], 'zinc_calcine': PAL['zinc_calcine'], 'litharge': PAL['litharge']}[name]
     mask = lump_mask(rng)
     shade_lump(img, mask, pal, rng)
     spots = sorted(mask)
@@ -945,15 +943,6 @@ def item_texture(name):
     elif name == 'zinc_calcine':
         for (x, y) in rng.sample(spots, 9):
             px[x, y] = PAL['zinc_calcine'][0] + (255,)
-    elif name == 'armalcolite':
-        # laths of it bundled together, their edges catching the light along the lump
-        for start in ((4, 6), (5, 9), (7, 4)):
-            for i in range(7):
-                x, y = start[0] + i, start[1] + i // 2
-                if (x, y) in mask and rng.random() < 0.8:
-                    px[x, y] = PAL['armalcolite'][3] + (255,)
-        for (x, y) in rng.sample(spots, 2):
-            px[x, y] = PAL['armalcolite'][4] + (255,)
     elif name == 'litharge':
         # scaly, flecked with the red of minium where it roasted longest
         for (x, y) in rng.sample(spots, 6):

@@ -993,7 +993,6 @@ def models():
     model('nose', {**base, 'textures': t, 'elements': shifted(low, -16)})
     model('nose_tip', {**base, 'textures': t, 'elements': shifted(high, -NOSE_TIP_FROM)})
 
-    # the pad: a deck of plates
     # the pad: a deck of plates, the flame trench through it north to south, its vents at each end (0.54.0)
     elements = [element((-16, 0, -16), (32, 16, 32), {
         'up': face('#top', [2, 2, 14, 14]), 'down': face('#bottom', [0, 0, 16, 16]),
