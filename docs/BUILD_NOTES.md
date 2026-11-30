@@ -7647,3 +7647,62 @@ in `builds/screenshots/0.67.0`.
 **Known gaps.** A chest fitted to an animal comes back as vanilla's. With Flywheel's Vanillin add-on (not in the pack),
 which draws vanilla's chests itself, a wood's chest would likely be drawn as oak's. The fitting to animals and the
 Redstone tab were checked by GameTests, not in the dev client.
+
+## 102. Titanium blocks tinted by heat, not rain (0.68.0)
+
+Taran wrote on 2026-11-30 at 18:24 UTC, on 0.65.0's card asking whether titanium blocks should weather in the rain:
+"Titanium should weather with heat instead and have three stages, each a different color." Built on main at 0.66.0
+(5b4f6efe), then merged with main at 0.67.0 (7214098d, the wood chests, section 101) to land as 0.68.0.
+
+**Heat, not rain** (`TitaniumBlock`, `Tints.fired`, `ModBlocks.titaniumBlock`). The Block of Titanium no longer
+weathers in the rain: Weathered Titanium, Waxed Block of Titanium and Waxed Weathered Titanium are gone, and titanium is
+out of vanilla's copper maps (Create's `CopperRegistries`). Its three stages are titanium's temper colours, the ones
+its parts take from heat and its plating from a Furnace (section 23 onward):
+- Gold-Tinted Titanium at Hot, Purple-Tinted Titanium at Searing and Blue-Tinted Titanium at Blazing (`Tints.fired`).
+- Beside heat a block moves one stage on each random tick until it is as deep as the hottest thing touching it allows
+  (`TitaniumBlock.heatAround`): a heat source on any of its six sides (`HeatSources.heatAt`), or a hot liquid there
+  (`FluidHeat.of`). So fire and lava tint it gold, a soul fire or a kindled blaze burner purple, and a seething burner,
+  a rocket engine or a Power Grid heater past 1,200 °C blue; molten metal by its own heat. A campfire or magma block
+  (Warm) does nothing, and neither does water.
+- A colour only goes deeper and stays when the heat is gone; Blue-Tinted Titanium no longer ticks. As with titanium
+  parts there is no wax and no axe scraping (titanium-cards card 5): only hydrochloric acid strips it back to plain
+  (`Weathering.bare`, `AcidBlock.strip`, through `Tints.of` and `Tints.withTint`).
+- A Furnace fires one as it fires plating: six `mcremix:firing` recipes, 400 ticks, plain to gold at Hot, plain or gold
+  to purple at Searing, and any of the three to blue at Blazing.
+- The four blocks' tooltips say so. The three tinted blocks are pickaxe blocks needing an iron pickaxe and beacon
+  bases, drop themselves and sit in the creative tab beside the plain block; only the plain block is a storage block.
+- Steel blocks are unchanged: `WeatheringMetalBlock` is now steel's alone (Exposed Steel, wet only, rust running down,
+  waxed twins).
+
+Placed titanium plating still takes its colours only in a Furnace: plating is part of the rocket and other multiblocks,
+whose structure checks look for exact plating blocks.
+
+Textures (`gen_assets.tinted_titanium_block_texture`): each colour is the Block of Titanium's lathe drawing
+(`gen_metal_blocks`) drawn in that colour's plating palette, two fifths of the way from titanium's grey to the full
+colour, with soft patches of the next colour over a fifth of it (`soft_patches`, each pixel at its own lightness), as
+real temper colours run into each other. Four looks each (`TINTED_TITANIUM_LOOKS`, the patches moved about), picked at
+random per block from a blockstate list. Measured as for 0.65.0 (darkest 2% of pixels over the mean luma, sd over
+mean): gold 0.80 and 0.11, purple 0.79 and 0.12, blue 0.78 and 0.12; plain titanium 0.76 and 0.13; vanilla's exposed
+copper 0.78 and 0.11.
+
+**Checked**: on the merged tree, 696 of 696 GameTests plain, 703 of 703 with `-Pcompanions` and 696 of 696 with
+`-Pquests` (173 quests): 0.67.0's 694, with `MetalBlockWeatheringTests` at five where 0.65.0 had three. On main at
+0.66.0, before the merge, 685 of 685, 692 of 692 and 685 of 685.
+- `titaniumBlocksTintWithHeatNotRain`: titanium beside water and over a lit campfire feels Cold and Warm and stays
+  plain through 600 random ticks; over lava it turns gold, over a coal-fed blaze burner purple, and over a blaze-cake
+  one or beside spilled molten iron blue, a stage a tick and no deeper than its heat; blue no longer ticks, and a gold
+  block on cold ground stays gold.
+- `titaniumBlockTintsTakeNoWaxAndAcidStripsThem`: no colour waxes or scrapes, acid strips each to plain (in the
+  world too), and a Furnace fires plain, gold and purple deeper at each heat and has nothing for blue.
+- The steel tests keep 0.65.0's checks with titanium taken out (`steelBlocksRustOneStageOnlyWhileWet`,
+  `steelBlocksWaxAndScrape`); `rustRunsDownOntoSteelBlocksButNotTitanium` is as it was.
+
+In a dev client joined to a dev server driven over RCON, plain titanium blocks stood round water, a lit campfire, lava,
+a soul campfire and spilled molten iron. With random ticks sped up and a creative player near, those by the water and
+the campfire stayed plain, lava's turned gold, the soul campfire's purple and the molten iron's blue, and they kept
+their colours after the iron set. A first try let the iron set (about fifteen seconds) before every block had reached
+blue, leaving one blue, one purple and two gold: the heat goes when the spill sets. Walls of the four colours showed their looks
+with no grid. Pictures in `builds/screenshots/0.68.0`.
+
+Known gaps: heat doesn't travel through joined titanium, so only blocks touching the heat colour; titanium plating
+placed in the world doesn't tint beside heat.

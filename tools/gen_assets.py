@@ -2625,6 +2625,7 @@ def gen_lang():
     lang.update(cooling_lang())
     lang.update(titanium_lang())
     lang.update(titanium_plating_lang())
+    lang.update(titanium_block_lang())
     lang.update(titanium_chain_lang())
     lang.update(lab_lang())
     write_json(asset('lang', 'en_us.json'), lang)
@@ -4299,52 +4300,48 @@ def metal_block_texture(metal):
     return gen_metal_blocks.texture(metal, base, dark, light)
 
 
-# The steel and titanium blocks' weathered stage, and the waxed twins of both stages (0.65.0, Taran: "add weathered
-# versions of steel and titanium blocks"). Each weathers only while wet and only this one stage (WeatheringMetalBlock):
-# steel as far as steel ever rusts, its first spots, and titanium, which never rusts, to a dull, stained face.
-WEATHERED_METAL_BLOCKS = {'steel': ('exposed_steel_block', 'waxed_steel_block', 'waxed_exposed_steel_block'),
-                          'titanium': ('weathered_titanium_block', 'waxed_titanium_block',
-                                       'waxed_weathered_titanium_block')}
-# titanium's oxide where it has thickened: straw where thin, a little blue where thickest
-TITANIUM_STAINS = ((0xA8, 0x92, 0x68), (0x7C, 0x86, 0xA8))
-# four looks of each weathered block, picked at random per block as the ores' are (0.44.1), so a floor or wall of them
-# doesn't repeat one block's rust or stains as a grid: the same amount each, moved about (the seed of each look)
-WEATHERED_LOOKS = {'steel': (11, 3, 83, 13), 'titanium': (9, 4, 12, 20)}
+# The steel block's weathered stage, and the waxed twins of both stages. 0.65.0 added them after Taran asked to "add
+# weathered versions of steel and titanium blocks". Steel rusts only while wet, and only to this one stage, its first
+# spots, as far as steel ever rusts (WeatheringMetalBlock). Titanium blocks tint with heat instead, since 0.68.0
+# (gen_tinted_titanium_blocks).
+WEATHERED_METAL_BLOCKS = {'steel': ('exposed_steel_block', 'waxed_steel_block', 'waxed_exposed_steel_block')}
+# Each weathered block has four looks, picked at random per block as the ores' are (0.44.1). That way a floor or wall
+# of them doesn't repeat one block's rust as a grid. Each look has the same amount of rust, moved about (each look's
+# seed).
+WEATHERED_LOOKS = {'steel': (11, 3, 83, 13)}
 
 
 def weathered_metal_block_texture(metal, look=0):
-    """The weathered stage of a steel or titanium block, in one of its looks: steel's tread plate in exposed steel's
-    colours, spotted with rust as exposed steel parts are (rust_patches, gathering in the shadows under its bars);
-    titanium's lathe face worn dull, its rings faint, with a few soft stains of its oxide, each taking the stain's
-    colour at the pixel's own lightness, so nothing is painted darker than the face under it."""
+    """The weathered stage of a steel block, in one of its looks. It is steel's tread plate in exposed steel's colours,
+    spotted with rust as exposed steel parts are (rust_patches). The rust gathers in the shadows under its bars."""
     import gen_metal_blocks
     seed = WEATHERED_LOOKS[metal][look]
-    if metal == 'steel':
-        base, dark, light = PALETTES['exposed_steel'][:3]
-        return rust_patches(gen_metal_blocks.texture('steel', base, dark, light), 'exposed_steel', seed, cover=0.22)
-    straw, blue = TITANIUM_STAINS
-    base, dark, light = PALETTES['titanium'][:3]
-    img = gen_metal_blocks.texture('titanium', mix(base, straw, 0.08), mix(base, dark, 0.85), mix(base, light, 0.55))
+    base, dark, light = PALETTES['exposed_steel'][:3]
+    return rust_patches(gen_metal_blocks.texture('steel', base, dark, light), 'exposed_steel', seed, cover=0.22)
+
+
+def soft_patches(img, colour, seed, cover, strong, faint, cells=((5, 0.7), (2, 0.3))):
+    """Soft noise-placed patches of colour over a texture, in place.
+
+    Each patched pixel takes the patch colour at its own lightness. Nothing is painted darker than the face under it,
+    so the drawing beneath still shows through."""
     px = img.load()
-    for seed, colour, cells, cover, strong, faint in ((seed, straw, ((6, 0.7), (3, 0.3)), 0.3, 0.55, 0.3),
-                                                       (seed * 31 + 7, blue, ((4, 0.7), (2, 0.3)), 0.12, 0.4, 0.4)):
-        noise = periodic_noise(16, 16, random.Random(seed), cells)
-        ordered = sorted(v for row in noise for v in row)
-        cut = ordered[int(len(ordered) * (1 - cover))]
-        span = ordered[-1] - cut
-        for y in range(16):
-            for x in range(16):
-                if noise[y][x] > cut:
-                    col = px[x, y][:3]
-                    k = luma(col) / max(1, luma(colour))
-                    target = tuple(clamp(c * k + .5) for c in colour)
-                    px[x, y] = mix(col, target, strong if noise[y][x] - cut > 0.4 * span else faint) + (255,)
+    noise = periodic_noise(16, 16, random.Random(seed), cells)
+    ordered = sorted(v for row in noise for v in row)
+    cut = ordered[int(len(ordered) * (1 - cover))]
+    span = ordered[-1] - cut
+    for y in range(16):
+        for x in range(16):
+            if noise[y][x] > cut:
+                col = px[x, y][:3]
+                k = luma(col) / max(1, luma(colour))
+                target = tuple(clamp(c * k + .5) for c in colour)
+                px[x, y] = mix(col, target, strong if noise[y][x] - cut > 0.4 * span else faint) + (255,)
     return img
 
 
 def gen_weathered_metal_blocks():
-    """The weathered steel and titanium blocks, each in its four looks, and the waxed twins: a waxed block shows its
-    stage's models."""
+    """The weathered steel block in its four looks, and the waxed twins. A waxed block shows its stage's models."""
     for metal, (weathered, waxed, waxed_weathered) in WEATHERED_METAL_BLOCKS.items():
         looks = [weathered + (f'_{n}' if n else '') for n in range(len(WEATHERED_LOOKS[metal]))]
         for n, look in enumerate(looks):
@@ -4356,6 +4353,52 @@ def gen_weathered_metal_blocks():
             variants = [{'model': f'mcremix:block/{m}'} for m in models]
             write_json(asset('blockstates', name + '.json'), {'variants': {'': variants if len(variants) > 1 else variants[0]}})
             write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+
+
+# The titanium block's temper colours (0.68.0). Taran: "Titanium should weather with heat instead and have three
+# stages, each a different color". Beside heat, or fired in a Furnace, a block of titanium turns gold at Hot, purple at
+# Searing and blue at Blazing for good, as plating and parts do (TitaniumBlock, Tints). Each colour has four looks,
+# picked at random per block as the ores' are (0.44.1). The next colour's soft patches are moved about by each look's
+# seed.
+TINTED_TITANIUM_LOOKS = (9, 4, 12, 20)
+
+
+def tinted_titanium_blocks():
+    return [f'mcremix:{prefix}titanium_block' for prefix in TINT_PREFIXES.values() if prefix]
+
+
+def tinted_titanium_block_texture(prefix, look=0):
+    """A block of titanium in a temper colour, in one of its looks.
+
+    It is the lathe face drawn in that colour's palette, the one plating and parts take theirs from: two fifths of the
+    way from titanium's grey to the full colour. Soft patches of the next colour lie over a fifth of it, as real temper
+    colours run into each other."""
+    import gen_metal_blocks
+    base, dark, light, speck = PALETTES[prefix + 'titanium']
+    img = gen_metal_blocks.texture('titanium', base, dark, light)
+    return soft_patches(img, speck, TINTED_TITANIUM_LOOKS[look] * 31 + len(prefix), 0.22, 0.45, 0.22)
+
+
+def gen_tinted_titanium_blocks():
+    """The gold, purple and blue titanium blocks, each in its four looks, and a Furnace firing any titanium block to a
+    deeper colour, as it fires plating: gold at Hot, purple at Searing and blue at Blazing."""
+    for prefix in list(TINT_PREFIXES.values())[1:]:
+        name = f'{prefix}titanium_block'
+        looks = [name + (f'_{n}' if n else '') for n in range(len(TINTED_TITANIUM_LOOKS))]
+        for n, look in enumerate(looks):
+            save_png(tinted_titanium_block_texture(prefix, n), asset('textures', 'block', look + '.png'))
+            write_json(asset('models', 'block', look + '.json'),
+                       {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'mcremix:block/{look}'}})
+        write_json(asset('models', 'item', name + '.json'), {'parent': f'mcremix:block/{looks[0]}'})
+        write_json(asset('blockstates', name + '.json'),
+                   {'variants': {'': [{'model': f'mcremix:block/{look}'} for look in looks]}})
+        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+    tints = list(TINT_PREFIXES.values())
+    heats = [None, 'hot', 'searing', 'blazing']
+    for i, prefix in enumerate(tints):
+        for j in range(i + 1, len(tints)):
+            path = f'{tints[j]}titanium_block' + (f'_from_{prefix[:-1]}' if prefix else '')
+            firing(path, item(f'mcremix:{prefix}titanium_block'), f'mcremix:{tints[j]}titanium_block', heats[j], 400)
 
 
 # a model drawn facing down, turned to each facing: x 90 turns its base to the south, then y turns it round
@@ -5737,7 +5780,8 @@ def gen_fluid_data():
                    + ['mcremix:aluminium_block']))
     write_json(data('minecraft', 'tags', 'blocks', 'needs_iron_tool.json'),
                tag(['mcremix:rough_gold', 'mcremix:steel_block', 'mcremix:titanium_block']
-                   + [f'mcremix:{b}' for bs in WEATHERED_METAL_BLOCKS.values() for b in bs] + titanium_plating_blocks()))
+                   + [f'mcremix:{b}' for bs in WEATHERED_METAL_BLOCKS.values() for b in bs] + tinted_titanium_blocks()
+                   + titanium_plating_blocks()))
     write_json(data('minecraft', 'tags', 'blocks', 'needs_diamond_tool.json'), tag(['mcremix:rough_netherite']))
     write_json(data('forge', 'tags', 'blocks', 'storage_blocks', 'steel.json'), tag(['mcremix:steel_block']))
     write_json(data('forge', 'tags', 'items', 'storage_blocks', 'steel.json'), tag(['mcremix:steel_block']))
@@ -5747,7 +5791,7 @@ def gen_fluid_data():
                    tag(['mcremix:aluminium_block', {'id': '#forge:storage_blocks/aluminum', 'required': False}]))
     write_json(data('minecraft', 'tags', 'blocks', 'beacon_base_blocks.json'),
                tag(['mcremix:steel_block', 'mcremix:aluminium_block', 'mcremix:titanium_block']
-                   + [f'mcremix:{b}' for bs in WEATHERED_METAL_BLOCKS.values() for b in bs]))
+                   + [f'mcremix:{b}' for bs in WEATHERED_METAL_BLOCKS.values() for b in bs] + tinted_titanium_blocks()))
     # what a bursting steel boiler does to whoever is near (PressureBoilerData)
     write_json(data('mcremix', 'damage_type', 'scalding.json'),
                {'message_id': 'mcremix.scalding', 'scaling': 'when_caused_by_living_non_player', 'exhaustion': 0.1,
@@ -7950,7 +7994,7 @@ def black_sand_texture(seed):
 
 def titanium_pickaxe_blocks():
     return ['mcremix:titanium_block', 'mcremix:titanium_pressurizer', 'mcremix:titanium_pressurizer_vessel'] \
-        + [f'mcremix:{b}' for b in WEATHERED_METAL_BLOCKS['titanium']] + titanium_plating_blocks()
+        + tinted_titanium_blocks() + titanium_plating_blocks()
 
 
 def gen_titanium():
@@ -8071,6 +8115,21 @@ def titanium_plating_lang():
     return lang
 
 
+def titanium_block_lang():
+    """The block of titanium in each temper colour (0.68.0): Gold-Tinted Titanium and so on, named as vanilla names
+    copper's stages, with plating's summary of how it gets there."""
+    summary = ('Never weathers in the rain. Set beside _heat_, or fired in a _Furnace_, it takes on titanium\'s '
+               '_temper colours_ for good: _gold_ at _Hot_, _purple_ at _Searing_, _blue_ at _Blazing_. _Hydrochloric '
+               'acid_ strips the colour off.')
+    lang = {}
+    for prefix in TINT_PREFIXES.values():
+        key = f'block.mcremix.{prefix}titanium_block'
+        if prefix:
+            lang[key] = tinted_title(prefix + 'titanium')
+        lang[key + '.tooltip.summary'] = summary
+    return lang
+
+
 def titanium_lang():
     return {
         'item.mcremix.titanium_ingot': 'Titanium Ingot',
@@ -8085,12 +8144,6 @@ def titanium_lang():
             'Crafted from a _titanium sheet_, a stripped log and _polyethylene_, since every titanium support '
             'needs polyethylene. Titanium gearboxes, clutches, gearshifts and chain drives are built on it.'),
         'block.mcremix.titanium_block': 'Block of Titanium',
-        'block.mcremix.titanium_block.tooltip.summary': (
-            'Left _wet_, it _dulls_ and _stains_ as its oxide thickens, though it never rusts. _Wax_ keeps it bright; '
-            'an _axe_ scrapes it back.'),
-        'block.mcremix.weathered_titanium_block': 'Weathered Titanium',
-        'block.mcremix.waxed_titanium_block': 'Waxed Block of Titanium',
-        'block.mcremix.waxed_weathered_titanium_block': 'Waxed Weathered Titanium',
         'block.mcremix.black_sand': 'Black Sand',
         'block.mcremix.black_sand.tooltip.summary': (
             '_Ilmenite_ crushed fine: dark grains of iron ore with _rutile_ among them. Power Grid\'s _electromagnet_ '
@@ -10183,6 +10236,7 @@ if __name__ == '__main__':
     gen_cooling()
     gen_titanium()
     gen_weathered_metal_blocks()
+    gen_tinted_titanium_blocks()
     gen_titanium_plating()
     gen_titanium_chain()
     gen_titanium_ponder()

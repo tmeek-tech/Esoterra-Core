@@ -80,7 +80,7 @@ public class Weathering {
 		if (stage.ordinal() >= Math.min(finalStage(level, pos), lastStage(state.getBlock()).ordinal()))
 			return true;
 		// a door is wet if either half is, and rust runs onto it from what stands on its upper half; rust runs only
-		// onto iron, so a titanium block under it weathers only while wet
+		// onto iron
 		BlockPos top = tall ? pos.above() : pos;
 		if (onlyWhenWet(state.getBlock(), stage) && !isWet(state, level, pos)
 			&& !(tall && isWet(level.getBlockState(top), level, top))
@@ -118,8 +118,8 @@ public class Weathering {
 
 	/**
 	 * Iron that only rusts while wet, or under rustier iron: this mod's iron and steel parts and machines, its iron
-	 * pipes, pumps and tanks, and Immersive Weathering's iron unless ironRustsWhenDry is on; and this mod's steel and
-	 * titanium blocks, titanium only while wet.
+	 * pipes, pumps and tanks, and Immersive Weathering's iron unless ironRustsWhenDry is on; and this mod's steel
+	 * blocks.
 	 */
 	public static boolean onlyWhenWet(Block block, Enum<?> stage) {
 		if (block instanceof TieredKinetic part)
@@ -144,8 +144,8 @@ public class Weathering {
 			return machine.material().rusts();
 		if (block instanceof FluidPartMaterial.Part part)
 			return part.material().rusts();
-		if (block instanceof WeatheringMetalBlock metal)
-			return metal.metal().rusts();
+		if (block instanceof WeatheringMetalBlock)
+			return true;
 		return !(stage instanceof WeatherState);
 	}
 
@@ -162,7 +162,7 @@ public class Weathering {
 
 	/**
 	 * The furthest a block weathers, whatever its spot: steel's first stage of rust (Taran, 0.28.0), the one stage of a
-	 * steel or titanium block ({@link WeatheringMetalBlock}), and the last stage for everything else.
+	 * steel block ({@link WeatheringMetalBlock}), and the last stage for everything else.
 	 */
 	public static WeatherState lastStage(Block block) {
 		if (block instanceof TieredKinetic part)
@@ -295,7 +295,7 @@ public class Weathering {
 	}
 
 	/**
-	 * One random tick for a steel or titanium block with fast weathering off, once it is wet or under rustier iron
+	 * One random tick for a steel block with fast weathering off, once it is wet or under rustier iron
 	 * ({@link WeatheringMetalBlock#randomTick}): it moves on at the pace of a lone copper block, as iron parts do.
 	 */
 	public static void weatherAlone(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {

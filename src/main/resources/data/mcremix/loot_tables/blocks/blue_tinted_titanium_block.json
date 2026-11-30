@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "mcremix:waxed_titanium_block"
+          "name": "mcremix:blue_tinted_titanium_block"
         }
       ],
       "conditions": [
