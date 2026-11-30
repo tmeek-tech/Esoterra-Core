@@ -217,7 +217,7 @@ public class GasolineTests {
 
 	/**
 	 * The engine's, the reforming's and the car V6's recipes load, and gasoline is tagged as other mods know it. Since
-	 * 0.57.0 the engine, a V6, takes a belt for its cams, and the car's V6 is one gasoline engine made to fit.
+	 * 0.60.0 the engine, a V6, takes a belt for its cams, and the car's V6 is one gasoline engine made to fit.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void theGasolineRecipesLoad(GameTestHelper h) {

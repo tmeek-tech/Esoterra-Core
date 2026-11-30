@@ -6789,7 +6789,7 @@ Pictures in `builds/screenshots/0.56.0`.
 Known gaps: the flask doesn't scoop from or pour into the world, by design; a flask used on another mod's block that
 handles fluid items in its own way follows that block's rules. The bench-block card is still open.
 
-## 91. A V6 with moving parts, sunk into the off-roader's hood, and the diesel opened up (0.57.0)
+## 91. A V6 with moving parts, sunk into the off-roader's hood, and the diesel opened up (0.60.0)
 
 Taran on 2026-11-30 at 13:50 UTC: "Can you make the gasoline engine a v6 in Create style and make it look similar
 when it's in the off-roader with moving parts? Also put the engine in the off-roader deeper into the hood so it doesn't
@@ -6859,7 +6859,7 @@ place, and after the fix two seconds of a running diesel's front showed nothing 
 engine pages draw their engines running, and both Ponder scenes played through with their engines moving. The V6 off-
 roader beside a diesel one and a V6 one with no body: the V6 sits in its well, its top at the hood's, and with a
 driver in it its pistons pump; from the driver's seat the view ahead is clear over it, only the rover's cog standing
-on the hood's front, as since 0.52.1. Pictures and three short films are in `builds/screenshots/0.57.0`. The sounds
+on the hood's front, as since 0.52.1. Pictures and three short films are in `builds/screenshots/0.60.0`. The sounds
 were checked as files only, not by ear.
 
 Known gaps: the car's V6 turns at a pace the eye can follow, not its real speed; JEI's diesel page shows it from its

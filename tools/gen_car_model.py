@@ -452,7 +452,7 @@ HOOD_FRONT = 1.875 - 2 / PX
 
 
 def hood():
-    """The hood over the diesel (out of the body since 0.57.0): two blocks of brass casing."""
+    """The hood over the diesel (out of the body since 0.60.0): two blocks of brass casing."""
     m = Mesh()
     for za, zb in ((0.62, 1.185), (1.185, HOOD_FRONT)):
         m.box((-0.75, 0.04, za), (0.75, 0.6875, zb), 'brass_casing', skip='f' if zb > 1.5 else '')
@@ -460,7 +460,7 @@ def hood():
 
 
 def hood_open():
-    """The hood over the V6 (0.57.0): brass casing round a well the engine sits down in, its top at the hood's so it
+    """The hood over the V6 (0.60.0): brass casing round a well the engine sits down in, its top at the hood's so it
     doesn't block the view ahead, with a pan under it."""
     m = Mesh()
     z0, z1 = WELL_Z
@@ -528,7 +528,7 @@ def engine():
 
 # ------------------------------------------------------------------------------------------------ the V6
 
-# The V6 (0.57.0, Taran: "Can you make the gasoline engine a v6 in Create style and make it look similar when it's in
+# The V6 (0.60.0, Taran: "Can you make the gasoline engine a v6 in Create style and make it look similar when it's in
 # the off-roader with moving parts? Also put the engine in the off-roader deeper into the hood so it doesn't block the
 # front view"): the gasoline engine block's own model and pictures (gen_gasoline.py), V6_SIZE metres to the block's one,
 # its crank along the car with its belt to the front and its middle at V6_AT, sunk in a well in the hood (hood_open)

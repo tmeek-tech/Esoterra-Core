@@ -226,7 +226,7 @@ def item_textures():
         G.save_png(img, G.asset('textures', 'item', name + '.png'))
         G.write_json(G.asset('models', 'item', name + '.json'),
                      {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
-    # the V6 (0.57.0) is the gasoline engine block's, as the car carries it: without the block's base and muffler, its
+    # the V6 (0.60.0) is the gasoline engine block's, as the car carries it: without the block's base and muffler, its
     # parts standing still
     import gen_gasoline as gas
     G.write_json(G.asset('models', 'item', 'offroader_gasoline_engine.json'), {
@@ -328,7 +328,7 @@ def sounds():
                                   'subtitle': 'subtitles.mcremix.offroader.engine'},
         'offroader.engine_start': {'sounds': [{'name': 'mcremix:offroader/engine_start'}],
                                    'subtitle': 'subtitles.mcremix.offroader.engine_start'},
-        # the gasoline engine's (0.55.0; a V6's since 0.57.0)
+        # the gasoline engine's (0.55.0; a V6's since 0.60.0)
         'offroader.gasoline_low': {'sounds': [{'name': 'mcremix:offroader/gasoline_low'}],
                                    'subtitle': 'subtitles.mcremix.offroader.engine'},
         'offroader.gasoline_high': {'sounds': [{'name': 'mcremix:offroader/gasoline_high'}],
@@ -383,7 +383,7 @@ def recipes():
     crafted('offroader_engine', ['CBC', 'SDS', 'CFC'],
             {'C': plates('copper'), 'B': item('lead_acid_battery'), 'S': plates('steel'), 'D': item('diesel_engine'),
              'F': item('steel_flywheel')})
-    # the V6 (0.57.0; the V8 of 0.55.0 took two gasoline engines and a fan for its blower): the gasoline engine itself,
+    # the V6 (0.60.0; the V8 of 0.55.0 took two gasoline engines and a fan for its blower): the gasoline engine itself,
     # Create's encased fan for its radiator and a battery to start it, in aluminium
     crafted('offroader_gasoline_engine', ['AFA', 'AGA', 'ABA'],
             {'A': plates('aluminium'), 'F': item('create:encased_fan'), 'G': item('gasoline_engine'),
@@ -457,7 +457,7 @@ def lang():
         'mcremix.offroader.no_engine': 'It has no engine',
         'mcremix.offroader.no_wheels': 'It\'s missing a wheel',
         'mcremix.offroader.no_fuel': 'The tank is empty: pour in diesel or kerosene',
-        # the gasoline engine (0.55.0, a V6 since 0.57.0): the tank holds one engine's fuels
+        # the gasoline engine (0.55.0, a V6 since 0.60.0): the tank holds one engine's fuels
         'mcremix.offroader.no_fuel_gasoline': 'The tank is empty: pour in gasoline or naphtha',
         'mcremix.offroader.wrong_fuel.diesel': 'Its diesel engine runs on diesel or kerosene',
         'mcremix.offroader.wrong_fuel.gasoline': 'Its V6 runs on gasoline or naphtha',

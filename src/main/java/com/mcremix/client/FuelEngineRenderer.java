@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * An engine's shaft and flywheel, turning: the diesel engine's heavy steel wheel, or the gasoline V6's brass one
- * (0.57.0; 0.55.0's twin had a finned fan). Each is modelled upright, with the wheel at the top, and turns on the
+ * (0.60.0; 0.55.0's twin had a finned fan). Each is modelled upright, with the wheel at the top, and turns on the
  * engine's right, looking out of its front, whichever way it faces, as its body is modelled for. Its other moving parts
  * follow the shaft ({@link EngineParts}), drawn here where Flywheel isn't drawing them ({@link FuelEngineVisual}), as
  * in Ponder.

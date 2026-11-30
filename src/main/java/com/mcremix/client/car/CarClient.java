@@ -197,7 +197,7 @@ public final class CarClient {
 	/**
 	 * An engine loop that follows its car: the low one is the engine at a tickover, the high one revving, and each is
 	 * played faster or slower as the engine is, the two crossfaded across the middle of its range. The diesel's and the
-	 * gasoline engine's loops are each their own (0.55.0; a V6's since 0.57.0).
+	 * gasoline engine's loops are each their own (0.55.0; a V6's since 0.60.0).
 	 */
 	static class EngineSound extends AbstractTickableSoundInstance {
 		/** The engine speed each loop was recorded at, and where the crossfade starts and ends: the diesel's, the V6's. */

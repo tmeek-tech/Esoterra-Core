@@ -121,7 +121,7 @@ public class ModPartialModels {
 
 	public static final PartialModel DIESEL_FLYWHEEL = PartialModel.of(McRemix.asResource("block/diesel_engine/flywheel"));
 	/**
-	 * The opened-up diesel engine's moving parts (0.57.0), placed by EngineParts: its crank, the rod and the piston,
+	 * The opened-up diesel engine's moving parts (0.60.0), placed by EngineParts: its crank, the rod and the piston,
 	 * the governor's spindle and one of its two balls, and the rain cap on its stack.
 	 */
 	public static final PartialModel DIESEL_CRANK = PartialModel.of(McRemix.asResource("block/diesel_engine/crank"));
@@ -135,11 +135,11 @@ public class ModPartialModels {
 		PartialModel.of(McRemix.asResource("block/diesel_engine/rain_cap"));
 	/**
 	 * The gasoline V6's shaft with its crank pulley and brass flywheel, modelled upright with the flywheel at the top
-	 * (0.57.0; the fan of 0.55.0's twin before it).
+	 * (0.60.0; the fan of 0.55.0's twin before it).
 	 */
 	public static final PartialModel GASOLINE_FLYWHEEL =
 		PartialModel.of(McRemix.asResource("block/gasoline_engine/flywheel"));
-	/** One of the V6's six pistons and its cam pulleys (0.57.0), placed by EngineParts. */
+	/** One of the V6's six pistons and its cam pulleys (0.60.0), placed by EngineParts. */
 	public static final PartialModel GASOLINE_PISTON =
 		PartialModel.of(McRemix.asResource("block/gasoline_engine/piston"));
 	public static final PartialModel GASOLINE_CAM_PULLEY =

@@ -662,7 +662,7 @@ Taran's ask of 2026-11-30, "Can you add gasoline engines and have one visible on
 
 Known gaps: the engine's fan moves no air; fuel let out of a car's tank for an engine of the other kind is gone, not spilled as a fluid.
 
-### A V6 with moving parts, and the diesel opened up (0.57.0)
+### A V6 with moving parts, and the diesel opened up (0.60.0)
 
 Taran's asks of 2026-11-30: "Can you make the gasoline engine a v6 in Create style and make it look similar when it's in the off-roader with moving parts? Also put the engine in the off-roader deeper into the hood so it doesn't block the front view", and "Can you make the diesel engine look cooler?", answered on its card: open it up, parts moving. Only the looks change: both engines' speed, strength and fuel, and the car's numbers, stay as 0.55.0 has them.
 
