@@ -6,6 +6,8 @@ import java.util.function.Function;
 
 import com.mcremix.lab.BenchGlassBlockEntity;
 import com.mcremix.lab.CowReceiverBlockEntity;
+import com.mcremix.lab.FlaskBlockEntity;
+import com.mcremix.lab.FlaskItem;
 import com.mcremix.lab.HotTubeBlock;
 import com.mcremix.lab.HotTubeBlockEntity;
 import com.mcremix.lab.RoundFlaskBlockEntity;
@@ -72,6 +74,8 @@ public class LabGlassRenderer<T extends SmartBlockEntity> extends SafeBlockEntit
 			return settlingFlask(flask);
 		if (be instanceof SeparatingFunnelBlockEntity funnel)
 			return separatingFunnel(funnel);
+		if (be instanceof FlaskBlockEntity flask)
+			return flask(flask);
 		return List.of();
 	}
 
@@ -103,6 +107,12 @@ public class LabGlassRenderer<T extends SmartBlockEntity> extends SafeBlockEntit
 	public static class SeparatingFunnel extends LabGlassRenderer<BenchGlassBlockEntity> {
 		public SeparatingFunnel(BlockEntityRendererProvider.Context context) {
 			super(context, LabGlassRenderer::separatingFunnel);
+		}
+	}
+
+	public static class Flask extends LabGlassRenderer<FlaskBlockEntity> {
+		public Flask(BlockEntityRendererProvider.Context context) {
+			super(context, LabGlassRenderer::flask);
 		}
 	}
 
@@ -146,8 +156,18 @@ public class LabGlassRenderer<T extends SmartBlockEntity> extends SafeBlockEntit
 			: layers(tube.contents(), 2 * BenchGlassBlockEntity.CAPACITY, 6, 7, 0.5f, 10, 11, 15.5f);
 	}
 
+	/** In from its wide bottom's cut corners, the lab bench's rod standing in one of them. */
 	public static List<Pool> settlingFlask(BenchGlassBlockEntity flask) {
-		return layers(flask.contents(), BenchGlassBlockEntity.CAPACITY, 3, 1, 3, 13, 6.5f - INSET, 13);
+		return layers(flask.contents(), BenchGlassBlockEntity.CAPACITY, 3.5f, 1, 3.5f, 12.5f, 6.5f - INSET, 12.5f);
+	}
+
+	/** A hand flask in a bench: as its item draws it, a pixel up, as it stands on its bench's base. */
+	public static List<Pool> flask(FlaskBlockEntity flask) {
+		FluidStack fluid = flask.fluid();
+		float[] in = LabGlassItemRenderer.FLASK_INSIDE;
+		return fluid.isEmpty() ? List.of()
+			: List.of(new Pool(fluid, in[0], in[1] + 1, in[2], in[3], in[4] + 1, in[5],
+				fluid.getAmount() / (float) FlaskItem.CAPACITY));
 	}
 
 	/** What it made settles under what is still to shake, heaviest at the bottom. */

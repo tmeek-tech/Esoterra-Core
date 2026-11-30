@@ -6,14 +6,18 @@ import java.util.List;
 
 import com.mcremix.McRemix;
 import com.mcremix.fluids.Chemical;
+import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.lab.BenchGlassBlockEntity;
 import com.mcremix.lab.CoilCondenserBlock;
+import com.mcremix.lab.FlaskBlockEntity;
+import com.mcremix.lab.FlaskItem;
 import com.mcremix.lab.LabBenchBlock;
 import com.mcremix.lab.LabGlass;
 import com.mcremix.lab.LabGlassBlock;
 import com.mcremix.lab.LabGlassItem;
 import com.mcremix.lab.RoundFlaskBlockEntity;
 import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.utility.BlockHelper;
@@ -24,14 +28,17 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -286,5 +293,170 @@ public class LabBenchTests {
 				"a second click should lift the settling flask out and leave its bench, lifted " + flask);
 			h.succeed();
 		});
+	}
+
+	/**
+	 * Every piece of lab glass clicked onto an empty bench goes into it (Taran, 2026-11-30: "Can you make every piece of
+	 * glassware something you can right click onto a bench?"), the hand flask too: one off a stack of three, leaving two
+	 * in hand, and one holding 600 mB of ethanol, which it holds there. An empty hand lifts that one back out as the
+	 * flask again, holding its ethanol, and leaves the bench; set back, it goes back in. Clicked onto the floor, a flask
+	 * stays in hand: it stands only in a bench.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void everyPieceOfGlasswareClicksOntoABench(GameTestHelper h) {
+		List<ItemStack> pieces = List.of(ModBlocks.ROUND_FLASK.asStack(), ModBlocks.GLASS_COLUMN.asStack(),
+			ModBlocks.STILL_HEAD.asStack(), ModBlocks.COIL_CONDENSER.asStack(), ModBlocks.COW_RECEIVER.asStack(),
+			ModBlocks.HOT_TUBE.asStack(), ModBlocks.SETTLING_FLASK.asStack(), ModBlocks.SEPARATING_FUNNEL.asStack(),
+			new ItemStack(ModItems.FLASK.get(), 3), FlaskItem.of(Chemical.ETHANOL.stack(600)));
+		BlockPos[] at = new BlockPos[pieces.size()];
+		for (int i = 0; i < pieces.size(); i++) {
+			// two rows, two blocks apart, so no piece meets another
+			at[i] = p(2 + 3 * (i % 5), 2, 4 + 5 * (i / 5));
+			h.setBlock(at[i], ModBlocks.LAB_BENCH.getDefaultState());
+		}
+		TestPlayer player = GT.player(h, p(8, 2, 1));
+		h.runAtTickTime(2, () -> {
+			for (int i = 0; i < pieces.size(); i++) {
+				ItemStack piece = pieces.get(i);
+				GT.click(h, player, at[i], Direction.NORTH, 0.5, piece.copy());
+				BlockState state = h.getBlockState(at[i]);
+				h.assertTrue(state.getBlock() instanceof LabGlassBlock && state.getBlock().asItem() == piece.getItem()
+					&& state.getValue(LabGlassBlock.BENCH) && state.getValue(LabGlassBlock.BASE),
+					piece.getHoverName().getString() + " clicked onto a bench should go into it, on its base, is "
+						+ state);
+				h.assertTrue(h.getBlockState(at[i].north()).isAir(), piece.getHoverName().getString()
+					+ " should go into the bench, not beside it");
+				int left = piece.getCount() - 1;
+				h.assertTrue(player.getMainHandItem().getCount() == left, "setting " + piece.getHoverName().getString()
+					+ " into the bench should take one from the hand, leaving " + left);
+			}
+			BlockPos stacked = at[8], full = at[9];
+			h.assertTrue(((FlaskBlockEntity) h.getBlockEntity(stacked)).fluid().isEmpty(),
+				"an empty flask in a bench should hold nothing");
+			FlaskBlockEntity flask = (FlaskBlockEntity) h.getBlockEntity(full);
+			h.assertTrue(flask.fluid().getFluid().isSame(Chemical.ETHANOL.fluid()) && flask.fluid().getAmount() == 600,
+				"a flask of 600 mB of ethanol set in a bench should hold it there, holds " + flask.fluid().getAmount());
+
+			ItemStack lifted = LabCarryTests.lift(h, player, full);
+			FluidStack held = FlaskItem.contents(lifted);
+			h.assertTrue(lifted.is(ModItems.FLASK.get()) && held.getFluid().isSame(Chemical.ETHANOL.fluid())
+				&& held.getAmount() == 600 && LabGlassItem.kept(lifted) == null,
+				"an empty hand should lift the flask out holding its 600 mB of ethanol, as a flask holds it, lifted "
+					+ lifted + " " + lifted.getTag());
+			h.assertTrue(isBench(h, full, true), "the flask lifted out, its bench should stay, left "
+				+ h.getBlockState(full));
+			GT.click(h, player, full, Direction.NORTH, 0.5, lifted);
+			h.assertTrue(h.getBlockState(full).is(ModBlocks.FLASK.get())
+				&& ((FlaskBlockEntity) h.getBlockEntity(full)).fluid().getAmount() == 600,
+				"set back onto its bench, the flask should go back in, holding its ethanol");
+
+			BlockPos floor = p(8, 1, 13);
+			GT.click(h, player, floor, Direction.UP, 0.5, new ItemStack(ModItems.FLASK.get()));
+			h.assertTrue(h.getBlockState(floor.above()).isAir() && player.getMainHandItem().is(ModItems.FLASK.get()),
+				"a flask clicked onto the floor should stay in hand, set " + h.getBlockState(floor.above()));
+			h.succeed();
+		});
+	}
+
+	/**
+	 * A flask in a bench is lab glass holding a bucket at most, as the flask does: a bucket of water fills it, pipes draw
+	 * on it and fill it with no lava and no gas. Mined with Silk Touch it comes away as the flask, holding its water, and
+	 * leaves the bench; broken by hand it shatters, its water running down beside the bench, and gives no glass.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void aFlaskInABenchIsLabGlass(GameTestHelper h) {
+		BlockPos silkAt = p(4, 2, 4), brokenAt = p(9, 2, 4);
+		h.setBlock(silkAt, benched(ModBlocks.FLASK.getDefaultState(), true));
+		h.setBlock(brokenAt, benched(ModBlocks.FLASK.getDefaultState(), true));
+		((FlaskBlockEntity) h.getBlockEntity(brokenAt)).setFluid(new FluidStack(Fluids.WATER, 1000));
+		TestPlayer player = GT.player(h, p(6, 2, 1));
+		h.runAtTickTime(2, () -> {
+			GT.click(h, player, silkAt, Direction.NORTH, 0.5, new ItemStack(Items.WATER_BUCKET));
+			FlaskBlockEntity flask = (FlaskBlockEntity) h.getBlockEntity(silkAt);
+			h.assertTrue(flask.fluid().getFluid().isSame(Fluids.WATER) && flask.fluid().getAmount() == 1000
+				&& player.getMainHandItem().is(Items.BUCKET), "a bucket of water should fill the flask");
+			IFluidHandler pipe = h.getBlockEntity(silkAt).getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.UP)
+				.orElseThrow(IllegalStateException::new);
+			FluidStack drawn = pipe.drain(250, FluidAction.EXECUTE);
+			h.assertTrue(drawn.getFluid().isSame(Fluids.WATER) && drawn.getAmount() == 250,
+				"a pipe should draw on the flask's water, drew " + drawn.getAmount());
+			flask.setFluid(FluidStack.EMPTY);
+			h.assertTrue(pipe.fill(new FluidStack(Fluids.LAVA, 250), FluidAction.EXECUTE) == 0
+				&& pipe.fill(Chemical.CARBON_DIOXIDE.stack(250), FluidAction.EXECUTE) == 0,
+				"a flask in a bench should take no lava and no gas, as a flask takes none");
+			h.assertTrue(pipe.fill(new FluidStack(Fluids.WATER, 1500), FluidAction.EXECUTE) == 1000,
+				"a pipe should fill the flask up to a bucket");
+
+			List<ItemStack> silk = GT.breakWith(h, silkAt, LabCarryTests.silkPick());
+			h.assertTrue(silk.size() == 1 && silk.get(0).is(ModItems.FLASK.get())
+				&& FlaskItem.contents(silk.get(0)).getAmount() == 1000 && LabGlassItem.kept(silk.get(0)) == null,
+				"Silk Touch should take the flask out whole, holding its water as a flask holds it, dropped " + silk);
+			h.assertTrue(isBench(h, silkAt, true) && !waterBeside(h, silkAt),
+				"Silk Touch should leave the flask's bench, spilling nothing, left " + h.getBlockState(silkAt));
+
+			List<ItemStack> broken = GT.breakWith(h, brokenAt, ItemStack.EMPTY);
+			h.assertTrue(broken.isEmpty(), "a flask in a bench broken by hand should drop nothing, dropped " + broken);
+			h.assertTrue(isBench(h, brokenAt, true), "the flask broken, its bench should stay, left "
+				+ h.getBlockState(brokenAt));
+			h.assertTrue(waterBeside(h, brokenAt), "its bucket of water should run down beside the bench");
+			h.succeed();
+		});
+	}
+
+	/**
+	 * An empty flask scoops up a source of liquid it is pointed at, a bucket of it, as a bucket does (Taran, 2026-11-30:
+	 * "Flasks should also be able to pick up fluids like a bucket"): one off a stack of two, the other staying empty in
+	 * hand, and the water is gone. Lava, which is Hot, it scoops too; molten copper, hotter than lab glass takes, it leaves
+	 * where it is; and a flask already holding something scoops nothing.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void anEmptyFlaskScoopsUpALiquidLikeABucket(GameTestHelper h) {
+		BlockPos waterAt = p(4, 2, 4), lavaAt = p(10, 2, 4), keptAt = p(4, 2, 10), moltenAt = p(10, 2, 10);
+		SeaWaterTests.pool(h, waterAt, Direction.UP);
+		SeaWaterTests.pool(h, keptAt, Direction.UP);
+		for (BlockPos at : new BlockPos[] { lavaAt, moltenAt })
+			for (Direction side : Direction.Plane.HORIZONTAL)
+				h.setBlock(at.relative(side), Blocks.GLASS);
+		h.setBlock(lavaAt, Blocks.LAVA);
+		h.setBlock(moltenAt, ModFluids.molten(MoltenMetal.COPPER).block().get());
+		h.runAtTickTime(2, () -> {
+			TestPlayer player = scooper(h, waterAt, new ItemStack(ModItems.FLASK.get(), 2));
+			player.gameMode.useItem(player, h.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
+			h.assertTrue(h.getBlockState(waterAt).isAir(), "the flask should scoop the water up, leaving "
+				+ h.getBlockState(waterAt));
+			h.assertTrue(player.getMainHandItem().is(ModItems.FLASK.get()) && player.getMainHandItem().getCount() == 1
+				&& FlaskItem.contents(player.getMainHandItem()).isEmpty(), "one of the two flasks should stay empty");
+			FluidStack scooped = player.getInventory().items.stream().map(FlaskItem::contents)
+				.filter(f -> !f.isEmpty()).findFirst().orElse(FluidStack.EMPTY);
+			h.assertTrue(scooped.getFluid().isSame(Fluids.WATER) && scooped.getAmount() == 1000,
+				"the other should hold a bucket of water, holds " + scooped.getAmount() + " of "
+					+ scooped.getDisplayName().getString());
+
+			TestPlayer lava = scooper(h, lavaAt, new ItemStack(ModItems.FLASK.get()));
+			lava.gameMode.useItem(lava, h.getLevel(), lava.getMainHandItem(), InteractionHand.MAIN_HAND);
+			FluidStack hot = FlaskItem.contents(lava.getMainHandItem());
+			h.assertTrue(h.getBlockState(lavaAt).isAir() && hot.getFluid().isSame(Fluids.LAVA) && hot.getAmount() == 1000,
+				"a flask should scoop up lava, which is no hotter than Hot, holds " + hot.getAmount());
+
+			TestPlayer molten = scooper(h, moltenAt, new ItemStack(ModItems.FLASK.get()));
+			molten.gameMode.useItem(molten, h.getLevel(), molten.getMainHandItem(), InteractionHand.MAIN_HAND);
+			h.assertTrue(h.getLevel().getFluidState(h.absolutePos(moltenAt)).isSource()
+				&& FlaskItem.contents(molten.getMainHandItem()).isEmpty(),
+				"a flask should leave molten copper, hotter than lab glass takes, where it is");
+
+			TestPlayer kept = scooper(h, keptAt, FlaskItem.of(new FluidStack(Fluids.WATER, 300)));
+			kept.gameMode.useItem(kept, h.getLevel(), kept.getMainHandItem(), InteractionHand.MAIN_HAND);
+			h.assertTrue(water(h, keptAt) && FlaskItem.contents(kept.getMainHandItem()).getAmount() == 300,
+				"a flask holding 300 mB should scoop nothing");
+			h.succeed();
+		});
+	}
+
+	/** A player standing over {@code pool}, looking straight down into it with {@code held} in hand. */
+	static TestPlayer scooper(GameTestHelper h, BlockPos pool, ItemStack held) {
+		TestPlayer player = GT.player(h, pool.above());
+		player.setXRot(90);
+		player.setItemInHand(InteractionHand.MAIN_HAND, held);
+		return player;
 	}
 }
