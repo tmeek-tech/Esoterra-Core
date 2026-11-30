@@ -8,6 +8,7 @@ import static com.mcremix.gametest.GlassLabTests.fluids;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -18,6 +19,8 @@ import com.mcremix.column.ColumnSectionBlock;
 import com.mcremix.column.ColumnSectionBlockEntity;
 import com.mcremix.column.SteelCondenserBlock;
 import com.mcremix.column.SteelCondenserBlockEntity;
+import com.mcremix.column.VapourLine;
+import com.mcremix.column.VapourLineBlock;
 import com.mcremix.cooling.Coolants;
 import com.mcremix.decor.ArgonTubeBlock;
 import com.mcremix.fluids.Chemical;
@@ -34,6 +37,7 @@ import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
@@ -49,10 +53,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -61,6 +67,9 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
@@ -426,6 +435,227 @@ public class ColumnTests {
 				h.assertTrue(h.absolutePos(base.east()).equals(c.condenserPos()) && c.job() == Column.Job.RUNNING
 					&& c.feed().getFluidAmount() < 1000, "waiting for it to find its condenser and start: " + c.job());
 			})
+			.thenSucceed();
+	}
+
+	// ------------------------------------------------------------------------------------------------ the vapour line
+
+	/** Whether {@code rel} holds a block of vapour line laying a straight length, or a bend turning {@code facing}. */
+	static boolean laid(GameTestHelper h, BlockPos rel, Direction facing) {
+		BlockState state = h.getBlockState(rel);
+		return VapourLineBlock.lays(state, new VapourLine.Piece(h.absolutePos(rel), facing != null,
+			facing == null ? Direction.NORTH : facing));
+	}
+
+	/** Whether nothing solid fills the box from {@code from} to {@code to}, in sixteenths of the block at {@code rel}. */
+	static boolean open(GameTestHelper h, BlockPos rel, double[] from, double[] to) {
+		BlockPos at = h.absolutePos(rel);
+		return h.getLevel().noCollision(new AABB(at.getX() + from[0] / 16, at.getY() + from[1] / 16,
+			at.getZ() + from[2] / 16, at.getX() + to[0] / 16, at.getY() + to[1] / 16, at.getZ() + to[2] / 16));
+	}
+
+	/**
+	 * Places a block of {@code item} as a player's click on {@code face} of {@code rel} would; the world position the
+	 * click puts it at.
+	 */
+	static BlockPos placeAs(GameTestHelper h, Item item, BlockPos rel, Direction face) {
+		BlockPos at = h.absolutePos(rel);
+		BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(at).add(Vec3.atLowerCornerOf(face.getNormal()).scale(0.5)),
+			face, at, false);
+		BlockPlaceContext context = new BlockPlaceContext(h.getLevel(), null, InteractionHand.MAIN_HAND,
+			new ItemStack(item), hit);
+		BlockPos goes = context.getClickedPos();
+		((net.minecraft.world.item.BlockItem) item).place(context);
+		return goes;
+	}
+
+	/**
+	 * Taran, 0.55.1: the vapour line is solid. A condenser serving a column three high lays it as blocks: two straight
+	 * lengths up the column's side, a bend over the condenser turning to the column and one over the column's top
+	 * turning back, each as solid as the pipe it draws and no more. A section put on the column's top goes in the bend's
+	 * place and the line moves up with the top; taken off again, the line comes back down; and with the condenser gone,
+	 * so is the line.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aCondenserLaysItsVapourLineAsSolidPipe(GameTestHelper h) {
+		BlockPos base = p(4, 2, 4), at = base.east();
+		ColumnSectionBlockEntity column = column(h, base, 1, 3);
+		condenser(h, at, Direction.Axis.Y, water());
+		double[] middle = { 7, 6, 7 }, middleTo = { 9, 10, 9 };
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(laid(h, at.above(1), null) && laid(h, at.above(2), null)
+				&& laid(h, at.above(3), Direction.WEST) && laid(h, base.above(3), Direction.EAST),
+				"waiting for the line: up two, a bend over the condenser to the west, one over the column to the east"))
+			.thenExecute(() -> {
+				for (BlockPos piece : new BlockPos[] { at.above(1), at.above(2), at.above(3), base.above(3) })
+					h.assertFalse(open(h, piece, middle, middleTo), "the line should be solid at " + piece);
+				h.assertTrue(open(h, at.above(1), new double[] { 0, 2, 0 }, new double[] { 3, 16, 3 }),
+					"beside the pipe, a straight length should be open");
+				h.assertFalse(open(h, at.above(3), new double[] { 0, 6, 7 }, new double[] { 1, 10, 9 }),
+					"the bend over the condenser should turn out of its west side");
+				h.assertTrue(open(h, at.above(3), new double[] { 13, 6, 7 }, new double[] { 16, 10, 9 })
+					&& open(h, at.above(3), new double[] { 6, 13, 6 }, new double[] { 10, 16, 10 }),
+					"the bend over the condenser should be open to its east and over its top");
+				h.assertFalse(open(h, base.above(3), new double[] { 15, 6, 7 }, new double[] { 16, 10, 9 }),
+					"the bend over the column should turn out of its east side");
+				h.assertTrue(open(h, base.above(3), new double[] { 0, 6, 7 }, new double[] { 3, 10, 9 }),
+					"the bend over the column should be open to its west");
+				h.assertTrue(h.getBlockState(at.above(1)).getCollisionShape(h.getLevel(), h.absolutePos(at.above(1)))
+					.bounds().getXsize() == 10 / 16.0, "a straight length should be as wide as its flange");
+				BlockPos into = placeAs(h, ModColumn.COLUMN_SECTION.get().asItem(), base.above(2), Direction.UP);
+				h.assertTrue(into.equals(h.absolutePos(base.above(3))), "a section put on the column's top should go "
+					+ "in the bend's place, " + h.absolutePos(base.above(3)) + ", not " + into);
+				h.assertTrue(h.getBlockState(base.above(3)).is(ModColumn.COLUMN_SECTION.get()),
+					"a section should stand in the bend's place, not " + h.getBlockState(base.above(3)));
+			})
+			.thenWaitUntil(() -> h.assertTrue(column.getHeight() == 4 && laid(h, at.above(3), null)
+				&& laid(h, at.above(4), Direction.WEST) && laid(h, base.above(4), Direction.EAST),
+				"waiting for the line to move up with the column's top: " + column.getHeight() + " high"))
+			.thenExecute(() -> h.setBlock(base.above(3), Blocks.AIR.defaultBlockState()))
+			.thenWaitUntil(() -> h.assertTrue(laid(h, at.above(3), Direction.WEST) && laid(h, base.above(3), Direction.EAST)
+				&& h.getBlockState(at.above(4)).isAir() && h.getBlockState(base.above(4)).isAir(),
+				"waiting for the line to come back down with the column's top, and its old bends to go"))
+			.thenExecute(() -> {
+				h.setBlock(at, Blocks.AIR.defaultBlockState());
+				for (BlockPos piece : new BlockPos[] { at.above(1), at.above(2), at.above(3), base.above(3) })
+					h.assertTrue(h.getBlockState(piece).isAir(), "with the condenser gone the line should go, but "
+						+ h.getBlockState(piece) + " is left at " + piece);
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * The line leaves what stands in its way, and the condenser draws that piece through it as before; once it is
+	 * gone, the line fills in. It is never laid into anyone standing where it goes: there it fills in once they have
+	 * moved. A block of line with no condenser running through it goes by itself.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aVapourLineGoesRoundWhatStandsInItsWay(GameTestHelper h) {
+		BlockPos base = p(4, 2, 4), at = base.east(), stray = p(11, 4, 11);
+		column(h, base, 1, 3);
+		h.setBlock(at.above(1), Blocks.STONE.defaultBlockState());
+		ArmorStand stand = h.spawn(EntityType.ARMOR_STAND, Vec3.atBottomCenterOf(base.above(3)));
+		stand.setNoGravity(true);
+		condenser(h, at, Direction.Axis.Y, water());
+		h.setBlock(stray, ModColumn.VAPOUR_LINE.getDefaultState());
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(laid(h, at.above(2), null) && laid(h, at.above(3), Direction.WEST),
+				"waiting for the rest of the line"))
+			.thenWaitUntil(() -> h.assertTrue(h.getBlockState(stray).isAir(),
+				"waiting for the block of line no condenser runs through to go"))
+			.thenExecute(() -> {
+				h.assertTrue(h.getBlockState(at.above(1)).is(Blocks.STONE), "the stone in its way should stay");
+				h.assertTrue(h.getBlockState(base.above(3)).isAir(), "the line should not be laid into the armor "
+					+ "stand standing on the column's top, but " + h.getBlockState(base.above(3)) + " is there");
+				h.setBlock(at.above(1), Blocks.AIR.defaultBlockState());
+				stand.discard();
+			})
+			.thenWaitUntil(() -> h.assertTrue(laid(h, at.above(1), null) && laid(h, base.above(3), Direction.EAST),
+				"waiting for the line to fill in where the stone and the armor stand were"))
+			.thenSucceed();
+	}
+
+	/**
+	 * Taking a section off a column's top forms the column again, and for a tick each of its blocks stands as a column
+	 * a block high. A condenser ticking before the column must not take that for the column: its line stays as it was
+	 * until the column has formed again, then comes down with the column's top.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aVapourLineHoldsWhileItsColumnFormsAgain(GameTestHelper h) {
+		BlockPos base = p(4, 2, 4), at = base.east();
+		condenser(h, at, Direction.Axis.Y, water()); // first, so it ticks before the column
+		column(h, base, 1, 4);
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(laid(h, at.above(1), null) && laid(h, at.above(2), null)
+				&& laid(h, at.above(3), null) && laid(h, at.above(4), Direction.WEST)
+				&& laid(h, base.above(4), Direction.EAST), "waiting for the line over a column four high"))
+			.thenExecute(() -> h.setBlock(base.above(3), Blocks.AIR.defaultBlockState()))
+			.thenExecuteFor(10, () -> h.assertTrue(laid(h, at.above(1), null) && laid(h, at.above(2), null),
+				"the line should hold while its column forms again, but " + h.getBlockState(at.above(1)) + " and "
+					+ h.getBlockState(at.above(2)) + " are where it goes up"))
+			.thenWaitUntil(() -> h.assertTrue(laid(h, at.above(3), Direction.WEST) && laid(h, base.above(3), Direction.EAST)
+				&& h.getBlockState(at.above(4)).isAir() && h.getBlockState(base.above(4)).isAir(),
+				"waiting for the line to come down with the column's top"))
+			.thenSucceed();
+	}
+
+	/**
+	 * Mined with a pickaxe, any block of the line mines its condenser, which drops once, and the line goes with it;
+	 * where the miner may not break the condenser, only the block mined goes, and the condenser lays it again. Picked,
+	 * it gives the condenser; wrenched, it puts the condenser in the wrencher's hands. Nothing but a section of the
+	 * column goes in its place, and that only over the column's top.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void miningAVapourLineMinesItsCondenser(GameTestHelper h) {
+		BlockPos mined = p(3, 2, 3), wrenched = p(9, 2, 3), guarded = p(3, 2, 11);
+		for (BlockPos base : new BlockPos[] { mined, wrenched, guarded }) {
+			column(h, base, 1, 2);
+			condenser(h, base.east(), Direction.Axis.Y, water());
+		}
+		Item condenser = ModColumn.STEEL_CONDENSER.get().asItem();
+		h.startSequence()
+			.thenWaitUntil(() -> {
+				for (BlockPos base : new BlockPos[] { mined, wrenched, guarded })
+					h.assertTrue(laid(h, base.east().above(1), null) && laid(h, base.east().above(2), Direction.WEST)
+						&& laid(h, base.above(2), Direction.EAST), "waiting for the three lines");
+			})
+			.thenExecute(() -> {
+				BlockPos over = h.absolutePos(mined.above(2));
+				BlockState bend = h.getLevel().getBlockState(over);
+				h.assertTrue(bend.getBlock().getCloneItemStack(h.getLevel(), over, bend).is(condenser),
+					"picking the line should give its condenser");
+				for (Item item : new Item[] { Items.STONE, condenser, ModColumn.COLUMN_SECTION.get().asItem() }) {
+					BlockPos into = placeAs(h, item, mined.east().above(2), Direction.UP);
+					h.assertTrue(laid(h, mined.east().above(2), Direction.WEST) && into.equals(h.absolutePos(
+						mined.east().above(3))), "nothing should go in place of the bend over the condenser: " + item
+						+ " went to " + into);
+					h.setBlock(mined.east().above(3), Blocks.AIR.defaultBlockState());
+				}
+				BlockPos onTop = placeAs(h, ModAir.AIR_COLUMN_SECTION.get().asItem(), mined.above(2), Direction.UP);
+				h.assertTrue(laid(h, mined.above(2), Direction.EAST) && onTop.equals(h.absolutePos(mined.above(3))),
+					"an aluminium section should not go in place of the bend over a steel column, but went to " + onTop);
+				h.setBlock(mined.above(3), Blocks.AIR.defaultBlockState());
+				TestPlayer player = GT.player(h, p(3, 2, 8));
+				player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
+				// a claim over the guarded condenser, but not its line
+				BlockPos guardedAt = h.absolutePos(guarded.east());
+				Consumer<BlockEvent.BreakEvent> claim = event -> {
+					if (event.getPos().equals(guardedAt))
+						event.setCanceled(true);
+				};
+				MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, BlockEvent.BreakEvent.class, claim);
+				try {
+					player.gameMode.destroyBlock(h.absolutePos(guarded.east().above(1)));
+				} finally {
+					MinecraftForge.EVENT_BUS.unregister(claim);
+				}
+				h.assertTrue(h.getBlockState(guarded.east()).is(ModColumn.STEEL_CONDENSER.get())
+					&& h.getBlockState(guarded.east().above(1)).isAir(), "where the miner may not break the "
+					+ "condenser, only the block of line mined should go");
+				player.gameMode.destroyBlock(h.absolutePos(mined.east().above(1)));
+				TestPlayer fitter = GT.player(h, p(9, 2, 8));
+				fitter.setItemInHand(InteractionHand.MAIN_HAND, AllItems.WRENCH.asStack());
+				BlockPos wrenchAt = h.absolutePos(wrenched.above(2));
+				BlockState wrenchState = h.getLevel().getBlockState(wrenchAt);
+				((IWrenchable) wrenchState.getBlock()).onSneakWrenched(wrenchState, new UseOnContext(fitter,
+					InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(wrenchAt), Direction.UP, wrenchAt,
+						false)));
+				h.assertTrue(GT.count(fitter, condenser) == 1, "wrenched, the line should put its condenser in hand");
+			})
+			.thenExecuteAfter(1, () -> {
+				for (BlockPos base : new BlockPos[] { mined, wrenched })
+					for (BlockPos spot : new BlockPos[] { base.east(), base.east().above(1), base.east().above(2),
+						base.above(2) })
+						h.assertTrue(h.getBlockState(spot).isAir(), "the condenser and its line should be gone, but "
+							+ h.getBlockState(spot) + " is left at " + spot);
+				AABB around = new AABB(h.absolutePos(mined)).inflate(3);
+				int dropped = 0;
+				for (ItemEntity item : h.getLevel().getEntitiesOfClass(ItemEntity.class, around))
+					dropped += item.getItem().is(condenser) ? item.getItem().getCount() : 0;
+				h.assertTrue(dropped == 1, "mined, the condenser should drop once, not " + dropped + " times");
+			})
+			.thenWaitUntil(() -> h.assertTrue(laid(h, guarded.east().above(1), null),
+				"waiting for the guarded condenser to lay the block of line mined again"))
 			.thenSucceed();
 	}
 

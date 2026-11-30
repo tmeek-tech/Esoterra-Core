@@ -9,6 +9,7 @@ import com.mcremix.column.ColumnSectionBlock;
 import com.mcremix.column.ColumnSectionBlockEntity;
 import com.mcremix.column.SteelCondenserBlock;
 import com.mcremix.column.SteelCondenserBlockEntity;
+import com.mcremix.column.VapourLineBlock;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -16,10 +17,12 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 /**
  * The distillation build's second stage: the steel fractionating column's sections and the steel condenser, which
- * serves a column or sits inline on a pipe. Their models, textures, recipes and text come from tools/gen_column.py.
+ * serves a column or sits inline on a pipe, and the vapour line it lays to the column it serves. Their models,
+ * textures, recipes and text come from tools/gen_column.py.
  */
 public class ModColumn {
 	/** Iron's properties set here rather than copied, as for the other steel blocks ({@link ModDecor}). */
@@ -39,6 +42,16 @@ public class ModColumn {
 		.block("steel_condenser", SteelCondenserBlock::new)
 		.properties(p -> steel(p).noOcclusion())
 		.simpleItem()
+		.register();
+
+	/**
+	 * A block of a condenser's vapour line, laid where the line runs (0.55.1): steel to mine, as its condenser, which it
+	 * takes with it. It has no item of its own; it lets light through, never smothers anyone and can't be pushed.
+	 */
+	public static final BlockEntry<VapourLineBlock> VAPOUR_LINE = REGISTRATE
+		.block("vapour_line", VapourLineBlock::new)
+		.properties(p -> steel(p).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)
+			.isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false))
 		.register();
 
 	public static final BlockEntityEntry<ColumnSectionBlockEntity> COLUMN_SECTION_BE = REGISTRATE
