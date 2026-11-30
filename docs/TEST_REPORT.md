@@ -19,7 +19,7 @@ out again, and the Ponder scene's flask step played. Not checked: the jar on a r
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build` on the final tree: `mcremix-1.20.1-0.69.0.jar`, JARSIZE bytes, SHA-256 `JARSHA`; `builds/mcremix-1.20.1-0.69.0.zip` holds the same jar. Its `mods.toml` says 0.69.0; every resource in it but `mods.toml` and `pack.mcmeta` (filled in at build) matches the source and none is missing; it has no GameTest class |
+| Build | Pass | `./gradlew build` on the final tree: `mcremix-1.20.1-0.69.0.jar`, 11,187,498 bytes, SHA-256 `d8ee0e0c…a759a53e`; `builds/mcremix-1.20.1-0.69.0.zip` holds the same jar. Its `mods.toml` says 0.69.0; every resource in it but `mods.toml` and `pack.mcmeta` (filled in at build) matches the source and none is missing; it has no GameTest class |
 | Generators | Pass | `tools/gen_assets.py` and `tools/gen_quests.py` run twice on the final tree, the second run changing nothing under `src/main/resources`; 19 chapters and 173 quests. Against main they write the bench flask's blockstate, model, cracked model and loot table; the base's texture `lab_bench_base.png` and its plate; every bench part, each with its clamp on the glass; a coil condenser still part for each way it faces, in place of the one; the round and settling flasks with cut corners; the bench's item model; the flask's and bench's tooltips and the Ponder scene's new line; and the flask quest's text |
 | Z-fighting | Pass | `python3 tools/check_zfight.py`: 0 fights. The first run found 16, the settling flask's sides in the smaller plate's, so its bottom came in half a pixel |
 | GameTests, plain | Pass | 699 of 699: 0.68.1's 696 and the 3 new `LabBenchTests` |
