@@ -6885,8 +6885,8 @@ corner of the texture and out from its middle, since a face shows only those par
 to 10 elements to between 28 (the hot tube) and 239 (the cow receiver), and the flask's from 4 to 65; every glass
 element is now one flat face. No Java changed.
 
-**Checked** with `tools/gen_assets.py` run twice (the second run changed nothing), the GameTests (668 of 668 plain, 675
-of 675 with companions, 668 of 668 with FTB Quests), and in a dev client: each of the nine pieces shot alone from the
-same camera with 0.56.0's assets and with these, the hotbar's icons, three cracked pieces, and the still in Ponder's
-"Distilling in the glass lab" scene before and after. The lines land on the glass's edges in every piece, necks, arms
-and collars included. Pictures in `builds/screenshots/0.58.1`.
+**Checked** with `tools/gen_assets.py` run twice (the second run changed nothing), the GameTests (669 of 669 plain, 676
+of 676 with companions, 669 of 669 with FTB Quests, merged with 0.58.0), and in a dev client: each of the nine pieces
+shot alone from the same camera with 0.56.0's assets and with these, the hotbar's icons, three cracked pieces, and the
+still in Ponder's "Distilling in the glass lab" scene before and after. The lines land on the glass's edges in every
+piece, necks, arms and collars included. Pictures in `builds/screenshots/0.58.1`.

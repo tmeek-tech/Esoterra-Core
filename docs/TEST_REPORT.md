@@ -7,24 +7,25 @@ Newest first: [0.58.1](#0581-white-lines-round-lab-glass), [0.58.0](#0580-eight-
 ## 0.58.1: White lines round lab glass
 
 This covers section 92 of [BUILD_NOTES.md](BUILD_NOTES.md): Taran asked "Can you add white lines around glassware to
-highlight its shape?" Only assets changed, written by `tools/gen_assets.py` and `tools/gen_flasks.py`: the lab glass
-and cracked glass textures, the flask's glass, the ten lab glass models and the flask's item model. Built on 0.56.0
-(main abc583d) and merged with main at 0.58.0 (the dye colours), the same as the shared source. Tested on 2026-11-30 against the same versions as
-0.46.1.
+highlight its shape?" Only assets changed, written by `tools/gen_assets.py` and `tools/gen_flasks.py`: the lab glass and
+cracked glass textures, the flask's glass, the ten lab glass models and the flask's item model. Built on 0.56.0 (main
+abc583d) as 0.56.1 and merged with main at 0.58.0 (the dye colours, 83d7c00), which is the shared source. Tested on
+2026-11-30 against the same versions as 0.46.1.
 
-**Result:** 0.56.1 built with no errors and passed every GameTest in a fresh test world: 668 of 668 plain, 675 of 675
-with `-Pcompanions` and 668 of 668 with `-Pquests`. In a dev client, each of the nine pieces was shot alone from the same
-camera with 0.56.0's assets and with these, along with the hotbar, three cracked pieces and Ponder's glass lab scene.
-Not checked: the jar on a real Forge server.
+**Result:** 0.58.1 built with no errors and passed every GameTest in a fresh test world: 669 of 669 plain, 676 of 676
+with `-Pcompanions` and 669 of 669 with `-Pquests`, where FTB Quests loaded 174 quests. Before main was merged in, as
+0.56.1 on 0.56.0, 668 of 668, 675 of 675 and 668 of 668. In a dev client, each of the nine pieces was shot alone from
+the same camera with 0.56.0's assets and with these, along with the hotbar, three cracked pieces and Ponder's glass lab
+scene. Not checked: the jar on a real Forge server.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.56.1.jar`, 10,260,336 bytes, SHA-256 `03a48e03…2f2ed92a`; `builds/mcremix-1.20.1-0.56.1.zip` holds the same jar. Its `mods.toml` says 0.56.1, and its lab models and glass textures are the ones generated here |
-| Generators | Pass | `tools/gen_assets.py` run twice: the second run changed nothing under `src/main/resources`. Against 0.56.0 it writes 14 files: `lab_glass.png`, `lab_glass_cracked.png`, the flask's `flask_glass.png`, the ten lab models and `item/flask.json`. The ten cracked models only swap the texture, so they follow their parents unchanged |
+| Build | Pass | `./gradlew build` on the merged tree: `mcremix-1.20.1-0.58.1.jar`, 10,849,406 bytes, SHA-256 `ddbd5b9a…6205ddaeb`; `builds/mcremix-1.20.1-0.58.1.zip` holds the same jar. Its `mods.toml` says 0.58.1, and its lab models and glass textures are the ones generated here |
+| Generators | Pass | `tools/gen_assets.py` run twice as 0.56.1, the second run changing nothing under `src/main/resources`, and once more on the merged tree, which changed nothing either. Against 0.56.0 it writes 14 files: `lab_glass.png`, `lab_glass_cracked.png`, the flask's `flask_glass.png`, the ten lab models and `item/flask.json`. The ten cracked models only swap the texture, so they follow their parents unchanged |
 | The lines | Pass | In each of the eleven models every glass element is one flat face (zero thickness, one face, its UV inside 0 to 16, `shade: false`); the stand's iron, the coil, the thermometer, the stopper and the cork are as they were. Elements: the hot tube 3 to 28, the cow receiver 10 to 239, the flask 4 to 65 |
-| GameTests, plain | Pass | 668 of 668. An earlier run on the same assets lost `partFrictionFollowsMaterialAndWeathering` (`KineticTests`, untouched here: an exposed copper shaft in a copper bracket at 0.125 su/rpm, want 0.0625), the known copper random-tick flake |
-| GameTests, with companions | Pass | 675 of 675 |
-| GameTests, with FTB Quests | Pass | 668 of 668 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 171 quests, 0 reward tables" |
+| GameTests, plain | Pass | 669 of 669 on the merged tree (0.58.0 added one); 668 of 668 as 0.56.1. A run before that on the same assets lost `partFrictionFollowsMaterialAndWeathering` (`KineticTests`, untouched here: an exposed copper shaft in a copper bracket at 0.125 su/rpm, want 0.0625), the known copper random-tick flake |
+| GameTests, with companions | Pass | 676 of 676 on the merged tree; 675 of 675 as 0.56.1 |
+| GameTests, with FTB Quests | Pass | 669 of 669 with `-Pquests` on the merged tree: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables"; 668 of 668 as 0.56.1 |
 | Review | Pass | One review round found nothing. `frame_spans` now keeps halving a stretch until each part fits the texture (a face over 30 wide would have run past it; none is); the assets it writes are the same |
 | In a dev client | Pass | A dev server driven over RCON and a client joined to it, swapping between 0.56.0's assets and these with F3+T. Each piece set alone and shot from the same camera before and after: the round flask with wood spirit, the still head, the upright coil condenser, the cow receiver with three cuts, the glass column, the hot tube, the settling flask with carbolic oil, the separating funnel, and the hand flask as an item display. Before, most of each piece's edges hardly show; after, every edge of each shape has its line, the neck's crease drawn once and no seams between boxes. Also the hotbar's icons, a cracked round flask, cow receiver and glass column (shot before they shatter: cracks on every face), and the still at the end of Ponder's "Distilling in the glass lab", before and after. Pictures in `builds/screenshots/0.58.1` |
 | Not checked | — | The jar on a real Forge server; a filled flask in the hand |
