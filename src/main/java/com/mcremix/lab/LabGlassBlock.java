@@ -23,6 +23,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
@@ -30,6 +31,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -49,8 +51,9 @@ import net.minecraftforge.fluids.FluidStack;
  * running into it never washes it away.
  * <p>
  * It stands in a {@link LabBenchBlock lab bench} or on its own ({@link #BENCH}): in one, it is drawn clamped to the
- * bench's rod, on the bench's andesite casing base unless a bench is under it ({@link #BASE}), and whatever happens to
- * the glass, the bench stays. An empty hand lifts it out whole ({@link #lift}), keeping what it holds
+ * bench's rod, on the bench's andesite casing base unless a bench is under it ({@link #BASE}) or it hangs from one
+ * beside it ({@link #HANG}), and whatever happens to the glass, the bench stays. If nothing holds the bench up, it comes
+ * down, glass and all ({@link #comeDown}). An empty hand lifts it out whole ({@link #lift}), keeping what it holds
  * ({@link KeepsContents}), as a sneaking wrench and Silk Touch do. Broken any other way the glass shatters: no glass
  * comes of it (Taran, 2026-11-30), what it held spills, and the items in it drop loose. A cracked piece always
  * shatters.
@@ -58,17 +61,20 @@ import net.minecraftforge.fluids.FluidStack;
 public abstract class LabGlassBlock extends Block implements IWrenchable {
 	/** Whether it stands in a lab bench, clamped to the bench's rod. */
 	public static final BooleanProperty BENCH = BooleanProperty.create("bench");
-	/** In a bench, whether the bench has its own base: it does unless a bench is under it. */
+	/** In a bench, whether the bench has its own base: it does on anything but a bench, air or a liquid. */
 	public static final BooleanProperty BASE = LabBenchBlock.BASE;
+	/** In a bench with nothing under it, which bench beside it that bench hangs from. */
+	public static final EnumProperty<BenchSupport.Hang> HANG = BenchSupport.HANG;
 
 	protected LabGlassBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(defaultBlockState().setValue(BENCH, false).setValue(BASE, true));
+		registerDefaultState(defaultBlockState().setValue(BENCH, false).setValue(BASE, true)
+			.setValue(HANG, BenchSupport.Hang.NONE));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		super.createBlockStateDefinition(builder.add(LabGlass.CRACKED, BENCH, BASE));
+		super.createBlockStateDefinition(builder.add(LabGlass.CRACKED, BENCH, BASE, HANG));
 	}
 
 	/** A box drawn for a block facing north, turned to face {@code side} as a blockstate turns its model. */
@@ -86,7 +92,7 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 		return defaultBlockState();
 	}
 
-	/** Clicked onto a lab bench, it goes into it, and keeps the bench's base unless a bench is under it. */
+	/** Clicked onto a lab bench, it goes into it, the bench held up as it was: on its base, a bench or one beside. */
 	@Override
 	public final BlockState getStateForPlacement(BlockPlaceContext context) {
 		BlockState state = placedState(context);
@@ -94,14 +100,21 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 			return null;
 		Level level = context.getLevel();
 		BlockPos pos = context.getClickedPos();
-		return state.setValue(BENCH, level.getBlockState(pos).getBlock() instanceof LabBenchBlock)
-			.setValue(BASE, LabBenchBlock.baseAt(level, pos));
+		if (!(level.getBlockState(pos).getBlock() instanceof LabBenchBlock))
+			return state.setValue(BENCH, false);
+		return BenchSupport.of(level, pos).shape(state.setValue(BENCH, true));
+	}
+
+	/** In a bench, only where something holds the bench up; on its own, anywhere. */
+	@Override
+	public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+		return !state.getValue(BENCH) || BenchSupport.held(level, pos);
 	}
 
 	@Override
 	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
 		BlockPos pos, BlockPos neighbourPos) {
-		return direction == Direction.DOWN ? state.setValue(BASE, !LabBenchBlock.isBench(neighbour)) : state;
+		return state.getValue(BENCH) ? BenchSupport.reshape(state, direction, level, pos) : state;
 	}
 
 	/** The glass itself, without the bench it may stand in. */
@@ -113,11 +126,25 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 		return state.getValue(BENCH) ? Shapes.or(glass, LabBenchBlock.shape(state.getValue(BASE))) : glass;
 	}
 
-	/** What is left where it stood once the glass is gone: its bench, or nothing. */
+	/** What is left where it stood once the glass is gone: its bench, held up as it was, or nothing. */
 	public static BlockState emptied(BlockState state) {
 		return state.getBlock() instanceof LabGlassBlock && state.getValue(BENCH)
 			? ModBlocks.LAB_BENCH.getDefaultState().setValue(LabBenchBlock.BASE, state.getValue(BASE))
+				.setValue(LabBenchBlock.HANG, state.getValue(HANG))
 			: Blocks.AIR.defaultBlockState();
+	}
+
+	/**
+	 * Its bench, with nothing left to hold it up, comes down with it in it, as scaffolding does ({@link BenchSupport}):
+	 * the glass breaks as it does without Silk Touch, what it held spilling where it stood and the items in it dropping
+	 * loose, and the bench drops as a bench.
+	 */
+	public void comeDown(BlockState state, ServerLevel level, BlockPos pos) {
+		List<FluidStack> spilled = new ArrayList<>();
+		for (FluidStack held : held(level, pos))
+			spilled.add(held.copy());
+		level.destroyBlock(pos, true);
+		LabGlass.spill(level, pos, spilled);
 	}
 
 	/**
@@ -278,13 +305,16 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 
 	/**
 	 * A cracked piece set down anywhere, as a piston or contraption moving it does, still gives way: its shatter is
-	 * scheduled again where it now stands, unless one already is.
+	 * scheduled again where it now stands, unless one already is. Set down in a bench nothing holds up, it comes down
+	 * once the tick is over.
 	 */
 	@Override
 	public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
 		super.onPlace(state, level, pos, old, moving);
 		if (!level.isClientSide && LabGlass.cracked(state) && !level.getBlockTicks().hasScheduledTick(pos, this))
 			level.scheduleTick(pos, this, LabGlass.SHATTERS_AFTER);
+		if (state.getValue(BENCH) && !old.is(this))
+			BenchSupport.fall(level, pos);
 	}
 
 	@Override

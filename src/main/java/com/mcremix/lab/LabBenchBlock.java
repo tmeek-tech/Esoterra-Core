@@ -7,11 +7,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -23,11 +26,15 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * a small andesite casing base, twelve pixels square. Glass clicked onto it goes into it, as one block
  * ({@link LabGlassBlock#BENCH}), its clamp gripping the glass, and an empty hand lifts the glass back out, leaving the
  * bench. Every piece goes in, a hand flask too ({@link FlaskBlock}). Benches stack, the rod running up through them,
- * and only the lowest keeps its base ({@link #BASE}): one with a bench under it, empty or holding glass, has none.
+ * and only the lowest keeps its base ({@link #BASE}): one with a bench under it, empty or holding glass, has none. One
+ * with nothing under it hangs from a bench beside it, with no base ({@link BenchSupport#HANG}), and a bench nothing
+ * holds up comes down, as scaffolding does ({@link BenchSupport}).
  */
 public class LabBenchBlock extends Block implements IWrenchable {
-	/** Whether it stands on its own andesite casing base: it does unless a bench is under it. */
+	/** Whether it stands on its own andesite casing base: it does on anything but a bench, air or a liquid. */
 	public static final BooleanProperty BASE = BooleanProperty.create("base");
+	/** Which bench beside it it hangs from, with nothing under it. */
+	public static final EnumProperty<BenchSupport.Hang> HANG = BenchSupport.HANG;
 	/** The rod up the base's back corner, a little thicker than drawn so it is easy to click. */
 	static final VoxelShape ROD = Block.box(12, 0, 12, 14, 16, 14);
 	/** The casing base under it all, smaller than the block (Taran, 2026-11-30). */
@@ -36,12 +43,12 @@ public class LabBenchBlock extends Block implements IWrenchable {
 
 	public LabBenchBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(defaultBlockState().setValue(BASE, true));
+		registerDefaultState(defaultBlockState().setValue(BASE, true).setValue(HANG, BenchSupport.Hang.NONE));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		super.createBlockStateDefinition(builder.add(BASE));
+		super.createBlockStateDefinition(builder.add(BASE, HANG));
 	}
 
 	/** Whether {@code state} is a bench: an empty one, or lab glass in one. */
@@ -50,25 +57,35 @@ public class LabBenchBlock extends Block implements IWrenchable {
 			|| state.getBlock() instanceof LabGlassBlock && state.getValue(LabGlassBlock.BENCH);
 	}
 
-	/** Whether a bench at {@code pos} stands on its own base: it does unless a bench is under it. */
-	public static boolean baseAt(BlockGetter level, BlockPos pos) {
-		return !isBench(level.getBlockState(pos.below()));
-	}
-
 	/** The rod, and the base if it has one, as a shape to add to what stands in it. */
 	public static VoxelShape shape(boolean base) {
 		return base ? WITH_BASE : ROD;
 	}
 
+	/** Set down on its base, on a bench, or, with nothing under it, hanging from the bench beside it. */
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
-		return defaultBlockState().setValue(BASE, baseAt(context.getLevel(), context.getClickedPos()));
+		return BenchSupport.of(context.getLevel(), context.getClickedPos()).shape(defaultBlockState());
+	}
+
+	/** Only where something holds it up: on a block, on a bench, or beside a bench near enough to hang from. */
+	@Override
+	public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+		return BenchSupport.held(level, pos);
 	}
 
 	@Override
 	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
 		BlockPos pos, BlockPos neighbourPos) {
-		return direction == Direction.DOWN ? state.setValue(BASE, !isBench(neighbour)) : state;
+		return BenchSupport.reshape(state, direction, level, pos);
+	}
+
+	/** Set down where nothing holds it, as a piston or contraption may, it comes down once the tick is over. */
+	@Override
+	public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+		super.onPlace(state, level, pos, old, moving);
+		if (!old.is(this))
+			BenchSupport.fall(level, pos);
 	}
 
 	/** Lab glass clicked onto it goes into it, in its place, rather than beside it. */
