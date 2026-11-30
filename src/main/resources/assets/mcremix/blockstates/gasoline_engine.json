@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcremix:block/gasoline_engine"
+    },
+    "facing=east": {
+      "model": "mcremix:block/gasoline_engine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mcremix:block/gasoline_engine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mcremix:block/gasoline_engine",
+      "y": 270
+    }
+  }
+}

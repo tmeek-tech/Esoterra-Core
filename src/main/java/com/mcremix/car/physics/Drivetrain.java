@@ -21,10 +21,25 @@ public final class Drivetrain {
 	public double throttle;
 
 	private final CarSpec spec;
+	/** The engine fitted, whose speeds, torque and gearing it works by (0.55.0). */
+	private EngineSpec engine = EngineSpec.DIESEL;
 
 	Drivetrain(CarSpec spec) {
 		this.spec = spec;
-		rpm = spec.idleRpm;
+		rpm = engine.idleRpm;
+	}
+
+	public EngineSpec engine() {
+		return engine;
+	}
+
+	/** Fits another engine; a running one stops. */
+	void engine(EngineSpec engine) {
+		if (engine == this.engine)
+			return;
+		this.engine = engine;
+		running = false;
+		rpm = 0;
 	}
 
 	/** The gear's ratio from engine to wheel, signed: negative in reverse, 0 in neutral. */
@@ -32,7 +47,7 @@ public final class Drivetrain {
 		if (gear == 0)
 			return 0;
 		double g = gear < 0 ? -spec.reverseGear : spec.gears[gear - 1];
-		return g * spec.finalDrive;
+		return g * engine.finalDrive;
 	}
 
 	/**
@@ -46,7 +61,7 @@ public final class Drivetrain {
 			coupled = false;
 			power = 0;
 			this.throttle = 0;
-			double target = running ? spec.idleRpm + throttle * (spec.redlineRpm - spec.idleRpm) * 0.6 : 0;
+			double target = running ? engine.idleRpm + throttle * (engine.redlineRpm - engine.idleRpm) * 0.6 : 0;
 			rpm += (target - rpm) * Math.min(1, dt * 4);
 			return 0;
 		}
@@ -55,28 +70,28 @@ public final class Drivetrain {
 		double fuel = Math.max(effective, 0.06);
 		this.throttle = effective;
 		double turbine = wheelSpin * ratio * 60 / (2 * Math.PI); // rpm
-		double free = spec.idleRpm + effective * (spec.stallRpm - spec.idleRpm);
-		double engine, out;
-		if (turbine >= free * spec.couplingRatio && turbine >= spec.idleRpm) {
+		double free = engine.idleRpm + effective * (engine.stallRpm - engine.idleRpm);
+		double at, out;
+		if (turbine >= free * spec.couplingRatio && turbine >= engine.idleRpm) {
 			// coupled: the engine turns with the wheels, driving or braking them
 			coupled = true;
-			engine = turbine;
-			double t = effective > 0.01 ? spec.torque(engine) * effective : 0;
-			if (engine > spec.redlineRpm)
+			at = turbine;
+			double t = effective > 0.01 ? engine.torque(at) * effective : 0;
+			if (at > engine.redlineRpm)
 				t = 0;
-			out = t - spec.engineDrag(engine);
-			power = Math.max(0, t) * engine * 2 * Math.PI / 60 / 1000;
+			out = t - engine.engineDrag(at);
+			power = Math.max(0, t) * at * 2 * Math.PI / 60 / 1000;
 		} else {
 			coupled = false;
-			engine = free;
-			double speedRatio = Math.max(0, turbine) / engine;
+			at = free;
+			double speedRatio = Math.max(0, turbine) / at;
 			double torqueRatio = speedRatio < spec.couplingRatio
 				? spec.stallTorqueRatio - (spec.stallTorqueRatio - 1) * speedRatio / spec.couplingRatio : 1;
-			double t = spec.torque(engine) * fuel;
+			double t = engine.torque(at) * fuel;
 			out = t * torqueRatio;
-			power = t * engine * 2 * Math.PI / 60 / 1000;
+			power = t * at * 2 * Math.PI / 60 / 1000;
 		}
-		rpm += (engine - rpm) * Math.min(1, dt * 30);
+		rpm += (at - rpm) * Math.min(1, dt * 30);
 		return out * ratio * spec.efficiency;
 	}
 
@@ -87,7 +102,7 @@ public final class Drivetrain {
 		double kmh = speed * 3.6;
 		double share = Math.min(1, Math.max(0, (throttle - 0.3) / 0.7));
 		if (gear < 5) {
-			double up = spec.shiftLight[gear - 1] + (spec.shiftFull[gear - 1] - spec.shiftLight[gear - 1]) * share;
+			double up = engine.shiftLight[gear - 1] + (engine.shiftFull[gear - 1] - engine.shiftLight[gear - 1]) * share;
 			if (kmh > up) {
 				gear++;
 				shifting = spec.shiftTime;
@@ -95,7 +110,7 @@ public final class Drivetrain {
 			}
 		}
 		if (gear > 1) {
-			double up = spec.shiftLight[gear - 2] + (spec.shiftFull[gear - 2] - spec.shiftLight[gear - 2]) * share;
+			double up = engine.shiftLight[gear - 2] + (engine.shiftFull[gear - 2] - engine.shiftLight[gear - 2]) * share;
 			if (kmh < up - spec.shiftGap) {
 				gear--;
 				shifting = spec.shiftTime * 0.7;

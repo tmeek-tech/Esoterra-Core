@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "F": {
+      "item": "create:encased_fan"
+    },
+    "G": {
+      "item": "mcremix:gasoline_engine"
+    },
+    "B": {
+      "item": "mcremix:lead_acid_battery"
+    }
+  },
+  "pattern": [
+    "AFA",
+    "GBG",
+    "AAA"
+  ],
+  "result": {
+    "item": "mcremix:offroader_gasoline_engine"
+  }
+}

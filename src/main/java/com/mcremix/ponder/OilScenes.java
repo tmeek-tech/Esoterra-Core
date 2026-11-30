@@ -1,7 +1,9 @@
 package com.mcremix.ponder;
 
 import com.mcremix.fluids.Chemical;
+import com.mcremix.oil.GasolineEngineBlockEntity;
 import com.mcremix.registry.ModFluids;
+import com.mcremix.registry.ModItems;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
@@ -23,8 +25,9 @@ import net.minecraftforge.fluids.FluidStack;
 
 /**
  * Ponder scenes for crude oil (the distillation build's third stage): finding a pocket and drawing it with a hose
- * pulley, the diesel engine, and naphtha cracked in a Steel Furnace. Nothing is simulated; the schematics are
- * tools/gen_oil.py's, and the camera looks from the north.
+ * pulley, the diesel engine, the gasoline engine (0.55.0), and naphtha cracked or reformed in a Steel Furnace. Nothing
+ * is simulated; the schematics are tools/gen_oil.py's and tools/gen_gasoline.py's, and the camera looks from the
+ * north.
  */
 public class OilScenes {
 
@@ -193,10 +196,108 @@ public class OilScenes {
 		scene.markAsFinished();
 	}
 
-	/** Naphtha and steam piped into a Steel Furnace's two sides: steel_furnace/cracking. */
+	/**
+	 * A gasoline engine switched on by a lever, fuelled from a tank behind it piped over and down into its top, driving
+	 * an encased fan: gasoline_engine/intro.
+	 */
+	public static void gasolineEngine(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("gasoline_engine", "Running a Gasoline Engine");
+		scene.configureBasePlate(0, 0, 5);
+		Scenery.showPlate(scene, util, "gasoline_engine/intro");
+		scene.idle(5);
+
+		BlockPos engine = util.grid().at(2, 1, 2);
+		BlockPos tank = util.grid().at(2, 1, 4);
+		BlockPos lever = util.grid().at(2, 1, 1);
+		Selection drive = util.select().fromTo(2, 1, 2, 4, 1, 2);
+		scene.world().showSection(util.select().position(engine), Direction.DOWN);
+		scene.idle(15);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("The Gasoline Engine: a little air-cooled twin with a fan for a flywheel")
+			.pointAt(util.vector().blockSurface(engine, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(90);
+
+		scene.world().showSection(util.select().position(tank), Direction.NORTH);
+		scene.idle(5);
+		scene.world().showSection(util.select().fromTo(2, 2, 2, 2, 2, 4), Direction.DOWN);
+		scene.idle(10);
+		scene.world().modifyBlockEntityNBT(util.select().position(tank), FluidTankBlockEntity.class,
+			nbt -> nbt.put("TankContent", Chemical.GASOLINE.stack(8000).writeToNBT(new CompoundTag())));
+		scene.world().modifyBlockEntityNBT(util.select().position(engine), GasolineEngineBlockEntity.class,
+			nbt -> nbt.put("Tank", new FluidStack(Chemical.GASOLINE.fluid(), 1000).writeToNBT(new CompoundTag())));
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("Pipe gasoline or naphtha into its top or bottom, or pour it in by bucket")
+			.pointAt(util.vector().topOf(util.grid().at(2, 2, 3)))
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.world().showSection(util.select().fromTo(3, 1, 2, 4, 1, 2), Direction.WEST);
+		scene.world().showSection(util.select().position(lever), Direction.SOUTH);
+		scene.idle(15);
+		Vec3 handle = util.vector().topOf(lever).add(0, -0.4, 0);
+		scene.overlay().showControls(handle, Pointing.DOWN, 40).rightClick();
+		scene.idle(5);
+		scene.world().toggleRedstonePower(util.select().position(lever));
+		scene.world().modifyBlockEntityNBT(util.select().position(engine), GasolineEngineBlockEntity.class, nbt -> {
+			nbt.putBoolean("Powered", true);
+			nbt.putInt("Starting", 1);
+		});
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("No crank here: a redstone signal is its key. The starter turns it over, and half a second later it fires")
+			.pointAt(handle)
+			.placeNearTarget();
+		scene.idle(10);
+		scene.world().modifyBlockEntityNBT(util.select().position(engine), GasolineEngineBlockEntity.class, nbt -> {
+			nbt.putInt("Starting", 0);
+			nbt.putBoolean("Running", true);
+			nbt.putFloat("Power", 1);
+		});
+		scene.world().setKineticSpeed(drive, 64);
+		scene.idle(90);
+		scene.overlay().showText(110)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("64 RPM and 8,192 su: twice the diesel's speed at half its strength, on a bucket every 50 seconds. Naphtha gives three quarters")
+			.pointAt(util.vector().topOf(engine))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay().showControls(handle, Pointing.DOWN, 40).rightClick();
+		scene.idle(5);
+		scene.world().toggleRedstonePower(util.select().position(lever));
+		scene.world().setKineticSpeed(drive, 0);
+		scene.world().modifyBlockEntityNBT(util.select().position(engine), GasolineEngineBlockEntity.class, nbt -> {
+			nbt.putBoolean("Powered", false);
+			nbt.putBoolean("Running", false);
+		});
+		scene.overlay().showText(110)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("Cut the signal and it stops. If it stalls with the signal still on, dry or overloaded, it tries again every 3 seconds")
+			.pointAt(util.vector().topOf(engine))
+			.placeNearTarget();
+		scene.idle(120);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("No air on the moon: pipe in oxygen with the fuel, half as much as the fuel it burns")
+			.pointAt(util.vector().topOf(util.grid().at(2, 2, 3)))
+			.placeNearTarget();
+		scene.idle(110);
+		scene.markAsFinished();
+	}
+
+	/**
+	 * Naphtha and steam piped into a Steel Furnace's two sides, then (0.55.0) the steam taken away and alumina laid in its
+	 * chamber, to reform the naphtha into gasoline: steel_furnace/cracking.
+	 */
 	public static void cracking(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-		scene.title("naphtha_cracking", "Cracking Naphtha in a Steel Furnace");
+		scene.title("naphtha_cracking", "Cracking and Reforming Naphtha");
 		scene.configureBasePlate(0, 0, 5);
 		Scenery.showPlate(scene, util, "steel_furnace/cracking");
 		scene.idle(5);
@@ -242,6 +343,19 @@ public class OilScenes {
 			.pointAt(util.vector().blockSurface(furnace, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(110);
+
+		scene.world().hideSection(util.select().fromTo(3, 1, 2, 4, 1, 2), Direction.EAST);
+		scene.idle(15);
+		Vec3 chamber = util.vector().blockSurface(furnace, Direction.NORTH).add(0, 0.2, 0);
+		scene.overlay().showControls(chamber, Pointing.DOWN, 40).rightClick().withItem(ModItems.ALUMINA.asStack());
+		scene.idle(10);
+		scene.overlay().showText(110)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Or skip the steam and lay alumina in its chamber: at Hot, naphtha is reformed into gasoline, giving off hydrogen")
+			.pointAt(chamber)
+			.placeNearTarget();
+		scene.idle(120);
 		scene.markAsFinished();
 	}
 }

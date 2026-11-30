@@ -84,7 +84,7 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 		look.tint(paint);
 		model.draw("chassis", pose.last(), out, look, glass);
 		if (car.has(OffRoader.ENGINE))
-			model.draw("engine", pose.last(), out, look, glass);
+			model.draw(car.has(OffRoader.GASOLINE) ? "gasoline_engine" : "engine", pose.last(), out, look, glass);
 		if (car.has(OffRoader.BODY)) {
 			model.draw("body", pose.last(), out, look, glass);
 			if (car.banner().getItem() instanceof BannerItem banner && !car.bannerPatterns().isEmpty()) {

@@ -29,6 +29,7 @@ import com.mcremix.moon.MoonBiomeSource;
 import com.mcremix.moon.MoonChunkGenerator;
 import com.mcremix.moon.MoonTerrain;
 import com.mcremix.oil.DieselEngineBlockEntity;
+import com.mcremix.oil.GasolineEngineBlockEntity;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModOil;
@@ -238,6 +239,36 @@ public class MoonTests {
 				h.assertTrue(goggles.contains("[mcremix.goggles.diesel_engine.stalled_no_oxygen]"),
 					"its goggles should say it ran out of oxygen: " + goggles);
 			})
+			.thenSucceed();
+	}
+
+	/**
+	 * A gasoline engine on the moon (0.55.0), given gasoline and a redstone signal but no oxygen, never turns over, and
+	 * its goggles say why; given oxygen at its top it starts.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aGasolineEngineOnTheMoonStartsOnlyOnPipedOxygen(GameTestHelper h) {
+		ServerLevel moon = h.getLevel().getServer().getLevel(Moon.LEVEL);
+		h.assertTrue(moon != null, "the moon should be there");
+		BlockPos at = above(h, moon), key = at.north();
+		moon.setBlockAndUpdate(at, ModOil.GASOLINE_ENGINE.getDefaultState()
+			.setValue(HorizontalKineticBlock.HORIZONTAL_FACING, Direction.NORTH));
+		GasolineEngineBlockEntity engine = (GasolineEngineBlockEntity) moon.getBlockEntity(at);
+		IFluidHandler top = GlassLabTests.fluids(engine, Direction.UP);
+		h.assertTrue(top.fill(Chemical.GASOLINE.stack(1000), FluidAction.EXECUTE) == 1000, "it should take gasoline");
+		moon.setBlockAndUpdate(key, Blocks.REDSTONE_BLOCK.defaultBlockState());
+		h.startSequence()
+			.thenExecuteAfter(GasolineEngineBlockEntity.START_TICKS * 3, () -> {
+				String said = GasolineTests.goggles(engine);
+				h.assertTrue(engine.powered() && !engine.running() && engine.starting() == 0,
+					"with no oxygen on the moon it should not turn over: powered " + engine.powered());
+				h.assertTrue(said.contains("[mcremix.goggles.gasoline_engine.no_air]"),
+					"its goggles should say it has no air: " + said);
+				h.assertTrue(top.fill(Chemical.OXYGEN.stack(100), FluidAction.EXECUTE) == 100,
+					"on the moon it should take oxygen at its top");
+			})
+			.thenWaitUntil(() -> h.assertTrue(engine.running(), "waiting for it to start on the oxygen"))
+			.thenExecute(() -> leave(moon, at, key))
 			.thenSucceed();
 	}
 
