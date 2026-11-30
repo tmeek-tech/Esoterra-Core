@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/warped_planks",
+    "up": "mcremix:block/warped_crafting_table_top",
+    "north": "mcremix:block/warped_crafting_table_front",
+    "west": "mcremix:block/warped_crafting_table_front",
+    "east": "mcremix:block/warped_crafting_table_side",
+    "south": "mcremix:block/warped_crafting_table_side",
+    "particle": "mcremix:block/warped_crafting_table_front"
+  }
+}

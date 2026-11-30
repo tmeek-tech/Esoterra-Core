@@ -14,6 +14,7 @@ import com.mcremix.fluids.RatedTankBlock;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.SteelFurnaceFuels;
 import com.mcremix.kiln.FiringRecipe;
+import com.mcremix.kinetics.WoodSpecies;
 import com.mcremix.machines.MachineKind;
 import com.mcremix.assembly.Blueprint;
 import com.mcremix.registry.ModAir;
@@ -28,6 +29,7 @@ import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMachines;
 import com.mcremix.registry.ModRecipes;
+import com.mcremix.registry.ModWoodBlocks;
 import com.mcremix.sawing.SawBlades;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -229,6 +231,10 @@ public class RemixJeiPlugin implements IModPlugin {
 			FuelEngineCategory.GASOLINE);
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.STONE_ANVIL.get()), BloomCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(Items.ANVIL), BloomCategory.TYPE);
+		// every wood's crafting table is vanilla's
+		for (WoodSpecies wood : ModWoodBlocks.WOODS)
+			registration.addRecipeCatalyst(new ItemStack(ModWoodBlocks.get(ModWoodBlocks.Kind.CRAFTING_TABLE, wood)),
+				RecipeTypes.CRAFTING);
 		for (ItemStack stone : KnappingCategory.stones())
 			registration.addRecipeCatalyst(stone, KnappingCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.CRUCIBLE.get()), MeltingCategory.TYPE,

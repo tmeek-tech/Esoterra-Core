@@ -3,7 +3,7 @@
 A Forge 1.20.1 overhaul built on Create. It remixes vanilla progression around flint tools knapped on stone and bronze ones before iron, bread from the millstone, real ores in big ore bodies that match the rock round them, tin and lead among them, one shared heat scale, shafts and
 cogs that need supports to hold them, in materials that weather, steel that runs to 512 RPM, a blast furnace with hot blast stoves and a Bessemer converter for steel in bulk, machines in every
 metal, drills and saws fitted with tool tiers, pipes and tanks in every metal rated for heat, a crucible that melts and pours metal,
-electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine and a gasoline engine started by redstone, a rocket that flies to the moon, a lifted off-roader with real physics, abandoned villages, eight new dye colours, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
+electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine and a gasoline engine started by redstone, a rocket that flies to the moon, a lifted off-roader with real physics, abandoned villages, eight new dye colours, chests and crafting tables in every wood, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
 
 | | |
 |---|---|
@@ -505,6 +505,16 @@ like railway sleepers (logs, planks, stairs, slabs, fences, gates and **posts** 
 lanterns), weeps a little in hot sun. **Argon tubes** glow violet on a Power Grid circuit at 800 V and join end to
 end. A Spout soaks bare timber in creosote from the glass lab's still (250 mB a stripped log, 100 a plank) into
 creosote timber; argon tubes are creative only until argon can be made.
+
+**Chests and crafting tables in every wood.** Spruce, birch, jungle, acacia, dark oak, mangrove, cherry, bamboo,
+crimson and warped each have their own **chest**, **trapped chest** and **crafting table**, vanilla's being the oak
+ones. Eight of a wood's planks make its chest and four its table, and its chest with a tripwire hook its trapped chest;
+oak planks, planks of two woods or another mod's make vanilla's. Each is drawn as vanilla's in its wood, sounds and
+shows on maps as its planks do, and works as vanilla's does: chests join into a double chest only with their own wood,
+hoppers, funnels and Create's contraptions use them, trapped ones give a signal while open, a donkey, mule or llama
+wears one, cats sit on them, and crimson and warped ones never burn. Anything made with a chest or a crafting table (a hopper, chest minecart, shulker
+box, chest boats, Create's blueprint and mechanical crafter) takes any wood's. They sit in vanilla's creative tabs
+beside vanilla's.
 
 **The rocket and the moon.** A rocket is built of sections three blocks across, each built a block at a time round
 its item in a hull (steel casing, titanium plating, aluminium casing or white wool) and stacked square on the one

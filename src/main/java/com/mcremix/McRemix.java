@@ -48,6 +48,7 @@ import com.mcremix.car.CarNetwork;
 import com.mcremix.fluids.TintNetwork;
 import com.mcremix.rocket.RocketSectionBlock;
 import com.mcremix.registry.ModStructureProcessors;
+import com.mcremix.registry.ModWoodBlocks;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
@@ -108,6 +109,7 @@ public class McRemix {
 		CarNetwork.register();
 		TintNetwork.register();
 		ColourBlocks.register();
+		ModWoodBlocks.register();
 		ModBlockEntities.register();
 		ModEntities.register();
 		ModRecipes.register(modBus);
@@ -128,6 +130,7 @@ public class McRemix {
 			MetalElectricPumpBlock.registerResistance();
 			ModFluids.registerInteractions();
 			Colours.setup();
+			ModWoodBlocks.setup();
 			WildWater.setup();
 			CreosoteBlocks.setup();
 			RottedWood.setup();
@@ -137,6 +140,7 @@ public class McRemix {
 		}));
 		modBus.addListener(Colours::fillTabs);
 		modBus.addListener(OldTools::fillTabs);
+		modBus.addListener(ModWoodBlocks::fillTabs);
 
 		DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> McRemixClient.onCtorClient(modBus));
 	}

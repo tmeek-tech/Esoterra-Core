@@ -10251,6 +10251,9 @@ if __name__ == '__main__':
     # own generators, whose formed blocks' loot tables it takes away
     import gen_assembly
     gen_assembly.run(sys.modules[__name__])
+    # a chest, a trapped chest and a crafting table in every wood (0.67.0)
+    import gen_wood
+    gen_wood.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

@@ -106,6 +106,13 @@ public class ModTags {
 		public static final TagKey<Item> COKE = tag("coke");
 		/** What fluxes a blast furnace's ore, so its slag runs (0.53.0): limestone, calcite, chalk, quicklime. */
 		public static final TagKey<Item> BLAST_FURNACE_FLUX = tag("blast_furnace_flux");
+		/**
+		 * Planks of the woods with a chest, trapped chest and crafting table of their own (wood/, 0.67.0): all vanilla's
+		 * but oak, whose are vanilla's. Planks of one of them all alike make that wood's, not vanilla's.
+		 */
+		public static final TagKey<Item> PLANKS_WITH_OWN_CHESTS = tag("planks_with_own_chests");
+		/** Every wood's crafting table, vanilla's oak one among them: what Create's recipes that take one accept. */
+		public static final TagKey<Item> CRAFTING_TABLES = tag("crafting_tables");
 		/** Items stripped from village chest loot. */
 		public static final TagKey<Item> VILLAGE_CONTRABAND = tag("village_contraband");
 		/** Platinum nuggets, washed out of red sand, which make the platinum gauze (stage 4). */

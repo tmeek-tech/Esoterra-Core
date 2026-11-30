@@ -32,7 +32,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Tests for the steel and titanium blocks: BUILD_NOTES sections 99 and 101.
+ * Tests for the steel and titanium blocks: BUILD_NOTES sections 99 and 102.
  * <ul>
  * <li>Steel blocks (0.65.0): wet, a block of steel rusts one stage and no more. Honeycomb seals either stage in its
  * waxed twin. An axe takes the wax off, then scrapes the rust off. Acid takes the rust off too.</li>
