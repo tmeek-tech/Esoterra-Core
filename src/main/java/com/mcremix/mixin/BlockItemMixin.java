@@ -25,8 +25,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
  * A bare shaft or cog that nothing would hold can still be placed when the player has a bracket in their offhand that
- * can bolt there: it is fitted as the part goes down ({@code ShaftSupport#onPlace}). Otherwise the player is told why
- * it won't go.
+ * can bolt there: it is fitted as the part goes down ({@code ShaftSupport#onPlace}). Otherwise it just won't go, with no
+ * pop-up saying why (Taran asked for none).
  * <p>
  * A bracket placed on its own bolts against the face clicked, and a shaft or cog placed into a bracket standing on its
  * own lies along it, whichever way the player looks ({@link Brackets}).
@@ -61,14 +61,11 @@ public abstract class BlockItemMixin {
 		Level level = context.getLevel();
 		BlockPos pos = context.getClickedPos();
 		CollisionContext collision = player == null ? CollisionContext.empty() : CollisionContext.of(player);
-		// refused for reasons of its own, something in the way or Create's cogs that would clash: nothing to add
+		// refused for reasons of its own, something in the way or Create's cogs that would clash: a bracket won't help
 		if (!level.isUnobstructed(state, pos, collision) || !state.getBlock().canSurvive(state, level, pos))
 			return;
-		if (player != null && FrictionPoints.isBare(state) && Brackets.offhandFits(player, level, pos, state)) {
+		if (player != null && FrictionPoints.isBare(state) && Brackets.offhandFits(player, level, pos, state))
 			cir.setReturnValue(true);
-			return;
-		}
-		ShaftSupport.hint(player, state);
 	}
 
 	@Inject(method = "getPlacementState", at = @At("HEAD"), cancellable = true)
