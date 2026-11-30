@@ -204,12 +204,12 @@ def recipes():
     crafted('offroader_chassis', ['IIIII', 'S G S', 'IIIII'],
             {'I': ingots('steel'), 'S': item('create:shaft'), 'G': item('create:gearbox')})
     # no engine of its own (0.66.0): a Gasoline Engine goes in as it is
-    # the rover: an awning, brass casing for the hood, a windscreen, a cog for it, a copper tank and its stack, and
-    # andesite casing between its lamps
-    crafted('offroader_body', [' WWW ', 'BGKTP', 'LAAAL'],
+    # the rover: an awning, brass casing for the hood, a windscreen, a cog for it, a chest (0.74.0, a copper tank
+    # before) and the stack, and brass casing between its lamps (andesite casing before 0.74.0)
+    crafted('offroader_body', [' WWW ', 'BGKCP', 'LBBBL'],
             {'W': {'tag': 'minecraft:wool'}, 'B': item('create:brass_casing'), 'G': item('minecraft:glass_pane'),
-             'K': item('create:cogwheel'), 'T': item('create:fluid_tank'), 'P': item('create:fluid_pipe'),
-             'L': item('minecraft:redstone_lamp'), 'A': item('create:andesite_casing')})
+             'K': item('create:cogwheel'), 'C': {'tag': 'mcremix:wooden_chests'}, 'P': item('create:fluid_pipe'),
+             'L': item('minecraft:redstone_lamp')})
 
 
 def tags():
@@ -230,16 +230,16 @@ def lang():
             'off.'),
         'item.mcremix.offroader_chassis.tooltip.condition1': 'Driving',
         'item.mcremix.offroader_chassis.tooltip.behaviour1': (
-            '_W_ and _S_ drive and brake, _A_ and _D_ steer, _Space_ is the handbrake. Sneak to get out, or sneak '
-            'and use it to open the _boot_.'),
+            '_W_ and _S_ drive and brake, _A_ and _D_ steer, _Space_ is the handbrake. Sneak to get out. Use the '
+            '_chest_ at the back, or sneak and use the car anywhere, to open it.'),
         'item.mcremix.offroader_wheel': 'Off-Roader Wheel',
         'item.mcremix.offroader_wheel.tooltip.summary': (
             'A _tyre two blocks tall_ on a steel rim: big enough to roll up a block without a bump. A chassis takes '
             '_four_, each on its own spring.'),
         'item.mcremix.offroader_body': 'Off-Roader Body',
         'item.mcremix.offroader_body.tooltip.summary': (
-            '_Andesite casing_ round a plank deck under a striped _awning_. Covers the engine, takes up to _four '
-            'seats_ and hides an _18-slot boot_. _Dye_ colours the awning, or lay a _banner_ over it.'),
+            '_Brass casing_ round a plank deck under a striped _awning_, with a _chest_ at the back. Covers the '
+            'engine and takes up to _four seats_. _Dye_ colours the awning, or lay a _banner_ over it.'),
         'item.mcremix.raw_rubber': 'Raw Rubber',
         'item.mcremix.raw_rubber.tooltip.summary': (
             'Latex set with a dash of _vinegar_. Still soft and sticky: cure it hot with _sulfur_.'),
@@ -259,7 +259,7 @@ def lang():
         'mcremix.offroader.body_in_way': 'Take the body off to get at the engine',
         'mcremix.offroader.tank_full': 'The tank is full',
         'mcremix.offroader.fuel': 'Fuel: %s / %s mB',
-        'mcremix.offroader.boot': 'Off-Roader Boot',
+        'mcremix.offroader.chest': 'Off-Roader Chest',
         'mcremix.offroader.no_engine': 'It has no engine',
         'mcremix.offroader.no_wheels': 'It\'s missing a wheel',
         # its engine is a Gasoline Engine (0.66.0): it runs on gasoline or naphtha, and turns a diesel away

@@ -14,23 +14,20 @@
     "K": {
       "item": "create:cogwheel"
     },
-    "T": {
-      "item": "create:fluid_tank"
+    "C": {
+      "tag": "mcremix:wooden_chests"
     },
     "P": {
       "item": "create:fluid_pipe"
     },
     "L": {
       "item": "minecraft:redstone_lamp"
-    },
-    "A": {
-      "item": "create:andesite_casing"
     }
   },
   "pattern": [
     " WWW ",
-    "BGKTP",
-    "LAAAL"
+    "BGKCP",
+    "LBBBL"
   ],
   "result": {
     "item": "mcremix:offroader_body"
