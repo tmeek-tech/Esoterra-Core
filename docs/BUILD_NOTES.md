@@ -6109,3 +6109,52 @@ the three Ponder scenes.
 Known gaps: printed from a schematic mirrored, a converter's shaft and wind box and a hearth's slag notch end up on the
 other side from what the schematic placed beside them, and a stove loses what its core held. The five cards are still
 open.
+
+## 81. Bakelite brown on what is made with it (0.53.1)
+
+Taran on 2026-11-30 at 03:39 UTC: "Can you make items made with bakelite brown?" Built on 0.53.0.
+
+**What is made with Bakelite.** Our recipes take Bakelite for the Electrolyser, the Spark Plug and the Arc Furnace, and
+for Power Grid's two relays, potentiometer, resistor, multimeter, LV switch, LV button, MV switch, socket, device
+connector, generator commutator and empty circuit boards. The Bakelite item, the Arc Furnace's bushings, the commutator
+and the circuit boards were brown already and stay as they are (the boards' dark brown also keeps the brown parts on
+them easy to make out). Everything else on that list was black or grey, and the resistor blue; it is brown now.
+
+**The Electrolyser and the Spark Plug.** The Electrolyser's head and its terminals' collars were black from 0.26.0, when
+Taran asked for fewer red, blue and brown pixels on it. They are brown now: `BAKELITE_MOULDED` is the Bakelite item's
+own shades 3, 5 and 7 (`BAKELITE_SHADES`), one even brown with the faint mottling the black had, and `BLACK_BAKELITE` is
+gone. The Spark Plug's insulator is the head's texture, so it is brown with it. The red and blue bands, the tinned
+clamps and the hole each electrode stands in are as they were.
+
+**Power Grid's parts.** `tools/gen_bakelite.py`, which `gen_assets.py` runs after the Arc Furnace, draws each from Power
+Grid 0.6.2's own texture, kept as a palette and rows in `tools/powergrid_textures.json`, and turns only its Bakelite
+brown: `PARTS` says which pixels are Bakelite (by colour, and for the parts on a board by where they are on the sheet)
+and where each grey's lightness falls in the Bakelite item's shades, between anchors, so each pixel stays as much
+lighter or darker than its neighbours as it was, with the commonest grey near shade 5, the bushings' brown. Every other
+pixel is Power Grid's: copper pins and leads, steel shafts and casings, the meter's face and needle, the switch's lamps.
+Browned: the relays' covers, the potentiometer's body (its shaft stays steel), the resistor's body, the multimeter's
+case, the LV switch's base and lever and the LV button's cap (one texture), the MV switch's handle, the socket's
+moulding and the device connector's body; and as they stand on a circuit board, the relay's cover, the resistor, the
+potentiometer's body, the switch's body and the button's body.
+
+**In place of Power Grid's.** Forge reads a texture from the first mod that has the file (`DelegatingPackResources`),
+and `mods.toml` loads mcremix after Power Grid, so a file at Power Grid's own path in our jar would never be read. The
+brown textures are ours, under `assets/mcremix/textures/powergrid/`, and `assets/minecraft/atlases/blocks.json` adds
+each as a `single` source whose `sprite` is Power Grid's name (`powergrid:item/relay` and so on). An atlas's sources run
+in pack order, vanilla's first (its directory sources list Power Grid's textures), and a later sprite of the same name
+replaces an earlier one, so every model that names Power Grid's sprite, item, block or board component, draws ours, with
+no model overridden. `gen_assets.py` writes the whole atlas file each run, outside the folders it wipes.
+
+**Tests.** Textures only: no GameTest changed. 635 of 635 plain, 642 of 642 with companions and 635 of 635 with FTB
+Quests.
+
+**Checked in game.** In a dev client on 0.52.1, before and after (its look brought back by an empty atlas file and the old
+Electrolyser textures, then a reload): every part in the hotbar and inventory; the relays, potentiometer, resistor,
+multimeter and Spark Plug in invisible item frames beside the Bakelite item and the boards; placed, the Electrolyser, a
+Spark Plug on bricks, the LV switch and button, the MV switch and the socket; and the resistor and the potentiometer on
+a circuit board in Power Grid's Ponder scenes. The device connector was checked in the inventory only: set on its own
+with `setblock` it pops off as an item.
+
+Known gaps: a resource pack that redraws one of these Power Grid parts loses to ours unless it also redraws ours (the
+atlas names our file). The drawings are Power Grid 0.6.2's, so if Power Grid redraws a part, read it into
+`powergrid_textures.json` again.

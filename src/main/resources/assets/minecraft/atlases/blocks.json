@@ -1,0 +1,74 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/item/relay",
+      "sprite": "powergrid:item/relay"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/item/relay_dpdt",
+      "sprite": "powergrid:item/relay_dpdt"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/item/potentiometer",
+      "sprite": "powergrid:item/potentiometer"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/item/resistor",
+      "sprite": "powergrid:item/resistor"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/item/multimeter",
+      "sprite": "powergrid:item/multimeter"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/block/switches/lv_switch",
+      "sprite": "powergrid:block/switches/lv_switch"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/block/switches/mv_switch",
+      "sprite": "powergrid:block/switches/mv_switch"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/block/power_plug",
+      "sprite": "powergrid:block/power_plug"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/block/device_connector",
+      "sprite": "powergrid:block/device_connector"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/block/component/relay",
+      "sprite": "powergrid:block/component/relay"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/block/component/resistor",
+      "sprite": "powergrid:block/component/resistor"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/block/component/potentiometer",
+      "sprite": "powergrid:block/component/potentiometer"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/block/component/switch",
+      "sprite": "powergrid:block/component/switch"
+    },
+    {
+      "type": "single",
+      "resource": "mcremix:powergrid/block/component/button",
+      "sprite": "powergrid:block/component/button"
+    }
+  ]
+}
