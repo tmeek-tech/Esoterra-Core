@@ -71,8 +71,6 @@ SHADES = {
     'bronze': hexes(0x40260F, 0x573418, 0x6F4421, 0x87562B, 0xA06A36, 0xB88044, 0xCC9756, 0xDEAE6E, 0xEEC78E),
     'solder': hexes(0x40454B, 0x545A60, 0x6A7076, 0x82888D, 0x9AA0A4, 0xB1B6B9, 0xC5C9CB, 0xD6D9DA, 0xE6E8E9),
 }
-# a cut copper ingot and a cut tin one, at the bronze mix's seam
-COPPER, TIN = (0xD8, 0x74, 0x4C), (0xD2, 0xD6, 0xD8)
 
 # bronze for the tools' heads, lit from the top left: outline, dark, mid-dark, mid, light, the shine along an edge.
 # The outline is the bronze's own darkest, not black
@@ -250,6 +248,18 @@ def incomplete_battery_texture(seed):
     return img
 
 
+def bronze_mix_texture():
+    """Three copper ingots and one of tin, cut up and packed in clay: a tub of clay heaped with bits of both, a copper
+    ingot and a tin one lying crossed on top (G.clay_pack_texture, as the cementation pack)."""
+    import gen_colours
+    copper = ((0x8A, 0x41, 0x29), (0xC1, 0x5A, 0x36), (0xE7, 0x7C, 0x56))  # vanilla's copper ingot's
+    tin = tuple(SHADES['tin'][k] for k in (2, 6, 8))
+    tins = {(3, 5), (3, 8), (9, 8), (11, 5), (8, 3), (12, 9)}
+    return G.clay_pack_texture(copper[0], [(x, y, tin if (x, y) in tins else copper) for x, y in G.PACK_LUMPS],
+                               [(G.create_item_texture('ingot', SHADES['tin']), 7, 5, 7, 3),
+                                (gen_colours.texture('minecraft:item/copper_ingot'), 8, 5, 2, 5)])
+
+
 def textures():
     item_png = lambda img, name: G.save_png(img, G.asset('textures', 'item', name + '.png'))
     for metal in METALS:
@@ -257,7 +267,7 @@ def textures():
             item_png(G.create_item_texture(shape, SHADES[metal]), f'{metal}_{shape}')
     item_png(G.create_item_texture('ingot', SHADES['solder']), 'solder_bar')
     item_png(solder_wire_texture(), 'solder_wire')
-    item_png(G.cementation_pack_texture(coke=COPPER, iron=TIN), 'bronze_mix')
+    item_png(bronze_mix_texture(), 'bronze_mix')
     for metal in METALS:
         D.png(G.metal_block_texture(metal), f'{metal}_block')
     for name in SPRITES:
