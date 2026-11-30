@@ -4762,7 +4762,7 @@ CHEMICALS = {
     # the blast furnace (0.53.0, gen_blast_furnace): its top gas a faint grey, hot blast a faint warm white
     'blast_furnace_gas': ((0xA8, 0xA6, 0xA0), (0xD6, 0xD4, 0xCE), (0xF2, 0xF0, 0xEC), 60),
     'hot_blast': ((0xE0, 0xC8, 0xAE), (0xF6, 0xE4, 0xCE), (0xFF, 0xF8, 0xEE), 60),
-    # gasoline engines (0.54.0, gen_gasoline.py): gasoline, naphtha reformed, a clear, pale orange spirit
+    # gasoline engines (0.55.0, gen_gasoline.py): gasoline, naphtha reformed, a clear, pale orange spirit
     'gasoline': ((0xC0, 0x74, 0x34), (0xF0, 0xA8, 0x60), (0xFF, 0xE6, 0xC0), 125),
 }
 # gases have no bucket (Chemical.gas)
@@ -8659,7 +8659,7 @@ def gen_formulas():
                                   ('cetane', 16, mr('diesel', 'hot_diesel'))):
         alkane_chain(formula(name, 'C%dH%d' % (carbons, 2 * carbons + 2), fluids=fluids), carbons, 0, 0)
 
-    # gasoline (0.54.0), naphtha reformed over alumina, which closes its chains into rings and gives off hydrogen:
+    # gasoline (0.55.0), naphtha reformed over alumina, which closes its chains into rings and gives off hydrogen:
     # drawn as toluene, the commonest of the aromatics that raise its octane
     f = formula('toluene', 'C7H8', fluids=mr('gasoline'))
     f.branch(benzene_ring(f, 0, 0, substituted=(0,))[0], 'CH3', 90)
@@ -9797,7 +9797,7 @@ if __name__ == '__main__':
     # the blast furnace, its hot blast stoves and the Bessemer converter (0.53.0)
     import gen_blast_furnace
     gen_blast_furnace.run(sys.modules[__name__])
-    # the gasoline engine and naphtha reforming (0.54.0)
+    # the gasoline engine and naphtha reforming (0.55.0)
     import gen_gasoline
     gen_gasoline.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)

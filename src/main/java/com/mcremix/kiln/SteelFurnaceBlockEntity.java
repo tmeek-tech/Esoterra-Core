@@ -49,7 +49,7 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * time, at the recipe's heat or hotter, into the fluids it gives, held for pipes to draw off. Some jobs run over a
  * catalyst lying in the chamber, as ethanol runs over alumina, which wears away slowly, and some take a second fluid
  * with the first, as naphtha is cracked with steam, which waits in a tank of its own. Where two jobs take the same
- * fluid, the catalyst lying in the chamber picks: naphtha over alumina is reformed into gasoline (0.54.0), and with no
+ * fluid, the catalyst lying in the chamber picks: naphtha over alumina is reformed into gasoline (0.55.0), and with no
  * alumina there is cracked. Some lay a solid down in the tray as they go, as trichlorosilane and hydrogen lay down
  * polysilicon (0.40.0). See {@link SteelFurnaceRecipe}.
  * <p>
@@ -529,7 +529,7 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 			recipeFor = fluid.getFluid();
 			recipes = SteelFurnaceRecipe.findAll(level, fluid);
 		}
-		// the catalyst lying in the chamber picks between recipes that take the same fluid (0.54.0)
+		// the catalyst lying in the chamber picks between recipes that take the same fluid (0.55.0)
 		return recipes.size() == 1 ? recipes.get(0) : SteelFurnaceRecipe.pick(recipes, c -> catalystSlot(c) >= 0);
 	}
 

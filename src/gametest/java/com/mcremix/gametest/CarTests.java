@@ -252,7 +252,7 @@ public class CarTests {
 	}
 
 	/**
-	 * The V8 (0.54.0) goes in as the diesel does and runs the car on its own numbers. Its tank takes gasoline or naphtha
+	 * The V8 (0.55.0) goes in as the diesel does and runs the car on its own numbers. Its tank takes gasoline or naphtha
 	 * and refuses diesel, saying what it wants. A wrench gives it back as itself, the gasoline staying in the tank, which
 	 * with no engine in it still takes only gasoline's kind; the diesel engine fitted then lets the gasoline out, saying
 	 * so, and takes diesel. Saved and loaded, the tank keeps its kind.

@@ -21,7 +21,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.fluids.FluidUtil;
 
 /**
- * An engine block ({@link FuelEngineBlockEntity}): the diesel engine and, since 0.54.0, the gasoline engine. Its front
+ * An engine block ({@link FuelEngineBlockEntity}): the diesel engine and, since 0.55.0, the gasoline engine. Its front
  * faces whoever places it, and its shaft runs across it and out of both sides. Fuel pours in by bucket too.
  */
 public abstract class FuelEngineBlock<T extends FuelEngineBlockEntity> extends HorizontalKineticBlock implements IBE<T> {

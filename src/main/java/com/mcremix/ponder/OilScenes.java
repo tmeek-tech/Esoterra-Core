@@ -25,7 +25,7 @@ import net.minecraftforge.fluids.FluidStack;
 
 /**
  * Ponder scenes for crude oil (the distillation build's third stage): finding a pocket and drawing it with a hose
- * pulley, the diesel engine, the gasoline engine (0.54.0), and naphtha cracked or reformed in a Steel Furnace. Nothing
+ * pulley, the diesel engine, the gasoline engine (0.55.0), and naphtha cracked or reformed in a Steel Furnace. Nothing
  * is simulated; the schematics are tools/gen_oil.py's and tools/gen_gasoline.py's, and the camera looks from the
  * north.
  */
@@ -292,7 +292,7 @@ public class OilScenes {
 	}
 
 	/**
-	 * Naphtha and steam piped into a Steel Furnace's two sides, then (0.54.0) the steam taken away and alumina laid in its
+	 * Naphtha and steam piped into a Steel Furnace's two sides, then (0.55.0) the steam taken away and alumina laid in its
 	 * chamber, to reform the naphtha into gasoline: steel_furnace/cracking.
 	 */
 	public static void cracking(SceneBuilder builder, SceneBuildingUtil util) {

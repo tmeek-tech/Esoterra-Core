@@ -20,7 +20,7 @@ import net.minecraft.world.level.material.MapColor;
 
 /**
  * The distillation build's third stage, crude oil: the diesel engine, since 0.36.0 the steel flywheel it is built
- * round, and since 0.54.0 the gasoline engine. Crude oil's fluids are in {@link ModFluids}, its pockets in
+ * round, and since 0.55.0 the gasoline engine. Crude oil's fluids are in {@link ModFluids}, its pockets in
  * {@link ModFeatures}, petroleum coke and paraffin wax in {@link ModItems}; models, textures, recipes and text come from
  * tools/gen_oil.py, and the gasoline engine's from tools/gen_gasoline.py.
  */
@@ -42,7 +42,7 @@ public class ModOil {
 		.register();
 
 	/**
-	 * The gasoline engine (0.54.0, Taran: "Can you add gasoline engines"): twice the diesel's speed at half its
+	 * The gasoline engine (0.55.0, Taran: "Can you add gasoline engines"): twice the diesel's speed at half its
 	 * strength, switched on by redstone rather than cranked.
 	 */
 	public static final BlockEntry<GasolineEngineBlock> GASOLINE_ENGINE = REGISTRATE

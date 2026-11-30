@@ -1,7 +1,7 @@
 package com.mcremix.car.physics;
 
 /**
- * An engine the off-roader carries, and the gearing it is matched to (0.54.0, Taran: "Can you add gasoline engines and
+ * An engine the off-roader carries, and the gearing it is matched to (0.55.0, Taran: "Can you add gasoline engines and
  * have one visible on the hood of the off-roader?"). The car's gearbox, torque converter and tank are its own
  * ({@link CarSpec}); its engine's speeds, torque, thirst, final drive, shift points and top speed are here.
  * <ul>

@@ -27,7 +27,7 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
 /**
- * An engine that burns a fuel to turn its shaft: the diesel engine (0.33.0) and, since 0.54.0, the gasoline engine,
+ * An engine that burns a fuel to turn its shaft: the diesel engine (0.33.0) and, since 0.55.0, the gasoline engine,
  * which share all but how they start, their speed and their strength. It holds {@link #TANK} mB of one fuel of its
  * kind ({@link EngineFuel}) and, running, burns {@link #BURN} mB of it a tick, turning its shaft at its own speed with
  * its own capacity a RPM, three quarters of it on its lesser fuel.

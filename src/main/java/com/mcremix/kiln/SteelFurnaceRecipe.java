@@ -57,7 +57,7 @@ public class SteelFurnaceRecipe extends ProcessingRecipe<RecipeWrapper> {
 	/**
 	 * Of the recipes that take one fluid first, the one a furnace works: one whose catalyst lies in its chamber, else
 	 * one that runs over nothing, else the first, which waits for its catalyst. Naphtha over alumina is reformed into
-	 * gasoline (0.54.0); with no alumina there, it is cracked with steam.
+	 * gasoline (0.55.0); with no alumina there, it is cracked with steam.
 	 */
 	@Nullable
 	public static SteelFurnaceRecipe pick(List<SteelFurnaceRecipe> recipes, Predicate<Ingredient> lies) {

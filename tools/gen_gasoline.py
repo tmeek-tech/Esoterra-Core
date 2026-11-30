@@ -1,5 +1,5 @@
 """
-Resources for the gasoline engine (0.54.0, Taran: "Can you add gasoline engines and have one visible on the hood of the
+Resources for the gasoline engine (0.55.0, Taran: "Can you add gasoline engines and have one visible on the hood of the
 off-roader?"; registry/ModOil.java): gasoline itself, naphtha reformed over alumina in a Steel Furnace at Hot with
 hydrogen given off (Taran's card: "Naphtha reformed in a Steel Furnace"), the engine's models and textures, its recipe,
 the fuels' tags, its Ponder structure and its text. The off-roader's V8 is gen_car.py's. gen_assets.py calls run() after

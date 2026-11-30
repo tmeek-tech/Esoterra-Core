@@ -632,7 +632,7 @@ Taran's ask of 2026-11-30, "Should there be a blast furnace multiblock for makin
 
 Known gaps: printed from a schematic mirrored, a converter's shaft and wind box and a hearth's slag notch end up on the other side from what the schematic placed beside them, and a stove loses what its core held; pipes, funnels and comparators find the furnace's hearth by reading its stack each time they ask.
 
-### Gasoline engines and the V8 (0.54.0)
+### Gasoline engines and the V8 (0.55.0)
 
 Taran's ask of 2026-11-30, "Can you add gasoline engines and have one visible on the hood of the off-roader?" Read as: a gasoline engine block beside the diesel engine, and a gasoline engine for the off-roader whose top stands up through the hood, the diesel staying under a closed one. Two cards went to Taran with it (`gasoline-engine-cards.md` in project memory): how gasoline is made (Taran's answer: naphtha reformed in a Steel Furnace) and what the engine block is like (built on Claude's pick while it waits).
 

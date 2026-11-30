@@ -134,7 +134,7 @@ def draw_engine():
 
 
 def draw_v8():
-    """The gasoline V8 from the front (0.54.0): its brass scoop on the blower's ribbed case, the chrome rocker covers of
+    """The gasoline V8 from the front (0.55.0): its brass scoop on the blower's ribbed case, the chrome rocker covers of
     its two banks either side of the intake, the block, and the pulleys and belt down its front."""
     brass, alloy, chrome, iron = (206, 170, 98), (204, 208, 214), (196, 198, 202), (118, 120, 124)
     return draw_grid([
@@ -348,7 +348,7 @@ def sounds():
                                   'subtitle': 'subtitles.mcremix.offroader.engine'},
         'offroader.engine_start': {'sounds': [{'name': 'mcremix:offroader/engine_start'}],
                                    'subtitle': 'subtitles.mcremix.offroader.engine_start'},
-        # the gasoline V8's (0.54.0)
+        # the gasoline V8's (0.55.0)
         'offroader.gasoline_low': {'sounds': [{'name': 'mcremix:offroader/gasoline_low'}],
                                    'subtitle': 'subtitles.mcremix.offroader.engine'},
         'offroader.gasoline_high': {'sounds': [{'name': 'mcremix:offroader/gasoline_high'}],
@@ -404,7 +404,7 @@ def recipes():
             {'C': plates('copper'), 'B': item('lead_acid_battery'), 'S': plates('steel'), 'D': item('diesel_engine'),
              'F': item('steel_flywheel')})
     # the V8: two gasoline engines for its banks, Create's encased fan for the blower, a battery to start it, in
-    # aluminium (0.54.0)
+    # aluminium (0.55.0)
     crafted('offroader_gasoline_engine', ['AFA', 'GBG', 'AAA'],
             {'A': plates('aluminium'), 'F': item('create:encased_fan'), 'G': item('gasoline_engine'),
              'B': item('lead_acid_battery')})
@@ -477,7 +477,7 @@ def lang():
         'mcremix.offroader.no_engine': 'It has no engine',
         'mcremix.offroader.no_wheels': 'It\'s missing a wheel',
         'mcremix.offroader.no_fuel': 'The tank is empty: pour in diesel or kerosene',
-        # the V8 (0.54.0): the tank holds one engine's fuels
+        # the V8 (0.55.0): the tank holds one engine's fuels
         'mcremix.offroader.no_fuel_gasoline': 'The tank is empty: pour in gasoline or naphtha',
         'mcremix.offroader.wrong_fuel.diesel': 'Its diesel engine runs on diesel or kerosene',
         'mcremix.offroader.wrong_fuel.gasoline': 'Its V8 runs on gasoline or naphtha',

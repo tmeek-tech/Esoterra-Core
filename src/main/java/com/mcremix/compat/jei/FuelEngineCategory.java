@@ -35,7 +35,7 @@ import net.minecraftforge.fluids.FluidStack;
 
 /**
  * One page per fuel an engine runs on: the fuel, the engine, and what it gives on it, its speed, its power and how long
- * a bucket lasts, with how it starts. The diesel engine has its pages, and since 0.54.0 the gasoline engine its own.
+ * a bucket lasts, with how it starts. The diesel engine has its pages, and since 0.55.0 the gasoline engine its own.
  */
 public class FuelEngineCategory extends AbstractRecipeCategory<FuelEngineCategory.Fuel> {
 	public static final RecipeType<Fuel> DIESEL = RecipeType.create(McRemix.ID, "diesel_engine", Fuel.class);

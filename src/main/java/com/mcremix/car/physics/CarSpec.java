@@ -3,7 +3,7 @@ package com.mcremix.car.physics;
 /**
  * The off-roader's numbers (0.48.0), as a lifted, open-topped four-by-four with a turbo diesel is built; in 0.50.1 on
  * tyres two blocks tall (Taran: big enough that rolling up blocky hills doesn't look jarring), set wide to stay up.
- * Since 0.54.0 its engine is either of two ({@link EngineSpec}), each with its own numbers.
+ * Since 0.55.0 its engine is either of two ({@link EngineSpec}), each with its own numbers.
  * Lengths are metres (a block is a metre), masses kilograms, forces newtons, torques newton-metres.
  * <p>
  * The body frame has its origin in the middle of the car, where its centre of mass was until 0.53.3, +x to the car's

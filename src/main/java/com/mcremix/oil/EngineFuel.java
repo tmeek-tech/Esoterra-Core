@@ -11,7 +11,7 @@ import net.minecraftforge.fluids.FluidStack;
 
 /**
  * What an engine runs on. A diesel engine runs on diesel at its full power, or kerosene, a bit weaker (Taran), three
- * quarters of it; since 0.54.0 a gasoline engine runs on gasoline, or on plain naphtha, which gasoline is mostly, at
+ * quarters of it; since 0.55.0 a gasoline engine runs on gasoline, or on plain naphtha, which gasoline is mostly, at
  * three quarters too, as it knocks. Each is a fluid tag, holding the cut drawn hot from a steel column too, which runs
  * an engine as the cold one does. The off-roader's tank takes the fuels of the engine fitted in it.
  */

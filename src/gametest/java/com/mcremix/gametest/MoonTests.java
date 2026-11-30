@@ -229,7 +229,7 @@ public class MoonTests {
 	}
 
 	/**
-	 * A gasoline engine on the moon (0.54.0), given gasoline and a redstone signal but no oxygen, never turns over, and
+	 * A gasoline engine on the moon (0.55.0), given gasoline and a redstone signal but no oxygen, never turns over, and
 	 * its goggles say why; given oxygen at its top it starts.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)

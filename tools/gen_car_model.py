@@ -504,7 +504,7 @@ def engine():
 
 
 def gasoline_engine():
-    """The gasoline V8 (0.54.0, Taran: "Can you add gasoline engines and have one visible on the hood of the
+    """The gasoline V8 (0.55.0, Taran: "Can you add gasoline engines and have one visible on the hood of the
     off-roader?"): its two banks in a V either side of the intake, under chrome rocker covers, four headers down each
     side, and on the intake a supercharger whose ribbed case stands up through the hood in a brass collar, a brass
     scoop on top with its mouth to the wind. Behind the grille, a radiator and fan as the diesel's."""
@@ -652,7 +652,7 @@ COLOURS = {
     'planks': (170, 128, 84), 'wood_dark': (110, 78, 52), 'alloy': (156, 160, 150),
     'andesite_casing': (168, 172, 162), 'brass_casing': (226, 184, 92), 'copper': (198, 118, 82),
     'copper_dark': (164, 92, 64), 'awning': (232, 232, 232), 'awning_white': (238, 234, 224), 'cog': (156, 160, 150),
-    # the V8's (0.54.0): its blower's ribbed case in polished aluminium, and the scoop's mesh mouth
+    # the V8's (0.55.0): its blower's ribbed case in polished aluminium, and the scoop's mesh mouth
     'blower': (204, 208, 214), 'scoop_mouth': (96, 92, 84),
 }
 

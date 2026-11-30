@@ -16,7 +16,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * An engine's shaft and flywheel, turning: the diesel engine's heavy steel wheel, or since 0.54.0 the gasoline engine's
+ * An engine's shaft and flywheel, turning: the diesel engine's heavy steel wheel, or since 0.55.0 the gasoline engine's
  * finned fan. Each is modelled upright, with the wheel at the top, and turns on the engine's right, looking out of its
  * front, whichever way it faces, as its body is modelled for.
  */

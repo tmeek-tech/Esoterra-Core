@@ -120,7 +120,7 @@ public class ModPartialModels {
 		PartialModel.of(McRemix.asResource("block/bessemer_converter/vessel"));
 
 	public static final PartialModel DIESEL_FLYWHEEL = PartialModel.of(McRemix.asResource("block/diesel_engine/flywheel"));
-	/** The gasoline engine's finned fan flywheel on its shaft, modelled upright with the fan at the top (0.54.0). */
+	/** The gasoline engine's finned fan flywheel on its shaft, modelled upright with the fan at the top (0.55.0). */
 	public static final PartialModel GASOLINE_FLYWHEEL =
 		PartialModel.of(McRemix.asResource("block/gasoline_engine/flywheel"));
 	/** The steel flywheel's wheel without its shaft, fresh and rusted, modelled turning about y (SteelFlywheelVisual). */

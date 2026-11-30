@@ -4,7 +4,7 @@ from the exhaust with the clatter of diesel knock on top, at tickover (900 rpm) 
 a whole number of strokes long so it repeats without a seam; and the starter cranking it until it catches. The game
 plays each loop faster or slower as the engine is, crossfading the two (CarClient.java).
 
-Since 0.54.0 the gasoline V8's too: a cross-plane V8's deep exhaust beats, its two banks firing unevenly into their
+Since 0.55.0 the gasoline V8's too: a cross-plane V8's deep exhaust beats, its two banks firing unevenly into their
 own pipes so it lopes at a tickover (1,000 rpm), with the whine of its blower over it revving (4,400 rpm); and its
 starter's quick turn, a catch and a blip of the throttle.
 

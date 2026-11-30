@@ -83,7 +83,7 @@ import net.minecraftforge.network.PacketDistributor;
  * <p>
  * Its chassis is placed first, and the rest are fitted by hand: four wheels, an engine (before the body, which covers
  * it), the body, then up to four of Create's seats on the body, in their own colours. Its engine is a turbo diesel or,
- * since 0.54.0, a supercharged gasoline V8 ({@link EngineSpec}), whose blower stands up through the hood. The body is a rover's (0.52.1),
+ * since 0.55.0, a supercharged gasoline V8 ({@link EngineSpec}), whose blower stands up through the hood. The body is a rover's (0.52.1),
  * under an awning: dye paints the awning, or a banner laid over it puts its own cloth and pattern there. A wrench
  * takes the parts off again, last fitted first where they cover each other, and, sneaking, picks up a bare chassis.
  * It runs on its engine's fuels, diesel or kerosene, or gasoline or naphtha, poured in from a bucket or tank; its boot
@@ -97,7 +97,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	public static final CarSpec SPEC = CarSpec.OFF_ROADER;
 	/**
 	 * The parts, as bits: a wheel each, then the engine and the body; and with the engine, whether it is the gasoline
-	 * V8 (0.54.0) rather than the diesel.
+	 * V8 (0.55.0) rather than the diesel.
 	 */
 	public static final int ENGINE = 1 << 4, BODY = 1 << 5, GASOLINE = 1 << 6, ALL_WHEELS = 0b1111;
 	public static final int SEATS = 4, BOOT = 18;
@@ -1194,7 +1194,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 
 	/**
 	 * Fits an engine, the V8 if {@code gasoline}. Fuel left in the tank that it doesn't run on is let out onto the ground
-	 * (0.54.0): the tank holds one engine's fuels at a time.
+	 * (0.55.0): the tank holds one engine's fuels at a time.
 	 */
 	private InteractionResult fitEngine(Player player, ItemStack held, boolean gasoline) {
 		if (has(ENGINE))
@@ -1512,7 +1512,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	}
 
 	/**
-	 * What the car's tank takes: the fuels of the engine fitted, diesel or kerosene, or gasoline or naphtha (0.54.0),
+	 * What the car's tank takes: the fuels of the engine fitted, diesel or kerosene, or gasoline or naphtha (0.55.0),
 	 * mixing their power as they mix; with no engine fitted, those of the fuel already in it, or either kind when it is
 	 * empty.
 	 */

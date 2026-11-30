@@ -21,7 +21,7 @@ public final class Drivetrain {
 	public double throttle;
 
 	private final CarSpec spec;
-	/** The engine fitted, whose speeds, torque and gearing it works by (0.54.0). */
+	/** The engine fitted, whose speeds, torque and gearing it works by (0.55.0). */
 	private EngineSpec engine = EngineSpec.DIESEL;
 
 	Drivetrain(CarSpec spec) {

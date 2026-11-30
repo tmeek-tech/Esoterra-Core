@@ -41,7 +41,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Gasoline and the gasoline engine (0.54.0, Taran: "Can you add gasoline engines and have one visible on the hood of the
+ * Gasoline and the gasoline engine (0.55.0, Taran: "Can you add gasoline engines and have one visible on the hood of the
  * off-roader?"): naphtha reformed over alumina, and the engine a redstone signal starts. The off-roader's V8 is in
  * {@link CarTests}, and the engine on the moon in {@link MoonTests}.
  */

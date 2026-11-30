@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The gasoline engine at work (0.54.0, {@link FuelEngineBlockEntity}): on gasoline, or naphtha at three quarters, it
+ * The gasoline engine at work (0.55.0, {@link FuelEngineBlockEntity}): on gasoline, or naphtha at three quarters, it
  * turns its shaft at {@link #SPEED} RPM, twice the diesel engine's speed, with {@link #SU_PER_RPM} su of capacity a
  * RPM, half its strength, on as much fuel a tick.
  * <ul>
