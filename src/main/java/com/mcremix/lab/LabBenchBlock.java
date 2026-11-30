@@ -11,6 +11,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -78,6 +80,17 @@ public class LabBenchBlock extends Block implements IWrenchable {
 	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
 		BlockPos pos, BlockPos neighbourPos) {
 		return BenchSupport.reshape(state, direction, level, pos);
+	}
+
+	/** Turned as a structure or contraption turns it, its bar still running to the bench it hangs from. */
+	@Override
+	public BlockState rotate(BlockState state, Rotation rotation) {
+		return state.setValue(HANG, state.getValue(HANG).rotate(rotation));
+	}
+
+	@Override
+	public BlockState mirror(BlockState state, Mirror mirror) {
+		return state.setValue(HANG, state.getValue(HANG).mirror(mirror));
 	}
 
 	/** Set down where nothing holds it, as a piston or contraption may, it comes down once the tick is over. */

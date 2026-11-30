@@ -18,6 +18,7 @@ import com.mcremix.lab.LabGlass;
 import com.mcremix.lab.LabGlassBlock;
 import com.mcremix.lab.LabGlassItem;
 import com.mcremix.lab.RoundFlaskBlockEntity;
+import com.mcremix.lab.StillHeadBlock;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
@@ -36,6 +37,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
@@ -65,10 +68,13 @@ public class LabBenchTests {
 		return state.is(ModBlocks.LAB_BENCH.get()) && state.getValue(LabBenchBlock.BASE) == base;
 	}
 
-	/** Whether an empty bench at {@code rel} hangs from the bench beside it, as {@code hang} says, with no base. */
+	/**
+	 * Whether a bench at {@code rel}, empty or holding glass, hangs from the bench beside it, as {@code hang} says, with
+	 * no base.
+	 */
 	static boolean hangs(GameTestHelper h, BlockPos rel, Hang hang) {
 		BlockState state = h.getBlockState(rel);
-		return state.is(ModBlocks.LAB_BENCH.get()) && !state.getValue(LabBenchBlock.BASE)
+		return LabBenchBlock.isBench(state) && !state.getValue(LabBenchBlock.BASE)
 			&& state.getValue(LabBenchBlock.HANG) == hang;
 	}
 
@@ -222,6 +228,21 @@ public class LabBenchTests {
 		BenchSupport.Support fire = BenchSupport.of(h.getLevel(), h.absolutePos(overFire));
 		h.assertTrue(!water.held() && fire.held() && fire.base(), "a liquid should hold no bench up and a campfire "
 			+ "should, on its base: water " + water + ", campfire " + fire);
+
+		// turned or mirrored, as a contraption or structure turns it, its bar turns with it
+		BlockState hanging = h.getBlockState(upper.east(3));
+		BlockState head = ModBlocks.STILL_HEAD.getDefaultState().setValue(StillHeadBlock.FACING, Direction.EAST)
+			.setValue(LabGlassBlock.BENCH, true).setValue(LabGlassBlock.BASE, false)
+			.setValue(LabGlassBlock.HANG, Hang.WEST);
+		BlockState turned = head.rotate(Rotation.CLOCKWISE_90), mirrored = head.mirror(Mirror.FRONT_BACK);
+		h.assertTrue(hanging.rotate(Rotation.CLOCKWISE_90).getValue(LabBenchBlock.HANG) == Hang.NORTH
+			&& hanging.mirror(Mirror.FRONT_BACK).getValue(LabBenchBlock.HANG) == Hang.EAST
+			&& turned.getValue(LabGlassBlock.HANG) == Hang.NORTH && turned.getValue(StillHeadBlock.FACING) == Direction.SOUTH
+			&& mirrored.getValue(LabGlassBlock.HANG) == Hang.EAST
+			&& mirrored.getValue(StillHeadBlock.FACING) == Direction.WEST,
+			"a hanging bench turned a quarter or mirrored should hang the way turned, and glass in one turn too: "
+				+ hanging.rotate(Rotation.CLOCKWISE_90) + ", " + hanging.mirror(Mirror.FRONT_BACK) + ", " + turned
+				+ ", " + mirrored);
 		h.succeed();
 	}
 
@@ -272,9 +293,10 @@ public class LabBenchTests {
 	}
 
 	/**
-	 * A bench hanging between two stacks keeps to the one it hangs from when the second comes alongside, and with the
-	 * bottom of its stack mined, that stack's upper bench hangs from it in turn and nothing comes down; with the other
-	 * stack's bottom mined too, nothing holds the three up and they come down.
+	 * A bench hanging between two stacks keeps to the one it hangs from when the second comes alongside, and when a flask
+	 * goes into it; with the bottom of its stack mined, it hangs from the other and that stack's upper bench from it in
+	 * turn, and nothing comes down; with the other stack's bottom mined too, nothing holds the three up and they come
+	 * down, the flask breaking to nothing.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
 	public static void aBenchHeldTwoWaysStaysWhenOneGoes(GameTestHelper h) {
@@ -288,6 +310,9 @@ public class LabBenchTests {
 		benchOnto(h, player, right, Direction.UP);
 		h.assertTrue(hangs(h, middle, Hang.WEST), "the middle bench should keep to the stack it hangs from when a "
 			+ "second comes alongside, is " + h.getBlockState(middle));
+		GT.click(h, player, middle, Direction.NORTH, 0.5, ModBlocks.ROUND_FLASK.asStack());
+		h.assertTrue(h.getBlockState(middle).is(ModBlocks.ROUND_FLASK.get()) && hangs(h, middle, Hang.WEST),
+			"a flask clicked into it should leave its bar where it was, is " + h.getBlockState(middle));
 
 		GT.breakWith(h, left, new ItemStack(Items.IRON_PICKAXE));
 		h.runAtTickTime(h.getTick() + 3, () -> {

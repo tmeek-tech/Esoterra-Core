@@ -27,6 +27,8 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -100,9 +102,11 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 			return null;
 		Level level = context.getLevel();
 		BlockPos pos = context.getClickedPos();
-		if (!(level.getBlockState(pos).getBlock() instanceof LabBenchBlock))
+		BlockState bench = level.getBlockState(pos);
+		if (!(bench.getBlock() instanceof LabBenchBlock))
 			return state.setValue(BENCH, false);
-		return BenchSupport.of(level, pos).shape(state.setValue(BENCH, true));
+		// keeping to the bench it hangs from, so its bar stays put
+		return BenchSupport.of(level, pos, bench.getValue(LabBenchBlock.HANG)).shape(state.setValue(BENCH, true));
 	}
 
 	/** In a bench, only where something holds the bench up; on its own, anywhere. */
@@ -115,6 +119,20 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
 		BlockPos pos, BlockPos neighbourPos) {
 		return state.getValue(BENCH) ? BenchSupport.reshape(state, direction, level, pos) : state;
+	}
+
+	/**
+	 * Turned as a structure or contraption turns it, the bench it hangs from turning with it. Pieces that face a way
+	 * turn that too, on top of this.
+	 */
+	@Override
+	public BlockState rotate(BlockState state, Rotation rotation) {
+		return state.setValue(HANG, state.getValue(HANG).rotate(rotation));
+	}
+
+	@Override
+	public BlockState mirror(BlockState state, Mirror mirror) {
+		return state.setValue(HANG, state.getValue(HANG).mirror(mirror));
 	}
 
 	/** The glass itself, without the bench it may stand in. */

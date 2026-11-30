@@ -40,9 +40,10 @@ public class HotTubeBlock extends BenchGlassBlock<HotTubeBlockEntity> {
 
 	@Override
 	public BlockState rotate(BlockState state, Rotation rotation) {
+		BlockState turned = super.rotate(state, rotation);
 		return rotation == Rotation.CLOCKWISE_90 || rotation == Rotation.COUNTERCLOCKWISE_90
-			? state.setValue(AXIS, state.getValue(AXIS) == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X)
-			: state;
+			? turned.setValue(AXIS, state.getValue(AXIS) == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X)
+			: turned;
 	}
 
 	@Override

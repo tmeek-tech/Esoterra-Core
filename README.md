@@ -304,7 +304,9 @@ its side. Lab glass is nearly clear, with a thin white line along the outer edge
 and a glint in the corner of each face, as vanilla's glass has. Any piece clicked onto a **lab bench**, a rod on a small
 andesite casing base, stands in it, the bench's clamp gripping it; an empty hand lifts it out whole with what it holds,
 and mined, glass comes away only to Silk Touch. A hand **flask** carries up to a bucket of one liquid from glass to
-glass, scoops a liquid up as a bucket does when empty, and stands in a bench too.
+glass, scoops a liquid up as a bucket does when empty, and stands in a bench too. Set beside a bench in mid air, a bench
+hangs from it, with no base and a bar across to the other's rod, up to six out; take away what holds benches up and
+they come down a block at a time, as scaffolding does, the glass in them smashing.
 
 **The steel column.** **Steel Column Sections** join as fluid tanks do, one to three across and up to sixteen high,
 each block layer a section, over heat as a basin takes it: every block under the column hot enough for its mixture adds

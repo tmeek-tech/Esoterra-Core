@@ -17,6 +17,8 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraftforge.event.TickEvent;
@@ -51,6 +53,16 @@ public final class BenchSupport {
 		@Nullable
 		public Direction side() {
 			return side;
+		}
+
+		/** Turned as a structure or contraption turns the bench, the bench it hangs from turning with it. */
+		public Hang rotate(Rotation rotation) {
+			return side == null ? this : of(rotation.rotate(side));
+		}
+
+		/** Mirrored as a structure or contraption mirrors the bench. */
+		public Hang mirror(Mirror mirror) {
+			return side == null ? this : of(mirror.mirror(side));
 		}
 
 		static Hang of(@Nullable Direction side) {
