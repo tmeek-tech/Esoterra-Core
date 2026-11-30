@@ -11,20 +11,21 @@ of distillation columns solid?", then "I meant solid so you can't walk through i
 vapour line as blocks of steel pipe, each as solid as the pipe it draws. Built on 0.53.5 and merged with main up to
 0.55.0. Tested on 2026-11-30 against the same versions as 0.46.1.
 
-**Result:** 0.55.1 built with no errors and passed every GameTest in a fresh test world: 654 of 654 plain; with 0.53.2
-(titanium only from mining, not yet merged) merged in, as the shared source and the jar in builds hold both, 655
-of 655 plain, 662 of 662 with `-Pcompanions` and 655 of 655 with `-Pquests`, where FTB
-Quests loaded 167 quests. In a dev client the laid line was looked at beside one the renderer drew, fresh and
+**Result:** 0.55.1 built with no errors and passed every GameTest in a fresh test world: 660 of 660 plain; with 0.53.2
+(titanium only from mining, not yet merged) merged in, as the shared source and the jar in builds hold both, 661 of 661
+plain, 668 of 668 with `-Pcompanions` and 661 of 661 with `-Pquests`, where FTB Quests loaded 170 quests. Before
+main's 0.55.0 was merged in, the same tests passed on 0.54.0: 654 of 654 plain, and with 0.53.2 655 of 655, 662 of 662
+and 655 of 655. In a dev client the laid line was looked at beside one the renderer drew, fresh and
 rusted, walked into and stood on. Not checked: the jar on a real Forge server, and a claim mod in game (a GameTest
 cancels the condenser's breaking as a claim would).
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build` with 0.53.2 merged in, as the shared source holds both: `mcremix-1.20.1-0.55.1.jar`, 10,106,841 bytes, SHA-256 `6e4cf375…0019b368`; `builds/mcremix-1.20.1-0.55.1.zip` holds the same jar. Its `mods.toml` says 0.55.1; none of its 2,799 PNGs carries a `caBX` chunk; every resource in it matches the source (`mods.toml` and `pack.mcmeta` filled in as always); it has no GameTest class |
-| Generators | Pass | `tools/gen_assets.py` run again on the final tree changed nothing. Against 0.54.0 it writes one blockstate, `vapour_line` (a straight length, or a bend turned each way, fresh or rusted, from the two models the renderer used), and adds the block's name and its place in `mineable/pickaxe` |
-| GameTests, plain | Pass | 654 of 654: 0.54.0's 650 and 4 new; with 0.53.2 merged in, 655 of 655. Before the review, on 0.53.5, 640 of 640 |
-| GameTests, with companions | Pass | With 0.53.2 merged in, 662 of 662 |
-| GameTests, with FTB Quests | Pass | With 0.53.2 merged in, 655 of 655 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 167 quests, 0 reward tables" |
+| Build | Pass | `./gradlew build` with 0.53.2 merged in, as the shared source holds both: `mcremix-1.20.1-0.55.1.jar`, 10,227,422 bytes, SHA-256 `1f436170…6ce4dea02`; `builds/mcremix-1.20.1-0.55.1.zip` holds the same jar. Its `mods.toml` says 0.55.1; none of its 2,813 PNGs carries a `caBX` chunk; every resource in it matches the source (`mods.toml` and `pack.mcmeta` filled in as always); it has no GameTest class |
+| Generators | Pass | `tools/gen_assets.py` run again on the final tree changed nothing. Against 0.55.0 it writes one blockstate, `vapour_line` (a straight length, or a bend turned each way, fresh or rusted, from the two models the renderer used), and adds the block's name and its place in `mineable/pickaxe` |
+| GameTests, plain | Pass | 660 of 660: 0.55.0's 656 and 4 new; with 0.53.2 merged in, 661 of 661. On 0.54.0, 654 of 654 and 655 of 655; before the review, on 0.53.5, 640 of 640 |
+| GameTests, with companions | Pass | With 0.53.2 merged in, 668 of 668; on 0.54.0, 662 of 662 |
+| GameTests, with FTB Quests | Pass | With 0.53.2 merged in, 661 of 661 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 170 quests, 0 reward tables"; on 0.54.0, 655 of 655 (167 quests) |
 | Laid as blocks | Pass | `aCondenserLaysItsVapourLineAsSolidPipe`: a condenser serving a column three high lays two straight lengths, a bend over itself turning west and one over the column's top turning east; each is solid in the middle of its pipe, open beside it, turned the right way, and a straight length is as wide as its flange (10/16). A section put on the column's top goes in the bend's place, and the line moves up with the column, four high; taken off again, the line comes back down and its old bends go; with the condenser gone, so is every block of the line |
 | What stands in its way | Pass | `aVapourLineGoesRoundWhatStandsInItsWay`: stone in its way stays, and an armor stand on the column's top keeps the bend out of its place; once each is gone, the line fills in. A block of line no condenser runs through goes by itself |
 | A column forming again | Pass | `aVapourLineHoldsWhileItsColumnFormsAgain`: with the condenser placed before its column, so that it ticks first, the line up the column's side stays as it was through the ten ticks after a section comes off the top, then comes down a block |
