@@ -634,6 +634,20 @@
     "mcremix:blast_furnace_top",
     "mcremix:hot_blast_stove",
     "mcremix:bessemer_converter",
-    "mcremix:gasoline_engine"
+    "mcremix:gasoline_engine",
+    "mcremix:arc_furnace_core",
+    "mcremix:blast_furnace_hearth_core",
+    "mcremix:blast_furnace_bosh_core",
+    "mcremix:blast_furnace_stack_core",
+    "mcremix:blast_furnace_top_core",
+    "mcremix:hot_blast_stove_core",
+    "mcremix:launch_pad_core",
+    "mcremix:rocket_engine_core",
+    "mcremix:rocket_kerosene_tank_core",
+    "mcremix:rocket_oxygen_tank_core",
+    "mcremix:rocket_hydrogen_tank_core",
+    "mcremix:rocket_decoupler_core",
+    "mcremix:rocket_cargo_hold_core",
+    "mcremix:rocket_nose_core"
   ]
 }

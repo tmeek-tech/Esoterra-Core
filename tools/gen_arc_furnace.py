@@ -766,13 +766,8 @@ def blockstates():
 # ------------------------------------------------------------------------------------------------ data
 
 def data():
-    # the furnace drops once, from whichever block is broken: the rest go with it, dropping nothing (a player's break
-    # drops from the core instead), so a drill or an explosion that takes one block still leaves the furnace's item
-    loot = {'type': 'minecraft:block', 'pools': [{
-        'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:item', 'name': 'mcremix:arc_furnace'}],
-        'conditions': [{'condition': 'minecraft:survives_explosion'}]}]}
-    for name in ('arc_furnace', 'arc_furnace_part'):
-        G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot)
+    # no loot tables: since 0.63.0 a formed furnace's block drops the block built into its place, in code, and the rest
+    # turn back into what they were built from (gen_assembly.py writes the core's)
     # on Mechanical Crafters: a girder gantry over a steel deck, the transformer's core between Bakelite bushings, the
     # copper panels either side of the refractory hearth
     G.recipe('mechanical_crafting/arc_furnace', {
@@ -827,10 +822,10 @@ def lang():
         'block.mcremix.arc_furnace': 'Arc Furnace',
         'block.mcremix.arc_furnace_part': 'Arc Furnace',
         'block.mcremix.arc_furnace.tooltip.summary': (
-            'A _Power Grid_ multiblock, _three across_ and _four tall_, set down whole. An arc from _three Carbon '
-            'Electrodes_ melts _titanium sponge_ into _ingots_, a _quartz briquette_ down to _crude silicon_ and '
-            '_polysilicon_ into a _silicon ingot_, in a water-cooled copper vessel, since molten titanium eats any '
-            'other. Funnels, arms and pipes reach it at _any_ of its blocks.'),
+            'A _Power Grid_ multiblock, _three across_ and _four tall_, built round its _transformer_. An arc from '
+            '_three Carbon Electrodes_ melts _titanium sponge_ into _ingots_, a _quartz briquette_ down to _crude '
+            'silicon_ and _polysilicon_ into a _silicon ingot_, in a water-cooled copper vessel, since molten titanium '
+            'eats any other. Funnels, arms and pipes reach it at _any_ of its blocks.'),
         'block.mcremix.arc_furnace.tooltip.condition1': 'When powered',
         'block.mcremix.arc_furnace.tooltip.behaviour1': (
             'Wire the _transformer_\'s two terminals across a source. The arc is a heavy load of _a quarter ohm_, with '
@@ -843,7 +838,6 @@ def lang():
         'block.mcremix.arc_furnace.tooltip.behaviour4': (
             'With _16_ made, or nothing left to melt, it lifts its electrodes and _tips_, pouring onto a _depot_, '
             '_belt_ or _chest_ under its spout.'),
-        'mcremix.arc_furnace.no_room': 'No room for the Arc Furnace: %s is in the way',
         'mcremix.goggles.arc_furnace.electrodes': 'Electrodes:',
         'mcremix.goggles.arc_furnace.no_electrode': 'none',
         'mcremix.goggles.arc_furnace.temperature': 'Vessel: %s °C',

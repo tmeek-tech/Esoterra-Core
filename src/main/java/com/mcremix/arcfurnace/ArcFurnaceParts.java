@@ -14,14 +14,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.fluids.FluidUtil;
 
-/** What holds the Arc Furnace's blocks together: finding its core from any of them, and taking or changing them all. */
+/** What holds the Arc Furnace's blocks together: finding its core from any of them, and changing them all. */
 public final class ArcFurnaceParts {
-	/** Set while one block takes the rest away, or passes on a change of patina, so they don't each do the same. */
+	/** Set while one block passes on a change of patina, so they don't each do the same. */
 	private static final ThreadLocal<Boolean> BUSY = ThreadLocal.withInitial(() -> false);
 
 	private ArcFurnaceParts() {}
@@ -83,18 +82,17 @@ public final class ArcFurnaceParts {
 		return held.isEmpty() ? be.takeOut(player) : be.putIn(player, held);
 	}
 
-	/** Takes every block of the furnace but {@code except} away, quietly: whatever broke it drops the furnace once. */
-	public static void removeAll(Level level, BlockPos origin, Direction facing, BlockPos except) {
-		if (level.isClientSide || BUSY.get())
-			return;
-		BUSY.set(true);
-		try {
-			for (BlockPos at : ArcFurnaceLayout.parts(origin, facing))
-				if (!at.equals(except) && isFurnace(level.getBlockState(at)) && belongs(level, origin, facing, at))
-					level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-		} finally {
-			BUSY.set(false);
-		}
+	/** The state of each of a furnace's blocks, faced {@code facing}, in part order. */
+	public static BlockState partState(int part, Direction facing) {
+		if (part == ArcFurnaceLayout.CORE)
+			return ModBlocks.ARC_FURNACE.getDefaultState().setValue(ArcFurnaceBlock.HORIZONTAL_FACING, facing);
+		return ModBlocks.ARC_FURNACE_PART.getDefaultState().setValue(ArcFurnacePartBlock.PART, part)
+			.setValue(ArcFurnacePartBlock.FACING, facing);
+	}
+
+	/** Sets a whole furnace down formed, with no questions asked, as a structure or a test would; returns its core. */
+	public static BlockPos build(Level level, BlockPos origin, Direction facing) {
+		return ArcFurnaceLayout.BLUEPRINT.build(level, origin, facing);
 	}
 
 	/** Whether the furnace block at {@code at} is this furnace's, set where it belongs and facing its way. */

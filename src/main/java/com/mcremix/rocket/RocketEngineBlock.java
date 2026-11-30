@@ -1,14 +1,11 @@
 package com.mcremix.rocket;
 
-import java.util.List;
-
-import javax.annotation.Nullable;
-
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModRocket;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -20,8 +17,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -40,7 +35,8 @@ import net.minecraft.world.phys.BlockHitResult;
  * <p>
  * Since 0.54.0 its bell glows hotter the longer it burns ({@link #HEAT}, red through to white), and a landing faster
  * than {@link RocketPlan#SOFT_LANDING} crumples its legs ({@link #CRUMPLED}): it can't launch again until they're
- * mended with {@link #MEND_SHEETS} titanium sheets (Taran's card). Broken and placed again, it stays crumpled.
+ * mended with {@link #MEND_SHEETS} titanium sheets (Taran's card). Taken apart and built again, it stays crumpled: its
+ * core keeps it ({@link RocketEngineCoreBlock}).
  */
 public class RocketEngineBlock extends RocketSectionBlock<RocketPartBlockEntity> {
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
@@ -96,12 +92,14 @@ public class RocketEngineBlock extends RocketSectionBlock<RocketPartBlockEntity>
 
 	// ------------------------------------------------------------------------------------------------ crumpled
 
-	/** A crumpled engine's item stays crumpled, as its loot table keeps the state. */
+	/** Formed round a crumpled engine's core, it stays crumpled. */
 	@Override
-	public BlockState placedState(BlockState state, ItemStack stack) {
-		return crumpled(stack) ? state.setValue(CRUMPLED, true) : state;
+	public BlockState formedState(int part, Direction facing, BlockState core) {
+		BlockState state = super.formedState(part, facing, core);
+		return RocketEngineCoreBlock.crumpled(core) ? state.setValue(CRUMPLED, true) : state;
 	}
 
+	/** Whether an engine's item keeps a crumpled engine, as its core's loot table does. */
 	public static boolean crumpled(ItemStack stack) {
 		CompoundTag tag = stack.getTag();
 		return tag != null && "true".equals(tag.getCompound("BlockStateTag").getString(CRUMPLED.getName()));
@@ -142,15 +140,6 @@ public class RocketEngineBlock extends RocketSectionBlock<RocketPartBlockEntity>
 		level.playSound(null, middle, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.8f, 1.2f);
 		level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, defaultBlockState()), middle.getX() + .5,
 			middle.getY() + .3, middle.getZ() + .5, 24, 1.2, 0.2, 1.2, 0.1);
-	}
-
-	@Override
-	public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip,
-		TooltipFlag flag) {
-		super.appendHoverText(stack, level, tooltip, flag);
-		if (crumpled(stack))
-			tooltip.add(Component.translatable("mcremix.rocket.crumpled_item", MEND_SHEETS)
-				.withStyle(ChatFormatting.GOLD));
 	}
 
 	@Override

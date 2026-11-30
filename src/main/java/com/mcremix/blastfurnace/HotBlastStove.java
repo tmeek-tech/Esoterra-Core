@@ -3,10 +3,16 @@ package com.mcremix.blastfurnace;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mcremix.assembly.Blueprint;
+import com.mcremix.registry.ModBlastFurnace;
+import com.mcremix.registry.ModBlocks;
+
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -14,8 +20,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A hot blast stove's shape (0.53.0, built on Claude's pick for the card, "separate stoves burning its own top gas"):
- * two blocks across and seven tall, set down whole. A brick plinth with the burner at its front, a riveted steel shell
- * full of checker bricks, and a smooth steel cone on top (0.53.6) with the flue.
+ * two blocks across and seven tall, built block by block round its item since 0.63.0 ({@link #BLUEPRINT}). A brick
+ * plinth with the burner at its front, a riveted steel shell full of checker bricks, and a smooth steel cone on top
+ * (0.53.6) with the flue.
  * <p>
  * Its blocks are its parts, numbered {@code x + 2z + 4y} from its lowest north-west corner as drawn facing north, the
  * burner to the north; faced another way the whole turns about its middle, the corner its four columns share. Each
@@ -30,6 +37,42 @@ public final class HotBlastStove {
 	/** The burner's peephole on the plinth's front, and the flue's mouth atop the cone, in pixels. */
 	public static final double[] BURNER = { 16, 6, -3.2 };
 	public static final double[] FLUE = { 16, 114.5, 16 };
+
+	/**
+	 * What it is built from (0.63.0): its item at a corner of a brick plinth, a column of steel casing five tall on it,
+	 * and the space over that left clear for its cone. The core is at a corner, so whichever way the column is built from
+	 * it, the stove faces that way.
+	 */
+	public static final Blueprint BLUEPRINT = Blueprint.builder("hot_blast_stove")
+		.layer("@B/BB")
+		.layer("SS/SS")
+		.layer("SS/SS")
+		.layer("SS/SS")
+		.layer("SS/SS")
+		.layer("SS/SS")
+		.layer("../..")
+		.where('B', () -> Blocks.BRICKS)
+		.where('S', () -> ModBlocks.STEEL_CASING.get())
+		.geometry(HotBlastStove::offset)
+		.formed(new Blueprint.Formed() {
+			@Override
+			public BlockState state(int part, Direction facing, BlockState core) {
+				return ModBlastFurnace.STOVE.get().partState(part, facing);
+			}
+
+			@Override
+			public int part(BlockState state) {
+				return state.getBlock() instanceof HotBlastStoveBlock ? HotBlastStoveBlock.part(state) : -1;
+			}
+
+			@Override
+			public Direction facing(BlockState state) {
+				return HotBlastStoveBlock.facing(state);
+			}
+		})
+		.core(() -> ModBlastFurnace.STOVE_CORE.get())
+		.anyFacing()
+		.build();
 
 	private static final List<AABB> SOLID = new ArrayList<>();
 

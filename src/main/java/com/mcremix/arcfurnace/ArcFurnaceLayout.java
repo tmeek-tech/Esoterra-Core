@@ -3,10 +3,15 @@ package com.mcremix.arcfurnace;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mcremix.assembly.Blueprint;
+import com.mcremix.registry.ModBlocks;
+import com.simibubi.create.AllBlocks;
+
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -47,6 +52,40 @@ public final class ArcFurnaceLayout {
 	public static final float LIP_X = 24, LIP_Y = 28, LIP_Z = -6;
 	/** The slag door's opening on the vessel's front, where the arc shows while it burns: x, y from and to. */
 	public static final float DOOR_X0 = 21, DOOR_X1 = 27, DOOR_Y0 = 16, DOOR_Y1 = 21, DOOR_Z = 5;
+
+	/**
+	 * What it is built from (0.63.0): an industrial iron deck, girder posts and gantry, copper casing round the vessel
+	 * (its middle left open), and the furnace's item, the transformer, on the gantry's back east corner. The core is off
+	 * its middle, so whichever way the rest is built round it, the furnace faces that way.
+	 */
+	public static final Blueprint BLUEPRINT = Blueprint.builder("arc_furnace")
+		.layer("III/III/III")
+		.layer("GCG/C.C/GCG")
+		.layer("GCG/C.C/GCG")
+		.layer("G.G/G.G/GG@")
+		.where('I', () -> AllBlocks.INDUSTRIAL_IRON_BLOCK.get())
+		.where('G', () -> AllBlocks.METAL_GIRDER.get())
+		.where('C', () -> AllBlocks.COPPER_CASING.get())
+		.geometry(ArcFurnaceLayout::offset)
+		.formed(new Blueprint.Formed() {
+			@Override
+			public BlockState state(int part, Direction facing, BlockState core) {
+				return ArcFurnaceParts.partState(part, facing);
+			}
+
+			@Override
+			public int part(BlockState state) {
+				return ArcFurnaceParts.part(state);
+			}
+
+			@Override
+			public Direction facing(BlockState state) {
+				return ArcFurnaceParts.facing(state);
+			}
+		})
+		.core(() -> ModBlocks.ARC_FURNACE_CORE.get())
+		.anyFacing()
+		.build();
 
 	/** What fills the furnace, roughly, for its blocks' shapes. */
 	private static final List<AABB> SOLID = new ArrayList<>();

@@ -1,7 +1,9 @@
 package com.mcremix.ponder;
 
+import com.mcremix.assembly.Blueprint;
 import com.mcremix.registry.ModItems;
 import com.mcremix.rocket.RocketEngineBlock;
+import com.mcremix.rocket.RocketSection;
 import com.simibubi.create.AllItems;
 
 import net.createmod.catnip.math.Pointing;
@@ -20,7 +22,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Ponder scenes for the rocket (0.47.0): stacking its sections on a launch pad, fuelling it through the pad, reading
- * its sums and the launch; since 0.54.0 its stages and its landing. The flight itself isn't simulated: the rocket is
+ * its sums and the launch; since 0.54.0 its stages and its landing, and since 0.63.0 the pad and engine going up a
+ * block at a time ({@link Assembling}). The flight itself isn't simulated: the rocket is
  * lifted off the pad, its flame and smoke are particles. The schematics are tools/gen_rocket.py's: a 7 by 7 plate, the
  * pad in its middle with its vents north and south, two pipes into its west side, the hold's door and the nose's hatch
  * facing west.
@@ -46,16 +49,32 @@ public class RocketScenes {
 		Selection rocket = util.select().fromTo(2, 2, 2, 4, 16, 4);
 		Vec3 mouth = util.vector().of(3.5, 2.05, 3.5);
 
-		scene.world().showSection(util.select().fromTo(2, 1, 2, 4, 1, 4), Direction.DOWN);
-		scene.idle(15);
-		scene.overlay().showText(80)
+		// the pad and the engine go up a block at a time (0.63.0): each section's item in its middle, a hull round it
+		BlockPos padCore = util.grid().at(3, 1, 3), engineCore = util.grid().at(3, 2, 3);
+		Blueprint padPrint = RocketSection.blueprint(RocketSection.Kind.PAD);
+		Blueprint enginePrint = RocketSection.blueprint(RocketSection.Kind.ENGINE);
+		Assembling.unform(scene, padPrint, padCore, Direction.NORTH);
+		Assembling.unform(scene, enginePrint, engineCore, Direction.WEST);
+		scene.world().showSection(util.select().position(padCore), Direction.DOWN);
+		scene.idle(8);
+		scene.world().showSection(Assembling.layer(util, padPrint, padCore, Direction.NORTH, 0), Direction.DOWN);
+		scene.idle(12);
+		Assembling.form(scene, padPrint, padCore, Direction.NORTH, util.select().fromTo(2, 1, 2, 4, 1, 4));
+		scene.idle(10);
+		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("Rockets stand on a Launch Pad. Every section goes down whole, three blocks across")
+			.text("Rockets stand on a Launch Pad. Every section builds the same way: its item in the middle, a hull round it, and the last block in assembles it")
 			.pointAt(util.vector().blockSurface(pad, Direction.WEST))
 			.placeNearTarget();
-		scene.idle(90);
+		scene.idle(100);
 
-		scene.world().showSection(util.select().fromTo(2, 2, 2, 4, 3, 4), Direction.DOWN);
+		scene.world().showSection(util.select().position(engineCore), Direction.DOWN);
+		scene.idle(8);
+		scene.world().showSection(Assembling.layer(util, enginePrint, engineCore, Direction.WEST, 0), Direction.DOWN);
+		scene.idle(8);
+		scene.world().showSection(Assembling.layer(util, enginePrint, engineCore, Direction.WEST, 1), Direction.DOWN);
+		scene.idle(12);
+		Assembling.form(scene, enginePrint, engineCore, Direction.WEST, util.select().fromTo(2, 2, 2, 4, 3, 4));
 		scene.idle(15);
 		scene.overlay().showText(70)
 			.attachKeyFrame()

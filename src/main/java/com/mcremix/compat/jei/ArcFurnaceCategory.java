@@ -16,7 +16,6 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
 
 /**
  * What the Arc Furnace melts down, and the energy its arc puts into each, shown as the time that takes at the power
@@ -32,7 +31,7 @@ public class ArcFurnaceCategory extends AbstractRecipeCategory<ArcFurnaceRecipe>
 
 	public ArcFurnaceCategory(IGuiHelper gui) {
 		super(TYPE, Component.translatable("mcremix.jei.arc_furnace"),
-			gui.createDrawableItemStack(new ItemStack(ModBlocks.ARC_FURNACE.get())), Page.WIDTH, Page.HEIGHT);
+			gui.createDrawableItemStack(ModBlocks.ARC_FURNACE_ITEM.asStack()), Page.WIDTH, Page.HEIGHT);
 	}
 
 	@Override
@@ -51,7 +50,7 @@ public class ArcFurnaceCategory extends AbstractRecipeCategory<ArcFurnaceRecipe>
 		ms.pushPose();
 		ms.translate(FURNACE_X, FURNACE_Y, 0);
 		ms.scale(FURNACE_SCALE, FURNACE_SCALE, 1);
-		graphics.renderItem(new ItemStack(ModBlocks.ARC_FURNACE.get()), 0, 0);
+		graphics.renderItem(ModBlocks.ARC_FURNACE_ITEM.asStack(), 0, 0);
 		ms.popPose();
 		int ticks = Math.round(recipe.energy() / WATTS * 20);
 		Page.bar(graphics, false, Component.translatable("mcremix.jei.arc_furnace.energy",
