@@ -95,15 +95,15 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 		int paint = OffRoaderPaint.body(car.paint());
 		look.tint(paint);
 		model.draw("chassis", pose.last(), out, look, glass);
-		boolean v6 = car.has(OffRoader.ENGINE) && car.has(OffRoader.GASOLINE);
-		if (car.has(OffRoader.ENGINE)) {
-			model.draw(v6 ? "gasoline_engine" : "engine", pose.last(), out, look, glass);
-			if (v6)
-				v6(car.crank(partial), pose, out, glass);
+		// its engine is a Gasoline Engine's V6 (since 0.66.0 the block itself, no engine of its own)
+		boolean v6 = car.has(OffRoader.ENGINE);
+		if (v6) {
+			model.draw("gasoline_engine", pose.last(), out, look, glass);
+			v6(car.crank(partial), pose, out, glass);
 		}
 		if (car.has(OffRoader.BODY)) {
 			model.draw("body", pose.last(), out, look, glass);
-			// the V6 sits down in a well in the hood, its top at the hood's; the diesel under a closed one
+			// the V6 sits down in a well in the hood, its top at the hood's; with no engine in, the hood is closed
 			model.draw(v6 ? "hood_open" : "hood", pose.last(), out, look, glass);
 			if (car.banner().getItem() instanceof BannerItem banner && !car.bannerPatterns().isEmpty()) {
 				look.tint(OffRoaderPaint.cloth(banner.getColor()));

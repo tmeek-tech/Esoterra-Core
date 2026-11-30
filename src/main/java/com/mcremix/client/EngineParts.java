@@ -32,7 +32,7 @@ public final class EngineParts {
 	// the V6's, in pixels: the crank along x at y 8, z 8, the front bank leaned 45 degrees to the north and the back
 	// bank 45 to the south, each cylinder's middle along the crank, the belt's plane and how far out the cams are
 	private static final float[] V6_FRONT = { 3.25f, 7f, 10.75f }, V6_BACK = { 4.25f, 8f, 11.75f };
-	private static final float V6_BANK = 45, V6_BELT_X = 0.75f, V6_CAM = 4.5f;
+	private static final float V6_BANK = 45, V6_BELT_X = 0.75f, V6_CAM = 6.55f;
 	/** A V6 piston's crank throw and rod, and how far out its foot is at the shortest, in pixels. */
 	private static final float V6_THROW = 1.1f, V6_ROD = 3.5f, V6_FOOT = 2.35f;
 

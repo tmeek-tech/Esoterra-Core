@@ -22,7 +22,7 @@ public final class Drivetrain {
 
 	private final CarSpec spec;
 	/** The engine fitted, whose speeds, torque and gearing it works by (0.55.0). */
-	private EngineSpec engine = EngineSpec.DIESEL;
+	private EngineSpec engine = EngineSpec.GASOLINE;
 
 	Drivetrain(CarSpec spec) {
 		this.spec = spec;

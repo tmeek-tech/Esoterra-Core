@@ -3,24 +3,26 @@ The off-roader (0.48.0, Taran's ask of 2026-11-29, "Can you add cars with realis
 Jeeps and have big wheels and high suspension"). gen_assets.py calls run() last, passing itself; this file adds to
 the lang and tag files written before it and owns the files of the car, its parts and the rubber its tyres are made of.
 
-The car is built where it stands (OffRoader.java): a chassis set down, then four wheels, an engine, a body and up to
-four of Create's seats fitted by hand. Since 0.52.1 the body is a rover as Create would build one (Taran's pick of the
-three looks 0.52.0 offered), under an awning that dye paints and a banner can cover. gen_car_model.py draws it;
-gen_car_sounds.py made its engine sounds, copied in here. Its tyres are natural rubber: latex tapped from living
-jungle trees, set with vinegar, cured hot with sulfur and pressed round a steel bead.
+The car is built where it stands (OffRoader.java): a chassis set down, then four wheels, a Gasoline Engine (the block
+itself since 0.66.0), a body and up to four of Create's seats fitted by hand. Since 0.52.1 the body is a rover as Create
+would build one (Taran's pick of the three looks 0.52.0 offered), under an awning that dye paints and a banner can
+cover. gen_car_model.py draws it, gen_car_items.py its items; gen_car_sounds.py made its engine sounds, copied in here.
+Its tyres are natural rubber: latex tapped from living jungle trees, set with vinegar, cured hot with sulfur and pressed
+round a steel bead.
 """
-import math
 import os
 import shutil
 
 from PIL import Image
 
+import gen_car_items
 import gen_car_model
 import gen_decor as D
 
 G = None  # gen_assets, set by run()
 SOUNDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sounds', 'offroader')
-PARTS = ['offroader_chassis', 'offroader_engine', 'offroader_gasoline_engine', 'offroader_wheel', 'offroader_body']
+# the car's own parts; its engine is the Gasoline Engine block itself (0.66.0)
+PARTS = ['offroader_chassis', 'offroader_wheel', 'offroader_body']
 RUBBER = ['raw_rubber', 'rubber', 'tyre']
 
 
@@ -52,188 +54,12 @@ def shade(rgb, k):
     return tuple(max(0, min(255, round(c * k))) for c in rgb[:3]) + (255,)
 
 
-def canvas():
-    return Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-
-
-def draw_wheel(img, rim=True):
-    """A big tyre seen side on, its tread blocks round the edge and, on a wheel, a cream rim with five holes and the
-    bolted ring that clamps the tyre's bead."""
-    px = img.load()
-    rubber = (74, 74, 76)
-    cream = (230, 228, 218)
-    for y in range(16):
-        for x in range(16):
-            dx, dy = x - 7.5, y - 7.5
-            r = math.hypot(dx, dy)
-            t = math.atan2(dy, dx)
-            if r > 7.6:
-                continue
-            if r > 6.6:
-                # the tread blocks stand proud round the edge, with gaps between
-                px[x, y] = shade(rubber, 1.0 if int((t + math.pi) / (2 * math.pi) * 16) % 2 == 0 else 0.84)
-            elif r > 4.3:
-                px[x, y] = shade(rubber, 1.08 if dy < 0 else 0.96)
-            elif not rim:
-                continue
-            elif r > 3.6:
-                px[x, y] = shade(cream, 0.9)
-            elif r > 1.2:
-                hole = any(math.hypot(dx - 2.3 * math.cos(k * 2 * math.pi / 5 - math.pi / 2),
-                                      dy - 2.3 * math.sin(k * 2 * math.pi / 5 - math.pi / 2)) < 0.7 for k in range(5))
-                px[x, y] = shade(cream, 0.72 if hole else (1.0 if dy < 0 else 0.94))
-            else:
-                px[x, y] = shade((176, 178, 182), 1.0)
-    return img
-
-
-def draw_rubber(raw):
-    """A sheet of rubber, folded over: raw rubber pale and creamy, cured rubber dark."""
-    img = canvas()
-    px = img.load()
-    base = (226, 218, 194) if raw else (76, 76, 80)
-    for y in range(4, 13):
-        for x in range(2, 14):
-            # the sheet leans, its top edge lit and its fold in shadow
-            if x + (12 - y) // 3 > 15:
-                continue
-            k = 1.0
-            if y == 4:
-                k = 1.1
-            elif y == 12:
-                k = 0.82
-            elif x == 2:
-                k = 0.9
-            elif raw and (x * 7 + y * 3) % 11 == 0:
-                k = 0.92
-            elif not raw and y == 8:
-                k = 0.88
-            px[x, y] = shade(base, k)
-    return img
-
-
-def draw_engine():
-    """The engine block from the front: its brass rocker cover on top, the fan and pulley, the sump below."""
-    img = canvas()
-    px = img.load()
-    iron, brass, dark = (118, 120, 124), (206, 170, 98), (86, 88, 92)
-    for y in range(3, 14):
-        for x in range(2, 14):
-            if y <= 5 and 3 <= x <= 12:
-                px[x, y] = shade(brass, 1.1 if y == 3 else 1.0)
-            elif y > 5 and y <= 11:
-                px[x, y] = shade(iron, 1.06 if x == 2 else 0.9 if x == 13 else 1.0)
-            elif y > 11 and 4 <= x <= 11:
-                px[x, y] = shade(dark, 1.0)
-    for y in range(6, 11):
-        for x in range(5, 11):
-            if math.hypot(x - 7.5, y - 8) < 2.6:
-                px[x, y] = shade(dark, 1.0 if (x + y) % 2 else 1.25)
-    px[7, 8] = shade((176, 178, 182), 1.0)
-    return img
-
-
-def draw_grid(rows, palette):
-    """A picture from rows of letters, each a pixel of the colour and shade its letter stands for; '.' is clear."""
-    img = canvas()
-    px = img.load()
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch != '.':
-                rgb, k = palette[ch]
-                px[x, y] = shade(rgb, k)
-    return img
-
-
-TUBE, LAMP, TAIL = (76, 78, 82), (240, 238, 224), (206, 60, 50)
-
-
-def draw_body():
-    """The body side on, a rover's: a brass hood with a cog on it, andesite casing round a plank deck, a copper tank
-    behind the seats, its stack, and the striped awning on brass poles, red as it comes."""
-    brass, andesite, wood, copper = (226, 184, 92), (168, 172, 162), (156, 116, 74), (198, 118, 82)
-    return draw_grid([
-        '...............x',
-        '...............c',
-        '....RRWWRRWWRRWc',
-        '....R.W.R.W.R.Wc',
-        '....P........P.c',
-        '....P........P.c',
-        '.k..P...CCCC.P.c',
-        'kak.P...cCCc.P.c',
-        'BBBBbbbbbbbbbbbc',
-        'hBBBAwwwAwwwwwAr',
-        'BBBBAwwwAwwwwwAA',
-        'BBB...wwAwww...A',
-        'aaa...aaaaaa...a',
-    ], {'B': (brass, 1.0), 'b': (brass, 1.1), 'P': (brass, 0.92), 'A': (andesite, 1.0), 'a': (andesite, 0.84),
-        'w': (wood, 1.0), 'R': ((200, 50, 44), 1.0), 'W': ((238, 234, 224), 1.0), 'C': (copper, 1.0),
-        'c': (copper, 0.86), 'x': (TUBE, 1.0), 'k': (wood, 0.9), 'h': (LAMP, 1.0), 'r': (TAIL, 1.0)})
-
-
-def draw_chassis():
-    """The ladder frame from above at a slant: two rails and their rungs, a wheel's hub at each corner."""
-    img = canvas()
-    px = img.load()
-    steel = (86, 88, 92)
-    for i in range(14):
-        for rail in (0, 5):
-            x, y = 1 + i, 9 - i // 2 + rail - 3
-            if 0 <= x < 16 and 0 <= y < 16:
-                px[x, y] = shade(steel, 1.14 if rail == 0 else 0.98)
-                if y + 1 < 16:
-                    px[x, y + 1] = shade(steel, 0.86)
-    for i in (2, 6, 10, 13):
-        for k in range(1, 5):
-            x, y = 1 + i, 9 - i // 2 - 3 + k
-            if 0 <= y < 16:
-                px[x, y] = shade(steel, 0.94)
-    for (x, y) in ((2, 13), (12, 8), (4, 4), (14, 1)):
-        if 0 <= x < 16 and 0 <= y < 16:
-            px[x, y] = shade((74, 74, 76), 1.0)
-    return img
-
-
-def draw_tap():
-    """A copper spout with a bead of latex at its lip."""
-    img = canvas()
-    px = img.load()
-    copper = (190, 112, 74)
-    for i in range(9):
-        x, y = 3 + i, 4 + i // 2
-        for k in range(3):
-            px[x, y + k] = shade(copper, 1.12 if k == 0 else 1.0 if k == 1 else 0.82)
-    for y in range(3, 11):
-        for x in range(1, 4):
-            px[x, y] = shade(copper, 0.92 if x == 1 else 1.0)
-    px[12, 9] = (240, 236, 224, 255)
-    px[12, 10] = (230, 226, 214, 255)
-    px[12, 12] = (240, 236, 224, 255)
-    return img
-
-
 def item_textures():
-    pictures = {
-        'offroader_wheel': draw_wheel(canvas()),
-        'tyre': draw_wheel(canvas(), rim=False),
-        'raw_rubber': draw_rubber(True),
-        'rubber': draw_rubber(False),
-        'offroader_engine': draw_engine(),
-        'offroader_body': draw_body(),
-        'offroader_chassis': draw_chassis(),
-    }
-    for name, img in pictures.items():
-        G.save_png(img, G.asset('textures', 'item', name + '.png'))
+    # drawn pixel by pixel in gen_car_items.py (0.66.0)
+    for name in ('offroader_wheel', 'tyre', 'raw_rubber', 'rubber', 'offroader_body', 'offroader_chassis'):
+        G.save_png(gen_car_items.texture(name), G.asset('textures', 'item', name + '.png'))
         G.write_json(G.asset('models', 'item', name + '.json'),
                      {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
-    # the V6 (0.61.0) is the gasoline engine block's, as the car carries it: without the block's base and muffler, its
-    # parts standing still
-    import gen_gasoline as gas
-    G.write_json(G.asset('models', 'item', 'offroader_gasoline_engine.json'), {
-        'parent': 'minecraft:block/block',
-        'textures': {**gas.ENGINE_TEXTURES, **gas.ROTATING_TEXTURES, **gas.PART_TEXTURES,
-                     'particle': gas.ENGINE_TEXTURES['particle']},
-        'elements': gas.engine_elements(car=True) + gas.rotating_elements('x') + gas.still_parts(0.6)})
 
 
 # ------------------------------------------------------------------------------------------------ the tree tap
@@ -275,7 +101,7 @@ def tree_tap():
         for facing, y in (('south', 0), ('west', 90), ('north', 180), ('east', 270))}})
     G.write_json(G.asset('models', 'item', 'tree_tap.json'),
                  {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'mcremix:item/tree_tap'}})
-    G.save_png(draw_tap(), G.asset('textures', 'item', 'tree_tap.png'))
+    G.save_png(gen_car_items.texture('tree_tap'), G.asset('textures', 'item', 'tree_tap.png'))
 
 
 # ------------------------------------------------------------------------------------------------ ponder
@@ -319,16 +145,10 @@ def ponder():
 def sounds():
     out = G.asset('sounds', 'offroader')
     os.makedirs(out, exist_ok=True)
-    for name in ('engine_low', 'engine_high', 'engine_start', 'gasoline_low', 'gasoline_high', 'gasoline_start'):
+    for name in ('gasoline_low', 'gasoline_high', 'gasoline_start'):
         shutil.copyfile(os.path.join(SOUNDS, name + '.ogg'), os.path.join(out, name + '.ogg'))
+    # the gasoline engine's (0.55.0; a V6's since 0.61.0), the car's only engine since 0.66.0
     events = {
-        'offroader.engine_low': {'sounds': [{'name': 'mcremix:offroader/engine_low'}],
-                                 'subtitle': 'subtitles.mcremix.offroader.engine'},
-        'offroader.engine_high': {'sounds': [{'name': 'mcremix:offroader/engine_high'}],
-                                  'subtitle': 'subtitles.mcremix.offroader.engine'},
-        'offroader.engine_start': {'sounds': [{'name': 'mcremix:offroader/engine_start'}],
-                                   'subtitle': 'subtitles.mcremix.offroader.engine_start'},
-        # the gasoline engine's (0.55.0; a V6's since 0.61.0)
         'offroader.gasoline_low': {'sounds': [{'name': 'mcremix:offroader/gasoline_low'}],
                                    'subtitle': 'subtitles.mcremix.offroader.engine'},
         'offroader.gasoline_high': {'sounds': [{'name': 'mcremix:offroader/gasoline_high'}],
@@ -336,7 +156,11 @@ def sounds():
         'offroader.gasoline_start': {'sounds': [{'name': 'mcremix:offroader/gasoline_start'}],
                                      'subtitle': 'subtitles.mcremix.offroader.engine_start'},
     }
-    D.merge_json(G.asset('sounds.json'), lambda obj: obj.update(events))
+    def merge(obj):
+        for gone in ('offroader.engine_low', 'offroader.engine_high', 'offroader.engine_start'):
+            obj.pop(gone, None)
+        obj.update(events)
+    D.merge_json(G.asset('sounds.json'), merge)
 
 
 # ------------------------------------------------------------------------------------------------ data
@@ -379,15 +203,7 @@ def recipes():
     # a ladder frame of steel, its axles and the transfer case between them
     crafted('offroader_chassis', ['IIIII', 'S G S', 'IIIII'],
             {'I': ingots('steel'), 'S': item('create:shaft'), 'G': item('create:gearbox')})
-    # a diesel engine with a flywheel, a battery to start it and a copper radiator
-    crafted('offroader_engine', ['CBC', 'SDS', 'CFC'],
-            {'C': plates('copper'), 'B': item('lead_acid_battery'), 'S': plates('steel'), 'D': item('diesel_engine'),
-             'F': item('steel_flywheel')})
-    # the V6 (0.61.0; the V8 of 0.55.0 took two gasoline engines and a fan for its blower): the gasoline engine itself,
-    # Create's encased fan for its radiator and a battery to start it, in aluminium
-    crafted('offroader_gasoline_engine', ['AFA', 'AGA', 'ABA'],
-            {'A': plates('aluminium'), 'F': item('create:encased_fan'), 'G': item('gasoline_engine'),
-             'B': item('lead_acid_battery')})
+    # no engine of its own (0.66.0): a Gasoline Engine goes in as it is
     # the rover: an awning, brass casing for the hood, a windscreen, a cog for it, a copper tank and its stack, and
     # andesite casing between its lamps
     crafted('offroader_body', [' WWW ', 'BGKTP', 'LAAAL'],
@@ -409,22 +225,13 @@ def lang():
         'entity.mcremix.offroader': 'Off-Roader',
         'item.mcremix.offroader_chassis': 'Off-Roader Chassis',
         'item.mcremix.offroader_chassis.tooltip.summary': (
-            'The frame an _off-roader_ is built on. Set it down where there\'s room, then fit _four wheels_, an '
-            '_engine_ (diesel or V6), a _body_ and up to _four of Create\'s seats_ by hand. A _wrench_ takes parts '
-            'back off.'),
+            'The frame an _off-roader_ is built on. Set it down where there\'s room, then fit _four wheels_, a '
+            '_Gasoline Engine_, a _body_ and up to _four of Create\'s seats_ by hand. A _wrench_ takes parts back '
+            'off.'),
         'item.mcremix.offroader_chassis.tooltip.condition1': 'Driving',
         'item.mcremix.offroader_chassis.tooltip.behaviour1': (
             '_W_ and _S_ drive and brake, _A_ and _D_ steer, _Space_ is the handbrake. Sneak to get out, or sneak '
             'and use it to open the _boot_.'),
-        'item.mcremix.offroader_engine': 'Off-Roader Diesel Engine',
-        'item.mcremix.offroader_engine.tooltip.summary': (
-            'Goes on a _chassis_ before its body does. Runs on _diesel_ or _kerosene_, poured into the car from a '
-            'bucket or tank: _2,000 mB_ fills it. Pulls hard and goes far on a tank.'),
-        'item.mcremix.offroader_gasoline_engine': 'Off-Roader V6',
-        'item.mcremix.offroader_gasoline_engine.tooltip.summary': (
-            'The _gasoline engine_, made to fit: it sits down in the hood with its _pistons_ pumping in plain sight. '
-            'Quicker than the diesel and faster flat out, about _160 km/h_, but _thirstier_. Runs on _gasoline_ or '
-            '_naphtha_, which gives three quarters of its power.'),
         'item.mcremix.offroader_wheel': 'Off-Roader Wheel',
         'item.mcremix.offroader_wheel.tooltip.summary': (
             'A _tyre two blocks tall_ on a steel rim: big enough to roll up a block without a bump. A chassis takes '
@@ -456,14 +263,10 @@ def lang():
         'mcremix.offroader.no_room': 'Not enough room for the whole car here',
         'mcremix.offroader.no_engine': 'It has no engine',
         'mcremix.offroader.no_wheels': 'It\'s missing a wheel',
-        'mcremix.offroader.no_fuel': 'The tank is empty: pour in diesel or kerosene',
-        # the gasoline engine (0.55.0, a V6 since 0.61.0): the tank holds one engine's fuels
-        'mcremix.offroader.no_fuel_gasoline': 'The tank is empty: pour in gasoline or naphtha',
-        'mcremix.offroader.wrong_fuel.diesel': 'Its diesel engine runs on diesel or kerosene',
-        'mcremix.offroader.wrong_fuel.gasoline': 'Its V6 runs on gasoline or naphtha',
-        'mcremix.offroader.fuel_let_out': 'Let %s mB of %s out of the tank: this engine doesn\'t run on it',
-        'mcremix.offroader.fuel.diesel': 'diesel',
-        'mcremix.offroader.fuel.gasoline': 'gasoline',
+        # its engine is a Gasoline Engine (0.66.0): it runs on gasoline or naphtha, and turns a diesel away
+        'mcremix.offroader.no_fuel': 'The tank is empty: pour in gasoline or naphtha',
+        'mcremix.offroader.wrong_fuel': 'Its V6 runs on gasoline or naphtha',
+        'mcremix.offroader.not_diesel': 'A diesel won\'t fit: it takes a Gasoline Engine',
         'mcremix.offroader.dial.speed': '%s km/h',
         'mcremix.offroader.dial.gear': 'Gear %s',
         'mcremix.offroader.dial.fuel': 'Fuel',

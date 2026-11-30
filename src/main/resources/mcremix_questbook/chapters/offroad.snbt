@@ -101,49 +101,25 @@
 		}
 		{
 			dependencies: [
-				"47DD51764B4270C4"
-				"717E0F1FFA469FAD"
-			]
-			description: [
-				"A small diesel engine with a battery to start it. It runs on diesel or, weaker, kerosene."
-			]
-			id: "3507B28343425139"
-			rewards: [ ]
-			subtitle: "A diesel under the hood"
-			tasks: [
-				{
-					id: "382D6440CDE77360"
-					item: "mcremix:offroader_engine"
-					type: "item"
-				}
-			]
-			title: "Off-Roader Engine"
-			x: 3.5d
-			y: 1.75d
-		}
-		{
-			dependencies: [
-				"3507B28343425139"
 				"572A092DC2C0A9B6"
 			]
 			description: [
-				"The gasoline engine's V6 in place of the diesel: quicker off the line, about 160 km/h flat out, and thirstier. It runs on gasoline or, weaker, naphtha."
+				"The car takes a Gasoline Engine as it is. Diesels need not apply."
 				""
-				"It sits down in the hood, so you can watch the pistons go and still see the road."
+				"It sits down in the hood, so you can watch the pistons go and still see the road. About 160 km/h flat out, on gasoline or, weaker, naphtha."
 			]
-			id: "604C777A4918486E"
-			optional: true
+			id: "3507B28343425139"
 			rewards: [ ]
 			subtitle: "Pistons in plain sight"
 			tasks: [
 				{
-					id: "4555DA9F527B9B73"
-					item: "mcremix:offroader_gasoline_engine"
+					id: "382D6440CDE77360"
+					item: "mcremix:gasoline_engine"
 					type: "item"
 				}
 			]
-			title: "Off-Roader V6"
-			x: 1.75d
+			title: "Under the Hood"
+			x: 3.5d
 			y: 1.75d
 		}
 		{
@@ -177,7 +153,7 @@
 				"7E4F8DB1DF46DEA3"
 			]
 			description: [
-				"Set the chassis down, then click on four wheels, the engine, the body and a seat or four. Pour in diesel and climb in."
+				"Set the chassis down, then click on four wheels, a Gasoline Engine, the body and a seat or four. Pour in gasoline and climb in."
 				""
 				"It drives as a real one does: it leans into corners, slides on ice and crawls up hills a block at a time. Hit something hard and you'll feel it, and so will any mob in the way."
 				""

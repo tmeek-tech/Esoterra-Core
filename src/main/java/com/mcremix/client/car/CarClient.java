@@ -105,27 +105,18 @@ public final class CarClient {
 		float rpm = (float) car.engineRpm();
 		Float last = LAST_RPM.put(car, rpm);
 		if (rpm > 0) {
-			boolean gasoline = car.has(OffRoader.GASOLINE);
 			if (last != null && last <= 0)
-				level.playLocalSound(car.getX(), car.getY(), car.getZ(),
-					(gasoline ? ModCar.GASOLINE_START : ModCar.ENGINE_START).get(), SoundSource.NEUTRAL, 0.8f, 1, false);
+				level.playLocalSound(car.getX(), car.getY(), car.getZ(), ModCar.GASOLINE_START.get(),
+					SoundSource.NEUTRAL, 0.8f, 1, false);
 			EngineSound[] playing = SOUNDS.get(car);
-			if (playing != null && playing[0].gasoline != gasoline) {
-				// its engine was changed under it
-				playing[0].stopNow();
-				playing[1].stopNow();
-				playing = null;
-			}
 			if (playing == null || playing[0].isStopped() || playing[1].isStopped()) {
-				EngineSound low = new EngineSound(car, (gasoline ? ModCar.GASOLINE_LOW : ModCar.ENGINE_LOW).get(),
-					false, gasoline);
-				EngineSound high = new EngineSound(car, (gasoline ? ModCar.GASOLINE_HIGH : ModCar.ENGINE_HIGH).get(),
-					true, gasoline);
+				EngineSound low = new EngineSound(car, ModCar.GASOLINE_LOW.get(), false);
+				EngineSound high = new EngineSound(car, ModCar.GASOLINE_HIGH.get(), true);
 				SOUNDS.put(car, new EngineSound[] { low, high });
 				Minecraft.getInstance().getSoundManager().play(low);
 				Minecraft.getInstance().getSoundManager().play(high);
 			}
-			exhaust(car, level, gasoline);
+			exhaust(car, level);
 		}
 		wheelSpray(car, level);
 	}
@@ -136,11 +127,11 @@ public final class CarClient {
 		LAST_RPM.clear();
 	}
 
-	private static void exhaust(OffRoader car, Level level, boolean gasoline) {
+	private static void exhaust(OffRoader car, Level level) {
 		RandomSource random = level.random;
 		double throttle = car.throttleNow();
-		if (gasoline && throttle < 0.05 && car.engineRpm() > 3800 && random.nextInt(7) == 0) {
-			// the gasoline engine coming off the throttle high in its revs pops and spits flame out of its pipe
+		if (throttle < 0.05 && car.engineRpm() > 3800 && random.nextInt(7) == 0) {
+			// the V6 coming off the throttle high in its revs pops and spits flame out of its pipe
 			Vector3d pipe = car.toWorld(-0.46, -0.30, -2.18, new Vector3d());
 			Vector3d back = car.toWorld(0, 0, -1, new Vector3d()).sub(car.getX(), car.getY(), car.getZ());
 			Vector3d move = car.motion(new Vector3d());
@@ -157,10 +148,6 @@ public final class CarClient {
 		double out = 0.04 + throttle * 0.08;
 		level.addParticle(ParticleTypes.SMOKE, at.x, at.y, at.z, move.x / 20 + back.x * out, move.y / 20 + 0.01,
 			move.z / 20 + back.z * out);
-		// a diesel pulling hard at low revs blows a puff of soot
-		if (!gasoline && throttle > 0.8 && car.engineRpm() < 2200 && random.nextInt(4) == 0)
-			level.addParticle(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, move.x / 20 + back.x * out, 0.02,
-				move.z / 20 + back.z * out);
 	}
 
 	/** Dust off soft ground and spray out of water, thrown up behind wheels going fast enough. */
@@ -196,27 +183,20 @@ public final class CarClient {
 
 	/**
 	 * An engine loop that follows its car: the low one is the engine at a tickover, the high one revving, and each is
-	 * played faster or slower as the engine is, the two crossfaded across the middle of its range. The diesel's and the
-	 * gasoline engine's loops are each their own (0.55.0; a V6's since 0.61.0).
+	 * played faster or slower as the engine is, the two crossfaded across the middle of its range: the V6's (0.55.0's
+	 * gasoline engine, a V6 since 0.61.0; the car's only engine since 0.66.0).
 	 */
 	static class EngineSound extends AbstractTickableSoundInstance {
-		/** The engine speed each loop was recorded at, and where the crossfade starts and ends: the diesel's, the V6's. */
-		private static final float[] DIESEL = { 900, 2600, 1400, 2600 }, GASOLINE = { 1000, 4400, 1800, 4400 };
+		/** The engine speed each loop was recorded at, and where the crossfade starts and ends. */
+		private static final float LOW_RPM = 1000, HIGH_RPM = 4400, FADE_FROM = 1800, FADE_TO = 4400;
 		private final OffRoader car;
 		private final boolean high;
-		final boolean gasoline;
-		private final float lowRpm, highRpm, fadeFrom, fadeTo;
+		private final float lowRpm = LOW_RPM, highRpm = HIGH_RPM, fadeFrom = FADE_FROM, fadeTo = FADE_TO;
 
-		EngineSound(OffRoader car, SoundEvent sound, boolean high, boolean gasoline) {
+		EngineSound(OffRoader car, SoundEvent sound, boolean high) {
 			super(sound, SoundSource.NEUTRAL, SoundInstance.createUnseededRandom());
 			this.car = car;
 			this.high = high;
-			this.gasoline = gasoline;
-			float[] at = gasoline ? GASOLINE : DIESEL;
-			lowRpm = at[0];
-			highRpm = at[1];
-			fadeFrom = at[2];
-			fadeTo = at[3];
 			looping = true;
 			delay = 0;
 			// it carries 32 blocks

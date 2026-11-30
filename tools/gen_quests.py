@@ -1131,22 +1131,19 @@ c.q('chassis', 2, 0, 'Chassis', "The frame it's built on", [
 	"A steel ladder frame with its gearbox and shafts already in. Set it down where the car will stand: "
 	"everything else is fitted on the spot.",
 ], [item('mcremix:offroader_chassis')], deps=['steel:steel'])
-c.q('engine', 2, 1, 'Off-Roader Engine', 'A diesel under the hood', [
-	"A small diesel engine with a battery to start it. It runs on diesel or, weaker, kerosene.",
-], [item('mcremix:offroader_engine')], deps=['crude_oil:engine', 'dyes:lead_acid'])
-c.q('v6', 1, 1, 'Off-Roader V6', 'Pistons in plain sight', [
-	"The gasoline engine's V6 in place of the diesel: quicker off the line, about 160 km/h flat out, and thirstier. "
-	"It runs on gasoline or, weaker, naphtha.",
-	"It sits down in the hood, so you can watch the pistons go and still see the road.",
-], [item('mcremix:offroader_gasoline_engine')], deps=['engine', 'crude_oil:gasoline_engine'], optional=True)
+c.q('engine', 2, 1, 'Under the Hood', 'Pistons in plain sight', [
+	"The car takes a Gasoline Engine as it is. Diesels need not apply.",
+	"It sits down in the hood, so you can watch the pistons go and still see the road. About 160 km/h flat out, on "
+	"gasoline or, weaker, naphtha.",
+], [item('mcremix:gasoline_engine')], deps=['crude_oil:gasoline_engine'])
 c.q('body', 2, 2, 'Body', 'Brass, andesite and an awning', [
 	"Andesite casing round a plank deck, a brass hood with a cog on top and an awning over the lot. The seats are "
 	"Create's, fitted by hand, four at most.",
 	"Dye colours the awning, or lay a banner over it, patterns and all.",
 ], [item('mcremix:offroader_body')], deps=['turning:brass'])
 c.q('drive', 3, 0, 'Off-Roader', 'Built where it stands', [
-	"Set the chassis down, then click on four wheels, the engine, the body and a seat or four. Pour in diesel "
-	"and climb in.",
+	"Set the chassis down, then click on four wheels, a Gasoline Engine, the body and a seat or four. Pour in "
+	"gasoline and climb in.",
 	"It drives as a real one does: it leans into corners, slides on ice and crawls up hills a block at a time. "
 	"Hit something hard and you'll feel it, and so will any mob in the way.",
 	"@Ponder: any part of the car.",

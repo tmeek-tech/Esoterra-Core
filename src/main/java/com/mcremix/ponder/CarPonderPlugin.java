@@ -4,6 +4,7 @@ import com.mcremix.McRemix;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModFluids;
+import com.mcremix.registry.ModOil;
 import com.tterrag.registrate.util.entry.ItemProviderEntry;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 
@@ -21,7 +22,8 @@ public class CarPonderPlugin implements PonderPlugin {
 	@Override
 	public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
 		PonderSceneRegistrationHelper<ItemProviderEntry<?>> entries = helper.withKeyFunction(RegistryEntry::getId);
-		entries.forComponents(ModCar.CHASSIS, ModCar.WHEEL, ModCar.ENGINE, ModCar.GASOLINE_ENGINE, ModCar.BODY)
+		// the Gasoline Engine too: it is the car's engine (0.66.0), as well as one that turns shafts
+		entries.forComponents(ModCar.CHASSIS, ModCar.WHEEL, ModOil.GASOLINE_ENGINE, ModCar.BODY)
 			.addStoryBoard("offroader/build", CarScenes::build);
 		entries.forComponents(ModCar.TREE_TAP, ModFluids.chemical(Chemical.LATEX).bucket(), ModCar.RAW_RUBBER)
 			.addStoryBoard("tree_tap/intro", CarScenes::treeTap);
