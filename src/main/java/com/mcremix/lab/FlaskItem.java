@@ -9,10 +9,12 @@ import javax.annotation.Nullable;
 
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.FluidHeat;
+import com.mcremix.fluids.WildWater;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.registry.ModItems;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -21,16 +23,28 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -51,16 +65,24 @@ import net.minecraftforge.fluids.capability.IFluidHandlerItem;
  * glass, a basin, a tank or anything else that holds fluids, a flask holding something pours in what fits; if nothing
  * fits, or it holds nothing, it takes up to its fill: from a cow receiver, the cut in the flask on the side clicked,
  * whole; from other glassware, what a bucket would, in the same order. Create's spouts fill it and item drains empty it.
- * It is lab glass: no gas, nothing past Hot, and it neither scoops from the world nor pours into it. Sneak and use it on
- * nothing that holds fluids to tip it out. Holding something, it stacks no more than a bucket does.
+ * Empty, it scoops a source of a liquid up out of the world, a bucket of it, as a bucket does (Taran, 2026-11-30); it
+ * never pours into the world. It is lab glass: no gas, nothing past Hot. Clicked onto an empty lab bench it stands in it,
+ * holding what it holds ({@link FlaskBlock}), and an empty hand lifts it back out. Sneak and use it on nothing that holds
+ * fluids to tip it out. Holding something, it stacks no more than a bucket does.
  */
-public class FlaskItem extends Item {
+public class FlaskItem extends BlockItem {
 	public static final int CAPACITY = 1000;
 	public static final int STACK = 16;
 	private static final String FLUID = "Fluid";
 
-	public FlaskItem(Properties properties) {
-		super(properties.stacksTo(STACK));
+	public FlaskItem(Block block, Properties properties) {
+		super(block, properties.stacksTo(STACK));
+	}
+
+	/** Named as the item it was before it stood in benches, not as its block. */
+	@Override
+	public String getDescriptionId() {
+		return getOrCreateDescriptionId();
 	}
 
 	/** What a flask holds, or nothing. */
@@ -155,17 +177,38 @@ public class FlaskItem extends Item {
 
 	/**
 	 * Used on anything holding fluids that did not take it itself, or sneaking on lab glass: it pours or takes through
-	 * the side clicked, as a pipe there would. Nothing it can do there tips it out: that takes nothing in reach.
+	 * the side clicked, as a pipe there would. Nothing it can do there tips it out: that takes nothing in reach. Clicked
+	 * onto an empty lab bench, it goes into it; on anything else it passes, so an empty one can scoop up the water the
+	 * click went through ({@link #use}).
 	 */
 	@Override
 	public InteractionResult useOn(UseOnContext context) {
 		Player player = context.getPlayer();
 		Optional<IFluidHandler> target = target(context);
-		if (player == null || target.isEmpty())
+		if (target.isEmpty())
+			return intoBench(context) ? super.useOn(context) : InteractionResult.PASS;
+		if (player == null)
 			return InteractionResult.PASS;
 		if (context.getLevel().isClientSide)
 			return InteractionResult.SUCCESS;
 		return pourOrTake(player, context.getHand(), target.get()) ? InteractionResult.CONSUME : InteractionResult.FAIL;
+	}
+
+	/** Whether a flask used here goes into an empty lab bench: the one clicked, or the one off the side clicked. */
+	private static boolean intoBench(UseOnContext context) {
+		BlockPos at = new BlockPlaceContext(context).getClickedPos();
+		return context.getLevel().getBlockState(at).getBlock() instanceof LabBenchBlock;
+	}
+
+	/** Set into a bench, it holds what the flask held. */
+	@Override
+	protected boolean updateCustomBlockEntityTag(BlockPos pos, Level level, @Nullable Player player, ItemStack stack,
+		BlockState state) {
+		FluidStack fluid = contents(stack);
+		if (fluid.isEmpty() || !(level.getBlockEntity(pos) instanceof FlaskBlockEntity flask))
+			return false;
+		flask.setFluid(fluid);
+		return true;
 	}
 
 	/** What holds fluids through the side clicked, if anything does. */
@@ -175,11 +218,16 @@ public class FlaskItem extends Item {
 			: be.getCapability(ForgeCapabilities.FLUID_HANDLER, context.getClickedFace()).resolve();
 	}
 
-	/** Sneaking, used on nothing that holds fluids: it is tipped out, splashing at the player's feet. */
+	/**
+	 * Used on nothing that holds fluids: empty, it scoops up the liquid it is pointed at; sneaking, a flask holding
+	 * something is tipped out, splashing at the player's feet.
+	 */
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
-		if (!player.isShiftKeyDown() || contents(stack).isEmpty())
+		if (contents(stack).isEmpty())
+			return scoop(level, player, hand, stack);
+		if (!player.isShiftKeyDown())
 			return InteractionResultHolder.pass(stack);
 		if (level instanceof ServerLevel server) {
 			Vec3 at = player.getEyePosition().add(player.getLookAngle().scale(0.6)).subtract(0, 0.4, 0);
@@ -189,6 +237,38 @@ public class FlaskItem extends Item {
 				setContents(stack, FluidStack.EMPTY);
 		}
 		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+	}
+
+	/**
+	 * An empty flask, one off its stack, scoops up a source of liquid it is pointed at, a bucket of it, as a bucket does
+	 * (Taran, 2026-11-30: "Flasks should also be able to pick up fluids like a bucket"): water out of a waterlogged block
+	 * too, salt water from the sea and cold water where it snows ({@link WildWater}), lava, which is Hot, and nothing a
+	 * flask doesn't hold, as molten metal.
+	 */
+	private InteractionResultHolder<ItemStack> scoop(Level level, Player player, InteractionHand hand, ItemStack stack) {
+		BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+		if (hit.getType() != HitResult.Type.BLOCK)
+			return InteractionResultHolder.pass(stack);
+		BlockPos pos = hit.getBlockPos();
+		Direction side = hit.getDirection();
+		BlockState state = level.getBlockState(pos);
+		FluidState source = level.getFluidState(pos);
+		// a liquid with no bucket of its own would be taken away with nothing to show for it
+		if (!source.isSource() || source.getType().getBucket() == Items.AIR
+			|| !(state.getBlock() instanceof BucketPickup pickup))
+			return InteractionResultHolder.pass(stack);
+		FluidStack fluid = WildWater.drawn(level, pos, new FluidStack(source.getType(), CAPACITY));
+		if (!takes(fluid))
+			return InteractionResultHolder.pass(stack);
+		if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos.relative(side), side, stack))
+			return InteractionResultHolder.fail(stack);
+		if (pickup.pickupBlock(level, pos, state).isEmpty())
+			return InteractionResultHolder.pass(stack);
+		pickup.getPickupSound(state).ifPresent(sound -> player.playSound(sound, 1, 1));
+		player.awardStat(Stats.ITEM_USED.get(this));
+		level.gameEvent(player, GameEvent.FLUID_PICKUP, pos);
+		return InteractionResultHolder.sidedSuccess(ItemUtils.createFilledResult(stack, player, of(fluid)),
+			level.isClientSide);
 	}
 
 	// ------------------------------------------------------------------------------------------------ as a container

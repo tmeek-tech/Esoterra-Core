@@ -3,6 +3,8 @@ package com.mcremix.ponder;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.lab.CowReceiverBlock;
 import com.mcremix.lab.CowReceiverBlockEntity;
+import com.mcremix.lab.FlaskBlockEntity;
+import com.mcremix.lab.FlaskItem;
 import com.mcremix.lab.HotTubeBlockEntity;
 import com.mcremix.lab.LabBenchBlock;
 import com.mcremix.lab.LabGlassBlock;
@@ -301,6 +303,20 @@ public class LabScenes {
 			.pointAt(util.vector().blockSurface(upper, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(100);
+
+		FluidStack spirit = Chemical.WOOD_SPIRIT.stack(600);
+		scene.overlay().showControls(util.vector().blockSurface(lower, Direction.WEST), Pointing.LEFT, 30)
+			.rightClick().withItem(FlaskItem.of(spirit));
+		scene.idle(10);
+		scene.world().setBlock(lower, ModBlocks.FLASK.getDefaultState().setValue(LabGlassBlock.BENCH, true), false);
+		scene.world().modifyBlockEntityNBT(util.select().position(lower), FlaskBlockEntity.class,
+			nbt -> nbt.put("In0", spirit.writeToNBT(new CompoundTag())));
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("A flask goes in too, liquid and all")
+			.pointAt(util.vector().blockSurface(lower, Direction.WEST))
+			.placeNearTarget();
+		scene.idle(90);
 		scene.markAsFinished();
 	}
 

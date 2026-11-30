@@ -127,12 +127,22 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 	protected ItemStack whole(BlockState state, Level level, BlockPos pos) {
 		ItemStack item = new ItemStack(asItem());
 		if (level.getBlockEntity(pos) instanceof KeepsContents piece) {
-			CompoundTag kept = piece.kept();
-			if (kept != null)
-				LabGlassItem.keep(item, kept, state);
+			keepIn(item, state, piece);
 			piece.goesWhole();
 		}
 		return item;
+	}
+
+	/**
+	 * Puts what {@code piece} holds into {@code item}, its item come away whole, and says whether it held anything: as
+	 * its save ({@link LabGlassItem#keep}), unless a piece keeps it otherwise (a hand flask, as a flask holds it).
+	 */
+	protected boolean keepIn(ItemStack item, BlockState state, KeepsContents piece) {
+		CompoundTag kept = piece.kept();
+		if (kept == null)
+			return false;
+		LabGlassItem.keep(item, kept, state);
+		return true;
 	}
 
 	/** What it holds, to spill when it shatters. */
@@ -187,7 +197,7 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 
 	/**
 	 * Its loot table gives its item only to Silk Touch, and never for a cracked piece, and a bench under it drops as a
-	 * bench. Its item, if it drops, holds what it held ({@link LabGlassItem#keep}).
+	 * bench. Its item, if it drops, holds what it held ({@link #keepIn}).
 	 */
 	@Override
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
@@ -195,13 +205,10 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 		BlockEntity be = params.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
 		if (!(be instanceof KeepsContents piece) || LabGlass.cracked(state))
 			return drops;
-		CompoundTag kept = piece.kept();
-		if (kept == null)
-			return drops;
 		for (ItemStack drop : drops)
 			if (drop.is(asItem())) {
-				LabGlassItem.keep(drop, kept, state);
-				piece.goesWhole();
+				if (keepIn(drop, state, piece))
+					piece.goesWhole();
 				break;
 			}
 		return drops;

@@ -291,11 +291,41 @@
     {
       "when": {
         "shape": "still",
-        "facing": "north|east|south|west",
+        "facing": "north",
         "bench": "true"
       },
       "apply": {
-        "model": "mcremix:block/lab_bench/coil_condenser_still"
+        "model": "mcremix:block/lab_bench/coil_condenser_still_north"
+      }
+    },
+    {
+      "when": {
+        "shape": "still",
+        "facing": "east",
+        "bench": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/coil_condenser_still_east"
+      }
+    },
+    {
+      "when": {
+        "shape": "still",
+        "facing": "south",
+        "bench": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/coil_condenser_still_south"
+      }
+    },
+    {
+      "when": {
+        "shape": "still",
+        "facing": "west",
+        "bench": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/coil_condenser_still_west"
       }
     },
     {

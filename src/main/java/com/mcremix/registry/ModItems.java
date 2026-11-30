@@ -71,8 +71,11 @@ public class ModItems {
 	public static final ItemEntry<Item> NAPHTHALENE = REGISTRATE.item("naphthalene", Item::new)
 		.register();
 
-	/** A stoppered glass flask that carries up to a bucket of one liquid, any amount of it, from glass to glass. */
-	public static final ItemEntry<FlaskItem> FLASK = REGISTRATE.item("flask", FlaskItem::new)
+	/**
+	 * A stoppered glass flask that carries up to a bucket of one liquid, any amount of it, from glass to glass, and
+	 * stands in a lab bench as its block (ModBlocks.FLASK).
+	 */
+	public static final ItemEntry<FlaskItem> FLASK = REGISTRATE.item("flask", p -> new FlaskItem(ModBlocks.FLASK.get(), p))
 		.register();
 
 	/**
