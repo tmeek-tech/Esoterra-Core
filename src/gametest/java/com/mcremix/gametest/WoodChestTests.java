@@ -69,7 +69,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * A chest, a trapped chest and a crafting table in every wood (0.66.0): each wood's own planks make its own, oak's and
+ * A chest, a trapped chest and a crafting table in every wood (0.67.0): each wood's own planks make its own, oak's and
  * mixed planks vanilla's, and each works in every way vanilla's does.
  */
 @GameTestHolder(McRemix.ID)

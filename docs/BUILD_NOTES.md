@@ -7464,3 +7464,78 @@ glance; walls and a floor of the new blocks showed their four looks with no grid
 random ticks sped up, steel and titanium blocks beside water weathered one stage while their waxed twins and the dry
 walls and floor stayed as they were. A lone spectator ticks nothing nearby, so the first try, made in spectator mode,
 changed nothing; with a creative player there it worked at once.
+
+## 100. Octagonal engine wheels, the off-roader on the Gasoline Engine, and its items drawn new (0.66.0)
+
+Taran on 2026-11-30 at 17:11 UTC: "Can you make the round shapes on both engines into octogons?"; at 17:24 UTC: "Can
+you make the off-roader take a gasoline engine rather than adding its own? It would take a gasoline engine and not
+accept a diesel engine."; and at 17:28 UTC: "Can you make high quality textures for all the items related to
+off-roaders?" Read as: every wheel on the V6 and the diesel is an octagon; the car's engine is the Gasoline Engine block
+itself, clicked on as any part is, and a Diesel Engine is turned away with a message; and the car's chassis, wheel,
+body, tyre, raw rubber, rubber and tree tap items are drawn again by hand. Built on main at 0.62.1 (first claimed as
+0.62.2), merged with main at 0.63.0 and numbered 0.66.0, since other threads hold 0.64.0 and 0.65.0.
+
+**Octagons** (`tools/gen_gasoline.py` `wheel()`, `tools/gen_oil.py`). A wheel's rim was sixteen bars at Minecraft's
+22.5 degree steps; it is eight now, square to the axes or turned 45 degrees, each 2a·tan 22.5° long for an apothem a
+(plus 0.05 px, so the corners close), every other one a tenth of a pixel thinner along the axle as before. On the V6 the
+flywheel (5.95 px to its flats, so its corners pass over the base plate as it turns), the crank's pulley and both cam
+pulleys; on the diesel its big flywheel and the crank's two spoked discs (3.2 px to their flats, so their corners, 3.47
+px out, pass the cylinder's open back at 3.5). An octagon reaches 8% further at its corners than at its flats, so the
+cam pulleys moved out along their banks from 4.5 px to 6.55 (`CAM`, and `EngineParts.V6_CAM`): each pulley's corners
+reach 3.26 px, so the crank's and a cam's never meet as they turn (6.51 against 6.55). The belt stands 0.35 px proud of
+the pulleys' flats, clear of their corners, and is a tenth of a pixel wider than them each side; the cams are the
+crank pulley's width again (they no longer cross its rim, which made them a tenth narrower). The cams' tops stay inside
+the block (15.89 px), and the car's V6, at 0.8 of the size, still fits its hood well (0.394 m to its side against the
+well's 0.40).
+
+**The car's engine** (`OffRoader`, `ModCar`, `EngineSpec`, `Drivetrain`, `CarClient`, `OffRoaderRenderer`). The
+Off-Roader Diesel Engine and Off-Roader V6 items, their Mechanical Crafting recipes, the diesel's numbers
+(`EngineSpec.DIESEL`), its three sounds and its soot are gone. A Gasoline Engine block item clicked on a chassis with no
+body goes in as the car's engine (one from the stack), and the wrench gives the block back; a Diesel Engine clicked on
+says "A diesel won't fit: it takes a Gasoline Engine" and stays in the hand. The car is always the V6
+(`EngineSpec.GASOLINE`, 700 Nm, about 160 km/h), sat in its hood well, its pistons pumping, its exhaust popping off the
+throttle high in the revs; its tank takes gasoline or naphtha, engine in or not, and turns diesel and kerosene away
+("Its V6 runs on gasoline or naphtha"). A car with a body and no engine has the hood closed. The `GASOLINE` part bit and
+the saved `FuelKind` are gone: a car saved with the diesel in loads with the V6 (test worlds only, so not worked round).
+
+**Items drawn new** (`tools/gen_car_items.py`, called by `tools/gen_car.py`). Each item is sixteen rows of letters, one
+a pixel, and a palette, as the ore items are, with the light from the top left. The
+chassis side on: its steel ladder frame, the far rail behind the near one, red coil springs over the hubs, the andesite
+transfer case between them and a red tow hook on its nose. The wheel a two-block tyre, its knobbly tread round the
+edge, on a cream rim with four nuts round a steel hub; the tyre the same alone. The body the rover side on, nose left:
+the brass hood with its lamp and the cog on top, andesite sides round plank panels, two seats, the striped awning on
+brass poles and the copper stack. Raw rubber a pale slab of set latex ribbed where the rollers pressed it; rubber a
+cured roll, its spiral end toward you; the tree tap a copper spile with a brass collar and a drop of latex at its lip.
+The colours are the car's own and Create's (the frame's steel, cream rims, red springs, brass, andesite casing,
+planks, copper and the awning's factory red). Each outline pixel takes the colour beside it, darkened as section 99's
+ore items are: to 0.45 of its lightness on the top and left, 0.36 on the bottom and right, 0.5 in a crevice inside,
+never below luma 22; so the body's outline is dark brass under the hood and dark red round the awning. Measured as
+section 99 measures (the outline's median and the darkest inner pixel, each over the inner mean): wheel 0.31 and 0.48,
+tyre 0.39 and 0.62, chassis 0.43 and 0.46, body 0.37 and 0.46, raw rubber 0.34 and 0.69, rubber 0.47 and 0.56, tree
+tap 0.37 and 0.47 (its spout's dark inside lifted to keep it over 0.45); vanilla's raw iron is 0.33 and 0.48. The old
+pictures, drawn in code with circles and fills, are gone from `tools/gen_car.py`; the tree tap's block texture is as
+it was.
+
+**Ponder, quests and text.** The off-roader's build scene shows a Gasoline Engine clicked in ("A Gasoline Engine drops
+in next, while there's no body in the way. A diesel won't fit") and gasoline poured in; the Gasoline Engine is among
+the car's Ponder components, and its tooltip gains "In an off-roader". The quests Off-Roader Engine and Off-Roader V6
+become one, Under the Hood, asking for a Gasoline Engine ("Diesels need not apply"): 173 quests.
+
+**Tests.** `CarTests.itTakesAGasolineEngineAndRunsOnGasoline` (in place of `theV6TakesGasolineAndTheDieselLetsItOut`):
+the block goes in and the car runs on the V6's numbers; diesel and kerosene are refused with a message, engine in or
+not; the wrench gives the block back and the gasoline stays, saved and loaded; and the two old recipes are gone.
+`partsGoOnInTheirOrder` now clicks a diesel first (refused, with its message), then the Gasoline Engine, and
+`itTakesGasolineByTheBucketAndOpensItsBoot` replaces the diesel bucket test. On the final tree, merged with main up to 0.65.0, in fresh test worlds: 683 of 683 plain, 690 of 690 with
+`-Pcompanions` and 683 of 683 with `-Pquests` (173 quests), as 0.65.0 had them; merged up to 0.63.0, 680 of 680 plain.
+
+**Checked in game.** A dev server driven over RCON and a client joined to it, 1280x720. Four V6s, one facing each way,
+keyed by redstone, and four diesels cranked by creative motors taken away once they caught, all running: every
+flywheel, pulley and crank disc an octagon, turning in place, the cam pulleys on the belt. A diesel clicked on a bare
+chassis on its wheels stayed in the hand with "A diesel won't fit: it takes a Gasoline Engine" over the hotbar, and a
+Gasoline Engine went in, the V6 standing in its place with its radiator before it; on the whole car it sits in its
+hood well with the octagonal cam pulleys to the front. In the inventory the new items sit among Create's belt, alloy,
+brass sheet, propeller and mechanism and vanilla's minecart, saddle, leather and chain without standing out.
+`tools/check_zfight.py`: 0 fights. Pictures in `builds/screenshots/0.66.0`.
+
+Known gaps: the latex bucket is Forge's tinted bucket, as every fluid's is; the car's engine sounds were checked as
+files only, not by ear.

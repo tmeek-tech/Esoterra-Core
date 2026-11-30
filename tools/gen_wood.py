@@ -1,5 +1,5 @@
 """
-A chest, a trapped chest and a crafting table in every wood (0.66.0, Taran's ask of 2026-11-30: "Can you add chests and
+A chest, a trapped chest and a crafting table in every wood (0.67.0, Taran's ask of 2026-11-30: "Can you add chests and
 crafting tables in every wood type?", and on the card, trapped chests too; barrels stay vanilla's). Vanilla's are the
 oak ones, so the other ten woods each get their own, read from WoodSpecies.java so the Java stays the one list.
 gen_assets.py calls run() after gen_flasks, passing itself; this file adds to the lang and tag files written before it
