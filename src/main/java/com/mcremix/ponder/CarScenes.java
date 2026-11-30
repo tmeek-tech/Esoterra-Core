@@ -2,6 +2,9 @@ package com.mcremix.ponder;
 
 import com.mcremix.car.OffRoader;
 import com.mcremix.fluids.Chemical;
+import com.mcremix.heat.HeatLevel;
+import com.mcremix.kiln.SteelFurnaceFuels;
+import com.mcremix.pressurizer.PressurizerBlockEntity;
 import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModOil;
@@ -30,10 +33,10 @@ import net.minecraftforge.fluids.FluidStack;
 
 /**
  * Ponder scenes for the off-roader (0.48.0): building one where it stands, down to dyeing its awning or laying a banner
- * over it (0.52.1), and tapping jungle trees for the latex its tyres are made of. The car is an entity, so nothing
- * simulates it here: {@link OffRoader#forPonder} shows the parts fitted so far, and it is rolled forward by hand. The
- * schematics are tools/gen_car.py's; the camera looks from the north-west, so the car faces north with its driver's
- * side, the west, to the viewer.
+ * over it (0.52.1), tapping jungle trees for the latex its tyres are made of, and (0.71.0) making their rubber from
+ * ethanol instead. The car is an entity, so nothing simulates it here: {@link OffRoader#forPonder} shows the parts
+ * fitted so far, and it is rolled forward by hand. The schematics are tools/gen_car.py's and gen_rubber.py's; the
+ * camera looks from the north-west, so the car faces north with its driver's side, the west, to the viewer.
  */
 public class CarScenes {
 	/** The car's middle, on the plate; it faces north. */
@@ -266,6 +269,89 @@ public class CarScenes {
 			.pointAt(util.vector().topOf(basin))
 			.placeNearTarget();
 		scene.idle(90);
+		scene.markAsFinished();
+	}
+
+	/**
+	 * Synthetic rubber (0.71.0): ethanol over the zinc catalyst in a Hot Steel Furnace (cracking naphtha gives off a
+	 * little butadiene too), its butadiene piped up and over into a Pressurizer with a touch of molten sodium piped in
+	 * beside it, and the polybutadiene that comes of it cured as raw rubber is: rubber/synthetic. Only the server works
+	 * either machine, so the scene sets what each is doing.
+	 */
+	public static void synthetic(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("synthetic_rubber", "Making rubber from ethanol");
+		scene.configureBasePlate(0, 0, 5);
+		Scenery.showPlate(scene, util, "rubber/synthetic");
+		scene.idle(10);
+
+		BlockPos furnace = util.grid().at(1, 1, 2);
+		BlockPos pressurizer = util.grid().at(3, 1, 2);
+		BlockPos vessel = pressurizer.above();
+		Vec3 chamber = util.vector().blockSurface(furnace, Direction.NORTH).add(0, 0.2, 0);
+		Vec3 side = util.vector().blockSurface(vessel, Direction.NORTH);
+
+		scene.world().showSection(util.select().position(furnace), Direction.DOWN);
+		scene.idle(10);
+		scene.world().showSection(util.select().fromTo(0, 1, 2, 0, 1, 3), Direction.EAST);
+		scene.idle(15);
+		scene.overlay().showControls(chamber, Pointing.DOWN, 40).rightClick().withItem(ModCar.ZINC_CATALYST.asStack());
+		scene.idle(10);
+		HeatScenes.setKiln(scene, util, furnace, new ItemStack[] { ModCar.ZINC_CATALYST.asStack(4), ItemStack.EMPTY,
+			ItemStack.EMPTY, ItemStack.EMPTY }, ItemStack.EMPTY, ItemStack.EMPTY, HeatLevel.HOT, false);
+		SteelFurnaceScenes.setSteelFurnace(scene, util, furnace, true, HeatLevel.HOT,
+			SteelFurnaceFuels.of(Chemical.ETHANOL.stack(1)), 1, null);
+		scene.overlay().showText(120)
+			.attachKeyFrame()
+			.text("With a Zinc Catalyst in its chamber, a Hot Steel Furnace turns ethanol into butadiene and hydrogen. Over alumina it'd be ethylene: the catalyst picks the job")
+			.pointAt(chamber)
+			.placeNearTarget();
+		scene.idle(130);
+		scene.overlay().showText(70)
+			.text("Cracking naphtha gives off a little butadiene too, into the furnace's byproduct tank")
+			.pointAt(util.vector().topOf(furnace))
+			.placeNearTarget();
+		scene.idle(80);
+
+		scene.world().showSection(util.select().fromTo(1, 2, 2, 2, 2, 2), Direction.DOWN);
+		scene.idle(10);
+		scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 2, 2), Direction.DOWN);
+		scene.idle(10);
+		scene.world().showSection(util.select().position(2, 1, 2), Direction.SOUTH);
+		scene.idle(10);
+		scene.world().setKineticSpeed(util.select().fromTo(2, 1, 2, 3, 1, 2), 256);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("Pipe the butadiene into a Pressurizer turning 256 RPM or faster. It needs no heat")
+			.pointAt(util.vector().blockSurface(vessel, Direction.WEST))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.world().showSection(util.select().fromTo(4, 1, 2, 4, 2, 2), Direction.DOWN);
+		scene.idle(15);
+		scene.world().modifyBlockEntityNBT(util.select().position(pressurizer), PressurizerBlockEntity.class,
+			nbt -> nbt.putString("Job", PressurizerBlockEntity.Job.WORKING.name()));
+		scene.overlay().showControls(side, Pointing.LEFT, 50).withItem(ModCar.POLYBUTADIENE.asStack());
+		scene.overlay().showText(110)
+			.attachKeyFrame()
+			.text("A touch of molten sodium piped in beside it sets the butadiene into Polybutadiene: Buna, from BUtadiene and NAtrium")
+			.pointAt(util.vector().blockSurface(util.grid().at(4, 2, 2), Direction.NORTH));
+		scene.idle(120);
+
+		scene.overlay().showText(100)
+			.colored(PonderPalette.GREEN)
+			.text("Cure it hot with sulfur, as you would Raw Rubber. Out comes the same Rubber, for the same tyres")
+			.pointAt(side)
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("Butadiene is heavier than air: let loose, it pools low and flashes at a flame")
+			.pointAt(util.vector().topOf(util.grid().at(2, 2, 2)))
+			.placeNearTarget();
+		scene.idle(110);
 		scene.markAsFinished();
 	}
 

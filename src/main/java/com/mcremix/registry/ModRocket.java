@@ -3,8 +3,7 @@ package com.mcremix.registry;
 import static com.mcremix.McRemix.REGISTRATE;
 
 import com.mcremix.McRemix;
-import com.mcremix.assembly.SectionCoreBlock;
-import com.mcremix.assembly.SectionCoreItem;
+import com.mcremix.assembly.BlueprintIcon;
 import com.mcremix.rocket.LaunchPadBlock;
 import com.mcremix.rocket.LaunchPadBlockEntity;
 import com.mcremix.rocket.RocketCargoBlock;
@@ -17,9 +16,8 @@ import com.mcremix.rocket.RocketNoseBlock;
 import com.mcremix.rocket.RocketNoseBlockEntity;
 import com.mcremix.rocket.RocketPartBlockEntity;
 import com.mcremix.rocket.RocketSeat;
-import com.mcremix.rocket.RocketEngineCoreBlock;
 import com.mcremix.rocket.RocketSection;
-import com.mcremix.rocket.RocketSection.Kind;
+import com.mcremix.rocket.RocketSectionItem;
 import com.mcremix.rocket.RocketTankBlock;
 import com.mcremix.rocket.RocketTankBlockEntity;
 import com.simibubi.create.api.contraption.ContraptionType;
@@ -47,9 +45,9 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * The rocket (0.46.0, the rocket-and-moon design; stacked sections since 0.47.0): its launch pad and sections, the
- * contraption type it flies as, the entity that flies it and the seats in its nose. Models, textures, recipes and text
- * come from tools/gen_rocket.py.
+ * The rocket (0.46.0, the rocket-and-moon design; stacked sections since 0.47.0): its launch pad (formed from ordinary
+ * blocks since 0.70.0) and sections, the contraption type it flies as, the entity that flies it and the seats in its
+ * nose. Models, textures, recipes and text come from tools/gen_rocket.py.
  */
 public class ModRocket {
 	private static final DeferredRegister<ContraptionType> CONTRAPTION_TYPES = DeferredRegister
@@ -58,10 +56,17 @@ public class ModRocket {
 	public static final RegistryObject<ContraptionType> CONTRAPTION = CONTRAPTION_TYPES.register("rocket",
 		() -> new ContraptionType(RocketContraption::new));
 
-	/** A steel deck with fuel lines through it. */
-	public static final BlockEntry<LaunchPadBlock> LAUNCH_PAD = section("launch_pad", LaunchPadBlock::new,
+	/**
+	 * A steel deck with fuel lines through it, formed from steel casing round andesite bars since 0.70.0, so it has no
+	 * item of its own.
+	 */
+	public static final BlockEntry<LaunchPadBlock> LAUNCH_PAD = sectionBlock("launch_pad", LaunchPadBlock::new,
 		() -> Blocks.IRON_BLOCK, MapColor.METAL, SoundType.NETHERITE_BLOCK)
 		.register();
+
+	/** What the pad is shown as in JEI, Ponder and the quests (0.70.0): nothing makes it or sets it down. */
+	public static final ItemEntry<BlueprintIcon> LAUNCH_PAD_ITEM = ModAssembly.icon("launch_pad", () -> RocketSection.PAD,
+		LAUNCH_PAD);
 
 	/** One big engine in a body standing on four fins; Blazing hot while it burns. */
 	public static final BlockEntry<RocketEngineBlock> ROCKET_ENGINE = section("rocket_engine", RocketEngineBlock::new,
@@ -94,43 +99,6 @@ public class ModRocket {
 	public static final BlockEntry<RocketNoseBlock> NOSE = section("rocket_nose", RocketNoseBlock::new,
 		() -> Blocks.COPPER_BLOCK, MapColor.COLOR_ORANGE, SoundType.COPPER)
 		.register();
-
-	/**
-	 * Each section's core, set down by the section's item before its hull is built round it (0.63.0); the items keep the
-	 * sections' names. The engine's keeps crumpled legs.
-	 */
-	public static final BlockEntry<SectionCoreBlock> LAUNCH_PAD_CORE = core(Kind.PAD, "launch_pad", LAUNCH_PAD,
-		MapColor.METAL, SoundType.NETHERITE_BLOCK);
-	public static final ItemEntry<SectionCoreItem> LAUNCH_PAD_ITEM = Cores.item("launch_pad", LAUNCH_PAD_CORE,
-		LAUNCH_PAD);
-	public static final BlockEntry<RocketEngineCoreBlock> ENGINE_CORE = Cores.core("rocket_engine",
-		p -> new RocketEngineCoreBlock(p, () -> RocketSection.blueprint(Kind.ENGINE), ROCKET_ENGINE),
-		MapColor.COLOR_ORANGE, SoundType.COPPER);
-	public static final ItemEntry<SectionCoreItem> ENGINE_ITEM = Cores.item("rocket_engine", ENGINE_CORE,
-		ROCKET_ENGINE);
-	public static final BlockEntry<SectionCoreBlock> KEROSENE_TANK_CORE = core(Kind.KEROSENE_TANK,
-		"rocket_kerosene_tank", KEROSENE_TANK, MapColor.COLOR_ORANGE, SoundType.COPPER);
-	public static final ItemEntry<SectionCoreItem> KEROSENE_TANK_ITEM = Cores.item("rocket_kerosene_tank",
-		KEROSENE_TANK_CORE, KEROSENE_TANK);
-	public static final BlockEntry<SectionCoreBlock> OXYGEN_TANK_CORE = core(Kind.OXYGEN_TANK, "rocket_oxygen_tank",
-		OXYGEN_TANK, MapColor.COLOR_ORANGE, SoundType.COPPER);
-	public static final ItemEntry<SectionCoreItem> OXYGEN_TANK_ITEM = Cores.item("rocket_oxygen_tank",
-		OXYGEN_TANK_CORE, OXYGEN_TANK);
-	public static final BlockEntry<SectionCoreBlock> HYDROGEN_TANK_CORE = core(Kind.HYDROGEN_TANK,
-		"rocket_hydrogen_tank", HYDROGEN_TANK, MapColor.TERRACOTTA_WHITE, SoundType.WOOL);
-	public static final ItemEntry<SectionCoreItem> HYDROGEN_TANK_ITEM = Cores.item("rocket_hydrogen_tank",
-		HYDROGEN_TANK_CORE, HYDROGEN_TANK);
-	public static final BlockEntry<SectionCoreBlock> DECOUPLER_CORE = core(Kind.DECOUPLER, "rocket_decoupler",
-		DECOUPLER, MapColor.METAL, SoundType.NETHERITE_BLOCK);
-	public static final ItemEntry<SectionCoreItem> DECOUPLER_ITEM = Cores.item("rocket_decoupler", DECOUPLER_CORE,
-		DECOUPLER);
-	public static final BlockEntry<SectionCoreBlock> CARGO_HOLD_CORE = core(Kind.CARGO, "rocket_cargo_hold",
-		CARGO_HOLD, MapColor.COLOR_BLUE, SoundType.NETHERITE_BLOCK);
-	public static final ItemEntry<SectionCoreItem> CARGO_HOLD_ITEM = Cores.item("rocket_cargo_hold", CARGO_HOLD_CORE,
-		CARGO_HOLD);
-	public static final BlockEntry<SectionCoreBlock> NOSE_CORE = core(Kind.NOSE, "rocket_nose", NOSE,
-		MapColor.COLOR_ORANGE, SoundType.COPPER);
-	public static final ItemEntry<SectionCoreItem> NOSE_ITEM = Cores.item("rocket_nose", NOSE_CORE, NOSE);
 
 	public static final BlockEntityEntry<LaunchPadBlockEntity> PAD_BE = REGISTRATE
 		.blockEntity("launch_pad", LaunchPadBlockEntity::new)
@@ -190,35 +158,24 @@ public class ModRocket {
 		.register();
 
 	/**
-	 * A section, built round its item: it lets light through, never smothers whoever sits in it, and no piston moves
-	 * part of it. It has no item of its own; its core's item is the section's.
+	 * A section, placed whole by its item: it lets light through, never smothers whoever sits in it, and no piston
+	 * moves part of it.
 	 */
 	private static <B extends Block> BlockBuilder<B, ?> section(String name,
+		NonNullFunction<Block.Properties, B> factory, NonNullSupplier<Block> initial, MapColor colour, SoundType sound) {
+		return sectionBlock(name, factory, initial, colour, sound)
+			.item(RocketSectionItem::new)
+			.build();
+	}
+
+	/** A section's block, with no item. */
+	private static <B extends Block> BlockBuilder<B, ?> sectionBlock(String name,
 		NonNullFunction<Block.Properties, B> factory, NonNullSupplier<Block> initial, MapColor colour, SoundType sound) {
 		return REGISTRATE.block(name, factory)
 			.initialProperties(initial)
 			.properties(p -> p.mapColor(colour).sound(sound).noOcclusion().requiresCorrectToolForDrops()
 				.strength(5f, 6f).pushReaction(PushReaction.BLOCK).isSuffocating((s, l, pos) -> false)
 				.isViewBlocking((s, l, pos) -> false));
-	}
-
-	private static BlockEntry<SectionCoreBlock> core(Kind kind, String name, NonNullSupplier<? extends Block> section,
-		MapColor colour, SoundType sound) {
-		return Cores.core(name, () -> RocketSection.blueprint(kind), section, colour, sound);
-	}
-
-	/** A section's core. */
-	public static BlockEntry<? extends SectionCoreBlock> core(Kind kind) {
-		return switch (kind) {
-			case PAD -> LAUNCH_PAD_CORE;
-			case ENGINE -> ENGINE_CORE;
-			case KEROSENE_TANK -> KEROSENE_TANK_CORE;
-			case OXYGEN_TANK -> OXYGEN_TANK_CORE;
-			case HYDROGEN_TANK -> HYDROGEN_TANK_CORE;
-			case DECOUPLER -> DECOUPLER_CORE;
-			case CARGO -> CARGO_HOLD_CORE;
-			case NOSE -> NOSE_CORE;
-		};
 	}
 
 	public static void register(IEventBus modBus) {

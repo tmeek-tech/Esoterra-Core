@@ -109,9 +109,11 @@ class Chapter:
 		self.quests = []
 		CHAPTERS.append(self)
 
-	def q(self, key, x, y, title, subtitle, desc, tasks, deps=(), icon=None, shape=None, size=None, optional=False):
+	def q(self, key, x, y, title, subtitle, desc, tasks, deps=(), icon=None, shape=None, size=None, optional=False,
+			any_dep=False):
+		"""A quest; with any_dep, any one of its dependencies done opens it (two ways to the same thing, 0.71.0)."""
 		self.quests.append(dict(key=key, x=x, y=y, title=title, subtitle=subtitle, desc=desc, tasks=tasks,
-			deps=list(deps), icon=icon, shape=shape, size=size, optional=optional))
+			deps=list(deps), icon=icon, shape=shape, size=size, optional=optional, any_dep=any_dep))
 
 
 MILESTONE = dict(shape='hexagon', size=1.5)
@@ -361,7 +363,7 @@ c.q('steel_parts', 4, 0, '512 RPM', 'Fast, unbreakable and heavy', [
 c.q('blast_furnace', 2, 1, 'The Blast Furnace', 'Iron by the bucket', [
 	"Blister steel won't keep a steelworks going. A blast furnace smelts ore into molten pig iron for as long as "
 	"you feed it.",
-	"Stack it from sections, each built round its item: a hearth, a bosh, one to four stack rings and a top. "
+	"Build it a section at a time, each from its own blocks: a hearth, a bosh, one to four stack rings and a top. "
 	"Charge ore, coke and flux at the top, blow air into the bosh with an Encased Fan, and light it.",
 	"@Ponder: the blast furnace's hearth.",
 ], [look('mcremix:blast_furnace_hearth[lit=true]', 'Look at a lit Blast Furnace', 'mcremix:blast_furnace_hearth')],
@@ -736,12 +738,12 @@ c.q('sponge', 3, 1, 'Titanium Sponge', 'Chlorine, then sodium', [
 	"Stir it in a vat with molten sodium for titanium sponge and salt. The salt goes round again.",
 ], [item('mcremix:titanium_sponge')], deps=['briquette', 'sodium', 'steel_furnace:blazing'])
 c.q('arc', 3, -1, 'The Arc Furnace', 'An arc over a cooled hearth', [
-	"The Arc Furnace is a Power Grid multiblock, three across and four tall, built a block at a time round its "
-	"item. Three Carbon Electrodes hang from its gantry, and its arc melts nothing until enough power runs "
-	"through it.",
+	"The Arc Furnace is a Power Grid multiblock, three across and four tall, built a block at a time. Three Carbon "
+	"Electrodes hang from its gantry, and its arc melts nothing until enough power runs through it.",
 	"Run dry, it overheats fast, so pipe water into its jacket. All three electrodes burn away as it works.",
 	"@Ponder: the Arc Furnace. JEI: the Arc Furnace tab.",
-], [item('mcremix:arc_furnace')], deps=['electricity:transformer', 'cooling:water_cooler'])
+], [look_tag('#mcremix:arc_furnace', 'Build an Arc Furnace', 'mcremix:arc_furnace')],
+	deps=['electricity:transformer', 'cooling:water_cooler'])
 c.q('titanium', 4, 0, 'Titanium', 'Sponge, melted down', [
 	"The arc melts titanium sponge into ingots. Load it by hand, funnel or arm, and park a depot, belt or chest "
 	"under its spout to catch the pour.",
@@ -831,7 +833,7 @@ c.q('engine', 2, 0, 'The Diesel Engine', 'Crank it to start', [
 ], [item('mcremix:diesel_engine')], deps=['cuts'], **MILESTONE)
 c.q('cracking', 2, -1, 'Cracking Naphtha', 'More ethylene', [
 	"Naphtha and pressurised steam crack in a Steel Furnace at {Searing} into ethylene and fuel gas, and fuel "
-	"gas burns {Blazing}.",
+	"gas burns {Blazing}. A little butadiene comes off too, for synthetic rubber.",
 ], [check()], deps=['cuts', 'steel_furnace:steam', 'steel_furnace:flow'], icon='mcremix:naphtha_bucket',
 	optional=True)
 c.q('reforming', 3, -1, 'Reforming Naphtha', 'Gasoline over alumina', [
@@ -1006,9 +1008,9 @@ c.q('nose', 1, 1, 'Rocket Nose', 'It does the sums', [
 	"weighs too: 10 kg an item.",
 ], [item('mcremix:rocket_nose')], deps=['titanium:wafers'])
 c.q('pad', 2, -1, 'Launch Pad', 'Fuelled from below', [
-	"A steel deck to stack the rocket on. Pipe kerosene and liquid oxygen into its sides and each goes up to its "
-	"own tanks, lowest first.",
-], [item('mcremix:launch_pad')], deps=['steel:steel'])
+	"Steel casing round andesite bars, for the rocket to stand on. Pipe kerosene and liquid oxygen into its sides and "
+	"each goes up to its own tanks, lowest first.",
+], [look('mcremix:launch_pad', 'Build a Launch Pad', 'mcremix:launch_pad')], deps=['steel:steel'])
 c.q('air', 2, 1, 'Bring Air', "There's none up there", [
 	"Create's diving helmet breathes from a backtank on the moon as it does under water, but there's no air to "
 	"top it up from. A Spout fills one with oxygen or air on a depot or belt: a bucket is a full load, fifteen "
@@ -1016,9 +1018,8 @@ c.q('air', 2, 1, 'Bring Air', "There's none up there", [
 	"Nothing burns there either, so bring glowstone or lamps, not torches.",
 ], [check()], deps=['liquid_air:air_column'], icon='create:copper_backtank')
 c.q('launch', 2, 0, 'To the Moon', 'Ten, nine, eight...', [
-	"Build the engine, the tanks and the nose up from the pad, each round its item, fill it up, sit in and start "
-	"the countdown. The rocket climbs until the sky goes black, crosses over and comes down on its engine, over "
-	"the spot it left from.",
+	"Stack the engine, the tanks and the nose on the pad, fill it up, sit in and start the countdown. The rocket "
+	"climbs until the sky goes black, crosses over and comes down on its engine, over the spot it left from.",
 	"Up there you fall six times slower and jump three times as high.",
 	"@Ponder: any part of the rocket.",
 ], [dimension('mcremix:moon', 'Reach the moon', 'mcremix:regolith')],
@@ -1121,10 +1122,19 @@ c.q('tap', 0, 0, 'Tree Tap', 'Jungle trees bleed', [
 	"A millibucket a second, so tap a grove, not a tree.",
 	"@Ponder: the tree tap.",
 ], [item('mcremix:latex_bucket')])
+# synthetic rubber (0.71.0): the tree tap or the chemistry opens Rubber, whichever comes first
+c.q('synthetic', 0, 1, 'Synthetic Rubber', 'No jungle required', [
+	"Ethanol over a Zinc Catalyst, zinc oxide pressed with alumina, comes off a {Hot} Steel Furnace or hot tube as "
+	"butadiene. Over plain alumina it'd be ethylene: the catalyst picks the job. Cracking naphtha gives off a little "
+	"too.",
+	"A Pressurizer squeezes butadiene with a touch of molten sodium into polybutadiene. That's Buna: BUtadiene and "
+	"NAtrium, sodium's old name.",
+	"@Ponder: polybutadiene.",
+], [item('mcremix:polybutadiene')], deps=['steel_furnace:polyethylene', 'titanium:sodium'])
 c.q('rubber', 1, 0, 'Rubber', 'Set, then cured', [
 	"A splash of vinegar sets latex into raw rubber: soft, sticky and no good on a wheel yet. Mixed hot with "
-	"sulfur, it cures tough and springy.",
-], [item('mcremix:rubber')], deps=['tap', 'glass_lab:spirit_cuts', 'dyes:sulfur'])
+	"sulfur, it cures tough and springy. Polybutadiene cures the same way.",
+], [item('mcremix:rubber')], deps=['tap', 'synthetic'], any_dep=True)
 c.q('wheel', 2, -1, 'Wheels', 'Tyres on steel rims', [
 	"Rubber pressed hot round a steel bead makes a tyre, and a tyre on a steel rim makes a wheel. A car takes "
 	"four.",
@@ -1269,6 +1279,8 @@ def build():
 				out['size'] = float(q['size'])
 			if q['optional']:
 				out['optional'] = True
+			if q['any_dep']:
+				out['dependency_requirement'] = 'one_completed'
 			quests.append(out)
 		chapter = {
 			'id': make_id('chapter', ch.key), 'filename': ch.key, 'title': ch.title, 'subtitle': [ch.subtitle],

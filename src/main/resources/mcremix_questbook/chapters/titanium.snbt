@@ -155,7 +155,7 @@
 				"219624AEE35DA726"
 			]
 			description: [
-				"The Arc Furnace is a Power Grid multiblock, three across and four tall, built a block at a time round its item. Three Carbon Electrodes hang from its gantry, and its arc melts nothing until enough power runs through it."
+				"The Arc Furnace is a Power Grid multiblock, three across and four tall, built a block at a time. Three Carbon Electrodes hang from its gantry, and its arc melts nothing until enough power runs through it."
 				""
 				"Run dry, it overheats fast, so pipe water into its jacket. All three electrodes burn away as it works."
 				""
@@ -166,9 +166,13 @@
 			subtitle: "An arc over a cooled hearth"
 			tasks: [
 				{
+					icon: "mcremix:arc_furnace"
 					id: "2EE4A59255E1351A"
-					item: "mcremix:arc_furnace"
-					type: "item"
+					observe_type: 1
+					timer: 10L
+					title: "Build an Arc Furnace"
+					to_observe: "#mcremix:arc_furnace"
+					type: "observation"
 				}
 			]
 			title: "The Arc Furnace"

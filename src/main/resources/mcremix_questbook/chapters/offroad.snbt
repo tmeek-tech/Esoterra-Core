@@ -34,12 +34,38 @@
 		}
 		{
 			dependencies: [
-				"216F5B9FE7F0F4CD"
-				"0066D6427AE070DE"
-				"21D1DCB0DD850FAC"
+				"50BDB9AB61AE564C"
+				"0F1BA0A8623F6A0C"
 			]
 			description: [
-				"A splash of vinegar sets latex into raw rubber: soft, sticky and no good on a wheel yet. Mixed hot with sulfur, it cures tough and springy."
+				"Ethanol over a Zinc Catalyst, zinc oxide pressed with alumina, comes off a &6Hot&r Steel Furnace or hot tube as butadiene. Over plain alumina it'd be ethylene: the catalyst picks the job. Cracking naphtha gives off a little too."
+				""
+				"A Pressurizer squeezes butadiene with a touch of molten sodium into polybutadiene. That's Buna: BUtadiene and NAtrium, sodium's old name."
+				""
+				"&7Ponder: polybutadiene.&r"
+			]
+			id: "1A0CF067DC5DA4BE"
+			rewards: [ ]
+			subtitle: "No jungle required"
+			tasks: [
+				{
+					id: "09AFAD5F189C5D8F"
+					item: "mcremix:polybutadiene"
+					type: "item"
+				}
+			]
+			title: "Synthetic Rubber"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"216F5B9FE7F0F4CD"
+				"1A0CF067DC5DA4BE"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A splash of vinegar sets latex into raw rubber: soft, sticky and no good on a wheel yet. Mixed hot with sulfur, it cures tough and springy. Polybutadiene cures the same way."
 			]
 			id: "669B1BD73306621A"
 			rewards: [ ]

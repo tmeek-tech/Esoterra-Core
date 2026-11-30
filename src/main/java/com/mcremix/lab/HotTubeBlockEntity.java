@@ -35,9 +35,9 @@ import net.minecraftforge.items.ItemStackHandler;
 /**
  * A hot tube: a glass tube over a fire with a catalyst inside, which does the Steel Furnace's catalyst jobs that need
  * no more than Hot (the distillation design's bench): methanol over copper mesh into formaldehyde, ethanol over alumina
- * into ethylene. It works {@code feed} mB at a time at the Steel Furnace's pace, and the catalyst wears by the fluid run
- * over it, as in the Furnace. Right-click with the catalyst to put it in, with an empty hand to take it out; funnels
- * put it in too.
+ * into ethylene or, since 0.71.0, over the zinc catalyst into butadiene. It works {@code feed} mB at a time at the
+ * Steel Furnace's pace, and the catalyst wears by the fluid run over it, as in the Furnace. Right-click with the
+ * catalyst to put it in, with an empty hand to take it out; funnels put it in too.
  */
 public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 	public static final int CATALYST_STACK = 16;
@@ -67,19 +67,29 @@ public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 	}
 
 	/**
-	 * A Steel Furnace job a hot tube can do: one over a catalyst, at Hot or below, taking one fluid and laying nothing
-	 * down, as it has one tank in and nowhere to keep a solid.
+	 * A Steel Furnace job a hot tube can do: one over a catalyst, at Hot or below, taking one fluid, laying nothing
+	 * down and giving off no third fluid, as it has one tank in, two out and nowhere to keep a solid.
 	 */
 	public static boolean runs(SteelFurnaceRecipe recipe) {
 		return recipe.catalyst() != null && !recipe.heat().isAtLeast(HeatLevel.SEARING) && recipe.coFeed() == null
-			&& recipe.deposit().isEmpty();
+			&& recipe.deposit().isEmpty() && recipe.givenOff().isEmpty();
 	}
 
-	public static Optional<SteelFurnaceRecipe> find(@Nullable Level level, FluidStack fluid) {
+	/**
+	 * The job a hot tube does with {@code fluid} over {@code catalyst}: of those it can do that take the fluid, the one
+	 * whose catalyst it is, else the first, which waits for its own. Ethanol over alumina gives ethylene, over the zinc
+	 * catalyst butadiene (0.71.0), as the Steel Furnace picks ({@link SteelFurnaceRecipe#pick}).
+	 */
+	public static Optional<SteelFurnaceRecipe> find(@Nullable Level level, FluidStack fluid, ItemStack catalyst) {
+		return Optional.ofNullable(SteelFurnaceRecipe.pick(jobsFor(level, fluid), ingredient -> ingredient.test(catalyst)));
+	}
+
+	/** The jobs a hot tube can do that take {@code fluid}. */
+	private static List<SteelFurnaceRecipe> jobsFor(@Nullable Level level, FluidStack fluid) {
 		if (level == null || fluid.isEmpty())
-			return Optional.empty();
+			return List.of();
 		return level.getRecipeManager().getAllRecipesFor(ModRecipes.STEEL_FURNACE_TYPE.get()).stream()
-			.filter(r -> runs(r) && r.feed().test(fluid)).findFirst();
+			.filter(r -> runs(r) && r.feed().test(fluid)).toList();
 	}
 
 	public static boolean isCatalyst(@Nullable Level level, ItemStack stack) {
@@ -97,7 +107,7 @@ public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 
 	@Override
 	protected String work() {
-		Optional<SteelFurnaceRecipe> found = find(level, in[0].getFluid());
+		Optional<SteelFurnaceRecipe> found = find(level, in[0].getFluid(), catalyst());
 		if (found.isEmpty()) {
 			progress = 0;
 			return "idle";
@@ -158,10 +168,11 @@ public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 
 	@Override
 	protected void addDetails(List<Component> tooltip) {
-		Optional<SteelFurnaceRecipe> found = find(level, in[0].getFluid());
+		Optional<SteelFurnaceRecipe> found = find(level, in[0].getFluid(), catalyst());
+		// every catalyst that would do, ethanol's two among them (0.71.0)
 		if (found.isPresent() && job.equals("no_catalyst"))
 			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.bench.needs",
-				found.get().catalyst().getItems()[0].getHoverName()).withStyle(ChatFormatting.RED)));
+				SteelFurnaceRecipe.catalystNames(jobsFor(level, in[0].getFluid()))).withStyle(ChatFormatting.RED)));
 		if (found.isPresent() && wear > 0)
 			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.steel_furnace.wear",
 				found.get().catalyst().getItems()[0].getHoverName(), 100 * wear / found.get().catalystLasts())
