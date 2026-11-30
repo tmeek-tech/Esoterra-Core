@@ -14,19 +14,19 @@ look, made from their planks and slabs. Built on main at 0.70.0 (ca80fb72) and m
 0.71.2 (fd2095e7, with 0.71.1) and 0.72.0 (8ad90ffa), which is the shared source. Tested on 2026-11-30 against the same
 versions as 0.46.1.
 
-**Result:** 0.73.0 built with no errors and passed every GameTest in a fresh test world on the final tree: PLAINRESULT,
-718 of 718 with `-Pcompanions` and QUESTSRESULT with `-Pquests`. In a dev client every wood's chest, trapped chest, double
+**Result:** 0.73.0 built with no errors and passed every GameTest in a fresh test world on the final tree: 717 of 717 plain,
+724 of 724 with `-Pcompanions` and 717 of 717 with `-Pquests`. In a dev client every wood's chest, trapped chest, double
 chest, crafting table and barrel showed in its own look, the right way round, shut and open, and in the hand, the
 hotbar and the creative tab. Not checked: the jar on a real Forge server.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | JARLINE |
+| Build | Pass | `./gradlew build` on the final tree, merged with 0.72.0: `mcremix-1.20.1-0.73.0.jar`, 11,274,610 bytes, SHA-256 `6873abf5…ba8b04d1`; `builds/mcremix-1.20.1-0.73.0.zip` holds the same jar. Its `mods.toml` says 0.73.0; every resource in it but the build-filled `mods.toml` and `pack.mcmeta` matches the source and none is missing; none of its 3,177 PNGs carries a `caBX` chunk; no GameTest class is in it |
 | Generators | Pass | `tools/gen_assets.py` run again on the merged tree changes nothing: the committed assets are its output. It writes the looks' 60 chest textures (single, left and right, plain and trapped, for ten woods), 30 table faces and 40 barrel faces, the ten barrels' blockstates, models, item models, loot, names, recipes and recipe advancements, vanilla's barrel as `mcremix:crafting_shaped_mixed_planks`, Create's 32 postbox recipes and advancements with `#mcremix:wooden_barrels`, and the tags |
 | Textures | Pass | Measured against vanilla's by luma: the darkest 2% of a chest's pixels (but its black inside) are 0.37 to 0.86 of its mean (vanilla's 0.41), of a table's 0.35 to 0.70 (vanilla's 0.14), of a barrel's 0.34 to 0.76 (vanilla's 0.37). A table's grid lines are 0.62 to 0.89 of its cells' lightness, or brighter metal (vanilla's 0.50); jungle's, 0.88 in the dev client's first look, was darkened to 0.71 |
-| GameTests, plain | Pass | PLAINLINE |
-| GameTests, with companions | Pass | 718 of 718 on the final tree |
-| GameTests, with FTB Quests | Pass | QUESTSLINE |
+| GameTests, plain | Pass | 717 of 717 on the final tree: 0.72.0's 716 and the new `aBarrelOfAnyWoodHoldsThingsAndOpens`, with every wood's barrel in `WoodChestTests`' other tests; 705 of 705 before merging and 711 of 711 merged with 0.71.0. One run on the tree merged with 0.71.0 stopped at start-up with the dev-only "Found unused register callbacks" (Registrate), as runs have before; run again with nothing changed, it passed |
+| GameTests, with companions | Pass | 724 of 724 on the final tree; 718 of 718 merged with 0.71.0 |
+| GameTests, with FTB Quests | Pass | 717 of 717 with `-Pquests` on the final tree: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables"; 711 of 711 merged with 0.71.0 |
 | In a dev client | Pass, one fix | A dev server driven over RCON and a client joined to it, 1280x720: [a stepped stand](../../builds/screenshots/0.73.0/every_wood_stand.png) of every wood's crafting table, chest, trapped chest and barrel ([left half](../../builds/screenshots/0.73.0/stand_close_left.png), [right half](../../builds/screenshots/0.73.0/stand_close_right.png) up close), [barrels](../../builds/screenshots/0.73.0/barrels.png) facing south, shut and open, [double chests](../../builds/screenshots/0.73.0/double_chests.png) plain and trapped, [a cherry chest](../../builds/screenshots/0.73.0/cherry_chest_open.png) with its lid up after its menu closed, [the items](../../builds/screenshots/0.73.0/items_in_the_hand_and_hotbar.png) in the hand and hotbar and [the Functional Blocks tab](../../builds/screenshots/0.73.0/functional_blocks_tab.png). The first look found jungle's table grid too faint, now darker |
 | Review | Pass | One round over the whole change, which found no bug: it tidied the item's comments for barrels, the recolouring code 0.67.0 left in `gen_wood.py` and a colour ramp no look used. Checked sound: the mixed recipe's network form and its pattern check, a grid of one wood's planks and slabs, the barrel's block entity and point of interest, mounted storage, burn time, loot, tags, and that only Create's postboxes take a barrel among the pack's mods |
 | Not checked | — | The jar on a real Forge server; a fisherman taking a wood's barrel in a village (GameTests check the point of interest); Create's contraptions and postboxes in the dev client (GameTests and tags) |

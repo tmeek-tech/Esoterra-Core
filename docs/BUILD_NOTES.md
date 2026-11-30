@@ -8532,4 +8532,25 @@ spruce's, from oak planks with spruce slabs and from birch and spruce slabs toge
 barrel and the aqua one from an oak barrel, and checks JEI shows vanilla's barrel from spruce, not oak;
 `aBarrelOfAnyWoodHoldsThingsAndOpens` (new): an oak barrel facing up is a fisherman's workplace in the world's points of
 interest, opens a 27-slot menu and shows open until it is closed, a named warped barrel with five cod keeps both through
-a reload and drops named, and a hopper fills one; the tabs test finds the barrels after vanilla's.
+a reload and drops named, and a hopper fills one; the tabs test finds the barrels after vanilla's. On the final tree,
+merged with 0.72.0, 717 of 717 GameTests plain, 724 of 724 with `-Pcompanions` and 717 of 717 with `-Pquests` (174
+quests); `tools/gen_assets.py` run again changed nothing.
+
+**Review.** One round over the whole change, which found no bug. It tidied `WoodBlockItem`'s comments (barrels burn
+and are drawn as tables are), the recolouring code and constants 0.67.0 left in `gen_wood.py`, and a colour ramp no
+look used. Checked sound: the mixed recipe's network form and its check that a pattern has no empty rows or columns
+(so each letter's tag lines up with its place); a grid of one wood's planks with another's slabs making vanilla's; the
+barrel's block entity, point of interest, mounted storage, fuel, loot and tags; and that among the pack's mods only
+Create's postboxes take a barrel (Power Grid, Immersive Weathering, WWOO and FTB Quests have no recipe with one).
+
+**Checked in game.** On the dev server over RCON, with a client joined: a stepped stand of every wood's crafting
+table, chest, trapped chest and barrel beside vanilla's, all the right way round with their locks to the front and the
+trapped chests' red rings; double chests of every wood, plain and trapped, their halves meeting; barrels standing shut
+and open and lying on their side with their heads out; a cherry chest opened, its lid's underside and dark inside
+showing as the lid swung shut; the items in the hand and hotbar; and the Functional Blocks tab, the barrels after
+vanilla's. The look found one thing: jungle's table grid, in the panel's own colour, was too faint to read as a
+crafting table, so it was darkened (0.88 of its cells' lightness to 0.71). Pictures in `builds/screenshots/0.73.0`.
+
+Known gaps: every barrel's open top is the same shape, in its own wood's colours; a resource pack that redraws
+vanilla's chest, crafting table or barrel redraws only vanilla's (oak's chests and table, spruce's barrel), not the
+other woods'.
