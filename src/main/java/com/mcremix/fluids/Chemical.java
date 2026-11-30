@@ -334,7 +334,13 @@ public enum Chemical {
 	 * Helium with one neutron short: the moon's dust holds it from billions of years of the solar wind, and a
 	 * Furnace firing the dust Blazing drives it out. It fuels the fusion heater.
 	 */
-	HELIUM_3("helium_3", 0xFFF4EEF6, MapColor.NONE, 0, 9, 290, true, true);
+	HELIUM_3("helium_3", 0xFFF4EEF6, MapColor.NONE, 0, 9, 290, true, true),
+	// gasoline engines (0.55.0)
+	/**
+	 * Naphtha reformed over alumina in a Steel Furnace at Hot, giving off hydrogen, as refineries make high-octane
+	 * gasoline (Taran's card): a clear, pale orange spirit, what a gasoline engine runs on at its full power.
+	 */
+	GASOLINE("gasoline", 0xFFF0A860, MapColor.COLOR_ORANGE, 745, 400, 300, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

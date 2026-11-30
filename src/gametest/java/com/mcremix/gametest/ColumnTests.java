@@ -470,7 +470,7 @@ public class ColumnTests {
 	}
 
 	/**
-	 * Taran, 0.54.1: the vapour line is solid. A condenser serving a column three high lays it as blocks: two straight
+	 * Taran, 0.55.1: the vapour line is solid. A condenser serving a column three high lays it as blocks: two straight
 	 * lengths up the column's side, a bend over the condenser turning to the column and one over the column's top
 	 * turning back, each as solid as the pipe it draws and no more. A section put on the column's top goes in the bend's
 	 * place and the line moves up with the top; taken off again, the line comes back down; and with the condenser gone,

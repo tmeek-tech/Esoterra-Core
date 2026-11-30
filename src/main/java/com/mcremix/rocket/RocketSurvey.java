@@ -8,7 +8,7 @@ import javax.annotation.Nullable;
 
 import com.mcremix.fluids.Chemical;
 import com.mcremix.moon.Moon;
-import com.mcremix.oil.DieselFuels;
+import com.mcremix.oil.EngineFuel;
 import com.mcremix.registry.ModFluids;
 
 import net.minecraft.ChatFormatting;
@@ -502,7 +502,7 @@ public final class RocketSurvey {
 	}
 
 	public static boolean isKerosene(FluidStack stack) {
-		return !stack.isEmpty() && stack.getFluid().is(DieselFuels.KEROSENE);
+		return !stack.isEmpty() && stack.getFluid().is(EngineFuel.DIESEL.lesser);
 	}
 
 	public static boolean isOxygen(FluidStack stack) {

@@ -10,7 +10,9 @@ import com.mcremix.car.OffRoader;
 import com.mcremix.car.TreeTapBlock;
 import com.mcremix.car.TreeTapBlockEntity;
 import com.mcremix.car.physics.CarSpec;
+import com.mcremix.car.physics.EngineSpec;
 import com.mcremix.fluids.Chemical;
+import com.mcremix.oil.EngineFuel;
 import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModFluids;
 import com.simibubi.create.AllBlocks;
@@ -247,6 +249,61 @@ public class CarTests {
 		h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getRowCount() == 2,
 			"sneaking didn't open its boot");
 		h.succeed();
+	}
+
+	/**
+	 * The V8 (0.55.0) goes in as the diesel does and runs the car on its own numbers. Its tank takes gasoline or naphtha
+	 * and refuses diesel, saying what it wants. A wrench gives it back as itself, the gasoline staying in the tank, which
+	 * with no engine in it still takes only gasoline's kind; the diesel engine fitted then lets the gasoline out, saying
+	 * so, and takes diesel. Saved and loaded, the tank keeps its kind.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void theV8TakesGasolineAndTheDieselLetsItOut(GameTestHelper h) {
+		TestPlayer player = survival(h);
+		OffRoader car = car(h, MIDDLE, 0);
+		car.forPonder(OffRoader.ALL_WHEELS, 0, null);
+		ItemStack v8 = ModCar.GASOLINE_ENGINE.asStack();
+		use(car, player, v8, 0, 0.5, 1.2);
+		h.assertTrue(car.has(OffRoader.ENGINE) && car.has(OffRoader.GASOLINE) && v8.isEmpty()
+			&& car.engineSpec() == EngineSpec.GASOLINE && car.engineFuel() == EngineFuel.GASOLINE,
+			"the V8 didn't go in: " + car.parts());
+		ItemStack diesel = ModFluids.chemical(Chemical.DIESEL).bucket().asStack();
+		use(car, player, diesel, 0.9, 0.3, -1.5);
+		h.assertTrue(car.tankFuel() == 0 && player.getMainHandItem().is(diesel.getItem()),
+			"the V8's tank took diesel: " + car.tankFuel());
+		h.assertTrue(said(player, "[mcremix.offroader.wrong_fuel.gasoline]"), "it didn't say it wants gasoline");
+		use(car, player, ModFluids.chemical(Chemical.GASOLINE).bucket().asStack(), 0.9, 0.3, -1.5);
+		use(car, player, ModFluids.chemical(Chemical.NAPHTHA).bucket().asStack(), 0.9, 0.3, -1.5);
+		h.assertTrue(Math.abs(car.tankFuel() - 2000) < 1, "gasoline and naphtha didn't go in: " + car.tankFuel());
+		// the wrench gives the V8 back as itself; the gasoline stays, and keeps out diesel with no engine in
+		use(car, player, AllItems.WRENCH.asStack(), 0, OffRoader.ENGINE_Y, OffRoader.ENGINE_Z);
+		h.assertTrue(!car.has(OffRoader.ENGINE) && !car.has(OffRoader.GASOLINE)
+			&& GT.count(player, ModCar.GASOLINE_ENGINE.get()) == 1 && GT.count(player, ModCar.ENGINE.get()) == 0,
+			"the wrench didn't give the V8 back: " + car.parts());
+		OffRoader copy = ModCar.OFF_ROADER.get().create(h.getLevel());
+		copy.load(car.saveWithoutId(new CompoundTag()));
+		h.assertTrue(copy.saveWithoutId(new CompoundTag()).getString("FuelKind").equals("gasoline")
+			&& Math.abs(copy.tankFuel() - 2000) < 1, "the tank's gasoline was lost on loading");
+		player.actionBar.clear();
+		use(car, player, ModFluids.chemical(Chemical.DIESEL).bucket().asStack(), 0.9, 0.3, -1.5);
+		h.assertTrue(Math.abs(car.tankFuel() - 2000) < 1 && said(player, "[mcremix.offroader.wrong_fuel.gasoline]"),
+			"with gasoline in it and no engine, it took diesel: " + car.tankFuel());
+		// the diesel engine lets the gasoline out, and then takes diesel
+		player.actionBar.clear();
+		ItemStack engine = ModCar.ENGINE.asStack();
+		use(car, player, engine, 0, 0.5, 1.2);
+		h.assertTrue(car.has(OffRoader.ENGINE) && !car.has(OffRoader.GASOLINE) && engine.isEmpty()
+			&& car.engineSpec() == EngineSpec.DIESEL, "the diesel didn't go in: " + car.parts());
+		h.assertTrue(car.tankFuel() == 0 && said(player, "[mcremix.offroader.fuel_let_out]"),
+			"the gasoline wasn't let out for the diesel, or it didn't say so: " + car.tankFuel());
+		use(car, player, ModFluids.chemical(Chemical.DIESEL).bucket().asStack(), 0.9, 0.3, -1.5);
+		h.assertTrue(Math.abs(car.tankFuel() - 1000) < 1, "the diesel's tank didn't take diesel: " + car.tankFuel());
+		h.succeed();
+	}
+
+	/** Whether {@code player} was told something with {@code key} in it, over their hotbar. */
+	static boolean said(TestPlayer player, String key) {
+		return player.actionBar.stream().anyMatch(m -> Keys.of(m).contains(key));
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 140)
@@ -569,7 +626,8 @@ public class CarTests {
 		var recipes = h.getLevel().getRecipeManager();
 		for (String id : new String[] { "crafting/tree_tap", "mixing/raw_rubber", "mixing/rubber", "compacting/tyre",
 			"mechanical_crafting/offroader_wheel", "mechanical_crafting/offroader_chassis",
-			"mechanical_crafting/offroader_engine", "mechanical_crafting/offroader_body" })
+			"mechanical_crafting/offroader_engine", "mechanical_crafting/offroader_gasoline_engine",
+			"mechanical_crafting/offroader_body" })
 			h.assertTrue(recipes.byKey(McRemix.asResource(id)).isPresent(), "no recipe " + id);
 		h.assertTrue(h.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
 			.containsKey(McRemix.asResource("run_over")), "no run_over damage type");

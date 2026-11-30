@@ -41,7 +41,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A block of a steel condenser's vapour line (Taran, 0.54.1: "solid so you can't walk through it"), which its condenser
+ * A block of a steel condenser's vapour line (Taran, 0.55.1: "solid so you can't walk through it"), which its condenser
  * lays wherever the line's run is open ({@link VapourLine}): you bump into it, stand on it, and can't build into it. It
  * draws itself as the condenser drew the whole line before, a length of eight pixel pipe or a bend ({@link #PIECE},
  * turned by {@link #FACING}), fresh or rusted as its condenser ({@link #RUSTED}). It has no item: mining it mines its

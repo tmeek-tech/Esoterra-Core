@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A steel condenser serving a column draws its vapour line: up from its top beside the column, an elbow over the
- * column's top, along one block, and an elbow down into the top section. Since 0.54.1 the line is laid as blocks
+ * column's top, along one block, and an elbow down into the top section. Since 0.55.1 the line is laid as blocks
  * wherever its run is open ({@link VapourLine}), which draw themselves, so this draws only the pieces where something
  * else stands, or that have yet to be laid. Drawn here even with Flywheel on: the condenser has no visual, and the line
  * is still while it stands.

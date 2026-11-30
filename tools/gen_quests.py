@@ -823,6 +823,17 @@ c.q('cracking', 2, -1, 'Cracking Naphtha', 'More ethylene', [
 	"gas burns {Blazing}.",
 ], [check()], deps=['cuts', 'steel_furnace:steam', 'steel_furnace:flow'], icon='mcremix:naphtha_bucket',
 	optional=True)
+c.q('reforming', 3, -1, 'Reforming Naphtha', 'Gasoline over alumina', [
+	"Lay alumina in a Steel Furnace's chamber and naphtha reforms at {Hot} into gasoline, giving off hydrogen. "
+	"No steam needed. A hot tube does it too, a little at a time.",
+	"@Ponder: the Steel Furnace, naphtha or gasoline.",
+], [item('mcremix:gasoline_bucket')], deps=['cuts', 'aluminium:alumina', 'steel_furnace:steel_furnace'])
+c.q('gasoline_engine', 3, 0, 'The Gasoline Engine', 'Redstone is its key', [
+	"A little air-cooled twin with a fan for a flywheel: twice the diesel's speed at half its strength. A redstone "
+	"signal starts it and keeps it going; cut the signal and it stops.",
+	"Stall it with the signal on and it tries again by itself. No crank, no sore arm.",
+	"@JEI: the Gasoline Engine tab. Ponder: the gasoline engine.",
+], [item('mcremix:gasoline_engine')], deps=['reforming'])
 c.q('wax', 2, 1, 'Paraffin Wax', 'Heavy oil, settled', [
 	"Heavy oil settles into paraffin wax and fuel oil. Wax waxes anything honeycomb does, so the bees can take a "
 	"break, and it makes candles.",
@@ -1101,6 +1112,11 @@ c.q('chassis', 2, 0, 'Chassis', "The frame it's built on", [
 c.q('engine', 2, 1, 'Off-Roader Engine', 'A diesel under the hood', [
 	"A small diesel engine with a battery to start it. It runs on diesel or, weaker, kerosene.",
 ], [item('mcremix:offroader_engine')], deps=['crude_oil:engine', 'dyes:lead_acid'])
+c.q('v8', 1, 1, 'Off-Roader V8', 'A blower through the hood', [
+	"A supercharged V8 in place of the diesel: quicker off the line, about 160 km/h flat out, and thirstier. It "
+	"runs on gasoline or, weaker, naphtha.",
+	"Its blower sticks up through the hood, so everyone knows.",
+], [item('mcremix:offroader_gasoline_engine')], deps=['engine', 'crude_oil:gasoline_engine'], optional=True)
 c.q('body', 2, 2, 'Body', 'Brass, andesite and an awning', [
 	"Andesite casing round a plank deck, a brass hood with a cog on top and an awning over the lot. The seats are "
 	"Create's, fitted by hand, four at most.",

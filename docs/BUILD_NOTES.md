@@ -6486,7 +6486,109 @@ Known gaps: the pad's smoke and the plume are the rider's and onlookers' only, a
 recovered (Taran's card); a crew that doesn't touch the throttle comes down hard; the cabin still opens to the sky
 from inside looking up, as it did.
 
-## 88. The vapour line solid (0.54.1)
+## 88. Gasoline engines, and a V8 on the off-roader's hood (0.55.0)
+
+Taran on 2026-11-30 at 05:47 UTC: "Can you add gasoline engines and have one visible on the hood of the off-roader?"
+Read as: a gasoline engine block beside the diesel engine, and a gasoline engine for the off-roader whose top stands up
+through the hood, the diesel staying under a closed one. Two cards went to Taran: how gasoline is made (answered 06:00
+UTC, "Naphtha reformed in a Steel Furnace") and what the engine block is like (built on the pick while it waits: 64
+RPM, 8,192 su, a redstone signal starts it). Built on 0.53.3, with main's 0.53.4 to 0.54.0 merged in.
+
+**Gasoline** (`Chemical.GASOLINE`, a pale amber; `tools/gen_gasoline.py`). Made by reforming naphtha:
+`steel_furnace/naphtha_reforming` takes 250 mB of naphtha over alumina lying in a Steel Furnace's chamber, at Hot or
+hotter, for 100 ticks, and gives 225 mB of gasoline and 50 of hydrogen, the alumina wearing an item every 16,000 mB as
+it does making ethylene. Naphtha's cracking recipe takes no catalyst, so the two share a feed fluid: of the recipes for
+one fluid, `SteelFurnaceRecipe.pick` takes the one whose catalyst lies in the chamber, else one that needs none, else
+the first, which waits for its catalyst. With alumina there naphtha reforms; without, it cracks with steam as before.
+A hot tube runs any catalyst job at Hot or below with no second fluid, so it reforms naphtha too, 250 mB at a time;
+its tooltip and the Steel Furnace's say so. Gasoline's formula is drawn as toluene, the commonest of the aromatics
+reforming makes. Tags: `mcremix:gasoline`, `mcremix:naphtha` (the gasoline engine's lesser fuel) and `forge:gasoline`.
+
+**The gasoline engine** (`GasolineEngineBlock`, `GasolineEngineBlockEntity`). The diesel engine's block and block
+entity are split into `FuelEngineBlock` and `FuelEngineBlockEntity`, which both engines share: the tank, burning a mB a
+tick, stalling dry or overloaded, the moon's oxygen, the goggles and the fuel intake. `EngineFuel` says what each runs
+on: diesel, or kerosene at three quarters; gasoline, or naphtha at three quarters.
+- 64 RPM with 128 su a RPM (8,192 su), twice the diesel's speed at half its strength, on a mB a tick.
+- No crank: a redstone signal (`GasolineEngineBlock.neighborChanged`) is its key. Powered, with fuel and air, its
+  starter turns it over for 10 ticks (`START_TICKS`) and it fires, turning the way its fan faces; it runs while the
+  signal stays and stops at once when it goes. Stalled with the signal still on, dry, overloaded or out of oxygen, it
+  waits 60 ticks (`RETRY_TICKS`), then starts again as soon as it has fuel and air; its goggles count the wait down
+  while it has fuel, and say what it needs while it has none.
+- Fuel goes in at its top and bottom (`takesFuelFrom`), by pipe or bucket.
+- The look: a little air-cooled boxer twin facing its front, on the diesel engine's steel base: a cast aluminium
+  crankcase the shaft runs through, a finned cylinder and finned head out of its front and its back, each with a spark
+  plug and a red lead, a red tank on top with a brass filler, an air cleaner with a brass filter band and a muffler on
+  its left. Its flywheel is a fan, a rim of sixteen bars turned to their places by 22.5° steps with eight vanes across
+  it, drawn as the diesel's flywheel is (`FuelEngineRenderer`, which draws either engine's). Textures measured as
+  section 83 measures them: each one's darkest 2% is at 0.68 of its mean lightness or lighter (the muffler; the diesel
+  engine's body is at 0.65).
+- Crafted from two mechanical pistons, a propeller, a fluid tank, redstone and three aluminium plates.
+- JEI: `FuelEngineCategory` draws a tab for each engine (the diesel's as before), each fuel with its power.
+
+**The V8** (`car/physics`). Each engine's numbers are an `EngineSpec`: idle, stall and redline, its torque curve,
+inertia, final drive, shift points, top speed, thirst and drag. The gearbox, torque converter and tank stay in
+`CarSpec`, and `Drivetrain` holds the fitted engine (`CarSim.fitEngine`).
+
+| | Diesel | V8 |
+| --- | --- | --- |
+| Redline | 4,300 rpm | 6,400 rpm |
+| Peak torque | 820 Nm at 3,200 rpm | 700 Nm at 4,300 rpm |
+| Final drive | 9.1 | 12 |
+| 0 to 60 / 0 to 100 km/h | 3.1 / 7.6 s | 2.8 / 6.0 s |
+| After 40 s flat out | 140 km/h | 158 km/h |
+| Fuel over those 40 s | 18.9 mB | 34.5 mB |
+
+It weighs what the diesel does (300 kg): one 60 kg lighter went over in 9 of 90 runs at random blocky hills on the
+bench, against 3 at the same weight. Those 3 (the diesel's 0) all came from a 30 m run-up into staircases one up per
+one along at about 67 km/h, launched and landing on its nose, and the keel set it back on its wheels each time; from
+50 and 80 m run-ups it never went over. Braking, cornering and climbing a step are the diesel's.
+- Fitted as the diesel is, before the body; the part bit is `OffRoader.GASOLINE` beside `ENGINE`, and a wrench gives
+  it back as itself. The item is the Off-Roader V8 (`offroader_gasoline_engine`), made on Mechanical Crafters from two
+  gasoline engines, a lead-acid battery, an encased fan and aluminium plates; the diesel's item is now called the
+  Off-Roader Diesel Engine.
+- On the car (`gen_car_model.gasoline_engine`): two banks in a V under chrome rocker covers and four headers a side,
+  all inside the hood, and on the intake a supercharger whose ribbed case stands 0.25 m up through the hood in a brass
+  collar, its drive belt down through the hood in front, and a brass scoop on top with its mouth to the wind, 0.5 m
+  over the hood in all: big enough to read at a glance from any side, and below the windscreen's top rail from the
+  driver's seat, to the right of where the driver looks.
+- Its sounds (`tools/gen_car_sounds.py`): a lumpy idle and a howl at the top, two banks of four firing in a V8's
+  uneven order over a supercharger's whine, and a starter; the client swaps them in when the engine changes. Lifting
+  off over 3,800 rpm, its exhaust pops now and then with a flame.
+- One fuel family to a tank. The tank takes the fitted engine's fuels; with none fitted, the kind already in it, or
+  either when it is empty (`FuelTank.takes`, `FuelKind` in its save). Poured the wrong kind, it says what it runs on.
+  Fitting an engine of the other kind lets the old fuel out, with a splash and a word.
+
+**Ponder and quests.** A scene for the gasoline engine (fuel piped in over its top, the lever, 64 RPM driving a fan,
+the signal cut, the moon). The naphtha scene ends on reforming, retitled Cracking and Reforming Naphtha and also on
+the gasoline bucket. The off-roader's build scene is on the V8 too, its text naming both engines. Three quests:
+Reforming Naphtha and The Gasoline Engine in Crude Oil, and an optional Off-Roader V8 in Off-Road (165 in all).
+
+**Tests.** New: `GasolineTests` (`naphthaOverAluminaIsReformedIntoGasolineAndHydrogen`, with a bare furnace making
+nothing and a hot tube reforming too; `aGasolineEngineStartsOnRedstoneAndStopsWhenItGoes`;
+`aGasolineEngineRunsWeakerOnNaphthaAndTriesAgainAfterAStall`; `theGasolineRecipesLoad`),
+`CarTests.theV8TakesGasolineAndTheDieselLetsItOut` and `MoonTests.aGasolineEngineOnTheMoonStartsOnlyOnPipedOxygen`.
+`compoundsShowTheirFormulas` failed on the first run for want of gasoline's formula, and the stall test expected a
+countdown where the goggles rightly say it needs fuel; both fixed. With main's 0.53.6 and 0.54.0 merged in, 656 of 656
+plain; with 0.53.2 merged in too, as the shared source and the jar in builds hold it, 657 of 657 plain, 664 of 664 with
+companions and 657 of 657 with FTB Quests (170 quests). Before those merges: 643 of 643, 650 of 650 and 643 of 643 (165
+quests), and with 0.53.2 644 of 644, 651 of 651 and 643 of 644, the one `partFrictionFollowsMaterialAndWeathering`,
+whose copper shaft weathered a stage within its ten ticks, the random-tick flake known since 0.27.0.
+
+**Checked in game.** In a dev client: the V8 and the diesel side by side, the V8's blower and scoop standing up through
+its hood from the front, the side and above, and from the driver's seat the scoop below the windscreen's top rail and
+right of the middle. The V8 driven flat out on the container's software-drawn client: 50 km/h at 2.4 s, 102 at 7.2 s
+and 139 at 13.3 s, on 15 mB (the diesel in 0.53.3's check: 99 at 8 s, 137 at 18 s). A gasoline engine on a lever
+driving a shaft and an encased fan: flipped on, it turned over and ran at 64 RPM with 8,192 su inside two seconds, the
+fan turning at 64; its goggles said it was running on gasoline, then, run dry with the lever still on, that it had
+stalled and needed gasoline or naphtha, and with a bucket poured in it ran again at once, its wait long over. Both
+Ponder scenes played through, the reforming step with its alumina, and JEI showed the Gasoline Engine tab with both
+fuels and the V8's Mechanical Crafting recipe. JEI's engine pages ran their last two lines past the page's edge (the
+diesel's too, from before): they are now "1 mB/t: 50s a bucket" and "Redstone starts it".
+
+Known gaps: the engine's fan moves no air; fuel let out of a car's tank for an engine of the other kind is gone, not
+spilled. The engine-block card is still open, and so are the width card and the rims question.
+
+## 89. The vapour line solid (0.55.1)
 
 Taran asked "Can you make the pipe that comes off of the tops of distillation columns solid?", then "I meant solid so
 you can't walk through it." That pipe is the steel condenser's vapour line, up the column's side from the condenser and
@@ -6560,4 +6662,4 @@ condenser only the block mined goes and is laid again; a wrench puts the condens
 its line runs so that the renderer draws it, one rusted. The laid line looks as the drawn one, fresh and rusted. A
 player walking into the line from the side stopped against the flange at its foot (x 2.11, the flange's edge 13/16 of
 the way across plus half a player); dropped onto either bend, they stood on it, 12/16 of the way up its block. Pictures
-in `builds/screenshots/0.54.1`.
+in `builds/screenshots/0.55.1`.

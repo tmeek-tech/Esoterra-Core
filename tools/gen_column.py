@@ -1,6 +1,6 @@
 """
 Resources for the distillation build's second stage (registry/ModColumn.java): the steel fractionating column's
-sections, the steel condenser and its vapour line (drawn by the condenser and, since 0.54.1, laid as blocks), the
+sections, the steel condenser and its vapour line (drawn by the condenser and, since 0.55.1, laid as blocks), the
 column's warm cuts' tags, and their Ponder structures. gen_assets.py calls run() after gen_decor, passing itself, and
 this file uses gen_decor's steel palettes and model helpers, adding to the lang and tag files written before it rather
 than owning any shared file.
@@ -482,7 +482,7 @@ def vapour_line():
             'south': D.face('#flange', [3, 3, 13, 13])})
         D.model(f'steel_condenser/{prefix}vapour_elbow', {'textures': tex,
                                                           'elements': [rising, out, foot, end_flange]})
-    # since 0.54.1 the condenser lays the line as blocks where its run is open (column/VapourLine.java), each drawn
+    # since 0.55.1 the condenser lays the line as blocks where its run is open (column/VapourLine.java), each drawn
     # with these same models, a bend turned as the renderer turns it: north 0, east 90, south 180, west 270
     turn = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
     variants = {}
