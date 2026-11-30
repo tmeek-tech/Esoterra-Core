@@ -10,6 +10,7 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnBlock;
 import com.mcremix.kiln.KilnFuels;
 import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModRocket;
 import com.mcremix.registry.ModTags;
 import com.mcremix.rocket.RocketEngineBlock;
 import com.simibubi.create.AllBlocks;
@@ -89,8 +90,9 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 				add(below, notes, Items.FLINT_AND_STEEL, "mcremix.jei.below.fire");
 			else if (block == Blocks.SOUL_FIRE)
 				add(below, notes, Items.SOUL_SOIL, "mcremix.jei.below.soul_fire");
-			else if (block instanceof RocketEngineBlock && block.asItem() != Items.AIR)
-				add(below, notes, block.asItem(), "mcremix.jei.below.rocket_engine");
+			else if (block instanceof RocketEngineBlock)
+				// built round its item since 0.63.0, the engine has no item of its own: its item is what builds it
+				add(below, notes, ModRocket.ENGINE_ITEM.get(), "mcremix.jei.below.rocket_engine");
 			else if (block.asItem() != Items.AIR)
 				add(below, notes, block.asItem(), null);
 		}

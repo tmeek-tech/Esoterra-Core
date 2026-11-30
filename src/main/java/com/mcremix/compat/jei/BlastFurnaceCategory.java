@@ -48,7 +48,7 @@ public class BlastFurnaceCategory extends AbstractRecipeCategory<BlastFurnaceRec
 
 	public BlastFurnaceCategory(IGuiHelper gui) {
 		super(TYPE, Component.translatable("mcremix.jei.blast_furnace"),
-			gui.createDrawableItemStack(ModBlastFurnace.HEARTH.asStack()), Page.WIDTH, Page.HEIGHT);
+			gui.createDrawableItemStack(ModBlastFurnace.HEARTH_ITEM.asStack()), Page.WIDTH, Page.HEIGHT);
 	}
 
 	/** How many of the ore the page shows going in: enough for whole cokes, fluxes and slags. */

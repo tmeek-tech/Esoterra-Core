@@ -1,8 +1,9 @@
 package com.mcremix.arcfurnace;
 
+import java.util.List;
+
 import com.mcremix.fluids.Patina;
 import com.mcremix.registry.ModBlockEntities;
-import com.mcremix.registry.ModBlocks;
 import com.simibubi.create.api.contraption.BlockMovementChecks;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -37,8 +39,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * Every block of an Arc Furnace but its core (0.49.0): each draws its share of the deck, the gantry and the bus bars,
  * has its share of the furnace's shape and passes on whatever is asked of it to the core
- * ({@link ArcFurnacePartBlockEntity}), so a funnel, pipe or hand on any of them reaches the furnace. Breaking one breaks
- * the furnace, which drops once; a wrench picks it all up from any of them.
+ * ({@link ArcFurnacePartBlockEntity}), so a funnel, pipe or hand on any of them reaches the furnace. Taking one away
+ * (since 0.63.0) turns the rest back into what they were built from, and it drops what was built into its place.
  */
 public class ArcFurnacePartBlock extends Block implements IBE<ArcFurnacePartBlockEntity>, IWrenchable {
 	public static final IntegerProperty PART = IntegerProperty.create("part", 0, ArcFurnaceLayout.PARTS - 1);
@@ -74,29 +76,21 @@ public class ArcFurnacePartBlock extends Block implements IBE<ArcFurnacePartBloc
 	}
 
 	/**
-	 * Taking one away takes the furnace with it; only the block that was broken drops anything. Not while moving, when
-	 * Create lifts a contraption's blocks one at a time.
+	 * Taking one away turns the rest of the furnace back into what it was built from. Not while moving, when Create
+	 * lifts a contraption's blocks one at a time.
 	 */
 	@Override
 	@SuppressWarnings("deprecation")
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-		if (!moving && !newState.is(this))
-			ArcFurnaceParts.removeAll(level, origin(pos, state), state.getValue(FACING), pos);
+		ArcFurnaceLayout.BLUEPRINT.removed(state, level, pos, newState, moving);
 		IBE.onRemove(state, level, pos, newState);
 	}
 
-	/** Broken by a player, the furnace breaks as if its core were broken, and drops from there. */
+	/** What was built into its place: a girder, a casing, an industrial iron block, or nothing for an open cell. */
 	@Override
-	public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-		if (!level.isClientSide) {
-			BlockPos core = ArcFurnaceParts.corePos(level, pos);
-			if (core != null) {
-				BlockState coreState = level.getBlockState(core);
-				if (coreState.is(ModBlocks.ARC_FURNACE.get()))
-					level.destroyBlock(core, !player.isCreative() && player.hasCorrectToolForDrops(coreState), player);
-			}
-		}
-		super.playerWillDestroy(level, pos, state, player);
+	@SuppressWarnings("deprecation")
+	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+		return ArcFurnaceLayout.BLUEPRINT.drops(state, params);
 	}
 
 	/** Weathered, waxed or scraped, the whole furnace follows. */
@@ -109,20 +103,6 @@ public class ArcFurnacePartBlock extends Block implements IBE<ArcFurnacePartBloc
 				state.getValue(Patina.PROPERTY));
 	}
 
-	/** A wrench picks up the whole furnace from any block of it, as if from its core. */
-	@Override
-	public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
-		BlockPos core = ArcFurnaceParts.corePos(context.getLevel(), context.getClickedPos());
-		if (core == null)
-			return InteractionResult.PASS;
-		BlockState coreState = context.getLevel().getBlockState(core);
-		if (!(coreState.getBlock() instanceof IWrenchable wrenchable))
-			return InteractionResult.PASS;
-		return wrenchable.onSneakWrenched(coreState, new UseOnContext(context.getLevel(), context.getPlayer(),
-			context.getHand(), context.getItemInHand(),
-			new BlockHitResult(context.getClickLocation(), context.getClickedFace(), core, context.isInside())));
-	}
-
 	@Override
 	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
 		return InteractionResult.PASS;
@@ -131,7 +111,7 @@ public class ArcFurnacePartBlock extends Block implements IBE<ArcFurnacePartBloc
 	@Override
 	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
 		Player player) {
-		return new ItemStack(ModBlocks.ARC_FURNACE.get());
+		return ArcFurnaceLayout.BLUEPRINT.item();
 	}
 
 	/** Every block of a furnace holds on to the rest, so a contraption that takes one takes it all. */

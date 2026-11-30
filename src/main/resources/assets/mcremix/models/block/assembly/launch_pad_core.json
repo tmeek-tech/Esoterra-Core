@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "mcremix:block/assembly/pad_side_24_0",
+    "north": "mcremix:block/assembly/pad_vent_24_0",
+    "south": "mcremix:block/assembly/pad_side_24_0",
+    "east": "mcremix:block/assembly/pad_side_24_0",
+    "west": "mcremix:block/assembly/pad_side_24_0",
+    "up": "mcremix:block/assembly/pad_top_24_24",
+    "down": "mcremix:block/rocket/pad_bottom"
+  }
+}

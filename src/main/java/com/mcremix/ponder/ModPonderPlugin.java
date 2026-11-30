@@ -160,7 +160,7 @@ public class ModPonderPlugin implements PonderPlugin {
 		titanium.add(ModItems.TITANIUM_DIOXIDE);
 		entries.forComponents(titanium)
 			.addStoryBoard("titanium/heat", TitaniumScenes::heat, HEAT, MATERIALS);
-		entries.forComponents(ModBlocks.ARC_FURNACE, ModItems.TITANIUM_SPONGE, ModItems.TITANIUM_INGOT)
+		entries.forComponents(ModBlocks.ARC_FURNACE_ITEM, ModItems.TITANIUM_SPONGE, ModItems.TITANIUM_INGOT)
 			.addStoryBoard("arc_furnace/intro", TitaniumScenes::arcFurnace, HEAT, PowerGridPonderTags.ELECTRIC_DEVICES);
 		entries.forComponents(ModBlocks.ELECTROLYSER, ModItems.CARBON_ELECTRODE)
 			.addStoryBoard("electrolysis/basin", ElectrolysisScenes::basin, PowerGridPonderTags.ELECTRIC_DEVICES)
@@ -179,12 +179,12 @@ public class ModPonderPlugin implements PonderPlugin {
 		ItemProviderEntry<?> ethanol = ModFluids.chemical(Chemical.ETHANOL).bucket();
 		ItemProviderEntry<?> dichloride = ModFluids.chemical(Chemical.ETHYLENE_DICHLORIDE).bucket();
 		// the blast furnace (0.53.0): its sections, the stoves that heat its blast and the converter that makes steel
-		entries.forComponents(ModBlastFurnace.HEARTH, ModBlastFurnace.BOSH, ModBlastFurnace.STACK, ModBlastFurnace.TOP,
-				ModItems.PIG_IRON)
+		entries.forComponents(ModBlastFurnace.HEARTH_ITEM, ModBlastFurnace.BOSH_ITEM, ModBlastFurnace.STACK_ITEM,
+				ModBlastFurnace.TOP_ITEM, ModItems.PIG_IRON)
 			.addStoryBoard("blast_furnace/intro", BlastFurnaceScenes::intro, HEAT)
 			.addStoryBoard("blast_furnace/stove", BlastFurnaceScenes::stove, HEAT)
 			.addStoryBoard("blast_furnace/converter", BlastFurnaceScenes::converter, HEAT);
-		entries.forComponents(ModBlastFurnace.STOVE)
+		entries.forComponents(ModBlastFurnace.STOVE_ITEM)
 			.addStoryBoard("blast_furnace/stove", BlastFurnaceScenes::stove, HEAT);
 		entries.forComponents(ModBlastFurnace.CONVERTER)
 			.addStoryBoard("blast_furnace/converter", BlastFurnaceScenes::converter, HEAT,
@@ -426,9 +426,9 @@ public class ModPonderPlugin implements PonderPlugin {
 			.add(ModBlocks.RADIATOR)
 			.add(ModBlocks.STEEL_FURNACE)
 			.add(ModBlocks.SPARK_PLUG)
-			.add(ModBlocks.ARC_FURNACE)
-			.add(ModBlastFurnace.HEARTH)
-			.add(ModBlastFurnace.STOVE)
+			.add(ModBlocks.ARC_FURNACE_ITEM)
+			.add(ModBlastFurnace.HEARTH_ITEM)
+			.add(ModBlastFurnace.STOVE_ITEM)
 			.add(ModBlastFurnace.CONVERTER);
 		var materials = entries.addToTag(MATERIALS);
 		for (var entry : KineticFamilies.byName().values())

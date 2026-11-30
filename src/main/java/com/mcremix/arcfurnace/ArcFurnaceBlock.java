@@ -1,5 +1,7 @@
 package com.mcremix.arcfurnace;
 
+import java.util.List;
+
 import org.patryk3211.powergrid.electricity.base.HorizontalElectricBlock;
 import org.patryk3211.powergrid.electricity.base.IDecoratedTerminal;
 import org.patryk3211.powergrid.electricity.base.TerminalBoundingBox;
@@ -24,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -32,8 +35,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * The Arc Furnace's core (0.49.0): the transformer on the east end of its gantry, with the furnace's two terminals on
  * top, where Power Grid's wires go. It is the furnace's Power Grid device and holds everything the furnace holds
- * ({@link ArcFurnaceBlockEntity}); its other blocks are {@link ArcFurnacePartBlock}s. Its item places the whole furnace
- * ({@link ArcFurnaceItem}), and breaking any block of it breaks it all. The copper on its vessel, arms and bus bars
+ * ({@link ArcFurnaceBlockEntity}); its other blocks are {@link ArcFurnacePartBlock}s. Since 0.63.0 its item sets down
+ * the furnace's core, and the rest is built round it ({@link ArcFurnaceLayout#BLUEPRINT}); taking any block of it away
+ * turns the rest back into what they were built from. The copper on its vessel, arms and bus bars
  * weathers by its {@link Patina}, for looks only (Taran, 0.23.0), which every part carries alike: the core alone takes
  * random ticks for it, so the whole weathers as fast as one block, and waxing or scraping any part does them all.
  */
@@ -81,15 +85,19 @@ public class ArcFurnaceBlock extends HorizontalElectricBlock implements IBE<ArcF
 	}
 
 	/**
-	 * Taking it away takes the rest of the furnace with it, which drops nothing: the furnace drops once, from here. Not
-	 * while moving, when Create lifts a contraption's blocks one at a time.
+	 * Taking it away turns the rest of the furnace back into what it was built from, and it drops the furnace's item.
+	 * Not while moving, when Create lifts a contraption's blocks one at a time.
 	 */
 	@Override
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-		if (!moving && !newState.is(this))
-			ArcFurnaceParts.removeAll(level, origin(pos, state), facing(state), pos);
+		ArcFurnaceLayout.BLUEPRINT.removed(state, level, pos, newState, moving);
 		// Power Grid's block hands this on to the block entity, which drops what the furnace holds
 		super.onRemove(state, level, pos, newState, moving);
+	}
+
+	@Override
+	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+		return ArcFurnaceLayout.BLUEPRINT.drops(state, params);
 	}
 
 	/** Weathered, waxed or scraped, the whole furnace follows. */
@@ -113,7 +121,7 @@ public class ArcFurnaceBlock extends HorizontalElectricBlock implements IBE<ArcF
 	@Override
 	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
 		Player player) {
-		return new ItemStack(this);
+		return ArcFurnaceLayout.BLUEPRINT.item();
 	}
 
 	@Override

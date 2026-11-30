@@ -8,9 +8,9 @@ import java.util.List;
 import com.mcremix.McRemix;
 import com.mcremix.arcfurnace.ArcFurnaceBlock;
 import com.mcremix.arcfurnace.ArcFurnaceBlockEntity;
-import com.mcremix.arcfurnace.ArcFurnaceItem;
 import com.mcremix.arcfurnace.ArcFurnaceLayout;
 import com.mcremix.arcfurnace.ArcFurnacePartBlock;
+import com.mcremix.assembly.Blueprint;
 import com.mcremix.cooling.CoolantTanks;
 import com.mcremix.electrolysis.CarbonElectrodeItem;
 import com.mcremix.fluids.Chemical;
@@ -55,8 +55,9 @@ import net.minecraftforge.items.ItemHandlerHelper;
 
 /**
  * 0.49.0 (Taran: "Can you make the arc furnace a cool, industrial-looking multiblock?"): the Arc Furnace three across
- * and four tall, set down whole, broken whole, reached from any of its blocks, melting with three electrodes cooled by
- * its own water jacket, and pouring what it made out of its spout.
+ * and four tall, reached from any of its blocks, melting with three electrodes cooled by its own water jacket, and
+ * pouring what it made out of its spout; since 0.63.0 built a block at a time round its item and taken apart into what
+ * it was built from.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -68,7 +69,7 @@ public class ArcFurnaceTests {
 	}
 
 	static ArcFurnaceBlockEntity build(GameTestHelper h, BlockPos origin, Direction facing) {
-		BlockPos core = ArcFurnaceItem.build(h.getLevel(), h.absolutePos(origin), facing);
+		BlockPos core = ArcFurnaceLayout.BLUEPRINT.build(h.getLevel(), h.absolutePos(origin), facing);
 		return (ArcFurnaceBlockEntity) h.getLevel().getBlockEntity(core);
 	}
 
@@ -163,76 +164,102 @@ public class ArcFurnaceTests {
 			.orElseThrow(() -> new IllegalStateException("no slots at " + rel + " from " + side));
 	}
 
-	// ------------------------------------------------------------------------------------------------ whole
+	// ------------------------------------------------------------------------------------------------ built
 
 	/**
-	 * Its item sets the whole furnace down round where it was put, its spout towards whoever put it there, any way they
-	 * face; a block where any of it would go keeps it out, is named, and the item isn't used up.
+	 * 0.63.0 (Taran: "Can you make it so multiblocks are placed one block at a time and assemble into the multiblock
+	 * when they're complete?"): its item sets down only its transformer, and the furnace assembles round it the moment
+	 * its last block goes in, in any order: the transformer last, facing whoever set it down; or a deck block last,
+	 * facing whichever way the deck, girders and casing were built round the transformer.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
-	public static void anArcFurnaceIsSetDownWholeFacingWhoeverSetsItDown(GameTestHelper h) {
-		// looking south, so it faces north, back towards them
-		TestPlayer player = GT.player(h, p(3, 2, 1));
-		ItemStack item = ModBlocks.ARC_FURNACE.asStack(2);
-		GT.click(h, player, p(3, 1, 5), Direction.UP, 1, item);
+	public static void anArcFurnaceAssemblesWhenItsLastBlockGoesIn(GameTestHelper h) {
+		Blueprint blueprint = ArcFurnaceLayout.BLUEPRINT;
+		// built round where it goes, then the transformer on top by someone looking south: it faces north, at them
 		BlockPos north = p(2, 2, 4);
-		assertWhole(h, north, Direction.NORTH);
+		blueprint.lay(h.getLevel(), h.absolutePos(north), Direction.NORTH, ArcFurnaceLayout.CORE);
+		TestPlayer player = GT.player(h, p(3, 2, 1));
+		ItemStack item = ModBlocks.ARC_FURNACE_ITEM.asStack(2);
+		GT.click(h, player, core(north).below(), Direction.UP, 1, item);
 		h.assertTrue(item.getCount() == 1, "setting it down should use up one item, " + item.getCount() + " left");
-		ArcFurnaceBlockEntity furnace = (ArcFurnaceBlockEntity) h.getBlockEntity(core(north));
-		h.assertTrue(furnace.pourTarget().equals(h.absolutePos(p(3, 2, 3))),
-			"it should pour in front of its middle, towards them: " + furnace.pourTarget());
 
-		// looking west, so it faces east; its core turns with it, to the back of its south side
-		TestPlayer east = GT.player(h, p(14, 2, 12));
-		east.setYRot(90);
-		ItemStack turned = ModBlocks.ARC_FURNACE.asStack();
-		GT.click(h, east, p(10, 1, 12), Direction.UP, 1, turned);
-		BlockPos facingEast = p(9, 2, 11);
-		assertWhole(h, facingEast, Direction.EAST);
-		h.assertTrue(part(facingEast, ArcFurnaceLayout.CORE, Direction.EAST).equals(p(9, 5, 13)),
-			"faced east, its core should be at the back of its south side");
-		ArcFurnaceBlockEntity eastward = (ArcFurnaceBlockEntity) h.getBlockEntity(p(9, 5, 13));
-		h.assertTrue(eastward.pourTarget().equals(h.absolutePos(p(12, 2, 12))),
-			"faced east, it should pour east of its middle: " + eastward.pourTarget());
+		// built facing east round a transformer set down facing north, a deck block in by hand last: it faces east
+		BlockPos east = p(9, 2, 11);
+		BlockPos transformer = part(east, ArcFurnaceLayout.CORE, Direction.EAST);
+		blueprint.lay(h.getLevel(), h.absolutePos(east), Direction.EAST, ArcFurnaceLayout.CORE, 0);
+		GT.click(h, player, transformer.below(), Direction.UP, 1, ModBlocks.ARC_FURNACE_ITEM.asStack());
 
-		// a block where its transformer would go keeps it out
-		BlockPos inTheWay = p(4, 5, 12);
-		h.setBlock(inTheWay, Blocks.STONE);
-		TestPlayer blocked = GT.player(h, p(3, 2, 9));
-		ItemStack kept = ModBlocks.ARC_FURNACE.asStack();
-		GT.click(h, blocked, p(3, 1, 11), Direction.UP, 1, kept);
-		h.assertBlockNotPresent(ModBlocks.ARC_FURNACE_PART.get(), p(3, 2, 11));
-		h.assertTrue(kept.getCount() == 1, "a furnace that didn't go down shouldn't be used up");
-		BlockPos abs = h.absolutePos(inTheWay);
-		String named = abs.getX() + " " + abs.getY() + " " + abs.getZ();
-		List<String> said = blocked.actionBar.stream().map(Keys::of).toList();
-		h.assertTrue(said.stream().anyMatch(m -> m.startsWith("[mcremix.arc_furnace.no_room]") && m.contains(named)),
-			"it should say what is in the way: " + said);
-		h.succeed();
+		h.startSequence()
+			.thenExecuteAfter(1, () -> {
+				assertWhole(h, north, Direction.NORTH);
+				ArcFurnaceBlockEntity furnace = (ArcFurnaceBlockEntity) h.getBlockEntity(core(north));
+				h.assertTrue(furnace.pourTarget().equals(h.absolutePos(p(3, 2, 3))),
+					"it should pour in front of its middle, towards them: " + furnace.pourTarget());
+				h.assertTrue(h.getBlockState(transformer).is(ModBlocks.ARC_FURNACE_CORE.get()),
+					"the transformer should wait for its deck: " + h.getBlockState(transformer));
+				GT.click(h, player, part(east, 0, Direction.EAST).below(), Direction.UP, 1,
+					AllBlocks.INDUSTRIAL_IRON_BLOCK.asStack());
+			})
+			.thenExecuteAfter(1, () -> {
+				assertWhole(h, east, Direction.EAST);
+				h.assertTrue(transformer.equals(p(9, 5, 13)),
+					"faced east, its core should be at the back of its south side");
+				ArcFurnaceBlockEntity eastward = (ArcFurnaceBlockEntity) h.getBlockEntity(transformer);
+				h.assertTrue(eastward.pourTarget().equals(h.absolutePos(p(12, 2, 12))),
+					"faced east, it should pour east of its middle: " + eastward.pourTarget());
+			})
+			.thenSucceed();
+	}
+
+	/** A block where the furnace leaves room, over its vessel, keeps it from assembling; cleared, it assembles. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 80)
+	public static void anArcFurnaceWaitsForRoomOverItsVessel(GameTestHelper h) {
+		Blueprint blueprint = ArcFurnaceLayout.BLUEPRINT;
+		BlockPos origin = p(5, 2, 5), stone = origin.offset(1, 3, 1);
+		blueprint.lay(h.getLevel(), h.absolutePos(origin), Direction.NORTH);
+		h.setBlock(stone, Blocks.STONE);
+		h.runAfterDelay(25, () -> {
+			h.assertTrue(h.getBlockState(core(origin)).is(ModBlocks.ARC_FURNACE_CORE.get()),
+				"stone over its vessel should keep it from assembling");
+			Blueprint.Plan plan = AssemblyTests.plan(h, blueprint, core(origin));
+			h.assertTrue(plan.missing().isEmpty() && plan.blocked() == 1,
+				"it should need nothing but room: " + plan.missing() + ", " + plan.blocked());
+			h.setBlock(stone, Blocks.AIR);
+			h.runAfterDelay(25, () -> {
+				assertWhole(h, origin, Direction.NORTH);
+				h.succeed();
+			});
+		});
 	}
 
 	/**
-	 * Any block broken breaks the whole furnace, which drops once: from its core for a player with a pickaxe, from the
-	 * block itself when something else breaks it, as a drill or an explosion does, into the hand of a player who
-	 * wrenches it, and not at all by hand. What it held spills.
+	 * Any block broken out of the furnace drops what was built into its place, as its block or tool lets it, and the
+	 * rest turns back into its transformer, deck, girders and casing: a deck block for a player with a pickaxe, a casing
+	 * for anything else, as a drill or an explosion, into the hand of a player who wrenches it, and nothing by hand.
+	 * Broken where nothing was built, in the middle of its vessel, the transformer comes out with it, so it doesn't
+	 * just assemble again. What it held spills.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
-	public static void anArcFurnaceBreaksWholeAndDropsOnce(GameTestHelper h) {
-		BlockPos picked = p(0, 2, 1), drilled = p(4, 2, 1), byHand = p(8, 2, 1), wrenched = p(12, 2, 1);
-		for (BlockPos origin : new BlockPos[] { picked, drilled, byHand, wrenched })
+	public static void anArcFurnaceComesApartIntoWhatItWasBuiltFrom(GameTestHelper h) {
+		BlockPos picked = p(0, 2, 1), drilled = p(4, 2, 1), byHand = p(8, 2, 1), wrenched = p(12, 2, 1),
+			hollow = p(4, 2, 9);
+		for (BlockPos origin : new BlockPos[] { picked, drilled, byHand, wrenched, hollow })
 			build(h, origin);
 		load(h, picked, ElectrolysisTests.electrode(), ModItems.TITANIUM_SPONGE.asStack(3));
-		Item furnace = ModBlocks.ARC_FURNACE.get().asItem();
+		Item deck = AllBlocks.INDUSTRIAL_IRON_BLOCK.get().asItem(), girder = AllBlocks.METAL_GIRDER.get().asItem(),
+			casing = AllBlocks.COPPER_CASING.get().asItem();
 
 		TestPlayer player = GT.player(h, p(7, 2, 8));
 		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
 		// a corner of its deck, with a pickaxe
 		player.gameMode.destroyBlock(h.absolutePos(picked));
-		// the middle of its vessel, by anything else
-		h.getLevel().destroyBlock(h.absolutePos(drilled.offset(1, 1, 1)), true);
+		// the casing at the front of its vessel, by anything else
+		BlockPos front = drilled.offset(1, 1, 0);
+		h.getLevel().destroyBlock(h.absolutePos(front), true);
 		// a corner of its gantry, by hand
 		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-		player.gameMode.destroyBlock(h.absolutePos(byHand.offset(0, 3, 0)));
+		BlockPos gantry = byHand.offset(0, 3, 0);
+		player.gameMode.destroyBlock(h.absolutePos(gantry));
 		// the front of its deck, sneaking with a wrench
 		TestPlayer fitter = GT.player(h, p(13, 2, 6));
 		fitter.setItemInHand(InteractionHand.MAIN_HAND, AllItems.WRENCH.asStack());
@@ -241,17 +268,31 @@ public class ArcFurnaceTests {
 		((IWrenchable) wrenchState.getBlock()).onSneakWrenched(wrenchState, new UseOnContext(fitter,
 			InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(wrenchAt).add(0, 0.5, 0), Direction.UP,
 				wrenchAt, false)));
+		// the middle of its vessel, where nothing was built: the transformer comes out with it
+		BlockPos vessel = hollow.offset(1, 1, 1);
+		h.getLevel().destroyBlock(h.absolutePos(vessel), true);
 
 		h.runAfterDelay(1, () -> {
+			Blueprint blueprint = ArcFurnaceLayout.BLUEPRINT;
+			AssemblyTests.assertTakenApart(h, blueprint, core(picked), Direction.NORTH, picked);
+			AssemblyTests.assertTakenApart(h, blueprint, core(drilled), Direction.NORTH, front);
+			AssemblyTests.assertTakenApart(h, blueprint, core(byHand), Direction.NORTH, gantry);
+			AssemblyTests.assertTakenApart(h, blueprint, core(wrenched), Direction.NORTH, wrenched.offset(1, 0, 0));
+			AssemblyTests.assertTakenApart(h, blueprint, core(hollow), Direction.NORTH, vessel, core(hollow));
+			Item furnace = ModBlocks.ARC_FURNACE_ITEM.get();
 			for (BlockPos origin : new BlockPos[] { picked, drilled, byHand, wrenched })
-				assertGone(h, origin);
-			h.assertTrue(loose(h, picked, furnace) == 1, "broken at a corner with a pickaxe it should drop once: "
-				+ loose(h, picked, furnace));
-			h.assertTrue(loose(h, drilled, furnace) == 1, "broken by anything else it should drop once: "
-				+ loose(h, drilled, furnace));
-			h.assertTrue(loose(h, byHand, furnace) == 0, "broken by hand it shouldn't drop");
-			h.assertTrue(loose(h, wrenched, furnace) == 0 && GT.count(fitter, furnace) == 1,
-				"wrenched, it should go into the wrencher's hands once: " + GT.count(fitter, furnace));
+				h.assertTrue(loose(h, origin, furnace) == 0, "coming apart it shouldn't drop its item");
+			h.assertTrue(loose(h, picked, deck) == 1, "broken at a corner with a pickaxe it should drop the deck block: "
+				+ loose(h, picked, deck));
+			h.assertTrue(loose(h, drilled, casing) == 1, "broken by anything else it should drop the casing: "
+				+ loose(h, drilled, casing));
+			h.assertTrue(loose(h, byHand, girder) == 0, "broken by hand it shouldn't drop");
+			h.assertTrue(loose(h, wrenched, deck) == 0 && GT.count(fitter, deck) == 1,
+				"wrenched, the deck block should go into the wrencher's hands: " + GT.count(fitter, deck));
+			h.assertTrue(loose(h, hollow, furnace) == 1
+				&& loose(h, hollow, deck) + loose(h, hollow, girder) + loose(h, hollow, casing) == 0,
+				"broken where nothing was built, it should drop its item, the transformer, and nothing else: "
+					+ loose(h, hollow, furnace));
 			h.assertTrue(loose(h, picked, ModItems.CARBON_ELECTRODE.get()) == 1
 				&& loose(h, picked, ModItems.TITANIUM_SPONGE.get()) == 3, "what it held should spill");
 			h.succeed();
@@ -376,7 +417,8 @@ public class ArcFurnaceTests {
 			h.setBlock(p(14, 2, 8), Blocks.AIR);
 		});
 		h.succeedWhen(() -> {
-			h.assertTrue(h.getBlockState(dry).isAir(), "waiting for the dry furnace to be taken away whole");
+			h.assertTrue(h.getBlockState(dry).is(AllBlocks.INDUSTRIAL_IRON_BLOCK.get()),
+				"waiting for the dry furnace to come apart");
 			DepotBlockEntity depot = (DepotBlockEntity) h.getBlockEntity(spout(cooled));
 			h.assertTrue(depot.getHeldItem().is(ModItems.TITANIUM_INGOT.get()), "the ingot should be poured onto the "
 				+ "depot: " + depot.getHeldItem() + ", " + furnace.status() + ", made " + furnace.made() + ", "

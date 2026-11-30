@@ -4,6 +4,8 @@ import org.patryk3211.powergrid.ponder.base.PowerGridSceneBuilder;
 
 import com.mcremix.arcfurnace.ArcFurnaceBlock;
 import com.mcremix.arcfurnace.ArcFurnaceBlockEntity;
+import com.mcremix.arcfurnace.ArcFurnaceLayout;
+import com.mcremix.assembly.Blueprint;
 import com.mcremix.cooling.WaterCoolerBlock;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.registry.ModBlocks;
@@ -181,11 +183,31 @@ public class TitaniumScenes {
 		Vec3 clamps = util.vector().of(3.5, 4.4, 3.5);
 		Vec3 roof = util.vector().of(3.5, 3.7, 3.5);
 
-		scene.world().showSection(furnace, Direction.DOWN);
-		scene.idle(20);
+		// built a block at a time (0.63.0): the deck, the girders and the casing, then its item, the transformer
+		Blueprint blueprint = ArcFurnaceLayout.BLUEPRINT;
+		Assembling.unform(scene, blueprint, core, Direction.NORTH);
+		for (int y = 0; y < 4; y++) {
+			scene.world().showSection(Assembling.layer(util, blueprint, core, Direction.NORTH, y), Direction.DOWN);
+			scene.idle(8);
+		}
+		scene.idle(7);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("It goes up a block at a time: an industrial iron deck, girder posts and gantry, and copper casing round where the vessel goes")
+			.pointAt(front)
+			.placeNearTarget();
+		scene.idle(100);
+		scene.overlay().showControls(util.vector().topOf(core.below()), Pointing.DOWN, 30)
+			.rightClick()
+			.withItem(ModBlocks.ARC_FURNACE_ITEM.asStack());
+		scene.idle(10);
+		scene.world().showSection(coreBlock, Direction.DOWN);
+		scene.idle(15);
+		Assembling.form(scene, blueprint, core, Direction.NORTH, furnace);
+		scene.idle(10);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("Its item sets the whole furnace down, spout towards you. Molten titanium eats through any crucible, so it melts in a water-cooled copper vessel instead")
+			.text("Its item is the transformer, and whatever goes in last assembles the lot. Molten titanium eats any crucible, so it melts in a water-cooled copper vessel")
 			.pointAt(front)
 			.placeNearTarget();
 		scene.idle(110);
