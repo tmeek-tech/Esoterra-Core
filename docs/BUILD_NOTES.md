@@ -8204,10 +8204,10 @@ its ethylene and fuel gas into their tanks, and the furnace burns the butadiene 
 vessel's sides, set into two bales, the tanks empty; with no sodium a Pressurizer waits, and at 128 RPM it is too slow.
 `theCatalystPressesAndPolybutadieneCuresIntoRubber`: the four recipes load, the catalyst presses two to a batch and four
 polybutadiene cure into four rubber. `butadieneLetLooseSinksAndFlashesAtAFlame`: a bucket let loose high up hangs as one
-cloud and sinks, a pig in it unharmed, and one by a campfire flashes, setting an armour stand alight. On the final tree,
-before and after merging 0.69.2, 705 of 705 GameTests plain, 712 of 712 with `-Pcompanions` and 705 of 705 with
-`-Pquests` (174 quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again changed nothing, and
-`tools/check_zfight.py` found no fights.
+cloud and sinks, a pig in it unharmed, and one by a campfire flashes, setting an armour stand alight. On 0.71.0 alone
+and once merged with 0.69.2, 705 of 705 GameTests plain, 712 of 712 with `-Pcompanions` and 705 of 705 with `-Pquests`
+(174 quests); on the final tree, merged with 0.69.3 and 0.70.0 too, 710 of 710, 717 of 717 and 710 of 710;
+`tools/gen_assets.py` and `tools/gen_quests.py` run again changed nothing, and `tools/check_zfight.py` found no fights.
 
 **Review.** One round over the whole change. It found one thing to fix: with ethanol fed and neither catalyst there,
 a Steel Furnace's or hot tube's goggles named whichever of alumina and the zinc catalyst the game happened to list
