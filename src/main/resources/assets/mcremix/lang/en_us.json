@@ -4853,7 +4853,7 @@
   "mcremix.jei.blast_furnace.gas": "A mB for every mB of blast: half as much on hot blast",
   "mcremix.jei.blast_furnace.fan": "An encased fan blows in 1 mB of air a tick for every %s RPM",
   "mcremix.jei.bessemer_converter": "Bessemer Converter",
-  "mcremix.jei.bessemer_converter.air": "%s mB of air or %s of oxygen an ingot",
+  "mcremix.jei.bessemer_converter.air": "%s mB of air or %s of oxygen",
   "mcremix.jei.bessemer_converter.heat": "No heat needed: the carbon burning keeps it molten",
   "mcremix.jei.bessemer_converter.fan": "A fan into its wind box blows in 1 mB of air a tick for every %s RPM",
   "mcremix.jei.hot_blast_stove": "Hot Blast Stove",
