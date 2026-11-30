@@ -3735,7 +3735,9 @@ RUST_STAGES = ['exposed', 'weathered', 'rusted']
 MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zinc', 'hot'), ('brass', 'searing'),
           ('steel', 'blazing'), ('netherite', 'blazing'), ('aluminium', 'hot'),
           # tin and lead (0.45.0, gen_metals), what they make, and their alloy solder
-          ('tin', 'warm'), ('lead', 'warm'), ('bronze', 'searing'), ('solder', 'warm')]
+          ('tin', 'warm'), ('lead', 'warm'), ('bronze', 'searing'), ('solder', 'warm'),
+          # the blast furnace's pig iron (0.53.0, gen_blast_furnace): it melts well under iron
+          ('pig_iron', 'searing')]
 # Create's blocks that hold or carry fluid: copper, so rated Hot
 CREATE_FLUID_BLOCKS = ['create:fluid_pipe', 'create:encased_fluid_pipe', 'create:glass_fluid_pipe',
                        'create:mechanical_pump', 'create:smart_fluid_pipe', 'create:fluid_valve', 'create:fluid_tank',
@@ -4187,6 +4189,8 @@ ROUGH_METAL = {
     'bronze': PALETTES['bronze'][:3],
     # solder, two parts tin to one of lead, is a little duller than tin
     'solder': ((0xA6, 0xAB, 0xB0), (0x70, 0x75, 0x7C), (0xD0, 0xD4, 0xD7)),
+    # pig iron, a darker and warmer grey than iron, as a cast pig is
+    'pig_iron': ((0x8C, 0x86, 0x80), (0x5A, 0x55, 0x50), (0xBE, 0xB6, 0xAE)),
 }
 
 
@@ -4699,13 +4703,16 @@ CHEMICALS = {
     'liquid_oxygen': ((0x5C, 0x8E, 0xD0), (0x96, 0xBE, 0xEE), (0xDC, 0xEE, 0xFF), 160),
     # the off-roader (0.48.0, gen_car.py): latex, milky white with the faintest cream in it
     'latex': ((0xC8, 0xC2, 0xB0), (0xF2, 0xEE, 0xE2), (0xFF, 0xFF, 0xFA), 255),
+    # the blast furnace (0.53.0, gen_blast_furnace): its top gas a faint grey, hot blast a faint warm white
+    'blast_furnace_gas': ((0xA8, 0xA6, 0xA0), (0xD6, 0xD4, 0xCE), (0xF2, 0xF0, 0xEC), 60),
+    'hot_blast': ((0xE0, 0xC8, 0xAE), (0xF6, 0xE4, 0xCE), (0xFF, 0xF8, 0xEE), 60),
 }
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
          'titanium_tetrachloride', 'carbon_dioxide', 'sour_gas', 'fuel_gas', 'air', 'hot_compressed_air',
          'compressed_air', 'nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'oxygen', 'argon', 'ammonia',
          'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon', 'hot_compressed_oxygen',
-         'compressed_oxygen'}
+         'compressed_oxygen', 'blast_furnace_gas', 'hot_blast'}
 
 
 def liquid_frame(size, phase, waves, palette, shift=0):
@@ -5263,12 +5270,14 @@ METAL_FORMS = {
     'bronze': {'nugget': True, 'sheet': False, 'raw': False},
     # solder is cast into bars, and has no nugget or block
     'solder': {'nugget': False, 'sheet': False, 'raw': False, 'block': False},
+    # pig iron is cast into pigs, and has no nugget or block
+    'pig_iron': {'nugget': False, 'sheet': False, 'raw': False, 'block': False},
 }
 # patterns pressed into sand for a mold: anything ingot-shaped, brick included, or block-shaped
 INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:copper_ingot', 'create:zinc_ingot',
                   'create:brass_ingot', 'mcremix:steel_ingot', 'minecraft:netherite_ingot', 'minecraft:brick',
                   'mcremix:aluminium_ingot', 'mcremix:tin_ingot', 'mcremix:lead_ingot', 'mcremix:bronze_ingot',
-                  'mcremix:solder_bar']
+                  'mcremix:solder_bar', 'mcremix:pig_iron']
 BLOCK_PATTERNS = ['minecraft:iron_block', 'minecraft:gold_block', 'minecraft:copper_block', 'create:zinc_block',
                   'create:brass_block', 'mcremix:steel_block', 'minecraft:netherite_block', 'minecraft:bricks',
                   'mcremix:aluminium_block', 'mcremix:tin_block', 'mcremix:lead_block', 'mcremix:bronze_block']
@@ -8603,10 +8612,16 @@ def gen_formulas():
         alkane_chain(formula(name, 'C%dH%d' % (carbons, 2 * carbons + 2), fluids=fluids), carbons, 0, 0)
 
     # the liquid air plant (stage 4): air is nitrogen and oxygen; ammonia, urea and the nitrogen oxides made from them
-    f = formula('air', 'N2 + O2', fluids=mr('air', 'hot_compressed_air', 'compressed_air', 'liquid_air'))
+    f = formula('air', 'N2 + O2', fluids=mr('air', 'hot_compressed_air', 'compressed_air', 'liquid_air', 'hot_blast'))
     f.branch(f.atom('N', 0, 0), 'N', 0, 1.2, order=3)
     f.sign('+', 2.2, 0)
     f.branch(f.atom('O', 3.4, 0), 'O', 0, 1.2, order=2)
+
+    # a blast furnace's top gas (0.53.0): the nitrogen of its blast, and the carbon monoxide its coke burns to
+    f = formula('blast_furnace_gas', 'CO + N2', fluids=mr('blast_furnace_gas'))
+    f.branch(f.atom('C', 0, 0), 'O', 0, 1.2, order=3)
+    f.sign('+', 2.2, 0)
+    f.branch(f.atom('N', 3.4, 0), 'N', 0, 1.2, order=3)
 
     f = formula('nitrogen', 'N2', fluids=mr('nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen',
                                             'liquid_nitrogen'))
@@ -9726,6 +9741,9 @@ if __name__ == '__main__':
     # the Arc Furnace as a multiblock (0.49.0) adds to the text, tags and schematics written above
     import gen_arc_furnace
     gen_arc_furnace.run(sys.modules[__name__])
+    # the blast furnace, its hot blast stoves and the Bessemer converter (0.53.0)
+    import gen_blast_furnace
+    gen_blast_furnace.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

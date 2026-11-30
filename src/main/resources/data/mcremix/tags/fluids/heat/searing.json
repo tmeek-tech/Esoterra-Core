@@ -8,6 +8,8 @@
     "mcremix:molten_brass",
     "mcremix:flowing_molten_brass",
     "mcremix:molten_bronze",
-    "mcremix:flowing_molten_bronze"
+    "mcremix:flowing_molten_bronze",
+    "mcremix:molten_pig_iron",
+    "mcremix:flowing_molten_pig_iron"
   ]
 }

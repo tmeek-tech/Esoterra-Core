@@ -30,9 +30,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * A sand mold set down (Taran, 0.47.2: the molds as blocks): rammed sand with its pattern's hollow in the top, and a
  * runner cut from one edge to the hollow for the stream to fall in, as a foundry's molds have. Set down where a
- * crucible's stream falls, it turns its runner to the lip; anywhere else, away from whoever set it down, and a wrench
- * turns it. It takes molten metal from above, the stream or a pipe, and sets and breaks out as a mold in the hand does
- * ({@link SandMoldItem}, {@link SandMoldBlockEntity}). Mined, it comes away whole, with what metal it holds.
+ * crucible's, a taphole's or a converter's stream falls, it turns its runner to the lip; anywhere else, away from
+ * whoever set it down, and a wrench turns it. It takes molten metal from above, the stream or a pipe, and sets and
+ * breaks out as a mold in the hand does ({@link SandMoldItem}, {@link SandMoldBlockEntity}). Mined, it comes away
+ * whole, with what metal it holds.
  */
 public class SandMoldBlock extends HorizontalDirectionalBlock implements IBE<SandMoldBlockEntity>, IWrenchable {
 	/** Whether it casts a block, not an ingot. */
@@ -100,18 +101,19 @@ public class SandMoldBlock extends HorizontalDirectionalBlock implements IBE<San
 		return defaultBlockState().setValue(FACING, crucible != null ? crucible : context.getHorizontalDirection());
 	}
 
-	/** The side of {@code pos} a crucible stands on whose stream falls down its column, or null if none does. */
+	/**
+	 * The side of {@code pos} something stands on whose stream falls down its column, or null if none does: a crucible,
+	 * a blast furnace's taphole or a Bessemer converter ({@link MetalPour.Spout}).
+	 */
 	@Nullable
 	public static Direction crucibleSide(LevelReader level, BlockPos pos) {
 		for (Direction side : Direction.Plane.HORIZONTAL)
-			for (int up = 0; up <= CrucibleBlockEntity.MAX_FALL; up++) {
-				if (!(level.getBlockEntity(pos.relative(side).above(up)) instanceof CrucibleBlockEntity crucible))
+			for (int up = 0; up <= MetalPour.MAX_FALL; up++) {
+				if (!(level.getBlockEntity(pos.relative(side).above(up)) instanceof MetalPour.Spout spout)
+					|| spout.pourFacing() != side.getOpposite())
 					continue;
-				CrucibleBlockEntity controller = crucible.controller();
-				if (controller == null || controller.facing() != side.getOpposite())
-					continue;
-				BlockPos lip = controller.lipColumn();
-				if (lip.getX() == pos.getX() && lip.getZ() == pos.getZ() && lip.getY() >= pos.getY())
+				BlockPos lip = spout.pourColumn();
+				if (lip != null && lip.getX() == pos.getX() && lip.getZ() == pos.getZ() && lip.getY() >= pos.getY())
 					return side;
 			}
 		return null;

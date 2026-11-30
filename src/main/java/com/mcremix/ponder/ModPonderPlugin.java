@@ -18,6 +18,7 @@ import com.mcremix.kinetics.KineticPart;
 import com.mcremix.kinetics.KineticVariant;
 import com.mcremix.machines.MachineKind;
 import com.mcremix.movers.MoverKind;
+import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluidBlocks;
 import com.mcremix.registry.ModFluids;
@@ -175,6 +176,17 @@ public class ModPonderPlugin implements PonderPlugin {
 		// the Steel Furnace is a Furnace cased in steel, burning piped fuel and working fluids
 		ItemProviderEntry<?> ethanol = ModFluids.chemical(Chemical.ETHANOL).bucket();
 		ItemProviderEntry<?> dichloride = ModFluids.chemical(Chemical.ETHYLENE_DICHLORIDE).bucket();
+		// the blast furnace (0.53.0): its sections, the stoves that heat its blast and the converter that makes steel
+		entries.forComponents(ModBlastFurnace.HEARTH, ModBlastFurnace.BOSH, ModBlastFurnace.STACK, ModBlastFurnace.TOP,
+				ModItems.PIG_IRON)
+			.addStoryBoard("blast_furnace/intro", BlastFurnaceScenes::intro, HEAT)
+			.addStoryBoard("blast_furnace/stove", BlastFurnaceScenes::stove, HEAT)
+			.addStoryBoard("blast_furnace/converter", BlastFurnaceScenes::converter, HEAT);
+		entries.forComponents(ModBlastFurnace.STOVE)
+			.addStoryBoard("blast_furnace/stove", BlastFurnaceScenes::stove, HEAT);
+		entries.forComponents(ModBlastFurnace.CONVERTER)
+			.addStoryBoard("blast_furnace/converter", BlastFurnaceScenes::converter, HEAT,
+				AllCreatePonderTags.KINETIC_APPLIANCES);
 		entries.forComponents(ModBlocks.STEEL_FURNACE)
 			.addStoryBoard("steel_furnace/intro", SteelFurnaceScenes::intro, HEAT)
 			.addStoryBoard("spark_plug/intro", SparkPlugScenes::intro, HEAT);
@@ -412,7 +424,10 @@ public class ModPonderPlugin implements PonderPlugin {
 			.add(ModBlocks.RADIATOR)
 			.add(ModBlocks.STEEL_FURNACE)
 			.add(ModBlocks.SPARK_PLUG)
-			.add(ModBlocks.ARC_FURNACE);
+			.add(ModBlocks.ARC_FURNACE)
+			.add(ModBlastFurnace.HEARTH)
+			.add(ModBlastFurnace.STOVE)
+			.add(ModBlastFurnace.CONVERTER);
 		var materials = entries.addToTag(MATERIALS);
 		for (var entry : KineticFamilies.byName().values())
 			materials.add(entry);

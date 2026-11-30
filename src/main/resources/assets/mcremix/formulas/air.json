@@ -4,7 +4,8 @@
     "mcremix:air",
     "mcremix:hot_compressed_air",
     "mcremix:compressed_air",
-    "mcremix:liquid_air"
+    "mcremix:liquid_air",
+    "mcremix:hot_blast"
   ],
   "atoms": [
     {

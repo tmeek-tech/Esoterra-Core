@@ -76,6 +76,11 @@ final class Scene {
 		block(state, 0, y, 0);
 	}
 
+	/** A block drawn {@code scale} pixels across rather than a column's size, for a machine too big for the column. */
+	void block(BlockState state, double x, double y, double z, int scale) {
+		AnimatedKinetics.defaultBlockElement(state).atLocal(x, y, z).scale(scale).render(graphics);
+	}
+
 	/**
 	 * A block whose model is given {@code data}, as a level would give it, such as where a vat's doors go; drawn as
 	 * Create's GUI blocks are, cut out or see-through by its model's layers.
