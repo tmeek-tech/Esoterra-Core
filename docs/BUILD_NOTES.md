@@ -6112,6 +6112,8 @@ open.
 
 ## 81. Bakelite brown on what is made with it (0.53.1)
 
+Undone in 0.53.4 (section 84): Taran found it better before, and the Bakelite sheet is black now instead.
+
 Taran on 2026-11-30 at 03:39 UTC: "Can you make items made with bakelite brown?" Built on 0.53.0.
 
 **What is made with Bakelite.** Our recipes take Bakelite for the Electrolyser, the Spark Plug and the Arc Furnace, and
@@ -6293,3 +6295,30 @@ Known gaps: on its side against a wall two blocks high it can end propped at abo
 can't lift it over the wall's top (it drives off); on a staircase too steep to climb (one up per one along) it can slew
 across it and lean to 47° before it comes back down on its wheels; righting from its roof carries it up to 7 m
 sideways, into whatever is there. The width card and the rims question are still open.
+
+## 84. Bakelite black again, and a black Bakelite sheet (0.53.4)
+
+Taran on 2026-11-30 at 05:10 UTC, after trying 0.53.1: "I'm sorry. It was better before. Can you make bakelite sheets
+black instead?" Built on 0.53.3; 0.53.2 touches nothing here.
+
+**0.53.1 undone.** Everything section 81 browned is as it was in 0.53.0. The Electrolyser's head and its terminals'
+collars are black again (`BLACK_BAKELITE`; `BAKELITE_MOULDED` is its old brown again), their two textures byte for byte
+0.53.0's, and so the Spark Plug's insulator is black too. Power Grid's relays, potentiometer, resistor, multimeter,
+switches, socket and device connector, on their own and on a circuit board, are Power Grid's own drawings again:
+`tools/gen_bakelite.py`, its 14 textures under `textures/powergrid`, their entries in `tools/powergrid_textures.json`
+and `assets/minecraft/atlases/blocks.json` are gone.
+
+**A black sheet.** The Bakelite item is Create's sheet drawn in `BLACK_BAKELITE_SHADES`, the warm black of the
+Electrolyser's head: `#121010` along its shadowed edges, `#3A3431` on its face and a glossy `#7C736E` where the light
+catches its rim. Its mean lightness is 44, between vanilla's coal (35) and netherite ingot (59), so it reads as black
+without losing its shape in a slot. `BAKELITE_SHADES`, the old brown, now only draws the Arc Furnace's bushings, which
+stay as they were.
+
+**Tests.** Textures only: no GameTest changed. 637 of 637 plain, 644 of 644 with companions and 637 of 637 with FTB
+Quests; with 0.53.2 merged in, as the shared source holds it, 638 of 638, 645 of 645 and 638 of 638.
+
+**Checked in game.** In a dev client: the black sheet in the inventory beside the Electrolyser and the Spark Plug, black
+as in 0.53.0, and Power Grid's parts and circuit boards in their own colours; and in an item frame beside the relay,
+potentiometer, resistor, multimeter and two circuit boards. The client's log has no missing texture.
+
+Known gaps: the Arc Furnace's Bakelite bushings are still brown.

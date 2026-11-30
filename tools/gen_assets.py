@@ -781,7 +781,11 @@ STEEL_SHADES = hexes(0x1A1B21, 0x25262D, 0x33343B, 0x44454C, 0x57585F, 0x6D6E74,
 ALUMINIUM_SHADES = hexes(0x4C5560, 0x66707C, 0x8792A0, 0xA3AEBA, 0xBCC5CF, 0xD3DAE2, 0xE6EBF0, 0xF4F7FA, 0xFFFFFF)
 TITANIUM_SHADES = hexes(0x3A3538, 0x4E494B, 0x645F60, 0x7C7776, 0x96918F, 0xB0ACA9, 0xCAC6C2, 0xE2DED9, 0xF6F4F1)
 PVC_SHADES = hexes(0x80848A, 0x9EA2A8, 0xB8BCC0, 0xCCCFD2, 0xDCDEE0, 0xE8EAEB, 0xF2F3F3, 0xF7F7F8, 0xFCFCFC)
+# brown Bakelite, as the Arc Furnace's bushings are drawn (gen_arc_furnace)
 BAKELITE_SHADES = hexes(0x1E0C06, 0x2C1209, 0x401A0C, 0x562410, 0x6C2E14, 0x823A1A, 0x9C4C24, 0xC07848, 0xE8B488)
+# the Bakelite sheet is black (Taran, 2026-11-30: "Can you make bakelite sheets black instead?"), the warm black of the
+# Electrolyser's head (BLACK_BAKELITE) with a glossy light along its edge, about as dark as vanilla's coal and netherite
+BLACK_BAKELITE_SHADES = hexes(0x121010, 0x181514, 0x1E1A19, 0x241F1E, 0x2A2523, 0x312B29, 0x3A3431, 0x4E4744, 0x7C736E)
 BLISTER_STEEL_SHADES = hexes(0x222226, 0x2E2E33, 0x3E3E43, 0x505055, 0x646469, 0x7A7A7F, 0x929297, 0xB0B0B4, 0xD0D0D2)
 
 
@@ -1237,7 +1241,7 @@ def gen_textures():
     for shape in ('ingot', 'nugget', 'sheet'):
         save_png(create_item_texture(shape, STEEL_SHADES), asset('textures', 'item', f'steel_{shape}.png'))
         save_png(create_item_texture(shape, ALUMINIUM_SHADES), asset('textures', 'item', f'aluminium_{shape}.png'))
-    save_png(create_item_texture('sheet', BAKELITE_SHADES), asset('textures', 'item', 'bakelite.png'))
+    save_png(create_item_texture('sheet', BLACK_BAKELITE_SHADES), asset('textures', 'item', 'bakelite.png'))
     save_png(lump_texture(1245, (0x5A, 0x22, 0x12), (0xC4, 0x6A, 0x3C), accent=(0xE8, 0xC8, 0x9C), accent_chance=0.1),
              asset('textures', 'item', 'bauxite.png'))
     save_png(powder_texture(1246, (0x8C, 0x94, 0xA0), (0xD4, 0xD8, 0xDE), (0xFA, 0xFC, 0xFF), clumps=0.12),
@@ -5801,10 +5805,10 @@ def gen_steam_engine_ponder():
 
 # ------------------------------------------------------------------------------------------------ electrolysis
 
-# moulded Bakelite, glossy brown: dark, base, light, the Bakelite item's own shades, as everything made with Bakelite
-# is brown (Taran, 2026-11-30). The Electrolyser's was black from 0.26.0, when Taran asked for fewer brown pixels on
-# it, so its brown is one even colour (gen_bakelite browns Power Grid's parts the same)
-BAKELITE_MOULDED = (BAKELITE_SHADES[3], BAKELITE_SHADES[5], BAKELITE_SHADES[7])
+# moulded Bakelite, a deep glossy brown: dark, base, light. The Electrolyser's is black, as electrical Bakelite mostly
+# was (Taran, 0.26.0: fewer brown pixels on it)
+BAKELITE_MOULDED = ((0x3A, 0x1A, 0x0A), (0x62, 0x30, 0x14), (0xB8, 0x74, 0x40))
+BLACK_BAKELITE = ((0x0E, 0x0C, 0x0B), (0x20, 0x1C, 0x1A), (0x50, 0x49, 0x44))
 # tinned steel, for the clamps an Electrolyser's terminals sit in: dark, base, light
 TINNED = ((0x5E, 0x60, 0x66), (0x9C, 0x9E, 0xA4), (0xD8, 0xDA, 0xDE))
 # baked carbon, grey-black with a dull sheen; unbaked, browner and matt with the tar still soft in it
@@ -5894,7 +5898,7 @@ def terminals_texture(seed, copper=TERMINAL_COPPER):
 
 def electrolyser_poles_texture(seed):
     """The Electrolyser's terminals, laid out as terminals_texture's (Taran, 0.26.0: fewer red, blue and brown
-    pixels): tinned steel clamps (rows 0 to 3 and 12 to 15), and collars of Bakelite, the + (rows 4 to 7) and
+    pixels): tinned steel clamps (rows 0 to 3 and 12 to 15), and collars of black Bakelite, the + (rows 4 to 7) and
     the - (rows 8 to 11) each marked by a single band of red or blue round the top of its side. The collars' tops
     have a dark hole in the middle, where an electrode stands."""
     rnd = random.Random(seed)
@@ -5910,11 +5914,11 @@ def electrolyser_poles_texture(seed):
                 if x in (1, 2) and row in (1, 2):
                     col = (0x08, 0x07, 0x07)
                 elif x < 4:
-                    col = shade(BAKELITE_MOULDED, (0.66 if x in (0, 3) or row in (0, 3) else 0.5) + n)
+                    col = shade(BLACK_BAKELITE, (0.66 if x in (0, 3) or row in (0, 3) else 0.5) + n)
                 elif row == 0:
                     col = shade(mark, 0.5 + n)
                 else:
-                    col = shade(BAKELITE_MOULDED, 0.42 + n)
+                    col = shade(BLACK_BAKELITE, 0.42 + n)
             img.putpixel((x, y), col + (255,))
     return img
 
@@ -6019,7 +6023,7 @@ def electrode_rod_model(x):
 
 def gen_electrolysis():
     """The Electrolyser and its Carbon Electrodes, and the recipes that settle and split in basins and vats."""
-    save_png(bakelite_texture(1290), asset('textures', 'block', 'electrolyser_bakelite.png'))
+    save_png(bakelite_texture(1290, BLACK_BAKELITE), asset('textures', 'block', 'electrolyser_bakelite.png'))
     save_png(electrolyser_plate_texture(1291), asset('textures', 'block', 'electrolyser_plate.png'))
     # the arc furnace's and spark plug's terminals; the Electrolyser has poles of its own
     save_png(terminals_texture(1292), asset('textures', 'block', 'electrolyser_terminals.png'))
@@ -9738,9 +9742,6 @@ if __name__ == '__main__':
     # the blast furnace, its hot blast stoves and the Bessemer converter (0.53.0)
     import gen_blast_furnace
     gen_blast_furnace.run(sys.modules[__name__])
-    # Bakelite brown on Power Grid's parts made with it, in place of Power Grid's own sprites
-    import gen_bakelite
-    gen_bakelite.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')
