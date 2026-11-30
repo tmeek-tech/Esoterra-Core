@@ -120,9 +120,30 @@ public class ModPartialModels {
 		PartialModel.of(McRemix.asResource("block/bessemer_converter/vessel"));
 
 	public static final PartialModel DIESEL_FLYWHEEL = PartialModel.of(McRemix.asResource("block/diesel_engine/flywheel"));
-	/** The gasoline engine's finned fan flywheel on its shaft, modelled upright with the fan at the top (0.55.0). */
+	/**
+	 * The opened-up diesel engine's moving parts (0.61.0), placed by EngineParts: its crank, the rod and the piston,
+	 * the governor's spindle and one of its two balls, and the rain cap on its stack.
+	 */
+	public static final PartialModel DIESEL_CRANK = PartialModel.of(McRemix.asResource("block/diesel_engine/crank"));
+	public static final PartialModel DIESEL_ROD = PartialModel.of(McRemix.asResource("block/diesel_engine/rod"));
+	public static final PartialModel DIESEL_PISTON = PartialModel.of(McRemix.asResource("block/diesel_engine/piston"));
+	public static final PartialModel DIESEL_GOVERNOR =
+		PartialModel.of(McRemix.asResource("block/diesel_engine/governor"));
+	public static final PartialModel DIESEL_FLYBALL =
+		PartialModel.of(McRemix.asResource("block/diesel_engine/flyball"));
+	public static final PartialModel DIESEL_RAIN_CAP =
+		PartialModel.of(McRemix.asResource("block/diesel_engine/rain_cap"));
+	/**
+	 * The gasoline V6's shaft with its crank pulley and brass flywheel, modelled upright with the flywheel at the top
+	 * (0.61.0; the fan of 0.55.0's twin before it).
+	 */
 	public static final PartialModel GASOLINE_FLYWHEEL =
 		PartialModel.of(McRemix.asResource("block/gasoline_engine/flywheel"));
+	/** One of the V6's six pistons and its cam pulleys (0.61.0), placed by EngineParts. */
+	public static final PartialModel GASOLINE_PISTON =
+		PartialModel.of(McRemix.asResource("block/gasoline_engine/piston"));
+	public static final PartialModel GASOLINE_CAM_PULLEY =
+		PartialModel.of(McRemix.asResource("block/gasoline_engine/cam_pulley"));
 	/** The steel flywheel's wheel without its shaft, fresh and rusted, modelled turning about y (SteelFlywheelVisual). */
 	public static final PartialModel STEEL_FLYWHEEL = PartialModel.of(McRemix.asResource("block/steel_flywheel/block"));
 	public static final PartialModel EXPOSED_STEEL_FLYWHEEL =

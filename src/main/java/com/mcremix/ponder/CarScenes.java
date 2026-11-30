@@ -95,7 +95,7 @@ public class CarScenes {
 		scene.world().modifyEntity(car, e -> ((OffRoader) e).forPonder(OffRoader.ALL_WHEELS | OffRoader.ENGINE, 0, null));
 		scene.overlay().showText(60)
 			.attachKeyFrame()
-			.text("An engine drops in next, diesel or V8, while there's no body in the way")
+			.text("An engine drops in next, diesel or V6, while there's no body in the way")
 			.pointAt(engine)
 			.placeNearTarget();
 		scene.idle(70);
@@ -137,7 +137,7 @@ public class CarScenes {
 		scene.idle(8);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
-			.text("The diesel runs on diesel or kerosene, the V8 on gasoline or naphtha, poured in by the bucket. Sneak and click to open its boot")
+			.text("The diesel runs on diesel or kerosene, the V6 on gasoline or naphtha, poured in by the bucket. Sneak and click to open its boot")
 			.pointAt(tank)
 			.placeNearTarget();
 		scene.idle(90);

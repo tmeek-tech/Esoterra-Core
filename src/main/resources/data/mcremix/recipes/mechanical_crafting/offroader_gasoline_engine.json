@@ -17,8 +17,8 @@
   },
   "pattern": [
     "AFA",
-    "GBG",
-    "AAA"
+    "AGA",
+    "ABA"
   ],
   "result": {
     "item": "mcremix:offroader_gasoline_engine"

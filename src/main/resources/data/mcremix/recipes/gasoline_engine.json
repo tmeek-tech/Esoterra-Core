@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PAP",
-    "FTR",
+    "PPP",
+    "BTR",
     "AAA"
   ],
   "key": {
@@ -13,8 +13,8 @@
     "A": {
       "tag": "forge:plates/aluminium"
     },
-    "F": {
-      "item": "create:propeller"
+    "B": {
+      "item": "create:belt_connector"
     },
     "T": {
       "item": "create:fluid_tank"
