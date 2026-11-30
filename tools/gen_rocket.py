@@ -475,7 +475,7 @@ def recipes():
         'type': 'create:mechanical_crafting', 'acceptMirrored': True, 'key': key, 'pattern': pattern,
         'result': item(name)})
     plates = lambda metal: {'tag': f'forge:plates/{metal}'}
-    # Since 0.70.1 (Taran: "Can you make bigger recipes for rocket parts using the mechanical crafter?") each section's
+    # Since 0.71.2 (Taran: "Can you make bigger recipes for rocket parts using the mechanical crafter?") each section's
     # recipe is a side view of it, seven crafters wide and as tall as the section is (three rows a block, near enough):
     # the decoupler three, the tanks and the hold five, the engine seven, the nose nine. Each is drawn in its section's
     # own skin, the hull 0.63.0 had built round its item (titanium plating, steel or aluminium casing, wool), between

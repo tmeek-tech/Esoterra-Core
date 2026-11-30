@@ -32,7 +32,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * The rocket's sections made big on the Mechanical Crafter (0.70.1, Taran: "Can you make bigger recipes for rocket
+ * The rocket's sections made big on the Mechanical Crafter (0.71.2, Taran: "Can you make bigger recipes for rocket
  * parts using the mechanical crafter?"): each recipe a side view of its section, seven crafters wide and as tall as
  * the section, and nothing else makes one. What takes liquid oxygen or hydrogen is built of nothing that cracks in the
  * cold, as the parts themselves would.
