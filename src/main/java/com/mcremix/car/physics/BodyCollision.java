@@ -9,10 +9,14 @@ import org.joml.Vector3d;
  * The car's body against the blocks around it (0.48.0): its collision box, turned however the car is, meeting the
  * blocks' own collision boxes. Contacts are found both ways, points on the car's box inside a block and points of a
  * block's box inside the car's, and pushed apart with impulses: real ones for the velocity (with a little bounce and
- * scraping friction) and push-only ones that move it out of what it sank into without adding speed.
+ * scraping friction) and push-only ones that move it out of what it sank into without adding speed. Tipped too far for
+ * its springs to hold it (0.53.3), its tyres are solid too: points round each one's two sidewalls meet the blocks as
+ * the box's do, so a car on its side lies on its tyres rather than through them.
  */
 final class BodyCollision {
 	static final int MAX_CONTACTS = 24;
+	/** Points round each sidewall of a tyre. */
+	private static final int TYRE_POINTS = 12;
 	private static final double FRICTION = 0.5, BOUNCE = 0.15, BOUNCE_SPEED = 2.0;
 	private static final double SLOP = 0.005, PUSH = 0.3;
 	private static final int ITERATIONS = 8;
@@ -20,7 +24,9 @@ final class BodyCollision {
 	private final CarSpec spec;
 	/** Points on the car's box, body frame. */
 	private final List<double[]> samples = new ArrayList<>();
-	private final Contact[] contacts = new Contact[MAX_CONTACTS * 4];
+	/** Points round a tyre's sidewalls, from its middle: across, then round. */
+	private final double[][] tyre = new double[2 * TYRE_POINTS][];
+	private final Contact[] contacts = new Contact[MAX_CONTACTS * 6];
 	private int count;
 
 	/** The fastest the body met anything this substep, m/s. */
@@ -54,14 +60,21 @@ final class BodyCollision {
 						samples.add(new double[] { x0 + (x1 - x0) * ix / nx, y0 + (y1 - y0) * iy / ny,
 							z0 + (z1 - z0) * iz / nz });
 				}
+		for (int side = 0; side < 2; side++)
+			for (int k = 0; k < TYRE_POINTS; k++) {
+				// the two sidewalls' points staggered, so between them they go round every half step
+				double a = 2 * Math.PI * (k + 0.5 * side) / TYRE_POINTS;
+				tyre[side * TYRE_POINTS + k] = new double[] { (side - 0.5) * spec.wheelWidth,
+					spec.wheelRadius * Math.cos(a), spec.wheelRadius * Math.sin(a) };
+			}
 	}
 
 	private static int steps(double length, double spacing) {
 		return Math.max(1, (int) Math.ceil(length / spacing));
 	}
 
-	/** Finds where the body is in the blocks around it, as it stands. */
-	void detect(RigidBody body, CarWorld world) {
+	/** Finds where the body is in the blocks around it, as it stands, and its tyres too if they are solid. */
+	void detect(RigidBody body, CarWorld world, Wheel[] wheels, boolean solidTyres) {
 		count = 0;
 		// the body's reach in the world
 		double minX = Double.MAX_VALUE, minY = Double.MAX_VALUE, minZ = Double.MAX_VALUE, maxX = -Double.MAX_VALUE,
@@ -77,14 +90,16 @@ final class BodyCollision {
 			maxZ = Math.max(maxZ, p.z);
 		}
 		// the car's points in blocks
-		for (double[] s : samples) {
-			body.pointToWorld(s[0], s[1], s[2], p);
-			int bx = floor(p.x), by = floor(p.y), bz = floor(p.z);
-			for (int dy = 0; dy >= -1; dy--)
-				for (Box b : world.boxes(bx, by + dy, bz))
-					if (b.contains(p.x, p.y, p.z))
-						carPointInBlock(world, b, bx, by + dy, bz);
-		}
+		for (double[] s : samples)
+			pointInBlocks(body, world, s[0], s[1], s[2]);
+		if (solidTyres)
+			for (Wheel w : wheels) {
+				if (!w.fitted)
+					continue;
+				double y = w.centreY();
+				for (double[] t : tyre)
+					pointInBlocks(body, world, w.hardX + t[0], y + t[1], w.hardZ + t[2]);
+			}
 		// the blocks' points in the car
 		int bx0 = floor(minX), bx1 = floor(maxX), by0 = floor(minY) - 1, by1 = floor(maxY), bz0 = floor(minZ),
 			bz1 = floor(maxZ);
@@ -102,6 +117,16 @@ final class BodyCollision {
 			java.util.Arrays.sort(contacts, 0, count, (a, b) -> Double.compare(b.depth, a.depth));
 			count = MAX_CONTACTS;
 		}
+	}
+
+	/** A point of the car, body frame, in whatever blocks it is in. */
+	private void pointInBlocks(RigidBody body, CarWorld world, double x, double y, double z) {
+		body.pointToWorld(x, y, z, p);
+		int bx = floor(p.x), by = floor(p.y), bz = floor(p.z);
+		for (int dy = 0; dy >= -1; dy--)
+			for (Box b : world.boxes(bx, by + dy, bz))
+				if (b.contains(p.x, p.y, p.z))
+					carPointInBlock(world, b, bx, by + dy, bz);
 	}
 
 	private void carPointInBlock(CarWorld world, Box b, int bx, int by, int bz) {
@@ -264,7 +289,7 @@ final class BodyCollision {
 
 	/** Out of the ground, by push velocity only. */
 	private void push(RigidBody body, Contact c, double dt) {
-		r.set(c.point).sub(body.pos);
+		body.lever(c.point, r);
 		body.pushSpin.cross(r, v).add(body.pushVel);
 		double pn = v.dot(c.normal);
 		double want = PUSH * Math.max(0, c.depth - SLOP) / dt;

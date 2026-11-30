@@ -5,9 +5,10 @@ package com.mcremix.car.physics;
  * tyres two blocks tall (Taran: big enough that rolling up blocky hills doesn't look jarring), set wide to stay up.
  * Lengths are metres (a block is a metre), masses kilograms, forces newtons, torques newton-metres.
  * <p>
- * The body frame has its origin at the centre of mass, +x to the car's left, +y up and +z forward; the world's y is up.
- * The car's own collision box spans the body from just under its frame rails to the top of its roll bar and from
- * bumper to bumper, tyres included; under it the wheels stand on the ground through their springs.
+ * The body frame has its origin in the middle of the car, where its centre of mass was until 0.53.3, +x to the car's
+ * left, +y up and +z forward; the world's y is up. The car's own collision box spans the body from just under its frame
+ * rails to the top of its roll bar and from bumper to bumper, tyres included; under it the wheels stand on the ground
+ * through their springs.
  */
 public final class CarSpec {
 	public static final CarSpec OFF_ROADER = new CarSpec();
@@ -16,7 +17,18 @@ public final class CarSpec {
 	/** Empty, with a full tank. Each rider adds {@link #RIDER_MASS}. */
 	public final double mass = 2400;
 	public static final double RIDER_MASS = 80;
-	/** Moments of inertia about the body's x (pitch), y (yaw) and z (roll) axes. */
+	/**
+	 * How far the centre of mass sits below the body frame's origin. In 0.53.3 it went down below the frame rails (Taran:
+	 * "make it bottom heavy so that it doesn't get stuck on its side"), as if a heavy steel skid plate hung low between
+	 * the wheels: it leans less, rears less, and left on its side it tips back over onto its wheels.
+	 */
+	public final double massY = -0.55;
+	/**
+	 * Tipped onto its side or roof and all but still, it rolls back onto its wheels as hard as a weight this far below
+	 * its centre of mass, its own weight, would pull it: lower than a car could carry one, as a self-righting toy's.
+	 */
+	public final double keel = 2.0;
+	/** Moments of inertia about the centre of mass, around the body's x (pitch), y (yaw) and z (roll) axes. */
 	public final double pitchInertia = 3400, yawInertia = 4200, rollInertia = 1500;
 	/** The collision box, in the body frame. */
 	public final double halfWidth = 1.47, boxBottom = -0.24, boxTop = 1.43, boxFront = 2.20, boxBack = -2.35;
@@ -26,17 +38,20 @@ public final class CarSpec {
 	// ---------------------------------------------------------------- the wheels and springs
 	/** Half the distance between the left and right tyres' middles. */
 	public final double halfTrack = 1.17;
-	/** How far ahead of the centre of mass the front axle is, and behind it the rear. */
+	/** How far ahead of the centre of mass (and the body frame's origin) the front axle is, and behind it the rear. */
 	public final double frontAxle = 1.175, rearAxle = -1.325;
-	/** The wheel's middle at the top of its travel, below the centre of mass. */
+	/** The wheel's middle at the top of its travel, below the body frame's origin. */
 	public final double hardpointY = -0.16;
 	public final double wheelRadius = 1.0, wheelWidth = 0.60;
 	/** The wheel's own inertia about its axle, tyre and rim. */
 	public final double wheelInertia = 40;
 	/** How far a wheel moves on its spring, from full droop up to the bump stop. */
 	public final double travel = 0.40;
-	/** Spring rates, front and rear, and how far in the springs sit at rest with no riders, from full droop. */
-	public final double frontSpring = 39000, rearSpring = 34000, restCompression = 0.16;
+	/**
+	 * Spring rates, front and rear, and how far in the springs sit at rest with no riders, from full droop: softer in
+	 * 0.53.3 (Taran: "make it more bouncy").
+	 */
+	public final double frontSpring = 30000, rearSpring = 26000, restCompression = 0.16;
 	/**
 	 * Where the rubber bump stop starts, as compression, its stiffness (force over compression squared), and the share
 	 * of its push it gives back as it lets go: rubber soaks up a hard landing.
@@ -47,8 +62,12 @@ public final class CarSpec {
 	 * tyre's sidewall soaks up the speed of a hard hit (0.50.1), so bottoming at speed lifts the car rather than kicks it.
 	 */
 	public final double hardStop = 780000, hardStopDamping = 2000, hardStopReturn = 0.25;
-	/** Damping in bump and rebound below the knee, the knee itself in m/s, the slope above it as a share, and a cap. */
-	public final double bumpDamping = 3400, reboundDamping = 5500, damperKnee = 0.25, damperHighShare = 0.33,
+	/**
+	 * Damping in bump and rebound below the knee, the knee itself in m/s, the slope above it as a share, and a cap. In
+	 * 0.53.3 it was cut to about a fifth of critical, so the body bounces two or three times on its springs after a jump
+	 * or a hard bump before it settles; the bump stops give back no more than they did, as more threw it over.
+	 */
+	public final double bumpDamping = 1500, reboundDamping = 2400, damperKnee = 0.25, damperHighShare = 0.33,
 		damperCap = 23000;
 	/** Anti-roll bars, front and rear: force per metre of difference in compression across the axle. */
 	public final double frontAntiRoll = 15000, rearAntiRoll = 8000;
@@ -76,9 +95,13 @@ public final class CarSpec {
 
 	// ---------------------------------------------------------------- the engine and gearbox
 	public final double idleRpm = 750, stallRpm = 2000, redlineRpm = 4300;
-	/** Torque at full throttle, Nm, at each rpm in {@link #torqueRpm}. */
+	/**
+	 * Torque at full throttle, Nm, at each rpm in {@link #torqueRpm}: in 0.53.3 (Taran: "make offroaders faster") a
+	 * bigger turbo's, the same as before to 1,700 rpm, where it climbs and crawls, and above it a peak a third higher
+	 * (820 Nm, from 620), held further up the revs.
+	 */
 	public final double[] torqueRpm = { 0, 700, 1000, 1400, 1700, 2600, 3200, 3800, 4200, 4500 };
-	public final double[] torqueNm = { 205, 285, 395, 555, 620, 620, 575, 485, 405, 340 };
+	public final double[] torqueNm = { 205, 285, 395, 555, 640, 760, 820, 760, 660, 520 };
 	/** The engine's own inertia, flywheel and crank. */
 	public final double engineInertia = 0.3;
 	/** Forward gears, reverse, the final drive and the driveline's efficiency. */
@@ -86,11 +109,14 @@ public final class CarSpec {
 	public final double reverseGear = 3.4, finalDrive = 9.1, efficiency = 0.88;
 	/** The torque converter's torque ratio at stall, falling to 1 at {@link #couplingRatio} turbine over pump speed. */
 	public final double stallTorqueRatio = 1.8, couplingRatio = 0.85;
-	/** Road speeds (km/h) to shift up from each gear, lightly and at full throttle; down {@link #shiftGap} below. */
-	public final double[] shiftLight = { 16, 30, 45, 62 }, shiftFull = { 32, 55, 80, 100 };
+	/**
+	 * Road speeds (km/h) to shift up from each gear, lightly and at full throttle; down {@link #shiftGap} below. Since
+	 * 0.53.3 it holds each gear to its strongest revs, near 3,300 rpm.
+	 */
+	public final double[] shiftLight = { 18, 34, 52, 72 }, shiftFull = { 38, 64, 94, 122 };
 	public final double shiftGap = 10, shiftTime = 0.3;
-	/** Top speed (m/s) forward, held by the governor, and in reverse. */
-	public final double topSpeed = 29.2, reverseTopSpeed = 7;
+	/** Top speed (m/s) forward, held by the governor (since 0.53.3 about 140 km/h, up from 102), and in reverse. */
+	public final double topSpeed = 40, reverseTopSpeed = 7;
 	/** Limited-slip coupling across each axle and between them, Nm per rad/s of difference. */
 	public final double limitedSlip = 160;
 
@@ -122,7 +148,7 @@ public final class CarSpec {
 		return mass * gravity * share / 2 - spring(front) * restCompression;
 	}
 
-	/** How high the centre of mass stands over flat ground at rest. */
+	/** How high the body frame's origin stands over flat ground at rest. */
 	public double restHeight() {
 		return wheelRadius - (hardpointY - (travel - restCompression));
 	}

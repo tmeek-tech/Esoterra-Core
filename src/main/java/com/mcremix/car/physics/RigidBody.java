@@ -5,10 +5,13 @@ import org.joml.Quaterniond;
 import org.joml.Vector3d;
 
 /**
- * A rigid body: where its centre of mass is, how it is turned (body frame to world), how fast it moves and spins (in
- * the world frame), and the forces gathered on it during a step. Inertia is diagonal in the body frame.
+ * A rigid body: where it is, how it is turned (body frame to world), how fast its centre of mass moves and how fast it
+ * spins (in the world frame), and the forces gathered on it during a step. Inertia is diagonal in the body frame, about
+ * the centre of mass, which sits {@link #massOffset} from the body frame's origin (0.53.3: below it, so a car can be
+ * bottom heavy without its parts moving); it turns about that.
  */
 public final class RigidBody {
+	/** The body frame's origin in the world. */
 	public final Vector3d pos = new Vector3d();
 	public final Quaterniond rot = new Quaterniond();
 	public final Vector3d vel = new Vector3d();
@@ -16,6 +19,8 @@ public final class RigidBody {
 
 	double mass, invMass;
 	final Vector3d inertia = new Vector3d(), invInertia = new Vector3d();
+	/** The centre of mass in the body frame. */
+	public final Vector3d massOffset = new Vector3d();
 
 	/** Body to world, and the inverse inertia in the world frame, kept by {@link #updateFrame()}. */
 	final Matrix3d rotation = new Matrix3d();
@@ -25,7 +30,7 @@ public final class RigidBody {
 	/** Velocities that only push the body out of what it sank into, for one substep (split impulses). */
 	final Vector3d pushVel = new Vector3d(), pushSpin = new Vector3d();
 
-	private final Vector3d t1 = new Vector3d(), t2 = new Vector3d();
+	private final Vector3d t1 = new Vector3d(), t2 = new Vector3d(), t3 = new Vector3d();
 	private final Matrix3d m1 = new Matrix3d();
 
 	public void setMass(double mass, double pitch, double yaw, double roll) {
@@ -70,9 +75,20 @@ public final class RigidBody {
 		return toBody(dest.set(world).sub(pos), dest);
 	}
 
+	/** The centre of mass in the world. */
+	public Vector3d massCentre(Vector3d dest) {
+		return rotation.transform(massOffset, dest).add(pos);
+	}
+
+	/** From the centre of mass to a world point. */
+	public Vector3d lever(Vector3d point, Vector3d dest) {
+		rotation.transform(massOffset, t3);
+		return dest.set(point).sub(pos).sub(t3);
+	}
+
 	/** The world velocity of the body at a world point. */
 	public Vector3d velocityAt(Vector3d point, Vector3d dest) {
-		t1.set(point).sub(pos);
+		lever(point, t1);
 		return spin.cross(t1, dest).add(vel);
 	}
 
@@ -85,10 +101,15 @@ public final class RigidBody {
 		force.add(f);
 	}
 
+	/** A turning push about the centre of mass, world frame. */
+	public void addTorque(Vector3d t) {
+		torque.add(t);
+	}
+
 	/** A force at a world point. */
 	public void addForceAt(Vector3d f, Vector3d point) {
 		force.add(f);
-		t1.set(point).sub(pos).cross(f, t2);
+		lever(point, t1).cross(f, t2);
 		torque.add(t2);
 	}
 
@@ -96,14 +117,14 @@ public final class RigidBody {
 	public void applyImpulse(Vector3d impulse, Vector3d point, boolean push) {
 		Vector3d v = push ? pushVel : vel, w = push ? pushSpin : spin;
 		v.fma(invMass, impulse);
-		t1.set(point).sub(pos).cross(impulse, t2);
+		lever(point, t1).cross(impulse, t2);
 		invInertiaWorld.transform(t2);
 		w.add(t2);
 	}
 
 	/** One over the body's effective mass for an impulse along {@code dir} at {@code point}. */
 	public double inverseMassAlong(Vector3d point, Vector3d dir) {
-		t1.set(point).sub(pos);
+		lever(point, t1);
 		t1.cross(dir, t2);
 		invInertiaWorld.transform(t2);
 		t2.cross(t1);
@@ -126,9 +147,13 @@ public final class RigidBody {
 		toWorld(w, spin);
 	}
 
-	/** Velocities into the pose over {@code dt}, the push velocities with them, which are then spent. */
+	/**
+	 * Velocities into the pose over {@code dt}, the push velocities with them, which are then spent: the centre of mass
+	 * moves and the body turns about it.
+	 */
 	public void integratePose(double dt) {
-		pos.fma(dt, vel).fma(dt, pushVel);
+		Vector3d centre = massCentre(t3);
+		centre.fma(dt, vel).fma(dt, pushVel);
 		double wx = spin.x + pushSpin.x, wy = spin.y + pushSpin.y, wz = spin.z + pushSpin.z;
 		double angle = Math.sqrt(wx * wx + wy * wy + wz * wz) * dt;
 		if (angle > 1e-12) {
@@ -138,5 +163,6 @@ public final class RigidBody {
 		pushVel.zero();
 		pushSpin.zero();
 		updateFrame();
+		pos.set(centre).sub(rotation.transform(massOffset, t1));
 	}
 }
