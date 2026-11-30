@@ -6900,7 +6900,8 @@ at 14:09 UTC: "Open it up, parts moving". Read as: the gasoline engine block bec
 becomes that same V6 sitting down in a well in the hood with its parts moving, and the diesel engine's crankcase comes
 off so its crank, rod and piston work in the open, in its dark steel (no yellow or green, its flywheel as it was).
 What the engines do is unchanged: their speed, strength and fuel, and the car's numbers (`EngineSpec.GASOLINE`). Built
-on main at 0.56.0 with 0.53.2 merged in.
+as 0.57.0 on main at 0.56.0 with 0.53.2; 0.58.0 and 0.58.1 landed first and 0.59.0 and 0.60.0 were claimed, so it
+was merged with main at 0.58.1 and landed as 0.61.0.
 
 **Moving parts** (`client/EngineParts`, `client/FuelEngineVisual`, `client/FuelEngineRenderer`). The shaft and
 flywheel turn as any of Create's kinetic parts do; everything else that moves follows the shaft's angle each frame.
@@ -6944,13 +6945,13 @@ firing unevenly (at 0, 90, 240, 330, 480 and 570 degrees of the 720), a lope at 
 
 **Ponder and quests.** The engines' scenes open on what they are now ("a V6, its six pistons out where you can watch
 them"; "one cylinder, its crank in plain sight"), and the off-roader's scenes name the V6. The Off-Roader V6 quest
-("Pistons in plain sight") replaces the V8's; 171 quests as before.
+("Pistons in plain sight") replaces the V8's; 174 quests, as on main.
 
 **Tests.** `CarTests.theV6TakesGasolineAndTheDieselLetsItOut` (renamed) and `GasolineTests.theGasolineRecipesLoad`,
 which now checks the belt in the engine's recipe and the one gasoline engine in the V6's. `tools/gen_oil.py` checks,
 each time it runs, that the diesel's piston crown stays in its bore all the way round (it fails on the first try's
-numbers). In fresh test worlds, 668 of 668 plain, 675 of 675 with companions and 668 of 668 with FTB Quests (171
-quests), as 0.56.0 with 0.53.2 had them.
+numbers). Merged with main at 0.58.1, in fresh test worlds, 669 of 669 plain, 676 of 676 with companions and
+669 of 669 with FTB Quests (174 quests), as 0.58.1 had them.
 
 **Checked in game.** In a dev client joined to a dev server, on Flywheel's instancing backend: four V6s on levers,
 one facing each way, and four diesels, one each way, cranked by creative motors taken away once they caught, all
@@ -6963,6 +6964,17 @@ roader beside a diesel one and a V6 one with no body: the V6 sits in its well, i
 driver in it its pistons pump; from the driver's seat the view ahead is clear over it, only the rover's cog standing
 on the hood's front, as since 0.52.1. Pictures and three short films are in `builds/screenshots/0.61.0`. The sounds
 were checked as files only, not by ear.
+
+**No faces in one plane.** After the z-fighting thread's note, each new model was checked for two elements' faces
+in one plane, facing the same way and overlapping, which flicker: in the V6 the banks' ends on the crankcase's ends,
+the headers' elbows, the wheels' crossed spokes and the shaft's nose against the crank pulley's rim; in the diesel the
+cylinder's foot and fins against the bed, the stack against a fin, the left bearing against its cap, a back bolt
+against the tank and the counterweights against their discs. Each pair is now a tenth of a pixel apart (the back bolts
+moved in from the plate's edge as far as the front ones are), and the generators' models check clean. Where moving
+parts meet, the belt is a tenth of a pixel wider than the crank's pulley and proud of the rims, and the cam pulleys a
+tenth narrower than the crank's, so where their rims cross their faces are 0.05 px apart. Seen again in game, every
+part is in place. The diesel's flywheel, unchanged since 0.36.1, still has some, left to that thread. The GameTests
+above ran before this, which changes only models and the car's picture, none of which a server loads.
 
 Known gaps: the car's V6 turns at a pace the eye can follow, not its real speed; JEI's diesel page shows it from its
 flywheel side and front, where little of its open works shows.

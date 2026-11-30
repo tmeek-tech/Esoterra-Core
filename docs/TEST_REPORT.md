@@ -10,11 +10,12 @@ This covers section 93 of [BUILD_NOTES.md](BUILD_NOTES.md): Taran asked "Can you
 Create style and make it look similar when it's in the off-roader with moving parts? Also put the engine in the
 off-roader deeper into the hood so it doesn't block the front view", and "Can you make the diesel engine look cooler?",
 answered on its card: "Open it up, parts moving". The gasoline engine is now a V6 whose pistons and cams move, the
-off-roader's V8 is that V6 sat in a well in its hood, and the diesel's works turn in the open. Built on main at 0.56.0
-with 0.53.2. Tested on 2026-11-30 against the same versions as 0.46.1.
+off-roader's V8 is that V6 sat in a well in its hood, and the diesel's works turn in the open. Built as 0.57.0 on
+main at 0.56.0 with 0.53.2, then merged with main at 0.58.1 to land as 0.61.0. Tested on 2026-11-30 against the
+same versions as 0.46.1.
 
-**Result:** 0.61.0 built with no errors and passed every GameTest in a fresh test world: 668 of 668 plain, 675 of 675
-with `-Pcompanions` and 668 of 668 with `-Pquests`, where FTB Quests loaded 171 quests. In a dev client both engines
+**Result:** 0.61.0 built with no errors and passed every GameTest in a fresh test world: 669 of 669 plain, 676 of 676
+with `-Pcompanions` and 669 of 669 with `-Pquests`, where FTB Quests loaded 174 quests. In a dev client both engines
 ran facing each way with their parts in place and in step with their shafts, JEI and Ponder drew them running, and the
 off-roader's V6 pumped in its hood well with the view ahead clear from the driver's seat. One fault was found there and
 fixed: the diesel's piston came through its cylinder head at the top of its stroke. Not checked: the jar on a real
@@ -22,12 +23,13 @@ Forge server, and the sounds by ear.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.61.0.jar`, 10,291,004 bytes, SHA-256 `b553da6b…17cf5e06d`; `builds/mcremix-1.20.1-0.61.0.zip` holds the same jar. Its `mods.toml` says 0.61.0; none of its 2,814 PNGs carries a `caBX` chunk; every resource in it matches the source |
-| Generators | Pass | `tools/gen_assets.py` and `tools/gen_quests.py` run again on the final tree changed nothing; 19 chapters and 171 quests. `gen_oil.py` now checks that the diesel's piston stays in its bore all the way round, and fails on the first try's throw and rod |
+| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.61.0.jar`, 10,892,996 bytes, SHA-256 `7e08caf3…1f82b04c`; `builds/mcremix-1.20.1-0.61.0.zip` holds the same jar. Its `mods.toml` says 0.61.0; none of its 3,022 PNGs carries a `caBX` chunk; every resource in it matches the source and none is missing; it has no GameTest class |
+| Generators | Pass | `tools/gen_assets.py` and `tools/gen_quests.py` run again on the final tree changed nothing; 19 chapters and 174 quests. `gen_oil.py` now checks that the diesel's piston stays in its bore all the way round, and fails on the first try's throw and rod |
 | Textures | Pass | Each new texture's darkest 2% is at 0.67 of its mean lightness or lighter (the V6's muffler); the diesel's bore at 0.68 and its polished steel at 0.76 |
-| GameTests, plain | Pass | 668 of 668, as 0.56.0 with 0.53.2: `theV6TakesGasolineAndTheDieselLetsItOut` renamed from the V8's, and `theGasolineRecipesLoad` checking the new recipes |
-| GameTests, with companions | Pass | 675 of 675 |
-| GameTests, with FTB Quests | Pass | 668 of 668 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 171 quests, 0 reward tables" |
+| Faces in one plane | Pass | Each new block and item model checked for two elements' faces in one plane, facing the same way and overlapping: none closer than a tenth of a pixel. Where the moving pulleys' rims cross, 0.05 px apart. Done after the GameTests, changing only models and the car's picture, which a GameTest server doesn't load; seen again in a dev client, every part in place. The diesel's flywheel, unchanged since 0.36.1, still has some (BUILD_NOTES section 93) |
+| GameTests, plain | Pass | 669 of 669, as 0.58.1: `theV6TakesGasolineAndTheDieselLetsItOut` renamed from the V8's, and `theGasolineRecipesLoad` checking the new recipes |
+| GameTests, with companions | Pass | 676 of 676 |
+| GameTests, with FTB Quests | Pass | 669 of 669 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables" |
 | Engines in a dev client | Pass | A dev server driven over RCON and a client joined to it, on Flywheel's instancing backend. Four V6s on levers and four cranked diesels, one facing each way, all running with every part in place. Filmed at 30 frames a second, a V6's cams and its crank's pulley both turned clockwise, the cams at half the pace, facing east and facing south (where the angle is turned round). [The V6](../../builds/screenshots/0.61.0/v6_engine.png), [its belt end](../../builds/screenshots/0.61.0/v6_belt_end.png), [facing each way](../../builds/screenshots/0.61.0/v6_four_ways.png), [running](../../builds/screenshots/0.61.0/v6_running.gif); [the diesel's open works](../../builds/screenshots/0.61.0/diesel_open_works.png), [running](../../builds/screenshots/0.61.0/diesel_running.gif) |
 | Fix: the diesel's piston | Pass | JEI's diesel page showed the piston's crown through the cylinder head at the top of its stroke: a 2 px throw on a 4.25 px rod put it 0.75 px out. A 1.5 px throw on a 3 px rod keeps it in the bore; two seconds' filming of a running diesel's front afterwards showed nothing come through |
 | JEI and Ponder | Pass | Both engine pages draw their engines running ([the V6's](../../builds/screenshots/0.61.0/jei_gasoline_engine.png)); both engines' Ponder scenes played through with their parts moving and their new opening lines ([V6](../../builds/screenshots/0.61.0/ponder_gasoline_engine.png), [diesel](../../builds/screenshots/0.61.0/ponder_diesel_engine.png)) |
