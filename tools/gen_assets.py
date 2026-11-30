@@ -811,25 +811,77 @@ def create_item_texture(shape, shades, seed=None, blisters=False):
 
 # steel, as the Carbon Electrode's stub is drawn: outline, light, top, front, shadow
 STEEL_ITEM = ((0x18, 0x19, 0x1C), (0xAE, 0xAC, 0xAE), (0x7A, 0x79, 0x7C), (0x5A, 0x5A, 0x5E), (0x3E, 0x3E, 0x43))
-# unfired clay: the clay ball's own colour
-CLAY = (0x73, 0x7A, 0x8B)
+# unfired clay, coloured as vanilla's clay ball: outline, shade, body, lit face, highlight
+CLAY_BALL = ((0x40, 0x44, 0x5A), (0x75, 0x7D, 0x90), (0x94, 0x99, 0xA4), (0xA1, 0xA7, 0xB1), (0xAF, 0xB9, 0xD6))
+# the heap a clay pack's charge makes in its tub, and the lumps of it that catch the light
+PACK_HEAP = ({(x, y) for y in range(5, 10) for x in range(3, 13)} | {(x, 4) for x in range(4, 12)}
+             | {(x, 3) for x in range(6, 10)})
+PACK_LUMPS = ((3, 5), (5, 4), (3, 8), (6, 8), (9, 8), (11, 7), (11, 5), (8, 3), (12, 9), (4, 6))
 
 
-def cementation_pack_texture(coke=(0x24, 0x24, 0x28), iron=(0xC8, 0xC8, 0xCC)):
-    """Iron bars packed in coal coke in a box of clay, its lid pressed down and sealed: vanilla's brick in unfired clay
-    (0.52.2: Taran marked the old flat drawing), the seam where the lid meets the box along its lit top edge, with coke
-    and the ends of the bars showing in it. The bronze mix (gen_metals) is drawn the same, copper and tin at its
-    seam."""
-    import gen_colours
-    brick = gen_colours.texture('minecraft:item/brick')
-    img = gen_colours.restyle(brick, CLAY)
-    src, px = brick.load(), img.load()
-    lit = max(luma(src[x, y]) for y in range(16) for x in range(16) if src[x, y][3])
-    seam = sorted((x, y) for y in range(16) for x in range(16) if src[x, y][3] and luma(src[x, y]) >= lit - 1)
-    for i, (x, y) in enumerate(seam):
-        gap = mix(px[x, y][:3], (0, 0, 0), 0.35)
-        px[x, y] = (gap if x < 5 else (coke, gap, iron, gap)[i % 4]) + (255,)
+def shrunk(img, w, h):
+    """An item's drawing made smaller, w by h, in its own colours: each new pixel takes the commonest colour of the
+    pixels under it (the darker on a tie, so outlines hold), and stays clear where more than half of them are."""
+    src = img.crop(img.getbbox())
+    sw, sh = src.size
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    for y in range(h):
+        for x in range(w):
+            x0, y0 = int(x * sw / w), int(y * sh / h)
+            x1, y1 = max(x0 + 1, int((x + 1) * sw / w)), max(y0 + 1, int((y + 1) * sh / h))
+            votes = {}
+            for yy in range(y0, y1):
+                for xx in range(x0, x1):
+                    c = src.getpixel((xx, yy))
+                    votes[c] = votes.get(c, 0) + 1
+            if 2 * sum(n for c, n in votes.items() if c[3] == 0) > sum(votes.values()):
+                continue
+            out.putpixel((x, y), max((c for c in votes if c[3]), key=lambda c: (votes[c], -sum(c[:3]))))
+    return out
+
+
+def clay_pack_texture(base, lumps, ingots):
+    """A charge packed in unfired clay, drawn so you can see what went into it: a tub of clay coloured as vanilla's
+    clay ball, seen from above its front and lit from the left, heaped with the charge (`base`, with `lumps` of it,
+    (x, y, (shade, body, light)), two pixels across), and the ingots that went in lying on top (`ingots`, (drawing, w,
+    h, x, y)), drawn smaller than vanilla draws them, their lower ends inside the tub."""
+    edge, shade, body, lit, shine = CLAY_BALL
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for x in range(2, 14):  # the back rim, mostly under the heap
+        px[x, 5] = edge + (255,)
+        px[x, 6] = (shine if x < 7 else lit) + (255,)
+    for y in range(6, 14):
+        px[1, y], px[14, y] = edge + (255,), edge + (255,)
+    for y in range(7, 10):
+        px[2, y], px[13, y] = lit + (255,), shade + (255,)
+    for (x, y) in PACK_HEAP:
+        px[x, y] = base + (255,)
+    for x, y, (dark, mid, light) in lumps:
+        for dx, dy, c in ((0, 0, light), (1, 0, mid), (0, 1, mid), (1, 1, dark)):
+            if (x + dx, y + dy) in PACK_HEAP:
+                px[x + dx, y + dy] = c + (255,)
+    for drawing, w, h, x, y in ingots:
+        img.alpha_composite(shrunk(drawing, w, h), (x, y))
+    for x in range(2, 14):  # the front: its lit rim, its face, a thumbed dent or two
+        px[x, 10] = (shine if x < 6 else lit) + (255,)
+        for y in (11, 12):
+            px[x, y] = (lit if x < 5 else body if x < 11 else shade) + (255,)
+        px[x, 13] = (body if x < 4 else shade) + (255,)
+        px[x, 14] = edge + (255,)
+    for (x, y) in ((6, 12), (10, 11)):
+        px[x, y] = shade + (255,)
     return img
+
+
+def cementation_pack_texture():
+    """Iron ingots packed in coal coke and sealed in clay: a tub of clay heaped with coke, an iron ingot on it (Taran
+    asked for a pack you can tell by looking at it, after 0.52.2's clay brick with coke and iron dotted along its
+    seam). The bronze mix (gen_metals) is drawn the same way."""
+    import gen_colours
+    coke = ((0x26, 0x26, 0x2A), (0x3A, 0x3A, 0x40), (0x55, 0x56, 0x5C))
+    return clay_pack_texture(coke[0], [(x, y, coke) for x, y in PACK_LUMPS],
+                             [(gen_colours.texture('minecraft:item/iron_ingot'), 9, 6, 5, 3)])
 
 
 def leather_texture(seed):
@@ -6228,37 +6280,27 @@ def pvc_block_texture(seed, fitting=False):
     return img
 
 
-def pvc_pipe_item_texture():
-    """A length of white pipe lying on the diagonal, as vanilla draws its rods (0.52.2: Taran marked the old bent one):
-    round, lit along its upper left, its socket end a little wider at the bottom left and its open end at the top right
-    showing the bore, outlined in grey as vanilla's white items are."""
-    outline_grey, shadow, mid, light, shine = (0x84, 0x88, 0x8E), (0xBA, 0xBE, 0xC4), (0xDC, 0xDE, 0xE0), \
-        (0xF0, 0xF1, 0xF0), (0xFF, 0xFF, 0xFF)
-    bore = ((0x50, 0x54, 0x5C), (0x6E, 0x72, 0x7A))
-    ax, ay, length, r = 3.0, 13.0, 9 * math.sqrt(2), 1.9
+def pvc_pipe_item_texture(seed):
+    """A length of white pipe bent through a right angle, a collar at each end, lit from the upper left."""
+    edge, dark, base, light = PVC
+    rnd = random.Random(seed)
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for y in range(16):
-        for x in range(16):
-            px, py = x + .5 - ax, y + .5 - ay
-            run, across = (px - py) / math.sqrt(2), (px + py) / math.sqrt(2)
-            socket = -0.6 <= run <= 2.6
-            if not (-0.6 <= run <= length and abs(across) <= (r + 0.75 if socket else r)):
-                continue
-            t = 0.5 - across / r * 0.5
-            col = shine if -0.9 < across < -0.2 else along((shadow, mid, light), t)
-            if socket and abs(across) > r:
-                col = mix(col, shadow, 0.3)
-            if abs(run - 2.6) < 0.5 and abs(across) > r - 0.5:
-                col = mix(col, outline_grey, 0.5)  # the step down from the socket
-            end = run - length + 1.3
-            if end > 0 and (end / 1.3) ** 2 + (across / r) ** 2 <= 1.0:
-                col = bore[0] if (end / 1.3) ** 2 + (across / r) ** 2 < 0.45 else bore[1] if across < 0 else light
-            img.putpixel((x, y), col + (255,))
-    shape = {(x, y) for y in range(16) for x in range(16) if img.getpixel((x, y))[3]}
-    for y in range(16):
-        for x in range(16):
-            if (x, y) not in shape and any((x + dx, y + dy) in shape for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                img.putpixel((x, y), outline_grey + (255,))
+    parts = [
+        # x0, y0, x1, y1, collar
+        (3, 10, 10, 12, False), (9, 4, 11, 12, False),
+        (1, 9, 2, 13, True), (8, 2, 12, 3, True),
+    ]
+    for x0, y0, x1, y1, collar in parts:
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                # across the pipe: lit on its upper or left side, shaded on the other
+                across = (y - y0) / max(1, y1 - y0) if x1 - x0 > y1 - y0 else (x - x0) / max(1, x1 - x0)
+                t = 1 - across + rnd.uniform(-0.06, 0.06)
+                col = mix(dark, base, min(1.0, t * 1.8)) if t < 0.55 else mix(base, light, min(1.0, (t - 0.55) * 2))
+                if collar:
+                    col = mix(col, dark, 0.25)
+                img.putpixel((x, y), col + (255,))
+    outline(img, edge)
     return img
 
 
@@ -6287,7 +6329,7 @@ def gen_plastics():
     edge, dark, base, light = PVC
     save_png(powder_texture(1302, dark, base, light), asset('textures', 'item', 'pvc_resin.png'))
     save_png(create_item_texture('sheet', PVC_SHADES), asset('textures', 'item', 'pvc_sheet.png'))
-    save_png(pvc_pipe_item_texture(), asset('textures', 'item', 'pvc_pipe.png'))
+    save_png(pvc_pipe_item_texture(1304), asset('textures', 'item', 'pvc_pipe.png'))
     save_png(pvc_block_texture(1305), asset('textures', 'block', 'pvc_pipe.png'))
     save_png(pvc_block_texture(1306, fitting=True), asset('textures', 'block', 'pvc_fitting.png'))
     for name in ('pvc_resin', 'pvc_sheet', 'pvc_pipe'):

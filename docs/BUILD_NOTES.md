@@ -6276,7 +6276,34 @@ potentiometer, resistor, multimeter and two circuit boards. The client's log has
 
 Known gaps: the Arc Furnace's Bakelite bushings are still brown.
 
-## 85. Rocket stages, liquid hydrogen, a landing to fly, armalcolite, helium-3 and the fusion heater (0.54.0)
+## 85. The ore items and PVC pipe as they were, and packs you can read (0.53.5)
+
+On 0.52.2's redrawn textures, Taran asked: "Can you revert the ore textures and pvc pipe texture? Also try again for
+the bronze mix and cementation pack. Try and make it so you can tell what they are by looking at them." Only `tools/`
+and PNGs changed; no code.
+
+**Back as they were.** The ten ore items 0.52.2 drew from vanilla's and Create's items (bog iron, hematite, pyrite,
+galena, cassiterite, ilmenite, sphalerite, gold quartz, copper matte and chalcopyrite) and the PVC pipe item are drawn
+as 0.52.1 drew them again, pixel for pixel: `gen_ores.item_texture` and `inside()` are 0.52.1's, `ITEM_DRAWINGS` and
+`drawn_item` are gone, and `pvc_pipe_item_texture` is the bent pipe again. "The ore textures" was read as these items:
+black sand and ilmenite sand, listed under ore and rock on the picker page, keep 0.52.2's looks.
+
+**Packs you can read.** 0.52.2 drew both packs as vanilla's brick in clay with their charge dotted along its seam,
+which didn't say what was in them. Each is now a tub of unfired clay, coloured as vanilla's clay ball and seen from
+above its front, heaped with what went into it (`gen_assets.clay_pack_texture`): the cementation pack with coal coke
+and an iron ingot lying on it, the bronze mix with bits of copper and tin and a copper ingot and a tin ingot lying
+crossed on top. The ingots are vanilla's iron and copper ingots and the mod's tin ingot drawn smaller (`shrunk`: each
+new pixel takes the commonest colour of the pixels under it, the darker on a tie so the outline holds). Between their
+ingredients and what they fire into, each reads as its recipe.
+
+**Tests.** No code changed, so the tests are 0.53.4's: 637 of 637 plain, 644 of 644 with companions and 637 of 637
+with FTB Quests; with 0.53.2 merged in, as the shared source and the jar in builds hold both, 638, 645 and 638.
+
+**Checked in game.** In a dev client: the cementation pack in an item frame between an iron ingot, coal coke and a clay
+ball and the blister steel it fires into, the bronze mix between a copper ingot, a tin ingot and a clay ball and a
+bronze ingot, both again in the hotbar, and the ten ore items and the PVC pipe in item frames.
+
+## 86. Rocket stages, liquid hydrogen, a landing to fly, armalcolite, helium-3 and the fusion heater (0.54.0)
 
 On 2026-11-30 at 03:54 UTC Taran said "Can you add all of those?" to five rocket ideas: staging, so a spent kerosene
 section drops away and a taller rocket carries more; a launch to watch, with a countdown, smoke from the pad's flame
@@ -6287,7 +6314,7 @@ all answered by 04:21 UTC (`rocket-upgrades-cards.md` in project memory): a spen
 are; a landing over 3 m/s crumples the legs, and the rocket can't launch until they're mended with titanium sheets; and
 helium-3 fuels a fusion heater under Create's boilers. At 06:11 UTC Taran asked for the nose's cone smooth ("Can you
 make the cones on the rocket and blast furnace?"), and that is here too. Built on 0.52.1, then merged with main's 0.52.2
-to 0.53.4.
+to 0.53.5.
 
 **Stages** (`RocketPlan.Stage`, `RocketSurvey.StagePlan`, `RocketDecouplerBlock`). A **Rocket Decoupler** is a section
 three blocks across and one tall (250 kg, a ring of bolts: brass and titanium plates, pistons and a precision mechanism
@@ -6331,8 +6358,8 @@ it, to "fly back within" however many minutes the spare over what the way home b
 the hearts of the moon's ilmenite beds under the basalt plains, about a fifth of each bed, in its own ore in smooth
 basalt (four looks, laths of it in the rock). Crushed, its ore gives armalcolite (one, and three quarters of another),
 and armalcolite gives rutile directly (two, and half of another), with too little iron in it to want the black sand
-and electromagnet that ilmenite needs. Its item is drawn from vanilla's amethyst shard in grey-brown, one lath, as the
-other ores' items have been drawn since 0.52.2. **Helium-3**: regolith fired Blazing in the Furnace turns to glass and
+and electromagnet that ilmenite needs. Its item is a dark lump of it, the edges of its laths catching the light, drawn
+as the other ores' items are. **Helium-3**: regolith fired Blazing in the Furnace turns to glass and
 gives off 10 mB of it, dark regolith 25. The **Fusion Heater** (`FusionHeaterBlock`, `FusionHeaterBlockEntity`;
 titanium plates, Power Grid magnets, an aluminium fluid tank and an integrated circuit on Mechanical Crafters) takes
 helium-3 piped into any side but its top, 1,000 mB. Under a boiler with an engine or whistle to drive, it burns a mB
