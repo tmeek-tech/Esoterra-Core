@@ -321,8 +321,8 @@ public class ModBlocks {
 	}
 
 	/**
-	 * Basalt crushed or milled fine: dark sand of magnetite with rutile in it. An electromagnet over it pulls the iron
-	 * out and leaves the rutile. It falls like sand.
+	 * Mined ilmenite crushed fine: dark sand of magnetite with rutile in it. An electromagnet over it pulls the iron out
+	 * and leaves the rutile. It falls like sand. Basalt crushed or milled into it too until Taran's ask of 2026-11-30.
 	 */
 	public static final BlockEntry<SandBlock> BLACK_SAND = REGISTRATE.block("black_sand", p -> new SandBlock(0x2A2A2E, p))
 		.initialProperties(() -> Blocks.SAND)

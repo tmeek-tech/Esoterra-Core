@@ -448,8 +448,8 @@ holds a part turns **gold**, past 550 **purple** and past 700 **blue**, and keep
 acid strips it back to plain. **Titanium Plating** (four sheets make four) takes the same colours in a Furnace: gold at
 Hot, purple at Searing, blue at Blazing.
 
-**Making titanium.** Basalt crushed or milled is **black sand**, and Power Grid's electromagnet pulls the iron out of it,
-leaving **rutile**. Salt water in a heated basin with nothing working it boils down to **salt**; melted in a crucible,
+**Making titanium.** Titanium has to be mined: **ilmenite**, from seams deep in the deepslate, crushes into **black
+sand**, and Power Grid's electromagnet pulls the iron out of it, leaving **rutile**. Salt water in a heated basin with nothing working it boils down to **salt**; melted in a crucible,
 an Electrolyser splits it into **molten sodium** and chlorine (sodium meeting water goes off with a bang and a burst of
 fire). Rutile and coal coke pressed with pitch make **Rutile Briquettes**, and chlorine run over one in a Steel
 Furnace at Blazing gives **titanium tetrachloride**, which fumes into white smoke and acid mist if it escapes. Stirred
@@ -623,7 +623,7 @@ pipes, pumps and tanks, and the weathered copper and rusted iron ones, are Creat
 `tools/create_fluid_textures.json` (Create is MIT licensed). The electric pumps and the sodium-sulfur and lead-acid
 batteries are Power Grid's own pump and Battery recoloured, kept the same way in `tools/powergrid_textures.json` (Create: Power
 Grid is Apache-2.0 licensed). Exposed and weathered iron and exposed steel are drawn clean, then rusted in patches
-(`rust_patches` in `gen_assets.py`). The metal blocks, the creosote wood, black and ilmenite sand and most mineral
+(`rust_patches` in `gen_assets.py`). The metal blocks, the creosote wood, black sand and most mineral
 items start from a vanilla, Create or Power Grid texture of the same kind, moved to the material's colour by
 `gen_colours.restyle`. Power Grid's parts that are made with Bakelite are its own drawings with their Bakelite brown
 (`tools/gen_bakelite.py`). Power Grid's own files would win over ours, so the brown ones go under `textures/powergrid`,

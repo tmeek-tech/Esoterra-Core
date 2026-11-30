@@ -14,8 +14,8 @@ import java.util.List;
  * land), chalcopyrite (brassy, the deep part of a porphyry body, roasted first) and native copper (sheets in basalt
  * and andesite).
  * Zinc from sphalerite (roasted first, in limestone). Gold from gold quartz veins. Titanium from ilmenite (black, in
- * basalt and deepslate). Pyrite, fool's gold, roasts into hematite and sulfur dioxide. Native sulfur crusts the rock
- * round lava and vents. Bauxite, rock salt and black ilmenite sand are rocks of their own ({@link OwnRock}).
+ * basalt and deepslate), only ever mined (Taran, 2026-11-30). Pyrite, fool's gold, roasts into hematite and sulfur dioxide.
+ * Native sulfur crusts the rock round lava and vents. Bauxite and rock salt are rocks of their own ({@link OwnRock}).
  *
  * <p>Since 0.44.0 (Taran's answer on which minerals: coal, lapis and diamonds too) coal lies in flat seams through the
  * rock laid down as sediment, lapis lazuli in lenses of marble (vanilla's calcite, the mineral marble is made of), and

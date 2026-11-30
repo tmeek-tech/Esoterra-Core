@@ -109,7 +109,7 @@ def ore_blocks(mineral=None):
 # the minerals that are items of their own (sulfur's is the sulfur works' item)
 ITEMS = ['bog_iron', 'hematite', 'magnetite', 'malachite', 'chalcopyrite', 'copper_matte', 'native_copper',
          'sphalerite', 'zinc_calcine', 'gold_quartz', 'ilmenite', 'pyrite', 'cassiterite', 'galena', 'litharge']
-OWN_ROCKS = ['bauxite_ore', 'rock_salt', 'ilmenite_sand', 'kimberlite']
+OWN_ROCKS = ['bauxite_ore', 'rock_salt', 'kimberlite']
 # how many looks each ore block and own rock has, one picked at random for each block
 VARIANTS = 4
 # rocks whose vanilla blockstate shows them mirrored on half their blocks
@@ -775,26 +775,6 @@ def kimberlite_texture(k=0):
     return face.img
 
 
-def ilmenite_sand_texture(k=0):
-    """Beach sand with black ilmenite in streaks along it, as the waves leave it: the streaks lie elsewhere in each
-    look and run on into the next block. A grain of ilmenite darkens the sand under it by a share of its own
-    lightness, greyer, and few lie outside the streaks (0.52.2: Taran marked the old one, black grains strewn hard
-    over the sand)."""
-    rng = random.Random(4203 + 101 * k)
-    img = C.texture('minecraft:block/sand')
-    px = img.load()
-    turn = 2 * math.pi / 16
-    for y in range(16):
-        for x in range(16):
-            band = math.sin(3 * turn * y + turn * x + 1.7 * math.sin(turn * x) + 2.1 * k)
-            if rng.random() < (0.45 if band > 0.6 else 0.2 if band > 0.2 else 0.03):
-                c = px[x, y]
-                share = rng.uniform(0.58, 0.74)
-                grey = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
-                px[x, y] = tuple(int((v * 0.4 + grey * 0.6) * share) for v in c[:3]) + (255,)
-    return img
-
-
 # ------------------------------------------------------------------------------------------------ items
 
 def lump_mask(rng, cx=7.5, cy=8.0, r=4.6, lobes=3):
@@ -935,7 +915,7 @@ def textures():
                     G.save_png(ore_face(mineral, host, face_name, img, k),
                                G.asset('textures', 'block', 'ore', variant(block_id(mineral, host), k) + suffix + '.png'))
         for name, draw in (('bauxite_ore', bauxite_texture), ('rock_salt', rock_salt_texture),
-                           ('ilmenite_sand', ilmenite_sand_texture), ('kimberlite', kimberlite_texture)):
+                           ('kimberlite', kimberlite_texture)):
             G.save_png(draw(k), G.asset('textures', 'block', variant(name, k) + '.png'))
     for name in ITEMS:
         G.save_png(item_texture(name), G.asset('textures', 'item', name + '.png'))
@@ -1004,7 +984,6 @@ def loot():
     G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'bauxite_ore.json'),
                  ore_loot('bauxite_ore', 'mcremix:bauxite', 1, 2))
     G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'rock_salt.json'), ore_loot('rock_salt', 'mcremix:salt', 2, 4))
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'ilmenite_sand.json'), G.loot_self('ilmenite_sand'))
     G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'kimberlite.json'), G.loot_self('kimberlite'))
 
 
@@ -1048,14 +1027,13 @@ def tags():
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', m(hard + ['bauxite_ore', 'rock_salt', 'kimberlite']))
     # kimberlite is the overworld's rock as stone and deepslate are: moss, sculk and dripstone grow over it
     D.add_tag('minecraft', 'blocks', 'base_stone_overworld', m(['kimberlite']))
-    D.add_tag('minecraft', 'blocks', 'mineable/shovel', m(soft + ['ilmenite_sand']))
+    D.add_tag('minecraft', 'blocks', 'mineable/shovel', m(soft))
     D.add_tag('minecraft', 'blocks', 'needs_stone_tool', m(['bauxite_ore']))
     for kind in ('blocks', 'items'):
         D.add_tag('forge', kind, 'ores/aluminum', m(['bauxite_ore']))
         D.add_tag('forge', kind, 'ores/aluminium', m(['bauxite_ore']))
         D.add_tag('forge', kind, 'ores/salt', m(['rock_salt']))
         D.add_tag('forge', kind, 'ores', m(['bauxite_ore', 'rock_salt']))
-        D.add_tag('forge', kind, 'sand', m(['ilmenite_sand']))
     for mineral, metal in RAW.items():
         D.add_tag('forge', 'items', f'raw_materials/{metal}', m([mineral]))
         D.add_tag('forge', 'items', 'raw_materials', m([mineral]))
@@ -1107,13 +1085,12 @@ def recipes():
     # lead: galena roasted to litharge, giving off sulfur dioxide, and the litharge fired Hot into lead
     firing('litharge', 'mcremix:galena', 'mcremix:litharge', 'hot', 200, (SO2, 100))
     firing('lead_ingot_from_litharge', 'mcremix:litharge', 'mcremix:lead_ingot', 'hot', 200)
-    # titanium: ilmenite crushed is black sand, which the electromagnet already sorts
+    # titanium: ilmenite crushed is black sand, which the electromagnet sorts into rutile. Since Taran's ask of
+    # 2026-11-30 (titanium has to be mined) it is the only black sand: basalt no longer crushes or mills into it, and
+    # the beaches' ilmenite sand, which washed into it, is gone
     G.recipe('crushing/black_sand_from_ilmenite', {
         'type': 'create:crushing', 'ingredients': [G.item('mcremix:ilmenite')], 'processingTime': 200,
         'results': [G.item('mcremix:black_sand'), {'item': 'mcremix:black_sand', 'chance': 0.5}]})
-    G.recipe('splashing/ilmenite_sand', {
-        'type': 'create:splashing', 'ingredients': [G.item('mcremix:ilmenite_sand')],
-        'results': [G.item('mcremix:black_sand'), {'item': 'minecraft:sand', 'chance': 0.5}]})
     # an ore block (as Silk Touch takes it) crushes into its mineral, more than mining gives, as Create's ores do;
     # cassiterite's and galena's are Create's own tin and lead ore crushing, taken over above
     for mineral, (_, drop, low, high, _) in MINERALS.items():
@@ -1154,7 +1131,6 @@ BODY_BIOMES = {
     'gold': ['#minecraft:is_badlands', '#minecraft:is_mountain', '#minecraft:is_hill',
              {'id': '#forge:is_mountain', 'required': False}],
     'gold_high': ['#minecraft:is_badlands'],
-    'ilmenite_sand': ['#minecraft:is_beach'],
     'bauxite': ['#minecraft:is_jungle', '#minecraft:is_savanna', {'id': '#forge:is_jungle', 'required': False}],
     'rock_salt': ['#minecraft:is_badlands', 'minecraft:desert', {'id': '#forge:is_desert', 'required': False}],
     # where the old coal swamps were: forests, plains, swamps and river lowlands
@@ -1259,9 +1235,6 @@ def lang():
         'block.mcremix.rock_salt.tooltip.summary': (
             'Halite in thick beds, left by seas that dried up long ago, deep under _deserts_ and _badlands_. It '
             'breaks into _salt_.'),
-        'block.mcremix.ilmenite_sand': 'Ilmenite Sand',
-        'block.mcremix.ilmenite_sand.tooltip.summary': (
-            'Beach sand streaked black where the waves sorted out the heavy grains. _Wash_ it for _black sand_.'),
         'item.mcremix.bauxite.tooltip.summary': (
             "Aluminium's ore, mined from _bauxite_ just under the ground of _jungles_ and _savannas_."),
         'block.mcremix.kimberlite': 'Kimberlite',
