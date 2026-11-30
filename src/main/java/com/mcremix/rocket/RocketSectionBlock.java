@@ -343,7 +343,8 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 
 	/**
 	 * How wide the nose's cone is {@code h} pixels over its foot, across its flats: a cone bowed out a little, as noses
-	 * are, from the body's 46 to a point 56 pixels up (tools/gen_rocket_looks.py draws it the same).
+	 * are, from the body's 46 to a point 56 pixels up. Its shape steps up this curve; tools/gen_rocket_looks.py draws it
+	 * smooth (0.54.0).
 	 */
 	public static double coneWidth(double h) {
 		return Math.round(46 * Math.pow(Math.max(0, 1 - h / 56), 0.75));

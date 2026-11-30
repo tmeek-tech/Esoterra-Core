@@ -4,8 +4,8 @@ when assembled in a way that fits Create's aesthetic?"; titanium in place of cop
 titanium? Get rid of the copper and give it textures that match Create's quality."). Bodies are eight-sided, as Create's
 shafts and cogs are: riveted titanium kerosene tanks and polished aluminium oxygen tanks between brass bands, a cargo
 hold in the item vault's navy, an engine bay of industrial iron on four titanium fins round a steel bell, and a titanium
-nose stepping up to a brass tip, with portholes, a hatch and a cabin of three of Create's seats inside. The launch pad
-is a deck of andesite plates with a grate in its middle for the flame.
+nose tapering smoothly to a brass tip (0.54.0; it went up in steps before), with portholes, a hatch and a cabin of three
+of Create's seats inside. The launch pad is a deck of andesite plates with a grate in its middle for the flame.
 
 Textures are painted as Create paints its own: a few shades of each metal, picked by hand rather than by noise. Each
 flat of a body is shaded as Create shades a face of its fluid tank, dark at its edges and light across its middle, so
@@ -16,10 +16,15 @@ Each section is drawn by its core block alone (RocketSectionBlock), in the core'
 is the core's, so a body is centred on x = z = 8 and spans -16 to 32. An eight-sided body is four boxes, two square and
 two turned 45 degrees, each drawing only its two ends, which are the octagon's flats. A top or bottom is one square face,
 cut to an octagon by its texture, so the models are cutout. Textures are 1 texel to the pixel, as vanilla's are.
+
+The nose's cone can't be boxes and slope, so it is a mesh (tools/gen_obj.py, Forge's OBJ loader): eight flats, as the
+body's, curving in to the tip, split between the two blocks up its middle that draw it.
 """
 import math
 
 from PIL import Image
+
+import gen_obj
 
 G = None  # gen_assets, set by run()
 
@@ -368,11 +373,6 @@ def bulkhead(w=48):
     return img
 
 
-def ledge(w, pal, base):
-    """A step's top, its ledge: lit, its edge a shade up on its top left and a shade down on its bottom right."""
-    return octagon_mask(sheet(size_for(w)), w, lambda x, y, depth, lit: pal[base + (round(lit) if depth < 1 else 0)])
-
-
 def cabin_wall(window=False, hatch=False):
     """
     The cabin's titanium, rows 3 to 20 of the texture (21 to 4 pixels up the nose), shaded as the tanks are. A porthole
@@ -436,18 +436,44 @@ def cabin_inside(window=False):
     return img
 
 
-def cone():
+def nose_cone():
     """
-    Titanium, a ring of plate to each 4-pixel step of the cone: texture rows run down from the top of the part of the
-    cone a model draws, so each step starts on a row a multiple of 4. A ring is lit along its top edge and a shade down
-    along its foot, where it sits on the ledge of the one under it.
+    One flat of the nose's cone unrolled (0.54.0), a texel to the pixel: the foot on the bottom row, the tip a slant of
+    NOSE_CONE.length above it, every flat drawing the same. Titanium shaded across each flat as the body's flats are,
+    dark at its edges, in three courses of plate, each seam a dark groove over a lit row with a rivet by each end; brass
+    from CONE_BRASS up, raised a little on a lit collar. The shading up the cone is the mesh's own.
     """
-    return fill(sheet(32), TITANIUM, lambda x, y: (6, 5, 5, 4)[y % CONE_STEP])
+    w, h = CONE_TEXTURE
+    img = sheet(w, h)
+    brass = NOSE_CONE.slant_at(CONE_BRASS)
+    seams = [round(NOSE_CONE.slant_at(y)) for y in CONE_SEAMS]
+    for row in range(h):
+        s = h - row - 0.5
+        half = NOSE_CONE.half_width(min(s, NOSE_CONE.length))
+        for x in range(w):
+            t = x + 0.5 - w / 2
+            # across the flat as a body's flat is shaded, squeezed to the flat's width here
+            i = STAVE[min(len(STAVE) - 1, max(0, int((t + half) / (2 * half) * len(STAVE))))] if half > 0.5 else 3
+            if s >= brass:
+                paint(img, x, row, BRASS, (3, 4, 5, 6, 6, 7)[i] + (2 if s - brass < 1 else 0))
+            elif brass - s < 1 or any(seam <= s < seam + 1 for seam in seams):
+                paint(img, x, row, TITANIUM, min(i, 1))
+            elif any(seam - 1 <= s < seam for seam in seams):
+                paint(img, x, row, TITANIUM, 1 if i == 0 else i + 2)
+            else:
+                paint(img, x, row, TITANIUM, i)
+    for seam in seams:
+        s = seam - 3.5
+        half = NOSE_CONE.half_width(s)
+        if half >= 5:
+            for x in (math.floor(w / 2 - half + 2), math.floor(w / 2 + half - 2.5)):
+                bolt(img, x, int(h - s), TITANIUM, 7, 3)
+    return img
 
 
 def brass_tip():
-    """The nose's tip and the fuel line's clamps: brass, in courses as the cone is."""
-    return fill(sheet(32), BRASS, lambda x, y: (8, 6, 5, 3)[y % CONE_STEP])
+    """The fuel line's clamps: brass, in courses."""
+    return fill(sheet(32), BRASS, lambda x, y: (8, 6, 5, 3)[y % 4])
 
 
 def fin_texture():
@@ -615,7 +641,7 @@ def textures():
     save(cabin_wall(hatch=True), 'cabin_hatch')
     save(cabin_inside(), 'cabin_inside')
     save(cabin_inside(window=True), 'cabin_inside_window')
-    save(cone(), 'cone')
+    save(nose_cone(), 'nose_cone')
     save(brass_tip(), 'brass')
     save(fin_texture(), 'fin')
     save(fin_edge(), 'fin_edge')
@@ -630,8 +656,6 @@ def textures():
     save(pad_side(), 'pad_side')
     save(pad_vent(), 'pad_vent')
     save(pad_bottom(), 'pad_bottom')
-    for w, _, _ in CONE:
-        save(ledge(w, BRASS, 7) if w <= BRASS_TIP else ledge(w, TITANIUM, 6), f'cone_{w}')
     for w, _, _ in BELL:
         save(bell_cap(w), f'bell_{w}')
         for heat in range(len(HEAT_RINGS)):
@@ -641,13 +665,16 @@ def textures():
 # ------------------------------------------------------------------------------------------------ geometry
 
 C = 8  # the middle of a section, in its core's frame
-# the nose's cone, from the top of its cabin, 24 pixels up the nose, to its tip at 80, in steps (RocketSectionBlock
-# draws the same for its shape): (width across its flats, bottom, top). A cone bowed out a little, as noses are. Steps
-# this narrow or narrower are brass.
-CONE_STEP = 4
-CONE = [(math.floor(46 * max(0.0, 1 - (y - 24 + CONE_STEP / 2) / 56) ** 0.75 + 0.5), y, y + CONE_STEP)
-        for y in range(24, 80, CONE_STEP)]
-BRASS_TIP = 9
+# the nose's cone, from the top of its cabin, 24 pixels up the nose, to its tip at 80, 46 across its flats at its foot:
+# bowed out a little, as noses are (RocketSectionBlock.coneWidth steps the same curve for its shape). Smooth since 0.54.0:
+# a ring every two pixels, closer near the tip where it curves most, brass from CONE_BRASS up, seams between its courses
+# of plate at CONE_SEAMS; its texture is one flat unrolled, CONE_TEXTURE in size.
+def cone_apothem(y):
+    return 23 * max(0.0, 1 - (y - 24) / 56) ** 0.75
+
+
+NOSE_CONE = gen_obj.Revolved([(y, cone_apothem(y)) for y in list(range(24, 75, 2)) + [76, 77.5, 78.75, 79.5, 80]])
+CONE_BRASS, CONE_SEAMS, CONE_TEXTURE = 74, (38, 56), (32, 64)
 # the bell, ring by ring from its throat inside the engine bay down to its mouth, two pixels off the ground
 BELL = [(13, 12, 14), (16, 10, 12), (19, 8, 10), (23, 6, 8), (27, 4, 6), (30, 2, 4)]
 # a fin, out from the engine's flat on each side, a pixel of height at a time: how far out from the section's middle
@@ -673,7 +700,9 @@ for _y in range(FIN_TOP):
         FIN.append((_y, _y + 1, fin_reach(_y)))
 # the fuel line up the north-east flat of the engine and the tanks: how far out its middle is, how wide it is
 PIPE_OUT, PIPE_WIDE = 25, 4
-# the nose's tip, drawn from the block two over its core: the part it is, and the cone above this it draws
+# the nose's cone, drawn from the two blocks up its middle over its core: the lower one's part and the height its foot
+# is at, and the same for the upper, which draws the tip
+NOSE_CONE_PART, NOSE_CONE_FROM = 22, 32
 NOSE_TIP_PART, NOSE_TIP_FROM = 31, 48
 
 
@@ -873,7 +902,7 @@ def decoupler_body():
 
 
 def nose_elements():
-    """The whole nose, in its core's frame but with y from its foot: band, cabin, band and cone."""
+    """The nose but its cone, in its core's frame but with y from its foot: band, cabin and band."""
     elements = band(0)
 
     def cabin_flat(i, s):
@@ -886,11 +915,6 @@ def nose_elements():
     elements += octagon(46, 3, 21, cabin_flat)
     elements += octagon(44, 3, 21, inside_flat, inward=True)
     elements += band(21)
-    for w, y0, y1 in CONE:
-        texture = '#tip' if w <= BRASS_TIP else '#cone'
-        top = 80 if y0 >= NOSE_TIP_FROM else NOSE_TIP_FROM
-        elements += octagon(w, y0, y1, lambda i, s, y0=y0, y1=y1, texture=texture, top=top: face(
-            texture, facet_uv(s, y0, y1, top)), cap_face(f'#cone_{w}', w), None)
     # three seats across the cabin, their backs to the south, in Create's own red seat: its quilted top for the
     # cushion and the backrest, its quilted side for their edges
     for x in (-8, 8, 24):
@@ -980,18 +1004,19 @@ def models():
         model(f'engine_fin_crumpled_{name}', {**base, 'textures': fin_textures,
                                               'elements': crumpled(north, 'north', (C, C + 16), angle)})
 
-    # the nose: from its core a block up, its cabin and the foot of its cone; from two blocks over that, its tip
+    # the nose: from its core a block up, its cabin; from the two blocks over that, its cone, as meshes
     t = section(particle='cabin', wall='cabin', window='cabin_window', hatch='cabin_hatch', inside='cabin_inside',
-                inside_window='cabin_inside_window', cone='cone', tip='brass')
+                inside_window='cabin_inside_window')
     t.update(seat_top='create:block/seat/top_red', seat_side='create:block/seat/side_red')
-    for w, _, _ in CONE:
-        t[f'cone_{w}'] = tex(f'cone_{w}')
     nose = nose_elements()
-    low = [e for e in nose if e['to'][1] <= NOSE_TIP_FROM]
-    high = [e for e in nose if e['to'][1] > NOSE_TIP_FROM]
-    assert all(e['from'][1] >= NOSE_TIP_FROM for e in high)
-    model('nose', {**base, 'textures': t, 'elements': shifted(low, -16)})
-    model('nose_tip', {**base, 'textures': t, 'elements': shifted(high, -NOSE_TIP_FROM)})
+    assert all(e['to'][1] <= 24 for e in nose)
+    model('nose', {**base, 'textures': t, 'elements': shifted(nose, -16)})
+    cone_textures = {'surface': tex('nose_cone'), 'particle': tex('cabin')}
+    for name, foot, above, below in (('nose_cone', NOSE_CONE_FROM, None, NOSE_TIP_FROM),
+                                     ('nose_tip', NOSE_TIP_FROM, NOSE_TIP_FROM, None)):
+        NOSE_CONE.write(G.asset('models', 'block', 'rocket', name + '.obj'), CONE_TEXTURE, centre=(C, C), foot=foot,
+                        above=above, below=below)
+        model(name, gen_obj.obj_model(f'mcremix:models/block/rocket/{name}.obj', cone_textures))
 
     # the pad: a deck of plates, the flame trench through it north to south, its vents at each end (0.54.0)
     elements = [element((-16, 0, -16), (32, 16, 32), {
@@ -1014,8 +1039,14 @@ def models():
     item_model('rocket_engine', {**base, 'textures': {**engine_textures[None], 'fin': tex('fin'), 'edge': tex('fin_edge')},
                                  'elements': untinted(scaled(engine, 0.5, (C, 16, C))),
                                  'display': display(0.5, 16, 0.17, 45)})
-    item_model('rocket_nose', {**base, 'textures': t, 'elements': untinted(scaled(shifted(nose, -32), 0.5, (C, 8, C))),
-                               'display': display(0.5, 8, 0.16)})
+    NOSE_CONE.write(G.asset('models', 'item', 'rocket_nose_cone.obj'), CONE_TEXTURE, colours=False,
+                    transform=lambda p: (C + (p[0] - C) * 0.5, 8 + (p[1] - 32 - 8) * 0.5, C + (p[2] - C) * 0.5))
+    item_model('rocket_nose', {
+        'loader': 'forge:composite', 'textures': {'particle': tex('cabin')}, 'display': display(0.5, 8, 0.16),
+        'children': {
+            'cabin': {**base, 'textures': t, 'elements': untinted(scaled(shifted(nose, -32), 0.5, (C, 8, C)))},
+            'cone': gen_obj.obj_model('mcremix:models/item/rocket_nose_cone.obj', {'surface': tex('nose_cone')},
+                                      item=True)}})
     for block, name, middle, turn in (('rocket_kerosene_tank', 'kerosene_tank', 16, 45),
                                       ('rocket_oxygen_tank', 'oxygen_tank', 16, 45),
                                       ('rocket_hydrogen_tank', 'hydrogen_tank', 16, 45),
@@ -1081,10 +1112,11 @@ def blockstates():
                         apply['y'] = y
                     cases.append({'when': {'part': str(part), 'crumpled': crumpled_}, 'apply': apply})
         if block == 'rocket_nose':
-            drawn.add(NOSE_TIP_PART)
+            drawn |= {NOSE_CONE_PART, NOSE_TIP_PART}
         others = '|'.join(str(p) for p in range(parts) if p not in drawn)
         cases.append({'when': {'part': others}, 'apply': {'model': f'mcremix:block/rocket/{name}_part'}})
-        drawers = [(core, name)] + ([(NOSE_TIP_PART, 'nose_tip')] if block == 'rocket_nose' else [])
+        drawers = [(core, name)] + ([(NOSE_CONE_PART, 'nose_cone'), (NOSE_TIP_PART, 'nose_tip')]
+                                    if block == 'rocket_nose' else [])
         for part, model in drawers:
             if faces:
                 for facing, y in FACING_Y.items():
