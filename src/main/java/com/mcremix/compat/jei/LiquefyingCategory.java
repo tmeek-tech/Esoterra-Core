@@ -40,9 +40,17 @@ public class LiquefyingCategory extends AbstractRecipeCategory<Liquefying.Liquef
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, Liquefying.Liquefied recipe, IFocusGroup focuses) {
 		int through = Liquefying.LIQUID_SHARE * 200;
-		Page.fluid(builder.addSlot(RecipeIngredientRole.INPUT, IN_X, SLOT_Y)
+		boolean chilled = recipe.chill() != null;
+		Page.fluid(builder.addSlot(RecipeIngredientRole.INPUT, IN_X, chilled ? SLOT_Y - 10 : SLOT_Y)
 				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1))
 			.addFluidStack(recipe.compressed().fluid(), through);
+		// hydrogen (0.54.0): liquid nitrogen chills it first, a mB boiling off for each mB of liquid made
+		if (chilled)
+			Page.fluid(builder.addSlot(RecipeIngredientRole.INPUT, IN_X, SLOT_Y + 10)
+					.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1))
+				.addFluidStack(recipe.chill().fluid(), through / Liquefying.LIQUID_SHARE)
+				.addRichTooltipCallback((view, tooltip) -> tooltip.add(
+					Component.translatable("mcremix.jei.liquefying.chill").withStyle(ChatFormatting.GRAY)));
 		Page.fluid(builder.addSlot(RecipeIngredientRole.OUTPUT, OUT_X, SLOT_Y + 10)
 				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1))
 			.addFluidStack(recipe.liquid().fluid(), through / Liquefying.LIQUID_SHARE);

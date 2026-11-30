@@ -45,7 +45,7 @@ public class ModColumn {
 		.register();
 
 	/**
-	 * A block of a condenser's vapour line, laid where the line runs (0.53.7): steel to mine, as its condenser, which it
+	 * A block of a condenser's vapour line, laid where the line runs (0.54.1): steel to mine, as its condenser, which it
 	 * takes with it. It has no item of its own; it lets light through, never smothers anyone and can't be pushed.
 	 */
 	public static final BlockEntry<VapourLineBlock> VAPOUR_LINE = REGISTRATE

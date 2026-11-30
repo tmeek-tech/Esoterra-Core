@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "B": {
+      "tag": "forge:plates/brass"
+    },
+    "T": {
+      "tag": "forge:plates/titanium"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "BTB",
+    "PMP",
+    "BTB"
+  ],
+  "result": {
+    "item": "mcremix:rocket_decoupler"
+  }
+}

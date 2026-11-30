@@ -70,10 +70,11 @@ public class RocketSectionItem extends BlockItem {
 			}
 		}
 		if (!level.isClientSide) {
-			for (int part = 0; part < parts.size(); part++)
-				level.setBlock(parts.get(part), block.partState(part, facing), Block.UPDATE_ALL);
-			BlockPos core = parts.get(block.kind.core());
 			ItemStack stack = context.getItemInHand();
+			for (int part = 0; part < parts.size(); part++)
+				level.setBlock(parts.get(part), block.placedState(block.partState(part, facing), stack),
+					Block.UPDATE_ALL);
+			BlockPos core = parts.get(block.kind.core());
 			updateCustomBlockEntityTag(level, player, core, stack);
 			BlockState placed = level.getBlockState(core);
 			placed.getBlock().setPlacedBy(level, core, placed, player, stack);

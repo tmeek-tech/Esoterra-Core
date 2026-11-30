@@ -1,6 +1,7 @@
 package com.mcremix.ponder;
 
 import com.mcremix.McRemix;
+import com.mcremix.registry.ModMoon;
 import com.mcremix.registry.ModRocket;
 import com.tterrag.registrate.util.entry.ItemProviderEntry;
 import com.tterrag.registrate.util.entry.RegistryEntry;
@@ -9,7 +10,10 @@ import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
 
-/** Ponder scene for the rocket ({@link RocketScenes}), apart from the mod's others. */
+/**
+ * Ponder scenes for the rocket ({@link RocketScenes}), apart from the mod's others; since 0.54.0 its stages and landing,
+ * and the fusion heater that burns the moon's helium-3 ({@link FusionScenes}).
+ */
 public class RocketPonderPlugin implements PonderPlugin {
 	@Override
 	public String getModId() {
@@ -22,5 +26,11 @@ public class RocketPonderPlugin implements PonderPlugin {
 		entries.forComponents(ModRocket.LAUNCH_PAD, ModRocket.ROCKET_ENGINE, ModRocket.KEROSENE_TANK,
 				ModRocket.OXYGEN_TANK, ModRocket.CARGO_HOLD, ModRocket.NOSE)
 			.addStoryBoard("rocket/intro", RocketScenes::intro);
+		entries.forComponents(ModRocket.DECOUPLER, ModRocket.HYDROGEN_TANK)
+			.addStoryBoard("rocket/stages", RocketScenes::stages);
+		entries.forComponents(ModRocket.ROCKET_ENGINE, ModRocket.NOSE)
+			.addStoryBoard("rocket/landing", RocketScenes::landing);
+		entries.forComponents(ModMoon.FUSION_HEATER)
+			.addStoryBoard("fusion_heater/intro", FusionScenes::intro);
 	}
 }

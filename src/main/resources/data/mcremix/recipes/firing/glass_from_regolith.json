@@ -1,0 +1,11 @@
+{
+  "type": "mcremix:firing",
+  "ingredient": {
+    "item": "mcremix:regolith"
+  },
+  "result": {
+    "item": "minecraft:glass"
+  },
+  "heat": "hot",
+  "time": 200
+}

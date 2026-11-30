@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
- * Where a steel condenser's vapour line runs, and the blocks it is laid as (Taran, 0.53.7: "solid so you can't walk
+ * Where a steel condenser's vapour line runs, and the blocks it is laid as (Taran, 0.54.1: "solid so you can't walk
  * through it"). From the condenser beside a column's bottom section it rises one block over the condenser for each
  * section above the bottom one, bends over towards the column a block above its top, and bends down into the top
  * section from the block over it ({@link #run}). The condenser lays a {@link VapourLineBlock} in every block of that

@@ -62,10 +62,14 @@ public class RocketPartBlockEntity extends SmartBlockEntity implements IHaveGogg
 			return false;
 		RocketStack stack = RocketStack.of(level, worldPosition);
 		RocketNoseBlockEntity nose = stack.noseEntity(level);
-		if (nose != null)
-			return nose.addToGoggleTooltip(tooltip, isPlayerSneaking);
+		if (nose != null) {
+			boolean shown = nose.addToGoggleTooltip(tooltip, isPlayerSneaking);
+			addPartNotes(tooltip);
+			return shown;
+		}
 		tooltip.add(RocketSurvey.line(getBlockState().getBlock().getName()));
 		addSectionTooltip(tooltip);
+		addPartNotes(tooltip);
 		tooltip.add(RocketSurvey.line(Component.translatable("mcremix.goggles.rocket.no_nose")
 			.withStyle(ChatFormatting.GRAY)));
 		return true;
@@ -73,4 +77,7 @@ public class RocketPartBlockEntity extends SmartBlockEntity implements IHaveGogg
 
 	/** What the section holds, for goggles on a rocket with no nose yet. */
 	protected void addSectionTooltip(List<Component> tooltip) {}
+
+	/** What goggles say of this section alone, under the rocket's sums or its contents: a hydrogen tank's boil-off. */
+	protected void addPartNotes(List<Component> tooltip) {}
 }

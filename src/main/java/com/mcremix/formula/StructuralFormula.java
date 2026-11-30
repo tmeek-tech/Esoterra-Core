@@ -41,7 +41,8 @@ public record StructuralFormula(String formula, List<ResourceLocation> items, Li
 		Map.entry("Ca", 0xFFA8E6A0), Map.entry("P", 0xFFFF8000), Map.entry("Cu", 0xFFE08A48),
 		Map.entry("Au", 0xFFFFD123), Map.entry("Zn", 0xFFA8ACD8), Map.entry("S", 0xFFE8D838),
 		Map.entry("N", 0xFF6F8CFF), Map.entry("Ar", 0xFF80D1E3), Map.entry("Pt", 0xFFD8D8E4),
-		Map.entry("Ne", 0xFFB3E3F5), Map.entry("Sn", 0xFF9FB8B8), Map.entry("Pb", 0xFF9497AE));
+		Map.entry("Ne", 0xFFB3E3F5), Map.entry("Sn", 0xFF9FB8B8), Map.entry("Pb", 0xFF9497AE),
+		Map.entry("He", 0xFFD9FFFF), Map.entry("Mg", 0xFFA0E060));
 
 	/**
 	 * An atom or group written as its label ("" for a point a bond runs out of the drawing to), centred on its first
