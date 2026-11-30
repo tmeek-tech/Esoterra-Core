@@ -237,7 +237,7 @@ def flywheel_elements(axis='y', spokes=8):
     The shaft and the one heavy flywheel on it, modelled upright with the flywheel at the top (axis 'y', the partial
     the engine turns), or lying along x with the flywheel at its east end (axis 'x', for the item). The wheel is 24
     pixels across, half again the block (Taran, 0.36.1: one flywheel bigger than the block), so it reaches a quarter
-    block past the engine on every side but the shaft's; its rim is an octagon (Taran, 0.62.2: "Can you make the
+    block past the engine on every side but the shaft's; its rim is an octagon (Taran, 0.66.0: "Can you make the
     round shapes on both engines into octogons?"), eight bars square to the axes or turned 45 degrees, every other one
     a little thinner along the shaft, so where two overlap their faces never meet in one plane and flicker. Spokes, four square ones and with eight four more turned 45 degrees,
     and a hub hold it to the shaft.

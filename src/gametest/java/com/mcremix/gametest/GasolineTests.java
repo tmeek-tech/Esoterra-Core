@@ -217,7 +217,7 @@ public class GasolineTests {
 
 	/**
 	 * The engine's and the reforming's recipes load, and gasoline is tagged as other mods know it. Since 0.61.0 the
-	 * engine, a V6, takes a belt for its cams; since 0.62.2 the off-roader takes it as it is (CarTests).
+	 * engine, a V6, takes a belt for its cams; since 0.66.0 the off-roader takes it as it is (CarTests).
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void theGasolineRecipesLoad(GameTestHelper h) {

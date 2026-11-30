@@ -95,7 +95,7 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 		int paint = OffRoaderPaint.body(car.paint());
 		look.tint(paint);
 		model.draw("chassis", pose.last(), out, look, glass);
-		// its engine is a Gasoline Engine's V6 (since 0.62.2 the block itself, no engine of its own)
+		// its engine is a Gasoline Engine's V6 (since 0.66.0 the block itself, no engine of its own)
 		boolean v6 = car.has(OffRoader.ENGINE);
 		if (v6) {
 			model.draw("gasoline_engine", pose.last(), out, look, glass);

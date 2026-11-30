@@ -4,7 +4,7 @@ Jeeps and have big wheels and high suspension"). gen_assets.py calls run() last,
 the lang and tag files written before it and owns the files of the car, its parts and the rubber its tyres are made of.
 
 The car is built where it stands (OffRoader.java): a chassis set down, then four wheels, a Gasoline Engine (the block
-itself since 0.62.2), a body and up to four of Create's seats fitted by hand. Since 0.52.1 the body is a rover as Create
+itself since 0.66.0), a body and up to four of Create's seats fitted by hand. Since 0.52.1 the body is a rover as Create
 would build one (Taran's pick of the three looks 0.52.0 offered), under an awning that dye paints and a banner can
 cover. gen_car_model.py draws it, gen_car_items.py its items; gen_car_sounds.py made its engine sounds, copied in here.
 Its tyres are natural rubber: latex tapped from living jungle trees, set with vinegar, cured hot with sulfur and pressed
@@ -21,7 +21,7 @@ import gen_decor as D
 
 G = None  # gen_assets, set by run()
 SOUNDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sounds', 'offroader')
-# the car's own parts; its engine is the Gasoline Engine block itself (0.62.2)
+# the car's own parts; its engine is the Gasoline Engine block itself (0.66.0)
 PARTS = ['offroader_chassis', 'offroader_wheel', 'offroader_body']
 RUBBER = ['raw_rubber', 'rubber', 'tyre']
 
@@ -55,7 +55,7 @@ def shade(rgb, k):
 
 
 def item_textures():
-    # drawn pixel by pixel in gen_car_items.py (0.62.2)
+    # drawn pixel by pixel in gen_car_items.py (0.66.0)
     for name in ('offroader_wheel', 'tyre', 'raw_rubber', 'rubber', 'offroader_body', 'offroader_chassis'):
         G.save_png(gen_car_items.texture(name), G.asset('textures', 'item', name + '.png'))
         G.write_json(G.asset('models', 'item', name + '.json'),
@@ -147,7 +147,7 @@ def sounds():
     os.makedirs(out, exist_ok=True)
     for name in ('gasoline_low', 'gasoline_high', 'gasoline_start'):
         shutil.copyfile(os.path.join(SOUNDS, name + '.ogg'), os.path.join(out, name + '.ogg'))
-    # the gasoline engine's (0.55.0; a V6's since 0.61.0), the car's only engine since 0.62.2
+    # the gasoline engine's (0.55.0; a V6's since 0.61.0), the car's only engine since 0.66.0
     events = {
         'offroader.gasoline_low': {'sounds': [{'name': 'mcremix:offroader/gasoline_low'}],
                                    'subtitle': 'subtitles.mcremix.offroader.engine'},
@@ -203,7 +203,7 @@ def recipes():
     # a ladder frame of steel, its axles and the transfer case between them
     crafted('offroader_chassis', ['IIIII', 'S G S', 'IIIII'],
             {'I': ingots('steel'), 'S': item('create:shaft'), 'G': item('create:gearbox')})
-    # no engine of its own (0.62.2): a Gasoline Engine goes in as it is
+    # no engine of its own (0.66.0): a Gasoline Engine goes in as it is
     # the rover: an awning, brass casing for the hood, a windscreen, a cog for it, a copper tank and its stack, and
     # andesite casing between its lamps
     crafted('offroader_body', [' WWW ', 'BGKTP', 'LAAAL'],
@@ -263,7 +263,7 @@ def lang():
         'mcremix.offroader.no_room': 'Not enough room for the whole car here',
         'mcremix.offroader.no_engine': 'It has no engine',
         'mcremix.offroader.no_wheels': 'It\'s missing a wheel',
-        # its engine is a Gasoline Engine (0.62.2): it runs on gasoline or naphtha, and turns a diesel away
+        # its engine is a Gasoline Engine (0.66.0): it runs on gasoline or naphtha, and turns a diesel away
         'mcremix.offroader.no_fuel': 'The tank is empty: pour in gasoline or naphtha',
         'mcremix.offroader.wrong_fuel': 'Its V6 runs on gasoline or naphtha',
         'mcremix.offroader.not_diesel': 'A diesel won\'t fit: it takes a Gasoline Engine',

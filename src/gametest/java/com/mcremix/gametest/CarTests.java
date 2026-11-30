@@ -150,7 +150,7 @@ public class CarTests {
 			use(car, player, wheel, hubs[w][0] * 1.2, hubY, hubs[w][1]);
 			h.assertTrue(car.hasWheel(w) && wheel.isEmpty(), "wheel " + w + " didn't go on where it was clicked");
 		}
-		// a diesel won't go in (0.62.2), and it says so; the Gasoline Engine block itself does
+		// a diesel won't go in (0.66.0), and it says so; the Gasoline Engine block itself does
 		ItemStack diesel = ModOil.DIESEL_ENGINE.asStack();
 		use(car, player, diesel, 0, 0.5, 1.2);
 		h.assertTrue(!car.has(OffRoader.ENGINE) && diesel.getCount() == 1, "a diesel engine went in");
@@ -258,7 +258,7 @@ public class CarTests {
 	}
 
 	/**
-	 * Its engine is a Gasoline Engine (0.62.2, Taran: "Can you make the off-roader take a gasoline engine rather than
+	 * Its engine is a Gasoline Engine (0.66.0, Taran: "Can you make the off-roader take a gasoline engine rather than
 	 * adding its own? It would take a gasoline engine and not accept a diesel engine."): the block goes in as it is and
 	 * runs the car on the V6's numbers. Its tank takes gasoline or naphtha and refuses diesel and kerosene, saying what
 	 * it wants, engine in or not. A wrench gives the engine back as the block, the gasoline staying in the tank, and
@@ -625,7 +625,7 @@ public class CarTests {
 			"mechanical_crafting/offroader_wheel", "mechanical_crafting/offroader_chassis",
 			"mechanical_crafting/offroader_body" })
 			h.assertTrue(recipes.byKey(McRemix.asResource(id)).isPresent(), "no recipe " + id);
-		// no engines of its own since 0.62.2: it takes a Gasoline Engine
+		// no engines of its own since 0.66.0: it takes a Gasoline Engine
 		for (String id : new String[] { "mechanical_crafting/offroader_engine",
 			"mechanical_crafting/offroader_gasoline_engine" })
 			h.assertTrue(recipes.byKey(McRemix.asResource(id)).isEmpty(), "a recipe left for " + id);

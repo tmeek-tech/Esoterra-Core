@@ -1,5 +1,5 @@
 """
-The off-roader's items (0.62.2, Taran: "Can you make high quality textures for all the items related to off-roaders?"),
+The off-roader's items (0.66.0, Taran: "Can you make high quality textures for all the items related to off-roaders?"),
 each drawn pixel by pixel as the ore items are (gen_ore_items.py): the chassis, the wheel and the body side on, as the
 car shows them, a tyre, the raw rubber and rubber its tyres are made of, and the tree tap. Each is sixteen rows of
 letters, one per pixel ('.' empty), and its palette, 'O' its outline; light comes from the top left. Their colours are

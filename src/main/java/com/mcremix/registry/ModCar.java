@@ -36,7 +36,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * The off-roader (0.48.0): the car, the parts it is built from where it stands, and the rubber its tyres are made of,
- * tapped from jungle trees. Its engine is no part of its own but the Gasoline Engine block itself (0.62.2, Taran: "Can
+ * tapped from jungle trees. Its engine is no part of its own but the Gasoline Engine block itself (0.66.0, Taran: "Can
  * you make the off-roader take a gasoline engine rather than adding its own? It would take a gasoline engine and not
  * accept a diesel engine."). Models, textures, sounds, recipes and text come from tools/gen_car.py.
  */
@@ -48,7 +48,7 @@ public class ModCar {
 	/**
 	 * Its engine's two loops, low and high, crossfaded by its speed, and the starter's turn as it fires: the gasoline
 	 * engine's own (0.55.0; a V6's since 0.61.0), its odd-fire burble and a quick catch. The diesel's went with it in
-	 * 0.62.2.
+	 * 0.66.0.
 	 */
 	public static final RegistryObject<SoundEvent> GASOLINE_LOW = sound("offroader.gasoline_low");
 	public static final RegistryObject<SoundEvent> GASOLINE_HIGH = sound("offroader.gasoline_high");

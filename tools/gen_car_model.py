@@ -455,7 +455,7 @@ HOOD_FRONT = 1.875 - 2 / PX
 
 
 def hood():
-    """The hood closed, with no engine under it (over the diesel until 0.62.2; out of the body since 0.61.0): two blocks
+    """The hood closed, with no engine under it (over the diesel until 0.66.0; out of the body since 0.61.0): two blocks
     of brass casing."""
     m = Mesh()
     for za, zb in ((0.62, 1.185), (1.185, HOOD_FRONT)):

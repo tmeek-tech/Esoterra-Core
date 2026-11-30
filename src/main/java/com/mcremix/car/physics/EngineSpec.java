@@ -6,7 +6,7 @@ package com.mcremix.car.physics;
  * ({@link CarSpec}); its engine's speeds, torque, thirst, final drive, shift points and top speed are here.
  * <p>
  * It is the gasoline engine block's V6 ({@link #GASOLINE}), sat down in the hood with its pistons in sight (0.61.0; in
- * 0.55.0 a supercharged V8 whose blower stood up through it, its numbers kept). Until 0.62.2 the car could take a turbo
+ * 0.55.0 a supercharged V8 whose blower stood up through it, its numbers kept). Until 0.66.0 the car could take a turbo
  * diesel instead, pulling hard low down and going far on a tank; since then (Taran: "It would take a gasoline engine
  * and not accept a diesel engine") the V6 is its only engine: it revs half as high again as the diesel did, geared
  * shorter, quicker off the line and at speed and faster flat out, thirstier at it. It weighs what the diesel did; a

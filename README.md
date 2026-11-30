@@ -533,17 +533,17 @@ gives off helium-3, which a **Fusion Heater** under a boiler burns for as much h
 Going home is the same again, on fuel brought out.
 
 **The off-roader.** A lifted four-by-four of the mod's own on tyres two blocks tall, built where it stands: set a
-**Chassis** down on open ground, then click on four **Wheels**, an **Engine** (before the body covers it: the diesel, or the gasoline engine's own **V6**,
-sat down in a well in the hood with its pistons pumping in sight and its top at the hood's, so the view ahead stays clear), a **Body**
+**Chassis** down on open ground, then click on four **Wheels**, a **Gasoline Engine** (the block itself, before the body covers it; its V6
+sits down in a well in the hood with its pistons pumping in sight and its top at the hood's, so the view ahead stays clear; a diesel won't fit), a **Body**
 and up to four of Create's seats; a wrench takes them off again. The body is a rover as Create would build one, in
 brass and andesite casing under a striped awning: dye paints the awning, or a banner laid over it puts its own pattern
-there. The diesel runs on diesel or kerosene and the V6 on gasoline or naphtha, poured in by the bucket, and it has an
+there. It runs on gasoline or naphtha, poured in by the bucket, and it has an
 18-slot boot. The front left seat drives: the
 movement keys drive and steer, jump is the handbrake, and five gears change themselves. It's simulated as a real car
 is: 2,400 kg on four springs with 40 cm of travel that bounce it two or three times after a jump, tyres that grip and
-slide, an 820 Nm diesel through a torque converter and four-wheel drive. It rolls up blocky hills a wheel at a time,
-leans and can tip, slides on ice, and stalls in deep water; 0 to 60 km/h takes 3.1 seconds, and it tops out at about
-140 (with the V6, 2.8 seconds and about 160, on a third more fuel). It's bottom heavy: left on its side or its roof, it rolls back onto its wheels. A hard crash hurts its riders and
+slide, a 700 Nm V6 through a torque converter and four-wheel drive. It rolls up blocky hills a wheel at a time,
+leans and can tip, slides on ice, and stalls in deep water; 0 to 60 km/h takes 2.8 seconds, and it tops out at about
+160. It's bottom heavy: left on its side or its roof, it rolls back onto its wheels. A hard crash hurts its riders and
 a mob it hits, but never breaks the car. Its tyres are rubber from jungle trees: a **Tree Tap** on a living jungle
 trunk drips latex into a basin below, vinegar sets it into raw rubber, and sulfur and heat cure it.
 

@@ -83,7 +83,7 @@ import net.minecraftforge.network.PacketDistributor;
  * <p>
  * Its chassis is placed first, and the rest are fitted by hand: four wheels, an engine (before the body, which covers
  * it), the body, then up to four of Create's seats on the body, in their own colours. Its engine is the Gasoline Engine
- * block itself (0.62.2; before it the car had engines of its own, a turbo diesel and from 0.55.0 a gasoline one), its
+ * block itself (0.66.0; before it the car had engines of its own, a turbo diesel and from 0.55.0 a gasoline one), its
  * V6 sat down in a well in the hood with its pistons pumping in sight ({@link EngineSpec#GASOLINE}); a Diesel Engine
  * is turned away. The body is a rover's (0.52.1),
  * under an awning: dye paints the awning, or a banner laid over it puts its own cloth and pattern there. A wrench
@@ -1117,7 +1117,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		if (held.is(ModOil.GASOLINE_ENGINE.asItem()))
 			return fitEngine(player, held);
 		if (held.is(ModOil.DIESEL_ENGINE.asItem())) {
-			// a gasoline engine or nothing (0.62.2)
+			// a gasoline engine or nothing (0.66.0)
 			if (!client)
 				player.displayClientMessage(Component.translatable("mcremix.offroader.not_diesel"), true);
 			return InteractionResult.sidedSuccess(client);

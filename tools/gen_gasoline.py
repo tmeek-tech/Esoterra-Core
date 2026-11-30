@@ -328,7 +328,7 @@ def wheel_faces(tex, frm, to, axis, centre=(8, 8)):
 def wheel(rim_tex, spoke_tex, apothem, depth, span, spokes=4, spoke_half=0.5, hub=None):
     """
     A wheel drawn upright round the block's middle, from span[0] to span[1] up its axle: an octagonal rim (Taran,
-    0.62.2: "Can you make the round shapes on both engines into octogons?"), its eight bars square to the axes or
+    0.66.0: "Can you make the round shapes on both engines into octogons?"), its eight bars square to the axes or
     turned 45 degrees, its flats `apothem` out, every other one a hair thinner along the axle so no two faces meet in
     one plane, on two or four spokes (the second pair a hair thinner too, where they cross) and a hub (tex, half
     width). Returns (tex, from, to, turn) parts.
@@ -559,7 +559,7 @@ def lang():
         'block.mcremix.gasoline_engine.tooltip.condition3': 'On the moon',
         'block.mcremix.gasoline_engine.tooltip.behaviour3': (
             'There is no _air_ to burn in: pipe _oxygen_ in with the fuel, _half_ as much as the fuel it burns.'),
-        # 0.62.2: the off-roader's engine is this block itself
+        # 0.66.0: the off-roader's engine is this block itself
         'block.mcremix.gasoline_engine.tooltip.condition4': 'In an off-roader',
         'block.mcremix.gasoline_engine.tooltip.behaviour4': (
             'It\'s the car\'s engine too: click it onto an _off-roader\'s chassis_ before the body goes on.'),

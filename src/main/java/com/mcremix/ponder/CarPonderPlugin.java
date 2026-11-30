@@ -22,7 +22,7 @@ public class CarPonderPlugin implements PonderPlugin {
 	@Override
 	public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
 		PonderSceneRegistrationHelper<ItemProviderEntry<?>> entries = helper.withKeyFunction(RegistryEntry::getId);
-		// the Gasoline Engine too: it is the car's engine (0.62.2), as well as one that turns shafts
+		// the Gasoline Engine too: it is the car's engine (0.66.0), as well as one that turns shafts
 		entries.forComponents(ModCar.CHASSIS, ModCar.WHEEL, ModOil.GASOLINE_ENGINE, ModCar.BODY)
 			.addStoryBoard("offroader/build", CarScenes::build);
 		entries.forComponents(ModCar.TREE_TAP, ModFluids.chemical(Chemical.LATEX).bucket(), ModCar.RAW_RUBBER)

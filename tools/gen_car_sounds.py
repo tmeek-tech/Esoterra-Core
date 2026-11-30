@@ -1,6 +1,6 @@
 """
 The off-roader's engine sounds, made from nothing (0.48.0's were a four-cylinder diesel's, gone with the car's diesel in
-0.62.2): since 0.55.0 the gasoline engine's, a V6 since 0.61.0 (a supercharged V8 before it): a 90 degree V6 whose two
+0.66.0): since 0.55.0 the gasoline engine's, a V6 since 0.61.0 (a supercharged V8 before it): a 90 degree V6 whose two
 banks share three crankpins, so it fires odd, two beats a quarter turn apart and then a longer wait, its banks taking
 turns into their own pipes; at a tickover (1,000 rpm) and revving (4,400 rpm), each a loop a whole number of cycles
 long so it repeats without a seam; and its starter's quick turn, a catch and a blip of the throttle. The game plays
