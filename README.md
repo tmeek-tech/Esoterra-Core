@@ -560,9 +560,9 @@ same again, on fuel brought out.
 **Chassis** down on open ground, then click on four **Wheels**, a **Gasoline Engine** (the block itself, before the body covers it; its V6
 sits down in a well in the hood with its pistons pumping in sight and its top at the hood's, so the view ahead stays clear; a diesel won't fit), a **Body**
 and up to four of Create's seats; a wrench takes them off again. The body is a rover as Create would build one, in
-brass and andesite casing under a striped awning: dye paints the awning, or a banner laid over it puts its own pattern
-there. It runs on gasoline or naphtha, poured in by the bucket, and it has an
-18-slot boot. The front left seat drives: the
+brass casing under a striped awning: dye paints the awning, or a banner laid over it puts its own pattern
+there. It runs on gasoline or naphtha, poured in by the bucket, and a chest behind the back seats holds 27 stacks:
+click it, or sneak and click anywhere on the car. The front left seat drives: the
 movement keys drive and steer, jump is the handbrake, and five gears change themselves. It's simulated as a real car
 is: 2,400 kg on four springs with 40 cm of travel that bounce it two or three times after a jump, tyres that grip and
 slide, a 700 Nm V6 through a torque converter and four-wheel drive. It rolls up blocky hills a wheel at a time,
