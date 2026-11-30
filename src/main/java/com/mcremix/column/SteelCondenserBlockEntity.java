@@ -10,6 +10,7 @@ import com.mcremix.cooling.Coolants;
 import com.mcremix.electrolysis.Gases;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.FluidHeat;
+import com.mcremix.fluids.Patina;
 import com.mcremix.fluids.SolventVapourCloud;
 import com.mcremix.fluids.WarmCuts;
 import com.mcremix.lab.CoilCondenserBlockEntity;
@@ -24,6 +25,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -190,6 +192,47 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 		return null;
 	}
 
+	// ------------------------------------------------------------------------------------------------ its vapour line
+
+	/**
+	 * Where its vapour line runs ({@link VapourLine#run}), and whether it is sure of it. While its column forms again it
+	 * can't tell at all ({@link #UNKNOWN}); once formed, the column has yet to look for its condenser, and until it has,
+	 * the run is where it would be if this one serves.
+	 */
+	public record Run(List<VapourLine.Piece> pieces, boolean sure) {
+		static final Run NONE = new Run(List.of(), true);
+		static final Run UNKNOWN = new Run(List.of(), false);
+
+		/** Whether it can't tell where its line runs at all, and so it may run anywhere over it. */
+		public boolean unknown() {
+			return !sure && pieces.isEmpty();
+		}
+	}
+
+	/** The run its line was last laid along, and whether it was laid rusted ({@link VapourLine#lay}); kept unsaved. */
+	List<VapourLine.Piece> laid = List.of();
+	boolean laidRusted;
+
+	/** Where its vapour line runs now: up the side of the column it serves and over into its top; nowhere if inline. */
+	public Run lineRun() {
+		Direction toward = towardColumn();
+		if (toward == null || !(level.getBlockEntity(worldPosition.relative(toward)) instanceof ColumnSectionBlockEntity s))
+			return Run.NONE;
+		ColumnSectionBlockEntity c = s.getControllerBE();
+		if (c == null || c.forming())
+			return Run.UNKNOWN;
+		BlockPos serving = c.column().condenserPos();
+		if (serving != null && !serving.equals(worldPosition))
+			return Run.NONE;
+		return new Run(VapourLine.run(worldPosition, toward, c.getHeight()), serving != null);
+	}
+
+	/** Whether a condenser in {@code state} has rusted, and its vapour line with it. */
+	public static boolean rusted(BlockState state) {
+		return state.hasProperty(Patina.PROPERTY)
+			&& state.getValue(Patina.PROPERTY).stage() != WeatheringCopper.WeatherState.UNAFFECTED;
+	}
+
 	// ------------------------------------------------------------------------------------------------ condensing
 
 	/** How much faster than plain water what it cools with works: cold water twice, coolant three times; 0 if dry. */
@@ -312,6 +355,7 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 		super.tick();
 		if (!(level instanceof ServerLevel server))
 			return;
+		VapourLine.lay(this, server);
 		coolInline();
 		if (level.getGameTime() % Column.VENT_EVERY == 0) {
 			if (vented != ventPending || gasVented != gasLost)

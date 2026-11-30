@@ -6302,3 +6302,40 @@ with FTB Quests; with 0.53.2 merged in, as the shared source and the jar in buil
 **Checked in game.** In a dev client: the cementation pack in an item frame between an iron ingot, coal coke and a clay
 ball and the blister steel it fires into, the bronze mix between a copper ingot, a tin ingot and a clay ball and a
 bronze ingot, both again in the hotbar, and the ten ore items and the PVC pipe in item frames.
+
+## 86. The vapour line solid (0.53.7)
+
+Taran asked "Can you make the pipe that comes off of the tops of distillation columns solid?", then "I meant solid so
+you can't walk through it." That pipe is the steel condenser's vapour line, up the column's side from the condenser and
+over into its top section. Since 0.32.0 the condenser's renderer drew it with nothing in the world there, so you walked
+through it, and through its bend on the column's top. The aluminium air column has no vapour line, and the glass lab's
+pieces were solid already.
+
+**Laid as blocks.** The condenser now lays its line as blocks, `mcremix:vapour_line` (`column/VapourLineBlock`), in
+every block of its run that is open: air, or anything a placed block would replace (snow, grass, vines) but a liquid.
+Each is as solid as the pipe and flanges it draws and no more, so you bump into it and stand on it, and can't build
+into it. A block of line draws itself with the models the renderer used (`steel_condenser/vapour_line` and
+`vapour_elbow`; a bend turned by `facing` as the renderer turns it, fresh or `rusted` as its condenser); the renderer
+now draws only the pieces where something else stands, as it drew the whole line before, or that are not laid yet.
+Where the line runs is `VapourLine.run`, which both use: straight up through the block over the condenser for each
+section above the bottom one, a bend over the condenser a block above the column's top, turning to the column, and a
+bend over the column's top, turning back and down into it.
+
+**Kept in step.** Every server tick a condenser works out its run (`SteelCondenserBlockEntity.lineRun`). When the run
+has moved, or every 20 ticks, it lays what is open, sets each block of line to its piece and look, and takes up the
+blocks of its last run that no condenser's run passes through any more (`VapourLine.lay`). A column that has just
+formed again has not yet looked for its condenser, and until it has, nothing is laid or taken up (`Run.sure`), so
+growing or shrinking a column never takes the line up to lay it again. Taken away by any means, a condenser takes its
+line up with it (`SteelCondenserBlock.onRemove`, `VapourLine.clear`). A block of line through which no condenser runs
+goes by itself two ticks after it is placed or anything beside it changes, and on random ticks (`VapourLineBlock.tick`),
+so none is left floating if its condenser goes some way nothing sees. The owner of a block of line is found from the
+block itself (`VapourLine.owner`): a straight length or the bend over the condenser stands straight over it, the bend
+over the column a block along its arm, so nothing about the line is saved.
+
+**Using it.** It has no item. Mined, it mines its condenser, which drops as it would for the tool (as the Arc Furnace's
+parts do, and Create's large water wheel); picked, it gives the condenser; sneaking with a wrench picks the condenser up
+from it. A column section placed on the bend over the column's top goes in its place, so a column still grows upward,
+and the line moves up with the top; nothing else goes in place of any of it. It mines as steel does, with a pickaxe,
+lets light through, can't be pushed by a piston, and is left where it is by a contraption, which counts it as air: the
+condenser lays it again wherever it lands. An explosion that takes a block of it takes nothing else, and the condenser
+lays it again.

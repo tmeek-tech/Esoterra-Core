@@ -1,8 +1,9 @@
 """
 Resources for the distillation build's second stage (registry/ModColumn.java): the steel fractionating column's
-sections, the steel condenser and its vapour line, the column's warm cuts' tags, and their Ponder structures. gen_assets.py
-calls run() after gen_decor, passing itself, and this file uses gen_decor's steel palettes and model helpers, adding to
-the lang and tag files written before it rather than owning any shared file.
+sections, the steel condenser and its vapour line (drawn by the condenser and, since 0.53.7, laid as blocks), the
+column's warm cuts' tags, and their Ponder structures. gen_assets.py calls run() after gen_decor, passing itself, and
+this file uses gen_decor's steel palettes and model helpers, adding to the lang and tag files written before it rather
+than owning any shared file.
 """
 import random
 
@@ -455,7 +456,7 @@ def vapour_line():
     """
     The partials the condenser draws its vapour line with (client/SteelCondenserRenderer): a length of eight pixel pipe
     rising through a block with a flange at its foot, and an elbow coming up from below and turning out of the block's
-    north side, flanged at both ends.
+    north side, flanged at both ends. The blocks the line is laid as draw themselves with them too.
     """
     for prefix, _, _ in LOOKS:
         tex = {'pipe': f'mcremix:block/{prefix}steel_vapour_line',
@@ -481,6 +482,20 @@ def vapour_line():
             'south': D.face('#flange', [3, 3, 13, 13])})
         D.model(f'steel_condenser/{prefix}vapour_elbow', {'textures': tex,
                                                           'elements': [rising, out, foot, end_flange]})
+    # since 0.53.7 the condenser lays the line as blocks where its run is open (column/VapourLine.java), each drawn
+    # with these same models, a bend turned as the renderer turns it: north 0, east 90, south 180, west 270
+    turn = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+    variants = {}
+    for rusted in ('false', 'true'):
+        prefix = 'exposed_' if rusted == 'true' else ''
+        for facing in ('north', 'east', 'south', 'west'):
+            variants[f'facing={facing},piece=straight,rusted={rusted}'] = {
+                'model': f'mcremix:block/steel_condenser/{prefix}vapour_line'}
+            v = {'model': f'mcremix:block/steel_condenser/{prefix}vapour_elbow'}
+            if turn[facing]:
+                v['y'] = turn[facing]
+            variants[f'facing={facing},piece=elbow,rusted={rusted}'] = v
+    D.states('vapour_line', {'variants': variants})
 
 
 # ------------------------------------------------------------------------------------------------ recipes
@@ -505,6 +520,8 @@ def loot_and_tags():
         G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), G.loot_self(name))
     m = lambda names: [f'mcremix:{n}' for n in names]
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', m(BLOCKS))
+    # the condenser's vapour line mines as the condenser does, and drops nothing of its own: it takes the condenser
+    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', m(['vapour_line']))
     # steel, as its pipes and tanks: nothing it holds is too hot for it
     D.add_tag('mcremix', 'blocks', 'fluid_ceiling/searing', m(BLOCKS))
     # a warm cut does what its plain form does: hot creosote soaks timber, hot vinegar cleans patina
@@ -657,6 +674,7 @@ def lang():
             'column\'s _top cut_, which comes out of its _bottom_. Anywhere else it _lies on its side_ and cools a '
             '_hot cut_ piped into one end into its plain form out of the other. A _wrench_ stands it up or lays it '
             'down.' + rusts),
+        'block.mcremix.vapour_line': 'Vapour Line',
         'entity.mcremix.solvent_vapour': 'Solvent Vapour',
         # the column's goggles
         'mcremix.goggles.steel_column.size': '%s sections high, %s by %s',

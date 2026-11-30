@@ -2,7 +2,8 @@ package com.mcremix.client;
 
 import com.mcremix.column.ColumnSectionBlockEntity;
 import com.mcremix.column.SteelCondenserBlockEntity;
-import com.mcremix.fluids.Patina;
+import com.mcremix.column.VapourLine;
+import com.mcremix.column.VapourLineBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
@@ -16,13 +17,14 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A steel condenser serving a column draws its vapour line: up from its top beside the column, an elbow over the
- * column's top, along one block, and an elbow down into the top section. Drawn here even with Flywheel on: the
- * condenser has no visual, and the line is still while it stands.
+ * column's top, along one block, and an elbow down into the top section. Since 0.53.7 the line is laid as blocks
+ * wherever its run is open ({@link VapourLine}), which draw themselves, so this draws only the pieces where something
+ * else stands, or that have yet to be laid. Drawn here even with Flywheel on: the condenser has no visual, and the line
+ * is still while it stands.
  */
 public class SteelCondenserRenderer extends SafeBlockEntityRenderer<SteelCondenserBlockEntity> {
 	public SteelCondenserRenderer(BlockEntityRendererProvider.Context context) {}
@@ -36,23 +38,24 @@ public class SteelCondenserRenderer extends SafeBlockEntityRenderer<SteelCondens
 		if (column == null || toward == null || level == null)
 			return;
 		BlockState state = be.getBlockState();
-		boolean rusted = state.hasProperty(Patina.PROPERTY)
-			&& state.getValue(Patina.PROPERTY).stage() != WeatheringCopper.WeatherState.UNAFFECTED;
+		boolean rusted = SteelCondenserBlockEntity.rusted(state);
 		PartialModel line = rusted ? ModPartialModels.EXPOSED_VAPOUR_LINE : ModPartialModels.VAPOUR_LINE;
 		PartialModel elbow = rusted ? ModPartialModels.EXPOSED_VAPOUR_ELBOW : ModPartialModels.VAPOUR_ELBOW;
 		VertexConsumer solid = buffer.getBuffer(RenderType.solid());
 		BlockPos pos = be.getBlockPos();
-		int top = column.getHeight();
-		for (int y = 1; y < top; y++)
-			CachedBuffers.partial(line, state).translate(0, y, 0)
-				.light(LevelRenderer.getLightColor(level, pos.above(y))).renderInto(ms, solid);
-		BlockPos bend = pos.above(top);
-		CachedBuffers.partial(elbow, state).translate(0, top, 0).center().rotateYDegrees(turn(toward)).uncenter()
-			.light(LevelRenderer.getLightColor(level, bend)).renderInto(ms, solid);
-		BlockPos over = bend.relative(toward);
-		CachedBuffers.partial(elbow, state).translate(toward.getStepX(), top, toward.getStepZ()).center()
-			.rotateYDegrees(turn(toward.getOpposite())).uncenter()
-			.light(LevelRenderer.getLightColor(level, over)).renderInto(ms, solid);
+		for (VapourLine.Piece piece : VapourLine.run(pos, toward, column.getHeight())) {
+			BlockPos at = piece.pos();
+			if (VapourLineBlock.lays(level.getBlockState(at), piece))
+				continue;
+			BlockPos offset = at.subtract(pos);
+			if (piece.elbow())
+				CachedBuffers.partial(elbow, state).translate(offset.getX(), offset.getY(), offset.getZ()).center()
+					.rotateYDegrees(turn(piece.facing())).uncenter()
+					.light(LevelRenderer.getLightColor(level, at)).renderInto(ms, solid);
+			else
+				CachedBuffers.partial(line, state).translate(offset.getX(), offset.getY(), offset.getZ())
+					.light(LevelRenderer.getLightColor(level, at)).renderInto(ms, solid);
+		}
 	}
 
 	/** Degrees about the vertical that turn the elbow's north end to face {@code side}. */

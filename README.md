@@ -301,7 +301,9 @@ its side.
 **The steel column.** **Steel Column Sections** join as fluid tanks do, one to three across and up to sixteen high,
 each block layer a section, over heat as a basin takes it: every block under the column hot enough for its mixture adds
 a bucket every ten seconds to its pace, twice that for each level hotter. A **Steel Condenser** beside the bottom
-section, cooled by water, cold water or coolant (10, 20 or 30 mB a tick), takes the vapour line from the top. Feed
+section, cooled by water, cold water or coolant (10, 20 or 30 mB a tick), takes the vapour line from the top, a solid
+pipe you stand on and can't walk or build through: mining it mines the condenser, and a section set on the column's top
+takes the place of its bend and moves it up. Feed
 piped into the bottom section splits nonstop, every cut at once, each in its own section in boiling order: a pipe on a
 section's side draws the cut that condenses there, the lightest goes over the top and comes out of the condenser's ends
 cold, and the bottom gives what is left. The wash needs two sections and coal tar four; wood spirit's acetone and
@@ -655,7 +657,7 @@ src/main/java/com/mcremix/
                 turning to water and coolant
   crucible/     The crucible, its melting and alloying recipes, and sand molds
   lab/          The glass lab: lab glass, the still's pieces, the bench glassware and basin reflux
-  column/       The steel fractionating column, where its cuts go, and the steel condenser
+  column/       The steel fractionating column, where its cuts go, and the steel condenser and its vapour line
   oil/          Oil pockets and the diesel engine
   electrolysis/ The Electrolyser and Carbon Electrodes, vats, settling and electrolysis recipes, and gases let loose
   heatsink/     The aluminium heat sink and its share of Power Grid's heat model
