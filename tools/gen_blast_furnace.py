@@ -1,8 +1,9 @@
 """
 The blast furnace, its hot blast stoves and the Bessemer converter (0.53.0, Taran's "Yes please" of 2026-11-30 to a
-blast furnace multiblock for making steel). gen_assets.py calls run() after gen_arc_furnace, passing itself; this file
-owns their textures, models, blockstates, loot, recipes and Ponder schematics, and adds to the lang and tag files
-written before it. Pig iron's molten metal, rough metal and crucible melting are gen_assets.py's (MOLTEN, ROUGH_METAL,
+blast furnace multiblock for making steel), the furnace and stoves formed since 0.70.0 from what they are built of
+(BlastFurnaceSection, HotBlastStove). gen_assets.py calls run() after gen_arc_furnace, passing itself; this file owns
+their textures, models, blockstates and Ponder schematics, the converter's loot and recipe, and adds to the lang and tag
+files written before it. Pig iron's molten metal, rough metal and crucible melting are gen_assets.py's (MOLTEN, ROUGH_METAL,
 METAL_FORMS), and top gas and hot blast are in its CHEMICALS, as for every metal and chemical.
 
 The furnace's sections are three blocks across, drawn here facing north (the taphole to the north) in pixels from a
@@ -1019,32 +1020,16 @@ FLUX = ['create:limestone', 'minecraft:calcite', 'mcremix:chalk', 'mcremix:quick
 
 
 def data():
-    # the sections and the stove have no loot tables: since 0.63.0 a formed block drops the block built into its place,
-    # in code, and the rest turn back into what they were built from (gen_assembly.py writes their cores')
+    # the sections and the stove have no loot tables or recipes: since 0.70.0 they form from what they are built of
+    # (BlastFurnaceSection, HotBlastStove) and come apart into it, each formed block dropping what went into its place
     G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'bessemer_converter.json'),
                  G.loot_self('bessemer_converter'))
-
-    steel_plate = {'tag': 'forge:plates/steel'}
-    bricks = G.item('minecraft:bricks')
-    pipe = G.item('mcremix:steel_fluid_pipe')
-    shaped = lambda name, pattern, key, count=1: G.recipe(name, {
-        'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': pattern, 'key': key,
-        'result': G.item(f'mcremix:{name}', count)})
-    # the hearth: a steel jacket round a crucible on a stone brick plinth
-    shaped('blast_furnace_hearth', ['PBP', 'BCB', 'SSS'],
-           {'P': steel_plate, 'B': bricks, 'C': G.item('mcremix:crucible'), 'S': G.item('minecraft:stone_bricks')})
-    # the bosh: brick in steel with the bustle pipe and tuyeres round it
-    shaped('blast_furnace_bosh', ['PFP', 'FBF', 'PFP'], {'P': steel_plate, 'F': pipe, 'B': bricks})
-    # a stack ring: brick bound in steel, hollow; two at a time
-    shaped('blast_furnace_stack', ['PBP', 'B B', 'PBP'], {'P': steel_plate, 'B': bricks}, 2)
-    # the top: the charging hopper between two uptakes, on a deck with girders round it
-    shaped('blast_furnace_top', ['FGF', 'PHP', 'P P'],
-           {'F': pipe, 'G': G.item('create:metal_girder'), 'P': steel_plate, 'H': G.item('minecraft:hopper')})
-    # the stove: a steel shell full of brick over a burner
-    shaped('hot_blast_stove', ['PFP', 'PBP', 'PBP'], {'P': steel_plate, 'F': pipe, 'B': bricks})
     # the converter: a brick-lined steel pot on a shaft in an industrial iron cradle
-    shaped('bessemer_converter', ['P P', 'PBP', 'ISI'],
-           {'P': steel_plate, 'B': bricks, 'I': G.item('create:industrial_iron_block'), 'S': G.item('create:shaft')})
+    G.recipe('bessemer_converter', {
+        'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['P P', 'PBP', 'ISI'],
+        'key': {'P': {'tag': 'forge:plates/steel'}, 'B': G.item('minecraft:bricks'),
+                'I': G.item('create:industrial_iron_block'), 'S': G.item('create:shaft')},
+        'result': G.item('mcremix:bessemer_converter')})
 
     for name, items, iron in ORES:
         ingredient = [G.item(i) for i in items] if len(items) > 1 else G.item(items[0])
@@ -1218,8 +1203,8 @@ def lang():
             'Molten pig iron that _set where it spilled_. Mine it for the pig iron back: an ingot for every _90 mB_ in '
             'it.'),
         'block.mcremix.blast_furnace_hearth.tooltip.summary': (
-            'The foot of a _blast furnace_, three across: set it down and build round it. Stack a _bosh_, _one to four '
-            'stack rings_ and a _top_ on it the same way.'),
+            'The foot of a _blast furnace_, three across. Build a _bosh_ on it, then _one to four stack rings_ and a '
+            '_top_, each forming from its own blocks.'),
         'block.mcremix.blast_furnace_hearth.tooltip.condition1': 'Tapping',
         'block.mcremix.blast_furnace_hearth.tooltip.behaviour1': (
             'Molten _pig iron_ gathers in it, 18 ingots at most, and runs from the _taphole_ once something under the '

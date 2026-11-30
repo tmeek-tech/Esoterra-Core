@@ -43,14 +43,6 @@
     "mcremix:rocket_decoupler",
     "mcremix:rocket_cargo_hold",
     "mcremix:rocket_nose",
-    "mcremix:fusion_heater",
-    "mcremix:launch_pad_core",
-    "mcremix:rocket_engine_core",
-    "mcremix:rocket_kerosene_tank_core",
-    "mcremix:rocket_oxygen_tank_core",
-    "mcremix:rocket_hydrogen_tank_core",
-    "mcremix:rocket_decoupler_core",
-    "mcremix:rocket_cargo_hold_core",
-    "mcremix:rocket_nose_core"
+    "mcremix:fusion_heater"
   ]
 }

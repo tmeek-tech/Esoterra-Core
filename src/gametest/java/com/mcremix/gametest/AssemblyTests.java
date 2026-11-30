@@ -2,6 +2,7 @@ package com.mcremix.gametest;
 
 import static com.mcremix.gametest.GT.p;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.mcremix.McRemix;
@@ -23,12 +24,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -329,8 +332,8 @@ public class AssemblyTests {
 	}
 
 	/**
-	 * What a multiblock is shown as in JEI, Ponder and the quests is in no creative tab, no recipe makes it, and used on
-	 * a block it only says what the real one is built of.
+	 * What a multiblock is shown as in JEI, Ponder and the quests is in no creative tab, no recipe makes it, it sets
+	 * nothing down, and its tooltip says what the real one is built of.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void whatAMultiblockIsShownAsSetsNothingDown(GameTestHelper h) {
@@ -342,11 +345,12 @@ public class AssemblyTests {
 			for (Recipe<?> recipe : h.getLevel().getRecipeManager().getRecipes())
 				h.assertFalse(recipe.getResultItem(h.getLevel().registryAccess()).is(icon.getItem()),
 					recipe.getId() + " shouldn't make " + blueprint.name());
-			player.actionBar.clear();
 			GT.click(h, player, p(5, 1, 7), Direction.UP, 1, icon.copy());
 			h.assertTrue(h.getBlockState(p(5, 2, 7)).isAir(), blueprint.name() + "'s item shouldn't set anything down");
-			String said = player.actionBar.isEmpty() ? "" : Keys.of(player.actionBar.get(0));
-			h.assertTrue(said.startsWith("[mcremix.assembly.build_it]"), "it should say how it is built: " + said);
+			List<Component> tooltip = new ArrayList<>();
+			icon.getItem().appendHoverText(icon, h.getLevel(), tooltip, TooltipFlag.NORMAL);
+			String said = Keys.of(tooltip);
+			h.assertTrue(said.startsWith("[mcremix.assembly.built_from]"), "it should say what it is built of: " + said);
 		}
 		h.succeed();
 	}

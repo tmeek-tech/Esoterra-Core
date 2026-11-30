@@ -1,7 +1,8 @@
 """
 The Arc Furnace as a multiblock (0.49.0, Taran's ask of 2026-11-29: "Can you make the arc furnace a cool,
-industrial-looking multiblock?"). gen_assets.py calls run() last, passing itself; this file owns the furnace's
-textures, models, blockstates, loot, recipe and Ponder schematic, and adds to the lang and tag files written before it.
+industrial-looking multiblock?"), formed since 0.70.0 from the blocks it is built of (ArcFurnaceLayout.BLUEPRINT), so it
+has no recipe or loot. gen_assets.py calls run() last, passing itself; this file owns the furnace's textures, models,
+blockstates and Ponder schematic, and adds to the lang and tag files written before it.
 
 The furnace is three blocks across and four tall, drawn here facing north with its spout to the north, in pixels from
 its lowest north-west corner, to the same numbers as ArcFurnaceLayout.java:
@@ -71,7 +72,6 @@ def run(gen):
     textures()
     models()
     blockstates()
-    data()
     ponder()
     tags()
     lang()
@@ -765,23 +765,11 @@ def blockstates():
 
 # ------------------------------------------------------------------------------------------------ data
 
-def data():
-    # no loot tables: since 0.63.0 a formed furnace's block drops the block built into its place, in code, and the rest
-    # turn back into what they were built from (gen_assembly.py writes the core's)
-    # on Mechanical Crafters: a girder gantry over a steel deck, the transformer's core between Bakelite bushings, the
-    # copper panels either side of the refractory hearth
-    G.recipe('mechanical_crafting/arc_furnace', {
-        'type': 'create:mechanical_crafting', 'acceptMirrored': True,
-        'key': {'G': G.item('create:metal_girder'), 'B': G.item('mcremix:bakelite'),
-                'T': G.item('powergrid:transformer_core'), 'P': {'tag': 'forge:plates/copper'},
-                'R': G.item('mcremix:red_mud_bricks'), 'S': {'tag': 'forge:plates/steel'}},
-        'pattern': ['G   G', 'GBTBG', 'SPRPS', 'SSSSS'],
-        'result': G.item('mcremix:arc_furnace')})
-
-
 def tags():
     import gen_decor as D
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['mcremix:arc_furnace_part'])
+    # both its blocks, for the quest that watches for one being looked at
+    D.add_tag('mcremix', 'blocks', 'arc_furnace', ['mcremix:arc_furnace', 'mcremix:arc_furnace_part'])
     D.add_tag('minecraft', 'blocks', 'needs_stone_tool', ['mcremix:arc_furnace', 'mcremix:arc_furnace_part'])
 
 
@@ -822,7 +810,7 @@ def lang():
         'block.mcremix.arc_furnace': 'Arc Furnace',
         'block.mcremix.arc_furnace_part': 'Arc Furnace',
         'block.mcremix.arc_furnace.tooltip.summary': (
-            'A _Power Grid_ multiblock, _three across_ and _four tall_, built round its _transformer_. An arc from '
+            'A _Power Grid_ multiblock, _three across_ and _four tall_. An arc from '
             '_three Carbon Electrodes_ melts _titanium sponge_ into _ingots_, a _quartz briquette_ down to _crude '
             'silicon_ and _polysilicon_ into a _silicon ingot_, in a water-cooled copper vessel, since molten titanium '
             'eats any other. Funnels, arms and pipes reach it at _any_ of its blocks.'),

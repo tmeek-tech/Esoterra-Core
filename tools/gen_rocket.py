@@ -442,9 +442,12 @@ def rocket_ponder():
 def rocket_data():
     loot = lambda name, obj: G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), obj)
     # a section drops once, from whichever part is broken: the rest go with it, dropping nothing (a player's break
-    # drops from the core instead), so a drill or an explosion that takes one part still leaves the section's item
+    # drops from the core instead), so a drill or an explosion that takes one part still leaves the section's item.
+    # Not the pad: since 0.70.0 it forms from steel casing round andesite bars, and each of its blocks drops what was
+    # built into its place, in code
     for name in SECTIONS:
-        loot(name, G.loot_self(name))
+        if name != 'launch_pad':
+            loot(name, G.loot_self(name))
     loot('fusion_heater', G.loot_self('fusion_heater'))
     # an engine whose legs crumpled stays crumpled as an item, set down again crumpled, until it's mended (0.54.0);
     # a whole one drops plain, stacking with new ones
@@ -466,7 +469,7 @@ def recipes():
             'type': 'mcremix:pressurizing', 'heat': 'cold', 'min_speed': 256, 'processingTime': 10,
             'ingredients': [fluid(gas, 100)], 'results': [fluid(f'hot_compressed_{gas}', 100)]})
 
-    # the rocket's sections, each built on the mechanical crafter: the pad a steel deck with fuel lines through it, the
+    # the rocket's sections but the pad (formed from its blocks since 0.70.0), each built on the mechanical crafter: the
     # engine a titanium chamber and pumps over a steel bell between its fins, the tanks plated round a fluid tank, the
     # hold plated round two chests, the nose a titanium cone over a cabin of three seats with its windows, circuit and
     # screen (the countdown and the sums are the nose's). No copper (Taran, 0.47.1): titanium in its place.
@@ -474,8 +477,6 @@ def recipes():
         'type': 'create:mechanical_crafting', 'acceptMirrored': True, 'key': key, 'pattern': pattern,
         'result': item(name)})
     plates = lambda metal: {'tag': f'forge:plates/{metal}'}
-    crafted('launch_pad', ['SSS', 'PAP', 'SSS'],
-            {'S': plates('steel'), 'P': item('create:fluid_pipe'), 'A': item('create:andesite_casing')})
     crafted('rocket_engine', ['  S  ', ' TPT ', 'TTPTT', ' TET ', 'T E T'],
             {'S': item('spark_plug'), 'P': item('create:mechanical_pump'), 'T': plates('titanium'),
              'E': plates('steel')})
