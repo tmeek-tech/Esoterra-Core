@@ -6,6 +6,7 @@ import com.mcremix.blastfurnace.HotBlastStoveBlock;
 import com.mcremix.client.McRemixClient;
 import com.mcremix.colour.ColourBlocks;
 import com.mcremix.colour.Colours;
+import com.mcremix.column.VapourLineBlock;
 import com.mcremix.compat.QuestBook;
 import com.mcremix.config.RemixConfig;
 import com.mcremix.decor.CreosoteBlocks;
@@ -121,6 +122,7 @@ public class McRemix {
 			ArcFurnacePartBlock.registerMovementChecks();
 			BlastFurnaceSectionBlock.registerMovementChecks();
 			HotBlastStoveBlock.registerMovementChecks();
+			VapourLineBlock.registerMovementChecks();
 			MetalElectricPumpBlock.registerResistance();
 			ModFluids.registerInteractions();
 			Colours.setup();

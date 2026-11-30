@@ -3964,6 +3964,7 @@
   "block.mcremix.steel_column_section.tooltip.summary": "A riveted, flanged section of a _fractionating column_. Stack them _up to sixteen high_ and _one to three across_ over _heat_, with a _steel condenser_ beside the bottom one. Pipe _feed_ into the bottom section: every cut comes out at once, each from _its own section_, the lightest over the top to the condenser and the residue from the bottom. Cuts leave _as hot_ as their section. Like all steel it _rusts_ a little where it gets wet; _honeycomb_ waxes it.",
   "block.mcremix.steel_condenser": "Steel Condenser",
   "block.mcremix.steel_condenser.tooltip.summary": "Copper tubes in a steel shell with a flanged head at each end, cooled by _water_, _cold water_ or _coolant_ piped into the shell between them, which come out warm. Placed against a _steel column's_ bottom section it _stands upright_ beside it, a neck of its shell running into it, and condenses the column's _top cut_, which comes out of its _bottom_. Anywhere else it _lies on its side_ and cools a _hot cut_ piped into one end into its plain form out of the other. A _wrench_ stands it up or lays it down. Like all steel it _rusts_ a little where it gets wet; _honeycomb_ waxes it.",
+  "block.mcremix.vapour_line": "Vapour Line",
   "entity.mcremix.solvent_vapour": "Solvent Vapour",
   "mcremix.goggles.steel_column.size": "%s sections high, %s by %s",
   "mcremix.goggles.steel_column.idle": "Idle: pipe feed into the bottom section",

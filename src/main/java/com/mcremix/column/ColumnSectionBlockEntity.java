@@ -119,6 +119,14 @@ public class ColumnSectionBlockEntity extends SmartBlockEntity implements IMulti
 			level.setBlock(worldPosition, state.setValue(ColumnSectionBlock.DOWN, stands), Block.UPDATE_CLIENTS);
 	}
 
+	/**
+	 * Whether, as a column's controller, it has yet to take its size: a block of the column came or went, and for a
+	 * tick or two, until it forms again and sizes what it holds, each of its blocks stands as a column a block high.
+	 */
+	public boolean forming() {
+		return updateConnectivity || column.width() != width || column.height() != height;
+	}
+
 	@Override
 	public BlockPos getController() {
 		return isController() ? worldPosition : controller;

@@ -155,6 +155,16 @@ public class SteelCondenserBlock extends Block implements IBE<SteelCondenserBloc
 			? InteractionResult.CONSUME : InteractionResult.PASS;
 	}
 
+	/** Taken away, by any means, it takes its vapour line up with it ({@link VapourLine#clear}). */
+	@Override
+	@SuppressWarnings("deprecation")
+	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
+		if (!level.isClientSide && !state.is(newState.getBlock())
+			&& level.getBlockEntity(pos) instanceof SteelCondenserBlockEntity condenser)
+			VapourLine.clear(condenser, level);
+		super.onRemove(state, level, pos, newState, moving);
+	}
+
 	@Override
 	public BlockState rotate(BlockState state, Rotation rotation) {
 		Direction side = state.getValue(AGAINST).side;
