@@ -18,7 +18,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -224,12 +223,10 @@ public class FlintTests {
 		return player;
 	}
 
-	static boolean saidLogsNeedAnAxe(TestPlayer player) {
-		return player.actionBar.stream().anyMatch(message -> message.getContents() instanceof TranslatableContents text
-			&& text.getKey().equals("mcremix.logs.need_an_axe"));
-	}
-
-	/** Card 4: bare hands, and tools that aren't axes, make no headway on logs; an axe chops them as ever. */
+	/**
+	 * Card 4: bare hands, and tools that aren't axes, make no headway on logs; an axe chops them as ever. Neither puts
+	 * anything above the hotbar (Taran asked for no pop-up).
+	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void logsNeedAnAxe(GameTestHelper h) {
 		BlockPos at = p(4, 2, 4);
@@ -240,19 +237,19 @@ public class FlintTests {
 				TestPlayer player = dig(h, at, held);
 				h.assertTrue(h.getBlockState(at).is(log), (held.isEmpty() ? "bare hands" : held.getItem().toString())
 					+ " shouldn't break " + log);
-				h.assertTrue(saidLogsNeedAnAxe(player), "starting on " + log + " without an axe should say it needs "
-					+ "one, said " + player.actionBar);
+				h.assertTrue(player.actionBar.isEmpty(), "starting on " + log + " without an axe should say nothing, "
+					+ "said " + player.actionBar);
 			}
 		}
 		for (ItemStack axe : new ItemStack[] { FlintTools.HATCHET.asStack(), new ItemStack(Items.IRON_AXE) }) {
 			h.setBlock(at, Blocks.OAK_LOG);
 			TestPlayer player = dig(h, at, axe);
 			h.assertTrue(h.getBlockState(at).isAir(), axe.getItem() + " should chop an oak log");
-			h.assertFalse(saidLogsNeedAnAxe(player), "and say nothing");
+			h.assertTrue(player.actionBar.isEmpty(), "and say nothing, said " + player.actionBar);
 		}
 		h.setBlock(at, Blocks.OAK_PLANKS);
 		TestPlayer player = dig(h, at, ItemStack.EMPTY);
-		h.assertTrue(h.getBlockState(at).isAir() && !saidLogsNeedAnAxe(player), "planks should still break by hand");
+		h.assertTrue(h.getBlockState(at).isAir() && player.actionBar.isEmpty(), "planks should still break by hand");
 		h.succeed();
 	}
 

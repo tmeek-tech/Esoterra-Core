@@ -7840,13 +7840,53 @@ Known gaps: a Create deployer holding an empty flask scoops along its view as a 
 front of it is not a source it can reach one a few blocks on (Create keeps its own buckets to the block in front);
 goggles call a flask in a bench idle, as it works nothing.
 
-## 105. Multiblocks formed from their blocks, rocket sections whole again, and the furnaces redrawn (0.70.0)
+## 105. No pop-up for a log without an axe or a part with no support (0.69.1)
+
+Taran asked on 2026-11-30 at 20:09 UTC: "Can you get rid of the text that pops up on your screen when you try to break
+logs without an axe or place a part without a support?" The rules are as they were; only the line above the hotbar
+goes. Built on main at 0.68.1 (8605d3ec), then merged with 0.69.0 (39e964e7, the glassware bench) to land as
+0.69.1. The rules came from sections 19 and 59.
+
+**Logs** (`LogsNeedAnAxe`). The left-click handler that put "That log needs an axe. A flint hatchet will do" on the
+action bar when a player started on a log without an axe is gone. A log still makes no headway without one
+(`onBreakSpeed`, section 59). Vanilla's tutorial toast for a new world, reworded in 0.41.0 to "Its logs need a
+flint hatchet", is left as it was.
+
+**Shafts and cogs** (`ShaftSupport`, `BlockItemMixin`). `ShaftSupport.hint` is gone with both its calls: placing a
+bare shaft or cog where nothing holds it said "Needs a support within N blocks along its axis, or a bracket..." (or
+"right beside it" for a span of 1), and, with a bracket in the offhand that couldn't bolt, "Nothing for your bracket to
+bolt to...". Item placement is still refused in `BlockItem.canPlace`, and Create's placement helper still in
+`onPlace`; a bracket in the offhand is still fitted where it can bolt. A bracket used where it has nothing solid to bolt
+to still says so ("Nothing solid beside it to bolt a bracket to"): Taran named only the part, so it was listed to them
+and left.
+
+The four lang keys (`mcremix.logs.need_an_axe`, `mcremix.friction_point.unheld`, `mcremix.friction_point.unheld.1`,
+`mcremix.friction_point.offhand_unbolted`) are gone from `en_us.json`, `tools/gen_assets.py` and `tools/gen_early.py`.
+The GameTests that wanted the text now want the action bar empty: `logsNeedAnAxe` (every refused log, and the axes and
+planks that break), `barePartsGoOnlyWhereSomethingHoldsThem` (the fifth copper shaft), `heldCogsKeepCreatesRules` (a
+large cog that would clash, with a bracket in the offhand), and the steam engine test whose shaft Create's helper would
+lay with nothing to hold it (`FrictionPointTests.saidNothing`, in place of `toldUnheld`).
+
+**Checked** with the GameTests on 0.68.1 (696 of 696 plain, 703 of 703 with `-Pcompanions`, 696 of 696 with
+`-Pquests`) and again on the tree merged with 0.69.0 (699 of 699, 706 of 706 and 699 of 699, 173 quests), and with
+`tools/gen_assets.py` and `tools/gen_quests.py` run on the merged tree, which changed nothing. The change only takes
+text away, so it had no review round or dev client look of its own.
+
+The other action-bar lines that say why something won't go, left as they are and listed to Taran: a bracket with
+nothing to bolt to; a steam engine on the wrong boiler and a vat mixer on the wrong vat; the off-roader's chassis with
+no room, and its no engine, missing wheel, empty tank, wrong fuel, diesel won't fit, body in the way, no seat and full
+tank; a multiblock core's "Needs ..." and "clear the space"; vanilla's cracked furnaces; lighting a furnace, kiln or
+Steel Furnace with nothing to burn, a blast furnace with no hearth, air or coke, a hot blast stove with no gas, and a
+fire on the moon; a rocket's launch problems, full seats and legs short of sheets to mend them. Status lines (the
+off-roader's fuel, a rocket staging and landing) are another kind.
+
+## 106. Multiblocks formed from their blocks, rocket sections whole again, and the furnaces redrawn (0.70.0)
 
 Taran asked on 2026-11-30 at 19:52 UTC: "Can you revert this change for rocket parts? For the rest of them, launch pad
 included, make them form when you place the right blocks down, rather than being blocks of their own. Also have the
 blast furnace look more like the blocks it's made of." Then at 20:00 UTC: "Make sure the blast furnace texture has good
 shading and details", and in the project chat: "Can you draw some better shading on the arc furnace textures?" This
-undoes most of section 98 (0.63.0). Built on main at 0.68.1 (8605d3ec), then merged with 0.69.0 (39e964e7).
+undoes most of section 98 (0.63.0). Built on main at 0.68.1 (8605d3ec), then merged with 0.69.0 (39e964e7) and 0.69.1 (cdfc83c6).
 
 **Rocket sections whole again** (`RocketSectionItem`, `RocketSectionBlock`, `RocketEngineBlock`). The engine, the
 kerosene, oxygen and hydrogen tanks, the decoupler, the cargo hold and the nose are as they were in 0.62.1: each item
