@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "crumpled=false,facing=north": {
+      "model": "mcremix:block/assembly/rocket_engine_core"
+    },
+    "crumpled=true,facing=north": {
+      "model": "mcremix:block/assembly/rocket_engine_core"
+    },
+    "crumpled=false,facing=east": {
+      "model": "mcremix:block/assembly/rocket_engine_core",
+      "y": 90
+    },
+    "crumpled=true,facing=east": {
+      "model": "mcremix:block/assembly/rocket_engine_core",
+      "y": 90
+    },
+    "crumpled=false,facing=south": {
+      "model": "mcremix:block/assembly/rocket_engine_core",
+      "y": 180
+    },
+    "crumpled=true,facing=south": {
+      "model": "mcremix:block/assembly/rocket_engine_core",
+      "y": 180
+    },
+    "crumpled=false,facing=west": {
+      "model": "mcremix:block/assembly/rocket_engine_core",
+      "y": 270
+    },
+    "crumpled=true,facing=west": {
+      "model": "mcremix:block/assembly/rocket_engine_core",
+      "y": 270
+    }
+  }
+}

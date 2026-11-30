@@ -155,7 +155,7 @@
 				"219624AEE35DA726"
 			]
 			description: [
-				"The Arc Furnace is a Power Grid multiblock, three across and four tall, that its item sets down whole. Three Carbon Electrodes hang from its gantry, and its arc melts nothing until enough power runs through it."
+				"The Arc Furnace is a Power Grid multiblock, three across and four tall, built a block at a time round its item. Three Carbon Electrodes hang from its gantry, and its arc melts nothing until enough power runs through it."
 				""
 				"Run dry, it overheats fast, so pipe water into its jacket. All three electrodes burn away as it works."
 				""

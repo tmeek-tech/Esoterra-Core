@@ -6,10 +6,22 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import javax.annotation.Nullable;
+
+import com.mcremix.assembly.Blueprint;
+import com.mcremix.assembly.SectionCoreBlock;
+import com.mcremix.registry.ModBlastFurnace;
+import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModFluidBlocks;
+import com.mcremix.fluids.FluidPartMaterial;
+
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -77,6 +89,86 @@ public final class BlastFurnaceSection {
 	 */
 	public static final double[][] TUYERES = { { 24, 3, -0.5 }, { 48.5, 3, 24 }, { 24, 3, 48.5 }, { -0.5, 3, 24 },
 		{ 5.3, 3, 5.3 }, { 42.7, 3, 5.3 }, { 5.3, 3, 42.7 }, { 42.7, 3, 42.7 } };
+
+	/**
+	 * What each section is built from (0.63.0): its item in the middle (of the hearth's upper layer), and round it the
+	 * hearth's brick floor under a ring of steel casing; the bosh's bustle pipe, a ring of steel pipes; a stack ring's
+	 * bricks bound at the corners in steel casing; the top's steel casing with pipes at the corners for its uptakes.
+	 * Each is the same all round, so it faces as the section under it does, or else its core.
+	 */
+	private static final Map<Kind, Blueprint> BLUEPRINTS = new EnumMap<>(Kind.class);
+
+	static {
+		blueprint(Kind.HEARTH, "BBB/BBB/BBB", "SSS/S@S/SSS");
+		blueprint(Kind.BOSH, "PPP/P@P/PPP");
+		blueprint(Kind.STACK, "SBS/B@B/SBS");
+		blueprint(Kind.TOP, "PSP/S@S/PSP");
+	}
+
+	private static void blueprint(Kind kind, String... layers) {
+		Blueprint.Builder builder = Blueprint.builder(kind.id());
+		for (String layer : layers)
+			builder.layer(layer);
+		BLUEPRINTS.put(kind, builder
+			.where('B', () -> Blocks.BRICKS)
+			.where('S', () -> ModBlocks.STEEL_CASING.get())
+			.where('P', () -> ModFluidBlocks.pipe(FluidPartMaterial.STEEL).get())
+			.geometry(BlastFurnaceSection::offset)
+			.formed(new Blueprint.Formed() {
+				@Override
+				public BlockState state(int part, Direction facing, BlockState core) {
+					return BlastFurnaceSectionBlock.of(kind).partState(part, facing);
+				}
+
+				@Override
+				public int part(BlockState state) {
+					return state.getBlock() instanceof BlastFurnaceSectionBlock block && block.kind == kind
+						? block.part(state) : -1;
+				}
+
+				@Override
+				public Direction facing(BlockState state) {
+					return state.getValue(BlastFurnaceSectionBlock.FACING);
+				}
+			})
+			.core(() -> ModBlastFurnace.core(kind).get())
+			.preferred(BlastFurnaceSection::under)
+			.snap((level, at) -> onto(kind, level, at))
+			.build());
+	}
+
+	public static Blueprint blueprint(Kind kind) {
+		return BLUEPRINTS.get(kind);
+	}
+
+	/**
+	 * Where a section's core set down at {@code at} goes: on top of a built section, square on it, so a furnace stacks
+	 * straight, as the item that set a whole section down did; anywhere else, where it was set.
+	 */
+	private static BlockPos onto(Kind kind, BlockGetter level, BlockPos at) {
+		BlockPos below = at.below();
+		BlockState under = level.getBlockState(below);
+		BlastFurnaceSectionBlock other = BlastFurnaceSectionBlock.of(under);
+		if (other == null)
+			return at;
+		BlockPos origin = other.origin(below, under);
+		Blueprint self = blueprint(kind);
+		return origin.getY() + other.kind.height != at.getY() ? at
+			: new BlockPos(origin.getX() + 1, at.getY() + self.offset(self.core(), Direction.NORTH).getY(),
+				origin.getZ() + 1);
+	}
+
+	/** The way the section under a core faces, or the core under it, so a furnace stacks one way. */
+	@Nullable
+	private static Direction under(BlockGetter level, BlockPos core) {
+		BlockState below = level.getBlockState(core.below());
+		BlastFurnaceSectionBlock section = BlastFurnaceSectionBlock.of(below);
+		if (section != null)
+			return section.facing(below);
+		if (below.getBlock() instanceof SectionCoreBlock other && other.blueprint().name().startsWith("blast_furnace_"))
+			return SectionCoreBlock.facing(below);
+		return null;
+	}
 
 	private static final Map<Kind, List<AABB>> SOLID = new EnumMap<>(Kind.class);
 

@@ -21,7 +21,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -34,6 +33,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -41,8 +41,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.ToolActions;
 
 /**
- * A hot blast stove's blocks (0.53.0): the parts of one stove, set down whole by its item ({@link HotBlastStoveItem})
- * and broken whole, as a blast furnace's sections are. Each layer's north-west part draws it; every part has the same
+ * A hot blast stove's blocks (0.53.0): the parts of one stove, built block by block round its item since 0.63.0
+ * ({@link HotBlastStove#BLUEPRINT}); taking one away turns the rest back into what they were built from, as a blast
+ * furnace's sections do. Each layer's north-west part draws it; every part has the same
  * block entity, which hands on to the core in the plinth whatever is asked of it ({@link HotBlastStoveBlockEntity}).
  * Flint and steel or a fire charge lights it, a shovel puts it out.
  */
@@ -51,9 +52,6 @@ public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockE
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 	/** Set on the plinth's blocks while it burns, so its burner glows. */
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
-
-	/** Set while a stove takes its other parts away, so they don't each do the same. */
-	private static final ThreadLocal<Boolean> REMOVING = ThreadLocal.withInitial(() -> false);
 
 	public HotBlastStoveBlock(Properties properties) {
 		super(properties);
@@ -86,7 +84,7 @@ public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockE
 		return HotBlastStove.origin(pos, part(state), facing(state));
 	}
 
-	/** The core, which a broken stove drops from and a wrench picks it up from. */
+	/** The core, which keeps everything the stove holds and does its work. */
 	public static BlockPos corePos(BlockPos pos, BlockState state) {
 		return origin(pos, state).offset(HotBlastStove.offset(HotBlastStove.CORE, facing(state)));
 	}
@@ -106,65 +104,29 @@ public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockE
 		return state.is(this) && part(state) == part && facing(state) == facing && origin(pos, state).equals(origin);
 	}
 
-	/** Sets a whole stove down with no questions asked, as a structure or a test would; returns its core. */
+	/** Sets a whole stove down formed, with no questions asked, as a structure or a test would; returns its core. */
 	public BlockPos build(Level level, BlockPos origin, Direction facing) {
-		List<BlockPos> parts = HotBlastStove.parts(origin, facing);
-		for (int part = 0; part < parts.size(); part++)
-			level.setBlock(parts.get(part), partState(part, facing), Block.UPDATE_ALL);
-		return parts.get(HotBlastStove.CORE);
+		return HotBlastStove.BLUEPRINT.build(level, origin, facing);
 	}
 
 	// ------------------------------------------------------------------------------------------------ whole
 
 	/**
-	 * Whatever takes one part away takes the rest, which drop nothing: the stove drops once, from the part that was
-	 * broken (every part's loot is the stove's item), or from its core, broken by a player ({@link #playerWillDestroy}).
-	 * Not while moving, when Create lifts a contraption's blocks one at a time.
+	 * Taking one part away turns the rest of the stove back into what it was built from, and the part taken drops what
+	 * was built into its place. Not while moving, when Create lifts a contraption's blocks one at a time.
 	 */
 	@Override
 	@SuppressWarnings("deprecation")
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-		if (!moving && !newState.is(this) && !level.isClientSide && !REMOVING.get()) {
-			BlockPos origin = origin(pos, state);
-			Direction facing = facing(state);
-			REMOVING.set(true);
-			try {
-				for (int part = 0; part < HotBlastStove.PARTS; part++) {
-					BlockPos at = origin.offset(HotBlastStove.offset(part, facing));
-					if (!at.equals(pos) && holds(level, origin, facing, part, at))
-						level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-				}
-			} finally {
-				REMOVING.set(false);
-			}
-		}
+		HotBlastStove.BLUEPRINT.removed(state, level, pos, newState, moving);
 		IBE.onRemove(state, level, pos, newState);
 	}
 
-	/** Broken anywhere by a player, it drops from its core, as if that were broken. */
+	/** What was built into its place: its item, a brick, a steel casing, or nothing for its cone. */
 	@Override
-	public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-		if (!level.isClientSide && !isCore(state)) {
-			BlockPos core = corePos(pos, state);
-			BlockState coreState = level.getBlockState(core);
-			if (coreState.is(this))
-				level.destroyBlock(core, !player.isCreative() && player.hasCorrectToolForDrops(coreState), player);
-		}
-		super.playerWillDestroy(level, pos, state, player);
-	}
-
-	/** A wrench picks up the whole stove from any part, as if from its core. */
-	@Override
-	public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
-		if (isCore(state))
-			return IWrenchable.super.onSneakWrenched(state, context);
-		BlockPos core = corePos(context.getClickedPos(), state);
-		BlockState coreState = context.getLevel().getBlockState(core);
-		if (!coreState.is(this))
-			return InteractionResult.PASS;
-		return IWrenchable.super.onSneakWrenched(coreState, new UseOnContext(context.getLevel(), context.getPlayer(),
-			context.getHand(), context.getItemInHand(),
-			new BlockHitResult(context.getClickLocation(), context.getClickedFace(), core, context.isInside())));
+	@SuppressWarnings("deprecation")
+	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+		return HotBlastStove.BLUEPRINT.drops(state, params);
 	}
 
 	@Override
@@ -175,7 +137,7 @@ public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockE
 	@Override
 	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
 		Player player) {
-		return new ItemStack(this);
+		return HotBlastStove.BLUEPRINT.item();
 	}
 
 	/** Every part of a stove holds on to the rest, so a contraption that takes one takes the stove. */
