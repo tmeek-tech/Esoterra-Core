@@ -9554,11 +9554,9 @@ def glass_frames(elements, glass=('#glass',)):
     What isn't glass (the stand's iron, the coil, a cork) covers glass without lines round it, and so does a box that
     isn't glass with a face of its own flush in the plane (the coil's end, the stand's ring round a stem), as two faces
     in one plane flicker. Turned boxes are framed each on their own. A box's side and top faces take a glint
-    (glass_glints) in their top-left corner, where both edges there are outer edges and the glint lies wholly on glass.
-    Lines and glints are unshaded, as a highlight is; each piece is a flat element with one face."""
-
-    def size(e):
-        return math.prod(e['to'][n] - e['from'][n] for n in range(3))
+    (glass_glints) in their top-left corner, where both edges there are outer edges from the corner to the glint's
+    end and the glint lies wholly on glass the face shows. Lines and glints are unshaded, as a highlight is; each piece
+    is a flat element with one face."""
 
     out = []
     groups = {}
@@ -9611,17 +9609,21 @@ def glass_frames(elements, glass=('#glass',)):
             for r in rects:
                 w, h = r[2] - r[0], r[3] - r[1]
                 for marks in glass_glints(w, h):
-                    # each mark is counted from the texture's top-left, which lies at the high end of an axis it runs
-                    # against; that corner has to have outer edges both ways
-                    cells = [(r[2] - u - 1 if uflip else r[0] + u, r[3] - v - 1 if vflip else r[1] + v)
-                             for u, v in marks]
-                    mid_a = sum(a for a, _ in cells) / len(cells) + 0.5
-                    mid_b = sum(b for _, b in cells) / len(cells) + 0.5
-                    edge_a = r[2] + EDGE if uflip else r[0] - EDGE
-                    edge_b = r[3] + EDGE if vflip else r[1] - EDGE
-                    if (state(edge_a, mid_b) == state(mid_a, edge_b) == 'none'
-                            and all(state(a + da, b + db) == 'glass' for a, b in cells
-                                    for da in (0.25, 0.75) for db in (0.25, 0.75))
+                    # each mark is a pixel counted from the texture's top-left, which lies at the high end of an axis
+                    # it runs against
+                    def low(u, v):
+                        return r[2] - u - 1 if uflip else r[0] + u, r[3] - v - 1 if vflip else r[1] + v
+                    cells = [low(u, v) for u, v in marks]
+                    past_a = r[2] + EDGE if uflip else r[0] - EDGE
+                    past_b = r[3] + EDGE if vflip else r[1] - EDGE
+                    quarters = (0.25, 0.75)
+                    # on glass the face shows, in a corner whose two edges are outer edges from the corner to the
+                    # glint's end; kept a pixel in from the face's edges, a glint never takes a line's place
+                    if (all(state(a + da, b + db) == 'glass' for a, b in cells for da in quarters for db in quarters)
+                            and all(state(past_a, low(0, v)[1] + db) == 'none'
+                                    for v in range(max(v for _, v in marks) + 1) for db in quarters)
+                            and all(state(low(u, 0)[0] + da, past_b) == 'none'
+                                    for u in range(max(u for u, _ in marks) + 1) for da in quarters)
                             and not any(abs(a - ga) < 1 and abs(b - gb) < 1 for a, b in cells for ga, gb in glints)):
                         glints += cells
 
@@ -9656,15 +9658,14 @@ def glass_frames(elements, glass=('#glass',)):
                 p['rotation'] = elements[turned]['rotation']
             return p
 
-        # the glass cells, run together along a where their lines across b agree, then across b where runs match; a
-        # glint is a piece of its own, the texture's top-left pixel, the white of its lines
+        # a glint pixel is a piece of its own, the texture's top-left pixel, the white of its lines
+        out += [piece(a, a + 1, b, b + 1, (0, 0, 1, 1)) for a, b in glints]
+        # the glass cells, run together along a where their lines across b agree, then across b where runs match
         runs = []
         for j in range(len(grid_b) - 1):
             i = 0
             while i < len(grid_a) - 1:
                 s = cell(i, j)
-                if s == 'glint':
-                    out.append(piece(grid_a[i], grid_a[i + 1], grid_b[j], grid_b[j + 1], (0, 0, 1, 1)))
                 if s != 'glass':
                     i += 1
                     continue
@@ -9696,10 +9697,10 @@ EDGE = 1e-3  # how far past the edge of a face, or of a cell of one, glass_frame
 
 def glass_glints(w, h):
     """The glints on a face of lab glass `w` by `h` pixels: a short diagonal of white pixels a pixel in from its
-    top-left corner, as vanilla's glass has, three long on a face eight or more across, two on one five or more, and
-    none on a smaller face, which has no room for one clear of its lines; each pixel is counted from the face's
-    top-left as its texture runs. Vanilla's second, at the bottom-right, is left off: on faces this small it crowds the
-    first, and one a face is enough."""
+    top-left corner, as vanilla's glass has, three long on a face eight or more across, two on one five or more (on a
+    face just five across it meets the line on the far side), and none on a smaller face, which has no room for one;
+    each pixel is counted from the face's top-left as its texture runs. Vanilla's second, at the bottom-right, is left
+    off: on faces this small it crowds the first, and one a face is enough."""
     if min(w, h) >= 8:
         return [[(2, 4), (3, 3), (4, 2)]]
     if min(w, h) >= 5:

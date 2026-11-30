@@ -7706,3 +7706,44 @@ with no grid. Pictures in `builds/screenshots/0.68.0`.
 
 Known gaps: heat doesn't travel through joined titanium, so only blocks touching the heat colour; titanium plating
 placed in the world doesn't tint beside heat.
+
+## 103. Lab glass outlined on its outer edges, with a glint in each face (0.68.1)
+
+Taran asked on 2026-11-30 at 18:32 UTC, of 0.58.1's white lines (section 92): "Can you make it just enough white lines
+to outline each piece's shape and put some pixels in some of the corners so it reads as Minecraft glass? Making it look
+good is the goal." 0.58.1 lined every edge of every box a piece is built from, the creases included (the neck standing
+on a flask's shoulder, the cow receiver's arms running into its hub, the collars round the glass column), so a piece
+read as a stack of outlined boxes, and its faces had nothing of vanilla glass's look but the border. Built on main at
+0.66.0 (5b4f6efe), then merged with 0.67.0 (7214098d, the wood chests) and 0.68.0 (7b28de34, titanium tinted by heat) to
+land as 0.68.1.
+
+**Lines on the outer edges only** (`glass_frames` in `tools/gen_assets.py`). An edge of a face takes the texture's line
+only where nothing lies past it: no glass in the same plane, no glass running on through the plane, nothing covering
+the face there. So the line runs where the shape turns outward, once on each of the two faces that meet there, which
+keeps the outline showing from above, at eye level and from below with back faces culled; a crease where one box stands
+on or runs into another has none, nor have the seams between boxes or the holes where the stand, the coil, the
+thermometer or a cork covers the glass. 0.58.1's rule that the smaller of two glass boxes draws the line where they meet
+is gone with the crease lines, and what a point in a plane can hold comes down to three things: glass, covered glass
+(or glass running on through the plane), and nothing. The UVs, the halving of long stretches (`frame_spans`) and the
+flat one-face pieces are as they were.
+
+**Glints** (`glass_glints`). As vanilla's glass has, a short diagonal of white pixels a pixel in from a face's top-left
+corner, as its texture runs: three long on a face eight or more pixels across, two on one five or more, and none on a
+smaller face, which has no room for one clear of its lines. Each side and top face of a box takes one where both edges
+at that corner are outer edges and the glint lies wholly on glass the face shows. A glint is a piece of its own, a
+pixel square, taking the texture's top-left pixel (the line's white, alpha 150), and the glass round it is cut to fit,
+so nothing lies over anything else. Vanilla's second glint at the bottom-right was tried and left off: on faces this
+small (the separating funnel's are 8 by 8) it sat beside the first and the faces looked like dice. Undersides take
+none. The hand flask (`gen_flasks.model`) takes both changes as the lab pieces do. The look was settled on offline
+renders of every piece from above, at eye level and from below, then in a dev client. Elements: the glass column 112
+to 88, the cow receiver 239 to 235, the round flask 90 as it was, the hot tube 28 to 58, the separating funnel 94 to
+114, the flask 65 to 73. No Java changed, and the textures are as they were.
+
+**Checked** with `tools/gen_assets.py` run twice on the merged tree (the second run changed nothing),
+`tools/check_zfight.py` (no fights), the GameTests (696 of 696 plain, 703 of 703 with `-Pcompanions` and 696 of 696 with
+`-Pquests`, 173 quests), one review round (a glint now needs its corner's two edges to be outer edges from the corner to
+the glint's end, not just beside its middle, and each glint pixel is one element), and in a dev client joined to a dev
+server driven over RCON, swapping between 0.67.0's models and these with F3+T: each of the nine pieces alone before a
+dark-oak corner, from above, at eye level and from below, and the nine in a row on lab benches. Each piece keeps its
+outline from all three, its creases and seams bare, and the glints show on the faces big enough for them. Pictures in
+`builds/screenshots/0.68.1`.
