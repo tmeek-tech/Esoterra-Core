@@ -1262,7 +1262,6 @@ def lang():
         'block.mcremix.bessemer_converter.tooltip.behaviour2': (
             'Turn the shaft on its other side to _tip_ it, as a crucible tips. It pours its _steel_ first, onto molds, '
             'a crucible or the ground.'),
-        'mcremix.blast_furnace.no_hearth': 'This needs a hearth under it',
         'mcremix.blast_furnace.no_air': 'Nothing burns without air',
         'mcremix.blast_furnace.no_coke': 'Charge some coke first',
         'mcremix.hot_blast_stove.no_gas': 'Pipe in some gas to burn first',

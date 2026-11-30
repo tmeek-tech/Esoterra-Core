@@ -1,17 +1,13 @@
 package com.mcremix.assembly;
 
-import java.util.Map;
 import java.util.function.Supplier;
 
 import com.mcremix.registry.ModAssembly;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -103,8 +99,8 @@ public class SectionCoreBlock extends Block implements IBE<SectionCoreBlockEntit
 	}
 
 	/**
-	 * An empty hand on it says what is still missing; with nothing missing it assembles, or, if someone stands where it
-	 * would, says to clear the space.
+	 * An empty hand on it assembles it once nothing is missing and nothing stands where it would go. It says nothing
+	 * either way (Taran asked for no pop-up): goggles list what is still missing.
 	 */
 	@Override
 	@SuppressWarnings("deprecation")
@@ -112,31 +108,9 @@ public class SectionCoreBlock extends Block implements IBE<SectionCoreBlockEntit
 		BlockHitResult hit) {
 		if (!player.getItemInHand(hand).isEmpty())
 			return InteractionResult.PASS;
-		if (!level.isClientSide) {
-			Blueprint.Plan plan = blueprint().plan(level, pos, state);
-			if (!plan.complete() || !blueprint().tryForm(level, pos))
-				player.displayClientMessage(needs(plan), true);
-		}
+		if (!level.isClientSide && blueprint().plan(level, pos, state).complete())
+			blueprint().tryForm(level, pos);
 		return InteractionResult.sidedSuccess(level.isClientSide);
-	}
-
-	/** "Needs 6 Steel Casing, 2 Bricks" and, if anything is in the way, how many blocks are. */
-	public static MutableComponent needs(Blueprint.Plan plan) {
-		MutableComponent list = Component.empty();
-		boolean first = true;
-		for (Map.Entry<Block, Integer> entry : plan.missing().entrySet()) {
-			if (!first)
-				list.append(", ");
-			first = false;
-			list.append(Component.translatable("mcremix.assembly.count", entry.getValue(),
-				entry.getKey().getName()));
-		}
-		MutableComponent line = first ? Component.translatable("mcremix.assembly.clear")
-			: Component.translatable("mcremix.assembly.needs", list);
-		if (plan.blocked() > 0)
-			line.append(" ").append(Component.translatable("mcremix.assembly.blocked", plan.blocked())
-				.withStyle(ChatFormatting.RED));
-		return line.withStyle(ChatFormatting.GOLD);
 	}
 
 	@Override

@@ -10,9 +10,6 @@ import com.simibubi.create.content.kinetics.steamEngine.SteamEngineBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -26,12 +23,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  */
 public final class SteamEngines {
 	private SteamEngines() {}
-
-	/** The tank {@code engine} goes on: its metal's, or Create's for Create's own engine. */
-	public static Block boilerFor(Block engine) {
-		return engine instanceof MetalSteamEngineBlock metal ? ModFluidBlocks.tank(metal.material()).get()
-			: AllBlocks.FLUID_TANK.get();
-	}
 
 	/** The engine that goes on {@code tank}, or null if it is no tank of a metal with an engine of its own. */
 	@Nullable
@@ -69,18 +60,5 @@ public final class SteamEngines {
 		if (replaced != null)
 			replaced.load(saved);
 		return true;
-	}
-
-	/** Tells whoever tried to put {@code engine} against a tank it does not go on which tank it does go on. */
-	public static void refuse(BlockPlaceContext context, Block engine) {
-		Player player = context.getPlayer();
-		Level level = context.getLevel();
-		if (player == null || level.isClientSide)
-			return;
-		BlockState against = level.getBlockState(context.getClickedPos().relative(context.getClickedFace().getOpposite()));
-		if (!(against.getBlock() instanceof FluidTankBlock))
-			return;
-		player.displayClientMessage(Component.translatable("mcremix.steam_engine.fits", engine.getName(),
-			boilerFor(engine).getName()), true);
 	}
 }
