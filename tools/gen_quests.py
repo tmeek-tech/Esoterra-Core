@@ -711,8 +711,9 @@ c.q('coolant', 4, 0, 'Coolant', 'Three times water', [
 # ---------------------------------------------------------------- 11. Titanium
 c = Chapter('titanium', 'Titanium', 'The top tier, if you can keep it cool', 'mcremix:titanium_ingot')
 c.q('black_sand', 0, 0, 'Black Sand', 'Crushed ilmenite', [
-	"Titanium has to be dug for. Ilmenite lies in stacked black seams deep in the deepslate, from y -60 to -16, and "
-	"nothing gives a seam away from above: cave for it, or dig.",
+	"Titanium has to be dug for, and deep. Ilmenite lies in stacked black seams low in the Basalt Galleries, from "
+	"y -689 down, and nothing gives a seam away: search the halls' walls, or dig, and mind the lava's tide. (No "
+	"Galleries? Then it's the deepslate, y -60 to -16.)",
 	"Crush it into black sand. Unlikely as it looks, that's where titanium starts.",
 ], [item('mcremix:black_sand')], deps=['cooling:water_cooler'])
 c.q('rutile', 1, 0, 'Rutile', 'What the magnet leaves', [
@@ -994,8 +995,9 @@ c.q('lox', 0, 0, 'Liquid Oxygen', 'Most of a rocket', [
 	"A rocket is mostly fuel at lift-off, and most of its fuel is liquid oxygen, so give the plant a head start.",
 ], [item('mcremix:liquid_oxygen_bucket')], deps=['liquid_air:air_column'])
 c.q('engine', 1, -1, 'Rocket Engine', 'Lit by a spark plug', [
-	"Two pumps feed a titanium chamber over a steel bell, between four fins, and a spark plug lights it. Mechanical "
-	"Crafters put it together, as they do every part of a rocket.",
+	"A steel pump for the kerosene and an aluminium one for the oxygen feed a titanium chamber over a steel bell, "
+	"between four fins, and a spark plug lights it. Mechanical Crafters put it together, as they do every part of a "
+	"rocket.",
 ], [item('mcremix:rocket_engine')], deps=['titanium:titanium', 'electricity:spark_plug'])
 c.q('tanks', 1, 0, 'Fuel Tanks', 'Two of oxygen to one of kerosene', [
 	"Kerosene rides in titanium, liquid oxygen in aluminium, which the cold doesn't crack. The engine burns nearly two "

@@ -6,16 +6,21 @@
       "tag": "forge:plates/brass"
     },
     "T": {
-      "tag": "forge:plates/titanium"
+      "item": "mcremix:titanium_plating"
     },
     "F": {
-      "item": "create:fluid_tank"
+      "item": "mcremix:steel_fluid_tank"
+    },
+    "I": {
+      "item": "mcremix:steel_fluid_pipe"
     }
   },
   "pattern": [
-    "BTB",
-    "TFT",
-    "BTB"
+    " BBBBB ",
+    "TTTTTTT",
+    "TTFFFTT",
+    "TTTTTTT",
+    " BBIBB "
   ],
   "result": {
     "item": "mcremix:rocket_kerosene_tank"

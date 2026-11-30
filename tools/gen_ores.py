@@ -1212,7 +1212,8 @@ SUMMARIES = {
     'zinc_calcine': "Roasted sphalerite. _Fired Searing_, the fire's carbon takes its oxygen and leaves _zinc_.",
     'gold_quartz': ('Milky quartz shot through with gold, in long thin veins, richest under _badlands_ and '
                     '_mountains_. _Crush_ it, or _fire_ it _Hot_.'),
-    'ilmenite': 'Black titanium ore, in seams deep in _deepslate_ and _basalt_. Crushed, it is _black sand_.',
+    'ilmenite': ('Black titanium ore, in seams low in the _Basalt Galleries_, from y -689 down (deep in the '
+                 '_deepslate_ without them). Crushed, it is _black sand_.'),
     'pyrite': ('_Fool\'s gold_, scattered through the rock. _Roasted Hot_ it turns to _hematite_, giving off '
                '_sulfur dioxide_.'),
     'cassiterite': ("Tin's ore, dark and heavy: in steep lodes round _granite_, and as pebbles in the sand and gravel "
