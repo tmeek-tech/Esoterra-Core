@@ -2,20 +2,25 @@
   "type": "create:mechanical_crafting",
   "acceptMirrored": true,
   "key": {
-    "E": {
-      "tag": "forge:plates/steel"
-    },
     "B": {
       "tag": "forge:plates/brass"
+    },
+    "K": {
+      "item": "mcremix:steel_casing"
+    },
+    "F": {
+      "item": "create:brass_funnel"
     },
     "C": {
       "tag": "forge:chests/wooden"
     }
   },
   "pattern": [
-    "EBE",
-    "CEC",
-    "EBE"
+    " BBBBB ",
+    "KKKKKKK",
+    "KFCKCFK",
+    "KKKKKKK",
+    " BBBBB "
   ],
   "result": {
     "item": "mcremix:rocket_cargo_hold"
