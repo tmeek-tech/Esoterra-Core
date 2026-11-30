@@ -193,19 +193,26 @@ def textures():
 
 # ------------------------------------------------------------------------------------------------ models
 
+def vanilla_model(path):
+    """A vanilla model's id, once it is known to be in this version's jar: a missing parent draws an item as the
+    magenta and black cube, which no GameTest sees (item/template_chest, which later versions have, is not in 1.20.1)."""
+    C.MC.getinfo(f'assets/minecraft/models/{path}.json')
+    return 'minecraft:' + path
+
+
 def models():
     for w in WOODS:
         # a chest is drawn by its block entity's renderer; its model only gives the particles it breaks into, and in
-        # the hand vanilla's built-in chest item model hands it to WoodChestItemRenderer
+        # the hand vanilla's chest item model (built in, with its places in the hand) hands it to WoodChestItemRenderer
         for kind in ('chest', 'trapped_chest'):
             name = f'{w}_{kind}'
             D.model(name, {'textures': {'particle': f'minecraft:block/{w}_planks'}})
             D.states(name, {'variants': {'': {'model': f'mcremix:block/{name}'}}})
-            D.item_model(name, {'parent': 'minecraft:item/template_chest',
+            D.item_model(name, {'parent': vanilla_model('item/chest'),
                                 'textures': {'particle': f'minecraft:block/{w}_planks'}})
         name = f'{w}_crafting_table'
         tex = lambda face: f'mcremix:block/{name}_{face}'
-        D.model(name, {'parent': 'minecraft:block/cube', 'textures': {
+        D.model(name, {'parent': vanilla_model('block/cube'), 'textures': {
             'down': f'minecraft:block/{w}_planks', 'up': tex('top'), 'north': tex('front'), 'west': tex('front'),
             'east': tex('side'), 'south': tex('side'), 'particle': tex('front')}})
         D.states(name, {'variants': {'': {'model': f'mcremix:block/{name}'}}})
