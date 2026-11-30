@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "create:mauve_toolbox",
+    "create:plum_toolbox",
     "create:lilac_toolbox",
     "create:indigo_toolbox",
     "create:periwinkle_toolbox",
     "create:malachite_green_toolbox",
     "create:mint_toolbox",
     "create:maroon_toolbox",
-    "create:rose_toolbox"
+    "create:orchid_toolbox",
+    "create:ochre_toolbox",
+    "create:tan_toolbox",
+    "create:sienna_toolbox",
+    "create:coral_toolbox",
+    "create:teal_toolbox",
+    "create:aqua_toolbox",
+    "create:forest_green_toolbox",
+    "create:sage_toolbox"
   ]
 }

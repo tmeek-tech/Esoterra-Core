@@ -1,0 +1,19 @@
+{
+  "type": "create:milling",
+  "processingTime": 150,
+  "ingredients": [
+    {
+      "item": "mcremix:bog_iron"
+    }
+  ],
+  "results": [
+    {
+      "item": "mcremix:ochre_dye",
+      "count": 2
+    },
+    {
+      "item": "mcremix:ochre_dye",
+      "chance": 0.25
+    }
+  ]
+}

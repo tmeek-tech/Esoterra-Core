@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mcremix:item/forest_green_candle"
+  },
+  "render_type": "minecraft:cutout"
+}

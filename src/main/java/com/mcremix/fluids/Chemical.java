@@ -227,7 +227,7 @@ public enum Chemical {
 	NITROBENZENE("nitrobenzene", 0xFFEED890, MapColor.COLOR_YELLOW, 1199, 2000, 300, true),
 	/** Nitrobenzene reduced over iron: a clear oil that browns as it stands, the start of the coal tar dyes. */
 	ANILINE("aniline", 0xFFE2CCAA, MapColor.TERRACOTTA_WHITE, 1022, 2600, 300, true),
-	/** Chlorine taken up in caustic soda: a clear, faintly green-yellow liquid. Turns aniline mauve. */
+	/** Chlorine taken up in caustic soda: a clear, faintly green-yellow liquid. Turns aniline plum. */
 	BLEACH("bleach", 0xFFEEF2CC, MapColor.COLOR_LIGHT_GREEN, 1100, 1100, 300, true),
 	/** Vinegar with chlorine stirred in: clear and biting. With aniline it gives phenylglycine, for indigo. */
 	CHLOROACETIC_ACID("chloroacetic_acid", 0xFFEAEEE0, MapColor.SNOW, 1400, 1500, 300, true),

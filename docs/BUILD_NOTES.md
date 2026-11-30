@@ -6788,3 +6788,72 @@ Pictures in `builds/screenshots/0.56.0`.
 
 Known gaps: the flask doesn't scoop from or pour into the world, by design; a flask used on another mod's block that
 handles fluid items in its own way follows that block's rules. The bench-block card is still open.
+
+## 91. Eight more dye colours, plum and orchid, and the colours in vanilla's tabs (0.58.0)
+
+Taran asked on 2026-11-30 at 14:34 UTC: "Can you add 8 more colors?", and at 14:36 UTC: "Put them in the colored
+blocks creative tab instead of the mod's tab." A card offered two sets of eight, Claude's pick (ochre, tan, sienna,
+coral, teal, aqua, forest green, sage) or gold, cream, scarlet, coral, cerulean, sky, plum and orchid, and Taran
+answered at 14:51 UTC: "Can you build your pick and also replace mauve and rose with plum and orchid?" Claude's
+readings (`more-colours-cards.md` in project memory): mauve's slot, recipe and tile become plum's, and rose's tile
+orchid's; lilac stays plum and white, orchid is plum and pink as vanilla's magenta is purple and pink, and maroon has no
+pale shade any more; every new-colour block, the first eight's too, goes in vanilla's tabs only. Built on main at
+0.56.0 and numbered 0.58.0, as the gasoline engine's V6 thread holds 0.57.0.
+
+**The colours** (`NewColour`, `tools/gen_colours.py`). Sixteen now, DyeColor ids 16 to 31: plum `5E2A55`, lilac,
+indigo, periwinkle, malachite green, mint, maroon, orchid `D47CCB`, ochre `C8952C`, tan `D8BC90`, sienna `C0603F`,
+coral `F59A80`, teal `1F7A7A`, aqua `5CC8C4`, forest green `2E5E34` and sage `A3B88E`. Every pair of the 32 is at least
+0.076 apart in OKLab (cyan and malachite green, already that close; orchid was nudged from `D782C8`, 0.075 from pink).
+Each one's firework, sign text and map colours are worked out from its own as the first eight's were (the firework
+colour a step darker, all 32 different, as DyeColor looks colours up by it), and its map banner shows its nearest
+vanilla colour's flag: plum's is purple's now, where mauve's was magenta's. 32 is the most there can be: a sheep keeps
+its colour in four bits and `SheepMixin` adds a fifth, which ids 16 to 31 just fill.
+
+**Recipes.** Plum keeps mauve's aniline and bleach (`mixing/plum_dye`, in `tools/gen_dyes.py`). The four new base dyes
+each come from one thing the mod already makes (`gen_dye_recipes`): ochre is bog iron milled, two and a quarter dye a
+piece (`milling/ochre_dye`; the crushing wheels take it too, as they take any milling recipe); sienna is ochre fired at
+Hot for 10 seconds (`firing/sienna_dye`), as raw sienna is burnt; teal is verdigris, a copper ingot and 250 mB of
+vinegar aired 20 seconds in an open basin into four (`airing/teal_dye`); forest green is naphthol green, two naphthol,
+sodium nitrite and 250 mB of ferric chloride mixed into eight (`mixing/forest_green_dye`). Each pale shade is its base
+and white dye, two from the pair, and orchid plum and pink dye (`MIXED`); vanilla's wool, carpet and bed dyeing recipes
+are written again to take all 32.
+
+**Looks.** As before, every texture is vanilla's or Create's own recoloured in OKLab from the nearest vanilla colour
+(`SOURCE`: plum from purple now, orchid from magenta). That carried each source's offset from its dye over, and on
+terracotta, where vanilla strays furthest from its dyes, it made five of the new ones others' (plum's brown, coral's
+orange's at 0.016, aqua's mint's, tan's and sage's light grey's) and clipped ochre's. So the 0.58.0 colours'
+terracottas have their own mean colours (`TERRACOTTA`, `recolour(mean=)`): each at its dye's hue, with its source's
+drop in lightness and share of chroma, nudged to at least 0.057 from every other terracotta (vanilla's closest two,
+magenta and pink, are 0.047 apart). Ochre and sienna dye are drawn as a heap of ground earth, from vanilla's brown dye;
+teal and forest green as crystals, as the coal tar dyes are; the pale shades and orchid in vanilla's mixed-dye shape.
+Eight new encaustic figures: ochre a Maltese cross in a ring, tan an octagon with a dot where four meet, sienna a
+sunburst of sixteen rays, coral four tulips round a lozenge, teal ripples, aqua a four-pointed star, forest green a
+pinwheel of leaves and sage a trellis; plum keeps mauve's quatrefoil and orchid rose's roundel. `gen_assets.py`'s
+`clean` now empties `assets/create` and `assets/minecraft` too, where every file is a colour's (Create's dyed blocks,
+beds' and shulker boxes' entity textures, and the furnace's name), so mauve's and rose's files don't linger.
+
+**Creative tabs** (`Colours.fillTabs`, `TAB_ORDER`; `ModCreativeTab.shown`, `Colours.isColourItem`). The new colours'
+things are in vanilla's tabs only, every kind laid out in `TAB_ORDER`: vanilla's order from white round to pink, with
+each new colour after the one before it (tan, ochre and sienna after brown, maroon after red, coral after orange, sage
+after lime, forest green, malachite green and mint after green, teal and aqua after cyan, periwinkle after light blue,
+indigo after blue, plum and lilac after purple, orchid after magenta). Blocks go in Colored Blocks, beds, banners,
+candles and shulker boxes in Functional Blocks as well, as vanilla's are, dyes in Ingredients, and all of them in the
+search tab; this mod's tab leaves them out. Where another mod takes a vanilla colour out of a tab, ours follow the one
+before it. Create's dyed blocks in the new colours stay in Create's tab, as Create lists them.
+
+**Text.** The dye works' Ponder says plum. Quest book (174 quests): the dyes chapter's Mauve quest is Plum, its pale
+shades quest names orchid, and a Forest Green quest follows sulfuric acid and the diazo salts; the decor chapter has
+"Ochre and Sienna" (after the mill and bloom iron) and "Teal" (after the wood spirit cuts, for vinegar), and its
+encaustic tiles quest asks for an ochre tile, after the earth quest. Three quests were moved so that no dependency lines
+cross.
+
+**Tests** (`ColourTests`, 1 new): `theNewColoursJoinVanillasList` counts 32; the pale shades test mixes all seven pale
+shades from their base and white, orchid from plum and pink, finds no pale maroon, and checks each of the eight base
+dyes comes from its one recipe; `theNewColoursAreInVanillasTabsAmongVanillasColours` builds Colored Blocks, Functional
+Blocks and Ingredients as the game does and finds all 32 of every kind in `TAB_ORDER`'s order, the new ones in the
+search tab, and none in this mod's tab, which still has its kiln. The rest now dye plum and orchid where they dyed
+mauve and rose, the sheep test turns the last colour (sage, id 31, every packed bit set) back to red, and a plum banner
+shows on maps as purple's flag.
+
+**Old worlds.** Mauve and rose blocks in a world made before 0.58.0 are gone, and sheep of the new ids take the new
+colours. Every world so far is a test world (Taran, 2026-11-28), so nothing carries them over.
