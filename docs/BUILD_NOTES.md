@@ -6864,31 +6864,34 @@ Taran answered 0.56.0's bench card on 2026-11-30 at 14:11 UTC with "No, the glas
 14:43: "Can you make it so that you can pick up flasks by right clicking with an empty hand and the bench is left
 behind?", at 14:44: "Also breaking glassware without silk touch should have it not drop the glass item." and at 14:47:
 "Add a bench block that holds glassware. It should have a base that's textured like andesite casing unless it's placed
-on top of another bench." Read together: the bench is the black retort rod every piece was drawn on, now a block of
-its own that glass goes into and is lifted out of. Built on main at 0.56.0 with 0.53.2 (abc583d).
+on top of another bench." Read together: the bench is the black retort rod every piece was drawn on, now a block of its
+own that glass goes into and is lifted out of. Built on main at 0.56.0 with 0.53.2 (abc583d), then merged with 0.58.0
+(83d7c005).
 
 **The lab bench** (`LabBenchBlock`). The rod up the back corner with a clamp, on a plate of Create's andesite casing
 (`base`) unless a bench is under it. A bench is an empty lab bench or lab glass standing in one, so stacked benches,
-empty or holding glass, make one rod with one base at the bottom. Its shape is the rod (2 px, a little thicker than
-drawn, to click) and the plate; it is solid to fluids, never pathed through, lets skylight down, and needs a pickaxe as
-iron bars do. Recipe: two iron nuggets over andesite alloy. A sneaking wrench picks it up as it does Create's parts.
+empty or holding glass, make one rod with one base at the bottom. An empty bench is picked as a whole block
+(`getShape`), so glass aimed anywhere at it goes in rather than past its thin rod onto what is behind, and collides as
+the rod (2 px, a little thicker than drawn) and the plate (`getCollisionShape`); it is solid to fluids, never pathed
+through, lets skylight down, and needs a pickaxe as iron bars do. Recipe: two iron nuggets over andesite alloy. A
+sneaking wrench picks it up as it does Create's parts.
 
 **Glass in a bench** (`LabGlassBlock.BENCH` and `BASE`). Every piece has two more states, `bench` and `base`, so glass
-in a bench is one block, and a piece works in a bench exactly as alone: its heat comes from what is under the bench,
-and rain falls past an empty bench on a stack of glass (`LabGlass.wet`) since a rod is no roof. A bench lets lab glass
+in a bench is one block, and a piece works in a bench exactly as alone: its heat comes from what is under the bench, and
+rain falls past an empty bench on a stack of glass (`LabGlass.wet`) since a rod is no roof. A bench lets lab glass
 replace it (`canBeReplaced` for lab glass items only), so a piece clicked onto a bench's side or top goes into it;
 `getStateForPlacement` is `final` in `LabGlassBlock`, each piece's own facing coming from `placedState`, with `bench`
-set when it replaces a bench and `base` from what is under it, kept up by `updateShape`. A coil condenser clicked onto
-a bench stands up facing down, onto what is under it, as the bench's face is nothing to serve. Shapes: each piece's
-glass (`glassShape`, the rods taken out of every one) and, in a bench, the bench's (`getShape` is `final`).
+set when it replaces a bench and `base` from what is under it, kept up by `updateShape`. A coil condenser clicked onto a
+bench stands up facing down, onto what is under it, as the bench's face is nothing to serve. Shapes: each piece's glass
+(`glassShape`, the rods taken out of every one) and, in a bench, the bench's (`getShape` is `final`).
 
-**Lifting out** (`LabGlassBlock.lift`). Right-clicked with an empty main hand, not sneaking, a piece that is not
-cracked comes away whole into the hand, holding what it holds as Silk Touch or a wrench takes it (`whole`, the 0.56.0
+**Lifting out** (`LabGlassBlock.lift`). Right-clicked with an empty main hand, not sneaking, a piece that is not cracked
+comes away whole into the hand, holding what it holds as Silk Touch or a wrench takes it (`whole`, the 0.56.0
 `KeepsContents` save), and its bench, if it stood in one, stays (`emptied`); on its own it leaves nothing. It needs
 building rights and posts Forge's break event first, so claims hold. Pieces with their own empty-hand use give that
-first: the hot tube its catalyst and the settling flask what settled, a second click lifting them; sneaking still tips
-a piece out. The cow receiver turned by hand: a wrench turns it now (`onWrenched`), and a redstone pulse as before.
-A sneaking wrench takes any piece whole into the inventory and leaves its bench (`onSneakWrenched`).
+first: the hot tube its catalyst and the settling flask what settled, a second click lifting them; sneaking still tips a
+piece out. The cow receiver turned by hand: a wrench turns it now (`onWrenched`), and a redstone pulse as before. A
+sneaking wrench takes any piece whole into the inventory and leaves its bench (`onSneakWrenched`).
 
 **No glass without Silk Touch.** Each piece's loot table drops it only to Silk Touch, never cracked, and, in a bench,
 drops the bench as well (`lab_glass_loot`). A player breaking a piece without Silk Touch spills what it held, items
@@ -6899,18 +6902,52 @@ the piece drops whole and the bench stays. A drill or an explosion breaking glas
 no glass.
 
 **Models** (`tools/gen_assets.py`: `retort_rod`, `bench_parts`, `bench_base`, `lab_glass_loot`). The rod and its clamp
-came out of the glass models into `models/block/lab_bench/`, one part per piece with its clamp at the piece's height (the
-separating funnel's ring with it), and the casing plate (`lab_bench/base`, Create's `andesite_casing`). Every piece's
-blockstate is now multipart: its glass as before, its bench part when `bench`, and the plate when `bench` and `base`;
-the coil condenser's part follows its shape. The bench item is the empty bench on its plate.
+came out of the glass models into `models/block/lab_bench/`, one part per piece with its clamp at the piece's height
+(the separating funnel's ring with it), and the casing plate (`lab_bench/base`, Create's `andesite_casing`). Every
+piece's blockstate is now multipart: its glass as before, its bench part when `bench`, and the plate when `bench` and
+`base`; the coil condenser's part follows its shape. The bench item is the empty bench on its plate.
 
 **Text.** The Lab Bench's name and tooltip; the round flask's lab glass line (an empty hand lifts a piece whole; mined
 without Silk Touch it gives no glass) and the cow receiver's (a wrench turns it); a new Ponder scene, "Lab benches"
 (`lab/benches`, on the Lab Bench and the round flask): a flask clicked into a bench, a bench stacked on it without a
-base, the flask lifted out, and a red box on what mining without Silk Touch does. The still and the other lab scene stand
-their glass in benches, the still's three pieces on one rod; the still scene says a wrench turns the receiver and an
-empty hand lifts a piece, and the other lab scene is called "Beyond the still", as "The bench glassware" now reads as
+base, the flask lifted out, and a red box on what mining without Silk Touch does. The still and the other lab scene
+stand their glass in benches, the still's three pieces on one rod; the still scene says a wrench turns the receiver and
+an empty hand lifts a piece, and the other lab scene is called "Beyond the still", as "The bench glassware" now reads as
 the bench. The glass lab quests say glass stands in benches or alone, and that mining without Silk Touch shatters it.
+
+**Tests** (`LabBenchTests`, 5 new). `benchesStackAndOnlyTheBottomOneKeepsItsBase`: a bench on the floor has its base and
+one set on it none; a round flask clicked onto the upper bench's side and a settling flask onto the lower's go into
+them, the upper keeping no base over glass in a bench; a bench set on the flask has no base, and a coil condenser
+clicked onto its side stands in it facing down, onto the flask; the settling flask lifted out leaves its bench, which
+mined with a pickaxe drops itself, and the bench above then has its base. `anEmptyHandLiftsGlassOutAndLeavesTheBench`: a
+round flask holding a bucket of wood spirit comes out of its bench into the empty hand, keeping it, the bench left on
+its base and nothing dropped or spilled; clicked back, it goes in holding its wood spirit; a flask on its own lifts out
+leaving nothing; a cracked one does not lift; a sneaking wrench takes a cow receiver with its acetone cut into the
+inventory and leaves its bench. `benchGlassGivesWhatItHoldsBeforeItLifts`: a hot tube's copper mesh and a settling
+flask's 2 naphthalene come out first, a second click lifting each. `glassBrokenWithoutSilkTouchGivesNoGlass`: a flask
+mined with a pickaxe drops nothing and spills its water where it stood; in a bench, broken by hand, it drops nothing,
+leaves the bench and its water runs down beside it; Silk Touch takes a flask whole, holding its water, and leaves the
+bench; a drill breaks a flask in a bench to just the bench's item; an empty glass column broken by hand drops nothing.
+`aCrackedFlaskInABenchShattersAndLeavesTheBench`: five seconds after cracking, the flask shatters, leaving the bench,
+its water beside it and no glass. Changed: `LabCarryTests` takes pieces whole with Silk Touch (the round flask, the hot
+tube) or lifts them by hand (the still's flask mid-batch, the cow receiver, the coil condenser), and a drill now
+shatters a settling flask, leaving its 2 naphthalene loose; `GlassLabTests` turns the cow receiver with a wrench
+(`aCowReceiverTurnsByWrenchOrPulse`) and finds the bench's recipe. Before the merge, 673 of 673 plain, 680 of 680 with
+companions and 673 of 673 with FTB Quests (171 quests); merged with 0.58.0, MERGED_TOTALS.
+
+**Review.** One round, over the whole change, found one fault: a coil condenser clicked onto a bench's side faced away
+from the player, serving the block behind the bench, so standing one over a reflux flask in benches needed the rod's
+2-pixel top clicked. Clicked onto a bench, it now stands up facing down. Found on the way and fixed before the first
+run: liquids from glass breaking in a bench were lost, the bench leaving no room to spill into, and now run down beside
+it; an empty bench on a stack of glass kept the rain off it.
+
+**Checked in game.** A dev server driven over RCON and a client joined to it, in survival. Every piece stood in a bench
+on its casing base, the still's three on one rod over a campfire, and benches stacked two high on one base. An empty
+hand lifted a round flask out into the hand, the bench staying on its base, and clicked back it went in again; a flask
+broken by hand left its bench and dropped nothing. A flask aimed at an empty bench's middle at first missed its thin rod
+and plate and went down on the block behind, so an empty bench now picks as a whole block (above); after that, a flask
+aimed at a bench's middle went into it, and a glass column into the upper of two stacked benches, without a base. The
+Lab Benches Ponder scene plays through with its four lines. Pictures in `builds/screenshots/0.59.0`.
 
 Known gaps: liquids in glass broken by a drill or an explosion are lost rather than spilled (a player's break and a
 crack spill them); the glass recipes keep their iron nugget, though the rod is now the bench's.
