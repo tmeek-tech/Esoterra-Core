@@ -2,6 +2,7 @@ package com.mcremix.registry;
 
 import com.mcremix.lab.CoilCondenserBlock;
 import com.mcremix.lab.CowReceiverBlock;
+import com.mcremix.lab.FlaskBlock;
 import com.mcremix.lab.GlassColumnBlock;
 import com.mcremix.lab.LabBenchBlock;
 import com.mcremix.lab.HotTubeBlock;
@@ -48,6 +49,8 @@ import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import com.simibubi.create.foundation.block.CopperRegistries;
 import com.simibubi.create.foundation.data.BuilderTransformers;
+import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
@@ -433,6 +436,9 @@ public class ModBlocks {
 	public static final BlockEntry<HotTubeBlock> HOT_TUBE = labGlass("hot_tube", HotTubeBlock::new);
 	public static final BlockEntry<SettlingFlaskBlock> SETTLING_FLASK = labGlass("settling_flask", SettlingFlaskBlock::new);
 	public static final BlockEntry<SeparatingFunnelBlock> SEPARATING_FUNNEL = labGlass("separating_funnel", SeparatingFunnelBlock::new);
+	// the hand flask standing in a bench (Taran, 2026-11-30): its item is the flask itself (ModItems.FLASK)
+	public static final BlockEntry<FlaskBlock> FLASK = labGlassBlock("flask", FlaskBlock::new)
+		.register();
 
 	// the bench lab glass goes into (Taran, 2026-11-30): the iron rod, on an andesite casing base
 	public static final BlockEntry<LabBenchBlock> LAB_BENCH = REGISTRATE.block("lab_bench", LabBenchBlock::new)
@@ -444,17 +450,22 @@ public class ModBlocks {
 		.register();
 
 	private static <T extends Block> BlockEntry<T> labGlass(String name, NonNullFunction<BlockBehaviour.Properties, T> factory) {
+		return labGlassBlock(name, factory)
+			// picked up whole, a piece keeps what it holds
+			.item(LabGlassItem::new)
+			.build()
+			.register();
+	}
+
+	private static <T extends Block> BlockBuilder<T, CreateRegistrate> labGlassBlock(String name,
+		NonNullFunction<BlockBehaviour.Properties, T> factory) {
 		return REGISTRATE.block(name, factory)
 			.initialProperties(() -> Blocks.GLASS)
 			// solid to fluids: water or lava running into the hot tube, thin as it is, would wash it away like a torch
 			.properties(p -> p.mapColor(MapColor.NONE).sound(SoundType.GLASS).strength(0.5f).noOcclusion().forceSolidOn()
 				.isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)
 				.isViewBlocking((state, level, pos) -> false))
-			.addLayer(() -> RenderType::translucent)
-			// picked up whole, a piece keeps what it holds
-			.item(LabGlassItem::new)
-			.build()
-			.register();
+			.addLayer(() -> RenderType::translucent);
 	}
 
 	/** A block of steel as hard as iron's, at a stage of weathering. */

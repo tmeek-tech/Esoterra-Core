@@ -46,7 +46,8 @@ public abstract class BenchGlassBlock<T extends BenchGlassBlockEntity> extends L
 				glass.tipOut();
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
-		if (held.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent()) {
+		// an emptied stack, as the last flask set into a bench leaves in the hand, still has a flask's capability
+		if (!held.isEmpty() && held.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent()) {
 			if (!level.isClientSide)
 				LabGlass.useContainer(player, hand, glass.handler(), glass.handTanks());
 			return InteractionResult.sidedSuccess(level.isClientSide);

@@ -1,8 +1,9 @@
 """
 The flask (Taran's ask of 2026-11-30: hold flasks with what is in them, and take them to and from the lab's glass): a
 stoppered glass flask carried by hand, for the part-bucket cuts a bucket can't lift. gen_assets.py calls run() after
-gen_blast_furnace, passing itself; this file owns the flask's cork texture, its item model and its recipe. Its name and
-tooltip are in gen_assets' lab_lang, with the rest of the glass lab's.
+gen_blast_furnace, passing itself; this file owns the flask's cork texture, its item model, its block models (the flask
+standing in a lab bench) and its recipe. Its name and tooltip are in gen_assets' lab_lang, with the rest of the glass
+lab's, and its blockstate and loot table in gen_glass_lab, with the other pieces'.
 
 The flask is a small glass bottle, so what it holds shows through it: LabGlassItemRenderer draws the liquid in its
 body, as deep as its share of a bucket, in the box INSIDE gives (its FLASK_INSIDE), which is the body's, a tenth of a
@@ -46,18 +47,31 @@ def textures():
     G.save_png(glass, G.asset('textures', 'item', 'flask_glass.png'))
 
 
-def model():
+def elements(lift=0):
+    """The flask, its foot `lift` pixels up."""
     def at(b, tex):
-        return G.lab_box(list(b[:3]), list(b[3:]), tex)
+        return G.lab_box([b[0], b[1] + lift, b[2]], [b[3], b[4] + lift, b[5]], tex)
     neck = at(NECK, '#glass')
     del neck['faces']['up']  # under the cork, which would fight it for the same plane
     # white lines along the bottle's outer edges and glints in its faces' corners, as the lab's glass has (glass_frames)
-    elements = G.glass_frames(G.drop_hidden_faces([at(BODY, '#glass'), at(SHOULDER, '#glass'), neck,
-                                                   at(CORK, '#cork')]))
+    return G.glass_frames(G.drop_hidden_faces([at(BODY, '#glass'), at(SHOULDER, '#glass'), neck, at(CORK, '#cork')]))
+
+
+def model():
+    """The flask in hand, and standing in a lab bench (Taran, 2026-11-30: every piece of glassware right-clicks onto a
+    bench), where it is a block, mcremix:flask: a pixel up, on the bench's base rather than down in it, so even a
+    little in it shows above the base; in the lab's own glass, as the rest of the glass on benches is, cracking as it
+    does. The bench's clamp rings its neck (gen_assets' bench_parts)."""
+    lab = {'glass': 'mcremix:block/lab_glass', 'cork': 'mcremix:item/flask_cork', 'particle': 'mcremix:block/lab_glass'}
+    G.write_json(G.asset('models', 'block', 'flask.json'),
+                 {'parent': 'minecraft:block/block', 'textures': lab, 'elements': elements(1)})
+    G.write_json(G.asset('models', 'block', 'flask_cracked.json'),
+                 {'parent': 'mcremix:block/flask', 'textures': {'glass': 'mcremix:block/lab_glass_cracked',
+                                                                'particle': 'mcremix:block/lab_glass_cracked'}})
     G.write_json(G.asset('models', 'item', 'flask.json'), {
         'textures': {'glass': 'mcremix:item/flask_glass', 'cork': 'mcremix:item/flask_cork',
                      'particle': 'mcremix:item/flask_glass'},
-        'elements': elements,
+        'elements': elements(),
         # a small bottle, so drawn larger than a block is: it fills a slot, and sits in the hand like a potion
         'display': {
             'gui': {'rotation': [30, 225, 0], 'translation': [0, 1, 0], 'scale': [0.85, 0.85, 0.85]},

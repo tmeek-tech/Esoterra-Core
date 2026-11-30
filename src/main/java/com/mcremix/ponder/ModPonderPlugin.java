@@ -123,7 +123,7 @@ public class ModPonderPlugin implements PonderPlugin {
 		entries.forComponents(ModBlocks.HOT_TUBE, ModBlocks.SETTLING_FLASK, ModBlocks.SEPARATING_FUNNEL,
 			ModBlocks.ROUND_FLASK, ModBlocks.COIL_CONDENSER)
 			.addStoryBoard("lab/bench", LabScenes::bench, HEAT);
-		entries.forComponents(ModBlocks.LAB_BENCH, ModBlocks.ROUND_FLASK)
+		entries.forComponents(ModBlocks.LAB_BENCH, ModBlocks.ROUND_FLASK, ModItems.FLASK)
 			.addStoryBoard("lab/benches", LabScenes::benches);
 		entries.forComponents(ModBlocks.HEAT_SINK)
 			.addStoryBoard("heat_sink/intro", HeatSinkScenes::intro, HEAT)

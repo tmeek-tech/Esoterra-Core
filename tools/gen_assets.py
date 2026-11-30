@@ -12,6 +12,7 @@ Ponder text is read straight out of the scene classes so the English stays next 
 Needs Pillow (python3 -m pip install pillow).
 """
 import colorsys
+import glob
 import gzip
 import io
 import json
@@ -9404,60 +9405,132 @@ def lab_box(frm, to, tex, skip=()):
     return box(frm, to, all_faces(tex, skip))
 
 
-def retort_rod(clamp_y=None, along='x', reach=10):
-    """A lab bench's rod up its back (south-east) corner, and a clamp arm out from it toward the glass at clamp_y: along
-    the bench's south edge (x) or its east edge (z), as far in as reach. The rod has no bottom: it stands either on a
-    base, whose underside would share its plane, or on the rod of the bench below."""
-    rod = [lab_box([13.5, 0, 13.5], [15, 16, 15], '#stand', skip=('down',))]
-    if clamp_y is None:
-        return rod
+# a lab bench's rod, a pixel and a half square up the back (south-east) corner of its base, and the middle of it, where
+# its clamps' arms run in
+ROD = (12.5, 14)
+ROD_MID = sum(ROD) / 2
+# a coil condenser lying from a still head's arm is tilted this far about its middle, its high end toward where it faces
+STILL_TILT = 22.5
+
+
+def retort_rod():
+    """A lab bench's rod up the back (south-east) corner of its base. It has no bottom: it stands either on the base,
+    whose corner is left out round it, or on the rod of the bench below."""
+    return [lab_box([ROD[0], 0, ROD[0]], [ROD[1], 16, ROD[1]], '#stand', skip=('down',))]
+
+
+def ring_clamp(y, half):
+    """A clamp gripping glass 8 +/- half pixels across all round (Taran, 2026-11-30: "The stand should touch whatever
+    it's holding"): a ring half a pixel thick and a pixel deep from y, hard against the glass, and its arm out to the
+    rod, turned 45 degrees, from the ring's back corner, where its end lies hidden, into the rod's middle. The arm is a
+    little slimmer than the ring, so where it runs into the ring none of its faces lies in the ring's."""
+    i0, i1 = 8 - half, 8 + half
+    o0, o1 = i0 - 0.5, i1 + 0.5
+    t, s = y + 1, '#stand'
+    ring = [lab_box([o0, y, o0], [o1, t, i0], s), lab_box([o0, y, i1], [o1, t, o1], s),
+            lab_box([o0, y, i0], [i0, t, i1], s), lab_box([i1, y, i0], [o1, t, i1], s)]
+    mid, reach = tidy((i1 + ROD_MID) / 2), (ROD_MID - i1) * math.sqrt(2) / 2
+    arm = lab_box([tidy(mid - reach), y + 0.125, mid - 0.375], [tidy(mid + reach), t - 0.125, mid + 0.375], s)
+    arm['rotation'] = {'origin': [mid, y, mid], 'axis': 'y', 'angle': -45}
+    return ring + [arm]
+
+
+def stub_clamp(along, y, reach):
+    """A clamp's arm straight out of the rod to glass whose side is `reach` in from the block's west (along x) or north
+    (along z) edge, a pixel square with its bottom at y: for glass that runs past the rod, as a hot tube does."""
+    lo, hi = ROD_MID - 0.5, ROD_MID + 0.5
     if along == 'x':
-        return rod + [lab_box([reach, clamp_y, 13.75], [13.5, clamp_y + 1, 14.75], '#stand')]
-    return rod + [lab_box([13.75, clamp_y, reach], [14.75, clamp_y + 1, 13.5], '#stand')]
+        return lab_box([reach, y, lo], [ROD[0], y + 1, hi], '#stand')
+    return lab_box([lo, y, reach], [hi, y + 1, ROD[0]], '#stand')
+
+
+def still_condenser_clamp(facing):
+    """The clamp of a coil condenser lying from a still head's arm, which runs past the rod tilted: a stub out to its
+    jacket's side (x 5 to 11, turned with it), at the height the jacket's middle is where the stub meets it, higher
+    where the condenser's high end is."""
+    rise = (ROD_MID - 8) * math.tan(math.radians(STILL_TILT))
+    y = 7 + (rise if facing in ('south', 'east') else -rise)
+    return stub_clamp('x' if facing in ('north', 'south') else 'z', tidy(y - 0.5), 11)
 
 
 def bench_parts():
     """What a lab bench adds to each piece set in it (LabGlassBlock.BENCH; Taran, 2026-11-30): its rod, never turned
-    whatever way the glass faces, so the rods of stacked benches run on into one, and a clamp arm out to the glass at
-    the piece's height; the separating funnel hangs in a ring on it. A coil condenser lying against a still head's arm
-    rests on the arm, so its bench is just the rod."""
-    return {
-        'empty': retort_rod(12),
-        'round_flask': retort_rod(12),
-        'settling_flask': retort_rod(12),
-        'glass_column': retort_rod(8),
-        'still_head': retort_rod(6),
-        'coil_condenser': retort_rod(9),
-        'coil_condenser_still': retort_rod(),
-        'cow_receiver': retort_rod(12),
+    whatever way the glass faces, so the rods of stacked benches run on into one, and a clamp gripping the glass at the
+    piece's height: a ring round a neck, or round the body where the piece is no wider, its arm out to the rod; a stub
+    out to the side of glass running past the rod. The separating funnel sits in its ring by its bottom collar."""
+    parts = {
+        'empty': ring_clamp(12, 1.5),
+        'round_flask': ring_clamp(12, 1.5),
+        'settling_flask': ring_clamp(12, 2),
+        'glass_column': ring_clamp(8, 2),
+        'still_head': ring_clamp(11, 1.5),
+        'coil_condenser': ring_clamp(9, 3),
+        'cow_receiver': ring_clamp(13, 1.5),
         # out to the tube's side, which runs along x or z
-        'hot_tube_x': retort_rod(9, along='z', reach=11),
-        'hot_tube_z': retort_rod(9, along='x', reach=11),
-        'separating_funnel': retort_rod(9) + [
-            lab_box([3.5, 9, 3.5], [12.5, 9.5, 12.5], '#stand', skip=('up', 'down'))],
+        'hot_tube_x': [stub_clamp('z', 9, 11)],
+        'hot_tube_z': [stub_clamp('x', 9, 11)],
+        'separating_funnel': ring_clamp(4, 3),
+        # the hand flask (gen_flasks), a pixel up on its bench's base
+        'flask': ring_clamp(11, 1.25),
     }
+    for facing in ('north', 'east', 'south', 'west'):
+        parts['coil_condenser_still_' + facing] = [still_condenser_clamp(facing)]
+    return {name: retort_rod() + clamp for name, clamp in parts.items()}
 
 
 def bench_base():
-    """A lab bench's base, a plate of Create's andesite casing under the glass: only the lowest of stacked benches has
-    one (Taran, 2026-11-30: "a base that's textured like andesite casing unless it's placed on top of another
-    bench"). Its underside is a sheet 0.1 below the block's, as the glass standing on it has its own undersides at 0
-    and two faces in one plane flicker; the plate's sides stop at 0, so none lies in a side of the block under it."""
-    c = '#casing'
-    return [box([0, 0, 0], [16, 1, 16], {'north': face(c, 'north'), 'south': face(c, 'south'), 'east': face(c, 'east'),
-                                         'west': face(c, 'west'), 'up': face(c)}),
-            box([0, -0.1, 0], [16, -0.1, 16], {'down': face(c, 'down')})]
+    """A lab bench's base: a plate of Create's andesite casing twelve pixels square under the glass, drawn as a whole
+    casing that size (lab_bench_base_texture; Taran, 2026-11-30: "The base should be smaller than a block with a
+    smaller texture to fit"). Only the lowest of stacked benches has one ("a base that's textured like andesite casing
+    unless it's placed on top of another bench"). Its corner under the rod is left out, so the rod runs down past it
+    with none of their sides in one plane; its underside is a sheet 0.1 below the block's, as the glass standing on it
+    has its own undersides at 0, and two faces in one plane flicker."""
+    c, lo, hi, r = '#casing', 2, 14, ROD[0]
+
+    def faces(*names):
+        return {d: face(c) for d in names}
+    return [box([lo, 0, lo], [hi, 1, r], faces('north', 'east', 'west', 'up')),
+            box([lo, 0, r], [r, 1, hi], faces('south', 'west', 'up')),
+            box([lo, -0.1, lo], [hi, -0.1, hi], {'down': face(c, 'down')})]
+
+
+def lab_bench_base_texture():
+    """Create's andesite casing redrawn twelve pixels square for the lab bench's base: its frame's two rings a pixel
+    each, as Create's are, and its boards taken a pixel in two, each kept pixel Create's own nearest one, so it is the
+    same casing smaller, three boards and all. It lies where the base's top and underside fall on the sheet (2 to 14);
+    the base's sides, a pixel high, take the bottom row, the frame's outer edge. Round it, each pixel repeats the
+    nearest edge, so nothing else creeps in as the sheet shrinks with distance."""
+    import gen_colours
+    src = gen_colours.texture('create:block/andesite_casing').load()
+    pick = [0, 1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 15]
+
+    def at(n):
+        return pick[min(11, max(0, n - 2))]
+    img = Image.new('RGBA', (16, 16))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            px[x, y] = src[at(x), at(y) if y < 15 else 0]
+    return img
+
+
+def cut_corners(lo, y0, hi, y1, cut, tex):
+    """A box lo to hi square from y0 to y1 with its four upright corners cut away `cut` pixels each way, as three boxes
+    side by side: rounder, and clear of a lab bench's rod in its back corner."""
+    a, b = lo + cut, hi - cut
+    return [lab_box([lo, y0, a], [hi, y1, b], tex), lab_box([a, y0, lo], [b, y1, a], tex),
+            lab_box([a, y0, b], [b, y1, hi], tex)]
 
 
 def lab_models():
     """Each piece of lab glass as elements, in #glass (and #stand for its iron fittings), facing north where it faces.
-    The rod and clamps it stands in are the lab bench's (bench_parts)."""
+    The rod and clamps it stands in are the lab bench's (bench_parts): the wide flasks have their corners cut, so the
+    rod stands clear of them."""
     g = '#glass'
     m = {}
     # stacked rather than overlapped, so no wall stands inside another
-    m['round_flask'] = [lab_box([4, 0.5, 4], [12, 2.5, 12], g), lab_box([3, 2.5, 3], [13, 7.5, 13], g),
-                        lab_box([4, 7.5, 4], [12, 9.5, 12], g),
-                        lab_box([6.5, 9.5, 6.5], [9.5, 16, 9.5], g)]
+    m['round_flask'] = [lab_box([4, 0.5, 4], [12, 2.5, 12], g)] + cut_corners(3, 2.5, 13, 7.5, 1, g) + [
+        lab_box([4, 7.5, 4], [12, 9.5, 12], g), lab_box([6.5, 9.5, 6.5], [9.5, 16, 9.5], g)]
     m['glass_column'] = [lab_box([6, 0, 6], [10, 16, 10], g), lab_box([5.5, 4, 5.5], [10.5, 5, 10.5], g),
                          lab_box([5.5, 11, 5.5], [10.5, 12, 10.5], g)]
     m['still_head'] = [lab_box([5, 0, 5], [11, 10, 11], g), lab_box([6.5, 10, 6.5], [9.5, 13, 9.5], g),
@@ -9481,8 +9554,9 @@ def lab_models():
                                   lab_box([7.25, 7, 7.25], [8.75, 8, 8.75], g)]
     m['hot_tube'] = [lab_box([0, 6, 5], [16, 12, 11], g), lab_box([7, 0, 7], [9, 6, 9], '#stand'),
                      lab_box([5, 5, 6], [11, 6, 10], '#stand')]
-    m['settling_flask'] = [lab_box([2, 0.5, 2], [14, 6.5, 14], g), lab_box([4, 6.5, 4], [12, 10, 12], g),
-                           lab_box([6, 10, 6], [10, 16, 10], g)]
+    # its wide bottom half a pixel in from a lab bench's base's edge, so their sides never lie in one plane
+    m['settling_flask'] = cut_corners(2.5, 0.5, 13.5, 6.5, 1, g) + [lab_box([4, 6.5, 4], [12, 10, 12], g),
+                                                                    lab_box([6, 10, 6], [10, 16, 10], g)]
     m['separating_funnel'] = [lab_box([4, 5, 4], [12, 13, 12], g), lab_box([5, 4, 5], [11, 5, 11], g),
                               lab_box([5, 13, 5], [11, 14, 11], g),
                               lab_box([7.5, 0, 7.5], [8.5, 4, 8.5], g), lab_box([6, 1.5, 7.5], [10, 2.5, 8.5], '#stand'),
@@ -9752,6 +9826,7 @@ def gen_glass_lab():
     save_png(lab_glass_texture(1700), asset('textures', 'block', 'lab_glass.png'))
     save_png(lab_glass_texture(1700, cracked=True), asset('textures', 'block', 'lab_glass_cracked.png'))
     save_png(retort_stand_texture(1701), asset('textures', 'block', 'retort_stand.png'))
+    save_png(lab_bench_base_texture(), asset('textures', 'block', 'lab_bench_base.png'))
     save_png(lab_coil_texture(), asset('textures', 'block', 'lab_coil.png'))
     save_png(thermometer_texture(), asset('textures', 'block', 'thermometer.png'))
     save_png(copper_mesh_texture(), asset('textures', 'item', 'copper_mesh.png'))
@@ -9780,11 +9855,16 @@ def gen_glass_lab():
 
     # the lab bench (Taran, 2026-11-30): its rod and clamp for each piece, and the casing base under the lowest
     bench_textures = {'stand': 'mcremix:block/retort_stand', 'particle': 'mcremix:block/retort_stand'}
-    for name, elements in bench_parts().items():
+    parts = bench_parts()
+    for name, elements in parts.items():
         write_json(asset('models', 'block', 'lab_bench', name + '.json'),
                    {'parent': 'minecraft:block/block', 'textures': bench_textures,
                     'elements': drop_hidden_faces(elements)})
-    casing = {'casing': 'create:block/andesite_casing', 'particle': 'create:block/andesite_casing'}
+    # a part no piece takes any more (0.69.0: a still's condenser has a clamp for each way it faces)
+    for old in glob.glob(asset('models', 'block', 'lab_bench', '*.json')):
+        if os.path.basename(old)[:-5] not in parts and os.path.basename(old) != 'base.json':
+            os.remove(old)
+    casing = {'casing': 'mcremix:block/lab_bench_base', 'particle': 'create:block/andesite_casing'}
     write_json(asset('models', 'block', 'lab_bench', 'base.json'),
                {'parent': 'minecraft:block/block', 'textures': casing, 'elements': bench_base()})
     write_json(asset('models', 'item', 'lab_bench.json'),
@@ -9825,7 +9905,8 @@ def gen_glass_lab():
                 if y and shape != 'upright':
                     v['y'] = y
                 variants[f'cracked={str(c).lower()},facing={f},shape={shape}'] = v
-    condenser = multipart(variants, [({'shape': 'still', 'facing': 'north|east|south|west'}, 'coil_condenser_still')])
+    condenser = multipart(variants, [({'shape': 'still', 'facing': f}, 'coil_condenser_still_' + f)
+                                     for f in ('north', 'east', 'south', 'west')])
     # standing (facing down) or beside a basin it is clamped at its middle; facing down it may say any shape
     condenser['multipart'].insert(-1, {'when': {'OR': [{'bench': 'true', 'facing': 'down|up'},
                                                        {'bench': 'true', 'shape': 'upright|basin'}]},
@@ -9835,6 +9916,10 @@ def gen_glass_lab():
         write_json(asset('models', 'item', name + '.json'),
                    {'parent': f'mcremix:block/{name}_upright' if name == 'coil_condenser' else f'mcremix:block/{name}'})
         write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), lab_glass_loot(name))
+    # the hand flask in a bench (FlaskBlock; its models are gen_flasks'), which stands nowhere else
+    write_json(asset('blockstates', 'flask.json'), multipart({
+        f'cracked={str(c).lower()}': {'model': model('flask', c)} for c in (False, True)}, [({}, 'flask')]))
+    write_json(data('mcremix', 'loot_tables', 'blocks', 'flask.json'), lab_glass_loot('flask'))
 
     # each piece takes an iron nugget for its fittings and clamp; a pane goes where a glass tube does (the glass pipe
     # these took went in 0.51.0). The lab bench's rod is two nuggets, its base andesite alloy
@@ -10009,9 +10094,9 @@ def lab_lang():
     lang = {
         'block.mcremix.lab_bench': 'Lab Bench',
         'block.mcremix.lab_bench.tooltip.summary': (
-            'A retort stand for _lab glass_: click a piece onto it and it stands in it. An _empty hand_ lifts the '
-            'piece back out, _whole_ with what it holds, and leaves the bench. Benches _stack_, and only the bottom '
-            'one keeps its _casing base_.'),
+            'A retort stand for _lab glass_: click any piece onto it, a _flask_ too, and its clamp holds it. An _empty '
+            'hand_ lifts the piece back out, _whole_ with what it holds, and leaves the bench. Benches _stack_, and '
+            'only the bottom one keeps its _casing base_.'),
         'block.mcremix.round_flask': 'Round Flask',
         'block.mcremix.round_flask.tooltip.summary': (
             'The bottom of a _lab still_, standing on a _heat source_ like a basin: fill it with a _bucket_ or pipe. '
@@ -10098,17 +10183,23 @@ def lab_lang():
             'to tip it out, part-buckets and all.'),
         'item.mcremix.flask': 'Flask',
         'item.mcremix.flask.filled': 'Flask of %s',
+        # standing in a lab bench, as goggles name it
+        'block.mcremix.flask': 'Flask',
         'item.mcremix.flask.tooltip.summary': (
             'Carries up to a bucket of one _liquid_, _any amount_ of it: a _cut_ out of a _cow receiver_, whole, to '
-            'any lab glass, basin or tank.'),
+            'any lab glass, basin or tank. Empty, it _scoops up_ a liquid like a bucket.'),
         'item.mcremix.flask.tooltip.condition1': 'Used on what holds fluids',
         'item.mcremix.flask.tooltip.behaviour1': (
             '_Pours in_ what fits. If nothing does, it _takes_ up to its fill. _Spouts_ fill it and _item drains_ '
             'empty it.'),
         'item.mcremix.flask.tooltip.condition2': 'Sneaking, used on nothing',
         'item.mcremix.flask.tooltip.behaviour2': 'Tips it out.',
-        'item.mcremix.flask.tooltip.condition3': 'Lab glass',
-        'item.mcremix.flask.tooltip.behaviour3': 'No _gas_, and nothing past _Hot_.',
+        'item.mcremix.flask.tooltip.condition3': 'Clicked onto a lab bench',
+        'item.mcremix.flask.tooltip.behaviour3': (
+            'It _stands in it_, holding what it holds, and pipes and buckets work it like a little tank. An _empty '
+            'hand_ lifts it back out.'),
+        'item.mcremix.flask.tooltip.condition4': 'Lab glass',
+        'item.mcremix.flask.tooltip.behaviour4': 'No _gas_, and nothing past _Hot_.',
         'mcremix.flask.empty': 'Empty: holds up to %s mB',
         'mcremix.flask.holds': '%s: %s / %s mB',
         'mcremix.lab_glass.holds': '%s: %s mB',
