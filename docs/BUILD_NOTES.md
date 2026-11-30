@@ -7937,17 +7937,64 @@ oxygen tank's core: goggles name the casing wanted and the blocked cell) and
 and cold furnace lines.
 
 **Checked** with the GameTests (699 of 699 plain, 706 of 706 with `-Pcompanions` and 699 of 699 with `-Pquests`, 173
-quests) and with `tools/gen_assets.py` and `tools/gen_quests.py` run again, which changed nothing. Like section 105, the
-change only takes text away, so it had no review round or dev client look of its own.
+quests), again on the tree merged with main at 0.69.3 (fb0f980f, argon tubes coloured by spines), which landed first
+(700 of 700, 707 of 707 and 700 of 700; the merged tree takes 0.69.3's number), and with `tools/gen_assets.py` and
+`tools/gen_quests.py` run again, which changed nothing. Like section 105, the change only takes text away, so it had no
+review round or dev client look of its own.
 
-## 107. Multiblocks formed from their blocks, rocket sections whole again, and the furnaces redrawn (0.70.0)
+## 107. Chimney Spider Spines colour argon tubes (0.69.3)
+
+Taran asked on 2026-11-30 at 19:33 UTC, in Exploration Remix's project: "Can you make it so that Chimney Spider Spines
+could be used to color argon lamps in Progression Remix?" Their card answers there: a spine keeps its spider's colour
+("Its spider's colour"), and the card on how much one spine colours was left open, so it colours a whole joined line,
+that card's first option. Exploration Remix 0.29.1 gives each spine its spider's colour; this is the tube's half. Built
+on main at 0.69.1 (64879001); 0.69.2 (#64) was open, so this takes 0.69.3.
+
+**The spine.** Exploration Remix's Chimney Spider Spine is the item `explorationremix:chimney_lurker_fang`. Since its
+0.29.1 a spine keeps the colour of the spider it came from, the neon of its vent, as the string tag
+`"explorationremix:neon"`: `magenta`, `violet`, `lime` or `light_blue`. A spine from before has no tag. This mod does not
+depend on Exploration Remix: `TubeColour.ofSpine` matches the item by its registry id and reads the tag, so without
+Exploration Remix there are no spines and every tube glows violet as before.
+
+**The colour** (`TubeColour`, `ArgonTubeBlock.COLOUR`). The tube's block state has a `colour`: `violet` (argon's own,
+the default, so tubes already placed keep their look), `magenta`, `lime` or `light_blue`, each with the colour Exploration
+Remix gives its spiders, its map colour (purple, magenta, light green, light blue) and its words.
+
+- **Using a spine** (`ArgonTubeBlock.use`). A coloured spine used on a tube colours its whole line: the tube and each
+  tube joined on along its axis either way (`line`, up to 256 each way, never into an unloaded chunk), each staying lit
+  or dark as it was (`colour`, with a puff of dust in the colour at each tube that changes). One spine is used up, none
+  in creative, with the dye sound. On a line already all that colour it does nothing and the spine is kept; a spine
+  with no colour does nothing, and anything else in the hand does what it did.
+- **Setting a tube on a line** (`getStateForPlacement`). A new tube that joins a line takes the colour of the tube it
+  joins at its negative end, or else at its positive end, so a coloured line can be lengthened without another spine.
+  One set between two lines of different colours takes the first's; a spine then colours the joined line whole.
+- **Goggles.** A tube's goggle tooltip names its colour ("Colour: Magenta", in the colour), and "Glowing, 20 mA" is in
+  the tube's colour, not light purple.
+- **The look** (`tools/gen_decor.py`). The gas in the bore is drawn in each colour (`tube_glow`: its colour, a paler
+  core, the same grain as violet's; violet's texture is unchanged), with a lit model for each
+  (`argon_tube_lit_<colour>`, the violet one's child) chosen by `colour` in the multipart. Unlit, a tube looks the same
+  in every colour, as only the electrode wires show. The item stays violet. The tube's tooltip summary now ends "A
+  _Chimney Spider Spine_ from Exploration Remix, used on a tube, lights its _whole line_ in its spider's colour."
+
+**Tests** (`DecorTests.aSpineColoursAnArgonTubesWholeLine`): each colour a spine can have is a tube's; a spine with no
+colour, a stick and another item's id with a spine's tag give none; a line of three, one of them lit, turns magenta,
+the lit one staying lit, while a tube lying across the line's end and one beyond a gap stay violet; a magenta tube is
+magenta on maps; colouring a line already magenta changes nothing; a tube set by a player against the line's end, filling
+the gap, is magenta, and the joined line of five then turns lime whole.
+
+**Checked** with the GameTests (700 of 700) and `tools/gen_assets.py` run twice, the second run changing nothing, and
+`tools/check_zfight.py` (no fights). Each of the tube's 96 states was checked offline to draw exactly one lit model when
+lit, in its colour, and none when dark, with every model and texture present. Not checked: the coloured glows in a
+client, and a real spine in hand, which needs Exploration Remix loaded (`-PexplorationRemix`).
+
+## 108. Multiblocks formed from their blocks, rocket sections whole again, and the furnaces redrawn (0.70.0)
 
 Taran asked on 2026-11-30 at 19:52 UTC: "Can you revert this change for rocket parts? For the rest of them, launch pad
 included, make them form when you place the right blocks down, rather than being blocks of their own. Also have the
 blast furnace look more like the blocks it's made of." Then at 20:00 UTC: "Make sure the blast furnace texture has good
 shading and details", and in the project chat: "Can you draw some better shading on the arc furnace textures?" This
 undoes most of section 98 (0.63.0). Built on main at 0.68.1 (8605d3ec), then merged with 0.69.0 (39e964e7), 0.69.1
-(cdfc83c6) and 0.69.2 (95cddff7).
+(cdfc83c6), 0.69.2 (95cddff7) and 0.69.3 (510cbc05).
 
 **Rocket sections whole again** (`RocketSectionItem`, `RocketSectionBlock`, `RocketEngineBlock`). The engine, the
 kerosene, oxygen and hydrogen tanks, the decoupler, the cargo hold and the nose are as they were in 0.62.1: each item
@@ -8055,9 +8102,9 @@ what they are built of. `anArcFurnaceFormsWhenItsLastBlockGoesIn`: built in any 
 deck block last facing east. `aBlastFurnaceIsStackedFromSectionsEachFormedFromItsBlocks` and
 `aHotBlastStoveFormsFromItsBlocksAndComesApart` as their names say, the stove's gas going off as a cloud. The rocket's
 tests are 0.62.1's, with `sectionsArePlacedWholeAndSquare` building its pad from its blocks and wanting no word on the
-action bar where a tank has no room. On the final tree, merged with 0.69.2: 703 of 703 GameTests plain, 710 of 710 with
-`-Pcompanions` and 703 of 703 with `-Pquests` (173 quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again
-changed nothing. Before 0.69.1 and 0.69.2 were merged in, 703 of 703 plain and 710 of 710 with companions.
+action bar where a tank has no room. On the final tree, merged with 0.69.3: 704 of 704 GameTests plain, 711 of 711 with
+`-Pcompanions` and 704 of 704 with `-Pquests` (173 quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again
+changed nothing. Merged with 0.69.2 only, 703 of 703 plain, 710 of 710 with companions and 703 of 703 with quests.
 
 **Checked in game.** A dev server driven over RCON and a client joined to it, 1280x720: two whole blast furnaces with
 their stoves and a third built of its blocks beside them, unformed, to see each section against what it is built of; the
@@ -8070,13 +8117,14 @@ Furnace or stove built mirrored never forms (each fits one way round); a fifth s
 furnace works with four at most; a crucible, hopper or pipe built in keeps nothing it held; and the goggles' action-bar
 line is the one multiblock pop-up left.
 
-## 108. Synthetic rubber: ethanol over a zinc catalyst, squeezed with sodium (0.71.0)
+## 109. Synthetic rubber: ethanol over a zinc catalyst, squeezed with sodium (0.71.0)
 
 Taran asked on 2026-11-30 at 19:54 UTC: "Can you add a way to get rubber synthetically without jungle trees?" Rubber
 came only from latex tapped from living jungle trees (0.48.0, section 70). Built on main at 0.68.1 (8605d3ec), then
-merged with 0.69.0 (39e964e7), with 0.69.1 (cdfc83c6, pull request #63), with 0.69.2 (95cddff7, pull request
-#64, section 106) and with 0.70.0 (ac7f65ea, pull request #67, section 107, the shared source then). Two cards went to Taran with it, built on Claude's picks at first; Taran kept one pick and widened the other
-(below).
+merged with 0.69.0 (39e964e7), with 0.69.1 (cdfc83c6, pull request #63), with 0.69.2 (95cddff7, pull request #64,
+section 106), with 0.69.3 (510cbc05, pull request #65, section 107) and with 0.70.0 (20541d7f, pull request #67, section
+108, the shared source then). Two cards went to Taran with it, built on Claude's picks at first; Taran kept one pick and
+widened the other (below).
 
 **The route** (`tools/gen_rubber.py`; card 2, Claude's pick: ethanol over a zinc catalyst). Lebedev's process of 1932
 and the Buna rubber made from it, each step one the player already knows:
@@ -8127,38 +8175,39 @@ only: cured rubber and tyres may be either chain, so they show neither.
 **Text.** Tooltips for the Zinc Catalyst and Polybutadiene; the Steel Furnace's fluid jobs and the hot tube's list
 ethanol over the zinc catalyst (`gen_gasoline.lang`, which owns them). A Ponder scene, "Making rubber from ethanol"
 (`CarScenes.synthetic`, `ponder/rubber/synthetic.nbt`: on a 5x5 plant floor, a Steel Furnace fed ethanol from a tank
-behind it, its top piped over in steel to a Pressurizer turned by a motor between the two, and a tank of molten
-sodium on its far side piped into the vessel's, all in a row the camera sees side on), six boxes, on the catalyst, polybutadiene and Rubber; Rubber shows the tree tap's
-scene too. A quest, "Synthetic Rubber", in the off-road chapter after Polyethylene and Molten Sodium, its task a
-polybutadiene. The Rubber quest now opens when either the Tree Tap or Synthetic Rubber is done (FTB Quests'
-`dependency_requirement: "one_completed"`, written for a quest given `any_dep` in `tools/gen_quests.py`), so its lines
-to the vinegar and sulfur quests went (the synthetic way needs no vinegar), and its text says polybutadiene cures the
-same way. Its key, title and task are unchanged, so its progress stays. For cracking's butadiene: the Steel Furnace's
-tooltip, the cracking Ponder scene's products box, a box in the synthetic rubber scene ("Cracking naphtha gives off a
-little butadiene too"), and a line each in the Synthetic Rubber and Cracking Naphtha quests.
+behind it, its top piped over in steel to a Pressurizer turned by a motor between the two, and a tank of molten sodium
+on its far side piped into the vessel's, all in a row the camera sees side on), six boxes, on the catalyst,
+polybutadiene and Rubber; Rubber shows the tree tap's scene too. A quest, "Synthetic Rubber", in the off-road chapter
+after Polyethylene and Molten Sodium, its task a polybutadiene. The Rubber quest now opens when either the Tree Tap or
+Synthetic Rubber is done (FTB Quests' `dependency_requirement: "one_completed"`, written for a quest given `any_dep` in
+`tools/gen_quests.py`), so its lines to the vinegar and sulfur quests went (the synthetic way needs no vinegar), and its
+text says polybutadiene cures the same way. Its key, title and task are unchanged, so its progress stays. For cracking's
+butadiene: the Steel Furnace's tooltip, the cracking Ponder scene's products box, a box in the synthetic rubber scene
+("Cracking naphtha gives off a little butadiene too"), and a line each in the Synthetic Rubber and Cracking Naphtha
+quests.
 
 **Cards** (2026-11-30, about 20:20 UTC; the build is on the picks). (1) Synthetic tyres: the same rubber and the same
 tyres (built), or tyres of their own that roll easier but grip worse in the rain; Taran chose the same rubber and the
-same tyres at 21:09 UTC. (2) Butadiene's source: ethanol over a zinc catalyst (built first), naphtha cracking giving
-a third gas off every ethylene plant, or both; Taran chose both at 21:09 UTC, and cracking's butadiene was added (above).
+same tyres at 21:09 UTC. (2) Butadiene's source: ethanol over a zinc catalyst (built first), naphtha cracking giving a
+third gas off every ethylene plant, or both; Taran chose both at 21:09 UTC, and cracking's butadiene was added (above).
 
-**Tests** (`RubberTests`, 6 new, and one more check in `CrudeOilTests`). `ethanolOverTheZincCatalystGivesButadiene`: two Steel Furnaces burning wood spirit,
-each fed 500 mB of ethanol, one with the zinc catalyst in its chamber and one with alumina, give 250 mB of butadiene
-and 250 of hydrogen, and 500 of ethylene; hot tubes over a fire, 250 mB each, give 125 and 125, and 250 of ethylene
-with no butadiene; a pipe draws the butadiene off the furnace. `withNoCatalystEitherNamesBoth`: a furnace and a tube
-fed ethanol with neither catalyst there both name alumina and the zinc catalyst in their goggles.
-`naphthaCracksWithSteamIntoEthyleneAndFuelGas` (`CrudeOilTests`) now also finds 50 mB of butadiene given off into the
-byproduct tank by its two batches, which a pipe draws off; `butadieneFromCrackingBurnsOffWithNoRoom`: a batch cracked
-with the byproduct tank already full of butadiene still goes, its ethylene and fuel gas into their tanks, and the
-furnace burns the butadiene off, the tank still holding its bucket.
+**Tests** (`RubberTests`, 6 new, and one more check in `CrudeOilTests`). `ethanolOverTheZincCatalystGivesButadiene`: two
+Steel Furnaces burning wood spirit, each fed 500 mB of ethanol, one with the zinc catalyst in its chamber and one with
+alumina, give 250 mB of butadiene and 250 of hydrogen, and 500 of ethylene; hot tubes over a fire, 250 mB each, give 125
+and 125, and 250 of ethylene with no butadiene; a pipe draws the butadiene off the furnace.
+`withNoCatalystEitherNamesBoth`: a furnace and a tube fed ethanol with neither catalyst there both name alumina and the
+zinc catalyst in their goggles. `naphthaCracksWithSteamIntoEthyleneAndFuelGas` (`CrudeOilTests`) now also finds 50 mB of
+butadiene given off into the byproduct tank by its two batches, which a pipe draws off;
+`butadieneFromCrackingBurnsOffWithNoRoom`: a batch cracked with the byproduct tank already full of butadiene still goes,
+its ethylene and fuel gas into their tanks, and the furnace burns the butadiene off, the tank still holding its bucket.
 `butadieneWithSodiumSetsIntoPolybutadiene`: at 256 RPM, 250 mB of butadiene and 10 of molten sodium, piped in at the
-vessel's sides, set into two bales, the tanks empty; with no sodium a Pressurizer waits, and at 128 RPM it is too
-slow. `theCatalystPressesAndPolybutadieneCuresIntoRubber`: the four recipes load, the catalyst presses two to a batch
-and four polybutadiene cure into four rubber. `butadieneLetLooseSinksAndFlashesAtAFlame`: a bucket let loose high up
-hangs as one cloud and sinks, a pig in it unharmed, and one by a campfire flashes, setting an armour stand alight. On
-the final tree, before and after merging 0.69.2, 705 of 705 GameTests plain, 712 of 712 with `-Pcompanions` and 705
-of 705 with `-Pquests` (174 quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again changed nothing, and `tools/check_zfight.py` found
-no fights.
+vessel's sides, set into two bales, the tanks empty; with no sodium a Pressurizer waits, and at 128 RPM it is too slow.
+`theCatalystPressesAndPolybutadieneCuresIntoRubber`: the four recipes load, the catalyst presses two to a batch and four
+polybutadiene cure into four rubber. `butadieneLetLooseSinksAndFlashesAtAFlame`: a bucket let loose high up hangs as one
+cloud and sinks, a pig in it unharmed, and one by a campfire flashes, setting an armour stand alight. On the final tree,
+before and after merging 0.69.2, 705 of 705 GameTests plain, 712 of 712 with `-Pcompanions` and 705 of 705 with
+`-Pquests` (174 quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again changed nothing, and
+`tools/check_zfight.py` found no fights.
 
 **Review.** One round over the whole change. It found one thing to fix: with ethanol fed and neither catalyst there,
 a Steel Furnace's or hot tube's goggles named whichever of alumina and the zinc catalyst the game happened to list
