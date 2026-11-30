@@ -1,8 +1,42 @@
 """The ores' items (0.61.1), each drawn pixel by pixel as the mineral looks in the hand, rather than a vanilla item in
 the mineral's colours (Taran, on 0.52.2's: "technically better but they're just recolored copies of existing items").
-Each is sixteen rows of letters, one per pixel ('.' empty), and its palette; the outline round it, 'O', is added as
-vanilla's items have it. Light comes from the top left."""
+Each is sixteen rows of letters, one per pixel ('.' empty), and its palette; the outline round it is added as vanilla's
+items have it. Light comes from the top left.
+
+0.63.0 shades all but bog iron (Taran: "improve the shading for the new ore textures except bog iron and gold
+quartz"): each patch of one letter is lit in three tones along the light, a pixel on the body's lit edge steps a tone
+up and one on its shadowed edge a tone down, flat crystal faces (pyrite's and galena's cubes) keep one tone and only
+the edge steps, and the outline and the crevices ('O' inside a drawing) take a darkened tone of the colours beside
+them, as vanilla's raw ores do, never near-black."""
+import math
+
 from PIL import Image
+
+import gen_colours
+
+N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+LIGHT = (-0.6, -0.8)      # where the light comes from: the top left, more from above
+STEP = 0.10               # OKLab lightness between a patch's three tones
+SPLIT = 0.3               # the share of a patch, along the light, in its lit tone and in its far tone
+RIM, UNDER = 0.07, 0.05   # a lit-edge pixel already in the lit tone goes RIM brighter; a shadowed one UNDER darker
+OUTLINE = (0.45, 0.36)    # the outline's luma as a share of the colours it borders: top/left, bottom/right
+CREVICE = 0.5             # the same for an 'O' inside a drawing
+FLOOR = 0.20              # OKLab L no outline goes below (luma ~22; vanilla's darkest, flint and coal, sit at 14 to 21)
+INNER = 0.45              # no inner pixel is shaded below this share of the item's mean luma (vanilla's ~0.5)
+NEAR = 0.045              # colours whose OKLab a/b lie this close share outline tones
+
+# how each item is shaded (bog iron is drawn shaded and keeps its own outline): 'flat' letters are flat crystal faces,
+# one tone with only the edge steps; 'keep' letters are drawn as given; 'family' outlines a letter as another
+SHADE = {
+    'hematite': {},
+    'pyrite': {'flat': 'WLlMmDd'},
+    'galena': {'flat': 'WTEFfRr'},
+    'cassiterite': {},
+    'ilmenite': {},
+    'sphalerite': {},
+    'copper_matte': {'family': {'B': 'M', 'W': 'M'}},
+    'chalcopyrite': {'keep': 'ogvbt'},
+}
 
 ART = {
     # rusty nodules, as bog iron grows in a bog: a knobbly lump, ochre where it is lit, pitted dark
@@ -44,7 +78,7 @@ ART = {
         '................',
         '................',
     ), {'T': '#A8A6B2', 'W': '#EEECF4', 'E': '#9E9CA8', 'G': '#77757F', 'g': '#55535C', 'R': '#A44A36',
-        'r': '#7A3426', 'O': '#1C1012'}),
+        'r': '#7A3426'}),
     # a brassy cube scattered through the rock, still sitting in a crumb of grey marl
     'pyrite': ((
         '................',
@@ -64,7 +98,7 @@ ART = {
         '....iiiiiiii....',
         '................',
     ), {'W': '#FFF7CC', 'L': '#EEDE98', 'l': '#DBC679', 'M': '#C4AC56', 'm': '#AC9442', 'D': '#8E7832',
-        'd': '#6E5C24', 'k': '#8B867C', 'j': '#736E66', 'i': '#5D5953', 'O': '#2C2416'}),
+        'd': '#6E5C24', 'k': '#8B867C', 'j': '#736E66', 'i': '#5D5953'}),
     # lead-grey cubes grown together, bright as fresh metal, as galena cleaves
     'galena': ((
         '................',
@@ -84,7 +118,7 @@ ART = {
         '................',
         '................',
     ), {'W': '#FAFCFF', 'T': '#D3D9E4', 'E': '#A9B1C1', 'F': '#8890A2', 'f': '#747C8E', 'R': '#545A6A',
-        'r': '#3E4250', 'O': '#1B1D25'}),
+        'r': '#3E4250'}),
     # dark and heavy: stubby brown crystals with pointed tops, a glint on the lit ones
     'cassiterite': ((
         '................',
@@ -103,8 +137,8 @@ ART = {
         '......LLED......',
         '................',
         '................',
-    ), {'W': '#FBF2E6', 'P': '#8E5C40', 'p': '#3E271C', 'E': '#6E4632', 'L': '#5A3626', 'R': '#7E3E24',
-        'D': '#24160F', 'O': '#110906'}),
+    ), {'W': '#FBF2E6', 'P': '#8E5C40', 'p': '#563626', 'E': '#6E4632', 'L': '#5A3626', 'R': '#7E3E24',
+        'D': '#3A2519'}),
     # a black plate of it, seen from above an edge: its top a metallic grey, its sides black
     'ilmenite': ((
         '................',
@@ -124,7 +158,7 @@ ART = {
         '................',
         '................',
     ), {'W': '#CDD1DB', 'L': '#6E7482', 'M': '#4A4E58', 'd': '#35383F', 'S': '#7A8090', 'E': '#8A90A0',
-        'a': '#3C3632', 'b': '#2C2724', 'c': '#1F1B19', 'O': '#0C0B0D'}),
+        'a': '#463F3A', 'b': '#36302C', 'c': '#2A2522'}),
     # resinous brown tetrahedra, amber where the light comes through their edges
     'sphalerite': ((
         '................',
@@ -144,7 +178,7 @@ ART = {
         '.......d........',
         '................',
     ), {'W': '#FFF2C6', 'Y': '#F0BE5A', 'H': '#C98226', 'A': '#9A5516', 'M': '#5E300F', 'R': '#8E3418',
-        'd': '#3C1C0A', 'D': '#2A1408', 'O': '#140803'}),
+        'd': '#4A250F', 'D': '#3A1D0C'}),
     # granulated matte, poured into water to cool: gunmetal beads, a little copper red on their undersides
     'copper_matte': ((
         '................',
@@ -163,35 +197,38 @@ ART = {
         '.MMcc.MMdD.cccc.',
         '...c...cc.......',
         '................',
-    ), {'W': '#FFF0D0', 'B': '#C8A46E', 'L': '#6E6862', 'M': '#4C4744', 'd': '#36322F', 'D': '#262322',
-        'c': '#8E4A2C', 'O': '#110D0C'}),
-    # a brassy lump with the peacock tarnish chalcopyrite takes on its shaded side
+    ), {'W': '#FFF0D0', 'B': '#C8A46E', 'L': '#6E6862', 'M': '#4C4744', 'd': '#423C38', 'D': '#322D2B',
+        'c': '#8E4A2C'}),
+    # a brassy lump, the peacock tarnish chalcopyrite takes on its shaded side running orange, magenta, violet, blue
+    # and teal, as a soap film does (0.63.0, Taran: "make chalcopyrite more colorful"); the tarnish is left unshaded
     'chalcopyrite': ((
         '................',
         '................',
         '................',
         '.....LLLLLL.....',
-        '...LWWLLLLLLD...',
-        '...LWLLLLLLDD...',
-        '..MLLLLLLLEDDD..',
-        '..MMEEEEEEmDDb..',
-        '.MMMmmmmmmmDDbb.',
-        '.MMMmmmmmmgpbb..',
-        '.MMMmmmmmgppb...',
-        '..MMmmmmgppb....',
-        '....MmmgppO.....',
+        '...LWWLLLLLog...',
+        '...LWLLLLLogv...',
+        '..MLLLLLLogvbb..',
+        '..MMEEEEEgvbtb..',
+        '.MMMmmmmovbttbv.',
+        '.MMvmmmmogvbbv..',
+        '.Mbvmmmmmogvv...',
+        '..MMmmmmoggo....',
+        '....MmmmooO.....',
         '................',
         '................',
         '................',
-    ), {'W': '#FFF6B8', 'L': '#E0C452', 'E': '#F2D872', 'M': '#BE9E38', 'm': '#A3852C', 'D': '#836822',
-        'g': '#B24E72', 'p': '#6E4AA8', 'b': '#3F6CC2', 'O': '#2C2306'}),
+    ), {'W': '#FFF6C0', 'L': '#E8CE5C', 'E': '#F4DE7A', 'M': '#C9A63E', 'm': '#AE8E30', 'o': '#E0983A',
+        'g': '#D0507E', 'v': '#9A4CC0', 'b': '#3F74D8', 't': '#2AA6B0'}),
 }
 
 
 def texture(name):
-    """The item's 16x16 texture from its rows in ART, outlined."""
+    """The item's 16x16 texture from its rows in ART, shaded and outlined."""
+    if name in SHADE:
+        return _shaded(name, **SHADE[name])
     rows, palette = ART[name]
-    colour = {k: tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) + (255,) for k, v in palette.items()}
+    colour = {k: _rgb(v) + (255,) for k, v in palette.items()}
     cells = {(x, y): ch for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != '.'}
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     px = img.load()
@@ -199,7 +236,92 @@ def texture(name):
         px[x, y] = colour[ch]
     for y in range(16):
         for x in range(16):
-            if (x, y) not in cells and any(cells.get((x + dx, y + dy), 'O') != 'O'
-                                           for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            if (x, y) not in cells and any(cells.get((x + dx, y + dy), 'O') != 'O' for dx, dy in N4):
                 px[x, y] = colour['O']
+    return img
+
+
+def _rgb(v):
+    return tuple(int(v[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def _luma(rgb):
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+
+
+def _patches(body):
+    """Each 4-connected patch of one letter, as (letter, its pixels)."""
+    seen, out = set(), []
+    for p, ch in body.items():
+        if p in seen:
+            continue
+        seen.add(p)
+        stack, patch = [p], []
+        while stack:
+            q = stack.pop()
+            patch.append(q)
+            for dx, dy in N4:
+                n = (q[0] + dx, q[1] + dy)
+                if n not in seen and body.get(n) == ch:
+                    seen.add(n)
+                    stack.append(n)
+        out.append((ch, patch))
+    return out
+
+
+def _shaded(name, flat='', keep='', family=None):
+    rows, palette = ART[name]
+    cells = {(x, y): ch for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != '.'}
+    body = {p: ch for p, ch in cells.items() if ch != 'O'}
+    lab = {ch: gen_colours.oklab(_rgb(v)) for ch, v in palette.items()}
+    low = INNER * sum(_luma(_rgb(palette[ch])) for ch in body.values()) / len(body)
+    # each patch in three bands along the light: 1 lit, 0, -1 far
+    band = {}
+    for ch, patch in _patches(body):
+        t = {p: -p[0] * LIGHT[0] - p[1] * LIGHT[1] for p in patch}
+        lo, hi = min(t.values()), max(t.values())
+        for p in patch:
+            u = (t[p] - lo) / ((hi - lo) or 1)
+            shaded = ch not in keep and ch not in flat and len(patch) >= 4
+            band[p] = 0 if not shaded else 1 if u < SPLIT else -1 if u > 1 - SPLIT else 0
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for (x, y), ch in body.items():
+        k, d = band[(x, y)], 0 if ch in flat else STEP
+        if ch not in keep:   # the body's lit edge a tone up, its shadowed edge a tone down
+            lit = (x, y - 1) not in body or (x - 1, y) not in body
+            dim = (x, y + 1) not in body or (x + 1, y) not in body
+            k += (lit and not dim) - (dim and not lit)
+        L0, a, b = lab[ch]
+        L = L0 + {2: d + RIM, 1: d or RIM, 0: 0, -1: -d or -UNDER, -2: -d - UNDER}[k]
+        while L < L0 and _luma(gen_colours.from_oklab((L, a, b))) < low:   # darkened no further than the floor
+            L = min(L0, L + 0.005)
+        px[x, y] = gen_colours.from_oklab((L, a, b)) + (255,)
+    # outline and crevices: a darkened tone of the colour family beside them, the commonest, else the darker
+    fam, reps = {}, []
+    for ch in sorted(set(body.values()), key=lambda c: (-list(body.values()).count(c), c)):
+        a, b = lab[ch][1:]
+        fam[ch] = next((i for i, (ra, rb) in enumerate(reps) if math.hypot(a - ra, b - rb) < NEAR), len(reps))
+        if fam[ch] == len(reps):
+            reps.append((a, b))
+    for ch, other in (family or {}).items():
+        fam[ch] = fam[other]
+    tone = {}
+    for f in set(fam.values()):
+        chs = [ch for ch in body.values() if fam[ch] == f]
+        tone[f] = tuple(sum(lab[ch][i] for ch in chs) / len(chs) for i in range(3))
+
+    def dark(p, share):
+        near = [fam[body[n]] for n in ((p[0] + dx, p[1] + dy) for dx, dy in N4) if n in body]
+        L, a, b = tone[max(sorted(set(near)), key=lambda f: (near.count(f), -tone[f][0]))]
+        return gen_colours.from_oklab((max(FLOOR, L * share ** 0.733), a * 0.85, b * 0.85)) + (255,)
+    for y in range(16):
+        for x in range(16):
+            near = [(dx, dy) for dx, dy in N4 if (x + dx, y + dy) in body]
+            if not near or (x, y) in body:
+                continue
+            if cells.get((x, y)) == 'O':
+                px[x, y] = dark((x, y), CREVICE)
+            elif (x, y) not in cells:
+                px[x, y] = dark((x, y), OUTLINE[0] if (1, 0) in near or (0, 1) in near else OUTLINE[1])
     return img
