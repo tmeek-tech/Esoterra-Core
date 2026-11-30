@@ -29,7 +29,8 @@
     },
     {
       "when": {
-        "up": "true"
+        "up": "true",
+        "axis": "x|z"
       },
       "apply": {
         "model": "mcremix:block/creosote_post_stub"
@@ -37,7 +38,8 @@
     },
     {
       "when": {
-        "down": "true"
+        "down": "true",
+        "axis": "x|z"
       },
       "apply": {
         "model": "mcremix:block/creosote_post_stub",
@@ -46,7 +48,8 @@
     },
     {
       "when": {
-        "north": "true"
+        "north": "true",
+        "axis": "x|y"
       },
       "apply": {
         "model": "mcremix:block/creosote_post_stub",
@@ -55,7 +58,8 @@
     },
     {
       "when": {
-        "east": "true"
+        "east": "true",
+        "axis": "y|z"
       },
       "apply": {
         "model": "mcremix:block/creosote_post_stub",
@@ -65,7 +69,8 @@
     },
     {
       "when": {
-        "south": "true"
+        "south": "true",
+        "axis": "x|y"
       },
       "apply": {
         "model": "mcremix:block/creosote_post_stub",
@@ -75,7 +80,8 @@
     },
     {
       "when": {
-        "west": "true"
+        "west": "true",
+        "axis": "y|z"
       },
       "apply": {
         "model": "mcremix:block/creosote_post_stub",

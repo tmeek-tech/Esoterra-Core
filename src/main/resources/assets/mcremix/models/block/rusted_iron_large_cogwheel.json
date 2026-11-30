@@ -1,5 +1,5 @@
 {
-  "parent": "create:block/large_cogwheel",
+  "parent": "mcremix:block/large_cogwheel_base",
   "textures": {
     "0": "mcremix:block/rusted_iron_cogwheel_axis",
     "3": "mcremix:block/rusted_iron_axis_top",

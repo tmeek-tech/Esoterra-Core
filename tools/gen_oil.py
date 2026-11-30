@@ -325,10 +325,10 @@ def engine_elements():
     els += [box('#cylinder', (LINE - 4.5, 4, z), (LINE + 4.5, 13, z + 0.5), skip=('down',))
             for z in (0.75, 1.75, 2.75, 3.75)]
     els += [box('#body', (LINE - 3, 5, 0), (LINE + 3, 11, 0.5)),
-            # the pedestals either side of the crank, narrow so it shows round them, their bearing caps, and the
-            # bearing out of the left side
+            # the pedestals either side of the crank, narrow so it shows round them, their bearing caps (the right
+            # one stopping at the flywheel, whose top it had shared), and the bearing out of the left side
             box('#body', (2, 4, 6.5), (3.5, 10, 9.5)), box('#body', (11.5, 4, 6.5), (13, 10, 9.5)),
-            box('#fitting', (1.75, 10, 6.25), (3.75, 11, 9.75)), box('#fitting', (11.25, 10, 6.25), (13.25, 11, 9.75)),
+            box('#fitting', (1.75, 10, 6.25), (3.75, 11, 9.75)), box('#fitting', (11.25, 10, 6.25), (13, 11, 9.75)),
             box('#body', (1, 5.1, 5.1), (2, 10.9, 10.9)),
             # the tank behind the crank, the governor's gearbox on it, the inlet on its back
             box('#tank', (3.5, 2, 12), (11.5, 11, 15)),
@@ -424,7 +424,9 @@ def still_parts():
     pin = 8 - THROW - ROD
     els += crank_elements()
     els += moved(rod_elements(), LINE - 8, 0, pin - 8)
-    els += moved(piston_elements(), LINE - 8, 0, pin - 8)
+    # the piston 0.1 short of the top of its stroke, so its skirt stands just out of the cylinder's open back rather
+    # than in its plane
+    els += moved(piston_elements(), LINE - 8, 0, pin - 8 + 0.1)
     gx, gy, gz = GOVERNOR
     els += moved(governor_elements(), gx - 8, gy, gz - 8)
     for side in (1, -1):
