@@ -4895,6 +4895,9 @@ CHEMICALS = {
     'helium_3': ((0xD4, 0xC8, 0xD8), (0xF4, 0xEE, 0xF6), (0xFF, 0xFC, 0xFF), 60),
     # gasoline engines (0.55.0, gen_gasoline.py): gasoline, naphtha reformed, a clear, pale orange spirit
     'gasoline': ((0xC0, 0x74, 0x34), (0xF0, 0xA8, 0x60), (0xFF, 0xE6, 0xC0), 125),
+    # synthetic rubber (0.71.0, gen_rubber.py): butadiene, ethanol over the zinc catalyst, a colourless gas with the
+    # faintest warm grey in it
+    'butadiene': ((0xD4, 0xCC, 0xBC), (0xEE, 0xEA, 0xE0), (0xFF, 0xFD, 0xF6), 80),
 }
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -4902,7 +4905,7 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'compressed_air', 'nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'oxygen', 'argon', 'ammonia',
          'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon', 'hot_compressed_oxygen',
          'compressed_oxygen', 'blast_furnace_gas', 'hot_blast', 'hot_compressed_hydrogen', 'compressed_hydrogen',
-         'helium_3'}
+         'helium_3', 'butadiene'}
 
 
 def liquid_frame(size, phase, waves, palette, shift=0):
@@ -8696,13 +8699,28 @@ def gen_formulas():
     f.bracket(sub='n', x0=-0.6, x1=1.8)
 
     # natural rubber (0.48.0): cis-polyisoprene, its chain kinked at each double bond, the methyl standing off it;
-    # latex is its milk, raw rubber its curds and rubber the same chain cured hot with sulfur
-    f = formula('polyisoprene', '(C5H8)n', mr('raw_rubber', 'rubber', 'tyre'), mr('latex'))
+    # latex is its milk and raw rubber its curds. Rubber cured hot with sulfur, and the tyres made of it, may be this
+    # chain or polybutadiene's since 0.71.0, so they show neither
+    f = formula('polyisoprene', '(C5H8)n', mr('raw_rubber'), mr('latex'))
     dx = math.cos(math.radians(30))
     chain = [f.atom('C', i * dx, -0.5 if i % 2 else 0, h=h, hide=True) for i, h in enumerate((2, 0, 1, 2))]
     for i, (a, b) in enumerate(zip(chain, chain[1:])):
         f.bond(a, b, 2 if i == 1 else 1)
     f.branch(chain[1], 'CH3', 90)
+    f.stub(chain[0], 210)
+    f.stub(chain[3], 330)
+    f.bracket(sub='n', x0=-0.45, x1=3 * dx + 0.45)
+
+    # synthetic rubber (0.71.0): butadiene, two double bonds either end of a zigzag of four carbons, and the chain
+    # sodium links it into, the double bond moved to its middle, as isoprene's is without the methyl
+    f = formula('butadiene', 'C4H6', fluids=mr('butadiene'))
+    chain = [f.atom('C', i * dx, -0.5 if i % 2 else 0, h=h, hide=True) for i, h in enumerate((2, 1, 1, 2))]
+    for i, (a, b) in enumerate(zip(chain, chain[1:])):
+        f.bond(a, b, 1 if i == 1 else 2)
+    f = formula('polybutadiene', '(C4H6)n', mr('polybutadiene'))
+    chain = [f.atom('C', i * dx, -0.5 if i % 2 else 0, h=h, hide=True) for i, h in enumerate((2, 1, 1, 2))]
+    for i, (a, b) in enumerate(zip(chain, chain[1:])):
+        f.bond(a, b, 2 if i == 1 else 1)
     f.stub(chain[0], 210)
     f.stub(chain[3], 330)
     f.bracket(sub='n', x0=-0.45, x1=3 * dx + 0.45)
@@ -10433,6 +10451,9 @@ if __name__ == '__main__':
     # a chest, a trapped chest and a crafting table in every wood (0.67.0)
     import gen_wood
     gen_wood.run(sys.modules[__name__])
+    # synthetic rubber (0.71.0): the zinc catalyst, polybutadiene, their recipes and Ponder structure
+    import gen_rubber
+    gen_rubber.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

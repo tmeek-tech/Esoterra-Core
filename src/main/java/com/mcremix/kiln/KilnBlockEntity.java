@@ -545,9 +545,9 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 	 * else, burns away at the chimney, or, if it is CO2 or sulfur dioxide, goes up it, the sulfur dioxide as its choking
 	 * cloud. CO2 kept in the tank gives way to anything else
 	 * given off: it goes up the chimney and the new byproduct is kept, so lime fired earlier never stops tar being
-	 * collected.
+	 * collected. The Steel Furnace gives off a fluid job's third fluid here too (0.71.0).
 	 */
-	private void giveOff(FluidStack given) {
+	protected void giveOff(FluidStack given) {
 		FluidStack held = byproducts.getFluid();
 		if (!held.isEmpty() && Chemical.of(held.getFluid()) == Chemical.CARBON_DIOXIDE && !held.isFluidEqual(given)) {
 			byproducts.setFluid(FluidStack.EMPTY);

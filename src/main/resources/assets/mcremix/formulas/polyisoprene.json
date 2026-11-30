@@ -1,9 +1,7 @@
 {
   "formula": "(C5H8)n",
   "items": [
-    "mcremix:raw_rubber",
-    "mcremix:rubber",
-    "mcremix:tyre"
+    "mcremix:raw_rubber"
   ],
   "fluids": [
     "mcremix:latex"

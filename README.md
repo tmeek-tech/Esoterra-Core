@@ -566,7 +566,10 @@ slide, a 700 Nm V6 through a torque converter and four-wheel drive. It rolls up 
 leans and can tip, slides on ice, and stalls in deep water; 0 to 60 km/h takes 2.8 seconds, and it tops out at about
 160. It's bottom heavy: left on its side or its roof, it rolls back onto its wheels. A hard crash hurts its riders and
 a mob it hits, but never breaks the car. Its tyres are rubber from jungle trees: a **Tree Tap** on a living jungle
-trunk drips latex into a basin below, vinegar sets it into raw rubber, and sulfur and heat cure it.
+trunk drips latex into a basin below, vinegar sets it into raw rubber, and sulfur and heat cure it. No jungle? Make it:
+ethanol run over a **Zinc Catalyst** in a Hot Steel Furnace comes off as butadiene, a Pressurizer squeezes that with a
+touch of molten sodium into **Polybutadiene**, and sulfur and heat cure it into the same rubber. Cracking naphtha gives
+off a little butadiene too.
 
 **Enchanting and XP** are left vanilla for now, while they are redesigned together.
 
@@ -576,7 +579,7 @@ supports, speed controllers as supports, brackets, casings in every material, wo
 every wood, gearbox materials, clutch and gearshift materials, chain drive materials, machine materials, drill bits, saw blades, the crucible, drawing off tar and wood spirit, the glass lab still and bench, the steel column, reflux and the inline condenser, oil pockets, the diesel engine, the gasoline engine, cracking and reforming naphtha,
 pressing Bakelite, the heat sink, the Electrolyser on a basin and on a vat, lighting a furnace with a Spark Plug, the
 Steel Furnace, mixing in a vat, the Pressurizer, steam engines in every boiler metal, friction heat in aluminium, cooling with water and coolant, titanium's
-heat, colours and burning, the Arc Furnace, flying to the moon, rockets in stages, landing a rocket, boiling with helium-3, building an off-roader, and tapping jungle trees. Every metal's machines and every wood's movers also get Create's
+heat, colours and burning, the Arc Furnace, flying to the moon, rockets in stages, landing a rocket, boiling with helium-3, building an off-roader, tapping jungle trees, and making rubber from ethanol. Every metal's machines and every wood's movers also get Create's
 own scenes for them. Each scene is a small build on a floor that fits it (mud bricks by the Furnace, dark oak in the
 lab, concrete in the plant, grass in the field), with a few props at its back and pipes in the metal that suits what
 they carry. Any scene can be paused, with the button beside Replay or the forward key (W), and a scene
