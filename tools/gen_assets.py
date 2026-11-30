@@ -9368,7 +9368,8 @@ def glass_frames(elements, glass=('#glass',)):
     wide, however big its face, and the seams between a piece's boxes get none.
 
     Where a box stands on a face (the neck on a flask's shoulder), the face is cut away under it with no line round
-    the hole: the box's own sides draw the crease, once. Where glass runs into other glass (the receiver's arms into
+    the hole: the box's own sides draw the crease, once. So is it where a box that isn't glass has a face of its own
+    flush in the plane (the coil's end, the stand's ring round a stem), as two faces in one plane flicker. Where glass runs into other glass (the receiver's arms into
     its hub), each draws the line where it goes in. What isn't glass (the stand's iron, the coil, a cork) covers glass
     without lines of its own being drawn round it. Turned boxes are framed each on its own. The lines are white on
     every side, unshaded, as a highlight is; each piece is a flat element with one face."""
@@ -9396,12 +9397,20 @@ def glass_frames(elements, glass=('#glass',)):
     for (d, plane, tex, turned), rects in groups.items():
         k, far, ua, uflip, va, vflip = FACE_AXES[d]
         rests, cuts = [], []  # boxes covering the face drawn round by others, and glass it runs into
-        for o in still if turned is None else []:
+        # a turned box is framed on its own, but what isn't glass, turned with it, can still lie flush in its face
+        flush_only = turned is not None
+        near = still if not flush_only else [o for o in elements if o.get('rotation') == elements[turned]['rotation']]
+        for o in near:
             lo, hi = o['from'][k], o['to'][k]
             r = (o['from'][ua], o['from'][va], o['to'][ua], o['to'][va], size(o))
-            if lo < plane < hi and any(f['texture'] in glass for f in o['faces'].values()):
+            is_glass = any(f['texture'] in glass for f in o['faces'].values())
+            if not flush_only and lo < plane < hi and is_glass:
                 cuts.append(r)
-            elif lo < plane < hi or lo < hi and plane == (lo if far else hi):
+            elif not flush_only and (lo < plane < hi or lo < hi and plane == (lo if far else hi)):
+                rests.append(r)
+            elif lo < hi and plane == (hi if far else lo) and not is_glass:
+                # a box whose own face lies in the plane, facing the same way (the coil's end in the condenser's top,
+                # the stand's ring round the funnel's stem): it shows there, and glass over it would flicker with it
                 rests.append(r)
         lo_a, lo_b = min(r[0] for r in rects), min(r[1] for r in rects)
         hi_a, hi_b = max(r[2] for r in rects), max(r[3] for r in rects)
