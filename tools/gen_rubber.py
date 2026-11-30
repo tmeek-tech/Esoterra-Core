@@ -193,5 +193,9 @@ def lang():
         'entity.mcremix.butadiene_cloud': 'Butadiene Cloud',
         # a Steel Furnace or hot tube with ethanol and neither catalyst names both
         'mcremix.goggles.either': '%s or %s',
+        # cracking's butadiene, given off as a third fluid (Taran's card: butadiene both ways)
+        'mcremix.jei.steel_furnace.given_off': (
+            'Given off into the byproduct tank for a pipe to draw off. Once a bucket\'s worth waits there, the rest '
+            'burns off at the chimney.'),
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

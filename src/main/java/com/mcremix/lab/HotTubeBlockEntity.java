@@ -67,12 +67,12 @@ public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 	}
 
 	/**
-	 * A Steel Furnace job a hot tube can do: one over a catalyst, at Hot or below, taking one fluid and laying nothing
-	 * down, as it has one tank in and nowhere to keep a solid.
+	 * A Steel Furnace job a hot tube can do: one over a catalyst, at Hot or below, taking one fluid, laying nothing
+	 * down and giving off no third fluid, as it has one tank in, two out and nowhere to keep a solid.
 	 */
 	public static boolean runs(SteelFurnaceRecipe recipe) {
 		return recipe.catalyst() != null && !recipe.heat().isAtLeast(HeatLevel.SEARING) && recipe.coFeed() == null
-			&& recipe.deposit().isEmpty();
+			&& recipe.deposit().isEmpty() && recipe.givenOff().isEmpty();
 	}
 
 	/**

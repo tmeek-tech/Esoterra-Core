@@ -31,7 +31,9 @@ import net.minecraftforge.items.wrapper.RecipeWrapper;
  * listed, in {@link #getProcessingDuration()} ticks at that heat and half as long for each level hotter. Some run over
  * a catalyst lying in the chamber, the recipe's one item ingredient, which wears away by {@link #catalystLasts()} mB
  * of the fluid run over it rather than by the batch. Some take a second fluid with the first, as naphtha is cracked
- * with steam ({@link #coFeed()}), which waits in a tank of its own.
+ * with steam ({@link #coFeed()}), which waits in a tank of its own. A third fluid, if a recipe gives one, is given off
+ * into the byproduct tank, as firing gives off coal's tar, and burns off at the chimney when there is no room for it:
+ * cracking naphtha gives off a little butadiene so (0.71.0, {@link #givenOff()}).
  */
 public class SteelFurnaceRecipe extends ProcessingRecipe<RecipeWrapper> {
 	public static final int DEFAULT_CATALYST_LASTS = 16000;
@@ -121,6 +123,21 @@ public class SteelFurnaceRecipe extends ProcessingRecipe<RecipeWrapper> {
 		return heat;
 	}
 
+	/** The fluids a batch gives into the product tanks: the first two it gives. */
+	public List<FluidStack> products() {
+		List<FluidStack> results = getFluidResults();
+		return results.size() > 2 ? results.subList(0, 2) : results;
+	}
+
+	/**
+	 * The fluid a batch gives off into the byproduct tank, its third, or empty if it gives two or fewer: cracking
+	 * naphtha gives off butadiene (0.71.0). It never holds a batch up, burning off when there is no room for it.
+	 */
+	public FluidStack givenOff() {
+		List<FluidStack> results = getFluidResults();
+		return results.size() > 2 ? results.get(2).copy() : FluidStack.EMPTY;
+	}
+
 	/** What a batch lays down in the tray, its one item result, or empty if it gives only fluids. */
 	public ItemStack deposit() {
 		return getRollableResults().isEmpty() ? ItemStack.EMPTY : getRollableResults().get(0).getStack().copy();
@@ -164,9 +181,10 @@ public class SteelFurnaceRecipe extends ProcessingRecipe<RecipeWrapper> {
 		return true;
 	}
 
+	/** Two into the product tanks and a third given off ({@link #givenOff()}). */
 	@Override
 	protected int getMaxFluidOutputCount() {
-		return 2;
+		return 3;
 	}
 
 	@Override

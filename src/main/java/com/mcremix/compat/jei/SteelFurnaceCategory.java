@@ -1,5 +1,7 @@
 package com.mcremix.compat.jei;
 
+import java.util.List;
+
 import com.mcremix.McRemix;
 import com.mcremix.kiln.KilnBlock;
 import com.mcremix.kiln.SteelFurnaceRecipe;
@@ -17,6 +19,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fluids.FluidStack;
 
 /**
  * What the Steel Furnace works from a fluid, how hot and how long, and the catalyst, if any, that lies in its chamber.
@@ -32,9 +35,13 @@ public class SteelFurnaceCategory extends AbstractRecipeCategory<SteelFurnaceRec
 
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, SteelFurnaceRecipe recipe, IFocusGroup focuses) {
-		// the one item that goes in is the catalyst
+		// the one item that goes in is the catalyst; a third fluid out is given off into the byproduct tank (0.71.0)
 		Component catalyst = Component.translatable("mcremix.jei.steel_furnace.catalyst", recipe.catalystLasts());
-		for (IRecipeSlotBuilder slot : Page.processing(builder, recipe, (fluid, tooltip) -> {}))
+		List<FluidStack> results = recipe.getFluidResults();
+		for (IRecipeSlotBuilder slot : Page.processing(builder, recipe, (fluid, tooltip) -> {
+			if (results.size() > 2 && fluid == results.get(2))
+				tooltip.add(Component.translatable("mcremix.jei.steel_furnace.given_off"));
+		}))
 			slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(catalyst));
 	}
 

@@ -579,14 +579,15 @@ def lang():
         'mcremix.jei.gasoline_engine.piped': 'Piped into its top or bottom, or poured in',
         'mcremix.jei.gasoline_engine.start': 'Redstone starts it',
         # the Steel Furnace's and the hot tube's text, with reforming in it, and since 0.71.0 (gen_rubber.py) ethanol
-        # over the zinc catalyst into butadiene
+        # over the zinc catalyst into butadiene, and the butadiene cracking gives off
         'block.mcremix.steel_furnace.tooltip.behaviour1': (
             'Pipe or pour a fluid it works into its _front_, _sides_ or _top_ and it waits in the _feed tank_; a '
             'second fluid a job takes waits in a tank of its own. What it gives waits there for a _pipe_ to draw it '
             'off. _Ethanol_ over _alumina_ in the chamber gives _ethylene_ at _Hot_, or over the _zinc catalyst_ '
             '_butadiene_ and _hydrogen_; _ethylene dichloride_ cracks into _vinyl chloride_ and _hydrogen chloride_ at '
-            '_Searing_; _naphtha_ with _steam_ cracks into _ethylene_ and _fuel gas_ at _Searing_, or over _alumina_ '
-            'is reformed into _gasoline_ and _hydrogen_ at _Hot_.'),
+            '_Searing_; _naphtha_ with _steam_ cracks into _ethylene_ and _fuel gas_ at _Searing_, giving off a little '
+            '_butadiene_ into the _byproduct tank_, or over _alumina_ is reformed into _gasoline_ and _hydrogen_ at '
+            '_Hot_.'),
         'block.mcremix.hot_tube.tooltip.summary': (
             'A glass tube over a _fire_ with a _catalyst_ inside: the _Steel Furnace\'s_ catalyst jobs that need no '
             'more than _Hot_, 250 mB at a time. _Methanol_ over _copper mesh_ gives _formaldehyde_, _ethanol_ over '

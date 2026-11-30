@@ -259,9 +259,10 @@ public class CarScenes {
 	}
 
 	/**
-	 * Synthetic rubber (0.71.0): ethanol over the zinc catalyst in a Hot Steel Furnace, its butadiene piped up and over
-	 * into a Pressurizer with a touch of molten sodium piped in beside it, and the polybutadiene that comes of it cured
-	 * as raw rubber is: rubber/synthetic. Only the server works either machine, so the scene sets what each is doing.
+	 * Synthetic rubber (0.71.0): ethanol over the zinc catalyst in a Hot Steel Furnace (cracking naphtha gives off a
+	 * little butadiene too), its butadiene piped up and over into a Pressurizer with a touch of molten sodium piped in
+	 * beside it, and the polybutadiene that comes of it cured as raw rubber is: rubber/synthetic. Only the server works
+	 * either machine, so the scene sets what each is doing.
 	 */
 	public static void synthetic(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
@@ -292,6 +293,11 @@ public class CarScenes {
 			.pointAt(chamber)
 			.placeNearTarget();
 		scene.idle(130);
+		scene.overlay().showText(70)
+			.text("Cracking naphtha gives off a little butadiene too, into the furnace's byproduct tank")
+			.pointAt(util.vector().topOf(furnace))
+			.placeNearTarget();
+		scene.idle(80);
 
 		scene.world().showSection(util.select().fromTo(1, 2, 2, 2, 2, 2), Direction.DOWN);
 		scene.idle(10);

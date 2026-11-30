@@ -570,7 +570,7 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 		} else if (!heat.isAtLeast(r.heat())) {
 			job = Job.TOO_COLD;
 			jobProgress = Math.max(0, jobProgress - 2);
-		} else if (!put(r.getFluidResults(), true) || !layDown(r, true)) {
+		} else if (!put(r.products(), true) || !layDown(r, true)) {
 			job = Job.FULL;
 		} else {
 			job = Job.WORKING;
@@ -581,7 +581,10 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 				feed.drain(amount, IFluidHandler.FluidAction.EXECUTE);
 				if (r.coFeed() != null)
 					coFeed.drain(r.coFeed().getRequiredAmount(), IFluidHandler.FluidAction.EXECUTE);
-				put(r.getFluidResults(), false);
+				put(r.products(), false);
+				// a third fluid goes to the byproduct tank, burning off at the chimney if there is no room (0.71.0)
+				if (!r.givenOff().isEmpty())
+					giveOff(r.givenOff());
 				layDown(r, false);
 				if (r.catalyst() != null)
 					wear(r, amount);

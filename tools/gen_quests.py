@@ -833,7 +833,7 @@ c.q('engine', 2, 0, 'The Diesel Engine', 'Crank it to start', [
 ], [item('mcremix:diesel_engine')], deps=['cuts'], **MILESTONE)
 c.q('cracking', 2, -1, 'Cracking Naphtha', 'More ethylene', [
 	"Naphtha and pressurised steam crack in a Steel Furnace at {Searing} into ethylene and fuel gas, and fuel "
-	"gas burns {Blazing}.",
+	"gas burns {Blazing}. A little butadiene comes off too, for synthetic rubber.",
 ], [check()], deps=['cuts', 'steel_furnace:steam', 'steel_furnace:flow'], icon='mcremix:naphtha_bucket',
 	optional=True)
 c.q('reforming', 3, -1, 'Reforming Naphtha', 'Gasoline over alumina', [
@@ -1126,7 +1126,8 @@ c.q('tap', 0, 0, 'Tree Tap', 'Jungle trees bleed', [
 # synthetic rubber (0.71.0): the tree tap or the chemistry opens Rubber, whichever comes first
 c.q('synthetic', 0, 1, 'Synthetic Rubber', 'No jungle required', [
 	"Ethanol over a Zinc Catalyst, zinc oxide pressed with alumina, comes off a {Hot} Steel Furnace or hot tube as "
-	"butadiene. Over plain alumina it'd be ethylene: the catalyst picks the job.",
+	"butadiene. Over plain alumina it'd be ethylene: the catalyst picks the job. Cracking naphtha gives off a little "
+	"too.",
 	"A Pressurizer squeezes butadiene with a touch of molten sodium into polybutadiene. That's Buna: BUtadiene and "
 	"NAtrium, sodium's old name.",
 	"@Ponder: polybutadiene.",

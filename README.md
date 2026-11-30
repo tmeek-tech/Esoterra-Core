@@ -565,7 +565,8 @@ leans and can tip, slides on ice, and stalls in deep water; 0 to 60 km/h takes 2
 a mob it hits, but never breaks the car. Its tyres are rubber from jungle trees: a **Tree Tap** on a living jungle
 trunk drips latex into a basin below, vinegar sets it into raw rubber, and sulfur and heat cure it. No jungle? Make it:
 ethanol run over a **Zinc Catalyst** in a Hot Steel Furnace comes off as butadiene, a Pressurizer squeezes that with a
-touch of molten sodium into **Polybutadiene**, and sulfur and heat cure it into the same rubber.
+touch of molten sodium into **Polybutadiene**, and sulfur and heat cure it into the same rubber. Cracking naphtha gives
+off a little butadiene too.
 
 **Enchanting and XP** are left vanilla for now, while they are redesigned together.
 

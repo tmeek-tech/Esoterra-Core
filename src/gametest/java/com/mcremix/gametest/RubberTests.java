@@ -14,6 +14,7 @@ import java.util.List;
 import com.mcremix.McRemix;
 import com.mcremix.fluids.ButadieneCloud;
 import com.mcremix.fluids.Chemical;
+import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.kiln.SteelFurnaceBlockEntity;
 import com.mcremix.lab.BenchGlassBlockEntity;
 import com.mcremix.pressurizer.PressurizerBlockEntity;
@@ -24,6 +25,7 @@ import com.mcremix.registry.ModItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -125,6 +127,28 @@ public class RubberTests {
 				h.assertTrue(says.contains(ModItems.ALUMINA.get().getDescriptionId())
 					&& says.contains(ModCar.ZINC_CATALYST.get().getDescriptionId()),
 					"goggles should name alumina and the zinc catalyst, they show " + says);
+		});
+	}
+
+	/**
+	 * Cracking naphtha with its byproduct tank full of butadiene already: the batch still goes, ethylene and fuel gas
+	 * into their tanks, and the butadiene with no room burns off at the chimney rather than holding the furnace up.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void butadieneFromCrackingBurnsOffWithNoRoom(GameTestHelper h) {
+		SteelFurnaceBlockEntity furnace = SteelFurnaceTests.fed(h, p(4, 2, 4), Chemical.COAL_TAR.stack(2),
+			Chemical.NAPHTHA.stack(250));
+		SteelFurnaceTests.pipes(furnace).fill(Chemical.PRESSURIZED_STEAM.stack(100), FluidAction.EXECUTE);
+		CompoundTag tag = furnace.saveWithoutMetadata();
+		tag.put("Byproducts", Chemical.BUTADIENE.stack(KilnBlockEntity.BYPRODUCT_CAPACITY).writeToNBT(new CompoundTag()));
+		furnace.load(tag);
+		h.succeedWhen(() -> {
+			h.assertTrue(furnace.feed().isEmpty() && holds(furnace.product(0), Chemical.ETHYLENE, 150)
+				&& holds(furnace.product(1), Chemical.FUEL_GAS, 100), "waiting for a batch to crack, "
+					+ furnace.feed().getAmount() + " mB left, " + furnace.job() + " at " + furnace.getHeat());
+			h.assertTrue(furnace.isBurningOff(), "the butadiene with no room should burn off at the chimney");
+			h.assertTrue(holds(furnace.getByproducts(), Chemical.BUTADIENE, KilnBlockEntity.BYPRODUCT_CAPACITY),
+				"the byproduct tank should still hold its bucket, has " + of(furnace.getByproducts()));
 		});
 	}
 
