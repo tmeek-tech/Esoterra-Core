@@ -1,0 +1,456 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "mcremix:block/blast_furnace/fire_brick",
+    "fire_brick": "mcremix:block/blast_furnace/fire_brick",
+    "red_brick": "mcremix:block/blast_furnace/red_brick",
+    "jacket": "mcremix:block/blast_furnace/hearth_side",
+    "cap_jacket": "mcremix:block/blast_furnace/cap_40",
+    "taphole": "mcremix:block/blast_furnace/taphole",
+    "taphole_lit": "mcremix:block/blast_furnace/taphole_lit",
+    "notch": "mcremix:block/blast_furnace/notch",
+    "steel": "mcremix:block/blast_furnace/steel",
+    "steel_flat": "mcremix:block/blast_furnace/steel",
+    "sand": "mcremix:block/blast_furnace/sand",
+    "glow": "mcremix:block/blast_furnace/glow",
+    "bosh_side": "mcremix:block/blast_furnace/bosh_side",
+    "cap_bosh": "mcremix:block/blast_furnace/cap_44",
+    "stack_side": "mcremix:block/blast_furnace/stack_side",
+    "ring_top": "mcremix:block/blast_furnace/ring_top",
+    "deck": "mcremix:block/arc_furnace/deck",
+    "deck_side": "mcremix:block/arc_furnace/deck_side",
+    "hopper_top": "mcremix:block/blast_furnace/hopper_top",
+    "bleeder_top": "mcremix:block/blast_furnace/bleeder_top",
+    "pole_side": "create:block/girder_pole_side",
+    "girder": "create:block/girder"
+  },
+  "elements": [
+    {
+      "from": [
+        -0.2843,
+        0,
+        -12.0
+      ],
+      "to": [
+        16.2843,
+        16,
+        28.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jacket",
+          "uv": [
+            3.8579,
+            0.0,
+            12.1421,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#jacket",
+          "uv": [
+            3.8579,
+            0.0,
+            12.1421,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -12.0,
+        0,
+        -0.2843
+      ],
+      "to": [
+        28.0,
+        16,
+        16.2843
+      ],
+      "faces": {
+        "east": {
+          "texture": "#jacket",
+          "uv": [
+            3.8579,
+            0.0,
+            12.1421,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#jacket",
+          "uv": [
+            3.8579,
+            0.0,
+            12.1421,
+            8.0
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          -8,
+          8
+        ]
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -12.0,
+        0,
+        -0.2843
+      ],
+      "to": [
+        28.0,
+        16,
+        16.2843
+      ],
+      "faces": {
+        "east": {
+          "texture": "#jacket",
+          "uv": [
+            3.8579,
+            0.0,
+            12.1421,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#jacket",
+          "uv": [
+            3.8579,
+            0.0,
+            12.1421,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -12.0,
+        0,
+        -0.2843
+      ],
+      "to": [
+        28.0,
+        16,
+        16.2843
+      ],
+      "faces": {
+        "east": {
+          "texture": "#jacket",
+          "uv": [
+            3.8579,
+            0.0,
+            12.1421,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#jacket",
+          "uv": [
+            3.8579,
+            0.0,
+            12.1421,
+            8.0
+          ]
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "y",
+        "origin": [
+          8,
+          -8,
+          8
+        ]
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -12.0,
+        16,
+        -12.0
+      ],
+      "to": [
+        28.0,
+        16,
+        28.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cap_jacket",
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        -8,
+        -15
+      ],
+      "to": [
+        15,
+        0,
+        -12
+      ],
+      "faces": {
+        "east": {
+          "texture": "#fire_brick",
+          "uv": [
+            12.0,
+            0.0,
+            15.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#fire_brick",
+          "uv": [
+            1.0,
+            0.0,
+            4.0,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        -15
+      ],
+      "to": [
+        15,
+        12,
+        -12
+      ],
+      "faces": {
+        "east": {
+          "texture": "#fire_brick",
+          "uv": [
+            12.0,
+            4.0,
+            15.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#fire_brick",
+          "uv": [
+            1.0,
+            4.0,
+            4.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#fire_brick",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        -8,
+        -15
+      ],
+      "to": [
+        15,
+        12,
+        -15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#taphole_lit",
+          "uv": [
+            0,
+            0,
+            7.0,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -15,
+        -8,
+        1
+      ],
+      "to": [
+        -12,
+        0,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fire_brick",
+          "uv": [
+            12.0,
+            0.0,
+            15.0,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#fire_brick",
+          "uv": [
+            1.0,
+            0.0,
+            4.0,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -15,
+        0,
+        1
+      ],
+      "to": [
+        -12,
+        10,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fire_brick",
+          "uv": [
+            12.0,
+            6.0,
+            15.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#fire_brick",
+          "uv": [
+            1.0,
+            6.0,
+            4.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#fire_brick",
+          "uv": [
+            1.0,
+            1.0,
+            4.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -15,
+        -8,
+        1
+      ],
+      "to": [
+        -15,
+        10,
+        15
+      ],
+      "faces": {
+        "west": {
+          "texture": "#notch",
+          "uv": [
+            0,
+            0,
+            7.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        3,
+        -15.02
+      ],
+      "to": [
+        11,
+        8,
+        -15.02
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow",
+          "uv": [
+            4,
+            5,
+            12,
+            12
+          ]
+        }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        6,
+        8,
+        -15.02
+      ],
+      "to": [
+        10,
+        9,
+        -15.02
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow",
+          "uv": [
+            5,
+            4,
+            11,
+            5
+          ]
+        }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    }
+  ]
+}

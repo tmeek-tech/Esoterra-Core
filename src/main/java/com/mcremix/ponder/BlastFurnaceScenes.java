@@ -1,0 +1,397 @@
+package com.mcremix.ponder;
+
+import com.mcremix.blastfurnace.BessemerConverterBlockEntity;
+import com.mcremix.blastfurnace.BlastFurnaceBlockEntity;
+import com.mcremix.blastfurnace.BlastFurnaceSectionBlock;
+import com.mcremix.blastfurnace.HotBlastStoveBlock;
+import com.mcremix.blastfurnace.HotBlastStoveBlockEntity;
+import com.mcremix.fluids.MoltenMetal;
+import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModFluids;
+import com.mcremix.registry.ModItems;
+import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+
+import net.createmod.catnip.math.Pointing;
+import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.scene.SceneBuilder;
+import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.createmod.ponder.api.scene.Selection;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Ponder scenes for the blast furnace (0.53.0): stacking and running one on cold blast from a fan, heating its blast
+ * in a hot blast stove, and blowing its pig iron into steel in a Bessemer converter. Only the server smelts, burns and
+ * blows, so each scene sets what the blocks hold and show; a converter tips by itself as its shaft turns.
+ */
+public class BlastFurnaceScenes {
+	/** A depot's top, where a stream lands. */
+	private static final float DEPOT_TOP = 1 + 13 / 16f;
+
+	public static void intro(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("blast_furnace", "Smelting pig iron in a Blast Furnace");
+		scene.configureBasePlate(0, 0, 9);
+		scene.scaleSceneView(0.6f);
+		Scenery.showPlate(scene, util, "blast_furnace/intro");
+		scene.idle(5);
+
+		// the furnace faces north, its hearth's lowest north-west corner at (3, 1, 3)
+		BlockPos core = util.grid().at(4, 2, 4);
+		BlockPos boshMiddle = util.grid().at(4, 3, 4);
+		Selection coreBlock = util.select().position(core);
+		BlockPos runnerDepot = util.grid().at(4, 1, 2);
+		BlockPos slagDepot = util.grid().at(2, 1, 4);
+		BlockPos fan = util.grid().at(2, 3, 3);
+		Selection drive = util.select().fromTo(0, 3, 3, 2, 3, 3);
+		Vec3 taphole = util.vector().of(4.5, 2.4, 3);
+		Vec3 notch = util.vector().of(3, 2.3, 4.5);
+		Vec3 bleeder = util.vector().of(3.45, 7.9, 3.45);
+
+		scene.world().showSection(util.select().fromTo(3, 1, 3, 5, 2, 5), Direction.DOWN);
+		scene.idle(20);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("A Blast Furnace is stacked from sections, each set down whole by its item. The hearth goes first, taphole towards you")
+			.pointAt(taphole)
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.world().showSection(util.select().fromTo(3, 3, 3, 5, 3, 5), Direction.DOWN);
+		scene.idle(10);
+		scene.world().showSection(util.select().fromTo(3, 4, 3, 5, 4, 5), Direction.DOWN);
+		scene.idle(10);
+		scene.world().showSection(util.select().fromTo(3, 5, 3, 5, 5, 5), Direction.DOWN);
+		scene.idle(10);
+		scene.world().showSection(util.select().fromTo(3, 6, 3, 5, 6, 5), Direction.DOWN);
+		scene.idle(15);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("Then a bosh, one to four stack rings and a top. Each ring past the first gets half an ore more out of every coke")
+			.pointAt(util.vector().blockSurface(util.grid().at(3, 4, 4), Direction.WEST))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.world().showSection(util.select().position(4, 7, 4), Direction.DOWN);
+		scene.idle(10);
+		Vec3 top = util.vector().topOf(util.grid().at(4, 6, 4));
+		scene.overlay().showControls(top, Pointing.DOWN, 25).withItem(new ItemStack(Items.RAW_IRON));
+		scene.idle(30);
+		scene.overlay().showControls(top, Pointing.DOWN, 25).withItem(ModItems.COAL_COKE.asStack());
+		scene.idle(30);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("Charge ore, coke and flux in at the top. Flux is limestone, calcite, chalk or quicklime, one for every two ores")
+			.pointAt(top)
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay().showControls(taphole, Pointing.DOWN, 30).rightClick().withItem(new ItemStack(Items.FLINT_AND_STEEL));
+		scene.idle(10);
+		scene.world().modifyBlockEntityNBT(coreBlock, BlastFurnaceBlockEntity.class, nbt -> nbt.putBoolean("Lit", true));
+		lit(scene, core, boshMiddle, true);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("Light it with flint and steel once it holds coke. A shovel puts it out")
+			.pointAt(taphole)
+			.placeNearTarget();
+		scene.idle(90);
+
+		scene.world().showSection(util.select().fromTo(0, 1, 3, 2, 3, 3), Direction.EAST);
+		scene.idle(15);
+		scene.world().setKineticSpeed(drive, 64);
+		scene.world().modifyBlockEntityNBT(coreBlock, BlastFurnaceBlockEntity.class, nbt -> {
+			nbt.putInt("Status", BlastFurnaceBlockEntity.Status.WORKING.ordinal());
+			nbt.putFloat("Blast", 4);
+		});
+		scene.overlay().showText(110)
+			.attachKeyFrame()
+			.text("Now it wants a blast. An encased fan on the bosh blows in 1 mB of air a tick for every 16 RPM, and the blast sets the pace")
+			.pointAt(util.vector().blockSurface(fan, Direction.WEST))
+			.placeNearTarget();
+		scene.idle(120);
+
+		ItemStack mold = ModBlocks.SAND_INGOT_MOLD.asStack();
+		scene.world().showSection(util.select().position(runnerDepot), Direction.DOWN);
+		scene.idle(10);
+		scene.world().createItemOnBeltLike(runnerDepot, Direction.UP, mold);
+		scene.idle(15);
+		tap(scene, coreBlock, true);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("Pig iron pools in the hearth and runs from the taphole once something under the runner takes it: molds, a crucible or a converter")
+			.pointAt(util.vector().topOf(runnerDepot))
+			.placeNearTarget();
+		scene.idle(6);
+		ItemStack filling = mold.copy();
+		ModBlocks.SAND_INGOT_MOLD.get().item().fill(filling, MoltenMetal.PIG_IRON, 45);
+		swap(scene, runnerDepot, filling);
+		scene.idle(6);
+		ItemStack full = mold.copy();
+		ModBlocks.SAND_INGOT_MOLD.get().item().fill(full, MoltenMetal.PIG_IRON, MoltenMetal.INGOT);
+		swap(scene, runnerDepot, full);
+		tap(scene, coreBlock, false);
+		scene.idle(60);
+		swap(scene, runnerDepot, ModItems.PIG_IRON.asStack());
+		scene.idle(38);
+
+		scene.world().showSection(util.select().position(slagDepot), Direction.DOWN);
+		scene.idle(15);
+		scene.world().createItemOnBeltLike(slagDepot, Direction.UP, ModItems.SLAG.asStack(2));
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("Slag leaves by the notch on its side, onto a depot, belt or chest under the trough")
+			.pointAt(notch)
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.world().modifyBlockEntityNBT(coreBlock, BlastFurnaceBlockEntity.class, nbt -> nbt.putBoolean("Flaring", true));
+		scene.overlay().showText(110)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("Every mB of blast leaves the top as a mB of top gas. Pipe it off the top's sides, or it burns off at the bleeders")
+			.pointAt(bleeder)
+			.placeNearTarget();
+		scene.idle(120);
+		scene.markAsFinished();
+	}
+
+	public static void stove(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("hot_blast_stove", "Heating the blast in a Hot Blast Stove");
+		scene.configureBasePlate(0, 0, 9);
+		scene.scaleSceneView(0.6f);
+		Scenery.showPlate(scene, util, "blast_furnace/stove");
+		scene.idle(5);
+
+		// the furnace from (4, 1, 2), its bosh at y 3; the stove faced west from (1, 1, 5), its core at (1, 1, 6)
+		BlockPos core = util.grid().at(5, 2, 3);
+		BlockPos boshMiddle = util.grid().at(5, 3, 3);
+		Selection coreBlock = util.select().position(core);
+		BlockPos stoveCore = util.grid().at(1, 1, 6);
+		Selection stoveBase = util.select().fromTo(1, 1, 5, 2, 1, 6);
+		Selection stoveCoreBlock = util.select().position(stoveCore);
+		Selection gas = util.select().fromTo(2, 1, 4, 3, 6, 4).substract(util.select().fromTo(3, 1, 4, 3, 5, 4));
+		Selection blast = util.select().fromTo(3, 1, 4, 3, 3, 5).substract(util.select().position(3, 2, 5))
+			.substract(util.select().position(3, 3, 5));
+		Selection fan = util.select().fromTo(1, 1, 7, 1, 1, 8);
+		Vec3 burner = util.vector().of(0.8, 1.4, 6);
+
+		scene.world().showSection(util.select().fromTo(4, 1, 2, 6, 6, 4).add(util.select().position(5, 1, 1))
+			.add(util.select().position(3, 1, 3)), Direction.DOWN);
+		scene.idle(15);
+		scene.world().showSection(util.select().fromTo(1, 1, 5, 2, 7, 6), Direction.DOWN);
+		scene.idle(20);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("Hot blast doubles a furnace's pace on the same coke. A Hot Blast Stove makes it, burner towards you as you set it down")
+			.pointAt(burner)
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.world().showSection(gas, Direction.DOWN);
+		scene.idle(15);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("Pipe it something to burn: the furnace's own top gas, or hydrogen, fuel gas or ethylene, into any side of its plinth")
+			.pointAt(util.vector().blockSurface(util.grid().at(2, 1, 4), Direction.WEST))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay().showControls(burner, Pointing.DOWN, 30).rightClick().withItem(new ItemStack(Items.FLINT_AND_STEEL));
+		scene.idle(10);
+		scene.world().modifyBlockEntityNBT(stoveCoreBlock, HotBlastStoveBlockEntity.class, nbt -> {
+			nbt.putBoolean("Lit", true);
+			nbt.putFloat("Bricks", 400);
+			nbt.putInt("Burnt", HotBlastStoveBlockEntity.BURN_RATE);
+		});
+		scene.world().modifyBlocks(stoveBase, s -> s.setValue(HotBlastStoveBlock.LIT, true), false);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("Light it with flint and steel. Burning heats its checker bricks, up to 1,300 °C")
+			.pointAt(burner)
+			.placeNearTarget();
+		scene.idle(90);
+
+		scene.world().showSection(fan, Direction.NORTH);
+		scene.idle(15);
+		scene.world().setKineticSpeed(fan, -64);
+		scene.world().modifyBlockEntityNBT(stoveCoreBlock, HotBlastStoveBlockEntity.class,
+			nbt -> nbt.putFloat("Bricks", 1000));
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("A fan against the plinth blows air through it. Once the bricks pass 900 °C, it comes out as hot blast")
+			.pointAt(util.vector().blockSurface(util.grid().at(1, 1, 7), Direction.WEST))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.world().showSection(blast, Direction.DOWN);
+		scene.idle(15);
+		scene.world().modifyBlockEntityNBT(stoveCoreBlock, HotBlastStoveBlockEntity.class,
+			nbt -> nbt.putInt("Blown", HotBlastStoveBlockEntity.BLOW_RATE));
+		scene.world().modifyBlockEntityNBT(coreBlock, BlastFurnaceBlockEntity.class, nbt -> {
+			nbt.putBoolean("Lit", true);
+			nbt.putInt("Status", BlastFurnaceBlockEntity.Status.WORKING.ordinal());
+			nbt.putFloat("Blast", 4);
+			nbt.putFloat("Hot", 4);
+		});
+		lit(scene, core, boshMiddle, true);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Hot blast is Searing, so only steel pipes and pumps carry it. Pipe it into the bosh")
+			.pointAt(util.vector().blockSurface(util.grid().at(3, 3, 4), Direction.WEST))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("Out of gas, the flame goes out, but bricks still over 600 °C light the next gas by themselves")
+			.pointAt(burner)
+			.placeNearTarget();
+		scene.idle(110);
+		scene.markAsFinished();
+	}
+
+	public static void converter(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("bessemer_converter", "Blowing steel in a Bessemer Converter");
+		scene.configureBasePlate(0, 0, 7);
+		Scenery.showPlate(scene, util, "blast_furnace/converter");
+		scene.idle(5);
+
+		// the converter faces north on a stand, its shaft into its west side, its wind box on its east
+		BlockPos converter = util.grid().at(3, 2, 3);
+		Selection vessel = util.select().position(converter);
+		Selection shaft = util.select().fromTo(1, 2, 3, 2, 2, 3);
+		Selection fan = util.select().fromTo(4, 2, 3, 5, 2, 3);
+		BlockPos depot = util.grid().at(3, 1, 2);
+		Vec3 mouth = util.vector().of(3.5, 3, 3.5);
+
+		scene.world().showSection(util.select().fromTo(1, 1, 3, 5, 1, 3), Direction.UP);
+		scene.idle(10);
+		scene.world().showSection(vessel, Direction.DOWN);
+		scene.idle(20);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("A Bessemer Converter blows pig iron into steel by burning the carbon out of it. That burning keeps it molten: no fuel needed")
+			.pointAt(mouth)
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay().showControls(mouth, Pointing.DOWN, 30).rightClick()
+			.withItem(ModFluids.molten(MoltenMetal.PIG_IRON).bucket().asStack());
+		scene.idle(10);
+		metal(scene, vessel, BessemerConverterBlockEntity.HOLDS, 0, BessemerConverterBlockEntity.Blast.NONE);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("Fill it upright, 18 ingots at most: from a taphole, a crucible or a bucket")
+			.pointAt(mouth)
+			.placeNearTarget();
+		scene.idle(90);
+
+		scene.world().showSection(fan, Direction.WEST);
+		scene.idle(15);
+		scene.world().setKineticSpeed(fan, -64);
+		metal(scene, vessel, BessemerConverterBlockEntity.HOLDS, 0, BessemerConverterBlockEntity.Blast.AIR);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("Blow air through it: a fan into its wind box, or air piped in. 250 mB of air turns an ingot to steel")
+			.pointAt(util.vector().blockSurface(util.grid().at(4, 2, 3), Direction.NORTH))
+			.placeNearTarget();
+		for (int step = 1; step <= 4; step++) {
+			scene.idle(25);
+			int steel = BessemerConverterBlockEntity.HOLDS * step / 4;
+			metal(scene, vessel, BessemerConverterBlockEntity.HOLDS - steel, steel,
+				step < 4 ? BessemerConverterBlockEntity.Blast.AIR : BessemerConverterBlockEntity.Blast.NONE);
+		}
+		scene.world().setKineticSpeed(fan, 0);
+		scene.idle(10);
+		scene.overlay().showText(80)
+			.colored(PonderPalette.GREEN)
+			.text("Piped oxygen does it with 50 mB, five times as fast")
+			.pointAt(util.vector().blockSurface(util.grid().at(4, 2, 3), Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(90);
+
+		ItemStack mold = ModBlocks.SAND_INGOT_MOLD.asStack();
+		scene.world().showSection(util.select().position(depot), Direction.DOWN);
+		scene.idle(10);
+		scene.world().createItemOnBeltLike(depot, Direction.UP, mold);
+		scene.world().showSection(shaft, Direction.EAST);
+		scene.idle(15);
+		// at 32 RPM it tips 2.4 degrees a tick: 38 ticks leave it on its side, pouring
+		scene.world().setKineticSpeed(shaft.add(vessel), -32);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("Turn its shaft to tip it, as a crucible tips. It pours its steel first, onto molds, a crucible or the ground")
+			.pointAt(util.vector().centerOf(util.grid().at(2, 2, 3)))
+			.placeNearTarget();
+		scene.idle(38);
+		scene.world().setKineticSpeed(shaft.add(vessel), 0);
+		scene.world().modifyBlockEntityNBT(vessel, BessemerConverterBlockEntity.class, nbt -> {
+			nbt.put("Pouring", MoltenMetal.STEEL.stack(1).writeToNBT(new CompoundTag()));
+			nbt.putFloat("StreamBottom", DEPOT_TOP);
+		});
+		scene.idle(6);
+		ItemStack filling = mold.copy();
+		ModBlocks.SAND_INGOT_MOLD.get().item().fill(filling, MoltenMetal.STEEL, 45);
+		swap(scene, depot, filling);
+		scene.idle(6);
+		ItemStack full = mold.copy();
+		ModBlocks.SAND_INGOT_MOLD.get().item().fill(full, MoltenMetal.STEEL, MoltenMetal.INGOT);
+		swap(scene, depot, full);
+		scene.world().modifyBlockEntityNBT(vessel, BessemerConverterBlockEntity.class, nbt -> nbt.remove("Pouring"));
+		scene.idle(70);
+		swap(scene, depot, ModItems.STEEL_INGOT.asStack());
+
+		scene.world().setKineticSpeed(shaft.add(vessel), 32);
+		scene.overlay().showText(70)
+			.attachKeyFrame()
+			.text("Stand it back up to fill it again")
+			.pointAt(util.vector().centerOf(util.grid().at(2, 2, 3)))
+			.placeNearTarget();
+		scene.idle(38);
+		scene.world().setKineticSpeed(shaft.add(vessel), 0);
+		scene.idle(40);
+		scene.markAsFinished();
+	}
+
+	/** The hearth's core and the bosh's middle lit or not, so the taphole's plug and the tuyeres glow. */
+	private static void lit(CreateSceneBuilder scene, BlockPos core, BlockPos boshMiddle, boolean lit) {
+		scene.world().modifyBlock(core, s -> s.setValue(BlastFurnaceSectionBlock.LIT, lit), false);
+		scene.world().modifyBlock(boshMiddle, s -> s.setValue(BlastFurnaceSectionBlock.LIT, lit), false);
+	}
+
+	/** Pig iron running from the taphole onto the depot under the runner, or not. */
+	private static void tap(CreateSceneBuilder scene, Selection core, boolean tapping) {
+		scene.world().modifyBlockEntityNBT(core, BlastFurnaceBlockEntity.class, nbt -> {
+			if (tapping) {
+				nbt.put("Tapping", MoltenMetal.PIG_IRON.stack(1).writeToNBT(new CompoundTag()));
+				nbt.putFloat("StreamBottom", DEPOT_TOP);
+			} else
+				nbt.remove("Tapping");
+		});
+	}
+
+	/** What the converter holds, and what it is blowing through it. */
+	private static void metal(CreateSceneBuilder scene, Selection vessel, int pig, int steel,
+		BessemerConverterBlockEntity.Blast blast) {
+		scene.world().modifyBlockEntityNBT(vessel, BessemerConverterBlockEntity.class, nbt -> {
+			nbt.putInt("Pig", pig);
+			nbt.putInt("Steel", steel);
+			nbt.putInt("Blast", blast.ordinal());
+			nbt.putFloat("BlastRate", blast == BessemerConverterBlockEntity.Blast.NONE ? 0
+				: BessemerConverterBlockEntity.BLOW_RATE);
+		});
+	}
+
+	private static void swap(CreateSceneBuilder scene, BlockPos depot, ItemStack stack) {
+		scene.world().removeItemsFromBelt(depot);
+		scene.world().createItemOnBeltLike(depot, Direction.UP, stack);
+	}
+}

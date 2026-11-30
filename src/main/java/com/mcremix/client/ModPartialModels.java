@@ -112,6 +112,13 @@ public class ModPartialModels {
 		return ARC_FURNACE_VESSEL[stage.ordinal()];
 	}
 
+	/**
+	 * The Bessemer converter's vessel, which tips on its trunnions, modelled with its mouth to the south (0.53.0); the
+	 * cradle it hangs in is the block's own model.
+	 */
+	public static final PartialModel BESSEMER_VESSEL =
+		PartialModel.of(McRemix.asResource("block/bessemer_converter/vessel"));
+
 	public static final PartialModel DIESEL_FLYWHEEL = PartialModel.of(McRemix.asResource("block/diesel_engine/flywheel"));
 	/** The steel flywheel's wheel without its shaft, fresh and rusted, modelled turning about y (SteelFlywheelVisual). */
 	public static final PartialModel STEEL_FLYWHEEL = PartialModel.of(McRemix.asResource("block/steel_flywheel/block"));

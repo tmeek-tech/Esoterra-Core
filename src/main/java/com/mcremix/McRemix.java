@@ -1,6 +1,8 @@
 package com.mcremix;
 
 import com.mcremix.arcfurnace.ArcFurnacePartBlock;
+import com.mcremix.blastfurnace.BlastFurnaceSectionBlock;
+import com.mcremix.blastfurnace.HotBlastStoveBlock;
 import com.mcremix.client.McRemixClient;
 import com.mcremix.colour.ColourBlocks;
 import com.mcremix.colour.Colours;
@@ -38,6 +40,7 @@ import com.mcremix.registry.ModOil;
 import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModRocket;
+import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModCar;
 import com.mcremix.car.CarNetwork;
 import com.mcremix.fluids.TintNetwork;
@@ -97,6 +100,7 @@ public class McRemix {
 		BronzeTools.register();
 		ModMoon.register(modBus);
 		ModRocket.register(modBus);
+		ModBlastFurnace.register();
 		ModCar.register(modBus);
 		CarNetwork.register();
 		TintNetwork.register();
@@ -115,6 +119,8 @@ public class McRemix {
 			PressurizerVesselBlock.registerMovementChecks();
 			RocketSectionBlock.registerMovementChecks();
 			ArcFurnacePartBlock.registerMovementChecks();
+			BlastFurnaceSectionBlock.registerMovementChecks();
+			HotBlastStoveBlock.registerMovementChecks();
 			MetalElectricPumpBlock.registerResistance();
 			ModFluids.registerInteractions();
 			Colours.setup();

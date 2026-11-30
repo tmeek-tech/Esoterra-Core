@@ -357,6 +357,31 @@ c.q('steel_parts', 4, 0, '512 RPM', 'Fast, unbreakable and heavy', [
 	"pays.",
 	"Steel rusts where it gets wet, but never past the first stage.",
 ], [item('mcremix:steel_shaft')], deps=['steel_casing'])
+# the blast furnace (0.53.0): the bulk route, once steel plates come easily
+c.q('blast_furnace', 2, 1, 'The Blast Furnace', 'Iron by the bucket', [
+	"Blister steel won't keep a steelworks going. A blast furnace smelts ore into molten pig iron for as long as "
+	"you feed it.",
+	"Stack it from sections: a hearth, a bosh, one to four stack rings and a top. Charge ore, coke and flux at the "
+	"top, blow air into the bosh with an Encased Fan, and light it.",
+	"@Ponder: the blast furnace's hearth.",
+], [look('mcremix:blast_furnace_hearth[lit=true]', 'Look at a lit Blast Furnace', 'mcremix:blast_furnace_hearth')],
+	deps=['steel', 'molten_metal:crucible'])
+c.q('pig_iron', 3, 1, 'Pig Iron', 'Tap the hearth', [
+	"Pig iron runs from the taphole into whatever stands under the runner: Sand Molds, a crucible or a converter. "
+	"It melts at {Searing}, so a crucible over a fed Blaze Burner takes ingots back.",
+	"It's iron full of carbon, brittle and good for nothing yet. A halfway house to steel.",
+], [item('mcremix:pig_iron')], deps=['blast_furnace'])
+c.q('hot_blast', 2, 2, 'Hot Blast', 'Twice the iron on the same coke', [
+	"A Hot Blast Stove burns the furnace's own top gas to heat its bricks, then blows air through them. Piped into "
+	"the bosh, hot blast smelts twice as fast on the same coke.",
+	"Hot blast is {Searing}, so steel pipes only.",
+], [look('mcremix:hot_blast_stove[lit=true]', 'Look at a lit Hot Blast Stove', 'mcremix:hot_blast_stove')],
+	deps=['blast_furnace'])
+c.q('bessemer', 4, 1, 'The Bessemer Converter', 'Blow the carbon out', [
+	"Fill a converter with molten pig iron and blow air through it. The carbon burns out, and that burning keeps "
+	"the metal molten, so it needs no fire. Tip it to pour steel.",
+	"Oxygen piped in instead blows five times as fast.",
+], [item('mcremix:bessemer_converter')], deps=['pig_iron'])
 
 # ---------------------------------------------------------------- 5. Molten Metal
 c = Chapter('molten_metal', 'Molten Metal', 'Pipes, heat and the crucible', 'mcremix:crucible')

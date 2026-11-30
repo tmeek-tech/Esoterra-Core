@@ -126,6 +126,109 @@
 			x: 7.0d
 			y: 0.0d
 		}
+		{
+			dependencies: [
+				"77A54992179DB0AA"
+				"57E4D8BA15816733"
+			]
+			description: [
+				"Blister steel won't keep a steelworks going. A blast furnace smelts ore into molten pig iron for as long as you feed it."
+				""
+				"Stack it from sections: a hearth, a bosh, one to four stack rings and a top. Charge ore, coke and flux at the top, blow air into the bosh with an Encased Fan, and light it."
+				""
+				"&7Ponder: the blast furnace's hearth.&r"
+			]
+			id: "647A0E78EA4E034F"
+			rewards: [ ]
+			subtitle: "Iron by the bucket"
+			tasks: [
+				{
+					icon: "mcremix:blast_furnace_hearth"
+					id: "5D54F4FDA1581D83"
+					observe_type: 2
+					timer: 10L
+					title: "Look at a lit Blast Furnace"
+					to_observe: "mcremix:blast_furnace_hearth[lit=true]"
+					type: "observation"
+				}
+			]
+			title: "The Blast Furnace"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"647A0E78EA4E034F"
+			]
+			description: [
+				"Pig iron runs from the taphole into whatever stands under the runner: Sand Molds, a crucible or a converter. It melts at &cSearing&r, so a crucible over a fed Blaze Burner takes ingots back."
+				""
+				"It's iron full of carbon, brittle and good for nothing yet. A halfway house to steel."
+			]
+			id: "3A428122E3316CCD"
+			rewards: [ ]
+			subtitle: "Tap the hearth"
+			tasks: [
+				{
+					id: "2FA6D570C529E4A0"
+					item: "mcremix:pig_iron"
+					type: "item"
+				}
+			]
+			title: "Pig Iron"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"647A0E78EA4E034F"
+			]
+			description: [
+				"A Hot Blast Stove burns the furnace's own top gas to heat its bricks, then blows air through them. Piped into the bosh, hot blast smelts twice as fast on the same coke."
+				""
+				"Hot blast is &cSearing&r, so steel pipes only."
+			]
+			id: "4CF7E97B376F9B61"
+			rewards: [ ]
+			subtitle: "Twice the iron on the same coke"
+			tasks: [
+				{
+					icon: "mcremix:hot_blast_stove"
+					id: "7AE91BFBE4E6D9A6"
+					observe_type: 2
+					timer: 10L
+					title: "Look at a lit Hot Blast Stove"
+					to_observe: "mcremix:hot_blast_stove[lit=true]"
+					type: "observation"
+				}
+			]
+			title: "Hot Blast"
+			x: 3.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"3A428122E3316CCD"
+			]
+			description: [
+				"Fill a converter with molten pig iron and blow air through it. The carbon burns out, and that burning keeps the metal molten, so it needs no fire. Tip it to pour steel."
+				""
+				"Oxygen piped in instead blows five times as fast."
+			]
+			id: "6AFEE409E4643E0F"
+			rewards: [ ]
+			subtitle: "Blow the carbon out"
+			tasks: [
+				{
+					id: "354C52E1ECB35B76"
+					item: "mcremix:bessemer_converter"
+					type: "item"
+				}
+			]
+			title: "The Bessemer Converter"
+			x: 7.0d
+			y: 1.75d
+		}
 	]
 	subtitle: [
 		"Iron that soaked up carbon"

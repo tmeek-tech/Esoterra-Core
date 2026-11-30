@@ -17,10 +17,6 @@ import com.mcremix.heat.HeatSources;
 import com.mcremix.registry.ModFluids;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour;
-import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TransportedResult;
-import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
-import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -54,7 +50,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -85,7 +80,7 @@ import net.minecraftforge.items.ItemStackHandler;
  * A big crucible is 27 crucibles placed as a 3x3x3 cube. Its contents are kept by the block at its lowest corner, and
  * it hangs on shafts at the middles of its two sides, which turn together as one.
  */
-public class CrucibleBlockEntity extends KineticBlockEntity {
+public class CrucibleBlockEntity extends KineticBlockEntity implements MetalPour.Spout {
 	/** A block's worth of metal for every block of crucible. */
 	public static final int PER_BLOCK = MoltenMetal.BLOCK;
 	/** How fast the stream runs, in mB a tick, for every column of crucible. */
@@ -94,9 +89,7 @@ public class CrucibleBlockEntity extends KineticBlockEntity {
 	public static final float TILT_PER_RPM = .075f;
 	public static final float MAX_TILT = 105;
 	/** How far the stream falls looking for something to land on. */
-	public static final int MAX_FALL = 16;
-	/** How near the middle of a depot or belt a mold must be to be under the stream. */
-	private static final float UNDER_STREAM = .3f;
+	public static final int MAX_FALL = MetalPour.MAX_FALL;
 	/** Solids for alloying, like coke, it takes for every column. */
 	private static final int SOLIDS_PER_COLUMN = 16;
 	/** Each shaft of a big crucible bears eight times a small one's load. */
@@ -132,9 +125,7 @@ public class CrucibleBlockEntity extends KineticBlockEntity {
 	private FluidStack pouring = FluidStack.EMPTY;
 	private float streamBottom;
 	/** Metal spilt where the stream lands, set down a bucket at a time so a big pour runs and a small one sets. */
-	private FluidStack spill = FluidStack.EMPTY;
-	@Nullable
-	private BlockPos spillAt;
+	private final MetalPour.Spill spill = new MetalPour.Spill();
 	private boolean syncQueued;
 
 	/** What comparators last read from it, so a big crucible tells those on all its blocks only when it changes. */
@@ -393,7 +384,7 @@ public class CrucibleBlockEntity extends KineticBlockEntity {
 		BlockPos air = solid == null ? lipColumn().below(MAX_FALL - 1) : solid.above();
 		int left = poured.getAmount() - (solid == null ? 0 : catchAt(solid, poured));
 		if (left > 0)
-			spill(air, new FluidStack(poured, left));
+			spill.add(level, air, new FluidStack(poured, left), lipColumn().getY());
 
 		float bottom = solid == null ? air.getY() : solid.getY() + (float) top(solid);
 		if (!poured.isFluidEqual(pouring) || bottom != streamBottom) {
@@ -433,14 +424,24 @@ public class CrucibleBlockEntity extends KineticBlockEntity {
 		return worldPosition.offset(1, 2, 1).relative(facing(), 2);
 	}
 
+	/** A mold set down in its stream's column turns its runner to it ({@link SandMoldBlock#crucibleSide}). */
+	@Nullable
+	@Override
+	public BlockPos pourColumn() {
+		CrucibleBlockEntity controller = controller();
+		return controller == null ? null : controller.lipColumn();
+	}
+
+	@Override
+	public Direction pourFacing() {
+		CrucibleBlockEntity controller = controller();
+		return controller == null ? facing() : controller.facing();
+	}
+
 	/** The first thing in the stream's way, looking down from the lip, or null if it falls all the way. */
 	@Nullable
 	private BlockPos landing() {
-		BlockPos at = lipColumn();
-		for (int i = 0; i < MAX_FALL; i++, at = at.below())
-			if (!level.getBlockState(at).getCollisionShape(level, at).isEmpty())
-				return at;
-		return null;
+		return MetalPour.landing(level, lipColumn());
 	}
 
 	/**
@@ -448,118 +449,25 @@ public class CrucibleBlockEntity extends KineticBlockEntity {
 	 * its rim.
 	 */
 	private double top(BlockPos pos) {
-		BlockState state = level.getBlockState(pos);
-		if (state.getBlock() instanceof SandMoldBlock mold
-			&& state.getValue(SandMoldBlock.FACING) == facing().getOpposite())
-			return mold.runnerFloor();
-		VoxelShape shape = state.getCollisionShape(level, pos);
-		return shape.isEmpty() ? 0 : shape.max(Axis.Y);
+		return MetalPour.top(level, pos, facing());
 	}
 
 	/**
-	 * Whatever the stream lands on takes what it can: molds on a depot or belt, another crucible, or what takes fluid
-	 * from above, as a tank, basin or sand mold set down does. Returns how much.
+	 * Whatever the stream lands on takes what it can ({@link MetalPour#catchAt}), never this crucible itself. Returns
+	 * how much.
 	 */
 	private int catchAt(BlockPos solid, FluidStack poured) {
-		if (level.getBlockEntity(solid) instanceof CrucibleBlockEntity other) {
-			CrucibleBlockEntity into = other.controller();
-			return into == null || into == this ? 0 : into.add(poured.copy());
-		}
-		TransportedItemStackHandlerBehaviour molds =
-			BlockEntityBehaviour.get(level, solid, TransportedItemStackHandlerBehaviour.TYPE);
-		if (molds != null)
-			return cast(molds, poured);
-		BlockEntity be = level.getBlockEntity(solid);
-		if (be == null)
-			return 0;
-		return be.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.UP)
-			.map(tank -> tank.fill(poured.copy(), FluidAction.EXECUTE)).orElse(0);
-	}
-
-	/** Fills a sand mold under the stream, one at a time; one of a stack is taken off it to fill. */
-	private int cast(TransportedItemStackHandlerBehaviour handler, FluidStack poured) {
-		MoltenMetal metal = MoltenMetal.of(poured);
-		if (metal == null)
-			return 0;
-		int[] taken = { 0 };
-		handler.handleCenteredProcessingOnAllItems(UNDER_STREAM, t -> {
-			if (taken[0] > 0 || !(t.stack.getItem() instanceof SandMoldItem mold) || SandMoldItem.cooling(t.stack) > 0)
-				return null;
-			if (t.stack.getCount() == 1) {
-				taken[0] = mold.fill(t.stack, metal, poured.getAmount());
-				if (taken[0] > 0) {
-					t.lockedExternally = true;
-					handler.blockEntity.setChanged();
-				}
-				return null;
-			}
-			TransportedItemStack one = t.copy();
-			one.stack = t.stack.copyWithCount(1);
-			taken[0] = mold.fill(one.stack, metal, poured.getAmount());
-			if (taken[0] == 0)
-				return null;
-			TransportedItemStack rest = t.copy();
-			rest.stack = t.stack.copyWithCount(t.stack.getCount() - 1);
-			return TransportedResult.convertToAndLeaveHeld(List.of(rest), one);
-		});
-		return taken[0];
+		return MetalPour.catchAt(level, solid, poured, this);
 	}
 
 	/** Full molds under the stream set, held where they are, and break out once they have. */
 	private void tendMolds() {
-		BlockPos solid = landing();
-		TransportedItemStackHandlerBehaviour handler = solid == null ? null
-			: BlockEntityBehaviour.get(level, solid, TransportedItemStackHandlerBehaviour.TYPE);
-		if (handler == null)
-			return;
-		handler.handleCenteredProcessingOnAllItems(UNDER_STREAM, t -> {
-			if (!(t.stack.getItem() instanceof SandMoldItem mold) || SandMoldItem.cooling(t.stack) <= 0)
-				return null;
-			t.lockedExternally = true;
-			if (!SandMoldItem.cool(t.stack)) {
-				handler.blockEntity.setChanged();
-				return null;
-			}
-			SandMoldItem.hiss(level, handler.getWorldPositionOf(t));
-			List<TransportedItemStack> out = new ArrayList<>();
-			for (ItemStack stack : mold.breakOut(t.stack)) {
-				TransportedItemStack piece = t.copy();
-				piece.stack = stack;
-				piece.lockedExternally = false;
-				out.add(piece);
-			}
-			return TransportedResult.convertTo(out);
-		});
-	}
-
-	private void spill(BlockPos at, FluidStack fluid) {
-		if (!spill.isEmpty() && (!at.equals(spillAt) || !spill.isFluidEqual(fluid)))
-			flushSpill();
-		if (spill.isEmpty()) {
-			spill = fluid.copy();
-			spillAt = at;
-		} else
-			spill.grow(fluid.getAmount());
-		while (spill.getAmount() >= MoltenMetal.SOURCE) {
-			Spills.spill(level, spillSpots(), new FluidStack(spill, MoltenMetal.SOURCE));
-			spill.shrink(MoltenMetal.SOURCE);
-		}
+		MetalPour.tendMolds(level, landing());
 	}
 
 	/** What has spilt short of a bucket sets where it landed. */
 	private void flushSpill() {
-		if (!spill.isEmpty() && spillAt != null)
-			Spills.spill(level, spillSpots(), spill);
-		spill = FluidStack.EMPTY;
-		spillAt = null;
-	}
-
-	/** Where spilt metal can go, lowest first: where it landed, and up the stream to the lip if that is taken. */
-	private List<BlockPos> spillSpots() {
-		List<BlockPos> spots = new ArrayList<>(List.of(spillAt));
-		for (BlockPos at = spillAt.above(); at.getY() <= lipColumn().getY(); at = at.above())
-			spots.add(at);
-		return spots;
+		spill.flush(level, lipColumn().getY());
 	}
 
 	// ---------------------------------------------------------------- contents
@@ -949,10 +857,8 @@ public class CrucibleBlockEntity extends KineticBlockEntity {
 			tag.put("Pouring", pouring.writeToNBT(new CompoundTag()));
 			tag.putFloat("StreamBottom", streamBottom);
 		}
-		if (!clientPacket && !spill.isEmpty() && spillAt != null) {
-			tag.put("Spill", spill.writeToNBT(new CompoundTag()));
-			tag.put("SpillAt", NbtUtils.writeBlockPos(spillAt));
-		}
+		if (!clientPacket)
+			spill.write(tag);
 	}
 
 	@Override
@@ -982,11 +888,8 @@ public class CrucibleBlockEntity extends KineticBlockEntity {
 		pouring = tag.contains("Pouring") ? FluidStack.loadFluidStackFromNBT(tag.getCompound("Pouring"))
 			: FluidStack.EMPTY;
 		streamBottom = tag.getFloat("StreamBottom");
-		if (!clientPacket) {
-			spill = tag.contains("Spill") ? FluidStack.loadFluidStackFromNBT(tag.getCompound("Spill"))
-				: FluidStack.EMPTY;
-			spillAt = tag.contains("SpillAt") ? NbtUtils.readBlockPos(tag.getCompound("SpillAt")) : null;
-		}
+		if (!clientPacket)
+			spill.read(tag);
 	}
 
 	/** A big crucible is drawn whole by its lowest corner, stream and all. */
