@@ -9302,15 +9302,12 @@ def bench_parts():
 def bench_base():
     """A lab bench's base, a plate of Create's andesite casing under the glass: only the lowest of stacked benches has
     one (Taran, 2026-11-30: "a base that's textured like andesite casing unless it's placed on top of another
-    bench"). Its underside is 0.1 below the block's, as the glass standing on it has its own undersides at 0, and two
-    faces in one plane flicker; its sides take the casing's bottom row over that 1.1 high band."""
+    bench"). Its underside is a sheet 0.1 below the block's, as the glass standing on it has its own undersides at 0
+    and two faces in one plane flicker; the plate's sides stop at 0, so none lies in a side of the block under it."""
     c = '#casing'
-
-    def side(cull):
-        return {'texture': c, 'uv': [0, 15, 16, 16], 'cullface': cull}
-
-    return [box([0, -0.1, 0], [16, 1, 16], {'north': side('north'), 'south': side('south'), 'east': side('east'),
-                                            'west': side('west'), 'up': face(c), 'down': face(c, 'down')})]
+    return [box([0, 0, 0], [16, 1, 16], {'north': face(c, 'north'), 'south': face(c, 'south'), 'east': face(c, 'east'),
+                                         'west': face(c, 'west'), 'up': face(c)}),
+            box([0, -0.1, 0], [16, -0.1, 16], {'down': face(c, 'down')})]
 
 
 def lab_models():

@@ -7003,16 +7003,19 @@ the same depth at every pixel, so the one drawn second always wins, as vanilla d
 **The checker** (`tools/check_zfight.py`, run from the repository root after the mod has compiled). It reads every block
 and item model of ours with everything it inherits (vanilla's, Create's and Power Grid's parents and textures, out of
 Gradle's caches), element rotations (rescale too), Forge's OBJ meshes and composite models, and every multipart
-blockstate, each part turned as the blockstate turns it (uvlock included), pairing parts whose `when`s can hold together.
-For each two faces of different elements in one plane, or under 0.1 px apart, facing the same way and overlapping, it
-samples the overlap: where a face's texel is cut out (alpha under 0.1), where both show the same colour, or where the
-point is inside another element's closed box (five or six faces), nothing can be seen to fight. What is left is a
-`fight` (one plane), `near` (under 0.02 px apart) or `far` (0.02 to 0.1 px apart, only far off). Pairs a parent model of
-Create's draws itself are listed apart (`--all`), as are stacked overlays. `--json` writes every finding. It exits 1 if
-any fight or near fight of ours is left. Quads made in code and the off-roader's own model are not covered: those were
-checked by hand (below).
+blockstate, each part turned as the blockstate turns it (uvlock included), pairing parts whose `when`s can hold
+together. For each two faces of different elements in one plane, or under 0.1 px apart, facing the same way and
+overlapping, it samples the overlap: where a face's texel is cut out (alpha under 0.1), where both show the same colour,
+or where the point is inside another element's closed box (five or six faces), nothing can be seen to fight. What is
+left is a `fight` (one plane), `near` (under 0.02 px apart) or `far` (0.02 to 0.1 px apart, only far off). Pairs a
+parent model of Create's draws itself are listed apart (`--all`), as are stacked overlays. `--json` writes every
+finding. It exits 1 if any fight or near fight of ours is left. Quads made in code and the off-roader's own model are
+not covered: those were checked by hand (below). Nor are two blocks side by side: a face can only share a plane with
+its neighbour's if it reaches out of its block, so a part that does (the bench's underside, a peephole 0.1 proud) is
+kept clear of the neighbour's faces by hand.
 
-**What it found**: 490 fights and 36 near ones in 47 models and blockstates. Fixed, by generator:
+**What it found**: 490 fights and 36 near ones in 47 models and blockstates on main as it was (0.56.0 with 0.53.2),
+and more as 0.58.1's glass lines and 0.59.0's benches came in (the last two bullets). Fixed, by generator:
 - Catwalks (`gen_decor.catwalk`): the edge band of each side lay in the grating's top and in its neighbour band's faces
   at the corners. The north and south bands now stand 0.1 px proud of the grating, up and out, and the east and west
   ones 0.05 px (`steel_catwalk_edge_side`), so at a corner no two of their faces share a plane. The inventory model's
@@ -7022,9 +7025,9 @@ checked by hand (below).
   and a square post (`steel_railing_post`) stands at each corner where either side meeting there has its railing,
   drawn once (a multipart `OR`); the item shows both posts.
 - Creosote posts: the stubs' parts now say which axes they show for (only across the post), as the block sets them.
-- Brass clockwork (`gen_assets.clockwork_wheel`, `clock_bridge_model`): round the wheel's ring every other bar is 0.05 px
-  thinner each side, the hoop's two turns 0.45 and 0.4 px either side of its middle, and the clock bridges' rings 0.05
-  and 0.1 px slimmer than their plate, so where bars overlap at a corner they don't share a plane.
+- Brass clockwork (`gen_assets.clockwork_wheel`, `clock_bridge_model`): round the wheel's ring every other bar is 0.05
+  px thinner each side, the hoop's two turns 0.45 and 0.4 px either side of its middle, and the clock bridges' rings
+  0.05 and 0.1 px slimmer than their plate, so where bars overlap at a corner they don't share a plane.
 - The expansion valve's handwheel (`gen_air_art.handwheel`): the turned bars 0.05 px thinner top and bottom.
 - The fusion heater's glow (`gen_rocket_looks.fusion_heater`): the same box as the casing, drawn after it (a stacked
   overlay, same cullfaces) instead of 0.01 px out.
@@ -7040,6 +7043,10 @@ checked by hand (below).
 - Lab glass (`gen_assets.glass_frames`, from 0.58.1): a box that isn't glass with a face of its own flush in a glass
   face's plane, facing the same way (the separating funnel's ring round its stem, the coil's ends in the coil
   condenser's top and bottom, the turned still one too), now has the glass cut away under it like a box standing on it.
+- The lab bench's base (`gen_assets.bench_base`, from 0.59.0): its underside lay in the plane of the undersides of the
+  glass standing on it, 224 fights over five pieces' blockstates, seen from below when nothing solid is under the
+  bench. Its underside is now a sheet 0.1 px below the block, the plate's sides still stopping at 0, so that none of
+  them lies in a side of the block under the bench.
 
 **By hand**, the parts drawn in code. A machine whose item model shows it whole (the Bessemer converter, the arc
 furnace, the bellows, the crucible, the pressurizer, the coil winder, the rocket's sections) has its moving parts
@@ -7056,6 +7063,6 @@ frame rail; the awning's hem tops out 0.1 px under the cloth.
 
 **Left as they are**: 329 overlaps Create draws itself in models we inherit or copy (the gearbox, mechanical arm,
 deployer, mixer, press and millstone items, the steam engine's gauge, the gantry carriage), which look the same in
-Create; 560 pairs 0.05 to 0.1 px apart on purpose, which can only flicker beyond about 35 to 50 blocks, where they are
-a pixel or less; a 0.6 square px overlap of the gasoline engine's hub on its rubber, left to the thread reworking that
-engine; and the off-roader's few overlaps that are inside other boxes.
+Create; 784 pairs 0.05 to 0.1 px apart on purpose (224 of them the bench's base under its glass), which can only flicker
+beyond about 35 to 50 blocks, where they are a pixel or less; a 0.6 square px overlap of the gasoline engine's hub on
+its rubber, left to the thread reworking that engine; and the off-roader's few overlaps that are inside other boxes.
