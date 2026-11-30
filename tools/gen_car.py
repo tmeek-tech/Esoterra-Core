@@ -20,7 +20,7 @@ import gen_decor as D
 
 G = None  # gen_assets, set by run()
 SOUNDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sounds', 'offroader')
-PARTS = ['offroader_chassis', 'offroader_engine', 'offroader_wheel', 'offroader_body']
+PARTS = ['offroader_chassis', 'offroader_engine', 'offroader_gasoline_engine', 'offroader_wheel', 'offroader_body']
 RUBBER = ['raw_rubber', 'rubber', 'tyre']
 
 
@@ -133,6 +133,33 @@ def draw_engine():
     return img
 
 
+def draw_v8():
+    """The gasoline V8 from the front (0.54.0): its brass scoop on the blower's ribbed case, the chrome rocker covers of
+    its two banks either side of the intake, the block, and the pulleys and belt down its front."""
+    brass, alloy, chrome, iron = (206, 170, 98), (204, 208, 214), (196, 198, 202), (118, 120, 124)
+    return draw_grid([
+        '................',
+        '.....bBBBBb.....',
+        '.....BmMmMB.....',
+        '.....BMmMmB.....',
+        '...cCCCCCCCCc...',
+        '...rRrRrRrRrr...',
+        '...rRrRrRrRrr...',
+        '...rRrRpRrRrr...',
+        '.hHHhrRrRrRrhHHh',
+        '.hHHhddkddddhHHh',
+        '..iIIIdkddddIIi.',
+        '..IIIIIkIIIIIII.',
+        '..IIIIkPkIIIIII.',
+        '..iIIIIkIIIIIIi.',
+        '....sssssssss...',
+        '................',
+    ], {'B': (brass, 1.0), 'b': (brass, 1.12), 'M': ((96, 92, 84), 1.1), 'm': ((96, 92, 84), 0.72),
+        'C': (chrome, 1.06), 'c': (chrome, 0.9), 'R': (alloy, 1.06), 'r': (alloy, 0.86), 'p': ((86, 88, 92), 1.0),
+        'H': (chrome, 1.08), 'h': (chrome, 0.88), 'd': ((94, 96, 100), 1.0), 'k': ((72, 72, 74), 1.0),
+        'I': (iron, 1.0), 'i': (iron, 0.86), 'P': ((172, 174, 178), 1.0), 's': ((86, 88, 92), 1.0)})
+
+
 def draw_grid(rows, palette):
     """A picture from rows of letters, each a pixel of the colour and shade its letter stands for; '.' is clear."""
     img = canvas()
@@ -219,6 +246,7 @@ def item_textures():
         'raw_rubber': draw_rubber(True),
         'rubber': draw_rubber(False),
         'offroader_engine': draw_engine(),
+        'offroader_gasoline_engine': draw_v8(),
         'offroader_body': draw_body(),
         'offroader_chassis': draw_chassis(),
     }
@@ -311,7 +339,7 @@ def ponder():
 def sounds():
     out = G.asset('sounds', 'offroader')
     os.makedirs(out, exist_ok=True)
-    for name in ('engine_low', 'engine_high', 'engine_start'):
+    for name in ('engine_low', 'engine_high', 'engine_start', 'gasoline_low', 'gasoline_high', 'gasoline_start'):
         shutil.copyfile(os.path.join(SOUNDS, name + '.ogg'), os.path.join(out, name + '.ogg'))
     events = {
         'offroader.engine_low': {'sounds': [{'name': 'mcremix:offroader/engine_low'}],
@@ -320,6 +348,13 @@ def sounds():
                                   'subtitle': 'subtitles.mcremix.offroader.engine'},
         'offroader.engine_start': {'sounds': [{'name': 'mcremix:offroader/engine_start'}],
                                    'subtitle': 'subtitles.mcremix.offroader.engine_start'},
+        # the gasoline V8's (0.54.0)
+        'offroader.gasoline_low': {'sounds': [{'name': 'mcremix:offroader/gasoline_low'}],
+                                   'subtitle': 'subtitles.mcremix.offroader.engine'},
+        'offroader.gasoline_high': {'sounds': [{'name': 'mcremix:offroader/gasoline_high'}],
+                                    'subtitle': 'subtitles.mcremix.offroader.engine'},
+        'offroader.gasoline_start': {'sounds': [{'name': 'mcremix:offroader/gasoline_start'}],
+                                     'subtitle': 'subtitles.mcremix.offroader.engine_start'},
     }
     D.merge_json(G.asset('sounds.json'), lambda obj: obj.update(events))
 
@@ -368,6 +403,11 @@ def recipes():
     crafted('offroader_engine', ['CBC', 'SDS', 'CFC'],
             {'C': plates('copper'), 'B': item('lead_acid_battery'), 'S': plates('steel'), 'D': item('diesel_engine'),
              'F': item('steel_flywheel')})
+    # the V8: two gasoline engines for its banks, Create's encased fan for the blower, a battery to start it, in
+    # aluminium (0.54.0)
+    crafted('offroader_gasoline_engine', ['AFA', 'GBG', 'AAA'],
+            {'A': plates('aluminium'), 'F': item('create:encased_fan'), 'G': item('gasoline_engine'),
+             'B': item('lead_acid_battery')})
     # the rover: an awning, brass casing for the hood, a windscreen, a cog for it, a copper tank and its stack, and
     # andesite casing between its lamps
     crafted('offroader_body', [' WWW ', 'BGKTP', 'LAAAL'],
@@ -390,15 +430,21 @@ def lang():
         'item.mcremix.offroader_chassis': 'Off-Roader Chassis',
         'item.mcremix.offroader_chassis.tooltip.summary': (
             'The frame an _off-roader_ is built on. Set it down where there\'s room, then fit _four wheels_, an '
-            '_engine_, a _body_ and up to _four of Create\'s seats_ by hand. A _wrench_ takes parts back off.'),
+            '_engine_ (diesel or V8), a _body_ and up to _four of Create\'s seats_ by hand. A _wrench_ takes parts '
+            'back off.'),
         'item.mcremix.offroader_chassis.tooltip.condition1': 'Driving',
         'item.mcremix.offroader_chassis.tooltip.behaviour1': (
             '_W_ and _S_ drive and brake, _A_ and _D_ steer, _Space_ is the handbrake. Sneak to get out, or sneak '
             'and use it to open the _boot_.'),
-        'item.mcremix.offroader_engine': 'Off-Roader Engine',
+        'item.mcremix.offroader_engine': 'Off-Roader Diesel Engine',
         'item.mcremix.offroader_engine.tooltip.summary': (
             'Goes on a _chassis_ before its body does. Runs on _diesel_ or _kerosene_, poured into the car from a '
-            'bucket or tank: _2,000 mB_ fills it.'),
+            'bucket or tank: _2,000 mB_ fills it. Pulls hard and goes far on a tank.'),
+        'item.mcremix.offroader_gasoline_engine': 'Off-Roader V8',
+        'item.mcremix.offroader_gasoline_engine.tooltip.summary': (
+            'A supercharged _gasoline_ V8: its _blower_ sticks up through the hood. Quicker than the diesel and '
+            'faster flat out, about _160 km/h_, but _thirstier_. Runs on _gasoline_ or _naphtha_, which gives three '
+            'quarters of its power.'),
         'item.mcremix.offroader_wheel': 'Off-Roader Wheel',
         'item.mcremix.offroader_wheel.tooltip.summary': (
             'A _tyre two blocks tall_ on a steel rim: big enough to roll up a block without a bump. A chassis takes '
@@ -431,6 +477,13 @@ def lang():
         'mcremix.offroader.no_engine': 'It has no engine',
         'mcremix.offroader.no_wheels': 'It\'s missing a wheel',
         'mcremix.offroader.no_fuel': 'The tank is empty: pour in diesel or kerosene',
+        # the V8 (0.54.0): the tank holds one engine's fuels
+        'mcremix.offroader.no_fuel_gasoline': 'The tank is empty: pour in gasoline or naphtha',
+        'mcremix.offroader.wrong_fuel.diesel': 'Its diesel engine runs on diesel or kerosene',
+        'mcremix.offroader.wrong_fuel.gasoline': 'Its V8 runs on gasoline or naphtha',
+        'mcremix.offroader.fuel_let_out': 'Let %s mB of %s out of the tank: this engine doesn\'t run on it',
+        'mcremix.offroader.fuel.diesel': 'diesel',
+        'mcremix.offroader.fuel.gasoline': 'gasoline',
         'mcremix.offroader.dial.speed': '%s km/h',
         'mcremix.offroader.dial.gear': 'Gear %s',
         'mcremix.offroader.dial.fuel': 'Fuel',

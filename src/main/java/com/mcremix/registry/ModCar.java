@@ -47,6 +47,10 @@ public class ModCar {
 	public static final RegistryObject<SoundEvent> ENGINE_LOW = sound("offroader.engine_low");
 	public static final RegistryObject<SoundEvent> ENGINE_HIGH = sound("offroader.engine_high");
 	public static final RegistryObject<SoundEvent> ENGINE_START = sound("offroader.engine_start");
+	/** The gasoline V8's own (0.54.0): a lumpy burble low, its blower whining high, and a quick catch. */
+	public static final RegistryObject<SoundEvent> GASOLINE_LOW = sound("offroader.gasoline_low");
+	public static final RegistryObject<SoundEvent> GASOLINE_HIGH = sound("offroader.gasoline_high");
+	public static final RegistryObject<SoundEvent> GASOLINE_START = sound("offroader.gasoline_start");
 
 	/** How far a player has driven one, counted as vanilla counts a boat's: the milestone quest asks for 100 m. */
 	public static final RegistryObject<ResourceLocation> DRIVEN = STATS.register("offroader_one_cm",
@@ -70,7 +74,13 @@ public class ModCar {
 		.properties(p -> p.stacksTo(1))
 		.register();
 
+	/** The turbo diesel it was built with, its engine before 0.54.0. */
 	public static final ItemEntry<Item> ENGINE = REGISTRATE.item("offroader_engine", Item::new)
+		.properties(p -> p.stacksTo(1))
+		.register();
+
+	/** A supercharged gasoline V8, its blower standing up through the hood (0.54.0). */
+	public static final ItemEntry<Item> GASOLINE_ENGINE = REGISTRATE.item("offroader_gasoline_engine", Item::new)
 		.properties(p -> p.stacksTo(1))
 		.register();
 

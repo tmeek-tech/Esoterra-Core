@@ -4,6 +4,10 @@ from the exhaust with the clatter of diesel knock on top, at tickover (900 rpm) 
 a whole number of strokes long so it repeats without a seam; and the starter cranking it until it catches. The game
 plays each loop faster or slower as the engine is, crossfading the two (CarClient.java).
 
+Since 0.54.0 the gasoline V8's too: a cross-plane V8's deep exhaust beats, its two banks firing unevenly into their
+own pipes so it lopes at a tickover (1,000 rpm), with the whine of its blower over it revving (4,400 rpm); and its
+starter's quick turn, a catch and a blip of the throttle.
+
 Run by hand when the sounds change (it needs numpy and ffmpeg with libvorbis); it writes tools/sounds/offroader/,
 which gen_car.py copies into the mod's assets.
 """
@@ -73,6 +77,86 @@ def engine(rpm, seconds, seed):
     return finish(body + clatter + rumble + whine + hiss)
 
 
+def v8_strokes(rpm, seconds, seed, lope):
+    """A cross-plane V8's firing strokes, four a turn: its banks fire left, right, right, left, right, left, left, right
+    (firing order 1-8-4-3-6-5-7-2), each bank into its own pipe, the left a touch deeper, so a whole cycle of eight is
+    its rhythm. Each cylinder burns a little stronger or weaker than the next, by `lope`: the lumpy cam's beat."""
+    rng = np.random.default_rng(seed)
+    n = int(round(seconds * RATE))
+    rate = rpm / 60 * 4
+    count = int(round(seconds * rate))
+    count -= count % 8
+    period = n / count
+    out = np.zeros(n)
+    t = np.arange(int(min(period * 4, RATE * 0.09))) / RATE
+    strength = 1 + lope * rng.normal(0, 1, 8)
+    for k in range(count):
+        start = int(round(k * period + rng.normal(0, period * 0.015)))
+        left = 'LRRLRLLR'[k % 8] == 'L'
+        base = 82 if left else 94
+        gain = strength[k % 8] * (1 + rng.normal(0, 0.05))
+        ring = np.sin(2 * np.pi * base * t) * np.exp(-t / 0.022)
+        ring2 = 0.45 * np.sin(2 * np.pi * base * 2.3 * t) * np.exp(-t / 0.010)
+        burst = rng.normal(0, 1, len(t)) * np.exp(-t / 0.009)
+        pulse = gain * (ring + ring2 + 0.6 * burst)
+        idx = (start + np.arange(len(t))) % n
+        np.add.at(out, idx, pulse)
+    return out
+
+
+def v8(rpm, seconds, seed, lope, blower):
+    raw = v8_strokes(rpm, seconds, seed, lope)
+    body = one_pole(raw, 900)
+    crackle = one_pole(one_pole(raw, 1200, high=True), 4000) * 0.35
+    rumble = one_pole(raw, 90) * 0.9
+    t = np.arange(len(raw)) / RATE
+    rng = np.random.default_rng(seed + 10)
+    # the blower's whine, its three-lobed rotors turning half as fast again as the crank, and its harmonic
+    f = rpm / 60 * 1.5 * 6
+    whine = blower * (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2 * f * t))
+    hiss = one_pole(one_pole(rng.normal(0, 1, len(raw)), 700, high=True), 3500) * 0.06
+    # no knock to peak it, so it is held lower to sound about as loud as the diesel, a little over
+    return finish(body + crackle + rumble + whine + hiss, 0.5)
+
+
+def v8_start(seed):
+    """The V8's starter spinning it over quickly, a catch, a blip of the throttle and down to its loping tickover."""
+    rng = np.random.default_rng(seed)
+    seconds = 1.5
+    n = int(seconds * RATE)
+    t = np.arange(n) / RATE
+    out = np.zeros(n)
+    crank = t < 0.45
+    out += 0.08 * np.sin(2 * np.pi * (520 + 160 * np.minimum(t, 0.45)) * t) * crank
+    i = 0
+    k = 0
+    length = int(RATE * 0.06)
+    tt = np.arange(length) / RATE
+    while i < n:
+        time = i / RATE
+        if time < 0.45:
+            rpm = 260
+        elif time < 0.75:
+            rpm = 260 + (time - 0.45) / 0.3 * 2400
+        else:
+            rpm = max(1000, 2660 - (time - 0.75) * 3600)
+        period = RATE / (rpm / 60 * 4)
+        if time >= 0.45:
+            base = 82 if 'LRRLRLLR'[k % 8] == 'L' else 94
+            pulse = (np.sin(2 * np.pi * base * tt) * np.exp(-tt / 0.022)
+                     + 0.45 * np.sin(2 * np.pi * base * 2.3 * tt) * np.exp(-tt / 0.010)
+                     + 0.6 * rng.normal(0, 1, length) * np.exp(-tt / 0.009))
+            k += 1
+        else:
+            pulse = 0.4 * np.sin(2 * np.pi * 140 * tt) * np.exp(-tt / 0.02)
+        end = min(n, i + length)
+        out[i:end] += pulse[:end - i]
+        i += int(period)
+    out = one_pole(out, 1600, rounds=1) + one_pole(out, 90, rounds=1) * 0.8
+    out *= np.clip((seconds - t) / 0.45, 0, 1)
+    return finish(out, 0.6)
+
+
 def start(seed):
     """The starter grinding the engine round, faster as it goes, until it fires and settles to a tickover."""
     rng = np.random.default_rng(seed)
@@ -134,4 +218,9 @@ if __name__ == '__main__':
     write_ogg(engine(900, 2.0, 1), 'engine_low')
     write_ogg(engine(2600, 1.5, 2), 'engine_high')
     write_ogg(start(3), 'engine_start')
+    # whole cycles of eight strokes: 1,000 rpm fires 66 2/3 times a second, 136 strokes in 2.04 s; 4,400 rpm 293 1/3,
+    # 440 in 1.5 s; and whole turns of the blower's whine
+    write_ogg(v8(1000, 2.04, 4, lope=0.22, blower=0.02), 'gasoline_low')
+    write_ogg(v8(4400, 1.5, 5, lope=0.06, blower=0.07), 'gasoline_high')
+    write_ogg(v8_start(6), 'gasoline_start')
     print('wrote', sorted(os.listdir(OUT)))

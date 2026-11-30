@@ -315,7 +315,13 @@ public enum Chemical {
 	 */
 	BLAST_FURNACE_GAS("blast_furnace_gas", 0xFFD6D4CE, MapColor.NONE, 1, 10, 450, true, true),
 	/** Air heated to 1,100 °C through a hot blast stove's bricks: Searing, so only steel pipes and pumps carry it. */
-	HOT_BLAST("hot_blast", 0xFFF6E4CE, MapColor.NONE, 1, 10, 1373, true, true);
+	HOT_BLAST("hot_blast", 0xFFF6E4CE, MapColor.NONE, 1, 10, 1373, true, true),
+	// gasoline engines (0.54.0)
+	/**
+	 * Naphtha reformed over alumina in a Steel Furnace at Hot, giving off hydrogen, as refineries make high-octane
+	 * gasoline (Taran's card): a clear, pale orange spirit, what a gasoline engine runs on at its full power.
+	 */
+	GASOLINE("gasoline", 0xFFF0A860, MapColor.COLOR_ORANGE, 745, 400, 300, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

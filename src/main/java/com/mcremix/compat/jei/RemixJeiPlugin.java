@@ -95,7 +95,7 @@ public class RemixJeiPlugin implements IModPlugin {
 			new MeltingCategory(gui), new AlloyingCategory(gui), new SettlingCategory(gui), new FermentingCategory(gui), new AiringCategory(gui),
 			new BoilingCategory(gui), new ElectrolysisCategory(gui), new SteelFurnaceCategory(gui), new SteelFurnaceFuelCategory(gui),
 			new PressurizingCategory(gui), new VatMixingCategory(gui), new ArcFurnaceCategory(gui), new CastingCategory(gui),
-			new DistillingCategory(gui), new CoolingCategory(gui), new DieselEngineCategory(gui), new LiquefyingCategory(gui),
+			new DistillingCategory(gui), new CoolingCategory(gui), FuelEngineCategory.diesel(gui), FuelEngineCategory.gasoline(gui), new LiquefyingCategory(gui),
 			new CoilingCategory(gui), new VacuumSealingCategory(gui), new KnappingCategory(gui),
 			new BlastFurnaceCategory(gui), new HotBlastStoveCategory(gui), new BessemerConverterCategory(gui));
 	}
@@ -136,7 +136,9 @@ public class RemixJeiPlugin implements IModPlugin {
 				heat.add(KilnHeatCategory.Display.of(h));
 		registration.addRecipes(KilnHeatCategory.TYPE, heat);
 		registration.addRecipes(SteelFurnaceFuelCategory.TYPE, SteelFurnaceFuels.FUELS);
-		registration.addRecipes(DieselEngineCategory.TYPE, DieselEngineCategory.Fuel.all());
+		registration.addRecipes(FuelEngineCategory.DIESEL, FuelEngineCategory.Fuel.all(com.mcremix.oil.EngineFuel.DIESEL));
+		registration.addRecipes(FuelEngineCategory.GASOLINE,
+			FuelEngineCategory.Fuel.all(com.mcremix.oil.EngineFuel.GASOLINE));
 		registration.addRecipes(CoolingCategory.TYPE, CoolingCategory.Cooling.all());
 		registration.addRecipes(LiquefyingCategory.TYPE, Liquefying.ALL);
 		registration.addRecipes(BloomCategory.TYPE, List.of(BloomCategory.Display.INSTANCE));
@@ -205,7 +207,9 @@ public class RemixJeiPlugin implements IModPlugin {
 			SteelFurnaceFuelCategory.TYPE, KilnCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.BELLOWS.get()), KilnHeatCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(com.mcremix.registry.ModOil.DIESEL_ENGINE.get()),
-			DieselEngineCategory.TYPE);
+			FuelEngineCategory.DIESEL);
+		registration.addRecipeCatalyst(new ItemStack(com.mcremix.registry.ModOil.GASOLINE_ENGINE.get()),
+			FuelEngineCategory.GASOLINE);
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.STONE_ANVIL.get()), BloomCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(Items.ANVIL), BloomCategory.TYPE);
 		for (ItemStack stone : KnappingCategory.stones())

@@ -503,6 +503,49 @@ def engine():
     return m
 
 
+def gasoline_engine():
+    """The gasoline V8 (0.54.0, Taran: "Can you add gasoline engines and have one visible on the hood of the
+    off-roader?"): its two banks in a V either side of the intake, under chrome rocker covers, four headers down each
+    side, and on the intake a supercharger whose ribbed case stands up through the hood in a brass collar, a brass
+    scoop on top with its mouth to the wind. Behind the grille, a radiator and fan as the diesel's."""
+    m = Mesh()
+    # the block and its sump, the banks and their chrome rocker covers
+    m.box((-0.20, 0.08, 0.82), (0.20, 0.34, 1.48), 'engine')
+    for s in (1, -1):
+        x0, x1 = sorted((s * 0.11, s * 0.30))
+        m.box((x0, 0.30, 0.84), (x1, 0.46, 1.46), 'engine')
+        cx0, cx1 = sorted((s * 0.13, s * 0.29))
+        m.box((cx0, 0.46, 0.86), (cx1, 0.52, 1.44), 'chrome')
+        # four headers out of the bank's side into a collector down along it
+        for k in range(4):
+            z = 0.94 + k * 0.14
+            m.bar((s * 0.30, 0.38, z), (s * 0.37, 0.22, z - 0.05), 0.04, 'exhaust')
+        m.prism((s * 0.37, 0.20, 1.00), 'z', 0.035, 0.62, 8, 'exhaust')
+    # the intake between the banks, and the blower on it, up through the hood
+    m.box((-0.11, 0.34, 0.86), (0.11, 0.58, 1.42), 'engine_dark')
+    m.box((-0.15, 0.58, 0.88), (0.15, 0.86, 1.36), 'blower', top='chrome')
+    m.box((-0.155, 0.86, 0.875), (0.155, 0.88, 1.365), 'chrome')
+    # its drive snout and pulley out of the front, the belt down to the crank's
+    m.prism((0, 0.74, 1.43), 'z', 0.04, 0.14, 8, 'chrome')
+    for y in (0.74, 0.22):
+        m.prism((0, y, 1.50), 'z', 0.07, 0.03, 12, 'frame_dark', cap='hub')
+    for x in (0.065, -0.065):
+        m.box((x - 0.012, 0.22, 1.49), (x + 0.012, 0.74, 1.51), 'rubber')
+    # the brass collar it stands up through, flush on the hood
+    for (x0, z0), (x1, z1) in (((-0.19, 0.84), (0.19, 0.88)), ((-0.19, 1.36), (0.19, 1.40)),
+                               ((-0.19, 0.88), (-0.15, 1.36)), ((0.15, 0.88), (0.19, 1.36))):
+        m.box((x0, 0.6875, z0), (x1, 0.71, z1), 'brass', skip='d')
+    # the scoop, open to the front, its mouth a mesh
+    m.box((-0.11, 0.88, 0.98), (0.11, 1.05, 1.32), 'brass', skip='fd')
+    m.face((0, 0.965, 1.32), (1, 0, 0), (0, 1, 0), 0.22, 0.17, 'scoop_mouth')
+    m.box((-0.12, 1.05, 0.97), (0.12, 1.07, 1.34), 'brass')
+    # the radiator behind the grille, its fan, and the gearbox behind the block
+    m.box((-0.50, 0.12, 1.70), (0.50, 0.60, 1.80), 'radiator')
+    m.prism((0, 0.36, 1.58), 'z', 0.14, 0.03, 8, 'frame_dark', cap='fan')
+    m.box((-0.16, 0.00, 0.40), (0.16, 0.30, 0.80), 'engine_dark')
+    return m
+
+
 def seat():
     m = Mesh()
     # the cushion, its back (leaned back about its foot), and the frame it stands on
@@ -585,7 +628,8 @@ def driveshaft():
 
 
 PARTS = {
-    'chassis': chassis, 'body': body, 'awning': awning, 'cloth_hem': cloth_hem, 'engine': engine, 'seat': seat,
+    'chassis': chassis, 'body': body, 'awning': awning, 'cloth_hem': cloth_hem, 'engine': engine,
+    'gasoline_engine': gasoline_engine, 'seat': seat,
     'wheel': wheel, 'front_axle': lambda: axle(True), 'rear_axle': lambda: axle(False), 'spring': spring,
     'shock': shock, 'steering_wheel': steering_wheel, 'driveshaft': driveshaft,
 }
@@ -608,6 +652,8 @@ COLOURS = {
     'planks': (170, 128, 84), 'wood_dark': (110, 78, 52), 'alloy': (156, 160, 150),
     'andesite_casing': (168, 172, 162), 'brass_casing': (226, 184, 92), 'copper': (198, 118, 82),
     'copper_dark': (164, 92, 64), 'awning': (232, 232, 232), 'awning_white': (238, 234, 224), 'cog': (156, 160, 150),
+    # the V8's (0.54.0): its blower's ribbed case in polished aluminium, and the scoop's mesh mouth
+    'blower': (204, 208, 214), 'scoop_mouth': (96, 92, 84),
 }
 
 
@@ -620,7 +666,7 @@ def shade(rgb, k):
 # brass and copper have a fine grain, cloth a weave, and wood its grain along the board
 BRUSHED = {'frame', 'frame_dark', 'bumper', 'axle', 'diff', 'diff_cover', 'tank', 'seat_frame', 'radiator', 'fan',
            'engine', 'engine_dark', 'grip', 'exhaust', 'hub', 'tow'}
-POLISHED = {'brass', 'copper', 'copper_dark', 'chrome', 'alloy', 'rim', 'rim_lip', 'cog', 'shock', 'spring'}
+POLISHED = {'brass', 'copper', 'copper_dark', 'chrome', 'alloy', 'rim', 'rim_lip', 'cog', 'shock', 'spring', 'blower'}
 RUBBER = {'rubber', 'tread', 'wheel'}
 CLOTH = {'awning', 'awning_white', 'seat', 'seat_top'}
 WOOD = {'planks', 'wood_dark'}
@@ -729,6 +775,20 @@ def paint_region(material, kind, w, h):
             k = 1.08 - 0.22 * (y / max(1, h - 1))
             for x in range(w):
                 put(x, y, k)
+        return img
+    if material == 'blower' and kind == 'side':
+        # its case's ribs, standing up its sides, each lit on one edge
+        for y in range(h):
+            for x in range(w):
+                put(x, y, 1.08 if x % 3 == 0 else 0.86 if x % 3 == 2 else 1.0)
+        return img
+    if material == 'scoop_mouth':
+        # a brass rim round a mesh over the dark throat
+        for y in range(h):
+            for x in range(w):
+                rim = x in (0, w - 1) or y in (0, h - 1)
+                px[x, y] = (shade(COLOURS['brass'], 0.9) if rim else shade(base, 1.12 if (x + y) % 2 == 0 else 0.7)) \
+                    + (255,)
         return img
     if material == 'radiator' and kind == 'side':
         for y in range(h):

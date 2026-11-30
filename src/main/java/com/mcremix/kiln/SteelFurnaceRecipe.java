@@ -1,6 +1,8 @@
 package com.mcremix.kiln;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
 
@@ -42,6 +44,30 @@ public class SteelFurnaceRecipe extends ProcessingRecipe<RecipeWrapper> {
 			return Optional.empty();
 		return level.getRecipeManager().getAllRecipesFor(ModRecipes.STEEL_FURNACE_TYPE.get()).stream()
 			.filter(r -> r.feed().test(fluid)).findFirst();
+	}
+
+	/** Every recipe that takes {@code fluid} first. */
+	public static List<SteelFurnaceRecipe> findAll(@Nullable Level level, FluidStack fluid) {
+		if (level == null || fluid.isEmpty())
+			return List.of();
+		return level.getRecipeManager().getAllRecipesFor(ModRecipes.STEEL_FURNACE_TYPE.get()).stream()
+			.filter(r -> r.feed().test(fluid)).toList();
+	}
+
+	/**
+	 * Of the recipes that take one fluid first, the one a furnace works: one whose catalyst lies in its chamber, else
+	 * one that runs over nothing, else the first, which waits for its catalyst. Naphtha over alumina is reformed into
+	 * gasoline (0.54.0); with no alumina there, it is cracked with steam.
+	 */
+	@Nullable
+	public static SteelFurnaceRecipe pick(List<SteelFurnaceRecipe> recipes, Predicate<Ingredient> lies) {
+		for (SteelFurnaceRecipe r : recipes)
+			if (r.catalyst() != null && lies.test(r.catalyst()))
+				return r;
+		for (SteelFurnaceRecipe r : recipes)
+			if (r.catalyst() == null)
+				return r;
+		return recipes.isEmpty() ? null : recipes.get(0);
 	}
 
 	public FluidIngredient feed() {

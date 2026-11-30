@@ -4706,6 +4706,8 @@ CHEMICALS = {
     # the blast furnace (0.53.0, gen_blast_furnace): its top gas a faint grey, hot blast a faint warm white
     'blast_furnace_gas': ((0xA8, 0xA6, 0xA0), (0xD6, 0xD4, 0xCE), (0xF2, 0xF0, 0xEC), 60),
     'hot_blast': ((0xE0, 0xC8, 0xAE), (0xF6, 0xE4, 0xCE), (0xFF, 0xF8, 0xEE), 60),
+    # gasoline engines (0.54.0, gen_gasoline.py): gasoline, naphtha reformed, a clear, pale orange spirit
+    'gasoline': ((0xC0, 0x74, 0x34), (0xF0, 0xA8, 0x60), (0xFF, 0xE6, 0xC0), 125),
 }
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
