@@ -4,11 +4,15 @@ import com.mcremix.fluids.Chemical;
 import com.mcremix.lab.CowReceiverBlock;
 import com.mcremix.lab.CowReceiverBlockEntity;
 import com.mcremix.lab.HotTubeBlockEntity;
+import com.mcremix.lab.LabBenchBlock;
+import com.mcremix.lab.LabGlassBlock;
 import com.mcremix.lab.RoundFlaskBlockEntity;
 import com.mcremix.lab.SeparatingFunnelBlockEntity;
 import com.mcremix.lab.SettlingFlaskBlockEntity;
 import com.mcremix.lab.StillHeadBlock;
+import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModItems;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
@@ -19,10 +23,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.items.ItemStackHandler;
 
-/** Ponder scenes for the glass lab: the still, and the bench glassware. */
+/** Ponder scenes for the glass lab: the still, the glassware beyond it, and the lab benches it all stands in. */
 public class LabScenes {
 
 	public static void still(SceneBuilder builder, SceneBuildingUtil util) {
@@ -100,10 +105,10 @@ public class LabScenes {
 		scene.idle(50);
 
 		scene.overlay().showControls(util.vector().blockSurface(receiver, Direction.NORTH), Pointing.DOWN, 30)
-			.rightClick();
+			.rightClick().withItem(AllItems.WRENCH.asStack());
 		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("Right-click the receiver to turn it yourself. A bucket takes from the flask you click, sneaking empty-handed tips it out, and pipes draw from them all")
+			.text("Turn the receiver yourself with a wrench or a redstone pulse. A bucket takes from the flask you click, sneaking empty-handed tips it out, and pipes draw from them all")
 			.pointAt(util.vector().blockSurface(receiver, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(100);
@@ -129,7 +134,7 @@ public class LabScenes {
 
 		scene.overlay().showText(80)
 			.attachKeyFrame()
-			.text("Mine a piece and it keeps what it holds, mid-batch and all, carrying on wherever you set it down")
+			.text("Lift a piece out with an empty hand and it keeps what it holds, mid-batch and all, carrying on wherever you set it down")
 			.pointAt(util.vector().blockSurface(flask, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(90);
@@ -146,7 +151,7 @@ public class LabScenes {
 
 	public static void bench(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-		scene.title("lab_bench", "The bench glassware");
+		scene.title("lab_bench", "Beyond the still");
 		scene.configureBasePlate(0, 0, 5);
 		Scenery.showPlate(scene, util, "lab/bench");
 		scene.idle(5);
@@ -229,6 +234,73 @@ public class LabScenes {
 			nbt.put("Out1", Chemical.SALT_WATER.stack(250).writeToNBT(new CompoundTag()));
 		});
 		scene.idle(50);
+		scene.markAsFinished();
+	}
+
+	public static void benches(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("lab_benches", "Lab benches");
+		scene.configureBasePlate(0, 0, 5);
+		Scenery.showPlate(scene, util, "lab/benches");
+		scene.idle(5);
+
+		BlockPos lower = util.grid().at(2, 1, 2);
+		BlockPos upper = util.grid().at(2, 2, 2);
+
+		scene.world().showSection(util.select().position(lower), Direction.DOWN);
+		scene.idle(15);
+		scene.overlay().showControls(util.vector().topOf(lower), Pointing.DOWN, 30).rightClick()
+			.withItem(ModBlocks.ROUND_FLASK.asStack());
+		scene.idle(10);
+		scene.world().setBlock(lower, ModBlocks.ROUND_FLASK.getDefaultState().setValue(LabGlassBlock.BENCH, true),
+			false);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("Click lab glass onto a lab bench and it stands in it, clamped to the rod")
+			.pointAt(util.vector().blockSurface(lower, Direction.WEST))
+			.placeNearTarget();
+		scene.idle(90);
+
+		scene.world().showSection(util.select().position(upper), Direction.DOWN);
+		scene.idle(15);
+		scene.overlay().showControls(util.vector().topOf(upper), Pointing.DOWN, 30).rightClick()
+			.withItem(ModBlocks.GLASS_COLUMN.asStack());
+		scene.idle(10);
+		scene.world().setBlock(upper, ModBlocks.GLASS_COLUMN.getDefaultState().setValue(LabGlassBlock.BENCH, true)
+			.setValue(LabGlassBlock.BASE, false), false);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("Benches stack, and only the bottom one keeps its casing base")
+			.pointAt(util.vector().blockSurface(upper, Direction.WEST))
+			.placeNearTarget();
+		scene.idle(90);
+
+		setFlask(scene, util, lower, Chemical.WOOD_SPIRIT.stack(1000), FluidStack.EMPTY);
+		scene.idle(10);
+		scene.overlay().showControls(util.vector().blockSurface(lower, Direction.WEST), Pointing.LEFT, 30)
+			.rightClick();
+		scene.idle(10);
+		scene.world().setBlock(lower, ModBlocks.LAB_BENCH.getDefaultState(), false);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("An empty hand lifts a piece back out, contents and all, and leaves the bench")
+			.pointAt(util.vector().blockSurface(lower, Direction.WEST))
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.overlay().showControls(util.vector().blockSurface(upper, Direction.WEST), Pointing.LEFT, 30)
+			.leftClick().withItem(new ItemStack(Items.IRON_PICKAXE));
+		scene.idle(10);
+		scene.world().destroyBlock(upper);
+		scene.world().setBlock(upper, ModBlocks.LAB_BENCH.getDefaultState().setValue(LabBenchBlock.BASE, false),
+			false);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("Mined without Silk Touch, glass shatters and leaves only its bench. Lift it out instead")
+			.pointAt(util.vector().blockSurface(upper, Direction.WEST))
+			.placeNearTarget();
+		scene.idle(100);
 		scene.markAsFinished();
 	}
 

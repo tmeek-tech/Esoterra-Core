@@ -1,18 +1,69 @@
 {
-  "variants": {
-    "axis=x,cracked=false": {
-      "model": "mcremix:block/hot_tube"
+  "multipart": [
+    {
+      "when": {
+        "axis": "x",
+        "cracked": "false"
+      },
+      "apply": {
+        "model": "mcremix:block/hot_tube"
+      }
     },
-    "axis=z,cracked=false": {
-      "model": "mcremix:block/hot_tube",
-      "y": 90
+    {
+      "when": {
+        "axis": "z",
+        "cracked": "false"
+      },
+      "apply": {
+        "model": "mcremix:block/hot_tube",
+        "y": 90
+      }
     },
-    "axis=x,cracked=true": {
-      "model": "mcremix:block/hot_tube_cracked"
+    {
+      "when": {
+        "axis": "x",
+        "cracked": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/hot_tube_cracked"
+      }
     },
-    "axis=z,cracked=true": {
-      "model": "mcremix:block/hot_tube_cracked",
-      "y": 90
+    {
+      "when": {
+        "axis": "z",
+        "cracked": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/hot_tube_cracked",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "bench": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/hot_tube_x"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "bench": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/hot_tube_z"
+      }
+    },
+    {
+      "when": {
+        "bench": "true",
+        "base": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/base"
+      }
     }
-  }
+  ]
 }

@@ -1,100 +1,328 @@
 {
-  "variants": {
-    "cracked=false,facing=down": {
-      "model": "mcremix:block/coil_condenser_upright"
+  "multipart": [
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "down"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright"
+      }
     },
-    "cracked=false,facing=up": {
-      "model": "mcremix:block/coil_condenser_upright"
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "up"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright"
+      }
     },
-    "cracked=false,facing=north,shape=still": {
-      "model": "mcremix:block/coil_condenser_still"
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "north",
+        "shape": "still"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_still"
+      }
     },
-    "cracked=false,facing=north,shape=upright": {
-      "model": "mcremix:block/coil_condenser_upright"
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "north",
+        "shape": "upright"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright"
+      }
     },
-    "cracked=false,facing=north,shape=basin": {
-      "model": "mcremix:block/coil_condenser_basin"
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "north",
+        "shape": "basin"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_basin"
+      }
     },
-    "cracked=false,facing=east,shape=still": {
-      "model": "mcremix:block/coil_condenser_still",
-      "y": 90
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "east",
+        "shape": "still"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_still",
+        "y": 90
+      }
     },
-    "cracked=false,facing=east,shape=upright": {
-      "model": "mcremix:block/coil_condenser_upright"
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "east",
+        "shape": "upright"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright"
+      }
     },
-    "cracked=false,facing=east,shape=basin": {
-      "model": "mcremix:block/coil_condenser_basin",
-      "y": 90
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "east",
+        "shape": "basin"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_basin",
+        "y": 90
+      }
     },
-    "cracked=false,facing=south,shape=still": {
-      "model": "mcremix:block/coil_condenser_still",
-      "y": 180
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "south",
+        "shape": "still"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_still",
+        "y": 180
+      }
     },
-    "cracked=false,facing=south,shape=upright": {
-      "model": "mcremix:block/coil_condenser_upright"
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "south",
+        "shape": "upright"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright"
+      }
     },
-    "cracked=false,facing=south,shape=basin": {
-      "model": "mcremix:block/coil_condenser_basin",
-      "y": 180
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "south",
+        "shape": "basin"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_basin",
+        "y": 180
+      }
     },
-    "cracked=false,facing=west,shape=still": {
-      "model": "mcremix:block/coil_condenser_still",
-      "y": 270
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "west",
+        "shape": "still"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_still",
+        "y": 270
+      }
     },
-    "cracked=false,facing=west,shape=upright": {
-      "model": "mcremix:block/coil_condenser_upright"
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "west",
+        "shape": "upright"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright"
+      }
     },
-    "cracked=false,facing=west,shape=basin": {
-      "model": "mcremix:block/coil_condenser_basin",
-      "y": 270
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "west",
+        "shape": "basin"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_basin",
+        "y": 270
+      }
     },
-    "cracked=true,facing=down": {
-      "model": "mcremix:block/coil_condenser_upright_cracked"
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "down"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright_cracked"
+      }
     },
-    "cracked=true,facing=up": {
-      "model": "mcremix:block/coil_condenser_upright_cracked"
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "up"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright_cracked"
+      }
     },
-    "cracked=true,facing=north,shape=still": {
-      "model": "mcremix:block/coil_condenser_still_cracked"
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "north",
+        "shape": "still"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_still_cracked"
+      }
     },
-    "cracked=true,facing=north,shape=upright": {
-      "model": "mcremix:block/coil_condenser_upright_cracked"
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "north",
+        "shape": "upright"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright_cracked"
+      }
     },
-    "cracked=true,facing=north,shape=basin": {
-      "model": "mcremix:block/coil_condenser_basin_cracked"
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "north",
+        "shape": "basin"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_basin_cracked"
+      }
     },
-    "cracked=true,facing=east,shape=still": {
-      "model": "mcremix:block/coil_condenser_still_cracked",
-      "y": 90
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "east",
+        "shape": "still"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_still_cracked",
+        "y": 90
+      }
     },
-    "cracked=true,facing=east,shape=upright": {
-      "model": "mcremix:block/coil_condenser_upright_cracked"
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "east",
+        "shape": "upright"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright_cracked"
+      }
     },
-    "cracked=true,facing=east,shape=basin": {
-      "model": "mcremix:block/coil_condenser_basin_cracked",
-      "y": 90
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "east",
+        "shape": "basin"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_basin_cracked",
+        "y": 90
+      }
     },
-    "cracked=true,facing=south,shape=still": {
-      "model": "mcremix:block/coil_condenser_still_cracked",
-      "y": 180
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "south",
+        "shape": "still"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_still_cracked",
+        "y": 180
+      }
     },
-    "cracked=true,facing=south,shape=upright": {
-      "model": "mcremix:block/coil_condenser_upright_cracked"
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "south",
+        "shape": "upright"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright_cracked"
+      }
     },
-    "cracked=true,facing=south,shape=basin": {
-      "model": "mcremix:block/coil_condenser_basin_cracked",
-      "y": 180
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "south",
+        "shape": "basin"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_basin_cracked",
+        "y": 180
+      }
     },
-    "cracked=true,facing=west,shape=still": {
-      "model": "mcremix:block/coil_condenser_still_cracked",
-      "y": 270
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "west",
+        "shape": "still"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_still_cracked",
+        "y": 270
+      }
     },
-    "cracked=true,facing=west,shape=upright": {
-      "model": "mcremix:block/coil_condenser_upright_cracked"
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "west",
+        "shape": "upright"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_upright_cracked"
+      }
     },
-    "cracked=true,facing=west,shape=basin": {
-      "model": "mcremix:block/coil_condenser_basin_cracked",
-      "y": 270
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "west",
+        "shape": "basin"
+      },
+      "apply": {
+        "model": "mcremix:block/coil_condenser_basin_cracked",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "shape": "still",
+        "facing": "north|east|south|west",
+        "bench": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/coil_condenser_still"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "bench": "true",
+            "facing": "down|up"
+          },
+          {
+            "bench": "true",
+            "shape": "upright|basin"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/coil_condenser"
+      }
+    },
+    {
+      "when": {
+        "bench": "true",
+        "base": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/base"
+      }
     }
-  }
+  ]
 }

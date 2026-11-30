@@ -3,6 +3,7 @@ package com.mcremix.registry;
 import com.mcremix.lab.CoilCondenserBlock;
 import com.mcremix.lab.CowReceiverBlock;
 import com.mcremix.lab.GlassColumnBlock;
+import com.mcremix.lab.LabBenchBlock;
 import com.mcremix.lab.HotTubeBlock;
 import com.mcremix.lab.LabGlassItem;
 import com.mcremix.lab.RoundFlaskBlock;
@@ -394,6 +395,15 @@ public class ModBlocks {
 	public static final BlockEntry<HotTubeBlock> HOT_TUBE = labGlass("hot_tube", HotTubeBlock::new);
 	public static final BlockEntry<SettlingFlaskBlock> SETTLING_FLASK = labGlass("settling_flask", SettlingFlaskBlock::new);
 	public static final BlockEntry<SeparatingFunnelBlock> SEPARATING_FUNNEL = labGlass("separating_funnel", SeparatingFunnelBlock::new);
+
+	// the bench lab glass goes into (Taran, 2026-11-30): the iron rod, on an andesite casing base
+	public static final BlockEntry<LabBenchBlock> LAB_BENCH = REGISTRATE.block("lab_bench", LabBenchBlock::new)
+		.initialProperties(() -> Blocks.IRON_BARS)
+		.properties(p -> p.mapColor(MapColor.STONE).sound(SoundType.METAL).strength(1.5f).noOcclusion()
+			.isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)
+			.isViewBlocking((state, level, pos) -> false))
+		.simpleItem()
+		.register();
 
 	private static <T extends Block> BlockEntry<T> labGlass(String name, NonNullFunction<BlockBehaviour.Properties, T> factory) {
 		return REGISTRATE.block(name, factory)

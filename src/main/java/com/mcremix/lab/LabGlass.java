@@ -73,11 +73,13 @@ public final class LabGlass {
 
 	/**
 	 * Rain falling on it, or water standing beside it. Rain falls on the top of the stack of glassware it is in, as
-	 * vanilla's rain falls: from open sky, through nothing that stops it (so not through glass), where it rains.
+	 * vanilla's rain falls: from open sky, through nothing that stops it (so not through glass), where it rains. An
+	 * empty lab bench on the stack is no roof: rain runs down its rod.
 	 */
 	public static boolean wet(Level level, BlockPos pos) {
 		BlockPos top = pos.above();
-		while (top.getY() < level.getMaxBuildHeight() && level.getBlockState(top).getBlock() instanceof LabGlassBlock)
+		while (top.getY() < level.getMaxBuildHeight() && (level.getBlockState(top).getBlock() instanceof LabGlassBlock
+			|| level.getBlockState(top).getBlock() instanceof LabBenchBlock))
 			top = top.above();
 		if (level.isRainingAt(top))
 			return true;
@@ -119,9 +121,20 @@ public final class LabGlass {
 		level.scheduleTick(pos, state.getBlock(), SHATTERS_AFTER);
 	}
 
-	/** A cracked piece gives way: the glass breaks with nothing to show for it, and what it held spills where it stood. */
+	/**
+	 * A cracked piece gives way: the glass breaks with nothing to show for it, and what it held spills where it stood.
+	 * A bench it stands in stays.
+	 */
 	public static void shatter(ServerLevel level, BlockPos pos, List<FluidStack> held) {
-		level.destroyBlock(pos, false);
+		LabGlassBlock.breakGlass(level, pos);
+		spill(level, pos, held);
+	}
+
+	/**
+	 * What broken glass held spills where it stood: liquids run out, a source for each bucket, and gases escape. Off a
+	 * lab bench left standing there, liquids run down beside it.
+	 */
+	public static void spill(ServerLevel level, BlockPos pos, List<FluidStack> held) {
 		Vec3 at = Vec3.atCenterOf(pos);
 		for (FluidStack fluid : held) {
 			if (fluid.isEmpty())
@@ -129,8 +142,20 @@ public final class LabGlass {
 			if (Chemical.isGas(fluid))
 				Gases.escape(level, at, List.of(fluid));
 			else
-				Spills.spill(level, Spills.pourSpots(level, pos, fluid.getFluid()), fluid);
+				Spills.spill(level, spillSpots(level, pos, fluid), fluid);
 		}
+	}
+
+	/** Where {@code fluid} spilt at {@code pos} runs: from {@code pos}, or, a bench standing there, from beside it. */
+	static List<BlockPos> spillSpots(Level level, BlockPos pos, FluidStack fluid) {
+		if (!(level.getBlockState(pos).getBlock() instanceof LabBenchBlock))
+			return Spills.pourSpots(level, pos, fluid.getFluid());
+		List<BlockPos> spots = new ArrayList<>();
+		for (Direction side : Direction.Plane.HORIZONTAL)
+			for (BlockPos spot : Spills.pourSpots(level, pos.relative(side), fluid.getFluid()))
+				if (!spots.contains(spot))
+					spots.add(spot);
+		return spots;
 	}
 
 	/**

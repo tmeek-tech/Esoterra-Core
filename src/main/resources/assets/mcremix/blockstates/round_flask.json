@@ -1,10 +1,37 @@
 {
-  "variants": {
-    "cracked=false": {
-      "model": "mcremix:block/round_flask"
+  "multipart": [
+    {
+      "when": {
+        "cracked": "false"
+      },
+      "apply": {
+        "model": "mcremix:block/round_flask"
+      }
     },
-    "cracked=true": {
-      "model": "mcremix:block/round_flask_cracked"
+    {
+      "when": {
+        "cracked": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/round_flask_cracked"
+      }
+    },
+    {
+      "when": {
+        "bench": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/round_flask"
+      }
+    },
+    {
+      "when": {
+        "bench": "true",
+        "base": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/base"
+      }
     }
-  }
+  ]
 }

@@ -64,14 +64,14 @@ public class CoilCondenserBlock extends LabGlassBlock implements IBE<CoilCondens
 
 	private static final Map<Direction, VoxelShape> SLOPED = new EnumMap<>(Direction.class);
 	private static final Map<Direction, VoxelShape> BESIDE_BASIN = new EnumMap<>(Direction.class);
-	/** Upright, its model never turned: the jacket and its stand's rod. */
-	private static final VoxelShape UPRIGHT = Shapes.or(Block.box(4, 0, 4, 12, 16, 12), rod(Direction.NORTH));
+	/** Upright, its model never turned: the jacket. */
+	private static final VoxelShape UPRIGHT = Block.box(4, 0, 4, 12, 16, 12);
 
 	static {
 		for (Direction side : Direction.Plane.HORIZONTAL) {
 			SLOPED.put(side, Shapes.or(rotated(side, 4, 3, 0, 12, 13, 16), rotated(side, 6, 0, 6, 10, 4, 10)));
 			// beside a basin: upright, its arm over the rim, the model drawn facing north and turned with it
-			BESIDE_BASIN.put(side, Shapes.or(Block.box(4, 0, 4, 12, 16, 12), turned(side, 6, 2, 0, 10, 5, 5), rod(side)));
+			BESIDE_BASIN.put(side, Shapes.or(Block.box(4, 0, 4, 12, 16, 12), turned(side, 6, 2, 0, 10, 5, 5)));
 		}
 	}
 
@@ -96,11 +96,14 @@ public class CoilCondenserBlock extends LabGlassBlock implements IBE<CoilCondens
 		super.createBlockStateDefinition(builder.add(FACING, SHAPE));
 	}
 
-	/** It serves the block clicked: a still head's arm, a flask or a basin. */
+	/**
+	 * It serves the block clicked: a still head's arm, a flask or a basin. Clicked onto a lab bench, it goes into the
+	 * bench standing up, serving what is under it, as the bench's face clicked is no block to serve.
+	 */
 	@Override
-	public BlockState getStateForPlacement(BlockPlaceContext context) {
+	protected BlockState placedState(BlockPlaceContext context) {
 		Direction facing = context.getClickedFace().getOpposite();
-		if (facing == Direction.UP)
+		if (facing == Direction.UP || context.replacingClickedOnBlock())
 			facing = Direction.DOWN;
 		BlockState state = defaultBlockState().setValue(FACING, facing);
 		return state.setValue(SHAPE, shapeFor(context.getLevel(), context.getClickedPos(), facing));
@@ -129,6 +132,7 @@ public class CoilCondenserBlock extends LabGlassBlock implements IBE<CoilCondens
 	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
 		BlockPos pos, BlockPos neighbourPos) {
 		Direction facing = state.getValue(FACING);
+		state = super.updateShape(state, direction, neighbour, level, pos, neighbourPos);
 		if (direction == facing)
 			return state.setValue(SHAPE, shapeFor(level, pos, facing));
 		return state;
@@ -147,7 +151,7 @@ public class CoilCondenserBlock extends LabGlassBlock implements IBE<CoilCondens
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
 		if (!held.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent())
-			return InteractionResult.PASS;
+			return lift(state, level, pos, player, hand);
 		if (!level.isClientSide)
 			LabGlass.useContainer(player, hand, condenser.tanks(), condenser.handTanks());
 		return InteractionResult.sidedSuccess(level.isClientSide);
@@ -160,7 +164,7 @@ public class CoilCondenserBlock extends LabGlassBlock implements IBE<CoilCondens
 	}
 
 	@Override
-	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+	protected VoxelShape glassShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		Direction facing = state.getValue(FACING);
 		if (facing.getAxis().isHorizontal() && state.getValue(SHAPE) == Shape.STILL)
 			return SLOPED.get(facing);
