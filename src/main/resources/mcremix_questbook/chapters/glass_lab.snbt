@@ -164,6 +164,30 @@
 		}
 		{
 			dependencies: [
+				"0066D6427AE070DE"
+			]
+			description: [
+				"Buckets only lift whole buckets, so a 300 mB cut of methanol is stuck where it fell. A flask carries any amount of one liquid, up to a bucket: take the cut out of the cow receiver, then pour it wherever it's needed."
+				""
+				"Mined lab glass keeps what's inside, mid-batch and all, and carries on where you set it down."
+			]
+			id: "43CF2295D20781AA"
+			optional: true
+			rewards: [ ]
+			subtitle: "A cut in your pocket"
+			tasks: [
+				{
+					id: "62AB3F513F0C449C"
+					item: "mcremix:flask"
+					type: "item"
+				}
+			]
+			title: "Flasks"
+			x: 5.25d
+			y: 3.5d
+		}
+		{
+			dependencies: [
 				"3120A738668C125F"
 			]
 			description: [

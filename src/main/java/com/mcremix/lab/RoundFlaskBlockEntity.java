@@ -59,9 +59,11 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
  * <b>A reflux flask</b>, with a coil condenser standing on it: what Create mixes in a heated basin, fluids only, it
  * cooks here a bucket at a time over a fire, the condenser running everything that boils back down so nothing is lost.
  * <p>
- * Either way it is lab glass ({@link LabGlass}): past Hot it cracks, and hot, it cracks when water meets it.
+ * Either way it is lab glass ({@link LabGlass}): past Hot it cracks, and hot, it cracks when water meets it. Picked up
+ * whole, it keeps what it holds and the batch it is part-way through, so set back under its still it carries on
+ * ({@link KeepsContents}).
  */
-public class RoundFlaskBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class RoundFlaskBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, KeepsContents {
 	public static final int CAPACITY = 1000;
 	public static final int MAX_COLUMNS = 3;
 	/** How long a batch cooks in a reflux flask, at Hot. */
@@ -732,6 +734,28 @@ public class RoundFlaskBlockEntity extends SmartBlockEntity implements IHaveGogg
 	@Override
 	protected void write(CompoundTag tag, boolean clientPacket) {
 		super.write(tag, clientPacket);
+		writeContents(tag, clientPacket);
+		tag.putString("Job", job.name());
+		tag.putString("Missing", missing);
+		tag.putInt("Heat", heat.ordinal());
+		tag.putInt("Vapour", vapour);
+	}
+
+	@Nullable
+	@Override
+	public CompoundTag kept() {
+		boolean holds = batchId != null || refluxId != null;
+		for (FluidStack fluid : contents())
+			holds |= !fluid.isEmpty();
+		if (!holds)
+			return null;
+		CompoundTag tag = new CompoundTag();
+		writeContents(tag, false);
+		return tag;
+	}
+
+	/** What it holds and the batch it is at, in its save's keys: saved, and what its item keeps when it goes whole. */
+	private void writeContents(CompoundTag tag, boolean clientPacket) {
 		for (int i = 0; i < 2; i++) {
 			tag.put("In" + i, in[i].writeToNBT(new CompoundTag()));
 			tag.put("Out" + i, out[i].writeToNBT(new CompoundTag()));
@@ -753,10 +777,6 @@ public class RoundFlaskBlockEntity extends SmartBlockEntity implements IHaveGogg
 			tag.putString("OwedFor", owedFor.toString());
 			tag.putIntArray("Owed", owed);
 		}
-		tag.putString("Job", job.name());
-		tag.putString("Missing", missing);
-		tag.putInt("Heat", heat.ordinal());
-		tag.putInt("Vapour", vapour);
 	}
 
 	@Override

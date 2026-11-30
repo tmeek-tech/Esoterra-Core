@@ -108,12 +108,31 @@ public class LabScenes {
 			.placeNearTarget();
 		scene.idle(100);
 
+		// flask 0, the acetone, stands on the north side now
+		scene.overlay().showControls(util.vector().blockSurface(receiver, Direction.NORTH), Pointing.DOWN, 30)
+			.rightClick().withItem(ModItems.FLASK.asStack());
+		scene.idle(10);
+		setReceiver(scene, util, receiver, 0, FluidStack.EMPTY);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("A bucket only lifts whole buckets. A flask takes a cut of any size, here 100 mB of acetone, and pours it into any glass, basin or tank")
+			.pointAt(util.vector().blockSurface(receiver, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(100);
+
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.text("What's left, here vinegar, stays in the round flask. Pipe it off, or sneak with an empty hand to tip it out, before the next batch")
 			.pointAt(util.vector().blockSurface(flask, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(100);
+
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("Mine a piece and it keeps what it holds, mid-batch and all, carrying on wherever you set it down")
+			.pointAt(util.vector().blockSurface(flask, Direction.WEST))
+			.placeNearTarget();
+		scene.idle(90);
 
 		scene.overlay().showText(100)
 			.attachKeyFrame()

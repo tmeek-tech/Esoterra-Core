@@ -141,8 +141,8 @@ public class SettlingFlaskBlockEntity extends BenchGlassBlockEntity {
 	}
 
 	@Override
-	protected void write(CompoundTag tag, boolean clientPacket) {
-		super.write(tag, clientPacket);
+	protected void writeContents(CompoundTag tag) {
+		super.writeContents(tag);
 		tag.put("Settled", settled.serializeNBT());
 	}
 
