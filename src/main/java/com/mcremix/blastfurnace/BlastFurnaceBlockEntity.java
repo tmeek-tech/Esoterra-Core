@@ -770,14 +770,23 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 
 	/**
 	 * Broken, it spills what it held: its burden, the ore it was on and its slag; its top gas goes off, and its iron runs
-	 * out and sets.
+	 * out and sets. Since 0.63.0 the rest of the hearth turns back into its bricks and casings as it comes apart, so it
+	 * all comes out of the breach, the first of its cells left open (its middle, if none is), and iron that doesn't fit
+	 * there runs out round its foot.
 	 */
 	@Override
 	public void destroy() {
 		super.destroy();
 		if (level == null || level.isClientSide || !isCore())
 			return;
-		Vec3 at = Vec3.atCenterOf(worldPosition);
+		List<BlockPos> cells = hearth().parts();
+		BlockPos breach = worldPosition;
+		for (BlockPos cell : cells)
+			if (Spills.hasRoom(level, cell)) {
+				breach = cell;
+				break;
+			}
+		Vec3 at = Vec3.atCenterOf(breach);
 		for (int slot = 0; slot < SLOTS; slot++)
 			Containers.dropItemStack(level, at.x, at.y, at.z, burden.getStackInSlot(slot));
 		Containers.dropItemStack(level, at.x, at.y, at.z, smelting);
@@ -786,9 +795,13 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 		// its top gas goes off into the air, as gas let out of a pipe does
 		if (!gas.isEmpty() && level instanceof ServerLevel server)
 			Gases.escape(server, at, List.of(gas.getFluid().copy()));
-		// the hearth is mid-removal, so its iron runs out where it stood once it has gone
+		// the hearth is mid-removal, so its iron runs out once it has come apart
 		if (!iron.isEmpty() && level instanceof ServerLevel server) {
-			List<BlockPos> spots = new ArrayList<>(hearth().parts());
+			List<BlockPos> spots = new ArrayList<>(cells);
+			for (BlockPos cell : cells.subList(0, BlastFurnaceSection.WIDTH * BlastFurnaceSection.WIDTH))
+				for (Direction side : Iterate.horizontalDirections)
+					if (!spots.contains(cell.relative(side)))
+						spots.add(cell.relative(side));
 			FluidStack spilt = iron.getFluid().copy();
 			iron.setFluid(FluidStack.EMPTY);
 			server.getServer().tell(new TickTask(server.getServer().getTickCount(),

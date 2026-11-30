@@ -7266,3 +7266,118 @@ flights had left there, the view framed the three as one, as `RocketStack` finds
 
 Known gaps: looking almost straight up from a rocket standing on the ground gives Minecraft's own view, there being no
 room under its pad; the mouse wheel doesn't zoom it.
+
+## 98. Multiblocks built a block at a time (0.63.0)
+
+Taran asked on 2026-11-30 at 15:04 UTC: "Can you make it so multiblocks are placed one block at a time and assemble into
+the multiblock when they're complete?" Two cards went out, both answered at 15:26 UTC as picked: each is built from "its
+item at the core, shell round it", and "yes, every section" of the rocket too. Built on main at 0.56.0 with 0.53.2
+(abc583d) as 0.60.0, then merged with main up to 0.62.1 (577368c) and renumbered 0.63.0, since 0.61.0 to 0.62.1 reached
+main first.
+
+**Which multiblocks.** The fourteen that one item set down whole: the Arc Furnace, the blast furnace's hearth, bosh,
+stack ring and top, the hot blast stove, and the rocket's pad, engine, kerosene, oxygen and hydrogen tanks, decoupler,
+cargo hold and nose. Vats, steel columns and batteries already join a block at a time; the Pressurizer (two blocks set
+down as a door is), the Bessemer converter (one block) and the off-roader (an entity) aren't multiblocks in this sense.
+
+**Blueprints** (`assembly/Blueprint`). What a multiblock is built from, drawn a layer at a time from the bottom, as its
+parts are numbered facing north: `@` its core, `.` a cell left open, any other letter a shell block from its legend. It
+also knows where each part goes faced each way (the multiblock's own geometry), the formed state of each part and which
+part a formed block is. The Arc Furnace (`ArcFurnaceLayout.BLUEPRINT`) is an industrial iron deck, girder posts at its
+corners up to a girder gantry, and copper casing round the vessel, its middle and the space over it open, its
+transformer at the gantry's corner. A hearth is a floor of bricks under a ring of steel casing; a bosh a ring of steel
+pipes; a stack ring bricks bound at its corners in casing; a top casing with pipes at its corners for its uptakes; a hot
+blast stove (`HotBlastStove.BLUEPRINT`) its burner at a corner of a brick plinth, five courses of steel casing and its
+cone's layer left open. A rocket section is its item in the middle of a hull filling its three by three (steel casing
+for the pad, engine and hold; titanium plating for the kerosene tank, decoupler and nose, whose cone steps in to a plate
+at its tip; aluminium casing for liquid oxygen's tank; white wool for liquid hydrogen's).
+
+**Cores** (`SectionCoreBlock`, `SectionCoreItem`, `registry/Cores`, `registry/ModAssembly`). Each multiblock's item
+keeps its id, name, recipes, quests and Ponder scenes but now sets down a core, `<name>_core`, a plain cube in its
+multiblock's own textures (`tools/gen_assembly.py`, cut 16 pixels square from the multiblock's bigger textures so the
+pixels keep their size), facing towards whoever set it down, or the way the blast furnace section under it faces. Set on
+top of a built section, anywhere on it, a section's core sits square on it (`Blueprint.snap`), as the item that set a
+whole section down did; a nose's core, a layer up in its section, goes a block over the top. As onto a chest, a core
+goes onto a cargo hold sneaking, since a hold used opens. Its item still draws the whole multiblock in miniature. A core
+is as hard as its multiblock and takes the same tool (iron for a rocket's, stone for the rest); its loot table drops its
+item, an engine's keeping crumpled legs. The formed blocks have no items and no loot tables any more; JEI's blazing heat
+list shows the engine's item for the engine.
+
+**Forming** (`Assembly`, `SectionCoreBlockEntity`). A block set down by a player or a deployer has every core within
+reach of it look, at the end of that tick, whether its multiblock is now complete, so the last block in forms it at
+once, in any order; each core also looks once a second, for blocks put in any other way (a schematicannon, a
+contraption, a command). It is complete when every shell block is in and every open cell is clear of blocks and of
+anyone standing where the formed multiblock would. It tries the way its section under it faces, then its own facing,
+then, for the Arc Furnace and the stove, whose cores are off their middles, every way, so it forms facing whichever way
+it was built. Forming sets every cell to its formed part, with a smithing-table clank and a puff from each block.
+
+**Telling what's missing** (`AssemblyGhosts`, `SectionCoreBlock.use`). While its builder holds one of its blocks, looks
+at its core or wears goggles, within 16 blocks, a core shows the blocks it still needs as see-through, breathing ghosts
+where they go (drawn as Create draws its ghosts, but by `AssemblyGhosts.Ghost`; see Checked in game), and outlines in
+red whatever stands in the way. Used with an empty hand it says what it needs ("Needs 6 Steel Casing, 2 Bricks", and how
+many cells are in the way); with nothing missing it assembles, or says to clear the space if someone stands in it.
+Goggles list the same. JEI gives each multiblock's item an info page with its bill of blocks.
+
+**Coming apart** (`Blueprint.removed`, `Blueprint.drops`). Taking any block of a formed multiblock away, by hand,
+pickaxe, drill, explosion or sneaking wrench, turns every other block of it back into what it was built from, its core
+into the core it was set down as (a crumpled engine's still crumpled), and pipes and girders join up again with what
+they stand beside. The block taken drops what was put into its place: its item from its core, a casing, brick, pipe or
+girder from its shell, as an explosion lets it, nothing by hand where its tool is needed, and into a sneaking wrencher's
+hands. Taken at a cell left open, where nothing was built (the Arc Furnace's vessel, a stove's cone, the nose's cone
+round its tip), the core comes out with it as its item, or the rest, all there, would only assemble again. Contraptions
+still carry a formed multiblock whole, and it is never taken apart while moving. What a multiblock held goes as it did
+when it broke whole: a hold's cargo and an Arc Furnace's sponge and electrodes spill, a stove's gas goes off as a cloud,
+and a broken hearth's burden, ore and slag drop out of the breach while its pig iron runs out there and sets, what
+doesn't fit (a spot holds a bucket's worth) running out round the hearth's foot.
+
+**Ponder and quests** (`ponder/Assembling`). The Arc Furnace, blast furnace intro, hot blast stove and rocket intro
+scenes now build theirs a layer at a time round the item, from its core and shell, and put the formed multiblock back in
+a puff once the last is in. The quests for the Arc Furnace, blast furnace and launch say it is built round its item.
+
+**Review.** One round over the whole change found three faults, each fixed: the rocket engine had dropped out of JEI's
+list of blazing heat sources, its formed block having no item now; a section's core went wherever it was clicked on the
+section under it, losing the old items' snap, so a rocket or furnace could be built a block off true (the new
+`aSectionsItemSetOnABuiltSectionSitsSquareOnIt` fails without the snap); and taking a multiblock apart skipped any part
+in a chunk not loaded, which could leave a formed open cell behind to drop a second core (it now loads the chunk, as
+breaking a whole one did). Left as they are: multiblocks set down whole in worlds from before (test worlds only, Taran's
+rule), what shell pipes hold the moment they form (a pipe stores nothing to speak of), and one guard for every
+multiblock while one comes apart (no formed block is taken by a neighbour's update). The first full run found two more,
+fixed before the review: a hollow Arc Furnace broken at its empty vessel assembled again at once, and is now the
+open-cell rule above; and a test wanted the dry furnace gone whole.
+
+**Tests** (`AssemblyTests` 3 new, plus rewritten ones in `ArcFurnaceTests`, `BlastFurnaceTests` and `RocketTests`):
+every one of the fourteen, laid block by block round its core, assembles at the end of that tick, and a block broken out
+of it drops what was put there once while the rest turns back into its core and shell; a core says what it still needs
+(two bricks, two casings, one cell in the way) on the action bar and through goggles, and once finished assembles when
+used; a bosh's item on a hearth's corner, an engine's on a pad's and a nose's on a hold's sit square on them, the bosh
+facing the hearth's way. An Arc Furnace assembles when its last block goes in, whichever it is and whichever way it was
+built; waits for room over its vessel and assembles within a second of it clearing; and comes apart into its deck,
+girders and casings, its electrodes and sponge spilling, broken at its vessel giving up its transformer. A blast furnace
+is stacked from sections each built round its item, each facing as the hearth does whichever way its core was set down;
+a section comes apart alone, dropping a casing for a pickaxe, its item from its core, nothing by hand and a casing into
+a wrencher's hands, a ring taken apart leaving the furnace wanting one; a mirrored hearth still comes apart as one; a
+broken hearth spills its iron, burden and slag out of the breach. A stove is built round its burner facing the way its
+shell was built and comes apart, its gas going off. Rocket sections are built round their items and stack, stone in a
+hull keeps one from assembling until a casing put in by anything but a hand lets its core find it whole; a mob where a
+nose's cone goes keeps it from assembling but not one at a top corner; a section comes apart dropping its plate or
+casing, and a hold's cargo spills; a crumpled engine taken apart keeps its crumpled core, which drops crumpled and
+builds a crumpled engine again. On the final tree, merged with main up to 0.62.1: 680 of 680 plain, 687 of 687 with
+`-Pcompanions` and 680 of 680 with `-Pquests` (174 quests); merged up to 0.62.0, 678, 685 and 678, all passing. On
+abc583d, before either merge, 671, 678 and 671 before the review; after it, the stacking test first failed only for
+clicking a cargo hold unsneaking, which opens it, as a chest does.
+
+**Checked in game.** A dev server driven over RCON and a client joined to it, 1280x720, on the tree merged with main at
+0.62.0. The fourteen cores stand as cubes in their multiblocks' own textures (the Arc Furnace's in its transformer's
+plain grey). A hearth short three casings, looked at in goggles, listed "Still to build: 3 Steel Casing", and a stone in
+a cell of an Arc Furnace was outlined in red. The ghosts of missing blocks weren't drawn at all: catnip's ghost renderer
+multiplies its alpha by the fade of Create's placement helper (`PlacementClient.getCurrentAlpha()`), which is 0 unless
+that helper's arrows are showing. `AssemblyGhosts` now draws them itself, through Create's buffers with Create's
+breathing alpha, each a little smaller than a block; after that a hearth's missing casings and an Arc Furnace's whole
+shell round its lone transformer showed where they go. The last casing put in by hand formed the hearth at once, and the
+blast furnace's Ponder scene builds its hearth round the item a layer at a time before it forms. Pictures in
+`builds/screenshots/0.63.0`.
+
+Known gaps: a schematic of a formed multiblock prints nothing in its cells (formed blocks have no items), so save one of
+the core and shell before it assembles; a shell takes only the plain block (heat-tinted titanium plating isn't taken)
+and comes back plain; the ghosts draw steel pipes and girders unjoined, and an unformed girder in Ponder stands as a
+plain pole; broken by hand, an open cell loses its core's item, as breaking the core by hand does.

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "mcremix:block/assembly/iron_8_2",
+    "north": "mcremix:block/assembly/iron_8_2",
+    "south": "mcremix:block/assembly/iron_8_2",
+    "east": "mcremix:block/assembly/iron_8_2",
+    "west": "mcremix:block/assembly/iron_8_2",
+    "up": "mcremix:block/assembly/bulkhead_24_24",
+    "down": "mcremix:block/assembly/engine_bell"
+  }
+}

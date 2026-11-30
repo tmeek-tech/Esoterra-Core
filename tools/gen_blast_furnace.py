@@ -1019,11 +1019,10 @@ FLUX = ['create:limestone', 'minecraft:calcite', 'mcremix:chalk', 'mcremix:quick
 
 
 def data():
-    # each section and the stove drops once, from whichever block is broken: the rest go with it, dropping nothing (a
-    # player's break drops from the middle of the foot, or the stove's core), so a drill or an explosion that takes one
-    # block still leaves the item
-    for name in SECTIONS + ['hot_blast_stove', 'bessemer_converter']:
-        G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), G.loot_self(name))
+    # the sections and the stove have no loot tables: since 0.63.0 a formed block drops the block built into its place,
+    # in code, and the rest turn back into what they were built from (gen_assembly.py writes their cores')
+    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'bessemer_converter.json'),
+                 G.loot_self('bessemer_converter'))
 
     steel_plate = {'tag': 'forge:plates/steel'}
     bricks = G.item('minecraft:bricks')
@@ -1219,8 +1218,8 @@ def lang():
             'Molten pig iron that _set where it spilled_. Mine it for the pig iron back: an ingot for every _90 mB_ in '
             'it.'),
         'block.mcremix.blast_furnace_hearth.tooltip.summary': (
-            'The foot of a _blast furnace_, three across. Stack on it a _bosh_, _one to four stack rings_ and a _top_: '
-            'each section set on another lines up with it.'),
+            'The foot of a _blast furnace_, three across: set it down and build round it. Stack a _bosh_, _one to four '
+            'stack rings_ and a _top_ on it the same way.'),
         'block.mcremix.blast_furnace_hearth.tooltip.condition1': 'Tapping',
         'block.mcremix.blast_furnace_hearth.tooltip.behaviour1': (
             'Molten _pig iron_ gathers in it, 18 ingots at most, and runs from the _taphole_ once something under the '
@@ -1263,7 +1262,6 @@ def lang():
         'block.mcremix.bessemer_converter.tooltip.behaviour2': (
             'Turn the shaft on its other side to _tip_ it, as a crucible tips. It pours its _steel_ first, onto molds, '
             'a crucible or the ground.'),
-        'mcremix.blast_furnace.no_room': 'No room: %s is in the way',
         'mcremix.blast_furnace.no_hearth': 'This needs a hearth under it',
         'mcremix.blast_furnace.no_air': 'Nothing burns without air',
         'mcremix.blast_furnace.no_coke': 'Charge some coke first',

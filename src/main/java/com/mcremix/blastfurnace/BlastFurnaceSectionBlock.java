@@ -1,5 +1,6 @@
 package com.mcremix.blastfurnace;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -25,7 +26,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -38,6 +38,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -45,8 +46,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.ToolActions;
 
 /**
- * A blast furnace section's blocks (0.53.0): the parts of one section three blocks across, set down whole by its item
- * ({@link BlastFurnaceSectionItem}) and broken whole. The middle of each layer draws that layer (the hearth's front and
+ * A blast furnace section's blocks (0.53.0): the parts of one section three blocks across, built block by block round
+ * its item since 0.63.0 ({@link BlastFurnaceSection#blueprint}); taking one away turns the rest back into what they
+ * were built from. The middle of each layer draws that layer (the hearth's front and
  * left too, for its runner and slag notch, which reach out past it); the rest draw nothing. Every part has the same
  * block entity, which hands on to the hearth's core whatever is asked of it ({@link BlastFurnaceBlockEntity}).
  * <p>
@@ -59,8 +61,6 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 	/** Set on the hearth's and bosh's blocks while the furnace burns, so its taphole and tuyeres glow. */
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-	/** Set while a section takes its other parts away, so they don't each do the same. */
-	private static final ThreadLocal<Boolean> REMOVING = ThreadLocal.withInitial(() -> false);
 	private static final Map<Kind, BlastFurnaceSectionBlock> BY_KIND = new ConcurrentHashMap<>();
 
 	public final Kind kind;
@@ -114,15 +114,6 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		return BlastFurnaceSection.origin(pos, part(state), facing(state));
 	}
 
-	/** The part a broken section drops from, and a wrench picks it up from: the middle of its foot. */
-	public BlockPos dropPos(BlockPos pos, BlockState state) {
-		return origin(pos, state).offset(BlastFurnaceSection.offset(BlastFurnaceSection.DRAWN, facing(state)));
-	}
-
-	public boolean isDropPart(BlockState state) {
-		return part(state) == BlastFurnaceSection.DRAWN;
-	}
-
 	/** Whether this is the hearth's core, which keeps everything the furnace holds and does its work. */
 	public boolean isCore(BlockState state) {
 		return kind == Kind.HEARTH && part(state) == BlastFurnaceSection.CORE;
@@ -149,66 +140,29 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		return state.is(this) && part(state) == part && facing(state) == facing && origin(pos, state).equals(origin);
 	}
 
-	/** Sets a whole section down with no questions asked, as a structure or a test would. */
+	/** Sets a whole section down formed, with no questions asked, as a structure or a test would. */
 	public static void build(Level level, Kind kind, BlockPos origin, Direction facing) {
-		BlastFurnaceSectionBlock block = of(kind);
-		var parts = BlastFurnaceSection.parts(kind, origin, facing);
-		for (int part = 0; part < parts.size(); part++)
-			level.setBlock(parts.get(part), block.partState(part, facing), Block.UPDATE_ALL);
+		BlastFurnaceSection.blueprint(kind).build(level, origin, facing);
 	}
 
 	// ------------------------------------------------------------------------------------------------ whole
 
 	/**
-	 * Whatever takes one part away takes the rest, which drop nothing: the section drops once, from the part that was
-	 * broken (every part's loot is the section's item), so a drill or an explosion that takes any part leaves the item,
-	 * or from the middle of its foot, broken by a player ({@link #playerWillDestroy}). Not while moving, when Create
-	 * lifts a contraption's blocks one at a time.
+	 * Taking one part away turns the rest of the section back into what it was built from, and the part taken drops
+	 * what was built into its place. Not while moving, when Create lifts a contraption's blocks one at a time.
 	 */
 	@Override
 	@SuppressWarnings("deprecation")
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-		if (!moving && !newState.is(this) && !level.isClientSide && !REMOVING.get()) {
-			BlockPos origin = origin(pos, state);
-			Direction facing = facing(state);
-			REMOVING.set(true);
-			try {
-				for (int part = 0; part < kind.parts(); part++) {
-					BlockPos at = origin.offset(BlastFurnaceSection.offset(part, facing));
-					if (!at.equals(pos) && holds(level, origin, facing, part, at))
-						level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-				}
-			} finally {
-				REMOVING.set(false);
-			}
-		}
+		BlastFurnaceSection.blueprint(kind).removed(state, level, pos, newState, moving);
 		IBE.onRemove(state, level, pos, newState);
 	}
 
-	/** Broken anywhere by a player, it drops from the middle of its foot, as if that were broken. */
+	/** What was built into its place: its item, a brick, a casing, a pipe. */
 	@Override
-	public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-		if (!level.isClientSide && !isDropPart(state)) {
-			BlockPos drop = dropPos(pos, state);
-			BlockState dropState = level.getBlockState(drop);
-			if (dropState.is(this))
-				level.destroyBlock(drop, !player.isCreative() && player.hasCorrectToolForDrops(dropState), player);
-		}
-		super.playerWillDestroy(level, pos, state, player);
-	}
-
-	/** A wrench picks up the whole section from any part, as if from the middle of its foot. */
-	@Override
-	public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
-		if (isDropPart(state))
-			return IWrenchable.super.onSneakWrenched(state, context);
-		BlockPos drop = dropPos(context.getClickedPos(), state);
-		BlockState dropState = context.getLevel().getBlockState(drop);
-		if (!dropState.is(this))
-			return InteractionResult.PASS;
-		return IWrenchable.super.onSneakWrenched(dropState, new UseOnContext(context.getLevel(), context.getPlayer(),
-			context.getHand(), context.getItemInHand(),
-			new BlockHitResult(context.getClickLocation(), context.getClickedFace(), drop, context.isInside())));
+	@SuppressWarnings("deprecation")
+	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+		return BlastFurnaceSection.blueprint(kind).drops(state, params);
 	}
 
 	@Override
@@ -219,7 +173,7 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 	@Override
 	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
 		Player player) {
-		return new ItemStack(this);
+		return BlastFurnaceSection.blueprint(kind).item();
 	}
 
 	/** Every part of a section holds on to the rest, so a contraption that takes one takes the section. */

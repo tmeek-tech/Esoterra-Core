@@ -3,6 +3,8 @@ package com.mcremix.registry;
 import static com.mcremix.McRemix.REGISTRATE;
 
 import com.mcremix.McRemix;
+import com.mcremix.assembly.SectionCoreBlock;
+import com.mcremix.assembly.SectionCoreItem;
 import com.mcremix.rocket.LaunchPadBlock;
 import com.mcremix.rocket.LaunchPadBlockEntity;
 import com.mcremix.rocket.RocketCargoBlock;
@@ -15,7 +17,9 @@ import com.mcremix.rocket.RocketNoseBlock;
 import com.mcremix.rocket.RocketNoseBlockEntity;
 import com.mcremix.rocket.RocketPartBlockEntity;
 import com.mcremix.rocket.RocketSeat;
-import com.mcremix.rocket.RocketSectionItem;
+import com.mcremix.rocket.RocketEngineCoreBlock;
+import com.mcremix.rocket.RocketSection;
+import com.mcremix.rocket.RocketSection.Kind;
 import com.mcremix.rocket.RocketTankBlock;
 import com.mcremix.rocket.RocketTankBlockEntity;
 import com.simibubi.create.api.contraption.ContraptionType;
@@ -28,6 +32,7 @@ import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.EntityEntry;
+import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
@@ -90,6 +95,43 @@ public class ModRocket {
 		() -> Blocks.COPPER_BLOCK, MapColor.COLOR_ORANGE, SoundType.COPPER)
 		.register();
 
+	/**
+	 * Each section's core, set down by the section's item before its hull is built round it (0.63.0); the items keep the
+	 * sections' names. The engine's keeps crumpled legs.
+	 */
+	public static final BlockEntry<SectionCoreBlock> LAUNCH_PAD_CORE = core(Kind.PAD, "launch_pad", LAUNCH_PAD,
+		MapColor.METAL, SoundType.NETHERITE_BLOCK);
+	public static final ItemEntry<SectionCoreItem> LAUNCH_PAD_ITEM = Cores.item("launch_pad", LAUNCH_PAD_CORE,
+		LAUNCH_PAD);
+	public static final BlockEntry<RocketEngineCoreBlock> ENGINE_CORE = Cores.core("rocket_engine",
+		p -> new RocketEngineCoreBlock(p, () -> RocketSection.blueprint(Kind.ENGINE), ROCKET_ENGINE),
+		MapColor.COLOR_ORANGE, SoundType.COPPER);
+	public static final ItemEntry<SectionCoreItem> ENGINE_ITEM = Cores.item("rocket_engine", ENGINE_CORE,
+		ROCKET_ENGINE);
+	public static final BlockEntry<SectionCoreBlock> KEROSENE_TANK_CORE = core(Kind.KEROSENE_TANK,
+		"rocket_kerosene_tank", KEROSENE_TANK, MapColor.COLOR_ORANGE, SoundType.COPPER);
+	public static final ItemEntry<SectionCoreItem> KEROSENE_TANK_ITEM = Cores.item("rocket_kerosene_tank",
+		KEROSENE_TANK_CORE, KEROSENE_TANK);
+	public static final BlockEntry<SectionCoreBlock> OXYGEN_TANK_CORE = core(Kind.OXYGEN_TANK, "rocket_oxygen_tank",
+		OXYGEN_TANK, MapColor.COLOR_ORANGE, SoundType.COPPER);
+	public static final ItemEntry<SectionCoreItem> OXYGEN_TANK_ITEM = Cores.item("rocket_oxygen_tank",
+		OXYGEN_TANK_CORE, OXYGEN_TANK);
+	public static final BlockEntry<SectionCoreBlock> HYDROGEN_TANK_CORE = core(Kind.HYDROGEN_TANK,
+		"rocket_hydrogen_tank", HYDROGEN_TANK, MapColor.TERRACOTTA_WHITE, SoundType.WOOL);
+	public static final ItemEntry<SectionCoreItem> HYDROGEN_TANK_ITEM = Cores.item("rocket_hydrogen_tank",
+		HYDROGEN_TANK_CORE, HYDROGEN_TANK);
+	public static final BlockEntry<SectionCoreBlock> DECOUPLER_CORE = core(Kind.DECOUPLER, "rocket_decoupler",
+		DECOUPLER, MapColor.METAL, SoundType.NETHERITE_BLOCK);
+	public static final ItemEntry<SectionCoreItem> DECOUPLER_ITEM = Cores.item("rocket_decoupler", DECOUPLER_CORE,
+		DECOUPLER);
+	public static final BlockEntry<SectionCoreBlock> CARGO_HOLD_CORE = core(Kind.CARGO, "rocket_cargo_hold",
+		CARGO_HOLD, MapColor.COLOR_BLUE, SoundType.NETHERITE_BLOCK);
+	public static final ItemEntry<SectionCoreItem> CARGO_HOLD_ITEM = Cores.item("rocket_cargo_hold", CARGO_HOLD_CORE,
+		CARGO_HOLD);
+	public static final BlockEntry<SectionCoreBlock> NOSE_CORE = core(Kind.NOSE, "rocket_nose", NOSE,
+		MapColor.COLOR_ORANGE, SoundType.COPPER);
+	public static final ItemEntry<SectionCoreItem> NOSE_ITEM = Cores.item("rocket_nose", NOSE_CORE, NOSE);
+
 	public static final BlockEntityEntry<LaunchPadBlockEntity> PAD_BE = REGISTRATE
 		.blockEntity("launch_pad", LaunchPadBlockEntity::new)
 		.validBlocks(LAUNCH_PAD)
@@ -148,8 +190,8 @@ public class ModRocket {
 		.register();
 
 	/**
-	 * A section, placed whole by its item: it lets light through, never smothers whoever sits in it, and no piston
-	 * moves part of it.
+	 * A section, built round its item: it lets light through, never smothers whoever sits in it, and no piston moves
+	 * part of it. It has no item of its own; its core's item is the section's.
 	 */
 	private static <B extends Block> BlockBuilder<B, ?> section(String name,
 		NonNullFunction<Block.Properties, B> factory, NonNullSupplier<Block> initial, MapColor colour, SoundType sound) {
@@ -157,9 +199,26 @@ public class ModRocket {
 			.initialProperties(initial)
 			.properties(p -> p.mapColor(colour).sound(sound).noOcclusion().requiresCorrectToolForDrops()
 				.strength(5f, 6f).pushReaction(PushReaction.BLOCK).isSuffocating((s, l, pos) -> false)
-				.isViewBlocking((s, l, pos) -> false))
-			.item(RocketSectionItem::new)
-			.build();
+				.isViewBlocking((s, l, pos) -> false));
+	}
+
+	private static BlockEntry<SectionCoreBlock> core(Kind kind, String name, NonNullSupplier<? extends Block> section,
+		MapColor colour, SoundType sound) {
+		return Cores.core(name, () -> RocketSection.blueprint(kind), section, colour, sound);
+	}
+
+	/** A section's core. */
+	public static BlockEntry<? extends SectionCoreBlock> core(Kind kind) {
+		return switch (kind) {
+			case PAD -> LAUNCH_PAD_CORE;
+			case ENGINE -> ENGINE_CORE;
+			case KEROSENE_TANK -> KEROSENE_TANK_CORE;
+			case OXYGEN_TANK -> OXYGEN_TANK_CORE;
+			case HYDROGEN_TANK -> HYDROGEN_TANK_CORE;
+			case DECOUPLER -> DECOUPLER_CORE;
+			case CARGO -> CARGO_HOLD_CORE;
+			case NOSE -> NOSE_CORE;
+		};
 	}
 
 	public static void register(IEventBus modBus) {

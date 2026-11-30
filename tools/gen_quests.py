@@ -361,8 +361,8 @@ c.q('steel_parts', 4, 0, '512 RPM', 'Fast, unbreakable and heavy', [
 c.q('blast_furnace', 2, 1, 'The Blast Furnace', 'Iron by the bucket', [
 	"Blister steel won't keep a steelworks going. A blast furnace smelts ore into molten pig iron for as long as "
 	"you feed it.",
-	"Stack it from sections: a hearth, a bosh, one to four stack rings and a top. Charge ore, coke and flux at the "
-	"top, blow air into the bosh with an Encased Fan, and light it.",
+	"Stack it from sections, each built round its item: a hearth, a bosh, one to four stack rings and a top. "
+	"Charge ore, coke and flux at the top, blow air into the bosh with an Encased Fan, and light it.",
 	"@Ponder: the blast furnace's hearth.",
 ], [look('mcremix:blast_furnace_hearth[lit=true]', 'Look at a lit Blast Furnace', 'mcremix:blast_furnace_hearth')],
 	deps=['steel', 'molten_metal:crucible'])
@@ -734,8 +734,9 @@ c.q('sponge', 3, 1, 'Titanium Sponge', 'Chlorine, then sodium', [
 	"Stir it in a vat with molten sodium for titanium sponge and salt. The salt goes round again.",
 ], [item('mcremix:titanium_sponge')], deps=['briquette', 'sodium', 'steel_furnace:blazing'])
 c.q('arc', 3, -1, 'The Arc Furnace', 'An arc over a cooled hearth', [
-	"The Arc Furnace is a Power Grid multiblock, three across and four tall, that its item sets down whole. Three "
-	"Carbon Electrodes hang from its gantry, and its arc melts nothing until enough power runs through it.",
+	"The Arc Furnace is a Power Grid multiblock, three across and four tall, built a block at a time round its "
+	"item. Three Carbon Electrodes hang from its gantry, and its arc melts nothing until enough power runs "
+	"through it.",
 	"Run dry, it overheats fast, so pipe water into its jacket. All three electrodes burn away as it works.",
 	"@Ponder: the Arc Furnace. JEI: the Arc Furnace tab.",
 ], [item('mcremix:arc_furnace')], deps=['electricity:transformer', 'cooling:water_cooler'])
@@ -1013,8 +1014,9 @@ c.q('air', 2, 1, 'Bring Air', "There's none up there", [
 	"Nothing burns there either, so bring glowstone or lamps, not torches.",
 ], [check()], deps=['liquid_air:air_column'], icon='create:copper_backtank')
 c.q('launch', 2, 0, 'To the Moon', 'Ten, nine, eight...', [
-	"Stack the engine, the tanks and the nose on the pad, fill it up, sit in and start the countdown. The rocket "
-	"climbs until the sky goes black, crosses over and comes down on its engine, over the spot it left from.",
+	"Build the engine, the tanks and the nose up from the pad, each round its item, fill it up, sit in and start "
+	"the countdown. The rocket climbs until the sky goes black, crosses over and comes down on its engine, over "
+	"the spot it left from.",
 	"Up there you fall six times slower and jump three times as high.",
 	"@Ponder: any part of the rocket.",
 ], [dimension('mcremix:moon', 'Reach the moon', 'mcremix:regolith')],

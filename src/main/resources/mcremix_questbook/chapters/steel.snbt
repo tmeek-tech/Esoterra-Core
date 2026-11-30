@@ -134,7 +134,7 @@
 			description: [
 				"Blister steel won't keep a steelworks going. A blast furnace smelts ore into molten pig iron for as long as you feed it."
 				""
-				"Stack it from sections: a hearth, a bosh, one to four stack rings and a top. Charge ore, coke and flux at the top, blow air into the bosh with an Encased Fan, and light it."
+				"Stack it from sections, each built round its item: a hearth, a bosh, one to four stack rings and a top. Charge ore, coke and flux at the top, blow air into the bosh with an Encased Fan, and light it."
 				""
 				"&7Ponder: the blast furnace's hearth.&r"
 			]

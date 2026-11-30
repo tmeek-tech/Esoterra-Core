@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "mcremix:block/arc_furnace/transformer",
+    "north": "mcremix:block/arc_furnace/transformer",
+    "south": "mcremix:block/arc_furnace/transformer",
+    "east": "mcremix:block/arc_furnace/transformer",
+    "west": "mcremix:block/arc_furnace/transformer",
+    "up": "mcremix:block/arc_furnace/transformer_top",
+    "down": "mcremix:block/arc_furnace/steel"
+  }
+}
