@@ -50,7 +50,7 @@ public class BlastFurnaceScenes {
 		Selection drive = util.select().fromTo(0, 3, 3, 2, 3, 3);
 		Vec3 taphole = util.vector().of(4.5, 2.4, 3);
 		Vec3 notch = util.vector().of(3, 2.3, 4.5);
-		Vec3 bleeder = util.vector().of(3.45, 7.9, 3.45);
+		Vec3 bleeder = util.vector().of(3.875, 7.6, 3.875);
 
 		scene.world().showSection(util.select().fromTo(3, 1, 3, 5, 2, 5), Direction.DOWN);
 		scene.idle(20);
@@ -175,7 +175,8 @@ public class BlastFurnaceScenes {
 		BlockPos stoveCore = util.grid().at(1, 1, 6);
 		Selection stoveBase = util.select().fromTo(1, 1, 5, 2, 1, 6);
 		Selection stoveCoreBlock = util.select().position(stoveCore);
-		Selection gas = util.select().fromTo(2, 1, 4, 3, 6, 4).substract(util.select().fromTo(3, 1, 4, 3, 5, 4));
+		Selection gas = util.select().fromTo(2, 1, 3, 3, 6, 3).substract(util.select().fromTo(3, 1, 3, 3, 5, 3))
+			.add(util.select().position(2, 1, 4));
 		Selection blast = util.select().fromTo(3, 1, 4, 3, 3, 5).substract(util.select().position(3, 2, 5))
 			.substract(util.select().position(3, 3, 5));
 		Selection fan = util.select().fromTo(1, 1, 7, 1, 1, 8);

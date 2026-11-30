@@ -2,41 +2,10 @@
   "multipart": [
     {
       "when": {
-        "part": "4",
-        "facing": "north"
+        "part": "4"
       },
       "apply": {
         "model": "mcremix:block/blast_furnace/top"
-      }
-    },
-    {
-      "when": {
-        "part": "4",
-        "facing": "east"
-      },
-      "apply": {
-        "model": "mcremix:block/blast_furnace/top",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "part": "4",
-        "facing": "south"
-      },
-      "apply": {
-        "model": "mcremix:block/blast_furnace/top",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "part": "4",
-        "facing": "west"
-      },
-      "apply": {
-        "model": "mcremix:block/blast_furnace/top",
-        "y": 270
       }
     },
     {
