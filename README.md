@@ -297,7 +297,7 @@ a vat gives **phenol**. CO2 comes from fermenting and from limestone fired at Se
 water, it mixes with soda ash from kelp ash into caustic soda and chalk); let loose, it sinks into low places and
 smothers what breathes there. Vinegar takes the patina off copper, poured or from a Spout. A heated basin working
 ethanol, methanol or ethylene dichloride loses a quarter as much again as vapour unless a coil condenser is fitted to
-its side.
+its side. Lab glass is nearly clear, with a thin white line along every edge of a piece so its shape shows.
 
 **The steel column.** **Steel Column Sections** join as fluid tanks do, one to three across and up to sixteen high,
 each block layer a section, over heat as a basin takes it: every block under the column hot enough for its mixture adds
