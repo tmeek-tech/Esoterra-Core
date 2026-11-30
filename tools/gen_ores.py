@@ -45,6 +45,10 @@ and lead ores (keyed on forge:ores/tin and forge:ores/lead, which these are) is 
 0.54.0 (Taran's ask: a reason to go back to the moon): armalcolite, the moon's own titanium ore, richer than ilmenite,
 in the hearts of the ilmenite beds under its dark plains (MoonTerrain.bed), so in smooth basalt alone: slender
 grey-brown laths with a bronze shine along one side. It crushes straight into rutile.
+
+0.61.1 (Taran: the ores' items "just recolored copies of existing items", to be "unique and recognizable as what they
+are"): bog iron, hematite, pyrite, galena, cassiterite, ilmenite, sphalerite, copper matte and chalcopyrite are drawn
+pixel by pixel in gen_ore_items.py; gold quartz keeps 0.52.2's drawing, as Taran asked.
 """
 import math
 import os
@@ -180,7 +184,6 @@ PAL = {
     'ilmenite': [(14, 13, 16), (30, 29, 34), (104, 104, 118), (204, 206, 220)],
     'pyrite': [(108, 92, 40), (162, 146, 74), (202, 188, 112), (236, 228, 172)],
     'sulfur': [(140, 134, 18), (200, 194, 36), (234, 230, 72), (250, 250, 156)],
-    'copper_matte': [(18, 16, 16), (38, 32, 30), (62, 52, 46), (118, 94, 78)],
     'zinc_calcine': [(104, 102, 96), (146, 144, 138), (182, 180, 174), (212, 210, 204)],
     'coal': [(34, 34, 37), (46, 46, 50), (60, 60, 65), (92, 93, 100)],
     'lazurite': [(30, 58, 142), (40, 80, 182), (58, 106, 212), (96, 140, 230)],
@@ -804,16 +807,6 @@ def kimberlite_texture(k=0):
 
 # ------------------------------------------------------------------------------------------------ items
 
-def inside(poly, x, y):
-    """Whether (x, y) is inside a convex polygon whose corners run clockwise on screen."""
-    n = len(poly)
-    for i in range(n):
-        (x0, y0), (x1, y1) = poly[i], poly[(i + 1) % n]
-        if (x1 - x0) * (y - y0) - (y1 - y0) * (x - x0) < 0:
-            return False
-    return True
-
-
 def lump_mask(rng, cx=7.5, cy=8.0, r=4.6, lobes=3):
     mask = set()
     for _ in range(lobes):
@@ -837,7 +830,26 @@ def shade_lump(img, mask, pal, rng, cx=7.5, cy=8.0, jitter=0.2):
                 px[n] = tuple(int(c * 0.45) for c in pal[0]) + (255,)
 
 
+# The ores' items are drawn pixel by pixel in gen_ore_items (0.61.1), all but gold quartz's, which keeps 0.52.2's:
+# vanilla's nether quartz in milky quartz's colour, flecked with gold (Taran asked for it kept).
+def gold_quartz_texture():
+    img = C.restyle(C.texture('minecraft:item/quartz'), PAL['quartz'][2], 1.0, None, floor=0.2)
+    px = img.load()
+    rng = random.Random(sum(map(ord, 'gold_quartz')) * 17)
+    opaque = {(x, y) for y in range(16) for x in range(16) if px[x, y][3]}
+    inner = sorted(p for p in opaque if all((p[0] + dx, p[1] + dy) in opaque
+                                            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
+    for p in rng.sample(inner, 5):
+        px[p] = PAL['gold'][rng.randint(1, 2)] + (255,)
+    return img
+
+
 def item_texture(name):
+    import gen_ore_items
+    if name in gen_ore_items.ART:
+        return gen_ore_items.texture(name)
+    if name == 'gold_quartz':
+        return gold_quartz_texture()
     rng = random.Random(sum(map(ord, name)) * 17)
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     px = img.load()
@@ -855,100 +867,6 @@ def item_texture(name):
             px[8, 8 + t] = pal[3] + (255,)
         px[6, 5] = (190, 196, 210, 255)
         return img
-    if name == 'pyrite':
-        # a brassy cube seen from above a corner: its top lightest, its left side mid, its right side dark, the sides
-        # finely striated as pyrite's faces are
-        pal = PAL['pyrite']
-        faces = (((8, 2), (14, 5), (8, 8), (2, 5)), ((2, 5), (8, 8), (8, 14), (2, 11)),
-                 ((8, 8), (14, 5), (14, 11), (8, 14)))
-        for y in range(16):
-            for x in range(16):
-                for n, poly in enumerate(faces):
-                    if inside(poly, x + 0.5, y + 0.5):
-                        px[x, y] = pal[(3, 2, 1)[n]] + (255,)
-                        break
-        # its front edge catches the light, its outline dark
-        for y in range(8, 14):
-            px[8, y] = pal[3] + (255,)
-        for (x, y) in ((4, 4), (5, 4), (6, 3)):
-            px[x, y] = (255, 250, 214, 255)
-        mask = {(x, y) for x in range(16) for y in range(16) if px[x, y][3]}
-        for (x, y) in mask:
-            for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                n = (x + d[0], y + d[1])
-                if n not in mask and 0 <= n[0] < 16 and 0 <= n[1] < 16:
-                    px[n] = (52, 42, 14, 255)
-        return img
-    if name == 'sphalerite':
-        # a resinous crystal: dark brown through, amber where the light comes through its faces, a glossy point
-        pal = PAL['sphalerite']
-        faces = (((7, 2), (12, 6), (8, 8), (3, 6)), ((3, 6), (8, 8), (8, 14), (3, 10)),
-                 ((8, 8), (12, 6), (13, 11), (8, 14)))
-        for y in range(16):
-            for x in range(16):
-                for n, poly in enumerate(faces):
-                    if inside(poly, x + 0.5, y + 0.5):
-                        px[x, y] = pal[(3, 2, 1)[n]] + (255,)
-                        break
-        for (x, y) in ((6, 4), (7, 4), (5, 5)):
-            px[x, y] = pal[4] + (255,)
-        mask = {(x, y) for x in range(16) for y in range(16) if px[x, y][3]}
-        for (x, y) in mask:
-            for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                n = (x + d[0], y + d[1])
-                if n not in mask and 0 <= n[0] < 16 and 0 <= n[1] < 16:
-                    px[n] = (30, 14, 4, 255)
-        return img
-    if name == 'cassiterite':
-        # a squat dark brown crystal: a short prism with a pyramid on top, its left facets lit, an adamantine glint
-        pal = PAL['cassiterite']
-        faces = (((8, 1), (8, 6), (3, 5)), ((3, 5), (8, 6), (8, 14), (3, 12)), ((8, 1), (13, 5), (8, 6)),
-                 ((8, 6), (13, 5), (13, 12), (8, 14)))
-        for y in range(16):
-            for x in range(16):
-                for n, poly in enumerate(faces):
-                    if inside(poly, x + 0.5, y + 0.5):
-                        px[x, y] = pal[(3, 2, 2, 1)[n]] + (255,)
-                        break
-        # the prism's front edge catches the light, and the pyramid's edges meet it
-        for y in range(6, 14):
-            px[8, y] = pal[3] + (255,)
-        for y in range(2, 6):
-            px[8, y] = pal[3] + (255,)
-        for (x, y) in ((6, 3), (7, 3), (5, 4)):
-            px[x, y] = pal[4] + (255,)
-        mask = {(x, y) for x in range(16) for y in range(16) if px[x, y][3]}
-        for (x, y) in mask:
-            for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                n = (x + d[0], y + d[1])
-                if n not in mask and 0 <= n[0] < 16 and 0 <= n[1] < 16:
-                    px[n] = (34, 24, 20, 255)
-        return img
-    if name == 'galena':
-        # a lead-grey cube seen from above a corner, as pyrite's is, bright as fresh metal, a cleavage step across its
-        # left side catching the light
-        pal = PAL['galena']
-        faces = (((8, 2), (14, 5), (8, 8), (2, 5)), ((2, 5), (8, 8), (8, 14), (2, 11)),
-                 ((8, 8), (14, 5), (14, 11), (8, 14)))
-        for y in range(16):
-            for x in range(16):
-                for n, poly in enumerate(faces):
-                    if inside(poly, x + 0.5, y + 0.5):
-                        px[x, y] = pal[(3, 2, 1)[n]] + (255,)
-                        break
-        for y in range(8, 14):
-            px[8, y] = pal[3] + (255,)
-        for x in range(3, 8):
-            px[x, 8 + (x - 3) // 2] = pal[3] + (255,)
-        for (x, y) in ((5, 4), (6, 4), (7, 3)):
-            px[x, y] = pal[4] + (255,)
-        mask = {(x, y) for x in range(16) for y in range(16) if px[x, y][3]}
-        for (x, y) in mask:
-            for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                n = (x + d[0], y + d[1])
-                if n not in mask and 0 <= n[0] < 16 and 0 <= n[1] < 16:
-                    px[n] = (40, 42, 50, 255)
-        return img
     if name == 'native_copper':
         # a branching nugget of copper
         pal = PAL['native_copper']
@@ -963,43 +881,18 @@ def item_texture(name):
         for (x, y) in list(mask)[:2]:
             px[x, y] = PAL['patina'][0] + (255,)
         return img
-    pal = {'bog_iron': PAL['bog_iron'], 'hematite': PAL['hematite_grey'], 'malachite': PAL['malachite'],
-           'chalcopyrite': PAL['chalcopyrite'], 'copper_matte': PAL['copper_matte'],
-           'zinc_calcine': PAL['zinc_calcine'], 'gold_quartz': PAL['quartz'], 'ilmenite': PAL['ilmenite'],
-           'litharge': PAL['litharge'], 'armalcolite': PAL['armalcolite_lump']}[name]
+    pal = {'malachite': PAL['malachite'], 'zinc_calcine': PAL['zinc_calcine'], 'litharge': PAL['litharge'],
+           'armalcolite': PAL['armalcolite_lump']}[name]
     mask = lump_mask(rng)
     shade_lump(img, mask, pal, rng)
     spots = sorted(mask)
-    if name == 'hematite':
-        # a red streak across the steel-grey
-        for x in range(3, 13):
-            y = 9 + round(math.sin(x * 0.6))
-            if (x, y) in mask:
-                px[x, y] = PAL['hematite_red'][2] + (255,)
-    elif name == 'malachite':
+    if name == 'malachite':
         for (x, y) in spots:
             if round(math.hypot(x - 6, y - 10) * 1.3) % 3 == 0:
                 px[x, y] = PAL['malachite'][0] + (255,)
-    elif name == 'chalcopyrite':
-        for (x, y) in rng.sample(spots, 6):
-            px[x, y] = rng.choice(PAL['tarnish']) + (255,)
-    elif name == 'copper_matte':
-        for (x, y) in rng.sample(spots, 5):
-            px[x, y] = (196, 112, 62, 255)
     elif name == 'zinc_calcine':
         for (x, y) in rng.sample(spots, 9):
             px[x, y] = PAL['zinc_calcine'][0] + (255,)
-    elif name == 'gold_quartz':
-        for (x, y) in rng.sample(spots, 6):
-            px[x, y] = PAL['gold'][rng.randint(1, 3)] + (255,)
-    elif name == 'ilmenite':
-        for y in (6, 9, 12):
-            for x in range(3, 13):
-                if (x, y) in mask and rng.random() < 0.7:
-                    px[x, y] = PAL['ilmenite'][3] + (255,)
-    elif name == 'bog_iron':
-        for (x, y) in rng.sample(spots, 6):
-            px[x, y] = PAL['bog_iron'][0] + (255,)
     elif name == 'armalcolite':
         # laths of it bundled together, their edges catching the light along the lump
         for start in ((4, 6), (5, 9), (7, 4)):
