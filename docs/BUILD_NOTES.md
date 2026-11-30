@@ -6982,7 +6982,9 @@ hand lifted a round flask out into the hand, the bench staying on its base, and 
 broken by hand left its bench and dropped nothing. A flask aimed at an empty bench's middle at first missed its thin rod
 and plate and went down on the block behind, so an empty bench now picks as a whole block (above); after that, a flask
 aimed at a bench's middle went into it, and a glass column into the upper of two stacked benches, without a base. The
-Lab Benches Ponder scene plays through with its four lines. Pictures in `builds/screenshots/0.59.0`.
+Lab Benches Ponder scene plays through with its four lines. With 0.58.0 and 0.58.1 merged in, the row and the still were
+looked at again: glass in benches shows 0.58.1's white lines, the rod and clamp beside it. Pictures in
+`builds/screenshots/0.59.0`.
 
 Known gaps: liquids in glass broken by a drill or an explosion are lost rather than spilled (a player's break and a
 crack spill them); the glass recipes keep their iron nugget, though the rod is now the bench's; seen from below, a
