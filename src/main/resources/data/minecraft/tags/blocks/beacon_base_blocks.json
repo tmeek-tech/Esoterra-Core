@@ -7,8 +7,8 @@
     "mcremix:exposed_steel_block",
     "mcremix:waxed_steel_block",
     "mcremix:waxed_exposed_steel_block",
-    "mcremix:weathered_titanium_block",
-    "mcremix:waxed_titanium_block",
-    "mcremix:waxed_weathered_titanium_block"
+    "mcremix:gold_tinted_titanium_block",
+    "mcremix:purple_tinted_titanium_block",
+    "mcremix:blue_tinted_titanium_block"
   ]
 }

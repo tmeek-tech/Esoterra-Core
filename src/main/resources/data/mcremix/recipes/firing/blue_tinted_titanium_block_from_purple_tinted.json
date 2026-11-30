@@ -1,0 +1,11 @@
+{
+  "type": "mcremix:firing",
+  "ingredient": {
+    "item": "mcremix:purple_tinted_titanium_block"
+  },
+  "result": {
+    "item": "mcremix:blue_tinted_titanium_block"
+  },
+  "heat": "blazing",
+  "time": 400
+}

@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "mcremix:waxed_weathered_titanium_block"
+          "name": "mcremix:gold_tinted_titanium_block"
         }
       ],
       "conditions": [
