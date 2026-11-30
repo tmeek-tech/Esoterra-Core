@@ -18,15 +18,15 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.phys.AABB;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -122,10 +122,11 @@ public class RocketRecipeTests {
 	}
 
 	/**
-	 * Lays {@code recipe} out on Mechanical Crafters standing in a wall facing north, its bottom row at {@code base}
-	 * (the west end of it) and {@code z}: a crafter wherever the pattern has an item, each holding it, and every one
-	 * passing its item on towards the middle of the bottom, whose crafter puts out the section below it. Returns the
-	 * last crafter.
+	 * Lays {@code recipe} out on Mechanical Crafters standing in a wall facing north, its bottom row's west end at
+	 * {@code x0}, {@code y0} and {@code z}: a crafter wherever the pattern has an item, every one passing its item on
+	 * towards the middle of the bottom, whose crafter puts the section into a chest under it. Returns the last crafter.
+	 * (With nothing under it, the last crafter drops the section out of its face with a random push, which can carry it
+	 * a block and a half or off the platform's edge.)
 	 */
 	static BlockPos layOut(GameTestHelper h, MechanicalCraftingRecipe recipe, int x0, int y0, int z) {
 		int wide = recipe.getWidth(), tall = recipe.getHeight();
@@ -138,6 +139,8 @@ public class RocketRecipeTests {
 		int rootC = wide / 2, rootR = tall - 1;
 		while (!cell[rootR][rootC])
 			rootR--;
+		BlockPos root = p(x0 + rootC, y0 + tall - 1 - rootR, z);
+		h.setBlock(root.below(), Blocks.CHEST);
 		Direction[][] to = new Direction[tall][wide];
 		to[rootR][rootC] = Direction.DOWN;
 		ArrayDeque<int[]> queue = new ArrayDeque<>();
@@ -161,14 +164,15 @@ public class RocketRecipeTests {
 				BlockPos at = p(x0 + c, y0 + tall - 1 - r, z);
 				h.setBlock(at, BreadTests.crafter(to[r][c]));
 			}
-		// powered from the west, a cogwheel beside the lowest crafter of the first column, a motor behind it
+		// powered from the west, a cogwheel beside the lowest crafter of the first column, a motor behind it, at brass's
+		// top speed: a crafter spun faster grinds and breaks within a few seconds, perhaps before the section is made
 		int powerR = tall - 1;
 		while (!cell[powerR][0])
 			powerR--;
 		BlockPos cog = p(x0 - 1, y0 + tall - 1 - powerR, z);
 		h.setBlock(cog, AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
-		GT.motor(h, cog.south(), Direction.NORTH, 256);
-		return p(x0 + rootC, y0 + tall - 1 - rootR, z);
+		GT.motor(h, cog.south(), Direction.NORTH, 96);
+		return root;
 	}
 
 	/** Fills every crafter {@link #layOut} laid out with the first item its slot of {@code recipe} takes. */
@@ -190,7 +194,7 @@ public class RocketRecipeTests {
 	/**
 	 * Every section comes off a wall of real Mechanical Crafters laid out as its recipe is drawn, gaps at its edges and
 	 * all (the engine's bell mouth, the tanks' and nose's rounded corners): seven walls side by side, filled and
-	 * turning, each putting out its section.
+	 * turning, each putting its section into the chest under it.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 1200)
 	public static void everySectionComesOffAWallOfCrafters(GameTestHelper h) {
@@ -215,9 +219,11 @@ public class RocketRecipeTests {
 			})
 			.thenWaitUntil(() -> last.forEach((name, root) -> {
 				Item section = item(name);
-				int made = h.getLevel().getEntitiesOfClass(ItemEntity.class,
-					new AABB(h.absolutePos(root)).inflate(3, 3, 0.9), e -> e.getItem().is(section)).stream()
-					.mapToInt(e -> e.getItem().getCount()).sum();
+				Container chest = (Container) h.getBlockEntity(root.below());
+				int made = 0;
+				for (int slot = 0; slot < chest.getContainerSize(); slot++)
+					if (chest.getItem(slot).is(section))
+						made += chest.getItem(slot).getCount();
 				h.assertTrue(made == 1, "waiting for the crafters to put out the " + name + " (" + made + " so far)");
 			}))
 			.thenSucceed();
