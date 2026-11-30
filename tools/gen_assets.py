@@ -9173,32 +9173,32 @@ LAB_POWDERS = {
 
 
 def lab_glass_texture(seed, cracked=False):
-    """Clear lab glass: barely there, a cool tint, bright along its top and left edges where it catches the light and
-    a faint streak of reflection across it. Kept thin (Taran, 2026-11-29: more see-through) so a flask reads as
-    glass with what is in it showing, not as a milky box. Cracked, white fractures run out from a point near the
-    middle."""
-    rnd = random.Random(seed)
+    """Clear lab glass: barely there, a cool tint, inside a white line round all four edges, a touch brighter along
+    the top and left where it catches the light. Kept thin (Taran, 2026-11-29: more see-through) so a flask reads as
+    glass with what is in it showing, not as a milky box; the lines (Taran, 2026-11-30: "white lines around glassware
+    to highlight its shape") are what show its shape. glass_frames lays the lines along each face's edges, taking
+    the texture's corners, and its middle where a face runs on without an edge, so a face shows those parts only.
+    Cracked, white fractures run in from each corner and out from the middle, so any face shows some."""
     img = Image.new('RGBA', (16, 16))
     for y in range(16):
         for x in range(16):
             col, a = (0xDC, 0xEC, 0xF4), 18
             if x == 0 or y == 0:
-                col, a = (0xFF, 0xFF, 0xFF), 104
+                col, a = (0xFF, 0xFF, 0xFF), 150
             elif x == 15 or y == 15:
-                col, a = (0xB8, 0xCA, 0xD6), 62
-            elif abs(x + y - 9) < 1.1 or abs(x + y - 12) < 0.6:
-                col, a = (0xF4, 0xFA, 0xFF), 50
+                col, a = (0xFF, 0xFF, 0xFF), 115
             img.putpixel((x, y), col + (a,))
     if cracked:
-        cx, cy = 7 + rnd.uniform(-1, 1), 8 + rnd.uniform(-1, 1)
-        for k in range(7):
-            angle = 2 * math.pi * k / 7 + rnd.uniform(-0.3, 0.3)
-            x, y = cx, cy
-            for _ in range(rnd.randint(5, 9)):
-                angle += rnd.uniform(-0.45, 0.45)
-                x, y = x + math.cos(angle), y + math.sin(angle)
-                if 0 <= x < 16 and 0 <= y < 16:
+        rnd = random.Random(seed)
+        starts = [(1.5, 1.5, 45), (14.5, 1.5, 135), (1.5, 14.5, -45), (14.5, 14.5, -135)]
+        starts += [(8 + rnd.uniform(-1, 1), 8 + rnd.uniform(-1, 1), a) for a in (20, 110, 200, 290)]
+        for x, y, angle in starts:
+            angle = math.radians(angle + rnd.uniform(-15, 15))
+            for _ in range(rnd.randint(4, 6)):
+                if 1 <= x < 15 and 1 <= y < 15:
                     img.putpixel((int(x), int(y)), (0xFF, 0xFF, 0xFF, 225))
+                angle += rnd.uniform(-0.5, 0.5)
+                x, y = x + math.cos(angle), y + math.sin(angle)
     return img
 
 
@@ -9335,7 +9335,7 @@ def lab_models():
                               lab_box([5, 13, 5], [11, 14, 11], g),
                               lab_box([7.5, 0, 7.5], [8.5, 4, 8.5], g), lab_box([6, 1.5, 7.5], [10, 2.5, 8.5], '#stand'),
                               lab_box([6.5, 14, 6.5], [9.5, 16, 9.5], '#stand')]
-    return {name: drop_hidden_faces(elements) for name, elements in m.items()}
+    return {name: glass_frames(drop_hidden_faces(elements)) for name, elements in m.items()}
 
 
 def drop_hidden_faces(elements):
@@ -9368,6 +9368,152 @@ def drop_hidden_faces(elements):
         if faces:
             out.append(dict(e, faces=faces))
     return out
+
+
+# for each direction: the axis a face looks along, whether it is the box's far side on it, and the axes its texture's
+# columns and rows run along, each with whether they run against the axis (as Minecraft works out a face's UV when the
+# model names none: north faces read right to left in x, every side top to bottom in y, and so on)
+FACE_AXES = {
+    'down': (1, False, 0, False, 2, True),
+    'up': (1, True, 0, False, 2, False),
+    'north': (2, False, 0, True, 1, True),
+    'south': (2, True, 0, False, 1, True),
+    'west': (0, False, 2, False, 1, True),
+    'east': (0, True, 2, True, 1, True),
+}
+
+
+def glass_frames(elements, glass=('#glass',)):
+    """Lays lab glass's white lines along the edges of the glass's shape (Taran, 2026-11-30: "white lines around
+    glassware to highlight its shape"). A face that names no UV shows the part of the texture its place on the block
+    covers, so a small box's faces seldom reach the lines round the texture's edge, and a piece of glass showed almost
+    no edges. Here the glass faces lying in each plane are taken together, less what other boxes cover, and cut into
+    pieces whose UVs are chosen edge by edge: a piece whose edge is an edge of the glass takes the texture's line
+    there, a piece whose edge runs on into more glass takes none, so every edge of the shape gets a line one pixel
+    wide, however big its face, and the seams between a piece's boxes get none.
+
+    Where a box stands on a face (the neck on a flask's shoulder), the face is cut away under it with no line round
+    the hole: the box's own sides draw the crease, once. Where glass runs into other glass (the receiver's arms into
+    its hub), each draws the line where it goes in. What isn't glass (the stand's iron, the coil, a cork) covers glass
+    without lines of its own being drawn round it. Turned boxes are framed each on its own. The lines are white on
+    every side, unshaded, as a highlight is; each piece is a flat element with one face."""
+
+    def size(e):
+        return math.prod(e['to'][n] - e['from'][n] for n in range(3))
+
+    out = []
+    groups = {}
+    for i, e in enumerate(elements):
+        rest = {d: f for d, f in e['faces'].items() if f['texture'] not in glass}
+        if rest:
+            out.append(dict(e, faces=rest))
+        for d, f in e['faces'].items():
+            if f['texture'] in glass:
+                k, far, ua, _, va, _ = FACE_AXES[d]
+                plane = e['to'][k] if far else e['from'][k]
+                groups.setdefault((d, plane, f['texture'], i if 'rotation' in e else None), []).append(
+                    (e['from'][ua], e['from'][va], e['to'][ua], e['to'][va], size(e)))
+    still = [e for e in elements if 'rotation' not in e]
+
+    def inside(r, a, b):
+        return r[0] < a < r[2] and r[1] < b < r[3]
+
+    for (d, plane, tex, turned), rects in groups.items():
+        k, far, ua, uflip, va, vflip = FACE_AXES[d]
+        rests, cuts = [], []  # boxes covering the face drawn round by others, and glass it runs into
+        for o in still if turned is None else []:
+            lo, hi = o['from'][k], o['to'][k]
+            r = (o['from'][ua], o['from'][va], o['to'][ua], o['to'][va], size(o))
+            if lo < plane < hi and any(f['texture'] in glass for f in o['faces'].values()):
+                cuts.append(r)
+            elif lo < plane < hi or lo < hi and plane == (lo if far else hi):
+                rests.append(r)
+        lo_a, lo_b = min(r[0] for r in rects), min(r[1] for r in rects)
+        hi_a, hi_b = max(r[2] for r in rects), max(r[3] for r in rects)
+        grid_a = sorted({round(v, 4) for r in rects + rests + cuts for v in (r[0], r[2]) if lo_a <= v <= hi_a})
+        grid_b = sorted({round(v, 4) for r in rects + rests + cuts for v in (r[1], r[3]) if lo_b <= v <= hi_b})
+
+        def state(i, j):
+            """A cell of the plane: 'glass' where a face shows, 'none' off the faces' edge, 'hole' under something
+            that draws the crease itself, 'cut' where the face runs into glass at least as big as its own box, so the
+            smaller of two draws where they meet (a collar round the glass column, not the column)."""
+            if not (0 <= i < len(grid_a) - 1 and 0 <= j < len(grid_b) - 1):
+                return 'none'
+            a, b = (grid_a[i] + grid_a[i + 1]) / 2, (grid_b[j] + grid_b[j + 1]) / 2
+            own = [r[4] for r in rects if inside(r, a, b)]
+            if not own:
+                return 'none'
+            if any(inside(r, a, b) and r[4] >= min(own) for r in cuts):
+                return 'cut'
+            return 'hole' if any(inside(r, a, b) for r in rests + cuts) else 'glass'
+
+        def line(i, j):
+            return state(i, j) in ('none', 'cut')
+
+        # the glass cells, run together along a where their lines across b agree, then across b where runs match
+        runs = []
+        for j in range(len(grid_b) - 1):
+            i = 0
+            while i < len(grid_a) - 1:
+                if state(i, j) != 'glass':
+                    i += 1
+                    continue
+                across, first = (line(i, j - 1), line(i, j + 1)), i
+                while i + 2 < len(grid_a) and state(i + 1, j) == 'glass' \
+                        and (line(i + 1, j - 1), line(i + 1, j + 1)) == across:
+                    i += 1
+                runs.append([grid_a[first], grid_b[j], grid_a[i + 1], grid_b[j + 1],
+                             line(first - 1, j), line(i + 1, j), *across])
+                i += 1
+        merged = []
+        for r in runs:
+            below = next((m for m in merged if m[0] == r[0] and m[2] == r[2] and m[3] == r[1]
+                          and m[4:6] == r[4:6] and not m[7] and not r[6]), None)
+            if below:
+                below[3], below[7] = r[3], r[7]
+            else:
+                merged.append(r)
+        for a0, b0, a1, b1, line_a0, line_a1, line_b0, line_b1 in merged:
+            for pa0, pa1, pla0, pla1 in frame_spans(a0, a1, line_a0, line_a1):
+                for pb0, pb1, plb0, plb1 in frame_spans(b0, b1, line_b0, line_b1):
+                    u0, u1 = frame_uv(pa1 - pa0, pla0, pla1, uflip)
+                    v0, v1 = frame_uv(pb1 - pb0, plb0, plb1, vflip)
+                    frm, to = [0, 0, 0], [0, 0, 0]
+                    frm[k] = to[k] = plane
+                    frm[ua], to[ua], frm[va], to[va] = pa0, pa1, pb0, pb1
+                    piece = {'from': [tidy(x) for x in frm], 'to': [tidy(x) for x in to], 'shade': False,
+                             'faces': {d: {'texture': tex, 'uv': [tidy(u0), tidy(v0), tidy(u1), tidy(v1)]}}}
+                    if turned is not None:
+                        piece['rotation'] = elements[turned]['rotation']
+                    out.append(piece)
+    return out
+
+
+def frame_spans(lo, hi, line_lo, line_hi):
+    """Cuts a stretch of glass so that each part takes at most one of the texture's lines, at the end it is wanted:
+    halves for a stretch with a line at both ends, and halves again until each part fits in the texture without
+    reaching a line it shouldn't."""
+    mid = (lo + hi) / 2
+    if line_lo and line_hi or hi - lo > (15 if line_lo or line_hi else 14):
+        return frame_spans(lo, mid, line_lo, False) + frame_spans(mid, hi, False, line_hi)
+    return [(lo, hi, line_lo, line_hi)]
+
+
+def frame_uv(width, line_lo, line_hi, against):
+    """The texture's columns (or rows) for a part `width` wide: from its left edge for a line on the part's left,
+    from its right edge for one on its right, from the middle for none. On an axis the texture runs against, the
+    part's low end is the texture's right."""
+    left, right = (line_hi, line_lo) if against else (line_lo, line_hi)
+    if left:
+        return 0, width
+    if right:
+        return 16 - width, 16
+    return 8 - width / 2, 8 + width / 2
+
+
+def tidy(x):
+    x = round(x, 4)
+    return int(x) if x == int(x) else x
 
 
 def lab_glass_loot(name):
