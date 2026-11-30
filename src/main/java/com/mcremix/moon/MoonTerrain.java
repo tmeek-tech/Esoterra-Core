@@ -250,13 +250,26 @@ public final class MoonTerrain {
 
 	// ---------------------------------------------------------------------------------------------- ilmenite
 
-	/** Whether the basalt at this depth under the plains is a bed of ilmenite: lenses a few blocks down. */
-	public boolean ilmenite(int x, int y, int z, int depth) {
+	/** Over this, the basalt under the plains is ilmenite: lenses a few blocks down. */
+	public static final double ILMENITE = 0.34;
+	/** And over this, armalcolite (0.54.0): the hearts of the lenses, about a fifth of each. */
+	public static final double ARMALCOLITE = 0.6;
+
+	/**
+	 * How far into a bed of titanium ore the basalt at this depth under the plains is: over {@link #ILMENITE} it is
+	 * ilmenite, over {@link #ARMALCOLITE} armalcolite, and outside the beds' depths -1.
+	 */
+	public double bed(int x, int y, int z, int depth) {
 		if (depth < 3 || depth > 12)
-			return false;
+			return -1;
 		double band = 1 - Math.abs(depth - 7) / 5.5;
 		double lens = Hash.noise(seed ^ 0x11E1L, x, y * 2.2, z, 9) + 0.35 * Hash.noise(seed ^ 0x11E2L, x, y, z, 3.5);
-		return lens * band > 0.34;
+		return lens * band;
+	}
+
+	/** Whether the basalt at this depth under the plains is a bed of ilmenite, or armalcolite at its heart. */
+	public boolean ilmenite(int x, int y, int z, int depth) {
+		return bed(x, y, z, depth) > ILMENITE;
 	}
 
 	/** A number in [0, 1) for one block, for scattering. */

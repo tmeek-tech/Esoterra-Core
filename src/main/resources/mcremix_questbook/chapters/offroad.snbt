@@ -123,6 +123,31 @@
 		}
 		{
 			dependencies: [
+				"3507B28343425139"
+				"572A092DC2C0A9B6"
+			]
+			description: [
+				"A supercharged V8 in place of the diesel: quicker off the line, about 160 km/h flat out, and thirstier. It runs on gasoline or, weaker, naphtha."
+				""
+				"Its blower sticks up through the hood, so everyone knows."
+			]
+			id: "6B29E0FC605B5C9F"
+			optional: true
+			rewards: [ ]
+			subtitle: "A blower through the hood"
+			tasks: [
+				{
+					id: "5B863E56CAB843F6"
+					item: "mcremix:offroader_gasoline_engine"
+					type: "item"
+				}
+			]
+			title: "Off-Roader V8"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
 				"36D4E952BA3CE9EC"
 			]
 			description: [

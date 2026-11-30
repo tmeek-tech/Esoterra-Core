@@ -3,6 +3,7 @@ package com.mcremix.car.physics;
 /**
  * The off-roader's numbers (0.48.0), as a lifted, open-topped four-by-four with a turbo diesel is built; in 0.50.1 on
  * tyres two blocks tall (Taran: big enough that rolling up blocky hills doesn't look jarring), set wide to stay up.
+ * Since 0.55.0 its engine is either of two ({@link EngineSpec}), each with its own numbers.
  * Lengths are metres (a block is a metre), masses kilograms, forces newtons, torques newton-metres.
  * <p>
  * The body frame has its origin in the middle of the car, where its centre of mass was until 0.53.3, +x to the car's
@@ -14,7 +15,7 @@ public final class CarSpec {
 	public static final CarSpec OFF_ROADER = new CarSpec();
 
 	// ---------------------------------------------------------------- the body
-	/** Empty, with a full tank. Each rider adds {@link #RIDER_MASS}. */
+	/** Empty, with a full tank and the diesel engine ({@link EngineSpec#mass}). Each rider adds {@link #RIDER_MASS}. */
 	public final double mass = 2400;
 	public static final double RIDER_MASS = 80;
 	/**
@@ -93,30 +94,19 @@ public final class CarSpec {
 	 */
 	public final double edgeGrip = 1.3;
 
-	// ---------------------------------------------------------------- the engine and gearbox
-	public final double idleRpm = 750, stallRpm = 2000, redlineRpm = 4300;
+	// ---------------------------------------------------------------- the gearbox
 	/**
-	 * Torque at full throttle, Nm, at each rpm in {@link #torqueRpm}: in 0.53.3 (Taran: "make offroaders faster") a
-	 * bigger turbo's, the same as before to 1,700 rpm, where it climbs and crawls, and above it a peak a third higher
-	 * (820 Nm, from 620), held further up the revs.
+	 * Forward gears, reverse and the driveline's efficiency; the final drive is matched to the engine fitted
+	 * ({@link EngineSpec}), as are its speeds, torque, shift points and top speed.
 	 */
-	public final double[] torqueRpm = { 0, 700, 1000, 1400, 1700, 2600, 3200, 3800, 4200, 4500 };
-	public final double[] torqueNm = { 205, 285, 395, 555, 640, 760, 820, 760, 660, 520 };
-	/** The engine's own inertia, flywheel and crank. */
-	public final double engineInertia = 0.3;
-	/** Forward gears, reverse, the final drive and the driveline's efficiency. */
 	public final double[] gears = { 3.5, 2.2, 1.5, 1.12, 0.85 };
-	public final double reverseGear = 3.4, finalDrive = 9.1, efficiency = 0.88;
+	public final double reverseGear = 3.4, efficiency = 0.88;
 	/** The torque converter's torque ratio at stall, falling to 1 at {@link #couplingRatio} turbine over pump speed. */
 	public final double stallTorqueRatio = 1.8, couplingRatio = 0.85;
-	/**
-	 * Road speeds (km/h) to shift up from each gear, lightly and at full throttle; down {@link #shiftGap} below. Since
-	 * 0.53.3 it holds each gear to its strongest revs, near 3,300 rpm.
-	 */
-	public final double[] shiftLight = { 18, 34, 52, 72 }, shiftFull = { 38, 64, 94, 122 };
+	/** How far below its shift point up (km/h) it shifts back down, and how long a shift takes, s. */
 	public final double shiftGap = 10, shiftTime = 0.3;
-	/** Top speed (m/s) forward, held by the governor (since 0.53.3 about 140 km/h, up from 102), and in reverse. */
-	public final double topSpeed = 40, reverseTopSpeed = 7;
+	/** Top speed (m/s) in reverse; forward it is the engine's. */
+	public final double reverseTopSpeed = 7;
 	/** Limited-slip coupling across each axle and between them, Nm per rad/s of difference. */
 	public final double limitedSlip = 160;
 
@@ -128,8 +118,8 @@ public final class CarSpec {
 	public final double steerRate = 2.6, steerReturn = 4.5;
 
 	// ---------------------------------------------------------------- fuel and water
-	/** mB of diesel the tank holds, and mB burnt a second idling and for each kW made. */
-	public final double tank = 2000, idleBurn = 0.01, burnPerKw = 0.0028;
+	/** mB of fuel the tank holds; what the engine burns is its own ({@link EngineSpec}). */
+	public final double tank = 2000;
 	/** The engine's air intake, body frame: under water it stalls. */
 	public final double intakeY = 0.55, intakeZ = 1.45;
 	/** How much of the water it displaces holds it up: an open car fills. */
@@ -151,22 +141,5 @@ public final class CarSpec {
 	/** How high the body frame's origin stands over flat ground at rest. */
 	public double restHeight() {
 		return wheelRadius - (hardpointY - (travel - restCompression));
-	}
-
-	/** Torque at full throttle at {@code rpm}. */
-	public double torque(double rpm) {
-		if (rpm <= torqueRpm[0])
-			return torqueNm[0];
-		for (int i = 1; i < torqueRpm.length; i++)
-			if (rpm <= torqueRpm[i]) {
-				double t = (rpm - torqueRpm[i - 1]) / (torqueRpm[i] - torqueRpm[i - 1]);
-				return torqueNm[i - 1] + (torqueNm[i] - torqueNm[i - 1]) * t;
-			}
-		return torqueNm[torqueNm.length - 1];
-	}
-
-	/** The engine's own drag, Nm, at {@code rpm}: what slows the car with the throttle shut. */
-	public double engineDrag(double rpm) {
-		return 18 + 0.01 * rpm + 3e-6 * rpm * rpm;
 	}
 }

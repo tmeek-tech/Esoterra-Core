@@ -21,7 +21,7 @@ public class CarPonderPlugin implements PonderPlugin {
 	@Override
 	public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
 		PonderSceneRegistrationHelper<ItemProviderEntry<?>> entries = helper.withKeyFunction(RegistryEntry::getId);
-		entries.forComponents(ModCar.CHASSIS, ModCar.WHEEL, ModCar.ENGINE, ModCar.BODY)
+		entries.forComponents(ModCar.CHASSIS, ModCar.WHEEL, ModCar.ENGINE, ModCar.GASOLINE_ENGINE, ModCar.BODY)
 			.addStoryBoard("offroader/build", CarScenes::build);
 		entries.forComponents(ModCar.TREE_TAP, ModFluids.chemical(Chemical.LATEX).bucket(), ModCar.RAW_RUBBER)
 			.addStoryBoard("tree_tap/intro", CarScenes::treeTap);

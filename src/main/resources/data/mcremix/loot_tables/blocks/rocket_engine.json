@@ -7,7 +7,25 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "mcremix:rocket_engine"
+          "name": "mcremix:rocket_engine",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "mcremix:rocket_engine",
+              "properties": [
+                "crumpled"
+              ],
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "mcremix:rocket_engine",
+                  "properties": {
+                    "crumpled": "true"
+                  }
+                }
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

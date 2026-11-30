@@ -641,7 +641,7 @@ def lang():
         'mcremix.jei.diesel_engine.piped': 'Piped into its back or bottom, or poured in',
         'mcremix.jei.diesel_engine.speed': '%s RPM',
         'mcremix.jei.diesel_engine.capacity': '%s su',
-        'mcremix.jei.diesel_engine.burns': '%s mB a tick: %ss a bucket',
+        'mcremix.jei.diesel_engine.burns': '%s mB/t: %ss a bucket',
         'mcremix.jei.diesel_engine.crank': 'Crank it to start',
         # the steel flywheel
         'block.mcremix.steel_flywheel': 'Steel Flywheel',

@@ -829,6 +829,17 @@ c.q('cracking', 2, -1, 'Cracking Naphtha', 'More ethylene', [
 	"gas burns {Blazing}.",
 ], [check()], deps=['cuts', 'steel_furnace:steam', 'steel_furnace:flow'], icon='mcremix:naphtha_bucket',
 	optional=True)
+c.q('reforming', 3, -1, 'Reforming Naphtha', 'Gasoline over alumina', [
+	"Lay alumina in a Steel Furnace's chamber and naphtha reforms at {Hot} into gasoline, giving off hydrogen. "
+	"No steam needed. A hot tube does it too, a little at a time.",
+	"@Ponder: the Steel Furnace, naphtha or gasoline.",
+], [item('mcremix:gasoline_bucket')], deps=['cuts', 'aluminium:alumina', 'steel_furnace:steel_furnace'])
+c.q('gasoline_engine', 3, 0, 'The Gasoline Engine', 'Redstone is its key', [
+	"A little air-cooled twin with a fan for a flywheel: twice the diesel's speed at half its strength. A redstone "
+	"signal starts it and keeps it going; cut the signal and it stops.",
+	"Stall it with the signal on and it tries again by itself. No crank, no sore arm.",
+	"@JEI: the Gasoline Engine tab. Ponder: the gasoline engine.",
+], [item('mcremix:gasoline_engine')], deps=['reforming'])
 c.q('wax', 2, 1, 'Paraffin Wax', 'Heavy oil, settled', [
 	"Heavy oil settles into paraffin wax and fuel oil. Wax waxes anything honeycomb does, so the bees can take a "
 	"break, and it makes candles.",
@@ -1008,10 +1019,40 @@ c.q('rock', 3, -1, 'Moon Rock', 'Bright highlands, dark plains', [
 	"water.",
 ], [item('mcremix:cobbled_anorthosite')], deps=['launch'])
 c.q('home', 3, 1, 'The Way Home', 'A quarter of the way out', [
-	"The rocket lands whole, so going home is the same again: sit in and count down. Nothing on the moon makes "
-	"kerosene, so the fuel home rides out in the tanks.",
+	"Going home is the same again: sit in and count down. Nothing on the moon makes kerosene, so the fuel home "
+	"rides out in the tanks. Hydrogen kept for the trip boils off while you look around, so don't dawdle.",
 	"It comes down where it left from, back on its pad if nothing's been built there since.",
 ], [dimension('minecraft:overworld', 'Get back to Earth', 'minecraft:grass_block')], deps=['launch'])
+# the rocket's upgrades (0.54.0): stages, liquid hydrogen, a landing to fly, and what the moon gives back
+c.q('stages', 3, 0, 'Staging', 'Leave the empties behind', [
+	"A Decoupler splits a rocket into stages, each with its own engine and tanks. The bottom one burns first; "
+	"run dry, it drops away for good and the next engine lights.",
+	"What it sheds, the rest no longer lifts, so a tall rocket carries more cargo, not just more fuel.",
+	"@Ponder: the Rocket Decoupler.",
+], [item('mcremix:rocket_decoupler')], deps=['launch'])
+c.q('hydrogen', 4, 0, 'Liquid Hydrogen', 'Light, bulky, leaky', [
+	"Squeezed and chilled, hydrogen liquefies in the Expansion Valve as oxygen does, but only with liquid nitrogen "
+	"piped in to chill it first. The valve uses the nitrogen up as it goes.",
+	"Kilo for kilo it pushes 38% harder than kerosene, but takes nearly three times the room and boils off while "
+	"it waits. Upper stages, fuelled just before launch, suit it best.",
+], [item('mcremix:liquid_hydrogen_bucket')], deps=['stages', 'liquid_air:air_column'])
+c.q('landing', 4, 1, 'Soft Landing', 'Under 3 m/s', [
+	"Near the ground, whoever boarded first flies it down: W and S work the throttle, with height, sink rate and "
+	"fuel on screen. With nobody aboard, it lands itself.",
+	"Faster than 3 m/s, the legs crumple and it won't fly until 4 Titanium Sheets mend them. Faster than 6 m/s, "
+	"the crew feels it too.",
+	"@Ponder: the Rocket Engine.",
+], [check('Landed softly')], deps=['launch'], icon='mcremix:rocket_engine')
+c.q('armalcolite', 4, -1, 'Armalcolite', 'Titanium from the moon', [
+	"The moon's own titanium ore, named for Apollo 11's crew. It sits at the hearts of the ilmenite beds under "
+	"the dark plains, richer than the ilmenite round it. Crush it for rutile.",
+], [item('mcremix:armalcolite')], deps=['rock'])
+c.q('fusion', 4, -2, 'Fusion Heater', 'Moon dust, burning', [
+	"Regolith fired {Blazing} in a Furnace gives off helium-3 with its glass, the dark regolith of the plains "
+	"the most. Pump it off as you would the Furnace's other gases.",
+	"A Fusion Heater burns it under a boiler, as hot as two superheated Blaze Burners. A bucket lasts 17 minutes.",
+	"@Ponder: the Fusion Heater.",
+], [item('mcremix:fusion_heater')], deps=['rock'])
 
 # ---------------------------------------------------------------- side roads
 c = Chapter('ruins', 'Ruins', 'The villages are empty', 'minecraft:mossy_cobblestone', side=True)
@@ -1077,6 +1118,11 @@ c.q('chassis', 2, 0, 'Chassis', "The frame it's built on", [
 c.q('engine', 2, 1, 'Off-Roader Engine', 'A diesel under the hood', [
 	"A small diesel engine with a battery to start it. It runs on diesel or, weaker, kerosene.",
 ], [item('mcremix:offroader_engine')], deps=['crude_oil:engine', 'dyes:lead_acid'])
+c.q('v8', 1, 1, 'Off-Roader V8', 'A blower through the hood', [
+	"A supercharged V8 in place of the diesel: quicker off the line, about 160 km/h flat out, and thirstier. It "
+	"runs on gasoline or, weaker, naphtha.",
+	"Its blower sticks up through the hood, so everyone knows.",
+], [item('mcremix:offroader_gasoline_engine')], deps=['engine', 'crude_oil:gasoline_engine'], optional=True)
 c.q('body', 2, 2, 'Body', 'Brass, andesite and an awning', [
 	"Andesite casing round a plank deck, a brass hood with a cog on top and an awning over the lot. The seats are "
 	"Create's, fitted by hand, four at most.",

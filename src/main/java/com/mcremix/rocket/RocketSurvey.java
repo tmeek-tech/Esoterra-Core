@@ -8,7 +8,7 @@ import javax.annotation.Nullable;
 
 import com.mcremix.fluids.Chemical;
 import com.mcremix.moon.Moon;
-import com.mcremix.oil.DieselFuels;
+import com.mcremix.oil.EngineFuel;
 import com.mcremix.registry.ModFluids;
 
 import net.minecraft.ChatFormatting;
@@ -29,10 +29,10 @@ import net.minecraft.world.phys.AABB;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
- * A rocket sized up where it stands (0.47.0: a stack of sections): whether its sections are in order, what it weighs,
- * its thrust, its fuel, the trip flown out in advance ({@link RocketPlan#forecast}), and everything that stops it
- * launching. Its nose keeps one fresh for goggles and checks a new one before it lifts off; the rocket takes its
- * starting numbers from the last.
+ * A rocket sized up where it stands (0.47.0: a stack of sections; in stages since 0.54.0): whether its sections are in
+ * order, its stages and what each holds, what it weighs, the trip flown out in advance ({@link RocketPlan#forecast}),
+ * and everything that stops it launching. Its nose keeps one fresh for goggles and checks a new one before it lifts off;
+ * the rocket takes its starting numbers from the last.
  */
 public final class RocketSurvey {
 	/** Where a rocket can go from here: from Earth to the moon and back, and nowhere else. */
@@ -88,18 +88,88 @@ public final class RocketSurvey {
 		}
 	}
 
+	/**
+	 * One stage as it stands (0.54.0): an engine, the tanks over it and the decoupler on top, if there is one. Its blocks
+	 * are those from {@code y0} up to {@code y1}, counted from the foot of the rocket's lowest section.
+	 */
+	public static final class StagePlan {
+		public RocketPlan.Fuel fuel = RocketPlan.Fuel.KEROSENE;
+		public int keroseneTanks, hydrogenTanks, oxygenTanks;
+		public boolean decoupler;
+		public double fuelMb, oxygenMb, dry;
+		/** mB of the other fuel, in a stage holding both, which it can't burn. */
+		public double otherFuelMb;
+		public int y0, y1;
+
+		public RocketPlan.Stage stage() {
+			return new RocketPlan.Stage(fuel, fuelMb, oxygenMb, dry + otherFuelMb * otherFuel().density);
+		}
+
+		public int fuelTanks() {
+			return keroseneTanks + hydrogenTanks;
+		}
+
+		public boolean mixed() {
+			return keroseneTanks > 0 && hydrogenTanks > 0;
+		}
+
+		RocketPlan.Fuel otherFuel() {
+			return fuel == RocketPlan.Fuel.KEROSENE ? RocketPlan.Fuel.HYDROGEN : RocketPlan.Fuel.KEROSENE;
+		}
+
+		CompoundTag write() {
+			CompoundTag tag = new CompoundTag();
+			tag.putString("Fuel", fuel.name());
+			tag.putInt("Kerosene", keroseneTanks);
+			tag.putInt("Hydrogen", hydrogenTanks);
+			tag.putInt("Oxygen", oxygenTanks);
+			tag.putBoolean("Decoupler", decoupler);
+			tag.putDouble("FuelMb", fuelMb);
+			tag.putDouble("OxygenMb", oxygenMb);
+			tag.putDouble("OtherMb", otherFuelMb);
+			tag.putDouble("Dry", dry);
+			tag.putInt("Y0", y0);
+			tag.putInt("Y1", y1);
+			return tag;
+		}
+
+		static StagePlan read(CompoundTag tag) {
+			StagePlan s = new StagePlan();
+			try {
+				s.fuel = RocketPlan.Fuel.valueOf(tag.getString("Fuel"));
+			} catch (IllegalArgumentException e) {
+				s.fuel = RocketPlan.Fuel.KEROSENE;
+			}
+			s.keroseneTanks = tag.getInt("Kerosene");
+			s.hydrogenTanks = tag.getInt("Hydrogen");
+			s.oxygenTanks = tag.getInt("Oxygen");
+			s.decoupler = tag.getBoolean("Decoupler");
+			s.fuelMb = tag.getDouble("FuelMb");
+			s.oxygenMb = tag.getDouble("OxygenMb");
+			s.otherFuelMb = tag.getDouble("OtherMb");
+			s.dry = tag.getDouble("Dry");
+			s.y0 = tag.getInt("Y0");
+			s.y1 = tag.getInt("Y1");
+			return s;
+		}
+	}
+
 	public Trip trip = Trip.NONE;
-	public int sections, engines, keroseneTanks, oxygenTanks, holds;
+	public int sections, engines, keroseneTanks, hydrogenTanks, oxygenTanks, holds, decouplers;
 	/** Kilograms: the sections empty, the fuel in their tanks, what their holds hold, and who sits in the nose. */
 	public double dry, fluid, cargo, crew;
-	/** mB of kerosene and of liquid oxygen aboard. */
-	public double kerosene, oxygen;
+	/** mB of kerosene, liquid hydrogen and liquid oxygen aboard. */
+	public double kerosene, hydrogen, oxygen;
 	public int seats, seated, players;
+	/** Bottom first. */
+	public final List<StagePlan> stages = new ArrayList<>();
+	/** Kilograms riding on the top stage: holds and what they hold, the nose and its crew. */
+	public double payload;
 	public RocketPlan.Forecast forecast = RocketPlan.Forecast.GROUNDED;
 	/** Whether what's left after landing on the moon takes it home again. */
 	public boolean comesHome;
 	public final List<Problem> problems = new ArrayList<>();
-	/** The engine's nozzle, where it is in the world: where its flame comes out. */
+	/** The bottom engine's nozzle, where it is in the world: where its flame comes out. */
 	public final List<BlockPos> nozzles = new ArrayList<>();
 	/** The stack surveyed, on the side that surveyed it. */
 	public RocketStack stack = RocketStack.EMPTY;
@@ -108,17 +178,25 @@ public final class RocketSurvey {
 		return dry + fluid + cargo + crew;
 	}
 
-	/** Its propellant that can burn: kerosene and oxygen at the engine's mixture. */
+	public List<RocketPlan.Stage> planStages() {
+		return stages.stream().map(StagePlan::stage).toList();
+	}
+
+	/** Its propellant that can burn, every stage's. */
 	public double usable() {
-		return RocketPlan.usable(kerosene, oxygen);
+		double sum = 0;
+		for (StagePlan stage : stages)
+			sum += stage.stage().usable();
+		return sum;
 	}
 
 	public double emptyMass() {
 		return mass() - usable();
 	}
 
+	/** The thrust it lifts off on: its bottom engine's, as only the bottom stage burns. */
 	public double thrust() {
-		return engines * RocketPlan.THRUST;
+		return engines > 0 ? RocketPlan.THRUST : 0;
 	}
 
 	public double liftOnEarth() {
@@ -133,14 +211,15 @@ public final class RocketSurvey {
 		return mass() <= 0 ? 0 : thrust() / (mass() * g);
 	}
 
-	/** Delta-v its fuel can give it, full. */
+	/** Delta-v its stages can give it, full, each dropped as it runs dry. */
 	public double deltaV() {
-		return RocketPlan.deltaV(mass(), usable());
+		return RocketPlan.deltaV(planStages(), payload);
 	}
 
 	/** Delta-v the trip takes, as flown out. */
 	public double needed() {
-		return forecast.lifts() ? forecast.deltaV() : trip.route() == null ? 0 : trip.route().deltaV();
+		return forecast.lifts() && forecast.enough() ? forecast.deltaV()
+			: trip.route() == null ? 0 : trip.route().deltaV();
 	}
 
 	public boolean canLaunch() {
@@ -176,33 +255,69 @@ public final class RocketSurvey {
 	}
 
 	private void measure(Level level) {
+		RocketStack.Section bottom = stack.bottom();
+		int foot = bottom == null ? 0 : bottom.origin().getY();
+		StagePlan stage = null;
 		for (RocketStack.Section section : stack.sections) {
 			sections++;
 			dry += section.kind().mass;
 			BlockEntity core = level.getBlockEntity(section.core());
-			switch (section.kind()) {
+			RocketSection.Kind kind = section.kind();
+			// a stage starts at the bottom, and again over each decoupler
+			if (stage == null && kind != RocketSection.Kind.CARGO && kind != RocketSection.Kind.NOSE) {
+				stage = new StagePlan();
+				stage.y0 = section.origin().getY() - foot;
+				stages.add(stage);
+			}
+			if (stage != null && kind != RocketSection.Kind.CARGO && kind != RocketSection.Kind.NOSE) {
+				stage.dry += kind.mass;
+				stage.y1 = section.top() - foot;
+			} else {
+				payload += kind.mass;
+			}
+			switch (kind) {
 				case ENGINE -> {
 					engines++;
-					nozzles.add(section.bottomMiddle());
+					if (engines == 1)
+						nozzles.add(section.bottomMiddle());
 				}
-				case KEROSENE_TANK, OXYGEN_TANK -> {
-					boolean isKerosene = section.kind() == RocketSection.Kind.KEROSENE_TANK;
-					if (isKerosene)
+				case KEROSENE_TANK, HYDROGEN_TANK, OXYGEN_TANK -> {
+					FluidStack held = core instanceof RocketTankBlockEntity tank ? tank.fluid() : FluidStack.EMPTY;
+					if (kind == RocketSection.Kind.KEROSENE_TANK) {
 						keroseneTanks++;
-					else
-						oxygenTanks++;
-					if (core instanceof RocketTankBlockEntity tank) {
-						FluidStack held = tank.fluid();
-						if (isKerosene && isKerosene(held))
+						stage.keroseneTanks++;
+						if (isKerosene(held)) {
 							kerosene += held.getAmount();
-						else if (!isKerosene && isOxygen(held))
+							stage.fuelMb += held.getAmount();
+						}
+					} else if (kind == RocketSection.Kind.HYDROGEN_TANK) {
+						hydrogenTanks++;
+						stage.hydrogenTanks++;
+						if (isHydrogen(held)) {
+							hydrogen += held.getAmount();
+							stage.otherFuelMb += held.getAmount();
+						}
+					} else {
+						oxygenTanks++;
+						stage.oxygenTanks++;
+						if (isOxygen(held)) {
 							oxygen += held.getAmount();
+							stage.oxygenMb += held.getAmount();
+						}
 					}
+				}
+				case DECOUPLER -> {
+					decouplers++;
+					if (stage != null)
+						stage.decoupler = true;
+					stage = null;
 				}
 				case CARGO -> {
 					holds++;
-					if (core instanceof RocketCargoBlockEntity hold)
+					if (core instanceof RocketCargoBlockEntity hold) {
 						cargo += hold.itemCount() * RocketPlan.ITEM_MASS;
+						payload += hold.itemCount() * RocketPlan.ITEM_MASS;
+					}
 				}
 				case NOSE -> {
 					for (BlockPos seat : RocketSection.seats(section.facing())) {
@@ -212,6 +327,7 @@ public final class RocketSurvey {
 							for (Entity rider : entity.getPassengers()) {
 								seated++;
 								crew += RocketPlan.RIDER_MASS;
+								payload += RocketPlan.RIDER_MASS;
 								if (rider instanceof Player)
 									players++;
 							}
@@ -221,7 +337,17 @@ public final class RocketSurvey {
 				}
 			}
 		}
-		fluid = kerosene * RocketPlan.KEROSENE_DENSITY + oxygen * RocketPlan.OXYGEN_DENSITY;
+		// a stage burns hydrogen if it has hydrogen tanks and no kerosene ones; the fuel it can't burn rides along
+		for (StagePlan s : stages) {
+			if (s.hydrogenTanks > 0 && s.keroseneTanks == 0) {
+				s.fuel = RocketPlan.Fuel.HYDROGEN;
+				double h = s.otherFuelMb;
+				s.otherFuelMb = s.fuelMb;
+				s.fuelMb = h;
+			}
+		}
+		fluid = kerosene * RocketPlan.KEROSENE_DENSITY + hydrogen * RocketPlan.HYDROGEN_DENSITY
+			+ oxygen * RocketPlan.OXYGEN_DENSITY;
 	}
 
 	private void judge(Level level) {
@@ -231,31 +357,57 @@ public final class RocketSurvey {
 		if (stack.isEmpty())
 			return;
 
-		// bottom up: the engine, tanks, any holds, the nose on top. The first section out of that order is named; one
-		// that is missing has its own say, so a nose straight on an engine is short of tanks, not out of order
+		// bottom up: an engine, its tanks, and over a decoupler the next stage's engine and tanks; then any holds, and
+		// the nose on top. The first section out of that order is named; one that is missing has its own say, so a
+		// nose straight on an engine is short of tanks, not out of order
 		RocketStack.Section misplaced = null;
-		int stage = 0;
 		List<RocketStack.Section> list = stack.sections;
+		RocketSection.Kind before = null;
 		for (int i = 0; i < list.size() && misplaced == null; i++) {
 			RocketStack.Section section = list.get(i);
-			int at = stage(section.kind());
-			boolean engine = section.kind() == RocketSection.Kind.ENGINE;
-			if (at < stage || (engine ? i != 0 : i == 0 && engines > 0))
+			RocketSection.Kind kind = section.kind();
+			boolean fits = switch (kind) {
+				case ENGINE -> before == null || before == RocketSection.Kind.DECOUPLER;
+				case KEROSENE_TANK, HYDROGEN_TANK, OXYGEN_TANK -> before == RocketSection.Kind.ENGINE
+					|| (before != null && before.isTank());
+				case DECOUPLER -> before == RocketSection.Kind.ENGINE || (before != null && before.isTank());
+				case CARGO -> before == RocketSection.Kind.ENGINE || before == RocketSection.Kind.CARGO
+					|| (before != null && before.isTank());
+				case NOSE -> before == RocketSection.Kind.ENGINE || before == RocketSection.Kind.CARGO
+					|| (before != null && before.isTank());
+				case PAD -> false;
+			};
+			// with no engine at all, its own problem says so
+			if (!fits && !(kind != RocketSection.Kind.ENGINE && before == null && engines == 0))
 				misplaced = section;
-			else if (section.kind() == RocketSection.Kind.NOSE && i != list.size() - 1)
+			else if (kind == RocketSection.Kind.NOSE && i != list.size() - 1)
 				misplaced = list.get(i + 1);
-			stage = Math.max(stage, at);
+			before = kind;
 		}
+		if (misplaced == null && before == RocketSection.Kind.DECOUPLER)
+			misplaced = list.get(list.size() - 1);
 		if (engines == 0)
 			problem("no_engine", true);
 		if (stack.nose() == null)
 			problem("no_nose", true);
 		if (misplaced != null)
 			problem("out_of_order", true, blockKey(misplaced), at(misplaced.origin().offset(1, 0, 1)));
-		if (keroseneTanks == 0)
-			problem("no_kerosene_tank", true);
-		if (oxygenTanks == 0)
-			problem("no_oxygen_tank", true);
+		boolean staged = stages.size() > 1;
+		for (int i = 0; i < stages.size(); i++) {
+			StagePlan stage = stages.get(i);
+			String which = String.valueOf(i + 1);
+			if (stage.fuelTanks() == 0)
+				problem(staged ? "stage_no_fuel_tank" : "no_fuel_tank", true, which);
+			if (stage.oxygenTanks == 0)
+				problem(staged ? "stage_no_oxygen_tank" : "no_oxygen_tank", true, which);
+			if (stage.mixed())
+				problem("mixed_fuels", true, which);
+		}
+		for (RocketStack.Section engine : stack.of(RocketSection.Kind.ENGINE))
+			if (RocketEngineBlock.isCrumpled(level.getBlockState(engine.core()))) {
+				problem("crumpled", true, at(engine.origin().offset(1, 0, 1)));
+				break;
+			}
 		if (trip == Trip.TO_MOON && stack.pad == null && engines > 0)
 			problem("no_pad", true);
 		if (players == 0 && stack.nose() != null)
@@ -275,7 +427,8 @@ public final class RocketSurvey {
 					}
 				}
 
-		if (route == null || engines == 0 || problems.stream().anyMatch(p -> p.key().equals("out_of_order")))
+		if (route == null || engines == 0 || misplaced != null || problems.stream().anyMatch(p -> p.key()
+			.contains("fuel_tank") || p.key().contains("oxygen_tank") || p.key().equals("mixed_fuels")))
 			return;
 		double mass = mass();
 		double lift = thrust() / (mass * route.fromG());
@@ -285,41 +438,50 @@ public final class RocketSurvey {
 		}
 		// from where its lowest blocks are, as the flight counts it
 		RocketStack.Section bottom = stack.bottom();
-		forecast = RocketPlan.forecast(mass, engines, bottom.origin().getY(), route);
-		double usable = usable();
-		if (forecast.burnt() > usable)
-			problem("short", true, whole(deltaV()), whole(needed()));
+		List<RocketPlan.Stage> plan = planStages();
+		forecast = RocketPlan.forecast(plan, payload, bottom.origin().getY(), route);
+		if (!forecast.enough())
+			problem("short", true, whole(deltaV()), whole(route.deltaV()));
 		else if (forecast.touchdown() > RocketPlan.HARD_LANDING)
 			problem("cant_land", true, String.format("%.0f", forecast.touchdown()));
 
-		// left over of one or other, burning at the mixture
-		double keroseneLeft = kerosene - RocketPlan.keroseneIn(usable);
-		double oxygenLeft = oxygen - RocketPlan.oxygenIn(usable);
-		if (keroseneLeft >= 1000)
-			problem("spare_kerosene", false, whole(keroseneLeft));
-		else if (oxygenLeft >= 1000)
-			problem("spare_oxygen", false, whole(oxygenLeft));
+		// left over of one or other in a stage, burning at its mixture
+		for (int i = 0; i < stages.size(); i++) {
+			StagePlan stage = stages.get(i);
+			RocketPlan.Stage s = stage.stage();
+			double usable = s.usable();
+			double fuelLeft = stage.fuelMb - stage.fuel.fuelIn(usable);
+			double oxygenLeft = stage.oxygenMb - stage.fuel.oxygenIn(usable);
+			String suffix = staged ? "_in_stage" : "";
+			if (fuelLeft >= 1000)
+				problem((stage.fuel == RocketPlan.Fuel.KEROSENE ? "spare_kerosene" : "spare_hydrogen") + suffix,
+					false, whole(fuelLeft), i + 1);
+			else if (oxygenLeft >= 1000)
+				problem((stage.fuel == RocketPlan.Fuel.KEROSENE ? "spare_oxygen" : "spare_oxygen_hydrogen") + suffix,
+					false, whole(oxygenLeft), i + 1);
+		}
 
 		if (trip == Trip.TO_MOON && canLaunch()) {
-			double keroseneThere = kerosene - RocketPlan.keroseneIn(forecast.burnt());
-			double oxygenThere = oxygen - RocketPlan.oxygenIn(forecast.burnt());
-			RocketPlan.Forecast home = RocketPlan.forecast(forecast.landedMass(), engines, 90, RocketPlan.Route.HOME);
-			comesHome = home.lifts() && home.burnt() <= RocketPlan.usable(keroseneThere, oxygenThere)
-				&& home.touchdown() <= RocketPlan.HARD_LANDING;
+			List<RocketPlan.Stage> there = forecast.left(plan);
+			RocketPlan.Forecast home = RocketPlan.forecast(there, payload, 90, RocketPlan.Route.HOME);
+			comesHome = home.lifts() && home.enough() && home.touchdown() <= RocketPlan.HARD_LANDING;
 			if (!comesHome)
 				problem("one_way", false);
+			else {
+				// hydrogen for the way home boils away while it waits on the moon: how long until it's too little
+				double minutes = Double.POSITIVE_INFINITY;
+				for (int i = 0; i < there.size(); i++) {
+					RocketPlan.Stage s = there.get(i);
+					if (s.fuel() != RocketPlan.Fuel.HYDROGEN)
+						continue;
+					int tanks = stages.get(forecast.landingStage() + i).hydrogenTanks;
+					double spare = s.fuelMb() - s.fuel().fuelIn(home.burnt()[i]);
+					minutes = Math.min(minutes, spare / (tanks * RocketTankBlockEntity.BOIL_OFF * 60.0));
+				}
+				if (minutes < Double.POSITIVE_INFINITY)
+					problem("boils_off", false, String.format("%.0f", Math.max(0, minutes)));
+			}
 		}
-	}
-
-	/** Where a section goes in a rocket, bottom up; a pad, never in one, goes nowhere. */
-	private static int stage(RocketSection.Kind kind) {
-		return switch (kind) {
-			case ENGINE -> 0;
-			case KEROSENE_TANK, OXYGEN_TANK -> 1;
-			case CARGO -> 2;
-			case NOSE -> 3;
-			case PAD -> -1;
-		};
 	}
 
 	private static String blockKey(RocketStack.Section section) {
@@ -327,7 +489,9 @@ public final class RocketSurvey {
 			case PAD -> "launch_pad";
 			case ENGINE -> "rocket_engine";
 			case KEROSENE_TANK -> "rocket_kerosene_tank";
+			case HYDROGEN_TANK -> "rocket_hydrogen_tank";
 			case OXYGEN_TANK -> "rocket_oxygen_tank";
+			case DECOUPLER -> "rocket_decoupler";
 			case CARGO -> "rocket_cargo_hold";
 			case NOSE -> "rocket_nose";
 		};
@@ -338,12 +502,29 @@ public final class RocketSurvey {
 	}
 
 	public static boolean isKerosene(FluidStack stack) {
-		return !stack.isEmpty() && stack.getFluid().is(DieselFuels.KEROSENE);
+		return !stack.isEmpty() && stack.getFluid().is(EngineFuel.DIESEL.lesser);
 	}
 
 	public static boolean isOxygen(FluidStack stack) {
-		return !stack.isEmpty()
-			&& stack.getFluid().getFluidType() == ModFluids.chemical(Chemical.LIQUID_OXYGEN).type().get();
+		return is(stack, Chemical.LIQUID_OXYGEN);
+	}
+
+	public static boolean isHydrogen(FluidStack stack) {
+		return is(stack, Chemical.LIQUID_HYDROGEN);
+	}
+
+	private static boolean is(FluidStack stack, Chemical chemical) {
+		return !stack.isEmpty() && stack.getFluid().getFluidType() == ModFluids.chemical(chemical).type().get();
+	}
+
+	/** Whether a tank of this kind takes this fuel. */
+	public static boolean holds(RocketSection.Kind kind, FluidStack stack) {
+		return switch (kind) {
+			case KEROSENE_TANK -> isKerosene(stack);
+			case HYDROGEN_TANK -> isHydrogen(stack);
+			case OXYGEN_TANK -> isOxygen(stack);
+			default -> false;
+		};
 	}
 
 	// ------------------------------------------------------------------------------------------------ sync
@@ -354,20 +535,27 @@ public final class RocketSurvey {
 		tag.putInt("Sections", sections);
 		tag.putInt("Engines", engines);
 		tag.putInt("KeroseneTanks", keroseneTanks);
+		tag.putInt("HydrogenTanks", hydrogenTanks);
 		tag.putInt("OxygenTanks", oxygenTanks);
 		tag.putInt("Holds", holds);
+		tag.putInt("Decouplers", decouplers);
 		tag.putDouble("Dry", dry);
 		tag.putDouble("Fluid", fluid);
 		tag.putDouble("Cargo", cargo);
 		tag.putDouble("Crew", crew);
+		tag.putDouble("Payload", payload);
 		tag.putDouble("Kerosene", kerosene);
+		tag.putDouble("Hydrogen", hydrogen);
 		tag.putDouble("Oxygen", oxygen);
 		tag.putInt("Seats", seats);
 		tag.putInt("Seated", seated);
 		tag.putInt("Players", players);
+		ListTag stageList = new ListTag();
+		stages.forEach(s -> stageList.add(s.write()));
+		tag.put("Stages", stageList);
 		if (forecast.lifts()) {
 			CompoundTag f = new CompoundTag();
-			f.putDouble("Burnt", forecast.burnt());
+			f.putBoolean("Enough", forecast.enough());
 			f.putDouble("Climb", forecast.climbDeltaV());
 			f.putDouble("Crossing", forecast.crossingDeltaV());
 			f.putDouble("Landing", forecast.landingDeltaV());
@@ -375,6 +563,12 @@ public final class RocketSurvey {
 			f.putInt("LandingTicks", forecast.landingTicks());
 			f.putDouble("Touchdown", forecast.touchdown());
 			f.putDouble("Landed", forecast.landedMass());
+			f.putInt("Lander", forecast.landingStage());
+			f.putIntArray("Drops", forecast.drops());
+			ListTag burnt = new ListTag();
+			for (double b : forecast.burnt())
+				burnt.add(net.minecraft.nbt.DoubleTag.valueOf(b));
+			f.put("Burnt", burnt);
 			tag.put("Forecast", f);
 		}
 		tag.putBoolean("ComesHome", comesHome);
@@ -397,22 +591,31 @@ public final class RocketSurvey {
 		s.sections = tag.getInt("Sections");
 		s.engines = tag.getInt("Engines");
 		s.keroseneTanks = tag.getInt("KeroseneTanks");
+		s.hydrogenTanks = tag.getInt("HydrogenTanks");
 		s.oxygenTanks = tag.getInt("OxygenTanks");
 		s.holds = tag.getInt("Holds");
+		s.decouplers = tag.getInt("Decouplers");
 		s.dry = tag.getDouble("Dry");
 		s.fluid = tag.getDouble("Fluid");
 		s.cargo = tag.getDouble("Cargo");
 		s.crew = tag.getDouble("Crew");
+		s.payload = tag.getDouble("Payload");
 		s.kerosene = tag.getDouble("Kerosene");
+		s.hydrogen = tag.getDouble("Hydrogen");
 		s.oxygen = tag.getDouble("Oxygen");
 		s.seats = tag.getInt("Seats");
 		s.seated = tag.getInt("Seated");
 		s.players = tag.getInt("Players");
+		tag.getList("Stages", Tag.TAG_COMPOUND).forEach(t -> s.stages.add(StagePlan.read((CompoundTag) t)));
 		if (tag.contains("Forecast")) {
 			CompoundTag f = tag.getCompound("Forecast");
-			s.forecast = new RocketPlan.Forecast(true, f.getDouble("Burnt"), f.getDouble("Climb"), f.getDouble("Crossing"),
-				f.getDouble("Landing"), f.getInt("ClimbTicks"), f.getInt("LandingTicks"), f.getDouble("Touchdown"),
-				f.getDouble("Landed"));
+			ListTag burntList = f.getList("Burnt", Tag.TAG_DOUBLE);
+			double[] burnt = new double[burntList.size()];
+			for (int i = 0; i < burnt.length; i++)
+				burnt[i] = burntList.getDouble(i);
+			s.forecast = new RocketPlan.Forecast(true, f.getBoolean("Enough"), f.getDouble("Climb"),
+				f.getDouble("Crossing"), f.getDouble("Landing"), f.getInt("ClimbTicks"), f.getInt("LandingTicks"),
+				f.getDouble("Touchdown"), f.getDouble("Landed"), f.getInt("Lander"), f.getIntArray("Drops"), burnt);
 		}
 		s.comesHome = tag.getBoolean("ComesHome");
 		tag.getList("Problems", Tag.TAG_COMPOUND).forEach(t -> s.problems.add(Problem.read((CompoundTag) t)));
@@ -441,18 +644,47 @@ public final class RocketSurvey {
 		if (trip.route() != null)
 			tooltip.add(line(lang("delta_v." + trip.id(), whole(deltaV()), whole(needed()))
 				.withStyle(deltaV() >= needed() ? ChatFormatting.GRAY : ChatFormatting.GOLD)));
-		tooltip.add(line(lang("fuel", whole(kerosene), keroseneTanks, whole(oxygen), oxygenTanks)
+		if (stages.size() > 1)
+			tooltip.add(line(lang("stages", stages.size()).withStyle(ChatFormatting.GRAY)));
+		tooltip.add(line(fuelLine(keroseneTanks, kerosene, hydrogenTanks, hydrogen, oxygenTanks, oxygen)
 			.withStyle(ChatFormatting.GRAY)));
 		tooltip.add(line(lang("seats", seated, seats).withStyle(ChatFormatting.GRAY)));
 		if (!detailed || !forecast.lifts())
 			return;
+		if (stages.size() > 1)
+			for (int i = 0; i < stages.size(); i++) {
+				StagePlan stage = stages.get(i);
+				int drop = i < forecast.drops().length ? forecast.drops()[i] : RocketPlan.LANDS;
+				MutableComponent when = drop >= 0 ? lang("stage.drops_at", String.format("%.0f", drop / 20.0))
+					: lang(drop == RocketPlan.DROPS_IN_CROSSING ? "stage.drops_crossing" : "stage.lands");
+				tooltip.add(line(lang("stage", i + 1, lang("fuel." + stage.fuel.name().toLowerCase(Locale.ROOT)),
+					stage.fuelTanks(), stage.oxygenTanks, when).withStyle(ChatFormatting.DARK_GRAY)));
+			}
 		tooltip.add(line(lang("climb", String.format("%.0f", forecast.climbTicks() / 20.0), whole(forecast.climbDeltaV()))
 			.withStyle(ChatFormatting.DARK_GRAY)));
 		tooltip.add(line(lang("crossing", whole(forecast.crossingDeltaV())).withStyle(ChatFormatting.DARK_GRAY)));
-		tooltip.add(line(lang("landing", String.format("%.0f", forecast.landingTicks() / 20.0),
-			whole(forecast.landingDeltaV())).withStyle(ChatFormatting.DARK_GRAY)));
+		tooltip.add(line(lang("landing", whole(forecast.landingDeltaV())).withStyle(ChatFormatting.DARK_GRAY)));
 		tooltip.add(line(lang("weights", sections, tonnes(dry), tonnes(fluid), tonnes(cargo + crew))
 			.withStyle(ChatFormatting.DARK_GRAY)));
+	}
+
+	/** What's aboard: each fuel there are tanks for, and how much of it. */
+	static MutableComponent fuelLine(int keroseneTanks, double kerosene, int hydrogenTanks, double hydrogen,
+		int oxygenTanks, double oxygen) {
+		MutableComponent text = Component.empty();
+		boolean any = false;
+		if (keroseneTanks > 0 || hydrogenTanks == 0) {
+			text.append(lang("fuel.kerosene_held", whole(kerosene), keroseneTanks));
+			any = true;
+		}
+		if (hydrogenTanks > 0) {
+			if (any)
+				text.append(", ");
+			text.append(lang("fuel.hydrogen_held", whole(hydrogen), hydrogenTanks));
+		}
+		text.append(", ");
+		text.append(lang("fuel.oxygen_held", whole(oxygen), oxygenTanks));
+		return lang("fuel.held", text);
 	}
 
 	static String tonnes(double kg) {

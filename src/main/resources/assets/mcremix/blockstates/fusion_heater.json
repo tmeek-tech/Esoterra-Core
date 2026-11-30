@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "mcremix:block/fusion_heater"
+    },
+    "lit=true": {
+      "model": "mcremix:block/fusion_heater_lit"
+    }
+  }
+}

@@ -315,7 +315,32 @@ public enum Chemical {
 	 */
 	BLAST_FURNACE_GAS("blast_furnace_gas", 0xFFD6D4CE, MapColor.NONE, 1, 10, 450, true, true),
 	/** Air heated to 1,100 °C through a hot blast stove's bricks: Searing, so only steel pipes and pumps carry it. */
-	HOT_BLAST("hot_blast", 0xFFF6E4CE, MapColor.NONE, 1, 10, 1373, true, true);
+	HOT_BLAST("hot_blast", 0xFFF6E4CE, MapColor.NONE, 1, 10, 1373, true, true),
+	// the rocket's upgrades (0.54.0): hydrogen liquefied for a second fuel, and helium-3 from the moon's dust
+	/** Hydrogen squeezed hot in a Pressurizer, for the liquefier, as air, nitrogen and oxygen are. */
+	HOT_COMPRESSED_HYDROGEN("hot_compressed_hydrogen", 0xFFF2EEEA, MapColor.NONE, 1, 9, 420, true, true),
+	/**
+	 * Squeezed hydrogen chilled on coolant. Let through an expansion valve it warms rather than cools, as hydrogen
+	 * does above about 200 K, so the valve takes it only with liquid nitrogen chilling it first.
+	 */
+	COMPRESSED_HYDROGEN("compressed_hydrogen", 0xFFE6EEF8, MapColor.NONE, 1, 9, 290, true, true),
+	/**
+	 * Hydrogen liquefied at 20 K: water-clear and so light that a tank of it weighs a fifteenth of one of kerosene. A
+	 * rocket engine burns it in liquid oxygen, getting more from each kilogram than from kerosene. It boils off in its
+	 * tank as it waits, and spilt, it boils away in a moment into hydrogen.
+	 */
+	LIQUID_HYDROGEN("liquid_hydrogen", 0xFFEAF2FA, MapColor.SNOW, 71, 20, 20, true),
+	/**
+	 * Helium with one neutron short: the moon's dust holds it from billions of years of the solar wind, and a
+	 * Furnace firing the dust Blazing drives it out. It fuels the fusion heater.
+	 */
+	HELIUM_3("helium_3", 0xFFF4EEF6, MapColor.NONE, 0, 9, 290, true, true),
+	// gasoline engines (0.55.0)
+	/**
+	 * Naphtha reformed over alumina in a Steel Furnace at Hot, giving off hydrogen, as refineries make high-octane
+	 * gasoline (Taran's card): a clear, pale orange spirit, what a gasoline engine runs on at its full power.
+	 */
+	GASOLINE("gasoline", 0xFFF0A860, MapColor.COLOR_ORANGE, 745, 400, 300, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

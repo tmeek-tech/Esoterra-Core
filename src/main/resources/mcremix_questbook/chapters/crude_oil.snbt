@@ -133,6 +133,56 @@
 		{
 			dependencies: [
 				"695A658C30C5B030"
+				"008AD6AA8A865A86"
+				"48D6B6311A24539C"
+			]
+			description: [
+				"Lay alumina in a Steel Furnace's chamber and naphtha reforms at &6Hot&r into gasoline, giving off hydrogen. No steam needed. A hot tube does it too, a little at a time."
+				""
+				"&7Ponder: the Steel Furnace, naphtha or gasoline.&r"
+			]
+			id: "68E9C213795BDD64"
+			rewards: [ ]
+			subtitle: "Gasoline over alumina"
+			tasks: [
+				{
+					id: "6AEEF2842884DD3A"
+					item: "mcremix:gasoline_bucket"
+					type: "item"
+				}
+			]
+			title: "Reforming Naphtha"
+			x: 5.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"68E9C213795BDD64"
+			]
+			description: [
+				"A little air-cooled twin with a fan for a flywheel: twice the diesel's speed at half its strength. A redstone signal starts it and keeps it going; cut the signal and it stops."
+				""
+				"Stall it with the signal on and it tries again by itself. No crank, no sore arm."
+				""
+				"&7JEI: the Gasoline Engine tab. Ponder: the gasoline engine.&r"
+			]
+			id: "572A092DC2C0A9B6"
+			rewards: [ ]
+			subtitle: "Redstone is its key"
+			tasks: [
+				{
+					id: "6D57E09B4E9813DD"
+					item: "mcremix:gasoline_engine"
+					type: "item"
+				}
+			]
+			title: "The Gasoline Engine"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"695A658C30C5B030"
 			]
 			description: [
 				"Heavy oil settles into paraffin wax and fuel oil. Wax waxes anything honeycomb does, so the bees can take a break, and it makes candles."

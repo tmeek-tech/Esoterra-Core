@@ -69,6 +69,16 @@ public final class CarSim {
 	/** Whether someone is at the wheel to keep the engine running, and whether it has an engine. */
 	public boolean driver, engine = true;
 
+	/** The engine it carries, or would: the diesel unless told ({@link #fitEngine}). */
+	public EngineSpec engineSpec() {
+		return drive.engine();
+	}
+
+	/** Fits {@code spec}'s engine; a running engine of the other kind stops. */
+	public void fitEngine(EngineSpec spec) {
+		drive.engine(spec);
+	}
+
 	// ---------------------------------------------------------------- what it does
 	/** The steering, -1 to 1, as the wheel has been turned so far. */
 	public double steer;
@@ -266,8 +276,8 @@ public final class CarSim {
 		} else if (Math.abs(forwardSpeed) < HOLD_SPEED)
 			brake = 0.5; // holds it still with no foot on anything
 		// the governor
-		if (drive.gear > 0 && forwardSpeed > spec.topSpeed - 2)
-			throttle *= Math.max(0, Math.min(1, (spec.topSpeed - forwardSpeed) / 2));
+		if (drive.gear > 0 && forwardSpeed > drive.engine().topSpeed - 2)
+			throttle *= Math.max(0, Math.min(1, (drive.engine().topSpeed - forwardSpeed) / 2));
 		if (drive.gear < 0 && -forwardSpeed > spec.reverseTopSpeed - 1)
 			throttle *= Math.max(0, Math.min(1, spec.reverseTopSpeed - -forwardSpeed));
 		throttle *= fuelPower;
@@ -527,7 +537,7 @@ public final class CarSim {
 		double r = spec.wheelRadius;
 		double ratio = drive.ratio();
 		double inertia = spec.wheelInertia
-			+ (drive.coupled ? spec.engineInertia * ratio * ratio * spec.efficiency / 4 : 0);
+			+ (drive.coupled ? drive.engine().engineInertia * ratio * ratio * spec.efficiency / 4 : 0);
 		double drive = driveTorque[w.index];
 		double service = brakeTorque[w.index], lock = lockTorque[w.index];
 		if (!w.fitted) {
@@ -687,7 +697,7 @@ public final class CarSim {
 	public void burnFuel() {
 		if (!drive.running)
 			return;
-		burnt = spec.idleBurn * TICK + spec.burnPerKw * energy;
+		burnt = drive.engine().idleBurn * TICK + drive.engine().burnPerKw * energy;
 		fuel = Math.max(0, fuel - burnt);
 	}
 }

@@ -1,0 +1,25 @@
+{
+  "type": "mcremix:steel_furnace",
+  "heat": "hot",
+  "processingTime": 100,
+  "catalyst_lasts": 16000,
+  "ingredients": [
+    {
+      "item": "mcremix:alumina"
+    },
+    {
+      "fluid": "mcremix:naphtha",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "mcremix:gasoline",
+      "amount": 225
+    },
+    {
+      "fluid": "mcremix:hydrogen",
+      "amount": 50
+    }
+  ]
+}

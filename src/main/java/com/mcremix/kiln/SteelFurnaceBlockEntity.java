@@ -48,8 +48,10 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * its recipes takes, piped or poured in at its front, sides or top, waits in its feed tank and is worked a batch at a
  * time, at the recipe's heat or hotter, into the fluids it gives, held for pipes to draw off. Some jobs run over a
  * catalyst lying in the chamber, as ethanol runs over alumina, which wears away slowly, and some take a second fluid
- * with the first, as naphtha is cracked with steam, which waits in a tank of its own. Some lay a solid down in the
- * tray as they go, as trichlorosilane and hydrogen lay down polysilicon (0.40.0). See {@link SteelFurnaceRecipe}.
+ * with the first, as naphtha is cracked with steam, which waits in a tank of its own. Where two jobs take the same
+ * fluid, the catalyst lying in the chamber picks: naphtha over alumina is reformed into gasoline (0.55.0), and with no
+ * alumina there is cracked. Some lay a solid down in the tray as they go, as trichlorosilane and hydrogen lay down
+ * polysilicon (0.40.0). See {@link SteelFurnaceRecipe}.
  * <p>
  * Its fire is fuel piped in from underneath and nothing else (Taran, 2026-10-22): it takes no solid fuel, it is sealed
  * so no heat comes up through it, and bellows do nothing for it. Once lit, it burns the fuel as it comes, whether or
@@ -141,8 +143,8 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 	/** The pooled fuel has nowhere to go: its front is walled off, or the puddle has spread as far as it will. */
 	private boolean blocked;
 
-	@Nullable
-	private SteelFurnaceRecipe recipe;
+	/** The recipes that take what is in the feed tank first, as found for {@link #recipeFor}. */
+	private List<SteelFurnaceRecipe> recipes = List.of();
 	@Nullable
 	private Fluid recipeFor;
 	protected Job job = Job.IDLE;
@@ -525,9 +527,10 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 			return null;
 		if (recipeFor != fluid.getFluid()) {
 			recipeFor = fluid.getFluid();
-			recipe = SteelFurnaceRecipe.find(level, fluid).orElse(null);
+			recipes = SteelFurnaceRecipe.findAll(level, fluid);
 		}
-		return recipe;
+		// the catalyst lying in the chamber picks between recipes that take the same fluid (0.55.0)
+		return recipes.size() == 1 ? recipes.get(0) : SteelFurnaceRecipe.pick(recipes, c -> catalystSlot(c) >= 0);
 	}
 
 	/** A catalyst lies in the chamber with the things being fired, though it never fires itself. */

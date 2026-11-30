@@ -6303,6 +6303,291 @@ with FTB Quests; with 0.53.2 merged in, as the shared source and the jar in buil
 ball and the blister steel it fires into, the bronze mix between a copper ingot, a tin ingot and a clay ball and a
 bronze ingot, both again in the hotbar, and the ten ore items and the PVC pipe in item frames.
 
+## 86. Smooth cones on the blast furnace and its stoves (0.53.6)
+
+Of 0.53.0's furnace and the rocket's nose, Taran said: "I don't like the staggered roof on the rocket or the blast
+furnace but what could it be instead?", then, of the ideas offered: "Can you make the cones on the rocket and blast
+furnace?" The rocket's thread does its nose; this does the furnace. "The staggered roof" was read as both the top
+section, a deck of plates over the throat stepping in to the hopper with Create's girders round it, and the stoves'
+domes, which stepped in three times.
+
+**How a cone is drawn.** Block model JSON draws boxes turned on one axis by at most 45 degrees, so a cone of boxes steps
+in. Forge 1.20.1 loads OBJ meshes (`"loader": "forge:obj"`, as Create loads its flywheel), which can slope, with no
+code of the mod's own. `tools/gen_obj.py`, written with the rocket's thread and committed by both byte for byte, turns
+a profile, (y, r) pairs from the foot up, about an upright axis into an eight-sided mesh: its flats face north,
+north-east and so on as the sections' octagons do, its shading is baked into its vertex colours with Forge's diffuse
+formula (`shade_quads: false`, so the game doesn't shade it again), its normals are averaged across gentle bends so a
+curve shades smoothly, and its texture is unrolled a flat at a time (FACET), one flat's drawing shown on every flat.
+`gen_blast_furnace.write_obj` puts several shapes into one OBJ, each with its own material and texture, and can lay
+one on its side (the ducts), turning its normals and baked shading with it. An item draws an OBJ copy without colours,
+lit by its normals as items are; the stove's item is a `forge:composite` of its box models and that copy.
+
+**Never turned.** A blockstate's y rotation turns an OBJ's faces and normals but not the shading baked into its
+colours, so a model turned a quarter would shade its east and west flats as its north and south ones. So no smooth
+model is turned: the top's shapes stand about the middle of the block that draws them and look the same whichever way
+the furnace faces, so one model serves every facing (`UNTURNED`), and the stove's cone, whose axis is a corner of the
+block that draws it, has a model for each facing with its axis at the corner that facing puts the stove's middle at
+(`STOVE_TOP_BLOCK`).
+
+**The top.** A cone from the stack ring's edge (19 pixels from the axis) up at 45 degrees to the charging hopper's neck
+(7 at 12 pixels up), and the hopper flaring out over it to its rim (8) at 16, so a chute or funnel still sits on its
+middle; looking in, its mouth shows the charging bell. Plated in three courses up its slant, each lit along its top and
+shadowed along its foot, and each flat a shade darker at its edges, as the rings' flats are. Four uptakes, five pixels
+across, rise out of the cone where its corners are to a flange and the bleeders' open mouths at 25 pixels, where
+unpiped gas burns (`BlastFurnaceSection.BLEEDERS` moved there). A round duct comes out of the middle of each side at a
+pipe's height, from inside the cone to a blind flange at the section's edge, where a pipe joins it: any side of the top
+still gives top gas, as before, but a pipe on the middle of a side now meets something. The deck, its plates and the
+girders are gone (the top's recipe keeps its girders). The rough shape follows: the cone in steps of two pixels, the
+hopper, the uptakes and the ducts.
+
+**The stoves.** A riveted band round the shell's top (14.75 pixels from the axis, 99 to 101 up), a cone from it at 45
+degrees to 4 at 111, the flue (2.5) and a lip round its dark mouth at 114.5, where the smoke comes out as before
+(`HotBlastStove.FLUE`). Plated in two courses. The rough shape follows in steps of two pixels.
+
+**Ponder.** The stove scene's top gas pipe leaves by the duct on the middle of the top's west side, where 0.53.0's left
+from its corner; the intro scene's last step points at a bleeder where it is now.
+
+**Tests.** No test changed: the furnace and its stoves work as in 0.53.5, and only their drawings and rough shapes
+moved. 637 of 637 plain, 644 of 644 with companions and 637 of 637 with FTB Quests (162 quests); with 0.53.2 merged in,
+as the shared source and the jar in builds hold both, 638, 645 and 638. Two runs stopped at start-up on Registrate's
+"Found unused register callbacks", the known dev-only flake, and passed when started again.
+
+**Checked in game.** In a dev client: a furnace with a stove beside it, from above and from the front, after and
+before (0.53.5's assets loaded into the same client); four stoves, one facing each way, their cones shaded alike; the
+items in the hotbar; JEI's Blast Furnace and Hot Blast Stove drawings; the Ponder intro, its last step pointing at the
+front uptake's bleeder with a chute on the hopper, and the stove scene, its gas pipe meeting the west duct. Not seen:
+the bleeder flames, placed by the numbers at the uptakes' new mouths, since the furnace has to be blown with its gas
+tank full for them.
+
+## 87. Rocket stages, liquid hydrogen, a landing to fly, armalcolite, helium-3 and the fusion heater (0.54.0)
+
+On 2026-11-30 at 03:54 UTC Taran said "Can you add all of those?" to five rocket ideas: staging, so a spent kerosene
+section drops away and a taller rocket carries more; a launch to watch, with a countdown, smoke from the pad's flame
+trench and an engine glowing hotter as it climbs; liquid hydrogen from the liquid air chain, more push but insulated
+tanks that boil off; a reason to go back, moon-only ores like helium-3 or ilmenite-rich titanium ore; and a landing
+that takes skill, a throttle on the way down and legs that crumple if it comes in too fast. Three cards went with them,
+all answered by 04:21 UTC (`rocket-upgrades-cards.md` in project memory): a spent stage is lost, as most real stages
+are; a landing over 3 m/s crumples the legs, and the rocket can't launch until they're mended with titanium sheets; and
+helium-3 fuels a fusion heater under Create's boilers. At 06:11 UTC Taran asked for the nose's cone smooth ("Can you
+make the cones on the rocket and blast furnace?"), and that is here too. Built on 0.52.1, then merged with main's 0.52.2
+to 0.53.6.
+
+**Stages** (`RocketPlan.Stage`, `RocketSurvey.StagePlan`, `RocketDecouplerBlock`). A **Rocket Decoupler** is a section
+three blocks across and one tall (250 kg, a ring of bolts: brass and titanium plates, pistons and a precision mechanism
+on Mechanical Crafters). Stacked on a stage's tanks with the next stage's engine standing on it, it splits the rocket:
+each stage is an engine, the tanks over it and the decoupler that drops with it, bottom first, with the holds, the
+nose and the crew riding on top. The survey sums each stage on its own: what it burns, its tanks, what it weighs
+empty, and the delta-v of each burning out and dropping in turn (the rocket equation, stage by stage). Goggles list
+each stage: what it burns and in how many tanks, its oxygen tanks, and when it drops (so many seconds up, or "drops in
+the crossing") or that it lands. They warn of fuel a stage can't burn for want of the other, and stop a rocket with a
+section out of place, a stage without a fuel or an oxygen tank, or both fuels in one stage. Only the bottom stage burns. When it runs dry its
+blocks leave the contraption and fall away as a rocket of their own (`Phase.SPENT`): tumbling, dragged by the air to
+no more than about 140 m/s, trailing what's left in its tanks as white vapour, and gone where they land, leaving
+nothing (Taran's card). The engine over it lights cold. A booster big enough to outlast the climb drops in the
+crossing, out of sight, and goggles say so.
+
+**A launch to watch** (`RocketClient`, `RocketParticles`). The ten-second count shows large on screen, with
+"Ignition" at three and "Lift-off!" at zero. The pad has a flame trench under its grate, out to vents in the side it
+faces and the one opposite (the pad now faces the way it was placed): the exhaust driven down through the grate rolls
+out of them in billows of smoke that grow as they slow and climb, with flame at their mouths at full power. As it
+climbs the rocket lays a plume along its path, puffs that hang and spread up to where the sky goes black, and its flame
+and smoke are added straight to the particle engine, so they show from as far as the rocket can be seen, where the
+game's own smoke stops at 32 blocks. The bell glows red 2 seconds after ignition, orange at 5 and white at 9
+(`RocketEngineBlock.HEAT`, 0 to 3, four lit textures and models), and cools when it goes out. On the moon there's no
+air to billow: dust and flame only.
+
+**Liquid hydrogen** (`RocketPlan.Fuel`, `RocketTankBlockEntity`, `Liquefying`, `ExpansionValveBlockEntity`). The
+Pressurizer squeezes electrolysis hydrogen alone (cold, 256 RPM, 100 mB into 100 mB of hot compressed hydrogen), which
+cools as compressed air does. The Expansion Valve liquefies it, a fifth a pass as it does air, but only chilled by
+liquid nitrogen piped into a side, a mB of which boils off out of its top for each mB of liquid hydrogen made, as real
+hydrogen liquefiers chill theirs; without it the hydrogen waits. JEI's liquefying page shows the chill. A **Rocket
+Hydrogen Tank** (450 kg, wool and aluminium plates round an aluminium tank) holds 12,000 mB of it and nothing else, and
+the pad fills it through its own line. A stage of hydrogen tanks and no kerosene ones burns hydrogen: 4,000 m/s of
+exhaust speed against kerosene's 2,900, burnt in six times its weight of liquid oxygen (kerosene 2.56), and at 0.071 kg
+a mB a tank of it weighs a fifteenth of a tank of kerosene, so it pays on upper stages. It boils off 4 mB a second from
+each tank wherever it stands, on the pad or on the moon, venting white puffs from the valve at the top of its fuel
+line; a full tank lasts 50 minutes, and goggles on each tank say how long its hydrogen has left. Hydrogen kept for the
+way home boils off while the rocket waits on the moon, so goggles on a rocket carrying some warn, without grounding
+it, to "fly back within" however many minutes the spare over what the way home burns will last.
+
+**A reason to go back.** **Armalcolite** (`Mineral.ARMALCOLITE`, `MoonTerrain`), named for Apollo 11's crew, lies at
+the hearts of the moon's ilmenite beds under the basalt plains, about a fifth of each bed, in its own ore in smooth
+basalt (four looks, laths of it in the rock). Crushed, its ore gives armalcolite (one, and three quarters of another),
+and armalcolite gives rutile directly (two, and half of another), with too little iron in it to want the black sand
+and electromagnet that ilmenite needs. Its item is a dark lump of it, the edges of its laths catching the light, drawn
+as the other ores' items are. **Helium-3**: regolith fired Blazing in the Furnace turns to glass and
+gives off 10 mB of it, dark regolith 25. The **Fusion Heater** (`FusionHeaterBlock`, `FusionHeaterBlockEntity`;
+titanium plates, Power Grid magnets, an aluminium fluid tank and an integrated circuit on Mechanical Crafters) takes
+helium-3 piped into any side but its top, 1,000 mB. Under a boiler with an engine or whistle to drive, it burns a mB
+a second and gives the boiler 4 heat, as much as two superheated blaze burners, so a bucket lasts nearly 17 minutes;
+under nothing, or a boiler with nothing to drive, it waits and burns none. Goggles say how long its helium-3 will
+last, and its plasma glows pink through its window while it burns.
+
+**A landing to fly** (`RocketEntity`, `RocketPlan.PILOT_LIFT`). After the crossing the rocket arrives 400 blocks over
+the ground falling at 40 m/s, and the first player aboard flies it down: W opens the throttle and S closes it, all the
+way in a second and a quarter, full throttle being five times the rocket's weight there or the engine's whole thrust
+if that's less. Instruments at the right of the screen show height, speed, the burning stage's fuel and the throttle
+with a mark where it would hover; the sink rate turns gold, then red with a warning sound, when it's falling too fast
+to stop. The crossing keeps back 250 m/s for a landing on the moon and 400 on Earth, several times what the flight
+computer burns, so a crew has room to learn. With no player aboard the flight computer lands it as before, at 1.5 m/s.
+Touching down faster than 3 m/s crumples the engine's legs (`RocketEngineBlock.CRUMPLED`: its fins drawn buckled), and
+faster than 6 m/s hurts the crew too. A crumpled engine won't launch (goggles say so) until 4 Titanium Sheets used on
+any part mend it, one each; broken and placed again, it stays crumpled. A rocket out of fuel comes down hard.
+
+**The nose's cone, smooth.** Block models are boxes, turned on one axis at most 45 degrees, so the cone stepped in four
+pixels at a time. It's now a mesh Forge's OBJ loader draws (`"loader": "forge:obj"`, as Create draws its flywheel),
+written by `tools/gen_obj.py`: a profile turned about the section's axis with eight flats, as the body's, curving in on
+the same bowed curve (`RocketSectionBlock.coneWidth` still steps it for the shape) from 46 pixels across to its brass
+tip, a ring every two pixels and closer near the tip. Each flat's texture is one flat unrolled at a texel to the pixel
+(`nose_cone.png`, 32 by 64): titanium shaded across as the body's flats are, three courses of plate with a rivet by each
+end of a seam, brass from 74 pixels up on a lit collar. Minecraft shades a face by the nearest of six directions;
+Forge's formula for any normal (`QuadLighter.calculateShade`) gives the same six and everything between, so it's baked
+into each vertex's colour (Forge's `vc` OBJ extension) with `shade_quads` off, normals averaged up the curve and kept
+per flat round it, and the cone shades smoothly and evenly with the boxes under it. The cone is drawn by the two blocks
+up the nose's middle over its core (parts 22 and 31), split at 48 pixels; the cabin stays box-modelled. Those two are
+never turned with the nose: a blockstate's turn moves an OBJ's corners and normals but not the colours its shading is
+baked into (Forge's `ObjModel` copies them as they are), which would light the east and west flats of a nose facing
+east as north and south, and the cone stands on its block's middle and looks the same a quarter turn round, so it needs
+no turn (found on the blast furnace's stoves, section 86). The item is a
+`forge:composite` of the cabin's boxes and a copy of the mesh with normals and no colours, as items are lit by their
+normals. The blast furnace's cones (section 86) come from the same `gen_obj.py`, so both match.
+
+**Fixes found on the way.** A rocket landing with an empty tank crashed the server ("Can't modify the empty stack" in
+`RocketEntity.touchDown`), now skipped. Hydrogen becoming a Pressurizer feed of its own broke ammonia (hydrogen piped
+in went to the feed, not beside the nitrogen) and the seal gases of gas-filled tubes: the Pressurizer now takes a seal
+gas first, then a second feed beside a feed it goes with or over a catalyst it would wait on (`PressurizingRecipe
+.waitsOver`), then a feed. Goggles on a hydrogen tank said "surveying" in place of its boil-off: each section now adds
+its own notes under the rocket's sums (`RocketPartBlockEntity.addPartNotes`).
+
+**Ponder and quests.** New scenes: "Rockets in stages" (the decoupler and the hydrogen tank: a two-stage rocket stacked,
+lit, its booster dropping away), "Landing a rocket" (the engine and the nose, on a regolith floor: throttle, a soft
+landing, crumpled legs and mending), and "Boiling with helium-3" (the fusion heater under a boiler with an engine,
+piped in steel). The launch in "Flying to the moon" now smokes from the pad's vents and its bell heats. Five quests in
+The Moon chapter: Staging, Liquid Hydrogen, Soft Landing (a checkmark), Armalcolite and Fusion Heater, 167 in all; the
+trip home's text warns that hydrogen kept for it boils off.
+
+**Tests.** 13 new GameTests: `stagingAndHydrogenSumsAddUp`, `aStagedRocketIsSurveyedStageByStage`,
+`aSpentStageFallsAwayInTheClimb`, `aHydrogenTankTakesLiquidHydrogenAndBoilsOff`,
+`aCrumpledEngineIsGroundedUntilMendedWithTitanium`, `aCrewFliesTheLandingByHand`, `aRocketOutOfFuelComesDownHard`,
+`theFlightComputerLandsItSoftly`, `hydrogenLiquefiesOnlyChilledByLiquidNitrogen`,
+`hydrogenIsSqueezedAloneButWaitsForNitrogenOverIron`, `armalcoliteLiesAtTheHeartsOfTheIlmeniteBeds`,
+`aBlazingFireDrivesHeliumOutOfMoonDust` and `aFusionHeaterBoilsABoilerOnHelium3`; `FormulaTests` knows armalcolite's
+formula. 650 of 650 plain; the companion and FTB Quests runs are in TEST_REPORT.
+
+**Checked in game.** In a dev client joined to a dev server: the smooth nose up close and from afar, on the pad and as
+an item, with no model errors in the log; two flights of a two-stage rocket from boarding, through the count, ignition
+and lift-off, the booster spent and dropped ("Stage 1 spent and dropped. Stage 2 lit"), to the crossing and a landing
+on the moon left at zero throttle, at 53 m/s, which crumpled its legs; the cone drawn in flight, where Create renders
+the rocket as a contraption; four noses facing the four ways, whose cones, shot from the same place beside each,
+measured the same on every flat; armalcolite's item in a frame beside rutile and ilmenite on a wall of its ore; and the
+new Ponder scenes and the launch's vent smoke in Ponder.
+
+Known gaps: the pad's smoke and the plume are the rider's and onlookers' only, as particles are; a spent stage can't be
+recovered (Taran's card); a crew that doesn't touch the throttle comes down hard; the cabin still opens to the sky
+from inside looking up, as it did.
+
+## 88. Gasoline engines, and a V8 on the off-roader's hood (0.55.0)
+
+Taran on 2026-11-30 at 05:47 UTC: "Can you add gasoline engines and have one visible on the hood of the off-roader?"
+Read as: a gasoline engine block beside the diesel engine, and a gasoline engine for the off-roader whose top stands up
+through the hood, the diesel staying under a closed one. Two cards went to Taran: how gasoline is made (answered 06:00
+UTC, "Naphtha reformed in a Steel Furnace") and what the engine block is like (built on the pick while it waits: 64
+RPM, 8,192 su, a redstone signal starts it). Built on 0.53.3, with main's 0.53.4 to 0.54.0 merged in.
+
+**Gasoline** (`Chemical.GASOLINE`, a pale amber; `tools/gen_gasoline.py`). Made by reforming naphtha:
+`steel_furnace/naphtha_reforming` takes 250 mB of naphtha over alumina lying in a Steel Furnace's chamber, at Hot or
+hotter, for 100 ticks, and gives 225 mB of gasoline and 50 of hydrogen, the alumina wearing an item every 16,000 mB as
+it does making ethylene. Naphtha's cracking recipe takes no catalyst, so the two share a feed fluid: of the recipes for
+one fluid, `SteelFurnaceRecipe.pick` takes the one whose catalyst lies in the chamber, else one that needs none, else
+the first, which waits for its catalyst. With alumina there naphtha reforms; without, it cracks with steam as before.
+A hot tube runs any catalyst job at Hot or below with no second fluid, so it reforms naphtha too, 250 mB at a time;
+its tooltip and the Steel Furnace's say so. Gasoline's formula is drawn as toluene, the commonest of the aromatics
+reforming makes. Tags: `mcremix:gasoline`, `mcremix:naphtha` (the gasoline engine's lesser fuel) and `forge:gasoline`.
+
+**The gasoline engine** (`GasolineEngineBlock`, `GasolineEngineBlockEntity`). The diesel engine's block and block
+entity are split into `FuelEngineBlock` and `FuelEngineBlockEntity`, which both engines share: the tank, burning a mB a
+tick, stalling dry or overloaded, the moon's oxygen, the goggles and the fuel intake. `EngineFuel` says what each runs
+on: diesel, or kerosene at three quarters; gasoline, or naphtha at three quarters.
+- 64 RPM with 128 su a RPM (8,192 su), twice the diesel's speed at half its strength, on a mB a tick.
+- No crank: a redstone signal (`GasolineEngineBlock.neighborChanged`) is its key. Powered, with fuel and air, its
+  starter turns it over for 10 ticks (`START_TICKS`) and it fires, turning the way its fan faces; it runs while the
+  signal stays and stops at once when it goes. Stalled with the signal still on, dry, overloaded or out of oxygen, it
+  waits 60 ticks (`RETRY_TICKS`), then starts again as soon as it has fuel and air; its goggles count the wait down
+  while it has fuel, and say what it needs while it has none.
+- Fuel goes in at its top and bottom (`takesFuelFrom`), by pipe or bucket.
+- The look: a little air-cooled boxer twin facing its front, on the diesel engine's steel base: a cast aluminium
+  crankcase the shaft runs through, a finned cylinder and finned head out of its front and its back, each with a spark
+  plug and a red lead, a red tank on top with a brass filler, an air cleaner with a brass filter band and a muffler on
+  its left. Its flywheel is a fan, a rim of sixteen bars turned to their places by 22.5° steps with eight vanes across
+  it, drawn as the diesel's flywheel is (`FuelEngineRenderer`, which draws either engine's). Textures measured as
+  section 83 measures them: each one's darkest 2% is at 0.68 of its mean lightness or lighter (the muffler; the diesel
+  engine's body is at 0.65).
+- Crafted from two mechanical pistons, a propeller, a fluid tank, redstone and three aluminium plates.
+- JEI: `FuelEngineCategory` draws a tab for each engine (the diesel's as before), each fuel with its power.
+
+**The V8** (`car/physics`). Each engine's numbers are an `EngineSpec`: idle, stall and redline, its torque curve,
+inertia, final drive, shift points, top speed, thirst and drag. The gearbox, torque converter and tank stay in
+`CarSpec`, and `Drivetrain` holds the fitted engine (`CarSim.fitEngine`).
+
+| | Diesel | V8 |
+| --- | --- | --- |
+| Redline | 4,300 rpm | 6,400 rpm |
+| Peak torque | 820 Nm at 3,200 rpm | 700 Nm at 4,300 rpm |
+| Final drive | 9.1 | 12 |
+| 0 to 60 / 0 to 100 km/h | 3.1 / 7.6 s | 2.8 / 6.0 s |
+| After 40 s flat out | 140 km/h | 158 km/h |
+| Fuel over those 40 s | 18.9 mB | 34.5 mB |
+
+It weighs what the diesel does (300 kg): one 60 kg lighter went over in 9 of 90 runs at random blocky hills on the
+bench, against 3 at the same weight. Those 3 (the diesel's 0) all came from a 30 m run-up into staircases one up per
+one along at about 67 km/h, launched and landing on its nose, and the keel set it back on its wheels each time; from
+50 and 80 m run-ups it never went over. Braking, cornering and climbing a step are the diesel's.
+- Fitted as the diesel is, before the body; the part bit is `OffRoader.GASOLINE` beside `ENGINE`, and a wrench gives
+  it back as itself. The item is the Off-Roader V8 (`offroader_gasoline_engine`), made on Mechanical Crafters from two
+  gasoline engines, a lead-acid battery, an encased fan and aluminium plates; the diesel's item is now called the
+  Off-Roader Diesel Engine.
+- On the car (`gen_car_model.gasoline_engine`): two banks in a V under chrome rocker covers and four headers a side,
+  all inside the hood, and on the intake a supercharger whose ribbed case stands 0.25 m up through the hood in a brass
+  collar, its drive belt down through the hood in front, and a brass scoop on top with its mouth to the wind, 0.5 m
+  over the hood in all: big enough to read at a glance from any side, and below the windscreen's top rail from the
+  driver's seat, to the right of where the driver looks.
+- Its sounds (`tools/gen_car_sounds.py`): a lumpy idle and a howl at the top, two banks of four firing in a V8's
+  uneven order over a supercharger's whine, and a starter; the client swaps them in when the engine changes. Lifting
+  off over 3,800 rpm, its exhaust pops now and then with a flame.
+- One fuel family to a tank. The tank takes the fitted engine's fuels; with none fitted, the kind already in it, or
+  either when it is empty (`FuelTank.takes`, `FuelKind` in its save). Poured the wrong kind, it says what it runs on.
+  Fitting an engine of the other kind lets the old fuel out, with a splash and a word.
+
+**Ponder and quests.** A scene for the gasoline engine (fuel piped in over its top, the lever, 64 RPM driving a fan,
+the signal cut, the moon). The naphtha scene ends on reforming, retitled Cracking and Reforming Naphtha and also on
+the gasoline bucket. The off-roader's build scene is on the V8 too, its text naming both engines. Three quests:
+Reforming Naphtha and The Gasoline Engine in Crude Oil, and an optional Off-Roader V8 in Off-Road (165 in all).
+
+**Tests.** New: `GasolineTests` (`naphthaOverAluminaIsReformedIntoGasolineAndHydrogen`, with a bare furnace making
+nothing and a hot tube reforming too; `aGasolineEngineStartsOnRedstoneAndStopsWhenItGoes`;
+`aGasolineEngineRunsWeakerOnNaphthaAndTriesAgainAfterAStall`; `theGasolineRecipesLoad`),
+`CarTests.theV8TakesGasolineAndTheDieselLetsItOut` and `MoonTests.aGasolineEngineOnTheMoonStartsOnlyOnPipedOxygen`.
+`compoundsShowTheirFormulas` failed on the first run for want of gasoline's formula, and the stall test expected a
+countdown where the goggles rightly say it needs fuel; both fixed. With main's 0.53.6 and 0.54.0 merged in, 656 of 656
+plain; with 0.53.2 merged in too, as the shared source and the jar in builds hold it, 657 of 657 plain, 664 of 664 with
+companions and 657 of 657 with FTB Quests (170 quests). Before those merges: 643 of 643, 650 of 650 and 643 of 643 (165
+quests), and with 0.53.2 644 of 644, 651 of 651 and 643 of 644, the one `partFrictionFollowsMaterialAndWeathering`,
+whose copper shaft weathered a stage within its ten ticks, the random-tick flake known since 0.27.0.
+
+**Checked in game.** In a dev client: the V8 and the diesel side by side, the V8's blower and scoop standing up through
+its hood from the front, the side and above, and from the driver's seat the scoop below the windscreen's top rail and
+right of the middle. The V8 driven flat out on the container's software-drawn client: 50 km/h at 2.4 s, 102 at 7.2 s
+and 139 at 13.3 s, on 15 mB (the diesel in 0.53.3's check: 99 at 8 s, 137 at 18 s). A gasoline engine on a lever
+driving a shaft and an encased fan: flipped on, it turned over and ran at 64 RPM with 8,192 su inside two seconds, the
+fan turning at 64; its goggles said it was running on gasoline, then, run dry with the lever still on, that it had
+stalled and needed gasoline or naphtha, and with a bucket poured in it ran again at once, its wait long over. Both
+Ponder scenes played through, the reforming step with its alumina, and JEI showed the Gasoline Engine tab with both
+fuels and the V8's Mechanical Crafting recipe. JEI's engine pages ran their last two lines past the page's edge (the
+diesel's too, from before): they are now "1 mB/t: 50s a bucket" and "Redstone starts it".
+
+Known gaps: the engine's fan moves no air; fuel let out of a car's tank for an engine of the other kind is gone, not
+spilled. The engine-block card is still open, and so are the width card and the rims question.
+
 ## 89. Lab glass carried with what it holds, and a flask (0.56.0)
 
 Taran asked on 2026-11-30 at 07:22 UTC: "Can you add the ability to hold flasks with their contents in your inventory
@@ -6311,7 +6596,8 @@ the glass lab to the glassware, and "the bench" in the design and Ponder is the 
 funnel and reflux flask. So this is built on Claude's reading (`flask-carry-cards.md` in project memory): every piece
 of glassware keeps what it holds when it is picked up and carries on when it is set down, and a new hand flask carries
 part-bucket cuts, which no bucket can lift. A card asks Taran whether a bench block is wanted as well. It was built on
-0.53.5 and numbered 0.56.0 after the blast furnace's 0.53.6, the rocket's 0.54.0 and the gasoline engine's 0.55.0.
+0.53.5, merged with main up to 0.55.0 (the blast furnace's cones, the rocket's upgrades and the gasoline engine) and
+numbered 0.56.0.
 
 **Keeping what it holds** (`KeepsContents`, `LabGlassBlock.getDrops`, `LabGlassItem`). The round flask, cow receiver,
 coil condenser, hot tube, settling flask and separating funnel each say what they hold as a part of their save
@@ -6337,11 +6623,12 @@ empty, so empties stack to 16; a filled one stacks to 1 and is called "Flask of 
 no gas and nothing past Hot. It is a Forge fluid container (`IFluidHandlerItem`) that changes only a stack of one, so
 Create's spout fills one flask of a stack and its item drain empties one. Used on lab glass it pours in what fits first
 (`LabGlass.useContainer`), so a part-full flask tops up the glass rather than itself; failing that it takes as a bucket
-would, a whole cut from the cow receiver's flask on the side clicked. On anything else that holds fluids (Create's
-basins and tanks among them) it goes before the block (`onItemUseFirst`), pouring what fits and otherwise filling up
-through the side clicked, as a pipe there would; Create's own blocks would take a container's whole fill or none.
-Sneaking, used on nothing that holds fluids, it is tipped out. Its tooltip shows its liquid's structural formula, as a
-bucket's does.
+would, a whole cut from the cow receiver's flask on the side clicked. On anything else that holds fluids, a flask
+holding something pours what fits before the block has its turn (`onItemUseFirst`), since Create's basins and tanks
+take a container's whole fill or none. Nothing poured, the block handles it by its own rules: Create's fill it from
+what they hold, and an item drain, which takes nothing in by pipe, empties it whole. Anything that doesn't handle it
+is poured into or taken from through the side clicked, as a pipe there would. Sneaking, used on nothing that holds
+fluids, it is tipped out. Its tooltip shows its liquid's structural formula, as a bucket's does.
 
 **Text.** The round flask's and cow receiver's tooltips say pieces keep what they hold and a flask takes any amount;
 the still's Ponder scene has two new boxes, a flask taking the 100 mB acetone cut and a piece keeping what it holds

@@ -221,6 +221,41 @@ public class LiquidAirTests {
 		});
 	}
 
+	/**
+	 * Compressed hydrogen warms as it expands, as real hydrogen does above about 200 K, so the valve lets it through only
+	 * with liquid nitrogen piped in beside it to chill it: a mB of that boils off for each mB of liquid hydrogen made, and
+	 * a fifth of what goes through turns liquid as with the other gases (0.54.0). Unchilled, only the few mB that make
+	 * no liquid get through, and its goggles say what it wants.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void hydrogenLiquefiesOnlyChilledByLiquidNitrogen(GameTestHelper h) {
+		ExpansionValveBlockEntity valve = valve(h, p(3, 2, 3));
+		h.setBlock(p(3, 3, 3), AllBlocks.FLUID_TANK.getDefaultState());
+		h.assertTrue(side(valve, Direction.EAST).fill(Chemical.COMPRESSED_HYDROGEN.stack(1000), FluidAction.EXECUTE)
+			== 1000, "it should take compressed hydrogen");
+		h.runAtTickTime(10, () -> {
+			h.assertTrue(valve.liquid().isEmpty() && valve.inlet().getFluidAmount() >= 1000 - Liquefying.LIQUID_SHARE,
+				"unchilled, it should liquefy none, has " + of(valve.liquid().getFluid()) + " with "
+					+ valve.inlet().getFluidAmount() + " mB waiting");
+			h.assertTrue(valve.wantsChill() && goggles(valve).contains("[mcremix.goggles.expansion_valve.needs_chill]"),
+				"and say it wants chilling: " + goggles(valve));
+			h.assertTrue(side(valve, Direction.WEST).fill(Chemical.LIQUID_NITROGEN.stack(100), FluidAction.EXECUTE) == 100
+				&& valve.chill().getFluidAmount() == 100, "liquid nitrogen piped into a side should go to chill it");
+		});
+		h.runAtTickTime(40, () -> {
+			h.assertTrue(holds(valve.liquid().getFluid(), Chemical.LIQUID_HYDROGEN, 100),
+				"100 mB of liquid nitrogen should chill out 100 mB of liquid hydrogen, gives " + of(valve.liquid().getFluid()));
+			h.assertTrue(valve.chill().isEmpty(), "with the nitrogen all boiled off, " + of(valve.chill().getFluid()) + " left");
+			int through = 1000 - valve.inlet().getFluidAmount();
+			h.assertTrue(through >= 500 && through < 500 + Liquefying.LIQUID_SHARE,
+				"about 500 mB should have gone through for it, " + through + " did");
+			h.assertTrue(holds(valve.gas().getFluid(), Chemical.HYDROGEN, through - 100),
+				"the rest out of its top as hydrogen: " + of(valve.gas().getFluid()));
+			h.assertTrue(valve.wantsChill(), "and it waits on more nitrogen for the rest");
+			h.succeed();
+		});
+	}
+
 	// ---------------------------------------------------------------- the air column
 
 	/**
@@ -590,6 +625,36 @@ public class LiquidAirTests {
 			ammonia.addCatalyst(taken);
 			h.assertTrue(ammonia.catalystWear() == wear, "taken out and put back, the catalyst should be as worn as before, "
 				+ "is " + ammonia.catalystWear());
+		});
+	}
+
+	/**
+	 * Hydrogen is squeezed on its own too since 0.54.0, into hot compressed hydrogen for the liquefier, at 256 RPM; over
+	 * iron it still waits beside the empty feed tank for the nitrogen ammonia takes it with, and nitrogen coming after
+	 * goes in beside it.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void hydrogenIsSqueezedAloneButWaitsForNitrogenOverIron(GameTestHelper h) {
+		BlockPos alone = p(4, 3, 3), iron = p(4, 3, 8);
+		PressurizerBlockEntity squeezed = PressurizerTests.turned(h, alone, 256);
+		PressurizerBlockEntity waiting = PressurizerTests.turned(h, iron, 256);
+		for (BlockPos at : new BlockPos[] { alone, iron })
+			KilnTests.walledLava(h, at.below());
+		h.assertTrue(waiting.addCatalyst(ModAir.IRON_CATALYST.asStack()).isEmpty(), "an iron catalyst should go in");
+		for (PressurizerBlockEntity p : new PressurizerBlockEntity[] { squeezed, waiting })
+			h.assertTrue(PressurizerTests.pipes(p, Direction.SOUTH).fill(Chemical.HYDROGEN.stack(300), FluidAction.EXECUTE)
+				== 300, "hydrogen should go in");
+		h.assertTrue(squeezed.feed().getAmount() == 300 && squeezed.coFeed().isEmpty(),
+			"alone, hydrogen should go in the feed tank: " + of(squeezed.feed()) + ", " + of(squeezed.coFeed()));
+		h.assertTrue(waiting.feed().isEmpty() && waiting.coFeed().getAmount() == 300,
+			"over iron it should wait in the second tank: " + of(waiting.feed()) + ", " + of(waiting.coFeed()));
+		h.assertTrue(PressurizerTests.pipes(waiting, Direction.NORTH).fill(Chemical.NITROGEN.stack(100),
+			FluidAction.EXECUTE) == 100 && waiting.feed().getAmount() == 100, "nitrogen should go in beside it");
+		h.succeedWhen(() -> {
+			h.assertTrue(holds(squeezed.output(), Chemical.HOT_COMPRESSED_HYDROGEN, 300),
+				"waiting for 300 mB of hot compressed hydrogen, have " + of(squeezed.output()) + ", " + squeezed.job());
+			h.assertTrue(holds(waiting.output(), Chemical.AMMONIA, 200), "over iron, the two should make ammonia, have "
+				+ of(waiting.output()) + ", " + waiting.job());
 		});
 	}
 
