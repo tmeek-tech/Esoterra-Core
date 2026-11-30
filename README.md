@@ -467,15 +467,18 @@ rockers under a gantry of Create's girders, with three Carbon Electrodes hanging
 quarter-ohm load, 20 V for 1.6 kW, melting only from 400 W. Water piped into its jacket keeps it from overheating, and
 once it has made 16 it tips and pours them onto a depot, belt or chest under its spout.
 
-**New colours.** Eight dye colours join vanilla's sixteen, the coal tar colours: **mauve**, **indigo**, **malachite
-green** and **maroon**, and a pale shade of each, mixed with white dye as vanilla mixes pink: **lilac**, **periwinkle**,
-**mint** and **rose**. Each comes in everything vanilla dyes (wool, carpet, concrete and its powder, terracotta and
-glazed terracotta, stained glass and panes, candles, beds, banners and their patterns from the loom, shulker boxes,
-sheep, wolves' and cats' collars, llamas' carpets, leather armour, firework stars and sign text) and in Create's dyed
-blocks (seats, sails, valve handles, toolboxes, postboxes, table cloths and nixie tubes). Each glazed terracotta is
-drawn after a Victorian encaustic tile, and four of them placed facing round, as vanilla's are, join into a bigger figure. The four base dyes have
-no recipe yet: they will be made from coal tar once distillation is built, and until then they are in the
-creative menu only. Sheep never spawn in the new colours, but take them from dye.
+**New colours.** Sixteen dye colours join vanilla's sixteen. The coal tar colours, from the dye works: **plum**,
+**indigo**, **malachite green** and **maroon**, with **lilac**, **periwinkle** and **mint** mixed from the first three
+and white dye as vanilla mixes pink, and **orchid** from plum and pink, as vanilla mixes magenta. And since 0.58.0 the
+earth and copper colours: **ochre** milled from bog iron and **sienna** fired from it, **teal** grown on copper in
+vinegar, and **forest green** mixed from naphthol, each with a pale shade from white dye: **tan**, **coral**, **aqua**
+and **sage**. Each comes in everything vanilla dyes (wool, carpet, concrete and its powder, terracotta and glazed
+terracotta, stained glass and panes, candles, beds, banners and their patterns from the loom, shulker boxes, sheep,
+wolves' and cats' collars, llamas' carpets, leather armour, firework stars and sign text) and in Create's dyed blocks
+(seats, sails, valve handles, toolboxes, postboxes, table cloths and nixie tubes), and sits in vanilla's creative tabs
+beside the vanilla colour it is nearest, not in this mod's tab. Each glazed terracotta is drawn after a Victorian
+encaustic tile, and four of them placed facing round, as vanilla's are, join into a bigger figure. Sheep never spawn
+in the new colours, but take them from dye.
 
 **Villages.** Villages are abandoned: no villagers, zombie villagers or iron golems, and no progression loot in their
 chests. They generate as ruins, with mossy stone, broken windows, burnt-out torches, cold campfires, cobwebs and weedy
@@ -685,7 +688,7 @@ src/main/java/com/mcremix/
                 casings, speed/load limits, friction heat and melting aluminium, and how copper and iron weather,
                 whichever mod adds them
   village/      Empty and ruined villages, no breeding, village loot filter
-  colour/       The eight new colours, their blocks and items, and what joins them to vanilla's and Create's
+  colour/       The sixteen new colours, their blocks and items, and what joins them to vanilla's and Create's
   compat/       Immersive Weathering soot, Power Grid heater temperatures (looked up at runtime, no compile dependency),
                 JEI tabs (compiled against JEI's API, loaded only when JEI is installed), and installing the quest
                 book for FTB Quests (plain files, no compile dependency)

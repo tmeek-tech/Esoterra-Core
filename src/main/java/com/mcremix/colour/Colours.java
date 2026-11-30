@@ -1,5 +1,10 @@
 package com.mcremix.colour;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.function.Function;
+
 import com.mcremix.mixin.DispenserBlockAccessor;
 import com.mcremix.mixin.FireBlockAccessor;
 import com.mcremix.mixin.SheepAccessor;
@@ -8,16 +13,20 @@ import com.simibubi.create.foundation.utility.DyeHelper;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.dispenser.ShulkerBoxDispenseBehavior;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.registries.ForgeRegistries;
 
-/** The eight new colours' hooks into vanilla and Create that are not blocks of their own. */
+/** The new colours' hooks into vanilla and Create that are not blocks of their own, and their place in the creative tabs. */
 public class Colours {
 
 	/**
@@ -53,43 +62,79 @@ public class Colours {
 	}
 
 	/**
-	 * Vanilla's creative tabs, beside vanilla's own colours: each new colour's things after pink's, as vanilla runs its
-	 * colours from white round to pink. They are in this mod's tab as well.
+	 * Every colour, vanilla's and this mod's, in the order the creative tabs list them: vanilla's own order, from white
+	 * round to pink, with each new colour beside the one it is nearest.
+	 */
+	public static final List<String> TAB_ORDER = List.of("white", "light_gray", "gray", "black", "brown", "tan", "ochre",
+		"sienna", "red", "maroon", "orange", "coral", "yellow", "lime", "sage", "green", "forest_green", "malachite_green",
+		"mint", "cyan", "teal", "aqua", "light_blue", "periwinkle", "blue", "indigo", "purple", "plum", "lilac", "magenta",
+		"orchid", "pink");
+
+	/**
+	 * The new colours' things go only in vanilla's creative tabs, among vanilla's own colours (Taran, 2026-11-30: in the
+	 * Colored Blocks tab, not this mod's): blocks in Colored Blocks, beds, banners, candles and shulker boxes in
+	 * Functional Blocks as well, as vanilla's are, and dyes in Ingredients. {@link #isColourItem} keeps them out of this
+	 * mod's tab.
 	 */
 	public static void fillTabs(BuildCreativeModeTabContentsEvent event) {
 		var tab = event.getTabKey();
 		if (tab == CreativeModeTabs.COLORED_BLOCKS) {
-			after(event, Items.PINK_WOOL, s -> s.wool.get());
-			after(event, Items.PINK_CARPET, s -> s.carpet.get());
-			after(event, Items.PINK_TERRACOTTA, s -> s.terracotta.get());
-			after(event, Items.PINK_CONCRETE, s -> s.concrete.get());
-			after(event, Items.PINK_CONCRETE_POWDER, s -> s.concretePowder.get());
-			after(event, Items.PINK_GLAZED_TERRACOTTA, s -> s.glazedTerracotta.get());
-			after(event, Items.PINK_STAINED_GLASS, s -> s.stainedGlass.get());
-			after(event, Items.PINK_STAINED_GLASS_PANE, s -> s.stainedGlassPane.get());
-			after(event, Items.PINK_SHULKER_BOX, s -> s.shulkerBox.get());
-			after(event, Items.PINK_BED, s -> s.bed.get());
-			after(event, Items.PINK_CANDLE, s -> s.candle.get());
-			after(event, Items.PINK_BANNER, s -> s.banner.get());
+			place(event, "wool", s -> s.wool.get());
+			place(event, "carpet", s -> s.carpet.get());
+			place(event, "terracotta", s -> s.terracotta.get());
+			place(event, "concrete", s -> s.concrete.get());
+			place(event, "concrete_powder", s -> s.concretePowder.get());
+			place(event, "glazed_terracotta", s -> s.glazedTerracotta.get());
+			place(event, "stained_glass", s -> s.stainedGlass.get());
+			place(event, "stained_glass_pane", s -> s.stainedGlassPane.get());
+			place(event, "shulker_box", s -> s.shulkerBox.get());
+			place(event, "bed", s -> s.bed.get());
+			place(event, "candle", s -> s.candle.get());
+			place(event, "banner", s -> s.banner.get());
 		} else if (tab == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-			after(event, Items.PINK_SHULKER_BOX, s -> s.shulkerBox.get());
-			after(event, Items.PINK_BED, s -> s.bed.get());
-			after(event, Items.PINK_CANDLE, s -> s.candle.get());
-			after(event, Items.PINK_BANNER, s -> s.banner.get());
+			place(event, "shulker_box", s -> s.shulkerBox.get());
+			place(event, "bed", s -> s.bed.get());
+			place(event, "candle", s -> s.candle.get());
+			place(event, "banner", s -> s.banner.get());
 		} else if (tab == CreativeModeTabs.INGREDIENTS) {
-			after(event, Items.PINK_DYE, s -> s.dye.get());
+			place(event, "dye", s -> s.dye.get());
 		}
 	}
 
-	private static void after(BuildCreativeModeTabContentsEvent event, ItemLike anchor,
-		java.util.function.Function<ColourBlocks.ColourSet, ItemLike> item) {
-		ItemStack previous = new ItemStack(anchor);
-		if (!event.getEntries().contains(previous))
-			return;
-		for (NewColour c : NewColour.values()) {
-			ItemStack stack = new ItemStack(item.apply(ColourBlocks.of(c)));
-			event.getEntries().putAfter(previous, stack, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-			previous = stack;
+	/**
+	 * Puts each new colour's thing of a kind after the colour before it in {@link #TAB_ORDER}, where the tab has
+	 * vanilla's things of that kind (if another mod took one out, ours follow the one before it).
+	 */
+	private static void place(BuildCreativeModeTabContentsEvent event, String kind,
+		Function<ColourBlocks.ColourSet, ItemLike> item) {
+		ItemStack previous = null;
+		for (String colour : TAB_ORDER) {
+			DyeColor dye = DyeColor.byName(colour, null);
+			NewColour c = dye == null ? null : NewColour.of(dye);
+			if (c == null) {
+				Item vanilla = ForgeRegistries.ITEMS.getValue(new ResourceLocation("minecraft", colour + "_" + kind));
+				ItemStack stack = vanilla == null ? ItemStack.EMPTY : new ItemStack(vanilla);
+				if (!stack.isEmpty() && event.getEntries().contains(stack))
+					previous = stack;
+			} else if (previous != null) {
+				ItemStack stack = new ItemStack(item.apply(ColourBlocks.of(c)));
+				event.getEntries().putAfter(previous, stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+				previous = stack;
+			}
 		}
+	}
+
+	private static Set<Item> colourItems;
+
+	/** Whether an item is one of the new colours' (a dye, wool, a bed...), which this mod's own tab leaves out. */
+	public static boolean isColourItem(Item item) {
+		if (colourItems == null) {
+			Set<Item> all = new HashSet<>();
+			for (ColourBlocks.ColourSet set : ColourBlocks.SETS.values())
+				for (ItemLike thing : set.items())
+					all.add(thing.asItem());
+			colourItems = all;
+		}
+		return colourItems.contains(item);
 	}
 }

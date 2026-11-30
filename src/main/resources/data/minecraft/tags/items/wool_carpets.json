@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:mauve_carpet",
+    "mcremix:plum_carpet",
     "mcremix:lilac_carpet",
     "mcremix:indigo_carpet",
     "mcremix:periwinkle_carpet",
     "mcremix:malachite_green_carpet",
     "mcremix:mint_carpet",
     "mcremix:maroon_carpet",
-    "mcremix:rose_carpet"
+    "mcremix:orchid_carpet",
+    "mcremix:ochre_carpet",
+    "mcremix:tan_carpet",
+    "mcremix:sienna_carpet",
+    "mcremix:coral_carpet",
+    "mcremix:teal_carpet",
+    "mcremix:aqua_carpet",
+    "mcremix:forest_green_carpet",
+    "mcremix:sage_carpet"
   ]
 }

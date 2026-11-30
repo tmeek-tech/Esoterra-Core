@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_two_candles",
+  "textures": {
+    "all": "mcremix:block/coral_candle",
+    "particle": "mcremix:block/coral_candle"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "create:mauve_seat",
+    "create:plum_seat",
     "create:lilac_seat",
     "create:indigo_seat",
     "create:periwinkle_seat",
     "create:malachite_green_seat",
     "create:mint_seat",
     "create:maroon_seat",
-    "create:rose_seat"
+    "create:orchid_seat",
+    "create:ochre_seat",
+    "create:tan_seat",
+    "create:sienna_seat",
+    "create:coral_seat",
+    "create:teal_seat",
+    "create:aqua_seat",
+    "create:forest_green_seat",
+    "create:sage_seat"
   ]
 }

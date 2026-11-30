@@ -3,7 +3,7 @@
 	default_quest_shape: ""
 	filename: "dyes"
 	group: ""
-	icon: "mcremix:mauve_dye"
+	icon: "mcremix:plum_dye"
 	id: "0EF308CDEA53892B"
 	images: [ ]
 	order_index: 14
@@ -136,19 +136,19 @@
 				"452A4DAE3CE278D9"
 			]
 			description: [
-				"Mauve comes from aniline and bleach. The real thing launched the synthetic dye industry, by accident. It's one of four colours only the dye works makes."
+				"Plum comes from aniline and bleach, as mauve did when it launched the synthetic dye industry, by accident. It's one of five colours only the dye works makes."
 			]
-			id: "73EA012B1EAFFC1E"
+			id: "6928689F5735A6C1"
 			rewards: [ ]
 			subtitle: "The first coal tar dye"
 			tasks: [
 				{
-					id: "6A981C250716FDFF"
-					item: "mcremix:mauve_dye"
+					id: "5367A7FE3AF004C6"
+					item: "mcremix:plum_dye"
 					type: "item"
 				}
 			]
-			title: "Mauve"
+			title: "Plum"
 			x: 1.75d
 			y: 5.25d
 		}
@@ -196,10 +196,10 @@
 		}
 		{
 			dependencies: [
-				"73EA012B1EAFFC1E"
+				"6928689F5735A6C1"
 			]
 			description: [
-				"Mix each new dye with white for a pale shade: lilac, periwinkle, mint and rose. All eight go on everything vanilla and Create dye, from wool and glass to seats and sails."
+				"Mix plum, indigo and malachite green with white for lilac, periwinkle and mint, and plum with pink for orchid. Every new colour goes on everything vanilla and Create dye, from wool and glass to seats and sails."
 			]
 			id: "6A5E8C6988122404"
 			optional: true
@@ -215,6 +215,28 @@
 			title: "Pale Shades"
 			x: 1.75d
 			y: 7.0d
+		}
+		{
+			dependencies: [
+				"6B61D77A597EB929"
+				"2B3105C1E2D06B94"
+			]
+			description: [
+				"Naphthol, sodium nitrite and ferric chloride make naphthol green, an old dark green for wool. White pales it to sage."
+			]
+			id: "77EAA08EE05F2E98"
+			rewards: [ ]
+			subtitle: "Naphthol, held by iron"
+			tasks: [
+				{
+					id: "0AE598417B23B54A"
+					item: "mcremix:forest_green_dye"
+					type: "item"
+				}
+			]
+			title: "Forest Green"
+			x: 1.75d
+			y: 1.75d
 		}
 		{
 			dependencies: [
@@ -297,7 +319,7 @@
 		}
 	]
 	subtitle: [
-		"The last chemistry, and four new colours"
+		"The last chemistry, and five new colours"
 	]
 	title: "Sulfur and Dyes"
 }

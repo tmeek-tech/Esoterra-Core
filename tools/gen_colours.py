@@ -1,13 +1,15 @@
 """
-The coal tar dyes' eight colours (design/new-colours.md): mauve, lilac, indigo, periwinkle, malachite green, mint,
-maroon and rose, on everything vanilla and Create dye. Run by gen_assets.py, last.
+The mod's sixteen colours (design/new-colours.md), on everything vanilla and Create dye: the coal tar dyes' eight (plum,
+lilac, indigo, periwinkle, malachite green, mint, maroon and orchid; plum and orchid were mauve and rose until 0.58.0)
+and eight more from 0.58.0 (ochre, tan, sienna, coral, teal, aqua, forest green and sage). Run by gen_assets.py.
 
 Vanilla's and Create's purple files are the templates: every blockstate, model, loot table, recipe, tag and name that
 vanilla or Create has for purple is written again for each new colour (vanilla's in our namespace, Create's in its own,
 as Create registers its dyed blocks for every colour there is). Textures are vanilla's and Create's own, recoloured from
 the nearest vanilla colour in OKLab so they keep their shading, and only where the sixteen differ from one another, so
 a bed's frame and pillow, a candle's wick and a postbox's metal stay as they are. The glazed terracotta patterns, after
-Victorian encaustic tiles, and the four coal tar dyes' crystals are drawn here.
+Victorian encaustic tiles, and the dyes' crystals are drawn here, and the 0.58.0 base dyes' recipes written (the first
+four's are in gen_dyes.py, with the dye works).
 
 Reads the Minecraft client jar, Forge's universal jar and Create's jar from Gradle's caches, in the versions
 gradle.properties names, so run ./gradlew compileJava once before it. gen_assets.py imports this before it wipes
@@ -29,26 +31,48 @@ RES = os.path.join(ROOT, 'src', 'main', 'resources')
 
 # in DyeColor's order after vanilla's sixteen (NewColour.java): name, display name, colour (textureDiffuseColor)
 COLOURS = [
-    ('mauve', 'Mauve', 0x9B5FA0),
+    ('plum', 'Plum', 0x5E2A55),
     ('lilac', 'Lilac', 0xC9A6D4),
     ('indigo', 'Indigo', 0x2B3F7E),
     ('periwinkle', 'Periwinkle', 0x8E9AE0),
     ('malachite_green', 'Malachite Green', 0x1E9E6A),
     ('mint', 'Mint', 0x8FDDB4),
     ('maroon', 'Maroon', 0x7E2033),
-    ('rose', 'Rose', 0xC98394),
+    ('orchid', 'Orchid', 0xD47CCB),
+    ('ochre', 'Ochre', 0xC8952C),
+    ('tan', 'Tan', 0xD8BC90),
+    ('sienna', 'Sienna', 0xC0603F),
+    ('coral', 'Coral', 0xF59A80),
+    ('teal', 'Teal', 0x1F7A7A),
+    ('aqua', 'Aqua', 0x5CC8C4),
+    ('forest_green', 'Forest Green', 0x2E5E34),
+    ('sage', 'Sage', 0xA3B88E),
 ]
 NAMES = [c[0] for c in COLOURS]
 DISPLAY = {c[0]: c[1] for c in COLOURS}
 NEW = {c[0]: c[2] for c in COLOURS}
-# the four dyes, and the pale shade each mixes with white into (Taran: names of their own)
-BASE = ['mauve', 'indigo', 'malachite_green', 'maroon']
-PALE = {'lilac': 'mauve', 'periwinkle': 'indigo', 'mint': 'malachite_green', 'rose': 'maroon'}
+# the dyes made from something else, and the pale shade each mixes with white into (Taran: names of their own). Maroon
+# has none since its rose became orchid (0.58.0)
+BASE = ['plum', 'indigo', 'malachite_green', 'maroon', 'ochre', 'sienna', 'teal', 'forest_green']
+PALE = {'lilac': 'plum', 'periwinkle': 'indigo', 'mint': 'malachite_green', 'tan': 'ochre', 'coral': 'sienna',
+        'aqua': 'teal', 'sage': 'forest_green'}
+# orchid is plum and pink, as vanilla's magenta is purple and pink
+MIXED = {'orchid': ('plum', 'pink')}
+# the earth colours are ground earth, heaped as vanilla's cocoa-brown dye is; the rest of the base dyes are crystals
+EARTH = ['ochre', 'sienna']
 # which vanilla colour's textures each is recoloured from
-SOURCE = {'mauve': 'magenta', 'lilac': 'magenta', 'indigo': 'blue', 'periwinkle': 'light_blue',
-          'malachite_green': 'cyan', 'mint': 'lime', 'maroon': 'red', 'rose': 'pink'}
-# the four dyes have no recipe here: the distillation build's stage 5 makes them from aniline
-# (design/distillation.md), and until then they are only in creative (Taran, 2026-11-15)
+SOURCE = {'plum': 'purple', 'lilac': 'magenta', 'indigo': 'blue', 'periwinkle': 'light_blue',
+          'malachite_green': 'cyan', 'mint': 'lime', 'maroon': 'red', 'orchid': 'magenta',
+          'ochre': 'orange', 'tan': 'yellow', 'sienna': 'orange', 'coral': 'pink',
+          'teal': 'cyan', 'aqua': 'light_blue', 'forest_green': 'green', 'sage': 'lime'}
+# Terracotta is where vanilla strays furthest from its dyes (cyan's is grey, purple's half brown), so carrying the
+# source's offset over made some 0.58.0 terracottas other colours' (plum's went brown, coral's was orange's, aqua's
+# mint's). These are their mean colours instead: each at its dye's hue, with its source's drop in lightness and share of
+# chroma, nudged in OKLab to at least 0.057 from every other terracotta (vanilla's own closest two are 0.047 apart).
+TERRACOTTA = {'plum': 0x492746, 'orchid': 0x9D7998, 'ochre': 0x8E6B2E, 'tan': 0x927D5B, 'sienna': 0x6F3421,
+              'coral': 0xB06752, 'teal': 0x2B4545, 'aqua': 0x5A7C7A, 'forest_green': 0x203A26, 'sage': 0x708A5B}
+# the first four dyes' recipes are the distillation build's (tools/gen_dyes.py, stage 5's dye works); the 0.58.0 four
+# are written here (gen_dye_recipes)
 
 VANILLA = {
     'white': 0xF9FFFE, 'orange': 0xF9801D, 'magenta': 0xC74EBD, 'light_blue': 0x3AB3DA, 'yellow': 0xFED83D,
@@ -213,10 +237,10 @@ def dyed_mask(variants):
     return mask
 
 
-def recolour(img, src, colour, mask=None):
+def recolour(img, src, colour, mask=None, mean=None):
     """Moves the dyed pixels of vanilla's texture in src's colour to the new colour, in OKLab: the texture's own
-    offset from its dye colour (wool is lighter than its dye, terracotta duller) is carried over, and its shading
-    kept, its chroma scaled to the new colour's."""
+    offset from its dye colour (wool is lighter than its dye, terracotta duller) is carried over, or its mean set to
+    `mean` (an RGB int), and its shading kept, its chroma scaled to the new colour's."""
     data = pixels(img)
     pts = [i for i, p in enumerate(data) if p[3] > 0 and (mask is None or mask[i])]
     if not pts:
@@ -226,6 +250,8 @@ def recolour(img, src, colour, mask=None):
     sd = oklab(hexrgb(VANILLA[src]))
     td = oklab(hexrgb(NEW[colour]))
     tm = (td[0] + (sm[0] - sd[0]), td[1] + (sm[1] - sd[1]) * 0.5, td[2] + (sm[2] - sd[2]) * 0.5)
+    if mean is not None:
+        tm = oklab(hexrgb(mean))
     k = min(math.hypot(tm[1], tm[2]) / (math.hypot(sm[1], sm[2]) or 1e-6), 1.5)
     out = img.copy()
     w = img.size[0]
@@ -273,7 +299,8 @@ def recolour_from(jar, template, colour):
     variants = [jar_png(jar, template.format(c=v)) for v in VANILLA_NAMES
                 if v != 'white' and template.format(c=v) in JAR_INDEX[jar]]
     mask = dyed_mask(variants) if len(variants) > 1 else None
-    return recolour(jar_png(jar, template.format(c=src)), src, colour, mask)
+    mean = TERRACOTTA.get(colour) if template.endswith('/block/{c}_terracotta.png') else None
+    return recolour(jar_png(jar, template.format(c=src)), src, colour, mask, mean)
 
 
 JAR_INDEX = {MC: set(MC.namelist()), CREATE: set(CREATE.namelist()), FORGE: set(FORGE.namelist())}
@@ -353,7 +380,7 @@ def _corner(x, y):
 
 # each design gives a point of the figure a region: 0 the ground, 1 cream inlay, 2 dark inlay, 3 a second ground
 
-def _quatrefoil(x, y):  # mauve: a quatrefoil in a frame
+def _quatrefoil(x, y):  # plum: a quatrefoil in a frame
     a, b = _fold(x, y)
     r = math.hypot(a, b)
     lobe = math.hypot(a - 6.5, b)
@@ -488,7 +515,7 @@ def _lozenge(x, y):  # maroon: nested lozenges, a chequer where four meet
     return 0
 
 
-def _roundel(x, y):  # rose: an eight-petalled roundel in a ring
+def _roundel(x, y):  # orchid: an eight-petalled roundel in a ring
     dx, dy = x - 16, y - 16
     r = math.hypot(dx, dy)
     pet = abs(math.cos(4 * math.atan2(dy, dx)))
@@ -506,8 +533,186 @@ def _roundel(x, y):  # rose: an eight-petalled roundel in a ring
     return 0
 
 
-GLAZED = {'mauve': _quatrefoil, 'lilac': _fleur, 'indigo': _star, 'periwinkle': _rings,
-          'malachite_green': _meander, 'mint': _rosette, 'maroon': _lozenge, 'rose': _roundel}
+def _turned(x, y):
+    """A point's coordinates about the figure's centre, turned by quarter turns onto the arm along +x: u along it, v
+    across it."""
+    dx, dy = x - 16, y - 16
+    k = round(math.atan2(dy, dx) / (math.pi / 2))
+    t = -k * math.pi / 2
+    return dx * math.cos(t) - dy * math.sin(t), dx * math.sin(t) + dy * math.cos(t)
+
+
+def _maltese(x, y):  # ochre: a Maltese cross in a ring
+    u, v = _turned(x, y)
+    r = math.hypot(x - 16, y - 16)
+    if r < 1.8:
+        return 1
+    # each arm widens outward, its end notched in a V
+    if 1.0 < u and abs(v) < 0.4 + 0.5 * u and u < 8.6 + 0.6 * abs(v) and r < 11.0:
+        return 2
+    if r < 11.6:
+        return 3
+    if r < 12.9:
+        return 1
+    ca, cb = _corner(x, y)
+    cr = math.hypot(ca, cb)
+    if cr < 3.6:
+        return 1 if cr < 1.8 else 2
+    return 0
+
+
+def _octagon(x, y):  # tan: an octagon, and a dot where four meet
+    a, b = abs(x - 16), abs(y - 16)
+    o = max(a, b, (a + b) / 1.38)
+    if o >= 14.4:
+        ca, cb = _corner(x, y)
+        return 1 if ca + cb < 2.4 else 2
+    if o > 13.2:
+        return 1
+    if 10.2 < o < 11.4:
+        return 2
+    ast = (a ** (2 / 3) + b ** (2 / 3)) ** 1.5
+    if ast < 6.2:
+        return 2 if ast > 2.2 else 1
+    return 0
+
+
+def _sunburst(x, y):  # sienna: a sun of sixteen rays, long and short
+    dx, dy = x - 16, y - 16
+    r = math.hypot(dx, dy)
+    ang = math.atan2(dy, dx)
+    if r < 2.4:
+        return 1
+    if r < 4.0:
+        return 2
+    step = math.pi / 8
+    k = round(ang / step)
+    off = abs(ang - k * step) * r  # distance across the nearest ray
+    long_ = k % 2 == 0
+    reach = 15.5 if long_ else 10.5
+    if r < reach and off < 1.9 * (1 - (r - 4.0) / (reach - 4.0)) + 0.3:
+        return 1 if long_ else 2
+    ca, cb = _corner(x, y)
+    if ca + cb < 4.4 and min(ca, cb) < 1.1:
+        return 3
+    return 0
+
+
+# a tulip, its cup up (row 0 is furthest from the figure's middle), for _tulips to stand on each arm
+_TULIP = [
+    '....1....',
+    '.1..1..1.',
+    '.11.1.11.',
+    '.1111111.',
+    '.1111111.',
+    '.1111111.',
+    '..11111..',
+    '...111...',
+    '....2....',
+    '.33.2.33.',
+    '..33233..',
+    '....2....',
+]
+
+
+def _tulips(x, y):  # coral: four tulips round a lozenge
+    u, v = _turned(x, y)
+    row = int(math.floor(14.0 - u))
+    col = int(math.floor(v + 4.5))
+    if 0 <= row < len(_TULIP) and 0 <= col < 9:
+        ch = _TULIP[row][col]
+        if ch != '.':
+            return int(ch)
+    d = abs(x - 16) + abs(y - 16)
+    if d < 2.6:
+        return 2 if d > 1.2 else 1
+    ca, cb = _corner(x, y)
+    if ca + cb < 2.6:
+        return 2
+    return 0
+
+
+def _ripples(x, y):  # teal: ripples spreading from where four tiles meet
+    ca, cb = _corner(x, y)
+    cr = math.hypot(ca, cb)
+    for ring, reg in ((3.4, 1), (6.9, 2), (10.4, 1)):
+        if abs(cr - ring) < 0.65:
+            return reg
+    if cr < 1.6:
+        return 2
+    r = math.hypot(x - 16, y - 16)
+    if r < 2.2:
+        return 1
+    if r < 3.4:
+        return 2
+    a, b = _fold(x, y)
+    if b < 0.7 and 3.4 <= a < 5.8:
+        return 3
+    return 0
+
+
+def _astroid(x, y):  # aqua: a four-pointed star of arcs, a ring in each crook
+    a, b = abs(x - 16), abs(y - 16)
+    ast = (a ** (2 / 3) + b ** (2 / 3)) ** 1.5
+    if ast < 2.4:
+        return 1
+    if ast < 6.0:
+        return 3
+    if ast < 7.0:
+        return 2
+    if ast < 14.8:
+        return 1
+    d = math.hypot(a - 9.0, b - 9.0)
+    if d < 2.9:
+        return 2 if d > 1.6 else 3
+    ca, cb = _corner(x, y)
+    if ca + cb < 2.6:
+        return 2
+    return 0
+
+
+def _pinwheel(x, y):  # forest green: four leaves swirling round
+    dx, dy = x - 16, y - 16
+    r = math.hypot(dx, dy)
+    ang = math.atan2(dy, dx)
+    if r < 2.6:
+        return 2
+    if r < 14.6:
+        best = 9.0
+        for k in range(4):
+            mid = k * math.pi / 2 + 0.065 * r  # the leaf's midrib, curling as it goes out
+            d = (ang - mid + math.pi) % (2 * math.pi) - math.pi
+            best = min(best, abs(d) * r)
+        t = (r - 2.6) / 12.0
+        width = 3.8 * math.sin(math.pi * t ** 0.9)
+        if best < width:
+            return 2 if best < 0.5 and 0.12 < t < 0.85 else 1
+    ca, cb = _corner(x, y)
+    if math.hypot(ca, cb) < 3.4:
+        return 3
+    return 0
+
+
+def _trellis(x, y):  # sage: a trellis, a flower in every opening
+    u, v = x - 16, y - 16
+    p, q = (u + v) % 16, (u - v) % 16
+    if abs(p - 8) < 0.8 or abs(q - 8) < 0.8:
+        return 2
+    pp, qq = min(p, 16 - p), min(q, 16 - q)
+    d = math.hypot(pp, qq) / math.sqrt(2)  # from the middle of the opening
+    if d < 0.9:
+        return 2
+    if d < 2.6:
+        return 1
+    if max(pp, qq) > 6.0:
+        return 3
+    return 0
+
+
+GLAZED = {'plum': _quatrefoil, 'lilac': _fleur, 'indigo': _star, 'periwinkle': _rings,
+          'malachite_green': _meander, 'mint': _rosette, 'maroon': _lozenge, 'orchid': _roundel,
+          'ochre': _maltese, 'tan': _octagon, 'sienna': _sunburst, 'coral': _tulips,
+          'teal': _ripples, 'aqua': _astroid, 'forest_green': _pinwheel, 'sage': _trellis}
 
 
 # ------------------------------------------------------------------------------------------------ vanilla
@@ -549,7 +754,9 @@ def gen_vanilla_assets():
             if t == 'block/{c}_glazed_terracotta':
                 save_png(glazed_figure(c).crop((0, 0, 16, 16)), out)
             elif t == 'item/{c}_dye':
-                if c in BASE:
+                if c in EARTH:  # ground earth, heaped as vanilla's cocoa-brown dye
+                    save_png(recolour(jar_png(MC, 'assets/minecraft/textures/item/brown_dye.png'), 'brown', c), out)
+                elif c in BASE:
                     save_png(crystal_dye(c), out)
                 else:  # the pale shades are mixed dyes, so they look like vanilla's mixed dyes (pink, lime...)
                     save_png(recolour(jar_png(MC, 'assets/minecraft/textures/item/purple_dye.png'), 'purple', c), out)
@@ -564,6 +771,34 @@ def gen_vanilla_assets():
         # a llama's carpet (LlamaDecorLayerMixin)
         save_png(recolour_from(MC, 'assets/minecraft/textures/entity/llama/decor/{c}.png', c),
                  res('assets', 'mcremix', 'textures', 'entity', 'llama', 'decor', c + '.png'))
+
+
+def mixes():
+    """Each mixed dye's two dyes: a pale shade's base and white, orchid's plum and pink."""
+    return {**{pale: (base, 'white') for pale, base in PALE.items()}, **MIXED}
+
+
+def gen_dye_recipes():
+    """The 0.58.0 base dyes, each from something the mod already makes, so a player can guess the way: ochre is ground
+    bog iron (limonite, the yellow earth painters dug), fired into sienna as raw sienna is burnt; teal is verdigris,
+    the crust copper grows in vinegar in the air; forest green is naphthol green, naphthol nitrosated and taken up by
+    iron, as wool was dyed dark green."""
+    write_json(res('data', 'mcremix', 'recipes', 'milling', 'ochre_dye.json'), {
+        'type': 'create:milling', 'processingTime': 150,
+        'ingredients': [{'item': 'mcremix:bog_iron'}],
+        'results': [{'item': 'mcremix:ochre_dye', 'count': 2}, {'item': 'mcremix:ochre_dye', 'chance': 0.25}]})
+    write_json(res('data', 'mcremix', 'recipes', 'firing', 'sienna_dye.json'), {
+        'type': 'mcremix:firing', 'ingredient': {'item': 'mcremix:ochre_dye'},
+        'result': {'item': 'mcremix:sienna_dye'}, 'heat': 'hot', 'time': 200})
+    write_json(res('data', 'mcremix', 'recipes', 'airing', 'teal_dye.json'), {
+        'type': 'mcremix:airing', 'processingTime': 400,
+        'ingredients': [{'tag': 'forge:ingots/copper'}, {'fluid': 'mcremix:vinegar', 'amount': 250}],
+        'results': [{'item': 'mcremix:teal_dye', 'count': 4}]})
+    write_json(res('data', 'mcremix', 'recipes', 'mixing', 'forest_green_dye.json'), {
+        'type': 'create:mixing',
+        'ingredients': [{'item': 'mcremix:naphthol'}, {'item': 'mcremix:naphthol'}, {'item': 'mcremix:sodium_nitrite'},
+                        {'fluid': 'mcremix:ferric_chloride', 'amount': 250}],
+        'results': [{'item': 'mcremix:forest_green_dye', 'count': 8}]})
 
 
 def wool_like(kind, colour):
@@ -600,11 +835,11 @@ def gen_vanilla_data():
                       'result': {'item': wool_like(kind, c)}}
             ns = 'mcremix' if c in NAMES else 'minecraft'
             write_json(res('data', ns, 'recipes', f'dye_{c}_{kind}.json'), recipe)
-    for pale, base in PALE.items():
-        write_json(res('data', 'mcremix', 'recipes', f'{pale}_dye.json'), {
-            'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'group': f'{pale}_dye',
-            'ingredients': [{'item': dye_item(base)}, {'item': 'minecraft:white_dye'}],
-            'result': {'item': dye_item(pale), 'count': 2}})
+    for shade, (base, other) in mixes().items():
+        write_json(res('data', 'mcremix', 'recipes', f'{shade}_dye.json'), {
+            'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'group': f'{shade}_dye',
+            'ingredients': [{'item': dye_item(base)}, {'item': dye_item(other)}],
+            'result': {'item': dye_item(shade), 'count': 2}})
     # what unlocks each recipe in the recipe book: vanilla's advancements for its purple recipes, made ours, and one
     # for each pale shade like vanilla's for pink from red and white
     for name in jar_names(MC, 'data/minecraft/advancements/recipes/'):
@@ -617,10 +852,10 @@ def gen_vanilla_data():
             text = ours(text, c).replace('has_purple_', f'has_{c}_')
             write_json(res('data', 'mcremix', 'advancements', *rel.replace('purple', c).split('/')), json.loads(text))
     template = MC.read('data/minecraft/advancements/recipes/misc/pink_dye_from_red_white_dye.json').decode()
-    for pale, base in PALE.items():
-        text = (template.replace('minecraft:pink_dye_from_red_white_dye', f'mcremix:{pale}_dye')
+    for shade, (base, _) in mixes().items():
+        text = (template.replace('minecraft:pink_dye_from_red_white_dye', f'mcremix:{shade}_dye')
                 .replace('minecraft:red_dye', dye_item(base)).replace('has_red_dye', f'has_{base}_dye'))
-        write_json(res('data', 'mcremix', 'advancements', 'recipes', 'misc', f'{pale}_dye.json'), json.loads(text))
+        write_json(res('data', 'mcremix', 'advancements', 'recipes', 'misc', f'{shade}_dye.json'), json.loads(text))
     # tags: wherever vanilla or Forge lists a purple thing, ours go too
     for jar, ns_prefix in ((MC, 'data/minecraft/tags/'), (FORGE, 'data/forge/tags/')):
         for name in jar_names(jar, ns_prefix):
@@ -664,7 +899,7 @@ def create_ours(text, colour):
 
 def gen_create():
     """Create registers its seats, sails, valve handles, toolboxes, postboxes, table cloths and nixie tubes for every
-    colour DyeColor has, so it has eight more of each: their files go in Create's namespace, from its purple ones."""
+    colour DyeColor has, so it has sixteen more of each: their files go in Create's namespace, from its purple ones."""
     for name in CREATE.namelist():
         if 'purple' not in os.path.basename(name) and '/purple.' not in name and '/purple/' not in name:
             continue
@@ -714,6 +949,7 @@ def create_lang():
 def gen_colours():
     gen_vanilla_assets()
     gen_vanilla_data()
+    gen_dye_recipes()
     gen_create()
     path = res('assets', 'mcremix', 'lang', 'en_us.json')
     lang = json.load(open(path)) if os.path.exists(path) else {}

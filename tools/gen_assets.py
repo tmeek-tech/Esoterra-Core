@@ -7428,9 +7428,10 @@ def cooling_lang():
 
 
 def clean():
-    """Everything under assets/mcremix and data/ is generated; start from nothing so renamed files do not linger."""
+    """Everything under assets/mcremix, data/ and the colours' files in Create's and vanilla's assets is generated;
+    start from nothing so renamed files do not linger (mauve's and rose's did, 0.58.0)."""
     import shutil
-    for d in (ASSETS, DATA):
+    for d in (ASSETS, DATA, os.path.join(RES, 'assets', 'create'), os.path.join(RES, 'assets', 'minecraft')):
         if os.path.isdir(d):
             shutil.rmtree(d)
 

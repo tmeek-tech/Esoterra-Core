@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:mauve_candle",
+    "mcremix:plum_candle",
     "mcremix:lilac_candle",
     "mcremix:indigo_candle",
     "mcremix:periwinkle_candle",
     "mcremix:malachite_green_candle",
     "mcremix:mint_candle",
     "mcremix:maroon_candle",
-    "mcremix:rose_candle"
+    "mcremix:orchid_candle",
+    "mcremix:ochre_candle",
+    "mcremix:tan_candle",
+    "mcremix:sienna_candle",
+    "mcremix:coral_candle",
+    "mcremix:teal_candle",
+    "mcremix:aqua_candle",
+    "mcremix:forest_green_candle",
+    "mcremix:sage_candle"
   ]
 }
