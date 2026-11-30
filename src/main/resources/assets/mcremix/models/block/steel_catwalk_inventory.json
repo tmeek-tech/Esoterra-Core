@@ -9,14 +9,14 @@
   "elements": [
     {
       "from": [
-        0,
+        1,
         6,
-        0
+        1
       ],
       "to": [
-        16,
+        15,
         8,
-        16
+        15
       ],
       "faces": {
         "up": {
@@ -28,36 +28,36 @@
         "north": {
           "texture": "#catwalk_grating_side",
           "uv": [
-            0,
             1,
-            16,
+            1,
+            15,
             3
           ]
         },
         "south": {
           "texture": "#catwalk_grating_side",
           "uv": [
-            0,
             1,
-            16,
+            1,
+            15,
             3
           ]
         },
         "east": {
           "texture": "#catwalk_grating_side",
           "uv": [
-            0,
             1,
-            16,
+            1,
+            15,
             3
           ]
         },
         "west": {
           "texture": "#catwalk_grating_side",
           "uv": [
-            0,
             1,
-            16,
+            1,
+            15,
             3
           ]
         }

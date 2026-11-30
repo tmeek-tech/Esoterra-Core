@@ -1682,11 +1682,15 @@ def clockwork_wheel(rim, teeth_out, ring_sides, tooth_turns, spoke_width, hoop=N
     inner = rim - 1.5
     half_side = rim * math.tan(math.pi / ring_sides)
     lo, hi = 8 - half_side, 8 + half_side
-    bars = [((lo, 7, 8 + inner), (hi, 9, 8 + rim)), ((lo, 7, 8 - rim), (hi, 9, 8 - inner)),
-            ((8 - rim, 7, lo), (8 - inner, 9, hi)), ((8 + inner, 7, lo), (8 + rim, 9, hi))]
+
+    def ring_bars(y0, y1):
+        return [((lo, y0, 8 + inner), (hi, y1, 8 + rim)), ((lo, y0, 8 - rim), (hi, y1, 8 - inner)),
+                ((8 - rim, y0, lo), (8 - inner, y1, hi)), ((8 + inner, y0, lo), (8 + rim, y1, hi))]
     ring_turns = [0, 45] if ring_sides == 8 else [0, 22.5, 45, -22.5]
+    # round the ring every other bar is a twentieth of a pixel thinner each side, so where two overlap at a corner
+    # their faces never lie in one plane and flicker (as gen_oil's flywheel rim)
     elements = [clockwork_box([round(c, 3) for c in a], [round(c, 3) for c in b], turn=t)
-                for t in ring_turns for a, b in bars]
+                for i, t in enumerate(ring_turns) for a, b in ring_bars(*((7, 9) if i % 2 == 0 else (7.05, 8.95)))]
     out = 8 + teeth_out
     teeth = [((8 + rim, 7, 7), (out, 9, 9)), ((16 - out, 7, 7), (8 - rim, 9, 9)),
              ((7, 7, 8 + rim), (9, 9, out)), ((7, 7, 16 - out), (9, 9, 8 - rim))]
@@ -1695,11 +1699,13 @@ def clockwork_wheel(rim, teeth_out, ring_sides, tooth_turns, spoke_width, hoop=N
     elements += [clockwork_box((8 - inner, 7.5, w0), (8 + inner, 8.5, w1), turn=22.5),
                  clockwork_box((w0, 7.5, 8 - inner), (w1, 8.5, 8 + inner), turn=22.5)]
     if hoop:
+        # inside the spokes where it crosses them, and its own corners apart, as the ring's
         half = hoop * math.tan(math.pi / 8)
         lo, hi = round(8 - half, 3), round(8 + half, 3)
-        bars = [((lo, 7.5, 8 + hoop - 1), (hi, 8.5, 8 + hoop)), ((lo, 7.5, 8 - hoop), (hi, 8.5, 9 - hoop)),
-                ((8 - hoop, 7.5, lo), (9 - hoop, 8.5, hi)), ((7 + hoop, 7.5, lo), (8 + hoop, 8.5, hi))]
-        elements += [clockwork_box(a, b, turn=t) for t in (0, 45) for a, b in bars]
+        for t, (y0, y1) in ((0, (7.55, 8.45)), (45, (7.6, 8.4))):
+            bars = [((lo, y0, 8 + hoop - 1), (hi, y1, 8 + hoop)), ((lo, y0, 8 - hoop), (hi, y1, 9 - hoop)),
+                    ((8 - hoop, y0, lo), (9 - hoop, y1, hi)), ((7 + hoop, y0, lo), (8 + hoop, y1, hi))]
+            elements += [clockwork_box(a, b, turn=t) for a, b in bars]
     elements.append(clockwork_box((6, 6, 6), (10, 10, 10), side=(3, 4), end=(3, 0)))
     return elements
 
@@ -1737,11 +1743,15 @@ def clock_bridge_model(kind, lie):
     boxes = []  # (from, to, turn about the shaft)
 
     def ring(z0, z1, inner, outer):
+        # a twentieth of a pixel slimmer than the plate it is set in, and its turned bars a tenth, so no two of their
+        # faces lie in one plane where they overlap and flicker
         half = outer * math.tan(math.pi / 8)
         lo, hi = 8 - half, 8 + half
-        bars = [((lo, 8 + inner, z0), (hi, 8 + outer, z1)), ((lo, 8 - outer, z0), (hi, 8 - inner, z1)),
-                ((8 - outer, lo, z0), (8 - inner, hi, z1)), ((8 + inner, lo, z0), (8 + outer, hi, z1))]
-        boxes.extend((a, b, t) for t in (0, 45) for a, b in bars)
+        for t, inset in ((0, 0.05), (45, 0.1)):
+            a0, a1 = z0 + inset, z1 - inset
+            bars = [((lo, 8 + inner, a0), (hi, 8 + outer, a1)), ((lo, 8 - outer, a0), (hi, 8 - inner, a1)),
+                    ((8 - outer, lo, a0), (8 - inner, hi, a1)), ((8 + inner, lo, a0), (8 + outer, hi, a1))]
+            boxes.extend((a, b, t) for a, b in bars)
 
     def bridge(z0, z1):
         ring(z0, z1, 2.1, 3.6)  # round any shaft, Create's four pixels as well as brass's three

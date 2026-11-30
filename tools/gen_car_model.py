@@ -327,8 +327,10 @@ def chassis():
     m.box((-0.30, -0.24, -0.50), (0.30, -0.20, 0.40), 'frame')
     # the fuel tank between the rails at the back
     m.box((-0.32, -0.20, -1.92), (0.32, 0.02, -1.42), 'tank')
-    # the exhaust down the right rail, out under the back
-    m.box((-0.31, -0.08, -2.10), (-0.25, -0.02, 0.70), 'exhaust')
+    # the exhaust down the right rail, out under the back, its underside a tenth of a pixel below the crossmembers'
+    # and the bumper's it runs through and its front end as far inside the crossmember it starts in (flush, faces
+    # flicker)
+    m.box((-0.31, -0.08 - 0.1 / PX, -2.10), (-0.25, -0.02, 0.70 - 0.1 / PX), 'exhaust')
     m.box((-0.35, -0.12, -1.70), (-0.21, 0.00, -1.20), 'exhaust')  # the silencer
     # bumpers, on the frame's ends: the front one with its winch and tow hooks drawn a pixel at a time
     relief(m, BUMPER, (-BUMPER.w / PX / 2, -0.1875, 2.0), (1, 0, 0), (0, 1, 0))
@@ -336,8 +338,8 @@ def chassis():
     for side in (1, -1):
         x0, x1 = sorted((side * 0.30, side * 0.38))
         m.box((x0, -0.05, -2.16), (x1, 0.03, -2.12), 'tow')
-    # the steering box and the tie rod's arm
-    m.box((0.30, -0.06, 1.46), (0.42, 0.06, 1.64), 'frame_dark')
+    # the steering box and the tie rod's arm, a tenth of a pixel proud of the rail's side
+    m.box((0.30, -0.06, 1.46), (0.42 + 0.1 / PX, 0.06, 1.64), 'frame_dark')
     return m
 
 
@@ -401,8 +403,9 @@ def body():
             m.box((x0, 0.04, za), (x1, side_top, zb), 'andesite_casing')
         rx0, rx1 = sorted((s * 0.79, s * 0.87))
         m.box((rx0, side_top, -2.07), (rx1, side_top + 0.04, 0.63), 'brass')
-        # the cowl's side, and the awning's poles
-        m.box((x0, 0.04, 0.42), (x1, 0.72, 0.62), 'andesite_casing')
+        # the cowl's side over the rail (below it the casing is already there, and two boxes' faces in one plane
+        # flicker), and the awning's poles
+        m.box((x0, side_top + 0.04, 0.42), (x1, 0.72, 0.62), 'andesite_casing')
         for z in (0.40, -1.90):
             m.bar((s * 0.80, side_top + 0.04, z), (s * 0.80, AWNING_LO, z), 0.05, 'brass')
         # a step up into the doorway, between the tyres
@@ -453,7 +456,8 @@ def body():
 def hems(m, end):
     """The awning's hem, hanging round its four edges: `end` across its back and front, its painted edge along its
     sides."""
-    y = AWNING_HI - end.h / PX
+    # its top a tenth of a pixel under the cloth's: flush, the two flicker
+    y = AWNING_HI - end.h / PX - 0.1 / PX
     relief(m, end, (-AWNING_HALF, y, AWNING_FRONT + 0.005), (1, 0, 0), (0, 1, 0), back=0.5)
     relief(m, end, (AWNING_HALF, y, AWNING_BACK - 0.005), (-1, 0, 0), (0, 1, 0), back=0.5)
     relief(m, AWNING_SIDE, (AWNING_HALF + 0.005, y, AWNING_FRONT), (0, 0, -1), (0, 1, 0), back=0.5)

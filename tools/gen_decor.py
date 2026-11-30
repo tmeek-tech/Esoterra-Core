@@ -255,18 +255,23 @@ def catwalk():
                 'up': face('#catwalk_grating', [0, 0, 16, 16]), 'down': face('#catwalk_grating', [0, 0, 16, 16]),
                 **{d: face('#catwalk_grating_side', [0, 1, 16, 3], cull=d) for d in ('north', 'south', 'east', 'west')}
             })]})
-        # the north edge's band; the blockstate turns it for the others
-        model(f'{prefix}steel_catwalk_edge', {'parent': 'minecraft:block/block', 'textures': tex, 'elements': [
-            el((0, 12, 0), (16, 16, 1), {
-                'north': face('#catwalk_frame', [0, 4, 16, 8], cull='north'), 'south': face('#catwalk_frame', [0, 4, 16, 8]),
-                'up': face('#catwalk_frame', [0, 1, 16, 2]), 'down': face('#catwalk_frame', [0, 14, 16, 15]),
-                'east': face('#catwalk_frame', [7, 4, 8, 8]), 'west': face('#catwalk_frame', [8, 4, 9, 8])})]})
+        # the north edge's band; the blockstate turns it for the others. It stands a tenth of a pixel proud of the
+        # grating, up and out, so its faces never lie in the plane of the grating's top or sides and flicker; the east
+        # and west bands (`_side`) half that, so where two bands overlap at a corner their tops and bottoms don't either
+        for name, out in (('steel_catwalk_edge', 0.1), ('steel_catwalk_edge_side', 0.05)):
+            low = 12 + (0.1 - out)
+            model(f'{prefix}{name}', {'parent': 'minecraft:block/block', 'textures': tex, 'elements': [
+                el((0, low, -out), (16, 16 + out, 1), {
+                    'north': face('#catwalk_frame', [0, 4, 16, 8], cull='north'),
+                    'south': face('#catwalk_frame', [0, 4, 16, 8]),
+                    'up': face('#catwalk_frame', [0, 1, 16, 2]), 'down': face('#catwalk_frame', [0, 14, 16, 15]),
+                    'east': face('#catwalk_frame', [7, 4, 8, 8]), 'west': face('#catwalk_frame', [8, 4, 9, 8])})]})
     parts = []
     for stage in STAGES:
         prefix = stage[0]
         parts.append({'when': patina_when(stage), 'apply': {'model': f'mcremix:block/{prefix}steel_catwalk_grating'}})
         for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
-            apply = {'model': f'mcremix:block/{prefix}steel_catwalk_edge'}
+            apply = {'model': f'mcremix:block/{prefix}steel_catwalk_edge' + ('_side' if y % 180 else '')}
             if y:
                 apply['y'] = y
             parts.append({'when': {**patina_when(stage), side: 'false'}, 'apply': apply})
@@ -275,8 +280,9 @@ def catwalk():
                                       'textures': stage_textures('', 'catwalk_grating', 'catwalk_grating_side',
                                                                  'catwalk_frame'),
                                       'elements': [
-        el((0, 6, 0), (16, 8, 16), {'up': face('#catwalk_grating'), 'down': face('#catwalk_grating'),
-                                    **{d: face('#catwalk_grating_side', [0, 1, 16, 3])
+        # the grating inside its frame, so their tops meet edge to edge rather than overlapping in one plane
+        el((1, 6, 1), (15, 8, 15), {'up': face('#catwalk_grating'), 'down': face('#catwalk_grating'),
+                                    **{d: face('#catwalk_grating_side', [1, 1, 15, 3])
                                        for d in ('north', 'south', 'east', 'west')}}),
         *[el(a, b, box_faces('#catwalk_frame', a, b)) for a, b in (
             ((0, 4, 0), (16, 8, 1)), ((0, 4, 15), (16, 8, 16)), ((0, 4, 1), (1, 8, 15)), ((15, 4, 1), (16, 8, 15)))]]})
@@ -292,13 +298,18 @@ def sloped(x0, x1, y_mid, z_mid, thick, length):
 
 
 def stairs_rail_elements(x0, x1):
-    """One side's handrail, drawn on the west side as you climb north: two posts, the sloped rail and a knee rail."""
+    """
+    One side's handrail, drawn on the west side as you climb north: two posts, the sloped rail and a knee rail. The
+    posts stand a tenth of a pixel in from the block's side, where the stringer's outside is, and the rails are a tenth
+    of a pixel slimmer than the posts each side, so no two of their faces lie in one plane where they cross and flicker.
+    """
     t = '#rail'
     out = []
+    x0, x1 = (x0 + 0.1, x1) if x0 == 0 else (x0, x1 - 0.1)
     for a, b in (((x0, 8, 13.5), (x1, 18, 15)), ((x0, 16, 1), (x1, 30.5, 2.5))):
         out.append(el(a, b, box_faces(t, a, b)))
     for y_mid in (24, 18):
-        a, b, rot = sloped(x0, x1, y_mid, 8, 1.5, 22.6)
+        a, b, rot = sloped(x0 + 0.1, x1 - 0.1, y_mid, 8, 1.5, 22.6)
         out.append(el(a, b, box_faces(t, a, b), rotation=rot))
     return out
 
@@ -349,36 +360,54 @@ def stairs_display():
 
 # ------------------------------------------------------------------------------------------------ railing
 
+RAILING_POST = ((0, 0, 0), (2, 16, 2))  # the north-west corner's post; a square one, so one post serves both sides
+
+
 def railing_elements(t='#rail'):
-    """One side's railing, on the north side: posts at both ends, handrail, knee rail and toe board."""
-    boxes = [((0, 0, 0), (1.5, 16, 2)), ((14.5, 0, 0), (16, 16, 2)),       # posts, meeting a neighbour's as one
-             ((1.5, 14.5, 0.25), (14.5, 16, 1.75)),                         # handrail
-             ((1.5, 7.5, 0.5), (14.5, 8.75, 1.5)),                          # knee rail
-             ((1.5, 0, 0.75), (14.5, 2.5, 1.25))]                           # toe board
+    """One side's railing, on the north side, between its corner posts: handrail, knee rail and toe board."""
+    boxes = [((2, 14.5, 0.25), (14, 16, 1.75)),                             # handrail
+             ((2, 7.5, 0.5), (14, 8.75, 1.5)),                              # knee rail
+             ((2, 0, 0.75), (14, 2.5, 1.25))]                               # toe board
     return [el(a, b, box_faces(t, a, b)) for a, b in boxes]
 
 
 def railing():
+    """
+    A railing's sides, and a post at each corner where either side meeting there has its railing, drawn once: two
+    sides' own posts would overlap there with their faces in one plane, and flicker.
+    """
     for prefix, _, _ in STAGES:
         tex = stage_textures(prefix, 'rail')
         tex['particle'] = f'mcremix:block/{prefix}steel_rail'
         model(f'{prefix}steel_railing_side', {'parent': 'minecraft:block/block', 'textures': tex,
                                               'elements': railing_elements()})
+        model(f'{prefix}steel_railing_post', {'parent': 'minecraft:block/block', 'textures': tex,
+                                              'elements': [el(*RAILING_POST, box_faces('#rail', *RAILING_POST))]})
     parts = []
+    sides = (('north', 0), ('east', 90), ('south', 180), ('west', 270))
     for stage in STAGES:
         prefix = stage[0]
-        for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
+        for side, y in sides:
             apply = {'model': f'mcremix:block/{prefix}steel_railing_side'}
             if y:
                 apply['y'] = y
             parts.append({'when': {**patina_when(stage), side: 'true'}, 'apply': apply})
+        # the post at the north-west corner, turned to each corner in turn: the corner between a side and the one before
+        for (side, y), (before, _) in zip(sides, sides[-1:] + sides[:-1]):
+            apply = {'model': f'mcremix:block/{prefix}steel_railing_post'}
+            if y:
+                apply['y'] = y
+            parts.append({'when': {'OR': [{**patina_when(stage), side: 'true'}, {**patina_when(stage), before: 'true'}]},
+                          'apply': apply})
     states('steel_railing', {'multipart': parts})
+    posts = [RAILING_POST, ((14, 0, 0), (16, 16, 2))]
     item_model('steel_railing', {'parent': 'minecraft:block/block', 'textures': {'rail': 'mcremix:block/steel_rail',
                                                                                  'particle': 'mcremix:block/steel_rail'},
                                  'display': stairs_display(),
                                  'elements': [dict(e, **{'from': [e['from'][0], e['from'][1], e['from'][2] + 7],
                                                          'to': [e['to'][0], e['to'][1], e['to'][2] + 7]})
-                                              for e in railing_elements()]})
+                                              for e in railing_elements()
+                                              + [el(a, b, box_faces('#rail', a, b)) for a, b in posts]]})
 
 
 # ------------------------------------------------------------------------------------------------ caged ladder
@@ -504,9 +533,13 @@ def creosote():
     parts = [{'when': {'axis': 'y'}, 'apply': {'model': 'mcremix:block/creosote_post'}},
              {'when': {'axis': 'z'}, 'apply': {'model': 'mcremix:block/creosote_post', 'x': 90}},
              {'when': {'axis': 'x'}, 'apply': {'model': 'mcremix:block/creosote_post', 'x': 90, 'y': 90}}]
-    for side_, turn in (('up', {}), ('down', {'x': 180}), ('north', {'x': 90}), ('east', {'x': 90, 'y': 90}),
-                        ('south', {'x': 90, 'y': 180}), ('west', {'x': 90, 'y': 270})):
-        parts.append({'when': {side_: 'true'}, 'apply': {'model': 'mcremix:block/creosote_post_stub', **turn}})
+    # a stub only across the post's axis, as the block sets them: along it a stub would lie inside the post, its sides in
+    # the plane of the post's and flickering against them
+    for side_, turn, across in (('up', {}, 'x|z'), ('down', {'x': 180}, 'x|z'), ('north', {'x': 90}, 'x|y'),
+                                ('east', {'x': 90, 'y': 90}, 'y|z'), ('south', {'x': 90, 'y': 180}, 'x|y'),
+                                ('west', {'x': 90, 'y': 270}, 'y|z')):
+        parts.append({'when': {side_: 'true', 'axis': across},
+                      'apply': {'model': 'mcremix:block/creosote_post_stub', **turn}})
     parts.append({'when': {'chain': 'true'}, 'apply': {'model': 'mcremix:block/creosote_post_chain'}})
     states('creosote_post', {'multipart': parts})
     for name, parent in (('creosote_log', 'creosote_log'), ('creosote_planks', 'creosote_planks'),

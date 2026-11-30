@@ -815,6 +815,13 @@ FIN_WAYS = {'north': ((0, -1), 'east', 'west'), 'south': ((0, 1), 'west', 'east'
             'east': ((1, 0), 'south', 'north'), 'west': ((-1, 0), 'north', 'south')}
 
 
+def fin_near(y0):
+    """Where a fin's row starts, out from the section's middle: at its root under the engine bay, where its foot stands
+    free; beside the band (12 to 15 up) at the band's flat, 24 out, and above it at the body's, 23 out. Inside those it
+    would be hidden, and its faces would lie flush with the band's top and the body's flats, and flicker."""
+    return FIN_ROOT if y0 < 12 else 24 if y0 < 15 else 23
+
+
 def fin(way, centre):
     """A fin pointing that way from centre (x, z): titanium, its edge lit; its root is inside the body."""
     (dx, dz), along, back = FIN_WAYS[way]
@@ -822,7 +829,9 @@ def fin(way, centre):
     t = FIN_THICK / 2
     elements = []
     for i, (y0, y1, reach) in enumerate(FIN):
-        near, far = FIN_ROOT, reach
+        near, far = fin_near(y0), reach
+        if far <= near:
+            continue
         if dx:
             xs = sorted((cx + dx * near, cx + dx * far))
             frm, to = (xs[0], y0, cz - t), (xs[1], y1, cz + t)
@@ -830,8 +839,9 @@ def fin(way, centre):
             zs = sorted((cz + dz * near, cz + dz * far))
             frm, to = (cx - t, y0, zs[0]), (cx + t, y1, zs[1])
         u = (far - near) / 2
+        u0, u1 = (near - FIN_ROOT) / 2, (far - FIN_ROOT) / 2
         v0, v1 = (32 - y1) / 2, (32 - y0) / 2
-        faces = {along: face('#fin', [0, v0, u, v1]), back: face('#fin', [u, v0, 0, v1]),
+        faces = {along: face('#fin', [u0, v0, u1, v1]), back: face('#fin', [u1, v0, u0, v1]),
                  way: face('#edge', [0, v0, FIN_THICK / 2, v1])}
         below = FIN[i - 1][2] if i else 0
         above = FIN[i + 1][2] if i + 1 < len(FIN) else 0
@@ -846,7 +856,9 @@ def fin(way, centre):
 
 
 def pipe(y0, y1, centre=(C, C)):
-    """The fuel line up the north-east flat from y0 to y1, turned to lie flat on it, with a brass clamp halfway."""
+    """The fuel line up the north-east flat from y0 to y1, turned to lie flat on it, with a brass clamp halfway. It
+    is drawn 0.1 lower, so its ends never lie flush with a band's foot or a section's top (flush faces flicker); one
+    section's meets the next's all the same, and its texture is the same all the way along."""
     r = PIPE_OUT / math.sqrt(2)
     ox, oz = centre[0] + r, centre[1] - r
     h = PIPE_WIDE / 2
@@ -854,7 +866,7 @@ def pipe(y0, y1, centre=(C, C)):
     faces = {side: face('#pipe', [0, v0, PIPE_WIDE / 2, v1]) for side in ('east', 'north', 'south')}
     faces['up'] = face('#pipe', [0, 0, PIPE_WIDE / 2, PIPE_WIDE / 2])
     faces['down'] = face('#pipe', [0, 0, PIPE_WIDE / 2, PIPE_WIDE / 2])
-    out = [element((ox - h, y0, oz - h), (ox + h, y1, oz + h), faces, 45, origin=(ox, oz))]
+    out = [element((ox - h, y0 - 0.1, oz - h), (ox + h, y1 - 0.1, oz + h), faces, 45, origin=(ox, oz))]
     mid = (y0 + y1) / 2
     clamp = {side: face('#clamp', [0, 0, 3, 1]) for side in ('east', 'north', 'south')}
     clamp['up'] = face('#clamp', [0, 0, 3, 2.5])
@@ -1223,8 +1235,10 @@ def fusion_heater():
         'up': face('#top', [0, 0, 16, 16], 'up'), 'down': face('#bottom', [0, 0, 16, 16], 'down')})
     base = {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout'}
     G.write_json(G.asset('models', 'block', 'fusion_heater.json'), {**base, 'textures': textures, 'elements': [cube()]})
-    # lit, the plasma and the slots glow over the casing, bright by day or night
-    glow = element((-0.01, -0.01, -0.01), (16.01, 16.01, 16.01), {
+    # lit, the plasma and the slots glow over the casing, bright by day or night: the same box drawn again after it, so
+    # at every pixel the glow lies at exactly the casing's depth and, drawn second, always wins (as vanilla draws grass's
+    # tinted sides); a hair outside it, the two fought for the pixel and flickered from a few blocks off
+    glow = element((0, 0, 0), (16, 16, 16), {
         **{d: face('#plasma', [0, 0, 16, 16], d) for d in ('north', 'south', 'east', 'west')},
         'up': face('#glow', [0, 0, 16, 16], 'up')}, light=True)
     G.write_json(G.asset('models', 'block', 'fusion_heater_lit.json'), {
