@@ -7242,15 +7242,16 @@ line, so it stands a tenth short of a wall. If something is within a quarter of 
 (looking almost straight up from a rocket on the ground, which puts the view under its pad, or a gantry built hard
 against it), Minecraft's own view is left.
 
-**Tests.** Two new GameTests in `RocketViewTests`. `seatedInARocketTheViewTakesInAllOfIt`: seated in the test rocket
-on its pad, the frame is the rocket from its engine to its tip and passes through the pad; someone beside it has none;
-at 70 degrees and 16:9 it's seen from between 15 and 25 blocks, and from every side, from 20 degrees under its middle
-to 80 over it, every corner is within 35 degrees of the middle of the view; looking straight down, the view goes all
-the way out over its nose; a wall to the west stops it a tenth short of its face, though the rocket's own blocks
-didn't; and looking straight up there's no room under the pad, so Minecraft's own view is left.
-`inFlightTheViewComesInAsAStageDrops`: a two-stage rocket in flight is framed whole, 20 blocks from its engine up,
-from where it stands; with its booster gone, what's left is framed, its middle 3.5 blocks higher and the view more
-than 3 blocks nearer. Before the merge, 676 of 676 plain.
+**Tests.** Two new GameTests in `RocketViewTests`. `seatedInARocketTheViewTakesInAllOfIt`: seated in the test rocket on
+its pad, the frame is the rocket from its engine to its tip and passes through the pad; someone beside it has none; at
+70 degrees and 16:9 it's seen from between 15 and 25 blocks, and from every side, from 20 degrees under its middle to 80
+over it, every corner is within 35 degrees of the middle of the view; looking straight down, the view goes all the way
+out over its nose; a wall to the west stops it a tenth short of its face, though the rocket's own blocks didn't; and
+looking straight up there's no room under the pad, so Minecraft's own view is left.
+`inFlightTheViewComesInAsAStageDrops`: a two-stage rocket in flight is framed whole, 20 blocks from its engine up, from
+where it stands; with its booster gone, what's left is framed, its middle 3.5 blocks higher and the view more than 3
+blocks nearer. 676 of 676 plain, 683 of 683 with companions and 676 of 676 with FTB Quests (174 quests) on the tree
+merged with 0.62.0; merged with 0.61.0, the same; on 0.59.0, 676 of 676 plain.
 
 **Checked in game.** A dev server driven over RCON and a client joined to it, 1280x720 at the default 70 degrees, on
 0.59.0 with this change. The two-stage rocket of section 87 (a part-filled kerosene booster under a full upper stage)
