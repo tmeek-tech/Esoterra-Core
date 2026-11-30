@@ -1710,6 +1710,17 @@ def clockwork_wheel(rim, teeth_out, ring_sides, tooth_turns, spoke_width, hoop=N
     return elements
 
 
+def large_cogwheel_base(name):
+    """Create's large cogwheel (name: large_cogwheel or large_cogwheel_shaftless) for the metal ones, its turned inner
+    case 0.1 px inside the other top and bottom, where Create has it 0.025 px: the two cases' faces show different
+    pixels, and 0.025 px apart they flicker from 25 blocks or so (Create's own wheel does too)."""
+    model = json.loads(json.dumps(CREATE_LARGE_COGWHEELS[name]))
+    for e in model['elements']:
+        if e.get('name') == 'GearCaseInnerRotated':
+            e['from'][1], e['to'][1] = 6.7, 9.3
+    return model
+
+
 def clockwork_models():
     """Brass shafts and cogs look fine and delicate, like a clock's works (Taran): a slender plain arbor, and thin
     spoked wheels with slender teeth, the large one with a hoop across its spokes."""
@@ -1825,6 +1836,8 @@ def gen_models_and_states():
         k: dict(v, model=v['model'].replace('block/kiln', 'block/steel_furnace')) for k, v in variants_kiln.items()}})
     write_json(asset('models', 'item', 'steel_furnace.json'), {'parent': 'mcremix:block/steel_furnace'})
 
+    for name in ('large_cogwheel', 'large_cogwheel_shaftless'):
+        write_json(asset('models', 'block', name + '_base.json'), large_cogwheel_base(name))
     for tex in TEXTURE_STAGES:
         t = lambda n: f'mcremix:block/{tex}_{n}'
         # what turns in a holder: its own material's shafts, plain titanium in a tinted titanium one
@@ -1877,11 +1890,11 @@ def gen_models_and_states():
                 'textures': {'0': t('cogwheel_axis'), '3': t('axis_top'), '1_2': t('cogwheel'),
                              'particle': t('cogwheel')}})
             write_json(asset('models', 'block', f'{tex}_large_cogwheel.json'), {
-                'parent': 'create:block/large_cogwheel',
+                'parent': 'mcremix:block/large_cogwheel_base',
                 'textures': {'0': t('cogwheel_axis'), '3': t('axis_top'), '4': t('large_cogwheel'),
                              'particle': t('large_cogwheel')}})
             write_json(asset('models', 'block', f'{tex}_large_cogwheel_shaftless.json'), {
-                'parent': 'create:block/large_cogwheel_shaftless',
+                'parent': 'mcremix:block/large_cogwheel_shaftless_base',
                 'textures': {'4': t('large_cogwheel'), 'particle': t('large_cogwheel')}})
             # an encased cog turns without its shaft, which comes out of the casing in halves where a shaft meets it
             write_json(asset('models', 'block', f'{tex}_cogwheel_shaftless.json'), {
@@ -5148,6 +5161,7 @@ def thin_pipe_item_model(m):
 # Create's pump models (tools/create_pump_models.json): its block's two flanges, its cog, modelled facing south and ten
 # pixels deep, and its item, lying along x
 CREATE_PUMP_MODELS = json.load(open(os.path.join(ROOT, 'tools', 'create_pump_models.json')))
+CREATE_LARGE_COGWHEELS = json.load(open(os.path.join(ROOT, 'tools', 'create_large_cogwheel_models.json')))
 # the axes (0 x, 1 y, 2 z) a face's texture runs along, u then v, when the face is not turned
 FACE_UV_AXES = {'north': (0, 1), 'south': (0, 1), 'east': (2, 1), 'west': (2, 1), 'up': (0, 2), 'down': (0, 2)}
 FACE_OF = {(0, 0, -1): 'north', (0, 0, 1): 'south', (-1, 0, 0): 'west', (1, 0, 0): 'east', (0, 1, 0): 'up',
