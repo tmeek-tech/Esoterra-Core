@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_mauve_dye": {
+    "has_plum_dye": {
       "conditions": {
         "items": [
           {
             "items": [
-              "mcremix:mauve_dye"
+              "mcremix:plum_dye"
             ]
           }
         ]
@@ -35,7 +35,7 @@
   "requirements": [
     [
       "has_white_dye",
-      "has_mauve_dye",
+      "has_plum_dye",
       "has_the_recipe"
     ]
   ],

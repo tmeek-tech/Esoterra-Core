@@ -1,0 +1,4 @@
+{
+  "parent": "mcremix:block/sage_stained_glass",
+  "render_type": "minecraft:translucent"
+}

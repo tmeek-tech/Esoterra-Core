@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "mcremix:forest_green_terracotta"
+  },
+  "result": "mcremix:forest_green_glazed_terracotta"
+}
