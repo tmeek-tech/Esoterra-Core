@@ -32,27 +32,28 @@ and none from y -699 up. Not checked: the jar on a real Forge server.
 ## 0.70.0: Multiblocks formed from their blocks, rocket sections whole again, and the furnaces redrawn
 
 This covers section 108 of [BUILD_NOTES.md](BUILD_NOTES.md): Taran asked "Can you revert this change for rocket parts?
-For the rest of them, launch pad included, make them form when you place the right blocks down, rather than being
-blocks of their own. Also have the blast furnace look more like the blocks it's made of", then "Make sure the blast
-furnace texture has good shading and details" and "Can you draw some better shading on the arc furnace textures?" The
-rocket's sections are placed and broken whole again, as in 0.62.1; the Arc Furnace, the blast furnace's four sections,
-the hot blast stove and the launch pad form from ordinary blocks when the last goes in, with no core, recipe or item of
-their own; and the blast furnace and Arc Furnace are redrawn. Built on main at 0.68.1 (8605d3ec), merged with 0.69.0
-(39e964e7), 0.69.1 (cdfc83c6) and 0.69.2 (95cddff7). Tested on 2026-11-30 against the same versions as 0.46.1.
+For the rest of them, launch pad included, make them form when you place the right blocks down, rather than being blocks
+of their own. Also have the blast furnace look more like the blocks it's made of", then "Make sure the blast furnace
+texture has good shading and details" and "Can you draw some better shading on the arc furnace textures?" The rocket's
+sections are placed and broken whole again, as in 0.62.1; the Arc Furnace, the blast furnace's four sections, the hot
+blast stove and the launch pad form from ordinary blocks when the last goes in, with no core, recipe or item of their
+own; and the blast furnace and Arc Furnace are redrawn. Built on main at 0.68.1 (8605d3ec), merged with 0.69.0
+(39e964e7), 0.69.1 (cdfc83c6), 0.69.2 (95cddff7) and 0.69.3 (510cbc05). Tested on 2026-11-30 against the same versions
+as 0.46.1.
 
-**Result:** 0.70.0 built with no errors and passed every GameTest in a fresh test world: 703 of 703 plain, 710 of 710
-with `-Pcompanions` and 703 of 703 with `-Pquests`, where FTB Quests loaded 173 quests. In a dev client the formed
+**Result:** 0.70.0 built with no errors and passed every GameTest in a fresh test world: 704 of 704 plain, 711 of 711
+with `-Pcompanions` and 704 of 704 with `-Pquests`, where FTB Quests loaded 173 quests. In a dev client the formed
 furnaces, stoves and Arc Furnace showed their new looks beside a furnace built of its blocks. Not checked: the jar on a
 real Forge server.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build` on the final tree: `mcremix-1.20.1-0.70.0.jar`, 11,159,827 bytes, SHA-256 `b4eb21e2…8c69f0a9`; `builds/mcremix-1.20.1-0.70.0.zip` holds the same jar. Its `mods.toml` says 0.70.0; every resource in it but `mods.toml` and `pack.mcmeta` (filled in at build) matches the source and none is missing; it has no GameTest class |
+| Build | Pass | `./gradlew build` on the final tree: `mcremix-1.20.1-0.70.0.jar`, 11,168,671 bytes, SHA-256 `1ccc2fcc…b63ccf2a`; `builds/mcremix-1.20.1-0.70.0.zip` holds the same jar. Its `mods.toml` says 0.70.0; every resource in it but `mods.toml` and `pack.mcmeta` (filled in at build) matches the source and none is missing; it has no GameTest class |
 | Generators | Pass | `tools/gen_assets.py` and `tools/gen_quests.py` run on the final tree, a second run changing nothing under `src/main/resources`; 19 chapters and 173 quests. Against main they delete the fourteen cores' blockstates, models, textures and loot tables (the seven rocket sections' loot tables going back to the sections) and the recipes of the seven formed multiblocks; write the block tag `mcremix:arc_furnace`, the blast furnace's and Arc Furnace's textures, and the text for building from blocks; and drop the rocket's no-room line |
 | Z-fighting | Pass | `python3 tools/check_zfight.py`: 0 fights and 0 near fights |
-| GameTests, plain | Pass | 703 of 703 on the final tree, merged with 0.69.2: 0.69.2's 699, less 0.63.0's 3 `AssemblyTests`, and 7 new ones; the Arc Furnace, blast furnace and rocket tests rewritten. The first run, 702 of 703, failed `aBlastFurnaceIsStackedFromSectionsEachFormedFromItsBlocks`, which put an east-facing hearth's last brick where its first part lies facing north (a test mistake, below) |
-| GameTests, with companions | Pass | 710 of 710 on the final tree, and before 0.69.1 and 0.69.2 were merged in. An earlier run, 709 of 710, failed the same test for its ring and top. Three runs in all (one plain-tree companions run, two with FTB Quests) stopped at start-up on Registrate's "Found unused register callbacks", a known dev-only flake, and ran on a retry |
-| GameTests, with FTB Quests | Pass | 703 of 703 with `-Pquests` on the final tree, and with 0.69.1 merged in: "Loaded 2 chapter groups, 19 chapters, 173 quests, 0 reward tables" |
+| GameTests, plain | Pass | 704 of 704 on the final tree, merged with 0.69.3: 0.69.3's 700 (0.69.2 added none), less 0.63.0's 3 `AssemblyTests`, and 7 new ones; the Arc Furnace, blast furnace and rocket tests rewritten. Merged with 0.69.2 only, 703 of 703. The first run, 702 of 703, failed `aBlastFurnaceIsStackedFromSectionsEachFormedFromItsBlocks`, which put an east-facing hearth's last brick where its first part lies facing north (a test mistake, below) |
+| GameTests, with companions | Pass | 711 of 711 on the final tree; 710 of 710 merged with 0.69.2 only, and before 0.69.1 and 0.69.2 were merged in. An earlier run, 709 of 710, failed the same test for its ring and top. Three runs in all (one plain-tree companions run, two with FTB Quests) stopped at start-up on Registrate's "Found unused register callbacks", a known dev-only flake, and ran on a retry |
+| GameTests, with FTB Quests | Pass | 704 of 704 with `-Pquests` on the final tree, and 703 of 703 merged with 0.69.2 only: "Loaded 2 chapter groups, 19 chapters, 173 quests, 0 reward tables" |
 | Forming | Pass | `eachMultiblockFormsWhenItsLastBlockGoesIn`: the Arc Furnace with its transformer core, the stove with its steel pipe (faced east, as built) and the pad with its bars each form the tick the last goes in; a hearth's last brick, set by someone looking west, forms it facing east, and the bosh, ring and top already on it form with it, facing as it does. `aBlockInAnOpenCellKeepsItFromFormingUntilBroken`: dirt in a bosh's middle holds it until broken out. `someoneInTheWayHoldsItUntilTheyMove`: a chicken in a bosh's middle holds it until it moves |
 | Facing | Pass | `aSectionFacesAsTheFurnaceItGoesInto`: a section faces as the one under it, whoever builds it; a hearth rebuilt under its bosh faces as the bosh; a bosh on nothing, or a top on a bosh, never forms. `anArcFurnaceFormsWhenItsLastBlockGoesIn`: built in any order, its transformer last it faces north, a deck block last east, as built |
 | Coming apart | Pass | `everyMultiblockComesApartIntoWhatItWasBuiltOf`: each, formed, broken at a block, turns back into its blocks and drops that block once; `aHotBlastStoveFormsFromItsBlocksAndComesApart`: its gas goes off as a cloud |
@@ -91,11 +92,13 @@ in a client, a real spine in hand (Exploration Remix loaded), and the jar on a r
 This covers section 106 of [BUILD_NOTES.md](BUILD_NOTES.md): Taran's answer to the card listing the other refusal
 pop-ups was "All placing and lighting ones", so every placing and lighting line on it goes, with its fifteen lang keys,
 and the off-roader's and the rocket's lines stay. The rules stay. Built on 0.69.1 (main 64879001), which is the shared
-source. Tested on 2026-11-30 against the same versions as 0.46.1.
+source, then merged with main at 0.69.3 (fb0f980f, argon tubes), which landed first, so the merged tree takes 0.69.3's
+number. Tested on 2026-11-30 against the same versions as 0.46.1.
 
 **Result:** 0.69.2 built with no errors and passed every GameTest in a fresh test world: 699 of 699 plain, 706 of 706
-with `-Pcompanions` and 699 of 699 with `-Pquests`, where FTB Quests loaded 173 quests. Not checked: the jar on a real Forge server, or a dev client (the change only
-takes text away, and the tests read the action bar).
+with `-Pcompanions` and 699 of 699 with `-Pquests`, where FTB Quests loaded 173 quests; merged with 0.69.3, 700 of 700,
+707 of 707 and 700 of 700. Not checked: the jar on a real Forge server, or a dev client (the change only takes text
+away, and the tests read the action bar).
 
 | Check | Result | How |
 | --- | --- | --- |
@@ -103,9 +106,9 @@ takes text away, and the tests read the action bar).
 | Generators | Pass | `tools/gen_assets.py` and `tools/gen_quests.py` run again: nothing changed (book `34a9eb6c344241a6`) |
 | No pop-up when placing | Pass | `bracketsBoltOnlyToSolidBlocks` and `bracketsGoDownOnTheirOwn`: a bracket with nothing solid to bolt to fits nothing and goes down nowhere, saying nothing. `anEngineGoesOnlyAgainstItsOwnMetalsTank`: iron, Create's and brass engines against the wrong tanks are refused with nothing said. `aChassisGoesDownOnlyWhereTheCarFits`: no chassis where the car won't fit, and nothing said. `aCoreSaysWhatItStillNeeds`: an empty hand on a core with blocks missing and one in the way says nothing, goggles list both, and cleared and finished it assembles. The rocket tests: an oxygen tank's core and a nose's core with a mob where its cone goes say nothing, and goggles on the tank's core name the casing wanted and the blocked cell. `furnaceMenusStayShut`: vanilla's furnace, smoker and blast furnace stay shut with nothing said |
 | No pop-up when lighting | Pass | `aFurnaceBurnsOnlyOnceLit` and `aSteelFurnaceBurnsOnlyPipedFuel`: flint and steel on an empty Furnace or Steel Furnace doesn't light it and says nothing. `aBlastFurnaceTakesAndGivesAtTheRightSections`: a stack with no top and a whole furnace with no coke stay out, saying nothing, `light()` still naming the coke; flint and steel on a lone section is left unused and ore stays in hand at a lone top, nothing said; a stove with no gas stays out, saying nothing, `light()` still naming the gas |
-| GameTests, plain | Pass | 699 of 699 |
-| GameTests, with companions | Pass | 706 of 706 |
-| GameTests, with FTB Quests | Pass | 699 of 699 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 173 quests, 0 reward tables" |
+| GameTests, plain | Pass | 699 of 699, then 700 of 700 on the tree merged with 0.69.3 |
+| GameTests, with companions | Pass | 706 of 706, then 707 of 707 merged with 0.69.3 |
+| GameTests, with FTB Quests | Pass | 699 of 699, then 700 of 700 merged with 0.69.3, with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 173 quests, 0 reward tables" |
 | Not checked | — | The jar on a real Forge server; a dev client |
 
 ## 0.69.1: No pop-up for a log without an axe or a part with no support

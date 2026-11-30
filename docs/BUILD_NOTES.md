@@ -7937,8 +7937,10 @@ oxygen tank's core: goggles name the casing wanted and the blocked cell) and
 and cold furnace lines.
 
 **Checked** with the GameTests (699 of 699 plain, 706 of 706 with `-Pcompanions` and 699 of 699 with `-Pquests`, 173
-quests) and with `tools/gen_assets.py` and `tools/gen_quests.py` run again, which changed nothing. Like section 105, the
-change only takes text away, so it had no review round or dev client look of its own.
+quests), again on the tree merged with main at 0.69.3 (fb0f980f, argon tubes coloured by spines), which landed first
+(700 of 700, 707 of 707 and 700 of 700; the merged tree takes 0.69.3's number), and with `tools/gen_assets.py` and
+`tools/gen_quests.py` run again, which changed nothing. Like section 105, the change only takes text away, so it had no
+review round or dev client look of its own.
 
 ## 107. Chimney Spider Spines colour argon tubes (0.69.3)
 
@@ -7992,7 +7994,7 @@ included, make them form when you place the right blocks down, rather than being
 blast furnace look more like the blocks it's made of." Then at 20:00 UTC: "Make sure the blast furnace texture has good
 shading and details", and in the project chat: "Can you draw some better shading on the arc furnace textures?" This
 undoes most of section 98 (0.63.0). Built on main at 0.68.1 (8605d3ec), then merged with 0.69.0 (39e964e7), 0.69.1
-(cdfc83c6) and 0.69.2 (95cddff7).
+(cdfc83c6), 0.69.2 (95cddff7) and 0.69.3 (510cbc05).
 
 **Rocket sections whole again** (`RocketSectionItem`, `RocketSectionBlock`, `RocketEngineBlock`). The engine, the
 kerosene, oxygen and hydrogen tanks, the decoupler, the cargo hold and the nose are as they were in 0.62.1: each item
@@ -8100,9 +8102,9 @@ what they are built of. `anArcFurnaceFormsWhenItsLastBlockGoesIn`: built in any 
 deck block last facing east. `aBlastFurnaceIsStackedFromSectionsEachFormedFromItsBlocks` and
 `aHotBlastStoveFormsFromItsBlocksAndComesApart` as their names say, the stove's gas going off as a cloud. The rocket's
 tests are 0.62.1's, with `sectionsArePlacedWholeAndSquare` building its pad from its blocks and wanting no word on the
-action bar where a tank has no room. On the final tree, merged with 0.69.2: 703 of 703 GameTests plain, 710 of 710 with
-`-Pcompanions` and 703 of 703 with `-Pquests` (173 quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again
-changed nothing. Before 0.69.1 and 0.69.2 were merged in, 703 of 703 plain and 710 of 710 with companions.
+action bar where a tank has no room. On the final tree, merged with 0.69.3: 704 of 704 GameTests plain, 711 of 711 with
+`-Pcompanions` and 704 of 704 with `-Pquests` (173 quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again
+changed nothing. Merged with 0.69.2 only, 703 of 703 plain, 710 of 710 with companions and 703 of 703 with quests.
 
 **Checked in game.** A dev server driven over RCON and a client joined to it, 1280x720: two whole blast furnaces with
 their stoves and a third built of its blocks beside them, unformed, to see each section against what it is built of; the
