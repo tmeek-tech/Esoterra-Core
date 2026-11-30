@@ -1118,7 +1118,12 @@ def blockstates():
         drawers = [(core, name)] + ([(NOSE_CONE_PART, 'nose_cone'), (NOSE_TIP_PART, 'nose_tip')]
                                     if block == 'rocket_nose' else [])
         for part, model in drawers:
-            if faces:
+            if model in ('nose_cone', 'nose_tip'):
+                # never turned: a blockstate's turn moves an OBJ's corners and normals but not the shading baked into
+                # its colours, so its east and west flats would be lit as north and south; the cone stands on its
+                # block's middle and looks the same a quarter turn round, so it needs no turn
+                cases.append({'when': {'part': str(part)}, 'apply': {'model': f'mcremix:block/rocket/{model}'}})
+            elif faces:
                 for facing, y in FACING_Y.items():
                     apply = {'model': f'mcremix:block/rocket/{model}'}
                     if y:

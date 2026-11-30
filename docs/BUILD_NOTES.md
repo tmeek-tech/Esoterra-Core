@@ -6388,7 +6388,11 @@ end of a seam, brass from 74 pixels up on a lit collar. Minecraft shades a face 
 Forge's formula for any normal (`QuadLighter.calculateShade`) gives the same six and everything between, so it's baked
 into each vertex's colour (Forge's `vc` OBJ extension) with `shade_quads` off, normals averaged up the curve and kept
 per flat round it, and the cone shades smoothly and evenly with the boxes under it. The cone is drawn by the two blocks
-up the nose's middle over its core (parts 22 and 31), split at 48 pixels; the cabin stays box-modelled. The item is a
+up the nose's middle over its core (parts 22 and 31), split at 48 pixels; the cabin stays box-modelled. Those two are
+never turned with the nose: a blockstate's turn moves an OBJ's corners and normals but not the colours its shading is
+baked into (Forge's `ObjModel` copies them as they are), which would light the east and west flats of a nose facing
+east as north and south, and the cone stands on its block's middle and looks the same a quarter turn round, so it needs
+no turn (the blast furnace thread found this on its stoves). The item is a
 `forge:composite` of the cabin's boxes and a copy of the mesh with normals and no colours, as items are lit by their
 normals. The blast furnace thread draws its cones with the same `gen_obj.py`, unchanged, so both match.
 

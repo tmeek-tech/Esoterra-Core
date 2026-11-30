@@ -49,8 +49,7 @@
     },
     {
       "when": {
-        "part": "22",
-        "facing": "north"
+        "part": "22"
       },
       "apply": {
         "model": "mcremix:block/rocket/nose_cone"
@@ -58,71 +57,10 @@
     },
     {
       "when": {
-        "part": "22",
-        "facing": "east"
-      },
-      "apply": {
-        "model": "mcremix:block/rocket/nose_cone",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "part": "22",
-        "facing": "south"
-      },
-      "apply": {
-        "model": "mcremix:block/rocket/nose_cone",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "part": "22",
-        "facing": "west"
-      },
-      "apply": {
-        "model": "mcremix:block/rocket/nose_cone",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "part": "31",
-        "facing": "north"
+        "part": "31"
       },
       "apply": {
         "model": "mcremix:block/rocket/nose_tip"
-      }
-    },
-    {
-      "when": {
-        "part": "31",
-        "facing": "east"
-      },
-      "apply": {
-        "model": "mcremix:block/rocket/nose_tip",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "part": "31",
-        "facing": "south"
-      },
-      "apply": {
-        "model": "mcremix:block/rocket/nose_tip",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "part": "31",
-        "facing": "west"
-      },
-      "apply": {
-        "model": "mcremix:block/rocket/nose_tip",
-        "y": 270
       }
     }
   ]
