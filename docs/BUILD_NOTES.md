@@ -8677,6 +8677,9 @@ rubber, polybutadiene, Bakelite, the PVC sheet, the fluids and buckets, and the 
 sponge, briquettes and silicon, which another thread is drawing again. No Java changed.
 
 **Checked** with `tools/gen_assets.py` run twice (the second run changed nothing; against 0.71.2 it changes the 47
-textures and nothing else), measured against vanilla's items at the sizes they're seen and side by side in an
-inventory at GUI scale, the GameTests on the merged tree, one review round (it tidied the module: its docstring names
-its callers, two unused arguments and a helper went) and in a dev client. Pictures in `builds/screenshots/0.76.0`.
+textures and nothing else), measured against vanilla's items and side by side in an inventory at GUI scale,
+`tools/check_zfight.py` (no fights), the GameTests on the merged tree (718 of 718 plain, 725 of 725 with `-Pcompanions`
+and 718 of 718 with `-Pquests`, 174 quests), one review round (it tidied the module: its docstring names its callers,
+two unused arguments and a helper went) and in a dev client joined to a dev server driven over RCON: a double chest of
+the 47 items above vanilla's powders and dyes, each item showing its new picture. Pictures in
+`builds/screenshots/0.76.0`.
