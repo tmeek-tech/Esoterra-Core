@@ -83,7 +83,7 @@ import net.minecraftforge.network.PacketDistributor;
  * <p>
  * Its chassis is placed first, and the rest are fitted by hand: four wheels, an engine (before the body, which covers
  * it), the body, then up to four of Create's seats on the body, in their own colours. Its engine is a turbo diesel or,
- * since 0.55.0, a gasoline engine ({@link EngineSpec}): the gasoline engine block's V6 since 0.60.0, sat down in a well
+ * since 0.55.0, a gasoline engine ({@link EngineSpec}): the gasoline engine block's V6 since 0.61.0, sat down in a well
  * in the hood with its pistons pumping in sight (a supercharged V8 before it). The body is a rover's (0.52.1),
  * under an awning: dye paints the awning, or a banner laid over it puts its own cloth and pattern there. A wrench
  * takes the parts off again, last fitted first where they cover each other, and, sneaking, picks up a bare chassis.
@@ -98,7 +98,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	public static final CarSpec SPEC = CarSpec.OFF_ROADER;
 	/**
 	 * The parts, as bits: a wheel each, then the engine and the body; and with the engine, whether it is the gasoline
-	 * engine (0.55.0, a V6 since 0.60.0) rather than the diesel.
+	 * engine (0.55.0, a V6 since 0.61.0) rather than the diesel.
 	 */
 	public static final int ENGINE = 1 << 4, BODY = 1 << 5, GASOLINE = 1 << 6, ALL_WHEELS = 0b1111;
 	public static final int SEATS = 4, BOOT = 18;
@@ -203,7 +203,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	public final float[] hang = new float[4], hangO = new float[4], roll = new float[4], rollO = new float[4];
 	public float steer, steerO;
 	/**
-	 * Its V6's crank, last tick and now (0.60.0): turned while the engine runs at a pace the eye can follow, about once
+	 * Its V6's crank, last tick and now (0.61.0): turned while the engine runs at a pace the eye can follow, about once
 	 * a second at idle and four times at the redline, and drawn turning with the pistons pumping.
 	 */
 	public float crank, crankO;

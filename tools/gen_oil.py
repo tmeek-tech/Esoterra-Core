@@ -18,7 +18,7 @@ from gen_gasoline import r3, wheel, wheel_elements
 G = None  # gen_assets, set by run()
 
 # the engine is bare dark steel all over, as the mod's steel is (Taran, 0.36.0: no green; 0.36.1: no yellow brass), its
-# moving parts polished (0.60.0)
+# moving parts polished (0.61.0)
 STEEL = D.STEEL
 POLISHED = [(96, 96, 100), (112, 112, 116), (128, 128, 132), (146, 146, 150), (164, 164, 168), (182, 182, 186),
             (200, 200, 204)]
@@ -298,7 +298,7 @@ STACK_TOP = 15.5
 
 def engine_elements():
     """
-    The engine's frame facing north, open so its works show (0.60.0, Taran: "Can you make the diesel engine look
+    The engine's frame facing north, open so its works show (0.61.0, Taran: "Can you make the diesel engine look
     cooler?", and on the card: open it up, its parts moving): on the base plate a bed carrying the finned cylinder at
     its front, its back open where the piston slides out, and two pedestals with the main bearings either side of the
     crank, narrow so it shows round them; behind the crank the fuel tank, the governor's gearbox on it, and a fuel line
@@ -349,7 +349,7 @@ def engine_elements():
 
 def check_stroke():
     """The piston's crown stays in the cylinder's bore, between its head and its open back, all the way round, the
-    piston placed as EngineParts places it (0.60.0: a 2 px throw on a 4.25 px rod put the crown through the head at the
+    piston placed as EngineParts places it (0.61.0: a 2 px throw on a 4.25 px rod put the crown through the head at the
     top of the stroke)."""
     crown = min(e['from'][2] for e in piston_elements()) - 8
     for step in range(360):

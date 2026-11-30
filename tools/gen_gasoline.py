@@ -6,7 +6,7 @@ the fuels' tags, its Ponder structure and its text. The off-roader's V6 is gen_c
 after gen_blast_furnace, passing itself; gasoline's fluid is in gen_assets' CHEMICALS, and this file adds to the lang
 and tag files written before it rather than owning any shared file.
 
-The engine is a V6 as Create would build one (0.60.0, Taran: "Can you make the gasoline engine a v6 in Create style"),
+The engine is a V6 as Create would build one (0.61.0, Taran: "Can you make the gasoline engine a v6 in Create style"),
 facing north with its crank across it: an andesite crankcase on the diesel engine's steel base, two banks of three
 cylinders leaning out to its front and back in a 90 degree V, the back bank a pixel along as a real V6's is, the intake
 between them with its brass filler on top, copper headers down each side into a muffler under its left end, a belt
@@ -487,7 +487,7 @@ def recipes():
         'type': 'mcremix:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
         'ingredients': [item('mcremix:alumina'), {'fluid': 'mcremix:naphtha', 'amount': 250}],
         'results': [{'fluid': 'mcremix:gasoline', 'amount': 225}, {'fluid': 'mcremix:hydrogen', 'amount': 50}]})
-    # the engine (0.60.0, a V6): three pistons, a belt for its cams, a tank and a dash of redstone for its spark, on
+    # the engine (0.61.0, a V6): three pistons, a belt for its cams, a tank and a dash of redstone for its spark, on
     # aluminium
     G.recipe('gasoline_engine', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['PPP', 'BTR', 'AAA'],

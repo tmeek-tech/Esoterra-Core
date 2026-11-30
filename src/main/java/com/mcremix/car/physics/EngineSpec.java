@@ -7,7 +7,7 @@ package com.mcremix.car.physics;
  * <ul>
  * <li>{@link #DIESEL}: the turbo diesel it was built with (0.48.0, faster in 0.53.3): pulls hard low down and goes far on
  * a tank.</li>
- * <li>{@link #GASOLINE}: the gasoline engine block's V6, sat down in the hood with its pistons in sight (0.60.0; in
+ * <li>{@link #GASOLINE}: the gasoline engine block's V6, sat down in the hood with its pistons in sight (0.61.0; in
  * 0.55.0 a supercharged V8 whose blower stood up through it, its numbers kept), revving half as high again, geared
  * shorter: quicker off the line and at speed and faster flat out, thirstier at it. It weighs what the diesel does; a
  * lighter one reared and tipped over more on blocky hills.</li>

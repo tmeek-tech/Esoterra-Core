@@ -252,7 +252,7 @@ public class CarTests {
 	}
 
 	/**
-	 * The gasoline engine (0.55.0, a V6 since 0.60.0) goes in as the diesel does and runs the car on its own numbers.
+	 * The gasoline engine (0.55.0, a V6 since 0.61.0) goes in as the diesel does and runs the car on its own numbers.
 	 * Its tank takes gasoline or naphtha and refuses diesel, saying what it wants. A wrench gives it back as itself,
 	 * the gasoline staying in the tank, which with no engine in it still takes only gasoline's kind; the diesel engine
 	 * fitted then lets the gasoline out, saying so, and takes diesel. Saved and loaded, the tank keeps its kind.

@@ -120,7 +120,7 @@ public class FuelEngineCategory extends AbstractRecipeCategory<FuelEngineCategor
 		scene.block(block.get().defaultBlockState().setValue(HorizontalKineticBlock.HORIZONTAL_FACING, Direction.SOUTH),
 			Scene.MACHINE);
 		// running: its flywheel on its right, to the west, turning about the x axis as Create turns a shaft, and its
-		// moving parts following it (0.60.0)
+		// moving parts following it (0.61.0)
 		// (a minute's ticks, 1,200, in which it turns a whole number of times, keeps the angle's float small)
 		int ticks = AnimationTickHolder.getTicks();
 		float partial = AnimationTickHolder.getPartialTicks();

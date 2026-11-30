@@ -4,7 +4,7 @@ from the exhaust with the clatter of diesel knock on top, at tickover (900 rpm) 
 a whole number of strokes long so it repeats without a seam; and the starter cranking it until it catches. The game
 plays each loop faster or slower as the engine is, crossfading the two (CarClient.java).
 
-Since 0.55.0 the gasoline engine's too, a V6 since 0.60.0 (a supercharged V8 before it): a 90 degree V6 whose two
+Since 0.55.0 the gasoline engine's too, a V6 since 0.61.0 (a supercharged V8 before it): a 90 degree V6 whose two
 banks share three crankpins, so it fires odd, two beats a quarter turn apart and then a longer wait, its banks taking
 turns into their own pipes; at a tickover (1,000 rpm) and revving (4,400 rpm); and its starter's quick turn, a catch
 and a blip of the throttle.

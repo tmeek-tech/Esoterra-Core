@@ -22,7 +22,7 @@ import dev.engine_room.flywheel.lib.visual.SimpleDynamicVisual;
 import net.minecraft.core.Direction;
 
 /**
- * Flywheel visual for an engine (0.60.0): its shaft and flywheel turning as any kinetic part's, and its moving parts
+ * Flywheel visual for an engine (0.61.0): its shaft and flywheel turning as any kinetic part's, and its moving parts
  * placed each frame by {@link EngineParts} from the shaft's angle, the V6's pistons and cam pulleys or the diesel's
  * crank, rod, piston, governor and rain cap.
  */

@@ -17,7 +17,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
 /**
- * Where an engine block's moving parts are, each frame (0.60.0): the gasoline V6's six pistons pumping in and out of
+ * Where an engine block's moving parts are, each frame (0.61.0): the gasoline V6's six pistons pumping in and out of
  * their sleeves and its two cam pulleys turning at half the crank's speed (Taran: "Can you make the gasoline engine a
  * v6 in Create style ... with moving parts?"), and the opened-up diesel's crank, rod and piston, its governor's spindle
  * and two balls, and the rain cap on its stack (Taran's card: "Open it up, parts moving"). The shaft and flywheel turn

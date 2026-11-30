@@ -31,7 +31,7 @@ import net.minecraft.world.item.DyeColor;
 /**
  * Draws an off-roader (0.48.0; two-block tyres set wide since 0.50.1, the rover's body since 0.52.1) from the parts in
  * {@link CarModel}: its chassis, engine and body as fitted (the V6's pistons pumping in a well in its hood since
- * 0.60.0), its seats in their colours, and its running gear where its springs hold it: a solid axle at each end,
+ * 0.61.0), its seats in their colours, and its running gear where its springs hold it: a solid axle at each end,
  * swinging as its wheels ride up and down, with a coil spring and a damper at each corner, the front wheels steering
  * and every wheel turning as it rolls. The awning takes its paint, or a banner laid over it is drawn there as the game
  * draws a banner's cloth, its top to the front, inside a hem of its own colour; lamps light with the engine, the brakes
@@ -50,7 +50,7 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	private static final float AWNING_LO = 1.52f, AWNING_HI = 1.56f, AWNING_BACK = -1.98f, AWNING_FRONT = 0.52f,
 		AWNING_HALF = 0.875f;
 	/**
-	 * The V6 (0.60.0): the gasoline engine block's, V6_SIZE metres to its block, its crank along the car and its middle
+	 * The V6 (0.61.0): the gasoline engine block's, V6_SIZE metres to its block, its crank along the car and its middle
 	 * here, as tools/gen_car_model.py builds it.
 	 */
 	private static final float V6_SIZE = 0.80f, V6_X = 0, V6_Y = 0.37f, V6_Z = 1.15f;
@@ -157,7 +157,7 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	}
 
 	/**
-	 * The V6's moving parts (0.60.0): its shaft with the crank's pulley, flywheel and fan turning about the car's
+	 * The V6's moving parts (0.61.0): its shaft with the crank's pulley, flywheel and fan turning about the car's
 	 * length, and its pistons and cam pulleys where EngineParts puts the block's, made the car's size.
 	 */
 	private void v6(float crank, PoseStack pose, VertexConsumer out, boolean glass) {

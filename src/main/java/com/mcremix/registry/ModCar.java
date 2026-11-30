@@ -47,7 +47,7 @@ public class ModCar {
 	public static final RegistryObject<SoundEvent> ENGINE_LOW = sound("offroader.engine_low");
 	public static final RegistryObject<SoundEvent> ENGINE_HIGH = sound("offroader.engine_high");
 	public static final RegistryObject<SoundEvent> ENGINE_START = sound("offroader.engine_start");
-	/** The gasoline engine's own (0.55.0; a V6's since 0.60.0): its odd-fire burble low and high, and a quick catch. */
+	/** The gasoline engine's own (0.55.0; a V6's since 0.61.0): its odd-fire burble low and high, and a quick catch. */
 	public static final RegistryObject<SoundEvent> GASOLINE_LOW = sound("offroader.gasoline_low");
 	public static final RegistryObject<SoundEvent> GASOLINE_HIGH = sound("offroader.gasoline_high");
 	public static final RegistryObject<SoundEvent> GASOLINE_START = sound("offroader.gasoline_start");
@@ -79,7 +79,7 @@ public class ModCar {
 		.properties(p -> p.stacksTo(1))
 		.register();
 
-	/** The gasoline engine for the car (0.55.0): the block's V6 since 0.60.0, sat down in the hood (a V8 before it). */
+	/** The gasoline engine for the car (0.55.0): the block's V6 since 0.61.0, sat down in the hood (a V8 before it). */
 	public static final ItemEntry<Item> GASOLINE_ENGINE = REGISTRATE.item("offroader_gasoline_engine", Item::new)
 		.properties(p -> p.stacksTo(1))
 		.register();
