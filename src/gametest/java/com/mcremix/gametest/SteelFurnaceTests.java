@@ -145,8 +145,8 @@ public class SteelFurnaceTests {
 		TestPlayer player = GT.player(h, p(3, 3, 2));
 		GT.click(h, player, onLava, Direction.NORTH, 0.5, new ItemStack(Items.FLINT_AND_STEEL));
 		h.assertFalse(lava.isLit(), "with nothing piped in, flint and steel should not light it");
-		h.assertTrue(Keys.of(player.actionBar).contains("[mcremix.steel_furnace.nothing_to_light]"),
-			"the player should be told it needs fuel piped in: " + Keys.of(player.actionBar));
+		h.assertTrue(player.actionBar.isEmpty(), "and say nothing (Taran asked for no pop-up), said "
+			+ Keys.of(player.actionBar));
 		h.setBlock(stone, ModBlocks.KILN.getDefaultState());
 		IFluidHandler furnacePipe = KilnTests.kiln(h, stone).getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.DOWN)
 			.orElseThrow(IllegalStateException::new);

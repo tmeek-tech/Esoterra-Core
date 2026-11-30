@@ -9,7 +9,6 @@ import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -121,18 +120,15 @@ public class KilnBlock extends HorizontalDirectionalBlock implements IBE<KilnBlo
 		}
 
 		return onBlockEntityUse(level, pos, kiln -> {
-			// flint and steel or a fire charge lights it, if there is fuel in it to catch
+			// flint and steel or a fire charge lights it, if there is fuel in it to catch (with no pop-up if not)
 			if (held.is(ModTags.Items.FURNACE_LIGHTERS)) {
 				if (kiln.isLit())
 					return InteractionResult.SUCCESS;
 				boolean flint = held.isDamageableItem();
 				level.playSound(null, pos, flint ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRECHARGE_USE,
 					SoundSource.BLOCKS, 1, level.random.nextFloat() * 0.4f + 0.8f);
-				if (!kiln.light()) {
-					player.displayClientMessage(Component.translatable(kiln.burnsSolidFuel()
-						? "mcremix.furnace.nothing_to_light" : "mcremix.steel_furnace.nothing_to_light"), true);
+				if (!kiln.light())
 					return InteractionResult.SUCCESS;
-				}
 				if (flint)
 					held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
 				else if (!player.isCreative())
@@ -177,8 +173,7 @@ public class KilnBlock extends HorizontalDirectionalBlock implements IBE<KilnBlo
 				if (rest.getCount() != held.getCount())
 					level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.6f, 0.8f);
 			} else {
-				if (!solidFuel && KilnFuels.isFuel(held))
-					player.displayClientMessage(Component.translatable("mcremix.steel_furnace.piped_fuel_only"), true);
+				// anything else stays in hand: a Steel Furnace's fuel is piped in from underneath (no pop-up says so)
 				return InteractionResult.PASS;
 			}
 

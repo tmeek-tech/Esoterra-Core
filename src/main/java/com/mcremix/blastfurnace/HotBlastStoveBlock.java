@@ -10,7 +10,6 @@ import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -169,13 +168,9 @@ public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockE
 			boolean flint = held.isDamageableItem();
 			level.playSound(null, pos, flint ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRECHARGE_USE,
 				SoundSource.BLOCKS, 1, level.random.nextFloat() * 0.4f + 0.8f);
-			if (stove.isLit())
+			// with no air or no gas it doesn't catch, and says nothing of why (Taran asked for no pop-up)
+			if (stove.isLit() || stove.light() != null)
 				return InteractionResult.SUCCESS;
-			Component why = stove.light();
-			if (why != null) {
-				player.displayClientMessage(why, true);
-				return InteractionResult.SUCCESS;
-			}
 			if (flint)
 				held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
 			else if (!player.isCreative())

@@ -15,7 +15,6 @@ import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -221,13 +220,11 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		ItemStack held = player.getItemInHand(hand);
 		BlastFurnaceBlockEntity core = BlastFurnaceBlockEntity.coreOf(level, pos);
 		if (core == null) {
-			// a lighter, or at a top what it would smelt, is told there is no furnace; anything else goes on to be used
+			// a lighter, or at a top what it would smelt, does nothing with no furnace, and says nothing (Taran asked
+			// for no pop-up); anything else goes on to be used
 			if (held.is(ModTags.Items.FURNACE_LIGHTERS) || kind == Kind.TOP && (BlastFurnaceBlockEntity.isOre(level, held)
-				|| BlastFurnaceBlockEntity.isFuel(held) || BlastFurnaceBlockEntity.isFlux(held))) {
-				if (!level.isClientSide)
-					player.displayClientMessage(Component.translatable("mcremix.blast_furnace.no_hearth"), true);
+				|| BlastFurnaceBlockEntity.isFuel(held) || BlastFurnaceBlockEntity.isFlux(held)))
 				return InteractionResult.sidedSuccess(level.isClientSide);
-			}
 			return InteractionResult.PASS;
 		}
 		if (held.is(ModTags.Items.FURNACE_LIGHTERS)) {
@@ -236,13 +233,9 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 			boolean flint = held.isDamageableItem();
 			level.playSound(null, pos, flint ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRECHARGE_USE,
 				SoundSource.BLOCKS, 1, level.random.nextFloat() * 0.4f + 0.8f);
-			if (core.isLit())
+			// with no air or no coke it doesn't catch, and says nothing of why (Taran asked for no pop-up)
+			if (core.isLit() || core.light() != null)
 				return InteractionResult.SUCCESS;
-			Component why = core.light();
-			if (why != null) {
-				player.displayClientMessage(why, true);
-				return InteractionResult.SUCCESS;
-			}
 			if (flint)
 				held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
 			else if (!player.isCreative())

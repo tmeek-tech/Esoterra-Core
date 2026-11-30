@@ -354,8 +354,8 @@ public class KilnTests {
 		GT.click(h, player, pos, Direction.NORTH, 0.5, new ItemStack(Items.FLINT_AND_STEEL));
 		h.assertFalse(kiln.isLit(), "flint and steel should not light an empty furnace");
 		h.assertTrue(player.getMainHandItem().getDamageValue() == 0, "a spark that catches nothing should not wear it");
-		h.assertTrue(Keys.of(player.actionBar).contains("[mcremix.furnace.nothing_to_light]"),
-			"the player should be told there is nothing to light: " + Keys.of(player.actionBar));
+		h.assertTrue(player.actionBar.isEmpty(), "and say nothing (Taran asked for no pop-up), said "
+			+ Keys.of(player.actionBar));
 		kiln.insertFuel(new ItemStack(Items.STICK));
 		int[] left = new int[1];
 
