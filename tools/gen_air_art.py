@@ -582,7 +582,8 @@ def handwheel(cx, cz, y0, y1, a=2.75, t=0.75):
     """
     A handwheel lying flat, as gen_oil draws the flywheel's rim: eight bars round it, four square to the axes and four
     turned 45 degrees about their middles, and two thin spokes crossing at its hub; `a` is from its middle to the
-    outside of a bar.
+    outside of a bar. The turned bars are a twentieth of a pixel thinner top and bottom, so where they overlap the
+    square ones at the corners no two faces lie in one plane and flicker.
     """
     half = a * math.tan(math.pi / 8)
     bars = [((cx - half, y0, cz - a), (cx + half, y1, cz - a + t)),
@@ -595,9 +596,9 @@ def handwheel(cx, cz, y0, y1, a=2.75, t=0.75):
         x, z = cx + sx * d, cz + sz * d
         # a bar long in x turned +45 about y lies along (1, -1): the tangent where the corner is (+,+) or (-,-)
         if sx == sz:
-            frm, to = (x - half, y0, z - t / 2), (x + half, y1, z + t / 2)
+            frm, to = (x - half, y0 + 0.05, z - t / 2), (x + half, y1 - 0.05, z + t / 2)
         else:
-            frm, to = (x - t / 2, y0, z - half), (x + t / 2, y1, z + half)
+            frm, to = (x - t / 2, y0 + 0.05, z - half), (x + t / 2, y1 - 0.05, z + half)
         e = box('#wheel', frm, to)
         e['rotation'] = {'origin': [round(x, 3), (y0 + y1) / 2, round(z, 3)], 'axis': 'y', 'angle': 45}
         els.append(e)

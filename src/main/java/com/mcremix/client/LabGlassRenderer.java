@@ -29,6 +29,12 @@ public class LabGlassRenderer<T extends SmartBlockEntity> extends SafeBlockEntit
 	/** A box to fill with {@code fluid} from its floor, in sixteenths of a block, up to {@code fill} of its height. */
 	public record Pool(FluidStack fluid, float x0, float y0, float z0, float x1, float y1, float z1, float fill) {}
 
+	/**
+	 * Pixels a pool's sides are drawn in from its box, so none lies in the plane of the glass's own face round it: two
+	 * faces in one plane flicker. A pool's box tops out as far under the glass's top.
+	 */
+	static final float INSET = .1f;
+
 	private final Function<T, List<Pool>> pools;
 
 	public LabGlassRenderer(BlockEntityRendererProvider.Context context, Function<T, List<Pool>> pools) {
@@ -48,8 +54,8 @@ public class LabGlassRenderer<T extends SmartBlockEntity> extends SafeBlockEntit
 			if (pool.fluid().isEmpty() || fill <= 0)
 				continue;
 			float top = pool.y0() + (pool.y1() - pool.y0()) * fill;
-			ForgeCatnipServices.FLUID_RENDERER.renderFluidBox(pool.fluid(), pool.x0() / 16, pool.y0() / 16,
-				pool.z0() / 16, pool.x1() / 16, top / 16, pool.z1() / 16, buffer, ms,
+			ForgeCatnipServices.FLUID_RENDERER.renderFluidBox(pool.fluid(), (pool.x0() + INSET) / 16, pool.y0() / 16,
+				(pool.z0() + INSET) / 16, (pool.x1() - INSET) / 16, top / 16, (pool.z1() - INSET) / 16, buffer, ms,
 				light, false, true);
 		}
 	}
@@ -117,7 +123,7 @@ public class LabGlassRenderer<T extends SmartBlockEntity> extends SafeBlockEntit
 	}
 
 	public static List<Pool> roundFlask(RoundFlaskBlockEntity flask) {
-		return layers(flask.contents(), RoundFlaskBlockEntity.CAPACITY, 4, 1, 4, 12, 10, 12);
+		return layers(flask.contents(), RoundFlaskBlockEntity.CAPACITY, 4, 1, 4, 12, 9.5f - INSET, 12);
 	}
 
 	public static List<Pool> cowReceiver(CowReceiverBlockEntity receiver) {
@@ -128,7 +134,7 @@ public class LabGlassRenderer<T extends SmartBlockEntity> extends SafeBlockEntit
 				continue;
 			Direction side = receiver.sideOf(i);
 			float cx = 8 + 4.5f * side.getStepX(), cz = 8 + 4.5f * side.getStepZ();
-			pools.add(new Pool(fluid, cx - 2.5f, 1, cz - 2.5f, cx + 2.5f, 7, cz + 2.5f,
+			pools.add(new Pool(fluid, cx - 2.5f, 1, cz - 2.5f, cx + 2.5f, 7 - INSET, cz + 2.5f,
 				fluid.getAmount() / (float) CowReceiverBlockEntity.CAPACITY));
 		}
 		return pools;
@@ -141,7 +147,7 @@ public class LabGlassRenderer<T extends SmartBlockEntity> extends SafeBlockEntit
 	}
 
 	public static List<Pool> settlingFlask(BenchGlassBlockEntity flask) {
-		return layers(flask.contents(), BenchGlassBlockEntity.CAPACITY, 3, 1, 3, 13, 6.5f, 13);
+		return layers(flask.contents(), BenchGlassBlockEntity.CAPACITY, 3, 1, 3, 13, 6.5f - INSET, 13);
 	}
 
 	/** What it made settles under what is still to shake, heaviest at the bottom. */
@@ -150,7 +156,7 @@ public class LabGlassRenderer<T extends SmartBlockEntity> extends SafeBlockEntit
 		fluids.sort((a, b) -> Integer.compare(density(b), density(a)));
 		fluids.add(funnel.input(0));
 		fluids.add(funnel.input(1));
-		return layers(fluids, 2 * BenchGlassBlockEntity.CAPACITY, 5, 5, 5, 11, 13, 11);
+		return layers(fluids, 2 * BenchGlassBlockEntity.CAPACITY, 5, 5, 5, 11, 13 - INSET, 11);
 	}
 
 	private static int density(FluidStack fluid) {

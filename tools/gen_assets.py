@@ -1682,11 +1682,15 @@ def clockwork_wheel(rim, teeth_out, ring_sides, tooth_turns, spoke_width, hoop=N
     inner = rim - 1.5
     half_side = rim * math.tan(math.pi / ring_sides)
     lo, hi = 8 - half_side, 8 + half_side
-    bars = [((lo, 7, 8 + inner), (hi, 9, 8 + rim)), ((lo, 7, 8 - rim), (hi, 9, 8 - inner)),
-            ((8 - rim, 7, lo), (8 - inner, 9, hi)), ((8 + inner, 7, lo), (8 + rim, 9, hi))]
+
+    def ring_bars(y0, y1):
+        return [((lo, y0, 8 + inner), (hi, y1, 8 + rim)), ((lo, y0, 8 - rim), (hi, y1, 8 - inner)),
+                ((8 - rim, y0, lo), (8 - inner, y1, hi)), ((8 + inner, y0, lo), (8 + rim, y1, hi))]
     ring_turns = [0, 45] if ring_sides == 8 else [0, 22.5, 45, -22.5]
+    # round the ring every other bar is a twentieth of a pixel thinner each side, so where two overlap at a corner
+    # their faces never lie in one plane and flicker (as gen_oil's flywheel rim)
     elements = [clockwork_box([round(c, 3) for c in a], [round(c, 3) for c in b], turn=t)
-                for t in ring_turns for a, b in bars]
+                for i, t in enumerate(ring_turns) for a, b in ring_bars(*((7, 9) if i % 2 == 0 else (7.05, 8.95)))]
     out = 8 + teeth_out
     teeth = [((8 + rim, 7, 7), (out, 9, 9)), ((16 - out, 7, 7), (8 - rim, 9, 9)),
              ((7, 7, 8 + rim), (9, 9, out)), ((7, 7, 16 - out), (9, 9, 8 - rim))]
@@ -1695,13 +1699,26 @@ def clockwork_wheel(rim, teeth_out, ring_sides, tooth_turns, spoke_width, hoop=N
     elements += [clockwork_box((8 - inner, 7.5, w0), (8 + inner, 8.5, w1), turn=22.5),
                  clockwork_box((w0, 7.5, 8 - inner), (w1, 8.5, 8 + inner), turn=22.5)]
     if hoop:
+        # inside the spokes where it crosses them, and its own corners apart, as the ring's
         half = hoop * math.tan(math.pi / 8)
         lo, hi = round(8 - half, 3), round(8 + half, 3)
-        bars = [((lo, 7.5, 8 + hoop - 1), (hi, 8.5, 8 + hoop)), ((lo, 7.5, 8 - hoop), (hi, 8.5, 9 - hoop)),
-                ((8 - hoop, 7.5, lo), (9 - hoop, 8.5, hi)), ((7 + hoop, 7.5, lo), (8 + hoop, 8.5, hi))]
-        elements += [clockwork_box(a, b, turn=t) for t in (0, 45) for a, b in bars]
+        for t, (y0, y1) in ((0, (7.55, 8.45)), (45, (7.6, 8.4))):
+            bars = [((lo, y0, 8 + hoop - 1), (hi, y1, 8 + hoop)), ((lo, y0, 8 - hoop), (hi, y1, 9 - hoop)),
+                    ((8 - hoop, y0, lo), (9 - hoop, y1, hi)), ((7 + hoop, y0, lo), (8 + hoop, y1, hi))]
+            elements += [clockwork_box(a, b, turn=t) for a, b in bars]
     elements.append(clockwork_box((6, 6, 6), (10, 10, 10), side=(3, 4), end=(3, 0)))
     return elements
+
+
+def large_cogwheel_base(name):
+    """Create's large cogwheel (name: large_cogwheel or large_cogwheel_shaftless) for the metal ones, its turned inner
+    case 0.1 px inside the other top and bottom, where Create has it 0.025 px: the two cases' faces show different
+    pixels, and 0.025 px apart they flicker from 25 blocks or so (Create's own wheel does too)."""
+    model = json.loads(json.dumps(CREATE_LARGE_COGWHEELS[name]))
+    for e in model['elements']:
+        if e.get('name') == 'GearCaseInnerRotated':
+            e['from'][1], e['to'][1] = 6.7, 9.3
+    return model
 
 
 def clockwork_models():
@@ -1737,11 +1754,15 @@ def clock_bridge_model(kind, lie):
     boxes = []  # (from, to, turn about the shaft)
 
     def ring(z0, z1, inner, outer):
+        # a twentieth of a pixel slimmer than the plate it is set in, and its turned bars a tenth, so no two of their
+        # faces lie in one plane where they overlap and flicker
         half = outer * math.tan(math.pi / 8)
         lo, hi = 8 - half, 8 + half
-        bars = [((lo, 8 + inner, z0), (hi, 8 + outer, z1)), ((lo, 8 - outer, z0), (hi, 8 - inner, z1)),
-                ((8 - outer, lo, z0), (8 - inner, hi, z1)), ((8 + inner, lo, z0), (8 + outer, hi, z1))]
-        boxes.extend((a, b, t) for t in (0, 45) for a, b in bars)
+        for t, inset in ((0, 0.05), (45, 0.1)):
+            a0, a1 = z0 + inset, z1 - inset
+            bars = [((lo, 8 + inner, a0), (hi, 8 + outer, a1)), ((lo, 8 - outer, a0), (hi, 8 - inner, a1)),
+                    ((8 - outer, lo, a0), (8 - inner, hi, a1)), ((8 + inner, lo, a0), (8 + outer, hi, a1))]
+            boxes.extend((a, b, t) for a, b in bars)
 
     def bridge(z0, z1):
         ring(z0, z1, 2.1, 3.6)  # round any shaft, Create's four pixels as well as brass's three
@@ -1815,6 +1836,8 @@ def gen_models_and_states():
         k: dict(v, model=v['model'].replace('block/kiln', 'block/steel_furnace')) for k, v in variants_kiln.items()}})
     write_json(asset('models', 'item', 'steel_furnace.json'), {'parent': 'mcremix:block/steel_furnace'})
 
+    for name in ('large_cogwheel', 'large_cogwheel_shaftless'):
+        write_json(asset('models', 'block', name + '_base.json'), large_cogwheel_base(name))
     for tex in TEXTURE_STAGES:
         t = lambda n: f'mcremix:block/{tex}_{n}'
         # what turns in a holder: its own material's shafts, plain titanium in a tinted titanium one
@@ -1867,11 +1890,11 @@ def gen_models_and_states():
                 'textures': {'0': t('cogwheel_axis'), '3': t('axis_top'), '1_2': t('cogwheel'),
                              'particle': t('cogwheel')}})
             write_json(asset('models', 'block', f'{tex}_large_cogwheel.json'), {
-                'parent': 'create:block/large_cogwheel',
+                'parent': 'mcremix:block/large_cogwheel_base',
                 'textures': {'0': t('cogwheel_axis'), '3': t('axis_top'), '4': t('large_cogwheel'),
                              'particle': t('large_cogwheel')}})
             write_json(asset('models', 'block', f'{tex}_large_cogwheel_shaftless.json'), {
-                'parent': 'create:block/large_cogwheel_shaftless',
+                'parent': 'mcremix:block/large_cogwheel_shaftless_base',
                 'textures': {'4': t('large_cogwheel'), 'particle': t('large_cogwheel')}})
             # an encased cog turns without its shaft, which comes out of the casing in halves where a shaft meets it
             write_json(asset('models', 'block', f'{tex}_cogwheel_shaftless.json'), {
@@ -5127,6 +5150,7 @@ def thin_pipe_item_model(m):
 # Create's pump models (tools/create_pump_models.json): its block's two flanges, its cog, modelled facing south and ten
 # pixels deep, and its item, lying along x
 CREATE_PUMP_MODELS = json.load(open(os.path.join(ROOT, 'tools', 'create_pump_models.json')))
+CREATE_LARGE_COGWHEELS = json.load(open(os.path.join(ROOT, 'tools', 'create_large_cogwheel_models.json')))
 # the axes (0 x, 1 y, 2 z) a face's texture runs along, u then v, when the face is not turned
 FACE_UV_AXES = {'north': (0, 1), 'south': (0, 1), 'east': (2, 1), 'west': (2, 1), 'up': (0, 2), 'down': (0, 2)}
 FACE_OF = {(0, 0, -1): 'north', (0, 0, 1): 'south', (-1, 0, 0): 'west', (1, 0, 0): 'east', (0, 1, 0): 'up',
@@ -9281,10 +9305,12 @@ def bench_parts():
 def bench_base():
     """A lab bench's base, a plate of Create's andesite casing under the glass: only the lowest of stacked benches has
     one (Taran, 2026-11-30: "a base that's textured like andesite casing unless it's placed on top of another
-    bench")."""
+    bench"). Its underside is a sheet 0.1 below the block's, as the glass standing on it has its own undersides at 0
+    and two faces in one plane flicker; the plate's sides stop at 0, so none lies in a side of the block under it."""
     c = '#casing'
     return [box([0, 0, 0], [16, 1, 16], {'north': face(c, 'north'), 'south': face(c, 'south'), 'east': face(c, 'east'),
-                                         'west': face(c, 'west'), 'up': face(c), 'down': face(c, 'down')})]
+                                         'west': face(c, 'west'), 'up': face(c)}),
+            box([0, -0.1, 0], [16, -0.1, 16], {'down': face(c, 'down')})]
 
 
 def lab_models():
@@ -9378,15 +9404,17 @@ def glass_frames(elements, glass=('#glass',)):
     glassware to highlight its shape"). A face that names no UV shows the part of the texture its place on the block
     covers, so a small box's faces seldom reach the lines round the texture's edge, and a piece of glass showed almost
     no edges. Here the glass faces lying in each plane are taken together, less what other boxes cover, and cut into
-    pieces whose UVs are chosen edge by edge: a piece whose edge is an edge of the glass takes the texture's line
-    there, a piece whose edge runs on into more glass takes none, so every edge of the shape gets a line one pixel
-    wide, however big its face, and the seams between a piece's boxes get none.
+    pieces whose UVs are chosen edge by edge: a piece whose edge is an edge of the glass takes the texture's line there,
+    a piece whose edge runs on into more glass takes none, so every edge of the shape gets a line one pixel wide,
+    however big its face, and the seams between a piece's boxes get none.
 
-    Where a box stands on a face (the neck on a flask's shoulder), the face is cut away under it with no line round
-    the hole: the box's own sides draw the crease, once. Where glass runs into other glass (the receiver's arms into
-    its hub), each draws the line where it goes in. What isn't glass (the stand's iron, the coil, a cork) covers glass
-    without lines of its own being drawn round it. Turned boxes are framed each on its own. The lines are white on
-    every side, unshaded, as a highlight is; each piece is a flat element with one face."""
+    Where a box stands on a face (the neck on a flask's shoulder), the face is cut away under it with no line round the
+    hole: the box's own sides draw the crease, once. So is it where a box that isn't glass has a face of its own flush
+    in the plane (the coil's end, the stand's ring round a stem), as two faces in one plane flicker. Where glass runs
+    into other glass (the receiver's arms into its hub), each draws the line where it goes in. What isn't glass (the
+    stand's iron, the coil, a cork) covers glass without lines of its own being drawn round it. Turned boxes are framed
+    each on its own. The lines are white on every side, unshaded, as a highlight is; each piece is a flat element with
+    one face."""
 
     def size(e):
         return math.prod(e['to'][n] - e['from'][n] for n in range(3))
@@ -9411,12 +9439,20 @@ def glass_frames(elements, glass=('#glass',)):
     for (d, plane, tex, turned), rects in groups.items():
         k, far, ua, uflip, va, vflip = FACE_AXES[d]
         rests, cuts = [], []  # boxes covering the face drawn round by others, and glass it runs into
-        for o in still if turned is None else []:
+        # a turned box is framed on its own, but what isn't glass, turned with it, can still lie flush in its face
+        flush_only = turned is not None
+        near = still if not flush_only else [o for o in elements if o.get('rotation') == elements[turned]['rotation']]
+        for o in near:
             lo, hi = o['from'][k], o['to'][k]
             r = (o['from'][ua], o['from'][va], o['to'][ua], o['to'][va], size(o))
-            if lo < plane < hi and any(f['texture'] in glass for f in o['faces'].values()):
+            is_glass = any(f['texture'] in glass for f in o['faces'].values())
+            if not flush_only and lo < plane < hi and is_glass:
                 cuts.append(r)
-            elif lo < plane < hi or lo < hi and plane == (lo if far else hi):
+            elif not flush_only and (lo < plane < hi or lo < hi and plane == (lo if far else hi)):
+                rests.append(r)
+            elif lo < hi and plane == (hi if far else lo) and not is_glass:
+                # a box whose own face lies in the plane, facing the same way (the coil's end in the condenser's top,
+                # the stand's ring round the funnel's stem): it shows there, and glass over it would flicker with it
                 rests.append(r)
         lo_a, lo_b = min(r[0] for r in rects), min(r[1] for r in rects)
         hi_a, hi_b = max(r[2] for r in rects), max(r[3] for r in rects)

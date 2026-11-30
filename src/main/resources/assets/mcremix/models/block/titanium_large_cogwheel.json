@@ -1,5 +1,5 @@
 {
-  "parent": "create:block/large_cogwheel",
+  "parent": "mcremix:block/large_cogwheel_base",
   "textures": {
     "0": "mcremix:block/titanium_cogwheel_axis",
     "3": "mcremix:block/titanium_axis_top",

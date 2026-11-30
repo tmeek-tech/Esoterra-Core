@@ -587,7 +587,7 @@ def hearth_upper(lit):
         # the taphole's plug glows in the dark: its opening again over the arch, lit, its top corners left out as the
         # opening's are rounded
         x0, x1, y0, y1 = TAPHOLE
-        z = az0 - 0.02
+        z = az0 - 0.1
         out.append(element((x0, y0, z), (x1, y1 - 1, z), {'north': face('#glow', [4, 5, 12, 12])}, light=True))
         out.append(element((x0 + 1, y1 - 1, z), (x1 - 1, y1, z), {'north': face('#glow', [5, 4, 11, 5])}, light=True))
     return out
@@ -627,10 +627,10 @@ def tuyere_boxes(lit):
     c = 24
     texture = '#glow' if lit else '#cap_bosh'
     sides = {s: face('#steel', [4, 4, 6, 9]) for s in ('north', 'south', 'east', 'west', 'down')}
-    lo, hi, eps = 2, 4, 0.02
+    lo, hi, eps = 2, 4, 0.1
 
     def peephole(frm, to, out_face, angle=0, origin=(c, c)):
-        """The peephole on a stock's outer face, low on it, a hair proud so it never fights the face."""
+        """The peephole on a stock's outer face, low on it, 0.1 proud (any closer and they flicker)."""
         x0, x1, z0, z1 = frm[0], to[0], frm[2], to[2]
         g = {'north': ((x0 + 0.5, lo, z0 - eps), (x1 - 0.5, hi, z0 - eps)),
              'south': ((x0 + 0.5, lo, z1 + eps), (x1 - 0.5, hi, z1 + eps)),
@@ -710,7 +710,7 @@ def stove_base(lit):
     out += box((bx0, by0, bz0), (bx1, by1, bz1), '#steel', 'newud')
     out += box((14, by1, -2), (18, by1 + 3, 2.5), '#steel', 'newu')
     (px0, py0), (px1, py1) = PEEPHOLE
-    out.append(element((px0, py0, bz0 - 0.02), (px1, py1, bz0 - 0.02),
+    out.append(element((px0, py0, bz0 - 0.1), (px1, py1, bz0 - 0.1),
                        {'north': face('#glow' if lit else '#cap_shell', [6, 6, 10, 10])}, light=lit))
     out += box((30, 7, 12), (32, 13, 20), '#steel', 'nsewu')
     out += box((0, 7, 12), (2, 13, 20), '#steel', 'nsewu')
@@ -756,8 +756,10 @@ def cradle():
     out += box((0, 6, 10), (2, 10, 11), '#iron', 'nsew')
     # the east stand and its wind box
     out += box((14, 0, 5), (16, 11, 11), '#iron', 'nsewu')
-    out += box((13, 5, 5.5), (14, 11, 10.5), '#steel', 'nswu')
-    out.append(element((16.02, 2.5, 2.5), (16.02, 13.5, 13.5), {'east': face('#intake', [2.5, 2.5, 13.5, 13.5])}))
+    # the wind box's top a little under the vessel's (y 11), which stands over it upright; the intake 0.1 proud of
+    # the stand: closer and the two flicker from a few blocks away
+    out += box((13, 5, 5.5), (14, 10.9, 10.5), '#steel', 'nswu')
+    out.append(element((16.1, 2.5, 2.5), (16.1, 13.5, 13.5), {'east': face('#intake', [2.5, 2.5, 13.5, 13.5])}))
     return out
 
 
@@ -777,12 +779,13 @@ def vessel():
     nose = 8 + NOSE_OUT
     out += octagon(w, y0, y1, '#shell', (8, nose), row_top=16, size=16, top=R.cap_face('#mouth', w))
     out += octagon(w - 0.2, y0, y1, '#lining', (8, nose), row_top=16, size=16, inward=True)
-    # the floor inside its mouth, cut to the nose's octagon, a hair over the shoulder's top
-    out.append(element((8 - w / 2, y0 + 0.02, nose - w / 2), (8 + w / 2, y0 + 0.02, nose + w / 2),
+    # the floor inside its mouth, cut to the nose's octagon, 0.1 over the shoulder's top (closer flickers)
+    out.append(element((8 - w / 2, y0 + 0.1, nose - w / 2), (8 + w / 2, y0 + 0.1, nose + w / 2),
                        {'up': R.cap_face('#mouth_floor', w)}))
-    # the trunnions, either side, and the collar round the body they are set in
-    out += box((0, 6.5, 6.5), (2, 9.5, 9.5), '#steel', 'nsewud')
-    out += box((14, 6.5, 6.5), (16, 9.5, 9.5), '#steel', 'nsewud')
+    # the trunnions, either side, and the collar round the body they are set in; their ends stop 0.1 inside the
+    # stands' faces, as ends flush with them flicker (the east one's inner end is in the collar)
+    out += box((0.1, 6.5, 6.5), (2, 9.5, 9.5), '#steel', 'nsewud')
+    out += box((14.1, 6.5, 6.5), (15.9, 9.5, 9.5), '#steel', 'nsewud')
     out += box((1.5, 6, 6), (14.5, 10, 10), '#steel', 'ewud')
     return out
 

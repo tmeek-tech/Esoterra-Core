@@ -652,10 +652,10 @@ def spout_elements():
 def glow_elements():
     """The arc's glow while it burns: in the slag door's opening, and round each electrode where it enters the delta."""
     x0, x1, y0, y1 = OPENING
-    out = [element((x0, y0, DOOR[0][2] - 0.02), (x1, y1, DOOR[0][2] - 0.02),
+    out = [element((x0, y0, DOOR[0][2] - 0.1), (x1, y1, DOOR[0][2] - 0.1),
                    {'north': face('#door_glow', [5, 1, 11, 6])}, light=True)]
     for x in ELECTRODE_X:
-        out.append(element((x - 4, DELTA[1][1] + 0.02, ELECTRODE_Z - 4), (x + 4, DELTA[1][1] + 0.02, ELECTRODE_Z + 4),
+        out.append(element((x - 4, DELTA[1][1] + 0.1, ELECTRODE_Z - 4), (x + 4, DELTA[1][1] + 0.1, ELECTRODE_Z + 4),
                            {'up': face('#port_glow', [4, 4, 12, 12])}, light=True))
     return out
 
