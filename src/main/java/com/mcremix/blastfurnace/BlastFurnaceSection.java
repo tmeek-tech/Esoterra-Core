@@ -20,7 +20,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * pick for the card, "stacked from sections"): each three blocks across and set down whole. From the bottom up: the
  * hearth, two tall, a brick plinth under the steel-jacketed hearth with the taphole and its runner at the front and
  * the slag notch on the left; the bosh, with the bustle pipe round it and the tuyeres blowing into it; one to four
- * stack rings of fire brick bound in steel; and the top, the charging bell with four gas uptakes round it.
+ * stack rings of fire brick bound in steel; and the top, a steel cone up to the charging hopper with four gas uptakes
+ * round it.
  * <p>
  * A section's blocks are its parts, numbered {@code x + 3z + 9y} from its lowest north-west corner as drawn facing
  * north, the taphole to the north; faced another way the whole turns about its middle column, as a block model turns
@@ -67,8 +68,9 @@ public final class BlastFurnaceSection {
 	public static final BlockPos SLAG_TARGET = new BlockPos(-1, 0, 1);
 	/** The end of the slag notch's trough, in pixels across the hearth as drawn facing north. */
 	public static final double NOTCH_X = -6, NOTCH_Y = 20, NOTCH_Z = 24;
-	/** The four bleeders on the top's uptakes, where unpiped gas burns off, in pixels across the top section. */
-	public static final double[][] BLEEDERS = { { 7, 30, 7 }, { 41, 30, 7 }, { 7, 30, 41 }, { 41, 30, 41 } };
+	/** The four bleeders' mouths atop the top's uptakes, where unpiped gas burns off, in pixels across the top section. */
+	public static final double[][] BLEEDERS = { { 14, 25.5, 14 }, { 34, 25.5, 14 }, { 14, 25.5, 34 },
+		{ 34, 25.5, 34 } };
 	/**
 	 * Just out from the tuyeres' peepholes round the bosh, in pixels across it: where the fire shows through. Four face
 	 * the sides; four, turned, reach out to the bustle pipe's corners.
@@ -93,13 +95,18 @@ public final class BlastFurnaceSection {
 		solid(Kind.BOSH, 42, 6, 0, 48, 13, 48);
 		// a stack ring
 		octagon(Kind.STACK, 5, 0, 16);
-		// the top: the throat, the platform round it, the charging bell's hopper and the uptakes
-		octagon(Kind.TOP, 8, 0, 10);
-		solid(Kind.TOP, 0, 8, 0, 48, 10, 48);
-		solid(Kind.TOP, 16, 10, 16, 32, 16, 32);
-		for (int x : new int[] { 4, 38 })
-			for (int z : new int[] { 4, 38 })
-				solid(Kind.TOP, x, 10, z, x + 6, 16, z + 6);
+		// the top: its cone, up from the ring's edge at 45 degrees in steps of two pixels, the hopper on it, the uptakes
+		// out of it and a duct at the middle of each side
+		for (int y = 0; y < 12; y += 2)
+			octagon(Kind.TOP, y + 6, y, y + 2);
+		octagon(Kind.TOP, 17, 12, 16);
+		for (int x : new int[] { 14, 34 })
+			for (int z : new int[] { 14, 34 })
+				solid(Kind.TOP, x - 2.5, 0, z - 2.5, x + 2.5, 16, z + 2.5);
+		solid(Kind.TOP, 20.5, 4.5, 0, 27.5, 11.5, 17);
+		solid(Kind.TOP, 20.5, 4.5, 31, 27.5, 11.5, 48);
+		solid(Kind.TOP, 0, 4.5, 20.5, 17, 11.5, 27.5);
+		solid(Kind.TOP, 31, 4.5, 20.5, 48, 11.5, 27.5);
 	}
 
 	private static final Map<Kind, VoxelShaper[]> SHAPES = new EnumMap<>(Kind.class);
