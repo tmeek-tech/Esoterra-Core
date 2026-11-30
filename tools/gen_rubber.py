@@ -155,10 +155,11 @@ def pipe(*sides):
 
 def ponder_schematics():
     """
-    rubber/synthetic, looked at from the north: a 5x5 plate, a Steel Furnace facing north at (1,1,2) fed ethanol into
-    its west side from a tank behind it, a pipe up out of its top and east into the west side of a Pressurizer's
-    vessel at (3,2,2), the Pressurizer turned through its east side by a motor beside it, and a tank of molten sodium
-    behind the Pressurizer piped up and into the vessel's back. The scene lights the furnace and turns the motor.
+    rubber/synthetic, looked at from the north-west: a 5x5 plate, a Steel Furnace facing north at (1,1,2) fed ethanol
+    into its west side from a tank behind it, a pipe up out of its top and east into the west side of a Pressurizer's
+    vessel at (3,2,2), the Pressurizer turned through its west side by a motor between it and the furnace, under the
+    pipe, and a tank of molten sodium on its east side piped up and into the vessel's, all in a row the camera sees
+    side on. The scene lights the furnace and turns the motor.
     """
     b = {}
     G.plate(b, 5, 'plant')
@@ -167,11 +168,11 @@ def ponder_schematics():
     b[(1, 1, 2)] = ('mcremix:steel_furnace', {'chimney': 'true', 'facing': 'north', 'heat': 0, 'lit': 'false'})
     b[(1, 2, 2)] = pipe('down', 'east')
     b[(2, 2, 2)] = pipe('west', 'east')
+    b[(2, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(3, 1, 2)] = ('mcremix:pressurizer', {'facing': 'north', 'vessel': 'true'})
-    b[(3, 2, 2)] = ('mcremix:pressurizer_vessel', {'north': 'false', 'east': 'false', 'south': 'true', 'west': 'true'})
-    b[(4, 1, 2)] = ('create:creative_motor', {'facing': 'west'})
-    b[(3, 1, 3)] = G.steel_tank((3, 1, 3), 'mcremix:molten_sodium', 4000)
-    b[(3, 2, 3)] = pipe('down', 'north')
+    b[(3, 2, 2)] = ('mcremix:pressurizer_vessel', {'north': 'false', 'east': 'true', 'south': 'false', 'west': 'true'})
+    b[(4, 1, 2)] = G.steel_tank((4, 1, 2), 'mcremix:molten_sodium', 4000)
+    b[(4, 2, 2)] = pipe('down', 'west')
     G.lamp_post(b, 4, 4)
     G.save_structure('rubber/synthetic', (5, 4, 5), b)
 

@@ -7889,8 +7889,8 @@ only: cured rubber and tyres may be either chain, so they show neither.
 **Text.** Tooltips for the Zinc Catalyst and Polybutadiene; the Steel Furnace's fluid jobs and the hot tube's list
 ethanol over the zinc catalyst (`gen_gasoline.lang`, which owns them). A Ponder scene, "Making rubber from ethanol"
 (`CarScenes.synthetic`, `ponder/rubber/synthetic.nbt`: on a 5x5 plant floor, a Steel Furnace fed ethanol from a tank
-behind it, its top piped over in steel to a Pressurizer turned by a motor at its side, and a tank of molten sodium
-piped into the vessel's back), five boxes, on the catalyst, polybutadiene and Rubber; Rubber shows the tree tap's
+behind it, its top piped over in steel to a Pressurizer turned by a motor between the two, and a tank of molten
+sodium on its far side piped into the vessel's, all in a row the camera sees side on), five boxes, on the catalyst, polybutadiene and Rubber; Rubber shows the tree tap's
 scene too. A quest, "Synthetic Rubber", in the off-road chapter after Polyethylene and Molten Sodium, its task a
 polybutadiene. The Rubber quest now opens when either the Tree Tap or Synthetic Rubber is done (FTB Quests'
 `dependency_requirement: "one_completed"`, written for a quest given `any_dep` in `tools/gen_quests.py`), so its lines

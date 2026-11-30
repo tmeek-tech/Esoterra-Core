@@ -297,9 +297,9 @@ public class CarScenes {
 		scene.idle(10);
 		scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 2, 2), Direction.DOWN);
 		scene.idle(10);
-		scene.world().showSection(util.select().position(4, 1, 2), Direction.WEST);
+		scene.world().showSection(util.select().position(2, 1, 2), Direction.SOUTH);
 		scene.idle(10);
-		scene.world().setKineticSpeed(util.select().fromTo(3, 1, 2, 4, 1, 2), 256);
+		scene.world().setKineticSpeed(util.select().fromTo(2, 1, 2, 3, 1, 2), 256);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("Pipe the butadiene into a Pressurizer turning 256 RPM or faster. It needs no heat")
@@ -307,7 +307,7 @@ public class CarScenes {
 			.placeNearTarget();
 		scene.idle(110);
 
-		scene.world().showSection(util.select().fromTo(3, 1, 3, 3, 2, 3), Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(4, 1, 2, 4, 2, 2), Direction.DOWN);
 		scene.idle(15);
 		scene.world().modifyBlockEntityNBT(util.select().position(pressurizer), PressurizerBlockEntity.class,
 			nbt -> nbt.putString("Job", PressurizerBlockEntity.Job.WORKING.name()));
@@ -315,8 +315,7 @@ public class CarScenes {
 		scene.overlay().showText(110)
 			.attachKeyFrame()
 			.text("A touch of molten sodium piped in beside it sets the butadiene into Polybutadiene: Buna, from BUtadiene and NAtrium")
-			.pointAt(util.vector().topOf(util.grid().at(3, 2, 3)))
-			.placeNearTarget();
+			.pointAt(util.vector().blockSurface(util.grid().at(4, 2, 2), Direction.NORTH));
 		scene.idle(120);
 
 		scene.overlay().showText(100)
