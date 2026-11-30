@@ -8,20 +8,27 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BannerRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.DyeColor;
 
 /**
- * Draws an off-roader (0.48.0; two-block tyres set wide since 0.50.1, four looks since 0.52.0) from the parts in
- * {@link CarModel}: its chassis, engine and body as fitted, in its body's look, its seats in their colours, and its
- * running gear where its springs hold it: a solid axle at each end, swinging as its wheels ride up and down, with a
- * coil spring and a damper at each corner, the front wheels steering and every wheel turning as it rolls. The body
- * takes its paint, or the colour its look comes in; lamps light with the engine, the brakes and reverse.
+ * Draws an off-roader (0.48.0; two-block tyres set wide since 0.50.1, the rover's body since 0.52.1) from the parts in
+ * {@link CarModel}: its chassis, engine and body as fitted, its seats in their colours, and its running gear where its
+ * springs hold it: a solid axle at each end, swinging as its wheels ride up and down, with a coil spring and a damper
+ * at each corner, the front wheels steering and every wheel turning as it rolls. The awning takes its paint, or a
+ * banner laid over it is drawn there as the game draws a banner's cloth, its top to the front, inside a hem of its own
+ * colour; lamps light with the engine, the brakes and reverse.
  */
 public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	private static final CarSpec SPEC = OffRoader.SPEC;
@@ -32,14 +39,22 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	private static final float WHEEL_TILT = (float) Math.toRadians(28), WHEEL_TURNS = 3.2f;
 	/** Where the driveshafts leave the transfer case, and the differentials' place. */
 	private static final float SHAFT_Y = -0.14f, DIFF_X = -0.12f, DIFF_Z = 0.16f;
+	/** The awning's cloth, as tools/gen_car_model.py draws it: its underside and top, back and front, half its width. */
+	private static final float AWNING_LO = 1.52f, AWNING_HI = 1.56f, AWNING_BACK = -1.98f, AWNING_FRONT = 0.52f,
+		AWNING_HALF = 0.875f;
+	/** The game's banner cloth, in blocks: 20 by 40 sixteenths, and one thick. */
+	private static final float CLOTH_WIDTH = 1.25f, CLOTH_LENGTH = 2.5f, CLOTH_THICK = 0.0625f;
 
 	private final Quaternionf turn = new Quaternionf();
 	private final CarModel.Look look = new CarModel.Look();
+	/** A banner's cloth, as the game's banners are drawn. */
+	private final ModelPart cloth;
 
 	public OffRoaderRenderer(EntityRendererProvider.Context context) {
 		super(context);
 		shadowRadius = 2.0f;
 		shadowStrength = 0.8f;
+		cloth = context.bakeLayer(ModelLayers.BANNER).getChild("flag");
 	}
 
 	@Override
@@ -53,8 +68,11 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 			look.brakeLights = car.braking();
 			look.reverseLights = car.engineRunning() && car.gear() < 0;
 			drawAll(car, partial, pose, buffers.getBuffer(RenderType.entityCutoutNoCull(CarModel.TEXTURE)), false);
-			if (car.has(OffRoader.BODY))
+			if (car.has(OffRoader.BODY)) {
+				if (!car.bannerPatterns().isEmpty())
+					banner(car, pose, buffers, light);
 				drawAll(car, partial, pose, buffers.getBuffer(RenderType.entityTranslucent(CarModel.TEXTURE)), true);
+			}
 			pose.popPose();
 		}
 		super.render(car, yaw, partial, pose, buffers, light);
@@ -62,14 +80,18 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 
 	private void drawAll(OffRoader car, float partial, PoseStack pose, VertexConsumer out, boolean glass) {
 		CarModel model = CarModel.INSTANCE;
-		String style = OffRoader.STYLES[car.style()];
-		int paint = OffRoaderPaint.body(car.paint(), car.style());
+		int paint = OffRoaderPaint.body(car.paint());
 		look.tint(paint);
-		model.draw(model.part("chassis", style), pose.last(), out, look, glass);
+		model.draw("chassis", pose.last(), out, look, glass);
 		if (car.has(OffRoader.ENGINE))
-			model.draw(model.part("engine", style), pose.last(), out, look, glass);
+			model.draw("engine", pose.last(), out, look, glass);
 		if (car.has(OffRoader.BODY)) {
-			model.draw(model.part("body", style), pose.last(), out, look, glass);
+			model.draw("body", pose.last(), out, look, glass);
+			if (car.banner().getItem() instanceof BannerItem banner && !car.bannerPatterns().isEmpty()) {
+				look.tint(OffRoaderPaint.cloth(banner.getColor()));
+				model.draw("cloth_hem", pose.last(), out, look, glass);
+			} else
+				model.draw("awning", pose.last(), out, look, glass);
 			for (int i = 0; i < OffRoader.SEATS; i++) {
 				DyeColor colour = car.seat(i);
 				if (colour == null)
@@ -114,6 +136,23 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 			model.draw("wheel", pose.last(), out, look, glass);
 			pose.popPose();
 		}
+	}
+
+	/**
+	 * The banner laid over the awning: the game's banner cloth, face up with its top to the front, filling the awning
+	 * where its stripes were.
+	 */
+	private void banner(OffRoader car, PoseStack pose, MultiBufferSource buffers, int light) {
+		pose.pushPose();
+		// the cloth's face is to -z, a thickness in from it, its top at y 0 and the rest below
+		pose.translate(0, AWNING_LO - (AWNING_HI - AWNING_LO), AWNING_FRONT);
+		pose.mulPose(Axis.YP.rotation((float) Math.PI));
+		pose.mulPose(Axis.XP.rotation((float) Math.PI / 2));
+		pose.scale(2 * AWNING_HALF / CLOTH_WIDTH, (AWNING_FRONT - AWNING_BACK) / CLOTH_LENGTH,
+			(AWNING_HI - AWNING_LO) / CLOTH_THICK);
+		BannerRenderer.renderPatterns(pose, buffers, light, OverlayTexture.NO_OVERLAY, cloth, ModelBakery.BANNER_BASE,
+			true, car.bannerPatterns());
+		pose.popPose();
 	}
 
 	/** An axle between its two hubs, tipped as they stand, with the spring and damper over each end. */

@@ -8,16 +8,16 @@ import javax.annotation.Nullable;
 import net.minecraft.world.item.DyeColor;
 
 /**
- * The off-roader's paints (0.48.0; bright since 0.50.1, as a toy truck's are): each dye as a car would be painted in
- * it, and the colour each look comes in before any (0.52.0): the open-top sunny yellow, the racer orange, the
- * expedition truck green and the rover's awning red. Painted faces are drawn light grey ({@link #BASE}), so each is the
- * tint that turns that grey into the paint. Seats' cushions take their seat's colour the same way.
+ * The off-roader's paints (0.48.0; bright since 0.50.1, as a toy truck's are): each dye as the awning would be painted
+ * in it, and the red it comes in before any (0.52.1, when the rover became its one body). Painted faces are drawn light
+ * grey ({@link #BASE}), so each is the tint that turns that grey into the paint. Seats' cushions take their seat's
+ * colour the same way, and the hem round a banner laid over the awning takes the banner's.
  */
 public final class OffRoaderPaint {
 	/** How light the painted faces are drawn, before the paint tints them. */
 	public static final int BASE = 232;
-	/** Unpainted, as each look ({@code OffRoader.STYLES}) comes. */
-	private static final int[] FACTORY = { 0xE8B030, 0xEE7A20, 0x46A044, 0xC8322C };
+	/** Unpainted, as it comes. */
+	private static final int FACTORY = 0xC8322C;
 	private static final Map<DyeColor, Integer> PAINT = new EnumMap<>(DyeColor.class);
 
 	static {
@@ -41,9 +41,9 @@ public final class OffRoaderPaint {
 
 	private OffRoaderPaint() {}
 
-	/** The tint for the paint of a body of the look {@code style}; the colour it comes in for none. */
-	public static int body(@Nullable DyeColor colour, int style) {
-		return tint(colour(colour, style));
+	/** The tint for the awning's paint; the red it comes in for none. */
+	public static int body(@Nullable DyeColor colour) {
+		return tint(colour(colour));
 	}
 
 	/** A seat cushion's tint: a cloth of its colour, a shade softer than paint. */
@@ -52,9 +52,15 @@ public final class OffRoaderPaint {
 		return tint(mix(c, 0x808080, 0.12f));
 	}
 
+	/** A banner's hem: the colour the game dyes a banner's cloth in {@code colour}. */
+	public static int cloth(DyeColor colour) {
+		float[] c = colour.getTextureDiffuseColors();
+		return tint(Math.round(c[0] * 255) << 16 | Math.round(c[1] * 255) << 8 | Math.round(c[2] * 255));
+	}
+
 	/** The colour itself, as it looks painted. */
-	public static int colour(@Nullable DyeColor colour, int style) {
-		return colour == null ? FACTORY[Math.floorMod(style, FACTORY.length)] : PAINT.get(colour);
+	public static int colour(@Nullable DyeColor colour) {
+		return colour == null ? FACTORY : PAINT.get(colour);
 	}
 
 	private static int tint(int rgb) {

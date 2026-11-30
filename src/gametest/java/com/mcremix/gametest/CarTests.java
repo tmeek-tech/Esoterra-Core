@@ -21,6 +21,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -30,6 +32,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -37,6 +40,8 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.entity.BannerPatterns;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -46,10 +51,11 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The off-roader (0.48.0): set down where there's room, built up part by part in its order and taken apart again by a
- * wrench; each body's look (0.52.0), and the extras that turn one body into another; fuelled by the bucket, its boot opened; driven by the server, braking, and running a mob down; set down in
- * the ground, climbing out without being thrown or turned; followed where its driver's game takes it, within reason;
- * falling when dug out from under; and the tree tap, which drips latex into a basin from a living jungle tree only.
- * Its physics in more detail is checked off the game, on a bench of its own.
+ * wrench; a banner laid over its awning and taken down again (0.52.1); fuelled by the bucket, its boot opened; driven
+ * by the server, braking, and running a mob down; set down in the ground, climbing out without being thrown or turned;
+ * followed where its driver's game takes it, within reason; falling when dug out from under; and the tree tap, which
+ * drips latex into a basin from a living jungle tree only. Its physics in more detail is checked off the game, on a
+ * bench of its own.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -80,6 +86,20 @@ public class CarTests {
 		TestPlayer player = GT.player(h, p(3, 2, 3));
 		player.setGameMode(GameType.SURVIVAL);
 		return player;
+	}
+
+	/** A light blue banner with a white flower on it. */
+	static ItemStack flowers() {
+		CompoundTag layer = new CompoundTag();
+		layer.putString("Pattern", "flo");
+		layer.putInt("Color", DyeColor.WHITE.getId());
+		ListTag layers = new ListTag();
+		layers.add(layer);
+		CompoundTag banner = new CompoundTag();
+		banner.put("Patterns", layers);
+		ItemStack stack = new ItemStack(Items.LIGHT_BLUE_BANNER);
+		BlockItem.setBlockEntityData(stack, BlockEntityType.BANNER, banner);
+		return stack;
 	}
 
 	static float yaw(OffRoader car) {
@@ -168,57 +188,46 @@ public class CarTests {
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
-	public static void eachBodyGivesItsLookAndComesOffAsItself(GameTestHelper h) {
+	public static void aBannerLiesOverTheAwningAndComesBackOff(GameTestHelper h) {
 		TestPlayer player = survival(h);
 		OffRoader car = car(h, MIDDLE, 0);
-		car.forPonder(OffRoader.ALL_WHEELS | OffRoader.ENGINE, 0, null);
-		for (int style = 0; style < OffRoader.STYLES.length; style++) {
-			String name = style == 0 ? "plain" : OffRoader.STYLES[style];
-			ItemStack body = ModCar.body(style).asStack();
-			use(car, player, body, 0, 0.5, 0);
-			h.assertTrue(car.has(OffRoader.BODY) && body.isEmpty() && car.style() == style,
-				"the " + name + " body didn't go on with its look: " + car.style());
-			// a second body won't go on over it
-			ItemStack spare = ModCar.body((style + 1) % OffRoader.STYLES.length).asStack();
-			use(car, player, spare, 0, 0.5, 0);
-			h.assertTrue(spare.getCount() == 1 && car.style() == style, "a body went on over the " + name + " one");
-			// seats go in it as in any, and come out first
-			use(car, player, AllBlocks.SEATS.get(DyeColor.RED).asStack(), 0.4, 0.3, -0.2);
-			h.assertTrue(car.hasSeat(0), "a seat didn't go in the " + name + " body");
-			use(car, player, AllItems.WRENCH.asStack(), 0.4, 0.3, -0.2);
-			use(car, player, AllItems.WRENCH.asStack(), 0, 0.3, -0.6);
-			h.assertTrue(!car.hasSeat(0) && !car.has(OffRoader.BODY) && car.style() == 0,
-				"the " + name + " body didn't come off");
-			h.assertTrue(GT.count(player, ModCar.body(style).get()) == 1,
-				"the " + name + " body wasn't given back as itself");
-		}
-		// a car keeps its look when saved and loaded
-		use(car, player, ModCar.ROVER_BODY.asStack(), 0, 0.5, 0);
+		ItemStack early = flowers();
+		use(car, player, early, 0, 1.4, -0.7);
+		h.assertTrue(car.banner().isEmpty() && early.getCount() == 1, "a banner went on with no body to lie on");
+		car.fitEverything(null, 0);
+		ItemStack banner = flowers();
+		use(car, player, banner, 0, 1.4, -0.7);
+		h.assertTrue(banner.isEmpty() && ItemStack.isSameItemSameTags(car.banner(), flowers()),
+			"the banner wasn't laid over the awning: " + car.banner());
+		// its cloth, then its flower, as a banner draws them
+		var layers = car.bannerPatterns();
+		h.assertTrue(layers.size() == 2 && layers.get(0).getSecond() == DyeColor.LIGHT_BLUE
+			&& layers.get(1).getSecond() == DyeColor.WHITE && layers.get(1).getFirst().is(BannerPatterns.FLOWER),
+			"the banner's patterns weren't read: " + layers);
+		// another banner takes its place, and the first comes back
+		ItemStack red = new ItemStack(Items.RED_BANNER);
+		use(car, player, red, 0, 1.4, -0.7);
+		h.assertTrue(red.isEmpty() && car.banner().is(Items.RED_BANNER)
+			&& GT.count(player, Items.LIGHT_BLUE_BANNER) == 1, "the first banner wasn't given back for the second");
+		// kept through saving and loading
 		OffRoader copy = ModCar.OFF_ROADER.get().create(h.getLevel());
-		copy.load(car.saveWithoutId(new net.minecraft.nbt.CompoundTag()));
-		h.assertTrue(copy.style() == 3 && copy.has(OffRoader.BODY), "the rover's look was lost on loading: "
-			+ copy.style());
-		h.succeed();
-	}
-
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
-	public static void extrasTurnAnyBodyIntoAnother(GameTestHelper h) {
-		var plate = com.mcremix.registry.ModItems.STEEL_SHEET.get();
-		// a racer from a rover, and a rover from a plain body
-		ItemStack racer = GT.craft(h, plate, Items.REDSTONE_LAMP, plate, Items.IRON_BARS, ModCar.ROVER_BODY.get(),
-			Items.IRON_BARS, Items.GLASS_PANE, Items.WHITE_DYE, Items.GLASS_PANE);
-		h.assertTrue(racer.is(ModCar.RACER_BODY.get()), "no racer body from a rover's: " + racer);
-		ItemStack rover = GT.craft(h, Items.WHITE_WOOL, Items.WHITE_WOOL, Items.WHITE_WOOL, AllBlocks.BRASS_CASING.get(),
-			ModCar.BODY.get(), AllBlocks.ANDESITE_CASING.get(), AllBlocks.COGWHEEL.get(), AllBlocks.FLUID_TANK.get(),
-			AllBlocks.FLUID_PIPE.get());
-		h.assertTrue(rover.is(ModCar.ROVER_BODY.get()), "no rover body from a plain one: " + rover);
-		ItemStack truck = GT.craft(h, Items.IRON_BARS, Items.CHEST, Items.IRON_BARS, Items.GLASS_PANE,
-			ModCar.RACER_BODY.get(), Items.GLASS_PANE, AllBlocks.FLUID_PIPE.get(), Items.LADDER,
-			com.mcremix.registry.ModItems.STEEL_INGOT.get());
-		h.assertTrue(truck.is(ModCar.EXPEDITION_BODY.get()), "no expedition body from a racer's: " + truck);
-		// the extras alone make nothing
-		h.assertTrue(GT.craft(h, plate, Items.REDSTONE_LAMP, plate, Items.IRON_BARS, null, Items.IRON_BARS,
-			Items.GLASS_PANE, Items.WHITE_DYE, Items.GLASS_PANE).isEmpty(), "a racer body without a body");
+		copy.load(car.saveWithoutId(new CompoundTag()));
+		h.assertTrue(copy.banner().is(Items.RED_BANNER), "the banner was lost on loading: " + copy.banner());
+		// dye takes it down to paint the awning
+		use(car, player, new ItemStack(Items.GREEN_DYE), 0, 1.4, -0.7);
+		h.assertTrue(car.banner().isEmpty() && car.paint() == DyeColor.GREEN
+			&& GT.count(player, Items.RED_BANNER) == 1, "dye didn't take the banner down to paint the awning");
+		// a wrench at the roof takes it off before any seat
+		use(car, player, flowers(), 0, 1.4, -0.7);
+		use(car, player, AllItems.WRENCH.asStack(), 0, 1.4, -0.7);
+		h.assertTrue(car.banner().isEmpty() && car.hasSeat(0) && car.hasSeat(1) && car.hasSeat(2) && car.hasSeat(3)
+			&& GT.count(player, Items.LIGHT_BLUE_BANNER) == 2, "the wrench didn't take the banner off first");
+		// and the body brings it with it
+		use(car, player, flowers(), 0, 1.4, -0.7);
+		car.forPonder(OffRoader.ALL_WHEELS | OffRoader.ENGINE | OffRoader.BODY, 0, null);
+		use(car, player, AllItems.WRENCH.asStack(), 0, 0.3, -0.6);
+		h.assertTrue(!car.has(OffRoader.BODY) && car.banner().isEmpty()
+			&& GT.count(player, Items.LIGHT_BLUE_BANNER) == 3, "the banner didn't come off with the body");
 		h.succeed();
 	}
 
@@ -521,8 +530,7 @@ public class CarTests {
 		var recipes = h.getLevel().getRecipeManager();
 		for (String id : new String[] { "crafting/tree_tap", "mixing/raw_rubber", "mixing/rubber", "compacting/tyre",
 			"mechanical_crafting/offroader_wheel", "mechanical_crafting/offroader_chassis",
-			"mechanical_crafting/offroader_engine", "mechanical_crafting/offroader_body", "crafting/offroader_racer_body",
-			"crafting/offroader_expedition_body", "crafting/offroader_rover_body" })
+			"mechanical_crafting/offroader_engine", "mechanical_crafting/offroader_body" })
 			h.assertTrue(recipes.byKey(McRemix.asResource(id)).isPresent(), "no recipe " + id);
 		h.assertTrue(h.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
 			.containsKey(McRemix.asResource("run_over")), "no run_over damage type");

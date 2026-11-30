@@ -19,10 +19,12 @@ import com.mcremix.car.physics.Wheel;
 import com.mcremix.client.car.CarClient;
 import com.mcremix.oil.DieselFuels;
 import com.mcremix.registry.ModCar;
+import com.mojang.datafixers.util.Pair;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllTags;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -56,11 +58,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BannerBlockEntity;
+import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -75,10 +80,11 @@ import net.minecraftforge.network.PacketDistributor;
  * physics in {@link CarSim}.
  * <p>
  * Its chassis is placed first, and the rest are fitted by hand: four wheels, an engine (before the body, which covers
- * it), the body, in any of four looks ({@link #STYLES}), then up to four of Create's seats on the body, in their own
- * colours. Dye paints the body. A wrench takes the parts off again, last fitted first where they cover each other,
- * and, sneaking, picks up a bare chassis. It runs on diesel or kerosene, poured in from a bucket or tank; its boot
- * holds 18 stacks, opened sneaking or from the seat as an inventory.
+ * it), the body, then up to four of Create's seats on the body, in their own colours. The body is a rover's (0.52.1),
+ * under an awning: dye paints the awning, or a banner laid over it puts its own cloth and pattern there. A wrench
+ * takes the parts off again, last fitted first where they cover each other, and, sneaking, picks up a bare chassis.
+ * It runs on diesel or kerosene, poured in from a bucket or tank; its boot holds 18 stacks, opened sneaking or from
+ * the seat as an inventory.
  * <p>
  * Whoever sits at the wheel drives it, and their own game works out its physics, so it answers their hands at once,
  * telling the server where it went each tick ({@link CarNetwork}). With no one driving, the server works it out, parked
@@ -113,12 +119,12 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	/** Each seat's colour, five bits a seat: 0 none, else the dye's id plus one. */
 	private static final EntityDataAccessor<Integer> DATA_SEATS = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.INT);
-	/** The body's paint: a dye's id, or -1 for the yellow it comes in. */
+	/** The awning's paint: a dye's id, or -1 for the red it comes in. */
 	private static final EntityDataAccessor<Integer> DATA_PAINT = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.INT);
-	/** Which look its body has: an index into {@link #STYLES}. */
-	private static final EntityDataAccessor<Integer> DATA_STYLE = SynchedEntityData.defineId(OffRoader.class,
-		EntityDataSerializers.INT);
+	/** The banner laid over its awning, one of it, or nothing. */
+	private static final EntityDataAccessor<ItemStack> DATA_BANNER = SynchedEntityData.defineId(OffRoader.class,
+		EntityDataSerializers.ITEM_STACK);
 	private static final EntityDataAccessor<Quaternionf> DATA_ROTATION = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.QUATERNION);
 	/** How far down each wheel hangs, eight bits a wheel, as a share of its travel. */
@@ -221,7 +227,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		entityData.define(DATA_PARTS, ALL_WHEELS | ENGINE | BODY);
 		entityData.define(DATA_SEATS, 0);
 		entityData.define(DATA_PAINT, -1);
-		entityData.define(DATA_STYLE, 0);
+		entityData.define(DATA_BANNER, ItemStack.EMPTY);
 		entityData.define(DATA_ROTATION, new Quaternionf());
 		entityData.define(DATA_SPRINGS, 0);
 		entityData.define(DATA_STEER, 0f);
@@ -272,24 +278,34 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		return seat(seat) != null;
 	}
 
-	/**
-	 * The looks a body can have (0.52.0), by name: the plain open-top, a desert racer, an expedition truck and a
-	 * Create-style rover, each its own body ({@link ModCar#body}). The model's parts for a look carry its name
-	 * ({@code body_racer}); a part it has none of is drawn plain.
-	 */
-	public static final String[] STYLES = { "", "racer", "expedition", "rover" };
-
-	/** Which of {@link #STYLES} its body has: the plain one while it has none. */
-	public int style() {
-		return Mth.clamp(entityData.get(DATA_STYLE), 0, STYLES.length - 1);
+	/** The banner over its awning, or an empty stack. */
+	public ItemStack banner() {
+		return entityData.get(DATA_BANNER);
 	}
 
-	/** For the Ponder scene and tests: its body's look, as if that body were fitted. */
-	public void setStyle(int style) {
-		entityData.set(DATA_STYLE, Mth.clamp(style, 0, STYLES.length - 1));
+	/** For the Ponder scene and tests: lays one of {@code banner} over the awning, or takes it away if empty. */
+	public void setBanner(ItemStack banner) {
+		entityData.set(DATA_BANNER, banner.isEmpty() ? ItemStack.EMPTY : banner.copyWithCount(1));
 	}
 
-	/** The body's paint, or null for the yellow it comes in. */
+	/** The banner {@link #bannerPatterns} last read, and what it found on it: read again only when it changes. */
+	@Nullable
+	private ItemStack patternsOf;
+	private List<Pair<Holder<BannerPattern>, DyeColor>> patterns = List.of();
+
+	/** The banner's cloth and the patterns over it, bottom first, as a banner draws them; none without one. */
+	public List<Pair<Holder<BannerPattern>, DyeColor>> bannerPatterns() {
+		ItemStack banner = banner();
+		if (banner != patternsOf) {
+			patternsOf = banner;
+			patterns = banner.getItem() instanceof BannerItem cloth
+				? BannerBlockEntity.createPatterns(cloth.getColor(), BannerBlockEntity.getItemPatterns(banner))
+				: List.of();
+		}
+		return patterns;
+	}
+
+	/** The awning's paint, or null for the red it comes in. */
 	@Nullable
 	public DyeColor paint() {
 		int p = entityData.get(DATA_PAINT);
@@ -1072,12 +1088,13 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			return fitWheel(player, held, at);
 		if (held.is(ModCar.ENGINE.get()))
 			return fitEngine(player, held);
-		int look = ModCar.styleOf(held);
-		if (look >= 0)
-			return fitBody(player, held, look);
+		if (held.is(ModCar.BODY.get()))
+			return fitBody(player, held);
 		for (DyeColor colour : DyeColor.values())
 			if (AllBlocks.SEATS.get(colour).isIn(held))
 				return fitSeat(player, held, colour, at);
+		if (held.getItem() instanceof BannerItem && has(BODY))
+			return layBanner(player, held);
 		if (held.getItem() instanceof DyeItem dye && has(BODY))
 			return paint(player, held, dye.getDyeColor());
 		if (FluidUtil.getFluidHandler(held).isPresent()) {
@@ -1175,11 +1192,10 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		return InteractionResult.sidedSuccess(level().isClientSide);
 	}
 
-	private InteractionResult fitBody(Player player, ItemStack held, int look) {
+	private InteractionResult fitBody(Player player, ItemStack held) {
 		if (has(BODY))
 			return InteractionResult.PASS;
 		if (!level().isClientSide) {
-			setStyle(look);
 			setParts(parts() | BODY);
 			used(player, held);
 			level().playSound(null, getX(), getY(), getZ(), SoundEvents.IRON_DOOR_CLOSE, SoundSource.NEUTRAL, 1, 0.6f);
@@ -1215,15 +1231,38 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		return InteractionResult.sidedSuccess(level().isClientSide);
 	}
 
+	/** Dye paints the awning, taking down a banner laid over it. */
 	private InteractionResult paint(Player player, ItemStack held, DyeColor colour) {
-		if (paint() == colour)
+		if (paint() == colour && banner().isEmpty())
 			return InteractionResult.PASS;
 		if (!level().isClientSide) {
+			takeBanner(player);
 			entityData.set(DATA_PAINT, colour.getId());
 			used(player, held);
 			level().playSound(null, getX(), getY(), getZ(), SoundEvents.DYE_USE, SoundSource.NEUTRAL, 1, 1);
 		}
 		return InteractionResult.sidedSuccess(level().isClientSide);
+	}
+
+	/** A banner laid over the awning, giving back one already there. */
+	private InteractionResult layBanner(Player player, ItemStack held) {
+		if (ItemStack.isSameItemSameTags(held, banner()))
+			return InteractionResult.PASS;
+		if (!level().isClientSide) {
+			takeBanner(player);
+			setBanner(held);
+			used(player, held);
+			level().playSound(null, getX(), getY(), getZ(), SoundEvents.WOOL_PLACE, SoundSource.NEUTRAL, 1, 0.8f);
+		}
+		return InteractionResult.sidedSuccess(level().isClientSide);
+	}
+
+	/** Gives back the banner over the awning, if there is one. */
+	private void takeBanner(Player player) {
+		if (!banner().isEmpty()) {
+			give(player, banner().copy());
+			setBanner(ItemStack.EMPTY);
+		}
 	}
 
 	private static void used(Player player, ItemStack held) {
@@ -1262,14 +1301,21 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 				};
 			}
 		}
+		if (!banner().isEmpty()) {
+			double d = p.set(0, 1.54, -0.73).distanceSquared(at);
+			if (d < bestD) {
+				bestD = d;
+				best = () -> takeBanner(player);
+			}
+		}
 		if (seatsFitted() == 0 && has(BODY)) {
 			double d = p.set(0, 0.3, -0.6).distanceSquared(at) * 0.5;
 			if (d < bestD) {
 				bestD = d;
 				best = () -> {
 					setParts(parts() & ~BODY);
-					give(player, ModCar.body(style()).asStack());
-					setStyle(0);
+					give(player, ModCar.BODY.asStack());
+					takeBanner(player);
 					for (int i = 0; i < boot.getContainerSize(); i++)
 						spawnAtLocation(boot.removeItemNoUpdate(i));
 				};
@@ -1482,7 +1528,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		entityData.set(DATA_PARTS, tag.getInt("Parts"));
 		entityData.set(DATA_SEATS, tag.getInt("Seats"));
 		entityData.set(DATA_PAINT, tag.contains("Paint") ? tag.getInt("Paint") : -1);
-		entityData.set(DATA_STYLE, Mth.clamp(tag.getInt("Style"), 0, STYLES.length - 1));
+		entityData.set(DATA_BANNER, tag.contains("Banner") ? ItemStack.of(tag.getCompound("Banner")) : ItemStack.EMPTY);
 		tank.fuel = tag.getDouble("Fuel");
 		tank.power = tag.contains("FuelPower") ? tag.getDouble("FuelPower") : 1;
 		ListTag rot = tag.getList("Turn", 5);
@@ -1507,7 +1553,8 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		tag.putInt("Parts", parts());
 		tag.putInt("Seats", entityData.get(DATA_SEATS));
 		tag.putInt("Paint", entityData.get(DATA_PAINT));
-		tag.putInt("Style", style());
+		if (!banner().isEmpty())
+			tag.put("Banner", banner().save(new CompoundTag()));
 		tag.putDouble("Fuel", tank.fuel);
 		tag.putDouble("FuelPower", tank.power);
 		ListTag rot = new ListTag();
@@ -1522,9 +1569,11 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 
 	@Override
 	public void remove(RemovalReason reason) {
-		if (!level().isClientSide && reason.shouldDestroy())
+		if (!level().isClientSide && reason.shouldDestroy()) {
 			for (int i = 0; i < boot.getContainerSize(); i++)
 				spawnAtLocation(boot.removeItemNoUpdate(i));
+			spawnAtLocation(banner().copy());
+		}
 		super.remove(reason);
 	}
 

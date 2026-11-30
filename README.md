@@ -490,18 +490,17 @@ through its phases. Things fall at a sixth of Earth's gravity and you jump three
 Create's diving helmet and a backtank, which a Spout fills from a bucket of oxygen or air (900 seconds of breath);
 nothing burns but a Steel Furnace fed oxygen, and water boils away. Going home is the same again, on fuel brought out.
 
-**The off-roader.** An open-topped, lifted four-by-four of the mod's own on tyres two blocks tall, built where it
-stands: set a **Chassis** down on open ground, then click on four **Wheels**, an **Engine** (before the body covers it),
-a **Body** and up to four of Create's seats; a wrench takes them off again, and dye paints it. It runs on diesel or
-kerosene poured in by the bucket, and has an 18-slot boot. The front left seat drives: the movement keys drive and
-steer, jump is the handbrake, and five gears change themselves. It's simulated as a real car is: 2,400 kg on four
-springs with 40 cm of travel, tyres that grip and slide, a 620 Nm diesel through a torque converter and four-wheel
-drive. It rolls up blocky hills a wheel at a time, leans and can tip, slides on ice, and stalls in deep water; 0 to 60
-km/h takes 4.7 seconds, and it tops out at about 100. A hard crash hurts its riders and a mob it hits, but never breaks
-the car. Its tyres are rubber from jungle trees: a **Tree Tap** on a living jungle trunk drips latex into a basin below,
-vinegar sets it into raw rubber, and sulfur and heat cure it. Its body comes in four looks: the open-top, a desert
-**Racer**, an **Expedition** truck and a **Rover** in brass and andesite casing, each crafted from any body and a few
-extras.
+**The off-roader.** A lifted four-by-four of the mod's own on tyres two blocks tall, built where it stands: set a
+**Chassis** down on open ground, then click on four **Wheels**, an **Engine** (before the body covers it), a **Body**
+and up to four of Create's seats; a wrench takes them off again. The body is a rover as Create would build one, in
+brass and andesite casing under a striped awning: dye paints the awning, or a banner laid over it puts its own pattern
+there. It runs on diesel or kerosene poured in by the bucket, and has an 18-slot boot. The front left seat drives: the
+movement keys drive and steer, jump is the handbrake, and five gears change themselves. It's simulated as a real car
+is: 2,400 kg on four springs with 40 cm of travel, tyres that grip and slide, a 620 Nm diesel through a torque
+converter and four-wheel drive. It rolls up blocky hills a wheel at a time, leans and can tip, slides on ice, and
+stalls in deep water; 0 to 60 km/h takes 4.7 seconds, and it tops out at about 100. A hard crash hurts its riders and
+a mob it hits, but never breaks the car. Its tyres are rubber from jungle trees: a **Tree Tap** on a living jungle
+trunk drips latex into a basin below, vinegar sets it into raw rubber, and sulfur and heat cure it.
 
 **Enchanting and XP** are left vanilla for now, while they are redesigned together.
 

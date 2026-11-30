@@ -27,7 +27,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
@@ -83,19 +82,6 @@ public class ModCar {
 		.properties(p -> p.stacksTo(1))
 		.register();
 
-	/** The other looks (0.52.0), each a body and a kit: fitted the same way, each giving the car a look of its own. */
-	public static final ItemEntry<Item> RACER_BODY = REGISTRATE.item("offroader_racer_body", Item::new)
-		.properties(p -> p.stacksTo(1))
-		.register();
-
-	public static final ItemEntry<Item> EXPEDITION_BODY = REGISTRATE.item("offroader_expedition_body", Item::new)
-		.properties(p -> p.stacksTo(1))
-		.register();
-
-	public static final ItemEntry<Item> ROVER_BODY = REGISTRATE.item("offroader_rover_body", Item::new)
-		.properties(p -> p.stacksTo(1))
-		.register();
-
 	/** Latex set with vinegar: soft, sticky and pale. */
 	public static final ItemEntry<Item> RAW_RUBBER = REGISTRATE.item("raw_rubber", Item::new)
 		.register();
@@ -120,24 +106,6 @@ public class ModCar {
 		.blockEntity("tree_tap", TreeTapBlockEntity::new)
 		.validBlocks(TREE_TAP)
 		.register();
-
-	/** The body that gives a car the look {@code style} ({@link OffRoader#STYLES}). */
-	public static ItemEntry<Item> body(int style) {
-		return switch (style) {
-		case 1 -> RACER_BODY;
-		case 2 -> EXPEDITION_BODY;
-		case 3 -> ROVER_BODY;
-		default -> BODY;
-		};
-	}
-
-	/** The look a body gives a car, or -1 if {@code stack} is no body. */
-	public static int styleOf(ItemStack stack) {
-		for (int style = 0; style < OffRoader.STYLES.length; style++)
-			if (stack.is(body(style).get()))
-				return style;
-		return -1;
-	}
 
 	private static RegistryObject<SoundEvent> sound(String name) {
 		return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(McRemix.asResource(name)));
