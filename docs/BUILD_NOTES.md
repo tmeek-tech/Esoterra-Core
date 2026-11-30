@@ -8452,6 +8452,78 @@ bench left more than six out only by a longer way round, with nothing beside it 
 mined while a bench on its other side still holds it), stays up until something next to it changes; a schematicannon
 setting a hanging bench before the one it hangs from loses it.
 
+## 113. A chest at the back of the off-roader, and brass casing (0.74.0)
+
+Taran asked on 2026-11-30 at 21:52 UTC: "Can you make the round object in the back of the off-roader a chest instead?
+Also change the andesite casing on the off-roader to brass casing." The round object was the copper boiler drum lying
+across behind the back seats since 0.52.1 (section 78), banded in brass on two saddles, the stack up the back fed from
+it; the andesite casing was the body's sides, the cowl's sides by the hood and the back panel between the tail lamps.
+Built on main at 0.69.2 (9b7696fa), then merged with 0.71.0 (1df4608d, section 109), 0.71.2 (fd2095e7, section 111,
+which carries 0.71.1, section 110) and 0.72.0 (8ad90ffa, section 112) to land as 0.74.0; 0.73.0 is claimed by a thread
+still at work.
+
+**The chest** (`OffRoader`, `OffRoaderRenderer.chest`). Where the drum lay stands vanilla's chest at half a block's
+size, its latch to the back, on a plank shelf (`tools/gen_car_model.py`: from the deck up to the sides' tops, between
+them and the back panel, its front at `CHEST_SHELF_FRONT` clear of the back seats' backs; the faces it shares with the
+deck, the sides and the back are left out, as two faces in one plane flicker). It is drawn with the game's own chest
+model and texture (`ModelLayers.CHEST`, `Sheets.CHEST_LOCATION`, a present from the 24th to the 26th of December as
+vanilla's are), so it reads as a chest at a glance, and it tilts and bounces with the body. Half a block fits the 0.44 m
+between the back seats' backs and the back of the body. Its lid lifts while anyone has it open, a tenth a tick and eased
+as a chest's lid is (`lid` and `lidO`, from the synced `DATA_CHEST_OPEN`), with a chest's opening and closing sounds at
+half volume; the server counts who has it open as a chest does, counting again every five ticks in case one went without
+closing it.
+
+It holds 27 stacks, a chest's three rows, in place of the 18-slot boot hidden in the body (saved in the same `Items`
+list, so a boot's 18 stacks load into its first 18 slots). It opens three ways: a click on it, with an empty hand or
+anything that does nothing else to the car (a bucket still fills the tank, dye still paints the awning, a seat still
+goes on, a wrench still takes off the nearest part); a sneaking click anywhere on the car, as the boot opened; and the
+inventory key from a seat. A click counts as on the chest when the line from the player's eyes through where it met
+the car's box passes through the chest, drawn a little larger, before it passes through any fitted seat (`aimsAtChest`,
+`enters`), so a click aimed at a back seat with the chest behind it sits there. A rider's clicks meet the car's box at
+their own eyes, so from a seat it's the inventory key. Its menu is "Off-Roader Chest" (`mcremix.offroader.chest`; the
+boot's key is gone). A wrench taking the body off, or a creative blow, drops what's in it, as before.
+
+**Brass casing.** The sides, the cowl's sides and the back panel are brass casing, Create's brass frame round dark
+planks, as the hood already was (`paint_region`; andesite casing's colour and branch are gone). The stack keeps its
+corner, now the exhaust's own: it comes out through the back panel above the tail lamps in a short bend and rises to its
+cap over the awning as before. The body's item picture (`tools/gen_car_items.py`) has brass sides round dark planks and
+the chest, latch and all, behind the seats where the awning's back pole stood.
+
+**The recipe** (`gen_car.recipes`). Still a 5x3 on Mechanical Crafters: wool along the top for the awning; brass
+casing, a glass pane, a cogwheel, a chest and a fluid pipe across the middle; a redstone lamp at each end of three brass
+casing along the bottom. The chest, any wood's (`mcremix:wooden_chests`: vanilla's and the ten of 0.67.0), takes the
+fluid tank's place, and brass casing andesite casing's.
+
+**Text.** The body's tooltip ("Brass casing round a plank deck under a striped awning, with a chest at the back"), the
+chassis's driving line (use the chest at the back, or sneak and use the car anywhere, to open it), the Body quest's
+subtitle and text (its key, title and task unchanged), README and DESIGN.md. The off-roader's Ponder scene has a step
+for it: the camera turns round to the back, as the awning hides the chest from the front, the right click shows on the
+chest and its lid lifts with "Luggage rides in the chest at the back. Click it, or sneak and click anywhere on the car",
+then the camera turns back; the fuel box no longer mentions the boot. Its later boxes moved up a number in the lang.
+
+**Checked**: `tools/gen_assets.py` and `tools/gen_quests.py` run on each merged tree changed nothing but the book's
+hash; `tools/check_zfight.py` 0 fights (it doesn't read the car's entity model, so the shelf and the stack were checked
+by hand: the shelf's shared faces are left out, the stack's bend runs inside the back panel and 1 cm clear of the
+stack's foot and the tail lamps). GameTests on the final tree, merged with 0.72.0: 717 of 717 plain, 724 of
+724 with `-Pcompanions` and 717 of 717 with `-Pquests` (174 quests; its first run stopped at start-up on Registrate's
+"Found unused register callbacks", the known dev-only flake, and passed when started again); merged with 0.71.2, 714,
+721 and 714; with 0.71.0 only, 711, 718 and 711. In `CarTests`:
+- `aClickOnItsChestOpensIt` (new): from behind the car, standing on the ground, a click aimed at the chest opens its
+  three rows on its own container and its lid is up, and shut again the lid is down; from over the front seats, a click
+  through the back left seat at the chest behind it sits there; sat there, the inventory key opens the chest; a bare
+  chassis opens nothing, sneaking or not; and its 27th slot is kept through saving and loading.
+- `itTakesGasolineByTheBucketAndOpensItsChestSneaking` (was `...OpensItsBoot`): a sneaking click on its front, nowhere
+  near the chest, opens its three rows.
+- `aCreativeBlowLeavesWhatWasInItsChest` (renamed from `...ItsBoot`).
+
+In a dev client joined to a dev server driven over RCON, 1280x720: the brass sides and the chest on its shelf from four
+sides beside the same views of 0.71.0's drum; a plain right click on the chest opened "Off-Roader Chest" with three
+rows; just after it shut, the lid stood up, the inside dark, from behind the car; the Ponder step turned round to the
+back and showed the click and the lid up. The review's one fix was that turn: from the scene's own camera the awning
+hid the chest. Pictures in `builds/screenshots/0.74.0`.
+
+Known gaps: funnels, hoppers and Create's contraptions can't reach the chest, as they couldn't the boot.
+
 ## 114. A look of its own for every wood's chests, tables and barrels (0.75.0)
 
 Taran asked on 2026-11-30 at 21:54 UTC, of 0.67.0's chests and tables: "Can you make a unique look for every chest and
@@ -8460,7 +8532,8 @@ the thread, kept unless Taran objects) as: each wood its own design, themed on w
 vanilla's sixteen pixels a block rather than recoloured from vanilla's; vanilla's oak chest, trapped chest and crafting
 table stay as they are; vanilla's barrel is spruce-coloured, so it stays the spruce one, and the other ten woods, oak
 among them, get barrels. Built on main at 0.70.0 (ca80fb72), merged with main at 0.71.0 (1df4608d), 0.71.2
-(fd2095e7, with 0.71.1) and 0.72.0 (8ad90ffa), whose versions landed first, to land as 0.75.0.
+(fd2095e7, with 0.71.1), 0.72.0 (8ad90ffa) and 0.74.0 (6291218b), whose versions landed first; claimed as 0.73.0, it
+lands as 0.75.0.
 
 **The looks** (`tools/gen_wood_looks.py`, new). Every face is drawn in code, pixel by pixel, in the wood's own colours
 (fitted from its planks) with fittings in colours picked from vanilla's own (iron bars, gold, copper and oxidized
