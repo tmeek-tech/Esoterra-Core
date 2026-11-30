@@ -3042,9 +3042,12 @@ FLOORS = {
     'field': ('minecraft:grass_block', 'minecraft:coarse_dirt', 'edged'),
     # deep underground, under the oil pocket
     'cave': ('minecraft:deepslate', 'minecraft:cobbled_deepslate', 'edged'),
+    # the moon: its grey highland dust, the darker dust of the plains round it (0.54.0)
+    'moon': ('mcremix:regolith', 'mcremix:dark_regolith', 'edged'),
 }
 FLOOR_STATES = {'minecraft:grass_block': {'snowy': 'false'}, 'minecraft:stripped_dark_oak_wood': {'axis': 'y'},
-                'minecraft:deepslate': {'axis': 'y'}}
+                'minecraft:deepslate': {'axis': 'y'}, 'mcremix:regolith': {'footprints': 'none'},
+                'mcremix:dark_regolith': {'footprints': 'none'}}
 
 
 def plate(blocks, size=5, style='plant'):
@@ -4601,13 +4604,19 @@ CHEMICALS = {
     'liquid_oxygen': ((0x5C, 0x8E, 0xD0), (0x96, 0xBE, 0xEE), (0xDC, 0xEE, 0xFF), 160),
     # the off-roader (0.48.0, gen_car.py): latex, milky white with the faintest cream in it
     'latex': ((0xC8, 0xC2, 0xB0), (0xF2, 0xEE, 0xE2), (0xFF, 0xFF, 0xFA), 255),
+    # the rocket's upgrades (0.54.0, gen_rocket.py): hydrogen squeezed and liquefied, water-clear with a breath of blue;
+    # helium-3 roasted out of the moon's dust, the faintest warm white
+    'hot_compressed_hydrogen': ((0xE4, 0xDC, 0xD6), (0xF2, 0xEE, 0xEA), (0xFF, 0xFC, 0xF8), 70),
+    'compressed_hydrogen': ((0xCC, 0xD6, 0xE4), (0xE6, 0xEE, 0xF8), (0xFF, 0xFF, 0xFF), 70),
+    'liquid_hydrogen': ((0xBE, 0xCE, 0xE0), (0xE2, 0xEC, 0xF8), (0xFF, 0xFF, 0xFF), 100),
+    'helium_3': ((0xD4, 0xC8, 0xD8), (0xF4, 0xEE, 0xF6), (0xFF, 0xFC, 0xFF), 60),
 }
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
          'titanium_tetrachloride', 'carbon_dioxide', 'sour_gas', 'fuel_gas', 'air', 'hot_compressed_air',
          'compressed_air', 'nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'oxygen', 'argon', 'ammonia',
          'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon', 'hot_compressed_oxygen',
-         'compressed_oxygen'}
+         'compressed_oxygen', 'hot_compressed_hydrogen', 'compressed_hydrogen', 'helium_3'}
 
 
 def liquid_frame(size, phase, waves, palette, shift=0):
@@ -8170,7 +8179,8 @@ def gen_formulas():
                 mc('water') + mr('pressurized_steam', 'warm_water', 'cold_water'))
     water_molecule(f, 0, 0)
 
-    f = formula('hydrogen', 'H2', fluids=mr('hydrogen'))
+    f = formula('hydrogen', 'H2', fluids=mr('hydrogen', 'hot_compressed_hydrogen', 'compressed_hydrogen',
+                                            'liquid_hydrogen'))
     f.branch(f.atom('H', 0, 0), 'H', 0)
 
     f = formula('chlorine', 'Cl2', fluids=mr('chlorine'))
@@ -8874,6 +8884,14 @@ def gen_formulas():
         f.bond(a, o[i], 0)
         f.bond(a, o[i + 1], 0)
 
+    # armalcolite (0.54.0), the moon's own: magnesium and iron in equal parts beside its titanium, written doubled so
+    # its counts stay whole, as (Mg,Fe)Ti2O5 is
+    f = formula('armalcolite', 'MgFeTi4O10', mr('armalcolite'))
+    f.atom('Mg', 0, 0, charge='2+')
+    f.atom('Fe', 1.8, 0, charge='2+')
+    f.atom('Ti', 3.9, 0, charge='4+', count='4')
+    f.atom('O', 6.4, 0, charge='2-', count='10')
+
     f = formula('cassiterite', 'SnO2', mr('cassiterite'))
     sn = f.atom('Sn', 0, 0, charge='4+')
     for x in (-1.7, 1.8):
@@ -8908,6 +8926,8 @@ def gen_formulas():
         # tin and lead (0.45.0), given their symbols in 0.46.1
         'Sn': ('tin', mr('tin_ingot', 'tin_nugget', 'tin_block'), mr('molten_tin')),
         'Pb': ('lead', mr('lead_ingot', 'lead_nugget', 'lead_sheet', 'lead_block'), mr('molten_lead')),
+        # helium-3 from the moon's dust (0.54.0): helium, a neutron short
+        'He': ('helium_3', [], mr('helium_3')),
     }
     for symbol, (name, items, fluids) in elements.items():
         formula(name, symbol, items, fluids).atom(symbol, 0, 0)

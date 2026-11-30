@@ -116,6 +116,11 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 		return state.hasProperty(FACING) ? state.setValue(FACING, facing) : state;
 	}
 
+	/** A part as the section is placed from this item: as it is, but for what the item kept (a crumpled engine). */
+	public BlockState placedState(BlockState state, ItemStack stack) {
+		return state;
+	}
+
 	/** Whether the block at {@code pos} is the part of this section that belongs there. */
 	public boolean holds(BlockGetter level, BlockPos origin, int part, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
@@ -311,6 +316,7 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 					boxes.add(new AABB(24 - half, y, 24 - half, 24 + half, y + CONE_STEP, 24 + half));
 				}
 			}
+			case DECOUPLER -> octagon(boxes, 0, 16);
 			default -> octagon(boxes, 0, 32);
 		}
 		VoxelShape[] shapes = new VoxelShape[kind.parts()];

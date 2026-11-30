@@ -1,0 +1,15 @@
+{
+  "type": "mcremix:firing",
+  "ingredient": {
+    "item": "mcremix:regolith"
+  },
+  "result": {
+    "item": "minecraft:glass"
+  },
+  "heat": "blazing",
+  "time": 200,
+  "byproduct": {
+    "fluid": "mcremix:helium_3",
+    "amount": 10
+  }
+}

@@ -149,7 +149,8 @@ public class RemixJeiPlugin implements IModPlugin {
 		registration.addItemStackInfo(List.of(ModBlocks.RADIATOR.asStack()),
 			Component.translatable("mcremix.jei.info.radiator"));
 		for (Chemical chemical : new Chemical[] { Chemical.WARM_WATER, Chemical.COLD_WATER, Chemical.COOLANT,
-			Chemical.HOT_COOLANT, Chemical.LIQUID_NITROGEN, Chemical.LIQUID_AIR, Chemical.LIQUID_OXYGEN })
+			Chemical.HOT_COOLANT, Chemical.LIQUID_NITROGEN, Chemical.LIQUID_AIR, Chemical.LIQUID_OXYGEN,
+			Chemical.LIQUID_HYDROGEN })
 			registration.addItemStackInfo(List.of(ModFluids.chemical(chemical).bucket().asStack()),
 				Component.translatable("mcremix.jei.info." + chemical.id));
 		// the sulfur works and dye works (stage 5): the diazo salts keep only cold, and two gases that no recipe shows

@@ -10,13 +10,13 @@
     "clamp": "mcremix:block/rocket/brass",
     "particle": "mcremix:block/rocket/iron",
     "body": "mcremix:block/rocket/iron",
-    "bell": "mcremix:block/rocket/bell_lit",
-    "bell_13": "mcremix:block/rocket/bell_13_lit",
-    "bell_16": "mcremix:block/rocket/bell_16_lit",
-    "bell_19": "mcremix:block/rocket/bell_19_lit",
-    "bell_23": "mcremix:block/rocket/bell_23_lit",
-    "bell_27": "mcremix:block/rocket/bell_27_lit",
-    "bell_30": "mcremix:block/rocket/bell_30_lit"
+    "bell": "mcremix:block/rocket/bell_lit_2",
+    "bell_13": "mcremix:block/rocket/bell_13_lit_2",
+    "bell_16": "mcremix:block/rocket/bell_16_lit_2",
+    "bell_19": "mcremix:block/rocket/bell_19_lit_2",
+    "bell_23": "mcremix:block/rocket/bell_23_lit_2",
+    "bell_27": "mcremix:block/rocket/bell_27_lit_2",
+    "bell_30": "mcremix:block/rocket/bell_30_lit_2"
   },
   "elements": [
     {

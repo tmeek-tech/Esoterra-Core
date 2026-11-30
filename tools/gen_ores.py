@@ -41,6 +41,10 @@ limestone and in veins of its own. Cassiterite fires Hot into tin. Galena is a s
 litharge, giving off sulfur dioxide, and the litharge fires Hot into lead. Neither is raw ore: cassiterite does not melt
 into tin unless the fire's carbon takes its oxygen, so the crucible does not melt it, and Create's own crushing of tin
 and lead ores (keyed on forge:ores/tin and forge:ores/lead, which these are) is off for this mod's crushing of them.
+
+0.54.0 (Taran's ask: a reason to go back to the moon): armalcolite, the moon's own titanium ore, richer than ilmenite,
+in the hearts of the ilmenite beds under its dark plains (MoonTerrain.bed), so in smooth basalt alone: slender
+grey-brown laths with a bronze shine along one side. It crushes straight into rutile.
 """
 import math
 import os
@@ -95,7 +99,7 @@ def read_minerals():
 
 HOSTS = read_hosts()
 MINERALS = read_minerals()
-assert len(HOSTS) == 33 and len(MINERALS) == 16, (len(HOSTS), len(MINERALS))
+assert len(HOSTS) == 33 and len(MINERALS) == 17, (len(HOSTS), len(MINERALS))
 
 
 def block_id(mineral, host):
@@ -108,7 +112,8 @@ def ore_blocks(mineral=None):
 
 # the minerals that are items of their own (sulfur's is the sulfur works' item)
 ITEMS = ['bog_iron', 'hematite', 'magnetite', 'malachite', 'chalcopyrite', 'copper_matte', 'native_copper',
-         'sphalerite', 'zinc_calcine', 'gold_quartz', 'ilmenite', 'pyrite', 'cassiterite', 'galena', 'litharge']
+         'sphalerite', 'zinc_calcine', 'gold_quartz', 'ilmenite', 'pyrite', 'cassiterite', 'galena', 'litharge',
+         'armalcolite']
 OWN_ROCKS = ['bauxite_ore', 'rock_salt', 'ilmenite_sand', 'kimberlite']
 # how many looks each ore block and own rock has, one picked at random for each block
 VARIANTS = 4
@@ -187,6 +192,10 @@ PAL = {
     'cassiterite': [(54, 40, 34), (76, 56, 46), (102, 76, 62), (140, 110, 92), (234, 226, 214)],
     'galena': [(62, 64, 74), (80, 83, 94), (112, 116, 128), (178, 182, 194), (238, 241, 248)],
     'litharge': [(150, 88, 30), (192, 124, 46), (222, 164, 72), (242, 200, 116)],
+    # armalcolite (0.54.0): grey-brown, a little lighter than the basalt's shadows, with a bronze shine
+    'armalcolite': [(58, 50, 46), (76, 66, 60), (98, 86, 76), (132, 116, 100), (178, 160, 134)],
+    # its item, a darker lump of it, the laths' edges the lighter shades
+    'armalcolite_lump': [(50, 43, 40), (60, 52, 48), (72, 63, 57), (88, 77, 69), (106, 93, 83)],
 }
 
 
@@ -668,11 +677,29 @@ def draw_galena(face, rng, host):
             face.shade_rock(x + 1, y + 1, 0.72)
 
 
+def draw_armalcolite(face, rng, host):
+    """Slender laths lying every way through the basalt, as the moon's holds them: grey-brown, their faces alternating
+    as a lath's do, the end turned to the light catching it, their shadows soft."""
+    pal = PAL['armalcolite']
+    for _ in range(rng.randint(6, 7)):
+        length = rng.choice((3, 4, 4, 5))
+        dx, dy = rng.choice(((1, 0), (1, 0), (0, 1), (1, 1), (1, -1)))
+        cells = place(face, rng, lambda x, y: [(x + dx * i, y + dy * i) for i in range(length)])
+        if not cells:
+            continue
+        lit = min(cells, key=lambda c: c[0] + c[1])
+        for i, (x, y) in enumerate(cells):
+            face.put(x, y, pal[4] if (x, y) == lit else pal[2] if i % 2 else pal[1])
+        for (x, y) in cells:
+            face.shade_rock(x + 1, y + 1, 0.78)
+            face.shade_rock(x, y + 1, 0.86)
+
+
 DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_magnetite,
         'malachite': draw_malachite, 'chalcopyrite': draw_chalcopyrite, 'native_copper': draw_native_copper,
         'sphalerite': draw_sphalerite, 'gold_quartz': draw_gold_quartz, 'ilmenite': draw_ilmenite,
         'pyrite': draw_pyrite, 'sulfur': draw_sulfur, 'lapis': draw_lapis, 'diamond': draw_diamond,
-        'cassiterite': draw_cassiterite, 'galena': draw_galena}
+        'cassiterite': draw_cassiterite, 'galena': draw_galena, 'armalcolite': draw_armalcolite}
 
 
 def ore_faces(mineral, host, k=0):
@@ -954,7 +981,7 @@ def item_texture(name):
     pal = {'bog_iron': PAL['bog_iron'], 'hematite': PAL['hematite_grey'], 'malachite': PAL['malachite'],
            'chalcopyrite': PAL['chalcopyrite'], 'copper_matte': PAL['copper_matte'],
            'zinc_calcine': PAL['zinc_calcine'], 'gold_quartz': PAL['quartz'], 'ilmenite': PAL['ilmenite'],
-           'litharge': PAL['litharge']}[name]
+           'litharge': PAL['litharge'], 'armalcolite': PAL['armalcolite_lump']}[name]
     mask = lump_mask(rng)
     shade_lump(img, mask, pal, rng)
     spots = sorted(mask)
@@ -988,6 +1015,15 @@ def item_texture(name):
     elif name == 'bog_iron':
         for (x, y) in rng.sample(spots, 6):
             px[x, y] = PAL['bog_iron'][0] + (255,)
+    elif name == 'armalcolite':
+        # laths of it bundled together, their edges catching the light along the lump
+        for start in ((4, 6), (5, 9), (7, 4)):
+            for i in range(7):
+                x, y = start[0] + i, start[1] + i // 2
+                if (x, y) in mask and rng.random() < 0.8:
+                    px[x, y] = PAL['armalcolite'][3] + (255,)
+        for (x, y) in rng.sample(spots, 2):
+            px[x, y] = PAL['armalcolite'][4] + (255,)
     elif name == 'litharge':
         # scaly, flecked with the red of minium where it roasted longest
         for (x, y) in rng.sample(spots, 6):
@@ -1083,7 +1119,7 @@ def loot():
 METAL = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper',
          'chalcopyrite': 'copper', 'native_copper': 'copper', 'sphalerite': 'zinc', 'gold_quartz': 'gold',
          'ilmenite': 'titanium', 'pyrite': 'sulfur', 'sulfur': 'sulfur', 'coal': 'coal', 'lapis': 'lapis',
-         'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead'}
+         'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead', 'armalcolite': 'titanium'}
 # the minerals that are raw ore as vanilla's raw iron, copper and gold are: Create crushes them, the crucible melts them.
 # Not cassiterite: tin melts Warm, but its ore only gives it up when the fire's carbon takes its oxygen
 RAW = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper', 'native_copper': 'copper',
@@ -1182,6 +1218,10 @@ def recipes():
     G.recipe('crushing/black_sand_from_ilmenite', {
         'type': 'create:crushing', 'ingredients': [G.item('mcremix:ilmenite')], 'processingTime': 200,
         'results': [G.item('mcremix:black_sand'), {'item': 'mcremix:black_sand', 'chance': 0.5}]})
+    # armalcolite (0.54.0), the moon's own: richer than ilmenite, and with too little iron in it to want sorting
+    G.recipe('crushing/rutile_from_armalcolite', {
+        'type': 'create:crushing', 'ingredients': [G.item('mcremix:armalcolite')], 'processingTime': 200,
+        'results': [G.item('mcremix:rutile', 2), {'item': 'mcremix:rutile', 'chance': 0.5}]})
     G.recipe('splashing/ilmenite_sand', {
         'type': 'create:splashing', 'ingredients': [G.item('mcremix:ilmenite_sand')],
         'results': [G.item('mcremix:black_sand'), {'item': 'minecraft:sand', 'chance': 0.5}]})
@@ -1276,7 +1316,7 @@ MINERAL_NAMES = {'bog_iron': 'Bog Iron', 'hematite': 'Hematite', 'magnetite': 'M
                  'chalcopyrite': 'Chalcopyrite', 'native_copper': 'Native Copper', 'sphalerite': 'Sphalerite',
                  'gold_quartz': 'Gold Quartz', 'ilmenite': 'Ilmenite', 'pyrite': 'Pyrite', 'sulfur': 'Sulfur',
                  'coal': 'Coal', 'lapis': 'Lapis Lazuli', 'diamond': 'Diamond', 'cassiterite': 'Cassiterite',
-                 'galena': 'Galena'}
+                 'galena': 'Galena', 'armalcolite': 'Armalcolite'}
 # what an ore block of a mineral is called after the rock's name: a block of a coal seam is a coal seam
 ORE_NOUN = {'coal': 'Coal Seam'}
 
@@ -1306,6 +1346,8 @@ SUMMARIES = {
     'galena': ("Lead's ore, in grey cubes: in pods with _zinc_ through _limestone_, and in veins. _Roast_ it _Hot_ into "
                '_litharge_, giving off _sulfur dioxide_.'),
     'litharge': 'Roasted galena. _Fired Hot_, the fire\'s carbon takes its oxygen and leaves _lead_.',
+    'armalcolite': ("Titanium ore found only on the _moon_, named for Apollo 11's crew: in the hearts of the _ilmenite_ "
+                    'beds under its _dark plains_. _Crush_ it for _rutile_.'),
 }
 
 

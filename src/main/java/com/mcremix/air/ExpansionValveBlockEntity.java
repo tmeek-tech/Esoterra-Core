@@ -6,6 +6,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.mcremix.electrolysis.Gases;
+import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.Overheating;
 import com.mcremix.kinetics.AluminiumMelting;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -34,15 +35,17 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
 /**
- * The expansion valve at work (stage 4). Compressed air or nitrogen piped into any side waits in its inlet and expands
- * through it, up to {@link #RATE} mB a tick: one part in {@link Liquefying#LIQUID_SHARE} turns liquid and comes out of
- * its bottom, and the rest comes out of its top as the gas again, cold, to be piped back into the Pressurizer and go
- * round once more.
+ * The expansion valve at work (stage 4). Compressed air, nitrogen, oxygen or (0.54.0) hydrogen piped into any side
+ * waits in its inlet and expands through it, up to {@link #RATE} mB a tick: one part in
+ * {@link Liquefying#LIQUID_SHARE} turns liquid and comes out of its bottom, and the rest comes out of its top as the gas
+ * again, cold, to be piped back into the Pressurizer and go round once more.
  * <ul>
  * <li>With nothing on its top to draw the gas off, the gas is let go and lost; with something there it waits in a tank
  * of {@link #CAPACITY} mB, and what has no room there is let go.</li>
  * <li>With nowhere for the liquid to go it holds {@link #CAPACITY} mB of it and then stops taking more.</li>
  * <li>Aluminium, it melts with anything Hot beside it.</li>
+ * <li>Hydrogen goes through only chilled by liquid nitrogen, piped into a side too: a mB of it boils off for each mB
+ * of liquid hydrogen made.</li>
  * </ul>
  */
 public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
@@ -70,7 +73,14 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 			changed();
 		}
 	};
-	private final LazyOptional<IFluidHandler> sides = LazyOptional.of(() -> new Port(inlet, true));
+	/** Liquid nitrogen, piped into a side, that chills hydrogen before it goes through (0.54.0). */
+	private final FluidTank chill = new FluidTank(CAPACITY, Liquefying::chills) {
+		@Override
+		protected void onContentsChanged() {
+			changed();
+		}
+	};
+	private final LazyOptional<IFluidHandler> sides = LazyOptional.of(Sides::new);
 	private final LazyOptional<IFluidHandler> bottom = LazyOptional.of(() -> new Port(liquid, false));
 	private final LazyOptional<IFluidHandler> top = LazyOptional.of(() -> new Port(gas, false));
 	private final LazyOptional<IFluidHandler> all = LazyOptional.of(All::new);
@@ -107,6 +117,10 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 
 	public FluidTank gas() {
 		return gas;
+	}
+
+	public FluidTank chill() {
+		return chill;
 	}
 
 	public boolean working() {
@@ -154,6 +168,9 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 		int take = Math.min(inlet.getFluidAmount(), RATE);
 		// no more than the liquid has room for
 		take = Math.min(take, liquid.getSpace() * share + share - 1 - toLiquid);
+		// and, for what must be chilled first, no more than its chill covers, a mB for each mB of liquid
+		if (into.chill() != null)
+			take = Math.min(take, chilled(into) * share + share - 1 - toLiquid);
 		if (take <= 0)
 			return;
 		int parts = toLiquid + take;
@@ -162,6 +179,12 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 		inlet.drain(take, IFluidHandler.FluidAction.EXECUTE);
 		if (liquefied > 0)
 			liquid.fill(into.liquid().stack(liquefied), IFluidHandler.FluidAction.EXECUTE);
+		if (into.chill() != null && liquefied > 0) {
+			chill.drain(liquefied, IFluidHandler.FluidAction.EXECUTE);
+			// the liquid nitrogen boils off as it chills, out of the top with the rest
+			Gases.escape(server, Vec3.atCenterOf(worldPosition).add(0, 0.6, 0),
+				List.of(Chemical.NITROGEN.stack(liquefied)));
+		}
 		FluidStack left = into.gas().stack(take - liquefied);
 		int kept = drawnFromTop() ? gas.fill(left, IFluidHandler.FluidAction.EXECUTE) : 0;
 		letGo(new FluidStack(left, left.getAmount() - kept));
@@ -170,6 +193,17 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 			Vec3 at = Vec3.atCenterOf(worldPosition);
 			server.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y + 0.2, at.z, 2, 0.3, 0.3, 0.3, 0.01);
 		}
+	}
+
+	/** mB of the chill it needs in hand, or none if what's in it isn't that. */
+	private int chilled(Liquefying.Liquefied into) {
+		return chill.isEmpty() || Chemical.of(chill.getFluid().getFluid()) != into.chill() ? 0 : chill.getFluidAmount();
+	}
+
+	/** Whether it would take this compressed gas but is waiting on liquid nitrogen to chill it. */
+	public boolean wantsChill() {
+		Liquefying.Liquefied into = inlet.isEmpty() ? null : Liquefying.of(inlet.getFluid().getFluid());
+		return into != null && into.chill() != null && chilled(into) == 0;
 	}
 
 	/** Whether anything on its top could draw the gas off: a pipe, or anything that takes fluid there. */
@@ -217,6 +251,51 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 		bottom.invalidate();
 		top.invalidate();
 		all.invalidate();
+	}
+
+	/** Its sides: compressed gas into its inlet, liquid nitrogen into its chill. */
+	private class Sides implements IFluidHandler {
+		@Override
+		public int getTanks() {
+			return 2;
+		}
+
+		private FluidTank tank(int i) {
+			return i == 0 ? inlet : chill;
+		}
+
+		@Nonnull
+		@Override
+		public FluidStack getFluidInTank(int i) {
+			return tank(i).getFluid();
+		}
+
+		@Override
+		public int getTankCapacity(int i) {
+			return CAPACITY;
+		}
+
+		@Override
+		public boolean isFluidValid(int i, @Nonnull FluidStack stack) {
+			return tank(i).isFluidValid(stack);
+		}
+
+		@Override
+		public int fill(FluidStack resource, FluidAction action) {
+			return Liquefying.chills(resource) ? chill.fill(resource, action) : inlet.fill(resource, action);
+		}
+
+		@Nonnull
+		@Override
+		public FluidStack drain(FluidStack resource, FluidAction action) {
+			return FluidStack.EMPTY;
+		}
+
+		@Nonnull
+		@Override
+		public FluidStack drain(int maxDrain, FluidAction action) {
+			return FluidStack.EMPTY;
+		}
 	}
 
 	/** One face: its sides only take compressed gas in, its top and bottom only give what it made out. */
@@ -297,7 +376,7 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 
 		@Override
 		public int fill(FluidStack resource, FluidAction action) {
-			return inlet.fill(resource, action);
+			return Liquefying.chills(resource) ? chill.fill(resource, action) : inlet.fill(resource, action);
 		}
 
 		@Nonnull
@@ -321,6 +400,7 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 		tag.put("Inlet", inlet.writeToNBT(new CompoundTag()));
 		tag.put("Liquid", liquid.writeToNBT(new CompoundTag()));
 		tag.put("Gas", gas.writeToNBT(new CompoundTag()));
+		tag.put("Chill", chill.writeToNBT(new CompoundTag()));
 		tag.putInt("ToLiquid", toLiquid);
 		tag.putInt("Vented", vented);
 		tag.putLong("LastWorked", lastWorked);
@@ -332,6 +412,7 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 		inlet.readFromNBT(tag.getCompound("Inlet"));
 		liquid.readFromNBT(tag.getCompound("Liquid"));
 		gas.readFromNBT(tag.getCompound("Gas"));
+		chill.readFromNBT(tag.getCompound("Chill"));
 		toLiquid = tag.getInt("ToLiquid");
 		vented = tag.getInt("Vented");
 		lastWorked = tag.getLong("LastWorked");
@@ -355,15 +436,17 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 			state = "idle";
 		else if (liquid.getSpace() == 0)
 			state = "full";
+		else if (wantsChill())
+			state = "needs_chill";
 		else if (working())
 			state = "working";
 		else
 			state = "ready";
-		boolean fine = !state.equals("full");
+		boolean fine = !state.equals("full") && !state.equals("needs_chill");
 		tooltip.add(line(lang(state).withStyle(fine ? ChatFormatting.GREEN : ChatFormatting.GOLD)));
 		if (vented > 0)
 			tooltip.add(line(lang(drawnFromTop() ? "gas_full" : "gas_lost", vented).withStyle(ChatFormatting.GOLD)));
-		for (FluidTank tank : new FluidTank[] { inlet, liquid, gas })
+		for (FluidTank tank : new FluidTank[] { inlet, chill, liquid, gas })
 			if (!tank.isEmpty())
 				tooltip.add(line(lang("holding", tank.getFluid().getDisplayName(), tank.getFluidAmount(), CAPACITY)
 					.withStyle(ChatFormatting.GRAY)));

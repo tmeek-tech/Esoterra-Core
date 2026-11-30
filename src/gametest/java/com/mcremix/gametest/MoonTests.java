@@ -1,5 +1,19 @@
 package com.mcremix.gametest;
 
+import com.mcremix.flint.FlintTools;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.network.chat.Component;
+import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
+import com.mcremix.registry.ModOres;
+import com.mcremix.registry.ModMoon;
+import com.mcremix.registry.ModItems;
+import com.mcremix.ores.Mineral;
+import com.mcremix.ores.Host;
+import com.mcremix.kiln.KilnProcessing;
+import com.mcremix.fusion.FusionHeaterBlockEntity;
+import java.util.Map;
 import static com.mcremix.gametest.GT.p;
 
 import java.util.ArrayList;
@@ -366,6 +380,127 @@ public class MoonTests {
 
 	private static int quart(int block) {
 		return QuartPos.fromBlock(block);
+	}
+
+	// ---------------------------------------------------------------- what the moon gives (0.54.0)
+
+	/**
+	 * The moon's own titanium ore: armalcolite at the hearts of the ilmenite beds under its plains, about a fifth of each
+	 * bed and nowhere else, in smooth basalt alone. It wants an iron pickaxe, and crushes into rutile.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void armalcoliteLiesAtTheHeartsOfTheIlmeniteBeds(GameTestHelper h) {
+		ServerLevel moon = h.getLevel().getServer().getLevel(Moon.LEVEL);
+		h.assertTrue(moon != null, "the moon should be there");
+		MoonChunkGenerator generator = (MoonChunkGenerator) moon.getChunkSource().getGenerator();
+		MoonTerrain terrain = generator.terrain(moon.getChunkSource().randomState());
+		int ilmenite = 0, armalcolite = 0;
+		for (int x = 0; x < 240; x += 3)
+			for (int z = 0; z < 240; z += 3)
+				for (int depth = 0; depth < 16; depth++) {
+					double bed = terrain.bed(x, 60 - depth, z, depth);
+					if (depth < 3 || depth > 12)
+						h.assertTrue(bed < 0, "no bed should lie " + depth + " down");
+					if (bed > MoonTerrain.ARMALCOLITE)
+						armalcolite++;
+					else if (bed > MoonTerrain.ILMENITE)
+						ilmenite++;
+				}
+		int beds = ilmenite + armalcolite;
+		h.assertTrue(armalcolite > 0 && armalcolite * 8 > beds && armalcolite * 3 < beds,
+			"about a fifth of the beds should be armalcolite: " + armalcolite + " of " + beds);
+		BlockState ore = ModMoon.armalcoliteOre();
+		h.assertTrue(ore.is(ModOres.ore(Mineral.ARMALCOLITE, Host.SMOOTH_BASALT)) && Mineral.ARMALCOLITE.hosts.equals(
+			List.of(Host.SMOOTH_BASALT)), "armalcolite should be an ore in smooth basalt alone, is " + ore);
+		BlockPos pos = p(4, 2, 4);
+		h.setBlock(pos, ore);
+		List<ItemStack> drops = GT.breakWith(h, pos, FlintTools.PICKAXE.asStack());
+		h.assertTrue(drops.isEmpty(), "a flint pickaxe should get nothing out of it, gets " + drops);
+		h.setBlock(pos, ore);
+		drops = GT.breakWith(h, pos, new ItemStack(Items.IRON_PICKAXE));
+		h.assertTrue(drops.size() == 1 && drops.get(0).is(ModOres.ARMALCOLITE.get()) && drops.get(0).getCount() == 1,
+			"an iron pickaxe should mine an armalcolite, gets " + drops);
+		h.assertTrue(h.getLevel().getRecipeManager().byKey(McRemix.asResource("crushing/rutile_from_armalcolite"))
+			.map(r -> r instanceof ProcessingRecipe<?> crushing && crushing.getRollableResults().get(0).getStack()
+				.is(ModItems.RUTILE.get()) && crushing.getRollableResults().get(0).getStack().getCount() == 2)
+			.orElse(false), "armalcolite should crush into two rutile");
+		h.succeed();
+	}
+
+	/**
+	 * Moon dust fired Hot is glass. Fired Blazing it gives off helium-3 too, the solar wind's of billions of years, more
+	 * from the plains' dark dust; a Searing fire is not enough.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aBlazingFireDrivesHeliumOutOfMoonDust(GameTestHelper h) {
+		for (Map.Entry<Block, Integer> dust : Map.<Block, Integer>of(ModMoon.REGOLITH.get(), 10,
+			ModMoon.DARK_REGOLITH.get(), 25).entrySet()) {
+			KilnProcessing fired = KilnProcessing.find(h.getLevel(), new ItemStack(dust.getKey())).orElse(null);
+			h.assertTrue(fired != null, dust.getKey() + " should fire in a kiln");
+			for (HeatLevel heat : List.of(HeatLevel.HOT, HeatLevel.SEARING)) {
+				KilnProcessing at = fired.at(heat);
+				h.assertTrue(at.result().is(Items.GLASS) && at.byproduct().isEmpty(),
+					dust.getKey() + " fired " + heat + " should give glass alone, gives " + at.result() + " and "
+						+ at.byproduct().getAmount() + " mB");
+			}
+			KilnProcessing blazing = fired.at(HeatLevel.BLAZING);
+			h.assertTrue(blazing.result().is(Items.GLASS) && blazing.byproduct().isFluidEqual(Chemical.HELIUM_3.stack(1))
+				&& blazing.byproduct().getAmount() == dust.getValue(), dust.getKey() + " fired Blazing should give glass and "
+					+ dust.getValue() + " mB of helium-3, gives " + blazing.result() + " and " + blazing.byproduct().getAmount()
+					+ " mB of " + blazing.byproduct().getDisplayName().getString());
+		}
+		h.succeed();
+	}
+
+	/**
+	 * Helium-3 burnt under a boiler with an engine to drive (Taran's card: fuel for a fusion heater): heat 4, two
+	 * superheated blaze burners' worth, a mB at a time. Under nothing, or under a boiler with nothing to drive, it waits
+	 * and burns none. It takes nothing but helium-3, and nothing through its top.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aFusionHeaterBoilsABoilerOnHelium3(GameTestHelper h) {
+		BlockPos working = p(2, 2, 2), alone = p(7, 2, 2), idle = p(12, 2, 2);
+		for (BlockPos pos : List.of(working, alone, idle)) {
+			h.setBlock(pos, ModMoon.FUSION_HEATER.getDefaultState());
+			FusionHeaterBlockEntity heater = heater(h, pos);
+			IFluidHandler side = heater.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.NORTH).orElse(null);
+			h.assertTrue(side != null && side.fill(new FluidStack(Fluids.WATER, 100), FluidAction.EXECUTE) == 0,
+				"it should take no water");
+			h.assertTrue(side.fill(Chemical.HELIUM_3.stack(100), FluidAction.EXECUTE) == 100, "it should take helium-3");
+			h.assertFalse(heater.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.UP).isPresent(),
+				"nothing goes in through its top, where the boiler sits");
+		}
+		BoilerTests.boilerOn(h, working, true);
+		BoilerTests.boilerOn(h, idle, false);
+		h.succeedWhen(() -> {
+			FusionHeaterBlockEntity burning = heater(h, working);
+			h.assertTrue(burning.lit() && burning.fuel().getFluidAmount() < 100,
+				"the heater under the working boiler should burn its helium-3, has " + burning.fuel().getFluidAmount());
+			String heat = BoilerTests.boilerHeat(BoilerTests.tank(h, working.above()));
+			h.assertTrue(heat.equals("4"), "it should boil the boiler at heat 4, is " + heat);
+			h.assertTrue(goggles(burning).contains("[mcremix.goggles.fusion_heater.burning]"),
+				"its goggles should say it burns: " + goggles(burning));
+			for (BlockPos waiting : List.of(alone, idle))
+				h.assertTrue(!heater(h, waiting).lit() && heater(h, waiting).fuel().getFluidAmount() == 100,
+					"the heater at " + waiting + " should wait and burn nothing");
+			h.assertTrue(BoilerTests.boilerHeat(BoilerTests.tank(h, idle.above())).equals("none"),
+				"the boiler with nothing to drive should get no heat");
+			h.assertTrue(goggles(heater(h, idle)).contains("[mcremix.goggles.fusion_heater.no_boiler]"),
+				"and its heater should say why: " + goggles(heater(h, idle)));
+		});
+	}
+
+	static FusionHeaterBlockEntity heater(GameTestHelper h, BlockPos pos) {
+		if (h.getBlockEntity(pos) instanceof FusionHeaterBlockEntity heater)
+			return heater;
+		h.fail("no fusion heater", pos);
+		return null;
+	}
+
+	static String goggles(FusionHeaterBlockEntity heater) {
+		List<Component> lines = new ArrayList<>();
+		heater.addToGoggleTooltip(lines, false);
+		return Keys.of(lines);
 	}
 
 	private static ItemEntity dropped(ServerLevel level, Vec3 at) {

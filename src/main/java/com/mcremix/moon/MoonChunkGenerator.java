@@ -31,7 +31,8 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * The moon's ground ({@link MoonTerrain}'s shape) laid down in blocks: regolith a block or three deep over anorthosite
- * in the highlands, dark regolith over smooth basalt on the plains with beds of ilmenite a few blocks down, bright
+ * in the highlands, dark regolith over smooth basalt on the plains with beds of ilmenite a few blocks down (armalcolite
+ * at their hearts since 0.54.0), bright
  * regolith in and round the plains' young craters, boulders round crater rims, ice under the deepest crater floors and
  * bedrock at the bottom. No caves, no structures, no water and nothing that lives.
  */
@@ -142,8 +143,11 @@ public class MoonChunkGenerator extends ChunkGenerator {
 					: Blocks.PACKED_ICE.defaultBlockState();
 			else if (depth < regolith)
 				state = depth == 0 && bright ? ModMoon.REGOLITH.getDefaultState() : dust;
-			else if (plains && depth < basalt)
-				state = terrain.ilmenite(x, y, z, depth) ? ModMoon.ilmeniteOre() : Blocks.SMOOTH_BASALT.defaultBlockState();
+			else if (plains && depth < basalt) {
+				double bed = terrain.bed(x, y, z, depth);
+				state = bed > MoonTerrain.ARMALCOLITE ? ModMoon.armalcoliteOre()
+					: bed > MoonTerrain.ILMENITE ? ModMoon.ilmeniteOre() : Blocks.SMOOTH_BASALT.defaultBlockState();
+			}
 			else
 				state = ModMoon.ANORTHOSITE.getDefaultState();
 			column[y - minY] = state;

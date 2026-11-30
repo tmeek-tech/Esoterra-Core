@@ -306,7 +306,26 @@ public enum Chemical {
 	LIQUID_OXYGEN("liquid_oxygen", 0xFF96BEEE, MapColor.COLOR_LIGHT_BLUE, 1141, 190, 90, true),
 	// the off-roader (0.48.0): its tyres' rubber
 	/** The milky sap a tree tap drips from a living jungle tree. Vinegar sets it into raw rubber. */
-	LATEX("latex", 0xFFF2EEE2, MapColor.SNOW, 980, 1800, 300, false);
+	LATEX("latex", 0xFFF2EEE2, MapColor.SNOW, 980, 1800, 300, false),
+	// the rocket's upgrades (0.54.0): hydrogen liquefied for a second fuel, and helium-3 from the moon's dust
+	/** Hydrogen squeezed hot in a Pressurizer, for the liquefier, as air, nitrogen and oxygen are. */
+	HOT_COMPRESSED_HYDROGEN("hot_compressed_hydrogen", 0xFFF2EEEA, MapColor.NONE, 1, 9, 420, true, true),
+	/**
+	 * Squeezed hydrogen chilled on coolant. Let through an expansion valve it warms rather than cools, as hydrogen
+	 * does above about 200 K, so the valve takes it only with liquid nitrogen chilling it first.
+	 */
+	COMPRESSED_HYDROGEN("compressed_hydrogen", 0xFFE6EEF8, MapColor.NONE, 1, 9, 290, true, true),
+	/**
+	 * Hydrogen liquefied at 20 K: water-clear and so light that a tank of it weighs a fifteenth of one of kerosene. A
+	 * rocket engine burns it in liquid oxygen, getting more from each kilogram than from kerosene. It boils off in its
+	 * tank as it waits, and spilt, it boils away in a moment into hydrogen.
+	 */
+	LIQUID_HYDROGEN("liquid_hydrogen", 0xFFEAF2FA, MapColor.SNOW, 71, 20, 20, true),
+	/**
+	 * Helium with one neutron short: the moon's dust holds it from billions of years of the solar wind, and a Steel
+	 * Furnace roasting the dust drives it out. It fuels the fusion heater.
+	 */
+	HELIUM_3("helium_3", 0xFFF4EEF6, MapColor.NONE, 0, 9, 290, true, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

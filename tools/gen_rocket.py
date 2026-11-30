@@ -321,48 +321,122 @@ def moon_data():
 
 # the rocket's sections: block, (height, the core part that drops it, faces a way)
 SECTIONS = {
-    'launch_pad': (1, 4, False),
+    # its flame trench runs the way it faces, out of vents in that side and the one opposite (0.54.0)
+    'launch_pad': (1, 4, True),
     'rocket_engine': (2, 4, False),
     'rocket_kerosene_tank': (2, 4, False),
     'rocket_oxygen_tank': (2, 4, False),
+    'rocket_hydrogen_tank': (2, 4, False),
+    'rocket_decoupler': (1, 4, False),
     'rocket_cargo_hold': (2, 4, True),
     'rocket_nose': (5, 13, True),
 }
 
 
-def section_blocks(b, name, y, facing='west', **props):
-    """A whole section into a Ponder schematic, its lowest north-west corner at (2, y, 2)."""
+def section_blocks(b, name, y, facing='west', origin=(2, 2), **props):
+    """A whole section into a Ponder schematic, its lowest north-west corner at (x, y, z) for an origin (x, z)."""
     height, _, faces = SECTIONS[name]
+    x0, z0 = origin
     for part in range(9 * height):
         state = {'part': str(part), **props}
         if faces:
             state['facing'] = facing
-        b[(2 + part % 3, y + part // 9, 2 + part // 3 % 3)] = (f'mcremix:{name}', state)
+        b[(x0 + part % 3, y + part // 9, z0 + part // 3 % 3)] = (f'mcremix:{name}', state)
+
+
+def stack_blocks(b, y, *names, **props):
+    """Sections one over another from {@code y} up, each as section_blocks sets it; the engines unlit. The top's y."""
+    for name in names:
+        extra = dict(lit='false', heat='0', crumpled='false') if name == 'rocket_engine' else {}
+        section_blocks(b, name, y, **extra, **props)
+        y += SECTIONS[name][0]
+    return y
 
 
 def rocket_ponder():
     """
-    rocket/intro: a 7 by 7 plate with a launch pad in its middle and a rocket stacked on it: engine, a kerosene tank,
-    two oxygen tanks, a cargo hold and the nose, the hold's door and the nose's hatch facing west, to the viewer. A pipe
-    runs into the pad's west side and one into its north.
+    rocket/intro: a 7 by 7 plate with a launch pad in its middle, its vents north and south, and a rocket stacked on
+    it: engine, a kerosene tank, two oxygen tanks, a cargo hold and the nose, the hold's door and the nose's hatch
+    facing west, to the viewer. Kerosene comes into the pad's west side in steel, liquid oxygen beside it in aluminium.
+
+    rocket/stages (0.54.0): the same plate and pad under a rocket of two stages: an engine, a kerosene tank and two
+    oxygen tanks, a decoupler; an engine, two hydrogen tanks and an oxygen tank over it; and the nose.
+
+    rocket/landing (0.54.0): a 7 by 7 plate of moon dust and a rocket standing on it, engine, a kerosene tank, two
+    oxygen tanks and the nose; two anorthosite boulders at the back.
+
+    fusion_heater/intro (0.54.0): a 5 by 5 plate, a fusion heater under one corner of a 2 by 2 boiler with a steam
+    engine on its north side and the engine's shaft, as the Furnace's boiler scene has them; steel piers under the
+    boiler's other corners, and a steel pipe bringing helium-3 into the heater's west side.
     """
+    # kerosene in steel; liquid oxygen and hydrogen, which would crack steel, in aluminium
+    def fuel_lines(b):
+        for x in (0, 1):
+            b[(x, 1, 2)] = G.axis_pipe('mcremix:steel_fluid_pipe', 'east', 'west')
+            b[(x, 1, 4)] = G.axis_pipe('mcremix:aluminium_fluid_pipe', 'east', 'west')
+
     b = {}
     G.plate(b, 7, 'plant')
-    section_blocks(b, 'launch_pad', 1, powered='false')
-    section_blocks(b, 'rocket_engine', 2, lit='false')
-    section_blocks(b, 'rocket_kerosene_tank', 4)
-    section_blocks(b, 'rocket_oxygen_tank', 6)
-    section_blocks(b, 'rocket_oxygen_tank', 8)
-    section_blocks(b, 'rocket_cargo_hold', 10)
-    section_blocks(b, 'rocket_nose', 12)
-    # kerosene in steel from the west; liquid oxygen, which would crack steel, in aluminium from the north
-    for x in (0, 1):
-        b[(x, 1, 3)] = G.axis_pipe('mcremix:steel_fluid_pipe', 'east', 'west')
-    for z in (0, 1):
-        b[(3, 1, z)] = G.axis_pipe('mcremix:aluminium_fluid_pipe', 'north', 'south')
+    section_blocks(b, 'launch_pad', 1, 'north', powered='false')
+    stack_blocks(b, 2, 'rocket_engine', 'rocket_kerosene_tank', 'rocket_oxygen_tank', 'rocket_oxygen_tank',
+                 'rocket_cargo_hold', 'rocket_nose')
+    fuel_lines(b)
     G.lamp_post(b, 0, 6)
     G.lamp_post(b, 6, 0)
     G.save_structure('rocket/intro', (7, 17, 7), b)
+
+    b = {}
+    G.plate(b, 7, 'plant')
+    section_blocks(b, 'launch_pad', 1, 'north', powered='false')
+    top = stack_blocks(b, 2, 'rocket_engine', 'rocket_kerosene_tank', 'rocket_oxygen_tank', 'rocket_oxygen_tank',
+                       'rocket_decoupler', 'rocket_engine', 'rocket_hydrogen_tank', 'rocket_hydrogen_tank',
+                       'rocket_oxygen_tank', 'rocket_nose')
+    G.lamp_post(b, 0, 6)
+    G.lamp_post(b, 6, 0)
+    G.save_structure('rocket/stages', (7, top, 7), b)
+
+    b = {}
+    G.plate(b, 7, 'moon')
+    top = stack_blocks(b, 1, 'rocket_engine', 'rocket_kerosene_tank', 'rocket_oxygen_tank', 'rocket_oxygen_tank',
+                       'rocket_nose')
+    G.prop(b, (6, 1, 4), ('mcremix:anorthosite', {}))
+    G.prop(b, (5, 1, 6), ('mcremix:cobbled_anorthosite', {}))
+    G.prop(b, (6, 1, 5), ('mcremix:cobbled_anorthosite_slab', {'type': 'bottom', 'waterlogged': 'false'}))
+    G.save_structure('rocket/landing', (7, top, 7), b)
+
+    b = {}
+    G.plate(b, 5, 'plant')
+    b[(3, 1, 3)] = ('mcremix:fusion_heater', {'lit': 'false'})
+    controller = (3, 2, 3)
+    for x in (3, 4):
+        for z in (3, 4):
+            pos = (x, 2, z)
+            nbt = {'id': ('string', 'create:fluid_tank'), 'LastKnownPos': G.block_pos_nbt(pos),
+                   'Luminosity': ('int', 0),
+                   'Boiler': ('compound', {'Supply': ('float', 0.0), 'ActiveHeat': ('int', 0),
+                                           'PassiveHeat': ('byte', 0), 'Engines': ('int', 1 if pos == controller else 0),
+                                           'Whistles': ('int', 0), 'Update': ('byte', 0)})}
+            if pos == controller:
+                nbt.update({'Size': ('int', 2), 'Height': ('int', 1), 'Window': ('byte', 0),
+                            'TankContent': ('compound', {'FluidName': ('string', 'minecraft:water'),
+                                                         'Amount': ('int', 16000)})})
+            else:
+                nbt['Controller'] = G.block_pos_nbt(controller)
+            b[pos] = ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'plain'}, nbt)
+    b[(3, 2, 2)] = ('create:steam_engine', {'face': 'wall', 'facing': 'north', 'waterlogged': 'false'},
+                    {'id': ('string', 'create:steam_engine'), 'ScrollValue': ('int', 0)})
+    b[(3, 2, 0)] = ('create:powered_shaft', {'axis': 'x', 'waterlogged': 'false'},
+                    {'id': ('string', 'create:powered_shaft'), 'Direction': ('int', 1),
+                     'EnginePos': G.block_pos_nbt((0, 0, -2)), 'EnginePower': ('float', 0.0),
+                     'EngineType': ('string', 'create:steam_engine')})
+    for x in (0, 1, 2):
+        b[(x, 1, 3)] = G.axis_pipe('mcremix:steel_fluid_pipe', 'east', 'west')
+    for pier in ((4, 1, 3), (3, 1, 4), (4, 1, 4)):
+        G.prop(b, pier, ('create:industrial_iron_block', {}))
+    G.lamp_post(b, 4, 0)
+    G.prop(b, (0, 1, 4), G.barrel())
+    G.prop(b, (1, 1, 4), G.barrel('north'))
+    G.save_structure('fusion_heater/intro', (5, 4, 5), b)
 
 
 def rocket_data():
@@ -371,15 +445,26 @@ def rocket_data():
     # drops from the core instead), so a drill or an explosion that takes one part still leaves the section's item
     for name in SECTIONS:
         loot(name, G.loot_self(name))
+    loot('fusion_heater', G.loot_self('fusion_heater'))
+    # an engine whose legs crumpled stays crumpled as an item, set down again crumpled, until it's mended (0.54.0);
+    # a whole one drops plain, stacking with new ones
+    engine = G.loot_self('rocket_engine')
+    engine['pools'][0]['entries'][0]['functions'] = [{
+        'function': 'minecraft:copy_state', 'block': 'mcremix:rocket_engine', 'properties': ['crumpled'],
+        'conditions': [{'condition': 'minecraft:block_state_property', 'block': 'mcremix:rocket_engine',
+                        'properties': {'crumpled': 'true'}}]}]
+    loot('rocket_engine', engine)
 
 
 # ------------------------------------------------------------------------------------------------ recipes
 
 def recipes():
     # oxygen squeezed hot for the liquefier, as air and nitrogen are: from 256 RPM, 100 mB every 10 ticks
-    G.recipe('pressurizing/hot_compressed_oxygen', {
-        'type': 'mcremix:pressurizing', 'heat': 'cold', 'min_speed': 256, 'processingTime': 10,
-        'ingredients': [fluid('oxygen', 100)], 'results': [fluid('hot_compressed_oxygen', 100)]})
+    # hydrogen the same way (0.54.0), the valve taking it only with liquid nitrogen chilling it first
+    for gas in ('oxygen', 'hydrogen'):
+        G.recipe(f'pressurizing/hot_compressed_{gas}', {
+            'type': 'mcremix:pressurizing', 'heat': 'cold', 'min_speed': 256, 'processingTime': 10,
+            'ingredients': [fluid(gas, 100)], 'results': [fluid(f'hot_compressed_{gas}', 100)]})
 
     # the rocket's sections, each built on the mechanical crafter: the pad a steel deck with fuel lines through it, the
     # engine a titanium chamber and pumps over a steel bell between its fins, the tanks plated round a fluid tank, the
@@ -398,6 +483,13 @@ def recipes():
             {'B': plates('brass'), 'T': plates('titanium'), 'F': item('create:fluid_tank')})
     crafted('rocket_oxygen_tank', ['BAB', 'ATA', 'BAB'],
             {'B': plates('brass'), 'A': plates('aluminium'), 'T': item('aluminium_fluid_tank')})
+    # liquid hydrogen's tank an aluminium one quilted in wool; the decoupler a titanium ring bolted in brass, pistons
+    # to push the stages apart and a precision mechanism to time it (0.54.0)
+    crafted('rocket_hydrogen_tank', ['WAW', 'ATA', 'WAW'],
+            {'W': {'tag': 'minecraft:wool'}, 'A': plates('aluminium'), 'T': item('aluminium_fluid_tank')})
+    crafted('rocket_decoupler', ['BTB', 'PMP', 'BTB'],
+            {'B': plates('brass'), 'T': plates('titanium'), 'P': item('minecraft:piston'),
+             'M': item('create:precision_mechanism')})
     crafted('rocket_cargo_hold', ['EBE', 'CEC', 'EBE'],
             {'E': plates('steel'), 'B': plates('brass'), 'C': {'tag': 'forge:chests/wooden'}})
     crafted('rocket_nose', ['  B  ', ' TRT ', 'TGIGT', 'TSSST', 'TTTTT'],
@@ -414,6 +506,18 @@ def recipes():
     # regolith is mostly glass-forming rock dust: it fires into glass, the moon having no sand
     smelt('glass_from_regolith', 'regolith', 'minecraft:glass')
     smelt('glass_from_dark_regolith', 'dark_regolith', 'minecraft:glass')
+    # helium-3 (0.54.0): billions of years of the solar wind left it in the moon's dust, and a Blazing fire drives it out
+    # as the dust fires, more from the plains' dark dust, as real mare soil holds more. A Furnace only Hot makes the
+    # glass alone, as a cold furnace does
+    for name, helium in (('regolith', 10), ('dark_regolith', 25)):
+        G.firing(f'glass_from_{name}', item(name), 'minecraft:glass', 'hot', 200)
+        G.firing(f'helium_3_from_{name}', item(name), 'minecraft:glass', 'blazing', 200,
+                 byproduct=('mcremix:helium_3', helium))
+    # the fusion heater: an aluminium vessel in a titanium casing, magnets round it to hold the plasma and a circuit
+    # to keep it lit
+    crafted('fusion_heater', ['TMT', 'MAM', 'TCT'],
+            {'T': plates('titanium'), 'M': item('powergrid:magnet'), 'A': item('aluminium_fluid_tank'),
+             'C': item('powergrid:integrated_circuit')})
     shaped('polished_anorthosite', ['##', '##'], {'#': item('anorthosite')}, 4)
     shaped('anorthosite_bricks', ['##', '##'], {'#': item('polished_anorthosite')}, 4)
     for family, full, shapes in SHAPES:
@@ -445,14 +549,14 @@ def recipes():
 # ------------------------------------------------------------------------------------------------ tags
 
 def tags():
-    D.add_tag('mcremix', 'fluids', 'cryogenic', ['mcremix:liquid_oxygen'])
+    D.add_tag('mcremix', 'fluids', 'cryogenic', ['mcremix:liquid_oxygen', 'mcremix:liquid_hydrogen'])
     D.add_tag('minecraft', 'blocks', 'mineable/shovel', ['mcremix:regolith', 'mcremix:dark_regolith'])
     rock = [f'mcremix:{name}' for name, _, _ in ROCKS]
     shapes = shaped_ids()
     sections = [f'mcremix:{name}' for name in SECTIONS]
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', rock + shapes['stairs'] + shapes['slab'] + shapes['wall']
-              + sections)
-    D.add_tag('minecraft', 'blocks', 'needs_iron_tool', sections)
+              + sections + ['mcremix:fusion_heater'])
+    D.add_tag('minecraft', 'blocks', 'needs_iron_tool', sections + ['mcremix:fusion_heater'])
     # a burning engine is Blazing (HeatSources reads its lit property): aluminium beside it melts
     D.add_tag('mcremix', 'blocks', 'heat_sources/blazing', ['mcremix:rocket_engine'])
     for kind in ('blocks', 'items'):
@@ -471,25 +575,40 @@ def tags():
 def lang():
     text = {
         'block.mcremix.expansion_valve.tooltip.summary': (
-            'Where gases are _liquefied_. Pipe _compressed air_, _nitrogen_ or _oxygen_ into any _side_: it expands '
-            'through the valve and a _fifth_ of it turns _liquid_, coming out of the _bottom_. The rest comes out of '
-            'the _top_ as the gas again, cold: pipe it back into the _Pressurizer_ to go round again. With nothing on '
-            'its top, that gas is _let go_. Like all aluminium it _never rusts_, and _melts_ with anything _Hot_ '
-            'beside it.'),
+            'Where gases are _liquefied_. Pipe _compressed air_, _nitrogen_, _oxygen_ or _hydrogen_ into any _side_: it '
+            'expands through the valve and a _fifth_ of it turns _liquid_, coming out of the _bottom_. The rest comes '
+            'out of the _top_ as the gas again, cold: pipe it back into the _Pressurizer_ to go round again. With '
+            'nothing on its top, that gas is _let go_. Like all aluminium it _never rusts_, and _melts_ with anything '
+            '_Hot_ beside it.'),
+        # hydrogen (0.54.0) only cools as it expands once it starts below about 200 K
+        'block.mcremix.expansion_valve.tooltip.condition2': 'Hydrogen',
+        'block.mcremix.expansion_valve.tooltip.behaviour2': (
+            'Warms as it expands, unless it starts colder than _200 K_. Pipe _liquid nitrogen_ in too: a mB of it '
+            'boils off for each mB of _liquid hydrogen_ made.'),
+        'mcremix.goggles.expansion_valve.idle': 'Idle: pipe compressed air, nitrogen, oxygen or hydrogen into a side',
+        'mcremix.goggles.expansion_valve.needs_chill': 'Hydrogen warms as it expands: pipe in liquid nitrogen to chill it',
+        'mcremix.jei.liquefying.chill': 'Chills it first: a mB boils off for each mB of liquid made',
         'mcremix.jei.info.liquid_oxygen': (
             'Made by squeezing oxygen in a Pressurizer, cooling it on coolant in a steel condenser and letting it '
-            'through an expansion valve, as liquid air is. A rocket engine burns kerosene in it. Steel, iron and PVC '
-            'crack with it in them; copper, aluminium and glass take it. Spilt, it boils away in a moment into oxygen, '
-            'freezing water beside it.'),
+            'through an expansion valve, as liquid air is. A rocket engine burns kerosene or liquid hydrogen in it. '
+            'Steel, iron and PVC crack with it in them; copper, aluminium and glass take it. Spilt, it boils away in a '
+            'moment into oxygen, freezing water beside it.'),
+        'mcremix.jei.info.liquid_hydrogen': (
+            'Made by squeezing hydrogen in a Pressurizer, cooling it on coolant in a steel condenser and letting it '
+            'through an expansion valve with liquid nitrogen piped in to chill it. A rocket engine burns it in liquid '
+            'oxygen: kilo for kilo it is worth 38% more than kerosene, but takes nearly three times the room, and it '
+            'boils off in its tanks as it waits. Steel, iron and PVC crack with it in them. Spilt, it boils away in a '
+            'moment into hydrogen.'),
         # the moon
         'block.mcremix.regolith': 'Regolith',
         'block.mcremix.regolith.tooltip.summary': (
             "The moon's _grey dust_. Walk on it and your _footprints_ stay: there's no wind to blow them away. Fires "
-            'into _glass_.'),
+            'into _glass_, and fired _Blazing_ it gives off _10 mB_ of _helium-3_ too.'),
         'block.mcremix.dark_regolith': 'Dark Regolith',
         'block.mcremix.dark_regolith.tooltip.summary': (
             "The dust of the moon's _dark plains_, ground out of the _basalt_ under it. _Ilmenite_ lies in beds a few "
-            'blocks down. Fires into _glass_.'),
+            'blocks down, _armalcolite_ at their hearts. Fires into _glass_, and fired _Blazing_ it gives off _25 mB_ '
+            'of _helium-3_ too.'),
         'block.mcremix.anorthosite': 'Anorthosite',
         'block.mcremix.anorthosite.tooltip.summary': (
             "The bright rock of the moon's _highlands_, nearly all one white feldspar."),
@@ -509,32 +628,64 @@ def lang():
         'death.attack.mcremix.vacuum': '%1$s ran out of air',
         'death.attack.mcremix.vacuum.player': '%1$s ran out of air while fighting %2$s',
         'mcremix.moon.no_fire': 'Nothing burns without air',
+        # helium-3 and the fusion heater (0.54.0)
+        'fluid.mcremix.helium_3': 'Helium-3',
+        'block.mcremix.helium_3': 'Helium-3',
+        'block.mcremix.fusion_heater': 'Fusion Heater',
+        'block.mcremix.fusion_heater.tooltip.summary': (
+            'Burns _helium-3_ under one of Create\'s _boilers_, as hot as _two superheated_ Blaze Burners. Pipe the '
+            'helium-3 into any side but its top.'),
+        'block.mcremix.fusion_heater.tooltip.condition1': 'Under a working boiler',
+        'block.mcremix.fusion_heater.tooltip.behaviour1': (
+            'Burns _1 mB_ a second, so a bucket lasts _17 minutes_. Under a boiler with no engine or whistle, it waits '
+            'and burns nothing.'),
+        'mcremix.goggles.fusion_heater.fuel': 'Helium-3: %s / %s mB',
+        'mcremix.goggles.fusion_heater.burning': 'Burning: heat 4 to the boiler, %s minutes left',
+        'mcremix.goggles.fusion_heater.no_fuel': 'Out of helium-3: pipe some into a side',
+        'mcremix.goggles.fusion_heater.no_boiler': 'Waiting: put it under a boiler with an engine or whistle',
         # the rocket (0.47.0): its sections
         'block.mcremix.launch_pad': 'Launch Pad',
         'block.mcremix.launch_pad.tooltip.summary': (
-            'Where a rocket _stands_ and _fuels_. Stack its sections on it, _engine first_. Pipe _kerosene_ and '
-            '_liquid oxygen_ into its _sides_: each goes up to its own tanks, lowest first.'),
+            'Where a rocket _stands_ and _fuels_. Stack its sections on it, _engine first_. Pipe _kerosene_, _liquid '
+            'hydrogen_ and _liquid oxygen_ into its _sides_: each goes up to its own tanks, lowest first. The smoke '
+            'rolls out of _vents_ at its front and back.'),
         'block.mcremix.launch_pad.tooltip.condition1': 'Given a redstone signal',
         'block.mcremix.launch_pad.tooltip.behaviour1': (
             'Starts the _10 second_ countdown, if someone sits in the nose and the rocket can make the trip.'),
         'block.mcremix.rocket_engine': 'Rocket Engine',
         'block.mcremix.rocket_engine.tooltip.summary': (
-            'Burns _kerosene_ in _liquid oxygen_ for _1,500 kN_ of thrust: enough to lift a rocket of up to _139 '
-            "tonnes_ off the ground. Goes at the _bottom_ of a rocket, on its fins. _Blazing_ hot while it burns."),
+            'Burns _kerosene_ or _liquid hydrogen_ in _liquid oxygen_ for _1,500 kN_ of thrust: enough to lift a '
+            'rocket of up to _139 tonnes_ off the ground. Goes at the _bottom_ of each stage, on its fins. _Blazing_ '
+            'hot while it burns, its bell glowing hotter as it climbs.'),
         # JEI's Furnace heat page notes when it heats from below (0.46.1)
         'mcremix.jei.below.rocket_engine': 'Only while it burns, from three seconds before lift-off',
         'block.mcremix.rocket_engine.tooltip.condition1': 'Burning',
         'block.mcremix.rocket_engine.tooltip.behaviour1': (
-            "Drinks _182 mB_ of kerosene and _326 mB_ of liquid oxygen a second from the rocket's tanks: nearly _two "
-            'parts oxygen to one_. Whatever is under it gets _scorched_.'),
+            'Drinks _182 mB_ of kerosene and _326 mB_ of liquid oxygen a second, or _754 mB_ of liquid hydrogen and '
+            '_282 mB_ of liquid oxygen. Whatever is under it gets _scorched_.'),
+        # the landing (0.54.0, Taran's card: legs crumple, mend with plates)
+        'block.mcremix.rocket_engine.tooltip.condition2': 'Landing',
+        'block.mcremix.rocket_engine.tooltip.behaviour2': (
+            "Its fins are its _legs_. Down faster than _3 m/s_, they _crumple_, and it won't fly again until you use "
+            '_4 Titanium Sheets_ on it. Faster than _6 m/s_ hurts the crew too.'),
+        'mcremix.rocket.crumpled_item': 'Legs crumpled: use %s Titanium Sheets on it to mend them',
         'block.mcremix.rocket_kerosene_tank': 'Rocket Kerosene Tank',
         'block.mcremix.rocket_kerosene_tank.tooltip.summary': (
-            'Holds _12,000 mB_ of _kerosene_. Stacks between a rocket\'s _engine_ and its _nose_; about _two oxygen '
-            'tanks_ burn with each one.'),
+            "Holds _12,000 mB_ of _kerosene_. Stacks over a stage's _engine_; about _two oxygen tanks_ burn with each "
+            'one.'),
         'block.mcremix.rocket_oxygen_tank': 'Rocket Oxygen Tank',
         'block.mcremix.rocket_oxygen_tank.tooltip.summary': (
-            'Holds _12,000 mB_ of _liquid oxygen_, in aluminium, which the cold doesn\'t crack. Stacks between a '
-            "rocket's _engine_ and its _nose_, about _two_ to each kerosene tank."),
+            'Holds _12,000 mB_ of _liquid oxygen_, in aluminium, which the cold doesn\'t crack. Stacks over a stage\'s '
+            '_engine_: about _two_ to each kerosene tank, or one to nearly _three_ hydrogen tanks.'),
+        # the rocket's upgrades (0.54.0): a second fuel and stages
+        'block.mcremix.rocket_hydrogen_tank': 'Rocket Hydrogen Tank',
+        'block.mcremix.rocket_hydrogen_tank.tooltip.summary': (
+            'Holds _12,000 mB_ of _liquid hydrogen_ under quilted blankets. Kilo for kilo it is worth _38%_ more than '
+            "kerosene, but takes nearly _three times_ the room, and it _boils off_ while it waits: _4 mB_ a second."),
+        'block.mcremix.rocket_decoupler': 'Rocket Decoupler',
+        'block.mcremix.rocket_decoupler.tooltip.summary': (
+            'Splits a rocket into _stages_, each with its own _engine_ and _tanks_: stack the next engine on it. When '
+            'the stage below _runs dry_, it _drops away_ for good and the next engine lights.'),
         'block.mcremix.rocket_cargo_hold': 'Rocket Cargo Hold',
         'block.mcremix.rocket_cargo_hold.tooltip.summary': (
             'Holds as much as a _double chest_ and keeps it through the flight. Goes over a rocket\'s _tanks_, under '
@@ -549,8 +700,12 @@ def lang():
             'countdown. Anyone using it then _holds_ the launch.'),
         'block.mcremix.rocket_nose.tooltip.condition2': 'Flying',
         'block.mcremix.rocket_nose.tooltip.behaviour2': (
-            'It flies itself, from Earth to the _moon_ or back, and lands over the _same spot_ on the other side. '
-            'Bring fuel for the _way home_.'),
+            'It climbs and crosses by itself, from Earth to the _moon_ or back, dropping _spent stages_ on the way, and '
+            'comes down over the _same spot_ on the other side. Bring fuel for the _way home_.'),
+        'block.mcremix.rocket_nose.tooltip.condition3': 'Landing',
+        'block.mcremix.rocket_nose.tooltip.behaviour3': (
+            'Whoever boarded first flies it down: _W_ and _S_ work the _throttle_. With no player aboard, it lands '
+            'itself.'),
         'entity.mcremix.rocket': 'Rocket',
         'entity.mcremix.rocket_seat': 'Rocket Seat',
         'mcremix.goggles.rocket.title': 'Rocket',
@@ -562,11 +717,22 @@ def lang():
         'mcremix.goggles.rocket.lift': 'Thrust to weight: %s on Earth, %s on the moon',
         'mcremix.goggles.rocket.delta_v.to_moon': 'Delta-v: %s of %s m/s to the moon',
         'mcremix.goggles.rocket.delta_v.to_earth': 'Delta-v: %s of %s m/s home',
-        'mcremix.goggles.rocket.fuel': 'Kerosene %s mB (tanks: %s), liquid oxygen %s mB (tanks: %s)',
+        'mcremix.goggles.rocket.fuel.held': 'Tanks: %s',
+        'mcremix.goggles.rocket.fuel.kerosene_held': 'kerosene %s mB in %s',
+        'mcremix.goggles.rocket.fuel.hydrogen_held': 'liquid hydrogen %s mB in %s',
+        'mcremix.goggles.rocket.fuel.oxygen_held': 'liquid oxygen %s mB in %s',
+        'mcremix.goggles.rocket.fuel.kerosene': 'kerosene',
+        'mcremix.goggles.rocket.fuel.hydrogen': 'hydrogen',
+        'mcremix.goggles.rocket.stages': 'Stages: %s',
+        'mcremix.goggles.rocket.stage': 'Stage %s: %s in %s tanks, oxygen in %s, %s',
+        'mcremix.goggles.rocket.stage.drops_at': 'drops %s s up',
+        'mcremix.goggles.rocket.stage.drops_crossing': 'drops in the crossing',
+        'mcremix.goggles.rocket.stage.lands': 'lands',
         'mcremix.goggles.rocket.seats': 'Seats: %s of %s taken',
         'mcremix.goggles.rocket.climb': 'Climb: %s s, %s m/s',
         'mcremix.goggles.rocket.crossing': 'Crossing: %s m/s',
-        'mcremix.goggles.rocket.landing': 'Landing: %s s, %s m/s',
+        'mcremix.goggles.rocket.landing': 'Landing: %s m/s kept back',
+        'mcremix.goggles.rocket.boiling': 'Boils dry in %s minutes',
         'mcremix.goggles.rocket.weights': '%s sections: %s t of rocket, %s t of fuel, %s t of cargo and crew',
         'mcremix.goggles.rocket.counting': 'Lift-off in %s',
         'mcremix.goggles.rocket.surveying': 'Sizing up the rocket...',
@@ -577,9 +743,15 @@ def lang():
         'mcremix.rocket.problem.no_engine': 'No Rocket Engine at the bottom',
         'mcremix.rocket.problem.no_nose': 'No Rocket Nose on top',
         'mcremix.rocket.problem.out_of_order': (
-            '%s at %s is out of place: the engine, then tanks, any holds, and the nose on top'),
-        'mcremix.rocket.problem.no_kerosene_tank': 'No kerosene tank',
+            '%s at %s is out of place: each stage an engine, then tanks, a decoupler between stages, then any holds '
+            'and the nose on top'),
+        'mcremix.rocket.problem.no_fuel_tank': 'No kerosene or hydrogen tank',
         'mcremix.rocket.problem.no_oxygen_tank': 'No liquid oxygen tank',
+        'mcremix.rocket.problem.stage_no_fuel_tank': 'Stage %s has no kerosene or hydrogen tank',
+        'mcremix.rocket.problem.stage_no_oxygen_tank': 'Stage %s has no liquid oxygen tank',
+        'mcremix.rocket.problem.mixed_fuels': 'Stage %s has kerosene and hydrogen tanks: each stage burns one fuel',
+        'mcremix.rocket.problem.crumpled': 'The legs of the engine at %s are crumpled: mend them with Titanium Sheets',
+        'mcremix.rocket.problem.boils_off': 'The hydrogen for the way home boils off: fly back within %s minutes',
         'mcremix.rocket.problem.no_pad': 'Not standing on a Launch Pad',
         'mcremix.rocket.problem.no_crew': 'Nobody aboard: someone has to sit in the nose',
         'mcremix.rocket.problem.blocked': "Something's in the way above, at %s",
@@ -588,13 +760,38 @@ def lang():
         'mcremix.rocket.problem.cant_land': 'Too heavy to land softly: it would hit at %s m/s',
         'mcremix.rocket.problem.spare_kerosene': "%s mB of kerosene won't burn: not enough liquid oxygen for it",
         'mcremix.rocket.problem.spare_oxygen': "%s mB of liquid oxygen won't burn: not enough kerosene for it",
+        'mcremix.rocket.problem.spare_hydrogen': "%s mB of liquid hydrogen won't burn: not enough liquid oxygen for it",
+        'mcremix.rocket.problem.spare_oxygen_hydrogen': (
+            "%s mB of liquid oxygen won't burn: not enough liquid hydrogen for it"),
+        'mcremix.rocket.problem.spare_kerosene_in_stage': (
+            "Stage %2$s: %1$s mB of kerosene won't burn, not enough liquid oxygen for it"),
+        'mcremix.rocket.problem.spare_oxygen_in_stage': (
+            "Stage %2$s: %1$s mB of liquid oxygen won't burn, not enough kerosene for it"),
+        'mcremix.rocket.problem.spare_hydrogen_in_stage': (
+            "Stage %2$s: %1$s mB of liquid hydrogen won't burn, not enough liquid oxygen for it"),
+        'mcremix.rocket.problem.spare_oxygen_hydrogen_in_stage': (
+            "Stage %2$s: %1$s mB of liquid oxygen won't burn, not enough liquid hydrogen for it"),
         'mcremix.rocket.problem.one_way': 'Not enough fuel left for the trip home',
         'mcremix.rocket.no_room': 'No room for it: %s is in the way',
         'mcremix.rocket.full': 'Every seat is taken',
         'mcremix.rocket.held': 'Launch held',
-        'mcremix.rocket.countdown': 'Lift-off in %s',
         'mcremix.rocket.aborted': 'Launch aborted: %s',
         'mcremix.rocket.ignition': 'Ignition',
         'mcremix.rocket.lift_off': 'Lift-off!',
+        # stages dropping away, and the landing
+        'mcremix.rocket.staged': 'Stage %s spent and dropped: stage %s lit',
+        'mcremix.rocket.staged_crossing': 'A spent stage dropped away in the crossing',
+        'mcremix.rocket.staged_crossing_many': '%s spent stages dropped away in the crossing',
+        'mcremix.rocket.landed': 'Down at %s m/s',
+        'mcremix.rocket.crumpled': 'Down at %s m/s: the legs crumpled. Mend them with %s Titanium Sheets',
+        'mcremix.rocket.mend_short': 'Mending the legs takes %s Titanium Sheets',
+        'mcremix.rocket.mended': 'Legs mended',
+        'mcremix.rocket.hud.height': 'Height %s m',
+        'mcremix.rocket.hud.sink': 'Sink %s m/s',
+        'mcremix.rocket.hud.speed': 'Climb %s m/s',
+        'mcremix.rocket.hud.fuel': 'Fuel',
+        'mcremix.rocket.hud.throttle': 'Throttle %s%%',
+        'mcremix.rocket.hud.keys': 'W/S: throttle',
+        'mcremix.rocket.hud.computer': 'Flight computer',
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

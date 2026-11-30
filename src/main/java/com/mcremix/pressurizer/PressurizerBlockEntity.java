@@ -398,14 +398,18 @@ public class PressurizerBlockEntity extends KineticBlockEntity {
 	}
 
 	/**
-	 * The second feed tank takes a fluid some recipe takes second, and never one a recipe takes first; while the feed
-	 * tank holds something, only what a recipe that takes that fluid first takes second, even while it works another
-	 * recipe on that fluid alone, as nitrogen is squeezed on its own until the hydrogen for ammonia comes.
+	 * The second feed tank takes a fluid some recipe takes second; while the feed tank holds something, only what a
+	 * recipe that takes that fluid first takes second, even while it works another recipe on that fluid alone, as
+	 * nitrogen is squeezed on its own until the hydrogen for ammonia comes. A fluid some recipe also squeezes alone
+	 * (hydrogen, since 0.54.0) goes in it only beside such a feed, or, with the feed tank empty, over a catalyst a
+	 * recipe taking it second works over: over iron, hydrogen waits for its nitrogen.
 	 */
 	private boolean takesCoFeed(FluidStack stack) {
-		if (!PressurizingRecipe.onlyCoFeed(level, stack))
-			return false;
-		return feed.isEmpty() || PressurizingRecipe.takesSecond(level, feed.getFluid(), stack);
+		if (PressurizingRecipe.onlyCoFeed(level, stack))
+			return feed.isEmpty() || PressurizingRecipe.takesSecond(level, feed.getFluid(), stack);
+		if (!feed.isEmpty())
+			return PressurizingRecipe.takesSecond(level, feed.getFluid(), stack);
+		return PressurizingRecipe.waitsOver(level, stack, catalyst.getStackInSlot(0));
 	}
 
 	/** Whether its vessel holds parts of a seal filled with {@code stack}. */
@@ -932,14 +936,20 @@ public class PressurizerBlockEntity extends KineticBlockEntity {
 		}
 
 		/**
-		 * The feed takes what it squeezes; a gas only seals take goes to the gas tank, and hydrogen, which ammonia
-		 * takes second, too while the vessel holds parts of a seal filled with it; the second feed tank the rest.
+		 * A gas the vessel holds the parts of a seal for goes to the gas tank, as hydrogen does for a barretter; then
+		 * what the feed's recipe takes second goes beside it, though some recipe squeezes it alone too (hydrogen,
+		 * beside nitrogen for ammonia); the feed takes what it squeezes; a gas only seals take goes to the gas tank;
+		 * the second feed tank the rest.
 		 */
 		@Override
 		public int fill(FluidStack resource, FluidAction action) {
+			if (gas.isFluidValid(resource) && sealsIn(resource))
+				return gas.fill(resource, action);
+			if (!PressurizingRecipe.onlyCoFeed(level, resource) && coFeed.isFluidValid(resource))
+				return coFeed.fill(resource, action);
 			if (feed.isFluidValid(resource))
 				return feed.fill(resource, action);
-			if (gas.isFluidValid(resource) && (!coFeed.isFluidValid(resource) || sealsIn(resource)))
+			if (gas.isFluidValid(resource) && !coFeed.isFluidValid(resource))
 				return gas.fill(resource, action);
 			return coFeed.fill(resource, action);
 		}

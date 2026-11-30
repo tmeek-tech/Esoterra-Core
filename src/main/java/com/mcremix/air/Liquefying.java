@@ -18,14 +18,33 @@ public final class Liquefying {
 	/** One part in this many of what goes through turns liquid. */
 	public static final int LIQUID_SHARE = 5;
 
-	/** A compressed gas, the liquid it partly turns into, and the gas the rest comes out as. */
-	public record Liquefied(Chemical compressed, Chemical liquid, Chemical gas) {}
+	/**
+	 * A compressed gas, the liquid it partly turns into, and the gas the rest comes out as; and what has to chill it
+	 * first, a mB of it boiling off for each mB of liquid made, or null.
+	 */
+	public record Liquefied(Chemical compressed, Chemical liquid, Chemical gas, @Nullable Chemical chill) {
+		public Liquefied(Chemical compressed, Chemical liquid, Chemical gas) {
+			this(compressed, liquid, gas, null);
+		}
+	}
 
 	public static final List<Liquefied> ALL = List.of(
 		new Liquefied(Chemical.COMPRESSED_AIR, Chemical.LIQUID_AIR, Chemical.AIR),
 		new Liquefied(Chemical.COMPRESSED_NITROGEN, Chemical.LIQUID_NITROGEN, Chemical.NITROGEN),
 		// the rocket's oxidiser (0.46.0)
-		new Liquefied(Chemical.COMPRESSED_OXYGEN, Chemical.LIQUID_OXYGEN, Chemical.OXYGEN));
+		new Liquefied(Chemical.COMPRESSED_OXYGEN, Chemical.LIQUID_OXYGEN, Chemical.OXYGEN),
+		// its second fuel (0.54.0): hydrogen only cools as it expands once it is colder than about 200 K, so liquid
+		// nitrogen chills it first, as real hydrogen liquefiers do
+		new Liquefied(Chemical.COMPRESSED_HYDROGEN, Chemical.LIQUID_HYDROGEN, Chemical.HYDROGEN,
+			Chemical.LIQUID_NITROGEN));
+
+	/** Whether the valve keeps this to chill what it liquefies: liquid nitrogen. */
+	public static boolean chills(FluidStack stack) {
+		if (stack.isEmpty())
+			return false;
+		Chemical chemical = Chemical.of(stack.getFluid());
+		return chemical != null && ALL.stream().anyMatch(l -> l.chill() == chemical);
+	}
 
 	private Liquefying() {}
 

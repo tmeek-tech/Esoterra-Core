@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "mcremix:block/smooth_basalt_armalcolite_ore"
+      },
+      {
+        "model": "mcremix:block/smooth_basalt_armalcolite_ore_1"
+      },
+      {
+        "model": "mcremix:block/smooth_basalt_armalcolite_ore_2"
+      },
+      {
+        "model": "mcremix:block/smooth_basalt_armalcolite_ore_3"
+      }
+    ]
+  }
+}
