@@ -21,6 +21,7 @@ import com.mcremix.oil.GasolineEngineBlockEntity;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModOil;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 
 import net.minecraft.core.BlockPos;
@@ -42,7 +43,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Gasoline and the gasoline engine (0.55.0, Taran: "Can you add gasoline engines and have one visible on the hood of the
- * off-roader?"): naphtha reformed over alumina, and the engine a redstone signal starts. The off-roader's V8 is in
+ * off-roader?"): naphtha reformed over alumina, and the engine a redstone signal starts. The off-roader's V6 is in
  * {@link CarTests}, and the engine on the moon in {@link MoonTests}.
  */
 @GameTestHolder(McRemix.ID)
@@ -214,13 +215,21 @@ public class GasolineTests {
 			.thenSucceed();
 	}
 
-	/** The engine's, the reforming's and the V8's recipes load, and gasoline is tagged as other mods know it. */
+	/**
+	 * The engine's, the reforming's and the car V6's recipes load, and gasoline is tagged as other mods know it. Since
+	 * 0.57.0 the engine, a V6, takes a belt for its cams, and the car's V6 is one gasoline engine made to fit.
+	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void theGasolineRecipesLoad(GameTestHelper h) {
 		var recipes = h.getLevel().getRecipeManager();
 		for (String id : new String[] { "gasoline_engine", "steel_furnace/naphtha_reforming",
 			"mechanical_crafting/offroader_gasoline_engine" })
 			h.assertTrue(recipes.byKey(McRemix.asResource(id)).isPresent(), "no recipe " + id);
+		h.assertTrue(recipes.byKey(McRemix.asResource("gasoline_engine")).get().getIngredients().stream()
+			.anyMatch(i -> i.test(AllItems.BELT_CONNECTOR.asStack())), "the V6 should take a belt for its cams");
+		long engines = recipes.byKey(McRemix.asResource("mechanical_crafting/offroader_gasoline_engine")).get()
+			.getIngredients().stream().filter(i -> i.test(ModOil.GASOLINE_ENGINE.asStack())).count();
+		h.assertTrue(engines == 1, "the car's V6 should take one gasoline engine, not " + engines);
 		h.assertTrue(Chemical.GASOLINE.fluid().is(EngineFuel.GASOLINE.fuel)
 			&& Chemical.NAPHTHA.fluid().is(EngineFuel.GASOLINE.lesser)
 			&& Chemical.GASOLINE.fluid().is(TagKey.create(Registries.FLUID, new ResourceLocation("forge", "gasoline"))),

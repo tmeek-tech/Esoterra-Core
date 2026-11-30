@@ -7,7 +7,8 @@ package com.mcremix.car.physics;
  * <ul>
  * <li>{@link #DIESEL}: the turbo diesel it was built with (0.48.0, faster in 0.53.3): pulls hard low down and goes far on
  * a tank.</li>
- * <li>{@link #GASOLINE}: a supercharged V8 whose blower stands up through the hood, revving half as high again, geared
+ * <li>{@link #GASOLINE}: the gasoline engine block's V6, sat down in the hood with its pistons in sight (0.57.0; in
+ * 0.55.0 a supercharged V8 whose blower stood up through it, its numbers kept), revving half as high again, geared
  * shorter: quicker off the line and at speed and faster flat out, thirstier at it. It weighs what the diesel does; a
  * lighter one reared and tipped over more on blocky hills.</li>
  * </ul>
@@ -23,7 +24,7 @@ public final class EngineSpec {
 		new double[] { 18, 34, 52, 72 }, new double[] { 38, 64, 94, 122 }, 40, 0.01, 0.0028, 18, 0.01, 3e-6);
 
 	/**
-	 * Its torque builds with the blower's boost to a broad peak of 700 Nm at 4,300 rpm and holds most of it to 6,000:
+	 * Its torque builds to a broad peak of 700 Nm at 4,300 rpm and holds most of it to 6,000:
 	 * about 360 kW against the diesel's 300. It is geared a third shorter, so it pulls away as hard as the diesel at the
 	 * wheels for all its weaker low end, runs to about 160 km/h, and burns about a third more for each kW.
 	 */

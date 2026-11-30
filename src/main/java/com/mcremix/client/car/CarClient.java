@@ -140,7 +140,7 @@ public final class CarClient {
 		RandomSource random = level.random;
 		double throttle = car.throttleNow();
 		if (gasoline && throttle < 0.05 && car.engineRpm() > 3800 && random.nextInt(7) == 0) {
-			// a blown V8 coming off the throttle high in its revs pops and spits flame out of its pipe
+			// the gasoline engine coming off the throttle high in its revs pops and spits flame out of its pipe
 			Vector3d pipe = car.toWorld(-0.46, -0.30, -2.18, new Vector3d());
 			Vector3d back = car.toWorld(0, 0, -1, new Vector3d()).sub(car.getX(), car.getY(), car.getZ());
 			Vector3d move = car.motion(new Vector3d());
@@ -197,10 +197,10 @@ public final class CarClient {
 	/**
 	 * An engine loop that follows its car: the low one is the engine at a tickover, the high one revving, and each is
 	 * played faster or slower as the engine is, the two crossfaded across the middle of its range. The diesel's and the
-	 * V8's loops are each their own (0.55.0).
+	 * gasoline engine's loops are each their own (0.55.0; a V6's since 0.57.0).
 	 */
 	static class EngineSound extends AbstractTickableSoundInstance {
-		/** The engine speed each loop was recorded at, and where the crossfade starts and ends: the diesel's, the V8's. */
+		/** The engine speed each loop was recorded at, and where the crossfade starts and ends: the diesel's, the V6's. */
 		private static final float[] DIESEL = { 900, 2600, 1400, 2600 }, GASOLINE = { 1000, 4400, 1800, 4400 };
 		private final OffRoader car;
 		private final boolean high;

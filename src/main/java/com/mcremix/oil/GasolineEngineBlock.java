@@ -9,9 +9,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The gasoline engine (0.55.0, Taran: "Can you add gasoline engines"): a little air-cooled boxer twin, its two finned
- * cylinders pointing out of its front and back, a fan flywheel on its shaft at its right and its fuel tank on top. A
- * redstone signal from any side switches it on and off. Fuel goes into its top or bottom, or by bucket. See
+ * The gasoline engine (0.55.0, Taran: "Can you add gasoline engines"), a V6 as Create would build one since 0.57.0 (it
+ * was a boxer twin): two banks of three cylinders leaning out of its front and back with a brass piston pumping in
+ * each, a belt to its cams at its left, a brass flywheel on its shaft at its right and its filler on top. A redstone
+ * signal from any side switches it on and off. Fuel goes into its top or bottom, or by bucket. See
  * {@link GasolineEngineBlockEntity}.
  */
 public class GasolineEngineBlock extends FuelEngineBlock<GasolineEngineBlockEntity> {

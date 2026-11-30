@@ -413,9 +413,7 @@ def body():
         m.prism((s * 0.44, 0.40, -2.09), 'z', 0.05, 0.06, 10, 'brass', cap='lamp_white', cap_flags=REVERSE,
                 caps='near')
     m.box((-0.80, 0.04, -2.06), (0.80, side_top, -2.00), 'andesite_casing')
-    # the hood: two blocks of brass casing, and the face before them
-    for za, zb in ((0.62, 1.185), (1.185, 1.875 - 2 / PX)):
-        m.box((-0.75, 0.04, za), (0.75, 0.6875, zb), 'brass_casing', skip='f' if zb > 1.5 else '')
+    # the face before the hood (hood or hood_open, by the engine under it)
     relief(m, FACE, (-0.75, 0.6875 - FACE.h / PX, 1.875), (1, 0, 0), (0, 1, 0))
     m.box((-0.80, 0.62, 0.42), (0.80, 0.72, 0.62), 'brass')
     # the dashboard, with two dials before the driver
@@ -447,6 +445,31 @@ def body():
     m.prism((-0.55, 1.18, -2.16), 'y', 0.07, 1.32, 10, 'copper')
     m.prism((-0.55, 1.90, -2.16), 'y', 0.11, 0.12, 10, 'copper_dark', cap='copper_dark', caps='far')
     m.prism((-0.55, 1.80, -2.16), 'y', 0.08, 0.10, 10, 'brass')
+    return m
+
+
+HOOD_FRONT = 1.875 - 2 / PX
+
+
+def hood():
+    """The hood over the diesel (out of the body since 0.57.0): two blocks of brass casing."""
+    m = Mesh()
+    for za, zb in ((0.62, 1.185), (1.185, HOOD_FRONT)):
+        m.box((-0.75, 0.04, za), (0.75, 0.6875, zb), 'brass_casing', skip='f' if zb > 1.5 else '')
+    return m
+
+
+def hood_open():
+    """The hood over the V6 (0.57.0): brass casing round a well the engine sits down in, its top at the hood's so it
+    doesn't block the view ahead, with a pan under it."""
+    m = Mesh()
+    z0, z1 = WELL_Z
+    for s in (1, -1):
+        x0, x1 = sorted((s * WELL_X, s * 0.75))
+        m.box((x0, 0.04, 0.62), (x1, 0.6875, HOOD_FRONT), 'brass_casing', skip='f')
+    m.box((-WELL_X, 0.04, z1), (WELL_X, 0.6875, HOOD_FRONT), 'brass_casing', skip='flr')
+    m.box((-WELL_X, 0.04, 0.62), (WELL_X, 0.6875, z0), 'brass_casing', skip='lr')
+    m.box((-WELL_X, 0.02, z0), (WELL_X, 0.04, z1), 'frame_dark')
     return m
 
 
@@ -503,47 +526,151 @@ def engine():
     return m
 
 
+# ------------------------------------------------------------------------------------------------ the V6
+
+# The V6 (0.57.0, Taran: "Can you make the gasoline engine a v6 in Create style and make it look similar when it's in
+# the off-roader with moving parts? Also put the engine in the off-roader deeper into the hood so it doesn't block the
+# front view"): the gasoline engine block's own model and pictures (gen_gasoline.py), V6_SIZE metres to the block's one,
+# its crank along the car with its belt to the front and its middle at V6_AT, sunk in a well in the hood (hood_open)
+# with its top at the hood's. OffRoaderRenderer.java holds the same numbers and moves its parts as EngineParts.java
+# moves the block's. Its pictures keep the block's pixels, a texel to a pixel, a little finer than the car's own.
+V6_SIZE = 0.80
+V6_AT = (0.0, 0.37, 1.15)
+WELL_X, WELL_Z = 0.40, (0.72, 1.58)  # the well, half its width, and its back and front
+# each face of a block model's element: its corners top-left, bottom-left, bottom-right and top-right seen from outside,
+# as Minecraft lays its texture on them, picked from its from (a) and to (b) corners, and its normal
+FACES = {
+    'north': (lambda a, b: [(b[0], b[1], a[2]), (b[0], a[1], a[2]), (a[0], a[1], a[2]), (a[0], b[1], a[2])],
+              (0, 0, -1)),
+    'south': (lambda a, b: [(a[0], b[1], b[2]), (a[0], a[1], b[2]), (b[0], a[1], b[2]), (b[0], b[1], b[2])], (0, 0, 1)),
+    'west': (lambda a, b: [(a[0], b[1], a[2]), (a[0], a[1], a[2]), (a[0], a[1], b[2]), (a[0], b[1], b[2])], (-1, 0, 0)),
+    'east': (lambda a, b: [(b[0], b[1], b[2]), (b[0], a[1], b[2]), (b[0], a[1], a[2]), (b[0], b[1], a[2])], (1, 0, 0)),
+    'up': (lambda a, b: [(a[0], b[1], a[2]), (a[0], b[1], b[2]), (b[0], b[1], b[2]), (b[0], b[1], a[2])], (0, 1, 0)),
+    'down': (lambda a, b: [(a[0], a[1], b[2]), (a[0], a[1], a[2]), (b[0], a[1], a[2]), (b[0], a[1], b[2])], (0, -1, 0)),
+}
+
+
+def v6_point(p, at=(0, 0, 0)):
+    """A point of the engine block's model, in pixels with the engine facing north, in the car: the block's x back
+    along the car, its z to the car's left, sized and set at `at`."""
+    x, y, z = ((c - 8) / 16 * V6_SIZE for c in p)
+    return (at[0] + z, at[1] + y, at[2] - x)
+
+
+def element_turn(p, r, origin=None):
+    """A point turned as a block model's element turns it, right-handed about its axis."""
+    if not r:
+        return tuple(p)
+    a = math.radians(r['angle'])
+    o = r['origin'] if origin is None else origin
+    i, j = {'x': (1, 2), 'y': (2, 0), 'z': (0, 1)}[r['axis']]
+    q = list(p)
+    u, v = p[i] - o[i], p[j] - o[j]
+    q[i] = o[i] + u * math.cos(a) - v * math.sin(a)
+    q[j] = o[j] + u * math.sin(a) + v * math.cos(a)
+    return tuple(q)
+
+
+def default_uv(a, b, face):
+    """A face's uv when its model gives none, as Minecraft maps it."""
+    return {'north': [16 - b[0], 16 - b[1], 16 - a[0], 16 - a[1]], 'south': [a[0], 16 - b[1], b[0], 16 - a[1]],
+            'west': [a[2], 16 - b[1], b[2], 16 - a[1]], 'east': [16 - b[2], 16 - b[1], 16 - a[2], 16 - a[1]],
+            'up': [a[0], a[2], b[0], b[2]], 'down': [a[0], 16 - b[2], b[0], 16 - a[2]]}[face]
+
+
+def block_model(m, elements, textures, at=(0, 0, 0)):
+    """A block model's elements into the mesh, placed by v6_point, each face asking for its part of its texture."""
+    for e in elements:
+        r = e.get('rotation')
+        for name, f in e['faces'].items():
+            corners, normal = FACES[name]
+            corners = [v6_point(element_turn(p, r), at) for p in corners(e['from'], e['to'])]
+            nx, ny, nz = element_turn(normal, r, (0, 0, 0))
+            uv = f.get('uv') or default_uv(e['from'], e['to'], name)
+            w, h = max(1, round(abs(uv[2] - uv[0]))), max(1, round(abs(uv[3] - uv[1])))
+            tex = textures[f['texture'][1:]]
+            # a turned face lays its texture's top-left corner at the face's top-right, and so on round
+            turn = f.get('rotation', 0) // 90
+            uvs = [[(0, 0), (0, 1), (1, 1), (1, 0)][(k + turn) % 4] for k in range(4)]
+            m.quad(corners, (nz, ny, -nx), ('tex:' + tex, ('uv',) + tuple(round(v, 3) for v in uv), w, h), uvs)
+
+
+def gen_gasoline():
+    import gen_gasoline as gas
+    return gas
+
+
 def gasoline_engine():
-    """The gasoline V8 (0.55.0, Taran: "Can you add gasoline engines and have one visible on the hood of the
-    off-roader?"): its two banks in a V either side of the intake, under chrome rocker covers, four headers down each
-    side, and on the intake a supercharger whose ribbed case stands up through the hood in a brass collar, a brass
-    scoop on top with its mouth to the wind. Behind the grille, a radiator and fan as the diesel's."""
+    """The V6 standing still (see V6_SIZE): its crankcase, banks and sleeves, its headers and the intake, with the car's
+    own radiator before it, mounts down to the frame and the gearbox behind; what turns and pumps is drawn apart."""
+    gas = gen_gasoline()
     m = Mesh()
-    # the block and its sump, the banks and their chrome rocker covers
-    m.box((-0.20, 0.08, 0.82), (0.20, 0.34, 1.48), 'engine')
+    block_model(m, gas.engine_elements(car=True), gas.ENGINE_TEXTURES, V6_AT)
     for s in (1, -1):
-        x0, x1 = sorted((s * 0.11, s * 0.30))
-        m.box((x0, 0.30, 0.84), (x1, 0.46, 1.46), 'engine')
-        cx0, cx1 = sorted((s * 0.13, s * 0.29))
-        m.box((cx0, 0.46, 0.86), (cx1, 0.52, 1.44), 'chrome')
-        # four headers out of the bank's side into a collector down along it
-        for k in range(4):
-            z = 0.94 + k * 0.14
-            m.bar((s * 0.30, 0.38, z), (s * 0.37, 0.22, z - 0.05), 0.04, 'exhaust')
-        m.prism((s * 0.37, 0.20, 1.00), 'z', 0.035, 0.62, 8, 'exhaust')
-    # the intake between the banks, and the blower on it, up through the hood: made big, as the car is
-    m.box((-0.13, 0.34, 0.80), (0.13, 0.56, 1.38), 'engine_dark')
-    m.box((-0.21, 0.56, 0.74), (0.21, 0.94, 1.34), 'blower', top='chrome')
-    m.box((-0.215, 0.94, 0.735), (0.215, 0.965, 1.345), 'chrome')
-    # its drive snout and pulley out of the front, the belt down to the crank's
-    m.prism((0, 0.78, 1.39), 'z', 0.05, 0.10, 8, 'chrome')
-    for y, r in ((0.78, 0.08), (0.22, 0.07)):
-        m.prism((0, y, 1.455), 'z', r, 0.03, 12, 'frame_dark', cap='hub')
-    for x in (0.075, -0.075):
-        m.box((x - 0.012, 0.22, 1.44), (x + 0.012, 0.78, 1.47), 'rubber')
-    # the brass collar it stands up through, flush on the hood
-    for (x0, z0), (x1, z1) in (((-0.25, 0.70), (0.25, 0.74)), ((-0.25, 1.34), (0.25, 1.38)),
-                               ((-0.25, 0.74), (-0.21, 1.34)), ((0.21, 0.74), (0.25, 1.34))):
-        m.box((x0, 0.6875, z0), (x1, 0.715, z1), 'brass', skip='d')
-    # the scoop, open to the front, its mouth a mesh
-    m.box((-0.15, 0.965, 0.84), (0.15, 1.165, 1.26), 'brass', skip='fd')
-    m.face((0, 1.065, 1.26), (1, 0, 0), (0, 1, 0), 0.30, 0.20, 'scoop_mouth')
-    m.box((-0.16, 1.165, 0.83), (0.16, 1.19, 1.28), 'brass')
-    # the radiator behind the grille, its fan, and the gearbox behind the block
+        x0, x1 = sorted((s * 0.17, s * 0.38))
+        for z in (0.98, 1.32):
+            m.box((x0, 0.04, z - 0.04), (x1, 0.10, z + 0.04), 'frame_dark')
     m.box((-0.50, 0.12, 1.70), (0.50, 0.60, 1.80), 'radiator')
-    m.prism((0, 0.36, 1.58), 'z', 0.14, 0.03, 8, 'frame_dark', cap='fan')
-    m.box((-0.16, 0.00, 0.40), (0.16, 0.30, 0.80), 'engine_dark')
+    m.box((-0.16, 0.00, 0.40), (0.16, 0.30, 0.74), 'engine_dark')
     return m
+
+
+def v6_crank():
+    """The V6's shaft with the crank's pulley and its flywheel, turning about the car's length, its middle at the
+    origin, with the radiator's fan on its nose."""
+    gas = gen_gasoline()
+    m = Mesh()
+    block_model(m, gas.rotating_elements('x'), gas.ROTATING_TEXTURES)
+    m.prism((0, 0, 0.40), 'z', 0.16, 0.02, 8, 'frame_dark', cap='fan')
+    return m
+
+
+def v6_piston():
+    gas = gen_gasoline()
+    m = Mesh()
+    block_model(m, gas.piston_elements(), gas.PART_TEXTURES)
+    return m
+
+
+def v6_cam():
+    gas = gen_gasoline()
+    m = Mesh()
+    block_model(m, gas.cam_pulley_elements(), gas.PART_TEXTURES)
+    return m
+
+
+_BLOCK_TEXTURES = {}
+
+
+def block_texture(name):
+    """A block texture by its id: the gasoline engine's as gen_gasoline draws them, any other as the assets have it."""
+    if name not in _BLOCK_TEXTURES:
+        short = name.split('/')[-1]
+        gas = gen_gasoline()
+        if short.startswith('gasoline_engine_') and short[len('gasoline_engine_'):] in gas.TEXTURES:
+            img = gas.texture(short[len('gasoline_engine_'):])
+        else:
+            import os
+            ns, path = name.split(':')
+            img = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources',
+                                          'assets', ns, 'textures', path + '.png'))
+        _BLOCK_TEXTURES[name] = img.convert('RGBA')
+    return _BLOCK_TEXTURES[name]
+
+
+def block_region(name, uv, w, h):
+    """The part of a block's texture a face shows, uv in its pixels, drawn w by h texels."""
+    src = block_texture(name)
+    k = src.width / 16
+    u0, v0, u1, v1 = uv
+    img = Image.new('RGBA', (w, h))
+    px = img.load()
+    for j in range(h):
+        for i in range(w):
+            u = u0 + (u1 - u0) * (i + 0.5) / w
+            v = v0 + (v1 - v0) * (j + 0.5) / h
+            px[i, j] = src.getpixel((min(src.width - 1, int(u * k)), min(src.height - 1, int(v * k))))
+    return img
 
 
 def seat():
@@ -628,8 +755,9 @@ def driveshaft():
 
 
 PARTS = {
-    'chassis': chassis, 'body': body, 'awning': awning, 'cloth_hem': cloth_hem, 'engine': engine,
-    'gasoline_engine': gasoline_engine, 'seat': seat,
+    'chassis': chassis, 'body': body, 'hood': hood, 'hood_open': hood_open, 'awning': awning, 'cloth_hem': cloth_hem,
+    'engine': engine, 'gasoline_engine': gasoline_engine, 'v6_crank': v6_crank, 'v6_piston': v6_piston,
+    'v6_cam': v6_cam, 'seat': seat,
     'wheel': wheel, 'front_axle': lambda: axle(True), 'rear_axle': lambda: axle(False), 'spring': spring,
     'shock': shock, 'steering_wheel': steering_wheel, 'driveshaft': driveshaft,
 }
@@ -652,8 +780,6 @@ COLOURS = {
     'planks': (170, 128, 84), 'wood_dark': (110, 78, 52), 'alloy': (156, 160, 150),
     'andesite_casing': (168, 172, 162), 'brass_casing': (226, 184, 92), 'copper': (198, 118, 82),
     'copper_dark': (164, 92, 64), 'awning': (232, 232, 232), 'awning_white': (238, 234, 224), 'cog': (156, 160, 150),
-    # the V8's (0.55.0): its blower's ribbed case in polished aluminium, and the scoop's mesh mouth
-    'blower': (204, 208, 214), 'scoop_mouth': (96, 92, 84),
 }
 
 
@@ -666,7 +792,7 @@ def shade(rgb, k):
 # brass and copper have a fine grain, cloth a weave, and wood its grain along the board
 BRUSHED = {'frame', 'frame_dark', 'bumper', 'axle', 'diff', 'diff_cover', 'tank', 'seat_frame', 'radiator', 'fan',
            'engine', 'engine_dark', 'grip', 'exhaust', 'hub', 'tow'}
-POLISHED = {'brass', 'copper', 'copper_dark', 'chrome', 'alloy', 'rim', 'rim_lip', 'cog', 'shock', 'spring', 'blower'}
+POLISHED = {'brass', 'copper', 'copper_dark', 'chrome', 'alloy', 'rim', 'rim_lip', 'cog', 'shock', 'spring'}
 RUBBER = {'rubber', 'tread', 'wheel'}
 CLOTH = {'awning', 'awning_white', 'seat', 'seat_top'}
 WOOD = {'planks', 'wood_dark'}
@@ -705,6 +831,8 @@ def paint_region(material, kind, w, h):
     are shaded, and each mark a share darker than what it is on."""
     if kind == 'picture':
         return PICTURES[material].draw()
+    if material.startswith('tex:'):
+        return block_region(material[4:], kind[1:], w, h)
     base = COLOURS[material]
     img = Image.new('RGBA', (w, h), base + (255,))
     px = img.load()
@@ -775,20 +903,6 @@ def paint_region(material, kind, w, h):
             k = 1.08 - 0.22 * (y / max(1, h - 1))
             for x in range(w):
                 put(x, y, k)
-        return img
-    if material == 'blower' and kind == 'side':
-        # its case's ribs, standing up its sides, each lit on one edge
-        for y in range(h):
-            for x in range(w):
-                put(x, y, 1.08 if x % 3 == 0 else 0.86 if x % 3 == 2 else 1.0)
-        return img
-    if material == 'scoop_mouth':
-        # a brass rim round a mesh over the dark throat
-        for y in range(h):
-            for x in range(w):
-                rim = x in (0, w - 1) or y in (0, h - 1)
-                px[x, y] = (shade(COLOURS['brass'], 0.9) if rim else shade(base, 1.12 if (x + y) % 2 == 0 else 0.7)) \
-                    + (255,)
         return img
     if material == 'radiator' and kind == 'side':
         for y in range(h):

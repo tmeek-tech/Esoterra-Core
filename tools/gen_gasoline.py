@@ -2,14 +2,18 @@
 Resources for the gasoline engine (0.55.0, Taran: "Can you add gasoline engines and have one visible on the hood of the
 off-roader?"; registry/ModOil.java): gasoline itself, naphtha reformed over alumina in a Steel Furnace at Hot with
 hydrogen given off (Taran's card: "Naphtha reformed in a Steel Furnace"), the engine's models and textures, its recipe,
-the fuels' tags, its Ponder structure and its text. The off-roader's V8 is gen_car.py's. gen_assets.py calls run() after
-gen_blast_furnace, passing itself; gasoline's fluid is in gen_assets' CHEMICALS, and this file adds to the lang and tag
-files written before it rather than owning any shared file.
+the fuels' tags, its Ponder structure and its text. The off-roader's V6 is gen_car_model.py's. gen_assets.py calls run()
+after gen_blast_furnace, passing itself; gasoline's fluid is in gen_assets' CHEMICALS, and this file adds to the lang
+and tag files written before it rather than owning any shared file.
 
-The engine is a little air-cooled boxer twin, facing north: a cast aluminium crankcase the shaft runs through, a finned
-cylinder out of its front and another out of its back with their heads and spark plugs, a red fuel tank on top with a
-brass filler, an air cleaner above the shaft on its left and a muffler under it, on the diesel engine's steel base. Its
-fan flywheel turns on the shaft at its right, the partial, modelled upright with the fan at the top as the diesel's is.
+The engine is a V6 as Create would build one (0.57.0, Taran: "Can you make the gasoline engine a v6 in Create style"),
+facing north with its crank across it: an andesite crankcase on the diesel engine's steel base, two banks of three
+cylinders leaning out to its front and back in a 90 degree V, the back bank a pixel along as a real V6's is, the intake
+between them with its brass filler on top, copper headers down each side into a muffler under its left end, a belt
+round the crank's pulley and the two cams' at its left end, and a brass flywheel at its right. What moves is drawn as
+parts (FuelEngineRenderer, FuelEngineVisual, EngineParts): the shaft with its pulley and flywheel, a brass piston
+pumping in and out of each cylinder's sleeve, and the cam pulleys turning at half the crank's speed. The off-roader's
+V6 is this one, smaller (gen_car_model.py).
 """
 import math
 import random
@@ -20,16 +24,30 @@ import gen_decor as D
 
 G = None  # gen_assets, set by run()
 
-# cast aluminium, the mod's cool white (as the rocket's oxygen tanks are), a painted red for the tank, Create's brass,
-# a spark plug's white ceramic and the rubber of its leads; each darkest first
-ALUMINIUM = [(142, 149, 158), (156, 163, 172), (170, 177, 185), (184, 191, 199), (197, 204, 211), (209, 215, 221),
-             (220, 225, 230), (232, 236, 240)]
-RED = [(122, 40, 36), (142, 48, 42), (162, 58, 48), (182, 68, 54), (198, 82, 64), (212, 100, 80), (224, 122, 100)]
+# Create's andesite alloy, copper and brass, and the belt's rubber, each darkest first
+ANDESITE = [(80, 83, 81), (90, 94, 91), (101, 105, 102), (113, 118, 113), (125, 130, 126), (138, 143, 138),
+            (152, 158, 152), (168, 173, 165)]
+COPPER = [(144, 73, 49), (156, 82, 57), (170, 92, 65), (184, 102, 73), (198, 112, 81), (212, 123, 91),
+          (226, 138, 106)]
 BRASS = [(140, 92, 56), (172, 124, 70), (196, 150, 84), (212, 168, 94), (226, 186, 104), (240, 204, 120),
          (250, 222, 142)]
-CERAMIC = [(170, 166, 158), (192, 188, 180), (210, 206, 198), (226, 222, 214), (240, 238, 232)]
-LEAD = [(104, 34, 32), (130, 44, 40), (154, 56, 48), (176, 70, 58)]
+RUBBER = [(60, 58, 55), (67, 65, 62), (75, 73, 69), (84, 82, 77), (95, 92, 86)]
 STEEL = D.STEEL
+
+# The V6's shape, in pixels, facing north with the crank along x at y 8, z 8 (as EngineParts.java has it). A bank's
+# parts are drawn upright, out along y from the crank, and leaned to its side; along a bank, "out" is how far up from
+# the crank and "across" how far toward the bank's outside.
+BANKS = {'front': -45, 'back': 45}  # each bank's lean about x: the front one to the north, the back one to the south
+CYLINDERS = {'front': (3.25, 7.0, 10.75), 'back': (4.25, 8.0, 11.75)}  # each cylinder's middle along the crank
+DECK = 6.0  # how far out a bank's deck is, where the sleeves stand
+SLEEVE = 1.5  # how tall a sleeve stands on it
+BORE = 1.25  # half a bore, and a piston's half width
+WALL = 0.5  # a sleeve's wall
+CAM = 4.5  # how far out each cam pulley is
+PULLEY = 3.0  # each pulley's radius, to the belt's outside
+BELT = 0.5  # the belt's thickness
+BELT_X = (0.25, 1.25)  # the belt's plane, at the engine's left end
+FLYWHEEL_X = (13.75, 15.75)  # the flywheel's, at its right
 
 
 def run(gen):
@@ -67,53 +85,63 @@ def framed(img, pal, base):
     return img
 
 
-def case(seed):
-    """The crankcase: cast aluminium, a faint mottle, and a seam across its middle where its halves are bolted."""
-    img = framed(mottled(seed, ALUMINIUM, 4), ALUMINIUM, 4)
+def block(seed):
+    """The crankcase, banks and intake: cast andesite alloy as Create's, a faint mottle, lit along its top and left."""
+    return framed(mottled(seed, ANDESITE, 3, speckle=0.1), ANDESITE, 3)
+
+
+def sleeve(seed):
+    """A cylinder's sleeve: andesite a shade lighter than the block, its rim machined bright along the top two rows,
+    where its walls take it."""
+    img = mottled(seed, ANDESITE, 5, speckle=0.08)
     px = img.load()
-    for x in range(1, 15):
-        px[x, 7] = D.shade(ALUMINIUM, 2)
-        px[x, 8] = D.shade(ALUMINIUM, 6)
-    for x in (3, 12):
-        px[x, 7] = D.shade(ALUMINIUM, 7)
-        px[x, 8] = D.shade(ALUMINIUM, 2)
+    for x in range(16):
+        px[x, 0] = D.shade(ANDESITE, 7)
+        px[x, 1] = D.shade(ANDESITE, 6)
     return img
 
 
-def fins(seed):
-    """A cylinder's cooling fins: aluminium in ribs, each lit on top and shadowed under."""
-    img = mottled(seed, ALUMINIUM, 4, speckle=0.08)
+def piston(seed):
+    """A piston: polished brass, a bright crown, and a dark ring groove a row down its side (its sides take the top
+    rows)."""
+    img = mottled(seed, BRASS, 4, speckle=0.08)
+    px = img.load()
+    for x in range(16):
+        px[x, 0] = D.shade(BRASS, 6)
+        px[x, 1] = D.shade(BRASS, 2)
+    for y in range(6, 10):
+        for x in range(6, 10):
+            px[x, y] = D.shade(BRASS, 5 if (x, y) != (6, 6) else 6)
+    return img
+
+
+def copper(seed):
+    """Copper pipe, as Create's: a warm mottle, lit along its top and shaded under."""
+    img = mottled(seed, COPPER, 3, speckle=0.12)
+    px = img.load()
+    for x in range(16):
+        px[x, 0] = D.shade(COPPER, 5)
+        px[x, 15] = D.shade(COPPER, 1)
+    return img
+
+
+def belt(seed):
+    """The belt's rubber, ribbed across every third pixel as a toothed belt is."""
+    img = mottled(seed, RUBBER, 2, speckle=0.08)
     px = img.load()
     for y in range(16):
-        rib = y % 3
-        for x in range(16):
-            if rib == 0:
-                px[x, y] = D.shade(ALUMINIUM, 6)
-            elif rib == 2:
-                px[x, y] = D.shade(ALUMINIUM, 2)
+        for x in range(0, 16, 3):
+            px[x, y] = D.shade(RUBBER, 4)
     return img
 
 
-def head(seed):
-    """A cylinder head: finned as the barrel is, a shade darker, so the cylinder reads finned end to end."""
-    img = mottled(seed, ALUMINIUM, 3, speckle=0.08)
+def flywheel(seed):
+    """The flywheel's brass, its rim's machined tread bright along the texture's top two rows, as the diesel's."""
+    img = mottled(seed, BRASS, 3, speckle=0.1)
     px = img.load()
-    for y in range(16):
-        for x in range(16):
-            if y % 3 == 0:
-                px[x, y] = D.shade(ALUMINIUM, 5)
-            elif y % 3 == 2:
-                px[x, y] = D.shade(ALUMINIUM, 1)
-    return img
-
-
-def tank(seed):
-    """The fuel tank: red paint over steel, a lit seam round it where its two halves are welded."""
-    img = framed(mottled(seed, RED, 4, speckle=0.1), RED, 4)
-    px = img.load()
-    for x in range(1, 15):
-        px[x, 7] = D.shade(RED, 2)
-        px[x, 8] = D.shade(RED, 6)
+    for x in range(16):
+        for y in (0, 1):
+            px[x, y] = D.shade(BRASS, 6 - y)
     return img
 
 
@@ -141,35 +169,6 @@ def filler(seed):
     return img
 
 
-def plug(seed):
-    """A spark plug's white ceramic in ribs."""
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
-    for y in range(16):
-        for x in range(16):
-            px[x, y] = D.shade(CERAMIC, 3 if y % 4 else 1)
-    return img
-
-
-def lead(seed):
-    """The plug leads' red rubber, lit along its top."""
-    img = mottled(seed, LEAD, 2, speckle=0.1)
-    px = img.load()
-    for x in range(16):
-        px[x, 0] = D.shade(LEAD, 3)
-    return img
-
-
-def cleaner(seed):
-    """The air cleaner's round can: aluminium, a pleated band of brass round its middle where the filter shows."""
-    img = framed(mottled(seed, ALUMINIUM, 5), ALUMINIUM, 5)
-    px = img.load()
-    for y in range(5, 11):
-        for x in range(1, 15):
-            px[x, y] = D.shade(BRASS, 4 if x % 2 else 2)
-    return img
-
-
 def muffler(seed):
     """The muffler: dark steel, sooty toward its tailpipe's end, its two halves seamed."""
     rng = random.Random(seed)
@@ -181,153 +180,292 @@ def muffler(seed):
             px[x, y] = D.shade(STEEL, i)
         px[0, y] = D.shade(STEEL, 6)
     for x in range(16):
-        px[x, 7] = D.shade(STEEL, 2)
+        px[x, 7] = D.shade(STEEL, 3)
         px[x, 8] = D.shade(STEEL, 6)
     return img
 
 
-def fan(seed):
-    """The fan flywheel: aluminium, its edge machined bright along the texture's top two rows."""
-    img = mottled(seed, ALUMINIUM, 4, speckle=0.1)
-    px = img.load()
-    for x in range(16):
-        for y in (0, 1):
-            px[x, y] = D.shade(ALUMINIUM, 7 - y)
-    return img
-
-
-TEXTURES = {'case': case, 'fins': fins, 'head': head, 'tank': tank, 'brass': brass, 'filler': filler, 'plug': plug,
-            'lead': lead, 'cleaner': cleaner, 'muffler': muffler, 'fan': fan}
+TEXTURES = {'block': block, 'sleeve': sleeve, 'piston': piston, 'copper': copper, 'belt': belt,
+            'flywheel': flywheel, 'brass': brass, 'filler': filler, 'muffler': muffler}
 
 
 def textures():
-    for k, (name, draw) in enumerate(TEXTURES.items()):
-        D.png(draw(5401 + k), f'gasoline_engine_{name}')
+    for name in TEXTURES:
+        D.png(texture(name), f'gasoline_engine_{name}')
+
+
+def texture(name):
+    """One of the engine's textures as it is drawn, here and for the off-roader's V6 (gen_car_model.py)."""
+    return TEXTURES[name](5701 + list(TEXTURES).index(name))
 
 
 # ------------------------------------------------------------------------------------------------ the engine
+
+def r3(e):
+    e['from'] = [round(v, 3) for v in e['from']]
+    e['to'] = [round(v, 3) for v in e['to']]
+    if 'rotation' in e:
+        e['rotation']['origin'] = [round(v, 3) for v in e['rotation']['origin']]
+    return e
+
 
 def box(tex, frm, to, skip=()):
     return D.el(frm, to, D.box_faces(tex, frm, to, skip=skip))
 
 
-def engine_elements():
-    """The engine facing north (see the module's doc); the shaft and fan are the partial."""
-    plate = box('#plate', (1.5, 0, 1.5), (12.5, 1.5, 14.5))
-    # the diesel engine's base, its ring under the block's middle where a pipe below meets it
-    plate['faces']['down'] = D.face('#base', [1.5, 1.5, 12.5, 14.5])
-    els = [plate]
-    els += [box('#fitting', (10.75, 1.5, z), (11.75, 2.25, z + 1), skip=('down',)) for z in (2.25, 12.75)]
-    els += [box('#plate', (x, 1.5, 6.5), (x + 2, 3.5, 9.5)) for x in (5, 9)]
-    els += [box('#case', (3.5, 3.5, 5), (12.5, 12.5, 11)),
-            box('#case', (2, 5, 5.5), (3.5, 11, 10.5)),
-            box('#case', (12.5, 5, 5.5), (13, 11, 10.5))]
-    # the two cylinders, front and back, each a barrel in three fins under its head, a plug in the head's top with
-    # its red lead back to the tank
-    for front in (True, False):
-        def z(a, b):
-            return (a, b) if front else (16 - b, 16 - a)
-        b0, b1 = z(1.5, 5)
-        els.append(box('#fins', (5, 5, b0), (11, 11, b1)))
-        for f in (2, 3, 4):
-            f0, f1 = z(f, f + 0.75)
-            els.append(box('#fins', (4, 4, f0), (12, 12, f1)))
-        h0, h1 = z(0.5, 1.5)
-        els.append(box('#head', (4.5, 4.5, h0), (11.5, 11.5, h1)))
-        p0, p1 = z(0.6, 1.4)
-        els.append(box('#plug', (7.5, 11.5, p0), (8.5, 12.75, p1)))
-        c0, c1 = z(0.5, 1.5)
-        els.append(box('#lead', (7.25, 12.75, c0), (8.75, 13.25, c1)))
-        l0, l1 = z(1.5, 5)
-        els.append(box('#lead', (7.75, 12.75, l0), (8.25, 13.25, l1), skip=('down',)))
-        # its exhaust out of the barrel's left side and down into the muffler
-        e0, e1 = z(1, 2) if front else z(2, 3)
-        els.append(box('#muffler', (3, 6.5, e0), (4, 7.5, e1)))
-        els.append(box('#muffler', (2, 4.5, e0), (3, 7.5, e1)))
-    els += [
-        # the tank, its filler neck flush with the top, where a pipe from above meets it
-        box('#tank', (4.5, 12.5, 5), (11.5, 15.5, 11)),
-        D.el((6.5, 15.5, 6.5), (9.5, 16, 9.5), {
-            'up': D.face('#filler', [6.5, 6.5, 9.5, 9.5], cull='up'),
-            **{d: D.face('#brass', [6.5, 15.5, 9.5, 16]) for d in ('north', 'south', 'east', 'west')}}),
-        # the air cleaner above the shaft on its left, the muffler under it, its tailpipe out of the back
-        box('#cleaner', (0.75, 11.5, 5.75), (3.75, 14.5, 10.25)),
-        box('#muffler', (0.75, 1.5, 1), (3.25, 4.5, 14.5)),
-        box('#muffler', (1.25, 2.5, 14.5), (2.25, 3.5, 15.75)),
-    ]
-    for e in els:
-        e['from'] = [round(v, 3) for v in e['from']]
-        e['to'] = [round(v, 3) for v in e['to']]
-    return els
+def small(tex, frm, to, skip=()):
+    """A small part's box, each face taking the texture from its top left corner, so a sleeve's rim and a piston's
+    groove fall along its top whatever it stands on."""
+    x0, y0, z0 = frm
+    x1, y1, z1 = to
+    w, h, d = x1 - x0, y1 - y0, z1 - z0
+    size = {'north': (w, h), 'south': (w, h), 'east': (d, h), 'west': (d, h), 'up': (w, d), 'down': (w, d)}
+    return D.el(frm, to, {f: D.face(tex, [0, 0, size[f][0], size[f][1]])
+                          for f in ('north', 'south', 'east', 'west', 'up', 'down') if f not in skip})
 
 
-def flywheel_elements(axis='y'):
+def leaned(e, side):
+    """A part drawn upright, out along y from the crank, leaned to its bank."""
+    e['rotation'] = {'origin': [8, 8, 8], 'axis': 'x', 'angle': BANKS[side]}
+    return e
+
+
+def bank_point(side, out, across=0.0):
+    """Where a point `out` along a bank and `across` toward its outside lies, as y and z."""
+    a = math.radians(BANKS[side])
+    across = -across if side == 'front' else across
+    return 8 + out * math.cos(a) - across * math.sin(a), 8 + out * math.sin(a) + across * math.cos(a)
+
+
+def piston_base(phase):
+    """How far out a piston's foot is, as EngineParts.pistonOut has it, its crankpin `phase` radians past its bank."""
+    r, rod = 1.1, 3.5
+    return 2.35 + r * math.cos(phase) + math.sqrt(rod * rod - (r * math.sin(phase)) ** 2)
+
+
+def engine_elements(car=False):
+    """The V6 facing north (see the module's doc), but for what moves; in the off-roader (`car`), without the base it is
+    bolted down on or the muffler, as the car has its own exhaust."""
+    els = []
+    # the diesel engine's steel base, bolted down, its ring under the block's middle where a pipe below meets it
+    if not car:
+        plate = box('#plate', (1, 0, 1.5), (15, 1.5, 14.5))
+        plate['faces']['down'] = D.face('#base', [1, 1.5, 15, 14.5])
+        els.append(plate)
+        els += [box('#fitting', (x, 1.5, z), (x + 1, 2.25, z + 1), skip=('down',)) for x in (5, 11) for z in (2, 13)]
+    # the sump and the crankcase over it
+    els += [box('#block', (3, 1.5, 4.5), (13.5, 4, 11.5)),
+            box('#block', (1.375, 4, 3.5), (13.625, 9.5, 12.5))]
+    for side, cylinders in CYLINDERS.items():
+        x0, x1 = cylinders[0] - 1.875, cylinders[-1] + 1.875
+        sign = -1 if side == 'front' else 1
+        # the bank, out to its deck
+        els.append(leaned(box('#block', (x0, 10, 5), (x1, 8 + DECK, 11)), side))
+        for cx in cylinders:
+            # the sleeve, four walls round the bore its piston pumps in
+            y0, y1 = 8 + DECK, 8 + DECK + SLEEVE
+            o, i = BORE + WALL, BORE
+            for frm, to in (((cx - o, y0, 8 - o), (cx + o, y1, 8 - i)), ((cx - o, y0, 8 + i), (cx + o, y1, 8 + o)),
+                            ((cx - o, y0, 8 - i), (cx - i, y1, 8 + i)), ((cx + i, y0, 8 - i), (cx + o, y1, 8 + i))):
+                els.append(leaned(small('#sleeve', frm, to, skip=('down',)), side))
+            # its header out of the bank's outside
+            z0, z1 = (8 + 3, 8 + 4.25) if sign > 0 else (8 - 4.25, 8 - 3)
+            els.append(leaned(box('#copper', (cx - 0.5, 11.5, z0), (cx + 0.5, 12.5, z1)), side))
+        # the headers' collector along the bank's outside, to the engine's left end
+        z0, z1 = (8 + 4.25, 8 + 5.75) if sign > 0 else (8 - 5.75, 8 - 4.25)
+        els.append(leaned(box('#copper', (1.75, 11.25, z0), (x1 - 0.75, 12.75, z1)), side))
+        # and down from its left end, and in under the crank's pulley to the muffler
+        y, z = bank_point(side, 4, 5)
+        els.append(box('#copper', (1.75, 2, z - 0.5), (2.75, y, z + 0.5)))
+        if not car:
+            z0, z1 = (z + 0.5, 10) if sign > 0 else (6, z - 0.5)
+            els.append(box('#copper', (1.75, 2, min(z0, z1)), (2.75, 3, max(z0, z1))))
+    # the muffler under the left end, its tailpipe out of it to the left
+    if not car:
+        els.append(box('#muffler', (0.5, 1.5, 5.75), (3, 3.75, 10.25)))
+        els.append(box('#muffler', (0, 2.25, 7.5), (0.5, 3.25, 8.5), skip=('east',)))
+    # the intake between the banks, brass along its top, its filler flush with the block's top where a pipe from above
+    # meets it
+    els += [box('#block', (3, 10.5, 6.25), (12, 14, 9.75)),
+            box('#brass', (2.75, 14, 6), (12.25, 14.5, 10)),
+            D.el((6.5, 14.5, 6.5), (9.5, 16, 9.5), {
+                'up': D.face('#filler', [6.5, 6.5, 9.5, 9.5], cull='up'),
+                **{d: D.face('#brass', [6.5, 0, 9.5, 1.5]) for d in ('north', 'south', 'east', 'west')}})]
+    # the belt round the crank's pulley and the cams': up each bank's outside from the crank to its cam, and across
+    # over the top from cam to cam
+    for side in BANKS:
+        a0, a1 = (PULLEY - BELT, PULLEY) if side == 'back' else (-PULLEY, -PULLEY + BELT)
+        els.append(leaned(small('#belt', (BELT_X[0], 8, 8 + a0), (BELT_X[1], 8 + CAM, 8 + a1)), side))
+    top, _ = bank_point('front', CAM)
+    _, front = bank_point('front', CAM)
+    _, back = bank_point('back', CAM)
+    els.append(small('#belt', (BELT_X[0], top + PULLEY - BELT, front), (BELT_X[1], top + PULLEY, back)))
+    return [r3(e) for e in els]
+
+
+def wheel_faces(tex, frm, to, axis, centre=(8, 8)):
     """
-    The shaft and its fan flywheel, modelled upright with the fan at the top (axis 'y', the partial the engine turns),
-    or lying along x with the fan at its east end (axis 'x', for the item). As the diesel's flywheel is drawn: a rim of
-    sixteen bars each turned to its place by Minecraft's 22.5 degree steps, every other one a little thinner along the
-    shaft so no two faces meet in one plane and flicker, here 13.5 pixels across, inside the block; eight vanes across
-    it, four bars through a hub, and a nut on the shaft's end.
+    A wheel part's faces, as the diesel's flywheel's: each part takes the texture as if it stood in the block's middle
+    across its axle, its place along the axle kept, so the bright rows of its tread stay along the rim's outer edge.
+    `centre` is the axle's place across it, as the two coordinates other than `axis`.
     """
-    a, t = 6.75, 1.0  # the rim's outer apothem and its depth
+    across = [i for i in range(3) if i != 'xyz'.index(axis)]
+    shift = [0, 0, 0]
+    for i, c in zip(across, centre):
+        shift[i] = 8 - c
+    mid = [(f + t) / 2 for f, t in zip(frm, to)]
+    for i, c in zip(across, centre):
+        shift[i] += c - mid[i]
+    return D.box_faces(tex, [f + d for f, d in zip(frm, shift)], [t + d for t, d in zip(to, shift)])
+
+
+def wheel(rim_tex, spoke_tex, apothem, depth, span, spokes=4, spoke_half=0.5, hub=None):
+    """
+    A wheel drawn upright round the block's middle, from span[0] to span[1] up its axle: a rim of sixteen bars each
+    turned to its place by Minecraft's 22.5 degree steps, every other one a hair thinner along the axle so no two faces
+    meet in one plane, on two or four spokes and a hub (tex, half width). Returns (tex, from, to, turn) parts.
+    """
+    a, t = apothem, depth
     length = 2 * a * math.tan(math.pi / 16) + 0.05
-    reach, w = a - t + 0.25, 0.5
-    along_x = ((8 - reach, 13.25, 8 - w), (8 + reach, 15.25, 8 + w))
-    along_z = ((8 - w, 13.25, 8 - reach), (8 + w, 15.25, 8 + reach))
-    # the shaft's fan end hidden under the nut, the other end showing where a shaft meets it
-    parts = [('#shaft', (6, 0, 6), (10, 15.75, 10), None),
-             ('#fan', (5.5, 13, 5.5), (10.5, 15.75, 10.5), None),
-             ('#fan', (6.5, 15.75, 6.5), (9.5, 16, 9.5), None),
-             ('#fan', *along_x, None), ('#fan', *along_z, None)]
-    parts += [('#fan', *along_x, ((8, 14.25, 8), turn)) for turn in (45, -45)]
+    reach = a - t + 0.25
+    y0, y1 = span
+    inset = min(0.25, (y1 - y0) / 4)
+    parts = [(spoke_tex, (8 - reach, y0 + inset, 8 - spoke_half), (8 + reach, y1 - inset, 8 + spoke_half), None)]
+    if spokes == 4:
+        parts.append((spoke_tex, (8 - spoke_half, y0 + inset, 8 - reach), (8 + spoke_half, y1 - inset, 8 + reach),
+                      None))
+    if hub:
+        h_tex, h = hub
+        parts.append((h_tex, (8 - h, y0, 8 - h), (8 + h, y1, 8 + h), None))
     r = a - t / 2
+    thin = min(0.1, (y1 - y0) / 8)
     for k in range(16):
         theta = k * 22.5
-        y0, y1 = (13.0, 15.5) if k % 2 == 0 else (13.1, 15.4)
+        b0, b1 = (y0, y1) if k % 2 == 0 else (y0 + thin, y1 - thin)
         cx, cz = 8 + r * math.cos(math.radians(theta)), 8 + r * math.sin(math.radians(theta))
         # a box long in x turned by phi about y lies along (cos phi, -sin phi): along the rim here when phi is
         # 90 - theta, or a box long in z turned by phi - 90
         phi = (90 - theta + 90) % 180 - 90
         if abs(phi) <= 45:
-            frm, to = (cx - length / 2, y0, cz - t / 2), (cx + length / 2, y1, cz + t / 2)
+            frm, to = (cx - length / 2, b0, cz - t / 2), (cx + length / 2, b1, cz + t / 2)
         else:
             phi = (phi + 180) % 180 - 90
-            frm, to = (cx - t / 2, y0, cz - length / 2), (cx + t / 2, y1, cz + length / 2)
-        parts.append(('#fan', frm, to, ((cx, (y0 + y1) / 2, cz), phi) if phi else None))
+            frm, to = (cx - t / 2, b0, cz - length / 2), (cx + t / 2, b1, cz + length / 2)
+        parts.append((rim_tex, frm, to, ((cx, (b0 + b1) / 2, cz), phi) if phi else None))
+    return parts
+
+
+def wheel_elements(parts, axis='y', at=(8, 8), rims=('#flywheel',)):
+    """
+    A wheel's parts as elements, upright round the block's middle (axis 'y'), or lying along x with its axle at `at`
+    (y, z), its upright bottom to the west (axis 'x'): y and x trade places, and a turn about y becomes one about x
+    the other way.
+    """
     els = []
     for tex, frm, to, turn in parts:
         if axis == 'x':
-            # lying along x: y and x trade places, and a turn about y becomes one about x the other way
-            frm, to = (frm[1], frm[0], frm[2]), (to[1], to[0], to[2])
-            turn = turn and ((turn[0][1], turn[0][0], turn[0][2]), -turn[1])
-        e = box(tex, frm, to)
-        if tex == '#shaft':
-            ends = ('up', 'down') if axis == 'y' else ('east', 'west')
-            del e['faces'][ends[0]]
-            e['faces'][ends[1]] = D.face('#shaft_end', [6, 6, 10, 10])
+            dy, dz = at[0] - 8, at[1] - 8
+            frm, to = (frm[1], frm[0] + dy, frm[2] + dz), (to[1], to[0] + dy, to[2] + dz)
+            turn = turn and ((turn[0][1], turn[0][0] + dy, turn[0][2] + dz), -turn[1])
+        if tex in rims:
+            e = D.el(frm, to, wheel_faces(tex, frm, to, axis, (8, 8) if axis == 'y' else at))
+        else:
+            e = box(tex, frm, to)
         if turn:
             e['rotation'] = {'origin': [round(v, 3) for v in turn[0]], 'axis': axis, 'angle': turn[1]}
-        e['from'] = [round(v, 3) for v in e['from']]
-        e['to'] = [round(v, 3) for v in e['to']]
-        els.append(e)
+        els.append(r3(e))
     return els
 
 
-ENGINE_TEXTURES = {name: f'mcremix:block/gasoline_engine_{name}' for name in TEXTURES if name != 'fan'}
+def pulley_parts(span, crank=False):
+    """A pulley, upright round the block's middle: a brass rim the belt runs on, two andesite spokes and a brass hub;
+    the crank's has the shaft's steel nose through it instead, where a shaft from its left meets it."""
+    parts = wheel('#flywheel', '#block', PULLEY, 0.75, span, spokes=4, spoke_half=0.375,
+                  hub=None if crank else ('#brass', 0.75))
+    if crank:
+        parts.append(('#shaft', (6, 0, 6), (10, span[1], 10), None))
+    return parts
+
+
+def rotating_elements(axis='y'):
+    """
+    The shaft and what turns with it, modelled upright (axis 'y', the part the engine turns), the engine's left end at
+    the bottom and its right at the top, or lying along x with its right end east (axis 'x', for the item): the crank's
+    pulley at the bottom, the shaft's nose through it, and the brass flywheel at the top, twelve pixels across, inside
+    the block, on four andesite spokes and a hub.
+    """
+    parts = [('#shaft', (6, BELT_X[1], 6), (10, 16, 10), None)]
+    parts += wheel('#flywheel', '#block', 6.0, 1.25, FLYWHEEL_X, hub=('#block', 2.5))
+    parts += pulley_parts(BELT_X, crank=True)
+    els = wheel_elements(parts, axis)
+    ends = ('up', 'down') if axis == 'y' else ('east', 'west')
+    for e in els:
+        if e['faces'][ends[0]]['texture'] == '#shaft':
+            # the shaft's ends, at the block's two sides, where shafts beside it meet it
+            lo, hi = (e['from'][1], e['to'][1]) if axis == 'y' else (e['from'][0], e['to'][0])
+            for f, at in zip(ends, (hi, lo)):
+                if at in (0, 16):
+                    e['faces'][f] = D.face('#shaft_end', [6, 6, 10, 10])
+    return els
+
+
+def piston_elements():
+    """A piston, modelled upright with its foot at the block's middle bottom: EngineParts leans it to its bank and
+    slides it out along it."""
+    return [r3(piston_box((8 - BORE, 0, 8 - BORE), (8 + BORE, 2.5, 8 + BORE)))]
+
+
+def piston_box(frm, to):
+    """A piston's box: its sides take the texture's top rows, its bright groove and band; its crown the middle."""
+    e = small('#piston', frm, to)
+    for f in ('up', 'down'):
+        e['faces'][f] = D.face('#piston', [8 - BORE, 8 - BORE, 8 + BORE, 8 + BORE])
+    return e
+
+
+def cam_pulley_elements():
+    """A cam's pulley, modelled upright round the block's middle, a pixel thick."""
+    return wheel_elements(pulley_parts((7.5, 8.5)))
+
+
+def still_parts(phase=0.0):
+    """
+    What moves, standing still: each piston where it is with the crank at `phase`, and the cam pulleys, as the item
+    shows them and EngineParts places them.
+    """
+    els = []
+    for side, cylinders in CYLINDERS.items():
+        for k, cx in enumerate(cylinders):
+            out = piston_base(phase + math.radians(120 * k) - math.radians(BANKS[side]))
+            els.append(r3(leaned(piston_box((cx - BORE, 8 + out, 8 - BORE), (cx + BORE, 8 + out + 2.5, 8 + BORE)),
+                                 side)))
+        els += wheel_elements(pulley_parts(BELT_X), 'x', bank_point(side, CAM))
+    return els
+
+
+ENGINE_TEXTURES = {name: f'mcremix:block/gasoline_engine_{name}' for name in TEXTURES}
 ENGINE_TEXTURES.update({'plate': 'mcremix:block/diesel_engine_body', 'base': 'mcremix:block/diesel_engine_base',
                         'fitting': 'mcremix:block/diesel_engine_fitting',
-                        'particle': 'mcremix:block/gasoline_engine_case'})
-FLYWHEEL_TEXTURES = {'fan': 'mcremix:block/gasoline_engine_fan', 'shaft': 'mcremix:block/steel_axis',
-                     'shaft_end': 'mcremix:block/steel_axis_top', 'particle': 'mcremix:block/gasoline_engine_fan'}
+                        'particle': 'mcremix:block/gasoline_engine_block'})
+ROTATING_TEXTURES = {'shaft': 'mcremix:block/steel_axis', 'shaft_end': 'mcremix:block/steel_axis_top',
+                     'flywheel': 'mcremix:block/gasoline_engine_flywheel',
+                     'block': 'mcremix:block/gasoline_engine_block', 'brass': 'mcremix:block/gasoline_engine_brass',
+                     'particle': 'mcremix:block/gasoline_engine_flywheel'}
+PART_TEXTURES = {'piston': 'mcremix:block/gasoline_engine_piston', 'flywheel': 'mcremix:block/gasoline_engine_flywheel',
+                 'block': 'mcremix:block/gasoline_engine_block', 'brass': 'mcremix:block/gasoline_engine_brass',
+                 'particle': 'mcremix:block/gasoline_engine_piston'}
 
 
 def engine():
     D.model('gasoline_engine', {'parent': 'minecraft:block/block', 'textures': ENGINE_TEXTURES,
                                 'elements': engine_elements()})
-    D.model('gasoline_engine/flywheel', {'textures': FLYWHEEL_TEXTURES, 'elements': flywheel_elements('y')})
+    D.model('gasoline_engine/flywheel', {'textures': ROTATING_TEXTURES, 'elements': rotating_elements('y')})
+    D.model('gasoline_engine/piston', {'textures': PART_TEXTURES, 'elements': piston_elements()})
+    D.model('gasoline_engine/cam_pulley', {'textures': PART_TEXTURES, 'elements': cam_pulley_elements()})
     D.item_model('gasoline_engine', {'parent': 'minecraft:block/block',
-                                     'textures': {**ENGINE_TEXTURES, **FLYWHEEL_TEXTURES},
-                                     'elements': engine_elements() + flywheel_elements('x')})
+                                     'textures': {**ENGINE_TEXTURES, **ROTATING_TEXTURES, **PART_TEXTURES,
+                                                  'particle': ENGINE_TEXTURES['particle']},
+                                     'elements': engine_elements() + rotating_elements('x') + still_parts(0.6)})
     turn = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
     variants = {}
     for facing, y in turn.items():
@@ -349,12 +487,12 @@ def recipes():
         'type': 'mcremix:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
         'ingredients': [item('mcremix:alumina'), {'fluid': 'mcremix:naphtha', 'amount': 250}],
         'results': [{'fluid': 'mcremix:gasoline', 'amount': 225}, {'fluid': 'mcremix:hydrogen', 'amount': 50}]})
-    # the engine: two pistons for its twin, a propeller for its fan, a tank and a dash of redstone for its spark, in
+    # the engine (0.57.0, a V6): three pistons, a belt for its cams, a tank and a dash of redstone for its spark, on
     # aluminium
     G.recipe('gasoline_engine', {
-        'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['PAP', 'FTR', 'AAA'],
+        'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['PPP', 'BTR', 'AAA'],
         'key': {'P': item('create:mechanical_piston'), 'A': {'tag': 'forge:plates/aluminium'},
-                'F': item('create:propeller'), 'T': item('create:fluid_tank'), 'R': item('minecraft:redstone')},
+                'B': item('create:belt_connector'), 'T': item('create:fluid_tank'), 'R': item('minecraft:redstone')},
         'result': item('mcremix:gasoline_engine')})
 
 
@@ -400,7 +538,7 @@ def lang():
     text = {
         'block.mcremix.gasoline_engine': 'Gasoline Engine',
         'block.mcremix.gasoline_engine.tooltip.summary': (
-            'A little air-cooled _twin_ with a fan on its flywheel. Pipe _gasoline_ or _naphtha_ into its _top_ or '
+            'A _V6_, its six pistons out where you can watch them. Pipe _gasoline_ or _naphtha_ into its _top_ or '
             '_bottom_, or pour it in by bucket. It gives _64 RPM_ and _8,192 su_, twice the diesel\'s speed at half '
             'its strength, burning a bucket every _50 seconds_. Naphtha gives _three quarters_ of that.'),
         'block.mcremix.gasoline_engine.tooltip.condition1': 'Starting',

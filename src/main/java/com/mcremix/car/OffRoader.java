@@ -83,7 +83,8 @@ import net.minecraftforge.network.PacketDistributor;
  * <p>
  * Its chassis is placed first, and the rest are fitted by hand: four wheels, an engine (before the body, which covers
  * it), the body, then up to four of Create's seats on the body, in their own colours. Its engine is a turbo diesel or,
- * since 0.55.0, a supercharged gasoline V8 ({@link EngineSpec}), whose blower stands up through the hood. The body is a rover's (0.52.1),
+ * since 0.55.0, a gasoline engine ({@link EngineSpec}): the gasoline engine block's V6 since 0.57.0, sat down in a well
+ * in the hood with its pistons pumping in sight (a supercharged V8 before it). The body is a rover's (0.52.1),
  * under an awning: dye paints the awning, or a banner laid over it puts its own cloth and pattern there. A wrench
  * takes the parts off again, last fitted first where they cover each other, and, sneaking, picks up a bare chassis.
  * It runs on its engine's fuels, diesel or kerosene, or gasoline or naphtha, poured in from a bucket or tank; its boot
@@ -97,7 +98,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	public static final CarSpec SPEC = CarSpec.OFF_ROADER;
 	/**
 	 * The parts, as bits: a wheel each, then the engine and the body; and with the engine, whether it is the gasoline
-	 * V8 (0.55.0) rather than the diesel.
+	 * engine (0.55.0, a V6 since 0.57.0) rather than the diesel.
 	 */
 	public static final int ENGINE = 1 << 4, BODY = 1 << 5, GASOLINE = 1 << 6, ALL_WHEELS = 0b1111;
 	public static final int SEATS = 4, BOOT = 18;
@@ -201,6 +202,11 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	/** Each wheel's hang down from its top, last tick and now; its turn about its axle; the front wheels' steering. */
 	public final float[] hang = new float[4], hangO = new float[4], roll = new float[4], rollO = new float[4];
 	public float steer, steerO;
+	/**
+	 * Its V6's crank, last tick and now (0.57.0): turned while the engine runs at a pace the eye can follow, about once
+	 * a second at idle and four times at the redline, and drawn turning with the pistons pumping.
+	 */
+	public float crank, crankO;
 	private double lerpX, lerpY, lerpZ;
 	private int lerpSteps, rotationSteps;
 	/** Whether this game drives it now. */
@@ -417,7 +423,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		passenger.setYBodyRot(getYRot());
 	}
 
-	/** The engine fitted, or that would be: the diesel unless the V8 is in. */
+	/** The engine fitted, or that would be: the diesel unless the V6 is in. */
 	public EngineSpec engineSpec() {
 		return has(GASOLINE) ? EngineSpec.GASOLINE : EngineSpec.DIESEL;
 	}
@@ -815,6 +821,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	private void tickClient() {
 		rotationO.set(rotation);
 		steerO = steer;
+		crankO = crank;
 		System.arraycopy(hang, 0, hangO, 0, 4);
 		System.arraycopy(roll, 0, rollO, 0, 4);
 		fit();
@@ -873,6 +880,12 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			rollO[i] += a - roll[i];
 			roll[i] = a;
 		}
+		double rpm = engineRpm();
+		if (rpm > 0)
+			crank += (float) ((0.8 + rpm / 2000) * 2 * Math.PI / 20);
+		float c = crank % (float) (2 * Math.PI);
+		crankO += c - crank;
+		crank = c;
 		CarClient.effects(this);
 	}
 
@@ -1193,7 +1206,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	}
 
 	/**
-	 * Fits an engine, the V8 if {@code gasoline}. Fuel left in the tank that it doesn't run on is let out onto the ground
+	 * Fits an engine, the V6 if {@code gasoline}. Fuel left in the tank that it doesn't run on is let out onto the ground
 	 * (0.55.0): the tank holds one engine's fuels at a time.
 	 */
 	private InteractionResult fitEngine(Player player, ItemStack held, boolean gasoline) {
@@ -1449,6 +1462,11 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		return driving;
 	}
 
+	/** Its V6's crank, radians, {@code partial} into the tick. */
+	public float crank(float partial) {
+		return Mth.lerp(partial, crankO, crank);
+	}
+
 	public boolean engineRunning() {
 		return driving ? sim.drive.running : rpm() > 0;
 	}
@@ -1640,7 +1658,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		fitEverything(colour, fuel, false);
 	}
 
-	/** For tests: fits every part, the V8 if {@code gasoline}, four seats of {@code colour}, and fills the tank. */
+	/** For tests: fits every part, the V6 if {@code gasoline}, four seats of {@code colour}, and fills the tank. */
 	public void fitEverything(@Nullable DyeColor colour, double fuel, boolean gasoline) {
 		setParts(ALL_WHEELS | ENGINE | BODY | (gasoline ? GASOLINE : 0));
 		for (int i = 0; i < SEATS; i++)

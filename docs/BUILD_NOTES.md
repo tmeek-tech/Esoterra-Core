@@ -6788,3 +6788,79 @@ Pictures in `builds/screenshots/0.56.0`.
 
 Known gaps: the flask doesn't scoop from or pour into the world, by design; a flask used on another mod's block that
 handles fluid items in its own way follows that block's rules. The bench-block card is still open.
+
+## 91. A V6 with moving parts, sunk into the off-roader's hood, and the diesel opened up (0.57.0)
+
+Taran on 2026-11-30 at 13:50 UTC: "Can you make the gasoline engine a v6 in Create style and make it look similar
+when it's in the off-roader with moving parts? Also put the engine in the off-roader deeper into the hood so it doesn't
+block the front view." And at 13:52 UTC: "Can you make the diesel engine look cooler?", with a card on how, answered
+at 14:09 UTC: "Open it up, parts moving". Read as: the gasoline engine block becomes a V6 whose parts move, the car's V8
+becomes that same V6 sitting down in a well in the hood with its parts moving, and the diesel engine's crankcase comes
+off so its crank, rod and piston work in the open, in its dark steel (no yellow or green, its flywheel as it was).
+What the engines do is unchanged: their speed, strength and fuel, and the car's numbers (`EngineSpec.GASOLINE`). Built
+on main at 0.56.0 with 0.53.2 merged in.
+
+**Moving parts** (`client/EngineParts`, `client/FuelEngineVisual`, `client/FuelEngineRenderer`). The shaft and
+flywheel turn as any of Create's kinetic parts do; everything else that moves follows the shaft's angle each frame.
+`EngineParts.place` gives each part's model and pose from the block's corner: with Flywheel on, `FuelEngineVisual`
+keeps a turning instance for the shaft and flywheel and a transformed instance for each part, moved every frame;
+without it (Ponder, or Flywheel off) the renderer draws them; JEI's engine pages draw them too (`Scene.part`). The
+model's crank runs toward the engine's right, which for an engine facing south or west is its axis' negative end, so
+there the angle turns the other way. Checked in game: cams and crank both clockwise, the cams at half the pace, on an
+engine facing east and one facing south.
+
+**The V6 block** (`tools/gen_gasoline.py`). A V6 as Create would build one: an andesite crankcase on the diesel's
+steel base, two banks of three cylinders leaning out to its front and back in a 90 degree V (the back bank a pixel
+along, as a real V6's is), the intake between them with its brass filler on top, copper headers down each side into a
+muffler under its left end, a belt round the crank's pulley and the two cams' at its left end, and a brass flywheel at
+its right. A brass piston pumps in and out of each cylinder's sleeve (a 1.1 px throw on a 3.5 px rod, so they linger
+at the bottom and dart over the top), on three crankpins a third of a turn apart, each shared by a cylinder in each
+bank, and the cam pulleys turn at half the crank's speed. The old twin's eight textures are gone; the new ones' darkest
+2% is at 0.67 of their mean lightness or lighter (the muffler), the rest 0.80 to 0.89. Crafted from three mechanical
+pistons, a belt connector, a fluid tank, redstone and three aluminium plates.
+
+**The diesel opened up** (`tools/gen_oil.py`). The closed crankcase is gone: on the base a bed carries the finned
+cylinder at the front, its back open where the piston slides out, and two narrow pedestals with the main bearings
+either side of the crank, which turns in the open: two spoked discs with counterweights and a polished pin, a rod and
+a piston (a 1.5 px throw on a 3 px rod; the first try, 2 and 4.25, put the piston's crown through the cylinder head at
+the top of its stroke, seen on JEI's page). Behind the crank the fuel tank, the governor's gearbox on it and a fuel line
+over to the injector. The governor's spindle turns with the crank and its two balls swing out from 15 degrees standing
+to 50 at 32 RPM; the rain cap on the stack kicks up 50 degrees with each puff of smoke (every 7 ticks,
+`DieselEngineBlockEntity.PUFF_TICKS`) and falls back, and lies still while the engine is only cranked. Dark and polished
+steel (the new textures' darkest 2% at 0.68 and 0.76 of their mean); the flywheel is as it was.
+
+**The car's V6** (`tools/gen_car_model.py`, `OffRoaderRenderer`). The V8, its blower and its scoop are gone: the
+car's gasoline engine is the block's own model at 0.8 of its size, its crank along the car with the belt to the front,
+its pictures copied from the block's a texel to a pixel. It sits in a well cut in the hood (`hood_open`, 0.8 m wide
+and 0.86 m long, with a pan under it), its top at the hood's, so nothing stands up in the driver's view; the diesel's
+hood stays closed (`hood`). Engine mounts down to the frame, the radiator with a fan on the crank's nose, and the
+gearbox behind. Its pistons and cam pulleys move as the block's do, on a crank that, while the engine runs, turns at a
+pace the eye can follow: 0.8 + rpm / 2,000 turns a second, not the engine's real speed (`OffRoader.crank`). The Off-
+Roader V6 item is a 3D model of it, made on Mechanical Crafters from one gasoline engine (two before), an encased fan,
+a lead-acid battery and aluminium plates. Its sounds (`tools/gen_car_sounds.py`) are a V6's: two banks of three
+firing unevenly (at 0, 90, 240, 330, 480 and 570 degrees of the 720), a lope at idle, no supercharger whine.
+
+**Ponder and quests.** The engines' scenes open on what they are now ("a V6, its six pistons out where you can watch
+them"; "one cylinder, its crank in plain sight"), and the off-roader's scenes name the V6. The Off-Roader V6 quest
+("Pistons in plain sight") replaces the V8's; 171 quests as before.
+
+**Tests.** `CarTests.theV6TakesGasolineAndTheDieselLetsItOut` (renamed) and `GasolineTests.theGasolineRecipesLoad`,
+which now checks the belt in the engine's recipe and the one gasoline engine in the V6's. `tools/gen_oil.py` checks,
+each time it runs, that the diesel's piston crown stays in its bore all the way round (it fails on the first try's
+numbers). In fresh test worlds, 668 of 668 plain, 675 of 675 with companions and 668 of 668 with FTB Quests (171
+quests), as 0.56.0 with 0.53.2 had them.
+
+**Checked in game.** In a dev client joined to a dev server, on Flywheel's instancing backend: four V6s on levers,
+one facing each way, and four diesels, one each way, cranked by creative motors taken away once they caught, all
+running. Every V6's pistons stayed in their sleeves and its cam pulleys on its belt end; filmed at 30 frames a second,
+the cams and the crank's pulley both turned clockwise, the cams at half the pace, on an engine facing east and on one
+facing south, where the angle runs the other way. The diesels' crank, rod, piston, governor and rain cap moved in
+place, and after the fix two seconds of a running diesel's front showed nothing come through its head. JEI's two
+engine pages draw their engines running, and both Ponder scenes played through with their engines moving. The V6 off-
+roader beside a diesel one and a V6 one with no body: the V6 sits in its well, its top at the hood's, and with a
+driver in it its pistons pump; from the driver's seat the view ahead is clear over it, only the rover's cog standing
+on the hood's front, as since 0.52.1. Pictures and three short films are in `builds/screenshots/0.57.0`. The sounds
+were checked as files only, not by ear.
+
+Known gaps: the car's V6 turns at a pace the eye can follow, not its real speed; JEI's diesel page shows it from its
+flywheel side and front, where little of its open works shows.
