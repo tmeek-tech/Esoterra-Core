@@ -447,7 +447,8 @@ public class CrudeOilTests {
 
 	/**
 	 * Naphtha cracked in a Steel Furnace at Searing, with pressurised steam in its second feed tank, gives 150 mB of
-	 * ethylene and 100 of fuel gas a batch. Without the steam it waits, and its goggles say for what.
+	 * ethylene and 100 of fuel gas a batch, and gives off 25 of butadiene into its byproduct tank for a pipe to draw
+	 * (0.71.0). Without the steam it waits, and its goggles say for what.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
 	public static void naphthaCracksWithSteamIntoEthyleneAndFuelGas(GameTestHelper h) {
@@ -480,6 +481,10 @@ public class CrudeOilTests {
 				+ of(furnace.product(0)));
 			h.assertTrue(holds(furnace.product(1), Chemical.FUEL_GAS, 200), "200 mB of fuel gas, have "
 				+ of(furnace.product(1)));
+			h.assertTrue(holds(furnace.getByproducts(), Chemical.BUTADIENE, 50), "50 mB of butadiene given off, have "
+				+ of(furnace.getByproducts()));
+			FluidStack drawn = SteelFurnaceTests.pipes(furnace).drain(Chemical.BUTADIENE.stack(50), FluidAction.SIMULATE);
+			h.assertTrue(holds(drawn, Chemical.BUTADIENE, 50), "a pipe should draw the butadiene off, drew " + of(drawn));
 			h.assertTrue(dry.job() == SteelFurnaceBlockEntity.Job.WAITING && dry.feed().getAmount() == 500,
 				"without steam it should wait: " + dry.job());
 			h.assertTrue(SteelFurnaceTests.goggles(dry).contains("[mcremix.goggles.steel_furnace.waiting_for]"),

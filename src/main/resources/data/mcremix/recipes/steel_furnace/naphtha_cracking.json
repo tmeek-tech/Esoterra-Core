@@ -20,6 +20,10 @@
     {
       "fluid": "mcremix:fuel_gas",
       "amount": 100
+    },
+    {
+      "fluid": "mcremix:butadiene",
+      "amount": 25
     }
   ]
 }

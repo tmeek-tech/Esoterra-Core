@@ -170,9 +170,12 @@ def luma(rgb):
     return 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]
 
 
-def texture(name):
-    """The item's 16x16 texture from its rows in ART, its outline tinted from the colours beside it."""
-    rows, palette = ART[name]
+def texture(name, art=None):
+    """
+    The item's 16x16 texture from its rows in ART, or `art` (rows and palette) drawn by another file the same way, its
+    outline tinted from the colours beside it.
+    """
+    rows, palette = art or ART[name]
     assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
     colour = {k: tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) for k, v in palette.items()}
 
