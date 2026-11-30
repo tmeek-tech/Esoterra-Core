@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "mcremix:block/exposed_steel_block"
+      },
+      {
+        "model": "mcremix:block/exposed_steel_block_1"
+      },
+      {
+        "model": "mcremix:block/exposed_steel_block_2"
+      },
+      {
+        "model": "mcremix:block/exposed_steel_block_3"
+      }
+    ]
+  }
+}

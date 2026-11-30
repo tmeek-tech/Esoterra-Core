@@ -3,6 +3,12 @@
   "values": [
     "mcremix:steel_block",
     "mcremix:aluminium_block",
-    "mcremix:titanium_block"
+    "mcremix:titanium_block",
+    "mcremix:exposed_steel_block",
+    "mcremix:waxed_steel_block",
+    "mcremix:waxed_exposed_steel_block",
+    "mcremix:weathered_titanium_block",
+    "mcremix:waxed_titanium_block",
+    "mcremix:waxed_weathered_titanium_block"
   ]
 }
