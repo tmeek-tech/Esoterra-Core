@@ -46,7 +46,9 @@ WALL = 0.5  # a sleeve's wall
 CAM = 4.5  # how far out each cam pulley is
 PULLEY = 3.0  # each pulley's radius, to the belt's outside
 BELT = 0.5  # the belt's thickness
-BELT_X = (0.25, 1.25)  # the belt's plane, at the engine's left end
+BELT_X = (0.25, 1.25)  # the belt's plane, at the engine's left end: the crank's pulley spans it
+CAM_X = (0.3, 1.2)  # the cam pulleys a hair narrower, as they cross the crank's pulley's rim
+LIFT = 0.1  # the belt a tenth of a pixel wider than the crank's pulley each side and proud of the pulleys' rims
 FLYWHEEL_X = (13.75, 15.75)  # the flywheel's, at its right
 
 
@@ -255,7 +257,7 @@ def engine_elements(car=False):
         els += [box('#fitting', (x, 1.5, z), (x + 1, 2.25, z + 1), skip=('down',)) for x in (5, 11) for z in (2, 13)]
     # the sump and the crankcase over it
     els += [box('#block', (3, 1.5, 4.5), (13.5, 4, 11.5)),
-            box('#block', (1.375, 4, 3.5), (13.625, 9.5, 12.5))]
+            box('#block', (1.275, 4, 3.5), (13.725, 9.5, 12.5))]
     for side, cylinders in CYLINDERS.items():
         x0, x1 = cylinders[0] - 1.875, cylinders[-1] + 1.875
         sign = -1 if side == 'front' else 1
@@ -274,11 +276,13 @@ def engine_elements(car=False):
         # the headers' collector along the bank's outside, to the engine's left end
         z0, z1 = (8 + 4.25, 8 + 5.75) if sign > 0 else (8 - 5.75, 8 - 4.25)
         els.append(leaned(box('#copper', (1.75, 11.25, z0), (x1 - 0.75, 12.75, z1)), side))
-        # and down from its left end, and in under the crank's pulley to the muffler
+        # and down from its left end, and in under the crank's pulley to the muffler: the down pipe a tenth of a pixel
+        # wider all round than the collector and the run, and standing on the run, so no two of their faces share a
+        # plane where they meet
         y, z = bank_point(side, 4, 5)
-        els.append(box('#copper', (1.75, 2, z - 0.5), (2.75, y, z + 0.5)))
+        els.append(box('#copper', (1.65, 2 if car else 3, z - 0.6), (2.85, y, z + 0.6)))
         if not car:
-            z0, z1 = (z + 0.5, 10) if sign > 0 else (6, z - 0.5)
+            z0, z1 = (z + 0.6, 10) if sign > 0 else (6, z - 0.6)
             els.append(box('#copper', (1.75, 2, min(z0, z1)), (2.75, 3, max(z0, z1))))
     # the muffler under the left end, its tailpipe out of it to the left
     if not car:
@@ -293,13 +297,15 @@ def engine_elements(car=False):
                 **{d: D.face('#brass', [6.5, 0, 9.5, 1.5]) for d in ('north', 'south', 'east', 'west')}})]
     # the belt round the crank's pulley and the cams': up each bank's outside from the crank to its cam, and across
     # over the top from cam to cam
+    # (no face of the belt, the crank's pulley or a cam's in one plane where they cross: see LIFT and CAM_X)
+    bx0, bx1 = BELT_X[0] - LIFT, BELT_X[1] + LIFT
     for side in BANKS:
-        a0, a1 = (PULLEY - BELT, PULLEY) if side == 'back' else (-PULLEY, -PULLEY + BELT)
-        els.append(leaned(small('#belt', (BELT_X[0], 8, 8 + a0), (BELT_X[1], 8 + CAM, 8 + a1)), side))
+        a0, a1 = (PULLEY - BELT + LIFT, PULLEY + LIFT) if side == 'back' else (-PULLEY - LIFT, -PULLEY + BELT - LIFT)
+        els.append(leaned(small('#belt', (bx0, 8, 8 + a0), (bx1, 8 + CAM, 8 + a1)), side))
     top, _ = bank_point('front', CAM)
     _, front = bank_point('front', CAM)
     _, back = bank_point('back', CAM)
-    els.append(small('#belt', (BELT_X[0], top + PULLEY - BELT, front), (BELT_X[1], top + PULLEY, back)))
+    els.append(small('#belt', (bx0, top + PULLEY - BELT + LIFT, front), (bx1, top + PULLEY + LIFT, back)))
     return [r3(e) for e in els]
 
 
@@ -323,22 +329,23 @@ def wheel(rim_tex, spoke_tex, apothem, depth, span, spokes=4, spoke_half=0.5, hu
     """
     A wheel drawn upright round the block's middle, from span[0] to span[1] up its axle: a rim of sixteen bars each
     turned to its place by Minecraft's 22.5 degree steps, every other one a hair thinner along the axle so no two faces
-    meet in one plane, on two or four spokes and a hub (tex, half width). Returns (tex, from, to, turn) parts.
+    meet in one plane, on two or four spokes (the second pair a hair thinner too, where they cross) and a hub (tex,
+    half width). Returns (tex, from, to, turn) parts.
     """
     a, t = apothem, depth
     length = 2 * a * math.tan(math.pi / 16) + 0.05
     reach = a - t + 0.25
     y0, y1 = span
     inset = min(0.25, (y1 - y0) / 4)
+    thin = min(0.1, (y1 - y0) / 8)
     parts = [(spoke_tex, (8 - reach, y0 + inset, 8 - spoke_half), (8 + reach, y1 - inset, 8 + spoke_half), None)]
     if spokes == 4:
-        parts.append((spoke_tex, (8 - spoke_half, y0 + inset, 8 - reach), (8 + spoke_half, y1 - inset, 8 + reach),
-                      None))
+        parts.append((spoke_tex, (8 - spoke_half, y0 + inset + thin, 8 - reach),
+                      (8 + spoke_half, y1 - inset - thin, 8 + reach), None))
     if hub:
         h_tex, h = hub
         parts.append((h_tex, (8 - h, y0, 8 - h), (8 + h, y1, 8 + h), None))
     r = a - t / 2
-    thin = min(0.1, (y1 - y0) / 8)
     for k in range(16):
         theta = k * 22.5
         b0, b1 = (y0, y1) if k % 2 == 0 else (y0 + thin, y1 - thin)
@@ -379,12 +386,9 @@ def wheel_elements(parts, axis='y', at=(8, 8), rims=('#flywheel',)):
 
 def pulley_parts(span, crank=False):
     """A pulley, upright round the block's middle: a brass rim the belt runs on, two andesite spokes and a brass hub;
-    the crank's has the shaft's steel nose through it instead, where a shaft from its left meets it."""
-    parts = wheel('#flywheel', '#block', PULLEY, 0.75, span, spokes=4, spoke_half=0.375,
-                  hub=None if crank else ('#brass', 0.75))
-    if crank:
-        parts.append(('#shaft', (6, 0, 6), (10, span[1], 10), None))
-    return parts
+    the crank's has the shaft through it instead (rotating_elements)."""
+    return wheel('#flywheel', '#block', PULLEY, 0.75, span, spokes=4, spoke_half=0.375,
+                 hub=None if crank else ('#brass', 0.75))
 
 
 def rotating_elements(axis='y'):
@@ -394,7 +398,7 @@ def rotating_elements(axis='y'):
     pulley at the bottom, the shaft's nose through it, and the brass flywheel at the top, twelve pixels across, inside
     the block, on four andesite spokes and a hub.
     """
-    parts = [('#shaft', (6, BELT_X[1], 6), (10, 16, 10), None)]
+    parts = [('#shaft', (6, 0, 6), (10, 16, 10), None)]
     parts += wheel('#flywheel', '#block', 6.0, 1.25, FLYWHEEL_X, hub=('#block', 2.5))
     parts += pulley_parts(BELT_X, crank=True)
     els = wheel_elements(parts, axis)
@@ -424,8 +428,9 @@ def piston_box(frm, to):
 
 
 def cam_pulley_elements():
-    """A cam's pulley, modelled upright round the block's middle, a pixel thick."""
-    return wheel_elements(pulley_parts((7.5, 8.5)))
+    """A cam's pulley, modelled upright round the block's middle, as thick as CAM_X."""
+    half = (CAM_X[1] - CAM_X[0]) / 2
+    return wheel_elements(pulley_parts((8 - half, 8 + half)))
 
 
 def still_parts(phase=0.0):
@@ -439,7 +444,7 @@ def still_parts(phase=0.0):
             out = piston_base(phase + math.radians(120 * k) - math.radians(BANKS[side]))
             els.append(r3(leaned(piston_box((cx - BORE, 8 + out, 8 - BORE), (cx + BORE, 8 + out + 2.5, 8 + BORE)),
                                  side)))
-        els += wheel_elements(pulley_parts(BELT_X), 'x', bank_point(side, CAM))
+        els += wheel_elements(pulley_parts(CAM_X), 'x', bank_point(side, CAM))
     return els
 
 

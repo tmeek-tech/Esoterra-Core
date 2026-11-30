@@ -314,21 +314,22 @@ def engine_elements():
         'south': D.face('#inlet', [5, 5, 11, 11], cull='south'), 'north': D.face('#fitting', [5, 5, 11, 11]),
         **{d: D.face('#fitting', [5, 5, 11, 6]) for d in ('east', 'west', 'up', 'down')}})
     bolts = [box('#fitting', (x, 2, z), (x + 1, 2.75, z + 1), skip=('down',))
-             for x in (2.25, 10.75) for z in (1.75, 14)]
+             for x in (2.25, 10.75) for z in (1.75, 13.25)]
     cylinder = box('#body', (LINE - 3.5, 4.5, 0.5), (LINE + 3.5, 11.5, 4.5))
     cylinder['faces']['south'] = D.face('#bore', [4, 4, 12, 12])
     els = [plate, *bolts,
            # the bed, the cylinder's foot on it, and the cylinder with four deep fins and its head
            box('#body', (2, 2, 0.75), (13, 4, 11.75)),
-           box('#body', (LINE - 3.5, 4, 0.75), (LINE + 3.5, 4.5, 4.5)),
+           box('#body', (LINE - 3.5, 4, 0.85), (LINE + 3.5, 4.5, 4.5), skip=('down',)),
            cylinder]
-    els += [box('#cylinder', (LINE - 4.5, 4, z), (LINE + 4.5, 13, z + 0.5)) for z in (0.75, 1.75, 2.75, 3.75)]
+    els += [box('#cylinder', (LINE - 4.5, 4, z), (LINE + 4.5, 13, z + 0.5), skip=('down',))
+            for z in (0.75, 1.75, 2.75, 3.75)]
     els += [box('#body', (LINE - 3, 5, 0), (LINE + 3, 11, 0.5)),
             # the pedestals either side of the crank, narrow so it shows round them, their bearing caps, and the
             # bearing out of the left side
             box('#body', (2, 4, 6.5), (3.5, 10, 9.5)), box('#body', (11.5, 4, 6.5), (13, 10, 9.5)),
             box('#fitting', (1.75, 10, 6.25), (3.75, 11, 9.75)), box('#fitting', (11.25, 10, 6.25), (13.25, 11, 9.75)),
-            box('#body', (1, 5, 5), (2, 11, 11)),
+            box('#body', (1, 5.1, 5.1), (2, 10.9, 10.9)),
             # the tank behind the crank, the governor's gearbox on it, the inlet on its back
             box('#tank', (3.5, 2, 12), (11.5, 11, 15)),
             box('#body', (GOVERNOR[0] - 1.5, 11, GOVERNOR[2] - 1), (GOVERNOR[0] + 1.5, GOVERNOR[1], GOVERNOR[2] + 1.5)),
@@ -339,7 +340,7 @@ def engine_elements():
             box('#fitting', (9, 13.25, 2.25), (9.5, 13.75, 12.5), skip=('north', 'south')),
             box('#fitting', (8.75, 13, 1.75), (9.75, 14, 2.75)),
             # the exhaust stack on the head, banded, its rain cap the part on top
-            box('#stack', (LINE - 1.25, 11.5, 1.25), (LINE + 0.75, STACK_TOP, 3.25), skip=('up',)),
+            box('#stack', (LINE - 1.25, 11.5, 1.15), (LINE + 0.75, STACK_TOP, 3.35), skip=('up',)),
             box('#stack', (LINE - 1.5, 13.5, 1), (LINE + 1, 14, 3.5)),
             ]
     for e in els:
@@ -365,7 +366,7 @@ def crank_elements():
     els = []
     for x0 in (LINE - 3.5, LINE + 2.5):
         els += wheel_elements(wheel('#flywheel', '#body', 3.5, 1.0, (x0, x0 + 1), spokes=4, spoke_half=0.5), 'x')
-        els.append(r3(box('#body', (x0 + 0.1, 6.5, 9.25), (x0 + 0.9, 9.5, 10.75))))
+        els.append(r3(box('#body', (x0 - 0.1, 6.5, 9.25), (x0 + 1.1, 9.5, 10.85))))
     els.append(r3(box('#polished', (LINE - 2.5, 8 - 0.75, 8 - THROW - 0.75), (LINE + 2.5, 8 + 0.75, 8 - THROW + 0.75))))
     return els
 
