@@ -9274,9 +9274,10 @@ def lab_glass_texture(seed, cracked=False):
     """Clear lab glass: barely there, a cool tint, inside a white line round all four edges, a touch brighter along
     the top and left where it catches the light. Kept thin (Taran, 2026-11-29: more see-through) so a flask reads as
     glass with what is in it showing, not as a milky box; the lines (Taran, 2026-11-30: "white lines around glassware
-    to highlight its shape") are what show its shape. glass_frames lays the lines along each face's edges, taking
-    the texture's corners, and its middle where a face runs on without an edge, so a face shows those parts only.
-    Cracked, white fractures run in from each corner and out from the middle, so any face shows some."""
+    to highlight its shape") are what show its shape. glass_frames lays the lines along the shape's outer edges,
+    taking the texture's corners, and its middle where a face runs on without one, so a face shows those parts only;
+    the glint it puts in a face's top-left corner, as vanilla's glass has, is the top-left pixel's white. Cracked,
+    white fractures run in from each corner and out from the middle, so any face shows some."""
     img = Image.new('RGBA', (16, 16))
     for y in range(16):
         for x in range(16):
@@ -9485,21 +9486,23 @@ FACE_AXES = {
 
 
 def glass_frames(elements, glass=('#glass',)):
-    """Lays lab glass's white lines along the edges of the glass's shape (Taran, 2026-11-30: "white lines around
-    glassware to highlight its shape"). A face that names no UV shows the part of the texture its place on the block
-    covers, so a small box's faces seldom reach the lines round the texture's edge, and a piece of glass showed almost
-    no edges. Here the glass faces lying in each plane are taken together, less what other boxes cover, and cut into
-    pieces whose UVs are chosen edge by edge: a piece whose edge is an edge of the glass takes the texture's line there,
-    a piece whose edge runs on into more glass takes none, so every edge of the shape gets a line one pixel wide,
-    however big its face, and the seams between a piece's boxes get none.
+    """Lays lab glass's white lines along the outer edges of the glass's shape, and glints in its faces' corners, as
+    vanilla's glass has (Taran, 2026-11-30: "white lines around glassware to highlight its shape", then "just enough
+    white lines to outline each piece's shape and put some pixels in some of the corners so it reads as Minecraft
+    glass"). A face that names no UV shows the part of the texture its place on the block covers, so a small box's faces
+    seldom reach the lines round the texture's edge. Here the glass faces lying in each plane are taken together, less
+    what other boxes cover, and cut into pieces whose UVs are chosen edge by edge: a piece whose edge is an outer edge
+    of the shape, with no glass past it in the plane and none running on through the plane, takes the texture's line
+    there, and every other edge takes none. So each outer edge is drawn once on each of the two faces that meet at it,
+    one pixel wide however big its faces, and the seams between a piece's boxes, the creases where a box stands on or
+    runs into another (the neck on a flask's shoulder, the receiver's arms into its hub) and the holes where something
+    covers the glass have no lines.
 
-    Where a box stands on a face (the neck on a flask's shoulder), the face is cut away under it with no line round the
-    hole: the box's own sides draw the crease, once. So is it where a box that isn't glass has a face of its own flush
-    in the plane (the coil's end, the stand's ring round a stem), as two faces in one plane flicker. Where glass runs
-    into other glass (the receiver's arms into its hub), each draws the line where it goes in. What isn't glass (the
-    stand's iron, the coil, a cork) covers glass without lines of its own being drawn round it. Turned boxes are framed
-    each on its own. The lines are white on every side, unshaded, as a highlight is; each piece is a flat element with
-    one face."""
+    What isn't glass (the stand's iron, the coil, a cork) covers glass without lines round it, and so does a box that
+    isn't glass with a face of its own flush in the plane (the coil's end, the stand's ring round a stem), as two faces
+    in one plane flicker. Turned boxes are framed each on their own. A box's side and top faces take a glint
+    (glass_glints) in their top-left corner, where both edges there are outer edges and the glint lies wholly on glass.
+    Lines and glints are unshaded, as a highlight is; each piece is a flat element with one face."""
 
     def size(e):
         return math.prod(e['to'][n] - e['from'][n] for n in range(3))
@@ -9515,7 +9518,7 @@ def glass_frames(elements, glass=('#glass',)):
                 k, far, ua, _, va, _ = FACE_AXES[d]
                 plane = e['to'][k] if far else e['from'][k]
                 groups.setdefault((d, plane, f['texture'], i if 'rotation' in e else None), []).append(
-                    (e['from'][ua], e['from'][va], e['to'][ua], e['to'][va], size(e)))
+                    (e['from'][ua], e['from'][va], e['to'][ua], e['to'][va]))
     still = [e for e in elements if 'rotation' not in e]
 
     def inside(r, a, b):
@@ -9523,13 +9526,13 @@ def glass_frames(elements, glass=('#glass',)):
 
     for (d, plane, tex, turned), rects in groups.items():
         k, far, ua, uflip, va, vflip = FACE_AXES[d]
-        rests, cuts = [], []  # boxes covering the face drawn round by others, and glass it runs into
+        rests, cuts = [], []  # boxes covering the face, and glass running on through its plane
         # a turned box is framed on its own, but what isn't glass, turned with it, can still lie flush in its face
         flush_only = turned is not None
         near = still if not flush_only else [o for o in elements if o.get('rotation') == elements[turned]['rotation']]
         for o in near:
             lo, hi = o['from'][k], o['to'][k]
-            r = (o['from'][ua], o['from'][va], o['to'][ua], o['to'][va], size(o))
+            r = (o['from'][ua], o['from'][va], o['to'][ua], o['to'][va])
             is_glass = any(f['texture'] in glass for f in o['faces'].values())
             if not flush_only and lo < plane < hi and is_glass:
                 cuts.append(r)
@@ -9539,42 +9542,84 @@ def glass_frames(elements, glass=('#glass',)):
                 # a box whose own face lies in the plane, facing the same way (the coil's end in the condenser's top,
                 # the stand's ring round the funnel's stem): it shows there, and glass over it would flicker with it
                 rests.append(r)
+
+        def state(a, b):
+            """What the plane holds at a point: 'glass' where a face shows, 'covered' where a box covers the face or
+            glass runs on through the plane (an edge here is a crease), and 'none' where there's neither, past the
+            shape's outer edge."""
+            if any(inside(r, a, b) for r in cuts):
+                return 'covered'
+            if any(inside(r, a, b) for r in rects):
+                return 'covered' if any(inside(r, a, b) for r in rests) else 'glass'
+            return 'none'
+
+        glints = []
+        if d != 'down':
+            for r in rects:
+                w, h = r[2] - r[0], r[3] - r[1]
+                for marks in glass_glints(w, h):
+                    # each mark is counted from the texture's top-left, which lies at the high end of an axis it runs
+                    # against; that corner has to have outer edges both ways
+                    cells = [(r[2] - u - 1 if uflip else r[0] + u, r[3] - v - 1 if vflip else r[1] + v)
+                             for u, v in marks]
+                    mid_a = sum(a for a, _ in cells) / len(cells) + 0.5
+                    mid_b = sum(b for _, b in cells) / len(cells) + 0.5
+                    edge_a = r[2] + EDGE if uflip else r[0] - EDGE
+                    edge_b = r[3] + EDGE if vflip else r[1] - EDGE
+                    if (state(edge_a, mid_b) == state(mid_a, edge_b) == 'none'
+                            and all(state(a + da, b + db) == 'glass' for a, b in cells
+                                    for da in (0.25, 0.75) for db in (0.25, 0.75))
+                            and not any(abs(a - ga) < 1 and abs(b - gb) < 1 for a, b in cells for ga, gb in glints)):
+                        glints += cells
+
         lo_a, lo_b = min(r[0] for r in rects), min(r[1] for r in rects)
         hi_a, hi_b = max(r[2] for r in rects), max(r[3] for r in rects)
-        grid_a = sorted({round(v, 4) for r in rects + rests + cuts for v in (r[0], r[2]) if lo_a <= v <= hi_a})
-        grid_b = sorted({round(v, 4) for r in rects + rests + cuts for v in (r[1], r[3]) if lo_b <= v <= hi_b})
+        grid_a = sorted({round(v, 4) for r in rects + rests + cuts for v in (r[0], r[2]) if lo_a <= v <= hi_a}
+                        | {round(a + n, 4) for a, _ in glints for n in (0, 1)})
+        grid_b = sorted({round(v, 4) for r in rects + rests + cuts for v in (r[1], r[3]) if lo_b <= v <= hi_b}
+                        | {round(b + n, 4) for _, b in glints for n in (0, 1)})
 
-        def state(i, j):
-            """A cell of the plane: 'glass' where a face shows, 'none' off the faces' edge, 'hole' under something
-            that draws the crease itself, 'cut' where the face runs into glass at least as big as its own box, so the
-            smaller of two draws where they meet (a collar round the glass column, not the column)."""
-            if not (0 <= i < len(grid_a) - 1 and 0 <= j < len(grid_b) - 1):
-                return 'none'
+        def cell(i, j):
+            """A cell of the grid: what the plane holds there, or 'glint' where a glint is."""
             a, b = (grid_a[i] + grid_a[i + 1]) / 2, (grid_b[j] + grid_b[j + 1]) / 2
-            own = [r[4] for r in rects if inside(r, a, b)]
-            if not own:
-                return 'none'
-            if any(inside(r, a, b) and r[4] >= min(own) for r in cuts):
-                return 'cut'
-            return 'hole' if any(inside(r, a, b) for r in rests + cuts) else 'glass'
+            s = state(a, b)
+            return 'glint' if s == 'glass' and any(ga < a < ga + 1 and gb < b < gb + 1 for ga, gb in glints) else s
 
-        def line(i, j):
-            return state(i, j) in ('none', 'cut')
+        def lines(i, j):
+            """Whether a cell's edges take a line, at its low and high ends along a, then along b: only where nothing
+            lies past it."""
+            a0, a1, b0, b1 = grid_a[i], grid_a[i + 1], grid_b[j], grid_b[j + 1]
+            ma, mb = (a0 + a1) / 2, (b0 + b1) / 2
+            return (state(a0 - EDGE, mb) == 'none', state(a1 + EDGE, mb) == 'none',
+                    state(ma, b0 - EDGE) == 'none', state(ma, b1 + EDGE) == 'none')
 
-        # the glass cells, run together along a where their lines across b agree, then across b where runs match
+        def piece(a0, a1, b0, b1, uv):
+            frm, to = [0, 0, 0], [0, 0, 0]
+            frm[k] = to[k] = plane
+            frm[ua], to[ua], frm[va], to[va] = a0, a1, b0, b1
+            p = {'from': [tidy(x) for x in frm], 'to': [tidy(x) for x in to], 'shade': False,
+                 'faces': {d: {'texture': tex, 'uv': [tidy(x) for x in uv]}}}
+            if turned is not None:
+                p['rotation'] = elements[turned]['rotation']
+            return p
+
+        # the glass cells, run together along a where their lines across b agree, then across b where runs match; a
+        # glint is a piece of its own, the texture's top-left pixel, the white of its lines
         runs = []
         for j in range(len(grid_b) - 1):
             i = 0
             while i < len(grid_a) - 1:
-                if state(i, j) != 'glass':
+                s = cell(i, j)
+                if s == 'glint':
+                    out.append(piece(grid_a[i], grid_a[i + 1], grid_b[j], grid_b[j + 1], (0, 0, 1, 1)))
+                if s != 'glass':
                     i += 1
                     continue
-                across, first = (line(i, j - 1), line(i, j + 1)), i
-                while i + 2 < len(grid_a) and state(i + 1, j) == 'glass' \
-                        and (line(i + 1, j - 1), line(i + 1, j + 1)) == across:
+                first, edges = i, lines(i, j)
+                while i + 2 < len(grid_a) and cell(i + 1, j) == 'glass' and lines(i + 1, j)[2:] == edges[2:]:
                     i += 1
-                runs.append([grid_a[first], grid_b[j], grid_a[i + 1], grid_b[j + 1],
-                             line(first - 1, j), line(i + 1, j), *across])
+                runs.append([grid_a[first], grid_b[j], grid_a[i + 1], grid_b[j + 1], edges[0], lines(i, j)[1],
+                             *edges[2:]])
                 i += 1
         merged = []
         for r in runs:
@@ -9589,15 +9634,24 @@ def glass_frames(elements, glass=('#glass',)):
                 for pb0, pb1, plb0, plb1 in frame_spans(b0, b1, line_b0, line_b1):
                     u0, u1 = frame_uv(pa1 - pa0, pla0, pla1, uflip)
                     v0, v1 = frame_uv(pb1 - pb0, plb0, plb1, vflip)
-                    frm, to = [0, 0, 0], [0, 0, 0]
-                    frm[k] = to[k] = plane
-                    frm[ua], to[ua], frm[va], to[va] = pa0, pa1, pb0, pb1
-                    piece = {'from': [tidy(x) for x in frm], 'to': [tidy(x) for x in to], 'shade': False,
-                             'faces': {d: {'texture': tex, 'uv': [tidy(u0), tidy(v0), tidy(u1), tidy(v1)]}}}
-                    if turned is not None:
-                        piece['rotation'] = elements[turned]['rotation']
-                    out.append(piece)
+                    out.append(piece(pa0, pa1, pb0, pb1, (u0, v0, u1, v1)))
     return out
+
+
+EDGE = 1e-3  # how far past the edge of a face, or of a cell of one, glass_frames looks to see what lies there
+
+
+def glass_glints(w, h):
+    """The glints on a face of lab glass `w` by `h` pixels: a short diagonal of white pixels a pixel in from its
+    top-left corner, as vanilla's glass has, three long on a face eight or more across, two on one five or more, and
+    none on a smaller face, which has no room for one clear of its lines; each pixel is counted from the face's
+    top-left as its texture runs. Vanilla's second, at the bottom-right, is left off: on faces this small it crowds the
+    first, and one a face is enough."""
+    if min(w, h) >= 8:
+        return [[(2, 4), (3, 3), (4, 2)]]
+    if min(w, h) >= 5:
+        return [[(2, 3), (3, 2)]]
+    return []
 
 
 def frame_spans(lo, hi, line_lo, line_hi):

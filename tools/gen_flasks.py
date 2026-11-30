@@ -51,7 +51,7 @@ def model():
         return G.lab_box(list(b[:3]), list(b[3:]), tex)
     neck = at(NECK, '#glass')
     del neck['faces']['up']  # under the cork, which would fight it for the same plane
-    # white lines along the bottle's edges, as the lab's glass has (glass_frames)
+    # white lines along the bottle's outer edges and glints in its faces' corners, as the lab's glass has (glass_frames)
     elements = G.glass_frames(G.drop_hidden_faces([at(BODY, '#glass'), at(SHOULDER, '#glass'), neck,
                                                    at(CORK, '#cork')]))
     G.write_json(G.asset('models', 'item', 'flask.json'), {
