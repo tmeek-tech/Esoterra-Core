@@ -92,7 +92,7 @@ enum Formation {
 	/**
 	 * The Basalt Galleries' ilmenite seams, in their bottom two thirds only (Taran, 2026-11-30: "keep Ilmenite from
 	 * generating above the lower two thirds of the lower Basalt Galleries"): centred low enough that a whole body lies at
-	 * y -689 or lower, and drawn no higher than that whatever its shape. Until 0.70.2 they ran up through the Wasteland,
+	 * y -689 or lower, and drawn no higher than that whatever its shape. Until 0.71.1 they ran up through the Wasteland,
 	 * centred from y -780 to -500, four bodies stacked in a cell.
 	 */
 	ILMENITE_DEEP(new Spec(Shape.SEAMS, Pattern.SPECKS, Mineral.ILMENITE).cell(176).chance(0.7).y(-776, -707)
