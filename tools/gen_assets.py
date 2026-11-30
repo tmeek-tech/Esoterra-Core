@@ -9501,6 +9501,38 @@ def bench_base():
             box([lo, -0.1, lo], [hi, -0.1, hi], {'down': face(c, 'down')})]
 
 
+# a bench hanging from the one beside it: the height of the bar across to that bench's rod, and of the boss head that
+# clamps the bar to its own rod, above every clamp a piece has
+HANG_BAR = (14.25, 15.25)
+BOSS_HEAD = (13.75, 15.75)
+HANG_SIDES = ('north', 'east', 'south', 'west')
+
+
+def bench_hang(side):
+    """A lab bench with nothing under it, hanging from the bench on its `side` (BenchSupport.HANG; Taran, 2026-11-30:
+    "make a bench placed on the side of another bench connect horizontally and not have a base"): a bar a pixel square
+    from the middle of its rod straight across to the middle of that bench's, the rods of every bench standing in one
+    corner, so the bar runs on past its own block, and a boss head a pixel wider than the rod all round clamping the
+    bar to it, as a lab lattice is clamped; a cap closes its rod's foot, which hangs over nothing. Both ends of the bar
+    lie hidden in rods, so it has no ends drawn, and its long faces take a strip of the stand's texture, as it runs
+    past the block's edge where the texture would run out."""
+    s, lo, hi = '#stand', ROD_MID - 0.5, ROD_MID + 0.5
+    far = ROD_MID + (16 if side in ('east', 'south') else -16)
+    a, b = sorted((ROD_MID, far))
+    along_x = {'texture': s, 'uv': [0, 4, 16, 5]}
+    across = {'texture': s, 'uv': [4, 0, 5, 16]}
+    if side in ('east', 'west'):
+        bar = box([a, HANG_BAR[0], lo], [b, HANG_BAR[1], hi],
+                  {d: dict(along_x) for d in ('north', 'south', 'up', 'down')})
+    else:
+        bar = box([lo, HANG_BAR[0], a], [hi, HANG_BAR[1], b],
+                  {'east': dict(along_x), 'west': dict(along_x), 'up': dict(across), 'down': dict(across)})
+    r0, r1 = ROD_MID - 1.25, ROD_MID + 1.25
+    boss = lab_box([r0, BOSS_HEAD[0], r0], [r1, BOSS_HEAD[1], r1], s)
+    cap = box([ROD[0], 0, ROD[0]], [ROD[1], 0, ROD[1]], {'down': face(s)})
+    return [bar, boss, cap]
+
+
 def lab_bench_base_texture():
     """Create's andesite casing redrawn twelve pixels square for the lab bench's base: its frame's two rings a pixel
     each, as Create's are, and its boards taken a pixel in two, each kept pixel Create's own nearest one, so it is the
@@ -9867,9 +9899,16 @@ def gen_glass_lab():
         write_json(asset('models', 'block', 'lab_bench', name + '.json'),
                    {'parent': 'minecraft:block/block', 'textures': bench_textures,
                     'elements': drop_hidden_faces(elements)})
+    # a bench hanging from the one beside it: its bar across, drawn without shading from the corners, as it runs past
+    # its own block
+    for side in HANG_SIDES:
+        write_json(asset('models', 'block', 'lab_bench', 'hang_' + side + '.json'),
+                   {'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': bench_textures,
+                    'elements': bench_hang(side)})
     # a part no piece takes any more (0.69.0: a still's condenser has a clamp for each way it faces)
+    keep = set(parts) | {'base'} | {'hang_' + side for side in HANG_SIDES}
     for old in glob.glob(asset('models', 'block', 'lab_bench', '*.json')):
-        if os.path.basename(old)[:-5] not in parts and os.path.basename(old) != 'base.json':
+        if os.path.basename(old)[:-5] not in keep:
             os.remove(old)
     casing = {'casing': 'mcremix:block/lab_bench_base', 'particle': 'create:block/andesite_casing'}
     write_json(asset('models', 'block', 'lab_bench', 'base.json'),
@@ -9878,18 +9917,22 @@ def gen_glass_lab():
                {'parent': 'minecraft:block/block', 'textures': dict(bench_textures, **casing),
                 'elements': drop_hidden_faces(bench_parts()['empty']) + bench_base()})
     base = {'when': {'bench': 'true', 'base': 'true'}, 'apply': {'model': 'mcremix:block/lab_bench/base'}}
+    hangs = [{'when': {'bench': 'true', 'hang': side}, 'apply': {'model': f'mcremix:block/lab_bench/hang_{side}'}}
+             for side in HANG_SIDES]
     write_json(asset('blockstates', 'lab_bench.json'), {'multipart': [
         {'apply': {'model': 'mcremix:block/lab_bench/empty'}},
-        {'when': {'base': 'true'}, 'apply': {'model': 'mcremix:block/lab_bench/base'}}]})
+        {'when': {'base': 'true'}, 'apply': {'model': 'mcremix:block/lab_bench/base'}}]
+        + [{'when': {'hang': side}, 'apply': {'model': f'mcremix:block/lab_bench/hang_{side}'}} for side in HANG_SIDES]})
     write_json(data('mcremix', 'loot_tables', 'blocks', 'lab_bench.json'), loot_self('lab_bench'))
 
     def multipart(variants, benches):
         """A piece's blockstate: its glass as it was, then its bench's rod and clamp when it is in one
-        (benches: when, part), and the bench's base when that bench has one."""
+        (benches: when, part), the bench's base when that bench has one, and its bar when it hangs from a bench
+        beside it."""
         cases = [{'when': dict(kv.split('=') for kv in key.split(',')), 'apply': v} for key, v in variants.items()]
         cases += [{'when': dict(when, bench='true'), 'apply': {'model': f'mcremix:block/lab_bench/{part}'}}
                   for when, part in benches]
-        return {'multipart': cases + [base]}
+        return {'multipart': cases + [base] + hangs}
 
     turns = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
     for name in ('round_flask', 'glass_column', 'settling_flask', 'separating_funnel'):
@@ -9915,7 +9958,7 @@ def gen_glass_lab():
     condenser = multipart(variants, [({'shape': 'still', 'facing': f}, 'coil_condenser_still_' + f)
                                      for f in ('north', 'east', 'south', 'west')])
     # standing (facing down) or beside a basin it is clamped at its middle; facing down it may say any shape
-    condenser['multipart'].insert(-1, {'when': {'OR': [{'bench': 'true', 'facing': 'down|up'},
+    condenser['multipart'].insert(-1 - len(hangs), {'when': {'OR': [{'bench': 'true', 'facing': 'down|up'},
                                                        {'bench': 'true', 'shape': 'upright|basin'}]},
                                        'apply': {'model': 'mcremix:block/lab_bench/coil_condenser'}})
     write_json(asset('blockstates', 'coil_condenser.json'), condenser)
@@ -10089,6 +10132,9 @@ def gen_lab_ponder():
     plate(b, 5, 'lab')
     b[(2, 1, 2)] = ('mcremix:lab_bench', {'base': 'true'})
     b[(2, 2, 2)] = ('mcremix:lab_bench', {'base': 'false'})
+    # hanging from the upper bench, a flask in one and another bench beyond it
+    b[(3, 2, 2)] = ('mcremix:round_flask', {'cracked': 'false', 'bench': 'true', 'base': 'false', 'hang': 'west'})
+    b[(4, 2, 2)] = ('mcremix:lab_bench', {'base': 'false', 'hang': 'west'})
     # the same corner as the bench's: bookcases with a lantern and a brewing stand on them
     prop(b, (0, 1, 4), ('minecraft:bookshelf', {}))
     prop(b, (1, 1, 4), ('minecraft:bookshelf', {}))
@@ -10102,8 +10148,9 @@ def lab_lang():
         'block.mcremix.lab_bench': 'Lab Bench',
         'block.mcremix.lab_bench.tooltip.summary': (
             'A retort stand for _lab glass_: click any piece onto it, a _flask_ too, and its clamp holds it. An _empty '
-            'hand_ lifts the piece back out, _whole_ with what it holds, and leaves the bench. Benches _stack_, and '
-            'only the bottom one keeps its _casing base_.'),
+            'hand_ lifts the piece back out, _whole_ with what it holds, and leaves the bench. Benches _stack_, only '
+            'the bottom one on its _casing base_, and one set beside a bench in mid air _hangs_ from it. Take away '
+            'what holds them up and they _come down_, like scaffolding.'),
         'block.mcremix.round_flask': 'Round Flask',
         'block.mcremix.round_flask.tooltip.summary': (
             'The bottom of a _lab still_, standing on a _heat source_ like a basin: fill it with a _bucket_ or pipe. '
