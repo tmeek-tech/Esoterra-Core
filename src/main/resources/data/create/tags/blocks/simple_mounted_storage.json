@@ -16,6 +16,16 @@
     "mcremix:teal_shulker_box",
     "mcremix:aqua_shulker_box",
     "mcremix:forest_green_shulker_box",
-    "mcremix:sage_shulker_box"
+    "mcremix:sage_shulker_box",
+    "mcremix:oak_barrel",
+    "mcremix:birch_barrel",
+    "mcremix:jungle_barrel",
+    "mcremix:acacia_barrel",
+    "mcremix:dark_oak_barrel",
+    "mcremix:mangrove_barrel",
+    "mcremix:cherry_barrel",
+    "mcremix:bamboo_barrel",
+    "mcremix:crimson_barrel",
+    "mcremix:warped_barrel"
   ]
 }

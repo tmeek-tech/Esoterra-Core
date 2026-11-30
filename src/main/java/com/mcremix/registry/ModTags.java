@@ -111,6 +111,13 @@ public class ModTags {
 		 * but oak, whose are vanilla's. Planks of one of them all alike make that wood's, not vanilla's.
 		 */
 		public static final TagKey<Item> PLANKS_WITH_OWN_CHESTS = tag("planks_with_own_chests");
+		/**
+		 * The planks of the woods with a barrel of their own (0.75.0): every one but spruce, whose is vanilla's. Planks
+		 * and slabs of one of them all alike make that wood's barrel, not vanilla's.
+		 */
+		public static final TagKey<Item> PLANKS_WITH_OWN_BARRELS = tag("planks_with_own_barrels");
+		/** Every wood's barrel, vanilla's spruce one among them: what Create's postboxes accept. */
+		public static final TagKey<Item> WOODEN_BARRELS = tag("wooden_barrels");
 		/** Every wood's crafting table, vanilla's oak one among them: what Create's recipes that take one accept. */
 		public static final TagKey<Item> CRAFTING_TABLES = tag("crafting_tables");
 		/** Items stripped from village chest loot. */
