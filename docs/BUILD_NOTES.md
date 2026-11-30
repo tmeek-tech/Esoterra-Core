@@ -7939,3 +7939,77 @@ and cold furnace lines.
 **Checked** with the GameTests (699 of 699 plain, 706 of 706 with `-Pcompanions` and 699 of 699 with `-Pquests`, 173
 quests) and with `tools/gen_assets.py` and `tools/gen_quests.py` run again, which changed nothing. Like section 105, the
 change only takes text away, so it had no review round or dev client look of its own.
+
+## 107. Ilmenite only in the bottom two thirds of the Basalt Galleries (0.69.3)
+
+Taran asked on 2026-11-30 at 21:09 UTC: "Can you keep Ilmenite from generating above the lower two thirds of the lower
+Basalt Galleries with the Exploration Remix mod?" "The lower Galleries" is what Exploration Remix calls its bottom
+layer, the Basalt Galleries (its old 288-row bottom layer was split in its 0.5 into the Wasteland over the Galleries):
+y -641 down to the bedrock at -784, 144 rows. Their bottom two thirds are the 96 rows from -784 up to -689, so in a
+world that reaches them ilmenite now lies at y -689 or lower and nowhere else in the overworld: the Galleries' floors,
+the high ground over them and the walls between the halls, all of which the lava's flood covers every 20 minutes.
+Built on 0.69.2 (95cddff7, the pop-up thread's), which is the shared source. Exploration Remix needs no change: it
+makes no ilmenite of its own.
+
+**Where ilmenite came from** (sections 56 and 82). Two formations of mcremix's ore bodies: seams in the deepslate and
+tuff at y -60 to -16 under every biome (`Formation.ILMENITE`), and with Exploration Remix thicker seams through the
+Wasteland and the Galleries (`ILMENITE_DEEP`, centred from y -780 to -500 in four stacked slices). Nothing else makes it
+in the overworld: the conversion pass turns no vanilla ore into ilmenite, and Exploration Remix's own veins write only
+gold, copper, iron and diamonds. The moon's beds are the moon's.
+
+**What changed** (`ores/Formation.java`, `ores/OreBodies.java`).
+- `ILMENITE_DEEP` is one body at most in each 176-block cell (in 70% of them, as before), centred from y -776 to -707:
+  the bottom slice, where the lowest of the four sat. A seam body reaches at most 17 blocks over its centre (five seams
+  six apart, a seam's half thickness and its 3-block wave), so the whole of it lies at y -689 or lower. A new
+  `Spec.ceiling(y)` stops `OreBodies.highest` drawing anything of a body set by height over that line whatever its
+  shape, in case the sizes change one day.
+- `ILMENITE` takes a new `Spec.onlyWhereBottomAbove(-689)`: it is drawn only in a world whose bottom is above y -689,
+  one without the deep layers. Such a world would otherwise have no titanium at all, and the rocket that reaches the
+  moon, where the only other titanium ore is, is built of it, so the deepslate's seams stay there (Claude's reading;
+  Taran's ask is about a world with Exploration Remix). `OreBodies.drawnIn` holds both of a formation's checks: its heights within the
+  world's, and this.
+- `Formation.Galleries` holds the Galleries' bounds, Exploration Remix's defaults as for every deep formation, and the
+  top of their bottom two thirds (`ILMENITE_TOP`, -689).
+- This leaves about a quarter of the deep seams there were: the Wasteland's and the Galleries' top third are gone, and
+  the bottom slice is as rich as before.
+
+**What says so.** Ilmenite's tooltip: "Black titanium ore, in seams low in the _Basalt Galleries_, from y -689 down
+(deep in the _deepslate_ without them)". The Black Sand quest's text (its key, title and task unchanged, so it keeps
+its id; book `fba1076375d1103e`), with a few words on the lava's tide. DESIGN.md's titanium chain, real ores list,
+deeper-is-richer and Exploration Remix entries and a section of its own, and the README's titanium paragraph.
+`tools/gen_ores.py` and `tools/gen_quests.py` carry the new text; both run on the tree changed nothing more.
+
+**Tests.** New `OreTests.ilmeniteLiesOnlyInTheGalleriesBottomTwoThirds`: the Galleries are y -641 to -784 and the
+line is -689; the deepslate's seams are drawn in the flat test world (bottom -64) and not in a world reaching -784,
+the Galleries' seams the other way round, and magnetite, coal, the Wasteland's gold and the deep native copper are
+still drawn in a deep world; no vanilla ore is turned into ilmenite; every formation that can make ilmenite and is
+drawn in a deep world is `ILMENITE_DEEP`, with its ceiling at -689; over 256 cells its bodies are in at least a third,
+each lies wholly at -689 or lower and is drawn no higher, and they hold ilmenite. `titaniumComesOnlyFromMinedIlmenite`
+keeps its check of the deepslate's seams, now for a world without the deep layers.
+
+**Counted on a dev server.** `./gradlew runServer -Pcompanions -PexplorationRemix=<jar>`, with Exploration Remix 0.29.0
+(its main, 695fbe61, as a dev jar zipped from its build as in section 56) and RCON on, a new world on seed 20261130:
+the log said "Deep world installed: overworld now spans y -784 to 319". Two areas of 16 by 16 chunks were force-loaded,
+x 0 to 255 by z 0 to 255 and x 192 to 447 by z -32 to 223, each holding a planned body of the Galleries' seams (found
+from the seed with a copy of `Hash` and `Body.plan`'s first rolls), and every ilmenite ore in them was counted by
+`fill <a chunk, 128 rows at most> minecraft:glass replace #mcremix:ores/ilmenite`, band by band, the reply giving how
+many it filled:
+
+| Rows | Ilmenite ore |
+| --- | --- |
+| y -784 to -700, the Galleries' bottom two thirds | 1,189 (780 and 409) |
+| y -699 to -689, its top rows | 0 |
+| y -688 to -641, the Galleries' top third | 0 |
+| y -640 to -497, the Wasteland | 0 |
+| y -496 to -65, the Deep Gardens, the Blue Reaches and the bands | 0 |
+| y -64 to 0, the deepslate | 0 |
+| y 1 to 319 | 0 |
+
+The glass then showed where it lay: y -763 to -740 in the first area (a body centred at -751) and -719 to -704 in the
+second (one centred at -710), the highest 15 rows under the line. The old code would have had seams there up through
+the Wasteland too (bodies planned at y -700, -633 and -540 in the first area alone) and in the deepslate (two bodies,
+at y -19 and -52).
+
+Known gap: the bounds are Exploration Remix's defaults, as for every deep formation; a world whose Galleries were made
+taller by an old settings file (Exploration Remix puts it back to 144 rows since its 0.24.2) would keep ilmenite at the
+same heights, no longer its bottom two thirds.
