@@ -87,6 +87,7 @@
     "ArmVisualMixin",
     "BearingRendererMixin",
     "BearingVisualMixin",
+    "CameraMixin",
     "ClientLevelMixin",
     "DrillMovementBehaviourClientMixin",
     "FluidTankRendererMixin",

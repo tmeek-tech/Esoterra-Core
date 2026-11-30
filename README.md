@@ -508,7 +508,9 @@ liquid nitrogen to chill it): light for its push but bulky, and it boils off whi
 one burns first and, run dry, drops away for good as the next engine lights, so a taller rocket carries more. Use the
 rocket to climb aboard, then use it from your seat (or power the pad) to start the count: ten seconds on screen, the
 engine lit at three, lift-off at zero, with smoke rolling out of the pad's vents and the bell glowing hotter as it
-climbs. Goggles on any part say whether it can make the trip, stage by stage, and what's stopping it. It weighs each
+climbs. Seen from behind (F5), the view swings round the rocket's middle, far enough out to take in all of it, and
+comes in as each stage drops away. Goggles on any part say whether it can make the trip, stage by stage, and what's
+stopping it. It weighs each
 section and what it holds, gives the engine 1,500 kN of thrust and works out what the fuel aboard is worth against the
 4,500 m/s the moon takes (1,200 home): an engine, two kerosene tanks, three oxygen tanks, a hold and the nose go there
 and back. It climbs until the sky goes black and crosses over, and the first player aboard flies it down over the same
