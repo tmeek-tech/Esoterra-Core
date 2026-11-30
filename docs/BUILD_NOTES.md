@@ -6478,8 +6478,9 @@ formula. 650 of 650 plain; the companion and FTB Quests runs are in TEST_REPORT.
 an item, with no model errors in the log; two flights of a two-stage rocket from boarding, through the count, ignition
 and lift-off, the booster spent and dropped ("Stage 1 spent and dropped. Stage 2 lit"), to the crossing and a landing
 on the moon left at zero throttle, at 53 m/s, which crumpled its legs; the cone drawn in flight, where Create renders
-the rocket as a contraption; armalcolite ore and its item beside ilmenite's; and the new Ponder scenes and the launch's
-vent smoke in Ponder.
+the rocket as a contraption; four noses facing the four ways, whose cones, shot from the same place beside each,
+measured the same on every flat; armalcolite's item in a frame beside rutile and ilmenite on a wall of its ore; and the
+new Ponder scenes and the launch's vent smoke in Ponder.
 
 Known gaps: the pad's smoke and the plume are the rider's and onlookers' only, as particles are; a spent stage can't be
 recovered (Taran's card); a crew that doesn't touch the throttle comes down hard; the cabin still opens to the sky
