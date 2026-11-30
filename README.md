@@ -195,7 +195,9 @@ the second-to-last or the last (weathered, or fully oxidized or rusted), picked 
 a mix, not one flat green. The copper on Water Coolers, Radiators and the Arc Furnace weathers too, for looks only. An
 axe scrapes a block back and it weathers to the same stage again; honeycomb keeps it as it is. Iron only rusts while
 wet, in rain or water, so indoor machines stay free of friction and iron under a roof stays clean; but rust runs
-down, so dry iron under rustier iron rusts too, never past the block above it. The pace and the
+down, so dry iron under rustier iron rusts too, never past the block above it. Blocks of steel and titanium weather
+too, only while wet and one stage each: steel to Exposed Steel, spotted with rust, and titanium, which never rusts, to
+Weathered Titanium, dull and stained by its oxide; each has a waxed twin. The pace and the
 mix are in the server config, which can also switch all of this off.
 
 **Fluids and heat.** Every fluid has a heat on the furnace's scale, and every pipe, pump and tank a limit.
