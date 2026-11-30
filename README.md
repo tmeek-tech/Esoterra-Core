@@ -509,8 +509,8 @@ crimson and warped each have their own **chest**, **trapped chest** and **crafti
 ones. Eight of a wood's planks make its chest and four its table, and its chest with a tripwire hook its trapped chest;
 oak planks, planks of two woods or another mod's make vanilla's. Each is drawn as vanilla's in its wood, sounds and
 shows on maps as its planks do, and works as vanilla's does: chests join into a double chest only with their own wood,
-hoppers, funnels and Create's contraptions use them, trapped ones give a signal while open, cats sit on them, and
-crimson and warped ones never burn. Anything made with a chest or a crafting table (a hopper, chest minecart, shulker
+hoppers, funnels and Create's contraptions use them, trapped ones give a signal while open, a donkey, mule or llama
+wears one, cats sit on them, and crimson and warped ones never burn. Anything made with a chest or a crafting table (a hopper, chest minecart, shulker
 box, chest boats, Create's blueprint and mechanical crafter) takes any wood's. They sit in vanilla's creative tabs
 beside vanilla's.
 
