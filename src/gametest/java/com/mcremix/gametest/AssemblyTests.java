@@ -167,7 +167,10 @@ public class AssemblyTests {
 		// each on the top of a corner
 		GT.click(h, player, hearth.offset(2, 1, 0), Direction.UP, 1, ModBlastFurnace.BOSH_ITEM.asStack());
 		GT.click(h, player, pad.offset(0, 0, 2), Direction.UP, 1, ModRocket.ENGINE_ITEM.asStack());
+		// sneaking, as onto a chest: a hold used opens
+		player.setShiftKeyDown(true);
 		GT.click(h, player, hold.offset(2, 1, 2), Direction.UP, 1, ModRocket.NOSE_ITEM.asStack());
+		player.setShiftKeyDown(false);
 		BlockState bosh = h.getBlockState(hearth.offset(1, 2, 1));
 		h.assertTrue(bosh.is(ModBlastFurnace.BOSH_CORE.get()) && SectionCoreBlock.facing(bosh) == Direction.EAST,
 			"a bosh's item on a hearth's corner should sit square on it, facing its way: " + bosh);
