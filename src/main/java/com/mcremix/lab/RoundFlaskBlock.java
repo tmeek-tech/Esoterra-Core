@@ -49,7 +49,7 @@ public class RoundFlaskBlock extends LabGlassBlock implements IBE<RoundFlaskBloc
 				flask.tipOut();
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
-		if (!held.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent())
+		if (held.isEmpty() || !held.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent())
 			return lift(state, level, pos, player, hand);
 		if (!level.isClientSide)
 			LabGlass.useContainer(player, hand, flask.handler(), flask.handTanks());

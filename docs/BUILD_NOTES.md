@@ -7747,3 +7747,95 @@ server driven over RCON, swapping between 0.67.0's models and these with F3+T: e
 dark-oak corner, from above, at eye level and from below, and the nine in a row on lab benches. Each piece keeps its
 outline from all three, its creases and seams bare, and the glints show on the faces big enough for them. Pictures in
 `builds/screenshots/0.68.1`.
+
+## 104. Every piece of glassware onto a bench, flasks that scoop, a smaller base and clamps that grip (0.69.0)
+
+Taran asked on 2026-11-30 at 18:51 UTC: "Can you make every piece of glassware something you can right click onto a
+bench? Flasks should also be able to pick up fluids like a bucket. The base should be smaller than a block with a
+smaller texture to fit. The stand should touch whatever it's holding." The eight lab pieces have clicked into benches
+since 0.59.0 (section 93); the hand flask (0.56.0, section 90), an item, did not, so it now stands in a bench as a piece
+of its own. Built on main at 0.68.0 (7b28de34), then merged with 0.68.1 (8605d3ec), whose outer-edge lines and glints
+the bench flask's model keeps.
+
+**The flask in a bench** (`FlaskBlock`, `FlaskBlockEntity`). The flask is now a block item for the block
+`mcremix:flask`, which has no item of its own, and keeps its own name (`getDescriptionId` is the item's). Clicked onto
+an empty bench, or onto the face of a block with an empty bench off it, it goes in (`FlaskItem.intoBench`, and
+`FlaskBlock.placedState` only in a bench), taking one flask from the hand and holding what that flask held
+(`updateCustomBlockEntityTag`); clicked anywhere else it does what it did, as it is a thing to carry, not to set down.
+It is bench glass with one tank of a bucket: buckets, flasks and pipes on any side fill it and draw on it, and it takes
+only what a flask holds (a new hook, `BenchGlassBlockEntity.accepts`, here `FlaskItem.takes`). It works nothing, so
+goggles call it idle. An empty hand lifts it out, and Silk Touch mines it, as the flask holding what it held as a flask
+holds it (a new hook, `LabGlassBlock.keepIn`, which `whole` and `getDrops` use, rather than the pieces' kept save);
+broken without Silk Touch it shatters like any piece, its liquid running down beside the bench. It draws as the flask's
+item model a pixel up, on the base (`gen_flasks.elements(1)` into `models/block/flask.json` and its cracked twin), its
+liquid as the item's raised a pixel (`LabGlassRenderer.flask`), and its blockstate is the other pieces': the glass, its
+bench part when `bench`, the base when `base`.
+
+**Scooping** (`FlaskItem.scoop`). An empty flask used on nothing it can pour into or take from scoops up the source
+block it is aimed at, a bucket of it, as a bucket does: the look ray for sources only, the block's own pickup (so a
+waterlogged block gives up its water too), the pickup sound, the item-used stat and the game event, one flask off the
+stack and the filled one into the inventory (`ItemUtils.createFilledResult`), with claims kept (`mayInteract`,
+`mayUseItemAt`). It draws salt water at sea and cold water where it snows, as a bucket does (`WildWater.drawn`). It
+takes only what a flask holds: lava, tagged Hot, yes; molten metal, Searing and past, no, left where it is; and a
+liquid with no bucket of its own never, as its block would go with nothing to show for it. A flask holding anything
+scoops nothing, and a flask still never pours into the world.
+
+**A smaller base** (`bench_base`, `lab_bench_base_texture`). The base is a plate twelve pixels square (2 to 14), its
+top and underside a texture of its own, `textures/block/lab_bench_base.png`: Create's andesite casing redrawn twelve
+pixels square, the frame's two rings a pixel each and the boards a pixel in two, each pixel Create's nearest, so it is
+the same casing smaller, three boards and all; its sides take the frame's outer row. The rod moved in to stand on the
+plate's back corner (12.5 to 14, from 13.5 to 15), and the plate is two boxes in an L round it, so the rod runs down
+past it with none of their sides in one plane. Collision follows (`LabBenchBlock.PLATE` 2 to 14, `ROD` 12 to 14). The
+round flask's body and the settling flask's wide bottom have their four corners cut a pixel (`cut_corners`), rounder
+and clear of the rod; the settling flask's bottom is 2.5 to 13.5 (from 2 to 14), so its sides never lie in the plate's,
+with its shape and its liquid in step.
+
+**Clamps that touch** (`ring_clamp`, `stub_clamp`, `still_condenser_clamp`). Each piece's clamp grips the glass: a
+ring half a pixel thick and a pixel deep, hard against it, with an arm turned 45 degrees from the ring's back corner,
+where its end lies hidden, into the rod's middle, three quarters of a pixel square so none of its faces lies in the
+ring's. Rings sit round the round flask's neck (y 12), the settling flask's (12), the glass column (8), the still
+head's neck (11), the cow receiver's (13), an upright coil condenser's jacket (9), the hand flask's neck (11) and the
+separating funnel's bottom collar (4), which it now sits in rather than hanging in a ring at its middle. Glass that
+runs past the rod takes a stub straight out to its side: the hot tube at 9, and a coil condenser lying off a still
+head's arm, tilted 22.5 degrees, at the height its jacket's middle is where the stub meets it, one part for each way it
+faces (`coil_condenser_still_<facing>`; the one `coil_condenser_still` part is gone, and `gen_glass_lab` now deletes
+any bench part no piece takes). An empty bench shows the round flask's ring.
+
+**Text.** The flask's tooltip says an empty one scoops a liquid like a bucket and that clicked onto a lab bench it
+stands in it, worked as a little tank, an empty hand lifting it out; the Lab Bench's says any piece goes in, a flask
+too, and its clamp holds it. The "Lab benches" Ponder scene, now on the flask too, ends with a flask of wood spirit
+clicked into the emptied lower bench: "A flask goes in too, liquid and all". The flask quest says it scoops and stands
+in a bench. `docs/DESIGN.md` has the rules.
+
+**Tests** (`LabBenchTests`, 3 new). `everyPieceOfGlasswareClicksOntoABench`: each of the eight pieces, a flask from a
+stack of three and a flask of 600 mB of ethanol, clicked onto a bench's side, goes into it on its base, not beside it,
+one item from the hand; the flask from the stack holds nothing and the other its 600 mB; lifted out, that one is a flask
+of 600 mB of ethanol with no kept save, leaving the bench, and set back it goes in again, the hand that set it, its last
+flask gone, lifting it straight back out; a flask clicked onto the floor stays in the hand. `aFlaskInABenchIsLabGlass`:
+a bucket of water fills it, a pipe draws 250 mB from it, emptied it refuses molten copper and carbon dioxide and fills
+to a bucket of water; Silk Touch drops one flask holding its bucket and leaves the bench, spilling nothing; broken by
+hand it drops nothing, the bench stays and the water runs beside it. `anEmptyFlaskScoopsUpALiquidLikeABucket`: from a
+stack of two, a water source is scooped, gone, one empty flask left in the hand and a flask of a bucket of water in the
+inventory; lava is scooped, a bucket of it; molten copper stays a source and the flask empty; a flask of 300 mB of water
+scoops nothing. On the final tree, 699 of 699 GameTests plain, 706 of 706 with `-Pcompanions` and 699 of 699 with
+`-Pquests` (173 quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again changed nothing, and
+`tools/check_zfight.py` found no fights.
+
+**Review.** One round over the whole change found nothing more to fix. Found while building and fixed before the
+release: the settling flask's sides lay in the smaller plate's (`tools/check_zfight.py` found 16 fights, now 0), so
+its bottom came in half a pixel; the flask's name came from an id worked out once at registration, and now from
+`getOrCreateDescriptionId`; and the first full run failed one of the new assertions, which had a flask in a bench
+refuse lava, which a flask takes as Hot (now molten copper).
+
+**Checked in game.** On the dev server over RCON, with a client joined in survival: each piece in its bench close up,
+every clamp against its glass; the still on one rod, its condenser's stub meeting the jacket; the base from above, the
+casing smaller, three boards and all; a water source scooped up, the flask set into a bench and lifted back out; and the
+Ponder scene's flask step. The look found one bug: setting the last flask of a stack into a bench leaves the hand an
+emptied stack, which the game counts as an empty hand but which still answers as a flask, so an empty hand on any piece
+in a bench went on trying to pour from it rather than lift the piece until the hotbar slot changed. Bench glass, the
+round flask and the coil condenser now ask whether the hand is empty first, and the test above lifts the flask straight
+back out. Pictures in `builds/screenshots/0.69.0`.
+
+Known gaps: a Create deployer holding an empty flask scoops along its view as a player does, so where the block in
+front of it is not a source it can reach one a few blocks on (Create keeps its own buckets to the block in front);
+goggles call a flask in a bench idle, as it works nothing.

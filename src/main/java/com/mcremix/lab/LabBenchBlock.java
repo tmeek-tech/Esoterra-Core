@@ -20,17 +20,18 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * A lab bench (Taran, 2026-11-30: "Add a bench block that holds glassware. It should have a base that's textured like
  * andesite casing unless it's placed on top of another bench"): the black iron rod lab glass is clamped to, standing on
- * an andesite casing base. Glass clicked onto it goes into it, as one block ({@link LabGlassBlock#BENCH}), and an empty
- * hand lifts the glass back out, leaving the bench. Benches stack, the rod running up through them, and only the
- * lowest keeps its base ({@link #BASE}): one with a bench under it, empty or holding glass, has none.
+ * a small andesite casing base, twelve pixels square. Glass clicked onto it goes into it, as one block
+ * ({@link LabGlassBlock#BENCH}), its clamp gripping the glass, and an empty hand lifts the glass back out, leaving the
+ * bench. Every piece goes in, a hand flask too ({@link FlaskBlock}). Benches stack, the rod running up through them,
+ * and only the lowest keeps its base ({@link #BASE}): one with a bench under it, empty or holding glass, has none.
  */
 public class LabBenchBlock extends Block implements IWrenchable {
 	/** Whether it stands on its own andesite casing base: it does unless a bench is under it. */
 	public static final BooleanProperty BASE = BooleanProperty.create("base");
-	/** The rod up the back corner, a little thicker than drawn so it is easy to click. */
-	static final VoxelShape ROD = Block.box(13, 0, 13, 15, 16, 15);
-	/** The casing base under it all. */
-	static final VoxelShape PLATE = Block.box(0, 0, 0, 16, 1, 16);
+	/** The rod up the base's back corner, a little thicker than drawn so it is easy to click. */
+	static final VoxelShape ROD = Block.box(12, 0, 12, 14, 16, 14);
+	/** The casing base under it all, smaller than the block (Taran, 2026-11-30). */
+	static final VoxelShape PLATE = Block.box(2, 0, 2, 14, 1, 14);
 	private static final VoxelShape WITH_BASE = Shapes.or(ROD, PLATE);
 
 	public LabBenchBlock(Properties properties) {
