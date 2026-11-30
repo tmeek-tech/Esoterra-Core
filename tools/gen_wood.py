@@ -307,7 +307,7 @@ def swapped(obj, item, tag):
 def advancements():
     """Each recipe comes to the recipe book as vanilla's would: a chest's or table's once the player holds its planks
     (vanilla's table it knows from the start), a trapped chest's once they hold a tripwire hook. The first advancement
-    of all, vanilla's for getting a crafting table, takes any wood's."""
+    of all, vanilla's for getting a crafting table, takes any wood's, as does Create's for its crafting blueprint."""
     for w in WOODS:
         planks_held = [{'items': [f'minecraft:{w}_planks']}]
         unlock('decorations', f'{w}_chest', 'has_planks', planks_held)
@@ -317,6 +317,12 @@ def advancements():
     assert root['criteria']['crafting_table']['conditions']['items'] == [{'items': ['minecraft:crafting_table']}]
     root['criteria']['crafting_table']['conditions']['items'] = [{'tag': 'mcremix:crafting_tables'}]
     G.write_json(G.data('minecraft', 'advancements', 'story', 'root.json'), root)
+    # and Create's blueprint, which takes any wood's table, comes to the book once the player holds any wood's
+    path = 'recipes/misc/crafting/appliances/crafting_blueprint'
+    blueprint = C.jar_json(C.CREATE, f'data/create/advancements/{path}.json')
+    assert blueprint['criteria']['has_item']['conditions']['items'] == [{'items': ['minecraft:crafting_table']}]
+    blueprint['criteria']['has_item']['conditions']['items'] = [{'tag': 'mcremix:crafting_tables'}]
+    G.write_json(G.data('create', 'advancements', path + '.json'), blueprint)
 
 
 def unlock(group, recipe, criterion, items):

@@ -8,6 +8,7 @@ import java.util.List;
 
 import com.mcremix.McRemix;
 import com.mcremix.kinetics.WoodSpecies;
+import com.mcremix.registry.ModCreativeTab;
 import com.mcremix.registry.ModTags;
 import com.mcremix.registry.ModWoodBlocks;
 import com.mcremix.registry.ModWoodBlocks.Kind;
@@ -21,20 +22,29 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.CatSitOnBlockGoal;
 import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
+import net.minecraft.world.entity.animal.horse.Donkey;
+import net.minecraft.world.entity.animal.horse.Llama;
+import net.minecraft.world.entity.animal.horse.Mule;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -45,9 +55,11 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
@@ -355,18 +367,102 @@ public class WoodChestTests {
 		}
 	}
 
-	/** Getting a crafting table of any wood is the game's first advancement, as getting vanilla's is. */
+	/**
+	 * Getting a crafting table of any wood is the game's first advancement, as getting vanilla's is, and brings Create's
+	 * crafting blueprint, which takes any wood's, to the recipe book.
+	 */
 	@GameTest(template = GT.PLATFORM)
-	public static void aCraftingTableOfAnyWoodIsTheFirstAdvancement(GameTestHelper h) {
-		Advancement root = h.getLevel().getServer().getAdvancements()
-			.getAdvancement(new ResourceLocation("story/root"));
-		var trigger = (InventoryChangeTrigger.TriggerInstance) root.getCriteria().get("crafting_table").getTrigger();
+	public static void aCraftingTableOfAnyWoodIsTheFirstAdvancementAndBringsTheBlueprint(GameTestHelper h) {
 		TestPlayer player = GT.player(h, p(1, 2, 1));
-		for (WoodSpecies wood : WoodSpecies.values())
-			h.assertTrue(trigger.matches(player.getInventory(), new ItemStack(of(Kind.CRAFTING_TABLE, wood)), 0, 0, 1),
-				"getting a " + wood.id + " crafting table does not start the game's advancements");
-		h.assertFalse(trigger.matches(player.getInventory(), new ItemStack(Items.OAK_PLANKS), 0, 0, 1),
-			"getting oak planks starts the game's advancements");
+		for (String[] advancement : new String[][] { { "minecraft", "story/root", "crafting_table" },
+			{ "create", "recipes/misc/crafting/appliances/crafting_blueprint", "has_item" } }) {
+			Advancement got = h.getLevel().getServer().getAdvancements()
+				.getAdvancement(new ResourceLocation(advancement[0], advancement[1]));
+			var trigger = (InventoryChangeTrigger.TriggerInstance) got.getCriteria().get(advancement[2]).getTrigger();
+			for (WoodSpecies wood : WoodSpecies.values())
+				h.assertTrue(trigger.matches(player.getInventory(), new ItemStack(of(Kind.CRAFTING_TABLE, wood)), 0, 0, 1),
+					"getting a " + wood.id + " crafting table does not meet " + got.getId());
+			h.assertFalse(trigger.matches(player.getInventory(), new ItemStack(Items.OAK_PLANKS), 0, 0, 1),
+				"getting oak planks meets " + got.getId());
+		}
 		h.succeed();
+	}
+
+	/**
+	 * A wood's chest fits a tame donkey, mule or llama from the hand, as vanilla's does, and from a dispenser in front of
+	 * one, which drops it with nothing there; an untamed one only takes offence, and a trapped chest fits none.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void aChestOfAnyWoodFitsADonkeyMuleOrLlama(GameTestHelper h) {
+		TestPlayer player = GT.player(h, p(6, 2, 2));
+		Donkey donkey = animal(h, EntityType.DONKEY, p(2, 2, 4), true);
+		Mule mule = animal(h, EntityType.MULE, p(6, 2, 4), false);
+		Llama llama = animal(h, EntityType.LLAMA, p(10, 2, 4), true);
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(of(Kind.CHEST, WoodSpecies.SPRUCE), 2));
+		h.assertTrue(player.interactOn(donkey, InteractionHand.MAIN_HAND).consumesAction() && donkey.hasChest(),
+			"a spruce chest did not fit a tame donkey");
+		h.assertTrue(player.getMainHandItem().getCount() == 1 && !player.isPassenger(),
+			"fitting a spruce chest left " + player.getMainHandItem() + (player.isPassenger() ? ", riding" : ""));
+		player.interactOn(mule, InteractionHand.MAIN_HAND);
+		h.assertTrue(!mule.hasChest() && player.getMainHandItem().getCount() == 1,
+			"a spruce chest fitted an untamed mule");
+		ItemStack trapped = new ItemStack(of(Kind.TRAPPED_CHEST, WoodSpecies.BIRCH));
+		h.assertFalse(trapped.interactLivingEntity(player, llama, InteractionHand.MAIN_HAND).consumesAction()
+			|| llama.hasChest(), "a birch trapped chest fitted a tame llama");
+		// a dispenser fits one to the tame llama in front of it, and drops one with nothing in front
+		Llama inFront = animal(h, EntityType.LLAMA, p(2, 2, 9), true);
+		BlockPos fits = p(2, 2, 8), drops = p(10, 2, 8);
+		for (BlockPos at : new BlockPos[] { fits, drops }) {
+			h.setBlock(at, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, Direction.SOUTH));
+			((DispenserBlockEntity) h.getBlockEntity(at)).setItem(0, new ItemStack(of(Kind.CHEST, WoodSpecies.ACACIA), 2));
+			h.setBlock(at.north(), Blocks.REDSTONE_BLOCK);
+		}
+		Item acacia = of(Kind.CHEST, WoodSpecies.ACACIA).asItem();
+		h.succeedWhen(() -> {
+			h.assertTrue(inFront.hasChest(), "a dispenser did not fit an acacia chest to the tame llama in front");
+			h.assertItemEntityPresent(acacia, drops.south(), 2);
+			for (BlockPos at : new BlockPos[] { fits, drops })
+				h.assertTrue(((DispenserBlockEntity) h.getBlockEntity(at)).getItem(0).getCount() == 1,
+					"the dispenser at " + at + " holds " + ((DispenserBlockEntity) h.getBlockEntity(at)).getItem(0));
+		});
+	}
+
+	static <T extends AbstractChestedHorse> T animal(GameTestHelper h, EntityType<T> type, BlockPos at, boolean tame) {
+		T animal = h.spawn(type, at);
+		animal.setNoAi(true);
+		animal.setTamed(tame);
+		return animal;
+	}
+
+	/**
+	 * In the creative tabs each wood's are beside vanilla's, in WoodSpecies' order: tables after the crafting table and
+	 * chests after the chest in Functional Blocks, and chests after the chest and trapped chests after the trapped chest
+	 * in Redstone Blocks; none is in this mod's own tab.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void eachWoodsAreBesideVanillasInTheCreativeTabs(GameTestHelper h) {
+		var params = new CreativeModeTab.ItemDisplayParameters(h.getLevel().enabledFeatures(), true,
+			h.getLevel().registryAccess());
+		besideVanillas(h, params, CreativeModeTabs.FUNCTIONAL_BLOCKS, Kind.CRAFTING_TABLE);
+		besideVanillas(h, params, CreativeModeTabs.FUNCTIONAL_BLOCKS, Kind.CHEST);
+		besideVanillas(h, params, CreativeModeTabs.REDSTONE_BLOCKS, Kind.CHEST);
+		besideVanillas(h, params, CreativeModeTabs.REDSTONE_BLOCKS, Kind.TRAPPED_CHEST);
+		CreativeModeTab main = ModCreativeTab.MAIN.get();
+		main.buildContents(params);
+		for (BlockItem item : ModWoodBlocks.items())
+			h.assertFalse(main.getDisplayItems().stream().anyMatch(stack -> stack.is(item)), "the mod's tab lists " + item);
+		h.succeed();
+	}
+
+	static void besideVanillas(GameTestHelper h, CreativeModeTab.ItemDisplayParameters params,
+		ResourceKey<CreativeModeTab> key, Kind kind) {
+		CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.getOrThrow(key);
+		tab.buildContents(params);
+		List<Item> shown = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
+		int at = shown.indexOf(of(kind, WoodSpecies.OAK).asItem());
+		h.assertTrue(at >= 0, key.location() + " has no " + of(kind, WoodSpecies.OAK));
+		for (WoodSpecies wood : ModWoodBlocks.WOODS)
+			h.assertTrue(shown.indexOf(of(kind, wood).asItem()) == ++at,
+				key.location() + " does not list " + of(kind, wood) + " in its place after vanilla's");
 	}
 }

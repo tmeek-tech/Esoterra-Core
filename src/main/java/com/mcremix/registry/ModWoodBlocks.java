@@ -16,6 +16,10 @@ import com.mcremix.wood.WoodTrappedChestBlock;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -25,8 +29,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 
 /**
@@ -106,15 +112,44 @@ public class ModWoodBlocks {
 	}
 
 	/**
-	 * Each wood's crafting table after vanilla's in the Functional Blocks tab, its chest after vanilla's chest there,
-	 * and its trapped chest after vanilla's in Redstone Blocks, where vanilla keeps its own.
+	 * Each wood's crafting table after vanilla's in the Functional Blocks tab, and its chest after vanilla's chest there
+	 * and in Redstone Blocks, where its trapped chest goes after vanilla's: where vanilla keeps its own.
 	 */
 	public static void fillTabs(BuildCreativeModeTabContentsEvent event) {
 		if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
 			after(event, Items.CRAFTING_TABLE, Kind.CRAFTING_TABLE);
 			after(event, Items.CHEST, Kind.CHEST);
-		} else if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS)
+		} else if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
+			if (event.getEntries().contains(new ItemStack(Items.CHEST)))
+				after(event, Items.CHEST, Kind.CHEST);
 			after(event, Items.TRAPPED_CHEST, Kind.TRAPPED_CHEST);
+		}
+	}
+
+	/** The slot a donkey, mule or llama wears its chest in (AbstractChestedHorse.getSlot). */
+	private static final int CHEST_SLOT = 499;
+
+	/**
+	 * On the common setup's main-thread work: a dispenser fits a wood's chest to a tame donkey, mule or llama in front of
+	 * it, as vanilla's dispenser does its own (DispenseItemBehavior), and drops it if there is none. The animal keeps
+	 * only that it has a chest, so it is given vanilla's.
+	 */
+	public static void setup() {
+		for (WoodSpecies wood : WOODS)
+			DispenserBlock.registerBehavior(get(Kind.CHEST, wood), new OptionalDispenseItemBehavior() {
+				@Override
+				protected ItemStack execute(BlockSource source, ItemStack stack) {
+					BlockPos pos = source.getPos().relative(source.getBlockState().getValue(DispenserBlock.FACING));
+					for (AbstractChestedHorse horse : source.getLevel().getEntitiesOfClass(AbstractChestedHorse.class,
+						new AABB(pos), animal -> animal.isAlive() && !animal.hasChest()))
+						if (horse.isTamed() && horse.getSlot(CHEST_SLOT).set(new ItemStack(Items.CHEST))) {
+							stack.shrink(1);
+							setSuccess(true);
+							return stack;
+						}
+					return super.execute(source, stack);
+				}
+			});
 	}
 
 	private static void after(BuildCreativeModeTabContentsEvent event, ItemLike vanilla, Kind kind) {

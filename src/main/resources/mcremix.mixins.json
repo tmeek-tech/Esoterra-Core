@@ -6,6 +6,7 @@
   "refmap": "mcremix.refmap.json",
   "mixins": [
     "AbstractArrowMixin",
+    "AbstractChestedHorseInvoker",
     "AbstractFurnaceBlockEntityMixin",
     "AirCurrentMixin",
     "BacktankBlockEntityMixin",

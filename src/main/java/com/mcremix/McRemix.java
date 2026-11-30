@@ -130,6 +130,7 @@ public class McRemix {
 			MetalElectricPumpBlock.registerResistance();
 			ModFluids.registerInteractions();
 			Colours.setup();
+			ModWoodBlocks.setup();
 			WildWater.setup();
 			CreosoteBlocks.setup();
 			RottedWood.setup();
