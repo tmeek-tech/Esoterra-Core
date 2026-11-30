@@ -5940,3 +5940,338 @@ in the hotbar; and the build Ponder scene painting the awning green, then laying
 Known gaps: the awning stands above the car's hitbox (its top is 1.56 m over the car's middle, the hitbox 1.43 m), so
 a click meant for the awning lands on the hitbox's top, still nearest the banner. The width card and the rims question
 are still open.
+
+## 79. Taran's marked textures redrawn (0.52.2)
+
+Taran marked 168 textures on the texture picker page and asked: "Can you change the textures I marked and see if you
+can make them look better?" No pick carried a note, so each was redrawn to sit with vanilla 1.20 and Create: 138 rust
+stages, six metal blocks, the creosote wood, black sand, ilmenite sand's four looks and 16 items. Only `tools/` and
+PNGs changed; no code.
+
+**Rust in patches.** Exposed and weathered iron and exposed steel were drawn with rust scattered pixel by pixel, which
+read as salt and pepper. They are now drawn clean and rusted afterwards by `rust_patches()` in `gen_assets.py`, with
+each stage's look in `RUST_PATCHES`: value noise a few pixels across (cells of 4 and 2 pixels, wrapping so a tiling
+texture joins up), nudged toward crevices and edges on exposed metal, where water sits, and away from them on weathered
+iron, whose patches are the bare metal showing through; cut at a share of the metal (16% on exposed iron and steel, 28%
+on weathered iron), strong in a patch's middle (0.8) and soft at its rim (0.45), with lone pixels dropped and one-pixel
+gaps filled. Each pixel takes the patch colour at its own place along the stage's palette, scaled to its own lightness,
+so the drawing under a patch stays. Across the 138 the share of lone pixels fell from 6.6% to 2.4%. The patches run on
+the casings, gearboxes, clutches, gearshifts, chain drives, brackets, shafts, cogs, pipes, pumps, tanks and electric
+pumps (`casing_texture`, `material_texture`, `bracket_texture`, `recolour`), on Create's machines recoloured in each
+stage (`machine_texture` now recolours from the clean casing, then rusts only the parts it recoloured), and on the
+exposed steel decor (`gen_decor.rusty`). Rusted iron keeps its specks, which Taran left unmarked, except its large
+cogwheel, which Taran marked: it takes patches of brighter rust (`rusted_iron_large_cogwheel`). 30 textures Taran
+didn't mark share these stages (the boiler gauges, chain drives and exposed steel catwalks, and the mechanical arm,
+drill top, press bottom, millstone and piston insides in each machine stage), so they changed too and a block's faces
+still match.
+
+**Drawn from vanilla's own.** The rest start from a vanilla, Create or Power Grid texture of the same kind, moved to the
+material's colour by `gen_colours.restyle`: in OKLab it shifts the texture's mean colour to the target and keeps each
+pixel's offset from it, lightness scaled by a contrast and colour by a chroma factor (`gen_colours.texture` reads
+`minecraft:`, `create:` and `powergrid:` textures from the Gradle cache).
+- Metal blocks (`METAL_BLOCK_DRAWINGS`, `metal_block_texture`): steel from the iron block at 0.8 contrast, aluminium from
+  the gold block, tin from the copper block, bronze from cut copper, lead from the netherite block with its colour cut to
+  a fifth, titanium from Create's brass block at 0.85 contrast.
+- Creosote (`gen_decor.creosote_textures`): the log, planks and log top are stripped spruce log, spruce planks and
+  stripped spruce log top in creosote brown (`CREOSOTE`), the end's heart a little lighter (`HEART`).
+- Black sand (`black_sand_texture`): sand at 1.3 contrast in near-black grey, with grains of magnetite (3%) and rutile
+  (1.5%). Ilmenite sand (`gen_ores.ilmenite_sand_texture`): sand with dark grains laid in wavy bands, as placer sand
+  is, each look's bands shifted.
+- Items (`gen_ores.ITEM_DRAWINGS`, `drawn_item`): bog iron from raw iron, hematite from raw gold with its lower part
+  red, pyrite from Create's raw zinc, galena from prismarine crystals (its cubes), cassiterite from flint, ilmenite from
+  lapis lazuli, sphalerite from Create's rose quartz, gold quartz from quartz with gold flecks, copper matte from
+  charcoal, chalcopyrite from raw copper with blue tarnish. The red mud brick, cementation pack and paraffin wax are the
+  brick restyled, the pack with a seam of coke and iron (copper and tin for the bronze mix); solder wire is Power Grid's
+  copper coil in solder grey; the PVC pipe is drawn as a diagonal length of white pipe with a socket and an open end.
+
+Measured as Taran's texture rules ask, beside vanilla (the darkest 2% of pixels as a share of the mean lightness, then
+the spread as sd over mean): creosote planks 0.61 and 0.21, dark oak planks 0.61 and 0.22; ilmenite sand 0.63 and 0.14
+(was 0.22 and 0.35); black sand 0.67 and 0.20 (was 0.43 and 0.57); titanium 0.42 and 0.25, Create's brass block 0.39
+and 0.26.
+
+**Tests.** No code changed, so the tests are 0.52.1's: 614 of 614 plain, 621 of 621 with companions and 614 of 614 with
+FTB Quests.
+
+**Checked in game.** In a dev client: the six metal blocks beside the iron, gold, copper, cut copper, netherite and
+Create brass blocks; creosote log, end and planks beside dark oak planks and stripped spruce; black sand and ilmenite
+sand beside sand; gearboxes and mechanical presses in each rust stage of iron and steel; and the 16 items in item frames
+beside raw iron, brick, raw gold, raw copper, Create's raw zinc and quartz.
+
+Known gaps: rusted iron keeps its specks, but for the large cogwheel; the mineral items Taran didn't mark (magnetite,
+malachite, native copper, zinc calcine and litharge) are still drawn the old way, so beside the redrawn ones they can
+look flatter.
+
+## 80. A blast furnace, hot blast stoves and a Bessemer converter (0.53.0)
+
+Taran asked on 2026-11-30 at 01:28 UTC, "Should there be a blast furnace multiblock for making steel?", and said "Yes
+please" to a tall furnace fed ore, coke and limestone at its top, hot air from stoves and pig iron poured at its foot.
+Five cards went with it (pig iron to steel, how it is built, hot blast, unpiped top gas, the look), and this is built
+on Claude's pick for each while they wait (`blast-furnace-cards.md` in project memory, `design/blast-furnace.md` in the
+shared folder). It was built as 0.52.0, renumbered 0.53.0 when main's 0.52.0 and 0.52.1 were merged in, and has 0.52.2's redrawn
+textures merged in too.
+
+**Sections** (`BlastFurnaceSection`, `BlastFurnaceSectionBlock`, `BlastFurnaceSectionItem`, `BlastFurnaceStack`). Four
+blocks, `blast_furnace_hearth`, `_bosh`, `_stack` and `_top`, each three across with `part` (0 to 17), `facing` and
+`lit`. A part is numbered `x + 3z + 9y` from the section's lowest north-west corner as drawn facing north, the taphole
+to the north, and faced another way the whole turns about its middle column (`turn`, for blocks and for points in
+pixels). Each part's shape is its share of the section's rough boxes (eight-sided shells, the plinth, the taphole's
+arch, the bustle pipe, the top's deck, hopper and uptakes), cut per block and turned by Create's `VoxelShaper`. The item
+sets a whole section down: put on the top face of another section it sits square on it and takes its facing; anywhere
+else its middle goes where it was put and its taphole faces the placer; any block in the way stops it and is named.
+Breaking one block removes the rest (a thread-local guard keeps them from breaking each other again) and the section
+drops once, from the block's own loot table, so a drill or an explosion still leaves the item; a sneaking wrench picks
+it up whole. `BlastFurnaceStack.of` reads a furnace from its hearth up (bosh, one to four rings, top, all square and
+facing the hearth's way) into a `Furnace` record and the first `Problem` found, which goggles say on any block.
+
+**The furnace** (`BlastFurnaceBlockEntity`). Every block has one, and the hearth's core (the middle of its upper layer)
+keeps everything: the burden (four ore slots, two of coke, two of flux), the pig iron (18 ingots), air and hot blast
+piped in (1,000 mB each), top gas (1,000 mB) and slag (16). The others hand on what is asked of them by section: items
+in at the top (`Charging`, which takes only ore, coke and flux), air and hot blast in at the bosh (`BlastIn`), top gas
+out at the top (`GasOut`) and slag out at the hearth (`SlagOut`). Each tick the core smelts: the blast this tick is hot
+blast first (each mB smelting as two), then piped air, then what encased fans blowing into the bosh give (a mB a tick
+per 16 RPM), up to a tenth of an ore a tick; every mB of it burns an 800th of a coke and gives a mB of top gas, and an
+ore takes 800 mB over the ores a coke smelts (`oresPerCoke`: 2, plus 0.5 a ring past the first). An ore is charged with
+the flux it will need (one per two ores) and runs down as its recipe's pig iron, with half a slag. What stops it is a
+`Status` (incomplete, unlit, nothing to smelt, no flux, no blast, hearth full, slag full, out of coke, no air) for
+goggles. Lighting takes `mcremix:furnace_lighters` on any block once it holds coke; a shovel douses it; out of coke, or
+on the moon (`Moon.isAirless`), it goes out. The taphole pours with `MetalPour` from the runner's lip down the column in
+front of the hearth's middle, only onto something that takes molten metal and not while a redstone signal reaches the
+hearth; the slag notch lets a slag out every 10 ticks onto what stands under its trough (`SLAG_TARGET`). Top gas the
+tank can't take flares at the bleeders. Comparators read the hearth's pig iron.
+
+**One stream for every pour** (`MetalPour`). The crucible's stream is now its own class: it falls from a lip down a
+column onto the first thing in its way, which takes what it can (sand molds set down or on a depot or belt fill and
+set there; a crucible, a converter, a tank or a basin take it in), and what nothing catches spills and sets as rough
+metal. The crucible, the taphole and the converter are its `Spout`s, and a sand mold set under any of their streams
+turns its runner to the lip as it did for a crucible's.
+
+**Stoves** (`HotBlastStove`, `HotBlastStoveBlock`, `HotBlastStoveItem`, `HotBlastStoveBlockEntity`). One block,
+`hot_blast_stove`, two across and seven tall, parts numbered `x + 2z + 4y`, its core the north-west block of the plinth;
+the item puts its middle on the corner of the block it was used on nearest the click. The core holds 2,000 mB of air,
+1,000 of gas and 2,000 of hot blast. Lit, it burns up to 8 mB of gas a tick (top gas heats the bricks 0.2 °C a mB,
+hydrogen 0.4, fuel gas and ethylene 0.6) up to 1,300 °C; the bricks lose 0.02% of their heat over 20 °C a tick. Over
+900 °C it blows air through them, up to 32 mB a tick, 0.05 °C a mB, into the hot blast tank; cooler, the air waits.
+Gas coming back relights it off bricks over 600 °C. Comparators read the bricks' heat.
+
+**The converter** (`BessemerConverterBlock`, `BessemerConverterBlockEntity`, `BessemerConverterRenderer`,
+`BessemerConverterEffects`). A kinetic block: the shaft goes into the trunnion on its right as seen from in front and
+tips it as a crucible's shaft does; its wind box is the trunnion on its left. It holds 1,620 mB, takes pig iron from
+above only within 10° of upright and blows only within 30°: oxygen first, then air, then fans, up to 32 mB a tick,
+250 mB of air or 50 of oxygen turning an ingot of pig iron into steel. Tipped, it pours what rises over its mouth,
+steel first, at 15 mB a tick with `MetalPour`. Broken, what it held runs out and sets. The vessel is a partial model
+(`BESSEMER_VESSEL`) drawn tipping in its cradle, the metal glowing in its mouth, with a flame and sparks out of the
+mouth while it blows.
+
+**Fluids, fuel and gas.** `Chemical.BLAST_FURNACE_GAS` (Warm, 450 K) and `HOT_BLAST` (Searing, 1,373 K, so steel pipes
+and pumps); `MoltenMetal.PIG_IRON` (Searing, 1,423 K, an ingot and no nugget or block) and its rough metal, which mines
+back into ingots. Top gas burns Hot in a Steel Furnace (`SteelFurnaceFuels`), and let loose (`Gases.escape`) it is a
+`BlastFurnaceGasCloud`: a grey haze, 300 ticks a bucket, a damage a second (damage type
+`mcremix:blast_furnace_gas`, through armour) and slowness, flashing at a flame as fuel gas does. The recipe type
+`mcremix:blast_furnace` (`BlastFurnaceRecipe`) has seven recipes, raw iron and its block, iron ore (both), hematite,
+magnetite, bog iron and crushed raw iron; an ingot's worth counts as an ore. New tags: `mcremix:coke` (Coal Coke,
+petroleum coke) and `mcremix:blast_furnace_flux` (limestone, calcite, chalk, quicklime).
+
+**Models and textures** (`tools/gen_blast_furnace.py`, run by `gen_assets.py` after the arc furnace). A section's layer
+is drawn by its middle block, whose model reaches a block either side (the runner and notch by the hearth's front and
+west middles), and lit models glow at the tuyeres' peepholes and the taphole. Textures are painted as Create paints, a
+few shades each: pale fire brick, the arc furnace's blue-grey steel, red brick, sand, Create's industrial iron, girders
+and deck plates. It also writes the recipes, loot, tags, lang and the Ponder schematics.
+
+**JEI, Ponder and quests.** `BlastFurnaceCategory` (each ore: its blast, coke by rings, flux, slag and gas),
+`HotBlastStoveCategory` (each gas) and `BessemerConverterCategory`. `BlastFurnaceScenes`: the furnace stacked, charged,
+lit, blown and tapped; a stove on top gas; the converter filled, blown and tipped, each on the plant's floor with steel
+pipes. Four quests in Steel: The Blast Furnace (after Steel and the Crucible), Pig Iron, Hot Blast and The Bessemer
+Converter; 162 quests in all.
+
+**Review.** One round found nine things; eight are fixed. Taking a ring or top away now lets go of what is piped or
+funnelled to the furnace (the stack is read again every 10 ticks and at once when a block beside it changes, and if it
+differs the old handles are invalidated and the blocks round the bosh and top told); a redstone signal plugs a running
+taphole on the next tick; a furnace that went out says why (out of coke, or no air on the moon) until it is lit again;
+a mirrored schematic sets sections and stoves down whole and facing right; a lone top no longer swallows clicks with
+blocks it can't take; clients hear about the blast changing; a stove saves only when its bricks change; and the
+converter's JEI line fits its bar. Left as it is: pipes, funnels and comparators find the hearth by reading the stack
+each time they ask.
+
+**Tests** (`BlastFurnaceTests`, 21). Sections set down whole and stacked square, broken whole and dropped once, and
+printed mirrored; taken apart, the furnace lets go of its pipes; a broken hearth spills what it held; it works only
+stacked in order and says what is wrong; it takes and gives at the right sections; lit, it smelts ore into pig iron,
+slag and top gas; a fan blows it and it goes out when its coke is burnt; hot blast smelts twice the ore on the same
+coke, and taller furnaces more; the taphole runs onto what takes it, and a signal plugs it at once; slag runs out of the
+notch; comparators read the hearth, the stove and the converter; a stove sets down and breaks whole, heats on gas and
+blows past 900 °C, and relights off hot bricks but not once doused; the converter blows pig iron into steel and pours
+it; pig iron melts at Searing and every iron ore smelts; top gas burns in a Steel Furnace, but only Hot; and neither a
+furnace nor a stove lights on the moon. 635 of 635 plain, 642 of 642 with companions and 635 of 635 with FTB Quests.
+
+**Checked in game.** In a dev client: a two-ring furnace with a stove beside it, working by day and at night; the
+taphole running into a converter at night; the converter tipped and pouring steel into molds; the three JEI pages; and
+the three Ponder scenes.
+
+Known gaps: printed from a schematic mirrored, a converter's shaft and wind box and a hearth's slag notch end up on the
+other side from what the schematic placed beside them, and a stove loses what its core held. The five cards are still
+open.
+
+## 81. Bakelite brown on what is made with it (0.53.1)
+
+Undone in 0.53.4 (section 84): Taran found it better before, and the Bakelite sheet is black now instead.
+
+Taran on 2026-11-30 at 03:39 UTC: "Can you make items made with bakelite brown?" Built on 0.53.0.
+
+**What is made with Bakelite.** Our recipes take Bakelite for the Electrolyser, the Spark Plug and the Arc Furnace, and
+for Power Grid's two relays, potentiometer, resistor, multimeter, LV switch, LV button, MV switch, socket, device
+connector, generator commutator and empty circuit boards. The Bakelite item, the Arc Furnace's bushings, the commutator
+and the circuit boards were brown already and stay as they are (the boards' dark brown also keeps the brown parts on
+them easy to make out). Everything else on that list was black or grey, and the resistor blue; it is brown now.
+
+**The Electrolyser and the Spark Plug.** The Electrolyser's head and its terminals' collars were black from 0.26.0, when
+Taran asked for fewer red, blue and brown pixels on it. They are brown now: `BAKELITE_MOULDED` is the Bakelite item's
+own shades 3, 5 and 7 (`BAKELITE_SHADES`), one even brown with the faint mottling the black had, and `BLACK_BAKELITE` is
+gone. The Spark Plug's insulator is the head's texture, so it is brown with it. The red and blue bands, the tinned
+clamps and the hole each electrode stands in are as they were.
+
+**Power Grid's parts.** `tools/gen_bakelite.py`, which `gen_assets.py` runs after the Arc Furnace, draws each from Power
+Grid 0.6.2's own texture, kept as a palette and rows in `tools/powergrid_textures.json`, and turns only its Bakelite
+brown: `PARTS` says which pixels are Bakelite (by colour, and for the parts on a board by where they are on the sheet)
+and where each grey's lightness falls in the Bakelite item's shades, between anchors, so each pixel stays as much
+lighter or darker than its neighbours as it was, with the commonest grey near shade 5, the bushings' brown. Every other
+pixel is Power Grid's: copper pins and leads, steel shafts and casings, the meter's face and needle, the switch's lamps.
+Browned: the relays' covers, the potentiometer's body (its shaft stays steel), the resistor's body, the multimeter's
+case, the LV switch's base and lever and the LV button's cap (one texture), the MV switch's handle, the socket's
+moulding and the device connector's body; and as they stand on a circuit board, the relay's cover, the resistor, the
+potentiometer's body, the switch's body and the button's body.
+
+**In place of Power Grid's.** Forge reads a texture from the first mod that has the file (`DelegatingPackResources`),
+and `mods.toml` loads mcremix after Power Grid, so a file at Power Grid's own path in our jar would never be read. The
+brown textures are ours, under `assets/mcremix/textures/powergrid/`, and `assets/minecraft/atlases/blocks.json` adds
+each as a `single` source whose `sprite` is Power Grid's name (`powergrid:item/relay` and so on). An atlas's sources run
+in pack order, vanilla's first (its directory sources list Power Grid's textures), and a later sprite of the same name
+replaces an earlier one, so every model that names Power Grid's sprite, item, block or board component, draws ours, with
+no model overridden. `gen_assets.py` writes the whole atlas file each run, outside the folders it wipes.
+
+**Tests.** Textures only: no GameTest changed. 635 of 635 plain, 642 of 642 with companions and 635 of 635 with FTB
+Quests.
+
+**Checked in game.** In a dev client on 0.52.1, before and after (its look brought back by an empty atlas file and the old
+Electrolyser textures, then a reload): every part in the hotbar and inventory; the relays, potentiometer, resistor,
+multimeter and Spark Plug in invisible item frames beside the Bakelite item and the boards; placed, the Electrolyser, a
+Spark Plug on bricks, the LV switch and button, the MV switch and the socket; and the resistor and the potentiometer on
+a circuit board in Power Grid's Ponder scenes. The device connector was checked in the inventory only: set on its own
+with `setblock` it pops off as an item.
+
+Known gaps: a resource pack that redraws one of these Power Grid parts loses to ours unless it also redraws ours (the
+atlas names our file). The drawings are Power Grid 0.6.2's, so if Power Grid redraws a part, read it into
+`powergrid_textures.json` again.
+
+## 83. The off-roader faster, bouncier and bottom heavy (0.53.3)
+
+Taran on 2026-11-30 at 04:12 UTC: "Can you make offroaders faster, fewer flat textures, make it more bouncy, and make it
+bottom heavy so that it doesn't get stuck on it's side." The last part is read as: left on its side, or its roof, it
+rolls back onto its wheels by itself. Built on 0.52.1, with main's 0.52.2, 0.53.0 and 0.53.1 merged in; 0.53.2 (titanium
+only from mining, section 82) touches nothing here.
+
+**Faster** (`CarSpec`). The engine is the same to 1,700 rpm, where it climbs and crawls, and above it peaks a third
+higher, 820 Nm at 3,200 rpm (620 from 1,700 to 2,600 before), holding more of it towards the redline. The gearbox
+shifts up later (at full throttle at 38, 64, 94 and 122 km/h, from 32, 55, 80 and 100), which keeps each gear near
+3,300 rpm, its strongest, and the governor holds it at 40 m/s (29.2 before). On the bench: 0 to 60 km/h in 3.1 s (4.7
+before), 0 to 100 in 7.6 s (12.0), and 140 km/h after 40 s on the flat (102). The server already took up to 50 m/s
+from a driver's game, so nothing there changed.
+
+**Bouncier.** Softer springs, 30 and 26 kN/m front and rear (39 and 34), and dampers cut to about a fifth of critical
+(bump 1,500 and rebound 2,400 N·s/m below the knee, from 3,400 and 5,500). Dropped 5 m on the bench it comes back up
+0.29 m over its resting height, sinks 0.20 under, comes back up 0.14 and settles (0.20, then 0.11 and still, before).
+The bump stops and the hard stop give back no more than they did: making them springier too threw it over on landings.
+
+**Bottom heavy.** `RigidBody` keeps its centre of mass apart from its body frame's origin (`massOffset`): `pos` stays
+the origin, which the entity's position, seats, model, collision box and the server's checks all use, while it moves
+and turns about the centre of mass, which `lever` measures every push from. `CarSpec.massY` puts the centre of mass
+0.55 m under the origin (the car's middle, where the centre of mass was), 0.85 m over flat ground at rest, below the
+frame rails, as if a heavy skid plate hung low between the wheels. It leans less: 1.4° at full lock at 15 m/s on the
+bench (3.0° before).
+
+**Rolling back onto its wheels** (`CarSim`). Lowering the centre of mass alone made a tipped car worse, not better: the
+physics sees each tyre as a ball on a spring under its hub, and on its side the balls sank into the ground and the
+springs threw it about. Four changes fix that and right it:
+
+- Tipped past 63° from level, its springs and anti-roll bars give way, fading out to none at 72° (`hold`): springs lying
+  that flat would only push it sideways.
+- Past 63°, its tyres meet the ground as solid wheels: 12 points round each tyre's outer rim and 12 round its inner,
+  staggered, join the body's box in `BodyCollision`, so it lies on its tyres' sides and doesn't sink into the ground.
+- A tyre tilted against the ground reaches down only as far as a tilted cylinder would (`tyreReach`), not its full
+  radius, so a car leaning on two wheels stands at the right height.
+- The keel (`righting`, `CarSpec.keel`): tipped more than 49° from level (in full by 63°), against the ground, slower
+  than 4 m/s and rolling over slower than 1.5 rad/s, it is turned back towards its wheels as hard as its own weight hung
+  2 m under its centre of mass would turn it. It turns about the level line across its tilt, so it rolls down over its
+  lower side; on its roof, over the side it leans to. A self-righting toy works so; no real car could carry the weight.
+  Over 4 m/s, or already rolling, it is left to crash as it would.
+
+On the bench, dropped from 1.6 m at any angle (on its side either way, at 60° to 150°, on its roof, on its nose or its
+tail) it is back on its wheels in 1.05 to 3.2 s and still, having rolled up to 7 m sideways from its roof. In the dev
+client, summoned 1.5 m up on its side and on its roof, it did the same. On every hill the bench climbs it still does as
+well or better: it tops every run of steps the old one topped, sooner, and one the old one didn't; on 40 random hills of
+one-block steps it tops all 40 from a standstill and from run-ups of 14.5 and 34.5 m, where 0.53.1's car topped 38, 38
+and 37 and was thrown over the top of 5; up a staircase one up per two it rises 20.9 blocks (20.6 before); and parked
+across staircases one up per two and one up per one it stays on its wheels.
+
+**Less flat textures** (`tools/gen_car_model.py`). Every surface varies texel to texel by a share of its own lightness,
+as vanilla's and Create's do, kept quiet (`surface`): brushed steel streaks along its length on the frame, axles,
+engine and the like; rubber, polished brass and copper, chrome and the rims are finely mottled; cloth is a faint twill;
+wood has its grain along the board. The tread's blocks are sunk between grooves with lit leading edges and a sipe cut
+across the shoulders'; the sidewalls are lighter by the rim and darker toward the shoulder, with a raised rib round them
+and two arcs of raised lettering; the frame rails and bumper carry rivets, and the copper drum and brass posts a ring of
+them near each end. The awning's cloth catches the light over four brass bows, new across under it from pole to pole
+and evenly between (also under a banner), and sags a little between them, its stripes' seams sewn along their edges.
+Measured as `texstats.py` in the scratch tools measures them, the awning varies as much as vanilla's white wool (0.054 of
+its lightness, from 0.037), the tread and the frame about half as much again as before, and nothing goes darker than
+three quarters of its surface.
+
+**Fixes found on the way.**
+- The dial's fuel gauge started 46 pixels right of the speed, so "139 km/h" ran into "Fuel"; it now starts clear of the
+  widest the speed shows (`CarClient.dial`).
+- A car's turn wasn't in the data it first went out with, so for a tick a game saw it facing south, and one whose
+  driver got in at once (a `/ride` right after a `/summon`, or a player loaded into a car) drove it from facing south.
+  `readAdditionalSaveData` sets it now.
+- Let go of every key slower than 0.6 m/s, it held itself still on its brakes; faster, it crept on in gear and sped up
+  to 9 km/h. A brake held to a stop turns to reverse under 1 m/s, so letting go of it as the car stopped could leave it
+  between the two and creeping off; the bench found the old car did the same. It holds below 1.5 m/s now (`HOLD_SPEED`).
+  `itDrivesStraightAndBrakesToAStop` caught it, failing on the first run of these tests.
+
+**Tests** (`CarTests`). `droppedOnItsSideItRollsBackOntoItsWheels` and `droppedOnItsRoofItRollsBackOntoItsWheels` lift
+a car 1.6 m and turn it 90° or 180° about its length, and pass once it has lain over, then stands upright with all four
+wheels on the ground and is still.
+
+**Checked in game.** In a dev client: the look before and after, from the front and from above, and the awning's bows
+from under it; cars summoned 1.5 m up on their side and on their roof rolling back onto their wheels, and one dropped
+3.5 m bouncing; driven flat out on a straight, 40 km/h at 2 s, 99 at 8, 137 at 18 and 139 from 20 s on, with the dial
+showing three figures clear of the fuel gauge; and a car summoned facing north and got into at once, which stays facing
+north.
+
+Known gaps: on its side against a wall two blocks high it can end propped at about 54° on two wheels, where the keel
+can't lift it over the wall's top (it drives off); on a staircase too steep to climb (one up per one along) it can slew
+across it and lean to 47° before it comes back down on its wheels; righting from its roof carries it up to 7 m
+sideways, into whatever is there. The width card and the rims question are still open.
+
+## 84. Bakelite black again, and a black Bakelite sheet (0.53.4)
+
+Taran on 2026-11-30 at 05:10 UTC, after trying 0.53.1: "I'm sorry. It was better before. Can you make bakelite sheets
+black instead?" Built on 0.53.3; 0.53.2 touches nothing here.
+
+**0.53.1 undone.** Everything section 81 browned is as it was in 0.53.0. The Electrolyser's head and its terminals'
+collars are black again (`BLACK_BAKELITE`; `BAKELITE_MOULDED` is its old brown again), their two textures byte for byte
+0.53.0's, and so the Spark Plug's insulator is black too. Power Grid's relays, potentiometer, resistor, multimeter,
+switches, socket and device connector, on their own and on a circuit board, are Power Grid's own drawings again:
+`tools/gen_bakelite.py`, its 14 textures under `textures/powergrid`, their entries in `tools/powergrid_textures.json`
+and `assets/minecraft/atlases/blocks.json` are gone.
+
+**A black sheet.** The Bakelite item is Create's sheet drawn in `BLACK_BAKELITE_SHADES`, the warm black of the
+Electrolyser's head: `#121010` along its shadowed edges, `#3A3431` on its face and a glossy `#7C736E` where the light
+catches its rim. Its mean lightness is 44, between vanilla's coal (35) and netherite ingot (59), so it reads as black
+without losing its shape in a slot. `BAKELITE_SHADES`, the old brown, now only draws the Arc Furnace's bushings, which
+stay as they were.
+
+**Tests.** Textures only: no GameTest changed. 637 of 637 plain, 644 of 644 with companions and 637 of 637 with FTB
+Quests; with 0.53.2 merged in, as the shared source holds it, 638 of 638, 645 of 645 and 638 of 638.
+
+**Checked in game.** In a dev client: the black sheet in the inventory beside the Electrolyser and the Spark Plug, black
+as in 0.53.0, and Power Grid's parts and circuit boards in their own colours; and in an item frame beside the relay,
+potentiometer, resistor, multimeter and two circuit boards. The client's log has no missing texture.
+
+Known gaps: the Arc Furnace's Bakelite bushings are still brown.

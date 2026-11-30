@@ -70,6 +70,8 @@ public final class SteelFurnaceFuels {
 
 	public static final List<Fuel> FUELS = List.of(
 		new Fuel(Chemical.WOOD_SPIRIT::fluid, 1, HeatLevel.HOT),
+		// a blast furnace's top gas (0.53.0): lean, a quarter carbon monoxide
+		new Fuel(Chemical.BLAST_FURNACE_GAS::fluid, 1, HeatLevel.HOT),
 		new Fuel(Chemical.ETHANOL::fluid, 1, HeatLevel.SEARING),
 		new Fuel(Chemical.COAL_TAR::fluid, 2, HeatLevel.SEARING),
 		// coal tar's and wood spirit's cuts: benzol, as early cars burned it, acetone, and creosote

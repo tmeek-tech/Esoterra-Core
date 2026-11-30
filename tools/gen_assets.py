@@ -163,12 +163,13 @@ PALETTES = {
     'weathered_copper': ((0x6B, 0xA0, 0x7E), (0x4B, 0x76, 0x5D), (0x8D, 0xBE, 0x9C), (0xA4, 0x7A, 0x5E)),
     'oxidized_copper': ((0x52, 0xA3, 0x8B), (0x37, 0x78, 0x66), (0x76, 0xC4, 0xAB), (0x3F, 0x8E, 0x77)),
     'iron': ((0xC4, 0xC4, 0xC4), (0x86, 0x86, 0x86), (0xE6, 0xE6, 0xE6), None),
-    'exposed_iron': ((0xB5, 0xA9, 0x9E), (0x80, 0x76, 0x6E), (0xD6, 0xCD, 0xC4), (0xA8, 0x5E, 0x34)),
-    'weathered_iron': ((0xA3, 0x6E, 0x4C), (0x72, 0x48, 0x2E), (0xC4, 0x8E, 0x66), (0x8A, 0x8A, 0x86)),
+    # exposed and weathered iron, and exposed steel, are drawn clean and rusted in patches (RUST_PATCHES)
+    'exposed_iron': ((0xB5, 0xA9, 0x9E), (0x80, 0x76, 0x6E), (0xD6, 0xCD, 0xC4), None),
+    'weathered_iron': ((0xA3, 0x6E, 0x4C), (0x72, 0x48, 0x2E), (0xC4, 0x8E, 0x66), None),
     'rusted_iron': ((0x8C, 0x4B, 0x27), (0x5C, 0x2D, 0x15), (0xB2, 0x68, 0x3A), (0xC2, 0x6A, 0x2C)),
     # steel is a dark gunmetal grey, as Create's girders and industrial iron are, and rusts a deeper brown
     'steel': ((0x52, 0x53, 0x57), (0x33, 0x33, 0x38), (0x7C, 0x7A, 0x7B), None),
-    'exposed_steel': ((0x5E, 0x56, 0x52), (0x3A, 0x34, 0x32), (0x84, 0x7A, 0x74), (0x8E, 0x4C, 0x2A)),
+    'exposed_steel': ((0x5E, 0x56, 0x52), (0x3A, 0x34, 0x32), (0x84, 0x7A, 0x74), None),
     'weathered_steel': ((0x7A, 0x4E, 0x36), (0x50, 0x32, 0x22), (0x9A, 0x6A, 0x4A), (0x52, 0x53, 0x57)),
     'rusted_steel': ((0x76, 0x3E, 0x22), (0x4A, 0x24, 0x12), (0x9A, 0x58, 0x32), (0xB0, 0x60, 0x2A)),
     # aluminium is paler than iron and a little blue, and never weathers
@@ -199,13 +200,125 @@ def mix(a, b, t):
     return tuple(clamp(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
+# ------------------------------------------------------------------------------------------------ rust
+
+# How rust lies on iron and steel since 0.52.2. Taran marked every exposed iron, weathered iron and exposed steel
+# texture, and the rusted iron large cogwheel, as not fitting modern Minecraft: their rust was single pixels strewn at
+# random, salt and pepper. Those looks are now drawn clean, and rust_patches lays their rust on afterwards in patches a
+# few pixels across, as vanilla's copper weathers, gathered where water sits: in crevices and seams, round rivets and
+# along a part's edges. A patch keeps the lightness of what it covers, so the drawing under it stays. Each look gives
+# the colours of its patches (base, dark, light, as a palette), the share of the metal they cover, how strongly they
+# seek crevices (on weathered iron the patches are the bare iron left in the rust, which crevices hold least) and how
+# light a patch is against what it covers. Rusted iron keeps its specks, but on the large cogwheel, which Taran marked:
+# its brighter flakes of rust lie in patches too, as 'rusted_iron_large_cogwheel'.
+RUST_PATCHES = {
+    'exposed_iron': {'colours': ((0xC0, 0x7C, 0x50), (0x96, 0x5C, 0x3C), (0xDC, 0xA0, 0x74)), 'cover': 0.16,
+                     'seek': 1.0, 'light': 0.86},
+    'weathered_iron': {'colours': ((0xB5, 0xA9, 0x9E), (0x80, 0x76, 0x6E), (0xD6, 0xCD, 0xC4)), 'cover': 0.28,
+                       'seek': -0.5, 'light': 1.04},
+    'exposed_steel': {'colours': ((0x7A, 0x4E, 0x36), (0x50, 0x32, 0x22), (0x9A, 0x6A, 0x4A)), 'cover': 0.16,
+                      'seek': 1.0, 'light': 1.08},
+    'rusted_iron_large_cogwheel': {'colours': ((0xC2, 0x6A, 0x2C), (0x8E, 0x48, 0x1E), (0xD8, 0x86, 0x44)),
+                                   'cover': 0.2, 'seek': 1.0, 'light': 1.08, 'body': 'rusted_iron'},
+}
+
+
+def luma(c):
+    return .299 * c[0] + .587 * c[1] + .114 * c[2]
+
+
+def periodic_noise(w, h, rnd, cells):
+    """Smooth value noise over a w by h texture, the same at opposite edges so a texture that tiles joins up: one
+    octave for each (pixels across a cell, weight) in cells."""
+    out = [[0.0] * w for _ in range(h)]
+    for cell, weight in cells:
+        nx, ny = max(1, round(w / cell)), max(1, round(h / cell))
+        grid = [[rnd.random() for _ in range(nx)] for _ in range(ny)]
+        for y in range(h):
+            gy = (y + .5) * ny / h - .5
+            y0 = math.floor(gy)
+            fy = (gy - y0) ** 2 * (3 - 2 * (gy - y0))
+            for x in range(w):
+                gx = (x + .5) * nx / w - .5
+                x0 = math.floor(gx)
+                fx = (gx - x0) ** 2 * (3 - 2 * (gx - x0))
+                row0, row1 = grid[y0 % ny], grid[(y0 + 1) % ny]
+                top = row0[x0 % nx] * (1 - fx) + row0[(x0 + 1) % nx] * fx
+                bottom = row1[x0 % nx] * (1 - fx) + row1[(x0 + 1) % nx] * fx
+                out[y][x] += weight * (top * (1 - fy) + bottom * fy)
+    return out
+
+
+def palette_place(palette, c):
+    """How far along a palette, from its dark (0) through its base to its light (1), colour c's lightness is."""
+    base, dark, light = palette[:3]
+    lc, ld, lb, ll = luma(c), luma(dark), luma(base), luma(light)
+    if lc <= ld:
+        return 0.0
+    if lc <= lb:
+        return 0.5 * (lc - ld) / (lb - ld)
+    return min(1.0, 0.5 + 0.5 * (lc - lb) / (ll - lb))
+
+
+def rust_patches(img, look, seed, metal=None, cover=None):
+    """img with its look's rust laid on in patches (RUST_PATCHES), over the pixels `metal` says are metal (all it
+    draws, if None), and returned; a look that does not rust comes back as it was. Noise a few pixels across, nudged
+    toward crevices and edges (pixels darker than those round them, and those beside what is not metal), is cut at the
+    share of the metal the look covers (or `cover`). A patch is strong in its middle and faint at its rim, takes the
+    patch colour at the place along the look's palette of the pixel it covers, at that pixel's own lightness, and has
+    no lone pixels: one with no patch beside it goes, and a gap with patch on three sides fills."""
+    if look not in RUST_PATCHES:
+        return img
+    spec = RUST_PATCHES[look]
+    body = PALETTES[spec.get('body', look)]
+    px = img.load()
+    w, h = img.size
+    cells = {(x, y) for y in range(h) for x in range(w) if px[x, y][3] and (metal is None or metal(x, y))}
+    if not cells:
+        return img
+    rnd = random.Random(seed * 7919 + 4513)
+    noise = periodic_noise(w, h, rnd, ((4, 0.7), (2, 0.3)))
+    sides = ((1, 0), (-1, 0), (0, 1), (0, -1))
+    value = {}
+    for (x, y) in cells:
+        own = luma(px[x, y])
+        around = [luma(px[x + dx, y + dy]) for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                  if (dx or dy) and (x + dx, y + dy) in cells]
+        crevice = 0.0
+        if around:
+            m = sum(around) / len(around)
+            crevice = max(-1.0, min(1.0, (m - own) / max(20.0, m) * 4))
+        edge = sum(1 for dx, dy in sides if 0 <= x + dx < w and 0 <= y + dy < h and (x + dx, y + dy) not in cells)
+        value[(x, y)] = noise[y][x] + spec['seek'] * (0.12 * crevice + 0.05 * min(edge, 2))
+    ordered = sorted(value.values())
+    cut = ordered[min(len(ordered) - 1, int(len(ordered) * (1 - (cover if cover is not None else spec['cover']))))]
+    span = (ordered[-1] - cut) or 1.0
+    strength = {c: (0.8 if v - cut > 0.25 * span else 0.45) for c, v in value.items() if v > cut}
+    for (x, y) in list(strength):
+        if not any((x + dx, y + dy) in strength for dx, dy in sides):
+            del strength[(x, y)]
+    for (x, y) in cells - set(strength):
+        if sum((x + dx, y + dy) in strength for dx, dy in sides) >= 3:
+            strength[(x, y)] = 0.45
+    for (x, y), s in strength.items():
+        col = px[x, y]
+        target = ramp(spec['colours'], palette_place(body, col[:3]))
+        k = luma(col) * spec['light'] / max(1.0, luma(target))
+        target = tuple(clamp(v * k + .5) for v in target)
+        px[x, y] = mix(col[:3], target, s) + (col[3],)
+    return img
+
+
 def material_texture(stage, mask_name, seed):
     """Paints a texture over the opaque area of a UV mask: grain for wood, brushed streaks for metal,
-    darker rims at region edges, specks of the next weathering stage. Polished titanium's streaks and catch-lights
-    are brighter."""
+    darker rims at region edges, specks of the next weathering stage, or for iron and steel patches of rust
+    (rust_patches). Polished titanium's streaks and catch-lights are brighter."""
     rows = MASKS[mask_name]
     h, w = len(rows), len(rows[0])
     base, dark, light, speck = PALETTES[stage]
+    look = 'rusted_iron_large_cogwheel' if (stage, mask_name) == ('rusted_iron', 'large_cogwheel') else stage
+    if look in RUST_PATCHES:
+        speck = None
     rnd = random.Random(seed)
     img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     wood = stage in WOODS
@@ -231,16 +344,18 @@ def material_texture(stage, mask_name, seed):
             if speck and rnd.random() < 0.13:
                 col = mix(col, speck, 0.7)
             img.putpixel((x, y), col + (255,))
-    return img
+    return rust_patches(img, look, seed, inside)
 
 
-def casing_texture(stage, seed, hole=False, edges='tblr', notches=None):
+def casing_texture(stage, seed, hole=False, edges='tblr', notches=None, rust=True):
     """Gearbox casing: a bevelled frame of the material around a sunken panel. Metal frames are riveted at the
     corners around a darker plate; wood is a dark board frame around upright planks. The side texture (hole=True)
     adds the bushing a shaft comes out of. edges names the sides that have a frame (top, bottom, left, right): a
     chain drive's faces leave the frame off where they run on into the next face or the next drive. notches, for a
     connected texture, names the inner corners ('tl', 'tr', 'bl', 'br') that get a corner of frame where the panel runs
-    on past both sides but not across the diagonal; a connected texture also only rivets corners that have frame."""
+    on past both sides but not across the diagonal; a connected texture also only rivets corners that have frame.
+    Iron and steel rust in patches over frame and panel (rust_patches) unless rust is off, and the bushing goes on
+    over them."""
     base, dark, light, speck = PALETTES[stage]
     rnd = random.Random(seed)
     wood = stage in WOODS
@@ -298,6 +413,8 @@ def casing_texture(stage, seed, hole=False, edges='tblr', notches=None):
                 if notches is None or framed:
                     col = mix(dark, (0, 0, 0), 0.3)  # rivets
             img.putpixel((x, y), col + (255,))
+    if rust:
+        rust_patches(img, stage, seed)
     if hole:
         bushing(img, stage)
     return img
@@ -664,7 +781,11 @@ STEEL_SHADES = hexes(0x1A1B21, 0x25262D, 0x33343B, 0x44454C, 0x57585F, 0x6D6E74,
 ALUMINIUM_SHADES = hexes(0x4C5560, 0x66707C, 0x8792A0, 0xA3AEBA, 0xBCC5CF, 0xD3DAE2, 0xE6EBF0, 0xF4F7FA, 0xFFFFFF)
 TITANIUM_SHADES = hexes(0x3A3538, 0x4E494B, 0x645F60, 0x7C7776, 0x96918F, 0xB0ACA9, 0xCAC6C2, 0xE2DED9, 0xF6F4F1)
 PVC_SHADES = hexes(0x80848A, 0x9EA2A8, 0xB8BCC0, 0xCCCFD2, 0xDCDEE0, 0xE8EAEB, 0xF2F3F3, 0xF7F7F8, 0xFCFCFC)
+# brown Bakelite, as the Arc Furnace's bushings are drawn (gen_arc_furnace)
 BAKELITE_SHADES = hexes(0x1E0C06, 0x2C1209, 0x401A0C, 0x562410, 0x6C2E14, 0x823A1A, 0x9C4C24, 0xC07848, 0xE8B488)
+# the Bakelite sheet is black (Taran, 2026-11-30: "Can you make bakelite sheets black instead?"), the warm black of the
+# Electrolyser's head (BLACK_BAKELITE) with a glossy light along its edge, about as dark as vanilla's coal and netherite
+BLACK_BAKELITE_SHADES = hexes(0x121010, 0x181514, 0x1E1A19, 0x241F1E, 0x2A2523, 0x312B29, 0x3A3431, 0x4E4744, 0x7C736E)
 BLISTER_STEEL_SHADES = hexes(0x222226, 0x2E2E33, 0x3E3E43, 0x505055, 0x646469, 0x7A7A7F, 0x929297, 0xB0B0B4, 0xD0D0D2)
 
 
@@ -690,48 +811,24 @@ def create_item_texture(shape, shades, seed=None, blisters=False):
 
 # steel, as the Carbon Electrode's stub is drawn: outline, light, top, front, shadow
 STEEL_ITEM = ((0x18, 0x19, 0x1C), (0xAE, 0xAC, 0xAE), (0x7A, 0x79, 0x7C), (0x5A, 0x5A, 0x5E), (0x3E, 0x3E, 0x43))
-# unfired clay, from the clay ball's colours: outline, light, top, front, shadow
-CLAY_ITEM = ((0x37, 0x39, 0x44), (0xC4, 0xCA, 0xDA), (0xA1, 0xA7, 0xB1), (0x8A, 0x90, 0x9E), (0x66, 0x6E, 0x80))
+# unfired clay: the clay ball's own colour
+CLAY = (0x73, 0x7A, 0x8B)
 
 
-def cementation_pack_texture(seed, coke=(0x24, 0x24, 0x28), iron=(0xC8, 0xC8, 0xCC)):
-    """Iron bars packed in coal coke in a box of clay, its lid pressed down and sealed: seen like an ingot, from the
-    front and above, with coke and the ends of the bars showing at the seam and thumb marks in the clay on top. The
-    bronze mix (gen_metals) is drawn the same, copper and tin at its seam."""
-    rnd = random.Random(seed)
-    outline, light, top, front, shadow = CLAY_ITEM
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    rows = {4: (4, 12, 't'), 5: (3, 13, 't'), 6: (2, 13, 't'), 12: (2, 13, 's')}
-    rows.update({y: (2, 13, 'f') for y in range(7, 12)})
-    shade = {'t': top, 'f': front, 's': shadow}
-    for y, (x0, x1, kind) in rows.items():
-        for x in range(x0, x1 + 1):
-            t = rnd.uniform(-0.08, 0.08)
-            col = mix(shade[kind], light, t) if t > 0 else mix(shade[kind], shadow, -t)
-            if kind == 't' and (x == x0 or y == min(rows)):
-                col = mix(col, light, 0.6)
-            if kind != 't' and x == x1:
-                col = mix(col, shadow, 0.5)
-            img.putpixel((x, y), col + (255,))
-    # clay smoothed by hand: blue-grey streaks, as on a clay ball
-    for _ in range(7):
-        x, y = rnd.randint(3, 12), rnd.randint(9, 11)
-        img.putpixel((x, y), mix(img.getpixel((x, y))[:3], (0x5E, 0x6C, 0x8D), 0.5) + (255,))
-    for x in range(2, 14):
-        img.putpixel((x, 8), mix(front, outline, 0.55) + (255,))
-    for x, col in ((3, coke), (4, iron), (6, coke), (7, coke), (9, iron), (11, coke), (12, iron)):
-        img.putpixel((x, 8), col + (255,))
-    for x in (4, 9, 12):
-        img.putpixel((x, 9), mix(iron, shadow, 0.5) + (255,))
-    for x, y in ((6, 5), (9, 5)):
-        img.putpixel((x, y), mix(top, shadow, 0.45) + (255,))
-        img.putpixel((x + 1, y), mix(top, light, 0.3) + (255,))
-    shape_px = {(x, y) for y, (x0, x1, kind) in rows.items() for x in range(x0, x1 + 1)}
-    for y in range(3, 14):
-        for x in range(16):
-            if (x, y) not in shape_px and any((x + dx, y + dy) in shape_px
-                                              for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                img.putpixel((x, y), outline + (255,))
+def cementation_pack_texture(coke=(0x24, 0x24, 0x28), iron=(0xC8, 0xC8, 0xCC)):
+    """Iron bars packed in coal coke in a box of clay, its lid pressed down and sealed: vanilla's brick in unfired clay
+    (0.52.2: Taran marked the old flat drawing), the seam where the lid meets the box along its lit top edge, with coke
+    and the ends of the bars showing in it. The bronze mix (gen_metals) is drawn the same, copper and tin at its
+    seam."""
+    import gen_colours
+    brick = gen_colours.texture('minecraft:item/brick')
+    img = gen_colours.restyle(brick, CLAY)
+    src, px = brick.load(), img.load()
+    lit = max(luma(src[x, y]) for y in range(16) for x in range(16) if src[x, y][3])
+    seam = sorted((x, y) for y in range(16) for x in range(16) if src[x, y][3] and luma(src[x, y]) >= lit - 1)
+    for i, (x, y) in enumerate(seam):
+        gap = mix(px[x, y][:3], (0, 0, 0), 0.35)
+        px[x, y] = (gap if x < 5 else (coke, gap, iron, gap)[i % 4]) + (255,)
     return img
 
 
@@ -1144,7 +1241,7 @@ def gen_textures():
     for shape in ('ingot', 'nugget', 'sheet'):
         save_png(create_item_texture(shape, STEEL_SHADES), asset('textures', 'item', f'steel_{shape}.png'))
         save_png(create_item_texture(shape, ALUMINIUM_SHADES), asset('textures', 'item', f'aluminium_{shape}.png'))
-    save_png(create_item_texture('sheet', BAKELITE_SHADES), asset('textures', 'item', 'bakelite.png'))
+    save_png(create_item_texture('sheet', BLACK_BAKELITE_SHADES), asset('textures', 'item', 'bakelite.png'))
     save_png(lump_texture(1245, (0x5A, 0x22, 0x12), (0xC4, 0x6A, 0x3C), accent=(0xE8, 0xC8, 0x9C), accent_chance=0.1),
              asset('textures', 'item', 'bauxite.png'))
     save_png(powder_texture(1246, (0x8C, 0x94, 0xA0), (0xD4, 0xD8, 0xDE), (0xFA, 0xFC, 0xFF), clumps=0.12),
@@ -1153,7 +1250,7 @@ def gen_textures():
              asset('textures', 'item', 'alumina.png'))
     save_png(create_item_texture('ingot', BLISTER_STEEL_SHADES, 27, blisters=True),
              asset('textures', 'item', 'blister_steel.png'))
-    save_png(cementation_pack_texture(28), asset('textures', 'item', 'cementation_pack.png'))
+    save_png(cementation_pack_texture(), asset('textures', 'item', 'cementation_pack.png'))
 
 
 # ------------------------------------------------------------------------------------------------ models
@@ -3645,7 +3742,9 @@ RUST_STAGES = ['exposed', 'weathered', 'rusted']
 MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zinc', 'hot'), ('brass', 'searing'),
           ('steel', 'blazing'), ('netherite', 'blazing'), ('aluminium', 'hot'),
           # tin and lead (0.45.0, gen_metals), what they make, and their alloy solder
-          ('tin', 'warm'), ('lead', 'warm'), ('bronze', 'searing'), ('solder', 'warm')]
+          ('tin', 'warm'), ('lead', 'warm'), ('bronze', 'searing'), ('solder', 'warm'),
+          # the blast furnace's pig iron (0.53.0, gen_blast_furnace): it melts well under iron
+          ('pig_iron', 'searing')]
 # Create's blocks that hold or carry fluid: copper, so rated Hot
 CREATE_FLUID_BLOCKS = ['create:fluid_pipe', 'create:encased_fluid_pipe', 'create:glass_fluid_pipe',
                        'create:mechanical_pump', 'create:smart_fluid_pipe', 'create:fluid_valve', 'create:fluid_tank',
@@ -3897,11 +3996,12 @@ def recolour(name, material, seed, greys=True):
     to the same place along the material's palette, and the shadows in the pipe ends darken its dark. Window glass,
     black and anything else stays as it is, and so does the pump's grey cog in weathered copper; in the other metals
     the cog is the metal's own, darker, unless `greys` is off (the electric pump's grey motor). A palette's specks
-    (rust on iron) dot it."""
+    (patina on copper) dot it; iron and steel rust in patches over the metal (rust_patches)."""
     rows = create_texture(name)
     rnd = random.Random(seed)
     img = Image.new('RGBA', (len(rows[0]), len(rows)), (0, 0, 0, 0))
     palette = PALETTES[material]
+    metal = set()
     for y, row in enumerate(rows):
         for x, px in enumerate(row):
             rgb, a = px[:3], px[3]
@@ -3913,6 +4013,7 @@ def recolour(name, material, seed, greys=True):
                 if palette[3] and rnd.random() < 0.1:
                     c = mix(c, palette[3], 0.6)
                 col = c + (255,)
+                metal.add((x, y))
             elif a and rgb in COPPER_SHADOWS:
                 k = COPPER_SHADOWS.index(rgb)
                 col = mix((0, 0, 0), palette[1], (0.82, 0.6, 0.4)[k]) + (255,)
@@ -3921,15 +4022,16 @@ def recolour(name, material, seed, greys=True):
                 t = (sum(rgb) / 3 - 90) / 90
                 col = mix(mix((0, 0, 0), palette[1], 0.7), mix(palette[1], palette[0], 0.5), max(0.0, min(1.0, t))) \
                     + (255,)
+                metal.add((x, y))
             img.putpixel((x, y), col)
-    return img
+    return rust_patches(img, material, seed, lambda x, y: (x, y) in metal)
 
 
 def bracket_texture(kind, stage, seed):
     """Create's bracket ('bracket') or its plate ('bracket_plate') in a wood, a metal or a weathering stage: each shade of
     the wood in Create's wooden bracket, or of the metal in its metal one, moves to the same place along the material's
-    palette; the bolts on wooden brackets, and the black of the hole, stay as they are. Wood gets a little grain and
-    weathered metal its specks."""
+    palette; the bolts on wooden brackets, and the black of the hole, stay as they are. Wood gets a little grain,
+    weathered copper its specks and iron and steel their patches of rust (rust_patches)."""
     wood = stage in WOODS
     rows = create_texture(f'{kind}_{"wooden" if wood else "metal"}')
     palette = PALETTES[stage]
@@ -3953,7 +4055,7 @@ def bracket_texture(kind, stage, seed):
                     c = mix(c, palette[3], 0.6)
                 col = c + (255,)
             img.putpixel((x, y), col)
-    return img
+    return rust_patches(img, stage, seed, lambda x, y: rows[y][x][3] and is_material(rows[y][x][:3]))
 
 
 # polished brass, darkest to brightest, which brass shafts, cogs, gearboxes, chain drives and brackets are drawn in:
@@ -4094,30 +4196,30 @@ ROUGH_METAL = {
     'bronze': PALETTES['bronze'][:3],
     # solder, two parts tin to one of lead, is a little duller than tin
     'solder': ((0xA6, 0xAB, 0xB0), (0x70, 0x75, 0x7C), (0xD0, 0xD4, 0xD7)),
+    # pig iron, a darker and warmer grey than iron, as a cast pig is
+    'pig_iron': ((0x8C, 0x86, 0x80), (0x5A, 0x55, 0x50), (0xBE, 0xB6, 0xAE)),
 }
 
 
-def metal_block_texture(metal, seed):
-    """Block of Steel (or of Aluminium, or Titanium): two forged plates one above the other, brushed across, each lit
-    along its top and left edges and shadowed along the others. Polished titanium has a sheen across each plate."""
-    palette = PALETTES[metal]
-    rnd = random.Random(seed)
-    streak = [rnd.uniform(-0.1, 0.1) for _ in range(16)]
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            gleam = 0.3 * math.exp(-((x + y % 8 * 2 - 9) / 2.4) ** 2) if metal == 'titanium' else 0
-            col = ramp(palette, 0.55 + streak[y] + rnd.uniform(-0.05, 0.05) + gleam)
-            if y % 8 == 0 or x == 0:
-                col = mix(col, palette[2], 0.45)
-            elif y % 8 == 7 or x == 15:
-                col = mix(col, palette[1], 0.6)
-            elif x in (2, 13) and y % 8 == 3:
-                col = mix(col, palette[2], 0.7)  # a rivet head, lit
-            elif x in (2, 13) and y % 8 == 4:
-                col = mix(col, palette[1], 0.7)  # and its shadow
-            img.putpixel((x, y), col + (255,))
-    return img
+# Each metal's block is a vanilla or Create storage block's drawing in the metal's colours (0.52.2: Taran marked all six,
+# which had been one drawing of two riveted plates), a different one each so no two look alike: steel takes vanilla
+# iron's bands, aluminium gold's bevel and shine, tin copper's riveted plate, bronze cut copper's four tiles, lead
+# netherite's frame (its purple flecks left out) and titanium Create's brass block. (drawing, how much of its hue
+# varies with it, None for as much as the metal's own colour allows, and its contrast: dark steel's bands and
+# titanium's frame a little softer, so neither goes near black)
+METAL_BLOCK_DRAWINGS = {'steel': ('minecraft:block/iron_block', None, 0.8),
+                        'aluminium': ('minecraft:block/gold_block', None, 1.0),
+                        'tin': ('minecraft:block/copper_block', None, 1.0),
+                        'bronze': ('minecraft:block/cut_copper', None, 1.0),
+                        'lead': ('minecraft:block/netherite_block', 0.2, 1.0),
+                        'titanium': ('create:block/brass_block', None, 0.85)}
+
+
+def metal_block_texture(metal):
+    """Block of a metal: its drawing (METAL_BLOCK_DRAWINGS) in the metal's colour, its shading as drawn."""
+    import gen_colours
+    drawing, hue, contrast = METAL_BLOCK_DRAWINGS[metal]
+    return gen_colours.restyle(gen_colours.texture(drawing), PALETTES[metal][0], contrast, hue)
 
 
 # a model drawn facing down, turned to each facing: x 90 turns its base to the south, then y turns it round
@@ -4236,8 +4338,9 @@ def heat_sink_lang():
 
 # red mud fired into bricks is vanilla's mud bricks tinted red: the models draw vanilla's own mud brick texture with a
 # tint on every face, which McRemixClient.RED_MUD_TINT gives (multiplied in, as grass is coloured), so a resource
-# pack's mud bricks come out red too. The brick item is in the same colours: outline, light, top, front, shadow
-RED_MUD_BRICK_ITEM = ((0x2E, 0x14, 0x0E), (0xA6, 0x52, 0x38), (0x8A, 0x40, 0x2A), (0x78, 0x36, 0x24), (0x52, 0x26, 0x1A))
+# pack's mud bricks come out red too. The brick item is vanilla's in the block's colour: vanilla's mud bricks under
+# that tint, on average
+RED_MUD_BRICK = (0x79, 0x36, 0x25)
 
 
 def tint_face(f, uv=None, cull=None):
@@ -4367,7 +4470,10 @@ def gen_red_mud_bricks():
     made as vanilla's bricks' are, and drawn as vanilla's mud bricks in red."""
     save_png(mud_ball_texture(1281, (0x3C, 0x14, 0x0C), (0x86, 0x32, 0x1C), (0xBC, 0x58, 0x36), (0xF0, 0xB0, 0x90)),
              asset('textures', 'item', 'red_mud.png'))
-    save_png(metal_item_texture('ingot', 1282, *RED_MUD_BRICK_ITEM), asset('textures', 'item', 'red_mud_brick.png'))
+    # the brick is vanilla's in the block's colour (0.52.2: Taran marked the old one, an ingot's shape)
+    import gen_colours
+    save_png(gen_colours.restyle(gen_colours.texture('minecraft:item/brick'), RED_MUD_BRICK),
+             asset('textures', 'item', 'red_mud_brick.png'))
     for name in ('red_mud', 'red_mud_brick'):
         write_json(asset('models', 'item', name + '.json'),
                    {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
@@ -4604,6 +4710,9 @@ CHEMICALS = {
     'liquid_oxygen': ((0x5C, 0x8E, 0xD0), (0x96, 0xBE, 0xEE), (0xDC, 0xEE, 0xFF), 160),
     # the off-roader (0.48.0, gen_car.py): latex, milky white with the faintest cream in it
     'latex': ((0xC8, 0xC2, 0xB0), (0xF2, 0xEE, 0xE2), (0xFF, 0xFF, 0xFA), 255),
+    # the blast furnace (0.53.0, gen_blast_furnace): its top gas a faint grey, hot blast a faint warm white
+    'blast_furnace_gas': ((0xA8, 0xA6, 0xA0), (0xD6, 0xD4, 0xCE), (0xF2, 0xF0, 0xEC), 60),
+    'hot_blast': ((0xE0, 0xC8, 0xAE), (0xF6, 0xE4, 0xCE), (0xFF, 0xF8, 0xEE), 60),
     # the rocket's upgrades (0.54.0, gen_rocket.py): hydrogen squeezed and liquefied, water-clear with a breath of blue;
     # helium-3 roasted out of the moon's dust, the faintest warm white
     'hot_compressed_hydrogen': ((0xE4, 0xDC, 0xD6), (0xF2, 0xEE, 0xEA), (0xFF, 0xFC, 0xF8), 70),
@@ -4616,7 +4725,8 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'titanium_tetrachloride', 'carbon_dioxide', 'sour_gas', 'fuel_gas', 'air', 'hot_compressed_air',
          'compressed_air', 'nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'oxygen', 'argon', 'ammonia',
          'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon', 'hot_compressed_oxygen',
-         'compressed_oxygen', 'hot_compressed_hydrogen', 'compressed_hydrogen', 'helium_3'}
+         'compressed_oxygen', 'blast_furnace_gas', 'hot_blast', 'hot_compressed_hydrogen', 'compressed_hydrogen',
+         'helium_3'}
 
 
 def liquid_frame(size, phase, waves, palette, shift=0):
@@ -4818,8 +4928,8 @@ def gen_fluid_textures():
     write_json(asset('textures', 'block', 'molten_metal_flow.png.mcmeta'), {'animation': {'frametime': 3}})
     for n, (m, _) in enumerate(MOLTEN):
         save_png(rough_metal_texture(m, 1210 + n), asset('textures', 'block', f'rough_{m}.png'))
-    save_png(metal_block_texture('steel', 1220), asset('textures', 'block', 'steel_block.png'))
-    save_png(metal_block_texture('aluminium', 1221), asset('textures', 'block', 'aluminium_block.png'))
+    save_png(metal_block_texture('steel'), asset('textures', 'block', 'steel_block.png'))
+    save_png(metal_block_texture('aluminium'), asset('textures', 'block', 'aluminium_block.png'))
 
     fired = ((0xB0, 0x6A, 0x48), (0x7E, 0x46, 0x2E), (0xCA, 0x86, 0x60))
     inside = ((0x3E, 0x32, 0x2E), (0x24, 0x1C, 0x1A), (0x5C, 0x4A, 0x42))
@@ -5174,12 +5284,14 @@ METAL_FORMS = {
     'bronze': {'nugget': True, 'sheet': False, 'raw': False},
     # solder is cast into bars, and has no nugget or block
     'solder': {'nugget': False, 'sheet': False, 'raw': False, 'block': False},
+    # pig iron is cast into pigs, and has no nugget or block
+    'pig_iron': {'nugget': False, 'sheet': False, 'raw': False, 'block': False},
 }
 # patterns pressed into sand for a mold: anything ingot-shaped, brick included, or block-shaped
 INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:copper_ingot', 'create:zinc_ingot',
                   'create:brass_ingot', 'mcremix:steel_ingot', 'minecraft:netherite_ingot', 'minecraft:brick',
                   'mcremix:aluminium_ingot', 'mcremix:tin_ingot', 'mcremix:lead_ingot', 'mcremix:bronze_ingot',
-                  'mcremix:solder_bar']
+                  'mcremix:solder_bar', 'mcremix:pig_iron']
 BLOCK_PATTERNS = ['minecraft:iron_block', 'minecraft:gold_block', 'minecraft:copper_block', 'create:zinc_block',
                   'create:brass_block', 'mcremix:steel_block', 'minecraft:netherite_block', 'minecraft:bricks',
                   'mcremix:aluminium_block', 'mcremix:tin_block', 'mcremix:lead_block', 'mcremix:bronze_block']
@@ -6116,27 +6228,37 @@ def pvc_block_texture(seed, fitting=False):
     return img
 
 
-def pvc_pipe_item_texture(seed):
-    """A length of white pipe bent through a right angle, a collar at each end, lit from the upper left."""
-    edge, dark, base, light = PVC
-    rnd = random.Random(seed)
+def pvc_pipe_item_texture():
+    """A length of white pipe lying on the diagonal, as vanilla draws its rods (0.52.2: Taran marked the old bent one):
+    round, lit along its upper left, its socket end a little wider at the bottom left and its open end at the top right
+    showing the bore, outlined in grey as vanilla's white items are."""
+    outline_grey, shadow, mid, light, shine = (0x84, 0x88, 0x8E), (0xBA, 0xBE, 0xC4), (0xDC, 0xDE, 0xE0), \
+        (0xF0, 0xF1, 0xF0), (0xFF, 0xFF, 0xFF)
+    bore = ((0x50, 0x54, 0x5C), (0x6E, 0x72, 0x7A))
+    ax, ay, length, r = 3.0, 13.0, 9 * math.sqrt(2), 1.9
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    parts = [
-        # x0, y0, x1, y1, collar
-        (3, 10, 10, 12, False), (9, 4, 11, 12, False),
-        (1, 9, 2, 13, True), (8, 2, 12, 3, True),
-    ]
-    for x0, y0, x1, y1, collar in parts:
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                # across the pipe: lit on its upper or left side, shaded on the other
-                across = (y - y0) / max(1, y1 - y0) if x1 - x0 > y1 - y0 else (x - x0) / max(1, x1 - x0)
-                t = 1 - across + rnd.uniform(-0.06, 0.06)
-                col = mix(dark, base, min(1.0, t * 1.8)) if t < 0.55 else mix(base, light, min(1.0, (t - 0.55) * 2))
-                if collar:
-                    col = mix(col, dark, 0.25)
-                img.putpixel((x, y), col + (255,))
-    outline(img, edge)
+    for y in range(16):
+        for x in range(16):
+            px, py = x + .5 - ax, y + .5 - ay
+            run, across = (px - py) / math.sqrt(2), (px + py) / math.sqrt(2)
+            socket = -0.6 <= run <= 2.6
+            if not (-0.6 <= run <= length and abs(across) <= (r + 0.75 if socket else r)):
+                continue
+            t = 0.5 - across / r * 0.5
+            col = shine if -0.9 < across < -0.2 else along((shadow, mid, light), t)
+            if socket and abs(across) > r:
+                col = mix(col, shadow, 0.3)
+            if abs(run - 2.6) < 0.5 and abs(across) > r - 0.5:
+                col = mix(col, outline_grey, 0.5)  # the step down from the socket
+            end = run - length + 1.3
+            if end > 0 and (end / 1.3) ** 2 + (across / r) ** 2 <= 1.0:
+                col = bore[0] if (end / 1.3) ** 2 + (across / r) ** 2 < 0.45 else bore[1] if across < 0 else light
+            img.putpixel((x, y), col + (255,))
+    shape = {(x, y) for y in range(16) for x in range(16) if img.getpixel((x, y))[3]}
+    for y in range(16):
+        for x in range(16):
+            if (x, y) not in shape and any((x + dx, y + dy) in shape for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                img.putpixel((x, y), outline_grey + (255,))
     return img
 
 
@@ -6165,7 +6287,7 @@ def gen_plastics():
     edge, dark, base, light = PVC
     save_png(powder_texture(1302, dark, base, light), asset('textures', 'item', 'pvc_resin.png'))
     save_png(create_item_texture('sheet', PVC_SHADES), asset('textures', 'item', 'pvc_sheet.png'))
-    save_png(pvc_pipe_item_texture(1304), asset('textures', 'item', 'pvc_pipe.png'))
+    save_png(pvc_pipe_item_texture(), asset('textures', 'item', 'pvc_pipe.png'))
     save_png(pvc_block_texture(1305), asset('textures', 'block', 'pvc_pipe.png'))
     save_png(pvc_block_texture(1306, fitting=True), asset('textures', 'block', 'pvc_fitting.png'))
     for name in ('pvc_resin', 'pvc_sheet', 'pvc_pipe'):
@@ -7406,10 +7528,6 @@ def machine_stages():
     return [stage_prefix(m, s) + m for m in MACHINE_TIERS for s in (STAGES if m != 'aluminium' else STAGES[:1])]
 
 
-def luma(c):
-    return .299 * c[0] + .587 * c[1] + .114 * c[2]
-
-
 def machine_shade(c, brass, stone=False):
     """What a pixel of Create's machine is: 'frame' (its andesite, or a brass machine's brass), 'panel' (the spruce,
     or dark wood, set in it), or None for what stays as it is: black, glass, iron and stone. With stone, its grey
@@ -7428,8 +7546,9 @@ def machine_shade(c, brass, stone=False):
 
 
 def casing_shades(stage):
-    """The colours of a tier's casing (casing_texture), darkest first: its frame's, then its panel's."""
-    img = casing_texture(stage, 600 + TEXTURE_STAGES.index(stage))
+    """The colours of a tier's casing (casing_texture), darkest first: its frame's, then its panel's, without rust,
+    which machine_texture lays on where it lies on each machine."""
+    img = casing_texture(stage, 600 + TEXTURE_STAGES.index(stage), rust=False)
     frame, panel = [], []
     for y in range(16):
         for x in range(16):
@@ -7439,9 +7558,14 @@ def casing_shades(stage):
 
 def machine_texture(name, stage):
     """Create's machine texture `name` in a tier's casing: its frame and panel take the colours of the casing's, so
-    its colours are those of the casing beside it."""
-    return recoloured(name, dict(zip(('frame', 'panel'), casing_shades(stage))), name in BRASS_MACHINE_TEXTURES,
-                      MACHINE_TEXTURE_REGIONS.get(name))
+    its colours are those of the casing beside it, and rusting iron and steel rust over them in patches
+    (rust_patches)."""
+    brass, regions = name in BRASS_MACHINE_TEXTURES, MACHINE_TEXTURE_REGIONS.get(name)
+    img = recoloured(name, dict(zip(('frame', 'panel'), casing_shades(stage))), brass, regions)
+    rows = create_texture(name)
+    return rust_patches(img, stage, 9000 + sum(map(ord, name)) + TEXTURE_STAGES.index(stage),
+                        lambda x, y: machine_shade(rows[y][x], brass) is not None
+                        and (regions is None or any(x0 <= x < x1 and y0 <= y < y1 for x0, y0, x1, y1 in regions)))
 
 
 def recoloured(name, shades, brass=False, regions=None, stone=False):
@@ -7670,22 +7794,20 @@ def mover_lang():
 
 
 
-def sand_texture(seed, dark, base, light, glints):
-    """A block of sand: fine grains, each a little lighter or darker than the next, and now and then another grain
-    among them (glints: (colour, chance) pairs)."""
+def black_sand_texture(seed):
+    """Black sand: vanilla's sand in the dark grey of iron ore sand, its grains a little more marked, with now and then
+    a glint of magnetite and the odd red grain of rutile, each half the sand's colour (0.52.2: Taran marked the old
+    one, near-black and strewn with bright grains)."""
+    import gen_colours
+    img = gen_colours.restyle(gen_colours.texture('minecraft:block/sand'), (0x3E, 0x3C, 0x40), contrast=1.3)
     rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
+    px = img.load()
     for y in range(16):
         for x in range(16):
-            t = rnd.random()
-            col = mix(dark, base, t * 2) if t < 0.5 else mix(base, light, t * 2 - 1)
             roll = rnd.random()
-            for glint, chance in glints:
-                if roll < chance:
-                    col = glint
-                    break
-                roll -= chance
-            img.putpixel((x, y), col + (255,))
+            glint = (0x8A, 0x8C, 0x96) if roll < 0.03 else (0x6E, 0x30, 0x1E) if roll < 0.045 else None
+            if glint:
+                px[x, y] = mix(px[x, y][:3], glint, 0.5) + (255,)
     return img
 
 
@@ -7713,11 +7835,8 @@ def gen_titanium():
         write_json(asset('models', 'item', name + '.json'),
                    {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
 
-    save_png(metal_block_texture('titanium', 1288), asset('textures', 'block', 'titanium_block.png'))
-    # black sand: dark iron ore with glints of magnetite and the odd red grain of rutile
-    save_png(sand_texture(1289, (0x16, 0x15, 0x18), (0x2A, 0x29, 0x2E), (0x46, 0x44, 0x4A),
-                          (((0x8A, 0x8C, 0x96), 0.05), ((0x6E, 0x30, 0x1E), 0.03))),
-             asset('textures', 'block', 'black_sand.png'))
+    save_png(metal_block_texture('titanium'), asset('textures', 'block', 'titanium_block.png'))
+    save_png(black_sand_texture(1289), asset('textures', 'block', 'black_sand.png'))
     for name in ('titanium_block', 'black_sand'):
         write_json(asset('models', 'block', name + '.json'),
                    {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'mcremix:block/{name}'}})
@@ -8508,10 +8627,16 @@ def gen_formulas():
         alkane_chain(formula(name, 'C%dH%d' % (carbons, 2 * carbons + 2), fluids=fluids), carbons, 0, 0)
 
     # the liquid air plant (stage 4): air is nitrogen and oxygen; ammonia, urea and the nitrogen oxides made from them
-    f = formula('air', 'N2 + O2', fluids=mr('air', 'hot_compressed_air', 'compressed_air', 'liquid_air'))
+    f = formula('air', 'N2 + O2', fluids=mr('air', 'hot_compressed_air', 'compressed_air', 'liquid_air', 'hot_blast'))
     f.branch(f.atom('N', 0, 0), 'N', 0, 1.2, order=3)
     f.sign('+', 2.2, 0)
     f.branch(f.atom('O', 3.4, 0), 'O', 0, 1.2, order=2)
+
+    # a blast furnace's top gas (0.53.0): the nitrogen of its blast, and the carbon monoxide its coke burns to
+    f = formula('blast_furnace_gas', 'CO + N2', fluids=mr('blast_furnace_gas'))
+    f.branch(f.atom('C', 0, 0), 'O', 0, 1.2, order=3)
+    f.sign('+', 2.2, 0)
+    f.branch(f.atom('N', 3.4, 0), 'N', 0, 1.2, order=3)
 
     f = formula('nitrogen', 'N2', fluids=mr('nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen',
                                             'liquid_nitrogen'))
@@ -9641,6 +9766,9 @@ if __name__ == '__main__':
     # the Arc Furnace as a multiblock (0.49.0) adds to the text, tags and schematics written above
     import gen_arc_furnace
     gen_arc_furnace.run(sys.modules[__name__])
+    # the blast furnace, its hot blast stoves and the Bessemer converter (0.53.0)
+    import gen_blast_furnace
+    gen_blast_furnace.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

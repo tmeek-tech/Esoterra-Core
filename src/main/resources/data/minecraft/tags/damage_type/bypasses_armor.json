@@ -11,6 +11,7 @@
     "mcremix:argon",
     "mcremix:hydrogen_sulfide",
     "mcremix:acid_fog",
-    "mcremix:vacuum"
+    "mcremix:vacuum",
+    "mcremix:blast_furnace_gas"
   ]
 }

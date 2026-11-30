@@ -1539,6 +1539,9 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		sim.body.pos.set(getX(), getY(), getZ());
 		sim.body.rot.set(rotation.x, rotation.y, rotation.z, rotation.w);
 		sim.body.updateFrame();
+		// in the data it is first sent with, so a game that sees it load sees it as it stands, not facing south for a
+		// tick, and a rider who gets in at once drives it from there (0.53.3)
+		entityData.set(DATA_ROTATION, new Quaternionf(rotation));
 		boot.clearContent();
 		var items = net.minecraft.core.NonNullList.withSize(BOOT, ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(tag, items);

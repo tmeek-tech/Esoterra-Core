@@ -2,6 +2,7 @@ package com.mcremix.registry;
 
 import static com.mcremix.McRemix.REGISTRATE;
 
+import com.mcremix.fluids.BlastFurnaceGasCloud;
 import com.mcremix.fluids.AmmoniaCloud;
 import com.mcremix.fluids.ArgonCloud;
 import com.mcremix.fluids.CarbonDioxideCloud;
@@ -81,6 +82,10 @@ public class ModEntities {
 	public static final EntityEntry<HydrogenSulfideCloud> HYDROGEN_SULFIDE_CLOUD = cloud("hydrogen_sulfide_cloud",
 		HydrogenSulfideCloud::new);
 	public static final EntityEntry<SulfurTrioxideFog> ACID_FOG = cloud("acid_fog", SulfurTrioxideFog::new);
+
+	// the blast furnace's top gas (0.53.0): carbon monoxide that poisons, and flashes at a flame
+	public static final EntityEntry<BlastFurnaceGasCloud> BLAST_FURNACE_GAS_CLOUD = cloud("blast_furnace_gas_cloud",
+		BlastFurnaceGasCloud::new);
 
 	private static <T extends GasCloud> EntityEntry<T> cloud(String name, EntityType.EntityFactory<T> factory) {
 		return REGISTRATE.<T>entity(name, factory, MobCategory.MISC)

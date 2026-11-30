@@ -117,6 +117,13 @@
     "mcremix:rough_lead",
     "mcremix:rough_bronze",
     "mcremix:arc_furnace",
-    "mcremix:arc_furnace_part"
+    "mcremix:arc_furnace_part",
+    "mcremix:blast_furnace_hearth",
+    "mcremix:blast_furnace_bosh",
+    "mcremix:blast_furnace_stack",
+    "mcremix:blast_furnace_top",
+    "mcremix:hot_blast_stove",
+    "mcremix:bessemer_converter",
+    "mcremix:rough_pig_iron"
   ]
 }

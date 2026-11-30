@@ -1,7 +1,7 @@
 # Minecraft Remix
 
 A Forge 1.20.1 overhaul built on Create. It remixes vanilla progression around flint tools knapped on stone and bronze ones before iron, bread from the millstone, real ores in big ore bodies that match the rock round them, tin and lead among them, one shared heat scale, shafts and
-cogs that need supports to hold them, in materials that weather, steel that runs to 512 RPM, machines in every
+cogs that need supports to hold them, in materials that weather, steel that runs to 512 RPM, a blast furnace with hot blast stoves and a Bessemer converter for steel in bulk, machines in every
 metal, drills and saws fitted with tool tiers, pipes and tanks in every metal rated for heat, a crucible that melts and pours metal,
 electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine, a rocket that flies to the moon, a lifted off-roader with real physics, abandoned villages, eight new dye colours, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -86,6 +86,17 @@ at Blazing gives two blooms. Ancient debris needs a Blazing furnace.
 from any heat source, the iron soaks up carbon and comes out as four **Blister Steel**, the slowest firing there is.
 Blister steel is brittle, and only a Mechanical Press beats it into a **steel ingot**. Ingots press into **steel
 sheets**, and a sheet applied to a stripped log makes **Steel Casing**, the way Create makes its casings.
+
+**The blast furnace.** For steel in bulk, a **Blast Furnace** is stacked from steel sections, each set down whole
+by its item: a **Hearth**, a **Bosh**, one to four **Stack Rings** and a **Top**. Charge iron ore, coke and limestone
+(or calcite, chalk or quicklime) at the top, blow air into the bosh with an Encased Fan (1 mB a tick for every 16 RPM)
+and light it with flint and steel. Each ore runs down into the hearth as an ingot's worth of molten **Pig Iron**,
+every two give a Slag out of the notch, and the taphole pours into whatever stands under its runner: Sand Molds, a
+crucible or a converter. Each ring past the first gets half an ore more out of a coke. Its top gas, piped off, feeds
+**Hot Blast Stoves**, two across and seven tall, which burn it to heat their checker bricks and blow air through them
+as Searing hot blast: piped into the bosh through steel, it smelts twice as fast on the same coke. Top gas nothing
+draws burns off at the top. A **Bessemer Converter** on a shaft takes the pig iron and blows air through it, or
+oxygen five times as fast; the carbon burning keeps it molten, and tipped, it pours steel.
 
 **Supports.** Shafts and cogs no longer hang in the air. Each is held by a **support**: a machine,
 gearbox, clutch, gearshift, chain drive, encased shaft or cog, or a shaft or cog with a **bracket** bolted to a solid
@@ -242,7 +253,8 @@ nine times as fast.
 circuit boards, switches, buttons and sockets take **Bakelite**. Coking coal in the Furnace gives off **coal tar**, and
 charring logs gives off **wood spirit**; pipes draw them off the Furnace, and what nothing takes burns away at the
 chimney. The glass lab (below) distils them into, among other things, phenol and formaldehyde, and a press over a
-heated basin sets 50 mB of each hard into Bakelite, about five to a bucket of coal tar.
+heated basin sets 50 mB of each hard into Bakelite, about five to a bucket of coal tar. Bakelite comes as black
+sheets, the black of the Electrolyser's head.
 
 **Power Grid's parts, made as real ones are.** A **Coil Winder**, in andesite and every machine metal, winds Power
 Grid's coils, draws an ingot of copper, iron or gold into four wire and rolls capacitors of aluminium foil and waxed
@@ -496,9 +508,10 @@ and up to four of Create's seats; a wrench takes them off again. The body is a r
 brass and andesite casing under a striped awning: dye paints the awning, or a banner laid over it puts its own pattern
 there. It runs on diesel or kerosene poured in by the bucket, and has an 18-slot boot. The front left seat drives: the
 movement keys drive and steer, jump is the handbrake, and five gears change themselves. It's simulated as a real car
-is: 2,400 kg on four springs with 40 cm of travel, tyres that grip and slide, a 620 Nm diesel through a torque
-converter and four-wheel drive. It rolls up blocky hills a wheel at a time, leans and can tip, slides on ice, and
-stalls in deep water; 0 to 60 km/h takes 4.7 seconds, and it tops out at about 100. A hard crash hurts its riders and
+is: 2,400 kg on four springs with 40 cm of travel that bounce it two or three times after a jump, tyres that grip and
+slide, an 820 Nm diesel through a torque converter and four-wheel drive. It rolls up blocky hills a wheel at a time,
+leans and can tip, slides on ice, and stalls in deep water; 0 to 60 km/h takes 3.1 seconds, and it tops out at about
+140. It's bottom heavy: left on its side or its roof, it rolls back onto its wheels. A hard crash hurts its riders and
 a mob it hits, but never breaks the car. Its tyres are rubber from jungle trees: a **Tree Tap** on a living jungle
 trunk drips latex into a basin below, vinegar sets it into raw rubber, and sulfur and heat cure it.
 
@@ -609,7 +622,10 @@ gearshift casings are drawn from scratch to fit Create's models of them. The bra
 pipes, pumps and tanks, and the weathered copper and rusted iron ones, are Create's own copper textures recoloured: they are kept as palettes in
 `tools/create_fluid_textures.json` (Create is MIT licensed). The electric pumps and the sodium-sulfur and lead-acid
 batteries are Power Grid's own pump and Battery recoloured, kept the same way in `tools/powergrid_textures.json` (Create: Power
-Grid is Apache-2.0 licensed).
+Grid is Apache-2.0 licensed). Exposed and weathered iron and exposed steel are drawn clean, then rusted in patches
+(`rust_patches` in `gen_assets.py`). The metal blocks, the creosote wood, black and ilmenite sand and most mineral
+items start from a vanilla, Create or Power Grid texture of the same kind, moved to the material's colour by
+`gen_colours.restyle`.
 
 The decorative blocks (catwalks to argon tubes) are written by `tools/gen_decor.py`, which `gen_assets.py` runs last,
 after `gen_colours.py`, adding its lines to the lang file and tags written before it.

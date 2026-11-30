@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FGF",
+    "PHP",
+    "P P"
+  ],
+  "key": {
+    "F": {
+      "item": "mcremix:steel_fluid_pipe"
+    },
+    "G": {
+      "item": "create:metal_girder"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "result": {
+    "item": "mcremix:blast_furnace_top"
+  }
+}

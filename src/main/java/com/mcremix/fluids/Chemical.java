@@ -307,6 +307,15 @@ public enum Chemical {
 	// the off-roader (0.48.0): its tyres' rubber
 	/** The milky sap a tree tap drips from a living jungle tree. Vinegar sets it into raw rubber. */
 	LATEX("latex", 0xFFF2EEE2, MapColor.SNOW, 980, 1800, 300, false),
+	// the blast furnace (0.53.0)
+	/**
+	 * What a blast furnace gives off at its top, 800 mB for every coke it burns: mostly nitrogen, with a quarter carbon
+	 * monoxide. A lean fuel, Warm as it leaves the top: hot blast stoves burn it, and a Steel Furnace up to Hot. Let
+	 * loose it is a faint grey cloud that poisons and flashes at a flame ({@link BlastFurnaceGasCloud}).
+	 */
+	BLAST_FURNACE_GAS("blast_furnace_gas", 0xFFD6D4CE, MapColor.NONE, 1, 10, 450, true, true),
+	/** Air heated to 1,100 °C through a hot blast stove's bricks: Searing, so only steel pipes and pumps carry it. */
+	HOT_BLAST("hot_blast", 0xFFF6E4CE, MapColor.NONE, 1, 10, 1373, true, true),
 	// the rocket's upgrades (0.54.0): hydrogen liquefied for a second fuel, and helium-3 from the moon's dust
 	/** Hydrogen squeezed hot in a Pressurizer, for the liquefier, as air, nitrogen and oxygen are. */
 	HOT_COMPRESSED_HYDROGEN("hot_compressed_hydrogen", 0xFFF2EEEA, MapColor.NONE, 1, 9, 420, true, true),
@@ -322,8 +331,8 @@ public enum Chemical {
 	 */
 	LIQUID_HYDROGEN("liquid_hydrogen", 0xFFEAF2FA, MapColor.SNOW, 71, 20, 20, true),
 	/**
-	 * Helium with one neutron short: the moon's dust holds it from billions of years of the solar wind, and a Steel
-	 * Furnace roasting the dust drives it out. It fuels the fusion heater.
+	 * Helium with one neutron short: the moon's dust holds it from billions of years of the solar wind, and a
+	 * Furnace firing the dust Blazing drives it out. It fuels the fusion heater.
 	 */
 	HELIUM_3("helium_3", 0xFFF4EEF6, MapColor.NONE, 0, 9, 290, true, true);
 

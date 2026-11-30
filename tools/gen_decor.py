@@ -13,10 +13,9 @@ from PIL import Image
 
 G = None  # gen_assets, set by run()
 
-# steel as the casings and frames draw it, darkest first; exposed steel warmer, with rust
+# steel as the casings and frames draw it, darkest first; exposed steel warmer, rusted in patches (rusty)
 STEEL = [(31, 31, 35), (50, 50, 55), (62, 62, 66), (78, 78, 81), (93, 92, 95), (107, 105, 107), (120, 118, 120)]
 EXPOSED = [(36, 32, 31), (56, 51, 49), (68, 61, 59), (82, 74, 70), (97, 89, 84), (113, 104, 99), (124, 114, 108)]
-RUST = [(92, 52, 34), (118, 66, 40), (133, 87, 63), (150, 96, 60)]
 # steel rusts to its first stage only (Weathering.lastStage), so these are its only two looks
 STAGES = (('', 'none', 'waxed'), ('exposed_', 'exposed|weathered|oxidized', 'waxed_exposed|waxed_weathered|waxed_oxidized'))
 STEEL_BLOCKS = ['steel_catwalk', 'steel_catwalk_stairs', 'steel_railing', 'steel_caged_ladder']
@@ -139,18 +138,11 @@ def shade(pal, i):
 
 
 def rusty(img, rng, amount, mask=None):
-    """Spots and runs of rust over a steel texture: exposed steel, flecked rather than covered."""
-    w, h = img.size
-    px = img.load()
-    for _ in range(int(w * h * amount)):
-        x, y = rng.randrange(w), rng.randrange(h)
-        for k in range(rng.choice((1, 1, 2, 3))):
-            yy = y + k  # rust runs down
-            if yy >= h or px[x, yy][3] == 0:
-                break
-            if mask and not mask(x, yy):
-                break
-            px[x, yy] = RUST[rng.randrange(len(RUST))] + (255,)
+    """Exposed steel's rust over a steel texture, in patches as all iron and steel rusts since 0.52.2
+    (gen_assets.rust_patches), where it was single specks: `amount` is the share of the steel it covers, against the
+    0.05 most of them take, which covers as much as exposed steel's parts."""
+    G.rust_patches(img, 'exposed_steel', rng.randrange(1 << 30), mask,
+                   G.RUST_PATCHES['exposed_steel']['cover'] * amount / 0.05)
 
 
 def steel_plate(seed, pal, rivets=()):
@@ -427,70 +419,21 @@ def caged_ladder():
 
 # ------------------------------------------------------------------------------------------------ creosote
 
-# creosoted wood, darkest first: near black, the brown of old sleepers, and an oily sheen
-CREOSOTE = [(20, 15, 11), (30, 22, 16), (40, 30, 21), (51, 38, 26), (63, 47, 32), (78, 60, 41)]
-SHEEN = (88, 76, 62)
-# heartwood the creosote barely got into, shown on a log's end
-HEART = [(74, 50, 30), (92, 64, 38), (108, 78, 46)]
-
-
-def creosote_grain(seed, vertical=True, boards=None):
-    """Long dark grain with a few oily highlights; planks split into boards with dark joints."""
-    rng = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
-    streak = [rng.randrange(6) for _ in range(16)]
-    for a in range(16):
-        drift = 0
-        for b in range(16):
-            if rng.random() < 0.12:
-                drift += rng.choice((-1, 1))
-            v = 2 + (streak[a] > 3) - (streak[a] < 1) + max(-1, min(1, drift)) // 1
-            x, y = (a, b) if vertical else (b, a)
-            px[x, y] = CREOSOTE[max(0, min(5, v))] + (255,)
-    for _ in range(5):  # oily sheen, along the grain
-        a, b = rng.randrange(16), rng.randrange(14)
-        for k in range(rng.randrange(2, 5)):
-            x, y = (a, b + k) if vertical else (b + k, a)
-            if x < 16 and y < 16:
-                px[x, y] = SHEEN + (255,)
-    if boards:
-        for row in boards:
-            for x in range(16):
-                px[x, row] = CREOSOTE[0] + (255,)
-        for row, offset in zip([0] + [r + 1 for r in boards], (3, 11, 6, 13)):
-            if row < 16:
-                px[offset, min(15, row + 1)] = CREOSOTE[0] + (255,)  # a nail or knot in each board
-    return img
-
-
-def creosote_end(seed):
-    """A log's sawn end: the outer sapwood soaked black, the heartwood inside paler brown, with growth rings."""
-    rng = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
-    for y in range(16):
-        for x in range(16):
-            r = math.hypot(x - 7.5, y - 7.5)
-            ring = int(r * 1.3 + rng.random() * 0.6) % 2
-            if r > 5.2:
-                c = CREOSOTE[1 + ring]
-            elif r > 4.2:
-                c = CREOSOTE[3]
-            else:
-                c = HEART[ring + (r < 1.5)]
-            px[x, y] = c + (255,)
-    for x in range(16):  # the edge
-        for y in (0, 15):
-            px[x, y] = CREOSOTE[0] + (255,)
-            px[y, x] = CREOSOTE[0] + (255,)
-    return img
+# Creosoted timber is vanilla's spruce soaked dark (0.52.2: Taran marked the old drawing, near black with hard grain):
+# its stripped log for the log's side, as a creosoted post or sleeper has no bark, its end, and its planks, in the
+# brown of old sleepers, as dark as vanilla's dark oak and greyer. A log's end keeps its heartwood paler, where the
+# creosote barely got in.
+CREOSOTE = (0x3E, 0x31, 0x26)
+HEART = (0x52, 0x3E, 0x2C)
 
 
 def creosote_textures():
-    png(creosote_grain(4501), 'creosote_log')
-    png(creosote_end(4502), 'creosote_log_top')
-    png(creosote_grain(4503, vertical=False, boards=(3, 7, 11, 15)), 'creosote_planks')
+    import gen_colours as C
+    png(C.restyle(C.texture('minecraft:block/stripped_spruce_log'), CREOSOTE), 'creosote_log')
+    png(C.restyle(C.texture('minecraft:block/spruce_planks'), CREOSOTE, contrast=0.85), 'creosote_planks')
+    end = C.restyle(C.texture('minecraft:block/stripped_spruce_log_top'), CREOSOTE, contrast=0.85)
+    png(C.restyle(end, HEART, contrast=0.85, mask=lambda x, y: math.hypot(x - 7.5, y - 7.5) < 4.4),
+        'creosote_log_top')
 
 
 def creosote():

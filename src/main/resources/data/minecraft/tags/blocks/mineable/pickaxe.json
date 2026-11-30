@@ -353,6 +353,7 @@
     "mcremix:rough_lead",
     "mcremix:rough_bronze",
     "mcremix:rough_solder",
+    "mcremix:rough_pig_iron",
     "mcremix:pvc_pipe",
     "mcremix:pvc_pipe_corner",
     "mcremix:andesite_encased_shaft",
@@ -625,6 +626,12 @@
     "mcremix:rocket_nose",
     "mcremix:fusion_heater",
     "mcremix:tree_tap",
-    "mcremix:arc_furnace_part"
+    "mcremix:arc_furnace_part",
+    "mcremix:blast_furnace_hearth",
+    "mcremix:blast_furnace_bosh",
+    "mcremix:blast_furnace_stack",
+    "mcremix:blast_furnace_top",
+    "mcremix:hot_blast_stove",
+    "mcremix:bessemer_converter"
   ]
 }

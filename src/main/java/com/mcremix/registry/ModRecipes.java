@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import com.mcremix.McRemix;
 import com.mcremix.arcfurnace.ArcFurnaceRecipe;
+import com.mcremix.blastfurnace.BlastFurnaceRecipe;
 import com.mcremix.coiling.CoilingRecipe;
 import com.mcremix.crucible.AlloyingRecipe;
 import com.mcremix.crucible.MeltingRecipe;
@@ -144,6 +145,14 @@ public class ModRecipes {
 		SERIALIZERS.register("vacuum_sealing", () -> new ProcessingRecipeSerializer<>(VacuumSealingRecipe::new));
 	public static final IRecipeTypeInfo VACUUM_SEALING =
 		new TypeInfo("vacuum_sealing", VACUUM_SEALING_TYPE, VACUUM_SEALING_SERIALIZER);
+
+	/** What a blast furnace smelts into molten pig iron (0.53.0): iron's ores, an ingot's worth each. */
+	public static final RegistryObject<RecipeType<BlastFurnaceRecipe>> BLAST_FURNACE_TYPE =
+		TYPES.register("blast_furnace", () -> RecipeType.simple(McRemix.asResource("blast_furnace")));
+	public static final RegistryObject<ProcessingRecipeSerializer<BlastFurnaceRecipe>> BLAST_FURNACE_SERIALIZER =
+		SERIALIZERS.register("blast_furnace", () -> new ProcessingRecipeSerializer<>(BlastFurnaceRecipe::new));
+	public static final IRecipeTypeInfo BLAST_FURNACE =
+		new TypeInfo("blast_furnace", BLAST_FURNACE_TYPE, BLAST_FURNACE_SERIALIZER);
 
 	/** How Create's processing recipes find their type and serializer. */
 	private record TypeInfo(String name, Supplier<? extends RecipeType<?>> type,

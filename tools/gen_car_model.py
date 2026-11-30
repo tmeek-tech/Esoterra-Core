@@ -4,7 +4,8 @@ the front pixel art", and wheels "big enough that it doesn't look jarring for ca
 built from boxes and prisms in metres, every face packed into one texture at 16 texels a metre (a block's), and written
 as models/entity/offroader.json for CarModel.java to read and OffRoaderRenderer.java to place. gen_car.py calls run().
 
-Frames, as in the Java: x to the car's left, y up from its centre of mass (1.40 m over flat ground at rest), z forward.
+Frames, as in the Java: x to the car's left, y up from its middle (1.40 m over flat ground at rest; its centre of mass
+was there until 0.53.3 and is now 0.55 m below), z forward.
 The body's parts are in that frame; a seat's is its cushion's top middle at the rider's hips; a wheel's its hub, the
 axle along x with the outer face to +x; an axle's its middle, along x; a spring and a damper stand a metre tall from
 their foot (the renderer stretches them); the steering wheel's rim lies in its own x-y plane round its hub.
@@ -381,6 +382,8 @@ CLOTH_END = Picture('cloth_end', ['P' * 28, 'P' * 28, '.PP.' * 7],
 # the awning's cloth: its underside and top, its back and front edges and half its width, as OffRoaderRenderer.java lays
 # a banner over it
 AWNING_LO, AWNING_HI, AWNING_BACK, AWNING_FRONT, AWNING_HALF = 1.52, 1.56, -1.98, 0.52, 0.875
+# the bows under it: over the poles front and back, and two between
+AWNING_BOWS = tuple(0.40 - k * (0.40 + 1.90) / 3 for k in range(4))
 
 
 def body():
@@ -457,6 +460,12 @@ def hems(m, end):
     relief(m, AWNING_SIDE, (-AWNING_HALF - 0.005, y, AWNING_BACK), (0, 0, 1), (0, 1, 0), back=0.5)
 
 
+def bows(m):
+    """The brass bows the cloth is stretched over (0.53.3), across from pole to pole and evenly between."""
+    for z in AWNING_BOWS:
+        m.box((-0.80, AWNING_LO - 0.03, z - 0.02), (0.80, AWNING_LO, z + 0.02), 'brass', skip='u')
+
+
 def awning():
     """The awning as it comes: stripes a quarter of a metre wide, every other one taking the paint, and its hem."""
     m = Mesh()
@@ -465,6 +474,7 @@ def awning():
         m.box((x0, AWNING_LO, AWNING_BACK), (x0 + 0.25, AWNING_HI, AWNING_FRONT),
               'awning' if i % 2 == 0 else 'awning_white', flags=TINT if i % 2 == 0 else 0)
     hems(m, AWNING_END)
+    bows(m)
     return m
 
 
@@ -473,6 +483,7 @@ def cloth_hem():
     stripes were and tints this the banner's own colour."""
     m = Mesh()
     hems(m, CLOTH_END)
+    bows(m)
     return m
 
 
@@ -604,6 +615,45 @@ def shade(rgb, k):
     return tuple(max(0, min(255, round(c * k))) for c in rgb[:3])
 
 
+# each material's surface (0.53.3, Taran: "fewer flat textures"): how it varies texel to texel, a share of its own
+# lightness as vanilla's and Create's textures vary, kept quiet: brushed steel streaks along a face, rubber and polished
+# brass and copper have a fine grain, cloth a weave, and wood its grain along the board
+BRUSHED = {'frame', 'frame_dark', 'bumper', 'axle', 'diff', 'diff_cover', 'tank', 'seat_frame', 'radiator', 'fan',
+           'engine', 'engine_dark', 'grip', 'exhaust', 'hub', 'tow'}
+POLISHED = {'brass', 'copper', 'copper_dark', 'chrome', 'alloy', 'rim', 'rim_lip', 'cog', 'shock', 'spring'}
+RUBBER = {'rubber', 'tread', 'wheel'}
+CLOTH = {'awning', 'awning_white', 'seat', 'seat_top'}
+WOOD = {'planks', 'wood_dark'}
+
+
+def rand(*keys):
+    """A number from 0 to 1, always the same for the same keys."""
+    h = 2166136261
+    for b in repr(keys).encode():
+        h = ((h ^ b) * 16777619) & 0xffffffff
+    return h / 0xffffffff
+
+
+def surface(material, x, y, w, h):
+    """How much lighter or darker than its colour a material's surface is at texel x, y of a face w by h: a speck of
+    its own, a mottle shared by two by two texels, and the material's grain."""
+    along, across = (x, y) if w >= h else (y, x)
+    speck = rand(material, x, y) - 0.5
+    mottle = rand(material, 'mottle', x // 2, y // 2) - 0.5
+    if material in BRUSHED:
+        return 1 + 0.12 * (rand(material, 'streak', across) - 0.5) + 0.08 * mottle + 0.06 * speck
+    if material in RUBBER:
+        return 1 + 0.10 * mottle + 0.08 * speck
+    if material in POLISHED:
+        return 1 + 0.06 * mottle + 0.05 * speck
+    if material in CLOTH:
+        # a twill, its lines running on the slant
+        return 1 + (0.03 if (x + 2 * y) % 3 == 0 else -0.015) + 0.05 * mottle + 0.03 * speck
+    if material in WOOD:
+        return 1 + 0.14 * (rand(material, 'grain', across, along // 6) - 0.5) + 0.03 * speck
+    return 1.0
+
+
 def paint_region(material, kind, w, h):
     """The picture of one face: clean and quiet, its edges a touch lighter on top and darker below, as Create's parts
     are shaded, and each mark a share darker than what it is on."""
@@ -615,7 +665,7 @@ def paint_region(material, kind, w, h):
 
     def put(x, y, k, alpha=255):
         if 0 <= x < w and 0 <= y < h:
-            px[x, y] = shade(base, k) + (alpha,)
+            px[x, y] = shade(base, k * surface(material, x, y, w, h)) + (alpha,)
 
     if kind == 'disc':
         return paint_disc(material, w)
@@ -629,13 +679,18 @@ def paint_region(material, kind, w, h):
             put(w // 3 + i, i, 1.08, 84)
         return img
     if kind == 'tread':
-        # chunky blocks across the tread, the shoulders' staggered from the middle's, the grooves between them sunk
+        # chunky blocks across the tread, the shoulders' staggered from the middle's, the grooves between them sunk, each
+        # block's leading edge catching the light and a sipe cut across the shoulders' (0.53.3)
         third = max(1, h // 3)
         for y in range(h):
             for x in range(w):
                 middle = third <= y < h - third
+                start = 1 if middle else 0
                 groove = x == (0 if middle else w - 1)
-                put(x, y, 0.84 if groove else 1.0)
+                k = 0.8 if groove else 1.1 if x == start else 1.0
+                if not middle and not groove and w >= 4 and x == start + 2 and y not in (0, h - 1):
+                    k = 0.92
+                put(x, y, k)
         return img
     if kind == 'coil':
         # the coil's turns, a band climbing round it, with the gaps between them in shadow
@@ -659,7 +714,8 @@ def paint_region(material, kind, w, h):
                 if w < 6 or h < 6 or d < 2:
                     put(x, y, 1.07 if d == 0 and (x == 0 or y == 0) else 0.86 if d == 0 else 1.0)
                 else:
-                    px[x, y] = shade(wood, 0.84 if (y - 2) % 4 == 3 else 1.0) + (255,)
+                    px[x, y] = shade(wood, (0.84 if (y - 2) % 4 == 3 else 1.0) * surface('planks', x, y, w, h)) \
+                        + (255,)
         return img
     if material == 'planks':
         # boards with their seams, the joins staggered
@@ -678,6 +734,16 @@ def paint_region(material, kind, w, h):
         for y in range(h):
             for x in range(w):
                 put(x, y, 0.84 if x % 2 else 1.04)
+        return img
+    if material in ('awning', 'awning_white') and kind in ('top', 'bottom'):
+        # the cloth stretched over its bows, catching the light over each and sagging a little between, the stripes'
+        # seams sewn along their edges (0.53.3)
+        for y in range(h):
+            z = AWNING_FRONT - (y + 0.5) / PX
+            sag = 0.975 + 0.045 * math.cos(2 * math.pi * (z - AWNING_BOWS[0]) / (AWNING_BOWS[0] - AWNING_BOWS[1]))
+            for x in range(w):
+                seam = w >= 3 and x in (0, w - 1)
+                put(x, y, (0.95 if seam else 1.02) * sag * (0.88 if kind == 'bottom' else 1.0))
         return img
     if material == 'seat_top':
         # pleats sewn across the cushion
@@ -707,6 +773,16 @@ def paint_region(material, kind, w, h):
             elif w >= 4 and x == w - 1:
                 k = 0.96
             put(x, y, k)
+    if material in ('frame', 'bumper') and w >= 12 and h >= 2:
+        # rivets along a long rail, each a lit head over its shadow (0.53.3)
+        ry = h // 2 - 1 if h >= 4 else 0
+        for x in range(3, w - 2, 7):
+            put(x, ry, 1.12)
+            put(x, ry + 1, 0.88)
+    if material in ('copper', 'brass') and kind == 'side' and h >= 12 and w <= 6:
+        # a round drum's or post's rivets in a ring near each end
+        for y in (1, h - 2):
+            put(w // 2, y, 1.1)
     return img
 
 
@@ -728,9 +804,18 @@ def paint_disc(material, size):
                 if metres > WHEEL_R - 0.10:
                     # the tread's blocks, wrapped over the shoulder
                     block = int((t + math.pi) / (2 * math.pi) * WHEEL_SIDES + 0.5) % 2 == 0
-                    col = shade(COLOURS['tread'], 1.0 if block else 0.88)
+                    col = shade(COLOURS['tread'], (1.0 if block else 0.88) * surface('tread', x, y, size, size))
                 elif metres > RIM_R + 0.04:
-                    col = shade(base, 1.04)
+                    # the sidewall (0.53.3): lighter by the rim and shading toward the shoulder, a raised rib round it
+                    # by the rim, and two arcs of raised lettering
+                    k = 1.08 - 0.12 * (metres - RIM_R - 0.04) / (WHEEL_R - 0.14 - RIM_R)
+                    if 0.625 <= metres < 0.69:
+                        k = 1.18
+                    elif 0.75 <= metres < 0.84:
+                        a = math.degrees(t) % 180
+                        if 60 <= a < 120 and int((a - 60) / 7.5) % 2 == 0:
+                            k += 0.14
+                    col = shade(base, k * surface('wheel', x, y, size, size))
                 elif metres > RIM_R - 0.06:
                     # the bead's clamping ring, with its bolts
                     col = shade(rim, 1.05)
@@ -740,7 +825,8 @@ def paint_disc(material, size):
                         if math.hypot(dx - bx, dy - by) < 0.035:
                             col = shade(rim, 0.82)
                 elif metres > 0.17:
-                    col = rim
+                    # the rim's face, spun: two fine grooves round it
+                    col = shade(rim, (0.93 if 0.41 <= metres < 0.47 else 1.0) * surface('rim', x, y, size, size))
                     # five round holes in the rim's face, sunk
                     for k in range(5):
                         a = k * 2 * math.pi / 5 - math.pi / 2
