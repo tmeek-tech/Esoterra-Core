@@ -11,10 +11,41 @@
     {
       "when": {
         "axis": "y",
-        "lit": "true"
+        "lit": "true",
+        "colour": "violet"
       },
       "apply": {
         "model": "mcremix:block/argon_tube_lit"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "lit": "true",
+        "colour": "magenta"
+      },
+      "apply": {
+        "model": "mcremix:block/argon_tube_lit_magenta"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "lit": "true",
+        "colour": "lime"
+      },
+      "apply": {
+        "model": "mcremix:block/argon_tube_lit_lime"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "lit": "true",
+        "colour": "light_blue"
+      },
+      "apply": {
+        "model": "mcremix:block/argon_tube_lit_light_blue"
       }
     },
     {
@@ -74,10 +105,44 @@
     {
       "when": {
         "axis": "z",
-        "lit": "true"
+        "lit": "true",
+        "colour": "violet"
       },
       "apply": {
         "model": "mcremix:block/argon_tube_lit",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "lit": "true",
+        "colour": "magenta"
+      },
+      "apply": {
+        "model": "mcremix:block/argon_tube_lit_magenta",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "lit": "true",
+        "colour": "lime"
+      },
+      "apply": {
+        "model": "mcremix:block/argon_tube_lit_lime",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "lit": "true",
+        "colour": "light_blue"
+      },
+      "apply": {
+        "model": "mcremix:block/argon_tube_lit_light_blue",
         "x": 90
       }
     },
@@ -144,10 +209,47 @@
     {
       "when": {
         "axis": "x",
-        "lit": "true"
+        "lit": "true",
+        "colour": "violet"
       },
       "apply": {
         "model": "mcremix:block/argon_tube_lit",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "lit": "true",
+        "colour": "magenta"
+      },
+      "apply": {
+        "model": "mcremix:block/argon_tube_lit_magenta",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "lit": "true",
+        "colour": "lime"
+      },
+      "apply": {
+        "model": "mcremix:block/argon_tube_lit_lime",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "lit": "true",
+        "colour": "light_blue"
+      },
+      "apply": {
+        "model": "mcremix:block/argon_tube_lit_light_blue",
         "x": 90,
         "y": 90
       }

@@ -1,0 +1,6 @@
+{
+  "parent": "mcremix:block/argon_tube_lit",
+  "textures": {
+    "glow": "mcremix:block/argon_tube_glow_lime"
+  }
+}
