@@ -8532,7 +8532,8 @@ the thread, kept unless Taran objects) as: each wood its own design, themed on w
 vanilla's sixteen pixels a block rather than recoloured from vanilla's; vanilla's oak chest, trapped chest and crafting
 table stay as they are; vanilla's barrel is spruce-coloured, so it stays the spruce one, and the other ten woods, oak
 among them, get barrels. Built on main at 0.70.0 (ca80fb72), merged with main at 0.71.0 (1df4608d), 0.71.2
-(fd2095e7, with 0.71.1) and 0.72.0 (8ad90ffa), whose versions landed first, to land as 0.75.0.
+(fd2095e7, with 0.71.1), 0.72.0 (8ad90ffa) and 0.74.0 (6291218b), whose versions landed first; claimed as 0.73.0, it
+lands as 0.75.0.
 
 **The looks** (`tools/gen_wood_looks.py`, new). Every face is drawn in code, pixel by pixel, in the wood's own colours
 (fitted from its planks) with fittings in colours picked from vanilla's own (iron bars, gold, copper and oxidized
@@ -8605,7 +8606,7 @@ barrel and the aqua one from an oak barrel, and checks JEI shows vanilla's barre
 `aBarrelOfAnyWoodHoldsThingsAndOpens` (new): an oak barrel facing up is a fisherman's workplace in the world's points of
 interest, opens a 27-slot menu and shows open until it is closed, a named warped barrel with five cod keeps both through
 a reload and drops named, and a hopper fills one; the tabs test finds the barrels after vanilla's. On the final tree,
-merged with 0.72.0, 717 of 717 GameTests plain, 724 of 724 with `-Pcompanions` and 717 of 717 with `-Pquests` (174
+merged with 0.74.0, 718 of 718 GameTests plain, 725 of 725 with `-Pcompanions` and 718 of 718 with `-Pquests` (174
 quests); `tools/gen_assets.py` run again changed nothing.
 
 **Review.** One round over the whole change, which found no bug. It tidied `WoodBlockItem`'s comments (barrels burn
@@ -8637,8 +8638,8 @@ luma up to 0.95, vanilla's 0.40 to 0.61). The crystals, needles and granules wer
 colour, so a heap of them read as a honeycomb. And the outlines of the six crystal dyes and of the iron catalyst were
 all but black (plum's down to luma 3). The pale and mixed dyes, recoloured from vanilla's purple and brown dyes, kept
 their lightness offsets but lost the contrast: their outlines sat at 0.63 to 0.72 of their bodies' luma, vanilla's at
-0.44 to 0.54. Built on main at 0.71.2 (fd2095e7) and merged with 0.72.0 (8ad90ffa), 0.74.0 (f9c952a3, the shared
-source) and the wood looks' 0.75.0 (2cfe3777, written after 0.74.0).
+0.44 to 0.54. Built on main at 0.71.2 (fd2095e7) and merged with 0.72.0 (8ad90ffa), 0.74.0 (main 6291218b) and the
+wood looks' 0.75.0 (765bb26a), which is the shared source.
 
 **One way of shading** (`tools/gen_chem_items.py`, new). Every chemical's item is drawn there in a few tones of its own
 colour, stepped in OKLab lightness (0.075 a tone; 0.1 on a crystal's flat faces), the shadows leaning cool and the
