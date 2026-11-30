@@ -1,18 +1,29 @@
 package com.mcremix.assembly;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.content.equipment.goggles.GogglesItem;
 
+import net.createmod.catnip.client.render.model.BakedModelBufferer;
+import net.createmod.catnip.ghostblock.GhostBlockParams;
+import net.createmod.catnip.ghostblock.GhostBlockRenderer;
 import net.createmod.catnip.ghostblock.GhostBlocks;
+import net.createmod.catnip.impl.client.render.ColoringVertexConsumer;
 import net.createmod.catnip.outliner.Outliner;
+import net.createmod.catnip.render.SuperRenderTypeBuffer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
@@ -44,9 +55,11 @@ public final class AssemblyGhosts {
 		Blueprint.Plan plan = core.plan();
 		for (Blueprint.Need need : plan.needs()) {
 			Object slot = slot(pos, need.part());
-			if (need.block() != null)
-				GhostBlocks.getInstance().showGhostState(slot, need.block().defaultBlockState()).at(need.pos())
-					.breathingAlpha();
+			if (need.block() != null) {
+				BlockState ghost = need.block().defaultBlockState();
+				GhostBlocks.getInstance().showGhost(slot, new Ghost(ghost, need.pos()),
+					GhostBlockParams.of(ghost).at(need.pos()), 1);
+			}
 			if (need.blocked())
 				Outliner.getInstance().showAABB(slot, new AABB(need.pos()).deflate(1 / 64d)).colored(0xE85A50)
 					.lineWidth(1 / 16f);
@@ -67,5 +80,35 @@ public final class AssemblyGhosts {
 
 	private static Object slot(BlockPos core, int part) {
 		return "mcremix_assembly_" + core.asLong() + "_" + part;
+	}
+
+	/**
+	 * A missing block, drawn as Create's see-through ghost is but always: Create's fades with its placement helper's
+	 * arrows, so with none showing it isn't drawn at all.
+	 */
+	private static final class Ghost extends GhostBlockRenderer {
+		private final BlockState state;
+		private final BlockPos pos;
+
+		Ghost(BlockState state, BlockPos pos) {
+			this.state = state;
+			this.pos = pos;
+		}
+
+		@Override
+		public void render(PoseStack ms, SuperRenderTypeBuffer buffer, Vec3 camera, GhostBlockParams params) {
+			Minecraft mc = Minecraft.getInstance();
+			BakedModel model = mc.getBlockRenderer().getBlockModel(state);
+			float alpha = (float) GhostBlocks.getBreathingAlpha() * .75f;
+			VertexConsumer consumer = new ColoringVertexConsumer(buffer.getEarlyBuffer(RenderType.translucent()), 1, 1,
+				1, alpha);
+			ms.pushPose();
+			ms.translate(pos.getX() - camera.x, pos.getY() - camera.y, pos.getZ() - camera.z);
+			ms.translate(.5, .5, .5);
+			ms.scale(.85f, .85f, .85f);
+			ms.translate(-.5, -.5, -.5);
+			BakedModelBufferer.bufferModel(model, pos, mc.level, state, ms, (type, shaded) -> consumer);
+			ms.popPose();
+		}
 	}
 }

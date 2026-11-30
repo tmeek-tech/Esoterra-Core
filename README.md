@@ -87,19 +87,18 @@ from any heat source, the iron soaks up carbon and comes out as four **Blister S
 Blister steel is brittle, and only a Mechanical Press beats it into a **steel ingot**. Ingots press into **steel
 sheets**, and a sheet applied to a stripped log makes **Steel Casing**, the way Create makes its casings.
 
-**The blast furnace.** For steel in bulk, a **Blast Furnace** is stacked from steel sections, each built a block at
-a time round its item: a **Hearth** (bricks under a ring of steel casing), a **Bosh** (a ring of steel pipes), one to
+**The blast furnace.** For steel in bulk, a **Blast Furnace** is stacked from steel sections, each built a block at a
+time round its item: a **Hearth** (bricks under a ring of steel casing), a **Bosh** (a ring of steel pipes), one to
 four **Stack Rings** (bricks bound in steel casing) and a **Top** (steel casing, pipes at the corners). Charge iron
-ore, coke and limestone
-(or calcite, chalk or quicklime) at the top, blow air into the bosh with an Encased Fan (1 mB a tick for every 16 RPM)
-and light it with flint and steel. Each ore runs down into the hearth as an ingot's worth of molten **Pig Iron**,
-every two give a Slag out of the notch, and the taphole pours into whatever stands under its runner: Sand Molds, a
-crucible or a converter. Each ring past the first gets half an ore more out of a coke. Its top gas, piped off the
-ducts on the sides of the top's smooth steel cone, feeds **Hot Blast Stoves**, two across and seven tall, which burn
-it to heat their checker bricks and blow air through them as Searing hot blast: piped into the bosh through steel, it
-smelts twice as fast on the same coke. Top gas nothing draws burns off at the bleeders. A **Bessemer Converter** on a
-shaft takes the pig iron and blows air through it, or oxygen five times as fast; the carbon burning keeps it molten,
-and tipped, it pours steel.
+ore, coke and limestone (or calcite, chalk or quicklime) at the top, blow air into the bosh with an Encased Fan (1 mB
+a tick for every 16 RPM) and light it with flint and steel. Each ore runs down into the hearth as an ingot's worth of
+molten **Pig Iron**, every two give a Slag out of the notch, and the taphole pours into whatever stands under its
+runner: Sand Molds, a crucible or a converter. Each ring past the first gets half an ore more out of a coke. Its top
+gas, piped off the ducts on the sides of the top's smooth steel cone, feeds **Hot Blast Stoves**, two across and seven
+tall, which burn it to heat their checker bricks and blow air through them as Searing hot blast: piped into the bosh
+through steel, it smelts twice as fast on the same coke. Top gas nothing draws burns off at the bleeders. A **Bessemer
+Converter** on a shaft takes the pig iron and blows air through it, or oxygen five times as fast; the carbon burning
+keeps it molten, and tipped, it pours steel.
 
 **Supports.** Shafts and cogs no longer hang in the air. Each is held by a **support**: a machine,
 gearbox, clutch, gearshift, chain drive, encased shaft or cog, or a shaft or cog with a **bracket** bolted to a solid
@@ -461,16 +460,17 @@ acid strips it back to plain. **Titanium Plating** (four sheets make four) takes
 Hot, purple at Searing, blue at Blazing.
 
 **Making titanium.** Titanium has to be mined: **ilmenite**, from seams deep in the deepslate, crushes into **black
-sand**, and Power Grid's electromagnet pulls the iron out of it, leaving **rutile**. Salt water in a heated basin with nothing working it boils down to **salt**; melted in a crucible,
-an Electrolyser splits it into **molten sodium** and chlorine (sodium meeting water goes off with a bang and a burst of
-fire). Rutile and coal coke pressed with pitch make **Rutile Briquettes**, and chlorine run over one in a Steel
-Furnace at Blazing gives **titanium tetrachloride**, which fumes into white smoke and acid mist if it escapes. Stirred
-with molten sodium in a steel vat it leaves **titanium sponge** and salt. The **Arc Furnace** melts it into **titanium
-ingots**. It's a Power Grid multiblock three blocks across and four tall, built a block at a time round its item,
-the transformer: an industrial iron deck, girder posts and gantry, and copper casing round where the vessel goes. Built,
-it is a vessel on rockers under a gantry of Create's girders, with three Carbon Electrodes hanging from copper arms. Its arc is a
-quarter-ohm load, 20 V for 1.6 kW, melting only from 400 W. Water piped into its jacket keeps it from overheating, and
-once it has made 16 it tips and pours them onto a depot, belt or chest under its spout.
+sand**, and Power Grid's electromagnet pulls the iron out of it, leaving **rutile**. Salt water in a heated basin with
+nothing working it boils down to **salt**; melted in a crucible, an Electrolyser splits it into **molten sodium** and
+chlorine (sodium meeting water goes off with a bang and a burst of fire). Rutile and coal coke pressed with pitch make
+**Rutile Briquettes**, and chlorine run over one in a Steel Furnace at Blazing gives **titanium tetrachloride**, which
+fumes into white smoke and acid mist if it escapes. Stirred with molten sodium in a steel vat it leaves **titanium
+sponge** and salt. The **Arc Furnace** melts it into **titanium ingots**. It's a Power Grid multiblock three blocks
+across and four tall, built a block at a time round its item, the transformer: an industrial iron deck, girder posts
+and gantry, and copper casing round where the vessel goes. Built, it is a vessel on rockers under a gantry of Create's
+girders, with three Carbon Electrodes hanging from copper arms. Its arc is a quarter-ohm load, 20 V for 1.6 kW,
+melting only from 400 W. Water piped into its jacket keeps it from overheating, and once it has made 16 it tips and
+pours them onto a depot, belt or chest under its spout.
 
 **New colours.** Sixteen dye colours join vanilla's sixteen. The coal tar colours, from the dye works: **plum**,
 **indigo**, **malachite green** and **maroon**, with **lilac**, **periwinkle** and **mint** mixed from the first three
