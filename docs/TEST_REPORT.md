@@ -12,13 +12,14 @@ blast furnace multiblock for making steel?" and said "Yes please". Built on 0.52
 open cards. Tested on 2026-11-30 against the same versions as 0.46.1.
 
 **Result:** 0.53.0 built with no errors and passed every GameTest in a fresh test world: 635 of 635 plain, 642 of 642
-with `-Pcompanions` and 635 of 635 with `-Pquests`, where FTB Quests loaded 162 quests. In a dev client a working
-furnace by day and at night, its taphole running into a converter, the converter pouring steel, the three JEI pages and
-the three Ponder scenes were looked at. Not checked: the jar on a real Forge server.
+with `-Pcompanions` and 635 of 635 with `-Pquests`, where FTB Quests loaded 162 quests. The suites ran before main's
+0.52.2 was merged in, which brought only textures, their generators and docs, none of which a test server loads. In a
+dev client a working furnace by day and at night, its taphole running into a converter, the converter pouring steel,
+the three JEI pages and the three Ponder scenes were looked at. Not checked: the jar on a real Forge server.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.53.0.jar`, JAR_BYTES bytes, SHA-256 `JAR_SHA`; `builds/mcremix-1.20.1-0.53.0.zip` holds the same jar. Its `mods.toml` says 0.53.0; it carries book `BOOK_HASH`; none of its PNG_COUNT PNGs carries a `caBX` chunk; every resource in it matches the source; it has no GameTest class |
+| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.53.0.jar`, 9,857,838 bytes, SHA-256 `80cfa5c9…e23dc6b3`; `builds/mcremix-1.20.1-0.53.0.zip` holds the same jar. Its `mods.toml` says 0.53.0; it carries book `1094f43358b9dc7a`; none of its 2,775 PNGs carries a `caBX` chunk; every resource in it matches the source; it has no GameTest class |
 | Generators | Pass | `tools/gen_assets.py` and `tools/gen_quests.py` run again on the final tree changed nothing |
 | GameTests, plain | Pass | 635 of 635: the 614 of 0.52.2 and the 21 of `BlastFurnaceTests` |
 | GameTests, with companions | Pass | 642 of 642. One run before it lost `partFrictionFollowsMaterialAndWeathering` (`KineticTests`, untouched here): its plain copper bracket weathered within the test's 10 ticks (0.1875 su per RPM where it wants 0.125), the random-tick flake known for copper parts since 0.27.0 |
