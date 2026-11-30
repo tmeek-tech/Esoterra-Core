@@ -1,7 +1,9 @@
 package com.mcremix.kiln;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
@@ -14,7 +16,10 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder.Pro
 import com.simibubi.create.foundation.fluid.FluidIngredient;
 
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
@@ -68,6 +73,24 @@ public class SteelFurnaceRecipe extends ProcessingRecipe<RecipeWrapper> {
 			if (r.catalyst() == null)
 				return r;
 		return recipes.isEmpty() ? null : recipes.get(0);
+	}
+
+	/**
+	 * What any of {@code recipes} runs over, by name, as "Alumina or Zinc Catalyst": what a Steel Furnace or hot tube
+	 * says it needs when none of it lies there, since ethanol takes either (0.71.0).
+	 */
+	public static Component catalystNames(List<SteelFurnaceRecipe> recipes) {
+		MutableComponent names = null;
+		Set<Item> named = new HashSet<>();
+		for (SteelFurnaceRecipe r : recipes) {
+			if (r.catalyst() == null || r.catalyst().getItems().length == 0)
+				continue;
+			ItemStack first = r.catalyst().getItems()[0];
+			if (named.add(first.getItem()))
+				names = names == null ? first.getHoverName().copy()
+					: Component.translatable("mcremix.goggles.either", names, first.getHoverName());
+		}
+		return names == null ? Component.empty() : names;
 	}
 
 	public FluidIngredient feed() {

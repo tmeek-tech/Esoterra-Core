@@ -81,11 +81,15 @@ public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 	 * catalyst butadiene (0.71.0), as the Steel Furnace picks ({@link SteelFurnaceRecipe#pick}).
 	 */
 	public static Optional<SteelFurnaceRecipe> find(@Nullable Level level, FluidStack fluid, ItemStack catalyst) {
+		return Optional.ofNullable(SteelFurnaceRecipe.pick(jobsFor(level, fluid), ingredient -> ingredient.test(catalyst)));
+	}
+
+	/** The jobs a hot tube can do that take {@code fluid}. */
+	private static List<SteelFurnaceRecipe> jobsFor(@Nullable Level level, FluidStack fluid) {
 		if (level == null || fluid.isEmpty())
-			return Optional.empty();
-		List<SteelFurnaceRecipe> recipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.STEEL_FURNACE_TYPE.get())
-			.stream().filter(r -> runs(r) && r.feed().test(fluid)).toList();
-		return Optional.ofNullable(SteelFurnaceRecipe.pick(recipes, ingredient -> ingredient.test(catalyst)));
+			return List.of();
+		return level.getRecipeManager().getAllRecipesFor(ModRecipes.STEEL_FURNACE_TYPE.get()).stream()
+			.filter(r -> runs(r) && r.feed().test(fluid)).toList();
 	}
 
 	public static boolean isCatalyst(@Nullable Level level, ItemStack stack) {
@@ -165,9 +169,10 @@ public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 	@Override
 	protected void addDetails(List<Component> tooltip) {
 		Optional<SteelFurnaceRecipe> found = find(level, in[0].getFluid(), catalyst());
+		// every catalyst that would do, ethanol's two among them (0.71.0)
 		if (found.isPresent() && job.equals("no_catalyst"))
 			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.bench.needs",
-				found.get().catalyst().getItems()[0].getHoverName()).withStyle(ChatFormatting.RED)));
+				SteelFurnaceRecipe.catalystNames(jobsFor(level, in[0].getFluid()))).withStyle(ChatFormatting.RED)));
 		if (found.isPresent() && wear > 0)
 			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.steel_furnace.wear",
 				found.get().catalyst().getItems()[0].getHoverName(), 100 * wear / found.get().catalystLasts())

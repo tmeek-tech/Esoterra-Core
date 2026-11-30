@@ -815,8 +815,9 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 				.withStyle(ChatFormatting.GREEN);
 			case TOO_COLD -> Component.translatable("mcremix.goggles.needs_heat", r.heat().displayName())
 				.withStyle(ChatFormatting.RED);
+			// every catalyst that would do, ethanol's two among them (0.71.0)
 			case NO_CATALYST -> Component.translatable("mcremix.goggles.steel_furnace.no_catalyst",
-				r.catalyst().getItems()[0].getHoverName()).withStyle(ChatFormatting.RED);
+				SteelFurnaceRecipe.catalystNames(recipes)).withStyle(ChatFormatting.RED);
 			case FULL -> Component.translatable("mcremix.goggles.steel_furnace.full").withStyle(ChatFormatting.GOLD);
 			case WAITING -> feed.getFluidAmount() >= r.feed().getRequiredAmount() && r.coFeed() != null
 				? Component.translatable("mcremix.goggles.steel_furnace.waiting_for", r.coFeed().getRequiredAmount(),

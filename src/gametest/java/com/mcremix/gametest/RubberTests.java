@@ -8,6 +8,7 @@ import static com.mcremix.gametest.GlassLabTests.fire;
 import static com.mcremix.gametest.GlassLabTests.fluids;
 import static com.mcremix.gametest.GlassLabTests.roof;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.mcremix.McRemix;
@@ -23,6 +24,7 @@ import com.mcremix.registry.ModItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
@@ -96,6 +98,33 @@ public class RubberTests {
 				"the alumina tube should give 250 mB of ethylene, made " + amount(aluminaMade, Chemical.ETHYLENE));
 			FluidStack drawn = SteelFurnaceTests.pipes(zinc).drain(100, FluidAction.SIMULATE);
 			h.assertTrue(holds(drawn, Chemical.BUTADIENE, 100), "a pipe should draw the butadiene off, drew " + of(drawn));
+		});
+	}
+
+	/**
+	 * Ethanol with neither catalyst there: a Steel Furnace and a hot tube each say they need alumina or the zinc
+	 * catalyst, not whichever the game happens to list first, so a furnace whose alumina wore out never asks for zinc.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void withNoCatalystEitherNamesBoth(GameTestHelper h) {
+		SteelFurnaceBlockEntity furnace = SteelFurnaceTests.fed(h, p(3, 2, 4), Chemical.WOOD_SPIRIT.stack(2),
+			Chemical.ETHANOL.stack(500));
+		BlockPos tube = p(9, 3, 4);
+		fire(h, tube.below());
+		h.setBlock(tube, ModBlocks.HOT_TUBE.getDefaultState());
+		roof(h, tube);
+		fluids(h.getBlockEntity(tube), Direction.NORTH).fill(Chemical.ETHANOL.stack(250), FluidAction.EXECUTE);
+		BenchGlassBlockEntity glass = (BenchGlassBlockEntity) h.getBlockEntity(tube);
+		h.succeedWhen(() -> {
+			h.assertTrue(furnace.job() == SteelFurnaceBlockEntity.Job.NO_CATALYST && glass.job().equals("no_catalyst"),
+				"both should want a catalyst, the furnace is " + furnace.job() + " and the tube " + glass.job());
+			List<Component> furnaceSays = new ArrayList<>(), tubeSays = new ArrayList<>();
+			furnace.addToGoggleTooltip(furnaceSays, false);
+			glass.addToGoggleTooltip(tubeSays, false);
+			for (String says : new String[] { Keys.of(furnaceSays), Keys.of(tubeSays) })
+				h.assertTrue(says.contains(ModItems.ALUMINA.get().getDescriptionId())
+					&& says.contains(ModCar.ZINC_CATALYST.get().getDescriptionId()),
+					"goggles should name alumina and the zinc catalyst, they show " + says);
 		});
 	}
 

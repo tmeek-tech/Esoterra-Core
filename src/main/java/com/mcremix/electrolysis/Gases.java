@@ -37,9 +37,8 @@ import net.minecraftforge.fluids.FluidStack;
  * one, titanium tetrachloride fuming into white smoke and that same mist, blast furnace gas as a grey haze that
  * poisons and flashes at a flame, hydrogen sulfide as a deadly sinking cloud unseen when thick, sulfur dioxide as a
  * choking haze that kills plants, sulfur trioxide as a stinging acid fog that eats into metal, butadiene as a sinking
- * haze that flashes at a flame (0.71.0), and the others (air and
- * the compressed gases among them) with a hiss and nothing more. A vat is closed and keeps its gases for pipes to draw
- * off.
+ * haze that flashes at a flame (0.71.0), and the others (air and the compressed gases among them) with a hiss and
+ * nothing more. A vat is closed and keeps its gases for pipes to draw off.
  */
 public class Gases {
 	public static void escape(ServerLevel level, Vec3 at, List<FluidStack> gases) {

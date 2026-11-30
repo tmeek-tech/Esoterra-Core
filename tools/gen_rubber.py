@@ -135,7 +135,7 @@ def recipes():
         'ingredients': [item('mcremix:zinc_catalyst'), {'fluid': 'mcremix:ethanol', 'amount': 250}],
         'results': [{'fluid': 'mcremix:butadiene', 'amount': 125}, {'fluid': 'mcremix:hydrogen', 'amount': 125}]})
     # Buna: butadiene squeezed with a touch of sodium, no heat wanted, at PVC resin's speed; a bale is worth a raw
-    # rubber, so a tyre's rubber takes as much ethanol as its latex would be in buckets
+    # rubber, so a tyre's rubber takes as much ethanol as it would latex
     G.recipe('pressurizing/polybutadiene', {
         'type': 'mcremix:pressurizing', 'heat': 'cold', 'min_speed': 256, 'processingTime': 80,
         'ingredients': [{'fluid': 'mcremix:butadiene', 'amount': 125}, {'fluid': 'mcremix:molten_sodium', 'amount': 5}],
@@ -190,5 +190,7 @@ def lang():
             'Synthetic rubber: _butadiene_ squeezed with a touch of _molten sodium_, as _Buna_ was. Cure it hot with '
             '_sulfur_, as raw rubber is, into the same _rubber_.'),
         'entity.mcremix.butadiene_cloud': 'Butadiene Cloud',
+        # a Steel Furnace or hot tube with ethanol and neither catalyst names both
+        'mcremix.goggles.either': '%s or %s',
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

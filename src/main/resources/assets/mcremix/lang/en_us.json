@@ -5584,5 +5584,6 @@
   "item.mcremix.zinc_catalyst.tooltip.summary": "Zinc oxide _pressed_ with _alumina_. Laid in a _Steel Furnace's_ chamber or a _hot tube_, it turns _ethanol_ at _Hot_ into _butadiene_ and _hydrogen_, where alumina would give ethylene. A tablet lasts _16 buckets_ of ethanol.",
   "item.mcremix.polybutadiene": "Polybutadiene",
   "item.mcremix.polybutadiene.tooltip.summary": "Synthetic rubber: _butadiene_ squeezed with a touch of _molten sodium_, as _Buna_ was. Cure it hot with _sulfur_, as raw rubber is, into the same _rubber_.",
-  "entity.mcremix.butadiene_cloud": "Butadiene Cloud"
+  "entity.mcremix.butadiene_cloud": "Butadiene Cloud",
+  "mcremix.goggles.either": "%s or %s"
 }

@@ -7839,3 +7839,64 @@ back out. Pictures in `builds/screenshots/0.69.0`.
 Known gaps: a Create deployer holding an empty flask scoops along its view as a player does, so where the block in
 front of it is not a source it can reach one a few blocks on (Create keeps its own buckets to the block in front);
 goggles call a flask in a bench idle, as it works nothing.
+
+## 105. Synthetic rubber: ethanol over a zinc catalyst, squeezed with sodium (0.71.0)
+
+Taran asked on 2026-11-30 at 19:54 UTC: "Can you add a way to get rubber synthetically without jungle trees?" Rubber
+came only from latex tapped from living jungle trees (0.48.0, section 70). Built on main at 0.68.1 (8605d3ec), then
+merged with 0.69.0 (39e964e7). Two cards went to Taran with it, and the build stands on Claude's picks for both
+(below).
+
+**The route** (`tools/gen_rubber.py`; card 2, Claude's pick: ethanol over a zinc catalyst). Lebedev's process of 1932
+and the Buna rubber made from it, each step one the player already knows:
+
+- **Zinc Catalyst** (`ModCar.ZINC_CATALYST`): four zinc oxide and an alumina pressed into two
+  (`compacting/zinc_catalyst`), as the Iron Catalyst is iron nuggets and alumina.
+- **Butadiene** (`Chemical.BUTADIENE`, a gas, so no bucket): ethanol over the zinc catalyst lying in a Steel Furnace's
+  chamber at Hot gives 125 mB of butadiene and 125 of hydrogen for every 250, 100 ticks a batch, the catalyst wearing
+  an item every 16 buckets (`steel_furnace/butadiene`; two ethanol give a butadiene, a hydrogen and two water, the
+  water going up the chimney as ethylene's does). Over alumina ethanol still gives ethylene: the catalyst lying in the
+  chamber picks the job (`SteelFurnaceRecipe.pick`), as for reforming and cracking naphtha. A hot tube does it too,
+  250 mB at a time, and `HotTubeBlockEntity.find` now picks its job by its catalyst the same way. Before, it took the
+  first job that took the fluid, so with two ethanol jobs a tube holding the zinc catalyst could have stood waiting for
+  alumina.
+- **Polybutadiene** (`ModCar.POLYBUTADIENE`): butadiene squeezed in a Pressurizer at 256 RPM or faster, no heat wanted,
+  with 5 mB of molten sodium piped in beside every 125 mB (a second fluid, in its own tank), 80 ticks a bale at 256
+  (`pressurizing/polybutadiene`): sodium-made polybutadiene was the Soviet SK-B and the German Buna, BUtadiene and
+  NAtrium.
+- **Rubber**: four polybutadiene mixed hot with sulfur cure into four Rubber (`mixing/rubber_from_polybutadiene`), the
+  item raw rubber cures into, so tyres, wheels and everything rubber goes into take either (card 1, Claude's pick: same
+  rubber, same tyres).
+
+A bale is worth a raw rubber, so a tyre's six rubber take 1,500 mB of ethanol this way, as many millibuckets as of
+latex the tap way.
+
+**Butadiene let loose** (`ButadieneCloud`, `ModEntities.BUTADIENE_CLOUD`, `Gases.escape`). Twice as heavy as air, it
+sinks and pools as the faintest warm haze, a bucket's worth hanging fifteen seconds; it harms nothing that breathes
+it, but flashes at a flame as fuel gas does (`FlammableGasCloud`).
+
+**Pictures** (`tools/gen_rubber.py`). Polybutadiene is a bale of pale amber, three quarters on as synthetic rubber is
+baled, with a gloss streak across its top and a glint on its front edge, drawn in `gen_car_items`' rows of letters
+(`gen_car_items.texture` now takes art from another file). The Zinc Catalyst is a heap of six pressed tablets in zinc
+oxide's cool white, each a short disc with its rim in shade, creased where one lies over another. Outlines take the
+colours beside them by 0.65.0's rule (0.45 on the lit sides, 0.36 on the shaded, 0.5 in a gap the tablets close
+round), never near-black. Butadiene's fluid is a colourless gas's (`gen_assets.CHEMICALS`, `GASES`).
+
+**Formulas** (`gen_formulas`). Butadiene shows CH2=CH-CH=CH2 as a skeletal zigzag (C4H6), and polybutadiene its chain,
+the double bond moved to the middle of each unit ((C4H6)n). Polyisoprene's drawing is now on raw rubber and latex
+only: cured rubber and tyres may be either chain, so they show neither.
+
+**Text.** Tooltips for the Zinc Catalyst and Polybutadiene; the Steel Furnace's fluid jobs and the hot tube's list
+ethanol over the zinc catalyst (`gen_gasoline.lang`, which owns them). A Ponder scene, "Making rubber from ethanol"
+(`CarScenes.synthetic`, `ponder/rubber/synthetic.nbt`: on a 5x5 plant floor, a Steel Furnace fed ethanol from a tank
+behind it, its top piped over in steel to a Pressurizer turned by a motor at its side, and a tank of molten sodium
+piped into the vessel's back), five boxes, on the catalyst, polybutadiene and Rubber; Rubber shows the tree tap's
+scene too. A quest, "Synthetic Rubber", in the off-road chapter after Polyethylene and Molten Sodium, its task a
+polybutadiene. The Rubber quest now opens when either the Tree Tap or Synthetic Rubber is done (FTB Quests'
+`dependency_requirement: "one_completed"`, written for a quest given `any_dep` in `tools/gen_quests.py`), so its lines
+to the vinegar and sulfur quests went (the synthetic way needs no vinegar), and its text says polybutadiene cures the
+same way. Its key, title and task are unchanged, so its progress stays.
+
+**Cards** (2026-11-30, about 20:20 UTC; the build is on the picks). (1) Synthetic tyres: the same rubber and the same
+tyres (built), or tyres of their own that roll easier but grip worse in the rain. (2) Butadiene's source: ethanol over
+a zinc catalyst (built), naphtha cracking giving a third gas off every ethylene plant, or both.
