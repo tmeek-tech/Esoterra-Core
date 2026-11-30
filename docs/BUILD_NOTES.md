@@ -7102,7 +7102,8 @@ its neighbour's if it reaches out of its block, so a part that does (the bench's
 kept clear of the neighbour's faces by hand.
 
 **What it found**: 490 fights and 36 near ones in 47 models and blockstates on main as it was (0.56.0 with 0.53.2),
-and more as 0.58.1's glass lines and 0.59.0's benches came in (the last two bullets). Fixed, by generator:
+and more as 0.58.1's glass lines, 0.59.0's benches and 0.61.0's engines came in (the last three bullets). Fixed, by
+generator:
 - Catwalks (`gen_decor.catwalk`): the edge band of each side lay in the grating's top and in its neighbour band's faces
   at the corners. The north and south bands now stand 0.1 px proud of the grating, up and out, and the east and west
   ones 0.05 px (`steel_catwalk_edge_side`), so at a corner no two of their faces share a plane. The inventory model's
@@ -7134,6 +7135,15 @@ and more as 0.58.1's glass lines and 0.59.0's benches came in (the last two bull
   glass standing on it, 224 fights over five pieces' blockstates, seen from below when nothing solid is under the
   bench. Its underside is now a sheet 0.1 px below the block, the plate's sides still stopping at 0, so that none of
   them lies in a side of the block under the bench.
+- The engines (`gen_oil`, `gen_gasoline`, from 0.61.0): the diesel's item drew its piston at the top of its stroke,
+  its skirt in the plane of the cylinder's open back, so it now stands 0.1 px short of it; its right bearing cap ran
+  0.25 px into the flywheel and shared its top, so it stops at the flywheel. The V6's cam pulleys are 0.1 px inside
+  the crank's pulley's rim each side where they cross it (`CAM_X`, 0.05 before; separate moving parts, so out of the
+  checker's sight).
+- The metal large cogwheels (`gen_assets.large_cogwheel_base`): they took Create's large cogwheel model, whose turned
+  inner case is 0.025 px inside the other, top and bottom, over 331 square px; it flickers from about 25 blocks
+  (Create's own does too). They now take a copy of it (`tools/create_large_cogwheel_models.json`, with and without
+  the shaft, the rotating part being the shaftless one) with the turned case 0.1 px inside.
 
 **By hand**, the parts drawn in code. A machine whose item model shows it whole (the Bessemer converter, the arc
 furnace, the bellows, the crucible, the pressurizer, the coil winder, the rocket's sections) has its moving parts
@@ -7150,6 +7160,7 @@ frame rail; the awning's hem tops out 0.1 px under the cloth.
 
 **Left as they are**: 329 overlaps Create draws itself in models we inherit or copy (the gearbox, mechanical arm,
 deployer, mixer, press and millstone items, the steam engine's gauge, the gantry carriage), which look the same in
-Create; 784 pairs 0.05 to 0.1 px apart on purpose (224 of them the bench's base under its glass), which can only flicker
-beyond about 35 to 50 blocks, where they are a pixel or less; a 0.6 square px overlap of the gasoline engine's hub on
-its rubber, left to the thread reworking that engine; and the off-roader's few overlaps that are inside other boxes.
+Create; 1,786 pairs 0.05 to 0.1 px apart on purpose (271 at 0.05, 896 at 0.075, Create's large cogwheel teeth over
+its case, kept in the copy, and 619 at 0.1, 224 of them the bench's base under its glass), which can only flicker
+beyond about 35 to 50 blocks, where they are a pixel or less; and the off-roader's few overlaps that are inside other
+boxes. The 0.6 square px overlap found on the old gasoline engine's hub went with it in 0.61.0.
