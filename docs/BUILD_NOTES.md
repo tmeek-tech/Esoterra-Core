@@ -8370,15 +8370,97 @@ put out a Rocket Nose under the wall in about six seconds. Pictures and a film i
 
 Known gaps: fired (tinted) titanium plating isn't taken where plating is.
 
-## 112. A look of its own for every wood's chests, tables and barrels (0.73.0)
+## 112. Benches that hang off each other and come down like scaffolding (0.72.0)
+
+Taran asked on 2026-11-30 at 21:14 UTC: "Can you make a bench placed on the side of another bench connect horizontally
+and not have a base? The whole thing should come down like scaffolding if its support is broken." Read as: a bench with
+nothing under it hangs from a bench beside it, with no base and a bar across to that bench's rod; one beside a bench
+but standing on a floor keeps its base; and whatever nothing holds up comes down, a block a tick. A card asked whether
+glass in a falling bench should smash or drop whole; Taran picked smash (21:48 UTC). Built on main at 0.69.1
+(64879001), then merged with main through 0.71.2 (fd2095e7): 0.69.2, 0.69.3, 0.70.0, 0.71.0, 0.71.1 and 0.71.2.
+
+**What holds a bench up** (`BenchSupport`). A bench, empty or holding glass, stands on whatever is under it but air, a
+liquid or another bench (a campfire counts, as a still stands over one), and there it keeps its casing base. On a bench
+it is stacked, with no base, its rod running on down into that one's. With air or a liquid under it, it hangs from a
+bench beside it (`HANG`, a new state on the bench and on every piece of glass: none, north, east, south or west), with
+no base. As scaffolding reaches, a bench hangs at most six out (`REACH`) from one held up from below: each bench out
+sideways counts one, and benches stacked on one count as it does, so a stack hanging off a chain is held as its bottom
+bench is. Which bench it hangs from is the first step of the shortest way down to something standing (a search that
+goes down through stacked benches for nothing and out sideways for one), keeping to the one it hangs from now where
+another would do as well, so a bar stays put when a second bench comes alongside or glass goes in. A bench in a chunk
+not loaded counts as held, so nothing comes down at the loaded area's edge. A liquid never holds a bench up, so
+liquid spilt by a falling bench can't catch the one above it. A bench is not set down where nothing would hold it
+(`canSurvive`), so the seventh out, or one in mid air with no bench beside it, stays in the hand.
+
+**Drawn** (`bench_hang` in `tools/gen_assets.py`, `models/block/lab_bench/hang_<side>.json`). A hanging bench has no
+base; a bar a pixel square runs at the top of its rod (14.25 to 15.25) from the middle of its own rod across to the
+middle of the rod of the bench it hangs from, its ends hidden in both, with a boss 2.5 pixels square round its own rod
+where it starts and a cap closing the rod's foot. Every bench's rod stands on the same corner, so a bar always runs
+straight along x or z. Only the hanging bench draws a boss, so two benches hanging from one rod never draw one in the
+same place. The bar is in the bench's blockstate and each piece's (when `bench`), one part per side;
+`tools/check_zfight.py` finds no fights. Turned or mirrored, as a contraption or a structure turns it, a bench turns
+its bar with it (`Hang.rotate`, `Hang.mirror`), and the still head, coil condenser, cow receiver and hot tube turn
+their own facing or axis on top of that.
+
+**Coming down.** A bench whose neighbours change (from any side but above, as nothing above holds it up) is redrawn as
+it is now held, and if nothing holds it, put on a list looked at once the level's tick is over
+(`BenchSupport.onLevelTick`); any still not held then comes down. An empty bench drops as itself. Glass in a bench
+breaks as it does without Silk Touch (`LabGlassBlock.comeDown`): no glass, what it held spilling where it stood, its
+items dropping loose, and the bench dropping as a bench. As each goes, the benches beside and above it look again at
+the next tick's end, so a stack and what hangs from it come down a block a tick, as scaffolding does. Not a scheduled
+block tick, as those are one per block and place and a cracked piece's shatter already uses its own. A bench set down
+where nothing holds it, as a piston or contraption may, comes down after that tick too (`onPlace`).
+
+**Text.** The Lab Bench's tooltip says one set beside a bench in mid air hangs from it, and that taken away from what
+holds them up benches come down, like scaffolding. The "Lab benches" Ponder scene ends with two benches clicked onto the
+stack's side ("Click a bench onto another's side and it hangs off it, no base needed") and the bench they hang from
+mined, the two coming down after it ("Knock out what holds them up and down they come, like scaffolding");
+`ponder/lab/benches.nbt` holds them. `docs/DESIGN.md` has the rules.
+
+**Tests** (`LabBenchTests`, 3 new, 1 changed). `aBenchBesideABenchHangsFromIt`: benches clicked out sideways from a
+stacked bench hang from the one before, no base, out to six, and the seventh is not set down; one beside a bench on the
+floor keeps its base; one on a hanging bench is stacked; a round flask clicked into a hanging bench goes in, the bench
+still hanging; a bench in mid air beside a stone pillar is not set down; water under a bench holds nothing and a lit
+campfire holds it on its base; a hanging bench and a still head in one, turned a quarter or mirrored, hang the turned
+way. `benchesComeDownLikeScaffolding`: a stack with a round flask of water, a hand flask in a bench hanging from it, a
+bench on that and one further out all come down once the bottom bench is mined, four bench items and no glass, the
+water spilt, and a bench on the floor beside them stays. `aBenchHeldTwoWaysStaysWhenOneGoes`: a bench between two
+stacks keeps to the first when the second comes and when a flask goes into it; with the first stack's bottom mined, it
+hangs from the second and the first's upper bench from it, nothing falling; with the second's mined too, the three come
+down, three bench items. `benchesStackAndOnlyTheBottomOneKeepsItsBase` now has the benches above a mined one come
+down with their glass broken, rather than standing on a base of their own. On the final tree, 716 of 716 GameTests
+plain, 723 of 723 with `-Pcompanions` and 716 of 716 with `-Pquests` (174 quests); `tools/gen_assets.py` and
+`tools/gen_quests.py` run again changed nothing, and `tools/check_zfight.py` found no fights.
+
+**Review.** One round over the change. It found that a bench's bar did not turn when a contraption or structure turned
+it (glass and benches now turn `HANG`, the pieces that face a way calling it before turning their facing), and that
+glass clicked into a bench hanging between two equally near benches could swap its bar to the other (it now keeps the
+bench's); both have tests above.
+
+**Checked in game.** On the dev server over RCON, with a client joined: a still over a campfire, its cow receiver's
+bench hanging off the glass column's rod and its condenser stacked on that; a stack with a chain hanging off it, glass
+in some, a bench stacked on a hanging one and another hanging north; each bar running straight from rod to rod at the
+bench's top, its boss on the hanging bench's own rod and the hanging rods' feet in the air. A tower of nine benches,
+a glass column in the top one, with six hanging off it (two holding glass) and two stacked on the last, a still head
+at the top: its bottom bench broken, the tower came down from the bottom up, then the chain from the tower out, then
+the stack on its end, the benches dropping and the glass smashing. A smaller rig with a round flask of water spilt its
+bucket as it came down. And the Ponder scene's two new steps. The look found nothing to fix. Pictures and a GIF in
+`builds/screenshots/0.72.0`.
+
+Known gaps: a bench is checked when something beside or under it changes, and its hanging side is all it keeps, so a
+bench left more than six out only by a longer way round, with nothing beside it changing (the stack a chain hangs from
+mined while a bench on its other side still holds it), stays up until something next to it changes; a schematicannon
+setting a hanging bench before the one it hangs from loses it.
+
+## 113. A look of its own for every wood's chests, tables and barrels (0.73.0)
 
 Taran asked on 2026-11-30 at 21:54 UTC, of 0.67.0's chests and tables: "Can you make a unique look for every chest and
 crafting table and do barrels in every wood type with a unique look too? Make the textures high quality." Read (said in
 the thread, kept unless Taran objects) as: each wood its own design, themed on where the tree grows, drawn new at
 vanilla's sixteen pixels a block rather than recoloured from vanilla's; vanilla's oak chest, trapped chest and crafting
 table stay as they are; vanilla's barrel is spruce-coloured, so it stays the spruce one, and the other ten woods, oak
-among them, get barrels. Built on main at 0.70.0 (ca80fb72), merged with main at 0.71.0 (1df4608d) and at 0.71.2
-(fd2095e7, with 0.71.1), and claimed as 0.73.0, 0.72.0 being another thread's.
+among them, get barrels. Built on main at 0.70.0 (ca80fb72), merged with main at 0.71.0 (1df4608d), 0.71.2
+(fd2095e7, with 0.71.1) and 0.72.0 (8ad90ffa), whose versions landed first, to land as 0.73.0.
 
 **The looks** (`tools/gen_wood_looks.py`, new). Every face is drawn in code, pixel by pixel, in the wood's own colours
 (fitted from its planks) with fittings in colours picked from vanilla's own (iron bars, gold, copper and oxidized
