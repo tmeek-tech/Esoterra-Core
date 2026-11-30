@@ -102,9 +102,9 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	public static final int SEATS = 4, CHEST_SLOTS = 27;
 	/**
 	 * The chest behind the back seats (0.74.0, Taran: "Can you make the round object in the back of the off-roader a
-	 * chest instead?"), body frame: vanilla's chest drawn at {@link #CHEST_SCALE} with its latch to the back, the middle
-	 * of its underside here, on a plank shelf a tenth of a pixel under it. How far it reaches each way from there, as
-	 * drawn, is {@link #CHEST_HALF} across and {@link #CHEST_HEIGHT} up.
+	 * chest instead?"), body frame: vanilla's chest drawn at {@link #CHEST_SCALE} with its latch to the back, the
+	 * middle of its underside here, on a plank shelf a tenth of a pixel under it. How far it reaches each way from
+	 * there, as drawn, is {@link #CHEST_HALF} across and {@link #CHEST_HEIGHT} up.
 	 */
 	public static final double CHEST_X = 0, CHEST_Y = 0.60 + 0.1 / 16, CHEST_Z = -1.85;
 	public static final float CHEST_SCALE = 0.5f;
@@ -231,7 +231,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	 * a second at idle and four times at the redline, and drawn turning with the pistons pumping.
 	 */
 	public float crank, crankO;
-	/** How far its chest's lid is open, last tick and now: 0 shut, 1 open, a tenth more a tick as a chest's lid goes. */
+	/** How far its chest's lid is open, last tick and now: 0 shut to 1 open, a tenth a tick as a chest's goes. */
 	public float lid, lidO;
 	private double lerpX, lerpY, lerpZ;
 	private int lerpSteps, rotationSteps;

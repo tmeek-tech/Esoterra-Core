@@ -4,9 +4,10 @@ each drawn pixel by pixel as the ore items are (gen_ore_items.py): the chassis, 
 car shows them, a tyre, the raw rubber and rubber its tyres are made of, and the tree tap. Each is sixteen rows of
 letters, one per pixel ('.' empty), and its palette, 'O' its outline; light comes from the top left. Their colours are
 the car's own and Create's: the frame's steel, its cream rims and red springs, brass, brass casing's dark planks
-(andesite casing until 0.74.0), copper, a chest's oak and the awning's red (OffRoaderPaint's FACTORY). Each outline pixel takes the colour beside it, darkened as the ore
-items' are since 0.65.0 (gen_ore_items.SHADE): to 0.45 of its lightness on the top and left, 0.36 on the bottom and
-right and 0.5 in a crevice inside, never near-black. gen_car.py writes them.
+(andesite casing until 0.74.0), copper, a chest's oak and the awning's red (OffRoaderPaint's FACTORY). Each outline
+pixel takes the colour beside it, darkened as the ore items' are since 0.65.0 (gen_ore_items.SHADE): to 0.45 of its
+lightness on the top and left, 0.36 on the bottom and right and 0.5 in a crevice inside, never near-black. gen_car.py
+writes them.
 """
 from PIL import Image
 

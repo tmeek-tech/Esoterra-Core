@@ -16,11 +16,11 @@ sides andesite casing until 0.74.0, Taran: "change the andesite casing on the of
 brass casing with a cog stood on it, a face of brass-ringed lamps either side of a grille of andesite shafts, a short
 windscreen in brass, a plank shelf behind the back seats for its chest (0.74.0, where a copper drum stood: Taran, "Can
 you make the round object in the back of the off-roader a chest instead?"; OffRoaderRenderer.java draws vanilla's chest
-on it) and the exhaust's stack up the back, on tyres two blocks tall, set wide and bare. Its pictures are pixel art in relief (Picture and relief(): one texel a pixel, each pixel standing
-out by its kind's depth). Over it, on brass poles, is an awning, a part of its own: as it comes, striped, every other
-stripe taking the paint; with a banner put on it (0.52.1, Taran: "Can you make the roof customizable with banner
-patterns?"), the renderer lays the banner's own cloth where the stripes were and draws cloth_hem round it in the
-banner's colour.
+on it) and the exhaust's stack up the back, on tyres two blocks tall, set wide and bare. Its pictures are pixel art in
+relief (Picture and relief(): one texel a pixel, each pixel standing out by its kind's depth). Over it, on brass poles,
+is an awning, a part of its own: as it comes, striped, every other stripe taking the paint; with a banner put on it
+(0.52.1, Taran: "Can you make the roof customizable with banner patterns?"), the renderer lays the banner's own cloth
+where the stripes were and draws cloth_hem round it in the banner's colour.
 """
 import json
 import math

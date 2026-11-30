@@ -55,10 +55,11 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 /**
  * The off-roader (0.48.0): set down where there's room, built up part by part in its order and taken apart again by a
  * wrench; a banner laid over its awning and taken down again (0.52.1); fuelled by the bucket; its chest opened by a
- * click on it or a sneaking one anywhere, a seat in front of it taking the click (0.74.0); driven by the server, braking, and running a mob down; set down in the ground, climbing out without being thrown or turned;
- * dropped on its side or roof, rolling back onto its wheels (0.53.3); followed where its driver's game takes it, within
- * reason; falling when dug out from under; and the tree tap, which drips latex into a basin from a living jungle tree
- * only. Its physics in more detail is checked off the game, on a bench of its own.
+ * click on it or a sneaking one anywhere, a seat in front of it taking the click (0.74.0); driven by the server,
+ * braking, and running a mob down; set down in the ground, climbing out without being thrown or turned; dropped on its
+ * side or roof, rolling back onto its wheels (0.53.3); followed where its driver's game takes it, within reason;
+ * falling when dug out from under; and the tree tap, which drips latex into a basin from a living jungle tree only. Its
+ * physics in more detail is checked off the game, on a bench of its own.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -268,9 +269,9 @@ public class CarTests {
 
 	/**
 	 * Its chest (0.74.0, Taran: "Can you make the round object in the back of the off-roader a chest instead?"): a
-	 * click aimed at it opens its three rows, its lid up until it is shut again; one aimed at a seat in front of it sits
-	 * down there instead, and sat there the inventory key opens it; a bare chassis has none; and what is in it, to its
-	 * last slot, is kept through saving.
+	 * click aimed at it opens its three rows, its lid up until it is shut again; one aimed at a seat in front of it
+	 * sits down there instead, and sat there the inventory key opens it; a bare chassis has none; and what is in it, to
+	 * its last slot, is kept through saving.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void aClickOnItsChestOpensIt(GameTestHelper h) {
@@ -287,8 +288,8 @@ public class CarTests {
 		h.assertFalse(car.chestOpen(), "its lid stayed up once it was shut");
 		// over the front seats, through the back left one at the chest behind it: it sits there
 		look(car, player, 0.6, 1.3, -0.4, 0.1, 0.7, OffRoader.CHEST_Z);
-		h.assertTrue(player.getVehicle() == car && car.rider(2) == player && !(player.containerMenu instanceof ChestMenu),
-			"a click through a seat opened the chest behind it");
+		h.assertTrue(player.getVehicle() == car && car.rider(2) == player
+			&& !(player.containerMenu instanceof ChestMenu), "a click through a seat opened the chest behind it");
 		// sat in it, the inventory key opens it
 		car.openCustomInventoryScreen(player);
 		h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getContainer() == car.chest(),

@@ -146,7 +146,9 @@ public class CarScenes {
 			.placeNearTarget();
 		scene.idle(70);
 
-		// its chest (0.74.0), clicked open
+		// its chest (0.74.0), clicked open: turned round to see it, as the awning hides it from the front
+		scene.rotateCameraY(180);
+		scene.idle(25);
 		Vec3 chest = at(OffRoader.CHEST_X, OffRoader.CHEST_Y + OffRoader.CHEST_HEIGHT, OffRoader.CHEST_Z);
 		scene.overlay().showControls(chest, Pointing.DOWN, 30).rightClick();
 		scene.idle(8);
@@ -158,7 +160,9 @@ public class CarScenes {
 			.placeNearTarget();
 		scene.idle(80);
 		scene.world().modifyEntity(car, e -> ((OffRoader) e).showChestOpen(false));
-		scene.idle(15);
+		scene.idle(10);
+		scene.rotateCameraY(-180);
+		scene.idle(25);
 
 		Vec3 driver = at(OffRoader.SEAT[0][0], OffRoader.SEAT[0][1] + 0.3, OffRoader.SEAT[0][2]);
 		scene.overlay().showText(90)

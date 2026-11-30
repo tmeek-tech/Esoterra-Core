@@ -201,9 +201,9 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	}
 
 	/**
-	 * Its chest (0.74.0, where a copper drum stood): vanilla's, at {@link OffRoader#CHEST_SCALE} on the shelf behind the
-	 * back seats with its latch to the back, and its lid lifted as far as {@link OffRoader#lid} says, eased as a chest
-	 * eases it.
+	 * Its chest (0.74.0, where a copper drum stood): vanilla's, at {@link OffRoader#CHEST_SCALE} on the shelf behind
+	 * the back seats with its latch to the back, and its lid lifted as far as {@link OffRoader#lid} says, eased as a
+	 * chest eases it.
 	 */
 	private void chest(OffRoader car, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
 		float shut = 1 - Mth.lerp(partial, car.lidO, car.lid);
