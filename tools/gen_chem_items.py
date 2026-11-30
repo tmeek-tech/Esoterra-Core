@@ -19,7 +19,8 @@ drawings, as vanilla's own mixed dyes share one, moved to their colour keeping v
 lightness is scaled from the template's mean rather than offset from it, so a pale dye's outline is as dark beside its
 body as purple's is (it had been 0.70 of the body's lightness; vanilla's are 0.47 to 0.50).
 
-gen_assets.py calls items() for the chemicals; gen_colours.py calls dye() for the dyes.
+gen_assets, gen_powergrid, gen_air_art and gen_dyes_art save texture(name) for each chemical; gen_colours.dye_texture
+calls crystal_dye() or restyled_dye() for each new colour's dye.
 """
 import math
 import random
@@ -42,10 +43,6 @@ COOL, WARM = (0.0, -0.012), (0.002, 0.008)   # OKLab a/b a shadow and a light le
 
 def luma(rgb):
     return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
-
-
-def hexrgb(h):
-    return ((h >> 16) & 255, (h >> 8) & 255, h & 255)
 
 
 def tone(base, k, cool=COOL, warm=WARM, step=STEP):
@@ -252,7 +249,7 @@ def glints(pic, pixels, rng, n, rgb):
         pic.put(p, rgb)
 
 
-def clumps(pic, base, rng, n, area, opts):
+def clumps(pic, rng, n, area):
     """n little clumps standing out of a heap: a grain a tone lit with one in shade below and to the right of it."""
     spots = [p for p in sorted(area) if (p[0] + 1, p[1] + 1) in area]
     for (x, y) in rng.sample(spots, min(n, len(spots))):
@@ -297,7 +294,7 @@ def powder(name):
     speckle(pic, area, rng, grain)
     if extra.get('clumps'):
         inner = {p for p in area if all((p[0] + dx, p[1] + dy) in area for dx, dy in N4) and p[1] < 12}
-        clumps(pic, colour, rng, extra['clumps'], inner, opts)
+        clumps(pic, rng, extra['clumps'], inner)
     if extra.get('glints'):
         glints(pic, area, rng, extra['glints'], (0xFF, 0xFF, 0xFF))
     if extra.get('flecks'):  # kelp ash: unburnt black flecks and white salt in the grey
@@ -405,7 +402,8 @@ TONE = {'H': 2, 'T': 1, 'M': 0, 'R': -1}
 CRYSTAL_STEP = 0.1    # a crystal's faces are flat and sharp, so a little further apart than a heap's tones
 
 CRYSTALS = {
-    # name: colour, shadow lean, crystals back to front [(sprite, x, y)], glints
+    # name: colour, shadow lean, crystals back to front [(sprite, x, y)], a tint each crystal is moved up to 0.8 of
+    # the way to (or 0)
     'sulfur': ((0xEE, 0xDA, 0x3C), (0.012, -0.002),
                [('pyramid', 1, 3), ('pyramid', 8, 1), ('pyramid', 10, 6), ('pyramid_big', 3, 6)], 0),
     'aniline_salt': ((0xE8, 0xE6, 0xDE), (-0.002, -0.012),
