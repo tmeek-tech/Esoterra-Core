@@ -17,11 +17,11 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 
 /**
- * Draws an off-roader (0.48.0; two-block tyres set wide since 0.50.1) from the parts in {@link CarModel}: its chassis,
- * engine and body as fitted, its seats in their colours, and its running gear where its springs hold it: a solid axle at
- * each end, swinging as its wheels ride up and down, with a coil spring and a damper at each corner, the front wheels
- * steering and every wheel turning as it rolls. The body takes its paint; lamps light with the engine, the brakes and
- * reverse.
+ * Draws an off-roader (0.48.0; two-block tyres set wide since 0.50.1, four looks since 0.52.0) from the parts in
+ * {@link CarModel}: its chassis, engine and body as fitted, in its body's look, its seats in their colours, and its
+ * running gear where its springs hold it: a solid axle at each end, swinging as its wheels ride up and down, with a
+ * coil spring and a damper at each corner, the front wheels steering and every wheel turning as it rolls. The body
+ * takes its paint, or the colour its look comes in; lamps light with the engine, the brakes and reverse.
  */
 public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	private static final CarSpec SPEC = OffRoader.SPEC;
@@ -62,13 +62,14 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 
 	private void drawAll(OffRoader car, float partial, PoseStack pose, VertexConsumer out, boolean glass) {
 		CarModel model = CarModel.INSTANCE;
-		int paint = OffRoaderPaint.body(car.paint());
+		String style = OffRoader.STYLES[car.style()];
+		int paint = OffRoaderPaint.body(car.paint(), car.style());
 		look.tint(paint);
-		model.draw("chassis", pose.last(), out, look, glass);
+		model.draw(model.part("chassis", style), pose.last(), out, look, glass);
 		if (car.has(OffRoader.ENGINE))
-			model.draw("engine", pose.last(), out, look, glass);
+			model.draw(model.part("engine", style), pose.last(), out, look, glass);
 		if (car.has(OffRoader.BODY)) {
-			model.draw("body", pose.last(), out, look, glass);
+			model.draw(model.part("body", style), pose.last(), out, look, glass);
 			for (int i = 0; i < OffRoader.SEATS; i++) {
 				DyeColor colour = car.seat(i);
 				if (colour == null)

@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    "GOG",
+    "PLI"
+  ],
+  "key": {
+    "O": {
+      "tag": "mcremix:offroader_bodies"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "tag": "forge:chests/wooden"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "L": {
+      "item": "minecraft:ladder"
+    },
+    "I": {
+      "tag": "forge:ingots/steel"
+    }
+  },
+  "result": {
+    "item": "mcremix:offroader_expedition_body"
+  }
+}

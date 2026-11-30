@@ -1048,6 +1048,7 @@ c.q('engine', 2, 1, 'Off-Roader Engine', 'A diesel under the hood', [
 ], [item('mcremix:offroader_engine')], deps=['crude_oil:engine', 'dyes:lead_acid'])
 c.q('body', 2, 2, 'Body', 'Open top, roll cage', [
 	"Steel panels, a windscreen, lamps and a roll cage. The seats are Create's, fitted by hand, four at most.",
+	"Fancy another look? A few extras turn any body into a Racer, Expedition or Rover Body.",
 ], [item('mcremix:offroader_body')], deps=['steel:steel'])
 c.q('drive', 3, 0, 'Off-Roader', 'Built where it stands', [
 	"Set the chassis down, then click on four wheels, the engine, the body and a seat or four. Pour in diesel "

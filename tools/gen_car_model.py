@@ -14,6 +14,14 @@ The look is an original lifted, open-topped four-by-four on tyres two blocks tal
 cage, a step between the tyres, red coil springs and yellow dampers on solid axles. Its front is pixel art in relief
 (Picture and relief(): one texel a pixel, each pixel standing out by its kind's depth): round lamps in chrome rings
 either side of a slatted grille, amber lamps under them, and a steel bumper with a winch and tow hooks.
+
+Since 0.52.0 (Taran's "improve its looks and give a few different options. Don't worry about making it look like a
+Jeep") a body comes in four looks, each its own item: the open-top above; a desert racer (a striped wedge nose over a
+low radiator, a raked windscreen, a cage under a roof with a light bar, a wing); an expedition truck (a glass cab under
+a cream roof and a loaded rack, a snorkel, a bull bar, a ladder); and a Create-style rover (brass and andesite casing
+round a plank deck, a striped awning on brass poles, a cog on the hood, a copper tank and stack). A look's own parts
+carry its name (body_racer); CarModel.part() draws the plain part wherever a look has none. Dye paints the racer's
+and the truck's bodywork and the rover's awning.
 """
 import json
 import math
@@ -448,17 +456,412 @@ def body():
     return m
 
 
-def engine():
+# ------------------------------------------------------------------------------------------------ other bodies
+
+def extrude_x(m, pts, x0, x1, material, flags=0, skip=''):
+    """A solid with the convex outline pts, (z, y) points in order round it, from x = x0 to x = x1. Its ends ('l' at
+    x1, 'r' at x0, as box() names them) can be left out; each edge round the outline is a face of its own."""
+    zs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    zmin, zmax, ymin, ymax = min(zs), max(zs), min(ys), max(ys)
+    request = (material, 'side', max(1, round((zmax - zmin) * PX)), max(1, round((ymax - ymin) * PX)))
+    for x, sign, key in ((x1, 1, 'l'), (x0, -1, 'r')):
+        if key in skip:
+            continue
+        for i in range(1, len(pts) - 1):
+            tri = [pts[0], pts[i], pts[i + 1], pts[0]]
+            uvs = [(((zmax - z) if sign > 0 else (z - zmin)) / (zmax - zmin), (ymax - y) / (ymax - ymin)) for z, y in tri]
+            m.quad([(x, y, z) for z, y in tri], (sign, 0, 0), request, uvs, flags)
+    cz, cy = sum(zs) / len(zs), sum(ys) / len(ys)
+    for i in range(len(pts)):
+        (za, ya), (zb, yb) = pts[i], pts[(i + 1) % len(pts)]
+        length = math.hypot(zb - za, yb - ya)
+        if length < 1e-6:
+            continue
+        nz, ny = (yb - ya) / length, -(zb - za) / length
+        if ((za + zb) / 2 - cz) * nz + ((ya + yb) / 2 - cy) * ny < 0:
+            nz, ny = -nz, -ny
+        # up the face: along the edge, rising (or forward, on a level edge)
+        uz, uy = (zb - za) / length, (yb - ya) / length
+        if uy < -1e-6 or (abs(uy) <= 1e-6 and uz < 0):
+            uz, uy = -uz, -uy
+        up, normal = (0, uy, uz), (0, ny, nz)
+        right = cross(up, normal)
+        kind = 'top' if ny > 0.7 else 'bottom' if ny < -0.7 else 'side'
+        m.face(((x0 + x1) / 2, (ya + yb) / 2, (za + zb) / 2), right, up, x1 - x0, length, material, flags, kind)
+
+
+def pane(m, corners, normal):
+    """One face of glass, not a box: looked through from a seat, two faces would cloud it twice."""
+    w = math.dist(corners[0], corners[3])
+    h = math.dist(corners[0], corners[1])
+    m.quad(corners, normal, ('glass', 'side', max(1, round(w * PX)), max(1, round(h * PX))),
+           [(0, 0), (0, 1), (1, 1), (1, 0)], GLASS)
+
+
+def dash(m, material='dash'):
+    """The dashboard under the windscreen, with two dials before the driver."""
+    m.box((-0.80, 0.46, 0.40), (0.80, 0.66, 0.54), material)
+    for x in (0.31, 0.49):
+        m.prism((x, 0.58, 0.395), 'z', 0.05, 0.01, 8, material, cap='dial', cap_flags=HEADLIGHT, caps='near')
+
+
+def doorstep(m, s):
+    """A step up into the doorway, between the tyres."""
+    x0, x1 = sorted((s * 0.86, s * 1.02))
+    m.box((x0, -0.02, -0.26), (x1, 0.04, 0.12), 'frame')
+
+
+def tail_lamp(m, s, x=(0.62, 0.76), y=(0.32, 0.40, 0.58), z=-2.06):
+    """Red over white on the tail."""
+    lx0, lx1 = sorted((s * x[0], s * x[1]))
+    m.box((lx0, y[1], z - 0.015), (lx1, y[2], z), 'lamp_red', flags=BRAKE, skip='f')
+    m.box((lx0, y[0], z - 0.015), (lx1, y[1], z), 'lamp_white', flags=REVERSE, skip='f')
+
+
+def side_picture(m, pic, s, x, y, z_mid, back=2):
+    """A picture on the car's side (s = 1 the left, -1 the right), read the right way round from outside."""
+    w = pic.w / PX
+    if s > 0:
+        relief(m, pic, (x, y, z_mid + w / 2), (0, 0, -1), (0, 1, 0), back)
+    else:
+        relief(m, pic, (-x, y, z_mid - w / 2), (0, 0, 1), (0, 1, 0), back)
+
+
+# the racer's low face: slit lamps either side of a mesh grille, amber lamps at its corners
+RACER_FACE = Picture('racer_face', [
+    'QQQQQQQQQQQQQQQQQQQQQQQQ',
+    'PLLLLLPgBgBgBgBgBPLLLLLP',
+    'PHHHLLPBgBgBgBgBgPLLHHHP',
+    'PPPPPPPgBgBgBgBgBPPPPPPP',
+    'PPPPPPPBgBgBgBgBgPPPPPPP',
+    'PAAPPPPPPPPPPPPPPPPPPAAP',
+    'pppppppppppppppppppppppp',
+], {
+    'P': ('paint', (232, 232, 232)), 'Q': ('paint', (244, 244, 244)), 'p': ('paint', (206, 206, 206)),
+    'L': ('lamp', (236, 234, 220)), 'H': ('lamp', (255, 254, 244)),
+    'B': ('bar', (92, 94, 98)), 'g': ('slot', (70, 72, 76)), 'A': ('amber', (244, 182, 96)),
+}, {
+    'paint': ('paint', 0, TINT), 'lamp': ('lamp_head', 0.5, HEADLIGHT), 'bar': ('frame_dark', 0, 0),
+    'slot': ('grille', -1, 0), 'amber': ('lamp_amber', 0.5, 0),
+})
+
+# a racing number on each door
+RACER_NUMBER = Picture('racer_number', [
+    '.WWWW.',
+    'WKKKKW',
+    'WWWKWW',
+    'WWKWWW',
+    'WWKWWW',
+    '.WWWW.',
+], {
+    'W': ('white', (238, 238, 232)), 'K': ('digit', (70, 72, 76)),
+}, {
+    'white': ('stripe', 0.5, 0), 'digit': ('frame_dark', 0.5, 0),
+})
+
+
+def body_racer():
+    """A desert racer: a low wedge of a nose with white stripes over it and the roof, a tube cage under a roof, a
+    raked windscreen, a deck at the back with two tailpipes, a lip of a spoiler and a number on each door."""
+    m = Mesh()
+    p = 'paint'
+    m.box((-0.80, 0.04, -2.00), (0.80, 0.08, 0.40), 'floor', skip='d')
+    stripes = ((-0.20, -0.08), (0.08, 0.20))
+
+    def striped(x0, x1):
+        """x0 to x1 cut where the stripes run: (from, to, material, flags) for each piece."""
+        cuts = [x0] + [c for s in stripes for c in s if x0 < c < x1] + [x1]
+        out = []
+        for a, b in zip(cuts, cuts[1:]):
+            white = any(lo <= a and b <= hi for lo, hi in stripes)
+            out.append((a, b, 'stripe' if white else p, 0 if white else TINT))
+        return out
+
+    # the nose: a wedge from the cowl down to a low face, striped over its top
+    face_z = 1.95
+    nose = [(0.62, 0.04), (face_z - 2 / PX, 0.04), (face_z - 2 / PX, 0.04 + RACER_FACE.h / PX), (0.62, 0.72)]
+    pieces = striped(-0.75, 0.75)
+    for i, (a, b, mat, fl) in enumerate(pieces):
+        extrude_x(m, nose, a, b, mat, fl, skip=('r' if i else '') + ('l' if i < len(pieces) - 1 else ''))
+    relief(m, RACER_FACE, (-0.75, 0.04, face_z), (1, 0, 0), (0, 1, 0))
+    # the cowl, its sides and its top, the dashboard under it
+    for s in (1, -1):
+        x0, x1 = sorted((s * 0.80, s * 0.86))
+        m.box((x0, 0.04, 0.42), (x1, 0.72, 0.62), p, flags=TINT)
+        # the cockpit's side, low, and the number on its door
+        m.box((x0, 0.04, -1.62), (x1, 0.50, 0.42), p, flags=TINT)
+        side_picture(m, RACER_NUMBER, s, 0.86, 0.10, -0.05)
+        doorstep(m, s)
+        tail_lamp(m, s, y=(0.36, 0.44, 0.62))
+        # a mirror on an arm off the cowl
+        m.bar((s * 0.86, 0.80, 0.50), (s * 0.97, 0.84, 0.50), 0.025, 'tube')
+        mx0, mx1 = sorted((s * 0.95, s * 1.03))
+        m.box((mx0, 0.78, 0.47), (mx1, 0.90, 0.51), 'frame')
+        # a tailpipe either side under the deck
+        m.prism((s * 0.30, 0.20, -2.12), 'z', 0.05, 0.14, 8, 'exhaust', cap='hub')
+    m.box((-0.80, 0.62, 0.42), (0.80, 0.72, 0.62), p, flags=TINT)
+    dash(m)
+    # the deck at the back, striped too
+    for a, b, mat, fl in striped(-0.86, 0.86):
+        m.box((a, 0.04, -2.06), (b, 0.70, -1.62), mat, flags=fl)
+    # the cage: raked pillars up from the cowl to a roof over both rows, down at the back to the deck's corners
+    t, roof_y, zf, zb = 0.07, 1.46, -0.05, -1.62
+    for s in (1, -1):
+        x = s * 0.80
+        m.bar((x, 0.72, 0.56), (x, roof_y, zf), t, 'tube')
+        m.bar((x, roof_y, zf + t / 2), (x, roof_y, zb - t / 2), t, 'tube')
+        m.bar((x, 0.50, -0.62), (x, roof_y, -0.62), t, 'tube')
+        m.bar((x, 0.70, zb), (x, roof_y, zb), t, 'tube')
+        m.bar((x, roof_y, zb), (x, 0.70, -2.00), t, 'tube')
+    for z in (zf, zb):
+        m.bar((-0.80 - t / 2, roof_y, z), (0.80 + t / 2, roof_y, z), t, 'tube')
+    # the windscreen, raked back along the pillars
+    rise, run = roof_y - 0.72, 0.56 - zf
+    m.box((-0.765, 0.72, 0.555), (0.765, 0.72 + math.hypot(rise, run), 0.565), 'glass', flags=GLASS,
+          turn=('x', -math.degrees(math.atan2(run, rise)), (0, 0.72, 0.56)), skip='blrud')
+    # the roof, striped, with the lamps along its front and a spoiler's lip at its back
+    top = roof_y + t / 2
+    for a, b, mat, fl in striped(-0.84, 0.84):
+        m.box((a, top, zb - 0.04), (b, top + 0.05, zf + 0.04), mat, flags=fl)
+    relief(m, LIGHT_BAR, (-LIGHT_BAR.w / PX / 2, top + 0.05, zf + 0.04), (1, 0, 0), (0, 1, 0))
+    for s in (1, -1):
+        x0, x1 = sorted((s * 0.50, s * 0.56))
+        m.box((x0, top + 0.05, -1.72), (x1, top + 0.08, -1.66), 'tube')
+    m.box((-0.86, top + 0.08, -1.90), (0.86, top + 0.12, -1.58), p, flags=TINT, turn=('x', 6, (0, top + 0.08, -1.58)))
+    return m
+
+
+# the expedition truck's face: round lamps in square bezels either side of an upright grille, amber lamps under them
+EXPEDITION_FACE = Picture('expedition_face', [
+    'QQQQQQQQQQQQQQQQQQQQQQQQQQQ',
+    'PkkkkkkPBgBgBgBgBgBPkkkkkkP',
+    'PkkHHkkPBgBgBgBgBgBPkkHHkkP',
+    'PkHHLLkPBgBgBgBgBgBPkLLHHkP',
+    'PkHLLlkPBgBgBgBgBgBPklLLHkP',
+    'PkkLlkkPBgBgBgBgBgBPkklLkkP',
+    'PkkkkkkPBgBgBgBgBgBPkkkkkkP',
+    'PPPPPPPPPPPPPPPPPPPPPPPPPPP',
+    'PPAAAAPPPPPPPPPPPPPPPAAAAPP',
+    'ppppppppppppppppppppppppppp',
+], {
+    'P': ('paint', (232, 232, 232)), 'Q': ('paint', (244, 244, 244)), 'p': ('paint', (206, 206, 206)),
+    'k': ('bezel', (84, 86, 90)), 'L': ('lamp', (236, 234, 220)), 'H': ('lamp', (255, 254, 244)),
+    'l': ('lamp', (216, 214, 200)), 'B': ('bar', (196, 198, 202)), 'g': ('slot', (70, 72, 76)),
+    'A': ('amber', (244, 182, 96)),
+}, {
+    'paint': ('paint', 0, TINT), 'bezel': ('frame_dark', 1, 0), 'lamp': ('lamp_head', 0.5, HEADLIGHT),
+    'bar': ('chrome', 0, 0), 'slot': ('grille', -1, 0), 'amber': ('lamp_amber', 0.5, 0),
+})
+
+
+def body_expedition():
+    """An expedition truck: a closed cab under a cream roof with glass all round, a roof rack with jerry cans, a crate
+    and a rolled tent, a snorkel up the right pillar, a bull bar with two lamps and a ladder up the back."""
+    m = Mesh()
+    p = 'paint'
+    m.box((-0.80, 0.04, -2.00), (0.80, 0.08, 0.40), 'floor', skip='d')
+    belt, roof_lo, roof_hi = 0.74, 1.48, 1.56
+    rake = ('x', -6, (0, belt, 0.58))
+    hood = EXPEDITION_FACE.w / PX / 2
+    for s in (1, -1):
+        x0, x1 = sorted((s * 0.80, s * 0.86))
+        # the side up to the windows, from the cowl to the tail; the engine bay's side, flush with the face
+        m.box((x0, 0.04, -2.06), (x1, belt, 0.62), p, flags=TINT)
+        bx0, bx1 = sorted((s * (hood - 0.06), s * hood))
+        m.box((bx0, 0.04, 0.62), (bx1, 0.6875, 1.875), p, flags=TINT)
+        # pillars between the windows, and the corner at the back
+        for z in (-0.62, -1.66):
+            m.box((x0, belt, z - 0.04), (x1, roof_lo, z + 0.04), p, flags=TINT)
+        m.box((x0, belt, -2.06), (x1, roof_lo, -1.98), p, flags=TINT)
+        # glass in the three side windows, the front one's edge leaning with the windscreen
+        xg = s * 0.83
+        front_top = rotate((xg, roof_lo, 0.55), *rake)
+        for corners in ([(xg, roof_lo, -0.58), (xg, belt, -0.58), (xg, belt, 0.55), (xg, front_top[1], front_top[2])],
+                        [(xg, roof_lo, -1.62), (xg, belt, -1.62), (xg, belt, -0.66), (xg, roof_lo, -0.66)],
+                        [(xg, roof_lo, -1.98), (xg, belt, -1.98), (xg, belt, -1.70), (xg, roof_lo, -1.70)]):
+            pane(m, corners if s > 0 else corners[::-1], (s, 0, 0))
+        # door handles, a step and a mirror
+        for z in (0.30, -0.90):
+            hx0, hx1 = sorted((s * 0.86, s * 0.88))
+            m.box((hx0, 0.62, z - 0.08), (hx1, 0.65, z + 0.04), 'chrome')
+        doorstep(m, s)
+        arm = rotate((s * 0.86, 0.86, 0.50), *rake)
+        m.bar(arm, (s * 0.98, arm[1], arm[2]), 0.025, 'frame')
+        mx0, mx1 = sorted((s * 0.96, s * 1.05))
+        m.box((mx0, arm[1] - 0.09, arm[2] - 0.03), (mx1, arm[1] + 0.07, arm[2] + 0.01), 'frame')
+        tail_lamp(m, s, x=(0.66, 0.80), y=(0.36, 0.46, 0.66))
+    # the tailgate and its window
+    m.box((-0.80, 0.04, -2.06), (0.80, belt, -2.00), p, flags=TINT)
+    pane(m, [(0.80, roof_lo, -2.03), (0.80, belt, -2.03), (-0.80, belt, -2.03), (-0.80, roof_lo, -2.03)], (0, 0, -1))
+    # the hood, the cowl and the face
+    m.box((-hood, 0.62, 0.62), (hood, 0.6875, 1.875 - 2 / PX), p, flags=TINT, skip='f')
+    m.box((-0.86, 0.62, 0.42), (0.86, belt, 0.62), p, flags=TINT)
+    relief(m, EXPEDITION_FACE, (-hood, 0.6875 - EXPEDITION_FACE.h / PX, 1.875), (1, 0, 0), (0, 1, 0))
+    dash(m)
+    # the windscreen, near upright, in two panes
+    m.box((-0.86, belt, 0.54), (0.86, belt + 0.06, 0.60), p, flags=TINT, turn=rake)
+    m.box((-0.86, roof_lo - 0.06, 0.54), (0.86, roof_lo, 0.60), p, flags=TINT, turn=rake)
+    for x0, x1 in ((0.80, 0.86), (-0.86, -0.80), (-0.025, 0.025)):
+        m.box((x0, belt + 0.06, 0.54), (x1, roof_lo - 0.06, 0.60), p, flags=TINT, turn=rake)
+    for x0, x1 in ((0.025, 0.80), (-0.80, -0.025)):
+        m.box((x0, belt + 0.06, 0.565), (x1, roof_lo - 0.06, 0.575), 'glass', flags=GLASS, turn=rake, skip='blrud')
+    # the roof, cream whatever the paint, a touch over the windscreen
+    m.box((-0.86, roof_lo, -2.06), (0.86, roof_hi, 0.58), 'roof')
+    # the roof rack: two rails on posts, bars across, and what rides on it
+    rack = roof_hi + 0.06
+    for s in (1, -1):
+        x = s * 0.78
+        m.box((x - 0.03, rack, -1.96), (x + 0.03, rack + 0.05, 0.50), 'tube')
+        for z in (0.44, -0.70, -1.90):
+            m.box((x - 0.025, roof_hi, z - 0.025), (x + 0.025, rack, z + 0.025), 'tube')
+    for z in (0.44, -0.18, -0.80, -1.40, -1.90):
+        m.box((-0.81, rack + 0.05, z - 0.025), (0.81, rack + 0.08, z + 0.025), 'tube')
+    load = rack + 0.08
+    for x0, x1 in ((0.16, 0.40), (0.44, 0.68)):
+        m.box((x0, load, -1.94), (x1, load + 0.36, -1.62), 'can')
+        m.box((x0 + 0.06, load + 0.36, -1.84), (x1 - 0.06, load + 0.40, -1.72), 'can_dark')
+    m.box((-0.68, load, -1.94), (-0.24, load + 0.30, -1.54), 'crate')
+    m.prism((0, load + 0.13, -0.80), 'x', 0.13, 1.24, 10, 'canvas', cap='canvas')
+    for x in (-0.36, 0.36):
+        m.prism((x, load + 0.13, -0.80), 'x', 0.14, 0.05, 10, 'strap')
+    relief(m, LIGHT_BAR, (-LIGHT_BAR.w / PX / 2, rack + 0.08, 0.50), (1, 0, 0), (0, 1, 0))
+    # the snorkel up the right windscreen pillar, its head facing forward
+    sx = -0.92
+    foot, head = rotate((sx, 0.74, 0.62), *rake), rotate((sx, 1.66, 0.62), *rake)
+    m.bar((-0.86, foot[1], foot[2]), foot, 0.09, 'frame_dark')
+    m.bar(foot, head, 0.10, 'frame_dark')
+    m.box((sx - 0.06, head[1] - 0.04, head[2] - 0.10), (sx + 0.06, head[1] + 0.10, head[2] + 0.10), 'frame_dark')
+    # a bull bar ahead of the face, with two lamps on it
+    for s in (1, -1):
+        m.bar((s * 0.40, 0.06, 2.12), (s * 0.40, 0.70, 2.12), 0.07, 'tube')
+        m.prism((s * 0.62, 0.80, 2.12), 'z', 0.09, 0.10, 10, 'frame_dark', cap='lamp_head', cap_flags=HEADLIGHT,
+                caps='far')
+        m.box((s * 0.62 - 0.02, 0.70, 2.10), (s * 0.62 + 0.02, 0.72, 2.14), 'tube')
+    m.bar((-0.70, 0.70, 2.12), (0.70, 0.70, 2.12), 0.07, 'tube')
+    # a ladder up the back to the rack
+    for x in (-0.50, -0.26):
+        m.box((x - 0.02, 0.20, -2.13), (x + 0.02, rack + 0.05, -2.09), 'tube')
+    for i in range(6):
+        y = 0.30 + i * 0.22
+        m.box((-0.50, y, -2.125), (-0.26, y + 0.03, -2.095), 'tube')
+    return m
+
+
+# the rover's face, a brass casing's: round lamps in brass rings either side of a grille of andesite shafts
+ROVER_FACE = Picture('rover_face', [
+    'bbbbbbbbbbbbbbbbbbbbbbbb',
+    'bddcCcddSgSggSgSddcCcddb',
+    'bdcHHLcdSgSggSgSdcLHHcdb',
+    'bcHHLLLcSgSggSgScLLLHHcb',
+    'bcHLLLLcSgSggSgScLLLLHcb',
+    'bcLLLLlcSgSggSgSclLLLLcb',
+    'bdcLLlcdSgSggSgSdclLLcdb',
+    'bddcccddSgSggSgSddcccddb',
+    'bddAaddddddddddddddaAddb',
+    'bbbbbbbbbbbbbbbbbbbbbbbb',
+], {
+    'b': ('brass', (226, 184, 92)), 'd': ('wood', (110, 78, 52)), 'c': ('ring', (212, 170, 84)),
+    'C': ('ring', (240, 206, 122)), 'L': ('lamp', (236, 234, 220)), 'H': ('lamp', (255, 254, 244)),
+    'l': ('lamp', (216, 214, 200)), 'S': ('shaft', (156, 160, 150)), 'g': ('slot', (78, 60, 44)),
+    'A': ('amber', (244, 182, 96)), 'a': ('amber', (230, 154, 58)),
+}, {
+    'brass': ('brass', 1, 0), 'wood': ('wood_dark', 0, 0), 'ring': ('brass', 1, 0),
+    'lamp': ('lamp_head', 0.5, HEADLIGHT), 'shaft': ('alloy', 0.5, 0), 'slot': ('wood_dark', -1, 0),
+    'amber': ('lamp_amber', 0.5, 0),
+})
+
+# the awning's hem, its stripes running on round the end; and along its sides, where the outer stripe is painted
+AWNING_END = Picture('awning_end', [
+    'PPPPWWWWPPPPWWWWPPPPWWWWPPPP',
+    'PPPPWWWWPPPPWWWWPPPPWWWWPPPP',
+    '.PP..WW..PP..WW..PP..WW..PP.',
+], {'P': ('paint', (232, 232, 232)), 'W': ('white', (238, 234, 224))},
+    {'paint': ('awning', 0, TINT), 'white': ('awning_white', 0, 0)})
+AWNING_SIDE = Picture('awning_side', ['P' * 40, 'P' * 40, '.PP.' * 10],
+                      {'P': ('paint', (232, 232, 232))}, {'paint': ('awning', 0, TINT)})
+
+
+def body_rover():
+    """A Create-style rover: andesite casing sides on a plank deck, a brass casing hood, a striped awning on brass
+    poles that takes the paint, a copper boiler drum behind the back seats and a smokestack up the back."""
+    m = Mesh()
+    m.box((-0.80, 0.04, -2.00), (0.80, 0.10, 0.40), 'planks', skip='d')
+    side_top = 0.60
+    for s in (1, -1):
+        x0, x1 = sorted((s * 0.80, s * 0.86))
+        # andesite casing along each side, a block's worth at a time, with a brass rail along its top
+        cuts = [-2.06, -1.39, -0.72, -0.05, 0.62]
+        for za, zb in zip(cuts, cuts[1:]):
+            m.box((x0, 0.04, za), (x1, side_top, zb), 'andesite_casing')
+        rx0, rx1 = sorted((s * 0.79, s * 0.87))
+        m.box((rx0, side_top, -2.07), (rx1, side_top + 0.04, 0.63), 'brass')
+        # the cowl's side, and the awning's poles
+        m.box((x0, 0.04, 0.42), (x1, 0.72, 0.62), 'andesite_casing')
+        for z in (0.40, -1.90):
+            m.bar((s * 0.80, side_top + 0.04, z), (s * 0.80, 1.52, z), 0.05, 'brass')
+        doorstep(m, s)
+        # round tail lamps in brass
+        m.prism((s * 0.62, 0.40, -2.09), 'z', 0.07, 0.06, 10, 'brass', cap='lamp_red', cap_flags=BRAKE, caps='near')
+        m.prism((s * 0.44, 0.40, -2.09), 'z', 0.05, 0.06, 10, 'brass', cap='lamp_white', cap_flags=REVERSE,
+                caps='near')
+    m.box((-0.80, 0.04, -2.06), (0.80, side_top, -2.00), 'andesite_casing')
+    # the hood: two blocks of brass casing, and the face before them
+    for za, zb in ((0.62, 1.185), (1.185, 1.875 - 2 / PX)):
+        m.box((-0.75, 0.04, za), (0.75, 0.6875, zb), 'brass_casing', skip='f' if zb > 1.5 else '')
+    relief(m, ROVER_FACE, (-0.75, 0.6875 - ROVER_FACE.h / PX, 1.875), (1, 0, 0), (0, 1, 0))
+    m.box((-0.80, 0.62, 0.42), (0.80, 0.72, 0.62), 'brass')
+    dash(m, 'wood_dark')
+    # a cogwheel stood on the hood's front, as Create draws one: andesite round a shaft, its teeth in wood
+    hub = (0, 0.6875 + 0.17, 1.62)
+    m.prism(hub, 'z', 0.12, 0.06, 12, 'planks', cap='cog')
+    for k in range(8):
+        m.box((-0.025, hub[1] + 0.11, hub[2] - 0.025), (0.025, hub[1] + 0.17, hub[2] + 0.025), 'planks',
+              turn=('z', k * 45 + 22.5, hub))
+    m.box((-0.02, 0.6875, hub[2] - 0.02), (0.02, hub[1] - 0.11, hub[2] + 0.02), 'alloy')
+    # a short windscreen in a brass frame
+    rake = ('x', -6, (0, 0.72, 0.56))
+    for y0, y1 in ((0.72, 0.76), (1.16, 1.20)):
+        m.box((-0.80, y0, 0.54), (0.80, y1, 0.58), 'brass', turn=rake)
+    for x0, x1 in ((0.76, 0.80), (-0.80, -0.76)):
+        m.box((x0, 0.76, 0.54), (x1, 1.16, 0.58), 'brass', turn=rake)
+    m.box((-0.76, 0.76, 0.555), (0.76, 1.16, 0.565), 'glass', flags=GLASS, turn=rake, skip='blrud')
+    # the awning: stripes a quarter of a metre wide, the hem hanging round its edges
+    lo, hi, back, front = 1.52, 1.56, -1.98, 0.52
+    for i in range(7):
+        x0 = -0.875 + 0.25 * i
+        m.box((x0, lo, back), (x0 + 0.25, hi, front), 'awning' if i % 2 == 0 else 'awning_white',
+              flags=TINT if i % 2 == 0 else 0)
+    hem = hi - AWNING_END.h / PX
+    relief(m, AWNING_END, (-0.875, hem, front + 0.005), (1, 0, 0), (0, 1, 0), back=0.5)
+    relief(m, AWNING_END, (0.875, hem, back - 0.005), (-1, 0, 0), (0, 1, 0), back=0.5)
+    relief(m, AWNING_SIDE, (0.88, hem, front), (0, 0, -1), (0, 1, 0), back=0.5)
+    relief(m, AWNING_SIDE, (-0.88, hem, back), (0, 0, 1), (0, 1, 0), back=0.5)
+    # a copper drum across behind the back seats, banded in brass, and the stack up the back
+    m.prism((0, 0.84, -1.80), 'x', 0.22, 1.30, 12, 'copper', cap='copper_dark')
+    for x in (-0.42, 0.42):
+        m.prism((x, 0.84, -1.80), 'x', 0.235, 0.05, 12, 'brass')
+    for x in (-0.58, 0.58):
+        m.box((x - 0.04, side_top - 0.10, -1.92), (x + 0.04, 0.70, -1.68), 'brass')
+    m.bar((-0.55, 0.84, -1.96), (-0.55, 0.84, -2.16), 0.08, 'copper')
+    m.prism((-0.55, 1.18, -2.16), 'y', 0.07, 1.32, 10, 'copper')
+    m.prism((-0.55, 1.90, -2.16), 'y', 0.11, 0.12, 10, 'copper_dark', cap='copper_dark', caps='far')
+    m.prism((-0.55, 1.80, -2.16), 'y', 0.08, 0.10, 10, 'brass')
+    return m
+
+
+def engine(low=False):
+    """The engine under the hood; low, its radiator and fan sit lower, under the racer's sloping nose."""
     m = Mesh()
     # the block, its brass rocker cover, the radiator behind the grille and the air box
     m.box((-0.22, 0.08, 0.80), (0.22, 0.46, 1.50), 'engine')
     m.box((-0.17, 0.46, 0.84), (0.17, 0.54, 1.46), 'brass')
-    m.box((-0.50, 0.12, 1.70), (0.50, 0.60, 1.80), 'radiator')
+    m.box((-0.50, 0.08, 1.70), (0.50, 0.42, 1.80), 'radiator') if low else \
+        m.box((-0.50, 0.12, 1.70), (0.50, 0.60, 1.80), 'radiator')
     m.box((0.24, 0.30, 0.90), (0.44, 0.50, 1.20), 'engine_dark')
     # the exhaust manifold down the right side
     m.box((-0.30, 0.16, 0.86), (-0.22, 0.30, 1.44), 'exhaust')
     # the fan and its belt pulley
-    m.prism((0, 0.36, 1.58), 'z', 0.14, 0.03, 8, 'frame_dark', cap='fan')
+    m.prism((0, 0.26 if low else 0.36, 1.58), 'z', 0.14, 0.03, 8, 'frame_dark', cap='fan')
     # the gearbox behind it
     m.box((-0.16, 0.00, 0.40), (0.16, 0.30, 0.80), 'engine_dark')
     return m
@@ -549,6 +952,9 @@ PARTS = {
     'chassis': chassis, 'body': body, 'engine': engine, 'seat': seat, 'wheel': wheel,
     'front_axle': lambda: axle(True), 'rear_axle': lambda: axle(False), 'spring': spring, 'shock': shock,
     'steering_wheel': steering_wheel, 'driveshaft': driveshaft,
+    # the other looks: a part named with a look's name stands in for the plain part on a car of that look
+    'body_racer': body_racer, 'engine_racer': lambda: engine(low=True), 'body_expedition': body_expedition,
+    'body_rover': body_rover,
 }
 
 
@@ -567,6 +973,12 @@ COLOURS = {
     'hub': (172, 174, 178), 'rope': (198, 180, 142),
     'axle': (90, 92, 96), 'diff': (98, 100, 104), 'diff_cover': (124, 126, 130), 'spring': (192, 84, 58),
     'shock': (214, 182, 68), 'grip': (74, 76, 80),
+    # the other looks'
+    'stripe': (238, 238, 232), 'roof': (236, 230, 214), 'can': (110, 124, 76), 'can_dark': (90, 102, 64),
+    'crate': (164, 124, 80), 'canvas': (182, 162, 120), 'strap': (104, 88, 66), 'planks': (170, 128, 84),
+    'wood_dark': (110, 78, 52), 'alloy': (156, 160, 150), 'andesite_casing': (168, 172, 162),
+    'brass_casing': (226, 184, 92), 'copper': (198, 118, 82), 'copper_dark': (164, 92, 64),
+    'awning': (232, 232, 232), 'awning_white': (238, 234, 224), 'cog': (156, 160, 150),
 }
 
 
@@ -619,6 +1031,25 @@ def paint_region(material, kind, w, h):
             for x in range(w):
                 edge = x in (0, w - 1) or y in (0, h - 1)
                 put(x, y, 0.84 if edge else 1.0)
+        return img
+    if material in ('andesite_casing', 'brass_casing') and kind != 'disc':
+        # Create's casings: a frame of andesite alloy or brass round planks
+        wood = (156, 116, 74) if material == 'andesite_casing' else (110, 78, 52)
+        for y in range(h):
+            for x in range(w):
+                d = min(x, y, w - 1 - x, h - 1 - y)
+                if w < 6 or h < 6 or d < 2:
+                    put(x, y, 1.07 if d == 0 and (x == 0 or y == 0) else 0.86 if d == 0 else 1.0)
+                else:
+                    px[x, y] = shade(wood, 0.84 if (y - 2) % 4 == 3 else 1.0) + (255,)
+        return img
+    if material in ('planks', 'crate'):
+        # boards with their seams, the joins staggered; a crate's edges a share darker
+        for y in range(h):
+            for x in range(w):
+                seam = y % 4 == 3 or (x + (8 if (y // 4) % 2 else 0)) % 16 == 15
+                edge = material == 'crate' and w >= 4 and h >= 4 and (x in (0, w - 1) or y in (0, h - 1))
+                put(x, y, 0.80 if edge else 0.86 if seam else 1.0)
         return img
     if material == 'chrome':
         for y in range(h):
@@ -720,6 +1151,11 @@ def paint_disc(material, size):
                 col = shade(base, 0.82) if r < 0.35 else base
             elif material == 'fan':
                 col = shade(base, 1.22) if (t % (math.pi / 2)) < 0.7 and r > 0.25 else base
+            elif material == 'cog':
+                # Create's cogwheel face on: a wooden rim, andesite inside it, the shaft's square in the middle
+                col = COLOURS['planks'] if r > 0.78 else COLOURS['alloy']
+                if max(abs(dx), abs(dy)) < 0.22:
+                    col = shade(COLOURS['alloy'], 0.78)
             elif material in ('diff', 'diff_cover'):
                 col = shade(base, 1.18) if 0.72 < r < 0.86 and (t % (math.pi / 4)) < 0.3 else base
             px[x, y] = tuple(col[:3]) + (255,)
