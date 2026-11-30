@@ -459,6 +459,8 @@ c.q('flask', 3, 2, 'Flasks', 'A cut in your pocket', [
 	"needed.",
 	"Lab glass lifted with an empty hand keeps what's inside, mid-batch and all, and carries on where you set it "
 	"down.",
+	"An empty flask scoops up a liquid like a bucket, and clicked onto a lab bench it stands there with the rest "
+	"of the glass.",
 ], [item('mcremix:flask')], deps=['spirit_cuts'], optional=True)
 c.q('ethanol', 3, 0, 'Wash and Ethanol', 'Sugar ferments, the still does the rest', [
 	"Sugar in water ferments into wash by itself: in a cool basin with nothing working it, a batch at a time, or "

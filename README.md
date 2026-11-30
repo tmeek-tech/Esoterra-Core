@@ -301,7 +301,10 @@ water, it mixes with soda ash from kelp ash into caustic soda and chalk); let lo
 smothers what breathes there. Vinegar takes the patina off copper, poured or from a Spout. A heated basin working
 ethanol, methanol or ethylene dichloride loses a quarter as much again as vapour unless a coil condenser is fitted to
 its side. Lab glass is nearly clear, with a thin white line along the outer edges of a piece so its shape shows,
-and a glint in the corner of each face, as vanilla's glass has.
+and a glint in the corner of each face, as vanilla's glass has. Any piece clicked onto a **lab bench**, a rod on a small
+andesite casing base, stands in it, the bench's clamp gripping it; an empty hand lifts it out whole with what it holds,
+and mined, glass comes away only to Silk Touch. A hand **flask** carries up to a bucket of one liquid from glass to
+glass, scoops a liquid up as a bucket does when empty, and stands in a bench too.
 
 **The steel column.** **Steel Column Sections** join as fluid tanks do, one to three across and up to sixteen high,
 each block layer a section, over heat as a basin takes it: every block under the column hot enough for its mixture adds
