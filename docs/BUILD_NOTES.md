@@ -8035,8 +8035,8 @@ before, so the sheen and the electrodes' highlight were strengthened and the roo
 **Review.** One round over the whole change. One of the new tests put three sections' last blocks where their first part
 lies only when facing north, for a hearth built facing east and a ring and a top laid facing east and west, so none of
 the three formed; it now puts each where that part is. The no-room line came out as above. The first full run (702 of
-703) found the hearth's case, and the next, with companions (709 of 710), the ring's and top's; two runs between them
-stopped at start-up on Registrate's "Found unused register callbacks", a known dev-only flake.
+703) found the hearth's case, and the next, with companions (709 of 710), the ring's and top's; three runs stopped at
+start-up on Registrate's "Found unused register callbacks", a known dev-only flake, and ran on a retry.
 
 **Tests** (`AssemblyTests` 7, replacing 0.63.0's 3; `ArcFurnaceTests`, `BlastFurnaceTests` and `RocketTests` rewritten
 where they built round a core). `eachMultiblockFormsWhenItsLastBlockGoesIn`: the Arc Furnace with its transformer core,
@@ -8055,7 +8055,9 @@ what they are built of. `anArcFurnaceFormsWhenItsLastBlockGoesIn`: built in any 
 deck block last facing east. `aBlastFurnaceIsStackedFromSectionsEachFormedFromItsBlocks` and
 `aHotBlastStoveFormsFromItsBlocksAndComesApart` as their names say, the stove's gas going off as a cloud. The rocket's
 tests are 0.62.1's, with `sectionsArePlacedWholeAndSquare` building its pad from its blocks and wanting no word on the
-action bar where a tank has no room. On the final tree, RESULTS_PENDING.
+action bar where a tank has no room. On the final tree, merged with 0.69.2: 703 of 703 GameTests plain, 710 of 710 with
+`-Pcompanions` and 703 of 703 with `-Pquests` (173 quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again
+changed nothing. Before 0.69.1 and 0.69.2 were merged in, 703 of 703 plain and 710 of 710 with companions.
 
 **Checked in game.** A dev server driven over RCON and a client joined to it, 1280x720: two whole blast furnaces with
 their stoves and a third built of its blocks beside them, unformed, to see each section against what it is built of; the
