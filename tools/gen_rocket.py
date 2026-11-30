@@ -440,10 +440,20 @@ def rocket_ponder():
 
 
 def rocket_data():
-    # the sections have no loot tables: since 0.63.0 a formed section's block drops the block built into its place, in
-    # code, and the rest turn back into what they were built from (gen_assembly.py writes their cores', the engine's
-    # keeping crumpled legs)
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'fusion_heater.json'), G.loot_self('fusion_heater'))
+    loot = lambda name, obj: G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), obj)
+    # a section drops once, from whichever part is broken: the rest go with it, dropping nothing (a player's break
+    # drops from the core instead), so a drill or an explosion that takes one part still leaves the section's item
+    for name in SECTIONS:
+        loot(name, G.loot_self(name))
+    loot('fusion_heater', G.loot_self('fusion_heater'))
+    # an engine whose legs crumpled stays crumpled as an item, set down again crumpled, until it's mended (0.54.0);
+    # a whole one drops plain, stacking with new ones
+    engine = G.loot_self('rocket_engine')
+    engine['pools'][0]['entries'][0]['functions'] = [{
+        'function': 'minecraft:copy_state', 'block': 'mcremix:rocket_engine', 'properties': ['crumpled'],
+        'conditions': [{'condition': 'minecraft:block_state_property', 'block': 'mcremix:rocket_engine',
+                        'properties': {'crumpled': 'true'}}]}]
+    loot('rocket_engine', engine)
 
 
 # ------------------------------------------------------------------------------------------------ recipes
@@ -636,9 +646,9 @@ def lang():
         # the rocket (0.47.0): its sections
         'block.mcremix.launch_pad': 'Launch Pad',
         'block.mcremix.launch_pad.tooltip.summary': (
-            'Where a rocket _stands_ and _fuels_: set it down and build round it, then each section on it the same '
-            'way, _engine first_. Pipe _kerosene_, _liquid hydrogen_ and _liquid oxygen_ into its _sides_: each goes '
-            'up to its own tanks, lowest first. The smoke rolls out of _vents_ at its front and back.'),
+            'Where a rocket _stands_ and _fuels_. Stack its sections on it, _engine first_. Pipe _kerosene_, _liquid '
+            'hydrogen_ and _liquid oxygen_ into its _sides_: each goes up to its own tanks, lowest first. The smoke '
+            'rolls out of _vents_ at its front and back.'),
         'block.mcremix.launch_pad.tooltip.condition1': 'Given a redstone signal',
         'block.mcremix.launch_pad.tooltip.behaviour1': (
             'Starts the _10 second_ countdown, if someone sits in the nose and the rocket can make the trip.'),
@@ -762,6 +772,7 @@ def lang():
         'mcremix.rocket.problem.spare_oxygen_hydrogen_in_stage': (
             "Stage %2$s: %1$s mB of liquid oxygen won't burn, not enough liquid hydrogen for it"),
         'mcremix.rocket.problem.one_way': 'Not enough fuel left for the trip home',
+        'mcremix.rocket.no_room': 'No room for it: %s is in the way',
         'mcremix.rocket.full': 'Every seat is taken',
         'mcremix.rocket.held': 'Launch held',
         'mcremix.rocket.aborted': 'Launch aborted: %s',

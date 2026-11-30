@@ -2,44 +2,54 @@ package com.mcremix.registry;
 
 import static com.mcremix.McRemix.REGISTRATE;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
+import com.mcremix.arcfurnace.ArcFurnaceLayout;
 import com.mcremix.assembly.Blueprint;
-import com.mcremix.assembly.SectionCoreBlock;
-import com.mcremix.assembly.SectionCoreBlockEntity;
-import com.tterrag.registrate.util.entry.BlockEntityEntry;
-import com.tterrag.registrate.util.entry.BlockEntry;
+import com.mcremix.assembly.BlueprintIcon;
+import com.mcremix.blastfurnace.BlastFurnaceSection;
+import com.mcremix.blastfurnace.HotBlastStove;
+import com.mcremix.rocket.RocketSection;
+import com.tterrag.registrate.util.entry.ItemEntry;
+import com.tterrag.registrate.util.nullness.NonNullSupplier;
+
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 /**
- * Multiblocks built a block at a time (0.63.0): the block entity every multiblock's core shares, and the list of the
- * cores. The cores themselves are registered beside their multiblocks ({@link Cores}).
+ * Multiblocks built a block at a time from ordinary blocks (0.63.0; with no blocks of their own since 0.70.0): every
+ * multiblock's blueprint, and the items they are shown as ({@link BlueprintIcon}), registered beside them.
  */
 public final class ModAssembly {
-	public static final BlockEntityEntry<SectionCoreBlockEntity> CORE_BE = REGISTRATE
-		.blockEntity("section_core", SectionCoreBlockEntity::new)
-		.validBlocks(ModBlocks.ARC_FURNACE_CORE, ModBlastFurnace.HEARTH_CORE, ModBlastFurnace.BOSH_CORE,
-			ModBlastFurnace.STACK_CORE, ModBlastFurnace.TOP_CORE, ModBlastFurnace.STOVE_CORE, ModRocket.LAUNCH_PAD_CORE,
-			ModRocket.ENGINE_CORE, ModRocket.KEROSENE_TANK_CORE, ModRocket.OXYGEN_TANK_CORE,
-			ModRocket.HYDROGEN_TANK_CORE, ModRocket.DECOUPLER_CORE, ModRocket.CARGO_HOLD_CORE, ModRocket.NOSE_CORE)
-		.register();
-
 	private ModAssembly() {}
 
-	/** Every multiblock's core, in the order they were registered. */
-	public static List<BlockEntry<? extends SectionCoreBlock>> cores() {
-		return List.of(ModBlocks.ARC_FURNACE_CORE, ModBlastFurnace.HEARTH_CORE, ModBlastFurnace.BOSH_CORE,
-			ModBlastFurnace.STACK_CORE, ModBlastFurnace.TOP_CORE, ModBlastFurnace.STOVE_CORE, ModRocket.LAUNCH_PAD_CORE,
-			ModRocket.ENGINE_CORE, ModRocket.KEROSENE_TANK_CORE, ModRocket.OXYGEN_TANK_CORE,
-			ModRocket.HYDROGEN_TANK_CORE, ModRocket.DECOUPLER_CORE, ModRocket.CARGO_HOLD_CORE, ModRocket.NOSE_CORE);
+	private static List<Blueprint> blueprints;
+
+	/**
+	 * Every multiblock's blueprint. A blast furnace's stack ring comes before its top, so that of the two that could go
+	 * on a ring, the ring is guessed first.
+	 */
+	public static List<Blueprint> blueprints() {
+		if (blueprints == null)
+			blueprints = List.of(ArcFurnaceLayout.BLUEPRINT,
+				BlastFurnaceSection.blueprint(BlastFurnaceSection.Kind.HEARTH),
+				BlastFurnaceSection.blueprint(BlastFurnaceSection.Kind.BOSH),
+				BlastFurnaceSection.blueprint(BlastFurnaceSection.Kind.STACK),
+				BlastFurnaceSection.blueprint(BlastFurnaceSection.Kind.TOP), HotBlastStove.BLUEPRINT,
+				RocketSection.PAD);
+		return blueprints;
 	}
 
-	/** Every multiblock's blueprint. */
-	public static List<Blueprint> blueprints() {
-		List<Blueprint> list = new ArrayList<>();
-		for (BlockEntry<? extends SectionCoreBlock> core : cores())
-			list.add(core.get().blueprint());
-		return list;
+	/** The item a multiblock is shown as, named after its formed block {@code named}. */
+	public static ItemEntry<BlueprintIcon> icon(String name, Supplier<Blueprint> blueprint,
+		NonNullSupplier<? extends Block> named) {
+		return REGISTRATE.item(name, p -> new BlueprintIcon(p, blueprint, named)).register();
+	}
+
+	/** Whether an item is one of these, which no creative tab holds. */
+	public static boolean isIcon(Item item) {
+		return item instanceof BlueprintIcon;
 	}
 
 	public static void register() {}

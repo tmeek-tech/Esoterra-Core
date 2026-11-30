@@ -90,7 +90,7 @@ public class BlastFurnaceTests {
 		BlastFurnaceSectionBlock.build(h.getLevel(), kind, h.absolutePos(origin), facing);
 	}
 
-	/** A section's core and shell laid as a player builds them, but for the parts in {@code skip}. */
+	/** A section's blocks laid as a player builds them, but for the parts in {@code skip}. */
 	static void lay(GameTestHelper h, Kind kind, BlockPos origin, Direction facing, int... skip) {
 		BlastFurnaceSection.blueprint(kind).lay(h.getLevel(), h.absolutePos(origin), facing, skip);
 	}
@@ -260,40 +260,41 @@ public class BlastFurnaceTests {
 	// ------------------------------------------------------------------------------------------------ building
 
 	/**
-	 * A section's item sets down its core, the rest is built round it, and it assembles once the last block is in: a
-	 * hearth's taphole towards whoever set its core down, any way they face. A section built on another's top faces as
-	 * the one under it does, whichever way its own core was set down, so a furnace stacks straight.
+	 * A blast furnace goes up in sections of bricks, steel casing, steel pipes, a crucible and a hopper, each forming
+	 * the moment its last block goes in: a hearth faces whoever finishes it, any way they face; each section on it faces
+	 * as the one under it does, whoever finishes that one, so a furnace stacks straight.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
-	public static void aBlastFurnaceIsStackedFromSectionsEachBuiltRoundItsItem(GameTestHelper h) {
+	public static void aBlastFurnaceIsStackedFromSectionsEachFormedFromItsBlocks(GameTestHelper h) {
 		BlockPos origin = p(2, 2, 4), east = p(10, 2, 1);
-		// its bricks and casings first, then its item, by one looking south: it faces north, back at them
+		// its bricks and casings first, then its crucible, by one looking south: it faces north, back at them
 		lay(h, Kind.HEARTH, origin, Direction.NORTH, BlastFurnaceSection.CORE);
 		TestPlayer player = GT.player(h, p(3, 2, 1));
-		ItemStack hearth = ModBlastFurnace.HEARTH_ITEM.asStack(2);
-		GT.click(h, player, origin.offset(1, 0, 1), Direction.UP, 1, hearth);
-		h.assertTrue(hearth.getCount() == 1, "setting a hearth's core down should use up one item, "
-			+ hearth.getCount() + " left");
-		// set down by one looking west, a hearth faces east
-		lay(h, Kind.HEARTH, east, Direction.EAST, BlastFurnaceSection.CORE);
+		AssemblyTests.place(h, player, origin.offset(1, 1, 1), ModBlocks.CRUCIBLE.get());
+		// finished by one looking west, a hearth faces east
+		lay(h, Kind.HEARTH, east, Direction.EAST, 0);
 		TestPlayer elsewhere = GT.player(h, p(14, 2, 2));
 		elsewhere.setYRot(90);
-		GT.click(h, elsewhere, east.offset(1, 0, 1), Direction.UP, 1, ModBlastFurnace.HEARTH_ITEM.asStack());
+		AssemblyTests.place(h, elsewhere, east, Blocks.BRICKS);
 		TestPlayer west = GT.player(h, p(9, 2, 5));
 		west.setYRot(90);
 		h.startSequence()
 			.thenExecuteAfter(1, () -> {
 				assertWhole(h, Kind.HEARTH, origin, Direction.NORTH);
 				assertWhole(h, Kind.HEARTH, east, Direction.EAST);
-				// the bosh's item set on the hearth by one looking west and its pipes round it; a ring and a top laid
-				// on that, their cores set down facing east and west: each faces north, as the hearth does
-				GT.click(h, west, origin.offset(1, 1, 1), Direction.UP, 1, ModBlastFurnace.BOSH_ITEM.asStack());
-				lay(h, Kind.BOSH, origin.above(2), Direction.NORTH, BlastFurnaceSection.CORE);
-				lay(h, Kind.STACK, origin.above(3), Direction.EAST);
-				lay(h, Kind.TOP, origin.above(4), Direction.WEST);
+				// the bosh's pipes on the hearth, the last by one looking west; a ring and a top built on that
+				lay(h, Kind.BOSH, origin.above(2), Direction.NORTH, 0);
+				AssemblyTests.place(h, west, origin.above(2), AssemblyTests.steelPipe());
+				lay(h, Kind.STACK, origin.above(3), Direction.EAST, 0);
+				lay(h, Kind.TOP, origin.above(4), Direction.WEST, 0);
 			})
 			.thenExecuteAfter(1, () -> {
 				assertWhole(h, Kind.BOSH, origin.above(2), Direction.NORTH);
+				// the ring's last casing and the top's last pipe, by one looking west: each faces north, as the hearth
+				AssemblyTests.place(h, west, origin.above(3), ModBlocks.STEEL_CASING.get());
+				AssemblyTests.place(h, west, origin.above(4), AssemblyTests.steelPipe());
+			})
+			.thenExecuteAfter(1, () -> {
 				assertWhole(h, Kind.STACK, origin.above(3), Direction.NORTH);
 				assertWhole(h, Kind.TOP, origin.above(4), Direction.NORTH);
 				Furnace furnace = BlastFurnaceStack.furnaceAt(h.getLevel(), h.absolutePos(origin.offset(1, 4, 1)));
@@ -305,10 +306,10 @@ public class BlastFurnaceTests {
 	}
 
 	/**
-	 * Any block broken out of a section turns the rest of that section, and only that section, back into its core and
-	 * shell, and drops what was built into its place: a casing for a player with a pickaxe, the section's item from its
-	 * core broken by anything else, nothing by hand, and into the hands of a player who wrenches it. A ring broken out
-	 * of a furnace leaves the rest standing, and no furnace.
+	 * Any block broken out of a section turns the rest of that section, and only that section, back into what it was
+	 * built of, and drops what was built into its place: a casing for a player with a pickaxe, the crucible from its
+	 * middle broken by anything else, nothing by hand, and into the hands of a player who wrenches it. A ring broken
+	 * out of a furnace leaves the rest standing, and no furnace.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void aBlastFurnaceSectionComesApartIntoWhatItWasBuiltFrom(GameTestHelper h) {
@@ -318,13 +319,13 @@ public class BlastFurnaceTests {
 			section(h, Kind.HEARTH, origin, Direction.NORTH);
 		BlockPos whole = p(5, 2, 9);
 		furnace(h, whole, 1);
-		Item casing = ModBlocks.STEEL_CASING.get().asItem(), item = ModBlastFurnace.HEARTH_ITEM.get();
+		Item casing = ModBlocks.STEEL_CASING.get().asItem(), crucible = ModBlocks.CRUCIBLE.get().asItem();
 
 		TestPlayer player = GT.player(h, p(7, 2, 6));
 		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
 		// a corner of its upper layer, a casing, with a pickaxe
 		player.gameMode.destroyBlock(h.absolutePos(picked.offset(2, 1, 0)));
-		// its core, by anything else, as a drill or an explosion
+		// its middle, the crucible, by anything else, as a drill or an explosion
 		h.getLevel().destroyBlock(h.absolutePos(drilled.offset(1, 1, 1)), true);
 		// a corner of its plinth, a brick, by hand
 		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -337,21 +338,19 @@ public class BlastFurnaceTests {
 		player.gameMode.destroyBlock(h.absolutePos(whole.offset(0, 3, 2)));
 
 		h.runAfterDelay(1, () -> {
-			AssemblyTests.assertTakenApart(h, hearth, picked.offset(1, 1, 1), Direction.NORTH, picked.offset(2, 1, 0));
-			h.assertTrue(loose(h, picked, casing) == 1 && loose(h, picked, item) == 0,
+			AssemblyTests.assertTakenApart(h, hearth, picked, Direction.NORTH, picked.offset(2, 1, 0));
+			h.assertTrue(loose(h, picked, casing) == 1 && loose(h, picked, crucible) == 0,
 				"broken with a pickaxe, its casing should drop, once: " + loose(h, picked, casing));
-			AssemblyTests.assertTakenApart(h, hearth, drilled.offset(1, 1, 1), Direction.NORTH,
-				drilled.offset(1, 1, 1));
-			h.assertTrue(loose(h, drilled, item) == 1, "its core broken by anything else should drop its item, once: "
-				+ loose(h, drilled, item));
-			AssemblyTests.assertTakenApart(h, hearth, byHand.offset(1, 1, 1), Direction.NORTH, byHand);
+			AssemblyTests.assertTakenApart(h, hearth, drilled, Direction.NORTH, drilled.offset(1, 1, 1));
+			h.assertTrue(loose(h, drilled, crucible) == 1,
+				"its middle broken by anything else should drop its crucible, once: " + loose(h, drilled, crucible));
+			AssemblyTests.assertTakenApart(h, hearth, byHand, Direction.NORTH, byHand);
 			h.assertTrue(loose(h, byHand, Items.BRICKS) == 0, "broken by hand it shouldn't drop");
-			AssemblyTests.assertTakenApart(h, hearth, wrenched.offset(1, 1, 1), Direction.NORTH,
-				wrenched.offset(1, 1, 2));
+			AssemblyTests.assertTakenApart(h, hearth, wrenched, Direction.NORTH, wrenched.offset(1, 1, 2));
 			h.assertTrue(loose(h, wrenched, casing) == 0 && GT.count(fitter, casing) == 1,
 				"wrenched, its casing should go into the wrencher's hands once: " + GT.count(fitter, casing));
 
-			AssemblyTests.assertTakenApart(h, BlastFurnaceSection.blueprint(Kind.STACK), whole.offset(1, 3, 1),
+			AssemblyTests.assertTakenApart(h, BlastFurnaceSection.blueprint(Kind.STACK), whole.above(3),
 				Direction.NORTH, whole.offset(0, 3, 2));
 			h.assertTrue(loose(h, whole.above(3), casing) == 1, "the ring's casing should drop once");
 			assertWhole(h, Kind.HEARTH, whole, Direction.NORTH);
@@ -389,7 +388,7 @@ public class BlastFurnaceTests {
 		// one mirrored hearth broken anywhere comes apart, all of it
 		h.getLevel().destroyBlock(h.absolutePos(p(4, 2, 1)), false);
 		h.runAfterDelay(1, () -> {
-			AssemblyTests.assertTakenApart(h, BlastFurnaceSection.blueprint(Kind.HEARTH), p(5, 3, 2), Direction.WEST,
+			AssemblyTests.assertTakenApart(h, BlastFurnaceSection.blueprint(Kind.HEARTH), p(4, 2, 1), Direction.WEST,
 				p(4, 2, 1));
 			assertWhole(h, Kind.HEARTH, p(4, 2, 6), east);
 			h.succeed();
@@ -436,7 +435,7 @@ public class BlastFurnaceTests {
 	/**
 	 * A hearth broken spills what the furnace held out of the breach: its burden and its slag drop there, and its pig
 	 * iron runs out and sets as rough pig iron, all of it, while the rest of the hearth turns back into its bricks,
-	 * casings and core. The bosh on it stays.
+	 * casings and crucible. The bosh on it stays.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void aBrokenHearthSpillsWhatTheFurnaceHeld(GameTestHelper h) {
@@ -450,13 +449,13 @@ public class BlastFurnaceTests {
 		h.runAfterDelay(3, () -> {
 			assertWhole(h, Kind.BOSH, origin.above(2), Direction.NORTH);
 			Block rough = ModFluids.molten(MoltenMetal.PIG_IRON).rough().get();
-			AssemblyTests.assertTakenApart(h, BlastFurnaceSection.blueprint(Kind.HEARTH), origin.offset(1, 1, 1),
-				Direction.NORTH, breach, rough);
+			AssemblyTests.assertTakenApart(h, BlastFurnaceSection.blueprint(Kind.HEARTH), origin, Direction.NORTH,
+				breach, rough);
 			int set = h.getBlockEntity(breach) instanceof RoughMetalBlockEntity metal ? metal.amount : 0;
 			h.assertTrue(set == 360, "its 360 mB of pig iron should set in the breach, not " + set + " mB");
 			BlockPos far = origin.offset(2, 1, 2);
 			h.assertTrue(loose(h, origin, far, 1.5, ModBlocks.STEEL_CASING.get().asItem()) == 1
-				&& loose(h, origin, far, 1.5, ModBlastFurnace.HEARTH_ITEM.get()) == 0,
+				&& loose(h, origin, far, 1.5, ModBlocks.CRUCIBLE.get().asItem()) == 0,
 				"only the casing broken out of it should drop");
 			h.assertTrue(loose(h, origin, far, 1.5, Items.RAW_IRON) == 6
 				&& loose(h, origin, far, 1.5, ModItems.COAL_COKE.get()) == 3
@@ -900,24 +899,22 @@ public class BlastFurnaceTests {
 	// ------------------------------------------------------------------------------------------------ stoves
 
 	/**
-	 * Its item sets a stove's burner down, its plinth and shell go up round it, and it assembles facing whichever way
-	 * they were built from it. Broken anywhere with a pickaxe, the rest turns back into what it was built from, the
-	 * block broken drops what was put there, and the gas it held goes off into the air as a cloud.
+	 * A stove's brick plinth, a steel pipe at its corner, and its steel shell go up in any order, and it forms with the
+	 * last, facing whichever way the pipe's corner puts its burner. Broken anywhere with a pickaxe, the rest turns back
+	 * into what it was built of, the block broken drops what was put there, and the gas it held goes off into the air as
+	 * a cloud.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
-	public static void aHotBlastStoveIsBuiltRoundItsItemAndComesApart(GameTestHelper h) {
+	public static void aHotBlastStoveFormsFromItsBlocksAndComesApart(GameTestHelper h) {
 		Blueprint blueprint = HotBlastStove.BLUEPRINT;
 		BlockPos origin = p(3, 2, 4), east = p(9, 2, 10);
-		BlockPos eastCore = east.offset(HotBlastStove.offset(HotBlastStove.CORE, Direction.EAST));
+		BlockPos eastPipe = east.offset(HotBlastStove.offset(HotBlastStove.CORE, Direction.EAST));
 		blueprint.lay(h.getLevel(), h.absolutePos(origin), Direction.NORTH, HotBlastStove.CORE);
 		blueprint.lay(h.getLevel(), h.absolutePos(east), Direction.EAST, HotBlastStove.CORE);
-		// both burners set down by players looking south, so facing north; the second stove's shell is built east
+		// both pipes set down by players looking south; the second stove's pipe is at the corner that faces it east
 		TestPlayer player = GT.player(h, p(3, 2, 1));
-		ItemStack item = ModBlastFurnace.STOVE_ITEM.asStack(2);
-		GT.click(h, player, origin.below(), Direction.UP, 1, item);
-		h.assertTrue(item.getCount() == 1, "setting its burner down should use up one item, " + item.getCount()
-			+ " left");
-		GT.click(h, GT.player(h, p(10, 2, 7)), eastCore.below(), Direction.UP, 1, ModBlastFurnace.STOVE_ITEM.asStack());
+		AssemblyTests.place(h, player, origin, AssemblyTests.steelPipe());
+		AssemblyTests.place(h, GT.player(h, p(10, 2, 7)), eastPipe, AssemblyTests.steelPipe());
 		BlockPos broken = origin.offset(1, 5, 1);
 		h.startSequence()
 			.thenExecuteAfter(1, () -> {
@@ -932,7 +929,7 @@ public class BlastFurnaceTests {
 				AssemblyTests.assertTakenApart(h, blueprint, origin, Direction.NORTH, broken);
 				BlockPos top = origin.offset(1, 6, 1);
 				int casings = loose(h, origin, top, 0.5, ModBlocks.STEEL_CASING.get().asItem());
-				h.assertTrue(casings == 1 && loose(h, origin, top, 0.5, ModBlastFurnace.STOVE_ITEM.get()) == 0,
+				h.assertTrue(casings == 1 && loose(h, origin, top, 0.5, AssemblyTests.steelPipe().asItem()) == 0,
 					"only the casing broken out of it should drop, once, not " + casings + " times");
 				AABB about = new AABB(h.absolutePos(origin)).inflate(3);
 				h.assertFalse(h.getLevel().getEntitiesOfClass(BlastFurnaceGasCloud.class, about).isEmpty(),

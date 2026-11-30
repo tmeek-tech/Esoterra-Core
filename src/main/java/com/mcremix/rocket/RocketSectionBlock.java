@@ -7,6 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nullable;
 
+import com.mcremix.assembly.Blueprint;
 import com.simibubi.create.api.contraption.BlockMovementChecks;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -42,10 +44,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.fluids.FluidUtil;
 
 /**
- * A rocket section's blocks (0.47.0): the parts of one section three blocks across, built block by block round its
- * item since 0.63.0 ({@link RocketSection#blueprint}). Its core draws the whole section and holds what it holds; the
- * other parts draw nothing, let light through and pass on whatever is asked of them to the core or to the rocket
- * ({@link RocketPartBlockEntity}). Taking any part away turns the rest back into its hull and core.
+ * A rocket section's blocks (0.47.0): the parts of one section three blocks across, placed and broken whole
+ * ({@link RocketSectionItem}); but for the launch pad's, which since 0.70.0 form from what it is built of and come
+ * apart into it ({@link RocketSection#PAD}). Its core draws the whole section and holds what it holds; the other parts draw nothing,
+ * let light through and pass on whatever is asked of them to the core or to the rocket ({@link RocketPartBlockEntity}).
+ * Breaking any part breaks the section, which drops as one item.
  */
 public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extends Block implements IBE<T>, IWrenchable {
 	public static final IntegerProperty PART_9 = IntegerProperty.create("part", 0, 8);
@@ -53,15 +56,15 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 	public static final IntegerProperty PART_45 = IntegerProperty.create("part", 0, 44);
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
+	/** Set while a section takes its other parts away, so they don't each do the same. */
+	private static final ThreadLocal<Boolean> REMOVING = ThreadLocal.withInitial(() -> false);
 	private static final Map<RocketSection.Kind, VoxelShape[]> SHAPES = new ConcurrentHashMap<>();
-	private static final Map<RocketSection.Kind, RocketSectionBlock<?>> BY_KIND = new ConcurrentHashMap<>();
 
 	public final RocketSection.Kind kind;
 
 	protected RocketSectionBlock(Properties properties, RocketSection.Kind kind) {
 		super(properties);
 		this.kind = kind;
-		BY_KIND.put(kind, this);
 		BlockState state = stateDefinition.any().setValue(partProperty(), 0);
 		if (state.hasProperty(FACING))
 			state = state.setValue(FACING, Direction.NORTH);
@@ -70,6 +73,15 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 
 	/** Its part property, by how many parts it has; called from the constructor, so a constant. */
 	protected abstract IntegerProperty partProperty();
+
+	/**
+	 * What it forms from, for a section built of ordinary blocks rather than set down whole (the pad, since 0.70.0);
+	 * null for the rest.
+	 */
+	@Nullable
+	protected Blueprint blueprint() {
+		return null;
+	}
 
 	/** Whether its section faces a way: the nose's hatch and the cargo hold's door do. */
 	protected boolean faces() {
@@ -116,20 +128,15 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 		return state.hasProperty(FACING) ? state.setValue(FACING, facing) : state;
 	}
 
-	/** A part as the section forms round its core: as it is, but for what the core kept (a crumpled engine). */
-	public BlockState formedState(int part, Direction facing, BlockState core) {
-		return partState(part, facing);
+	/** A part as the section is placed from this item: as it is, but for what the item kept (a crumpled engine). */
+	public BlockState placedState(BlockState state, ItemStack stack) {
+		return state;
 	}
 
 	/** Whether the block at {@code pos} is the part of this section that belongs there. */
 	public boolean holds(BlockGetter level, BlockPos origin, int part, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
 		return state.is(this) && part(state) == part;
-	}
-
-	/** The block for a kind of section. */
-	public static RocketSectionBlock<?> of(RocketSection.Kind kind) {
-		return BY_KIND.get(kind);
 	}
 
 	@Nullable
@@ -140,13 +147,30 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 	// ------------------------------------------------------------------------------------------------ whole
 
 	/**
-	 * Taking one part away turns the rest of the section back into its hull and core, and the part taken drops what was
-	 * built into its place. Not while moving, when Create lifts a rocket's blocks one at a time.
+	 * Whatever takes one part away takes the rest, which drop nothing: the section drops once, from the part that was
+	 * broken (every part's loot is the section's item), so a drill or an explosion that takes any part leaves the item,
+	 * or from its core, broken by a player ({@link #playerWillDestroy}). Not while moving, when Create lifts a rocket's
+	 * blocks one at a time.
 	 */
 	@Override
 	@SuppressWarnings("deprecation")
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-		RocketSection.blueprint(kind).removed(state, level, pos, newState, moving);
+		Blueprint blueprint = blueprint();
+		if (blueprint != null)
+			blueprint.removed(state, level, pos, newState, moving);
+		else if (!moving && !newState.is(this) && !level.isClientSide && !REMOVING.get()) {
+			BlockPos origin = origin(pos, state);
+			REMOVING.set(true);
+			try {
+				for (int part = 0; part < kind.parts(); part++) {
+					BlockPos at = origin.offset(RocketSection.offset(part));
+					if (!at.equals(pos) && holds(level, origin, part, at))
+						level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+				}
+			} finally {
+				REMOVING.set(false);
+			}
+		}
 		removed(state, level, pos, newState, moving);
 		IBE.onRemove(state, level, pos, newState);
 	}
@@ -154,11 +178,33 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 	/** Before its block entity goes: a cargo hold's core spills what it holds. */
 	protected void removed(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {}
 
-	/** What was built into its place: its item, or a block of its hull. */
+	/**
+	 * Broken anywhere by a player, it drops from its core, as if the core were broken; a pad's part drops what was built
+	 * into its place, from where it is.
+	 */
 	@Override
-	@SuppressWarnings("deprecation")
-	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-		return RocketSection.blueprint(kind).drops(state, params);
+	public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+		if (!level.isClientSide && !isCore(state) && blueprint() == null) {
+			BlockPos core = corePos(pos, state);
+			BlockState coreState = level.getBlockState(core);
+			if (coreState.is(this))
+				level.destroyBlock(core, !player.isCreative() && player.hasCorrectToolForDrops(coreState), player);
+		}
+		super.playerWillDestroy(level, pos, state, player);
+	}
+
+	/** A wrench picks up the whole section from any part, as if from its core; a pad's part, just that part. */
+	@Override
+	public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+		if (isCore(state) || blueprint() != null)
+			return IWrenchable.super.onSneakWrenched(state, context);
+		BlockPos core = corePos(context.getClickedPos(), state);
+		BlockState coreState = context.getLevel().getBlockState(core);
+		if (!coreState.is(this))
+			return InteractionResult.PASS;
+		return IWrenchable.super.onSneakWrenched(coreState, new UseOnContext(context.getLevel(),
+			context.getPlayer(), context.getHand(), context.getItemInHand(),
+			new BlockHitResult(context.getClickLocation(), context.getClickedFace(), core, context.isInside())));
 	}
 
 	@Override
@@ -169,7 +215,16 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 	@Override
 	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
 		Player player) {
-		return RocketSection.blueprint(kind).item();
+		Blueprint blueprint = blueprint();
+		return blueprint != null ? blueprint.pick(state) : new ItemStack(this);
+	}
+
+	/** A section set down whole drops its item (its loot table's); a pad's part what was built into its place. */
+	@Override
+	@SuppressWarnings("deprecation")
+	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+		Blueprint blueprint = blueprint();
+		return blueprint != null ? blueprint.drops(state, params) : super.getDrops(state, params);
 	}
 
 	/**
