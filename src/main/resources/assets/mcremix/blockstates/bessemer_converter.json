@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mcremix:block/blast_furnace/converter_cradle"
+    },
+    "facing=east": {
+      "model": "mcremix:block/blast_furnace/converter_cradle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mcremix:block/blast_furnace/converter_cradle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mcremix:block/blast_furnace/converter_cradle",
+      "y": 270
+    }
+  }
+}

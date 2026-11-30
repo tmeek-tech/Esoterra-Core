@@ -45,6 +45,10 @@ public class ModItems {
 	public static final ItemEntry<Item> STEEL_INGOT = REGISTRATE.item("steel_ingot", Item::new)
 		.register();
 
+	/** Molten pig iron cast in a sand mold (0.53.0): the blast furnace's iron, too hard and brittle to work cold. */
+	public static final ItemEntry<Item> PIG_IRON = REGISTRATE.item("pig_iron", Item::new)
+		.register();
+
 	public static final ItemEntry<Item> STEEL_NUGGET = REGISTRATE.item("steel_nugget", Item::new)
 		.register();
 

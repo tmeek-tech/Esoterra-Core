@@ -306,7 +306,16 @@ public enum Chemical {
 	LIQUID_OXYGEN("liquid_oxygen", 0xFF96BEEE, MapColor.COLOR_LIGHT_BLUE, 1141, 190, 90, true),
 	// the off-roader (0.48.0): its tyres' rubber
 	/** The milky sap a tree tap drips from a living jungle tree. Vinegar sets it into raw rubber. */
-	LATEX("latex", 0xFFF2EEE2, MapColor.SNOW, 980, 1800, 300, false);
+	LATEX("latex", 0xFFF2EEE2, MapColor.SNOW, 980, 1800, 300, false),
+	// the blast furnace (0.53.0)
+	/**
+	 * What a blast furnace gives off at its top, 800 mB for every coke it burns: mostly nitrogen, with a quarter carbon
+	 * monoxide. A lean fuel, Warm as it leaves the top: hot blast stoves burn it, and a Steel Furnace up to Hot. Let
+	 * loose it is a faint grey cloud that poisons and flashes at a flame ({@link BlastFurnaceGasCloud}).
+	 */
+	BLAST_FURNACE_GAS("blast_furnace_gas", 0xFFD6D4CE, MapColor.NONE, 1, 10, 450, true, true),
+	/** Air heated to 1,100 °C through a hot blast stove's bricks: Searing, so only steel pipes and pumps carry it. */
+	HOT_BLAST("hot_blast", 0xFFF6E4CE, MapColor.NONE, 1, 10, 1373, true, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

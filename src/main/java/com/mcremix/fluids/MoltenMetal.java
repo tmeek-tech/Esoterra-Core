@@ -23,7 +23,7 @@ import net.minecraftforge.fluids.FluidStack;
 
 /**
  * The metals the crucible melts, each a fluid at its real melting heat: tin, lead and solder Warm; zinc and aluminium
- * Hot; copper, gold, brass and bronze Searing; iron, steel and netherite Blazing. Amounts go by the measure most mods
+ * Hot; copper, gold, brass, bronze and pig iron Searing; iron, steel and netherite Blazing. Amounts go by the measure most mods
  * with molten metal use: 90 mB an ingot, 10 a nugget, 810 a block. Spilled, a metal runs like slow lava and sets into
  * rough metal that mines back into ingots and nuggets. New metals go at the end.
  */
@@ -63,7 +63,14 @@ public enum MoltenMetal {
 	 * or block of it: a block mold fills with nine bars, and what is short of a bar is lost when it sets.
 	 */
 	SOLDER("solder", HeatLevel.WARM, 500, 0xFFDCE0E2, 3, MapColor.METAL,
-		() -> ModMetals.SOLDER_BAR.get(), null, null);
+		() -> ModMetals.SOLDER_BAR.get(), null, null),
+	/**
+	 * Pig iron, the blast furnace's iron (0.53.0), four parts in a hundred carbon: it melts at 1,150 °C, well under iron,
+	 * so it is Searing and a fed blaze burner melts it again. It casts into Pig Iron ingots, with no nugget or block,
+	 * and a Bessemer converter blows the carbon out of it, into steel.
+	 */
+	PIG_IRON("pig_iron", HeatLevel.SEARING, 1423, 0xFFFFC27A, 15, MapColor.COLOR_GRAY,
+		() -> ModItems.PIG_IRON.get(), null, null);
 
 	public static final int INGOT = 90;
 	public static final int NUGGET = 10;

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "create:limestone",
+    "minecraft:calcite",
+    "mcremix:chalk",
+    "mcremix:quicklime"
+  ]
+}

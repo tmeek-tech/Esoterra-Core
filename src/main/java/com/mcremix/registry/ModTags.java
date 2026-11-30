@@ -102,6 +102,10 @@ public class ModTags {
 		public static final TagKey<Item> POLYETHYLENE = tag("polyethylene");
 		/** What lights a Furnace or Steel Furnace by hand or from a deployer: flint and steel, a fire charge. */
 		public static final TagKey<Item> FURNACE_LIGHTERS = tag("furnace_lighters");
+		/** Coal Coke and petroleum coke: what a blast furnace burns (0.53.0), and the cementation pack's carbon. */
+		public static final TagKey<Item> COKE = tag("coke");
+		/** What fluxes a blast furnace's ore, so its slag runs (0.53.0): limestone, calcite, chalk, quicklime. */
+		public static final TagKey<Item> BLAST_FURNACE_FLUX = tag("blast_furnace_flux");
 		/** Items stripped from village chest loot. */
 		public static final TagKey<Item> VILLAGE_CONTRABAND = tag("village_contraband");
 		/** Platinum nuggets, washed out of red sand, which make the platinum gauze (stage 4). */

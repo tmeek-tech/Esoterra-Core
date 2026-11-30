@@ -16,6 +16,7 @@ import com.mcremix.kiln.SteelFurnaceFuels;
 import com.mcremix.kiln.FiringRecipe;
 import com.mcremix.machines.MachineKind;
 import com.mcremix.registry.ModAir;
+import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModCoiling;
 import com.mcremix.registry.ModColumn;
@@ -95,7 +96,8 @@ public class RemixJeiPlugin implements IModPlugin {
 			new BoilingCategory(gui), new ElectrolysisCategory(gui), new SteelFurnaceCategory(gui), new SteelFurnaceFuelCategory(gui),
 			new PressurizingCategory(gui), new VatMixingCategory(gui), new ArcFurnaceCategory(gui), new CastingCategory(gui),
 			new DistillingCategory(gui), new CoolingCategory(gui), new DieselEngineCategory(gui), new LiquefyingCategory(gui),
-			new CoilingCategory(gui), new VacuumSealingCategory(gui), new KnappingCategory(gui));
+			new CoilingCategory(gui), new VacuumSealingCategory(gui), new KnappingCategory(gui),
+			new BlastFurnaceCategory(gui), new HotBlastStoveCategory(gui), new BessemerConverterCategory(gui));
 	}
 
 	@Override
@@ -122,7 +124,12 @@ public class RemixJeiPlugin implements IModPlugin {
 			registration.addRecipes(CoilingCategory.TYPE, recipes.getAllRecipesFor(ModRecipes.COILING_TYPE.get()));
 			registration.addRecipes(VacuumSealingCategory.TYPE,
 				recipes.getAllRecipesFor(ModRecipes.VACUUM_SEALING_TYPE.get()));
+			registration.addRecipes(BlastFurnaceCategory.TYPE,
+				recipes.getAllRecipesFor(ModRecipes.BLAST_FURNACE_TYPE.get()));
 		}
+		// the blast furnace (0.53.0): its stoves and converter have no recipes in data
+		registration.addRecipes(HotBlastStoveCategory.TYPE, HotBlastStoveCategory.all());
+		registration.addRecipes(BessemerConverterCategory.TYPE, BessemerConverterCategory.Display.all());
 		List<KilnHeatCategory.Display> heat = new ArrayList<>();
 		for (HeatLevel h : HeatLevel.VALUES)
 			if (h != HeatLevel.COLD)
@@ -211,6 +218,12 @@ public class RemixJeiPlugin implements IModPlugin {
 		// a vat is tanks over andesite scaffolding
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.ELECTROLYSER.get()), ElectrolysisCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.ARC_FURNACE.get()), ArcFurnaceCategory.TYPE);
+		for (var section : List.of(ModBlastFurnace.HEARTH, ModBlastFurnace.BOSH, ModBlastFurnace.STACK,
+			ModBlastFurnace.TOP))
+			registration.addRecipeCatalyst(section.asStack(), BlastFurnaceCategory.TYPE);
+		registration.addRecipeCatalyst(ModBlastFurnace.STOVE.asStack(), HotBlastStoveCategory.TYPE);
+		registration.addRecipeCatalyst(ModBlastFurnace.CONVERTER.asStack(),
+			BessemerConverterCategory.TYPE);
 		registration.addRecipeCatalyst(AllBlocks.BASIN.asStack(), SettlingCategory.TYPE, FermentingCategory.TYPE,
 			AiringCategory.TYPE, BoilingCategory.TYPE, ElectrolysisCategory.TYPE);
 		registration.addRecipeCatalyst(AllBlocks.BLAZE_BURNER.asStack(), BoilingCategory.TYPE);

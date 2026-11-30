@@ -1,0 +1,98 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "part": "4",
+        "facing": "north",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/bosh"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/bosh_lit"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "facing": "east",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/bosh",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/bosh_lit",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "facing": "south",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/bosh",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/bosh_lit",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "facing": "west",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/bosh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/bosh_lit",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "0|1|2|3|5|6|7|8|9|10|11|12|13|14|15|16|17"
+      },
+      "apply": {
+        "model": "mcremix:block/blast_furnace/part"
+      }
+    }
+  ]
+}
