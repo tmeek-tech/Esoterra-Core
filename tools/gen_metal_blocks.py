@@ -1,6 +1,7 @@
 """The blocks of the mod's metals, each drawn as that metal is worked rather than as a recoloured vanilla block: steel
-as tread plate, aluminium polished, tin rolled and beaded, bronze beaten by hand, lead dressed over a roll, titanium faced
-on a lathe. Each takes the metal's colours (base, shade, light) and returns a 16x16 texture that tiles."""
+as tread plate, aluminium polished, bronze beaten by hand, titanium faced on a lathe. Each takes the metal's colours
+(base, shade, light) and returns a 16x16 texture that tiles. (0.61.1 drew tin rolled and beaded and lead dressed over a
+roll too; 0.65.0 gave them back 0.52.2's drawings at Taran's ask, gen_assets.RESTYLED_METAL_BLOCKS.)"""
 import math
 import random
 
@@ -61,21 +62,6 @@ def aluminium(base, dark, light):
     return drawn(f)
 
 
-def tin(base, dark, light):
-    """tin rolled thin and beaded, as a can's side is: two rounded ribs across each block, lit on top and shaded under,
-    a soft sheen down the block between them"""
-    def f(x, y):
-        k = y % 8
-        c = {2: mix(base, light, 0.7), 3: mix(base, light, 0.25), 4: mix(base, dark, 0.55),
-             5: mix(base, dark, 0.2)}.get(k)
-        if c is None:
-            s = 0.03 * math.cos((k - 0.5) * 0.9)
-            c = mix(base, light if s > 0 else dark, abs(s) * 4)
-        s = 0.035 * math.cos((x - 5) / 4.0)
-        return mix(c, light if s > 0 else dark, abs(s) * 3)
-    return drawn(f)
-
-
 def bronze(base, dark, light):
     """bronze beaten by hand: a few broad, shallow hammer marks, each a hollow lit on its far side and shaded on its
     near; a bevelled edge"""
@@ -98,20 +84,6 @@ def bronze(base, dark, light):
     return drawn(f)
 
 
-def lead(base, dark, light):
-    """sheet lead dressed over a wooden roll: soft and dull, the roll down the middle of each block lit on its left and
-    shaded on its right, the sheet either side of it laid flat with a gentle sheen"""
-    roll = {6: (dark, 0.2), 7: (light, 0.7), 8: (light, 0.35), 9: (dark, 0.35), 10: (dark, 0.55), 11: (dark, 0.2)}
-
-    def f(x, y):
-        if x in roll:
-            c, t = roll[x]
-            return mix(base, c, t)
-        s = 0.04 * math.cos((y - 4) / 5.0)
-        return mix(base, light if s > 0 else dark, abs(s) * 3)
-    return drawn(f)
-
-
 def titanium(base, dark, light):
     """titanium faced on a lathe: fine rings about the middle of the block, the light catching them along one diagonal;
     a chamfered edge"""
@@ -127,7 +99,7 @@ def titanium(base, dark, light):
     return drawn(f)
 
 
-DRAWINGS = {'steel': steel, 'aluminium': aluminium, 'tin': tin, 'bronze': bronze, 'lead': lead, 'titanium': titanium}
+DRAWINGS = {'steel': steel, 'aluminium': aluminium, 'bronze': bronze, 'titanium': titanium}
 
 
 def texture(metal, base, dark, light):

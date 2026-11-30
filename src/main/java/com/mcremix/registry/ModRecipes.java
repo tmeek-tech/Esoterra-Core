@@ -47,7 +47,7 @@ public class ModRecipes {
 		SERIALIZERS.register("crafting_shapeless_keep_bottle", KeepBottleRecipe.Serializer::new);
 
 	/**
-	 * Vanilla's chest and crafting table from mixed planks, or planks of a wood without its own (wood/, 0.64.0): a
+	 * Vanilla's chest and crafting table from mixed planks, or planks of a wood without its own (wood/, 0.66.0): a
 	 * shaped crafting recipe that leaves planks of one wood with its own chest and table to that wood's recipe.
 	 */
 	public static final RegistryObject<RecipeSerializer<MixedPlanksRecipe>> MIXED_PLANKS_SERIALIZER =

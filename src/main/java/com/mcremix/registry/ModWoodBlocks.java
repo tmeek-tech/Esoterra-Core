@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 
 /**
- * A chest, a trapped chest and a crafting table in every wood but oak, whose are vanilla's (Taran, 0.64.0), each made
+ * A chest, a trapped chest and a crafting table in every wood but oak, whose are vanilla's (Taran, 0.66.0), each made
  * from its own planks and drawn as vanilla's in its wood's colours. They are vanilla's blocks in all but their wood: as
  * strong, sounding and looking on maps as their planks, never burning if those don't. Their textures, models, recipes,
  * loot, tags and names come from tools/gen_wood.py.
