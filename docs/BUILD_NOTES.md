@@ -8504,9 +8504,10 @@ then the camera turns back; the fuel box no longer mentions the boot. Its later 
 **Checked**: `tools/gen_assets.py` and `tools/gen_quests.py` run on each merged tree changed nothing but the book's
 hash; `tools/check_zfight.py` 0 fights (it doesn't read the car's entity model, so the shelf and the stack were checked
 by hand: the shelf's shared faces are left out, the stack's bend runs inside the back panel and 1 cm clear of the
-stack's foot and the tail lamps). GameTests on the final tree, merged with 0.71.2: 714 of 714 plain, 721 of
-721 with `-Pcompanions` and 714 of 714 with `-Pquests` (174 quests); merged with 0.71.0 only, 711, 718 and
-711. In `CarTests`:
+stack's foot and the tail lamps). GameTests on the final tree, merged with 0.72.0: 717 of 717 plain, 724 of
+724 with `-Pcompanions` and 717 of 717 with `-Pquests` (174 quests; its first run stopped at start-up on Registrate's
+"Found unused register callbacks", the known dev-only flake, and passed when started again); merged with 0.71.2, 714,
+721 and 714; with 0.71.0 only, 711, 718 and 711. In `CarTests`:
 - `aClickOnItsChestOpensIt` (new): from behind the car, standing on the ground, a click aimed at the chest opens its
   three rows on its own container and its lid is up, and shut again the lid is down; from over the front seats, a click
   through the back left seat at the chest behind it sits there; sat there, the inventory key opens the chest; a bare
