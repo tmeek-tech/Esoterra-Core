@@ -623,9 +623,9 @@ pipes, pumps and tanks, and the weathered copper and rusted iron ones, are Creat
 `tools/create_fluid_textures.json` (Create is MIT licensed). The electric pumps and the sodium-sulfur and lead-acid
 batteries are Power Grid's own pump and Battery recoloured, kept the same way in `tools/powergrid_textures.json` (Create: Power
 Grid is Apache-2.0 licensed). Exposed and weathered iron and exposed steel are drawn clean, then rusted in patches
-(`rust_patches` in `gen_assets.py`). The metal blocks, the creosote wood, black sand and most mineral
-items start from a vanilla, Create or Power Grid texture of the same kind, moved to the material's colour by
-`gen_colours.restyle`.
+(`rust_patches` in `gen_assets.py`). The metal blocks, the creosote wood and black sand start from a vanilla,
+Create or Power Grid texture of the same kind, moved to the material's colour by `gen_colours.restyle`. The
+cementation pack and bronze mix are tubs of clay heaped with what goes into them (`clay_pack_texture`).
 
 The decorative blocks (catwalks to argon tubes) are written by `tools/gen_decor.py`, which `gen_assets.py` runs last,
 after `gen_colours.py`, adding its lines to the lang file and tags written before it.

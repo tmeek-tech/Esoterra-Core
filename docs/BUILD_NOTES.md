@@ -6322,3 +6322,30 @@ as in 0.53.0, and Power Grid's parts and circuit boards in their own colours; an
 potentiometer, resistor, multimeter and two circuit boards. The client's log has no missing texture.
 
 Known gaps: the Arc Furnace's Bakelite bushings are still brown.
+
+## 85. The ore items and PVC pipe as they were, and packs you can read (0.53.5)
+
+On 0.52.2's redrawn textures, Taran asked: "Can you revert the ore textures and pvc pipe texture? Also try again for
+the bronze mix and cementation pack. Try and make it so you can tell what they are by looking at them." Only `tools/`
+and PNGs changed; no code.
+
+**Back as they were.** The ten ore items 0.52.2 drew from vanilla's and Create's items (bog iron, hematite, pyrite,
+galena, cassiterite, ilmenite, sphalerite, gold quartz, copper matte and chalcopyrite) and the PVC pipe item are drawn
+as 0.52.1 drew them again, pixel for pixel: `gen_ores.item_texture` and `inside()` are 0.52.1's, `ITEM_DRAWINGS` and
+`drawn_item` are gone, and `pvc_pipe_item_texture` is the bent pipe again. "The ore textures" was read as these items:
+black sand and ilmenite sand, listed under ore and rock on the picker page, keep 0.52.2's looks.
+
+**Packs you can read.** 0.52.2 drew both packs as vanilla's brick in clay with their charge dotted along its seam,
+which didn't say what was in them. Each is now a tub of unfired clay, coloured as vanilla's clay ball and seen from
+above its front, heaped with what went into it (`gen_assets.clay_pack_texture`): the cementation pack with coal coke
+and an iron ingot lying on it, the bronze mix with bits of copper and tin and a copper ingot and a tin ingot lying
+crossed on top. The ingots are vanilla's iron and copper ingots and the mod's tin ingot drawn smaller (`shrunk`: each
+new pixel takes the commonest colour of the pixels under it, the darker on a tie so the outline holds). Between their
+ingredients and what they fire into, each reads as its recipe.
+
+**Tests.** No code changed, so the tests are 0.53.4's: 637 of 637 plain, 644 of 644 with companions and 637 of 637
+with FTB Quests; with 0.53.2 merged in, as the shared source and the jar in builds hold both, 638, 645 and 638.
+
+**Checked in game.** In a dev client: the cementation pack in an item frame between an iron ingot, coal coke and a clay
+ball and the blister steel it fires into, the bronze mix between a copper ingot, a tin ingot and a clay ball and a
+bronze ingot, both again in the hotbar, and the ten ore items and the PVC pipe in item frames.
