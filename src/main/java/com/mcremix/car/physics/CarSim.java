@@ -13,6 +13,9 @@ import org.joml.Vector3d;
  * wheel's spin is its own, driven through the gears, braked, and turned by the ground's push on its tread, solved
  * implicitly with it so that a light wheel stays steady. The body's box meets the blocks around it as
  * {@link BodyCollision} finds. Air drags it, water slows and lifts it a little and drowns its engine.
+ * <p>
+ * It is bottom heavy (0.53.0): its centre of mass sits low, and tipped past what its springs can hold, against the
+ * ground and nearly still, it rolls back onto its wheels as if a weighted keel hung under it ({@link #righting}).
  */
 public final class CarSim {
 	public static final int SUBSTEPS = 10;
@@ -29,6 +32,17 @@ public final class CarSim {
 	private static final double REARING = 0.3;
 	/** The speed (m/s) under which traction control leaves the throttle be. */
 	private static final double CRAWL = 3;
+	/**
+	 * How far up the body's up axis points (its cosine from the sky) for its springs to start holding it and to hold it
+	 * fully: tipped further they lie too flat to hold it up. Tipped past {@link #SOLID_TYRES}, its tyres meet the ground
+	 * as solid wheels instead.
+	 */
+	private static final double HOLD_FROM = 0.3, HOLD_FULL = 0.45, SOLID_TYRES = 0.45;
+	/**
+	 * Righting: how far up its up axis points for the keel to start pulling and to pull fully, the fastest it rolls it
+	 * back (rad/s) and the fastest the car may be going for it to (m/s).
+	 */
+	private static final double RIGHTING_FROM = 0.65, RIGHTING_FULL = 0.45, RIGHTING_SPIN = 1.5, RIGHTING_SPEED = 4;
 
 	public final CarSpec spec;
 	public final RigidBody body = new RigidBody();
@@ -74,6 +88,11 @@ public final class CarSim {
 	public double traction = 1;
 
 	private double waterLevel = Double.NEGATIVE_INFINITY;
+	/**
+	 * How much of their push its springs give, tipped as it is this substep, and how far below its middle a tyre meets
+	 * flat ground: its radius, and less tipped far over, down to half its width lying on its side.
+	 */
+	private double hold = 1, tyreReach;
 	/** kJ the engine made this tick. */
 	private double energy;
 	/** Each wheel's drive torque, its brakes' (which anti-lock can ease off) and its handbrake's and parking lock's. */
@@ -81,7 +100,7 @@ public final class CarSim {
 
 	private final Vector3d hard = new Vector3d(), up = new Vector3d(), centre = new Vector3d(), fw = new Vector3d(),
 		f = new Vector3d(), l = new Vector3d(), v = new Vector3d(), force = new Vector3d(), at = new Vector3d(),
-		tmp = new Vector3d(), before = new Vector3d();
+		tmp = new Vector3d(), before = new Vector3d(), axis = new Vector3d();
 
 	public CarSim(CarSpec spec) {
 		this.spec = spec;
@@ -89,6 +108,7 @@ public final class CarSim {
 			wheels[i] = new Wheel(i, spec);
 		drive = new Drivetrain(spec);
 		collision = new BodyCollision(spec);
+		body.massOffset.set(0, spec.massY, 0);
 		updateMass();
 	}
 
@@ -138,7 +158,7 @@ public final class CarSim {
 		wake();
 	}
 
-	/** How high its centre of mass stands over flat ground at rest. */
+	/** How high its body frame's origin stands over flat ground at rest. */
 	public double restHeight() {
 		return spec.restHeight();
 	}
@@ -308,10 +328,15 @@ public final class CarSim {
 		waterForces();
 
 		b.toWorld(0, 1, 0, up);
+		hold = smooth((up.y - HOLD_FROM) / (HOLD_FULL - HOLD_FROM));
+		double camber = Math.min(1, Math.abs(b.toWorld(1, 0, 0, tmp).y));
+		tyreReach = Math.min(spec.wheelRadius,
+			spec.wheelRadius * Math.sqrt(1 - camber * camber) + spec.wheelWidth / 2 * camber);
 		for (Wheel w : wheels)
 			suspension(w, world);
-		antiRoll(wheels[Wheel.FRONT_LEFT], wheels[Wheel.FRONT_RIGHT], spec.frontAntiRoll);
-		antiRoll(wheels[Wheel.REAR_LEFT], wheels[Wheel.REAR_RIGHT], spec.rearAntiRoll);
+		antiRoll(wheels[Wheel.FRONT_LEFT], wheels[Wheel.FRONT_RIGHT], spec.frontAntiRoll * hold);
+		antiRoll(wheels[Wheel.REAR_LEFT], wheels[Wheel.REAR_RIGHT], spec.rearAntiRoll * hold);
+		righting(g);
 
 		driveline();
 		energy += drive.power * DT;
@@ -332,7 +357,7 @@ public final class CarSim {
 			traction = Math.min(1, traction + 0.8 * DT);
 
 		b.integrateForces(DT);
-		collision.detect(b, world);
+		collision.detect(b, world, wheels, up.y < SOLID_TYRES);
 		for (Wheel w : wheels)
 			if (w.bottomed > 0)
 				collision.addBottomed(b.pointToWorld(w.hardX, w.hardY, w.hardZ, hard), w.bottomed);
@@ -345,7 +370,7 @@ public final class CarSim {
 
 	private void suspension(Wheel w, CarWorld world) {
 		RigidBody b = body;
-		double r = spec.wheelRadius;
+		double r = tyreReach;
 		b.pointToWorld(w.hardX, w.hardY, w.hardZ, hard);
 		// a wheel off the ground, or gone, no longer holds the body up on its stop
 		w.bottomed = 0;
@@ -360,7 +385,7 @@ public final class CarSim {
 		}
 		centre.set(hard).fma(-w.extension, up);
 		b.velocityAt(centre, v);
-		boolean ground = up.y > 0.25
+		boolean ground = up.y > HOLD_FROM
 			&& probe.probe(world, centre.x, centre.y, centre.z, r, spec.travel + 0.6, v.x, v.z);
 		// a tyre sinks a little into soft ground
 		double held = probe.height - w.surface.sink();
@@ -403,10 +428,10 @@ public final class CarSim {
 			double in = Math.min(x - spec.travel, HARD_STOP_REACH);
 			fs += spec.hardStop * in * (spec.hardStopReturn + (1 - spec.hardStopReturn) * letGo)
 				+ spec.hardStopDamping * Math.max(0, rate);
-			w.bottomed = Math.max(0, x - spec.travel - HARD_STOP_REACH) * up.y;
+			w.bottomed = Math.max(0, x - spec.travel - HARD_STOP_REACH) * up.y * hold;
 		}
 		fs += damper(rate);
-		w.springForce = Math.max(0, fs);
+		w.springForce = Math.max(0, fs) * hold;
 		w.compression = x;
 		w.extension = Math.max(0, Math.min(spec.travel, length));
 		w.grounded = true;
@@ -590,6 +615,42 @@ public final class CarSim {
 		at.set(w.contact).fma(spec.tyreForceHeight, n);
 		b.addForceAt(force, at);
 		return w.sliding && drive * spin > 0 && Math.abs(spin * r) > Math.abs(vx) * 1.1 + 0.4;
+	}
+
+	/**
+	 * Bottom heavy: tipped onto its side, nose, tail or roof against the ground, and all but still, it rolls back
+	 * onto its wheels as if a keel weighted {@link CarSpec#keel} under it pulled it upright, no faster than
+	 * {@link #RIGHTING_SPIN}. On its roof it goes over onto the side it leans to.
+	 */
+	private void righting(double g) {
+		RigidBody b = body;
+		double share = smooth((RIGHTING_FROM - up.y) / (RIGHTING_FROM - RIGHTING_FULL));
+		if (share <= 0 || b.vel.lengthSquared() > RIGHTING_SPEED * RIGHTING_SPEED)
+			return;
+		boolean touching = collision.count() > 0;
+		for (Wheel w : wheels)
+			touching |= w.grounded;
+		if (!touching)
+			return;
+		// the way up: its up axis toward the sky
+		axis.set(-up.z, 0, up.x);
+		if (axis.lengthSquared() < 0.25) {
+			// all but upside down: over onto the side that is lower
+			b.toWorld(1, 0, 0, tmp);
+			tmp.mul(tmp.y < 0 ? -0.7 : 0.7).add(up);
+			axis.set(-tmp.z, 0, tmp.x);
+		}
+		if (axis.lengthSquared() < 1e-9)
+			return;
+		axis.normalize();
+		double faster = Math.max(0, Math.min(1, (RIGHTING_SPIN - b.spin.dot(axis)) / 0.5));
+		b.addTorque(axis.mul(b.mass * g * spec.keel * share * faster));
+	}
+
+	/** 0 to 1, easing in and out. */
+	private static double smooth(double t) {
+		t = Math.max(0, Math.min(1, t));
+		return t * t * (3 - 2 * t);
 	}
 
 	/** {@code spin} slowed by up to {@code stop} toward zero, never past it. */

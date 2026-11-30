@@ -53,9 +53,9 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
  * The off-roader (0.48.0): set down where there's room, built up part by part in its order and taken apart again by a
  * wrench; a banner laid over its awning and taken down again (0.52.1); fuelled by the bucket, its boot opened; driven
  * by the server, braking, and running a mob down; set down in the ground, climbing out without being thrown or turned;
- * followed where its driver's game takes it, within reason; falling when dug out from under; and the tree tap, which
- * drips latex into a basin from a living jungle tree only. Its physics in more detail is checked off the game, on a
- * bench of its own.
+ * dropped on its side or roof, rolling back onto its wheels (0.53.0); followed where its driver's game takes it, within
+ * reason; falling when dug out from under; and the tree tap, which drips latex into a basin from a living jungle tree
+ * only. Its physics in more detail is checked off the game, on a bench of its own.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -414,6 +414,45 @@ public class CarTests {
 			h.assertTrue(pig.getHealth() < pig.getMaxHealth(), "a stop from 10 m/s in a tick didn't hurt");
 			h.succeed();
 		});
+	}
+
+	/** Turns the car {@code roll} degrees about its length and lifts it clear of the floor, as a crash might throw it. */
+	static void tip(OffRoader car, double roll) {
+		var b = car.sim.body;
+		b.rot.rotateZ(Math.toRadians(roll));
+		b.pos.y += 1.6;
+		b.vel.zero();
+		b.spin.zero();
+		b.updateFrame();
+		car.setPos(b.pos.x, b.pos.y, b.pos.z);
+		car.sim.wake();
+	}
+
+	/** Dropped on its side or its roof, it's back on its four wheels in a few seconds (0.53.0: bottom heavy). */
+	static void rightsItself(GameTestHelper h, double roll) {
+		OffRoader car = car(h, MIDDLE, 0);
+		car.fitEverything(null, 0);
+		tip(car, roll);
+		boolean[] over = { false };
+		h.onEachTick(() -> over[0] |= car.sim.up(new Vector3d()).y < 0.2);
+		h.succeedWhen(() -> {
+			h.assertTrue(over[0], "it never lay over");
+			double up = car.sim.up(new Vector3d()).y;
+			h.assertTrue(up > 0.95, "still tipped over: its up is " + up + " from the sky");
+			for (var w : car.sim.wheels)
+				h.assertTrue(w.grounded, "wheel " + w.index + " off the ground");
+			h.assertTrue(car.sim.body.vel.length() < 0.2, "still moving");
+		});
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 160)
+	public static void droppedOnItsSideItRollsBackOntoItsWheels(GameTestHelper h) {
+		rightsItself(h, 90);
+	}
+
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void droppedOnItsRoofItRollsBackOntoItsWheels(GameTestHelper h) {
+		rightsItself(h, 180);
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
