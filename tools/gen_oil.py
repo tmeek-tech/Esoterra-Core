@@ -188,7 +188,9 @@ def bore(seed):
 
 
 def petroleum_coke():
-    return G.lump_texture(31, (0x14, 0x14, 0x16), (0x6A, 0x6C, 0x74), accent=(0x9C, 0xA0, 0xAA), accent_chance=0.12)
+    """A chunk of needle coke, drawn pixel by pixel in gen_ingredient_items."""
+    import gen_ingredient_items
+    return gen_ingredient_items.texture('petroleum_coke')
 
 
 def paraffin_wax():
