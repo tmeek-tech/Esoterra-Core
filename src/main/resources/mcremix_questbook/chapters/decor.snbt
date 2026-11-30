@@ -99,7 +99,7 @@
 		}
 		{
 			dependencies: [
-				"73EA012B1EAFFC1E"
+				"521471F4E5D12286"
 			]
 			description: [
 				"Each new colour's glazed terracotta is a Victorian encaustic tile. Place four facing round and they join into a bigger figure, as vanilla's do."
@@ -111,13 +111,63 @@
 			tasks: [
 				{
 					id: "35AA37E2FCEBD695"
-					item: "mcremix:mauve_glazed_terracotta"
+					item: "mcremix:ochre_glazed_terracotta"
 					type: "item"
 				}
 			]
 			title: "Encaustic Tiles"
-			x: 7.0d
-			y: 0.0d
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"080518A2B24609EC"
+				"21A22298535A522F"
+			]
+			description: [
+				"Grind bog iron in a Millstone for ochre, the yellow earth people have painted with since the caves. Fire it at &6Hot&r and it burns red-brown: sienna. White dye pales them to tan and coral."
+			]
+			id: "521471F4E5D12286"
+			optional: true
+			rewards: [ ]
+			subtitle: "Paint from a bog"
+			tasks: [
+				{
+					id: "636182F3062BDFC1"
+					item: "mcremix:ochre_dye"
+					type: "item"
+				}
+				{
+					id: "54086886A664C1C1"
+					item: "mcremix:sienna_dye"
+					type: "item"
+				}
+			]
+			title: "Ochre and Sienna"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"0066D6427AE070DE"
+			]
+			description: [
+				"Leave copper in vinegar in a basin with nothing over it and it grows verdigris, the green crust on old copper roofs. That's teal dye. White pales it to aqua."
+			]
+			id: "52125DB9A0BB3A7F"
+			optional: true
+			rewards: [ ]
+			subtitle: "What copper grows in vinegar"
+			tasks: [
+				{
+					id: "705F3070209730B1"
+					item: "mcremix:teal_dye"
+					type: "item"
+				}
+			]
+			title: "Teal"
+			x: 3.5d
+			y: 1.75d
 		}
 	]
 	subtitle: [

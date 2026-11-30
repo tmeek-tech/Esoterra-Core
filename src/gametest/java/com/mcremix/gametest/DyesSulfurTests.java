@@ -71,7 +71,7 @@ public class DyesSulfurTests {
 		"firing/sulfur", "mixing/acetanilide", "mixing/aniline", "mixing/aniline_salt", "mixing/benzaldehyde",
 		"mixing/black_dye", "mixing/diazo_salt", "mixing/gunpowder", "mixing/indigo_melt",
 		"mixing/indigo_melt_without_sodamide", "mixing/magenta_dye", "mixing/malachite_green_dye", "mixing/maroon_dye",
-		"mixing/mauve_dye", "mixing/mixed_acid", "mixing/naphthalenesulfonic_acid", "mixing/naphthol",
+		"mixing/plum_dye", "mixing/mixed_acid", "mixing/naphthalenesulfonic_acid", "mixing/naphthol",
 		"mixing/naphthyl_diazo_salt", "mixing/naphthylamine", "mixing/nitro_diazo_salt", "mixing/nitroacetanilide",
 		"mixing/nitroaniline", "mixing/nitrobenzene", "mixing/nitrobenzene_mixed_acid", "mixing/nitronaphthalene",
 		"mixing/nitronaphthalene_mixed_acid", "mixing/orange_dye", "mixing/phenylglycine", "mixing/red_dye",

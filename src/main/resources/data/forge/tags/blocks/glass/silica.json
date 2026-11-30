@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:mauve_stained_glass",
+    "mcremix:plum_stained_glass",
     "mcremix:lilac_stained_glass",
     "mcremix:indigo_stained_glass",
     "mcremix:periwinkle_stained_glass",
     "mcremix:malachite_green_stained_glass",
     "mcremix:mint_stained_glass",
     "mcremix:maroon_stained_glass",
-    "mcremix:rose_stained_glass"
+    "mcremix:orchid_stained_glass",
+    "mcremix:ochre_stained_glass",
+    "mcremix:tan_stained_glass",
+    "mcremix:sienna_stained_glass",
+    "mcremix:coral_stained_glass",
+    "mcremix:teal_stained_glass",
+    "mcremix:aqua_stained_glass",
+    "mcremix:forest_green_stained_glass",
+    "mcremix:sage_stained_glass"
   ]
 }

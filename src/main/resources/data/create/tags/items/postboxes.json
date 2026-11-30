@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "create:mauve_postbox",
+    "create:plum_postbox",
     "create:lilac_postbox",
     "create:indigo_postbox",
     "create:periwinkle_postbox",
     "create:malachite_green_postbox",
     "create:mint_postbox",
     "create:maroon_postbox",
-    "create:rose_postbox"
+    "create:orchid_postbox",
+    "create:ochre_postbox",
+    "create:tan_postbox",
+    "create:sienna_postbox",
+    "create:coral_postbox",
+    "create:teal_postbox",
+    "create:aqua_postbox",
+    "create:forest_green_postbox",
+    "create:sage_postbox"
   ]
 }

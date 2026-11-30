@@ -1,0 +1,4 @@
+{
+  "parent": "mcremix:block/aqua_stained_glass",
+  "render_type": "minecraft:translucent"
+}

@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:mauve_wool",
+    "mcremix:plum_wool",
     "mcremix:lilac_wool",
     "mcremix:indigo_wool",
     "mcremix:periwinkle_wool",
     "mcremix:malachite_green_wool",
     "mcremix:mint_wool",
     "mcremix:maroon_wool",
-    "mcremix:rose_wool"
+    "mcremix:orchid_wool",
+    "mcremix:ochre_wool",
+    "mcremix:tan_wool",
+    "mcremix:sienna_wool",
+    "mcremix:coral_wool",
+    "mcremix:teal_wool",
+    "mcremix:aqua_wool",
+    "mcremix:forest_green_wool",
+    "mcremix:sage_wool"
   ]
 }

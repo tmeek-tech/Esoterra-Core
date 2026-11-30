@@ -263,7 +263,7 @@ public class DyeScenes {
 		scene.markAsFinished();
 	}
 
-	/** Mauve in one basin, a diazo salt on ice in the next, and indigo melt airing in an open one: dye_works/intro. */
+	/** Plum in one basin, a diazo salt on ice in the next, and indigo melt airing in an open one: dye_works/intro. */
 	public static void dyeWorks(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("dye_works", "The Coal Tar Dyes");
@@ -291,9 +291,9 @@ public class DyeScenes {
 		scene.world().setKineticSpeed(firstMixer, 64);
 		scene.idle(40);
 		ElectrolysisScenes.setBasin(scene, first, Chemical.ANILINE.stack(750), FluidStack.EMPTY);
-		setBasinItems(scene, util, first, ItemStack.EMPTY, ColourBlocks.of(NewColour.MAUVE).dye.asStack(8));
+		setBasinItems(scene, util, first, ItemStack.EMPTY, ColourBlocks.of(NewColour.PLUM).dye.asStack(8));
 		scene.overlay().showText(110)
-			.text("Aniline and bleach make Mauve. Aniline salt heated with iron and nitrobenzene makes magenta, and with ferric chloride, black")
+			.text("Aniline and bleach make plum. Aniline salt heated with iron and nitrobenzene makes magenta, and with ferric chloride, black")
 			.pointAt(util.vector().topOf(first))
 			.placeNearTarget();
 		scene.idle(120);

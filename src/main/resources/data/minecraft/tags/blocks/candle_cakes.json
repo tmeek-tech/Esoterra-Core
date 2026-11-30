@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:mauve_candle_cake",
+    "mcremix:plum_candle_cake",
     "mcremix:lilac_candle_cake",
     "mcremix:indigo_candle_cake",
     "mcremix:periwinkle_candle_cake",
     "mcremix:malachite_green_candle_cake",
     "mcremix:mint_candle_cake",
     "mcremix:maroon_candle_cake",
-    "mcremix:rose_candle_cake"
+    "mcremix:orchid_candle_cake",
+    "mcremix:ochre_candle_cake",
+    "mcremix:tan_candle_cake",
+    "mcremix:sienna_candle_cake",
+    "mcremix:coral_candle_cake",
+    "mcremix:teal_candle_cake",
+    "mcremix:aqua_candle_cake",
+    "mcremix:forest_green_candle_cake",
+    "mcremix:sage_candle_cake"
   ]
 }

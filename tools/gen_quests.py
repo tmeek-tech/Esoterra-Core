@@ -909,7 +909,7 @@ c.q('nitrogen', 2, 1, 'Liquid Nitrogen', 'The coldest coolant', [
 ], [item('mcremix:liquid_nitrogen_bucket')], deps=['air_column'], optional=True)
 
 # ---------------------------------------------------------------- 15. Sulfur and Dyes
-c = Chapter('dyes', 'Sulfur and Dyes', 'The last chemistry, and four new colours', 'mcremix:mauve_dye')
+c = Chapter('dyes', 'Sulfur and Dyes', 'The last chemistry, and five new colours', 'mcremix:plum_dye')
 c.q('sulfur', 0, 0, 'Sulfur', 'Cleaned out of sour gas', [
 	"Sour gas is fuel gas carrying hydrogen sulfide, which poisons and flashes. Clean it and the sulfur comes "
 	"out as a bonus.",
@@ -939,10 +939,10 @@ c.q('maroon', 3, 0, 'Maroon', 'Needs the acid', [
 	"Maroon comes from naphthylamine's diazo salt with naphthol, and naphthol needs sulfuric acid. Yellow, "
 	"orange and red come from diazo salts too, so you'll get plenty of practice.",
 ], [item('mcremix:maroon_dye')], deps=['sulfuric', 'diazo'])
-c.q('mauve', 1, 3, 'Mauve', 'The first coal tar dye', [
-	"Mauve comes from aniline and bleach. The real thing launched the synthetic dye industry, by accident. It's "
-	"one of four colours only the dye works makes.",
-], [item('mcremix:mauve_dye')], deps=['aniline'])
+c.q('plum', 1, 3, 'Plum', 'The first coal tar dye', [
+	"Plum comes from aniline and bleach, as mauve did when it launched the synthetic dye industry, by accident. "
+	"It's one of five colours only the dye works makes.",
+], [item('mcremix:plum_dye')], deps=['aniline'])
 c.q('indigo', 0, 3, 'Indigo', 'Melted and aired', [
 	"Indigo comes from phenylglycine melted with caustic soda, the melt aired into dye. Sodamide in the melt "
 	"triples it.",
@@ -952,9 +952,13 @@ c.q('malachite', -1, 3, 'Malachite Green', 'Turned green at the end', [
 	"step.",
 ], [item('mcremix:malachite_green_dye')], deps=['aniline'])
 c.q('pale', 1, 4, 'Pale Shades', 'Four more colours', [
-	"Mix each new dye with white for a pale shade: lilac, periwinkle, mint and rose. All eight go on everything "
-	"vanilla and Create dye, from wool and glass to seats and sails.",
-], [item('mcremix:lilac_dye')], deps=['mauve'], optional=True)
+	"Mix plum, indigo and malachite green with white for lilac, periwinkle and mint, and plum with pink for "
+	"orchid. Every new colour goes on everything vanilla and Create dye, from wool and glass to seats and sails.",
+], [item('mcremix:lilac_dye')], deps=['plum'], optional=True)
+c.q('forest', 1, 1, 'Forest Green', 'Naphthol, held by iron', [
+	"Naphthol, sodium nitrite and ferric chloride make naphthol green, an old dark green for wool. White pales it "
+	"to sage.",
+], [item('mcremix:forest_green_dye')], deps=['sulfuric', 'diazo'])
 c.q('gunpowder', 0, -1, 'Gunpowder', 'Made, not hunted', [
 	"Soda ash and nitric acid give saltpetre, and saltpetre with sulfur and charcoal gives gunpowder. The "
 	"creepers can keep theirs.",
@@ -1093,10 +1097,18 @@ c.q('plating', 3, 0, 'Titanium Plating', 'Tinted by fire', [
 	"Fire titanium plating in a Furnace and it takes the colour of the heat: gold at {Hot}, purple at {Searing}, "
 	"blue at {Blazing}. A colour only gets deeper, and acid strips it back.",
 ], [item('mcremix:titanium_plating')], deps=['titanium:titanium'], optional=True)
-c.q('tiles', 4, 0, 'Encaustic Tiles', 'Four make a figure', [
+c.q('tiles', 1, 1, 'Encaustic Tiles', 'Four make a figure', [
 	"Each new colour's glazed terracotta is a Victorian encaustic tile. Place four facing round and they join "
 	"into a bigger figure, as vanilla's do.",
-], [item('mcremix:mauve_glazed_terracotta')], deps=['dyes:mauve'], optional=True)
+], [item('mcremix:ochre_glazed_terracotta')], deps=['earth'], optional=True)
+c.q('earth', 0, 1, 'Ochre and Sienna', 'Paint from a bog', [
+	"Grind bog iron in a Millstone for ochre, the yellow earth people have painted with since the caves. Fire it "
+	"at {Hot} and it burns red-brown: sienna. White dye pales them to tan and coral.",
+], [item('mcremix:ochre_dye'), item('mcremix:sienna_dye')], deps=['turning:mill', 'bloom_iron:bloom'], optional=True)
+c.q('teal', 2, 1, 'Teal', 'What copper grows in vinegar', [
+	"Leave copper in vinegar in a basin with nothing over it and it grows verdigris, the green crust on old copper "
+	"roofs. That's teal dye. White pales it to aqua.",
+], [item('mcremix:teal_dye')], deps=['glass_lab:spirit_cuts'], optional=True)
 
 c = Chapter('offroad', 'Off-Road', 'Big wheels, high suspension', 'mcremix:offroader_wheel', side=True)
 c.q('tap', 0, 0, 'Tree Tap', 'Jungle trees bleed', [
