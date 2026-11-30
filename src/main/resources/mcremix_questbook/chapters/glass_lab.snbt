@@ -61,9 +61,9 @@
 				"4718C7B7C98B7081"
 			]
 			description: [
-				"Lab glass is eight pieces, each on an iron retort stand. Each takes heat from what's under it, like a basin, up to &6Hot&r. Give it &cSearing&r and it cracks."
+				"Lab glass is eight pieces, clamped in lab benches or standing alone. Each takes heat from what's under it, like a basin, up to &6Hot&r. Give it &cSearing&r and it cracks."
 				""
-				"Hot glass also cracks in rain or beside water, so give your lab a roof. Cracked glass hisses, then shatters five seconds later, spilling everything."
+				"Hot glass also cracks in rain or beside water, so give your lab a roof. Cracked glass hisses, then shatters five seconds later, spilling everything. Mining glass without Silk Touch shatters it too, so lift it with an empty hand instead."
 			]
 			id: "674C069C050D3746"
 			rewards: [ ]
@@ -169,7 +169,7 @@
 			description: [
 				"Buckets only lift whole buckets, so a 300 mB cut of methanol is stuck where it fell. A flask carries any amount of one liquid, up to a bucket: take the cut out of the cow receiver, then pour it wherever it's needed."
 				""
-				"Mined lab glass keeps what's inside, mid-batch and all, and carries on where you set it down."
+				"Lab glass lifted with an empty hand keeps what's inside, mid-batch and all, and carries on where you set it down."
 			]
 			id: "43CF2295D20781AA"
 			optional: true

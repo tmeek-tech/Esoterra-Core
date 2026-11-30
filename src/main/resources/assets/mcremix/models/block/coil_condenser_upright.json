@@ -2,7 +2,6 @@
   "parent": "minecraft:block/block",
   "textures": {
     "glass": "mcremix:block/lab_glass",
-    "stand": "mcremix:block/retort_stand",
     "coil": "mcremix:block/lab_coil",
     "particle": "mcremix:block/lab_glass"
   },
@@ -126,67 +125,6 @@
         },
         "down": {
           "texture": "#glass"
-        }
-      }
-    },
-    {
-      "from": [
-        13.5,
-        0,
-        13.5
-      ],
-      "to": [
-        15,
-        16,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#stand"
-        },
-        "south": {
-          "texture": "#stand"
-        },
-        "east": {
-          "texture": "#stand"
-        },
-        "west": {
-          "texture": "#stand"
-        },
-        "up": {
-          "texture": "#stand"
-        },
-        "down": {
-          "texture": "#stand"
-        }
-      }
-    },
-    {
-      "from": [
-        10,
-        9,
-        13.75
-      ],
-      "to": [
-        13.5,
-        10,
-        14.75
-      ],
-      "faces": {
-        "north": {
-          "texture": "#stand"
-        },
-        "south": {
-          "texture": "#stand"
-        },
-        "west": {
-          "texture": "#stand"
-        },
-        "up": {
-          "texture": "#stand"
-        },
-        "down": {
-          "texture": "#stand"
         }
       }
     }

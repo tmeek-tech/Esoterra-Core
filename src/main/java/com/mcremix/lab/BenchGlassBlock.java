@@ -21,8 +21,9 @@ import net.minecraftforge.fluids.FluidStack;
 
 /**
  * A piece of bench glassware ({@link BenchGlassBlockEntity}): filled and emptied with a bucket or by pipe, and tipped
- * out by sneaking with an empty hand; what else a right-click does is the piece's own. What items it holds drop when it
- * shatters; broken whole, its item keeps them ({@link KeepsContents}).
+ * out by sneaking with an empty hand; what else a right-click does is the piece's own, and an empty hand it has no use
+ * for lifts it out. What items it holds drop when it shatters; lifted out whole, its item keeps them
+ * ({@link KeepsContents}).
  */
 public abstract class BenchGlassBlock<T extends BenchGlassBlockEntity> extends LabGlassBlock implements IBE<T> {
 	private final VoxelShape shape;
@@ -50,7 +51,8 @@ public abstract class BenchGlassBlock<T extends BenchGlassBlockEntity> extends L
 				LabGlass.useContainer(player, hand, glass.handler(), glass.handTanks());
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
-		return glass.use(player, hand, held);
+		InteractionResult used = glass.use(player, hand, held);
+		return used == InteractionResult.PASS ? lift(state, level, pos, player, hand) : used;
 	}
 
 	@Override
@@ -73,7 +75,7 @@ public abstract class BenchGlassBlock<T extends BenchGlassBlockEntity> extends L
 	}
 
 	@Override
-	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+	protected VoxelShape glassShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return shape;
 	}
 }

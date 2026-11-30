@@ -41,9 +41,9 @@ public class StillHeadBlock extends LabGlassBlock implements IBE<StillHeadBlockE
 
 	static {
 		VoxelShape body = Shapes.or(Block.box(5, 0, 5, 11, 12, 11), Block.box(7, 12, 7, 9, 16, 9));
-		// the model is drawn facing north and turned with the head, its stand's rod and arm with it
+		// the model is drawn facing north and turned with the head, its arm with it
 		for (Direction side : Direction.Plane.HORIZONTAL)
-			SHAPES.put(side, Shapes.or(body, turned(side, 6, 6, 0, 10, 10, 5), rod(side)));
+			SHAPES.put(side, Shapes.or(body, turned(side, 6, 6, 0, 10, 10, 5)));
 	}
 
 	public StillHeadBlock(Properties properties) {
@@ -58,7 +58,7 @@ public class StillHeadBlock extends LabGlassBlock implements IBE<StillHeadBlockE
 	}
 
 	@Override
-	public BlockState getStateForPlacement(BlockPlaceContext context) {
+	protected BlockState placedState(BlockPlaceContext context) {
 		return defaultBlockState().setValue(FACING, context.getHorizontalDirection());
 	}
 
@@ -83,7 +83,7 @@ public class StillHeadBlock extends LabGlassBlock implements IBE<StillHeadBlockE
 	}
 
 	@Override
-	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+	protected VoxelShape glassShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return SHAPES.get(state.getValue(FACING));
 	}
 

@@ -1,34 +1,99 @@
 {
-  "variants": {
-    "cracked=false,facing=north": {
-      "model": "mcremix:block/still_head"
+  "multipart": [
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "mcremix:block/still_head"
+      }
     },
-    "cracked=false,facing=east": {
-      "model": "mcremix:block/still_head",
-      "y": 90
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "mcremix:block/still_head",
+        "y": 90
+      }
     },
-    "cracked=false,facing=south": {
-      "model": "mcremix:block/still_head",
-      "y": 180
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "mcremix:block/still_head",
+        "y": 180
+      }
     },
-    "cracked=false,facing=west": {
-      "model": "mcremix:block/still_head",
-      "y": 270
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "mcremix:block/still_head",
+        "y": 270
+      }
     },
-    "cracked=true,facing=north": {
-      "model": "mcremix:block/still_head_cracked"
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "mcremix:block/still_head_cracked"
+      }
     },
-    "cracked=true,facing=east": {
-      "model": "mcremix:block/still_head_cracked",
-      "y": 90
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "mcremix:block/still_head_cracked",
+        "y": 90
+      }
     },
-    "cracked=true,facing=south": {
-      "model": "mcremix:block/still_head_cracked",
-      "y": 180
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "mcremix:block/still_head_cracked",
+        "y": 180
+      }
     },
-    "cracked=true,facing=west": {
-      "model": "mcremix:block/still_head_cracked",
-      "y": 270
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "mcremix:block/still_head_cracked",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bench": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/still_head"
+      }
+    },
+    {
+      "when": {
+        "bench": "true",
+        "base": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/base"
+      }
     }
-  }
+  ]
 }

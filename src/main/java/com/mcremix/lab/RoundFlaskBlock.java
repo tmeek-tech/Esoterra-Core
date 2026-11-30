@@ -23,15 +23,14 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
- * A round flask on its retort stand, standing on a heat source as a basin does: the bottom of a lab still, with a still
+ * A round flask, standing on a heat source as a basin does (in a lab bench or on its own): the bottom of a lab still, with a still
  * head on it (and column pieces between), or a reflux flask with a coil condenser standing on it. It holds a bucket of
  * what goes in, filled by bucket or pipe. A bucket takes back a whole bucket of what it made, or of what went in while
  * nothing is working it; sneaking with an empty hand tips out what a bucket could take, part-buckets and all. See
  * {@link RoundFlaskBlockEntity}.
  */
 public class RoundFlaskBlock extends LabGlassBlock implements IBE<RoundFlaskBlockEntity> {
-	private static final VoxelShape SHAPE = Shapes.or(Block.box(3, 0, 3, 13, 11, 13), Block.box(6, 11, 6, 10, 16, 10),
-		Block.box(13, 0, 13, 15, 16, 15));
+	private static final VoxelShape SHAPE = Shapes.or(Block.box(3, 0, 3, 13, 11, 13), Block.box(6, 11, 6, 10, 16, 10));
 
 	public RoundFlaskBlock(Properties properties) {
 		super(properties);
@@ -51,7 +50,7 @@ public class RoundFlaskBlock extends LabGlassBlock implements IBE<RoundFlaskBloc
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
 		if (!held.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent())
-			return InteractionResult.PASS;
+			return lift(state, level, pos, player, hand);
 		if (!level.isClientSide)
 			LabGlass.useContainer(player, hand, flask.handler(), flask.handTanks());
 		return InteractionResult.sidedSuccess(level.isClientSide);
@@ -64,7 +63,7 @@ public class RoundFlaskBlock extends LabGlassBlock implements IBE<RoundFlaskBloc
 	}
 
 	@Override
-	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+	protected VoxelShape glassShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return SHAPE;
 	}
 

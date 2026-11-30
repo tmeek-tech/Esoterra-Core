@@ -987,30 +987,35 @@ public class GlassLabTests {
 		h.succeed();
 	}
 
-	/** An empty hand or a redstone pulse turns a cow receiver to its next flask. */
+	/**
+	 * A redstone pulse or a wrench turns a cow receiver to its next flask. Until 0.59.0 an empty hand turned it, which
+	 * now lifts it out.
+	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
-	public static void aCowReceiverTurnsByHandOrPulse(GameTestHelper h) {
+	public static void aCowReceiverTurnsByWrenchOrPulse(GameTestHelper h) {
 		BlockPos receiver = p(4, 2, 4);
 		h.setBlock(receiver, ModBlocks.COW_RECEIVER.getDefaultState());
 		h.assertTrue(cow(h, receiver).current() == 0, "a new receiver starts on its first flask");
 		h.setBlock(receiver.east(), Blocks.REDSTONE_BLOCK);
 		h.runAtTickTime(2, () -> {
 			h.assertTrue(cow(h, receiver).current() == 1, "a pulse should turn it on, it is on " + cow(h, receiver).current());
-			h.useBlock(receiver, h.makeMockPlayer());
-			h.assertTrue(cow(h, receiver).current() == 2, "an empty hand should turn it on");
+			GT.click(h, GT.player(h, p(4, 2, 1)), receiver, Direction.NORTH, 0.5, AllItems.WRENCH.asStack());
+			h.assertTrue(cow(h, receiver).current() == 2, "a wrench should turn it on, it is on "
+				+ cow(h, receiver).current());
+			h.assertTrue(h.getBlockState(receiver).is(ModBlocks.COW_RECEIVER.get()), "a wrench should leave it standing");
 			h.succeed();
 		});
 	}
 
 	/**
-	 * Every piece of lab glass is crafted, copper mesh by hand only (a press would pack loose nuggets into it), and
+	 * Every piece of lab glass and the lab bench are crafted, copper mesh by hand only (a press would pack loose nuggets into it), and
 	 * Bakelite is pressed from phenol and formaldehyde.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void labGlassHasRecipes(GameTestHelper h) {
 		var recipes = h.getLevel().getRecipeManager();
 		for (String piece : List.of("round_flask", "glass_column", "still_head", "coil_condenser", "cow_receiver",
-			"hot_tube", "settling_flask", "separating_funnel"))
+			"hot_tube", "settling_flask", "separating_funnel", "lab_bench"))
 			h.assertTrue(recipes.byKey(McRemix.asResource("crafting/" + piece)).isPresent(), piece + " should be crafted");
 		var mesh = recipes.byKey(McRemix.asResource("crafting/copper_mesh_manual_only"));
 		h.assertTrue(mesh.isPresent() && AllRecipeTypes.shouldIgnoreInAutomation(mesh.get()),
