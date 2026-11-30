@@ -5,7 +5,7 @@ Make the textures high quality."). gen_wood.py saves what this draws.
 
 Every look is drawn new at vanilla's sixteen pixels a block, in the wood's own colours and in the way that wood is
 built where it grows: iron-strapped spruce, birch trimmed in its bark, vine-grown jungle panels, acacia in grey bark
-posts with leather straps, dark oak raised panels with silver caps, mangrove's clinker hull with rope and sea-green
+posts with copper caps, dark oak raised panels with silver caps, mangrove's clinker hull with rope and sea-green
 copper, cherry with black iron fittings and a blossom, woven bamboo in a cane frame, gold-banded crimson and warped
 with blackstone and glowing studs. Vanilla's oak chest and crafting table stay as they are, and vanilla's barrel is the
 spruce one; oak gets a barrel of its own.
@@ -107,7 +107,7 @@ def texture_mat(path, **kw):
 
 
 # fittings, their colours drawn from vanilla's own (iron bars and anvil, gold ingot and bell, copper, oxidized copper,
-# leather, lead's rope, string, blackstone, warped wart, vine, cherry leaves, bamboo)
+# leather, lead's rope, string, blackstone, the warped forest's glow, vine, leaves and cherry blossom)
 IRON = ramp(['2e2e31', '3a3a3e', '48484c', '58585c', '6a6a6e', '7e7e82', '96969a', 'b0b0b3'], 3, 'wrought iron')
 SILVER = ramp(['55565c', '6c6d73', '85868c', '9e9fa4', 'b7b8bc', 'cecfd2', 'e2e3e5', 'f4f4f5'], 3, 'silver')
 BLACK_IRON = ramp(['26262b', '2f2f35', '38383f', '43434a', '505058', '5f5f68', '73737c'], 3, 'black iron')
@@ -124,7 +124,6 @@ VINE = ramp(['24461c', '2d5822', '386a27', '45792d', '548a33', '67a03c', '7fb54a
 LEAF = ramp(['2a5420', '336526', '3f772c', '4d8932', '5d9b39', '70ad42', '88c052'], 3, 'leaf')
 BLOSSOM = ramp(['b04f84', 'c9659b', 'dd7fb2', 'ec98c6', 'f5b3d6', 'fbcde5', 'fde3f1'], 3, 'blossom')
 TRAP = ramp(['4c1a12', '62231a', '7c2f1f', '963d22', 'ab5026', 'bf6730'], 3, 'trap red')
-WART = ramp(['4a0a0a', '5e0f0f', '741616', '8a1e1e', 'a02828', 'b53636', 'c84a46'], 3, 'wart')
 
 
 def wood(w):
@@ -1074,7 +1073,7 @@ class Jungle(Look):
         grain(f, 1, 1, 15, 15, self.w, 'h', rng, base=1, amp=(0, 1))
         self.panel(f, 2, 2, 14, 14, rng)
         frame(f, 0, 0, 16, 16, self.w, -4, -6)
-        self.grid(f, tone=-3)
+        self.grid(f, tone=-6)
         sprite(f, 0, 0, self.VINE_TOP[:9], {'v': (VINE, 0), 'L': (LEAF, 1), 'l': (LEAF, -1)})
 
     def table_body(self, f, rng, front):
@@ -1159,8 +1158,8 @@ class Jungle(Look):
 
 
 class Acacia(Look):
-    """A savanna chest: orange acacia boards between posts of its grey bark, a zigzag carved round the lid, copper
-    caps on the lid's corners and a copper lock."""
+    """A savanna chest: orange acacia boards between posts of its grey bark, lozenges of the bark set into the base,
+    copper caps on the lid's corners and a copper lock."""
     name = 'acacia'
     TOOLS = ('awl', 'knife', 'file')
 

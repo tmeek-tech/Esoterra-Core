@@ -16,7 +16,6 @@ than one answer in the grid. Every recipe that takes vanilla's chest (the hopper
 boats) takes any wood's, every one that takes vanilla's crafting table (Create's blueprint and mechanical crafter) any
 wood's, and every one that takes vanilla's barrel (Create's postboxes) any wood's.
 """
-import math
 import os
 import re
 
@@ -28,14 +27,6 @@ G = None  # gen_assets, set by run()
 
 JAVA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src', 'main', 'java', 'com',
                     'mcremix', 'kinetics', 'WoodSpecies.java')
-# no pixel of a wood's own darker than this OKLab lightness (eased in), but the black inside a chest and vanilla's tools
-FLOOR = 0.20
-EASE = 6
-# how much of the ratio of the woods' chroma a pixel takes: 1 is all of it
-CHROMA = 0.7
-# the vanilla chest textures each wood redraws, with the names they take (WoodChestMaterials)
-CHESTS = {'normal': '', 'normal_left': '_left', 'normal_right': '_right',
-          'trapped': '_trapped', 'trapped_left': '_trapped_left', 'trapped_right': '_trapped_right'}
 KINDS = ('chest', 'trapped_chest', 'crafting_table')
 
 
@@ -75,10 +66,6 @@ def m(ids):
 
 
 # ------------------------------------------------------------------------------------------------ textures
-
-def vanilla(path):
-    return C.jar_png(C.MC, f'assets/minecraft/textures/{path}.png')
-
 
 def textures():
     """Each wood's look (gen_wood_looks): its chest's textures, single and both halves of a double, plain and trapped

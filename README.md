@@ -3,7 +3,7 @@
 A Forge 1.20.1 overhaul built on Create. It remixes vanilla progression around flint tools knapped on stone and bronze ones before iron, bread from the millstone, real ores in big ore bodies that match the rock round them, tin and lead among them, one shared heat scale, shafts and
 cogs that need supports to hold them, in materials that weather, steel that runs to 512 RPM, a blast furnace with hot blast stoves and a Bessemer converter for steel in bulk, machines in every
 metal, drills and saws fitted with tool tiers, pipes and tanks in every metal rated for heat, a crucible that melts and pours metal,
-electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine and a gasoline engine started by redstone, a rocket that flies to the moon, a lifted off-roader with real physics, abandoned villages, eight new dye colours, chests and crafting tables in every wood, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
+electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine and a gasoline engine started by redstone, a rocket that flies to the moon, a lifted off-roader with real physics, abandoned villages, eight new dye colours, chests, crafting tables and barrels in every wood, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
 
 | | |
 |---|---|
@@ -512,15 +512,19 @@ end; a Chimney Spider Spine from Exploration Remix (0.29.1 or later), used on a 
 spider's colour: magenta, violet, lime or light blue. A Spout soaks bare timber in creosote from the glass lab's still (250 mB a stripped log, 100 a plank) into
 creosote timber; argon tubes are creative only until argon can be made.
 
-**Chests and crafting tables in every wood.** Spruce, birch, jungle, acacia, dark oak, mangrove, cherry, bamboo,
-crimson and warped each have their own **chest**, **trapped chest** and **crafting table**, vanilla's being the oak
-ones. Eight of a wood's planks make its chest and four its table, and its chest with a tripwire hook its trapped chest;
-oak planks, planks of two woods or another mod's make vanilla's. Each is drawn as vanilla's in its wood, sounds and
-shows on maps as its planks do, and works as vanilla's does: chests join into a double chest only with their own wood,
-hoppers, funnels and Create's contraptions use them, trapped ones give a signal while open, a donkey, mule or llama
-wears one, cats sit on them, and crimson and warped ones never burn. Anything made with a chest or a crafting table (a hopper, chest minecart, shulker
-box, chest boats, Create's blueprint and mechanical crafter) takes any wood's. They sit in vanilla's creative tabs
-beside vanilla's.
+**Chests, crafting tables and barrels in every wood.** Spruce, birch, jungle, acacia, dark oak, mangrove, cherry,
+bamboo, crimson and warped each have their own **chest**, **trapped chest** and **crafting table**, vanilla's being the
+oak ones, and every wood but spruce, whose is vanilla's, its own **barrel**. Eight of a wood's planks make its chest,
+four its table, six with two of its slabs its barrel, and its chest with a tripwire hook its trapped chest; planks of
+vanilla's wood, of two woods or of another mod make vanilla's. Each wood has a look of its own, drawn as it would be
+built where it grows: a spruce sea chest strapped in iron, birch trimmed in its bark, vine-grown jungle, acacia with
+grey bark posts and copper, dark oak with silver, mangrove laid clinker with rope, a cherry tansu in black iron, woven
+bamboo, gold-bound crimson and warped in blackstone with glowing studs, each table hung with its wood's own tools. They
+sound and show on maps as their planks do, and work as vanilla's do: chests join into a double chest only with their
+own wood, hoppers, funnels and Create's contraptions use them, trapped ones give a signal while open, a donkey, mule or
+llama wears a chest, cats sit on them, a barrel is a fisherman's workplace, and crimson and warped ones never burn.
+Anything made with a chest, a crafting table or a barrel (a hopper, chest minecart, shulker box, chest boats, Create's
+blueprint, mechanical crafter and postboxes) takes any wood's. They sit in vanilla's creative tabs beside vanilla's.
 
 **The rocket and the moon.** A rocket is built of sections three blocks across, each placed and broken whole and
 stacked square on the one under it: a **Launch Pad** (formed from steel casing round andesite bars), a **Rocket
