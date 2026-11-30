@@ -317,6 +317,38 @@ public class LabScenes {
 			.pointAt(util.vector().blockSurface(lower, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(90);
+
+		BlockPos hung = util.grid().at(3, 2, 2);
+		BlockPos further = util.grid().at(4, 2, 2);
+		scene.overlay().showControls(util.vector().topOf(hung), Pointing.DOWN, 30).rightClick()
+			.withItem(ModBlocks.LAB_BENCH.asStack());
+		scene.idle(10);
+		scene.world().showSection(util.select().position(hung), Direction.WEST);
+		scene.idle(15);
+		scene.world().showSection(util.select().position(further), Direction.WEST);
+		scene.idle(5);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("Click a bench onto another's side and it hangs off it, no base needed")
+			.pointAt(util.vector().blockSurface(hung, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.overlay().showControls(util.vector().blockSurface(upper, Direction.WEST), Pointing.LEFT, 30)
+			.leftClick().withItem(new ItemStack(Items.IRON_PICKAXE));
+		scene.idle(10);
+		scene.world().destroyBlock(upper);
+		scene.idle(2);
+		scene.world().destroyBlock(hung);
+		scene.idle(2);
+		scene.world().destroyBlock(further);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("Knock out what holds them up and down they come, like scaffolding")
+			.pointAt(util.vector().blockSurface(upper, Direction.WEST))
+			.placeNearTarget();
+		scene.idle(100);
 		scene.markAsFinished();
 	}
 
