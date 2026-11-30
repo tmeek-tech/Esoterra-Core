@@ -6346,3 +6346,15 @@ degrees to 4 at 111, the flue (2.5) and a lip round its dark mouth at 114.5, whe
 
 **Ponder.** The stove scene's top gas pipe leaves by the duct on the middle of the top's west side, where 0.53.0's left
 from its corner; the intro scene's last step points at a bleeder where it is now.
+
+**Tests.** No test changed: the furnace and its stoves work as in 0.53.5, and only their drawings and rough shapes
+moved. 637 of 637 plain, 644 of 644 with companions and 637 of 637 with FTB Quests (162 quests); with 0.53.2 merged in,
+as the shared source and the jar in builds hold both, 638, 645 and 638. Two runs stopped at start-up on Registrate's
+"Found unused register callbacks", the known dev-only flake, and passed when started again.
+
+**Checked in game.** In a dev client: a furnace with a stove beside it, from above and from the front, after and
+before (0.53.5's assets loaded into the same client); four stoves, one facing each way, their cones shaded alike; the
+items in the hotbar; JEI's Blast Furnace and Hot Blast Stove drawings; the Ponder intro, its last step pointing at the
+front uptake's bleeder with a chute on the hopper, and the stove scene, its gas pipe meeting the west duct. Not seen:
+the bleeder flames, placed by the numbers at the uptakes' new mouths, since the furnace has to be blown with its gas
+tank full for them.
