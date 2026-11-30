@@ -7525,7 +7525,8 @@ become one, Under the Hood, asking for a Gasoline Engine ("Diesels need not appl
 the block goes in and the car runs on the V6's numbers; diesel and kerosene are refused with a message, engine in or
 not; the wrench gives the block back and the gasoline stays, saved and loaded; and the two old recipes are gone.
 `partsGoOnInTheirOrder` now clicks a diesel first (refused, with its message), then the Gasoline Engine, and
-`itTakesGasolineByTheBucketAndOpensItsBoot` replaces the diesel bucket test. COUNTS_099
+`itTakesGasolineByTheBucketAndOpensItsBoot` replaces the diesel bucket test. On the final tree, merged with main up to 0.65.0, in fresh test worlds: 683 of 683 plain, 690 of 690 with
+`-Pcompanions` and 683 of 683 with `-Pquests` (173 quests), as 0.65.0 had them; merged up to 0.63.0, 680 of 680 plain.
 
 **Checked in game.** A dev server driven over RCON and a client joined to it, 1280x720. Four V6s, one facing each way,
 keyed by redstone, and four diesels cranked by creative motors taken away once they caught, all running: every
