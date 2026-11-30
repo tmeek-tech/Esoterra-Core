@@ -20,7 +20,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The view from behind a rocket (0.59.1, {@link RocketView}): seated in one, it swings round the rocket's middle, out
+ * The view from behind a rocket (0.61.2, {@link RocketView}): seated in one, it swings round the rocket's middle, out
  * where the whole of it fits, through the rocket and its pad but short of anything else; and in flight it comes in as
  * a stage drops away. What the client eases and draws is checked in game (TEST_REPORT).
  */

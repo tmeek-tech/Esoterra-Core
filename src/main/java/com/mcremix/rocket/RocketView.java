@@ -12,7 +12,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The view from behind a rocket (0.59.1), for whoever sits in one: the whole rocket in frame. Minecraft puts that view
+ * The view from behind a rocket (0.61.2), for whoever sits in one: the whole rocket in frame. Minecraft puts that view
  * (F5) 4 blocks behind the rider's eyes, or nearer if a block is in the way: in a rocket's nose that's its own cabin on
  * the pad, and in flight a few blocks off its side, with most of it out of frame. Here the view swings round the
  * rocket's middle instead, as far out as it takes for all of it to fit, passing through the rocket and its pad and

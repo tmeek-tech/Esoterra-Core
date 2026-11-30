@@ -7077,3 +7077,54 @@ part is in place. The diesel's flywheel, unchanged since 0.36.1, still has some,
 
 Known gaps: the car's V6 turns at a pace the eye can follow, not its real speed; JEI's diesel page shows it from its
 flywheel side and front, where little of its open works shows.
+
+## 96. The whole rocket in view from behind (0.61.2)
+
+Taran asked on 2026-11-30 at 16:14 UTC: "Can you make the camera zoom out more for launches so you can see the whole
+rocket in frame?" Minecraft puts the view from behind (F5) 4 blocks behind the eyes of whoever it follows, or nearer
+where a block is in the way. Seated in a rocket's nose, the rider's eyes are inside the cabin's own blocks, so on the
+pad the view hardly left their head, and in flight, when the rocket's blocks are a contraption the view doesn't stop
+at, it hung 4 blocks off the nose's side with the rest of the rocket out of frame below. Built as 0.59.1 on main at
+0.59.0, then merged with main at 0.61.1 to land as 0.61.2.
+
+**The view** (`RocketView`, `RocketCamera`, `CameraMixin`). Once Minecraft has placed the camera, a rider of a rocket
+looking from behind, either way round, has it moved out to swing round the rocket's middle instead, still looking the
+way they look: the middle of the box round its blocks, from its engine's foot to its tip (in flight the contraption's
+bounds, which lose each stage as it drops; standing, the stack found from the seat's nose, as `RocketStack` finds it).
+It stands as far out as it takes for the ball round that box to fill 1/1.15 of the view the narrower way: the radius
+times 1.15 over the sine of half the angle of view, with the player's own field of view and the window's shape. At
+Minecraft's default 70 degrees on a 16:9 screen that's 19.5 blocks for the 19-block test rocket, and all of it is in
+frame whichever way they look. As a stage drops away the middle (taken from where the rocket stands, so the view never
+lags behind it) and the distance ease to the new size, two thirds of the way in 0.35 s and nearly all of it in a
+second; out of a rocket's view for a second, it's framed afresh. It's client only: nothing is saved or sent.
+
+**What's in the way.** The view passes through the rocket, and its pad when standing, and stops short of anything else
+as Minecraft's own does: eight rays a tenth of a block round the line, from a quarter of a block out of the rocket's
+box (with its pad) to where the view would be, and it stops where the first of them meets a block, measured along the
+line, so it stands a tenth short of a wall. If something is within a quarter of a block of the rocket that way
+(looking almost straight up from a rocket on the ground, which puts the view under its pad, or a gantry built hard
+against it), Minecraft's own view is left.
+
+**Tests.** Two new GameTests in `RocketViewTests`. `seatedInARocketTheViewTakesInAllOfIt`: seated in the test rocket
+on its pad, the frame is the rocket from its engine to its tip and passes through the pad; someone beside it has none;
+at 70 degrees and 16:9 it's seen from between 15 and 25 blocks, and from every side, from 20 degrees under its middle
+to 80 over it, every corner is within 35 degrees of the middle of the view; looking straight down, the view goes all
+the way out over its nose; a wall to the west stops it a tenth short of its face, though the rocket's own blocks
+didn't; and looking straight up there's no room under the pad, so Minecraft's own view is left.
+`inFlightTheViewComesInAsAStageDrops`: a two-stage rocket in flight is framed whole, 20 blocks from its engine up,
+from where it stands; with its booster gone, what's left is framed, its middle 3.5 blocks higher and the view more
+than 3 blocks nearer. Before the merge, 676 of 676 plain.
+
+**Checked in game.** A dev server driven over RCON and a client joined to it, 1280x720 at the default 70 degrees, on
+0.59.0 with this change. The two-stage rocket of section 87 (a part-filled kerosene booster under a full upper stage)
+on its pad: seated in its nose and looking level or down at it from behind, all of it was in frame from its pad to its
+tip; just after boarding from the hatch, looking up, the view went down to the ground behind and came in there, as
+Minecraft's does against a wall. Filmed from the count through lift-off, the climb and the booster dropping away (it
+tumbled away below as the view eased in and up to the upper stage), into the black sky, the crossing and the arrival
+over the moon, the rocket stayed whole and in the middle of the frame. From in front (F5 again) the view takes in all
+of it from the other side, and first person is as it was. Landed on the moon square on two upper stages earlier test
+flights had left there, the view framed the three as one, as `RocketStack` finds them. Pictures and a film in
+`builds/screenshots/0.61.2`.
+
+Known gaps: looking almost straight up from a rocket standing on the ground gives Minecraft's own view, there being no
+room under its pad; the mouse wheel doesn't zoom it.

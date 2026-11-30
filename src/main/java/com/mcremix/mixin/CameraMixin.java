@@ -14,7 +14,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Seated in a rocket and looking from behind (F5, either way round), the view takes in the whole rocket (0.59.1,
+ * Seated in a rocket and looking from behind (F5, either way round), the view takes in the whole rocket (0.61.2,
  * {@link RocketCamera}): once Minecraft has put the camera behind the rider, it's moved out to swing round the
  * rocket's middle, still looking the way the rider looks.
  */
