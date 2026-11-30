@@ -9750,6 +9750,9 @@ if __name__ == '__main__':
     # the blast furnace, its hot blast stoves and the Bessemer converter (0.53.0)
     import gen_blast_furnace
     gen_blast_furnace.run(sys.modules[__name__])
+    # the gasoline engine and naphtha reforming (0.54.0)
+    import gen_gasoline
+    gen_gasoline.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

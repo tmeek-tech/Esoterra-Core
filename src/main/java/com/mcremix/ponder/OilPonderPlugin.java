@@ -12,7 +12,7 @@ import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
 
-/** Ponder scenes for crude oil and the diesel engine ({@link OilScenes}), apart from the mod's others. */
+/** Ponder scenes for crude oil and the diesel and gasoline engines ({@link OilScenes}), apart from the mod's others. */
 public class OilPonderPlugin implements PonderPlugin {
 	@Override
 	public String getModId() {
@@ -24,6 +24,10 @@ public class OilPonderPlugin implements PonderPlugin {
 		PonderSceneRegistrationHelper<ItemProviderEntry<?>> entries = helper.withKeyFunction(RegistryEntry::getId);
 		entries.forComponents(ModOil.DIESEL_ENGINE)
 			.addStoryBoard("diesel_engine/intro", OilScenes::engine);
+		entries.forComponents(ModOil.GASOLINE_ENGINE)
+			.addStoryBoard("gasoline_engine/intro", OilScenes::gasolineEngine);
+		entries.forComponents(ModFluids.chemical(Chemical.GASOLINE).bucket())
+			.addStoryBoard("steel_furnace/cracking", OilScenes::cracking);
 		entries.forComponents(ModFluids.chemical(Chemical.CRUDE_OIL).bucket())
 			.addStoryBoard("oil/pocket", OilScenes::pocket);
 		entries.forComponents(ModFluids.chemical(Chemical.NAPHTHA).bucket())

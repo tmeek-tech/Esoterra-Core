@@ -521,24 +521,24 @@ def gasoline_engine():
             z = 0.94 + k * 0.14
             m.bar((s * 0.30, 0.38, z), (s * 0.37, 0.22, z - 0.05), 0.04, 'exhaust')
         m.prism((s * 0.37, 0.20, 1.00), 'z', 0.035, 0.62, 8, 'exhaust')
-    # the intake between the banks, and the blower on it, up through the hood
-    m.box((-0.11, 0.34, 0.86), (0.11, 0.58, 1.42), 'engine_dark')
-    m.box((-0.15, 0.58, 0.88), (0.15, 0.86, 1.36), 'blower', top='chrome')
-    m.box((-0.155, 0.86, 0.875), (0.155, 0.88, 1.365), 'chrome')
+    # the intake between the banks, and the blower on it, up through the hood: made big, as the car is
+    m.box((-0.13, 0.34, 0.80), (0.13, 0.56, 1.38), 'engine_dark')
+    m.box((-0.21, 0.56, 0.74), (0.21, 0.94, 1.34), 'blower', top='chrome')
+    m.box((-0.215, 0.94, 0.735), (0.215, 0.965, 1.345), 'chrome')
     # its drive snout and pulley out of the front, the belt down to the crank's
-    m.prism((0, 0.74, 1.43), 'z', 0.04, 0.14, 8, 'chrome')
-    for y in (0.74, 0.22):
-        m.prism((0, y, 1.50), 'z', 0.07, 0.03, 12, 'frame_dark', cap='hub')
-    for x in (0.065, -0.065):
-        m.box((x - 0.012, 0.22, 1.49), (x + 0.012, 0.74, 1.51), 'rubber')
+    m.prism((0, 0.78, 1.39), 'z', 0.05, 0.10, 8, 'chrome')
+    for y, r in ((0.78, 0.08), (0.22, 0.07)):
+        m.prism((0, y, 1.455), 'z', r, 0.03, 12, 'frame_dark', cap='hub')
+    for x in (0.075, -0.075):
+        m.box((x - 0.012, 0.22, 1.44), (x + 0.012, 0.78, 1.47), 'rubber')
     # the brass collar it stands up through, flush on the hood
-    for (x0, z0), (x1, z1) in (((-0.19, 0.84), (0.19, 0.88)), ((-0.19, 1.36), (0.19, 1.40)),
-                               ((-0.19, 0.88), (-0.15, 1.36)), ((0.15, 0.88), (0.19, 1.36))):
-        m.box((x0, 0.6875, z0), (x1, 0.71, z1), 'brass', skip='d')
+    for (x0, z0), (x1, z1) in (((-0.25, 0.70), (0.25, 0.74)), ((-0.25, 1.34), (0.25, 1.38)),
+                               ((-0.25, 0.74), (-0.21, 1.34)), ((0.21, 0.74), (0.25, 1.34))):
+        m.box((x0, 0.6875, z0), (x1, 0.715, z1), 'brass', skip='d')
     # the scoop, open to the front, its mouth a mesh
-    m.box((-0.11, 0.88, 0.98), (0.11, 1.05, 1.32), 'brass', skip='fd')
-    m.face((0, 0.965, 1.32), (1, 0, 0), (0, 1, 0), 0.22, 0.17, 'scoop_mouth')
-    m.box((-0.12, 1.05, 0.97), (0.12, 1.07, 1.34), 'brass')
+    m.box((-0.15, 0.965, 0.84), (0.15, 1.165, 1.26), 'brass', skip='fd')
+    m.face((0, 1.065, 1.26), (1, 0, 0), (0, 1, 0), 0.30, 0.20, 'scoop_mouth')
+    m.box((-0.16, 1.165, 0.83), (0.16, 1.19, 1.28), 'brass')
     # the radiator behind the grille, its fan, and the gearbox behind the block
     m.box((-0.50, 0.12, 1.70), (0.50, 0.60, 1.80), 'radiator')
     m.prism((0, 0.36, 1.58), 'z', 0.14, 0.03, 8, 'frame_dark', cap='fan')

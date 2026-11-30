@@ -628,6 +628,7 @@
     "mcremix:blast_furnace_stack",
     "mcremix:blast_furnace_top",
     "mcremix:hot_blast_stove",
-    "mcremix:bessemer_converter"
+    "mcremix:bessemer_converter",
+    "mcremix:gasoline_engine"
   ]
 }

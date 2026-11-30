@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PAP",
+    "FTR",
+    "AAA"
+  ],
+  "key": {
+    "P": {
+      "item": "create:mechanical_piston"
+    },
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "F": {
+      "item": "create:propeller"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "mcremix:gasoline_engine"
+  }
+}
