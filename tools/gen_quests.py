@@ -452,6 +452,12 @@ c.q('spirit_cuts', 3, 1, 'Splitting Wood Spirit', 'Acetone, methanol and vinegar
 	"a bare still is slow to split them. Column pieces fix that.",
 	"Vinegar strips copper's patina, the way acid strips rust.",
 ], [item('mcremix:methanol_bucket')], deps=['still', 'spirit'])
+c.q('flask', 3, 2, 'Flasks', 'A cut in your pocket', [
+	"Buckets only lift whole buckets, so a 300 mB cut of methanol is stuck where it fell. A flask carries any "
+	"amount of one liquid, up to a bucket: take the cut out of the cow receiver, then pour it wherever it's "
+	"needed.",
+	"Mined lab glass keeps what's inside, mid-batch and all, and carries on where you set it down.",
+], [item('mcremix:flask')], deps=['spirit_cuts'], optional=True)
 c.q('ethanol', 3, 0, 'Wash and Ethanol', 'Sugar ferments, the still does the rest', [
 	"Sugar in water ferments into wash by itself: in a cool basin with nothing working it, a batch at a time, or "
 	"in a vat, a batch for every bucket it holds. Distil the wash at {Warm} for ethanol.",

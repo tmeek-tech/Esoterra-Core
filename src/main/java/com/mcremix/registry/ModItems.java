@@ -12,6 +12,7 @@ import com.mcremix.item.FuelItem;
 import com.mcremix.item.IronBloomItem;
 import com.mcremix.item.ParaffinWaxItem;
 import com.mcremix.item.SlagItem;
+import com.mcremix.lab.FlaskItem;
 import com.mcremix.sawing.SawBlades;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
@@ -68,6 +69,10 @@ public class ModItems {
 
 	/** White flakes that grow in carbolic oil left to stand cool. */
 	public static final ItemEntry<Item> NAPHTHALENE = REGISTRATE.item("naphthalene", Item::new)
+		.register();
+
+	/** A stoppered glass flask that carries up to a bucket of one liquid, any amount of it, from glass to glass. */
+	public static final ItemEntry<FlaskItem> FLASK = REGISTRATE.item("flask", FlaskItem::new)
 		.register();
 
 	/**

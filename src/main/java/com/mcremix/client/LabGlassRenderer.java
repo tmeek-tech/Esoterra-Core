@@ -7,7 +7,10 @@ import java.util.function.Function;
 import com.mcremix.lab.BenchGlassBlockEntity;
 import com.mcremix.lab.CowReceiverBlockEntity;
 import com.mcremix.lab.HotTubeBlock;
+import com.mcremix.lab.HotTubeBlockEntity;
 import com.mcremix.lab.RoundFlaskBlockEntity;
+import com.mcremix.lab.SeparatingFunnelBlockEntity;
+import com.mcremix.lab.SettlingFlaskBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
@@ -35,7 +38,12 @@ public class LabGlassRenderer<T extends SmartBlockEntity> extends SafeBlockEntit
 	@Override
 	protected void renderSafe(T be, float partialTicks, PoseStack ms, MultiBufferSource buffer, int light,
 		int overlay) {
-		for (Pool pool : pools.apply(be)) {
+		draw(pools.apply(be), ms, buffer, light);
+	}
+
+	/** Draws {@code pools} in a block's space, as a piece set down or its item ({@link LabGlassItemRenderer}). */
+	public static void draw(List<Pool> pools, PoseStack ms, MultiBufferSource buffer, int light) {
+		for (Pool pool : pools) {
 			float fill = Math.min(1, pool.fill());
 			if (pool.fluid().isEmpty() || fill <= 0)
 				continue;
@@ -44,6 +52,21 @@ public class LabGlassRenderer<T extends SmartBlockEntity> extends SafeBlockEntit
 				pool.z0() / 16, pool.x1() / 16, top / 16, pool.z1() / 16, buffer, ms,
 				light, false, true);
 		}
+	}
+
+	/** What a piece holds, as its renderer draws it; nothing for a piece that draws nothing inside it. */
+	public static List<Pool> poolsOf(SmartBlockEntity be) {
+		if (be instanceof RoundFlaskBlockEntity flask)
+			return roundFlask(flask);
+		if (be instanceof CowReceiverBlockEntity receiver)
+			return cowReceiver(receiver);
+		if (be instanceof HotTubeBlockEntity tube)
+			return hotTube(tube);
+		if (be instanceof SettlingFlaskBlockEntity flask)
+			return settlingFlask(flask);
+		if (be instanceof SeparatingFunnelBlockEntity funnel)
+			return separatingFunnel(funnel);
+		return List.of();
 	}
 
 	// one for each piece, made by constructor so the block entities' registry never names a client class

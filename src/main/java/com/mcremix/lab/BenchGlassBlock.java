@@ -22,7 +22,7 @@ import net.minecraftforge.fluids.FluidStack;
 /**
  * A piece of bench glassware ({@link BenchGlassBlockEntity}): filled and emptied with a bucket or by pipe, and tipped
  * out by sneaking with an empty hand; what else a right-click does is the piece's own. What items it holds drop when it
- * is broken or shatters.
+ * shatters; broken whole, its item keeps them ({@link KeepsContents}).
  */
 public abstract class BenchGlassBlock<T extends BenchGlassBlockEntity> extends LabGlassBlock implements IBE<T> {
 	private final VoxelShape shape;
@@ -59,10 +59,13 @@ public abstract class BenchGlassBlock<T extends BenchGlassBlockEntity> extends L
 		return glass == null ? List.of() : glass.contents();
 	}
 
+	/** What items it holds drop where it stood, unless it went whole into its item, which holds them. */
 	@Override
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
 		if (!level.isClientSide && !state.is(newState.getBlock()))
 			withBlockEntityDo(level, pos, glass -> {
+				if (glass.wentWhole())
+					return;
 				for (ItemStack stack : glass.items())
 					Containers.dropItemStack(level, pos.getX() + .5, pos.getY() + .3, pos.getZ() + .5, stack.copy());
 			});

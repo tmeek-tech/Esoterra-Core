@@ -6,17 +6,20 @@ import java.util.Map;
 
 import javax.annotation.Nullable;
 
+import com.mcremix.lab.FlaskItem;
+
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Which structural formula each thing shows: the items each formula lists, the fluids, and every bucket of those
- * fluids, as the client loads them (and a GameTest reads them straight out of the mod).
+ * Which structural formula each thing shows: the items each formula lists, the fluids, and every bucket and filled
+ * flask of those fluids, as the client loads them (and a GameTest reads them straight out of the mod).
  */
 public final class Formulas {
 	private Formulas() {}
@@ -50,9 +53,16 @@ public final class Formulas {
 			return new Index(Map.copyOf(items), Map.copyOf(fluids), Map.copyOf(names));
 		}
 
+		/** An item's formula; a flask shows its liquid's, as a bucket does. */
 		@Nullable
 		public StructuralFormula of(ItemStack stack) {
-			return stack.isEmpty() ? null : items.get(stack.getItem());
+			if (stack.isEmpty())
+				return null;
+			if (stack.getItem() instanceof FlaskItem) {
+				FluidStack fluid = FlaskItem.contents(stack);
+				return fluid.isEmpty() ? null : of(fluid.getFluid());
+			}
+			return items.get(stack.getItem());
 		}
 
 		@Nullable

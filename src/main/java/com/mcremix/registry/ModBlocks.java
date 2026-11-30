@@ -4,6 +4,7 @@ import com.mcremix.lab.CoilCondenserBlock;
 import com.mcremix.lab.CowReceiverBlock;
 import com.mcremix.lab.GlassColumnBlock;
 import com.mcremix.lab.HotTubeBlock;
+import com.mcremix.lab.LabGlassItem;
 import com.mcremix.lab.RoundFlaskBlock;
 import com.mcremix.lab.SeparatingFunnelBlock;
 import com.mcremix.lab.SettlingFlaskBlock;
@@ -402,7 +403,9 @@ public class ModBlocks {
 				.isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)
 				.isViewBlocking((state, level, pos) -> false))
 			.addLayer(() -> RenderType::translucent)
-			.simpleItem()
+			// picked up whole, a piece keeps what it holds
+			.item(LabGlassItem::new)
+			.build()
 			.register();
 	}
 
