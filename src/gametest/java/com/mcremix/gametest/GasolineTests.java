@@ -216,20 +216,16 @@ public class GasolineTests {
 	}
 
 	/**
-	 * The engine's, the reforming's and the car V6's recipes load, and gasoline is tagged as other mods know it. Since
-	 * 0.61.0 the engine, a V6, takes a belt for its cams, and the car's V6 is one gasoline engine made to fit.
+	 * The engine's and the reforming's recipes load, and gasoline is tagged as other mods know it. Since 0.61.0 the
+	 * engine, a V6, takes a belt for its cams; since 0.62.2 the off-roader takes it as it is (CarTests).
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void theGasolineRecipesLoad(GameTestHelper h) {
 		var recipes = h.getLevel().getRecipeManager();
-		for (String id : new String[] { "gasoline_engine", "steel_furnace/naphtha_reforming",
-			"mechanical_crafting/offroader_gasoline_engine" })
+		for (String id : new String[] { "gasoline_engine", "steel_furnace/naphtha_reforming" })
 			h.assertTrue(recipes.byKey(McRemix.asResource(id)).isPresent(), "no recipe " + id);
 		h.assertTrue(recipes.byKey(McRemix.asResource("gasoline_engine")).get().getIngredients().stream()
 			.anyMatch(i -> i.test(AllItems.BELT_CONNECTOR.asStack())), "the V6 should take a belt for its cams");
-		long engines = recipes.byKey(McRemix.asResource("mechanical_crafting/offroader_gasoline_engine")).get()
-			.getIngredients().stream().filter(i -> i.test(ModOil.GASOLINE_ENGINE.asStack())).count();
-		h.assertTrue(engines == 1, "the car's V6 should take one gasoline engine, not " + engines);
 		h.assertTrue(Chemical.GASOLINE.fluid().is(EngineFuel.GASOLINE.fuel)
 			&& Chemical.NAPHTHA.fluid().is(EngineFuel.GASOLINE.lesser)
 			&& Chemical.GASOLINE.fluid().is(TagKey.create(Registries.FLUID, new ResourceLocation("forge", "gasoline"))),

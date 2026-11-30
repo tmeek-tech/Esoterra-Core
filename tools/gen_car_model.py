@@ -455,7 +455,8 @@ HOOD_FRONT = 1.875 - 2 / PX
 
 
 def hood():
-    """The hood over the diesel (out of the body since 0.61.0): two blocks of brass casing."""
+    """The hood closed, with no engine under it (over the diesel until 0.62.2; out of the body since 0.61.0): two blocks
+    of brass casing."""
     m = Mesh()
     for za, zb in ((0.62, 1.185), (1.185, HOOD_FRONT)):
         m.box((-0.75, 0.04, za), (0.75, 0.6875, zb), 'brass_casing', skip='f' if zb > 1.5 else '')
@@ -511,22 +512,6 @@ def cloth_hem():
     m = Mesh()
     hems(m, CLOTH_END)
     bows(m)
-    return m
-
-
-def engine():
-    m = Mesh()
-    # the block, its brass rocker cover, the radiator behind the grille and the air box
-    m.box((-0.22, 0.08, 0.80), (0.22, 0.46, 1.50), 'engine')
-    m.box((-0.17, 0.46, 0.84), (0.17, 0.54, 1.46), 'brass')
-    m.box((-0.50, 0.12, 1.70), (0.50, 0.60, 1.80), 'radiator')
-    m.box((0.24, 0.30, 0.90), (0.44, 0.50, 1.20), 'engine_dark')
-    # the exhaust manifold down the right side
-    m.box((-0.30, 0.16, 0.86), (-0.22, 0.30, 1.44), 'exhaust')
-    # the fan and its belt pulley
-    m.prism((0, 0.36, 1.58), 'z', 0.14, 0.03, 8, 'frame_dark', cap='fan')
-    # the gearbox behind it
-    m.box((-0.16, 0.00, 0.40), (0.16, 0.30, 0.80), 'engine_dark')
     return m
 
 
@@ -760,7 +745,7 @@ def driveshaft():
 
 PARTS = {
     'chassis': chassis, 'body': body, 'hood': hood, 'hood_open': hood_open, 'awning': awning, 'cloth_hem': cloth_hem,
-    'engine': engine, 'gasoline_engine': gasoline_engine, 'v6_crank': v6_crank, 'v6_piston': v6_piston,
+    'gasoline_engine': gasoline_engine, 'v6_crank': v6_crank, 'v6_piston': v6_piston,
     'v6_cam': v6_cam, 'seat': seat,
     'wheel': wheel, 'front_axle': lambda: axle(True), 'rear_axle': lambda: axle(False), 'spring': spring,
     'shock': shock, 'steering_wheel': steering_wheel, 'driveshaft': driveshaft,

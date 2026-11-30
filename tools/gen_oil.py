@@ -237,13 +237,13 @@ def flywheel_elements(axis='y', spokes=8):
     The shaft and the one heavy flywheel on it, modelled upright with the flywheel at the top (axis 'y', the partial
     the engine turns), or lying along x with the flywheel at its east end (axis 'x', for the item). The wheel is 24
     pixels across, half again the block (Taran, 0.36.1: one flywheel bigger than the block), so it reaches a quarter
-    block past the engine on every side but the shaft's; its rim is sixteen bars, each turned to its place by
-    Minecraft's 22.5 degree steps, and every other one a little thinner along the shaft, so where two overlap their
-    faces never meet in one plane and flicker. Spokes, four square ones and with eight four more turned 45 degrees,
+    block past the engine on every side but the shaft's; its rim is an octagon (Taran, 0.62.2: "Can you make the
+    round shapes on both engines into octogons?"), eight bars square to the axes or turned 45 degrees, every other one
+    a little thinner along the shaft, so where two overlap their faces never meet in one plane and flicker. Spokes, four square ones and with eight four more turned 45 degrees,
     and a hub hold it to the shaft.
     """
     a, t = 11.75, 2.25  # the rim's outer apothem and its depth
-    length = 2 * a * math.tan(math.pi / 16) + 0.05  # a side of the rim's outer sixteen-gon, and a hair to close it
+    length = 2 * a * math.tan(math.pi / 8) + 0.05  # a side of the rim's outer octagon, and a hair to close it
     reach, w = a - t + 0.25, 0.75 if spokes == 8 else 1  # how far a spoke reaches, into the rim, and its half width
     along_x = ((8 - reach, 13.5, 8 - w), (8 + reach, 15.25, 8 + w))
     along_z = ((8 - w, 13.5, 8 - reach), (8 + w, 15.25, 8 + reach))
@@ -253,8 +253,8 @@ def flywheel_elements(axis='y', spokes=8):
     if spokes == 8:
         parts += [('#flywheel', *along_x, ((8, 14.375, 8), turn)) for turn in (45, -45)]
     r = a - t / 2
-    for k in range(16):
-        theta = k * 22.5
+    for k in range(8):
+        theta = k * 45
         y0, y1 = (12.75, 15.75) if k % 2 == 0 else (12.85, 15.65)
         cx, cz = 8 + r * math.cos(math.radians(theta)), 8 + r * math.sin(math.radians(theta))
         # a box long in x turned by phi about y lies along (cos phi, -sin phi): along the rim here when phi is
@@ -362,10 +362,11 @@ def check_stroke():
 
 def crank_elements():
     """The crank, modelled along x round the block's middle with its pin toward the front (the piston's top dead
-    centre): two spoked discs, a counterweight in each opposite the pin, and the pin between them."""
+    centre): two spoked octagonal discs, small enough that their corners pass the cylinder's open back, a counterweight
+    in each opposite the pin, and the pin between them."""
     els = []
     for x0 in (LINE - 3.5, LINE + 2.5):
-        els += wheel_elements(wheel('#flywheel', '#body', 3.5, 1.0, (x0, x0 + 1), spokes=4, spoke_half=0.5), 'x')
+        els += wheel_elements(wheel('#flywheel', '#body', 3.2, 1.0, (x0, x0 + 1), spokes=4, spoke_half=0.5), 'x')
         els.append(r3(box('#body', (x0 - 0.1, 6.5, 9.25), (x0 + 1.1, 9.5, 10.85))))
     els.append(r3(box('#polished', (LINE - 2.5, 8 - 0.75, 8 - THROW - 0.75), (LINE + 2.5, 8 + 0.75, 8 - THROW + 0.75))))
     return els

@@ -36,18 +36,20 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * The off-roader (0.48.0): the car, the parts it is built from where it stands, and the rubber its tyres are made of,
- * tapped from jungle trees. Models, textures, sounds, recipes and text come from tools/gen_car.py.
+ * tapped from jungle trees. Its engine is no part of its own but the Gasoline Engine block itself (0.62.2, Taran: "Can
+ * you make the off-roader take a gasoline engine rather than adding its own? It would take a gasoline engine and not
+ * accept a diesel engine."). Models, textures, sounds, recipes and text come from tools/gen_car.py.
  */
 public class ModCar {
 	private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, McRemix.ID);
 	private static final DeferredRegister<ResourceLocation> STATS = DeferredRegister.create(Registries.CUSTOM_STAT,
 		McRemix.ID);
 
-	/** The engine's two loops, low and high, crossfaded by its speed, and the starter's turn as it fires. */
-	public static final RegistryObject<SoundEvent> ENGINE_LOW = sound("offroader.engine_low");
-	public static final RegistryObject<SoundEvent> ENGINE_HIGH = sound("offroader.engine_high");
-	public static final RegistryObject<SoundEvent> ENGINE_START = sound("offroader.engine_start");
-	/** The gasoline engine's own (0.55.0; a V6's since 0.61.0): its odd-fire burble low and high, and a quick catch. */
+	/**
+	 * Its engine's two loops, low and high, crossfaded by its speed, and the starter's turn as it fires: the gasoline
+	 * engine's own (0.55.0; a V6's since 0.61.0), its odd-fire burble and a quick catch. The diesel's went with it in
+	 * 0.62.2.
+	 */
 	public static final RegistryObject<SoundEvent> GASOLINE_LOW = sound("offroader.gasoline_low");
 	public static final RegistryObject<SoundEvent> GASOLINE_HIGH = sound("offroader.gasoline_high");
 	public static final RegistryObject<SoundEvent> GASOLINE_START = sound("offroader.gasoline_start");
@@ -71,16 +73,6 @@ public class ModCar {
 
 	/** Set down on the ground, the frame the rest is built on. */
 	public static final ItemEntry<ChassisItem> CHASSIS = REGISTRATE.item("offroader_chassis", ChassisItem::new)
-		.properties(p -> p.stacksTo(1))
-		.register();
-
-	/** The turbo diesel it was built with, its engine before 0.55.0. */
-	public static final ItemEntry<Item> ENGINE = REGISTRATE.item("offroader_engine", Item::new)
-		.properties(p -> p.stacksTo(1))
-		.register();
-
-	/** The gasoline engine for the car (0.55.0): the block's V6 since 0.61.0, sat down in the hood (a V8 before it). */
-	public static final ItemEntry<Item> GASOLINE_ENGINE = REGISTRATE.item("offroader_gasoline_engine", Item::new)
 		.properties(p -> p.stacksTo(1))
 		.register();
 

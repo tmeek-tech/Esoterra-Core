@@ -43,12 +43,12 @@ DECK = 6.0  # how far out a bank's deck is, where the sleeves stand
 SLEEVE = 1.5  # how tall a sleeve stands on it
 BORE = 1.25  # half a bore, and a piston's half width
 WALL = 0.5  # a sleeve's wall
-CAM = 4.5  # how far out each cam pulley is
-PULLEY = 3.0  # each pulley's radius, to the belt's outside
+CAM = 6.55  # how far out each cam pulley is: far enough that no two octagonal pulleys ever reach each other
+PULLEY = 3.0  # each pulley's apothem, to its rim's flats
 BELT = 0.5  # the belt's thickness
-BELT_X = (0.25, 1.25)  # the belt's plane, at the engine's left end: the crank's pulley spans it
-CAM_X = (0.35, 1.15)  # the cam pulleys 0.1 narrower each side, as they cross the crank's pulley's rim
-LIFT = 0.1  # the belt a tenth of a pixel wider than the crank's pulley each side and proud of the pulleys' rims
+BELT_X = (0.25, 1.25)  # the belt's plane, at the engine's left end, where the pulleys turn
+WIDEN = 0.1  # the belt a tenth of a pixel wider than the pulleys each side
+LIFT = round(PULLEY / math.cos(math.pi / 8) - PULLEY + 0.1, 2)  # and proud of their octagons' corners
 FLYWHEEL_X = (13.75, 15.75)  # the flywheel's, at its right
 
 
@@ -297,8 +297,8 @@ def engine_elements(car=False):
                 **{d: D.face('#brass', [6.5, 0, 9.5, 1.5]) for d in ('north', 'south', 'east', 'west')}})]
     # the belt round the crank's pulley and the cams': up each bank's outside from the crank to its cam, and across
     # over the top from cam to cam
-    # (no face of the belt, the crank's pulley or a cam's in one plane where they cross: see LIFT and CAM_X)
-    bx0, bx1 = BELT_X[0] - LIFT, BELT_X[1] + LIFT
+    # (no face of the belt in one plane with a pulley's, nor a pulley's corner through it: see WIDEN and LIFT)
+    bx0, bx1 = BELT_X[0] - WIDEN, BELT_X[1] + WIDEN
     for side in BANKS:
         a0, a1 = (PULLEY - BELT + LIFT, PULLEY + LIFT) if side == 'back' else (-PULLEY - LIFT, -PULLEY + BELT - LIFT)
         els.append(leaned(small('#belt', (bx0, 8, 8 + a0), (bx1, 8 + CAM, 8 + a1)), side))
@@ -327,13 +327,14 @@ def wheel_faces(tex, frm, to, axis, centre=(8, 8)):
 
 def wheel(rim_tex, spoke_tex, apothem, depth, span, spokes=4, spoke_half=0.5, hub=None):
     """
-    A wheel drawn upright round the block's middle, from span[0] to span[1] up its axle: a rim of sixteen bars each
-    turned to its place by Minecraft's 22.5 degree steps, every other one a hair thinner along the axle so no two faces
-    meet in one plane, on two or four spokes (the second pair a hair thinner too, where they cross) and a hub (tex,
-    half width). Returns (tex, from, to, turn) parts.
+    A wheel drawn upright round the block's middle, from span[0] to span[1] up its axle: an octagonal rim (Taran,
+    0.62.2: "Can you make the round shapes on both engines into octogons?"), its eight bars square to the axes or
+    turned 45 degrees, its flats `apothem` out, every other one a hair thinner along the axle so no two faces meet in
+    one plane, on two or four spokes (the second pair a hair thinner too, where they cross) and a hub (tex, half
+    width). Returns (tex, from, to, turn) parts.
     """
     a, t = apothem, depth
-    length = 2 * a * math.tan(math.pi / 16) + 0.05
+    length = 2 * a * math.tan(math.pi / 8) + 0.05
     reach = a - t + 0.25
     y0, y1 = span
     inset = min(0.25, (y1 - y0) / 4)
@@ -346,8 +347,8 @@ def wheel(rim_tex, spoke_tex, apothem, depth, span, spokes=4, spoke_half=0.5, hu
         h_tex, h = hub
         parts.append((h_tex, (8 - h, y0, 8 - h), (8 + h, y1, 8 + h), None))
     r = a - t / 2
-    for k in range(16):
-        theta = k * 22.5
+    for k in range(8):
+        theta = k * 45
         b0, b1 = (y0, y1) if k % 2 == 0 else (y0 + thin, y1 - thin)
         cx, cz = 8 + r * math.cos(math.radians(theta)), 8 + r * math.sin(math.radians(theta))
         # a box long in x turned by phi about y lies along (cos phi, -sin phi): along the rim here when phi is
@@ -399,7 +400,8 @@ def rotating_elements(axis='y'):
     the block, on four andesite spokes and a hub.
     """
     parts = [('#shaft', (6, 0, 6), (10, 16, 10), None)]
-    parts += wheel('#flywheel', '#block', 6.0, 1.25, FLYWHEEL_X, hub=('#block', 2.5))
+    # a hair under six pixels to its flats, so its corners, as it turns, pass over the base plate
+    parts += wheel('#flywheel', '#block', 5.95, 1.25, FLYWHEEL_X, hub=('#block', 2.5))
     parts += pulley_parts(BELT_X, crank=True)
     els = wheel_elements(parts, axis)
     ends = ('up', 'down') if axis == 'y' else ('east', 'west')
@@ -428,8 +430,8 @@ def piston_box(frm, to):
 
 
 def cam_pulley_elements():
-    """A cam's pulley, modelled upright round the block's middle, as thick as CAM_X."""
-    half = (CAM_X[1] - CAM_X[0]) / 2
+    """A cam's pulley, modelled upright round the block's middle, as thick as the belt's plane."""
+    half = (BELT_X[1] - BELT_X[0]) / 2
     return wheel_elements(pulley_parts((8 - half, 8 + half)))
 
 
@@ -444,7 +446,7 @@ def still_parts(phase=0.0):
             out = piston_base(phase + math.radians(120 * k) - math.radians(BANKS[side]))
             els.append(r3(leaned(piston_box((cx - BORE, 8 + out, 8 - BORE), (cx + BORE, 8 + out + 2.5, 8 + BORE)),
                                  side)))
-        els += wheel_elements(pulley_parts(CAM_X), 'x', bank_point(side, CAM))
+        els += wheel_elements(pulley_parts(BELT_X), 'x', bank_point(side, CAM))
     return els
 
 
@@ -557,6 +559,10 @@ def lang():
         'block.mcremix.gasoline_engine.tooltip.condition3': 'On the moon',
         'block.mcremix.gasoline_engine.tooltip.behaviour3': (
             'There is no _air_ to burn in: pipe _oxygen_ in with the fuel, _half_ as much as the fuel it burns.'),
+        # 0.62.2: the off-roader's engine is this block itself
+        'block.mcremix.gasoline_engine.tooltip.condition4': 'In an off-roader',
+        'block.mcremix.gasoline_engine.tooltip.behaviour4': (
+            'It\'s the car\'s engine too: click it onto an _off-roader\'s chassis_ before the body goes on.'),
         'mcremix.goggles.gasoline_engine.running': 'Running on %s',
         'mcremix.goggles.gasoline_engine.running_weaker': 'Running on %s: three quarters of its power',
         'mcremix.goggles.gasoline_engine.stalled_dry': 'Stalled: it ran dry',

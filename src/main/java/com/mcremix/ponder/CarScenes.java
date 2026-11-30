@@ -4,6 +4,7 @@ import com.mcremix.car.OffRoader;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModFluids;
+import com.mcremix.registry.ModOil;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
@@ -90,12 +91,12 @@ public class CarScenes {
 		scene.idle(30);
 
 		Vec3 engine = at(0, 0.45, OffRoader.ENGINE_Z);
-		scene.overlay().showControls(engine, Pointing.DOWN, 20).rightClick().withItem(ModCar.ENGINE.asStack());
+		scene.overlay().showControls(engine, Pointing.DOWN, 20).rightClick().withItem(ModOil.GASOLINE_ENGINE.asStack());
 		scene.idle(8);
 		scene.world().modifyEntity(car, e -> ((OffRoader) e).forPonder(OffRoader.ALL_WHEELS | OffRoader.ENGINE, 0, null));
 		scene.overlay().showText(60)
 			.attachKeyFrame()
-			.text("An engine drops in next, diesel or V6, while there's no body in the way")
+			.text("A Gasoline Engine drops in next, while there's no body in the way. A diesel won't fit")
 			.pointAt(engine)
 			.placeNearTarget();
 		scene.idle(70);
@@ -133,11 +134,11 @@ public class CarScenes {
 
 		Vec3 tank = at(0.86, 0.2, 0);
 		scene.overlay().showControls(tank, Pointing.LEFT, 30).rightClick()
-			.withItem(ModFluids.chemical(Chemical.DIESEL).bucket().asStack());
+			.withItem(ModFluids.chemical(Chemical.GASOLINE).bucket().asStack());
 		scene.idle(8);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
-			.text("The diesel runs on diesel or kerosene, the V6 on gasoline or naphtha, poured in by the bucket. Sneak and click to open its boot")
+			.text("Pour in gasoline or naphtha by the bucket. Sneak and click to open its boot")
 			.pointAt(tank)
 			.placeNearTarget();
 		scene.idle(90);

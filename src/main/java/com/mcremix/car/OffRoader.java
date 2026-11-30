@@ -3,7 +3,6 @@ package com.mcremix.car;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
@@ -21,6 +20,7 @@ import com.mcremix.car.physics.Wheel;
 import com.mcremix.client.car.CarClient;
 import com.mcremix.oil.EngineFuel;
 import com.mcremix.registry.ModCar;
+import com.mcremix.registry.ModOil;
 import com.mojang.datafixers.util.Pair;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllTags;
@@ -82,12 +82,13 @@ import net.minecraftforge.network.PacketDistributor;
  * physics in {@link CarSim}.
  * <p>
  * Its chassis is placed first, and the rest are fitted by hand: four wheels, an engine (before the body, which covers
- * it), the body, then up to four of Create's seats on the body, in their own colours. Its engine is a turbo diesel or,
- * since 0.55.0, a gasoline engine ({@link EngineSpec}): the gasoline engine block's V6 since 0.61.0, sat down in a well
- * in the hood with its pistons pumping in sight (a supercharged V8 before it). The body is a rover's (0.52.1),
+ * it), the body, then up to four of Create's seats on the body, in their own colours. Its engine is the Gasoline Engine
+ * block itself (0.62.2; before it the car had engines of its own, a turbo diesel and from 0.55.0 a gasoline one), its
+ * V6 sat down in a well in the hood with its pistons pumping in sight ({@link EngineSpec#GASOLINE}); a Diesel Engine
+ * is turned away. The body is a rover's (0.52.1),
  * under an awning: dye paints the awning, or a banner laid over it puts its own cloth and pattern there. A wrench
  * takes the parts off again, last fitted first where they cover each other, and, sneaking, picks up a bare chassis.
- * It runs on its engine's fuels, diesel or kerosene, or gasoline or naphtha, poured in from a bucket or tank; its boot
+ * It runs on gasoline or naphtha, poured in from a bucket or tank; its boot
  * holds 18 stacks, opened sneaking or from the seat as an inventory.
  * <p>
  * Whoever sits at the wheel drives it, and their own game works out its physics, so it answers their hands at once,
@@ -96,11 +97,8 @@ import net.minecraftforge.network.PacketDistributor;
  */
 public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	public static final CarSpec SPEC = CarSpec.OFF_ROADER;
-	/**
-	 * The parts, as bits: a wheel each, then the engine and the body; and with the engine, whether it is the gasoline
-	 * engine (0.55.0, a V6 since 0.61.0) rather than the diesel.
-	 */
-	public static final int ENGINE = 1 << 4, BODY = 1 << 5, GASOLINE = 1 << 6, ALL_WHEELS = 0b1111;
+	/** The parts, as bits: a wheel each, then the engine (a Gasoline Engine) and the body. */
+	public static final int ENGINE = 1 << 4, BODY = 1 << 5, ALL_WHEELS = 0b1111;
 	public static final int SEATS = 4, BOOT = 18;
 	/** Each seat's cushion, body frame: x to the car's left, y up from the centre of mass, z forward. The driver's first. */
 	public static final double[][] SEAT = { { 0.40, 0.22, -0.20 }, { -0.40, 0.22, -0.20 }, { 0.40, 0.22, -1.25 },
@@ -423,20 +421,20 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		passenger.setYBodyRot(getYRot());
 	}
 
-	/** The engine fitted, or that would be: the diesel unless the V6 is in. */
+	/** The engine it takes: a Gasoline Engine's V6. */
 	public EngineSpec engineSpec() {
-		return has(GASOLINE) ? EngineSpec.GASOLINE : EngineSpec.DIESEL;
+		return EngineSpec.GASOLINE;
 	}
 
-	/** What the engine fitted, or that would be, runs on. */
+	/** What its engine runs on: gasoline, or naphtha at three quarters. */
 	public EngineFuel engineFuel() {
-		return has(GASOLINE) ? EngineFuel.GASOLINE : EngineFuel.DIESEL;
+		return EngineFuel.GASOLINE;
 	}
 
 	/** Why it won't go, if it won't. */
 	private void tellDriver(Player player) {
 		String why = !has(ENGINE) ? "no_engine" : (parts() & ALL_WHEELS) != ALL_WHEELS ? "no_wheels"
-			: tank.fuel <= 0 ? has(GASOLINE) ? "no_fuel_gasoline" : "no_fuel" : null;
+			: tank.fuel <= 0 ? "no_fuel" : null;
 		if (why != null)
 			player.displayClientMessage(Component.translatable("mcremix.offroader." + why), true);
 	}
@@ -1116,8 +1114,14 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			return client ? InteractionResult.SUCCESS : wrench(player, at);
 		if (held.is(ModCar.WHEEL.get()))
 			return fitWheel(player, held, at);
-		if (held.is(ModCar.ENGINE.get()) || held.is(ModCar.GASOLINE_ENGINE.get()))
-			return fitEngine(player, held, held.is(ModCar.GASOLINE_ENGINE.get()));
+		if (held.is(ModOil.GASOLINE_ENGINE.asItem()))
+			return fitEngine(player, held);
+		if (held.is(ModOil.DIESEL_ENGINE.asItem())) {
+			// a gasoline engine or nothing (0.62.2)
+			if (!client)
+				player.displayClientMessage(Component.translatable("mcremix.offroader.not_diesel"), true);
+			return InteractionResult.sidedSuccess(client);
+		}
 		if (held.is(ModCar.BODY.get()))
 			return fitBody(player, held);
 		for (DyeColor colour : DyeColor.values())
@@ -1205,11 +1209,8 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		return InteractionResult.sidedSuccess(level().isClientSide);
 	}
 
-	/**
-	 * Fits an engine, the V6 if {@code gasoline}. Fuel left in the tank that it doesn't run on is let out onto the ground
-	 * (0.55.0): the tank holds one engine's fuels at a time.
-	 */
-	private InteractionResult fitEngine(Player player, ItemStack held, boolean gasoline) {
+	/** Fits a Gasoline Engine, while there's no body in the way. */
+	private InteractionResult fitEngine(Player player, ItemStack held) {
 		if (has(ENGINE))
 			return InteractionResult.PASS;
 		if (has(BODY)) {
@@ -1218,17 +1219,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			return InteractionResult.sidedSuccess(level().isClientSide);
 		}
 		if (!level().isClientSide) {
-			EngineFuel kind = gasoline ? EngineFuel.GASOLINE : EngineFuel.DIESEL;
-			if (tank.fuel > 0 && tank.kind != kind) {
-				player.displayClientMessage(Component.translatable("mcremix.offroader.fuel_let_out", (int) tank.fuel,
-					Component.translatable("mcremix.offroader.fuel." + tank.kind.name().toLowerCase(Locale.ROOT))),
-					true);
-				tank.fuel = 0;
-				tank.power = 1;
-				level().playSound(null, getX(), getY(), getZ(), SoundEvents.BUCKET_EMPTY, SoundSource.NEUTRAL, 0.8f, 1);
-			}
-			tank.kind = kind;
-			setParts(parts() & ~GASOLINE | ENGINE | (gasoline ? GASOLINE : 0));
+			setParts(parts() | ENGINE);
 			used(player, held);
 			level().playSound(null, getX(), getY(), getZ(), SoundEvents.ANVIL_PLACE, SoundSource.NEUTRAL, 0.5f, 0.8f);
 			wake();
@@ -1370,9 +1361,8 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			if (d < bestD) {
 				bestD = d;
 				best = () -> {
-					ItemStack engine = has(GASOLINE) ? ModCar.GASOLINE_ENGINE.asStack() : ModCar.ENGINE.asStack();
-					setParts(parts() & ~(ENGINE | GASOLINE));
-					give(player, engine);
+					setParts(parts() & ~ENGINE);
+					give(player, ModOil.GASOLINE_ENGINE.asStack());
 				};
 			}
 		}
@@ -1421,10 +1411,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		if (level().isClientSide)
 			return InteractionResult.SUCCESS;
 		if (!tank.takes(kind)) {
-			// the engine fitted, or the fuel already in it with none fitted, doesn't run on it
-			EngineFuel wanted = has(ENGINE) ? engineFuel() : tank.kind;
-			player.displayClientMessage(Component.translatable("mcremix.offroader.wrong_fuel."
-				+ wanted.name().toLowerCase(Locale.ROOT)), true);
+			player.displayClientMessage(Component.translatable("mcremix.offroader.wrong_fuel"), true);
 			return InteractionResult.SUCCESS;
 		}
 		if (tank.fuel >= SPEC.tank - 1) {
@@ -1529,18 +1516,12 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		return boot;
 	}
 
-	/**
-	 * What the car's tank takes: the fuels of the engine fitted, diesel or kerosene, or gasoline or naphtha (0.55.0),
-	 * mixing their power as they mix; with no engine fitted, those of the fuel already in it, or either kind when it is
-	 * empty.
-	 */
+	/** What the car's tank takes: gasoline or naphtha, engine in or not, mixing their power as they mix. */
 	private final class FuelTank implements IFluidHandler {
 		double fuel, power = 1;
-		/** The kind of fuel in it, or last in it. */
-		EngineFuel kind = EngineFuel.DIESEL;
 
 		boolean takes(EngineFuel k) {
-			return has(ENGINE) ? k == engineFuel() : fuel <= 0 || k == kind;
+			return k == engineFuel();
 		}
 
 		@Override
@@ -1576,7 +1557,6 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			if (action.execute()) {
 				power = fuel > 0 ? (power * fuel + p * amount) / (fuel + amount) : p;
 				fuel += amount;
-				kind = k;
 			}
 			return amount;
 		}
@@ -1602,7 +1582,6 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		entityData.set(DATA_BANNER, tag.contains("Banner") ? ItemStack.of(tag.getCompound("Banner")) : ItemStack.EMPTY);
 		tank.fuel = tag.getDouble("Fuel");
 		tank.power = tag.contains("FuelPower") ? tag.getDouble("FuelPower") : 1;
-		tank.kind = "gasoline".equals(tag.getString("FuelKind")) ? EngineFuel.GASOLINE : EngineFuel.DIESEL;
 		ListTag rot = tag.getList("Turn", 5);
 		if (rot.size() == 4) {
 			rotation.set(rot.getFloat(0), rot.getFloat(1), rot.getFloat(2), rot.getFloat(3)).normalize();
@@ -1632,7 +1611,6 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			tag.put("Banner", banner().save(new CompoundTag()));
 		tag.putDouble("Fuel", tank.fuel);
 		tag.putDouble("FuelPower", tank.power);
-		tag.putString("FuelKind", tank.kind.name().toLowerCase(Locale.ROOT));
 		ListTag rot = new ListTag();
 		for (float f : new float[] { rotation.x, rotation.y, rotation.z, rotation.w })
 			rot.add(net.minecraft.nbt.FloatTag.valueOf(f));
@@ -1653,19 +1631,13 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		super.remove(reason);
 	}
 
-	/** For tests and the Ponder scene: fits every part, the diesel, four seats of {@code colour}, and fills the tank. */
+	/** For tests and the Ponder scene: fits every part, four seats of {@code colour}, and fills the tank. */
 	public void fitEverything(@Nullable DyeColor colour, double fuel) {
-		fitEverything(colour, fuel, false);
-	}
-
-	/** For tests: fits every part, the V6 if {@code gasoline}, four seats of {@code colour}, and fills the tank. */
-	public void fitEverything(@Nullable DyeColor colour, double fuel, boolean gasoline) {
-		setParts(ALL_WHEELS | ENGINE | BODY | (gasoline ? GASOLINE : 0));
+		setParts(ALL_WHEELS | ENGINE | BODY);
 		for (int i = 0; i < SEATS; i++)
 			setSeat(i, colour == null ? DyeColor.BROWN : colour);
 		tank.fuel = fuel;
 		tank.power = 1;
-		tank.kind = engineFuel();
 	}
 
 	/**
