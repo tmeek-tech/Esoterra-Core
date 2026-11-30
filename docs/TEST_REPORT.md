@@ -67,11 +67,13 @@ in a client, a real spine in hand (Exploration Remix loaded), and the jar on a r
 This covers section 106 of [BUILD_NOTES.md](BUILD_NOTES.md): Taran's answer to the card listing the other refusal
 pop-ups was "All placing and lighting ones", so every placing and lighting line on it goes, with its fifteen lang keys,
 and the off-roader's and the rocket's lines stay. The rules stay. Built on 0.69.1 (main 64879001), which is the shared
-source. Tested on 2026-11-30 against the same versions as 0.46.1.
+source, then merged with main at 0.69.3 (fb0f980f, argon tubes), which landed first, so the merged tree takes 0.69.3's
+number. Tested on 2026-11-30 against the same versions as 0.46.1.
 
 **Result:** 0.69.2 built with no errors and passed every GameTest in a fresh test world: 699 of 699 plain, 706 of 706
-with `-Pcompanions` and 699 of 699 with `-Pquests`, where FTB Quests loaded 173 quests. Not checked: the jar on a real Forge server, or a dev client (the change only
-takes text away, and the tests read the action bar).
+with `-Pcompanions` and 699 of 699 with `-Pquests`, where FTB Quests loaded 173 quests; merged with 0.69.3, 700 of 700,
+707 of 707 and 700 of 700. Not checked: the jar on a real Forge server, or a dev client (the change only takes text
+away, and the tests read the action bar).
 
 | Check | Result | How |
 | --- | --- | --- |
@@ -79,9 +81,9 @@ takes text away, and the tests read the action bar).
 | Generators | Pass | `tools/gen_assets.py` and `tools/gen_quests.py` run again: nothing changed (book `34a9eb6c344241a6`) |
 | No pop-up when placing | Pass | `bracketsBoltOnlyToSolidBlocks` and `bracketsGoDownOnTheirOwn`: a bracket with nothing solid to bolt to fits nothing and goes down nowhere, saying nothing. `anEngineGoesOnlyAgainstItsOwnMetalsTank`: iron, Create's and brass engines against the wrong tanks are refused with nothing said. `aChassisGoesDownOnlyWhereTheCarFits`: no chassis where the car won't fit, and nothing said. `aCoreSaysWhatItStillNeeds`: an empty hand on a core with blocks missing and one in the way says nothing, goggles list both, and cleared and finished it assembles. The rocket tests: an oxygen tank's core and a nose's core with a mob where its cone goes say nothing, and goggles on the tank's core name the casing wanted and the blocked cell. `furnaceMenusStayShut`: vanilla's furnace, smoker and blast furnace stay shut with nothing said |
 | No pop-up when lighting | Pass | `aFurnaceBurnsOnlyOnceLit` and `aSteelFurnaceBurnsOnlyPipedFuel`: flint and steel on an empty Furnace or Steel Furnace doesn't light it and says nothing. `aBlastFurnaceTakesAndGivesAtTheRightSections`: a stack with no top and a whole furnace with no coke stay out, saying nothing, `light()` still naming the coke; flint and steel on a lone section is left unused and ore stays in hand at a lone top, nothing said; a stove with no gas stays out, saying nothing, `light()` still naming the gas |
-| GameTests, plain | Pass | 699 of 699 |
-| GameTests, with companions | Pass | 706 of 706 |
-| GameTests, with FTB Quests | Pass | 699 of 699 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 173 quests, 0 reward tables" |
+| GameTests, plain | Pass | 699 of 699, then 700 of 700 on the tree merged with 0.69.3 |
+| GameTests, with companions | Pass | 706 of 706, then 707 of 707 merged with 0.69.3 |
+| GameTests, with FTB Quests | Pass | 699 of 699, then 700 of 700 merged with 0.69.3, with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 173 quests, 0 reward tables" |
 | Not checked | — | The jar on a real Forge server; a dev client |
 
 ## 0.69.1: No pop-up for a log without an axe or a part with no support
