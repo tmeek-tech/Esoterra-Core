@@ -6,16 +6,21 @@
       "tag": "forge:plates/brass"
     },
     "A": {
-      "tag": "forge:plates/aluminium"
+      "item": "mcremix:aluminium_casing"
     },
-    "T": {
+    "F": {
       "item": "mcremix:aluminium_fluid_tank"
+    },
+    "I": {
+      "item": "mcremix:aluminium_fluid_pipe"
     }
   },
   "pattern": [
-    "BAB",
-    "ATA",
-    "BAB"
+    " BBBBB ",
+    "AAAAAAA",
+    "AAFFFAA",
+    "AAAAAAA",
+    " BBIBB "
   ],
   "result": {
     "item": "mcremix:rocket_oxygen_tank"
