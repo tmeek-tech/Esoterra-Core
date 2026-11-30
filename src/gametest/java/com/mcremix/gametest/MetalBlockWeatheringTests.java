@@ -22,7 +22,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * BUILD_NOTES section 98: the weathered steel and titanium blocks (0.63.0, Taran: "add weathered versions of steel and
+ * BUILD_NOTES section 99: the weathered steel and titanium blocks (0.65.0, Taran: "add weathered versions of steel and
  * titanium blocks"). Each block weathers only while wet, one stage and no more; honeycomb seals either stage in its
  * waxed twin, an axe scrapes the wax off and then the weather, and acid takes the weather off too.
  */

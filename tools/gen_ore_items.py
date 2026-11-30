@@ -3,7 +3,7 @@ the mineral's colours (Taran, on 0.52.2's: "technically better but they're just 
 Each is sixteen rows of letters, one per pixel ('.' empty), and its palette; the outline round it is added as vanilla's
 items have it. Light comes from the top left.
 
-0.63.0 shades all but bog iron (Taran: "improve the shading for the new ore textures except bog iron and gold
+0.65.0 shades all but bog iron (Taran: "improve the shading for the new ore textures except bog iron and gold
 quartz"): each patch of one letter is lit in three tones along the light, a pixel on the body's lit edge steps a tone
 up and one on its shadowed edge a tone down, flat crystal faces (pyrite's and galena's cubes) keep one tone and only
 the edge steps, and the outline and the crevices ('O' inside a drawing) take a darkened tone of the colours beside
@@ -200,7 +200,7 @@ ART = {
     ), {'W': '#FFF0D0', 'B': '#C8A46E', 'L': '#6E6862', 'M': '#4C4744', 'd': '#423C38', 'D': '#322D2B',
         'c': '#8E4A2C'}),
     # a brassy lump, the peacock tarnish chalcopyrite takes on its shaded side running orange, magenta, violet, blue
-    # and teal, as a soap film does (0.63.0, Taran: "make chalcopyrite more colorful"); the tarnish is left unshaded
+    # and teal, as a soap film does (0.65.0, Taran: "make chalcopyrite more colorful"); the tarnish is left unshaded
     'chalcopyrite': ((
         '................',
         '................',

@@ -1,7 +1,7 @@
 """The blocks of the mod's metals, each drawn as that metal is worked rather than as a recoloured vanilla block: steel
 as tread plate, aluminium polished, bronze beaten by hand, titanium faced on a lathe. Each takes the metal's colours
 (base, shade, light) and returns a 16x16 texture that tiles. (0.61.1 drew tin rolled and beaded and lead dressed over a
-roll too; 0.63.0 gave them back 0.52.2's drawings at Taran's ask, gen_assets.RESTYLED_METAL_BLOCKS.)"""
+roll too; 0.65.0 gave them back 0.52.2's drawings at Taran's ask, gen_assets.RESTYLED_METAL_BLOCKS.)"""
 import math
 import random
 

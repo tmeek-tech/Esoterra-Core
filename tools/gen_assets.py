@@ -4299,7 +4299,7 @@ def metal_block_texture(metal):
     return gen_metal_blocks.texture(metal, base, dark, light)
 
 
-# The steel and titanium blocks' weathered stage, and the waxed twins of both stages (0.63.0, Taran: "add weathered
+# The steel and titanium blocks' weathered stage, and the waxed twins of both stages (0.65.0, Taran: "add weathered
 # versions of steel and titanium blocks"). Each weathers only while wet and only this one stage (WeatheringMetalBlock):
 # steel as far as steel ever rusts, its first spots, and titanium, which never rusts, to a dull, stained face.
 WEATHERED_METAL_BLOCKS = {'steel': ('exposed_steel_block', 'waxed_steel_block', 'waxed_exposed_steel_block'),

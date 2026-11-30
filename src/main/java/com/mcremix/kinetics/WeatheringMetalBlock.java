@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * A block of steel or titanium that weathers (0.63.0, Taran: "add weathered versions of steel and titanium blocks"):
+ * A block of steel or titanium that weathers (0.65.0, Taran: "add weathered versions of steel and titanium blocks"):
  * steel to its first spots of rust, as steel parts do, and titanium to a dull face stained by its thickening oxide.
  * Each weathers only while wet, steel also under rustier iron that rust runs down from, and no further than that one
  * stage ({@link Weathering#lastStage}). It hooks into vanilla's copper maps ({@code ModBlocks.register}), so an axe
