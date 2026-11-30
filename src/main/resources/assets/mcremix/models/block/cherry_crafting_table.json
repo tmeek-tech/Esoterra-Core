@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/cherry_planks",
+    "up": "mcremix:block/cherry_crafting_table_top",
+    "north": "mcremix:block/cherry_crafting_table_front",
+    "west": "mcremix:block/cherry_crafting_table_front",
+    "east": "mcremix:block/cherry_crafting_table_side",
+    "south": "mcremix:block/cherry_crafting_table_side",
+    "particle": "mcremix:block/cherry_crafting_table_front"
+  }
+}

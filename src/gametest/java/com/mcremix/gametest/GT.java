@@ -148,6 +148,26 @@ public final class GT {
 	}
 
 	private static ItemStack craft(GameTestHelper h, int size, ItemLike... grid) {
+		CraftingContainer container = grid(size, grid);
+		Level level = h.getLevel();
+		return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, container, level)
+			.map(recipe -> recipe.assemble(container, level.registryAccess()))
+			.orElse(ItemStack.EMPTY);
+	}
+
+	/**
+	 * What every recipe that matches a crafting grid of {@code size} makes: there should be one, as the game takes the
+	 * first that matches. Cells go row by row; null is an empty cell.
+	 */
+	public static List<ItemStack> craftAll(GameTestHelper h, int size, ItemLike... grid) {
+		CraftingContainer container = grid(size, grid);
+		Level level = h.getLevel();
+		return level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, container, level).stream()
+			.map(recipe -> recipe.assemble(container, level.registryAccess()))
+			.toList();
+	}
+
+	private static CraftingContainer grid(int size, ItemLike... grid) {
 		CraftingContainer container = new TransientCraftingContainer(new AbstractContainerMenu(null, -1) {
 			@Override
 			public ItemStack quickMoveStack(Player player, int slot) {
@@ -162,10 +182,7 @@ public final class GT {
 		for (int i = 0; i < grid.length; i++)
 			if (grid[i] != null)
 				container.setItem(i, new ItemStack(grid[i]));
-		Level level = h.getLevel();
-		return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, container, level)
-			.map(recipe -> recipe.assemble(container, level.registryAccess()))
-			.orElse(ItemStack.EMPTY);
+		return container;
 	}
 
 	/**

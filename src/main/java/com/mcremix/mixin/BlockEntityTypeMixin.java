@@ -6,6 +6,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.mcremix.colour.NewColour;
+import com.mcremix.wood.WoodChestBlock;
+import com.mcremix.wood.WoodTrappedChestBlock;
 
 import net.minecraft.world.level.block.AbstractBannerBlock;
 import net.minecraft.world.level.block.BedBlock;
@@ -15,7 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Vanilla's bed, banner and shulker box block entities each list the blocks they may stand in, by name; ours in the
- * new colours are the same blocks in all but colour, so they may stand in them too.
+ * new colours are the same blocks in all but colour, so they may stand in them too. So with chests and trapped chests:
+ * each wood's own is vanilla's in all but its wood (wood/).
  */
 @Mixin(BlockEntityType.class)
 public abstract class BlockEntityTypeMixin {
@@ -26,7 +29,9 @@ public abstract class BlockEntityTypeMixin {
 			|| self == BlockEntityType.BANNER && state.getBlock() instanceof AbstractBannerBlock banner
 				&& NewColour.isNew(banner.getColor())
 			|| self == BlockEntityType.SHULKER_BOX && state.getBlock() instanceof ShulkerBoxBlock box
-				&& box.getColor() != null && NewColour.isNew(box.getColor()))
+				&& box.getColor() != null && NewColour.isNew(box.getColor())
+			|| self == BlockEntityType.CHEST && state.getBlock() instanceof WoodChestBlock
+			|| self == BlockEntityType.TRAPPED_CHEST && state.getBlock() instanceof WoodTrappedChestBlock)
 			cir.setReturnValue(true);
 	}
 }

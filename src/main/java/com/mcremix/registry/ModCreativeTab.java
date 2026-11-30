@@ -32,11 +32,12 @@ public class ModCreativeTab {
 	 * Everything this mod adds, but steel parts rusted past their first stage: steel stops there since 0.28.0, and they
 	 * are kept only so that worlds that have them still load. JEI builds its list from the creative tabs, so it leaves
 	 * them out too. The new colours' dyes and blocks are left out as well: they are in vanilla's tabs, among vanilla's
-	 * colours, instead (Colours.fillTabs).
+	 * colours, instead (Colours.fillTabs); so are the woods' chests and crafting tables, beside vanilla's
+	 * (ModWoodBlocks.fillTabs).
 	 */
 	public static boolean shown(Item item) {
 		return !(item instanceof BlockItem block && Weathering.pastLastStage(block.getBlock().defaultBlockState()))
-			&& !Colours.isColourItem(item);
+			&& !Colours.isColourItem(item) && !ModWoodBlocks.isWoodItem(item);
 	}
 
 	public static void register(IEventBus modBus) {

@@ -1,0 +1,25 @@
+{
+  "type": "mcremix:crafting_shaped_mixed_planks",
+  "category": "misc",
+  "group": "chest",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "type": "forge:difference",
+      "base": {
+        "tag": "minecraft:planks"
+      },
+      "subtracted": {
+        "tag": "mcremix:planks_with_own_chests"
+      }
+    }
+  },
+  "result": {
+    "item": "minecraft:chest"
+  },
+  "show_notification": true
+}

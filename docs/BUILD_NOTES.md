@@ -7539,3 +7539,111 @@ brass sheet, propeller and mechanism and vanilla's minecart, saddle, leather and
 
 Known gaps: the latex bucket is Forge's tinted bucket, as every fluid's is; the car's engine sounds were checked as
 files only, not by ear.
+
+## 101. Chests and crafting tables in every wood (0.67.0)
+
+Taran asked on 2026-11-30 at 17:09 UTC: "Can you add chests and crafting tables in every wood type?" None of the pack's
+mods (Create, Power Grid, Immersive Weathering, WWOO, Better Combat, Exploration Remix and its Tectonic, Lithostitched,
+Terrain Slabs, FTB Quests, JEI) adds woods or chests by wood, so "every wood" was read as vanilla's eleven, as the
+wooden parts have them (`WoodSpecies`), with vanilla's chest, trapped chest and crafting table as the oak ones. A card
+asked whether trapped chests and barrels should come in every wood too; Taran's answer (17:25 UTC): trapped chests too,
+barrels stay vanilla's. So there are 30 new blocks: a chest, a trapped chest and a crafting table for each of spruce,
+birch, jungle, acacia, dark oak, mangrove, cherry, bamboo, crimson and warped. Built as 0.64.0 on main at 0.62.1, merged
+with main at 0.63.0 (b5cd5a63), 0.65.0 (b40396f5) and 0.66.0 (5b4f6efe), whose versions landed first, to land as 0.67.0.
+
+**The blocks** (`ModWoodBlocks`, `wood/`). `WoodChestBlock` and `WoodTrappedChestBlock` are vanilla's `ChestBlock` and
+`TrappedChestBlock` with their wood; `WoodCraftingTableBlock` is vanilla's `CraftingTableBlock`. Each is as hard as
+vanilla's (2.5), sounds and shows on maps as its planks (`WoodSpecies.planks`, new), sits on a bass note block, is cut
+with an axe, and is lit by lava and burns in a furnace for 15 seconds as vanilla's are, but crimson and warped ones,
+like their planks, do neither. They are in vanilla's creative tabs beside vanilla's (`ModWoodBlocks.fillTabs`): tables
+after the crafting table and chests after the chest in Functional Blocks, and in Redstone Blocks chests after the chest
+and trapped chests after the trapped chest, as vanilla lists its own; not in this mod's tab.
+
+**Vanilla's block entity.** A wood's chest keeps vanilla's chest block entity (`BlockEntityType.CHEST`, or
+`TRAPPED_CHEST`), which `BlockEntityTypeMixin` lets stand in them, so everything that knows chests knows these: hoppers
+and Create's funnels (Forge's item handler, a double chest's 54 slots), comparators, Create's contraptions (in
+`create:chest_mounted_storage`), piglins (`guarded_by_piglins`), features (`features_cannot_replace`), other mods
+(`forge:chests/wooden`, `forge:chests/trapped`). Two chests join into a double chest only when they are the same block,
+as vanilla's code has it, so only with their own wood. A trapped chest gives a signal while it is open. Cats sit on a
+shut chest of any wood (`CatSitOnBlockGoalMixin`; not on a trapped one, as vanilla's). Broken, a chest keeps the name an
+anvil gave it. A wood's chest fits a tame donkey, mule or llama as vanilla's does: vanilla's animals and dispensers know
+only `Items.CHEST`, so from the hand the item does it (`WoodBlockItem.interactLivingEntity`, which
+`AbstractHorse.mobInteract` asks before it lets the player mount; vanilla's own `equipChest` through
+`AbstractChestedHorseInvoker`, its sound and all), not for an untamed or ridden one, and a dispenser has a behaviour for
+each wood's chest that fits it as vanilla's dispenser fits its own, or drops it with no animal in front
+(`ModWoodBlocks.setup`). The animal keeps only that it has a chest, so it gives back vanilla's.
+
+**Drawn as vanilla's.** Vanilla's chest renderer draws them (`ChestRendererMixin` hands it the wood's textures through
+Forge's `getMaterial`; at Christmas every chest is a present, as vanilla's are), and in the hand, in slots and on the
+ground `WoodChestItemRenderer` draws the chest's block entity as vanilla's item renderer draws its own (their item
+models take vanilla's `item/chest`, whose parent is `builtin/entity`: 1.20.1 has no `item/template_chest`, which first
+drew them as the magenta and black cube, so `gen_wood.py` now checks that every vanilla parent it names is in the game's
+jar). Their textures sit in `textures/entity/chest/` in this mod's namespace, which vanilla's chest atlas takes in from
+every namespace.
+
+**Made from their own planks.** Eight of a wood's planks make its chest and four its table (in the inventory's grid
+too), and its chest with a tripwire hook its trapped chest. Vanilla's `minecraft:chest` and `minecraft:crafting_table`
+recipes are written again as `mcremix:crafting_shaped_mixed_planks` (`MixedPlanksRecipe`): any planks, but not all of
+one wood that has its own (`mcremix:planks_with_own_chests`), so oak planks, planks of two woods or another mod's planks
+make vanilla's, and a grid never has two answers. Their key, which JEI and the recipe book show and fill the grid from,
+is the planks without a chest of their own (a `forge:difference`). The recipe book groups each kind (`chest`,
+`trapped_chest`, `crafting_table`), and learns a wood's chest and table once the player holds its planks and its trapped
+chest once they hold a tripwire hook. Whatever takes vanilla's chest takes any wood's (`mcremix:wooden_chests`: the
+hopper, chest minecart, shulker box, eight chest boats and the bamboo chest raft, written again from vanilla's), and
+whatever takes vanilla's crafting table any wood's table (`mcremix:crafting_tables`: Create's crafting blueprint and
+mechanical crafter); the rocket's cargo hold already took `forge:chests/wooden`. Getting any wood's crafting table is
+the game's first advancement (`story/root`, written again with the tag), and brings Create's crafting blueprint to the
+recipe book (`create:recipes/misc/crafting/appliances/crafting_blueprint`, written again so). A crafting table opens
+vanilla's crafting menu, which `CraftingMenuMixin` keeps open at a wood's table, in reach, as vanilla's does at its own,
+so JEI's "+" fills it as ever; JEI lists every wood's table as a crafting table.
+
+**The textures** (`tools/gen_wood.py`). Each is drawn from vanilla's own, in its wood:
+- A chest's wood is vanilla's chest moved into the wood's palette in OKLab: its lightness scaled by the ratio of the two
+  woods' planks' mean lightness, its chroma by the ratio of their chroma to the power 0.7 (orange acacia and yellow
+  bamboo would glare at full strength), its hue turned so oak's planks' lands on the wood's, and no lighter than 0.20,
+  eased in (`(L^6 + 0.2^6)^(1/6)`) so the darkest woods' bands keep their grain instead of going flat. The lock and the
+  black inside are vanilla's. So a chest stays as much darker than its planks as vanilla's is than oak's: the darkest 2%
+  of its pixels by luma are 0.43 to 0.61 of its mean (vanilla's 0.42), its spread 0.37 to 0.55 (vanilla's 0.39).
+- A trapped chest is its wood's chest with vanilla's trapped marks laid on as far as they differ from the plain one.
+- A crafting table's boards are the wood's own planks, pixel for pixel, wherever vanilla's are oak's; its frame, middle
+  leg and cap are moved as a chest's wood is, from their own hue, and its top all over, the corner brackets from oak's
+  hue and the disc from its own, redder one; the tools on it are vanilla's.
+- Double chests are drawn from vanilla's left and right halves the same way, so each half lines up as vanilla's do.
+  `gen_wood.py` reads the woods from `WoodSpecies.java` and writes the blockstates and models (a chest's are vanilla's,
+  its particles its planks), loot, recipes, recipe advancements, tags and names ("Spruce Chest", "Trapped Spruce Chest",
+  "Spruce Crafting Table").
+
+**Tests.** Eleven new GameTests in `WoodChestTests`: every wood has its three, of the right class, item, sound, map
+colour, hardness, fire, fuel, tool and tags, with vanilla's block entity; each wood's planks make its own and only its
+own, mixed or oak planks vanilla's, and every recipe that takes vanilla's chest or table takes a wood's (JEI shows
+vanilla's chest from oak planks, not spruce); two spruce chests join, a birch chest beside them and vanilla's beside
+that stay single, and the double spruce chest holds 54 stacks; a hopper fills a jungle double chest; a mangrove trapped
+chest opens and signals; a cherry crafting table opens vanilla's menu, crafts a cherry chest from eight cherry planks in
+it, and closes from 28 blocks off or once the table is gone; a named jungle chest keeps what it holds through a reload
+and its name when broken, and a crimson table leaves itself; cats sit on dark oak and vanilla chests and not on a dark
+oak trapped chest or table; any wood's crafting table meets the first advancement's criterion and the blueprint's; a
+spruce chest fits a tame donkey from the hand (one used, the player not mounted), not an untamed mule, a birch trapped
+chest no llama, and a dispenser fits an acacia chest to the tame llama in front of it and drops one with nothing in
+front; and the creative tabs list each wood's in its place after vanilla's, and the mod's own tab none.
+
+**Review.** One round over the whole change found two things to fix: chest items drew as the missing model in the hand
+(their parent, `item/template_chest`, is not in 1.20.1; also seen in the dev client and fixed first), and a wood's chest
+could not go on a donkey, mule or llama, by hand or dispenser (fixed as above). Two small ones were fixed too: Create's
+blueprint came to the recipe book only for vanilla's table, and the chests were missing from Redstone Blocks. Its check
+of the mixins' refmap (every target maps to its SRG name), of client-only code on a dedicated server, of the recipe's
+network sync and of every file's JSON found nothing.
+
+**Results.** On the final tree, 694 of 694 GameTests plain, 701 of 701 with `-Pcompanions` and 694 of 694 with
+`-Pquests` (173 quests); before the review fixes and merged with main at 0.65.0, 692, 699 and 692. `gen_assets.py` on
+the merged tree changes nothing.
+
+**Checked in game.** A dev server driven over RCON and a client joined to it, 1280x720, before the review fixes: a
+stepped stand of every wood's crafting table, chest and trapped chest beside vanilla's, and double chests of each wood,
+all drawn in their woods with vanilla's lock and trapped marks; the items in the hotbar and the hand drawn as their
+chests (after the item model fix; before it, the missing model); a spruce chest opened its menu and its lid swung open
+and shut. The client logged no model or texture error after the fix and no block entity "invalid for ticking". Pictures
+in `builds/screenshots/0.67.0`.
+
+**Known gaps.** A chest fitted to an animal comes back as vanilla's. With Flywheel's Vanillin add-on (not in the pack),
+which draws vanilla's chests itself, a wood's chest would likely be drawn as oak's. The fitting to animals and the
+Redstone tab were checked by GameTests, not in the dev client.
