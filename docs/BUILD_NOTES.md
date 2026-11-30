@@ -7685,8 +7685,9 @@ random per block from a blockstate list. Measured as for 0.65.0 (darkest 2% of p
 mean): gold 0.80 and 0.11, purple 0.79 and 0.12, blue 0.78 and 0.12; plain titanium 0.76 and 0.13; vanilla's exposed
 copper 0.78 and 0.11.
 
-**Checked**: 685 of 685 GameTests plain, 692 of 692 with `-Pcompanions` and 685 of 685 with `-Pquests` (173
-quests): 0.66.0's 683, with `MetalBlockWeatheringTests` at five where 0.65.0 had three.
+**Checked**: on the merged tree, 696 of 696 GameTests plain, 703 of 703 with `-Pcompanions` and 696 of 696 with
+`-Pquests` (173 quests): 0.67.0's 694, with `MetalBlockWeatheringTests` at five where 0.65.0 had three. On main at
+0.66.0, before the merge, 685 of 685, 692 of 692 and 685 of 685.
 - `titaniumBlocksTintWithHeatNotRain`: titanium beside water and over a lit campfire feels Cold and Warm and stays
   plain through 600 random ticks; over lava it turns gold, over a coal-fed blaze burner purple, and over a blaze-cake
   one or beside spilled molten iron blue, a stage a tick and no deeper than its heat; blue no longer ticks, and a gold
