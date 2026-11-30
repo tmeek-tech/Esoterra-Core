@@ -8241,9 +8241,9 @@ layer, the Basalt Galleries (its old 288-row bottom layer was split in its 0.5 i
 y -641 down to the bedrock at -784, 144 rows. Their bottom two thirds are the 96 rows from -784 up to -689, so in a
 world that reaches them ilmenite now lies at y -689 or lower and nowhere else in the overworld: the Galleries' floors,
 the high ground over them and the walls between the halls, all of which the lava's flood covers every 20 minutes.
-Built on 0.69.2 (95cddff7, the pop-up thread's), then merged with 0.70.0 (ac7f65ea, the multiblocks thread's, which is
-the shared source) and with main at 0.69.3 (fb0f980f, the argon tubes, which took the number this was to have and was
-not on the share). Exploration Remix needs no change: it makes no ilmenite of its own.
+Built on 0.69.2 (95cddff7), then merged with 0.70.0 and main's 0.69.3 (main ca80fb72) and with 0.71.0 (main
+1df4608d, which is the shared source), all of which landed first. Exploration Remix needs no change: it makes no
+ilmenite of its own.
 
 **Where ilmenite came from** (sections 56 and 82). Two formations of mcremix's ore bodies: seams in the deepslate and
 tuff at y -60 to -16 under every biome (`Formation.ILMENITE`), and with Exploration Remix thicker seams through the
@@ -8269,17 +8269,19 @@ gold, copper, iron and diamonds. The moon's beds are the moon's.
 
 **What says so.** Ilmenite's tooltip: "Black titanium ore, in seams low in the _Basalt Galleries_, from y -689 down
 (deep in the _deepslate_ without them)". The Black Sand quest's text (its key, title and task unchanged, so it keeps
-its id; book `fba1076375d1103e`), with a few words on the lava's tide. DESIGN.md's titanium chain, real ores list,
+its id; book `ed39558ee035a4aa` with 0.71.0's quests), with a few words on the lava's tide. DESIGN.md's titanium chain, real ores list,
 deeper-is-richer and Exploration Remix entries and a section of its own, and the README's titanium paragraph.
 `tools/gen_ores.py` and `tools/gen_quests.py` carry the new text; both run on the tree changed nothing more.
 
-**Tests.** New `OreTests.ilmeniteLiesOnlyInTheGalleriesBottomTwoThirds`: the Galleries are y -641 to -784 and the
-line is -689; the deepslate's seams are drawn in the flat test world (bottom -64) and not in a world reaching -784,
-the Galleries' seams the other way round, and magnetite, coal, the Wasteland's gold and the deep native copper are
-still drawn in a deep world; no vanilla ore is turned into ilmenite; every formation that can make ilmenite and is
-drawn in a deep world is `ILMENITE_DEEP`, with its ceiling at -689; over 256 cells its bodies are in at least a third,
-each lies wholly at -689 or lower and is drawn no higher, and they hold ilmenite. `titaniumComesOnlyFromMinedIlmenite`
-keeps its check of the deepslate's seams, now for a world without the deep layers.
+**Tests.** New `OreTests.ilmeniteLiesOnlyInTheGalleriesBottomTwoThirds`: the Galleries are y -641 to -784 and the line
+is -689; the deepslate's seams are drawn in the flat test world (bottom -64) and not in a world reaching -784, the
+Galleries' seams the other way round, and magnetite, coal, the Wasteland's gold and the deep native copper are still
+drawn in a deep world; no vanilla ore is turned into ilmenite; every formation that can make ilmenite and is drawn in a
+deep world is `ILMENITE_DEEP`, with its ceiling at -689; over 256 cells its bodies are in at least a third, each lies
+wholly at -689 or lower and is drawn no higher, and they hold ilmenite. `titaniumComesOnlyFromMinedIlmenite` keeps its
+check of the deepslate's seams, now for a world without the deep layers. On the final tree, merged with 0.71.0: 711 of
+711 GameTests plain, 718 of 718 with `-Pcompanions` and 711 of 711 with `-Pquests` (174 quests); merged with 0.69.3 and
+0.70.0 only, 705, 712 and 705; on 0.69.2, 700, 707 and 700.
 
 **Counted on a dev server.** `./gradlew runServer -Pcompanions -PexplorationRemix=<jar>`, with Exploration Remix 0.29.0
 (its main, 695fbe61, as a dev jar zipped from its build as in section 56) and RCON on, a new world on seed 20261130:

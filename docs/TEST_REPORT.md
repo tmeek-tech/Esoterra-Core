@@ -6,27 +6,27 @@ Newest first: [0.71.1](#0711-ilmenite-only-in-the-bottom-two-thirds-of-the-basal
 
 ## 0.71.1: Ilmenite only in the bottom two thirds of the Basalt Galleries
 
-This covers section 109 of [BUILD_NOTES.md](BUILD_NOTES.md): Taran asked "Can you keep Ilmenite from generating above
+This covers section 110 of [BUILD_NOTES.md](BUILD_NOTES.md): Taran asked "Can you keep Ilmenite from generating above
 the lower two thirds of the lower Basalt Galleries with the Exploration Remix mod?" In a world that reaches the
 Galleries (y -641 to -784) ilmenite now lies at y -689 or lower only; the deepslate's seams stay only in a world without
-the deep layers. Built on 0.69.2 (95cddff7), merged with 0.70.0 (ac7f65ea), which is the shared source, and with main
-at 0.69.3 (fb0f980f). Tested on 2026-11-30 against the same versions as 0.46.1, and with Exploration Remix 0.29.0 on a
-dev server.
+the deep layers. Built on 0.69.2 (95cddff7), merged with 0.70.0 and 0.69.3 (main ca80fb72) and with 0.71.0 (main
+1df4608d), which is the shared source. Tested on 2026-11-30 against the same versions as 0.46.1, and with Exploration
+Remix 0.29.0 on a dev server.
 
-**Result:** 0.69.3 built with no errors and passed every GameTest in a fresh test world: 700 of 700 plain, 707 of 707
-with `-Pcompanions` and 700 of 700 with `-Pquests`, where FTB Quests loaded 173 quests (and 700 of 700 plain on 0.69.1
-first). On a dev server with Exploration Remix, 512 chunks held 1,189 ilmenite ore blocks, every one at y -704 or lower,
-and none from y -699 up. Not checked: the jar on a real Forge server.
+**Result:** 0.71.1 built with no errors and passed every GameTest in a fresh test world: 711 of 711 plain, 718 of 718
+with `-Pcompanions` and 711 of 711 with `-Pquests`, where FTB Quests loaded 174 quests. On a dev server with Exploration
+Remix, 512 chunks held 1,189 ilmenite ore blocks, every one at y -704 or lower, and none from y -699 up. Not checked: the
+jar on a real Forge server.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.69.3.jar`, 11,183,541 bytes, SHA-256 `1c7df4d0…ddb151d3`; `builds/mcremix-1.20.1-0.69.3.zip` holds the same jar. Its `mods.toml` says 0.69.3, its `en_us.json` has the new ilmenite tooltip, and its quest book is `fba1076375d1103e` |
-| Generators | Pass | `tools/gen_ores.py` and `tools/gen_quests.py` run on the tree: nothing changed beyond the tooltip and the Black Sand quest (book `fba1076375d1103e`) |
+| Build | Pass | `./gradlew build` on the final tree: `mcremix-1.20.1-0.71.1.jar`, 11,195,490 bytes, SHA-256 `4a94cdda…5b25fde8`; `builds/mcremix-1.20.1-0.71.1.zip` holds the same jar. Its `mods.toml` says 0.71.1, its `en_us.json` has the new ilmenite tooltip, its quest book is `ed39558ee035a4aa`, and it has no GameTest class |
+| Generators | Pass | `tools/gen_ores.py` and `tools/gen_quests.py` run on the final tree: nothing changed beyond the tooltip and the Black Sand quest (19 chapters, 174 quests, book `ed39558ee035a4aa`) |
 | Where ilmenite is planned | Pass | `ilmeniteLiesOnlyInTheGalleriesBottomTwoThirds`: the line is y -689; the deepslate's seams are drawn in the flat test world and left out of a world reaching -784, the Galleries' seams the other way round; no other formation and no vanilla ore makes ilmenite in a deep world; over 256 cells the Galleries' bodies are in at least a third, each wholly at -689 or lower and drawn no higher, holding ilmenite. `titaniumComesOnlyFromMinedIlmenite` passes as before |
 | Where ilmenite is generated | Pass | Dev server, seed 20261130, Exploration Remix 0.29.0 (695fbe61) and the `-Pcompanions` mods: two areas of 16 by 16 chunks round two planned bodies, every block of `#mcremix:ores/ilmenite` filled with glass band by band over RCON. y -784 to -700: 1,189 (780 and 409); y -699 to -689: 0; the Galleries' top third, the Wasteland, the layers above, the deepslate and y 1 to 319: 0. The glass lay at y -763 to -740 and -719 to -704 |
-| GameTests, plain | Pass | 700 of 700 on 0.69.1, then 700 of 700 on 0.69.2 |
-| GameTests, with companions | Pass | 707 of 707 |
-| GameTests, with FTB Quests | Pass | 700 of 700 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 173 quests, 0 reward tables" |
+| GameTests, plain | Pass | 711 of 711 on the final tree; 700 of 700 on 0.69.2, and 705 of 705 merged with 0.69.3 and 0.70.0 |
+| GameTests, with companions | Pass | 718 of 718 on the final tree; 707 of 707 on 0.69.2, and 712 of 712 merged with 0.69.3 and 0.70.0 |
+| GameTests, with FTB Quests | Pass | 711 of 711 with `-Pquests` on the final tree: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables"; 700 of 700 on 0.69.2, and 705 of 705 merged with 0.69.3 and 0.70.0 |
 | Not checked | — | The jar on a real Forge server; a dev client (the change is worldgen only, counted on the server) |
 
 ## 0.71.0: Synthetic rubber from ethanol, and butadiene from cracking
