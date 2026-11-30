@@ -547,15 +547,13 @@ public class RocketTests {
 			RocketStack stack = RocketStack.of(h.getLevel(), h.absolutePos(PAD));
 			h.assertTrue(kinds(stack).equals(List.of(Kind.ENGINE, Kind.KEROSENE_TANK)) && stack.pad != null,
 				"they should stack: " + kinds(stack));
-			// a block where a tank would go keeps it out, and is named
+			// a block where a tank would go keeps it out, without a word
 			h.setBlock(p(8, 8, 8), Blocks.STONE.defaultBlockState());
 			GT.click(h, player, p(7, 6, 7), Direction.UP, 1, new ItemStack(oxygenTank()));
 			h.assertBlockNotPresent(oxygenTank(), p(6, 7, 6));
 			h.assertBlockNotPresent(oxygenTank(), p(7, 7, 7));
 			h.assertTrue(player.getMainHandItem().getCount() == 1, "a tank that didn't go down shouldn't be used up");
-			h.assertTrue(actionBar(player).stream().anyMatch(m -> m.startsWith("[mcremix.rocket.no_room]")
-				&& m.contains(at(h.absolutePos(p(8, 8, 8))))), "it should say what is in the way: "
-					+ actionBar(player));
+			h.assertTrue(actionBar(player).isEmpty(), "it should say nothing: " + actionBar(player));
 			h.succeed();
 		});
 	}

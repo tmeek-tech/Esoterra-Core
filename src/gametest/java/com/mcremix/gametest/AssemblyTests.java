@@ -53,7 +53,7 @@ public class AssemblyTests {
 
 	// ------------------------------------------------------------------------------------------------ helpers
 
-	/** Lays the blocks a multiblock at {@code origin} is built of, as a player builds it, but for the parts in {@code skip}. */
+	/** Lays a multiblock's blocks at {@code origin} as a player builds it, but for the parts in {@code skip}. */
 	static void lay(GameTestHelper h, Blueprint blueprint, BlockPos origin, Direction facing, int... skip) {
 		blueprint.lay(h.getLevel(), h.absolutePos(origin), facing, skip);
 	}

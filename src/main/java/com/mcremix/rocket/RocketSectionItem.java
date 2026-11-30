@@ -2,10 +2,8 @@ package com.mcremix.rocket;
 
 import java.util.List;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -62,12 +60,9 @@ public class RocketSectionItem extends BlockItem {
 			boolean free = level.isInWorldBounds(at) && there.canBeReplaced(context)
 				&& level.isUnobstructed(block.partState(part, facing), at, player == null ? CollisionContext.empty()
 					: CollisionContext.of(player));
-			if (!free) {
-				if (player != null && !level.isClientSide)
-					player.displayClientMessage(Component.translatable("mcremix.rocket.no_room",
-						at.getX() + " " + at.getY() + " " + at.getZ()).withStyle(ChatFormatting.GOLD), true);
+			// silently, as every placing refusal is since Taran's card of 2026-11-30 (0.69.2)
+			if (!free)
 				return InteractionResult.FAIL;
-			}
 		}
 		if (!level.isClientSide) {
 			ItemStack stack = context.getItemInHand();

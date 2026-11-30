@@ -5344,7 +5344,6 @@
   "mcremix.rocket.problem.spare_hydrogen_in_stage": "Stage %2$s: %1$s mB of liquid hydrogen won't burn, not enough liquid oxygen for it",
   "mcremix.rocket.problem.spare_oxygen_hydrogen_in_stage": "Stage %2$s: %1$s mB of liquid oxygen won't burn, not enough liquid hydrogen for it",
   "mcremix.rocket.problem.one_way": "Not enough fuel left for the trip home",
-  "mcremix.rocket.no_room": "No room for it: %s is in the way",
   "mcremix.rocket.full": "Every seat is taken",
   "mcremix.rocket.held": "Launch held",
   "mcremix.rocket.aborted": "Launch aborted: %s",

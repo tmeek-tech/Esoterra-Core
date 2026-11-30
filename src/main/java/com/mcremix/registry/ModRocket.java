@@ -47,8 +47,7 @@ import net.minecraftforge.registries.RegistryObject;
 /**
  * The rocket (0.46.0, the rocket-and-moon design; stacked sections since 0.47.0): its launch pad (formed from ordinary
  * blocks since 0.70.0) and sections, the contraption type it flies as, the entity that flies it and the seats in its
- * nose. Models, textures, recipes and text
- * come from tools/gen_rocket.py.
+ * nose. Models, textures, recipes and text come from tools/gen_rocket.py.
  */
 public class ModRocket {
 	private static final DeferredRegister<ContraptionType> CONTRAPTION_TYPES = DeferredRegister

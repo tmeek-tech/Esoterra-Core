@@ -275,7 +275,7 @@ public class BlastFurnaceTests {
 		lay(h, Kind.HEARTH, east, Direction.EAST, 0);
 		TestPlayer elsewhere = GT.player(h, p(14, 2, 2));
 		elsewhere.setYRot(90);
-		AssemblyTests.place(h, elsewhere, east, Blocks.BRICKS);
+		AssemblyTests.place(h, elsewhere, east.offset(BlastFurnaceSection.offset(0, Direction.EAST)), Blocks.BRICKS);
 		TestPlayer west = GT.player(h, p(9, 2, 5));
 		west.setYRot(90);
 		h.startSequence()
@@ -291,8 +291,10 @@ public class BlastFurnaceTests {
 			.thenExecuteAfter(1, () -> {
 				assertWhole(h, Kind.BOSH, origin.above(2), Direction.NORTH);
 				// the ring's last casing and the top's last pipe, by one looking west: each faces north, as the hearth
-				AssemblyTests.place(h, west, origin.above(3), ModBlocks.STEEL_CASING.get());
-				AssemblyTests.place(h, west, origin.above(4), AssemblyTests.steelPipe());
+				AssemblyTests.place(h, west, origin.above(3).offset(BlastFurnaceSection.offset(0, Direction.EAST)),
+					ModBlocks.STEEL_CASING.get());
+				AssemblyTests.place(h, west, origin.above(4).offset(BlastFurnaceSection.offset(0, Direction.WEST)),
+					AssemblyTests.steelPipe());
 			})
 			.thenExecuteAfter(1, () -> {
 				assertWhole(h, Kind.STACK, origin.above(3), Direction.NORTH);

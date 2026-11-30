@@ -773,7 +773,6 @@ def lang():
         'mcremix.rocket.problem.spare_oxygen_hydrogen_in_stage': (
             "Stage %2$s: %1$s mB of liquid oxygen won't burn, not enough liquid hydrogen for it"),
         'mcremix.rocket.problem.one_way': 'Not enough fuel left for the trip home',
-        'mcremix.rocket.no_room': 'No room for it: %s is in the way',
         'mcremix.rocket.full': 'Every seat is taken',
         'mcremix.rocket.held': 'Launch held',
         'mcremix.rocket.aborted': 'Launch aborted: %s',
@@ -795,4 +794,9 @@ def lang():
         'mcremix.rocket.hud.keys': 'W/S: throttle',
         'mcremix.rocket.hud.computer': 'Flight computer',
     }
-    D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))
+
+    def update(obj):
+        # a section with no room to go down says nothing since 0.70.0, as every placing refusal is (Taran's card)
+        obj.pop('mcremix.rocket.no_room', None)
+        obj.update(text)
+    D.merge_json(G.asset('lang', 'en_us.json'), update)

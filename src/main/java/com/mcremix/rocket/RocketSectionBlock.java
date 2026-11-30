@@ -46,9 +46,9 @@ import net.minecraftforge.fluids.FluidUtil;
 /**
  * A rocket section's blocks (0.47.0): the parts of one section three blocks across, placed and broken whole
  * ({@link RocketSectionItem}); but for the launch pad's, which since 0.70.0 form from what it is built of and come
- * apart into it ({@link RocketSection#PAD}). Its core draws the whole section and holds what it holds; the other parts draw nothing,
- * let light through and pass on whatever is asked of them to the core or to the rocket ({@link RocketPartBlockEntity}).
- * Breaking any part breaks the section, which drops as one item.
+ * apart into it ({@link RocketSection#PAD}). Its core draws the whole section and holds what it holds; the other
+ * parts draw nothing, let light through and pass on whatever is asked of them to the core or to the rocket
+ * ({@link RocketPartBlockEntity}). Breaking any part breaks the section, which drops as one item.
  */
 public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extends Block implements IBE<T>, IWrenchable {
 	public static final IntegerProperty PART_9 = IntegerProperty.create("part", 0, 8);

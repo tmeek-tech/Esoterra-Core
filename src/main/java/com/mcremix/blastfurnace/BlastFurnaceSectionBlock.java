@@ -49,8 +49,9 @@ import net.minecraftforge.common.ToolActions;
  * A blast furnace section's blocks (0.53.0): the parts of one section three blocks across, built block by block since
  * 0.63.0, from bricks, steel casing, steel pipes and the like since 0.70.0 ({@link BlastFurnaceSection#blueprint});
  * taking one away turns the rest back into what they were built from. The middle of each layer draws that layer (the
- * hearth's front and left too, for its runner and slag notch, which reach out past it); the rest draw nothing. Every part has the same
- * block entity, which hands on to the hearth's core whatever is asked of it ({@link BlastFurnaceBlockEntity}).
+ * hearth's front and left too, for its runner and slag notch, which reach out past it); the rest draw nothing. Every
+ * part has the same block entity, which hands on to the hearth's core whatever is asked of it
+ * ({@link BlastFurnaceBlockEntity}).
  * <p>
  * Flint and steel or a fire charge on any of it lights the furnace, a shovel puts it out; ore, coke and flux in the
  * hand go in at its top, and an empty hand takes slag from its hearth.
