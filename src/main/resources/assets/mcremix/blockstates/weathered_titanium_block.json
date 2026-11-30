@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "mcremix:block/weathered_titanium_block"
-    }
+    "": [
+      {
+        "model": "mcremix:block/weathered_titanium_block"
+      },
+      {
+        "model": "mcremix:block/weathered_titanium_block_1"
+      },
+      {
+        "model": "mcremix:block/weathered_titanium_block_2"
+      },
+      {
+        "model": "mcremix:block/weathered_titanium_block_3"
+      }
+    ]
   }
 }
