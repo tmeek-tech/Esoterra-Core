@@ -292,8 +292,9 @@ public class OilScenes {
 	}
 
 	/**
-	 * Naphtha and steam piped into a Steel Furnace's two sides, then (0.55.0) the steam taken away and alumina laid in its
-	 * chamber, to reform the naphtha into gasoline: steel_furnace/cracking.
+	 * Naphtha and steam piped into a Steel Furnace's two sides, giving off a little butadiene with its ethylene and fuel
+	 * gas (0.71.0), then (0.55.0) the steam taken away and alumina laid in its chamber, to reform the naphtha into
+	 * gasoline: steel_furnace/cracking.
 	 */
 	public static void cracking(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
@@ -333,7 +334,7 @@ public class OilScenes {
 		scene.idle(15);
 		scene.overlay().showText(110)
 			.attachKeyFrame()
-			.text("Out come ethylene and fuel gas, for pipes to draw off")
+			.text("Out come ethylene and fuel gas for pipes to draw off, and a little butadiene. Left in the furnace, that burns off at the chimney")
 			.pointAt(util.vector().topOf(util.grid().at(2, 2, 2)))
 			.placeNearTarget();
 		scene.idle(120);

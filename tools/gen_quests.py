@@ -109,9 +109,11 @@ class Chapter:
 		self.quests = []
 		CHAPTERS.append(self)
 
-	def q(self, key, x, y, title, subtitle, desc, tasks, deps=(), icon=None, shape=None, size=None, optional=False):
+	def q(self, key, x, y, title, subtitle, desc, tasks, deps=(), icon=None, shape=None, size=None, optional=False,
+			any_dep=False):
+		"""A quest; with any_dep, any one of its dependencies done opens it (two ways to the same thing, 0.71.0)."""
 		self.quests.append(dict(key=key, x=x, y=y, title=title, subtitle=subtitle, desc=desc, tasks=tasks,
-			deps=list(deps), icon=icon, shape=shape, size=size, optional=optional))
+			deps=list(deps), icon=icon, shape=shape, size=size, optional=optional, any_dep=any_dep))
 
 
 MILESTONE = dict(shape='hexagon', size=1.5)
@@ -831,7 +833,7 @@ c.q('engine', 2, 0, 'The Diesel Engine', 'Crank it to start', [
 ], [item('mcremix:diesel_engine')], deps=['cuts'], **MILESTONE)
 c.q('cracking', 2, -1, 'Cracking Naphtha', 'More ethylene', [
 	"Naphtha and pressurised steam crack in a Steel Furnace at {Searing} into ethylene and fuel gas, and fuel "
-	"gas burns {Blazing}.",
+	"gas burns {Blazing}. A little butadiene comes off too, for synthetic rubber.",
 ], [check()], deps=['cuts', 'steel_furnace:steam', 'steel_furnace:flow'], icon='mcremix:naphtha_bucket',
 	optional=True)
 c.q('reforming', 3, -1, 'Reforming Naphtha', 'Gasoline over alumina', [
@@ -1121,10 +1123,19 @@ c.q('tap', 0, 0, 'Tree Tap', 'Jungle trees bleed', [
 	"A millibucket a second, so tap a grove, not a tree.",
 	"@Ponder: the tree tap.",
 ], [item('mcremix:latex_bucket')])
+# synthetic rubber (0.71.0): the tree tap or the chemistry opens Rubber, whichever comes first
+c.q('synthetic', 0, 1, 'Synthetic Rubber', 'No jungle required', [
+	"Ethanol over a Zinc Catalyst, zinc oxide pressed with alumina, comes off a {Hot} Steel Furnace or hot tube as "
+	"butadiene. Over plain alumina it'd be ethylene: the catalyst picks the job. Cracking naphtha gives off a little "
+	"too.",
+	"A Pressurizer squeezes butadiene with a touch of molten sodium into polybutadiene. That's Buna: BUtadiene and "
+	"NAtrium, sodium's old name.",
+	"@Ponder: polybutadiene.",
+], [item('mcremix:polybutadiene')], deps=['steel_furnace:polyethylene', 'titanium:sodium'])
 c.q('rubber', 1, 0, 'Rubber', 'Set, then cured', [
 	"A splash of vinegar sets latex into raw rubber: soft, sticky and no good on a wheel yet. Mixed hot with "
-	"sulfur, it cures tough and springy.",
-], [item('mcremix:rubber')], deps=['tap', 'glass_lab:spirit_cuts', 'dyes:sulfur'])
+	"sulfur, it cures tough and springy. Polybutadiene cures the same way.",
+], [item('mcremix:rubber')], deps=['tap', 'synthetic'], any_dep=True)
 c.q('wheel', 2, -1, 'Wheels', 'Tyres on steel rims', [
 	"Rubber pressed hot round a steel bead makes a tyre, and a tyre on a steel rim makes a wheel. A car takes "
 	"four.",
@@ -1269,6 +1280,8 @@ def build():
 				out['size'] = float(q['size'])
 			if q['optional']:
 				out['optional'] = True
+			if q['any_dep']:
+				out['dependency_requirement'] = 'one_completed'
 			quests.append(out)
 		chapter = {
 			'id': make_id('chapter', ch.key), 'filename': ch.key, 'title': ch.title, 'subtitle': [ch.subtitle],

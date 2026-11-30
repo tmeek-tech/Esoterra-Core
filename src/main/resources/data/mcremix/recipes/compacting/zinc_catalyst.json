@@ -1,0 +1,26 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "mcremix:zinc_oxide"
+    },
+    {
+      "item": "mcremix:zinc_oxide"
+    },
+    {
+      "item": "mcremix:zinc_oxide"
+    },
+    {
+      "item": "mcremix:zinc_oxide"
+    },
+    {
+      "item": "mcremix:alumina"
+    }
+  ],
+  "results": [
+    {
+      "item": "mcremix:zinc_catalyst",
+      "count": 2
+    }
+  ]
+}
