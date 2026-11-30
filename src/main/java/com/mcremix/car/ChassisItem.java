@@ -6,7 +6,6 @@ import org.joml.Vector3d;
 import com.mcremix.car.physics.CarSpec;
 
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -20,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The off-roader's chassis (0.48.0): used on the top of a block, it is set down there, pointing the way its placer
- * faces, if there is room for the whole car.
+ * faces, if there is room for the whole car. Without room it just isn't, with no pop-up (Taran asked for none).
  */
 public class ChassisItem extends Item {
 	public ChassisItem(Properties properties) {
@@ -35,11 +34,8 @@ public class ChassisItem extends Item {
 		Player player = context.getPlayer();
 		Vec3 at = context.getClickLocation();
 		float yaw = player == null ? context.getHorizontalDirection().toYRot() : player.getYRot();
-		if (!roomFor(level, at, yaw)) {
-			if (player != null && !level.isClientSide)
-				player.displayClientMessage(Component.translatable("mcremix.offroader.no_room"), true);
+		if (!roomFor(level, at, yaw))
 			return InteractionResult.FAIL;
-		}
 		if (!level.isClientSide) {
 			OffRoader car = OffRoader.place(level, at.x, at.y, at.z, yaw);
 			level.addFreshEntity(car);

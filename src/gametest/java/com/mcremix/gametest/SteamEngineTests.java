@@ -244,7 +244,7 @@ public class SteamEngineTests {
 		});
 	}
 
-	/** Put against a tank of another metal, an engine is refused and says which boiler it goes on. */
+	/** Put against a tank of another metal, an engine is refused, with no pop-up (Taran asked for none). */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void anEngineGoesOnlyAgainstItsOwnMetalsTank(GameTestHelper h) {
 		BlockPos brass = p(4, 2, 4), copper = p(10, 2, 4);
@@ -257,11 +257,7 @@ public class SteamEngineTests {
 		h.assertTrue(h.getBlockState(brass.east()).isAir(), "Create's engine should not go on a brass tank");
 		GT.click(h, player, copper, Direction.EAST, .5, new ItemStack(engine(FluidPartMaterial.BRASS)));
 		h.assertTrue(h.getBlockState(copper.east()).isAir(), "a brass engine should not go on Create's tank");
-		String said = Keys.of(player.actionBar);
-		h.assertTrue(said.equals("[mcremix.steam_engine.fits][block.mcremix.iron_steam_engine][block.mcremix.iron_fluid_tank]"
-				+ "[mcremix.steam_engine.fits][block.create.steam_engine][block.create.fluid_tank]"
-				+ "[mcremix.steam_engine.fits][block.mcremix.brass_steam_engine][block.mcremix.brass_fluid_tank]"),
-			"each should say which boiler it goes on, not " + said);
+		h.assertTrue(player.actionBar.isEmpty(), "none should say anything, said " + Keys.of(player.actionBar));
 
 		GT.click(h, player, brass, Direction.EAST, .5, new ItemStack(engine(FluidPartMaterial.BRASS)));
 		GT.assertIs(h, brass.east(), engine(FluidPartMaterial.BRASS));

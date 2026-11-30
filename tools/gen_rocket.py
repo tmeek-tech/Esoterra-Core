@@ -617,7 +617,6 @@ def lang():
         'biome.mcremix.lunar_mare': 'Lunar Mare',
         'death.attack.mcremix.vacuum': '%1$s ran out of air',
         'death.attack.mcremix.vacuum.player': '%1$s ran out of air while fighting %2$s',
-        'mcremix.moon.no_fire': 'Nothing burns without air',
         # helium-3 and the fusion heater (0.54.0)
         'fluid.mcremix.helium_3': 'Helium-3',
         'block.mcremix.helium_3': 'Helium-3',

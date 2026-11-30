@@ -7880,6 +7880,68 @@ Steel Furnace with nothing to burn, a blast furnace with no hearth, air or coke,
 fire on the moon; a rocket's launch problems, full seats and legs short of sheets to mend them. Status lines (the
 off-roader's fuel, a rocket staging and landing) are another kind.
 
+## 106. No pop-up when placing or lighting is refused (0.69.2)
+
+Section 105 listed the other action-bar lines that say why something won't go, and asked Taran whether any should go
+too. Taran's answer on 2026-11-30 at 21:03 UTC was "All placing and lighting ones": every placing and lighting pop-up
+on the list goes; the off-roader's and the rocket's lines stay. Built on 0.69.1 (main 64879001). As in section 105,
+every rule stays as it was: only the text above the hotbar goes, with its lang keys.
+
+**Placing.**
+- A bracket with nothing solid to bolt to (`Brackets.placeStanding`, `Brackets.useOn`) goes on nowhere and fits
+  nothing, without "Nothing solid beside it to bolt a bracket to".
+- A steam engine against another metal's tank is refused, without "%s goes only on %s boilers": `SteamEngines.refuse`
+  and `boilerFor` are gone, and so is the mixin method that called them (`SteamEngineBlockMixin.mcremix$sayWhichTank`).
+- A vat mixer used on a vat of another metal (`VatMixerBlock`) goes on nowhere, without "%s only fits %s" and the four
+  vat names it filled in.
+- The off-roader's chassis (`ChassisItem`) goes down only where the whole car fits, without "Not enough room for the
+  whole car here".
+- A multiblock core used with an empty hand (`SectionCoreBlock.use`) forms its multiblock if nothing is missing and
+  nothing stands in the way, and otherwise does nothing: no "Needs ..." list and no "clear the space". Goggles still
+  list what it needs and how many cells are blocked (`SectionCoreBlockEntity`), and its ghosts still show where.
+  `mcremix.assembly.count` and `.blocked` stay for goggles and JEI; `.needs` and `.clear`, now unused, stay for the
+  multiblocks thread's 0.70.0, which uses them again.
+- Vanilla's cracked furnace, smoker and blast furnace (`FurnaceLockout`) stay shut with their cold puff of ash, without
+  "This furnace is cracked and cold for good..." or, for a villager's workstation, "It cannot cook any more...".
+
+**Lighting.**
+- Flint and steel or a fire charge on a Furnace, kiln or Steel Furnace with nothing to burn (`KilnBlock`) makes its
+  sound and doesn't catch, without "There is no fuel in it to catch" or "pipe fuel in from underneath first".
+- Solid fuel held to a Steel Furnace stays in hand, without "A Steel Furnace only burns fuel piped in from underneath".
+  It wasn't on the list, but it is the same furnace's refusal, so it went with the rest.
+- A blast furnace section with no furnace under it (`BlastFurnaceSectionBlock`) takes neither a lighter nor, at a top,
+  ore, fuel or flux, without "This needs a hearth under it". A whole furnace that won't catch (a stack not built right,
+  no air or no coke) and a hot blast stove with no air or no gas (`HotBlastStoveBlock`) stay out without saying why;
+  `light()` on each still returns the reason, which the tests read, and the furnace's goggles still show a stack's
+  problem (or, on a lone section, that it has no hearth), so those keys stay.
+- On the moon (`MoonRules`) flint and steel and fire charges still do nothing and no flame can be set, without
+  "Nothing burns without air".
+
+Kept, as the card said: the off-roader's lines (no engine, a missing wheel, an empty tank, the wrong fuel, a diesel
+that won't fit, a body in the way, no seat, a full tank, and its fuel gauge) and every rocket line (launch problems,
+full seats, legs short of sheets to mend them, staging and landing), and vanilla's reworded tutorial toast.
+
+Lang keys gone from `en_us.json` and the generators that write them (`tools/gen_assets.py`, `gen_car.py`,
+`gen_blast_furnace.py`, `gen_rocket.py`): `mcremix.bracket.nothing_to_bolt_to`, `mcremix.steam_engine.fits`,
+`mcremix.vat_mixer.fits` and `mcremix.vat_mixer.kind.copper`, `.iron`, `.steel` and `.aluminium`,
+`mcremix.offroader.no_room`, `mcremix.furnace.cold`, `mcremix.furnace.workstation`, `mcremix.furnace.nothing_to_light`,
+`mcremix.steel_furnace.nothing_to_light`, `mcremix.steel_furnace.piped_fuel_only`, `mcremix.blast_furnace.no_hearth`
+and `mcremix.moon.no_fire`. Each GameTest that wanted one of these lines now wants the action bar empty, and still
+checks the refusal itself: `bracketsBoltOnlyToSolidBlocks`, `bracketsGoDownOnTheirOwn`,
+`anEngineGoesOnlyAgainstItsOwnMetalsTank`, `aChassisGoesDownOnlyWhereTheCarFits`, `furnaceMenusStayShut`,
+`aFurnaceBurnsOnlyOnceLit`, `aSteelFurnaceBurnsOnlyPipedFuel`, `aBlastFurnaceTakesAndGivesAtTheRightSections` (which
+also checks `light()` names the missing coke and gas, and that a lone section leaves flint and steel unused and ore in
+hand), `aCoreSaysWhatItStillNeeds` (goggles), and the rocket tests `sectionsAreBuiltRoundTheirItemsAndStack` (an
+oxygen tank's core: goggles name the casing wanted and the blocked cell) and
+`onlyAMobWhereItsConeGoesKeepsANoseFromAssembling`. DESIGN.md says so where it described the steam engine, vat mixer
+and cold furnace lines.
+
+**Checked** with the GameTests (699 of 699 plain, 706 of 706 with `-Pcompanions` and 699 of 699 with `-Pquests`, 173
+quests), again on the tree merged with main at 0.69.3 (fb0f980f, argon tubes coloured by spines), which landed first
+(700 of 700, 707 of 707 and 700 of 700; the merged tree takes 0.69.3's number), and with `tools/gen_assets.py` and
+`tools/gen_quests.py` run again, which changed nothing. Like section 105, the change only takes text away, so it had no
+review round or dev client look of its own.
+
 ## 107. Chimney Spider Spines colour argon tubes (0.69.3)
 
 Taran asked on 2026-11-30 at 19:33 UTC, in Exploration Remix's project: "Can you make it so that Chimney Spider Spines
