@@ -53,7 +53,7 @@ def elements(lift=0):
         return G.lab_box([b[0], b[1] + lift, b[2]], [b[3], b[4] + lift, b[5]], tex)
     neck = at(NECK, '#glass')
     del neck['faces']['up']  # under the cork, which would fight it for the same plane
-    # white lines along the bottle's edges, as the lab's glass has (glass_frames)
+    # white lines along the bottle's outer edges and glints in its faces' corners, as the lab's glass has (glass_frames)
     return G.glass_frames(G.drop_hidden_faces([at(BODY, '#glass'), at(SHOULDER, '#glass'), neck, at(CORK, '#cork')]))
 
 
