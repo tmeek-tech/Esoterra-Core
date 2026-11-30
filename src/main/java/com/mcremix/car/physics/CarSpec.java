@@ -5,7 +5,7 @@ package com.mcremix.car.physics;
  * tyres two blocks tall (Taran: big enough that rolling up blocky hills doesn't look jarring), set wide to stay up.
  * Lengths are metres (a block is a metre), masses kilograms, forces newtons, torques newton-metres.
  * <p>
- * The body frame has its origin in the middle of the car, where its centre of mass was until 0.53.0, +x to the car's
+ * The body frame has its origin in the middle of the car, where its centre of mass was until 0.53.3, +x to the car's
  * left, +y up and +z forward; the world's y is up. The car's own collision box spans the body from just under its frame
  * rails to the top of its roll bar and from bumper to bumper, tyres included; under it the wheels stand on the ground
  * through their springs.
@@ -18,7 +18,7 @@ public final class CarSpec {
 	public final double mass = 2400;
 	public static final double RIDER_MASS = 80;
 	/**
-	 * How far the centre of mass sits below the body frame's origin. In 0.53.0 it went down below the frame rails (Taran:
+	 * How far the centre of mass sits below the body frame's origin. In 0.53.3 it went down below the frame rails (Taran:
 	 * "make it bottom heavy so that it doesn't get stuck on its side"), as if a heavy steel skid plate hung low between
 	 * the wheels: it leans less, rears less, and left on its side it tips back over onto its wheels.
 	 */
@@ -49,7 +49,7 @@ public final class CarSpec {
 	public final double travel = 0.40;
 	/**
 	 * Spring rates, front and rear, and how far in the springs sit at rest with no riders, from full droop: softer in
-	 * 0.53.0 (Taran: "make it more bouncy").
+	 * 0.53.3 (Taran: "make it more bouncy").
 	 */
 	public final double frontSpring = 30000, rearSpring = 26000, restCompression = 0.16;
 	/**
@@ -64,7 +64,7 @@ public final class CarSpec {
 	public final double hardStop = 780000, hardStopDamping = 2000, hardStopReturn = 0.25;
 	/**
 	 * Damping in bump and rebound below the knee, the knee itself in m/s, the slope above it as a share, and a cap. In
-	 * 0.53.0 it was cut to about a fifth of critical, so the body bounces two or three times on its springs after a jump
+	 * 0.53.3 it was cut to about a fifth of critical, so the body bounces two or three times on its springs after a jump
 	 * or a hard bump before it settles; the bump stops give back no more than they did, as more threw it over.
 	 */
 	public final double bumpDamping = 1500, reboundDamping = 2400, damperKnee = 0.25, damperHighShare = 0.33,
@@ -96,8 +96,9 @@ public final class CarSpec {
 	// ---------------------------------------------------------------- the engine and gearbox
 	public final double idleRpm = 750, stallRpm = 2000, redlineRpm = 4300;
 	/**
-	 * Torque at full throttle, Nm, at each rpm in {@link #torqueRpm}: in 0.53.0 (Taran: "make offroaders faster") a
-	 * bigger turbo's, the same as before to 1,700 rpm, where it climbs and crawls, and up to a third more above it.
+	 * Torque at full throttle, Nm, at each rpm in {@link #torqueRpm}: in 0.53.3 (Taran: "make offroaders faster") a
+	 * bigger turbo's, the same as before to 1,700 rpm, where it climbs and crawls, and above it a peak a third higher
+	 * (820 Nm, from 620), held further up the revs.
 	 */
 	public final double[] torqueRpm = { 0, 700, 1000, 1400, 1700, 2600, 3200, 3800, 4200, 4500 };
 	public final double[] torqueNm = { 205, 285, 395, 555, 640, 760, 820, 760, 660, 520 };
@@ -110,11 +111,11 @@ public final class CarSpec {
 	public final double stallTorqueRatio = 1.8, couplingRatio = 0.85;
 	/**
 	 * Road speeds (km/h) to shift up from each gear, lightly and at full throttle; down {@link #shiftGap} below. Since
-	 * 0.53.0 it holds each gear to its strongest revs, near 3,300 rpm.
+	 * 0.53.3 it holds each gear to its strongest revs, near 3,300 rpm.
 	 */
 	public final double[] shiftLight = { 18, 34, 52, 72 }, shiftFull = { 38, 64, 94, 122 };
 	public final double shiftGap = 10, shiftTime = 0.3;
-	/** Top speed (m/s) forward, held by the governor (since 0.53.0 about 140 km/h, up from 102), and in reverse. */
+	/** Top speed (m/s) forward, held by the governor (since 0.53.3 about 140 km/h, up from 102), and in reverse. */
 	public final double topSpeed = 40, reverseTopSpeed = 7;
 	/** Limited-slip coupling across each axle and between them, Nm per rad/s of difference. */
 	public final double limitedSlip = 160;

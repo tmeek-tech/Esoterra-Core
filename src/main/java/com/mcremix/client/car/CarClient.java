@@ -282,7 +282,10 @@ public final class CarClient {
 		// the fuel gauge: ten bars, the last ones going amber, then red
 		double share = car.fuel() / OffRoader.SPEC.tank;
 		int bars = (int) Math.ceil(share * 10 - 1e-6);
-		int fx = x + 46, fy = y + 11;
+		// beside the speed, clear of the widest it shows (0.53.3: three figures, now it goes past 100 km/h)
+		int column = Math.max(mc.font.width(Component.translatable("mcremix.offroader.dial.speed", 888)),
+			mc.font.width(geared));
+		int fx = x + column + 6, fy = y + 11;
 		graphics.drawString(mc.font, Component.translatable("mcremix.offroader.dial.fuel"), fx, y, 0xD8D8D0, true);
 		for (int i = 0; i < 10; i++) {
 			int colour = i >= bars ? 0x60303030 : bars <= 2 ? 0xFFD8603C : bars <= 4 ? 0xFFE0B040 : 0xFFB8D890;

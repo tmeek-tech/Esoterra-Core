@@ -53,7 +53,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
  * The off-roader (0.48.0): set down where there's room, built up part by part in its order and taken apart again by a
  * wrench; a banner laid over its awning and taken down again (0.52.1); fuelled by the bucket, its boot opened; driven
  * by the server, braking, and running a mob down; set down in the ground, climbing out without being thrown or turned;
- * dropped on its side or roof, rolling back onto its wheels (0.53.0); followed where its driver's game takes it, within
+ * dropped on its side or roof, rolling back onto its wheels (0.53.3); followed where its driver's game takes it, within
  * reason; falling when dug out from under; and the tree tap, which drips latex into a basin from a living jungle tree
  * only. Its physics in more detail is checked off the game, on a bench of its own.
  */
@@ -428,7 +428,7 @@ public class CarTests {
 		car.sim.wake();
 	}
 
-	/** Dropped on its side or its roof, it's back on its four wheels in a few seconds (0.53.0: bottom heavy). */
+	/** Dropped on its side or its roof, it's back on its four wheels in a few seconds (0.53.3: bottom heavy). */
 	static void rightsItself(GameTestHelper h, double roll) {
 		OffRoader car = car(h, MIDDLE, 0);
 		car.fitEverything(null, 0);

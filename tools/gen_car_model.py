@@ -4,7 +4,8 @@ the front pixel art", and wheels "big enough that it doesn't look jarring for ca
 built from boxes and prisms in metres, every face packed into one texture at 16 texels a metre (a block's), and written
 as models/entity/offroader.json for CarModel.java to read and OffRoaderRenderer.java to place. gen_car.py calls run().
 
-Frames, as in the Java: x to the car's left, y up from its centre of mass (1.40 m over flat ground at rest), z forward.
+Frames, as in the Java: x to the car's left, y up from its middle (1.40 m over flat ground at rest; its centre of mass
+was there until 0.53.3 and is now 0.55 m below), z forward.
 The body's parts are in that frame; a seat's is its cushion's top middle at the rider's hips; a wheel's its hub, the
 axle along x with the outer face to +x; an axle's its middle, along x; a spring and a damper stand a metre tall from
 their foot (the renderer stretches them); the steering wheel's rim lies in its own x-y plane round its hub.
@@ -381,6 +382,8 @@ CLOTH_END = Picture('cloth_end', ['P' * 28, 'P' * 28, '.PP.' * 7],
 # the awning's cloth: its underside and top, its back and front edges and half its width, as OffRoaderRenderer.java lays
 # a banner over it
 AWNING_LO, AWNING_HI, AWNING_BACK, AWNING_FRONT, AWNING_HALF = 1.52, 1.56, -1.98, 0.52, 0.875
+# the bows under it: over the poles front and back, and two between
+AWNING_BOWS = tuple(0.40 - k * (0.40 + 1.90) / 3 for k in range(4))
 
 
 def body():
@@ -457,6 +460,12 @@ def hems(m, end):
     relief(m, AWNING_SIDE, (-AWNING_HALF - 0.005, y, AWNING_BACK), (0, 0, 1), (0, 1, 0), back=0.5)
 
 
+def bows(m):
+    """The brass bows the cloth is stretched over (0.53.3), across from pole to pole and evenly between."""
+    for z in AWNING_BOWS:
+        m.box((-0.80, AWNING_LO - 0.03, z - 0.02), (0.80, AWNING_LO, z + 0.02), 'brass', skip='u')
+
+
 def awning():
     """The awning as it comes: stripes a quarter of a metre wide, every other one taking the paint, and its hem."""
     m = Mesh()
@@ -465,6 +474,7 @@ def awning():
         m.box((x0, AWNING_LO, AWNING_BACK), (x0 + 0.25, AWNING_HI, AWNING_FRONT),
               'awning' if i % 2 == 0 else 'awning_white', flags=TINT if i % 2 == 0 else 0)
     hems(m, AWNING_END)
+    bows(m)
     return m
 
 
@@ -473,6 +483,7 @@ def cloth_hem():
     stripes were and tints this the banner's own colour."""
     m = Mesh()
     hems(m, CLOTH_END)
+    bows(m)
     return m
 
 
@@ -604,7 +615,7 @@ def shade(rgb, k):
     return tuple(max(0, min(255, round(c * k))) for c in rgb[:3])
 
 
-# each material's surface (0.53.0, Taran: "fewer flat textures"): how it varies texel to texel, a share of its own
+# each material's surface (0.53.3, Taran: "fewer flat textures"): how it varies texel to texel, a share of its own
 # lightness as vanilla's and Create's textures vary, kept quiet: brushed steel streaks along a face, rubber and polished
 # brass and copper have a fine grain, cloth a weave, and wood its grain along the board
 BRUSHED = {'frame', 'frame_dark', 'bumper', 'axle', 'diff', 'diff_cover', 'tank', 'seat_frame', 'radiator', 'fan',
@@ -669,7 +680,7 @@ def paint_region(material, kind, w, h):
         return img
     if kind == 'tread':
         # chunky blocks across the tread, the shoulders' staggered from the middle's, the grooves between them sunk, each
-        # block's leading edge catching the light and a sipe cut across the shoulders' (0.53.0)
+        # block's leading edge catching the light and a sipe cut across the shoulders' (0.53.3)
         third = max(1, h // 3)
         for y in range(h):
             for x in range(w):
@@ -724,6 +735,16 @@ def paint_region(material, kind, w, h):
             for x in range(w):
                 put(x, y, 0.84 if x % 2 else 1.04)
         return img
+    if material in ('awning', 'awning_white') and kind in ('top', 'bottom'):
+        # the cloth stretched over its bows, catching the light over each and sagging a little between, the stripes'
+        # seams sewn along their edges (0.53.3)
+        for y in range(h):
+            z = AWNING_FRONT - (y + 0.5) / PX
+            sag = 0.975 + 0.045 * math.cos(2 * math.pi * (z - AWNING_BOWS[0]) / (AWNING_BOWS[0] - AWNING_BOWS[1]))
+            for x in range(w):
+                seam = w >= 3 and x in (0, w - 1)
+                put(x, y, (0.95 if seam else 1.02) * sag * (0.88 if kind == 'bottom' else 1.0))
+        return img
     if material == 'seat_top':
         # pleats sewn across the cushion
         for y in range(h):
@@ -753,7 +774,7 @@ def paint_region(material, kind, w, h):
                 k = 0.96
             put(x, y, k)
     if material in ('frame', 'bumper') and w >= 12 and h >= 2:
-        # rivets along a long rail, each a lit head over its shadow (0.53.0)
+        # rivets along a long rail, each a lit head over its shadow (0.53.3)
         ry = h // 2 - 1 if h >= 4 else 0
         for x in range(3, w - 2, 7):
             put(x, ry, 1.12)
@@ -785,7 +806,7 @@ def paint_disc(material, size):
                     block = int((t + math.pi) / (2 * math.pi) * WHEEL_SIDES + 0.5) % 2 == 0
                     col = shade(COLOURS['tread'], (1.0 if block else 0.88) * surface('tread', x, y, size, size))
                 elif metres > RIM_R + 0.04:
-                    # the sidewall (0.53.0): lighter by the rim and shading toward the shoulder, a raised rib round it
+                    # the sidewall (0.53.3): lighter by the rim and shading toward the shoulder, a raised rib round it
                     # by the rim, and two arcs of raised lettering
                     k = 1.08 - 0.12 * (metres - RIM_R - 0.04) / (WHEEL_R - 0.14 - RIM_R)
                     if 0.625 <= metres < 0.69:

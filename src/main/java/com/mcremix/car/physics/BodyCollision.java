@@ -10,7 +10,7 @@ import org.joml.Vector3d;
  * blocks' own collision boxes. Contacts are found both ways, points on the car's box inside a block and points of a
  * block's box inside the car's, and pushed apart with impulses: real ones for the velocity (with a little bounce and
  * scraping friction) and push-only ones that move it out of what it sank into without adding speed. Tipped too far for
- * its springs to hold it (0.53.0), its tyres are solid too: points round each one's two sidewalls meet the blocks as
+ * its springs to hold it (0.53.3), its tyres are solid too: points round each one's two sidewalls meet the blocks as
  * the box's do, so a car on its side lies on its tyres rather than through them.
  */
 final class BodyCollision {

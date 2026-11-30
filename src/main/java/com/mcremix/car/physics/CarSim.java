@@ -14,7 +14,7 @@ import org.joml.Vector3d;
  * implicitly with it so that a light wheel stays steady. The body's box meets the blocks around it as
  * {@link BodyCollision} finds. Air drags it, water slows and lifts it a little and drowns its engine.
  * <p>
- * It is bottom heavy (0.53.0): its centre of mass sits low, and tipped past what its springs can hold, against the
+ * It is bottom heavy (0.53.3): its centre of mass sits low, and tipped past what its springs can hold, against the
  * ground and nearly still, it rolls back onto its wheels as if a weighted keel hung under it ({@link #righting}).
  */
 public final class CarSim {
@@ -43,6 +43,13 @@ public final class CarSim {
 	 * back (rad/s) and the fastest the car may be going for it to (m/s).
 	 */
 	private static final double RIGHTING_FROM = 0.65, RIGHTING_FULL = 0.45, RIGHTING_SPIN = 1.5, RIGHTING_SPEED = 4;
+	/**
+	 * Slower than this (m/s) with no foot on anything, it holds itself still on its brakes, rather than creeping on in
+	 * gear, as it would from let go any faster: since 0.53.3 above the 1 m/s where a held brake turns to reverse, so
+	 * letting go of the brake as it comes to a stop always holds it (it was 0.6, and a car let go between the two crept
+	 * off at 9 km/h).
+	 */
+	private static final double HOLD_SPEED = 1.5;
 
 	public final CarSpec spec;
 	public final RigidBody body = new RigidBody();
@@ -256,7 +263,7 @@ public final class CarSim {
 				drive.gear = -1;
 				throttle = -in;
 			}
-		} else if (Math.abs(forwardSpeed) < 0.6)
+		} else if (Math.abs(forwardSpeed) < HOLD_SPEED)
 			brake = 0.5; // holds it still with no foot on anything
 		// the governor
 		if (drive.gear > 0 && forwardSpeed > spec.topSpeed - 2)

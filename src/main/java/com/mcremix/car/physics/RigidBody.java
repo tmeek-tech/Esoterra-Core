@@ -7,7 +7,7 @@ import org.joml.Vector3d;
 /**
  * A rigid body: where it is, how it is turned (body frame to world), how fast its centre of mass moves and how fast it
  * spins (in the world frame), and the forces gathered on it during a step. Inertia is diagonal in the body frame, about
- * the centre of mass, which sits {@link #massOffset} from the body frame's origin (0.53.0: below it, so a car can be
+ * the centre of mass, which sits {@link #massOffset} from the body frame's origin (0.53.3: below it, so a car can be
  * bottom heavy without its parts moving); it turns about that.
  */
 public final class RigidBody {
