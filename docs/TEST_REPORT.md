@@ -21,12 +21,12 @@ step).
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build` on the final tree: `mcremix-1.20.1-0.71.0.jar`, 11,212,298 bytes, SHA-256 `efe43cbb…33ea5406`; `builds/mcremix-1.20.1-0.71.0.zip` holds the same jar. Its `mods.toml` says 0.71.0; it has the four new recipes, cracking's third result, both item pictures, the Ponder structure and the new lang keys; none of its 3,153 PNGs carries a `caBX` chunk; no GameTest class is in it |
-| Generators | Pass | `tools/gen_assets.py` and `tools/gen_quests.py` run again on the final tree changed nothing (book `2fe7175e3f3d712b`, 19 chapters, 174 quests) |
+| Build | Pass | `./gradlew build` on the tree merged with 0.69.2: `mcremix-1.20.1-0.71.0.jar`, 11,208,523 bytes, SHA-256 `645960a1…8a95b782`; `builds/mcremix-1.20.1-0.71.0.zip` holds the same jar. Its `mods.toml` says 0.71.0; it has the four new recipes, cracking's third result, both item pictures, the Ponder structure and the new lang keys, and none of the fifteen 0.69.2 took out; every resource in it matches the source; none of its 3,153 PNGs carries a `caBX` chunk; no GameTest class is in it |
+| Generators | Pass | `tools/gen_assets.py` and `tools/gen_quests.py` run again on the final tree, and again once merged with 0.69.2, changed nothing (book `2fe7175e3f3d712b`, 19 chapters, 174 quests) |
 | Z-fighting | Pass | `python3 tools/check_zfight.py`: 0 fights |
-| GameTests, plain | Pass | 705 of 705 on the final tree: 0.69.1's 699 and the 6 new `RubberTests` |
-| GameTests, with companions | Pass | 712 of 712 on the final tree |
-| GameTests, with FTB Quests | Pass | 705 of 705 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables" |
+| GameTests, plain | Pass | 705 of 705 on the final tree: 0.69.1's 699 and the 6 new `RubberTests`; 705 of 705 again once merged with 0.69.2 |
+| GameTests, with companions | Pass | 712 of 712 on the final tree, and again once merged with 0.69.2 |
+| GameTests, with FTB Quests | Pass | 705 of 705 with `-Pquests`, before and after merging 0.69.2: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables" |
 | Butadiene from ethanol | Pass | `ethanolOverTheZincCatalystGivesButadiene`: two Steel Furnaces fed 500 mB of ethanol, one with the zinc catalyst and one with alumina, give 250 mB of butadiene and 250 of hydrogen, and 500 of ethylene; hot tubes, 250 mB each, give 125 and 125, and 250 of ethylene with no butadiene; a pipe draws the butadiene off. `withNoCatalystEitherNamesBoth`: a furnace and a tube fed ethanol with neither catalyst name both in their goggles |
 | Butadiene from cracking | Pass | `naphthaCracksWithSteamIntoEthyleneAndFuelGas` now finds 50 mB of butadiene from two batches in the byproduct tank, which a pipe draws off. `butadieneFromCrackingBurnsOffWithNoRoom`: with that tank already full, a batch still goes, its ethylene and fuel gas into their tanks, and the furnace burns the butadiene off |
 | Polybutadiene and rubber | Pass | `butadieneWithSodiumSetsIntoPolybutadiene`: at 256 RPM, 250 mB of butadiene and 10 of molten sodium set into two bales; with no sodium a Pressurizer waits, and at 128 RPM it is too slow. `theCatalystPressesAndPolybutadieneCuresIntoRubber`: the catalyst presses two to a batch and four polybutadiene cure into four rubber |

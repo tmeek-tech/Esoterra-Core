@@ -8026,8 +8026,8 @@ vessel's sides, set into two bales, the tanks empty; with no sodium a Pressurize
 slow. `theCatalystPressesAndPolybutadieneCuresIntoRubber`: the four recipes load, the catalyst presses two to a batch
 and four polybutadiene cure into four rubber. `butadieneLetLooseSinksAndFlashesAtAFlame`: a bucket let loose high up
 hangs as one cloud and sinks, a pig in it unharmed, and one by a campfire flashes, setting an armour stand alight. On
-the final tree, 705 of 705 GameTests plain, 712 of 712 with `-Pcompanions` and 705 of 705 with `-Pquests` (174
-quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again changed nothing, and `tools/check_zfight.py` found
+the final tree, before and after merging 0.69.2, 705 of 705 GameTests plain, 712 of 712 with `-Pcompanions` and 705
+of 705 with `-Pquests` (174 quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again changed nothing, and `tools/check_zfight.py` found
 no fights.
 
 **Review.** One round over the whole change. It found one thing to fix: with ethanol fed and neither catalyst there,
