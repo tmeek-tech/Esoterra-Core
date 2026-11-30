@@ -1,0 +1,653 @@
+"""
+The chemicals' and the dyes' items, drawn again and shaded as vanilla shades its items (Taran, 2026-11-30: "Can you
+improve the shading on textures for chemicals and dyes?"). Before this the powders were flat mounds with no outline, a
+third of vanilla's contrast; the crystals, needles and granules were outlined round every piece in one fixed colour, so
+a heap read as a honeycomb; and the six crystal dyes' outlines and the iron catalyst's were all but black.
+
+Every picture here is lit from the top left, as vanilla's items are, in a few tones of its own colours moved in OKLab
+lightness, the shadows leaning cool and the lights warm. Each piece is shaded as the solid it is: a heap of powder as a
+cone (its left flank lit, its right in shade, speckled with grains), a crystal by its faces (the top lit, the left in
+light shade, the right in deeper), a bead or a lump as a ball. A pixel on a piece's lit edge steps a tone up, one on its
+shadowed edge a tone down, and where a piece lies over the one behind it, that one's edge is creased a little darker.
+The outline round the whole takes the colour beside it, darkened as the ore items' and the car's are (gen_ore_items,
+0.65.0): to 0.45 of its lightness on the top and left, 0.36 on the bottom and right and 0.5 in a gap the pieces close
+round, never below OKLab lightness 0.20. No inner pixel goes below 0.45 of the picture's mean lightness.
+
+The dyes: the six crystal dyes (the coal tar dyes and verdigris) keep their heap of shards, shaded the same way; the
+earth dyes (ochre, sienna) and the mixed ones (the pale shades and orchid) keep vanilla's brown and purple dyes'
+drawings, as vanilla's own mixed dyes share one, moved to their colour keeping vanilla's contrast: each pixel's
+lightness is scaled from the template's mean rather than offset from it, so a pale dye's outline is as dark beside its
+body as purple's is (it had been 0.70 of the body's lightness; vanilla's are 0.47 to 0.50).
+
+gen_assets.py calls items() for the chemicals; gen_colours.py calls dye() for the dyes.
+"""
+import math
+import random
+
+from PIL import Image
+
+import gen_colours as C
+
+N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+# where the light comes from: the left, above and in front (x right, y up, z towards the eye)
+_L = (-0.52, 0.62, 0.59)
+LIGHT = tuple(c / math.sqrt(sum(v * v for v in _L)) for c in _L)
+STEP = 0.075              # OKLab lightness between two tones
+OUTLINE_LIT, OUTLINE_SHADOW, OUTLINE_CORNER, OUTLINE_CREVICE = 0.45, 0.36, 0.405, 0.5
+SEAM = 0.72               # where a piece lies over another, that one's edge is creased to this share of its lightness
+FLOOR = 0.20              # OKLab L no outline goes below (luma ~22; vanilla's flint and coal sit at 14 to 21)
+INNER = 0.45              # no inner pixel is shaded below this share of the picture's mean luma
+COOL, WARM = (0.0, -0.012), (0.002, 0.008)   # OKLab a/b a shadow and a light lean by, each tone
+
+
+def luma(rgb):
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+
+
+def hexrgb(h):
+    return ((h >> 16) & 255, (h >> 8) & 255, h & 255)
+
+
+def tone(base, k, cool=COOL, warm=WARM, step=STEP):
+    """`base` moved k tones in OKLab lightness; a shadow leans `cool` and a light `warm` (OKLab a/b per tone)."""
+    L, a, b = C.oklab(base)
+    shift = cool if k < 0 else warm
+    return C.from_oklab((min(1.0, L + k * step), a + shift[0] * abs(k), b + shift[1] * abs(k)))
+
+
+def lambert(n):
+    m = math.sqrt(sum(c * c for c in n)) or 1.0
+    return sum(a * b / m for a, b in zip(n, LIGHT))
+
+
+def darken(rgb, share, chroma=0.85):
+    """rgb at `share` of its luma (its OKLab L times share ** 0.733), its chroma times `chroma`, no darker than FLOOR."""
+    L, a, b = C.oklab(rgb)
+    return C.from_oklab((max(FLOOR, L * share ** 0.733), a * chroma, b * chroma))
+
+
+def lift(rgb, target):
+    """rgb lightened until its luma reaches `target`."""
+    L, a, b = C.oklab(rgb)
+    while luma(C.from_oklab((L, a, b))) < target and L < 1:
+        L += 0.005
+    return C.from_oklab((L, a, b))
+
+
+def bands(values, lit=0.3, far=0.25):
+    """Each pixel's tone from how lit it is: the most lit `lit` share +1, the least lit `far` share -1, the rest 0."""
+    order = sorted(values, key=values.get)
+    n = len(order)
+    out = {}
+    for i, p in enumerate(order):
+        out[p] = -1 if i < far * n else 1 if i >= (1 - lit) * n else 0
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the picture
+
+class Picture:
+    """A 16x16 picture built back to front. Each pixel keeps its tone (whole steps from its piece's colour), its piece
+    and the piece's colour, so the creases and the outline can be worked out from what lies beside them at the end."""
+
+    def __init__(self, seam=SEAM):
+        self.seam = seam     # how dark a crease is, as a share of the lightness it creases
+        self.k = {}          # (x, y): tone
+        self.base = {}       # (x, y): its piece's colour
+        self.piece = {}      # (x, y): which piece
+        self.opts = []       # each piece's tone options
+        self.fixed = {}      # (x, y): a colour set outright (a glint, a fleck)
+        self.creased = set()
+
+    def add(self, pixels, base, edges=True, seam='all', **opts):
+        """pixels: {(x, y): tone}; the piece lies over what is drawn already. Its lit edge (open above or to the left)
+        steps a tone up and its shadowed edge (open below or to the right) a tone down. Where it lies over a piece
+        drawn before, that one's pixels along its edge are creased: all round it, or with seam='shadow' only below and
+        to the right of it, as a little lump casts its shadow."""
+        pid = len(self.opts)
+        self.opts.append(opts)
+        pixels = {p: k for p, k in pixels.items() if 0 <= p[0] < 16 and 0 <= p[1] < 16}
+        if seam:
+            sides = N4 if seam == 'all' else ((1, 0), (0, 1))
+            for (x, y) in pixels:
+                for dx, dy in sides:
+                    n = (x + dx, y + dy)
+                    if n not in pixels and n in self.piece and n not in self.fixed:
+                        self.creased.add(n)
+        for p, k in pixels.items():
+            if edges:
+                x, y = p
+                lit = (x, y - 1) not in pixels or (x - 1, y) not in pixels
+                dim = (x, y + 1) not in pixels or (x + 1, y) not in pixels
+                k += 1 if lit and not dim else -1 if dim and not lit else 0
+            self.k[p] = k
+            self.base[p] = base
+            self.piece[p] = pid
+            self.fixed.pop(p, None)
+            self.creased.discard(p)
+        return pid
+
+    def put(self, p, rgb):
+        """A colour set outright on a pixel already drawn (a glint, a fleck)."""
+        if p in self.k:
+            self.fixed[p] = rgb
+            self.creased.discard(p)
+
+    def shift(self, p, dk):
+        if p in self.k:
+            self.k[p] += dk
+
+    def render(self):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        px = img.load()
+        cols = {}
+        for p in self.k:
+            if p in self.fixed:
+                cols[p] = self.fixed[p]
+                continue
+            rgb = tone(self.base[p], self.k[p], **self.opts[self.piece[p]])
+            cols[p] = darken(rgb, self.seam, chroma=1.0) if p in self.creased else rgb
+        mean = sum(luma(c) for c in cols.values()) / max(1, len(cols))
+        for p, c in cols.items():
+            if p not in self.fixed and luma(c) < INNER * mean:
+                c = lift(c, INNER * mean)
+            px[p] = c + (255,)
+        outline(px, set(self.k), self.base)
+        return img
+
+
+def outline(px, body, base):
+    """Each empty pixel beside the body takes the colour of the pieces beside it, darkened: to 0.45 of its lightness on
+    the top and left, 0.36 on the bottom and right, 0.405 where it is both, and 0.5 in a gap the body closes round."""
+    outside, todo = set(), [(x, y) for x in range(16) for y in (0, 15)] + [(x, y) for x in (0, 15) for y in range(16)]
+    while todo:
+        p = todo.pop()
+        if p in outside or p in body or not (0 <= p[0] < 16 and 0 <= p[1] < 16):
+            continue
+        outside.add(p)
+        todo += [(p[0] + dx, p[1] + dy) for dx, dy in N4]
+    for y in range(16):
+        for x in range(16):
+            if (x, y) in body:
+                continue
+            near = [(dx, dy) for dx, dy in N4 if (x + dx, y + dy) in body]
+            if not near:
+                continue
+            labs = [C.oklab(base[(x + dx, y + dy)]) for dx, dy in near]
+            mean = C.from_oklab(tuple(sum(v[i] for v in labs) / len(labs) for i in range(3)))
+            lit = (1, 0) in near or (0, 1) in near
+            shadow = (-1, 0) in near or (0, -1) in near
+            share = (OUTLINE_CREVICE if (x, y) not in outside else OUTLINE_CORNER if lit and shadow
+                     else OUTLINE_LIT if lit else OUTLINE_SHADOW)
+            px[x, y] = darken(mean, share) + (255,)
+
+
+# ------------------------------------------------------------------------------------------------ shapes
+
+FOOT = (0.84, 0.66, 0.36)   # the last three rows of a heap, as a share of its width: the front of its round foot
+
+
+def cone(cx, top, shoulder, bottom, left, right, rng, lit=0.32, far=0.28, ragged=0.3, crown=1.0):
+    """A heap of powder as it pours, as vanilla heaps its powders: its rounded crown `crown` wide either side at
+    (cx, top), its sides running straight out to half-widths `left` and `right` at row `shoulder`, straight down from
+    there, and the front of its round foot curving in over its last three rows to `bottom`. Each pixel's tone is how a
+    cone at the angle of repose takes the light; returns {(x, y): tone}."""
+    lit_by = {}
+    foot = bottom - len(FOOT) + 1
+    for y in range(top, bottom + 1):
+        if y < shoulder:
+            f = (y - top) / max(1, shoulder - top)
+            hl, hr = crown + (left - crown) * f, crown + (right - crown) * f
+            up = 0.75
+        elif y < foot:
+            hl, hr, up = left, right, 0.55
+        else:
+            s = FOOT[y - foot]
+            hl, hr, up = left * s, right * s, 0.45 - 0.35 * (y - foot) / len(FOOT)
+        if top < y < bottom:
+            hl += rng.uniform(-ragged, ragged)
+            hr += rng.uniform(-ragged, ragged)
+        for x in range(16):
+            c = x + 0.5
+            if not cx - max(hl, 0.5) <= c <= cx + max(hr, 0.5):
+                continue
+            u = (c - cx) / max(hl if c < cx else hr, 0.5)
+            u = max(-1.0, min(1.0, u))
+            lit_by[(x, y)] = lambert((u * (1 - up * 0.5), up, math.sqrt(1 - u * u) * (1 - up * 0.5)))
+    return bands(lit_by, lit, far)
+
+
+def ball(cx, cy, rx, ry, lumps=None, rng=None, high=0.93, lit=0.72, mid=0.3):
+    """A bead, a lump or a ball: {(x, y): tone}, +2 where it shines, +1 lit, 0 and -1 turning away. `lumps`: how far
+    out it bulges at each of eight angles, as a share of its radius, for a rough lump."""
+    out = {}
+    for y in range(16):
+        for x in range(16):
+            dx, dy = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry
+            r = math.hypot(dx, dy)
+            if lumps:
+                ang = int((math.atan2(dy, dx) + math.pi) / (2 * math.pi) * len(lumps)) % len(lumps)
+                r /= lumps[ang]
+            if r > 1:
+                continue
+            n = (dx, -dy, math.sqrt(max(0.0, 1 - min(1.0, r) ** 2)))
+            i = lambert(n)
+            out[(x, y)] = 2 if i > high else 1 if i > lit else 0 if i > mid else -1
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the chemicals
+
+def speckle(pic, pixels, rng, share, up=0.5):
+    """Grains: about `share` of a heap's pixels a tone lighter (`up` of them) or darker than the cone gives them."""
+    for p in sorted(pixels):
+        if rng.random() < share and p in pic.k:
+            pic.shift(p, 1 if rng.random() < up else -1)
+
+
+def glints(pic, pixels, rng, n, rgb):
+    """n glinting grains on the lit side of a heap, where a crystal face catches the light."""
+    spots = [p for p in sorted(pixels) if pixels[p] >= 0 and pic.k.get(p, -9) >= 1]
+    for p in rng.sample(spots, min(n, len(spots))):
+        pic.put(p, rgb)
+
+
+def clumps(pic, base, rng, n, area, opts):
+    """n little clumps standing out of a heap: a grain a tone lit with one in shade below and to the right of it."""
+    spots = [p for p in sorted(area) if (p[0] + 1, p[1] + 1) in area]
+    for (x, y) in rng.sample(spots, min(n, len(spots))):
+        pic.shift((x, y), 1)
+        pic.shift((x + 1, y + 1), -2)
+
+
+POWDERS = {
+    # name: colour, shadow lean (OKLab a/b per tone), heaps back to front [(cx, top, shoulder, bottom, left, right,
+    # crown)], grain, extras. The white powders each have their own white and their own heap, so no two read alike
+    'alumina': ((0xEA, 0xEB, 0xEE), (-0.002, -0.010), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.10, {}),
+    'aluminium_hydroxide': ((0xE0, 0xE4, 0xEA), (-0.004, -0.014), [(7.5, 5, 9, 13, 6.5, 6.5, 2.0)], 0.10,
+                            {'clumps': 3}),
+    'titanium_dioxide': ((0xF4, 0xF4, 0xF6), (-0.002, -0.012),
+                         [(9.5, 3, 8, 12, 5.5, 5.5, 1.0), (4.5, 9, 11, 13, 3.0, 3.0, 0.8)], 0.06, {}),
+    'zinc_oxide': ((0xEC, 0xEB, 0xF2), (0.008, -0.016), [(6.5, 3, 8, 13, 5.0, 7.5, 1.0)], 0.12, {}),
+    'soda_ash': ((0xF0, 0xF0, 0xEA), (-0.002, -0.010), [(8, 5, 9, 13, 7.0, 7.0, 2.0)], 0.18, {'glints': 3}),
+    'slaked_lime': ((0xF2, 0xF2, 0xEE), (-0.002, -0.009), [(8, 2, 8, 13, 5.5, 5.5, 0.8)], 0.06, {}),
+    'quicklime': ((0xEA, 0xE6, 0xDA), (0.000, -0.010), [(8, 4, 9, 13, 6.5, 6.5, 1.5)], 0.08, {'clumps': 4}),
+    'chalk': ((0xEE, 0xE8, 0xD8), (0.002, -0.008), [(7, 4, 8, 13, 6.0, 6.0, 1.0), (12.5, 10, 11, 13, 2.4, 2.4, 0.8)],
+              0.10, {'clumps': 2}),
+    'salt': ((0xE8, 0xEC, 0xF0), (-0.004, -0.014), [(8, 3, 9, 13, 6.5, 6.5, 1.0)], 0.22, {'glints': 5}),
+    'pvc_resin': ((0xF0, 0xF0, 0xEC), (-0.002, -0.010), [(9, 4, 8, 13, 5.8, 5.8, 1.0), (3.5, 10, 11, 13, 2.5, 2.5, 0.8)],
+                  0.08, {}),
+    'naphthalene': ((0xEE, 0xF0, 0xF2), (-0.002, -0.012), [(8, 4, 9, 13, 6.8, 6.8, 1.5)], 0.12, {'glints': 6}),
+    'phenylglycine': ((0xF0, 0xEE, 0xE4), (0.000, -0.010), [(9, 4, 8, 13, 7.0, 5.0, 1.0)], 0.10, {}),
+    'kelp_ash': ((0x6C, 0x72, 0x64), (-0.004, -0.006), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.22, {'flecks': 4}),
+    'phosphor': ((0xBC, 0xEA, 0x9E), (-0.006, -0.010), [(8, 3, 8, 13, 6.2, 6.0, 1.0)], 0.14, {'glints': 4}),
+}
+
+
+def powder(name):
+    colour, cool, heaps, grain, extra = POWDERS[name]
+    rng = random.Random('powder:' + name)
+    pic = Picture()
+    opts = {'cool': cool}
+    area = {}
+    for cx, top, shoulder, bottom, left, right, crown in heaps:
+        pix = cone(cx, top, shoulder, bottom, left, right, rng, crown=crown)
+        pic.add(pix, colour, **opts)
+        area.update(pix)
+    speckle(pic, area, rng, grain)
+    if extra.get('clumps'):
+        inner = {p for p in area if all((p[0] + dx, p[1] + dy) in area for dx, dy in N4) and p[1] < 12}
+        clumps(pic, colour, rng, extra['clumps'], inner, opts)
+    if extra.get('glints'):
+        glints(pic, area, rng, extra['glints'], (0xFF, 0xFF, 0xFF))
+    if extra.get('flecks'):  # kelp ash: unburnt black flecks and white salt in the grey
+        spots = rng.sample(sorted(p for p in area if pic.k.get(p, -9) <= 0), extra['flecks'])
+        for i, p in enumerate(spots):
+            pic.put(p, tone(colour, -2) if i % 2 else tone(colour, 3))
+    return pic.render()
+
+
+# crystals, drawn as they lie in a heap: T a face that takes the light (+1), M one half turned from it (0), R one in
+# shade (-1), H a glint (+2); '.' empty. Each lies over those placed before it.
+SPRITES = {
+    # a chunky prism, its top face lit, its left side half lit and its right in shade
+    'chunk': ('..TTT..',
+              '.TTTTT.',
+              'TTTTTTT',
+              'MMTTTRR',
+              'MMMMRRR',
+              'MMMMRRR',
+              '.MMMRR.'),
+    'chunk_small': ('.TTT.',
+                    'TTTTT',
+                    'MMTRR',
+                    'MMMRR',
+                    '.MMR.'),
+    'chunk_big': ('...TTT...',
+                  '.TTTTTTT.',
+                  'TTTTTTTTT',
+                  'MMMTTTRRR',
+                  'MMMMMRRRR',
+                  'MMMMMRRRR',
+                  'MMMMMRRRR',
+                  '.MMMMRRR.'),
+    # a rhomb as sodium nitrate grows, near enough a cube: its top lit, its front half lit, its right side in shade
+    'rhomb': ('.TTTTT',
+              'TTTTTR',
+              'MMMMMR',
+              'MMMMMR',
+              'MMMMMR',
+              'MMMMM.'),
+    'rhomb_small': ('.TTTT',
+                    'TTTTR',
+                    'MMMMR',
+                    'MMMMR',
+                    'MMMM.'),
+    # sulfur's double pyramid: its upper left face lit, its upper right and lower left half lit, its lower right in
+    # shade
+    'pyramid': ('...T...',
+                '..TTM..',
+                '.TTTMM.',
+                'TTTTMMM',
+                'MMMMRRR',
+                '.MMMRR.',
+                '..MMR..',
+                '...M...'),
+    'pyramid_big': ('....T....',
+                    '...TTM...',
+                    '..TTTMM..',
+                    '.TTTTMMM.',
+                    'TTTTTMMMM',
+                    'MMMMMRRRR',
+                    '.MMMMRRR.',
+                    '..MMMRR..',
+                    '...MMR...',
+                    '....M....'),
+    # a thin flat crystal lying tilted, as naphthylamine's leaves are: its face lit, its edge below in shade
+    'leaf': ('..TTTT.',
+             '.TTTTTT',
+             'TTTTTTM',
+             'MMMMMR.'),
+    'leaf_long': ('...TTTTT',
+                  '.TTTTTTT',
+                  'TTTTTTTM',
+                  'MMMMMMR.'),
+    # beads and grains: a glint on the lit side, the far side turning into shade
+    'prill': ('.TT.',
+              'THMM',
+              'TMMR',
+              '.RR.'),
+    'pellet': ('.TTT.',
+               'THTMM',
+               'MMMMR',
+               '.RRR.'),
+    'pellet_tall': ('.TT.',
+                    'THMM',
+                    'TMMR',
+                    'MMMR',
+                    '.RR.'),
+    'granule': ('.TT..',
+                'THTM.',
+                'TMMMR',
+                'MMMRR',
+                '.MRR.'),
+    'granule_wide': ('..TT..',
+                     '.THTM.',
+                     'TTMMMR',
+                     'MMMMRR',
+                     '.MMRR.'),
+    'granule_small': ('.TT.',
+                      'THMR',
+                      'MMRR',
+                      '.MR.'),
+}
+TONE = {'H': 2, 'T': 1, 'M': 0, 'R': -1}
+CRYSTAL_STEP = 0.1    # a crystal's faces are flat and sharp, so a little further apart than a heap's tones
+
+CRYSTALS = {
+    # name: colour, shadow lean, crystals back to front [(sprite, x, y)], glints
+    'sulfur': ((0xEE, 0xDA, 0x3C), (0.012, -0.002),
+               [('pyramid', 1, 3), ('pyramid', 8, 1), ('pyramid', 10, 6), ('pyramid_big', 3, 6)], 0),
+    'aniline_salt': ((0xE8, 0xE6, 0xDE), (-0.002, -0.012),
+                     [('chunk', 2, 3), ('chunk_small', 9, 3), ('chunk_small', 11, 8), ('chunk', 1, 8),
+                      ('chunk_big', 5, 7)], 0),
+    'saltpetre': ((0xE6, 0xE6, 0xE2), (-0.002, -0.012),
+                  [('rhomb_small', 3, 3), ('rhomb', 9, 2), ('rhomb_small', 11, 8), ('rhomb', 2, 8),
+                   ('rhomb', 7, 8)], 0),
+    'nitroaniline': ((0xF2, 0xB8, 0x2C), (0.014, -0.002),
+                     [('chunk_small', 3, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8),
+                      ('chunk_big', 5, 7)], 0),
+    'leuco_malachite_green': ((0xD8, 0xE8, 0xDC), (-0.008, -0.006),
+                              [('chunk', 7, 2), ('chunk_small', 2, 4), ('chunk', 9, 7), ('chunk_big', 1, 7)], 0),
+    # white to pale yellow, each crystal its own
+    'sodium_nitrite': ((0xEC, 0xEA, 0xE0), (0.002, -0.010),
+                       [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
+                        ('chunk_small', 5, 7), ('chunk_small', 10, 9), ('chunk_small', 5, 11)], (0xF2, 0xE2, 0x9C)),
+}
+
+
+def sprite(name, x0, y0):
+    return {(x0 + x, y0 + y): TONE[ch] for y, row in enumerate(SPRITES[name]) for x, ch in enumerate(row)
+            if ch != '.'}
+
+
+def crystals(name):
+    colour, cool, pieces, tint = CRYSTALS[name]
+    rng = random.Random('crystals:' + name)
+    pic = Picture(seam=0.6)
+    for spr, x, y in pieces:
+        c = colour if not tint else C.from_oklab(tuple(
+            u + (v - u) * rng.uniform(0, 0.8) for u, v in zip(C.oklab(colour), C.oklab(tint))))
+        pic.add(sprite(spr, x, y), c, cool=cool, step=CRYSTAL_STEP)
+    return pic.render()
+
+
+def needle(x0, y0, length, way):
+    """A long thin crystal lying in a heap, two pixels thick, from (x0, y0) down and to the right (way 1) or the left
+    (way -1) at 45 degrees as vanilla's sticks run, or shallower, one row down for every two along (way 2 to the
+    right, -2 to the left): the side that faces up to the light lit, the other in shade, its top end catching it."""
+    out = {}
+    for t in range(length):
+        if abs(way) == 1:
+            x, y = x0 + t * way, y0 + t
+            lit, dim = ((x + 1, y), (x, y)) if way == 1 else ((x, y), (x + 1, y))
+        else:
+            x, y = x0 + t * (way // 2), y0 + t // 2
+            lit, dim = (x, y), (x, y + 1)
+        out[lit], out[dim] = 1, -1
+    first = min(out, key=lambda p: (p[1], p[0] * (1 if way > 0 else -1)))
+    out[first] = 2
+    return out
+
+
+NEEDLES = {
+    # name: colour, shadow lean, needles back to front [(x, y, length, way)]: a little pile of them as they fell,
+    # most lying one way
+    'acetanilide': ((0xF2, 0xF0, 0xE8), (-0.002, -0.012),
+                    [(3, 3, 10, 1), (6, 2, 9, 1), (2, 9, 12, 2), (12, 4, 6, -1), (1, 6, 9, 1)]),
+    'naphthol': ((0xF4, 0xEE, 0xDE), (0.000, -0.012),
+                 [(13, 3, 9, -1), (10, 2, 9, -1), (14, 9, 13, -2), (13, 6, 8, -1), (3, 4, 6, 1)]),
+    'nitroacetanilide': ((0xF6, 0xEC, 0xBC), (0.006, -0.006),
+                         [(1, 4, 14, 2), (2, 8, 13, 2), (5, 2, 8, 1), (3, 11, 12, 2), (11, 3, 6, -1)]),
+    'nitronaphthalene': ((0xF4, 0xDE, 0x7A), (0.010, -0.004),
+                         [(4, 2, 9, 1), (13, 4, 13, -2), (2, 5, 10, 1), (7, 3, 9, 1), (14, 9, 10, -2)]),
+    'naphthylamine': ((0xF0, 0xD4, 0xCE), (0.010, -0.006),
+                      [(12, 2, 9, -1), (2, 4, 13, 2), (14, 4, 9, -1), (9, 5, 7, -1), (3, 10, 11, 2)]),
+}
+
+
+def needles(name):
+    colour, cool, pieces = NEEDLES[name]
+    pic = Picture(seam=0.6)
+    for x, y, length, way in pieces:
+        pic.add(needle(x, y, length, way), colour, edges=False, cool=cool, step=CRYSTAL_STEP)
+    return pic.render()
+
+
+BEADS = {
+    # name: colour, shadow lean, beads back to front [(sprite, x, y)], fleck
+    # urea prills: tiny smooth beads, a faint off-white
+    'urea': ((0xF2, 0xF0, 0xE8), (-0.002, -0.012),
+             [('prill', 5, 2), ('prill', 9, 2), ('prill', 3, 5), ('prill', 7, 5), ('prill', 11, 5), ('prill', 1, 8),
+              ('prill', 5, 8), ('prill', 9, 8), ('prill', 13, 9), ('prill', 3, 11), ('prill', 7, 11),
+              ('prill', 11, 11)], None),
+    # polyethylene pellets: milky, waxy lentils, bigger than urea's prills
+    'polyethylene_pellets': ((0xDC, 0xE4, 0xE0), (-0.006, -0.006),
+                             [('pellet', 3, 3), ('pellet_tall', 9, 2), ('pellet', 1, 7), ('pellet', 10, 7),
+                              ('pellet_tall', 6, 6), ('pellet', 3, 11), ('pellet', 9, 11)], None),
+    # sodamide: greyish lumps, as it was sold
+    'sodamide': ((0xB8, 0xBA, 0xBE), (-0.004, -0.010),
+                 [('granule', 3, 2), ('granule_small', 9, 2), ('granule_wide', 9, 6), ('granule', 1, 7),
+                  ('granule_wide', 5, 8), ('granule_small', 11, 11), ('granule', 3, 11)], None),
+    # the iron catalyst: fused magnetite, dark steel-grey granules, some flecked with the alumina in it
+    'iron_catalyst': ((0x54, 0x56, 0x5E), (-0.004, -0.010),
+                      [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),
+                       ('granule', 5, 7), ('granule_small', 2, 11), ('granule_wide', 6, 11)], (0xEE, 0xEC, 0xE6)),
+}
+
+
+def beads(name):
+    colour, cool, pieces, fleck = BEADS[name]
+    rng = random.Random('beads:' + name)
+    pic = Picture(seam=0.7)
+    for spr, x, y in pieces:
+        pix = sprite(spr, x, y)
+        pic.add(pix, colour, edges=False, cool=cool)
+        if fleck and rng.random() < 0.6:
+            spots = sorted(p for p, k in pix.items() if k == 0 and pic.piece.get(p) == len(pic.opts) - 1)
+            if spots:
+                pic.put(rng.choice(spots), fleck)
+    return pic.render()
+
+
+MUD = {
+    # name: colour, shadow lean, how it shines; red mud: an iron-red ball of sludge; foul red mud: the same gone black
+    # with sulfide, a dull sheen on it
+    'red_mud': ((0xA4, 0x46, 0x2A), (0.010, -0.004)),
+    'foul_red_mud': ((0x48, 0x40, 0x3E), (0.000, -0.006)),
+}
+
+
+def mud(name):
+    colour, cool = MUD[name]
+    rng = random.Random('mud:' + name)
+    pic = Picture()
+    lumps = [rng.uniform(0.86, 1.06) for _ in range(12)]
+    pix = ball(8, 8.5, 5.6, 5.0, lumps, high=2, lit=0.62, mid=0.22)
+    pic.add(pix, colour, edges=False, cool=cool)
+    # sludge: lumpy, a little wet glint where it bulges towards the light
+    speckle(pic, pix, rng, 0.18)
+    lit = sorted(p for p, k in pix.items() if k == 1)
+    for p in rng.sample(lit, 2):
+        pic.put(p, tone(colour, 3, cool=cool))
+    return pic.render()
+
+
+# ------------------------------------------------------------------------------------------------ the dyes
+
+# the crystal dyes' heap of shards (drawn in gen_colours from 0.29.0, its tones and outline fixed there): h a glint,
+# l lit, m the dye's colour, d in shade; o and . are left empty, o's that the shards close round becoming crevices
+SHARDS = [
+    '................',
+    '................',
+    '.......o........',
+    '......olo.......',
+    '......ohmo......',
+    '.....ohlmmo..o..',
+    '..o..olmmdo.olo.',
+    '.olo.olmmdooohmo',
+    'ohlmooolmddolmmo',
+    'ohmmdolhmmdolmdo',
+    'olmmdolmmmddlmdo',
+    '.ommdoommdddmddo',
+    '.oodddmmmdddddoo',
+    '..oddddddddddoo.',
+    '...oooooooooo...',
+    '................',
+]
+SHARD_TONE = {'h': 2, 'l': 1, 'm': 0, 'd': -1}
+DARK_BODY = 0.47   # a dark dye's shards no darker than this OKLab lightness, as vanilla draws its dark dyes lighter
+
+
+def crystal_dye(rgb):
+    """A crystal dye in colour rgb: the shards shaded in its tones, outlined as the chemicals are."""
+    L, a, b = C.oklab(rgb)
+    pic = Picture()
+    pic.add({(x, y): SHARD_TONE[ch] for y, row in enumerate(SHARDS) for x, ch in enumerate(row) if ch in SHARD_TONE},
+            C.from_oklab((max(L, DARK_BODY), a, b)), edges=False)
+    return pic.render()
+
+
+def rim_ratio(img):
+    """The mean luma of a picture's outline (its pixels beside an empty one) over that of the rest of it."""
+    px = img.load()
+    w, h = img.size
+    body = {(x, y) for y in range(h) for x in range(w) if px[x, y][3]}
+    rim = {p for p in body if any((p[0] + dx, p[1] + dy) not in body for dx, dy in N4)}
+    inner = body - rim
+    mean = lambda ps: sum(luma(px[p]) for p in ps) / max(1, len(ps))
+    return mean(rim) / max(1.0, mean(inner))
+
+
+def restyled_dye(template, src_rgb, rgb):
+    """Vanilla's dye `template` (in colour src_rgb) moved to colour rgb in OKLab keeping its contrast. Its mean goes as
+    far above the new colour as vanilla's is above its own, in proportion, and each pixel's lightness is that mean
+    times its share of the template's mean raised to a power, the power found so the outline is as dark beside the
+    body, in luma, as on vanilla's template (a pale colour has little chroma, so the same lightness ratio would show
+    less contrast than on vanilla's purple). The lights, where they would pass white, are fitted into what room is
+    left above the mean."""
+    w, h = template.size
+    pts = [(x, y) for y in range(h) for x in range(w) if template.getpixel((x, y))[3]]
+    labs = {p: C.oklab(template.getpixel(p)) for p in pts}
+    sm = tuple(sum(v[i] for v in labs.values()) / len(labs) for i in range(3))
+    sd, td = C.oklab(src_rgb), C.oklab(rgb)
+    mean_l = min(0.93, td[0] * sm[0] / sd[0])
+    ta, tb = td[1] + (sm[1] - sd[1]) * 0.5, td[2] + (sm[2] - sd[2]) * 0.5
+    k = min(math.hypot(ta, tb) / (math.hypot(sm[1], sm[2]) or 1e-6), 1.5)
+    top = max(v[0] for v in labs.values()) / sm[0]
+    room = min(0.985, mean_l * top)
+
+    def draw(gamma):
+        out = template.copy()
+        for p, (L, a, b) in labs.items():
+            r = L / sm[0]
+            L2 = mean_l * r ** gamma if r <= 1 else mean_l + (room - mean_l) * (r - 1) / ((top - 1) or 1)
+            out.putpixel(p, C.from_oklab((L2, ta + (a - sm[1]) * k, tb + (b - sm[2]) * k))
+                         + (template.getpixel(p)[3],))
+        return out
+
+    want = rim_ratio(template)
+    lo, hi = 0.6, 3.0
+    for _ in range(24):
+        mid = (lo + hi) / 2
+        if rim_ratio(draw(mid)) > want:
+            lo = mid
+        else:
+            hi = mid
+    return draw((lo + hi) / 2)
+
+
+_DRAWN = {}
+
+
+def texture(name):
+    """The item texture of the chemical `name`, drawn here."""
+    if not _DRAWN:
+        _DRAWN.update(items())
+    return _DRAWN[name]
+
+
+def items():
+    """{name: image} for every chemical drawn here."""
+    out = {}
+    for name in POWDERS:
+        out[name] = powder(name)
+    for name in CRYSTALS:
+        out[name] = crystals(name)
+    for name in NEEDLES:
+        out[name] = needles(name)
+    for name in BEADS:
+        out[name] = beads(name)
+    for name in MUD:
+        out[name] = mud(name)
+    return out
