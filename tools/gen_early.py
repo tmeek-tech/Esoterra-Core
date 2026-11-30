@@ -320,7 +320,6 @@ def lang():
             '_flint tools_, the _hatchet_ first, since logs need an axe.'),
         'mcremix.jei.knapping': 'Knapping',
         'mcremix.jei.knapping.strikes': '%s strikes on stone',
-        'mcremix.logs.need_an_axe': 'That log needs an axe. A flint hatchet will do',
         # vanilla's first tutorial hint says to punch the tree
         'tutorial.find_tree.description': 'Its logs need a flint hatchet',
     }
