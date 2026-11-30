@@ -5557,5 +5557,15 @@
   "block.mcremix.crimson_crafting_table": "Crimson Crafting Table",
   "block.mcremix.warped_chest": "Warped Chest",
   "block.mcremix.warped_trapped_chest": "Trapped Warped Chest",
-  "block.mcremix.warped_crafting_table": "Warped Crafting Table"
+  "block.mcremix.warped_crafting_table": "Warped Crafting Table",
+  "block.mcremix.oak_barrel": "Oak Barrel",
+  "block.mcremix.birch_barrel": "Birch Barrel",
+  "block.mcremix.jungle_barrel": "Jungle Barrel",
+  "block.mcremix.acacia_barrel": "Acacia Barrel",
+  "block.mcremix.dark_oak_barrel": "Dark Oak Barrel",
+  "block.mcremix.mangrove_barrel": "Mangrove Barrel",
+  "block.mcremix.cherry_barrel": "Cherry Barrel",
+  "block.mcremix.bamboo_barrel": "Bamboo Barrel",
+  "block.mcremix.crimson_barrel": "Crimson Barrel",
+  "block.mcremix.warped_barrel": "Warped Barrel"
 }

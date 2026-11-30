@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.mcremix.colour.NewColour;
+import com.mcremix.wood.WoodBarrelBlock;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
@@ -21,7 +22,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * A villager's home is any bed's head, but vanilla lists its sixteen beds for it before any mod's blocks exist, and the
  * list cannot be widened in place (a point of interest type is a record, so changing its list changes its hash, and
  * the registry holding it loses it). So the new beds' heads are answered for here, where the world asks which point of
- * interest a block is: placing a bed, loading a chunk.
+ * interest a block is: placing a bed, loading a chunk. So with a fisherman's workplace, vanilla's barrel: each wood's
+ * own barrel is one too (0.73.0).
  */
 @Mixin(PoiTypes.class)
 public abstract class PoiTypesMixin {
@@ -29,11 +31,13 @@ public abstract class PoiTypesMixin {
 	private static void mcremix$newBedsAreHomes(BlockState state, CallbackInfoReturnable<Optional<Holder<PoiType>>> cir) {
 		if (mcremix$isNewBedHead(state))
 			cir.setReturnValue(ForgeRegistries.POI_TYPES.getHolder(PoiTypes.HOME));
+		else if (state.getBlock() instanceof WoodBarrelBlock)
+			cir.setReturnValue(ForgeRegistries.POI_TYPES.getHolder(PoiTypes.FISHERMAN));
 	}
 
 	@Inject(method = "hasPoi", at = @At("HEAD"), cancellable = true)
 	private static void mcremix$newBedsHavePoi(BlockState state, CallbackInfoReturnable<Boolean> cir) {
-		if (mcremix$isNewBedHead(state))
+		if (mcremix$isNewBedHead(state) || state.getBlock() instanceof WoodBarrelBlock)
 			cir.setReturnValue(true);
 	}
 

@@ -12,6 +12,7 @@ import com.mcremix.registry.ModCreativeTab;
 import com.mcremix.registry.ModTags;
 import com.mcremix.registry.ModWoodBlocks;
 import com.mcremix.registry.ModWoodBlocks.Kind;
+import com.mcremix.wood.WoodBarrelBlock;
 import com.mcremix.wood.WoodChestBlock;
 import com.mcremix.wood.WoodCraftingTableBlock;
 import com.mcremix.wood.WoodTrappedChestBlock;
@@ -35,6 +36,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.CatSitOnBlockGoal;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.animal.horse.Donkey;
@@ -52,11 +54,13 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
@@ -69,8 +73,8 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * A chest, a trapped chest and a crafting table in every wood (0.67.0): each wood's own planks make its own, oak's and
- * mixed planks vanilla's, and each works in every way vanilla's does.
+ * A chest, a trapped chest and a crafting table in every wood (0.67.0), and a barrel (0.73.0): each wood's own planks
+ * make its own, vanilla's wood's and mixed planks vanilla's, and each works in every way vanilla's does.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -89,11 +93,11 @@ public class WoodChestTests {
 	}
 
 	@GameTest(template = GT.PLATFORM)
-	public static void everyWoodHasItsOwnChestTrappedChestAndTable(GameTestHelper h) {
+	public static void everyWoodHasItsOwnChestTrappedChestTableAndBarrel(GameTestHelper h) {
 		BlockPos pos = h.absolutePos(p(2, 2, 2));
 		TagKey<Block> mounted = BlockTags.create(new ResourceLocation("create", "chest_mounted_storage"));
+		TagKey<Block> simplyMounted = BlockTags.create(new ResourceLocation("create", "simple_mounted_storage"));
 		TagKey<Item> anyChest = ItemTags.create(McRemix.asResource("wooden_chests"));
-		BlockState vanillaChest = Blocks.CHEST.defaultBlockState();
 		List<String> wrong = new ArrayList<>();
 		for (WoodSpecies wood : WoodSpecies.values()) {
 			BlockState planks = wood.planks.get().defaultBlockState();
@@ -101,12 +105,14 @@ public class WoodChestTests {
 				Block block = of(kind, wood);
 				String name = kind.id(wood);
 				BlockState state = block.defaultBlockState();
+				BlockState vanilla = kind.vanilla().defaultBlockState();
 				ItemStack stack = new ItemStack(block);
-				if (wood != WoodSpecies.OAK) {
+				if (wood != kind.vanillaWood) {
 					Class<?> type = switch (kind) {
 						case CHEST -> WoodChestBlock.class;
 						case TRAPPED_CHEST -> WoodTrappedChestBlock.class;
 						case CRAFTING_TABLE -> WoodCraftingTableBlock.class;
+						case BARREL -> WoodBarrelBlock.class;
 					};
 					if (!type.isInstance(block))
 						wrong.add(name + " is " + block);
@@ -116,7 +122,7 @@ public class WoodChestTests {
 						wrong.add(name + " does not sound like its planks");
 					if (state.getMapColor(h.getLevel(), pos) != planks.getMapColor(h.getLevel(), pos))
 						wrong.add(name + " is not its planks' colour on maps");
-					if (state.getDestroySpeed(h.getLevel(), pos) != vanillaChest.getDestroySpeed(h.getLevel(), pos))
+					if (state.getDestroySpeed(h.getLevel(), pos) != vanilla.getDestroySpeed(h.getLevel(), pos))
 						wrong.add(name + " is not as hard as vanilla's");
 					if (state.ignitedByLava() == wood.fireproof)
 						wrong.add(name + (wood.fireproof ? " is" : " is not") + " set alight by lava");
@@ -124,14 +130,31 @@ public class WoodChestTests {
 					if (burns != (wood.fireproof ? 0 : 300))
 						wrong.add(name + " burns in a furnace for " + burns + " ticks");
 				}
-				// neither vanilla's chests nor its crafting table catch fire from fire nearby
-				if (state.isFlammable(h.getLevel(), pos, Direction.UP))
+				// none of vanilla's catches fire from fire nearby
+				if (state.isFlammable(h.getLevel(), pos, Direction.UP)
+					|| vanilla.isFlammable(h.getLevel(), pos, Direction.UP))
 					wrong.add(name + " catches fire");
 				if (!state.is(BlockTags.MINEABLE_WITH_AXE))
 					wrong.add(name + " is not cut with an axe");
 				if (kind == Kind.CRAFTING_TABLE) {
 					if (!stack.is(ModTags.Items.CRAFTING_TABLES))
 						wrong.add(name + " is not in mcremix:crafting_tables");
+					continue;
+				}
+				if (kind == Kind.BARREL) {
+					if (!stack.is(forgeItems("barrels/wooden")) || !state.is(forgeBlocks("barrels/wooden")))
+						wrong.add(name + " is not in forge:barrels/wooden");
+					if (!stack.is(ModTags.Items.WOODEN_BARRELS))
+						wrong.add(name + " is not in mcremix:wooden_barrels");
+					if (!state.is(simplyMounted))
+						wrong.add(name + " is not carried on Create's contraptions");
+					if (!state.is(BlockTags.GUARDED_BY_PIGLINS))
+						wrong.add(name + " is not guarded by piglins");
+					if (!BlockEntityType.BARREL.isValid(state) || BlockEntityType.CHEST.isValid(state))
+						wrong.add(name + " takes the wrong block entity");
+					if (!block.getStateDefinition().getPossibleStates().stream().allMatch(any -> PoiTypes.hasPoi(any)
+						&& PoiTypes.forState(any).filter(poi -> poi.is(PoiTypes.FISHERMAN)).isPresent()))
+						wrong.add(name + " is not a fisherman's workplace");
 					continue;
 				}
 				if (!stack.is(forgeItems("chests/wooden")) || !state.is(forgeBlocks("chests/wooden")))
@@ -154,10 +177,14 @@ public class WoodChestTests {
 			if (new ItemStack(wood.planks.get()).is(ModTags.Items.PLANKS_WITH_OWN_CHESTS) == (wood == WoodSpecies.OAK))
 				wrong.add(wood.id + " planks " + (wood == WoodSpecies.OAK ? "are" : "are not")
 					+ " in mcremix:planks_with_own_chests");
+			if (new ItemStack(wood.planks.get()).is(ModTags.Items.PLANKS_WITH_OWN_BARRELS)
+				== (wood == WoodSpecies.SPRUCE))
+				wrong.add(wood.id + " planks " + (wood == WoodSpecies.SPRUCE ? "are" : "are not")
+					+ " in mcremix:planks_with_own_barrels");
 		}
-		h.assertTrue(ModWoodBlocks.items().size() == 30, "there should be 30 new blocks, not "
+		h.assertTrue(ModWoodBlocks.items().size() == 40, "there should be 40 new blocks, not "
 			+ ModWoodBlocks.items().size());
-		h.assertTrue(wrong.isEmpty(), "chests and crafting tables: " + wrong);
+		h.assertTrue(wrong.isEmpty(), "chests, crafting tables and barrels: " + wrong);
 		h.succeed();
 	}
 
@@ -171,8 +198,9 @@ public class WoodChestTests {
 	}
 
 	/**
-	 * A wood's own planks make its own chest and table and only those, its chest with a tripwire hook its trapped chest;
-	 * oak planks, and planks of two woods, make vanilla's; and whatever takes vanilla's chest or table takes any wood's.
+	 * A wood's own planks make its own chest and table and only those, its chest with a tripwire hook its trapped chest,
+	 * and its planks and slabs its barrel; oak planks (spruce for a barrel), and planks of two woods, make vanilla's; and
+	 * whatever takes vanilla's chest, table or barrel takes any wood's.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void eachWoodsPlanksMakeItsOwnAndMixedPlanksVanillas(GameTestHelper h) {
@@ -185,11 +213,25 @@ public class WoodChestTests {
 			expect(wrong, "four " + wood.id + " planks at a table", GT.craftAll(h, 3, null, w, w, null, w, w), table);
 			expect(wrong, "a " + wood.id + " chest and a tripwire hook",
 				GT.craftAll(h, 3, chest, Items.TRIPWIRE_HOOK), of(Kind.TRAPPED_CHEST, wood));
+			Block slab = wood.slab.get();
+			expect(wrong, "six " + wood.id + " planks and two of its slabs",
+				GT.craftAll(h, 3, w, slab, w, w, null, w, w, slab, w), of(Kind.BARREL, wood));
 		}
 		Block s = Blocks.SPRUCE_PLANKS, b = Blocks.BIRCH_PLANKS, o = Blocks.OAK_PLANKS;
 		expect(wrong, "seven spruce planks and a birch", GT.craftAll(h, 3, s, s, s, s, null, s, s, s, b), Blocks.CHEST);
 		expect(wrong, "spruce and oak planks", GT.craftAll(h, 3, o, s, s, s, null, s, s, s, s), Blocks.CHEST);
 		expect(wrong, "three spruce planks and a birch", GT.craftAll(h, 2, s, b, s, s), Blocks.CRAFTING_TABLE);
+		Block ss = Blocks.SPRUCE_SLAB, bs = Blocks.BIRCH_SLAB;
+		expect(wrong, "oak planks and spruce slabs", GT.craftAll(h, 3, o, ss, o, o, null, o, o, ss, o), Blocks.BARREL);
+		expect(wrong, "birch planks, a birch slab and a spruce one",
+			GT.craftAll(h, 3, b, bs, b, b, null, b, b, ss, b), Blocks.BARREL);
+		Item postbox = BuiltInRegistries.ITEM.get(new ResourceLocation("create", "red_postbox"));
+		expect(wrong, "red dye, a cherry barrel and andesite alloy", GT.craftAll(h, 3, null, Items.RED_DYE, null, null,
+			of(Kind.BARREL, WoodSpecies.CHERRY), null, null, AllItems.ANDESITE_ALLOY.get(), null), postbox);
+		var aqua = h.getLevel().getRecipeManager().byKey(new ResourceLocation("create", "crafting/logistics/aqua_postbox"))
+			.orElseThrow();
+		if (aqua.getIngredients().stream().noneMatch(i -> i.test(new ItemStack(of(Kind.BARREL, WoodSpecies.OAK)))))
+			wrong.add("an aqua postbox does not take an oak barrel");
 		Block acacia = of(Kind.CHEST, WoodSpecies.ACACIA), cherry = of(Kind.CHEST, WoodSpecies.CHERRY);
 		Block warped = of(Kind.CRAFTING_TABLE, WoodSpecies.WARPED);
 		Item iron = Items.IRON_INGOT;
@@ -214,9 +256,14 @@ public class WoodChestTests {
 		Ingredient shown = vanilla.getIngredients().get(0);
 		h.assertTrue(shown.test(new ItemStack(Items.OAK_PLANKS)) && !shown.test(new ItemStack(Items.SPRUCE_PLANKS)),
 			"vanilla's chest should show oak planks, not spruce");
+		var barrel = h.getLevel().getRecipeManager().byKey(new ResourceLocation("barrel")).orElseThrow();
+		Ingredient planks = barrel.getIngredients().get(0), slabs = barrel.getIngredients().get(1);
+		h.assertTrue(planks.test(new ItemStack(Items.SPRUCE_PLANKS)) && !planks.test(new ItemStack(Items.OAK_PLANKS))
+			&& slabs.test(new ItemStack(Items.SPRUCE_SLAB)) && !slabs.test(new ItemStack(Items.OAK_SLAB)),
+			"vanilla's barrel should show spruce planks and slabs, not oak");
 		var advancements = h.getLevel().getServer().getAdvancements();
 		for (String id : List.of("recipes/decorations/spruce_chest", "recipes/decorations/warped_crafting_table",
-			"recipes/redstone/birch_trapped_chest"))
+			"recipes/redstone/birch_trapped_chest", "recipes/decorations/oak_barrel"))
 			h.assertTrue(advancements.getAdvancement(McRemix.asResource(id)) != null, id + " does not unlock its recipe");
 		h.succeed();
 	}
@@ -340,6 +387,44 @@ public class WoodChestTests {
 		h.succeed();
 	}
 
+	/**
+	 * A barrel of any wood holds things in vanilla's barrel block entity and is a fisherman's workplace where it stands;
+	 * used, it opens its menu and shows itself open until shut; named and broken, it keeps its name and leaves what it
+	 * held; a hopper over it fills it.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void aBarrelOfAnyWoodHoldsThingsAndOpens(GameTestHelper h) {
+		BlockPos barrel = p(2, 2, 2), named = p(5, 2, 2);
+		Block oak = of(Kind.BARREL, WoodSpecies.OAK), warped = of(Kind.BARREL, WoodSpecies.WARPED);
+		h.setBlock(barrel, oak.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
+		h.assertTrue(h.getBlockEntity(barrel) instanceof BarrelBlockEntity be && be.getType() == BlockEntityType.BARREL,
+			"an oak barrel has no barrel block entity");
+		h.assertTrue(h.getLevel().getPoiManager().getType(h.absolutePos(barrel))
+			.filter(poi -> poi.is(PoiTypes.FISHERMAN)).isPresent(), "an oak barrel set down is no fisherman's workplace");
+		TestPlayer player = GT.player(h, p(2, 2, 3));
+		h.useBlock(barrel, player);
+		h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getRowCount() == 3,
+			"using an oak barrel opened " + player.containerMenu);
+		h.assertTrue(h.getBlockState(barrel).getValue(BarrelBlock.OPEN), "an oak barrel in use is not shown open");
+		player.closeContainer();
+		h.assertFalse(h.getBlockState(barrel).getValue(BarrelBlock.OPEN), "an oak barrel is shown open once shut");
+		h.setBlock(named, warped);
+		BarrelBlockEntity be = (BarrelBlockEntity) h.getBlockEntity(named);
+		be.setCustomName(Component.literal("Bait"));
+		be.setItem(0, new ItemStack(Items.COD, 5));
+		GT.reload(h, named);
+		h.assertTrue(((BarrelBlockEntity) h.getBlockEntity(named)).getItem(0).is(Items.COD),
+			"a warped barrel loses what it holds when loaded again");
+		List<ItemStack> drops = Block.getDrops(h.getBlockState(named), h.getLevel(), h.absolutePos(named),
+			h.getBlockEntity(named));
+		h.assertTrue(drops.size() == 1 && drops.get(0).is(warped.asItem())
+			&& drops.get(0).getHoverName().getString().equals("Bait"), "a named warped barrel leaves " + drops);
+		h.setBlock(barrel.above(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
+		((HopperBlockEntity) h.getBlockEntity(barrel.above())).setItem(0, new ItemStack(Items.DIAMOND, 2));
+		h.succeedWhen(() -> h.assertTrue(((BarrelBlockEntity) h.getBlockEntity(barrel)).countItem(Items.DIAMOND) == 2,
+			"the hopper has not emptied into the oak barrel"));
+	}
+
 	/** Cats sit on a shut chest of any wood, as on vanilla's, and not on a trapped chest or a crafting table. */
 	@GameTest(template = GT.PLATFORM)
 	public static void catsSitOnAChestOfAnyWood(GameTestHelper h) {
@@ -447,6 +532,7 @@ public class WoodChestTests {
 		besideVanillas(h, params, CreativeModeTabs.FUNCTIONAL_BLOCKS, Kind.CHEST);
 		besideVanillas(h, params, CreativeModeTabs.REDSTONE_BLOCKS, Kind.CHEST);
 		besideVanillas(h, params, CreativeModeTabs.REDSTONE_BLOCKS, Kind.TRAPPED_CHEST);
+		besideVanillas(h, params, CreativeModeTabs.FUNCTIONAL_BLOCKS, Kind.BARREL);
 		CreativeModeTab main = ModCreativeTab.MAIN.get();
 		main.buildContents(params);
 		for (BlockItem item : ModWoodBlocks.items())
@@ -459,9 +545,9 @@ public class WoodChestTests {
 		CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.getOrThrow(key);
 		tab.buildContents(params);
 		List<Item> shown = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
-		int at = shown.indexOf(of(kind, WoodSpecies.OAK).asItem());
-		h.assertTrue(at >= 0, key.location() + " has no " + of(kind, WoodSpecies.OAK));
-		for (WoodSpecies wood : ModWoodBlocks.WOODS)
+		int at = shown.indexOf(kind.vanilla().asItem());
+		h.assertTrue(at >= 0, key.location() + " has no " + kind.vanilla());
+		for (WoodSpecies wood : kind.woods())
 			h.assertTrue(shown.indexOf(of(kind, wood).asItem()) == ++at,
 				key.location() + " does not list " + of(kind, wood) + " in its place after vanilla's");
 	}
