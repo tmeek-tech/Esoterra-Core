@@ -8309,3 +8309,63 @@ at y -19 and -52).
 Known gap: the bounds are Exploration Remix's defaults, as for every deep formation; a world whose Galleries were made
 taller by an old settings file (Exploration Remix puts it back to 144 rows since its 0.24.2) would keep ilmenite at the
 same heights, no longer its bottom two thirds.
+
+## 111. Bigger Mechanical Crafter recipes for the rocket (0.71.2)
+
+Taran asked on 2026-11-30 at 19:56 UTC: "Can you make bigger recipes for rocket parts using the mechanical crafter?" The
+sections' recipes had been Create's smallest crafter grids: three by three for the tanks, the decoupler and the hold,
+five by five for the engine and the nose. Built on main at 0.68.1 (8605d3ec), then merged with 0.69.0 (39e964e7, the lab
+bench follow-ups), 0.69.1 (64879001), 0.70.0 (ca80fb72, section 108, which carries 0.69.2 and 0.69.3), 0.71.0 (1df4608d,
+section 109) and 0.71.1 (06b78fbd, section 110) to land as 0.71.2. The launch pad has had no recipe since 0.70.0,
+formed from its blocks, and keeps none.
+
+**Side views** (`recipes()` in `tools/gen_rocket.py`). Each section's recipe is a picture of it from the side, seven
+crafters wide and about three rows for each block it stands: the decoupler 7x3 (21 items), the kerosene, oxygen and
+hydrogen tanks and the cargo hold 7x5 (31 each), the engine 7x7 (46) and the nose 7x9 (45). Each is drawn in the
+section's own skin, the hull 0.63.0 had built round its item, between the brass bands its joints wear, round what works
+inside it:
+- The engine: a steel pipe and pump for the kerosene and an aluminium pump and pipe for the liquid oxygen, either side
+  of the spark plug, over a titanium chamber; its steel bell flares out under that between fins of titanium plating in
+  a steel-cased frame, with a gap in the middle of its mouth.
+- The tanks: three fluid tanks in a skin, with a feed pipe out of the bottom band. Kerosene's is titanium plating round
+  steel tanks and a steel pipe, liquid oxygen's aluminium casing round aluminium tanks and pipe, and liquid hydrogen's
+  wool round aluminium sheets, aluminium tanks and pipe.
+- The decoupler: two titanium flanges bolted in brass, with charges of gunpowder and precision mechanisms between
+  pistons at its rim, as it parts with a bang.
+- The hold: a steel-cased double chest with a bulkhead between its halves and brass funnels at its hatches, banded top
+  and bottom.
+- The nose: a titanium cone up to a brass tip over a brass band, and the cabin under it: the integrated circuit over the
+  CRT, a glass pane porthole either side and three seats abreast.
+
+Blanks fall only at the edges (the engine's bell mouth, the rounded corners of the tanks and the hold, the nose's cone),
+as in Create's own crafter recipes, so no crafter in the middle of a wall needs covering. Steel on the kerosene side and
+aluminium on the cold side follow the rule that steel and iron pipes, pumps and tanks crack carrying anything cryogenic
+(`mcremix:cracks_in_cold`), so the recipe shows which metal takes which. Nothing else makes a section; the recipes
+accept their mirror images, as Create's do. The Rocket Engine quest now names the two pumps; its tasks are as they
+were.
+
+**Checked**: `tools/gen_assets.py` and `tools/gen_quests.py` run on the merged tree changed nothing under
+`src/main/resources`, and against main the change is the seven recipes, the engine quest's text and the book's hash;
+GameTests 713 of 713 plain, 720 of 720 with `-Pcompanions` and 713 of 713 with `-Pquests` (174 quests), 0.71.1's 711,
+718 and 711 and two new ones; merged with 0.70.0 only, 706, 713 and 706; on main at 0.68.1 before the merges, 698 of 698
+plain. The new tests (`RocketRecipeTests`):
+- `rocketSectionsAreDrawnBigOnTheMechanicalCrafter`: each section has a Mechanical Crafter recipe of the right size
+  making it, and no other recipe makes it; the kerosene tank takes something that cracks in the cold and the oxygen and
+  hydrogen tanks nothing that does; the engine takes a steel pump, an aluminium pump and a spark plug, the nose three
+  seats, a circuit, a CRT and a glass pane, and the decoupler gunpowder.
+- `everySectionComesOffAWallOfCrafters`: seven walls of real Mechanical Crafters side by side, each laid out as its
+  recipe is drawn, gaps and all, every crafter passing its item along the shortest way to the bottom of the middle
+  column; each filled with what its slots take and turned at 96 RPM by a creative motor through a cogwheel, and each
+  puts its section into a chest under its last crafter. Without the chests it failed about one run in three: with
+  nothing under it, the last crafter drops the section out of its face with a random push, which can carry it a block
+  and a half, out of the box the test looked in or off the platform's edge. Twelve copies of the test, logging where
+  each section went, found every wall had made its section and four of the twelve had one lie outside the box. It also
+  first turned the walls at 256 RPM, past the 96 that is brass's Stability (the crafter is a brass machine; section
+  33), where a crafter grinds for three or four seconds and breaks; at 96 nothing grinds.
+
+In a dev client joined to a dev server driven over RCON, JEI's Mechanical Crafting tab showed all seven, the nose's
+grid scaled down to fit. A wall of 45 crafters laid out as the nose's recipe, filled with what each slot takes and
+turned at 96 RPM through a cogwheel, drew its items in to the middle column, slid the picture of the nose down it and
+put out a Rocket Nose under the wall in about six seconds. Pictures and a film in `builds/screenshots/0.71.2`.
+
+Known gaps: fired (tinted) titanium plating isn't taken where plating is.
