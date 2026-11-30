@@ -509,7 +509,8 @@ they end), **catwalk stairs** railed on their open sides, **railings** that go o
 ladders** whose cage starts two blocks up, above your head, all rusting a little where they get wet. **Creosote timber**, dark and oily
 like railway sleepers (logs, planks, stairs, slabs, fences, gates and **posts** that join into crossarms and hold
 lanterns), weeps a little in hot sun. **Argon tubes** glow violet on a Power Grid circuit at 800 V and join end to
-end. A Spout soaks bare timber in creosote from the glass lab's still (250 mB a stripped log, 100 a plank) into
+end; a Chimney Spider Spine from Exploration Remix (0.29.1 or later), used on a tube, lights its whole line in its
+spider's colour: magenta, violet, lime or light blue. A Spout soaks bare timber in creosote from the glass lab's still (250 mB a stripped log, 100 a plank) into
 creosote timber; argon tubes are creative only until argon can be made.
 
 **Chests and crafting tables in every wood.** Spruce, birch, jungle, acacia, dark oak, mangrove, cherry, bamboo,

@@ -13,6 +13,7 @@ import com.mcremix.decor.CatwalkStairsBlock;
 import com.mcremix.decor.CatwalkStairsMovement;
 import com.mcremix.decor.CreosoteBlocks;
 import com.mcremix.decor.RailingBlock;
+import com.mcremix.decor.TubeColour;
 import com.mcremix.fluids.Patina;
 import com.mcremix.kinetics.Brackets;
 import com.mcremix.registry.ModDecor;
@@ -23,12 +24,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.BellBlock;
@@ -41,6 +44,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BellAttachType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -696,5 +700,67 @@ public class DecorTests {
 			.thenExecuteAfter(30, () -> h.assertFalse(((ArgonTubeBlockEntity) h.getBlockEntity(lit)).isLit()
 				|| h.getBlockState(lit).getValue(ArgonTubeBlock.LIT), "at 500 V, under the hold, it should go dark"))
 			.thenSucceed();
+	}
+
+	/**
+	 * A Chimney Spider Spine from Exploration Remix lights an argon tube's whole line in its colour: the tubes joined to it
+	 * along its axis, each lit or dark as it was, and not a tube beyond a gap or one lying across the line's end. On a
+	 * line already that colour it changes nothing. A tube set on to the end of a coloured line takes its colour. Only a
+	 * spine with a colour counts: one from before Exploration Remix 0.29.1 has none. (Exploration Remix is not loaded
+	 * here, so a spine is checked by its id and tag, as the tube reads them from one in the hand.)
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void aSpineColoursAnArgonTubesWholeLine(GameTestHelper h) {
+		CompoundTag magenta = new CompoundTag();
+		magenta.putString(TubeColour.TAG, "magenta");
+		h.assertTrue(TubeColour.ofSpine(TubeColour.SPINE, magenta) == TubeColour.MAGENTA,
+			"a magenta spine should give magenta");
+		for (String neon : new String[] { "magenta", "violet", "lime", "light_blue" }) {
+			CompoundTag tag = new CompoundTag();
+			tag.putString(TubeColour.TAG, neon);
+			h.assertTrue(TubeColour.ofSpine(TubeColour.SPINE, tag) == TubeColour.byName(neon)
+				&& TubeColour.byName(neon) != null, "each colour a spine can have should be a tube's: " + neon);
+		}
+		h.assertTrue(TubeColour.ofSpine(TubeColour.SPINE, null) == null, "a spine with no colour should give none");
+		h.assertTrue(TubeColour.ofSpine(new ResourceLocation("minecraft", "stick"), magenta) == null,
+			"only a spine should colour a tube");
+		h.assertTrue(TubeColour.ofSpine(new ItemStack(Items.STICK)) == null, "a stick should colour nothing");
+
+		BlockState tube = ModDecor.ARGON_TUBE.getDefaultState().setValue(ArgonTubeBlock.AXIS, Direction.Axis.X);
+		h.assertTrue(tube.getValue(ArgonTubeBlock.COLOUR) == TubeColour.VIOLET, "a tube should glow violet at first");
+		BlockPos a = p(3, 2, 4), b = a.east(), c = b.east(), across = a.west(), apart = c.east(2);
+		for (BlockPos at : new BlockPos[] { b, c, apart })
+			h.setBlock(at, tube);
+		h.setBlock(a, tube.setValue(ArgonTubeBlock.LIT, true));
+		h.setBlock(across, tube.setValue(ArgonTubeBlock.AXIS, Direction.Axis.Z));
+		int coloured = ArgonTubeBlock.colour(h.getLevel(), ArgonTubeBlock.line(h.getLevel(), h.absolutePos(b)),
+			TubeColour.MAGENTA);
+		h.assertTrue(coloured == 3, "the spine should colour the three tubes of the line, it coloured " + coloured);
+		for (BlockPos at : new BlockPos[] { a, b, c })
+			h.assertTrue(h.getBlockState(at).getValue(ArgonTubeBlock.COLOUR) == TubeColour.MAGENTA,
+				"each tube of the line should be magenta: " + h.getBlockState(at));
+		h.assertTrue(h.getBlockState(a).getValue(ArgonTubeBlock.LIT), "a lit tube should stay lit as it takes a colour");
+		h.assertTrue(h.getBlockState(across).getValue(ArgonTubeBlock.COLOUR) == TubeColour.VIOLET
+			&& h.getBlockState(apart).getValue(ArgonTubeBlock.COLOUR) == TubeColour.VIOLET,
+			"a tube across the line's end and one beyond a gap should stay violet");
+		h.assertTrue(h.getBlockState(b).getMapColor(h.getLevel(), h.absolutePos(b)) == MapColor.COLOR_MAGENTA,
+			"a magenta tube should be magenta on maps");
+		h.assertTrue(ArgonTubeBlock.colour(h.getLevel(), ArgonTubeBlock.line(h.getLevel(), h.absolutePos(a)),
+			TubeColour.MAGENTA) == 0, "a line already magenta should not change");
+
+		// a tube set against the line's east end fills the gap: it takes the line's colour, joining the violet one too
+		TestPlayer player = GT.player(h, p(5, 2, 8));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModDecor.ARGON_TUBE.get()));
+		BlockPos end = h.absolutePos(c);
+		player.gameMode.useItemOn(player, h.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND,
+			new BlockHitResult(new Vec3(end.getX() + 1, end.getY() + 0.5, end.getZ() + 0.5), Direction.EAST, end, false));
+		BlockState set = h.getBlockState(c.east());
+		h.assertTrue(set.is(ModDecor.ARGON_TUBE.get()) && set.getValue(ArgonTubeBlock.AXIS) == Direction.Axis.X
+			&& set.getValue(ArgonTubeBlock.COLOUR) == TubeColour.MAGENTA,
+			"a tube set on to a magenta line should be magenta: " + set);
+		coloured = ArgonTubeBlock.colour(h.getLevel(), ArgonTubeBlock.line(h.getLevel(), h.absolutePos(apart)),
+			TubeColour.LIME);
+		h.assertTrue(coloured == 5, "the joined line of five should all turn lime, " + coloured + " did");
+		h.succeed();
 	}
 }

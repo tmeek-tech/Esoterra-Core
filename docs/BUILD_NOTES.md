@@ -7940,7 +7940,52 @@ and cold furnace lines.
 quests) and with `tools/gen_assets.py` and `tools/gen_quests.py` run again, which changed nothing. Like section 105, the
 change only takes text away, so it had no review round or dev client look of its own.
 
-## 107. Multiblocks formed from their blocks, rocket sections whole again, and the furnaces redrawn (0.70.0)
+## 107. Chimney Spider Spines colour argon tubes (0.69.3)
+
+Taran asked on 2026-11-30 at 19:33 UTC, in Exploration Remix's project: "Can you make it so that Chimney Spider Spines
+could be used to color argon lamps in Progression Remix?" Their card answers there: a spine keeps its spider's colour
+("Its spider's colour"), and the card on how much one spine colours was left open, so it colours a whole joined line,
+that card's first option. Exploration Remix 0.29.1 gives each spine its spider's colour; this is the tube's half. Built
+on main at 0.69.1 (64879001); 0.69.2 (#64) was open, so this takes 0.69.3.
+
+**The spine.** Exploration Remix's Chimney Spider Spine is the item `explorationremix:chimney_lurker_fang`. Since its
+0.29.1 a spine keeps the colour of the spider it came from, the neon of its vent, as the string tag
+`"explorationremix:neon"`: `magenta`, `violet`, `lime` or `light_blue`. A spine from before has no tag. This mod does not
+depend on Exploration Remix: `TubeColour.ofSpine` matches the item by its registry id and reads the tag, so without
+Exploration Remix there are no spines and every tube glows violet as before.
+
+**The colour** (`TubeColour`, `ArgonTubeBlock.COLOUR`). The tube's block state has a `colour`: `violet` (argon's own,
+the default, so tubes already placed keep their look), `magenta`, `lime` or `light_blue`, each with the colour Exploration
+Remix gives its spiders, its map colour (purple, magenta, light green, light blue) and its words.
+
+- **Using a spine** (`ArgonTubeBlock.use`). A coloured spine used on a tube colours its whole line: the tube and each
+  tube joined on along its axis either way (`line`, up to 256 each way, never into an unloaded chunk), each staying lit
+  or dark as it was (`colour`, with a puff of dust in the colour at each tube that changes). One spine is used up, none
+  in creative, with the dye sound. On a line already all that colour it does nothing and the spine is kept; a spine
+  with no colour does nothing, and anything else in the hand does what it did.
+- **Setting a tube on a line** (`getStateForPlacement`). A new tube that joins a line takes the colour of the tube it
+  joins at its negative end, or else at its positive end, so a coloured line can be lengthened without another spine.
+  One set between two lines of different colours takes the first's; a spine then colours the joined line whole.
+- **Goggles.** A tube's goggle tooltip names its colour ("Colour: Magenta", in the colour), and "Glowing, 20 mA" is in
+  the tube's colour, not light purple.
+- **The look** (`tools/gen_decor.py`). The gas in the bore is drawn in each colour (`tube_glow`: its colour, a paler
+  core, the same grain as violet's; violet's texture is unchanged), with a lit model for each
+  (`argon_tube_lit_<colour>`, the violet one's child) chosen by `colour` in the multipart. Unlit, a tube looks the same
+  in every colour, as only the electrode wires show. The item stays violet. The tube's tooltip summary now ends "A
+  _Chimney Spider Spine_ from Exploration Remix, used on a tube, lights its _whole line_ in its spider's colour."
+
+**Tests** (`DecorTests.aSpineColoursAnArgonTubesWholeLine`): each colour a spine can have is a tube's; a spine with no
+colour, a stick and another item's id with a spine's tag give none; a line of three, one of them lit, turns magenta,
+the lit one staying lit, while a tube lying across the line's end and one beyond a gap stay violet; a magenta tube is
+magenta on maps; colouring a line already magenta changes nothing; a tube set by a player against the line's end, filling
+the gap, is magenta, and the joined line of five then turns lime whole.
+
+**Checked** with the GameTests (700 of 700) and `tools/gen_assets.py` run twice, the second run changing nothing, and
+`tools/check_zfight.py` (no fights). Each of the tube's 96 states was checked offline to draw exactly one lit model when
+lit, in its colour, and none when dark, with every model and texture present. Not checked: the coloured glows in a
+client, and a real spine in hand, which needs Exploration Remix loaded (`-PexplorationRemix`).
+
+## 108. Multiblocks formed from their blocks, rocket sections whole again, and the furnaces redrawn (0.70.0)
 
 Taran asked on 2026-11-30 at 19:52 UTC: "Can you revert this change for rocket parts? For the rest of them, launch pad
 included, make them form when you place the right blocks down, rather than being blocks of their own. Also have the
@@ -8070,7 +8115,7 @@ Furnace or stove built mirrored never forms (each fits one way round); a fifth s
 furnace works with four at most; a crucible, hopper or pipe built in keeps nothing it held; and the goggles' action-bar
 line is the one multiblock pop-up left.
 
-## 108. Ilmenite only in the bottom two thirds of the Basalt Galleries (0.70.2)
+## 109. Ilmenite only in the bottom two thirds of the Basalt Galleries (0.70.2)
 
 Taran asked on 2026-11-30 at 21:09 UTC: "Can you keep Ilmenite from generating above the lower two thirds of the lower
 Basalt Galleries with the Exploration Remix mod?" "The lower Galleries" is what Exploration Remix calls its bottom
@@ -8078,9 +8123,9 @@ layer, the Basalt Galleries (its old 288-row bottom layer was split in its 0.5 i
 y -641 down to the bedrock at -784, 144 rows. Their bottom two thirds are the 96 rows from -784 up to -689, so in a
 world that reaches them ilmenite now lies at y -689 or lower and nowhere else in the overworld: the Galleries' floors,
 the high ground over them and the walls between the halls, all of which the lava's flood covers every 20 minutes.
-Built on 0.69.2 (95cddff7, the pop-up thread's) and merged with 0.70.0 (ac7f65ea, the multiblocks thread's), which is
-the shared source; it was to be 0.69.3 until the argon-tube build took that number on main. Exploration Remix needs no
-change: it makes no ilmenite of its own.
+Built on 0.69.2 (95cddff7, the pop-up thread's), then merged with 0.70.0 (ac7f65ea, the multiblocks thread's, which is
+the shared source) and with main at 0.69.3 (fb0f980f, the argon tubes, which took the number this was to have and was
+not on the share). Exploration Remix needs no change: it makes no ilmenite of its own.
 
 **Where ilmenite came from** (sections 56 and 82). Two formations of mcremix's ore bodies: seams in the deepslate and
 tuff at y -60 to -16 under every biome (`Formation.ILMENITE`), and with Exploration Remix thicker seams through the
