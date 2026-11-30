@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_noside",
+  "textures": {
+    "pane": "mcremix:block/coral_stained_glass"
+  },
+  "render_type": "minecraft:translucent"
+}

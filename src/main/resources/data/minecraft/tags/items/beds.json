@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:mauve_bed",
+    "mcremix:plum_bed",
     "mcremix:lilac_bed",
     "mcremix:indigo_bed",
     "mcremix:periwinkle_bed",
     "mcremix:malachite_green_bed",
     "mcremix:mint_bed",
     "mcremix:maroon_bed",
-    "mcremix:rose_bed"
+    "mcremix:orchid_bed",
+    "mcremix:ochre_bed",
+    "mcremix:tan_bed",
+    "mcremix:sienna_bed",
+    "mcremix:coral_bed",
+    "mcremix:teal_bed",
+    "mcremix:aqua_bed",
+    "mcremix:forest_green_bed",
+    "mcremix:sage_bed"
   ]
 }

@@ -4,20 +4,27 @@ import static com.mcremix.gametest.GT.p;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import com.mcremix.McRemix;
 import com.mcremix.colour.ColourBlocks;
+import com.mcremix.colour.Colours;
 import com.mcremix.colour.NewColour;
 import com.mcremix.mixin.DispenserBlockAccessor;
+import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModCreativeTab;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.foundation.utility.DyeHelper;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -30,6 +37,8 @@ import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.DyeableLeatherItem;
@@ -39,6 +48,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -68,14 +78,14 @@ public class ColourTests {
 	private static final String[] CREATE_DYED = {"seat", "sail", "valve_handle", "toolbox", "postbox", "table_cloth",
 		"nixie_tube"};
 
-	private static ColourBlocks.ColourSet mauve() {
-		return ColourBlocks.of(NewColour.MAUVE);
+	private static ColourBlocks.ColourSet plum() {
+		return ColourBlocks.of(NewColour.PLUM);
 	}
 
-	/** The eight colours come after vanilla's sixteen and are found by id, name and firework colour, as vanilla's are. */
+	/** The sixteen colours come after vanilla's sixteen and are found by id, name and firework colour, as vanilla's are. */
 	@GameTest(template = GT.PLATFORM)
-	public static void theEightColoursJoinVanillasList(GameTestHelper h) {
-		h.assertTrue(DyeColor.values().length == 24, "DyeColor has " + DyeColor.values().length + " colours");
+	public static void theNewColoursJoinVanillasList(GameTestHelper h) {
+		h.assertTrue(DyeColor.values().length == 32, "DyeColor has " + DyeColor.values().length + " colours");
 		for (NewColour c : NewColour.values()) {
 			DyeColor d = c.dye();
 			h.assertTrue(d.getName().equals(c.id), c.id + " is " + d.getName());
@@ -89,7 +99,7 @@ public class ColourTests {
 		h.succeed();
 	}
 
-	/** Create makes its dyed blocks for every colour there is, so it has the eight as well. */
+	/** Create makes its dyed blocks for every colour there is, so it has the new ones as well. */
 	@GameTest(template = GT.PLATFORM)
 	public static void createHasItsDyedBlocksInTheNewColours(GameTestHelper h) {
 		for (String part : CREATE_DYED)
@@ -102,8 +112,8 @@ public class ColourTests {
 		h.assertTrue(DyeHelper.getDyeColors(NewColour.MINT.dye()).getFirst() == NewColour.MINT.diffuse,
 			"Create has no colours for mint");
 		// dyeing a seat, as Create's recipes do for vanilla's colours
-		ItemStack seat = GT.craft(h, mauve().dye.get(), AllBlocks.SEATS.get(DyeColor.WHITE).get());
-		h.assertTrue(seat.is(AllBlocks.SEATS.get(NewColour.MAUVE.dye()).get().asItem()), "a white seat dyed mauve is " + seat);
+		ItemStack seat = GT.craft(h, plum().dye.get(), AllBlocks.SEATS.get(DyeColor.WHITE).get());
+		h.assertTrue(seat.is(AllBlocks.SEATS.get(NewColour.PLUM.dye()).get().asItem()), "a white seat dyed plum is " + seat);
 		// on a contraption or a train a shulker box is storage, as Create lists vanilla's
 		TagKey<Block> mounted = BlockTags.create(new ResourceLocation("create", "simple_mounted_storage"));
 		for (NewColour c : NewColour.values())
@@ -113,20 +123,31 @@ public class ColourTests {
 	}
 
 	/**
-	 * Pale shades mix from their dye and white, two at a time, as pink does. The four dyes were creative only until the
-	 * distillation build's stage 5 (Taran, 2026-11-15); since 0.35.0 each comes from the dye works, and only from there.
+	 * Pale shades mix from their dye and white, two at a time, as pink does, and orchid from plum and pink, as magenta
+	 * from purple and pink. The first four dyes were creative only until the distillation build's stage 5 (Taran,
+	 * 2026-11-15); since 0.35.0 each comes from the dye works, and only from there. The 0.58.0 four each come from one
+	 * thing the mod already makes: ochre milled from bog iron and fired into sienna, teal aired from copper in vinegar
+	 * and forest green mixed from naphthol.
 	 */
 	@GameTest(template = GT.PLATFORM)
-	public static void paleShadesMixWithWhiteAndTheFourDyesComeFromTheDyeWorks(GameTestHelper h) {
-		Map<NewColour, NewColour> pale = Map.of(NewColour.MAUVE, NewColour.LILAC, NewColour.INDIGO, NewColour.PERIWINKLE,
-			NewColour.MALACHITE_GREEN, NewColour.MINT, NewColour.MAROON, NewColour.ROSE);
+	public static void paleShadesMixWithWhiteAndTheBaseDyesComeFromOneRecipeEach(GameTestHelper h) {
+		Map<NewColour, NewColour> pale = Map.of(NewColour.PLUM, NewColour.LILAC, NewColour.INDIGO, NewColour.PERIWINKLE,
+			NewColour.MALACHITE_GREEN, NewColour.MINT, NewColour.OCHRE, NewColour.TAN, NewColour.SIENNA, NewColour.CORAL,
+			NewColour.TEAL, NewColour.AQUA, NewColour.FOREST_GREEN, NewColour.SAGE);
 		pale.forEach((base, shade) -> {
 			ItemStack made = GT.craft(h, ColourBlocks.of(base).dye.get(), Items.WHITE_DYE);
 			h.assertTrue(made.is(ColourBlocks.of(shade).dye.get()) && made.getCount() == 2,
 				base.id + " and white dye make " + made);
 		});
-		Map<NewColour, String> works = Map.of(NewColour.MAUVE, "mixing/mauve_dye", NewColour.INDIGO, "airing/indigo_melt",
-			NewColour.MALACHITE_GREEN, "mixing/malachite_green_dye", NewColour.MAROON, "mixing/maroon_dye");
+		ItemStack orchid = GT.craft(h, plum().dye.get(), Items.PINK_DYE);
+		h.assertTrue(orchid.is(ColourBlocks.of(NewColour.ORCHID).dye.get()) && orchid.getCount() == 2,
+			"plum and pink dye make " + orchid);
+		ItemStack maroon = GT.craft(h, ColourBlocks.of(NewColour.MAROON).dye.get(), Items.WHITE_DYE);
+		h.assertTrue(maroon.isEmpty(), "maroon and white dye make " + maroon + ", but maroon has no pale shade since 0.58.0");
+		Map<NewColour, String> works = Map.of(NewColour.PLUM, "mixing/plum_dye", NewColour.INDIGO, "airing/indigo_melt",
+			NewColour.MALACHITE_GREEN, "mixing/malachite_green_dye", NewColour.MAROON, "mixing/maroon_dye",
+			NewColour.OCHRE, "milling/ochre_dye", NewColour.SIENNA, "firing/sienna_dye", NewColour.TEAL, "airing/teal_dye",
+			NewColour.FOREST_GREEN, "mixing/forest_green_dye");
 		works.forEach((c, id) -> {
 			Item dye = ColourBlocks.of(c).dye.get();
 			List<ResourceLocation> from = h.getLevel().getRecipeManager().getRecipes().stream()
@@ -140,38 +161,38 @@ public class ColourTests {
 	/** Wool takes any colour and gives it up again, vanilla's and ours alike, and the rest are made as vanilla's are. */
 	@GameTest(template = GT.PLATFORM)
 	public static void woolAndTheRestAreDyedAndMadeAsVanillasAre(GameTestHelper h) {
-		Item mauveDye = mauve().dye.get();
-		ItemStack wool = GT.craft(h, mauveDye, Items.WHITE_WOOL);
-		h.assertTrue(wool.is(mauve().wool.get().asItem()), "white wool dyed mauve is " + wool);
-		ItemStack red = GT.craft(h, Items.RED_DYE, mauve().wool.get());
-		h.assertTrue(red.is(Items.RED_WOOL), "mauve wool dyed red is " + red);
-		ItemStack fromRed = GT.craft(h, mauveDye, Items.RED_WOOL);
-		h.assertTrue(fromRed.is(mauve().wool.get().asItem()), "red wool dyed mauve is " + fromRed);
-		ItemStack mint = GT.craft(h, ColourBlocks.of(NewColour.MINT).dye.get(), mauve().wool.get());
-		h.assertTrue(mint.is(ColourBlocks.of(NewColour.MINT).wool.get().asItem()), "mauve wool dyed mint is " + mint);
-		ItemStack carpet = GT.craft(h, mauve().wool.get(), mauve().wool.get());
-		h.assertTrue(carpet.is(mauve().carpet.get().asItem()) && carpet.getCount() == 3, "two mauve wool make " + carpet);
+		Item plumDye = plum().dye.get();
+		ItemStack wool = GT.craft(h, plumDye, Items.WHITE_WOOL);
+		h.assertTrue(wool.is(plum().wool.get().asItem()), "white wool dyed plum is " + wool);
+		ItemStack red = GT.craft(h, Items.RED_DYE, plum().wool.get());
+		h.assertTrue(red.is(Items.RED_WOOL), "plum wool dyed red is " + red);
+		ItemStack fromRed = GT.craft(h, plumDye, Items.RED_WOOL);
+		h.assertTrue(fromRed.is(plum().wool.get().asItem()), "red wool dyed plum is " + fromRed);
+		ItemStack mint = GT.craft(h, ColourBlocks.of(NewColour.MINT).dye.get(), plum().wool.get());
+		h.assertTrue(mint.is(ColourBlocks.of(NewColour.MINT).wool.get().asItem()), "plum wool dyed mint is " + mint);
+		ItemStack carpet = GT.craft(h, plum().wool.get(), plum().wool.get());
+		h.assertTrue(carpet.is(plum().carpet.get().asItem()) && carpet.getCount() == 3, "two plum wool make " + carpet);
 		Block glass = Blocks.GLASS;
-		ItemStack stained = GT.craft(h, glass, glass, glass, glass, mauveDye, glass, glass, glass, glass);
-		h.assertTrue(stained.is(mauve().stainedGlass.get().asItem()) && stained.getCount() == 8, "glass and mauve dye make " + stained);
-		ItemStack candle = GT.craft(h, Items.CANDLE, mauveDye);
-		h.assertTrue(candle.is(mauve().candle.get().asItem()), "a candle dyed mauve is " + candle);
-		Block w = mauve().wool.get();
+		ItemStack stained = GT.craft(h, glass, glass, glass, glass, plumDye, glass, glass, glass, glass);
+		h.assertTrue(stained.is(plum().stainedGlass.get().asItem()) && stained.getCount() == 8, "glass and plum dye make " + stained);
+		ItemStack candle = GT.craft(h, Items.CANDLE, plumDye);
+		h.assertTrue(candle.is(plum().candle.get().asItem()), "a candle dyed plum is " + candle);
+		Block w = plum().wool.get();
 		ItemStack banner = GT.craft(h, w, w, w, w, w, w, null, Items.STICK, null);
-		h.assertTrue(banner.is(mauve().banner.get().asItem()), "mauve wool and a stick make " + banner);
+		h.assertTrue(banner.is(plum().banner.get().asItem()), "plum wool and a stick make " + banner);
 		ItemStack bed = GT.craft(h, w, w, w, Blocks.OAK_PLANKS, Blocks.OAK_PLANKS, Blocks.OAK_PLANKS);
-		h.assertTrue(bed.is(mauve().bed.get().asItem()), "mauve wool and planks make " + bed);
-		ItemStack box = GT.craft(h, Items.SHULKER_BOX, mauveDye);
-		h.assertTrue(box.is(mauve().shulkerBox.get().asItem()), "a shulker box dyed mauve is " + box);
-		h.assertTrue(ShulkerBoxBlock.getBlockByColor(NewColour.MAUVE.dye()) == mauve().shulkerBox.get(),
-			"no mauve shulker box by colour");
+		h.assertTrue(bed.is(plum().bed.get().asItem()), "plum wool and planks make " + bed);
+		ItemStack box = GT.craft(h, Items.SHULKER_BOX, plumDye);
+		h.assertTrue(box.is(plum().shulkerBox.get().asItem()), "a shulker box dyed plum is " + box);
+		h.assertTrue(ShulkerBoxBlock.getBlockByColor(NewColour.PLUM.dye()) == plum().shulkerBox.get(),
+			"no plum shulker box by colour");
 		// terracotta glazes in a furnace, as vanilla's does
 		var glazing = h.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.SMELTING).stream()
-			.filter(r -> r.getResultItem(h.getLevel().registryAccess()).is(mauve().glazedTerracotta.get().asItem()))
+			.filter(r -> r.getResultItem(h.getLevel().registryAccess()).is(plum().glazedTerracotta.get().asItem()))
 			.findFirst();
-		h.assertTrue(glazing.isPresent(), "mauve terracotta does not glaze");
-		h.assertTrue(CandleCakeBlock.byCandle(mauve().candle.get()).is(mauve().candleCake.get()),
-			"a cake takes no mauve candle");
+		h.assertTrue(glazing.isPresent(), "plum terracotta does not glaze");
+		h.assertTrue(CandleCakeBlock.byCandle(plum().candle.get()).is(plum().candleCake.get()),
+			"a cake takes no plum candle");
 		h.succeed();
 	}
 
@@ -192,32 +213,32 @@ public class ColourTests {
 				c.id + "'s shulker box is not a shulker box's");
 		}
 		BlockPos foot = p(4, 2, 4);
-		BlockState bed = mauve().bed.get().defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH);
+		BlockState bed = plum().bed.get().defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH);
 		h.setBlock(foot, bed);
 		h.setBlock(foot.north(), bed.setValue(BedBlock.PART, BedPart.HEAD));
-		h.assertTrue(h.getBlockEntity(foot) instanceof BedBlockEntity b && b.getColor() == NewColour.MAUVE.dye(),
-			"a mauve bed has no bed block entity");
+		h.assertTrue(h.getBlockEntity(foot) instanceof BedBlockEntity b && b.getColor() == NewColour.PLUM.dye(),
+			"a plum bed has no bed block entity");
 		BlockPos banner = p(6, 2, 4);
-		h.setBlock(banner, mauve().banner.get());
-		h.assertTrue(h.getBlockEntity(banner) instanceof BannerBlockEntity b && b.getBaseColor() == NewColour.MAUVE.dye(),
-			"a mauve banner has no banner block entity");
+		h.setBlock(banner, plum().banner.get());
+		h.assertTrue(h.getBlockEntity(banner) instanceof BannerBlockEntity b && b.getBaseColor() == NewColour.PLUM.dye(),
+			"a plum banner has no banner block entity");
 		BlockPos box = p(8, 2, 4);
-		h.setBlock(box, mauve().shulkerBox.get());
-		h.assertTrue(h.getBlockEntity(box) instanceof ShulkerBoxBlockEntity b && b.getColor() == NewColour.MAUVE.dye(),
-			"a mauve shulker box has no shulker box block entity");
+		h.setBlock(box, plum().shulkerBox.get());
+		h.assertTrue(h.getBlockEntity(box) instanceof ShulkerBoxBlockEntity b && b.getColor() == NewColour.PLUM.dye(),
+			"a plum shulker box has no shulker box block entity");
 		h.succeed();
 	}
 
-	/** Mauve concrete powder sets beside water, and mauve wool burns, as vanilla's do. */
+	/** Plum concrete powder sets beside water, and plum wool burns, as vanilla's do. */
 	@GameTest(template = GT.PLATFORM)
 	public static void concretePowderSetsAndWoolBurns(GameTestHelper h) {
 		BlockPos powder = p(4, 2, 4);
-		h.setBlock(powder, mauve().concretePowder.get());
+		h.setBlock(powder, plum().concretePowder.get());
 		h.setBlock(powder.east(), Blocks.WATER);
-		BlockState wool = mauve().wool.get().defaultBlockState();
+		BlockState wool = plum().wool.get().defaultBlockState();
 		h.assertTrue(wool.getFlammability(h.getLevel(), h.absolutePos(p(6, 2, 4)), Direction.UP) == 60,
-			"mauve wool does not burn as wool does");
-		h.succeedWhen(() -> GT.assertIs(h, powder, mauve().concrete.get()));
+			"plum wool does not burn as wool does");
+		h.succeedWhen(() -> GT.assertIs(h, powder, plum().concrete.get()));
 	}
 
 	/**
@@ -248,7 +269,7 @@ public class ColourTests {
 			h.assertTrue(shorn.getDefaultLootTable().equals(EntityType.SHEEP.getDefaultLootTable()),
 				"a shorn " + c.id + " sheep would drop wool");
 			h.getLevel().getEntitiesOfClass(ItemEntity.class, around).forEach(ItemEntity::discard);
-			if (c == NewColour.ROSE) {
+			if (c == NewColour.SAGE) { // the last, id 31: every bit SheepMixin packs is set
 				shorn.setColor(DyeColor.RED);
 				h.assertTrue(shorn.getColor() == DyeColor.RED && shorn.isSheared(), "dyed red again it is " + shorn.getColor());
 			}
@@ -296,16 +317,16 @@ public class ColourTests {
 				"the foot of a " + c.id + " bed is a point of interest");
 		}
 		BlockPos foot = p(4, 2, 4);
-		BlockState bed = mauve().bed.get().defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH);
+		BlockState bed = plum().bed.get().defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH);
 		h.setBlock(foot, bed);
 		h.setBlock(foot.north(), bed.setValue(BedBlock.PART, BedPart.HEAD));
 		BlockPos head = h.absolutePos(foot.north());
 		MapColor footColour = h.getLevel().getBlockState(h.absolutePos(foot)).getMapColor(h.getLevel(), h.absolutePos(foot));
-		h.assertTrue(footColour == NewColour.MAUVE.mapColor, "a mauve bed shows on maps as " + footColour.id);
+		h.assertTrue(footColour == NewColour.PLUM.mapColor, "a plum bed shows on maps as " + footColour.id);
 		h.assertTrue(h.getLevel().getBlockState(head).getMapColor(h.getLevel(), head) == MapColor.WOOL,
-			"a mauve bed's pillow is not wool on maps");
+			"a plum bed's pillow is not wool on maps");
 		h.succeedWhen(() -> h.assertTrue(h.getLevel().getPoiManager().existsAtPosition(PoiTypes.HOME, head),
-			"a placed mauve bed is no villager's home"));
+			"a placed plum bed is no villager's home"));
 	}
 
 	/** A water cauldron washes the new banners and shulker boxes, and a dispenser puts the new carpets on llamas. */
@@ -314,18 +335,18 @@ public class ColourTests {
 		BlockPos cauldron = p(4, 2, 4);
 		h.setBlock(cauldron, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
 		Player player = h.makeMockSurvivalPlayer();
-		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(mauve().shulkerBox.get()));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(plum().shulkerBox.get()));
 		h.useBlock(cauldron, player);
-		h.assertTrue(player.getMainHandItem().is(Items.SHULKER_BOX), "washing a mauve shulker box left " + player.getMainHandItem());
-		ItemStack banner = new ItemStack(mauve().banner.get());
+		h.assertTrue(player.getMainHandItem().is(Items.SHULKER_BOX), "washing a plum shulker box left " + player.getMainHandItem());
+		ItemStack banner = new ItemStack(plum().banner.get());
 		CompoundTag patterns = new CompoundTag();
 		patterns.put("Patterns", new BannerPattern.Builder().addPattern(BannerPatterns.STRIPE_TOP, DyeColor.WHITE).toListTag());
 		BlockItem.setBlockEntityData(banner, BlockEntityType.BANNER, patterns);
 		player.setItemInHand(InteractionHand.MAIN_HAND, banner);
 		h.useBlock(cauldron, player);
 		ItemStack washed = player.getMainHandItem();
-		h.assertTrue(washed.is(mauve().banner.get().asItem()) && BannerBlockEntity.getPatternCount(washed) == 0,
-			"washing a mauve banner left " + washed + " " + washed.getTag());
+		h.assertTrue(washed.is(plum().banner.get().asItem()) && BannerBlockEntity.getPatternCount(washed) == 0,
+			"washing a plum banner left " + washed + " " + washed.getTag());
 		DispenserBlockAccessor dispenser = (DispenserBlockAccessor) Blocks.DISPENSER;
 		var vanilla = dispenser.mcremix$getDispenseMethod(new ItemStack(Items.PURPLE_CARPET));
 		for (NewColour c : NewColour.values())
@@ -342,17 +363,64 @@ public class ColourTests {
 	public static void theRecipeBookHasTheNewColoursAsItHasVanillas(GameTestHelper h) {
 		var recipes = h.getLevel().getRecipeManager();
 		for (String id : List.of("minecraft:dye_red_wool", "minecraft:dye_red_carpet", "minecraft:dye_red_bed",
-			"mcremix:dye_mauve_wool", "mcremix:dye_mauve_carpet", "mcremix:dye_mauve_bed")) {
+			"mcremix:dye_plum_wool", "mcremix:dye_plum_carpet", "mcremix:dye_plum_bed")) {
 			var recipe = recipes.byKey(new ResourceLocation(id)).orElse(null);
 			h.assertTrue(recipe instanceof CraftingRecipe crafting && crafting.category() == CraftingBookCategory.BUILDING,
 				id + " is not in the recipe book's building tab");
 		}
 		var advancements = h.getLevel().getServer().getAdvancements();
-		for (String id : List.of("mcremix:recipes/building_blocks/mauve_stained_glass",
-			"mcremix:recipes/building_blocks/dye_mauve_wool", "mcremix:recipes/decorations/mauve_bed",
-			"mcremix:recipes/misc/lilac_dye", "create:recipes/building_blocks/crafting/kinetics/mauve_seat",
-			"create:recipes/misc/crafting/kinetics/mauve_valve_handle_from_other_valve_handle"))
+		for (String id : List.of("mcremix:recipes/building_blocks/plum_stained_glass",
+			"mcremix:recipes/building_blocks/dye_plum_wool", "mcremix:recipes/decorations/plum_bed",
+			"mcremix:recipes/misc/lilac_dye", "mcremix:recipes/misc/orchid_dye", "mcremix:recipes/misc/sage_dye",
+			"create:recipes/building_blocks/crafting/kinetics/plum_seat",
+			"create:recipes/misc/crafting/kinetics/plum_valve_handle_from_other_valve_handle"))
 			h.assertTrue(advancements.getAdvancement(new ResourceLocation(id)) != null, id + " does not unlock its recipe");
+		h.succeed();
+	}
+
+	/**
+	 * The new colours' things are in vanilla's tabs only (Taran, 2026-11-30), every colour's beside the one it is
+	 * nearest: blocks in Colored Blocks, beds, banners, candles and shulker boxes in Functional Blocks as well, dyes in
+	 * Ingredients, all in the search tab, and none in this mod's own tab. JEI lists what the tabs list.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void theNewColoursAreInVanillasTabsAmongVanillasColours(GameTestHelper h) {
+		var params = new CreativeModeTab.ItemDisplayParameters(h.getLevel().enabledFeatures(), true,
+			h.getLevel().registryAccess());
+		Map<ResourceKey<CreativeModeTab>, List<String>> tabs = Map.of(
+			CreativeModeTabs.COLORED_BLOCKS, List.of("wool", "carpet", "terracotta", "concrete", "concrete_powder",
+				"glazed_terracotta", "stained_glass", "stained_glass_pane", "shulker_box", "bed", "candle", "banner"),
+			CreativeModeTabs.FUNCTIONAL_BLOCKS, List.of("shulker_box", "bed", "candle", "banner"),
+			CreativeModeTabs.INGREDIENTS, List.of("dye"));
+		h.assertTrue(Colours.TAB_ORDER.size() == DyeColor.values().length && Set.copyOf(Colours.TAB_ORDER).size()
+			== Colours.TAB_ORDER.size(), "the tabs' order does not list every colour once: " + Colours.TAB_ORDER);
+		tabs.forEach((key, kinds) -> {
+			CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.getOrThrow(key);
+			tab.buildContents(params);
+			List<Item> shown = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
+			Set<Item> searched = tab.getSearchTabDisplayItems().stream().map(ItemStack::getItem).collect(Collectors.toSet());
+			for (String kind : kinds) {
+				int last = -1;
+				String before = null;
+				for (String colour : Colours.TAB_ORDER) {
+					boolean ours = NewColour.of(DyeColor.byName(colour, DyeColor.WHITE)) != null;
+					ResourceLocation id = new ResourceLocation(ours ? McRemix.ID : "minecraft", colour + "_" + kind);
+					Item item = ForgeRegistries.ITEMS.getValue(id);
+					int at = shown.indexOf(item);
+					h.assertTrue(at > last, key.location() + " lists " + id + (at < 0 ? " nowhere" : " before " + before));
+					h.assertTrue(!ours || searched.contains(item), id + " is not in the search tab");
+					last = at;
+					before = colour;
+				}
+			}
+		});
+		CreativeModeTab main = ModCreativeTab.MAIN.get();
+		main.buildContents(params);
+		Set<Item> mods = main.getDisplayItems().stream().map(ItemStack::getItem).collect(Collectors.toSet());
+		h.assertTrue(mods.contains(ModBlocks.KILN.get().asItem()), "the mod's tab has no kiln");
+		for (NewColour c : NewColour.values())
+			for (ItemLike thing : ColourBlocks.of(c).items())
+				h.assertFalse(mods.contains(thing.asItem()), "the mod's tab lists " + thing.asItem());
 		h.succeed();
 	}
 
@@ -368,15 +436,15 @@ public class ColourTests {
 		loaded.load(saved);
 		h.assertTrue(loaded.getCollarColor() == NewColour.INDIGO.dye(), "an indigo collar loads as " + loaded.getCollarColor());
 		ItemStack boots = DyeableLeatherItem.dyeArmor(new ItemStack(Items.LEATHER_BOOTS),
-			List.of((DyeItem) ColourBlocks.of(NewColour.ROSE).dye.get()));
+			List.of((DyeItem) ColourBlocks.of(NewColour.ORCHID).dye.get()));
 		int colour = ((DyeableLeatherItem) Items.LEATHER_BOOTS).getColor(boots);
-		h.assertTrue(near(colour, NewColour.ROSE.diffuse), "rose leather is " + Integer.toHexString(colour));
+		h.assertTrue(near(colour, NewColour.ORCHID.diffuse), "orchid leather is " + Integer.toHexString(colour));
 		SignText text = new SignText().setColor(NewColour.MINT.dye());
 		SignText back = SignText.DIRECT_CODEC.parse(NbtOps.INSTANCE,
 			SignText.DIRECT_CODEC.encodeStart(NbtOps.INSTANCE, text).result().orElseThrow()).result().orElseThrow();
 		h.assertTrue(back.getColor() == NewColour.MINT.dye(), "mint sign text comes back " + back.getColor());
-		MapDecoration.Type flag = new MapBanner(BlockPos.ZERO, NewColour.MAUVE.dye(), null).getDecoration();
-		h.assertTrue(flag == MapDecoration.Type.BANNER_MAGENTA, "a mauve banner shows on maps as " + flag);
+		MapDecoration.Type flag = new MapBanner(BlockPos.ZERO, NewColour.PLUM.dye(), null).getDecoration();
+		h.assertTrue(flag == MapDecoration.Type.BANNER_PURPLE, "a plum banner shows on maps as " + flag);
 		h.succeed();
 	}
 

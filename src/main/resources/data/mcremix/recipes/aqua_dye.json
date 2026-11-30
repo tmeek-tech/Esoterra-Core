@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "aqua_dye",
+  "ingredients": [
+    {
+      "item": "mcremix:teal_dye"
+    },
+    {
+      "item": "minecraft:white_dye"
+    }
+  ],
+  "result": {
+    "item": "mcremix:aqua_dye",
+    "count": 2
+  }
+}

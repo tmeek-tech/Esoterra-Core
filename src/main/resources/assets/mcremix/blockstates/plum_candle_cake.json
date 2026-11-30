@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "mcremix:block/plum_candle_cake"
+    },
+    "lit=true": {
+      "model": "mcremix:block/plum_candle_cake_lit"
+    }
+  }
+}
