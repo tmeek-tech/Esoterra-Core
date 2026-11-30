@@ -125,7 +125,7 @@ public class OilScenes {
 		scene.idle(15);
 		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("The Diesel Engine: a cylinder, a flywheel and a smoke stack. Its shaft comes out both sides")
+			.text("The Diesel Engine: one cylinder, its crank in plain sight, a flywheel and a smoke stack. Its shaft comes out both sides")
 			.pointAt(util.vector().blockSurface(engine, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(100);
@@ -215,7 +215,7 @@ public class OilScenes {
 		scene.idle(15);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
-			.text("The Gasoline Engine: a little air-cooled twin with a fan for a flywheel")
+			.text("The Gasoline Engine: a V6, its six pistons out where you can watch them")
 			.pointAt(util.vector().blockSurface(engine, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(90);

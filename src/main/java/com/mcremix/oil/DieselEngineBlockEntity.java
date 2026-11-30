@@ -31,6 +31,8 @@ import net.minecraft.world.phys.Vec3;
  */
 public class DieselEngineBlockEntity extends FuelEngineBlockEntity {
 	public static final int SPEED = 32, CRANK_SPEED = 8, CRANK_TICKS = 40;
+	/** It chugs and puffs smoke every this many ticks while it runs, and its rain cap jumps with each puff. */
+	public static final int PUFF_TICKS = 7;
 	/** Capacity a RPM at full power: 16,384 su at 32 RPM, as a full-size steam engine gives. */
 	public static final float SU_PER_RPM = 512;
 
@@ -108,13 +110,13 @@ public class DieselEngineBlockEntity extends FuelEngineBlockEntity {
 	protected void effects() {
 		RandomSource random = level.random;
 		long now = level.getGameTime();
-		if (now % 7 == 0)
+		if (now % PUFF_TICKS == 0)
 			level.playLocalSound(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5,
 				SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.BLOCKS, 0.35f, 0.55f + random.nextFloat() * 0.05f,
 				false);
-		if (now % 7 == 0 || random.nextInt(6) == 0) {
+		if (now % PUFF_TICKS == 0 || random.nextInt(6) == 0) {
 			Vec3 stack = stackTop();
-			level.addParticle(now % 7 == 0 ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE,
+			level.addParticle(now % PUFF_TICKS == 0 ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE,
 				stack.x + (random.nextDouble() - .5) * .1, stack.y, stack.z + (random.nextDouble() - .5) * .1, 0, 0.06,
 				0);
 		}

@@ -127,22 +127,22 @@
 				"572A092DC2C0A9B6"
 			]
 			description: [
-				"A supercharged V8 in place of the diesel: quicker off the line, about 160 km/h flat out, and thirstier. It runs on gasoline or, weaker, naphtha."
+				"The gasoline engine's V6 in place of the diesel: quicker off the line, about 160 km/h flat out, and thirstier. It runs on gasoline or, weaker, naphtha."
 				""
-				"Its blower sticks up through the hood, so everyone knows."
+				"It sits down in the hood, so you can watch the pistons go and still see the road."
 			]
-			id: "6B29E0FC605B5C9F"
+			id: "604C777A4918486E"
 			optional: true
 			rewards: [ ]
-			subtitle: "A blower through the hood"
+			subtitle: "Pistons in plain sight"
 			tasks: [
 				{
-					id: "5B863E56CAB843F6"
+					id: "4555DA9F527B9B73"
 					item: "mcremix:offroader_gasoline_engine"
 					type: "item"
 				}
 			]
-			title: "Off-Roader V8"
+			title: "Off-Roader V6"
 			x: 1.75d
 			y: 1.75d
 		}

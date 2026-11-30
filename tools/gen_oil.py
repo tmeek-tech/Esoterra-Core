@@ -13,17 +13,22 @@ import random
 from PIL import Image
 
 import gen_decor as D
+from gen_gasoline import r3, wheel, wheel_elements
 
 G = None  # gen_assets, set by run()
 
-# the engine is bare dark steel all over, as the mod's steel is (Taran, 0.36.0: no green; 0.36.1: no yellow brass)
+# the engine is bare dark steel all over, as the mod's steel is (Taran, 0.36.0: no green; 0.36.1: no yellow brass), its
+# moving parts polished (0.61.0)
 STEEL = D.STEEL
+POLISHED = [(96, 96, 100), (112, 112, 116), (128, 128, 132), (146, 146, 150), (164, 164, 168), (182, 182, 186),
+            (200, 200, 204)]
 
 
 def run(gen):
     global G
     G = gen
     textures()
+    check_stroke()
     diesel_engine()
     steel_flywheel()
     recipes()
@@ -159,6 +164,29 @@ def inlet(seed):
     return img
 
 
+def polished(seed):
+    """Polished steel, for what moves in the open: the crank's pin, the rod, the piston and the governor's balls. A
+    shade lighter than the body all over and bright along its top, so the moving parts read against the dark frame."""
+    img = mottled(seed, POLISHED, 3, speckle=0.1)
+    px = img.load()
+    for x in range(16):
+        px[x, 0] = D.shade(POLISHED, 6)
+        px[x, 15] = D.shade(POLISHED, 1)
+    return img
+
+
+def bore(seed):
+    """The cylinder's open back, end on: dark steel round the bore the piston slides out of, lit along its rim."""
+    img = body(seed)
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            if 4 <= x <= 11 and 4 <= y <= 11:
+                edge = x in (4, 11) or y in (4, 11)
+                px[x, y] = D.shade(STEEL, 5 if edge and (x == 4 or y == 4) else 2 if edge else 1)
+    return img
+
+
 def petroleum_coke():
     return G.lump_texture(31, (0x14, 0x14, 0x16), (0x6A, 0x6C, 0x74), accent=(0x9C, 0xA0, 0xAA), accent_chance=0.12)
 
@@ -179,6 +207,8 @@ def textures():
     D.png(base(4606), 'diesel_engine_base')
     D.png(fitting(4607), 'diesel_engine_fitting')
     D.png(inlet(4608), 'diesel_engine_inlet')
+    D.png(polished(4609), 'diesel_engine_polished')
+    D.png(bore(4610), 'diesel_engine_bore')
     G.save_png(petroleum_coke(), G.asset('textures', 'item', 'petroleum_coke.png'))
     G.save_png(paraffin_wax(), G.asset('textures', 'item', 'paraffin_wax.png'))
     for name in ('petroleum_coke', 'paraffin_wax'):
@@ -257,16 +287,25 @@ def flywheel_elements(axis='y', spokes=8):
     return els
 
 
+# the engine's middle line, where its piston, rod and crank run (EngineParts.DIESEL_LINE)
+LINE = 7.5
+# the crank's throw and the rod's length, in pixels, as EngineParts has them
+THROW, ROD = 1.5, 3.0
+# the governor's spindle, its foot and how far out its balls swing; the stack's top, where the rain cap hinges
+GOVERNOR = (7.0, 12.25, 12.5)
+STACK_TOP = 15.5
+
+
 def engine_elements():
     """
-    The engine's body facing north, filling the block but for the flywheel's side: a base plate bolted down at its
-    corners, a broad crankcase the shaft runs through, a bearing housing each side where the shaft comes out, the big
-    finned cylinder pointing out of its front on the shaft's line with its head, the exhaust stack rising off the
-    head, and the fuel tank on the crankcase with its filler cap, all dark steel (Taran, 0.36.1: no yellow). On its
-    back, where fuel comes in, a steel inlet flange in the face's middle, flush with it, where a pipe's rim covers it,
-    on a neck out of the crankcase, and a steel line from it up the back and into the tank (Taran, 0.36.0: show where
-    the pipe goes); under it, a steel ring round the bore a pipe from below feeds. The shaft and flywheel are the
-    partial.
+    The engine's frame facing north, open so its works show (0.61.0, Taran: "Can you make the diesel engine look
+    cooler?", and on the card: open it up, its parts moving): on the base plate a bed carrying the finned cylinder at
+    its front, its back open where the piston slides out, and two pedestals with the main bearings either side of the
+    crank, narrow so it shows round them; behind the crank the fuel tank, the governor's gearbox on it, and a fuel line
+    from it over the crank to the injector on the cylinder; the exhaust stack on the head. All dark steel (Taran,
+    0.36.1: no yellow). On its back, where fuel comes in, the steel inlet flange in the face's middle, flush with it;
+    under it, the steel ring round the bore a pipe from below feeds. What moves is drawn as parts (EngineParts): the
+    shaft and flywheel, the crank's two discs and pin, the rod, the piston, the governor and the stack's rain cap.
     """
     plate = box('#body', (1.5, 0, 1), (12.5, 2, 15))
     # the base's ring under the block's middle, where a pipe below meets it
@@ -275,33 +314,138 @@ def engine_elements():
         'south': D.face('#inlet', [5, 5, 11, 11], cull='south'), 'north': D.face('#fitting', [5, 5, 11, 11]),
         **{d: D.face('#fitting', [5, 5, 11, 6]) for d in ('east', 'west', 'up', 'down')}})
     bolts = [box('#fitting', (x, 2, z), (x + 1, 2.75, z + 1), skip=('down',))
-             for x in (2.25, 10.75) for z in (1.75, 14)]
-    return [
-        plate,
-        *bolts,
-        box('#body', (2, 2, 4.5), (12, 13, 14)),
-        box('#body', (1, 4.5, 4.5), (2, 11.5, 11.5)),
-        box('#body', (12, 4.5, 4.5), (13, 11.5, 11.5)),
-        box('#cylinder', (3.5, 4.5, 0.5), (10.5, 11.5, 4.5)),
-        box('#cylinder', (2.5, 3.5, 1), (11.5, 12.5, 1.75)),
-        box('#cylinder', (2.5, 3.5, 2.25), (11.5, 12.5, 3)),
-        box('#cylinder', (2.5, 3.5, 3.5), (11.5, 12.5, 4.25)),
-        box('#body', (4, 5, 0), (10, 11, 0.5)),
-        box('#stack', (6, 11.5, 1.25), (8, 15, 3.25)),
-        box('#stack', (5.5, 15, 0.75), (8.5, 15.75, 3.75)),
-        box('#tank', (3, 13, 6), (11, 15.5, 12.5)),
-        box('#fitting', (6.5, 15.5, 8.5), (7.5, 16, 9.5)),
-        box('#fitting', (6, 6, 14), (10, 10, 15), skip=('north', 'south')),
-        flange,
-        box('#fitting', (7.5, 10, 14), (8.5, 14, 15), skip=('north', 'down')),
-        box('#fitting', (7.5, 13, 12.5), (8.5, 14, 14), skip=('north', 'south', 'down')),
-    ]
+             for x in (2.25, 10.75) for z in (1.75, 13.25)]
+    cylinder = box('#body', (LINE - 3.5, 4.5, 0.5), (LINE + 3.5, 11.5, 4.5))
+    cylinder['faces']['south'] = D.face('#bore', [4, 4, 12, 12])
+    els = [plate, *bolts,
+           # the bed, the cylinder's foot on it, and the cylinder with four deep fins and its head
+           box('#body', (2, 2, 0.75), (13, 4, 11.75)),
+           box('#body', (LINE - 3.5, 4, 0.85), (LINE + 3.5, 4.5, 4.5), skip=('down',)),
+           cylinder]
+    els += [box('#cylinder', (LINE - 4.5, 4, z), (LINE + 4.5, 13, z + 0.5), skip=('down',))
+            for z in (0.75, 1.75, 2.75, 3.75)]
+    els += [box('#body', (LINE - 3, 5, 0), (LINE + 3, 11, 0.5)),
+            # the pedestals either side of the crank, narrow so it shows round them, their bearing caps, and the
+            # bearing out of the left side
+            box('#body', (2, 4, 6.5), (3.5, 10, 9.5)), box('#body', (11.5, 4, 6.5), (13, 10, 9.5)),
+            box('#fitting', (1.75, 10, 6.25), (3.75, 11, 9.75)), box('#fitting', (11.25, 10, 6.25), (13.25, 11, 9.75)),
+            box('#body', (1, 5.1, 5.1), (2, 10.9, 10.9)),
+            # the tank behind the crank, the governor's gearbox on it, the inlet on its back
+            box('#tank', (3.5, 2, 12), (11.5, 11, 15)),
+            box('#body', (GOVERNOR[0] - 1.5, 11, GOVERNOR[2] - 1), (GOVERNOR[0] + 1.5, GOVERNOR[1], GOVERNOR[2] + 1.5)),
+            box('#fitting', (6, 6, 14), (10, 10, 15), skip=('north', 'south')),
+            flange,
+            # the fuel line up out of the tank, forward over the crank and down into the injector on the cylinder
+            box('#fitting', (9, 11, 12.5), (9.5, 13.75, 13)),
+            box('#fitting', (9, 13.25, 2.25), (9.5, 13.75, 12.5), skip=('north', 'south')),
+            box('#fitting', (8.75, 13, 1.75), (9.75, 14, 2.75)),
+            # the exhaust stack on the head, banded, its rain cap the part on top
+            box('#stack', (LINE - 1.25, 11.5, 1.15), (LINE + 0.75, STACK_TOP, 3.35), skip=('up',)),
+            box('#stack', (LINE - 1.5, 13.5, 1), (LINE + 1, 14, 3.5)),
+            ]
+    for e in els:
+        r3(e)
+    return els
+
+
+def check_stroke():
+    """The piston's crown stays in the cylinder's bore, between its head and its open back, all the way round, the
+    piston placed as EngineParts places it (0.61.0: a 2 px throw on a 4.25 px rod put the crown through the head at the
+    top of the stroke)."""
+    crown = min(e['from'][2] for e in piston_elements()) - 8
+    for step in range(360):
+        a = math.radians(step)
+        pin_y, pin_z = THROW * math.sin(a), -THROW * math.cos(a)
+        z = 8 + pin_z - math.sqrt(ROD * ROD - pin_y * pin_y) + crown
+        assert 0.5 <= z <= 4.5, f"the diesel's piston crown is at {z:.2f} px at {step} degrees, out of its bore"
+
+
+def crank_elements():
+    """The crank, modelled along x round the block's middle with its pin toward the front (the piston's top dead
+    centre): two spoked discs, a counterweight in each opposite the pin, and the pin between them."""
+    els = []
+    for x0 in (LINE - 3.5, LINE + 2.5):
+        els += wheel_elements(wheel('#flywheel', '#body', 3.5, 1.0, (x0, x0 + 1), spokes=4, spoke_half=0.5), 'x')
+        els.append(r3(box('#body', (x0 - 0.1, 6.5, 9.25), (x0 + 1.1, 9.5, 10.85))))
+    els.append(r3(box('#polished', (LINE - 2.5, 8 - 0.75, 8 - THROW - 0.75), (LINE + 2.5, 8 + 0.75, 8 - THROW + 0.75))))
+    return els
+
+
+def rod_elements():
+    """The connecting rod, modelled from its small end at the block's middle toward the back, its big end round the
+    crank's pin a rod's length along."""
+    return [r3(box('#polished', (7.5, 7.5, 8), (8.5, 8.5, 8 + ROD))),
+            r3(box('#polished', (7.25, 7.25, 7.25), (8.75, 8.75, 8.75))),
+            r3(box('#polished', (7, 7, 8 + ROD - 1), (9, 9, 8 + ROD + 1)))]
+
+
+def piston_elements():
+    """The piston, modelled with its pin at the block's middle: its crown two and a half pixels ahead, in the
+    cylinder, its skirt a pixel behind, sliding out of the cylinder's open back."""
+    return [r3(box('#polished', (6.5, 6.5, 5.5), (9.5, 9.5, 9)))]
+
+
+def governor_elements():
+    """The governor's spindle, modelled upright from the block's middle bottom, with a collar and a cap."""
+    return [r3(box('#polished', (7.5, 0, 7.5), (8.5, 3.5, 8.5))),
+            r3(box('#body', (7, 1, 7), (9, 1.75, 9))),
+            r3(box('#polished', (7.25, 3.25, 7.25), (8.75, 4, 8.75)))]
+
+
+def flyball_elements():
+    """One of the governor's two balls on its arm, hanging from its pivot at the block's middle."""
+    return [r3(box('#polished', (7.75, 5.5, 7.75), (8.25, 8, 8.25))),
+            r3(box('#polished', (7.25, 4, 7.25), (8.75, 5.5, 8.75)))]
+
+
+def rain_cap_elements():
+    """The stack's rain cap, modelled closed where it sits, hinged at its back edge."""
+    return [r3(box('#stack', (LINE - 1.75, STACK_TOP, 0.75), (LINE + 1.25, STACK_TOP + 0.5, 3.75)))]
+
+
+def still_parts():
+    """The works standing still at the piston's top dead centre, as the item shows them: the crank with its pin to
+    the front, the rod straight back from the piston to it, the governor with its balls hanging out a little, and
+    the rain cap closed."""
+    import copy
+    els = []
+
+    def moved(elements, dx=0.0, dy=0.0, dz=0.0):
+        out = []
+        for e in elements:
+            e = copy.deepcopy(e)
+            e['from'] = [e['from'][0] + dx, e['from'][1] + dy, e['from'][2] + dz]
+            e['to'] = [e['to'][0] + dx, e['to'][1] + dy, e['to'][2] + dz]
+            if 'rotation' in e:
+                o = e['rotation']['origin']
+                e['rotation']['origin'] = [o[0] + dx, o[1] + dy, o[2] + dz]
+            out.append(r3(e))
+        return out
+    pin = 8 - THROW - ROD
+    els += crank_elements()
+    els += moved(rod_elements(), LINE - 8, 0, pin - 8)
+    els += moved(piston_elements(), LINE - 8, 0, pin - 8)
+    gx, gy, gz = GOVERNOR
+    els += moved(governor_elements(), gx - 8, gy, gz - 8)
+    for side in (1, -1):
+        for e in moved(flyball_elements(), gx - 8, gy + 3.25 - 8, gz - 8):
+            e['rotation'] = {'origin': [gx, gy + 3.25, gz], 'axis': 'z', 'angle': 22.5 * side}
+            els.append(e)
+    els += rain_cap_elements()
+    return els
 
 
 ENGINE_TEXTURES = {'body': 'mcremix:block/diesel_engine_body', 'cylinder': 'mcremix:block/diesel_engine_cylinder',
                    'stack': 'mcremix:block/diesel_engine_stack', 'tank': 'mcremix:block/diesel_engine_tank',
                    'base': 'mcremix:block/diesel_engine_base', 'fitting': 'mcremix:block/diesel_engine_fitting',
-                   'inlet': 'mcremix:block/diesel_engine_inlet', 'particle': 'mcremix:block/diesel_engine_body'}
+                   'inlet': 'mcremix:block/diesel_engine_inlet', 'bore': 'mcremix:block/diesel_engine_bore',
+                   'particle': 'mcremix:block/diesel_engine_body'}
+PART_TEXTURES = {'body': 'mcremix:block/diesel_engine_body', 'flywheel': 'mcremix:block/diesel_engine_flywheel',
+                 'polished': 'mcremix:block/diesel_engine_polished', 'stack': 'mcremix:block/diesel_engine_stack',
+                 'particle': 'mcremix:block/diesel_engine_polished'}
+# the moving parts EngineParts places, each its own model under diesel_engine/
+PARTS = {'crank': crank_elements, 'rod': rod_elements, 'piston': piston_elements, 'governor': governor_elements,
+         'flyball': flyball_elements, 'rain_cap': rain_cap_elements}
 # its shaft is steel, as the steel flywheel's is
 FLYWHEEL_TEXTURES = {'flywheel': 'mcremix:block/diesel_engine_flywheel', 'shaft': 'mcremix:block/steel_axis',
                      'shaft_end': 'mcremix:block/steel_axis_top', 'particle': 'mcremix:block/diesel_engine_flywheel'}
@@ -311,10 +455,13 @@ def diesel_engine():
     D.model('diesel_engine', {'parent': 'minecraft:block/block', 'textures': ENGINE_TEXTURES,
                               'elements': engine_elements()})
     D.model('diesel_engine/flywheel', {'textures': FLYWHEEL_TEXTURES, 'elements': flywheel_elements('y')})
-    # the item shows the flywheel on its shaft, lying across the engine; smaller than a block's, as the wheel is bigger
-    D.item_model('diesel_engine', {'parent': 'minecraft:block/block', 'textures': {**ENGINE_TEXTURES,
-                                                                                   **FLYWHEEL_TEXTURES},
-                                   'elements': engine_elements() + flywheel_elements('x'),
+    for name, make in PARTS.items():
+        D.model(f'diesel_engine/{name}', {'textures': PART_TEXTURES, 'elements': make()})
+    # the item shows the flywheel on its shaft, lying across the engine, and its works standing still; smaller than a
+    # block's, as the wheel is bigger
+    textures = {**ENGINE_TEXTURES, **FLYWHEEL_TEXTURES, **PART_TEXTURES, 'particle': ENGINE_TEXTURES['particle']}
+    D.item_model('diesel_engine', {'parent': 'minecraft:block/block', 'textures': textures,
+                                   'elements': engine_elements() + flywheel_elements('x') + still_parts(),
                                    'display': {'gui': {'rotation': [30, 225, 0], 'scale': [0.5, 0.5, 0.5]},
                                                'fixed': {'rotation': [0, 0, 0], 'scale': [0.4, 0.4, 0.4]}}})
     turn = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
@@ -581,9 +728,10 @@ def lang():
         # the engine
         'block.mcremix.diesel_engine': 'Diesel Engine',
         'block.mcremix.diesel_engine.tooltip.summary': (
-            'An old stationary engine: one cylinder, a _flywheel_ and a smoke stack. Pipe _diesel_ or _kerosene_ into '
-            'its _back_ or _bottom_, or pour it in by bucket. It gives _32 RPM_ and _16,384 su_, a whole steam '
-            'engine\'s worth, burning a bucket of diesel every _50 seconds_. Kerosene gives _three quarters_ of that.'),
+            'An old stationary engine, opened up: one cylinder, its crank in plain sight, a _flywheel_ and a smoke '
+            'stack. Pipe _diesel_ or _kerosene_ into its _back_ or _bottom_, or pour it in by bucket. It gives '
+            '_32 RPM_ and _16,384 su_, a whole steam engine\'s worth, burning a bucket of diesel every _50 seconds_. '
+            'Kerosene gives _three quarters_ of that.'),
         'block.mcremix.diesel_engine.tooltip.condition1': 'Starting',
         'block.mcremix.diesel_engine.tooltip.behaviour1': (
             'It must be _cranked_: with fuel in it, turn its shaft at _8 RPM_ or more, by a _hand crank_ or any turning '

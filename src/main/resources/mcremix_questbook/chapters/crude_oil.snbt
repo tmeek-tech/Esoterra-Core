@@ -160,7 +160,7 @@
 				"68E9C213795BDD64"
 			]
 			description: [
-				"A little air-cooled twin with a fan for a flywheel: twice the diesel's speed at half its strength. A redstone signal starts it and keeps it going; cut the signal and it stops."
+				"A V6 with its pistons out in the open: twice the diesel's speed at half its strength. A redstone signal starts it and keeps it going; cut the signal and it stops."
 				""
 				"Stall it with the signal on and it tries again by itself. No crank, no sore arm."
 				""

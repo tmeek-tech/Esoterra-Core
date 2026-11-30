@@ -837,8 +837,8 @@ c.q('reforming', 3, -1, 'Reforming Naphtha', 'Gasoline over alumina', [
 	"@Ponder: the Steel Furnace, naphtha or gasoline.",
 ], [item('mcremix:gasoline_bucket')], deps=['cuts', 'aluminium:alumina', 'steel_furnace:steel_furnace'])
 c.q('gasoline_engine', 3, 0, 'The Gasoline Engine', 'Redstone is its key', [
-	"A little air-cooled twin with a fan for a flywheel: twice the diesel's speed at half its strength. A redstone "
-	"signal starts it and keeps it going; cut the signal and it stops.",
+	"A V6 with its pistons out in the open: twice the diesel's speed at half its strength. A redstone signal starts "
+	"it and keeps it going; cut the signal and it stops.",
 	"Stall it with the signal on and it tries again by itself. No crank, no sore arm.",
 	"@JEI: the Gasoline Engine tab. Ponder: the gasoline engine.",
 ], [item('mcremix:gasoline_engine')], deps=['reforming'])
@@ -1132,10 +1132,10 @@ c.q('chassis', 2, 0, 'Chassis', "The frame it's built on", [
 c.q('engine', 2, 1, 'Off-Roader Engine', 'A diesel under the hood', [
 	"A small diesel engine with a battery to start it. It runs on diesel or, weaker, kerosene.",
 ], [item('mcremix:offroader_engine')], deps=['crude_oil:engine', 'dyes:lead_acid'])
-c.q('v8', 1, 1, 'Off-Roader V8', 'A blower through the hood', [
-	"A supercharged V8 in place of the diesel: quicker off the line, about 160 km/h flat out, and thirstier. It "
-	"runs on gasoline or, weaker, naphtha.",
-	"Its blower sticks up through the hood, so everyone knows.",
+c.q('v6', 1, 1, 'Off-Roader V6', 'Pistons in plain sight', [
+	"The gasoline engine's V6 in place of the diesel: quicker off the line, about 160 km/h flat out, and thirstier. "
+	"It runs on gasoline or, weaker, naphtha.",
+	"It sits down in the hood, so you can watch the pistons go and still see the road.",
 ], [item('mcremix:offroader_gasoline_engine')], deps=['engine', 'crude_oil:gasoline_engine'], optional=True)
 c.q('body', 2, 2, 'Body', 'Brass, andesite and an awning', [
 	"Andesite casing round a plank deck, a brass hood with a cog on top and an awning over the lot. The seats are "

@@ -135,7 +135,7 @@ public class GasolineEngineBlockEntity extends FuelEngineBlockEntity {
 		return side == null || side == Direction.DOWN || side == Direction.UP;
 	}
 
-	/** It putters quickly, and thin smoke puffs out of its muffler. */
+	/** It putters quickly, and thin smoke puffs out of its tailpipe. */
 	@Override
 	protected void effects() {
 		RandomSource random = level.random;
@@ -150,12 +150,10 @@ public class GasolineEngineBlockEntity extends FuelEngineBlockEntity {
 		}
 	}
 
-	/** The end of its muffler, low on its left, toward its back. */
+	/** The end of its tailpipe, out of the muffler low under its left end, under the belt. */
 	public Vec3 mufflerEnd() {
-		Direction facing = facing();
-		Vec3 back = Vec3.atLowerCornerOf(facing.getOpposite().getNormal());
-		Vec3 left = Vec3.atLowerCornerOf(facing.getCounterClockWise().getNormal());
-		return Vec3.atCenterOf(worldPosition).add(back.scale(0.47)).add(left.scale(0.39)).add(0, -0.3, 0);
+		Vec3 left = Vec3.atLowerCornerOf(facing().getCounterClockWise().getNormal());
+		return Vec3.atCenterOf(worldPosition).add(left.scale(0.52)).add(0, -0.33, 0);
 	}
 
 	@Override
