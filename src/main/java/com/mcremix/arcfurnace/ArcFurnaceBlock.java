@@ -85,8 +85,8 @@ public class ArcFurnaceBlock extends HorizontalElectricBlock implements IBE<ArcF
 	}
 
 	/**
-	 * Taking it away turns the rest of the furnace back into what it was built from, and it drops the furnace's item.
-	 * Not while moving, when Create lifts a contraption's blocks one at a time.
+	 * Taking it away turns the rest of the furnace back into what it was built from, and it drops the transformer core
+	 * built into its place. Not while moving, when Create lifts a contraption's blocks one at a time.
 	 */
 	@Override
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
@@ -121,7 +121,7 @@ public class ArcFurnaceBlock extends HorizontalElectricBlock implements IBE<ArcF
 	@Override
 	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
 		Player player) {
-		return ArcFurnaceLayout.BLUEPRINT.item();
+		return ArcFurnaceLayout.BLUEPRINT.pick(state);
 	}
 
 	@Override

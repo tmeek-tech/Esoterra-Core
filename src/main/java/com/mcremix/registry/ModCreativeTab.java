@@ -33,11 +33,12 @@ public class ModCreativeTab {
 	 * are kept only so that worlds that have them still load. JEI builds its list from the creative tabs, so it leaves
 	 * them out too. The new colours' dyes and blocks are left out as well: they are in vanilla's tabs, among vanilla's
 	 * colours, instead (Colours.fillTabs); so are the woods' chests and crafting tables, beside vanilla's
-	 * (ModWoodBlocks.fillTabs).
+	 * (ModWoodBlocks.fillTabs). And the items multiblocks built of ordinary blocks are shown as (0.70.0), which set
+	 * nothing down: JEI is given those itself, for their pages (RemixJeiPlugin).
 	 */
 	public static boolean shown(Item item) {
 		return !(item instanceof BlockItem block && Weathering.pastLastStage(block.getBlock().defaultBlockState()))
-			&& !Colours.isColourItem(item) && !ModWoodBlocks.isWoodItem(item);
+			&& !Colours.isColourItem(item) && !ModWoodBlocks.isWoodItem(item) && !ModAssembly.isIcon(item);
 	}
 
 	public static void register(IEventBus modBus) {

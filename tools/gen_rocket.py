@@ -440,10 +440,23 @@ def rocket_ponder():
 
 
 def rocket_data():
-    # the sections have no loot tables: since 0.63.0 a formed section's block drops the block built into its place, in
-    # code, and the rest turn back into what they were built from (gen_assembly.py writes their cores', the engine's
-    # keeping crumpled legs)
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'fusion_heater.json'), G.loot_self('fusion_heater'))
+    loot = lambda name, obj: G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), obj)
+    # a section drops once, from whichever part is broken: the rest go with it, dropping nothing (a player's break
+    # drops from the core instead), so a drill or an explosion that takes one part still leaves the section's item.
+    # Not the pad: since 0.70.0 it forms from steel casing round andesite bars, and each of its blocks drops what was
+    # built into its place, in code
+    for name in SECTIONS:
+        if name != 'launch_pad':
+            loot(name, G.loot_self(name))
+    loot('fusion_heater', G.loot_self('fusion_heater'))
+    # an engine whose legs crumpled stays crumpled as an item, set down again crumpled, until it's mended (0.54.0);
+    # a whole one drops plain, stacking with new ones
+    engine = G.loot_self('rocket_engine')
+    engine['pools'][0]['entries'][0]['functions'] = [{
+        'function': 'minecraft:copy_state', 'block': 'mcremix:rocket_engine', 'properties': ['crumpled'],
+        'conditions': [{'condition': 'minecraft:block_state_property', 'block': 'mcremix:rocket_engine',
+                        'properties': {'crumpled': 'true'}}]}]
+    loot('rocket_engine', engine)
 
 
 # ------------------------------------------------------------------------------------------------ recipes
@@ -456,16 +469,12 @@ def recipes():
             'type': 'mcremix:pressurizing', 'heat': 'cold', 'min_speed': 256, 'processingTime': 10,
             'ingredients': [fluid(gas, 100)], 'results': [fluid(f'hot_compressed_{gas}', 100)]})
 
-    # the rocket's sections, each built on the mechanical crafter: the pad a steel deck with fuel lines through it, the
-    # engine a titanium chamber and pumps over a steel bell between its fins, the tanks plated round a fluid tank, the
-    # hold plated round two chests, the nose a titanium cone over a cabin of three seats with its windows, circuit and
-    # screen (the countdown and the sums are the nose's). No copper (Taran, 0.47.1): titanium in its place.
+    # the rocket's sections but the pad (formed from its blocks since 0.70.0), each built on the mechanical crafter. No
+    # copper (Taran, 0.47.1): titanium in its place.
     crafted = lambda name, pattern, key: G.recipe(f'mechanical_crafting/{name}', {
         'type': 'create:mechanical_crafting', 'acceptMirrored': True, 'key': key, 'pattern': pattern,
         'result': item(name)})
     plates = lambda metal: {'tag': f'forge:plates/{metal}'}
-    crafted('launch_pad', ['SSS', 'PAP', 'SSS'],
-            {'S': plates('steel'), 'P': item('create:fluid_pipe'), 'A': item('create:andesite_casing')})
     # Since 0.70.1 (Taran: "Can you make bigger recipes for rocket parts using the mechanical crafter?") each section's
     # recipe is a side view of it, seven crafters wide and as tall as the section is (three rows a block, near enough):
     # the decoupler three, the tanks and the hold five, the engine seven, the nose nine. Each is drawn in its section's
@@ -640,7 +649,6 @@ def lang():
         'biome.mcremix.lunar_mare': 'Lunar Mare',
         'death.attack.mcremix.vacuum': '%1$s ran out of air',
         'death.attack.mcremix.vacuum.player': '%1$s ran out of air while fighting %2$s',
-        'mcremix.moon.no_fire': 'Nothing burns without air',
         # helium-3 and the fusion heater (0.54.0)
         'fluid.mcremix.helium_3': 'Helium-3',
         'block.mcremix.helium_3': 'Helium-3',
@@ -659,9 +667,9 @@ def lang():
         # the rocket (0.47.0): its sections
         'block.mcremix.launch_pad': 'Launch Pad',
         'block.mcremix.launch_pad.tooltip.summary': (
-            'Where a rocket _stands_ and _fuels_: set it down and build round it, then each section on it the same '
-            'way, _engine first_. Pipe _kerosene_, _liquid hydrogen_ and _liquid oxygen_ into its _sides_: each goes '
-            'up to its own tanks, lowest first. The smoke rolls out of _vents_ at its front and back.'),
+            'Where a rocket _stands_ and _fuels_. Stack its sections on it, _engine first_. Pipe _kerosene_, _liquid '
+            'hydrogen_ and _liquid oxygen_ into its _sides_: each goes up to its own tanks, lowest first. The smoke '
+            'rolls out of _vents_ at its front and back.'),
         'block.mcremix.launch_pad.tooltip.condition1': 'Given a redstone signal',
         'block.mcremix.launch_pad.tooltip.behaviour1': (
             'Starts the _10 second_ countdown, if someone sits in the nose and the rocket can make the trip.'),
@@ -806,4 +814,9 @@ def lang():
         'mcremix.rocket.hud.keys': 'W/S: throttle',
         'mcremix.rocket.hud.computer': 'Flight computer',
     }
-    D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))
+
+    def update(obj):
+        # a section with no room to go down says nothing since 0.70.0, as every placing refusal is (Taran's card)
+        obj.pop('mcremix.rocket.no_room', None)
+        obj.update(text)
+    D.merge_json(G.asset('lang', 'en_us.json'), update)

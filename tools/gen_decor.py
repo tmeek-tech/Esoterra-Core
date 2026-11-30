@@ -551,8 +551,28 @@ def creosote():
 
 # ------------------------------------------------------------------------------------------------ argon tubes
 
+# The colours a tube glows (decor.TubeColour): argon's own violet, and those a Chimney Spider Spine from Exploration
+# Remix gives its line, as that mod colours its spiders (its block.Neon). Violet's glow is drawn as it always was.
+TUBE_COLOURS = {'magenta': (255, 70, 205), 'lime': (176, 255, 70), 'light_blue': (125, 175, 255)}
+
+
+def tube_glow(name, side, mid, core):
+    """The gas filling the bore, 3 px across (texels 6 to 9): its colour at its sides, lighter down the middle."""
+    glow = Image.new('RGBA', (16, 16))
+    px = glow.load()
+    rng = random.Random(4601)
+    for y in range(16):
+        for x in range(16):
+            edge = min(x, 15 - x)
+            base = side if edge < 6 else mid if edge == 6 else core
+            f = 0.95 + rng.random() * 0.07
+            px[x, y] = tuple(min(255, int(c * f)) for c in base) + (255,)
+    png(glow, name)
+
+
 def argon_textures():
-    """Clear glass with a highlight down one side; argon's glow, violet with a paler core; the nickel end caps."""
+    """Clear glass with a highlight down one side; argon's glow, violet with a paler core, and the glow in each colour a
+    spine gives; the nickel end caps."""
     glass = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     px = glass.load()
     for y in range(16):
@@ -561,18 +581,11 @@ def argon_textures():
         px[1, y] = (250, 252, 255, 200)
         px[2, y] = (236, 240, 250, 120)
     png(glass, 'argon_tube_glass')
-    glow = Image.new('RGBA', (16, 16))
-    px = glow.load()
-    rng = random.Random(4601)
-    # the gas fills the bore, 3 px across (texels 6 to 9): violet at its sides, lighter down the middle, which still
-    # reads violet through the glass
-    for y in range(16):
-        for x in range(16):
-            edge = min(x, 15 - x)
-            base = (120, 64, 222) if edge < 6 else (150, 92, 240) if edge == 6 else (190, 142, 255)
-            f = 0.95 + rng.random() * 0.07
-            px[x, y] = tuple(min(255, int(c * f)) for c in base) + (255,)
-    png(glow, 'argon_tube_glow')
+    # violet, lighter down the middle, which still reads violet through the glass
+    tube_glow('argon_tube_glow', (120, 64, 222), (150, 92, 240), (190, 142, 255))
+    for colour, rgb in TUBE_COLOURS.items():
+        tube_glow(f'argon_tube_glow_{colour}', tuple(int(c * 0.8) for c in rgb), tuple(int(c * 0.94) for c in rgb),
+                  tuple(int(c + (255 - c) * 0.42) for c in rgb))
     cap = Image.new('RGBA', (16, 16))
     px = cap.load()
     for y in range(16):
@@ -607,6 +620,9 @@ def argon_tube():
         **{d: face('#glow' if lit else '#cap', [6.5, 0, 9.5, 16]) for d in ('north', 'south', 'east', 'west')}},
         light=lit, shade=not lit)
     model('argon_tube_lit', {'parent': 'minecraft:block/block', 'textures': tex, 'elements': [core(True)]})
+    for colour in TUBE_COLOURS:
+        model(f'argon_tube_lit_{colour}', {'parent': 'mcremix:block/argon_tube_lit',
+                                           'textures': {'glow': f'mcremix:block/argon_tube_glow_{colour}'}})
     # unlit, the gas is not seen: only a fine dark electrode wire runs a little way in from each end
     wire = [el((7.5, 0, 7.5), (8.5, 4, 8.5), box_faces('#cap', (7.5, 0, 7.5), (8.5, 4, 8.5))),
             el((7.5, 12, 7.5), (8.5, 16, 8.5), box_faces('#cap', (7.5, 12, 7.5), (8.5, 16, 8.5)))]
@@ -625,7 +641,9 @@ def argon_tube():
         add = lambda m, when: parts.append({'when': {'axis': axis, **when}, 'apply': {'model': f'mcremix:block/{m}',
                                                                                          **rot}})
         add('argon_tube_glass', {})
-        add('argon_tube_lit', {'lit': 'true'})
+        add('argon_tube_lit', {'lit': 'true', 'colour': 'violet'})
+        for colour in TUBE_COLOURS:
+            add(f'argon_tube_lit_{colour}', {'lit': 'true', 'colour': colour})
         add('argon_tube_unlit', {'lit': 'false'})
         add('argon_tube_cap_top', {top_end: 'false'})
         add('argon_tube_collar_top', {top_end: 'true'})
@@ -826,7 +844,13 @@ def lang():
         'block.mcremix.argon_tube.tooltip.summary': (
             'A glass tube of _argon_ that _glows violet_ with about _800 V_ across its two ends, as a _transformer_ '
             'gives, and stays lit down to _600 V_. Tubes set end to end _join_ into one line; wire them _in series_ '
-            'with short jumpers between the ends, each needing its 800 V, or feed each on its own.'),
+            'with short jumpers between the ends, each needing its 800 V, or feed each on its own. A _Chimney Spider '
+            'Spine_ from Exploration Remix, used on a tube, lights its _whole line_ in its spider\'s colour.'),
+        'mcremix.goggles.argon_tube.colour': 'Colour: %s',
+        'mcremix.argon_tube.colour.violet': 'Violet',
+        'mcremix.argon_tube.colour.magenta': 'Magenta',
+        'mcremix.argon_tube.colour.lime': 'Lime',
+        'mcremix.argon_tube.colour.light_blue': 'Light blue',
         'mcremix.goggles.argon_tube.volts': 'Across it: %s V',
         'mcremix.goggles.argon_tube.lit': 'Glowing, %s mA',
         'mcremix.goggles.argon_tube.too_low': 'Dark: needs %s V to strike',

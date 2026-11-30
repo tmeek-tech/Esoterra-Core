@@ -183,11 +183,13 @@ public class TitaniumScenes {
 		Vec3 clamps = util.vector().of(3.5, 4.4, 3.5);
 		Vec3 roof = util.vector().of(3.5, 3.7, 3.5);
 
-		// built a block at a time (0.63.0): the deck, the girders and the casing, then its item, the transformer
+		// built a block at a time (0.70.0): the deck, the girders and the casing, then the transformer core
 		Blueprint blueprint = ArcFurnaceLayout.BLUEPRINT;
-		Assembling.unform(scene, blueprint, core, Direction.NORTH);
+		BlockPos origin = util.grid().at(2, 1, 2);
+		Assembling.unform(scene, blueprint, origin, Direction.NORTH);
 		for (int y = 0; y < 4; y++) {
-			scene.world().showSection(Assembling.layer(util, blueprint, core, Direction.NORTH, y), Direction.DOWN);
+			scene.world().showSection(Assembling.layer(util, blueprint, origin, Direction.NORTH, y,
+				ArcFurnaceLayout.CORE), Direction.DOWN);
 			scene.idle(8);
 		}
 		scene.idle(7);
@@ -199,15 +201,15 @@ public class TitaniumScenes {
 		scene.idle(100);
 		scene.overlay().showControls(util.vector().topOf(core.below()), Pointing.DOWN, 30)
 			.rightClick()
-			.withItem(ModBlocks.ARC_FURNACE_ITEM.asStack());
+			.withItem(new ItemStack(ArcFurnaceLayout.transformerCore()));
 		scene.idle(10);
 		scene.world().showSection(coreBlock, Direction.DOWN);
 		scene.idle(15);
-		Assembling.form(scene, blueprint, core, Direction.NORTH, furnace);
+		Assembling.form(scene, blueprint, origin, Direction.NORTH, furnace);
 		scene.idle(10);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("Its item is the transformer, and whatever goes in last assembles the lot. Molten titanium eats any crucible, so it melts in a water-cooled copper vessel")
+			.text("A Transformer Core on the gantry's back corner finishes it, though any block can go in last. Molten titanium eats any crucible, so it melts in a water-cooled copper vessel")
 			.pointAt(front)
 			.placeNearTarget();
 		scene.idle(110);

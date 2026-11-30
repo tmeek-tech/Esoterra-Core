@@ -109,16 +109,20 @@
 				"77A54992179DB0AA"
 			]
 			description: [
-				"A steel deck to stack the rocket on. Pipe kerosene and liquid oxygen into its sides and each goes up to its own tanks, lowest first."
+				"Steel casing round andesite bars, for the rocket to stand on. Pipe kerosene and liquid oxygen into its sides and each goes up to its own tanks, lowest first."
 			]
 			id: "55397611A01627D9"
 			rewards: [ ]
 			subtitle: "Fuelled from below"
 			tasks: [
 				{
+					icon: "mcremix:launch_pad"
 					id: "3B013375D5DF4EF2"
-					item: "mcremix:launch_pad"
-					type: "item"
+					observe_type: 2
+					timer: 10L
+					title: "Build a Launch Pad"
+					to_observe: "mcremix:launch_pad"
+					type: "observation"
 				}
 			]
 			title: "Launch Pad"
@@ -158,7 +162,7 @@
 				"2572C9F375A2AA39"
 			]
 			description: [
-				"Build the engine, the tanks and the nose up from the pad, each round its item, fill it up, sit in and start the countdown. The rocket climbs until the sky goes black, crosses over and comes down on its engine, over the spot it left from."
+				"Stack the engine, the tanks and the nose on the pad, fill it up, sit in and start the countdown. The rocket climbs until the sky goes black, crosses over and comes down on its engine, over the spot it left from."
 				""
 				"Up there you fall six times slower and jump three times as high."
 				""
