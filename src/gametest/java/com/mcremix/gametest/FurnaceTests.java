@@ -85,21 +85,20 @@ public class FurnaceTests {
 		GT.click(h, control, chest, Direction.NORTH, .5, ItemStack.EMPTY);
 		h.assertTrue(control.containerMenu != control.inventoryMenu, "a click on a chest should open it");
 
-		String[][] cases = { { "furnace", "mcremix.furnace.cold" }, { "smoker", "mcremix.furnace.workstation" },
-			{ "blast furnace", "mcremix.furnace.workstation" } };
+		// a puff of ash, and no pop-up (Taran asked for none)
+		String[] names = { "furnace", "smoker", "blast furnace" };
 		BlockPos[] at = { furnace, smoker, blast };
 		for (int i = 0; i < at.length; i++) {
 			TestPlayer player = GT.player(h, at[i].north(2));
 			GT.click(h, player, at[i], Direction.NORTH, .5, ItemStack.EMPTY);
-			h.assertTrue(player.containerMenu == player.inventoryMenu, "the " + cases[i][0] + " menu should stay shut");
-			String said = Keys.of(player.actionBar);
-			h.assertTrue(said.contains("[" + cases[i][1] + "]"), "the " + cases[i][0] + " should say " + cases[i][1]
-				+ ", said " + said);
+			h.assertTrue(player.containerMenu == player.inventoryMenu, "the " + names[i] + " menu should stay shut");
+			h.assertTrue(player.actionBar.isEmpty(), "the " + names[i] + " should say nothing, said "
+				+ Keys.of(player.actionBar));
 
 			// holding something does not get round it
 			TestPlayer holding = GT.player(h, at[i].north(2));
 			GT.click(h, holding, at[i], Direction.NORTH, .5, new ItemStack(Items.RAW_IRON));
-			h.assertTrue(holding.containerMenu == holding.inventoryMenu, "the " + cases[i][0] + " menu should stay shut");
+			h.assertTrue(holding.containerMenu == holding.inventoryMenu, "the " + names[i] + " menu should stay shut");
 		}
 
 		// sneaking with a block in hand still builds against it

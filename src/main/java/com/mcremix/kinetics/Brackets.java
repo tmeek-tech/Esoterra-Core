@@ -23,9 +23,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -126,15 +124,10 @@ public final class Brackets {
 
 	/**
 	 * A bracket used on anything that takes no bracket goes down on its own (Taran, 0.15.1). With nothing solid to bolt
-	 * to, the player is told so.
+	 * to, it doesn't, with no pop-up saying why (Taran asked for none).
 	 */
 	public static InteractionResult placeStanding(BracketBlockItem item, UseOnContext context) {
-		BlockPlaceContext place = new BlockPlaceContext(context);
-		InteractionResult result = item.place(place);
-		if (!result.consumesAction() && context.getPlayer() instanceof ServerPlayer player
-			&& item.getBlock() instanceof BracketBlock block && place.canPlace() && placementState(block, place) == null)
-			player.displayClientMessage(Component.translatable("mcremix.bracket.nothing_to_bolt_to"), true);
-		return result;
+		return item.place(new BlockPlaceContext(context));
 	}
 
 	/** Whether {@code stack} is a shaft or cog, which goes into a bracket standing on its own instead of beside it. */
@@ -280,7 +273,7 @@ public final class Brackets {
 
 	/**
 	 * Create's bracket item used on a shaft or cog, but fitted only where it can bolt: the clicked face's far side first,
-	 * then the others by where the player looks. With nothing solid beside the part it says so and fits nothing.
+	 * then the others by where the player looks. With nothing solid beside the part it fits nothing, and says nothing.
 	 */
 	public static InteractionResult useOn(BracketBlockItem item, UseOnContext context) {
 		Level level = context.getLevel();
@@ -294,11 +287,8 @@ public final class Brackets {
 			return InteractionResult.SUCCESS;
 
 		Optional<BlockState> fitted = boltedBracket(block, level, pos, part, player, context.getClickedFace());
-		if (fitted.isEmpty()) {
-			if (player != null)
-				player.displayClientMessage(Component.translatable("mcremix.bracket.nothing_to_bolt_to"), true);
+		if (fitted.isEmpty())
 			return InteractionResult.SUCCESS;
-		}
 		BlockState old = behaviour.getBracket();
 		BlockState bracket = fitted.get();
 		if (old == bracket)

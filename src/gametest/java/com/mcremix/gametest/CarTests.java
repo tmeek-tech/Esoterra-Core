@@ -121,7 +121,7 @@ public class CarTests {
 		h.assertTrue(walled == InteractionResult.FAIL, "set down into a wall: " + walled);
 		h.assertTrue(player.getMainHandItem().getCount() == 1, "a chassis that didn't go down was used up");
 		h.assertTrue(cars(h).isEmpty(), "a car in the wall");
-		h.assertTrue(player.actionBar.stream().anyMatch(m -> m.getString().contains("room")), "no word why");
+		h.assertTrue(player.actionBar.isEmpty(), "and say nothing (no pop-up), said " + player.actionBar);
 		// in the open
 		for (int x = 6; x <= 10; x++)
 			h.setBlock(p(x, 3, 10), Blocks.AIR);

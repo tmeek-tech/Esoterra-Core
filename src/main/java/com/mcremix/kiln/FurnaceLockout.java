@@ -7,13 +7,11 @@ import com.mcremix.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -52,11 +50,7 @@ public class FurnaceLockout {
 		if (level.isClientSide || event.getHand() != InteractionHand.MAIN_HAND)
 			return;
 
-		boolean workstation = PoiTypes.forState(state).isPresent();
-		player.displayClientMessage(
-			Component.translatable(workstation ? "mcremix.furnace.workstation" : "mcremix.furnace.cold"), true);
-
-		// a cold puff of ash from the mouth
+		// a cold puff of ash from the mouth, and no pop-up (Taran asked for none)
 		Direction facing = state.hasProperty(HorizontalDirectionalBlock.FACING)
 			? state.getValue(HorizontalDirectionalBlock.FACING) : Direction.UP;
 		double x = pos.getX() + .5 + facing.getStepX() * .55;

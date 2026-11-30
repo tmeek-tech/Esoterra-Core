@@ -15,7 +15,6 @@ import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -46,11 +45,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.ToolActions;
 
 /**
- * A blast furnace section's blocks (0.53.0): the parts of one section three blocks across, built block by block round
- * its item since 0.63.0 ({@link BlastFurnaceSection#blueprint}); taking one away turns the rest back into what they
- * were built from. The middle of each layer draws that layer (the hearth's front and
- * left too, for its runner and slag notch, which reach out past it); the rest draw nothing. Every part has the same
- * block entity, which hands on to the hearth's core whatever is asked of it ({@link BlastFurnaceBlockEntity}).
+ * A blast furnace section's blocks (0.53.0): the parts of one section three blocks across, built block by block since
+ * 0.63.0, from bricks, steel casing, steel pipes and the like since 0.70.0 ({@link BlastFurnaceSection#blueprint});
+ * taking one away turns the rest back into what they were built from. The middle of each layer draws that layer (the
+ * hearth's front and left too, for its runner and slag notch, which reach out past it); the rest draw nothing. Every
+ * part has the same block entity, which hands on to the hearth's core whatever is asked of it
+ * ({@link BlastFurnaceBlockEntity}).
  * <p>
  * Flint and steel or a fire charge on any of it lights the furnace, a shovel puts it out; ore, coke and flux in the
  * hand go in at its top, and an empty hand takes slag from its hearth.
@@ -158,7 +158,7 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		IBE.onRemove(state, level, pos, newState);
 	}
 
-	/** What was built into its place: its item, a brick, a casing, a pipe. */
+	/** What was built into its place: a brick, a steel casing, a steel pipe, a crucible or a hopper. */
 	@Override
 	@SuppressWarnings("deprecation")
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
@@ -173,7 +173,7 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 	@Override
 	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
 		Player player) {
-		return BlastFurnaceSection.blueprint(kind).item();
+		return BlastFurnaceSection.blueprint(kind).pick(state);
 	}
 
 	/** Every part of a section holds on to the rest, so a contraption that takes one takes the section. */
@@ -220,13 +220,11 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		ItemStack held = player.getItemInHand(hand);
 		BlastFurnaceBlockEntity core = BlastFurnaceBlockEntity.coreOf(level, pos);
 		if (core == null) {
-			// a lighter, or at a top what it would smelt, is told there is no furnace; anything else goes on to be used
+			// a lighter, or at a top what it would smelt, does nothing with no furnace, and says nothing (Taran asked
+			// for no pop-up); anything else goes on to be used
 			if (held.is(ModTags.Items.FURNACE_LIGHTERS) || kind == Kind.TOP && (BlastFurnaceBlockEntity.isOre(level, held)
-				|| BlastFurnaceBlockEntity.isFuel(held) || BlastFurnaceBlockEntity.isFlux(held))) {
-				if (!level.isClientSide)
-					player.displayClientMessage(Component.translatable("mcremix.blast_furnace.no_hearth"), true);
+				|| BlastFurnaceBlockEntity.isFuel(held) || BlastFurnaceBlockEntity.isFlux(held)))
 				return InteractionResult.sidedSuccess(level.isClientSide);
-			}
 			return InteractionResult.PASS;
 		}
 		if (held.is(ModTags.Items.FURNACE_LIGHTERS)) {
@@ -235,13 +233,9 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 			boolean flint = held.isDamageableItem();
 			level.playSound(null, pos, flint ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRECHARGE_USE,
 				SoundSource.BLOCKS, 1, level.random.nextFloat() * 0.4f + 0.8f);
-			if (core.isLit())
+			// with no air or no coke it doesn't catch, and says nothing of why (Taran asked for no pop-up)
+			if (core.isLit() || core.light() != null)
 				return InteractionResult.SUCCESS;
-			Component why = core.light();
-			if (why != null) {
-				player.displayClientMessage(why, true);
-				return InteractionResult.SUCCESS;
-			}
 			if (flint)
 				held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
 			else if (!player.isCreative())

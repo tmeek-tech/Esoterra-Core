@@ -87,18 +87,19 @@ from any heat source, the iron soaks up carbon and comes out as four **Blister S
 Blister steel is brittle, and only a Mechanical Press beats it into a **steel ingot**. Ingots press into **steel
 sheets**, and a sheet applied to a stripped log makes **Steel Casing**, the way Create makes its casings.
 
-**The blast furnace.** For steel in bulk, a **Blast Furnace** is stacked from steel sections, each built a block at a
-time round its item: a **Hearth** (bricks under a ring of steel casing), a **Bosh** (a ring of steel pipes), one to
-four **Stack Rings** (bricks bound in steel casing) and a **Top** (steel casing, pipes at the corners). Charge iron
-ore, coke and limestone (or calcite, chalk or quicklime) at the top, blow air into the bosh with an Encased Fan (1 mB
-a tick for every 16 RPM) and light it with flint and steel. Each ore runs down into the hearth as an ingot's worth of
-molten **Pig Iron**, every two give a Slag out of the notch, and the taphole pours into whatever stands under its
-runner: Sand Molds, a crucible or a converter. Each ring past the first gets half an ore more out of a coke. Its top
-gas, piped off the ducts on the sides of the top's smooth steel cone, feeds **Hot Blast Stoves**, two across and seven
-tall, which burn it to heat their checker bricks and blow air through them as Searing hot blast: piped into the bosh
-through steel, it smelts twice as fast on the same coke. Top gas nothing draws burns off at the bleeders. A **Bessemer
-Converter** on a shaft takes the pig iron and blows air through it, or oxygen five times as fast; the carbon burning
-keeps it molten, and tipped, it pours steel.
+**The blast furnace.** For steel in bulk, a **Blast Furnace** is stacked from sections, each formed from ordinary
+blocks the moment the last goes in: a **Hearth** (bricks under a ring of steel casing round a crucible), a **Bosh** (a
+ring of steel pipes), one to four **Stack Rings** (bricks bound in steel casing) and a **Top** (steel casing round a
+hopper, pipes at the corners). Charge iron ore, coke and limestone (or calcite, chalk or quicklime) at the top, blow
+air into the bosh with an Encased Fan (1 mB a tick for every 16 RPM) and light it with flint and steel. Each ore runs
+down into the hearth as an ingot's worth of molten **Pig Iron**, every two give a Slag out of the notch, and the
+taphole pours into whatever stands under its runner: Sand Molds, a crucible or a converter. Each ring past the first
+gets half an ore more out of a coke. Its top gas, piped off the ducts on the sides of the top's smooth steel cone,
+feeds **Hot Blast Stoves**, two across and seven tall (a brick plinth with a steel pipe at one corner and five courses
+of steel casing), which burn it to heat their checker bricks and blow air through them as Searing hot blast: piped
+into the bosh through steel, it smelts twice as fast on the same coke. Top gas nothing draws burns off at the
+bleeders. A **Bessemer Converter** on a shaft takes the pig iron and blows air through it, or oxygen five times as
+fast; the carbon burning keeps it molten, and tipped, it pours steel.
 
 **Supports.** Shafts and cogs no longer hang in the air. Each is held by a **support**: a machine,
 gearbox, clutch, gearshift, chain drive, encased shaft or cog, or a shaft or cog with a **bracket** bolted to a solid
@@ -476,11 +477,11 @@ chlorine (sodium meeting water goes off with a bang and a burst of fire). Rutile
 **Rutile Briquettes**, and chlorine run over one in a Steel Furnace at Blazing gives **titanium tetrachloride**, which
 fumes into white smoke and acid mist if it escapes. Stirred with molten sodium in a steel vat it leaves **titanium
 sponge** and salt. The **Arc Furnace** melts it into **titanium ingots**. It's a Power Grid multiblock three blocks
-across and four tall, built a block at a time round its item, the transformer: an industrial iron deck, girder posts
-and gantry, and copper casing round where the vessel goes. Built, it is a vessel on rockers under a gantry of Create's
-girders, with three Carbon Electrodes hanging from copper arms. Its arc is a quarter-ohm load, 20 V for 1.6 kW,
-melting only from 400 W. Water piped into its jacket keeps it from overheating, and once it has made 16 it tips and
-pours them onto a depot, belt or chest under its spout.
+across and four tall, formed from ordinary blocks when the last goes in: an industrial iron deck, girder posts and
+gantry, copper casing round where the vessel goes and a Power Grid transformer core at the gantry's back corner.
+Formed, it is a vessel on rockers under a gantry of Create's girders, with three Carbon Electrodes hanging from copper
+arms. Its arc is a quarter-ohm load, 20 V for 1.6 kW, melting only from 400 W. Water piped into its jacket keeps it
+from overheating, and once it has made 16 it tips and pours them onto a depot, belt or chest under its spout.
 
 **New colours.** Sixteen dye colours join vanilla's sixteen. The coal tar colours, from the dye works: **plum**,
 **indigo**, **malachite green** and **maroon**, with **lilac**, **periwinkle** and **mint** mixed from the first three
@@ -523,35 +524,34 @@ wears one, cats sit on them, and crimson and warped ones never burn. Anything ma
 box, chest boats, Create's blueprint and mechanical crafter) takes any wood's. They sit in vanilla's creative tabs
 beside vanilla's.
 
-**The rocket and the moon.** A rocket is built of sections three blocks across, each built a block at a time round
-its item in a hull (steel casing, titanium plating, aluminium casing or white wool) and stacked square on the one
-under it: a **Launch Pad**, a **Rocket Engine** standing on its fins, **Rocket Kerosene
-Tanks** and **Rocket Oxygen Tanks** (liquid oxygen is liquefied from the air column's oxygen, as liquid air is), a
-**Rocket Cargo Hold** that holds a double chest, and a **Rocket Nose** with three seats in its cabin under a smooth
-titanium cone. Pipes into the pad fill the tanks, the lowest first, and about two oxygen tanks burn with each kerosene
-tank. **Rocket Hydrogen Tanks** take liquid hydrogen instead (electrolysis hydrogen squeezed, then liquefied with
-liquid nitrogen to chill it): light for its push but bulky, and it boils off while it waits, 4 mB a second a tank. A
-**Rocket Decoupler** between one stage's tanks and the next stage's engine splits the rocket into stages: the bottom
-one burns first and, run dry, drops away for good as the next engine lights, so a taller rocket carries more. Use the
-rocket to climb aboard, then use it from your seat (or power the pad) to start the count: ten seconds on screen, the
-engine lit at three, lift-off at zero, with smoke rolling out of the pad's vents and the bell glowing hotter as it
-climbs. Seen from behind (F5), the view swings round the rocket's middle, far enough out to take in all of it, and
-comes in as each stage drops away. Goggles on any part say whether it can make the trip, stage by stage, and what's
-stopping it. It weighs each
-section and what it holds, gives the engine 1,500 kN of thrust and works out what the fuel aboard is worth against the
-4,500 m/s the moon takes (1,200 home): an engine, two kerosene tanks, three oxygen tanks, a hold and the nose go there
-and back. It climbs until the sky goes black and crosses over, and the first player aboard flies it down over the same
-spot, opening and closing the throttle with the forward and back keys by the instruments on screen. Coming in faster
-than 3 m/s crumples the engine's legs, grounding it until four Titanium Sheets mend them, and faster than 6 hurts the
-crew; with nobody aboard it lands itself. Landed, it turns back into blocks with what is left of its fuel in its tanks.
-Launch from stone, concrete or steel: the exhaust scorches grass and sets wood alight. The **moon** is a world of its
-own, reached only by rocket: bright anorthosite highlands and dark basalt plains, craters with ice in the oldest
-floors, footprints in the dust, and Earth hanging in a black sky through its phases. Things fall at a sixth of Earth's
-gravity and you jump three times as high. There's no air, so wear Create's diving helmet and a backtank, which a Spout
-fills from a bucket of oxygen or air (900 seconds of breath); nothing burns but a Steel Furnace fed oxygen, and water
-boils away. Armalcolite at the hearts of its ilmenite beds crushes straight to rutile, and its regolith fired Blazing
-gives off helium-3, which a **Fusion Heater** under a boiler burns for as much heat as two superheated blaze burners.
-Going home is the same again, on fuel brought out.
+**The rocket and the moon.** A rocket is built of sections three blocks across, each placed and broken whole and
+stacked square on the one under it: a **Launch Pad** (formed from steel casing round andesite bars), a **Rocket
+Engine** standing on its fins, **Rocket Kerosene Tanks** and **Rocket Oxygen Tanks** (liquid oxygen is liquefied from
+the air column's oxygen, as liquid air is), a **Rocket Cargo Hold** that holds a double chest, and a **Rocket Nose**
+with three seats in its cabin under a smooth titanium cone. Pipes into the pad fill the tanks, the lowest first, and
+about two oxygen tanks burn with each kerosene tank. **Rocket Hydrogen Tanks** take liquid hydrogen instead
+(electrolysis hydrogen squeezed, then liquefied with liquid nitrogen to chill it): light for its push but bulky, and
+it boils off while it waits, 4 mB a second a tank. A **Rocket Decoupler** between one stage's tanks and the next
+stage's engine splits the rocket into stages: the bottom one burns first and, run dry, drops away for good as the next
+engine lights, so a taller rocket carries more. Use the rocket to climb aboard, then use it from your seat (or power
+the pad) to start the count: ten seconds on screen, the engine lit at three, lift-off at zero, with smoke rolling out
+of the pad's vents and the bell glowing hotter as it climbs. Seen from behind (F5), the view swings round the rocket's
+middle, far enough out to take in all of it, and comes in as each stage drops away. Goggles on any part say whether it
+can make the trip, stage by stage, and what's stopping it. It weighs each section and what it holds, gives the engine
+1,500 kN of thrust and works out what the fuel aboard is worth against the 4,500 m/s the moon takes (1,200 home): an
+engine, two kerosene tanks, three oxygen tanks, a hold and the nose go there and back. It climbs until the sky goes
+black and crosses over, and the first player aboard flies it down over the same spot, opening and closing the throttle
+with the forward and back keys by the instruments on screen. Coming in faster than 3 m/s crumples the engine's legs,
+grounding it until four Titanium Sheets mend them, and faster than 6 hurts the crew; with nobody aboard it lands
+itself. Landed, it turns back into blocks with what is left of its fuel in its tanks. Launch from stone, concrete or
+steel: the exhaust scorches grass and sets wood alight. The **moon** is a world of its own, reached only by rocket:
+bright anorthosite highlands and dark basalt plains, craters with ice in the oldest floors, footprints in the dust,
+and Earth hanging in a black sky through its phases. Things fall at a sixth of Earth's gravity and you jump three
+times as high. There's no air, so wear Create's diving helmet and a backtank, which a Spout fills from a bucket of
+oxygen or air (900 seconds of breath); nothing burns but a Steel Furnace fed oxygen, and water boils away. Armalcolite
+at the hearts of its ilmenite beds crushes straight to rutile, and its regolith fired Blazing gives off helium-3,
+which a **Fusion Heater** under a boiler burns for as much heat as two superheated blaze burners. Going home is the
+same again, on fuel brought out.
 
 **The off-roader.** A lifted four-by-four of the mod's own on tyres two blocks tall, built where it stands: set a
 **Chassis** down on open ground, then click on four **Wheels**, a **Gasoline Engine** (the block itself, before the body covers it; its V6

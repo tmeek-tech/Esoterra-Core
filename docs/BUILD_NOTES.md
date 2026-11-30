@@ -7880,6 +7880,68 @@ Steel Furnace with nothing to burn, a blast furnace with no hearth, air or coke,
 fire on the moon; a rocket's launch problems, full seats and legs short of sheets to mend them. Status lines (the
 off-roader's fuel, a rocket staging and landing) are another kind.
 
+## 106. No pop-up when placing or lighting is refused (0.69.2)
+
+Section 105 listed the other action-bar lines that say why something won't go, and asked Taran whether any should go
+too. Taran's answer on 2026-11-30 at 21:03 UTC was "All placing and lighting ones": every placing and lighting pop-up
+on the list goes; the off-roader's and the rocket's lines stay. Built on 0.69.1 (main 64879001). As in section 105,
+every rule stays as it was: only the text above the hotbar goes, with its lang keys.
+
+**Placing.**
+- A bracket with nothing solid to bolt to (`Brackets.placeStanding`, `Brackets.useOn`) goes on nowhere and fits
+  nothing, without "Nothing solid beside it to bolt a bracket to".
+- A steam engine against another metal's tank is refused, without "%s goes only on %s boilers": `SteamEngines.refuse`
+  and `boilerFor` are gone, and so is the mixin method that called them (`SteamEngineBlockMixin.mcremix$sayWhichTank`).
+- A vat mixer used on a vat of another metal (`VatMixerBlock`) goes on nowhere, without "%s only fits %s" and the four
+  vat names it filled in.
+- The off-roader's chassis (`ChassisItem`) goes down only where the whole car fits, without "Not enough room for the
+  whole car here".
+- A multiblock core used with an empty hand (`SectionCoreBlock.use`) forms its multiblock if nothing is missing and
+  nothing stands in the way, and otherwise does nothing: no "Needs ..." list and no "clear the space". Goggles still
+  list what it needs and how many cells are blocked (`SectionCoreBlockEntity`), and its ghosts still show where.
+  `mcremix.assembly.count` and `.blocked` stay for goggles and JEI; `.needs` and `.clear`, now unused, stay for the
+  multiblocks thread's 0.70.0, which uses them again.
+- Vanilla's cracked furnace, smoker and blast furnace (`FurnaceLockout`) stay shut with their cold puff of ash, without
+  "This furnace is cracked and cold for good..." or, for a villager's workstation, "It cannot cook any more...".
+
+**Lighting.**
+- Flint and steel or a fire charge on a Furnace, kiln or Steel Furnace with nothing to burn (`KilnBlock`) makes its
+  sound and doesn't catch, without "There is no fuel in it to catch" or "pipe fuel in from underneath first".
+- Solid fuel held to a Steel Furnace stays in hand, without "A Steel Furnace only burns fuel piped in from underneath".
+  It wasn't on the list, but it is the same furnace's refusal, so it went with the rest.
+- A blast furnace section with no furnace under it (`BlastFurnaceSectionBlock`) takes neither a lighter nor, at a top,
+  ore, fuel or flux, without "This needs a hearth under it". A whole furnace that won't catch (a stack not built right,
+  no air or no coke) and a hot blast stove with no air or no gas (`HotBlastStoveBlock`) stay out without saying why;
+  `light()` on each still returns the reason, which the tests read, and the furnace's goggles still show a stack's
+  problem (or, on a lone section, that it has no hearth), so those keys stay.
+- On the moon (`MoonRules`) flint and steel and fire charges still do nothing and no flame can be set, without
+  "Nothing burns without air".
+
+Kept, as the card said: the off-roader's lines (no engine, a missing wheel, an empty tank, the wrong fuel, a diesel
+that won't fit, a body in the way, no seat, a full tank, and its fuel gauge) and every rocket line (launch problems,
+full seats, legs short of sheets to mend them, staging and landing), and vanilla's reworded tutorial toast.
+
+Lang keys gone from `en_us.json` and the generators that write them (`tools/gen_assets.py`, `gen_car.py`,
+`gen_blast_furnace.py`, `gen_rocket.py`): `mcremix.bracket.nothing_to_bolt_to`, `mcremix.steam_engine.fits`,
+`mcremix.vat_mixer.fits` and `mcremix.vat_mixer.kind.copper`, `.iron`, `.steel` and `.aluminium`,
+`mcremix.offroader.no_room`, `mcremix.furnace.cold`, `mcremix.furnace.workstation`, `mcremix.furnace.nothing_to_light`,
+`mcremix.steel_furnace.nothing_to_light`, `mcremix.steel_furnace.piped_fuel_only`, `mcremix.blast_furnace.no_hearth`
+and `mcremix.moon.no_fire`. Each GameTest that wanted one of these lines now wants the action bar empty, and still
+checks the refusal itself: `bracketsBoltOnlyToSolidBlocks`, `bracketsGoDownOnTheirOwn`,
+`anEngineGoesOnlyAgainstItsOwnMetalsTank`, `aChassisGoesDownOnlyWhereTheCarFits`, `furnaceMenusStayShut`,
+`aFurnaceBurnsOnlyOnceLit`, `aSteelFurnaceBurnsOnlyPipedFuel`, `aBlastFurnaceTakesAndGivesAtTheRightSections` (which
+also checks `light()` names the missing coke and gas, and that a lone section leaves flint and steel unused and ore in
+hand), `aCoreSaysWhatItStillNeeds` (goggles), and the rocket tests `sectionsAreBuiltRoundTheirItemsAndStack` (an
+oxygen tank's core: goggles name the casing wanted and the blocked cell) and
+`onlyAMobWhereItsConeGoesKeepsANoseFromAssembling`. DESIGN.md says so where it described the steam engine, vat mixer
+and cold furnace lines.
+
+**Checked** with the GameTests (699 of 699 plain, 706 of 706 with `-Pcompanions` and 699 of 699 with `-Pquests`, 173
+quests), again on the tree merged with main at 0.69.3 (fb0f980f, argon tubes coloured by spines), which landed first
+(700 of 700, 707 of 707 and 700 of 700; the merged tree takes 0.69.3's number), and with `tools/gen_assets.py` and
+`tools/gen_quests.py` run again, which changed nothing. Like section 105, the change only takes text away, so it had no
+review round or dev client look of its own.
+
 ## 107. Chimney Spider Spines colour argon tubes (0.69.3)
 
 Taran asked on 2026-11-30 at 19:33 UTC, in Exploration Remix's project: "Can you make it so that Chimney Spider Spines
@@ -7924,3 +7986,133 @@ the gap, is magenta, and the joined line of five then turns lime whole.
 `tools/check_zfight.py` (no fights). Each of the tube's 96 states was checked offline to draw exactly one lit model when
 lit, in its colour, and none when dark, with every model and texture present. Not checked: the coloured glows in a
 client, and a real spine in hand, which needs Exploration Remix loaded (`-PexplorationRemix`).
+
+## 108. Multiblocks formed from their blocks, rocket sections whole again, and the furnaces redrawn (0.70.0)
+
+Taran asked on 2026-11-30 at 19:52 UTC: "Can you revert this change for rocket parts? For the rest of them, launch pad
+included, make them form when you place the right blocks down, rather than being blocks of their own. Also have the
+blast furnace look more like the blocks it's made of." Then at 20:00 UTC: "Make sure the blast furnace texture has good
+shading and details", and in the project chat: "Can you draw some better shading on the arc furnace textures?" This
+undoes most of section 98 (0.63.0). Built on main at 0.68.1 (8605d3ec), then merged with 0.69.0 (39e964e7), 0.69.1
+(cdfc83c6), 0.69.2 (95cddff7) and 0.69.3 (510cbc05).
+
+**Rocket sections whole again** (`RocketSectionItem`, `RocketSectionBlock`, `RocketEngineBlock`). The engine, the
+kerosene, oxygen and hydrogen tanks, the decoupler, the cargo hold and the nose are as they were in 0.62.1: each item
+sets its whole section down square on the one under it, any part broken breaks the section, which drops once (from its
+core for a player with the right tool, from the part broken by a drill or an explosion), a sneaking wrench picks it up
+from any part, and an engine with crumpled legs drops and goes down crumpled. Their Mechanical Crafter recipes, loot
+tables, JEI pages, quests and Ponder steps are 0.62.1's. Their cores, hulls and blueprints are gone. One thing differs:
+a section with no room to go down no longer says what is in the way on the action bar, as no placing refusal does since
+Taran's card in the "Remove pop-up hint messages" thread (0.69.2); the item stays in the hand.
+
+**Formed from ordinary blocks** (`assembly/Blueprint`, `assembly/Assembly`). The other seven multiblocks have no core
+and no item that sets anything down: each forms when the last of its blocks goes in, in any order.
+
+- **Arc Furnace** (`ArcFurnaceLayout.BLUEPRINT`): nine Industrial Iron Blocks for its deck; Create's Metal Girders for
+  its four corner posts, three blocks tall, and its gantry; eight Copper Casing round where the vessel goes, two courses
+  of four, the vessel's middle and the space over it left open; and a Power Grid Transformer Core at the gantry's back
+  east corner, where its transformer stands. The gantry and transformer fit only one way round, so it faces whichever
+  way it was built.
+- **Blast furnace** (`BlastFurnaceSection.blueprint`): the hearth a floor of nine Bricks under a ring of eight Steel
+  Casing round a Crucible, the crucible standing for the iron it holds; the bosh a ring of eight steel pipes; a stack
+  ring four Bricks on its sides and four Steel Casing at its corners; the top Steel Casing on its sides round a Hopper,
+  its charging hopper, with steel pipes at its corners for the uptakes. The bosh's and a ring's middles are left open.
+  Each is the same all round, so the hearth faces whoever built it; a section on another forms only square on it
+  (`Blueprint.footing`) and faces as it does, and a hearth rebuilt under its bosh faces as the bosh does
+  (`Blueprint.prefers`).
+- **Hot blast stove** (`HotBlastStove.BLUEPRINT`): a plinth of three Bricks with a steel pipe at its fourth corner, for
+  its burner's gas, twenty Steel Casing in five courses on it, and the layer over them left clear for its cone. Its
+  burner goes on a side the pipe is at, the pipe on its right as you face it, so it faces whichever way that puts it.
+- **Launch pad** (`RocketSection.PAD`): eight Steel Casing round a block of Create's Andesite Bars, its grate. It faces
+  whoever built it, its flame trench running towards them.
+
+A block set down by a player or a deployer, or one broken out of a cell a multiblock leaves open, has every multiblock
+it could finish looked at, at the end of that tick (`Assembly.onPlace`, `onBreak`, `tryAt`): every blueprint that uses
+that block, every part it could be and every way the whole could face. It forms when every block is in, every open cell
+is clear of blocks, and no one stands where the formed multiblock would; with someone in the way it looks again every
+half second for 30 seconds (`Assembly.WAITING`). Forming sets every cell to its formed part with a clank, a puff from
+each block that went in, and then looks at whatever was built on top of it waiting for something to stand on, so a
+furnace built bottom up out of order forms section by section once its hearth does.
+
+**Telling what's missing** (`Assembly.guess`, `AssemblyGhosts`). With no core to look at, a builder holding one of a
+multiblock's blocks, and looking at a block of it, is shown the rest of the one it looks most like the start of: the one
+with the most of its blocks in, at least half of them and at least three, of at least two kinds, or the next section
+that goes on a formed one looked at. Its missing blocks show where they go as breathing ghosts and anything in the way
+is outlined in red, as in 0.63.0. Goggles show any begun with three of its blocks in, and also say on the action bar
+what it still needs: "Blast Furnace Hearth: Needs 6 Steel Casing", the goggle list the core's tooltip gave. The core's
+"Needs ..." line on a click is gone with the core.
+
+**Coming apart** (`Blueprint.removed`, `Blueprint.drops`). As in 0.63.0: taking any block of a formed multiblock away
+turns every other block back into what it was built of, pipes, girders and bars joining up again with what they stand
+beside, and the block taken drops what was built into its place (a brick, casing, pipe, girder, crucible, hopper, bars,
+iron block or transformer core) as an explosion lets it, nothing by hand where its tool is needed; an open cell drops
+nothing. What the multiblock held goes as it did.
+
+**What they are shown as** (`BlueprintIcon`, `ModAssembly.icon`). The items `arc_furnace`, `blast_furnace_hearth`,
+`_bosh`, `_stack`, `_top`, `hot_blast_stove` and `launch_pad` keep their ids for JEI, Ponder and the quests, but no
+recipe makes them, no creative tab holds them and they set nothing down. Each is named after its formed block, its
+tooltip says "Built of 9 Bricks, 8 Steel Casing, 1 Crucible", and JEI, given them at runtime, gives each an info page
+with the same bill. The 0.63.0 cores (`SectionCoreBlock`, `SectionCoreBlockEntity`, `SectionCoreItem`,
+`registry/Cores`), their models and textures, and the recipes of the blast furnace's sections, the stove, the Arc
+Furnace and the pad are gone; `tools/gen_assembly.py` writes only the text. The Arc Furnace's quest looks at any block
+in the new block tag `mcremix:arc_furnace` (its transformer and its parts), the pad's at the pad, and the blast
+furnace's and the launch's text says each is built from its blocks. The Ponder scenes build each from its blocks a layer
+at a time, the rocket's intro its pad, and form it once the last goes in.
+
+**The blast furnace drawn in its blocks' looks** (`tools/gen_blast_furnace.py`). Every face is painted as the block
+built into it, shaded as Create shades its own: the hearth's and stove's plinths and the taphole and slag notch arches
+vanilla's Bricks (`bricks_at`: courses four pixels tall, bricks eight long, pale mortar, one brick in five a shade
+lighter; the arches ringed with voussoirs on end), the hearth's jacket and the stove's shell Steel Casing panels
+(`casing_at`: the casing's frame two pixels wide, lit along its top and left, shadowed along its bottom and right, a
+bolt in each corner, the panel dark), the bosh standing Steel Pipes shaded round with a flange at top and foot, under a
+bustle pipe shaded the same way with a flange at each block's joint, a stack ring Bricks on its side flats and casing on
+its corner flats (as it is built), the top's cone three courses of casing plate up to the hopper's iron mouth, and the
+uptakes and ducts Steel Pipe, lighter towards their flanges, rims lit. Each flat darkens a shade towards its edges so
+the octagons read round. The fire brick of the old stack rings is gone (`fire_brick.png`).
+
+**Better shading on the Arc Furnace** (`tools/gen_arc_furnace.py`). The vessel's steel takes a sheen across each face,
+lit off-centre; its cooling panels are four-pixel tubes, each lit along its top; the roof's rings are lit on the side
+towards the light and shadowed away from it; the refractory is mottled and darkens towards its edges; the delta ports
+are bevelled; each electrode is shaded round, brightest a pixel in from its lit edge; the clamps are bevelled; the
+copper bus bars are lit along their top and left and shadowed along their bottom and right, with brushed rows; the
+transformer is shaded down the rows its model shows (2 to 7), its top bevelled and bolted; the insulators glint; and
+each deck plate is a shade darker across its lower right half. The first pass, checked in game, read almost the same as
+before, so the sheen and the electrodes' highlight were strengthened and the roof's rings lit one side.
+
+**Review.** One round over the whole change. One of the new tests put three sections' last blocks where their first part
+lies only when facing north, for a hearth built facing east and a ring and a top laid facing east and west, so none of
+the three formed; it now puts each where that part is. The no-room line came out as above. The first full run (702 of
+703) found the hearth's case, and the next, with companions (709 of 710), the ring's and top's; three runs stopped at
+start-up on Registrate's "Found unused register callbacks", a known dev-only flake, and ran on a retry.
+
+**Tests** (`AssemblyTests` 7, replacing 0.63.0's 3; `ArcFurnaceTests`, `BlastFurnaceTests` and `RocketTests` rewritten
+where they built round a core). `eachMultiblockFormsWhenItsLastBlockGoesIn`: the Arc Furnace with its transformer core,
+the stove with its steel pipe (faced east, as built), the pad with its bars, each facing as built or towards its
+builder; a hearth's last brick, by someone looking west, forms it facing east, and the bosh, ring and top already built
+on it form with it, one on another, facing as it does. `everyMultiblockComesApartIntoWhatItWasBuiltOf`: each, formed,
+broken at a block, turns back into its blocks and drops that block once.
+`aBlockInAnOpenCellKeepsItFromFormingUntilBroken`: dirt in a bosh's middle keeps it apart until a player breaks it out.
+`someoneInTheWayHoldsItUntilTheyMove`: a chicken in a bosh's middle holds it until it is moved.
+`aHalfBuiltMultiblockIsGuessedAndSaysWhatItNeeds`: a few bricks and casings in a hearth's pattern, a casing in hand,
+show the hearth and what it needs; a lone row of bricks shows nothing; a formed hearth through goggles shows the bosh.
+`aSectionFacesAsTheFurnaceItGoesInto`: a section faces as the one under it, whoever builds it; a hearth rebuilt under
+its bosh faces as the bosh; a bosh on nothing, or a top on a bosh, never forms.
+`whatAMultiblockIsShownAsSetsNothingDown`: the icons are in no tab, no recipe makes them, they set nothing down and say
+what they are built of. `anArcFurnaceFormsWhenItsLastBlockGoesIn`: built in any order, transformer last facing north, a
+deck block last facing east. `aBlastFurnaceIsStackedFromSectionsEachFormedFromItsBlocks` and
+`aHotBlastStoveFormsFromItsBlocksAndComesApart` as their names say, the stove's gas going off as a cloud. The rocket's
+tests are 0.62.1's, with `sectionsArePlacedWholeAndSquare` building its pad from its blocks and wanting no word on the
+action bar where a tank has no room. On the final tree, merged with 0.69.3: 704 of 704 GameTests plain, 711 of 711 with
+`-Pcompanions` and 704 of 704 with `-Pquests` (173 quests); `tools/gen_assets.py` and `tools/gen_quests.py` run again
+changed nothing. Merged with 0.69.2 only, 703 of 703 plain, 710 of 710 with companions and 703 of 703 with quests.
+
+**Checked in game.** A dev server driven over RCON and a client joined to it, 1280x720: two whole blast furnaces with
+their stoves and a third built of its blocks beside them, unformed, to see each section against what it is built of; the
+furnaces from the front and from above; and the Arc Furnace whole, and before and after its shading side by side.
+Pictures in `builds/screenshots/0.70.0`. `tools/check_zfight.py`: 0 fights.
+
+Known gaps: only a block set down by a player or a deployer, or broken out of an open cell by a player, sets a
+multiblock forming, so blocks put in by a schematicannon, a contraption or a command need one more set by hand; an Arc
+Furnace or stove built mirrored never forms (each fits one way round); a fifth stack ring still forms, though the
+furnace works with four at most; a crucible, hopper or pipe built in keeps nothing it held; and the goggles' action-bar
+line is the one multiblock pop-up left.

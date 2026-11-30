@@ -3,8 +3,8 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "particle": "mcremix:block/blast_furnace/fire_brick",
-    "fire_brick": "mcremix:block/blast_furnace/fire_brick",
+    "particle": "mcremix:block/blast_furnace/red_brick",
+    "brick": "mcremix:block/blast_furnace/red_brick",
     "red_brick": "mcremix:block/blast_furnace/red_brick",
     "jacket": "mcremix:block/blast_furnace/hearth_side",
     "cap_jacket": "mcremix:block/blast_furnace/cap_40",
@@ -17,7 +17,10 @@
     "bosh_side": "mcremix:block/blast_furnace/bosh_side",
     "cap_bosh": "mcremix:block/blast_furnace/cap_44",
     "stack_side": "mcremix:block/blast_furnace/stack_side",
-    "ring_top": "mcremix:block/blast_furnace/ring_top"
+    "stack_corner": "mcremix:block/blast_furnace/stack_corner",
+    "ring_top": "mcremix:block/blast_furnace/ring_top",
+    "bustle": "mcremix:block/blast_furnace/bustle",
+    "bustle_top": "mcremix:block/blast_furnace/bustle_top"
   },
   "elements": [
     {
@@ -65,7 +68,7 @@
       ],
       "faces": {
         "east": {
-          "texture": "#stack_side",
+          "texture": "#stack_corner",
           "uv": [
             4.065,
             0.0,
@@ -74,7 +77,7 @@
           ]
         },
         "west": {
-          "texture": "#stack_side",
+          "texture": "#stack_corner",
           "uv": [
             4.065,
             0.0,
@@ -142,7 +145,7 @@
       ],
       "faces": {
         "east": {
-          "texture": "#stack_side",
+          "texture": "#stack_corner",
           "uv": [
             4.065,
             0.0,
@@ -151,7 +154,7 @@
           ]
         },
         "west": {
-          "texture": "#stack_side",
+          "texture": "#stack_corner",
           "uv": [
             4.065,
             0.0,
