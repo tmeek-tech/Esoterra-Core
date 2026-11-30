@@ -138,12 +138,4 @@ public final class CarModel implements ResourceManagerReloadListener {
 	public boolean loaded() {
 		return !parts.isEmpty();
 	}
-
-	/** The part {@code name} for a body of the look {@code style}: its own if the model has one, else the plain one. */
-	public String part(String name, String style) {
-		if (style.isEmpty())
-			return name;
-		String own = name + "_" + style;
-		return parts.containsKey(own) ? own : name;
-	}
 }

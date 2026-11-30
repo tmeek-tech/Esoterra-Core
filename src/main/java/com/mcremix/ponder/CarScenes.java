@@ -16,22 +16,30 @@ import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
- * Ponder scenes for the off-roader (0.48.0): building one where it stands, its other looks (0.52.0), and tapping
- * jungle trees for the latex its tyres are made of. The car is an entity, so nothing simulates it here: {@link OffRoader#forPonder} shows the parts
- * fitted so far, and it is rolled forward by hand. The schematics are tools/gen_car.py's; the camera looks from the
- * north-west, so the car faces north with its driver's side, the west, to the viewer.
+ * Ponder scenes for the off-roader (0.48.0): building one where it stands, down to dyeing its awning or laying a banner
+ * over it (0.52.1), and tapping jungle trees for the latex its tyres are made of. The car is an entity, so nothing
+ * simulates it here: {@link OffRoader#forPonder} shows the parts fitted so far, and it is rolled forward by hand. The
+ * schematics are tools/gen_car.py's; the camera looks from the north-west, so the car faces north with its driver's
+ * side, the west, to the viewer.
  */
 public class CarScenes {
 	/** The car's middle, on the plate; it faces north. */
 	private static final double X = 3.5, Z = 3.5;
 	private static final float FACING_NORTH = 180;
+	/** How far it rolls off once it's built. */
+	private static final double ROLL = 1.2;
 
 	public static void build(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
@@ -144,39 +152,34 @@ public class CarScenes {
 		scene.idle(40);
 		// it rolls off a little way, its wheels turning, and stops
 		for (int t = 1; t <= 24; t++) {
-			double ahead = -1.2 * (1 - Math.cos(Math.PI * t / 24)) / 2;
+			double ahead = -ROLL * (1 - Math.cos(Math.PI * t / 24)) / 2;
 			scene.world().modifyEntity(car, e -> e.lerpTo(X, e.getY(), Z + ahead, 0, 0, 1, false));
 			scene.idle(1);
 		}
 		scene.idle(40);
 
-		Vec3 hood = at(0, 0.72, 1.3);
-		scene.overlay().showControls(hood, Pointing.DOWN, 30).rightClick().withItem(new ItemStack(Items.GREEN_DYE));
+		// the awning's middle, where the car stopped
+		Vec3 roof = at(0, 1.56, -0.73 + ROLL);
+		scene.overlay().showControls(roof, Pointing.DOWN, 30).rightClick().withItem(new ItemStack(Items.GREEN_DYE));
 		scene.idle(8);
 		scene.world().modifyEntity(car, e -> ((OffRoader) e).forPonder(built, OffRoader.SEATS, DyeColor.GREEN));
 		scene.overlay().showText(60)
 			.attachKeyFrame()
-			.text("Any dye paints it")
-			.pointAt(hood.add(0, 0, -1.2))
+			.text("Any dye paints the awning")
+			.pointAt(roof)
 			.placeNearTarget();
 		scene.idle(70);
 
-		// the other looks, one after another, then the plain one again
-		scene.overlay().showText(110)
+		ItemStack banner = banner(Items.LIGHT_BLUE_BANNER, DyeColor.WHITE, "flo", "cbo");
+		scene.overlay().showControls(roof, Pointing.DOWN, 30).rightClick().withItem(banner);
+		scene.idle(8);
+		scene.world().modifyEntity(car, e -> ((OffRoader) e).setBanner(banner));
+		scene.overlay().showText(70)
 			.attachKeyFrame()
-			.text("Racer, Expedition and Rover Bodies fit just the same, each a look of its own")
-			.pointAt(body)
+			.text("Or lay a Banner over it, patterns and all")
+			.pointAt(roof)
 			.placeNearTarget();
-		scene.idle(10);
-		for (int style = 1; style < OffRoader.STYLES.length; style++) {
-			int look = style;
-			scene.overlay().showControls(body, Pointing.LEFT, 15).rightClick().withItem(ModCar.body(look).asStack());
-			scene.idle(6);
-			scene.world().modifyEntity(car, e -> ((OffRoader) e).setStyle(look));
-			scene.idle(28);
-		}
-		scene.world().modifyEntity(car, e -> ((OffRoader) e).setStyle(0));
-		scene.idle(20);
+		scene.idle(80);
 
 		Vec3 front = wheel(0).add(0, 0, -OffRoader.SPEC.wheelRadius - 0.1);
 		scene.overlay().showControls(front, Pointing.LEFT, 30).rightClick().withItem(AllItems.WRENCH.asStack());
@@ -249,6 +252,22 @@ public class CarScenes {
 			.placeNearTarget();
 		scene.idle(90);
 		scene.markAsFinished();
+	}
+
+	/** A banner of {@code base} with these patterns, by their short names, all in {@code colour}. */
+	private static ItemStack banner(Item base, DyeColor colour, String... patterns) {
+		ListTag layers = new ListTag();
+		for (String pattern : patterns) {
+			CompoundTag layer = new CompoundTag();
+			layer.putString("Pattern", pattern);
+			layer.putInt("Color", colour.getId());
+			layers.add(layer);
+		}
+		CompoundTag banner = new CompoundTag();
+		banner.put("Patterns", layers);
+		ItemStack stack = new ItemStack(base);
+		BlockItem.setBlockEntityData(stack, BlockEntityType.BANNER, banner);
+		return stack;
 	}
 
 	/** A point on the car, body frame, in the scene: its left is west, its front north. */
