@@ -5688,9 +5688,9 @@ them. The bumper is a picture too, with a winch, its rope and hook in the middle
 four lamps sits on the windscreen.
 
 **Brighter.** The paints are as bright as a toy truck's, and a bare car comes in sunny yellow rather than primer grey
-(`OffRoaderPaint`); lamps when off are pale rather than grey; the fenders are painted shelves over the tyres with a thin
-rubber edge, sweeping down at their ends (taken off in 0.51.1, section 75); and the spare is gone from the tailgate. The wheel's tooltip says how big it
-is.
+(`OffRoaderPaint`; since 0.52.0 each look comes in its own colour, section 77); lamps when off are pale rather than
+grey; the fenders are painted shelves over the tyres with a thin rubber edge, sweeping down at their ends (taken off in
+0.51.1, section 75); and the spare is gone from the tailgate. The wheel's tooltip says how big it is.
 
 **Tests.** `itClimbsABlockyHillWithoutRearingOver` drives a car from a standstill up a hill of one block per two along,
 a steep block of one along and a top three blocks up: it must get to the top, never pitch past 65° and stand level there
@@ -5840,3 +5840,103 @@ Known gaps: drops are thrown only within 96 blocks of the camera, so a stream fu
 scattered a little, and the fluid lands where the unscattered stream does, so a drop can come down a little to one side
 of where its bucket lands; Ponder scenes still draw Create's own drops at an open end; lava lying on water spreads over
 it, as the game lets it, after the first bucket has set the water it landed in to stone.
+
+## 77. Three more looks for the off-roader (0.52.0)
+
+Taran, 2026-11-30 01:34 UTC: "Can you try to improve its looks and give a few different options? Don't worry about
+making it look like a Jeep." Three new bodies were drawn and shot in the game beside the open-top first
+(`builds/screenshots/offroader-looks/`), with a card asking which to keep: the desert racer, the expedition truck, the
+Create-style rover, or all three, chosen per car (pick: all three, so players choose and nothing is thrown away). This
+is built on the pick while the card waits; an answer of one look makes that look the only body. Built on 0.51.2.
+
+**Four looks, one car** (`OffRoader.STYLES`, synced and saved as `Style`). The body is one of four items, each fitted as
+the body always was and giving the car its look: the Off-Roader Body (the open-top, as in 0.51.1) and the Racer,
+Expedition and Rover Bodies. The wrench gives back the body that was fitted. The chassis, wheels, engine, seats, boot,
+mass and physics are the same under each, and dye paints any of them; each comes in its own colour (`OffRoaderPaint`):
+the open-top yellow, the racer orange, the truck green and the rover's awning red.
+
+- **Desert racer** (`body_racer()` in `tools/gen_car_model.py`): a striped wedge nose, with the engine's radiator set
+  lower to fit under it (`engine_racer`); a raked windscreen and a cage of thin tubes under a roof with a light bar; a
+  wing on struts; white stripes over the nose, roof and deck; a number on each side; slit lamps in a mesh grille;
+  mirrors and twin tailpipes.
+- **Expedition truck** (`body_expedition()`): a cab glazed all round under a cream roof; a rack on top with a crate,
+  jerry cans and a rolled tent; a snorkel up the right pillar; a bull bar with two lamps; round lamps in square bezels;
+  a ladder up the back.
+- **Create-style rover** (`body_rover()`): andesite casing round a plank deck under a brass rail; a hood cased in brass,
+  with a cog on it and a face of brass-ringed lamps either side of a grille of andesite shafts; a striped awning on brass
+  poles, which is what dye paints; a copper drum behind the back seats and a stack up the back. The casings are painted
+  as Create paints its own: planks framed in their metal.
+
+A look's own model parts carry its name (`body_racer`), and `CarModel.part()` gives a look's own part where it has one,
+else the plain one; `OffRoaderRenderer` asks for the chassis, engine and body that way, so a look draws only the parts
+it changes.
+
+**Made from any body** (`tools/gen_car.py`). A Racer, Expedition or Rover Body is crafted in a crafting table from any
+body (tag `mcremix:offroader_bodies`) in the middle and the extras its look shows: steel sheets, a redstone lamp, iron
+bars, glass panes and white dye for the racer; iron bars, a chest, glass panes, a fluid pipe, a ladder and a steel ingot
+for the truck; white wool, brass and andesite casing, a cogwheel, a fluid tank and a fluid pipe for the rover. So the
+Off-Roader Body is still built first (the Body quest still asks for it), and it, or a body of another look, becomes any
+of the three. Each has its own icon, side on in its colour, and a tooltip; the Off-Roader Body's tooltip and the Body
+quest say the others exist. The build Ponder scene, now on all four bodies, shows the three looks in turn after the paint.
+
+**Tests** (`CarTests`, two new). `eachBodyGivesItsLookAndComesOffAsItself` fits each of the four bodies, checks its look,
+that a second body won't go on over it, that a seat goes in and comes out again, and that the wrench gives back the same
+body; a rover's look survives being saved and loaded. `extrasTurnAnyBodyIntoAnother` crafts a racer from a rover's
+body, a rover from a plain one and a truck from a racer's, and nothing from the extras alone; the recipe test checks the
+three new recipes load. 615 of 615 plain, 622 of 622 with companions and 615 of 615 with FTB Quests.
+
+**Checked in game.** In a dev client the four looks stood side by side in their own colours, the four body icons and
+their tooltips showed in the inventory, and the build Ponder scene showed the racer and the rover in turn after the
+paint.
+
+Known gaps: the racer's engine has a lower radiator than the same engine under the other bodies, so with the body off
+it shows the plain one; a body crafted from a body of the same look just uses up its extras. The width card, the rims
+question and the looks card are still open.
+
+Taran answered the looks card on 2026-11-30 with the rover alone, so 0.52.1 (section 78) makes it the only body and
+drops the other three looks, their items and these gaps with them.
+
+## 78. The rover as the only body, and banners on its awning (0.52.1)
+
+Taran answered the looks card on 2026-11-30 at 02:21 UTC: "C. Create-style rover", the option whose answer makes the
+rover the off-roader's only look and drops the other two. A minute later: "Can you make the roof customizable with
+banner patterns?" Both are built here, on 0.52.0.
+
+**One body.** The Off-Roader Body is the rover now: `body()` in `tools/gen_car_model.py` is 0.52.0's `body_rover()`
+without its awning, which is a part of its own. The open-top, the racer and the expedition truck are gone, with their
+model parts, the Racer, Expedition and Rover Body items, their recipes and icons, the `mcremix:offroader_bodies` tag,
+`OffRoader.STYLES` (and the `Style` it saved) and `CarModel.part()`; the model packs into a 256 by 128 texture again.
+The body is still made on Mechanical Crafters, now from what the rover shows: three wool for the awning, brass casing,
+a glass pane, a cogwheel, a fluid tank, a fluid pipe, two redstone lamps and three andesite casings, and no steel, so
+the Body quest now follows Brass (in Turning) rather than Steel. Its icon is the rover's, side on, and its tooltip and
+the Body quest describe it. Dye paints the awning's stripes; bare, they're red (`OffRoaderPaint`).
+
+**Banners on the awning.** The awning (`awning`) is seven stripes a quarter of a metre wide over the rover's poles,
+every other one taking the paint, with a scalloped hem hanging round its edges. Used on a car with its body on, a
+banner lies over the awning: one of the stack is kept on the car (synced as an item stack, saved as `Banner`), and
+`OffRoaderRenderer` draws, in place of the stripes, the game's own banner cloth and its patterns
+(`BannerRenderer.renderPatterns` on the banner model's flag), face up with the banner's top to the car's front, scaled
+to fill the awning, inside `cloth_hem`: the same hem, all one colour, tinted as the game dyes a banner's cloth in the
+banner's base colour (`OffRoaderPaint.cloth`). Seen from above with the front up, the pattern reads as it does on the
+banner's face, not mirrored (checked beside a placed banner with a top-left square). Another banner swaps for it and
+gives the first back; dye takes it down, gives it back and paints the awning; a wrench clicked near the roof takes it
+off before any seat; taking the body off brings it with it; and a car killed outright drops it.
+
+**Ponder.** In the build scene the dye step now points at the awning ("Any dye paints the awning"), and a new step
+lays a light blue banner with a white flower and border over it ("Or lay a Banner over it, patterns and all"); the
+looks step is gone, and the scene is on the four parts again.
+
+**Tests** (`CarTests`). The two look tests are gone, and the recipe test is back to its 0.51.2 list.
+`aBannerLiesOverTheAwningAndComesBackOff` checks a banner won't go on a car with no body, then lays a patterned one,
+checks its patterns are read cloth first, swaps it for another (the first comes back), saves and loads it, takes it
+down with dye (which paints), takes it off with a wrench at the roof before any seat, and brings it off with the body.
+614 of 614 plain, 621 of 621 with companions and 614 of 614 with FTB Quests.
+
+**Checked in game.** In a dev client: the bare rover in its red stripes; rovers under a light blue banner with a white
+flower and border, a black one with a lime creeper and an orange one with a sunset, each with its hem in the banner's
+colour; the creeper and a top-left square seen from above with the front up, both the right way round; the body's icon
+in the hotbar; and the build Ponder scene painting the awning green, then laying the banner over it.
+
+Known gaps: the awning stands above the car's hitbox (its top is 1.56 m over the car's middle, the hitbox 1.43 m), so
+a click meant for the awning lands on the hitbox's top, still nearest the banner. The width card and the rims question
+are still open.

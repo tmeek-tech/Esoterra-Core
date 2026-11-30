@@ -4,9 +4,10 @@ Jeeps and have big wheels and high suspension"). gen_assets.py calls run() last,
 the lang and tag files written before it and owns the files of the car, its parts and the rubber its tyres are made of.
 
 The car is built where it stands (OffRoader.java): a chassis set down, then four wheels, an engine, a body and up to
-four of Create's seats fitted by hand. gen_car_model.py draws it; gen_car_sounds.py made its engine sounds, copied in
-here. Its tyres are natural rubber: latex tapped from living jungle trees, set with vinegar, cured hot with sulfur
-and pressed round a steel bead.
+four of Create's seats fitted by hand. Since 0.52.1 the body is a rover as Create would build one (Taran's pick of the
+three looks 0.52.0 offered), under an awning that dye paints and a banner can cover. gen_car_model.py draws it;
+gen_car_sounds.py made its engine sounds, copied in here. Its tyres are natural rubber: latex tapped from living
+jungle trees, set with vinegar, cured hot with sulfur and pressed round a steel bead.
 """
 import math
 import os
@@ -132,29 +133,42 @@ def draw_engine():
     return img
 
 
-def draw_body():
-    """The body side on, in the yellow it comes in: the tub, the hood, the windscreen and the roll cage."""
+def draw_grid(rows, palette):
+    """A picture from rows of letters, each a pixel of the colour and shade its letter stands for; '.' is clear."""
     img = canvas()
     px = img.load()
-    paint, tube, glass = (232, 176, 48), (76, 78, 82), (188, 210, 218)
-    for y in range(8, 13):
-        for x in range(1, 15):
-            # the arches over the wheels
-            if y >= 11 and (3 <= x <= 5 or 10 <= x <= 12):
-                continue
-            px[x, y] = shade(paint, 1.1 if y == 8 else 0.88 if y == 12 else 1.0)
-    for y in range(3, 8):
-        px[4, y] = shade(paint, 0.96)
-        if y >= 4:
-            px[3, y] = shade(glass, 1.0)
-    for x in range(4, 14):
-        px[x, 3] = shade(tube, 1.0)
-    for y in range(4, 8):
-        px[13, y] = shade(tube, 1.0)
-        px[9, y] = shade(tube, 0.92)
-    px[1, 9] = shade((240, 238, 224), 1.0)
-    px[14, 9] = shade((206, 60, 50), 1.0)
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != '.':
+                rgb, k = palette[ch]
+                px[x, y] = shade(rgb, k)
     return img
+
+
+TUBE, LAMP, TAIL = (76, 78, 82), (240, 238, 224), (206, 60, 50)
+
+
+def draw_body():
+    """The body side on, a rover's: a brass hood with a cog on it, andesite casing round a plank deck, a copper tank
+    behind the seats, its stack, and the striped awning on brass poles, red as it comes."""
+    brass, andesite, wood, copper = (226, 184, 92), (168, 172, 162), (156, 116, 74), (198, 118, 82)
+    return draw_grid([
+        '...............x',
+        '...............c',
+        '....RRWWRRWWRRWc',
+        '....R.W.R.W.R.Wc',
+        '....P........P.c',
+        '....P........P.c',
+        '.k..P...CCCC.P.c',
+        'kak.P...cCCc.P.c',
+        'BBBBbbbbbbbbbbbc',
+        'hBBBAwwwAwwwwwAr',
+        'BBBBAwwwAwwwwwAA',
+        'BBB...wwAwww...A',
+        'aaa...aaaaaa...a',
+    ], {'B': (brass, 1.0), 'b': (brass, 1.1), 'P': (brass, 0.92), 'A': (andesite, 1.0), 'a': (andesite, 0.84),
+        'w': (wood, 1.0), 'R': ((200, 50, 44), 1.0), 'W': ((238, 234, 224), 1.0), 'C': (copper, 1.0),
+        'c': (copper, 0.86), 'x': (TUBE, 1.0), 'k': (wood, 0.9), 'h': (LAMP, 1.0), 'r': (TAIL, 1.0)})
 
 
 def draw_chassis():
@@ -354,10 +368,12 @@ def recipes():
     crafted('offroader_engine', ['CBC', 'SDS', 'CFC'],
             {'C': plates('copper'), 'B': item('lead_acid_battery'), 'S': plates('steel'), 'D': item('diesel_engine'),
              'F': item('steel_flywheel')})
-    # steel panels, a windscreen, lamps and a roll cage
-    crafted('offroader_body', ['I G I', 'SSSSS', 'LSSSL'],
-            {'I': ingots('steel'), 'G': item('minecraft:glass_pane'), 'S': plates('steel'),
-             'L': item('minecraft:redstone_lamp')})
+    # the rover: an awning, brass casing for the hood, a windscreen, a cog for it, a copper tank and its stack, and
+    # andesite casing between its lamps
+    crafted('offroader_body', [' WWW ', 'BGKTP', 'LAAAL'],
+            {'W': {'tag': 'minecraft:wool'}, 'B': item('create:brass_casing'), 'G': item('minecraft:glass_pane'),
+             'K': item('create:cogwheel'), 'T': item('create:fluid_tank'), 'P': item('create:fluid_pipe'),
+             'L': item('minecraft:redstone_lamp'), 'A': item('create:andesite_casing')})
 
 
 def tags():
@@ -389,7 +405,8 @@ def lang():
             '_four_, each on its own spring.'),
         'item.mcremix.offroader_body': 'Off-Roader Body',
         'item.mcremix.offroader_body.tooltip.summary': (
-            'Covers the engine and takes up to _four seats_. _Dye_ paints it, and it hides an _18-slot boot_.'),
+            '_Andesite casing_ round a plank deck under a striped _awning_. Covers the engine, takes up to _four '
+            'seats_ and hides an _18-slot boot_. _Dye_ colours the awning, or lay a _banner_ over it.'),
         'item.mcremix.raw_rubber': 'Raw Rubber',
         'item.mcremix.raw_rubber.tooltip.summary': (
             'Latex set with a dash of _vinegar_. Still soft and sticky: cure it hot with _sulfur_.'),

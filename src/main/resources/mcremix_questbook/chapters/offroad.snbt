@@ -123,14 +123,16 @@
 		}
 		{
 			dependencies: [
-				"77A54992179DB0AA"
+				"36D4E952BA3CE9EC"
 			]
 			description: [
-				"Steel panels, a windscreen, lamps and a roll cage. The seats are Create's, fitted by hand, four at most."
+				"Andesite casing round a plank deck, a brass hood with a cog on top and an awning over the lot. The seats are Create's, fitted by hand, four at most."
+				""
+				"Dye colours the awning, or lay a banner over it, patterns and all."
 			]
 			id: "7E4F8DB1DF46DEA3"
 			rewards: [ ]
-			subtitle: "Open top, roll cage"
+			subtitle: "Brass, andesite and an awning"
 			tasks: [
 				{
 					id: "38B2AD424E24F963"

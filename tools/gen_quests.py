@@ -1071,9 +1071,11 @@ c.q('chassis', 2, 0, 'Chassis', "The frame it's built on", [
 c.q('engine', 2, 1, 'Off-Roader Engine', 'A diesel under the hood', [
 	"A small diesel engine with a battery to start it. It runs on diesel or, weaker, kerosene.",
 ], [item('mcremix:offroader_engine')], deps=['crude_oil:engine', 'dyes:lead_acid'])
-c.q('body', 2, 2, 'Body', 'Open top, roll cage', [
-	"Steel panels, a windscreen, lamps and a roll cage. The seats are Create's, fitted by hand, four at most.",
-], [item('mcremix:offroader_body')], deps=['steel:steel'])
+c.q('body', 2, 2, 'Body', 'Brass, andesite and an awning', [
+	"Andesite casing round a plank deck, a brass hood with a cog on top and an awning over the lot. The seats are "
+	"Create's, fitted by hand, four at most.",
+	"Dye colours the awning, or lay a banner over it, patterns and all.",
+], [item('mcremix:offroader_body')], deps=['turning:brass'])
 c.q('drive', 3, 0, 'Off-Roader', 'Built where it stands', [
 	"Set the chassis down, then click on four wheels, the engine, the body and a seat or four. Pour in diesel "
 	"and climb in.",
