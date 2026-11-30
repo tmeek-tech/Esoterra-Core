@@ -558,6 +558,19 @@ Taran's answers of 2026-11-29 replace the glued rocket and its Flight Computer (
 
 Known gaps: one engine and one stage (a second engine is out of place); nothing is simulated between Earth and the moon; nothing on the moon makes fuel; a rocket landing where something was built since it left sets down on top of it.
 
+### Rocket stages, liquid hydrogen, a landing to fly, armalcolite and helium-3 (0.54.0)
+
+Taran's answer of 2026-11-30 to five ideas, "Can you add all of those?", and to three cards that morning (`rocket-upgrades-cards.md` in project memory). The 0.47.0 gap of one engine and one stage goes with them.
+
+- **Stages** (card A: "It's lost, as most real stages are."). A **Rocket Decoupler** (one tall, 250 kg) between a stage's tanks and the next stage's engine splits the rocket into stages, each an engine and its tanks, bottom first. Only the bottom stage burns; run dry, it drops away with its decoupler and is lost, and the next engine lights. The sums run stage by stage, so a taller rocket carries more, not only more fuel.
+- **A launch to watch.** A ten-second count on screen, smoke billowing from vents at the ends of a flame trench under the pad, a plume laid along the climb, and a bell glowing red, then orange, then white as it climbs.
+- **Liquid hydrogen.** Squeezed alone in the Pressurizer, and liquefied by the Expansion Valve only when liquid nitrogen chills it. A **Rocket Hydrogen Tank** holds it: 4,000 m/s of exhaust speed against kerosene's 2,900 and a fifteenth of the weight a tank, but it burns in six times its weight of oxygen and boils off 4 mB a second in each tank wherever it stands. It pays on upper stages, and wants a quick launch and a short stay.
+- **Armalcolite and helium-3** (card C: "Fuel for a fusion heater."). Armalcolite lies at the hearts of the moon's ilmenite beds and crushes straight to rutile, titanium without the black sand. Regolith fired Blazing gives off helium-3, which a **Fusion Heater** under a boiler burns for 4 heat, as much as two superheated blaze burners, a bucket in nearly 17 minutes.
+- **A landing to fly** (card B: "Legs crumple, mend with plates."). The rocket arrives 400 blocks up, falling at 40 m/s, and the first player aboard works the throttle with W and S by instruments on screen. Over 3 m/s the engine's legs crumple, grounding it until 4 Titanium Sheets mend them; over 6 the crew is hurt too. With no one aboard the flight computer lands it softly.
+- **A smooth nose** (Taran, 2026-11-30: "Can you make the cones on the rocket and blast furnace?"). The cone is a mesh drawn by Forge's OBJ loader, eight flats curving in to the brass tip and shaded as the boxes under it are. The blast furnace's cones come from the same tool.
+
+Known gaps: a spent stage can't be recovered; a crew that leaves the throttle closed comes down hard.
+
 ### The off-roader (0.48.0)
 
 Taran's ask of 2026-11-29, "Can you add cars with realistic physics? They should look like Jeeps and have big wheels and high suspension". Six cards went to Taran with it, and this version is built on Claude's pick for each while they wait (`offroader-cards.md` in project memory).

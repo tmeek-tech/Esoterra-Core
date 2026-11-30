@@ -14,6 +14,7 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.heat.HeatSources;
 import com.mcremix.moon.Moon;
 import com.mcremix.registry.ModFluids;
+import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModRocket;
 import com.mcremix.rocket.LaunchPadBlock;
 import com.mcremix.rocket.RocketCargoBlockEntity;
@@ -88,6 +89,8 @@ public class RocketTests {
 	/** What its sections weigh, empty. */
 	static final double DRY = RocketPlan.ENGINE_MASS + (KEROSENE_TANKS + OXYGEN_TANKS) * RocketPlan.TANK_MASS
 		+ RocketPlan.CARGO_MASS + RocketPlan.NOSE_MASS;
+	/** What rides on its one stage with one aboard: its hold, its nose and its crew. */
+	static final double PAYLOAD = RocketPlan.CARGO_MASS + RocketPlan.NOSE_MASS + RocketPlan.RIDER_MASS;
 	/** Where someone stands to board it, west of its pad. */
 	static final BlockPos BESIDE = p(4, 2, 7);
 	/** Ticks from the start of a count to just after its engine lights. */
@@ -109,6 +112,14 @@ public class RocketTests {
 		return ModRocket.OXYGEN_TANK.get();
 	}
 
+	static RocketSectionBlock<?> hydrogenTank() {
+		return ModRocket.HYDROGEN_TANK.get();
+	}
+
+	static RocketSectionBlock<?> decoupler() {
+		return ModRocket.DECOUPLER.get();
+	}
+
 	static RocketSectionBlock<?> hold() {
 		return ModRocket.CARGO_HOLD.get();
 	}
@@ -123,6 +134,10 @@ public class RocketTests {
 
 	static FluidStack oxygen(int mb) {
 		return new FluidStack(ModFluids.chemical(Chemical.LIQUID_OXYGEN).source().get(), mb);
+	}
+
+	static FluidStack hydrogen(int mb) {
+		return new FluidStack(ModFluids.chemical(Chemical.LIQUID_HYDROGEN).source().get(), mb);
 	}
 
 	/** Sets a whole section down with its lowest north-west corner at {@code origin}, part by part, facing west. */
@@ -288,25 +303,109 @@ public class RocketTests {
 
 		// the test rocket, full, with one aboard: off the ground, about 4,500 m/s to the moon, a soft landing there,
 		// and fuel to spare
-		double full = DRY + 24_000 * RocketPlan.KEROSENE_DENSITY + 36_000 * RocketPlan.OXYGEN_DENSITY
-			+ RocketPlan.RIDER_MASS;
-		RocketPlan.Forecast trip = RocketPlan.forecast(full, 1, 64, RocketPlan.Route.OUT);
-		h.assertTrue(trip.lifts(), "the full test rocket (" + full + " kg) should lift off");
+		RocketPlan.Stage stage = fullStage();
+		RocketPlan.Forecast trip = RocketPlan.forecast(List.of(stage), PAYLOAD, 64, RocketPlan.Route.OUT);
+		h.assertTrue(trip.lifts(), "the full test rocket (" + (stage.mass() + PAYLOAD) + " kg) should lift off");
 		h.assertTrue(Math.abs(trip.deltaV() - RocketPlan.TO_MOON) < 100,
 			"the trip to the moon should take about " + RocketPlan.TO_MOON + " m/s: " + trip.deltaV());
 		h.assertTrue(trip.touchdown() <= RocketPlan.TOUCHDOWN + 0.5,
 			"the landing should be soft: it hits at " + trip.touchdown() + " m/s");
-		double usable = RocketPlan.usable(24_000, 36_000);
-		h.assertTrue(trip.burnt() < usable, "it should have fuel to spare: it burns " + trip.burnt() + " of " + usable
-			+ " kg");
+		h.assertTrue(trip.totalBurnt() < stage.usable(), "it should have fuel to spare: it burns " + trip.totalBurnt()
+			+ " of " + stage.usable() + " kg");
+		h.assertTrue(trip.landingStage() == 0 && trip.drops()[0] == RocketPlan.LANDS,
+			"a rocket of one stage lands on it: " + trip.landingStage());
 		// the most one engine lifts off Earth is 139 tonnes, a tenth over its weight; off the moon, far more
-		h.assertTrue(RocketPlan.forecast(138_000, 1, 64, RocketPlan.Route.OUT).lifts(),
+		h.assertTrue(RocketPlan.forecast(List.of(weighing(138_000)), 0, 64, RocketPlan.Route.OUT).lifts(),
 			"138 tonnes on one engine should lift off");
-		h.assertFalse(RocketPlan.forecast(140_000, 1, 64, RocketPlan.Route.OUT).lifts(),
+		h.assertFalse(RocketPlan.forecast(List.of(weighing(140_000)), 0, 64, RocketPlan.Route.OUT).lifts(),
 			"140 tonnes on one engine (thrust to weight 1.09) shouldn't lift off");
-		h.assertTrue(RocketPlan.forecast(140_000, 1, 64, RocketPlan.Route.HOME).lifts(),
+		h.assertTrue(RocketPlan.forecast(List.of(weighing(140_000)), 0, 64, RocketPlan.Route.HOME).lifts(),
 			"140 tonnes on one engine lifts off the moon");
 		h.succeed();
+	}
+
+	/**
+	 * Staging (0.54.0): the same tanks in two stages, the lower dropped once it runs dry, go much further than in one,
+	 * though the second stage brings its own engine. Liquid hydrogen goes further on a kilogram than kerosene but takes
+	 * nearly three times the tank room, so a rocket of it is far lighter for its delta-v: it takes a load to the moon
+	 * that no kerosene rocket an engine can lift could.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void stagingAndHydrogenSumsAddUp(GameTestHelper h) {
+		RocketPlan.Fuel kero = RocketPlan.Fuel.KEROSENE, hydrogen = RocketPlan.Fuel.HYDROGEN;
+		double cap = RocketPlan.TANK_CAPACITY;
+		RocketPlan.Stage stage = fullStage();
+		RocketPlan.Stage big = new RocketPlan.Stage(kero, 2 * stage.fuelMb(), 2 * stage.oxygenMb(),
+			RocketPlan.ENGINE_MASS + 10 * RocketPlan.TANK_MASS);
+		RocketPlan.Stage booster = new RocketPlan.Stage(kero, stage.fuelMb(), stage.oxygenMb(),
+			stage.dryMass() + RocketPlan.DECOUPLER_MASS);
+		double one = RocketPlan.deltaV(List.of(big), PAYLOAD), two = RocketPlan.deltaV(List.of(booster, stage), PAYLOAD);
+		h.assertTrue(two > one + 1_000, "ten tanks in two stages should go much further than in one: " + two + " and "
+			+ one + " m/s");
+		// the booster burns for half a minute and more, longer than the climb, so it drops in the crossing; the stage
+		// over it lands, with what it has left for the next trip
+		RocketPlan.Forecast staged = RocketPlan.forecast(List.of(booster, stage), PAYLOAD, 64, RocketPlan.Route.OUT);
+		h.assertTrue(staged.lifts() && staged.enough() && staged.landingStage() == 1
+			&& staged.drops()[0] == RocketPlan.DROPS_IN_CROSSING && staged.drops()[1] == RocketPlan.LANDS,
+			"its booster should drop in the crossing and its top stage land: " + staged.landingStage() + ", "
+				+ Arrays.toString(staged.drops()));
+		List<RocketPlan.Stage> left = staged.left(List.of(booster, stage));
+		h.assertTrue(left.size() == 1 && left.get(0).fuelMb() < stage.fuelMb() && left.get(0).fuelMb() > 0,
+			"one stage should be left on the moon, with fuel in it: " + left);
+		// a booster nearly empty burns out in the climb, a few seconds up
+		RocketPlan.Stage small = new RocketPlan.Stage(kero, 1_000, 1_800, booster.dryMass());
+		RocketPlan.Forecast early = RocketPlan.forecast(List.of(small, stage), PAYLOAD, 64, RocketPlan.Route.OUT);
+		h.assertTrue(early.drops()[0] > 80 && early.drops()[0] < 140, "1,000 mB of kerosene should burn out about "
+			+ "five and a half seconds up: " + early.drops()[0] + " ticks");
+
+		// hydrogen: about two fifths more push from a kilogram, a fifteenth of kerosene's weight in a tank, and
+		// nearly three times the room for a kilogram burnt
+		h.assertTrue(Math.abs(hydrogen.exhaustSpeed / kero.exhaustSpeed - 1.38) < 0.01, "hydrogen's exhaust is "
+			+ hydrogen.exhaustSpeed + " m/s");
+		double room = (hydrogen.fuelIn(1) + hydrogen.oxygenIn(1)) / (kero.fuelIn(1) + kero.oxygenIn(1));
+		h.assertTrue(room > 2.7 && room < 2.9, "a kilogram of hydrogen and its oxygen should take about 2.8 times the "
+			+ "room: " + room);
+		h.assertTrue(Math.abs(hydrogen.fuelPerTick() * 20 - 754.5) < 0.5 && Math.abs(hydrogen.oxygenPerTick() * 20
+			- 281.7) < 0.5, "a hydrogen engine burns " + hydrogen.fuelPerTick() * 20 + " and " + hydrogen.oxygenPerTick()
+				* 20 + " mB/s");
+		// 25 tonnes of cargo: fifteen hydrogen tanks and six of oxygen take it to the moon; kerosene, filled as full as
+		// an engine lifts, falls short
+		double cargo = 25_000 + RocketPlan.NOSE_MASS + RocketPlan.RIDER_MASS;
+		RocketPlan.Stage light = new RocketPlan.Stage(hydrogen, 15 * cap, 6 * cap,
+			RocketPlan.ENGINE_MASS + 15 * RocketPlan.HYDROGEN_TANK_MASS + 6 * RocketPlan.TANK_MASS);
+		RocketPlan.Forecast heavyLoad = RocketPlan.forecast(List.of(light), cargo, 64, RocketPlan.Route.OUT);
+		h.assertTrue(heavyLoad.lifts() && heavyLoad.enough(), "hydrogen should take 25 t to the moon: "
+			+ RocketPlan.deltaV(List.of(light), cargo) + " m/s");
+		double dry = RocketPlan.ENGINE_MASS + 21 * RocketPlan.TANK_MASS;
+		double burnable = 138_000 - dry - cargo;
+		RocketPlan.Stage dense = new RocketPlan.Stage(kero, kero.fuelIn(burnable), kero.oxygenIn(burnable), dry);
+		RocketPlan.Forecast kerosene = RocketPlan.forecast(List.of(dense), cargo, 64, RocketPlan.Route.OUT);
+		h.assertTrue(kerosene.lifts() && !kerosene.enough(), "kerosene shouldn't: " + RocketPlan.deltaV(List.of(dense),
+			cargo) + " m/s");
+
+		// flown by hand, full throttle is five times its weight where it lands, so the hover sits a fifth of the way
+		h.assertTrue(RocketPlan.pilotThrust(10_000, RocketPlan.MOON_G) == 5 * 10_000 * RocketPlan.MOON_G
+			&& RocketPlan.pilotThrust(100_000, RocketPlan.EARTH_G) == RocketPlan.THRUST,
+			"a pilot's full throttle should be five times the rocket's weight, or the engine's all");
+		h.succeed();
+	}
+
+	/** The test rocket's one stage, full: its engine, two tanks of kerosene and three of oxygen. */
+	static RocketPlan.Stage fullStage() {
+		return new RocketPlan.Stage(RocketPlan.Fuel.KEROSENE, KEROSENE_TANKS * RocketPlan.TANK_CAPACITY,
+			OXYGEN_TANKS * RocketPlan.TANK_CAPACITY,
+			RocketPlan.ENGINE_MASS + (KEROSENE_TANKS + OXYGEN_TANKS) * RocketPlan.TANK_MASS);
+	}
+
+	/** A stage of nothing but this much weight, and no fuel. */
+	static RocketPlan.Stage weighing(double kg) {
+		return new RocketPlan.Stage(RocketPlan.Fuel.KEROSENE, 0, 0, kg);
+	}
+
+	static boolean same(RocketPlan.Forecast a, RocketPlan.Forecast b) {
+		return a.lifts() == b.lifts() && a.enough() == b.enough() && a.climbTicks() == b.climbTicks()
+			&& a.landingStage() == b.landingStage() && Math.abs(a.deltaV() - b.deltaV()) < 1e-6
+			&& Arrays.equals(a.drops(), b.drops()) && Arrays.equals(a.burnt(), b.burnt());
 	}
 
 	// ------------------------------------------------------------------------------------------------ the stack
@@ -350,9 +449,11 @@ public class RocketTests {
 		h.assertTrue(ready.deltaV() >= ready.needed(), "its fuel should cover the trip: " + ready.deltaV() + " of "
 			+ ready.needed() + " m/s");
 		h.assertTrue(ready.comesHome, "full, it should have what it takes to come home");
-		h.assertTrue(ready.forecast.equals(RocketPlan.forecast(ready.mass(), 1, h.absolutePos(ENGINE).getY(),
-			RocketPlan.Route.OUT)), "its sums should climb from its engine's foot, as the flight does: "
-				+ ready.forecast);
+		h.assertTrue(ready.stages.size() == 1 && Math.abs(ready.payload - PAYLOAD) < 1e-6,
+			"one stage, with its hold, nose and crew on top: " + ready.stages.size() + ", " + ready.payload + " kg");
+		h.assertTrue(same(ready.forecast, RocketPlan.forecast(ready.planStages(), ready.payload,
+			h.absolutePos(ENGINE).getY(), RocketPlan.Route.OUT)),
+			"its sums should climb from its engine's foot, as the flight does: " + ready.forecast);
 		player.stopRiding();
 		h.succeed();
 	}
@@ -362,7 +463,7 @@ public class RocketTests {
 		// an engine and a nose on the ground: no tanks, no pad, nobody aboard
 		stack(h, p(1, 2, 1), engine(), nose());
 		List<String> bare = problems(survey(h, p(1, 2, 1)));
-		h.assertTrue(bare.containsAll(List.of("no_kerosene_tank", "no_oxygen_tank", "no_pad", "no_crew"))
+		h.assertTrue(bare.containsAll(List.of("no_fuel_tank", "no_oxygen_tank", "no_pad", "no_crew"))
 			&& !bare.contains("no_engine") && !bare.contains("no_nose") && !bare.contains("out_of_order"),
 			"it should say what it lacks: " + bare);
 		// tanks on an engine on a pad, with no nose
@@ -616,7 +717,10 @@ public class RocketTests {
 		h.succeed();
 	}
 
-	/** A rocket lifts off with the fuel its tanks held, and burns all it is asked for, or nothing. */
+	/**
+	 * A rocket lifts off with the fuel its tanks held, and each tick its engine takes all it burns from them, or
+	 * nothing: short of either, it burns nothing.
+	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void aRocketCarriesItsTanksFuelAndBurnsAllOrNothing(GameTestHelper h) {
 		List<BlockPos> at = stack(h, PAD, pad(), engine(), keroseneTank(), oxygenTank(), keroseneTank(), nose());
@@ -625,25 +729,337 @@ public class RocketTests {
 		lines.fill(oxygen(5_000), FluidAction.EXECUTE);
 		fluids(h, at.get(4), HATCH).fill(kerosene(500), FluidAction.EXECUTE);
 		RocketSurvey survey = survey(h, PAD);
+		RocketEntity rocket = RocketEntity.launch(h.getLevel(), assemble(h, survey), survey);
+		h.assertTrue(rocket.stagesLeft() == 1 && rocket.fuelIn(0) == 3_500 && rocket.oxygenIn(0) == 5_000,
+			"it should carry its tanks' fuel: " + rocket.fuelIn(0) + ", " + rocket.oxygenIn(0));
+		int ticks = 0;
+		while (ticks < 1_000 && rocket.feed(1))
+			ticks++;
+		// 5,000 mB of oxygen at 16.3 a tick lasts 306 ticks, burning 9.08 of kerosene with each
+		h.assertTrue(ticks == 306, "its oxygen should last 306 ticks: " + ticks);
+		double kero = rocket.fuelIn(0), lox = rocket.oxygenIn(0);
+		h.assertTrue(lox < RocketPlan.OXYGEN_PER_TICK && Math.abs(kero - (3_500 - 306 * RocketPlan.KEROSENE_PER_TICK)) < 1,
+			"it should have burnt them at the mixture: " + kero + ", " + lox);
+		h.assertFalse(rocket.feed(1), "short of oxygen it can't burn");
+		h.assertTrue(rocket.fuelIn(0) == kero && rocket.oxygenIn(0) == lox,
+			"short of either it should burn nothing: " + rocket.fuelIn(0) + ", " + rocket.oxygenIn(0));
+		h.assertTrue(rocket.feed(0.01), "a hundredth of power takes so little it still burns");
+		rocket.discard();
+		h.succeed();
+	}
+
+	static RocketContraption assemble(GameTestHelper h, RocketSurvey survey) {
 		RocketContraption contraption = new RocketContraption();
 		try {
 			h.assertTrue(contraption.assemble(h.getLevel(), survey.stack), "the rocket should assemble");
 		} catch (AssemblyException e) {
 			h.fail("the rocket wouldn't assemble: " + e.getMessage());
 		}
-		h.assertTrue(contraption.getBlocks().size() == 4 * 18 + 45,
-			"it should take its sections and leave its pad: " + contraption.getBlocks().size() + " blocks");
-		RocketEntity rocket = RocketEntity.launch(h.getLevel(), contraption, survey);
-		h.assertTrue(rocket.aboard(true) == 3_500 && rocket.aboard(false) == 5_000,
-			"it should carry its tanks' fuel: " + rocket.aboard(true) + ", " + rocket.aboard(false));
-		h.assertFalse(rocket.burnAll(3_501, 10), "3,501 mB of kerosene isn't aboard");
-		h.assertFalse(rocket.burnAll(10, 5_001), "5,001 mB of oxygen isn't aboard");
-		h.assertTrue(rocket.aboard(true) == 3_500 && rocket.aboard(false) == 5_000,
-			"short of either it should burn nothing: " + rocket.aboard(true) + ", " + rocket.aboard(false));
-		h.assertTrue(rocket.burnAll(3_000, 5_000), "3,000 and 5,000 mB are aboard");
-		h.assertTrue(rocket.aboard(true) == 500 && rocket.aboard(false) == 0,
-			"it should have burnt them: " + rocket.aboard(true) + ", " + rocket.aboard(false));
+		return contraption;
+	}
+
+	// ------------------------------------------------------------------------------------------------ stages
+
+	/**
+	 * A rocket in two stages (0.54.0): an engine and its tanks, a decoupler, and the next engine and its tanks under
+	 * the nose. The pad fills the lowest tanks first, the booster's; each stage is summed on its own, and the booster,
+	 * burning longer than the climb, drops in the crossing. Out of order, short of a tank, or with two fuels in one
+	 * stage, it says so.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void aStagedRocketIsSurveyedStageByStage(GameTestHelper h) {
+		List<BlockPos> at = stack(h, PAD, pad(), engine(), keroseneTank(), oxygenTank(), decoupler(), engine(),
+			keroseneTank(), oxygenTank(), oxygenTank(), nose());
+		IFluidHandler lines = fluids(h, PAD.south(), HATCH);
+		lines.fill(kerosene(24_000), FluidAction.EXECUTE);
+		lines.fill(oxygen(36_000), FluidAction.EXECUTE);
+		h.assertTrue(held(h, at.get(2)) == 12_000 && held(h, at.get(6)) == 12_000 && held(h, at.get(3)) == 12_000
+			&& held(h, at.get(7)) == 12_000 && held(h, at.get(8)) == 12_000,
+			"the pad should fill both stages' tanks, lowest first");
+		TestPlayer player = board(h, at.get(9));
+		RocketSurvey survey = survey(h, PAD);
+		h.assertTrue(survey.stages.size() == 2 && survey.decouplers == 1 && survey.engines == 2,
+			"it should be two stages: " + survey.stages.size() + ", " + survey.decouplers + " decouplers");
+		RocketSurvey.StagePlan booster = survey.stages.get(0), top = survey.stages.get(1);
+		h.assertTrue(booster.y0 == 0 && booster.y1 == 7 && top.y0 == 7 && top.y1 == 15,
+			"the booster should be its lowest seven blocks, the stage over it the next eight: " + booster.y0 + "-"
+				+ booster.y1 + ", " + top.y0 + "-" + top.y1);
+		h.assertTrue(booster.decoupler && !top.decoupler && Math.abs(booster.dry - (RocketPlan.ENGINE_MASS + 2
+			* RocketPlan.TANK_MASS + RocketPlan.DECOUPLER_MASS)) < 1e-6, "the booster carries the decoupler down with it: "
+				+ booster.dry + " kg");
+		h.assertTrue(booster.fuelMb == 12_000 && booster.oxygenMb == 12_000 && top.fuelMb == 12_000
+			&& top.oxygenMb == 24_000, "each stage should count its own tanks: " + booster.fuelMb + ", "
+				+ booster.oxygenMb + "; " + top.fuelMb + ", " + top.oxygenMb);
+		h.assertTrue(Math.abs(survey.payload - RocketPlan.NOSE_MASS - RocketPlan.RIDER_MASS) < 1e-6,
+			"its nose and crew ride on top: " + survey.payload);
+		h.assertTrue(problems(survey).equals(List.of("spare_kerosene_in_stage", "spare_oxygen_in_stage"))
+			&& survey.canLaunch(), "it should be ready, warned of what each stage can't burn: " + problems(survey));
+		h.assertTrue(problem(survey, "spare_kerosene_in_stage").args().get(1).equals("1"), "the booster's kerosene");
+		h.assertTrue(survey.forecast.landingStage() == 1 && survey.forecast.drops()[0] == RocketPlan.DROPS_IN_CROSSING,
+			"its booster should drop in the crossing: " + Arrays.toString(survey.forecast.drops()));
+		h.assertTrue(survey.deltaV() > RocketPlan.TO_MOON + RocketPlan.TO_EARTH && survey.comesHome,
+			"it should go there and back: " + survey.deltaV() + " m/s");
+		player.stopRiding();
+
+		// a decoupler with no engine over it; a stage with no fuel tank; kerosene and hydrogen in one stage
+		stack(h, p(1, 2, 1), pad(), engine(), keroseneTank(), oxygenTank(), decoupler(), keroseneTank(), nose());
+		RocketSurvey.Problem headless = problem(survey(h, p(1, 2, 1)), "out_of_order");
+		h.assertTrue(headless != null && headless.args().get(0).equals("block.mcremix.rocket_kerosene_tank"),
+			"over a decoupler goes an engine: " + headless);
+		stack(h, p(11, 2, 1), pad(), engine(), oxygenTank(), decoupler(), engine(), keroseneTank(), oxygenTank(),
+			nose());
+		RocketSurvey.Problem dry = problem(survey(h, p(11, 2, 1)), "stage_no_fuel_tank");
+		h.assertTrue(dry != null && dry.args().equals(List.of("1")), "its booster has no fuel tank: " + dry);
+		stack(h, p(1, 2, 11), pad(), engine(), keroseneTank(), hydrogenTank(), oxygenTank(), nose());
+		h.assertTrue(problems(survey(h, p(1, 2, 11))).contains("mixed_fuels"), "one engine burns one fuel");
+		stack(h, p(11, 2, 11), pad(), decoupler(), engine(), keroseneTank(), oxygenTank(), nose());
+		RocketSurvey.Problem under = problem(survey(h, p(11, 2, 11)), "out_of_order");
+		h.assertTrue(under != null && under.args().get(0).equals("block.mcremix.rocket_decoupler"),
+			"a decoupler goes between stages, not under the engine: " + under);
 		h.succeed();
+	}
+
+	/**
+	 * A booster with only a little in it burns out a few seconds into the climb: it drops away, falling on its own,
+	 * and the engine over it lights. The rocket keeps climbing, a stage shorter.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
+	public static void aSpentStageFallsAwayInTheClimb(GameTestHelper h) {
+		List<BlockPos> at = stack(h, PAD, pad(), engine(), keroseneTank(), oxygenTank(), decoupler(), engine(),
+			keroseneTank(), oxygenTank(), oxygenTank(), nose());
+		IFluidHandler lines = fluids(h, PAD.south(), HATCH);
+		lines.fill(kerosene(1_000), FluidAction.EXECUTE);
+		lines.fill(oxygen(1_800), FluidAction.EXECUTE);
+		fluids(h, at.get(6), HATCH).fill(kerosene(12_000), FluidAction.EXECUTE);
+		fluids(h, at.get(7), HATCH).fill(oxygen(12_000), FluidAction.EXECUTE);
+		fluids(h, at.get(8), HATCH).fill(oxygen(12_000), FluidAction.EXECUTE);
+		RocketSurvey survey = survey(h, PAD);
+		int dropsAt = survey.forecast.drops().length > 0 ? survey.forecast.drops()[0] : -9;
+		h.assertTrue(dropsAt > 80 && dropsAt < 140, "its booster should burn out about five seconds up: " + dropsAt);
+		RocketContraption contraption = assemble(h, survey);
+		int blocks = contraption.getBlocks().size();
+		contraption.removeBlocksFromWorld(h.getLevel(), BlockPos.ZERO);
+		RocketEntity rocket = RocketEntity.launch(h.getLevel(), contraption, survey);
+		h.getLevel().addFreshEntity(rocket);
+		h.assertTrue(rocket.stagesLeft() == 2 && rocket.nozzles().equals(List.of(new BlockPos(1, 0, 1))),
+			"it should lift off on its booster's engine: " + rocket.nozzles());
+		h.succeedWhen(() -> {
+			h.assertTrue(rocket.stage() == 1, "waiting for the booster to burn out: " + rocket.fuelIn(0) + " mB left");
+			// the booster, its decoupler with it: two sections of tanks, an engine and the ring
+			int booster = 3 * 18 + 9;
+			h.assertTrue(rocket.getContraption().getBlocks().size() == blocks - booster,
+				"it should have lost the booster's " + booster + " blocks: " + rocket.getContraption().getBlocks().size()
+					+ " of " + blocks);
+			h.assertTrue(rocket.nozzles().equals(List.of(new BlockPos(1, 7, 1))) && rocket.throttle() == 1,
+				"the engine over it should burn now: " + rocket.nozzles() + ", throttle " + rocket.throttle());
+			List<RocketEntity> spent = h.getLevel().getEntitiesOfClass(RocketEntity.class,
+				rocket.getBoundingBox().inflate(64, 200, 64), RocketEntity::spent);
+			h.assertTrue(spent.size() == 1 && spent.get(0).getContraption().getBlocks().size() == booster,
+				"the booster should be falling on its own: " + spent.size());
+			RocketEntity stage = spent.get(0);
+			h.assertTrue(stage.getContraption().getBlocks().values().stream()
+				.anyMatch(info -> RocketEngineBlock.isEngine(info.state())), "with its engine");
+			h.assertTrue(stage.getY() < rocket.getY(), "under the rocket: " + stage.getY() + " and " + rocket.getY());
+			stage.discard();
+			rocket.discard();
+		});
+	}
+
+	/**
+	 * Liquid hydrogen (0.54.0) goes in a hydrogen tank, filled through the pad's third line: nothing else goes in it,
+	 * and it goes in nothing else. It boils off wherever it waits, about 4 mB a second from each tank.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
+	public static void aHydrogenTankTakesLiquidHydrogenAndBoilsOff(GameTestHelper h) {
+		List<BlockPos> at = stack(h, PAD, pad(), engine(), hydrogenTank(), oxygenTank(), nose());
+		IFluidHandler lines = fluids(h, PAD.south(), HATCH);
+		h.assertTrue(lines.fill(hydrogen(20_000), FluidAction.EXECUTE) == 12_000 && held(h, at.get(2)) == 12_000,
+			"the pad should fill the hydrogen tank: " + held(h, at.get(2)));
+		h.assertTrue(lines.getFluidInTank(2).getAmount() == 12_000, "and show it on its third line");
+		h.assertTrue(lines.fill(kerosene(1_000), FluidAction.EXECUTE) == 0, "there's no kerosene tank");
+		IFluidHandler tank = fluids(h, at.get(2).offset(2, 1, 0), Direction.EAST);
+		h.assertTrue(tank.fill(kerosene(1_000), FluidAction.SIMULATE) == 0
+			&& tank.fill(oxygen(1_000), FluidAction.SIMULATE) == 0, "a hydrogen tank takes nothing else");
+		h.assertTrue(fluids(h, at.get(3), HATCH).fill(hydrogen(1_000), FluidAction.SIMULATE) == 0,
+			"and an oxygen tank takes no hydrogen");
+		lines.fill(oxygen(12_000), FluidAction.EXECUTE);
+		RocketSurvey survey = survey(h, PAD);
+		h.assertTrue(survey.hydrogenTanks == 1 && survey.hydrogen == 12_000
+			&& survey.stages.get(0).fuel == RocketPlan.Fuel.HYDROGEN && survey.stages.get(0).fuelMb == 12_000,
+			"it should burn hydrogen: " + survey.stages.get(0).fuel + ", " + survey.hydrogen);
+		h.runAfterDelay(41, () -> {
+			int left = held(h, at.get(2));
+			h.assertTrue(left >= 12_000 - 3 * RocketTankBlockEntity.BOIL_OFF
+				&& left <= 12_000 - 2 * RocketTankBlockEntity.BOIL_OFF, "two seconds should boil off about 8 mB: " + left);
+			h.assertTrue(held(h, at.get(3)) == 12_000, "liquid oxygen keeps");
+			List<Component> lines2 = new ArrayList<>();
+			((RocketPartBlockEntity) h.getBlockEntity(at.get(2))).addToGoggleTooltip(lines2, false);
+			h.assertTrue(Keys.of(lines2).contains("[mcremix.goggles.rocket.boiling]"),
+				"goggles should say it boils away: " + Keys.of(lines2));
+			h.succeed();
+		});
+	}
+
+	// ------------------------------------------------------------------------------------------------ landing
+
+	/** Sets its engine's legs crumpled, every part. */
+	static void crumple(GameTestHelper h, BlockPos origin) {
+		for (BlockPos part : RocketSection.parts(Kind.ENGINE, origin))
+			h.setBlock(part, h.getBlockState(part).setValue(RocketEngineBlock.CRUMPLED, true));
+	}
+
+	static boolean crumpled(GameTestHelper h, BlockPos origin) {
+		return RocketSection.parts(Kind.ENGINE, origin).stream()
+			.allMatch(part -> RocketEngineBlock.isCrumpled(h.getBlockState(part)));
+	}
+
+	/**
+	 * A crumpled engine (0.54.0) grounds its rocket until its legs are mended with four titanium sheets, used on any
+	 * part; three aren't enough. Broken while crumpled, it drops crumpled, and goes down crumpled again.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void aCrumpledEngineIsGroundedUntilMendedWithTitanium(GameTestHelper h) {
+		build(h, true);
+		TestPlayer crew = board(h, NOSE);
+		crumple(h, ENGINE);
+		RocketSurvey.Problem grounded = problem(survey(h, PAD), "crumpled");
+		h.assertTrue(grounded != null && grounded.blocking(), "a crumpled engine should ground it: " + problems(
+			survey(h, PAD)));
+		TestPlayer fixer = GT.player(h, BESIDE);
+		Item sheet = ModItems.TITANIUM_SHEET.get();
+		GT.click(h, fixer, ENGINE.offset(0, 0, 1), HATCH, 0.5, new ItemStack(sheet, 3));
+		h.assertTrue(crumpled(h, ENGINE) && fixer.getMainHandItem().getCount() == 3
+			&& actionBar(fixer).contains("[mcremix.rocket.mend_short]" + RocketEngineBlock.MEND_SHEETS),
+			"three sheets shouldn't mend it: " + actionBar(fixer));
+		GT.click(h, fixer, ENGINE.offset(0, 1, 2), HATCH, 0.5, new ItemStack(sheet, 5));
+		h.assertTrue(RocketSection.parts(Kind.ENGINE, ENGINE).stream()
+			.noneMatch(part -> RocketEngineBlock.isCrumpled(h.getBlockState(part))), "four should mend every part");
+		h.assertTrue(fixer.getMainHandItem().getCount() == 1 && actionBar(fixer).contains("[mcremix.rocket.mended]"),
+			"using four of them: " + fixer.getMainHandItem() + ", " + actionBar(fixer));
+		RocketSurvey mended = survey(h, PAD);
+		h.assertTrue(mended.canLaunch() && problem(mended, "crumpled") == null, "mended, it can fly: "
+			+ problems(mended));
+		crew.stopRiding();
+
+		// broken crumpled, it comes back crumpled
+		crumple(h, ENGINE);
+		TestPlayer miner = GT.player(h, p(7, 2, 3));
+		miner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
+		miner.gameMode.destroyBlock(h.absolutePos(ENGINE.offset(2, 0, 0)));
+		h.runAfterDelay(1, () -> {
+			List<ItemEntity> drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(p(0, 0, 0)))
+				.minmax(new AABB(h.absolutePos(p(15, 8, 15)))), e -> e.getItem().is(engine().asItem()));
+			h.assertTrue(drops.size() == 1 && RocketEngineBlock.crumpled(drops.get(0).getItem()),
+				"it should drop once, crumpled: " + drops.stream().map(e -> e.getItem().getTag()).toList());
+			ItemStack item = drops.get(0).getItem().copy();
+			drops.get(0).discard();
+			// set down on the floor beside the rocket
+			TestPlayer builder = GT.player(h, p(5, 2, 12));
+			GT.click(h, builder, p(2, 1, 12), Direction.UP, 1, item);
+			h.assertTrue(crumpled(h, p(1, 2, 11)), "placed again, it should still be crumpled: "
+				+ h.getBlockState(p(2, 2, 12)));
+			h.succeed();
+		});
+	}
+
+	/** The test rocket, full, launched with this rider in its first seat and coming down from {@code height} m. */
+	static RocketEntity landing(GameTestHelper h, Entity rider, double height, double speed) {
+		RocketSurvey survey = survey(h, PAD);
+		RocketContraption contraption = assemble(h, survey);
+		rider.stopRiding();
+		contraption.removeBlocksFromWorld(h.getLevel(), BlockPos.ZERO);
+		RocketEntity rocket = RocketEntity.launch(h.getLevel(), contraption, survey);
+		h.getLevel().addFreshEntity(rocket);
+		rocket.addSittingPassenger(rider, 0);
+		rocket.arrive(height, speed, 0);
+		return rocket;
+	}
+
+	/**
+	 * With a player aboard (0.54.0) the landing is flown by hand: W opens the throttle, S closes it, nothing leaves it
+	 * where it is. Come down too fast and the legs crumple.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 600)
+	public static void aCrewFliesTheLandingByHand(GameTestHelper h) {
+		build(h, true);
+		TestPlayer pilot = board(h, NOSE);
+		RocketEntity rocket = landing(h, pilot, 40, 0);
+		double full = rocket.fuelIn(0);
+		pilot.zza = 1;
+		h.runAfterDelay(10, () -> {
+			h.assertTrue(rocket.flownBy(pilot) && rocket.phase() == RocketEntity.Phase.LANDING, "its pilot flies it");
+			h.assertTrue(rocket.throttle() > 0.3 && rocket.throttle() < 0.5, "half a second of W should open the "
+				+ "throttle to about 0.4: " + rocket.throttle());
+			h.assertTrue(rocket.fuelIn(0) < full, "it should burn: " + rocket.fuelIn(0));
+			// the hover mark: its weight over the engine's thrust, this rocket being too heavy for five times its weight
+			double hover = rocket.hover();
+			h.assertTrue(hover > 0.4 && hover < 0.45, "it hovers at about 0.42: " + hover);
+			pilot.zza = 0;
+		});
+		float[] held = new float[1];
+		h.runAfterDelay(12, () -> held[0] = rocket.throttle());
+		h.runAfterDelay(16, () -> {
+			h.assertTrue(rocket.throttle() == held[0], "let go, the throttle stays: " + held[0] + ", "
+				+ rocket.throttle());
+			pilot.zza = -1;
+		});
+		h.runAfterDelay(30, () -> {
+			h.assertTrue(rocket.throttle() == 0, "S should close it: " + rocket.throttle());
+			pilot.zza = 0;
+		});
+		h.runAfterDelay(32, () -> h.succeedWhen(() -> {
+			h.assertFalse(rocket.isAlive(), "waiting for it to come down: " + rocket.altitude() + " m");
+			h.assertTrue(crumpled(h, ENGINE), "falling free from 40 m, its legs should crumple");
+			h.assertTrue(actionBar(pilot).stream().anyMatch(m -> m.startsWith("[mcremix.rocket.crumpled]")),
+				"its pilot should be told: " + actionBar(pilot));
+			pilot.stopRiding();
+		}));
+	}
+
+	/**
+	 * Out of fuel on the way down, a rocket falls free: its legs crumple, and faster than 6 m/s its crew are hurt.
+	 * With nobody to fly it, the flight computer lands it, soft.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void aRocketOutOfFuelComesDownHard(GameTestHelper h) {
+		build(h, false);
+		ServerLevel level = h.getLevel();
+		Husk husk = husk(level, Vec3.atBottomCenterOf(h.absolutePos(BESIDE)));
+		RocketSeat.sitDown(level, noseAt(h, NOSE).seats().get(0), husk);
+		h.runAfterDelay(2, () -> {
+			float health = husk.getHealth();
+			RocketEntity rocket = landing(h, husk, 8, 4);
+			h.succeedWhen(() -> {
+				h.assertFalse(rocket.isAlive(), "waiting for it to come down: " + rocket.altitude() + " m");
+				h.assertTrue(crumpled(h, ENGINE), "with no fuel to brake, its legs should crumple");
+				h.assertTrue(husk.getHealth() < health - 5, "hitting at 13 m/s should hurt its husk: "
+					+ husk.getHealth());
+				h.assertTrue(noseAt(h, NOSE).seatedHere(husk), "back in its seat");
+				husk.stopRiding();
+				husk.discard();
+			});
+		});
+	}
+
+	/** With nobody aboard to fly it, the flight computer sets a full rocket down soft from 60 m. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 600)
+	public static void theFlightComputerLandsItSoftly(GameTestHelper h) {
+		build(h, true);
+		ServerLevel level = h.getLevel();
+		Husk husk = husk(level, Vec3.atBottomCenterOf(h.absolutePos(BESIDE)));
+		RocketSeat.sitDown(level, noseAt(h, NOSE).seats().get(0), husk);
+		h.runAfterDelay(2, () -> {
+			float health = husk.getHealth();
+			RocketEntity rocket = landing(h, husk, 60, 20);
+			h.succeedWhen(() -> {
+				h.assertFalse(rocket.isAlive(), "waiting for it to come down: " + rocket.altitude() + " m");
+				assertWhole(h, engine(), ENGINE);
+				h.assertFalse(crumpled(h, ENGINE), "the flight computer should land it soft");
+				h.assertTrue(husk.getHealth() == health, "nobody hurt: " + husk.getHealth());
+				husk.stopRiding();
+				husk.discard();
+			});
+		});
 	}
 
 	// ------------------------------------------------------------------------------------------------ the count

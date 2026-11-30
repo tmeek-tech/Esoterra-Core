@@ -2,7 +2,8 @@
   "multipart": [
     {
       "when": {
-        "part": "1"
+        "part": "1",
+        "crumpled": "false"
       },
       "apply": {
         "model": "mcremix:block/rocket/engine_fin"
@@ -10,7 +11,17 @@
     },
     {
       "when": {
-        "part": "5"
+        "part": "1",
+        "crumpled": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/engine_fin_crumpled_a"
+      }
+    },
+    {
+      "when": {
+        "part": "5",
+        "crumpled": "false"
       },
       "apply": {
         "model": "mcremix:block/rocket/engine_fin",
@@ -19,7 +30,18 @@
     },
     {
       "when": {
-        "part": "7"
+        "part": "5",
+        "crumpled": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/engine_fin_crumpled_b",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "7",
+        "crumpled": "false"
       },
       "apply": {
         "model": "mcremix:block/rocket/engine_fin",
@@ -28,10 +50,31 @@
     },
     {
       "when": {
-        "part": "3"
+        "part": "7",
+        "crumpled": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/engine_fin_crumpled_b",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "3",
+        "crumpled": "false"
       },
       "apply": {
         "model": "mcremix:block/rocket/engine_fin",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "3",
+        "crumpled": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/engine_fin_crumpled_a",
         "y": 270
       }
     },
@@ -55,10 +98,41 @@
     {
       "when": {
         "part": "4",
-        "lit": "true"
+        "lit": "true",
+        "heat": "0"
       },
       "apply": {
-        "model": "mcremix:block/rocket/engine_lit"
+        "model": "mcremix:block/rocket/engine_lit_0"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "lit": "true",
+        "heat": "1"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/engine_lit_1"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "lit": "true",
+        "heat": "2"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/engine_lit_2"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "lit": "true",
+        "heat": "3"
+      },
+      "apply": {
+        "model": "mcremix:block/rocket/engine_lit_3"
       }
     }
   ]

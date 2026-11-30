@@ -5,12 +5,16 @@ import static com.mcremix.McRemix.REGISTRATE;
 import java.util.function.Supplier;
 
 import com.mcremix.McRemix;
+import com.mcremix.fusion.FusionHeaterBlock;
+import com.mcremix.fusion.FusionHeaterBlockEntity;
 import com.mcremix.moon.MoonBiomeSource;
 import com.mcremix.moon.MoonChunkGenerator;
 import com.mcremix.moon.RegolithBlock;
 import com.mcremix.ores.Host;
 import com.mcremix.ores.Mineral;
 import com.mojang.serialization.Codec;
+import com.simibubi.create.api.boiler.BoilerHeater;
+import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
 import net.minecraft.core.registries.Registries;
@@ -32,7 +36,7 @@ import net.minecraftforge.registries.RegistryObject;
  * The moon (0.46.0, the rocket-and-moon design): its terrain generator and biome source, and its rock: regolith, the
  * dark regolith of the plains, and anorthosite, the bright rock of the highlands, with cobbled, polished and brick
  * forms to build with. Its dimension, biomes and damage are data; models, textures, recipes and text come from
- * tools/gen_rocket.py.
+ * tools/gen_rocket.py. Since 0.54.0, the fusion heater that burns the helium-3 roasted out of its dust.
  */
 public class ModMoon {
 	private static final DeferredRegister<Codec<? extends ChunkGenerator>> GENERATORS = DeferredRegister
@@ -82,6 +86,24 @@ public class ModMoon {
 	public static final BlockEntry<WallBlock> ANORTHOSITE_BRICK_WALL = wall("anorthosite_brick",
 		() -> Blocks.STONE_BRICK_WALL);
 
+	/** Helium-3 from the moon's dust burnt under Create's boilers (0.54.0, Taran's card: fuel for a fusion heater). */
+	public static final BlockEntry<FusionHeaterBlock> FUSION_HEATER = REGISTRATE
+		.block("fusion_heater", FusionHeaterBlock::new)
+		.initialProperties(() -> Blocks.IRON_BLOCK)
+		.properties(p -> p.mapColor(MapColor.METAL)
+			.sound(SoundType.NETHERITE_BLOCK)
+			.requiresCorrectToolForDrops()
+			.strength(5f, 6f)
+			.lightLevel(FusionHeaterBlock::lightLevel))
+		.onRegister(block -> BoilerHeater.REGISTRY.register(block, FusionHeaterBlock::boilerHeat))
+		.simpleItem()
+		.register();
+
+	public static final BlockEntityEntry<FusionHeaterBlockEntity> FUSION_HEATER_BE = REGISTRATE
+		.blockEntity("fusion_heater", FusionHeaterBlockEntity::new)
+		.validBlocks(FUSION_HEATER)
+		.register();
+
 	private static BlockEntry<Block> rock(String id, Supplier<Block> like) {
 		return REGISTRATE.block(id, Block::new)
 			.initialProperties(like::get)
@@ -117,6 +139,11 @@ public class ModMoon {
 	/** Ilmenite in smooth basalt, the mod's own ore, in beds under the plains. */
 	public static BlockState ilmeniteOre() {
 		return ModOres.ore(Mineral.ILMENITE, Host.SMOOTH_BASALT).defaultBlockState();
+	}
+
+	/** The moon's own titanium ore, at the hearts of its ilmenite beds (0.54.0). */
+	public static BlockState armalcoliteOre() {
+		return ModOres.ore(Mineral.ARMALCOLITE, Host.SMOOTH_BASALT).defaultBlockState();
 	}
 
 	public static void register(IEventBus modBus) {

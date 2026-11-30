@@ -1,0 +1,3 @@
+# made by tools/gen_obj.py: each material takes the texture its model names after it
+newmtl surface
+map_Kd #surface

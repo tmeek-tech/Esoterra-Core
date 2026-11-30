@@ -1002,10 +1002,40 @@ c.q('rock', 3, -1, 'Moon Rock', 'Bright highlands, dark plains', [
 	"water.",
 ], [item('mcremix:cobbled_anorthosite')], deps=['launch'])
 c.q('home', 3, 1, 'The Way Home', 'A quarter of the way out', [
-	"The rocket lands whole, so going home is the same again: sit in and count down. Nothing on the moon makes "
-	"kerosene, so the fuel home rides out in the tanks.",
+	"Going home is the same again: sit in and count down. Nothing on the moon makes kerosene, so the fuel home "
+	"rides out in the tanks. Hydrogen kept for the trip boils off while you look around, so don't dawdle.",
 	"It comes down where it left from, back on its pad if nothing's been built there since.",
 ], [dimension('minecraft:overworld', 'Get back to Earth', 'minecraft:grass_block')], deps=['launch'])
+# the rocket's upgrades (0.54.0): stages, liquid hydrogen, a landing to fly, and what the moon gives back
+c.q('stages', 3, 0, 'Staging', 'Leave the empties behind', [
+	"A Decoupler splits a rocket into stages, each with its own engine and tanks. The bottom one burns first; "
+	"run dry, it drops away for good and the next engine lights.",
+	"What it sheds, the rest no longer lifts, so a tall rocket carries more cargo, not just more fuel.",
+	"@Ponder: the Rocket Decoupler.",
+], [item('mcremix:rocket_decoupler')], deps=['launch'])
+c.q('hydrogen', 4, 0, 'Liquid Hydrogen', 'Light, bulky, leaky', [
+	"Squeezed and chilled, hydrogen liquefies in the Expansion Valve as oxygen does, but only with liquid nitrogen "
+	"piped in to chill it first. The valve uses the nitrogen up as it goes.",
+	"Kilo for kilo it pushes 38% harder than kerosene, but takes nearly three times the room and boils off while "
+	"it waits. Upper stages, fuelled just before launch, suit it best.",
+], [item('mcremix:liquid_hydrogen_bucket')], deps=['stages', 'liquid_air:air_column'])
+c.q('landing', 4, 1, 'Soft Landing', 'Under 3 m/s', [
+	"Near the ground, whoever boarded first flies it down: W and S work the throttle, with height, sink rate and "
+	"fuel on screen. With nobody aboard, it lands itself.",
+	"Faster than 3 m/s, the legs crumple and it won't fly until 4 Titanium Sheets mend them. Faster than 6 m/s, "
+	"the crew feels it too.",
+	"@Ponder: the Rocket Engine.",
+], [check('Landed softly')], deps=['launch'], icon='mcremix:rocket_engine')
+c.q('armalcolite', 4, -1, 'Armalcolite', 'Titanium from the moon', [
+	"The moon's own titanium ore, named for Apollo 11's crew. It sits at the hearts of the ilmenite beds under "
+	"the dark plains, richer than the ilmenite round it. Crush it for rutile.",
+], [item('mcremix:armalcolite')], deps=['rock'])
+c.q('fusion', 4, -2, 'Fusion Heater', 'Moon dust, burning', [
+	"Regolith fired {Blazing} in a Furnace gives off helium-3 with its glass, the dark regolith of the plains "
+	"the most. Pump it off as you would the Furnace's other gases.",
+	"A Fusion Heater burns it under a boiler, as hot as two superheated Blaze Burners. A bucket lasts 17 minutes.",
+	"@Ponder: the Fusion Heater.",
+], [item('mcremix:fusion_heater')], deps=['rock'])
 
 # ---------------------------------------------------------------- side roads
 c = Chapter('ruins', 'Ruins', 'The villages are empty', 'minecraft:mossy_cobblestone', side=True)

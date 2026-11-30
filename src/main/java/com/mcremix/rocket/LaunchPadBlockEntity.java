@@ -18,21 +18,26 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
 /**
- * A launch pad's fuel lines (0.47.0): every part takes kerosene and liquid oxygen from pipes and passes them up to the
- * tanks of the rocket standing on the pad, the lowest tank of each first. It holds nothing itself, and gives nothing
+ * A launch pad's fuel lines (0.47.0): every part takes kerosene, liquid oxygen and (0.54.0) liquid hydrogen from pipes
+ * and passes them up to the tanks of the rocket standing on the pad, the lowest tank of each first, whatever stage it
+ * is in. It holds nothing itself, and gives nothing
  * back.
  */
 public class LaunchPadBlockEntity extends RocketPartBlockEntity {
+	/** Its lines, in order: kerosene, liquid oxygen, liquid hydrogen. */
+	static final List<RocketSection.Kind> LINES = List.of(RocketSection.Kind.KEROSENE_TANK,
+		RocketSection.Kind.OXYGEN_TANK, RocketSection.Kind.HYDROGEN_TANK);
+
 	private final IFluidHandler lines = new IFluidHandler() {
 		@Override
 		public int getTanks() {
-			return 2;
+			return LINES.size();
 		}
 
 		@Override
 		public FluidStack getFluidInTank(int tank) {
 			FluidStack total = FluidStack.EMPTY;
-			for (FluidTank held : tanks(tank == 0)) {
+			for (FluidTank held : tanks(LINES.get(tank))) {
 				FluidStack fluid = held.getFluid();
 				if (fluid.isEmpty())
 					continue;
@@ -46,21 +51,22 @@ public class LaunchPadBlockEntity extends RocketPartBlockEntity {
 
 		@Override
 		public int getTankCapacity(int tank) {
-			return tanks(tank == 0).size() * RocketPlan.TANK_CAPACITY;
+			return tanks(LINES.get(tank)).size() * RocketPlan.TANK_CAPACITY;
 		}
 
 		@Override
 		public boolean isFluidValid(int tank, FluidStack stack) {
-			return tank == 0 ? RocketSurvey.isKerosene(stack) : RocketSurvey.isOxygen(stack);
+			return RocketSurvey.holds(LINES.get(tank), stack);
 		}
 
 		@Override
 		public int fill(FluidStack resource, FluidAction action) {
-			boolean kerosene = RocketSurvey.isKerosene(resource);
-			if (!kerosene && !RocketSurvey.isOxygen(resource))
+			RocketSection.Kind kind = LINES.stream().filter(k -> RocketSurvey.holds(k, resource)).findFirst()
+				.orElse(null);
+			if (kind == null)
 				return 0;
 			int filled = 0;
-			for (FluidTank tank : tanks(kerosene)) {
+			for (FluidTank tank : tanks(kind)) {
 				if (filled >= resource.getAmount())
 					break;
 				FluidStack rest = resource.copy();
@@ -86,12 +92,11 @@ public class LaunchPadBlockEntity extends RocketPartBlockEntity {
 		super(type, pos, state);
 	}
 
-	/** The kerosene or liquid oxygen tanks of the rocket on the pad, bottom first. */
-	List<FluidTank> tanks(boolean kerosene) {
+	/** The tanks of this kind of the rocket on the pad, bottom first. */
+	List<FluidTank> tanks(RocketSection.Kind kind) {
 		List<FluidTank> list = new ArrayList<>();
 		if (level == null)
 			return list;
-		RocketSection.Kind kind = kerosene ? RocketSection.Kind.KEROSENE_TANK : RocketSection.Kind.OXYGEN_TANK;
 		for (RocketStack.Section section : RocketStack.of(level, worldPosition).of(kind)) {
 			BlockEntity be = level.getBlockEntity(section.core());
 			if (be instanceof RocketTankBlockEntity tank && !tank.isRemoved() && tank.tank() != null)

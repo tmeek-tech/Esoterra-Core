@@ -8,6 +8,7 @@ import com.mcremix.rocket.LaunchPadBlockEntity;
 import com.mcremix.rocket.RocketCargoBlock;
 import com.mcremix.rocket.RocketCargoBlockEntity;
 import com.mcremix.rocket.RocketContraption;
+import com.mcremix.rocket.RocketDecouplerBlock;
 import com.mcremix.rocket.RocketEngineBlock;
 import com.mcremix.rocket.RocketEntity;
 import com.mcremix.rocket.RocketNoseBlock;
@@ -71,6 +72,16 @@ public class ModRocket {
 		RocketTankBlock::oxygen, () -> Blocks.COPPER_BLOCK, MapColor.COLOR_ORANGE, SoundType.COPPER)
 		.register();
 
+	/** Liquid hydrogen's tank, quilted in blankets against the cold (0.54.0). */
+	public static final BlockEntry<RocketTankBlock> HYDROGEN_TANK = section("rocket_hydrogen_tank",
+		RocketTankBlock::hydrogen, () -> Blocks.IRON_BLOCK, MapColor.TERRACOTTA_WHITE, SoundType.WOOL)
+		.register();
+
+	/** The ring a spent stage drops away on (0.54.0). */
+	public static final BlockEntry<RocketDecouplerBlock> DECOUPLER = section("rocket_decoupler",
+		RocketDecouplerBlock::new, () -> Blocks.IRON_BLOCK, MapColor.METAL, SoundType.NETHERITE_BLOCK)
+		.register();
+
 	public static final BlockEntry<RocketCargoBlock> CARGO_HOLD = section("rocket_cargo_hold", RocketCargoBlock::new,
 		() -> Blocks.IRON_BLOCK, MapColor.COLOR_BLUE, SoundType.NETHERITE_BLOCK)
 		.register();
@@ -97,6 +108,16 @@ public class ModRocket {
 	public static final BlockEntityEntry<RocketTankBlockEntity> OXYGEN_TANK_BE = REGISTRATE
 		.blockEntity("rocket_oxygen_tank", RocketTankBlockEntity::new)
 		.validBlocks(OXYGEN_TANK)
+		.register();
+
+	public static final BlockEntityEntry<RocketTankBlockEntity> HYDROGEN_TANK_BE = REGISTRATE
+		.blockEntity("rocket_hydrogen_tank", RocketTankBlockEntity::new)
+		.validBlocks(HYDROGEN_TANK)
+		.register();
+
+	public static final BlockEntityEntry<RocketPartBlockEntity> DECOUPLER_BE = REGISTRATE
+		.blockEntity("rocket_decoupler", RocketPartBlockEntity::new)
+		.validBlocks(DECOUPLER)
 		.register();
 
 	public static final BlockEntityEntry<RocketCargoBlockEntity> CARGO_HOLD_BE = REGISTRATE
