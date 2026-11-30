@@ -15,7 +15,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * A hot blast stove's shape (0.53.0, built on Claude's pick for the card, "separate stoves burning its own top gas"):
  * two blocks across and seven tall, set down whole. A brick plinth with the burner at its front, a riveted steel shell
- * full of checker bricks, and a dome on top with the flue.
+ * full of checker bricks, and a smooth steel cone on top (0.53.6) with the flue.
  * <p>
  * Its blocks are its parts, numbered {@code x + 2z + 4y} from its lowest north-west corner as drawn facing north, the
  * burner to the north; faced another way the whole turns about its middle, the corner its four columns share. Each
@@ -27,7 +27,7 @@ public final class HotBlastStove {
 	/** The part that keeps everything the stove holds and does its work: the north-west block of its plinth. */
 	public static final int CORE = 0;
 
-	/** The burner's peephole on the plinth's front, and the flue's mouth atop the dome, in pixels. */
+	/** The burner's peephole on the plinth's front, and the flue's mouth atop the cone, in pixels. */
 	public static final double[] BURNER = { 16, 6, -3.2 };
 	public static final double[] FLUE = { 16, 114.5, 16 };
 
@@ -37,13 +37,14 @@ public final class HotBlastStove {
 		// the plinth and the burner on its front
 		solid(0, 0, 0, 32, 6, 32);
 		solid(11, 2, -3, 21, 10, 0);
-		// the shell, eight-sided as the furnace is, and its dome in three steps
+		// the shell, eight-sided as the furnace is, the band round its top and its cone, up at 45 degrees in steps of
+		// two pixels
 		octagon(2, 6, 100);
-		octagon(4, 100, 104);
-		octagon(7, 104, 108);
-		octagon(10, 108, 111);
-		// the flue, which stands two pixels over the top block
-		solid(13, 108, 13, 19, 112, 19);
+		octagon(1.25, 99, 101);
+		for (int y = 101; y < 111; y += 2)
+			octagon(y - 98, y, y + 2);
+		// the flue, which stands two and a half pixels over the top block
+		solid(13.5, 111, 13.5, 18.5, 114.5, 18.5);
 	}
 
 	private static final VoxelShaper[] SHAPES = new VoxelShaper[PARTS];

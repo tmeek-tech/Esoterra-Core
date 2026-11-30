@@ -8,12 +8,7 @@
     "shell": "mcremix:block/blast_furnace/stove_shell",
     "cap_shell": "mcremix:block/blast_furnace/cap_28",
     "steel": "mcremix:block/blast_furnace/steel",
-    "steel_flat": "mcremix:block/blast_furnace/steel",
-    "glow": "mcremix:block/blast_furnace/glow",
-    "bleeder_top": "mcremix:block/blast_furnace/bleeder_top",
-    "cap_24": "mcremix:block/blast_furnace/cap_24",
-    "cap_18": "mcremix:block/blast_furnace/cap_18",
-    "cap_12": "mcremix:block/blast_furnace/cap_12"
+    "glow": "mcremix:block/blast_furnace/glow"
   },
   "elements": [
     {
