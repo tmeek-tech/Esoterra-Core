@@ -7382,7 +7382,90 @@ the core and shell before it assembles; a shell takes only the plain block (heat
 and comes back plain; the ghosts draw steel pipes and girders unjoined, and an unformed girder in Ponder stands as a
 plain pole; broken by hand, an open cell loses its core's item, as breaking the core by hand does.
 
-## 99. Octagonal engine wheels, the off-roader on the Gasoline Engine, and its items drawn new (0.66.0)
+## 99. The ore items shaded, weathered steel and titanium blocks, tin and lead blocks as before (0.65.0)
+
+Taran wrote on 2026-11-30 at 17:01 UTC: "Can you improve the shading for the new ore textures except bog iron and gold
+quartz, make chalcopyrite more colorful, and add weathered versions of steel and titanium blocks?", and at 17:03: "Can
+you also make lead and tin blocks be the "until now" textures?" "The new ore textures" are 0.61.1's nine drawn items
+(section 95); "until now" is how 0.61.1's comparison sheet labelled 0.52.2's tin and lead blocks. Built as 0.63.0 on
+main at 0.62.0, then merged with 0.62.1 and with main's 0.63.0 (the multiblocks, section 98) to land as 0.65.0, since
+0.63.1 and 0.64.0 are claimed by other threads.
+
+**The ore items shaded** (`tools/gen_ore_items.py`, `SHADE`). The drawings keep their letters, and eight of them (all
+but bog iron, which is drawn shaded and keeps its own dark outline) are shaded as they are rendered, in OKLab:
+- Each patch of one letter is lit in three tones along the light from the top left (`STEP` 0.10 of lightness apart,
+  the lit and far thirds of the patch), so a face turns rather than lying flat.
+- A pixel on the body's lit edge (top or left open) steps a tone up, one on its shadowed edge a tone down; one already
+  in the lit or far tone goes `RIM` (0.07) brighter or `UNDER` (0.05) darker. This is the light rim vanilla's raw ores
+  have along their top left.
+- Flat crystal faces keep one tone and only the edge steps: pyrite's cube and galena's cubes, as vanilla's emerald and
+  amethyst keep their facets flat. Chalcopyrite's tarnish is left as drawn.
+- The outline is no longer near-black: each outline pixel takes the colour family beside it (letters whose OKLab a/b
+  lie within 0.045 share one; copper matte's tan highlights are outlined with its gunmetal), darkened to 0.45 of its
+  luma on the top and left and 0.36 on the bottom and right, as vanilla's raw ores are, and never below OKLab L 0.20
+  (luma about 22; vanilla's darkest outlines, flint and coal, are 14 to 21). Crevices inside a drawing ('O') take 0.5.
+- No inner pixel is shaded below 0.45 of the item's mean luma (vanilla's raw ores sit at 0.48 to 0.59). The darkest
+  palette tones of cassiterite, ilmenite, sphalerite and copper matte were lifted so their dark sides are brown and
+  grey, not black.
+
+**Chalcopyrite** is redrawn as a brassy lump whose shaded side carries a broad peacock tarnish running orange, magenta,
+violet, blue and teal, as a soap film does, with a small blue and violet spot on its lit side; a third of the item is
+tarnish, where 0.61.1 had a thin pink, purple and blue strip.
+
+Measured by luma (outline median as a share of the inner mean; darkest inner pixel the same way; sd over mean;
+colours), 0.65.0 against 0.61.1: hematite 0.37, 0.45, 0.39, 28 (0.15, 0.52, 0.30, 8); pyrite 0.34, 0.46, 0.36, 26
+(0.25, 0.61, 0.31, 11); galena 0.32, 0.45, 0.40, 19 (0.20, 0.46, 0.37, 8); cassiterite 0.32, 0.43, 0.63, 27 (0.16,
+0.38, 0.65, 8); ilmenite 0.36, 0.43, 0.58, 25 (0.16, 0.39, 0.57, 10); sphalerite 0.26, 0.43, 0.74, 25 (0.16, 0.38,
+0.84, 9); copper matte 0.41, 0.42, 0.55, 22 (0.13, 0.33, 0.47, 8); chalcopyrite 0.42, 0.61, 0.29, 32. Vanilla: raw
+iron 0.33, 0.48, 0.33, 8; raw copper 0.54, 0.54, 0.31, 16; raw gold 0.41, 0.59, 0.24, 7; emerald 0.35, 0.53, 0.29, 10.
+Cassiterite, ilmenite, sphalerite and copper matte spread wider than vanilla's because they are drawn with a dark side.
+
+**Tin and lead blocks** have 0.52.2's drawings back, pixel for pixel (checked against 83a6dbb's PNGs): vanilla copper's
+riveted plate and netherite's frame in their colours (`gen_assets.RESTYLED_METAL_BLOCKS`). 0.61.1's rolled tin and
+lead roll are gone from `gen_metal_blocks`. This is the one exception to drawing a block new: Taran asked for it.
+
+**Weathered steel and titanium blocks** (`WeatheringMetalBlock`, `ModBlocks`). The Block of Steel and Block of Titanium
+now weather, through vanilla's copper maps (Create's `CopperRegistries`, as the parts do), so random ticks, axes,
+honeycomb and paraffin wax all work on them:
+- Steel weathers to Exposed Steel, spotted with rust as exposed steel parts are, and no further: steel stops at its
+  first stage (Taran, 0.28.0). Rust runs down onto it from rustier iron above, as onto steel parts.
+- Titanium weathers to Weathered Titanium: its lathe face worn dull, the rings faint, with a few soft stains of its
+  thickening oxide, straw where thin and a little blue where thickest. Titanium never rusts, so rust from iron above
+  does not run onto it (`Weathering.randomTick` now runs rust down only onto iron).
+- Each weathers only while wet (rain, waterlogged or touching water), at the configured pace, one stage, in both
+  `fastWeathering` modes (`Weathering.weatherAlone` for the off mode).
+- Each stage has a waxed twin, a plain block: Waxed Block of Steel, Waxed Exposed Steel, Waxed Block of Titanium,
+  Waxed Weathered Titanium. An axe takes the wax off, then scrapes the weather back; acid strips it (`Weathering.bare`).
+- The fresh blocks' tooltips say so. All six new blocks are pickaxe blocks needing an iron pickaxe and beacon bases,
+  drop themselves, and are in the creative tab beside the fresh ones; only the fresh blocks are storage blocks, as
+  only copper's block is.
+
+Textures (`gen_assets.weathered_metal_block_texture`): Exposed Steel is the tread plate in exposed steel's colours with
+`rust_patches` (exposed steel's, over a fifth of the plate), which gathers in the shadows under the bars; Weathered
+Titanium is the lathe drawing with its light and shade drawn in toward the base, then two noise-placed stains taking
+the stain's colour at each pixel's own lightness (`TITANIUM_STAINS`). Each comes in four looks, the same amount of rust
+or stain moved about (`WEATHERED_LOOKS`, the seeds), picked at random per block from a blockstate list as the ores'
+are (0.44.1), so a floor or wall of them doesn't repeat one block's spots as a grid; the waxed twins show the same
+looks, and the items the first. Measured as for 0.61.1 (darkest 2% over the mean,
+sd over mean): Exposed Steel 0.64 and 0.18 (steel 0.65 and 0.19), Weathered Titanium 0.81 and 0.09 (titanium 0.76 and
+0.13); vanilla's exposed copper 0.78 and 0.11, weathered 0.74 and 0.11.
+
+Taran was asked on a card whether titanium blocks should weather in the rain, though titanium parts never weather, or
+only be made on purpose by a fan's washing; this is built on the first, Claude's pick. The card was unanswered when this
+landed.
+
+**Checked**: 683 of 683 GameTests plain, 690 of 690 with `-Pcompanions` and 683 of 683 with `-Pquests` (174 quests) on
+the merged tree. Three new GameTests (`MetalBlockWeatheringTests`): a wet steel and titanium block each weather one
+stage and stop, a dry one and a waxed one in the wet stay as they are; rust runs down onto a dry steel block under
+rusted iron but not onto titanium; each stage waxes into its twin, an axe takes the wax off and scrapes the weather
+back, and acid strips it. In a dev client joined to a dev server driven over RCON, the eight shaded items read as lumps
+lit from the top left in item frames over their ores, in the hotbar and in hand, chalcopyrite's tarnish plain at a
+glance; walls and a floor of the new blocks showed their four looks with no grid, and tin and lead 0.52.2's; and with
+random ticks sped up, steel and titanium blocks beside water weathered one stage while their waxed twins and the dry
+walls and floor stayed as they were. A lone spectator ticks nothing nearby, so the first try, made in spectator mode,
+changed nothing; with a creative player there it worked at once.
+
+## 100. Octagonal engine wheels, the off-roader on the Gasoline Engine, and its items drawn new (0.66.0)
 
 Taran on 2026-11-30 at 17:11 UTC: "Can you make the round shapes on both engines into octogons?"; at 17:24 UTC: "Can
 you make the off-roader take a gasoline engine rather than adding its own? It would take a gasoline engine and not
@@ -7416,7 +7499,7 @@ throttle high in the revs; its tank takes gasoline or naphtha, engine in or not,
 the saved `FuelKind` are gone: a car saved with the diesel in loads with the V6 (test worlds only, so not worked round).
 
 **Items drawn new** (`tools/gen_car_items.py`, called by `tools/gen_car.py`). Each item is sixteen rows of letters, one
-a pixel, and a palette, as the ore items are; light from the top left, outlined in a dark tint of what it holds. The
+a pixel, and a palette, as the ore items are, with the light from the top left. The
 chassis side on: its steel ladder frame, the far rail behind the near one, red coil springs over the hubs, the andesite
 transfer case between them and a red tow hook on its nose. The wheel a two-block tyre, its knobbly tread round the
 edge, on a cream rim with four nuts round a steel hub; the tyre the same alone. The body the rover side on, nose left:
@@ -7424,10 +7507,14 @@ the brass hood with its lamp and the cog on top, andesite sides round plank pane
 brass poles and the copper stack. Raw rubber a pale slab of set latex ribbed where the rollers pressed it; rubber a
 cured roll, its spiral end toward you; the tree tap a copper spile with a brass collar and a drop of latex at its lip.
 The colours are the car's own and Create's (the frame's steel, cream rims, red springs, brass, andesite casing,
-planks, copper and the awning's factory red). Inner shades go no darker than 0.39 to 0.69 of each item's mean
-lightness, and the outlines are 0.42 to 0.55 of the colours beside them, but for the chassis's and body's single dark
-outline round several materials (0.31 and 0.28), as bog iron's dark outline is. The old pictures, drawn in code with
-circles and fills, are gone from `tools/gen_car.py`; the tree tap's block texture is as it was.
+planks, copper and the awning's factory red). Each outline pixel takes the colour beside it, darkened as section 99's
+ore items are: to 0.45 of its lightness on the top and left, 0.36 on the bottom and right, 0.5 in a crevice inside,
+never below luma 22; so the body's outline is dark brass under the hood and dark red round the awning. Measured as
+section 99 measures (the outline's median and the darkest inner pixel, each over the inner mean): wheel 0.31 and 0.48,
+tyre 0.39 and 0.62, chassis 0.43 and 0.46, body 0.37 and 0.46, raw rubber 0.34 and 0.69, rubber 0.47 and 0.56, tree
+tap 0.37 and 0.47 (its spout's dark inside lifted to keep it over 0.45); vanilla's raw iron is 0.33 and 0.48. The old
+pictures, drawn in code with circles and fills, are gone from `tools/gen_car.py`; the tree tap's block texture is as
+it was.
 
 **Ponder, quests and text.** The off-roader's build scene shows a Gasoline Engine clicked in ("A Gasoline Engine drops
 in next, while there's no body in the way. A diesel won't fit") and gasoline poured in; the Gasoline Engine is among

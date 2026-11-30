@@ -4,7 +4,9 @@ each drawn pixel by pixel as the ore items are (gen_ore_items.py): the chassis, 
 car shows them, a tyre, the raw rubber and rubber its tyres are made of, and the tree tap. Each is sixteen rows of
 letters, one per pixel ('.' empty), and its palette, 'O' its outline; light comes from the top left. Their colours are
 the car's own and Create's: the frame's steel, its cream rims and red springs, brass, andesite casing, planks, copper,
-and the awning's red (OffRoaderPaint's FACTORY). gen_car.py writes them.
+and the awning's red (OffRoaderPaint's FACTORY). Each outline pixel takes the colour beside it, darkened as the ore
+items' are since 0.65.0 (gen_ore_items.SHADE): to 0.45 of its lightness on the top and left, 0.36 on the bottom and
+right and 0.5 in a crevice inside, never near-black. gen_car.py writes them.
 """
 from PIL import Image
 
@@ -118,55 +120,85 @@ ART = {
     'rubber': ((
         '................',
         '................',
-        '.....oooooooo...',
-        '...ooNNMMMMMMoo.',
-        '..oNMmmmmmmmmmMo',
-        '.oNmkkkmMmmmmmmo',
-        '.oMkKnkkmMmmmmmo',
-        '.oMkNMKkmMmmmmmo',
-        '.omkkkKkmKmmmmmo',
-        '..omkkkmKKKKKKKo',
-        '...oommKkkkkkkko',
-        '..oKKKKKKKkkkoo.',
-        '.oMMMMMMMMMkko..',
-        '.oooooooooooo...',
+        '.....OOOOOOOO...',
+        '...OONNMMMMMMOO.',
+        '..ONMmmmmmmmmmMO',
+        '.ONmkkkmMmmmmmmO',
+        '.OMkKnkkmMmmmmmO',
+        '.OMkNMKkmMmmmmmO',
+        '.OmkkkKkmKmmmmmO',
+        '..OmkkkmKKKKKKKO',
+        '...OOmmKkkkkkkkO',
+        '..OKKKKKKKkkkOO.',
+        '.OMMMMMMMMMkkO..',
+        '.OOOOOOOOOOOO...',
         '................',
         '................',
-    ), {'o': '#26262B', 'k': '#36363C', 'K': '#46464D', 'm': '#57575F', 'M': '#6C6C75', 'N': '#82828B',
+    ), {'O': '#26262B', 'k': '#36363C', 'K': '#46464D', 'm': '#57575F', 'M': '#6C6C75', 'N': '#82828B',
         'n': '#2E2E33'}),
     # a copper spile with a brass collar where it goes into the bark, and a drop of latex at its lip
     'tree_tap': ((
         '................',
         '................',
-        '.QQQ............',
-        'QtrsQQ..........',
-        'QusYzQQQ........',
-        'QuzyZCrrQQQ.....',
-        'QuzyZssrrrrQQ...',
-        'QuzZZtsssssrrQQ.',
-        'QQuZZuttttttssrQ',
-        '.QQQQQuuuuuutwtQ',
-        '......QQQQQQQwQ.',
-        '.............LQ.',
-        '............LlQ.',
-        '............lQ..',
-        '.............Q..',
+        '.OOO............',
+        'OtrsOO..........',
+        'OusYzOOO........',
+        'OuzyZCrrOOO.....',
+        'OuzyZssrrrrOO...',
+        'OuzZZtsssssrrOO.',
+        'OOuZZuttttttssrO',
+        '.OOOOOuuuuuutwtO',
+        '......OOOOOOOwO.',
+        '.............LO.',
+        '............LlO.',
+        '............lO..',
+        '.............O..',
         '................',
-    ), {'Q': '#6D3421', 'C': '#FCB59F', 'r': '#FC9982', 's': '#E77C56', 't': '#C15A36', 'u': '#9C4529',
-        'w': '#5A2A1C', 'L': '#FFFFFA', 'l': '#E2DED2', 'y': '#FBCC68', 'Y': '#FFEB94', 'z': '#B57849',
+    ), {'O': '#6D3421', 'C': '#FCB59F', 'r': '#FC9982', 's': '#E77C56', 't': '#C15A36', 'u': '#9C4529',
+        'w': '#6A3322', 'L': '#FFFFFA', 'l': '#E2DED2', 'y': '#FBCC68', 'Y': '#FFEB94', 'z': '#B57849',
         'Z': '#8A5638'}),
 }
 
 
+# how dark an outline pixel is against the colours beside it: on the lit top and left, the shadowed bottom and right,
+# a corner open both ways, and a crevice inside the drawing; and the darkest it goes, as luma
+OUTLINE_LIT, OUTLINE_SHADOW, OUTLINE_CORNER, OUTLINE_CREVICE, OUTLINE_FLOOR = 0.45, 0.36, 0.405, 0.5, 22
+NEXT = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+
+def luma(rgb):
+    return 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]
+
+
 def texture(name):
-    """The item's 16x16 texture from its rows in ART."""
+    """The item's 16x16 texture from its rows in ART, its outline tinted from the colours beside it."""
     rows, palette = ART[name]
     assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
+    colour = {k: tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) for k, v in palette.items()}
+
+    def at(x, y):
+        return rows[y][x] if 0 <= x < 16 and 0 <= y < 16 else '.'
+
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     px = img.load()
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch != '.':
-                v = palette[ch]
-                px[x, y] = tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    for y in range(16):
+        for x in range(16):
+            ch = at(x, y)
+            if ch == '.':
+                continue
+            rgb = colour[ch]
+            if ch == 'O':
+                beside = [colour[at(x + dx, y + dy)] for dx, dy in NEXT if at(x + dx, y + dy) not in '.O']
+                if not beside:
+                    beside = [colour[at(x + dx, y + dy)] for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                              if at(x + dx, y + dy) not in '.O']
+                if beside:
+                    lit = at(x - 1, y) == '.' or at(x, y - 1) == '.'
+                    shadow = at(x + 1, y) == '.' or at(x, y + 1) == '.'
+                    k = (OUTLINE_CORNER if lit and shadow else OUTLINE_LIT if lit else OUTLINE_SHADOW if shadow
+                         else OUTLINE_CREVICE)
+                    mean = [sum(c[i] for c in beside) / len(beside) * k for i in range(3)]
+                    lift = max(1.0, OUTLINE_FLOOR / max(luma(mean), 1))
+                    rgb = tuple(min(255, round(v * lift)) for v in mean)
+            px[x, y] = rgb + (255,)
     return img
