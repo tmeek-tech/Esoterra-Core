@@ -3,6 +3,7 @@ package com.mcremix.colour;
 import static com.mcremix.McRemix.REGISTRATE;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -12,6 +13,7 @@ import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.BedItem;
 import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
@@ -30,7 +32,7 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * Everything vanilla dyes, in each of the eight new colours: made as vanilla makes its purple ones, from vanilla's own
+ * Everything vanilla dyes, in each of the new colours: made as vanilla makes its purple ones, from vanilla's own
  * block classes, so they behave as vanilla's do. Their properties are copied from the purple ones, with what copying
  * leaves out or keeps purple set again (glass's four "never"s, a bed's map colour). Their models, textures, recipes,
  * loot and tags come from vanilla's purple ones (tools/gen_colours.py).
@@ -122,6 +124,13 @@ public class ColourBlocks {
 				.properties(p -> copy(Blocks.PURPLE_SHULKER_BOX).mapColor(c.mapColor))
 				.item().properties(p -> p.stacksTo(1)).build()
 				.register();
+		}
+
+		/** Everything of the colour that has an item, in the order vanilla's creative tabs list each kind. */
+		public List<ItemLike> items() {
+			return List.of(dye.get(), wool.get(), carpet.get(), terracotta.get(), concrete.get(), concretePowder.get(),
+				glazedTerracotta.get(), stainedGlass.get(), stainedGlassPane.get(), shulkerBox.get(), bed.get(),
+				candle.get(), banner.get());
 		}
 
 		/** The banner's item places this one on a wall; it is made after the banner, which it drops. */

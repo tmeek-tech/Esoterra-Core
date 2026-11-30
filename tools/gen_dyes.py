@@ -171,7 +171,7 @@ def diazo():
 
 def dyes():
     # 8 dyes for every 250 mB of aniline (Taran's pick), all mixed cold unless heated
-    mixing('mauve_dye', [fluid('aniline', 250), fluid('bleach', 250)], [item('mauve_dye', 8)])
+    mixing('plum_dye', [fluid('aniline', 250), fluid('bleach', 250)], [item('plum_dye', 8)])
     mixing('magenta_dye', items('aniline_salt', 4) + [item('minecraft:iron_nugget'), fluid('nitrobenzene', 250)],
            [item('minecraft:magenta_dye', 8)], heated=True)
     mixing('black_dye', items('aniline_salt', 4) + [fluid('ferric_chloride', 250)], [item('minecraft:black_dye', 8)])

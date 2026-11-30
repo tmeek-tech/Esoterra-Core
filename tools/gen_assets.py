@@ -2662,7 +2662,7 @@ def gen_data():
                       'mcremix:titanium_casing', 'mcremix:heat_sink',
                       'mcremix:electrolyser', 'mcremix:spark_plug', 'mcremix:pressurizer', 'mcremix:pressurizer_vessel',
                       'mcremix:water_cooler',
-                      'mcremix:radiator', 'mcremix:arc_furnace']
+                      'mcremix:radiator', 'mcremix:arc_furnace', 'mcremix:lab_bench']
                    + ['mcremix:red_mud_bricks', 'mcremix:red_mud_brick_stairs', 'mcremix:red_mud_brick_slab',
                       'mcremix:red_mud_brick_wall']
                    + fluid_pickaxe_blocks() + encased_blocks() + vat_mixers_mined_with('pickaxe')
@@ -4253,25 +4253,14 @@ ROUGH_METAL = {
 }
 
 
-# Each metal's block is a vanilla or Create storage block's drawing in the metal's colours (0.52.2: Taran marked all six,
-# which had been one drawing of two riveted plates), a different one each so no two look alike: steel takes vanilla
-# iron's bands, aluminium gold's bevel and shine, tin copper's riveted plate, bronze cut copper's four tiles, lead
-# netherite's frame (its purple flecks left out) and titanium Create's brass block. (drawing, how much of its hue
-# varies with it, None for as much as the metal's own colour allows, and its contrast: dark steel's bands and
-# titanium's frame a little softer, so neither goes near black)
-METAL_BLOCK_DRAWINGS = {'steel': ('minecraft:block/iron_block', None, 0.8),
-                        'aluminium': ('minecraft:block/gold_block', None, 1.0),
-                        'tin': ('minecraft:block/copper_block', None, 1.0),
-                        'bronze': ('minecraft:block/cut_copper', None, 1.0),
-                        'lead': ('minecraft:block/netherite_block', 0.2, 1.0),
-                        'titanium': ('create:block/brass_block', None, 0.85)}
-
-
+# Each metal's block is drawn as that metal is worked (gen_metal_blocks): steel as tread plate, aluminium polished,
+# tin rolled and beaded, bronze beaten by hand, lead dressed over a roll and titanium faced on a lathe. (0.52.2 had
+# drawn them from vanilla's and Create's storage blocks in the metals' colours; Taran asked for them to be unique.)
 def metal_block_texture(metal):
-    """Block of a metal: its drawing (METAL_BLOCK_DRAWINGS) in the metal's colour, its shading as drawn."""
-    import gen_colours
-    drawing, hue, contrast = METAL_BLOCK_DRAWINGS[metal]
-    return gen_colours.restyle(gen_colours.texture(drawing), PALETTES[metal][0], contrast, hue)
+    """Block of a metal: its own drawing (gen_metal_blocks) in the metal's colours."""
+    import gen_metal_blocks
+    base, dark, light = PALETTES[metal][:3]
+    return gen_metal_blocks.texture(metal, base, dark, light)
 
 
 # a model drawn facing down, turned to each facing: x 90 turns its base to the south, then y turns it round
@@ -7428,9 +7417,10 @@ def cooling_lang():
 
 
 def clean():
-    """Everything under assets/mcremix and data/ is generated; start from nothing so renamed files do not linger."""
+    """Everything under assets/mcremix, data/ and the colours' files in Create's and vanilla's assets is generated;
+    start from nothing so renamed files do not linger (mauve's and rose's did, 0.58.0)."""
     import shutil
-    for d in (ASSETS, DATA):
+    for d in (ASSETS, DATA, os.path.join(RES, 'assets', 'create'), os.path.join(RES, 'assets', 'minecraft')):
         if os.path.isdir(d):
             shutil.rmtree(d)
 
@@ -9172,32 +9162,32 @@ LAB_POWDERS = {
 
 
 def lab_glass_texture(seed, cracked=False):
-    """Clear lab glass: barely there, a cool tint, bright along its top and left edges where it catches the light and
-    a faint streak of reflection across it. Kept thin (Taran, 2026-11-29: more see-through) so a flask reads as
-    glass with what is in it showing, not as a milky box. Cracked, white fractures run out from a point near the
-    middle."""
-    rnd = random.Random(seed)
+    """Clear lab glass: barely there, a cool tint, inside a white line round all four edges, a touch brighter along
+    the top and left where it catches the light. Kept thin (Taran, 2026-11-29: more see-through) so a flask reads as
+    glass with what is in it showing, not as a milky box; the lines (Taran, 2026-11-30: "white lines around glassware
+    to highlight its shape") are what show its shape. glass_frames lays the lines along each face's edges, taking
+    the texture's corners, and its middle where a face runs on without an edge, so a face shows those parts only.
+    Cracked, white fractures run in from each corner and out from the middle, so any face shows some."""
     img = Image.new('RGBA', (16, 16))
     for y in range(16):
         for x in range(16):
             col, a = (0xDC, 0xEC, 0xF4), 18
             if x == 0 or y == 0:
-                col, a = (0xFF, 0xFF, 0xFF), 104
+                col, a = (0xFF, 0xFF, 0xFF), 150
             elif x == 15 or y == 15:
-                col, a = (0xB8, 0xCA, 0xD6), 62
-            elif abs(x + y - 9) < 1.1 or abs(x + y - 12) < 0.6:
-                col, a = (0xF4, 0xFA, 0xFF), 50
+                col, a = (0xFF, 0xFF, 0xFF), 115
             img.putpixel((x, y), col + (a,))
     if cracked:
-        cx, cy = 7 + rnd.uniform(-1, 1), 8 + rnd.uniform(-1, 1)
-        for k in range(7):
-            angle = 2 * math.pi * k / 7 + rnd.uniform(-0.3, 0.3)
-            x, y = cx, cy
-            for _ in range(rnd.randint(5, 9)):
-                angle += rnd.uniform(-0.45, 0.45)
-                x, y = x + math.cos(angle), y + math.sin(angle)
-                if 0 <= x < 16 and 0 <= y < 16:
+        rnd = random.Random(seed)
+        starts = [(1.5, 1.5, 45), (14.5, 1.5, 135), (1.5, 14.5, -45), (14.5, 14.5, -135)]
+        starts += [(8 + rnd.uniform(-1, 1), 8 + rnd.uniform(-1, 1), a) for a in (20, 110, 200, 290)]
+        for x, y, angle in starts:
+            angle = math.radians(angle + rnd.uniform(-15, 15))
+            for _ in range(rnd.randint(4, 6)):
+                if 1 <= x < 15 and 1 <= y < 15:
                     img.putpixel((int(x), int(y)), (0xFF, 0xFF, 0xFF, 225))
+                angle += rnd.uniform(-0.5, 0.5)
+                x, y = x + math.cos(angle), y + math.sin(angle)
     return img
 
 
@@ -9254,25 +9244,63 @@ def lab_box(frm, to, tex, skip=()):
     return box(frm, to, all_faces(tex, skip))
 
 
-def retort_rod(clamp_y):
-    """The stand's rod up the back corner, and a clamp arm out to the glass at clamp_y."""
-    return [lab_box([13.5, 0, 13.5], [15, 16, 15], '#stand'),
-            lab_box([10, clamp_y, 13.75], [13.5, clamp_y + 1, 14.75], '#stand')]
+def retort_rod(clamp_y=None, along='x', reach=10):
+    """A lab bench's rod up its back (south-east) corner, and a clamp arm out from it toward the glass at clamp_y: along
+    the bench's south edge (x) or its east edge (z), as far in as reach. The rod has no bottom: it stands either on a
+    base, whose underside would share its plane, or on the rod of the bench below."""
+    rod = [lab_box([13.5, 0, 13.5], [15, 16, 15], '#stand', skip=('down',))]
+    if clamp_y is None:
+        return rod
+    if along == 'x':
+        return rod + [lab_box([reach, clamp_y, 13.75], [13.5, clamp_y + 1, 14.75], '#stand')]
+    return rod + [lab_box([13.75, clamp_y, reach], [14.75, clamp_y + 1, 13.5], '#stand')]
+
+
+def bench_parts():
+    """What a lab bench adds to each piece set in it (LabGlassBlock.BENCH; Taran, 2026-11-30): its rod, never turned
+    whatever way the glass faces, so the rods of stacked benches run on into one, and a clamp arm out to the glass at
+    the piece's height; the separating funnel hangs in a ring on it. A coil condenser lying against a still head's arm
+    rests on the arm, so its bench is just the rod."""
+    return {
+        'empty': retort_rod(12),
+        'round_flask': retort_rod(12),
+        'settling_flask': retort_rod(12),
+        'glass_column': retort_rod(8),
+        'still_head': retort_rod(6),
+        'coil_condenser': retort_rod(9),
+        'coil_condenser_still': retort_rod(),
+        'cow_receiver': retort_rod(12),
+        # out to the tube's side, which runs along x or z
+        'hot_tube_x': retort_rod(9, along='z', reach=11),
+        'hot_tube_z': retort_rod(9, along='x', reach=11),
+        'separating_funnel': retort_rod(9) + [
+            lab_box([3.5, 9, 3.5], [12.5, 9.5, 12.5], '#stand', skip=('up', 'down'))],
+    }
+
+
+def bench_base():
+    """A lab bench's base, a plate of Create's andesite casing under the glass: only the lowest of stacked benches has
+    one (Taran, 2026-11-30: "a base that's textured like andesite casing unless it's placed on top of another
+    bench")."""
+    c = '#casing'
+    return [box([0, 0, 0], [16, 1, 16], {'north': face(c, 'north'), 'south': face(c, 'south'), 'east': face(c, 'east'),
+                                         'west': face(c, 'west'), 'up': face(c), 'down': face(c, 'down')})]
 
 
 def lab_models():
-    """Each piece of lab glass as elements, in #glass (and #stand for its iron), facing north where it faces."""
+    """Each piece of lab glass as elements, in #glass (and #stand for its iron fittings), facing north where it faces.
+    The rod and clamps it stands in are the lab bench's (bench_parts)."""
     g = '#glass'
     m = {}
     # stacked rather than overlapped, so no wall stands inside another
     m['round_flask'] = [lab_box([4, 0.5, 4], [12, 2.5, 12], g), lab_box([3, 2.5, 3], [13, 7.5, 13], g),
                         lab_box([4, 7.5, 4], [12, 9.5, 12], g),
-                        lab_box([6.5, 9.5, 6.5], [9.5, 16, 9.5], g)] + retort_rod(12)
+                        lab_box([6.5, 9.5, 6.5], [9.5, 16, 9.5], g)]
     m['glass_column'] = [lab_box([6, 0, 6], [10, 16, 10], g), lab_box([5.5, 4, 5.5], [10.5, 5, 10.5], g),
-                         lab_box([5.5, 11, 5.5], [10.5, 12, 10.5], g)] + retort_rod(8)
+                         lab_box([5.5, 11, 5.5], [10.5, 12, 10.5], g)]
     m['still_head'] = [lab_box([5, 0, 5], [11, 10, 11], g), lab_box([6.5, 10, 6.5], [9.5, 13, 9.5], g),
                        lab_box([7.5, 10, 7.5], [8.5, 16, 8.5], '#thermometer'),
-                       lab_box([6.5, 5, 0], [9.5, 8, 5], g)] + retort_rod(6)
+                       lab_box([6.5, 5, 0], [9.5, 8, 5], g)]
     jacket = [lab_box([5, 4, 0], [11, 10, 16], g), lab_box([6.5, 5.5, 0], [9.5, 8.5, 16], '#coil')]
     m['coil_condenser_still'] = (
         [dict(e, rotation={'origin': [8, 7, 8], 'axis': 'x', 'angle': 22.5}) for e in jacket]
@@ -9280,8 +9308,8 @@ def lab_models():
            lab_box([7, 1, 9.5], [9, 3.5, 11.5], g)])
     upright = [lab_box([5, 0, 5], [11, 16, 11], g), lab_box([6.5, 0, 6.5], [9.5, 16, 9.5], '#coil'),
                lab_box([11, 2, 7], [13, 4, 9], g), lab_box([3, 12, 7], [5, 14, 9], g)]
-    m['coil_condenser_upright'] = upright + retort_rod(9)
-    m['coil_condenser_basin'] = upright + [lab_box([6.5, 2, 0], [9.5, 5, 5], g)] + retort_rod(9)
+    m['coil_condenser_upright'] = upright
+    m['coil_condenser_basin'] = upright + [lab_box([6.5, 2, 0], [9.5, 5, 5], g)]
     flasks = []
     for dx, dz in ((0, -1), (1, 0), (0, 1), (-1, 0)):
         cx, cz = 8 + 4.5 * dx, 8 + 4.5 * dz
@@ -9292,14 +9320,12 @@ def lab_models():
     m['hot_tube'] = [lab_box([0, 6, 5], [16, 12, 11], g), lab_box([7, 0, 7], [9, 6, 9], '#stand'),
                      lab_box([5, 5, 6], [11, 6, 10], '#stand')]
     m['settling_flask'] = [lab_box([2, 0.5, 2], [14, 6.5, 14], g), lab_box([4, 6.5, 4], [12, 10, 12], g),
-                           lab_box([6, 10, 6], [10, 16, 10], g)] + retort_rod(12)
+                           lab_box([6, 10, 6], [10, 16, 10], g)]
     m['separating_funnel'] = [lab_box([4, 5, 4], [12, 13, 12], g), lab_box([5, 4, 5], [11, 5, 11], g),
                               lab_box([5, 13, 5], [11, 14, 11], g),
                               lab_box([7.5, 0, 7.5], [8.5, 4, 8.5], g), lab_box([6, 1.5, 7.5], [10, 2.5, 8.5], '#stand'),
-                              lab_box([6.5, 14, 6.5], [9.5, 16, 9.5], '#stand'),
-                              lab_box([3.5, 9, 3.5], [12.5, 9.5, 12.5], '#stand', skip=('up', 'down'))] \
-        + retort_rod(9)
-    return {name: drop_hidden_faces(elements) for name, elements in m.items()}
+                              lab_box([6.5, 14, 6.5], [9.5, 16, 9.5], '#stand')]
+    return {name: glass_frames(drop_hidden_faces(elements)) for name, elements in m.items()}
 
 
 def drop_hidden_faces(elements):
@@ -9334,11 +9360,165 @@ def drop_hidden_faces(elements):
     return out
 
 
-def loot_unless_cracked(name):
-    """Lab glass drops itself, unless it was cracked: then it shatters to nothing."""
+# for each direction: the axis a face looks along, whether it is the box's far side on it, and the axes its texture's
+# columns and rows run along, each with whether they run against the axis (as Minecraft works out a face's UV when the
+# model names none: north faces read right to left in x, every side top to bottom in y, and so on)
+FACE_AXES = {
+    'down': (1, False, 0, False, 2, True),
+    'up': (1, True, 0, False, 2, False),
+    'north': (2, False, 0, True, 1, True),
+    'south': (2, True, 0, False, 1, True),
+    'west': (0, False, 2, False, 1, True),
+    'east': (0, True, 2, True, 1, True),
+}
+
+
+def glass_frames(elements, glass=('#glass',)):
+    """Lays lab glass's white lines along the edges of the glass's shape (Taran, 2026-11-30: "white lines around
+    glassware to highlight its shape"). A face that names no UV shows the part of the texture its place on the block
+    covers, so a small box's faces seldom reach the lines round the texture's edge, and a piece of glass showed almost
+    no edges. Here the glass faces lying in each plane are taken together, less what other boxes cover, and cut into
+    pieces whose UVs are chosen edge by edge: a piece whose edge is an edge of the glass takes the texture's line
+    there, a piece whose edge runs on into more glass takes none, so every edge of the shape gets a line one pixel
+    wide, however big its face, and the seams between a piece's boxes get none.
+
+    Where a box stands on a face (the neck on a flask's shoulder), the face is cut away under it with no line round
+    the hole: the box's own sides draw the crease, once. Where glass runs into other glass (the receiver's arms into
+    its hub), each draws the line where it goes in. What isn't glass (the stand's iron, the coil, a cork) covers glass
+    without lines of its own being drawn round it. Turned boxes are framed each on its own. The lines are white on
+    every side, unshaded, as a highlight is; each piece is a flat element with one face."""
+
+    def size(e):
+        return math.prod(e['to'][n] - e['from'][n] for n in range(3))
+
+    out = []
+    groups = {}
+    for i, e in enumerate(elements):
+        rest = {d: f for d, f in e['faces'].items() if f['texture'] not in glass}
+        if rest:
+            out.append(dict(e, faces=rest))
+        for d, f in e['faces'].items():
+            if f['texture'] in glass:
+                k, far, ua, _, va, _ = FACE_AXES[d]
+                plane = e['to'][k] if far else e['from'][k]
+                groups.setdefault((d, plane, f['texture'], i if 'rotation' in e else None), []).append(
+                    (e['from'][ua], e['from'][va], e['to'][ua], e['to'][va], size(e)))
+    still = [e for e in elements if 'rotation' not in e]
+
+    def inside(r, a, b):
+        return r[0] < a < r[2] and r[1] < b < r[3]
+
+    for (d, plane, tex, turned), rects in groups.items():
+        k, far, ua, uflip, va, vflip = FACE_AXES[d]
+        rests, cuts = [], []  # boxes covering the face drawn round by others, and glass it runs into
+        for o in still if turned is None else []:
+            lo, hi = o['from'][k], o['to'][k]
+            r = (o['from'][ua], o['from'][va], o['to'][ua], o['to'][va], size(o))
+            if lo < plane < hi and any(f['texture'] in glass for f in o['faces'].values()):
+                cuts.append(r)
+            elif lo < plane < hi or lo < hi and plane == (lo if far else hi):
+                rests.append(r)
+        lo_a, lo_b = min(r[0] for r in rects), min(r[1] for r in rects)
+        hi_a, hi_b = max(r[2] for r in rects), max(r[3] for r in rects)
+        grid_a = sorted({round(v, 4) for r in rects + rests + cuts for v in (r[0], r[2]) if lo_a <= v <= hi_a})
+        grid_b = sorted({round(v, 4) for r in rects + rests + cuts for v in (r[1], r[3]) if lo_b <= v <= hi_b})
+
+        def state(i, j):
+            """A cell of the plane: 'glass' where a face shows, 'none' off the faces' edge, 'hole' under something
+            that draws the crease itself, 'cut' where the face runs into glass at least as big as its own box, so the
+            smaller of two draws where they meet (a collar round the glass column, not the column)."""
+            if not (0 <= i < len(grid_a) - 1 and 0 <= j < len(grid_b) - 1):
+                return 'none'
+            a, b = (grid_a[i] + grid_a[i + 1]) / 2, (grid_b[j] + grid_b[j + 1]) / 2
+            own = [r[4] for r in rects if inside(r, a, b)]
+            if not own:
+                return 'none'
+            if any(inside(r, a, b) and r[4] >= min(own) for r in cuts):
+                return 'cut'
+            return 'hole' if any(inside(r, a, b) for r in rests + cuts) else 'glass'
+
+        def line(i, j):
+            return state(i, j) in ('none', 'cut')
+
+        # the glass cells, run together along a where their lines across b agree, then across b where runs match
+        runs = []
+        for j in range(len(grid_b) - 1):
+            i = 0
+            while i < len(grid_a) - 1:
+                if state(i, j) != 'glass':
+                    i += 1
+                    continue
+                across, first = (line(i, j - 1), line(i, j + 1)), i
+                while i + 2 < len(grid_a) and state(i + 1, j) == 'glass' \
+                        and (line(i + 1, j - 1), line(i + 1, j + 1)) == across:
+                    i += 1
+                runs.append([grid_a[first], grid_b[j], grid_a[i + 1], grid_b[j + 1],
+                             line(first - 1, j), line(i + 1, j), *across])
+                i += 1
+        merged = []
+        for r in runs:
+            below = next((m for m in merged if m[0] == r[0] and m[2] == r[2] and m[3] == r[1]
+                          and m[4:6] == r[4:6] and not m[7] and not r[6]), None)
+            if below:
+                below[3], below[7] = r[3], r[7]
+            else:
+                merged.append(r)
+        for a0, b0, a1, b1, line_a0, line_a1, line_b0, line_b1 in merged:
+            for pa0, pa1, pla0, pla1 in frame_spans(a0, a1, line_a0, line_a1):
+                for pb0, pb1, plb0, plb1 in frame_spans(b0, b1, line_b0, line_b1):
+                    u0, u1 = frame_uv(pa1 - pa0, pla0, pla1, uflip)
+                    v0, v1 = frame_uv(pb1 - pb0, plb0, plb1, vflip)
+                    frm, to = [0, 0, 0], [0, 0, 0]
+                    frm[k] = to[k] = plane
+                    frm[ua], to[ua], frm[va], to[va] = pa0, pa1, pb0, pb1
+                    piece = {'from': [tidy(x) for x in frm], 'to': [tidy(x) for x in to], 'shade': False,
+                             'faces': {d: {'texture': tex, 'uv': [tidy(u0), tidy(v0), tidy(u1), tidy(v1)]}}}
+                    if turned is not None:
+                        piece['rotation'] = elements[turned]['rotation']
+                    out.append(piece)
+    return out
+
+
+def frame_spans(lo, hi, line_lo, line_hi):
+    """Cuts a stretch of glass so that each part takes at most one of the texture's lines, at the end it is wanted:
+    halves for a stretch with a line at both ends, and halves again until each part fits in the texture without
+    reaching a line it shouldn't."""
+    mid = (lo + hi) / 2
+    if line_lo and line_hi or hi - lo > (15 if line_lo or line_hi else 14):
+        return frame_spans(lo, mid, line_lo, False) + frame_spans(mid, hi, False, line_hi)
+    return [(lo, hi, line_lo, line_hi)]
+
+
+def frame_uv(width, line_lo, line_hi, against):
+    """The texture's columns (or rows) for a part `width` wide: from its left edge for a line on the part's left,
+    from its right edge for one on its right, from the middle for none. On an axis the texture runs against, the
+    part's low end is the texture's right."""
+    left, right = (line_hi, line_lo) if against else (line_lo, line_hi)
+    if left:
+        return 0, width
+    if right:
+        return 16 - width, 16
+    return 8 - width / 2, 8 + width / 2
+
+
+def tidy(x):
+    x = round(x, 4)
+    return int(x) if x == int(x) else x
+
+
+def lab_glass_loot(name):
+    """Lab glass drops itself only to Silk Touch, and never once cracked: broken otherwise it shatters to nothing (Taran,
+    2026-11-30). A lab bench it stood in drops as a bench. A player breaking it in a bench leaves the bench standing
+    instead, and an empty hand lifts it out whole (LabGlassBlock)."""
+    def state(**props):
+        return {'condition': 'minecraft:block_state_property', 'block': f'mcremix:{name}', 'properties': props}
+    silk = {'condition': 'minecraft:match_tool',
+            'predicate': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}
     loot = loot_self(name)
-    loot['pools'][0]['conditions'].append({'condition': 'minecraft:block_state_property', 'block': f'mcremix:{name}',
-                                           'properties': {'cracked': 'false'}})
+    loot['pools'][0]['conditions'] += [state(cracked='false'), silk]
+    loot['pools'].append({'rolls': 1, 'bonus_rolls': 0,
+                          'entries': [{'type': 'minecraft:item', 'name': 'mcremix:lab_bench'}],
+                          'conditions': [{'condition': 'minecraft:survives_explosion'}, state(bench='true')]})
     return loot
 
 
@@ -9372,17 +9552,43 @@ def gen_glass_lab():
     def model(name, cracked):
         return f'mcremix:block/{name}' + ('_cracked' if cracked else '')
 
+    # the lab bench (Taran, 2026-11-30): its rod and clamp for each piece, and the casing base under the lowest
+    bench_textures = {'stand': 'mcremix:block/retort_stand', 'particle': 'mcremix:block/retort_stand'}
+    for name, elements in bench_parts().items():
+        write_json(asset('models', 'block', 'lab_bench', name + '.json'),
+                   {'parent': 'minecraft:block/block', 'textures': bench_textures,
+                    'elements': drop_hidden_faces(elements)})
+    casing = {'casing': 'create:block/andesite_casing', 'particle': 'create:block/andesite_casing'}
+    write_json(asset('models', 'block', 'lab_bench', 'base.json'),
+               {'parent': 'minecraft:block/block', 'textures': casing, 'elements': bench_base()})
+    write_json(asset('models', 'item', 'lab_bench.json'),
+               {'parent': 'minecraft:block/block', 'textures': dict(bench_textures, **casing),
+                'elements': drop_hidden_faces(bench_parts()['empty']) + bench_base()})
+    base = {'when': {'bench': 'true', 'base': 'true'}, 'apply': {'model': 'mcremix:block/lab_bench/base'}}
+    write_json(asset('blockstates', 'lab_bench.json'), {'multipart': [
+        {'apply': {'model': 'mcremix:block/lab_bench/empty'}},
+        {'when': {'base': 'true'}, 'apply': {'model': 'mcremix:block/lab_bench/base'}}]})
+    write_json(data('mcremix', 'loot_tables', 'blocks', 'lab_bench.json'), loot_self('lab_bench'))
+
+    def multipart(variants, benches):
+        """A piece's blockstate: its glass as it was, then its bench's rod and clamp when it is in one
+        (benches: when, part), and the bench's base when that bench has one."""
+        cases = [{'when': dict(kv.split('=') for kv in key.split(',')), 'apply': v} for key, v in variants.items()]
+        cases += [{'when': dict(when, bench='true'), 'apply': {'model': f'mcremix:block/lab_bench/{part}'}}
+                  for when, part in benches]
+        return {'multipart': cases + [base]}
+
     turns = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
     for name in ('round_flask', 'glass_column', 'settling_flask', 'separating_funnel'):
-        write_json(asset('blockstates', name + '.json'), {'variants': {
-            f'cracked={str(c).lower()}': {'model': model(name, c)} for c in (False, True)}})
+        write_json(asset('blockstates', name + '.json'), multipart({
+            f'cracked={str(c).lower()}': {'model': model(name, c)} for c in (False, True)}, [({}, name)]))
     for name in ('still_head', 'cow_receiver'):
-        write_json(asset('blockstates', name + '.json'), {'variants': {
+        write_json(asset('blockstates', name + '.json'), multipart({
             f'cracked={str(c).lower()},facing={f}': dict({'model': model(name, c)}, **({'y': y} if y else {}))
-            for c in (False, True) for f, y in turns.items()}})
-    write_json(asset('blockstates', 'hot_tube.json'), {'variants': {
+            for c in (False, True) for f, y in turns.items()}, [({}, name)]))
+    write_json(asset('blockstates', 'hot_tube.json'), multipart({
         f'axis={a},cracked={str(c).lower()}': dict({'model': model('hot_tube', c)}, **({'y': 90} if a == 'z' else {}))
-        for c in (False, True) for a in ('x', 'z')}})
+        for c in (False, True) for a in ('x', 'z')}, [({'axis': 'x'}, 'hot_tube_x'), ({'axis': 'z'}, 'hot_tube_z')]))
     variants = {}
     for c in (False, True):
         for f in ('down', 'up'):
@@ -9393,14 +9599,19 @@ def gen_glass_lab():
                 if y and shape != 'upright':
                     v['y'] = y
                 variants[f'cracked={str(c).lower()},facing={f},shape={shape}'] = v
-    write_json(asset('blockstates', 'coil_condenser.json'), {'variants': variants})
+    condenser = multipart(variants, [({'shape': 'still', 'facing': 'north|east|south|west'}, 'coil_condenser_still')])
+    # standing (facing down) or beside a basin it is clamped at its middle; facing down it may say any shape
+    condenser['multipart'].insert(-1, {'when': {'OR': [{'bench': 'true', 'facing': 'down|up'},
+                                                       {'bench': 'true', 'shape': 'upright|basin'}]},
+                                       'apply': {'model': 'mcremix:block/lab_bench/coil_condenser'}})
+    write_json(asset('blockstates', 'coil_condenser.json'), condenser)
     for name in LAB_PIECES:
         write_json(asset('models', 'item', name + '.json'),
                    {'parent': f'mcremix:block/{name}_upright' if name == 'coil_condenser' else f'mcremix:block/{name}'})
-        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_unless_cracked(name))
+        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), lab_glass_loot(name))
 
-    # every piece stands on an iron retort stand, so each takes an iron nugget; a pane goes where a glass tube does
-    # (the glass pipe these took went in 0.51.0)
+    # each piece takes an iron nugget for its fittings and clamp; a pane goes where a glass tube does (the glass pipe
+    # these took went in 0.51.0). The lab bench's rod is two nuggets, its base andesite alloy
     glass, pane = {'tag': 'forge:glass/colorless'}, {'tag': 'forge:glass_panes/colorless'}
     nugget, flask = {'tag': 'forge:nuggets/iron'}, item('mcremix:round_flask')
 
@@ -9420,6 +9631,7 @@ def gen_glass_lab():
     shapeless('hot_tube', [pane, pane, nugget])
     shapeless('settling_flask', [glass, glass, glass, pane, nugget])
     shaped('separating_funnel', ['F', 'P'], {'F': flask, 'P': pane})
+    shaped('lab_bench', ['N', 'N', 'A'], {'N': nugget, 'A': item('create:andesite_alloy')})
     # Create's presses pack any square recipe of one ingredient; an id ending _manual_only keeps them from pressing
     # loose copper nuggets into mesh
     shaped('copper_mesh', ['NN', 'NN'], {'N': {'tag': 'forge:nuggets/copper'}}, rid='copper_mesh_manual_only')
@@ -9504,18 +9716,23 @@ def vinegar_cleaning():
 
 
 def gen_lab_ponder():
-    """The lab still: a round flask on a campfire with a glass column piece and a still head on it, the coil condenser
-    on the head's arm (east) sloping down to a cow receiver, and the condenser's water piped from a tank behind it.
+    """The lab still: a round flask on a campfire with a glass column piece and a still head on it, the three in lab
+    benches stacked into one rod, the coil condenser on the head's arm (east) sloping down to a cow receiver, and the
+    condenser's water piped from a tank behind it.
     The bench: a hot tube over a fire, a settling flask, a separating funnel over a tank, and a reflux flask over a
     fire with a coil condenser standing on it: both need Hot, which a campfire is not, so their fires burn on
-    netherrack set into the plate."""
+    netherrack set into the plate. All but the hot tube stand in benches.
+    The benches: two empty lab benches, one on the other, for the scene to set glass into and lift it out of."""
+    def benched(name, state, base):
+        return (name, dict(state, bench='true', base='true' if base else 'false'))
+
     b = {}
     plate(b, style='lab')
     b[(1, 1, 2)] = ('minecraft:campfire', {'facing': 'north', 'lit': 'true', 'signal_fire': 'false',
                                           'waterlogged': 'false'})
-    b[(1, 2, 2)] = ('mcremix:round_flask', {'cracked': 'false'})
-    b[(1, 3, 2)] = ('mcremix:glass_column', {'cracked': 'false'})
-    b[(1, 4, 2)] = ('mcremix:still_head', {'cracked': 'false', 'facing': 'east', 'powered': 'false'})
+    b[(1, 2, 2)] = benched('mcremix:round_flask', {'cracked': 'false'}, True)
+    b[(1, 3, 2)] = benched('mcremix:glass_column', {'cracked': 'false'}, False)
+    b[(1, 4, 2)] = benched('mcremix:still_head', {'cracked': 'false', 'facing': 'east', 'powered': 'false'}, False)
     b[(2, 4, 2)] = ('mcremix:coil_condenser', {'cracked': 'false', 'facing': 'west', 'shape': 'still'})
     b[(2, 3, 2)] = ('mcremix:cow_receiver', {'cracked': 'false', 'facing': 'east', 'turn': '0', 'powered': 'false'})
     # the receiver on a wooden post
@@ -9537,12 +9754,12 @@ def gen_lab_ponder():
                                'up': 'false'})
     b[(0, 0, 2)], b[(0, 1, 2)] = ('minecraft:netherrack', {}), fire
     b[(0, 2, 2)] = ('mcremix:hot_tube', {'cracked': 'false', 'axis': 'z'})
-    b[(1, 1, 2)] = ('mcremix:settling_flask', {'cracked': 'false'})
-    b[(2, 2, 2)] = ('mcremix:separating_funnel', {'cracked': 'false'})
+    b[(1, 1, 2)] = benched('mcremix:settling_flask', {'cracked': 'false'}, True)
+    b[(2, 2, 2)] = benched('mcremix:separating_funnel', {'cracked': 'false'}, True)
     b[(2, 1, 2)] = ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window'}, lone_tank_nbt((2, 1, 2)))
     b[(4, 0, 2)], b[(4, 1, 2)] = ('minecraft:netherrack', {}), fire
-    b[(4, 2, 2)] = ('mcremix:round_flask', {'cracked': 'false'})
-    b[(4, 3, 2)] = ('mcremix:coil_condenser', {'cracked': 'false', 'facing': 'down', 'shape': 'upright'})
+    b[(4, 2, 2)] = benched('mcremix:round_flask', {'cracked': 'false'}, True)
+    b[(4, 3, 2)] = benched('mcremix:coil_condenser', {'cracked': 'false', 'facing': 'down', 'shape': 'upright'}, False)
     # bookcases in the right-hand corner, a lantern and a brewing stand on them
     prop(b, (0, 1, 4), ('minecraft:bookshelf', {}))
     prop(b, (1, 1, 4), ('minecraft:bookshelf', {}))
@@ -9550,9 +9767,25 @@ def gen_lab_ponder():
     prop(b, (1, 2, 4), ('minecraft:brewing_stand', {'has_bottle_0': 'false', 'has_bottle_1': 'true', 'has_bottle_2': 'true'}))
     save_structure('lab/bench', (5, 5, 5), b)
 
+    b = {}
+    plate(b, 5, 'lab')
+    b[(2, 1, 2)] = ('mcremix:lab_bench', {'base': 'true'})
+    b[(2, 2, 2)] = ('mcremix:lab_bench', {'base': 'false'})
+    # the same corner as the bench's: bookcases with a lantern and a brewing stand on them
+    prop(b, (0, 1, 4), ('minecraft:bookshelf', {}))
+    prop(b, (1, 1, 4), ('minecraft:bookshelf', {}))
+    prop(b, (0, 2, 4), lantern())
+    prop(b, (1, 2, 4), ('minecraft:brewing_stand', {'has_bottle_0': 'true', 'has_bottle_1': 'true', 'has_bottle_2': 'false'}))
+    save_structure('lab/benches', (5, 4, 5), b)
+
 
 def lab_lang():
     lang = {
+        'block.mcremix.lab_bench': 'Lab Bench',
+        'block.mcremix.lab_bench.tooltip.summary': (
+            'A retort stand for _lab glass_: click a piece onto it and it stands in it. An _empty hand_ lifts the '
+            'piece back out, _whole_ with what it holds, and leaves the bench. Benches _stack_, and only the bottom '
+            'one keeps its _casing base_.'),
         'block.mcremix.round_flask': 'Round Flask',
         'block.mcremix.round_flask.tooltip.summary': (
             'The bottom of a _lab still_, standing on a _heat source_ like a basin: fill it with a _bucket_ or pipe. '
@@ -9569,8 +9802,9 @@ def lab_lang():
         'block.mcremix.round_flask.tooltip.condition3': 'Lab glass',
         'block.mcremix.round_flask.tooltip.behaviour3': (
             'Nothing past _Hot_: over _Searing_ heat it _cracks_. Hot glass also cracks if _rain_ falls on it or '
-            '_water_ stands beside it. A cracked piece _shatters_ five seconds later, spilling what it held. Mined '
-            'whole, a piece _keeps what it holds_, mid-batch and all, and carries on where it is set down.'),
+            '_water_ stands beside it. A cracked piece _shatters_ five seconds later, spilling what it held. An '
+            '_empty hand_ lifts a piece up _whole_, keeping what it holds, mid-batch and all, and it carries on where '
+            'it is set down; mined without _Silk Touch_, it gives _no glass_ back.'),
         'block.mcremix.round_flask.tooltip.condition4': 'By hand',
         'block.mcremix.round_flask.tooltip.behaviour4': (
             'A _bucket_ takes back a bucket of what it made, or of what went in while nothing is working it, and a '
@@ -9605,9 +9839,9 @@ def lab_lang():
             'empty or holds the same, so two cuts never mix.'),
         'block.mcremix.cow_receiver.tooltip.condition1': 'Turning it',
         'block.mcremix.cow_receiver.tooltip.behaviour1': (
-            'The still turns the next flask under the drip as each cut ends. Right-click with an _empty hand_, or give '
-            'it a _redstone pulse_, to turn it yourself; a pulse just after the still\'s own turn, as the still '
-            'head\'s is, counts as that same turn. A _bucket_ takes from the flask on the side you click, a hand '
+            'The still turns the next flask under the drip as each cut ends. Turn it yourself with a _wrench_ or a '
+            '_redstone pulse_; a pulse just after the still\'s own turn, as the still head\'s is, counts as that '
+            'same turn. A _bucket_ takes from the flask on the side you click, a hand '
             '_flask_ takes its whole cut, and _sneaking_ with an empty hand tips it out; _pipes_ draw from them all.'),
         'block.mcremix.hot_tube': 'Hot Tube',
         'block.mcremix.hot_tube.tooltip.summary': (

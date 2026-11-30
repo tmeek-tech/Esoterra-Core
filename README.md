@@ -299,7 +299,7 @@ a vat gives **phenol**. CO2 comes from fermenting and from limestone fired at Se
 water, it mixes with soda ash from kelp ash into caustic soda and chalk); let loose, it sinks into low places and
 smothers what breathes there. Vinegar takes the patina off copper, poured or from a Spout. A heated basin working
 ethanol, methanol or ethylene dichloride loses a quarter as much again as vapour unless a coil condenser is fitted to
-its side.
+its side. Lab glass is nearly clear, with a thin white line along every edge of a piece so its shape shows.
 
 **The steel column.** **Steel Column Sections** join as fluid tanks do, one to three across and up to sixteen high,
 each block layer a section, over heat as a basin takes it: every block under the column hot enough for its mixture adds
@@ -331,14 +331,16 @@ honeycomb does and makes candles, and leaves **fuel oil**. Bitumen boiled down i
 Searing) burn in the Steel Furnace, but sour gas burns dirty: its **sulfur dioxide** sinks round the furnace, killing
 plants and choking what breathes it. Let loose, sour gas poisons and fuel gas is harmless, and both flash at a flame.
 
-**The diesel engine.** An old stationary engine in one block, with a spoked flywheel on its side and a smoking stack.
-Fill it with diesel or kerosene (piped in or by bucket), crank its shaft at 8 RPM or more for two seconds, and it
+**The diesel engine.** An old stationary engine in one block, opened up so its works show: the crank, rod and piston
+turn and slide in the open, the governor's balls swing out as it comes up to speed, and the rain cap on its smoking
+stack jumps with each puff, beside a spoked flywheel. Fill it with diesel or kerosene (piped in or by bucket), crank its shaft at 8 RPM or more for two seconds, and it
 catches, turning the way it was cranked at 32 RPM with 16,384 su, a whole steam engine's worth, for a bucket every
 fifty seconds; kerosene gives three quarters of that. It stalls when it runs dry or is overloaded, and must be cranked
 again.
 
-**The gasoline engine.** A little air-cooled twin in one block, with a fan for a flywheel. Pipe gasoline or naphtha into
-its top or bottom and give it a redstone signal: its starter turns it over and it runs at 64 RPM with 8,192 su, twice
+**The gasoline engine.** A V6 in one block, as Create would build one: six brass pistons pump in and out of their
+sleeves in two banks, and a belt turns the cam pulleys at half the crank's speed. Pipe gasoline or naphtha into its top
+or bottom and give it a redstone signal: its starter turns it over and it runs at 64 RPM with 8,192 su, twice
 the diesel's speed at half its strength, for a bucket every fifty seconds (three quarters of that on naphtha). Cut the
 signal and it stops; stalled with the signal still on, dry or overloaded, it tries again every three seconds.
 
@@ -470,15 +472,18 @@ it is a vessel on rockers under a gantry of Create's girders, with three Carbon 
 quarter-ohm load, 20 V for 1.6 kW, melting only from 400 W. Water piped into its jacket keeps it from overheating, and
 once it has made 16 it tips and pours them onto a depot, belt or chest under its spout.
 
-**New colours.** Eight dye colours join vanilla's sixteen, the coal tar colours: **mauve**, **indigo**, **malachite
-green** and **maroon**, and a pale shade of each, mixed with white dye as vanilla mixes pink: **lilac**, **periwinkle**,
-**mint** and **rose**. Each comes in everything vanilla dyes (wool, carpet, concrete and its powder, terracotta and
-glazed terracotta, stained glass and panes, candles, beds, banners and their patterns from the loom, shulker boxes,
-sheep, wolves' and cats' collars, llamas' carpets, leather armour, firework stars and sign text) and in Create's dyed
-blocks (seats, sails, valve handles, toolboxes, postboxes, table cloths and nixie tubes). Each glazed terracotta is
-drawn after a Victorian encaustic tile, and four of them placed facing round, as vanilla's are, join into a bigger figure. The four base dyes have
-no recipe yet: they will be made from coal tar once distillation is built, and until then they are in the
-creative menu only. Sheep never spawn in the new colours, but take them from dye.
+**New colours.** Sixteen dye colours join vanilla's sixteen. The coal tar colours, from the dye works: **plum**,
+**indigo**, **malachite green** and **maroon**, with **lilac**, **periwinkle** and **mint** mixed from the first three
+and white dye as vanilla mixes pink, and **orchid** from plum and pink, as vanilla mixes magenta. And since 0.58.0 the
+earth and copper colours: **ochre** milled from bog iron and **sienna** fired from it, **teal** grown on copper in
+vinegar, and **forest green** mixed from naphthol, each with a pale shade from white dye: **tan**, **coral**, **aqua**
+and **sage**. Each comes in everything vanilla dyes (wool, carpet, concrete and its powder, terracotta and glazed
+terracotta, stained glass and panes, candles, beds, banners and their patterns from the loom, shulker boxes, sheep,
+wolves' and cats' collars, llamas' carpets, leather armour, firework stars and sign text) and in Create's dyed blocks
+(seats, sails, valve handles, toolboxes, postboxes, table cloths and nixie tubes), and sits in vanilla's creative tabs
+beside the vanilla colour it is nearest, not in this mod's tab. Each glazed terracotta is drawn after a Victorian
+encaustic tile, and four of them placed facing round, as vanilla's are, join into a bigger figure. Sheep never spawn
+in the new colours, but take them from dye.
 
 **Villages.** Villages are abandoned: no villagers, zombie villagers or iron golems, and no progression loot in their
 chests. They generate as ruins, with mossy stone, broken windows, burnt-out torches, cold campfires, cobwebs and weedy
@@ -526,17 +531,17 @@ gives off helium-3, which a **Fusion Heater** under a boiler burns for as much h
 Going home is the same again, on fuel brought out.
 
 **The off-roader.** A lifted four-by-four of the mod's own on tyres two blocks tall, built where it stands: set a
-**Chassis** down on open ground, then click on four **Wheels**, an **Engine** (before the body covers it: the diesel, or a supercharged **V8** whose blower
-stands up through the hood), a **Body**
+**Chassis** down on open ground, then click on four **Wheels**, an **Engine** (before the body covers it: the diesel, or the gasoline engine's own **V6**,
+sat down in a well in the hood with its pistons pumping in sight and its top at the hood's, so the view ahead stays clear), a **Body**
 and up to four of Create's seats; a wrench takes them off again. The body is a rover as Create would build one, in
 brass and andesite casing under a striped awning: dye paints the awning, or a banner laid over it puts its own pattern
-there. The diesel runs on diesel or kerosene and the V8 on gasoline or naphtha, poured in by the bucket, and it has an
+there. The diesel runs on diesel or kerosene and the V6 on gasoline or naphtha, poured in by the bucket, and it has an
 18-slot boot. The front left seat drives: the
 movement keys drive and steer, jump is the handbrake, and five gears change themselves. It's simulated as a real car
 is: 2,400 kg on four springs with 40 cm of travel that bounce it two or three times after a jump, tyres that grip and
 slide, an 820 Nm diesel through a torque converter and four-wheel drive. It rolls up blocky hills a wheel at a time,
 leans and can tip, slides on ice, and stalls in deep water; 0 to 60 km/h takes 3.1 seconds, and it tops out at about
-140 (with the V8, 2.8 seconds and about 160, on a third more fuel). It's bottom heavy: left on its side or its roof, it rolls back onto its wheels. A hard crash hurts its riders and
+140 (with the V6, 2.8 seconds and about 160, on a third more fuel). It's bottom heavy: left on its side or its roof, it rolls back onto its wheels. A hard crash hurts its riders and
 a mob it hits, but never breaks the car. Its tyres are rubber from jungle trees: a **Tree Tap** on a living jungle
 trunk drips latex into a basin below, vinegar sets it into raw rubber, and sulfur and heat cure it.
 
@@ -648,9 +653,11 @@ pipes, pumps and tanks, and the weathered copper and rusted iron ones, are Creat
 `tools/create_fluid_textures.json` (Create is MIT licensed). The electric pumps and the sodium-sulfur and lead-acid
 batteries are Power Grid's own pump and Battery recoloured, kept the same way in `tools/powergrid_textures.json` (Create: Power
 Grid is Apache-2.0 licensed). Exposed and weathered iron and exposed steel are drawn clean, then rusted in patches
-(`rust_patches` in `gen_assets.py`). The metal blocks, the creosote wood and black sand start from a vanilla,
-Create or Power Grid texture of the same kind, moved to the material's colour by `gen_colours.restyle`. The
-cementation pack and bronze mix are tubs of clay heaped with what goes into them (`clay_pack_texture`).
+(`rust_patches` in `gen_assets.py`). The metal blocks are drawn as each metal is worked
+(`tools/gen_metal_blocks.py`), and most of the ores' items pixel by pixel (`tools/gen_ore_items.py`). The creosote
+wood, black sand and gold quartz start from a vanilla, Create or Power Grid texture of the same kind, moved to the
+material's colour by `gen_colours.restyle`. The cementation pack and bronze mix are tubs of clay heaped with what goes
+into them (`clay_pack_texture`).
 
 The decorative blocks (catwalks to argon tubes) are written by `tools/gen_decor.py`, which `gen_assets.py` runs last,
 after `gen_colours.py`, adding its lines to the lang file and tags written before it.
@@ -689,7 +696,7 @@ src/main/java/com/mcremix/
                 casings, speed/load limits, friction heat and melting aluminium, and how copper and iron weather,
                 whichever mod adds them
   village/      Empty and ruined villages, no breeding, village loot filter
-  colour/       The eight new colours, their blocks and items, and what joins them to vanilla's and Create's
+  colour/       The sixteen new colours, their blocks and items, and what joins them to vanilla's and Create's
   compat/       Immersive Weathering soot, Power Grid heater temperatures (looked up at runtime, no compile dependency),
                 JEI tabs (compiled against JEI's API, loaded only when JEI is installed), and installing the quest
                 book for FTB Quests (plain files, no compile dependency)

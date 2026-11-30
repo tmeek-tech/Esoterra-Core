@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "mcremix:aniline",
+      "amount": 250
+    },
+    {
+      "fluid": "mcremix:bleach",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "mcremix:plum_dye",
+      "count": 8
+    }
+  ]
+}

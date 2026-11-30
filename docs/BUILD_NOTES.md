@@ -6788,3 +6788,342 @@ Pictures in `builds/screenshots/0.56.0`.
 
 Known gaps: the flask doesn't scoop from or pour into the world, by design; a flask used on another mod's block that
 handles fluid items in its own way follows that block's rules. The bench-block card is still open.
+
+## 91. Eight more dye colours, plum and orchid, and the colours in vanilla's tabs (0.58.0)
+
+Taran asked on 2026-11-30 at 14:34 UTC: "Can you add 8 more colors?", and at 14:36 UTC: "Put them in the colored
+blocks creative tab instead of the mod's tab." A card offered two sets of eight, Claude's pick (ochre, tan, sienna,
+coral, teal, aqua, forest green, sage) or gold, cream, scarlet, coral, cerulean, sky, plum and orchid, and Taran
+answered at 14:51 UTC: "Can you build your pick and also replace mauve and rose with plum and orchid?" Claude's
+readings (`more-colours-cards.md` in project memory): mauve's slot, recipe and tile become plum's, and rose's tile
+orchid's; lilac stays plum and white, orchid is plum and pink as vanilla's magenta is purple and pink, and maroon has no
+pale shade any more; every new-colour block, the first eight's too, goes in vanilla's tabs only. Built on main at
+0.56.0 and numbered 0.58.0, as the gasoline engine's V6 thread holds 0.57.0.
+
+**The colours** (`NewColour`, `tools/gen_colours.py`). Sixteen now, DyeColor ids 16 to 31: plum `5E2A55`, lilac,
+indigo, periwinkle, malachite green, mint, maroon, orchid `D47CCB`, ochre `C8952C`, tan `D8BC90`, sienna `C0603F`,
+coral `F59A80`, teal `1F7A7A`, aqua `5CC8C4`, forest green `2E5E34` and sage `A3B88E`. Every pair of the 32 is at least
+0.076 apart in OKLab (cyan and malachite green, already that close; orchid was nudged from `D782C8`, 0.075 from pink).
+Each one's firework, sign text and map colours are worked out from its own as the first eight's were (the firework
+colour a step darker, all 32 different, as DyeColor looks colours up by it), and its map banner shows its nearest
+vanilla colour's flag: plum's is purple's now, where mauve's was magenta's. 32 is the most there can be: a sheep keeps
+its colour in four bits and `SheepMixin` adds a fifth, which ids 16 to 31 just fill.
+
+**Recipes.** Plum keeps mauve's aniline and bleach (`mixing/plum_dye`, in `tools/gen_dyes.py`). The four new base dyes
+each come from one thing the mod already makes (`gen_dye_recipes`): ochre is bog iron milled, two and a quarter dye a
+piece (`milling/ochre_dye`; the crushing wheels take it too, as they take any milling recipe); sienna is ochre fired at
+Hot for 10 seconds (`firing/sienna_dye`), as raw sienna is burnt; teal is verdigris, a copper ingot and 250 mB of
+vinegar aired 20 seconds in an open basin into four (`airing/teal_dye`); forest green is naphthol green, two naphthol,
+sodium nitrite and 250 mB of ferric chloride mixed into eight (`mixing/forest_green_dye`). Each pale shade is its base
+and white dye, two from the pair, and orchid plum and pink dye (`MIXED`); vanilla's wool, carpet and bed dyeing recipes
+are written again to take all 32.
+
+**Looks.** As before, every texture is vanilla's or Create's own recoloured in OKLab from the nearest vanilla colour
+(`SOURCE`: plum from purple now, orchid from magenta). That carried each source's offset from its dye over, and on
+terracotta, where vanilla strays furthest from its dyes, it made five of the new ones others' (plum's brown, coral's
+orange's at 0.016, aqua's mint's, tan's and sage's light grey's) and clipped ochre's. So the 0.58.0 colours'
+terracottas have their own mean colours (`TERRACOTTA`, `recolour(mean=)`): each at its dye's hue, with its source's
+drop in lightness and share of chroma, nudged to at least 0.057 from every other terracotta (vanilla's closest two,
+magenta and pink, are 0.047 apart). Ochre and sienna dye are drawn as a heap of ground earth, from vanilla's brown dye;
+teal and forest green as crystals, as the coal tar dyes are; the pale shades and orchid in vanilla's mixed-dye shape.
+Eight new encaustic figures: ochre a Maltese cross in a ring, tan an octagon with a dot where four meet, sienna a
+sunburst of sixteen rays, coral four tulips round a lozenge, teal ripples, aqua a four-pointed star, forest green a
+pinwheel of leaves and sage a trellis; plum keeps mauve's quatrefoil and orchid rose's roundel. `gen_assets.py`'s
+`clean` now empties `assets/create` and `assets/minecraft` too, where every file is a colour's (Create's dyed blocks,
+beds' and shulker boxes' entity textures, and the furnace's name), so mauve's and rose's files don't linger.
+
+**Creative tabs** (`Colours.fillTabs`, `TAB_ORDER`; `ModCreativeTab.shown`, `Colours.isColourItem`). The new colours'
+things are in vanilla's tabs only, every kind laid out in `TAB_ORDER`: vanilla's order from white round to pink, with
+each new colour after the one before it (tan, ochre and sienna after brown, maroon after red, coral after orange, sage
+after lime, forest green, malachite green and mint after green, teal and aqua after cyan, periwinkle after light blue,
+indigo after blue, plum and lilac after purple, orchid after magenta). Blocks go in Colored Blocks, beds, banners,
+candles and shulker boxes in Functional Blocks as well, as vanilla's are, dyes in Ingredients, and all of them in the
+search tab; this mod's tab leaves them out. Where another mod takes a vanilla colour out of a tab, ours follow the one
+before it. Create's dyed blocks in the new colours stay in Create's tab, as Create lists them.
+
+**Text.** The dye works' Ponder says plum. Quest book (174 quests): the dyes chapter's Mauve quest is Plum, its pale
+shades quest names orchid, and a Forest Green quest follows sulfuric acid and the diazo salts; the decor chapter has
+"Ochre and Sienna" (after the mill and bloom iron) and "Teal" (after the wood spirit cuts, for vinegar), and its
+encaustic tiles quest asks for an ochre tile, after the earth quest. Three quests were moved so that no dependency lines
+cross.
+
+**Tests** (`ColourTests`, 1 new): `theNewColoursJoinVanillasList` counts 32; the pale shades test mixes all seven pale
+shades from their base and white, orchid from plum and pink, finds no pale maroon, and checks each of the eight base
+dyes comes from its one recipe; `theNewColoursAreInVanillasTabsAmongVanillasColours` builds Colored Blocks, Functional
+Blocks and Ingredients as the game does and finds all 32 of every kind in `TAB_ORDER`'s order, the new ones in the
+search tab, and none in this mod's tab, which still has its kiln. The rest now dye plum and orchid where they dyed
+mauve and rose, the sheep test turns the last colour (sage, id 31, every packed bit set) back to red, and a plum banner
+shows on maps as purple's flag.
+
+**Old worlds.** Mauve and rose blocks in a world made before 0.58.0 are gone, and sheep of the new ids take the new
+colours. Every world so far is a test world (Taran, 2026-11-28), so nothing carries them over.
+
+## 92. White lines round lab glass (0.58.1)
+
+Taran asked on 2026-11-30 at 14:41 UTC: "Can you add white lines around glassware to highlight its shape?" Since 0.51.0
+lab glass has been nearly clear (its body lets through 93% of the light), which shows what is in it, but a piece's shape
+hardly showed: a face that names no UV shows the part of the texture its place on the block covers, so the bright line
+round the texture's edge reached only faces lying on the block's own edges, and most of a flask's faces showed none.
+
+**The lines** (`lab_glass_texture`, `glass_frames` in `tools/gen_assets.py`). The texture is now clear glass inside a
+white line a pixel wide round all four edges (alpha 150 along the top and left, 115 along the bottom and right; the
+body as before, alpha 18), with no streaks. `glass_frames` runs on each piece's elements after `drop_hidden_faces`, and
+on the hand flask's (`gen_flasks.model`). It takes the glass faces lying in each plane together, less what other boxes
+cover there, cuts what is left into a grid at every edge, and runs the cells together into pieces, each a flat element
+with one face. Each piece's UV is chosen edge by edge: an edge that is an edge of the glass takes the texture's line
+there (its first column or row, or its last), an edge that runs on into more glass takes the texture's middle, and a
+piece with a line at both ends, or too wide for the texture, is halved until each part fits (`frame_spans`). So every
+edge of a piece's shape has one white line a pixel wide on the face beside it, however big the face, and the seams
+between the boxes a piece is built from have none. A box standing on a face (the neck on a flask's shoulder, the cork
+on the flask) has the face cut away under it with no line round the hole, as its own sides draw the crease; where glass
+runs into glass (the cow receiver's arms into its hub, the glass column through its collars) the smaller box draws the
+line where they meet, so the column reads as one tube; what is not glass (the stand's iron, the coil, the thermometer,
+the stopper) covers glass without drawing round it. The one turned box, the condenser leaning off a still head, is
+lined on its own. The pieces are unshaded (`shade: false`), so the lines are white on every side, as a highlight is,
+rather than grey on the shaded sides. Cracked glass keeps its cracks where a face can show them: they run in from each
+corner of the texture and out from its middle, since a face shows only those parts of it. The lab models went from 3
+to 10 elements to between 28 (the hot tube) and 239 (the cow receiver), and the flask's from 4 to 65; every glass
+element is now one flat face. No Java changed.
+
+**Checked** with `tools/gen_assets.py` run twice (the second run changed nothing), the GameTests (669 of 669 plain, 676
+of 676 with companions, 669 of 669 with FTB Quests, merged with 0.58.0), and in a dev client: each of the nine pieces
+shot alone from the same camera with 0.56.0's assets and with these, the hotbar's icons, three cracked pieces, and the
+still in Ponder's "Distilling in the glass lab" scene before and after. The lines land on the glass's edges in every
+piece, necks, arms and collars included. Pictures in `builds/screenshots/0.58.1`.
+
+## 93. Lab benches, glass lifted out by hand, and no glass without Silk Touch (0.59.0)
+
+Taran answered 0.56.0's bench card on 2026-11-30 at 14:11 UTC with "No, the glassware is the bench", then asked at
+14:43: "Can you make it so that you can pick up flasks by right clicking with an empty hand and the bench is left
+behind?", at 14:44: "Also breaking glassware without silk touch should have it not drop the glass item." and at 14:47:
+"Add a bench block that holds glassware. It should have a base that's textured like andesite casing unless it's placed
+on top of another bench." Read together: the bench is the black retort rod every piece was drawn on, now a block of its
+own that glass goes into and is lifted out of. Built on main at 0.56.0 with 0.53.2 (abc583d), then merged with 0.58.0
+(83d7c005) and 0.58.1 (f5bd24eb), whose white lines the glass models keep.
+
+**The lab bench** (`LabBenchBlock`). The rod up the back corner with a clamp, on a plate of Create's andesite casing
+(`base`) unless a bench is under it. A bench is an empty lab bench or lab glass standing in one, so stacked benches,
+empty or holding glass, make one rod with one base at the bottom. An empty bench is picked as a whole block
+(`getShape`), so glass aimed anywhere at it goes in rather than past its thin rod onto what is behind, and collides as
+the rod (2 px, a little thicker than drawn) and the plate (`getCollisionShape`); it is solid to fluids, never pathed
+through, lets skylight down, and needs a pickaxe as iron bars do. Recipe: two iron nuggets over andesite alloy. A
+sneaking wrench picks it up as it does Create's parts.
+
+**Glass in a bench** (`LabGlassBlock.BENCH` and `BASE`). Every piece has two more states, `bench` and `base`, so glass
+in a bench is one block, and a piece works in a bench exactly as alone: its heat comes from what is under the bench, and
+rain falls past an empty bench on a stack of glass (`LabGlass.wet`) since a rod is no roof. A bench lets lab glass
+replace it (`canBeReplaced` for lab glass items only), so a piece clicked onto a bench's side or top goes into it;
+`getStateForPlacement` is `final` in `LabGlassBlock`, each piece's own facing coming from `placedState`, with `bench`
+set when it replaces a bench and `base` from what is under it, kept up by `updateShape`. A coil condenser clicked onto a
+bench stands up facing down, onto what is under it, as the bench's face is nothing to serve. Shapes: each piece's glass
+(`glassShape`, the rods taken out of every one) and, in a bench, the bench's (`getShape` is `final`).
+
+**Lifting out** (`LabGlassBlock.lift`). Right-clicked with an empty main hand, not sneaking, a piece that is not cracked
+comes away whole into the hand, holding what it holds as Silk Touch or a wrench takes it (`whole`, the 0.56.0
+`KeepsContents` save), and its bench, if it stood in one, stays (`emptied`); on its own it leaves nothing. It needs
+building rights and posts Forge's break event first, so claims hold. Pieces with their own empty-hand use give that
+first: the hot tube its catalyst and the settling flask what settled, a second click lifting them; sneaking still tips a
+piece out. The cow receiver turned by hand: a wrench turns it now (`onWrenched`), and a redstone pulse as before. A
+sneaking wrench takes any piece whole into the inventory and leaves its bench (`onSneakWrenched`).
+
+**No glass without Silk Touch.** Each piece's loot table drops it only to Silk Touch, never cracked, and, in a bench,
+drops the bench as well (`lab_glass_loot`). A player breaking a piece without Silk Touch spills what it held, items
+dropping loose and liquids running out a source a bucket, as a cracked piece does; in a bench the glass alone breaks
+(`breakGlass`: the breaking sound and shards, the bench put back in its place, and `onDestroyedByPlayer` returns false
+so no loot is rolled), and what it held runs down beside the bench (`LabGlass.spillSpots`). With Silk Touch, in a bench,
+the piece drops whole and the bench stays. A drill or an explosion breaking glass in a bench drops the bench's item and
+no glass.
+
+**Models** (`tools/gen_assets.py`: `retort_rod`, `bench_parts`, `bench_base`, `lab_glass_loot`). The rod and its clamp
+came out of the glass models into `models/block/lab_bench/`, one part per piece with its clamp at the piece's height
+(the separating funnel's ring with it), and the casing plate (`lab_bench/base`, Create's `andesite_casing`). Every
+piece's blockstate is now multipart: its glass as before, its bench part when `bench`, and the plate when `bench` and
+`base`; the coil condenser's part follows its shape. The rod has no underside, standing either on the plate, whose
+underside would share its plane, or on the rod of the bench below. The bench item is the empty bench on its plate.
+
+**Text.** The Lab Bench's name and tooltip; the round flask's lab glass line (an empty hand lifts a piece whole; mined
+without Silk Touch it gives no glass) and the cow receiver's (a wrench turns it); a new Ponder scene, "Lab benches"
+(`lab/benches`, on the Lab Bench and the round flask): a flask clicked into a bench, a bench stacked on it without a
+base, the flask lifted out, and a red box on what mining without Silk Touch does. The still and the other lab scene
+stand their glass in benches, the still's three pieces on one rod; the still scene says a wrench turns the receiver and
+an empty hand lifts a piece, and the other lab scene is called "Beyond the still", as "The bench glassware" now reads as
+the bench. The glass lab quests say glass stands in benches or alone, and that mining without Silk Touch shatters it.
+
+**Tests** (`LabBenchTests`, 5 new). `benchesStackAndOnlyTheBottomOneKeepsItsBase`: a bench on the floor has its base and
+one set on it none; a round flask clicked onto the upper bench's side and a settling flask onto the lower's go into
+them, the upper keeping no base over glass in a bench; a bench set on the flask has no base, and a coil condenser
+clicked onto its side stands in it facing down, onto the flask; the settling flask lifted out leaves its bench, which
+mined with a pickaxe drops itself, and the bench above then has its base. `anEmptyHandLiftsGlassOutAndLeavesTheBench`: a
+round flask holding a bucket of wood spirit comes out of its bench into the empty hand, keeping it, the bench left on
+its base and nothing dropped or spilled; clicked back, it goes in holding its wood spirit; a flask on its own lifts out
+leaving nothing; a cracked one does not lift; a sneaking wrench takes a cow receiver with its acetone cut into the
+inventory and leaves its bench. `benchGlassGivesWhatItHoldsBeforeItLifts`: a hot tube's copper mesh and a settling
+flask's 2 naphthalene come out first, a second click lifting each. `glassBrokenWithoutSilkTouchGivesNoGlass`: a flask
+mined with a pickaxe drops nothing and spills its water where it stood; in a bench, broken by hand, it drops nothing,
+leaves the bench and its water runs down beside it; Silk Touch takes a flask whole, holding its water, and leaves the
+bench; a drill breaks a flask in a bench to just the bench's item; an empty glass column broken by hand drops nothing.
+`aCrackedFlaskInABenchShattersAndLeavesTheBench`: five seconds after cracking, the flask shatters, leaving the bench,
+its water beside it and no glass. Changed: `LabCarryTests` takes pieces whole with Silk Touch (the round flask, the hot
+tube) or lifts them by hand (the still's flask mid-batch, the cow receiver, the coil condenser), and a drill now
+shatters a settling flask, leaving its 2 naphthalene loose; `GlassLabTests` turns the cow receiver with a wrench
+(`aCowReceiverTurnsByWrenchOrPulse`) and finds the bench's recipe. Before the merge, 673 of 673 plain, 680 of 680 with
+companions and 673 of 673 with FTB Quests (171 quests); merged with 0.58.0 and 0.58.1, 674 of 674 plain, 681 of 681 with
+companions and 674 of 674 with FTB Quests (174 quests).
+
+**Review.** One round, over the whole change, found one fault: a coil condenser clicked onto a bench's side faced away
+from the player, serving the block behind the bench, so standing one over a reflux flask in benches needed the rod's
+2-pixel top clicked. Clicked onto a bench, it now stands up facing down. Found on the way and fixed before the first
+run: liquids from glass breaking in a bench were lost, the bench leaving no room to spill into, and now run down beside
+it; an empty bench on a stack of glass kept the rain off it.
+
+**Checked in game.** A dev server driven over RCON and a client joined to it, in survival. Every piece stood in a bench
+on its casing base, the still's three on one rod over a campfire, and benches stacked two high on one base. An empty
+hand lifted a round flask out into the hand, the bench staying on its base, and clicked back it went in again; a flask
+broken by hand left its bench and dropped nothing. A flask aimed at an empty bench's middle at first missed its thin rod
+and plate and went down on the block behind, so an empty bench now picks as a whole block (above); after that, a flask
+aimed at a bench's middle went into it, and a glass column into the upper of two stacked benches, without a base. The
+Lab Benches Ponder scene plays through with its four lines. With 0.58.0 and 0.58.1 merged in, the row and the still were
+looked at again: glass in benches shows 0.58.1's white lines, the rod and clamp beside it. Pictures in
+`builds/screenshots/0.59.0`.
+
+Known gaps: liquids in glass broken by a drill or an explosion are lost rather than spilled (a player's break and a
+crack spill them); the glass recipes keep their iron nugget, though the rod is now the bench's; seen from below, a
+bench's base shares the plane of the floor-level ends of glass in it (a column, a still head, the funnel's stem, a
+condenser, the hot tube's leg), so they can flicker there, which shows only over a block that isn't full.
+
+## 94. A V6 with moving parts, sunk into the off-roader's hood, and the diesel opened up (0.61.0)
+
+Taran on 2026-11-30 at 13:50 UTC: "Can you make the gasoline engine a v6 in Create style and make it look similar
+when it's in the off-roader with moving parts? Also put the engine in the off-roader deeper into the hood so it doesn't
+block the front view." And at 13:52 UTC: "Can you make the diesel engine look cooler?", with a card on how, answered
+at 14:09 UTC: "Open it up, parts moving". Read as: the gasoline engine block becomes a V6 whose parts move, the car's V8
+becomes that same V6 sitting down in a well in the hood with its parts moving, and the diesel engine's crankcase comes
+off so its crank, rod and piston work in the open, in its dark steel (no yellow or green, its flywheel as it was).
+What the engines do is unchanged: their speed, strength and fuel, and the car's numbers (`EngineSpec.GASOLINE`). Built
+as 0.57.0 on main at 0.56.0 with 0.53.2; 0.58.0, 0.58.1 and 0.59.0 landed first and 0.60.0 was claimed, so it was
+merged with main at 0.59.0 and landed as 0.61.0.
+
+**Moving parts** (`client/EngineParts`, `client/FuelEngineVisual`, `client/FuelEngineRenderer`). The shaft and
+flywheel turn as any of Create's kinetic parts do; everything else that moves follows the shaft's angle each frame.
+`EngineParts.place` gives each part's model and pose from the block's corner: with Flywheel on, `FuelEngineVisual`
+keeps a turning instance for the shaft and flywheel and a transformed instance for each part, moved every frame;
+without it (Ponder, or Flywheel off) the renderer draws them; JEI's engine pages draw them too (`Scene.part`). The
+model's crank runs toward the engine's right, which for an engine facing south or west is its axis' negative end, so
+there the angle turns the other way. Checked in game: cams and crank both clockwise, the cams at half the pace, on an
+engine facing east and one facing south.
+
+**The V6 block** (`tools/gen_gasoline.py`). A V6 as Create would build one: an andesite crankcase on the diesel's
+steel base, two banks of three cylinders leaning out to its front and back in a 90 degree V (the back bank a pixel
+along, as a real V6's is), the intake between them with its brass filler on top, copper headers down each side into a
+muffler under its left end, a belt round the crank's pulley and the two cams' at its left end, and a brass flywheel at
+its right. A brass piston pumps in and out of each cylinder's sleeve (a 1.1 px throw on a 3.5 px rod, so they linger
+at the bottom and dart over the top), on three crankpins a third of a turn apart, each shared by a cylinder in each
+bank, and the cam pulleys turn at half the crank's speed. The old twin's eight textures are gone; the new ones' darkest
+2% is at 0.67 of their mean lightness or lighter (the muffler), the rest 0.80 to 0.89. Crafted from three mechanical
+pistons, a belt connector, a fluid tank, redstone and three aluminium plates.
+
+**The diesel opened up** (`tools/gen_oil.py`). The closed crankcase is gone: on the base a bed carries the finned
+cylinder at the front, its back open where the piston slides out, and two narrow pedestals with the main bearings
+either side of the crank, which turns in the open: two spoked discs with counterweights and a polished pin, a rod and
+a piston (a 1.5 px throw on a 3 px rod; the first try, 2 and 4.25, put the piston's crown through the cylinder head at
+the top of its stroke, seen on JEI's page). Behind the crank the fuel tank, the governor's gearbox on it and a fuel line
+over to the injector. The governor's spindle turns with the crank and its two balls swing out from 15 degrees standing
+to 50 at 32 RPM; the rain cap on the stack kicks up 50 degrees with each puff of smoke (every 7 ticks,
+`DieselEngineBlockEntity.PUFF_TICKS`) and falls back, and lies still while the engine is only cranked. Dark and polished
+steel (the new textures' darkest 2% at 0.68 and 0.76 of their mean); the flywheel is as it was.
+
+**The car's V6** (`tools/gen_car_model.py`, `OffRoaderRenderer`). The V8, its blower and its scoop are gone: the
+car's gasoline engine is the block's own model at 0.8 of its size, its crank along the car with the belt to the front,
+its pictures copied from the block's a texel to a pixel. It sits in a well cut in the hood (`hood_open`, 0.8 m wide
+and 0.86 m long, with a pan under it), its top at the hood's, so nothing stands up in the driver's view; the diesel's
+hood stays closed (`hood`). Engine mounts down to the frame, the radiator with a fan on the crank's nose, and the
+gearbox behind. Its pistons and cam pulleys move as the block's do, on a crank that, while the engine runs, turns at a
+pace the eye can follow: 0.8 + rpm / 2,000 turns a second, not the engine's real speed (`OffRoader.crank`). The Off-
+Roader V6 item is a 3D model of it, made on Mechanical Crafters from one gasoline engine (two before), an encased fan,
+a lead-acid battery and aluminium plates. Its sounds (`tools/gen_car_sounds.py`) are a V6's: two banks of three
+firing unevenly (at 0, 90, 240, 330, 480 and 570 degrees of the 720), a lope at idle, no supercharger whine.
+
+**Ponder and quests.** The engines' scenes open on what they are now ("a V6, its six pistons out where you can watch
+them"; "one cylinder, its crank in plain sight"), and the off-roader's scenes name the V6. The Off-Roader V6 quest
+("Pistons in plain sight") replaces the V8's; 174 quests, as on main.
+
+**Tests.** `CarTests.theV6TakesGasolineAndTheDieselLetsItOut` (renamed) and `GasolineTests.theGasolineRecipesLoad`,
+which now checks the belt in the engine's recipe and the one gasoline engine in the V6's. `tools/gen_oil.py` checks,
+each time it runs, that the diesel's piston crown stays in its bore all the way round (it fails on the first try's
+numbers). Merged with main at 0.59.0, in fresh test worlds, 674 of 674 plain, 681 of 681 with companions and
+674 of 674 with FTB Quests (174 quests), as 0.59.0 had them.
+
+**Checked in game.** In a dev client joined to a dev server, on Flywheel's instancing backend: four V6s on levers,
+one facing each way, and four diesels, one each way, cranked by creative motors taken away once they caught, all
+running. Every V6's pistons stayed in their sleeves and its cam pulleys on its belt end; filmed at 30 frames a second,
+the cams and the crank's pulley both turned clockwise, the cams at half the pace, on an engine facing east and on one
+facing south, where the angle runs the other way. The diesels' crank, rod, piston, governor and rain cap moved in
+place, and after the fix two seconds of a running diesel's front showed nothing come through its head. JEI's two
+engine pages draw their engines running, and both Ponder scenes played through with their engines moving. The V6 off-
+roader beside a diesel one and a V6 one with no body: the V6 sits in its well, its top at the hood's, and with a
+driver in it its pistons pump; from the driver's seat the view ahead is clear over it, only the rover's cog standing
+on the hood's front, as since 0.52.1. Pictures and three short films are in `builds/screenshots/0.61.0`. The sounds
+were checked as files only, not by ear.
+
+**No faces in one plane.** After the z-fighting thread's note, each new model was checked for two elements' faces
+in one plane, facing the same way and overlapping, which flicker: in the V6 the banks' ends on the crankcase's ends,
+the headers' elbows, the wheels' crossed spokes and the shaft's nose against the crank pulley's rim; in the diesel the
+cylinder's foot and fins against the bed, the stack against a fin, the left bearing against its cap, a back bolt
+against the tank and the counterweights against their discs. Each pair is now a tenth of a pixel apart (the back bolts
+moved in from the plate's edge as far as the front ones are), and the generators' models check clean. Where moving
+parts meet, the belt is a tenth of a pixel wider than the crank's pulley and proud of the rims, and the cam pulleys a
+tenth narrower than the crank's, so where their rims cross their faces are 0.05 px apart. Seen again in game, every
+part is in place. The diesel's flywheel, unchanged since 0.36.1, still has some, left to that thread.
+
+Known gaps: the car's V6 turns at a pace the eye can follow, not its real speed; JEI's diesel page shows it from its
+flywheel side and front, where little of its open works shows.
+
+## 95. The ore items and metal blocks drawn new (0.61.1)
+
+Taran wrote on 2026-11-30 at 15:31 UTC: "The improved ore textures were technically better but they're just recolored
+copies of existing items. Can you try to remake them again but make them unique and recognizable as what they are?
+Except for gold quartz use the 0.52.2 texture. Also, can you make the metal blocks unique?" "The improved ore textures"
+was read as 0.52.2's ten ore items (section 79), which 0.53.5 had put back to 0.52.1's; the metal blocks are the six
+0.52.2 restyled from vanilla's and Create's storage blocks. Only `tools/` and 16 PNGs changed; no code. Built as
+0.58.2 on 0.58.1; 0.59.0 (the lab benches) and 0.61.0 (the V6) landed first, so it was merged onto them as 0.61.1.
+
+**The ore items** (`tools/gen_ore_items.py`). Nine items are drawn pixel by pixel, each as sixteen rows of letters and
+a palette, with the dark outline vanilla's items have added round the outside ('O'). Each is drawn as the mineral looks
+in the hand, from what the mod already says of it, and no two share a shape:
+- Bog iron: rusty nodules, a knobbly lump ochre where it is lit, pitted dark.
+- Hematite: a slab of its banded beds, steel-grey bands between red jasper, the top a grey face.
+- Pyrite: a brassy cube still sitting in a crumb of grey marl, "scattered through the rock".
+- Galena: lead-grey cubes grown together, bright as fresh metal.
+- Cassiterite: stubby dark brown crystals with pointed tops, a glint on the lit ones.
+- Ilmenite: a black plate seen from above an edge, its top a metallic grey.
+- Sphalerite: resinous brown tetrahedra, amber where light comes through their edges.
+- Copper matte: granulated matte, gunmetal beads with a little copper red under them.
+- Chalcopyrite: a brassy lump with the peacock tarnish (pink, purple, blue) on its shaded side.
+
+Gold quartz is 0.52.2's again, pixel for pixel (`gen_ores.gold_quartz_texture`): vanilla's nether quartz in milky
+quartz's colour, flecked with gold. `item_texture` lost the crystal drawings of pyrite, sphalerite, cassiterite and
+galena, the lump palettes and marks of the other six, `inside()` and `PAL['copper_matte']`; magnetite, native copper,
+malachite, zinc calcine, litharge and armalcolite are drawn as before.
+
+**The metal blocks** (`tools/gen_metal_blocks.py`, called by `gen_assets.metal_block_texture`, which replaces
+`METAL_BLOCK_DRAWINGS`). Each is drawn as that metal is worked, from its base, shade and light (`PALETTES[metal][:3]`):
+- Steel: tread plate, short raised bars four to a block each way, each turned against its neighbours, lit on the upper
+  side with a pixel of shadow below, so a floor of it runs on unbroken.
+- Aluminium: polished, with no seams or bolts (as Taran wanted its columns): a soft sheen brightest at the top left, a
+  bright top and left edge.
+- Tin: rolled and beaded as a can's side is, two rounded ribs across each block.
+- Bronze: beaten by hand, five broad shallow hammer marks, each lit on its far side, inside a bevelled edge.
+- Lead: sheet lead dressed over a wooden roll down the middle of the block, dull, with a gentle sheen either side.
+- Titanium: faced on a lathe, fine rings round the middle with the light catching them along one diagonal, inside a
+  chamfered edge.
+
+Measured as Taran's texture rules ask (the darkest 2% of pixels as a share of the mean, then sd over mean, both by
+luma): steel 0.65 and 0.19, aluminium 0.76 and 0.11, tin 0.82 and 0.08, bronze 0.80 and 0.11, lead 0.82 and 0.09,
+titanium 0.76 and 0.13. Vanilla's iron block is 0.80 and 0.08, gold 0.73 and 0.11, copper 0.70 and 0.14, netherite
+0.50 and 0.24; Create's brass block 0.50 and 0.26.
+
+**Checked** with `tools/gen_assets.py` run twice (the second run changed nothing; on main at 0.59.0 and at 0.61.0 it
+changed only these 16 PNGs), the GameTests (674 of 674 plain, 681 of 681 with companions, 674 of 674 with FTB Quests,
+merged with 0.61.0; 669, 676 and 669 as 0.58.2), and in a dev client: the blocks as 3x3 panels on a wall over a steel
+floor, from 11 blocks and from 5, and the ore items in item frames over their own ores and in the hotbar. Pictures in
+`builds/screenshots/0.61.1`.

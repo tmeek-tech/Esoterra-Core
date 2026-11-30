@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "#forge:dyes/mauve",
+    "#forge:dyes/plum",
     "#forge:dyes/lilac",
     "#forge:dyes/indigo",
     "#forge:dyes/periwinkle",
     "#forge:dyes/malachite_green",
     "#forge:dyes/mint",
     "#forge:dyes/maroon",
-    "#forge:dyes/rose"
+    "#forge:dyes/orchid",
+    "#forge:dyes/ochre",
+    "#forge:dyes/tan",
+    "#forge:dyes/sienna",
+    "#forge:dyes/coral",
+    "#forge:dyes/teal",
+    "#forge:dyes/aqua",
+    "#forge:dyes/forest_green",
+    "#forge:dyes/sage"
   ]
 }

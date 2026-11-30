@@ -1,5 +1,8 @@
 package com.mcremix.compat.jei;
 
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+
 import com.mcremix.heat.HeatLevel;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -115,6 +118,26 @@ final class Scene {
 	void part(PartialModel part, double x, double y, double z, double xRot, double yRot, double zRot) {
 		AnimatedKinetics.defaultBlockElement(part).rotateBlock(xRot, yRot, zRot).atLocal(x, y, z).scale(SCALE)
 			.render(graphics);
+	}
+
+	/**
+	 * A part of a block's model posed by {@code pose}, from the lowest corner of the block at height {@code y} and in
+	 * blocks, as EngineParts places an engine's.
+	 */
+	void part(PartialModel part, Matrix4f pose, double y) {
+		PoseStack ms = graphics.pose();
+		ms.pushPose();
+		intoBlock(ms, y);
+		ms.last().pose().mul(pose);
+		ms.last().normal().mul(new Matrix3f(pose));
+		RenderSystem.enableDepthTest();
+		AnimatedKinetics.DEFAULT_LIGHTING.applyLighting();
+		Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(ms.last(),
+			graphics.bufferSource().getBuffer(Sheets.cutoutBlockSheet()), null, part.get(), 1, 1, 1,
+			LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
+		graphics.flush();
+		Lighting.setupFor3DItems();
+		ms.popPose();
 	}
 
 	/** A part tinted {@code colour} (0xRRGGBB), as a winder's wire is in the colour of what it winds. */

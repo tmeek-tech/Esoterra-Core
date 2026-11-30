@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_glass_pane_noside_alt",
-  "textures": {
-    "pane": "mcremix:block/mauve_stained_glass"
-  },
-  "render_type": "minecraft:translucent"
-}

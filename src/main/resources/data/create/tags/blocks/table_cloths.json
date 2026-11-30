@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "create:mauve_table_cloth",
+    "create:plum_table_cloth",
     "create:lilac_table_cloth",
     "create:indigo_table_cloth",
     "create:periwinkle_table_cloth",
     "create:malachite_green_table_cloth",
     "create:mint_table_cloth",
     "create:maroon_table_cloth",
-    "create:rose_table_cloth"
+    "create:orchid_table_cloth",
+    "create:ochre_table_cloth",
+    "create:tan_table_cloth",
+    "create:sienna_table_cloth",
+    "create:coral_table_cloth",
+    "create:teal_table_cloth",
+    "create:aqua_table_cloth",
+    "create:forest_green_table_cloth",
+    "create:sage_table_cloth"
   ]
 }

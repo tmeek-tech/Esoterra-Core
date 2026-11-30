@@ -1,47 +1,75 @@
 package com.mcremix.lab;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import com.mcremix.registry.ModBlocks;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
  * A piece of the lab's glassware: it can crack ({@link LabGlass#CRACKED}), and once cracked it shatters when its
- * scheduled tick comes round, spilling what it held. A cracked piece drops nothing (its loot table says so); one broken
- * whole comes away holding what it held ({@link KeepsContents}), by hand, by a sneaking wrench or by a drill. Every
- * piece is solid to fluids (registered so), so water or lava running into it never washes it away.
+ * scheduled tick comes round, spilling what it held. Every piece is solid to fluids (registered so), so water or lava
+ * running into it never washes it away.
+ * <p>
+ * It stands in a {@link LabBenchBlock lab bench} or on its own ({@link #BENCH}): in one, it is drawn clamped to the
+ * bench's rod, on the bench's andesite casing base unless a bench is under it ({@link #BASE}), and whatever happens to
+ * the glass, the bench stays. An empty hand lifts it out whole ({@link #lift}), keeping what it holds
+ * ({@link KeepsContents}), as a sneaking wrench and Silk Touch do. Broken any other way the glass shatters: no glass
+ * comes of it (Taran, 2026-11-30), what it held spills, and the items in it drop loose. A cracked piece always
+ * shatters.
  */
 public abstract class LabGlassBlock extends Block implements IWrenchable {
+	/** Whether it stands in a lab bench, clamped to the bench's rod. */
+	public static final BooleanProperty BENCH = BooleanProperty.create("bench");
+	/** In a bench, whether the bench has its own base: it does unless a bench is under it. */
+	public static final BooleanProperty BASE = LabBenchBlock.BASE;
+
 	protected LabGlassBlock(Properties properties) {
 		super(properties);
+		registerDefaultState(defaultBlockState().setValue(BENCH, false).setValue(BASE, true));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		super.createBlockStateDefinition(builder.add(LabGlass.CRACKED));
+		super.createBlockStateDefinition(builder.add(LabGlass.CRACKED, BENCH, BASE));
 	}
-
-	/** The box every piece's iron retort stand rod stands in, in a model drawn facing north. */
-	protected static final double[] ROD = { 13, 0, 13, 15, 16, 15 };
 
 	/** A box drawn for a block facing north, turned to face {@code side} as a blockstate turns its model. */
 	protected static VoxelShape turned(Direction side, double x0, double y0, double z0, double x1, double y1, double z1) {
@@ -53,9 +81,58 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 		};
 	}
 
-	/** The stand's rod, turned to face {@code side}. */
-	protected static VoxelShape rod(Direction side) {
-		return turned(side, ROD[0], ROD[1], ROD[2], ROD[3], ROD[4], ROD[5]);
+	/** How it is set down, before the bench it may go into: each piece's own facing and so on. */
+	protected BlockState placedState(BlockPlaceContext context) {
+		return defaultBlockState();
+	}
+
+	/** Clicked onto a lab bench, it goes into it, and keeps the bench's base unless a bench is under it. */
+	@Override
+	public final BlockState getStateForPlacement(BlockPlaceContext context) {
+		BlockState state = placedState(context);
+		if (state == null)
+			return null;
+		Level level = context.getLevel();
+		BlockPos pos = context.getClickedPos();
+		return state.setValue(BENCH, level.getBlockState(pos).getBlock() instanceof LabBenchBlock)
+			.setValue(BASE, LabBenchBlock.baseAt(level, pos));
+	}
+
+	@Override
+	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
+		BlockPos pos, BlockPos neighbourPos) {
+		return direction == Direction.DOWN ? state.setValue(BASE, !LabBenchBlock.isBench(neighbour)) : state;
+	}
+
+	/** The glass itself, without the bench it may stand in. */
+	protected abstract VoxelShape glassShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context);
+
+	@Override
+	public final VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		VoxelShape glass = glassShape(state, level, pos, context);
+		return state.getValue(BENCH) ? Shapes.or(glass, LabBenchBlock.shape(state.getValue(BASE))) : glass;
+	}
+
+	/** What is left where it stood once the glass is gone: its bench, or nothing. */
+	public static BlockState emptied(BlockState state) {
+		return state.getBlock() instanceof LabGlassBlock && state.getValue(BENCH)
+			? ModBlocks.LAB_BENCH.getDefaultState().setValue(LabBenchBlock.BASE, state.getValue(BASE))
+			: Blocks.AIR.defaultBlockState();
+	}
+
+	/**
+	 * Its item, holding what it holds ({@link LabGlassItem#keep}), as it comes away whole: what it would have dropped
+	 * loose as it went goes with the item instead.
+	 */
+	protected ItemStack whole(BlockState state, Level level, BlockPos pos) {
+		ItemStack item = new ItemStack(asItem());
+		if (level.getBlockEntity(pos) instanceof KeepsContents piece) {
+			CompoundTag kept = piece.kept();
+			if (kept != null)
+				LabGlassItem.keep(item, kept, state);
+			piece.goesWhole();
+		}
+		return item;
 	}
 
 	/** What it holds, to spill when it shatters. */
@@ -63,9 +140,54 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 		return List.of();
 	}
 
+	/** Right-clicked with nothing a piece uses: an empty hand lifts it out. */
+	@Override
+	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+		BlockHitResult hit) {
+		return lift(state, level, pos, player, hand);
+	}
+
 	/**
-	 * Its item, if its loot gives one, holds what it held ({@link LabGlassItem#keep}): broken by hand, wrenched or
-	 * drilled, a piece goes whole. Its loot table gives nothing for a cracked piece or one an explosion destroyed.
+	 * Lifts it out into the player's empty hand (Taran, 2026-11-30: "pick up flasks by right clicking with an empty
+	 * hand and the bench is left behind"), whole and holding what it holds; its bench, if it stands in one, stays. Only
+	 * the main hand, so a click with something in hand never lifts it into the other; never a cracked piece, about to
+	 * give way; and only where the player could break it.
+	 */
+	protected InteractionResult lift(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+		if (hand != InteractionHand.MAIN_HAND || !player.getItemInHand(hand).isEmpty() || player.isShiftKeyDown()
+			|| LabGlass.cracked(state) || !player.mayBuild())
+			return InteractionResult.PASS;
+		if (level.isClientSide)
+			return InteractionResult.SUCCESS;
+		BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(level, pos, state, player);
+		if (MinecraftForge.EVENT_BUS.post(event))
+			return InteractionResult.FAIL;
+		ItemStack item = whole(state, level, pos);
+		level.setBlock(pos, emptied(state), Block.UPDATE_ALL);
+		level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
+		player.setItemInHand(hand, item);
+		level.playSound(null, pos, SoundEvents.GLASS_HIT, SoundSource.PLAYERS, 0.5f, 1.3f);
+		return InteractionResult.SUCCESS;
+	}
+
+	/**
+	 * The glass breaks where it stands, with the sound and shards of glass breaking: the bench it stands in, if any,
+	 * stays.
+	 */
+	public static void breakGlass(Level level, BlockPos pos) {
+		BlockState state = level.getBlockState(pos);
+		if (!(state.getBlock() instanceof LabGlassBlock) || !state.getValue(BENCH)) {
+			level.destroyBlock(pos, false);
+			return;
+		}
+		level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
+		level.setBlock(pos, emptied(state), Block.UPDATE_ALL);
+		level.gameEvent(GameEvent.BLOCK_DESTROY, pos, GameEvent.Context.of(state));
+	}
+
+	/**
+	 * Its loot table gives its item only to Silk Touch, and never for a cracked piece, and a bench under it drops as a
+	 * bench. Its item, if it drops, holds what it held ({@link LabGlassItem#keep}).
 	 */
 	@Override
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
@@ -86,16 +208,59 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 	}
 
 	/**
-	 * A player breaking it in survival gets it whole, and the game takes the block away before it works out what it
-	 * drops: what it holds is kept for the item from here, so nothing it holds falls out loose as it goes.
+	 * Broken by a player: with Silk Touch it comes away whole, holding what it held; otherwise the glass shatters, what
+	 * it held spilling where it stood. In a bench, only the glass goes and the bench stays where it was, as it does when
+	 * the glass is lifted out.
 	 */
 	@Override
 	public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest,
 		FluidState fluid) {
-		if (willHarvest && !level.isClientSide && !LabGlass.cracked(state)
-			&& level.getBlockEntity(pos) instanceof KeepsContents piece && piece.kept() != null)
-			piece.goesWhole();
-		return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+		if (level.isClientSide)
+			return !state.getValue(BENCH) && super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+		boolean silk = willHarvest && !LabGlass.cracked(state)
+			&& EnchantmentHelper.hasSilkTouch(player.getMainHandItem());
+		List<FluidStack> spilled = new ArrayList<>();
+		if (!silk && !player.isCreative())
+			for (FluidStack held : held(level, pos))
+				spilled.add(held.copy());
+		if (!state.getValue(BENCH)) {
+			// what it holds goes into the item its loot table gives Silk Touch, so nothing it holds falls out loose
+			if (silk && level.getBlockEntity(pos) instanceof KeepsContents piece && piece.kept() != null)
+				piece.goesWhole();
+			boolean removed = super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+			if (removed && level instanceof ServerLevel server)
+				LabGlass.spill(server, pos, spilled);
+			return removed;
+		}
+		if (silk && !player.isCreative())
+			Block.popResource(level, pos, whole(state, level, pos));
+		breakGlass(level, pos);
+		if (level instanceof ServerLevel server)
+			LabGlass.spill(server, pos, spilled);
+		return false;
+	}
+
+	/**
+	 * A sneaking wrench lifts it out whole into the inventory, as an empty hand does, leaving its bench; a cracked piece
+	 * comes apart as Create's parts do, glass and all.
+	 */
+	@Override
+	public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+		Level level = context.getLevel();
+		BlockPos pos = context.getClickedPos();
+		Player player = context.getPlayer();
+		if (player == null || LabGlass.cracked(state))
+			return IWrenchable.super.onSneakWrenched(state, context);
+		if (!(level instanceof ServerLevel))
+			return InteractionResult.SUCCESS;
+		if (MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, player)))
+			return InteractionResult.SUCCESS;
+		ItemStack item = whole(state, level, pos);
+		level.setBlock(pos, emptied(state), Block.UPDATE_ALL);
+		if (!player.isCreative())
+			player.getInventory().placeItemBackInInventory(item);
+		IWrenchable.playRemoveSound(level, pos);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

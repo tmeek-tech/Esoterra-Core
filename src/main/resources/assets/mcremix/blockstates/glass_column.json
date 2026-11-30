@@ -1,10 +1,37 @@
 {
-  "variants": {
-    "cracked=false": {
-      "model": "mcremix:block/glass_column"
+  "multipart": [
+    {
+      "when": {
+        "cracked": "false"
+      },
+      "apply": {
+        "model": "mcremix:block/glass_column"
+      }
     },
-    "cracked=true": {
-      "model": "mcremix:block/glass_column_cracked"
+    {
+      "when": {
+        "cracked": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/glass_column_cracked"
+      }
+    },
+    {
+      "when": {
+        "bench": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/glass_column"
+      }
+    },
+    {
+      "when": {
+        "bench": "true",
+        "base": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/base"
+      }
     }
-  }
+  ]
 }
