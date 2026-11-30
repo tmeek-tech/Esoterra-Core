@@ -1,5 +1,7 @@
 package com.mcremix.decor;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -10,13 +12,25 @@ import org.patryk3211.powergrid.electricity.base.IDecoratedTerminal;
 import org.patryk3211.powergrid.electricity.base.TerminalBoundingBox;
 import org.patryk3211.powergrid.electricity.base.terminals.BlockStateTerminalCollection;
 
+import org.joml.Vector3f;
+
 import com.mcremix.registry.ModDecor;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
@@ -26,7 +40,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -35,7 +51,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * end cap ({@link ArgonTubeBlockEntity}). High voltage across it makes the gas glow violet. Set end to end along their
  * axis, tubes join into one line ({@link #JOINS_NEG}, {@link #JOINS_POS}): the caps where they meet shrink to a thin
  * collar, and each still has its terminals there, so a line is wired in series with short jumpers between tubes, as
- * real sign tubes are, or each tube fed on its own.
+ * real sign tubes are, or each tube fed on its own. It glows in its {@link #COLOUR}: violet, argon's own, until a
+ * Chimney Spider Spine from Exploration Remix is used on it, which lights its whole line in the spine's colour
+ * ({@link TubeColour}); a tube set on to the end of a line takes the line's colour.
  */
 public class ArgonTubeBlock extends ElectricBlock implements IBE<ArgonTubeBlockEntity> {
 	public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
@@ -43,6 +61,10 @@ public class ArgonTubeBlock extends ElectricBlock implements IBE<ArgonTubeBlockE
 	/** Whether another tube on the same axis carries the line on from its negative and positive end. */
 	public static final BooleanProperty JOINS_NEG = BooleanProperty.create("joins_neg"),
 		JOINS_POS = BooleanProperty.create("joins_pos");
+	/** The colour it glows. */
+	public static final EnumProperty<TubeColour> COLOUR = EnumProperty.create("colour", TubeColour.class);
+	/** The most tubes a spine colours each way along a line from the one it is used on. */
+	public static final int REACH = 256;
 	/** Power Grid's colours for the + and - terminals. */
 	private static final int RED = 16726843, BLUE = 3899647;
 	/** Filled as shapes are asked for, by the server and, in single player, the client at once (0.46.1). */
@@ -51,7 +73,7 @@ public class ArgonTubeBlock extends ElectricBlock implements IBE<ArgonTubeBlockE
 	public ArgonTubeBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(defaultBlockState().setValue(AXIS, Direction.Axis.Y).setValue(LIT, false)
-			.setValue(JOINS_NEG, false).setValue(JOINS_POS, false));
+			.setValue(JOINS_NEG, false).setValue(JOINS_POS, false).setValue(COLOUR, TubeColour.VIOLET));
 		setTerminalCollection(BlockStateTerminalCollection.builder(this)
 			.forAllStates(state -> terminals(state.getValue(AXIS)))
 			.withShapeMapper(state -> SHAPES.computeIfAbsent(state, ArgonTubeBlock::shape))
@@ -61,7 +83,7 @@ public class ArgonTubeBlock extends ElectricBlock implements IBE<ArgonTubeBlockE
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
-		builder.add(AXIS, LIT, JOINS_NEG, JOINS_POS);
+		builder.add(AXIS, LIT, JOINS_NEG, JOINS_POS, COLOUR);
 	}
 
 	/** A box laid along {@code axis}: {@code a0} to {@code a1} along it, {@code c0} to {@code c1} across it, in pixels. */
@@ -103,12 +125,89 @@ public class ArgonTubeBlock extends ElectricBlock implements IBE<ArgonTubeBlockE
 			.setValue(JOINS_POS, joins(state, level.getBlockState(pos.relative(neg.getOpposite()))));
 	}
 
-	/** It lies along the axis of the face it is set against, as a log does. */
+	/**
+	 * It lies along the axis of the face it is set against, as a log does, and set on to the end of a line it takes the
+	 * line's colour: the colour of the tube it joins at its negative end, or else at its positive end.
+	 */
 	@Nullable
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
 		BlockState state = defaultBlockState().setValue(AXIS, context.getClickedFace().getAxis());
-		return withJoins(state, context.getLevel(), context.getClickedPos());
+		BlockPos pos = context.getClickedPos();
+		state = withJoins(state, context.getLevel(), pos);
+		Direction neg = Direction.fromAxisAndDirection(state.getValue(AXIS), Direction.AxisDirection.NEGATIVE);
+		BlockState joined = state.getValue(JOINS_NEG) ? context.getLevel().getBlockState(pos.relative(neg))
+			: state.getValue(JOINS_POS) ? context.getLevel().getBlockState(pos.relative(neg.getOpposite())) : null;
+		return joined == null ? state : state.setValue(COLOUR, joined.getValue(COLOUR));
+	}
+
+	/**
+	 * A coloured Chimney Spider Spine used on a tube lights its whole line in its colour, and is used up (not in
+	 * creative). On a line already all that colour it does nothing, and the spine is kept.
+	 */
+	@Override
+	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+		BlockHitResult hit) {
+		ItemStack held = player.getItemInHand(hand);
+		TubeColour colour = TubeColour.ofSpine(held);
+		if (colour == null)
+			return super.use(state, level, pos, player, hand, hit);
+		List<BlockPos> line = line(level, pos);
+		if (line.stream().allMatch(at -> level.getBlockState(at).getValue(COLOUR) == colour))
+			return InteractionResult.PASS;
+		if (!level.isClientSide) {
+			colour(level, line, colour);
+			player.awardStat(Stats.ITEM_USED.get(held.getItem()));
+			if (!player.getAbilities().instabuild)
+				held.shrink(1);
+			level.playSound(null, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1, 1);
+			level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+		}
+		return InteractionResult.sidedSuccess(level.isClientSide);
+	}
+
+	/**
+	 * The tubes of the line through {@code pos}, it first: each tube joined on along its axis either way, up to
+	 * {@link #REACH} each way, and none in a chunk that is not loaded. Empty if no tube is at {@code pos}.
+	 */
+	public static List<BlockPos> line(Level level, BlockPos pos) {
+		List<BlockPos> line = new ArrayList<>();
+		BlockState state = level.getBlockState(pos);
+		if (!(state.getBlock() instanceof ArgonTubeBlock))
+			return line;
+		line.add(pos);
+		for (Direction.AxisDirection way : Direction.AxisDirection.values()) {
+			Direction step = Direction.fromAxisAndDirection(state.getValue(AXIS), way);
+			BlockPos at = pos;
+			for (int i = 0; i < REACH; i++) {
+				at = at.relative(step);
+				if (!level.isLoaded(at) || !joins(state, level.getBlockState(at)))
+					break;
+				line.add(at);
+			}
+		}
+		return line;
+	}
+
+	/**
+	 * Colours the tubes at {@code line} {@code colour}, each lit or dark as it was, with a puff of dust in that colour
+	 * at each that changes; how many change.
+	 */
+	public static int colour(Level level, List<BlockPos> line, TubeColour colour) {
+		Vector3f dust = new Vector3f((colour.rgb >> 16 & 255) / 255f, (colour.rgb >> 8 & 255) / 255f,
+			(colour.rgb & 255) / 255f);
+		int changed = 0;
+		for (BlockPos at : line) {
+			BlockState tube = level.getBlockState(at);
+			if (!(tube.getBlock() instanceof ArgonTubeBlock) || tube.getValue(COLOUR) == colour)
+				continue;
+			level.setBlock(at, tube.setValue(COLOUR, colour), Block.UPDATE_ALL);
+			if (level instanceof ServerLevel server)
+				server.sendParticles(new DustParticleOptions(dust, 1), at.getX() + 0.5, at.getY() + 0.5,
+					at.getZ() + 0.5, 4, 0.12, 0.3, 0.12, 0);
+			changed++;
+		}
+		return changed;
 	}
 
 	@Override

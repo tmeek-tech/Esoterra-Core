@@ -125,7 +125,8 @@ public class ModDecor {
 	public static final BlockEntry<ArgonTubeBlock> ARGON_TUBE = REGISTRATE
 		.block("argon_tube", ArgonTubeBlock::new)
 		.initialProperties(() -> Blocks.GLASS)
-		.properties(p -> p.mapColor(MapColor.COLOR_PURPLE).sound(SoundType.GLASS).strength(0.3f).noOcclusion()
+		.properties(p -> p.mapColor(state -> state.getValue(ArgonTubeBlock.COLOUR).map).sound(SoundType.GLASS)
+			.strength(0.3f).noOcclusion()
 			.lightLevel(state -> state.getValue(ArgonTubeBlock.LIT) ? 10 : 0))
 		.addLayer(() -> RenderType::translucent)
 		.simpleItem()

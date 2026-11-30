@@ -175,13 +175,23 @@ public class ArgonTubeBlockEntity extends ElectricBlockEntity implements IHaveGo
 		}
 	}
 
+	/** The colour it glows, as its block says. */
+	public TubeColour colour() {
+		BlockState state = getBlockState();
+		return state.hasProperty(ArgonTubeBlock.COLOUR) ? state.getValue(ArgonTubeBlock.COLOUR) : TubeColour.VIOLET;
+	}
+
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+		TubeColour colour = colour();
 		tooltip.add(line(Component.translatable("block.mcremix.argon_tube")));
+		tooltip.add(line(Component.translatable("mcremix.goggles.argon_tube.colour",
+			Component.translatable(colour.translationKey()).withStyle(s -> s.withColor(colour.rgb)))
+			.withStyle(ChatFormatting.GRAY)));
 		tooltip.add(line(Component.translatable("mcremix.goggles.argon_tube.volts", Math.round(volts))
 			.withStyle(ChatFormatting.GRAY)));
 		tooltip.add(line(lit ? Component.translatable("mcremix.goggles.argon_tube.lit", Math.round(amps * 1000))
-			.withStyle(ChatFormatting.LIGHT_PURPLE)
+			.withStyle(s -> s.withColor(colour.rgb))
 			: Component.translatable("mcremix.goggles.argon_tube.too_low", Math.round(STRIKE_VOLTS))
 				.withStyle(ChatFormatting.DARK_GRAY)));
 		return true;
