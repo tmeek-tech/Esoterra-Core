@@ -792,8 +792,10 @@ public class OreTests {
 	/**
 	 * Titanium has to be mined (Taran, 2026-11-30): basalt in any form, and sand, give nothing of titanium's by any
 	 * recipe of any mod, and the beaches' ilmenite sand is gone. The way from the overworld's seams to rutile is all
-	 * there: they lie in the deepslate under every biome, a flint pickaxe mines their ore into ilmenite, a crushing wheel
-	 * turns the ore into ilmenite and ilmenite into black sand, and an electromagnet sorts the sand into rutile.
+	 * there: in a world without Exploration Remix's deep layers they lie in the deepslate under every biome (with them,
+	 * in the Basalt Galleries' bottom two thirds: {@link #ilmeniteLiesOnlyInTheGalleriesBottomTwoThirds}), a flint
+	 * pickaxe mines their ore into ilmenite, a crushing wheel turns the ore into ilmenite and ilmenite into black sand,
+	 * and an electromagnet sorts the sand into rutile.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void titaniumComesOnlyFromMinedIlmenite(GameTestHelper h) {
@@ -817,7 +819,8 @@ public class OreTests {
 		h.assertFalse(ForgeRegistries.BLOCKS.containsKey(McRemix.asResource("ilmenite_sand")),
 			"the beaches' ilmenite sand should be gone");
 
-		// the seams lie in the overworld's deepslate under any biome, a body in about every other cell
+		// without the deep layers the seams lie in the overworld's deepslate under any biome, a body in about every
+		// other cell
 		Spec s = Formation.ILMENITE.spec;
 		h.assertTrue(s.biomes == null && s.mode == Mode.HEIGHT && s.vMin >= -64 && s.vMax <= 0
 			&& Mineral.ILMENITE.hosts.contains(Host.DEEPSLATE), "ilmenite seams should lie in the deepslate under every "
@@ -846,6 +849,70 @@ public class OreTests {
 			h.assertTrue(recipes.byKey(McRemix.asResource(step.id())).map(r -> r.getIngredients().get(0)
 				.test(new ItemStack(step.in())) && outputs(r, level).stream().anyMatch(o -> o.is(step.out())))
 				.orElse(false), "mcremix:" + step.id() + " should turn " + step.in() + " into " + step.out());
+		h.succeed();
+	}
+
+	/**
+	 * In a world that reaches Exploration Remix's Basalt Galleries, ilmenite lies in their bottom two thirds alone, y -689
+	 * and down (Taran, 2026-11-30: "keep Ilmenite from generating above the lower two thirds of the lower Basalt
+	 * Galleries"): the deepslate's seams are left out of such a world, the Galleries' seams are whole bodies under that
+	 * line, drawn no higher whatever their shape, and still in most cells, and nothing else makes ilmenite there. A world
+	 * as shallow as vanilla's (this one) keeps the deepslate's seams, so titanium can still be dug without the deep layers.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
+	public static void ilmeniteLiesOnlyInTheGalleriesBottomTwoThirds(GameTestHelper h) {
+		int ceiling = Formation.Galleries.ILMENITE_TOP, bottom = Formation.Galleries.BOTTOM, top = 319;
+		h.assertTrue(ceiling == -689 && Formation.Galleries.TOP == -641,
+			"the Galleries should be y -641 to -784 and their bottom two thirds end at -689, end at " + ceiling);
+		Level level = h.getLevel();
+		int minY = level.getMinBuildHeight(), maxY = level.getMaxBuildHeight() - 1;
+		h.assertTrue(OreBodies.drawnIn(Formation.ILMENITE.spec, minY, maxY),
+			"the deepslate's ilmenite seams should be drawn in a world as shallow as vanilla's");
+		h.assertFalse(OreBodies.drawnIn(Formation.ILMENITE.spec, bottom, top),
+			"the deepslate's ilmenite seams should be left out of a world that reaches the Galleries");
+		h.assertFalse(OreBodies.drawnIn(Formation.ILMENITE_DEEP.spec, minY, maxY),
+			"the Galleries' ilmenite should not be drawn in a world as shallow as vanilla's");
+		for (Formation other : List.of(Formation.MAGNETITE, Formation.COAL, Formation.GOLD_VEINS_DEEP,
+			Formation.NATIVE_COPPER_DEEP))
+			h.assertTrue(OreBodies.drawnIn(other.spec, bottom, top), other + " should still be drawn in a deep world");
+		h.assertFalse(OreBodies.vanillaOres().containsValue(Mineral.ILMENITE),
+			"no vanilla ore should be turned into ilmenite");
+
+		long seed = 0x5EED0F0AEL;
+		Body.Climate anywhere = (x, z) -> true;
+		int bodies = 0, cells = 0, ores = 0;
+		for (Formation formation : Formation.values()) {
+			Spec s = formation.spec;
+			if (s.mineral != Mineral.ILMENITE && s.accessory != Mineral.ILMENITE && s.halo != Mineral.ILMENITE
+				&& s.cap != Mineral.ILMENITE || !OreBodies.drawnIn(s, bottom, top))
+				continue;
+			h.assertTrue(formation == Formation.ILMENITE_DEEP,
+				formation + " should not put ilmenite in a world that reaches the Galleries");
+			h.assertTrue(s.mode == Mode.HEIGHT && s.ceiling == ceiling, formation + " should be drawn no higher than y "
+				+ ceiling + ", is drawn to " + s.ceiling);
+			for (int i = -8; i < 8; i++)
+				for (int k = -8; k < 8; k++)
+					for (int j = 0; j < s.stack; j++, cells++) {
+						Body body = Body.plan(formation, seed, i, j, k, anywhere);
+						if (body == null)
+							continue;
+						bodies++;
+						String which = formation + "'s body in cell " + i + ", " + j + ", " + k;
+						h.assertTrue(body.maxV <= ceiling, which + " should lie wholly at y " + ceiling
+							+ " or lower, reaches " + body.maxV);
+						int highest = OreBodies.highest(body, top);
+						h.assertTrue(highest <= ceiling, which + " is drawn up to y " + highest);
+						int step = Math.max(1, (body.maxX - body.minX) / 24);
+						for (int x = body.minX; x <= body.maxX; x += step)
+							for (int z = body.minZ; z <= body.maxZ; z += step)
+								for (int y = Math.max(body.minV, bottom); y <= highest; y++)
+									if (body.at(x, y, z, y, Body.NO_DEPTH) != Body.NONE)
+										ores++;
+					}
+		}
+		h.assertTrue(cells > 0 && bodies >= cells / 3, "the Galleries' ilmenite seams should be in most cells, are in "
+			+ bodies + " of " + cells);
+		h.assertTrue(ores > 0, "the Galleries' seams should hold ilmenite between y " + bottom + " and " + ceiling);
 		h.succeed();
 	}
 }
