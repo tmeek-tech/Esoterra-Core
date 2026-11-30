@@ -6205,3 +6205,91 @@ crushing of the ore, the crushing of ilmenite and the magnetising of black sand 
 the first run: with a test added, the tests sit elsewhere, its pipe came from another cell, and the first block of its
 box was cave air set into a section of only air (the flat test world's), which Minecraft keeps as plain air. Its caves
 now pass as either kind of air.
+
+## 83. The off-roader faster, bouncier and bottom heavy (0.53.3)
+
+Taran on 2026-11-30 at 04:12 UTC: "Can you make offroaders faster, fewer flat textures, make it more bouncy, and make it
+bottom heavy so that it doesn't get stuck on it's side." The last part is read as: left on its side, or its roof, it
+rolls back onto its wheels by itself. Built on 0.52.1, with main's 0.52.2, 0.53.0 and 0.53.1 merged in; 0.53.2 (titanium
+only from mining, section 82) touches nothing here.
+
+**Faster** (`CarSpec`). The engine is the same to 1,700 rpm, where it climbs and crawls, and above it peaks a third
+higher, 820 Nm at 3,200 rpm (620 from 1,700 to 2,600 before), holding more of it towards the redline. The gearbox
+shifts up later (at full throttle at 38, 64, 94 and 122 km/h, from 32, 55, 80 and 100), which keeps each gear near
+3,300 rpm, its strongest, and the governor holds it at 40 m/s (29.2 before). On the bench: 0 to 60 km/h in 3.1 s (4.7
+before), 0 to 100 in 7.6 s (12.0), and 140 km/h after 40 s on the flat (102). The server already took up to 50 m/s
+from a driver's game, so nothing there changed.
+
+**Bouncier.** Softer springs, 30 and 26 kN/m front and rear (39 and 34), and dampers cut to about a fifth of critical
+(bump 1,500 and rebound 2,400 N·s/m below the knee, from 3,400 and 5,500). Dropped 5 m on the bench it comes back up
+0.29 m over its resting height, sinks 0.20 under, comes back up 0.14 and settles (0.20, then 0.11 and still, before).
+The bump stops and the hard stop give back no more than they did: making them springier too threw it over on landings.
+
+**Bottom heavy.** `RigidBody` keeps its centre of mass apart from its body frame's origin (`massOffset`): `pos` stays
+the origin, which the entity's position, seats, model, collision box and the server's checks all use, while it moves
+and turns about the centre of mass, which `lever` measures every push from. `CarSpec.massY` puts the centre of mass
+0.55 m under the origin (the car's middle, where the centre of mass was), 0.85 m over flat ground at rest, below the
+frame rails, as if a heavy skid plate hung low between the wheels. It leans less: 1.4° at full lock at 15 m/s on the
+bench (3.0° before).
+
+**Rolling back onto its wheels** (`CarSim`). Lowering the centre of mass alone made a tipped car worse, not better: the
+physics sees each tyre as a ball on a spring under its hub, and on its side the balls sank into the ground and the
+springs threw it about. Four changes fix that and right it:
+
+- Tipped past 63° from level, its springs and anti-roll bars give way, fading out to none at 72° (`hold`): springs lying
+  that flat would only push it sideways.
+- Past 63°, its tyres meet the ground as solid wheels: 12 points round each tyre's outer rim and 12 round its inner,
+  staggered, join the body's box in `BodyCollision`, so it lies on its tyres' sides and doesn't sink into the ground.
+- A tyre tilted against the ground reaches down only as far as a tilted cylinder would (`tyreReach`), not its full
+  radius, so a car leaning on two wheels stands at the right height.
+- The keel (`righting`, `CarSpec.keel`): tipped more than 49° from level (in full by 63°), against the ground, slower
+  than 4 m/s and rolling over slower than 1.5 rad/s, it is turned back towards its wheels as hard as its own weight hung
+  2 m under its centre of mass would turn it. It turns about the level line across its tilt, so it rolls down over its
+  lower side; on its roof, over the side it leans to. A self-righting toy works so; no real car could carry the weight.
+  Over 4 m/s, or already rolling, it is left to crash as it would.
+
+On the bench, dropped from 1.6 m at any angle (on its side either way, at 60° to 150°, on its roof, on its nose or its
+tail) it is back on its wheels in 1.05 to 3.2 s and still, having rolled up to 7 m sideways from its roof. In the dev
+client, summoned 1.5 m up on its side and on its roof, it did the same. On every hill the bench climbs it still does as
+well or better: it tops every run of steps the old one topped, sooner, and one the old one didn't; on 40 random hills of
+one-block steps it tops all 40 from a standstill and from run-ups of 14.5 and 34.5 m, where 0.53.1's car topped 38, 38
+and 37 and was thrown over the top of 5; up a staircase one up per two it rises 20.9 blocks (20.6 before); and parked
+across staircases one up per two and one up per one it stays on its wheels.
+
+**Less flat textures** (`tools/gen_car_model.py`). Every surface varies texel to texel by a share of its own lightness,
+as vanilla's and Create's do, kept quiet (`surface`): brushed steel streaks along its length on the frame, axles,
+engine and the like; rubber, polished brass and copper, chrome and the rims are finely mottled; cloth is a faint twill;
+wood has its grain along the board. The tread's blocks are sunk between grooves with lit leading edges and a sipe cut
+across the shoulders'; the sidewalls are lighter by the rim and darker toward the shoulder, with a raised rib round them
+and two arcs of raised lettering; the frame rails and bumper carry rivets, and the copper drum and brass posts a ring of
+them near each end. The awning's cloth catches the light over four brass bows, new across under it from pole to pole
+and evenly between (also under a banner), and sags a little between them, its stripes' seams sewn along their edges.
+Measured as `texstats.py` in the scratch tools measures them, the awning varies as much as vanilla's white wool (0.054 of
+its lightness, from 0.037), the tread and the frame about half as much again as before, and nothing goes darker than
+three quarters of its surface.
+
+**Fixes found on the way.**
+- The dial's fuel gauge started 46 pixels right of the speed, so "139 km/h" ran into "Fuel"; it now starts clear of the
+  widest the speed shows (`CarClient.dial`).
+- A car's turn wasn't in the data it first went out with, so for a tick a game saw it facing south, and one whose
+  driver got in at once (a `/ride` right after a `/summon`, or a player loaded into a car) drove it from facing south.
+  `readAdditionalSaveData` sets it now.
+- Let go of every key slower than 0.6 m/s, it held itself still on its brakes; faster, it crept on in gear and sped up
+  to 9 km/h. A brake held to a stop turns to reverse under 1 m/s, so letting go of it as the car stopped could leave it
+  between the two and creeping off; the bench found the old car did the same. It holds below 1.5 m/s now (`HOLD_SPEED`).
+  `itDrivesStraightAndBrakesToAStop` caught it, failing on the first run of these tests.
+
+**Tests** (`CarTests`). `droppedOnItsSideItRollsBackOntoItsWheels` and `droppedOnItsRoofItRollsBackOntoItsWheels` lift
+a car 1.6 m and turn it 90° or 180° about its length, and pass once it has lain over, then stands upright with all four
+wheels on the ground and is still.
+
+**Checked in game.** In a dev client: the look before and after, from the front and from above, and the awning's bows
+from under it; cars summoned 1.5 m up on their side and on their roof rolling back onto their wheels, and one dropped
+3.5 m bouncing; driven flat out on a straight, 40 km/h at 2 s, 99 at 8, 137 at 18 and 139 from 20 s on, with the dial
+showing three figures clear of the fuel gauge; and a car summoned facing north and got into at once, which stays facing
+north.
+
+Known gaps: on its side against a wall two blocks high it can end propped at about 54° on two wheels, where the keel
+can't lift it over the wall's top (it drives off); on a staircase too steep to climb (one up per one along) it can slew
+across it and lean to 47° before it comes back down on its wheels; righting from its roof carries it up to 7 m
+sideways, into whatever is there. The width card and the rims question are still open.

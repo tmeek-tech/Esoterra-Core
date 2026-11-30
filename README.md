@@ -509,9 +509,10 @@ and up to four of Create's seats; a wrench takes them off again. The body is a r
 brass and andesite casing under a striped awning: dye paints the awning, or a banner laid over it puts its own pattern
 there. It runs on diesel or kerosene poured in by the bucket, and has an 18-slot boot. The front left seat drives: the
 movement keys drive and steer, jump is the handbrake, and five gears change themselves. It's simulated as a real car
-is: 2,400 kg on four springs with 40 cm of travel, tyres that grip and slide, a 620 Nm diesel through a torque
-converter and four-wheel drive. It rolls up blocky hills a wheel at a time, leans and can tip, slides on ice, and
-stalls in deep water; 0 to 60 km/h takes 4.7 seconds, and it tops out at about 100. A hard crash hurts its riders and
+is: 2,400 kg on four springs with 40 cm of travel that bounce it two or three times after a jump, tyres that grip and
+slide, an 820 Nm diesel through a torque converter and four-wheel drive. It rolls up blocky hills a wheel at a time,
+leans and can tip, slides on ice, and stalls in deep water; 0 to 60 km/h takes 3.1 seconds, and it tops out at about
+140. It's bottom heavy: left on its side or its roof, it rolls back onto its wheels. A hard crash hurts its riders and
 a mob it hits, but never breaks the car. Its tyres are rubber from jungle trees: a **Tree Tap** on a living jungle
 trunk drips latex into a basin below, vinegar sets it into raw rubber, and sulfur and heat cure it.
 
