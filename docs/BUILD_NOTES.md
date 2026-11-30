@@ -6788,3 +6788,36 @@ Pictures in `builds/screenshots/0.56.0`.
 
 Known gaps: the flask doesn't scoop from or pour into the world, by design; a flask used on another mod's block that
 handles fluid items in its own way follows that block's rules. The bench-block card is still open.
+
+## 91. White lines round lab glass (0.56.1)
+
+Taran asked on 2026-11-30 at 14:41 UTC: "Can you add white lines around glassware to highlight its shape?" Since 0.51.0
+lab glass has been nearly clear (its body lets through 93% of the light), which shows what is in it, but a piece's shape
+hardly showed: a face that names no UV shows the part of the texture its place on the block covers, so the bright line
+round the texture's edge reached only faces lying on the block's own edges, and most of a flask's faces showed none.
+
+**The lines** (`lab_glass_texture`, `glass_frames` in `tools/gen_assets.py`). The texture is now clear glass inside a
+white line a pixel wide round all four edges (alpha 150 along the top and left, 115 along the bottom and right; the
+body as before, alpha 18), with no streaks. `glass_frames` runs on each piece's elements after `drop_hidden_faces`, and
+on the hand flask's (`gen_flasks.model`). It takes the glass faces lying in each plane together, less what other boxes
+cover there, cuts what is left into a grid at every edge, and runs the cells together into pieces, each a flat element
+with one face. Each piece's UV is chosen edge by edge: an edge that is an edge of the glass takes the texture's line
+there (its first column or row, or its last), an edge that runs on into more glass takes the texture's middle, and a
+piece with a line at both ends, or too wide for the texture, is halved until each part fits (`frame_spans`). So every
+edge of a piece's shape has one white line a pixel wide on the face beside it, however big the face, and the seams
+between the boxes a piece is built from have none. A box standing on a face (the neck on a flask's shoulder, the cork
+on the flask) has the face cut away under it with no line round the hole, as its own sides draw the crease; where glass
+runs into glass (the cow receiver's arms into its hub, the glass column through its collars) the smaller box draws the
+line where they meet, so the column reads as one tube; what is not glass (the stand's iron, the coil, the thermometer,
+the stopper) covers glass without drawing round it. The one turned box, the condenser leaning off a still head, is
+lined on its own. The pieces are unshaded (`shade: false`), so the lines are white on every side, as a highlight is,
+rather than grey on the shaded sides. Cracked glass keeps its cracks where a face can show them: they run in from each
+corner of the texture and out from its middle, since a face shows only those parts of it. The lab models went from 3
+to 10 elements to between 28 (the hot tube) and 239 (the cow receiver), and the flask's from 4 to 65; every glass
+element is now one flat face. No Java changed.
+
+**Checked** with `tools/gen_assets.py` run twice (the second run changed nothing), the GameTests (668 of 668 plain, 675
+of 675 with companions, 668 of 668 with FTB Quests), and in a dev client: each of the nine pieces shot alone from the
+same camera with 0.56.0's assets and with these, the hotbar's icons, three cracked pieces, and the still in Ponder's
+"Distilling in the glass lab" scene before and after. The lines land on the glass's edges in every piece, necks, arms
+and collars included. Pictures in `builds/screenshots/0.56.1`.

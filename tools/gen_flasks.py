@@ -34,7 +34,7 @@ def run(gen):
 
 def textures():
     """A cork: vanilla's packed mud, which has cork's fine grain, in cork's light tan, its marks let down a little. The
-    glass: the lab's, each pixel a little less clear (alpha + 28), its streaks where they were."""
+    glass: the lab's, each pixel a little less clear (alpha + 28), its white lines where they were."""
     mud = C.jar_png(C.MC, 'assets/minecraft/textures/block/packed_mud.png')
     G.save_png(C.restyle(mud, (0xB8, 0x8E, 0x62), contrast=0.7), G.asset('textures', 'item', 'flask_cork.png'))
     glass = Image.open(G.asset('textures', 'block', 'lab_glass.png')).convert('RGBA')
@@ -51,7 +51,9 @@ def model():
         return G.lab_box(list(b[:3]), list(b[3:]), tex)
     neck = at(NECK, '#glass')
     del neck['faces']['up']  # under the cork, which would fight it for the same plane
-    elements = G.drop_hidden_faces([at(BODY, '#glass'), at(SHOULDER, '#glass'), neck, at(CORK, '#cork')])
+    # white lines along the bottle's edges, as the lab's glass has (glass_frames)
+    elements = G.glass_frames(G.drop_hidden_faces([at(BODY, '#glass'), at(SHOULDER, '#glass'), neck,
+                                                   at(CORK, '#cork')]))
     G.write_json(G.asset('models', 'item', 'flask.json'), {
         'textures': {'glass': 'mcremix:item/flask_glass', 'cork': 'mcremix:item/flask_cork',
                      'particle': 'mcremix:item/flask_glass'},
