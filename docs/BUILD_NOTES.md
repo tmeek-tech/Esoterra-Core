@@ -5940,3 +5940,63 @@ in the hotbar; and the build Ponder scene painting the awning green, then laying
 Known gaps: the awning stands above the car's hitbox (its top is 1.56 m over the car's middle, the hitbox 1.43 m), so
 a click meant for the awning lands on the hitbox's top, still nearest the banner. The width card and the rims question
 are still open.
+
+## 79. Taran's marked textures redrawn (0.52.2)
+
+Taran marked 168 textures on the texture picker page and asked: "Can you change the textures I marked and see if you
+can make them look better?" No pick carried a note, so each was redrawn to sit with vanilla 1.20 and Create: 138 rust
+stages, six metal blocks, the creosote wood, black sand, ilmenite sand's four looks and 16 items. Only `tools/` and
+PNGs changed; no code.
+
+**Rust in patches.** Exposed and weathered iron and exposed steel were drawn with rust scattered pixel by pixel, which
+read as salt and pepper. They are now drawn clean and rusted afterwards by `rust_patches()` in `gen_assets.py`, with
+each stage's look in `RUST_PATCHES`: value noise a few pixels across (cells of 4 and 2 pixels, wrapping so a tiling
+texture joins up), nudged toward crevices and edges on exposed metal, where water sits, and away from them on weathered
+iron, whose patches are the bare metal showing through; cut at a share of the metal (16% on exposed iron and steel, 28%
+on weathered iron), strong in a patch's middle (0.8) and soft at its rim (0.45), with lone pixels dropped and one-pixel
+gaps filled. Each pixel takes the patch colour at its own place along the stage's palette, scaled to its own lightness,
+so the drawing under a patch stays. Across the 138 the share of lone pixels fell from 6.6% to 2.4%. The patches run on
+the casings, gearboxes, clutches, gearshifts, chain drives, brackets, shafts, cogs, pipes, pumps, tanks and electric
+pumps (`casing_texture`, `material_texture`, `bracket_texture`, `recolour`), on Create's machines recoloured in each
+stage (`machine_texture` now recolours from the clean casing, then rusts only the parts it recoloured), and on the
+exposed steel decor (`gen_decor.rusty`). Rusted iron keeps its specks, which Taran left unmarked, except its large
+cogwheel, which Taran marked: it takes patches of brighter rust (`rusted_iron_large_cogwheel`). 30 textures Taran
+didn't mark share these stages (the boiler gauges, chain drives and exposed steel catwalks, and the mechanical arm,
+drill top, press bottom, millstone and piston insides in each machine stage), so they changed too and a block's faces
+still match.
+
+**Drawn from vanilla's own.** The rest start from a vanilla, Create or Power Grid texture of the same kind, moved to the
+material's colour by `gen_colours.restyle`: in OKLab it shifts the texture's mean colour to the target and keeps each
+pixel's offset from it, lightness scaled by a contrast and colour by a chroma factor (`gen_colours.texture` reads
+`minecraft:`, `create:` and `powergrid:` textures from the Gradle cache).
+- Metal blocks (`METAL_BLOCK_DRAWINGS`, `metal_block_texture`): steel from the iron block at 0.8 contrast, aluminium from
+  the gold block, tin from the copper block, bronze from cut copper, lead from the netherite block with its colour cut to
+  a fifth, titanium from Create's brass block at 0.85 contrast.
+- Creosote (`gen_decor.creosote_textures`): the log, planks and log top are stripped spruce log, spruce planks and
+  stripped spruce log top in creosote brown (`CREOSOTE`), the end's heart a little lighter (`HEART`).
+- Black sand (`black_sand_texture`): sand at 1.3 contrast in near-black grey, with grains of magnetite (3%) and rutile
+  (1.5%). Ilmenite sand (`gen_ores.ilmenite_sand_texture`): sand with dark grains laid in wavy bands, as placer sand
+  is, each look's bands shifted.
+- Items (`gen_ores.ITEM_DRAWINGS`, `drawn_item`): bog iron from raw iron, hematite from raw gold with its lower part
+  red, pyrite from Create's raw zinc, galena from prismarine crystals (its cubes), cassiterite from flint, ilmenite from
+  lapis lazuli, sphalerite from Create's rose quartz, gold quartz from quartz with gold flecks, copper matte from
+  charcoal, chalcopyrite from raw copper with blue tarnish. The red mud brick, cementation pack and paraffin wax are the
+  brick restyled, the pack with a seam of coke and iron (copper and tin for the bronze mix); solder wire is Power Grid's
+  copper coil in solder grey; the PVC pipe is drawn as a diagonal length of white pipe with a socket and an open end.
+
+Measured as Taran's texture rules ask, beside vanilla (the darkest 2% of pixels as a share of the mean lightness, then
+the spread as sd over mean): creosote planks 0.61 and 0.21, dark oak planks 0.61 and 0.22; ilmenite sand 0.63 and 0.14
+(was 0.22 and 0.35); black sand 0.67 and 0.20 (was 0.43 and 0.57); titanium 0.42 and 0.25, Create's brass block 0.39
+and 0.26.
+
+**Tests.** No code changed, so the tests are 0.52.1's: 614 of 614 plain, 621 of 621 with companions and 614 of 614 with
+FTB Quests.
+
+**Checked in game.** In a dev client: the six metal blocks beside the iron, gold, copper, cut copper, netherite and
+Create brass blocks; creosote log, end and planks beside dark oak planks and stripped spruce; black sand and ilmenite
+sand beside sand; gearboxes and mechanical presses in each rust stage of iron and steel; and the 16 items in item frames
+beside raw iron, brick, raw gold, raw copper, Create's raw zinc and quartz.
+
+Known gaps: rusted iron keeps its specks, but for the large cogwheel; the mineral items Taran didn't mark (magnetite,
+malachite, native copper, zinc calcine and litharge) are still drawn the old way, so beside the redrawn ones they can
+look flatter.

@@ -167,30 +167,14 @@ def outline(img, shape, colour):
 
 def solder_wire_texture():
     """
-    Solder wire wound on a wooden reel, seen from the front: the reel's two rims above and below, the turns of wire
-    between them lit and shadowed row by row as round wire is, and the loose end trailing off to the bottom right.
+    Solder wire wound on a wooden reel: Power Grid's copper coil, as its other wire comes, with the wire in solder's
+    grey and the reel as it is (0.52.2: Taran marked the old one, a flat front view).
     """
-    shades, wood = SHADES['solder'], gen_early.WOOD
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    shape = set()
-
-    def put(x, y, colour):
-        img.putpixel((x, y), colour + (255,))
-        shape.add((x, y))
-
-    for y in (2, 3, 12, 13):
-        for x in range(3, 13):
-            lit = y in (2, 12)
-            put(x, y, wood['l'] if lit and x < 11 else wood['w'] if lit else wood['h'])
-    for y in range(4, 12):
-        for x in range(4, 12):
-            shade = (7, 5, 6, 4)[y % 4] if y % 2 == 0 else (5, 3)[(y // 2) % 2]
-            shade += 1 if x == 4 else -2 if x == 11 else 0
-            put(x, y, shades[max(2, min(8, shade))])
-    for x, y in ((12, 10), (13, 11), (13, 12), (14, 13), (14, 14)):
-        put(x, y, shades[6 if y % 2 else 4])
-    outline(img, shape, G.mix(wood['o'], shades[1], 0.4))
-    return img
+    import gen_colours as C
+    coil = C.texture('powergrid:item/copper_coil')
+    px = coil.load()
+    copper = lambda x, y: px[x, y][3] and px[x, y][1] < 0.65 * px[x, y][0]
+    return C.restyle(coil, SHADES['solder'][4], mask=copper, chroma=0.3)
 
 
 # lead grey for Create's eight shades of copper (gen_assets.COPPER_RAMP), darkest first, one for one: the lead-acid
@@ -273,9 +257,9 @@ def textures():
             item_png(G.create_item_texture(shape, SHADES[metal]), f'{metal}_{shape}')
     item_png(G.create_item_texture('ingot', SHADES['solder']), 'solder_bar')
     item_png(solder_wire_texture(), 'solder_wire')
-    item_png(G.cementation_pack_texture(4522, coke=COPPER, iron=TIN), 'bronze_mix')
-    for n, metal in enumerate(METALS):
-        D.png(G.metal_block_texture(metal, 4530 + n), f'{metal}_block')
+    item_png(G.cementation_pack_texture(coke=COPPER, iron=TIN), 'bronze_mix')
+    for metal in METALS:
+        D.png(G.metal_block_texture(metal), f'{metal}_block')
     for name in SPRITES:
         item_png(sprite(name), name)
     for face, theirs in FACES.items():

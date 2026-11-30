@@ -105,6 +105,8 @@ FORGE = gradle_jar(f'Forge {FORGE_VERSION}', f'modules-2/files-2.1/net.minecraft
                    f'**/forge-{MC_VERSION}-{FORGE_VERSION}-universal.jar')
 CREATE = gradle_jar(f'Create {CREATE_VERSION}', f'modules-2/files-2.1/com.simibubi.create/create-{MC_VERSION}/'
                     f'{CREATE_VERSION}*/**/create-{MC_VERSION}-{CREATE_VERSION}*-slim.jar')
+# Power Grid, which the mod needs, so its jar is always there once the mod has compiled
+POWERGRID = gradle_jar('Power Grid', 'modules-2/files-2.1/maven.modrinth/power-grid/**/power-grid-*.jar')
 
 
 def jar_names(jar, prefix):
@@ -232,6 +234,35 @@ def recolour(img, src, colour, mask=None):
         o = labs[i]
         lab = (tm[0] + (o[0] - sm[0]), tm[1] + (o[1] - sm[1]) * k, tm[2] + (o[2] - sm[2]) * k)
         pix[i % w, i // w] = from_oklab(lab) + (data[i][3],)
+    return out
+
+
+def texture(name):
+    """A texture of vanilla's, Create's or Power Grid's, by its id: 'minecraft:block/sand' and so on."""
+    ns, path = name.split(':')
+    jar = {'minecraft': MC, 'create': CREATE, 'powergrid': POWERGRID}[ns]
+    return jar_png(jar, f'assets/{ns}/textures/{path}.png')
+
+
+def restyle(img, colour, contrast=1.0, chroma=None, mask=None, floor=0.0):
+    """img's drawing in another colour, in OKLab: the mean of its pixels (those mask(x, y) takes, if given) moves to
+    `colour`, and each pixel keeps its offset from that mean, its lightness times `contrast` and its hue scaled to the
+    new colour's chroma (or by `chroma`), so the drawing and its shading stay as they were. No pixel goes darker than
+    lightness `floor`."""
+    out = img.copy()
+    px = out.load()
+    w, h = out.size
+    pts = [(x, y) for y in range(h) for x in range(w) if px[x, y][3] and (mask is None or mask(x, y))]
+    if not pts:
+        return out
+    labs = {p: oklab(px[p]) for p in pts}
+    sm = tuple(sum(v[k] for v in labs.values()) / len(labs) for k in range(3))
+    td = oklab(colour)
+    k = chroma if chroma is not None else min(math.hypot(td[1], td[2]) / (math.hypot(sm[1], sm[2]) or 1e-6), 1.5)
+    for p in pts:
+        o = labs[p]
+        lab = (max(floor, td[0] + (o[0] - sm[0]) * contrast), td[1] + (o[1] - sm[1]) * k, td[2] + (o[2] - sm[2]) * k)
+        px[p] = from_oklab(lab) + (px[p][3],)
     return out
 
 
