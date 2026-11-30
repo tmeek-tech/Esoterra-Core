@@ -40,10 +40,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.ToolActions;
 
 /**
- * A hot blast stove's blocks (0.53.0): the parts of one stove, built block by block round its item since 0.63.0
- * ({@link HotBlastStove#BLUEPRINT}); taking one away turns the rest back into what they were built from, as a blast
- * furnace's sections do. Each layer's north-west part draws it; every part has the same
- * block entity, which hands on to the core in the plinth whatever is asked of it ({@link HotBlastStoveBlockEntity}).
+ * A hot blast stove's blocks (0.53.0): the parts of one stove, built block by block since 0.63.0, from bricks, steel
+ * casing and a steel pipe since 0.70.0 ({@link HotBlastStove#BLUEPRINT}); taking one away turns the rest back into what
+ * they were built from, as a blast furnace's sections do. Each layer's north-west part draws it; every part has the
+ * same block entity, which hands on to the core in the plinth whatever is asked of it ({@link HotBlastStoveBlockEntity}).
  * Flint and steel or a fire charge lights it, a shovel puts it out.
  */
 public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockEntity>, IWrenchable {
@@ -121,7 +121,7 @@ public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockE
 		IBE.onRemove(state, level, pos, newState);
 	}
 
-	/** What was built into its place: its item, a brick, a steel casing, or nothing for its cone. */
+	/** What was built into its place: a steel pipe, a brick, a steel casing, or nothing for its cone. */
 	@Override
 	@SuppressWarnings("deprecation")
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
@@ -136,7 +136,7 @@ public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockE
 	@Override
 	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
 		Player player) {
-		return HotBlastStove.BLUEPRINT.item();
+		return HotBlastStove.BLUEPRINT.pick(state);
 	}
 
 	/** Every part of a stove holds on to the rest, so a contraption that takes one takes the stove. */

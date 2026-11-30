@@ -1,7 +1,8 @@
 """
 The Arc Furnace as a multiblock (0.49.0, Taran's ask of 2026-11-29: "Can you make the arc furnace a cool,
-industrial-looking multiblock?"). gen_assets.py calls run() last, passing itself; this file owns the furnace's
-textures, models, blockstates, loot, recipe and Ponder schematic, and adds to the lang and tag files written before it.
+industrial-looking multiblock?"), formed since 0.70.0 from the blocks it is built of (ArcFurnaceLayout.BLUEPRINT), so it
+has no recipe or loot. gen_assets.py calls run() last, passing itself; this file owns the furnace's textures, models,
+blockstates and Ponder schematic, and adds to the lang and tag files written before it.
 
 The furnace is three blocks across and four tall, drawn here facing north with its spout to the north, in pixels from
 its lowest north-west corner, to the same numbers as ArcFurnaceLayout.java:
@@ -71,7 +72,6 @@ def run(gen):
     textures()
     models()
     blockstates()
-    data()
     ponder()
     tags()
     lang()
@@ -128,7 +128,7 @@ def deck_top():
             return shade(IRON, 8)
         if (px, py) in ((4, 4), (13, 4), (4, 13), (13, 13)):
             return shade(IRON, 3)
-        return shade(IRON, 5 if px > 1 and py > 1 else 6)
+        return shade(IRON, 6 if px == 1 or py == 1 else 5 if px + py < 22 else 4)
     return painted(48, 48, at)
 
 
@@ -152,17 +152,30 @@ def steel(pal=IRON, base=5):
     return painted(16, 16, at)
 
 
+def sheen(x):
+    """How much lighter a column of a flat is (the flat's design centred across columns 8 to 23 of its texture), lit
+    from the left as the light comes: its left edge catching the light, its left half lighter, its right half falling
+    away into shadow at its right edge, as Create shades its fluid tank's faces (0.70.0, Taran: "Can you draw some
+    better shading on the arc furnace textures?")."""
+    if x <= 8:
+        return 1
+    if x >= 23:
+        return -2
+    return 1 if x <= 13 else 0 if x <= 18 else -1
+
+
 def vessel_steel():
     """
     The vessel's steel, in the rows its sides share (SIDE_TOP): its three bands, each lit along its top and shadowed
-    along its foot with a rivet every five pixels, and its lower shell between them, plain plate. Each flat is shaded
-    as Create shades its fluid tank's faces (STAVE), dark at its edges, so the shell reads round.
+    along its foot with a rivet every five pixels, and its lower shell between them, plain plate a shade lighter under
+    the band over it. Each flat is lit from its left and falls into shadow at its right (sheen), so the shell reads
+    round.
     """
     bands = [TOP_BAND, MID_BAND, BOTTOM_BAND]
 
     def at(x, y):
         h = SIDE_TOP - y - 0.5
-        dark = (R.stave(x) - 5) // 2
+        dark = sheen(x)
         for lo, hi in bands:
             if lo <= h < hi:
                 row = int(hi - 0.5 - h)
@@ -176,36 +189,43 @@ def vessel_steel():
                 if (x - 2) % 5 == 0 and tall > 2:
                     return shade(STEEL, 2)
                 return shade(STEEL, 4 + dark)
-        return shade(STEEL, 3 + dark + (1 if (x + 2) % 9 == 0 else 0))
+        under_band = LOWER_SHELL[1] - h < 2
+        return shade(STEEL, 3 + dark + (1 if under_band else 0))
     return painted(32, 32, at)
 
 
 def vessel_panel(stage):
     """
-    The vessel's water-cooled copper, in the rows its sides share: the panels are rows of tube, three pixels each, lit
-    along the top, mid down the middle and in shadow underneath, shaded round each flat as the steel is; the roof's
+    The vessel's water-cooled copper, in the rows its sides share: the panels are rows of tube, four pixels each: each
+    tube's top catching the light, round through its middle and in shadow along the joint under it, the light strongest
+    at each flat's left and falling away to its right (sheen), so the tubes and the shell both read round. The roof's
     edge over them is copper too.
     """
     def at(x, y):
         h = SIDE_TOP - y - 0.5
-        dark = (R.stave(x) - 5) // 2
+        dark = sheen(x)
         if ROOF[0] <= h < ROOF[1]:
             return copper_shade(stage, (6 if h > ROOF[0] + 1 else 3) + dark)
-        row = int(PANELS[1] - 0.5 - h) % 3
-        return copper_shade(stage, (6, 4, 2)[row] + dark)
+        row = int(PANELS[1] - 0.5 - h) % 4
+        return copper_shade(stage, (6, 5, 4, 2)[row] + dark)
     return painted(32, 32, at)
 
 
 def octagon_ring_shades(depth, lit, rings):
-    """Copper tubes laid in rings round an octagon, three pixels a ring, lit on the side the light comes from."""
-    row = int(depth) % 3
-    return (6, 4, 2)[row] + (1 if lit > 0.3 and row == 0 else 0)
+    """
+    Copper tubes laid in rings round an octagon, four pixels a ring, from its edge in: each tube round, so on the side
+    of the roof towards the light (lit, the nearest edge's) its outer half catches it and its inner half is in shadow,
+    and on the far side the other way about; the joint between tubes in shadow.
+    """
+    row = int(depth) % 4
+    towards = 1 if lit > 0.3 else -1 if lit < -0.3 else 0
+    return (5 + 2 * towards if towards > 0 else 5 + towards, 5, 4 - towards, 2)[row]
 
 
 def vessel_roof(stage):
     """The roof, 36 across: rings of water-cooled copper tube round the middle, where the delta sits."""
     img = R.sheet(64)
-    R.octagon_mask(img, 36, lambda x, y, depth, lit: copper_shade(stage, octagon_ring_shades(depth, lit, 3)))
+    R.octagon_mask(img, 36, lambda x, y, depth, lit: copper_shade(stage, octagon_ring_shades(depth, lit, 4)))
     return img
 
 
@@ -217,8 +237,13 @@ def band_top():
 
 
 def refractory(w=16, h=16):
-    """Pale refractory, cast whole: a little lighter at the top of every face, nothing more."""
-    return painted(w, h, lambda x, y: shade(REFRACTORY, 3 if y else 4))
+    """Pale refractory, cast whole: a little lighter at the top of every face and a shade down towards its foot, with a
+    few pits and flecks in it as cast refractory has."""
+    def at(x, y):
+        v = 4 if y == 0 else 3 if y < 12 else 2
+        k = (x * 7 + y * 13) % 29
+        return shade(REFRACTORY, v - 1 if k == 0 else v + 1 if k == 11 else v)
+    return painted(w, h, at)
 
 
 def delta_top():
@@ -233,9 +258,10 @@ def delta_top():
         for px, py in ports:
             dx, dy = x + 0.5 - px, y + 0.5 - py
             if abs(dx) < 3 and abs(dy) < 3:
-                return R.mix((0, 0, 0), shade(REFRACTORY, 1), 0.55)
+                # the hole, darkest under its collar's top and left, where it goes down out of the light
+                return R.mix((0, 0, 0), shade(REFRACTORY, 1), 0.5 if dy < -2 or dx < -2 else 0.6)
             if abs(dx) < 4 and abs(dy) < 4:
-                return shade(IRON, 7 if dy < 0 or dx < 0 else 4)
+                return shade(IRON, 8 if dy < -3 or dx < -3 else 4 if dy > 3 or dx > 3 else 6)
         edge = y in (3,) or x in (1,)
         return shade(REFRACTORY, 4 if edge else 3)
     return painted(32, 16, at)
@@ -290,22 +316,29 @@ def melt():
     return painted(16, 16, lambda x, y: GLOW[5 if x % 4 in (1, 2) else 4 if x % 4 == 0 else 3])
 
 
+# a graphite electrode across its face (ArcFurnaceRenderer maps its six pixels to columns 5 to 10): lit left of its
+# middle, round into shadow at its right
+ELECTRODE_ROUND = {5: 3, 6: 5, 7: 4, 8: 3, 9: 2, 10: 1}
+
+
 def electrode():
     """
-    A graphite electrode's side: mid grey with a faint grain along it, and at the top of every sixteen pixels the joint
-    where one length screws into the next, a darker line with a lit one under it.
+    A graphite electrode's side: shaded round across it, a faint grain along it, and at the top of every sixteen
+    pixels the joint where one length screws into the next, a darker line with a lit one under it.
     """
     def at(x, y):
+        v = ELECTRODE_ROUND.get(x, 2)
         if y == 0:
-            return shade(GRAPHITE, 1)
+            return shade(GRAPHITE, v - 2)
         if y == 1:
-            return shade(GRAPHITE, 4)
-        return shade(GRAPHITE, 3 if x in (6, 9) else 2)
+            return shade(GRAPHITE, v + 1)
+        return shade(GRAPHITE, v + (1 if x == 6 and y % 5 == 2 else 0))
     return painted(16, 16, at)
 
 
 def electrode_top():
-    """An electrode's top: its threaded socket, a ring round a darker middle, where the next length screws in."""
+    """An electrode's top: its threaded socket, a ring round a darker middle, where the next length screws in; its
+    rim lit round its north-west and in shadow round its south-east."""
     def at(x, y):
         dx, dy = x + 0.5 - 8, y + 0.5 - 8
         r = max(abs(dx), abs(dy))
@@ -313,63 +346,78 @@ def electrode_top():
             return shade(GRAPHITE, 0)
         if r < 2:
             return shade(GRAPHITE, 1)
-        return shade(GRAPHITE, 4 if dx + dy < 0 and r > 2.5 else 3)
+        if r > 2.5:
+            return shade(GRAPHITE, 4 if dx + dy < 0 else 2)
+        return shade(GRAPHITE, 3)
     return painted(16, 16, at)
 
 
 def clamp_side(stage):
-    """A clamp's side, eight across in the middle of the texture: water-cooled copper, as a real furnace's electrode
-    holders are, lit along its top, with the seam between its two halves."""
+    """A clamp's side, eight across in the middle of the texture (columns and rows 4 to 11): water-cooled copper, as a
+    real furnace's electrode holders are, lit along its top and left and in shadow along its foot and right, with the
+    seam between its two halves, a dark line with a lit one under it."""
     def at(x, y):
-        if y == 4:
-            return copper_shade(stage, 6)
-        if y == 7:
-            return copper_shade(stage, 3)
-        if y == 11:
-            return copper_shade(stage, 2)
-        return copper_shade(stage, 4)
+        v = 6 if y == 4 else 3 if y == 7 else 5 if y == 8 else 2 if y == 11 else 4
+        return copper_shade(stage, v + (1 if x == 4 and y not in (7, 11) else -1 if x == 11 else 0))
     return painted(16, 16, at)
 
 
 def clamp_top(stage):
-    """A clamp's top, eight across: a copper ring, lit round its north and west, round the six across hole the
-    electrode goes down through."""
+    """A clamp's top, eight across: a copper ring round the six across hole the electrode goes down through, lit round
+    its north and west and in shadow round its south and east, the hole in its own shadow along its north and west."""
     def at(x, y):
         dx, dy = x + 0.5 - 8, y + 0.5 - 8
         if abs(dx) < 3 and abs(dy) < 3:
-            return copper_shade(stage, 0)
-        return copper_shade(stage, 6 if dx < -3 or dy < -3 else 4)
+            return copper_shade(stage, 0 if dx < -2 or dy < -2 else 1)
+        return copper_shade(stage, 6 if dx < -3 or dy < -3 else 3 if dx > 3 or dy > 3 else 4)
     return painted(16, 16, at)
 
 
 def copper_plain(stage):
-    """Plain copper, for the arms and bus bars: lit along its top row, a shade down along its foot."""
-    return painted(16, 16, lambda x, y: copper_shade(stage, 6 if y % 16 == 0 else 3 if y % 16 == 15 else 4
-                                                     + (1 if x in (5, 12) else 0)))
+    """Plain copper, for the arms, bus bars and strap: brushed along its length, lit along the top and left of every
+    tile and a shade down along its foot and right, so a bar of any size catches the light along one edge."""
+    def at(x, y):
+        if y == 0 or x == 0:
+            return copper_shade(stage, 6)
+        if y == 15 or x == 15:
+            return copper_shade(stage, 3)
+        return copper_shade(stage, 4 + (1 if y in (3, 4, 9) else 0))
+    return painted(16, 16, at)
 
 
 def insulator():
-    """Bakelite, brown and glossy, lit along its top."""
+    """Bakelite, brown and glossy: lit along its top, a glint on its left, a shade down at its foot."""
     pal = G.BAKELITE_SHADES
-    return painted(16, 16, lambda x, y: pal[6] if y == 0 else pal[4] if y == 15 else pal[5])
+    return painted(16, 16, lambda x, y: pal[6] if y == 0 or x == 5 and y == 1 else pal[4] if y in (1, 15) and x > 6
+                   else pal[5])
 
 
 def transformer():
-    """The transformer's tank: dark blue-grey steel, lit along its top edge and shadowed along its foot."""
+    """
+    The transformer's tank: dark blue-grey steel. Its sides show rows 2 to 7 (the tank's six pixels, y 56 to 62), so
+    there it is lit along its top edge, a shade lighter under it and shadowed along its foot, its fins the same; above
+    and below, plain.
+    """
     def at(x, y):
-        if y == 0:
-            return shade(STEEL, 7)
-        if y == 1:
-            return shade(STEEL, 5)
-        if y == 15:
-            return shade(STEEL, 2)
-        return shade(STEEL, 4)
+        v = {2: 7, 3: 6, 4: 5, 5: 5, 6: 4, 7: 3}.get(y, 4)
+        return shade(STEEL, v + (1 if x in (3, 10) and 3 <= y <= 6 else 0))
     return painted(16, 16, at)
 
 
 def transformer_top():
-    """The transformer's lid: plain steel, lit round its north and west edges."""
-    return painted(16, 16, lambda x, y: shade(STEEL, 6 if x in (2,) or y in (1,) else 5))
+    """The transformer's lid (columns 2 to 14, rows 1 to 14 of its texture): plain steel, lit round its north and west
+    edges and in shadow round its south and east, a bolt in each corner."""
+    def at(x, y):
+        if (x, y) in ((4, 3), (12, 3), (4, 12), (12, 12)):
+            return shade(STEEL, 7)
+        if (x, y) in ((5, 4), (13, 4), (5, 13), (13, 13)):
+            return shade(STEEL, 3)
+        if x == 2 or y == 1:
+            return shade(STEEL, 7)
+        if x == 14 or y == 14:
+            return shade(STEEL, 3)
+        return shade(STEEL, 5)
+    return painted(16, 16, at)
 
 
 def lamp(lit):
@@ -765,23 +813,11 @@ def blockstates():
 
 # ------------------------------------------------------------------------------------------------ data
 
-def data():
-    # no loot tables: since 0.63.0 a formed furnace's block drops the block built into its place, in code, and the rest
-    # turn back into what they were built from (gen_assembly.py writes the core's)
-    # on Mechanical Crafters: a girder gantry over a steel deck, the transformer's core between Bakelite bushings, the
-    # copper panels either side of the refractory hearth
-    G.recipe('mechanical_crafting/arc_furnace', {
-        'type': 'create:mechanical_crafting', 'acceptMirrored': True,
-        'key': {'G': G.item('create:metal_girder'), 'B': G.item('mcremix:bakelite'),
-                'T': G.item('powergrid:transformer_core'), 'P': {'tag': 'forge:plates/copper'},
-                'R': G.item('mcremix:red_mud_bricks'), 'S': {'tag': 'forge:plates/steel'}},
-        'pattern': ['G   G', 'GBTBG', 'SPRPS', 'SSSSS'],
-        'result': G.item('mcremix:arc_furnace')})
-
-
 def tags():
     import gen_decor as D
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['mcremix:arc_furnace_part'])
+    # both its blocks, for the quest that watches for one being looked at
+    D.add_tag('mcremix', 'blocks', 'arc_furnace', ['mcremix:arc_furnace', 'mcremix:arc_furnace_part'])
     D.add_tag('minecraft', 'blocks', 'needs_stone_tool', ['mcremix:arc_furnace', 'mcremix:arc_furnace_part'])
 
 
@@ -822,7 +858,7 @@ def lang():
         'block.mcremix.arc_furnace': 'Arc Furnace',
         'block.mcremix.arc_furnace_part': 'Arc Furnace',
         'block.mcremix.arc_furnace.tooltip.summary': (
-            'A _Power Grid_ multiblock, _three across_ and _four tall_, built round its _transformer_. An arc from '
+            'A _Power Grid_ multiblock, _three across_ and _four tall_. An arc from '
             '_three Carbon Electrodes_ melts _titanium sponge_ into _ingots_, a _quartz briquette_ down to _crude '
             'silicon_ and _polysilicon_ into a _silicon ingot_, in a water-cooled copper vessel, since molten titanium '
             'eats any other. Funnels, arms and pipes reach it at _any_ of its blocks.'),

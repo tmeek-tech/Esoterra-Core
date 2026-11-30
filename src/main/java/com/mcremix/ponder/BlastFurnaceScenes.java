@@ -8,9 +8,11 @@ import com.mcremix.blastfurnace.BlastFurnaceSectionBlock;
 import com.mcremix.blastfurnace.HotBlastStove;
 import com.mcremix.blastfurnace.HotBlastStoveBlock;
 import com.mcremix.blastfurnace.HotBlastStoveBlockEntity;
+import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModFluidBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
@@ -29,8 +31,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Ponder scenes for the blast furnace (0.53.0): stacking and running one on cold blast from a fan, heating its blast
- * in a hot blast stove, and blowing its pig iron into steel in a Bessemer converter; since 0.63.0 the hearth and the
- * stove go up a block at a time ({@link Assembling}). Only the server smelts, burns and blows, so each scene sets what
+ * in a hot blast stove, and blowing its pig iron into steel in a Bessemer converter; since 0.63.0 the furnace and the
+ * stove go up a block at a time, of bricks, steel casing, steel pipes and the like since 0.70.0 ({@link Assembling}). Only the server smelts, burns and blows, so each scene sets what
  * the blocks hold and show; a converter tips by itself as its shaft turns.
  */
 public class BlastFurnaceScenes {
@@ -57,39 +59,48 @@ public class BlastFurnaceScenes {
 		Vec3 notch = util.vector().of(3, 2.3, 4.5);
 		Vec3 bleeder = util.vector().of(3.875, 7.6, 3.875);
 
-		// the hearth built a block at a time (0.63.0): its brick floor, the steel casing round its middle, then its item
+		// the hearth built a block at a time (0.70.0): its brick floor, a ring of steel casing, then a crucible in the
+		// middle, and the rest over it, each section forming as its last block goes in
 		Blueprint hearth = BlastFurnaceSection.blueprint(BlastFurnaceSection.Kind.HEARTH);
-		Assembling.unform(scene, hearth, core, Direction.NORTH);
-		scene.world().showSection(Assembling.layer(util, hearth, core, Direction.NORTH, 0), Direction.DOWN);
+		BlockPos hearthAt = util.grid().at(3, 1, 3);
+		Assembling.unform(scene, hearth, hearthAt, Direction.NORTH);
+		BlastFurnaceSection.Kind[] above = { BlastFurnaceSection.Kind.BOSH, BlastFurnaceSection.Kind.STACK,
+			BlastFurnaceSection.Kind.STACK, BlastFurnaceSection.Kind.TOP };
+		for (int i = 0; i < above.length; i++)
+			Assembling.unform(scene, BlastFurnaceSection.blueprint(above[i]), hearthAt.above(2 + i), Direction.NORTH);
+		scene.world().showSection(Assembling.layer(util, hearth, hearthAt, Direction.NORTH, 0), Direction.DOWN);
 		scene.idle(10);
-		scene.world().showSection(Assembling.layer(util, hearth, core, Direction.NORTH, 1), Direction.DOWN);
+		scene.world().showSection(Assembling.layer(util, hearth, hearthAt, Direction.NORTH, 1, BlastFurnaceSection.CORE),
+			Direction.DOWN);
 		scene.idle(15);
 		scene.overlay().showControls(util.vector().topOf(core.below()), Pointing.DOWN, 30)
 			.rightClick()
-			.withItem(ModBlastFurnace.HEARTH_ITEM.asStack());
+			.withItem(ModBlocks.CRUCIBLE.asStack());
 		scene.idle(10);
 		scene.world().showSection(coreBlock, Direction.DOWN);
 		scene.idle(15);
-		Assembling.form(scene, hearth, core, Direction.NORTH, util.select().fromTo(3, 1, 3, 5, 2, 5));
+		Assembling.form(scene, hearth, hearthAt, Direction.NORTH, util.select().fromTo(3, 1, 3, 5, 2, 5));
 		scene.idle(10);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("A Blast Furnace stacks in sections, each built round its item. The hearth comes first: bricks below, its item ringed in steel casing, taphole towards you")
+			.text("A Blast Furnace goes up in sections. First the hearth: a brick floor, then a crucible ringed in steel casing. Its taphole faces whoever sets the last block")
 			.pointAt(taphole)
 			.placeNearTarget();
 		scene.idle(110);
 
-		scene.world().showSection(util.select().fromTo(3, 3, 3, 5, 3, 5), Direction.DOWN);
+		for (int i = 0; i < above.length; i++) {
+			BlockPos at = hearthAt.above(2 + i);
+			scene.world().showSection(Assembling.layer(util, BlastFurnaceSection.blueprint(above[i]), at,
+				Direction.NORTH, 0), Direction.DOWN);
+			scene.idle(10);
+			Assembling.form(scene, BlastFurnaceSection.blueprint(above[i]), at, Direction.NORTH,
+				util.select().fromTo(3, at.getY(), 3, 5, at.getY(), 5));
+			scene.idle(5);
+		}
 		scene.idle(10);
-		scene.world().showSection(util.select().fromTo(3, 4, 3, 5, 4, 5), Direction.DOWN);
-		scene.idle(10);
-		scene.world().showSection(util.select().fromTo(3, 5, 3, 5, 5, 5), Direction.DOWN);
-		scene.idle(10);
-		scene.world().showSection(util.select().fromTo(3, 6, 3, 5, 6, 5), Direction.DOWN);
-		scene.idle(15);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("Then a bosh, one to four stack rings and a top, each built the same way. Each ring past the first gets half an ore more out of every coke")
+			.text("On it, a bosh of steel pipes, one to four rings of brick and casing, and a casing top round a hopper. Each ring past the first gets half an ore more from every coke")
 			.pointAt(util.vector().blockSurface(util.grid().at(3, 4, 4), Direction.WEST))
 			.placeNearTarget();
 		scene.idle(110);
@@ -203,24 +214,29 @@ public class BlastFurnaceScenes {
 		scene.world().showSection(util.select().fromTo(4, 1, 2, 6, 6, 4).add(util.select().position(5, 1, 1))
 			.add(util.select().position(3, 1, 3)), Direction.DOWN);
 		scene.idle(15);
-		// the stove built a block at a time (0.63.0): its item and a brick plinth, a column of steel casing, its cone's room
+		// the stove built a block at a time (0.70.0): a brick plinth with a steel pipe at its corner, then a column of
+		// steel casing, its cone's room left clear
 		Blueprint stove = HotBlastStove.BLUEPRINT;
-		Assembling.unform(scene, stove, stoveCore, Direction.WEST);
+		BlockPos stoveAt = util.grid().at(1, 1, 5);
+		Assembling.unform(scene, stove, stoveAt, Direction.WEST);
+		scene.world().showSection(Assembling.layer(util, stove, stoveAt, Direction.WEST, 0, HotBlastStove.CORE),
+			Direction.DOWN);
+		scene.idle(8);
 		scene.overlay().showControls(util.vector().topOf(stoveCore.below()), Pointing.DOWN, 20)
 			.rightClick()
-			.withItem(ModBlastFurnace.STOVE_ITEM.asStack());
+			.withItem(new ItemStack(ModFluidBlocks.pipe(FluidPartMaterial.STEEL).get()));
 		scene.idle(8);
 		scene.world().showSection(stoveCoreBlock, Direction.DOWN);
 		scene.idle(8);
-		for (int y = 0; y < HotBlastStove.HEIGHT; y++) {
-			scene.world().showSection(Assembling.layer(util, stove, stoveCore, Direction.WEST, y), Direction.DOWN);
+		for (int y = 1; y < HotBlastStove.HEIGHT - 1; y++) {
+			scene.world().showSection(Assembling.layer(util, stove, stoveAt, Direction.WEST, y), Direction.DOWN);
 			scene.idle(6);
 		}
-		Assembling.form(scene, stove, stoveCore, Direction.WEST, util.select().fromTo(1, 1, 5, 2, 7, 6));
+		Assembling.form(scene, stove, stoveAt, Direction.WEST, util.select().fromTo(1, 1, 5, 2, 7, 6));
 		scene.idle(15);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("Hot blast doubles a furnace's pace on the same coke. A Hot Blast Stove makes it: its item on a brick plinth, five courses of steel casing above")
+			.text("Hot blast doubles a furnace's pace on the same coke. A Hot Blast Stove makes it: a brick plinth with a steel pipe at one corner, five courses of steel casing above")
 			.pointAt(burner)
 			.placeNearTarget();
 		scene.idle(110);
