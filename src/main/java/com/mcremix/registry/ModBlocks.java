@@ -17,8 +17,7 @@ import java.util.function.Supplier;
 
 import com.mcremix.arcfurnace.ArcFurnaceBlock;
 import com.mcremix.arcfurnace.ArcFurnaceLayout;
-import com.mcremix.assembly.SectionCoreBlock;
-import com.mcremix.assembly.SectionCoreItem;
+import com.mcremix.assembly.BlueprintIcon;
 import com.mcremix.arcfurnace.ArcFurnacePartBlock;
 import com.mcremix.bellows.BellowsBlock;
 import com.mcremix.client.ModSpriteShifts;
@@ -262,9 +261,10 @@ public class ModBlocks {
 
 	/**
 	 * The Arc Furnace (0.49.0): a vessel on rockers under a girder gantry, three blocks across and four tall, built block
-	 * by block round its item since 0.63.0 ({@link #ARC_FURNACE_CORE}). This is its formed core, the transformer, and the
-	 * furnace's Power Grid device; its other blocks are {@link #ARC_FURNACE_PART}s. It lets light through, never smothers
-	 * anyone, can't be pushed, needs a pickaxe and lights up white while the arc burns. It has no item of its own.
+	 * by block since 0.63.0, of ordinary blocks only since 0.70.0 ({@link ArcFurnaceLayout#BLUEPRINT}). This is its
+	 * formed core, the transformer, and the furnace's Power Grid device; its other blocks are {@link #ARC_FURNACE_PART}s.
+	 * It lets light through, never smothers anyone, can't be pushed, needs a pickaxe and lights up white while the arc
+	 * burns. It has no item of its own.
 	 */
 	public static final BlockEntry<ArcFurnaceBlock> ARC_FURNACE = REGISTRATE.block("arc_furnace", ArcFurnaceBlock::new)
 		.initialProperties(() -> Blocks.IRON_BLOCK)
@@ -280,14 +280,9 @@ public class ModBlocks {
 		.addLayer(() -> RenderType::cutoutMipped)
 		.register();
 
-	/**
-	 * The Arc Furnace's core, its transformer, set down before the rest is built round it (0.63.0); and the furnace's
-	 * item, {@code arc_furnace}, which sets it down.
-	 */
-	public static final BlockEntry<SectionCoreBlock> ARC_FURNACE_CORE = Cores.core("arc_furnace",
-		() -> ArcFurnaceLayout.BLUEPRINT, ARC_FURNACE, MapColor.METAL, SoundType.NETHERITE_BLOCK);
-	public static final ItemEntry<SectionCoreItem> ARC_FURNACE_ITEM = Cores.item("arc_furnace", ARC_FURNACE_CORE,
-		ARC_FURNACE);
+	/** What the Arc Furnace is shown as in JEI, Ponder and the quests (0.70.0): nothing makes it or sets it down. */
+	public static final ItemEntry<BlueprintIcon> ARC_FURNACE_ITEM = ModAssembly.icon("arc_furnace",
+		() -> ArcFurnaceLayout.BLUEPRINT, ARC_FURNACE);
 
 	private static BlockBehaviour.Properties arcFurnace(BlockBehaviour.Properties p) {
 		return p.mapColor(MapColor.METAL).sound(SoundType.NETHERITE_BLOCK).strength(5f, 6f).noOcclusion()

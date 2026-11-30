@@ -23,12 +23,12 @@ public class RocketPonderPlugin implements PonderPlugin {
 	@Override
 	public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
 		PonderSceneRegistrationHelper<ItemProviderEntry<?>> entries = helper.withKeyFunction(RegistryEntry::getId);
-		entries.forComponents(ModRocket.LAUNCH_PAD_ITEM, ModRocket.ENGINE_ITEM, ModRocket.KEROSENE_TANK_ITEM,
-				ModRocket.OXYGEN_TANK_ITEM, ModRocket.CARGO_HOLD_ITEM, ModRocket.NOSE_ITEM)
+		entries.forComponents(ModRocket.LAUNCH_PAD_ITEM, ModRocket.ROCKET_ENGINE, ModRocket.KEROSENE_TANK,
+				ModRocket.OXYGEN_TANK, ModRocket.CARGO_HOLD, ModRocket.NOSE)
 			.addStoryBoard("rocket/intro", RocketScenes::intro);
-		entries.forComponents(ModRocket.DECOUPLER_ITEM, ModRocket.HYDROGEN_TANK_ITEM)
+		entries.forComponents(ModRocket.DECOUPLER, ModRocket.HYDROGEN_TANK)
 			.addStoryBoard("rocket/stages", RocketScenes::stages);
-		entries.forComponents(ModRocket.ENGINE_ITEM, ModRocket.NOSE_ITEM)
+		entries.forComponents(ModRocket.ROCKET_ENGINE, ModRocket.NOSE)
 			.addStoryBoard("rocket/landing", RocketScenes::landing);
 		entries.forComponents(ModMoon.FUSION_HEATER)
 			.addStoryBoard("fusion_heater/intro", FusionScenes::intro);

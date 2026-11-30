@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.mcremix.assembly.Blueprint;
+import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModFluidBlocks;
 
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
@@ -20,7 +22,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A hot blast stove's shape (0.53.0, built on Claude's pick for the card, "separate stoves burning its own top gas"):
- * two blocks across and seven tall, built block by block round its item since 0.63.0 ({@link #BLUEPRINT}). A brick
+ * two blocks across and seven tall, built block by block since 0.63.0 ({@link #BLUEPRINT}). A brick
  * plinth with the burner at its front, a riveted steel shell full of checker bricks, and a smooth steel cone on top
  * (0.53.6) with the flue.
  * <p>
@@ -39,24 +41,26 @@ public final class HotBlastStove {
 	public static final double[] FLUE = { 16, 114.5, 16 };
 
 	/**
-	 * What it is built from (0.63.0): its item at a corner of a brick plinth, a column of steel casing five tall on it,
-	 * and the space over that left clear for its cone. The core is at a corner, so whichever way the column is built from
-	 * it, the stove faces that way.
+	 * What it is built from (0.63.0; since 0.70.0 of ordinary blocks only, Taran: "make them form when you place the
+	 * right blocks down"): a brick plinth with a steel pipe at one corner, for its burner's gas, a column of steel casing
+	 * five tall on it, and the space over that left clear for its cone. Its burner goes on a side the pipe is at, the
+	 * pipe on its right as you face it, so whichever corner the pipe is at, the stove faces that way.
 	 */
 	public static final Blueprint BLUEPRINT = Blueprint.builder("hot_blast_stove")
-		.layer("@B/BB")
+		.layer("PB/BB")
 		.layer("SS/SS")
 		.layer("SS/SS")
 		.layer("SS/SS")
 		.layer("SS/SS")
 		.layer("SS/SS")
 		.layer("../..")
+		.where('P', () -> ModFluidBlocks.pipe(FluidPartMaterial.STEEL).get())
 		.where('B', () -> Blocks.BRICKS)
 		.where('S', () -> ModBlocks.STEEL_CASING.get())
 		.geometry(HotBlastStove::offset)
 		.formed(new Blueprint.Formed() {
 			@Override
-			public BlockState state(int part, Direction facing, BlockState core) {
+			public BlockState state(int part, Direction facing) {
 				return ModBlastFurnace.STOVE.get().partState(part, facing);
 			}
 
@@ -70,8 +74,8 @@ public final class HotBlastStove {
 				return HotBlastStoveBlock.facing(state);
 			}
 		})
-		.core(() -> ModBlastFurnace.STOVE_CORE.get())
-		.anyFacing()
+		.heart(CORE)
+		.icon(() -> ModBlastFurnace.STOVE_ITEM.get())
 		.build();
 
 	private static final List<AABB> SOLID = new ArrayList<>();

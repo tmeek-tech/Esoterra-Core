@@ -17,6 +17,7 @@ import com.mcremix.kiln.FiringRecipe;
 import com.mcremix.kinetics.WoodSpecies;
 import com.mcremix.machines.MachineKind;
 import com.mcremix.assembly.Blueprint;
+import com.mcremix.assembly.BlueprintIcon;
 import com.mcremix.registry.ModAir;
 import com.mcremix.registry.ModAssembly;
 import com.mcremix.registry.ModBlastFurnace;
@@ -49,7 +50,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -183,19 +183,10 @@ public class RemixJeiPlugin implements IModPlugin {
 			Component.translatable("mcremix.jei.info.latex"));
 		registration.addItemStackInfo(List.of(ModFluids.chemical(Chemical.LATEX).bucket().asStack(),
 			ModCar.TREE_TAP.asStack()), Component.translatable("mcremix.jei.info.latex"));
-		// multiblocks built a block at a time (0.63.0): what each is built from, round its item
-		for (Blueprint blueprint : ModAssembly.blueprints()) {
-			MutableComponent bill = Component.empty();
-			boolean first = true;
-			for (Map.Entry<Block, Integer> entry : blueprint.bill().entrySet()) {
-				if (!first)
-					bill.append(", ");
-				first = false;
-				bill.append(Component.translatable("mcremix.assembly.count", entry.getValue(), entry.getKey().getName()));
-			}
-			registration.addItemStackInfo(List.of(blueprint.item()),
-				Component.translatable("mcremix.jei.info.assembly", bill));
-		}
+		// multiblocks built a block at a time (0.63.0), of ordinary blocks (0.70.0): what each is built from
+		for (Blueprint blueprint : ModAssembly.blueprints())
+			registration.addItemStackInfo(List.of(blueprint.icon()),
+				Component.translatable("mcremix.jei.info.assembly", BlueprintIcon.bill(blueprint)));
 	}
 
 	/** Mirrors {@link com.mcremix.kiln.KilnProcessing#find}: firing recipes first, then smelting that is not food. */
@@ -309,6 +300,9 @@ public class RemixJeiPlugin implements IModPlugin {
 
 	@Override
 	public void onRuntimeAvailable(IJeiRuntime runtime) {
+		// the items multiblocks are shown as are in no creative tab, which is where JEI's list comes from (0.70.0)
+		runtime.getIngredientManager().addIngredientsAtRuntime(VanillaTypes.ITEM_STACK,
+			ModAssembly.blueprints().stream().map(Blueprint::icon).toList());
 		// Create's wooden bracket is no longer made: each wood has its own. (Steel rusted past its first stage is left
 		// out of the creative tab, which is where JEI's list comes from, so it is never in it: ModCreativeTab.shown)
 		runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK,

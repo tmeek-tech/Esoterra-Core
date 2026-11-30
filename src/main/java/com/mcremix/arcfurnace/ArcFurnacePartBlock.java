@@ -111,7 +111,7 @@ public class ArcFurnacePartBlock extends Block implements IBE<ArcFurnacePartBloc
 	@Override
 	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
 		Player player) {
-		return ArcFurnaceLayout.BLUEPRINT.item();
+		return ArcFurnaceLayout.BLUEPRINT.pick(state);
 	}
 
 	/** Every block of a furnace holds on to the rest, so a contraption that takes one takes it all. */
