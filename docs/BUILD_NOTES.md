@@ -6588,7 +6588,83 @@ diesel's too, from before): they are now "1 mB/t: 50s a bucket" and "Redstone st
 Known gaps: the engine's fan moves no air; fuel let out of a car's tank for an engine of the other kind is gone, not
 spilled. The engine-block card is still open, and so are the width card and the rims question.
 
-## 89. Lab glass carried with what it holds, and a flask (0.56.0)
+## 89. The vapour line solid (0.55.1)
+
+Taran asked "Can you make the pipe that comes off of the tops of distillation columns solid?", then "I meant solid so
+you can't walk through it." That pipe is the steel condenser's vapour line, up the column's side from the condenser and
+over into its top section. Since 0.32.0 the condenser's renderer drew it with nothing in the world there, so you walked
+through it, and through its bend on the column's top. The aluminium air column has no vapour line, and the glass lab's
+pieces were solid already.
+
+**Laid as blocks.** The condenser now lays its line as blocks, `mcremix:vapour_line` (`column/VapourLineBlock`), in
+every block of its run that is open: air, or anything a placed block would replace (snow, grass, vines) but a liquid.
+Each is as solid as the pipe and flanges it draws and no more, so you bump into it and stand on it, and can't build
+into it. A block of line draws itself with the models the renderer used (`steel_condenser/vapour_line` and
+`vapour_elbow`; a bend turned by `facing` as the renderer turns it, fresh or `rusted` as its condenser); the renderer
+now draws only the pieces where something else stands, as it drew the whole line before, or that are not laid yet.
+Where the line runs is `VapourLine.run`, which both use: straight up through the block over the condenser for each
+section above the bottom one, a bend over the condenser a block above the column's top, turning to the column, and a
+bend over the column's top, turning back and down into it.
+
+**Kept in step.** Every server tick a condenser works out its run (`SteelCondenserBlockEntity.lineRun`). When the run
+has moved, or every 20 ticks, it lays what is open, sets each block of line to its piece and look, and takes up the
+blocks of its last run that no condenser's run passes through any more (`VapourLine.lay`). A piece is never laid into
+anyone standing where it goes (a player, a mob, an armor stand: `Level.isUnobstructed`); it goes in on a later go, once
+they have moved. When a block of a column comes or goes, the column forms again, and for a tick each of its blocks
+stands as a column a block high (`ColumnSectionBlockEntity.forming`); once formed, it has yet to look for its
+condenser. Until it has, nothing is laid or taken up (`Run.sure`), and while it forms, every block of line over the
+condenser counts as its (`Run.unknown`), so growing or shrinking a column never takes the line up to lay it again.
+Taken away by any means, a condenser takes its
+line up with it (`SteelCondenserBlock.onRemove`, `VapourLine.clear`). A block of line through which no condenser runs
+goes by itself two ticks after it is placed or anything beside it changes, and on random ticks (`VapourLineBlock.tick`),
+so none is left floating if its condenser goes some way nothing sees. The owner of a block of line is found from the
+block itself (`VapourLine.owner`): a straight length or the bend over the condenser stands straight over it, the bend
+over the column a block along its arm, so nothing about the line is saved.
+
+**Using it.** It has no item. Mined, it mines its condenser as its miner would mine it (as the Arc Furnace's parts do,
+and Create's large water wheel), through the player's own breaking (`ServerPlayerGameMode.destroyBlock`): the condenser
+drops as it would for their tool, enchantments and all, and where they may not break it (a claim over it, adventure
+mode) only the block mined goes, and the condenser lays it again. Picked, it gives the condenser; sneaking with a wrench
+picks the condenser up from it. A section of the column placed on the bend over the column's top goes in its place, so
+a column still grows upward, and the line moves up with the top; nothing else goes in place of any of it, an aluminium
+section included. It mines as steel does, with a pickaxe,
+lets light through, can't be pushed by a piston, and is left where it is by a contraption, which counts it as air: the
+condenser lays it again wherever it lands. An explosion that takes a block of it takes nothing else, and the condenser
+lays it again.
+
+**Review.** One round (medium), seven finds; five fixed by four changes, each with a test, and the three tests failed
+before the fixes. A condenser
+ticking before its column took a column forming again for one a block high and laid its line that short for a tick,
+taking the rest up under anyone standing on it, then laid it all again: the run is now unknown while the column forms
+(`aVapourLineHoldsWhileItsColumnFormsAgain`). A piece could be laid into someone standing where it goes, a player on
+the column's top when it grows: it now waits for them to move (in `aVapourLineGoesRoundWhatStandsInItsWay`, with an
+armor stand). Mining the line broke the condenser with `Level.destroyBlock`, past a claim over the condenser and without
+the tool's enchantments: it is now mined through the player's own breaking (in `miningAVapourLineMinesItsCondenser`,
+with a claim cancelling the condenser's break). An aluminium section could go in place of the bend over a steel column,
+since it is a column section too: only a section of the column's own kind goes there now (the same test). Left as they
+are: a pipe no longer goes on a one-wide steel column's top while the bend is there, but a steel column gathers no
+trace there for a pipe to draw (only liquid air has one, in the air column); and two condensers whose runs cross would
+each set the block where they cross to their own piece every second, which takes a column built through another's
+line.
+
+**Tests.** Four GameTests in `ColumnTests`. `aCondenserLaysItsVapourLineAsSolidPipe`: a condenser serving a column
+three high lays two straight lengths and the two bends, each solid where its pipe is and open beside it, turned the
+right way; a section put on the column's top goes in the bend's place and the line moves up; taken off, the line comes
+back down; with the condenser gone, so is the line. `aVapourLineGoesRoundWhatStandsInItsWay`: stone in its way stays
+and an armor stand on the column's top keeps the bend out, both filled in once gone; a stray block of line goes by
+itself. `aVapourLineHoldsWhileItsColumnFormsAgain`: with the condenser placed first, so that it ticks first, the line
+stays as it was for the ten ticks after a section comes off, then comes down. `miningAVapourLineMinesItsCondenser`:
+picking gives the condenser; stone, a condenser, a steel section and an aluminium section can't go in place of a bend
+but where they may; a pickaxe mining the line drops the condenser once and the line goes; under a claim on the
+condenser only the block mined goes and is laid again; a wrench puts the condenser in hand.
+
+**Checked in game.** On a dev server with a client: three steel columns four high side by side, one with barriers where
+its line runs so that the renderer draws it, one rusted. The laid line looks as the drawn one, fresh and rusted. A
+player walking into the line from the side stopped against the flange at its foot (x 2.11, the flange's edge 13/16 of
+the way across plus half a player); dropped onto either bend, they stood on it, 12/16 of the way up its block. Pictures
+in `builds/screenshots/0.55.1`.
+
+## 90. Lab glass carried with what it holds, and a flask (0.56.0)
 
 Taran asked on 2026-11-30 at 07:22 UTC: "Can you add the ability to hold flasks with their contents in your inventory
 and the ability to place and take them out of lab benches?" There is no bench block: Taran's card of 2026-11-15 kept
@@ -6596,8 +6672,8 @@ the glass lab to the glassware, and "the bench" in the design and Ponder is the 
 funnel and reflux flask. So this is built on Claude's reading (`flask-carry-cards.md` in project memory): every piece
 of glassware keeps what it holds when it is picked up and carries on when it is set down, and a new hand flask carries
 part-bucket cuts, which no bucket can lift. A card asks Taran whether a bench block is wanted as well. It was built on
-0.53.5, merged with main up to 0.55.0 (the blast furnace's cones, the rocket's upgrades and the gasoline engine) and
-numbered 0.56.0.
+0.53.5, merged with main up to 0.55.1 (the blast furnace's cones, the rocket's upgrades, the gasoline engine and the
+vapour line) and numbered 0.56.0.
 
 **Keeping what it holds** (`KeepsContents`, `LabGlassBlock.getDrops`, `LabGlassItem`). The round flask, cow receiver,
 coil condenser, hot tube, settling flask and separating funnel each say what they hold as a part of their save
