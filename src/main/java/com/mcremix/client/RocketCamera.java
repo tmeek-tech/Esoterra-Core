@@ -14,7 +14,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The view from behind a rocket (0.61.2), for whoever sits in one ({@link RocketView}): it swings round the rocket's
+ * The view from behind a rocket (0.62.1), for whoever sits in one ({@link RocketView}): it swings round the rocket's
  * middle, far enough out for the whole of it to fit the screen, and as each spent stage drops away it eases in and up
  * over about a second rather than jumping. Put in place by {@code CameraMixin}, after Minecraft's own.
  */

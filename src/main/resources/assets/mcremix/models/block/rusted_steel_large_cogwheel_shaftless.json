@@ -1,5 +1,5 @@
 {
-  "parent": "create:block/large_cogwheel_shaftless",
+  "parent": "mcremix:block/large_cogwheel_shaftless_base",
   "textures": {
     "4": "mcremix:block/rusted_steel_large_cogwheel",
     "particle": "mcremix:block/rusted_steel_large_cogwheel"

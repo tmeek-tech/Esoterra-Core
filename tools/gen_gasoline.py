@@ -47,7 +47,7 @@ CAM = 4.5  # how far out each cam pulley is
 PULLEY = 3.0  # each pulley's radius, to the belt's outside
 BELT = 0.5  # the belt's thickness
 BELT_X = (0.25, 1.25)  # the belt's plane, at the engine's left end: the crank's pulley spans it
-CAM_X = (0.3, 1.2)  # the cam pulleys a hair narrower, as they cross the crank's pulley's rim
+CAM_X = (0.35, 1.15)  # the cam pulleys 0.1 narrower each side, as they cross the crank's pulley's rim
 LIFT = 0.1  # the belt a tenth of a pixel wider than the crank's pulley each side and proud of the pulleys' rims
 FLYWHEEL_X = (13.75, 15.75)  # the flywheel's, at its right
 
