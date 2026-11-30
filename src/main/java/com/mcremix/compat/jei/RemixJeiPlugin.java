@@ -15,7 +15,9 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.SteelFurnaceFuels;
 import com.mcremix.kiln.FiringRecipe;
 import com.mcremix.machines.MachineKind;
+import com.mcremix.assembly.Blueprint;
 import com.mcremix.registry.ModAir;
+import com.mcremix.registry.ModAssembly;
 import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModCoiling;
@@ -45,6 +47,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -178,6 +181,19 @@ public class RemixJeiPlugin implements IModPlugin {
 			Component.translatable("mcremix.jei.info.latex"));
 		registration.addItemStackInfo(List.of(ModFluids.chemical(Chemical.LATEX).bucket().asStack(),
 			ModCar.TREE_TAP.asStack()), Component.translatable("mcremix.jei.info.latex"));
+		// multiblocks built a block at a time (0.63.0): what each is built from, round its item
+		for (Blueprint blueprint : ModAssembly.blueprints()) {
+			MutableComponent bill = Component.empty();
+			boolean first = true;
+			for (Map.Entry<Block, Integer> entry : blueprint.bill().entrySet()) {
+				if (!first)
+					bill.append(", ");
+				first = false;
+				bill.append(Component.translatable("mcremix.assembly.count", entry.getValue(), entry.getKey().getName()));
+			}
+			registration.addItemStackInfo(List.of(blueprint.item()),
+				Component.translatable("mcremix.jei.info.assembly", bill));
+		}
 	}
 
 	/** Mirrors {@link com.mcremix.kiln.KilnProcessing#find}: firing recipes first, then smelting that is not food. */
@@ -222,11 +238,11 @@ public class RemixJeiPlugin implements IModPlugin {
 		registration.addRecipeCatalyst(AllItems.BELT_CONNECTOR.asStack(), CastingCategory.TYPE);
 		// a vat is tanks over andesite scaffolding
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.ELECTROLYSER.get()), ElectrolysisCategory.TYPE);
-		registration.addRecipeCatalyst(new ItemStack(ModBlocks.ARC_FURNACE.get()), ArcFurnaceCategory.TYPE);
-		for (var section : List.of(ModBlastFurnace.HEARTH, ModBlastFurnace.BOSH, ModBlastFurnace.STACK,
-			ModBlastFurnace.TOP))
+		registration.addRecipeCatalyst(ModBlocks.ARC_FURNACE_ITEM.asStack(), ArcFurnaceCategory.TYPE);
+		for (var section : List.of(ModBlastFurnace.HEARTH_ITEM, ModBlastFurnace.BOSH_ITEM, ModBlastFurnace.STACK_ITEM,
+			ModBlastFurnace.TOP_ITEM))
 			registration.addRecipeCatalyst(section.asStack(), BlastFurnaceCategory.TYPE);
-		registration.addRecipeCatalyst(ModBlastFurnace.STOVE.asStack(), HotBlastStoveCategory.TYPE);
+		registration.addRecipeCatalyst(ModBlastFurnace.STOVE_ITEM.asStack(), HotBlastStoveCategory.TYPE);
 		registration.addRecipeCatalyst(ModBlastFurnace.CONVERTER.asStack(),
 			BessemerConverterCategory.TYPE);
 		registration.addRecipeCatalyst(AllBlocks.BASIN.asStack(), SettlingCategory.TYPE, FermentingCategory.TYPE,

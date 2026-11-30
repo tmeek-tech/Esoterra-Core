@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "mcremix:block/assembly/stack_side_8_8",
+    "north": "mcremix:block/assembly/stack_side_8_8",
+    "south": "mcremix:block/assembly/stack_side_8_8",
+    "east": "mcremix:block/assembly/stack_side_8_8",
+    "west": "mcremix:block/assembly/stack_side_8_8",
+    "up": "mcremix:block/blast_furnace/lining",
+    "down": "mcremix:block/blast_furnace/lining"
+  }
+}

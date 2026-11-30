@@ -13,6 +13,7 @@ import com.mcremix.fluids.Chemical;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.heat.HeatSources;
 import com.mcremix.moon.Moon;
+import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModRocket;
@@ -20,6 +21,7 @@ import com.mcremix.rocket.LaunchPadBlock;
 import com.mcremix.rocket.RocketCargoBlockEntity;
 import com.mcremix.rocket.RocketContraption;
 import com.mcremix.rocket.RocketEngineBlock;
+import com.mcremix.rocket.RocketEngineCoreBlock;
 import com.mcremix.rocket.RocketEntity;
 import com.mcremix.rocket.RocketNoseBlockEntity;
 import com.mcremix.rocket.RocketPartBlockEntity;
@@ -145,6 +147,11 @@ public class RocketTests {
 		List<BlockPos> parts = RocketSection.parts(block.kind, origin);
 		for (int part = 0; part < parts.size(); part++)
 			h.setBlock(parts.get(part), block.partState(part, HATCH));
+	}
+
+	/** A section's core and hull laid as a player builds them, but for the parts in {@code skip}. */
+	static void lay(GameTestHelper h, Kind kind, BlockPos origin, int... skip) {
+		RocketSection.blueprint(kind).lay(h.getLevel(), h.absolutePos(origin), HATCH, skip);
 	}
 
 	/** Stacks these sections from {@code origin} up, each square on the last: their origins, bottom first. */
@@ -530,51 +537,86 @@ public class RocketTests {
 
 	// ------------------------------------------------------------------------------------------------ whole sections
 
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
-	public static void sectionsArePlacedWholeAndSquare(GameTestHelper h) {
+	/**
+	 * Each section's item sets its core down and its hull goes up round it; the last block in assembles it, and the
+	 * sections stack into a rocket. Something where its hull goes keeps a section from assembling, and its core says
+	 * so; put right by anything but a hand, the core finds itself whole within a second.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
+	public static void sectionsAreBuiltRoundTheirItemsAndStack(GameTestHelper h) {
 		TestPlayer player = GT.player(h, BESIDE);
-		// a pad put on the floor goes round where it was put
-		GT.click(h, player, p(7, 1, 7), Direction.UP, 1, new ItemStack(pad()));
-		assertWhole(h, pad(), PAD);
-		// an engine put on the pad's corner, and a tank on the engine's, sit square on what they stand on
-		GT.click(h, player, p(8, 2, 8), Direction.UP, 1, new ItemStack(engine()));
-		assertWhole(h, engine(), ENGINE);
-		GT.click(h, player, p(6, 4, 8), Direction.UP, 1, new ItemStack(keroseneTank()));
-		assertWhole(h, keroseneTank(), KEROSENE);
-		RocketStack stack = RocketStack.of(h.getLevel(), h.absolutePos(PAD));
-		h.assertTrue(kinds(stack).equals(List.of(Kind.ENGINE, Kind.KEROSENE_TANK)) && stack.pad != null,
-			"they should stack: " + kinds(stack));
-		// a block where a tank would go keeps it out, and is named
-		h.setBlock(p(8, 8, 8), Blocks.STONE.defaultBlockState());
-		GT.click(h, player, p(7, 6, 7), Direction.UP, 1, new ItemStack(oxygenTank()));
-		h.assertBlockNotPresent(oxygenTank(), p(6, 7, 6));
-		h.assertBlockNotPresent(oxygenTank(), p(7, 7, 7));
-		h.assertTrue(player.getMainHandItem().getCount() == 1, "a tank that didn't go down shouldn't be used up");
-		h.assertTrue(actionBar(player).stream().anyMatch(m -> m.startsWith("[mcremix.rocket.no_room]")
-			&& m.contains(at(h.absolutePos(p(8, 8, 8))))), "it should say what is in the way: " + actionBar(player));
-		h.succeed();
+		BlockPos lox = KEROSENE.above(Kind.KEROSENE_TANK.height), stone = lox.offset(2, 1, 2);
+		// a pad's hull laid on the floor and its item put in the middle, an engine's item on that and its hull round
+		// it, and a kerosene tank's hull laid on the engine before its item goes in
+		lay(h, Kind.PAD, PAD, Kind.PAD.core());
+		GT.click(h, player, core(pad(), PAD).below(), Direction.UP, 1, ModRocket.LAUNCH_PAD_ITEM.asStack());
+		GT.click(h, player, core(pad(), PAD), Direction.UP, 1, ModRocket.ENGINE_ITEM.asStack());
+		lay(h, Kind.ENGINE, ENGINE, Kind.ENGINE.core());
+		lay(h, Kind.KEROSENE_TANK, KEROSENE, Kind.KEROSENE_TANK.core());
+		GT.click(h, player, core(keroseneTank(), KEROSENE).below(), Direction.UP, 1,
+			ModRocket.KEROSENE_TANK_ITEM.asStack());
+		// an oxygen tank on that, stone where a corner of its hull goes
+		lay(h, Kind.OXYGEN_TANK, lox, Kind.OXYGEN_TANK.core(), RocketSection.part(2, 1, 2));
+		h.setBlock(stone, Blocks.STONE);
+		GT.click(h, player, core(oxygenTank(), lox).below(), Direction.UP, 1, ModRocket.OXYGEN_TANK_ITEM.asStack());
+		h.startSequence()
+			.thenExecuteAfter(1, () -> {
+				assertWhole(h, pad(), PAD);
+				assertWhole(h, engine(), ENGINE);
+				assertWhole(h, keroseneTank(), KEROSENE);
+				RocketStack stack = RocketStack.of(h.getLevel(), h.absolutePos(PAD));
+				h.assertTrue(kinds(stack).equals(List.of(Kind.ENGINE, Kind.KEROSENE_TANK)) && stack.pad != null,
+					"they should stack: " + kinds(stack));
+				h.assertBlockPresent(ModRocket.OXYGEN_TANK_CORE.get(), core(oxygenTank(), lox));
+				GT.click(h, player, core(oxygenTank(), lox), Direction.NORTH, 0.5, ItemStack.EMPTY);
+				List<String> said = actionBar(player);
+				String last = said.isEmpty() ? "" : said.get(said.size() - 1);
+				h.assertTrue(last.contains("1[block.mcremix.aluminium_casing]")
+					&& last.contains("[mcremix.assembly.blocked]1"), "its core should say a casing is wanted where "
+						+ "something is in the way: " + last);
+				// the stone mined out and the casing put in by a deployer or a schematicannon
+				h.setBlock(stone, ModBlocks.ALUMINIUM_CASING.get());
+			})
+			.thenExecuteAfter(25, () -> {
+				assertWhole(h, oxygenTank(), lox);
+				RocketStack stack = RocketStack.of(h.getLevel(), h.absolutePos(PAD));
+				h.assertTrue(kinds(stack).equals(List.of(Kind.ENGINE, Kind.KEROSENE_TANK, Kind.OXYGEN_TANK)),
+					"it should stack on the rest: " + kinds(stack));
+			})
+			.thenSucceed();
 	}
 
-	/** A mob inside where a section would stand keeps it out, but not one in the air beside the nose's tip. */
+	/**
+	 * A mob where a nose's cone goes keeps the nose from assembling, and its core says to clear the space; one in the
+	 * air at a top corner, clear of the cone, doesn't.
+	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
-	public static void onlyAMobInsideItsShapeKeepsASectionOut(GameTestHelper h) {
-		TestPlayer player = GT.player(h, BESIDE);
+	public static void onlyAMobWhereItsConeGoesKeepsANoseFromAssembling(GameTestHelper h) {
+		BlockPos origin = p(6, 2, 6), core = core(nose(), origin);
 		Silverfish bug = EntityType.SILVERFISH.create(h.getLevel());
 		bug.setNoAi(true);
 		bug.setNoGravity(true);
-		Vec3 inside = h.absoluteVec(new Vec3(7.5, 2.05, 7.5));
-		bug.moveTo(inside.x, inside.y, inside.z);
+		// at a corner of its fourth layer, where the cone's first steps reach
+		Vec3 inCone = h.absoluteVec(new Vec3(6.5, 5.05, 6.5));
+		bug.moveTo(inCone.x, inCone.y, inCone.z);
 		h.getLevel().addFreshEntity(bug);
-		GT.click(h, player, p(7, 1, 7), Direction.UP, 1, new ItemStack(nose()));
-		h.assertBlockNotPresent(nose(), p(7, 2, 7));
-		h.assertTrue(player.getMainHandItem().getCount() == 1, "a nose over a mob shouldn't go down");
-		// the top corner of a nose is open air but for the cone at its middle, so a mob there is out of the way
-		Vec3 beside = h.absoluteVec(new Vec3(6.75, 6.05, 6.75));
-		bug.moveTo(beside.x, beside.y, beside.z);
-		GT.click(h, player, p(7, 1, 7), Direction.UP, 1, new ItemStack(nose()));
-		assertWhole(h, nose(), p(6, 2, 6));
-		bug.discard();
-		h.succeed();
+		lay(h, Kind.NOSE, origin);
+		TestPlayer player = GT.player(h, BESIDE);
+		h.startSequence()
+			.thenExecuteAfter(1, () -> {
+				h.assertBlockPresent(ModRocket.NOSE_CORE.get(), core);
+				GT.click(h, player, core, HATCH, 0.5, ItemStack.EMPTY);
+				h.assertTrue(actionBar(player).contains("[mcremix.assembly.clear]"),
+					"with a mob where its cone goes, its core should say to clear the space: " + actionBar(player));
+				h.assertBlockPresent(ModRocket.NOSE_CORE.get(), core);
+				// a top corner is open air but for the cone at its middle, so a mob there is out of the way
+				Vec3 beside = h.absoluteVec(new Vec3(6.75, 6.05, 6.75));
+				bug.moveTo(beside.x, beside.y, beside.z);
+				GT.click(h, player, core, HATCH, 0.5, ItemStack.EMPTY);
+				assertWhole(h, nose(), origin);
+				bug.discard();
+			})
+			.thenSucceed();
 	}
 
 	static void assertWhole(GameTestHelper h, RocketSectionBlock<?> block, BlockPos origin) {
@@ -592,11 +634,12 @@ public class RocketTests {
 	}
 
 	/**
-	 * Any part broken breaks the whole section, which drops once: from its core for a player with the right tool,
-	 * from the part itself when something else breaks it, as a drill or an explosion does, and not at all by hand.
+	 * Any part broken out of a section turns the rest back into its core and hull, and drops what was built into its
+	 * place: titanium plating for a player with a pickaxe, aluminium casing for anything else that breaks it, nothing
+	 * by hand. What a hold held spills.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
-	public static void aSectionBreaksWholeAndDropsOnce(GameTestHelper h) {
+	public static void aSectionComesApartIntoWhatItWasBuiltFrom(GameTestHelper h) {
 		BlockPos tank = p(1, 2, 1), lox = p(6, 2, 1), cargo = p(11, 2, 1);
 		section(h, keroseneTank(), tank);
 		section(h, oxygenTank(), lox);
@@ -609,14 +652,20 @@ public class RocketTests {
 		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 		player.gameMode.destroyBlock(h.absolutePos(cargo.offset(2, 0, 0)));
 		h.runAfterDelay(1, () -> {
-			assertGone(h, keroseneTank(), tank);
-			assertGone(h, oxygenTank(), lox);
-			assertGone(h, hold(), cargo);
-			int tanks = count(h, keroseneTank().asItem()), loxTanks = count(h, oxygenTank().asItem());
-			h.assertTrue(tanks == 1, "a kerosene tank broken at a corner with a pickaxe should drop once: " + tanks);
-			h.assertTrue(loxTanks == 1, "an oxygen tank broken at a corner by anything else should drop once: "
-				+ loxTanks);
-			h.assertTrue(count(h, hold().asItem()) == 0, "a hold broken by hand shouldn't drop");
+			AssemblyTests.assertTakenApart(h, RocketSection.blueprint(Kind.KEROSENE_TANK), core(keroseneTank(), tank),
+				HATCH, tank.offset(2, 1, 2));
+			AssemblyTests.assertTakenApart(h, RocketSection.blueprint(Kind.OXYGEN_TANK), core(oxygenTank(), lox),
+				HATCH, lox.offset(0, 1, 0));
+			AssemblyTests.assertTakenApart(h, RocketSection.blueprint(Kind.CARGO), core(hold(), cargo), HATCH,
+				cargo.offset(2, 0, 0));
+			int plates = count(h, ModBlocks.TITANIUM_PLATING.get().asItem());
+			int casings = count(h, ModBlocks.ALUMINIUM_CASING.get().asItem());
+			h.assertTrue(plates == 1, "a kerosene tank broken with a pickaxe should drop its plate, once: " + plates);
+			h.assertTrue(casings == 1, "an oxygen tank broken by anything else should drop its casing, once: "
+				+ casings);
+			h.assertTrue(count(h, ModBlocks.STEEL_CASING.get().asItem()) == 0, "a hold broken by hand shouldn't drop");
+			h.assertTrue(count(h, ModRocket.KEROSENE_TANK_ITEM.get()) + count(h, ModRocket.OXYGEN_TANK_ITEM.get())
+				+ count(h, ModRocket.CARGO_HOLD_ITEM.get()) == 0, "and none of them their item");
 			h.assertTrue(count(h, Items.APPLE) == 3, "what a hold held should spill: " + count(h, Items.APPLE));
 			h.succeed();
 		});
@@ -915,7 +964,8 @@ public class RocketTests {
 
 	/**
 	 * A crumpled engine (0.54.0) grounds its rocket until its legs are mended with four titanium sheets, used on any
-	 * part; three aren't enough. Broken while crumpled, it drops crumpled, and goes down crumpled again.
+	 * part; three aren't enough. Taken apart while crumpled, its core keeps it crumpled, and an engine built round it
+	 * again stands crumpled.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
 	public static void aCrumpledEngineIsGroundedUntilMendedWithTitanium(GameTestHelper h) {
@@ -941,25 +991,35 @@ public class RocketTests {
 			+ problems(mended));
 		crew.stopRiding();
 
-		// broken crumpled, it comes back crumpled
+		// taken apart crumpled, its core stays crumpled, drops crumpled, and an engine built round it again is too
 		crumple(h, ENGINE);
 		TestPlayer miner = GT.player(h, p(7, 2, 3));
 		miner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
 		miner.gameMode.destroyBlock(h.absolutePos(ENGINE.offset(2, 0, 0)));
-		h.runAfterDelay(1, () -> {
-			List<ItemEntity> drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(p(0, 0, 0)))
-				.minmax(new AABB(h.absolutePos(p(15, 8, 15)))), e -> e.getItem().is(engine().asItem()));
-			h.assertTrue(drops.size() == 1 && RocketEngineBlock.crumpled(drops.get(0).getItem()),
-				"it should drop once, crumpled: " + drops.stream().map(e -> e.getItem().getTag()).toList());
-			ItemStack item = drops.get(0).getItem().copy();
-			drops.get(0).discard();
-			// set down on the floor beside the rocket
-			TestPlayer builder = GT.player(h, p(5, 2, 12));
-			GT.click(h, builder, p(2, 1, 12), Direction.UP, 1, item);
-			h.assertTrue(crumpled(h, p(1, 2, 11)), "placed again, it should still be crumpled: "
-				+ h.getBlockState(p(2, 2, 12)));
-			h.succeed();
-		});
+		BlockPos core = core(engine(), ENGINE), again = p(1, 2, 11);
+		h.startSequence()
+			.thenExecuteAfter(1, () -> {
+				BlockState left = h.getBlockState(core);
+				h.assertTrue(left.is(ModRocket.ENGINE_CORE.get()) && RocketEngineCoreBlock.crumpled(left),
+					"taken apart, its core should stay crumpled: " + left);
+				miner.gameMode.destroyBlock(h.absolutePos(core));
+			})
+			.thenExecuteAfter(1, () -> {
+				List<ItemEntity> drops = h.getLevel().getEntitiesOfClass(ItemEntity.class,
+					new AABB(h.absolutePos(p(0, 0, 0))).minmax(new AABB(h.absolutePos(p(15, 8, 15)))),
+					e -> e.getItem().is(ModRocket.ENGINE_ITEM.get()));
+				h.assertTrue(drops.size() == 1 && RocketEngineBlock.crumpled(drops.get(0).getItem()),
+					"its core should drop once, crumpled: " + drops.stream().map(e -> e.getItem().getTag()).toList());
+				ItemStack item = drops.get(0).getItem().copy();
+				drops.get(0).discard();
+				// set down on the floor beside the rocket, and its hull built round it
+				TestPlayer builder = GT.player(h, p(5, 2, 12));
+				GT.click(h, builder, core(engine(), again).below(), Direction.UP, 1, item);
+				lay(h, Kind.ENGINE, again, Kind.ENGINE.core());
+			})
+			.thenExecuteAfter(1, () -> h.assertTrue(crumpled(h, again), "built again round it, it should still be "
+				+ "crumpled: " + h.getBlockState(core(engine(), again))))
+			.thenSucceed();
 	}
 
 	/** The test rocket, full, launched with this rider in its first seat and coming down from {@code height} m. */

@@ -10107,6 +10107,10 @@ if __name__ == '__main__':
     # the hand flask (lab glass carried with what it holds, 0.56.0): its cork, model and recipe
     import gen_flasks
     gen_flasks.run(sys.modules[__name__])
+    # multiblocks built a block at a time (0.63.0): their cores' models, loot, tags and text, after the multiblocks'
+    # own generators, whose formed blocks' loot tables it takes away
+    import gen_assembly
+    gen_assembly.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

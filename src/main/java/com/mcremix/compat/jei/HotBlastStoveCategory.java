@@ -37,7 +37,7 @@ public class HotBlastStoveCategory extends AbstractRecipeCategory<Gas> {
 
 	public HotBlastStoveCategory(IGuiHelper gui) {
 		super(TYPE, Component.translatable("mcremix.jei.hot_blast_stove"),
-			gui.createDrawableItemStack(ModBlastFurnace.STOVE.asStack()), Page.WIDTH, Page.HEIGHT);
+			gui.createDrawableItemStack(ModBlastFurnace.STOVE_ITEM.asStack()), Page.WIDTH, Page.HEIGHT);
 	}
 
 	static List<Gas> all() {
