@@ -23,7 +23,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * list cannot be widened in place (a point of interest type is a record, so changing its list changes its hash, and
  * the registry holding it loses it). So the new beds' heads are answered for here, where the world asks which point of
  * interest a block is: placing a bed, loading a chunk. So with a fisherman's workplace, vanilla's barrel: each wood's
- * own barrel is one too (0.73.0).
+ * own barrel is one too (0.75.0).
  */
 @Mixin(PoiTypes.class)
 public abstract class PoiTypesMixin {

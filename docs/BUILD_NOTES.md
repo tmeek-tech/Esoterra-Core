@@ -8452,7 +8452,7 @@ bench left more than six out only by a longer way round, with nothing beside it 
 mined while a bench on its other side still holds it), stays up until something next to it changes; a schematicannon
 setting a hanging bench before the one it hangs from loses it.
 
-## 113. A look of its own for every wood's chests, tables and barrels (0.73.0)
+## 114. A look of its own for every wood's chests, tables and barrels (0.75.0)
 
 Taran asked on 2026-11-30 at 21:54 UTC, of 0.67.0's chests and tables: "Can you make a unique look for every chest and
 crafting table and do barrels in every wood type with a unique look too? Make the textures high quality." Read (said in
@@ -8460,7 +8460,7 @@ the thread, kept unless Taran objects) as: each wood its own design, themed on w
 vanilla's sixteen pixels a block rather than recoloured from vanilla's; vanilla's oak chest, trapped chest and crafting
 table stay as they are; vanilla's barrel is spruce-coloured, so it stays the spruce one, and the other ten woods, oak
 among them, get barrels. Built on main at 0.70.0 (ca80fb72), merged with main at 0.71.0 (1df4608d), 0.71.2
-(fd2095e7, with 0.71.1) and 0.72.0 (8ad90ffa), whose versions landed first, to land as 0.73.0.
+(fd2095e7, with 0.71.1) and 0.72.0 (8ad90ffa), whose versions landed first, to land as 0.75.0.
 
 **The looks** (`tools/gen_wood_looks.py`, new). Every face is drawn in code, pixel by pixel, in the wood's own colours
 (fitted from its planks) with fittings in colours picked from vanilla's own (iron bars, gold, copper and oxidized
@@ -8549,7 +8549,7 @@ trapped chests' red rings; double chests of every wood, plain and trapped, their
 and open and lying on their side with their heads out; a cherry chest opened, its lid's underside and dark inside
 showing as the lid swung shut; the items in the hand and hotbar; and the Functional Blocks tab, the barrels after
 vanilla's. The look found one thing: jungle's table grid, in the panel's own colour, was too faint to read as a
-crafting table, so it was darkened (0.88 of its cells' lightness to 0.71). Pictures in `builds/screenshots/0.73.0`.
+crafting table, so it was darkened (0.88 of its cells' lightness to 0.71). Pictures in `builds/screenshots/0.75.0`.
 
 Known gaps: every barrel's open top is the same shape, in its own wood's colours; a resource pack that redraws
 vanilla's chest, crafting table or barrel redraws only vanilla's (oak's chests and table, spruce's barrel), not the

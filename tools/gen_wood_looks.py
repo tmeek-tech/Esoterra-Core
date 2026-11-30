@@ -1,5 +1,5 @@
 """
-Each wood's own look for its chest, trapped chest, crafting table and barrel (0.73.0, Taran's ask of 2026-11-30: "Can
+Each wood's own look for its chest, trapped chest, crafting table and barrel (0.75.0, Taran's ask of 2026-11-30: "Can
 you make a unique look for every chest and crafting table and do barrels in every wood type with a unique look too?
 Make the textures high quality."). gen_wood.py saves what this draws.
 

@@ -112,7 +112,7 @@ public class ModTags {
 		 */
 		public static final TagKey<Item> PLANKS_WITH_OWN_CHESTS = tag("planks_with_own_chests");
 		/**
-		 * The planks of the woods with a barrel of their own (0.73.0): every one but spruce, whose is vanilla's. Planks
+		 * The planks of the woods with a barrel of their own (0.75.0): every one but spruce, whose is vanilla's. Planks
 		 * and slabs of one of them all alike make that wood's barrel, not vanilla's.
 		 */
 		public static final TagKey<Item> PLANKS_WITH_OWN_BARRELS = tag("planks_with_own_barrels");

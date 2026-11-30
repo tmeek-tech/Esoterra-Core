@@ -1,12 +1,12 @@
 """
 A chest, a trapped chest and a crafting table in every wood (0.67.0, Taran's ask of 2026-11-30: "Can you add chests and
-crafting tables in every wood type?", and on the card, trapped chests too), and a barrel in every wood (0.73.0, Taran:
+crafting tables in every wood type?", and on the card, trapped chests too), and a barrel in every wood (0.75.0, Taran:
 "... do barrels in every wood type with a unique look too"). Vanilla's chests and crafting table are the oak ones and
 vanilla's barrel the spruce one, so the other woods each get their own, read from WoodSpecies.java so the Java stays
 the one list. gen_assets.py calls run() after gen_assembly, passing itself; this file adds to the lang and tag files
 written before it and owns the files of its own blocks and of the vanilla recipes it takes over.
 
-Each is drawn in its wood's own look by gen_wood_looks.py (0.73.0, Taran: "a unique look for every chest and crafting
+Each is drawn in its wood's own look by gen_wood_looks.py (0.75.0, Taran: "a unique look for every chest and crafting
 table ... Make the textures high quality"), which this saves.
 
 Eight of a wood's own planks make its chest and four its table, six with two of its slabs its barrel, and its chest
