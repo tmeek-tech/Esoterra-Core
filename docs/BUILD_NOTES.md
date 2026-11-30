@@ -6693,9 +6693,12 @@ drawn by Create's custom item renderer: what the item keeps is loaded into a blo
 nowhere (cached by the item's tag, 64 at most), whose pools are drawn exactly as the piece's renderer draws them set
 down, then the glass model over them so the liquid shows through it.
 
-**The flask** (`FlaskItem`, `tools/gen_flasks.py`). A glass bottle stoppered with any wooden button: a small bottle in
-the lab's glass with a cork, holding up to 1,000 mB of one liquid, any amount, under the item's `Fluid` tag (none when
-empty, so empties stack to 16; a filled one stacks to 1 and is called "Flask of ..."). It takes what lab glass takes:
+**The flask** (`FlaskItem`, `tools/gen_flasks.py`). A glass bottle stoppered with any wooden button: a small bottle with
+a cork, holding up to 1,000 mB of one liquid, any amount, under the item's `Fluid` tag (none when empty, so empties
+stack to 16; a filled one stacks to 1 and is called "Flask of ..."). Its glass is the lab's a little less clear (each
+pixel's alpha + 28, `flask_glass.png`), as an empty one in the lab's own glass was a cork floating over nothing in a
+slot or the hand; its cork sits on the neck's mouth, where the neck's top face is left out, since a cork down inside
+the neck was cut away by the neck's glass, drawn first. It takes what lab glass takes:
 no gas and nothing past Hot. It is a Forge fluid container (`IFluidHandlerItem`) that changes only a stack of one, so
 Create's spout fills one flask of a stack and its item drain empties one. Used on lab glass it pours in what fits first
 (`LabGlass.useContainer`), so a part-full flask tops up the glass rather than itself; failing that it takes as a bucket
@@ -6708,4 +6711,32 @@ fluids, it is tipped out. Its tooltip shows its liquid's structural formula, as 
 
 **Text.** The round flask's and cow receiver's tooltips say pieces keep what they hold and a flask takes any amount;
 the still's Ponder scene has two new boxes, a flask taking the 100 mB acetone cut and a piece keeping what it holds
-when mined, and the glass lab chapter has an optional "Flasks" quest after "Splitting Wood Spirit" (163 quests).
+when mined, and the glass lab chapter has an optional "Flasks" quest after "Splitting Wood Spirit" (171 quests with
+main's).
+
+**Review.** One round found one fault: the flask took from anything holding fluids before the block's turn, so on the
+side of a Create item drain holding the same liquid it drank from the drain rather than being emptied into it, as a
+bucket is. It now only pours first, leaving taking to the block's own rules; `aFlaskPoursWhatFitsBeforeItTakes` checks
+it.
+
+**Tests** (`LabCarryTests`, 7 new): a round flask mined whole keeps its wood spirit and vinegar and sets down holding
+them, an empty one stacking with new ones; a still's round flask picked up mid-batch and set back carries on, the
+bucket coming over whole; a hot tube keeps its catalyst and a settling flask what settled, mined, drilled or wrenched,
+nothing dropped loose, and a cracked one leaves its naphthalene; a cow receiver keeps its cuts and turn, a condenser its
+water; one flask of two takes a 300 mB cut whole from the side clicked and pours it into a round flask, named for it,
+stacking to 1 and showing methanol's formula; a flask pours what fits into a basin before it takes, and an item drain
+empties it; Create's spout fills one of a stack and its drain empties it, it holds no gas, nothing past Hot and no
+second liquid, sneaking tips it out, and the recipe makes one. 667 of 667 plain, 674 of 674 with companions and 667 of
+667 with FTB Quests (171 quests; one earlier quests run lost `moltenSodiumMeetingWaterGoesOffWithABangAndAFire`, its
+explosion's fire a roll, untouched here); with 0.53.2 merged in, as the shared source holds it, 668 of 668 plain.
+
+**Checked in game.** A dev server driven over RCON and a client joined to it. Filled flasks and kept pieces in the
+hotbar, the hand, item frames and on the ground show what they hold; their tooltips list it (the flask of methanol with
+its formula). In survival, an empty flask, one of 8, took the receiver's 100 mB acetone cut from the side clicked into
+a new slot, a flask of 300 mB methanol poured it all into an empty round flask, and a kept round flask set down held
+its wood spirit and vinegar, then mined came back whole into the inventory. The flask's first look, in the lab's own
+glass with its cork down in the neck, read badly in the hand (see above), so it was redrawn and looked at again.
+Pictures in `builds/screenshots/0.56.0`.
+
+Known gaps: the flask doesn't scoop from or pour into the world, by design; a flask used on another mod's block that
+handles fluid items in its own way follows that block's rules. The bench-block card is still open.
