@@ -35,9 +35,9 @@ import net.minecraftforge.items.ItemStackHandler;
 /**
  * A hot tube: a glass tube over a fire with a catalyst inside, which does the Steel Furnace's catalyst jobs that need
  * no more than Hot (the distillation design's bench): methanol over copper mesh into formaldehyde, ethanol over alumina
- * into ethylene. It works {@code feed} mB at a time at the Steel Furnace's pace, and the catalyst wears by the fluid run
- * over it, as in the Furnace. Right-click with the catalyst to put it in, with an empty hand to take it out; funnels
- * put it in too.
+ * into ethylene or, since 0.71.0, over the zinc catalyst into butadiene. It works {@code feed} mB at a time at the
+ * Steel Furnace's pace, and the catalyst wears by the fluid run over it, as in the Furnace. Right-click with the
+ * catalyst to put it in, with an empty hand to take it out; funnels put it in too.
  */
 public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 	public static final int CATALYST_STACK = 16;

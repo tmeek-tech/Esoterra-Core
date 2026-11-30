@@ -1,0 +1,27 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "mcremix:polybutadiene"
+    },
+    {
+      "item": "mcremix:polybutadiene"
+    },
+    {
+      "item": "mcremix:polybutadiene"
+    },
+    {
+      "item": "mcremix:polybutadiene"
+    },
+    {
+      "tag": "forge:dusts/sulfur"
+    }
+  ],
+  "results": [
+    {
+      "item": "mcremix:rubber",
+      "count": 4
+    }
+  ]
+}

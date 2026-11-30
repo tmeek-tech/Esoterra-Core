@@ -69,7 +69,8 @@ def run(gen):
 
 def zinc_catalyst():
     """The heap of tablets, back to front, each one's edge creasing the one it lies over, then outlined as the car's
-    items are: 0.45 of the colours beside it on the lit top and left, 0.36 on the shaded bottom and right."""
+    items are: 0.45 of the colours beside it on the lit top and left, 0.36 on the shaded bottom and right, and 0.5 in
+    a gap the tablets close round."""
     colour, owner = {}, {}
     for k, (ox, oy) in enumerate(TABLETS):
         mine = {(ox + x, oy + y): TABLET_COLOURS[ch] for y, row in enumerate(TABLET) for x, ch in enumerate(row)
@@ -86,13 +87,22 @@ def zinc_catalyst():
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     for p, rgb in colour.items():
         img.putpixel(p, rgb + (255,))
+    # what lies outside the heap, reached from its edge; a gap the tablets close round is a crevice instead
+    outside, todo = set(), [(x, y) for x in range(16) for y in (0, 15)] + [(x, y) for x in (0, 15) for y in range(16)]
+    while todo:
+        p = todo.pop()
+        if p in outside or p in colour or not (0 <= p[0] < 16 and 0 <= p[1] < 16):
+            continue
+        outside.add(p)
+        todo += [(p[0] + dx, p[1] + dy) for dx, dy in NEXT]
     for y in range(16):
         for x in range(16):
             if (x, y) in colour:
                 continue
             beside = [colour[(x + dx, y + dy)] for dx, dy in NEXT if (x + dx, y + dy) in colour]
             if beside:
-                k = (gen_car_items.OUTLINE_LIT if (x + 1, y) in colour or (x, y + 1) in colour
+                k = (gen_car_items.OUTLINE_CREVICE if (x, y) not in outside
+                     else gen_car_items.OUTLINE_LIT if (x + 1, y) in colour or (x, y + 1) in colour
                      else gen_car_items.OUTLINE_SHADOW)
                 img.putpixel((x, y), tuple(round(sum(c[i] for c in beside) / len(beside) * k) for i in range(3))
                              + (255,))
