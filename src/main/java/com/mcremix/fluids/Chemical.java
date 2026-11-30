@@ -340,7 +340,14 @@ public enum Chemical {
 	 * Naphtha reformed over alumina in a Steel Furnace at Hot, giving off hydrogen, as refineries make high-octane
 	 * gasoline (Taran's card): a clear, pale orange spirit, what a gasoline engine runs on at its full power.
 	 */
-	GASOLINE("gasoline", 0xFFF0A860, MapColor.COLOR_ORANGE, 745, 400, 300, true);
+	GASOLINE("gasoline", 0xFFF0A860, MapColor.COLOR_ORANGE, 745, 400, 300, true),
+	// synthetic rubber (0.71.0)
+	/**
+	 * Ethanol run over the zinc catalyst at Hot, giving off hydrogen, as Lebedev first made it in 1932: a colourless gas
+	 * twice as heavy as air. Squeezed with a touch of molten sodium it sets into polybutadiene, a synthetic rubber. Let
+	 * loose, it sinks and flashes at a flame ({@link ButadieneCloud}).
+	 */
+	BUTADIENE("butadiene", 0xFFEEEAE0, MapColor.NONE, 2, 10, 300, true, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

@@ -1,0 +1,25 @@
+{
+  "type": "mcremix:steel_furnace",
+  "heat": "hot",
+  "processingTime": 100,
+  "catalyst_lasts": 16000,
+  "ingredients": [
+    {
+      "item": "mcremix:zinc_catalyst"
+    },
+    {
+      "fluid": "mcremix:ethanol",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "mcremix:butadiene",
+      "amount": 125
+    },
+    {
+      "fluid": "mcremix:hydrogen",
+      "amount": 125
+    }
+  ]
+}

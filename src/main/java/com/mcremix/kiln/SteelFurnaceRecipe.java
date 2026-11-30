@@ -1,7 +1,9 @@
 package com.mcremix.kiln;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
@@ -14,7 +16,10 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder.Pro
 import com.simibubi.create.foundation.fluid.FluidIngredient;
 
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
@@ -26,7 +31,9 @@ import net.minecraftforge.items.wrapper.RecipeWrapper;
  * listed, in {@link #getProcessingDuration()} ticks at that heat and half as long for each level hotter. Some run over
  * a catalyst lying in the chamber, the recipe's one item ingredient, which wears away by {@link #catalystLasts()} mB
  * of the fluid run over it rather than by the batch. Some take a second fluid with the first, as naphtha is cracked
- * with steam ({@link #coFeed()}), which waits in a tank of its own.
+ * with steam ({@link #coFeed()}), which waits in a tank of its own. A third fluid, if a recipe gives one, is given off
+ * into the byproduct tank, as firing gives off coal's tar, and burns off at the chimney when there is no room for it:
+ * cracking naphtha gives off a little butadiene so (0.71.0, {@link #givenOff()}).
  */
 public class SteelFurnaceRecipe extends ProcessingRecipe<RecipeWrapper> {
 	public static final int DEFAULT_CATALYST_LASTS = 16000;
@@ -70,6 +77,24 @@ public class SteelFurnaceRecipe extends ProcessingRecipe<RecipeWrapper> {
 		return recipes.isEmpty() ? null : recipes.get(0);
 	}
 
+	/**
+	 * What any of {@code recipes} runs over, by name, as "Alumina or Zinc Catalyst": what a Steel Furnace or hot tube
+	 * says it needs when none of it lies there, since ethanol takes either (0.71.0).
+	 */
+	public static Component catalystNames(List<SteelFurnaceRecipe> recipes) {
+		MutableComponent names = null;
+		Set<Item> named = new HashSet<>();
+		for (SteelFurnaceRecipe r : recipes) {
+			if (r.catalyst() == null || r.catalyst().getItems().length == 0)
+				continue;
+			ItemStack first = r.catalyst().getItems()[0];
+			if (named.add(first.getItem()))
+				names = names == null ? first.getHoverName().copy()
+					: Component.translatable("mcremix.goggles.either", names, first.getHoverName());
+		}
+		return names == null ? Component.empty() : names;
+	}
+
 	public FluidIngredient feed() {
 		return getFluidIngredients().get(0);
 	}
@@ -96,6 +121,21 @@ public class SteelFurnaceRecipe extends ProcessingRecipe<RecipeWrapper> {
 
 	public HeatLevel heat() {
 		return heat;
+	}
+
+	/** The fluids a batch gives into the product tanks: the first two it gives. */
+	public List<FluidStack> products() {
+		List<FluidStack> results = getFluidResults();
+		return results.size() > 2 ? results.subList(0, 2) : results;
+	}
+
+	/**
+	 * The fluid a batch gives off into the byproduct tank, its third, or empty if it gives two or fewer: cracking
+	 * naphtha gives off butadiene (0.71.0). It never holds a batch up, burning off when there is no room for it.
+	 */
+	public FluidStack givenOff() {
+		List<FluidStack> results = getFluidResults();
+		return results.size() > 2 ? results.get(2).copy() : FluidStack.EMPTY;
 	}
 
 	/** What a batch lays down in the tray, its one item result, or empty if it gives only fluids. */
@@ -141,9 +181,10 @@ public class SteelFurnaceRecipe extends ProcessingRecipe<RecipeWrapper> {
 		return true;
 	}
 
+	/** Two into the product tanks and a third given off ({@link #givenOff()}). */
 	@Override
 	protected int getMaxFluidOutputCount() {
-		return 2;
+		return 3;
 	}
 
 	@Override

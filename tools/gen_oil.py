@@ -560,12 +560,15 @@ def recipes():
                     (('sour_gas', 50), ('naphtha', 250), ('kerosene', 150), ('diesel', 200), ('heavy_oil', 200),
                      ('bitumen', 150))],
         'boiling_points': [20, 100, 210, 300, 375, 400], 'close': [False] * 5})
-    # naphtha cracked with steam at Searing: ethylene, and fuel gas with it
+    # naphtha cracked with steam at Searing: ethylene, and fuel gas with it; and since 0.71.0 (Taran's card: butadiene
+    # both from ethanol and from cracking) a little butadiene, given off into the byproduct tank as a third fluid, a
+    # sixth of the ethylene as from a real cracker, burning off at the chimney if no pipe draws it
     G.recipe('steel_furnace/naphtha_cracking', {
         'type': 'mcremix:steel_furnace', 'heat': 'searing', 'processingTime': 100,
         'ingredients': [{'fluid': 'mcremix:naphtha', 'amount': 250},
                         {'fluid': 'mcremix:pressurized_steam', 'amount': 100}],
-        'results': [{'fluid': 'mcremix:ethylene', 'amount': 150}, {'fluid': 'mcremix:fuel_gas', 'amount': 100}]})
+        'results': [{'fluid': 'mcremix:ethylene', 'amount': 150}, {'fluid': 'mcremix:fuel_gas', 'amount': 100},
+                    {'fluid': 'mcremix:butadiene', 'amount': 25}]})
     # heavy oil left to stand cool drops its wax; what is left is fuel oil
     G.recipe('settling/paraffin_wax', {
         'type': 'mcremix:settling', 'processingTime': 200,

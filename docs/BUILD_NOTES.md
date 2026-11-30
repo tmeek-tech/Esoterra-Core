@@ -8117,7 +8117,123 @@ Furnace or stove built mirrored never forms (each fits one way round); a fifth s
 furnace works with four at most; a crucible, hopper or pipe built in keeps nothing it held; and the goggles' action-bar
 line is the one multiblock pop-up left.
 
-## 109. Ilmenite only in the bottom two thirds of the Basalt Galleries (0.70.2)
+## 109. Synthetic rubber: ethanol over a zinc catalyst, squeezed with sodium (0.71.0)
+
+Taran asked on 2026-11-30 at 19:54 UTC: "Can you add a way to get rubber synthetically without jungle trees?" Rubber
+came only from latex tapped from living jungle trees (0.48.0, section 70). Built on main at 0.68.1 (8605d3ec), then
+merged with 0.69.0 (39e964e7), with 0.69.1 (cdfc83c6, pull request #63), with 0.69.2 (95cddff7, pull request #64,
+section 106), with 0.69.3 (510cbc05, pull request #65, section 107) and with 0.70.0 (20541d7f, pull request #67, section
+108, the shared source then). Two cards went to Taran with it, built on Claude's picks at first; Taran kept one pick and
+widened the other (below).
+
+**The route** (`tools/gen_rubber.py`; card 2, Claude's pick: ethanol over a zinc catalyst). Lebedev's process of 1932
+and the Buna rubber made from it, each step one the player already knows:
+
+- **Zinc Catalyst** (`ModCar.ZINC_CATALYST`): four zinc oxide and an alumina pressed into two
+  (`compacting/zinc_catalyst`), as the Iron Catalyst is iron nuggets and alumina.
+- **Butadiene** (`Chemical.BUTADIENE`, a gas, so no bucket): ethanol over the zinc catalyst lying in a Steel Furnace's
+  chamber at Hot gives 125 mB of butadiene and 125 of hydrogen for every 250, 100 ticks a batch, the catalyst wearing
+  an item every 16 buckets (`steel_furnace/butadiene`; two ethanol give a butadiene, a hydrogen and two water, the
+  water going up the chimney as ethylene's does). Over alumina ethanol still gives ethylene: the catalyst lying in the
+  chamber picks the job (`SteelFurnaceRecipe.pick`), as for reforming and cracking naphtha. A hot tube does it too,
+  250 mB at a time, and `HotTubeBlockEntity.find` now picks its job by its catalyst the same way. Before, it took the
+  first job that took the fluid, so with two ethanol jobs a tube holding the zinc catalyst could have stood waiting for
+  alumina.
+- **Butadiene from cracking** (card 2, Taran's answer: both). Naphtha cracked with steam at Searing still gives 150 mB
+  of ethylene and 100 of fuel gas a batch, and now gives off 25 of butadiene too, a sixth of the ethylene as a real
+  cracker's C4 cut is (`steel_furnace/naphtha_cracking`). A Steel Furnace recipe may give a third fluid
+  (`SteelFurnaceRecipe.givenOff`): it goes into the byproduct tank that firing fills (`KilnBlockEntity.giveOff`, now
+  protected), for a pipe to draw off, and with no room there it burns off at the chimney, as coal's tar does, so a
+  cracker that pays it no mind keeps running. Hot tubes take no job that gives off a third fluid. JEI shows it as a
+  third result, its tooltip saying where it goes.
+- **Polybutadiene** (`ModCar.POLYBUTADIENE`): butadiene squeezed in a Pressurizer at 256 RPM or faster, no heat wanted,
+  with 5 mB of molten sodium piped in beside every 125 mB (a second fluid, in its own tank), 80 ticks a bale at 256
+  (`pressurizing/polybutadiene`): sodium-made polybutadiene was the Soviet SK-B and the German Buna, BUtadiene and
+  NAtrium.
+- **Rubber**: four polybutadiene mixed hot with sulfur cure into four Rubber (`mixing/rubber_from_polybutadiene`), the
+  item raw rubber cures into, so tyres, wheels and everything rubber goes into take either (card 1, Claude's pick: same
+  rubber, same tyres).
+
+A bale is worth a raw rubber, so a tyre's six rubber take 1,500 mB of ethanol this way, as many millibuckets as of
+latex the tap way.
+
+**Butadiene let loose** (`ButadieneCloud`, `ModEntities.BUTADIENE_CLOUD`, `Gases.escape`). Twice as heavy as air, it
+sinks and pools as the faintest warm haze, a bucket's worth hanging fifteen seconds; it harms nothing that breathes
+it, but flashes at a flame as fuel gas does (`FlammableGasCloud`).
+
+**Pictures** (`tools/gen_rubber.py`). Polybutadiene is a bale of pale amber, three quarters on as synthetic rubber is
+baled, with a gloss streak across its top and a glint on its front edge, drawn in `gen_car_items`' rows of letters
+(`gen_car_items.texture` now takes art from another file). The Zinc Catalyst is a heap of six pressed tablets in zinc
+oxide's cool white, each a short disc with its rim in shade, creased where one lies over another. Outlines take the
+colours beside them by 0.65.0's rule (0.45 on the lit sides, 0.36 on the shaded, 0.5 in a gap the tablets close
+round), never near-black. Butadiene's fluid is a colourless gas's (`gen_assets.CHEMICALS`, `GASES`).
+
+**Formulas** (`gen_formulas`). Butadiene shows CH2=CH-CH=CH2 as a skeletal zigzag (C4H6), and polybutadiene its chain,
+the double bond moved to the middle of each unit ((C4H6)n). Polyisoprene's drawing is now on raw rubber and latex
+only: cured rubber and tyres may be either chain, so they show neither.
+
+**Text.** Tooltips for the Zinc Catalyst and Polybutadiene; the Steel Furnace's fluid jobs and the hot tube's list
+ethanol over the zinc catalyst (`gen_gasoline.lang`, which owns them). A Ponder scene, "Making rubber from ethanol"
+(`CarScenes.synthetic`, `ponder/rubber/synthetic.nbt`: on a 5x5 plant floor, a Steel Furnace fed ethanol from a tank
+behind it, its top piped over in steel to a Pressurizer turned by a motor between the two, and a tank of molten sodium
+on its far side piped into the vessel's, all in a row the camera sees side on), six boxes, on the catalyst,
+polybutadiene and Rubber; Rubber shows the tree tap's scene too. A quest, "Synthetic Rubber", in the off-road chapter
+after Polyethylene and Molten Sodium, its task a polybutadiene. The Rubber quest now opens when either the Tree Tap or
+Synthetic Rubber is done (FTB Quests' `dependency_requirement: "one_completed"`, written for a quest given `any_dep` in
+`tools/gen_quests.py`), so its lines to the vinegar and sulfur quests went (the synthetic way needs no vinegar), and its
+text says polybutadiene cures the same way. Its key, title and task are unchanged, so its progress stays. For cracking's
+butadiene: the Steel Furnace's tooltip, the cracking Ponder scene's products box, a box in the synthetic rubber scene
+("Cracking naphtha gives off a little butadiene too"), and a line each in the Synthetic Rubber and Cracking Naphtha
+quests.
+
+**Cards** (2026-11-30, about 20:20 UTC; the build is on the picks). (1) Synthetic tyres: the same rubber and the same
+tyres (built), or tyres of their own that roll easier but grip worse in the rain; Taran chose the same rubber and the
+same tyres at 21:09 UTC. (2) Butadiene's source: ethanol over a zinc catalyst (built first), naphtha cracking giving a
+third gas off every ethylene plant, or both; Taran chose both at 21:09 UTC, and cracking's butadiene was added (above).
+
+**Tests** (`RubberTests`, 6 new, and one more check in `CrudeOilTests`). `ethanolOverTheZincCatalystGivesButadiene`: two
+Steel Furnaces burning wood spirit, each fed 500 mB of ethanol, one with the zinc catalyst in its chamber and one with
+alumina, give 250 mB of butadiene and 250 of hydrogen, and 500 of ethylene; hot tubes over a fire, 250 mB each, give 125
+and 125, and 250 of ethylene with no butadiene; a pipe draws the butadiene off the furnace.
+`withNoCatalystEitherNamesBoth`: a furnace and a tube fed ethanol with neither catalyst there both name alumina and the
+zinc catalyst in their goggles. `naphthaCracksWithSteamIntoEthyleneAndFuelGas` (`CrudeOilTests`) now also finds 50 mB of
+butadiene given off into the byproduct tank by its two batches, which a pipe draws off;
+`butadieneFromCrackingBurnsOffWithNoRoom`: a batch cracked with the byproduct tank already full of butadiene still goes,
+its ethylene and fuel gas into their tanks, and the furnace burns the butadiene off, the tank still holding its bucket.
+`butadieneWithSodiumSetsIntoPolybutadiene`: at 256 RPM, 250 mB of butadiene and 10 of molten sodium, piped in at the
+vessel's sides, set into two bales, the tanks empty; with no sodium a Pressurizer waits, and at 128 RPM it is too slow.
+`theCatalystPressesAndPolybutadieneCuresIntoRubber`: the four recipes load, the catalyst presses two to a batch and four
+polybutadiene cure into four rubber. `butadieneLetLooseSinksAndFlashesAtAFlame`: a bucket let loose high up hangs as one
+cloud and sinks, a pig in it unharmed, and one by a campfire flashes, setting an armour stand alight. On 0.71.0 alone
+and once merged with 0.69.2, 705 of 705 GameTests plain, 712 of 712 with `-Pcompanions` and 705 of 705 with `-Pquests`
+(174 quests); on the final tree, merged with 0.69.3 and 0.70.0 too, 710 of 710, 717 of 717 and 710 of 710;
+`tools/gen_assets.py` and `tools/gen_quests.py` run again changed nothing, and `tools/check_zfight.py` found no fights.
+
+**Review.** One round over the whole change. It found one thing to fix: with ethanol fed and neither catalyst there,
+a Steel Furnace's or hot tube's goggles named whichever of alumina and the zinc catalyst the game happened to list
+first, so a furnace whose alumina wore out could have asked for zinc. They now name every catalyst that would do,
+"Needs Zinc Catalyst or Alumina in the chamber" (`SteelFurnaceRecipe.catalystNames`, `mcremix.goggles.either`), and
+`withNoCatalystEitherNamesBoth` checks both machines. Two comments were tidied.
+
+**Checked in game.** On the dev server over RCON, with a client joined: the Zinc Catalyst and Polybutadiene in the
+inventory beside raw rubber and rubber, and their tooltips, polybutadiene's with its formula; JEI's Steel Furnace page
+for the catalyst (it and ethanol in, butadiene and hydrogen out, Hot, 5 s) and Pressurizing page for polybutadiene
+(butadiene and molten sodium in, 256 RPM, 4 s); after Taran's answer, JEI's cracking page with butadiene as a third
+result and its tooltip; the Ponder scene through all six boxes, cracking's among them; and a Steel Furnace fed
+ethanol with nothing in its chamber, its goggles reading "Needs Zinc Catalyst or Alumina in the chamber". The look found
+one thing: the first layout hid the molten sodium tank behind the Pressurizer, so the build was laid out in a row the
+camera sees side on (the motor between the furnace and the Pressurizer, the sodium tank on the Pressurizer's far
+side), and the sodium step's box moved off the build. Pictures in `builds/screenshots/0.71.0`.
+
+Known gaps: the Rubber quest opens on either way to rubber, so it no longer waits for the vinegar and sulfur quests
+(FTB Quests can't say "either of these, and that one"); a Steel Furnace keeps one wear count for whatever catalyst
+lies in it, so wear run up on alumina carries over to the zinc catalyst, as it did between naphtha's two jobs; with
+both catalysts in its chamber, which job a furnace does depends on the order the game lists its recipes in; and a
+cracker whose butadiene nobody draws off flares it at the chimney every batch once its byproduct tank is full, with
+the black smoke and the whoosh coal's tar has, and its tar from firing has nowhere to go while butadiene fills the
+tank (or the other way round).
+
+## 110. Ilmenite only in the bottom two thirds of the Basalt Galleries (0.71.1)
 
 Taran asked on 2026-11-30 at 21:09 UTC: "Can you keep Ilmenite from generating above the lower two thirds of the lower
 Basalt Galleries with the Exploration Remix mod?" "The lower Galleries" is what Exploration Remix calls its bottom
