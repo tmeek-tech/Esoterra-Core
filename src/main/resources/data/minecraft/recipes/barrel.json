@@ -1,0 +1,39 @@
+{
+  "type": "mcremix:crafting_shaped_mixed_planks",
+  "category": "misc",
+  "group": "barrel",
+  "pattern": [
+    "PSP",
+    "P P",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:difference",
+      "base": {
+        "tag": "minecraft:planks"
+      },
+      "subtracted": {
+        "tag": "mcremix:planks_with_own_barrels"
+      }
+    },
+    "S": {
+      "type": "forge:difference",
+      "base": {
+        "tag": "minecraft:wooden_slabs"
+      },
+      "subtracted": {
+        "tag": "mcremix:slabs_with_own_barrels"
+      }
+    }
+  },
+  "takes": {
+    "P": "minecraft:planks",
+    "S": "minecraft:wooden_slabs"
+  },
+  "own": "mcremix:planks_with_own_barrels",
+  "result": {
+    "item": "minecraft:barrel"
+  },
+  "show_notification": true
+}
