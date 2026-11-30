@@ -6728,7 +6728,8 @@ stacking to 1 and showing methanol's formula; a flask pours what fits into a bas
 empties it; Create's spout fills one of a stack and its drain empties it, it holds no gas, nothing past Hot and no
 second liquid, sneaking tips it out, and the recipe makes one. 667 of 667 plain, 674 of 674 with companions and 667 of
 667 with FTB Quests (171 quests; one earlier quests run lost `moltenSodiumMeetingWaterGoesOffWithABangAndAFire`, its
-explosion's fire a roll, untouched here); with 0.53.2 merged in, as the shared source holds it, 668 of 668 plain.
+explosion's fire a roll, untouched here); with 0.53.2 merged in, as the shared source holds it, 668 of 668 plain,
+675 of 675 with companions and 668 of 668 with FTB Quests.
 
 **Checked in game.** A dev server driven over RCON and a client joined to it. Filled flasks and kept pieces in the
 hotbar, the hand, item frames and on the ground show what they hold; their tooltips list it (the flask of methanol with
