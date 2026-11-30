@@ -99,7 +99,7 @@ public class ModFluids {
 					: chemical == Chemical.CRUDE_OIL ? new CrudeOilBlock(source, p)
 					// liquid air, nitrogen and oxygen boil away, into air, nitrogen and oxygen, freezing what they touch
 					: chemical.cryogenic() ? new CryogenicLiquidBlock(source, () -> boilsInto(chemical).stack(1000),
-						chemical != Chemical.LIQUID_OXYGEN, p)
+						chemical != Chemical.LIQUID_OXYGEN && chemical != Chemical.LIQUID_HYDROGEN, p)
 					: chemical.poursAs() != null ? new AmbientLiquidBlock(source, chemical.poursAs(), p)
 					: new LiquidBlock(source, p))
 			.initialProperties(() -> Blocks.WATER)
@@ -119,6 +119,7 @@ public class ModFluids {
 		return switch (liquid) {
 			case LIQUID_NITROGEN -> Chemical.NITROGEN;
 			case LIQUID_OXYGEN -> Chemical.OXYGEN;
+			case LIQUID_HYDROGEN -> Chemical.HYDROGEN;
 			default -> Chemical.AIR;
 		};
 	}

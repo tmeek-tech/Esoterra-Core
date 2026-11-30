@@ -166,6 +166,8 @@ public class FormulaTests {
 		Map<String, String> minerals = new java.util.TreeMap<>(Map.of("hematite", "Fe2O3", "magnetite", "Fe3O4",
 			"pyrite", "FeS2", "chalcopyrite", "CuFeS2", "malachite", "Cu2CO3(OH)2", "sphalerite", "ZnS", "ilmenite",
 			"FeTiO3", "cassiterite", "SnO2", "galena", "PbS", "litharge", "PbO"));
+		// the moon's armalcolite (0.54.0), written doubled to keep its counts whole
+		minerals.put("armalcolite", "MgFeTi4O10");
 		minerals.forEach((id, written) -> {
 			StructuralFormula formula = index.of(new ItemStack(ForgeRegistries.ITEMS.getValue(McRemix.asResource(id))));
 			h.assertTrue(formula != null && formula.formula().equals(written),

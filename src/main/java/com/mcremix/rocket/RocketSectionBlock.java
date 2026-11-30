@@ -116,6 +116,11 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 		return state.hasProperty(FACING) ? state.setValue(FACING, facing) : state;
 	}
 
+	/** A part as the section is placed from this item: as it is, but for what the item kept (a crumpled engine). */
+	public BlockState placedState(BlockState state, ItemStack stack) {
+		return state;
+	}
+
 	/** Whether the block at {@code pos} is the part of this section that belongs there. */
 	public boolean holds(BlockGetter level, BlockPos origin, int part, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
@@ -311,6 +316,7 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 					boxes.add(new AABB(24 - half, y, 24 - half, 24 + half, y + CONE_STEP, 24 + half));
 				}
 			}
+			case DECOUPLER -> octagon(boxes, 0, 16);
 			default -> octagon(boxes, 0, 32);
 		}
 		VoxelShape[] shapes = new VoxelShape[kind.parts()];
@@ -337,7 +343,8 @@ public abstract class RocketSectionBlock<T extends RocketPartBlockEntity> extend
 
 	/**
 	 * How wide the nose's cone is {@code h} pixels over its foot, across its flats: a cone bowed out a little, as noses
-	 * are, from the body's 46 to a point 56 pixels up (tools/gen_rocket_looks.py draws it the same).
+	 * are, from the body's 46 to a point 56 pixels up. Its shape steps up this curve; tools/gen_rocket_looks.py draws it
+	 * smooth (0.54.0).
 	 */
 	public static double coneWidth(double h) {
 		return Math.round(46 * Math.pow(Math.max(0, 1 - h / 56), 0.75));

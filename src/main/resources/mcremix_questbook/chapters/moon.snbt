@@ -208,7 +208,7 @@
 				"2A4BD427D5333ADB"
 			]
 			description: [
-				"The rocket lands whole, so going home is the same again: sit in and count down. Nothing on the moon makes kerosene, so the fuel home rides out in the tanks."
+				"Going home is the same again: sit in and count down. Nothing on the moon makes kerosene, so the fuel home rides out in the tanks. Hydrogen kept for the trip boils off while you look around, so don't dawdle."
 				""
 				"It comes down where it left from, back on its pad if nothing's been built there since."
 			]
@@ -227,6 +227,127 @@
 			title: "The Way Home"
 			x: 5.25d
 			y: 1.75d
+		}
+		{
+			dependencies: [
+				"2A4BD427D5333ADB"
+			]
+			description: [
+				"A Decoupler splits a rocket into stages, each with its own engine and tanks. The bottom one burns first; run dry, it drops away for good and the next engine lights."
+				""
+				"What it sheds, the rest no longer lifts, so a tall rocket carries more cargo, not just more fuel."
+				""
+				"&7Ponder: the Rocket Decoupler.&r"
+			]
+			id: "145D632979F35B0C"
+			rewards: [ ]
+			subtitle: "Leave the empties behind"
+			tasks: [
+				{
+					id: "1CC739B7506F0DB2"
+					item: "mcremix:rocket_decoupler"
+					type: "item"
+				}
+			]
+			title: "Staging"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"145D632979F35B0C"
+				"4A92C81CCC100231"
+			]
+			description: [
+				"Squeezed and chilled, hydrogen liquefies in the Expansion Valve as oxygen does, but only with liquid nitrogen piped in to chill it first. The valve uses the nitrogen up as it goes."
+				""
+				"Kilo for kilo it pushes 38% harder than kerosene, but takes nearly three times the room and boils off while it waits. Upper stages, fuelled just before launch, suit it best."
+			]
+			id: "0DFADFACAA94180D"
+			rewards: [ ]
+			subtitle: "Light, bulky, leaky"
+			tasks: [
+				{
+					id: "7885AB6F7B8EA758"
+					item: "mcremix:liquid_hydrogen_bucket"
+					type: "item"
+				}
+			]
+			title: "Liquid Hydrogen"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2A4BD427D5333ADB"
+			]
+			description: [
+				"Near the ground, whoever boarded first flies it down: W and S work the throttle, with height, sink rate and fuel on screen. With nobody aboard, it lands itself."
+				""
+				"Faster than 3 m/s, the legs crumple and it won't fly until 4 Titanium Sheets mend them. Faster than 6 m/s, the crew feels it too."
+				""
+				"&7Ponder: the Rocket Engine.&r"
+			]
+			icon: "mcremix:rocket_engine"
+			id: "5A65A1DF06F7B877"
+			rewards: [ ]
+			subtitle: "Under 3 m/s"
+			tasks: [
+				{
+					id: "03AE8113A321ED5A"
+					title: "Landed softly"
+					type: "checkmark"
+				}
+			]
+			title: "Soft Landing"
+			x: 7.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"628BC5128776B07B"
+			]
+			description: [
+				"The moon's own titanium ore, named for Apollo 11's crew. It sits at the hearts of the ilmenite beds under the dark plains, richer than the ilmenite round it. Crush it for rutile."
+			]
+			id: "4E29D7168E5D514B"
+			rewards: [ ]
+			subtitle: "Titanium from the moon"
+			tasks: [
+				{
+					id: "54EA9A3F81491774"
+					item: "mcremix:armalcolite"
+					type: "item"
+				}
+			]
+			title: "Armalcolite"
+			x: 7.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"628BC5128776B07B"
+			]
+			description: [
+				"Regolith fired &bBlazing&r in a Furnace gives off helium-3 with its glass, the dark regolith of the plains the most. Pump it off as you would the Furnace's other gases."
+				""
+				"A Fusion Heater burns it under a boiler, as hot as two superheated Blaze Burners. A bucket lasts 17 minutes."
+				""
+				"&7Ponder: the Fusion Heater.&r"
+			]
+			id: "4FB6FA63BCC53CF7"
+			rewards: [ ]
+			subtitle: "Moon dust, burning"
+			tasks: [
+				{
+					id: "7770A302C71C4662"
+					item: "mcremix:fusion_heater"
+					type: "item"
+				}
+			]
+			title: "Fusion Heater"
+			x: 7.0d
+			y: -3.5d
 		}
 	]
 	subtitle: [

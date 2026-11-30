@@ -83,6 +83,14 @@ public class PressurizingRecipe extends ProcessingRecipe<RecipeWrapper> {
 		return all(level).stream().anyMatch(r -> r.coFeed() != null && r.coFeed().test(fluid));
 	}
 
+	/** Whether any recipe takes {@code second} second over {@code catalyst}, so it may wait there for its first fluid. */
+	public static boolean waitsOver(@Nullable Level level, FluidStack second, ItemStack catalyst) {
+		if (level == null || second.isEmpty() || catalyst.isEmpty())
+			return false;
+		return all(level).stream().anyMatch(r -> r.coFeed() != null && r.coFeed().test(second) && r.catalyst() != null
+			&& r.catalyst().test(catalyst));
+	}
+
 	/** Whether any recipe that takes {@code first} first takes {@code second} with it. */
 	public static boolean takesSecond(@Nullable Level level, FluidStack first, FluidStack second) {
 		if (level == null || first.isEmpty() || second.isEmpty())

@@ -116,6 +116,8 @@ public class ModOres {
 	public static final ItemEntry<Item> GALENA = mineral("galena");
 	/** Roasted galena, lead oxide: fired Hot into lead. */
 	public static final ItemEntry<Item> LITHARGE = mineral("litharge");
+	/** The moon's own titanium ore (0.54.0). */
+	public static final ItemEntry<Item> ARMALCOLITE = mineral("armalcolite");
 
 	private static ItemEntry<Item> mineral(String id) {
 		return REGISTRATE.item(id, Item::new).register();

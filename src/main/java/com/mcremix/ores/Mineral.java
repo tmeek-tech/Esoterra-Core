@@ -26,6 +26,10 @@ import java.util.List;
  * lodes in and round granite, and as stream tin, washed into the sand and gravel under rivers) and lead from galena
  * (lead-grey cubes, in pods with sphalerite through limestone, and in veins of its own). Cassiterite fires Hot into tin;
  * galena is a sulfide, roasted Hot into litharge first.
+ *
+ * <p>Since 0.54.0 (Taran's ask: a reason to go back to the moon) armalcolite, found only on the moon and named for
+ * Apollo 11's crew: titanium ore richer than ilmenite, in the hearts of the ilmenite beds under the moon's dark plains
+ * ({@link com.mcremix.moon.MoonTerrain#bed}), so in smooth basalt alone. It crushes straight into rutile.
  */
 public enum Mineral {
 	BOG_IRON("bog_iron", Tier.SHOVEL, "mcremix:bog_iron", 1, 1, MUD, CLAY, DIRT, GRAVEL),
@@ -60,7 +64,8 @@ public enum Mineral {
 	CASSITERITE("cassiterite", Tier.STONE, "mcremix:cassiterite", 1, 1, STONE, DEEPSLATE, GRANITE, TUFF, DIORITE,
 		ANDESITE, ASURINE, GRAVEL, SAND),
 	GALENA("galena", Tier.STONE, "mcremix:galena", 1, 1, STONE, DEEPSLATE, TUFF, GRANITE, DIORITE, ANDESITE, LIMESTONE,
-		CALCITE, DRIPSTONE, ASURINE, OCHRUM);
+		CALCITE, DRIPSTONE, ASURINE, OCHRUM),
+	ARMALCOLITE("armalcolite", Tier.IRON, "mcremix:armalcolite", 1, 1, SMOOTH_BASALT);
 
 	/** What it takes to mine one for its drops: a shovel, a flint (stone-tier) pickaxe, an iron one, or any pickaxe. */
 	public enum Tier { NONE, SHOVEL, STONE, IRON }

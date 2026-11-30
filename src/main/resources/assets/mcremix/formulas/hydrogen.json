@@ -1,7 +1,10 @@
 {
   "formula": "H2",
   "fluids": [
-    "mcremix:hydrogen"
+    "mcremix:hydrogen",
+    "mcremix:hot_compressed_hydrogen",
+    "mcremix:compressed_hydrogen",
+    "mcremix:liquid_hydrogen"
   ],
   "atoms": [
     {

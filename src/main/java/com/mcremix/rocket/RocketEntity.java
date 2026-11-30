@@ -6,21 +6,30 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+
+import javax.annotation.Nullable;
 
 import com.mcremix.moon.Moon;
 import com.mcremix.registry.ModRocket;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Pair;
+import com.mojang.math.Axis;
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
 import com.simibubi.create.content.contraptions.Contraption;
 import com.simibubi.create.content.contraptions.StructureTransform;
 
 import dev.engine_room.flywheel.lib.transform.TransformStack;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -32,8 +41,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.minecraft.world.phys.Vec3;
@@ -43,21 +54,28 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.DistExecutor;
 
 /**
- * A rocket in flight (0.46.0; its sections since 0.47.0): the contraption its nose assembled, flying itself.
+ * A rocket in flight (0.46.0; its sections since 0.47.0; in stages, flown by hand, since 0.54.0): the contraption its
+ * nose assembled.
  * <ol>
- * <li>{@link Phase#CLIMB}: straight up on full power, burning from its tanks, until the edge of space
- * ({@link RocketPlan.Route#edge()}).</li>
- * <li>The crossing: what the trip's delta-v leaves is burnt at once, out of sight, and the rocket is saved and built
- * again over the same x and z in the other world, {@link RocketPlan#ARRIVAL_HEIGHT} above the highest ground under it,
- * with its riders teleported across and seated again, as Create takes trains through portals.</li>
- * <li>{@link Phase#LANDING}: falling, then braking on its engines to touch down, when it turns back into blocks.</li>
+ * <li>{@link Phase#CLIMB}: straight up on full power, burning from its bottom stage's tanks, until the edge of space
+ * ({@link RocketPlan.Route#edge()}). A stage that runs dry on the way drops away, tumbling, and is lost; the engine
+ * over it lights.</li>
+ * <li>The crossing: what the trip's delta-v leaves is burnt at once, out of sight, stage by stage, and the rocket is
+ * saved and built again over the same x and z in the other world, {@link RocketPlan#ARRIVAL_HEIGHT} above the highest
+ * ground under it, with its riders teleported across and seated again, as Create takes trains through portals.</li>
+ * <li>{@link Phase#LANDING}: falling, then braking on its engine to touch down, when it turns back into blocks. The
+ * first player aboard flies it, W and S on the throttle; with no player aboard its flight computer lands it. Faster
+ * than {@link RocketPlan#SOFT_LANDING}, its legs crumple.</li>
  * </ol>
+ * A spent stage is a rocket of its own in {@link Phase#SPENT}: it falls, tumbling, and is gone where it hits the
+ * ground, leaving nothing behind (Taran's card: "It's lost, as most real stages are").
+ * <p>
  * Its riders can't get off while it flies. Both sides run the same position the server sends each tick; the client
- * draws the flame, smoke and the fade to black.
+ * draws the flame, the smoke, the pilot's instruments and the fade to black.
  */
 public class RocketEntity extends AbstractContraptionEntity {
 	public enum Phase {
-		CLIMB, LANDING, LANDED
+		CLIMB, LANDING, LANDED, SPENT
 	}
 
 	private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(RocketEntity.class,
@@ -66,6 +84,24 @@ public class RocketEntity extends AbstractContraptionEntity {
 		EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<Boolean> ARRIVED = SynchedEntityData.defineId(RocketEntity.class,
 		EntityDataSerializers.BOOLEAN);
+	/** The local height below which its blocks are gone, dropped with spent stages. */
+	private static final EntityDataAccessor<Integer> FLOOR = SynchedEntityData.defineId(RocketEntity.class,
+		EntityDataSerializers.INT);
+	/** How hot the burning engine's bell glows, 0 to 3. */
+	private static final EntityDataAccessor<Integer> HEAT = SynchedEntityData.defineId(RocketEntity.class,
+		EntityDataSerializers.INT);
+	/** For the instruments: height over the ground, speed up, the burning stage's fuel left as a share, the throttle
+	 * that would hover, and who flies it. */
+	private static final EntityDataAccessor<Float> ALTITUDE = SynchedEntityData.defineId(RocketEntity.class,
+		EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Float> VELOCITY = SynchedEntityData.defineId(RocketEntity.class,
+		EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Float> FUEL = SynchedEntityData.defineId(RocketEntity.class,
+		EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Float> HOVER = SynchedEntityData.defineId(RocketEntity.class,
+		EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Optional<UUID>> PILOT = SynchedEntityData.defineId(RocketEntity.class,
+		EntityDataSerializers.OPTIONAL_UUID);
 
 	/** Keeps the rocket's chunk loaded while it flies, riders or none. */
 	private static final TicketType<ChunkPos> TICKET = TicketType.create("mcremix_rocket",
@@ -76,23 +112,115 @@ public class RocketEntity extends AbstractContraptionEntity {
 	/** Ticks a rocket waits, out of sight, after crossing; and how long the screen takes to fade in and out. */
 	public static final int HOLD = 30, FADE_IN = 40;
 	public static final double FADE_OUT = 120;
+	/** How far the pilot's throttle moves in a tick of W or S held: all the way in a second and a quarter. */
+	public static final double THROTTLE_RATE = 0.04;
+	/** Ticks of burning that make the bell glow red, orange and white (counted from ignition, on the pad). */
+	static final int[] HEAT_AT = {40, 100, 180};
+	/** A spent stage falls this long at most, and spins this many degrees a tick. */
+	static final int SPENT_LIFE = 20 * 60;
+	static final float SPIN = 2.5f;
+	/** Air's drag on a falling spent stage, per metre of speed squared: it falls no faster than about 140 m/s. */
+	static final double DRAG = 0.0005;
+
+	/** One stage's tanks as it flies: what it burns and how much of that and of oxygen is left, and its blocks. */
+	static final class Burner {
+		RocketPlan.Fuel fuel = RocketPlan.Fuel.KEROSENE;
+		double fuelMb, oxygenMb, dry;
+		/** What it could burn when it lifted off, for the gauge. */
+		double full;
+		int y0, y1;
+		double fuelOwed, oxygenOwed;
+
+		double mass() {
+			return dry + Math.max(0, fuelMb) * fuel.density + Math.max(0, oxygenMb) * RocketPlan.OXYGEN_DENSITY;
+		}
+
+		double usable() {
+			return fuel.usable(fuelMb, oxygenMb);
+		}
+
+		RocketPlan.Stage plan() {
+			return new RocketPlan.Stage(fuel, fuelMb, oxygenMb, dry);
+		}
+
+		/** Takes a tick's propellant at this share of an engine's full power: all of it, or none if short. */
+		boolean feed(double share) {
+			double fo = fuelOwed + fuel.fuelPerTick() * share, oo = oxygenOwed + fuel.oxygenPerTick() * share;
+			int f = (int) fo, o = (int) oo;
+			if (fuelMb < f || oxygenMb < o)
+				return false;
+			fuelMb -= f;
+			oxygenMb -= o;
+			fuelOwed = fo - f;
+			oxygenOwed = oo - o;
+			return true;
+		}
+
+		/** Takes this many kilograms of burnt propellant from its tanks at once, as the crossing burns. */
+		void burn(double propellant) {
+			fuelMb = Math.max(0, fuelMb - Math.ceil(fuel.fuelIn(propellant)));
+			oxygenMb = Math.max(0, oxygenMb - Math.ceil(fuel.oxygenIn(propellant)));
+		}
+
+		CompoundTag write() {
+			CompoundTag tag = new CompoundTag();
+			tag.putString("Fuel", fuel.name());
+			tag.putDouble("FuelMb", fuelMb);
+			tag.putDouble("OxygenMb", oxygenMb);
+			tag.putDouble("Dry", dry);
+			tag.putDouble("Full", full);
+			tag.putInt("Y0", y0);
+			tag.putInt("Y1", y1);
+			tag.putDouble("FuelOwed", fuelOwed);
+			tag.putDouble("OxygenOwed", oxygenOwed);
+			return tag;
+		}
+
+		static Burner read(CompoundTag tag) {
+			Burner b = new Burner();
+			try {
+				b.fuel = RocketPlan.Fuel.valueOf(tag.getString("Fuel"));
+			} catch (IllegalArgumentException e) {
+				b.fuel = RocketPlan.Fuel.KEROSENE;
+			}
+			b.fuelMb = tag.getDouble("FuelMb");
+			b.oxygenMb = tag.getDouble("OxygenMb");
+			b.dry = tag.getDouble("Dry");
+			b.full = tag.getDouble("Full");
+			b.y0 = tag.getInt("Y0");
+			b.y1 = tag.getInt("Y1");
+			b.fuelOwed = tag.getDouble("FuelOwed");
+			b.oxygenOwed = tag.getDouble("OxygenOwed");
+			return b;
+		}
+	}
 
 	private RocketSurvey.Trip trip = RocketSurvey.Trip.NONE;
-	private int engines;
+	/** Bottom first; those below {@link #stage} are gone. */
+	private final List<Burner> stages = new ArrayList<>();
+	private int stage;
+	/** Kilograms riding on the top stage: holds and their cargo, the nose and its crew. */
+	private double payload;
 	private RocketPlan.Flight flight = new RocketPlan.Flight(0, 0, 0);
-	/** The anchor height it lands at, and whether the landing burn has begun. */
+	/** The anchor height it lands at, or lifted off from; and whether the landing burn has begun. */
 	private double ground;
 	private boolean burning;
+	/** Its burning stage is out of fuel, with none over it to light. */
 	private boolean dry;
-	/** mB of kerosene and liquid oxygen aboard, burnt as it flies and put back in its tanks when it lands. */
-	private double kerosene, oxygen;
-	private double keroseneOwed, oxygenOwed;
+	/** Where the pilot has the throttle, flying by hand. */
+	private double lever;
+	/** Ticks its engine has burnt, for the glow of its bell; cooling as it stops. */
+	private int burnt;
 	private int hold;
+	/** A spent stage's sideways drift, m/s, and which way it tumbles. */
+	private double driftX, driftZ;
 
 	// client
 	private boolean lerping;
 	private double lerpX, lerpY, lerpZ;
 	private List<BlockPos> nozzles;
+	private int shownFloor, shownHeat = -1;
+	private BlockPos shownEngine;
 
 	public RocketEntity(EntityType<?> type, Level level) {
 		super(type, level);
@@ -105,17 +233,41 @@ public class RocketEntity extends AbstractContraptionEntity {
 		BlockPos anchor = contraption.anchor;
 		rocket.setPos(anchor.getX(), anchor.getY(), anchor.getZ());
 		rocket.trip = survey.trip;
-		rocket.engines = survey.engines;
-		rocket.flight = new RocketPlan.Flight(survey.mass(), anchor.getY(), 0);
-		for (StructureBlockInfo tank : tanks(contraption)) {
-			FluidStack held = FluidStack.loadFluidStackFromNBT(tank.nbt().getCompound("Tank"));
-			if (RocketSurvey.isKerosene(held) && holdsKerosene(tank))
-				rocket.kerosene += held.getAmount();
-			else if (RocketSurvey.isOxygen(held) && !holdsKerosene(tank))
-				rocket.oxygen += held.getAmount();
+		rocket.payload = survey.payload;
+		// what each stage holds, from its tanks as they went up: boil-off may have taken some since the last count
+		for (RocketSurvey.StagePlan plan : survey.stages) {
+			Burner b = new Burner();
+			b.fuel = plan.fuel;
+			b.y0 = plan.y0;
+			b.y1 = plan.y1;
+			b.dry = plan.stage().dryMass();
+			rocket.stages.add(b);
 		}
+		for (StructureBlockInfo tank : tanks(contraption)) {
+			Burner b = rocket.stageAt(tank.pos().getY());
+			if (b == null)
+				continue;
+			RocketSection.Kind kind = ((RocketTankBlock) tank.state().getBlock()).kind;
+			FluidStack held = FluidStack.loadFluidStackFromNBT(tank.nbt().getCompound("Tank"));
+			if (!RocketSurvey.holds(kind, held))
+				continue;
+			if (kind == RocketSection.Kind.OXYGEN_TANK)
+				b.oxygenMb += held.getAmount();
+			else if (kind == fuelTank(b.fuel))
+				b.fuelMb += held.getAmount();
+		}
+		for (Burner b : rocket.stages)
+			b.full = b.usable();
+		rocket.ground = anchor.getY();
+		rocket.flight = new RocketPlan.Flight(rocket.massNow(), anchor.getY(), 0);
+		// the engine has burnt three seconds on the pad already
+		rocket.burnt = RocketNoseBlockEntity.IGNITION;
 		rocket.setThrottle(1);
 		return rocket;
+	}
+
+	static RocketSection.Kind fuelTank(RocketPlan.Fuel fuel) {
+		return fuel == RocketPlan.Fuel.HYDROGEN ? RocketSection.Kind.HYDROGEN_TANK : RocketSection.Kind.KEROSENE_TANK;
 	}
 
 	/** Its tank sections' cores, as they went up, lowest first. */
@@ -129,13 +281,48 @@ public class RocketEntity extends AbstractContraptionEntity {
 		return tanks;
 	}
 
-	private static boolean holdsKerosene(StructureBlockInfo tank) {
-		return ((RocketTankBlock) tank.state().getBlock()).kind == RocketSection.Kind.KEROSENE_TANK;
+	@Nullable
+	private Burner stageAt(int y) {
+		for (Burner b : stages)
+			if (y >= b.y0 && y < b.y1)
+				return b;
+		return null;
 	}
 
-	/** mB of kerosene, or of liquid oxygen, aboard. */
-	public double aboard(boolean kerosene) {
-		return kerosene ? this.kerosene : oxygen;
+	@Nullable
+	private Burner current() {
+		return stage < stages.size() ? stages.get(stage) : null;
+	}
+
+	/** What it weighs: what's left of its stages, and what they carry. */
+	private double massNow() {
+		double mass = payload;
+		for (int i = stage; i < stages.size(); i++)
+			mass += stages.get(i).mass();
+		return mass;
+	}
+
+	/** How many stages it has left, the one burning, and the mB of fuel and of oxygen in one. */
+	public int stagesLeft() {
+		return stages.size() - stage;
+	}
+
+	public int stage() {
+		return stage;
+	}
+
+	public double fuelIn(int stage) {
+		return stage < stages.size() ? stages.get(stage).fuelMb : 0;
+	}
+
+	public double oxygenIn(int stage) {
+		return stage < stages.size() ? stages.get(stage).oxygenMb : 0;
+	}
+
+	/** Takes a tick's propellant from the burning stage at this share of full power, as the engine does. */
+	public boolean feed(double share) {
+		Burner b = current();
+		return b != null && b.feed(share);
 	}
 
 	@Override
@@ -144,6 +331,13 @@ public class RocketEntity extends AbstractContraptionEntity {
 		entityData.define(PHASE, Phase.CLIMB.ordinal());
 		entityData.define(THROTTLE, 0f);
 		entityData.define(ARRIVED, false);
+		entityData.define(FLOOR, 0);
+		entityData.define(HEAT, 0);
+		entityData.define(ALTITUDE, 0f);
+		entityData.define(VELOCITY, 0f);
+		entityData.define(FUEL, 1f);
+		entityData.define(HOVER, 0f);
+		entityData.define(PILOT, Optional.empty());
 	}
 
 	public Phase phase() {
@@ -165,19 +359,63 @@ public class RocketEntity extends AbstractContraptionEntity {
 	}
 
 	public boolean flying() {
-		return phase() != Phase.LANDED && isAlive();
+		Phase phase = phase();
+		return phase != Phase.LANDED && phase != Phase.SPENT && isAlive();
+	}
+
+	public boolean spent() {
+		return phase() == Phase.SPENT;
+	}
+
+	public boolean arrived() {
+		return entityData.get(ARRIVED);
+	}
+
+	/** Its instruments' readings: height over the ground, speed up, fuel left in the burning stage, and hover. */
+	public float altitude() {
+		return entityData.get(ALTITUDE);
+	}
+
+	public float velocity() {
+		return entityData.get(VELOCITY);
+	}
+
+	public float fuelLeft() {
+		return entityData.get(FUEL);
+	}
+
+	public float hover() {
+		return entityData.get(HOVER);
+	}
+
+	public int heat() {
+		return entityData.get(HEAT);
+	}
+
+	/** Whether this rider flies it: the first player aboard. */
+	public boolean flownBy(Entity rider) {
+		return entityData.get(PILOT).map(rider.getUUID()::equals).orElse(false);
+	}
+
+	/** Whether its landing is still in the dark hold after the crossing. */
+	public boolean holding() {
+		return hold > 0 || phase() == Phase.LANDING && arrived() && tickCount < HOLD;
 	}
 
 	public static boolean crossing(Entity rider) {
 		return CROSSING.contains(rider.getUUID());
 	}
 
-	private double gravity() {
+	public double gravity() {
 		return Moon.is(level()) ? RocketPlan.MOON_G : RocketPlan.EARTH_G;
 	}
 
-	private double thrust() {
-		return dry ? 0 : engines * RocketPlan.THRUST;
+	@Nullable
+	private Player pilot() {
+		for (Entity rider : getPassengers())
+			if (rider instanceof Player player && player.isAlive())
+				return player;
+		return null;
 	}
 
 	// ------------------------------------------------------------------------------------------------ flight
@@ -190,18 +428,27 @@ public class RocketEntity extends AbstractContraptionEntity {
 		}
 		if (!(level() instanceof ServerLevel server))
 			return;
+		if (phase() == Phase.SPENT) {
+			fall(server);
+			return;
+		}
 		if (tickCount % 20 == 1)
 			server.getChunkSource().addRegionTicket(TICKET, chunkPosition(), 2, chunkPosition());
 		// a world with nobody in it stops ticking its entities after fifteen seconds: one with a rocket in flight
 		// keeps going, so the rocket lands with its riders gone (left the game, say) as with them
 		if (phase() != Phase.LANDED)
 			server.resetEmptyTime();
+		Player pilot = pilot();
+		Optional<UUID> flyer = Optional.ofNullable(pilot).map(Entity::getUUID);
+		if (!entityData.get(PILOT).equals(flyer))
+			entityData.set(PILOT, flyer);
 		switch (phase()) {
 			case CLIMB -> climb(server);
-			case LANDING -> land(server);
-			case LANDED -> {
+			case LANDING -> land(server, pilot);
+			default -> {
 			}
 		}
+		instruments();
 	}
 
 	private void climb(ServerLevel server) {
@@ -210,9 +457,23 @@ public class RocketEntity extends AbstractContraptionEntity {
 			startLanding(server, false);
 			return;
 		}
-		double throttle = feed(1) ? 1 : 0;
-		flight.step(throttle, thrust(), gravity());
+		double throttle = 0;
+		if (!dry) {
+			if (feed(1))
+				throttle = 1;
+			else if (stage + 1 < stages.size()) {
+				// burnt out: the stage drops away and the next engine lights
+				separate(server);
+				if (feed(1))
+					throttle = 1;
+			} else
+				dry = true;
+		}
+		Burner b = current();
+		flight.step(throttle, RocketPlan.THRUST, gravity(), b == null ? RocketPlan.EXHAUST_SPEED : b.fuel.exhaustSpeed,
+			Double.POSITIVE_INFINITY);
 		setThrottle(throttle);
+		heat(throttle > 0);
 		setPos(getX(), flight.height, getZ());
 		if (throttle > 0)
 			RocketExhaust.blast(server, this, nozzleMouths());
@@ -225,27 +486,120 @@ public class RocketEntity extends AbstractContraptionEntity {
 			startLanding(server, false);
 	}
 
+	/**
+	 * The burning stage is spent: its blocks go from the rocket, falling away as a stage of their own, and the engine
+	 * over it takes over, cold.
+	 */
+	private void separate(ServerLevel server) {
+		Burner spent = current();
+		if (spent == null || stage + 1 >= stages.size())
+			return;
+		int floor = stages.get(stage + 1).y0;
+		double spentMass = spent.mass();
+		Map<BlockPos, StructureBlockInfo> taken = ((RocketContraption) contraption).dropBelow(floor);
+		stage++;
+		entityData.set(FLOOR, floor);
+		nozzles = null;
+		burnt = 0;
+		entityData.set(HEAT, 0);
+		flight.mass = massNow();
+		if (taken.isEmpty())
+			return;
+		// the stage falls away on its own, tumbling, lost
+		RocketContraption stageBlocks = RocketContraption.spent(taken, spent.y0,
+			BlockPos.containing(getX(), getY() + spent.y0, getZ()));
+		RocketEntity falling = new RocketEntity(ModRocket.ROCKET.get(), server);
+		falling.setContraption(stageBlocks);
+		falling.setPos(getX(), getY() + spent.y0, getZ());
+		falling.trip = trip;
+		falling.flight = new RocketPlan.Flight(spentMass, getY() + spent.y0, flight.velocity);
+		falling.driftX = (random.nextDouble() - 0.5) * 6;
+		falling.driftZ = (random.nextDouble() - 0.5) * 6;
+		falling.setPhase(Phase.SPENT);
+		falling.setThrottle(0);
+		server.addFreshEntity(falling);
+		Vec3 at = position().add(1.5, floor, 1.5);
+		server.playSound(null, at.x, at.y, at.z, SoundEvents.FIREWORK_ROCKET_BLAST_FAR, SoundSource.BLOCKS, 6, 0.6f);
+		server.playSound(null, at.x, at.y, at.z, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 3, 0.5f);
+		server.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 30, 1.4, 0.2, 1.4, 0.15);
+		for (Entity rider : getPassengers())
+			if (rider instanceof ServerPlayer player)
+				player.displayClientMessage(Component.translatable("mcremix.rocket.staged", stage, stage + 1)
+					.withStyle(ChatFormatting.AQUA), true);
+	}
+
+	/** A spent stage on its way down, gone where it lands. */
+	private void fall(ServerLevel server) {
+		double g = gravity();
+		double v = flight.velocity;
+		double drag = Moon.isAirless(server) ? 0 : DRAG * v * Math.abs(v);
+		flight.velocity -= (g + drag) * RocketPlan.DT;
+		double nx = getX() + driftX * RocketPlan.DT, ny = getY() + flight.velocity * RocketPlan.DT,
+			nz = getZ() + driftZ * RocketPlan.DT;
+		setPos(nx, ny, nz);
+		if (tickCount > SPENT_LIFE || ny < server.getMinBuildHeight() - 64) {
+			discard();
+			return;
+		}
+		if (flight.velocity >= 0 || ny > server.getMaxBuildHeight() + 16)
+			return;
+		BlockPos middle = BlockPos.containing(nx + 1.5, ny, nz + 1.5);
+		if (!server.hasChunkAt(middle))
+			return;
+		int top = server.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, middle.getX(), middle.getZ());
+		if (ny > top)
+			return;
+		// the crash: smoke and a bang, and nothing left
+		Vec3 at = new Vec3(nx + 1.5, top + 0.5, nz + 1.5);
+		server.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 8, 0.6f);
+		server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+		server.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, at.x, at.y, at.z, 24, 1.5, 0.5, 1.5, 0.03);
+		server.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 40, 2, 1, 2, 0.08);
+		discard();
+	}
+
 	/** Falling back to the ground of this world, from wherever it is, as it is. */
 	private void startLanding(ServerLevel level, boolean arrived) {
 		ground = groundUnder(level);
 		flight = new RocketPlan.Flight(flight.mass, getY() - ground, flight.velocity);
 		burning = false;
+		lever = 0;
 		setPhase(Phase.LANDING);
 		entityData.set(ARRIVED, arrived);
 	}
 
-	private void land(ServerLevel server) {
+	private void land(ServerLevel server, @Nullable Player pilot) {
 		if (hold > 0) {
 			hold--;
 			return;
 		}
-		double throttle = RocketPlan.landingThrottle(flight.height, flight.velocity, flight.mass, thrust(), gravity(),
-			burning);
-		if (throttle > 0 && !feed(throttle))
+		Burner b = current();
+		double g = gravity();
+		double thrust, throttle;
+		if (pilot != null) {
+			// flown by hand: W opens the throttle, S closes it, and full is a few times the rocket's weight here
+			thrust = RocketPlan.pilotThrust(flight.mass, g);
+			if (pilot.zza > 0.1f)
+				lever = Math.min(1, lever + THROTTLE_RATE);
+			else if (pilot.zza < -0.1f)
+				lever = Math.max(0, lever - THROTTLE_RATE);
+			throttle = lever;
+		} else {
+			thrust = RocketPlan.THRUST;
+			throttle = RocketPlan.landingThrottle(flight.height, flight.velocity, flight.mass, thrust, g, burning);
+			lever = throttle;
+		}
+		if (dry || b == null)
 			throttle = 0;
+		else if (throttle > 0 && !b.feed(throttle * thrust / RocketPlan.THRUST)) {
+			throttle = 0;
+			dry = true;
+		}
 		burning |= throttle > 0;
-		flight.step(throttle, thrust(), gravity());
-		setThrottle(throttle);
+		flight.step(throttle, thrust, g, b == null ? RocketPlan.EXHAUST_SPEED : b.fuel.exhaustSpeed,
+			Double.POSITIVE_INFINITY);
+		setThrottle(pilot != null && !dry ? lever : throttle);
+		heat(throttle > 0);
 		if (throttle > 0)
 			RocketExhaust.blast(server, this, nozzleMouths());
 		if (flight.height <= 0) {
@@ -255,11 +609,35 @@ public class RocketEntity extends AbstractContraptionEntity {
 		setPos(getX(), ground + flight.height, getZ());
 	}
 
+	/** Its bell heats as its engine burns, and cools as it stops. */
+	private void heat(boolean firing) {
+		burnt = Math.max(0, firing ? burnt + 1 : burnt - 1);
+		int heat = 0;
+		for (int at : HEAT_AT)
+			if (burnt >= at)
+				heat++;
+		if (entityData.get(HEAT) != heat)
+			entityData.set(HEAT, heat);
+	}
+
+	/** The pilot's instruments: height, speed, fuel, and the throttle that would hold it still. */
+	private void instruments() {
+		Burner b = current();
+		double altitude = phase() == Phase.LANDING ? flight.height : getY() - ground;
+		entityData.set(ALTITUDE, (float) altitude);
+		entityData.set(VELOCITY, (float) flight.velocity);
+		entityData.set(FUEL, b == null || b.full <= 0 ? 0f : (float) Mth.clamp(b.usable() / b.full, 0, 1));
+		double thrust = phase() == Phase.LANDING && pilot() != null ? RocketPlan.pilotThrust(flight.mass, gravity())
+			: RocketPlan.THRUST;
+		entityData.set(HOVER, (float) (thrust <= 0 ? 1 : Mth.clamp(flight.mass * gravity() / thrust, 0, 1)));
+	}
+
 	private void touchDown(ServerLevel server) {
 		double speed = -flight.velocity;
 		setPos(getX(), ground, getZ());
 		setThrottle(0);
 		setPhase(Phase.LANDED);
+		boolean crumpled = speed > RocketPlan.SOFT_LANDING;
 		if (speed > RocketPlan.HARD_LANDING) {
 			float hurt = (float) ((speed - RocketPlan.HARD_LANDING) * 1.5);
 			for (Entity rider : getPassengers())
@@ -267,19 +645,50 @@ public class RocketEntity extends AbstractContraptionEntity {
 			server.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 2,
 				0.7f);
 		}
-		// the engines go out as it settles, and what fuel is left is back in its tanks, the lowest kept fullest
+		if (crumpled) {
+			server.playSound(null, getX() + 1.5, getY(), getZ() + 1.5, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 2,
+				0.5f);
+			for (Entity rider : getPassengers())
+				if (rider instanceof ServerPlayer player)
+					player.displayClientMessage(Component.translatable("mcremix.rocket.crumpled",
+						String.format("%.1f", speed), RocketEngineBlock.MEND_SHEETS).withStyle(ChatFormatting.GOLD),
+						true);
+		} else
+			for (Entity rider : getPassengers())
+				if (rider instanceof ServerPlayer player)
+					player.displayClientMessage(Component.translatable("mcremix.rocket.landed",
+						String.format("%.1f", speed)).withStyle(ChatFormatting.GREEN), true);
+		// the engines go out as it settles, the burning one's legs crumpled if it came down too fast
 		Map<BlockPos, StructureBlockInfo> blocks = contraption.getBlocks();
-		blocks.replaceAll((pos, info) -> RocketEngineBlock.isLit(info.state())
-			? new StructureBlockInfo(info.pos(), info.state().setValue(RocketEngineBlock.LIT, false), info.nbt())
-			: info);
-		double[] left = {kerosene, oxygen};
-		for (StructureBlockInfo tank : tanks(contraption)) {
-			int i = holdsKerosene(tank) ? 0 : 1;
-			FluidStack held = FluidStack.loadFluidStackFromNBT(tank.nbt().getCompound("Tank"));
-			int keep = (int) Math.min(held.getAmount(), Math.floor(left[i] + 1e-6));
-			left[i] -= keep;
-			held.setAmount(keep);
-			tank.nbt().put("Tank", (keep > 0 ? held : FluidStack.EMPTY).writeToNBT(new CompoundTag()));
+		Burner lander = current();
+		int legs = lander == null ? 0 : lander.y0;
+		blocks.replaceAll((pos, info) -> {
+			if (!RocketEngineBlock.isEngine(info.state()))
+				return info;
+			BlockState state = RocketEngineBlock.lit(info.state(), false);
+			if (crumpled && pos.getY() >= legs && pos.getY() < legs + RocketSection.Kind.ENGINE.height)
+				state = state.setValue(RocketEngineBlock.CRUMPLED, true);
+			return new StructureBlockInfo(info.pos(), state, info.nbt());
+		});
+		// what fuel is left is back in its tanks, stage by stage, the lowest of each kind kept fullest
+		for (int i = stage; i < stages.size(); i++) {
+			Burner b = stages.get(i);
+			double[] left = {b.fuelMb, b.oxygenMb};
+			for (StructureBlockInfo tank : tanks(contraption)) {
+				if (tank.pos().getY() < b.y0 || tank.pos().getY() >= b.y1)
+					continue;
+				RocketSection.Kind kind = ((RocketTankBlock) tank.state().getBlock()).kind;
+				int which = kind == RocketSection.Kind.OXYGEN_TANK ? 1 : kind == fuelTank(b.fuel) ? 0 : -1;
+				if (which < 0)
+					continue;
+				FluidStack held = FluidStack.loadFluidStackFromNBT(tank.nbt().getCompound("Tank"));
+				if (held.isEmpty())
+					continue;
+				int keep = (int) Math.min(held.getAmount(), Math.floor(left[which] + 1e-6));
+				left[which] -= keep;
+				held.setAmount(keep);
+				tank.nbt().put("Tank", (keep > 0 ? held : FluidStack.EMPTY).writeToNBT(new CompoundTag()));
+			}
 		}
 		// its crew stay in their seats, which are the nose's again
 		List<Pair<Entity, Integer>> crew = new ArrayList<>();
@@ -298,35 +707,6 @@ public class RocketEntity extends AbstractContraptionEntity {
 		}
 	}
 
-	/**
-	 * Takes a tick's propellant at this share of full power from what is aboard; false, and dry from then on, once
-	 * either kerosene or oxygen runs out.
-	 */
-	private boolean feed(double throttle) {
-		if (dry)
-			return false;
-		keroseneOwed += RocketPlan.KEROSENE_PER_TICK * engines * throttle;
-		oxygenOwed += RocketPlan.OXYGEN_PER_TICK * engines * throttle;
-		int k = (int) keroseneOwed, o = (int) oxygenOwed;
-		boolean fed = kerosene >= k && oxygen >= o;
-		kerosene = Math.max(0, kerosene - k);
-		oxygen = Math.max(0, oxygen - o);
-		keroseneOwed -= k;
-		oxygenOwed -= o;
-		if (!fed)
-			dry = true;
-		return fed;
-	}
-
-	/** Burns {@code k} mB of kerosene and {@code o} of oxygen if there is that much of both aboard, and nothing if not. */
-	public boolean burnAll(int k, int o) {
-		if (kerosene < k || oxygen < o)
-			return false;
-		kerosene -= k;
-		oxygen -= o;
-		return true;
-	}
-
 	/** The crossing: its burn, then the rocket and its riders built again in the other world. */
 	private void cross(ServerLevel from, RocketPlan.Route route) {
 		ServerLevel to = from.getServer().getLevel(trip == RocketSurvey.Trip.TO_MOON ? Moon.LEVEL : Level.OVERWORLD);
@@ -334,17 +714,36 @@ public class RocketEntity extends AbstractContraptionEntity {
 			startLanding(from, false);
 			return;
 		}
-		// the burn, all of it or none: the route leaves out what the landing needs, so a rocket its nose passed always
-		// has it. One short of it falls back as it is, with all it has left for the landing
+		// the burn, all of it or none, stage by stage: the route leaves out what the landing needs, so a rocket its
+		// nose passed always has it. One short of it falls back as it is, with all it has left for the landing
 		double dv = route.crossing(flight.deltaV);
-		double propellant = RocketPlan.propellantFor(flight.mass, dv);
-		int k = (int) Math.ceil(RocketPlan.keroseneIn(propellant));
-		int o = (int) Math.ceil(RocketPlan.oxygenIn(propellant));
-		if (!burnAll(k, o)) {
+		List<RocketPlan.Stage> plan = new ArrayList<>();
+		double[] left = new double[stages.size()], burntKg = new double[stages.size()];
+		for (int i = 0; i < stages.size(); i++) {
+			plan.add(stages.get(i).plan());
+			left[i] = i < stage ? 0 : stages.get(i).usable();
+		}
+		RocketPlan.Crossing crossing = RocketPlan.cross(plan, stage, massNow(), dv, route.landingDeltaV(), left,
+			burntKg);
+		if (crossing.stage() < 0) {
 			startLanding(from, false);
 			return;
 		}
-		flight.burn(dv);
+		for (int i = stage; i < stages.size(); i++)
+			if (burntKg[i] > 0)
+				stages.get(i).burn(burntKg[i]);
+		int dropped = crossing.stage() - stage;
+		if (dropped > 0) {
+			stage = crossing.stage();
+			int floor = stages.get(stage).y0;
+			((RocketContraption) contraption).dropBelow(floor);
+			entityData.set(FLOOR, floor);
+			nozzles = null;
+		}
+		flight.mass = massNow();
+		flight.deltaV += dv;
+		burnt = 0;
+		entityData.set(HEAT, 0);
 
 		RocketEntity next = new RocketEntity(ModRocket.ROCKET.get(), to);
 		CompoundTag tag = new CompoundTag();
@@ -353,14 +752,7 @@ public class RocketEntity extends AbstractContraptionEntity {
 		tag.remove("UUID");
 		next.load(tag);
 		next.contraption.getSeatMapping().clear();
-		next.ground = next.groundUnder(to);
-		next.setPos(getX(), next.ground + RocketPlan.ARRIVAL_HEIGHT, getZ());
-		next.flight = new RocketPlan.Flight(flight.mass, RocketPlan.ARRIVAL_HEIGHT, -RocketPlan.ARRIVAL_SPEED);
-		next.burning = false;
-		next.hold = HOLD;
-		next.setPhase(Phase.LANDING);
-		next.entityData.set(ARRIVED, true);
-		next.setThrottle(0);
+		next.arrive(RocketPlan.ARRIVAL_HEIGHT, RocketPlan.ARRIVAL_SPEED, HOLD);
 		to.getChunkSource().addRegionTicket(TICKET, next.chunkPosition(), 2, next.chunkPosition());
 		to.resetEmptyTime();
 		to.addFreshEntity(next);
@@ -382,6 +774,9 @@ public class RocketEntity extends AbstractContraptionEntity {
 				if (rider instanceof ServerPlayer player) {
 					player.teleportTo(to, at.x, at.y, at.z, player.getYRot(), player.getXRot());
 					arrived = player.level() == to ? player : null;
+					if (arrived != null && dropped > 0)
+						player.displayClientMessage(Component.translatable(dropped == 1 ? "mcremix.rocket.staged_crossing"
+							: "mcremix.rocket.staged_crossing_many", dropped).withStyle(ChatFormatting.AQUA), true);
 				} else {
 					CompoundTag saved = rider.serializeNBT();
 					rider.discard();
@@ -399,6 +794,23 @@ public class RocketEntity extends AbstractContraptionEntity {
 			}
 		}
 		discard();
+	}
+
+	/**
+	 * Coming down to land, as it arrives after the crossing: {@code height} blocks over the ground under it, falling at
+	 * {@code speed}, after {@code hold} ticks held out of sight.
+	 */
+	public void arrive(double height, double speed, int hold) {
+		ground = groundUnder(level());
+		setPos(getX(), ground + height, getZ());
+		flight = new RocketPlan.Flight(massNow(), height, -speed);
+		burning = false;
+		lever = 0;
+		dry = false;
+		this.hold = hold;
+		setPhase(Phase.LANDING);
+		entityData.set(ARRIVED, true);
+		setThrottle(0);
 	}
 
 	/** On the ground just east of the rocket, clear of it. */
@@ -442,7 +854,7 @@ public class RocketEntity extends AbstractContraptionEntity {
 		return ground;
 	}
 
-	/** Where each nozzle's flame comes out, in the world. */
+	/** Where the burning engine's flame comes out, in the world. */
 	public List<Vec3> nozzleMouths() {
 		List<Vec3> mouths = new ArrayList<>();
 		for (BlockPos local : nozzles())
@@ -450,15 +862,15 @@ public class RocketEntity extends AbstractContraptionEntity {
 		return mouths;
 	}
 
-	/** Its engine's bell: the middle of its bottom layer, the engine section's core. */
+	/** The burning engine's bell: the middle of the lowest engine's bottom layer, its core. */
 	public List<BlockPos> nozzles() {
 		if (nozzles == null) {
 			nozzles = new ArrayList<>();
-			if (contraption != null)
-				contraption.getBlocks().forEach((pos, info) -> {
-					if (info.state().getBlock() instanceof RocketEngineBlock engine && engine.isCore(info.state()))
-						nozzles.add(pos);
-				});
+			if (contraption instanceof RocketContraption rocket && !spent()) {
+				BlockPos engine = rocket.lowestEngine();
+				if (engine != null)
+					nozzles.add(engine);
+			}
 		}
 		return nozzles;
 	}
@@ -473,7 +885,37 @@ public class RocketEntity extends AbstractContraptionEntity {
 			lerping = false;
 			setPos(lerpX, lerpY, lerpZ);
 		}
+		showStages();
 		DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.mcremix.client.RocketClient.tick(this));
+	}
+
+	/**
+	 * What the server changed of its blocks, as it syncs it: the spent stages gone, the burning engine lit and its bell
+	 * as hot as it is. Redrawn once for each change.
+	 */
+	private void showStages() {
+		if (!(contraption instanceof RocketContraption rocket) || spent())
+			return;
+		int floor = entityData.get(FLOOR), heat = entityData.get(HEAT);
+		if (floor == shownFloor && heat == shownHeat)
+			return;
+		boolean changed = false;
+		if (floor != shownFloor) {
+			changed = !rocket.dropBelow(floor).isEmpty();
+			nozzles = null;
+			shownEngine = null;
+		}
+		BlockPos engine = rocket.lowestEngine();
+		if (engine != null && phase() != Phase.LANDED) {
+			StructureBlockInfo info = rocket.getBlocks().get(engine);
+			BlockState lit = RocketEngineBlock.lit(info.state(), true).setValue(RocketEngineBlock.HEAT, heat);
+			changed |= rocket.restate(engine, lit);
+		}
+		shownFloor = floor;
+		shownHeat = heat;
+		shownEngine = engine;
+		if (changed)
+			rocket.changed();
 	}
 
 	/** How dark the screen of someone riding it is: fading out near the edge of space, and in after the crossing. */
@@ -498,7 +940,6 @@ public class RocketEntity extends AbstractContraptionEntity {
 		lerpZ = z;
 		lerping = true;
 	}
-
 
 	// ------------------------------------------------------------------------------------------------ contraption
 
@@ -537,10 +978,18 @@ public class RocketEntity extends AbstractContraptionEntity {
 		return position().subtract(getPrevPositionVec());
 	}
 
+	/** A spent stage tumbles end over end as it falls, about its middle. */
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void applyLocalTransforms(PoseStack matrixStack, float partialTicks) {
 		TransformStack.of(matrixStack).nudge(getId());
+		if (!spent() || contraption == null)
+			return;
+		double midY = (contraption.bounds.minY + contraption.bounds.maxY) / 2;
+		float angle = (tickCount + partialTicks) * SPIN;
+		matrixStack.translate(1.5, midY, 1.5);
+		matrixStack.mulPose((getId() % 2 == 0 ? Axis.XP : Axis.ZP).rotationDegrees(angle));
+		matrixStack.translate(-1.5, -midY, -1.5);
 	}
 
 	/** The crew sit as low as they do in a nose standing on its pad, so their eyes are inside the cabin. */
@@ -566,9 +1015,9 @@ public class RocketEntity extends AbstractContraptionEntity {
 		tag.putString("Trip", trip.name());
 		tag.putInt("Phase", phase().ordinal());
 		tag.putBoolean("Arrived", entityData.get(ARRIVED));
+		tag.putInt("Floor", entityData.get(FLOOR));
 		if (spawnPacket)
 			return;
-		tag.putInt("Engines", engines);
 		CompoundTag f = new CompoundTag();
 		f.putDouble("Velocity", flight.velocity);
 		f.putDouble("Height", flight.height);
@@ -576,14 +1025,19 @@ public class RocketEntity extends AbstractContraptionEntity {
 		f.putDouble("DeltaV", flight.deltaV);
 		f.putDouble("Burnt", flight.burnt);
 		tag.put("Flight", f);
+		ListTag list = new ListTag();
+		stages.forEach(b -> list.add(b.write()));
+		tag.put("Stages", list);
+		tag.putInt("Stage", stage);
+		tag.putDouble("Payload", payload);
 		tag.putDouble("Ground", ground);
 		tag.putBoolean("Burning", burning);
 		tag.putBoolean("Dry", dry);
-		tag.putDouble("Kerosene", kerosene);
-		tag.putDouble("Oxygen", oxygen);
-		tag.putDouble("KeroseneOwed", keroseneOwed);
-		tag.putDouble("OxygenOwed", oxygenOwed);
+		tag.putDouble("Lever", lever);
+		tag.putInt("BurnTicks", burnt);
 		tag.putInt("Hold", hold);
+		tag.putDouble("DriftX", driftX);
+		tag.putDouble("DriftZ", driftZ);
 	}
 
 	@Override
@@ -598,21 +1052,26 @@ public class RocketEntity extends AbstractContraptionEntity {
 		}
 		entityData.set(PHASE, Mth.clamp(tag.getInt("Phase"), 0, Phase.values().length - 1));
 		entityData.set(ARRIVED, tag.getBoolean("Arrived"));
+		entityData.set(FLOOR, tag.getInt("Floor"));
+		shownFloor = tag.getInt("Floor");
 		nozzles = null;
 		if (spawnData)
 			return;
-		engines = tag.getInt("Engines");
 		CompoundTag f = tag.getCompound("Flight");
 		flight = new RocketPlan.Flight(f.getDouble("Mass"), f.getDouble("Height"), f.getDouble("Velocity"));
 		flight.deltaV = f.getDouble("DeltaV");
 		flight.burnt = f.getDouble("Burnt");
+		stages.clear();
+		tag.getList("Stages", Tag.TAG_COMPOUND).forEach(t -> stages.add(Burner.read((CompoundTag) t)));
+		stage = tag.getInt("Stage");
+		payload = tag.getDouble("Payload");
 		ground = tag.getDouble("Ground");
 		burning = tag.getBoolean("Burning");
 		dry = tag.getBoolean("Dry");
-		kerosene = tag.getDouble("Kerosene");
-		oxygen = tag.getDouble("Oxygen");
-		keroseneOwed = tag.getDouble("KeroseneOwed");
-		oxygenOwed = tag.getDouble("OxygenOwed");
+		lever = tag.getDouble("Lever");
+		burnt = tag.getInt("BurnTicks");
 		hold = tag.getInt("Hold");
+		driftX = tag.getDouble("DriftX");
+		driftZ = tag.getDouble("DriftZ");
 	}
 }
