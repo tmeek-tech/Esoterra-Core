@@ -9,7 +9,6 @@ import java.util.Map;
 import javax.annotation.Nullable;
 
 import com.mcremix.assembly.Blueprint;
-import com.mcremix.assembly.SectionCoreBlock;
 import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluidBlocks;
@@ -91,32 +90,35 @@ public final class BlastFurnaceSection {
 		{ 5.3, 3, 5.3 }, { 42.7, 3, 5.3 }, { 5.3, 3, 42.7 }, { 42.7, 3, 42.7 } };
 
 	/**
-	 * What each section is built from (0.63.0): its item in the middle (of the hearth's upper layer), and round it the
-	 * hearth's brick floor under a ring of steel casing; the bosh's bustle pipe, a ring of steel pipes; a stack ring's
-	 * bricks bound at the corners in steel casing; the top's steel casing with pipes at the corners for its uptakes.
-	 * Each is the same all round, so it faces as the section under it does, or else its core.
+	 * What each section is built from (0.63.0; since 0.70.0 of ordinary blocks only, Taran: "make them form when you
+	 * place the right blocks down"): the hearth a brick floor under a ring of steel casing round a crucible, for the
+	 * iron it holds; the bosh its bustle pipe, a ring of steel pipes; a stack ring bricks bound at the corners in steel
+	 * casing; the top steel casing round a hopper, its charging hopper, with pipes at the corners for its uptakes. The
+	 * bosh's and a ring's middles are left open. Each is the same all round, so it faces its builder; but each above the
+	 * hearth forms only square on the section it goes on, and faces as that one does.
 	 */
 	private static final Map<Kind, Blueprint> BLUEPRINTS = new EnumMap<>(Kind.class);
 
 	static {
-		blueprint(Kind.HEARTH, "BBB/BBB/BBB", "SSS/S@S/SSS");
-		blueprint(Kind.BOSH, "PPP/P@P/PPP");
-		blueprint(Kind.STACK, "SBS/B@B/SBS");
-		blueprint(Kind.TOP, "PSP/S@S/PSP");
+		blueprint(Kind.HEARTH, "BBB/BBB/BBB", "SSS/SCS/SSS");
+		blueprint(Kind.BOSH, "PPP/P.P/PPP");
+		blueprint(Kind.STACK, "SBS/B.B/SBS");
+		blueprint(Kind.TOP, "PSP/SHS/PSP");
 	}
 
 	private static void blueprint(Kind kind, String... layers) {
 		Blueprint.Builder builder = Blueprint.builder(kind.id());
 		for (String layer : layers)
 			builder.layer(layer);
-		BLUEPRINTS.put(kind, builder
-			.where('B', () -> Blocks.BRICKS)
+		builder.where('B', () -> Blocks.BRICKS)
 			.where('S', () -> ModBlocks.STEEL_CASING.get())
 			.where('P', () -> ModFluidBlocks.pipe(FluidPartMaterial.STEEL).get())
+			.where('C', () -> ModBlocks.CRUCIBLE.get())
+			.where('H', () -> Blocks.HOPPER)
 			.geometry(BlastFurnaceSection::offset)
 			.formed(new Blueprint.Formed() {
 				@Override
-				public BlockState state(int part, Direction facing, BlockState core) {
+				public BlockState state(int part, Direction facing) {
 					return BlastFurnaceSectionBlock.of(kind).partState(part, facing);
 				}
 
@@ -131,43 +133,55 @@ public final class BlastFurnaceSection {
 					return state.getValue(BlastFurnaceSectionBlock.FACING);
 				}
 			})
-			.core(() -> ModBlastFurnace.core(kind).get())
-			.preferred(BlastFurnaceSection::under)
-			.snap((level, at) -> onto(kind, level, at))
-			.build());
+			.heart(kind == Kind.HEARTH ? CORE : part(1, 0, 1))
+			.prefers((level, origin) -> onIt(kind, level, origin))
+			.icon(() -> ModBlastFurnace.icon(kind).get());
+		if (kind != Kind.HEARTH)
+			builder.footing((level, origin) -> under(kind, level, origin));
+		BLUEPRINTS.put(kind, builder.build());
 	}
 
 	public static Blueprint blueprint(Kind kind) {
 		return BLUEPRINTS.get(kind);
 	}
 
-	/**
-	 * Where a section's core set down at {@code at} goes: on top of a built section, square on it, so a furnace stacks
-	 * straight, as the item that set a whole section down did; anywhere else, where it was set.
-	 */
-	private static BlockPos onto(Kind kind, BlockGetter level, BlockPos at) {
-		BlockPos below = at.below();
-		BlockState under = level.getBlockState(below);
-		BlastFurnaceSectionBlock other = BlastFurnaceSectionBlock.of(under);
-		if (other == null)
-			return at;
-		BlockPos origin = other.origin(below, under);
-		Blueprint self = blueprint(kind);
-		return origin.getY() + other.kind.height != at.getY() ? at
-			: new BlockPos(origin.getX() + 1, at.getY() + self.offset(self.core(), Direction.NORTH).getY(),
-				origin.getZ() + 1);
+	/** Whether a section of kind {@code kind} goes on one of kind {@code below}: the bosh on the hearth, and so on. */
+	public static boolean goesOn(Kind kind, Kind below) {
+		return switch (kind) {
+			case HEARTH -> false;
+			case BOSH -> below == Kind.HEARTH;
+			case STACK -> below == Kind.BOSH || below == Kind.STACK;
+			case TOP -> below == Kind.STACK;
+		};
 	}
 
-	/** The way the section under a core faces, or the core under it, so a furnace stacks one way. */
+	/**
+	 * The way the section a section of kind {@code kind} at {@code origin} goes on faces, if it is there, square under
+	 * it; else null, and it won't form.
+	 */
 	@Nullable
-	private static Direction under(BlockGetter level, BlockPos core) {
-		BlockState below = level.getBlockState(core.below());
-		BlastFurnaceSectionBlock section = BlastFurnaceSectionBlock.of(below);
-		if (section != null)
-			return section.facing(below);
-		if (below.getBlock() instanceof SectionCoreBlock other && other.blueprint().name().startsWith("blast_furnace_"))
-			return SectionCoreBlock.facing(below);
-		return null;
+	private static Direction under(Kind kind, BlockGetter level, BlockPos origin) {
+		BlockPos below = origin.offset(1, -1, 1);
+		BlockState under = level.getBlockState(below);
+		BlastFurnaceSectionBlock section = BlastFurnaceSectionBlock.of(under);
+		if (section == null || !goesOn(kind, section.kind))
+			return null;
+		BlockPos its = section.origin(below, under);
+		return its.equals(origin.below(section.kind.height)) ? section.facing(under) : null;
+	}
+
+	/**
+	 * The way a section already standing on one of kind {@code kind} at {@code origin} faces, so a hearth rebuilt under
+	 * its bosh (or a ring under the rest) faces as the furnace over it does; null if none stands on it.
+	 */
+	@Nullable
+	private static Direction onIt(Kind kind, BlockGetter level, BlockPos origin) {
+		BlockPos above = origin.offset(1, kind.height, 1);
+		BlockState over = level.getBlockState(above);
+		BlastFurnaceSectionBlock section = BlastFurnaceSectionBlock.of(over);
+		if (section == null || !goesOn(section.kind, kind))
+			return null;
+		return section.origin(above, over).equals(origin.above(kind.height)) ? section.facing(over) : null;
 	}
 
 	private static final Map<Kind, List<AABB>> SOLID = new EnumMap<>(Kind.class);

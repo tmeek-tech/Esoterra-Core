@@ -10,12 +10,14 @@ import com.simibubi.create.AllBlocks;
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Where the Arc Furnace's blocks are and what fills them (0.49.0, Taran's ask: "Can you make the arc furnace a cool,
@@ -54,22 +56,24 @@ public final class ArcFurnaceLayout {
 	public static final float DOOR_X0 = 21, DOOR_X1 = 27, DOOR_Y0 = 16, DOOR_Y1 = 21, DOOR_Z = 5;
 
 	/**
-	 * What it is built from (0.63.0): an industrial iron deck, girder posts and gantry, copper casing round the vessel
-	 * (its middle left open), and the furnace's item, the transformer, on the gantry's back east corner. The core is off
-	 * its middle, so whichever way the rest is built round it, the furnace faces that way.
+	 * What it is built from (0.63.0; since 0.70.0 of ordinary blocks only, Taran: "make them form when you place the
+	 * right blocks down"): an industrial iron deck, girder posts and gantry, copper casing round the vessel (its middle
+	 * left open), and Power Grid's Transformer Core on the gantry's back east corner, where its transformer stands. The
+	 * gantry and the transformer fit only one way round, so whichever way they were built, the furnace faces that way.
 	 */
 	public static final Blueprint BLUEPRINT = Blueprint.builder("arc_furnace")
 		.layer("III/III/III")
 		.layer("GCG/C.C/GCG")
 		.layer("GCG/C.C/GCG")
-		.layer("G.G/G.G/GG@")
+		.layer("G.G/G.G/GGT")
 		.where('I', () -> AllBlocks.INDUSTRIAL_IRON_BLOCK.get())
 		.where('G', () -> AllBlocks.METAL_GIRDER.get())
 		.where('C', () -> AllBlocks.COPPER_CASING.get())
+		.where('T', ArcFurnaceLayout::transformerCore)
 		.geometry(ArcFurnaceLayout::offset)
 		.formed(new Blueprint.Formed() {
 			@Override
-			public BlockState state(int part, Direction facing, BlockState core) {
+			public BlockState state(int part, Direction facing) {
 				return ArcFurnaceParts.partState(part, facing);
 			}
 
@@ -83,9 +87,14 @@ public final class ArcFurnaceLayout {
 				return ArcFurnaceParts.facing(state);
 			}
 		})
-		.core(() -> ModBlocks.ARC_FURNACE_CORE.get())
-		.anyFacing()
+		.heart(CORE)
+		.icon(() -> ModBlocks.ARC_FURNACE_ITEM.get())
 		.build();
+
+	/** Power Grid's Transformer Core, which the furnace's transformer is built from. */
+	public static Block transformerCore() {
+		return ForgeRegistries.BLOCKS.getValue(new ResourceLocation("powergrid", "transformer_core"));
+	}
 
 	/** What fills the furnace, roughly, for its blocks' shapes. */
 	private static final List<AABB> SOLID = new ArrayList<>();

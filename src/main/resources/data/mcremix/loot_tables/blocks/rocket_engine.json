@@ -11,14 +11,14 @@
           "functions": [
             {
               "function": "minecraft:copy_state",
-              "block": "mcremix:rocket_engine_core",
+              "block": "mcremix:rocket_engine",
               "properties": [
                 "crumpled"
               ],
               "conditions": [
                 {
                   "condition": "minecraft:block_state_property",
-                  "block": "mcremix:rocket_engine_core",
+                  "block": "mcremix:rocket_engine",
                   "properties": {
                     "crumpled": "true"
                   }
