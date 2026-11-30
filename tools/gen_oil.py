@@ -164,25 +164,10 @@ def petroleum_coke():
 
 
 def paraffin_wax():
-    """A slab of paraffin wax: milky white, faintly see-through at its edges, lit on its upper left."""
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    rng = random.Random(32)
-    for y in range(4, 13):
-        for x in range(2, 14):
-            # a slab seen a little from above: its top face over its front
-            top = y < 7 and x >= 2 + (7 - y) - 1
-            if y < 7 and not top:
-                continue
-            if top:
-                col, a = (0xFA, 0xF8, 0xEE), 245
-            else:
-                col, a = (0xE6, 0xE2, 0xD2), 235
-            if x == 2 or y == 12 or x == 13:
-                col, a = (0xC8, 0xC2, 0xAE), 210
-            if rng.random() < 0.08:
-                col = tuple(max(0, c - 10) for c in col)
-            img.putpixel((x, y), col + (a,))
-    return img
+    """A slab of paraffin wax: vanilla's brick in milky white, its shading softened as wax's is (0.52.2: Taran marked
+    the old flat one)."""
+    import gen_colours as C
+    return C.restyle(C.texture('minecraft:item/brick'), (0xEE, 0xEA, 0xDA), contrast=0.7)
 
 
 def textures():
