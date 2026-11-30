@@ -1,5 +1,7 @@
 package com.mcremix.client.car;
 
+import java.util.Calendar;
+
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -17,10 +19,12 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BannerRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -35,7 +39,8 @@ import net.minecraft.world.item.DyeColor;
  * swinging as its wheels ride up and down, with a coil spring and a damper at each corner, the front wheels steering
  * and every wheel turning as it rolls. The awning takes its paint, or a banner laid over it is drawn there as the game
  * draws a banner's cloth, its top to the front, inside a hem of its own colour; lamps light with the engine, the brakes
- * and reverse.
+ * and reverse. Behind the back seats stands vanilla's chest (0.74.0), half a block's size, its lid lifting as a chest's
+ * does while anyone has it open.
  */
 public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	private static final CarSpec SPEC = OffRoader.SPEC;
@@ -61,12 +66,22 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	private final CarModel.Look look = new CarModel.Look();
 	/** A banner's cloth, as the game's banners are drawn. */
 	private final ModelPart cloth;
+	/** Vanilla's chest (0.74.0): its base, lid and latch, as a chest's renderer draws them. */
+	private final ModelPart chestBottom, chestLid, chestLock;
+	/** Whether chests are presents today, as vanilla's are from the 24th to the 26th of December. */
+	private final boolean xmas;
 
 	public OffRoaderRenderer(EntityRendererProvider.Context context) {
 		super(context);
 		shadowRadius = 2.0f;
 		shadowStrength = 0.8f;
 		cloth = context.bakeLayer(ModelLayers.BANNER).getChild("flag");
+		ModelPart chest = context.bakeLayer(ModelLayers.CHEST);
+		chestBottom = chest.getChild("bottom");
+		chestLid = chest.getChild("lid");
+		chestLock = chest.getChild("lock");
+		Calendar today = Calendar.getInstance();
+		xmas = today.get(Calendar.MONTH) + 1 == 12 && today.get(Calendar.DATE) >= 24 && today.get(Calendar.DATE) <= 26;
 	}
 
 	@Override
@@ -81,6 +96,7 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 			look.reverseLights = car.engineRunning() && car.gear() < 0;
 			drawAll(car, partial, pose, buffers.getBuffer(RenderType.entityCutoutNoCull(CarModel.TEXTURE)), false);
 			if (car.has(OffRoader.BODY)) {
+				chest(car, partial, pose, buffers, light);
 				if (!car.bannerPatterns().isEmpty())
 					banner(car, pose, buffers, light);
 				drawAll(car, partial, pose, buffers.getBuffer(RenderType.entityTranslucent(CarModel.TEXTURE)), true);
@@ -182,6 +198,30 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 				glass);
 			pose.popPose();
 		});
+	}
+
+	/**
+	 * Its chest (0.74.0, where a copper drum stood): vanilla's, at {@link OffRoader#CHEST_SCALE} on the shelf behind the
+	 * back seats with its latch to the back, and its lid lifted as far as {@link OffRoader#lid} says, eased as a chest
+	 * eases it.
+	 */
+	private void chest(OffRoader car, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+		float shut = 1 - Mth.lerp(partial, car.lidO, car.lid);
+		float open = 1 - shut * shut * shut;
+		pose.pushPose();
+		pose.translate(OffRoader.CHEST_X, OffRoader.CHEST_Y, OffRoader.CHEST_Z);
+		// a chest's model faces south, its latch to +z: turned round, it faces the car's back
+		pose.mulPose(Axis.YP.rotation((float) Math.PI));
+		pose.scale(OffRoader.CHEST_SCALE, OffRoader.CHEST_SCALE, OffRoader.CHEST_SCALE);
+		pose.translate(-0.5f, 0, -0.5f);
+		chestLid.xRot = -(open * Mth.HALF_PI);
+		chestLock.xRot = chestLid.xRot;
+		Material material = xmas ? Sheets.CHEST_XMAS_LOCATION : Sheets.CHEST_LOCATION;
+		VertexConsumer out = material.buffer(buffers, RenderType::entityCutout);
+		chestLid.render(pose, out, light, OverlayTexture.NO_OVERLAY);
+		chestLock.render(pose, out, light, OverlayTexture.NO_OVERLAY);
+		chestBottom.render(pose, out, light, OverlayTexture.NO_OVERLAY);
+		pose.popPose();
 	}
 
 	/**

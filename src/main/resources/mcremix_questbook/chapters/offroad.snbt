@@ -127,13 +127,13 @@
 				"36D4E952BA3CE9EC"
 			]
 			description: [
-				"Andesite casing round a plank deck, a brass hood with a cog on top and an awning over the lot. The seats are Create's, fitted by hand, four at most."
+				"Brass casing round a plank deck, a cog on the hood, a chest at the back and an awning over the lot. The seats are Create's, fitted by hand, four at most."
 				""
 				"Dye colours the awning, or lay a banner over it, patterns and all."
 			]
 			id: "7E4F8DB1DF46DEA3"
 			rewards: [ ]
-			subtitle: "Brass, andesite and an awning"
+			subtitle: "Brass, a chest and an awning"
 			tasks: [
 				{
 					id: "38B2AD424E24F963"

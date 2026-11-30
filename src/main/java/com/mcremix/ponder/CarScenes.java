@@ -136,12 +136,26 @@ public class CarScenes {
 		scene.overlay().showControls(tank, Pointing.LEFT, 30).rightClick()
 			.withItem(ModFluids.chemical(Chemical.GASOLINE).bucket().asStack());
 		scene.idle(8);
-		scene.overlay().showText(80)
+		scene.overlay().showText(60)
 			.attachKeyFrame()
-			.text("Pour in gasoline or naphtha by the bucket. Sneak and click to open its boot")
+			.text("Pour in gasoline or naphtha by the bucket")
 			.pointAt(tank)
 			.placeNearTarget();
-		scene.idle(90);
+		scene.idle(70);
+
+		// its chest (0.74.0), clicked open
+		Vec3 chest = at(OffRoader.CHEST_X, OffRoader.CHEST_Y + OffRoader.CHEST_HEIGHT, OffRoader.CHEST_Z);
+		scene.overlay().showControls(chest, Pointing.DOWN, 30).rightClick();
+		scene.idle(8);
+		scene.world().modifyEntity(car, e -> ((OffRoader) e).showChestOpen(true));
+		scene.overlay().showText(70)
+			.attachKeyFrame()
+			.text("Luggage rides in the chest at the back. Click it, or sneak and click anywhere on the car")
+			.pointAt(chest)
+			.placeNearTarget();
+		scene.idle(80);
+		scene.world().modifyEntity(car, e -> ((OffRoader) e).showChestOpen(false));
+		scene.idle(15);
 
 		Vec3 driver = at(OffRoader.SEAT[0][0], OffRoader.SEAT[0][1] + 0.3, OffRoader.SEAT[0][2]);
 		scene.overlay().showText(90)

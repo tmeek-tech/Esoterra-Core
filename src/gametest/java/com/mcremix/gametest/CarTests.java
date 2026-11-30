@@ -54,8 +54,8 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The off-roader (0.48.0): set down where there's room, built up part by part in its order and taken apart again by a
- * wrench; a banner laid over its awning and taken down again (0.52.1); fuelled by the bucket, its boot opened; driven
- * by the server, braking, and running a mob down; set down in the ground, climbing out without being thrown or turned;
+ * wrench; a banner laid over its awning and taken down again (0.52.1); fuelled by the bucket; its chest opened by a
+ * click on it or a sneaking one anywhere, a seat in front of it taking the click (0.74.0); driven by the server, braking, and running a mob down; set down in the ground, climbing out without being thrown or turned;
  * dropped on its side or roof, rolling back onto its wheels (0.53.3); followed where its driver's game takes it, within
  * reason; falling when dug out from under; and the tree tap, which drips latex into a basin from a living jungle tree
  * only. Its physics in more detail is checked off the game, on a bench of its own.
@@ -240,7 +240,7 @@ public class CarTests {
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
-	public static void itTakesGasolineByTheBucketAndOpensItsBoot(GameTestHelper h) {
+	public static void itTakesGasolineByTheBucketAndOpensItsChestSneaking(GameTestHelper h) {
 		TestPlayer player = survival(h);
 		OffRoader car = car(h, MIDDLE, 0);
 		car.fitEverything(null, 0);
@@ -251,9 +251,61 @@ public class CarTests {
 		h.assertTrue(Math.abs(car.tankFuel() - 1000) < 1 && player.getMainHandItem().is(Items.WATER_BUCKET),
 			"it took water: " + water);
 		player.setShiftKeyDown(true);
-		use(car, player, ItemStack.EMPTY, 0, 0.5, -1.8);
-		h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getRowCount() == 2,
-			"sneaking didn't open its boot");
+		use(car, player, ItemStack.EMPTY, 0.9, 0.3, 1.5);
+		h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getRowCount() == 3
+			&& menu.getContainer() == car.chest(), "a sneaking click on its front didn't open its chest");
+		h.succeed();
+	}
+
+	/** Clicks the car empty-handed with {@code player}'s eyes at one point in its frame, looking at another. */
+	static InteractionResult look(OffRoader car, Player player, double ex, double ey, double ez, double tx, double ty,
+		double tz) {
+		Vector3d eye = car.toWorld(ex, ey, ez, new Vector3d());
+		player.moveTo(eye.x, eye.y - player.getEyeHeight(), eye.z, 0, 0);
+		// near enough where the line meets its box on the way
+		return use(car, player, ItemStack.EMPTY, ex + (tx - ex) * 0.9, ey + (ty - ey) * 0.9, ez + (tz - ez) * 0.9);
+	}
+
+	/**
+	 * Its chest (0.74.0, Taran: "Can you make the round object in the back of the off-roader a chest instead?"): a
+	 * click aimed at it opens its three rows, its lid up until it is shut again; one aimed at a seat in front of it sits
+	 * down there instead, and sat there the inventory key opens it; a bare chassis has none; and what is in it, to its
+	 * last slot, is kept through saving.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aClickOnItsChestOpensIt(GameTestHelper h) {
+		OffRoader car = car(h, MIDDLE, 0);
+		car.fitEverything(null, 0);
+		TestPlayer player = survival(h);
+		double chestY = OffRoader.CHEST_Y + OffRoader.CHEST_HEIGHT / 2;
+		// from behind, standing on the ground (its frame is 1.4 m up)
+		InteractionResult click = look(car, player, 0, 0.22, -4, 0, chestY, OffRoader.CHEST_Z);
+		h.assertTrue(click.consumesAction() && player.containerMenu instanceof ChestMenu menu
+			&& menu.getRowCount() == 3 && menu.getContainer() == car.chest(), "a click on its chest didn't open it");
+		h.assertTrue(car.chestOpen() && player.getVehicle() == null, "its lid didn't lift, or it sat down instead");
+		player.closeContainer();
+		h.assertFalse(car.chestOpen(), "its lid stayed up once it was shut");
+		// over the front seats, through the back left one at the chest behind it: it sits there
+		look(car, player, 0.6, 1.3, -0.4, 0.1, 0.7, OffRoader.CHEST_Z);
+		h.assertTrue(player.getVehicle() == car && car.rider(2) == player && !(player.containerMenu instanceof ChestMenu),
+			"a click through a seat opened the chest behind it");
+		// sat in it, the inventory key opens it
+		car.openCustomInventoryScreen(player);
+		h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getContainer() == car.chest(),
+			"sat in it, the inventory key didn't open its chest");
+		player.closeContainer();
+		// a bare chassis has no chest, sneaking or not
+		OffRoader bare = car(h, p(8, 2, 2), 0);
+		TestPlayer other = survival(h);
+		other.setShiftKeyDown(true);
+		use(bare, other, ItemStack.EMPTY, 0, 0.5, OffRoader.CHEST_Z);
+		h.assertFalse(other.containerMenu instanceof ChestMenu, "a bare chassis opened a chest");
+		// all 27 slots kept
+		car.chest().setItem(OffRoader.CHEST_SLOTS - 1, new ItemStack(Items.DIAMOND, 5));
+		OffRoader copy = ModCar.OFF_ROADER.get().create(h.getLevel());
+		copy.load(car.saveWithoutId(new CompoundTag()));
+		h.assertTrue(copy.chest().getContainerSize() == 27 && copy.chest().getItem(26).is(Items.DIAMOND)
+			&& copy.chest().getItem(26).getCount() == 5, "its last slot was lost on loading");
 		h.succeed();
 	}
 
@@ -531,17 +583,17 @@ public class CarTests {
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
-	public static void aCreativeBlowLeavesWhatWasInItsBoot(GameTestHelper h) {
+	public static void aCreativeBlowLeavesWhatWasInItsChest(GameTestHelper h) {
 		OffRoader car = car(h, MIDDLE, 0);
 		car.fitEverything(null, 0);
-		car.boot().setItem(0, new ItemStack(Items.DIAMOND, 3));
+		car.chest().setItem(0, new ItemStack(Items.DIAMOND, 3));
 		TestPlayer player = GT.player(h, p(3, 2, 3));
 		player.setGameMode(GameType.CREATIVE);
 		h.assertTrue(car.hurt(player.damageSources().playerAttack(player), 1) && car.isRemoved(),
 			"a creative blow didn't take it away");
 		var dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(MIDDLE)).inflate(4));
 		h.assertTrue(dropped.stream().anyMatch(e -> e.getItem().is(Items.DIAMOND) && e.getItem().getCount() == 3),
-			"the diamonds in its boot went with it");
+			"the diamonds in its chest went with it");
 		dropped.forEach(Entity::discard);
 		h.succeed();
 	}
