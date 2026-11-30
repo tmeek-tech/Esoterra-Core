@@ -11,14 +11,16 @@ axle along x with the outer face to +x; an axle's its middle, along x; a spring 
 their foot (the renderer stretches them); the steering wheel's rim lies in its own x-y plane round its hub.
 
 The body is a rover as Create would build one (0.52.1: Taran asked in 0.52.0 to "improve its looks and give a few
-different options", and picked this one of the three drawn): andesite casing round a plank deck under a brass rail, a
-hood of brass casing with a cog stood on it, a face of brass-ringed lamps either side of a grille of andesite shafts,
-a short windscreen in brass, a copper drum behind the back seats and a stack up the back, on tyres two blocks tall,
-set wide and bare. Its pictures are pixel art in relief (Picture and relief(): one texel a pixel, each pixel standing
-out by its kind's depth). Over it, on brass poles, is an awning, a part of its own: as it comes, striped, every other
-stripe taking the paint; with a banner put on it (0.52.1, Taran: "Can you make the roof customizable with banner
-patterns?"), the renderer lays the banner's own cloth where the stripes were and draws cloth_hem round it in the
-banner's colour.
+different options", and picked this one of the three drawn): brass casing round a plank deck under a brass rail (the
+sides andesite casing until 0.74.0, Taran: "change the andesite casing on the off-roader to brass casing"), a hood of
+brass casing with a cog stood on it, a face of brass-ringed lamps either side of a grille of andesite shafts, a short
+windscreen in brass, a plank shelf behind the back seats for its chest (0.74.0, where a copper drum stood: Taran, "Can
+you make the round object in the back of the off-roader a chest instead?"; OffRoaderRenderer.java draws vanilla's chest
+on it) and the exhaust's stack up the back, on tyres two blocks tall, set wide and bare. Its pictures are pixel art in
+relief (Picture and relief(): one texel a pixel, each pixel standing out by its kind's depth). Over it, on brass poles,
+is an awning, a part of its own: as it comes, striped, every other stripe taking the paint; with a banner put on it
+(0.52.1, Taran: "Can you make the roof customizable with banner patterns?"), the renderer lays the banner's own cloth
+where the stripes were and draws cloth_hem round it in the banner's colour.
 """
 import json
 import math
@@ -381,6 +383,9 @@ AWNING_SIDE = Picture('awning_side', ['P' * 40, 'P' * 40, '.PP.' * 10],
 CLOTH_END = Picture('cloth_end', ['P' * 28, 'P' * 28, '.PP.' * 7],
                     {'P': ('paint', (232, 232, 232))}, {'paint': ('awning', 0, TINT)})
 
+# the front of the chest's shelf (0.74.0), clear of the back seats' backs below their tops, and of the chest on it
+CHEST_SHELF_FRONT = -1.64
+
 # the awning's cloth: its underside and top, its back and front edges and half its width, as OffRoaderRenderer.java lays
 # a banner over it
 AWNING_LO, AWNING_HI, AWNING_BACK, AWNING_FRONT, AWNING_HALF = 1.52, 1.56, -1.98, 0.52, 0.875
@@ -389,23 +394,25 @@ AWNING_BOWS = tuple(0.40 - k * (0.40 + 1.90) / 3 for k in range(4))
 
 
 def body():
-    """The body (0.52.1, Taran's pick of the three looks 0.52.0 offered): a rover as Create would build one. Andesite
-    casing sides on a plank deck under a brass rail, a hood of brass casing with a cog on it, brass poles for the
-    awning (its own part), a copper boiler drum behind the back seats and a smokestack up the back."""
+    """The body (0.52.1, Taran's pick of the three looks 0.52.0 offered): a rover as Create would build one. Brass
+    casing sides (andesite until 0.74.0) on a plank deck under a brass rail, a hood of brass casing with a cog on it,
+    brass poles for the awning (its own part), a shelf behind the back seats that the chest stands on (0.74.0; a copper
+    boiler drum lay there before) and the exhaust's stack up the back."""
     m = Mesh()
     m.box((-0.80, 0.04, -2.00), (0.80, 0.10, 0.40), 'planks', skip='d')
     side_top = 0.60
     for s in (1, -1):
         x0, x1 = sorted((s * 0.80, s * 0.86))
-        # andesite casing along each side, a block's worth at a time, with a brass rail along its top
+        # brass casing along each side (andesite until 0.74.0), a block's worth at a time, with a brass rail along its
+        # top
         cuts = [-2.06, -1.39, -0.72, -0.05, 0.62]
         for za, zb in zip(cuts, cuts[1:]):
-            m.box((x0, 0.04, za), (x1, side_top, zb), 'andesite_casing')
+            m.box((x0, 0.04, za), (x1, side_top, zb), 'brass_casing')
         rx0, rx1 = sorted((s * 0.79, s * 0.87))
         m.box((rx0, side_top, -2.07), (rx1, side_top + 0.04, 0.63), 'brass')
         # the cowl's side over the rail (below it the casing is already there, and two boxes' faces in one plane
         # flicker), and the awning's poles
-        m.box((x0, side_top + 0.04, 0.42), (x1, 0.72, 0.62), 'andesite_casing')
+        m.box((x0, side_top + 0.04, 0.42), (x1, 0.72, 0.62), 'brass_casing')
         for z in (0.40, -1.90):
             m.bar((s * 0.80, side_top + 0.04, z), (s * 0.80, AWNING_LO, z), 0.05, 'brass')
         # a step up into the doorway, between the tyres
@@ -415,7 +422,11 @@ def body():
         m.prism((s * 0.62, 0.40, -2.09), 'z', 0.07, 0.06, 10, 'brass', cap='lamp_red', cap_flags=BRAKE, caps='near')
         m.prism((s * 0.44, 0.40, -2.09), 'z', 0.05, 0.06, 10, 'brass', cap='lamp_white', cap_flags=REVERSE,
                 caps='near')
-    m.box((-0.80, 0.04, -2.06), (0.80, side_top, -2.00), 'andesite_casing')
+    m.box((-0.80, 0.04, -2.06), (0.80, side_top, -2.00), 'brass_casing')
+    # the chest's shelf (0.74.0): planks from the deck up to the sides' tops, between them and the back, behind the back
+    # seats; OffRoaderRenderer stands vanilla's chest on it (OffRoader.CHEST_*), a tenth of a pixel up. The faces it
+    # shares with the deck, the sides and the back are left out (two faces in one plane flicker).
+    m.box((-0.80, 0.10, -2.00), (0.80, side_top, CHEST_SHELF_FRONT), 'planks', skip='dblr')
     # the face before the hood (hood or hood_open, by the engine under it)
     relief(m, FACE, (-0.75, 0.6875 - FACE.h / PX, 1.875), (1, 0, 0), (0, 1, 0))
     m.box((-0.80, 0.62, 0.42), (0.80, 0.72, 0.62), 'brass')
@@ -438,14 +449,10 @@ def body():
         m.box((x0, 0.76, 0.54), (x1, 1.16, 0.58), 'brass', turn=rake)
     # one pane, not a box: looked through from the seat, two faces would cloud it twice
     m.box((-0.76, 0.76, 0.555), (0.76, 1.16, 0.565), 'glass', flags=GLASS, turn=rake, skip='blrud')
-    # a copper drum across behind the back seats, banded in brass, and the stack up the back
-    m.prism((0, 0.84, -1.80), 'x', 0.22, 1.30, 12, 'copper', cap='copper_dark')
-    for x in (-0.42, 0.42):
-        m.prism((x, 0.84, -1.80), 'x', 0.235, 0.05, 12, 'brass')
-    for x in (-0.58, 0.58):
-        m.box((x - 0.04, side_top - 0.10, -1.92), (x + 0.04, 0.70, -1.68), 'brass')
-    m.bar((-0.55, 0.84, -1.96), (-0.55, 0.84, -2.16), 0.08, 'copper')
-    m.prism((-0.55, 1.18, -2.16), 'y', 0.07, 1.32, 10, 'copper')
+    # the stack up the back (0.74.0: the exhaust's, as the drum that fed it is gone): out through the back in a bend
+    # over the tail lamps, and up to its cap over the awning
+    m.bar((-0.55, 0.53, -2.055), (-0.55, 0.53, -2.16), 0.08, 'copper')
+    m.prism((-0.55, 1.16, -2.16), 'y', 0.07, 1.36, 10, 'copper', cap='copper', caps='near')
     m.prism((-0.55, 1.90, -2.16), 'y', 0.11, 0.12, 10, 'copper_dark', cap='copper_dark', caps='far')
     m.prism((-0.55, 1.80, -2.16), 'y', 0.08, 0.10, 10, 'brass')
     return m
@@ -767,7 +774,7 @@ COLOURS = {
     'shock': (214, 182, 68), 'grip': (74, 76, 80),
     # the body's: Create's planks, alloy and casings, copper, and the awning's cloth
     'planks': (170, 128, 84), 'wood_dark': (110, 78, 52), 'alloy': (156, 160, 150),
-    'andesite_casing': (168, 172, 162), 'brass_casing': (226, 184, 92), 'copper': (198, 118, 82),
+    'brass_casing': (226, 184, 92), 'copper': (198, 118, 82),
     'copper_dark': (164, 92, 64), 'awning': (232, 232, 232), 'awning_white': (238, 234, 224), 'cog': (156, 160, 150),
 }
 
@@ -868,9 +875,9 @@ def paint_region(material, kind, w, h):
                 edge = x in (0, w - 1) or y in (0, h - 1)
                 put(x, y, 0.84 if edge else 1.0)
         return img
-    if material in ('andesite_casing', 'brass_casing') and kind != 'disc':
-        # Create's casings: a frame of andesite alloy or brass round planks
-        wood = (156, 116, 74) if material == 'andesite_casing' else (110, 78, 52)
+    if material == 'brass_casing' and kind != 'disc':
+        # Create's brass casing: a frame of brass round dark planks
+        wood = (110, 78, 52)
         for y in range(h):
             for x in range(w):
                 d = min(x, y, w - 1 - x, h - 1 - y)

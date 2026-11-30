@@ -12,6 +12,38 @@
       "apply": {
         "model": "mcremix:block/lab_bench/base"
       }
+    },
+    {
+      "when": {
+        "hang": "north"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/hang_north"
+      }
+    },
+    {
+      "when": {
+        "hang": "east"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/hang_east"
+      }
+    },
+    {
+      "when": {
+        "hang": "south"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/hang_south"
+      }
+    },
+    {
+      "when": {
+        "hang": "west"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/hang_west"
+      }
     }
   ]
 }
