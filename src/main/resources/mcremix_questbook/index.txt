@@ -1,5 +1,5 @@
 # The quest book Minecraft Remix installs for FTB Quests, made by tools/gen_quests.py.
-book f003fe2977953d8b
+book 712be0be512998cb
 chapter_groups.snbt
 chapters/aluminium.snbt
 chapters/bloom_iron.snbt

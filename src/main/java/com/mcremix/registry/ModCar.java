@@ -36,7 +36,8 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * The off-roader (0.48.0): the car, the parts it is built from where it stands, and the rubber its tyres are made of,
- * tapped from jungle trees. Its engine is no part of its own but the Gasoline Engine block itself (0.66.0, Taran: "Can
+ * tapped from jungle trees or, since 0.71.0, made from ethanol (Taran: "Can you add a way to get rubber synthetically
+ * without jungle trees?"). Its engine is no part of its own but the Gasoline Engine block itself (0.66.0, Taran: "Can
  * you make the off-roader take a gasoline engine rather than adding its own? It would take a gasoline engine and not
  * accept a diesel engine."). Models, textures, sounds, recipes and text come from tools/gen_car.py.
  */
@@ -90,6 +91,17 @@ public class ModCar {
 
 	/** Raw rubber cured hot with sulfur: tough and springy. */
 	public static final ItemEntry<Item> RUBBER = REGISTRATE.item("rubber", Item::new)
+		.register();
+
+	/**
+	 * Synthetic rubber (0.71.0): butadiene squeezed with a touch of molten sodium, as Buna was. Cured hot with sulfur it
+	 * makes the same rubber raw rubber does.
+	 */
+	public static final ItemEntry<Item> POLYBUTADIENE = REGISTRATE.item("polybutadiene", Item::new)
+		.register();
+
+	/** Zinc oxide pressed with alumina: what ethanol runs over at Hot into butadiene, as Lebedev's catalyst was. */
+	public static final ItemEntry<Item> ZINC_CATALYST = REGISTRATE.item("zinc_catalyst", Item::new)
 		.register();
 
 	/** Rubber pressed hot round a steel bead. */
