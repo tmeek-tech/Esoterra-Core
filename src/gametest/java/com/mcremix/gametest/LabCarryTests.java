@@ -40,6 +40,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.fluids.FluidStack;
@@ -49,9 +50,10 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Lab glass carried with what it holds (Taran, 2026-11-30): a piece mined whole keeps its liquids, its catalyst or what
- * settled, and its batch, in its item, which no longer stacks, and carries on where it is set down, with nothing loose
- * dropped beside it; a cracked piece still goes to nothing. The flask carries part-buckets: it takes a cow receiver's
+ * Lab glass carried with what it holds (Taran, 2026-11-30): a piece lifted out with an empty hand, picked up with a
+ * wrench or mined with Silk Touch keeps its liquids, its catalyst or what settled, and its batch, in its item, which no
+ * longer stacks, and carries on where it is set down, with nothing loose dropped beside it; a cracked piece still goes
+ * to nothing. The flask carries part-buckets: it takes a cow receiver's
  * cut whole, pours what fits into glass or a basin before taking, and Create's spouts and drains fill and empty it one
  * at a time; it holds no gas and nothing past Hot, and sneaking tips it out.
  */
@@ -61,7 +63,7 @@ public class LabCarryTests {
 	/** The one stack {@code drops} should be: an item of {@code piece}, keeping what it held. */
 	static ItemStack keptPiece(GameTestHelper h, List<ItemStack> drops, ItemStack piece, String what) {
 		h.assertTrue(drops.size() == 1 && drops.get(0).is(piece.getItem()),
-			what + " mined whole should drop just itself, dropped " + drops);
+			what + " taken whole should come away as just itself, came away as " + drops);
 		ItemStack drop = drops.get(0);
 		h.assertTrue(LabGlassItem.kept(drop) != null, what + " should keep what it held in its item");
 		h.assertTrue(drop.getMaxStackSize() == 1, what + " holding something should not stack");
@@ -78,14 +80,29 @@ public class LabCarryTests {
 		return total;
 	}
 
+	/** A pickaxe with Silk Touch, which mines lab glass whole. */
+	static ItemStack silkPick() {
+		ItemStack pick = new ItemStack(Items.IRON_PICKAXE);
+		pick.enchant(Enchantments.SILK_TOUCH, 1);
+		return pick;
+	}
+
+	/** Lifts the piece at {@code rel} out with {@code player}'s empty hand, and returns what came up into the hand. */
+	static ItemStack lift(GameTestHelper h, TestPlayer player, BlockPos rel) {
+		GT.click(h, player, rel, Direction.NORTH, 0.5, ItemStack.EMPTY);
+		ItemStack lifted = player.getMainHandItem().copy();
+		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		return lifted;
+	}
+
 	/** Sets {@code stack} down on top of the block at {@code under}, as a player does. */
 	static void setDown(GameTestHelper h, TestPlayer player, BlockPos under, ItemStack stack) {
 		GT.click(h, player, under, Direction.UP, 0.5, stack);
 	}
 
 	/**
-	 * A round flask holding wood spirit and vinegar, mined, drops itself with both inside and nothing spilled, and set
-	 * down again holds them; an empty one drops a plain item that stacks with new ones.
+	 * A round flask holding wood spirit and vinegar, mined with Silk Touch, drops itself with both inside and nothing
+	 * spilled, and set down again holds them; an empty one drops a plain item that stacks with new ones.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
 	public static void aRoundFlaskMinedWholeKeepsWhatItHolds(GameTestHelper h) {
@@ -97,11 +114,11 @@ public class LabCarryTests {
 		h.setBlock(empty, ModBlocks.ROUND_FLASK.getDefaultState());
 		TestPlayer player = GT.player(h, p(4, 2, 11));
 		h.runAtTickTime(2, () -> {
-			ItemStack drop = keptPiece(h, GT.breakWith(h, full, ItemStack.EMPTY), ModBlocks.ROUND_FLASK.asStack(),
+			ItemStack drop = keptPiece(h, GT.breakWith(h, full, silkPick()), ModBlocks.ROUND_FLASK.asStack(),
 				"a filled round flask");
 			h.assertTrue(h.getBlockState(full).isAir(), "a flask mined whole should spill nothing, left "
 				+ h.getBlockState(full));
-			List<ItemStack> plain = GT.breakWith(h, empty, ItemStack.EMPTY);
+			List<ItemStack> plain = GT.breakWith(h, empty, silkPick());
 			h.assertTrue(plain.size() == 1 && ItemStack.isSameItemSameTags(plain.get(0), ModBlocks.ROUND_FLASK.asStack()),
 				"an empty flask should drop a plain one that stacks with new ones, dropped " + plain);
 
@@ -117,8 +134,8 @@ public class LabCarryTests {
 	}
 
 	/**
-	 * A round flask picked up part-way through distilling a bucket of wood spirit and set straight back down carries on
-	 * with its batch, and the bucket still comes over as a whole one does, nothing lost and nothing twice.
+	 * A round flask lifted out by hand part-way through distilling a bucket of wood spirit and set straight back down
+	 * carries on with its batch, and the bucket still comes over as a whole one does, nothing lost and nothing twice.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 900)
 	public static void aStillPickedUpMidBatchCarriesOn(GameTestHelper h) {
@@ -131,8 +148,9 @@ public class LabCarryTests {
 			if (moved[0] || GlassLabTests.cow(h, receiver).flask(0).isEmpty())
 				return;
 			moved[0] = true;
-			ItemStack drop = keptPiece(h, GT.breakWith(h, flaskAt, ItemStack.EMPTY), ModBlocks.ROUND_FLASK.asStack(),
+			ItemStack drop = keptPiece(h, List.of(lift(h, player, flaskAt)), ModBlocks.ROUND_FLASK.asStack(),
 				"a round flask mid-batch");
+			h.assertTrue(h.getBlockState(flaskAt).isAir(), "a flask on its own should leave nothing where it stood");
 			h.assertTrue(LabGlassItem.kept(drop).contains("Batch"), "a flask mid-batch should keep its batch");
 			setDown(h, player, flaskAt.below(), drop);
 			h.assertTrue(h.getBlockEntity(flaskAt) instanceof RoundFlaskBlockEntity,
@@ -146,9 +164,9 @@ public class LabCarryTests {
 	}
 
 	/**
-	 * A hot tube keeps its catalyst and a settling flask what settled, mined by a player, broken by a drill or picked up
-	 * with a wrench, with nothing dropped loose; set down, they hold them again. A cracked settling flask goes to
-	 * nothing but what settled in it.
+	 * A hot tube mined with Silk Touch keeps its catalyst, and a settling flask picked up with a wrench what settled, with
+	 * nothing dropped loose; set down, they hold them again. Broken by a drill, a settling flask shatters, leaving what
+	 * settled in it loose, as a cracked one does.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
 	public static void benchGlassKeepsItsCatalystAndWhatSettled(GameTestHelper h) {
@@ -175,15 +193,17 @@ public class LabCarryTests {
 		h.setBlock(crackedAt, h.getBlockState(crackedAt).setValue(LabGlass.CRACKED, true));
 		TestPlayer player = GT.player(h, p(7, 2, 11));
 		h.runAtTickTime(2, () -> {
-			ItemStack tubeItem = keptPiece(h, GT.breakWith(h, tubeAt, ItemStack.EMPTY), ModBlocks.HOT_TUBE.asStack(),
+			ItemStack tubeItem = keptPiece(h, GT.breakWith(h, tubeAt, silkPick()), ModBlocks.HOT_TUBE.asStack(),
 				"a hot tube with its catalyst");
 
 			// as a drill breaks it
 			AABB around = new AABB(h.absolutePos(settlingAt)).inflate(1.5);
 			BlockHelper.destroyBlock(h.getLevel(), h.absolutePos(settlingAt), 1);
 			List<ItemEntity> dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class, around);
-			ItemStack settlingItem = keptPiece(h, dropped.stream().map(e -> e.getItem().copy()).toList(),
-				ModBlocks.SETTLING_FLASK.asStack(), "a settling flask broken by a drill");
+			List<ItemStack> drilled = dropped.stream().map(e -> e.getItem().copy()).toList();
+			h.assertTrue(drilled.size() == 1 && drilled.get(0).is(ModItems.NAPHTHALENE.get())
+				&& drilled.get(0).getCount() == 2, "a settling flask broken by a drill should shatter, leaving just its 2 "
+					+ "naphthalene, left " + drilled);
 			dropped.forEach(ItemEntity::discard);
 
 			List<ItemStack> shards = GT.breakWith(h, crackedAt, ItemStack.EMPTY);
@@ -202,7 +222,7 @@ public class LabCarryTests {
 					.isEmpty(), "a wrench should pick a settling flask up whole, what settled inside it");
 
 			setDown(h, player, p(3, 1, 8), tubeItem);
-			setDown(h, player, p(7, 1, 8), settlingItem);
+			setDown(h, player, p(7, 1, 8), wrenched);
 			HotTubeBlockEntity tubeAgain = (HotTubeBlockEntity) h.getBlockEntity(p(3, 2, 8));
 			h.assertTrue(tubeAgain.catalyst().is(ModItems.COPPER_MESH.get())
 				&& tubeAgain.input(0).getFluid().isSame(Chemical.METHANOL.fluid()) && tubeAgain.input(0).getAmount() == 250,
@@ -217,8 +237,8 @@ public class LabCarryTests {
 	}
 
 	/**
-	 * A cow receiver keeps its four flasks, its vent and which flask was under the drip; a coil condenser keeps its
-	 * water and warm water.
+	 * Lifted out by hand, a cow receiver keeps its four flasks, its vent and which flask was under the drip, and a coil
+	 * condenser its water and warm water.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
 	public static void aCowReceiverKeepsItsFlasksAndItsTurn(GameTestHelper h) {
@@ -233,9 +253,9 @@ public class LabCarryTests {
 		GlassLabTests.saved(condenser, "Output", Chemical.WARM_WATER.stack(300));
 		TestPlayer player = GT.player(h, p(6, 2, 11));
 		h.runAtTickTime(2, () -> {
-			ItemStack receiverItem = keptPiece(h, GT.breakWith(h, receiverAt, ItemStack.EMPTY),
-				ModBlocks.COW_RECEIVER.asStack(), "a cow receiver with cuts in it");
-			ItemStack condenserItem = keptPiece(h, GT.breakWith(h, condenserAt, ItemStack.EMPTY),
+			ItemStack receiverItem = keptPiece(h, List.of(lift(h, player, receiverAt)), ModBlocks.COW_RECEIVER.asStack(),
+				"a cow receiver with cuts in it");
+			ItemStack condenserItem = keptPiece(h, List.of(lift(h, player, condenserAt)),
 				ModBlocks.COIL_CONDENSER.asStack(), "a coil condenser with water in it");
 			setDown(h, player, p(4, 1, 8), receiverItem);
 			setDown(h, player, p(9, 1, 8), condenserItem);

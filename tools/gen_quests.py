@@ -429,10 +429,11 @@ c.q('spirit', 0, 1, 'Wood Spirit', 'What charring gives off', [
 	"split.",
 ], [item('mcremix:wood_spirit_bucket')], deps=['hearth:charcoal', 'bloom_iron:iron'])
 c.q('glassware', 1, 0, 'Lab Glass', 'Glassware on retort stands', [
-	"Lab glass is eight pieces, each on an iron retort stand. Each takes heat from what's under it, like a "
-	"basin, up to {Hot}. Give it {Searing} and it cracks.",
+	"Lab glass is eight pieces, clamped in lab benches or standing alone. Each takes heat from what's under it, "
+	"like a basin, up to {Hot}. Give it {Searing} and it cracks.",
 	"Hot glass also cracks in rain or beside water, so give your lab a roof. Cracked glass hisses, then shatters "
-	"five seconds later, spilling everything.",
+	"five seconds later, spilling everything. Mining glass without Silk Touch shatters it too, so lift it with an "
+	"empty hand instead.",
 ], [item('mcremix:round_flask')], deps=['hearth:hot', 'bloom_iron:iron'])
 c.q('still', 2, 0, 'The Still', 'A bucket at a time, cut by cut', [
 	"A still is a round flask over heat, a still head with a thermometer, a coil condenser on its arm and a cow "
@@ -456,7 +457,8 @@ c.q('flask', 3, 2, 'Flasks', 'A cut in your pocket', [
 	"Buckets only lift whole buckets, so a 300 mB cut of methanol is stuck where it fell. A flask carries any "
 	"amount of one liquid, up to a bucket: take the cut out of the cow receiver, then pour it wherever it's "
 	"needed.",
-	"Mined lab glass keeps what's inside, mid-batch and all, and carries on where you set it down.",
+	"Lab glass lifted with an empty hand keeps what's inside, mid-batch and all, and carries on where you set it "
+	"down.",
 ], [item('mcremix:flask')], deps=['spirit_cuts'], optional=True)
 c.q('ethanol', 3, 0, 'Wash and Ethanol', 'Sugar ferments, the still does the rest', [
 	"Sugar in water ferments into wash by itself: in a cool basin with nothing working it, a batch at a time, or "

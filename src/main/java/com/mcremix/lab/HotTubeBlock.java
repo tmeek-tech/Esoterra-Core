@@ -34,7 +34,7 @@ public class HotTubeBlock extends BenchGlassBlock<HotTubeBlockEntity> {
 	}
 
 	@Override
-	public BlockState getStateForPlacement(BlockPlaceContext context) {
+	protected BlockState placedState(BlockPlaceContext context) {
 		return defaultBlockState().setValue(AXIS, context.getHorizontalDirection().getAxis());
 	}
 
@@ -46,7 +46,7 @@ public class HotTubeBlock extends BenchGlassBlock<HotTubeBlockEntity> {
 	}
 
 	@Override
-	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+	protected VoxelShape glassShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return state.getValue(AXIS) == Direction.Axis.X ? ALONG_X : ALONG_Z;
 	}
 

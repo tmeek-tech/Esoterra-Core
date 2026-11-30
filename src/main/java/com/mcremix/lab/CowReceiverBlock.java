@@ -3,6 +3,7 @@ package com.mcremix.lab;
 import java.util.List;
 
 import com.mcremix.registry.ModBlockEntities;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -12,6 +13,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -34,9 +36,10 @@ import net.minecraftforge.fluids.FluidUtil;
 /**
  * The cow receiver at a lab still's end, under the coil condenser's low end: a glass body with four receiving flasks
  * round it (the distillation design). Each cut runs into the flask turned under the drip ({@link #TURN}). The still
- * turns it on to the next flask as each cut ends; an empty hand or a redstone pulse turns it too, but not a pulse that
+ * turns it on to the next flask as each cut ends; a wrench or a redstone pulse turns it too, but not a pulse that
  * comes close behind the still's own turn (the still head's, wired to it), so it turns once a cut whichever way it is
- * built. Sneaking with an empty hand tips out the flask on the side clicked. See {@link CowReceiverBlockEntity}.
+ * built. An empty hand lifts it out, as it does any lab glass, and sneaking with one tips out the flask on the side
+ * clicked. See {@link CowReceiverBlockEntity}.
  */
 public class CowReceiverBlock extends LabGlassBlock implements IBE<CowReceiverBlockEntity> {
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -56,7 +59,7 @@ public class CowReceiverBlock extends LabGlassBlock implements IBE<CowReceiverBl
 	}
 
 	@Override
-	public BlockState getStateForPlacement(BlockPlaceContext context) {
+	protected BlockState placedState(BlockPlaceContext context) {
 		return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite())
 			.setValue(POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
 	}
@@ -68,21 +71,35 @@ public class CowReceiverBlock extends LabGlassBlock implements IBE<CowReceiverBl
 		CowReceiverBlockEntity receiver = getBlockEntity(level, pos);
 		if (receiver == null)
 			return InteractionResult.PASS;
-		if (held.isEmpty()) {
-			if (!level.isClientSide) {
-				if (player.isShiftKeyDown())
-					receiver.tipOut(hit.getDirection());
-				else
-					receiver.turn();
-			}
+		if (held.isEmpty() && player.isShiftKeyDown()) {
+			if (!level.isClientSide)
+				receiver.tipOut(hit.getDirection());
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
+		if (held.isEmpty())
+			return lift(state, level, pos, player, hand);
 		if (held.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent()) {
 			if (!level.isClientSide)
 				FluidUtil.interactWithFluidHandler(player, hand, receiver.flaskHandler(hit.getDirection()));
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
 		return InteractionResult.PASS;
+	}
+
+	/**
+	 * A wrench turns it on to the next flask, as turning it by hand did before an empty hand lifted it out (Taran,
+	 * 2026-11-30).
+	 */
+	@Override
+	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+		CowReceiverBlockEntity receiver = getBlockEntity(context.getLevel(), context.getClickedPos());
+		if (receiver == null)
+			return InteractionResult.PASS;
+		if (!context.getLevel().isClientSide) {
+			receiver.turn();
+			IWrenchable.playRotateSound(context.getLevel(), context.getClickedPos());
+		}
+		return InteractionResult.SUCCESS;
 	}
 
 	/** A redstone pulse turns it on to the next flask, unless the still has just turned it. */
@@ -108,7 +125,7 @@ public class CowReceiverBlock extends LabGlassBlock implements IBE<CowReceiverBl
 	}
 
 	@Override
-	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+	protected VoxelShape glassShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return SHAPE;
 	}
 
