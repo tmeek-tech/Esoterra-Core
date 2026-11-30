@@ -7885,7 +7885,8 @@ off-roader's fuel, a rocket staging and landing) are another kind.
 Taran asked on 2026-11-30 at 19:54 UTC: "Can you add a way to get rubber synthetically without jungle trees?" Rubber
 came only from latex tapped from living jungle trees (0.48.0, section 70). Built on main at 0.68.1 (8605d3ec), then
 merged with 0.69.0 (39e964e7) and with 0.69.1 (cdfc83c6, pull request #63, the shared source then but not yet on
-main). Two cards went to Taran with it, and the build stands on Claude's picks for both (below).
+main). Two cards went to Taran with it, built on Claude's picks at first; Taran kept one pick and widened the other
+(below).
 
 **The route** (`tools/gen_rubber.py`; card 2, Claude's pick: ethanol over a zinc catalyst). Lebedev's process of 1932
 and the Buna rubber made from it, each step one the player already knows:
@@ -7937,7 +7938,7 @@ only: cured rubber and tyres may be either chain, so they show neither.
 ethanol over the zinc catalyst (`gen_gasoline.lang`, which owns them). A Ponder scene, "Making rubber from ethanol"
 (`CarScenes.synthetic`, `ponder/rubber/synthetic.nbt`: on a 5x5 plant floor, a Steel Furnace fed ethanol from a tank
 behind it, its top piped over in steel to a Pressurizer turned by a motor between the two, and a tank of molten
-sodium on its far side piped into the vessel's, all in a row the camera sees side on), five boxes, on the catalyst, polybutadiene and Rubber; Rubber shows the tree tap's
+sodium on its far side piped into the vessel's, all in a row the camera sees side on), six boxes, on the catalyst, polybutadiene and Rubber; Rubber shows the tree tap's
 scene too. A quest, "Synthetic Rubber", in the off-road chapter after Polyethylene and Molten Sodium, its task a
 polybutadiene. The Rubber quest now opens when either the Tree Tap or Synthetic Rubber is done (FTB Quests'
 `dependency_requirement: "one_completed"`, written for a quest given `any_dep` in `tools/gen_quests.py`), so its lines
@@ -7978,7 +7979,8 @@ first, so a furnace whose alumina wore out could have asked for zinc. They now n
 **Checked in game.** On the dev server over RCON, with a client joined: the Zinc Catalyst and Polybutadiene in the
 inventory beside raw rubber and rubber, and their tooltips, polybutadiene's with its formula; JEI's Steel Furnace page
 for the catalyst (it and ethanol in, butadiene and hydrogen out, Hot, 5 s) and Pressurizing page for polybutadiene
-(butadiene and molten sodium in, 256 RPM, 4 s); the Ponder scene through all five boxes; and a Steel Furnace fed
+(butadiene and molten sodium in, 256 RPM, 4 s); after Taran's answer, JEI's cracking page with butadiene as a third
+result and its tooltip; the Ponder scene through all six boxes, cracking's among them; and a Steel Furnace fed
 ethanol with nothing in its chamber, its goggles reading "Needs Zinc Catalyst or Alumina in the chamber". The look found
 one thing: the first layout hid the molten sodium tank behind the Pressurizer, so the build was laid out in a row the
 camera sees side on (the motor between the furnace and the Pressurizer, the sodium tank on the Pressurizer's far
