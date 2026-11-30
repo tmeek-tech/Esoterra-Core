@@ -8606,7 +8606,7 @@ barrel and the aqua one from an oak barrel, and checks JEI shows vanilla's barre
 `aBarrelOfAnyWoodHoldsThingsAndOpens` (new): an oak barrel facing up is a fisherman's workplace in the world's points of
 interest, opens a 27-slot menu and shows open until it is closed, a named warped barrel with five cod keeps both through
 a reload and drops named, and a hopper fills one; the tabs test finds the barrels after vanilla's. On the final tree,
-merged with 0.72.0, 717 of 717 GameTests plain, 724 of 724 with `-Pcompanions` and 717 of 717 with `-Pquests` (174
+merged with 0.74.0, 718 of 718 GameTests plain, 725 of 725 with `-Pcompanions` and 718 of 718 with `-Pquests` (174
 quests); `tools/gen_assets.py` run again changed nothing.
 
 **Review.** One round over the whole change, which found no bug. It tidied `WoodBlockItem`'s comments (barrels burn
