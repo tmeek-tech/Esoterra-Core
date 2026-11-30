@@ -12,7 +12,7 @@ import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
 
-/** Ponder scenes for the off-roader and the rubber its tyres are made of ({@link CarScenes}). */
+/** Ponder scenes for the off-roader and the rubber its tyres are made of, tapped or made ({@link CarScenes}). */
 public class CarPonderPlugin implements PonderPlugin {
 	@Override
 	public String getModId() {
@@ -27,5 +27,11 @@ public class CarPonderPlugin implements PonderPlugin {
 			.addStoryBoard("offroader/build", CarScenes::build);
 		entries.forComponents(ModCar.TREE_TAP, ModFluids.chemical(Chemical.LATEX).bucket(), ModCar.RAW_RUBBER)
 			.addStoryBoard("tree_tap/intro", CarScenes::treeTap);
+		// synthetic rubber (0.71.0); rubber itself shows both ways to it
+		entries.forComponents(ModCar.ZINC_CATALYST, ModCar.POLYBUTADIENE)
+			.addStoryBoard("rubber/synthetic", CarScenes::synthetic);
+		entries.forComponents(ModCar.RUBBER)
+			.addStoryBoard("tree_tap/intro", CarScenes::treeTap)
+			.addStoryBoard("rubber/synthetic", CarScenes::synthetic);
 	}
 }

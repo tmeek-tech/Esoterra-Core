@@ -578,17 +578,19 @@ def lang():
         'mcremix.jei.gasoline_engine': 'Gasoline Engine',
         'mcremix.jei.gasoline_engine.piped': 'Piped into its top or bottom, or poured in',
         'mcremix.jei.gasoline_engine.start': 'Redstone starts it',
-        # the Steel Furnace's and the hot tube's text, with reforming in it
+        # the Steel Furnace's and the hot tube's text, with reforming in it, and since 0.71.0 (gen_rubber.py) ethanol
+        # over the zinc catalyst into butadiene
         'block.mcremix.steel_furnace.tooltip.behaviour1': (
             'Pipe or pour a fluid it works into its _front_, _sides_ or _top_ and it waits in the _feed tank_; a '
             'second fluid a job takes waits in a tank of its own. What it gives waits there for a _pipe_ to draw it '
-            'off. _Ethanol_ over _alumina_ in the chamber gives _ethylene_ at _Hot_; _ethylene dichloride_ cracks into '
-            '_vinyl chloride_ and _hydrogen chloride_ at _Searing_; _naphtha_ with _steam_ cracks into _ethylene_ and '
-            '_fuel gas_ at _Searing_, or over _alumina_ is reformed into _gasoline_ and _hydrogen_ at _Hot_.'),
+            'off. _Ethanol_ over _alumina_ in the chamber gives _ethylene_ at _Hot_, or over the _zinc catalyst_ '
+            '_butadiene_ and _hydrogen_; _ethylene dichloride_ cracks into _vinyl chloride_ and _hydrogen chloride_ at '
+            '_Searing_; _naphtha_ with _steam_ cracks into _ethylene_ and _fuel gas_ at _Searing_, or over _alumina_ '
+            'is reformed into _gasoline_ and _hydrogen_ at _Hot_.'),
         'block.mcremix.hot_tube.tooltip.summary': (
             'A glass tube over a _fire_ with a _catalyst_ inside: the _Steel Furnace\'s_ catalyst jobs that need no '
             'more than _Hot_, 250 mB at a time. _Methanol_ over _copper mesh_ gives _formaldehyde_, _ethanol_ over '
-            '_alumina_ gives _ethylene_, _naphtha_ over _alumina_ gives _gasoline_. Right-click with the catalyst to '
-            'put it in, with an empty hand to take it out.'),
+            '_alumina_ gives _ethylene_ and over the _zinc catalyst_ _butadiene_, _naphtha_ over _alumina_ gives '
+            '_gasoline_. Right-click with the catalyst to put it in, with an empty hand to take it out.'),
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

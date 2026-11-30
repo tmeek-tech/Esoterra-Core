@@ -75,11 +75,17 @@ public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 			&& recipe.deposit().isEmpty();
 	}
 
-	public static Optional<SteelFurnaceRecipe> find(@Nullable Level level, FluidStack fluid) {
+	/**
+	 * The job a hot tube does with {@code fluid} over {@code catalyst}: of those it can do that take the fluid, the one
+	 * whose catalyst it is, else the first, which waits for its own. Ethanol over alumina gives ethylene, over the zinc
+	 * catalyst butadiene (0.71.0), as the Steel Furnace picks ({@link SteelFurnaceRecipe#pick}).
+	 */
+	public static Optional<SteelFurnaceRecipe> find(@Nullable Level level, FluidStack fluid, ItemStack catalyst) {
 		if (level == null || fluid.isEmpty())
 			return Optional.empty();
-		return level.getRecipeManager().getAllRecipesFor(ModRecipes.STEEL_FURNACE_TYPE.get()).stream()
-			.filter(r -> runs(r) && r.feed().test(fluid)).findFirst();
+		List<SteelFurnaceRecipe> recipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.STEEL_FURNACE_TYPE.get())
+			.stream().filter(r -> runs(r) && r.feed().test(fluid)).toList();
+		return Optional.ofNullable(SteelFurnaceRecipe.pick(recipes, ingredient -> ingredient.test(catalyst)));
 	}
 
 	public static boolean isCatalyst(@Nullable Level level, ItemStack stack) {
@@ -97,7 +103,7 @@ public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 
 	@Override
 	protected String work() {
-		Optional<SteelFurnaceRecipe> found = find(level, in[0].getFluid());
+		Optional<SteelFurnaceRecipe> found = find(level, in[0].getFluid(), catalyst());
 		if (found.isEmpty()) {
 			progress = 0;
 			return "idle";
@@ -158,7 +164,7 @@ public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 
 	@Override
 	protected void addDetails(List<Component> tooltip) {
-		Optional<SteelFurnaceRecipe> found = find(level, in[0].getFluid());
+		Optional<SteelFurnaceRecipe> found = find(level, in[0].getFluid(), catalyst());
 		if (found.isPresent() && job.equals("no_catalyst"))
 			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.bench.needs",
 				found.get().catalyst().getItems()[0].getHoverName()).withStyle(ChatFormatting.RED)));

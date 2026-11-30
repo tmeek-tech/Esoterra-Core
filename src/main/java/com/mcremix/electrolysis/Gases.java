@@ -5,6 +5,7 @@ import java.util.List;
 import com.mcremix.fluids.AmmoniaCloud;
 import com.mcremix.fluids.ArgonCloud;
 import com.mcremix.fluids.BlastFurnaceGasCloud;
+import com.mcremix.fluids.ButadieneCloud;
 import com.mcremix.fluids.CarbonDioxideCloud;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.ChlorineCloud;
@@ -35,7 +36,8 @@ import net.minecraftforge.fluids.FluidStack;
  * CO2 does (argon sinking, nitrogen thinning fast), ammonia as a stinging haze and nitrogen dioxide as a brown poison
  * one, titanium tetrachloride fuming into white smoke and that same mist, blast furnace gas as a grey haze that
  * poisons and flashes at a flame, hydrogen sulfide as a deadly sinking cloud unseen when thick, sulfur dioxide as a
- * choking haze that kills plants, sulfur trioxide as a stinging acid fog that eats into metal, and the others (air and
+ * choking haze that kills plants, sulfur trioxide as a stinging acid fog that eats into metal, butadiene as a sinking
+ * haze that flashes at a flame (0.71.0), and the others (air and
  * the compressed gases among them) with a hiss and nothing more. A vat is closed and keeps its gases for pipes to draw
  * off.
  */
@@ -75,6 +77,8 @@ public class Gases {
 				SulfurTrioxideFog.release(level, at, gas.getAmount());
 			else if (chemical == Chemical.BLAST_FURNACE_GAS)
 				BlastFurnaceGasCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.BUTADIENE)
+				ButadieneCloud.release(level, at, gas.getAmount());
 			else if (chemical == Chemical.TITANIUM_TETRACHLORIDE)
 				fume(level, at, gas.getAmount());
 			else if (chemical != null && chemical.gas)
