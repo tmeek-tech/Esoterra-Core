@@ -3,7 +3,7 @@
 A Forge 1.20.1 overhaul built on Create. It remixes vanilla progression around flint tools knapped on stone and bronze ones before iron, bread from the millstone, real ores in big ore bodies that match the rock round them, tin and lead among them, one shared heat scale, shafts and
 cogs that need supports to hold them, in materials that weather, steel that runs to 512 RPM, a blast furnace with hot blast stoves and a Bessemer converter for steel in bulk, machines in every
 metal, drills and saws fitted with tool tiers, pipes and tanks in every metal rated for heat, a crucible that melts and pours metal,
-electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine, a rocket that flies to the moon, a lifted off-roader with real physics, abandoned villages, eight new dye colours, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
+electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine and a gasoline engine started by redstone, a rocket that flies to the moon, a lifted off-roader with real physics, abandoned villages, eight new dye colours, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
 
 | | |
 |---|---|
@@ -319,7 +319,8 @@ A hose pulley never runs a pocket dry, but the oil is thick and comes up a bucke
 pump turns. A still or a column five sections high splits it into **sour gas** (out of the still's vent or the
 condenser's gas outlet), **naphtha**, **kerosene**, **diesel**, **heavy oil** and **bitumen**, the middle three drawn
 hot from a column. Naphtha and pressurised steam in a Steel Furnace at Searing crack into **ethylene** and **fuel gas**
-(the Steel Furnace now takes a second fluid). Heavy oil left to settle drops **paraffin wax**, which does everything
+(the Steel Furnace now takes a second fluid); over alumina in its chamber instead, at Hot, naphtha is reformed into
+**gasoline**, giving off hydrogen, no steam needed. Heavy oil left to settle drops **paraffin wax**, which does everything
 honeycomb does and makes candles, and leaves **fuel oil**. Bitumen boiled down in a basin over Searing heat gives
 **petroleum coke**, which works wherever Coal Coke does. Fuel gas (up to Blazing), fuel oil and sour gas (up to
 Searing) burn in the Steel Furnace, but sour gas burns dirty: its **sulfur dioxide** sinks round the furnace, killing
@@ -330,6 +331,11 @@ Fill it with diesel or kerosene (piped in or by bucket), crank its shaft at 8 RP
 catches, turning the way it was cranked at 32 RPM with 16,384 su, a whole steam engine's worth, for a bucket every
 fifty seconds; kerosene gives three quarters of that. It stalls when it runs dry or is overloaded, and must be cranked
 again.
+
+**The gasoline engine.** A little air-cooled twin in one block, with a fan for a flywheel. Pipe gasoline or naphtha into
+its top or bottom and give it a redstone signal: its starter turns it over and it runs at 64 RPM with 8,192 su, twice
+the diesel's speed at half its strength, for a bucket every fifty seconds (three quarters of that on naphtha). Cut the
+signal and it stops; stalled with the signal still on, dry or overloaded, it tries again every three seconds.
 
 **Salt water, chlorine and hydrogen.** Water taken from the sea, by bucket, pump or hose pulley, is **salt water**.
 Split by an Electrolyser it gives **chlorine**, **hydrogen** and **caustic soda**. Chlorine let loose sinks into a low
@@ -503,15 +509,17 @@ Create's diving helmet and a backtank, which a Spout fills from a bucket of oxyg
 nothing burns but a Steel Furnace fed oxygen, and water boils away. Going home is the same again, on fuel brought out.
 
 **The off-roader.** A lifted four-by-four of the mod's own on tyres two blocks tall, built where it stands: set a
-**Chassis** down on open ground, then click on four **Wheels**, an **Engine** (before the body covers it), a **Body**
+**Chassis** down on open ground, then click on four **Wheels**, an **Engine** (before the body covers it: the diesel, or a supercharged **V8** whose blower
+stands up through the hood), a **Body**
 and up to four of Create's seats; a wrench takes them off again. The body is a rover as Create would build one, in
 brass and andesite casing under a striped awning: dye paints the awning, or a banner laid over it puts its own pattern
-there. It runs on diesel or kerosene poured in by the bucket, and has an 18-slot boot. The front left seat drives: the
+there. The diesel runs on diesel or kerosene and the V8 on gasoline or naphtha, poured in by the bucket, and it has an
+18-slot boot. The front left seat drives: the
 movement keys drive and steer, jump is the handbrake, and five gears change themselves. It's simulated as a real car
 is: 2,400 kg on four springs with 40 cm of travel that bounce it two or three times after a jump, tyres that grip and
 slide, an 820 Nm diesel through a torque converter and four-wheel drive. It rolls up blocky hills a wheel at a time,
 leans and can tip, slides on ice, and stalls in deep water; 0 to 60 km/h takes 3.1 seconds, and it tops out at about
-140. It's bottom heavy: left on its side or its roof, it rolls back onto its wheels. A hard crash hurts its riders and
+140 (with the V8, 2.8 seconds and about 160, on a third more fuel). It's bottom heavy: left on its side or its roof, it rolls back onto its wheels. A hard crash hurts its riders and
 a mob it hits, but never breaks the car. Its tyres are rubber from jungle trees: a **Tree Tap** on a living jungle
 trunk drips latex into a basin below, vinegar sets it into raw rubber, and sulfur and heat cure it.
 
@@ -520,7 +528,7 @@ trunk drips latex into a basin below, vinegar sets it into raw rubber, and sulfu
 **Ponder.** Every new interaction has a Ponder scene (hold W over the item): knapping flint, furnace basics, heating from below,
 fanning fires with bellows, bloom iron and anvils, blister steel, furnace-heated steam boilers and basins,
 supports, speed controllers as supports, brackets, casings in every material, wood as a fuse, kinetic materials, steel parts, wooden parts in
-every wood, gearbox materials, clutch and gearshift materials, chain drive materials, machine materials, drill bits, saw blades, the crucible, drawing off tar and wood spirit, the glass lab still and bench, the steel column, reflux and the inline condenser, oil pockets, the diesel engine, cracking naphtha,
+every wood, gearbox materials, clutch and gearshift materials, chain drive materials, machine materials, drill bits, saw blades, the crucible, drawing off tar and wood spirit, the glass lab still and bench, the steel column, reflux and the inline condenser, oil pockets, the diesel engine, the gasoline engine, cracking and reforming naphtha,
 pressing Bakelite, the heat sink, the Electrolyser on a basin and on a vat, lighting a furnace with a Spark Plug, the
 Steel Furnace, mixing in a vat, the Pressurizer, steam engines in every boiler metal, friction heat in aluminium, cooling with water and coolant, titanium's
 heat, colours and burning, the Arc Furnace, flying to the moon, building an off-roader, and tapping jungle trees. Every metal's machines and every wood's movers also get Create's
@@ -533,8 +541,8 @@ opened by holding W starts playing.
 which fuels and which blocks underneath give each heat level, a Striking Blooms tab shows the anvil recipe, a Knapping tab flint struck on stone, and
 Melting and Alloying tabs show what a crucible melts and makes. Settling and Electrolysis tabs show what settles out
 and what an Electrolyser splits, with the charge each takes and its time at a given current. Distilling, Fermenting, Steel
-Furnace, Steel Furnace Fuel, Diesel Engine, Vat Mixing and Pressurizing tabs show what a still splits into which cuts (and how many sections a steel column needs for them), what ferments, what the Steel Furnace works and how
-many mB a tick of each fuel give each heat, what the diesel engine runs on and how strongly, what stirs together in a vat, and what the Pressurizer squeezes at what
+Furnace, Steel Furnace Fuel, Diesel Engine, Gasoline Engine, Vat Mixing and Pressurizing tabs show what a still splits into which cuts (and how many sections a steel column needs for them), what ferments, what the Steel Furnace works and how
+many mB a tick of each fuel give each heat, what the diesel and gasoline engines run on and how strongly, what stirs together in a vat, and what the Pressurizer squeezes at what
 speed and heat. Boiling and Arc Furnace tabs show what a heated basin boils down and what the Arc Furnace melts,
 with the energy it takes, a Casting tab every molten metal poured into a sand mold, and a Cooling Hot Cuts tab what a steel condenser cools at what rate. Every one of these tabs is laid out like Create's basin pages, with the machine drawn at
 work in the middle, over a campfire, lava or a blaze burner when it needs heat, and a bar giving the heat, time, speed,

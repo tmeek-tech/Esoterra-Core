@@ -8659,6 +8659,11 @@ def gen_formulas():
                                   ('cetane', 16, mr('diesel', 'hot_diesel'))):
         alkane_chain(formula(name, 'C%dH%d' % (carbons, 2 * carbons + 2), fluids=fluids), carbons, 0, 0)
 
+    # gasoline (0.54.0), naphtha reformed over alumina, which closes its chains into rings and gives off hydrogen:
+    # drawn as toluene, the commonest of the aromatics that raise its octane
+    f = formula('toluene', 'C7H8', fluids=mr('gasoline'))
+    f.branch(benzene_ring(f, 0, 0, substituted=(0,))[0], 'CH3', 90)
+
     # the liquid air plant (stage 4): air is nitrogen and oxygen; ammonia, urea and the nitrogen oxides made from them
     f = formula('air', 'N2 + O2', fluids=mr('air', 'hot_compressed_air', 'compressed_air', 'liquid_air', 'hot_blast'))
     f.branch(f.atom('N', 0, 0), 'N', 0, 1.2, order=3)

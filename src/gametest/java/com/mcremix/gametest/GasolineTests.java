@@ -170,8 +170,8 @@ public class GasolineTests {
 	}
 
 	/**
-	 * On naphtha it runs at three quarters of its power. Run dry with its signal still on it stalls, its goggles saying
-	 * when it will try again, and it tries again 3 seconds later on the fuel given it since.
+	 * On naphtha it runs at three quarters of its power. Run dry with its signal still on it stalls, its goggles saying it
+	 * needs fuel; given some, they say when it will try again, and it tries again 3 seconds after it stalled.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
 	public static void aGasolineEngineRunsWeakerOnNaphthaAndTriesAgainAfterAStall(GameTestHelper h) {
@@ -196,9 +196,12 @@ public class GasolineTests {
 				h.assertTrue(!dry.running() && dry.powered(), "it should stall with its signal still on");
 				String said = goggles(dry);
 				h.assertTrue(said.contains("[mcremix.goggles.gasoline_engine.stalled_dry]")
-					&& said.contains("[mcremix.goggles.gasoline_engine.retrying]"),
-					"its goggles should say it ran dry and will try again: " + said);
+					&& said.contains("[mcremix.goggles.gasoline_engine.no_fuel]"),
+					"its goggles should say it ran dry and needs fuel: " + said);
 				fluids(dry, Direction.DOWN).fill(Chemical.GASOLINE.stack(500), FluidAction.EXECUTE);
+				said = goggles(dry);
+				h.assertTrue(said.contains("[mcremix.goggles.gasoline_engine.retrying]"),
+					"given fuel, its goggles should say when it will try again: " + said);
 			})
 			.thenExecuteAfter(GasolineEngineBlockEntity.RETRY_TICKS - 5, () -> h.assertTrue(!dry.running()
 				&& dry.starting() == 0, "it should wait 3 seconds before trying again"))

@@ -4016,7 +4016,7 @@
   "mcremix.jei.diesel_engine.piped": "Piped into its back or bottom, or poured in",
   "mcremix.jei.diesel_engine.speed": "%s RPM",
   "mcremix.jei.diesel_engine.capacity": "%s su",
-  "mcremix.jei.diesel_engine.burns": "%s mB a tick: %ss a bucket",
+  "mcremix.jei.diesel_engine.burns": "%s mB/t: %ss a bucket",
   "mcremix.jei.diesel_engine.crank": "Crank it to start",
   "block.mcremix.steel_flywheel": "Steel Flywheel",
   "block.mcremix.steel_flywheel.tooltip.summary": "Create's _Flywheel_ in _steel_: an imposing wheel to set on a shaft line, and what a _Diesel Engine_ is built round. Like other steel it _rusts_ where it gets wet, only to its first stage; _honeycomb_ or _paraffin wax_ keeps it as it is.",
@@ -4901,5 +4901,5 @@
   "mcremix.goggles.gasoline_engine.oxygen": "Oxygen %s / %s mB, %s seconds",
   "mcremix.jei.gasoline_engine": "Gasoline Engine",
   "mcremix.jei.gasoline_engine.piped": "Piped into its top or bottom, or poured in",
-  "mcremix.jei.gasoline_engine.start": "A redstone signal starts it"
+  "mcremix.jei.gasoline_engine.start": "Redstone starts it"
 }

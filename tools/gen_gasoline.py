@@ -428,7 +428,7 @@ def lang():
         'mcremix.goggles.gasoline_engine.oxygen': 'Oxygen %s / %s mB, %s seconds',
         'mcremix.jei.gasoline_engine': 'Gasoline Engine',
         'mcremix.jei.gasoline_engine.piped': 'Piped into its top or bottom, or poured in',
-        'mcremix.jei.gasoline_engine.start': 'A redstone signal starts it',
+        'mcremix.jei.gasoline_engine.start': 'Redstone starts it',
         # the Steel Furnace's and the hot tube's text, with reforming in it
         'block.mcremix.steel_furnace.tooltip.behaviour1': (
             'Pipe or pour a fluid it works into its _front_, _sides_ or _top_ and it waits in the _feed tank_; a '
