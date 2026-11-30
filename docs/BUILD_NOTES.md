@@ -6302,3 +6302,47 @@ with FTB Quests; with 0.53.2 merged in, as the shared source and the jar in buil
 **Checked in game.** In a dev client: the cementation pack in an item frame between an iron ingot, coal coke and a clay
 ball and the blister steel it fires into, the bronze mix between a copper ingot, a tin ingot and a clay ball and a
 bronze ingot, both again in the hotbar, and the ten ore items and the PVC pipe in item frames.
+
+## 89. Lab glass carried with what it holds, and a flask (0.56.0)
+
+Taran asked on 2026-11-30 at 07:22 UTC: "Can you add the ability to hold flasks with their contents in your inventory
+and the ability to place and take them out of lab benches?" There is no bench block: Taran's card of 2026-11-15 kept
+the glass lab to the glassware, and "the bench" in the design and Ponder is the hot tube, settling flask, separating
+funnel and reflux flask. So this is built on Claude's reading (`flask-carry-cards.md` in project memory): every piece
+of glassware keeps what it holds when it is picked up and carries on when it is set down, and a new hand flask carries
+part-bucket cuts, which no bucket can lift. A card asks Taran whether a bench block is wanted as well. It was built on
+0.53.5 and numbered 0.56.0 after the blast furnace's 0.53.6, the rocket's 0.54.0 and the gasoline engine's 0.55.0.
+
+**Keeping what it holds** (`KeepsContents`, `LabGlassBlock.getDrops`, `LabGlassItem`). The round flask, cow receiver,
+coil condenser, hot tube, settling flask and separating funnel each say what they hold as a part of their save
+(`kept()`: the round flask's tanks, batch, reflux and what it owes; the receiver's four flasks and vent; the condenser's
+water and warm water; bench glass's tanks and progress, the hot tube's catalyst and wear, the settling flask's
+settled items), or nothing when empty. `getDrops` puts that under the item's `BlockEntityTag`, which vanilla loads
+into the piece when it is set down, along with the receiver's turn under `BlockStateTag`; an empty piece drops a plain
+item that stacks with new ones. Drops are worked out before the piece is removed on every path that keeps them (a
+player's harvest, Create's drills and wrench, explosions), and a piece that goes whole is marked so that bench glass's
+`onRemove` doesn't also drop its items loose; a player's break marks it in `onDestroyedByPlayer`, before the removal.
+The mark is cleared each tick, so drops worked out for a piece that stays can't hold back its items later. A cracked
+piece's loot table still drops nothing, and its items drop loose as before. `LabGlassItem` lists what an item keeps
+(liquids, then items, then "Part-way through a batch") and stacks to 1 while it keeps anything.
+
+**Drawn inside** (`LabGlassItemRenderer`, `LabGlassRenderer.draw` and `poolsOf`). Lab glass items and the flask are
+drawn by Create's custom item renderer: what the item keeps is loaded into a block entity of its piece standing
+nowhere (cached by the item's tag, 64 at most), whose pools are drawn exactly as the piece's renderer draws them set
+down, then the glass model over them so the liquid shows through it.
+
+**The flask** (`FlaskItem`, `tools/gen_flasks.py`). A glass bottle stoppered with any wooden button: a small bottle in
+the lab's glass with a cork, holding up to 1,000 mB of one liquid, any amount, under the item's `Fluid` tag (none when
+empty, so empties stack to 16; a filled one stacks to 1 and is called "Flask of ..."). It takes what lab glass takes:
+no gas and nothing past Hot. It is a Forge fluid container (`IFluidHandlerItem`) that changes only a stack of one, so
+Create's spout fills one flask of a stack and its item drain empties one. Used on lab glass it pours in what fits first
+(`LabGlass.useContainer`), so a part-full flask tops up the glass rather than itself; failing that it takes as a bucket
+would, a whole cut from the cow receiver's flask on the side clicked. On anything else that holds fluids (Create's
+basins and tanks among them) it goes before the block (`onItemUseFirst`), pouring what fits and otherwise filling up
+through the side clicked, as a pipe there would; Create's own blocks would take a container's whole fill or none.
+Sneaking, used on nothing that holds fluids, it is tipped out. Its tooltip shows its liquid's structural formula, as a
+bucket's does.
+
+**Text.** The round flask's and cow receiver's tooltips say pieces keep what they hold and a flask takes any amount;
+the still's Ponder scene has two new boxes, a flask taking the 100 mB acetone cut and a piece keeping what it holds
+when mined, and the glass lab chapter has an optional "Flasks" quest after "Splitting Wood Spirit" (163 quests).

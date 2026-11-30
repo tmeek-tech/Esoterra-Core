@@ -162,11 +162,14 @@ public final class LabGlass {
 	}
 
 	/**
-	 * A fluid container used on a piece by hand. It takes a whole fill from the first of {@code takeFrom} that has one,
-	 * so a bucket finds a bucket's worth behind a tank holding less; otherwise it is filled from or emptied into
-	 * {@code handler} as Forge does. Returns whether anything moved.
+	 * A fluid container used on a piece by hand. A flask holding something pours in what fits first
+	 * ({@link FlaskItem#pour}), so one with room left still pours rather than topping up. Otherwise the container takes a
+	 * whole fill from the first of {@code takeFrom} that has one, so a bucket finds a bucket's worth behind a tank holding
+	 * less, or is filled from or emptied into {@code handler} as Forge does. Returns whether anything moved.
 	 */
 	public static boolean useContainer(Player player, InteractionHand hand, IFluidHandler handler, List<FluidTank> takeFrom) {
+		if (FlaskItem.pour(player, hand, handler))
+			return true;
 		for (FluidTank tank : takeFrom)
 			if (!tank.isEmpty() && FluidUtil.interactWithFluidHandler(player, hand, takeOnly(tank)))
 				return true;

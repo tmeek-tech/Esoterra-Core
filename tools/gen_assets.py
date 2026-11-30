@@ -9547,12 +9547,13 @@ def lab_lang():
         'block.mcremix.round_flask.tooltip.condition3': 'Lab glass',
         'block.mcremix.round_flask.tooltip.behaviour3': (
             'Nothing past _Hot_: over _Searing_ heat it _cracks_. Hot glass also cracks if _rain_ falls on it or '
-            '_water_ stands beside it. A cracked piece _shatters_ five seconds later, spilling what it held.'),
+            '_water_ stands beside it. A cracked piece _shatters_ five seconds later, spilling what it held. Mined '
+            'whole, a piece _keeps what it holds_, mid-batch and all, and carries on where it is set down.'),
         'block.mcremix.round_flask.tooltip.condition4': 'By hand',
         'block.mcremix.round_flask.tooltip.behaviour4': (
-            'A _bucket_ takes back a bucket of what it made, or of what went in while nothing is working it. _Sneak_ '
-            'with an _empty hand_ to tip out what a bucket could take, part-buckets and all. Piped in a little at a '
-            'time, it starts a second after the last of it comes.'),
+            'A _bucket_ takes back a bucket of what it made, or of what went in while nothing is working it, and a '
+            '_flask_ any amount. _Sneak_ with an _empty hand_ to tip out what a bucket could take, part-buckets and '
+            'all. Piped in a little at a time, it starts a second after the last of it comes.'),
         'block.mcremix.glass_column': 'Glass Column Piece',
         'block.mcremix.glass_column.tooltip.summary': (
             'Goes between a _round flask_ and its _still head_, up to three. Cuts that boil _close together_, as '
@@ -9584,8 +9585,8 @@ def lab_lang():
         'block.mcremix.cow_receiver.tooltip.behaviour1': (
             'The still turns the next flask under the drip as each cut ends. Right-click with an _empty hand_, or give '
             'it a _redstone pulse_, to turn it yourself; a pulse just after the still\'s own turn, as the still '
-            'head\'s is, counts as that same turn. A _bucket_ takes from the flask on the side you click, and '
-            '_sneaking_ with an empty hand tips that flask out; _pipes_ draw from them all.'),
+            'head\'s is, counts as that same turn. A _bucket_ takes from the flask on the side you click, a hand '
+            '_flask_ takes its whole cut, and _sneaking_ with an empty hand tips it out; _pipes_ draw from them all.'),
         'block.mcremix.hot_tube': 'Hot Tube',
         'block.mcremix.hot_tube.tooltip.summary': (
             'A glass tube over a _fire_ with a _catalyst_ inside: the _Steel Furnace\'s_ catalyst jobs that need no '
@@ -9613,6 +9614,24 @@ def lab_lang():
         'block.mcremix.separating_funnel.tooltip.behaviour1': (
             'A _bucket_ fills it, and takes back a bucket of a layer or of what went in. _Sneak_ with an _empty hand_ '
             'to tip it out, part-buckets and all.'),
+        'item.mcremix.flask': 'Flask',
+        'item.mcremix.flask.filled': 'Flask of %s',
+        'item.mcremix.flask.tooltip.summary': (
+            'Carries up to a bucket of one _liquid_, _any amount_ of it: a _cut_ out of a _cow receiver_, whole, to '
+            'any lab glass, basin or tank.'),
+        'item.mcremix.flask.tooltip.condition1': 'Used on what holds fluids',
+        'item.mcremix.flask.tooltip.behaviour1': (
+            '_Pours in_ what fits. If nothing does, it _takes_ up to its fill. _Spouts_ fill it and _item drains_ '
+            'empty it.'),
+        'item.mcremix.flask.tooltip.condition2': 'Sneaking, used on nothing',
+        'item.mcremix.flask.tooltip.behaviour2': 'Tips it out.',
+        'item.mcremix.flask.tooltip.condition3': 'Lab glass',
+        'item.mcremix.flask.tooltip.behaviour3': 'No _gas_, and nothing past _Hot_.',
+        'mcremix.flask.empty': 'Empty: holds up to %s mB',
+        'mcremix.flask.holds': '%s: %s / %s mB',
+        'mcremix.lab_glass.holds': '%s: %s mB',
+        'mcremix.lab_glass.item': '%s × %s',
+        'mcremix.lab_glass.batch': 'Part-way through a batch',
         'item.mcremix.copper_mesh': 'Copper Mesh',
         'item.mcremix.copper_mesh.tooltip.summary': (
             'The catalyst _methanol_ runs over to become _formaldehyde_, in a _hot tube_ or a _Steel Furnace\'s_ '
@@ -9790,6 +9809,9 @@ if __name__ == '__main__':
     # the blast furnace, its hot blast stoves and the Bessemer converter (0.53.0)
     import gen_blast_furnace
     gen_blast_furnace.run(sys.modules[__name__])
+    # the hand flask (lab glass carried with what it holds): its cork, model and recipe
+    import gen_flasks
+    gen_flasks.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

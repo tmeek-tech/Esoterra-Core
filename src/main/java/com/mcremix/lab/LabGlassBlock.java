@@ -6,20 +6,28 @@ import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
  * A piece of the lab's glassware: it can crack ({@link LabGlass#CRACKED}), and once cracked it shatters when its
- * scheduled tick comes round, spilling what it held. A cracked piece drops nothing (its loot table says so). Every
+ * scheduled tick comes round, spilling what it held. A cracked piece drops nothing (its loot table says so); one broken
+ * whole comes away holding what it held ({@link KeepsContents}), by hand, by a sneaking wrench or by a drill. Every
  * piece is solid to fluids (registered so), so water or lava running into it never washes it away.
  */
 public abstract class LabGlassBlock extends Block implements IWrenchable {
@@ -53,6 +61,41 @@ public abstract class LabGlassBlock extends Block implements IWrenchable {
 	/** What it holds, to spill when it shatters. */
 	protected List<FluidStack> held(Level level, BlockPos pos) {
 		return List.of();
+	}
+
+	/**
+	 * Its item, if its loot gives one, holds what it held ({@link LabGlassItem#keep}): broken by hand, wrenched or
+	 * drilled, a piece goes whole. Its loot table gives nothing for a cracked piece or one an explosion destroyed.
+	 */
+	@Override
+	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+		List<ItemStack> drops = super.getDrops(state, params);
+		BlockEntity be = params.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
+		if (!(be instanceof KeepsContents piece) || LabGlass.cracked(state))
+			return drops;
+		CompoundTag kept = piece.kept();
+		if (kept == null)
+			return drops;
+		for (ItemStack drop : drops)
+			if (drop.is(asItem())) {
+				LabGlassItem.keep(drop, kept, state);
+				piece.goesWhole();
+				break;
+			}
+		return drops;
+	}
+
+	/**
+	 * A player breaking it in survival gets it whole, and the game takes the block away before it works out what it
+	 * drops: what it holds is kept for the item from here, so nothing it holds falls out loose as it goes.
+	 */
+	@Override
+	public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest,
+		FluidState fluid) {
+		if (willHarvest && !level.isClientSide && !LabGlass.cracked(state)
+			&& level.getBlockEntity(pos) instanceof KeepsContents piece && piece.kept() != null)
+			piece.goesWhole();
+		return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
 	}
 
 	@Override

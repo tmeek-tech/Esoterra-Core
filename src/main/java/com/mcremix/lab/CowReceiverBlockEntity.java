@@ -40,9 +40,11 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
  * <p>
  * The flasks turn with it: flask {@code turn} is under the drip, at the front ({@link CowReceiverBlock#FACING}), and
  * the rest follow round clockwise. Pipes on any side draw from any flask, as a basin's outputs are drawn, so smart
- * pipes can sort the cuts; a bucket on a side takes from the flask on that side.
+ * pipes can sort the cuts; a bucket on a side takes a bucket from the flask on that side, and an empty {@link FlaskItem}
+ * the whole cut. Picked up whole, it keeps its flasks' cuts, and which of them is under the drip
+ * ({@link KeepsContents}).
  */
-public class CowReceiverBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class CowReceiverBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, KeepsContents {
 	public static final int FLASKS = 4;
 	public static final int CAPACITY = 1000;
 
@@ -322,12 +324,30 @@ public class CowReceiverBlockEntity extends SmartBlockEntity implements IHaveGog
 		pipes.invalidate();
 	}
 
+	@Nullable
 	@Override
-	protected void write(CompoundTag tag, boolean clientPacket) {
-		super.write(tag, clientPacket);
+	public CompoundTag kept() {
+		boolean holds = false;
+		for (FluidStack fluid : contents())
+			holds |= !fluid.isEmpty();
+		if (!holds)
+			return null;
+		CompoundTag tag = new CompoundTag();
+		writeContents(tag);
+		return tag;
+	}
+
+	/** What its flasks and vent hold, in its save's keys: saved, and what its item keeps when it goes whole. */
+	private void writeContents(CompoundTag tag) {
 		for (int i = 0; i < FLASKS; i++)
 			tag.put("Flask" + i, flasks[i].writeToNBT(new CompoundTag()));
 		tag.put("Vent", vent.writeToNBT(new CompoundTag()));
+	}
+
+	@Override
+	protected void write(CompoundTag tag, boolean clientPacket) {
+		super.write(tag, clientPacket);
+		writeContents(tag);
 		if (clientPacket) {
 			tag.putLong("LastPoured", lastPoured);
 			tag.put("Dripping", dripping.writeToNBT(new CompoundTag()));

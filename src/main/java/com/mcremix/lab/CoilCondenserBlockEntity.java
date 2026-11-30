@@ -32,9 +32,10 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
  * mB of vapour it turns back into liquid warms a mB of what it cools with, which comes out as a water cooler's does:
  * water and cold water as warm water, coolant as hot coolant ({@link Coolants}). Cold water condenses twice as fast as
  * water and coolant three times, as they take heat in a water cooler. With nothing to cool with, or what it gives back
- * nowhere to go, it condenses nothing, and what it serves waits.
+ * nowhere to go, it condenses nothing, and what it serves waits. Picked up whole, its jacket keeps its water
+ * ({@link KeepsContents}).
  */
-public class CoilCondenserBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class CoilCondenserBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, KeepsContents {
 	/** mB of vapour a mB of water takes the heat of. */
 	public static final int VAPOUR_PER_MB = 4;
 
@@ -160,6 +161,17 @@ public class CoilCondenserBlockEntity extends SmartBlockEntity implements IHaveG
 		tanks.write(tag);
 		tag.putFloat("Owed", owed);
 		tag.putLong("LastWorked", lastWorked);
+	}
+
+	@Nullable
+	@Override
+	public CompoundTag kept() {
+		if (tanks.feed.isEmpty() && tanks.output.isEmpty())
+			return null;
+		CompoundTag tag = new CompoundTag();
+		tanks.write(tag);
+		tag.putFloat("Owed", owed);
+		return tag;
 	}
 
 	@Override

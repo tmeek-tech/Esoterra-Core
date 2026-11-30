@@ -37,9 +37,10 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
  * Buckets and pipes fill what goes in; pipes draw off only what it made, and a bucket takes a whole bucket of what it
  * made first, then of what went in, so a wrong fluid can be taken back out by hand. Sneaking with an empty hand tips it
  * out, part-buckets and all. It is lab glass ({@link LabGlass}): it takes its heat from what is under it, cracks past
- * Hot, and cracks hot if water meets it.
+ * Hot, and cracks hot if water meets it. Picked up whole, it keeps what it holds and how far on it is
+ * ({@link KeepsContents}).
  */
-public abstract class BenchGlassBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public abstract class BenchGlassBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, KeepsContents {
 	public static final int CAPACITY = 1000;
 
 	protected final FluidTank[] in;
@@ -53,6 +54,8 @@ public abstract class BenchGlassBlockEntity extends SmartBlockEntity implements 
 	protected int progress;
 	protected int required;
 	protected boolean syncQueued;
+	/** Going whole into its item, so the items it holds go with it rather than dropping loose. */
+	private boolean goesWhole;
 
 	@SuppressWarnings("unchecked")
 	protected BenchGlassBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int inputs, int outputs) {
@@ -137,6 +140,9 @@ public abstract class BenchGlassBlockEntity extends SmartBlockEntity implements 
 	@Override
 	public void tick() {
 		super.tick();
+		// a piece goes whole in the same call that removes it: a mark left over, from drops worked out for a piece
+		// that then stayed, must not keep its items from dropping when it goes later
+		goesWhole = false;
 		if (level == null || level.isClientSide)
 			return;
 		String before = job;
@@ -166,9 +172,34 @@ public abstract class BenchGlassBlockEntity extends SmartBlockEntity implements 
 		return InteractionResult.PASS;
 	}
 
-	/** Items it holds, dropped when it is broken or shatters. */
+	/** Items it holds, dropped when it shatters or is broken with nothing to show for it. */
 	public List<ItemStack> items() {
 		return List.of();
+	}
+
+	@Nullable
+	@Override
+	public CompoundTag kept() {
+		boolean holds = false;
+		for (FluidStack fluid : contents())
+			holds |= !fluid.isEmpty();
+		for (ItemStack stack : items())
+			holds |= !stack.isEmpty();
+		if (!holds)
+			return null;
+		CompoundTag tag = new CompoundTag();
+		writeContents(tag);
+		return tag;
+	}
+
+	@Override
+	public void goesWhole() {
+		goesWhole = true;
+	}
+
+	/** Whether it went whole into its item, which holds its items. */
+	public boolean wentWhole() {
+		return goesWhole;
 	}
 
 	/**
@@ -320,14 +351,19 @@ public abstract class BenchGlassBlockEntity extends SmartBlockEntity implements 
 	@Override
 	protected void write(CompoundTag tag, boolean clientPacket) {
 		super.write(tag, clientPacket);
+		writeContents(tag);
+		tag.putString("Job", job);
+		tag.putInt("Heat", heat.ordinal());
+	}
+
+	/** What it holds and how far on it is, in its save's keys: saved, and what its item keeps when it goes whole. */
+	protected void writeContents(CompoundTag tag) {
 		for (int i = 0; i < in.length; i++)
 			tag.put("In" + i, in[i].writeToNBT(new CompoundTag()));
 		for (int i = 0; i < out.length; i++)
 			tag.put("Out" + i, out[i].writeToNBT(new CompoundTag()));
-		tag.putString("Job", job);
 		tag.putInt("Progress", progress);
 		tag.putInt("Required", required);
-		tag.putInt("Heat", heat.ordinal());
 	}
 
 	@Override
