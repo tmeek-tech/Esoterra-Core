@@ -202,6 +202,11 @@ public abstract class BenchGlassBlockEntity extends SmartBlockEntity implements 
 		return goesWhole;
 	}
 
+	/** Whether {@code fluid} may go in, by bucket or pipe: anything, unless a piece says. */
+	protected boolean accepts(FluidStack fluid) {
+		return true;
+	}
+
 	/**
 	 * The tanks of what it made that a pipe on {@code side} may draw from, in order: all of them, unless a piece says.
 	 * A null side is a bucket's.
@@ -291,12 +296,12 @@ public abstract class BenchGlassBlockEntity extends SmartBlockEntity implements 
 
 		@Override
 		public boolean isFluidValid(int tank, @Nonnull FluidStack stack) {
-			return tank < in.length;
+			return tank < in.length && accepts(stack);
 		}
 
 		@Override
 		public int fill(FluidStack resource, FluidAction action) {
-			if (resource.isEmpty())
+			if (resource.isEmpty() || !accepts(resource))
 				return 0;
 			for (FluidTank tank : in)
 				if (!tank.isEmpty() && tank.getFluid().isFluidEqual(resource))

@@ -1,0 +1,37 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "cracked": "false"
+      },
+      "apply": {
+        "model": "mcremix:block/flask"
+      }
+    },
+    {
+      "when": {
+        "cracked": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/flask_cracked"
+      }
+    },
+    {
+      "when": {
+        "bench": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/flask"
+      }
+    },
+    {
+      "when": {
+        "bench": "true",
+        "base": "true"
+      },
+      "apply": {
+        "model": "mcremix:block/lab_bench/base"
+      }
+    }
+  ]
+}

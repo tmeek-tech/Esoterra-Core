@@ -150,7 +150,7 @@ public class CoilCondenserBlock extends LabGlassBlock implements IBE<CoilCondens
 				condenser.tipOut();
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
-		if (!held.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent())
+		if (held.isEmpty() || !held.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent())
 			return lift(state, level, pos, player, hand);
 		if (!level.isClientSide)
 			LabGlass.useContainer(player, hand, condenser.tanks(), condenser.handTanks());

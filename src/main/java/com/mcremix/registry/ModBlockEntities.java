@@ -12,6 +12,7 @@ import org.patryk3211.powergrid.collections.ModdedBlocks;
 import com.mcremix.client.LabGlassRenderer;
 import com.mcremix.lab.CoilCondenserBlockEntity;
 import com.mcremix.lab.CowReceiverBlockEntity;
+import com.mcremix.lab.FlaskBlockEntity;
 import com.mcremix.lab.HotTubeBlockEntity;
 import com.mcremix.lab.RoundFlaskBlockEntity;
 import com.mcremix.lab.SeparatingFunnelBlockEntity;
@@ -462,6 +463,12 @@ public class ModBlockEntities {
 		.blockEntity("separating_funnel", SeparatingFunnelBlockEntity::new)
 		.validBlocks(ModBlocks.SEPARATING_FUNNEL)
 		.renderer(() -> LabGlassRenderer.SeparatingFunnel::new)
+		.register();
+
+	public static final BlockEntityEntry<FlaskBlockEntity> FLASK = REGISTRATE
+		.blockEntity("flask", FlaskBlockEntity::new)
+		.validBlocks(ModBlocks.FLASK)
+		.renderer(() -> LabGlassRenderer.Flask::new)
 		.register();
 
 	private static <T extends FluidTankBlockEntity> BlockEntityEntry<T> tank(FluidPartMaterial material,
