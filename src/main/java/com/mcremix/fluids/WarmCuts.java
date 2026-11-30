@@ -43,6 +43,7 @@ public final class WarmCuts {
 		squeezed(Chemical.COMPRESSED_AIR, Chemical.HOT_COMPRESSED_AIR);
 		squeezed(Chemical.COMPRESSED_NITROGEN, Chemical.HOT_COMPRESSED_NITROGEN);
 		squeezed(Chemical.COMPRESSED_OXYGEN, Chemical.HOT_COMPRESSED_OXYGEN);
+		squeezed(Chemical.COMPRESSED_HYDROGEN, Chemical.HOT_COMPRESSED_HYDROGEN);
 	}
 
 	private static void squeezed(Chemical plain, Chemical warm) {

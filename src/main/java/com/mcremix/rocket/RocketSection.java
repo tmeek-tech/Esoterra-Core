@@ -8,8 +8,9 @@ import net.minecraft.core.Direction;
 
 /**
  * The sections a rocket is stacked from (0.47.0, Taran's card: "Sections stacked as a multiblock"): each three blocks
- * across and placed whole. A rocket is an engine on a launch pad, its kerosene and liquid oxygen tanks above it, any
- * cargo holds above those and the nose on top, where its crew sits.
+ * across and placed whole. A rocket is an engine on a launch pad, its fuel and liquid oxygen tanks above it, any
+ * cargo holds above those and the nose on top, where its crew sits. Since 0.54.0 it can be built in stages, each an
+ * engine and its tanks with a decoupler on top, the next stage standing on that.
  * <p>
  * A section's blocks are its parts, numbered {@code x + 3z + 9y} from its lowest north-west corner; its core is the
  * middle of its middle layer (the bottom one, for a section two tall), which draws the whole section and holds what
@@ -21,6 +22,10 @@ public final class RocketSection {
 		ENGINE(2, 0, RocketPlan.ENGINE_MASS),
 		KEROSENE_TANK(2, 0, RocketPlan.TANK_MASS),
 		OXYGEN_TANK(2, 0, RocketPlan.TANK_MASS),
+		/** Liquid hydrogen's, in its blankets (0.54.0). */
+		HYDROGEN_TANK(2, 0, RocketPlan.HYDROGEN_TANK_MASS),
+		/** The ring a spent stage drops away on, on top of that stage (0.54.0). */
+		DECOUPLER(1, 0, RocketPlan.DECOUPLER_MASS),
 		CARGO(2, 0, RocketPlan.CARGO_MASS),
 		NOSE(5, 1, RocketPlan.NOSE_MASS);
 
@@ -47,7 +52,7 @@ public final class RocketSection {
 		}
 
 		public boolean isTank() {
-			return this == KEROSENE_TANK || this == OXYGEN_TANK;
+			return this == KEROSENE_TANK || this == OXYGEN_TANK || this == HYDROGEN_TANK;
 		}
 	}
 

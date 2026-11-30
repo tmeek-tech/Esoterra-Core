@@ -12,6 +12,10 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundClearTitlesPacket;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,15 +34,17 @@ import net.minecraftforge.fml.DistExecutor;
 /**
  * The nose's flight computer at work (0.47.0; 0.46.0's Flight Computer block). While anyone is near it sizes up its
  * rocket ({@link RocketSurvey}) for goggles every {@link #SURVEY_EVERY} ticks. Asked to launch, from a seat inside or by
- * redstone into the pad, it counts down from ten, checking again twice a second and stopping at the first thing
- * wrong; it lights the engine at three, and at zero lifts the stack off its pad as one contraption
- * ({@link RocketEntity}), its crew in their seats.
+ * redstone into the pad, it counts down from ten, big on the screen of everyone near (0.54.0), checking again twice a
+ * second and stopping at the first thing wrong; it lights the bottom engine at three, and at zero lifts the stack off
+ * its pad as one contraption ({@link RocketEntity}), its crew in their seats.
  */
 public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 	public static final int COUNTDOWN = 200;
 	public static final int IGNITION = 60;
 	static final int SURVEY_EVERY = 40;
 	static final double NEAR = 32;
+	/** How near the count shows on screen. */
+	static final double TITLE_NEAR = 48;
 
 	@Nullable
 	private RocketSurvey survey;
@@ -195,8 +201,7 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 			return;
 		}
 		countdown = COUNTDOWN;
-		tellNear(server, Component.translatable("mcremix.rocket.countdown", COUNTDOWN / 20)
-			.withStyle(ChatFormatting.AQUA));
+		title(server, Component.literal(String.valueOf(COUNTDOWN / 20)), null);
 		beep(server, 1);
 		dirty = true;
 		sendData();
@@ -212,10 +217,11 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 				return;
 			}
 		}
-		if (countdown == IGNITION) {
+		if (countdown == IGNITION)
 			light(server, true);
-			tellNear(server, Component.translatable("mcremix.rocket.ignition").withStyle(ChatFormatting.AQUA));
-		}
+		// its bell starts to glow a second before lift-off
+		if (countdown == IGNITION - RocketEntity.HEAT_AT[0])
+			glow(server, 1);
 		if (countdown <= IGNITION && survey != null) {
 			List<Vec3> mouths = new ArrayList<>();
 			for (BlockPos nozzle : survey.nozzles)
@@ -224,9 +230,8 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 		}
 		if (countdown > 0 && countdown % 20 == 0) {
 			beep(server, countdown <= IGNITION ? 1.4f : 1);
-			if (countdown > IGNITION)
-				tellNear(server, Component.translatable("mcremix.rocket.countdown", countdown / 20)
-					.withStyle(ChatFormatting.AQUA));
+			title(server, Component.literal(String.valueOf(countdown / 20)), countdown == IGNITION
+				? Component.translatable("mcremix.rocket.ignition").withStyle(ChatFormatting.GOLD) : null);
 			dirty = true;
 		}
 		if (countdown == 0)
@@ -241,6 +246,8 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 		countdown = -1;
 		light(server, false);
 		beep(server, 0.5f);
+		for (ServerPlayer player : near(server))
+			player.connection.send(new ClientboundClearTitlesPacket(false));
 		tellNear(server, why.copy().withStyle(ChatFormatting.GOLD));
 		dirty = false;
 		sendData();
@@ -264,7 +271,7 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 			abort(server, e.component);
 			return;
 		}
-		tellNear(server, Component.translatable("mcremix.rocket.lift_off").withStyle(ChatFormatting.AQUA));
+		title(server, Component.translatable("mcremix.rocket.lift_off").withStyle(ChatFormatting.AQUA), null);
 		server.playSound(null, worldPosition, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.5f, 0.5f);
 		// its engine goes up burning; its crew leave their seats on the ground for the same seats aloft
 		lit.clear();
@@ -277,25 +284,44 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 			rocket.addSittingPassenger(rider.getFirst(), rider.getSecond());
 	}
 
-	/** Lights the rocket's engine, or puts out the one it lit and any of the rocket's still burning. */
+	/**
+	 * Lights the rocket's bottom engine, the first stage's (an engine higher up lights as the stage under it drops
+	 * away), or puts out the one it lit and any of the rocket's still burning.
+	 */
 	private void light(ServerLevel server, boolean on) {
 		List<BlockPos> parts = new ArrayList<>(on ? List.of() : lit);
-		if (survey != null)
-			for (RocketStack.Section section : survey.stack.of(RocketSection.Kind.ENGINE))
-				parts.addAll(section.parts());
+		if (survey != null) {
+			if (on) {
+				RocketStack.Section bottom = survey.stack.engine();
+				if (bottom != null)
+					parts.addAll(bottom.parts());
+			} else
+				for (RocketStack.Section section : survey.stack.of(RocketSection.Kind.ENGINE))
+					parts.addAll(section.parts());
+		}
 		if (!on)
 			lit.clear();
 		for (BlockPos part : parts) {
 			BlockState state = server.getBlockState(part);
 			if (!RocketEngineBlock.isEngine(state))
 				continue;
-			if (state.getValue(RocketEngineBlock.LIT) != on)
-				server.setBlock(part, state.setValue(RocketEngineBlock.LIT, on), Block.UPDATE_ALL);
+			if (state.getValue(RocketEngineBlock.LIT) != on || !on && state.getValue(RocketEngineBlock.HEAT) > 0)
+				server.setBlock(part, RocketEngineBlock.lit(state, on), Block.UPDATE_ALL);
 			if (on && !lit.contains(part))
 				lit.add(part.immutable());
 		}
 		if (on)
 			server.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 2, 0.5f);
+	}
+
+	/** The bottom engine's bell, as hot as this, while it burns on the pad. */
+	private void glow(ServerLevel server, int heat) {
+		RocketStack.Section bottom = survey == null ? null : survey.stack.engine();
+		if (bottom == null)
+			return;
+		BlockState state = server.getBlockState(bottom.core());
+		if (RocketEngineBlock.isLit(state) && state.getValue(RocketEngineBlock.HEAT) != heat)
+			server.setBlock(bottom.core(), state.setValue(RocketEngineBlock.HEAT, heat), Block.UPDATE_ALL);
 	}
 
 	/** Broken or wrenched off in the count, it leaves no engine it lit burning. */
@@ -311,10 +337,26 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 	}
 
 	private void tellNear(ServerLevel server, Component message) {
+		for (ServerPlayer player : near(server))
+			player.displayClientMessage(message, true);
+	}
+
+	/** Who can see the count: those near the rocket, and in it. */
+	private List<ServerPlayer> near(ServerLevel server) {
 		Vec3 here = Vec3.atCenterOf(worldPosition);
-		for (ServerPlayer player : server.players())
-			if (player.position().closerThan(here, 32))
-				player.displayClientMessage(message, true);
+		return server.players().stream().filter(p -> p.position().closerThan(here, TITLE_NEAR)).toList();
+	}
+
+	/**
+	 * The count, big on the screen of everyone near (0.54.0): each second's number, held a second, with ignition
+	 * under the three, and lift-off.
+	 */
+	private void title(ServerLevel server, Component title, @Nullable Component subtitle) {
+		for (ServerPlayer player : near(server)) {
+			player.connection.send(new ClientboundSetTitlesAnimationPacket(0, 22, 6));
+			player.connection.send(new ClientboundSetSubtitleTextPacket(subtitle == null ? Component.empty() : subtitle));
+			player.connection.send(new ClientboundSetTitleTextPacket(title));
+		}
 	}
 
 	// ------------------------------------------------------------------------------------------------ sync

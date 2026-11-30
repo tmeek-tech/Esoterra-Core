@@ -92,11 +92,12 @@ by its item: a **Hearth**, a **Bosh**, one to four **Stack Rings** and a **Top**
 (or calcite, chalk or quicklime) at the top, blow air into the bosh with an Encased Fan (1 mB a tick for every 16 RPM)
 and light it with flint and steel. Each ore runs down into the hearth as an ingot's worth of molten **Pig Iron**,
 every two give a Slag out of the notch, and the taphole pours into whatever stands under its runner: Sand Molds, a
-crucible or a converter. Each ring past the first gets half an ore more out of a coke. Its top gas, piped off, feeds
-**Hot Blast Stoves**, two across and seven tall, which burn it to heat their checker bricks and blow air through them
-as Searing hot blast: piped into the bosh through steel, it smelts twice as fast on the same coke. Top gas nothing
-draws burns off at the top. A **Bessemer Converter** on a shaft takes the pig iron and blows air through it, or
-oxygen five times as fast; the carbon burning keeps it molten, and tipped, it pours steel.
+crucible or a converter. Each ring past the first gets half an ore more out of a coke. Its top gas, piped off the
+ducts on the sides of the top's smooth steel cone, feeds **Hot Blast Stoves**, two across and seven tall, which burn
+it to heat their checker bricks and blow air through them as Searing hot blast: piped into the bosh through steel, it
+smelts twice as fast on the same coke. Top gas nothing draws burns off at the bleeders. A **Bessemer Converter** on a
+shaft takes the pig iron and blows air through it, or oxygen five times as fast; the carbon burning keeps it molten,
+and tipped, it pours steel.
 
 **Supports.** Shafts and cogs no longer hang in the air. Each is held by a **support**: a machine,
 gearbox, clutch, gearshift, chain drive, encased shaft or cog, or a shaft or cog with a **bracket** bolted to a solid
@@ -494,19 +495,29 @@ creosote timber; argon tubes are creative only until argon can be made.
 **The rocket and the moon.** A rocket is built of sections three blocks across, each placed and broken whole and
 stacked square on the one under it: a **Launch Pad**, a **Rocket Engine** standing on its fins, **Rocket Kerosene
 Tanks** and **Rocket Oxygen Tanks** (liquid oxygen is liquefied from the air column's oxygen, as liquid air is), a
-**Rocket Cargo Hold** that holds a double chest, and a **Rocket Nose** with three seats in its cabin. Pipes into the pad
-fill the tanks, the lowest first, and about two oxygen tanks burn with each kerosene tank. Use the rocket to climb
-aboard, then use it from your seat (or power the pad) to start the count: ten seconds, the engine lit at three, lift-off
-at zero. Goggles on any part say whether it can make the trip and what's stopping it. It weighs each section and what
-it holds, gives the engine 1,500 kN of thrust and works out what the fuel aboard is worth against the 4,500 m/s the moon
-takes (1,200 home): an engine, two kerosene tanks, three oxygen tanks, a hold and the nose go there and back. It climbs
-until the sky goes black, crosses over and lands on its fins over the same spot, turning back into blocks with what is
-left of its fuel in its tanks. Launch from stone, concrete or steel: the exhaust scorches
-grass and sets wood alight. The **moon** is a world of its own, reached only by rocket: bright anorthosite highlands and
-dark basalt plains, craters with ice in the oldest floors, footprints in the dust, and Earth hanging in a black sky
-through its phases. Things fall at a sixth of Earth's gravity and you jump three times as high. There's no air, so wear
-Create's diving helmet and a backtank, which a Spout fills from a bucket of oxygen or air (900 seconds of breath);
-nothing burns but a Steel Furnace fed oxygen, and water boils away. Going home is the same again, on fuel brought out.
+**Rocket Cargo Hold** that holds a double chest, and a **Rocket Nose** with three seats in its cabin under a smooth
+titanium cone. Pipes into the pad fill the tanks, the lowest first, and about two oxygen tanks burn with each kerosene
+tank. **Rocket Hydrogen Tanks** take liquid hydrogen instead (electrolysis hydrogen squeezed, then liquefied with
+liquid nitrogen to chill it): light for its push but bulky, and it boils off while it waits, 4 mB a second a tank. A
+**Rocket Decoupler** between one stage's tanks and the next stage's engine splits the rocket into stages: the bottom
+one burns first and, run dry, drops away for good as the next engine lights, so a taller rocket carries more. Use the
+rocket to climb aboard, then use it from your seat (or power the pad) to start the count: ten seconds on screen, the
+engine lit at three, lift-off at zero, with smoke rolling out of the pad's vents and the bell glowing hotter as it
+climbs. Goggles on any part say whether it can make the trip, stage by stage, and what's stopping it. It weighs each
+section and what it holds, gives the engine 1,500 kN of thrust and works out what the fuel aboard is worth against the
+4,500 m/s the moon takes (1,200 home): an engine, two kerosene tanks, three oxygen tanks, a hold and the nose go there
+and back. It climbs until the sky goes black and crosses over, and the first player aboard flies it down over the same
+spot, opening and closing the throttle with the forward and back keys by the instruments on screen. Coming in faster
+than 3 m/s crumples the engine's legs, grounding it until four Titanium Sheets mend them, and faster than 6 hurts the
+crew; with nobody aboard it lands itself. Landed, it turns back into blocks with what is left of its fuel in its tanks.
+Launch from stone, concrete or steel: the exhaust scorches grass and sets wood alight. The **moon** is a world of its
+own, reached only by rocket: bright anorthosite highlands and dark basalt plains, craters with ice in the oldest
+floors, footprints in the dust, and Earth hanging in a black sky through its phases. Things fall at a sixth of Earth's
+gravity and you jump three times as high. There's no air, so wear Create's diving helmet and a backtank, which a Spout
+fills from a bucket of oxygen or air (900 seconds of breath); nothing burns but a Steel Furnace fed oxygen, and water
+boils away. Armalcolite at the hearts of its ilmenite beds crushes straight to rutile, and its regolith fired Blazing
+gives off helium-3, which a **Fusion Heater** under a boiler burns for as much heat as two superheated blaze burners.
+Going home is the same again, on fuel brought out.
 
 **The off-roader.** A lifted four-by-four of the mod's own on tyres two blocks tall, built where it stands: set a
 **Chassis** down on open ground, then click on four **Wheels**, an **Engine** (before the body covers it: the diesel, or a supercharged **V8** whose blower
@@ -531,7 +542,7 @@ supports, speed controllers as supports, brackets, casings in every material, wo
 every wood, gearbox materials, clutch and gearshift materials, chain drive materials, machine materials, drill bits, saw blades, the crucible, drawing off tar and wood spirit, the glass lab still and bench, the steel column, reflux and the inline condenser, oil pockets, the diesel engine, the gasoline engine, cracking and reforming naphtha,
 pressing Bakelite, the heat sink, the Electrolyser on a basin and on a vat, lighting a furnace with a Spark Plug, the
 Steel Furnace, mixing in a vat, the Pressurizer, steam engines in every boiler metal, friction heat in aluminium, cooling with water and coolant, titanium's
-heat, colours and burning, the Arc Furnace, flying to the moon, building an off-roader, and tapping jungle trees. Every metal's machines and every wood's movers also get Create's
+heat, colours and burning, the Arc Furnace, flying to the moon, rockets in stages, landing a rocket, boiling with helium-3, building an off-roader, and tapping jungle trees. Every metal's machines and every wood's movers also get Create's
 own scenes for them. Each scene is a small build on a floor that fits it (mud bricks by the Furnace, dark oak in the
 lab, concrete in the plant, grass in the field), with a few props at its back and pipes in the metal that suits what
 they carry. Any scene can be paused, with the button beside Replay or the forward key (W), and a scene
@@ -551,7 +562,7 @@ Cooler, the Radiator and warm water, cold water, coolant, hot coolant and liquid
 cold.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 151 quests in 16 chapters, from the first fire to the moon, with
+time it starts, unless a book is already there: 167 quests in 19 chapters, from the first fire to the moon, with
 the ruins and the decor blocks as side roads. Each quest names a goal, an item in hand or a block seen working, and
 explains why it matters and the rule behind it, pointing to JEI and Ponder for the rest. It never gives a layout or a
 recipe, so how each step is built is yours to work out. Quests give no rewards, and every quest shows from the start,
@@ -680,10 +691,12 @@ src/main/java/com/mcremix/
   ores/         The real minerals, their ore blocks in every rock, and the ore bodies laid out by geology
   metals/       Bronze tools (tin, lead, bronze and solder themselves are in registry/ModMetals)
   battery/      The sodium-sulfur and lead-acid batteries
-  rocket/       The rocket's sections and stack, its sums, checks and flight, and its exhaust
+  rocket/       The rocket's sections and stack, its stages, sums, checks and flight, its landing, and its exhaust
+  fusion/       The fusion heater, which boils a boiler on helium-3
   moon/         The moon: its terrain, regolith, gravity, air, fire and backtank filling
   ponder/       Ponder scenes and plugin
-  client/       Renderers, Flywheel visuals, partial models, bellows particles and sounds, the moon's sky and air bar
+  client/       Renderers, Flywheel visuals, partial models, bellows particles and sounds, the moon's sky and air bar,
+                and the rocket's count, landing instruments and smoke
   mixin/        Kinetic limits, cold furnaces, the heat basins read, fitted bits and blades, Create taking machine
                 tiers and wooden movers for its own and drawing them, the drill and
                 saw goggle lines, the random tick every block's weathering passes through, and the hooks into Create's

@@ -12,10 +12,11 @@ section's lowest north-west corner, to the same numbers as BlastFurnaceSection.j
 - the bosh: a riveted steel shell, the bustle pipe round it and eight tuyeres under the pipe, whose peepholes glow while
   it burns;
 - a stack ring: three courses of fire brick under a riveted steel band, narrower than the bosh;
-- the top: the throat, a deck of plates over it, the charging hopper, four uptakes rising from its corners to their
-  bleeders, and a railing of Create's girders between them.
+- the top: a smooth steel cone from the stack ring's edge up to the charging hopper, which flares out over it, four
+  round uptakes rising out of the cone to their bleeders, and a duct at the middle of each side where pipes take its
+  top gas off (0.53.6, Taran: "Can you make the cones on the rocket and blast furnace?", for the stepped top of 0.53.0).
 The stove is two across and seven tall, drawn facing north with its burner to the north: a red brick plinth, a riveted
-steel shell and a stepped dome with the flue. The converter is one block: a cradle of Create's industrial iron, drawn
+steel shell and a smooth cone with the flue on top. The converter is one block: a cradle of Create's industrial iron, drawn
 as the block, and its vessel, a steel pear lined with fire brick, its mouth to the south, which tips
 (BessemerConverterRenderer draws it).
 
@@ -23,13 +24,21 @@ A section's layers are drawn by its middle blocks (a model reaches a block eithe
 layer by its foot's middle, its upper by the core; its runner and notch reach further out, so its front and west middles
 draw those. A stove's layer is drawn by its north-west block.
 
+The cones and uptakes are smooth: shapes turned about an upright axis, meshes for Forge's OBJ loader written by
+tools/gen_obj.py (shared with the rocket's nose), each block's set in one OBJ file with a material for each texture. The
+rest are block model boxes. Their textures are unrolled a flat at a time (gen_obj's FACET), painted by how far up the
+profile a texel is.
+
 Textures are painted as Create paints its own (gen_rocket_looks): a few shades each, picked by hand. Pale fire brick
 for the stack, the darker blue-grey steel of the arc furnace's vessel for the jacket, bands and shells, red brick for
-the plinths, sand in the runner, and Create's own industrial iron, girders and the arc furnace's deck plates.
+the plinths, sand in the runner, and Create's own industrial iron.
 """
 import math
+import os
+import tempfile
 
 import gen_arc_furnace as A
+import gen_obj as O
 import gen_rocket_looks as R
 
 G = None  # gen_assets, set by run()
@@ -58,7 +67,7 @@ FOOT, CORE, FRONT, WEST = 4, 13, 10, 12
 FRAMES = {FOOT: (16, 0, 16), CORE: (16, 16, 16), FRONT: (16, 16, 0), WEST: (0, 16, 16)}
 
 # widths across the flats of the sections' eight-sided bodies (BlastFurnaceSection's insets: 48 less twice each)
-JACKET, BOSH, RING, THROAT = 40, 44, 38, 32
+JACKET, BOSH, RING = 40, 44, 38
 # the taphole's arch and opening, the runner and its lip; the slag notch's arch, opening and trough (BlastFurnaceSection)
 ARCH = ((17, 8, 1), (31, 28, 4))
 TAPHOLE = (21, 27, 19, 25)
@@ -70,14 +79,26 @@ TROUGH = ((-6, 17, 22), (4, 19, 26))
 # stop short of the section's edge, so their peepholes stand proud of them where a model can reach)
 BUSTLE = (6, 13)
 TUYERE_WIDE, TUYERE_OUT, TUYERE_DIAGONAL_OUT = 2, 1.8, 4
-# the top's uptakes (their corners), how high they and their bleeders rise, and the girders between them
-UPTAKES = ((4, 4), (38, 4), (4, 38), (38, 38))
-UPTAKE_TOP, BLEEDER_TOP = 24, 30
+# the top's smooth shapes (gen_obj), each (y, r) from the top section's foot up, r the distance of its flats from its
+# axis: the cone, from the stack ring's edge up to the hopper's neck at 45 degrees, the hopper flaring out over it to
+# its rim, and the hopper's mouth (BlastFurnaceSection's rough shape follows it)
+TOP_CONE = [(0, RING / 2), (12, 7), (12, 6), (13, 6), (15.5, 8), (16, 8), (16, 0)]
+# the uptakes' axes, in a section's pixels, round the cone where its corners are; each rises out of the cone to a
+# flange, and over it its bleeder's open mouth, where top gas nothing draws off burns (BLEEDERS)
+UPTAKES = ((14, 14), (34, 14), (14, 34), (34, 34))
+UPTAKE = [(1, 2.5), (21, 2.5), (21, 3.25), (22.5, 3.25), (22.5, 2), (25, 2), (25, 0)]
+# a duct out of the middle of each side, where a pipe takes top gas off (any side of the top gives it): a round pipe
+# laid on its side at a pipe's height, its profile from the section's middle out, from inside the cone to a blind
+# flange at the section's edge, which a pipe joins
+DUCT_HEIGHT = 8
+DUCT = [(7, 3.5), (22.5, 3.5), (22.5, 5), (24, 5), (24, 0)]
 
-# the stove (HotBlastStove): widths of its shell and dome steps, and its burner on the plinth's front
+# the stove (HotBlastStove): the width of its shell, and its burner on the plinth's front
 STOVE_SHELL = 28
-STOVE_DOME = ((100, 104, 24), (104, 108, 18), (108, 111, 12))
-STOVE_TOP = 112
+# its smooth top, from the stove's foot: a riveted band round the shell's top, the cone from it at 45 degrees, the
+# flue and the lip round its mouth (HotBlastStove.FLUE)
+STOVE_CONE = [(99, 14), (99, 14.75), (101, 14.75), (101, 14), (111, 4), (111, 2.5), (113.5, 2.5), (113.5, 3.25),
+              (114.5, 3.25), (114.5, 0)]
 BURNER = ((11, 2, -3), (21, 10, 0))
 PEEPHOLE = ((15, 5), (17, 7))
 
@@ -299,26 +320,128 @@ def ring_top():
     return cap(RING, at)
 
 
-def hopper_top():
-    """The charging hopper's mouth, seen from above: a lit steel rim round the charging bell's cone down inside it."""
+def facet(shape, size, paint):
+    """
+    A texture for a smooth shape (gen_obj's FACET: one flat's drawing, which every flat shows), painted by where on the
+    profile each texel is: paint(i, j, along, inset, x) gives the colour of the texel `along` pixels up the profile's
+    segment i (from its first pair; j its row so, counted from 0) and `inset` pixels in from the edge of its flat.
+    Texels past the shape's top or foot take the nearest row's colour, so nothing round a flat's edge shows through.
+    """
+    w, h = size
+
     def at(x, y):
-        r = max(abs(x + 0.5 - 8), abs(y + 0.5 - 8))
-        if r > 7:
-            return shade(STEEL, 6 if x < 8 or y < 8 else 3)
-        if r > 6:
-            return shade(STEEL, 2)
-        if r < 2:
+        s = min(max(h - y - 0.5, 0.01), shape.length - 0.01)
+        i = max(k for k in range(len(shape.profile) - 1) if shape.slant[k] <= s)
+        along = s - shape.slant[i]
+        return paint(i, int(along), along, shape.half_width(s) - abs(x + 0.5 - w / 2), x)
+    return painted(w, h, at)
+
+
+def plates(j, rows, inset, courses):
+    """Row j of a cone's plates, `rows` up its slant in `courses` courses: each course lit along its top and shadowed
+    along its foot, each flat a shade darker along its edges, where it meets the next."""
+    c = min(j, rows - 1) * courses // rows
+    first, last = c * rows // courses, (c + 1) * rows // courses - 1
+    edge = 1 if inset < 1 else 0
+    return shade(STEEL, (6 if j >= last else 3 if j == first else 4) - edge)
+
+
+def mouth(radius, rim, lit=6, throat=1):
+    """An open mouth seen from above, `radius` from its middle: its lip lit out past `rim`, its throat dark inside."""
+    return shade(STEEL, lit if radius > rim else throat)
+
+
+TOP_CONE_SIZE, UPTAKE_SIZE, DUCT_SIZE, STOVE_CONE_SIZE = (32, 32), (16, 32), (16, 32), (16, 32)
+
+
+def top_cone():
+    """
+    The top's cone: three courses of plate up its slant; the ledge where it steps in to the hopper's neck, lit, and the
+    neck in the hopper's shadow; the hopper, its flare shaded as it faces down and its rim lit; and, seen from above,
+    the hopper's mouth: the rim, the dark gap round the charging bell and the bell, lighter to its point.
+    """
+    shape = O.Revolved(TOP_CONE)
+    cone_rows = round(shape.slant[1])
+
+    def paint(i, j, along, inset, x):
+        if i == 0:
+            return plates(j, cone_rows, inset, 3)
+        if i == 1:
             return shade(STEEL, 5)
-        return shade(STEEL, 3 if r < 4 else 2)
-    return painted(16, 16, at)
+        if i == 2:
+            return shade(STEEL, 2)
+        if i == 3:
+            return shade(STEEL, 5 if j >= 3 else 3 if j == 0 else 4)
+        if i == 4:
+            return shade(STEEL, 6)
+        r = TOP_CONE[-2][1] - along
+        return shade(STEEL, 6 if r > 7 else 2 if r > 6 else 3 if r > 4 else 4 if r > 2 else 5)
+    return facet(shape, TOP_CONE_SIZE, paint)
 
 
-def bleeder_top():
-    """A bleeder's mouth: a steel rim round its dark throat."""
-    def at(x, y):
-        r = max(abs(x + 0.5 - 8), abs(y + 0.5 - 8))
-        return shade(STEEL, 1 if r < 1.5 else 5 if r > 2.5 else 3)
-    return painted(16, 16, at)
+def uptake():
+    """An uptake: a steel pipe, the flange at its top lit along its upper edge and shadowed under it, and over it the
+    bleeder's neck and its open mouth."""
+    shape = O.Revolved(UPTAKE)
+    pipe_rows = round(shape.slant[1])
+
+    def paint(i, j, along, inset, x):
+        if i == 0:
+            return shade(STEEL, 5 if j >= pipe_rows - 1 else 4)
+        if i == 1:
+            return shade(STEEL, 2)
+        if i == 2:
+            return shade(STEEL, 6 if j >= 1 else 4)
+        if i == 3:
+            return shade(STEEL, 6)
+        if i == 4:
+            return shade(STEEL, 5 if j >= 2 else 4)
+        return mouth(UPTAKE[-2][1] - along, 1.25)
+    return facet(shape, UPTAKE_SIZE, paint)
+
+
+def duct():
+    """A duct: a steel pipe, lighter towards its flange, the flange's back in shadow, its rim lit, and the blind
+    flange's face: a lit rim round its plate."""
+    def paint(i, j, along, inset, x):
+        if i == 0:
+            return shade(STEEL, 4)
+        if i == 1:
+            return shade(STEEL, 2)
+        if i == 2:
+            return shade(STEEL, 6 if j >= 1 else 5)
+        r = DUCT[-2][1] - along
+        return shade(STEEL, 6 if r > 4.25 else 3 if r > 3.75 else 4)
+    return facet(O.Revolved(DUCT), DUCT_SIZE, paint)
+
+
+def stove_cone():
+    """A stove's top: a riveted band round the shell's top, lit along its upper edge and the ledge over it; two courses of
+    plate up the cone; the step to the flue, lit; the flue, its lip and its dark mouth."""
+    shape = O.Revolved(STOVE_CONE)
+    cone_rows = round(shape.slant[4] - shape.slant[3])
+
+    def paint(i, j, along, inset, x):
+        if i == 0:
+            return shade(STEEL, 2)
+        if i == 1:
+            if j >= 1:
+                return shade(STEEL, 6)
+            return shade(STEEL, 7 if (x - 1) % 4 == 0 else 4)
+        if i == 2:
+            return shade(STEEL, 6)
+        if i == 3:
+            return plates(j, cone_rows, inset, 2)
+        if i == 4:
+            return shade(STEEL, 5)
+        if i == 5:
+            return shade(STEEL, 3 if j == 0 else 4)
+        if i == 6:
+            return shade(STEEL, 2)
+        if i == 7:
+            return shade(STEEL, 6)
+        return mouth(STOVE_CONE[-2][1] - along, 2.5)
+    return facet(shape, STOVE_CONE_SIZE, paint)
 
 
 def converter_shell():
@@ -387,12 +510,13 @@ def textures():
     nw, nh = NOTCH_ARCH[1][2] - NOTCH_ARCH[0][2], NOTCH_ARCH[1][1] - NOTCH_ARCH[0][1]
     save(arch(nw, nh, (NOTCH_OPENING[0] - NOTCH_ARCH[0][2], NOTCH_OPENING[1] - NOTCH_ARCH[0][2],
                        NOTCH_OPENING[2] - NOTCH_ARCH[0][1], NOTCH_OPENING[3] - NOTCH_ARCH[0][1]), False), 'notch')
-    for w in (JACKET, BOSH, THROAT, STOVE_SHELL) + tuple(d[2] for d in STOVE_DOME) + (VESSEL_BODY[0],
-                                                                                    VESSEL_SHOULDER[0]):
+    for w in (JACKET, BOSH, STOVE_SHELL, VESSEL_BODY[0], VESSEL_SHOULDER[0]):
         save(cap(w), f'cap_{w}')
     save(ring_top(), 'ring_top')
-    save(hopper_top(), 'hopper_top')
-    save(bleeder_top(), 'bleeder_top')
+    save(top_cone(), 'top_cone')
+    save(uptake(), 'uptake')
+    save(duct(), 'duct')
+    save(stove_cone(), 'stove_cone')
     save(converter_shell(), 'converter_shell')
     save(mouth_ring(), 'mouth')
     save(lining(), 'lining')
@@ -550,42 +674,26 @@ def stack():
     return octagon(RING, 0, 16, '#stack_side', MIDDLE, top=R.cap_face('#ring_top', RING))
 
 
-def top():
-    """
-    The top: the throat under a deck of plates, the charging hopper over the throat, four uptakes from the deck's corners
-    up to their bleeders, where top gas nothing draws off burns, and a railing of Create's girders between them.
-    """
-    out = octagon(THROAT, 0, 8, '#steel_flat', MIDDLE, row_top=16, size=16)
-    out.append(element((0, 8, 0), (48, 10, 48), {
-        'up': face('#deck', [0, 0, 16, 16]), 'down': face('#deck', [0, 0, 16, 16]),
-        'north': face('#deck_side', [0, 0, 16, 2]), 'south': face('#deck_side', [0, 0, 16, 2]),
-        'east': face('#deck_side', [0, 0, 16, 2]), 'west': face('#deck_side', [0, 0, 16, 2])}))
-    out += box((16, 10, 16), (32, 16, 32), {'n': '#steel', 's': '#steel', 'e': '#steel', 'w': '#steel',
-                                            'u': '#hopper_top'}, 'nsewu')
-    for x, z in UPTAKES:
-        out += box((x, 10, z), (x + 6, UPTAKE_TOP, z + 6), '#steel', 'nsewu')
-        out += box((x + 0.5, UPTAKE_TOP, z + 0.5), (x + 5.5, UPTAKE_TOP + 3, z + 5.5), '#steel', 'nsewud')
-        out.append(element((x + 1.5, UPTAKE_TOP + 3, z + 1.5), (x + 4.5, BLEEDER_TOP, z + 4.5), {
-            'north': face('#steel', [6, 2, 9, 5]), 'south': face('#steel', [6, 2, 9, 5]),
-            'east': face('#steel', [6, 2, 9, 5]), 'west': face('#steel', [6, 2, 9, 5]),
-            'up': face('#bleeder_top', [6.5, 6.5, 9.5, 9.5])}))
-    # the girders between the uptakes, sitting on the deck
-    out += A.girder_x(0, 10, 10, 38)
-    out += A.girder_x(40, 10, 10, 38)
-    out += A.girder_z(0, 10, 10, 38)
-    out += A.girder_z(40, 10, 10, 38)
-    return out
+def top_shapes():
+    """The top, all smooth shapes (0.53.6): its cone, with the hopper on it, its uptakes and its ducts, each (shape, where its axis
+    stands, its material, its texture's size, which way it lies if it lies on its side)."""
+    shapes = [(O.Revolved(TOP_CONE), (MIDDLE[0], 0, MIDDLE[1]), 'cone', TOP_CONE_SIZE, None)]
+    shapes += [(O.Revolved(UPTAKE), (x, 0, z), 'uptake', UPTAKE_SIZE, None) for x, z in UPTAKES]
+    shapes += [(O.Revolved(DUCT), (MIDDLE[0], DUCT_HEIGHT, MIDDLE[1]), 'duct', DUCT_SIZE, side)
+               for side in ('north', 'east', 'south', 'west')]
+    return shapes
 
 
 SECTION_TEXTURES = {
     'particle': tex('fire_brick'), 'fire_brick': tex('fire_brick'), 'red_brick': tex('red_brick'),
     'jacket': tex('hearth_side'), 'cap_jacket': tex(f'cap_{JACKET}'), 'taphole': tex('taphole'),
-    'taphole_lit': tex('taphole_lit'), 'notch': tex('notch'), 'steel': tex('steel'), 'steel_flat': tex('steel'),
+    'taphole_lit': tex('taphole_lit'), 'notch': tex('notch'), 'steel': tex('steel'),
     'sand': tex('sand'), 'glow': tex('glow'), 'bosh_side': tex('bosh_side'), 'cap_bosh': tex(f'cap_{BOSH}'),
-    'stack_side': tex('stack_side'), 'ring_top': tex('ring_top'), 'deck': 'mcremix:block/arc_furnace/deck',
-    'deck_side': 'mcremix:block/arc_furnace/deck_side', 'hopper_top': tex('hopper_top'),
-    'bleeder_top': tex('bleeder_top'), 'pole_side': 'create:block/girder_pole_side', 'girder': 'create:block/girder',
+    'stack_side': tex('stack_side'), 'ring_top': tex('ring_top'),
 }
+# the smooth shapes' textures, by their materials
+TOP_SHAPE_TEXTURES = {'particle': tex('steel'), 'cone': tex('top_cone'), 'uptake': tex('uptake'),
+                      'duct': tex('duct')}
 
 
 # the stove, in its own pixels: 32 across
@@ -615,23 +723,21 @@ def stove_shell_layer():
 
 
 def stove_dome():
-    """The top block: the shell's last four pixels, the dome stepping in over it and the flue on top."""
-    y = 6 * 16
-    out = octagon(STOVE_SHELL, 0, STOVE_DOME[0][0] - y, '#shell', STOVE_MIDDLE, row_top=16,
-                  top=R.cap_face('#cap_shell', STOVE_SHELL))
-    for y0, y1, w in STOVE_DOME:
-        out += octagon(w, y0 - y, y1 - y, '#steel_flat', STOVE_MIDDLE, row_top=16, size=16,
-                       top=R.cap_face(f'#cap_{w}', w))
-    out += box((14, STOVE_DOME[-1][1] - y, 14), (18, STOVE_TOP + 2 - y, 18),
-               {'n': '#steel', 's': '#steel', 'e': '#steel', 'w': '#steel', 'u': '#bleeder_top'}, 'nsewu')
-    return out
+    """The top block's boxes: the shell's last four pixels, under the band round its top. Its cone is smooth
+    (stove_shapes)."""
+    return octagon(STOVE_SHELL, 0, 4, '#shell', STOVE_MIDDLE, row_top=16)
+
+
+def stove_shapes():
+    """The stove's smooth top: its band, cone and flue, about its axis."""
+    return [(O.Revolved(STOVE_CONE), (STOVE_MIDDLE[0], 0, STOVE_MIDDLE[1]), 'cone', STOVE_CONE_SIZE, None)]
 
 
 STOVE_TEXTURES = {
     'particle': tex('stove_shell'), 'red_brick': tex('red_brick'), 'shell': tex('stove_shell'),
-    'cap_shell': tex(f'cap_{STOVE_SHELL}'), 'steel': tex('steel'), 'steel_flat': tex('steel'), 'glow': tex('glow'),
-    'bleeder_top': tex('bleeder_top'), **{f'cap_{w}': tex(f'cap_{w}') for _, _, w in STOVE_DOME},
+    'cap_shell': tex(f'cap_{STOVE_SHELL}'), 'steel': tex('steel'), 'glow': tex('glow'),
 }
+STOVE_SHAPE_TEXTURES = {'particle': tex('stove_shell'), 'cone': tex('stove_cone')}
 
 
 # the converter, in its own block's pixels
@@ -696,14 +802,98 @@ def model(name, elements, textures):
                  {**BASE, 'textures': textures, 'elements': elements})
 
 
-def item_model(name, elements, textures, k, centre, middle, gui, turn=225):
-    """A section's item: the whole of it shrunk by k about its middle, which goes to the middle of the block."""
+# a shape laid on its side, its axis out of the way it lies: its upright axis turned to point that way, its flats round
+# it (the one that faced north faces down)
+LAID = {'north': lambda x, y, z: (x, z, -y), 'east': lambda x, y, z: (y, z, x), 'south': lambda x, y, z: (-x, z, y),
+        'west': lambda x, y, z: (-y, z, -x)}
+
+
+def write_obj(location, shapes, frame=(0, 0, 0), colours=True, transform=None):
+    """
+    Writes smooth shapes as one OBJ file at `location` ('block/blast_furnace/top' for
+    models/block/blast_furnace/top.obj), in the frame of the block that draws them (its corner in the drawing's
+    pixels, as framed() takes), with a material library beside it naming each material's texture after it (a model's
+    textures give them). Each shape is (shape, where its foot's axis stands (x, y, z) in the drawing's pixels, its
+    material, its texture's size, the way it lies on its side or None). gen_obj writes each upright about its own axis;
+    here it is laid down if it lies, its normals and the shading baked from them turned with it, and moved into place.
+    transform: a last move of each vertex in pixels, for an item drawn at another size. Returns the model's location.
+    """
+    path = G.asset('models', *location.split('/')) + '.obj'
+    lib = os.path.basename(path)[:-4] + '.mtl'
+    lines = ['# made by tools/gen_blast_furnace.py with tools/gen_obj.py', f'mtllib {lib}']
+    count = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for n, (shape, at, material, size, laid) in enumerate(shapes):
+            part = os.path.join(tmp, f'{n}.obj')
+            shape.write(part, size, centre=(0, 0), foot=0, colours=colours, material=material)
+            with open(part) as f:
+                written = f.read().splitlines()
+            turn = LAID[laid] if laid else (lambda x, y, z: (x, y, z))
+            normals = []
+            lines.append(f'o {material}_{n}')
+            for line in written:
+                kind, *v = line.split(' ')
+                if kind == 'v':
+                    p = turn(*(float(c) * 16 for c in v))
+                    p = tuple(p[k] + at[k] - frame[k] for k in range(3))
+                    if transform:
+                        p = transform(p)
+                    lines.append('v %.6f %.6f %.6f' % tuple(c / 16 for c in p))
+                elif kind == 'vn':
+                    normals.append(turn(*(float(c) for c in v)))
+                    lines.append('vn %.6f %.6f %.6f' % normals[-1])
+                elif kind == 'vt':
+                    lines.append(line)
+            if colours:
+                for normal in normals:
+                    c = O.shade(*normal)
+                    lines.append('vc %.4f %.4f %.4f 1' % (c, c, c))
+            lines.append(f'usemtl {material}')
+            for line in written:
+                if line.startswith('f '):
+                    lines.append('f ' + ' '.join('/'.join(str(int(i) + count) for i in corner.split('/'))
+                                                 for corner in line.split()[1:]))
+            count += sum(1 for line in written if line.startswith('v '))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w') as f:
+        f.write('\n'.join(lines) + '\n')
+    with open(os.path.join(os.path.dirname(path), lib), 'w') as f:
+        f.write('# made by tools/gen_blast_furnace.py: each material takes the texture its model names after it\n')
+        for material in dict.fromkeys(shape[2] for shape in shapes):
+            f.write(f'newmtl {material}\nmap_Kd #{material}\n')
+    return f'mcremix:models/{location}.obj'
+
+
+def smooth_model(name, shapes, textures, frame):
+    """A block model of smooth shapes, drawn by the block whose corner is at `frame` in the drawing's pixels."""
+    G.write_json(G.asset('models', 'block', 'blast_furnace', name + '.json'),
+                 O.obj_model(write_obj(f'block/blast_furnace/{name}', shapes, frame), textures))
+
+
+def item_model(name, elements, textures, k, centre, middle, gui, turn=225, shapes=None, shape_textures=None):
+    """A section's item: the whole of it shrunk by k about its middle, which goes to the middle of the block; its smooth
+    shapes, if it has any, from an OBJ copy of them shrunk the same way, lit by their normals as items are."""
     small = shifted(R.scaled(elements, k, (centre[0], 0, centre[1])), 8 - centre[0], 0, 8 - centre[1])
     for e in small:
         for v in e['from'] + e['to']:
             assert -16 <= v <= 32, (name, e)
+    display = R.display(k, middle, gui, turn)
+    boxes = {**BASE, 'textures': textures, 'elements': R.untinted(small)}
+    if not shapes:
+        G.write_json(G.asset('models', 'item', name + '.json'), {**boxes, 'display': display})
+        return
+
+    def transform(p):
+        x, y, z = p
+        return 8 + (x - centre[0]) * k, y * k, 8 + (z - centre[1]) * k
+    smooth = O.obj_model(write_obj(f'item/{name}', shapes, colours=False, transform=transform), shape_textures,
+                         item=True)
+    if not elements:
+        G.write_json(G.asset('models', 'item', name + '.json'), {**smooth, 'display': display})
+        return
     G.write_json(G.asset('models', 'item', name + '.json'), {
-        **BASE, 'textures': textures, 'elements': R.untinted(small), 'display': R.display(k, middle, gui, turn)})
+        'loader': 'forge:composite', 'textures': {'particle': textures['particle']},
+        'children': {'boxes': boxes, 'smooth': smooth}, 'display': display})
 
 
 def models():
@@ -716,7 +906,7 @@ def models():
     model('bosh', framed(bosh(False), FRAMES[FOOT]), SECTION_TEXTURES)
     model('bosh_lit', framed(bosh(True), FRAMES[FOOT]), SECTION_TEXTURES)
     model('stack', framed(stack(), FRAMES[FOOT]), SECTION_TEXTURES)
-    model('top', framed(top(), FRAMES[FOOT]), SECTION_TEXTURES)
+    smooth_model('top', top_shapes(), TOP_SHAPE_TEXTURES, FRAMES[FOOT])
     # every other block draws nothing, but crumbles as its section does
     for name, particle in (('part', 'fire_brick'), ('stove_part', 'stove_shell')):
         G.write_json(G.asset('models', 'block', 'blast_furnace', name + '.json'), {'textures': {'particle': tex(particle)}})
@@ -725,6 +915,8 @@ def models():
     model('stove_base_lit', stove_base(True), STOVE_TEXTURES)
     model('stove_shell', stove_shell_layer(), STOVE_TEXTURES)
     model('stove_dome', stove_dome(), STOVE_TEXTURES)
+    for facing, (x, z) in STOVE_TOP_BLOCK.items():
+        smooth_model(f'stove_smooth_{facing}', stove_shapes(), STOVE_SHAPE_TEXTURES, (x * 16, 6 * 16, z * 16))
 
     model('converter_cradle', cradle(), CONVERTER_TEXTURES)
     G.write_json(G.asset('models', 'block', 'bessemer_converter', 'vessel.json'),
@@ -735,17 +927,28 @@ def models():
     item_model('blast_furnace_hearth', hearth, SECTION_TEXTURES, 0.5, MIDDLE, 8, 0.21)
     item_model('blast_furnace_bosh', bosh(False), SECTION_TEXTURES, 0.5, MIDDLE, 4, 0.21)
     item_model('blast_furnace_stack', stack(), SECTION_TEXTURES, 0.5, MIDDLE, 4, 0.21)
-    item_model('blast_furnace_top', top(), SECTION_TEXTURES, 0.5, MIDDLE, 7.5, 0.21)
+    item_model('blast_furnace_top', [], SECTION_TEXTURES, 0.5, MIDDLE, 7, 0.21, shapes=top_shapes(),
+               shape_textures=TOP_SHAPE_TEXTURES)
     stove = stove_base(False)
     for layer in range(1, 6):
         stove += shifted(stove_shell_layer(), 0, layer * 16, 0)
     stove += shifted(stove_dome(), 0, 6 * 16, 0)
-    item_model('hot_blast_stove', stove, STOVE_TEXTURES, 0.25, STOVE_MIDDLE, 14.25, 0.12)
+    item_model('hot_blast_stove', stove, STOVE_TEXTURES, 0.25, STOVE_MIDDLE, 14.3, 0.12, shapes=stove_shapes(),
+               shape_textures=STOVE_SHAPE_TEXTURES)
     G.write_json(G.asset('models', 'item', 'bessemer_converter.json'), {
         **BASE, 'textures': CONVERTER_TEXTURES, 'elements': R.untinted(cradle() + vessel()),
         'display': R.display(1, 8, 0.625, 225)})
     G.write_json(G.asset('models', 'item', 'pig_iron.json'),
                  {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'mcremix:item/pig_iron'}})
+
+
+# A blockstate turns a model's faces but not the shading an OBJ model bakes into its colours, so a smooth model turned a
+# quarter would shade its east and west flats as its north and south ones. So smooth models are never turned: the
+# top's shapes stand round its middle the same whichever way it faces, and the stove's cone has a model for each way,
+# its axis at the corner of the block that draws it that the stove's middle is at: the block a stove faced each way
+# has its top's north-west part (24) in, across its two by two (HotBlastStove's parts turned about its middle).
+UNTURNED = {'top'}
+STOVE_TOP_BLOCK = {'north': (0, 0), 'east': (1, 0), 'south': (1, 1), 'west': (0, 1)}
 
 
 def apply(name, facing, folder='blast_furnace'):
@@ -775,6 +978,9 @@ def blockstates():
                     for lit in ('false', 'true'):
                         cases.append({'when': {'part': str(part), 'facing': facing, 'lit': lit},
                                       'apply': apply(name + ('_lit' if lit == 'true' else ''), facing)})
+                elif name in UNTURNED:
+                    if facing == 'north':
+                        cases.append({'when': {'part': str(part)}, 'apply': apply(name, facing)})
                 else:
                     cases.append({'when': {'part': str(part), 'facing': facing}, 'apply': apply(name, facing)})
         others = '|'.join(str(p) for p in range(18) if p not in draws)
@@ -788,6 +994,8 @@ def blockstates():
                           'apply': apply('stove_base' + ('_lit' if lit == 'true' else ''), facing)})
         cases.append({'when': {'part': '4|8|12|16|20', 'facing': facing}, 'apply': apply('stove_shell', facing)})
         cases.append({'when': {'part': '24', 'facing': facing}, 'apply': apply('stove_dome', facing)})
+        cases.append({'when': {'part': '24', 'facing': facing},
+                      'apply': {'model': f'mcremix:block/blast_furnace/stove_smooth_{facing}'}})
     others = '|'.join(str(p) for p in range(28) if p % 4)
     cases.append({'when': {'part': others}, 'apply': {'model': 'mcremix:block/blast_furnace/stove_part'}})
     G.write_json(G.asset('blockstates', 'hot_blast_stove.json'), {'multipart': cases})
@@ -926,8 +1134,8 @@ def ponder():
 
     blast_furnace/stove, 9 by 9: a furnace from (4, 1, 2) (bosh at y 3, top at 6), depots under its runner at (5, 1, 1)
     and its notch at (3, 1, 3); a stove faced west (its burner to the west), from (1, 1, 5) to (2, 7, 6); top gas from
-    the top's west side at (3, 6, 4) across to (2, 6, 4), down a steel pipe with a steel pump at (2, 3, 4) and into the
-    stove's plinth from (2, 1, 4); an encased fan at (1, 1, 7) blowing north into the plinth, a creative motor at
+    the duct on the top's west side at (3, 6, 3) across to (2, 6, 3), down a steel pipe with a steel pump at (2, 3, 3),
+    south through (2, 1, 4) and into the stove's plinth; an encased fan at (1, 1, 7) blowing north into the plinth, a creative motor at
     (1, 1, 8) behind it; and hot blast out of the plinth's east side at (3, 1, 5), north to (3, 1, 4), up through a
     steel pump at (3, 2, 4) and into the bosh's west side from (3, 3, 4).
 
@@ -956,13 +1164,14 @@ def ponder():
     b[(5, 1, 1)] = ('create:depot', {})
     b[(3, 1, 3)] = ('create:depot', {})
     stove_blocks(b, (1, 1, 5), 'west')
-    # top gas from the top's west side down to the stove's plinth
-    b[(3, 6, 4)] = pipe('east', 'west')
-    b[(2, 6, 4)] = pipe('east', 'down')
+    # top gas from the duct on the top's west side down to the stove's plinth
+    b[(3, 6, 3)] = pipe('east', 'west')
+    b[(2, 6, 3)] = pipe('east', 'down')
     for y in (2, 4, 5):
-        b[(2, y, 4)] = pipe('up', 'down')
-    b[(2, 3, 4)] = pump('down')
-    b[(2, 1, 4)] = pipe('up', 'south')
+        b[(2, y, 3)] = pipe('up', 'down')
+    b[(2, 3, 3)] = pump('down')
+    b[(2, 1, 3)] = pipe('up', 'south')
+    b[(2, 1, 4)] = pipe('north', 'south')
     # air from a fan blowing into the plinth's south side
     b[(1, 1, 7)] = fan('north')
     b[(1, 1, 8)] = ('create:creative_motor', {'facing': 'north'})

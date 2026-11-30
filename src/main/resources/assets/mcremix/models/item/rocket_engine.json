@@ -51,7 +51,12 @@
             2.0
           ]
         }
-      }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
     },
     {
       "from": [
@@ -92,7 +97,12 @@
           12.0,
           8.0
         ]
-      }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
     },
     {
       "from": [
@@ -124,7 +134,12 @@
             2.0
           ]
         }
-      }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
     },
     {
       "from": [
@@ -165,7 +180,12 @@
           12.0,
           8.0
         ]
-      }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
     },
     {
       "from": [
@@ -188,7 +208,12 @@
             14.5
           ]
         }
-      }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
     },
     {
       "from": [
@@ -896,7 +921,12 @@
             7.0
           ]
         }
-      }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
     },
     {
       "from": [
@@ -937,7 +967,12 @@
           12.0,
           8.0
         ]
-      }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
     },
     {
       "from": [
@@ -969,7 +1004,12 @@
             7.0
           ]
         }
-      }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1010,7 +1050,12 @@
           12.0,
           8.0
         ]
-      }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1033,7 +1078,12 @@
             15.5
           ]
         }
-      }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
     },
     {
       "from": [
@@ -1056,7 +1106,12 @@
             15.5
           ]
         }
-      }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
     },
     {
       "from": [
