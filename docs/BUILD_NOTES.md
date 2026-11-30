@@ -6161,6 +6161,53 @@ Known gaps: a resource pack that redraws one of these Power Grid parts loses to 
 atlas names our file). The drawings are Power Grid 0.6.2's, so if Power Grid redraws a part, read it into
 `powergrid_textures.json` again.
 
+## 82. Titanium only from mining (0.53.2)
+
+Taran, 2026-11-30 (04:25 UTC): "Can you get rid of ilmenite sand and black sand from basalt recipes so you have to go to
+mining for titanium?" Titanium had two ways round mining: basalt crushed or milled into black sand, where its chain
+starts, and the streaks of black ilmenite sand on some beaches, washed into black sand by the stack. Both are gone, and
+black sand now comes only from mined ilmenite. Ilmenite sand is taken out of the game rather than left on the beaches
+with no use, since a block named for titanium that gives none would only mislead.
+
+**What is gone.**
+
+| Recipe | Took | Gave |
+| --- | --- | --- |
+| `mcremix:crushing/black_sand_from_basalt`, `_from_polished_basalt`, `_from_smooth_basalt` | basalt, polished basalt, smooth basalt | black sand, and a quarter more |
+| `mcremix:milling/black_sand_from_basalt`, `_from_polished_basalt`, `_from_smooth_basalt` | the same | black sand |
+| `mcremix:splashing/ilmenite_sand` | ilmenite sand | black sand, and half a sand |
+
+With them go the block `mcremix:ilmenite_sand` (its item, four looks, models, loot, lang lines and its place in
+`forge:sand` and `minecraft:mineable/shovel`), the formation that drew it (`Formation.ILMENITE_SAND`: streaks on the
+sand of the biomes in `mcremix:ore_bodies/ilmenite_sand`, which was `#minecraft:is_beach`; the tag is gone too), its own
+rock (`OwnRock.ILMENITE_SAND`) and the streak pattern only it used (`Pattern.STREAKS`). It was the one body that lay on
+the ground's top block, so `OreBodies.shallowest` is now a block down for every body set by depth, and Taran's no-hints
+card has no exception left. A formation seeds its bodies by its place in the list, so the 17 after it moved up one: in
+a world made before this, chunks generated from now on have those bodies in other places, and a body crossing from old
+chunks into new ones stops at the edge (Taran, 2026-11-28: old test worlds don't matter). In `tools/`, `gen_assets.py`
+no longer writes the basalt recipes and `gen_ores.py` no longer writes anything of ilmenite sand.
+
+**What stays.** Ilmenite's seams, stacked in the deepslate and tuff (and any basalt, smooth basalt, blackstone or
+Create's scorchia and scoria they run through) between y -60 and -16, under every biome: a body in 45% of the cells of a
+208-block grid, so about one in every 310 by 310 blocks. With Exploration Remix, thicker ones run through the Wasteland
+and the Basalt Galleries (y -780 to -500), and the moon has beds of it under its plains. Any pickaxe from flint up mines
+the ore into ilmenite, more with Fortune, and Silk Touch keeps the block; a crushing wheel turns the ore into one and
+three quarters ilmenite and ilmenite into one and a half black sand, and Power Grid's electromagnet sorts black sand
+into rutile and iron nuggets as before. Titanium dioxide from burnt titanium still does for rutile. Black sand's
+tooltip says it is crushed ilmenite, and the Black Sand quest (subtitle "Crushed ilmenite"; its key, title and task are
+unchanged, so it keeps its id) says titanium has to be dug for and where the seams lie.
+
+**Tests.** `OreTests.titaniumComesOnlyFromMinedIlmenite`: no recipe of any mod takes basalt, polished or smooth basalt,
+sand or red sand and gives black sand, ilmenite or rutile; the seven recipes are gone and nothing is registered as
+`mcremix:ilmenite_sand`; ilmenite's formation lies in the deepslate between y -64 and 0 under every biome, with bodies
+in at least a quarter of 100 cells for a fixed seed; a flint pickaxe mines deepslate ilmenite ore into ilmenite; and the
+crushing of the ore, the crushing of ilmenite and the magnetising of black sand each take and give what they should.
+`bodiesSetByDepthStayUnderTheGround` no longer makes an exception for ilmenite sand, and
+`eachMineralGoesItsOwnWayToItsMetal` no longer looks for its washing. `drawingAPipeTurnsRockIntoKimberlite` failed in
+the first run: with a test added, the tests sit elsewhere, its pipe came from another cell, and the first block of its
+box was cave air set into a section of only air (the flat test world's), which Minecraft keeps as plain air. Its caves
+now pass as either kind of air.
+
 ## 83. The off-roader faster, bouncier and bottom heavy (0.53.3)
 
 Taran on 2026-11-30 at 04:12 UTC: "Can you make offroaders faster, fewer flat textures, make it more bouncy, and make it

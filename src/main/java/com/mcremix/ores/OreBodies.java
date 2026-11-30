@@ -123,10 +123,10 @@ public final class OreBodies {
 
 	/**
 	 * How far under the ground a body set by depth comes up to: never the ground's top block (Taran's card: no hints,
-	 * so a shallow lens does not lie open on flat ground), but for the formations that lie on it, black beach sand.
+	 * so a shallow lens does not lie open on flat ground). The beaches' ilmenite sand lay on it until 2026-11-30.
 	 */
 	static int shallowest(Body body) {
-		return Math.max(body.minV, body.spec.vMin > 0 ? 1 : 0);
+		return Math.max(body.minV, 1);
 	}
 
 	/**

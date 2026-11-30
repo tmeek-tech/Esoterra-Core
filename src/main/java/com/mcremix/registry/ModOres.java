@@ -18,12 +18,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SandBlock;
 import net.minecraft.world.level.material.MapColor;
 
 /**
  * Realistic ores (Taran's ask and cards, 2026-11-27): an ore block for every mineral in every rock it occurs in, the
- * rocks that are ores of their own (bauxite, rock salt, the black ilmenite sand of some beaches), the minerals they
+ * rocks that are ores of their own (bauxite and rock salt), the minerals they
  * drop and what roasting makes of the sulfides. There are no signs and no pan (Taran's card: no hints): ore bodies are
  * found in caves and by digging. Where they go is {@link com.mcremix.ores.OreBodies}; models, textures, loot, tags,
  * recipes and text come from tools/gen_ores.py. Since 0.44.0 coal, lapis and diamonds are real ores too (Taran's answer
@@ -82,14 +81,6 @@ public class ModOres {
 	public static final BlockEntry<Block> KIMBERLITE = REGISTRATE.block("kimberlite", Block::new)
 		.initialProperties(() -> Blocks.STONE)
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_CYAN))
-		.simpleItem()
-		.register();
-
-	/** Beach sand streaked black with ilmenite where the waves sorted the heavy grains out: washed, black sand. */
-	public static final BlockEntry<SandBlock> ILMENITE_SAND = REGISTRATE
-		.block("ilmenite_sand", p -> new SandBlock(0x3a3634, p))
-		.initialProperties(() -> Blocks.SAND)
-		.properties(p -> p.mapColor(MapColor.COLOR_GRAY))
 		.simpleItem()
 		.register();
 

@@ -298,11 +298,6 @@ final class Body {
 				if (ridge < 0.82 && grain >= 0.12)
 					return bare;
 			}
-			case STREAKS -> {
-				double band = w / 2.5 + 0.8 * Hash.noise(seed ^ WAVE, x, z, 9);
-				if (band - Math.floor(band) >= 0.5 || grain >= s.fill)
-					return bare;
-			}
 			case SOLID -> {}
 			case SCATTER -> {
 				if (grain >= s.fill * (0.6 + 0.8 * layer))

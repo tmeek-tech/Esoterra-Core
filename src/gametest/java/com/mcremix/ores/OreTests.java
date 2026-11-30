@@ -39,6 +39,7 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -239,8 +240,9 @@ public class OreTests {
 	}
 
 	/**
-	 * A body set by depth never comes up into the ground's top block (Taran's card: no hints), but for black beach
-	 * sand, which lies on the beach: shallow copper oxide lenses, whose shapes reach the top, are drawn from a block down.
+	 * A body set by depth never comes up into the ground's top block (Taran's card: no hints; the beaches' ilmenite sand,
+	 * which lay on it, is gone since Taran's ask of 2026-11-30): shallow copper oxide lenses, whose shapes reach the top,
+	 * are drawn from a block down.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void bodiesSetByDepthStayUnderTheGround(GameTestHelper h) {
@@ -255,10 +257,6 @@ public class OreTests {
 				if (body == null)
 					continue;
 				int shallowest = OreBodies.shallowest(body);
-				if (formation == Formation.ILMENITE_SAND) {
-					h.assertTrue(shallowest == 0, "black sand should lie on the beach, not from " + shallowest + " down");
-					continue;
-				}
 				h.assertTrue(shallowest >= 1, formation + " should stay under the ground's top block, not reach "
 					+ shallowest);
 				if (body.minV <= 0)
@@ -545,8 +543,9 @@ public class OreTests {
 						h.assertTrue(state.is(Blocks.GLASS), "glass at " + pos + " should stay glass, is " + state);
 						continue;
 					}
+					// open either way: cave air set first in a section of only air (the flat world's) is kept as air
 					if (Math.floorMod(x + 2 * y + 3 * z, 13) == 0) {
-						h.assertTrue(state.is(Blocks.CAVE_AIR), "the cave at " + pos + " should stay open, is " + state);
+						h.assertTrue(state.isAir(), "the cave at " + pos + " should stay open, is " + state);
 						continue;
 					}
 					// a geode's shell (0.44.0): another body may put its ore in it, but the pipe never takes it
@@ -772,9 +771,81 @@ public class OreTests {
 			&& p.getRollableResults().stream().anyMatch(o -> o.getStack().is(Items.DIAMOND) && o.getChance() < 0.1f)
 			&& p.getRollableResults().stream().anyMatch(o -> o.getStack().is(Items.GRAVEL))).orElse(false),
 			"crushing kimberlite should give gravel and the odd diamond");
-		h.assertTrue(recipes.byKey(McRemix.asResource("splashing/ilmenite_sand")).map(r -> r instanceof
-			ProcessingRecipe<?> p && p.getRollableResults().get(0).getStack().is(ModBlocks.BLACK_SAND.get().asItem()))
-			.orElse(false), "washing ilmenite sand should give black sand");
+		h.succeed();
+	}
+
+	/** What a recipe gives: every result a Create recipe can roll, or the one result of any other. */
+	private static List<ItemStack> outputs(Recipe<?> recipe, Level level) {
+		List<ItemStack> out = new ArrayList<>();
+		if (recipe instanceof ProcessingRecipe<?> p)
+			p.getRollableResults().forEach(o -> out.add(o.getStack()));
+		try {
+			ItemStack result = recipe.getResultItem(level.registryAccess());
+			if (result != null && !result.isEmpty())
+				out.add(result);
+		} catch (RuntimeException e) {
+			// a special recipe that only knows its result from what is put in it
+		}
+		return out;
+	}
+
+	/**
+	 * Titanium has to be mined (Taran, 2026-11-30): basalt in any form, and sand, give nothing of titanium's by any
+	 * recipe of any mod, and the beaches' ilmenite sand is gone. The way from the overworld's seams to rutile is all
+	 * there: they lie in the deepslate under every biome, a flint pickaxe mines their ore into ilmenite, a crushing wheel
+	 * turns the ore into ilmenite and ilmenite into black sand, and an electromagnet sorts the sand into rutile.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void titaniumComesOnlyFromMinedIlmenite(GameTestHelper h) {
+		Level level = h.getLevel();
+		var recipes = level.getRecipeManager();
+		Item blackSand = ModBlocks.BLACK_SAND.get().asItem(), ilmenite = ModOres.ILMENITE.get();
+		Item rutile = ModItems.RUTILE.get();
+		Set<Item> titaniums = Set.of(blackSand, ilmenite, rutile);
+		List<ItemStack> ground = List.of(new ItemStack(Items.BASALT), new ItemStack(Items.POLISHED_BASALT),
+			new ItemStack(Items.SMOOTH_BASALT), new ItemStack(Items.SAND), new ItemStack(Items.RED_SAND));
+		for (Recipe<?> recipe : recipes.getRecipes()) {
+			List<ItemStack> out = outputs(recipe, level);
+			if (recipe.getIngredients().stream().anyMatch(i -> ground.stream().anyMatch(i)))
+				h.assertFalse(out.stream().anyMatch(o -> titaniums.contains(o.getItem())),
+					recipe.getId() + " should not turn basalt or sand into anything of titanium's, gives " + out);
+		}
+		for (String gone : List.of("crushing/black_sand_from_basalt", "crushing/black_sand_from_polished_basalt",
+			"crushing/black_sand_from_smooth_basalt", "milling/black_sand_from_basalt",
+			"milling/black_sand_from_polished_basalt", "milling/black_sand_from_smooth_basalt", "splashing/ilmenite_sand"))
+			h.assertTrue(recipes.byKey(McRemix.asResource(gone)).isEmpty(), "mcremix:" + gone + " should be gone");
+		h.assertFalse(ForgeRegistries.BLOCKS.containsKey(McRemix.asResource("ilmenite_sand")),
+			"the beaches' ilmenite sand should be gone");
+
+		// the seams lie in the overworld's deepslate under any biome, a body in about every other cell
+		Spec s = Formation.ILMENITE.spec;
+		h.assertTrue(s.biomes == null && s.mode == Mode.HEIGHT && s.vMin >= -64 && s.vMax <= 0
+			&& Mineral.ILMENITE.hosts.contains(Host.DEEPSLATE), "ilmenite seams should lie in the deepslate under every "
+			+ "biome, between y -64 and 0, are at " + s.vMin + " to " + s.vMax + " under " + s.biomes);
+		int bodies = 0, cells = 0;
+		Body.Climate anywhere = (x, z) -> true;
+		for (int i = -5; i < 5; i++)
+			for (int k = -5; k < 5; k++, cells++)
+				if (Body.plan(Formation.ILMENITE, 0x5EED0F0AEL, i, 0, k, anywhere) != null)
+					bodies++;
+		h.assertTrue(bodies >= cells / 4, "ilmenite seams should be in about half the cells, are in " + bodies + " of "
+			+ cells);
+
+		// mined, its ore gives ilmenite to a flint pickaxe
+		BlockPos pos = new BlockPos(4, 2, 4);
+		Block ore = ModOres.ore(Mineral.ILMENITE, Host.DEEPSLATE);
+		h.setBlock(pos, ore);
+		List<ItemStack> drops = GT.breakWith(h, pos, FlintTools.PICKAXE.asStack());
+		h.assertTrue(drops.size() == 1 && drops.get(0).is(ilmenite),
+			"deepslate ilmenite ore should give a flint pickaxe ilmenite, gives " + drops);
+		// crushed, the ore (as Silk Touch takes it) gives ilmenite, ilmenite gives black sand, and the magnet rutile
+		record Step(String id, Item in, Item out) {}
+		for (Step step : List.of(new Step("crushing/ilmenite_ore", ore.asItem(), ilmenite),
+			new Step("crushing/black_sand_from_ilmenite", ilmenite, blackSand),
+			new Step("magnetization/black_sand", blackSand, rutile)))
+			h.assertTrue(recipes.byKey(McRemix.asResource(step.id())).map(r -> r.getIngredients().get(0)
+				.test(new ItemStack(step.in())) && outputs(r, level).stream().anyMatch(o -> o.is(step.out())))
+				.orElse(false), "mcremix:" + step.id() + " should turn " + step.in() + " into " + step.out());
 		h.succeed();
 	}
 }

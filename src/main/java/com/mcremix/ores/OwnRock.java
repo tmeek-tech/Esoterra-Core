@@ -41,13 +41,6 @@ enum OwnRock {
 		BlockState place(BlockState old) {
 			return hard(old) ? ModOres.KIMBERLITE.getDefaultState() : null;
 		}
-	},
-	/** Black sand, only where there was sand. */
-	ILMENITE_SAND {
-		@Override
-		BlockState place(BlockState old) {
-			return old.is(Blocks.SAND) ? ModOres.ILMENITE_SAND.getDefaultState() : null;
-		}
 	};
 
 	/** What this rock makes of a block in its body, or null to leave it. */

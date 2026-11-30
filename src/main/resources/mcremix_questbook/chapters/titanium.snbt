@@ -14,13 +14,13 @@
 				"219624AEE35DA726"
 			]
 			description: [
-				"Crush or mill basalt into black sand. Unlikely as it looks, that's where titanium starts."
+				"Titanium has to be dug for. Ilmenite lies in stacked black seams deep in the deepslate, from y -60 to -16, and nothing gives a seam away from above: cave for it, or dig."
 				""
-				"Crushed ilmenite from deep basalt and deepslate makes a lot more, and some beaches are streaked with it: wash that sand for black sand by the stack."
+				"Crush it into black sand. Unlikely as it looks, that's where titanium starts."
 			]
 			id: "374660BCC5E1AEFA"
 			rewards: [ ]
-			subtitle: "Crushed basalt"
+			subtitle: "Crushed ilmenite"
 			tasks: [
 				{
 					id: "436F44C28096F4BD"

@@ -7896,14 +7896,8 @@ def gen_titanium():
         'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [item('mcremix:titanium_block')],
         'result': item('mcremix:titanium_ingot', 9)})
 
-    # basalt crushed or milled fine is black sand, and Power Grid's electromagnet pulls its iron out, leaving rutile
-    for stone in ('basalt', 'polished_basalt', 'smooth_basalt'):
-        recipe(f'crushing/black_sand_from_{stone}', {
-            'type': 'create:crushing', 'ingredients': [item(f'minecraft:{stone}')], 'processingTime': 250,
-            'results': [item('mcremix:black_sand'), {'item': 'mcremix:black_sand', 'chance': 0.25}]})
-        recipe(f'milling/black_sand_from_{stone}', {
-            'type': 'create:milling', 'ingredients': [item(f'minecraft:{stone}')], 'processingTime': 250,
-            'results': [item('mcremix:black_sand')]})
+    # mined ilmenite crushed fine is black sand (gen_ores.py), and Power Grid's electromagnet pulls its iron out, leaving
+    # rutile. Basalt crushed or milled was black sand too until Taran's ask of 2026-11-30: titanium has to be mined
     recipe('magnetization/black_sand', {
         'type': 'powergrid:magnetization', 'ingredients': [item('mcremix:black_sand')],
         'results': [item('mcremix:rutile'), item('minecraft:iron_nugget', 2),
@@ -8000,8 +7994,8 @@ def titanium_lang():
         'block.mcremix.titanium_block': 'Block of Titanium',
         'block.mcremix.black_sand': 'Black Sand',
         'block.mcremix.black_sand.tooltip.summary': (
-            '_Basalt_ crushed fine: dark grains of iron ore with a little _rutile_ among them. Power Grid\'s '
-            '_electromagnet_ pulls the iron out and leaves the rutile.'),
+            '_Ilmenite_ crushed fine: dark grains of iron ore with _rutile_ among them. Power Grid\'s _electromagnet_ '
+            'pulls the iron out and leaves the rutile.'),
         'item.mcremix.rutile': 'Rutile',
         'item.mcremix.rutile.tooltip.summary': (
             "Titanium's ore, red-black crystals of _titanium dioxide_. Pressed with _coal coke_ and _pitch_ into "

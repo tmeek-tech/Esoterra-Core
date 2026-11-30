@@ -79,18 +79,16 @@ enum Formation {
 		.stack(3).size(22, 38, 16, 28, 1, 2).dip(55, 90).fill(0.8)),
 
 	// ------------------------------------------------------------------------------------------------- titanium
-	/** Ilmenite in stacked seams, as in a layered intrusion, deep in the deepslate. */
+	/**
+	 * Ilmenite in stacked seams, as in a layered intrusion, deep in the deepslate. Since Taran's ask of 2026-11-30
+	 * (titanium has to be mined) the overworld's only titanium: basalt no longer crushes into black sand, and the
+	 * beaches' ilmenite sand is gone.
+	 */
 	ILMENITE(new Spec(Shape.SEAMS, Pattern.SPECKS, Mineral.ILMENITE).cell(208).chance(0.45).y(-60, -16)
 		.size(18, 32, 0.6, 1.2, 14, 24).seams(2, 4, 3, 6).undulate(2).fill(0.7)),
 	/** The Wasteland's and the Galleries' ilmenite seams. */
 	ILMENITE_DEEP(new Spec(Shape.SEAMS, Pattern.SPECKS, Mineral.ILMENITE).cell(176).chance(0.7).y(-780, -500).stack(4)
 		.size(22, 38, 0.8, 1.5, 16, 28).seams(3, 5, 3, 6).undulate(3).fill(0.75)),
-	/**
-	 * Black sand: the waves' streaks of ilmenite sand on some beaches. A beach is too narrow for a body's centre to be
-	 * likely on one, so a body is planned anywhere and drawn only on the beach sand it reaches.
-	 */
-	ILMENITE_SAND(new Spec(Shape.BLANKET, Pattern.STREAKS, OwnRock.ILMENITE_SAND).cell(96).biomes("ilmenite_sand", 0.5, 0.5)
-		.columns().depth(0, 0).size(12, 24, 0.5, 1, 6, 12).fill(0.9)),
 
 	// ------------------------------------------------------------------------------------------ aluminium and salt
 	/** Bauxite: a blanket of laterite two to five blocks thick just under the ground of jungles and savannas. */
@@ -146,7 +144,7 @@ enum Formation {
 	/**
 	 * Stream tin: cassiterite pebbles worn out of the lodes and left in the sand and gravel a block or two under some
 	 * rivers, the first tin. A river is too narrow for a body's centre to be likely in one, so a body is planned anywhere
-	 * and drawn only under the river it reaches, as black beach sand is; as many as bog iron's, as it is dug as early.
+	 * and drawn only under the river it reaches; as many as bog iron's, as it is dug as early.
 	 * Only the sand and gravel take it: the rock under a river bed is left be.
 	 */
 	STREAM_TIN(new Spec(Shape.BLANKET, Pattern.SPECKS, Mineral.CASSITERITE).cell(64).biomes("stream_tin", 0.75, 0.75)
@@ -203,8 +201,6 @@ enum Formation {
 		STOCKWORK,
 		/** Branching sheets, as native copper grows. */
 		DENDRITIC,
-		/** Streaks across the body, as waves leave black sand. */
-		STREAKS,
 		/** All of it. */
 		SOLID,
 		/** Single crystals here and there, {@link Spec#fill} of it, more of them the deeper in the body. */
