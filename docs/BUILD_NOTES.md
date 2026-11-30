@@ -6302,3 +6302,59 @@ with FTB Quests; with 0.53.2 merged in, as the shared source and the jar in buil
 **Checked in game.** In a dev client: the cementation pack in an item frame between an iron ingot, coal coke and a clay
 ball and the blister steel it fires into, the bronze mix between a copper ingot, a tin ingot and a clay ball and a
 bronze ingot, both again in the hotbar, and the ten ore items and the PVC pipe in item frames.
+
+## 86. Smooth cones on the blast furnace and its stoves (0.53.6)
+
+Of 0.53.0's furnace and the rocket's nose, Taran said: "I don't like the staggered roof on the rocket or the blast
+furnace but what could it be instead?", then, of the ideas offered: "Can you make the cones on the rocket and blast
+furnace?" The rocket's thread does its nose; this does the furnace. "The staggered roof" was read as both the top
+section, a deck of plates over the throat stepping in to the hopper with Create's girders round it, and the stoves'
+domes, which stepped in three times.
+
+**How a cone is drawn.** Block model JSON draws boxes turned on one axis by at most 45 degrees, so a cone of boxes steps
+in. Forge 1.20.1 loads OBJ meshes (`"loader": "forge:obj"`, as Create loads its flywheel), which can slope, with no
+code of the mod's own. `tools/gen_obj.py`, written with the rocket's thread and committed by both byte for byte, turns
+a profile, (y, r) pairs from the foot up, about an upright axis into an eight-sided mesh: its flats face north,
+north-east and so on as the sections' octagons do, its shading is baked into its vertex colours with Forge's diffuse
+formula (`shade_quads: false`, so the game doesn't shade it again), its normals are averaged across gentle bends so a
+curve shades smoothly, and its texture is unrolled a flat at a time (FACET), one flat's drawing shown on every flat.
+`gen_blast_furnace.write_obj` puts several shapes into one OBJ, each with its own material and texture, and can lay
+one on its side (the ducts), turning its normals and baked shading with it. An item draws an OBJ copy without colours,
+lit by its normals as items are; the stove's item is a `forge:composite` of its box models and that copy.
+
+**Never turned.** A blockstate's y rotation turns an OBJ's faces and normals but not the shading baked into its
+colours, so a model turned a quarter would shade its east and west flats as its north and south ones. So no smooth
+model is turned: the top's shapes stand about the middle of the block that draws them and look the same whichever way
+the furnace faces, so one model serves every facing (`UNTURNED`), and the stove's cone, whose axis is a corner of the
+block that draws it, has a model for each facing with its axis at the corner that facing puts the stove's middle at
+(`STOVE_TOP_BLOCK`).
+
+**The top.** A cone from the stack ring's edge (19 pixels from the axis) up at 45 degrees to the charging hopper's neck
+(7 at 12 pixels up), and the hopper flaring out over it to its rim (8) at 16, so a chute or funnel still sits on its
+middle; looking in, its mouth shows the charging bell. Plated in three courses up its slant, each lit along its top and
+shadowed along its foot, and each flat a shade darker at its edges, as the rings' flats are. Four uptakes, five pixels
+across, rise out of the cone where its corners are to a flange and the bleeders' open mouths at 25 pixels, where
+unpiped gas burns (`BlastFurnaceSection.BLEEDERS` moved there). A round duct comes out of the middle of each side at a
+pipe's height, from inside the cone to a blind flange at the section's edge, where a pipe joins it: any side of the top
+still gives top gas, as before, but a pipe on the middle of a side now meets something. The deck, its plates and the
+girders are gone (the top's recipe keeps its girders). The rough shape follows: the cone in steps of two pixels, the
+hopper, the uptakes and the ducts.
+
+**The stoves.** A riveted band round the shell's top (14.75 pixels from the axis, 99 to 101 up), a cone from it at 45
+degrees to 4 at 111, the flue (2.5) and a lip round its dark mouth at 114.5, where the smoke comes out as before
+(`HotBlastStove.FLUE`). Plated in two courses. The rough shape follows in steps of two pixels.
+
+**Ponder.** The stove scene's top gas pipe leaves by the duct on the middle of the top's west side, where 0.53.0's left
+from its corner; the intro scene's last step points at a bleeder where it is now.
+
+**Tests.** No test changed: the furnace and its stoves work as in 0.53.5, and only their drawings and rough shapes
+moved. 637 of 637 plain, 644 of 644 with companions and 637 of 637 with FTB Quests (162 quests); with 0.53.2 merged in,
+as the shared source and the jar in builds hold both, 638, 645 and 638. Two runs stopped at start-up on Registrate's
+"Found unused register callbacks", the known dev-only flake, and passed when started again.
+
+**Checked in game.** In a dev client: a furnace with a stove beside it, from above and from the front, after and
+before (0.53.5's assets loaded into the same client); four stoves, one facing each way, their cones shaded alike; the
+items in the hotbar; JEI's Blast Furnace and Hot Blast Stove drawings; the Ponder intro, its last step pointing at the
+front uptake's bleeder with a chute on the hopper, and the stove scene, its gas pipe meeting the west duct. Not seen:
+the bleeder flames, placed by the numbers at the uptakes' new mouths, since the furnace has to be blown with its gas
+tank full for them.
