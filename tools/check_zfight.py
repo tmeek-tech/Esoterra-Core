@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Finds z-fighting in Minecraft Remix's models (0.57.x, Taran: "Can you find and fix any z fighting issues?"): two faces
+Finds z-fighting in Minecraft Remix's models (0.62.0, Taran: "Can you find and fix any z fighting issues?"): two faces
 drawn together that lie in one plane, face the same way and overlap, so the game draws both at the same depth and they
 flicker in stripes as the camera moves. Run from the repository root, once the mod has compiled (it reads vanilla's,
 Create's and Power Grid's models and textures out of Gradle's caches):
@@ -25,7 +25,10 @@ have the same depth at every pixel, so the one drawn second always wins and noth
 `stacked`, not as fights, unless both are translucent.
 
 Not covered (look at these by hand): quads made in code (block entity renderers, Flywheel visuals, baked models in
-src/main/java/com/mcremix/client), fluids drawn inside glass or tanks, and faces of two neighbouring blocks.
+src/main/java/com/mcremix/client), fluids drawn inside glass or tanks, faces of two neighbouring blocks, and the
+off-roader's quads (models/entity/offroader.json, each part in its own frame). A machine whose item model is drawn
+whole (the Bessemer converter, the arc furnace, the bellows, the crucible, the pressurizer, the coil winder, the
+rocket's sections) has its moving parts checked at rest that way.
 """
 import argparse
 import glob
@@ -91,7 +94,8 @@ class Sources:
         mc, create = props['minecraft_version'], props['create_version'].rstrip('+')
         self.jars = [j for j in (
             gradle_jar(f'neoformruntime/artifacts/minecraft_{mc}_client.jar', f'**/client-{mc}*.jar'),
-            gradle_jar(f'modules-2/files-2.1/com.simibubi.create/create-{mc}/{create}*/**/create-{mc}-{create}*-slim.jar'),
+            gradle_jar(f'modules-2/files-2.1/com.simibubi.create/create-{mc}/{create}*/**/'
+                       f'create-{mc}-{create}*-slim.jar'),
             gradle_jar('modules-2/files-2.1/maven.modrinth/power-grid/**/power-grid-*.jar'),
         ) if j is not None]
         self.jars += [zipfile.ZipFile(p) for p in extra_jars]

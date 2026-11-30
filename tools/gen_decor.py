@@ -397,8 +397,8 @@ def railing():
             apply = {'model': f'mcremix:block/{prefix}steel_railing_post'}
             if y:
                 apply['y'] = y
-            parts.append({'when': {'OR': [{**patina_when(stage), side: 'true'}, {**patina_when(stage), before: 'true'}]},
-                          'apply': apply})
+            either = [{**patina_when(stage), side: 'true'}, {**patina_when(stage), before: 'true'}]
+            parts.append({'when': {'OR': either}, 'apply': apply})
     states('steel_railing', {'multipart': parts})
     posts = [RAILING_POST, ((14, 0, 0), (16, 16, 2))]
     item_model('steel_railing', {'parent': 'minecraft:block/block', 'textures': {'rail': 'mcremix:block/steel_rail',
@@ -533,8 +533,8 @@ def creosote():
     parts = [{'when': {'axis': 'y'}, 'apply': {'model': 'mcremix:block/creosote_post'}},
              {'when': {'axis': 'z'}, 'apply': {'model': 'mcremix:block/creosote_post', 'x': 90}},
              {'when': {'axis': 'x'}, 'apply': {'model': 'mcremix:block/creosote_post', 'x': 90, 'y': 90}}]
-    # a stub only across the post's axis, as the block sets them: along it a stub would lie inside the post, its sides in
-    # the plane of the post's and flickering against them
+    # a stub only across the post's axis, as the block sets them: along it a stub would lie inside the post, its sides
+    # in the plane of the post's and flickering against them
     for side_, turn, across in (('up', {}, 'x|z'), ('down', {'x': 180}, 'x|z'), ('north', {'x': 90}, 'x|y'),
                                 ('east', {'x': 90, 'y': 90}, 'y|z'), ('south', {'x': 90, 'y': 180}, 'x|y'),
                                 ('west', {'x': 90, 'y': 270}, 'y|z')):

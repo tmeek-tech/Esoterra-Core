@@ -1235,9 +1235,9 @@ def fusion_heater():
         'up': face('#top', [0, 0, 16, 16], 'up'), 'down': face('#bottom', [0, 0, 16, 16], 'down')})
     base = {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout'}
     G.write_json(G.asset('models', 'block', 'fusion_heater.json'), {**base, 'textures': textures, 'elements': [cube()]})
-    # lit, the plasma and the slots glow over the casing, bright by day or night: the same box drawn again after it, so
-    # at every pixel the glow lies at exactly the casing's depth and, drawn second, always wins (as vanilla draws grass's
-    # tinted sides); a hair outside it, the two fought for the pixel and flickered from a few blocks off
+    # lit, the plasma and the slots glow over the casing, bright by day or night: the same box drawn again after it,
+    # so at every pixel the glow lies at exactly the casing's depth and, drawn second, always wins (as vanilla draws
+    # grass's tinted sides); a hair outside it, the two fought for the pixel and flickered from a few blocks off
     glow = element((0, 0, 0), (16, 16, 16), {
         **{d: face('#plasma', [0, 0, 16, 16], d) for d in ('north', 'south', 'east', 'west')},
         'up': face('#glow', [0, 0, 16, 16], 'up')}, light=True)

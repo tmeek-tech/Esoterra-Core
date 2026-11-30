@@ -6890,3 +6890,72 @@ of 676 with companions, 669 of 669 with FTB Quests, merged with 0.58.0), and in 
 shot alone from the same camera with 0.56.0's assets and with these, the hotbar's icons, three cracked pieces, and the
 still in Ponder's "Distilling in the glass lab" scene before and after. The lines land on the glass's edges in every
 piece, necks, arms and collars included. Pictures in `builds/screenshots/0.58.1`.
+
+## 93. Z-fighting found and fixed (0.62.0)
+
+Taran asked on 2026-11-30 at 15:05 UTC: "Can you find and fix any z fighting issues?" Z-fighting is two faces drawn in
+one plane, facing the same way and overlapping: the depth buffer can't tell which is nearer, so they flicker in stripes
+as the camera moves. A 24-bit depth buffer with Minecraft's near plane (0.05 blocks) tells apart faces 0.01 px apart
+only within about 16 blocks, 0.02 px within about 23, 0.05 px within about 36 and 0.1 px within about 50, so a "hair"
+offset of 0.01 or 0.02 px fights from a few blocks off. Faces with exactly the same corners are different: both get
+the same depth at every pixel, so the one drawn second always wins, as vanilla draws grass's tinted sides.
+
+**The checker** (`tools/check_zfight.py`, run from the repository root after the mod has compiled). It reads every block
+and item model of ours with everything it inherits (vanilla's, Create's and Power Grid's parents and textures, out of
+Gradle's caches), element rotations (rescale too), Forge's OBJ meshes and composite models, and every multipart
+blockstate, each part turned as the blockstate turns it (uvlock included), pairing parts whose `when`s can hold together.
+For each two faces of different elements in one plane, or under 0.1 px apart, facing the same way and overlapping, it
+samples the overlap: where a face's texel is cut out (alpha under 0.1), where both show the same colour, or where the
+point is inside another element's closed box (five or six faces), nothing can be seen to fight. What is left is a
+`fight` (one plane), `near` (under 0.02 px apart) or `far` (0.02 to 0.1 px apart, only far off). Pairs a parent model of
+Create's draws itself are listed apart (`--all`), as are stacked overlays. `--json` writes every finding. It exits 1 if
+any fight or near fight of ours is left. Quads made in code and the off-roader's own model are not covered: those were
+checked by hand (below).
+
+**What it found**: 490 fights and 36 near ones in 47 models and blockstates. Fixed, by generator:
+- Catwalks (`gen_decor.catwalk`): the edge band of each side lay in the grating's top and in its neighbour band's faces
+  at the corners. The north and south bands now stand 0.1 px proud of the grating, up and out, and the east and west
+  ones 0.05 px (`steel_catwalk_edge_side`), so at a corner no two of their faces share a plane. The inventory model's
+  grating sits inside its frame (1 to 15) rather than under it.
+- Catwalk stairs: the posts stand 0.1 px in from the block's side and the rails 0.1 px slimmer than the posts.
+- Railings: each side drew its own posts at both ends, so two sides overlapped at a corner. The rails now run 2 to 14,
+  and a square post (`steel_railing_post`) stands at each corner where either side meeting there has its railing,
+  drawn once (a multipart `OR`); the item shows both posts.
+- Creosote posts: the stubs' parts now say which axes they show for (only across the post), as the block sets them.
+- Brass clockwork (`gen_assets.clockwork_wheel`, `clock_bridge_model`): round the wheel's ring every other bar is 0.05 px
+  thinner each side, the hoop's two turns 0.45 and 0.4 px either side of its middle, and the clock bridges' rings 0.05
+  and 0.1 px slimmer than their plate, so where bars overlap at a corner they don't share a plane.
+- The expansion valve's handwheel (`gen_air_art.handwheel`): the turned bars 0.05 px thinner top and bottom.
+- The fusion heater's glow (`gen_rocket_looks.fusion_heater`): the same box as the casing, drawn after it (a stacked
+  overlay, same cullfaces) instead of 0.01 px out.
+- The blast furnace (`gen_blast_furnace`): the taphole's glow and the stove and tuyere peepholes 0.1 px proud (were
+  0.02); the Bessemer converter's trunnions end 0.1 px inside the stands' faces (they were flush with the east stand's
+  outer face at every tilt), the wind box's top is 10.9 (it was in the upright vessel's top), the intake 0.1 px proud
+  and the mouth's floor 0.1 px over the shoulder.
+- The arc furnace's glows (`gen_arc_furnace.glow_elements`) 0.1 px out (were 0.02).
+- The rocket (`gen_rocket_looks`): the fuel line is drawn 0.1 px lower, so its ends never lie in a band's foot or a
+  section's top and one section's still meets the next's (its texture is the same all along); each fin row starts at
+  the band's flat (24) or the body's (23) above the engine bay (`fin_near`), where its top and its edge had lain in
+  the band's top and the body's flats, and rows wholly inside the body are gone.
+- Lab glass (`gen_assets.glass_frames`, from 0.58.1): a box that isn't glass with a face of its own flush in a glass
+  face's plane, facing the same way (the separating funnel's ring round its stem, the coil's ends in the coil
+  condenser's top and bottom, the turned still one too), now has the glass cut away under it like a box standing on it.
+
+**By hand**, the parts drawn in code. A machine whose item model shows it whole (the Bessemer converter, the arc
+furnace, the bellows, the crucible, the pressurizer, the coil winder, the rocket's sections) has its moving parts
+checked at rest by the scan, and all came out clean. The steel condenser's renderer skips the pieces of its line that
+are laid as blocks (0.55.1), so they are not drawn twice. Fluids: `LabGlassRenderer` drew each pool's sides in the
+glass's own faces (the round flask, the cow receiver's flasks) and some tops in the glass's top when full; now every
+pool's sides are 0.1 px in (`INSET`) and its box tops out 0.1 px under the glass's top (the round flask's at 9.4,
+where it had reached 10 and poked out round the neck when full). The crucible's melt and the sand molds' metal face the
+other way from the walls round them, so they can't fight. The off-roader's model (`gen_car_model`) was scanned part by
+part the same way: the cowl's side box lay over the side casing in both its faces (138 square px, both sides of the
+car), so it now starts over the brass rail; the exhaust's underside is 0.1 px under the crossmembers' and the rear
+bumper's and its front end 0.1 px inside the crossmember it starts in; the steering box stands 0.1 px proud of the
+frame rail; the awning's hem tops out 0.1 px under the cloth.
+
+**Left as they are**: 329 overlaps Create draws itself in models we inherit or copy (the gearbox, mechanical arm,
+deployer, mixer, press and millstone items, the steam engine's gauge, the gantry carriage), which look the same in
+Create; 560 pairs 0.05 to 0.1 px apart on purpose, which can only flicker beyond about 35 to 50 blocks, where they are
+a pixel or less; a 0.6 square px overlap of the gasoline engine's hub on its rubber, left to the thread reworking that
+engine; and the off-roader's few overlaps that are inside other boxes.

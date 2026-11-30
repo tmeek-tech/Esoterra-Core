@@ -9363,16 +9363,17 @@ def glass_frames(elements, glass=('#glass',)):
     glassware to highlight its shape"). A face that names no UV shows the part of the texture its place on the block
     covers, so a small box's faces seldom reach the lines round the texture's edge, and a piece of glass showed almost
     no edges. Here the glass faces lying in each plane are taken together, less what other boxes cover, and cut into
-    pieces whose UVs are chosen edge by edge: a piece whose edge is an edge of the glass takes the texture's line
-    there, a piece whose edge runs on into more glass takes none, so every edge of the shape gets a line one pixel
-    wide, however big its face, and the seams between a piece's boxes get none.
+    pieces whose UVs are chosen edge by edge: a piece whose edge is an edge of the glass takes the texture's line there,
+    a piece whose edge runs on into more glass takes none, so every edge of the shape gets a line one pixel wide,
+    however big its face, and the seams between a piece's boxes get none.
 
-    Where a box stands on a face (the neck on a flask's shoulder), the face is cut away under it with no line round
-    the hole: the box's own sides draw the crease, once. So is it where a box that isn't glass has a face of its own
-    flush in the plane (the coil's end, the stand's ring round a stem), as two faces in one plane flicker. Where glass runs into other glass (the receiver's arms into
-    its hub), each draws the line where it goes in. What isn't glass (the stand's iron, the coil, a cork) covers glass
-    without lines of its own being drawn round it. Turned boxes are framed each on its own. The lines are white on
-    every side, unshaded, as a highlight is; each piece is a flat element with one face."""
+    Where a box stands on a face (the neck on a flask's shoulder), the face is cut away under it with no line round the
+    hole: the box's own sides draw the crease, once. So is it where a box that isn't glass has a face of its own flush
+    in the plane (the coil's end, the stand's ring round a stem), as two faces in one plane flicker. Where glass runs
+    into other glass (the receiver's arms into its hub), each draws the line where it goes in. What isn't glass (the
+    stand's iron, the coil, a cork) covers glass without lines of its own being drawn round it. Turned boxes are framed
+    each on its own. The lines are white on every side, unshaded, as a highlight is; each piece is a flat element with
+    one face."""
 
     def size(e):
         return math.prod(e['to'][n] - e['from'][n] for n in range(3))

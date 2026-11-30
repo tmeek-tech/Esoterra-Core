@@ -630,7 +630,7 @@ def tuyere_boxes(lit):
     lo, hi, eps = 2, 4, 0.1
 
     def peephole(frm, to, out_face, angle=0, origin=(c, c)):
-        """The peephole on a stock's outer face, low on it, 0.1 proud (closer and the two flicker from a few blocks off)."""
+        """The peephole on a stock's outer face, low on it, 0.1 proud (any closer and they flicker)."""
         x0, x1, z0, z1 = frm[0], to[0], frm[2], to[2]
         g = {'north': ((x0 + 0.5, lo, z0 - eps), (x1 - 0.5, hi, z0 - eps)),
              'south': ((x0 + 0.5, lo, z1 + eps), (x1 - 0.5, hi, z1 + eps)),
