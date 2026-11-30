@@ -6899,7 +6899,7 @@ behind?", at 14:44: "Also breaking glassware without silk touch should have it n
 "Add a bench block that holds glassware. It should have a base that's textured like andesite casing unless it's placed
 on top of another bench." Read together: the bench is the black retort rod every piece was drawn on, now a block of its
 own that glass goes into and is lifted out of. Built on main at 0.56.0 with 0.53.2 (abc583d), then merged with 0.58.0
-(83d7c005).
+(83d7c005) and 0.58.1 (f5bd24eb), whose white lines the glass models keep.
 
 **The lab bench** (`LabBenchBlock`). The rod up the back corner with a clamp, on a plate of Create's andesite casing
 (`base`) unless a bench is under it. A bench is an empty lab bench or lab glass standing in one, so stacked benches,
@@ -6938,7 +6938,8 @@ no glass.
 came out of the glass models into `models/block/lab_bench/`, one part per piece with its clamp at the piece's height
 (the separating funnel's ring with it), and the casing plate (`lab_bench/base`, Create's `andesite_casing`). Every
 piece's blockstate is now multipart: its glass as before, its bench part when `bench`, and the plate when `bench` and
-`base`; the coil condenser's part follows its shape. The bench item is the empty bench on its plate.
+`base`; the coil condenser's part follows its shape. The rod has no underside, standing either on the plate, whose
+underside would share its plane, or on the rod of the bench below. The bench item is the empty bench on its plate.
 
 **Text.** The Lab Bench's name and tooltip; the round flask's lab glass line (an empty hand lifts a piece whole; mined
 without Silk Touch it gives no glass) and the cow receiver's (a wrench turns it); a new Ponder scene, "Lab benches"
@@ -6966,7 +6967,8 @@ its water beside it and no glass. Changed: `LabCarryTests` takes pieces whole wi
 tube) or lifts them by hand (the still's flask mid-batch, the cow receiver, the coil condenser), and a drill now
 shatters a settling flask, leaving its 2 naphthalene loose; `GlassLabTests` turns the cow receiver with a wrench
 (`aCowReceiverTurnsByWrenchOrPulse`) and finds the bench's recipe. Before the merge, 673 of 673 plain, 680 of 680 with
-companions and 673 of 673 with FTB Quests (171 quests); merged with 0.58.0, MERGED_TOTALS.
+companions and 673 of 673 with FTB Quests (171 quests); merged with 0.58.0 and 0.58.1, 674 of 674 plain, 681 of 681 with
+companions and 674 of 674 with FTB Quests (174 quests).
 
 **Review.** One round, over the whole change, found one fault: a coil condenser clicked onto a bench's side faced away
 from the player, serving the block behind the bench, so standing one over a reflux flask in benches needed the rod's
@@ -6983,4 +6985,6 @@ aimed at a bench's middle went into it, and a glass column into the upper of two
 Lab Benches Ponder scene plays through with its four lines. Pictures in `builds/screenshots/0.59.0`.
 
 Known gaps: liquids in glass broken by a drill or an explosion are lost rather than spilled (a player's break and a
-crack spill them); the glass recipes keep their iron nugget, though the rod is now the bench's.
+crack spill them); the glass recipes keep their iron nugget, though the rod is now the bench's; seen from below, a
+bench's base shares the plane of the floor-level ends of glass in it (a column, a still head, the funnel's stem, a
+condenser, the hot tube's leg), so they can flicker there, which shows only over a block that isn't full.

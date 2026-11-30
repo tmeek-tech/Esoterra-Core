@@ -32,9 +32,6 @@
         },
         "up": {
           "texture": "#stand"
-        },
-        "down": {
-          "texture": "#stand"
         }
       }
     },

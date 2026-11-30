@@ -9257,8 +9257,9 @@ def lab_box(frm, to, tex, skip=()):
 
 def retort_rod(clamp_y=None, along='x', reach=10):
     """A lab bench's rod up its back (south-east) corner, and a clamp arm out from it toward the glass at clamp_y: along
-    the bench's south edge (x) or its east edge (z), as far in as reach."""
-    rod = [lab_box([13.5, 0, 13.5], [15, 16, 15], '#stand')]
+    the bench's south edge (x) or its east edge (z), as far in as reach. The rod has no bottom: it stands either on a
+    base, whose underside would share its plane, or on the rod of the bench below."""
+    rod = [lab_box([13.5, 0, 13.5], [15, 16, 15], '#stand', skip=('down',))]
     if clamp_y is None:
         return rod
     if along == 'x':
