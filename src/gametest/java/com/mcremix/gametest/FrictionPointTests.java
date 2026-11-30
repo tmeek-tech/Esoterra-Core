@@ -81,10 +81,9 @@ public class FrictionPointTests {
 		return h.getBlockEntity(rel) instanceof ShaftSupport.Holdable holdable && holdable.mcremix$wasHeld();
 	}
 
-	/** Whether the player was told above the hotbar that a part won't go there. */
-	static boolean toldUnheld(TestPlayer player) {
-		return player.actionBar.stream().anyMatch(m -> m.getContents() instanceof TranslatableContents t
-			&& t.getKey().startsWith("mcremix.friction_point.unheld"));
+	/** Whether nothing went up above the hotbar: a part that won't go says nothing (Taran asked for no pop-up). */
+	static boolean saidNothing(TestPlayer player) {
+		return player.actionBar.isEmpty();
 	}
 
 	static boolean isAir(GameTestHelper h, BlockPos rel) {
@@ -137,7 +136,7 @@ public class FrictionPointTests {
 		h.assertTrue(isAir(h, p(1, 2, 7)), "a copper shaft five blocks from its gearbox should be refused");
 		h.assertTrue(copperShafts.getCount() == 4,
 			"only the four copper shafts that went down should be used, " + (8 - copperShafts.getCount()) + " were");
-		h.assertTrue(toldUnheld(player), "the player should be told why the fifth shaft won't go");
+		h.assertTrue(saidNothing(player), "the fifth shaft should be refused without a pop-up, said " + player.actionBar);
 
 		// wood two, east
 		ItemStack birchShafts = new ItemStack(birch, 4);
@@ -542,7 +541,7 @@ public class FrictionPointTests {
 		GT.click(h, player, p(9, 2, 5), Direction.EAST, .5, cogs);
 		h.assertTrue(isAir(h, next), "a large cog that would clash should be refused even with a bracket in the offhand");
 		h.assertTrue(cogs.getCount() == 2 && player.getOffhandItem().getCount() == 2, "nothing should be used");
-		h.assertFalse(toldUnheld(player), "the player should not be told it needs holding, since that is not why");
+		h.assertTrue(saidNothing(player), "the cog should be refused without a pop-up, said " + player.actionBar);
 		h.succeed();
 	}
 

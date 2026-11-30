@@ -213,7 +213,7 @@ public class SteamEngineTests {
 		ItemStack shafts = AllBlocks.SHAFT.asStack(4);
 		GT.click(h, player, lone.east(), Direction.UP, 0, shafts);
 		h.assertTrue(h.getBlockState(spot).isAir(), "a shaft should not go where an engine turns one with nothing to hold it");
-		h.assertTrue(FrictionPointTests.toldUnheld(player), "the player should be told the shaft needs holding");
+		h.assertTrue(FrictionPointTests.saidNothing(player), "and say nothing, said " + player.actionBar);
 		GearboxTests.gearbox(h, spot.south(), KineticTests.part("copper_gearbox"), Axis.Y);
 		GT.click(h, player, lone.east(), Direction.UP, 0, shafts);
 		GT.assertIs(h, spot, AllBlocks.POWERED_SHAFT.get());

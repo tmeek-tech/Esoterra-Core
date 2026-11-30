@@ -13,9 +13,7 @@ import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import it.unimi.dsi.fastutil.longs.LongLinkedOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -124,7 +122,8 @@ public class ShaftSupport {
 
 	/**
 	 * A bare part placed by a player: placed into a bracket standing on its own, it takes that bracket; otherwise fit the
-	 * bracket in their offhand if there is one that can bolt, and refuse the part if nothing holds it. Item placement was refused before this already; this catches Create's placement helper
+	 * bracket in their offhand if there is one that can bolt, and refuse the part if nothing holds it, with no pop-up
+	 * (Taran asked for none). Item placement was refused before this already; this catches Create's placement helper
 	 * (extending a line by clicking its end), which places without asking whether the block can stand there. Forge
 	 * sends this for every block an item changes, so only a part put where there was room for one counts: one that only
 	 * changed, waxed with honeycomb or scraped with an axe, or that a wrench took out of its casing, is left be
@@ -152,20 +151,5 @@ public class ShaftSupport {
 			return;
 		}
 		event.setCanceled(true);
-		hint(player, state);
-	}
-
-	/** Tells a player above the hotbar why a part won't go there. */
-	public static void hint(@Nullable Player player, BlockState part) {
-		if (!(player instanceof ServerPlayer))
-			return;
-		// a bracket in hand that would not fit: it is the bracket that has nothing to bolt to
-		if (FrictionPoints.isBare(part) && Brackets.offhandBracket(player) != null) {
-			player.displayClientMessage(Component.translatable("mcremix.friction_point.offhand_unbolted"), true);
-			return;
-		}
-		int span = FrictionPoints.span(part);
-		player.displayClientMessage(span == 1 ? Component.translatable("mcremix.friction_point.unheld.1")
-			: Component.translatable("mcremix.friction_point.unheld", span), true);
 	}
 }
