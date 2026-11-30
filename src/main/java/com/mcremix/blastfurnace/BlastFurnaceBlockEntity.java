@@ -110,7 +110,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 
 	/** What it is doing, or why not. */
 	public enum Status {
-		WORKING, INCOMPLETE, UNLIT, NOTHING_TO_SMELT, NO_FLUX, NO_BLAST, HEARTH_FULL, SLAG_FULL, OUT_OF_COKE
+		WORKING, INCOMPLETE, UNLIT, NOTHING_TO_SMELT, NO_FLUX, NO_BLAST, HEARTH_FULL, SLAG_FULL, OUT_OF_COKE, NO_AIR
 	}
 
 	// ------------------------------------------------------------------------------------------------ what it holds
@@ -153,6 +153,10 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 	private FluidStack tapping = FluidStack.EMPTY;
 	private float streamBottom;
 	private boolean plugged;
+	/** Whether it went out by itself, its coke burnt, since it was last lit. */
+	private boolean wentOut;
+	/** The blast a client was last told it took, so a change in it is sent on. */
+	private float sentRate;
 	private int scanIn, slagIn, syncIn;
 	/** What comparators last read from it, so those on its hearth are told only when it changes. */
 	private int lastSignal;
@@ -160,10 +164,10 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 	@Nullable
 	private Furnace furnace;
 
-	private final LazyOptional<IItemHandler> charging = LazyOptional.of(Charging::new);
-	private final LazyOptional<IItemHandler> slagOut = LazyOptional.of(SlagOut::new);
-	private final LazyOptional<IFluidHandler> blastIn = LazyOptional.of(BlastIn::new);
-	private final LazyOptional<IFluidHandler> gasOut = LazyOptional.of(GasOut::new);
+	private LazyOptional<IItemHandler> charging = LazyOptional.of(Charging::new);
+	private LazyOptional<IItemHandler> slagOut = LazyOptional.of(SlagOut::new);
+	private LazyOptional<IFluidHandler> blastIn = LazyOptional.of(BlastIn::new);
+	private LazyOptional<IFluidHandler> gasOut = LazyOptional.of(GasOut::new);
 
 	public BlastFurnaceBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -376,8 +380,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 		}
 		if (--scanIn <= 0) {
 			scanIn = 10;
-			furnace = BlastFurnaceStack.of(level, hearth());
-			plugged = signalled();
+			rescan();
 		}
 		Status was = status;
 		boolean wasFlaring = flaring > 0;
@@ -386,7 +389,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 			flaring--;
 		tap();
 		letSlagOut();
-		if (status != was || wasFlaring != flaring > 0)
+		if (status != was || wasFlaring != flaring > 0 || Math.abs(blastRate - sentRate) >= 0.5f)
 			syncQueued = true;
 		int reading = signal();
 		if (reading != lastSignal) {
@@ -397,8 +400,43 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 		if (syncQueued && --syncIn <= 0) {
 			syncIn = 10;
 			syncQueued = false;
+			sentRate = blastRate;
 			sendData();
 		}
+	}
+
+	/**
+	 * Has it read itself up from its hearth again on its next tick: a section was set on or taken off, or a signal on
+	 * its hearth changed.
+	 */
+	public void rescanSoon() {
+		scanIn = 0;
+	}
+
+	/**
+	 * Reads the furnace up from its hearth again, and whether a signal plugs its taphole. Built differently, it gives
+	 * pipes, funnels and chutes new handles and tells those beside its top and bosh, so one on a section no longer joined
+	 * to the hearth stops taking from it, and one on a section joined again finds it.
+	 */
+	private void rescan() {
+		Furnace was = furnace;
+		furnace = BlastFurnaceStack.of(level, hearth());
+		plugged = signalled();
+		if (was == null || was.equals(furnace))
+			return;
+		charging.invalidate();
+		slagOut.invalidate();
+		blastIn.invalidate();
+		gasOut.invalidate();
+		charging = LazyOptional.of(Charging::new);
+		slagOut = LazyOptional.of(SlagOut::new);
+		blastIn = LazyOptional.of(BlastIn::new);
+		gasOut = LazyOptional.of(GasOut::new);
+		for (Furnace f : new Furnace[] { was, furnace })
+			for (Section section : new Section[] { f.bosh(), f.top() })
+				if (section != null)
+					for (BlockPos part : section.parts())
+						level.updateNeighborsAt(part, level.getBlockState(part).getBlock());
 	}
 
 	private void smelt() {
@@ -413,11 +451,13 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 			return;
 		}
 		if (!lit) {
-			status = Status.UNLIT;
+			// what put it out, until it is lit again: no air, or its coke burnt and none charged since
+			status = Moon.isAirless(level) ? Status.NO_AIR
+				: wentOut && cokeLeft <= 0 && coke() == 0 ? Status.OUT_OF_COKE : Status.UNLIT;
 			return;
 		}
 		if (Moon.isAirless(level)) {
-			goOut();
+			goOut(Status.NO_AIR);
 			return;
 		}
 		if (smelting.isEmpty() && !start())
@@ -442,7 +482,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 		}
 		if (cokeLeft <= 0) {
 			if (take(ORE_SLOTS, ORE_SLOTS + FUEL_SLOTS, 1) == 0) {
-				goOut();
+				goOut(Status.OUT_OF_COKE);
 				return;
 			}
 			cokeLeft += COKE_BLAST;
@@ -556,7 +596,8 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 	public Component light() {
 		if (level == null || level.isClientSide)
 			return null;
-		Furnace f = furnace = BlastFurnaceStack.of(level, hearth());
+		rescan();
+		Furnace f = furnace;
 		if (!f.complete())
 			return Component.translatable(f.problem().key());
 		if (Moon.isAirless(level))
@@ -578,9 +619,10 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 	}
 
 	/** Its coke has run out, or its air: it has to be lit again. */
-	private void goOut() {
+	private void goOut(Status why) {
 		setLit(false);
-		status = Status.OUT_OF_COKE;
+		wentOut = true;
+		status = why;
 		level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 0.8f);
 		smoke();
 	}
@@ -595,6 +637,8 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 
 	private void setLit(boolean on) {
 		lit = on;
+		if (on)
+			wentOut = false;
 		syncQueued = true;
 		setChanged();
 		Furnace f = furnace();

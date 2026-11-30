@@ -55,12 +55,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComparatorBlock;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
@@ -235,6 +237,21 @@ public class BlastFurnaceTests {
 		}
 	}
 
+	/**
+	 * Copies the blocks in the box from {@code from}, {@code size} big, to {@code to}, mirrored, as a schematic printed
+	 * mirrored sets them down.
+	 */
+	static void copyMirrored(GameTestHelper h, BlockPos from, BlockPos size, BlockPos to, Mirror mirror) {
+		for (int x = 0; x < size.getX(); x++)
+			for (int y = 0; y < size.getY(); y++)
+				for (int z = 0; z < size.getZ(); z++) {
+					BlockState state = h.getBlockState(from.offset(x, y, z));
+					int mx = mirror == Mirror.FRONT_BACK ? size.getX() - 1 - x : x;
+					int mz = mirror == Mirror.LEFT_RIGHT ? size.getZ() - 1 - z : z;
+					h.setBlock(to.offset(mx, y, mz), state.mirror(mirror));
+				}
+	}
+
 	static BessemerConverterBlockEntity converter(GameTestHelper h, BlockPos at, Direction facing) {
 		h.setBlock(at, ModBlastFurnace.CONVERTER.getDefaultState().setValue(BessemerConverterBlock.FACING, facing));
 		return (BessemerConverterBlockEntity) h.getBlockEntity(at);
@@ -348,6 +365,74 @@ public class BlastFurnaceTests {
 	}
 
 	/**
+	 * Printed mirrored from a schematic, a section or a stove is set down whole, faced the mirrored way, and still breaks
+	 * whole: mirrored east to west, a hearth facing east faces west; mirrored north to south it still faces east, its
+	 * sides swapped.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aMirroredSchematicSetsSectionsAndStovesDownWhole(GameTestHelper h) {
+		Direction east = Direction.EAST;
+		BlockPos hearthSize = new BlockPos(3, 2, 3), stoveSize = new BlockPos(2, HotBlastStove.HEIGHT, 2);
+		Mirror[] mirrors = { Mirror.FRONT_BACK, Mirror.LEFT_RIGHT };
+		for (int i = 0; i < 2; i++) {
+			BlockPos hearthFrom = p(0, 2, 1 + 5 * i), hearthTo = p(4, 2, 1 + 5 * i);
+			section(h, Kind.HEARTH, hearthFrom, east);
+			copyMirrored(h, hearthFrom, hearthSize, hearthTo, mirrors[i]);
+			assertWhole(h, Kind.HEARTH, hearthTo, mirrors[i].mirror(east));
+			h.assertTrue(BlastFurnaceBlockEntity.coreOf(h.getLevel(), h.absolutePos(hearthTo)) != null,
+				"the mirrored hearth should have its core " + mirrors[i]);
+			BlockPos stoveFrom = p(9, 2, 1 + 5 * i), stoveTo = p(12, 2, 1 + 5 * i);
+			stove(h, stoveFrom, east);
+			copyMirrored(h, stoveFrom, stoveSize, stoveTo, mirrors[i]);
+			assertStove(h, stoveTo, mirrors[i].mirror(east));
+		}
+		// one mirrored hearth broken anywhere goes whole
+		h.getLevel().destroyBlock(h.absolutePos(p(4, 2, 1)), false);
+		h.runAfterDelay(1, () -> {
+			assertGone(h, Kind.HEARTH, p(4, 2, 1));
+			assertWhole(h, Kind.HEARTH, p(4, 2, 6), east);
+			h.succeed();
+		});
+	}
+
+	/**
+	 * Taken apart, a furnace lets go of what is piped to it and goes out at once: a chute or pipe on a top that is no
+	 * longer on its hearth stops taking from it and finds nothing there. With its ring put back, the top is the
+	 * furnace's again.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aFurnaceTakenApartLetsGoOfWhatIsPipedToIt(GameTestHelper h) {
+		BlockPos origin = p(5, 2, 5), top = topOf(origin, 1), side = origin.offset(0, 4, 1);
+		BlastFurnaceBlockEntity core = furnace(h, origin, 1);
+		charge(h, origin, 1, burden(2, 2, 2));
+		h.assertTrue(core.light() == null, "it should light");
+		LazyOptional<IItemHandler> chute = h.getBlockEntity(top).getCapability(ForgeCapabilities.ITEM_HANDLER,
+			Direction.UP);
+		LazyOptional<IFluidHandler> pipe = h.getBlockEntity(side).getCapability(ForgeCapabilities.FLUID_HANDLER,
+			Direction.WEST);
+		h.assertTrue(chute.isPresent() && pipe.isPresent(), "its top should take ore and give top gas");
+		h.getLevel().destroyBlock(h.absolutePos(origin.offset(1, 3, 1)), false);
+		h.startSequence()
+			.thenExecuteAfter(1, () -> {
+				h.assertFalse(chute.isPresent() || pipe.isPresent(),
+					"a chute and a pipe on its top should let go once its ring is gone");
+				h.assertFalse(h.getBlockEntity(top).getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP)
+					.isPresent() || h.getBlockEntity(side).getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.WEST)
+						.isPresent(), "and find nothing there");
+				h.assertTrue(!core.isLit() && core.status() == Status.INCOMPLETE,
+					"taken apart it should go out at once: " + core.status());
+				section(h, Kind.STACK, origin.above(3), Direction.NORTH);
+			})
+			.thenExecuteAfter(1, () -> {
+				h.assertTrue(h.getBlockEntity(top).getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).isPresent()
+					&& h.getBlockEntity(side).getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.WEST).isPresent()
+					&& core.status() == Status.UNLIT, "with its ring back the top should be the furnace's again: "
+						+ core.status());
+			})
+			.thenSucceed();
+	}
+
+	/**
 	 * A hearth broken spills what the furnace held: its burden and its slag drop, and its pig iron runs out where it
 	 * stood and sets as rough pig iron, all of it. The bosh on it stays.
 	 */
@@ -453,6 +538,16 @@ public class BlastFurnaceTests {
 		GT.click(h, player, lone.offset(1, 0, 2), Direction.SOUTH, .5, new ItemStack(Items.FLINT_AND_STEEL));
 		h.assertTrue(said(player).contains("[mcremix.blast_furnace.no_hearth]"),
 			"and so should flint and steel on it: " + said(player));
+		// a top on the ground says so to ore, and lets a block be built against it
+		BlockPos loneTop = p(6, 2, 10);
+		section(h, Kind.TOP, loneTop, north);
+		player.actionBar.clear();
+		GT.click(h, player, loneTop.offset(1, 0, 2), Direction.SOUTH, .5, new ItemStack(Items.STONE_BRICKS));
+		h.assertTrue(h.getBlockState(loneTop.offset(1, 0, 3)).is(Blocks.STONE_BRICKS) && player.actionBar.isEmpty(),
+			"stone bricks should be built against a top on the ground: " + said(player));
+		GT.click(h, player, loneTop.offset(1, 0, 2), Direction.SOUTH, .5, new ItemStack(Items.RAW_IRON));
+		h.assertTrue(said(player).contains("[mcremix.blast_furnace.no_hearth]"),
+			"ore on it should be told there's no hearth: " + said(player));
 		h.succeed();
 	}
 
@@ -613,14 +708,23 @@ public class BlastFurnaceTests {
 			h.assertTrue(furnace.status() == Status.WORKING && Math.abs(furnace.blastRate() - 16) < 1e-3,
 				"at 256 RPM it should blow in 16 mB a tick: " + furnace.status() + " at " + furnace.blastRate());
 		});
-		h.succeedWhen(() -> {
-			h.assertTrue(!furnace.isLit() && furnace.status() == Status.OUT_OF_COKE, "waiting for it to go out: "
-				+ furnace.status());
-			h.assertTrue(furnace.iron().getAmount() == 180, "one coke should smelt two ores, not "
-				+ furnace.iron().getAmount() / 90f);
-			h.assertFalse(h.getBlockState(origin.offset(1, 1, 1)).getValue(BlastFurnaceSectionBlock.LIT),
-				"its glow should go out with it");
-		});
+		h.startSequence()
+			.thenWaitUntil(() -> {
+				h.assertTrue(!furnace.isLit() && furnace.status() == Status.OUT_OF_COKE, "waiting for it to go out: "
+					+ furnace.status());
+				h.assertTrue(furnace.iron().getAmount() == 180, "one coke should smelt two ores, not "
+					+ furnace.iron().getAmount() / 90f);
+				h.assertFalse(h.getBlockState(origin.offset(1, 1, 1)).getValue(BlastFurnaceSectionBlock.LIT),
+					"its glow should go out with it");
+			})
+			.thenExecuteAfter(20, () -> {
+				h.assertTrue(furnace.status() == Status.OUT_OF_COKE, "it should go on saying it ran out of coke: "
+					+ furnace.status());
+				charge(h, origin, 1, ModItems.COAL_COKE.asStack());
+			})
+			.thenExecuteAfter(1, () -> h.assertTrue(furnace.status() == Status.UNLIT,
+				"with coke charged it should want lighting: " + furnace.status()))
+			.thenSucceed();
 	}
 
 	/**
@@ -709,6 +813,30 @@ public class BlastFurnaceTests {
 					"a pig iron ingot should break out of the mold: " + depotItems.getStackInSlot(0));
 			})
 			.thenExecute(() -> h.assertTrue(cast.iron().getAmount() == 270, "with no mold left it should wait"))
+			.thenSucceed();
+	}
+
+	/** A signal put on a hearth while its taphole runs plugs it on the next tick. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void aSignalPlugsARunningTapholeAtOnce(GameTestHelper h) {
+		BlockPos origin = p(6, 2, 6), redstone = origin.offset(3, 0, 1);
+		BlastFurnaceBlockEntity core = hearth(h, origin);
+		hold(core, 360, 0);
+		BessemerConverterBlockEntity converter = converter(h, runner(origin), Direction.NORTH);
+		int[] held = { 0 };
+		h.startSequence()
+			.thenExecuteAfter(3, () -> {
+				h.assertTrue(!core.tapping().isEmpty(), "it should be running into the converter");
+				h.setBlock(redstone, Blocks.REDSTONE_BLOCK);
+			})
+			.thenExecuteAfter(1, () -> {
+				held[0] = core.iron().getAmount();
+				h.assertTrue(core.tapping().isEmpty() && held[0] > 0, "the signal should plug it on the next tick, "
+					+ held[0] + " mB left");
+			})
+			.thenExecuteAfter(10, () -> h.assertTrue(core.iron().getAmount() == held[0]
+				&& converter.pig() == 360 - held[0], "and it should stay plugged: " + core.iron().getAmount() + " mB, "
+					+ "was " + held[0]))
 			.thenSucceed();
 	}
 
@@ -1035,6 +1163,8 @@ public class BlastFurnaceTests {
 		BlastFurnaceSectionBlock.build(moon, Kind.TOP, at.above(4), north);
 		BlastFurnaceBlockEntity core = (BlastFurnaceBlockEntity) moon.getBlockEntity(at.offset(1, 1, 1));
 		Component why = core.light();
+		core.tick();
+		Status status = core.status();
 		BlockPos stoveAt = at.offset(4, 0, 0);
 		BlockPos stoveCore = ModBlastFurnace.STOVE.get().build(moon, stoveAt, north);
 		HotBlastStoveBlockEntity stove = (HotBlastStoveBlockEntity) moon.getBlockEntity(stoveCore);
@@ -1044,6 +1174,7 @@ public class BlastFurnaceTests {
 		MoonTests.leave(moon, at, at.above(2), at.above(3), at.above(4), stoveCore);
 		h.assertTrue(why != null && Keys.of(why).equals("[mcremix.blast_furnace.no_air]") && !core.isLit(),
 			"a furnace on the moon should stay out for want of air: " + (why == null ? "it lit" : Keys.of(why)));
+		h.assertTrue(status == Status.NO_AIR, "and its goggles should say so: " + status);
 		h.assertTrue(stoveWhy != null && Keys.of(stoveWhy).equals("[mcremix.blast_furnace.no_air]"),
 			"so should a stove: " + (stoveWhy == null ? "it lit" : Keys.of(stoveWhy)));
 		h.succeed();

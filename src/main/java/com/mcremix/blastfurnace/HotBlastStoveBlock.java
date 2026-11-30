@@ -281,10 +281,18 @@ public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockE
 		return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
 	}
 
+	/**
+	 * Mirrored, as a schematic or a structure can be, a stove is the same stove faced the mirrored way: each part takes
+	 * the place of the one beside it across its middle, so its parts still make one whole.
+	 */
 	@Override
 	@SuppressWarnings("deprecation")
 	public BlockState mirror(BlockState state, Mirror mirror) {
-		return state.rotate(mirror.getRotation(state.getValue(FACING)));
+		if (mirror == Mirror.NONE)
+			return state;
+		BlockPos local = HotBlastStove.local(part(state));
+		return state.setValue(FACING, mirror.mirror(state.getValue(FACING)))
+			.setValue(PART, HotBlastStove.part(1 - local.getX(), local.getY(), local.getZ()));
 	}
 
 	@Override

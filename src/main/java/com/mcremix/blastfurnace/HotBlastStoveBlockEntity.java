@@ -212,6 +212,7 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity implements IHaveG
 			return;
 		}
 		int wasBurnt = burnt, wasBlown = blown;
+		float wasBricks = bricks;
 		takeFans();
 		burn();
 		// bricks lose heat to the air about them, the hotter the faster
@@ -225,7 +226,9 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity implements IHaveG
 			for (BlockPos part : HotBlastStove.parts(origin(), facing()))
 				level.updateNeighbourForOutputSignal(part, getBlockState().getBlock());
 		}
-		setChanged();
+		// its tanks and its flame say so themselves when they change
+		if (bricks != wasBricks)
+			setChanged();
 		if (--syncIn <= 0 && (syncQueued || level.getGameTime() % 40 == 0)) {
 			syncIn = 10;
 			syncQueued = false;

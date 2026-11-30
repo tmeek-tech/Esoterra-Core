@@ -237,6 +237,22 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		});
 	}
 
+	/**
+	 * A section set on or taken off next to it, or a signal changing beside its hearth, has the furnace read itself over
+	 * on its next tick rather than at its next look.
+	 */
+	@Override
+	@SuppressWarnings("deprecation")
+	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from,
+		boolean moving) {
+		super.neighborChanged(state, level, pos, block, from, moving);
+		if (level.isClientSide)
+			return;
+		BlastFurnaceBlockEntity core = BlastFurnaceBlockEntity.coreOf(level, pos);
+		if (core != null)
+			core.rescanSoon();
+	}
+
 	// ------------------------------------------------------------------------------------------------ hands
 
 	/**
@@ -250,7 +266,9 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		ItemStack held = player.getItemInHand(hand);
 		BlastFurnaceBlockEntity core = BlastFurnaceBlockEntity.coreOf(level, pos);
 		if (core == null) {
-			if (held.is(ModTags.Items.FURNACE_LIGHTERS) || kind == Kind.TOP) {
+			// a lighter, or at a top what it would smelt, is told there is no furnace; anything else goes on to be used
+			if (held.is(ModTags.Items.FURNACE_LIGHTERS) || kind == Kind.TOP && (BlastFurnaceBlockEntity.isOre(level, held)
+				|| BlastFurnaceBlockEntity.isFuel(held) || BlastFurnaceBlockEntity.isFlux(held))) {
 				if (!level.isClientSide)
 					player.displayClientMessage(Component.translatable("mcremix.blast_furnace.no_hearth"), true);
 				return InteractionResult.sidedSuccess(level.isClientSide);
@@ -342,10 +360,18 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
 	}
 
+	/**
+	 * Mirrored, as a schematic or a structure can be, a section is the same section faced the mirrored way: each part
+	 * takes the place of the one across its middle column from it, so its parts still make one whole.
+	 */
 	@Override
 	@SuppressWarnings("deprecation")
 	public BlockState mirror(BlockState state, Mirror mirror) {
-		return state.rotate(mirror.getRotation(state.getValue(FACING)));
+		if (mirror == Mirror.NONE)
+			return state;
+		BlockPos local = BlastFurnaceSection.local(part(state));
+		return state.setValue(FACING, mirror.mirror(state.getValue(FACING)))
+			.setValue(PART, BlastFurnaceSection.part(2 - local.getX(), local.getY(), local.getZ()));
 	}
 
 	@Override

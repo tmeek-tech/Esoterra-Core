@@ -1083,6 +1083,7 @@ def lang():
         'mcremix.goggles.blast_furnace.hearth_full': 'Hearth full: tap it',
         'mcremix.goggles.blast_furnace.slag_full': 'Full of slag: let it out of the notch',
         'mcremix.goggles.blast_furnace.out_of_coke': 'Out of coke: it went out',
+        'mcremix.goggles.blast_furnace.no_air': 'No air: nothing burns here',
         'mcremix.goggles.hot_blast_stove.bricks': 'Checker bricks: %s °C',
         'mcremix.goggles.hot_blast_stove.burning': 'Burning %s, %s mB a tick',
         'mcremix.goggles.hot_blast_stove.hottest': 'Lit, at its hottest',
