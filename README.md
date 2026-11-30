@@ -468,9 +468,10 @@ Hot, purple at Searing, blue at Blazing. So does a **Block of Titanium**, in a F
 heater, a burner, lava or molten metal on any side): it turns **Gold-Tinted**, **Purple-Tinted** and **Blue-Tinted**
 a stage at a time, as deep as the hottest thing touching it, and keeps it until acid strips it.
 
-**Making titanium.** Titanium has to be mined: **ilmenite**, from seams deep in the deepslate, crushes into **black
-sand**, and Power Grid's electromagnet pulls the iron out of it, leaving **rutile**. Salt water in a heated basin with
-nothing working it boils down to **salt**; melted in a crucible, an Electrolyser splits it into **molten sodium** and
+**Making titanium.** Titanium has to be mined: **ilmenite**, from seams low in Exploration Remix's Basalt Galleries
+(y -689 and down; deep in the deepslate in a world without them), crushes into **black sand**, and Power Grid's
+electromagnet pulls the iron out of it, leaving **rutile**. Salt water in a heated basin with nothing working it boils
+down to **salt**; melted in a crucible, an Electrolyser splits it into **molten sodium** and
 chlorine (sodium meeting water goes off with a bang and a burst of fire). Rutile and coal coke pressed with pitch make
 **Rutile Briquettes**, and chlorine run over one in a Steel Furnace at Blazing gives **titanium tetrachloride**, which
 fumes into white smoke and acid mist if it escapes. Stirred with molten sodium in a steel vat it leaves **titanium
@@ -526,8 +527,10 @@ beside vanilla's.
 stacked square on the one under it: a **Launch Pad** (formed from steel casing round andesite bars), a **Rocket
 Engine** standing on its fins, **Rocket Kerosene Tanks** and **Rocket Oxygen Tanks** (liquid oxygen is liquefied from
 the air column's oxygen, as liquid air is), a **Rocket Cargo Hold** that holds a double chest, and a **Rocket Nose**
-with three seats in its cabin under a smooth titanium cone. Pipes into the pad fill the tanks, the lowest first, and
-about two oxygen tanks burn with each kerosene tank. **Rocket Hydrogen Tanks** take liquid hydrogen instead
+with three seats in its cabin under a smooth titanium cone. Each section but the pad comes off a wall of Mechanical
+Crafters seven wide, laid out as a side view of it: the decoupler three rows tall, the tanks and the hold five, the
+engine seven and the nose nine. Pipes into the pad fill the tanks, the lowest first, and about two oxygen tanks burn
+with each kerosene tank. **Rocket Hydrogen Tanks** take liquid hydrogen instead
 (electrolysis hydrogen squeezed, then liquefied with liquid nitrogen to chill it): light for its push but bulky, and
 it boils off while it waits, 4 mB a second a tank. A **Rocket Decoupler** between one stage's tanks and the next
 stage's engine splits the rocket into stages: the bottom one burns first and, run dry, drops away for good as the next

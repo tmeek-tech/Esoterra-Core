@@ -54,7 +54,7 @@ public final class OreBodies {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		for (Formation formation : Formation.DRAW_ORDER) {
 			Spec s = formation.spec;
-			if (s.mode == Mode.HEIGHT && (s.vMax + 64 < minY || s.vMin - 64 > maxY))
+			if (!drawnIn(s, minY, maxY))
 				continue;
 			int i0 = Math.floorDiv(x0 - formation.reach, s.cell), i1 = Math.floorDiv(x0 + 15 + formation.reach, s.cell);
 			int k0 = Math.floorDiv(z0 - formation.reach, s.cell), k1 = Math.floorDiv(z0 + 15 + formation.reach, s.cell);
@@ -69,6 +69,17 @@ public final class OreBodies {
 		}
 		pyrite(level, access, seed, chunk, pos, minY, maxY);
 		sections(level, access, seed, x0, z0, pos);
+	}
+
+	/**
+	 * Whether a formation is drawn in a world from {@code minY} to {@code maxY}: not where its heights lie outside it, and
+	 * not where the world goes deeper than a stand-in's {@link Spec#bottomAbove} (the deepslate's ilmenite seams, which
+	 * a world reaching Exploration Remix's Basalt Galleries has no place for).
+	 */
+	static boolean drawnIn(Spec s, int minY, int maxY) {
+		if (minY <= s.bottomAbove)
+			return false;
+		return s.mode != Mode.HEIGHT || s.vMax + 64 >= minY && s.vMin - 64 <= maxY;
 	}
 
 	/** The body planned in a cell, from the cache or planned now. */
@@ -132,10 +143,12 @@ public final class OreBodies {
 	/**
 	 * The highest a body set by height comes over ground whose top block is at {@code top}: its own top, or for a body
 	 * that stops under the ground (Taran's card: no hints), that many blocks under it, so a kimberlite pipe's top, a
-	 * marble lens or a coal seam never lies open on flat ground.
+	 * marble lens or a coal seam never lies open on flat ground; and never over its formation's ceiling (the Basalt
+	 * Galleries' ilmenite, in their bottom two thirds alone).
 	 */
 	static int highest(Body body, int top) {
-		return body.spec.below > 0 ? Math.min(body.maxV, top - body.spec.below) : body.maxV;
+		int highest = body.spec.below > 0 ? Math.min(body.maxV, top - body.spec.below) : body.maxV;
+		return Math.min(highest, body.spec.ceiling);
 	}
 
 	/** Fool's gold, a few small clusters of cubes in every chunk's rock. */

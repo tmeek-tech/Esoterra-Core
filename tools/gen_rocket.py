@@ -469,33 +469,54 @@ def recipes():
             'type': 'mcremix:pressurizing', 'heat': 'cold', 'min_speed': 256, 'processingTime': 10,
             'ingredients': [fluid(gas, 100)], 'results': [fluid(f'hot_compressed_{gas}', 100)]})
 
-    # the rocket's sections but the pad (formed from its blocks since 0.70.0), each built on the mechanical crafter: the
-    # engine a titanium chamber and pumps over a steel bell between its fins, the tanks plated round a fluid tank, the
-    # hold plated round two chests, the nose a titanium cone over a cabin of three seats with its windows, circuit and
-    # screen (the countdown and the sums are the nose's). No copper (Taran, 0.47.1): titanium in its place.
+    # the rocket's sections but the pad (formed from its blocks since 0.70.0), each built on the mechanical crafter. No
+    # copper (Taran, 0.47.1): titanium in its place.
     crafted = lambda name, pattern, key: G.recipe(f'mechanical_crafting/{name}', {
         'type': 'create:mechanical_crafting', 'acceptMirrored': True, 'key': key, 'pattern': pattern,
         'result': item(name)})
     plates = lambda metal: {'tag': f'forge:plates/{metal}'}
-    crafted('rocket_engine', ['  S  ', ' TPT ', 'TTPTT', ' TET ', 'T E T'],
-            {'S': item('spark_plug'), 'P': item('create:mechanical_pump'), 'T': plates('titanium'),
-             'E': plates('steel')})
-    crafted('rocket_kerosene_tank', ['BTB', 'TFT', 'BTB'],
-            {'B': plates('brass'), 'T': plates('titanium'), 'F': item('create:fluid_tank')})
-    crafted('rocket_oxygen_tank', ['BAB', 'ATA', 'BAB'],
-            {'B': plates('brass'), 'A': plates('aluminium'), 'T': item('aluminium_fluid_tank')})
-    # liquid hydrogen's tank an aluminium one quilted in wool; the decoupler a titanium ring bolted in brass, pistons
-    # to push the stages apart and a precision mechanism to time it (0.54.0)
-    crafted('rocket_hydrogen_tank', ['WAW', 'ATA', 'WAW'],
-            {'W': {'tag': 'minecraft:wool'}, 'A': plates('aluminium'), 'T': item('aluminium_fluid_tank')})
-    crafted('rocket_decoupler', ['BTB', 'PMP', 'BTB'],
-            {'B': plates('brass'), 'T': plates('titanium'), 'P': item('minecraft:piston'),
+    # Since 0.71.2 (Taran: "Can you make bigger recipes for rocket parts using the mechanical crafter?") each section's
+    # recipe is a side view of it, seven crafters wide and as tall as the section is (three rows a block, near enough):
+    # the decoupler three, the tanks and the hold five, the engine seven, the nose nine. Each is drawn in its section's
+    # own skin, the hull 0.63.0 had built round its item (titanium plating, steel or aluminium casing, wool), between
+    # the brass bands its joints wear, round what works inside it. Blanks only at the edges, as Create's own crafter
+    # recipes have, so an array never needs a crafter covered in its middle.
+    plating, steel_casing = item('titanium_plating'), item('steel_casing')
+    band = ' BBBBB '
+    # the engine: kerosene through steel and liquid oxygen through aluminium (steel cracks in the cold), each to its
+    # own pump, either side of the spark plug that lights the titanium chamber; the steel bell flares out under it
+    # between fins of titanium plating, all hung in a steel-cased frame
+    crafted('rocket_engine', [band, 'KIPSpiK', 'KKtttKK', 'TKKtKKT', 'TKEEEKT', 'TEEEEET', 'TEE EET'],
+            {'B': plates('brass'), 'K': steel_casing, 'I': item('steel_fluid_pipe'),
+             'P': item('steel_mechanical_pump'), 'S': item('spark_plug'), 'p': item('aluminium_mechanical_pump'),
+             'i': item('aluminium_fluid_pipe'), 't': plates('titanium'), 'T': plating, 'E': plates('steel')})
+    # the tanks: a skin round three fluid tanks, a pipe out the bottom band to feed the engine. Kerosene's in
+    # titanium with steel tanks and pipe; liquid oxygen's in aluminium casing, aluminium inside too, as the cold wants
+    crafted('rocket_kerosene_tank', [band, 'TTTTTTT', 'TTFFFTT', 'TTTTTTT', ' BBIBB '],
+            {'B': plates('brass'), 'T': plating, 'F': item('steel_fluid_tank'), 'I': item('steel_fluid_pipe')})
+    crafted('rocket_oxygen_tank', [band, 'AAAAAAA', 'AAFFFAA', 'AAAAAAA', ' BBIBB '],
+            {'B': plates('brass'), 'A': item('aluminium_casing'), 'F': item('aluminium_fluid_tank'),
+             'I': item('aluminium_fluid_pipe')})
+    # liquid hydrogen's tank aluminium quilted in wool (0.54.0): blankets round an aluminium wall and its tanks
+    crafted('rocket_hydrogen_tank', [band, 'WWWWWWW', 'WAFFFAW', 'WWWWWWW', ' BBIBB '],
+            {'B': plates('brass'), 'W': {'tag': 'minecraft:wool'}, 'A': plates('aluminium'),
+             'F': item('aluminium_fluid_tank'), 'I': item('aluminium_fluid_pipe')})
+    # the decoupler (0.54.0): two titanium flanges bolted in brass, each bolt a charge of gunpowder (it parts with a
+    # bang), pistons at its rim to push the stages apart and precision mechanisms to time it
+    crafted('rocket_decoupler', ['TBTBTBT', 'NGMGMGN', 'TBTBTBT'],
+            {'T': plating, 'B': plates('brass'), 'N': item('minecraft:piston'), 'G': {'tag': 'forge:gunpowder'},
              'M': item('create:precision_mechanism')})
-    crafted('rocket_cargo_hold', ['EBE', 'CEC', 'EBE'],
-            {'E': plates('steel'), 'B': plates('brass'), 'C': {'tag': 'forge:chests/wooden'}})
-    crafted('rocket_nose', ['  B  ', ' TRT ', 'TGIGT', 'TSSST', 'TTTTT'],
-            {'B': plates('brass'), 'T': plates('titanium'), 'R': item('powergrid:crt'),
-             'G': item('minecraft:glass_pane'), 'I': item('powergrid:integrated_circuit'), 'S': {'tag': 'create:seats'}})
+    # the hold: a steel-cased double chest, a bulkhead between its halves and brass funnels at its hatches, as funnels
+    # and chutes reach it from any side
+    crafted('rocket_cargo_hold', [band, 'KKKKKKK', 'KFCKCFK', 'KKKKKKK', band],
+            {'B': plates('brass'), 'K': steel_casing, 'F': item('create:brass_funnel'),
+             'C': {'tag': 'forge:chests/wooden'}})
+    # the nose: a titanium cone to a brass tip over its brass band, and the cabin under it, the circuit that does the
+    # sums over the screen that counts down, a porthole either side, three seats abreast
+    crafted('rocket_nose', ['   B   ', '   T   ', '  TTT  ', ' TTTTT ', 'BBBBBBB', 'TTTXTTT', 'TOTRTOT', 'TTSSSTT',
+                            'BBBBBBB'],
+            {'B': plates('brass'), 'T': plating, 'X': item('powergrid:integrated_circuit'),
+             'O': item('minecraft:glass_pane'), 'R': item('powergrid:crt'), 'S': {'tag': 'create:seats'}})
 
     shaped = lambda name, pattern, key, count=1: G.recipe(name, {
         'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': pattern, 'key': key,

@@ -2,20 +2,28 @@
   "type": "create:mechanical_crafting",
   "acceptMirrored": true,
   "key": {
+    "B": {
+      "tag": "forge:plates/brass"
+    },
     "W": {
       "tag": "minecraft:wool"
     },
     "A": {
       "tag": "forge:plates/aluminium"
     },
-    "T": {
+    "F": {
       "item": "mcremix:aluminium_fluid_tank"
+    },
+    "I": {
+      "item": "mcremix:aluminium_fluid_pipe"
     }
   },
   "pattern": [
-    "WAW",
-    "ATA",
-    "WAW"
+    " BBBBB ",
+    "WWWWWWW",
+    "WAFFFAW",
+    "WWWWWWW",
+    " BBIBB "
   ],
   "result": {
     "item": "mcremix:rocket_hydrogen_tank"
