@@ -4276,25 +4276,14 @@ ROUGH_METAL = {
 }
 
 
-# Each metal's block is a vanilla or Create storage block's drawing in the metal's colours (0.52.2: Taran marked all six,
-# which had been one drawing of two riveted plates), a different one each so no two look alike: steel takes vanilla
-# iron's bands, aluminium gold's bevel and shine, tin copper's riveted plate, bronze cut copper's four tiles, lead
-# netherite's frame (its purple flecks left out) and titanium Create's brass block. (drawing, how much of its hue
-# varies with it, None for as much as the metal's own colour allows, and its contrast: dark steel's bands and
-# titanium's frame a little softer, so neither goes near black)
-METAL_BLOCK_DRAWINGS = {'steel': ('minecraft:block/iron_block', None, 0.8),
-                        'aluminium': ('minecraft:block/gold_block', None, 1.0),
-                        'tin': ('minecraft:block/copper_block', None, 1.0),
-                        'bronze': ('minecraft:block/cut_copper', None, 1.0),
-                        'lead': ('minecraft:block/netherite_block', 0.2, 1.0),
-                        'titanium': ('create:block/brass_block', None, 0.85)}
-
-
+# Each metal's block is drawn as that metal is worked (gen_metal_blocks): steel as tread plate, aluminium polished,
+# tin rolled and beaded, bronze beaten by hand, lead dressed over a roll and titanium faced on a lathe. (0.52.2 had
+# drawn them from vanilla's and Create's storage blocks in the metals' colours; Taran asked for them to be unique.)
 def metal_block_texture(metal):
-    """Block of a metal: its drawing (METAL_BLOCK_DRAWINGS) in the metal's colour, its shading as drawn."""
-    import gen_colours
-    drawing, hue, contrast = METAL_BLOCK_DRAWINGS[metal]
-    return gen_colours.restyle(gen_colours.texture(drawing), PALETTES[metal][0], contrast, hue)
+    """Block of a metal: its own drawing (gen_metal_blocks) in the metal's colours."""
+    import gen_metal_blocks
+    base, dark, light = PALETTES[metal][:3]
+    return gen_metal_blocks.texture(metal, base, dark, light)
 
 
 # a model drawn facing down, turned to each facing: x 90 turns its base to the south, then y turns it round

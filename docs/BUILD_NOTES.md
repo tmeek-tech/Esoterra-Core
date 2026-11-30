@@ -7078,7 +7078,57 @@ part is in place. The diesel's flywheel, unchanged since 0.36.1, still has some,
 Known gaps: the car's V6 turns at a pace the eye can follow, not its real speed; JEI's diesel page shows it from its
 flywheel side and front, where little of its open works shows.
 
-## 95. Z-fighting found and fixed (0.62.0)
+## 95. The ore items and metal blocks drawn new (0.61.1)
+
+Taran wrote on 2026-11-30 at 15:31 UTC: "The improved ore textures were technically better but they're just recolored
+copies of existing items. Can you try to remake them again but make them unique and recognizable as what they are?
+Except for gold quartz use the 0.52.2 texture. Also, can you make the metal blocks unique?" "The improved ore textures"
+was read as 0.52.2's ten ore items (section 79), which 0.53.5 had put back to 0.52.1's; the metal blocks are the six
+0.52.2 restyled from vanilla's and Create's storage blocks. Only `tools/` and 16 PNGs changed; no code. Built as
+0.58.2 on 0.58.1; 0.59.0 (the lab benches) and 0.61.0 (the V6) landed first, so it was merged onto them as 0.61.1.
+
+**The ore items** (`tools/gen_ore_items.py`). Nine items are drawn pixel by pixel, each as sixteen rows of letters and
+a palette, with the dark outline vanilla's items have added round the outside ('O'). Each is drawn as the mineral looks
+in the hand, from what the mod already says of it, and no two share a shape:
+- Bog iron: rusty nodules, a knobbly lump ochre where it is lit, pitted dark.
+- Hematite: a slab of its banded beds, steel-grey bands between red jasper, the top a grey face.
+- Pyrite: a brassy cube still sitting in a crumb of grey marl, "scattered through the rock".
+- Galena: lead-grey cubes grown together, bright as fresh metal.
+- Cassiterite: stubby dark brown crystals with pointed tops, a glint on the lit ones.
+- Ilmenite: a black plate seen from above an edge, its top a metallic grey.
+- Sphalerite: resinous brown tetrahedra, amber where light comes through their edges.
+- Copper matte: granulated matte, gunmetal beads with a little copper red under them.
+- Chalcopyrite: a brassy lump with the peacock tarnish (pink, purple, blue) on its shaded side.
+
+Gold quartz is 0.52.2's again, pixel for pixel (`gen_ores.gold_quartz_texture`): vanilla's nether quartz in milky
+quartz's colour, flecked with gold. `item_texture` lost the crystal drawings of pyrite, sphalerite, cassiterite and
+galena, the lump palettes and marks of the other six, `inside()` and `PAL['copper_matte']`; magnetite, native copper,
+malachite, zinc calcine, litharge and armalcolite are drawn as before.
+
+**The metal blocks** (`tools/gen_metal_blocks.py`, called by `gen_assets.metal_block_texture`, which replaces
+`METAL_BLOCK_DRAWINGS`). Each is drawn as that metal is worked, from its base, shade and light (`PALETTES[metal][:3]`):
+- Steel: tread plate, short raised bars four to a block each way, each turned against its neighbours, lit on the upper
+  side with a pixel of shadow below, so a floor of it runs on unbroken.
+- Aluminium: polished, with no seams or bolts (as Taran wanted its columns): a soft sheen brightest at the top left, a
+  bright top and left edge.
+- Tin: rolled and beaded as a can's side is, two rounded ribs across each block.
+- Bronze: beaten by hand, five broad shallow hammer marks, each lit on its far side, inside a bevelled edge.
+- Lead: sheet lead dressed over a wooden roll down the middle of the block, dull, with a gentle sheen either side.
+- Titanium: faced on a lathe, fine rings round the middle with the light catching them along one diagonal, inside a
+  chamfered edge.
+
+Measured as Taran's texture rules ask (the darkest 2% of pixels as a share of the mean, then sd over mean, both by
+luma): steel 0.65 and 0.19, aluminium 0.76 and 0.11, tin 0.82 and 0.08, bronze 0.80 and 0.11, lead 0.82 and 0.09,
+titanium 0.76 and 0.13. Vanilla's iron block is 0.80 and 0.08, gold 0.73 and 0.11, copper 0.70 and 0.14, netherite
+0.50 and 0.24; Create's brass block 0.50 and 0.26.
+
+**Checked** with `tools/gen_assets.py` run twice (the second run changed nothing; on main at 0.59.0 and at 0.61.0 it
+changed only these 16 PNGs), the GameTests (674 of 674 plain, 681 of 681 with companions, 674 of 674 with FTB Quests,
+merged with 0.61.0; 669, 676 and 669 as 0.58.2), and in a dev client: the blocks as 3x3 panels on a wall over a steel
+floor, from 11 blocks and from 5, and the ore items in item frames over their own ores and in the hotbar. Pictures in
+`builds/screenshots/0.61.1`.
+
+## 96. Z-fighting found and fixed (0.62.0)
 
 Taran asked on 2026-11-30 at 15:05 UTC: "Can you find and fix any z fighting issues?" Z-fighting is two faces drawn in
 one plane, facing the same way and overlapping: the depth buffer can't tell which is nearer, so they flicker in stripes
