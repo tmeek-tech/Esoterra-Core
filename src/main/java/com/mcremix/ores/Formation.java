@@ -80,15 +80,23 @@ enum Formation {
 
 	// ------------------------------------------------------------------------------------------------- titanium
 	/**
-	 * Ilmenite in stacked seams, as in a layered intrusion, deep in the deepslate. Since Taran's ask of 2026-11-30
-	 * (titanium has to be mined) the overworld's only titanium: basalt no longer crushes into black sand, and the
+	 * Ilmenite in stacked seams, as in a layered intrusion, deep in the deepslate, but only in a world without
+	 * Exploration Remix's deep layers: where the world reaches down to the Basalt Galleries, ilmenite lies in their bottom
+	 * two thirds alone ({@link #ILMENITE_DEEP}; Taran, 2026-11-30), and these seams are what titanium a shallower world
+	 * has. Since Taran's ask of 2026-11-30 (titanium has to be mined) basalt no longer crushes into black sand, and the
 	 * beaches' ilmenite sand is gone.
 	 */
 	ILMENITE(new Spec(Shape.SEAMS, Pattern.SPECKS, Mineral.ILMENITE).cell(208).chance(0.45).y(-60, -16)
-		.size(18, 32, 0.6, 1.2, 14, 24).seams(2, 4, 3, 6).undulate(2).fill(0.7)),
-	/** The Wasteland's and the Galleries' ilmenite seams. */
-	ILMENITE_DEEP(new Spec(Shape.SEAMS, Pattern.SPECKS, Mineral.ILMENITE).cell(176).chance(0.7).y(-780, -500).stack(4)
-		.size(22, 38, 0.8, 1.5, 16, 28).seams(3, 5, 3, 6).undulate(3).fill(0.75)),
+		.onlyWhereBottomAbove(Galleries.ILMENITE_TOP).size(18, 32, 0.6, 1.2, 14, 24).seams(2, 4, 3, 6).undulate(2)
+		.fill(0.7)),
+	/**
+	 * The Basalt Galleries' ilmenite seams, in their bottom two thirds only (Taran, 2026-11-30: "keep Ilmenite from
+	 * generating above the lower two thirds of the lower Basalt Galleries"): centred low enough that a whole body lies at
+	 * y -689 or lower, and drawn no higher than that whatever its shape. Until 0.71.1 they ran up through the Wasteland,
+	 * centred from y -780 to -500, four bodies stacked in a cell.
+	 */
+	ILMENITE_DEEP(new Spec(Shape.SEAMS, Pattern.SPECKS, Mineral.ILMENITE).cell(176).chance(0.7).y(-776, -707)
+		.ceiling(Galleries.ILMENITE_TOP).size(22, 38, 0.8, 1.5, 16, 28).seams(3, 5, 3, 6).undulate(3).fill(0.75)),
 
 	// ------------------------------------------------------------------------------------------ aluminium and salt
 	/** Bauxite: a blanket of laterite two to five blocks thick just under the ground of jungles and savannas. */
@@ -210,6 +218,18 @@ enum Formation {
 	/** Where a body's vertical place is measured from: world height, or depth under the ground. */
 	enum Mode { HEIGHT, DEPTH }
 
+	/**
+	 * Exploration Remix's Basalt Galleries, its bottom layer, by its default bounds: 144 rows from y -641 down to the
+	 * bedrock at -784.
+	 */
+	static final class Galleries {
+		static final int TOP = -641, BOTTOM = -784;
+		/** The top row of their bottom two thirds, y -689: ilmenite lies no higher in a world that reaches them. */
+		static final int ILMENITE_TOP = BOTTOM + (TOP - BOTTOM + 1) * 2 / 3 - 1;
+
+		private Galleries() {}
+	}
+
 	final Spec spec;
 	/** How far a body's blocks can reach from its centre across, the most any body of this formation can. */
 	final int reach;
@@ -240,6 +260,10 @@ enum Formation {
 		int vMin, vMax, stack = 1;
 		/** How many blocks under the ground a body set by height stops (Taran's card: no hints), or 0 where it may not. */
 		int below;
+		/** The highest a body set by height is drawn, whatever its shape reaches. */
+		int ceiling = Integer.MAX_VALUE;
+		/** The formation is drawn only in a world whose bottom is above this height. */
+		int bottomAbove = Integer.MIN_VALUE;
 		/** A pipe's width at its root, as a share of its width at its top. */
 		double taper = 1;
 		double aMin, aMax, bMin, bMax, cMin, cMax;
@@ -275,6 +299,21 @@ enum Formation {
 		/** A body set by height stops this many blocks under the ground. */
 		Spec below(int blocks) {
 			below = blocks;
+			return this;
+		}
+
+		/** Nothing of a body set by height is drawn above this height. */
+		Spec ceiling(int y) {
+			ceiling = y;
+			return this;
+		}
+
+		/**
+		 * Drawn only in a world whose bottom is above this height: one too shallow to hold a deeper formation of the same
+		 * mineral, which the formation stands in for.
+		 */
+		Spec onlyWhereBottomAbove(int y) {
+			bottomAbove = y;
 			return this;
 		}
 
