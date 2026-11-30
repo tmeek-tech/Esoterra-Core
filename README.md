@@ -620,7 +620,10 @@ gearshift casings are drawn from scratch to fit Create's models of them. The bra
 pipes, pumps and tanks, and the weathered copper and rusted iron ones, are Create's own copper textures recoloured: they are kept as palettes in
 `tools/create_fluid_textures.json` (Create is MIT licensed). The electric pumps and the sodium-sulfur and lead-acid
 batteries are Power Grid's own pump and Battery recoloured, kept the same way in `tools/powergrid_textures.json` (Create: Power
-Grid is Apache-2.0 licensed).
+Grid is Apache-2.0 licensed). Exposed and weathered iron and exposed steel are drawn clean, then rusted in patches
+(`rust_patches` in `gen_assets.py`). The metal blocks, the creosote wood, black and ilmenite sand and most mineral
+items start from a vanilla, Create or Power Grid texture of the same kind, moved to the material's colour by
+`gen_colours.restyle`.
 
 The decorative blocks (catwalks to argon tubes) are written by `tools/gen_decor.py`, which `gen_assets.py` runs last,
 after `gen_colours.py`, adding its lines to the lang file and tags written before it.
