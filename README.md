@@ -1,7 +1,7 @@
 # Minecraft Remix
 
 A Forge 1.20.1 overhaul built on Create. It remixes vanilla progression around flint tools knapped on stone and bronze ones before iron, bread from the millstone, real ores in big ore bodies that match the rock round them, tin and lead among them, one shared heat scale, shafts and
-cogs that need supports to hold them, in materials that weather, steel that runs to 512 RPM, machines in every
+cogs that need supports to hold them, in materials that weather, steel that runs to 512 RPM, a blast furnace with hot blast stoves and a Bessemer converter for steel in bulk, machines in every
 metal, drills and saws fitted with tool tiers, pipes and tanks in every metal rated for heat, a crucible that melts and pours metal,
 electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it is cooled, plastics and PVC pipes, titanium that turns at 2,048 RPM and burns unless water cools it, a glass lab and a steel fractionating column that distil coal tar, wood spirit and crude oil, a cranked diesel engine, a rocket that flies to the moon, a lifted off-roader with real physics, abandoned villages, eight new dye colours, and steel catwalks and creosote timber, with a quest book for FTB Quests that walks it all. The design plan is in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -86,6 +86,17 @@ at Blazing gives two blooms. Ancient debris needs a Blazing furnace.
 from any heat source, the iron soaks up carbon and comes out as four **Blister Steel**, the slowest firing there is.
 Blister steel is brittle, and only a Mechanical Press beats it into a **steel ingot**. Ingots press into **steel
 sheets**, and a sheet applied to a stripped log makes **Steel Casing**, the way Create makes its casings.
+
+**The blast furnace.** For steel in bulk, a **Blast Furnace** is stacked from steel sections, each set down whole
+by its item: a **Hearth**, a **Bosh**, one to four **Stack Rings** and a **Top**. Charge iron ore, coke and limestone
+(or calcite, chalk or quicklime) at the top, blow air into the bosh with an Encased Fan (1 mB a tick for every 16 RPM)
+and light it with flint and steel. Each ore runs down into the hearth as an ingot's worth of molten **Pig Iron**,
+every two give a Slag out of the notch, and the taphole pours into whatever stands under its runner: Sand Molds, a
+crucible or a converter. Each ring past the first gets half an ore more out of a coke. Its top gas, piped off, feeds
+**Hot Blast Stoves**, two across and seven tall, which burn it to heat their checker bricks and blow air through them
+as Searing hot blast: piped into the bosh through steel, it smelts twice as fast on the same coke. Top gas nothing
+draws burns off at the top. A **Bessemer Converter** on a shaft takes the pig iron and blows air through it, or
+oxygen five times as fast; the carbon burning keeps it molten, and tipped, it pours steel.
 
 **Supports.** Shafts and cogs no longer hang in the air. Each is held by a **support**: a machine,
 gearbox, clutch, gearshift, chain drive, encased shaft or cog, or a shaft or cog with a **bracket** bolted to a solid
