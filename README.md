@@ -253,7 +253,9 @@ nine times as fast.
 circuit boards, switches, buttons and sockets take **Bakelite**. Coking coal in the Furnace gives off **coal tar**, and
 charring logs gives off **wood spirit**; pipes draw them off the Furnace, and what nothing takes burns away at the
 chimney. The glass lab (below) distils them into, among other things, phenol and formaldehyde, and a press over a
-heated basin sets 50 mB of each hard into Bakelite, about five to a bucket of coal tar.
+heated basin sets 50 mB of each hard into Bakelite, about five to a bucket of coal tar. What is made with it is
+Bakelite brown: Power Grid's relays, potentiometer, resistor, multimeter, switches, buttons, socket and device connector
+(and the parts as they stand on a circuit board), the Electrolyser's head and the Spark Plug's insulator.
 
 **Power Grid's parts, made as real ones are.** A **Coil Winder**, in andesite and every machine metal, winds Power
 Grid's coils, draws an ingot of copper, iron or gold into four wire and rolls capacitors of aluminium foil and waxed
@@ -336,7 +338,7 @@ green cloud that hurts whoever breathes it and kills the plants under it; mixed 
 **ferric chloride**, which etches Power Grid's circuit boards. Hydrogen pumped into a Steel Furnace burns hotter the
 faster it comes, up to Blazing, and let loose it just hisses away.
 
-**The Electrolyser.** A Power Grid device that sits on the side of a basin or a vat, a black Bakelite head with two
+**The Electrolyser.** A Power Grid device that sits on the side of a basin or a vat, a brown Bakelite head with two
 **Carbon Electrodes** (coke and pitch, pressed and baked) reaching into it from its + and - terminals, so you can see what
 is fitted. Wire its + and - across a source: nothing flows until
 about 4 V, then the current, and how fast it splits, climb steeply, so a generator straight across one cooks it. Step
@@ -560,7 +562,7 @@ A resource pack can change them or add more under `assets/<namespace>/formulas`.
 **Looks.** Brass parts are clean polished clockwork with no red: smooth bevelled plates with one fine inset line,
 plain bushings where shafts come out, a slender 3 px arbor with no collars, a hoop across the large cog's spokes, a
 fine chain, and brackets as clock bridges. The Brass Mechanical Pump has a shallower impeller under a handwheel on a
-stem. This mod's ingots, nuggets and sheets are drawn in Create's own style, and the Electrolyser is a black Bakelite
+stem. This mod's ingots, nuggets and sheets are drawn in Create's own style, and the Electrolyser is a brown Bakelite
 head with tinned clamps and a thin red or blue band on each terminal. Titanium is brighter and polished, and keeps its shine under its temper colours. Steel is a dark gunmetal now, the weight of Create's metal girder and industrial iron rather than a grey
 between iron and aluminium, and titanium's gold, purple and blue tempers are faint washes over its own pale grey
 instead of full colours. Red mud bricks are vanilla's own mud bricks under a red tint, so they keep vanilla's brick
@@ -623,7 +625,10 @@ batteries are Power Grid's own pump and Battery recoloured, kept the same way in
 Grid is Apache-2.0 licensed). Exposed and weathered iron and exposed steel are drawn clean, then rusted in patches
 (`rust_patches` in `gen_assets.py`). The metal blocks, the creosote wood, black and ilmenite sand and most mineral
 items start from a vanilla, Create or Power Grid texture of the same kind, moved to the material's colour by
-`gen_colours.restyle`.
+`gen_colours.restyle`. Power Grid's parts that are made with Bakelite are its own drawings with their Bakelite brown
+(`tools/gen_bakelite.py`). Power Grid's own files would win over ours, so the brown ones go under `textures/powergrid`,
+and `assets/minecraft/atlases/blocks.json`, which `gen_assets.py` writes outside what it wipes, puts each in place of
+Power Grid's sprite of the same name.
 
 The decorative blocks (catwalks to argon tubes) are written by `tools/gen_decor.py`, which `gen_assets.py` runs last,
 after `gen_colours.py`, adding its lines to the lang file and tags written before it.
