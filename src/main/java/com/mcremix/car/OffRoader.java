@@ -75,10 +75,10 @@ import net.minecraftforge.network.PacketDistributor;
  * physics in {@link CarSim}.
  * <p>
  * Its chassis is placed first, and the rest are fitted by hand: four wheels, an engine (before the body, which covers
- * it), the body, then up to four of Create's seats on the body, in their own colours. Dye paints the body. A wrench
- * takes the parts off again, last fitted first where they cover each other, and, sneaking, picks up a bare chassis. It
- * runs on diesel or kerosene, poured in from a bucket or tank; its boot holds 18 stacks, opened sneaking or from the
- * seat as an inventory.
+ * it), the body, in any of four looks ({@link #STYLES}), then up to four of Create's seats on the body, in their own
+ * colours. Dye paints the body. A wrench takes the parts off again, last fitted first where they cover each other,
+ * and, sneaking, picks up a bare chassis. It runs on diesel or kerosene, poured in from a bucket or tank; its boot
+ * holds 18 stacks, opened sneaking or from the seat as an inventory.
  * <p>
  * Whoever sits at the wheel drives it, and their own game works out its physics, so it answers their hands at once,
  * telling the server where it went each tick ({@link CarNetwork}). With no one driving, the server works it out, parked
@@ -115,6 +115,9 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		EntityDataSerializers.INT);
 	/** The body's paint: a dye's id, or -1 for the yellow it comes in. */
 	private static final EntityDataAccessor<Integer> DATA_PAINT = SynchedEntityData.defineId(OffRoader.class,
+		EntityDataSerializers.INT);
+	/** Which look its body has: an index into {@link #STYLES}. */
+	private static final EntityDataAccessor<Integer> DATA_STYLE = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Quaternionf> DATA_ROTATION = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.QUATERNION);
@@ -218,6 +221,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		entityData.define(DATA_PARTS, ALL_WHEELS | ENGINE | BODY);
 		entityData.define(DATA_SEATS, 0);
 		entityData.define(DATA_PAINT, -1);
+		entityData.define(DATA_STYLE, 0);
 		entityData.define(DATA_ROTATION, new Quaternionf());
 		entityData.define(DATA_SPRINGS, 0);
 		entityData.define(DATA_STEER, 0f);
@@ -266,6 +270,23 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 
 	public boolean hasSeat(int seat) {
 		return seat(seat) != null;
+	}
+
+	/**
+	 * The looks a body can have (0.52.0), by name: the plain open-top, a desert racer, an expedition truck and a
+	 * Create-style rover, each its own body ({@link ModCar#body}). The model's parts for a look carry its name
+	 * ({@code body_racer}); a part it has none of is drawn plain.
+	 */
+	public static final String[] STYLES = { "", "racer", "expedition", "rover" };
+
+	/** Which of {@link #STYLES} its body has: the plain one while it has none. */
+	public int style() {
+		return Mth.clamp(entityData.get(DATA_STYLE), 0, STYLES.length - 1);
+	}
+
+	/** For the Ponder scene and tests: its body's look, as if that body were fitted. */
+	public void setStyle(int style) {
+		entityData.set(DATA_STYLE, Mth.clamp(style, 0, STYLES.length - 1));
 	}
 
 	/** The body's paint, or null for the yellow it comes in. */
@@ -1051,8 +1072,9 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			return fitWheel(player, held, at);
 		if (held.is(ModCar.ENGINE.get()))
 			return fitEngine(player, held);
-		if (held.is(ModCar.BODY.get()))
-			return fitBody(player, held);
+		int look = ModCar.styleOf(held);
+		if (look >= 0)
+			return fitBody(player, held, look);
 		for (DyeColor colour : DyeColor.values())
 			if (AllBlocks.SEATS.get(colour).isIn(held))
 				return fitSeat(player, held, colour, at);
@@ -1153,10 +1175,11 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		return InteractionResult.sidedSuccess(level().isClientSide);
 	}
 
-	private InteractionResult fitBody(Player player, ItemStack held) {
+	private InteractionResult fitBody(Player player, ItemStack held, int look) {
 		if (has(BODY))
 			return InteractionResult.PASS;
 		if (!level().isClientSide) {
+			setStyle(look);
 			setParts(parts() | BODY);
 			used(player, held);
 			level().playSound(null, getX(), getY(), getZ(), SoundEvents.IRON_DOOR_CLOSE, SoundSource.NEUTRAL, 1, 0.6f);
@@ -1245,7 +1268,8 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 				bestD = d;
 				best = () -> {
 					setParts(parts() & ~BODY);
-					give(player, ModCar.BODY.asStack());
+					give(player, ModCar.body(style()).asStack());
+					setStyle(0);
 					for (int i = 0; i < boot.getContainerSize(); i++)
 						spawnAtLocation(boot.removeItemNoUpdate(i));
 				};
@@ -1458,6 +1482,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		entityData.set(DATA_PARTS, tag.getInt("Parts"));
 		entityData.set(DATA_SEATS, tag.getInt("Seats"));
 		entityData.set(DATA_PAINT, tag.contains("Paint") ? tag.getInt("Paint") : -1);
+		entityData.set(DATA_STYLE, Mth.clamp(tag.getInt("Style"), 0, STYLES.length - 1));
 		tank.fuel = tag.getDouble("Fuel");
 		tank.power = tag.contains("FuelPower") ? tag.getDouble("FuelPower") : 1;
 		ListTag rot = tag.getList("Turn", 5);
@@ -1482,6 +1507,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		tag.putInt("Parts", parts());
 		tag.putInt("Seats", entityData.get(DATA_SEATS));
 		tag.putInt("Paint", entityData.get(DATA_PAINT));
+		tag.putInt("Style", style());
 		tag.putDouble("Fuel", tank.fuel);
 		tag.putDouble("FuelPower", tank.power);
 		ListTag rot = new ListTag();

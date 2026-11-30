@@ -23,8 +23,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
- * Ponder scenes for the off-roader (0.48.0): building one where it stands, and tapping jungle trees for the latex its
- * tyres are made of. The car is an entity, so nothing simulates it here: {@link OffRoader#forPonder} shows the parts
+ * Ponder scenes for the off-roader (0.48.0): building one where it stands, its other looks (0.52.0), and tapping
+ * jungle trees for the latex its tyres are made of. The car is an entity, so nothing simulates it here: {@link OffRoader#forPonder} shows the parts
  * fitted so far, and it is rolled forward by hand. The schematics are tools/gen_car.py's; the camera looks from the
  * north-west, so the car faces north with its driver's side, the west, to the viewer.
  */
@@ -160,6 +160,23 @@ public class CarScenes {
 			.pointAt(hood.add(0, 0, -1.2))
 			.placeNearTarget();
 		scene.idle(70);
+
+		// the other looks, one after another, then the plain one again
+		scene.overlay().showText(110)
+			.attachKeyFrame()
+			.text("Racer, Expedition and Rover Bodies fit just the same, each a look of its own")
+			.pointAt(body)
+			.placeNearTarget();
+		scene.idle(10);
+		for (int style = 1; style < OffRoader.STYLES.length; style++) {
+			int look = style;
+			scene.overlay().showControls(body, Pointing.LEFT, 15).rightClick().withItem(ModCar.body(look).asStack());
+			scene.idle(6);
+			scene.world().modifyEntity(car, e -> ((OffRoader) e).setStyle(look));
+			scene.idle(28);
+		}
+		scene.world().modifyEntity(car, e -> ((OffRoader) e).setStyle(0));
+		scene.idle(20);
 
 		Vec3 front = wheel(0).add(0, 0, -OffRoader.SPEC.wheelRadius - 0.1);
 		scene.overlay().showControls(front, Pointing.LEFT, 30).rightClick().withItem(AllItems.WRENCH.asStack());

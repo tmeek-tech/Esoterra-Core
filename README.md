@@ -499,7 +499,9 @@ springs with 40 cm of travel, tyres that grip and slide, a 620 Nm diesel through
 drive. It rolls up blocky hills a wheel at a time, leans and can tip, slides on ice, and stalls in deep water; 0 to 60
 km/h takes 4.7 seconds, and it tops out at about 100. A hard crash hurts its riders and a mob it hits, but never breaks
 the car. Its tyres are rubber from jungle trees: a **Tree Tap** on a living jungle trunk drips latex into a basin below,
-vinegar sets it into raw rubber, and sulfur and heat cure it.
+vinegar sets it into raw rubber, and sulfur and heat cure it. Its body comes in four looks: the open-top, a desert
+**Racer**, an **Expedition** truck and a **Rover** in brass and andesite casing, each crafted from any body and a few
+extras.
 
 **Enchanting and XP** are left vanilla for now, while they are redesigned together.
 

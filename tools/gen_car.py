@@ -4,7 +4,8 @@ Jeeps and have big wheels and high suspension"). gen_assets.py calls run() last,
 the lang and tag files written before it and owns the files of the car, its parts and the rubber its tyres are made of.
 
 The car is built where it stands (OffRoader.java): a chassis set down, then four wheels, an engine, a body and up to
-four of Create's seats fitted by hand. gen_car_model.py draws it; gen_car_sounds.py made its engine sounds, copied in
+four of Create's seats fitted by hand. Since 0.52.0 the body comes in four looks, each its own item: the plain
+Off-Roader Body, and the Racer, Expedition and Rover Bodies, each made from any body and a few extras. gen_car_model.py draws it; gen_car_sounds.py made its engine sounds, copied in
 here. Its tyres are natural rubber: latex tapped from living jungle trees, set with vinegar, cured hot with sulfur
 and pressed round a steel bead.
 """
@@ -20,6 +21,8 @@ import gen_decor as D
 G = None  # gen_assets, set by run()
 SOUNDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sounds', 'offroader')
 PARTS = ['offroader_chassis', 'offroader_engine', 'offroader_wheel', 'offroader_body']
+# the other looks' bodies, as OffRoader.STYLES has them after the plain one
+LOOKS = ['offroader_racer_body', 'offroader_expedition_body', 'offroader_rover_body']
 RUBBER = ['raw_rubber', 'rubber', 'tyre']
 
 
@@ -157,6 +160,90 @@ def draw_body():
     return img
 
 
+def draw_grid(rows, palette):
+    """A picture from rows of letters, each a pixel of the colour and shade its letter stands for; '.' is clear."""
+    img = canvas()
+    px = img.load()
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != '.':
+                rgb, k = palette[ch]
+                px[x, y] = shade(rgb, k)
+    return img
+
+
+TUBE, GLASS, LAMP, TAIL = (76, 78, 82), (188, 210, 218), (240, 238, 224), (206, 60, 50)
+
+
+def draw_racer_body():
+    """The racer side on, in the orange it comes in: a low nose, a raked windscreen, the cage under a roof with a light
+    bar and a wing, and its number on the door."""
+    orange = (238, 122, 32)
+    return draw_grid([
+        '................',
+        '................',
+        '................',
+        '.......lll..WWWW',
+        '.......RRRRRRt..',
+        '......g..T..T...',
+        '.....g...T..T...',
+        '....g....T..T...',
+        '..NNNNOOOOOOOOO.',
+        'hNOOOOOOssOOOOOr',
+        'OOOOOOOOsxOOOOOO',
+        'OOO...OOOOOO...O',
+        'ddd...dddddd...d',
+    ], {'O': (orange, 1.0), 'N': (orange, 1.12), 'R': (orange, 1.1), 'W': (orange, 1.06), 'd': (orange, 0.84),
+        'g': (GLASS, 1.0), 'T': (TUBE, 1.0), 't': (TUBE, 0.9), 'l': (LAMP, 0.96), 's': (LAMP, 1.0),
+        'x': (LAMP, 0.8), 'h': (LAMP, 1.0), 'r': (TAIL, 1.0)})
+
+
+def draw_expedition_body():
+    """The expedition truck side on, in the green it comes in: a glass cab under a cream roof, a crate and a jerry
+    can on its rack, a snorkel up the windscreen's side and a bull bar."""
+    green, cream = (70, 160, 68), (236, 230, 214)
+    return draw_grid([
+        '................',
+        '.......cc...kk..',
+        '.....RRRRRRRRRRR',
+        '....SCCCCCCCCCCC',
+        '....SGggGgggGggG',
+        '....SGggGgggGggG',
+        '....SGGGGGGGGGGG',
+        '....SGGGGGGGGGGG',
+        'BNNNNGGGGGGGGGGG',
+        'BhGGGGGGGGGGGGGr',
+        'BGGGGGGGGGGGGGGG',
+        'BGG...GGGGG...GG',
+        '.dd...ddddd...dd',
+    ], {'G': (green, 1.0), 'N': (green, 1.12), 'd': (green, 0.84), 'C': (cream, 1.0), 'R': (TUBE, 1.0),
+        'g': (GLASS, 1.0), 'S': (TUBE, 0.9), 'B': (TUBE, 1.0), 'c': ((164, 124, 80), 1.0),
+        'k': ((110, 124, 76), 1.0), 'h': (LAMP, 1.0), 'r': (TAIL, 1.0)})
+
+
+def draw_rover_body():
+    """The rover side on: a brass hood with a cog on it, andesite casing round a plank deck, a copper tank behind the
+    seats, its stack, and the striped awning on brass poles, red as it comes."""
+    brass, andesite, wood, copper = (226, 184, 92), (168, 172, 162), (156, 116, 74), (198, 118, 82)
+    return draw_grid([
+        '...............x',
+        '...............c',
+        '....RRWWRRWWRRWc',
+        '....R.W.R.W.R.Wc',
+        '....P........P.c',
+        '....P........P.c',
+        '.k..P...CCCC.P.c',
+        'kak.P...cCCc.P.c',
+        'BBBBbbbbbbbbbbbc',
+        'hBBBAwwwAwwwwwAr',
+        'BBBBAwwwAwwwwwAA',
+        'BBB...wwAwww...A',
+        'aaa...aaaaaa...a',
+    ], {'B': (brass, 1.0), 'b': (brass, 1.1), 'P': (brass, 0.92), 'A': (andesite, 1.0), 'a': (andesite, 0.84),
+        'w': (wood, 1.0), 'R': ((200, 50, 44), 1.0), 'W': ((238, 234, 224), 1.0), 'C': (copper, 1.0),
+        'c': (copper, 0.86), 'x': (TUBE, 1.0), 'k': (wood, 0.9), 'h': (LAMP, 1.0), 'r': (TAIL, 1.0)})
+
+
 def draw_chassis():
     """The ladder frame from above at a slant: two rails and their rungs, a wheel's hub at each corner."""
     img = canvas()
@@ -206,6 +293,9 @@ def item_textures():
         'rubber': draw_rubber(False),
         'offroader_engine': draw_engine(),
         'offroader_body': draw_body(),
+        'offroader_racer_body': draw_racer_body(),
+        'offroader_expedition_body': draw_expedition_body(),
+        'offroader_rover_body': draw_rover_body(),
         'offroader_chassis': draw_chassis(),
     }
     for name, img in pictures.items():
@@ -358,12 +448,30 @@ def recipes():
     crafted('offroader_body', ['I G I', 'SSSSS', 'LSSSL'],
             {'I': ingots('steel'), 'G': item('minecraft:glass_pane'), 'S': plates('steel'),
              'L': item('minecraft:redstone_lamp')})
+    # the other looks: any body, in whatever look, and the extras that make the new one
+    body = {'tag': 'mcremix:offroader_bodies'}
+    kit = lambda name, pattern, key: G.recipe(f'crafting/{name}', {
+        'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': pattern, 'key': {'O': body, **key},
+        'result': item(name)})
+    # a wing and a light bar on top, a cage, a raked windscreen and white stripes
+    kit('offroader_racer_body', ['SLS', 'BOB', 'GWG'],
+        {'S': plates('steel'), 'L': item('minecraft:redstone_lamp'), 'B': item('minecraft:iron_bars'),
+         'G': item('minecraft:glass_pane'), 'W': {'tag': 'forge:dyes/white'}})
+    # a roof rack with a chest of gear, glass all round, a snorkel, a ladder and a bull bar
+    kit('offroader_expedition_body', ['BCB', 'GOG', 'PLI'],
+        {'B': item('minecraft:iron_bars'), 'C': {'tag': 'forge:chests/wooden'}, 'G': item('minecraft:glass_pane'),
+         'P': item('create:fluid_pipe'), 'L': item('minecraft:ladder'), 'I': ingots('steel')})
+    # an awning, brass and andesite casing, a cog for the hood, a copper tank and its stack
+    kit('offroader_rover_body', ['WWW', 'BOA', 'KTP'],
+        {'W': item('minecraft:white_wool'), 'B': item('create:brass_casing'), 'A': item('create:andesite_casing'),
+         'K': item('create:cogwheel'), 'T': item('create:fluid_tank'), 'P': item('create:fluid_pipe')})
 
 
 def tags():
     D.add_tag('mcremix', 'blocks', 'latex_logs', ['minecraft:jungle_log', 'minecraft:jungle_wood'])
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['mcremix:tree_tap'])
     D.add_tag('forge', 'items', 'rubber', ['mcremix:rubber'])
+    D.add_tag('mcremix', 'items', 'offroader_bodies', ['mcremix:offroader_body'] + [f'mcremix:{b}' for b in LOOKS])
 
 
 # ------------------------------------------------------------------------------------------------ text
@@ -389,7 +497,20 @@ def lang():
             '_four_, each on its own spring.'),
         'item.mcremix.offroader_body': 'Off-Roader Body',
         'item.mcremix.offroader_body.tooltip.summary': (
-            'Covers the engine and takes up to _four seats_. _Dye_ paints it, and it hides an _18-slot boot_.'),
+            'Covers the engine and takes up to _four seats_. _Dye_ paints it, and it hides an _18-slot boot_. '
+            'Crafted with a few extras, any body becomes a _Racer_, _Expedition_ or _Rover Body_.'),
+        'item.mcremix.offroader_racer_body': 'Racer Body',
+        'item.mcremix.offroader_racer_body.tooltip.summary': (
+            'A striped nose, a _raked windscreen_, a roof with a _light bar_ and a _wing_. Fits like any body, '
+            'seats, boot and all; it comes _orange_.'),
+        'item.mcremix.offroader_expedition_body': 'Expedition Body',
+        'item.mcremix.offroader_expedition_body.tooltip.summary': (
+            'A _glass cab_ under a loaded _roof rack_, with a snorkel, a bull bar and a ladder. Fits like any body, '
+            'seats, boot and all; it comes _green_.'),
+        'item.mcremix.offroader_rover_body': 'Rover Body',
+        'item.mcremix.offroader_rover_body.tooltip.summary': (
+            '_Brass and andesite_ casing round a plank deck, under a striped _awning_. Fits like any body, seats, '
+            'boot and all; _dye_ colours the awning.'),
         'item.mcremix.raw_rubber': 'Raw Rubber',
         'item.mcremix.raw_rubber.tooltip.summary': (
             'Latex set with a dash of _vinegar_. Still soft and sticky: cure it hot with _sulfur_.'),

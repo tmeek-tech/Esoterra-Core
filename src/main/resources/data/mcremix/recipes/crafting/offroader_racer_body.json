@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    "BOB",
+    "GWG"
+  ],
+  "key": {
+    "O": {
+      "tag": "mcremix:offroader_bodies"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "L": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "W": {
+      "tag": "forge:dyes/white"
+    }
+  },
+  "result": {
+    "item": "mcremix:offroader_racer_body"
+  }
+}
