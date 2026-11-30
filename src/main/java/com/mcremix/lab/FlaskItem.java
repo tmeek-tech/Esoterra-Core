@@ -14,7 +14,6 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.registry.ModItems;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -59,7 +58,6 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
-import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * A flask (Taran, 2026-11-30: flasks held with what is in them): a stoppered glass flask for up to a bucket of one
@@ -76,8 +74,6 @@ public class FlaskItem extends BlockItem {
 	public static final int CAPACITY = 1000;
 	public static final int STACK = 16;
 	private static final String FLUID = "Fluid";
-	@Nullable
-	private String descriptionId;
 
 	public FlaskItem(Block block, Properties properties) {
 		super(block, properties.stacksTo(STACK));
@@ -86,9 +82,7 @@ public class FlaskItem extends BlockItem {
 	/** Named as the item it was before it stood in benches, not as its block. */
 	@Override
 	public String getDescriptionId() {
-		if (descriptionId == null)
-			descriptionId = Util.makeDescriptionId("item", ForgeRegistries.ITEMS.getKey(this));
-		return descriptionId;
+		return getOrCreateDescriptionId();
 	}
 
 	/** What a flask holds, or nothing. */

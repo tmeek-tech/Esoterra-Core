@@ -299,8 +299,9 @@ public class LabBenchTests {
 	 * Every piece of lab glass clicked onto an empty bench goes into it (Taran, 2026-11-30: "Can you make every piece of
 	 * glassware something you can right click onto a bench?"), the hand flask too: one off a stack of three, leaving two
 	 * in hand, and one holding 600 mB of ethanol, which it holds there. An empty hand lifts that one back out as the
-	 * flask again, holding its ethanol, and leaves the bench; set back, it goes back in. Clicked onto the floor, a flask
-	 * stays in hand: it stands only in a bench.
+	 * flask again, holding its ethanol, and leaves the bench; set back, it goes back in, and the hand that set it, its
+	 * last flask gone, lifts it straight back out. Clicked onto the floor, a flask stays in hand: it stands only in a
+	 * bench.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
 	public static void everyPieceOfGlasswareClicksOntoABench(GameTestHelper h) {
@@ -349,6 +350,12 @@ public class LabBenchTests {
 			h.assertTrue(h.getBlockState(full).is(ModBlocks.FLASK.get())
 				&& ((FlaskBlockEntity) h.getBlockEntity(full)).fluid().getAmount() == 600,
 				"set back onto its bench, the flask should go back in, holding its ethanol");
+			// setting its last flask down leaves the hand an emptied stack of flasks, which is an empty hand
+			GT.click(h, player, full, Direction.NORTH, 0.5, player.getMainHandItem());
+			ItemStack again = player.getMainHandItem();
+			h.assertTrue(again.is(ModItems.FLASK.get()) && FlaskItem.contents(again).getAmount() == 600
+				&& isBench(h, full, true),
+				"the hand that set its last flask in should lift it straight back out, holds " + again + " " + again.getTag());
 
 			BlockPos floor = p(8, 1, 13);
 			GT.click(h, player, floor, Direction.UP, 0.5, new ItemStack(ModItems.FLASK.get()));
@@ -360,8 +367,9 @@ public class LabBenchTests {
 
 	/**
 	 * A flask in a bench is lab glass holding a bucket at most, as the flask does: a bucket of water fills it, pipes draw
-	 * on it and fill it with no lava and no gas. Mined with Silk Touch it comes away as the flask, holding its water, and
-	 * leaves the bench; broken by hand it shatters, its water running down beside the bench, and gives no glass.
+	 * on it and fill it with no molten metal and no gas. Mined with Silk Touch it comes away as the flask, holding its
+	 * water, and leaves the bench; broken by hand it shatters, its water running down beside the bench, and gives no
+	 * glass.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
 	public static void aFlaskInABenchIsLabGlass(GameTestHelper h) {
@@ -381,9 +389,9 @@ public class LabBenchTests {
 			h.assertTrue(drawn.getFluid().isSame(Fluids.WATER) && drawn.getAmount() == 250,
 				"a pipe should draw on the flask's water, drew " + drawn.getAmount());
 			flask.setFluid(FluidStack.EMPTY);
-			h.assertTrue(pipe.fill(new FluidStack(Fluids.LAVA, 250), FluidAction.EXECUTE) == 0
-				&& pipe.fill(Chemical.CARBON_DIOXIDE.stack(250), FluidAction.EXECUTE) == 0,
-				"a flask in a bench should take no lava and no gas, as a flask takes none");
+			h.assertTrue(pipe.fill(new FluidStack(ModFluids.molten(MoltenMetal.COPPER).source().get(), 250),
+				FluidAction.EXECUTE) == 0 && pipe.fill(Chemical.CARBON_DIOXIDE.stack(250), FluidAction.EXECUTE) == 0,
+				"a flask in a bench should take no molten metal and no gas, as a flask takes none");
 			h.assertTrue(pipe.fill(new FluidStack(Fluids.WATER, 1500), FluidAction.EXECUTE) == 1000,
 				"a pipe should fill the flask up to a bucket");
 
