@@ -36,8 +36,8 @@ import com.mcremix.kinetics.EncasedParts;
 import com.mcremix.kinetics.KineticFamilies;
 import com.mcremix.kinetics.Tints;
 import com.mcremix.kinetics.TitaniumPlatingBlock;
+import com.mcremix.kinetics.TitaniumBlock;
 import com.mcremix.kinetics.WeatheringMetalBlock;
-import com.mcremix.kinetics.WeatheringMetalBlock.Metal;
 import com.mcremix.pressurizer.PressurizerBlock;
 import com.mcremix.pressurizer.PressurizerBlockEntity;
 import com.mcremix.pressurizer.PressurizerVesselBlock;
@@ -209,9 +209,9 @@ public class ModBlocks {
 	 * rust, as steel parts do, and goes no further ({@link WeatheringMetalBlock}); waxed, it stays as it is.
 	 */
 	public static final BlockEntry<WeatheringMetalBlock> STEEL_BLOCK =
-		weatheringMetal("steel_block", Metal.STEEL, WeatherState.UNAFFECTED, MapColor.COLOR_GRAY);
+		weatheringMetal("steel_block", WeatherState.UNAFFECTED, MapColor.COLOR_GRAY);
 	public static final BlockEntry<WeatheringMetalBlock> EXPOSED_STEEL_BLOCK =
-		weatheringMetal("exposed_steel_block", Metal.STEEL, WeatherState.EXPOSED, MapColor.TERRACOTTA_BROWN);
+		weatheringMetal("exposed_steel_block", WeatherState.EXPOSED, MapColor.TERRACOTTA_BROWN);
 	public static final BlockEntry<Block> WAXED_STEEL_BLOCK = waxedMetal("waxed_steel_block", MapColor.COLOR_GRAY);
 	public static final BlockEntry<Block> WAXED_EXPOSED_STEEL_BLOCK =
 		waxedMetal("waxed_exposed_steel_block", MapColor.TERRACOTTA_BROWN);
@@ -301,16 +301,33 @@ public class ModBlocks {
 		.register();
 
 	/**
-	 * Nine titanium ingots: as hard as steel's block, and lighter-looking than iron. Left wet it dulls, stained by its
-	 * own thickening oxide, and goes no further ({@link WeatheringMetalBlock}); waxed, it stays as it is.
+	 * Nine titanium ingots: as hard as steel's block, and lighter-looking than iron. It never weathers in the rain.
+	 * Beside heat, or in a Furnace, it takes titanium's temper colours for good: gold at Hot, purple at Searing and blue
+	 * at Blazing ({@link TitaniumBlock}).
 	 */
-	public static final BlockEntry<WeatheringMetalBlock> TITANIUM_BLOCK =
-		weatheringMetal("titanium_block", Metal.TITANIUM, WeatherState.UNAFFECTED, MapColor.DEEPSLATE);
-	public static final BlockEntry<WeatheringMetalBlock> WEATHERED_TITANIUM_BLOCK =
-		weatheringMetal("weathered_titanium_block", Metal.TITANIUM, WeatherState.EXPOSED, MapColor.DEEPSLATE);
-	public static final BlockEntry<Block> WAXED_TITANIUM_BLOCK = waxedMetal("waxed_titanium_block", MapColor.DEEPSLATE);
-	public static final BlockEntry<Block> WAXED_WEATHERED_TITANIUM_BLOCK =
-		waxedMetal("waxed_weathered_titanium_block", MapColor.DEEPSLATE);
+	public static final BlockEntry<TitaniumBlock> TITANIUM_BLOCK = tintedTitanium(WeatherState.UNAFFECTED);
+	public static final BlockEntry<TitaniumBlock> GOLD_TINTED_TITANIUM_BLOCK = tintedTitanium(WeatherState.EXPOSED);
+	public static final BlockEntry<TitaniumBlock> PURPLE_TINTED_TITANIUM_BLOCK = tintedTitanium(WeatherState.WEATHERED);
+	public static final BlockEntry<TitaniumBlock> BLUE_TINTED_TITANIUM_BLOCK = tintedTitanium(WeatherState.OXIDIZED);
+
+	private static BlockEntry<TitaniumBlock> tintedTitanium(WeatherState tint) {
+		return REGISTRATE.block(Tints.prefix(tint) + "titanium_block", p -> new TitaniumBlock(tint, p))
+			.initialProperties(() -> Blocks.IRON_BLOCK)
+			.properties(p -> p.mapColor(Tints.mapColor(tint, MapColor.DEEPSLATE)).requiresCorrectToolForDrops()
+				.strength(5f, 6f).sound(SoundType.METAL))
+			.simpleItem()
+			.register();
+	}
+
+	/** A block of titanium in {@code tint}. */
+	public static BlockEntry<TitaniumBlock> titaniumBlock(WeatherState tint) {
+		return switch (tint) {
+			case UNAFFECTED -> TITANIUM_BLOCK;
+			case EXPOSED -> GOLD_TINTED_TITANIUM_BLOCK;
+			case WEATHERED -> PURPLE_TINTED_TITANIUM_BLOCK;
+			case OXIDIZED -> BLUE_TINTED_TITANIUM_BLOCK;
+		};
+	}
 
 	/**
 	 * Titanium plating, for building with: plain, and in each temper colour a Furnace fires it to, gold at Hot, purple
@@ -440,10 +457,9 @@ public class ModBlocks {
 			.register();
 	}
 
-	/** A block of steel or titanium as hard as iron's, at a stage of weathering. */
-	private static BlockEntry<WeatheringMetalBlock> weatheringMetal(String name, Metal metal, WeatherState stage,
-		MapColor colour) {
-		return REGISTRATE.block(name, p -> new WeatheringMetalBlock(p, metal, stage))
+	/** A block of steel as hard as iron's, at a stage of weathering. */
+	private static BlockEntry<WeatheringMetalBlock> weatheringMetal(String name, WeatherState stage, MapColor colour) {
+		return REGISTRATE.block(name, p -> new WeatheringMetalBlock(p, stage))
 			.initialProperties(() -> Blocks.IRON_BLOCK)
 			.properties(p -> p.mapColor(colour).requiresCorrectToolForDrops().strength(5f, 6f).sound(SoundType.METAL))
 			.simpleItem()
@@ -460,14 +476,11 @@ public class ModBlocks {
 	}
 
 	public static void register() {
-		// steel and titanium blocks weather into the next and are waxed into their twins through vanilla's copper maps,
-		// so random ticks, axes, honeycomb and paraffin wax all work on them
+		// steel blocks rust into the next and are waxed into their twins through vanilla's copper maps, so random ticks,
+		// axes, honeycomb and paraffin wax all work on them; titanium blocks tint with heat instead (TitaniumBlock)
 		CopperRegistries.addWeathering(STEEL_BLOCK::get, EXPOSED_STEEL_BLOCK::get);
 		CopperRegistries.addWaxable(STEEL_BLOCK::get, WAXED_STEEL_BLOCK::get);
 		CopperRegistries.addWaxable(EXPOSED_STEEL_BLOCK::get, WAXED_EXPOSED_STEEL_BLOCK::get);
-		CopperRegistries.addWeathering(TITANIUM_BLOCK::get, WEATHERED_TITANIUM_BLOCK::get);
-		CopperRegistries.addWaxable(TITANIUM_BLOCK::get, WAXED_TITANIUM_BLOCK::get);
-		CopperRegistries.addWaxable(WEATHERED_TITANIUM_BLOCK::get, WAXED_WEATHERED_TITANIUM_BLOCK::get);
 		KineticFamilies.register();
 		EncasedParts.register();
 		// before the fluid blocks: the vat forms of the copper and steel mixers are made from them

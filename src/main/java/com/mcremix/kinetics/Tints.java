@@ -3,6 +3,7 @@ package com.mcremix.kinetics;
 import javax.annotation.Nullable;
 
 import com.mcremix.fluids.Patina;
+import com.mcremix.heat.HeatLevel;
 import com.mcremix.machines.MachineBody;
 import com.mcremix.registry.ModBlocks;
 import com.simibubi.create.content.decoration.bracket.BracketedBlockEntityBehaviour;
@@ -21,7 +22,8 @@ import net.minecraft.world.level.material.MapColor;
  * purple at 550 and blue at 700, and it keeps the deepest it reached; only hydrochloric acid strips it back to grey
  * ({@link Weathering#bare}). Only what holds a part heats ({@link FrictionHeat}), so only that tints: a bracket, a
  * gearbox, clutch, gearshift or chain drive, a casing round a part, a machine. The tint is only for looks. Titanium
- * plating ({@link TitaniumPlatingBlock}) takes the same colours from a Furnace instead.
+ * plating ({@link TitaniumPlatingBlock}) takes the same colours from a Furnace instead, and a block of titanium
+ * ({@link TitaniumBlock}) from a Furnace or from the heat beside it where it stands (0.68.0).
  * <p>
  * The four tints are kept in the stage slot weathering metals use: brackets and cased parts come in a block for each
  * ({@link KineticVariant#stage}), encased parts in an encased block for each ({@link TieredEncased#tint}), and
@@ -53,6 +55,19 @@ public final class Tints {
 		return tint;
 	}
 
+	/**
+	 * The deepest tint {@code heat} fires titanium to, as a Furnace fires plating: gold at Hot, purple at Searing and
+	 * blue at Blazing, and none below Hot.
+	 */
+	public static WeatherState fired(HeatLevel heat) {
+		return switch (heat) {
+			case COLD, WARM -> WeatherState.UNAFFECTED;
+			case HOT -> WeatherState.EXPOSED;
+			case SEARING -> WeatherState.WEATHERED;
+			case BLAZING -> WeatherState.OXIDIZED;
+		};
+	}
+
 	/** The temperature a tint comes at, for goggles and GameTests. */
 	public static float from(WeatherState tint) {
 		return FROM[tint.ordinal()];
@@ -72,6 +87,8 @@ public final class Tints {
 	public static WeatherState of(BlockState state) {
 		if (state.getBlock() instanceof TitaniumPlatingBlock plating)
 			return plating.tint();
+		if (state.getBlock() instanceof TitaniumBlock block)
+			return block.tint();
 		if (state.getBlock() instanceof TieredKinetic tiered && tiered.variant().material().tints())
 			return tiered.variant().stage();
 		if (state.getBlock() instanceof TieredEncased encased && encased.casing().material.tints())
@@ -87,6 +104,8 @@ public final class Tints {
 	public static BlockState withTint(BlockState state, WeatherState tint) {
 		if (state.getBlock() instanceof TitaniumPlatingBlock)
 			return ModBlocks.titaniumPlating(tint).getDefaultState();
+		if (state.getBlock() instanceof TitaniumBlock)
+			return ModBlocks.titaniumBlock(tint).getDefaultState();
 		if (state.getBlock() instanceof TieredKinetic tiered) {
 			KineticVariant v = tiered.variant();
 			if (!v.material().tints() || v.part().bare())

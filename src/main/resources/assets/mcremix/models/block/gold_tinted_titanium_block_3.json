@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "mcremix:block/weathered_titanium_block_1"
+    "all": "mcremix:block/gold_tinted_titanium_block_3"
   }
 }

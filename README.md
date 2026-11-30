@@ -196,9 +196,9 @@ the second-to-last or the last (weathered, or fully oxidized or rusted), picked 
 a mix, not one flat green. The copper on Water Coolers, Radiators and the Arc Furnace weathers too, for looks only. An
 axe scrapes a block back and it weathers to the same stage again; honeycomb keeps it as it is. Iron only rusts while
 wet, in rain or water, so indoor machines stay free of friction and iron under a roof stays clean; but rust runs
-down, so dry iron under rustier iron rusts too, never past the block above it. Blocks of steel and titanium weather
-too, only while wet and one stage each: steel to Exposed Steel, spotted with rust, and titanium, which never rusts, to
-Weathered Titanium, dull and stained by its oxide; each has a waxed twin. The pace and the
+down, so dry iron under rustier iron rusts too, never past the block above it. A Block of Steel rusts too, only while
+wet and one stage, to Exposed Steel, spotted with rust; it has a waxed twin. A Block of Titanium never weathers in the
+rain; heat colours it instead (see Titanium below). The pace and the
 mix are in the server config, which can also switch all of this off.
 
 **Fluids and heat.** Every fluid has a heat on the furnace's scale, and every pipe, pump and tank a limit.
@@ -459,7 +459,9 @@ seconds, setting fire to anything that burns across the gap beside it, and crumb
 powder (good for rutile again, or white dye). Heat leaves its colours on it, as on the real metal: past 400 °C what
 holds a part turns **gold**, past 550 **purple** and past 700 **blue**, and keeps the deepest it reached; hydrochloric
 acid strips it back to plain. **Titanium Plating** (four sheets make four) takes the same colours in a Furnace: gold at
-Hot, purple at Searing, blue at Blazing.
+Hot, purple at Searing, blue at Blazing. So does a **Block of Titanium**, in a Furnace or set beside heat (a fire, a
+heater, a burner, lava or molten metal on any side): it turns **Gold-Tinted**, **Purple-Tinted** and **Blue-Tinted**
+a stage at a time, as deep as the hottest thing touching it, and keeps it until acid strips it.
 
 **Making titanium.** Titanium has to be mined: **ilmenite**, from seams deep in the deepslate, crushes into **black
 sand**, and Power Grid's electromagnet pulls the iron out of it, leaving **rutile**. Salt water in a heated basin with
