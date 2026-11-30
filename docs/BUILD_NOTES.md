@@ -6275,3 +6275,125 @@ as in 0.53.0, and Power Grid's parts and circuit boards in their own colours; an
 potentiometer, resistor, multimeter and two circuit boards. The client's log has no missing texture.
 
 Known gaps: the Arc Furnace's Bakelite bushings are still brown.
+
+## 85. Rocket stages, liquid hydrogen, a landing to fly, armalcolite, helium-3 and the fusion heater (0.54.0)
+
+On 2026-11-30 at 03:54 UTC Taran said "Can you add all of those?" to five rocket ideas: staging, so a spent kerosene
+section drops away and a taller rocket carries more; a launch to watch, with a countdown, smoke from the pad's flame
+trench and an engine glowing hotter as it climbs; liquid hydrogen from the liquid air chain, more push but insulated
+tanks that boil off; a reason to go back, moon-only ores like helium-3 or ilmenite-rich titanium ore; and a landing
+that takes skill, a throttle on the way down and legs that crumple if it comes in too fast. Three cards went with them,
+all answered by 04:21 UTC (`rocket-upgrades-cards.md` in project memory): a spent stage is lost, as most real stages
+are; a landing over 3 m/s crumples the legs, and the rocket can't launch until they're mended with titanium sheets; and
+helium-3 fuels a fusion heater under Create's boilers. At 06:11 UTC Taran asked for the nose's cone smooth ("Can you
+make the cones on the rocket and blast furnace?"), and that is here too. Built on 0.52.1, then merged with main's 0.52.2
+to 0.53.4.
+
+**Stages** (`RocketPlan.Stage`, `RocketSurvey.StagePlan`, `RocketDecouplerBlock`). A **Rocket Decoupler** is a section
+three blocks across and one tall (250 kg, a ring of bolts: brass and titanium plates, pistons and a precision mechanism
+on Mechanical Crafters). Stacked on a stage's tanks with the next stage's engine standing on it, it splits the rocket:
+each stage is an engine, the tanks over it and the decoupler that drops with it, bottom first, with the holds, the
+nose and the crew riding on top. The survey sums each stage on its own: what it burns, its tanks, what it weighs
+empty, and the delta-v of each burning out and dropping in turn (the rocket equation, stage by stage). Goggles list
+each stage: what it burns and in how many tanks, its oxygen tanks, and when it drops (so many seconds up, or "drops in
+the crossing") or that it lands. They warn of fuel a stage can't burn for want of the other, and stop a rocket with a
+section out of place, a stage without a fuel or an oxygen tank, or both fuels in one stage. Only the bottom stage burns. When it runs dry its
+blocks leave the contraption and fall away as a rocket of their own (`Phase.SPENT`): tumbling, dragged by the air to
+no more than about 140 m/s, trailing what's left in its tanks as white vapour, and gone where they land, leaving
+nothing (Taran's card). The engine over it lights cold. A booster big enough to outlast the climb drops in the
+crossing, out of sight, and goggles say so.
+
+**A launch to watch** (`RocketClient`, `RocketParticles`). The ten-second count shows large on screen, with
+"Ignition" at three and "Lift-off!" at zero. The pad has a flame trench under its grate, out to vents in the side it
+faces and the one opposite (the pad now faces the way it was placed): the exhaust driven down through the grate rolls
+out of them in billows of smoke that grow as they slow and climb, with flame at their mouths at full power. As it
+climbs the rocket lays a plume along its path, puffs that hang and spread up to where the sky goes black, and its flame
+and smoke are added straight to the particle engine, so they show from as far as the rocket can be seen, where the
+game's own smoke stops at 32 blocks. The bell glows red 2 seconds after ignition, orange at 5 and white at 9
+(`RocketEngineBlock.HEAT`, 0 to 3, four lit textures and models), and cools when it goes out. On the moon there's no
+air to billow: dust and flame only.
+
+**Liquid hydrogen** (`RocketPlan.Fuel`, `RocketTankBlockEntity`, `Liquefying`, `ExpansionValveBlockEntity`). The
+Pressurizer squeezes electrolysis hydrogen alone (cold, 256 RPM, 100 mB into 100 mB of hot compressed hydrogen), which
+cools as compressed air does. The Expansion Valve liquefies it, a fifth a pass as it does air, but only chilled by
+liquid nitrogen piped into a side, a mB of which boils off out of its top for each mB of liquid hydrogen made, as real
+hydrogen liquefiers chill theirs; without it the hydrogen waits. JEI's liquefying page shows the chill. A **Rocket
+Hydrogen Tank** (450 kg, wool and aluminium plates round an aluminium tank) holds 12,000 mB of it and nothing else, and
+the pad fills it through its own line. A stage of hydrogen tanks and no kerosene ones burns hydrogen: 4,000 m/s of
+exhaust speed against kerosene's 2,900, burnt in six times its weight of liquid oxygen (kerosene 2.56), and at 0.071 kg
+a mB a tank of it weighs a fifteenth of a tank of kerosene, so it pays on upper stages. It boils off 4 mB a second from
+each tank wherever it stands, on the pad or on the moon, venting white puffs from the valve at the top of its fuel
+line; a full tank lasts 50 minutes, and goggles on each tank say how long its hydrogen has left. Hydrogen kept for the
+way home boils off while the rocket waits on the moon, so goggles on a rocket carrying some warn, without grounding
+it, to "fly back within" however many minutes the spare over what the way home burns will last.
+
+**A reason to go back.** **Armalcolite** (`Mineral.ARMALCOLITE`, `MoonTerrain`), named for Apollo 11's crew, lies at
+the hearts of the moon's ilmenite beds under the basalt plains, about a fifth of each bed, in its own ore in smooth
+basalt (four looks, laths of it in the rock). Crushed, its ore gives armalcolite (one, and three quarters of another),
+and armalcolite gives rutile directly (two, and half of another), with too little iron in it to want the black sand
+and electromagnet that ilmenite needs. Its item is drawn from vanilla's amethyst shard in grey-brown, one lath, as the
+other ores' items have been drawn since 0.52.2. **Helium-3**: regolith fired Blazing in the Furnace turns to glass and
+gives off 10 mB of it, dark regolith 25. The **Fusion Heater** (`FusionHeaterBlock`, `FusionHeaterBlockEntity`;
+titanium plates, Power Grid magnets, an aluminium fluid tank and an integrated circuit on Mechanical Crafters) takes
+helium-3 piped into any side but its top, 1,000 mB. Under a boiler with an engine or whistle to drive, it burns a mB
+a second and gives the boiler 4 heat, as much as two superheated blaze burners, so a bucket lasts nearly 17 minutes;
+under nothing, or a boiler with nothing to drive, it waits and burns none. Goggles say how long its helium-3 will
+last, and its plasma glows pink through its window while it burns.
+
+**A landing to fly** (`RocketEntity`, `RocketPlan.PILOT_LIFT`). After the crossing the rocket arrives 400 blocks over
+the ground falling at 40 m/s, and the first player aboard flies it down: W opens the throttle and S closes it, all the
+way in a second and a quarter, full throttle being five times the rocket's weight there or the engine's whole thrust
+if that's less. Instruments at the right of the screen show height, speed, the burning stage's fuel and the throttle
+with a mark where it would hover; the sink rate turns gold, then red with a warning sound, when it's falling too fast
+to stop. The crossing keeps back 250 m/s for a landing on the moon and 400 on Earth, several times what the flight
+computer burns, so a crew has room to learn. With no player aboard the flight computer lands it as before, at 1.5 m/s.
+Touching down faster than 3 m/s crumples the engine's legs (`RocketEngineBlock.CRUMPLED`: its fins drawn buckled), and
+faster than 6 m/s hurts the crew too. A crumpled engine won't launch (goggles say so) until 4 Titanium Sheets used on
+any part mend it, one each; broken and placed again, it stays crumpled. A rocket out of fuel comes down hard.
+
+**The nose's cone, smooth.** Block models are boxes, turned on one axis at most 45 degrees, so the cone stepped in four
+pixels at a time. It's now a mesh Forge's OBJ loader draws (`"loader": "forge:obj"`, as Create draws its flywheel),
+written by `tools/gen_obj.py`: a profile turned about the section's axis with eight flats, as the body's, curving in on
+the same bowed curve (`RocketSectionBlock.coneWidth` still steps it for the shape) from 46 pixels across to its brass
+tip, a ring every two pixels and closer near the tip. Each flat's texture is one flat unrolled at a texel to the pixel
+(`nose_cone.png`, 32 by 64): titanium shaded across as the body's flats are, three courses of plate with a rivet by each
+end of a seam, brass from 74 pixels up on a lit collar. Minecraft shades a face by the nearest of six directions;
+Forge's formula for any normal (`QuadLighter.calculateShade`) gives the same six and everything between, so it's baked
+into each vertex's colour (Forge's `vc` OBJ extension) with `shade_quads` off, normals averaged up the curve and kept
+per flat round it, and the cone shades smoothly and evenly with the boxes under it. The cone is drawn by the two blocks
+up the nose's middle over its core (parts 22 and 31), split at 48 pixels; the cabin stays box-modelled. The item is a
+`forge:composite` of the cabin's boxes and a copy of the mesh with normals and no colours, as items are lit by their
+normals. The blast furnace thread draws its cones with the same `gen_obj.py`, unchanged, so both match.
+
+**Fixes found on the way.** A rocket landing with an empty tank crashed the server ("Can't modify the empty stack" in
+`RocketEntity.touchDown`), now skipped. Hydrogen becoming a Pressurizer feed of its own broke ammonia (hydrogen piped
+in went to the feed, not beside the nitrogen) and the seal gases of gas-filled tubes: the Pressurizer now takes a seal
+gas first, then a second feed beside a feed it goes with or over a catalyst it would wait on (`PressurizingRecipe
+.waitsOver`), then a feed. Goggles on a hydrogen tank said "surveying" in place of its boil-off: each section now adds
+its own notes under the rocket's sums (`RocketPartBlockEntity.addPartNotes`).
+
+**Ponder and quests.** New scenes: "Rockets in stages" (the decoupler and the hydrogen tank: a two-stage rocket stacked,
+lit, its booster dropping away), "Landing a rocket" (the engine and the nose, on a regolith floor: throttle, a soft
+landing, crumpled legs and mending), and "Boiling with helium-3" (the fusion heater under a boiler with an engine,
+piped in steel). The launch in "Flying to the moon" now smokes from the pad's vents and its bell heats. Five quests in
+The Moon chapter: Staging, Liquid Hydrogen, Soft Landing (a checkmark), Armalcolite and Fusion Heater, 167 in all; the
+trip home's text warns that hydrogen kept for it boils off.
+
+**Tests.** 13 new GameTests: `stagingAndHydrogenSumsAddUp`, `aStagedRocketIsSurveyedStageByStage`,
+`aSpentStageFallsAwayInTheClimb`, `aHydrogenTankTakesLiquidHydrogenAndBoilsOff`,
+`aCrumpledEngineIsGroundedUntilMendedWithTitanium`, `aCrewFliesTheLandingByHand`, `aRocketOutOfFuelComesDownHard`,
+`theFlightComputerLandsItSoftly`, `hydrogenLiquefiesOnlyChilledByLiquidNitrogen`,
+`hydrogenIsSqueezedAloneButWaitsForNitrogenOverIron`, `armalcoliteLiesAtTheHeartsOfTheIlmeniteBeds`,
+`aBlazingFireDrivesHeliumOutOfMoonDust` and `aFusionHeaterBoilsABoilerOnHelium3`; `FormulaTests` knows armalcolite's
+formula. 650 of 650 plain; the companion and FTB Quests runs are in TEST_REPORT.
+
+**Checked in game.** In a dev client joined to a dev server: the smooth nose up close and from afar, on the pad and as
+an item, with no model errors in the log; two flights of a two-stage rocket from boarding, through the count, ignition
+and lift-off, the booster spent and dropped ("Stage 1 spent and dropped. Stage 2 lit"), to the crossing and a landing
+on the moon left at zero throttle, at 53 m/s, which crumpled its legs; the cone drawn in flight, where Create renders
+the rocket as a contraption; armalcolite ore and its item beside ilmenite's; and the new Ponder scenes and the launch's
+vent smoke in Ponder.
+
+Known gaps: the pad's smoke and the plume are the rider's and onlookers' only, as particles are; a spent stage can't be
+recovered (Taran's card); a crew that doesn't touch the throttle comes down hard; the cabin still opens to the sky
+from inside looking up, as it did.
