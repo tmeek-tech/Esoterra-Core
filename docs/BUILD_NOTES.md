@@ -7050,8 +7050,8 @@ them"; "one cylinder, its crank in plain sight"), and the off-roader's scenes na
 **Tests.** `CarTests.theV6TakesGasolineAndTheDieselLetsItOut` (renamed) and `GasolineTests.theGasolineRecipesLoad`,
 which now checks the belt in the engine's recipe and the one gasoline engine in the V6's. `tools/gen_oil.py` checks,
 each time it runs, that the diesel's piston crown stays in its bore all the way round (it fails on the first try's
-numbers). Merged with main at 0.58.1, in fresh test worlds, 669 of 669 plain, 676 of 676 with companions and
-669 of 669 with FTB Quests (174 quests), as 0.58.1 had them.
+numbers). Merged with main at 0.59.0, in fresh test worlds, 674 of 674 plain, 681 of 681 with companions and
+674 of 674 with FTB Quests (174 quests), as 0.59.0 had them.
 
 **Checked in game.** In a dev client joined to a dev server, on Flywheel's instancing backend: four V6s on levers,
 one facing each way, and four diesels, one each way, cranked by creative motors taken away once they caught, all
@@ -7073,8 +7073,7 @@ against the tank and the counterweights against their discs. Each pair is now a 
 moved in from the plate's edge as far as the front ones are), and the generators' models check clean. Where moving
 parts meet, the belt is a tenth of a pixel wider than the crank's pulley and proud of the rims, and the cam pulleys a
 tenth narrower than the crank's, so where their rims cross their faces are 0.05 px apart. Seen again in game, every
-part is in place. The diesel's flywheel, unchanged since 0.36.1, still has some, left to that thread. The GameTests
-above ran before this, which changes only models and the car's picture, none of which a server loads.
+part is in place. The diesel's flywheel, unchanged since 0.36.1, still has some, left to that thread.
 
 Known gaps: the car's V6 turns at a pace the eye can follow, not its real speed; JEI's diesel page shows it from its
 flywheel side and front, where little of its open works shows.
