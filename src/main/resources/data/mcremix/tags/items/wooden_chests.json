@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:chest",
+    "mcremix:spruce_chest",
+    "mcremix:birch_chest",
+    "mcremix:jungle_chest",
+    "mcremix:acacia_chest",
+    "mcremix:dark_oak_chest",
+    "mcremix:mangrove_chest",
+    "mcremix:cherry_chest",
+    "mcremix:bamboo_chest",
+    "mcremix:crimson_chest",
+    "mcremix:warped_chest"
+  ]
+}

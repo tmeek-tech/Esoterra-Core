@@ -10107,6 +10107,9 @@ if __name__ == '__main__':
     # the hand flask (lab glass carried with what it holds, 0.56.0): its cork, model and recipe
     import gen_flasks
     gen_flasks.run(sys.modules[__name__])
+    # a chest, a trapped chest and a crafting table in every wood (0.64.0)
+    import gen_wood
+    gen_wood.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

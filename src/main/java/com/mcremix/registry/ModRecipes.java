@@ -20,6 +20,7 @@ import com.mcremix.kiln.SteelFurnaceRecipe;
 import com.mcremix.lab.DistillingRecipe;
 import com.mcremix.pressurizer.PressurizingRecipe;
 import com.mcremix.pressurizer.VacuumSealingRecipe;
+import com.mcremix.wood.MixedPlanksRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeSerializer;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 
@@ -44,6 +45,13 @@ public class ModRecipes {
 	/** A shapeless crafting recipe that gives back the glass bottle a water bottle was poured from: dough (0.41.0). */
 	public static final RegistryObject<RecipeSerializer<KeepBottleRecipe>> KEEP_BOTTLE_SERIALIZER =
 		SERIALIZERS.register("crafting_shapeless_keep_bottle", KeepBottleRecipe.Serializer::new);
+
+	/**
+	 * Vanilla's chest and crafting table from mixed planks, or planks of a wood without its own (wood/, 0.64.0): a
+	 * shaped crafting recipe that leaves planks of one wood with its own chest and table to that wood's recipe.
+	 */
+	public static final RegistryObject<RecipeSerializer<MixedPlanksRecipe>> MIXED_PLANKS_SERIALIZER =
+		SERIALIZERS.register("crafting_shaped_mixed_planks", MixedPlanksRecipe.Serializer::new);
 
 	/** What the crucible melts: an item into molten metal. */
 	public static final RegistryObject<RecipeType<MeltingRecipe>> MELTING_TYPE =
