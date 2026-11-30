@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dyed_candle",
+  "ingredients": [
+    {
+      "item": "minecraft:candle"
+    },
+    {
+      "item": "mcremix:sage_dye"
+    }
+  ],
+  "result": {
+    "item": "mcremix:sage_candle"
+  }
+}

@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "create:mauve_valve_handle",
+    "create:plum_valve_handle",
     "create:lilac_valve_handle",
     "create:indigo_valve_handle",
     "create:periwinkle_valve_handle",
     "create:malachite_green_valve_handle",
     "create:mint_valve_handle",
     "create:maroon_valve_handle",
-    "create:rose_valve_handle"
+    "create:orchid_valve_handle",
+    "create:ochre_valve_handle",
+    "create:tan_valve_handle",
+    "create:sienna_valve_handle",
+    "create:coral_valve_handle",
+    "create:teal_valve_handle",
+    "create:aqua_valve_handle",
+    "create:forest_green_valve_handle",
+    "create:sage_valve_handle"
   ]
 }

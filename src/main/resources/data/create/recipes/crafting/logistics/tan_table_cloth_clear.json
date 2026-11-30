@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:tan_table_cloth"
+    }
+  ],
+  "result": {
+    "item": "create:tan_table_cloth"
+  }
+}

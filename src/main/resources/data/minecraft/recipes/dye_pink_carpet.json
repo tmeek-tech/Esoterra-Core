@@ -53,7 +53,7 @@
         "item": "minecraft:black_carpet"
       },
       {
-        "item": "mcremix:mauve_carpet"
+        "item": "mcremix:plum_carpet"
       },
       {
         "item": "mcremix:lilac_carpet"
@@ -74,7 +74,31 @@
         "item": "mcremix:maroon_carpet"
       },
       {
-        "item": "mcremix:rose_carpet"
+        "item": "mcremix:orchid_carpet"
+      },
+      {
+        "item": "mcremix:ochre_carpet"
+      },
+      {
+        "item": "mcremix:tan_carpet"
+      },
+      {
+        "item": "mcremix:sienna_carpet"
+      },
+      {
+        "item": "mcremix:coral_carpet"
+      },
+      {
+        "item": "mcremix:teal_carpet"
+      },
+      {
+        "item": "mcremix:aqua_carpet"
+      },
+      {
+        "item": "mcremix:forest_green_carpet"
+      },
+      {
+        "item": "mcremix:sage_carpet"
       }
     ]
   ],

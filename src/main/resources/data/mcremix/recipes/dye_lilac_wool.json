@@ -56,7 +56,7 @@
         "item": "minecraft:black_wool"
       },
       {
-        "item": "mcremix:mauve_wool"
+        "item": "mcremix:plum_wool"
       },
       {
         "item": "mcremix:indigo_wool"
@@ -74,7 +74,31 @@
         "item": "mcremix:maroon_wool"
       },
       {
-        "item": "mcremix:rose_wool"
+        "item": "mcremix:orchid_wool"
+      },
+      {
+        "item": "mcremix:ochre_wool"
+      },
+      {
+        "item": "mcremix:tan_wool"
+      },
+      {
+        "item": "mcremix:sienna_wool"
+      },
+      {
+        "item": "mcremix:coral_wool"
+      },
+      {
+        "item": "mcremix:teal_wool"
+      },
+      {
+        "item": "mcremix:aqua_wool"
+      },
+      {
+        "item": "mcremix:forest_green_wool"
+      },
+      {
+        "item": "mcremix:sage_wool"
       }
     ]
   ],

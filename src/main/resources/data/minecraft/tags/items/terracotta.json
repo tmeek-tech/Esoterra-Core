@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:mauve_terracotta",
+    "mcremix:plum_terracotta",
     "mcremix:lilac_terracotta",
     "mcremix:indigo_terracotta",
     "mcremix:periwinkle_terracotta",
     "mcremix:malachite_green_terracotta",
     "mcremix:mint_terracotta",
     "mcremix:maroon_terracotta",
-    "mcremix:rose_terracotta"
+    "mcremix:orchid_terracotta",
+    "mcremix:ochre_terracotta",
+    "mcremix:tan_terracotta",
+    "mcremix:sienna_terracotta",
+    "mcremix:coral_terracotta",
+    "mcremix:teal_terracotta",
+    "mcremix:aqua_terracotta",
+    "mcremix:forest_green_terracotta",
+    "mcremix:sage_terracotta"
   ]
 }

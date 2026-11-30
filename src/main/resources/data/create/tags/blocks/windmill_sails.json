@@ -1,13 +1,21 @@
 {
   "replace": false,
   "values": [
-    "create:mauve_sail",
+    "create:plum_sail",
     "create:lilac_sail",
     "create:indigo_sail",
     "create:periwinkle_sail",
     "create:malachite_green_sail",
     "create:mint_sail",
     "create:maroon_sail",
-    "create:rose_sail"
+    "create:orchid_sail",
+    "create:ochre_sail",
+    "create:tan_sail",
+    "create:sienna_sail",
+    "create:coral_sail",
+    "create:teal_sail",
+    "create:aqua_sail",
+    "create:forest_green_sail",
+    "create:sage_sail"
   ]
 }
