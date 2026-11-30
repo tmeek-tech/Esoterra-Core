@@ -260,7 +260,6 @@ def lang():
         'mcremix.offroader.tank_full': 'The tank is full',
         'mcremix.offroader.fuel': 'Fuel: %s / %s mB',
         'mcremix.offroader.boot': 'Off-Roader Boot',
-        'mcremix.offroader.no_room': 'Not enough room for the whole car here',
         'mcremix.offroader.no_engine': 'It has no engine',
         'mcremix.offroader.no_wheels': 'It\'s missing a wheel',
         # its engine is a Gasoline Engine (0.66.0): it runs on gasoline or naphtha, and turns a diesel away

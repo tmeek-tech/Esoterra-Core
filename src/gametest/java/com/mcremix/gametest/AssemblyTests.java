@@ -182,8 +182,8 @@ public class AssemblyTests {
 	// ------------------------------------------------------------------------------------------------ telling
 
 	/**
-	 * A core says what it still needs: used with an empty hand, how many of each block and how many cells something is
-	 * in the way of; through goggles, the same as a list. Cleared and finished, using it assembles it.
+	 * A core says what it still needs through goggles: how many of each block and how many cells something is in the
+	 * way of. Used with an empty hand it says nothing (Taran asked for no pop-up); cleared and finished, it assembles.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void aCoreSaysWhatItStillNeeds(GameTestHelper h) {
@@ -198,20 +198,19 @@ public class AssemblyTests {
 			&& plan.missing().get(ModBlocks.STEEL_CASING.get()) == 2 && plan.blocked() == 1,
 			"it should need two bricks and two casings, one blocked: " + plan.missing() + ", " + plan.blocked());
 
+		// used with an empty hand, it says nothing (Taran asked for no pop-up): goggles tell
 		TestPlayer player = GT.player(h, p(6, 2, 2));
 		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 		GT.click(h, player, core, Direction.NORTH, 0.5, ItemStack.EMPTY);
-		String said = player.actionBar.isEmpty() ? "" : Keys.of(player.actionBar.get(player.actionBar.size() - 1));
-		h.assertTrue(said.startsWith("[mcremix.assembly.needs]") && said.contains("2[block.minecraft.bricks]")
-			&& said.contains("2[block.mcremix.steel_casing]") && said.contains("[mcremix.assembly.blocked]1"),
-			"it should say what it needs and that one is in the way: " + said);
+		h.assertTrue(player.actionBar.isEmpty(), "it should say nothing, said " + Keys.of(player.actionBar));
 
 		SectionCoreBlockEntity be = (SectionCoreBlockEntity) h.getBlockEntity(core);
 		List<Component> goggles = new ArrayList<>();
 		be.addToGoggleTooltip(goggles, false);
 		String read = Keys.of(goggles);
 		h.assertTrue(read.contains("[mcremix.goggles.assembly.needs]") && read.contains("2[block.minecraft.bricks]")
-			&& read.contains("[mcremix.assembly.blocked]1"), "goggles should list it too: " + read);
+			&& read.contains("2[block.mcremix.steel_casing]") && read.contains("[mcremix.assembly.blocked]1"),
+			"goggles should list it: " + read);
 
 		// finished but for someone standing in it: nothing in the hearth is open, so it just assembles when used
 		h.setBlock(stone, ModBlocks.STEEL_CASING.get());

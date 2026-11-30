@@ -2413,7 +2413,6 @@ def gen_lang():
         'mcremix.goggles.casing': 'Support: %s casing',
         'mcremix.goggles.inside': 'Holds: %s',
         'mcremix.goggles.temperature': 'Temperature: %s °C (melts at %s °C)',
-        'mcremix.bracket.nothing_to_bolt_to': 'Nothing solid beside it to bolt a bracket to',
         'mcremix.goggles.patina.unaffected': 'Bright',
         'mcremix.goggles.patina.exposed': 'Tarnished',
         'mcremix.goggles.patina.weathered': 'Weathered',
@@ -2463,8 +2462,6 @@ def gen_lang():
         'mcremix.saw_blade.iron': 'Iron blade: cuts wood and stone',
         'mcremix.saw_blade.gold': 'Gold blade: cuts wood, too soft for stone',
         'mcremix.saw_blade.diamond': 'Diamond blade: cuts wood and stone',
-        'mcremix.furnace.cold': 'This furnace is cracked and cold for good. Build a new Furnace to fire things in, and cook food on a Campfire.',
-        'mcremix.furnace.workstation': 'It cannot cook any more, but villagers still work at it. Fire things in a Furnace, and cook food on a Campfire.',
         'mcremix.jei.kiln': 'Furnace',
         'mcremix.jei.kiln_heat': 'Furnace Heat',
         'mcremix.jei.bloom_striking': 'Striking Blooms',
@@ -5900,7 +5897,7 @@ def gen_boiler_gauges():
 
 
 def steam_engine_lang():
-    lang = {'mcremix.steam_engine.fits': '%s goes only on %s boilers'}
+    lang = {}
     for m in ENGINE_MATERIALS:
         name = title_case(m)
         lang[f'block.mcremix.{engine_name(m)}'] = f'{name} Steam Engine'
@@ -6588,9 +6585,6 @@ def plastics_lang():
         'mcremix.goggles.steel_furnace.backing_up': '%s backing up: it has nowhere to spill',
         'mcremix.goggles.steel_furnace.pooled': '%s pooled inside, %s mB',
         'mcremix.goggles.furnace.unlit': 'Not lit: use flint and steel or a fire charge',
-        'mcremix.furnace.nothing_to_light': 'There is no fuel in it to catch',
-        'mcremix.steel_furnace.nothing_to_light': 'Nothing to catch: pipe fuel in from underneath first',
-        'mcremix.steel_furnace.piped_fuel_only': 'A Steel Furnace only burns fuel piped in from underneath',
         'mcremix.goggles.bellows.sealed': 'A Steel Furnace is sealed: air does nothing for it',
         'mcremix.jei.steel_furnace_fuel': 'Steel Furnace Fuel',
         'mcremix.jei.steel_furnace_fuel.piped': 'Piped into a lit Steel Furnace from underneath and burnt as it comes; what comes faster than it burns is lost',
@@ -6689,11 +6683,6 @@ def vat_mixer_lang():
         'mcremix.goggles.vat_mixer.other_material': 'Does not fit a vat of this material',
         'mcremix.goggles.vat_mixer.idle': 'Nothing in the vat to mix',
         'mcremix.goggles.vat_mixer.mixing': 'Mixing',
-        'mcremix.vat_mixer.fits': '%s only fits %s',
-        'mcremix.vat_mixer.kind.copper': 'copper vats',
-        'mcremix.vat_mixer.kind.iron': 'iron vats',
-        'mcremix.vat_mixer.kind.steel': 'steel vats',
-        'mcremix.vat_mixer.kind.aluminium': 'aluminium vats',
         'mcremix.jei.vat_mixing': 'Vat Mixing',
         'mcremix.jei.vat_mixing.time': '%ss a batch at %s RPM',
         'mcremix.jei.vat_mixing.vat': 'Only in a vat, which holds gases: a basin lets them go',

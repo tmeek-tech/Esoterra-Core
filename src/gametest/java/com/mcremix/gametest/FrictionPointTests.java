@@ -41,7 +41,6 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -81,7 +80,7 @@ public class FrictionPointTests {
 		return h.getBlockEntity(rel) instanceof ShaftSupport.Holdable holdable && holdable.mcremix$wasHeld();
 	}
 
-	/** Whether nothing went up above the hotbar: a part that won't go says nothing (Taran asked for no pop-up). */
+	/** Whether nothing went up above the hotbar: what won't go says nothing (Taran asked for no pop-up). */
 	static boolean saidNothing(TestPlayer player) {
 		return player.actionBar.isEmpty();
 	}
@@ -372,8 +371,7 @@ public class FrictionPointTests {
 		GT.click(h, player, high, Direction.UP, 0, brackets);
 		h.assertTrue(GT.bracketOn(h, high) == null, "a bracket with nothing solid beside the shaft should not go on");
 		h.assertTrue(brackets.getCount() == 4, "a bracket that did not go on should not be used");
-		h.assertTrue(player.actionBar.stream().anyMatch(m -> m.getContents() instanceof TranslatableContents t
-			&& t.getKey().equals("mcremix.bracket.nothing_to_bolt_to")), "the player should be told there is nothing to bolt to");
+		h.assertTrue(saidNothing(player), "and say nothing, said " + player.actionBar);
 		h.assertFalse(FrictionPoints.isFrictionPoint(h.getLevel(), h.absolutePos(high), h.getBlockState(high)),
 			"a bare shaft with no bracket is no friction point");
 
@@ -390,12 +388,6 @@ public class FrictionPointTests {
 		h.assertTrue(FrictionPoints.isFrictionPoint(h.getLevel(), h.absolutePos(byWall), h.getBlockState(byWall)),
 			"a shaft with a bolted bracket should be a friction point");
 		h.succeed();
-	}
-
-	/** Whether the player was told above the hotbar that a bracket has nothing to bolt to. */
-	static boolean toldNothingToBoltTo(TestPlayer player) {
-		return player.actionBar.stream().anyMatch(m -> m.getContents() instanceof TranslatableContents t
-			&& t.getKey().equals("mcremix.bracket.nothing_to_bolt_to"));
 	}
 
 	/**
@@ -446,7 +438,7 @@ public class FrictionPointTests {
 		GT.click(h, player, p(12, 3, 4), Direction.EAST, .5, brackets);
 		h.assertTrue(isAir(h, p(13, 3, 4)), "a bracket with nothing solid beside it should not go down");
 		h.assertTrue(brackets.getCount() == 6, "a bracket that did not go down should not be used");
-		h.assertTrue(toldNothingToBoltTo(player), "the player should be told there is nothing to bolt to");
+		h.assertTrue(saidNothing(player), "and say nothing, said " + player.actionBar);
 
 		// Create's metal bracket goes down too, and drops when its wall goes
 		BlockPos metalOnWall = p(8, 2, 9);

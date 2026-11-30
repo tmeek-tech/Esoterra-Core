@@ -24,9 +24,7 @@ import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
@@ -151,7 +149,7 @@ public class VatMixerBlock extends HorizontalKineticBlock implements IBE<VatMixe
 	/**
 	 * What placing {@code block} with this context puts down instead of the block itself, from {@code BlockItem}: its
 	 * vat form, if it is a mixer used on the side of a tank of a vat it fits. Used on a vat it does not fit, nothing is
-	 * placed, and the player is told which vats it fits. Null to place the block as usual.
+	 * placed, with no pop-up saying which vats it fits (Taran asked for none). Null to place the block as usual.
 	 */
 	@Nullable
 	public static Placement placement(Block block, BlockPlaceContext context) {
@@ -165,13 +163,8 @@ public class VatMixerBlock extends HorizontalKineticBlock implements IBE<VatMixe
 		Kind kind = Kind.of(level.getBlockState(context.getClickedPos().relative(face.getOpposite())));
 		if (kind == null)
 			return null;
-		if (kind != form.fits) {
-			Player player = context.getPlayer();
-			if (player != null && !level.isClientSide)
-				player.displayClientMessage(Component.translatable("mcremix.vat_mixer.fits", block.getName(),
-					Component.translatable("mcremix.vat_mixer.kind." + form.fits.id())), true);
+		if (kind != form.fits)
 			return Placement.REFUSED;
-		}
 		return new Placement(form.defaultBlockState().setValue(HORIZONTAL_FACING, face.getOpposite()));
 	}
 

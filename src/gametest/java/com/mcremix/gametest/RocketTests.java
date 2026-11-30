@@ -9,6 +9,7 @@ import java.util.UUID;
 import java.util.stream.IntStream;
 
 import com.mcremix.McRemix;
+import com.mcremix.assembly.SectionCoreBlockEntity;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.heat.HeatSources;
@@ -568,12 +569,17 @@ public class RocketTests {
 				h.assertTrue(kinds(stack).equals(List.of(Kind.ENGINE, Kind.KEROSENE_TANK)) && stack.pad != null,
 					"they should stack: " + kinds(stack));
 				h.assertBlockPresent(ModRocket.OXYGEN_TANK_CORE.get(), core(oxygenTank(), lox));
+				// its core says nothing when used (Taran asked for no pop-up); goggles say a casing is wanted where
+				// something is in the way
+				player.actionBar.clear();
 				GT.click(h, player, core(oxygenTank(), lox), Direction.NORTH, 0.5, ItemStack.EMPTY);
-				List<String> said = actionBar(player);
-				String last = said.isEmpty() ? "" : said.get(said.size() - 1);
-				h.assertTrue(last.contains("1[block.mcremix.aluminium_casing]")
-					&& last.contains("[mcremix.assembly.blocked]1"), "its core should say a casing is wanted where "
-						+ "something is in the way: " + last);
+				h.assertTrue(actionBar(player).isEmpty(), "its core should say nothing: " + actionBar(player));
+				List<Component> goggles = new ArrayList<>();
+				((SectionCoreBlockEntity) h.getBlockEntity(core(oxygenTank(), lox))).addToGoggleTooltip(goggles, false);
+				String read = Keys.of(goggles);
+				h.assertTrue(read.contains("1[block.mcremix.aluminium_casing]")
+					&& read.contains("[mcremix.assembly.blocked]1"),
+					"goggles on its core should say a casing is wanted where something is in the way: " + read);
 				// the stone mined out and the casing put in by a deployer or a schematicannon
 				h.setBlock(stone, ModBlocks.ALUMINIUM_CASING.get());
 			})
@@ -587,8 +593,8 @@ public class RocketTests {
 	}
 
 	/**
-	 * A mob where a nose's cone goes keeps the nose from assembling, and its core says to clear the space; one in the
-	 * air at a top corner, clear of the cone, doesn't.
+	 * A mob where a nose's cone goes keeps the nose from assembling, its core saying nothing (Taran asked for no
+	 * pop-up); one in the air at a top corner, clear of the cone, doesn't.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void onlyAMobWhereItsConeGoesKeepsANoseFromAssembling(GameTestHelper h) {
@@ -606,8 +612,8 @@ public class RocketTests {
 			.thenExecuteAfter(1, () -> {
 				h.assertBlockPresent(ModRocket.NOSE_CORE.get(), core);
 				GT.click(h, player, core, HATCH, 0.5, ItemStack.EMPTY);
-				h.assertTrue(actionBar(player).contains("[mcremix.assembly.clear]"),
-					"with a mob where its cone goes, its core should say to clear the space: " + actionBar(player));
+				h.assertTrue(actionBar(player).isEmpty(), "with a mob where its cone goes, its core should say nothing: "
+					+ actionBar(player));
 				h.assertBlockPresent(ModRocket.NOSE_CORE.get(), core);
 				// a top corner is open air but for the cone at its middle, so a mob there is out of the way
 				Vec3 beside = h.absoluteVec(new Vec3(6.75, 6.05, 6.75));

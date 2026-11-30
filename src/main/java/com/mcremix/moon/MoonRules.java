@@ -9,10 +9,8 @@ import com.mcremix.kiln.SteelFurnaceBlockEntity;
 
 import it.unimi.dsi.fastutil.longs.LongLinkedOpenHashSet;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -198,7 +196,6 @@ public class MoonRules {
 		BlockState state = event.getPlacedBlock();
 		if (flame(state)) {
 			event.setCanceled(true);
-			tell(event.getEntity());
 			return;
 		}
 		if ((state.getBlock() instanceof CampfireBlock || state.getBlock() instanceof AbstractCandleBlock)
@@ -219,12 +216,5 @@ public class MoonRules {
 			return;
 		event.setCanceled(true);
 		event.setCancellationResult(InteractionResult.FAIL);
-		if (!level.isClientSide)
-			tell(event.getEntity());
-	}
-
-	private static void tell(Entity entity) {
-		if (entity instanceof Player player)
-			player.displayClientMessage(Component.translatable("mcremix.moon.no_fire"), true);
 	}
 }

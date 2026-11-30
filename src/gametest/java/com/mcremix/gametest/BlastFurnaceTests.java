@@ -511,11 +511,12 @@ public class BlastFurnaceTests {
 
 		TestPlayer player = GT.player(h, p(13, 2, 9));
 		GT.click(h, player, noTop.offset(1, 3, 2), Direction.SOUTH, .5, new ItemStack(Items.FLINT_AND_STEEL));
-		h.assertTrue(said(player).contains("[" + Problem.NO_TOP.key() + "]") && !core(h, noTop).isLit(),
-			"lit with no top, it should stay out and say it wants a top: " + said(player));
+		h.assertTrue(player.actionBar.isEmpty() && !core(h, noTop).isLit(),
+			"lit with no top, it should stay out, saying nothing (Taran asked for no pop-up): " + said(player));
 		GT.click(h, player, tall.offset(1, 0, 2), Direction.SOUTH, .5, new ItemStack(Items.FLINT_AND_STEEL));
-		h.assertTrue(said(player).contains("[mcremix.blast_furnace.no_coke]") && !whole.isLit(),
-			"a whole furnace with no coke should stay out and say so: " + said(player));
+		h.assertTrue(player.actionBar.isEmpty() && !whole.isLit(),
+			"a whole furnace with no coke should stay out, saying nothing: " + said(player));
+		h.assertTrue(Keys.of(whole.light()).equals("[mcremix.blast_furnace.no_coke]"), "for want of coke");
 		charge(h, tall, 4, ModItems.COAL_COKE.asStack());
 		ItemStack flint = new ItemStack(Items.FLINT_AND_STEEL);
 		GT.click(h, player, tall.offset(1, 0, 2), Direction.SOUTH, .5, flint);
@@ -534,19 +535,21 @@ public class BlastFurnaceTests {
 		((IHaveGoggleInformation) h.getBlockEntity(lone)).addToGoggleTooltip(lines, false);
 		h.assertTrue(Keys.of(lines).contains("[mcremix.goggles.blast_furnace.no_hearth]"),
 			"a bosh on the ground should say it has no hearth: " + Keys.of(lines));
-		GT.click(h, player, lone.offset(1, 0, 2), Direction.SOUTH, .5, new ItemStack(Items.FLINT_AND_STEEL));
-		h.assertTrue(said(player).contains("[mcremix.blast_furnace.no_hearth]"),
-			"and so should flint and steel on it: " + said(player));
-		// a top on the ground says so to ore, and lets a block be built against it
+		ItemStack unused = new ItemStack(Items.FLINT_AND_STEEL);
+		GT.click(h, player, lone.offset(1, 0, 2), Direction.SOUTH, .5, unused);
+		h.assertTrue(player.actionBar.isEmpty() && unused.getDamageValue() == 0,
+			"flint and steel on it should do nothing and say nothing: " + said(player));
+		// a top on the ground takes no ore, saying nothing, and lets a block be built against it
 		BlockPos loneTop = p(6, 2, 10);
 		section(h, Kind.TOP, loneTop, north);
 		player.actionBar.clear();
 		GT.click(h, player, loneTop.offset(1, 0, 2), Direction.SOUTH, .5, new ItemStack(Items.STONE_BRICKS));
 		h.assertTrue(h.getBlockState(loneTop.offset(1, 0, 3)).is(Blocks.STONE_BRICKS) && player.actionBar.isEmpty(),
 			"stone bricks should be built against a top on the ground: " + said(player));
-		GT.click(h, player, loneTop.offset(1, 0, 2), Direction.SOUTH, .5, new ItemStack(Items.RAW_IRON));
-		h.assertTrue(said(player).contains("[mcremix.blast_furnace.no_hearth]"),
-			"ore on it should be told there's no hearth: " + said(player));
+		ItemStack ore = new ItemStack(Items.RAW_IRON);
+		GT.click(h, player, loneTop.offset(1, 0, 2), Direction.SOUTH, .5, ore);
+		h.assertTrue(player.actionBar.isEmpty() && ore.getCount() == 1,
+			"ore on it should stay in hand, with nothing said: " + said(player));
 		h.succeed();
 	}
 
@@ -954,8 +957,9 @@ public class BlastFurnaceTests {
 		HotBlastStoveBlockEntity stove = stove(h, origin, Direction.NORTH);
 		TestPlayer player = GT.player(h, p(3, 2, 1));
 		GT.click(h, player, origin, Direction.NORTH, .5, new ItemStack(Items.FLINT_AND_STEEL));
-		h.assertTrue(!stove.isLit() && said(player).contains("[mcremix.hot_blast_stove.no_gas]"),
-			"with no gas it should stay out and say so: " + said(player));
+		h.assertTrue(!stove.isLit() && player.actionBar.isEmpty(),
+			"with no gas it should stay out, saying nothing (Taran asked for no pop-up): " + said(player));
+		h.assertTrue(Keys.of(stove.light()).equals("[mcremix.hot_blast_stove.no_gas]"), "for want of gas");
 		IFluidHandler side = plinth(stove, Direction.WEST);
 		h.assertTrue(side.fill(CoolingTests.water(100), FluidAction.EXECUTE) == 0, "no water goes in");
 		h.assertTrue(side.fill(Chemical.BLAST_FURNACE_GAS.stack(1000), FluidAction.EXECUTE) == 1000,
