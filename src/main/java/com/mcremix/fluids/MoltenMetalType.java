@@ -20,7 +20,7 @@ import net.minecraftforge.fluids.FluidType;
 
 /**
  * A molten metal: lava's weight and pace for anything wading in it, its own glow, and its own still and flowing
- * textures, drawn in its colours and not tinted (tools/gen_molten.py, 0.79.0: until then every metal was one grey
+ * textures, drawn in its colours and not tinted (tools/gen_molten.py, 0.82.0: until then every metal was one grey
  * texture tinted with {@link MoltenMetal#tint}).
  */
 public class MoltenMetalType extends FluidType {

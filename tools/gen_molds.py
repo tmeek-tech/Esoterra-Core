@@ -11,7 +11,7 @@ are SandMoldBlock's, which the block's shape, the renderer drawing the metal and
 
 The sand is vanilla's, packed: a little darker and smoother than loose sand, and darker and smoother still where the
 pattern was pressed into it. A mold with metal in it shows the metal in its hollow: drawn by SandMoldRenderer when set
-down, and as a glowing face in the item's model, in that metal's own molten texture (0.79.0, gen_molten): the item's
+down, and as a glowing face in the item's model, in that metal's own molten texture (0.82.0, gen_molten): the item's
 "metal" property (McRemixClient) is the metal's place in MoltenMetal, a 32nd for each, as gen_assets' MOLTEN lists them.
 """
 import gen_colours as C

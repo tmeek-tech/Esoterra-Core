@@ -8877,3 +8877,64 @@ Pictures in `builds/screenshots/0.81.0`.
 
 Known gaps: funnels, hoppers and Create's contraptions still can't reach the chests; only the chests in
 `mcremix:wooden_chests` go in, so another mod's chests would need adding to it.
+
+## 119. Molten metals each drawn in their own colours (0.82.0)
+
+Taran wrote on 2026-11-30 at 23:59 UTC: "Can you improve the textures for molten metals?" Read as: every molten metal's
+still and flowing textures, and everything that shows them (buckets, tanks, crucibles, molds, lab glass), should look
+like that metal molten, the hot ones glowing, each telling itself apart from the others at a glance, and clean as
+Taran's texture rules ask.
+
+**Before.** Every molten metal had the same textures, `molten_metal_still.png` and `molten_metal_flow.png`, a pale grey
+swirl that `MoltenMetalType.getTintColor` multiplied by the metal's colour: the metals differed only in hue, none of
+them glowed, and the silver ones were flat grey.
+
+**Each its own textures.** `tools/gen_molten.py` (new) draws `molten_<metal>_still.png` (16 x 16, 32 frames of three
+ticks, blended) and `molten_<metal>_flow.png` (32 x 32, 32 frames of two ticks, scrolling a pixel a frame) for every
+metal. The surface is the same for all: small soft swells churning in place, as vanilla's lava's do, so a pool shows no
+one shape repeating block after block; light on the swells from the upper left; and skins that gather where the metal
+is coolest and drift across it. Every noise in it (`Noise`, `Fbm`, `Surface`) repeats across the texture and round the
+loop, so the textures tile and loop. Each kind of metal draws that surface its own way (`LOOKS`, `colour`):
+
+- **Glowing** (`glow`): a ramp from the colour of the metal's coolest skin to its hottest, after the colour hot metal
+  glows at its heat with the metal's own colour in it, and a sheen along the swells facing the light. Steel nearly
+  white; iron a pale yellow with thin redder skins; gold a deep yellow, the glossiest; brass a paler yellow, skinned
+  white with zinc oxide as brass is when its zinc burns off; pig iron orange, flecked with grey kish; bronze amber
+  under brown dross; copper a salmon red.
+- **Netherite** (`seams`): dark, glowing orange only in winding seams.
+- **Melting low** (`mirror`): tin, lead and solder (Warm), zinc and aluminium (Hot) barely glow. They shine like liquid
+  silver, their broader swells catching the sky where they face the light, under dross of their own: tin's faintly
+  straw, zinc's white, aluminium's grey (with a faint warm glow low in it, being Hot), solder's dull and the metal
+  darker than tin's, and lead's oxide film coloured as oil on water is. Molten sodium, the electrolyser's (a chemical),
+  is drawn this way too, bright, crusting white.
+
+Measured as Taran's texture rules ask (sd over mean luma, and the darkest 2% of pixels as a share of the mean, over
+every frame): from 0.027 and 0.947 (tin) to 0.162 and 0.667 (bronze), and netherite 0.224 and 0.752, against vanilla's
+`lava_still.png` at 0.148 and 0.822.
+
+`gen_assets.py` calls `save_molten` for each metal in `MOLTEN` and for `molten_sodium`, and gives each metal's block a
+model of its own (`models/block/molten_<metal>.json`, its particle the metal's still texture). The shared textures,
+`molten_frame`, `molten_textures` and `models/block/molten_metal.json` are gone.
+
+**Not tinted.** `MoltenMetalType` names each metal's own still and flowing textures (read only when something is drawn,
+as Forge calls `initializeClient` from `FluidType`'s constructor, before a subclass's fields are set) and no longer
+tints them, so everything that draws a fluid from its type shows the metal as drawn: the fluid in the world and its
+pipe streams, Forge's buckets, every tank, the crucible, the Bessemer converter, the blast furnace's hearth, lab glass,
+Ponder and JEI. `MoltenMetal.tint` is now the colour each still texture averages: what is seen from inside it, and a
+sand mold's bar as it fills.
+
+**Molds.** A full sand mold was the one grey texture tinted by an item colour handler in `McRemixClient`. It now has a
+model for each metal: `gen_molds.py` writes `<mold>_filled_<metal>.json`, the filled model with that metal's still
+texture, and the mold's overrides pick one by a new item property, `mcremix:metal`, a 32nd for each metal by its place
+in `MoltenMetal` (`McRemixClient`), in order, so that the last a stack meets is its own metal. The colour handler is
+gone.
+
+**Tests.** `aFullMoldShowsItsOwnMetal` (new, `SandMoldTests`): every metal has its own still and flowing textures and
+their `.mcmeta`; its tint is the colour its still texture averages, to within 4 in each channel; and in both molds, the
+override Minecraft picks for each metal is that metal's model, which shows its still texture.
+
+**Checked** with `tools/gen_assets.py` on the tree merged with 0.81.0 (a second run changed nothing), `tools/check_zfight.py` (0 fights), the
+GameTests (721 of 721 plain, 728 of 728 with companions, 721 of 721 with FTB Quests, on the tree merged with
+0.81.0) and in a dev client on a dev server: a
+pool of each metal and of sodium, windowed steel tanks of every metal one holds, a crucible of each, each in a bucket and
+in both molds, and four poured off a ledge. Pictures in `builds/screenshots/molten-metals-*.png`.

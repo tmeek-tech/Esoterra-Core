@@ -1,5 +1,5 @@
 """
-Molten metals, each in its own colours (0.79.0, Taran's ask of 2026-11-30: "Can you improve the textures for molten
+Molten metals, each in its own colours (0.82.0, Taran's ask of 2026-11-30: "Can you improve the textures for molten
 metals?"). Until then every metal was one pale grey texture multiplied by its colour, so they all looked alike and none
 of them glowed. Now each metal has its own still and flowing texture, drawn as it looks molten, and its fluid is not
 tinted (MoltenMetalType). gen_assets.py calls still() and flow() for every metal in its MOLTEN list, and for molten

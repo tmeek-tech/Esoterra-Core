@@ -136,7 +136,7 @@ public class SandMoldTests {
 	}
 
 	/**
-	 * 0.79.0 (Taran: better molten metal textures): every molten metal ships its own still and flowing textures, and a
+	 * 0.82.0 (Taran: better molten metal textures): every molten metal ships its own still and flowing textures, and a
 	 * full mold's item shows its own metal's. The item's model picks by the metal's place in MoltenMetal, a 32nd for
 	 * each (McRemixClient's "metal" property), so its overrides must list the metals in that order.
 	 */

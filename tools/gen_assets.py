@@ -4872,7 +4872,7 @@ def liquid_textures(palette, seed):
 def gen_chemicals():
     for n, (name, palette) in enumerate(CHEMICALS.items()):
         if name == 'molten_sodium':
-            # a metal too, so drawn as the molten metals are (0.79.0)
+            # a metal too, so drawn as the molten metals are (0.82.0)
             save_molten('sodium', name)
         else:
             still, flow = liquid_textures(palette, 1260 + n)
@@ -4923,7 +4923,7 @@ def rough_metal_texture(metal, seed):
 
 
 def save_molten(look, name):
-    """A molten metal's still and flowing textures, drawn in its own colours by gen_molten (0.79.0: until then every
+    """A molten metal's still and flowing textures, drawn in its own colours by gen_molten (0.82.0: until then every
     metal was one grey texture tinted)."""
     import gen_molten
     save_png(gen_molten.still(look), asset('textures', 'block', name + '_still.png'))
