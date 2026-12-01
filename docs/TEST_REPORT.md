@@ -11,25 +11,25 @@ too many zombie villagers." and "Remove the extra plane on the left side of the 
 and husks still rise as zombie villagers after dark, but alone and only until it has three about; then its zombies are
 plain ones and no zombie villager spawns in it until one of the three is gone (`zombieVillagersPerRuin`, 3). The
 converter's wind box intake, an 11 by 11 pixel panel standing 0.1 pixel off its left stand and wider than it, is gone,
-and its texture with it. Built on main at 0.84.0 (28f929ce), which is the shared source. Tested on 2026-12-01 against
+and its texture with it. Built on main at 0.85.0 (5d4fa850), which is the shared source. Tested on 2026-12-01 against
 the same versions as 0.46.1.
 
-**Result:** 0.86.0 built with no errors and passed every GameTest in a fresh test world: 723 of 723 plain, 730 of
-730 with `-Pcompanions` and 723 of 723 with `-Pquests`, where FTB Quests loaded 174 quests. In a dev world a plains ruin
+**Result:** 0.86.0 built with no errors and passed every GameTest in a fresh test world: 729 of 729 plain, 736 of
+736 with `-Pcompanions` and 729 of 729 with `-Pquests`, where FTB Quests loaded 174 quests. In a dev world a plains ruin
 at midnight held 1 to 3 zombie villagers over 8 minutes, never more, and the converter no longer shows the panel. Not
 checked: the jar on a real Forge server.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.86.0.jar`, 11,523,872 bytes, SHA-256 `abc5f4d5…53d6419c`; `builds/mcremix-1.20.1-0.86.0.zip` holds the same jar. Its `mods.toml` says 0.86.0, every other resource in it matches the source (`pack.mcmeta` as expanded), no PNG carries `caBX`, nothing names the intake, and nothing of the gametest source set is in it |
-| Generators | Pass | `tools/gen_assets.py` on main leaves the tree as it is; on the change it writes the converter's three models without the intake and nothing else (`intake.png` is deleted by hand, as nothing writes or uses it) |
+| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.86.0.jar`, 11,533,072 bytes, SHA-256 `1c60b6b0…43a493b8`; `builds/mcremix-1.20.1-0.86.0.zip` holds the same jar. Its `mods.toml` says 0.86.0, every other resource in it matches the source (`pack.mcmeta` as expanded), no PNG carries `caBX`, nothing names the intake, and nothing of the gametest source set is in it |
+| Generators | Pass | `tools/gen_assets.py` on main leaves the tree as it is; on the change it writes the converter's three models without the intake and nothing else (`intake.png` is deleted by hand, as nothing writes or uses it); after main's 0.85.0 was merged in it changes nothing |
 | Z-fighting | Pass | `tools/check_zfight.py`: 0 fights and 0 near fights |
 | Zombie villagers in a ruin | Pass | `zombiesInRuinsAreAFewZombieVillagers`, all in one tick: below the limit zombie and husk entries become single zombie villager entries as likely (95 and 80, 1 to 1), the biome's own one stays, and the same entries come back on the spawner's second check; with three zombie villagers spawned in the house, the list is zombie, husk and skeleton alone; with one discarded, the zombie villager entries are back. With the old spawn code put back the test fails: "a minecraft:zombie entry should become a zombie villager one as likely, coming alone" |
 | A ruin at midnight | Pass | Dev client joined to a dev server, superflat with villages: a plains ruin at midnight with the player 26 blocks over its middle, counted every 30 s for 8 minutes within 72 blocks of its middle: 1 to 3 zombie villagers every time, never more, with 0 to 2 zombies, 2 to 12 skeletons, 2 to 7 creepers and 1 to 12 spiders |
-| The converter | Pass | Dev client: one placed facing north, shot from in front on its left and from its left, before (main's models and texture put back, F3+T) and after ([before and after](../../builds/screenshots/0.86.0/converter-before-after.png)). The panel is gone and nothing else changed |
-| GameTests, plain | Pass | 723 of 723, the same count as main: the ruin test replaces the old one. Run twice, before and after the last change |
-| GameTests, with companions | Pass | 730 of 730, twice |
-| GameTests, with FTB Quests | Pass | 723 of 723 with `-Pquests`, twice: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables" |
+| The converter | Pass | Dev client (before the merge, as are the ruin counts: 0.85.0 touches neither): one placed facing north, shot from in front on its left and from its left, before (main's models and texture put back, F3+T) and after ([before and after](../../builds/screenshots/0.86.0/converter-before-after.png)). The panel is gone and nothing else changed |
+| GameTests, plain | Pass | 729 of 729 with 0.85.0 merged in, the same count as main: the ruin test replaces the old one. On 0.84.0, 723 of 723 twice, before and after the last change |
+| GameTests, with companions | Pass | 736 of 736 (730 of 730 twice on 0.84.0) |
+| GameTests, with FTB Quests | Pass | 729 of 729 with `-Pquests` (723 of 723 twice on 0.84.0): "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables" |
 | Review | Pass | One round over the diff: the spawner's two asks (pick and check) get the same entries within a tick, counts refresh when a zombie villager comes or goes, and a ruin at its limit drops the biome's own zombie villager entry too (added after the first test round, which then ran again). No bug found |
 | Not checked | — | The jar on a real Forge server; a ruin in a normal world with caves (the superflat one has none, so more of the mob cap lands in villages there) |
 

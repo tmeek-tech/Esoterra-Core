@@ -9133,7 +9133,7 @@ sounds weren't heard (no audio in the cloud).
 Taran wrote on 2026-12-01 at 17:02 UTC, in a list of nine changes and fixes: "Abandoned villages spawn too many zombie
 villagers." and "Remove the extra plane on the left side of the bessemer converter." This section covers those two;
 the threads "Light fires with sticks before flint" (0.85.0) and "Clean up JEI and Jade leftovers" take the rest. Built
-on main at 0.84.0 (28f929ce), which is the shared source.
+on main at 0.85.0 (5d4fa850), which is the shared source.
 
 **Zombie villagers in ruins, a few at a time.** Since 0.43.0 (section 57) every zombie and husk entry the natural
 spawner offered inside a village was swapped for a zombie villager entry as likely and in groups as big: four, as
@@ -9178,9 +9178,10 @@ client on a superflat world with villages, a plains ruin at midnight with the pl
 (so all of it is far enough off to spawn in) had 1 to 3 zombie villagers within 72 blocks of its middle in each of 16
 counts over 8 minutes, never more, with 0 to 2 plain zombies, 2 to 12 skeletons, 2 to 7 creepers and 1 to 12 spiders
 about. The converter was shot from in front on its left and from its left, with the old models and texture put back for
-the before pictures. GameTests: 723 of 723 plain, 730 of 730 with `-Pcompanions` and 723 of 723 with `-Pquests` (174
-quests), run again after the last change (the biome's own zombie villager entry dropped at the limit). Pictures in
-`builds/screenshots/0.86.0`.
+the before pictures. GameTests: 729 of 729 plain, 736 of 736 with `-Pcompanions` and 729 of 729 with `-Pquests` (174
+quests), on main's 0.85.0 merged in; on 0.84.0 they had passed twice, before and after the last change (the biome's own
+zombie villager entry dropped at the limit). The dev world checks ran before the merge, as 0.85.0 touches neither
+spawning nor the converter. Pictures in `builds/screenshots/0.86.0`.
 
 **Known gaps** (not to fix unless asked): zombie villagers a player brings into a ruin, or cures there, count towards
 its three, so a curing pen in a ruin keeps new ones from rising until those are cured or taken away; two villages
