@@ -8,8 +8,8 @@ vanilla or Create has for purple is written again for each new colour (vanilla's
 as Create registers its dyed blocks for every colour there is). Textures are vanilla's and Create's own, recoloured from
 the nearest vanilla colour in OKLab so they keep their shading, and only where the sixteen differ from one another, so
 a bed's frame and pillow, a candle's wick and a postbox's metal stay as they are. The glazed terracotta patterns, after
-Victorian encaustic tiles, and the dyes' crystals are drawn here, and the 0.58.0 base dyes' recipes written (the first
-four's are in gen_dyes.py, with the dye works).
+Victorian encaustic tiles, are drawn here, the dye items in gen_chem_items (dye_texture), and the 0.58.0 base dyes'
+recipes written (the first four's are in gen_dyes.py, with the dye works).
 
 Reads the Minecraft client jar, Forge's universal jar and Create's jar from Gradle's caches, in the versions
 gradle.properties names, so run ./gradlew compileJava once before it. gen_assets.py imports this before it wipes
@@ -307,40 +307,6 @@ JAR_INDEX = {MC: set(MC.namelist()), CREATE: set(CREATE.namelist()), FORGE: set(
 
 
 # ------------------------------------------------------------------------------------------------ drawn textures
-
-# the four coal tar dyes are crystals, not vanilla's petals and powders: a little heap of shards with a lustre
-# (aniline dyes crystallise with a metallic sheen). o outline, d dark, m mid, l light, h highlight
-CRYSTALS = [
-    '................',
-    '................',
-    '.......o........',
-    '......olo.......',
-    '......ohmo......',
-    '.....ohlmmo..o..',
-    '..o..olmmdo.olo.',
-    '.olo.olmmdooohmo',
-    'ohlmooolmddolmmo',
-    'ohmmdolhmmdolmdo',
-    'olmmdolmmmddlmdo',
-    '.ommdoommdddmddo',
-    '.oodddmmmdddddoo',
-    '..oddddddddddoo.',
-    '...oooooooooo...',
-    '................',
-]
-
-
-def crystal_dye(colour):
-    base = hexrgb(NEW[colour])
-    pal = {'o': shade(base, -0.30, 1.1), 'd': shade(base, -0.12), 'm': base, 'l': shade(base, 0.10),
-           'h': shade(base, 0.24, 0.6)}
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for y, row in enumerate(CRYSTALS):
-        for x, ch in enumerate(row):
-            if ch in pal:
-                img.putpixel((x, y), pal[ch] + (255,))
-    return img
-
 
 def glazed_figure(colour):
     """Glazed terracotta after Victorian encaustic tiles (Taran). Each design is a 32x32 figure, symmetric under
@@ -730,6 +696,19 @@ def kind_of(name):
     return max((k for k in KINDS if rest.startswith(k)), key=len, default=None)
 
 
+def dye_texture(colour):
+    """A new colour's dye item, drawn and shaded in gen_chem_items as the chemicals are: the crystal dyes a heap of
+    shards; the earth dyes vanilla's cocoa-brown dye's heap; the pale shades and orchid, mixed dyes, vanilla's mixed
+    dyes' drawing (pink's, lime's, purple's). The last two keep vanilla's contrast in their own colour."""
+    import gen_chem_items
+    rgb = hexrgb(NEW[colour])
+    if colour in BASE and colour not in EARTH:
+        return gen_chem_items.crystal_dye(rgb)
+    src = 'brown' if colour in EARTH else 'purple'
+    return gen_chem_items.restyled_dye(jar_png(MC, f'assets/minecraft/textures/item/{src}_dye.png'),
+                                       hexrgb(VANILLA[src]), rgb)
+
+
 def gen_vanilla_assets():
     for name in jar_names(MC, 'assets/minecraft/blockstates/purple_'):
         for c in NAMES:
@@ -754,12 +733,7 @@ def gen_vanilla_assets():
             if t == 'block/{c}_glazed_terracotta':
                 save_png(glazed_figure(c).crop((0, 0, 16, 16)), out)
             elif t == 'item/{c}_dye':
-                if c in EARTH:  # ground earth, heaped as vanilla's cocoa-brown dye
-                    save_png(recolour(jar_png(MC, 'assets/minecraft/textures/item/brown_dye.png'), 'brown', c), out)
-                elif c in BASE:
-                    save_png(crystal_dye(c), out)
-                else:  # the pale shades are mixed dyes, so they look like vanilla's mixed dyes (pink, lime...)
-                    save_png(recolour(jar_png(MC, 'assets/minecraft/textures/item/purple_dye.png'), 'purple', c), out)
+                save_png(dye_texture(c), out)
             else:
                 save_png(recolour_from(MC, f'assets/minecraft/textures/{t}.png', c), out)
     for c in NAMES:
