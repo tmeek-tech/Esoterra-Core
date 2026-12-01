@@ -8726,3 +8726,62 @@ changed only these 11 PNGs, and a second run changed nothing), `tools/gen_quests
 718 of 718 with FTB Quests, merged with 0.76.0), and in a dev client: the eleven in a
 survival inventory beside vanilla's raw iron, coal, charcoal, flint, raw copper, netherite scrap and quartz and the
 mod's nine ore items, and in the hotbar. Pictures in `builds/screenshots/0.77.0`.
+
+## 117. The blast furnace in stone bricks, with a plainer top (0.78.0)
+
+Taran wrote on 2026-11-30 at 23:35 UTC: "Can you improve the look of the blast furnace? Make it with stone bricks
+instead of normal bricks and have fewer round shapes on the top. The goal is to make it look good and also believable."
+Read as: every brick the furnace and its stoves are built of and drawn as becomes a stone brick, and the top keeps its
+smooth cone (Taran's own ask of 0.53.6) but loses the round things standing on and round it: the four gas uptakes with
+their bleeders, the four round ducts with their eight-sided flanges and the cone's round flared mouth.
+
+**Stone bricks.** The sections' blueprints and the stove's take `Blocks.STONE_BRICKS` for `B`: the hearth's floor, a
+stack ring's flats and a stove's plinth. They are drawn by `stone_at` in `tools/gen_blast_furnace.py`, as vanilla draws
+its own: courses eight pixels tall, bricks sixteen long, every other course offset by eight, a dark joint along each
+course's foot and each brick's end, a lit top edge and left end, the face darkening a step a row towards its foot
+(`STONE_ROWS`) and a fleck in about one pixel in nine, in seven greys taken from vanilla's stone bricks. Measured as
+Taran's texture rules ask (sd over mean luma, and the darkest 2% of pixels as a share of the mean): 0.153 and 0.726,
+against vanilla's `stone_bricks.png` at 0.153 and 0.732. `stone_brick.png` is the plinths' and the floor's; a ring's
+`stack_side.png` lays the courses across its flats, a shade darker at their edges, and `ring_top.png`, the taphole's arch
+(`taphole.png`, `taphole_lit.png`) and the slag notch (`notch.png`) are stone too, the arch in voussoirs. `red_brick.png`
+is gone.
+
+**The top.** Its blueprint is `SSS/SHS/SSS`, steel casing round a hopper; the steel pipes at its corners, which stood for
+the uptakes, are casing now. It is drawn as its smooth steel cone, now from the ring's edge up to a flat top at ten
+pixels (`TOP_CONE`, the OBJ `top.obj`, two courses of plate up its slant), carrying the bowl of a vanilla Hopper,
+sixteen pixels across, in vanilla's own `hopper_top`, `hopper_outside` and `hopper_inside` (`top_hopper.json`, from
+`HOPPER_BOWL`: its floor and four walls, as vanilla's hopper model has them, and no spout). The uptakes, the bleeders,
+the round ducts (`uptake.png`, `duct.png`) and the hopper's own palette are gone, and the top's shape follows: the cone
+in steps of two pixels and the bowl, open at its middle as a Hopper's is.
+
+**A duct only where a pipe joins.** A blast furnace section's block has a new state, `duct`. On the top's four
+side-middle blocks it is set while a pipe outside that side is open towards it (`FluidPropagator.getPipe` and
+`canHaveFlowToward`, as Create's own pipes ask), from `updateShape` as the pipe comes and goes and from `onPlace` when the
+top forms next to one; the blockstate then adds `top_duct.json`, a square steel duct eight pixels across from the cone
+out to the block's edge with a flange at its mouth, and the block's shape takes it in (`BlastFurnaceSection.ductShape`).
+Top gas now leaves only there: `furnaceCapability` gives the gas tank only on the outward side of a side-middle block
+(`BlastFurnaceSection.ductSide`), where it was any side of any of the top's blocks, so a pipe never ends against a
+corner or a blank face. It is offered on that side whether or not a duct is out yet, so a pipe set there connects as it
+would to a tank.
+
+**Where gas burns off.** With nothing drawing it, the flare is two flames a tick across the hopper's mouth
+(`MOUTH_MIDDLE`, `MOUTH_REACH`, `MOUTH_Y`), a puff of large smoke one time in three and the fire's sound over it; it
+was a flame on each of the four bleeders.
+
+**Ponder and text.** The intro and stove scenes say stone brick; the top-gas line now reads "Pipe it off the middle of a
+side, or it burns off at the hopper", pointing at the hopper's mouth, and the chute over it is taken away first so the
+flames show; the stove scene's top has its duct out where the scene's pipe joins it. The top's tooltip says pipes draw
+its gas at the middle of a side and the rest burns off at the hopper.
+
+**Tests.** `BlastFurnaceTests` and `AssemblyTests` build with stone bricks and a casing top; the gas test draws from the
+north side's middle. `aPipeJoiningTheMiddleOfTheTopsSideGetsADuct` (new) builds a furnace facing east with a pipe
+already outside the top's east middle: the top forms with a duct there and nowhere else, its shape reaching the pipe;
+the duct and its shape go with the pipe; a pipe at the north middle gets a duct and one at a corner none; gas comes out
+only of a side-middle block's outward side.
+
+**Checked** with `tools/gen_assets.py` on the tree merged with 0.77.0 (a second run changed nothing),
+`tools/check_zfight.py` (0 fights), the GameTests (719 of 719 plain, 726 of 726 with companions, 719 of 719 with FTB Quests, on the tree merged with
+0.77.0),
+and in a dev client on a dev server: two furnaces with their stoves, lit, piped and flaring, from the
+same three places as before the change, and close to the duct, the hopper, the hearth and a stove. Pictures in
+`builds/screenshots/0.78.0`.
