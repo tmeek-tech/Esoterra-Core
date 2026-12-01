@@ -21,7 +21,7 @@ too, a strike each push). Three flakes and a stick make the hatchet right in the
 **knife** in place of the sword that stabs rather than sweeps (a dagger with Better Combat). Flint mines whatever stone
 did, iron ore included (every real ore but gold quartz), as fast as iron, but lasts 65 uses, half of stone's. Chests, mobs and toolsmiths that would
 hand out a wooden or stone tool hand out the flint one, and Jade shows the flint tool a block wants where it showed a
-wooden one.
+wooden one, the hatchet on a log even bare-handed.
 
 **Fire from sticks.** A campfire is two sticks on two logs, made right in the inventory grid with no coal, and it goes
 down unlit. Hold use on it with a stick: it smokes, and after three seconds of rubbing it catches and the stick is used
