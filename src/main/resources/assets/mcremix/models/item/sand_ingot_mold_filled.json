@@ -23,7 +23,7 @@
     "sand": "mcremix:block/sand_mold",
     "inside": "mcremix:block/sand_mold_inside",
     "particle": "mcremix:block/sand_mold",
-    "metal": "mcremix:block/molten_metal_still"
+    "metal": "mcremix:block/molten_iron_still"
   },
   "elements": [
     {
@@ -424,8 +424,7 @@
             11,
             13
           ],
-          "texture": "#metal",
-          "tintindex": 1
+          "texture": "#metal"
         }
       },
       "forge_data": {
@@ -453,8 +452,7 @@
             9.5,
             4
           ],
-          "texture": "#metal",
-          "tintindex": 1
+          "texture": "#metal"
         }
       },
       "forge_data": {
