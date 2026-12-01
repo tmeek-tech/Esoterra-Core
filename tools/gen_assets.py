@@ -2233,11 +2233,11 @@ def gen_lang():
         'itemGroup.mcremix.main': 'Minecraft Remix',
         # the kiln is the Furnace in game (vanilla's furnace is renamed in its own namespace, below)
         'block.mcremix.kiln': 'Furnace',
-        'block.mcremix.kiln.tooltip.summary': 'Fires, smelts and bakes without a menu. Load the _upper chamber_ with things to fire and the _low firebox_ with fuel and _light_ it, or put it on a _heat source_.',
+        'block.mcremix.kiln.tooltip.summary': 'Fires, smelts and bakes without a menu. Load the _upper chamber_ with things to fire and the _low firebox_ with fuel and _light_ it, or put it on a _heat source_. _Sneak_ to take things back out, the fuel last.',
         'block.mcremix.kiln.tooltip.condition1': 'Heat',
         'block.mcremix.kiln.tooltip.behaviour1': 'Wood burns _Warm_, charcoal and coal _Hot_, coke and blaze rods _Searing_. Heat from below counts too, and needs no lighting.',
         'block.mcremix.kiln.tooltip.condition2': 'Lighting',
-        'block.mcremix.kiln.tooltip.behaviour2': 'Use _flint and steel_ or a _fire charge_ on it, or fit a _spark plug_. Once lit it burns its fuel whether or not it has work, and goes out when the fuel is gone. A _shovel_ puts it out and leaves the fuel in.',
+        'block.mcremix.kiln.tooltip.behaviour2': 'Rub a _stick_ on it, holding use, till it catches; or use _flint and steel_ or a _fire charge_ on it, or fit a _spark plug_. Once lit it burns its fuel whether or not it has work, and goes out when the fuel is gone. A _shovel_ puts it out and leaves the fuel in.',
         'block.mcremix.kiln.tooltip.condition3': 'Under a boiler or basin',
         'block.mcremix.kiln.tooltip.behaviour3': 'Heats it like a Blaze Burner: a _Searing_ fire boils a _steam boiler_ and is hot enough for _heated_ mixing and compacting; a _Warm_ or _Hot_ one only keeps a boiler simmering.',
         'block.mcremix.kiln.tooltip.condition4': 'Coking coal, charring logs',
@@ -2439,7 +2439,7 @@ def gen_lang():
         'mcremix.jei.electrolysis.anode': 'Its anode burns away with the power through it, whatever it splits',
         'mcremix.jei.electrolysis.gas': 'A gas: it escapes from a basin, and only a vat keeps it',
         'mcremix.jei.fuel': 'Fuel',
-        'mcremix.jei.fuel.lit': 'Burns once the Furnace is lit with flint and steel, a fire charge or a spark plug',
+        'mcremix.jei.fuel.lit': 'Burns once the Furnace is lit: a stick rubbed on it, flint and steel, a fire charge or a spark plug',
         'mcremix.jei.below': 'Below',
         'mcremix.jei.fanned': 'Fanned',
         'mcremix.jei.fanned.note': 'A Bellows fanning a %s fire',
@@ -2453,6 +2453,7 @@ def gen_lang():
         'mcremix.jei.below.electric': 'At %s\u00b0C or hotter',
         'mcremix.jei.strikes': '%s strikes on an anvil',
         'mcremix.jei.info.slag': 'Use it on crops and saplings like bone meal. Washing it in front of an Encased Fan recovers iron nuggets.',
+        'mcremix.jei.info.fire_by_friction': 'Campfires go down unlit. Hold use with a stick on one, or on a Furnace with fuel in it, and after a few seconds of rubbing it catches, using up the stick. Flint and steel does it in one strike.',
         'mcremix.ponder.ui.pause': 'Pause',
         'mcremix.ponder.ui.play': 'Play',
         'mcremix.ponder.tag.heat': 'Heat',
@@ -2729,6 +2730,8 @@ def gen_data():
     # what lights a Furnace or Steel Furnace by hand or from a deployer, as they light a campfire
     write_json(data('mcremix', 'tags', 'items', 'furnace_lighters.json'),
                tag(['minecraft:flint_and_steel', 'minecraft:fire_charge']))
+    # what a player rubs on a campfire or Furnace to light it, slowly, before flint and steel (kiln/FireByFriction)
+    write_json(data('mcremix', 'tags', 'items', 'fire_sticks.json'), tag(['#forge:rods/wooden']))
 
     contraband = ['minecraft:diamond', 'minecraft:emerald', 'minecraft:iron_ingot', 'minecraft:gold_ingot',
                   'minecraft:iron_sword', 'minecraft:iron_pickaxe', 'minecraft:iron_shovel', 'minecraft:iron_axe',
@@ -6456,7 +6459,7 @@ def plastics_lang():
         'mcremix.goggles.steel_furnace.spilling': '%s spilling out of the front',
         'mcremix.goggles.steel_furnace.backing_up': '%s backing up: it has nowhere to spill',
         'mcremix.goggles.steel_furnace.pooled': '%s pooled inside, %s mB',
-        'mcremix.goggles.furnace.unlit': 'Not lit: use flint and steel or a fire charge',
+        'mcremix.goggles.furnace.unlit': 'Not lit: rub a stick on it, or use flint and steel',
         'mcremix.goggles.bellows.sealed': 'A Steel Furnace is sealed: air does nothing for it',
         'mcremix.jei.steel_furnace_fuel': 'Steel Furnace Fuel',
         'mcremix.jei.steel_furnace_fuel.piped': 'Piped into a lit Steel Furnace from underneath and burnt as it comes; what comes faster than it burns is lost',

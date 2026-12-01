@@ -145,7 +145,8 @@ c.q('ores', 1, 1, 'Real Ores', 'A few big bodies, not specks everywhere', [
 ], [check()], deps=['flint'], icon='mcremix:hematite')
 c.q('campfire', 2, -1, 'Food Goes on the Fire', "Vanilla's furnaces have gone cold", [
 	"Vanilla's furnace, smoker and blast furnace have gone cold: no menus, no smelting, not even from a hopper.",
-	"Cook on a campfire. Later, an Encased Fan blowing through fire smokes food in bulk.",
+	"Cook on a campfire. It goes down cold, so hold use on it with a stick and rub until it catches. Later, an "
+	"Encased Fan blowing through fire smokes food in bulk.",
 ], [item('minecraft:campfire')], deps=['flint'])
 c.q('furnace', 2, 0, 'The Furnace', 'No menu, and a cut-open front', [
 	"The furnace recipe now makes the Furnace, and it has no menu. Click things to fire into the upper chamber "
@@ -155,9 +156,8 @@ c.q('furnace', 2, 0, 'The Furnace', 'No menu, and a cut-open front', [
 	"@Ponder: the Furnace.",
 ], [item('mcremix:kiln')], deps=['flint'])
 c.q('light', 3, 1, 'Light It', 'Fuel waits for a flame', [
-	"Fuel doesn't light itself. Flint and steel or a fire charge does, by hand or from a Deployer.",
-	"Flint and steel takes iron, which comes later, so go hunting for your first lighter. Ruined portal chests "
-	"can hold flint and steel or a fire charge, and mineshafts, dungeons and shipwrecks still keep iron.",
+	"Fuel doesn't light itself. Rub a stick on it, holding use, until it smokes and catches.",
+	"Flint and steel does it in one strike, even from a Deployer, but it takes iron, which comes later.",
 	"Once lit, it burns all its fuel, work or no work, so load it when you mean it. A shovel puts it out and "
 	"keeps the fuel.",
 	"Heat from the block underneath needs no lighting.",

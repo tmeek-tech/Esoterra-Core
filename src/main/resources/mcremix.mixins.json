@@ -24,6 +24,7 @@
     "BracketBlockItemMixin",
     "BracketedBlockEntityBehaviourAccessor",
     "BracketedBlockEntityBehaviourMixin",
+    "CampfireBlockMixin",
     "CapManipulationBehaviourBaseMixin",
     "CatSitOnBlockGoalMixin",
     "ContraptionColliderMixin",

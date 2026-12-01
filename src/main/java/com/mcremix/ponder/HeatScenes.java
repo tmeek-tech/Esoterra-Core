@@ -79,15 +79,18 @@ public class HeatScenes {
 			.placeNearTarget();
 		scene.idle(80);
 
-		scene.overlay().showControls(firebox, Pointing.LEFT, 40).rightClick().withItem(new ItemStack(Items.FLINT_AND_STEEL));
-		scene.idle(10);
+		// a stick rubbed on the firebox smokes for a while, then catches
+		scene.overlay().showControls(firebox, Pointing.LEFT, 50).rightClick().withItem(new ItemStack(Items.STICK));
+		scene.effects().emitParticles(firebox.add(0.1, 0, 0),
+			scene.effects().simpleParticleEmitter(ParticleTypes.SMOKE, new Vec3(-0.01, 0.03, 0)), 1, 30);
+		scene.idle(30);
 		setKiln(scene, util, kiln, new ItemStack[] { new ItemStack(Items.CLAY_BALL, 8), new ItemStack(Items.CLAY_BALL, 8),
 			ItemStack.EMPTY, ItemStack.EMPTY }, new ItemStack(Items.OAK_PLANKS, 6), ItemStack.EMPTY, HeatLevel.WARM, true);
 		scene.effects().emitParticles(firebox.add(0.1, 0, 0),
 			scene.effects().simpleParticleEmitter(ParticleTypes.FLAME, new Vec3(-0.02, 0.02, 0)), 3, 2);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
-			.text("Light it with Flint and Steel or a Fire Charge, by hand or Deployer. Wood burns only Warm: enough for clay and charcoal")
+			.text("Hold right-click with a Stick till it catches, or strike Flint and Steel, even from a Deployer. Wood burns only Warm: enough for clay and charcoal")
 			.pointAt(firebox)
 			.placeNearTarget();
 		scene.idle(90);
@@ -103,9 +106,12 @@ public class HeatScenes {
 			.placeNearTarget();
 		scene.idle(80);
 
+		// over the chimney, as the sneaking box is too wide to sit beside the note
+		scene.overlay().showControls(util.vector().topOf(kiln).add(0, 0.5, 0), Pointing.DOWN, 40).rightClick()
+			.withItem(new ItemStack(Items.CLAY_BALL)).whileSneaking();
 		scene.overlay().showText(80)
 			.attachKeyFrame()
-			.text("Changed your mind? Sneak with an empty hand to take back anything not yet fired")
+			.text("Changed your mind? Sneak-click, hands full or not, to take things back out. The fuel comes out last")
 			.pointAt(chamber)
 			.placeNearTarget();
 		scene.idle(90);

@@ -9,6 +9,7 @@ import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -38,9 +39,10 @@ import net.minecraftforge.fluids.FluidUtil;
 
 /**
  * Brick kiln. Front face has two openings: the low firebox (fuel) and the chamber above it (things to fire).
- * Clicking the firebox opening loads fuel, anywhere else loads the chamber; an empty hand takes finished items,
- * and sneaking with an empty hand takes back unfired ones. Flint and steel or a fire charge lights it, and a shovel
- * puts it out, as with a campfire ({@link KilnBlockEntity#light()}).
+ * Clicking the firebox opening loads fuel, anywhere else loads the chamber, and an empty hand takes finished items.
+ * Sneaking takes things back out whatever is in hand: finished items, then unfired ones, then the fuel
+ * ({@link KilnBlockEntity#takeBack()}). Flint and steel or a fire charge lights it, a stick rubbed on it lights it slowly
+ * ({@link FireByFriction}), and a shovel puts it out, as with a campfire ({@link KilnBlockEntity#light()}).
  */
 public class KilnBlock extends HorizontalDirectionalBlock implements IBE<KilnBlockEntity> {
 	public static final IntegerProperty HEAT = IntegerProperty.create("heat", 0, 4);
@@ -108,6 +110,22 @@ public class KilnBlock extends HorizontalDirectionalBlock implements IBE<KilnBlo
 	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
 		BlockHitResult hit) {
 		ItemStack held = player.getItemInHand(hand);
+
+		// sneaking takes things back out, whatever is in hand (Taran, 2026-12-01): finished things first, then what is
+		// on the grate, then the fuel. With nothing in it to take, what is in hand does what it would anywhere, such as
+		// going down as a block against it (SneakTakesBack lets a Furnace have a sneaking click at all)
+		if (player.isSecondaryUseActive())
+			return onBlockEntityUse(level, pos, kiln -> {
+				if (level.isClientSide)
+					return kiln.hasAnythingToTakeBack() ? InteractionResult.SUCCESS : InteractionResult.PASS;
+				ItemStack taken = kiln.takeBack();
+				if (taken.isEmpty())
+					return InteractionResult.PASS;
+				player.getInventory().placeItemBackInInventory(taken);
+				level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.3f, 1.2f);
+				return InteractionResult.SUCCESS;
+			});
+
 		if (level.isClientSide)
 			return InteractionResult.SUCCESS;
 
@@ -135,6 +153,16 @@ public class KilnBlock extends HorizontalDirectionalBlock implements IBE<KilnBlo
 					held.shrink(1);
 				return InteractionResult.SUCCESS;
 			}
+			// a stick rubbed on it lights it too, slowly, if it has fuel to catch (then the stick is no fuel); the rest of
+			// the hold that lit it does nothing, so the sticks left in hand don't follow into the firebox
+			if (FireByFriction.isFireStick(held) && FireByFriction.canRub(player)) {
+				if (FireByFriction.stillHeldAfterLighting(player, level, pos))
+					return InteractionResult.SUCCESS;
+				if (kiln.canLight()) {
+					FireByFriction.rub(player, hand, (ServerLevel) level, pos, hit.getLocation(), kiln::light);
+					return InteractionResult.SUCCESS;
+				}
+			}
 			// a shovel puts it out, leaving its fuel in
 			if (kiln.isLit() && held.canPerformAction(ToolActions.SHOVEL_DIG)) {
 				kiln.douse();
@@ -143,7 +171,7 @@ public class KilnBlock extends HorizontalDirectionalBlock implements IBE<KilnBlo
 			}
 
 			if (held.isEmpty()) {
-				ItemStack taken = player.isShiftKeyDown() ? kiln.takeInput() : kiln.takeOutput();
+				ItemStack taken = kiln.takeOutput();
 				if (taken.isEmpty())
 					return InteractionResult.PASS;
 				player.getInventory().placeItemBackInInventory(taken);
