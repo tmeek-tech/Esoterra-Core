@@ -2,7 +2,7 @@
   "type": "create:crushing",
   "ingredients": [
     {
-      "item": "mcremix:bauxite_ore"
+      "tag": "forge:ores/aluminum"
     }
   ],
   "processingTime": 250,

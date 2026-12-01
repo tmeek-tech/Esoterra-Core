@@ -7,5 +7,6 @@
     "item": "mcremix:iron_bloom"
   },
   "heat": "searing",
-  "time": 300
+  "time": 300,
+  "bonus_heat": "blazing"
 }

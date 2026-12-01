@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import com.mcremix.McRemix;
+import com.mcremix.compat.Leftovers;
 import com.mcremix.flint.FlintTools;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.gametest.GT;
@@ -19,7 +20,9 @@ import com.mcremix.registry.ModDyes;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModOres;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,6 +43,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -752,11 +756,17 @@ public class OreTests {
 		fires(h, ModOres.ZINC_CALCINE.get(), AllItems.ZINC_INGOT.get(), HeatLevel.SEARING, false);
 		fires(h, ModOres.GOLD_QUARTZ.get(), Items.GOLD_INGOT, HeatLevel.HOT, false);
 		fires(h, ModOres.PYRITE.get(), ModOres.HEMATITE.get(), HeatLevel.HOT, true);
+		// two blooms at Blazing from any iron ore, as Create's crushed raw iron gave before it went (0.87.0)
+		for (Item iron : List.of(ModOres.BOG_IRON.get(), ModOres.HEMATITE.get(), ModOres.MAGNETITE.get(), Items.IRON_ORE,
+			Items.DEEPSLATE_IRON_ORE)) {
+			HeatLevel bonus = KilnProcessing.find(h.getLevel(), new ItemStack(iron)).get().bonusHeat();
+			h.assertTrue(bonus == HeatLevel.BLAZING, iron + " should fire into two blooms at Blazing, does at " + bonus);
+		}
 
 		var raw = ItemTags.create(new ResourceLocation("forge", "raw_materials"));
 		for (Item ore : List.of(ModOres.HEMATITE.get(), ModOres.MAGNETITE.get(), ModOres.MALACHITE.get(),
 			ModOres.GOLD_QUARTZ.get()))
-			h.assertTrue(new ItemStack(ore).is(raw), ore + " should melt and crush as raw ore does");
+			h.assertTrue(new ItemStack(ore).is(raw), ore + " should melt as raw ore does");
 		for (Item sulfide : List.of(ModOres.CHALCOPYRITE.get(), ModOres.SPHALERITE.get(), ModOres.PYRITE.get()))
 			h.assertFalse(new ItemStack(sulfide).is(raw), sulfide + " should be roasted first, not melted as raw ore");
 
@@ -787,6 +797,78 @@ public class OreTests {
 			// a special recipe that only knows its result from what is put in it
 		}
 		return out;
+	}
+
+	/**
+	 * Create's crushed ores are gone (0.87.0, Taran: "Replace or remove Create's crushed raw ores"): no recipe of any mod
+	 * makes or takes one, and JEI leaves them all out. What they did goes on with the real minerals: the ore blocks the
+	 * minerals replaced crush into those minerals, gold quartz crushes into gold nuggets and quartz, the electromagnet
+	 * pulls magnetite's iron out as nuggets, any aluminium ore (bauxite ore with it) crushes only into bauxite, and the
+	 * precision mechanism's scraps have gold nuggets where crushed gold was.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void crushedOresAreGoneAndTheMineralsDoTheirWork(GameTestHelper h) {
+		Level level = h.getLevel();
+		var recipes = level.getRecipeManager();
+		List<Item> crushed = ForgeRegistries.ITEMS.getEntries().stream().filter(e -> e.getKey().location().getNamespace()
+			.equals("create") && e.getKey().location().getPath().startsWith("crushed_raw_")).map(e -> e.getValue()).toList();
+		h.assertTrue(crushed.size() == 13 && crushed.contains(AllItems.CRUSHED_IRON.get()),
+			"Create should still register its thirteen crushed ores, has " + crushed);
+		h.assertTrue(Leftovers.gone().containsAll(crushed), "JEI should leave out every crushed ore");
+		List<ItemStack> stacks = crushed.stream().map(ItemStack::new).toList();
+		List<String> wrong = new ArrayList<>();
+		for (Recipe<?> recipe : recipes.getRecipes()) {
+			List<ItemStack> out = outputs(recipe, level);
+			if (recipe instanceof SequencedAssemblyRecipe assembly)
+				assembly.resultPool.forEach(o -> out.add(o.getStack()));
+			if (out.stream().anyMatch(o -> crushed.contains(o.getItem())))
+				wrong.add(recipe.getId() + " makes " + out);
+			if (recipe.getIngredients().stream().anyMatch(i -> stacks.stream().anyMatch(i)))
+				wrong.add(recipe.getId() + " takes one");
+		}
+		h.assertTrue(wrong.isEmpty(), "nothing should make or take Create's crushed ores: " + wrong);
+
+		// the ore blocks the minerals replaced crush into them, as the minerals' own ores do
+		RecipeType<?> crushing = AllRecipeTypes.CRUSHING.getType();
+		for (var replaced : OreBodies.vanillaOres().entrySet()) {
+			ItemStack ore = new ItemStack(replaced.getKey());
+			if (ore.isEmpty() || Leftovers.isGone(ore))
+				continue;
+			Item mineral = ForgeRegistries.ITEMS.getValue(new ResourceLocation(replaced.getValue().drop));
+			List<Recipe<?>> taking = recipes.getRecipes().stream()
+				.filter(r -> r.getType() == crushing && r.getIngredients().stream().anyMatch(i -> i.test(ore))).toList();
+			h.assertTrue(!taking.isEmpty(), ore.getItem() + " should crush into " + mineral);
+			for (Recipe<?> r : taking)
+				h.assertTrue(outputs(r, level).stream().anyMatch(o -> o.is(mineral)),
+					r.getId() + " should crush " + ore.getItem() + " into " + mineral + ", gives " + outputs(r, level));
+		}
+
+		// gold quartz crushes into gold and quartz, and by nothing else
+		ItemStack goldQuartz = new ItemStack(ModOres.GOLD_QUARTZ.get());
+		List<Recipe<?>> crushingGold = recipes.getRecipes().stream()
+			.filter(r -> r.getType() == crushing && r.getIngredients().stream().anyMatch(i -> i.test(goldQuartz))).toList();
+		h.assertTrue(crushingGold.size() == 1 && crushingGold.get(0) instanceof ProcessingRecipe<?> p
+			&& p.getRollableResults().stream().anyMatch(o -> o.getStack().is(Items.GOLD_NUGGET) && o.getStack().getCount() == 9
+				&& o.getChance() == 1)
+			&& p.getRollableResults().stream().anyMatch(o -> o.getStack().is(Items.QUARTZ)),
+			"gold quartz should crush into nine gold nuggets and now and then a quartz, by " + crushingGold);
+		// the electromagnet pulls magnetite's iron out as nuggets, more than a bloom's ingot
+		h.assertTrue(recipes.byKey(McRemix.asResource("magnetization/magnetite")).map(r -> r instanceof ProcessingRecipe<?> p
+			&& p.getRollableResults().stream().filter(o -> o.getStack().is(Items.IRON_NUGGET))
+				.mapToDouble(o -> o.getStack().getCount() * o.getChance()).sum() > 9).orElse(false),
+			"an electromagnet should pull more than an ingot of iron nuggets out of magnetite");
+		// bauxite ore crushes once, into bauxite (Create's aluminium ore crushing and this mod's both did until 0.87.0)
+		ItemStack bauxiteOre = ModOres.BAUXITE_ORE.asStack();
+		List<Recipe<?>> crushingBauxite = recipes.getRecipes().stream()
+			.filter(r -> r.getType() == crushing && r.getIngredients().stream().anyMatch(i -> i.test(bauxiteOre))).toList();
+		h.assertTrue(crushingBauxite.size() == 1 && outputs(crushingBauxite.get(0), level).stream()
+			.allMatch(o -> o.is(ModItems.BAUXITE.get())), "bauxite ore should crush once, into bauxite, by " + crushingBauxite);
+		// the precision mechanism's scraps: gold nuggets where crushed gold was
+		h.assertTrue(recipes.byKey(new ResourceLocation("create", "sequenced_assembly/precision_mechanism"))
+			.map(r -> r instanceof SequencedAssemblyRecipe a && a.resultPool.stream().anyMatch(o -> o.getStack()
+				.is(Items.GOLD_NUGGET) && o.getChance() == 5)).orElse(false),
+			"the precision mechanism's scraps should have gold nuggets where crushed gold was");
+		h.succeed();
 	}
 
 	/**

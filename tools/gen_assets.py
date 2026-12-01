@@ -2452,8 +2452,6 @@ def gen_lang():
         'mcremix.jei.below.superheated_burner': 'A blaze burner superheated with a Blaze Cake',
         'mcremix.jei.below.electric': 'At %s\u00b0C or hotter',
         'mcremix.jei.strikes': '%s strikes on an anvil',
-        'mcremix.jei.info.cold_furnace': 'This has gone cold for good. Fire things in a Furnace instead, and cook food on a Campfire.',
-        'mcremix.jei.info.workstation': 'Villagers still work at it, though.',
         'mcremix.jei.info.slag': 'Use it on crops and saplings like bone meal. Washing it in front of an Encased Fan recovers iron nuggets.',
         'mcremix.ponder.ui.pause': 'Pause',
         'mcremix.ponder.ui.play': 'Play',
@@ -2792,8 +2790,7 @@ def gen_recipes():
               'iron_ingot_from_blasting_iron_ore', 'iron_ingot_from_smelting_deepslate_iron_ore',
               'iron_ingot_from_blasting_deepslate_iron_ore']:
         disabled('minecraft', p)
-    disabled('create', 'smelting/iron_ingot_from_crushed')
-    disabled('create', 'blasting/iron_ingot_from_crushed')
+    # (Create's crushed raw iron, and every recipe that made or took it, is gone since 0.87.0: gen_ores.crushed_ores)
     # Create's crushing wheels and millstones take nothing from tuff, diorite, andesite, granite or calcite (Taran,
     # 2026-11-28): no nuggets and flint from tuff, quartz from diorite, cobblestone from andesite, red sand from granite
     # or bone meal from calcite. JEI lists the milling ones under Crushing too, as crushing wheels run them. Nor from
@@ -2891,10 +2888,9 @@ def gen_recipes():
     firing('popped_chorus_fruit', item('minecraft:chorus_fruit'), 'minecraft:popped_chorus_fruit', 'hot', 200)
     # Searing: iron blooms
     firing('iron_bloom_from_raw_iron', item('minecraft:raw_iron'), 'mcremix:iron_bloom', 'searing', 300)
+    # since 0.87.0 every iron ore fires into two blooms at Blazing, as Create's crushed raw iron did before it went
     firing('iron_bloom_from_iron_ore', [item('minecraft:iron_ore'), item('minecraft:deepslate_iron_ore')],
-           'mcremix:iron_bloom', 'searing', 400)
-    firing('iron_bloom_from_crushed_raw_iron', item('create:crushed_raw_iron'), 'mcremix:iron_bloom', 'searing',
-           250, bonus='blazing')
+           'mcremix:iron_bloom', 'searing', 400, bonus='blazing')
     # Searing: iron packed in coke and sealed in clay soaks up carbon, the slowest firing there is
     firing('blister_steel', item('mcremix:cementation_pack'), 'mcremix:blister_steel', 'searing', 800, count=4)
     firing('alumina', item('mcremix:aluminium_hydroxide'), 'mcremix:alumina', 'searing', 300)
@@ -5426,7 +5422,6 @@ def gen_crucible_data():
         if forms['raw']:
             melting(f'raw_{metal}', {'tag': f'forge:raw_materials/{metal}'}, metal, 90)
             melting(f'raw_{metal}_block', {'tag': f'forge:storage_blocks/raw_{metal}'}, metal, 810)
-            melting(f'crushed_raw_{metal}', item(f'create:crushed_raw_{metal}'), metal, 90)
     # blister steel only needs the press to beat it into ingots, but melts as well as any steel
     melting('blister_steel', item('mcremix:blister_steel'), 'steel', 90)
     gear_melting()

@@ -99,6 +99,9 @@ public class CompanionTests {
 			tests.add(new TestFunction("dryIronConfig", "dryironrustswhenswitchedon", McRemix.ID + ":" + GT.PLATFORM,
 				300, 0, true, CompanionTests::dryIronRustsWhenSwitchedOn));
 		}
+		if (ModList.get().isLoaded("jade"))
+			tests.add(new TestFunction("defaultBatch", "jadeshowsthismodstools", McRemix.ID + ":" + GT.PLATFORM, 100, 0,
+				true, JadeChecks::jadeShowsThisModsTools));
 		if (ModList.get().isLoaded("bettercombat"))
 			tests.add(new TestFunction("defaultBatch", "bettercombatknowsflinttools", McRemix.ID + ":" + GT.PLATFORM, 100, 0,
 				true, CompanionTests::betterCombatKnowsFlintTools));

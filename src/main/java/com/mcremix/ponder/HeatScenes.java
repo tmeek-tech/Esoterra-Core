@@ -331,7 +331,7 @@ public class HeatScenes {
 
 		scene.overlay().showText(70)
 			.colored(PonderPalette.GREEN)
-			.text("A Mechanical Press hammers blooms for you. At Blazing, crushed iron fires into two blooms instead of one")
+			.text("A Mechanical Press hammers blooms for you. At Blazing, iron ore fires into two blooms instead of one")
 			.pointAt(util.vector().blockSurface(kiln, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(80);

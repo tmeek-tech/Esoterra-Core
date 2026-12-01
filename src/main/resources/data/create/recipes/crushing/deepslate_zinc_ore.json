@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "create:deepslate_zinc_ore"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "item": "mcremix:sphalerite"
+    },
+    {
+      "item": "mcremix:sphalerite",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    }
+  ]
+}
