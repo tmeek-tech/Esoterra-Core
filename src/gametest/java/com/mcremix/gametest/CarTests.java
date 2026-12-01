@@ -239,6 +239,7 @@ public class CarTests {
 		// and the body brings it with it
 		use(car, player, flowers(), 0, 1.4, -0.7);
 		car.forPonder(OffRoader.ALL_WHEELS | OffRoader.ENGINE | OffRoader.BODY, 0, null);
+		car.setChests(ItemStack.EMPTY);
 		use(car, player, AllItems.WRENCH.asStack(), 0, 0.3, -0.6);
 		h.assertTrue(!car.has(OffRoader.BODY) && car.banner().isEmpty()
 			&& GT.count(player, Items.LIGHT_BLUE_BANNER) == 3, "the banner didn't come off with the body");
@@ -363,7 +364,11 @@ public class CarTests {
 		car.chest().setItem(OffRoader.CHEST_SLOTS + 4, new ItemStack(Items.DIAMOND, 7));
 		use(car, player, AllItems.WRENCH.asStack(), 0, 0.5, OffRoader.CHEST_Z);
 		h.assertTrue(car.chestCount() == 1 && GT.count(player, spruce) == 1, "the wrench didn't take a chest out");
-		h.assertTrue(!(player.containerMenu instanceof ChestMenu), "its menu stayed open with a chest gone");
+		// a player in the world has it shut at once; this one isn't in it, so its six rows are no longer valid, which
+		// shuts them on a player's next tick
+		h.assertFalse(player.containerMenu instanceof ChestMenu menu && menu.stillValid(player),
+			"its menu stayed open with a chest gone");
+		player.closeContainer();
 		h.assertTrue(car.chest().getItem(3).is(Items.EMERALD) && car.chest().getItem(OffRoader.CHEST_SLOTS + 4)
 			.isEmpty(), "the first chest's things went, or the second's stayed");
 		var dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(MIDDLE)).inflate(4));

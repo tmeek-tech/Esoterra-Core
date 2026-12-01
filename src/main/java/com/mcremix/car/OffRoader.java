@@ -193,9 +193,12 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	private final LevelCarWorld world;
 	/** What is in its chests: the first's slots, then the second's. */
 	private final SimpleContainer chest = new SimpleContainer(CHEST_SLOTS * CHESTS) {
+		/** A double's six rows go too when one of its chests is taken out. */
 		@Override
 		public boolean stillValid(Player player) {
-			return isAlive() && has(BODY) && hasChest() && player.distanceToSqr(OffRoader.this) < 64;
+			return isAlive() && has(BODY) && hasChest() && player.distanceToSqr(OffRoader.this) < 64
+				&& !(player.containerMenu instanceof ChestMenu menu && menu.getContainer() == this
+					&& menu.getRowCount() > chestCount() * 3);
 		}
 
 		@Override
