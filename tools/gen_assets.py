@@ -3789,7 +3789,8 @@ ELECTRIC_PUMP_MATERIALS = [m for m in PUMP_MATERIALS if m != 'brass']
 TANK_MATERIALS = ['brass', 'iron', 'steel', 'aluminium']
 # iron's rust, a stage at a time, as its pipes, pumps and tanks are drawn (FluidPartModels.rust)
 RUST_STAGES = ['exposed', 'weathered', 'rusted']
-# the molten metals and how hot each is (FluidHeat); MoltenMetal.java holds the rest
+# the molten metals and how hot each is (FluidHeat), in MoltenMetal's order: a sand mold's item model picks each metal's
+# look by its place (gen_molds); MoltenMetal.java holds the rest
 MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zinc', 'hot'), ('brass', 'searing'),
           ('steel', 'blazing'), ('netherite', 'blazing'), ('aluminium', 'hot'),
           # tin and lead (0.45.0, gen_metals), what they make, and their alloy solder
@@ -4899,12 +4900,16 @@ def liquid_textures(palette, seed):
 
 def gen_chemicals():
     for n, (name, palette) in enumerate(CHEMICALS.items()):
-        still, flow = liquid_textures(palette, 1260 + n)
-        save_png(still, asset('textures', 'block', f'{name}_still.png'))
-        write_json(asset('textures', 'block', f'{name}_still.png.mcmeta'),
-                   {'animation': {'frametime': 6, 'interpolate': True}})
-        save_png(flow, asset('textures', 'block', f'{name}_flow.png'))
-        write_json(asset('textures', 'block', f'{name}_flow.png.mcmeta'), {'animation': {'frametime': 4}})
+        if name == 'molten_sodium':
+            # a metal too, so drawn as the molten metals are (0.79.0)
+            save_molten('sodium', name)
+        else:
+            still, flow = liquid_textures(palette, 1260 + n)
+            save_png(still, asset('textures', 'block', f'{name}_still.png'))
+            write_json(asset('textures', 'block', f'{name}_still.png.mcmeta'),
+                       {'animation': {'frametime': 6, 'interpolate': True}})
+            save_png(flow, asset('textures', 'block', f'{name}_flow.png'))
+            write_json(asset('textures', 'block', f'{name}_flow.png.mcmeta'), {'animation': {'frametime': 4}})
         # drawn as a fluid; the block model only gives the particles
         write_json(asset('models', 'block', name + '.json'), {'textures': {'particle': f'mcremix:block/{name}_still'}})
         write_json(asset('blockstates', name + '.json'), {'variants': {'': {'model': f'mcremix:block/{name}'}}})
@@ -4946,37 +4951,14 @@ def rough_metal_texture(metal, seed):
     return img
 
 
-def molten_frame(size, phase, waves, shift=0, skin_width=0.35):
-    """One frame of molten metal in grey, for each metal's colour to tint: bright, with thin darker skins of cooling
-    metal drifting over it. Waves are whole numbers of cycles across the texture and over the loop, so it tiles and
-    loops."""
-    img = Image.new('RGBA', (size, size))
-    for y in range(size):
-        for x in range(size):
-            v = sum(a * math.sin(2 * math.pi * (kx * x + ky * (y - shift)) / size + p + 2 * math.pi * m * phase)
-                    for a, kx, ky, p, m in waves)
-            skin = max(0.0, 1 - abs(v) / skin_width)  # where the waves cancel, a thin crust forms
-            g = clamp(250 - 62 * skin - 10 * max(0.0, math.tanh(v)))
-            img.putpixel((x, y), (g, g, g, 255))
-    return img
-
-
-def molten_textures(seed):
-    rnd = random.Random(seed)
-
-    def waves(n, moving, k):
-        return [(rnd.uniform(0.5, 1.0), rnd.choice(k), rnd.choice(k), rnd.uniform(0, 2 * math.pi),
-                 rnd.choice((-1, 1)) if moving else 0) for _ in range(n)]
-    frames = 32
-    still_waves = waves(5, True, (-2, -1, 1, 2))
-    still = Image.new('RGBA', (16, 16 * frames))
-    for f in range(frames):
-        still.paste(molten_frame(16, f / frames, still_waves, skin_width=0.5), (0, 16 * f))
-    flow_waves = waves(6, False, (-3, -2, -1, 1, 2, 3))
-    flow = Image.new('RGBA', (32, 32 * frames))
-    for f in range(frames):
-        flow.paste(molten_frame(32, 0, flow_waves, shift=f), (0, 32 * f))
-    return still, flow
+def save_molten(look, name):
+    """A molten metal's still and flowing textures, drawn in its own colours by gen_molten (0.79.0: until then every
+    metal was one grey texture tinted)."""
+    import gen_molten
+    save_png(gen_molten.still(look), asset('textures', 'block', name + '_still.png'))
+    write_json(asset('textures', 'block', name + '_still.png.mcmeta'), gen_molten.still_meta())
+    save_png(gen_molten.flow(look), asset('textures', 'block', name + '_flow.png'))
+    write_json(asset('textures', 'block', name + '_flow.png.mcmeta'), gen_molten.flow_meta())
 
 
 def clay_texture(seed, base, dark, light, soot=0.0, rim=None, size=16):
@@ -5052,12 +5034,8 @@ def gen_fluid_textures():
     for k, (sprite, name) in enumerate(steel_sprites):
         save_png(recolour(sprite, 'exposed_steel', 1240 + k), asset('textures', 'block', f'exposed_{name}.png'))
 
-    still, flow = molten_textures(1200)
-    save_png(still, asset('textures', 'block', 'molten_metal_still.png'))
-    write_json(asset('textures', 'block', 'molten_metal_still.png.mcmeta'),
-               {'animation': {'frametime': 3, 'interpolate': True}})
-    save_png(flow, asset('textures', 'block', 'molten_metal_flow.png'))
-    write_json(asset('textures', 'block', 'molten_metal_flow.png.mcmeta'), {'animation': {'frametime': 3}})
+    for m, _ in MOLTEN:
+        save_molten(m, f'molten_{m}')
     for n, (m, _) in enumerate(MOLTEN):
         save_png(rough_metal_texture(m, 1210 + n), asset('textures', 'block', f'rough_{m}.png'))
     save_png(metal_block_texture('steel'), asset('textures', 'block', 'steel_block.png'))
@@ -5327,12 +5305,11 @@ def gen_fluid_models():
                 'textures': {'0': sprite + '_top', '1': sprite, '4': sprite + '_inner', '5': sprite + '_window_single',
                              'particle': sprite}})
 
-    # molten metal is drawn as a fluid; its block model only gives the particles
-    write_json(asset('models', 'block', 'molten_metal.json'),
-               {'textures': {'particle': 'mcremix:block/molten_metal_still'}})
     for m, _ in MOLTEN:
-        write_json(asset('blockstates', f'molten_{m}.json'),
-                   {'variants': {'': {'model': 'mcremix:block/molten_metal'}}})
+        # molten metal is drawn as a fluid; its block model only gives the particles
+        write_json(asset('models', 'block', f'molten_{m}.json'),
+                   {'textures': {'particle': f'mcremix:block/molten_{m}_still'}})
+        write_json(asset('blockstates', f'molten_{m}.json'), {'variants': {'': {'model': f'mcremix:block/molten_{m}'}}})
         write_json(asset('models', 'item', f'molten_{m}_bucket.json'),
                    {'parent': 'forge:item/bucket_drip', 'loader': 'forge:fluid_container',
                     'fluid': f'mcremix:molten_{m}'})

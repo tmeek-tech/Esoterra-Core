@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "mcremix:block/molten_metal"
+      "model": "mcremix:block/molten_brass"
     }
   }
 }

@@ -11,7 +11,8 @@ are SandMoldBlock's, which the block's shape, the renderer drawing the metal and
 
 The sand is vanilla's, packed: a little darker and smoother than loose sand, and darker and smoother still where the
 pattern was pressed into it. A mold with metal in it shows the metal in its hollow: drawn by SandMoldRenderer when set
-down, and as a tinted, glowing face in the item's model, in the metal's colour (McRemixClient).
+down, and as a glowing face in the item's model, in that metal's own molten texture (0.79.0, gen_molten): the item's
+"metal" property (McRemixClient) is the metal's place in MoltenMetal, a 32nd for each, as gen_assets' MOLTEN lists them.
 """
 import gen_colours as C
 import gen_decor as D
@@ -25,7 +26,8 @@ MOLDS = {
                         'runner': (6.5, 12, 0, 9.5, 14, 3)},
 }
 SAND, INSIDE = 'mcremix:block/sand_mold', 'mcremix:block/sand_mold_inside'
-METAL = 'mcremix:block/molten_metal_still'
+# one 32nd of the "metal" property for each molten metal, in MoltenMetal's order
+METAL_STEP = 1 / 32
 
 
 def run(gen):
@@ -107,8 +109,7 @@ def sand_elements(body, hollow, runner):
 
 
 def metal_elements(hollow, runner):
-    """A full mold's metal, as the item shows it: half a pixel under the brim of the hollow and the runner, tinted
-    (tint index 1) and glowing."""
+    """A full mold's metal, as the item shows it: half a pixel under the brim of the hollow and the runner, glowing."""
     hx0, hy0, hz0, hx1, hy1, hz1 = hollow
     rx0, ry0, rz0, rx1, ry1, rz1 = runner
     top = hy1 - 0.5
@@ -117,7 +118,6 @@ def metal_elements(hollow, runner):
     elements = [element((hx0, top, hz0), (hx1, top, hz1), face, **glow),
                 element((rx0, top, rz0), (rx1, top, hz0), face, **glow)]
     for e in elements:
-        e['faces']['up']['tintindex'] = 1
         e['shade'] = False
     return elements
 
@@ -130,12 +130,21 @@ def models():
         # on a depot or belt Create draws an item at half its fixed size: a mold is drawn there at half a block, near
         # the size the flat mold was drawn
         display = {'fixed': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]}}
+        # filled, it shows its metal: the last override that matches is the one drawn, so each metal's comes after
+        # the plain filled one, in order
+        metals = [metal for metal, _ in G.MOLTEN]
+        overrides = [{'predicate': {'mcremix:filled': 1}, 'model': f'mcremix:item/{name}_filled'}]
+        overrides += [{'predicate': {'mcremix:filled': 1, 'mcremix:metal': (k + 1) * METAL_STEP},
+                       'model': f'mcremix:item/{name}_filled_{metal}'} for k, metal in enumerate(metals)]
         G.write_json(G.asset('models', 'item', name + '.json'), {
-            'parent': f'mcremix:block/{name}', 'display': display,
-            'overrides': [{'predicate': {'mcremix:filled': 1}, 'model': f'mcremix:item/{name}_filled'}]})
+            'parent': f'mcremix:block/{name}', 'display': display, 'overrides': overrides})
         G.write_json(G.asset('models', 'item', name + '_filled.json'), {
-            'parent': 'minecraft:block/block', 'display': display, 'textures': dict(textures, metal=METAL),
+            'parent': 'minecraft:block/block', 'display': display,
+            'textures': dict(textures, metal=f'mcremix:block/molten_{metals[0]}_still'),
             'elements': sand_elements(**m) + metal_elements(m['hollow'], m['runner'])})
+        for metal in metals:
+            G.write_json(G.asset('models', 'item', f'{name}_filled_{metal}.json'), {
+                'parent': f'mcremix:item/{name}_filled', 'textures': {'metal': f'mcremix:block/molten_{metal}_still'}})
         G.write_json(G.asset('blockstates', name + '.json'), {'variants': {
             f'facing={f}': dict({'model': f'mcremix:block/{name}'}, **({'y': y} if y else {}))
             for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})

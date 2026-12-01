@@ -82,7 +82,10 @@ public enum MoltenMetal {
 	public final HeatLevel heat;
 	/** In kelvin, for other mods that read fluid temperatures; {@link FluidHeat} reads the tags first. */
 	public final int temperature;
-	/** Multiplied over the one glowing molten texture every metal shares. */
+	/**
+	 * The colour its molten texture averages (each metal's is drawn in its own colours, tools/gen_molten.py): what is
+	 * seen from inside it, and a mold's bar as it fills.
+	 */
 	public final int tint;
 	public final int light;
 	public final MapColor mapColor;
