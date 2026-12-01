@@ -4,10 +4,9 @@ each drawn pixel by pixel as the ore items are (gen_ore_items.py): the chassis, 
 car shows them, a tyre, the raw rubber and rubber its tyres are made of, and the tree tap. Each is sixteen rows of
 letters, one per pixel ('.' empty), and its palette, 'O' its outline; light comes from the top left. Their colours are
 the car's own and Create's: the frame's steel, its cream rims and red springs, brass, brass casing's dark planks
-(andesite casing until 0.74.0), copper, a chest's oak and the awning's red (OffRoaderPaint's FACTORY). Each outline
-pixel takes the colour beside it, darkened as the ore items' are since 0.65.0 (gen_ore_items.SHADE): to 0.45 of its
-lightness on the top and left, 0.36 on the bottom and right and 0.5 in a crevice inside, never near-black. gen_car.py
-writes them.
+(andesite casing until 0.74.0), copper and the awning's red (OffRoaderPaint's FACTORY). Each outline pixel takes the
+colour beside it, darkened as the ore items' are since 0.65.0 (gen_ore_items.SHADE): to 0.45 of its lightness on the top
+and left, 0.36 on the bottom and right and 0.5 in a crevice inside, never near-black. gen_car.py writes them.
 """
 from PIL import Image
 
@@ -75,8 +74,9 @@ ART = {
         's': '#A4A6AC', 'S': '#D2D3D8', 'x': '#44454C', 'q': '#8E3A28', 'R': '#E8805E', 'g': '#5E6963',
         'A': '#829789', 'b': '#A9AFA1', 'n': '#374141', 'T': '#D8483A'}),
     # the rover side on, its nose to the left: the brass hood with its lamp and the cog on top, brass casing sides
-    # round dark plank panels under brass trim (andesite until 0.74.0), two seats and the chest behind them with its
-    # latch (0.74.0, where the back pole stood), and the striped awning on a brass pole with the copper stack behind
+    # round dark plank panels under brass trim (andesite until 0.74.0), a front and a back seat with the empty trunk
+    # behind them (its chests are fitted by hand since 0.81.0; 0.74.0's body came with one, drawn here), and the
+    # striped awning on brass poles with the copper stack behind
     'offroader_body': ((
         '............OKO.',
         '............OcO.',
@@ -85,9 +85,9 @@ ART = {
         '..ORRWWRRWWRRWWO',
         '..OqqvvqqvvqqvvO',
         '...OOzOOOOOOOzO.',
-        '.OO.OzOssOOhhhhO',
-        'OwwOOzOsSOOkkxkO',
-        'OYYYYzOSSOOJJJjO',
+        '.OO.OzOssOssOzO.',
+        'OwwOOzOsSOsSOzO.',
+        'OYYYYzOSSOSSOzO.',
         'OLyyzYYYYYYYYYYO',
         'OYyyzbpppbppppTO',
         'OYyyzbPPPbPPPPbO',
@@ -97,8 +97,7 @@ ART = {
     ), {'O': '#2C2621', 'e': '#E45A50', 'R': '#C8322C', 'q': '#972A24', 'f': '#FFFFF6', 'W': '#ECE8DE',
         'v': '#C2BDB0', 'Y': '#FFEB94', 'y': '#FBCC68', 'z': '#D3A155', 'Z': '#B57849', 'b': '#D3A155',
         'g': '#B57849', 'p': '#7E5B3B', 'P': '#654630', 's': '#B0704A', 'S': '#86502F', 'c': '#E77C56',
-        'K': '#8E3F26', 'w': '#9C7444', 'L': '#FFF6C8', 'T': '#E25A44', 'h': '#C4893F', 'J': '#A06A2C',
-        'j': '#7E5222', 'k': '#5C3A17', 'x': '#E2E2E2'}),
+        'K': '#8E3F26', 'w': '#9C7444', 'L': '#FFF6C8', 'T': '#E25A44'}),
     # a pale slab of set latex, ribbed across its top where the rollers pressed it
     'raw_rubber': ((
         '................',

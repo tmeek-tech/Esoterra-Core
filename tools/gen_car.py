@@ -204,12 +204,12 @@ def recipes():
     crafted('offroader_chassis', ['IIIII', 'S G S', 'IIIII'],
             {'I': ingots('steel'), 'S': item('create:shaft'), 'G': item('create:gearbox')})
     # no engine of its own (0.66.0): a Gasoline Engine goes in as it is
-    # the rover: an awning, brass casing for the hood, a windscreen, a cog for it, a chest (0.74.0, a copper tank
-    # before) and the stack, and brass casing between its lamps (andesite casing before 0.74.0)
-    crafted('offroader_body', [' WWW ', 'BGKCP', 'LBBBL'],
+    # the rover: an awning, brass casing for the hood, a windscreen, a cog for it and the stack, and brass casing
+    # between its lamps (andesite casing before 0.74.0). A copper tank stood beside the cog until 0.74.0, then a chest;
+    # since 0.81.0 its chests go in the trunk by hand
+    crafted('offroader_body', [' WWW ', 'BGK P', 'LBBBL'],
             {'W': {'tag': 'minecraft:wool'}, 'B': item('create:brass_casing'), 'G': item('minecraft:glass_pane'),
-             'K': item('create:cogwheel'), 'C': {'tag': 'mcremix:wooden_chests'}, 'P': item('create:fluid_pipe'),
-             'L': item('minecraft:redstone_lamp')})
+             'K': item('create:cogwheel'), 'P': item('create:fluid_pipe'), 'L': item('minecraft:redstone_lamp')})
 
 
 def tags():
@@ -226,20 +226,21 @@ def lang():
         'item.mcremix.offroader_chassis': 'Off-Roader Chassis',
         'item.mcremix.offroader_chassis.tooltip.summary': (
             'The frame an _off-roader_ is built on. Set it down where there\'s room, then fit _four wheels_, a '
-            '_Gasoline Engine_, a _body_ and up to _four of Create\'s seats_ by hand. A _wrench_ takes parts back '
-            'off.'),
+            '_Gasoline Engine_, a _body_, up to _four of Create\'s seats_ and _two chests_ by hand. A _wrench_ '
+            'takes parts back off.'),
         'item.mcremix.offroader_chassis.tooltip.condition1': 'Driving',
         'item.mcremix.offroader_chassis.tooltip.behaviour1': (
             '_W_ and _S_ drive and brake, _A_ and _D_ steer, _Space_ is the handbrake. Sneak to get out. Use the '
-            '_chest_ at the back, or sneak and use the car anywhere, to open it.'),
+            '_chest_ in the trunk, or sneak and use the car anywhere, to open it.'),
         'item.mcremix.offroader_wheel': 'Off-Roader Wheel',
         'item.mcremix.offroader_wheel.tooltip.summary': (
             'A _tyre two blocks tall_ on a steel rim: big enough to roll up a block without a bump. A chassis takes '
             '_four_, each on its own spring.'),
         'item.mcremix.offroader_body': 'Off-Roader Body',
         'item.mcremix.offroader_body.tooltip.summary': (
-            '_Brass casing_ round a plank deck under a striped _awning_, with a _chest_ at the back. Covers the '
-            'engine and takes up to _four seats_. _Dye_ colours the awning, or lay a _banner_ over it.'),
+            '_Brass casing_ round a plank deck under a striped _awning_, with a _trunk_ at the back for _two '
+            'chests_ of any one wood. Covers the engine and takes up to _four seats_. _Dye_ colours the awning, or '
+            'lay a _banner_ over it.'),
         'item.mcremix.raw_rubber': 'Raw Rubber',
         'item.mcremix.raw_rubber.tooltip.summary': (
             'Latex set with a dash of _vinegar_. Still soft and sticky: cure it hot with _sulfur_.'),
