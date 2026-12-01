@@ -6,7 +6,7 @@ Make the textures high quality."). gen_wood.py saves what this draws.
 Every look is drawn new at vanilla's sixteen pixels a block, in the wood's own colours and in the way that wood is
 built where it grows: iron-strapped spruce, birch trimmed in its bark, vine-grown jungle panels, acacia in grey bark
 posts with copper caps, dark oak raised panels with silver caps, mangrove's clinker hull with rope and sea-green
-copper, a cute cherry hope chest with a gold heart lock and fallen blossoms (0.80.0, Taran: "Can you make the cherry
+copper, a cute cherry hope chest with a gold heart lock and fallen blossoms (0.83.0, Taran: "Can you make the cherry
 ones cuter?"), woven bamboo in a cane frame, gold-banded crimson and warped with blackstone and glowing studs.
 Vanilla's oak chest and crafting table stay as they are, and vanilla's barrel is the spruce one; oak gets a barrel of
 its own.
@@ -1365,7 +1365,7 @@ class Mangrove(Look):
 
 
 class Cherry(Look):
-    """A cherry hope chest, as cute as the wood's blossom (0.80.0, Taran: "Can you make the cherry ones cuter?"): soft
+    """A cherry hope chest, as cute as the wood's blossom (0.83.0, Taran: "Can you make the cherry ones cuter?"): soft
     pink boards with cream nail heads like vanilla's cherry trapdoor's, a gold heart hung on the lock (a rose red one
     on a trapped chest), a heart carved in each side and blossoms fallen on the lid, drawn as vanilla's pink petals
     draw them. Its table hangs pink-handled garden tools under a heart carved where its post meets the top, and its

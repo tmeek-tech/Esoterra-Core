@@ -8786,7 +8786,99 @@ and in a dev client on a dev server: two furnaces with their stoves, lit, piped 
 same three places as before the change, and close to the duct, the hopper, the hearth and a stove. Pictures in
 `builds/screenshots/0.78.0`.
 
-## 119. Cuter cherry chests, tables and barrels (0.80.0)
+## 118. A double chest of any wood down in the off-roader's trunk, square tail lamps and stack (0.81.0)
+
+Taran asked on 2026-11-30 at 23:49 UTC, of 0.74.0's chest (section 113): "Can you make it a double chest, have it be
+lower into the trunk, and let it be any one of the new chests for different wood types? Also make the tail lights and
+exhaust pipe squares instead of circles." Read as said in the thread: chests come out of the body's recipe and go onto
+the car by hand, one making a single chest and a second of the same wood a double, each drawn in its wood. A chest lower
+in the trunk leaves its lid no room to swing up in front of the back seats' backs, so a card asked how to make room:
+lengthen the back a quarter block (Claude's pick, built), turn the chest to face the seats, or shorter backs on the back
+seats; it was unanswered when this was built. Built on main at 0.75.0 (436307be), then merged with 0.77.0 (ac131c8e,
+which carries 0.76.0) and 0.78.0 (c983b65e) to land as 0.81.0: built as 0.79.0, it moved up as 0.79.0 and 0.80.0 are
+claimed by threads still at work.
+
+**The trunk** (`tools/gen_car_model.py`). The body's back (`BACK`) is 26 cm further back, at -2.32 m where it was -2.06,
+and everything hung on it moved with it: the back panel, the deck's and rails' ends, the last crossmember, the bumper,
+the tow hooks and the exhaust's end; `CarSpec`'s box already reached -2.35. Where 0.74.0's shelf stood up to the sides'
+tops there is a trunk floor of planks 21 cm over the deck (`TRUNK_FLOOR`, 0.3125 m), between the sides and the back
+panel, its front (`TRUNK_FRONT`, -1.70) clear of the back seats' backs; the faces it shares with the deck, sides and
+back are left out. The chests stand on it a tenth of a pixel up, so their lid's foot is level with the tops of the sides
+and back, 29 cm lower than 0.74.0's chest stood. Their middle is at -2.005 m (`OffRoader.CHEST_Z`): open, the lid's back
+reaches -1.63, 13 mm short of the back seats' backs at the lid's height, and the latch's tip is half a centimetre clear
+of the back panel.
+
+**Chests by hand** (`OffRoader`). The body's recipe no longer takes a chest: on Mechanical Crafters it is wool along the
+top, brass casing, a glass pane, a cogwheel and a fluid pipe across the middle with the chest's place left empty, and
+lamps either end of brass casing along the bottom. A chest of any wood (`mcremix:wooden_chests`: vanilla's and the ten
+of 0.67.0; no trapped chest) clicked onto a car with its body on goes into the trunk with the sound of wood set down. A
+second of the same wood makes it a double; another wood's while one is in, a third, or one with no body to hold it does
+nothing, and the click goes on to whatever it would otherwise do, so a click at the chest still opens it. The chests are
+saved as one stack (`Chests`, the item and how many) and synced (`DATA_CHESTS`); the container is 54 slots, the second
+chest's being 28 to 54, saved in the same `Items` list. One chest opens three rows, two open six, both as "Off-Roader
+Chest", by the same clicks as 0.74.0's (on the chest, a sneaking click anywhere, or the inventory key from a seat). With
+no chest the car opens nothing, and a rider's inventory key opens their own inventory: the client asks the server for
+the car's only while it has a chest (`MultiPlayerGameModeMixin.isServerControlledInventory`, new in the client mixins).
+
+A wrench takes off the part nearest where it's clicked, the chests counted with the seats at the chest's middle: it
+takes the last chest out, shutting its menu on whoever has it open, spills what was in that chest's 27 slots and gives
+the chest back. A double's six rows are also no longer valid once one of its chests is out (`stillValid`), as a chest's
+menu goes when the chest is broken. The body comes off only once the seats and chests are out, so it no longer spills a
+chest's things itself; a creative blow still drops everything.
+
+**Drawn in its wood** (`OffRoaderRenderer.chest`). One chest is vanilla's single chest model; two are its right and left
+halves (`ModelLayers.DOUBLE_CHEST_RIGHT` and `DOUBLE_CHEST_LEFT`) a block apart, as two chests side by side are drawn,
+at half size and turned to face back. The ten woods' are drawn with their own textures (`WoodChestMaterials`, 0.75.0's
+looks, single, left and right), vanilla's with `Sheets`; every one is a present from the 24th to the 26th of December,
+as 0.75.0's chests are. The lid lifts as 0.74.0's did, both halves together.
+
+**Square lamps and stack.** The round tail lamps are square brass boxes now, lit on their backs: a red brake lamp three
+pixels across near each corner and a white reversing lamp two across inboard of it, lit as before (`BRAKE`, `REVERSE`).
+The exhaust's stack is a square copper post two pixels across, rising from the trunk's floor in its back right corner,
+beside the chests and behind the awning, to a band of brass and a square cap over the awning; it no longer bends out
+through the back panel. The body's item picture (`tools/gen_car_items.py`) has the back seat where 0.74.0 drew the
+chest, the trunk behind it empty, as the body comes.
+
+**Text.** The chassis's tooltip (up to four of Create's seats and two chests by hand), its driving line (use the chest
+in the trunk) and the body's ("a trunk at the back for two chests of any one wood"); the Body quest's subtitle ("Brass,
+a trunk and an awning") and text, and the Drive quest's ("a chest or two"), keys, titles and tasks unchanged. The Ponder
+scene's chest step turns round to the back as before, then two clicks with a spruce chest put in a double ("Chests of
+any wood go in the trunk. A second of the same wood makes it a double") and a click lifts its lid ("Click it to open it,
+or sneak and click anywhere on the car"); the wrench's box says "seats and chests first". README and DESIGN.md.
+
+**Checked**: `tools/gen_assets.py` and `tools/gen_quests.py` run on each merged tree changed nothing (19 chapters, 174
+quests, book `5f6bc609e95270c4`); `tools/check_zfight.py` 0 fights (it doesn't read the car's entity model, so the
+trunk's floor was checked by hand: its faces shared with the deck, sides and back are left out, and the stack stands 1
+cm clear of the back panel with no face at its foot). GameTests on the final tree, merged with 0.78.0: 720 of 720 plain,
+727 of 727 with `-Pcompanions` and 720 of 720 with `-Pquests` (174 quests); merged with 0.77.0, 719 of 719, 726 of 726
+and 719 of 719. The first plain run, before merging, had two failures, both in the tests: the test's player kept a
+double's six rows open after a chest came out, as it isn't in the world's list of players that the car shuts the menu
+for (so `stillValid` now also turns down six rows on one chest, shutting them on a player's next tick), and the banner
+test took the body off with the two chests `fitEverything` now puts in still there (it takes them out first). In
+`CarTests`:
+- `chestsOfAnyWoodGoInItsTrunk` (new): a chest doesn't go onto a bare chassis; a spruce chest goes in, one from a stack
+  of three, and opens three rows; a birch one doesn't go in beside it; a second spruce makes a double that opens six
+  rows, and a third doesn't go in; a wrench at the chest takes the second out, its diamonds spilling and the first's
+  emeralds staying, and its six rows go; again, the first, its emeralds with it, the body staying with the seats in;
+  then a sneaking click opens nothing, and sat in the car, neither does the inventory key.
+- `aClickOnItsChestOpensIt`: the double of vanilla's that `fitEverything` puts in opens six rows, and its 54th slot is
+  kept through saving and loading.
+- `itTakesGasolineByTheBucketAndOpensItsChestSneaking`: six rows. `aWrenchTakesItApartAgain`: both chests come back
+  before the body. `aCreativeBlowLeavesWhatWasInItsChest`: the 54th slot's things drop too.
+  `aBannerLiesOverTheAwningAndComesBackOff`: the chests are out before the body comes off.
+
+In a dev client joined to a dev server driven over RCON, 1280x720: from 0.74.0's two back views, the double of vanilla's
+lower in the longer trunk beside 0.74.0's chest on its shelf, square lamps and stack and all; a spruce double, a
+mangrove double and a cherry single side by side; two birch chests clicked onto an empty trunk by hand, a single and
+then a double; a double's "Off-Roader Chest" with six rows; just after it shut, the lid up clear of the back seats, from
+behind and from the side at the rail's height; the inventory key, riding, opening the player's own inventory in a car
+with no chest and the six rows in one with two; and the Ponder scene's chest step, the double going in and opening.
+Pictures in `builds/screenshots/0.81.0`.
+
+Known gaps: funnels, hoppers and Create's contraptions still can't reach the chests; only the chests in
+`mcremix:wooden_chests` go in, so another mod's chests would need adding to it.
+
+## 120. Cuter cherry chests, tables and barrels (0.83.0)
 
 Taran wrote on 2026-12-01 at 00:18 UTC, of 0.75.0's wood looks (section 114): "Can you make the cherry ones cuter?" Read
 as: cherry's chest, trapped chest, crafting table and barrel, and only cherry's, keep their wood and boards but lose the
@@ -8823,7 +8915,7 @@ over RCON: the whole cherry set on grass with pink petals in front of a cherry h
 chest, the table, and barrels standing shut, lying on their side and open), close up and face on, and the items in the
 hotbar and the hand. In game the first heart, six rows tall with only a lit and shaded edge, read as a gold bow tie
 under the latch from a few blocks away; it was made a row taller, moved a row down so the latch hangs only into its dip,
-and given its darker rim, after which both hearts read as hearts. Pictures in `builds/screenshots/0.80.0`.
+and given its darker rim, after which both hearts read as hearts. Pictures in `builds/screenshots/0.83.0`.
 
 **Known gaps** (not to fix unless asked): a barrel lying on its side turns its carved hearts with it, as vanilla turns a
 barrel's side; the lid's underside and the inside are 0.75.0's but for their frame, a tone lighter, and were not looked
