@@ -29,10 +29,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * The sections a blast furnace is stacked from (0.53.0, Taran's yes of 2026-11-30 to a blast furnace; built on Claude's
  * pick for the card, "stacked from sections"): each three blocks across and set down whole. From the bottom up: the
- * hearth, two tall, a brick plinth under the steel-jacketed hearth with the taphole and its runner at the front and
- * the slag notch on the left; the bosh, with the bustle pipe round it and the tuyeres blowing into it; one to four
- * stack rings of fire brick bound in steel; and the top, a steel cone up to the charging hopper with four gas uptakes
- * round it.
+ * hearth, two tall, a stone brick plinth under the steel-jacketed hearth with the taphole and its runner at the front
+ * and the slag notch on the left; the bosh, with the bustle pipe round it and the tuyeres blowing into it; one to four
+ * stack rings of stone brick bound in steel; and the top, a steel cone up to the charging hopper, with a duct out of
+ * the middle of each side a pipe joins, for its top gas (0.78.0, Taran: "Make it with stone bricks instead of normal
+ * bricks and have fewer round shapes on the top", for four round gas uptakes and four round ducts).
  * <p>
  * A section's blocks are its parts, numbered {@code x + 3z + 9y} from its lowest north-west corner as drawn facing
  * north, the taphole to the north; faced another way the whole turns about its middle column, as a block model turns
@@ -79,9 +80,17 @@ public final class BlastFurnaceSection {
 	public static final BlockPos SLAG_TARGET = new BlockPos(-1, 0, 1);
 	/** The end of the slag notch's trough, in pixels across the hearth as drawn facing north. */
 	public static final double NOTCH_X = -6, NOTCH_Y = 20, NOTCH_Z = 24;
-	/** The four bleeders' mouths atop the top's uptakes, where unpiped gas burns off, in pixels across the top section. */
-	public static final double[][] BLEEDERS = { { 14, 25.5, 14 }, { 34, 25.5, 14 }, { 14, 25.5, 34 },
-		{ 34, 25.5, 34 } };
+	/**
+	 * The hopper's mouth on top of the cone, where top gas nothing draws off burns (0.78.0; at four bleeders before), in
+	 * pixels across the top section: its middle, how far it reaches either side of it, and its rim's height.
+	 */
+	public static final double MOUTH_MIDDLE = 24, MOUTH_REACH = 7, MOUTH_Y = 16;
+	/**
+	 * The top's parts a duct stands out of where a pipe joins them, the middles of its sides, each by the way out of it
+	 * as drawn facing north ({@link BlastFurnaceSectionBlock#DUCT}).
+	 */
+	private static final Map<Integer, Direction> DUCT_SIDES = Map.of(part(1, 0, 0), Direction.NORTH, part(2, 0, 1),
+		Direction.EAST, part(1, 0, 2), Direction.SOUTH, part(0, 0, 1), Direction.WEST);
 	/**
 	 * Just out from the tuyeres' peepholes round the bosh, in pixels across it: where the fire shows through. Four face
 	 * the sides; four, turned, reach out to the bustle pipe's corners.
@@ -91,11 +100,11 @@ public final class BlastFurnaceSection {
 
 	/**
 	 * What each section is built from (0.63.0; since 0.70.0 of ordinary blocks only, Taran: "make them form when you
-	 * place the right blocks down"): the hearth a brick floor under a ring of steel casing round a crucible, for the
-	 * iron it holds; the bosh its bustle pipe, a ring of steel pipes; a stack ring bricks bound at the corners in steel
-	 * casing; the top steel casing round a hopper, its charging hopper, with pipes at the corners for its uptakes. The
-	 * bosh's and a ring's middles are left open. Each is the same all round, so it faces its builder; but each above the
-	 * hearth forms only square on the section it goes on, and faces as that one does.
+	 * place the right blocks down"; stone bricks for bricks since 0.78.0): the hearth a stone brick floor under a ring
+	 * of steel casing round a crucible, for the iron it holds; the bosh its bustle pipe, a ring of steel pipes; a stack
+	 * ring stone bricks bound at the corners in steel casing; the top steel casing round a hopper, its charging hopper.
+	 * The bosh's and a ring's middles are left open. Each is the same all round, so it faces its builder; but each
+	 * above the hearth forms only square on the section it goes on, and faces as that one does.
 	 */
 	private static final Map<Kind, Blueprint> BLUEPRINTS = new EnumMap<>(Kind.class);
 
@@ -103,14 +112,14 @@ public final class BlastFurnaceSection {
 		blueprint(Kind.HEARTH, "BBB/BBB/BBB", "SSS/SCS/SSS");
 		blueprint(Kind.BOSH, "PPP/P.P/PPP");
 		blueprint(Kind.STACK, "SBS/B.B/SBS");
-		blueprint(Kind.TOP, "PSP/SHS/PSP");
+		blueprint(Kind.TOP, "SSS/SHS/SSS");
 	}
 
 	private static void blueprint(Kind kind, String... layers) {
 		Blueprint.Builder builder = Blueprint.builder(kind.id());
 		for (String layer : layers)
 			builder.layer(layer);
-		builder.where('B', () -> Blocks.BRICKS)
+		builder.where('B', () -> Blocks.STONE_BRICKS)
 			.where('S', () -> ModBlocks.STEEL_CASING.get())
 			.where('P', () -> ModFluidBlocks.pipe(FluidPartMaterial.STEEL).get())
 			.where('C', () -> ModBlocks.CRUCIBLE.get())
@@ -187,7 +196,7 @@ public final class BlastFurnaceSection {
 	private static final Map<Kind, List<AABB>> SOLID = new EnumMap<>(Kind.class);
 
 	static {
-		// the hearth: a plinth, the jacket (eight-sided, as the rest), the taphole's brick arch and the slag notch
+		// the hearth: a plinth, the jacket (eight-sided, as the rest), the taphole's stone arch and the slag notch
 		solid(Kind.HEARTH, 0, 0, 0, 48, 8, 48);
 		octagon(Kind.HEARTH, 4, 8, 32);
 		solid(Kind.HEARTH, 17, 8, 1, 31, 28, 4);
@@ -201,19 +210,25 @@ public final class BlastFurnaceSection {
 		solid(Kind.BOSH, 42, 6, 0, 48, 13, 48);
 		// a stack ring
 		octagon(Kind.STACK, 5, 0, 16);
-		// the top: its cone, up from the ring's edge at 45 degrees in steps of two pixels, the hopper on it, the uptakes
-		// out of it and a duct at the middle of each side
-		for (int y = 0; y < 12; y += 2)
+		// the top: its cone, up from the ring's edge at 45 degrees in steps of two pixels, and the hopper's bowl on it,
+		// open at its middle as a Hopper's is (its ducts are DUCT's, only where a pipe joins)
+		for (int y = 0; y < 10; y += 2)
 			octagon(Kind.TOP, y + 6, y, y + 2);
-		octagon(Kind.TOP, 17, 12, 16);
-		for (int x : new int[] { 14, 34 })
-			for (int z : new int[] { 14, 34 })
-				solid(Kind.TOP, x - 2.5, 0, z - 2.5, x + 2.5, 16, z + 2.5);
-		solid(Kind.TOP, 20.5, 4.5, 0, 27.5, 11.5, 17);
-		solid(Kind.TOP, 20.5, 4.5, 31, 27.5, 11.5, 48);
-		solid(Kind.TOP, 0, 4.5, 20.5, 17, 11.5, 27.5);
-		solid(Kind.TOP, 31, 4.5, 20.5, 48, 11.5, 27.5);
+		solid(Kind.TOP, 16, 10, 16, 32, 11, 32);
+		solid(Kind.TOP, 16, 11, 16, 18, 16, 32);
+		solid(Kind.TOP, 30, 11, 16, 32, 16, 32);
+		solid(Kind.TOP, 18, 11, 16, 30, 16, 18);
+		solid(Kind.TOP, 18, 11, 30, 30, 16, 32);
 	}
+
+	/**
+	 * A duct's rough shape in the block it stands out of, as drawn facing north: square, a pipe's size, from the block's
+	 * outer face to the cone. One for the ducts north and south, one for those east and west.
+	 */
+	private static final VoxelShaper DUCT_ALONG_Z = VoxelShaper.forHorizontal(Block.box(4, 4, 0, 12, 12, 16),
+		Direction.NORTH);
+	private static final VoxelShaper DUCT_ALONG_X = VoxelShaper.forHorizontal(Block.box(0, 4, 4, 16, 12, 12),
+		Direction.NORTH);
 
 	private static final Map<Kind, VoxelShaper[]> SHAPES = new EnumMap<>(Kind.class);
 
@@ -305,6 +320,31 @@ public final class BlastFurnaceSection {
 	public static VoxelShape shape(Kind kind, int part, Direction facing) {
 		VoxelShaper[] shapes = SHAPES.get(kind);
 		return shapes[Math.max(0, Math.min(shapes.length - 1, part))].get(facing);
+	}
+
+	/**
+	 * The way out of a top's part a duct stands out to, if a pipe joins it there: the middle of each side has one, the
+	 * way that side faces once the section is faced {@code facing}; null for the rest.
+	 */
+	@Nullable
+	public static Direction ductSide(Kind kind, int part, Direction facing) {
+		Direction out = kind == Kind.TOP ? DUCT_SIDES.get(part) : null;
+		if (out == null)
+			return null;
+		return switch (facing) {
+			case EAST -> out.getClockWise();
+			case SOUTH -> out.getOpposite();
+			case WEST -> out.getCounterClockWise();
+			default -> out;
+		};
+	}
+
+	/** The shape of the duct out of a top's part, faced {@code facing}; empty for a part with none. */
+	public static VoxelShape ductShape(Kind kind, int part, Direction facing) {
+		Direction out = kind == Kind.TOP ? DUCT_SIDES.get(part) : null;
+		if (out == null)
+			return Shapes.empty();
+		return (out.getAxis() == Direction.Axis.Z ? DUCT_ALONG_Z : DUCT_ALONG_X).get(facing);
 	}
 
 	/** A part's share of its section's rough shape, as drawn facing north; never quite empty, so it can be hit. */

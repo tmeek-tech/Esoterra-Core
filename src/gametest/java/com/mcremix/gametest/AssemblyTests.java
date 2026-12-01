@@ -163,7 +163,7 @@ public class AssemblyTests {
 		place(h, player, at(pad, padAt, pad.heart(), Direction.NORTH), AllBlocks.ANDESITE_BARS.get());
 		TestPlayer west = GT.player(h, p(5, 2, 10));
 		west.setYRot(90);
-		place(h, west, hearthAt, Blocks.BRICKS);
+		place(h, west, hearthAt, Blocks.STONE_BRICKS);
 		h.runAfterDelay(1, () -> {
 			assertFormed(h, arc, arcAt, Direction.NORTH);
 			assertFormed(h, stove, stoveAt, Direction.EAST);
@@ -268,7 +268,8 @@ public class AssemblyTests {
 		BlockPos furnaceAt = p(1, 2, 1), loneAt = p(8, 2, 1), wrongAt = p(8, 2, 8);
 		hearth.build(h.getLevel(), h.absolutePos(furnaceAt), Direction.WEST);
 		bosh.build(h.getLevel(), h.absolutePos(furnaceAt.above(2)), Direction.WEST);
-		// a brick of the hearth knocked out, and put back by someone looking south: it faces west, as the bosh does
+		// a stone brick of the hearth knocked out, and put back by someone looking south: it faces west, as the bosh
+		// does
 		BlockPos brick = furnaceAt.offset(2, 0, 2);
 		h.getLevel().destroyBlock(h.absolutePos(brick), false);
 		lay(h, bosh, loneAt, Direction.NORTH, 0);
@@ -279,9 +280,9 @@ public class AssemblyTests {
 		h.startSequence()
 			.thenExecuteAfter(1, () -> {
 				assertTakenApart(h, hearth, furnaceAt, Direction.WEST, brick);
-				place(h, player, brick, Blocks.BRICKS);
+				place(h, player, brick, Blocks.STONE_BRICKS);
 				place(h, player, loneAt, steelPipe());
-				place(h, player, wrongAt.above(3), steelPipe());
+				place(h, player, wrongAt.above(3), ModBlocks.STEEL_CASING.get());
 			})
 			.thenExecuteAfter(1, () -> {
 				assertFormed(h, hearth, furnaceAt, Direction.WEST);
@@ -295,8 +296,8 @@ public class AssemblyTests {
 
 	/**
 	 * What someone looking at a multiblock half built is shown: the one it looks most like the start of, and what it
-	 * still needs. A few bricks and casings in a hearth's pattern, a steel casing in hand, show the hearth; a lone row
-	 * of bricks shows nothing; a formed hearth looked at through goggles shows the bosh that goes on it.
+	 * still needs. A few stone bricks and casings in a hearth's pattern, a steel casing in hand, show the hearth; a lone
+	 * row of stone bricks shows nothing; a formed hearth looked at through goggles shows the bosh that goes on it.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void aHalfBuiltMultiblockIsGuessedAndSaysWhatItNeeds(GameTestHelper h) {
@@ -306,7 +307,7 @@ public class AssemblyTests {
 		lay(h, hearth, begun, Direction.NORTH, 9, 10, 11, 12, 13, 14);
 		h.setBlock(begun.offset(0, 1, 1), Blocks.STONE);
 		for (int x = 0; x < 3; x++)
-			h.setBlock(wall.offset(x, 0, 0), Blocks.BRICKS);
+			h.setBlock(wall.offset(x, 0, 0), Blocks.STONE_BRICKS);
 		hearth.build(h.getLevel(), h.absolutePos(formed), Direction.NORTH);
 
 		Blueprint.Plan plan = Assembly.guess(h.getLevel(), h.absolutePos(begun.offset(1, 0, 1)),
@@ -321,8 +322,8 @@ public class AssemblyTests {
 			&& said.contains("5[block.mcremix.steel_casing]") && said.contains("1[block.mcremix.crucible]")
 			&& said.contains("[mcremix.assembly.blocked]1"), "it should say what it needs: " + said);
 
-		h.assertTrue(Assembly.guess(h.getLevel(), h.absolutePos(wall), Blocks.BRICKS, false) == null,
-			"a row of bricks shouldn't look like a furnace");
+		h.assertTrue(Assembly.guess(h.getLevel(), h.absolutePos(wall), Blocks.STONE_BRICKS, false) == null,
+			"a row of stone bricks shouldn't look like a furnace");
 		Blueprint.Plan next = Assembly.guess(h.getLevel(), h.absolutePos(formed.offset(1, 1, 1)), null, true);
 		h.assertTrue(next != null && next.blueprint() == BlastFurnaceSection.blueprint(Kind.BOSH)
 			&& next.origin().equals(h.absolutePos(formed.above(2))) && next.missing().get(steelPipe()) == 8,
