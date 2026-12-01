@@ -6,7 +6,6 @@
     "particle": "mcremix:block/blast_furnace/converter_shell",
     "iron": "create:block/industrial_iron_block",
     "steel": "mcremix:block/blast_furnace/steel",
-    "intake": "mcremix:block/blast_furnace/intake",
     "shell": "mcremix:block/blast_furnace/converter_shell",
     "cap_body": "mcremix:block/blast_furnace/cap_12",
     "cap_shoulder": "mcremix:block/blast_furnace/cap_10",
