@@ -13,7 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 
 /**
- * Sat in an off-roader with no chest in its trunk (0.79.0, when chests became parts fitted by hand), the inventory key
+ * Sat in an off-roader with no chest in its trunk (0.81.0, when chests became parts fitted by hand), the inventory key
  * opens the rider's own inventory, as it does anywhere else, rather than asking the car for a chest it hasn't got: a
  * vehicle with an inventory of its own otherwise takes the key over.
  */

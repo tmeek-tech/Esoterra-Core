@@ -75,7 +75,7 @@ ART = {
         'A': '#829789', 'b': '#A9AFA1', 'n': '#374141', 'T': '#D8483A'}),
     # the rover side on, its nose to the left: the brass hood with its lamp and the cog on top, brass casing sides
     # round dark plank panels under brass trim (andesite until 0.74.0), a front and a back seat with the empty trunk
-    # behind them (its chests are fitted by hand since 0.79.0; 0.74.0's body came with one, drawn here), and the
+    # behind them (its chests are fitted by hand since 0.81.0; 0.74.0's body came with one, drawn here), and the
     # striped awning on brass poles with the copper stack behind
     'offroader_body': ((
         '............OKO.',

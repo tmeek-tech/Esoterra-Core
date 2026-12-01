@@ -35,7 +35,7 @@ import net.minecraftforge.fluids.FluidStack;
 
 /**
  * Ponder scenes for the off-roader (0.48.0): building one where it stands, with chests of any wood in its trunk
- * (0.79.0), down to dyeing its awning or laying a banner over it (0.52.1), tapping jungle trees for the latex its tyres
+ * (0.81.0), down to dyeing its awning or laying a banner over it (0.52.1), tapping jungle trees for the latex its tyres
  * are made of, and (0.71.0) making their rubber from ethanol instead. The car is an entity, so nothing simulates it
  * here: {@link OffRoader#forPonder} shows the parts fitted so far, and it is rolled forward by hand. The schematics are
  * tools/gen_car.py's and gen_rubber.py's; the camera looks from the north-west, so the car faces north with its
@@ -149,7 +149,7 @@ public class CarScenes {
 			.placeNearTarget();
 		scene.idle(70);
 
-		// its chests (0.79.0), fitted and clicked open: turned round to see the trunk, as the awning hides it from the
+		// its chests (0.81.0), fitted and clicked open: turned round to see the trunk, as the awning hides it from the
 		// front
 		scene.rotateCameraY(180);
 		scene.idle(25);

@@ -89,7 +89,7 @@ import net.minecraftforge.network.PacketDistributor;
  * under an awning: dye paints the awning, or a banner laid over it puts its own cloth and pattern there. A wrench
  * takes the parts off again, last fitted first where they cover each other, and, sneaking, picks up a bare chassis.
  * It runs on gasoline or naphtha, poured in from a bucket or tank. In the trunk behind the back seats go chests (0.74.0
- * one came with the body, where a copper drum stood; since 0.79.0 they are fitted by hand): one of any wood is a single
+ * one came with the body, where a copper drum stood; since 0.81.0 they are fitted by hand): one of any wood is a single
  * chest, a second of the same wood makes them a double one, drawn in that wood. It holds what a chest that size does:
  * click it, sneak and click anywhere on the car, or open it from a seat as an inventory, and its lid lifts while
  * anyone has it open.
@@ -106,7 +106,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	public static final int SEATS = 4, CHEST_SLOTS = 27, CHESTS = 2;
 	/**
 	 * Its chest in the trunk (0.74.0, Taran: "Can you make the round object in the back of the off-roader a chest
-	 * instead?"; 0.79.0: "Can you make it a double chest, have it be lower into the trunk, and let it be any one of the
+	 * instead?"; 0.81.0: "Can you make it a double chest, have it be lower into the trunk, and let it be any one of the
 	 * new chests for different wood types?"), body frame: vanilla's chest drawn at {@link #CHEST_SCALE} with its latch
 	 * to the back, single or double, the middle of its underside here, on the trunk's floor a tenth of a pixel under it
 	 * with its lid's foot level with the top of the back panel. The trunk is a quarter block deeper than 0.74.0's
@@ -143,7 +143,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	/** The awning's paint: a dye's id, or -1 for the red it comes in. */
 	private static final EntityDataAccessor<Integer> DATA_PAINT = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.INT);
-	/** The chests in its trunk (0.79.0): none, or one or two of one wood, as a stack of them. */
+	/** The chests in its trunk (0.81.0): none, or one or two of one wood, as a stack of them. */
 	private static final EntityDataAccessor<ItemStack> DATA_CHESTS = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.ITEM_STACK);
 	/** Whether anyone has its chest open, so its lid lifts. */
@@ -1372,7 +1372,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	}
 
 	/**
-	 * A chest of any wood into its trunk (0.79.0), when there's a body: the first stands there alone, and a second of
+	 * A chest of any wood into its trunk (0.81.0), when there's a body: the first stands there alone, and a second of
 	 * the same wood beside it makes them one double chest. Whether it went in.
 	 */
 	private boolean fitChest(Player player, ItemStack held) {

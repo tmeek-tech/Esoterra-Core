@@ -14,11 +14,11 @@ The body is a rover as Create would build one (0.52.1: Taran asked in 0.52.0 to 
 different options", and picked this one of the three drawn): brass casing round a plank deck under a brass rail (the
 sides andesite casing until 0.74.0, Taran: "change the andesite casing on the off-roader to brass casing"), a hood of
 brass casing with a cog stood on it, a face of brass-ringed lamps either side of a grille of andesite shafts, a short
-windscreen in brass, a trunk behind the back seats for one chest or a double of any wood (0.79.0, Taran: "Can you make
+windscreen in brass, a trunk behind the back seats for one chest or a double of any wood (0.81.0, Taran: "Can you make
 it a double chest, have it be lower into the trunk, and let it be any one of the new chests for different wood types?";
 0.74.0 stood one oak chest on a plank shelf there, where a copper drum had lain; OffRoaderRenderer.java draws the
 chests) and the exhaust's square stack up from the trunk's back corner, on tyres two blocks tall, set wide and bare. Its
-tail lamps are square too (0.79.0: "make the tail lights and exhaust pipe squares instead of circles"). Its pictures are
+tail lamps are square too (0.81.0: "make the tail lights and exhaust pipe squares instead of circles"). Its pictures are
 pixel art in relief (Picture and relief(): one texel a pixel, each pixel standing out by its kind's depth). Over it, on
 brass poles, is an awning, a part of its own: as it comes, striped, every other stripe taking the paint; with a banner
 put on it (0.52.1, Taran: "Can you make the roof customizable with banner patterns?"), the renderer lays the banner's
@@ -311,7 +311,7 @@ BUMPER = Picture('bumper', [
     'tow': ('tow', 1, 0),
 })
 
-# the body's back (0.79.0, Taran: "Can you make it a double chest, have it be lower into the trunk"): the outside of
+# the body's back (0.81.0, Taran: "Can you make it a double chest, have it be lower into the trunk"): the outside of
 # its back panel, a quarter block further back than the -2.06 it was, so a double chest stands down in the trunk with
 # room for its lid to swing up clear of the back seats; the panel's inside; and the trunk's floor, which the chest
 # stands on (OffRoader.CHEST_*), a tenth of a pixel up
@@ -394,7 +394,7 @@ AWNING_SIDE = Picture('awning_side', ['P' * 40, 'P' * 40, '.PP.' * 10],
 CLOTH_END = Picture('cloth_end', ['P' * 28, 'P' * 28, '.PP.' * 7],
                     {'P': ('paint', (232, 232, 232))}, {'paint': ('awning', 0, TINT)})
 
-# the front of the trunk's floor (0.79.0), clear of the back seats' backs, and of the chest on it
+# the front of the trunk's floor (0.81.0), clear of the back seats' backs, and of the chest on it
 TRUNK_FRONT = -1.70
 
 # the awning's cloth: its underside and top, its back and front edges and half its width, as OffRoaderRenderer.java lays
@@ -407,7 +407,7 @@ AWNING_BOWS = tuple(0.40 - k * (0.40 + 1.90) / 3 for k in range(4))
 def body():
     """The body (0.52.1, Taran's pick of the three looks 0.52.0 offered): a rover as Create would build one. Brass
     casing sides (andesite until 0.74.0) on a plank deck under a brass rail, a hood of brass casing with a cog on it,
-    brass poles for the awning (its own part), a trunk behind the back seats that its chests stand down in (0.79.0;
+    brass poles for the awning (its own part), a trunk behind the back seats that its chests stand down in (0.81.0;
     0.74.0's shelf for one chest, and a copper boiler drum before that) and the exhaust's stack up from the trunk."""
     m = Mesh()
     m.box((-0.80, 0.04, BACK_IN), (0.80, 0.10, 0.40), 'planks', skip='d')
@@ -429,14 +429,14 @@ def body():
         # a step up into the doorway, between the tyres
         sx0, sx1 = sorted((s * 0.86, s * 1.02))
         m.box((sx0, -0.02, -0.26), (sx1, 0.04, 0.12), 'frame')
-        # square tail lamps in brass (0.79.0, Taran: "make the tail lights and exhaust pipe squares instead of
+        # square tail lamps in brass (0.81.0, Taran: "make the tail lights and exhaust pipe squares instead of
         # circles"): the brake lamp three pixels across, the reversing lamp two
         for x, half, lamp, flag in ((0.62, 1.5 / PX, 'lamp_red', BRAKE), (0.42, 1 / PX, 'lamp_white', REVERSE)):
             lx0, lx1 = sorted((s * x - half, s * x + half))
             m.box((lx0, 0.40 - half, BACK - 0.04), (lx1, 0.40 + half, BACK), 'brass', skip='f', ends=lamp,
                   face_flags={'b': flag})
     m.box((-0.80, 0.04, BACK), (0.80, side_top, BACK_IN), 'brass_casing')
-    # the trunk's floor (0.79.0, where 0.74.0's shelf stood up to the sides' tops): planks between the sides and the
+    # the trunk's floor (0.81.0, where 0.74.0's shelf stood up to the sides' tops): planks between the sides and the
     # back, behind the back seats; OffRoaderRenderer stands the chests on it (OffRoader.CHEST_*), a tenth of a pixel
     # up. The faces it shares with the deck, the sides and the back are left out (two faces in one plane flicker).
     m.box((-0.80, 0.10, BACK_IN), (0.80, TRUNK_FLOOR, TRUNK_FRONT), 'planks', skip='dblr')
@@ -462,7 +462,7 @@ def body():
         m.box((x0, 0.76, 0.54), (x1, 1.16, 0.58), 'brass', turn=rake)
     # one pane, not a box: looked through from the seat, two faces would cloud it twice
     m.box((-0.76, 0.76, 0.555), (0.76, 1.16, 0.565), 'glass', flags=GLASS, turn=rake, skip='blrud')
-    # the exhaust's stack (0.74.0), square since 0.79.0: up from the trunk's floor in its back right corner, beside
+    # the exhaust's stack (0.74.0), square since 0.81.0: up from the trunk's floor in its back right corner, beside
     # the chests, to its cap over the awning, a band of brass under the cap
     sx, sz = -0.66, BACK_IN + 0.01 + 1 / PX
     stack = lambda half, y0, y1, material, skip: m.box((sx - half, y0, sz - half), (sx + half, y1, sz + half),

@@ -59,7 +59,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
  * The off-roader (0.48.0): set down where there's room, built up part by part in its order and taken apart again by a
  * wrench; a banner laid over its awning and taken down again (0.52.1); fuelled by the bucket; its chest opened by a
  * click on it or a sneaking one anywhere, a seat in front of it taking the click (0.74.0); chests of any wood fitted in
- * its trunk, one or a double of one wood, and wrenched back out (0.79.0); driven by the server,
+ * its trunk, one or a double of one wood, and wrenched back out (0.81.0); driven by the server,
  * braking, and running a mob down; set down in the ground, climbing out without being thrown or turned; dropped on its
  * side or roof, rolling back onto its wheels (0.53.3); followed where its driver's game takes it, within reason;
  * falling when dug out from under; and the tree tap, which drips latex into a basin from a living jungle tree only. Its
@@ -275,7 +275,7 @@ public class CarTests {
 
 	/**
 	 * Its chest (0.74.0, Taran: "Can you make the round object in the back of the off-roader a chest instead?"; a
-	 * double one since 0.79.0): a click aimed at it opens its six rows, its lid up until it is shut again; one aimed at
+	 * double one since 0.81.0): a click aimed at it opens its six rows, its lid up until it is shut again; one aimed at
 	 * a seat in front of it sits down there instead, and sat there the inventory key opens it; a bare chassis has none;
 	 * and what is in it, to its last slot, is kept through saving, with its chests' wood.
 	 */
@@ -319,7 +319,7 @@ public class CarTests {
 	}
 
 	/**
-	 * Chests in its trunk (0.79.0, Taran: "Can you make it a double chest, have it be lower into the trunk, and let it
+	 * Chests in its trunk (0.81.0, Taran: "Can you make it a double chest, have it be lower into the trunk, and let it
 	 * be any one of the new chests for different wood types?"): none goes in without a body; a spruce one stands there
 	 * alone, three rows, and a birch one won't join it; a second spruce one makes them a double, six rows, and a third
 	 * won't go in. A wrench takes the last one back out, what was in it spilling out and the first one's things kept,

@@ -45,7 +45,7 @@ import net.minecraft.world.level.block.state.properties.ChestType;
  * and every wheel turning as it rolls. The awning takes its paint, or a banner laid over it is drawn there as the game
  * draws a banner's cloth, its top to the front, inside a hem of its own colour; lamps light with the engine, the brakes
  * and reverse. In the trunk behind the back seats stand its chests (0.74.0; fitted by hand, single or double and of any
- * wood, since 0.79.0) as a chest of their wood is drawn, half a block's size, the lid lifting as a chest's does while
+ * wood, since 0.81.0) as a chest of their wood is drawn, half a block's size, the lid lifting as a chest's does while
  * anyone has it open.
  */
 public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
@@ -74,7 +74,7 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	private final ModelPart cloth;
 	/**
 	 * Vanilla's chest (0.74.0): its base, lid and latch, as a chest's renderer draws them, for a single chest, then a
-	 * double's right half and left half (0.79.0).
+	 * double's right half and left half (0.81.0).
 	 */
 	private final ModelPart[] chestBottom = new ModelPart[3], chestLid = new ModelPart[3], chestLock = new ModelPart[3];
 	/** Whether chests are presents today, as vanilla's are from the 24th to the 26th of December. */
@@ -213,7 +213,7 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	}
 
 	/**
-	 * Its chest (0.74.0, where a copper drum stood; 0.79.0 single or double, of the wood fitted): as a chest of that
+	 * Its chest (0.74.0, where a copper drum stood; 0.81.0 single or double, of the wood fitted): as a chest of that
 	 * wood is drawn, at {@link OffRoader#CHEST_SCALE} on the trunk's floor with its latch to the back, its lid lifted
 	 * as far as {@link OffRoader#lid} says, eased as a chest eases it. A double chest is a right half and a left half,
 	 * a block apart, as two chests standing side by side are drawn.

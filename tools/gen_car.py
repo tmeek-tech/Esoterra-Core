@@ -206,7 +206,7 @@ def recipes():
     # no engine of its own (0.66.0): a Gasoline Engine goes in as it is
     # the rover: an awning, brass casing for the hood, a windscreen, a cog for it and the stack, and brass casing
     # between its lamps (andesite casing before 0.74.0). A copper tank stood beside the cog until 0.74.0, then a chest;
-    # since 0.79.0 its chests go in the trunk by hand
+    # since 0.81.0 its chests go in the trunk by hand
     crafted('offroader_body', [' WWW ', 'BGK P', 'LBBBL'],
             {'W': {'tag': 'minecraft:wool'}, 'B': item('create:brass_casing'), 'G': item('minecraft:glass_pane'),
              'K': item('create:cogwheel'), 'P': item('create:fluid_pipe'), 'L': item('minecraft:redstone_lamp')})
