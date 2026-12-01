@@ -8523,3 +8523,206 @@ back and showed the click and the lid up. The review's one fix was that turn: fr
 hid the chest. Pictures in `builds/screenshots/0.74.0`.
 
 Known gaps: funnels, hoppers and Create's contraptions can't reach the chest, as they couldn't the boot.
+
+## 114. A look of its own for every wood's chests, tables and barrels (0.75.0)
+
+Taran asked on 2026-11-30 at 21:54 UTC, of 0.67.0's chests and tables: "Can you make a unique look for every chest and
+crafting table and do barrels in every wood type with a unique look too? Make the textures high quality." Read (said in
+the thread, kept unless Taran objects) as: each wood its own design, themed on where the tree grows, drawn new at
+vanilla's sixteen pixels a block rather than recoloured from vanilla's; vanilla's oak chest, trapped chest and crafting
+table stay as they are; vanilla's barrel is spruce-coloured, so it stays the spruce one, and the other ten woods, oak
+among them, get barrels. Built on main at 0.70.0 (ca80fb72), merged with main at 0.71.0 (1df4608d), 0.71.2
+(fd2095e7, with 0.71.1), 0.72.0 (8ad90ffa) and 0.74.0 (6291218b), whose versions landed first; claimed as 0.73.0, it
+lands as 0.75.0.
+
+**The looks** (`tools/gen_wood_looks.py`, new). Every face is drawn in code, pixel by pixel, in the wood's own colours
+(fitted from its planks) with fittings in colours picked from vanilla's own (iron bars, gold, copper and oxidized
+copper, leather, lead, string, blackstone, vine, leaves, cherry blossom):
+
+| Wood | Chest | Crafting table (tools hung on it) | Barrel |
+| --- | --- | --- | --- |
+| Spruce | A northern sea chest: upright boards, two riveted wrought iron straps over the lid, an iron band where it shuts, a big iron hasp | Iron grid, corners and middle post; axe, bow saw, coil of rope | Vanilla's |
+| Birch | Pale boards trimmed in their white bark: bark posts on every corner, a bark band, a small brass lock | Bark-edged top; mallet, chisel, plane | Bark hoops |
+| Jungle | A temple chest: sunken panels in a frame, a gold lock, a vine grown over the lid and down a corner | Panelled, the vine over its corner; machete, rope, trowel | Hoops of twisted vine with leaves, a leaf on the head |
+| Acacia | Orange boards between posts of the grey bark, bark lozenges set in the base, copper caps and lock | Bark rim and grid, copper corners; awl, knife, file | Leather straps with copper rivets, a copper bung |
+| Dark oak | A manor chest: raised panels in a darker frame, silver caps, a silver escutcheon round the lock | Silver grid; square, handsaw, dividers | Three thin silver hoops, a silver ring on the head |
+| Mangrove | A sailor's chest: boards laid clinker like a hull, a rope round it where it shuts, rope handles, sea-green copper caps and lock | Rope round the top; hook, rope, spike | Rope hoops, a cork bung |
+| Cherry | A tansu: smooth pink boards, black iron brackets on the corners, a broad lock plate with a ring pull, a blossom on the lid | Black iron corners; shears, trowel, brush | Black iron hoops, a blossom on the head |
+| Bamboo | A hamper: woven bamboo panels in a frame of green canes, cord lashings, a toggle and loop | Woven top in a cane frame; drawknife, knife, awl | Canes for staves, with their nodes, and cord hoops |
+| Crimson | A bastion's treasure chest: a studded gold band, gold caps and lock | Gold grid and corners; tongs, hammer, file | Gold hoops, a gold bung |
+| Warped | A heavy frame of polished blackstone studded with glowing warped wart, a blackstone lock with a glowing keyhole | Blackstone frame, glowing studs; pliers, dividers, hammer | Blackstone hoops with glowing rivets |
+| Oak | Vanilla's | Vanilla's | A cask: four thin iron hoops in pairs near its ends, a head with a batten across it and a bung |
+
+How a face is painted: a material is a run of tones, each STEP (0.95) of the OKLab lightness of the one above, with
+hue and chroma following the material's own colours as they darken, so a shadow is a share of the surface's own
+lightness (texture-style). Boards carry short streaks of grain and are lit on their top or left edge and parted by a
+darker seam; raised fittings are lit top and left and shaded bottom and right; light comes from the top left, as
+vanilla's. A chest is painted as its faces look from outside, 14 pixels wide for a single chest and 30 for a double
+one, painted whole and cut into vanilla's left and right halves, so its straps, panels and lock meet in the middle; then
+it is packed into vanilla's 64x64 chest layout (`Chest.textures`), the lid's five rows over the base's ten. A trapped
+chest is its wood's plain chest with a tripwire-red ring round the lock, as vanilla's has (round the escutcheon on dark
+oak). A table is its top (a three by three grid on a worktop), a front for its north and west faces and a side for its
+east and south, each with legs, a post and the wood's tools; a barrel its staves and hoops, head, open top and bottom.
+
+Measured against vanilla's (`luma` of every pixel but the chest's black inside): the darkest 2% of a wood's chest are
+0.37 to 0.86 of its mean (vanilla's chest 0.41), of its table 0.35 to 0.70 (vanilla's 0.14) and of its barrel 0.34 to
+0.76 (vanilla's 0.37), so no look is harsher in its darks than vanilla's; the spread runs higher only where bright metal
+sits on dark wood (dark oak's silver, crimson's gold). Every table's grid reads: its lines are 0.62 to 0.89 of its
+cells' lightness, the lighter ones in a colour of their own (spruce's iron, acacia's bark), or brighter metal on dark
+oak and crimson (vanilla's 0.50). The first in-game look found jungle's grid too faint (0.88, in the panel's own
+colour), now 0.71.
+
+**Barrels** (`WoodBarrelBlock`, new). Vanilla's `BarrelBlock` with its wood: 2.5 hard, a bass note block under it, cut
+with an axe, burning 15 seconds in a furnace, lit by lava, but crimson and warped ones neither, and sounding and showing
+on maps as their planks. It keeps vanilla's barrel block entity (`BlockEntityType.BARREL`, which
+`BlockEntityTypeMixin` lets stand in it), so it holds 27 stacks, opens and shuts with vanilla's sound and look, and
+hoppers, funnels and comparators work with it; Create's contraptions carry what it holds (`create:simple_mounted_storage`)
+and count it as one inventory (`forge:barrels/wooden`, which Forge's `forge:barrels` takes), copycats take its look
+(`create:copycat_allow`), and piglins guard it. It is a fisherman's workplace: a point of interest type's list of blocks
+cannot be widened in place (0.30.1's beds), so `PoiTypesMixin` answers `PoiTypes.forState` and `hasPoi` for it as for
+vanilla's barrel. Broken, it keeps the name an anvil gave it. In Functional Blocks the ten come after vanilla's barrel
+(`ModWoodBlocks.Kind` now knows each kind's vanilla wood: oak's chests and table, spruce's barrel).
+
+**Made from their own planks and slabs.** Six of a wood's planks and two of its slabs make its barrel
+(`WoodSpecies.slab`, new), as vanilla's recipe has it. Vanilla's `minecraft:barrel` is written again as
+`mcremix:crafting_shaped_mixed_planks`, which now reads which tag each letter of its pattern takes when the grid is
+matched (`takes`: planks for P, wooden slabs for S; planks for every letter unless it says otherwise) and whose planks
+have their own (`own`: `mcremix:planks_with_own_barrels`, every wood but spruce; `planks_with_own_chests` unless it says
+otherwise). A grid all of one wood's planks and slabs whose planks are in `own` makes that wood's, anything else
+(spruce's, two woods, another mod's) vanilla's, so a grid still never has two answers; its key, which JEI and the
+recipe book show, is the planks and slabs without a barrel of their own. The recipe book groups the barrels and learns
+a wood's once the player holds its planks. Create's 32 postboxes (its own sixteen colours and the sixteen new ones)
+take any wood's barrel (`mcremix:wooden_barrels`) and come to the recipe book with any.
+
+**The generator.** `gen_wood.py` saves what `gen_wood_looks.py` draws, in place of 0.67.0's recolouring of vanilla's
+textures, which is gone. A barrel's blockstate is vanilla's with the wood's two models (`cube_bottom_top`, shut and
+open), and its item model its block's.
+
+**Tests.** `WoodChestTests`, now twelve: the first checks every wood's barrel as it does the chests and tables (class,
+item, sound, map colour, hardness, fire, fuel, tool, vanilla's block entity, the tags, a fisherman's point of interest
+in every state; 40 blocks in all); the recipes test makes each wood's barrel from its planks and slabs, vanilla's from
+spruce's, from oak planks with spruce slabs and from birch and spruce slabs together, and a red postbox from a cherry
+barrel and the aqua one from an oak barrel, and checks JEI shows vanilla's barrel from spruce, not oak;
+`aBarrelOfAnyWoodHoldsThingsAndOpens` (new): an oak barrel facing up is a fisherman's workplace in the world's points of
+interest, opens a 27-slot menu and shows open until it is closed, a named warped barrel with five cod keeps both through
+a reload and drops named, and a hopper fills one; the tabs test finds the barrels after vanilla's. On the final tree,
+merged with 0.74.0, 718 of 718 GameTests plain, 725 of 725 with `-Pcompanions` and 718 of 718 with `-Pquests` (174
+quests); `tools/gen_assets.py` run again changed nothing.
+
+**Review.** One round over the whole change, which found no bug. It tidied `WoodBlockItem`'s comments (barrels burn
+and are drawn as tables are), the recolouring code and constants 0.67.0 left in `gen_wood.py`, and a colour ramp no
+look used. Checked sound: the mixed recipe's network form and its check that a pattern has no empty rows or columns
+(so each letter's tag lines up with its place); a grid of one wood's planks with another's slabs making vanilla's; the
+barrel's block entity, point of interest, mounted storage, fuel, loot and tags; and that among the pack's mods only
+Create's postboxes take a barrel (Power Grid, Immersive Weathering, WWOO and FTB Quests have no recipe with one).
+
+**Checked in game.** On the dev server over RCON, with a client joined: a stepped stand of every wood's crafting
+table, chest, trapped chest and barrel beside vanilla's, all the right way round with their locks to the front and the
+trapped chests' red rings; double chests of every wood, plain and trapped, their halves meeting; barrels standing shut
+and open and lying on their side with their heads out; a cherry chest opened, its lid's underside and dark inside
+showing as the lid swung shut; the items in the hand and hotbar; and the Functional Blocks tab, the barrels after
+vanilla's. The look found one thing: jungle's table grid, in the panel's own colour, was too faint to read as a
+crafting table, so it was darkened (0.88 of its cells' lightness to 0.71). Pictures in `builds/screenshots/0.75.0`.
+
+Known gaps: every barrel's open top is the same shape, in its own wood's colours; a resource pack that redraws
+vanilla's chest, crafting table or barrel redraws only vanilla's (oak's chests and table, spruce's barrel), not the
+other woods'.
+
+## 115. Chemicals and dyes shaded as vanilla shades its items (0.76.0)
+
+Taran asked on 2026-11-30 at 23:02 UTC: "Can you improve the shading on textures for chemicals and dyes?" Measured
+against vanilla's sugar, gunpowder, redstone, glowstone dust, bone meal and dyes, the chemicals fell short three ways.
+The powders were flat mounds with no outline: a fifth to a third of vanilla's contrast (luma standard deviation over
+mean 0.05 to 0.29, vanilla's 0.30 to 0.57), and most of their rims nearly as light as their middles (rim over inner
+luma up to 0.95, vanilla's 0.40 to 0.61). The crystals, needles and granules were each outlined all round in one fixed
+colour, so a heap of them read as a honeycomb. And the outlines of the six crystal dyes and of the iron catalyst were
+all but black (plum's down to luma 3). The pale and mixed dyes, recoloured from vanilla's purple and brown dyes, kept
+their lightness offsets but lost the contrast: their outlines sat at 0.63 to 0.72 of their bodies' luma, vanilla's at
+0.44 to 0.54. Built on main at 0.71.2 (fd2095e7) and merged with 0.72.0 (8ad90ffa), 0.74.0 (main 6291218b) and the
+wood looks' 0.75.0 (765bb26a), which is the shared source.
+
+**One way of shading** (`tools/gen_chem_items.py`, new). Every chemical's item is drawn there in a few tones of its own
+colour, stepped in OKLab lightness (0.075 a tone; 0.1 on a crystal's flat faces), the shadows leaning cool and the
+lights warm, lit from the top left as vanilla's items are. A picture is built back to front from pieces, each shaded as
+the solid it is: a heap of powder as a cone at the angle of repose (its left flank lit, its right in shade, speckled
+with grains, now and then a glint or a clump), a crystal by its faces (its top lit, its left half lit, its right in
+shade), a needle along its length (the side facing the light lit, its top end catching it), a bead or a lump as a
+ball. A piece's lit edge steps a tone up and its shadowed edge a tone down, and where it lies over a piece behind it,
+that piece's edge is creased darker, so a heap reads as pieces lying on each other rather than cells. The outline
+round the whole takes the colour beside it, darkened as the ore items' are (section 99): to 0.45 of its lightness on the
+top and left, 0.36 on the bottom and right and 0.5 in a gap the pieces close round, never below OKLab lightness 0.20, so
+nothing goes near black; no inner pixel is shaded below 0.45 of the picture's mean.
+
+**The chemicals**, 31 of them, each keeping its colour: 14 powders (alumina, aluminium hydroxide, titanium dioxide, zinc
+oxide, soda ash, slaked lime, quicklime, chalk, salt, PVC resin, naphthalene, phenylglycine, kelp ash and phosphor; the
+white ones each with their own white, heap and grain so no two read alike, vanilla's heap shape with its rounded foot),
+six heaps of crystals (sulfur's double pyramids, aniline salt, saltpetre's rhombs, nitroaniline, now orange-yellow so it
+isn't sulfur, leuco malachite green and sodium nitrite's white to pale yellow chunks), five piles of needles
+(acetanilide, naphthol, nitroacetanilide, nitronaphthalene and naphthylamine, most lying one way with a few at a
+shallower slant, as crystals fall from a filter), four heaps of beads and grains (urea's prills, polyethylene pellets,
+sodamide and the iron catalyst, a dark steel grey now flecked with its alumina) and the two muds, red and foul. Their
+old drawing code went: `powder_texture`, `mud_ball_texture` and `pellets_texture` in `gen_assets.py`, the heap,
+outline, catalyst, urea and nitrite in `gen_air_art.py`, and the crystals, needles, granules and powder in
+`gen_dyes_art.py`. The callers now save `gen_chem_items.texture(name)`.
+
+**The dyes** (`gen_colours.dye_texture`). The six crystal dyes (plum, indigo, malachite green, maroon, teal and forest
+green) keep their heap of shards, now shaded as the crystals are, outlined in their own colour and their darkest
+bodies lifted to OKLab lightness 0.47, as vanilla draws its dark dyes lighter than the cloth. The earth dyes (ochre,
+sienna) and the mixed ones (lilac, periwinkle, mint, orchid, tan, coral, aqua, sage) keep vanilla's brown and purple
+dyes' drawings, as vanilla's mixed dyes share one; each pixel's lightness is now scaled from the drawing's mean
+rather than offset from it, raised to a power found for each colour so its outline is as dark beside its body as on
+vanilla's own (outlines at 0.48 to 0.54 of the body's luma).
+
+Not changed: the ore family (litharge, zinc calcine, copper matte), paraffin wax, the platinum gauze and zinc catalyst,
+rubber, polybutadiene, Bakelite, the PVC sheet, the fluids and buckets, and the coke, slag, rutile, bauxite, titanium
+sponge, briquettes and silicon, which another thread is drawing again. No Java changed.
+
+**Checked** with `tools/gen_assets.py` run twice (the second run changed nothing; against 0.71.2 it changes the 47
+textures and nothing else), measured against vanilla's items and side by side in an inventory at GUI scale,
+`tools/check_zfight.py` (no fights), the GameTests on the merged tree (718 of 718 plain, 725 of 725 with `-Pcompanions`
+and 718 of 718 with `-Pquests`, 174 quests), one review round (it tidied the module: its docstring names its callers,
+two unused arguments and a helper went) and in a dev client joined to a dev server driven over RCON: a double chest of
+the 47 items above vanilla's powders and dyes, each item showing its new picture. Pictures in
+`builds/screenshots/0.76.0`.
+
+## 116. Coke, slag, silicon and eight more ingredients drawn as the real things (0.77.0)
+
+Taran wrote on 2026-11-30 at 22:57 UTC, with a picture of eleven items: "Can you give all of these items unique, high
+quality textures that have good shading and look like what they are?", and a minute later "Those are mostly crafting
+ingredients." The eleven are coal coke, iron bloom, slag, petroleum coke, bauxite, titanium sponge, rutile briquette,
+rutile, quartz briquette, polysilicon and crude silicon, and every one was the same rough lump in its own colours
+(`gen_assets.lump_texture`). Only `tools/`, the README and 11 PNGs changed; no code.
+
+**The drawings** (`tools/gen_ingredient_items.py`). Each is sixteen rows of letters and a palette, as the ore items'
+(section 95) and the car's items are, lit from the top left and outlined by `gen_car_items.texture` (each outline pixel
+0.45 of the lightness beside it on the top and left, 0.36 on the bottom and right, 0.5 in a crevice, never below a
+luma of 22). Each is drawn as the thing looks in the hand, and no two share a shape:
+- Coal coke: a hard grey lump, pored all over, notched where it split; lighter than vanilla's coal, as coke is.
+- Iron bloom: knobs of spongy iron crusted with dark scale, glowing orange to yellow through every crack.
+- Slag: a run of bloomery slag frozen to green-black glass, a bubble or two and a fleck of rust in it.
+- Petroleum coke: a long dark chunk of needle coke, its grain running along it in silvery streaks.
+- Bauxite: an iron-red rock, its round pisoliths standing out, dark ones and pale.
+- Titanium sponge: grey metal granules sintered into a heap, as sodium leaves it.
+- Rutile briquette: a pillow of coke and pitch flecked with rutile's red sand.
+- Rutile: blood-red prisms grown together, a bright glint along their edges.
+- Quartz briquette: an ovoid of coke and pitch flecked with white quartz sand.
+- Polysilicon: a broken lump of a rod, one mirror-bright fracture face, the rest the rod's knobbly blue-grey skin.
+- Crude silicon: dull grey lumps stained rusty by their iron, a glint of crystal here and there.
+
+`lump_texture` is gone (nothing else used it). The coke, bloom, slag and bauxite in `gen_assets`, rutile and the
+sponge in `gen_titanium`, the rutile briquette in `gen_titanium_chain`, petroleum coke in `gen_oil` and the quartz
+briquette and both silicons in `gen_powergrid` call `gen_ingredient_items.texture`.
+
+Measured as Taran's texture rules ask (inside the outline, the darkest 2% of pixels as a share of the mean luma, then
+sd over mean): coal coke 0.48 and 0.29, iron bloom 0.45 and 0.50, slag 0.48 and 0.47, petroleum coke 0.45 and 0.50,
+bauxite 0.50 and 0.35, titanium sponge 0.42 and 0.40, rutile briquette 0.53 and 0.34, rutile 0.38 and 0.43, quartz
+briquette 0.43 and 0.53, polysilicon 0.52 and 0.39, crude silicon 0.39 and 0.26. Vanilla's raw iron is 0.48 and 0.33,
+raw copper 0.56 and 0.30, flint 0.53 and 0.47, charcoal 0.63 and 0.46, coal 0.68 and 0.23, netherite scrap 0.32 and
+0.35. The bloom's glow and the quartz briquette's white flecks are the highest contrast, on purpose.
+
+**Checked** with `tools/gen_assets.py` run on main at 0.74.0 and on the tree merged with 0.76.0 (against each it
+changed only these 11 PNGs, and a second run changed nothing), `tools/gen_quests.py` (174 quests, unchanged),
+`tools/check_zfight.py` (0 fights), the GameTests (718 of 718 plain, 725 of 725 with companions,
+718 of 718 with FTB Quests, merged with 0.76.0), and in a dev client: the eleven in a
+survival inventory beside vanilla's raw iron, coal, charcoal, flint, raw copper, netherite scrap and quartz and the
+mod's nine ore items, and in the hotbar. Pictures in `builds/screenshots/0.77.0`.

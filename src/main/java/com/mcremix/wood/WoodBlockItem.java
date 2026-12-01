@@ -21,13 +21,13 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 /**
- * A wood's chest, trapped chest or crafting table as an item: it burns as vanilla's does, 15 seconds, unless its wood is
- * crimson or warped, which never burn, and a chest fits a donkey, mule or llama as vanilla's does. A chest is drawn in
- * the hand as its block is (WoodChestItemRenderer): its item model is vanilla's chest's, a built-in one; a crafting
- * table's is its block's, so the renderer is never asked for it.
+ * A wood's chest, trapped chest, crafting table or barrel as an item: it burns as vanilla's does, 15 seconds, unless its
+ * wood is crimson or warped, which never burn, and a chest fits a donkey, mule or llama as vanilla's does. A chest is
+ * drawn in the hand as its block is (WoodChestItemRenderer): its item model is vanilla's chest's, a built-in one; a
+ * crafting table's and a barrel's are their blocks', so the renderer is never asked for them.
  */
 public class WoodBlockItem extends BlockItem {
-	/** Vanilla's burn time for a chest, a trapped chest and a crafting table. */
+	/** Vanilla's burn time for a chest, a trapped chest, a crafting table and a barrel. */
 	public static final int BURN_TIME = 300;
 
 	private final WoodSpecies wood;
