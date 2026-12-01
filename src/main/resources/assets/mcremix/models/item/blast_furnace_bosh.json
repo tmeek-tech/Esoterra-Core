@@ -3,9 +3,8 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "particle": "mcremix:block/blast_furnace/red_brick",
-    "brick": "mcremix:block/blast_furnace/red_brick",
-    "red_brick": "mcremix:block/blast_furnace/red_brick",
+    "particle": "mcremix:block/blast_furnace/stone_brick",
+    "stone_brick": "mcremix:block/blast_furnace/stone_brick",
     "jacket": "mcremix:block/blast_furnace/hearth_side",
     "cap_jacket": "mcremix:block/blast_furnace/cap_40",
     "taphole": "mcremix:block/blast_furnace/taphole",

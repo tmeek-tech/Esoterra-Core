@@ -14,8 +14,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Client side of a blast furnace (0.53.0): while it burns, a wisp of smoke from its throat, the roar of its fire at the
- * bosh and a flicker at its tuyeres; while its top gas has nowhere to go, flames standing on the bleeders; while it is
- * tapped, sparks and smoke where the stream lands.
+ * bosh and a flicker at its tuyeres; while its top gas has nowhere to go, flames over the hopper's mouth (at its four
+ * bleeders before 0.78.0); while it is tapped, sparks and smoke where the stream lands.
  */
 public class BlastFurnaceEffects {
 	/** Every client tick of the hearth's core. */
@@ -44,16 +44,17 @@ public class BlastFurnaceEffects {
 			}
 		}
 		if (be.flaring() && top != null) {
-			for (double[] bleeder : BlastFurnaceSection.BLEEDERS) {
-				Vec3 at = top.world(bleeder[0] + (r.nextDouble() - .5) * 2, bleeder[1], bleeder[2]
-					+ (r.nextDouble() - .5) * 2);
+			double middle = BlastFurnaceSection.MOUTH_MIDDLE, reach = BlastFurnaceSection.MOUTH_REACH;
+			for (int i = 0; i < 2; i++) {
+				Vec3 at = top.world(middle + (r.nextDouble() * 2 - 1) * reach, BlastFurnaceSection.MOUTH_Y,
+					middle + (r.nextDouble() * 2 - 1) * reach);
 				level.addParticle(ParticleTypes.FLAME, at.x, at.y, at.z, (r.nextDouble() - .5) * .02,
-					0.06 + r.nextDouble() * .05, (r.nextDouble() - .5) * .02);
-				if (r.nextInt(4) == 0)
-					level.addParticle(ParticleTypes.LARGE_SMOKE, at.x, at.y + .4, at.z, 0, 0.05, 0);
+					0.04 + r.nextDouble() * .04, (r.nextDouble() - .5) * .02);
+				if (r.nextInt(3) == 0)
+					level.addParticle(ParticleTypes.LARGE_SMOKE, at.x, at.y + .6, at.z, 0, 0.05, 0);
 			}
 			if (r.nextInt(30) == 0) {
-				Vec3 at = top.world(24, 30, 24);
+				Vec3 at = top.world(middle, BlastFurnaceSection.MOUTH_Y + 2, middle);
 				level.playLocalSound(at.x, at.y, at.z, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 1.2f,
 					0.7f + r.nextFloat() * 0.2f, false);
 			}
