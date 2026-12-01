@@ -6,9 +6,10 @@ Make the textures high quality."). gen_wood.py saves what this draws.
 Every look is drawn new at vanilla's sixteen pixels a block, in the wood's own colours and in the way that wood is
 built where it grows: iron-strapped spruce, birch trimmed in its bark, vine-grown jungle panels, acacia in grey bark
 posts with copper caps, dark oak raised panels with silver caps, mangrove's clinker hull with rope and sea-green
-copper, cherry with black iron fittings and a blossom, woven bamboo in a cane frame, gold-banded crimson and warped
-with blackstone and glowing studs. Vanilla's oak chest and crafting table stay as they are, and vanilla's barrel is the
-spruce one; oak gets a barrel of its own.
+copper, a cute cherry hope chest with a gold heart lock and fallen blossoms (0.80.0, Taran: "Can you make the cherry
+ones cuter?"), woven bamboo in a cane frame, gold-banded crimson and warped with blackstone and glowing studs.
+Vanilla's oak chest and crafting table stay as they are, and vanilla's barrel is the spruce one; oak gets a barrel of
+its own.
 
 A surface is painted as tones on a material: tone 0 is the material's own colour, each tone down STEP of the OKLab
 lightness of the one above (so darks are a share of the surface's own lightness, as texture-style asks), with hue and
@@ -107,10 +108,10 @@ def texture_mat(path, **kw):
 
 
 # fittings, their colours drawn from vanilla's own (iron bars and anvil, gold ingot and bell, copper, oxidized copper,
-# leather, lead's rope, string, blackstone, the warped forest's glow, vine, leaves and cherry blossom)
+# leather, lead's rope, string, blackstone, the warped forest's glow, vine, leaves, cherry blossom and the cherry
+# trapdoor's cream nail heads)
 IRON = ramp(['2e2e31', '3a3a3e', '48484c', '58585c', '6a6a6e', '7e7e82', '96969a', 'b0b0b3'], 3, 'wrought iron')
 SILVER = ramp(['55565c', '6c6d73', '85868c', '9e9fa4', 'b7b8bc', 'cecfd2', 'e2e3e5', 'f4f4f5'], 3, 'silver')
-BLACK_IRON = ramp(['26262b', '2f2f35', '38383f', '43434a', '505058', '5f5f68', '73737c'], 3, 'black iron')
 GOLD = ramp(['7b4a10', '965f12', 'b67a16', 'd39a1c', 'e9b72a', 'f7d34a', 'fde87a', 'fff6b8'], 3, 'gold')
 BRASS = ramp(['6a4a1c', '82602a', '9c7834', 'b48f40', 'c9a650', 'dcbd66', 'ecd486'], 3, 'brass')
 COPPER = ramp(['5e2c1c', '7a3a24', '96482b', 'b05834', 'c66a40', 'dd8457', 'f0a27c'], 3, 'copper')
@@ -124,6 +125,9 @@ VINE = ramp(['24461c', '2d5822', '386a27', '45792d', '548a33', '67a03c', '7fb54a
 LEAF = ramp(['2a5420', '336526', '3f772c', '4d8932', '5d9b39', '70ad42', '88c052'], 3, 'leaf')
 BLOSSOM = ramp(['b04f84', 'c9659b', 'dd7fb2', 'ec98c6', 'f5b3d6', 'fbcde5', 'fde3f1'], 3, 'blossom')
 TRAP = ramp(['4c1a12', '62231a', '7c2f1f', '963d22', 'ab5026', 'bf6730'], 3, 'trap red')
+CREAM = ramp(['a89f93', 'bfb6aa', 'd3cbbf', 'e2dbd0', 'eee6de', 'f7f2ec', 'fdfbf8'], 4, 'cream')
+PINK_HANDLE = ramp(['8f3a62', 'a8497a', 'c05b8f', 'd46fa3', 'e486b6', 'f0a0c8'], 3, 'pink handle')
+ROSE_RED = ramp(['7c1d2b', '98263a', 'b33148', 'cc3f55', 'e05466', 'ee6f7d', 'f78f99', 'fdb3b9'], 3, 'rose red')
 
 
 def wood(w):
@@ -1361,37 +1365,86 @@ class Mangrove(Look):
 
 
 class Cherry(Look):
-    """A cherry tansu: smooth pink boards with black iron fittings, an iron bracket on every corner, a broad lock plate
-    with a ring pull under it, and a blossom fallen on the lid."""
+    """A cherry hope chest, as cute as the wood's blossom (0.80.0, Taran: "Can you make the cherry ones cuter?"): soft
+    pink boards with cream nail heads like vanilla's cherry trapdoor's, a gold heart hung on the lock (a rose red one
+    on a trapped chest), a heart carved in each side and blossoms fallen on the lid, drawn as vanilla's pink petals
+    draw them. Its table hangs pink-handled garden tools under a heart carved where its post meets the top, and its
+    barrel has cream hoops, a heart carved between them and a blossom on its head."""
     name = 'cherry'
     TOOLS = ('shears', 'trowel', 'brush')
 
-    def table_top(self, f, rng):
-        boards(f, 1, 1, 15, 15, self.w, 'h', split(14, 4), rng, base=1, amp=(0, 1), runs=(3, 6))
-        frame(f, 0, 0, 16, 16, self.w, -4, -6)
-        raised(f, corners(f, self.BRACKET), BLACK_IRON, 0)
-        self.grid(f, tone=-6)
-        sprite(f, 10, 1, ['.pP', 'pcP', '.qq'], self.FLOWER)
+    # pink petals' flowers: big, middle and small; their petals lit, their hearts deeper pink
+    BIG = ('..aaa..',
+           '..cac..',
+           'acdedca',
+           'aaefeaa',
+           'acdedca',
+           '..cac..',
+           '..aaa..')
+    MID = ('.aaa.',
+           'acdca',
+           'adfda',
+           'acdca',
+           '.aaa.')
+    SMALL = ('.a.',
+             'ada',
+             '.a.')
+    FLOWER = {'a': (BLOSSOM, 2), 'c': (BLOSSOM, 1), 'e': (BLOSSOM, 0), 'd': (BLOSSOM, -1), 'f': (BLOSSOM, -3)}
 
-    def table_body(self, f, rng, front):
-        boards(f, 1, 2, 15, 15, self.w, 'h', split(13, 4), rng, amp=(0, 1), runs=(3, 6))
-        self.table_frame(f)
-        raised(f, {(0, 1), (1, 1), (2, 1), (3, 1), (0, 2), (1, 2), (0, 3), (0, 4)}, BLACK_IRON, 0)
-        raised(f, {(15, 1), (14, 1), (13, 1), (12, 1), (15, 2), (14, 2), (15, 3), (15, 4)}, BLACK_IRON, 0)
-
-    def hoop(self, f, y, rng, mat=None, rivets=True):
-        hband(f, y, 2, 0, 16, BLACK_IRON, tone=0)
-        for x in range(16):
-            f.add(x, y + 2, -2)
-
-    def barrel_extra(self, side, top, open_, bottom, rng):
-        sprite(top, 8, 5, ['.pP.', 'pcPq', 'Pqq.', '.q..'], self.FLOWER)
-        sprite(top, 5, 9, ['p'], self.FLOWER)
-
+    HEART = ('.XX..XX.',  # the lock's, its dip where the latch hangs
+             'XXXXXXXX',
+             'XXXXXXXX',
+             'XXXXXXXX',
+             '.XXXXXX.',
+             '..XXXX..',
+             '...XX...')
+    SIDE_HEART = ('XX.XX',
+                  'XXXXX',
+                  '.XXX.',
+                  '..X..')
+    POST_HEART = ('X..X',
+                  'XXXX',
+                  '.XX.')
 
     def __init__(self):
         super().__init__()
-        self.lock_mat = BLACK_IRON
+        self.lock_mat = GOLD
+
+    @property
+    def handle(self):
+        return PINK_HANDLE
+
+    # ---------------------------------------------------------------- shapes
+
+    @staticmethod
+    def shape(rows, x, y):
+        return {(x + i, y + j) for j, r in enumerate(rows) for i, c in enumerate(r) if c != '.'}
+
+    def blossom(self, f, rows, x, y):
+        """A blossom lying on a face: its petals, and their soft shadow on the wood below and to the right."""
+        petals = self.shape(rows, x, y)
+        for i, j in petals:
+            if (i + 1, j + 1) not in petals:
+                f.add(i + 1, j + 1, -1)
+        sprite(f, x, y, rows, self.FLOWER)
+
+    def carve(self, f, rows, x, y, depth=-4):
+        """A shape carved into smoothed wood: darker, its top and left walls in shadow, its bottom and right lit."""
+        cut = self.shape(rows, x, y)
+        for i, j in cut:
+            t = depth
+            if (i - 1, j) not in cut or (i, j - 1) not in cut:
+                t -= 1
+            elif (i + 1, j) not in cut or (i, j + 1) not in cut:
+                t += 1
+            f.put(i, j, self.w, t)
+
+    @staticmethod
+    def nail(f, x, y):
+        f.put(x, y, CREAM, 1)
+        f.add(x + 1, y + 1, -1)
+
+    # ---------------------------------------------------------------- chest
 
     def side_boards(self, f, name, rng):
         boards(f, 1, 1, f.w - 1, 4, self.w, 'h', [3], rng, amp=(0, 1), runs=(3, 6))
@@ -1400,23 +1453,95 @@ class Cherry(Look):
     def top_boards(self, f, rng):
         boards(f, 1, 1, f.w - 1, 13, self.w, 'h', [3, 4, 3], rng, amp=(0, 1), runs=(3, 6))
 
-    BRACKET = {(0, 0), (1, 0), (2, 0), (3, 0), (0, 1), (1, 1), (0, 2), (0, 3)}
+    def frames(self, ch):
+        """A softer frame than the other woods', the lid's edge too."""
+        for f in ch.sides():
+            frame(f, 0, 0, f.w, 14, self.w, -3, -5)
+        for f in (ch.top, ch.lid_in, ch.floor, ch.bottom):
+            frame(f, 0, 0, ch.W, 14, self.w, -3, -4)
+
+    def seam(self, ch):
+        for f in ch.sides():
+            for x in range(1, f.w - 1):
+                f.put(x, 4, self.w, -4)
+                f.add(x, 5, -1)
+
+    def heart(self, ch):
+        return self.shape(self.HEART, ch.lx - 3, 6)
+
+    @staticmethod
+    def outlined(f, shape, mat):
+        """A raised metal shape that reads at a distance: its rim a tone or two darker all round (the top and left
+        less), the inside lit just within its top and left rim, and a glint on it."""
+        def out(x, y):
+            return (x, y) not in shape
+        for x, y in shape:
+            if out(x + 1, y) or out(x, y + 1):
+                t = -2
+            elif out(x - 1, y) or out(x, y - 1):
+                t = -1
+            elif out(x - 1, y - 1) or out(x - 2, y) or out(x, y - 2):
+                t = 1
+            else:
+                t = 0
+            f.put(x, y, mat, t)
 
     def fittings(self, ch, rng):
-        for f in ch.sides() + (ch.top,):
-            raised(f, corners(f, self.BRACKET), BLACK_IRON, 0)
-        lx = ch.lx
-        raised(ch.front, box(lx - 2, 1, lx + 4, 4), BLACK_IRON, 0)
-        ring = {(lx - 1, 9), (lx, 8), (lx + 1, 8), (lx + 2, 9), (lx, 10), (lx + 1, 10)}
-        raised(ch.front, ring, BLACK_IRON, 1)
-        # a blossom fallen on the lid, towards the back, and a petal by it
-        sprite(ch.top, ch.W - 8, 2, ['.pP.',
-                                      'pcPq',
-                                      'Pqq.',
-                                      '.q..'], self.FLOWER)
-        sprite(ch.top, ch.W - 11, 6, ['p'], self.FLOWER)
+        for f in ch.sides():
+            for x in (1, f.w - 2):
+                for y in (2, 11):
+                    self.nail(f, x, y)
+        for f in (ch.west, ch.east):
+            self.carve(f, self.SIDE_HEART, 5, 7)
+        heart = self.heart(ch)
+        self.outlined(ch.front, heart, GOLD)
+        ch.front.put(ch.lx - 2, 7, GOLD, 3)  # a glint on its left lobe
+        for x, y in heart:
+            if (x + 1, y + 1) not in heart:
+                ch.front.add(x + 1, y + 1, -1)
+        if ch.W == 14:
+            self.blossom(ch.top, self.BIG, 6, 1)
+            self.blossom(ch.top, self.SMALL, 2, 8)
+            self.blossom(ch.top, ('a',), 10, 10)
+        else:
+            self.blossom(ch.top, self.BIG, 19, 1)
+            self.blossom(ch.top, self.MID, 6, 6)
+            self.blossom(ch.top, self.SMALL, 14, 9)
+            self.blossom(ch.top, ('a',), 26, 10)
 
-    FLOWER = {'p': (BLOSSOM, 2), 'P': (BLOSSOM, 1), 'q': (BLOSSOM, -1), 'c': (GOLD, 2)}
+    def trap(self, ch):
+        """A trapped one's heart is rose red."""
+        for x, y in self.heart(ch):
+            ch.front.put(x, y, ROSE_RED, ch.front.at(x, y)[1])
+
+    # ---------------------------------------------------------------- table
+
+    def table_top(self, f, rng):
+        boards(f, 1, 1, 15, 15, self.w, 'h', split(14, 4), rng, base=1, amp=(0, 1), runs=(3, 6))
+        frame(f, 0, 0, 16, 16, self.w, -3, -5)
+        self.grid(f, tone=-5)
+        for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
+            f.put(x, y, CREAM, 0)
+        self.blossom(f, self.MID, 11, 0)
+        self.blossom(f, self.SMALL, 1, 12)
+
+    def table_body(self, f, rng, front):
+        boards(f, 1, 2, 15, 15, self.w, 'h', split(13, 4), rng, amp=(0, 1), runs=(3, 6))
+        self.table_frame(f)
+        for x in (1, 14):
+            f.put(x, 2, CREAM, 0)
+        self.carve(f, self.POST_HEART, 6, 2, depth=-5)
+
+    # ---------------------------------------------------------------- barrel
+
+    def hoop(self, f, y, rng, mat=None, rivets=True):
+        hband(f, y, 2, 0, 16, CREAM, tone=-1)
+        for x in range(16):
+            f.add(x, y + 2, -1)
+
+    def barrel_extra(self, side, top, open_, bottom, rng):
+        self.carve(side, self.SIDE_HEART, 5, 6)
+        self.blossom(top, self.BIG, 4, 4)
 
 
 class Bamboo(Look):
