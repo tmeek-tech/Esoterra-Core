@@ -71,11 +71,11 @@ def wafer_texture(seed):
 
 
 def textures():
-    # zinc oxide: a white powder with a faint lavender shadow, zinc's colour; phosphor: willemite's pale green
-    G.save_png(G.powder_texture(4801, (0x9A, 0x9A, 0xB0), (0xE2, 0xE2, 0xEC), (0xFF, 0xFF, 0xFF), clumps=0.2),
-               G.asset('textures', 'item', 'zinc_oxide.png'))
-    G.save_png(G.powder_texture(4802, (0x5E, 0x8E, 0x4E), (0xB4, 0xE6, 0x96), (0xEE, 0xFF, 0xDC), clumps=0.1),
-               G.asset('textures', 'item', 'phosphor.png'))
+    # zinc oxide: a white powder with a faint lavender shadow, zinc's colour; phosphor: willemite's pale green (both
+    # drawn in gen_chem_items)
+    import gen_chem_items
+    for name in ('zinc_oxide', 'phosphor'):
+        G.save_png(gen_chem_items.texture(name), G.asset('textures', 'item', name + '.png'))
     # the briquette: an ovoid of coke flecked with white quartz, as the rutile briquette's pillow is with rutile's
     # red; crude silicon: dull lumps stained by their iron; polysilicon: a lump of rod with one mirror face (all
     # drawn pixel by pixel in gen_ingredient_items)

@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:barrel"
-            ]
+            "tag": "mcremix:wooden_barrels"
           }
         ]
       },
