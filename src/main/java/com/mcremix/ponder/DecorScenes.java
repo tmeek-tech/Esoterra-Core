@@ -30,6 +30,8 @@ public class DecorScenes {
 		PowerGridSceneBuilder scene = new PowerGridSceneBuilder(builder);
 		scene.title("catwalks", "Building walkways with Catwalks, Railings and Caged Ladders");
 		scene.configureBasePlate(0, 0, 7);
+		scene.scaleSceneView(0.75f);
+		scene.setSceneOffsetY(-0.5f);
 		Scenery.showPlate(scene, util, "catwalk/intro");
 		scene.idle(5);
 
@@ -107,6 +109,8 @@ public class DecorScenes {
 		PowerGridSceneBuilder scene = new PowerGridSceneBuilder(builder);
 		scene.title("argon_tube", "Lighting Argon Tubes");
 		scene.configureBasePlate(0, 0, 5);
+		scene.scaleSceneView(0.95f);
+		scene.setSceneOffsetY(-0.5f);
 		Scenery.showPlate(scene, util, "argon_tube/intro");
 		scene.idle(5);
 

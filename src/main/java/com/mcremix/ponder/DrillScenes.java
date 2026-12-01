@@ -1,6 +1,9 @@
 package com.mcremix.ponder;
 
 import com.mcremix.drilling.DrillBits;
+import com.mcremix.ores.Host;
+import com.mcremix.ores.Mineral;
+import com.mcremix.registry.ModOres;
 import com.simibubi.create.content.kinetics.drill.DrillBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
@@ -100,24 +103,27 @@ public class DrillScenes {
 		cut(scene, util, targets, Blocks.STONE, true, true, true, true);
 		scene.idle(15);
 
-		swap(scene, targetSel, targets, Blocks.IRON_ORE);
+		// the ores players meet (0.42.0): hematite in stone for iron, kimberlite's diamonds for diamond
+		Block ironOre = ModOres.ore(Mineral.HEMATITE, Host.STONE);
+		swap(scene, targetSel, targets, ironOre);
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
 			.text("They only cut what that pickaxe could mine. Gold bits can't cut iron, copper or lapis ore")
 			.pointAt(util.vector().topOf(targets[2]))
 			.placeNearTarget();
-		cut(scene, util, targets, Blocks.IRON_ORE, true, true, false, true);
+		cut(scene, util, targets, ironOre, true, true, false, true);
 		scene.idle(15);
 
-		swap(scene, targetSel, targets, Blocks.DIAMOND_ORE);
+		Block diamondOre = ModOres.ore(Mineral.DIAMOND, Host.KIMBERLITE);
+		swap(scene, targetSel, targets, diamondOre);
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
 			.text("Stone bits can't cut gold, diamond, emerald or redstone ore")
 			.pointAt(util.vector().topOf(targets[0]))
 			.placeNearTarget();
-		cut(scene, util, targets, Blocks.DIAMOND_ORE, false, true, false, true);
+		cut(scene, util, targets, diamondOre, false, true, false, true);
 		scene.idle(15);
 
 		swap(scene, targetSel, targets, Blocks.OBSIDIAN);

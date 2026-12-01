@@ -237,6 +237,8 @@ public class CarScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("tree_tap", "Tapping jungle trees");
 		scene.configureBasePlate(0, 0, 5);
+		scene.scaleSceneView(0.75f);
+		scene.setSceneOffsetY(-1);
 		Scenery.showPlate(scene, util, "tree_tap/intro");
 		scene.idle(10);
 
@@ -303,6 +305,8 @@ public class CarScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("synthetic_rubber", "Making rubber from ethanol");
 		scene.configureBasePlate(0, 0, 5);
+		scene.scaleSceneView(0.85f);
+		scene.setSceneOffsetY(-0.25f);
 		Scenery.showPlate(scene, util, "rubber/synthetic");
 		scene.idle(10);
 

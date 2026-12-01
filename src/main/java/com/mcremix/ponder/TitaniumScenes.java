@@ -230,6 +230,9 @@ public class TitaniumScenes {
 			.placeNearTarget();
 		scene.idle(100);
 
+		// the source and its wires are behind the furnace from the front: turned round to see them
+		scene.rotateCameraY(180);
+		scene.idle(25);
 		scene.world().showSection(util.select().position(source), Direction.DOWN);
 		scene.idle(15);
 		scene.electric().connect(source, 0, core, 0, DyeColor.ORANGE);
@@ -242,6 +245,8 @@ public class TitaniumScenes {
 			.pointAt(util.vector().topOf(core))
 			.placeNearTarget();
 		scene.idle(120);
+		scene.rotateCameraY(-180);
+		scene.idle(25);
 		scene.overlay().showText(100)
 			.colored(PonderPalette.RED)
 			.text("It melts nothing under 400 W, and sheds only 150 W by itself, so run dry it soon overheats")

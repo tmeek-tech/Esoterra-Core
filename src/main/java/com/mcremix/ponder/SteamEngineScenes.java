@@ -46,7 +46,7 @@ public class SteamEngineScenes {
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.text("Every metal whose tanks make a boiler has its own Steam Engine: copper (Create's), brass, iron and steel")
-			.pointAt(util.vector().blockSurface(brass, Direction.NORTH))
+			.pointAt(util.vector().topOf(brass))
 			.placeNearTarget();
 		scene.idle(100);
 
@@ -87,7 +87,7 @@ public class SteamEngineScenes {
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
 			.text("Whatever the metal, an engine runs like Create's, as fast and as strong per boiler level")
-			.pointAt(util.vector().blockSurface(util.grid().at(BOILERS[1], 1, 1), Direction.WEST))
+			.pointAt(util.vector().topOf(BOILERS[1], 1, 1))
 			.placeNearTarget();
 		scene.idle(100);
 

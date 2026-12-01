@@ -50,6 +50,9 @@ public class DyeScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("sour_gas_cleaning", "Cleaning Sour Gas");
 		scene.configureBasePlate(0, 0, 7);
+		// smaller and a little higher, so the plate's front clears the buttons and the furnace's alumina the top
+		scene.scaleSceneView(0.8f);
+		scene.setSceneOffsetY(0.25f);
 		Scenery.showPlate(scene, util, "sour_gas_cleaning/intro");
 		scene.idle(5);
 
@@ -65,7 +68,7 @@ public class DyeScenes {
 		scene.overlay().showText(110)
 			.attachKeyFrame()
 			.text("Sour gas burns, but its hydrogen sulfide chokes everything nearby with sulfur dioxide. Clean it first: you get fuel gas and keep the sulfur")
-			.pointAt(util.vector().blockSurface(sour, Direction.NORTH))
+			.pointAt(util.vector().topOf(sour))
 			.placeNearTarget();
 		scene.idle(120);
 

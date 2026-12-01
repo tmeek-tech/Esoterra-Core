@@ -8985,3 +8985,79 @@ latch hangs only into its dip, and given its darker rim, after which both hearts
 **Known gaps** (not to fix unless asked): a barrel lying on its side turns its carved hearts with it, as vanilla turns a
 barrel's side; the lid's underside and the inside are 0.75.0's but for their frame, a tone lighter, and were not looked
 at again in game.
+
+## 121. Every Ponder scene checked, and its bugs fixed (0.84.0)
+
+Taran wrote on 2026-12-01 at 04:08 UTC: "Can you fix any bugs you find in ponders scenes?" Read as: play every Ponder
+scene this mod registers, at the screen size most players have, and fix what is broken or out of date (wrong or missing
+blocks, steps the camera hides, builds off the screen, text over the buttons or under the title, keys with no text,
+crashes), keeping each scene's look and voice. Built on main at 0.83.0 (54e1f3ff), which is the shared source.
+
+**The audit.** `PonderAudit` (src/gametest/.../client/PonderAudit.java, in the gametest source set, so never in the jar)
+runs in a dev client once a world is joined, with `./gradlew runClient -PponderAudit=check,shots,quit` (build.gradle
+passes the option and sets the window to 1280x720, which picks GUI scale 3, 427 by 240: what 720p, 1440p and 4K screens
+get at their automatic GUI scale, and the shortest common one; 1080p gets 480 by 270). `check` reads every schematic's
+palette against the registries (a block that no longer exists loads as air, a property its block lacks is dropped, both
+silently), builds every scene and plays it to its end catching what throws, and compares every text box's key with the
+lang file. `shots` opens each of the mod's own 68 scenes once in Ponder's own screen, hides the HUD and toasts, and at
+each keyframe (once its text is in) and at the end saves a screenshot and works out where things land as Ponder places
+them: each text box (its top follows its pointer's height, `TextWindowElement.render`), what it points at, each
+showControls box (`InputWindowElement.render`, `PonderUI.renderSpeechBox`) and the build. A text box reaching the
+buttons, a box or pointer off the screen, a pointer on the title's words (`PonderUI` wraps the title at 180), a controls
+box off the screen and a build cut off at the top are reported. Results go to `run/ponder-audit` (report.txt,
+scenes.json with each scene's keyframes and text, frames.txt with each scene's camera, shots/<scene id>/);
+`tools/ponder_sheets.py` lays the shots out a sheet per scene. Two GameTests (`PonderSchematicTests`) keep the palette
+check and props.json's props (each a block of its schematic) checked on every run.
+
+The first run found no crash, no scene that never ends and no missing text key. 108 scenes play on mcremix's blocks (68
+the mod's own, 40 Create's registered for its tiers); one lang text differs from the code's on purpose. One schematic
+named a property its block lacks.
+
+**Fixed.**
+- **Builds off the top of the screen.** Twelve scenes reached past the top at 427 by 240, most for good: the catwalk's
+  column and cage, the converter's lamp post, the vat-heating basin's mixer and motor, the jungle tree's crown, the
+  steel column's ladder, the Bakelite press's motor, the rubber works' lamp, the oil pocket's cave roof; and the argon
+  tube, hot blast stove, liquefier and water cooling touched it. Each is drawn smaller or lower, its build's top at
+  least 8 GUI pixels down and its plate's front corner no lower than 214: catwalks 0.75 and half a block down, the
+  converter 0.75 and half down, the furnace under a basin 0.85 and a block down, tree tap 0.75 and a block down, steel
+  column 0.85, water cooling 0.85, liquefier 0.85, Bakelite 0.95 and half down, synthetic rubber 0.85 and a quarter
+  down, argon tube 0.95 and half down, the oil pocket 0.6 (from 0.75; lowered instead, its spill's notes fell on the
+  buttons), the hot blast stove half a block down.
+- **Notes over the buttons, on the title, and controls off the top.** A text box's top follows the height of what it
+  points at, so long notes pointing low ran onto the buttons: the support speeds (kinetics tiers), the hot tube (lab
+  bench), hot blast (stove), the vat's outlet, the oil spill's two, the launch pad and its pipes, the zinc catalyst,
+  sour gas, and the steam engines' first and fourth. Each now points a little higher at the same thing (the middle
+  bracket, the glass's top, the pad's far side and far pipe, the tank's top, the engine's and its shaft's tops) or its
+  scene is framed so it clears: the rocket 0.33 and three blocks down (from 0.35 and four), sour gas 0.8 and a quarter
+  up. Pointers sat on the title's words in the blast furnace (the charge and the flare: 0.55 and a block and a half
+  down, from 0.6), the vat (now its side pipe), the liquefier (the valve's and its pipe's left faces) and the
+  Pressurizer, whose vessel sat behind the title's words: both its scenes are drawn 0.8 and a block down. Sour gas's
+  alumina and the vacuum scene's loading were shown above the screen's top: sour gas is framed lower, and the vessel is
+  now loaded from its side.
+- **The arc furnace's wiring.** Its power source and both wires stood behind the furnace from the front. The camera now
+  turns round for that step, as the off-roader's trunk step does, and back after.
+- **Rocket staging.** As the spent stage dropped away the upper stage flew on out of the top of the screen with the text
+  half off it, pointing at nothing. The upper stage now holds where it is while the lower one falls, its engine lights
+  with a burst of flame, and the text points at that engine; it flies off at the end as before.
+- **Electric heat under a furnace.** "Power Grid's electric heaters work too" pointed at a Blaze Burner. The burner is
+  now swapped for a running Basin Heater for that step, which has its own keyframe.
+- **Ores that no longer generate.** The drill bits scene cut vanilla iron and diamond ore, which no longer generate
+  (0.42.0 to 0.44.3): it now cuts hematite in stone and kimberlite diamond ore, mined at the same tiers. The furnace,
+  bellows, boiler, basin and blast furnace scenes loaded raw iron and raw copper: they load hematite and malachite,
+  which fire the same ways, and two texts say iron ore for raw iron ("enough to fire iron ore into blooms"; "Iron ore
+  won't melt into ingots any more").
+- **The oil pocket's hose pulley** was saved waterlogged, a property Create's pulley doesn't have (`tools/gen_oil.py`);
+  the schematic is regenerated with nothing else changed.
+
+**Checked** with the audit's third full run, with every fix in: all 108 scenes play to their end with nothing thrown,
+every schematic names only blocks and properties that exist, every text has its key, and none of the 68 scenes shot has
+a note on the buttons, a note or pointer off the screen, a pointer on the title's words, a controls box off the screen
+or a build cut off at the top. The scenes changed were looked over a sheet of shots at a time. GameTests: 723 of 723
+plain, 730 of 730 with `-Pcompanions` and 723 of 723 with `-Pquests` (174 quests), `PonderSchematicTests`' two among
+them (with the oil pocket's old schematic put back, the palette test fails as it should). One review round over the
+change found no bug. Pictures in `builds/screenshots/0.84.0`.
+
+**Known gaps** (not to fix unless asked): at 427 by 240 the tops of 18 tall builds sit partly behind the title's words,
+which are drawn over them on its dark band; nothing a step points at is under them, and clearing them all would take
+most down to 0.5 to 0.72. Create's 40 scenes registered on mcremix blocks were checked to compile and play but not shot
+or framed. A narrower window (4:3) gives text boxes less room than the audit's 427 by 240.

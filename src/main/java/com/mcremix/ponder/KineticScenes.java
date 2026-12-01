@@ -63,7 +63,7 @@ public class KineticScenes {
 		scene.overlay().showText(110)
 			.attachKeyFrame()
 			.text("A support's material sets its top speed, its Stability: wood 64 RPM, brass 96, andesite 128, copper and iron 256, steel and aluminium 512, titanium 2048")
-			.pointAt(util.vector().topOf(0, 1, 2))
+			.pointAt(util.vector().topOf(2, 1, 2))
 			.placeNearTarget();
 		scene.idle(120);
 		scene.overlay().showText(90)

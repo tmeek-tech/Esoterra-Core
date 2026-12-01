@@ -661,6 +661,10 @@ Needs JDK 17 (Gradle downloads one through the foojay toolchain resolver if none
 ./gradlew runGameTestServer   # the GameTests in src/gametest; -Pcompanions also loads IW, WWOO and
                               # Better Combat (runClient takes -Pcompanions too)
 ./gradlew runClient -Pquests  # also loads FTB Quests, to see the quest book (/ftbquests open_book)
+./gradlew runClient -PjoinServer=localhost -PponderAudit=check,shots,quit
+                              # with runServer up: plays every Ponder scene, checks its blocks and text keys,
+                              # and shoots it at 1280x720 into run/ponder-audit (tools/ponder_sheets.py lays
+                              # the shots out); only=<scene id> for one scene
 ```
 
 If `create_version=6.0.8-+` in `gradle.properties` does not resolve, set it to `6.0.7-281`.

@@ -687,7 +687,7 @@ def ponder_schematics():
                 b[(x, y, z)] = oil
     for y in (3, 4):
         b[(3, y, 3)] = ('minecraft:air', {})
-    b[(3, 5, 3)] = ('create:hose_pulley', {'facing': 'north', 'waterlogged': 'false'})
+    b[(3, 5, 3)] = ('create:hose_pulley', {'facing': 'north'})
     b[(4, 5, 3)] = ('create:creative_motor', {'facing': 'west'})
     b[(2, 5, 3)] = pipe('west', 'east')
     b[(1, 5, 3)] = ('mcremix:steel_mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})

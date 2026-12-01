@@ -31,6 +31,9 @@ public class PressurizerScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("pressurizer", "Squeezing fluids with a Pressurizer");
 		scene.configureBasePlate(0, 0, 5);
+		// smaller and lower, so the vessel on top sits under the title, not behind its words
+		scene.scaleSceneView(0.8f);
+		scene.setSceneOffsetY(-1);
 		Scenery.showPlate(scene, util, "pressurizer/intro");
 		scene.idle(5);
 
@@ -165,6 +168,9 @@ public class PressurizerScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("pressurizer_vacuum", "Sealing in a vacuum with a Pressurizer");
 		scene.configureBasePlate(0, 0, 5);
+		// framed as the intro is
+		scene.scaleSceneView(0.8f);
+		scene.setSceneOffsetY(-1);
 		Scenery.showPlate(scene, util, "pressurizer/intro");
 		scene.idle(5);
 
@@ -179,7 +185,6 @@ public class PressurizerScenes {
 		Selection fast = util.select().position(cog).add(util.select().position(pressurizer));
 		Vec3 front = util.vector().blockSurface(pressurizer, Direction.NORTH);
 		Vec3 side = util.vector().blockSurface(vessel, Direction.NORTH);
-		Vec3 top = util.vector().topOf(vessel);
 
 		scene.world().showSection(stand, Direction.DOWN);
 		scene.idle(10);
@@ -204,11 +209,13 @@ public class PressurizerScenes {
 			.placeNearTarget();
 		scene.idle(100);
 
-		scene.overlay().showControls(top, Pointing.DOWN, 30).rightClick().withItem(new ItemStack(Items.GLASS_PANE, 3));
+		// loaded from the side, the note to its right
+		scene.overlay().showControls(side, Pointing.RIGHT, 30).rightClick()
+			.withItem(new ItemStack(Items.GLASS_PANE, 3));
 		scene.idle(35);
-		scene.overlay().showControls(top, Pointing.DOWN, 30).rightClick().withItem(ModdedItems.IRON_WIRE.asStack());
+		scene.overlay().showControls(side, Pointing.RIGHT, 30).rightClick().withItem(ModdedItems.IRON_WIRE.asStack());
 		scene.idle(35);
-		scene.overlay().showControls(top, Pointing.DOWN, 30).rightClick().withItem(AllItems.IRON_SHEET.asStack());
+		scene.overlay().showControls(side, Pointing.RIGHT, 30).rightClick().withItem(AllItems.IRON_SHEET.asStack());
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("Load the vessel by hand or by funnel from any side, one kind of thing to each of its four slots")

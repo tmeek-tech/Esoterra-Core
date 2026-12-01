@@ -36,8 +36,9 @@ public class OilScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("oil_pocket", "Finding and Drawing Crude Oil");
 		scene.configureBasePlate(0, 0, 7);
-		// the hose pulley stands high over the pocket: draw the scene smaller so it is in view
-		scene.scaleSceneView(0.75f);
+		// the hose pulley stands high over the pocket and the spill runs out at its foot: drawn small, so both, and the
+		// notes on the spill, are in view
+		scene.scaleSceneView(0.6f);
 		Scenery.showPlate(scene, util, "oil/pocket");
 		scene.idle(5);
 

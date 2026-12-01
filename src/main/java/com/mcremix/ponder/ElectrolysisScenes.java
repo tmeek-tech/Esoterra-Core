@@ -204,7 +204,7 @@ public class ElectrolysisScenes {
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.text("Pipe fluids into any of its tanks. Funnels, chutes and arms add items")
-			.pointAt(util.vector().topOf(1, 4, 1))
+			.pointAt(util.vector().blockSurface(util.grid().at(1, 4, 1), Direction.WEST))
 			.placeNearTarget();
 		scene.idle(100);
 		scene.overlay().showText(100)
@@ -222,7 +222,7 @@ public class ElectrolysisScenes {
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.text("Items it makes come out of the outlet under its cone, into any inventory beside or under its scaffolding")
-			.pointAt(util.vector().blockSurface(chest, Direction.WEST))
+			.pointAt(util.vector().topOf(chest))
 			.placeNearTarget();
 		scene.idle(100);
 		scene.world().showSection(util.select().position(funnel), Direction.DOWN);
@@ -270,7 +270,7 @@ public class ElectrolysisScenes {
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("A vat is closed, so the chlorine and hydrogen stay put. Pipes draw off gases first, then liquids")
-			.pointAt(util.vector().topOf(1, 4, 1))
+			.pointAt(util.vector().blockSurface(util.grid().at(1, 4, 1), Direction.WEST))
 			.placeNearTarget();
 		scene.idle(110);
 		scene.overlay().showText(90)
