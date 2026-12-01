@@ -1472,7 +1472,7 @@ class Cherry(Look):
     @staticmethod
     def outlined(f, shape, mat):
         """A raised metal shape that reads at a distance: its rim a tone or two darker all round (the top and left
-        less), the inside lit just within its top and left rim, and a glint on it."""
+        less) and the inside lit just within its top and left rim."""
         def out(x, y):
             return (x, y) not in shape
         for x, y in shape:
