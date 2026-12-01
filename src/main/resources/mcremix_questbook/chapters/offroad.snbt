@@ -153,13 +153,15 @@
 				"36D4E952BA3CE9EC"
 			]
 			description: [
-				"Brass casing round a plank deck, a cog on the hood, a chest at the back and an awning over the lot. The seats are Create's, fitted by hand, four at most."
+				"Brass casing round a plank deck, a cog on the hood, a trunk at the back and an awning over the lot. The seats are Create's, fitted by hand, four at most."
+				""
+				"Drop a chest of any wood in the trunk, or two of one wood for a double."
 				""
 				"Dye colours the awning, or lay a banner over it, patterns and all."
 			]
 			id: "7E4F8DB1DF46DEA3"
 			rewards: [ ]
-			subtitle: "Brass, a chest and an awning"
+			subtitle: "Brass, a trunk and an awning"
 			tasks: [
 				{
 					id: "38B2AD424E24F963"
@@ -179,7 +181,7 @@
 				"7E4F8DB1DF46DEA3"
 			]
 			description: [
-				"Set the chassis down, then click on four wheels, a Gasoline Engine, the body and a seat or four. Pour in gasoline and climb in."
+				"Set the chassis down, then click on four wheels, a Gasoline Engine, the body, a seat or four and a chest or two. Pour in gasoline and climb in."
 				""
 				"It drives as a real one does: it leans into corners, slides on ice and crawls up hills a block at a time. Hit something hard and you'll feel it, and so will any mob in the way."
 				""

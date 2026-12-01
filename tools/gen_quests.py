@@ -1150,14 +1150,15 @@ c.q('engine', 2, 1, 'Under the Hood', 'Pistons in plain sight', [
 	"It sits down in the hood, so you can watch the pistons go and still see the road. About 160 km/h flat out, on "
 	"gasoline or, weaker, naphtha.",
 ], [item('mcremix:gasoline_engine')], deps=['crude_oil:gasoline_engine'])
-c.q('body', 2, 2, 'Body', 'Brass, a chest and an awning', [
-	"Brass casing round a plank deck, a cog on the hood, a chest at the back and an awning over the lot. The seats "
+c.q('body', 2, 2, 'Body', 'Brass, a trunk and an awning', [
+	"Brass casing round a plank deck, a cog on the hood, a trunk at the back and an awning over the lot. The seats "
 	"are Create's, fitted by hand, four at most.",
+	"Drop a chest of any wood in the trunk, or two of one wood for a double.",
 	"Dye colours the awning, or lay a banner over it, patterns and all.",
 ], [item('mcremix:offroader_body')], deps=['turning:brass'])
 c.q('drive', 3, 0, 'Off-Roader', 'Built where it stands', [
-	"Set the chassis down, then click on four wheels, a Gasoline Engine, the body and a seat or four. Pour in "
-	"gasoline and climb in.",
+	"Set the chassis down, then click on four wheels, a Gasoline Engine, the body, a seat or four and a chest or "
+	"two. Pour in gasoline and climb in.",
 	"It drives as a real one does: it leans into corners, slides on ice and crawls up hills a block at a time. "
 	"Hit something hard and you'll feel it, and so will any mob in the way.",
 	"@Ponder: any part of the car.",

@@ -14,13 +14,15 @@ The body is a rover as Create would build one (0.52.1: Taran asked in 0.52.0 to 
 different options", and picked this one of the three drawn): brass casing round a plank deck under a brass rail (the
 sides andesite casing until 0.74.0, Taran: "change the andesite casing on the off-roader to brass casing"), a hood of
 brass casing with a cog stood on it, a face of brass-ringed lamps either side of a grille of andesite shafts, a short
-windscreen in brass, a plank shelf behind the back seats for its chest (0.74.0, where a copper drum stood: Taran, "Can
-you make the round object in the back of the off-roader a chest instead?"; OffRoaderRenderer.java draws vanilla's chest
-on it) and the exhaust's stack up the back, on tyres two blocks tall, set wide and bare. Its pictures are pixel art in
-relief (Picture and relief(): one texel a pixel, each pixel standing out by its kind's depth). Over it, on brass poles,
-is an awning, a part of its own: as it comes, striped, every other stripe taking the paint; with a banner put on it
-(0.52.1, Taran: "Can you make the roof customizable with banner patterns?"), the renderer lays the banner's own cloth
-where the stripes were and draws cloth_hem round it in the banner's colour.
+windscreen in brass, a trunk behind the back seats for one chest or a double of any wood (0.81.0, Taran: "Can you make
+it a double chest, have it be lower into the trunk, and let it be any one of the new chests for different wood types?";
+0.74.0 stood one oak chest on a plank shelf there, where a copper drum had lain; OffRoaderRenderer.java draws the
+chests) and the exhaust's square stack up from the trunk's back corner, on tyres two blocks tall, set wide and bare. Its
+tail lamps are square too (0.81.0: "make the tail lights and exhaust pipe squares instead of circles"). Its pictures are
+pixel art in relief (Picture and relief(): one texel a pixel, each pixel standing out by its kind's depth). Over it, on
+brass poles, is an awning, a part of its own: as it comes, striped, every other stripe taking the paint; with a banner
+put on it (0.52.1, Taran: "Can you make the roof customizable with banner patterns?"), the renderer lays the banner's
+own cloth where the stripes were and draws cloth_hem round it in the banner's colour.
 """
 import json
 import math
@@ -309,12 +311,21 @@ BUMPER = Picture('bumper', [
     'tow': ('tow', 1, 0),
 })
 
+# the body's back (0.81.0, Taran: "Can you make it a double chest, have it be lower into the trunk"): the outside of
+# its back panel, a quarter block further back than the -2.06 it was, so a double chest stands down in the trunk with
+# room for its lid to swing up clear of the back seats; the panel's inside; and the trunk's floor, which the chest
+# stands on (OffRoader.CHEST_*), a tenth of a pixel up
+BACK = -2.32
+BACK_IN = BACK + 0.06
+TRUNK_FLOOR = 0.3125
+
+
 def chassis():
     m = Mesh()
     # the ladder frame: two rails and their crossmembers
     for side in (1, -1):
         x0, x1 = sorted((side * 0.34, side * 0.42))
-        m.box((x0, -0.10, -2.04), (x1, 0.04, 1.90), 'frame')
+        m.box((x0, -0.10, BACK + 0.06), (x1, 0.04, 1.90), 'frame')
         # spring towers over each axle
         for z in (FRONT_AXLE, REAR_AXLE):
             tx0, tx1 = sorted((side * 0.42, side * 0.58))
@@ -322,7 +333,7 @@ def chassis():
             # the bump stop under it
             bx0, bx1 = sorted((side * 0.45, side * 0.55))
             m.box((bx0, -0.08, z - 0.04), (bx1, -0.04, z + 0.04), 'rubber')
-    for z in (-1.98, -1.10, -0.30, 0.65, 1.80):
+    for z in (BACK + 0.12, -1.10, -0.30, 0.65, 1.80):
         m.box((-0.34, -0.08, z - 0.05), (0.34, 0.02, z + 0.05), 'frame')
     # the transfer case and its skid plate
     m.box((-0.22, -0.20, -0.42), (0.22, -0.04, 0.32), 'frame_dark')
@@ -332,14 +343,14 @@ def chassis():
     # the exhaust down the right rail, out under the back, its underside a tenth of a pixel below the crossmembers'
     # and the bumper's it runs through and its front end as far inside the crossmember it starts in (flush, faces
     # flicker)
-    m.box((-0.31, -0.08 - 0.1 / PX, -2.10), (-0.25, -0.02, 0.70 - 0.1 / PX), 'exhaust')
+    m.box((-0.31, -0.08 - 0.1 / PX, BACK - 0.03), (-0.25, -0.02, 0.70 - 0.1 / PX), 'exhaust')
     m.box((-0.35, -0.12, -1.70), (-0.21, 0.00, -1.20), 'exhaust')  # the silencer
     # bumpers, on the frame's ends: the front one with its winch and tow hooks drawn a pixel at a time
     relief(m, BUMPER, (-BUMPER.w / PX / 2, -0.1875, 2.0), (1, 0, 0), (0, 1, 0))
-    m.box((-0.86, -0.08, -2.12), (0.86, 0.06, -2.04), 'bumper')
+    m.box((-0.86, -0.08, BACK - 0.02), (0.86, 0.06, BACK + 0.06), 'bumper')
     for side in (1, -1):
         x0, x1 = sorted((side * 0.30, side * 0.38))
-        m.box((x0, -0.05, -2.16), (x1, 0.03, -2.12), 'tow')
+        m.box((x0, -0.05, BACK - 0.05), (x1, 0.03, BACK - 0.02), 'tow')
     # the steering box and the tie rod's arm, a tenth of a pixel proud of the rail's side
     m.box((0.30, -0.06, 1.46), (0.42 + 0.1 / PX, 0.06, 1.64), 'frame_dark')
     return m
@@ -383,8 +394,8 @@ AWNING_SIDE = Picture('awning_side', ['P' * 40, 'P' * 40, '.PP.' * 10],
 CLOTH_END = Picture('cloth_end', ['P' * 28, 'P' * 28, '.PP.' * 7],
                     {'P': ('paint', (232, 232, 232))}, {'paint': ('awning', 0, TINT)})
 
-# the front of the chest's shelf (0.74.0), clear of the back seats' backs below their tops, and of the chest on it
-CHEST_SHELF_FRONT = -1.64
+# the front of the trunk's floor (0.81.0), clear of the back seats' backs, and of the chest on it
+TRUNK_FRONT = -1.70
 
 # the awning's cloth: its underside and top, its back and front edges and half its width, as OffRoaderRenderer.java lays
 # a banner over it
@@ -396,20 +407,20 @@ AWNING_BOWS = tuple(0.40 - k * (0.40 + 1.90) / 3 for k in range(4))
 def body():
     """The body (0.52.1, Taran's pick of the three looks 0.52.0 offered): a rover as Create would build one. Brass
     casing sides (andesite until 0.74.0) on a plank deck under a brass rail, a hood of brass casing with a cog on it,
-    brass poles for the awning (its own part), a shelf behind the back seats that the chest stands on (0.74.0; a copper
-    boiler drum lay there before) and the exhaust's stack up the back."""
+    brass poles for the awning (its own part), a trunk behind the back seats that its chests stand down in (0.81.0;
+    0.74.0's shelf for one chest, and a copper boiler drum before that) and the exhaust's stack up from the trunk."""
     m = Mesh()
-    m.box((-0.80, 0.04, -2.00), (0.80, 0.10, 0.40), 'planks', skip='d')
+    m.box((-0.80, 0.04, BACK_IN), (0.80, 0.10, 0.40), 'planks', skip='d')
     side_top = 0.60
     for s in (1, -1):
         x0, x1 = sorted((s * 0.80, s * 0.86))
         # brass casing along each side (andesite until 0.74.0), a block's worth at a time, with a brass rail along its
         # top
-        cuts = [-2.06, -1.39, -0.72, -0.05, 0.62]
+        cuts = [BACK + k * (0.62 - BACK) / 4 for k in range(5)]
         for za, zb in zip(cuts, cuts[1:]):
             m.box((x0, 0.04, za), (x1, side_top, zb), 'brass_casing')
         rx0, rx1 = sorted((s * 0.79, s * 0.87))
-        m.box((rx0, side_top, -2.07), (rx1, side_top + 0.04, 0.63), 'brass')
+        m.box((rx0, side_top, BACK - 0.01), (rx1, side_top + 0.04, 0.63), 'brass')
         # the cowl's side over the rail (below it the casing is already there, and two boxes' faces in one plane
         # flicker), and the awning's poles
         m.box((x0, side_top + 0.04, 0.42), (x1, 0.72, 0.62), 'brass_casing')
@@ -418,15 +429,17 @@ def body():
         # a step up into the doorway, between the tyres
         sx0, sx1 = sorted((s * 0.86, s * 1.02))
         m.box((sx0, -0.02, -0.26), (sx1, 0.04, 0.12), 'frame')
-        # round tail lamps in brass
-        m.prism((s * 0.62, 0.40, -2.09), 'z', 0.07, 0.06, 10, 'brass', cap='lamp_red', cap_flags=BRAKE, caps='near')
-        m.prism((s * 0.44, 0.40, -2.09), 'z', 0.05, 0.06, 10, 'brass', cap='lamp_white', cap_flags=REVERSE,
-                caps='near')
-    m.box((-0.80, 0.04, -2.06), (0.80, side_top, -2.00), 'brass_casing')
-    # the chest's shelf (0.74.0): planks from the deck up to the sides' tops, between them and the back, behind the back
-    # seats; OffRoaderRenderer stands vanilla's chest on it (OffRoader.CHEST_*), a tenth of a pixel up. The faces it
-    # shares with the deck, the sides and the back are left out (two faces in one plane flicker).
-    m.box((-0.80, 0.10, -2.00), (0.80, side_top, CHEST_SHELF_FRONT), 'planks', skip='dblr')
+        # square tail lamps in brass (0.81.0, Taran: "make the tail lights and exhaust pipe squares instead of
+        # circles"): the brake lamp three pixels across, the reversing lamp two
+        for x, half, lamp, flag in ((0.62, 1.5 / PX, 'lamp_red', BRAKE), (0.42, 1 / PX, 'lamp_white', REVERSE)):
+            lx0, lx1 = sorted((s * x - half, s * x + half))
+            m.box((lx0, 0.40 - half, BACK - 0.04), (lx1, 0.40 + half, BACK), 'brass', skip='f', ends=lamp,
+                  face_flags={'b': flag})
+    m.box((-0.80, 0.04, BACK), (0.80, side_top, BACK_IN), 'brass_casing')
+    # the trunk's floor (0.81.0, where 0.74.0's shelf stood up to the sides' tops): planks between the sides and the
+    # back, behind the back seats; OffRoaderRenderer stands the chests on it (OffRoader.CHEST_*), a tenth of a pixel
+    # up. The faces it shares with the deck, the sides and the back are left out (two faces in one plane flicker).
+    m.box((-0.80, 0.10, BACK_IN), (0.80, TRUNK_FLOOR, TRUNK_FRONT), 'planks', skip='dblr')
     # the face before the hood (hood or hood_open, by the engine under it)
     relief(m, FACE, (-0.75, 0.6875 - FACE.h / PX, 1.875), (1, 0, 0), (0, 1, 0))
     m.box((-0.80, 0.62, 0.42), (0.80, 0.72, 0.62), 'brass')
@@ -449,12 +462,14 @@ def body():
         m.box((x0, 0.76, 0.54), (x1, 1.16, 0.58), 'brass', turn=rake)
     # one pane, not a box: looked through from the seat, two faces would cloud it twice
     m.box((-0.76, 0.76, 0.555), (0.76, 1.16, 0.565), 'glass', flags=GLASS, turn=rake, skip='blrud')
-    # the stack up the back (0.74.0: the exhaust's, as the drum that fed it is gone): out through the back in a bend
-    # over the tail lamps, and up to its cap over the awning
-    m.bar((-0.55, 0.53, -2.055), (-0.55, 0.53, -2.16), 0.08, 'copper')
-    m.prism((-0.55, 1.16, -2.16), 'y', 0.07, 1.36, 10, 'copper', cap='copper', caps='near')
-    m.prism((-0.55, 1.90, -2.16), 'y', 0.11, 0.12, 10, 'copper_dark', cap='copper_dark', caps='far')
-    m.prism((-0.55, 1.80, -2.16), 'y', 0.08, 0.10, 10, 'brass')
+    # the exhaust's stack (0.74.0), square since 0.81.0: up from the trunk's floor in its back right corner, beside
+    # the chests, to its cap over the awning, a band of brass under the cap
+    sx, sz = -0.66, BACK_IN + 0.01 + 1 / PX
+    stack = lambda half, y0, y1, material, skip: m.box((sx - half, y0, sz - half), (sx + half, y1, sz + half),
+                                                       material, skip=skip)
+    stack(1 / PX, TRUNK_FLOOR, 1.84, 'copper', 'ud')
+    stack(1.25 / PX, 1.75, 1.84, 'brass', 'u')
+    stack(1.5 / PX, 1.84, 1.96, 'copper_dark', '')
     return m
 
 

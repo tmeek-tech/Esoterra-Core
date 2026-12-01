@@ -14,9 +14,6 @@
     "K": {
       "item": "create:cogwheel"
     },
-    "C": {
-      "tag": "mcremix:wooden_chests"
-    },
     "P": {
       "item": "create:fluid_pipe"
     },
@@ -26,7 +23,7 @@
   },
   "pattern": [
     " WWW ",
-    "BGKCP",
+    "BGK P",
     "LBBBL"
   ],
   "result": {
