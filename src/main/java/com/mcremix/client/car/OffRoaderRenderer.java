@@ -10,7 +10,9 @@ import com.mcremix.car.OffRoader;
 import com.mcremix.car.physics.CarSpec;
 import com.mcremix.client.EngineParts;
 import com.mcremix.client.ModPartialModels;
+import com.mcremix.client.WoodChestMaterials;
 import com.mcremix.oil.EngineFuel;
+import com.mcremix.wood.WoodenChest;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -30,7 +32,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.BannerItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.properties.ChestType;
 
 /**
  * Draws an off-roader (0.48.0; two-block tyres set wide since 0.50.1, the rover's body since 0.52.1) from the parts in
@@ -39,8 +44,9 @@ import net.minecraft.world.item.DyeColor;
  * swinging as its wheels ride up and down, with a coil spring and a damper at each corner, the front wheels steering
  * and every wheel turning as it rolls. The awning takes its paint, or a banner laid over it is drawn there as the game
  * draws a banner's cloth, its top to the front, inside a hem of its own colour; lamps light with the engine, the brakes
- * and reverse. Behind the back seats stands vanilla's chest (0.74.0), half a block's size, its lid lifting as a chest's
- * does while anyone has it open.
+ * and reverse. In the trunk behind the back seats stand its chests (0.74.0; fitted by hand, single or double and of any
+ * wood, since 0.79.0) as a chest of their wood is drawn, half a block's size, the lid lifting as a chest's does while
+ * anyone has it open.
  */
 public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	private static final CarSpec SPEC = OffRoader.SPEC;
@@ -66,8 +72,11 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	private final CarModel.Look look = new CarModel.Look();
 	/** A banner's cloth, as the game's banners are drawn. */
 	private final ModelPart cloth;
-	/** Vanilla's chest (0.74.0): its base, lid and latch, as a chest's renderer draws them. */
-	private final ModelPart chestBottom, chestLid, chestLock;
+	/**
+	 * Vanilla's chest (0.74.0): its base, lid and latch, as a chest's renderer draws them, for a single chest, then a
+	 * double's right half and left half (0.79.0).
+	 */
+	private final ModelPart[] chestBottom = new ModelPart[3], chestLid = new ModelPart[3], chestLock = new ModelPart[3];
 	/** Whether chests are presents today, as vanilla's are from the 24th to the 26th of December. */
 	private final boolean xmas;
 
@@ -76,10 +85,13 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 		shadowRadius = 2.0f;
 		shadowStrength = 0.8f;
 		cloth = context.bakeLayer(ModelLayers.BANNER).getChild("flag");
-		ModelPart chest = context.bakeLayer(ModelLayers.CHEST);
-		chestBottom = chest.getChild("bottom");
-		chestLid = chest.getChild("lid");
-		chestLock = chest.getChild("lock");
+		ModelPart[] chests = { context.bakeLayer(ModelLayers.CHEST), context.bakeLayer(ModelLayers.DOUBLE_CHEST_RIGHT),
+			context.bakeLayer(ModelLayers.DOUBLE_CHEST_LEFT) };
+		for (int i = 0; i < chests.length; i++) {
+			chestBottom[i] = chests[i].getChild("bottom");
+			chestLid[i] = chests[i].getChild("lid");
+			chestLock[i] = chests[i].getChild("lock");
+		}
 		Calendar today = Calendar.getInstance();
 		xmas = today.get(Calendar.MONTH) + 1 == 12 && today.get(Calendar.DATE) >= 24 && today.get(Calendar.DATE) <= 26;
 	}
@@ -201,11 +213,16 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 	}
 
 	/**
-	 * Its chest (0.74.0, where a copper drum stood): vanilla's, at {@link OffRoader#CHEST_SCALE} on the shelf behind
-	 * the back seats with its latch to the back, and its lid lifted as far as {@link OffRoader#lid} says, eased as a
-	 * chest eases it.
+	 * Its chest (0.74.0, where a copper drum stood; 0.79.0 single or double, of the wood fitted): as a chest of that
+	 * wood is drawn, at {@link OffRoader#CHEST_SCALE} on the trunk's floor with its latch to the back, its lid lifted
+	 * as far as {@link OffRoader#lid} says, eased as a chest eases it. A double chest is a right half and a left half,
+	 * a block apart, as two chests standing side by side are drawn.
 	 */
 	private void chest(OffRoader car, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+		ItemStack chests = car.chests();
+		if (chests.isEmpty())
+			return;
+		boolean twin = chests.getCount() > 1;
 		float shut = 1 - Mth.lerp(partial, car.lidO, car.lid);
 		float open = 1 - shut * shut * shut;
 		pose.pushPose();
@@ -213,15 +230,39 @@ public class OffRoaderRenderer extends EntityRenderer<OffRoader> {
 		// a chest's model faces south, its latch to +z: turned round, it faces the car's back
 		pose.mulPose(Axis.YP.rotation((float) Math.PI));
 		pose.scale(OffRoader.CHEST_SCALE, OffRoader.CHEST_SCALE, OffRoader.CHEST_SCALE);
-		pose.translate(-0.5f, 0, -0.5f);
-		chestLid.xRot = -(open * Mth.HALF_PI);
-		chestLock.xRot = chestLid.xRot;
-		Material material = xmas ? Sheets.CHEST_XMAS_LOCATION : Sheets.CHEST_LOCATION;
-		VertexConsumer out = material.buffer(buffers, RenderType::entityCutout);
-		chestLid.render(pose, out, light, OverlayTexture.NO_OVERLAY);
-		chestLock.render(pose, out, light, OverlayTexture.NO_OVERLAY);
-		chestBottom.render(pose, out, light, OverlayTexture.NO_OVERLAY);
+		pose.translate(twin ? -1 : -0.5f, 0, -0.5f);
+		if (twin) {
+			chestHalf(1, chestMaterial(chests, ChestType.RIGHT), open, pose, buffers, light);
+			pose.translate(1, 0, 0);
+			chestHalf(2, chestMaterial(chests, ChestType.LEFT), open, pose, buffers, light);
+		} else
+			chestHalf(0, chestMaterial(chests, ChestType.SINGLE), open, pose, buffers, light);
 		pose.popPose();
+	}
+
+	/** One of vanilla's chest models: 0 a single chest, 1 and 2 a double's right and left halves. */
+	private void chestHalf(int part, Material material, float open, PoseStack pose, MultiBufferSource buffers,
+		int light) {
+		chestLid[part].xRot = -(open * Mth.HALF_PI);
+		chestLock[part].xRot = chestLid[part].xRot;
+		VertexConsumer out = material.buffer(buffers, RenderType::entityCutout);
+		chestLid[part].render(pose, out, light, OverlayTexture.NO_OVERLAY);
+		chestLock[part].render(pose, out, light, OverlayTexture.NO_OVERLAY);
+		chestBottom[part].render(pose, out, light, OverlayTexture.NO_OVERLAY);
+	}
+
+	/**
+	 * Where on the chest sheet its chests' wood is drawn (WoodChestMaterials, as the wood's chest block is drawn), or
+	 * vanilla's oak; on vanilla's Christmas days, its presents, as every chest is then.
+	 */
+	private Material chestMaterial(ItemStack chests, ChestType type) {
+		if (!xmas && chests.getItem() instanceof BlockItem item && item.getBlock() instanceof WoodenChest wood)
+			return WoodChestMaterials.of(wood, type);
+		return switch (type) {
+			case LEFT -> xmas ? Sheets.CHEST_XMAS_LOCATION_LEFT : Sheets.CHEST_LOCATION_LEFT;
+			case RIGHT -> xmas ? Sheets.CHEST_XMAS_LOCATION_RIGHT : Sheets.CHEST_LOCATION_RIGHT;
+			case SINGLE -> xmas ? Sheets.CHEST_XMAS_LOCATION : Sheets.CHEST_LOCATION;
+		};
 	}
 
 	/**

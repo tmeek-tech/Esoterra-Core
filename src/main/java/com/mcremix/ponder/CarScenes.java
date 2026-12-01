@@ -4,10 +4,12 @@ import com.mcremix.car.OffRoader;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.SteelFurnaceFuels;
+import com.mcremix.kinetics.WoodSpecies;
 import com.mcremix.pressurizer.PressurizerBlockEntity;
 import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModOil;
+import com.mcremix.registry.ModWoodBlocks;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
@@ -32,11 +34,12 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
- * Ponder scenes for the off-roader (0.48.0): building one where it stands, down to dyeing its awning or laying a banner
- * over it (0.52.1), tapping jungle trees for the latex its tyres are made of, and (0.71.0) making their rubber from
- * ethanol instead. The car is an entity, so nothing simulates it here: {@link OffRoader#forPonder} shows the parts
- * fitted so far, and it is rolled forward by hand. The schematics are tools/gen_car.py's and gen_rubber.py's; the
- * camera looks from the north-west, so the car faces north with its driver's side, the west, to the viewer.
+ * Ponder scenes for the off-roader (0.48.0): building one where it stands, with chests of any wood in its trunk
+ * (0.79.0), down to dyeing its awning or laying a banner over it (0.52.1), tapping jungle trees for the latex its tyres
+ * are made of, and (0.71.0) making their rubber from ethanol instead. The car is an entity, so nothing simulates it
+ * here: {@link OffRoader#forPonder} shows the parts fitted so far, and it is rolled forward by hand. The schematics are
+ * tools/gen_car.py's and gen_rubber.py's; the camera looks from the north-west, so the car faces north with its
+ * driver's side, the west, to the viewer.
  */
 public class CarScenes {
 	/** The car's middle, on the plate; it faces north. */
@@ -146,19 +149,33 @@ public class CarScenes {
 			.placeNearTarget();
 		scene.idle(70);
 
-		// its chest (0.74.0), clicked open: turned round to see it, as the awning hides it from the front
+		// its chests (0.79.0), fitted and clicked open: turned round to see the trunk, as the awning hides it from the
+		// front
 		scene.rotateCameraY(180);
 		scene.idle(25);
 		Vec3 chest = at(OffRoader.CHEST_X, OffRoader.CHEST_Y + OffRoader.CHEST_HEIGHT, OffRoader.CHEST_Z);
-		scene.overlay().showControls(chest, Pointing.DOWN, 30).rightClick();
-		scene.idle(8);
-		scene.world().modifyEntity(car, e -> ((OffRoader) e).showChestOpen(true));
+		ItemStack spruce = new ItemStack(ModWoodBlocks.get(ModWoodBlocks.Kind.CHEST, WoodSpecies.SPRUCE));
+		for (int n = 1; n <= OffRoader.CHESTS; n++) {
+			int chests = n;
+			scene.overlay().showControls(chest, Pointing.DOWN, 12).rightClick().withItem(spruce);
+			scene.idle(8);
+			scene.world().modifyEntity(car, e -> ((OffRoader) e).setChests(spruce.copyWithCount(chests)));
+			scene.idle(12);
+		}
 		scene.overlay().showText(70)
 			.attachKeyFrame()
-			.text("Luggage rides in the chest at the back. Click it, or sneak and click anywhere on the car")
+			.text("Chests of any wood go in the trunk. A second of the same wood makes it a double")
 			.pointAt(chest)
 			.placeNearTarget();
 		scene.idle(80);
+		scene.overlay().showControls(chest, Pointing.DOWN, 30).rightClick();
+		scene.idle(8);
+		scene.world().modifyEntity(car, e -> ((OffRoader) e).showChestOpen(true));
+		scene.overlay().showText(60)
+			.text("Click it to open it, or sneak and click anywhere on the car")
+			.pointAt(chest)
+			.placeNearTarget();
+		scene.idle(70);
 		scene.world().modifyEntity(car, e -> ((OffRoader) e).showChestOpen(false));
 		scene.idle(10);
 		scene.rotateCameraY(-180);
@@ -209,7 +226,7 @@ public class CarScenes {
 		scene.overlay().showText(80)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("A Wrench takes off the part nearest where you click, seats first, down to the bare Chassis")
+			.text("A Wrench takes off the part nearest where you click, seats and chests first, down to the Chassis")
 			.pointAt(front)
 			.placeNearTarget();
 		scene.idle(90);

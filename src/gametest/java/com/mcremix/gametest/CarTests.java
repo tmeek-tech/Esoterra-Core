@@ -12,10 +12,12 @@ import com.mcremix.car.TreeTapBlockEntity;
 import com.mcremix.car.physics.CarSpec;
 import com.mcremix.car.physics.EngineSpec;
 import com.mcremix.fluids.Chemical;
+import com.mcremix.kinetics.WoodSpecies;
 import com.mcremix.oil.EngineFuel;
 import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModOil;
+import com.mcremix.registry.ModWoodBlocks;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
@@ -37,6 +39,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -55,7 +58,8 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 /**
  * The off-roader (0.48.0): set down where there's room, built up part by part in its order and taken apart again by a
  * wrench; a banner laid over its awning and taken down again (0.52.1); fuelled by the bucket; its chest opened by a
- * click on it or a sneaking one anywhere, a seat in front of it taking the click (0.74.0); driven by the server,
+ * click on it or a sneaking one anywhere, a seat in front of it taking the click (0.74.0); chests of any wood fitted in
+ * its trunk, one or a double of one wood, and wrenched back out (0.79.0); driven by the server,
  * braking, and running a mob down; set down in the ground, climbing out without being thrown or turned; dropped on its
  * side or roof, rolling back onto its wheels (0.53.3); followed where its driver's game takes it, within reason;
  * falling when dug out from under; and the tree tap, which drips latex into a basin from a living jungle tree only. Its
@@ -189,6 +193,7 @@ public class CarTests {
 		h.assertTrue(GT.count(player, ModCar.WHEEL.get()) == 4, "wheels not given back");
 		h.assertTrue(GT.count(player, ModOil.GASOLINE_ENGINE.asItem()) == 1 && GT.count(player, ModCar.BODY.get()) == 1,
 			"engine or body not given back");
+		h.assertTrue(GT.count(player, Items.CHEST) == 2 && !car.hasChest(), "its two chests not given back");
 		// sneaking, it picks up the bare chassis
 		player.setShiftKeyDown(true);
 		use(car, player, AllItems.WRENCH.asStack(), 0, 0.3, 0);
@@ -253,8 +258,8 @@ public class CarTests {
 			"it took water: " + water);
 		player.setShiftKeyDown(true);
 		use(car, player, ItemStack.EMPTY, 0.9, 0.3, 1.5);
-		h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getRowCount() == 3
-			&& menu.getContainer() == car.chest(), "a sneaking click on its front didn't open its chest");
+		h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getRowCount() == 6
+			&& menu.getContainer() == car.chest(), "a sneaking click on its front didn't open its double chest");
 		h.succeed();
 	}
 
@@ -268,10 +273,10 @@ public class CarTests {
 	}
 
 	/**
-	 * Its chest (0.74.0, Taran: "Can you make the round object in the back of the off-roader a chest instead?"): a
-	 * click aimed at it opens its three rows, its lid up until it is shut again; one aimed at a seat in front of it
-	 * sits down there instead, and sat there the inventory key opens it; a bare chassis has none; and what is in it, to
-	 * its last slot, is kept through saving.
+	 * Its chest (0.74.0, Taran: "Can you make the round object in the back of the off-roader a chest instead?"; a
+	 * double one since 0.79.0): a click aimed at it opens its six rows, its lid up until it is shut again; one aimed at
+	 * a seat in front of it sits down there instead, and sat there the inventory key opens it; a bare chassis has none;
+	 * and what is in it, to its last slot, is kept through saving, with its chests' wood.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void aClickOnItsChestOpensIt(GameTestHelper h) {
@@ -282,7 +287,7 @@ public class CarTests {
 		// from behind, standing on the ground (its frame is 1.4 m up)
 		InteractionResult click = look(car, player, 0, 0.22, -4, 0, chestY, OffRoader.CHEST_Z);
 		h.assertTrue(click.consumesAction() && player.containerMenu instanceof ChestMenu menu
-			&& menu.getRowCount() == 3 && menu.getContainer() == car.chest(), "a click on its chest didn't open it");
+			&& menu.getRowCount() == 6 && menu.getContainer() == car.chest(), "a click on its chest didn't open it");
 		h.assertTrue(car.chestOpen() && player.getVehicle() == null, "its lid didn't lift, or it sat down instead");
 		player.closeContainer();
 		h.assertFalse(car.chestOpen(), "its lid stayed up once it was shut");
@@ -301,12 +306,85 @@ public class CarTests {
 		other.setShiftKeyDown(true);
 		use(bare, other, ItemStack.EMPTY, 0, 0.5, OffRoader.CHEST_Z);
 		h.assertFalse(other.containerMenu instanceof ChestMenu, "a bare chassis opened a chest");
-		// all 27 slots kept
-		car.chest().setItem(OffRoader.CHEST_SLOTS - 1, new ItemStack(Items.DIAMOND, 5));
+		// all 54 slots kept, and its chests
+		int last = OffRoader.CHEST_SLOTS * OffRoader.CHESTS - 1;
+		car.chest().setItem(last, new ItemStack(Items.DIAMOND, 5));
 		OffRoader copy = ModCar.OFF_ROADER.get().create(h.getLevel());
 		copy.load(car.saveWithoutId(new CompoundTag()));
-		h.assertTrue(copy.chest().getContainerSize() == 27 && copy.chest().getItem(26).is(Items.DIAMOND)
-			&& copy.chest().getItem(26).getCount() == 5, "its last slot was lost on loading");
+		h.assertTrue(copy.chest().getContainerSize() == 54 && copy.chest().getItem(last).is(Items.DIAMOND)
+			&& copy.chest().getItem(last).getCount() == 5, "its last slot was lost on loading");
+		h.assertTrue(copy.chestCount() == 2 && copy.chests().is(Items.CHEST), "its chests were lost on loading");
+		h.succeed();
+	}
+
+	/**
+	 * Chests in its trunk (0.79.0, Taran: "Can you make it a double chest, have it be lower into the trunk, and let it
+	 * be any one of the new chests for different wood types?"): none goes in without a body; a spruce one stands there
+	 * alone, three rows, and a birch one won't join it; a second spruce one makes them a double, six rows, and a third
+	 * won't go in. A wrench takes the last one back out, what was in it spilling out and the first one's things kept,
+	 * then the first; with none left nothing opens, sneaking or from a seat, and the body comes off.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void chestsOfAnyWoodGoInItsTrunk(GameTestHelper h) {
+		TestPlayer player = survival(h);
+		OffRoader car = car(h, MIDDLE, 0);
+		Item spruce = ModWoodBlocks.get(ModWoodBlocks.Kind.CHEST, WoodSpecies.SPRUCE).asItem();
+		Item birch = ModWoodBlocks.get(ModWoodBlocks.Kind.CHEST, WoodSpecies.BIRCH).asItem();
+		ItemStack early = new ItemStack(spruce);
+		use(car, player, early, 0, 0.5, OffRoader.CHEST_Z);
+		h.assertTrue(!car.hasChest() && early.getCount() == 1, "a chest went in with no body to stand in");
+		car.forPonder(OffRoader.ALL_WHEELS | OffRoader.ENGINE | OffRoader.BODY, 2, null);
+		ItemStack first = new ItemStack(spruce, 3);
+		use(car, player, first, 0, 0.5, OffRoader.CHEST_Z);
+		h.assertTrue(car.chestCount() == 1 && car.chests().is(spruce) && first.getCount() == 2,
+			"a spruce chest didn't go in: " + car.chests());
+		player.setShiftKeyDown(true);
+		use(car, player, ItemStack.EMPTY, 0.9, 0.3, 1.5);
+		h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getRowCount() == 3,
+			"one chest didn't open three rows");
+		player.closeContainer();
+		player.setShiftKeyDown(false);
+		ItemStack other = new ItemStack(birch);
+		use(car, player, other, 0, 0.5, OffRoader.CHEST_Z);
+		h.assertTrue(car.chestCount() == 1 && car.chests().is(spruce) && other.getCount() == 1,
+			"a birch chest went in beside a spruce one");
+		use(car, player, first, 0, 0.5, OffRoader.CHEST_Z);
+		h.assertTrue(car.chestCount() == 2 && car.chests().is(spruce) && first.getCount() == 1,
+			"a second spruce chest didn't make it a double");
+		use(car, player, first, 0, 0.5, OffRoader.CHEST_Z);
+		h.assertTrue(car.chestCount() == 2 && first.getCount() == 1, "a third chest went in");
+		player.setShiftKeyDown(true);
+		use(car, player, ItemStack.EMPTY, 0.9, 0.3, 1.5);
+		h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getRowCount() == 6,
+			"two chests didn't open six rows");
+		player.setShiftKeyDown(false);
+		// the wrench, at the chest: the second chest comes out with what was in it, shutting it on its looker
+		car.chest().setItem(3, new ItemStack(Items.EMERALD, 2));
+		car.chest().setItem(OffRoader.CHEST_SLOTS + 4, new ItemStack(Items.DIAMOND, 7));
+		use(car, player, AllItems.WRENCH.asStack(), 0, 0.5, OffRoader.CHEST_Z);
+		h.assertTrue(car.chestCount() == 1 && GT.count(player, spruce) == 1, "the wrench didn't take a chest out");
+		h.assertTrue(!(player.containerMenu instanceof ChestMenu), "its menu stayed open with a chest gone");
+		h.assertTrue(car.chest().getItem(3).is(Items.EMERALD) && car.chest().getItem(OffRoader.CHEST_SLOTS + 4)
+			.isEmpty(), "the first chest's things went, or the second's stayed");
+		var dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(MIDDLE)).inflate(4));
+		h.assertTrue(dropped.stream().anyMatch(e -> e.getItem().is(Items.DIAMOND) && e.getItem().getCount() == 7),
+			"the second chest's diamonds didn't spill out");
+		// with seats in, the body stays: the first chest comes out next, its emeralds with it
+		use(car, player, AllItems.WRENCH.asStack(), 0, 0.5, OffRoader.CHEST_Z);
+		h.assertTrue(!car.hasChest() && car.has(OffRoader.BODY) && GT.count(player, spruce) == 2,
+			"the wrench didn't take the last chest out");
+		h.assertTrue(car.chest().getItem(3).isEmpty(), "the first chest's emeralds stayed in an empty trunk");
+		player.setShiftKeyDown(true);
+		use(car, player, ItemStack.EMPTY, 0.9, 0.3, 1.5);
+		h.assertFalse(player.containerMenu instanceof ChestMenu, "a trunk with no chest opened");
+		player.setShiftKeyDown(false);
+		look(car, player, 0.6, 1.3, -0.4, -0.4, 0.5, -0.2);
+		car.openCustomInventoryScreen(player);
+		h.assertTrue(player.getVehicle() == car && !(player.containerMenu instanceof ChestMenu),
+			"sat in a car with no chest, the inventory key opened one");
+		dropped.forEach(Entity::discard);
+		h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(MIDDLE)).inflate(4))
+			.forEach(Entity::discard);
 		h.succeed();
 	}
 
@@ -588,6 +666,7 @@ public class CarTests {
 		OffRoader car = car(h, MIDDLE, 0);
 		car.fitEverything(null, 0);
 		car.chest().setItem(0, new ItemStack(Items.DIAMOND, 3));
+		car.chest().setItem(OffRoader.CHEST_SLOTS * OffRoader.CHESTS - 1, new ItemStack(Items.EMERALD, 4));
 		TestPlayer player = GT.player(h, p(3, 2, 3));
 		player.setGameMode(GameType.CREATIVE);
 		h.assertTrue(car.hurt(player.damageSources().playerAttack(player), 1) && car.isRemoved(),
@@ -595,6 +674,8 @@ public class CarTests {
 		var dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(MIDDLE)).inflate(4));
 		h.assertTrue(dropped.stream().anyMatch(e -> e.getItem().is(Items.DIAMOND) && e.getItem().getCount() == 3),
 			"the diamonds in its chest went with it");
+		h.assertTrue(dropped.stream().anyMatch(e -> e.getItem().is(Items.EMERALD) && e.getItem().getCount() == 4),
+			"the emeralds in its second chest went with it");
 		dropped.forEach(Entity::discard);
 		h.succeed();
 	}

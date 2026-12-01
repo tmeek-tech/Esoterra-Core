@@ -21,6 +21,7 @@ import com.mcremix.client.car.CarClient;
 import com.mcremix.oil.EngineFuel;
 import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModOil;
+import com.mcremix.registry.ModTags;
 import com.mojang.datafixers.util.Pair;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllTags;
@@ -87,9 +88,11 @@ import net.minecraftforge.network.PacketDistributor;
  * is turned away. The body is a rover's (0.52.1), in brass casing since 0.74.0,
  * under an awning: dye paints the awning, or a banner laid over it puts its own cloth and pattern there. A wrench
  * takes the parts off again, last fitted first where they cover each other, and, sneaking, picks up a bare chassis.
- * It runs on gasoline or naphtha, poured in from a bucket or tank. Behind the back seats stands a chest (0.74.0, where
- * a copper drum stood) holding 27 stacks, as a chest does: click it, sneak and click anywhere on the car, or open it
- * from a seat as an inventory, and its lid lifts while anyone has it open.
+ * It runs on gasoline or naphtha, poured in from a bucket or tank. In the trunk behind the back seats go chests (0.74.0
+ * one came with the body, where a copper drum stood; since 0.79.0 they are fitted by hand): one of any wood is a single
+ * chest, a second of the same wood makes them a double one, drawn in that wood. It holds what a chest that size does:
+ * click it, sneak and click anywhere on the car, or open it from a seat as an inventory, and its lid lifts while
+ * anyone has it open.
  * <p>
  * Whoever sits at the wheel drives it, and their own game works out its physics, so it answers their hands at once,
  * telling the server where it went each tick ({@link CarNetwork}). With no one driving, the server works it out, parked
@@ -99,16 +102,20 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	public static final CarSpec SPEC = CarSpec.OFF_ROADER;
 	/** The parts, as bits: a wheel each, then the engine (a Gasoline Engine) and the body. */
 	public static final int ENGINE = 1 << 4, BODY = 1 << 5, ALL_WHEELS = 0b1111;
-	public static final int SEATS = 4, CHEST_SLOTS = 27;
+	/** Seats, a chest's slots, and chests its trunk takes. */
+	public static final int SEATS = 4, CHEST_SLOTS = 27, CHESTS = 2;
 	/**
-	 * The chest behind the back seats (0.74.0, Taran: "Can you make the round object in the back of the off-roader a
-	 * chest instead?"), body frame: vanilla's chest drawn at {@link #CHEST_SCALE} with its latch to the back, the
-	 * middle of its underside here, on a plank shelf a tenth of a pixel under it. How far it reaches each way from
-	 * there, as drawn, is {@link #CHEST_HALF} across and {@link #CHEST_HEIGHT} up.
+	 * Its chest in the trunk (0.74.0, Taran: "Can you make the round object in the back of the off-roader a chest
+	 * instead?"; 0.79.0: "Can you make it a double chest, have it be lower into the trunk, and let it be any one of the
+	 * new chests for different wood types?"), body frame: vanilla's chest drawn at {@link #CHEST_SCALE} with its latch
+	 * to the back, single or double, the middle of its underside here, on the trunk's floor a tenth of a pixel under it
+	 * with its lid's foot level with the top of the back panel. The trunk is a quarter block deeper than 0.74.0's
+	 * (gen_car_model.py's BACK), so the lid swings up clear of the back seats. How far it reaches from there, as drawn,
+	 * is {@link #chestHalfWidth} across, {@link #CHEST_HALF_DEPTH} back and forth and {@link #CHEST_HEIGHT} up.
 	 */
-	public static final double CHEST_X = 0, CHEST_Y = 0.60 + 0.1 / 16, CHEST_Z = -1.85;
+	public static final double CHEST_X = 0, CHEST_Y = 0.3125 + 0.1 / 16, CHEST_Z = -2.005;
 	public static final float CHEST_SCALE = 0.5f;
-	public static final double CHEST_HALF = 7 / 16.0 * CHEST_SCALE, CHEST_HEIGHT = 14 / 16.0 * CHEST_SCALE;
+	public static final double CHEST_HALF_DEPTH = 7 / 16.0 * CHEST_SCALE, CHEST_HEIGHT = 14 / 16.0 * CHEST_SCALE;
 	/** Each seat's cushion, body frame: x to the car's left, y up from the centre of mass, z forward. The driver's first. */
 	public static final double[][] SEAT = { { 0.40, 0.22, -0.20 }, { -0.40, 0.22, -0.20 }, { 0.40, 0.22, -1.25 },
 		{ -0.40, 0.22, -1.25 } };
@@ -136,6 +143,9 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	/** The awning's paint: a dye's id, or -1 for the red it comes in. */
 	private static final EntityDataAccessor<Integer> DATA_PAINT = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.INT);
+	/** The chests in its trunk (0.79.0): none, or one or two of one wood, as a stack of them. */
+	private static final EntityDataAccessor<ItemStack> DATA_CHESTS = SynchedEntityData.defineId(OffRoader.class,
+		EntityDataSerializers.ITEM_STACK);
 	/** Whether anyone has its chest open, so its lid lifts. */
 	private static final EntityDataAccessor<Boolean> DATA_CHEST_OPEN = SynchedEntityData.defineId(OffRoader.class,
 		EntityDataSerializers.BOOLEAN);
@@ -181,10 +191,11 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 
 	public final CarSim sim = new CarSim(SPEC);
 	private final LevelCarWorld world;
-	private final SimpleContainer chest = new SimpleContainer(CHEST_SLOTS) {
+	/** What is in its chests: the first's slots, then the second's. */
+	private final SimpleContainer chest = new SimpleContainer(CHEST_SLOTS * CHESTS) {
 		@Override
 		public boolean stillValid(Player player) {
-			return isAlive() && has(BODY) && player.distanceToSqr(OffRoader.this) < 64;
+			return isAlive() && has(BODY) && hasChest() && player.distanceToSqr(OffRoader.this) < 64;
 		}
 
 		@Override
@@ -265,6 +276,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		entityData.define(DATA_PARTS, ALL_WHEELS | ENGINE | BODY);
 		entityData.define(DATA_SEATS, 0);
 		entityData.define(DATA_PAINT, -1);
+		entityData.define(DATA_CHESTS, ItemStack.EMPTY);
 		entityData.define(DATA_CHEST_OPEN, false);
 		entityData.define(DATA_BANNER, ItemStack.EMPTY);
 		entityData.define(DATA_ROTATION, new Quaternionf());
@@ -1171,6 +1183,8 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			return layBanner(player, held);
 		if (held.getItem() instanceof DyeItem dye && has(BODY))
 			return paint(player, held, dye.getDyeColor());
+		if (held.is(ModTags.Items.WOODEN_CHESTS) && fitChest(player, held))
+			return InteractionResult.sidedSuccess(client);
 		if (FluidUtil.getFluidHandler(held).isPresent()) {
 			InteractionResult fuelled = refuel(player, hand);
 			if (fuelled != InteractionResult.PASS)
@@ -1178,7 +1192,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		}
 		// its chest, clicked on, or the car anywhere sneaking
 		if (player.isSecondaryUseActive() || hit != null && aimsAtChest(player, hit)) {
-			if (!has(BODY))
+			if (!has(BODY) || !hasChest())
 				return InteractionResult.PASS;
 			if (!client)
 				openCustomInventoryScreen(player);
@@ -1223,15 +1237,15 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	 * {@code player}'s eyes through it passes through the chest, a little larger than drawn, before any seat.
 	 */
 	private boolean aimsAtChest(Player player, Vec3 hit) {
-		if (!has(BODY))
+		if (!has(BODY) || !hasChest())
 			return false;
 		Quaterniond back = new Quaterniond(rotation.x, rotation.y, rotation.z, rotation.w).conjugate();
 		Vec3 eye = player.getEyePosition().subtract(position());
 		Vector3d from = back.transform(new Vector3d(eye.x, eye.y, eye.z));
 		Vector3d along = back.transform(new Vector3d(hit.x, hit.y, hit.z)).sub(from);
-		double m = 0.05;
-		double toChest = enters(from, along, CHEST_X - CHEST_HALF - m, CHEST_Y - m, CHEST_Z - CHEST_HALF - m,
-			CHEST_X + CHEST_HALF + m, CHEST_Y + CHEST_HEIGHT + m, CHEST_Z + CHEST_HALF + m);
+		double m = 0.05, across = chestHalfWidth(chestCount()) + m, along2 = CHEST_HALF_DEPTH + m;
+		double toChest = enters(from, along, CHEST_X - across, CHEST_Y - m, CHEST_Z - along2, CHEST_X + across,
+			CHEST_Y + CHEST_HEIGHT + m, CHEST_Z + along2);
 		if (toChest == Double.MAX_VALUE)
 			return false;
 		for (int i = 0; i < SEATS; i++)
@@ -1354,6 +1368,39 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		return InteractionResult.sidedSuccess(level().isClientSide);
 	}
 
+	/**
+	 * A chest of any wood into its trunk (0.79.0), when there's a body: the first stands there alone, and a second of
+	 * the same wood beside it makes them one double chest. Whether it went in.
+	 */
+	private boolean fitChest(Player player, ItemStack held) {
+		ItemStack chests = chests();
+		if (!has(BODY) || chests.getCount() >= CHESTS || !chests.isEmpty() && !chests.is(held.getItem()))
+			return false;
+		if (!level().isClientSide) {
+			setChests(new ItemStack(held.getItem(), chests.getCount() + 1));
+			used(player, held);
+			Vector3d at = toWorld(CHEST_X, CHEST_Y, CHEST_Z, new Vector3d());
+			level().playSound(null, at.x, at.y, at.z, SoundEvents.WOOD_PLACE, SoundSource.NEUTRAL, 1, 0.8f);
+		}
+		return true;
+	}
+
+	/**
+	 * Takes the last chest fitted back out of its trunk, what was in it spilling out as a broken chest's things do, and
+	 * shuts it on anyone looking in.
+	 */
+	private void takeChest(Player player) {
+		ItemStack chests = chests();
+		int left = chests.getCount() - 1;
+		for (Player looking : level().players())
+			if (looking.containerMenu instanceof ChestMenu menu && menu.getContainer() == chest)
+				looking.closeContainer();
+		for (int i = left * CHEST_SLOTS; i < (left + 1) * CHEST_SLOTS; i++)
+			spawnAtLocation(chest.removeItemNoUpdate(i));
+		setChests(left > 0 ? new ItemStack(chests.getItem(), left) : ItemStack.EMPTY);
+		give(player, new ItemStack(chests.getItem()));
+	}
+
 	/** Dye paints the awning, taking down a banner laid over it. */
 	private InteractionResult paint(Player player, ItemStack held, DyeColor colour) {
 		if (paint() == colour && banner().isEmpty())
@@ -1393,7 +1440,10 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			held.shrink(1);
 	}
 
-	/** A wrench takes off the part nearest where it touched, of those nothing covers; sneaking, a bare chassis. */
+	/**
+	 * A wrench takes off the part nearest where it touched, of those nothing covers (the body only once its seats and
+	 * chests are out); sneaking, a bare chassis.
+	 */
 	private InteractionResult wrench(Player player, Vector3d at) {
 		if (isVehicle())
 			return InteractionResult.SUCCESS;
@@ -1431,7 +1481,15 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 				best = () -> takeBanner(player);
 			}
 		}
-		if (seatsFitted() == 0 && has(BODY)) {
+		if (hasChest()) {
+			double d = p.set(CHEST_X, CHEST_Y + CHEST_HEIGHT / 2, CHEST_Z).distanceSquared(at);
+			if (d < bestD) {
+				bestD = d;
+				best = () -> takeChest(player);
+			}
+		}
+		// the body, once its seats and chests are out
+		if (seatsFitted() == 0 && !hasChest() && has(BODY)) {
 			double d = p.set(0, 0.3, -0.6).distanceSquared(at) * 0.5;
 			if (d < bestD) {
 				bestD = d;
@@ -1439,8 +1497,6 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 					setParts(parts() & ~BODY);
 					give(player, ModCar.BODY.asStack());
 					takeBanner(player);
-					for (int i = 0; i < chest.getContainerSize(); i++)
-						spawnAtLocation(chest.removeItemNoUpdate(i));
 				};
 			}
 		}
@@ -1592,16 +1648,47 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		return dest.mul(heading.conjugate());
 	}
 
+	/**
+	 * Opens its chest, three rows or a double's six. With none in its trunk nothing opens, and a rider's inventory key
+	 * opens their own inventory instead (MultiPlayerGameModeMixin).
+	 */
 	@Override
 	public void openCustomInventoryScreen(Player player) {
-		if (!has(BODY) || level().isClientSide)
+		int chests = chestCount();
+		if (!has(BODY) || chests == 0 || level().isClientSide)
 			return;
-		player.openMenu(new SimpleMenuProvider((id, inventory, p) -> ChestMenu.threeRows(id, inventory, chest),
-			Component.translatable("mcremix.offroader.chest")));
+		player.openMenu(new SimpleMenuProvider((id, inventory, p) -> chests > 1
+			? ChestMenu.sixRows(id, inventory, chest)
+			: ChestMenu.threeRows(id, inventory, chest), Component.translatable("mcremix.offroader.chest")));
 	}
 
+	/** What is in its chests, all 54 slots, a second chest's after the first's. */
 	public Container chest() {
 		return chest;
+	}
+
+	/** The chests in its trunk, as a stack of them: empty, or one or two of one wood. */
+	public ItemStack chests() {
+		return entityData.get(DATA_CHESTS);
+	}
+
+	public int chestCount() {
+		return chests().getCount();
+	}
+
+	public boolean hasChest() {
+		return !chests().isEmpty();
+	}
+
+	/** For tests and the Ponder scene, and fitting by hand: these chests in its trunk, as many as the stack holds. */
+	public void setChests(ItemStack chests) {
+		entityData.set(DATA_CHESTS, chests.isEmpty() ? ItemStack.EMPTY
+			: new ItemStack(chests.getItem(), Math.min(chests.getCount(), CHESTS)));
+	}
+
+	/** Half the width of its chest as drawn: a single chest's seven pixels, a double's fifteen. */
+	public static double chestHalfWidth(int chests) {
+		return (chests > 1 ? 15 : 7) / 16.0 * CHEST_SCALE;
 	}
 
 	/** Whether anyone has its chest open. */
@@ -1685,6 +1772,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		entityData.set(DATA_SEATS, tag.getInt("Seats"));
 		entityData.set(DATA_PAINT, tag.contains("Paint") ? tag.getInt("Paint") : -1);
 		entityData.set(DATA_BANNER, tag.contains("Banner") ? ItemStack.of(tag.getCompound("Banner")) : ItemStack.EMPTY);
+		setChests(tag.contains("Chests") ? ItemStack.of(tag.getCompound("Chests")) : ItemStack.EMPTY);
 		tank.fuel = tag.getDouble("Fuel");
 		tank.power = tag.contains("FuelPower") ? tag.getDouble("FuelPower") : 1;
 		ListTag rot = tag.getList("Turn", 5);
@@ -1699,9 +1787,9 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		// tick, and a rider who gets in at once drives it from there (0.53.3)
 		entityData.set(DATA_ROTATION, new Quaternionf(rotation));
 		chest.clearContent();
-		var items = net.minecraft.core.NonNullList.withSize(CHEST_SLOTS, ItemStack.EMPTY);
+		var items = net.minecraft.core.NonNullList.withSize(chest.getContainerSize(), ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(tag, items);
-		for (int i = 0; i < CHEST_SLOTS; i++)
+		for (int i = 0; i < items.size(); i++)
 			chest.setItem(i, items.get(i));
 		fit();
 		setBoundingBox(makeBoundingBox());
@@ -1714,14 +1802,16 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		tag.putInt("Paint", entityData.get(DATA_PAINT));
 		if (!banner().isEmpty())
 			tag.put("Banner", banner().save(new CompoundTag()));
+		if (hasChest())
+			tag.put("Chests", chests().save(new CompoundTag()));
 		tag.putDouble("Fuel", tank.fuel);
 		tag.putDouble("FuelPower", tank.power);
 		ListTag rot = new ListTag();
 		for (float f : new float[] { rotation.x, rotation.y, rotation.z, rotation.w })
 			rot.add(net.minecraft.nbt.FloatTag.valueOf(f));
 		tag.put("Turn", rot);
-		var items = net.minecraft.core.NonNullList.withSize(CHEST_SLOTS, ItemStack.EMPTY);
-		for (int i = 0; i < CHEST_SLOTS; i++)
+		var items = net.minecraft.core.NonNullList.withSize(chest.getContainerSize(), ItemStack.EMPTY);
+		for (int i = 0; i < items.size(); i++)
 			items.set(i, chest.getItem(i));
 		ContainerHelper.saveAllItems(tag, items);
 	}
@@ -1736,11 +1826,15 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		super.remove(reason);
 	}
 
-	/** For tests and the Ponder scene: fits every part, four seats of {@code colour}, and fills the tank. */
+	/**
+	 * For tests and the Ponder scene: fits every part, four seats of {@code colour} and two of vanilla's chests, and
+	 * fills the tank.
+	 */
 	public void fitEverything(@Nullable DyeColor colour, double fuel) {
 		setParts(ALL_WHEELS | ENGINE | BODY);
 		for (int i = 0; i < SEATS; i++)
 			setSeat(i, colour == null ? DyeColor.BROWN : colour);
+		setChests(new ItemStack(net.minecraft.world.item.Items.CHEST, CHESTS));
 		tank.fuel = fuel;
 		tank.power = 1;
 	}

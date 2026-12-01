@@ -116,6 +116,8 @@ public class ModTags {
 		 * and slabs of one of them all alike make that wood's barrel, not vanilla's.
 		 */
 		public static final TagKey<Item> PLANKS_WITH_OWN_BARRELS = tag("planks_with_own_barrels");
+		/** Every wood's chest, vanilla's oak one among them: what goes in an off-roader's trunk (0.79.0). */
+		public static final TagKey<Item> WOODEN_CHESTS = tag("wooden_chests");
 		/** Every wood's barrel, vanilla's spruce one among them: what Create's postboxes accept. */
 		public static final TagKey<Item> WOODEN_BARRELS = tag("wooden_barrels");
 		/** Every wood's crafting table, vanilla's oak one among them: what Create's recipes that take one accept. */
