@@ -1,0 +1,191 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "mcremix:block/blast_furnace/top_cone",
+    "top": "minecraft:block/hopper_top",
+    "side": "minecraft:block/hopper_outside",
+    "inside": "minecraft:block/hopper_inside",
+    "steel": "mcremix:block/blast_furnace/steel"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        4,
+        0
+      ],
+      "to": [
+        12,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            4.0,
+            12.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            0.0,
+            4.0,
+            16.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0.0,
+            4.0,
+            16.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        16
+      ],
+      "to": [
+        12,
+        12,
+        17
+      ],
+      "faces": {
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            15.0,
+            4.0,
+            16.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0.0,
+            4.0,
+            1.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            15.0,
+            12.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        0
+      ],
+      "to": [
+        13,
+        13,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            15.0,
+            3.0,
+            16.0,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0.0,
+            3.0,
+            1.0,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            3.0,
+            0.0,
+            13.0,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            3.0,
+            15.0,
+            13.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -58,6 +58,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComparatorBlock;
 import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
@@ -260,9 +261,9 @@ public class BlastFurnaceTests {
 	// ------------------------------------------------------------------------------------------------ building
 
 	/**
-	 * A blast furnace goes up in sections of bricks, steel casing, steel pipes, a crucible and a hopper, each forming
-	 * the moment its last block goes in: a hearth faces whoever finishes it, any way they face; each section on it faces
-	 * as the one under it does, whoever finishes that one, so a furnace stacks straight.
+	 * A blast furnace goes up in sections of stone bricks, steel casing, steel pipes, a crucible and a hopper, each
+	 * forming the moment its last block goes in: a hearth faces whoever finishes it, any way they face; each section on
+	 * it faces as the one under it does, whoever finishes that one, so a furnace stacks straight.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void aBlastFurnaceIsStackedFromSectionsEachFormedFromItsBlocks(GameTestHelper h) {
@@ -275,7 +276,8 @@ public class BlastFurnaceTests {
 		lay(h, Kind.HEARTH, east, Direction.EAST, 0);
 		TestPlayer elsewhere = GT.player(h, p(14, 2, 2));
 		elsewhere.setYRot(90);
-		AssemblyTests.place(h, elsewhere, east.offset(BlastFurnaceSection.offset(0, Direction.EAST)), Blocks.BRICKS);
+		AssemblyTests.place(h, elsewhere, east.offset(BlastFurnaceSection.offset(0, Direction.EAST)),
+			Blocks.STONE_BRICKS);
 		TestPlayer west = GT.player(h, p(9, 2, 5));
 		west.setYRot(90);
 		h.startSequence()
@@ -290,11 +292,11 @@ public class BlastFurnaceTests {
 			})
 			.thenExecuteAfter(1, () -> {
 				assertWhole(h, Kind.BOSH, origin.above(2), Direction.NORTH);
-				// the ring's last casing and the top's last pipe, by one looking west: each faces north, as the hearth
+				// the ring's last casing and the top's, by one looking west: each faces north, as the hearth
 				AssemblyTests.place(h, west, origin.above(3).offset(BlastFurnaceSection.offset(0, Direction.EAST)),
 					ModBlocks.STEEL_CASING.get());
 				AssemblyTests.place(h, west, origin.above(4).offset(BlastFurnaceSection.offset(0, Direction.WEST)),
-					AssemblyTests.steelPipe());
+					ModBlocks.STEEL_CASING.get());
 			})
 			.thenExecuteAfter(1, () -> {
 				assertWhole(h, Kind.STACK, origin.above(3), Direction.NORTH);
@@ -602,10 +604,11 @@ public class BlastFurnaceTests {
 		CompoundTag tag = core.saveWithoutMetadata();
 		tag.put("Gas", Chemical.BLAST_FURNACE_GAS.stack(500).writeToNBT(new CompoundTag()));
 		core.load(tag);
-		IFluidHandler topSide = fluids(h, top, Direction.NORTH);
+		IFluidHandler topSide = fluids(h, origin.offset(1, 4, 0), Direction.NORTH);
 		FluidStack drawn = topSide.drain(400, FluidAction.EXECUTE);
 		h.assertTrue(drawn.getFluid().isSame(Chemical.BLAST_FURNACE_GAS.fluid()) && drawn.getAmount() == 400
-			&& core.gas().getAmount() == 100, "a pipe on the top's side should draw its top gas: " + drawn.getAmount());
+			&& core.gas().getAmount() == 100, "a pipe at the middle of the top's side should draw its top gas: "
+				+ drawn.getAmount());
 		h.assertTrue(topSide.fill(Chemical.AIR.stack(100), FluidAction.EXECUTE) == 0, "nothing pipes into its top");
 
 		TestPlayer player = GT.player(h, p(6, 2, 2));
@@ -621,6 +624,55 @@ public class BlastFurnaceTests {
 		h.assertTrue(Keys.of(lines).contains("[mcremix.goggles.blast_furnace.burden]1532"),
 			"goggles on its ring should read what it holds: " + Keys.of(lines));
 		h.succeed();
+	}
+
+	/**
+	 * Its top gives its gas out of the middle of each side alone (0.78.0, for any side of any of its blocks before), and
+	 * a pipe joining one puts up a duct out to it there, which goes again with the pipe; a pipe there before the top
+	 * formed has its duct from the start. Faced east, its ducts turn with it.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aPipeJoiningTheMiddleOfTheTopsSideGetsADuct(GameTestHelper h) {
+		BlockPos origin = p(4, 2, 4);
+		section(h, Kind.HEARTH, origin, Direction.EAST);
+		section(h, Kind.BOSH, origin.above(2), Direction.EAST);
+		section(h, Kind.STACK, origin.above(3), Direction.EAST);
+		// faced east, the top's front middle (its north middle as drawn) is its east middle, its duct out to the east
+		BlockPos east = origin.offset(2, 4, 1), north = origin.offset(1, 4, 0), corner = origin.offset(2, 4, 0);
+		BlockState pipe = AssemblyTests.steelPipe().defaultBlockState().setValue(PipeBlock.EAST, true)
+			.setValue(PipeBlock.WEST, true);
+		h.setBlock(east.east(), pipe);
+		section(h, Kind.TOP, origin.above(4), Direction.EAST);
+		h.assertTrue(duct(h, east) && !duct(h, north) && !duct(h, origin.offset(1, 4, 2))
+			&& !duct(h, origin.offset(0, 4, 1)), "formed beside a pipe, the top should have a duct out to it alone");
+		BlockState piped = h.getBlockState(east);
+		h.assertTrue(piped.getShape(h.getLevel(), h.absolutePos(east)).max(Direction.Axis.X) == 1,
+			"its duct should be solid out to the pipe");
+
+		h.setBlock(east.east(), Blocks.AIR);
+		h.assertFalse(duct(h, east), "the pipe taken away, its duct should go");
+		h.assertTrue(h.getBlockState(east).getShape(h.getLevel(), h.absolutePos(east)).max(Direction.Axis.X) < 1,
+			"and its shape with it");
+		h.setBlock(north.north(), pipe.setValue(PipeBlock.EAST, false).setValue(PipeBlock.WEST, false)
+			.setValue(PipeBlock.NORTH, true).setValue(PipeBlock.SOUTH, true));
+		h.assertTrue(duct(h, north), "a pipe joining another side's middle should put a duct up there");
+		h.setBlock(corner.east(), pipe);
+		h.assertFalse(duct(h, corner), "a corner has no duct, whatever joins it");
+
+		for (Direction side : Direction.Plane.HORIZONTAL) {
+			h.assertTrue(gives(h, east, side) == (side == Direction.EAST) && gives(h, north, side) == (side
+				== Direction.NORTH), "the top's middles should give gas out of their outer sides alone: " + side);
+			h.assertFalse(gives(h, corner, side), "a corner of the top should give no gas: " + side);
+		}
+		h.succeed();
+	}
+
+	static boolean duct(GameTestHelper h, BlockPos at) {
+		return h.getBlockState(at).getValue(BlastFurnaceSectionBlock.DUCT);
+	}
+
+	static boolean gives(GameTestHelper h, BlockPos at, Direction side) {
+		return h.getBlockEntity(at).getCapability(ForgeCapabilities.FLUID_HANDLER, side).isPresent();
 	}
 
 	// ------------------------------------------------------------------------------------------------ smelting

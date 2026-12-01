@@ -10,7 +10,7 @@
       "ambientocclusion": false,
       "textures": {
         "particle": "mcremix:block/blast_furnace/stove_shell",
-        "red_brick": "mcremix:block/blast_furnace/red_brick",
+        "stone_brick": "mcremix:block/blast_furnace/stone_brick",
         "shell": "mcremix:block/blast_furnace/stove_shell",
         "cap_shell": "mcremix:block/blast_furnace/cap_28",
         "steel": "mcremix:block/blast_furnace/steel",
@@ -30,7 +30,7 @@
           ],
           "faces": {
             "north": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 10.0,
@@ -39,7 +39,7 @@
               ]
             },
             "west": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 10.0,
@@ -48,7 +48,7 @@
               ]
             },
             "up": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 0.0,
@@ -57,7 +57,7 @@
               ]
             },
             "down": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 0.0,
@@ -80,7 +80,7 @@
           ],
           "faces": {
             "south": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 10.0,
@@ -89,7 +89,7 @@
               ]
             },
             "west": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 10.0,
@@ -98,7 +98,7 @@
               ]
             },
             "up": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 0.0,
@@ -107,7 +107,7 @@
               ]
             },
             "down": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 0.0,
@@ -130,7 +130,7 @@
           ],
           "faces": {
             "north": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 10.0,
@@ -139,7 +139,7 @@
               ]
             },
             "east": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 10.0,
@@ -148,7 +148,7 @@
               ]
             },
             "up": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 0.0,
@@ -157,7 +157,7 @@
               ]
             },
             "down": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 0.0,
@@ -180,7 +180,7 @@
           ],
           "faces": {
             "south": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 10.0,
@@ -189,7 +189,7 @@
               ]
             },
             "east": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 10.0,
@@ -198,7 +198,7 @@
               ]
             },
             "up": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 0.0,
@@ -207,7 +207,7 @@
               ]
             },
             "down": {
-              "texture": "#red_brick",
+              "texture": "#stone_brick",
               "uv": [
                 0.0,
                 0.0,
