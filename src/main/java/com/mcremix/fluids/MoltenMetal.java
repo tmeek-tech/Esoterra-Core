@@ -28,48 +28,48 @@ import net.minecraftforge.fluids.FluidStack;
  * rough metal that mines back into ingots and nuggets. New metals go at the end.
  */
 public enum MoltenMetal {
-	IRON("iron", HeatLevel.BLAZING, 1850, 0xFFFFE7A3, 15, MapColor.METAL,
+	IRON("iron", HeatLevel.BLAZING, 1850, 0xFFFFCF73, 15, MapColor.METAL,
 		() -> Items.IRON_INGOT, () -> Items.IRON_NUGGET, () -> Items.IRON_BLOCK),
-	GOLD("gold", HeatLevel.SEARING, 1400, 0xFFFFB534, 15, MapColor.GOLD,
+	GOLD("gold", HeatLevel.SEARING, 1400, 0xFFFBC544, 15, MapColor.GOLD,
 		() -> Items.GOLD_INGOT, () -> Items.GOLD_NUGGET, () -> Items.GOLD_BLOCK),
-	COPPER("copper", HeatLevel.SEARING, 1450, 0xFFFF8546, 15, MapColor.COLOR_ORANGE,
+	COPPER("copper", HeatLevel.SEARING, 1450, 0xFFEE774E, 15, MapColor.COLOR_ORANGE,
 		() -> Items.COPPER_INGOT, () -> AllItems.COPPER_NUGGET.get(), () -> Items.COPPER_BLOCK),
 	/** Zinc melts at only 420 °C, so it pours as a silvery liquid with barely a glow. */
-	ZINC("zinc", HeatLevel.HOT, 773, 0xFFC9C3CC, 7, MapColor.GLOW_LICHEN,
+	ZINC("zinc", HeatLevel.HOT, 773, 0xFFBAC5D4, 7, MapColor.GLOW_LICHEN,
 		() -> AllItems.ZINC_INGOT.get(), () -> AllItems.ZINC_NUGGET.get(), () -> AllBlocks.ZINC_BLOCK.get().asItem()),
-	BRASS("brass", HeatLevel.SEARING, 1350, 0xFFFFA84A, 15, MapColor.TERRACOTTA_YELLOW,
+	BRASS("brass", HeatLevel.SEARING, 1350, 0xFFF8C260, 15, MapColor.TERRACOTTA_YELLOW,
 		() -> AllItems.BRASS_INGOT.get(), () -> AllItems.BRASS_NUGGET.get(), () -> AllBlocks.BRASS_BLOCK.get().asItem()),
-	STEEL("steel", HeatLevel.BLAZING, 1800, 0xFFFFF3C9, 15, MapColor.COLOR_GRAY,
+	STEEL("steel", HeatLevel.BLAZING, 1800, 0xFFFFE6BC, 15, MapColor.COLOR_GRAY,
 		() -> ModItems.STEEL_INGOT.get(), () -> ModItems.STEEL_NUGGET.get(), () -> ModBlocks.STEEL_BLOCK.get().asItem()),
 	/** There is no netherite nugget: what is short of an ingot is lost when netherite sets. */
-	NETHERITE("netherite", HeatLevel.BLAZING, 2000, 0xFF9A4558, 15, MapColor.COLOR_BLACK,
+	NETHERITE("netherite", HeatLevel.BLAZING, 2000, 0xFF624248, 15, MapColor.COLOR_BLACK,
 		() -> Items.NETHERITE_INGOT, null, () -> Items.NETHERITE_BLOCK),
 	/** Aluminium melts at 660 °C, Hot like zinc, and pours bright and silvery with only a dull glow. */
-	ALUMINIUM("aluminium", HeatLevel.HOT, 933, 0xFFE4E8EE, 9, MapColor.CLAY,
+	ALUMINIUM("aluminium", HeatLevel.HOT, 933, 0xFFBDBFC2, 9, MapColor.CLAY,
 		() -> ModItems.ALUMINIUM_INGOT.get(), () -> ModItems.ALUMINIUM_NUGGET.get(),
 		() -> ModBlocks.ALUMINIUM_BLOCK.get().asItem()),
 	/** Tin melts at 232 °C (0.45.0): a campfire under the crucible melts it, and it pours bright with no glow to speak of. */
-	TIN("tin", HeatLevel.WARM, 550, 0xFFE6EAEC, 3, MapColor.METAL,
+	TIN("tin", HeatLevel.WARM, 550, 0xFFE4E6E2, 3, MapColor.METAL,
 		() -> ModMetals.TIN_INGOT.get(), () -> ModMetals.TIN_NUGGET.get(), () -> ModMetals.TIN_BLOCK.get().asItem()),
 	/** Lead melts at 327 °C, Warm like tin, and pours a dull blue-grey. */
-	LEAD("lead", HeatLevel.WARM, 650, 0xFFA4A8B6, 4, MapColor.TERRACOTTA_CYAN,
+	LEAD("lead", HeatLevel.WARM, 650, 0xFF878C9E, 4, MapColor.TERRACOTTA_CYAN,
 		() -> ModMetals.LEAD_INGOT.get(), () -> ModMetals.LEAD_NUGGET.get(), () -> ModMetals.LEAD_BLOCK.get().asItem()),
 	/** Bronze, copper with a quarter as much tin, melts a little below copper: Searing, as brass does. */
-	BRONZE("bronze", HeatLevel.SEARING, 1400, 0xFFFF9442, 15, MapColor.TERRACOTTA_ORANGE,
+	BRONZE("bronze", HeatLevel.SEARING, 1400, 0xFFCA7436, 15, MapColor.TERRACOTTA_ORANGE,
 		() -> ModMetals.BRONZE_INGOT.get(), () -> ModMetals.BRONZE_NUGGET.get(),
 		() -> ModMetals.BRONZE_BLOCK.get().asItem()),
 	/**
 	 * Solder, two parts tin to one of lead, melts lower than either, at 183 °C. It casts into bars, and there is no nugget
 	 * or block of it: a block mold fills with nine bars, and what is short of a bar is lost when it sets.
 	 */
-	SOLDER("solder", HeatLevel.WARM, 500, 0xFFDCE0E2, 3, MapColor.METAL,
+	SOLDER("solder", HeatLevel.WARM, 500, 0xFFA4A8AD, 3, MapColor.METAL,
 		() -> ModMetals.SOLDER_BAR.get(), null, null),
 	/**
 	 * Pig iron, the blast furnace's iron (0.53.0), four parts in a hundred carbon: it melts at 1,150 °C, well under iron,
 	 * so it is Searing and a fed blaze burner melts it again. It casts into Pig Iron ingots, with no nugget or block,
 	 * and a Bessemer converter blows the carbon out of it, into steel.
 	 */
-	PIG_IRON("pig_iron", HeatLevel.SEARING, 1423, 0xFFFFC27A, 15, MapColor.COLOR_GRAY,
+	PIG_IRON("pig_iron", HeatLevel.SEARING, 1423, 0xFFF99A47, 15, MapColor.COLOR_GRAY,
 		() -> ModItems.PIG_IRON.get(), null, null);
 
 	public static final int INGOT = 90;

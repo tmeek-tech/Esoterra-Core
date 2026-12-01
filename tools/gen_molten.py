@@ -14,7 +14,8 @@ Two kinds of metal:
   under brown dross; copper a salmon red. Netherite stays dark, glowing in its seams.
 - Metals that melt low (tin, lead and solder Warm; zinc and aluminium Hot) barely glow: they shine like liquid silver,
   lit along their swell, with dross of their own drifting on them: tin's faintly straw, zinc's white, aluminium's grey,
-  solder's dull, and lead's oxide film coloured as oil on water is, gold to purple to blue.
+  solder's dull (solder, tin and lead, is darker than tin), and lead's oxide film coloured as oil on water is, gold to
+  purple to blue.
 
 The surface is the same for every metal: small soft swells churning in place, as vanilla's lava's do, so a pool of it
 does not show one shape repeating block after block, and skins drifting across it. Every noise here repeats across the
@@ -99,13 +100,13 @@ class Surface:
     warmer and cooler reaches, `skin` where skins and dross gather, drifting a texture's width a loop, `seam` thin lines
     for netherite's glowing seams, and `lit` how far the swells slope towards the light at the upper left."""
 
-    def __init__(self, seed, w, h, sy=1.0):
+    def __init__(self, seed, w, h, sy=1.0, swell=(3, 6)):
         warp = 2.0
         self.body = Fbm(seed, w, h, (4, 8), (1, 0.5), (2, 3), sy, warp)
         self.slow = Fbm(seed + 20, w, h, (2, 4), (1, 0.5), (1, 2), sy)
         self.skin = Fbm(seed + 30, w, h, (3, 6), (1, 0.4), (1, 2), sy, warp)
         self.seam = Fbm(seed + 40, w, h, (2, 4), (1, 0.3), (1, 1), sy, 2.5)
-        self.swell = Fbm(seed + 50, w, h, (3, 6), (1, 0.3), (1, 2), sy, warp)
+        self.swell = Fbm(seed + 50, w, h, swell, (1, 0.3), (1, 2), sy, warp)
 
     def at(self, x, y, tau, drift):
         x, y = x + 0.5, y + 0.5
@@ -157,7 +158,7 @@ LOOKS = {
     'gold': {'kind': 'glow', 'ramp': [0xB85C0C, 0xE69014, 0xFFBA26, 0xFFD852, 0xFFF2A0], 'tone': 0.58, 'swing': 0.7,
              'skins': (0.6, 0.25), 'sheen': (0xFFFBD6, 0.45)},
     'copper': {'kind': 'glow', 'ramp': [0x962E22, 0xC8482C, 0xF06A40, 0xFF905E, 0xFFBC96], 'tone': 0.56,
-               'swing': 0.6, 'skins': (0.8, 0.3), 'sheen': (0xFFE2CC, 0.3)},
+               'swing': 0.6, 'skins': (0.8, 0.3), 'sheen': (0xFFD8B0, 0.3)},
     'brass': {'kind': 'glow', 'ramp': [0xC67C26, 0xE89E34, 0xFCBC4C, 0xFFD46E, 0xFFE8A6], 'tone': 0.52, 'swing': 0.8,
               'skins': (1.0, 0.05), 'sheen': (0xFFF8E2, 0.3), 'zinc_oxide': 0xF8F4EA},
     'bronze': {'kind': 'glow', 'ramp': [0x7A3418, 0xA24E20, 0xC86E2C, 0xEA9042, 0xFFB46C], 'tone': 0.52,
@@ -172,12 +173,16 @@ LOOKS = {
             'dross': (0xE6D8A4, 0.75, 0.2)},
     'lead': {'kind': 'mirror', 'ramp': [0x585D6C, 0x6C7282, 0x848A9A, 0x9EA4B4, 0xC0C6D2], 'tone': 0.5,
              'film': [0xC8AC62, 0xAC70A0, 0x6886C2, 0x70B2A6]},
-    'solder': {'kind': 'mirror', 'ramp': [0x80868C, 0x9AA0A5, 0xB2B7BB, 0xC8CCCF, 0xE2E5E7], 'tone': 0.52,
-               'dross': (0xA4A29A, 0.95, -0.05)},
+    'solder': {'kind': 'mirror', 'ramp': [0x747A84, 0x8C929B, 0xA4AAB1, 0xBCC1C6, 0xD8DCDF], 'tone': 0.5,
+               'dross': (0xA09A88, 0.9, -0.05)},
     # molten sodium, the electrolyser's (a chemical: gen_assets' CHEMICALS), soft and bright, crusting white
     'sodium': {'kind': 'mirror', 'ramp': [0x8A9098, 0xA6ACB4, 0xC2C8CE, 0xDCE0E4, 0xF4F6F8], 'tone': 0.56,
                'dross': (0xECEAE4, 0.85, 0.15)},
 }
+
+
+# how many swells across 16 px, in each octave: a mirror's are broad, so the sky in it is
+SWELL = {'glow': (3, 6), 'seams': (3, 6), 'mirror': (2, 4)}
 
 
 def colour(look, f):
@@ -199,7 +204,10 @@ def colour(look, f):
     if kind == 'seams':
         glow = _smooth(0.1, 0.0, abs(f['seam'])) * (0.55 + 0.45 * _smooth(-0.3, 0.3, f['slow']))
         return _ramp(ramp, tone + 0.2 * f['v'] + 0.12 * math.tanh(1.5 * f['lit']) + 0.66 * glow)
-    t = tone + 0.22 * f['v'] + 0.15 * math.tanh(1.2 * f['lit']) + 0.08 * f['slow']
+    # a liquid mirror: broad and smooth, the sky caught crisply along the swells that face the light, the shade along
+    # those that face away
+    t = tone + 0.1 * f['v'] + 0.14 * f['slow']
+    t += 0.2 * _smooth(0.25, 0.6, f['lit']) - 0.12 * _smooth(-0.25, -0.6, f['lit'])
     col = _ramp(ramp, t)
     skin = _smooth(0.05, 0.4, f['skin'])
     if 'dross' in look:
@@ -224,7 +232,7 @@ def _seed(metal):
 def still(metal):
     """Metal's still texture: STILL_FRAMES frames of 16 x 16 one under another, churning and drifting round a loop."""
     look = LOOKS[metal]
-    surface = Surface(_seed(metal), 16, 16)
+    surface = Surface(_seed(metal), 16, 16, swell=SWELL[look['kind']])
     img = Image.new('RGBA', (16, 16 * STILL_FRAMES))
     for frame in range(STILL_FRAMES):
         tau = frame / STILL_FRAMES
@@ -238,7 +246,7 @@ def flow(metal):
     """Metal's flowing texture: FLOW_FRAMES frames of 32 x 32, its surface drawn out down the fall and scrolling down a
     pixel a frame, so it loops."""
     look = LOOKS[metal]
-    surface = Surface(_seed(metal) + 100, 32, 32, sy=0.45)
+    surface = Surface(_seed(metal) + 100, 32, 32, sy=0.45, swell=SWELL[look['kind']])
     base = [[colour(look, surface.at(x, y, 0.0, (0, 0))) for x in range(32)] for y in range(32)]
     img = Image.new('RGBA', (32, 32 * FLOW_FRAMES))
     for frame in range(FLOW_FRAMES):
