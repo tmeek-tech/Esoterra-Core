@@ -76,14 +76,12 @@ def textures():
     import gen_chem_items
     for name in ('zinc_oxide', 'phosphor'):
         G.save_png(gen_chem_items.texture(name), G.asset('textures', 'item', name + '.png'))
-    # the briquette: black coke flecked with white quartz, as the rutile briquette is with rutile's red
-    G.save_png(G.lump_texture(4803, (0x14, 0x12, 0x12), (0x5A, 0x56, 0x54), accent=(0xEE, 0xE8, 0xE0),
-                              accent_chance=0.18), G.asset('textures', 'item', 'quartz_briquette.png'))
-    # crude silicon: dull blue-grey metal lumps; polysilicon: brighter, its crystals glinting
-    G.save_png(G.lump_texture(4804, (0x26, 0x29, 0x32), (0x8C, 0x94, 0xA6), accent=(0x4A, 0x3A, 0x30),
-                              accent_chance=0.1), G.asset('textures', 'item', 'crude_silicon.png'))
-    G.save_png(G.lump_texture(4805, (0x40, 0x46, 0x54), (0xC4, 0xCC, 0xD8), accent=(0xF4, 0xF8, 0xFF),
-                              accent_chance=0.16), G.asset('textures', 'item', 'polysilicon.png'))
+    # the briquette: an ovoid of coke flecked with white quartz, as the rutile briquette's pillow is with rutile's
+    # red; crude silicon: dull lumps stained by their iron; polysilicon: a lump of rod with one mirror face (all
+    # drawn pixel by pixel in gen_ingredient_items)
+    import gen_ingredient_items
+    for name in ('quartz_briquette', 'crude_silicon', 'polysilicon'):
+        G.save_png(gen_ingredient_items.texture(name), G.asset('textures', 'item', name + '.png'))
     G.save_png(G.create_item_texture('ingot', SILICON_SHADES), G.asset('textures', 'item', 'silicon_ingot.png'))
     G.save_png(wafer_texture(4806), G.asset('textures', 'item', 'silicon_wafer.png'))
     for name in ITEMS:

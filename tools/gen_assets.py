@@ -664,32 +664,6 @@ def grate_texture():
     return img
 
 
-def lump_texture(seed, dark, light, accent=None, accent_chance=0.0, glow_center=False):
-    """A rough lump for items like coke, blooms and slag."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    cx, cy = 7.5, 8.5
-    radius = [5.2 + rnd.uniform(-1.2, 1.2) for _ in range(16)]
-    import math
-    for y in range(16):
-        for x in range(16):
-            dx, dy = x - cx, y - cy
-            ang = int(((math.atan2(dy, dx) + math.pi) / (2 * math.pi)) * 16) % 16
-            r = math.hypot(dx, dy * 1.15)
-            if r > radius[ang]:
-                continue
-            t = 0.65 - (dy / 12.0) - (dx / 18.0) + rnd.uniform(-0.25, 0.25)
-            col = mix(dark, light, max(0.0, min(1.0, t)))
-            if r > radius[ang] - 1.0:
-                col = mix(col, (0, 0, 0), 0.35)
-            if accent and rnd.random() < accent_chance:
-                col = mix(col, accent, 0.8)
-            if glow_center and r < 2.6:
-                col = mix(col, (0xFF, 0xD0, 0x60), 0.6 - r / 6.0)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
 def metal_item_texture(shape, seed, outline, light, top, front, shadow, blisters=None):
     """An ingot (a bar seen from the front and above, its top face narrower), a nugget or a sheet (a plate lying
     tilted, with its front edge showing), shaded from a light upper left. blisters = (light, dark): bumps raised all
@@ -1266,18 +1240,15 @@ def gen_textures():
         save_png(connected_casing_texture(metal, 600 + TEXTURE_STAGES.index(metal)),
                  asset('textures', 'block', f'{metal}_casing_connected.png'))
 
-    save_png(lump_texture(21, (0x2C, 0x2C, 0x30), (0x8A, 0x8C, 0x92), accent=(0x18, 0x18, 0x1A), accent_chance=0.25),
-             asset('textures', 'item', 'coal_coke.png'))
-    save_png(lump_texture(22, (0x6A, 0x30, 0x18), (0xF0, 0x86, 0x3A), accent=(0x40, 0x36, 0x30), accent_chance=0.2,
-                          glow_center=True), asset('textures', 'item', 'iron_bloom.png'))
-    save_png(lump_texture(23, (0x1E, 0x26, 0x24), (0x6E, 0x80, 0x76), accent=(0x9C, 0xB4, 0x5A), accent_chance=0.08),
-             asset('textures', 'item', 'slag.png'))
+    # coke, the bloom, its slag and bauxite are drawn pixel by pixel (gen_ingredient_items)
+    import gen_ingredient_items
+    for name in ('coal_coke', 'iron_bloom', 'slag'):
+        save_png(gen_ingredient_items.texture(name), asset('textures', 'item', name + '.png'))
     for shape in ('ingot', 'nugget', 'sheet'):
         save_png(create_item_texture(shape, STEEL_SHADES), asset('textures', 'item', f'steel_{shape}.png'))
         save_png(create_item_texture(shape, ALUMINIUM_SHADES), asset('textures', 'item', f'aluminium_{shape}.png'))
     save_png(create_item_texture('sheet', BLACK_BAKELITE_SHADES), asset('textures', 'item', 'bakelite.png'))
-    save_png(lump_texture(1245, (0x5A, 0x22, 0x12), (0xC4, 0x6A, 0x3C), accent=(0xE8, 0xC8, 0x9C), accent_chance=0.1),
-             asset('textures', 'item', 'bauxite.png'))
+    save_png(gen_ingredient_items.texture('bauxite'), asset('textures', 'item', 'bauxite.png'))
     import gen_chem_items  # the powders, crystals and grains, shaded as vanilla's items are
     for name in ('aluminium_hydroxide', 'alumina'):
         save_png(gen_chem_items.texture(name), asset('textures', 'item', name + '.png'))
@@ -7922,12 +7893,11 @@ def gen_titanium():
         save_png(create_item_texture(shape, TITANIUM_SHADES), asset('textures', 'item', f'titanium_{shape}.png'))
     # rutile: red-black crystals, glinting; salt: a heap of clear grains; the sponge: grey and full of holes; burnt
     # titanium: the whitest powder there is
-    save_png(lump_texture(1284, (0x36, 0x12, 0x0C), (0xB4, 0x52, 0x2C), accent=(0xF2, 0xB4, 0x74), accent_chance=0.12),
-             asset('textures', 'item', 'rutile.png'))
+    import gen_ingredient_items
+    save_png(gen_ingredient_items.texture('rutile'), asset('textures', 'item', 'rutile.png'))
     import gen_chem_items
     save_png(gen_chem_items.texture('salt'), asset('textures', 'item', 'salt.png'))
-    save_png(lump_texture(1286, (0x3A, 0x38, 0x38), (0xA2, 0x9E, 0x9A), accent=(0x1A, 0x18, 0x18), accent_chance=0.3),
-             asset('textures', 'item', 'titanium_sponge.png'))
+    save_png(gen_ingredient_items.texture('titanium_sponge'), asset('textures', 'item', 'titanium_sponge.png'))
     save_png(gen_chem_items.texture('titanium_dioxide'), asset('textures', 'item', 'titanium_dioxide.png'))
     for name in ('titanium_ingot', 'titanium_nugget', 'titanium_sheet', 'rutile', 'salt', 'titanium_sponge',
                  'titanium_dioxide'):
@@ -8097,8 +8067,8 @@ def gen_titanium_chain():
     """Stage 5's chain: salt boiled from salt water, melted and split into sodium and chlorine; rutile pressed into
     briquettes with coke, which chlorine turns into titanium tetrachloride in a Steel Furnace; sodium stirred into it in
     a vat, leaving titanium sponge and salt; and the Arc Furnace, which melts the sponge into ingots."""
-    save_png(lump_texture(1296, (0x14, 0x12, 0x12), (0x5A, 0x50, 0x4C), accent=(0xB4, 0x52, 0x2C), accent_chance=0.18),
-             asset('textures', 'item', 'rutile_briquette.png'))
+    import gen_ingredient_items
+    save_png(gen_ingredient_items.texture('rutile_briquette'), asset('textures', 'item', 'rutile_briquette.png'))
     write_json(asset('models', 'item', 'rutile_briquette.json'),
                {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'mcremix:item/rutile_briquette'}})
 
