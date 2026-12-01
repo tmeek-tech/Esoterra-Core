@@ -1,10 +1,14 @@
 package com.mcremix.ponder;
 
+import org.patryk3211.powergrid.collections.ModdedBlocks;
+import org.patryk3211.powergrid.electricity.basinheater.BasinHeaterBlock;
+
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnBlock;
 import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModOres;
 import com.mcremix.smithing.StoneAnvilBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
@@ -132,7 +136,7 @@ public class HeatScenes {
 		scene.idle(30);
 		scene.overlay().showControls(firebox, Pointing.LEFT, 25).rightClick().withItem(new ItemStack(Items.FLINT_AND_STEEL));
 		scene.idle(10);
-		setKiln(scene, util, kiln, new ItemStack[] { new ItemStack(Items.RAW_COPPER, 6), new ItemStack(Items.SAND, 8),
+		setKiln(scene, util, kiln, new ItemStack[] { ModOres.MALACHITE.asStack(6), new ItemStack(Items.SAND, 8),
 			new ItemStack(Items.COAL, 4), ItemStack.EMPTY }, new ItemStack(Items.CHARCOAL, 7), ItemStack.EMPTY,
 			HeatLevel.HOT, true);
 		scene.overlay().showText(90)
@@ -175,7 +179,7 @@ public class HeatScenes {
 		scene.world().showSection(util.select().fromTo(2, 2, 0, 2, 2, 4), Direction.DOWN);
 		scene.idle(15);
 
-		ItemStack[] ironLoad = { new ItemStack(Items.RAW_IRON, 4), ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY };
+		ItemStack[] ironLoad = { ModOres.HEMATITE.asStack(4), ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY };
 		setKiln(scene, util, campfireKiln, ironLoad, ItemStack.EMPTY, ItemStack.EMPTY, HeatLevel.WARM, false);
 		setKiln(scene, util, lavaKiln, ironLoad, ItemStack.EMPTY, ItemStack.EMPTY, HeatLevel.HOT, false);
 		setKiln(scene, util, burnerKiln, ironLoad, ItemStack.EMPTY, ItemStack.EMPTY, HeatLevel.COLD, false);
@@ -206,7 +210,7 @@ public class HeatScenes {
 		scene.overlay().showText(80)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("A fed Blaze Burner gives Searing, enough to fire raw iron into blooms")
+			.text("A fed Blaze Burner gives Searing, enough to fire iron ore into blooms")
 			.pointAt(util.vector().blockSurface(burner, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(90);
@@ -221,7 +225,12 @@ public class HeatScenes {
 			.placeNearTarget();
 		scene.idle(100);
 
+		// the burner swapped for one of Power Grid's Basin Heaters, run hot
+		scene.world().setBlock(burner, ModdedBlocks.BASIN_HEATER.getDefaultState()
+			.setValue(BasinHeaterBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.SEETHING), true);
+		scene.idle(10);
 		scene.overlay().showText(90)
+			.attachKeyFrame()
 			.text("Power Grid's electric heaters work too, by temperature: 200 °C is Warm, 400 Hot, 600 Searing and 1,200 Blazing")
 			.pointAt(util.vector().blockSurface(burner, Direction.WEST))
 			.placeNearTarget();
@@ -244,14 +253,14 @@ public class HeatScenes {
 
 		scene.overlay().showText(70)
 			.attachKeyFrame()
-			.text("Raw iron won't melt into ingots any more. At Searing, a furnace fires it into a glowing Iron Bloom instead")
+			.text("Iron ore won't melt into ingots any more. At Searing, a furnace fires it into a glowing Iron Bloom instead")
 			.pointAt(util.vector().blockSurface(kiln, Direction.WEST))
 			.placeNearTarget();
-		setKiln(scene, util, kiln, new ItemStack[] { new ItemStack(Items.RAW_IRON, 8), ItemStack.EMPTY, ItemStack.EMPTY,
+		setKiln(scene, util, kiln, new ItemStack[] { ModOres.HEMATITE.asStack(8), ItemStack.EMPTY, ItemStack.EMPTY,
 			ItemStack.EMPTY }, ItemStack.EMPTY, ItemStack.EMPTY, HeatLevel.SEARING, true);
 		scene.idle(80);
 
-		setKiln(scene, util, kiln, new ItemStack[] { new ItemStack(Items.RAW_IRON, 5), ItemStack.EMPTY, ItemStack.EMPTY,
+		setKiln(scene, util, kiln, new ItemStack[] { ModOres.HEMATITE.asStack(5), ItemStack.EMPTY, ItemStack.EMPTY,
 			ItemStack.EMPTY }, ItemStack.EMPTY, new ItemStack(ModItems.IRON_BLOOM.get(), 3), HeatLevel.SEARING, true);
 		scene.overlay().showControls(util.vector().blockSurface(kiln, Direction.WEST), Pointing.LEFT, 40)
 			.withItem(ModItems.IRON_BLOOM.asStack());

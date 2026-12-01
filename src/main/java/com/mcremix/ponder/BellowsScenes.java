@@ -4,6 +4,7 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnBlock;
 import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModOres;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.ponder.api.PonderPalette;
@@ -36,7 +37,7 @@ public class BellowsScenes {
 		BlockPos kiln = util.grid().at(2, 2, 2);
 		Selection drive = util.select().fromTo(0, 1, 2, 1, 1, 2);
 		Vec3 nozzle = util.vector().of(2, 1 + 5 / 16f, 2.5);
-		ItemStack[] copper = { new ItemStack(Items.RAW_COPPER, 8), new ItemStack(Items.RAW_COPPER, 8),
+		ItemStack[] copper = { ModOres.MALACHITE.asStack(8), ModOres.MALACHITE.asStack(8),
 			ItemStack.EMPTY, ItemStack.EMPTY };
 
 		scene.world().showSection(util.select().position(fire), Direction.DOWN);
@@ -76,7 +77,7 @@ public class BellowsScenes {
 		scene.idle(10);
 		// facing the camera, since the bellows covers its west side
 		scene.world().setBlock(fire, ModBlocks.KILN.getDefaultState().setValue(KilnBlock.FACING, Direction.NORTH), true);
-		HeatScenes.setKiln(scene, util, fire, new ItemStack[] { new ItemStack(Items.RAW_IRON, 8), ItemStack.EMPTY,
+		HeatScenes.setKiln(scene, util, fire, new ItemStack[] { ModOres.HEMATITE.asStack(8), ItemStack.EMPTY,
 			ItemStack.EMPTY, ItemStack.EMPTY }, new ItemStack(Items.CHARCOAL, 6), ItemStack.EMPTY, HeatLevel.SEARING, true);
 		scene.idle(10);
 		scene.overlay().showText(90)

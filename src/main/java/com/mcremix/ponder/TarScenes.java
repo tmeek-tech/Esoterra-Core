@@ -110,6 +110,8 @@ public class TarScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("bakelite", "Pressing Bakelite");
 		scene.configureBasePlate(0, 0, 5);
+		scene.scaleSceneView(0.95f);
+		scene.setSceneOffsetY(-0.5f);
 		Scenery.showPlate(scene, util, "kiln/bakelite");
 		scene.idle(5);
 

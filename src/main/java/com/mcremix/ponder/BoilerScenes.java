@@ -2,6 +2,7 @@ package com.mcremix.ponder;
 
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModOres;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.kinetics.steamEngine.PoweredShaftBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
@@ -90,7 +91,7 @@ public class BoilerScenes {
 			.placeNearTarget();
 		scene.idle(100);
 
-		HeatScenes.setKiln(scene, util, kiln, new ItemStack[] { new ItemStack(Items.RAW_IRON, 4),
+		HeatScenes.setKiln(scene, util, kiln, new ItemStack[] { ModOres.HEMATITE.asStack(4),
 			new ItemStack(Items.CLAY_BALL, 8), ItemStack.EMPTY, ItemStack.EMPTY }, ModItems.COAL_COKE.asStack(7),
 			ItemStack.EMPTY, HeatLevel.SEARING, true);
 		scene.overlay().showText(90)

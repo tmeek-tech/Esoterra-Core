@@ -4,6 +4,7 @@ import com.mcremix.fluids.Chemical;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModOres;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
@@ -31,6 +32,8 @@ public class BasinScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("kiln_basin", "Heating a basin with a Furnace");
 		scene.configureBasePlate(0, 0, 5);
+		scene.scaleSceneView(0.85f);
+		scene.setSceneOffsetY(-1);
 		Scenery.showPlate(scene, util, "kiln/basin");
 		scene.idle(5);
 
@@ -108,7 +111,7 @@ public class BasinScenes {
 		});
 		scene.idle(40);
 
-		HeatScenes.setKiln(scene, util, kiln, new ItemStack[] { new ItemStack(Items.RAW_COPPER, 4), ItemStack.EMPTY,
+		HeatScenes.setKiln(scene, util, kiln, new ItemStack[] { ModOres.MALACHITE.asStack(4), ItemStack.EMPTY,
 			ItemStack.EMPTY, ItemStack.EMPTY }, ModItems.COAL_COKE.asStack(7), ItemStack.EMPTY, HeatLevel.SEARING, true);
 		scene.overlay().showText(90)
 			.attachKeyFrame()

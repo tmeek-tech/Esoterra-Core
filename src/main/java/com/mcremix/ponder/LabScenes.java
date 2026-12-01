@@ -177,7 +177,7 @@ public class LabScenes {
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.text("A hot tube over a fire does the Steel Furnace's catalyst jobs, up to Hot. Load the catalyst by hand: methanol over copper mesh becomes formaldehyde")
-			.pointAt(util.vector().blockSurface(tube, Direction.WEST))
+			.pointAt(util.vector().topOf(tube).add(0, -0.25, 0)) // the top of the glass, so the text clears the buttons
 			.placeNearTarget();
 		scene.idle(50);
 		scene.world().modifyBlockEntityNBT(util.select().position(tube), HotTubeBlockEntity.class, nbt -> {

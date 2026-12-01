@@ -32,13 +32,12 @@ public class RocketScenes {
 		scene.title("rocket", "Flying to the moon");
 		scene.configureBasePlate(0, 0, 7);
 		// a rocket 16 blocks tall on its pad: drawn small and low, so its nose and the notes on it stay on screen
-		scene.scaleSceneView(0.35f);
-		scene.setSceneOffsetY(-4);
+		scene.scaleSceneView(0.33f);
+		scene.setSceneOffsetY(-3);
 		Scenery.showPlate(scene, util, "rocket/intro");
 		scene.idle(5);
 
 		// each section's west face, half way along it, at the height of its foot
-		BlockPos pad = util.grid().at(2, 1, 3);
 		BlockPos engine = util.grid().at(2, 2, 3);
 		BlockPos kerosene = util.grid().at(2, 4, 3);
 		BlockPos oxygen = util.grid().at(2, 6, 3);
@@ -60,7 +59,7 @@ public class RocketScenes {
 		scene.overlay().showText(80)
 			.attachKeyFrame()
 			.text("Rockets stand on a Launch Pad: steel casing round andesite bars. Every other section goes down whole, three blocks across")
-			.pointAt(util.vector().blockSurface(pad, Direction.WEST))
+			.pointAt(util.vector().topOf(3, 1, 4)) // the pad's far side, so the note clears the buttons
 			.placeNearTarget();
 		scene.idle(90);
 
@@ -115,7 +114,7 @@ public class RocketScenes {
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.text("Pipe kerosene and liquid oxygen into the pad. Each goes up to its own tanks, lowest first")
-			.pointAt(util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.UP))
+			.pointAt(util.vector().topOf(1, 1, 4)) // the far pipe, so the note clears the buttons
 			.placeNearTarget();
 		scene.idle(100);
 
@@ -189,7 +188,6 @@ public class RocketScenes {
 
 		BlockPos decoupler = util.grid().at(2, 10, 3);
 		BlockPos hydrogen = util.grid().at(2, 13, 3);
-		BlockPos nose = util.grid().at(2, 19, 3);
 		Selection firstEngine = util.select().fromTo(2, 2, 2, 4, 3, 4);
 		Selection secondEngine = util.select().fromTo(2, 11, 2, 4, 12, 4);
 
@@ -242,11 +240,12 @@ public class RocketScenes {
 		heat(scene, firstEngine, 2);
 		scene.idle(45);
 
-		// run dry, it falls away for good, and the next engine lights
+		// run dry, it falls away for good, and the next engine lights; the upper stage stays in view, where it was
 		unlit(scene, firstEngine);
 		heat(scene, secondEngine, 0);
 		scene.world().moveSection(lower, new Vec3(0, -3, 0), 25);
-		scene.world().moveSection(upper, new Vec3(0, 3, 0), 25);
+		scene.effects().emitParticles(util.vector().of(3.5, 11.05 + 4, 3.5),
+			scene.effects().simpleParticleEmitter(ParticleTypes.FLAME, new Vec3(0, -0.25, 0)), 4, 30);
 		scene.idle(10);
 		scene.world().hideIndependentSection(lower, Direction.DOWN);
 		heat(scene, secondEngine, 1);
@@ -254,7 +253,7 @@ public class RocketScenes {
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("Run dry, it drops away for good and the next engine lights. What it sheds, the rest no longer lifts")
-			.pointAt(util.vector().blockSurface(nose, Direction.WEST).add(0, 7, 0))
+			.pointAt(util.vector().blockSurface(util.grid().at(2, 11, 3), Direction.WEST).add(0, 4, 0))
 			.placeNearTarget();
 		scene.idle(110);
 		heat(scene, secondEngine, 2);

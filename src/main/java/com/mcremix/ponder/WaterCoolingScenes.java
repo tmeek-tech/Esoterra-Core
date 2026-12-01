@@ -19,6 +19,7 @@ public class WaterCoolingScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("water_cooling", "Cooling with water and coolant");
 		scene.configureBasePlate(0, 0, 7);
+		scene.scaleSceneView(0.85f);
 		Scenery.showPlate(scene, util, "water_cooling/intro");
 		scene.idle(5);
 

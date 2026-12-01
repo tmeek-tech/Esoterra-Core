@@ -25,6 +25,7 @@ public class ColumnScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("steel_column", "Fractionating in a Steel Column");
 		scene.configureBasePlate(0, 0, 7);
+		scene.scaleSceneView(0.85f);
 		// drums of coal tar in the far corner
 		Scenery.showPlate(scene, util, "steel_column/intro");
 		scene.idle(5);

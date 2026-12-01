@@ -63,6 +63,15 @@ legacyForge {
                 programArgument '--quickPlayMultiplayer'
                 programArgument project.property('joinServer').toString()
             }
+            // ./gradlew runClient -PponderAudit=check,shots checks and shoots every Ponder scene once a world is joined
+            // (src/gametest/.../client/PonderAudit.java, never in the jar); results in run/ponder-audit
+            if (project.hasProperty('ponderAudit')) {
+                systemProperty 'mcremix.ponderAudit', project.property('ponderAudit').toString()
+                programArgument '--width'
+                programArgument '1280'
+                programArgument '--height'
+                programArgument '720'
+            }
         }
         server {
             server()

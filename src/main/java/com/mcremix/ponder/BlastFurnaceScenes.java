@@ -15,6 +15,7 @@ import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluidBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModOres;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
@@ -44,7 +45,9 @@ public class BlastFurnaceScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("blast_furnace", "Smelting pig iron in a Blast Furnace");
 		scene.configureBasePlate(0, 0, 9);
-		scene.scaleSceneView(0.6f);
+		// small and low, so its top, where the charge goes in and the gas flares, is clear of the title
+		scene.scaleSceneView(0.55f);
+		scene.setSceneOffsetY(-1.5f);
 		Scenery.showPlate(scene, util, "blast_furnace/intro");
 		scene.idle(5);
 
@@ -109,7 +112,7 @@ public class BlastFurnaceScenes {
 		scene.world().showSection(util.select().position(4, 7, 4), Direction.DOWN);
 		scene.idle(10);
 		Vec3 top = util.vector().topOf(util.grid().at(4, 6, 4));
-		scene.overlay().showControls(top, Pointing.DOWN, 25).withItem(new ItemStack(Items.RAW_IRON));
+		scene.overlay().showControls(top, Pointing.DOWN, 25).withItem(ModOres.HEMATITE.asStack());
 		scene.idle(30);
 		scene.overlay().showControls(top, Pointing.DOWN, 25).withItem(ModItems.COAL_COKE.asStack());
 		scene.idle(30);
@@ -198,6 +201,7 @@ public class BlastFurnaceScenes {
 		scene.title("hot_blast_stove", "Heating the blast in a Hot Blast Stove");
 		scene.configureBasePlate(0, 0, 9);
 		scene.scaleSceneView(0.6f);
+		scene.setSceneOffsetY(-0.5f);
 		Scenery.showPlate(scene, util, "blast_furnace/stove");
 		scene.idle(5);
 
@@ -241,7 +245,7 @@ public class BlastFurnaceScenes {
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("Hot blast doubles a furnace's pace on the same coke. A Hot Blast Stove makes it: a stone brick plinth with a steel pipe at one corner, five courses of steel casing above")
-			.pointAt(burner)
+			.pointAt(util.vector().of(0.8, 4, 6))
 			.placeNearTarget();
 		scene.idle(110);
 
@@ -313,6 +317,8 @@ public class BlastFurnaceScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("bessemer_converter", "Blowing steel in a Bessemer Converter");
 		scene.configureBasePlate(0, 0, 7);
+		scene.scaleSceneView(0.75f);
+		scene.setSceneOffsetY(-0.5f);
 		Scenery.showPlate(scene, util, "blast_furnace/converter");
 		scene.idle(5);
 

@@ -29,6 +29,7 @@ public class AirScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("liquefier", "Liquefying Air");
 		scene.configureBasePlate(0, 0, 7);
+		scene.scaleSceneView(0.85f);
 		Scenery.showPlate(scene, util, "liquefier/intro");
 		scene.idle(5);
 
@@ -95,7 +96,7 @@ public class AirScenes {
 		scene.overlay().showText(110)
 			.attachKeyFrame()
 			.text("The rest leaves the top as cold air. Pipe it back for another lap, or leave the top bare to vent it")
-			.pointAt(util.vector().blockSurface(util.grid().at(6, 3, 3), Direction.UP))
+			.pointAt(util.vector().blockSurface(util.grid().at(6, 3, 3), Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(120);
 		scene.overlay().showText(100)
@@ -106,7 +107,7 @@ public class AirScenes {
 		scene.overlay().showText(90)
 			.colored(PonderPalette.RED)
 			.text("The valve is aluminium: it never rusts, but it melts beside anything Hot")
-			.pointAt(util.vector().blockSurface(valve, Direction.UP))
+			.pointAt(util.vector().blockSurface(valve, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(100);
 		scene.markAsFinished();
