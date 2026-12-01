@@ -102,6 +102,8 @@ public class ModTags {
 		public static final TagKey<Item> POLYETHYLENE = tag("polyethylene");
 		/** What lights a Furnace or Steel Furnace by hand or from a deployer: flint and steel, a fire charge. */
 		public static final TagKey<Item> FURNACE_LIGHTERS = tag("furnace_lighters");
+		/** What a player rubs on a campfire or Furnace to light it, slowly, before flint and steel: sticks (0.85.0). */
+		public static final TagKey<Item> FIRE_STICKS = tag("fire_sticks");
 		/** Coal Coke and petroleum coke: what a blast furnace burns (0.53.0), and the cementation pack's carbon. */
 		public static final TagKey<Item> COKE = tag("coke");
 		/** What fluxes a blast furnace's ore, so its slag runs (0.53.0): limestone, calcite, chalk, quicklime. */
