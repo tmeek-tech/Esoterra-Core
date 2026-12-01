@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.function.Predicate;
 
 import com.mcremix.McRemix;
+import com.mcremix.config.RemixConfig;
 import com.mcremix.registry.ModRottedWood;
 import com.mcremix.village.RottedWood;
 import com.mcremix.village.RottedWood.Kind;
@@ -36,6 +37,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.ZombieVillager;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -408,12 +410,16 @@ public class RottedWoodTests {
 	}
 
 	/**
-	 * Inside a village's pieces, the zombies and husks that would spawn are zombie villagers, as many and as often;
-	 * skeletons and the rest come as ever, and so does everything outside it. A plains house is made a village's only
-	 * piece in the test's chunk, and the spawns there asked for as the natural spawner asks.
+	 * Inside a village's pieces, the zombies and husks that would spawn are zombie villagers, as likely but alone, while
+	 * the village has fewer than zombieVillagersPerRuin (3) about (0.86.0, Taran: "Abandoned villages spawn too many
+	 * zombie villagers"); with that many about its zombies come as plain zombies and no zombie villager spawns, not even
+	 * the biome's own, and once one of them is gone they are zombie villagers again. Skeletons and the rest come as
+	 * ever, and so does everything outside it. A plains house is made a village's only piece in the test's chunk, and
+	 * the spawns there asked for as the natural spawner asks. It all happens in one tick, so no other test's zombie
+	 * villagers come or go while it counts.
 	 */
 	@GameTest(template = GT.PLATFORM)
-	public static void zombiesInRuinsAreZombieVillagers(GameTestHelper h) {
+	public static void zombiesInRuinsAreAFewZombieVillagers(GameTestHelper h) {
 		ServerLevel level = h.getLevel();
 		BlockPos at = h.absolutePos(p(1, 2, 1));
 		Structure village = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
@@ -427,8 +433,10 @@ public class RottedWoodTests {
 		Map<Structure, StructureStart> starts = new HashMap<>(chunk.getAllStarts());
 		Map<Structure, LongSet> references = new HashMap<>();
 		chunk.getAllReferences().forEach((structure, refs) -> references.put(structure, new LongOpenHashSet(refs)));
-		chunk.setStartForStructure(village, new StructureStart(village, chunkPos, 0, new PiecesContainer(List.of(piece))));
+		StructureStart start = new StructureStart(village, chunkPos, 0, new PiecesContainer(List.of(piece)));
+		chunk.setStartForStructure(village, start);
 		chunk.addReferenceForStructure(village, chunkPos.toLong());
+		List<ZombieVillager> risen = new ArrayList<>();
 		try {
 			SpawnerData zombie = new SpawnerData(EntityType.ZOMBIE, 95, 4, 4), husk = new SpawnerData(EntityType.HUSK, 80, 4, 4);
 			SpawnerData skeleton = new SpawnerData(EntityType.SKELETON, 100, 4, 4);
@@ -436,33 +444,58 @@ public class RottedWoodTests {
 			WeightedRandomList<SpawnerData> biome = WeightedRandomList.create(zombie, husk, skeleton, zombieVillager);
 			BlockPos inside = at.offset(1, 1, 1), above = new BlockPos(at.getX(), box.maxY() + 4, at.getZ());
 			h.assertTrue(chunkPos.equals(new ChunkPos(inside)) && box.isInside(inside), "the test spot is off the house");
-			h.assertTrue(RuinSpawns.inRuin(level, inside) && !RuinSpawns.inRuin(level, above),
+			h.assertTrue(RuinSpawns.ruinAt(level, inside) == start && !RuinSpawns.inRuin(level, above),
 				"the house should be a ruin, the air over it not");
-			List<SpawnerData> ruin = ForgeEventFactory.getPotentialSpawns(level, MobCategory.MONSTER, inside, biome).unwrap();
-			List<SpawnerData> again = ForgeEventFactory.getPotentialSpawns(level, MobCategory.MONSTER, inside, biome).unwrap();
-			List<SpawnerData> outside = ForgeEventFactory.getPotentialSpawns(level, MobCategory.MONSTER, above, biome).unwrap();
+			int most = RemixConfig.get(RemixConfig.ZOMBIE_VILLAGERS_PER_RUIN), about = RuinSpawns.zombieVillagersAbout(level, start);
+			h.assertTrue(most == 3, "a ruin should have at most three zombie villagers about, not " + most);
+			h.assertTrue(about < most, "other tests' zombie villagers already fill the ruin: " + about);
+
+			List<SpawnerData> ruin = monsters(level, inside, biome);
+			List<SpawnerData> again = monsters(level, inside, biome);
+			List<SpawnerData> outside = monsters(level, above, biome);
 			List<SpawnerData> animals = ForgeEventFactory.getPotentialSpawns(level, MobCategory.CREATURE, inside, biome)
 				.unwrap();
 			String seen = "in the ruin " + describe(ruin) + ", over it " + describe(outside);
 			McRemix.LOGGER.info("[gametest] spawns {}", seen);
 			h.assertTrue(ruin.stream().noneMatch(d -> d.type == EntityType.ZOMBIE || d.type == EntityType.HUSK),
-				"no zombie or husk should spawn in a ruin: " + seen);
+				"no zombie or husk should spawn in a ruin with room for more zombie villagers: " + seen);
 			h.assertTrue(ruin.contains(skeleton) && ruin.contains(zombieVillager) && ruin.size() == 4,
 				"the rest of the monsters should spawn as ever: " + seen);
 			for (SpawnerData was : List.of(zombie, husk))
-				h.assertTrue(ruin.stream().anyMatch(d -> d.type == EntityType.ZOMBIE_VILLAGER
-					&& d.getWeight().asInt() == was.getWeight().asInt() && d.minCount == was.minCount
-					&& d.maxCount == was.maxCount),
-					"a " + EntityType.getKey(was.type) + " entry should become a zombie villager one as likely: " + seen);
+				h.assertTrue(ruin.stream().anyMatch(d -> d.type == EntityType.ZOMBIE_VILLAGER && d != zombieVillager
+					&& d.getWeight().asInt() == was.getWeight().asInt() && d.minCount == 1 && d.maxCount == 1),
+					"a " + EntityType.getKey(was.type) + " entry should become a zombie villager one as likely, coming "
+						+ "alone: " + seen);
 			h.assertTrue(again.containsAll(ruin), "the spawner checks a spawn against the list again, so the same entries "
 				+ "should come back: " + describe(again));
 			h.assertTrue(outside.equals(biome.unwrap()) && animals.equals(biome.unwrap()),
 				"outside a ruin, and for animals, spawns should be as ever: " + seen);
+
+			// the ruin's few up and about: its zombies come as plain zombies
+			for (int i = about; i < most; i++)
+				risen.add(h.spawn(EntityType.ZOMBIE_VILLAGER, p(3 + 2 * i, 2, 6)));
+			int full = RuinSpawns.zombieVillagersAbout(level, start);
+			List<SpawnerData> crowded = monsters(level, inside, biome);
+			h.assertTrue(full == most, "the ruin should count " + most + " zombie villagers about, not " + full);
+			h.assertTrue(crowded.equals(List.of(zombie, husk, skeleton)), "with " + most + " zombie villagers about, the "
+				+ "ruin's zombies should come as plain zombies and no zombie villager at all: " + describe(crowded));
+
+			// one of them gone: zombie villagers again, the same entries as before
+			risen.remove(0).discard();
+			List<SpawnerData> room = monsters(level, inside, biome);
+			h.assertTrue(RuinSpawns.zombieVillagersAbout(level, start) == most - 1 && room.containsAll(ruin)
+				&& room.size() == ruin.size(), "once one is gone, the ruin's zombies should be zombie villagers again: "
+					+ describe(room));
 		} finally {
+			risen.forEach(Entity::discard);
 			chunk.setAllStarts(starts);
 			chunk.setAllReferences(references);
 		}
 		h.succeed();
+	}
+
+	static List<SpawnerData> monsters(ServerLevel level, BlockPos pos, WeightedRandomList<SpawnerData> biome) {
+		return ForgeEventFactory.getPotentialSpawns(level, MobCategory.MONSTER, pos, biome).unwrap();
 	}
 
 	static String describe(List<SpawnerData> spawns) {

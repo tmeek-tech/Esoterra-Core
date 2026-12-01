@@ -27,6 +27,7 @@ public class RemixConfig {
 	public static final ForgeConfigSpec.BooleanValue DISABLE_VILLAGER_BREEDING;
 	public static final ForgeConfigSpec.BooleanValue RUINED_VILLAGES;
 	public static final ForgeConfigSpec.BooleanValue ZOMBIE_VILLAGERS_IN_RUINS;
+	public static final ForgeConfigSpec.IntValue ZOMBIE_VILLAGERS_PER_RUIN;
 	public static final ForgeConfigSpec.BooleanValue PIPE_STREAMS;
 	public static final ForgeConfigSpec.BooleanValue WATER_TINTS;
 
@@ -105,9 +106,12 @@ public class RemixConfig {
 				"broken windows, burnt-out torches, cold campfires, cobwebs and rotted wood. Only affects chunks generated while it",
 				"is on.")
 			.define("ruinedVillages", true);
-		ZOMBIE_VILLAGERS_IN_RUINS = b.comment("Every zombie and husk that spawns in a village (in the dark, so mostly at night) is a zombie villager",
-				"instead, of the village's kind.")
+		ZOMBIE_VILLAGERS_IN_RUINS = b.comment("A zombie or husk that would spawn in a village (in the dark, so mostly at night) is a zombie villager",
+				"instead, of the village's kind and alone, while the village has fewer than zombieVillagersPerRuin about.")
 			.define("zombieVillagersInRuins", true);
+		ZOMBIE_VILLAGERS_PER_RUIN = b.comment("The most zombie villagers a village has about at once, in it or near it. With that many about, its zombies",
+				"and husks come as plain ones and no zombie villager spawns in it, until one of them is gone.")
+			.defineInRange("zombieVillagersPerRuin", 3, 1, 64);
 		b.pop();
 
 		b.push("fluids");
