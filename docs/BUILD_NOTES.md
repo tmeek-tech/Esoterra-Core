@@ -8627,3 +8627,102 @@ crafting table, so it was darkened (0.88 of its cells' lightness to 0.71). Pictu
 Known gaps: every barrel's open top is the same shape, in its own wood's colours; a resource pack that redraws
 vanilla's chest, crafting table or barrel redraws only vanilla's (oak's chests and table, spruce's barrel), not the
 other woods'.
+
+## 115. Chemicals and dyes shaded as vanilla shades its items (0.76.0)
+
+Taran asked on 2026-11-30 at 23:02 UTC: "Can you improve the shading on textures for chemicals and dyes?" Measured
+against vanilla's sugar, gunpowder, redstone, glowstone dust, bone meal and dyes, the chemicals fell short three ways.
+The powders were flat mounds with no outline: a fifth to a third of vanilla's contrast (luma standard deviation over
+mean 0.05 to 0.29, vanilla's 0.30 to 0.57), and most of their rims nearly as light as their middles (rim over inner
+luma up to 0.95, vanilla's 0.40 to 0.61). The crystals, needles and granules were each outlined all round in one fixed
+colour, so a heap of them read as a honeycomb. And the outlines of the six crystal dyes and of the iron catalyst were
+all but black (plum's down to luma 3). The pale and mixed dyes, recoloured from vanilla's purple and brown dyes, kept
+their lightness offsets but lost the contrast: their outlines sat at 0.63 to 0.72 of their bodies' luma, vanilla's at
+0.44 to 0.54. Built on main at 0.71.2 (fd2095e7) and merged with 0.72.0 (8ad90ffa), 0.74.0 (main 6291218b) and the
+wood looks' 0.75.0 (765bb26a), which is the shared source.
+
+**One way of shading** (`tools/gen_chem_items.py`, new). Every chemical's item is drawn there in a few tones of its own
+colour, stepped in OKLab lightness (0.075 a tone; 0.1 on a crystal's flat faces), the shadows leaning cool and the
+lights warm, lit from the top left as vanilla's items are. A picture is built back to front from pieces, each shaded as
+the solid it is: a heap of powder as a cone at the angle of repose (its left flank lit, its right in shade, speckled
+with grains, now and then a glint or a clump), a crystal by its faces (its top lit, its left half lit, its right in
+shade), a needle along its length (the side facing the light lit, its top end catching it), a bead or a lump as a
+ball. A piece's lit edge steps a tone up and its shadowed edge a tone down, and where it lies over a piece behind it,
+that piece's edge is creased darker, so a heap reads as pieces lying on each other rather than cells. The outline
+round the whole takes the colour beside it, darkened as the ore items' are (section 99): to 0.45 of its lightness on the
+top and left, 0.36 on the bottom and right and 0.5 in a gap the pieces close round, never below OKLab lightness 0.20, so
+nothing goes near black; no inner pixel is shaded below 0.45 of the picture's mean.
+
+**The chemicals**, 31 of them, each keeping its colour: 14 powders (alumina, aluminium hydroxide, titanium dioxide, zinc
+oxide, soda ash, slaked lime, quicklime, chalk, salt, PVC resin, naphthalene, phenylglycine, kelp ash and phosphor; the
+white ones each with their own white, heap and grain so no two read alike, vanilla's heap shape with its rounded foot),
+six heaps of crystals (sulfur's double pyramids, aniline salt, saltpetre's rhombs, nitroaniline, now orange-yellow so it
+isn't sulfur, leuco malachite green and sodium nitrite's white to pale yellow chunks), five piles of needles
+(acetanilide, naphthol, nitroacetanilide, nitronaphthalene and naphthylamine, most lying one way with a few at a
+shallower slant, as crystals fall from a filter), four heaps of beads and grains (urea's prills, polyethylene pellets,
+sodamide and the iron catalyst, a dark steel grey now flecked with its alumina) and the two muds, red and foul. Their
+old drawing code went: `powder_texture`, `mud_ball_texture` and `pellets_texture` in `gen_assets.py`, the heap,
+outline, catalyst, urea and nitrite in `gen_air_art.py`, and the crystals, needles, granules and powder in
+`gen_dyes_art.py`. The callers now save `gen_chem_items.texture(name)`.
+
+**The dyes** (`gen_colours.dye_texture`). The six crystal dyes (plum, indigo, malachite green, maroon, teal and forest
+green) keep their heap of shards, now shaded as the crystals are, outlined in their own colour and their darkest
+bodies lifted to OKLab lightness 0.47, as vanilla draws its dark dyes lighter than the cloth. The earth dyes (ochre,
+sienna) and the mixed ones (lilac, periwinkle, mint, orchid, tan, coral, aqua, sage) keep vanilla's brown and purple
+dyes' drawings, as vanilla's mixed dyes share one; each pixel's lightness is now scaled from the drawing's mean
+rather than offset from it, raised to a power found for each colour so its outline is as dark beside its body as on
+vanilla's own (outlines at 0.48 to 0.54 of the body's luma).
+
+Not changed: the ore family (litharge, zinc calcine, copper matte), paraffin wax, the platinum gauze and zinc catalyst,
+rubber, polybutadiene, Bakelite, the PVC sheet, the fluids and buckets, and the coke, slag, rutile, bauxite, titanium
+sponge, briquettes and silicon, which another thread is drawing again. No Java changed.
+
+**Checked** with `tools/gen_assets.py` run twice (the second run changed nothing; against 0.71.2 it changes the 47
+textures and nothing else), measured against vanilla's items and side by side in an inventory at GUI scale,
+`tools/check_zfight.py` (no fights), the GameTests on the merged tree (718 of 718 plain, 725 of 725 with `-Pcompanions`
+and 718 of 718 with `-Pquests`, 174 quests), one review round (it tidied the module: its docstring names its callers,
+two unused arguments and a helper went) and in a dev client joined to a dev server driven over RCON: a double chest of
+the 47 items above vanilla's powders and dyes, each item showing its new picture. Pictures in
+`builds/screenshots/0.76.0`.
+
+## 116. Coke, slag, silicon and eight more ingredients drawn as the real things (0.77.0)
+
+Taran wrote on 2026-11-30 at 22:57 UTC, with a picture of eleven items: "Can you give all of these items unique, high
+quality textures that have good shading and look like what they are?", and a minute later "Those are mostly crafting
+ingredients." The eleven are coal coke, iron bloom, slag, petroleum coke, bauxite, titanium sponge, rutile briquette,
+rutile, quartz briquette, polysilicon and crude silicon, and every one was the same rough lump in its own colours
+(`gen_assets.lump_texture`). Only `tools/`, the README and 11 PNGs changed; no code.
+
+**The drawings** (`tools/gen_ingredient_items.py`). Each is sixteen rows of letters and a palette, as the ore items'
+(section 95) and the car's items are, lit from the top left and outlined by `gen_car_items.texture` (each outline pixel
+0.45 of the lightness beside it on the top and left, 0.36 on the bottom and right, 0.5 in a crevice, never below a
+luma of 22). Each is drawn as the thing looks in the hand, and no two share a shape:
+- Coal coke: a hard grey lump, pored all over, notched where it split; lighter than vanilla's coal, as coke is.
+- Iron bloom: knobs of spongy iron crusted with dark scale, glowing orange to yellow through every crack.
+- Slag: a run of bloomery slag frozen to green-black glass, a bubble or two and a fleck of rust in it.
+- Petroleum coke: a long dark chunk of needle coke, its grain running along it in silvery streaks.
+- Bauxite: an iron-red rock, its round pisoliths standing out, dark ones and pale.
+- Titanium sponge: grey metal granules sintered into a heap, as sodium leaves it.
+- Rutile briquette: a pillow of coke and pitch flecked with rutile's red sand.
+- Rutile: blood-red prisms grown together, a bright glint along their edges.
+- Quartz briquette: an ovoid of coke and pitch flecked with white quartz sand.
+- Polysilicon: a broken lump of a rod, one mirror-bright fracture face, the rest the rod's knobbly blue-grey skin.
+- Crude silicon: dull grey lumps stained rusty by their iron, a glint of crystal here and there.
+
+`lump_texture` is gone (nothing else used it). The coke, bloom, slag and bauxite in `gen_assets`, rutile and the
+sponge in `gen_titanium`, the rutile briquette in `gen_titanium_chain`, petroleum coke in `gen_oil` and the quartz
+briquette and both silicons in `gen_powergrid` call `gen_ingredient_items.texture`.
+
+Measured as Taran's texture rules ask (inside the outline, the darkest 2% of pixels as a share of the mean luma, then
+sd over mean): coal coke 0.48 and 0.29, iron bloom 0.45 and 0.50, slag 0.48 and 0.47, petroleum coke 0.45 and 0.50,
+bauxite 0.50 and 0.35, titanium sponge 0.42 and 0.40, rutile briquette 0.53 and 0.34, rutile 0.38 and 0.43, quartz
+briquette 0.43 and 0.53, polysilicon 0.52 and 0.39, crude silicon 0.39 and 0.26. Vanilla's raw iron is 0.48 and 0.33,
+raw copper 0.56 and 0.30, flint 0.53 and 0.47, charcoal 0.63 and 0.46, coal 0.68 and 0.23, netherite scrap 0.32 and
+0.35. The bloom's glow and the quartz briquette's white flecks are the highest contrast, on purpose.
+
+**Checked** with `tools/gen_assets.py` run on main at 0.74.0 and on the tree merged with 0.76.0 (against each it
+changed only these 11 PNGs, and a second run changed nothing), `tools/gen_quests.py` (174 quests, unchanged),
+`tools/check_zfight.py` (0 fights), the GameTests (718 of 718 plain, 725 of 725 with companions,
+718 of 718 with FTB Quests, merged with 0.76.0), and in a dev client: the eleven in a
+survival inventory beside vanilla's raw iron, coal, charcoal, flint, raw copper, netherite scrap and quartz and the
+mod's nine ore items, and in the hotbar. Pictures in `builds/screenshots/0.77.0`.

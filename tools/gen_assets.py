@@ -664,51 +664,6 @@ def grate_texture():
     return img
 
 
-def lump_texture(seed, dark, light, accent=None, accent_chance=0.0, glow_center=False):
-    """A rough lump for items like coke, blooms and slag."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    cx, cy = 7.5, 8.5
-    radius = [5.2 + rnd.uniform(-1.2, 1.2) for _ in range(16)]
-    import math
-    for y in range(16):
-        for x in range(16):
-            dx, dy = x - cx, y - cy
-            ang = int(((math.atan2(dy, dx) + math.pi) / (2 * math.pi)) * 16) % 16
-            r = math.hypot(dx, dy * 1.15)
-            if r > radius[ang]:
-                continue
-            t = 0.65 - (dy / 12.0) - (dx / 18.0) + rnd.uniform(-0.25, 0.25)
-            col = mix(dark, light, max(0.0, min(1.0, t)))
-            if r > radius[ang] - 1.0:
-                col = mix(col, (0, 0, 0), 0.35)
-            if accent and rnd.random() < accent_chance:
-                col = mix(col, accent, 0.8)
-            if glow_center and r < 2.6:
-                col = mix(col, (0xFF, 0xD0, 0x60), 0.6 - r / 6.0)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def powder_texture(seed, dark, base, light, clumps=0.0):
-    """A little heap of powder: a low mound lit from the upper left, its grains speckled, with an occasional clump."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    tops = [13 - 8 * max(0.0, 1 - ((x - 7.5) / 6.5) ** 2) ** 0.7 + rnd.uniform(-0.5, 0.5) for x in range(16)]
-    for x in range(16):
-        for y in range(16):
-            if y < tops[x] or y > 13 or tops[x] > 12.5:
-                continue
-            t = 0.75 - (x - 7.5) / 20 - (y - tops[x]) / 14 + rnd.uniform(-0.12, 0.12)
-            col = mix(dark, base, min(1.0, t * 1.6)) if t < 0.62 else mix(base, light, min(1.0, (t - 0.62) * 2.6))
-            if clumps and rnd.random() < clumps:
-                col = mix(col, dark, 0.45)
-            if y - tops[x] < 1 or y == 13 or x in (0, 15):
-                col = mix(col, dark, 0.6)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
 def metal_item_texture(shape, seed, outline, light, top, front, shadow, blisters=None):
     """An ingot (a bar seen from the front and above, its top face narrower), a nugget or a sheet (a plate lying
     tilted, with its front edge showing), shaded from a light upper left. blisters = (light, dark): bumps raised all
@@ -1285,22 +1240,18 @@ def gen_textures():
         save_png(connected_casing_texture(metal, 600 + TEXTURE_STAGES.index(metal)),
                  asset('textures', 'block', f'{metal}_casing_connected.png'))
 
-    save_png(lump_texture(21, (0x2C, 0x2C, 0x30), (0x8A, 0x8C, 0x92), accent=(0x18, 0x18, 0x1A), accent_chance=0.25),
-             asset('textures', 'item', 'coal_coke.png'))
-    save_png(lump_texture(22, (0x6A, 0x30, 0x18), (0xF0, 0x86, 0x3A), accent=(0x40, 0x36, 0x30), accent_chance=0.2,
-                          glow_center=True), asset('textures', 'item', 'iron_bloom.png'))
-    save_png(lump_texture(23, (0x1E, 0x26, 0x24), (0x6E, 0x80, 0x76), accent=(0x9C, 0xB4, 0x5A), accent_chance=0.08),
-             asset('textures', 'item', 'slag.png'))
+    # coke, the bloom, its slag and bauxite are drawn pixel by pixel (gen_ingredient_items)
+    import gen_ingredient_items
+    for name in ('coal_coke', 'iron_bloom', 'slag'):
+        save_png(gen_ingredient_items.texture(name), asset('textures', 'item', name + '.png'))
     for shape in ('ingot', 'nugget', 'sheet'):
         save_png(create_item_texture(shape, STEEL_SHADES), asset('textures', 'item', f'steel_{shape}.png'))
         save_png(create_item_texture(shape, ALUMINIUM_SHADES), asset('textures', 'item', f'aluminium_{shape}.png'))
     save_png(create_item_texture('sheet', BLACK_BAKELITE_SHADES), asset('textures', 'item', 'bakelite.png'))
-    save_png(lump_texture(1245, (0x5A, 0x22, 0x12), (0xC4, 0x6A, 0x3C), accent=(0xE8, 0xC8, 0x9C), accent_chance=0.1),
-             asset('textures', 'item', 'bauxite.png'))
-    save_png(powder_texture(1246, (0x8C, 0x94, 0xA0), (0xD4, 0xD8, 0xDE), (0xFA, 0xFC, 0xFF), clumps=0.12),
-             asset('textures', 'item', 'aluminium_hydroxide.png'))
-    save_png(powder_texture(1247, (0xA8, 0xA8, 0xB0), (0xEC, 0xEC, 0xEE), (0xFF, 0xFF, 0xFF)),
-             asset('textures', 'item', 'alumina.png'))
+    save_png(gen_ingredient_items.texture('bauxite'), asset('textures', 'item', 'bauxite.png'))
+    import gen_chem_items  # the powders, crystals and grains, shaded as vanilla's items are
+    for name in ('aluminium_hydroxide', 'alumina'):
+        save_png(gen_chem_items.texture(name), asset('textures', 'item', name + '.png'))
     save_png(create_item_texture('ingot', BLISTER_STEEL_SHADES, 27, blisters=True),
              asset('textures', 'item', 'blister_steel.png'))
     save_png(cementation_pack_texture(), asset('textures', 'item', 'cementation_pack.png'))
@@ -4577,33 +4528,6 @@ def tinted_templates():
     }
 
 
-def mud_ball_texture(seed, dark, base, light, shine):
-    """A ball of wet mud: a soft blob sagging a little below its middle, lit from the upper left, with a glossy wet
-    highlight."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    cx, cy = 7.5, 8.0
-    radius = [5.6 + rnd.uniform(-0.5, 0.5) for _ in range(12)]
-    for y in range(16):
-        for x in range(16):
-            dx, dy = x - cx, y - cy
-            r = math.hypot(dx / (1.0 + max(0.0, dy) * 0.04), dy * 1.1)
-            a = int(((math.atan2(dy, dx) + math.pi) / (2 * math.pi)) * 12) % 12
-            if r > radius[a]:
-                continue
-            t = 0.62 - dy / 11.0 - dx / 16.0 + rnd.uniform(-0.07, 0.07)
-            col = (mix(dark, base, max(0.0, min(1.0, t * 1.6))) if t < 0.62
-                   else mix(base, light, min(1.0, (t - 0.62) * 2.2)))
-            if r > radius[a] - 1.0:
-                col = mix(col, dark, 0.5)
-            img.putpixel((x, y), col + (255,))
-    for (x, y), k in (((5, 5), 0.9), ((6, 5), 0.6), ((5, 6), 0.6), ((4, 6), 0.3)):
-        px = img.getpixel((x, y))
-        if px[3]:
-            img.putpixel((x, y), mix(px[:3], shine, k) + (255,))
-    return img
-
-
 def stairs_states(model):
     """Vanilla's stairs blockstate, for the models `model`, `model`_inner and `model`_outer."""
     variants = {}
@@ -4642,8 +4566,8 @@ def wall_states(model):
 def gen_red_mud_bricks():
     """Red mud, left over from dissolving bauxite, fired into bricks: a block of its own, with stairs, slab and wall
     made as vanilla's bricks' are, and drawn as vanilla's mud bricks in red."""
-    save_png(mud_ball_texture(1281, (0x3C, 0x14, 0x0C), (0x86, 0x32, 0x1C), (0xBC, 0x58, 0x36), (0xF0, 0xB0, 0x90)),
-             asset('textures', 'item', 'red_mud.png'))
+    import gen_chem_items
+    save_png(gen_chem_items.texture('red_mud'), asset('textures', 'item', 'red_mud.png'))
     # the brick is vanilla's in the block's colour (0.52.2: Taran marked the old one, an ingot's shape)
     import gen_colours
     save_png(gen_colours.restyle(gen_colours.texture('minecraft:item/brick'), RED_MUD_BRICK),
@@ -6337,30 +6261,6 @@ def outline(img, colour):
                 img.putpixel((x, y), colour + (255,))
 
 
-def pellets_texture(seed):
-    """A little heap of plastic pellets: rounded beads, each lit on its upper left with a waxy sheen and outlined, the
-    ones in front lying over those behind."""
-    edge, dark, base, light, alpha = POLYETHYLENE
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    # back to front, so the ones in front lie over the ones behind
-    for cx, cy in [(5, 5), (10.5, 5.5), (3.5, 9.5), (8, 9), (12.5, 10), (6.5, 12.5), (10.5, 13)]:
-        cx, cy = cx + rnd.uniform(-0.3, 0.3), cy + rnd.uniform(-0.3, 0.3)
-        rx, ry = rnd.uniform(2.1, 2.5), rnd.uniform(1.7, 2.0)
-        bead = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-        for y in range(16):
-            for x in range(16):
-                dx, dy = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry
-                if dx * dx + dy * dy > 1:
-                    continue
-                t = 0.5 - dx * 0.35 - dy * 0.4
-                col = mix(base, light, min(1.0, (t - 0.6) * 4)) if t > 0.6 else mix(dark, base, min(1.0, t / 0.6 + 0.15))
-                bead.putpixel((x, y), col + (alpha,))
-        outline(bead, edge)
-        img.alpha_composite(bead)
-    return img
-
-
 def bushing_texture(seed):
     """A plastic bushing: a short thick sleeve seen from above and in front, its hole showing the shadowed inside, its
     rim lit with a waxy sheen and its side shading off to the right."""
@@ -6442,7 +6342,8 @@ def pvc_pipe_item_texture(seed):
 
 def gen_plastics():
     """Stage 4's chemistry, from sugar to polyethylene and PVC."""
-    save_png(pellets_texture(1300), asset('textures', 'item', 'polyethylene_pellets.png'))
+    import gen_chem_items
+    save_png(gen_chem_items.texture('polyethylene_pellets'), asset('textures', 'item', 'polyethylene_pellets.png'))
     save_png(bushing_texture(1301), asset('textures', 'item', 'polyethylene_bushing.png'))
     for name in ('polyethylene_pellets', 'polyethylene_bushing'):
         write_json(asset('models', 'item', name + '.json'),
@@ -6462,8 +6363,7 @@ def gen_plastics():
         'ingredients': [item('minecraft:sugar'), item('minecraft:sugar'), {'fluid': 'minecraft:water', 'amount': 1000}],
         'results': [{'fluid': 'mcremix:wash', 'amount': 1000}, {'fluid': 'mcremix:carbon_dioxide', 'amount': 50}]})
     # PVC: resin pressed into sheets, sheets made into pipes that lie flat on block faces
-    edge, dark, base, light = PVC
-    save_png(powder_texture(1302, dark, base, light), asset('textures', 'item', 'pvc_resin.png'))
+    save_png(gen_chem_items.texture('pvc_resin'), asset('textures', 'item', 'pvc_resin.png'))
     save_png(create_item_texture('sheet', PVC_SHADES), asset('textures', 'item', 'pvc_sheet.png'))
     save_png(pvc_pipe_item_texture(1304), asset('textures', 'item', 'pvc_pipe.png'))
     save_png(pvc_block_texture(1305), asset('textures', 'block', 'pvc_pipe.png'))
@@ -7993,14 +7893,12 @@ def gen_titanium():
         save_png(create_item_texture(shape, TITANIUM_SHADES), asset('textures', 'item', f'titanium_{shape}.png'))
     # rutile: red-black crystals, glinting; salt: a heap of clear grains; the sponge: grey and full of holes; burnt
     # titanium: the whitest powder there is
-    save_png(lump_texture(1284, (0x36, 0x12, 0x0C), (0xB4, 0x52, 0x2C), accent=(0xF2, 0xB4, 0x74), accent_chance=0.12),
-             asset('textures', 'item', 'rutile.png'))
-    save_png(powder_texture(1285, (0x96, 0x9E, 0xA8), (0xDA, 0xE0, 0xE6), (0xFC, 0xFE, 0xFF), clumps=0.3),
-             asset('textures', 'item', 'salt.png'))
-    save_png(lump_texture(1286, (0x3A, 0x38, 0x38), (0xA2, 0x9E, 0x9A), accent=(0x1A, 0x18, 0x18), accent_chance=0.3),
-             asset('textures', 'item', 'titanium_sponge.png'))
-    save_png(powder_texture(1287, (0xD0, 0xD0, 0xD2), (0xF6, 0xF6, 0xF6), (0xFF, 0xFF, 0xFF)),
-             asset('textures', 'item', 'titanium_dioxide.png'))
+    import gen_ingredient_items
+    save_png(gen_ingredient_items.texture('rutile'), asset('textures', 'item', 'rutile.png'))
+    import gen_chem_items
+    save_png(gen_chem_items.texture('salt'), asset('textures', 'item', 'salt.png'))
+    save_png(gen_ingredient_items.texture('titanium_sponge'), asset('textures', 'item', 'titanium_sponge.png'))
+    save_png(gen_chem_items.texture('titanium_dioxide'), asset('textures', 'item', 'titanium_dioxide.png'))
     for name in ('titanium_ingot', 'titanium_nugget', 'titanium_sheet', 'rutile', 'salt', 'titanium_sponge',
                  'titanium_dioxide'):
         write_json(asset('models', 'item', name + '.json'),
@@ -8169,8 +8067,8 @@ def gen_titanium_chain():
     """Stage 5's chain: salt boiled from salt water, melted and split into sodium and chlorine; rutile pressed into
     briquettes with coke, which chlorine turns into titanium tetrachloride in a Steel Furnace; sodium stirred into it in
     a vat, leaving titanium sponge and salt; and the Arc Furnace, which melts the sponge into ingots."""
-    save_png(lump_texture(1296, (0x14, 0x12, 0x12), (0x5A, 0x50, 0x4C), accent=(0xB4, 0x52, 0x2C), accent_chance=0.18),
-             asset('textures', 'item', 'rutile_briquette.png'))
+    import gen_ingredient_items
+    save_png(gen_ingredient_items.texture('rutile_briquette'), asset('textures', 'item', 'rutile_briquette.png'))
     write_json(asset('models', 'item', 'rutile_briquette.json'),
                {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'mcremix:item/rutile_briquette'}})
 
@@ -9317,15 +9215,8 @@ def gen_ponder_pause():
 
 LAB_PIECES = ['round_flask', 'glass_column', 'still_head', 'coil_condenser', 'cow_receiver', 'hot_tube',
               'settling_flask', 'separating_funnel']
-# the new powders and flakes: dark, base, light
-LAB_POWDERS = {
-    'naphthalene': ((0xB8, 0xBC, 0xC0), (0xEC, 0xEE, 0xF0), (0xFF, 0xFF, 0xFF)),
-    'kelp_ash': ((0x30, 0x34, 0x2C), (0x5C, 0x62, 0x56), (0x90, 0x96, 0x88)),
-    'soda_ash': ((0xC8, 0xC8, 0xC4), (0xF0, 0xF0, 0xEC), (0xFF, 0xFF, 0xFF)),
-    'quicklime': ((0xC0, 0xBC, 0xB0), (0xEC, 0xE8, 0xDC), (0xFF, 0xFE, 0xF8)),
-    'slaked_lime': ((0xC4, 0xC4, 0xC0), (0xF4, 0xF4, 0xF0), (0xFF, 0xFF, 0xFF)),
-    'chalk': ((0xC8, 0xC0, 0xAC), (0xEE, 0xE8, 0xD8), (0xFF, 0xFC, 0xF0)),
-}
+# the new powders and flakes, drawn in gen_chem_items
+LAB_POWDERS = ('naphthalene', 'kelp_ash', 'soda_ash', 'quicklime', 'slaked_lime', 'chalk')
 
 
 def lab_glass_texture(seed, cracked=False):
@@ -9869,9 +9760,9 @@ def gen_glass_lab():
     save_png(lab_coil_texture(), asset('textures', 'block', 'lab_coil.png'))
     save_png(thermometer_texture(), asset('textures', 'block', 'thermometer.png'))
     save_png(copper_mesh_texture(), asset('textures', 'item', 'copper_mesh.png'))
-    for n, (name, (dark, base, light)) in enumerate(LAB_POWDERS.items()):
-        save_png(powder_texture(1710 + n, dark, base, light, clumps=0.08 if name in ('quicklime', 'chalk') else 0.0),
-                 asset('textures', 'item', name + '.png'))
+    import gen_chem_items
+    for name in LAB_POWDERS:
+        save_png(gen_chem_items.texture(name), asset('textures', 'item', name + '.png'))
     for name in ['copper_mesh'] + list(LAB_POWDERS):
         write_json(asset('models', 'item', name + '.json'),
                    {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})

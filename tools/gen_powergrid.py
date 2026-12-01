@@ -71,19 +71,17 @@ def wafer_texture(seed):
 
 
 def textures():
-    # zinc oxide: a white powder with a faint lavender shadow, zinc's colour; phosphor: willemite's pale green
-    G.save_png(G.powder_texture(4801, (0x9A, 0x9A, 0xB0), (0xE2, 0xE2, 0xEC), (0xFF, 0xFF, 0xFF), clumps=0.2),
-               G.asset('textures', 'item', 'zinc_oxide.png'))
-    G.save_png(G.powder_texture(4802, (0x5E, 0x8E, 0x4E), (0xB4, 0xE6, 0x96), (0xEE, 0xFF, 0xDC), clumps=0.1),
-               G.asset('textures', 'item', 'phosphor.png'))
-    # the briquette: black coke flecked with white quartz, as the rutile briquette is with rutile's red
-    G.save_png(G.lump_texture(4803, (0x14, 0x12, 0x12), (0x5A, 0x56, 0x54), accent=(0xEE, 0xE8, 0xE0),
-                              accent_chance=0.18), G.asset('textures', 'item', 'quartz_briquette.png'))
-    # crude silicon: dull blue-grey metal lumps; polysilicon: brighter, its crystals glinting
-    G.save_png(G.lump_texture(4804, (0x26, 0x29, 0x32), (0x8C, 0x94, 0xA6), accent=(0x4A, 0x3A, 0x30),
-                              accent_chance=0.1), G.asset('textures', 'item', 'crude_silicon.png'))
-    G.save_png(G.lump_texture(4805, (0x40, 0x46, 0x54), (0xC4, 0xCC, 0xD8), accent=(0xF4, 0xF8, 0xFF),
-                              accent_chance=0.16), G.asset('textures', 'item', 'polysilicon.png'))
+    # zinc oxide: a white powder with a faint lavender shadow, zinc's colour; phosphor: willemite's pale green (both
+    # drawn in gen_chem_items)
+    import gen_chem_items
+    for name in ('zinc_oxide', 'phosphor'):
+        G.save_png(gen_chem_items.texture(name), G.asset('textures', 'item', name + '.png'))
+    # the briquette: an ovoid of coke flecked with white quartz, as the rutile briquette's pillow is with rutile's
+    # red; crude silicon: dull lumps stained by their iron; polysilicon: a lump of rod with one mirror face (all
+    # drawn pixel by pixel in gen_ingredient_items)
+    import gen_ingredient_items
+    for name in ('quartz_briquette', 'crude_silicon', 'polysilicon'):
+        G.save_png(gen_ingredient_items.texture(name), G.asset('textures', 'item', name + '.png'))
     G.save_png(G.create_item_texture('ingot', SILICON_SHADES), G.asset('textures', 'item', 'silicon_ingot.png'))
     G.save_png(wafer_texture(4806), G.asset('textures', 'item', 'silicon_wafer.png'))
     for name in ITEMS:

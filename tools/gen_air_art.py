@@ -692,15 +692,6 @@ PLATINUM_SHADES = [(0x46, 0x44, 0x42), (0x5E, 0x5B, 0x59), (0x7A, 0x77, 0x75), (
                    (0xCD, 0xCC, 0xCB), (0xE2, 0xE2, 0xE2), (0xF3, 0xF3, 0xF4), (0xFF, 0xFF, 0xFF)]
 
 
-def outline(img, colour):
-    """A dark rim round everything drawn, as items are drawn."""
-    shape = {(x, y) for y in range(16) for x in range(16) if img.getpixel((x, y))[3]}
-    for y in range(16):
-        for x in range(16):
-            if (x, y) not in shape and any((x + dx, y + dy) in shape for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                img.putpixel((x, y), colour + (255,))
-
-
 def platinum_gauze():
     """
     Platinum wire woven into a fine square of gauze, finer than the copper mesh: a wire every other pixel, each
@@ -726,124 +717,13 @@ def platinum_gauze():
     return img
 
 
-def heap(seed, pieces, draw):
-    """A little heap, drawn back to front so the pieces in front lie over those behind, each outlined by `draw`."""
-    rng = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for cx, cy, size in pieces:
-        piece = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-        draw(piece, cx + rng.uniform(-0.25, 0.25), cy + rng.uniform(-0.25, 0.25), size, rng)
-        img.alpha_composite(piece)
-    return img
-
-
-def iron_catalyst():
-    """
-    Fused magnetite: a little heap of dark grey-black granules, rough and uneven, each lit on its upper left with a
-    steely glint and outlined black, flecked here and there with the white of the alumina in it.
-    """
-    edge, dark, base, light, glint = (0x0C, 0x0C, 0x0E), (0x1E, 0x1E, 0x23), (0x36, 0x37, 0x3D), (0x5E, 0x60, 0x6A), \
-        (0x9C, 0xA0, 0xAC)
-    specks = ((0xF2, 0xF0, 0xEA), (0xC8, 0xC6, 0xC0))
-
-    def granule(img, cx, cy, size, rng):
-        lumps = [size * rng.uniform(0.8, 1.15) for _ in range(8)]
-        inside = []
-        for y in range(16):
-            for x in range(16):
-                dx, dy = x + 0.5 - cx, y + 0.5 - cy
-                ang = int((math.atan2(dy, dx) + math.pi) / (2 * math.pi) * 8) % 8
-                if math.hypot(dx, dy * 1.15) > lumps[ang]:
-                    continue
-                t = 0.5 - dx / size * 0.35 - dy / size * 0.4 + rng.uniform(-0.1, 0.1)
-                col = mix(base, light, (t - 0.65) * 3) if t > 0.65 else mix(dark, base, t / 0.65)
-                img.putpixel((x, y), col + (255,))
-                inside.append((x, y, dx + dy))
-        x, y, _ = min(inside, key=lambda p: p[2])
-        img.putpixel((x + 1, y + 1) if img.getpixel((x + 1, y + 1))[3] else (x, y), glint + (255,))
-        # the alumina: on about half the granules, a white fleck away from the glint
-        clear = [p for p in inside if abs(p[0] - x) + abs(p[1] - y) > 2 and -1.5 < p[2] < 1.5]
-        if clear and rng.random() < 0.55:
-            sx, sy, _ = rng.choice(clear)
-            img.putpixel((sx, sy), rng.choice(specks) + (255,))
-        outline(img, edge)
-
-    return heap(4771, [(5, 5.5, 2.4), (10.5, 5, 2.2), (3.5, 9.5, 2.3), (8, 9, 2.6), (12.5, 9.5, 2.2), (6, 12.5, 2.4),
-                       (10.5, 12.5, 2.3)], granule)
-
-
-def urea():
-    """
-    A little heap of urea prills: tiny round beads, a faint off-white, packed in rows, each lit on its upper left and
-    shadowed on its lower right, the gaps between them in shade and the heap outlined.
-    """
-    light, base, shade, gap, edge = (0xFF, 0xFF, 0xFC), (0xF0, 0xEE, 0xE6), (0xD2, 0xCE, 0xC2), (0xB4, 0xAF, 0xA2), \
-        (0x76, 0x72, 0x68)
-    rows = [(5, (7, 10)), (7, (5, 8, 11)), (9, (4, 7, 10, 13)), (11, (2, 5, 8, 11, 14)), (13, (4, 7, 10, 13))]
-    rng = random.Random(4772)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    beads = {}
-    for cy, xs in rows:
-        for cx in xs:
-            if cy == 13 and rng.random() < 0.3:
-                continue
-            for dx, dy in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)):
-                beads[cx + dx, cy + dy] = (cx, cy, dx - dy)
-    for (x, y), (cx, cy, t) in beads.items():
-        # a bead's top and left catch the light, its right and bottom are in shade; now and then one glints
-        col = light if t < 0 else base if t == 0 else shade
-        if t == 0 and rng.random() < 0.2:
-            col = light
-        img.putpixel((x, y), col + (255,))
-    for y in range(16):
-        for x in range(16):
-            if (x, y) in beads:
-                continue
-            near = {beads[n][:2] for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if n in beads}
-            if len(near) > 1:
-                img.putpixel((x, y), gap + (255,))
-    outline(img, edge)
-    return img
-
-
-def sodium_nitrite():
-    """
-    A little heap of sodium nitrite crystals, white to pale yellow: each a short prism seen from above and in front,
-    its top face lit, its left face in light shade and its right in deeper, outlined.
-    """
-    white = [(0xFF, 0xFF, 0xFA), (0xEE, 0xEC, 0xDC), (0xD2, 0xCE, 0xB4)]
-    yellow = [(0xFC, 0xF6, 0xD0), (0xEE, 0xE0, 0xA0), (0xD0, 0xBC, 0x70)]
-    edge = (0x7C, 0x70, 0x48)
-
-    def crystal(img, cx, cy, w, rng):
-        tint = rng.uniform(0.0, 0.8)
-        pal = [mix(a, b, tint) for a, b in zip(white, yellow)]
-        h = w * rng.uniform(0.7, 1.1)
-        for y in range(16):
-            for x in range(16):
-                dx, dy = x + 0.5 - cx, y + 0.5 - (cy - h / 2)
-                if abs(dx) > w:
-                    continue
-                slope = (w - abs(dx)) / 2
-                if -slope <= dy <= slope:
-                    col = pal[0]  # the top, a flattened lozenge
-                elif slope < dy <= h + slope:
-                    col = pal[1] if dx < 0 else pal[2]
-                else:
-                    continue
-                img.putpixel((x, y), col + (255,))
-        outline(img, edge)
-
-    return heap(4773, [(5.5, 6, 2.5), (10.5, 5.5, 2.5), (3.5, 10, 2.5), (8, 9.5, 3), (12.5, 10, 2.5),
-                       (6, 12.5, 2.5), (10.5, 12.5, 2.5)], crystal)
-
-
 def items():
+    import gen_chem_items  # the catalyst's granules, urea's prills and the nitrite's crystals
     textures = {'platinum_nugget': G.create_item_texture('nugget', PLATINUM_SHADES),
                 'platinum_gauze': platinum_gauze(),
-                'iron_catalyst': iron_catalyst(),
-                'urea': urea(),
-                'sodium_nitrite': sodium_nitrite()}
+                'iron_catalyst': gen_chem_items.texture('iron_catalyst'),
+                'urea': gen_chem_items.texture('urea'),
+                'sodium_nitrite': gen_chem_items.texture('sodium_nitrite')}
     for name, img in textures.items():
         G.save_png(img, G.asset('textures', 'item', name + '.png'))
         item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
