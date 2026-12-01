@@ -8938,3 +8938,50 @@ GameTests (721 of 721 plain, 728 of 728 with companions, 721 of 721 with FTB Que
 0.81.0) and in a dev client on a dev server: a
 pool of each metal and of sodium, windowed steel tanks of every metal one holds, a crucible of each, each in a bucket and
 in both molds, and four poured off a ledge. Pictures in `builds/screenshots/molten-metals-*.png`.
+
+## 120. Cuter cherry chests, tables and barrels (0.83.0)
+
+Taran wrote on 2026-12-01 at 00:18 UTC, of 0.75.0's wood looks (section 114): "Can you make the cherry ones cuter?" Read
+as: cherry's chest, trapped chest, crafting table and barrel, and only cherry's, keep their wood and boards but lose the
+black iron of 0.75.0's tansu, which read as stern, for the cute vanilla's own cherry set has: soft colours, hearts and
+blossoms. Only `Cherry` in `tools/gen_wood_looks.py` and the eleven textures it draws changed; no Java. Built on main at
+0.76.0 (f251778b) and merged with 0.78.0 (c983b65e, which includes 0.77.0), the off-roader's 0.81.0 (71c943ac)
+and molten metals' 0.82.0 (main 2d4d6f00), which is the shared source. Claimed as 0.80.0; 0.81.0 and 0.82.0 landed
+first.
+
+**The chest.** Its frame is a step softer than the other woods' (tones -3 and -5 round its sides, -3 and -4 round its
+top and bottom), with cream nail heads near each side's corners, in the cream of vanilla's cherry trapdoor's nails
+(`CREAM`). On the front hangs a gold heart, eight pixels wide and seven tall, its dip at the top where the latch drops
+into it, drawn to read from across a room (`Cherry.outlined`): its rim a tone or two darker all round (less on its top
+and left), lit just inside that rim, with a glint on its left lobe; the latch is gold too. A trapped chest's heart is rose
+red (`ROSE_RED`) instead of the tripwire-red ring the other woods have. A heart is carved into each end (`Cherry.carve`:
+smoothed wood three to five tones down, its top and left walls in shadow, its bottom and right lit). On the lid lie pink
+petals' blossoms, drawn as vanilla's pink petals draws its flowers (seven, five and three pixels across, the petals lit
+and their hearts deeper pink), each with a soft shadow below and to its right: a big and a small one and a petal on a
+single chest; a big, a middle and a small one and a petal across a double.
+
+**The table.** The same soft frame, cream nails at the top's corners and under the worktop, a middle blossom over the
+top's back right corner and a small one at its front left, the grid a tone lighter than 0.75.0's, a small heart carved
+where the post meets the worktop, and the shears, trowel and brush hung up with pink handles (`PINK_HANDLE`).
+
+**The barrel.** Cream-painted hoops instead of black iron, a heart carved between them on each side, and a big blossom
+on its head. Its open top and bottom are as they were.
+
+**Measured** as texture-style asks (the darkest 2% of pixels over mean luma, and sd over mean luma; a single chest's
+front, top and end, the table's three faces, the barrel's side and head): chest 0.59 and 0.19, table 0.70 and 0.20,
+barrel 0.75 and 0.14, softer than vanilla's (0.41 and 0.35, 0.14 and 0.54, 0.37 and 0.25) and than 0.75.0's cherry
+(0.37 and 0.33, 0.35 and 0.28, 0.34 and 0.26). `BLACK_IRON`, which only cherry used, is gone.
+
+**Checked** with `tools/gen_assets.py` (against main it changes the eleven cherry textures and nothing else; a second
+run changes nothing), the GameTests on the tree merged with 0.82.0 (721 of 721 plain, 728 of 728 with `-Pcompanions` and
+721 of 721 with `-Pquests`, 174 quests; no test changed), one review round (it fixed a docstring) and in a dev client
+joined to a dev server driven over RCON: the whole cherry set on grass with pink petals in front of a cherry hedge (a
+chest, a trapped chest, a double chest, the table, and barrels standing shut, lying on their side and open), close up
+and face on, and the items in the hotbar and the hand. In game the first heart, six rows tall with only a lit and shaded
+edge, read as a gold bow tie under the latch from a few blocks away; it was made a row taller, moved a row down so the
+latch hangs only into its dip, and given its darker rim, after which both hearts read as hearts. Pictures in
+`builds/screenshots/0.83.0`.
+
+**Known gaps** (not to fix unless asked): a barrel lying on its side turns its carved hearts with it, as vanilla turns a
+barrel's side; the lid's underside and the inside are 0.75.0's but for their frame, a tone lighter, and were not looked
+at again in game.

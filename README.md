@@ -521,8 +521,9 @@ oak ones, and every wood but spruce, whose is vanilla's, its own **barrel**. Eig
 four its table, six with two of its slabs its barrel, and its chest with a tripwire hook its trapped chest; planks of
 vanilla's wood, of two woods or of another mod make vanilla's. Each wood has a look of its own, drawn as it would be
 built where it grows: a spruce sea chest strapped in iron, birch trimmed in its bark, vine-grown jungle, acacia with
-grey bark posts and copper, dark oak with silver, mangrove laid clinker with rope, a cherry tansu in black iron, woven
-bamboo, gold-bound crimson and warped in blackstone with glowing studs, each table hung with its wood's own tools. They
+grey bark posts and copper, dark oak with silver, mangrove laid clinker with rope, a cute cherry chest with a gold
+heart lock and fallen blossoms, woven bamboo, gold-bound crimson and warped in blackstone with glowing studs, each
+table hung with its wood's own tools. They
 sound and show on maps as their planks do, and work as vanilla's do: chests join into a double chest only with their
 own wood, hoppers, funnels and Create's contraptions use them, trapped ones give a signal while open, a donkey, mule or
 llama wears a chest, cats sit on them, a barrel is a fisherman's workplace, and crimson and warped ones never burn.
