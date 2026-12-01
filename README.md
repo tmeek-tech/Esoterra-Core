@@ -22,6 +22,10 @@ too, a strike each push). Three flakes and a stick make the hatchet right in the
 did, iron ore included (every real ore but gold quartz), as fast as iron, but lasts 65 uses, half of stone's. Chests, mobs and toolsmiths that would
 hand out a wooden or stone tool hand out the flint one.
 
+**Fire from sticks.** A campfire is two sticks on two logs, made right in the inventory grid with no coal, and it goes
+down unlit. Hold use on it with a stick: it smokes, and after three seconds of rubbing it catches and the stick is used
+up. A stick lights a Furnace's fuel the same way, so the first fires need no flint and steel, which takes iron.
+
 **Bread from the mill.** Bread and cake no longer craft from wheat, and cookies take flour. Wheat goes through
 Create's Millstone into flour, flour and water make dough (a water bottle does, and is given back, so the first
 bread needs no iron), and dough bakes on a campfire or in fan smoke. Create's cake takes dough.
@@ -54,12 +58,13 @@ from them: no nuggets, crushed ore, quartz, red sand or bone meal.
 **Heat and the Furnace.** Vanilla's furnace (now the **Cold Furnace**), smoker and blast furnace have gone cold. The
 **Furnace** takes their place: crafted exactly like vanilla's, from eight cobblestone, and in vanilla's furnace
 textures, but its front is cut open and it has no menu. Click things into its upper chamber and fuel into its
-low firebox, watch them glow on the grate, take them out by hand or with a hopper underneath. Everything that heats
+low firebox, watch them glow on the grate, take them out by hand or with a hopper underneath. A sneaking click takes
+things back out whatever is in hand: what is finished, then what waits on the grate, then the fuel. Everything that heats
 shares one scale: Cold, Warm, Hot, Searing, Blazing. Wood burns Warm, charcoal and coal Hot (so does Immersive
 Weathering's charred wood), Coal Coke and blaze rods Searing. A furnace also takes heat from the block under it:
 campfires and magma (Warm), fire and lava (Hot), soul fire and fed blaze burners (Searing), superheated blaze burners
 (Blazing). Every level above what a recipe needs halves its time. Fuel in the firebox waits until the furnace is lit,
-with flint and steel or a fire charge, by hand or from a deployer, or by a Spark Plug; lit, it burns whether or not
+with a stick rubbed on it, with flint and steel or a fire charge, by hand or from a deployer, or by a Spark Plug; lit, it burns whether or not
 there is anything to fire, until the fuel runs out and the fire dies. A shovel puts it out and leaves the fuel in. Heat
 from underneath needs no lighting.
 

@@ -8,6 +8,8 @@ millstone or crushing wheels, Create's own recipe), worked into dough with water
 smoking (Create's recipes). Besides Create's water bucket, mixer and fan, a water bottle kneads flour into dough and is
 given back (food/KeepBottleRecipe), so the first bread needs glass, not iron. Create's cake takes dough.
 
+Fire (0.85.0, Taran's ask of 2026-12-01): the campfire is two sticks on two logs, so the first fire needs no coal.
+
 Flint: flint knapped on stone (flint/Knapping) gives Knapped Flint, which makes a pickaxe, hatchet, shovel, hoe and
 knife in vanilla's shapes (flint/FlintTools), but for the hatchet: logs break only with an axe (flint/LogsNeedAnAxe,
 the mcremix:needs_an_axe tag written here), so the hatchet comes first and crafts in the inventory's 2x2 grid, from
@@ -191,6 +193,13 @@ def recipes():
     for tool in TOOLS:
         unlock('combat' if tool == 'knife' else 'tools', 'crafting/flint_' + tool, 'has_knapped_flint',
                {'items': ['mcremix:knapped_flint']})
+
+    # a campfire is two sticks on two logs (Taran, 0.85.0): no coal, and it crafts in the inventory's 2x2 grid. It goes
+    # down unlit, and a stick rubbed on it lights it (kiln/FireByFriction). Vanilla's own id, so the recipe book still
+    # offers it once a stick is picked up. The soul campfire keeps vanilla's recipe
+    G.write_json(G.data('minecraft', 'recipes', 'campfire.json'), {
+        'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['##', 'LL'],
+        'key': {'#': stick, 'L': {'tag': 'minecraft:logs'}}, 'result': G.item('minecraft:campfire')})
 
     # bread is baked from dough, and dough is milled flour and water (Create's recipes); vanilla's three wheat is off,
     # and so is its wheat cake, Create's dough cake standing in for it

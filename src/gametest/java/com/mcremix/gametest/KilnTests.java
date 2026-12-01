@@ -26,6 +26,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.item.Item;
@@ -126,6 +128,51 @@ public class KilnTests {
 			h.assertTrue(GT.count(player, Items.OAK_LOG) == 3, "sneak-clicking should return the 3 unfired logs, got "
 				+ GT.count(player, Items.OAK_LOG));
 		});
+	}
+
+	/**
+	 * Sneaking takes things back out of a Furnace whatever is in hand (Taran, 2026-12-01): finished things first, then
+	 * what is on the grate, last slot first, then, once the chamber is empty, the fuel. With nothing left in it, a
+	 * sneaking click with a block puts the block down against it, as anywhere else.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void sneakingTakesThingsBackWhateverIsInHand(GameTestHelper h) {
+		BlockPos pos = p(4, 2, 4);
+		h.setBlock(pos, ModBlocks.KILN.getDefaultState());
+		KilnBlockEntity kiln = kiln(h, pos);
+		// finished bricks waiting inside, as firing leaves them
+		CompoundTag saved = kiln.saveWithoutMetadata();
+		ItemStackHandler tray = new ItemStackHandler(9);
+		tray.setStackInSlot(0, new ItemStack(Items.BRICK, 5));
+		saved.put("Tray", tray.serializeNBT());
+		kiln.load(saved);
+		kiln.insertIntoChamber(new ItemStack(Items.CLAY_BALL, 4));
+		kiln.insertIntoChamber(new ItemStack(Items.SAND, 3));
+		kiln.insertFuel(new ItemStack(Items.OAK_PLANKS, 6));
+		TestPlayer player = GT.player(h, p(4, 2, 2));
+		player.setShiftKeyDown(true);
+		// cobblestone fires into stone, so a click without sneaking would load it into the chamber
+		ItemStack cobble = new ItemStack(Items.COBBLESTONE, 10);
+		player.setItemInHand(InteractionHand.MAIN_HAND, cobble);
+
+		Item[] expected = { Items.BRICK, Items.SAND, Items.CLAY_BALL, Items.OAK_PLANKS };
+		int[] counts = { 5, 3, 4, 6 };
+		for (int i = 0; i < expected.length; i++) {
+			InteractionResult result = GT.click(h, player, pos, Direction.NORTH, 0.5, player.getMainHandItem());
+			h.assertTrue(result.consumesAction() && GT.count(player, expected[i]) == counts[i], "sneak-click " + (i + 1)
+				+ " should take out " + counts[i] + " " + expected[i] + ", the player has " + GT.count(player, expected[i])
+				+ " (" + result + ")");
+		}
+		h.assertTrue(player.getMainHandItem() == cobble && cobble.getCount() == 10,
+			"the cobblestone should stay in hand, held " + player.getMainHandItem());
+		h.assertFalse(kiln.hasAnythingToTakeBack(), "the Furnace should be empty now");
+
+		// empty, a sneaking click with a block puts it down against the Furnace
+		GT.click(h, player, pos, Direction.UP, 1, player.getMainHandItem());
+		h.assertTrue(h.getBlockState(pos.above()).is(Blocks.COBBLESTONE),
+			"sneak-clicking an empty Furnace with cobblestone should put it down on top, there is "
+				+ h.getBlockState(pos.above()));
+		h.succeed();
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 900)

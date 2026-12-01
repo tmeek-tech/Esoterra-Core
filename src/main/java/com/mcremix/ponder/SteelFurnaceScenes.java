@@ -123,7 +123,7 @@ public class SteelFurnaceScenes {
 			scene.effects().simpleParticleEmitter(ParticleTypes.FLAME, new Vec3(-0.04, 0.02, 0)), 6, 2);
 		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("Light it like a Furnace: Flint and Steel, a Fire Charge or a Spark Plug")
+			.text("Light it like a Furnace: a Stick rubbed on it, Flint and Steel, a Fire Charge or a Spark Plug")
 			.pointAt(mouth)
 			.placeNearTarget();
 		scene.idle(100);

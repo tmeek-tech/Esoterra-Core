@@ -156,6 +156,9 @@ public class RemixJeiPlugin implements IModPlugin {
 			registration.addItemStackInfo(List.of(new ItemStack(Items.SMOKER), new ItemStack(Items.BLAST_FURNACE)),
 				Component.translatable("mcremix.jei.info.cold_furnace"), Component.translatable("mcremix.jei.info.workstation"));
 		}
+		// campfires go down unlit, and a stick rubbed on one or on a Furnace lights it (0.85.0, kiln/FireByFriction)
+		registration.addItemStackInfo(List.of(new ItemStack(Items.CAMPFIRE), new ItemStack(Items.SOUL_CAMPFIRE),
+			new ItemStack(Items.STICK)), Component.translatable("mcremix.jei.info.fire_by_friction"));
 		registration.addItemStackInfo(List.of(ModItems.SLAG.asStack()), Component.translatable("mcremix.jei.info.slag"));
 		// what water coolers and radiators do with what goes through them, which no recipe shows
 		registration.addItemStackInfo(List.of(ModBlocks.WATER_COOLER.asStack()),

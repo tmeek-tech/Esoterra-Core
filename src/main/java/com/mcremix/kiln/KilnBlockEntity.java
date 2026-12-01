@@ -656,6 +656,33 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		return ItemStack.EMPTY;
 	}
 
+	/**
+	 * What a sneaking click takes back out, whatever is in hand (Taran, 2026-12-01): finished things first, then what
+	 * waits on the grate, last slot first, and once the chamber is empty the fuel in the firebox. A fire already
+	 * burning keeps the piece it is burning, and goes out when that is gone.
+	 */
+	public ItemStack takeBack() {
+		ItemStack taken = takeOutput();
+		if (taken.isEmpty())
+			taken = takeInput();
+		if (taken.isEmpty()) {
+			taken = firebox.getStackInSlot(0);
+			if (!taken.isEmpty())
+				firebox.setStackInSlot(0, ItemStack.EMPTY);
+		}
+		return taken;
+	}
+
+	/** Whether a sneaking click has anything to take back out ({@link #takeBack()}). */
+	public boolean hasAnythingToTakeBack() {
+		if (hasOutput() || !firebox.getStackInSlot(0).isEmpty())
+			return true;
+		for (int i = 0; i < CHAMBER_SLOTS; i++)
+			if (!chamber.getStackInSlot(i).isEmpty())
+				return true;
+		return false;
+	}
+
 	public void dropContents() {
 		for (ItemStackHandler handler : new ItemStackHandler[] { chamber, firebox, tray })
 			for (int i = 0; i < handler.getSlots(); i++)

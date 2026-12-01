@@ -97,7 +97,7 @@
 			description: [
 				"Vanilla's furnace, smoker and blast furnace have gone cold: no menus, no smelting, not even from a hopper."
 				""
-				"Cook on a campfire. Later, an Encased Fan blowing through fire smokes food in bulk."
+				"Cook on a campfire. It goes down cold, so hold use on it with a stick and rub until it catches. Later, an Encased Fan blowing through fire smokes food in bulk."
 			]
 			id: "2A24C5248E6A15BB"
 			rewards: [ ]
@@ -143,9 +143,9 @@
 				"6C06A8D2FE2265D4"
 			]
 			description: [
-				"Fuel doesn't light itself. Flint and steel or a fire charge does, by hand or from a Deployer."
+				"Fuel doesn't light itself. Rub a stick on it, holding use, until it smokes and catches."
 				""
-				"Flint and steel takes iron, which comes later, so go hunting for your first lighter. Ruined portal chests can hold flint and steel or a fire charge, and mineshafts, dungeons and shipwrecks still keep iron."
+				"Flint and steel does it in one strike, even from a Deployer, but it takes iron, which comes later."
 				""
 				"Once lit, it burns all its fuel, work or no work, so load it when you mean it. A shovel puts it out and keeps the fuel."
 				""
