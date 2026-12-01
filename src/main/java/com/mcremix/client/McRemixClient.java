@@ -80,9 +80,16 @@ public class McRemixClient {
 				ItemBlockRenderTypes.setRenderLayer(ModFluids.chemical(chemical).flowing().get(), RenderType.translucent());
 			}
 			TintedWater.install();
-			for (Item mold : new Item[] { ModBlocks.SAND_INGOT_MOLD.asItem(), ModBlocks.SAND_BLOCK_MOLD.asItem() })
+			// a mold with metal in it shows that metal's own molten texture: its model picks by the metal's place, a
+			// 32nd for each (tools/gen_molds.py)
+			for (Item mold : new Item[] { ModBlocks.SAND_INGOT_MOLD.asItem(), ModBlocks.SAND_BLOCK_MOLD.asItem() }) {
 				ItemProperties.register(mold, McRemix.asResource("filled"),
 					(stack, level, entity, seed) -> SandMoldItem.amount(stack) > 0 ? 1 : 0);
+				ItemProperties.register(mold, McRemix.asResource("metal"), (stack, level, entity, seed) -> {
+					MoltenMetal metal = SandMoldItem.metal(stack);
+					return metal == null ? 0 : (metal.ordinal() + 1) / 32f;
+				});
+			}
 		});
 	}
 
@@ -101,14 +108,10 @@ public class McRemixClient {
 		event.register((state, level, pos, tintIndex) -> tintIndex == 0 ? RED_MUD_TINT : -1, redMudBricks());
 	}
 
-	/** Molten metal in a bucket or a mold, in its metal's colour, and red mud bricks in their red. */
+	/** Molten metal in a bucket, as its fluid is drawn, and red mud bricks in their red. */
 	private static void onItemColors(RegisterColorHandlersEvent.Item event) {
 		event.register((stack, tintIndex) -> tintIndex == 0 ? RED_MUD_TINT : -1, redMudBricks());
 		for (MoltenMetal metal : MoltenMetal.values())
 			event.register(new DynamicFluidContainerModel.Colors(), ModFluids.molten(metal).bucket().get());
-		event.register((stack, layer) -> {
-			MoltenMetal metal = SandMoldItem.metal(stack);
-			return layer == 1 && metal != null ? metal.tint : -1;
-		}, ModBlocks.SAND_INGOT_MOLD.asItem(), ModBlocks.SAND_BLOCK_MOLD.asItem());
 	}
 }

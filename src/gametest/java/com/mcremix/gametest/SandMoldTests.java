@@ -2,7 +2,23 @@ package com.mcremix.gametest;
 
 import static com.mcremix.gametest.GT.p;
 
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.Reader;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Stream;
+
+import javax.imageio.ImageIO;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import com.mcremix.McRemix;
 import com.mcremix.crucible.CrucibleBlockEntity;
@@ -26,6 +42,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
@@ -116,6 +133,83 @@ public class SandMoldTests {
 				"a block of tin and four sand should be left where the mold stood, not " + left);
 			h.succeed();
 		});
+	}
+
+	/**
+	 * 0.82.0 (Taran: better molten metal textures): every molten metal ships its own still and flowing textures, and a
+	 * full mold's item shows its own metal's. The item's model picks by the metal's place in MoltenMetal, a 32nd for
+	 * each (McRemixClient's "metal" property), so its overrides must list the metals in that order.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void aFullMoldShowsItsOwnMetal(GameTestHelper h) {
+		for (MoltenMetal metal : MoltenMetal.values())
+			for (String file : new String[] { "_still.png", "_flow.png", "_still.png.mcmeta", "_flow.png.mcmeta" })
+				h.assertTrue(Files.exists(resource("textures", "block", "molten_" + metal.id + file)),
+					"molten " + metal.id + " should have its own texture molten_" + metal.id + file);
+		// what is seen from inside it, and a mold's bar as it fills, is the colour its texture averages
+		for (MoltenMetal metal : MoltenMetal.values()) {
+			int average = average(resource("textures", "block", "molten_" + metal.id + "_still.png"));
+			for (int shift : new int[] { 16, 8, 0 })
+				h.assertTrue(Math.abs((average >> shift & 255) - (metal.tint >> shift & 255)) <= 4,
+					String.format("molten %s's tint #%06X should be the colour its texture averages, #%06X", metal.id,
+						metal.tint & 0xFFFFFF, average));
+		}
+		for (String mold : new String[] { "sand_ingot_mold", "sand_block_mold" }) {
+			JsonArray overrides = json("models", "item", mold + ".json").getAsJsonArray("overrides");
+			for (MoltenMetal metal : MoltenMetal.values()) {
+				float value = (metal.ordinal() + 1) / 32f;
+				// as Minecraft picks: the last override every predicate of which the item meets
+				String drawn = null;
+				for (JsonElement entry : overrides) {
+					JsonObject predicate = entry.getAsJsonObject().getAsJsonObject("predicate");
+					if (predicate.get("mcremix:filled").getAsFloat() <= 1
+						&& (!predicate.has("mcremix:metal") || predicate.get("mcremix:metal").getAsFloat() <= value))
+						drawn = entry.getAsJsonObject().get("model").getAsString();
+				}
+				String model = mold + "_filled_" + metal.id;
+				h.assertTrue(("mcremix:item/" + model).equals(drawn),
+					"a " + mold + " full of " + metal.id + " should be drawn as " + model + ", not " + drawn);
+				String texture = json("models", "item", model + ".json").getAsJsonObject("textures").get("metal")
+					.getAsString();
+				h.assertTrue(texture.equals("mcremix:block/molten_" + metal.id + "_still"),
+					model + " should show molten " + metal.id + ", not " + texture);
+			}
+		}
+		h.succeed();
+	}
+
+	/** A file of the mod's client assets, read straight out of the mod. */
+	private static Path resource(String... path) {
+		return ModList.get().getModFileById(McRemix.ID).getFile()
+			.findResource(Stream.concat(Stream.of("assets", McRemix.ID), Arrays.stream(path)).toArray(String[]::new));
+	}
+
+	/** The colour a texture averages, over all its frames. */
+	private static int average(Path png) {
+		try (InputStream in = Files.newInputStream(png)) {
+			BufferedImage image = ImageIO.read(in);
+			long r = 0, g = 0, b = 0;
+			for (int y = 0; y < image.getHeight(); y++)
+				for (int x = 0; x < image.getWidth(); x++) {
+					int argb = image.getRGB(x, y);
+					r += argb >> 16 & 255;
+					g += argb >> 8 & 255;
+					b += argb & 255;
+				}
+			long n = (long) image.getWidth() * image.getHeight();
+			return (int) Math.round((double) r / n) << 16 | (int) Math.round((double) g / n) << 8
+				| (int) Math.round((double) b / n);
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	private static JsonObject json(String... path) {
+		try (Reader reader = Files.newBufferedReader(resource(path))) {
+			return JsonParser.parseReader(reader).getAsJsonObject();
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
 	}
 
 	private static IFluidHandler inlet(GameTestHelper h, BlockPos rel) {
