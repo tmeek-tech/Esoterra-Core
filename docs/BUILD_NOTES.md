@@ -9062,6 +9062,72 @@ which are drawn over them on its dark band; nothing a step points at is under th
 most down to 0.5 to 0.72. Create's 40 scenes registered on mcremix blocks were checked to compile and play but not shot
 or framed. A narrower window (4:3) gives text boxes less room than the audit's 427 by 240.
 
+## 122. Fire from sticks, a campfire of two sticks on two logs, and a sneaking click that empties the Furnace (0.85.0)
+
+Taran wrote on 2026-12-01 at 17:02 UTC, in a list of nine that was split over three threads; this one took three:
+"Let players light campfires and furnaces with sticks before flint and steel", "Change campfire recipe to two sticks on
+top of two logs" and "Shift right click should take items out of the furnace even if you have something in your hand.
+It should take the fuel items out if nothing is in the top slots." One card asked whether a new campfire goes down
+unlit, so that sticks light it; Taran picked unlit (17:09). Built on main at 0.84.0 (28f929ce), which is the shared
+source.
+
+**Fire by friction** (`kiln/FireByFriction`). A player holding use with a stick (`#mcremix:fire_sticks`, which is
+`#forge:rods/wooden`) on an unlit campfire or soul campfire, or on a Furnace or Steel Furnace with fuel in it to catch,
+rubs it. A held use key clicks every 4 ticks, and each rub sends up smoke from just off the face rubbed, thicker as it
+goes, with a small flame now and then past halfway, and a brushing sound that rises in pitch. After three seconds
+(`RUB_TICKS`, 60 ticks) of rubbing without a break it catches, as flint and steel would light it, and one stick is used
+up (not in creative). A gap of more than half a second (`GAP`, 10 ticks), or rubbing another block, starts it over, and
+clicking faster doesn't hurry it. The rest of the hold that lit a Furnace does nothing, so the sticks left in hand don't
+go on into its firebox. On an unlit Furnace with fuel in it a stick rubs rather than going in as fuel; on an empty or a
+lit one it is fuel, as before. Sneaking doesn't rub, and nor does a Deployer (Create's `DeployerFakePlayer`): it only
+pushes now and then, and flint and steel is what it lights with. A campfire doesn't catch on the moon; a Steel
+Furnace fed oxygen there does, as it would for flint and steel.
+
+**Campfires** go down unlit (`CampfireBlockMixin`, on `CampfireBlock.getStateForPlacement`), both kinds, whether a
+player or a Deployer sets them down; campfires in structures and Ponder scenes are as they were saved, and ruins' stay
+cold until rubbed. The campfire is two sticks (`#forge:rods/wooden`, as the flint tools' handles are) on two logs
+(`#minecraft:logs`) under vanilla's own recipe id, so it crafts in the inventory grid with no coal and the recipe book
+still offers it once a stick is picked up (`tools/gen_early.py`). The soul campfire keeps vanilla's recipe.
+
+**The sneaking click** (`kiln/SneakTakesBack`, `KilnBlockEntity.takeBack`). The game gives a block a sneaking click
+only when both hands are empty, so `SneakTakesBack` gives a Furnace or Steel Furnace the click always (Forge's
+`useBlock` set to ALLOW). A sneaking click takes back what is finished first, then what waits on the grate, the last
+slot first, then, once the chamber is empty, the fuel; a fire already burning keeps the piece it is burning. With
+nothing in the Furnace the click goes on to what is in hand, so a block still goes down against an empty Furnace. An
+empty hand without sneaking still takes what is finished.
+
+**Text.** The Furnace's Ponder scene rubs a stick alight (smoke, then flame) and shows a sneaking click with clay in
+hand, and its two texts say so; the Steel Furnace's lighting text lists the stick. The Furnace's tooltip, its goggles
+line when unlit ("Not lit: rub a stick on it, or use flint and steel"), JEI's line on Furnace fuel, a JEI page on the
+campfire, the soul campfire and the stick, the Hearth's "Food Goes on the Fire" and "Light It" quests (keys, titles and
+tasks unchanged), DESIGN.md and the README.
+
+**Checked** with GameTests in a fresh test world: 729 of 729 plain, 736 of 736 with `-Pcompanions` and 729 of 729 with
+`-Pquests` (174 quests), six new among them. `FireByFrictionTests`: a campfire a player sets down is unlit, and a stick
+held to it hasn't lit it a tick short of three seconds, lights it at three using one stick, and uses no more for the
+rest of the hold; a pause of a second, or rubbing another campfire, starts it over; a stick lights a Furnace's planks,
+or its sticks, without going in as fuel, and the rest of the hold puts none in, while sticks clicked into an empty
+Furnace are fuel; a Deployer's stick lights neither a campfire nor a Furnace; the campfire crafts from two sticks on two
+logs of any wood in the inventory grid or anywhere in a table, logs on sticks make nothing, vanilla's coal recipe makes
+nothing and the soul campfire keeps its own. `KilnTests.sneakingTakesThingsBackWhateverIsInHand`: sneaking with
+cobblestone in hand (which a plain click would load to fire) takes back the bricks, then the sand, then the clay, then
+the planks, and once the Furnace is empty the cobblestone goes down on it. In a dev client joined to a dev server, by hand: a campfire set down was unlit;
+holding right-click on it with three sticks sent up smoke, then a flame, and it caught, two sticks left; a Furnace with
+six planks did the same and kept its planks (five, the sixth burning) with no stick in its firebox; three sneaking
+clicks with cobblestone in hand took back four clay balls, then the five planks while the fire burnt on, then set the
+cobblestone down. The Furnace's and the Steel Furnace's Ponder scenes played to their end in the audit (`only=` the
+two) with no problem found, the Furnace's again after the fix below, and the changed steps were looked over in shots. The jar's refmap maps the
+mixin's `getStateForPlacement` to `m_5573_`. One review round found no bug: it moved the sneaking click's controls box
+over the chimney, where the note no longer covers its "Sneak +", and corrected a line that said nothing catches on the
+moon (a Steel Furnace fed oxygen there does, as it does for flint and steel). Pictures in `builds/screenshots/0.85.0`.
+
+**Known gaps** (not to fix unless asked): a sneaking click on a Furnace with anything in it takes something out, so a
+block goes down against it sneaking only once it is empty. A stick can't be added as fuel to an unlit Furnace that
+already has fuel, as it rubs instead: more sticks go in once it is lit, or through a hopper or funnel. Letting go for
+more than half a second starts the rubbing over, and so would a connection that drops clicks for that long. In
+adventure mode a stick still rubs a campfire alight, where vanilla's flint and steel can't light one. The rubbing's
+sounds weren't heard (no audio in the cloud).
+
 ## 123. Fewer zombie villagers in ruins, and no panel beside the Bessemer converter (0.86.0)
 
 Taran wrote on 2026-12-01 at 17:02 UTC, in a list of nine changes and fixes: "Abandoned villages spawn too many zombie
