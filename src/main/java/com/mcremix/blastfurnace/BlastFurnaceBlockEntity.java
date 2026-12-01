@@ -81,8 +81,8 @@ import net.minecraftforge.items.ItemStackHandler;
  * <li><b>The slag notch</b> lets slag out onto a depot, belt or inventory under its trough on the hearth's left
  * ({@link BlastFurnaceSection#SLAG_TARGET}); with nothing there it stays, {@link #SLAG_HOLDS} at most. Funnels and hoppers
  * on the hearth take it too.</li>
- * <li><b>Top gas</b> gathers in a tank of {@link #GAS_HOLDS} mB that pipes on the top's sides draw from; what nothing
- * draws burns off at the bleeders.</li>
+ * <li><b>Top gas</b> gathers in a tank of {@link #GAS_HOLDS} mB that pipes at the middle of the top's sides draw from,
+ * through the ducts that stand out to them; what nothing draws burns off at the hopper's mouth.</li>
  * </ul>
  */
 public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, MetalPour.Spout {
@@ -147,7 +147,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 	private int rings;
 	/** mB of blast it took last tick: fans', piped air and hot blast; and of that, hot blast. */
 	private float blastRate, hotRate;
-	/** Ticks the bleeders burn on for, since top gas last had nowhere to go. */
+	/** Ticks the hopper's mouth burns on for, since top gas last had nowhere to go. */
 	private int flaring;
 	/** What is running out of the taphole, as a client is told, and the height it falls to. */
 	private FluidStack tapping = FluidStack.EMPTY;
@@ -553,7 +553,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 		syncQueued = true;
 	}
 
-	/** Every mB of blast gives a mB of top gas; what the tank has no room for burns off at the bleeders. */
+	/** Every mB of blast gives a mB of top gas; what the tank has no room for burns off at the hopper's mouth. */
 	private void makeGas(float blast) {
 		gasOwed += blast;
 		int whole = (int) gasOwed;
@@ -820,9 +820,12 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 
 	/**
 	 * What a block of its sections offers, by which section it is: its top takes ore, coke and flux from any side and
-	 * gives its top gas from the sides; its bosh takes air and hot blast in at the sides; its hearth gives up its slag.
+	 * gives its top gas out of the middle of each side, where a duct stands out to a pipe (since 0.78.0; any side of
+	 * any of its blocks before), {@code ducted} saying whether the side asked of is one; its bosh takes air and hot
+	 * blast in at the sides; its hearth gives up its slag.
 	 */
-	public <T> LazyOptional<T> furnaceCapability(Capability<T> cap, @Nullable Direction side, Kind kind) {
+	public <T> LazyOptional<T> furnaceCapability(Capability<T> cap, @Nullable Direction side, Kind kind,
+		boolean ducted) {
 		if (cap == ForgeCapabilities.ITEM_HANDLER) {
 			if (kind == Kind.TOP)
 				return charging.cast();
@@ -832,7 +835,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 		if (cap == ForgeCapabilities.FLUID_HANDLER && (side == null || side.getAxis().isHorizontal())) {
 			if (kind == Kind.BOSH)
 				return blastIn.cast();
-			if (kind == Kind.TOP)
+			if (kind == Kind.TOP && ducted)
 				return gasOut.cast();
 		}
 		return LazyOptional.empty();
@@ -844,7 +847,8 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 		BlastFurnaceSectionBlock block = block();
 		BlastFurnaceBlockEntity core = block == null ? null : core();
 		if (core != null && !core.isRemoved()) {
-			LazyOptional<T> found = core.furnaceCapability(cap, side, block.kind);
+			LazyOptional<T> found = core.furnaceCapability(cap, side, block.kind,
+				side == null || side == block.ductSide(getBlockState()));
 			if (found.isPresent())
 				return found;
 		}

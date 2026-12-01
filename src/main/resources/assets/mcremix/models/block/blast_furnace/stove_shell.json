@@ -4,7 +4,7 @@
   "ambientocclusion": false,
   "textures": {
     "particle": "mcremix:block/blast_furnace/stove_shell",
-    "red_brick": "mcremix:block/blast_furnace/red_brick",
+    "stone_brick": "mcremix:block/blast_furnace/stone_brick",
     "shell": "mcremix:block/blast_furnace/stove_shell",
     "cap_shell": "mcremix:block/blast_furnace/cap_28",
     "steel": "mcremix:block/blast_furnace/steel",

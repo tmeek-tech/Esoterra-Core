@@ -3,9 +3,8 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "particle": "mcremix:block/blast_furnace/red_brick",
-    "brick": "mcremix:block/blast_furnace/red_brick",
-    "red_brick": "mcremix:block/blast_furnace/red_brick",
+    "particle": "mcremix:block/blast_furnace/stone_brick",
+    "stone_brick": "mcremix:block/blast_furnace/stone_brick",
     "jacket": "mcremix:block/blast_furnace/hearth_side",
     "cap_jacket": "mcremix:block/blast_furnace/cap_40",
     "taphole": "mcremix:block/blast_furnace/taphole",
@@ -213,7 +212,7 @@
       ],
       "faces": {
         "east": {
-          "texture": "#brick",
+          "texture": "#stone_brick",
           "uv": [
             12.0,
             0.0,
@@ -222,7 +221,7 @@
           ]
         },
         "west": {
-          "texture": "#brick",
+          "texture": "#stone_brick",
           "uv": [
             1.0,
             0.0,
@@ -245,7 +244,7 @@
       ],
       "faces": {
         "east": {
-          "texture": "#brick",
+          "texture": "#stone_brick",
           "uv": [
             12.0,
             4.0,
@@ -254,7 +253,7 @@
           ]
         },
         "west": {
-          "texture": "#brick",
+          "texture": "#stone_brick",
           "uv": [
             1.0,
             4.0,
@@ -263,7 +262,7 @@
           ]
         },
         "up": {
-          "texture": "#brick",
+          "texture": "#stone_brick",
           "uv": [
             1.0,
             1.0,
@@ -309,7 +308,7 @@
       ],
       "faces": {
         "north": {
-          "texture": "#brick",
+          "texture": "#stone_brick",
           "uv": [
             12.0,
             0.0,
@@ -318,7 +317,7 @@
           ]
         },
         "south": {
-          "texture": "#brick",
+          "texture": "#stone_brick",
           "uv": [
             1.0,
             0.0,
@@ -341,7 +340,7 @@
       ],
       "faces": {
         "north": {
-          "texture": "#brick",
+          "texture": "#stone_brick",
           "uv": [
             12.0,
             6.0,
@@ -350,7 +349,7 @@
           ]
         },
         "south": {
-          "texture": "#brick",
+          "texture": "#stone_brick",
           "uv": [
             1.0,
             6.0,
@@ -359,7 +358,7 @@
           ]
         },
         "up": {
-          "texture": "#brick",
+          "texture": "#stone_brick",
           "uv": [
             1.0,
             1.0,
