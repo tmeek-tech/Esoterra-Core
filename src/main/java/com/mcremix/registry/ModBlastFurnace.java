@@ -30,12 +30,12 @@ import net.minecraft.world.level.material.PushReaction;
 /**
  * The blast furnace (0.53.0, Taran's yes of 2026-11-30 to "a blast furnace multiblock for making steel"): its four
  * sections, stacked hearth, bosh, one to four stack rings and top, each built block by block since 0.63.0, of bricks,
- * steel casing, steel pipes and the like since 0.70.0; the hot blast stove that heats its blast, built the same way;
- * and the Bessemer converter that blows its pig iron into steel. Models, textures, recipes and text come from
- * tools/gen_blast_furnace.py.
+ * steel casing, steel pipes and the like since 0.70.0 (stone bricks since 0.78.0); the hot blast stove that heats its
+ * blast, built the same way; and the Bessemer converter that blows its pig iron into steel. Models, textures, recipes
+ * and text come from tools/gen_blast_furnace.py.
  */
 public class ModBlastFurnace {
-	/** A brick plinth and the steel-jacketed hearth, the taphole and its runner in front and the slag notch on its left. */
+	/** A stone brick plinth under the steel-jacketed hearth, its taphole and runner in front, its slag notch on its left. */
 	public static final BlockEntry<BlastFurnaceSectionBlock> HEARTH = section("blast_furnace_hearth",
 		BlastFurnaceSectionBlock::hearth);
 
@@ -43,11 +43,11 @@ public class ModBlastFurnace {
 	public static final BlockEntry<BlastFurnaceSectionBlock> BOSH = section("blast_furnace_bosh",
 		BlastFurnaceSectionBlock::bosh);
 
-	/** A ring of the stack, fire brick in steel bands; a furnace takes one to four. */
+	/** A ring of the stack, stone brick bound in steel casing; a furnace takes one to four. */
 	public static final BlockEntry<BlastFurnaceSectionBlock> STACK = section("blast_furnace_stack",
 		BlastFurnaceSectionBlock::stack);
 
-	/** The top: the throat under its charging bell and the four uptakes round it with their bleeders. */
+	/** The top: a steel cone up to its charging hopper, and a duct out of the middle of each side a pipe joins. */
 	public static final BlockEntry<BlastFurnaceSectionBlock> TOP = section("blast_furnace_top",
 		BlastFurnaceSectionBlock::top);
 
@@ -63,7 +63,7 @@ public class ModBlastFurnace {
 		.renderer(() -> BlastFurnaceRenderer::new)
 		.register();
 
-	/** A hot blast stove, built of bricks, steel casing and a steel pipe: a steel shell full of checker bricks. */
+	/** A hot blast stove, built of stone bricks, steel casing and a steel pipe: a steel shell full of checker bricks. */
 	public static final BlockEntry<HotBlastStoveBlock> STOVE = REGISTRATE.block("hot_blast_stove", HotBlastStoveBlock::new)
 		.initialProperties(() -> Blocks.IRON_BLOCK)
 		.properties(ModBlastFurnace::sturdy)

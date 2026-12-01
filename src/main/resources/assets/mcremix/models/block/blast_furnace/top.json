@@ -8,9 +8,7 @@
   "ambientocclusion": false,
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "mcremix:block/blast_furnace/steel",
-    "cone": "mcremix:block/blast_furnace/top_cone",
-    "uptake": "mcremix:block/blast_furnace/uptake",
-    "duct": "mcremix:block/blast_furnace/duct"
+    "particle": "mcremix:block/blast_furnace/top_cone",
+    "cone": "mcremix:block/blast_furnace/top_cone"
   }
 }

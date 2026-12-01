@@ -11,6 +11,8 @@ import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModTags;
 import com.simibubi.create.api.contraption.BlockMovementChecks;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.content.fluids.FluidPropagator;
+import com.simibubi.create.content.fluids.FluidTransportBehaviour;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -24,6 +26,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -41,15 +44,17 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.ToolActions;
 
 /**
  * A blast furnace section's blocks (0.53.0): the parts of one section three blocks across, built block by block since
- * 0.63.0, from bricks, steel casing, steel pipes and the like since 0.70.0 ({@link BlastFurnaceSection#blueprint});
- * taking one away turns the rest back into what they were built from. The middle of each layer draws that layer (the
- * hearth's front and left too, for its runner and slag notch, which reach out past it); the rest draw nothing. Every
- * part has the same block entity, which hands on to the hearth's core whatever is asked of it
+ * 0.63.0, from (stone) bricks, steel casing, steel pipes and the like since 0.70.0
+ * ({@link BlastFurnaceSection#blueprint}); taking one away turns the rest back into what they were built from. The
+ * middle of each layer draws that layer (the hearth's front and left too, for its runner and slag notch, which reach
+ * out past it); the middle of each side of the top draws a duct out to a pipe that joins it ({@link #DUCT}); the rest
+ * draw nothing. Every part has the same block entity, which hands on to the hearth's core whatever is asked of it
  * ({@link BlastFurnaceBlockEntity}).
  * <p>
  * Flint and steel or a fire charge on any of it lights the furnace, a shovel puts it out; ore, coke and flux in the
@@ -60,6 +65,11 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 	/** Set on the hearth's and bosh's blocks while the furnace burns, so its taphole and tuyeres glow. */
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
+	/**
+	 * Set on the middle of a side of the top while a pipe joins it there (0.78.0): a square duct stands out of it to the
+	 * pipe, where its top gas goes ({@link BlastFurnaceSection#ductSide}).
+	 */
+	public static final BooleanProperty DUCT = BooleanProperty.create("duct");
 
 	private static final Map<Kind, BlastFurnaceSectionBlock> BY_KIND = new ConcurrentHashMap<>();
 
@@ -70,7 +80,7 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		this.kind = kind;
 		BY_KIND.put(kind, this);
 		registerDefaultState(stateDefinition.any().setValue(PART, 0).setValue(FACING, Direction.NORTH)
-			.setValue(LIT, false));
+			.setValue(LIT, false).setValue(DUCT, false));
 	}
 
 	public static BlastFurnaceSectionBlock hearth(Properties properties) {
@@ -91,7 +101,7 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		super.createBlockStateDefinition(builder.add(PART, FACING, LIT));
+		super.createBlockStateDefinition(builder.add(PART, FACING, LIT, DUCT));
 	}
 
 	/** How much light a part gives: the hearth and bosh glow a little while it burns. */
@@ -158,7 +168,7 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		IBE.onRemove(state, level, pos, newState);
 	}
 
-	/** What was built into its place: a brick, a steel casing, a steel pipe, a crucible or a hopper. */
+	/** What was built into its place: a stone brick, a steel casing, a steel pipe, a crucible or a hopper. */
 	@Override
 	@SuppressWarnings("deprecation")
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
@@ -205,6 +215,44 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		BlastFurnaceBlockEntity core = BlastFurnaceBlockEntity.coreOf(level, pos);
 		if (core != null)
 			core.rescanSoon();
+	}
+
+	// ------------------------------------------------------------------------------------------------ ducts
+
+	/** The way out of this part a duct stands out to, if a pipe joins it there; null for a part with no duct. */
+	@Nullable
+	public Direction ductSide(BlockState state) {
+		return BlastFurnaceSection.ductSide(kind, part(state), facing(state));
+	}
+
+	/** Whether what is beside it on {@code side} is a pipe, pump or fitting open towards it. */
+	private static boolean joins(BlockGetter level, BlockPos pos, Direction side) {
+		BlockPos at = pos.relative(side);
+		FluidTransportBehaviour pipe = FluidPropagator.getPipe(level, at);
+		return pipe != null && pipe.canHaveFlowToward(level.getBlockState(at), side.getOpposite());
+	}
+
+	/** A pipe joining the middle of a side of the top, or leaving it, puts up or takes away its duct. */
+	@Override
+	@SuppressWarnings("deprecation")
+	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
+		BlockPos pos, BlockPos neighbourPos) {
+		if (direction == ductSide(state))
+			return state.setValue(DUCT, joins(level, pos, direction));
+		return state;
+	}
+
+	/** Formed beside a pipe already open towards it, the middle of a side of the top has its duct from the start. */
+	@Override
+	@SuppressWarnings("deprecation")
+	public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
+		super.onPlace(state, level, pos, oldState, moving);
+		Direction side = ductSide(state);
+		if (level.isClientSide || moving || side == null)
+			return;
+		boolean joins = joins(level, pos, side);
+		if (joins != state.getValue(DUCT))
+			level.setBlock(pos, state.setValue(DUCT, joins), Block.UPDATE_ALL);
 	}
 
 	// ------------------------------------------------------------------------------------------------ hands
@@ -279,7 +327,9 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 	@Override
 	@SuppressWarnings("deprecation")
 	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return BlastFurnaceSection.shape(kind, part(state), facing(state));
+		VoxelShape shape = BlastFurnaceSection.shape(kind, part(state), facing(state));
+		return state.getValue(DUCT) ? Shapes.or(shape, BlastFurnaceSection.ductShape(kind, part(state), facing(state)))
+			: shape;
 	}
 
 	@Override

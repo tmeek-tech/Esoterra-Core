@@ -22,8 +22,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A hot blast stove's shape (0.53.0, built on Claude's pick for the card, "separate stoves burning its own top gas"):
- * two blocks across and seven tall, built block by block since 0.63.0 ({@link #BLUEPRINT}). A brick
- * plinth with the burner at its front, a riveted steel shell full of checker bricks, and a smooth steel cone on top
+ * two blocks across and seven tall, built block by block since 0.63.0 ({@link #BLUEPRINT}). A stone brick plinth
+ * (0.78.0) with the burner at its front, a riveted steel shell full of checker bricks, and a smooth steel cone on top
  * (0.53.6) with the flue.
  * <p>
  * Its blocks are its parts, numbered {@code x + 2z + 4y} from its lowest north-west corner as drawn facing north, the
@@ -42,9 +42,10 @@ public final class HotBlastStove {
 
 	/**
 	 * What it is built from (0.63.0; since 0.70.0 of ordinary blocks only, Taran: "make them form when you place the
-	 * right blocks down"): a brick plinth with a steel pipe at one corner, for its burner's gas, a column of steel casing
-	 * five tall on it, and the space over that left clear for its cone. Its burner goes on a side the pipe is at, the
-	 * pipe on its right as you face it, so whichever corner the pipe is at, the stove faces that way.
+	 * right blocks down"; stone bricks since 0.78.0): a stone brick plinth with a steel pipe at one corner, for its
+	 * burner's gas, a column of steel casing five tall on it, and the space over that left clear for its cone. Its
+	 * burner goes on a side the pipe is at, the pipe on its right as you face it, so whichever corner the pipe is at,
+	 * the stove faces that way.
 	 */
 	public static final Blueprint BLUEPRINT = Blueprint.builder("hot_blast_stove")
 		.layer("PB/BB")
@@ -55,7 +56,7 @@ public final class HotBlastStove {
 		.layer("SS/SS")
 		.layer("../..")
 		.where('P', () -> ModFluidBlocks.pipe(FluidPartMaterial.STEEL).get())
-		.where('B', () -> Blocks.BRICKS)
+		.where('B', () -> Blocks.STONE_BRICKS)
 		.where('S', () -> ModBlocks.STEEL_CASING.get())
 		.geometry(HotBlastStove::offset)
 		.formed(new Blueprint.Formed() {
