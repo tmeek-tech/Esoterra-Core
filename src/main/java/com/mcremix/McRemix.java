@@ -7,6 +7,7 @@ import com.mcremix.client.McRemixClient;
 import com.mcremix.colour.ColourBlocks;
 import com.mcremix.colour.Colours;
 import com.mcremix.column.VapourLineBlock;
+import com.mcremix.compat.Leftovers;
 import com.mcremix.compat.QuestBook;
 import com.mcremix.config.RemixConfig;
 import com.mcremix.decor.CreosoteBlocks;
@@ -140,6 +141,7 @@ public class McRemix {
 		}));
 		modBus.addListener(Colours::fillTabs);
 		modBus.addListener(OldTools::fillTabs);
+		modBus.addListener(Leftovers::fillTabs);
 		modBus.addListener(ModWoodBlocks::fillTabs);
 
 		DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> McRemixClient.onCtorClient(modBus));

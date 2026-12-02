@@ -9127,3 +9127,169 @@ already has fuel, as it rubs instead: more sticks go in once it is lit, or throu
 more than half a second starts the rubbing over, and so would a connection that drops clicks for that long. In
 adventure mode a stick still rubs a campfire alight, where vanilla's flint and steel can't light one. The rubbing's
 sounds weren't heard (no audio in the cloud).
+
+## 123. Fewer zombie villagers in ruins, and no panel beside the Bessemer converter (0.86.0)
+
+Taran wrote on 2026-12-01 at 17:02 UTC, in a list of nine changes and fixes: "Abandoned villages spawn too many zombie
+villagers." and "Remove the extra plane on the left side of the bessemer converter." This section covers those two;
+the threads "Light fires with sticks before flint" (0.85.0) and "Clean up JEI and Jade leftovers" take the rest. Built
+on main at 0.85.0 (5d4fa850), which is the shared source.
+
+**Zombie villagers in ruins, a few at a time.** Since 0.43.0 (section 57) every zombie and husk entry the natural
+spawner offered inside a village was swapped for a zombie villager entry as likely and in groups as big: four, as
+zombies come. A ruin keeps none of its torches, so after sunset it is dark from end to end, and close to a quarter of
+the monsters spawning in it were zombie villagers, four at a time, with nothing to stop them but the mob cap; those
+under what is left of a roof lived through the day. Now (`RuinSpawns`):
+- the swapped entry comes alone (1 to 1), as vanilla's own zombie villager entry does, still as likely as the zombie or
+  husk entry it replaces;
+- and only while the village has fewer than three zombie villagers about (`zombieVillagersPerRuin` in the server
+  config, 1 to 64): living ones in the box round its pieces or within 16 blocks of it across and 8 up or down (`ROAM`,
+  `ROAM_UP`), whatever brought them there. With three about, its zombies and husks come as plain zombies and husks, and
+  no zombie villager spawns in it at all, not even the one in twenty the biome spawns anywhere, until one of the three
+  is gone: burnt up at dawn, killed, cured, wandered off or despawned.
+- A village is counted once a tick however often the spawner asks, and again within the tick only when a zombie
+  villager joins or leaves a world (`EntityJoinLevelEvent`, `EntityLeaveLevelEvent`), so two chunks of one village
+  spawning in the same tick can't take it past three. Counting stops at the limit.
+
+So a ruin after dark soon has its three, and the rest of its zombies are plain ones. Three is enough to find and cure a
+pair in a night without the streets filling up; the server config takes it anywhere from 1 to 64. `ruinAt` gives the
+village a position is in (`inRuin` asks it), and `zombieVillagersAbout` its count, both public for the tests.
+
+**The converter's intake panel.** The cradle drew the wind box's intake as a single 11 by 11 pixel panel 0.1 pixel
+proud of the east stand, the converter's left seen from in front, though that stand is only 6 pixels wide: from the side
+it hung out past the stand as a loose square, and from in front and behind it showed as a thin plane. It is gone from
+the cradle's block model and the item model, and its texture (`blast_furnace/intake.png`) with it, as nothing else used
+it. The stand, the wind box's steel box between the stand and the vessel, and the trunnion are as they were, and a fan
+or a pipe still meets the stand's side.
+
+**Files.** `village/RuinSpawns.java`, `config/RemixConfig.java` (`zombieVillagersPerRuin`), `RottedWoodTests`
+(`zombiesInRuinsAreAFewZombieVillagers` in place of `zombiesInRuinsAreZombieVillagers`), `tools/gen_blast_furnace.py`,
+the converter's cradle, vessel and item models (the vessel only lost the unused texture's name),
+`textures/block/blast_furnace/intake.png` (deleted), `gradle.properties`, `README.md`, `docs/DESIGN.md`, this section
+and `TEST_REPORT.md`.
+
+**Checked.** `zombiesInRuinsAreAFewZombieVillagers` (in place of `zombiesInRuinsAreZombieVillagers`) sets a plains house
+as a village's only piece, as before, and in one tick, so no other test's zombie villagers come or go meanwhile: below
+the limit the zombie and husk entries are single zombie villager entries as likely, the biome's own zombie villager
+entry stays, and the same entries come back when the spawner checks again; with three zombie villagers spawned in the
+house the list is the biome's zombie, husk and skeleton entries alone; with one of them discarded the zombie villager
+entries are back. With the old `onPotentialSpawns` put back it fails on its first check ("coming alone"). In a dev
+client on a superflat world with villages, a plains ruin at midnight with the player perched 26 blocks over its middle
+(so all of it is far enough off to spawn in) had 1 to 3 zombie villagers within 72 blocks of its middle in each of 16
+counts over 8 minutes, never more, with 0 to 2 plain zombies, 2 to 12 skeletons, 2 to 7 creepers and 1 to 12 spiders
+about. The converter was shot from in front on its left and from its left, with the old models and texture put back for
+the before pictures. GameTests: 729 of 729 plain, 736 of 736 with `-Pcompanions` and 729 of 729 with `-Pquests` (174
+quests), on main's 0.85.0 merged in; on 0.84.0 they had passed twice, before and after the last change (the biome's own
+zombie villager entry dropped at the limit). The dev world checks ran before the merge, as 0.85.0 touches neither
+spawning nor the converter. Pictures in `builds/screenshots/0.86.0`.
+
+**Known gaps** (not to fix unless asked): zombie villagers a player brings into a ruin, or cures there, count towards
+its three, so a curing pen in a ruin keeps new ones from rising until those are cured or taken away; two villages
+within 32 blocks of each other count some of the same zombie villagers. The intake panel was the only mark of where the
+blast goes in: the wind box's side is now plain industrial iron, as the other stand is.
+
+## 124. Raw ores, crushed ores and cold furnaces out of JEI, and Jade's tools (0.87.0)
+
+Taran wrote on 2026-12-01 at 17:02 UTC, in a list of nine changes (the others went to "Light fires with sticks before
+flint", 0.85.0, and "Fix village zombies and Bessemer plane", 0.86.0): "Remove raw copper, raw zinc, and raw iron from
+JEI.", "Replace or remove Create's crushed raw ores.", "Remove Minecraft's furnace, blast furnace, and smoker from JEI."
+and "Jade still shows wooden tools." Read as: what the game still registers but nothing gives any more (raw iron, copper
+and zinc, and raw gold and the four raw ore blocks with them, as nothing gives those either) leaves JEI, and the recipes
+that only make or take it with it; Create's crushed ores are removed, as each real mineral goes its own way to its metal
+(section 56, 0.42.0), and what they did that still makes sense goes on with the minerals; the Cold Furnace, smoker and
+blast furnace leave JEI while furnaces are cold; and Jade's harvest tool icon shows this mod's tools. Built on main at
+0.84.0 (28f929ce), with main's 0.85.0 (5d4fa850) and 0.86.0 (4439c4d2) merged in. Claimed as 0.86.0, a claim lost to
+another thread's; built as 0.87.0.
+
+**Left out of JEI.** `compat/Leftovers.java` names what the mod has left behind, with nothing of JEI's in it so the
+GameTests can hold the recipes to it. Gone from the game: vanilla's raw iron, copper and gold, Create's raw zinc, their
+four blocks and all thirteen of Create's crushed ores; these are out of every creative tab too (`Leftovers.fillTabs`, as
+wooden and stone tools are), so out of JEI's list, which is built from the tabs. While furnaces are cold (the server
+config can light them, and then they come back): the Cold Furnace, smoker and blast furnace, which stay in the creative
+tabs. The JEI plugin takes those out of the list and hides every recipe, on any tab, that makes one, or has a slot that
+only something gone from the game fills (`Leftovers.needsOrMakes`; JEI otherwise keeps such a recipe and shows the
+hidden item in its slot): crafting raw ore into its block and back, melting raw ore blocks and raw zinc, the blast
+furnace's raw iron, and the smoker's and blast furnace's own crafting. A recipe whose slot a mineral fills too stays and
+shows only the mineral (melting by `forge:raw_materials/iron`), and so does one that only takes a Cold Furnace (the
+furnace minecart). The Furnace tab, which the plugin builds itself, shows only what is left of a firing or smelting that
+took raw ore. The furnaces' info pages ("This has gone cold for good", "Villagers still work at it, though") are gone
+with them. Smokers and blast furnaces are still crafted round a Furnace for butchers and armorers; JEI just no longer
+shows how while they are cold.
+
+**Create's crushed ores, removed.** What they did goes on with the real minerals:
+- **Ore blocks** Create crushed into crushed ore crush into the minerals that took their place in the world
+  (`OreBodies.vanillaOres()`), a mineral and three quarters of another and experience, as the mod's own ores crush: iron
+  ore into hematite, deepslate iron ore into magnetite, copper ores into chalcopyrite, gold ores into gold quartz,
+  Create's zinc ores into sphalerite. Any mod's aluminium ore (`forge:ores/aluminum`, bauxite ore among them) crushes
+  into bauxite, as the mod's own bauxite ore crushing did; both matched bauxite ore until now, and the mod's is gone.
+- **Gold quartz**, which crushed as raw gold (its tag) into crushed gold that washed into nine nuggets and half the time
+  a quartz, crushes straight into nine gold nuggets, a quartz half the time and three quarters of two experience
+  nuggets.
+- **Two blooms at Blazing**: bog iron, hematite, magnetite and vanilla's iron ore fire into two blooms at Blazing, as
+  crushed raw iron did.
+- **The electromagnet** pulls magnetite's iron out as nuggets, nine and three quarters of nine more, where it gave one
+  crushed iron and three quarters of another (which its own magnet then pulled about nine nuggets apiece out of).
+- **The precision mechanism**'s scraps have gold nuggets (5 in 150) where crushed gold (2) and gold nuggets (3) were.
+Off (`forge:false`): Create's crushing of raw ore and raw ore blocks of all thirteen metals (the minerals in
+`forge:raw_materials` crushed as those), of the six ores no mod here has (nickel, osmium, platinum, quicksilver, silver,
+uranium), its washing of crushed ore, smelting and blasting of crushed copper, gold and zinc (iron's were off already),
+and Power Grid's magnetizing of crushed iron: 43 recipes, and 10 of Create's taken over (the nine ore crushings and the
+precision mechanism). The mod's own melting of crushed ore, firing of crushed iron into blooms and blast furnace charge
+of crushed iron are gone. Recipes Create loads only with another mod (its compat ones) are left alone, and so are tin
+and lead ore and Create's ore stones, already taken over or off. The items stay registered, as Create's, unobtainable.
+`tools/gen_ores.py`'s `crushed_ores()` reads Create's and Power Grid's jars for every recipe that names a crushed ore
+and writes all of this. The Ponder bloom step ("At Blazing, iron ore fires into two blooms instead of one"), the bloom
+quest (now "Iron Ore Won't Smelt") and the Iron quest ("Fire ore at Blazing and it gives two blooms for one", where it
+said Create's crushing and washing still work) say so.
+
+**Jade.** Jade's harvest tool icon, beside a block's name, is the first tool on its lists that harvests the block:
+wooden, stone, iron, diamond and netherite pickaxes, axes, shovels and hoes, and a wooden sword for cobwebs and bamboo,
+so it showed tools the game no longer has. `compat/jade/RemixJadePlugin` (loaded by Jade only where it is installed;
+build.gradle compiles against Jade 11.13.3 and puts it in `-Pcompanions` runs) puts this mod's lists in their place by
+name (`JadeTools`): flint, bronze, iron, diamond and netherite, and the flint knife for the sword's blocks, keeping any
+block Jade or another mod added to a list by hand. So stone and hematite show a flint pickaxe, logs a flint hatchet,
+dirt a flint shovel, hay a flint hoe, gold quartz and kimberlite's diamonds an iron pickaxe (flint and bronze rank below
+iron), obsidian a diamond one and cobwebs the flint knife. Shears are Jade's own, as they were. Jade shows no tool at
+all for a block that what the player holds makes no headway on, as for bedrock, and bare hands make none on a log
+(0.43.2), so a log showed no tool until an axe was in hand, when the hint is needed least. `NeededTool` shows it there,
+beside the name as Jade does, under Jade's own harvest tool settings and with none of its own.
+
+**Load order.** With Jade on the classpath, `-Pcompanions` runs sorted Forge after this mod, and in a dev run Forge's
+jar carries all of vanilla's data, so its copies of vanilla's files sat above this mod's: vanilla's wooden tools and
+trapped chest came back and three companion GameTests failed. `mods.toml` now loads this mod after Forge (`ordering =
+"AFTER"`), as it was in practice; a real Forge jar holds none of vanilla's data, so outside dev runs nothing changes.
+
+**Checked** with GameTests in a fresh test world, with 0.85.0 merged in and again with 0.86.0: 732 of 732 plain, 740 of
+740 with `-Pcompanions` and 732 of 732 with `-Pquests` (174 quests), four new among them.
+`LeftoversTests.jeiLeavesOutRawOresColdFurnacesAndWhatMakesThem`: what is gone is the eight raw ores and blocks and the
+thirteen crushed ores, and nothing else; the three furnaces are left out only while furnaces are cold; hematite, gold
+quartz, iron ingots, iron ore and the furnace minecart stay; the smoker's and blast furnace's crafting, raw iron's and
+its block's, melting a raw iron block and raw zinc, firing raw iron and the blast furnace's raw iron charge are left
+out, while the furnace recipe (which makes the Furnace), the furnace minecart, melting by `forge:raw_materials`, firing
+hematite and the blast furnace's hematite charge stay; with furnaces lit the smoker's and blast furnace's crafting come
+back. `LeftoversTests.whatIsGoneIsInNoCreativeTab`: no creative tab shows a raw or crushed ore or gives one to the
+search tab, and the three furnaces and iron ingots are still in one.
+`OreTests.crushedOresAreGoneAndTheMineralsDoTheirWork`: the thirteen crushed ores are registered and gone; no recipe
+makes or takes one, a sequenced assembly's scraps included; every old ore block crushes into the mineral that replaced
+it and only that; gold quartz crushes one way, into nine gold nuggets and now and then a quartz; the electromagnet pulls
+more than nine iron nuggets out of magnetite; bauxite ore crushes one way, into bauxite; and the precision mechanism's
+scraps give gold nuggets 5 in 150. `KilnTests.kilnBlazingDoublesIronMinerals` (hematite at Blazing gives two blooms,
+where crushed iron did) and `OreTests`' melting and Blazing checks changed with them. With Jade (`-Pcompanions`),
+`jadeShowsThisModsTools`: five lists by Jade's names, no wooden, stone or gold tool on them, the first tool each shows
+for stone, hematite ore, gold quartz ore, kimberlite's diamond ore, obsidian, an oak log, dirt, hay and a cobweb; and
+that Jade shows a log no tool bare-handed or with a pickaxe in hand, which `NeededTool` fills, while it shows planks'
+tool, a log's with a hatchet in hand, and nothing for bedrock. The companion runs failed three tests until the load
+order fix above (the ruins whole and in parts differed in their rotted logs and vines, and vanilla's wooden tools and
+trapped chest crafted). In a dev client joined to a dev server (`-Pcompanions`), by hand: JEI's search found no raw ore
+but food, no crushed ore, and of the furnaces only this mod's and the furnace minecart; iron ore's uses showed its
+crushing into hematite and the Furnace tab's Searing firing with Blazing's two blooms; Jade, in survival, showed the
+tools listed above, and an oak log the flint hatchet bare-handed or with a flint pickaxe in hand (with the hatchet in
+hand, Jade's own icon and a tick). One review round, a read of the whole change: nothing more to fix. Pictures in
+`builds/screenshots/0.87.0`.
+
+**Known gaps** (not to fix unless asked): vanilla's old iron, copper and gold ore blocks and Create's zinc ore still
+show in JEI and the creative tabs, as a player can still hold one (they crush into the minerals); a recipe that names a
+crushed ore only through a tag would not be caught by `crushed_ores()` (none does in this pack); JEI's info pages and
+other tabs that hold no recipe objects of the game's own (anvil repair, brewing) are not looked through, and none of
+them shows a raw or crushed ore here; Jade's harvest tool lists are Jade's own code, not its API, so a Jade whose lists
+differ from 11.13.3's logs an error at load and keeps its own icons.

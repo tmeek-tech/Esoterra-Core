@@ -20,7 +20,8 @@ row on any natural stone or cobblestone chip off a sharp flake, **Knapped Flint*
 too, a strike each push). Three flakes and a stick make the hatchet right in the inventory grid (leaves drop sticks more often for it); flakes and sticks make a pickaxe, shovel and hoe in vanilla's shapes, and a
 **knife** in place of the sword that stabs rather than sweeps (a dagger with Better Combat). Flint mines whatever stone
 did, iron ore included (every real ore but gold quartz), as fast as iron, but lasts 65 uses, half of stone's. Chests, mobs and toolsmiths that would
-hand out a wooden or stone tool hand out the flint one.
+hand out a wooden or stone tool hand out the flint one, and Jade shows the flint tool a block wants where it showed a
+wooden one, the hatchet on a log even bare-handed.
 
 **Fire from sticks.** A campfire is two sticks on two logs, made right in the inventory grid with no coal, and it goes
 down unlit. Hold use on it with a stick: it smokes, and after three seconds of rubbing it catches and the stick is used
@@ -84,8 +85,8 @@ Searing. It works at any speed (2 su per RPM); a crank at the back pumps the lid
 an anvil (or one Mechanical Press) beat out an ingot and often **Slag**, which fertilises like bone meal and washes
 back into iron nuggets.
 Before there is iron for an anvil, a **Stone Anvil** (smooth stone, stone and cobblestone in the anvil's pattern) does
-the striking: it has no menu, cracks as you work it, and crumbles after about fifteen blooms. Crushed raw iron fired
-at Blazing gives two blooms. Ancient debris needs a Blazing furnace.
+the striking: it has no menu, cracks as you work it, and crumbles after about fifteen blooms. Iron ore of any kind fired at
+Blazing gives two blooms. Ancient debris needs a Blazing furnace.
 
 **Steel.** Four iron ingots, four Coal Coke and a clay ball to seal them make a **Cementation Pack**. Fired at Searing,
 from any heat source, the iron soaks up carbon and comes out as four **Blister Steel**, the slowest firing there is.
@@ -249,7 +250,7 @@ its metal. They go faster the more power they take, up to their metal's pump spe
 aluminium), draw what Power Grid's draws, and hold, rust or melt as their metal's pipes do. There is no brass one: the
 Brass Mechanical Pump's handwheel does its job, and one from an older world is Power Grid's pump.
 
-**The Crucible.** A fired clay pot hung on a shaft. It melts ingots, nuggets, sheets, blocks and raw or crushed ore
+**The Crucible.** A fired clay pot hung on a shaft. It melts ingots, nuggets, sheets, blocks and ore
 (90 mB an ingot) with the heat under it: tin, lead and solder at Warm; zinc and aluminium at Hot; copper, gold, brass
 and bronze at Searing; iron, steel and netherite over a superheated Blaze Burner. Metal tools and armour, Create's
 diving gear among them, melt into half the metal they were made of. Metals that meet in it join as brass, bronze
@@ -508,8 +509,9 @@ fields; with Immersive Weathering, some houses have burned down to charred shell
 the older the ruin and the more rain reached it: rotted logs, planks, stairs, slabs, fences, gates, and doors and
 trapdoors with boards missing, in every overworld wood. Rotted wood breaks in a moment and leaves a stick now and then
 (itself with Silk Touch), mushrooms grow on it in any light, and a rotted floor can give way if you jump or drop onto
-it. After dark, every zombie or husk that spawns in a ruin is a zombie villager. Villagers cannot breed; the only way
-to get one is to cure a zombie villager.
+it. After dark, the zombies that spawn in a ruin are zombie villagers, one at a time, until it has three about; past
+that they are plain zombies until one of the three is gone. Villagers cannot breed; the only way to get one is to cure
+a zombie villager.
 
 **Walkways and decor.** Steel **catwalks** (bar grating in the top of the block, flush with a floor beside it, banded where
 they end), **catwalk stairs** railed on their open sides, **railings** that go on the edge you aim at, and **caged
@@ -611,7 +613,8 @@ with the energy it takes, a Casting tab every molten metal poured into a sand mo
 work in the middle, over a campfire, lava or a blaze burner when it needs heat, and a bar giving the heat, time, speed,
 charge or energy, with a slot on its end cycling through what heats it that hot. Every metal's machines join Create's tabs for their machine. Information pages explain the Water
 Cooler, the Radiator and warm water, cold water, coolant, hot coolant and liquid oxygen. Vanilla's furnace, smoker, blast furnace and fuel tabs are hidden while they are
-cold.
+cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc, their blocks and Create's crushed
+ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
 time it starts, unless a book is already there: 167 quests in 19 chapters, from the first fire to the moon, with

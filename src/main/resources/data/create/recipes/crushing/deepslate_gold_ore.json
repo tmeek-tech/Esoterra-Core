@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_gold_ore"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "item": "mcremix:gold_quartz"
+    },
+    {
+      "item": "mcremix:gold_quartz",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    }
+  ]
+}

@@ -145,10 +145,15 @@ dependencies {
     implementation("io.github.llamalad7:mixinextras-forge:${mixin_extras_version}")
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
+    // Jade 11.13.3 (by Modrinth version id): its harvest tool lists are swapped for this mod's tools (compat/jade, 0.87.0).
+    // Only compiled against: Jade loads the plugin itself where it is installed
+    modCompileOnly 'maven.modrinth:jade:xJQHCmWJ'
+
     // ./gradlew runGameTestServer -Pcompanions (or runClient -Pcompanions) also loads the mods this one is played
-    // alongside, by Modrinth version id: Immersive Weathering 2.0.5 with Moonlight 2.16.36, WWOO 2.0.0, and
-    // Better Combat 1.9.0 with playerAnimator 1.0.2-rc1 and Cloth Config 11.1.136
+    // alongside, by Modrinth version id: Immersive Weathering 2.0.5 with Moonlight 2.16.36, WWOO 2.0.0,
+    // Better Combat 1.9.0 with playerAnimator 1.0.2-rc1 and Cloth Config 11.1.136, and since 0.87.0 Jade 11.13.3
     if (project.hasProperty('companions')) {
+        modRuntimeOnly 'maven.modrinth:jade:xJQHCmWJ'
         modRuntimeOnly 'maven.modrinth:immersive-weathering:Fl2lADP9'
         modRuntimeOnly 'maven.modrinth:moonlight:hzhhCbQ3'
         modRuntimeOnly 'maven.modrinth:wwoo:cNiETBJi'

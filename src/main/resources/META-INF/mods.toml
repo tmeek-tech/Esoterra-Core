@@ -15,7 +15,7 @@ ${mod_description}
 modId = "forge"
 mandatory = true
 versionRange = "[47.1.3,)"
-ordering = "NONE"
+ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]

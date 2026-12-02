@@ -14,6 +14,7 @@ import com.mcremix.kiln.KilnFuels;
 import com.mcremix.kiln.KilnProcessing;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModOres;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
@@ -249,18 +250,19 @@ public class KilnTests {
 	}
 
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
-	public static void kilnBlazingDoublesCrushedIron(GameTestHelper h) {
+	public static void kilnBlazingDoublesIronMinerals(GameTestHelper h) {
+		// Create's crushed raw iron did this until it went (0.87.0); now the iron minerals themselves do
 		BlockPos burner = p(4, 2, 4), pos = p(4, 3, 4);
 		fedBurner(h, burner, new ItemStack(AllItems.BLAZE_CAKE.get()));
 		h.setBlock(pos, ModBlocks.KILN.getDefaultState());
 		KilnBlockEntity kiln = kiln(h, pos);
-		kiln.insertIntoChamber(new ItemStack(AllItems.CRUSHED_IRON.get()));
+		kiln.insertIntoChamber(new ItemStack(ModOres.HEMATITE.get()));
 
 		h.succeedWhen(() -> {
 			h.assertTrue(kiln.getHeat() == HeatLevel.BLAZING, "a superheated burner should make the kiln Blazing, kiln is " + kiln.getHeat());
-			h.assertTrue(kiln.getChamberItem(0).isEmpty(), "waiting for the crushed iron to fire");
+			h.assertTrue(kiln.getChamberItem(0).isEmpty(), "waiting for the hematite to fire");
 			h.assertTrue(trayCount(kiln, ModItems.IRON_BLOOM.get()) == 2,
-				"crushed raw iron at Blazing should give two blooms, got " + trayCount(kiln, ModItems.IRON_BLOOM.get()));
+				"hematite at Blazing should give two blooms, got " + trayCount(kiln, ModItems.IRON_BLOOM.get()));
 		});
 	}
 
@@ -326,9 +328,6 @@ public class KilnTests {
 		SimpleContainer rawIron = new SimpleContainer(new ItemStack(Items.RAW_IRON));
 		h.assertFalse(level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, rawIron, level).isPresent(), "raw iron should not smelt");
 		h.assertFalse(level.getRecipeManager().getRecipeFor(RecipeType.BLASTING, rawIron, level).isPresent(), "raw iron should not blast");
-		SimpleContainer crushed = new SimpleContainer(new ItemStack(AllItems.CRUSHED_IRON.get()));
-		h.assertFalse(level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, crushed, level).isPresent(),
-			"crushed raw iron should not smelt into an ingot");
 		h.assertTrue(level.getRecipeManager().byKey(new ResourceLocation("minecraft", "smoker")).isPresent(),
 			"smokers should still be craftable");
 
