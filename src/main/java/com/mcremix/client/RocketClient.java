@@ -107,11 +107,7 @@ public final class RocketClient {
 			plume(level, mouth, throttle, air);
 			if (air)
 				trail(client, last, mouth, throttle);
-			// the flame, seen from afar
-			RandomSource random = level.random;
-			for (int i = 0; i < 2; i++)
-				RocketParticles.flame(client, mouth.add(spread(random, 0.3), -0.6 - random.nextDouble() * 1.5,
-					spread(random, 0.3)), new Vec3(0, -0.6 * throttle, 0), 0.9f + 0.9f * throttle);
+			tongues(client, mouth, throttle);
 		}
 	}
 
@@ -144,10 +140,41 @@ public final class RocketClient {
 		Minecraft.getInstance().getSoundManager().play(sound);
 	}
 
-	/** One tick of one nozzle's exhaust, at {@code strength} of full power. */
-	static void plume(Level level, Vec3 mouth, double strength, boolean air) {
+	/**
+	 * One tick of one nozzle's exhaust, at {@code strength} of full power: its flame, and whatever it hits, found looking
+	 * down from the bell. Since 0.89.0 each part of it is a function of its own, as a Ponder scene makes the same
+	 * particles (com.mcremix.ponder.Plume) where looking down would find the rocket's own blocks.
+	 */
+	public static void plume(Level level, Vec3 mouth, double strength, boolean air) {
 		if (level == null)
 			return;
+		exhaust(level, mouth, strength, air);
+		BlockPos from = BlockPos.containing(mouth.x, mouth.y - 0.5, mouth.z);
+		for (int down = 0; down < 24; down++) {
+			BlockPos pos = from.below(down);
+			BlockState state = level.getBlockState(pos);
+			if (state.isAir() || state.getCollisionShape(level, pos).isEmpty())
+				continue;
+			hit(level, mouth, pos, state, down, strength, air);
+			break;
+		}
+	}
+
+	/**
+	 * The exhaust hitting {@code state} at {@code pos}, the first thing under the bell, {@code down} blocks below the
+	 * bell's own: a pad takes the flame into its trench and out of its vents, felt up to 24 blocks; plain ground takes it
+	 * from 16.
+	 */
+	public static void hit(Level level, Vec3 mouth, BlockPos pos, BlockState state, int down, double strength,
+		boolean air) {
+		if (state.getBlock() instanceof LaunchPadBlock pad)
+			vents(level, pad.origin(pos, state), pad.facing(state), strength * (1 - down / 24.0), air);
+		else if (down < 16)
+			wash(level, mouth, pos.getY() + 1, state, strength, 1 - down / 16.0, air);
+	}
+
+	/** The flame out of the bell, and in air the smoke under it, at {@code strength} of full power. */
+	public static void exhaust(Level level, Vec3 mouth, double strength, boolean air) {
 		RandomSource random = level.random;
 		int flames = 1 + Math.round((float) (3 * strength));
 		for (int i = 0; i < flames; i++)
@@ -157,39 +184,38 @@ public final class RocketClient {
 		if (air && random.nextFloat() < 0.7f * strength)
 			level.addParticle(ParticleTypes.LARGE_SMOKE, mouth.x + spread(random, 0.4), mouth.y - 1.5,
 				mouth.z + spread(random, 0.4), spread(random, 0.05), -0.25 * strength, spread(random, 0.05));
+	}
 
-		// what the exhaust hits
-		BlockPos from = BlockPos.containing(mouth.x, mouth.y - 0.5, mouth.z);
-		for (int down = 0; down < 24; down++) {
-			BlockPos pos = from.below(down);
-			BlockState state = level.getBlockState(pos);
-			if (state.isAir() || state.getCollisionShape(level, pos).isEmpty())
-				continue;
-			double close = 1 - down / 24.0;
-			// a pad takes the flame into its trench and out of its vents
-			if (state.getBlock() instanceof LaunchPadBlock pad && level instanceof ClientLevel client) {
-				vents(client, pad.origin(pos, state), pad.facing(state), strength * close, air);
-				break;
+	/**
+	 * The exhaust washing over the ground under the bell, {@code top} its height and {@code ground} what it is made of,
+	 * {@code close} how near (1 on it, 0 sixteen blocks above): smoke and cloud rolling out in air, and where there is
+	 * none, the ground itself thrown up as dust.
+	 */
+	public static void wash(Level level, Vec3 mouth, int top, BlockState ground, double strength, double close,
+		boolean air) {
+		RandomSource random = level.random;
+		double y = top + 0.05;
+		int puffs = Math.round((float) ((1 + 3 * strength) * close));
+		for (int i = 0; i < puffs; i++) {
+			double angle = random.nextDouble() * Math.PI * 2;
+			double speed = (0.25 + random.nextDouble() * 0.35) * close;
+			double dx = Math.cos(angle), dz = Math.sin(angle);
+			if (air) {
+				level.addParticle(random.nextInt(5) == 0 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : ParticleTypes.CLOUD,
+					mouth.x + dx * 0.5, y, mouth.z + dz * 0.5, dx * speed, 0.02, dz * speed);
+			} else if (ground.getRenderShape() != RenderShape.INVISIBLE) {
+				level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, ground), mouth.x + dx * 0.5, y,
+					mouth.z + dz * 0.5, dx * speed * 2, 0.2 + random.nextDouble() * 0.2, dz * speed * 2);
 			}
-			if (down >= 16)
-				break;
-			double top = pos.getY() + 1.05;
-			close = 1 - down / 16.0;
-			int puffs = Math.round((float) ((1 + 3 * strength) * close));
-			for (int i = 0; i < puffs; i++) {
-				double angle = random.nextDouble() * Math.PI * 2;
-				double speed = (0.25 + random.nextDouble() * 0.35) * close;
-				double dx = Math.cos(angle), dz = Math.sin(angle);
-				if (air) {
-					level.addParticle(random.nextInt(5) == 0 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : ParticleTypes.CLOUD,
-						mouth.x + dx * 0.5, top, mouth.z + dz * 0.5, dx * speed, 0.02, dz * speed);
-				} else if (state.getRenderShape() != RenderShape.INVISIBLE) {
-					level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), mouth.x + dx * 0.5, top,
-						mouth.z + dz * 0.5, dx * speed * 2, 0.2 + random.nextDouble() * 0.2, dz * speed * 2);
-				}
-			}
-			break;
 		}
+	}
+
+	/** The flame as it's seen from afar, flying: two long tongues of it under the bell, as big as the throttle is open. */
+	public static void tongues(Level level, Vec3 mouth, double throttle) {
+		RandomSource random = level.random;
+		for (int i = 0; i < 2; i++)
+			RocketParticles.flame(level, mouth.add(spread(random, 0.3), -0.6 - random.nextDouble() * 1.5,
+				spread(random, 0.3)), new Vec3(0, -0.6 * throttle, 0), (float) (0.9 + 0.9 * throttle));
 	}
 
 	/**
@@ -197,7 +223,7 @@ public final class RocketClient {
 	 * the one opposite, in billows of smoke that grow as they slow and climb, with flame at the vents' mouths at full
 	 * power. On the moon, there is no air to billow: dust and flame only.
 	 */
-	static void vents(ClientLevel level, BlockPos origin, Direction facing, double strength, boolean air) {
+	public static void vents(Level level, BlockPos origin, Direction facing, double strength, boolean air) {
 		if (strength <= 0.02)
 			return;
 		RandomSource random = level.random;
@@ -223,7 +249,7 @@ public final class RocketClient {
 	}
 
 	/** The plume left behind as it climbs: puffs laid along the way it went, which hang in the air and spread. */
-	static void trail(ClientLevel level, Vec3 from, Vec3 to, double strength) {
+	public static void trail(Level level, Vec3 from, Vec3 to, double strength) {
 		if (from == null || to.y > TRAIL_TOP || from.distanceToSqr(to) > 80 * 80)
 			return;
 		RandomSource random = level.random;
@@ -242,9 +268,14 @@ public final class RocketClient {
 	static void vapour(ClientLevel level, RocketEntity stage) {
 		if (Moon.isAirless(level) || stage.tickCount % 2 != 0)
 			return;
+		vapour(level, stage.position());
+	}
+
+	/** A puff of that vapour, from somewhere round the foot of a falling stage whose lowest corner is at {@code at}. */
+	public static void vapour(Level level, Vec3 at) {
 		RandomSource random = level.random;
-		Vec3 at = stage.position().add(1.5 + spread(random, 1.2), 1 + random.nextDouble() * 3, 1.5 + spread(random, 1.2));
-		RocketParticles.smoke(level, at, Vec3.ZERO, 1.2f + random.nextFloat(), 120, 0.95f);
+		Vec3 puff = at.add(1.5 + spread(random, 1.2), 1 + random.nextDouble() * 3, 1.5 + spread(random, 1.2));
+		RocketParticles.smoke(level, puff, Vec3.ZERO, 1.2f + random.nextFloat(), 120, 0.95f);
 	}
 
 	/** A hydrogen tank venting what boils off, in white puffs from the valve at the top of its fuel line. */
@@ -252,7 +283,11 @@ public final class RocketClient {
 		Level level = tank.getLevel();
 		if (level == null || level.random.nextInt(12) != 0 || !(tank.getBlockState().getBlock() instanceof RocketSectionBlock<?> block))
 			return;
-		BlockPos origin = block.origin(tank.getBlockPos(), tank.getBlockState());
+		valve(level, block.origin(tank.getBlockPos(), tank.getBlockState()));
+	}
+
+	/** One puff of hydrogen let off from the valve of the tank whose lowest corner is {@code origin}. */
+	public static void valve(Level level, BlockPos origin) {
 		// the fuel line runs up the north-east flat
 		Vec3 valve = Vec3.atLowerCornerOf(origin).add(1.5 + 1.15, 1.95, 1.5 - 1.15);
 		RandomSource random = level.random;

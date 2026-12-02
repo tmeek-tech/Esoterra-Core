@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.client.model.DynamicFluidContainerModel;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
@@ -47,6 +48,8 @@ public class McRemixClient {
 		modBus.addListener(MoonSky::register);
 		modBus.addListener(MoonAirOverlay::register);
 		modBus.addListener(RocketClient::registerOverlays);
+		modBus.addListener(RocketParticles::registerProviders);
+		MinecraftForge.EVENT_BUS.addListener(PonderTextures::onClientTick);
 		modBus.addListener((TextureStitchEvent.Post event) -> FluidColours.forget());
 		CarClient.init(modBus);
 		PonderIndex.addPlugin(new ModPonderPlugin());

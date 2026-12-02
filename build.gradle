@@ -161,6 +161,12 @@ dependencies {
         modRuntimeOnly 'maven.modrinth:playeranimator:xe2EVE6q'
         modRuntimeOnly 'maven.modrinth:cloth-config:t8TXrZvZ'
     }
+    // ./gradlew runClient -Pembeddium also loads Embeddium 0.3.31, which Taran plays with (Oculus needs it). It animates
+    // only the textures it sees drawn, which left fire, campfires and water still in Ponder scenes until 0.89.0
+    // (client/PonderTextures). Dev only, never in the jar
+    if (project.hasProperty('embeddium')) {
+        modRuntimeOnly 'maven.modrinth:embeddium:UTbfe5d1'
+    }
     // ./gradlew runClient -Pcompanions -PexplorationRemix=<path to a jar> also loads Exploration Remix, Taran's other
     // mod (it needs Immersive Weathering, which -Pcompanions brings), to see the ore bodies in its deep layers. The jar
     // is one zipped from its build's classes and resources (Mojang names, its refmap and manifest added), not its

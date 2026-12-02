@@ -6,6 +6,7 @@ import com.mcremix.McRemix;
 import com.mcremix.assembly.BlueprintIcon;
 import com.mcremix.rocket.LaunchPadBlock;
 import com.mcremix.rocket.LaunchPadBlockEntity;
+import com.mcremix.rocket.PlumeParticles;
 import com.mcremix.rocket.RocketCargoBlock;
 import com.mcremix.rocket.RocketCargoBlockEntity;
 import com.mcremix.rocket.RocketContraption;
@@ -34,6 +35,7 @@ import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
+import net.minecraft.core.particles.ParticleType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -42,6 +44,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
@@ -55,6 +58,15 @@ public class ModRocket {
 
 	public static final RegistryObject<ContraptionType> CONTRAPTION = CONTRAPTION_TYPES.register("rocket",
 		() -> new ContraptionType(RocketContraption::new));
+
+	private static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister
+		.create(ForgeRegistries.PARTICLE_TYPES, McRemix.ID);
+
+	/** A rocket's smoke and flame (0.89.0): the launch's own, in the world and in its Ponder scenes alike. */
+	public static final RegistryObject<ParticleType<PlumeParticles.Smoke>> ROCKET_SMOKE = PARTICLE_TYPES.register(
+		"rocket_smoke", () -> PlumeParticles.type(PlumeParticles.Smoke.DESERIALIZER, PlumeParticles.Smoke.CODEC));
+	public static final RegistryObject<ParticleType<PlumeParticles.Flame>> ROCKET_FLAME = PARTICLE_TYPES.register(
+		"rocket_flame", () -> PlumeParticles.type(PlumeParticles.Flame.DESERIALIZER, PlumeParticles.Flame.CODEC));
 
 	/**
 	 * A steel deck with fuel lines through it, formed from steel casing round andesite bars since 0.70.0, so it has no
@@ -180,5 +192,6 @@ public class ModRocket {
 
 	public static void register(IEventBus modBus) {
 		CONTRAPTION_TYPES.register(modBus);
+		PARTICLE_TYPES.register(modBus);
 	}
 }

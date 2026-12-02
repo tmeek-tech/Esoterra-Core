@@ -599,7 +599,8 @@ heat, colours and burning, the Arc Furnace, flying to the moon, rockets in stage
 own scenes for them. Each scene is a small build on a floor that fits it (mud bricks by the Furnace, dark oak in the
 lab, concrete in the plant, grass in the field), with a few props at its back and pipes in the metal that suits what
 they carry. Any scene can be paused, with the button beside Replay or the forward key (W), and a scene
-opened by holding W starts playing.
+opened by holding W starts playing. The rocket's scenes show the very flame and smoke a launch makes, and fire,
+campfires, lava and water move in every scene with Embeddium or Oculus too (0.89.0).
 
 **JEI.** A Furnace tab lists everything a furnace fires with the heat and time it needs, a Furnace Heat tab shows
 which fuels and which blocks underneath give each heat level, a Striking Blooms tab shows the anvil recipe, a Knapping tab flint struck on stone, and
@@ -672,7 +673,9 @@ Needs JDK 17 (Gradle downloads one through the foojay toolchain resolver if none
 ./gradlew runClient -PjoinServer=localhost -PponderAudit=check,shots,quit
                               # with runServer up: plays every Ponder scene, checks its blocks and text keys,
                               # and shoots it at 1280x720 into run/ponder-audit (tools/ponder_sheets.py lays
-                              # the shots out); only=<scene id> for one scene
+                              # the shots out); only=<scene id> for one scene; with shots, film=<from>-<to>
+                              # shoots every tick from one to the other instead of the keyframes
+./gradlew runClient -Pembeddium   # also loads Embeddium, as Oculus players have it
 ```
 
 If `create_version=6.0.8-+` in `gradle.properties` does not resolve, set it to `6.0.7-281`.
