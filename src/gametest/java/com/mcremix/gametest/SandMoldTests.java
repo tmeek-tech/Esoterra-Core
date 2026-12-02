@@ -178,8 +178,8 @@ public class SandMoldTests {
 		h.succeed();
 	}
 
-	/** A file of the mod's client assets, read straight out of the mod. */
-	private static Path resource(String... path) {
+	/** A file of the mod's client assets, read straight out of the mod (FluidLookTests reads them too). */
+	static Path resource(String... path) {
 		return ModList.get().getModFileById(McRemix.ID).getFile()
 			.findResource(Stream.concat(Stream.of("assets", McRemix.ID), Arrays.stream(path)).toArray(String[]::new));
 	}
@@ -204,7 +204,7 @@ public class SandMoldTests {
 		}
 	}
 
-	private static JsonObject json(String... path) {
+	static JsonObject json(String... path) {
 		try (Reader reader = Files.newBufferedReader(resource(path))) {
 			return JsonParser.parseReader(reader).getAsJsonObject();
 		} catch (IOException e) {

@@ -4647,182 +4647,25 @@ def red_mud_lang():
     }
 
 
-# the chemical works' liquids (Chemical.java): dark, base, light, and how opaque (255 solid; less, see-through)
-CHEMICALS = {
-    # coal tar: black with a brown cast, its slow surface catching the light in thin lines
-    'coal_tar': ((0x0C, 0x0A, 0x08), (0x26, 0x20, 0x1B), (0x74, 0x6A, 0x60), 255),
-    # wood spirit: thin and clear, a pale straw colour
-    'wood_spirit': ((0xA8, 0x9C, 0x7C), (0xD8, 0xCC, 0xA8), (0xFA, 0xF4, 0xE2), 150),
-    # ferric chloride: dark rusty brown, opaque
-    'ferric_chloride': ((0x2E, 0x14, 0x06), (0x5C, 0x30, 0x10), (0xA8, 0x6A, 0x30), 255),
-    # chlorine: a pale yellow-green haze
-    'chlorine': ((0x9C, 0xB0, 0x40), (0xC4, 0xD4, 0x6C), (0xE8, 0xF0, 0xB0), 130),
-    # caustic soda: clear lye, faintly milky
-    'caustic_soda': ((0xB4, 0xC0, 0xC0), (0xE4, 0xEC, 0xEC), (0xFF, 0xFF, 0xFF), 160),
-    # bauxite liquor: cloudy orange, the bauxite's red still in it
-    'bauxite_liquor': ((0x7C, 0x40, 0x1C), (0xC8, 0x84, 0x4E), (0xF0, 0xC0, 0x90), 255),
-    # salt water: the sea's blue-green, a little greyer and clearer than a river's
-    'salt_water': ((0x1C, 0x46, 0x78), (0x36, 0x6C, 0xA8), (0x9C, 0xC8, 0xEC), 170),
-    # hydrogen: all but invisible, a faint cold shimmer
-    'hydrogen': ((0xC8, 0xD8, 0xE8), (0xE4, 0xEC, 0xF8), (0xFF, 0xFF, 0xFF), 70),
-    # ethanol: clear as water but colder and brighter, with no blue in it
-    'ethanol': ((0xB8, 0xC8, 0xD0), (0xE0, 0xEA, 0xEE), (0xFF, 0xFF, 0xFF), 110),
-    # ethylene: a faint warm haze
-    'ethylene': ((0xD8, 0xC8, 0xB0), (0xF0, 0xE6, 0xD6), (0xFF, 0xFC, 0xF4), 80),
-    # vinyl chloride: a faint lilac haze, heavier than ethylene's
-    'vinyl_chloride': ((0xC0, 0xB8, 0xC8), (0xE2, 0xDC, 0xEA), (0xFF, 0xFF, 0xFF), 90),
-    # hydrogen chloride: all but colourless, a pale grey fume
-    'hydrogen_chloride': ((0xC4, 0xC8, 0xC0), (0xE6, 0xEA, 0xE2), (0xFF, 0xFF, 0xFF), 80),
-    # hydrochloric acid: clear, with the faint yellow cast of the acid as it's sold
-    'hydrochloric_acid': ((0xBC, 0xC0, 0x94), (0xE6, 0xE8, 0xC4), (0xFF, 0xFF, 0xF0), 130),
-    # ethylene dichloride: clear and oily, a faint green sheen on it
-    'ethylene_dichloride': ((0xB4, 0xC0, 0xA4), (0xE8, 0xEE, 0xDA), (0xFF, 0xFF, 0xF4), 120),
-    # pressurized steam: a white, billowing fog
-    'pressurized_steam': ((0xC8, 0xCC, 0xD0), (0xF2, 0xF4, 0xF6), (0xFF, 0xFF, 0xFF), 150),
-    # warm water: a river's blue gone paler and a little green, as water does warmed in a pipe
-    'warm_water': ((0x2E, 0x5C, 0x88), (0x5A, 0x92, 0xCC), (0xC4, 0xE4, 0xF4), 165),
-    # cold water: a deep, clear blue with a bright icy sheen
-    'cold_water': ((0x14, 0x34, 0x74), (0x2C, 0x5C, 0xAE), (0xE0, 0xF0, 0xFF), 175),
-    # ethylene glycol: a clear, thick syrup with a faint cool tint
-    'ethylene_glycol': ((0xA8, 0xBC, 0xB4), (0xDC, 0xEC, 0xE4), (0xFF, 0xFF, 0xFF), 135),
-    # coolant: bright antifreeze green, dyed so leaks show
-    'coolant': ((0x14, 0x7C, 0x1C), (0x3F, 0xCC, 0x3C), (0xC8, 0xFF, 0xB4), 200),
-    # hot coolant: the same green gone paler and steamier
-    'hot_coolant': ((0x4C, 0x9C, 0x40), (0x8E, 0xE0, 0x7E), (0xF0, 0xFF, 0xE4), 185),
-    # molten salt: clear as glass, but glowing orange-yellow with its heat
-    'molten_salt': ((0xC0, 0x5C, 0x14), (0xF2, 0xA0, 0x40), (0xFF, 0xE8, 0xA0), 225),
-    # molten sodium: a bright, silvery liquid metal, like mercury
-    'molten_sodium': ((0x70, 0x76, 0x80), (0xC0, 0xC4, 0xCA), (0xF4, 0xF6, 0xFA), 255),
-    # titanium tetrachloride: a colourless vapour with the faintest yellow in it
-    'titanium_tetrachloride': ((0xD0, 0xCC, 0xB8), (0xF4, 0xF2, 0xE4), (0xFF, 0xFF, 0xFF), 90),
-    # the glass lab's (0.31.0). wash: sugar water fermented, cloudy and pale as unfiltered beer
-    'wash': ((0x9C, 0x8C, 0x5C), (0xDC, 0xD2, 0xA4), (0xF8, 0xF2, 0xD8), 215),
-    # carbon dioxide: a heavy haze, all but invisible
-    'carbon_dioxide': ((0xCC, 0xD0, 0xD4), (0xEE, 0xF0, 0xF2), (0xFF, 0xFF, 0xFF), 70),
-    # acetone: water-clear and thin, with a cold tint
-    'acetone': ((0xB8, 0xC8, 0xD4), (0xEA, 0xF2, 0xF6), (0xFF, 0xFF, 0xFF), 100),
-    # methanol: clear as ethanol, a touch bluer
-    'methanol': ((0xB4, 0xC4, 0xD0), (0xE4, 0xEE, 0xF4), (0xFF, 0xFF, 0xFF), 105),
-    # vinegar: wood vinegar, clear pale amber
-    'vinegar': ((0x9C, 0x7C, 0x40), (0xE0, 0xC8, 0x90), (0xFC, 0xF0, 0xD4), 150),
-    # formaldehyde: formalin, clear with the faintest green-grey
-    'formaldehyde': ((0xBC, 0xC8, 0xB4), (0xF0, 0xF4, 0xEC), (0xFF, 0xFF, 0xFF), 110),
-    # light oil: benzol, a pale yellow oil
-    'light_oil': ((0x9C, 0x88, 0x3C), (0xD8, 0xC4, 0x7C), (0xFC, 0xF4, 0xC8), 170),
-    # carbolic oil: dark red-brown, nearly opaque
-    'carbolic_oil': ((0x34, 0x1C, 0x0C), (0x7A, 0x4A, 0x24), (0xC8, 0x98, 0x60), 240),
-    # strained carbolic oil: the same, a little lighter with its naphthalene gone
-    'strained_carbolic_oil': ((0x48, 0x2C, 0x14), (0x94, 0x60, 0x38), (0xD8, 0xAC, 0x78), 230),
-    # creosote: very dark brown, oily
-    'creosote': ((0x14, 0x0E, 0x08), (0x3A, 0x2A, 0x18), (0x8C, 0x7C, 0x50), 255),
-    # pitch: black and glossy
-    'pitch': ((0x06, 0x05, 0x05), (0x12, 0x10, 0x10), (0x50, 0x4C, 0x4C), 255),
-    # sodium phenolate: a pale tan solution
-    'sodium_phenolate': ((0xA8, 0x94, 0x7C), (0xE2, 0xD2, 0xBC), (0xFC, 0xF4, 0xEA), 170),
-    # phenol: colourless, pinking a little as it stands, oily
-    'phenol': ((0xC0, 0xA8, 0xA0), (0xF2, 0xE2, 0xDC), (0xFF, 0xFA, 0xF8), 180),
-    # the steel column's warm cuts (0.32.0), drawn hot from its sections: each a touch brighter than its cold form
-    'hot_carbolic_oil': ((0x44, 0x22, 0x0C), (0x94, 0x58, 0x2A), (0xD8, 0xA4, 0x6C), 235),
-    'hot_creosote': ((0x1E, 0x14, 0x0A), (0x4C, 0x36, 0x1E), (0x9C, 0x88, 0x5C), 250),
-    'hot_vinegar': ((0xA8, 0x88, 0x48), (0xE8, 0xD0, 0x98), (0xFF, 0xF4, 0xDC), 145),
-    # crude oil and its cuts (0.33.0, gen_oil.py). crude oil: black-brown and thick, a dull sheen on it
-    'crude_oil': ((0x0C, 0x09, 0x06), (0x24, 0x1C, 0x12), (0x6A, 0x5C, 0x44), 255),
-    # sour gas: a faint yellowish haze
-    'sour_gas': ((0xC4, 0xC0, 0x98), (0xE6, 0xE2, 0xBC), (0xFF, 0xFE, 0xE8), 80),
-    # naphtha: a clear, pale straw spirit
-    'naphtha': ((0xC8, 0xBC, 0x94), (0xF0, 0xE8, 0xC8), (0xFF, 0xFC, 0xEC), 110),
-    # kerosene: clear paraffin, a touch of straw
-    'kerosene': ((0xC0, 0xB0, 0x80), (0xEE, 0xE8, 0xC4), (0xFF, 0xFC, 0xE8), 125),
-    # diesel: a clear golden yellow oil
-    'diesel': ((0xA0, 0x84, 0x30), (0xD8, 0xBC, 0x60), (0xFC, 0xEC, 0xAC), 170),
-    # heavy oil: dark brown, nearly opaque
-    'heavy_oil': ((0x1C, 0x14, 0x0A), (0x40, 0x30, 0x1A), (0x8C, 0x74, 0x4C), 240),
-    # bitumen: black and glossy, as pitch is
-    'bitumen': ((0x04, 0x04, 0x03), (0x0E, 0x0C, 0x0A), (0x48, 0x44, 0x40), 255),
-    # fuel gas: all but invisible
-    'fuel_gas': ((0xCC, 0xD0, 0xD4), (0xEC, 0xEE, 0xF0), (0xFF, 0xFF, 0xFF), 60),
-    # fuel oil: heavy oil with its wax gone, very dark brown
-    'fuel_oil': ((0x10, 0x0C, 0x06), (0x2C, 0x20, 0x12), (0x74, 0x60, 0x40), 250),
-    # the warm cuts a steel column draws, each a touch brighter than its cold form
-    'hot_kerosene': ((0xC8, 0xB4, 0x7C), (0xF2, 0xE8, 0xB8), (0xFF, 0xFC, 0xE4), 120),
-    'hot_diesel': ((0xA8, 0x8C, 0x38), (0xE0, 0xC4, 0x68), (0xFF, 0xF0, 0xB4), 165),
-    'hot_heavy_oil': ((0x26, 0x1C, 0x0C), (0x54, 0x40, 0x1E), (0x9C, 0x84, 0x58), 235),
-    # the liquid air plant (0.34.0, gen_air.py). air and nitrogen, all but invisible; squeezed, a little thicker, and
-    # hot from squeezing, a touch warm in tint
-    'air': ((0xD8, 0xE0, 0xE8), (0xEE, 0xF2, 0xF6), (0xFF, 0xFF, 0xFF), 40),
-    'hot_compressed_air': ((0xE8, 0xD8, 0xC8), (0xF6, 0xEC, 0xE2), (0xFF, 0xFA, 0xF4), 70),
-    'compressed_air': ((0xD0, 0xDA, 0xE6), (0xE8, 0xEE, 0xF6), (0xFF, 0xFF, 0xFF), 70),
-    # liquid air: a clear pale blue, from its oxygen
-    'liquid_air': ((0x7C, 0xA8, 0xD8), (0xB4, 0xD2, 0xF2), (0xEC, 0xF6, 0xFF), 150),
-    'nitrogen': ((0xD6, 0xDC, 0xE6), (0xEC, 0xF0, 0xF6), (0xFF, 0xFF, 0xFF), 40),
-    'hot_compressed_nitrogen': ((0xE6, 0xDA, 0xCE), (0xF4, 0xEC, 0xE4), (0xFF, 0xFA, 0xF4), 70),
-    'compressed_nitrogen': ((0xCC, 0xD6, 0xE4), (0xE6, 0xEC, 0xF4), (0xFF, 0xFF, 0xFF), 70),
-    # liquid nitrogen: clear as water and nearly colourless
-    'liquid_nitrogen': ((0xA8, 0xC0, 0xDA), (0xDC, 0xE8, 0xF6), (0xFF, 0xFF, 0xFF), 120),
-    'oxygen': ((0xC8, 0xD6, 0xEE), (0xE4, 0xEC, 0xFA), (0xFF, 0xFF, 0xFF), 45),
-    'argon': ((0xD8, 0xD4, 0xE6), (0xEE, 0xEA, 0xF6), (0xFF, 0xFF, 0xFF), 40),
-    'ammonia': ((0xDA, 0xDE, 0xCC), (0xEE, 0xF0, 0xE4), (0xFF, 0xFF, 0xF6), 55),
-    # nitrogen dioxide: a reddish brown fume
-    'nitrogen_dioxide': ((0x5A, 0x28, 0x0C), (0x8E, 0x4C, 0x1E), (0xC8, 0x84, 0x50), 170),
-    # nitric acid: clear, yellowing a little as it stands
-    'nitric_acid': ((0xC8, 0xC0, 0x8C), (0xF2, 0xEE, 0xC6), (0xFF, 0xFE, 0xEE), 120),
-    # the dye works and sulfur works (0.35.0, gen_dyes.py). nitrobenzene: a pale yellow oil, smelling of almonds
-    'nitrobenzene': ((0xB0, 0x98, 0x48), (0xE4, 0xCC, 0x78), (0xFF, 0xF4, 0xC8), 170),
-    # aniline: an oily liquid, colourless going brownish as it stands
-    'aniline': ((0x9C, 0x80, 0x60), (0xD8, 0xC2, 0x9C), (0xFF, 0xF2, 0xDC), 160),
-    # bleach: a pale greenish yellow
-    'bleach': ((0xB8, 0xC0, 0x80), (0xE4, 0xEA, 0xB8), (0xFF, 0xFF, 0xEC), 110),
-    'chloroacetic_acid': ((0xB0, 0xB8, 0xA8), (0xE0, 0xE6, 0xD8), (0xFF, 0xFF, 0xFF), 100),
-    # the indigo melt: a hot yellow melt, glowing a little
-    'indigo_melt': ((0x9C, 0x6E, 0x0C), (0xE0, 0xB4, 0x2C), (0xFF, 0xE8, 0x90), 235),
-    # the diazo salts: pale yellow solutions, the nitro one deeper and the naphthyl one pinkish
-    'diazo_salt': ((0xB8, 0xAC, 0x70), (0xEE, 0xE4, 0xA8), (0xFF, 0xFC, 0xE4), 120),
-    'nitro_diazo_salt': ((0xB4, 0x94, 0x38), (0xEA, 0xCC, 0x70), (0xFF, 0xF0, 0xC0), 140),
-    'naphthyl_diazo_salt': ((0x9C, 0x70, 0x60), (0xD4, 0xAA, 0x98), (0xFC, 0xE4, 0xDA), 140),
-    'benzal_chloride': ((0xA8, 0xB4, 0xA0), (0xDC, 0xE4, 0xD4), (0xFF, 0xFF, 0xFF), 110),
-    # benzaldehyde: colourless, the oil of bitter almonds
-    'benzaldehyde': ((0xB8, 0xB4, 0x90), (0xEE, 0xE8, 0xC8), (0xFF, 0xFF, 0xF2), 110),
-    'dimethylaniline': ((0xB0, 0xA0, 0x70), (0xE8, 0xDA, 0xA8), (0xFF, 0xF8, 0xE0), 130),
-    # sulfuric acid: colourless, thick and oily
-    'sulfuric_acid': ((0xB4, 0xB4, 0xA8), (0xE8, 0xE8, 0xDC), (0xFF, 0xFF, 0xFF), 120),
-    # the sulfur gases: sulfur dioxide all but invisible, the trioxide white fumes, hydrogen sulfide a faint yellow
-    'sulfur_dioxide': ((0xB0, 0xAE, 0xA4), (0xDE, 0xDC, 0xD2), (0xFF, 0xFF, 0xFC), 70),
-    'sulfur_trioxide': ((0xC8, 0xC6, 0xC0), (0xF0, 0xEE, 0xE8), (0xFF, 0xFF, 0xFF), 110),
-    'hydrogen_sulfide': ((0xC0, 0xBE, 0x98), (0xE8, 0xE6, 0xC8), (0xFF, 0xFF, 0xF0), 50),
-    # foul soda: soda ash solution gone a murky yellow-green with what it took up
-    'foul_soda': ((0x8C, 0x90, 0x50), (0xC4, 0xC8, 0x88), (0xF0, 0xF4, 0xC8), 150),
-    'soda_ash_solution': ((0xB0, 0xB8, 0xB8), (0xE2, 0xE8, 0xE6), (0xFF, 0xFF, 0xFF), 100),
-    # molten sulfur: a glowing amber-orange melt
-    'molten_sulfur': ((0xA0, 0x58, 0x08), (0xEC, 0x9C, 0x18), (0xFF, 0xE0, 0x70), 240),
-    'mixed_acid': ((0xC0, 0xB8, 0x90), (0xEE, 0xE8, 0xCA), (0xFF, 0xFE, 0xF0), 120),
-    # naphthalenesulfonic acid: a brown syrup
-    'naphthalenesulfonic_acid': ((0x6E, 0x4C, 0x28), (0xAC, 0x84, 0x54), (0xE8, 0xC8, 0xA0), 220),
-    # trichlorosilane (0.40.0): crude, a faint grey-brown with its iron, and distilled, water-clear; neon a faint
-    # warm glow
-    'crude_trichlorosilane': ((0x9C, 0x96, 0x84), (0xD2, 0xCC, 0xB8), (0xF8, 0xF4, 0xE8), 140),
-    'trichlorosilane': ((0xB4, 0xB8, 0xB6), (0xE6, 0xEA, 0xE8), (0xFF, 0xFF, 0xFF), 90),
-    'neon': ((0xC8, 0xA8, 0x9C), (0xEE, 0xDA, 0xD0), (0xFF, 0xF4, 0xEE), 60),
-    # the rocket (0.46.0, gen_rocket.py): oxygen squeezed as air is, and liquefied, a clear pale blue
-    'hot_compressed_oxygen': ((0xE4, 0xD8, 0xD2), (0xF2, 0xEA, 0xE6), (0xFF, 0xFA, 0xF6), 70),
-    'compressed_oxygen': ((0xC4, 0xD2, 0xEC), (0xE2, 0xEA, 0xF8), (0xFF, 0xFF, 0xFF), 70),
-    'liquid_oxygen': ((0x5C, 0x8E, 0xD0), (0x96, 0xBE, 0xEE), (0xDC, 0xEE, 0xFF), 160),
-    # the off-roader (0.48.0, gen_car.py): latex, milky white with the faintest cream in it
-    'latex': ((0xC8, 0xC2, 0xB0), (0xF2, 0xEE, 0xE2), (0xFF, 0xFF, 0xFA), 255),
-    # the blast furnace (0.53.0, gen_blast_furnace): its top gas a faint grey, hot blast a faint warm white
-    'blast_furnace_gas': ((0xA8, 0xA6, 0xA0), (0xD6, 0xD4, 0xCE), (0xF2, 0xF0, 0xEC), 60),
-    'hot_blast': ((0xE0, 0xC8, 0xAE), (0xF6, 0xE4, 0xCE), (0xFF, 0xF8, 0xEE), 60),
-    # the rocket's upgrades (0.54.0, gen_rocket.py): hydrogen squeezed and liquefied, water-clear with a breath of blue;
-    # helium-3 roasted out of the moon's dust, the faintest warm white
-    'hot_compressed_hydrogen': ((0xE4, 0xDC, 0xD6), (0xF2, 0xEE, 0xEA), (0xFF, 0xFC, 0xF8), 70),
-    'compressed_hydrogen': ((0xCC, 0xD6, 0xE4), (0xE6, 0xEE, 0xF8), (0xFF, 0xFF, 0xFF), 70),
-    'liquid_hydrogen': ((0xBE, 0xCE, 0xE0), (0xE2, 0xEC, 0xF8), (0xFF, 0xFF, 0xFF), 100),
-    'helium_3': ((0xD4, 0xC8, 0xD8), (0xF4, 0xEE, 0xF6), (0xFF, 0xFC, 0xFF), 60),
-    # gasoline engines (0.55.0, gen_gasoline.py): gasoline, naphtha reformed, a clear, pale orange spirit
-    'gasoline': ((0xC0, 0x74, 0x34), (0xF0, 0xA8, 0x60), (0xFF, 0xE6, 0xC0), 125),
-    # synthetic rubber (0.71.0, gen_rubber.py): butadiene, ethanol over the zinc catalyst, a colourless gas with the
-    # faintest warm grey in it
-    'butadiene': ((0xD4, 0xCC, 0xBC), (0xEE, 0xEA, 0xE0), (0xFF, 0xFD, 0xF6), 80),
-}
+# the chemical works' liquids and gases (Chemical.java), each drawn by gen_fluids.py (its LOOKS) but for molten sodium,
+# a metal drawn by gen_molten.py, and salt, warm and cold water, drawn with vanilla's water textures (0.88.0)
+CHEMICALS = (
+    'coal_tar', 'wood_spirit', 'ferric_chloride', 'chlorine', 'caustic_soda', 'bauxite_liquor', 'salt_water',
+    'hydrogen', 'ethanol', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'hydrochloric_acid',
+    'ethylene_dichloride', 'pressurized_steam', 'warm_water', 'cold_water', 'ethylene_glycol', 'coolant',
+    'hot_coolant', 'molten_salt', 'molten_sodium', 'titanium_tetrachloride', 'wash', 'carbon_dioxide', 'acetone',
+    'methanol', 'vinegar', 'formaldehyde', 'light_oil', 'carbolic_oil', 'strained_carbolic_oil', 'creosote', 'pitch',
+    'sodium_phenolate', 'phenol', 'hot_carbolic_oil', 'hot_creosote', 'hot_vinegar', 'crude_oil', 'sour_gas',
+    'naphtha', 'kerosene', 'diesel', 'heavy_oil', 'bitumen', 'fuel_gas', 'fuel_oil', 'hot_kerosene', 'hot_diesel',
+    'hot_heavy_oil', 'air', 'hot_compressed_air', 'compressed_air', 'liquid_air', 'nitrogen',
+    'hot_compressed_nitrogen', 'compressed_nitrogen', 'liquid_nitrogen', 'oxygen', 'argon', 'ammonia',
+    'nitrogen_dioxide', 'nitric_acid', 'nitrobenzene', 'aniline', 'bleach', 'chloroacetic_acid', 'indigo_melt',
+    'diazo_salt', 'nitro_diazo_salt', 'naphthyl_diazo_salt', 'benzal_chloride', 'benzaldehyde', 'dimethylaniline',
+    'sulfuric_acid', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'foul_soda', 'soda_ash_solution',
+    'molten_sulfur', 'mixed_acid', 'naphthalenesulfonic_acid', 'crude_trichlorosilane', 'trichlorosilane', 'neon',
+    'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen', 'latex', 'blast_furnace_gas', 'hot_blast',
+    'hot_compressed_hydrogen', 'compressed_hydrogen', 'liquid_hydrogen', 'helium_3', 'gasoline', 'butadiene',
+)
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
          'titanium_tetrachloride', 'carbon_dioxide', 'sour_gas', 'fuel_gas', 'air', 'hot_compressed_air',
@@ -4832,56 +4675,24 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'helium_3', 'butadiene'}
 
 
-def liquid_frame(size, phase, waves, palette, shift=0):
-    """One frame of a chemical works liquid: its colour, darker in the troughs of slow waves and lit in a thin line
-    along each crest, as a glossy liquid catches the light. Waves are whole numbers of cycles across the texture and
-    over the loop, so it tiles and loops."""
-    dark, base, light, alpha = palette
-    img = Image.new('RGBA', (size, size))
-    for y in range(size):
-        for x in range(size):
-            v = sum(a * math.sin(2 * math.pi * (kx * x + ky * (y - shift)) / size + p + 2 * math.pi * m * phase)
-                    for a, kx, ky, p, m in waves)
-            col = mix(dark, base, 0.5 + 0.5 * math.tanh(v))
-            sheen = max(0.0, 1 - abs(v - 1.3) / 0.4)
-            col = mix(col, light, 0.7 * sheen)
-            # a clear liquid is a little less see-through where it catches the light
-            img.putpixel((x, y), col + (min(255, int(alpha + (255 - alpha) * 0.5 * sheen)),))
-    return img
-
-
-def liquid_textures(palette, seed):
-    rnd = random.Random(seed)
-
-    def waves(n, moving, k):
-        return [(rnd.uniform(0.5, 1.0), rnd.choice(k), rnd.choice(k), rnd.uniform(0, 2 * math.pi),
-                 rnd.choice((-1, 1)) if moving else 0) for _ in range(n)]
-    frames = 32
-    still_waves = waves(5, True, (-2, -1, 1, 2))
-    still = Image.new('RGBA', (16, 16 * frames))
-    for f in range(frames):
-        still.paste(liquid_frame(16, f / frames, still_waves, palette), (0, 16 * f))
-    flow_waves = waves(6, False, (-3, -2, -1, 1, 2, 3))
-    flow = Image.new('RGBA', (32, 32 * frames))
-    for f in range(frames):
-        flow.paste(liquid_frame(32, 0, flow_waves, palette, shift=f), (0, 32 * f))
-    return still, flow
-
-
 def gen_chemicals():
-    for n, (name, palette) in enumerate(CHEMICALS.items()):
+    import gen_fluids
+    for name in CHEMICALS:
+        particle = f'mcremix:block/{name}_still'
         if name == 'molten_sodium':
             # a metal too, so drawn as the molten metals are (0.82.0)
             save_molten('sodium', name)
+        elif name in gen_fluids.WATERS:
+            # drawn with vanilla's water textures, tinted (Chemical.waterTint, 0.88.0)
+            particle = 'minecraft:block/water_still'
         else:
-            still, flow = liquid_textures(palette, 1260 + n)
-            save_png(still, asset('textures', 'block', f'{name}_still.png'))
-            write_json(asset('textures', 'block', f'{name}_still.png.mcmeta'),
-                       {'animation': {'frametime': 6, 'interpolate': True}})
-            save_png(flow, asset('textures', 'block', f'{name}_flow.png'))
-            write_json(asset('textures', 'block', f'{name}_flow.png.mcmeta'), {'animation': {'frametime': 4}})
+            # every other one in its own colours, as what it is (gen_fluids, 0.88.0)
+            save_png(gen_fluids.still(name), asset('textures', 'block', f'{name}_still.png'))
+            write_json(asset('textures', 'block', f'{name}_still.png.mcmeta'), gen_fluids.still_meta(name))
+            save_png(gen_fluids.flow(name), asset('textures', 'block', f'{name}_flow.png'))
+            write_json(asset('textures', 'block', f'{name}_flow.png.mcmeta'), gen_fluids.flow_meta(name))
         # drawn as a fluid; the block model only gives the particles
-        write_json(asset('models', 'block', name + '.json'), {'textures': {'particle': f'mcremix:block/{name}_still'}})
+        write_json(asset('models', 'block', name + '.json'), {'textures': {'particle': particle}})
         write_json(asset('blockstates', name + '.json'), {'variants': {'': {'model': f'mcremix:block/{name}'}}})
         if name not in GASES:
             write_json(asset('models', 'item', f'{name}_bucket.json'),
