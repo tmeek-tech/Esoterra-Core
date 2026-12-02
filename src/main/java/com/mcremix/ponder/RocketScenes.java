@@ -1,6 +1,8 @@
 package com.mcremix.ponder;
 
 import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModMoon;
+import com.mcremix.registry.ModRocket;
 import com.mcremix.rocket.RocketEngineBlock;
 import com.mcremix.rocket.RocketSection;
 import com.simibubi.create.AllItems;
@@ -14,6 +16,7 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,11 +25,18 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Ponder scenes for the rocket (0.47.0): stacking its sections on a launch pad, fuelling it through the pad, reading
  * its sums and the launch; since 0.54.0 its stages and its landing. The flight itself isn't simulated: the rocket is
- * lifted off the pad, its flame and smoke are particles. The schematics are tools/gen_rocket.py's: a 7 by 7 plate, the
- * pad in its middle with its vents north and south, two pipes into its west side, the hold's door and the nose's hatch
- * facing west.
+ * lifted off the pad. Since 0.89.0 its flame and smoke are the ones a launch makes in the world ({@link Plume}). The
+ * schematics are tools/gen_rocket.py's: a 7 by 7 plate, the pad in its middle with its vents north and south, two pipes
+ * into its west side, the hold's door and the nose's hatch facing west.
  */
 public class RocketScenes {
+	/** The mouth of the bell of the engine standing on the pad in the middle of the plate, where the world has it. */
+	private static final Vec3 BELL = new Vec3(3.5, 2, 3.5);
+	/** The pad's middle block, under that bell. */
+	private static final BlockPos PAD = new BlockPos(3, 1, 3);
+	/** The landing scene's: the bell of an engine standing on the plate, and the moon dust under it. */
+	private static final Vec3 LANDER_BELL = new Vec3(3.5, 1, 3.5);
+	private static final BlockPos MOON_FLOOR = new BlockPos(3, 0, 3);
 
 	public static void intro(SceneBuilder scene, SceneBuildingUtil util) {
 		scene.title("rocket", "Flying to the moon");
@@ -143,17 +153,13 @@ public class RocketScenes {
 		scene.idle(20);
 		Selection engineSection = util.select().fromTo(2, 2, 2, 4, 3, 4);
 		heat(scene, engineSection, 0);
-		scene.effects().emitParticles(mouth,
-			scene.effects().simpleParticleEmitter(ParticleTypes.FLAME, new Vec3(0, -0.25, 0)), 4, 60);
-		vents(scene, util, 60);
+		Plume.ignite(scene, BELL, 60);
 		scene.idle(60);
 
-		// it climbs, its bell glowing hotter, its smoke still rolling out of the pad's vents
+		// it climbs, its bell glowing hotter, its smoke rolling out of the pad's vents till it's well up
 		ElementLink<WorldSectionElement> flying = scene.world().makeSectionIndependent(rocket);
 		scene.world().moveSection(flying, new Vec3(0, 24, 0), 40);
-		vents(scene, util, 30);
-		scene.effects().emitParticles(util.vector().of(3.5, 2.5, 3.5),
-			scene.effects().simpleParticleEmitter(ParticleTypes.LARGE_SMOKE, new Vec3(0, 0.05, 0)), 3, 30);
+		Plume.fly(scene, flying, BELL, PAD, 1, true, 40);
 		for (int level = 1; level <= 3; level++) {
 			scene.idle(10);
 			heat(scene, engineSection, level);
@@ -213,15 +219,15 @@ public class RocketScenes {
 			.text("Upper stages are where liquid hydrogen pays: light for its push, if bulky. Launch soon after fuelling, as it boils off")
 			.pointAt(util.vector().blockSurface(hydrogen, Direction.WEST))
 			.placeNearTarget();
+		Plume.boilOff(scene, util.grid().at(2, 13, 2), 110);
+		Plume.boilOff(scene, util.grid().at(2, 15, 2), 110);
 		scene.idle(110);
 		scene.world().showSection(util.select().fromTo(2, 19, 2, 4, 23, 4), Direction.DOWN);
 		scene.idle(20);
 
 		// off on the bottom stage's engine
 		heat(scene, firstEngine, 0);
-		scene.effects().emitParticles(util.vector().of(3.5, 2.05, 3.5),
-			scene.effects().simpleParticleEmitter(ParticleTypes.FLAME, new Vec3(0, -0.25, 0)), 4, 30);
-		vents(scene, util, 50);
+		Plume.ignite(scene, BELL, 20);
 		scene.idle(20);
 		ElementLink<WorldSectionElement> lower = scene.world().makeSectionIndependent(
 			util.select().fromTo(2, 2, 2, 4, 10, 4));
@@ -229,6 +235,7 @@ public class RocketScenes {
 			util.select().fromTo(2, 11, 2, 4, 23, 4));
 		scene.world().moveSection(lower, new Vec3(0, 4, 0), 40);
 		scene.world().moveSection(upper, new Vec3(0, 4, 0), 40);
+		Plume.fly(scene, lower, BELL, PAD, 1, true, 70);
 		scene.idle(10);
 		heat(scene, firstEngine, 1);
 		scene.overlay().showText(60)
@@ -240,12 +247,14 @@ public class RocketScenes {
 		heat(scene, firstEngine, 2);
 		scene.idle(45);
 
-		// run dry, it falls away for good, and the next engine lights; the upper stage stays in view, where it was
+		// run dry, it lets go with a puff and falls away for good, trailing vapour, and the next engine lights; the upper
+		// stage stays in view, where it was, standing for one high up: its exhaust hits nothing
 		unlit(scene, firstEngine);
 		heat(scene, secondEngine, 0);
+		Plume.burst(scene, ParticleTypes.CLOUD, util.vector().of(3.5, 11 + 4, 3.5), 30, new Vec3(1.4, 0.2, 1.4), 0.15);
 		scene.world().moveSection(lower, new Vec3(0, -3, 0), 25);
-		scene.effects().emitParticles(util.vector().of(3.5, 11.05 + 4, 3.5),
-			scene.effects().simpleParticleEmitter(ParticleTypes.FLAME, new Vec3(0, -0.25, 0)), 4, 30);
+		Plume.spent(scene, lower, util.vector().of(2, 2, 2), 14);
+		Plume.fly(scene, upper, util.vector().of(3.5, 11, 3.5), null, 1, true, 195);
 		scene.idle(10);
 		scene.world().hideIndependentSection(lower, Direction.DOWN);
 		heat(scene, secondEngine, 1);
@@ -274,17 +283,14 @@ public class RocketScenes {
 		BlockPos fin = util.grid().at(2, 1, 3);
 		BlockPos nose = util.grid().at(2, 9, 3);
 
-		// down out of the black sky on its engine, slowing to a hover
+		// down out of the black sky on its engine, slowing to a hover, its exhaust throwing up the dust under it
 		heat(scene, engine, 1);
 		ElementLink<WorldSectionElement> lander = scene.world().showIndependentSection(
 			util.select().fromTo(2, 1, 2, 4, 13, 4), Direction.DOWN);
 		scene.world().moveSection(lander, new Vec3(0, 9, 0), 0);
 		scene.world().moveSection(lander, new Vec3(0, -5, 0), 40);
-		for (int height = 9; height > 4; height--) {
-			flame(scene, util, height, 8);
-			scene.idle(8);
-		}
-		flame(scene, util, 4, 90);
+		Plume.fly(scene, lander, LANDER_BELL, MOON_FLOOR, 0.6, false, 140);
+		scene.idle(40);
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.text("Near the ground, whoever boarded first flies it down: W and S work the throttle, with height, sink rate and fuel on screen")
@@ -294,13 +300,9 @@ public class RocketScenes {
 
 		// gently down
 		scene.world().moveSection(lander, new Vec3(0, -4, 0), 50);
-		for (int height = 4; height > 0; height--) {
-			flame(scene, util, height, 12);
-			scene.idle(12);
-		}
-		scene.idle(2);
+		Plume.fly(scene, lander, LANDER_BELL, MOON_FLOOR, 0.45, false, 50);
+		scene.idle(50);
 		unlit(scene, engine);
-		dust(scene, util, 10);
 		scene.idle(10);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
@@ -310,20 +312,19 @@ public class RocketScenes {
 			.placeNearTarget();
 		scene.idle(90);
 
-		// up a little way and down too fast
+		// up a little way and down too fast, a cloud of dust thrown up where it hits
 		heat(scene, engine, 1);
 		scene.world().moveSection(lander, new Vec3(0, 5, 0), 30);
-		for (int height = 0; height < 5; height++) {
-			flame(scene, util, height, 6);
-			scene.idle(6);
-		}
+		Plume.fly(scene, lander, LANDER_BELL, MOON_FLOOR, 0.8, false, 30);
+		scene.idle(30);
 		unlit(scene, engine);
 		scene.idle(10);
 		scene.world().moveSection(lander, new Vec3(0, -5, 0), 10);
 		scene.idle(10);
 		scene.world().modifyBlocks(engine,
 			s -> s.hasProperty(RocketEngineBlock.CRUMPLED) ? s.setValue(RocketEngineBlock.CRUMPLED, true) : s, false);
-		dust(scene, util, 15);
+		Plume.burst(scene, new BlockParticleOption(ParticleTypes.BLOCK, ModMoon.REGOLITH.getDefaultState()),
+			util.vector().of(3.5, 1.1, 3.5), 24, new Vec3(1.4, 0.1, 1.4), 0.15);
 		scene.overlay().showText(70)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
@@ -338,6 +339,8 @@ public class RocketScenes {
 		scene.idle(10);
 		scene.world().modifyBlocks(engine,
 			s -> s.hasProperty(RocketEngineBlock.CRUMPLED) ? s.setValue(RocketEngineBlock.CRUMPLED, false) : s, false);
+		Plume.burst(scene, new BlockParticleOption(ParticleTypes.BLOCK, ModRocket.ROCKET_ENGINE.getDefaultState()),
+			util.vector().of(3.5, 1.3, 3.5), 24, new Vec3(1.2, 0.2, 1.2), 0.1);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
 			.text("Mend them with 4 Titanium Sheets. Until then, it stays put")
@@ -365,25 +368,4 @@ public class RocketScenes {
 			? s.setValue(RocketEngineBlock.LIT, false).setValue(RocketEngineBlock.HEAT, 0) : s, false);
 	}
 
-	/** Smoke rolling out of the vents north and south of the pad in the middle of a 7 by 7 plate. */
-	static void vents(SceneBuilder scene, SceneBuildingUtil util, int ticks) {
-		scene.effects().emitParticles(util.vector().of(3.5, 1.45, 1.9),
-			scene.effects().simpleParticleEmitter(ParticleTypes.CLOUD, new Vec3(0, 0.03, -0.22)), 3, ticks);
-		scene.effects().emitParticles(util.vector().of(3.5, 1.45, 5.1),
-			scene.effects().simpleParticleEmitter(ParticleTypes.CLOUD, new Vec3(0, 0.03, 0.22)), 3, ticks);
-	}
-
-	/** Flame out of the bell of a rocket standing in the middle of a 7 by 7 plate, lifted {@code height}. */
-	static void flame(SceneBuilder scene, SceneBuildingUtil util, int height, int ticks) {
-		scene.effects().emitParticles(util.vector().of(3.5, 1.05 + height, 3.5),
-			scene.effects().simpleParticleEmitter(ParticleTypes.FLAME, new Vec3(0, -0.3, 0)), 3, ticks);
-	}
-
-	/** Moon dust thrown up round its feet: no air to make a cloud of it. */
-	static void dust(SceneBuilder scene, SceneBuildingUtil util, int ticks) {
-		for (Direction side : Direction.Plane.HORIZONTAL)
-			scene.effects().emitParticles(util.vector().of(3.5 + side.getStepX() * 1.6, 1.1, 3.5 + side.getStepZ() * 1.6),
-				scene.effects().simpleParticleEmitter(ParticleTypes.WHITE_ASH,
-					new Vec3(side.getStepX() * 0.15, 0.05, side.getStepZ() * 0.15)), 2, ticks);
-	}
 }

@@ -70,6 +70,10 @@ import net.minecraftforge.fml.common.Mod;
  * its text is up) and at the end, to {@code run/ponder-audit/shots/<scene id>/}, saying where a note, pointer,
  * controls box or the build lands badly. {@code create} adds Create's scenes that this mod registers for its own
  * blocks; {@code only=a|b} keeps scenes whose schematic or id contains a or b.</li>
+ * <li>{@code film=<from>-<to>}: with {@code shots}, shoots every tick of each scene from {@code from} to {@code to} instead
+ * of its keyframes, to {@code shots/<scene id>/film_<tick>.png}: the scene moves on a tick only once a frame of it has
+ * been drawn, so each shot is a frame of its own however slowly the game draws (0.89.0, for particles and animated
+ * textures).</li>
  * <li>{@code quit}: closes the game when done.</li>
  * </ul>
  * Results are in {@code run/ponder-audit/}: {@code report.txt}, {@code scenes.json} (each scene's keyframes and text),
@@ -106,6 +110,8 @@ public final class PonderAudit {
 	private static final class Run {
 		final boolean check, shots, create, quit;
 		final List<String> only = new ArrayList<>();
+		/** Filming: the scene ticks shot, first and last; or -1. */
+		int filmFrom = -1, filmTo = -1;
 		final Path out;
 		final List<Board> boards = new ArrayList<>();
 		final StringBuilder report = new StringBuilder();
@@ -132,10 +138,22 @@ public final class PonderAudit {
 					create = true;
 				else if (option.equals("quit"))
 					quit = true;
-				else if (option.startsWith("only="))
+				else if (option.startsWith("only=")) {
 					for (String s : option.substring(5).split("\\|"))
 						if (!s.isBlank())
 							only.add(s.trim());
+				} else if (option.startsWith("film=")) {
+					// one tick, or two either way round
+					String[] range = option.substring(5).split("-");
+					try {
+						int a = Integer.parseInt(range[0].trim());
+						int b = range.length > 1 ? Integer.parseInt(range[1].trim()) : a;
+						filmFrom = Math.max(0, Math.min(a, b));
+						filmTo = Math.max(a, b);
+					} catch (NumberFormatException e) {
+						problem("BAD OPTION " + option + ": film=<from>-<to>, in ticks");
+					}
+				}
 			}
 			if (!check && !shots)
 				check = true;
@@ -359,10 +377,30 @@ public final class PonderAudit {
 		}
 	}
 
-	/** Ponder's own screen, opened on one scene. */
+	/** Ponder's own screen, opened on one scene. Held, its scene moves on only by {@link #step}. */
 	private static final class AuditUI extends PonderUI {
+		boolean held;
+		/** Frames drawn so far. */
+		int drawn;
+
 		AuditUI(List<PonderScene> scenes) {
 			super(scenes);
+		}
+
+		@Override
+		public void tick() {
+			if (!held)
+				super.tick();
+		}
+
+		void step() {
+			super.tick();
+		}
+
+		@Override
+		public void render(net.minecraft.client.gui.GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+			super.render(graphics, mouseX, mouseY, partialTicks);
+			drawn++;
 		}
 	}
 
@@ -376,6 +414,8 @@ public final class PonderAudit {
 		String id;
 		int frame = -1, wait = 30;
 		boolean seeking;
+		/** Filming: the frame last shot, and the tick the scene is held at to start. */
+		int filmDrawn = -1, filmStart;
 
 		Shooter(Run run, Board board, Minecraft mc) {
 			this.run = run;
@@ -390,13 +430,14 @@ public final class PonderAudit {
 				mc.setScreen(ui);
 				PonderScene scene = ui.getActiveScene();
 				int total = scene.getTotalTime();
-				int count = scene.getKeyframeCount();
+				int count = run.filmFrom >= 0 ? 0 : scene.getKeyframeCount();
 				for (int k = 0; k < count; k++) {
 					int at = scene.getKeyframeTime(k) + AFTER_KEYFRAME;
 					int next = k + 1 < count ? scene.getKeyframeTime(k + 1) - 2 : total - 1;
 					frames.add(Math.max(1, Math.min(at, next)));
 				}
-				frames.add(Math.max(1, total - 1));
+				if (run.filmFrom < 0)
+					frames.add(Math.max(1, total - 1));
 				dir = run.out.resolve("shots").resolve(id.replace(':', '/'));
 				Files.createDirectories(dir);
 				try (var old = Files.list(dir)) {
@@ -420,6 +461,8 @@ public final class PonderAudit {
 				wait--;
 				return false;
 			}
+			if (run.filmFrom >= 0)
+				return film(mc);
 			if (seeking) {
 				// the frame is up: shoot it
 				shoot(mc);
@@ -440,6 +483,48 @@ public final class PonderAudit {
 			mc.getToasts().clear();
 			seeking = true;
 			wait = LEAD;
+			return false;
+		}
+
+		/**
+		 * Filming: played up to the first tick, the scene is held; each tick a new frame of it has been drawn, that frame
+		 * is shot and the scene moves on a tick.
+		 */
+		boolean film(Minecraft mc) {
+			PonderScene scene = ui.getActiveScene();
+			if (!seeking) {
+				// seeks to LEAD ticks before the first tick, at most to the start, and plays up to it, so its text is in
+				filmStart = Math.min(run.filmFrom, scene.getTotalTime() - 1);
+				int to = Math.max(0, filmStart - LEAD);
+				try {
+					ui.seekToTime(to);
+				} catch (Throwable t) {
+					run.problem("CRASH seeking " + board.schematic + " to " + to + ": " + Run.trace(t));
+					return true;
+				}
+				mc.getToasts().clear();
+				seeking = true;
+				return false;
+			}
+			if (!ui.held) {
+				if (scene.getCurrentTime() < filmStart && !scene.isFinished())
+					return false;
+				ui.held = true;
+				filmDrawn = ui.drawn;
+				return false;
+			}
+			if (ui.drawn == filmDrawn)
+				return false;
+			int at = scene.getCurrentTime();
+			if (at > run.filmTo || scene.isFinished())
+				return true;
+			try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+				image.writeToFile(dir.resolve(String.format(Locale.ROOT, "film_%04d.png", at)));
+			} catch (Throwable t) {
+				run.problem("SCREENSHOT FAILED " + board.schematic + " film " + at + ": " + t);
+			}
+			ui.step();
+			filmDrawn = ui.drawn;
 			return false;
 		}
 

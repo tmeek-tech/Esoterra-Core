@@ -1,5 +1,8 @@
 package com.mcremix.client;
 
+import com.mcremix.registry.ModRocket;
+import com.mcremix.rocket.PlumeParticles;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
@@ -9,14 +12,17 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 
 /**
- * A rocket's smoke and flame as they are seen from afar (0.54.0, the watchable launch): added straight to the particle
- * engine, so they show however far off the rocket is, as the plume of a real launch does, where the game's own smoke
- * shows only within 32 blocks. Both use the game's own textures: its campfire smoke and its flame.
+ * A rocket's smoke and flame as they are seen from afar (0.54.0, the watchable launch): they show however far off the
+ * rocket is, as the plume of a real launch does, where the game's own smoke shows only within 32 blocks. Both use the
+ * game's own textures: its campfire smoke and its flame. Since 0.89.0 they are particle types of their own
+ * ({@link PlumeParticles}), made through the level, so a Ponder scene shows the same ones.
  */
-final class RocketParticles {
+public final class RocketParticles {
 	private RocketParticles() {}
 
 	private static final ResourceLocation[] SMOKE = new ResourceLocation[12];
@@ -32,17 +38,30 @@ final class RocketParticles {
 		return ((TextureAtlas) atlas).getSprite(name);
 	}
 
+	public static void registerProviders(RegisterParticleProvidersEvent event) {
+		event.registerSpecial(ModRocket.ROCKET_SMOKE.get(), (options, level, x, y, z, dx, dy, dz) -> new Smoke(level,
+			new Vec3(x, y, z), new Vec3(dx, dy, dz), options.size(), options.life(), options.shade()));
+		event.registerSpecial(ModRocket.ROCKET_FLAME.get(), (options, level, x, y, z, dx, dy, dz) -> new Flame(level,
+			new Vec3(x, y, z), new Vec3(dx, dy, dz), options.size()));
+	}
+
 	/**
 	 * A puff of the plume: pale grey, growing as it rolls out and slows, rising a little and thinning away. {@code size}
 	 * is how wide it starts, in blocks, and {@code life} about how long it lasts.
 	 */
-	static void smoke(ClientLevel level, Vec3 at, Vec3 velocity, float size, int life, float shade) {
-		Minecraft.getInstance().particleEngine.add(new Smoke(level, at, velocity, size, life, shade));
+	public static void smoke(Level level, Vec3 at, Vec3 velocity, float size, int life, float shade) {
+		// joined to a server without them (older than 0.89.0), the client has lost both types: no plume then
+		if (!ModRocket.ROCKET_SMOKE.isPresent())
+			return;
+		level.addParticle(new PlumeParticles.Smoke(size, life, shade), at.x, at.y, at.z, velocity.x, velocity.y,
+			velocity.z);
 	}
 
 	/** A tongue of the engine's flame, bright by day or night. */
-	static void flame(ClientLevel level, Vec3 at, Vec3 velocity, float size) {
-		Minecraft.getInstance().particleEngine.add(new Flame(level, at, velocity, size));
+	public static void flame(Level level, Vec3 at, Vec3 velocity, float size) {
+		if (!ModRocket.ROCKET_FLAME.isPresent())
+			return;
+		level.addParticle(new PlumeParticles.Flame(size), at.x, at.y, at.z, velocity.x, velocity.y, velocity.z);
 	}
 
 	static final class Smoke extends TextureSheetParticle {
