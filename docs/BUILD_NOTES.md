@@ -9443,3 +9443,44 @@ would in the world. Water was not filmed with Embeddium; it is marked as lava is
 hydrogen valve's hiss isn't heard. Another mod that skips animating unseen textures as Embeddium does (none known but
 Rubidium, which is handled) would leave them still. A film's frames are drawn at whatever part of a tick the game is at,
 so a moving section can sit a fraction of a tick off in one (dev only).
+
+## 127. Crude oil's pools without lines (0.90.0)
+
+Taran wrote on 2026-12-02 at 23:00 UTC: "Can you tweak the crude oil texture so that when it tiles it doesn't have a
+bunch of lines through it? My other mod Exploration Remix uses it in its underground pools.", and at 23:10, of the rest
+of 0.88.0's fluids: "Everything else looks good. Crude oil is the only one to redo because it generates in pools." Read
+as: crude oil's still texture, the one a pool shows, redrawn so that tiled it draws no lines; every other fluid, and
+crude oil's flowing texture, left as 0.88.0 drew them. Built on main at 0.89.0 (8e9709b9).
+
+**Before.** 0.88.0 drew crude oil as a tar: its swells came from a field one cell across a block and five down (`long`),
+so each ran the whole width of the texture, two or three pixels high, its crest lit towards the sky. Tiled, every
+block's swells met its neighbours' and ran on across the pool as pale lines a few pixels apart; in the worst frame one
+row of the texture was 57% lighter on average than the frame.
+
+**Now.** Crude oil's `LOOKS` entry has `pool`, and `gen_fluids.still` draws such a liquid's still texture as `POOL` says
+rather than as its kind: small short ripples, three across a block (`ripple`, a field of its own, 3 and 6 cells across
+and twice as many down, warped a pixel), lit more softly than a tar (5%, 12% and 22% of the way to its light, over 30%,
+10% and 3% of the surface, where a tar goes 7%, 16% and 34%), with its oil's sheen as before; and evened out (`_even`):
+each frame's row and column means are taken out of the field before its tones are cut, so that no row or column is
+lighter than another on average and no ripple joins into a line from block to block, across the pool or down it. Its
+worst row or column is now 8% off its frame's mean, against 17% for vanilla's lava and 12% for its water. Its colours,
+darkness and loop are as before (mean luma 38 where it was 39). `ripple` is added after the other fields, so their noise
+is unchanged: gen_assets changes no file but `crude_oil_still.png`.
+
+**Tests.** `FluidLookTests.crudeOilTilesWithoutLines` (new): no row or column of any frame of crude oil's still texture
+is more than 12% off the frame's mean luma (0.88.0's was 57% off in its worst frame).
+
+**Checked** on 2026-12-02. `./gradlew build`: `mcremix-1.20.1-0.90.0.jar`, 10,258,634 bytes, SHA-256
+`29744440…66c96aa315`, in `builds` with its zip. GameTests: 734 of 734 plain, 742 of 742 with `-Pcompanions` and 734 of
+734 with `-Pquests` (174 quests), one new. gen_assets run twice changed `crude_oil_still.png` and nothing else, the same
+both times; `check_zfight` finds 0 fights. The new test's check, run outside the game, finds 148 rows and columns of
+0.88.0's texture over 12% and none of the new one's. One review pass found no bug. In a dev client joined to a dev
+server, a pool of crude oil 32 blocks by 24 in a stone shore, seen from the shore, from above and from a corner in
+daylight, then roofed over as a cave lit by glowstone and lanterns, each with 0.88.0's texture and the new one, swapped
+and reloaded with F3+T: 0.88.0's runs in pale lines across the whole pool, the new one in small ripples with no lines in
+any view. Pictures in `builds/screenshots/0.90.0`.
+
+**Known gaps** (not to fix unless asked): the other tars and the cloudy liquids still draw lines when tiled, as crude
+oil did, but they stand in the world only where a player pours them; Taran asked for crude oil alone. Crude oil's
+flowing texture, on falls and spreading edges, is still a tar's, streaked down the fall. Seen close, the ripples lean a
+little to one side, which repeats from block to block as a faint slant, not as lines.

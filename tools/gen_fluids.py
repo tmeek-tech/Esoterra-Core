@@ -54,8 +54,9 @@ def _toward(c, target, t):
 # each liquid: its kind; its body's colour; how opaque its body is (`alpha`, solid if left out: a liquid that isn't
 # Chemical.clear stands solid in the world, so it is drawn solid everywhere); the colour of the light it catches
 # (`light`, else its body's, paled); a melt's deeper colour, in its troughs (`deep`); how glossy a tar is (`gloss`);
-# an oil's sheen (`film`); and steam off a hot one (`hot`). Gases: their haze's colour and how opaque it is thinnest
-# and thickest (`alpha` = thin, thick).
+# an oil's sheen (`film`); steam off a hot one (`hot`); and whether it generates in pools (`pool`), its still texture
+# then drawn as POOL draws it. Gases: their haze's colour and how opaque it is thinnest and thickest (`alpha` = thin,
+# thick).
 LOOKS = {
     # ----- the Furnace's byproducts (0.11.0 to 0.14.0)
     'coal_tar': {'kind': 'tar', 'body': 0x2B241E, 'light': 0x8C8A92},
@@ -87,7 +88,7 @@ LOOKS = {
     'hot_creosote': {'kind': 'tar', 'body': 0x503A22, 'light': 0xB09C74, 'hot': True},
     'hot_vinegar': {'kind': 'clear', 'body': 0xE0C48A, 'alpha': 170, 'hot': True},
     # ----- crude oil and its cuts (0.33.0)
-    'crude_oil': {'kind': 'tar', 'body': 0x2C2318, 'light': 0x90887A, 'film': True},
+    'crude_oil': {'kind': 'tar', 'body': 0x2C2318, 'light': 0x90887A, 'film': True, 'pool': True},
     'naphtha': {'kind': 'clear', 'body': 0xEADEB6, 'alpha': 160},
     'kerosene': {'kind': 'clear', 'body': 0xE6DCAE, 'alpha': 165},
     'diesel': {'kind': 'oily', 'body': 0xD6B656, 'alpha': 190},
@@ -180,8 +181,9 @@ def _seed(name):
 # drawn in bands that run across a still texture (`band`), long and thin, as vanilla's water is, so that tiled they
 # join into long ripples rather than showing a pattern block after block; a thick one's are broader and fewer
 # (`broad`), and a dark or cloudy one's longer still (`long`). A gas is a haze (`haze`) in tones so close that no shape
-# stands out to repeat; an oil's sheen (`film`) and a hot liquid's steam (`steam`) are fields of their own. Down a
-# flowing texture everything is drawn out along the fall.
+# stands out to repeat; an oil's sheen (`film`) and a hot liquid's steam (`steam`) are fields of their own. A liquid
+# that generates in pools is drawn in small short ripples (`ripple`), three across a block, that never join from one
+# block to the next. Down a flowing texture everything is drawn out along the fall.
 STILL_FIELDS = {
     'band': ((2, 4), (1, 0.45), (2, 3), 3.0, 1.5),
     'long': ((1, 2), (1, 0.45), (2, 3), 5.0, 1.0),
@@ -189,6 +191,7 @@ STILL_FIELDS = {
     'haze': ((2, 4), (1, 0.5), (1, 2), 2.0, 2.0),
     'film': ((1, 2), (1, 0.5), (1, 1), 1.0, 2.0),
     'steam': ((2, 4), (1, 0.5), (1, 2), 2.5, 1.0),
+    'ripple': ((3, 6), (1, 0.4), (1, 2), 2.0, 1.0),
 }
 FLOW_FIELDS = {
     'band': ((3, 6), (1, 0.45), (1, 1), 0.25, 1.0),
@@ -232,6 +235,19 @@ def _step(v, cuts):
     return sum(1 for c in cuts if v >= c)
 
 
+def _even(grid):
+    """A field with each frame's row and column means taken out, so that no row or column is lighter on average than
+    another: what would otherwise join into lines from one block to the next when the texture is tiled."""
+    out = []
+    for fr in grid:
+        h, w = len(fr), len(fr[0])
+        mean = sum(map(sum, fr)) / (w * h)
+        rows = [sum(row) / w - mean for row in fr]
+        cols = [sum(fr[y][x] for y in range(h)) / h - mean for x in range(w)]
+        out.append([[fr[y][x] - rows[y] - cols[x] for x in range(w)] for y in range(h)])
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ the kinds
 
 # how each kind is drawn: the field its tones follow; its tones, brightest last, each the share of the surface at that
@@ -251,6 +267,14 @@ STYLES = {
     'tar': {'field': 'long', 'tones': ((0.3, 0.07, 0), (0.1, 0.16, 0), (0.03, 0.34, 0)), 'shades': ((0.3, 0.9),)},
     'milky': {'field': 'long', 'tones': ((0.4, 0.3, 0), (0.12, 0.6, 0)), 'shades': ((0.25, 0.96),)},
 }
+# a liquid that generates in pools (crude oil, in Exploration Remix's Seep Beds), whose still texture is seen tiled
+# across many blocks at once: a tar's swells drawn long and as wide as a block join from block to block into lines
+# across the pool (Taran, 2026-12-02: "tweak the crude oil texture so that when it tiles it doesn't have a bunch of
+# lines through it"), so its surface is drawn in small short ripples instead, softer lit, and evened out (`even`):
+# every row and column of each frame as light as the next on average, so that nothing joins into a line, across the
+# pool or down it. Its flowing texture is drawn as its kind's.
+POOL = {'field': 'ripple', 'even': True, 'tones': ((0.3, 0.05, 0), (0.1, 0.12, 0), (0.03, 0.22, 0)),
+        'shades': ((0.3, 0.92),)}
 # a flowing texture's lights and shades, as a share of a still one's
 FLOW_SOFT = 0.7
 # gas: four thicknesses of haze, each a share of it
@@ -263,9 +287,10 @@ def _light(look):
     return _rgb(look['light']) if 'light' in look else _mix(_rgb(look['body']), (255, 255, 255), 0.65)
 
 
-def _draw(look, f, drift, soft=1.0):
+def _draw(look, f, drift, soft=1.0, style=None):
     """Every frame of a liquid's surface, as [frame][y][x] of (r, g, b, a); `soft` scales its lights and shades down,
-    for a flowing texture, whose streaks would otherwise hatch a spreading pool."""
+    for a flowing texture, whose streaks would otherwise hatch a spreading pool; `style` draws it otherwise than its
+    kind (POOL)."""
     kind = look['kind']
     body = _rgb(look['body'])
     W, H = f.w, f.h
@@ -281,13 +306,15 @@ def _draw(look, f, drift, soft=1.0):
                     col = _toward(_scale(body, 0.97), (255, 255, 255), 0.1 * t)
                     out[k][y][x] = col + (round(a0 + (a1 - a0) * t),)
         return out
-    style = STYLES[kind]
+    style = style or STYLES[kind]
     alpha = look.get('alpha', 255)
     light = _light(look)
     gloss = look.get('gloss', 1.0)
     tones = style['tones']
     shades = style.get('shades', ())
     g = f.grid(style['field'])
+    if style.get('even'):
+        g = _even(g)
     cuts = _cuts(g, [s for s, _, _ in tones])
     shade_cuts = _cuts(g, [1 - s for s, _ in shades])
     base = _scale(body, style.get('base', 1.0))
@@ -365,7 +392,7 @@ def still(name):
     look = LOOKS[name]
     kind = look['kind']
     f = Fields(_seed(name), 16, 16, STILL_FRAMES, STILL_FIELDS)
-    out = _draw(look, f, (1, 0))
+    out = _draw(look, f, (1, 0), style=POOL if look.get('pool') else None)
     if look.get('hot'):
         _steam(f, out)
     if kind == 'boiling':

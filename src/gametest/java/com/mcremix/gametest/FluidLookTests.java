@@ -76,17 +76,52 @@ public class FluidLookTests {
 		h.succeed();
 	}
 
+	/**
+	 * 0.90.0 (Taran: "Can you tweak the crude oil texture so that when it tiles it doesn't have a bunch of lines through
+	 * it? My other mod Exploration Remix uses it in its underground pools."): crude oil generates in pools, where its
+	 * still texture is tiled across many blocks, so no row or column of any frame of it is more than 12% lighter or
+	 * darker on average than the frame, which tiled would run as a line across the pool or down it. (0.88.0's drew a
+	 * row 57% lighter; vanilla's lava keeps within 17%.)
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void crudeOilTilesWithoutLines(GameTestHelper h) {
+		String name = "crude_oil_still.png";
+		BufferedImage image = read(SandMoldTests.resource("textures", "block", name));
+		int across = image.getWidth();
+		for (int frame = 0; frame < image.getHeight() / across; frame++) {
+			double[] rows = new double[across], cols = new double[across];
+			double mean = 0;
+			for (int y = 0; y < across; y++)
+				for (int x = 0; x < across; x++) {
+					double luma = luma(image.getRGB(x, frame * across + y)) / across;
+					rows[y] += luma;
+					cols[x] += luma;
+					mean += luma / across;
+				}
+			for (int i = 0; i < across; i++)
+				for (String line : new String[] { "row", "column" }) {
+					double off = Math.abs((line.equals("row") ? rows : cols)[i] - mean) / mean;
+					h.assertTrue(off <= 0.12, String.format(
+						"%s, frame %d: %s %d is %.0f%% off the frame's mean, which would tile into a line", name,
+						frame, line, i, off * 100));
+				}
+		}
+		h.succeed();
+	}
+
 	/** The luma of every pixel of every frame, darkest first. */
 	private static double[] luma(BufferedImage image) {
 		double[] luma = new double[image.getWidth() * image.getHeight()];
 		int i = 0;
 		for (int y = 0; y < image.getHeight(); y++)
-			for (int x = 0; x < image.getWidth(); x++) {
-				int argb = image.getRGB(x, y);
-				luma[i++] = 0.2126 * (argb >> 16 & 255) + 0.7152 * (argb >> 8 & 255) + 0.0722 * (argb & 255);
-			}
+			for (int x = 0; x < image.getWidth(); x++)
+				luma[i++] = luma(image.getRGB(x, y));
 		Arrays.sort(luma);
 		return luma;
+	}
+
+	private static double luma(int argb) {
+		return 0.2126 * (argb >> 16 & 255) + 0.7152 * (argb >> 8 & 255) + 0.0722 * (argb & 255);
 	}
 
 	private static BufferedImage read(Path png) {
