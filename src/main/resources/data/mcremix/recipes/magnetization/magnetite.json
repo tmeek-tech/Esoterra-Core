@@ -7,10 +7,12 @@
   ],
   "results": [
     {
-      "item": "create:crushed_raw_iron"
+      "item": "minecraft:iron_nugget",
+      "count": 9
     },
     {
-      "item": "create:crushed_raw_iron",
+      "item": "minecraft:iron_nugget",
+      "count": 9,
       "chance": 0.75
     }
   ]

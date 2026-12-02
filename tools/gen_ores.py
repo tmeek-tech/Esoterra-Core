@@ -14,8 +14,8 @@ milky quartz, ilmenite as black plates, pyrite as brassy cubes, sulfur as yellow
 Processing (Taran's card: each its own way): the oxides fire Searing into a bloom as raw iron does; malachite and
 native copper are copper as raw copper is; the sulfides are roasted Hot first, giving off sulfur dioxide (chalcopyrite
 into copper matte, sphalerite into zinc calcine, pyrite into hematite); gold quartz is gold as raw gold is; ilmenite
-crushes into black sand. Tags give Create's crushing and the crucible's melting to the minerals that are raw ore as
-vanilla's are, and leave the sulfides out of them so they must be roasted.
+crushes into black sand. Tags give the crucible's melting to the minerals that are raw ore as vanilla's are (and
+until 0.87.0 Create's crushing, into its crushed ores), and leave the sulfides out of them so they must be roasted.
 
 The world generation is OreBodies.java's: this writes its feature, the biome tags that say where each kind of body
 goes, and takes vanilla's iron, copper and gold ores and Create's zinc ore out of the overworld (Taran's card: replace
@@ -49,7 +49,14 @@ grey-brown laths with a bronze shine along one side. It crushes straight into ru
 0.61.1 (Taran: the ores' items "just recolored copies of existing items", to be "unique and recognizable as what they
 are"): bog iron, hematite, pyrite, galena, cassiterite, ilmenite, sphalerite, copper matte and chalcopyrite are drawn
 pixel by pixel in gen_ore_items.py; gold quartz keeps 0.52.2's drawing, as Taran asked.
+
+0.87.0 (Taran: "Replace or remove Create's crushed raw ores"): they are gone (crushed_ores), and JEI leaves them out
+with the raw ores (compat/Leftovers.java). What they did goes on: vanilla's and Create's old ore blocks crush into the
+minerals that replaced them, gold quartz crushes straight into gold nuggets and quartz, the iron minerals fire into two
+blooms at Blazing, and Power Grid's electromagnet pulls magnetite's iron out as nuggets. Washing crushed ore into
+nuggets, iron's way round the bloom, goes with them.
 """
+import json
 import math
 import os
 import random
@@ -74,6 +81,7 @@ def run(gen):
     loot()
     tags()
     recipes()
+    crushed_ores()
     worldgen()
     lang()
 
@@ -1056,22 +1064,26 @@ def tags():
                         {'item': 'create:experience_nugget', 'chance': 0.75}]})
 
 
-def firing(path, ingredient, result, heat, time, byproduct=None):
-    G.firing(path, {'item': ingredient}, result, heat, time, byproduct=byproduct)
+def firing(path, ingredient, result, heat, time, byproduct=None, bonus=None):
+    G.firing(path, {'item': ingredient}, result, heat, time, bonus=bonus, byproduct=byproduct)
 
 
 SO2 = 'mcremix:sulfur_dioxide'
 
 
 def recipes():
-    # iron: the oxides fire into a bloom as raw iron does
+    # iron: the oxides fire into a bloom as raw iron did, and since 0.87.0 into two at Blazing, as Create's crushed
+    # raw iron did before it went
     for mineral in ('bog_iron', 'hematite', 'magnetite'):
-        firing(f'iron_bloom_from_{mineral}', f'mcremix:{mineral}', 'mcremix:iron_bloom', 'searing', 300)
+        firing(f'iron_bloom_from_{mineral}', f'mcremix:{mineral}', 'mcremix:iron_bloom', 'searing', 300,
+               bonus='blazing')
     firing('hematite_from_pyrite', 'mcremix:pyrite', 'mcremix:hematite', 'hot', 200, (SO2, 100))
-    # Power Grid's electromagnet pulls crushed magnetite clean of its rock: more iron than a bloom
+    # Power Grid's electromagnet pulls magnetite clean of its rock: more iron than a bloom. Until 0.87.0 it gave
+    # Create's crushed raw iron (one, and three quarters of another); now the iron in it as nuggets, as it pulls the
+    # iron out of black sand and slag
     G.recipe('magnetization/magnetite', {
         'type': 'powergrid:magnetization', 'ingredients': [G.item('mcremix:magnetite')],
-        'results': [G.item('create:crushed_raw_iron'), {'item': 'create:crushed_raw_iron', 'chance': 0.75}]})
+        'results': [G.item('minecraft:iron_nugget', 9), {'item': 'minecraft:iron_nugget', 'count': 9, 'chance': 0.75}]})
     # copper: malachite gives up its carbon dioxide and native copper only melts; chalcopyrite is roasted to matte,
     # and the matte blown Searing until the last of its sulfur is gone
     firing('copper_ingot_from_malachite', 'mcremix:malachite', 'minecraft:copper_ingot', 'hot', 200,
@@ -1083,8 +1095,13 @@ def recipes():
     # zinc: sphalerite roasted to calcine, and the calcine fired Searing, the fire's carbon taking its oxygen
     firing('zinc_calcine', 'mcremix:sphalerite', 'mcremix:zinc_calcine', 'hot', 200, (SO2, 100))
     firing('zinc_ingot_from_zinc_calcine', 'mcremix:zinc_calcine', 'create:zinc_ingot', 'searing', 200)
-    # gold: fired out of its quartz, or crushed (raw gold's recipe, by its tag)
+    # gold: fired out of its quartz, or crushed out of it. Until 0.87.0 it crushed as raw gold into Create's crushed
+    # gold, which washed into nine nuggets and half the time a quartz; now the crushing wheel frees both itself
     firing('gold_ingot_from_gold_quartz', 'mcremix:gold_quartz', 'minecraft:gold_ingot', 'hot', 200)
+    G.recipe('crushing/gold_quartz', {
+        'type': 'create:crushing', 'ingredients': [G.item('mcremix:gold_quartz')], 'processingTime': 400,
+        'results': [G.item('minecraft:gold_nugget', 9), {'item': 'minecraft:quartz', 'chance': 0.5},
+                    {'item': 'create:experience_nugget', 'count': 2, 'chance': 0.75}]})
     # tin: cassiterite fired Hot, the fire's carbon taking its oxygen (0.45.0)
     firing('tin_ingot_from_cassiterite', 'mcremix:cassiterite', 'mcremix:tin_ingot', 'hot', 200)
     # lead: galena roasted to litharge, giving off sulfur dioxide, and the litharge fired Hot into lead
@@ -1109,9 +1126,7 @@ def recipes():
             'type': 'create:crushing', 'ingredients': [{'tag': f'mcremix:ores/{mineral}'}], 'processingTime': 250,
             'results': [G.item(drop, high), {'item': drop, 'chance': 0.75},
                         {'item': 'create:experience_nugget', 'chance': 0.75}]})
-    G.recipe('crushing/bauxite_ore', {
-        'type': 'create:crushing', 'ingredients': [G.item('mcremix:bauxite_ore')], 'processingTime': 250,
-        'results': [G.item('mcremix:bauxite', 2), {'item': 'mcremix:bauxite', 'chance': 0.5}]})
+    # bauxite ore's crushing is Create's own aluminium ore crushing, taken over (crushed_ores below)
     # diamonds are won by crushing kimberlite: now and then one is in a block that shows none
     G.recipe('crushing/kimberlite', {
         'type': 'create:crushing', 'ingredients': [G.item('mcremix:kimberlite')], 'processingTime': 250,
@@ -1125,6 +1140,81 @@ def recipes():
         'results': [{'item': 'minecraft:gold_nugget', 'count': 3, 'chance': 0.125},
                     {'item': 'mcremix:platinum_nugget', 'chance': 0.01},
                     {'item': 'minecraft:dead_bush', 'chance': 0.05}]})
+
+
+# Create's crushed ores are gone (0.87.0, Taran: "Replace or remove Create's crushed raw ores"), so nothing makes one.
+# The ore blocks Create crushed into them crush into the minerals that took their place in the world (as
+# OreBodies.vanillaOres() turns them into in the ground), any mod's aluminium ore into bauxite as any tin or lead ore
+# into cassiterite or galena, and the precision mechanism's scraps have gold nuggets where crushed gold was. Every other
+# recipe of Create's or Power Grid's that makes or takes one is off: crushing raw ore and its blocks (which the minerals
+# in forge:raw_materials crushed as), washing, smelting and blasting crushed ore, and the electromagnet pulling crushed
+# iron's nuggets out (magnetite's own does that now, recipes above). Those that load only with a mod this pack doesn't
+# have are left alone, as they never load.
+CRUSHED_INTO = {'iron_ore': 'hematite', 'deepslate_iron_ore': 'magnetite', 'copper_ore': 'chalcopyrite',
+                'deepslate_copper_ore': 'chalcopyrite', 'gold_ore': 'gold_quartz', 'deepslate_gold_ore': 'gold_quartz',
+                'zinc_ore': 'sphalerite', 'deepslate_zinc_ore': 'sphalerite'}
+# Create's recipes owned elsewhere: tin and lead ore taken over (tags above), and the ore stones off since 0.44.2
+# (gen_assets.gen_recipes, Taran's stone crushing ask)
+OWNED = {'crushing/tin_ore', 'crushing/lead_ore'} | {
+    f'crushing/{stone}{form}' for stone in ('asurine', 'crimsite', 'ochrum', 'veridium') for form in ('', '_recycling')}
+HERE = {'minecraft', 'forge', 'create', 'mcremix', 'powergrid'}
+
+
+def loads_only_with_another_mod(recipe):
+    return any(c.get('type') == 'forge:mod_loaded' and c.get('modid') not in HERE
+               for c in recipe.get('conditions', []))
+
+
+def without_crushed_gold(results):
+    """A sequenced assembly's scraps with crushed gold's weight given to its gold nuggets."""
+    out, weight = [], 0.0
+    for r in results:
+        if r.get('item') == 'create:crushed_raw_gold':
+            weight += r.get('chance', 1.0)
+        else:
+            out.append(dict(r))
+    nugget = next((r for r in out if r.get('item') == 'minecraft:gold_nugget'), None)
+    if nugget is None:
+        out.append({'chance': weight, 'item': 'minecraft:gold_nugget'})
+    else:
+        nugget['chance'] = nugget.get('chance', 1.0) + weight
+    return out
+
+
+def crushed_ores():
+    prefix = 'data/powergrid/recipes/'
+    for name in sorted(C.jar_names(C.POWERGRID, prefix)):
+        recipe = json.loads(C.POWERGRID.read(name).decode('utf-8')) if name.endswith('.json') else {}
+        if 'create:crushed_raw_' in json.dumps(recipe) and not loads_only_with_another_mod(recipe):
+            G.disabled('powergrid', name[len(prefix):-len('.json')])
+    prefix = 'data/create/recipes/'
+    for name in sorted(C.jar_names(C.CREATE, prefix)):
+        if not name.endswith('.json'):
+            continue
+        text = C.CREATE.read(name).decode('utf-8')
+        if 'create:crushed_raw_' not in text:
+            continue
+        path, recipe = name[len(prefix):-len('.json')], json.loads(text)
+        if path in OWNED or loads_only_with_another_mod(recipe):
+            continue
+        ore = path.removeprefix('crushing/')
+        if ore in CRUSHED_INTO:
+            # as this mod's own ore blocks crush (recipes above): the mineral, more than mining gives
+            _, drop, _, high, _ = MINERALS[CRUSHED_INTO[ore]]
+            recipe = {'type': 'create:crushing', 'ingredients': recipe['ingredients'],
+                      'processingTime': recipe['processingTime'],
+                      'results': [G.item(drop, high), {'item': drop, 'chance': 0.75},
+                                  {'item': 'create:experience_nugget', 'chance': 0.75}]}
+        elif path == 'crushing/aluminum_ore':
+            # bauxite is aluminium's ore; this was this mod's bauxite ore crushing until 0.87.0, and both matched it
+            recipe = {'type': 'create:crushing', 'ingredients': recipe['ingredients'], 'processingTime': 250,
+                      'results': [G.item('mcremix:bauxite', 2), {'item': 'mcremix:bauxite', 'chance': 0.5}]}
+        elif path == 'sequenced_assembly/precision_mechanism':
+            recipe = dict(recipe, results=without_crushed_gold(recipe['results']))
+        else:
+            G.disabled('create', path)
+            continue
+        G.write_json(G.data('create', 'recipes', path + '.json'), recipe)
 
 
 # the biome tags that say where each kind of ore body goes (Formation.java): over its centre, or every column of it

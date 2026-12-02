@@ -1,11 +1,14 @@
 package com.mcremix.compat.jei;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import com.mcremix.McRemix;
 import com.mcremix.air.Liquefying;
+import com.mcremix.compat.Leftovers;
 import com.mcremix.config.RemixConfig;
 import com.mcremix.electrolysis.VatMixerBlock;
 import com.mcremix.fluids.DiazoSalts;
@@ -42,17 +45,21 @@ import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IRecipeManager;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.runtime.IIngredientManager;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
@@ -65,9 +72,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * JEI shows what kilns fire and at what heat, what makes a kiln hot, how blooms become iron, what a crucible
  * melts, alloys and casts, and what settles, what ferments and what an Electrolyser splits in basins and vats. With cold
- * furnaces on, the furnace, smoker, blast furnace and fuel tabs are hidden, since nothing cooks in them any more. Every
- * tier of a machine joins Create's own on its tabs, and saw blades join the saws (all but gold on block cutting).
- * Since stage 4 it shows what the expansion valve liquefies, too.
+ * furnaces on, the furnace, smoker, blast furnace and fuel tabs are hidden, since nothing cooks in them any more, and
+ * since 0.87.0 the furnaces themselves, as raw ores and Create's crushed ores are, with every recipe that makes them
+ * ({@link Leftovers}). Every tier of a machine joins Create's own on its tabs, and saw blades join the saws (all but gold
+ * on block cutting). Since stage 4 it shows what the expansion valve liquefies, too.
  */
 @JeiPlugin
 public class RemixJeiPlugin implements IModPlugin {
@@ -150,12 +158,6 @@ public class RemixJeiPlugin implements IModPlugin {
 		registration.addRecipes(KnappingCategory.TYPE, List.of(KnappingCategory.Display.INSTANCE));
 		registration.addRecipes(CastingCategory.TYPE, CastingCategory.Display.all());
 
-		if (RemixConfig.get(RemixConfig.COLD_FURNACES)) {
-			registration.addItemStackInfo(List.of(new ItemStack(Items.FURNACE)),
-				Component.translatable("mcremix.jei.info.cold_furnace"));
-			registration.addItemStackInfo(List.of(new ItemStack(Items.SMOKER), new ItemStack(Items.BLAST_FURNACE)),
-				Component.translatable("mcremix.jei.info.cold_furnace"), Component.translatable("mcremix.jei.info.workstation"));
-		}
 		// campfires go down unlit, and a stick rubbed on one or on a Furnace lights it (0.85.0, kiln/FireByFriction)
 		registration.addItemStackInfo(List.of(new ItemStack(Items.CAMPFIRE), new ItemStack(Items.SOUL_CAMPFIRE),
 			new ItemStack(Items.STICK)), Component.translatable("mcremix.jei.info.fire_by_friction"));
@@ -196,16 +198,20 @@ public class RemixJeiPlugin implements IModPlugin {
 	private static List<KilnCategory.Display> kilnRecipes(RecipeManager recipes, RegistryAccess registries) {
 		List<FiringRecipe> firing = recipes.getAllRecipesFor(ModRecipes.FIRING_TYPE.get());
 		List<KilnCategory.Display> out = new ArrayList<>();
-		for (FiringRecipe r : firing)
-			out.add(new KilnCategory.Display(List.of(r.getIngredient().getItems()), r.getResult(), r.getMinHeat(),
-				r.getBonusHeat(), r.getTime(), r.getByproduct()));
+		for (FiringRecipe r : firing) {
+			// raw ore is gone from the game (0.87.0): what still fires it shows only what is left
+			List<ItemStack> inputs = Arrays.stream(r.getIngredient().getItems()).filter(i -> !Leftovers.isGone(i)).toList();
+			if (!inputs.isEmpty() && !Leftovers.isGone(r.getResult()))
+				out.add(new KilnCategory.Display(inputs, r.getResult(), r.getMinHeat(), r.getBonusHeat(), r.getTime(),
+					r.getByproduct()));
+		}
 		for (SmeltingRecipe r : recipes.getAllRecipesFor(RecipeType.SMELTING)) {
 			ItemStack result = r.getResultItem(registries);
-			if (result.isEmpty() || result.isEdible() || r.getIngredients().isEmpty())
+			if (result.isEmpty() || result.isEdible() || r.getIngredients().isEmpty() || Leftovers.isGone(result))
 				continue;
 			List<ItemStack> inputs = new ArrayList<>();
 			for (ItemStack stack : r.getIngredients().get(0).getItems())
-				if (!stack.isEdible() && firing.stream().noneMatch(f -> f.getIngredient().test(stack)))
+				if (!stack.isEdible() && !Leftovers.isGone(stack) && firing.stream().noneMatch(f -> f.getIngredient().test(stack)))
 					inputs.add(stack);
 			if (!inputs.isEmpty())
 				out.add(new KilnCategory.Display(inputs, result, HeatLevel.HOT, null, r.getCookingTime(), FluidStack.EMPTY));
@@ -320,6 +326,7 @@ public class RemixJeiPlugin implements IModPlugin {
 			if (!bucket.isEmpty())
 				runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, List.of(bucket));
 		}
+		hideLeftovers(runtime);
 		if (!RemixConfig.get(RemixConfig.COLD_FURNACES))
 			return;
 		var manager = runtime.getRecipeManager();
@@ -327,5 +334,37 @@ public class RemixJeiPlugin implements IModPlugin {
 		manager.hideRecipeCategory(RecipeTypes.BLASTING);
 		manager.hideRecipeCategory(RecipeTypes.SMOKING);
 		manager.hideRecipeCategory(RecipeTypes.FUELING);
+	}
+
+	/**
+	 * What this mod has left behind (0.87.0, {@link Leftovers}) goes from the list: raw ores and Create's crushed ores,
+	 * gone from the game, and vanilla's furnace, smoker and blast furnace while they are cold. So does every recipe on any
+	 * tab that makes one of them, or has a slot that only something gone from the game fills (JEI keeps those otherwise,
+	 * showing the hidden item in the slot). A salvaged Cold Furnace still makes a furnace minecart, so that stays.
+	 */
+	private static void hideLeftovers(IJeiRuntime runtime) {
+		Set<Item> hidden = Leftovers.hidden(RemixConfig.get(RemixConfig.COLD_FURNACES));
+		IIngredientManager ingredients = runtime.getIngredientManager();
+		// only what JEI lists (Create already keeps the crushed ores of metals no mod here has out of it)
+		List<ItemStack> listed = ingredients.getAllItemStacks().stream().filter(s -> hidden.contains(s.getItem())).toList();
+		if (!listed.isEmpty())
+			ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, listed);
+
+		ClientPacketListener connection = Minecraft.getInstance().getConnection();
+		if (connection == null)
+			return;
+		RegistryAccess registries = connection.registryAccess();
+		IRecipeManager recipes = runtime.getRecipeManager();
+		recipes.createRecipeCategoryLookup().includeHidden().get()
+			.forEach(category -> hideLeftoverRecipes(recipes, category.getRecipeType(), hidden, registries));
+	}
+
+	private static <T> void hideLeftoverRecipes(IRecipeManager recipes, mezz.jei.api.recipe.RecipeType<T> type,
+		Set<Item> hidden, RegistryAccess registries) {
+		List<T> leftover = recipes.createRecipeLookup(type).get()
+			.filter(recipe -> recipe instanceof Recipe<?> r && Leftovers.needsOrMakes(r, hidden, registries))
+			.toList();
+		if (!leftover.isEmpty())
+			recipes.hideRecipes(type, leftover);
 	}
 }

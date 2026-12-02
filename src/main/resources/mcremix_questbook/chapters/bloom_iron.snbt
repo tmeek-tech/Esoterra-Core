@@ -14,7 +14,7 @@
 				"5CF0F2FE999D2187"
 			]
 			description: [
-				"Iron ore no longer smelts into ingots. Fire bog iron, hematite, magnetite or raw iron at &cSearing&r for a glowing Iron Bloom: spongy iron full of slag that has to be beaten out."
+				"Iron ore no longer smelts into ingots. Fire bog iron, hematite or magnetite at &cSearing&r for a glowing Iron Bloom: spongy iron full of slag that has to be beaten out."
 				""
 				"&7JEI: the Furnace and Striking Blooms tabs.&r"
 			]
@@ -28,7 +28,7 @@
 					type: "item"
 				}
 			]
-			title: "Raw Iron Won't Smelt"
+			title: "Iron Ore Won't Smelt"
 			x: 0.0d
 			y: 0.0d
 		}
@@ -62,7 +62,7 @@
 			description: [
 				"Each bloom gives an ingot, and half the time a lump of slag. An iron anvil lasts about a hundred blooms, and a Mechanical Press takes the hammer out of your hands for good."
 				""
-				"Create's crushing and washing still work too: cheaper, but leaner."
+				"Fire ore at &bBlazing&r and it gives two blooms for one."
 			]
 			id: "4718C7B7C98B7081"
 			rewards: [ ]

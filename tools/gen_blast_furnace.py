@@ -1053,7 +1053,7 @@ SECTIONS = ['blast_furnace_hearth', 'blast_furnace_bosh', 'blast_furnace_stack',
 ORES = [('raw_iron', ['minecraft:raw_iron'], 90), ('raw_iron_block', ['minecraft:raw_iron_block'], 810),
         ('iron_ore', ['minecraft:iron_ore', 'minecraft:deepslate_iron_ore'], 90),
         ('hematite', ['mcremix:hematite'], 90), ('magnetite', ['mcremix:magnetite'], 90),
-        ('bog_iron', ['mcremix:bog_iron'], 90), ('crushed_raw_iron', ['create:crushed_raw_iron'], 90)]
+        ('bog_iron', ['mcremix:bog_iron'], 90)]
 FLUX = ['create:limestone', 'minecraft:calcite', 'mcremix:chalk', 'mcremix:quicklime']
 
 

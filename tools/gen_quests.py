@@ -295,8 +295,8 @@ c.q('boiler', 0, 2, 'Steam from Fire', 'A Furnace under a boiler', [
 
 # ---------------------------------------------------------------- 3. Bloom Iron
 c = Chapter('bloom_iron', 'Bloom Iron', 'Iron is struck, not smelted', 'mcremix:iron_bloom')
-c.q('bloom', 0, 0, "Raw Iron Won't Smelt", 'Fire it into a bloom', [
-	"Iron ore no longer smelts into ingots. Fire bog iron, hematite, magnetite or raw iron at {Searing} for a "
+c.q('bloom', 0, 0, "Iron Ore Won't Smelt", 'Fire it into a bloom', [
+	"Iron ore no longer smelts into ingots. Fire bog iron, hematite or magnetite at {Searing} for a "
 	"glowing Iron Bloom: spongy iron full of slag that has to be beaten out.",
 	"@JEI: the Furnace and Striking Blooms tabs.",
 ], [item('mcremix:iron_bloom')], deps=['hearth:searing'])
@@ -309,7 +309,7 @@ c.q('stone_anvil', 1, 0, 'A Stone Anvil', 'Strike before you have iron', [
 c.q('iron', 2, 0, 'Iron', 'An ingot, and sometimes slag', [
 	"Each bloom gives an ingot, and half the time a lump of slag. An iron anvil lasts about a hundred blooms, "
 	"and a Mechanical Press takes the hammer out of your hands for good.",
-	"Create's crushing and washing still work too: cheaper, but leaner.",
+	"Fire ore at {Blazing} and it gives two blooms for one.",
 ], [item('minecraft:iron_ingot')], deps=['stone_anvil'], **MILESTONE)
 c.q('slag', 3, -1, 'Slag', 'Waste worth keeping', [
 	"Don't bin it. Slag fertilises like bone meal, and washing it with an Encased Fan gives back iron nuggets "
