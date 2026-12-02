@@ -1,0 +1,393 @@
+"""
+The chemical works' liquids and gases, drawn afresh (0.88.0, Taran's ask of 2026-12-01: "Can you make all the fluids
+in this mod look good? Molten metals are already done and the types of water should just get the water textures.").
+
+Until then every chemical was the same pattern of crossing sine waves in its colours, with a dotted line along every
+crest: it read as plaid, block after block. Now each is drawn as what it is, in vanilla's way, which shows a liquid as a
+flat body with a few soft lights moving on it, never as a pattern. Salt water, warm water and cold water are no longer
+drawn here at all: they use vanilla's own water textures, tinted (ChemicalFluidType), and molten sodium is a metal,
+drawn by gen_molten.py.
+
+The kinds (KIND of each LOOKS entry):
+
+- `clear`: a thin liquid, see-through as water is: its body nearly flat, short soft lights drifting on it as on
+  vanilla's water, ripples running along a flowing one. Solvents, spirits, acids and solutions.
+- `oily`: a clear liquid that is thick or oily: broader, slower swells, each lit softly along its top. Oils, syrups and
+  the heavy acids.
+- `tar`: a dark, opaque liquid: a glossy body, the sky caught softly on the slow swells that face the light. Coal tar
+  and its cuts, crude oil and its heavy cuts, ferric chloride.
+- `milky`: a cloudy, opaque liquid: long soft bands of lighter and darker turning slowly in it.
+- `melt`: a hot melt that glows, drawn as gen_molten draws a hot metal, with its own ramp.
+- `boiling`: a cryogenic liquid, clear and boiling: a clear body with a few small bubbles rising and bursting.
+- `gas`: no surface at all, only a haze, thicker and thinner as it turns and drifts. Gases are only ever seen in tanks,
+  pipes and JEI, so they are drawn thick enough to see there.
+
+A `hot` liquid (the steel column's warm cuts, hot vinegar, hot coolant) has faint steam drifting off it.
+
+Every noise repeats across the texture and round the loop (gen_molten's Noise), so the textures tile and loop. The
+still texture loops in 32 frames, blended; the flowing one is the same surface drawn out along its fall, scrolling a
+pixel a frame. Textures are not tinted: each is drawn in its own colours, and its average is what FluidColours reads.
+"""
+import random
+
+from PIL import Image
+
+from gen_molten import Fbm, _clamp, _mix, _rgb, _smooth
+
+STILL_FRAMES = 32
+FLOW_FRAMES = 32
+# how many ticks a frame shows, by kind: thin liquids run quickly, thick ones slowly
+STILL_FRAMETIME = {'clear': 3, 'oily': 4, 'tar': 5, 'milky': 4, 'melt': 3, 'boiling': 2, 'gas': 4}
+FLOW_FRAMETIME = {'clear': 1, 'oily': 2, 'tar': 3, 'milky': 2, 'melt': 2, 'boiling': 1, 'gas': 2}
+
+
+def _scale(c, k):
+    return tuple(max(0, min(255, round(v * k))) for v in c)
+
+
+def _toward(c, target, t):
+    return _mix(c, target, _clamp(t))
+
+
+# ------------------------------------------------------------------------------------------------ looks
+
+# each liquid: its kind; its body's colour; how opaque its body is (`alpha`, solid if left out: a liquid that isn't
+# Chemical.clear stands solid in the world, so it is drawn solid everywhere); the colour of the light it catches
+# (`light`, else its body's, paled); a melt's deeper colour, in its troughs (`deep`); how glossy a tar is (`gloss`);
+# an oil's sheen (`film`); and steam off a hot one (`hot`). Gases: their haze's colour and how opaque it is thinnest
+# and thickest (`alpha` = thin, thick).
+LOOKS = {
+    # ----- the Furnace's byproducts (0.11.0 to 0.14.0)
+    'coal_tar': {'kind': 'tar', 'body': 0x2B241E, 'light': 0x8C8A92},
+    'wood_spirit': {'kind': 'clear', 'body': 0xD2C29A, 'alpha': 170},
+    'ferric_chloride': {'kind': 'tar', 'body': 0x6A3412, 'light': 0xC88A52},
+    'caustic_soda': {'kind': 'clear', 'body': 0xDCE6E6, 'alpha': 165, 'light': 0xFFFFFF},
+    'bauxite_liquor': {'kind': 'milky', 'body': 0xC27E48},
+    'ethanol': {'kind': 'clear', 'body': 0xD6E2E8, 'alpha': 150},
+    'ethylene_dichloride': {'kind': 'oily', 'body': 0xDDE6CC, 'alpha': 160},
+    'hydrochloric_acid': {'kind': 'clear', 'body': 0xE0E2B6, 'alpha': 160},
+    'ethylene_glycol': {'kind': 'oily', 'body': 0xD2E4DC, 'alpha': 160},
+    'coolant': {'kind': 'clear', 'body': 0x3CC43A, 'alpha': 200, 'light': 0xC8FFB4},
+    'hot_coolant': {'kind': 'clear', 'body': 0x86D876, 'alpha': 190, 'light': 0xF0FFE4, 'hot': True},
+    'molten_salt': {'kind': 'melt', 'body': 0xF6A23E, 'light': 0xFFF0C0, 'deep': 0xE06A1C},
+    'wash': {'kind': 'milky', 'body': 0xD6CA96, 'alpha': 225},
+    'acetone': {'kind': 'clear', 'body': 0xE0EAF0, 'alpha': 140},
+    'methanol': {'kind': 'clear', 'body': 0xD8E4EE, 'alpha': 145},
+    'vinegar': {'kind': 'clear', 'body': 0xD8BC80, 'alpha': 175},
+    'formaldehyde': {'kind': 'clear', 'body': 0xE2EADA, 'alpha': 150},
+    # ----- coal tar's cuts (0.31.0, 0.32.0)
+    'light_oil': {'kind': 'oily', 'body': 0xD4BE6C, 'alpha': 185},
+    'carbolic_oil': {'kind': 'tar', 'body': 0x7A4824, 'light': 0xD8A470},
+    'strained_carbolic_oil': {'kind': 'tar', 'body': 0x94603A, 'light': 0xE4B888},
+    'creosote': {'kind': 'tar', 'body': 0x40301E, 'light': 0xA0906C},
+    'pitch': {'kind': 'tar', 'body': 0x262220, 'light': 0x9A98A0, 'gloss': 1.2},
+    'sodium_phenolate': {'kind': 'clear', 'body': 0xDCC8AE, 'alpha': 170},
+    'phenol': {'kind': 'oily', 'body': 0xEEDAD2, 'alpha': 175},
+    'hot_carbolic_oil': {'kind': 'tar', 'body': 0x905628, 'light': 0xE4B07A, 'hot': True},
+    'hot_creosote': {'kind': 'tar', 'body': 0x503A22, 'light': 0xB09C74, 'hot': True},
+    'hot_vinegar': {'kind': 'clear', 'body': 0xE0C48A, 'alpha': 170, 'hot': True},
+    # ----- crude oil and its cuts (0.33.0)
+    'crude_oil': {'kind': 'tar', 'body': 0x2C2318, 'light': 0x90887A, 'film': True},
+    'naphtha': {'kind': 'clear', 'body': 0xEADEB6, 'alpha': 160},
+    'kerosene': {'kind': 'clear', 'body': 0xE6DCAE, 'alpha': 165},
+    'diesel': {'kind': 'oily', 'body': 0xD6B656, 'alpha': 190},
+    'heavy_oil': {'kind': 'tar', 'body': 0x46341C, 'light': 0xA89068, 'film': True},
+    'bitumen': {'kind': 'tar', 'body': 0x221E1C, 'light': 0x8A8890, 'gloss': 1.2},
+    'fuel_oil': {'kind': 'tar', 'body': 0x342818, 'light': 0x988A70, 'film': True},
+    'hot_kerosene': {'kind': 'clear', 'body': 0xEADCA6, 'alpha': 160, 'hot': True},
+    'hot_diesel': {'kind': 'oily', 'body': 0xDCBC5E, 'alpha': 185, 'hot': True},
+    'hot_heavy_oil': {'kind': 'tar', 'body': 0x584222, 'light': 0xB8A076, 'film': True, 'hot': True},
+    # ----- liquid air (0.34.0)
+    'liquid_air': {'kind': 'boiling', 'body': 0xA8CAEE, 'alpha': 175},
+    'liquid_nitrogen': {'kind': 'boiling', 'body': 0xD2E2F2, 'alpha': 160},
+    # ----- the dyes, acids and sulfur (0.35.0)
+    'nitric_acid': {'kind': 'clear', 'body': 0xEEE6B4, 'alpha': 160},
+    'nitrobenzene': {'kind': 'oily', 'body': 0xE4C878, 'alpha': 185},
+    'aniline': {'kind': 'oily', 'body': 0xD4B88E, 'alpha': 180},
+    'bleach': {'kind': 'clear', 'body': 0xE2E8B0, 'alpha': 160},
+    'chloroacetic_acid': {'kind': 'clear', 'body': 0xDEE4D2, 'alpha': 150},
+    'indigo_melt': {'kind': 'melt', 'body': 0xE6B828, 'light': 0xFFF0A8, 'deep': 0xC48A10},
+    'diazo_salt': {'kind': 'clear', 'body': 0xEAE0A0, 'alpha': 165},
+    'nitro_diazo_salt': {'kind': 'clear', 'body': 0xE8C86C, 'alpha': 175},
+    'naphthyl_diazo_salt': {'kind': 'clear', 'body': 0xD2A694, 'alpha': 175},
+    'benzal_chloride': {'kind': 'oily', 'body': 0xDAE2D0, 'alpha': 160},
+    'benzaldehyde': {'kind': 'oily', 'body': 0xEAE2BC, 'alpha': 165},
+    'dimethylaniline': {'kind': 'oily', 'body': 0xE4D6A0, 'alpha': 170},
+    'sulfuric_acid': {'kind': 'oily', 'body': 0xE4E4D6, 'alpha': 165},
+    'foul_soda': {'kind': 'milky', 'body': 0xB8BE7C},
+    'soda_ash_solution': {'kind': 'clear', 'body': 0xDEE6E4, 'alpha': 160, 'light': 0xFFFFFF},
+    'molten_sulfur': {'kind': 'melt', 'body': 0xEE9A1A, 'light': 0xFFE08A, 'deep': 0xC8620E},
+    'mixed_acid': {'kind': 'oily', 'body': 0xEAE2C2, 'alpha': 165},
+    'naphthalenesulfonic_acid': {'kind': 'oily', 'body': 0xA67E4E},
+    # ----- Power Grid's parts (0.40.0)
+    'crude_trichlorosilane': {'kind': 'clear', 'body': 0xCEC6B0, 'alpha': 170},
+    'trichlorosilane': {'kind': 'clear', 'body': 0xE2E6E4, 'alpha': 145},
+    # ----- the rocket (0.46.0, 0.54.0)
+    'liquid_oxygen': {'kind': 'boiling', 'body': 0x8CB6EC, 'alpha': 185},
+    'liquid_hydrogen': {'kind': 'boiling', 'body': 0xDCE8F6, 'alpha': 145},
+    # ----- the off-roader (0.48.0): latex, milky white
+    'latex': {'kind': 'milky', 'body': 0xECE6D6},
+    # ----- gasoline engines (0.55.0)
+    'gasoline': {'kind': 'clear', 'body': 0xEEA45A, 'alpha': 180},
+
+    # ----- gases: a haze, its colour, and how opaque it is where thinnest and thickest
+    'chlorine': {'kind': 'gas', 'body': 0xC2D46A, 'alpha': (155, 195)},
+    'hydrogen': {'kind': 'gas', 'body': 0xE2EAF6, 'alpha': (105, 145)},
+    'ethylene': {'kind': 'gas', 'body': 0xEEE2CE, 'alpha': (115, 155)},
+    'vinyl_chloride': {'kind': 'gas', 'body': 0xDCD4E6, 'alpha': (117, 157)},
+    'hydrogen_chloride': {'kind': 'gas', 'body': 0xE0E6DC, 'alpha': (130, 170)},
+    'pressurized_steam': {'kind': 'gas', 'body': 0xF2F4F6, 'alpha': (180, 220)},
+    'titanium_tetrachloride': {'kind': 'gas', 'body': 0xF0ECDA, 'alpha': (130, 170)},
+    'carbon_dioxide': {'kind': 'gas', 'body': 0xE6EAEE, 'alpha': (103, 143)},
+    'sour_gas': {'kind': 'gas', 'body': 0xE2DCAA, 'alpha': (123, 163)},
+    'fuel_gas': {'kind': 'gas', 'body': 0xE6EAEE, 'alpha': (103, 143)},
+    'air': {'kind': 'gas', 'body': 0xE8EEF6, 'alpha': (95, 135)},
+    'hot_compressed_air': {'kind': 'gas', 'body': 0xF6E8DA, 'alpha': (130, 170)},
+    'compressed_air': {'kind': 'gas', 'body': 0xDEE8F4, 'alpha': (130, 170)},
+    'nitrogen': {'kind': 'gas', 'body': 0xE4EAF2, 'alpha': (95, 135)},
+    'hot_compressed_nitrogen': {'kind': 'gas', 'body': 0xF2E6DC, 'alpha': (130, 170)},
+    'compressed_nitrogen': {'kind': 'gas', 'body': 0xDCE4F0, 'alpha': (130, 170)},
+    'oxygen': {'kind': 'gas', 'body': 0xD4E2FA, 'alpha': (103, 143)},
+    'argon': {'kind': 'gas', 'body': 0xE4DEF2, 'alpha': (103, 143)},
+    'ammonia': {'kind': 'gas', 'body': 0xEAEEDA, 'alpha': (110, 150)},
+    'nitrogen_dioxide': {'kind': 'gas', 'body': 0x9A5222, 'alpha': (177, 217)},
+    'sulfur_dioxide': {'kind': 'gas', 'body': 0xDEDCD0, 'alpha': (115, 155)},
+    'sulfur_trioxide': {'kind': 'gas', 'body': 0xF4F2EC, 'alpha': (160, 200)},
+    'hydrogen_sulfide': {'kind': 'gas', 'body': 0xE8E4C4, 'alpha': (110, 150)},
+    'neon': {'kind': 'gas', 'body': 0xF0D8CC, 'alpha': (110, 150)},
+    'hot_compressed_oxygen': {'kind': 'gas', 'body': 0xF2E4E0, 'alpha': (130, 170)},
+    'compressed_oxygen': {'kind': 'gas', 'body': 0xD2E0F6, 'alpha': (130, 170)},
+    'blast_furnace_gas': {'kind': 'gas', 'body': 0xCECCC4, 'alpha': (130, 170)},
+    'hot_blast': {'kind': 'gas', 'body': 0xF8E2C8, 'alpha': (133, 173)},
+    'hot_compressed_hydrogen': {'kind': 'gas', 'body': 0xF2ECE6, 'alpha': (117, 157)},
+    'compressed_hydrogen': {'kind': 'gas', 'body': 0xE0EAF6, 'alpha': (117, 157)},
+    'helium_3': {'kind': 'gas', 'body': 0xF2EAF4, 'alpha': (97, 137)},
+    'butadiene': {'kind': 'gas', 'body': 0xEAE4D8, 'alpha': (115, 155)},
+}
+
+# drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here
+WATERS = ('salt_water', 'warm_water', 'cold_water')
+
+
+def _seed(name):
+    return 2600 + sum(ord(c) * (i + 1) for i, c in enumerate(name))
+
+
+# ------------------------------------------------------------------------------------------------ fields
+
+# the noise each kind is drawn from: cells across 16 px for each octave, the octaves' weights, how many times each
+# turns over round the loop, how many times as many cells down as across, and how far it is warped. A thin liquid is
+# drawn in bands that run across a still texture (`band`), long and thin, as vanilla's water is, so that tiled they
+# join into long ripples rather than showing a pattern block after block; a thick one's are broader and fewer
+# (`broad`), and a dark or cloudy one's longer still (`long`). A gas is a haze (`haze`) in tones so close that no shape
+# stands out to repeat; an oil's sheen (`film`) and a hot liquid's steam (`steam`) are fields of their own. Down a
+# flowing texture everything is drawn out along the fall.
+STILL_FIELDS = {
+    'band': ((2, 4), (1, 0.45), (2, 3), 3.0, 1.5),
+    'long': ((1, 2), (1, 0.45), (2, 3), 5.0, 1.0),
+    'broad': ((2, 3), (1, 0.4), (1, 2), 2.2, 1.5),
+    'haze': ((2, 4), (1, 0.5), (1, 2), 2.0, 2.0),
+    'film': ((1, 2), (1, 0.5), (1, 1), 1.0, 2.0),
+    'steam': ((2, 4), (1, 0.5), (1, 2), 2.5, 1.0),
+}
+FLOW_FIELDS = {
+    'band': ((3, 6), (1, 0.45), (1, 1), 0.25, 1.0),
+    'long': ((2, 4), (1, 0.45), (1, 1), 0.3, 1.0),
+    'broad': ((2, 4), (1, 0.4), (1, 1), 0.3, 1.5),
+    'haze': ((2, 4), (1, 0.5), (1, 1), 0.5, 2.0),
+    'film': ((1, 2), (1, 0.5), (1, 1), 0.5, 2.0),
+    'steam': ((2, 4), (1, 0.5), (1, 1), 0.4, 1.0),
+}
+
+
+class Fields:
+    """The noise a liquid is drawn from, sampled at every pixel of every frame, so that its tones can be set by share:
+    how much of the surface each covers, as vanilla's water is drawn in a few flat tones."""
+
+    def __init__(self, seed, w, h, frames, config):
+        self.w, self.h, self.frames = w, h, frames
+        self.fbm = {name: Fbm(seed + 10 * i, w, h, cells, weights, turns, sy, warp)
+                    for i, (name, (cells, weights, turns, sy, warp)) in enumerate(config.items())}
+        self.cache = {}
+
+    def grid(self, name, drift=(0, 0)):
+        """The field at every pixel of every frame, as [frame][y][x]."""
+        key = name, drift
+        if key not in self.cache:
+            fbm = self.fbm[name]
+            self.cache[key] = [[[fbm(x + 0.5, y + 0.5, f / self.frames, drift) for x in range(self.w)]
+                                for y in range(self.h)] for f in range(self.frames)]
+        return self.cache[key]
+
+
+def _cuts(grid, shares):
+    """The values above which each share of a field lies."""
+    flat = sorted(v for fr in grid for row in fr for v in row)
+    n = len(flat)
+    return [flat[min(n - 1, int(n * (1 - s)))] for s in shares]
+
+
+def _step(v, cuts):
+    """How many of the cuts v is at or above."""
+    return sum(1 for c in cuts if v >= c)
+
+
+# ------------------------------------------------------------------------------------------------ the kinds
+
+# how each kind is drawn: the field its tones follow; its tones, brightest last, each the share of the surface at that
+# tone or brighter, how far it goes from the body towards the light, and how much less see-through it is there
+# (vanilla's water is 42% a shade lighter, 14% lighter, 6% and 2.5% lighter still); its shades, each the share at
+# that shade or darker and how dark (a melt's go towards its deeper colour instead); and its body's tone, under the
+# mean so that the lights bring it back up.
+STYLES = {
+    'clear': {'field': 'band', 'tones': ((0.42, 0.1, 0.0), (0.14, 0.3, 0.08), (0.06, 0.5, 0.18), (0.025, 0.75, 0.35)),
+              'base': 0.94},
+    'boiling': {'field': 'band', 'tones': ((0.42, 0.1, 0.0), (0.14, 0.3, 0.08), (0.06, 0.5, 0.18), (0.025, 0.75, 0.35)),
+                'base': 0.94},
+    'oily': {'field': 'broad', 'tones': ((0.34, 0.1, 0.0), (0.11, 0.28, 0.1), (0.035, 0.55, 0.25)),
+             'shades': ((0.16, 0.94),), 'base': 0.96},
+    'melt': {'field': 'band', 'tones': ((0.42, 0.12, 0.0), (0.14, 0.3, 0.05), (0.06, 0.5, 0.1), (0.025, 0.8, 0.2)),
+             'shades': ((0.2, 0.35),)},
+    'tar': {'field': 'long', 'tones': ((0.3, 0.07, 0), (0.1, 0.16, 0), (0.03, 0.34, 0)), 'shades': ((0.3, 0.9),)},
+    'milky': {'field': 'long', 'tones': ((0.4, 0.3, 0), (0.12, 0.6, 0)), 'shades': ((0.25, 0.96),)},
+}
+# a flowing texture's lights and shades, as a share of a still one's
+FLOW_SOFT = 0.7
+# gas: four thicknesses of haze, each a share of it
+GAS_TONES = (0.6, 0.3, 0.1)
+# steam off a hot liquid: a few soft wisps
+STEAM_TONES = ((0.2, 0.07, 0.06), (0.06, 0.13, 0.12))
+
+
+def _light(look):
+    return _rgb(look['light']) if 'light' in look else _mix(_rgb(look['body']), (255, 255, 255), 0.65)
+
+
+def _draw(look, f, drift, soft=1.0):
+    """Every frame of a liquid's surface, as [frame][y][x] of (r, g, b, a); `soft` scales its lights and shades down,
+    for a flowing texture, whose streaks would otherwise hatch a spreading pool."""
+    kind = look['kind']
+    body = _rgb(look['body'])
+    W, H = f.w, f.h
+    out = [[[None] * W for _ in range(H)] for _ in range(f.frames)]
+    if kind == 'gas':
+        a0, a1 = look['alpha']
+        g = f.grid('haze', drift)
+        cuts = _cuts(g, GAS_TONES)
+        for k in range(f.frames):
+            for y in range(H):
+                for x in range(W):
+                    t = _step(g[k][y][x], cuts) / len(GAS_TONES)
+                    col = _toward(_scale(body, 0.97), (255, 255, 255), 0.1 * t)
+                    out[k][y][x] = col + (round(a0 + (a1 - a0) * t),)
+        return out
+    style = STYLES[kind]
+    alpha = look.get('alpha', 255)
+    light = _light(look)
+    gloss = look.get('gloss', 1.0)
+    tones = style['tones']
+    shades = style.get('shades', ())
+    g = f.grid(style['field'])
+    cuts = _cuts(g, [s for s, _, _ in tones])
+    shade_cuts = _cuts(g, [1 - s for s, _ in shades])
+    base = _scale(body, style.get('base', 1.0))
+    film = f.grid('film') if look.get('film') else None
+    deep = _rgb(look['deep']) if 'deep' in look else None
+    for k in range(f.frames):
+        for y in range(H):
+            for x in range(W):
+                v = g[k][y][x]
+                sky = light
+                if film:
+                    # an oil's sheen, shifting from bronze to blue-green across the pool
+                    q = _smooth(-0.3, 0.3, film[k][y][x])
+                    sky = _mix(_mix(light, (0xB0, 0x98, 0x6C), 0.3), _mix(light, (0x6C, 0x9C, 0x9C), 0.3), q)
+                n = _step(v, cuts)
+                col, a = base, alpha
+                if n:
+                    _, t, lift = tones[n - 1]
+                    col, a = _toward(base, sky, t * gloss * soft), alpha + (255 - alpha) * lift * soft
+                else:
+                    m = sum(1 for c in shade_cuts if v < c)
+                    if m:
+                        dark = shades[m - 1][1]
+                        # a melt's troughs go towards its deeper colour, anything else's a shade darker
+                        col = _toward(base, deep, dark * soft) if deep else _scale(base, 1 - (1 - dark) * soft)
+                out[k][y][x] = col + (round(a),)
+    return out
+
+
+def _steam(f, out):
+    """Faint wisps of steam drifting off a hot liquid, over what is drawn."""
+    g = f.grid('steam', (1, 0))
+    cuts = _cuts(g, [s for s, _, _ in STEAM_TONES])
+    for k in range(f.frames):
+        for y in range(f.h):
+            for x in range(f.w):
+                n = _step(g[k][y][x], cuts)
+                if n:
+                    _, t, lift = STEAM_TONES[n - 1]
+                    px = out[k][y][x]
+                    out[k][y][x] = _toward(px[:3], (250, 250, 250), t) + (round(px[3] + (255 - px[3]) * lift),)
+
+
+def _bubbles(look, seed, out, w, h, count=5, rise=3):
+    """A boiling liquid's bubbles over what is drawn: each a bright point rising a few pixels with a fainter one
+    below it, gone when it bursts. Each forms at its own place and moment, round the loop."""
+    rnd = random.Random(seed)
+    light = _mix(_rgb(look['body']), (255, 255, 255), 0.85)
+    frames = len(out)
+    for _ in range(count):
+        bx, by = rnd.randrange(w), rnd.randrange(h)
+        start, life = rnd.randrange(frames), rnd.randrange(frames // 5, frames // 3)
+        for age in range(life):
+            k = (start + age) % frames
+            y = (by - round(rise * age / life)) % h
+            for dy, t in ((0, 0.6), (1, 0.25)):
+                px = out[k][(y + dy) % h][bx]
+                out[k][(y + dy) % h][bx] = _toward(px[:3], light, t) + (round(px[3] + (255 - px[3]) * t * 0.6),)
+
+
+# ------------------------------------------------------------------------------------------------ textures
+
+def _image(frames):
+    w, h = len(frames[0][0]), len(frames[0])
+    img = Image.new('RGBA', (w, h * len(frames)))
+    for k, fr in enumerate(frames):
+        for y in range(h):
+            for x in range(w):
+                img.putpixel((x, h * k + y), fr[y][x])
+    return img
+
+
+def still(name):
+    """A liquid's still texture: STILL_FRAMES frames of 16 x 16 one under another, turning round a loop."""
+    look = LOOKS[name]
+    kind = look['kind']
+    f = Fields(_seed(name), 16, 16, STILL_FRAMES, STILL_FIELDS)
+    out = _draw(look, f, (1, 0))
+    if look.get('hot'):
+        _steam(f, out)
+    if kind == 'boiling':
+        _bubbles(look, _seed(name) + 7, out, 16, 16)
+    return _image(out)
+
+
+def flow(name):
+    """A liquid's flowing texture: FLOW_FRAMES frames of 32 x 32, its surface drawn out down the fall and scrolling
+    down a pixel a frame, so it loops."""
+    look = LOOKS[name]
+    f = Fields(_seed(name) + 100, 32, 32, 1, FLOW_FIELDS)
+    out = _draw(look, f, (0, 0), FLOW_SOFT)
+    if look.get('hot'):
+        _steam(f, out)
+    base = out[0]
+    return _image([[base[(y - k * 32 // FLOW_FRAMES) % 32] for y in range(32)] for k in range(FLOW_FRAMES)])
+
+
+def still_meta(name):
+    return {'animation': {'frametime': STILL_FRAMETIME[LOOKS[name]['kind']], 'interpolate': True}}
+
+
+def flow_meta(name):
+    return {'animation': {'frametime': FLOW_FRAMETIME[LOOKS[name]['kind']]}}
