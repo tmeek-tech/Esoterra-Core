@@ -11,27 +11,29 @@ effects for rockets and the real animated fire and campfire textures for those b
 make the launch's own particles with the world's own code: the pad's vents billowing, the flame and its long tongues,
 the trail, staging's puff, a falling stage's vapour, hydrogen boil-off, and on the moon the dust. Fire, campfires, lava
 and water stood still in Ponder for anyone with Embeddium (Oculus needs it), which animates only the textures it sees
-drawn; each tick a scene is open, its animated textures are now marked as in sight. Built on main at 0.85.0
-(5d4fa850), which is the shared source, then main's 0.86.0 and 0.87.0 (5d0fe28d) merged in. Tested on 2026-12-02 against the same versions as 0.46.1, and Embeddium 0.3.31.
+drawn; each tick a scene is open, its animated textures are now marked as in sight. Built on main at 0.85.0 (5d4fa850),
+which is the shared source, with 0.86.0, 0.87.0 and 0.88.0 merged in as they landed. Tested on 2026-12-02 against the
+same versions as 0.46.1, and Embeddium 0.3.31.
 
-**Result:** 0.89.0 built with no errors and passed every GameTest in a fresh test world: 729 of 729 plain, 736 of 736 with `-Pcompanions` and 729 of 729 with `-Pquests`, where FTB Quests loaded
-174 quests. In a dev client
-joined to a dev server the three rocket scenes play to their end with nothing thrown and were filmed tick by tick; with
-Embeddium loaded a campfire, fire and lava in Ponder move from frame to frame, where the campfire stood still before.
-{FULLRUN_SENTENCE} Not checked: the jar on a real Forge server, and a launch in the world (its effects are the same
-functions, through the same particle providers the Ponder scenes use).
+**Result:** 0.89.0 built with no errors and passed every GameTest in a fresh test world: 733 of 733 plain, 741 of 741
+with `-Pcompanions` and 733 of 733 with `-Pquests`, where FTB Quests loaded 174 quests. In a dev client joined to a dev
+server the three rocket scenes play to their end with nothing thrown and were filmed tick by tick. With Embeddium
+loaded, a campfire, fire and lava in Ponder move from frame to frame, where the campfire stood still before, and all 108
+scenes on the mod's blocks play and were shot with nothing thrown. Not checked: the jar on a real Forge server, and a
+launch in the world (its effects are the same functions, made through the same particle providers as the Ponder
+scenes').
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.89.0.jar`, {JARSIZE} bytes, SHA-256 `{JARSHA}`; `builds/mcremix-1.20.1-0.89.0.zip` holds the same jar. Its `mods.toml` says 0.89.0, every other resource in it matches the source (`pack.mcmeta` as expanded), no PNG carries `caBX`, and nothing of the gametest source set, the audit among it, is in it |
+| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.89.0.jar`, 10,258,588 bytes, SHA-256 `efa2d0a8…7595e258`; `builds/mcremix-1.20.1-0.89.0.zip` holds the same jar. Its `mods.toml` says 0.89.0, every other resource in it matches the source (`pack.mcmeta` as expanded), no PNG carries `caBX`, and nothing of the gametest source set, the audit among it, is in it |
 | Generators | Pass | No generated resource changed: `tools/gen_assets.py` leaves the tree as it is |
 | Z-fighting | Pass | No model changed |
-| GameTests, plain | Pass | 729 of 729, none new: the change is to client code and Ponder, which GameTests don't load (the review's fixes after this run too) |
-| GameTests, with companions | Pass | 736 of 736 |
-| GameTests, with FTB Quests | Pass | 729 of 729 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables" |
-| Rocket scenes | Pass | The audit (`check,only=rocket`): Flying to the moon, Rockets in stages and Landing a rocket play to their end, 0 problems. Filmed with `film=`: the launch from tick 952 to 1275, the stages from 147 to 580, the landing from 21 to 610, the changed steps looked over frame by frame. One bug found and fixed: the landing's exhaust went out 10 ticks before the descent's next step. Pictures: [six frames](../../builds/screenshots/0.89.0/ponder-rocket-launch-staging-landing.png), [the launch](../../builds/screenshots/0.89.0/ponder-rocket-launch.gif) |
-| Fire in Ponder with Embeddium | Pass | `-Pembeddium`, filmed: the glass lab still's campfire changed in 0 pixels from frame to frame before the fix and in about 1,400 to 1,900 after; the titanium scene's fire in 2,000 to 3,200 of the 9,600 pixels measured each frame; {LAVA}. Picture: [the still's campfire, before and after](../../builds/screenshots/0.89.0/ponder-campfire-embeddium-before-after.png) |
-| Every scene with Embeddium | {FULLRUN_RESULT} |
+| GameTests, plain | Pass | 733 of 733 with 0.88.0 merged in; 729 of 729 on 0.85.0 and 732 of 732 with 0.86.0 and 0.87.0. None new: the change is to client code and Ponder, which GameTests don't load |
+| GameTests, with companions | Pass | 741 of 741 with 0.88.0 merged in; 736 of 736 on 0.85.0 and 740 of 740 with 0.86.0 and 0.87.0 |
+| GameTests, with FTB Quests | Pass | 733 of 733 with `-Pquests` with 0.88.0 merged in: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables"; 729 of 729 on 0.85.0 and 732 of 732 with 0.86.0 and 0.87.0 |
+| Rocket scenes | Pass | The audit (`check,only=rocket`): Flying to the moon, Rockets in stages and Landing a rocket play to their end, 0 problems, and again with Embeddium and shots on the code with 0.88.0 merged in. Filmed with `film=`: the launch from tick 952 to 1275, the stages from 147 to 580, the landing from 21 to 610, the changed steps looked over frame by frame. One bug found and fixed: the landing's exhaust went out 10 ticks before the descent's next step. Pictures: [six frames](../../builds/screenshots/0.89.0/ponder-rocket-launch-staging-landing.png), [the launch](../../builds/screenshots/0.89.0/ponder-rocket-launch.gif) |
+| Fire in Ponder with Embeddium | Pass | `-Pembeddium`, filmed: the glass lab still's campfire changed in 0 pixels from frame to frame before the fix and in about 1,400 to 1,900 after; the titanium scene's fire in 2,000 to 3,200 of the 9,600 pixels measured each frame; the furnace heat scene's lava in 2,200 to 2,500 of 6,400 pixels on most frames (its texture holds some frames for two ticks) and its campfire in 900 to 1,400 of 5,000. Picture: [the still's campfire, before and after](../../builds/screenshots/0.89.0/ponder-campfire-embeddium-before-after.png) |
+| Every scene with Embeddium | Pass | `-Pembeddium` and `check,shots,create`: all 108 scenes on the mod's blocks play to their end and were shot, nothing thrown. Its 10 notes are layout ones on Create's own scenes registered for the mod's blocks, which 0.84.0 played but didn't shoot (text over the buttons in the chain gearshift's, builds past the top in the gantries', the saw's and the steam engine's), and the lang text that differs on purpose |
 | Review | Pass | One round over the change found one bug, fixed: with Embeddium, a block whose model throws when read away from the world would have crashed the game every tick a scene holding it was open; each block's textures are now read under a guard. It also found two in the dev-only audit, fixed: films asked to start under tick 20 started at 20, and a mistyped `film=` stopped the audit |
 | Not checked | — | The jar on a real Forge server; a launch in the world; water in Ponder with Embeddium (marked as lava is) |
 
@@ -147,8 +149,8 @@ checked: the jar on a real Forge server, and the rubbing's sounds (no audio in t
 | Generators | Pass | `tools/gen_assets.py` (running `gen_early.py`) and `tools/gen_quests.py` leave the tree as it is: they write the `fire_sticks` tag, the campfire recipe, the changed lang lines (tooltip, goggles, JEI, the two Ponder texts) and the two quests' text, and nothing else |
 | Z-fighting | Pass | No model changed |
 | GameTests, plain | Pass | 729 of 729: main's 723 and six new, `FireByFrictionTests`' five and `KilnTests.sneakingTakesThingsBackWhateverIsInHand` |
-| GameTests, with companions | Pass | 736 of 736 |
-| GameTests, with FTB Quests | Pass | 729 of 729 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables" |
+| GameTests, with companions | Pass | 741 of 741 with 0.88.0 merged in; 736 of 736 on 0.85.0 and 740 of 740 with 0.86.0 and 0.87.0 |
+| GameTests, with FTB Quests | Pass | 733 of 733 with `-Pquests` with 0.88.0 merged in: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables"; 729 of 729 on 0.85.0 and 732 of 732 with 0.86.0 and 0.87.0 |
 | In game | Pass | A dev client joined to a dev server, in survival: a campfire set down by hand was unlit; right-click held on it with three sticks sent up smoke, then a small flame, and it caught with two sticks left; a Furnace with six planks did the same, keeping five planks (the sixth burning) and no stick in its firebox; three sneaking clicks with ten cobblestone in hand took back four clay balls, then the five planks while the fire burnt on, then set one cobblestone down. Pictures: [campfire](../../builds/screenshots/0.85.0/campfire-rubbed-alight.png), [Furnace](../../builds/screenshots/0.85.0/furnace-rubbed-alight-and-emptied.png) |
 | Ponder | Pass | The audit with `only=kiln_intro` and `steel_furnace` (check and shots): the Furnace's scene, the Steel Furnace's and naphtha cracking (on the Steel Furnace's schematic) play to their end, 0 problems. In the shots the sneaking step's controls box sat half under its note; it went over the chimney and the Furnace's scene was shot again, 0 problems ([the two steps](../../builds/screenshots/0.85.0/ponder-furnace-stick-and-sneak-steps.png)) |
 | Review | Pass | One round over the change: no bug. It moved that controls box, and corrected a line saying nothing catches on the moon (a Steel Furnace fed oxygen there does, as it does for flint and steel) |

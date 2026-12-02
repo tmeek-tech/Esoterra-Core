@@ -9374,26 +9374,27 @@ each channel for most, 34 at most) but not drawn from it; pitch's and bitumen's 
 ## 126. A launch's own flame and smoke in the rocket's Ponder scenes, and fire that moves in every scene (0.89.0)
 
 Taran wrote on 2026-12-01 at 22:08 UTC: "Can you make ponders use the real particle effects for rockets and the real
-animated fire and campfire textures for those blocks?" Read as: the rocket's three Ponder scenes show the very
-particles a launch, a staging and a landing make in the world, made by the same code, and fire and campfires in Ponder
-scenes flicker as they do in the world. Built on main at 0.85.0 (5d4fa850), which is the shared source, then main's 0.86.0 and 0.87.0 (5d0fe28d) merged
-in.
+animated fire and campfire textures for those blocks?" Read as: the rocket's three Ponder scenes show the very particles
+a launch, a staging and a landing make in the world, made by the same code, and fire and campfires in Ponder scenes
+flicker as they do in the world. Built on main at 0.85.0 (5d4fa850), which is the shared source, with 0.86.0, 0.87.0 and
+0.88.0 merged in as they landed.
 
 **Why fire stood still.** Ponder draws a scene's blocks once into a buffer and draws that each frame, as the game does
-its chunks. The game moves every animated texture on each tick, so with no other mods Ponder's fire moves (seen in a
-dev client). Embeddium, which Oculus needs and which Taran plays with (the shaders in their screenshots), moves only the
+its chunks. The game moves every animated texture on each tick, so with no other mods Ponder's fire moves (seen in a dev
+client). Embeddium, which Oculus needs and which Taran plays with (the shaders in their screenshots), moves only the
 animated textures it saw drawn since the last tick, to save uploading the rest, and it sees only what the world draws.
 So a campfire, fire, lava or water in a Ponder scene stood on whatever frame it was last on in the world. Filmed with
 Embeddium 0.3.31 (`./gradlew runClient -Pembeddium`, dev only), the glass lab still's campfire was the same in every
 frame.
 
-**The fix** (`client/PonderTextures`). At the start of each client tick with a Ponder scene open, every animated
-texture its blocks are drawn with (their models' quads, eight random picks of each so both of fire's models are found)
-and its fluids' (still, flowing and overlay) is marked as in sight through Embeddium's own call for it
+**The fix** (`client/PonderTextures`). At the start of each client tick with a Ponder scene open, every animated texture
+its blocks are drawn with (their models' quads, eight random picks of each so both of fire's models are found) and its
+fluids' (still, flowing and overlay) is marked as in sight through Embeddium's own call for it
 (`SpriteUtil.markSpriteActive`, the same in Rubidium), reached by reflection; the game then moves them on with the
-world's. Each block state's animated textures are kept until its model changes (a resource reload) or Ponder closes;
-a model that throws when read away from the world is left as it was. Without Embeddium or Rubidium nothing is done. Campfires in Ponder scenes are set down lit, as before: 0.85.0's unlit
-campfires are only those a player or a Deployer sets down.
+world's. Each block state's animated textures are kept until its model changes (a resource reload) or Ponder closes; a
+model that throws when read away from the world is left as it was. Without Embeddium or Rubidium nothing is done.
+Campfires in Ponder scenes are set down lit, as before: 0.85.0's unlit campfires are only those a player or a Deployer
+sets down.
 
 **The rocket's particles.** Its scenes had flames and smoke of their own making, and none of the launch's billows.
 - `RocketClient`'s launch effects are functions of their own on any level: the flame out of the bell (`exhaust`), what
@@ -9403,38 +9404,42 @@ campfires are only those a player or a Deployer sets down.
   numbers.
 - The rocket's smoke and flame (0.54.0) are particle types now (`mcremix:rocket_smoke`, `mcremix:rocket_flame`;
   `rocket/PlumeParticles`), so any level makes them with `addParticle`, Ponder's included, where before they went
-  straight to the client's particle engine. They are made at any distance (the types' `overrideLimiter`), as before.
-  A client joined to a server older than 0.89.0 loses both types and makes no plume rather than crash.
+  straight to the client's particle engine. They are made at any distance (the types' `overrideLimiter`), as before. A
+  client joined to a server older than 0.89.0 loses both types and makes no plume rather than crash.
 - `ponder/Plume` runs that code from a Ponder emitter each tick, from the bell of a section as Ponder moves it. Ponder
   moves a section by drawing it elsewhere, its blocks staying where they stood, so the scene says what is under the bell
   rather than the code looking down for it.
-- **The launch** (Flying to the moon): the engine lights at a third of full power and spools up over three seconds,
-  the pad's vents billowing north and south as in the world; at lift-off the flame comes out from under the rocket and
-  the vents fade as it climbs, a trail of smoke left under it. The smoke hangs over the pad for the two notes after,
-  as it does in the world.
-- **Stages**: the hydrogen tanks let off puffs of boil-off during the hydrogen note; the first stage lights and lifts
-  as above; at staging the server's puff of 30 clouds, vapour trailing from the falling stage, and the upper stage's
-  flame hitting nothing, held in view; it lays its trail as it flies off.
-- **Landing** (the moon): no smoke; the exhaust throws up the moon dust under it, burning through the hover (it went
-  out 10 ticks early before), the gentle descent and the hop; the crumpled legs and their mending throw block dust as
-  the server does.
+- **The launch** (Flying to the moon): the engine lights at a third of full power and spools up over three seconds, the
+  pad's vents billowing north and south as in the world; at lift-off the flame comes out from under the rocket and the
+  vents fade as it climbs, a trail of smoke left under it. The smoke hangs over the pad for the two notes after, as it
+  does in the world.
+- **Stages**: the hydrogen tanks let off puffs of boil-off during the hydrogen note; the first stage lights and lifts as
+  above; at staging the server's puff of 30 clouds, vapour trailing from the falling stage, and the upper stage's flame
+  hitting nothing, held in view; it lays its trail as it flies off.
+- **Landing** (the moon): no smoke; the exhaust throws up the moon dust under it, burning through the hover (it went out
+  10 ticks early before), the gentle descent and the hop; the crumpled legs and their mending throw block dust as the
+  server does.
 
-**Dev tools.** `-Pembeddium` (above), and `film=<from>-<to>` for `PonderAudit`'s `shots`: every tick of a scene from
-one to the other, each a frame of its own (the scene moves on a tick only once a frame of it has been drawn), to
+**Dev tools.** `-Pembeddium` (above), and `film=<from>-<to>` for `PonderAudit`'s `shots`: every tick of a scene from one
+to the other, each a frame of its own (the scene moves on a tick only once a frame of it has been drawn), to
 `shots/<scene id>/film_<tick>.png`.
 
 **Checked** in a dev client joined to a dev server. The audit (`check`) plays all three rocket scenes to their end with
 nothing thrown. Filmed tick by tick: the launch (ticks 952 to 1275), the stages (147 to 580) and the landing (21 to
-610), the changed steps looked over frame by frame. With Embeddium, the glass lab still's campfire changed in no
-pixel from frame to frame before the fix and in about 1,400 to 1,900 after, and the titanium scene's fire in 2,000 to
-3,200 of the 9,600 pixels measured each frame. {FULLRUN} GameTests: {GT}. One review round found one bug: with Embeddium, a block whose model throws when read away from
-the world (wanting model data only the world gives) would have crashed the game every tick a scene holding it was open;
-each block's textures are now read under a guard. It also found the audit's films starting late when asked for a tick
-under 20, and a mistyped `film=` stopping the audit; both fixed. Pictures in `builds/screenshots/0.89.0`.
+610), the changed steps looked over frame by frame. With Embeddium, the glass lab still's campfire changed in no pixel
+from frame to frame before the fix and in about 1,400 to 1,900 after, and the titanium scene's fire in 2,000 to 3,200 of
+the 9,600 pixels measured each frame. With Embeddium, the audit (`check,shots,create`) played and shot all 108 scenes on
+the mod's blocks with nothing thrown; its only notes are layout ones on Create's own scenes registered for the mod's
+blocks, which 0.84.0 played but didn't shoot, and the lang text that differs on purpose. In the furnace heat scene, lava
+and a campfire moved from frame to frame too. GameTests: 733 of 733 plain, 741 of 741 with `-Pcompanions` and 733 of 733
+with `-Pquests` (174 quests), none new, with 0.88.0 merged in, and before it on 0.85.0 and with 0.86.0 and 0.87.0. One
+review round found one bug: with Embeddium, a block whose model throws when read away from the world (wanting model data
+only the world gives) would have crashed the game every tick a scene holding it was open; each block's textures are now
+read under a guard. It also found the audit's films starting late when asked for a tick under 20, and a mistyped `film=`
+stopping the audit; both fixed. Pictures in `builds/screenshots/0.89.0`.
 
 **Known gaps** (not to fix unless asked): after the launch the smoke hides the pad the last two notes point at, as it
-would in the world. Lava and water were not filmed with Embeddium; they are marked the same way. A texture a block
-entity draws each frame was already moving, and one drawn by a mod's own renderer that Embeddium can't see is not
-marked. Ponder scenes have no sound, so the hydrogen valve's hiss isn't heard. Other renderers that skip animations
-nobody sees (none known besides Embeddium and Rubidium) are not handled. A film's frames are drawn at whatever part of
-a tick the game is at, so a moving section can sit a fraction of a tick off in one (dev only).
+would in the world. Water was not filmed with Embeddium; it is marked as lava is. Ponder scenes have no sound, so the
+hydrogen valve's hiss isn't heard. Another mod that skips animating unseen textures as Embeddium does (none known but
+Rubidium, which is handled) would leave them still. A film's frames are drawn at whatever part of a tick the game is at,
+so a moving section can sit a fraction of a tick off in one (dev only).
