@@ -9198,8 +9198,8 @@ and zinc, and raw gold and the four raw ore blocks with them, as nothing gives t
 that only make or take it with it; Create's crushed ores are removed, as each real mineral goes its own way to its metal
 (section 56, 0.42.0), and what they did that still makes sense goes on with the minerals; the Cold Furnace, smoker and
 blast furnace leave JEI while furnaces are cold; and Jade's harvest tool icon shows this mod's tools. Built on main at
-0.84.0 (28f929ce), with main's 0.85.0 (5d4fa850) merged in. Claimed as 0.86.0, a claim lost to another thread's; built
-as 0.87.0.
+0.84.0 (28f929ce), with main's 0.85.0 (5d4fa850) and 0.86.0 (4439c4d2) merged in. Claimed as 0.86.0, a claim lost to
+another thread's; built as 0.87.0.
 
 **Left out of JEI.** `compat/Leftovers.java` names what the mod has left behind, with nothing of JEI's in it so the
 GameTests can hold the recipes to it. Gone from the game: vanilla's raw iron, copper and gold, Create's raw zinc, their
@@ -9259,15 +9259,16 @@ jar carries all of vanilla's data, so its copies of vanilla's files sat above th
 trapped chest came back and three companion GameTests failed. `mods.toml` now loads this mod after Forge (`ordering =
 "AFTER"`), as it was in practice; a real Forge jar holds none of vanilla's data, so outside dev runs nothing changes.
 
-**Checked** with GameTests in a fresh test world: 732 of 732 plain, 740 of 740 with `-Pcompanions` and 732 of 732 with
-`-Pquests` (174 quests), four new among them. `LeftoversTests.jeiLeavesOutRawOresColdFurnacesAndWhatMakesThem`: what is
-gone is the eight raw ores and blocks and the thirteen crushed ores, and nothing else; the three furnaces are left out
-only while furnaces are cold; hematite, gold quartz, iron ingots, iron ore and the furnace minecart stay; the smoker's
-and blast furnace's crafting, raw iron's and its block's, melting a raw iron block and raw zinc, firing raw iron and the
-blast furnace's raw iron charge are left out, while the furnace recipe (which makes the Furnace), the furnace minecart,
-melting by `forge:raw_materials`, firing hematite and the blast furnace's hematite charge stay; with furnaces lit the
-smoker's and blast furnace's crafting come back. `LeftoversTests.whatIsGoneIsInNoCreativeTab`: no creative tab shows a
-raw or crushed ore or gives one to the search tab, and the three furnaces and iron ingots are still in one.
+**Checked** with GameTests in a fresh test world, with 0.85.0 merged in and again with 0.86.0: 732 of 732 plain, 740 of
+740 with `-Pcompanions` and 732 of 732 with `-Pquests` (174 quests), four new among them.
+`LeftoversTests.jeiLeavesOutRawOresColdFurnacesAndWhatMakesThem`: what is gone is the eight raw ores and blocks and the
+thirteen crushed ores, and nothing else; the three furnaces are left out only while furnaces are cold; hematite, gold
+quartz, iron ingots, iron ore and the furnace minecart stay; the smoker's and blast furnace's crafting, raw iron's and
+its block's, melting a raw iron block and raw zinc, firing raw iron and the blast furnace's raw iron charge are left
+out, while the furnace recipe (which makes the Furnace), the furnace minecart, melting by `forge:raw_materials`, firing
+hematite and the blast furnace's hematite charge stay; with furnaces lit the smoker's and blast furnace's crafting come
+back. `LeftoversTests.whatIsGoneIsInNoCreativeTab`: no creative tab shows a raw or crushed ore or gives one to the
+search tab, and the three furnaces and iron ingots are still in one.
 `OreTests.crushedOresAreGoneAndTheMineralsDoTheirWork`: the thirteen crushed ores are registered and gone; no recipe
 makes or takes one, a sequenced assembly's scraps included; every old ore block crushes into the mineral that replaced
 it and only that; gold quartz crushes one way, into nine gold nuggets and now and then a quartz; the electromagnet pulls

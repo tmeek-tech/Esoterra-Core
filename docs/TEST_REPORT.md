@@ -12,23 +12,23 @@ furnace, and smoker from JEI." and "Jade still shows wooden tools." Raw iron, co
 Create's thirteen crushed ores leave JEI and the creative tabs, with every recipe that only makes or takes them; the
 Cold Furnace, smoker and blast furnace leave JEI while furnaces are cold. Create's crushed ores are gone, and what they
 did goes on with the real minerals. Jade shows this mod's tools, and the flint hatchet on a log bare-handed. Built on
-main at 0.84.0 (28f929ce) with main's 0.85.0 (5d4fa850) merged in. Tested on 2026-12-01 against the same versions as
-0.46.1, with Jade 11.13.3 added to the companions.
+main at 0.84.0 (28f929ce) with main's 0.85.0 (5d4fa850) and 0.86.0 (4439c4d2) merged in. Tested on 2026-12-01 against
+the same versions as 0.46.1, with Jade 11.13.3 added to the companions.
 
-**Result:** 0.87.0 built with no errors and passed every GameTest in a fresh test world: 732 of 732 plain, 740 of 740
-with `-Pcompanions` and 732 of 732 with `-Pquests`, where FTB Quests loaded 174 quests. By hand in a dev client joined
-to a dev server, JEI listed no raw or crushed ore and no vanilla furnace, and Jade, in survival, showed this mod's tools,
-the flint hatchet on a log bare-handed among them. Not checked: the jar on a real Forge server, and a Jade other than
-11.13.3.
+**Result:** 0.87.0 built with no errors and passed every GameTest in a fresh test world, with 0.85.0 merged in and again
+with 0.86.0: 732 of 732 plain, 740 of 740 with `-Pcompanions` and 732 of 732 with `-Pquests`, where FTB Quests loaded
+174 quests. By hand in a dev client joined to a dev server, JEI listed no raw or crushed ore and no vanilla furnace, and
+Jade, in survival, showed this mod's tools, the flint hatchet on a log bare-handed among them. Not checked: the jar on a
+real Forge server, and a Jade other than 11.13.3.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.87.0.jar`, 11,554,853 bytes, SHA-256 `a744d696…1f62635`; `builds/mcremix-1.20.1-0.87.0.zip` holds the same jar. Its `mods.toml` says 0.87.0 and loads it after Forge, every other resource in it matches the source (`pack.mcmeta` as expanded), no PNG carries `caBX`, nothing of the gametest source set is in it, and `compat/jade` is in it, loaded only by Jade |
+| Build | Pass | `./gradlew build`: `mcremix-1.20.1-0.87.0.jar`, 11,555,759 bytes, SHA-256 `7a49af4b…e1690b16`; `builds/mcremix-1.20.1-0.87.0.zip` holds the same jar. Its `mods.toml` says 0.87.0 and loads it after Forge, every other resource in it matches the source (`pack.mcmeta` as expanded), no PNG carries `caBX`, nothing of the gametest source set is in it, and `compat/jade` is in it, loaded only by Jade |
 | Generators | Pass | `tools/gen_assets.py` (running `gen_ores.py`) and `tools/gen_quests.py` leave the tree as it is: `crushed_ores()` writes 43 recipes off (42 of Create's, and Power Grid's magnetizing of crushed iron) and 10 of Create's taken over (nine ore crushings and the precision mechanism), and the mod's own crushed ore recipes are gone |
 | Z-fighting | Pass | No model changed |
-| GameTests, plain | Pass | 732 of 732: main's 729 and three new, `LeftoversTests`' two and `OreTests.crushedOresAreGoneAndTheMineralsDoTheirWork`; `KilnTests.kilnBlazingDoublesIronMinerals` takes the place of `kilnBlazingDoublesCrushedIron` |
-| GameTests, with companions | Pass | 740 of 740, `jadeShowsThisModsTools` among them (Jade 11.13.3 joins the companions). Until `mods.toml` loaded this mod after Forge, three failed: with Jade on the classpath, Forge's dev jar, which carries vanilla's data, sorted above this mod and brought back vanilla's wooden tools, trapped chest and the ruins' blocks |
-| GameTests, with FTB Quests | Pass | 732 of 732 with `-Pquests`: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables" |
+| GameTests, plain | Pass | 732 of 732, with 0.85.0 merged in and again with 0.86.0: main's 729 and three new, `LeftoversTests`' two and `OreTests.crushedOresAreGoneAndTheMineralsDoTheirWork`; `KilnTests.kilnBlazingDoublesIronMinerals` takes the place of `kilnBlazingDoublesCrushedIron` |
+| GameTests, with companions | Pass | 740 of 740 both times, `jadeShowsThisModsTools` among them (Jade 11.13.3 joins the companions). Until `mods.toml` loaded this mod after Forge, three failed: with Jade on the classpath, Forge's dev jar, which carries vanilla's data, sorted above this mod and brought back vanilla's wooden tools, trapped chest and the ruins' blocks |
+| GameTests, with FTB Quests | Pass | 732 of 732 with `-Pquests` both times: "Loaded 2 chapter groups, 19 chapters, 174 quests, 0 reward tables" |
 | In game, JEI | Pass | A dev client joined to a dev server: searching `raw_` lists only raw meat and fish, `crushed` lists nothing, and `furnace` lists the furnace minecart, the Furnace, the Steel Furnace, blast furnace gas and the blast furnace's sections, with no Cold Furnace, smoker or blast furnace. Iron ore's uses show Crushing into hematite, and the Furnace tab Searing 20 s with Blazing giving two. JEI started with no error from the plugin. Pictures: [searches](../../builds/screenshots/0.87.0/jei-searches.png), [iron ore's uses](../../builds/screenshots/0.87.0/jei-iron-ore-crushing-and-firing.png) |
 | In game, Jade | Pass | In survival (Jade shows no harvest tool in creative): stone and hematite ore a flint pickaxe, gold quartz ore and kimberlite's diamond ore an iron pickaxe, obsidian a diamond pickaxe, planks, a crafting table and a pumpkin a flint hatchet, grass a flint shovel, hay a flint hoe, a cobweb the flint knife and shears. An oak log showed no tool bare-handed until `NeededTool`; now it shows the flint hatchet, bare-handed or with a flint pickaxe in hand, and with the hatchet in hand Jade's own icon and a tick. Pictures: [the tools](../../builds/screenshots/0.87.0/jade-tool-icons.png), [an oak log](../../builds/screenshots/0.87.0/jade-oak-log.png) |
 | Review | Pass | One round, a read of the whole change: nothing more to fix. Jade's missing log tool and the companion runs' load order were found by the checks above and fixed |
