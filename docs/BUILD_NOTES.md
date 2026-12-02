@@ -9128,6 +9128,66 @@ more than half a second starts the rubbing over, and so would a connection that 
 adventure mode a stick still rubs a campfire alight, where vanilla's flint and steel can't light one. The rubbing's
 sounds weren't heard (no audio in the cloud).
 
+## 123. Fewer zombie villagers in ruins, and no panel beside the Bessemer converter (0.86.0)
+
+Taran wrote on 2026-12-01 at 17:02 UTC, in a list of nine changes and fixes: "Abandoned villages spawn too many zombie
+villagers." and "Remove the extra plane on the left side of the bessemer converter." This section covers those two;
+the threads "Light fires with sticks before flint" (0.85.0) and "Clean up JEI and Jade leftovers" take the rest. Built
+on main at 0.85.0 (5d4fa850), which is the shared source.
+
+**Zombie villagers in ruins, a few at a time.** Since 0.43.0 (section 57) every zombie and husk entry the natural
+spawner offered inside a village was swapped for a zombie villager entry as likely and in groups as big: four, as
+zombies come. A ruin keeps none of its torches, so after sunset it is dark from end to end, and close to a quarter of
+the monsters spawning in it were zombie villagers, four at a time, with nothing to stop them but the mob cap; those
+under what is left of a roof lived through the day. Now (`RuinSpawns`):
+- the swapped entry comes alone (1 to 1), as vanilla's own zombie villager entry does, still as likely as the zombie or
+  husk entry it replaces;
+- and only while the village has fewer than three zombie villagers about (`zombieVillagersPerRuin` in the server
+  config, 1 to 64): living ones in the box round its pieces or within 16 blocks of it across and 8 up or down (`ROAM`,
+  `ROAM_UP`), whatever brought them there. With three about, its zombies and husks come as plain zombies and husks, and
+  no zombie villager spawns in it at all, not even the one in twenty the biome spawns anywhere, until one of the three
+  is gone: burnt up at dawn, killed, cured, wandered off or despawned.
+- A village is counted once a tick however often the spawner asks, and again within the tick only when a zombie
+  villager joins or leaves a world (`EntityJoinLevelEvent`, `EntityLeaveLevelEvent`), so two chunks of one village
+  spawning in the same tick can't take it past three. Counting stops at the limit.
+
+So a ruin after dark soon has its three, and the rest of its zombies are plain ones. Three is enough to find and cure a
+pair in a night without the streets filling up; the server config takes it anywhere from 1 to 64. `ruinAt` gives the
+village a position is in (`inRuin` asks it), and `zombieVillagersAbout` its count, both public for the tests.
+
+**The converter's intake panel.** The cradle drew the wind box's intake as a single 11 by 11 pixel panel 0.1 pixel
+proud of the east stand, the converter's left seen from in front, though that stand is only 6 pixels wide: from the side
+it hung out past the stand as a loose square, and from in front and behind it showed as a thin plane. It is gone from
+the cradle's block model and the item model, and its texture (`blast_furnace/intake.png`) with it, as nothing else used
+it. The stand, the wind box's steel box between the stand and the vessel, and the trunnion are as they were, and a fan
+or a pipe still meets the stand's side.
+
+**Files.** `village/RuinSpawns.java`, `config/RemixConfig.java` (`zombieVillagersPerRuin`), `RottedWoodTests`
+(`zombiesInRuinsAreAFewZombieVillagers` in place of `zombiesInRuinsAreZombieVillagers`), `tools/gen_blast_furnace.py`,
+the converter's cradle, vessel and item models (the vessel only lost the unused texture's name),
+`textures/block/blast_furnace/intake.png` (deleted), `gradle.properties`, `README.md`, `docs/DESIGN.md`, this section
+and `TEST_REPORT.md`.
+
+**Checked.** `zombiesInRuinsAreAFewZombieVillagers` (in place of `zombiesInRuinsAreZombieVillagers`) sets a plains house
+as a village's only piece, as before, and in one tick, so no other test's zombie villagers come or go meanwhile: below
+the limit the zombie and husk entries are single zombie villager entries as likely, the biome's own zombie villager
+entry stays, and the same entries come back when the spawner checks again; with three zombie villagers spawned in the
+house the list is the biome's zombie, husk and skeleton entries alone; with one of them discarded the zombie villager
+entries are back. With the old `onPotentialSpawns` put back it fails on its first check ("coming alone"). In a dev
+client on a superflat world with villages, a plains ruin at midnight with the player perched 26 blocks over its middle
+(so all of it is far enough off to spawn in) had 1 to 3 zombie villagers within 72 blocks of its middle in each of 16
+counts over 8 minutes, never more, with 0 to 2 plain zombies, 2 to 12 skeletons, 2 to 7 creepers and 1 to 12 spiders
+about. The converter was shot from in front on its left and from its left, with the old models and texture put back for
+the before pictures. GameTests: 729 of 729 plain, 736 of 736 with `-Pcompanions` and 729 of 729 with `-Pquests` (174
+quests), on main's 0.85.0 merged in; on 0.84.0 they had passed twice, before and after the last change (the biome's own
+zombie villager entry dropped at the limit). The dev world checks ran before the merge, as 0.85.0 touches neither
+spawning nor the converter. Pictures in `builds/screenshots/0.86.0`.
+
+**Known gaps** (not to fix unless asked): zombie villagers a player brings into a ruin, or cures there, count towards
+its three, so a curing pen in a ruin keeps new ones from rising until those are cured or taken away; two villages
+within 32 blocks of each other count some of the same zombie villagers. The intake panel was the only mark of where the
+blast goes in: the wind box's side is now plain industrial iron, as the other stand is.
+
 ## 124. Raw ores, crushed ores and cold furnaces out of JEI, and Jade's tools (0.87.0)
 
 Taran wrote on 2026-12-01 at 17:02 UTC, in a list of nine changes (the others went to "Light fires with sticks before

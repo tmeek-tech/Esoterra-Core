@@ -496,18 +496,6 @@ def mouth_floor():
     return cap(VESSEL_NOSE[0], lambda x, y, depth, lit: brick_at(x, y, FIRE_BRICK, 1, course=3, length=5, seed=5))
 
 
-def intake():
-    """The wind box's intake on the cradle's side: a steel flange round a grille, where a fan or a pipe meets it."""
-    def at(x, y):
-        r = max(abs(x + 0.5 - 8), abs(y + 0.5 - 8))
-        if r > 6:
-            return None
-        if r > 5:
-            return shade(STEEL, 6 if x < 8 or y < 8 else 3)
-        return shade(STEEL, 2 if (x + y) % 3 == 0 else 4)
-    return painted(16, 16, at)
-
-
 def textures():
     save(stone_brick(), 'stone_brick')
     save(stack_side(), 'stack_side')
@@ -538,7 +526,6 @@ def textures():
     save(mouth_ring(), 'mouth')
     save(lining(), 'lining')
     save(mouth_floor(), 'mouth_floor')
-    save(intake(), 'intake')
     G.save_png(G.create_item_texture('ingot', PIG_IRON_SHADES), G.asset('textures', 'item', 'pig_iron.png'))
 
 
@@ -784,7 +771,8 @@ def cradle():
     """
     The converter's cradle, as the block draws it facing north: a base plate and two stands of Create's industrial iron;
     the west one holds the drive shaft's bearing, open where the shaft's end turns in it, and the east one the wind box,
-    with its intake on its side where a fan or a pipe meets it.
+    where a fan or a pipe meets its side. Its intake, a panel 0.1 proud of that side and wider than the stand, is gone
+    since 0.86.0 (Taran: "Remove the extra plane on the left side of the bessemer converter").
     """
     out = box((1, 0, 1), (15, 2, 15), '#iron')
     # the west stand, round the shaft's bearing
@@ -794,10 +782,8 @@ def cradle():
     out += box((0, 6, 10), (2, 10, 11), '#iron', 'nsew')
     # the east stand and its wind box
     out += box((14, 0, 5), (16, 11, 11), '#iron', 'nsewu')
-    # the wind box's top a little under the vessel's (y 11), which stands over it upright; the intake 0.1 proud of
-    # the stand: closer and the two flicker from a few blocks away
+    # the wind box's top a little under the vessel's (y 11), which stands over it upright
     out += box((13, 5, 5.5), (14, 10.9, 10.5), '#steel', 'nswu')
-    out.append(element((16.1, 2.5, 2.5), (16.1, 13.5, 13.5), {'east': face('#intake', [2.5, 2.5, 13.5, 13.5])}))
     return out
 
 
@@ -829,7 +815,7 @@ def vessel():
 
 
 CONVERTER_TEXTURES = {
-    'particle': tex('converter_shell'), 'iron': INDUSTRIAL_IRON, 'steel': tex('steel'), 'intake': tex('intake'),
+    'particle': tex('converter_shell'), 'iron': INDUSTRIAL_IRON, 'steel': tex('steel'),
     'shell': tex('converter_shell'), 'cap_body': tex(f'cap_{VESSEL_BODY[0]}'),
     'cap_shoulder': tex(f'cap_{VESSEL_SHOULDER[0]}'), 'lining': tex('lining'), 'mouth': tex('mouth'),
     'mouth_floor': tex('mouth_floor'),
