@@ -1,5 +1,5 @@
 {
   "textures": {
-    "particle": "mcremix:block/warm_water_still"
+    "particle": "minecraft:block/water_still"
   }
 }

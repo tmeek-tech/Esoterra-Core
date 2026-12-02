@@ -111,10 +111,16 @@ public class McRemixClient {
 		event.register((state, level, pos, tintIndex) -> tintIndex == 0 ? RED_MUD_TINT : -1, redMudBricks());
 	}
 
-	/** Molten metal in a bucket, as its fluid is drawn, and red mud bricks in their red. */
+	/**
+	 * Molten metal and the chemicals in a bucket, as their fluid is drawn (salt, warm and cold water tinted, the rest
+	 * as their textures are), and red mud bricks in their red.
+	 */
 	private static void onItemColors(RegisterColorHandlersEvent.Item event) {
 		event.register((stack, tintIndex) -> tintIndex == 0 ? RED_MUD_TINT : -1, redMudBricks());
 		for (MoltenMetal metal : MoltenMetal.values())
 			event.register(new DynamicFluidContainerModel.Colors(), ModFluids.molten(metal).bucket().get());
+		for (Chemical chemical : Chemical.values())
+			if (ModFluids.chemical(chemical).bucket() != null)
+				event.register(new DynamicFluidContainerModel.Colors(), ModFluids.chemical(chemical).bucket().get());
 	}
 }

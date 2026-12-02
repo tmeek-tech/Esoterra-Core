@@ -15,9 +15,10 @@ import net.minecraftforge.fluids.FluidStack;
 
 /**
  * The liquids and gases of the chemical works, each with its own still and running textures in its own colours
- * (tools/gen_assets.py). A liquid has a block it stands as in the world, and a bucket. A thick one (viscosity 3000 and
- * up) creeps like lava and cannot be swum in; a thin one runs like water. A clear one is drawn see-through. A gas has
- * no bucket and never stands in the world: let loose, it turns at once into whatever it does there ({@link GasBlock}).
+ * (tools/gen_fluids.py), but for salt, warm and cold water, which are drawn as water is ({@link #waterTint}). A liquid
+ * has a block it stands as in the world, and a bucket. A thick one (viscosity 3000 and up) creeps like lava and cannot
+ * be swum in; a thin one runs like water. A clear one is drawn see-through. A gas has no bucket and never stands in the
+ * world: let loose, it turns at once into whatever it does there ({@link GasBlock}).
  */
 public enum Chemical {
 	/** Drawn off a Furnace coking coal: black, sticky and slow. Burns off up the chimney when nothing takes it. */
@@ -387,6 +388,21 @@ public enum Chemical {
 	 */
 	public boolean cryogenic() {
 		return temperature < FluidHeat.CRYOGENIC_BELOW;
+	}
+
+	/**
+	 * The blue salt, warm and cold water are drawn in: they use vanilla's own water textures, tinted (0.88.0, Taran:
+	 * "the types of water should just get the water textures"). Salt water is a sea's blue-green, warm water vanilla's
+	 * lukewarm ocean and cold water its cold ocean. 0 for every other chemical, drawn in its own textures
+	 * (tools/gen_fluids.py) and not tinted.
+	 */
+	public int waterTint() {
+		return switch (this) {
+			case SALT_WATER -> 0x2F83B8;
+			case WARM_WATER -> 0x45ADF2;
+			case COLD_WATER -> 0x3D57D6;
+			default -> 0;
+		};
 	}
 
 	/** Whether it burns where it stands in the world, rather than putting out what is alight in it: crude oil. */

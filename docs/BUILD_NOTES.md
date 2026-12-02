@@ -9294,6 +9294,83 @@ other tabs that hold no recipe objects of the game's own (anvil repair, brewing)
 them shows a raw or crushed ore here; Jade's harvest tool lists are Jade's own code, not its API, so a Jade whose lists
 differ from 11.13.3's logs an error at load and keeps its own icons.
 
+## 125. Every fluid drawn as what it is (0.88.0)
+
+Taran wrote on 2026-12-01 at 19:12 UTC: "Can you make all the fluids in this mod look good? Molten metals are already
+done and the types of water should just get the water textures." Read as: every liquid and gas of the chemical works
+but the molten metals (0.82.0) drawn to look like what it is, still and flowing, wherever a fluid shows (standing in
+the world, running off a ledge, in buckets, basins, tanks and lab glass, as a pipe stream, in Ponder and JEI), clean as
+Taran's texture rules ask; salt water, warm water and cold water drawn with vanilla's water textures. Built on main at
+0.84.0 (28f929ce) and moved onto 0.85.0, 0.86.0 and 0.87.0 (5d0fe28d) as they landed; 0.87.0 is the shared source.
+
+**Before.** Every chemical's textures but molten sodium's came from `gen_assets.liquid_textures`: the same crossing sine
+waves in its colours, with a dotted line along every crest, so that a pool of anything read as a diagonal plaid
+repeating block after block, and the three waters as three more plaids in blue.
+
+**The waters.** `Chemical.waterTint` gives salt water, warm water and cold water a blue each: salt water #2F83B8, a
+sea's blue-green; warm water #45ADF2, vanilla's lukewarm ocean; cold water #3D57D6, vanilla's cold ocean.
+`ChemicalFluidType` draws them with vanilla's `water_still` and `water_flow`, its `water_overlay` on a side seen through
+glass and its underwater overlay, tinted that blue, and their buckets take the blue through Forge's fluid container
+colours: `McRemixClient` registers `DynamicFluidContainerModel.Colors` for every chemical's bucket, which leaves the
+others as their textures are. Their own textures are gone, and their blocks' particle is vanilla's water. Seen from
+inside, the fog is each one's colour, as before.
+
+**Every other chemical** is drawn by `tools/gen_fluids.py` (new), in its own colours and not tinted, as vanilla draws a
+liquid: a flat body in a few tones, set by how much of the surface each covers as vanilla's water is (42% a shade
+lighter, 14%, 6% and 2.5% lighter still), with soft lights moving on it and no pattern to repeat. Its noise is
+gen_molten's `Fbm`, which repeats across the texture and round the loop, so the textures tile and loop. Each liquid has
+a kind (`LOOKS`, drawn by `STYLES`):
+
+- **Clear** (25: the solvents and spirits, the thin acids, the solutions and salts, naphtha, kerosene and gasoline,
+  coolant): see-through, short soft lights in long thin bands across the texture, so that tiled they join into long
+  ripples as water's do.
+- **Oily** (14: light oil and diesel, glycol and ethylene dichloride, the aromatic oils, sulfuric and mixed acid):
+  broader, slower swells, a shade darker between them.
+- **Tar** (13: coal tar, pitch, creosote and the carbolic oils, crude oil, heavy oil, fuel oil and bitumen, ferric
+  chloride): dark, glossy and opaque, the sky caught softly on long swells. Crude oil, heavy oil and fuel oil have an
+  oil's sheen across them, bronze to blue-green.
+- **Milky** (4: wash, latex, bauxite liquor and foul soda): cloudy and opaque, soft long bands of lighter and darker.
+- **Melt** (3: molten salt, molten sulfur and the indigo melt): glowing, its troughs a deeper colour, as a molten
+  metal's are.
+- **Boiling** (4: liquid air, nitrogen, oxygen and hydrogen): clear, with a few small bubbles rising and bursting.
+- **Gas** (32): no surface, only a haze in four thicknesses that turns and drifts, thick enough to see in a tank's
+  window.
+
+The seven hot liquids (the hot cuts, hot vinegar and hot coolant) have faint steam drifting off them. A still texture is
+16 x 16, 32 frames blended, two to five ticks a frame by kind (thin liquids quicker); a flowing one is 32 x 32, the same
+surface drawn out down the fall and softened (`FLOW_SOFT`, so that a spreading pool's streaks don't hatch), scrolling a
+pixel a frame, one to three ticks. A liquid that isn't `Chemical.clear` stands solid in the world, so it is drawn solid,
+and a tank or JEI shows it as the world does. Molten sodium stays as 0.82.0 drew it (`gen_molten`).
+`gen_assets.gen_chemicals` writes every chemical's textures from `gen_fluids`, and `liquid_frame` and
+`liquid_textures` are gone.
+
+**Measured** as Taran's texture rules ask (the darkest 2% of pixels over mean luma, and sd over mean, over every frame
+of the still texture): clear liquids 0.95 to 0.99 and at most 0.09, oily 0.91 to 0.94 and 0.09, milky 0.89 to 0.96 and
+0.12, melts 0.88 to 0.91 and 0.08, boiling 0.97 to 0.99 and 0.06, gases 0.94 to 1.00 and 0.06, and tars 0.81 to 0.90
+and up to 0.28 (bitumen: a body nearly black, with the sky on its swells), against vanilla's water, tinted as in the
+plains, at 0.93 and 0.10, and its lava at 0.79 and 0.18. The darkest pixel of any is bitumen's, luma 28.
+
+**Tests.** `FluidLookTests.everyChemicalIsDrawnAsWhatItIs` (new): every chemical but the waters has its own still and
+flowing textures and their `.mcmeta`, frames 16 and 32 pixels across, nothing darker than luma 22 and its darkest 2% at
+least 0.7 of its mean, and its block's particle is its still texture; the waters have no texture of their own, their
+particle is vanilla's water and their tint a blue. It shares `SandMoldTests.resource` and `json`.
+
+**Checked** with `tools/gen_assets.py` and `tools/gen_quests.py` on the tree on 0.87.0 (only this change's files differ
+from main, and a second run changed nothing), `tools/check_zfight.py` (0 fights), the GameTests in a fresh test world
+(733 of 733 plain, 741 of 741 with `-Pcompanions` and 733 of 733 with `-Pquests`, 174 quests, on 0.87.0; 730, 737 and
+730 on 0.85.0 and again on 0.86.0), and in a dev client joined to a dev server on 0.84.0, each view with the old
+textures and the new: pools of the 46 liquids that stand in the world as they are, eight of them poured off a ledge, the
+other 17 (the acids, the cryogenic and the hot ones, and molten sulfur, which change where they stand) and the three
+waters in basins, windowed copper tanks of all 32 gases, and every bucket in JEI. One review pass found no bug; it made
+the four liquids that stand solid in the world solid in their textures too, and dropped colours `LOOKS` gave that
+nothing drew. The jar is 1.3 MB smaller than 0.87.0's: the fluids' textures are 0.54 MB where they were 1.89 MB.
+Pictures in `builds/screenshots/0.88.0`.
+
+**Known gaps** (not to fix unless asked): in a tank's window a gas is a haze, and the copper behind it shows through
+faintly. Unlike vanilla's water, which takes its biome's colour, the three waters are each the same blue in every
+biome. Seen from inside, a liquid's fog is still its `Chemical.color`, close to its new texture's average (within 15 in
+each channel for most, 34 at most) but not drawn from it; pitch's and bitumen's are darker than their textures.
+
 ## 126. A launch's own flame and smoke in the rocket's Ponder scenes, and fire that moves in every scene (0.89.0)
 
 Taran wrote on 2026-12-01 at 22:08 UTC: "Can you make ponders use the real particle effects for rockets and the real

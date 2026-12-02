@@ -9,6 +9,7 @@ import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -17,8 +18,16 @@ import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.common.SoundActions;
 import net.minecraftforge.fluids.FluidType;
 
-/** One of the chemical works' liquids ({@link Chemical}), drawn with its own textures. */
+/**
+ * One of the chemical works' liquids ({@link Chemical}), drawn with its own textures, not tinted; or salt, warm or cold
+ * water, drawn with vanilla's water textures in a blue of its own ({@link Chemical#waterTint}).
+ */
 public class ChemicalFluidType extends FluidType {
+	private static final ResourceLocation WATER_STILL = new ResourceLocation("block/water_still"),
+		WATER_FLOW = new ResourceLocation("block/water_flow"),
+		WATER_OVERLAY = new ResourceLocation("block/water_overlay"),
+		UNDERWATER = new ResourceLocation("textures/misc/underwater.png");
+
 	public final Chemical chemical;
 
 	public ChemicalFluidType(Chemical chemical) {
@@ -48,12 +57,28 @@ public class ChemicalFluidType extends FluidType {
 		consumer.accept(new IClientFluidTypeExtensions() {
 			@Override
 			public ResourceLocation getStillTexture() {
-				return McRemix.asResource("block/" + chemical.id + "_still");
+				return chemical.waterTint() != 0 ? WATER_STILL : McRemix.asResource("block/" + chemical.id + "_still");
 			}
 
 			@Override
 			public ResourceLocation getFlowingTexture() {
-				return McRemix.asResource("block/" + chemical.id + "_flow");
+				return chemical.waterTint() != 0 ? WATER_FLOW : McRemix.asResource("block/" + chemical.id + "_flow");
+			}
+
+			/** Water's side, seen through glass, for the waters; none for the rest, as before. */
+			@Override
+			public ResourceLocation getOverlayTexture() {
+				return chemical.waterTint() != 0 ? WATER_OVERLAY : null;
+			}
+
+			@Override
+			public ResourceLocation getRenderOverlayTexture(Minecraft mc) {
+				return chemical.waterTint() != 0 ? UNDERWATER : null;
+			}
+
+			@Override
+			public int getTintColor() {
+				return chemical.waterTint() != 0 ? 0xFF000000 | chemical.waterTint() : 0xFFFFFFFF;
 			}
 
 			@Override
