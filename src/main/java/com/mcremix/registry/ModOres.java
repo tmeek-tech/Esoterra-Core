@@ -42,7 +42,7 @@ public class ModOres {
 
 	/**
 	 * One mineral's ore in one rock: the rock's own look and feel, a little harder, and a pickaxe (or shovel) to mine.
-	 * Coal, lapis and diamond ores give experience when mined for their mineral, as vanilla's do.
+	 * Coal, lapis, diamond and nether quartz ores give experience when mined for their mineral, as vanilla's do.
 	 */
 	private static BlockEntry<? extends Block> oreBlock(Mineral mineral, Host host) {
 		UniformInt xp = mineral.xpMax() > 0 ? UniformInt.of(mineral.xpMin(), mineral.xpMax()) : null;

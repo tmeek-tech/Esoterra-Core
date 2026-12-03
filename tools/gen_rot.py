@@ -18,7 +18,7 @@ A rotted block leaves a stick about a third of the time (Taran's card), and itse
 in none of the item tags recipes and furnaces read, so it makes no planks or tools; it is in the block tags that make
 fences join, villagers and zombies treat doors as wooden, and mushrooms grow on it in any light, as on podzol.
 
-0.91.0 (Taran: "Use the rotted wood blocks for shipwrecks, in strongholds, and in abandoned mineshafts"): those rot as
+0.92.0 (Taran: "Use the rotted wood blocks for shipwrecks, in strongholds, and in abandoned mineshafts"): those rot as
 they generate too (StructureRot), most of a shipwreck's wood, a good part of a mineshaft's, some of a stronghold's, by
 the structure tags mcremix:rots/most, rots/some and rots/little written here.
 """
@@ -470,7 +470,7 @@ def tags():
     D.add_tag('minecraft', 'blocks', 'mushroom_grow_block', m([n for k in WHOLE for n in blocks(k)]))
     for kind in ('blocks', 'items'):
         D.add_tag('mcremix', kind, 'rotted_wood', m(blocks()))
-    # 0.91.0 (Taran: "Use the rotted wood blocks for shipwrecks, in strongholds, and in abandoned mineshafts"): the
+    # 0.92.0 (Taran: "Use the rotted wood blocks for shipwrecks, in strongholds, and in abandoned mineshafts"): the
     # structures whose wood rots as they generate (StructureRot), by how much of it: a pack can add its own to any
     D.add_tag('mcremix', 'worldgen/structure', 'rots/most', ['#minecraft:shipwreck'])
     D.add_tag('mcremix', 'worldgen/structure', 'rots/some', ['#minecraft:mineshaft'])
@@ -478,7 +478,7 @@ def tags():
 
 
 TAIL = ' Leaves a _stick_ now and then; _Silk Touch_ keeps it whole.'
-# since 0.91.0 shipwrecks, mineshafts and strongholds rot too, not only ruined villages
+# since 0.92.0 shipwrecks, mineshafts and strongholds rot too, not only ruined villages
 FOUND = 'in _ruins_, _shipwrecks_, _mineshafts_ and _strongholds_'
 SUMMARIES = {
     'log': f'Timber gone soft with years of damp, {FOUND}. _Mushrooms_ grow on it in any light.' + TAIL,

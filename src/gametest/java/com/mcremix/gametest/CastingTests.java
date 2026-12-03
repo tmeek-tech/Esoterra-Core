@@ -31,7 +31,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Section 128 of BUILD_NOTES (0.91.0, Taran: "Turn all ingot smelting recipes into crucible melting and casting recipes,
+ * Section 129 of BUILD_NOTES (0.92.0, Taran: "Turn all ingot smelting recipes into crucible melting and casting recipes,
  * except for blister steel and bronze"): no fire makes an ingot but the bronze mix's, a Furnace heats a crucible on it,
  * and the hand crank that tips one takes stone (Taran), so metal is poured before there is iron.
  */

@@ -69,7 +69,7 @@ import net.minecraftforge.items.ItemStackHandler;
  * <ul>
  * <li><b>Heat</b> comes from underneath, as a boiler's does: a big crucible is as hot as the coolest of its nine
  * columns, and melts nine times as fast as a small one at that heat. Metal melts at its own heat: zinc Hot; copper,
- * gold and brass Searing; iron, steel and netherite Blazing (a superheated blaze burner). Since 0.91.0, when every ingot
+ * gold and brass Searing; iron, steel and netherite Blazing (a superheated blaze burner). Since 0.92.0, when every ingot
  * is cast, a Furnace it stands on heats it as hot as the Furnace's chamber is ({@link #heatUnder}), so copper melts
  * over Coal Coke with no trip to the Nether.</li>
  * <li><b>Melting</b> goes one item at a time, an ingot's worth in five seconds at the least heat, half that for every
@@ -296,7 +296,7 @@ public class CrucibleBlockEntity extends KineticBlockEntity implements MetalPour
 	/**
 	 * The heat under a crucible's block at {@code pos}. A Furnace or Steel Furnace it stands on heats it as hot as the
 	 * Furnace's own chamber is, its fire fanned or not, and the heat under the Furnace passing up through it as it does
-	 * to the chamber (0.91.0: every ingot is cast, and a crucible on a Furnace of Coal Coke melts copper); anything else
+	 * to the chamber (0.92.0: every ingot is cast, and a crucible on a Furnace of Coal Coke melts copper); anything else
 	 * heats it as it heats any device.
 	 */
 	public static HeatLevel heatUnder(BlockGetter level, BlockPos pos) {

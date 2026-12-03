@@ -2809,7 +2809,7 @@ def gen_recipes():
     # ancient debris needs a Blazing kiln (see firing/netherite_scrap), not a lava fan
     disabled('minecraft', 'netherite_scrap')
     disabled('minecraft', 'netherite_scrap_from_blasting')
-    # every ingot is cast now (Taran, 0.91.0: "Turn all ingot smelting recipes into crucible melting and casting
+    # every ingot is cast now (Taran, 0.92.0: "Turn all ingot smelting recipes into crucible melting and casting
     # recipes, except for blister steel and bronze"): vanilla's copper and gold ores and raw ores no longer smelt or
     # blast into ingots, nor Create's raw zinc. They melt in the crucible instead (gen_crucible_data), and the metal is
     # poured into sand molds or onto the ground, where it sets as rough metal that mines back into ingots
@@ -2825,10 +2825,10 @@ def gen_recipes():
     for stage in IW_IRON_STAGES:
         for how in ('', '_blasting'):
             disabled('immersive_weathering', f'iron_ingot_from_{stage}_block{how}')
-    # brass and bronze are alloyed in the crucible, not stirred in a heated basin (Taran, 0.91.0: "Remove mixing
+    # brass and bronze are alloyed in the crucible, not stirred in a heated basin (Taran, 0.92.0: "Remove mixing
     # recipes for brass and bronze"); bronze's own mixing recipe is gone from gen_metals
     disabled('create', 'mixing/brass_ingot')
-    # the hand crank takes stone where Create's takes andesite alloy (Taran, 0.91.0), so a crucible is tipped and
+    # the hand crank takes stone where Create's takes andesite alloy (Taran, 0.92.0), so a crucible is tipped and
     # poured before there is iron or zinc for the alloy: copper and tin are cast, and bronze packed from them, first
     write_json(data('create', 'recipes', 'crafting', 'kinetics', 'hand_crank.json'), {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['CCC', '  A'],
@@ -4847,7 +4847,7 @@ def gen_fluid_textures():
     save_png(metal_block_texture('steel'), asset('textures', 'block', 'steel_block.png'))
     save_png(metal_block_texture('aluminium'), asset('textures', 'block', 'aluminium_block.png'))
 
-    # a darker brown since 0.91.0 (Taran: "Make crucibles a darker brown"), a quarter darker and less orange than the
+    # a darker brown since 0.92.0 (Taran: "Make crucibles a darker brown"), a quarter darker and less orange than the
     # terracotta it was ((0xB0, 0x6A, 0x48) and its shades), with the same soft mottling and soot
     fired = ((0x7C, 0x50, 0x38), (0x5A, 0x38, 0x28), (0x94, 0x66, 0x4A))
     inside = ((0x3E, 0x32, 0x2E), (0x24, 0x1C, 0x1A), (0x5C, 0x4A, 0x42))
@@ -5215,7 +5215,7 @@ BLOCK_PATTERNS = ['minecraft:iron_block', 'minecraft:gold_block', 'minecraft:cop
                   'mcremix:aluminium_block', 'mcremix:tin_block', 'mcremix:lead_block', 'mcremix:bronze_block']
 
 
-# Immersive Weathering's stages of iron, each with an item tag of what it smelted back into an ingot until 0.91.0
+# Immersive Weathering's stages of iron, each with an item tag of what it smelted back into an ingot until 0.92.0
 IW_IRON_STAGES = ('clean', 'exposed', 'weathered', 'rusted')
 
 
@@ -5274,11 +5274,11 @@ def gen_crucible_data():
     # blister steel only needs the press to beat it into ingots, but melts as well as any steel
     melting('blister_steel', item('mcremix:blister_steel'), 'steel', 90)
     # vanilla's own copper and gold ore blocks, wherever one still turns up, melt for the ingot they smelted into until
-    # 0.91.0 (the nether's gold ore too: mined, it gives nuggets as ever)
+    # 0.92.0 (the nether's gold ore too: mined, it gives nuggets as ever)
     melting('copper_ore', [item('minecraft:copper_ore'), item('minecraft:deepslate_copper_ore')], 'copper', 90)
     melting('gold_ore', [item('minecraft:gold_ore'), item('minecraft:deepslate_gold_ore'),
                          item('minecraft:nether_gold_ore')], 'gold', 90)
-    # Immersive Weathering's iron blocks, doors and trapdoors, which it smelted back into an ingot until 0.91.0, when
+    # Immersive Weathering's iron blocks, doors and trapdoors, which it smelted back into an ingot until 0.92.0, when
     # it is there
     for stage in IW_IRON_STAGES:
         write_json(data('mcremix', 'recipes', 'melting', f'immersive_weathering_{stage}_iron.json'), {
@@ -5293,7 +5293,7 @@ def gen_crucible_data():
             'fluids': [{'fluid': f'mcremix:molten_{m}', 'amount': a} for m, a in fluids],
             'items': [{'ingredient': i, 'count': c} for i, c in items],
             'result': {'fluid': f'mcremix:molten_{result}', 'amount': amount}, 'heat': heat, 'time': time})
-    # brass as Create's heated mixer made it until 0.91.0: an ingot each of copper and zinc
+    # brass as Create's heated mixer made it until 0.92.0: an ingot each of copper and zinc
     alloying('brass', [('copper', 90), ('zinc', 90)], 'brass', 180, 'searing', 40)
     # crucible steel: four ingots of iron and a coke, in a quarter of the time a cementation pack takes
     alloying('steel', [('iron', 360)], 'steel', 360, 'blazing', 200, items=[({'tag': 'mcremix:coke'}, 1)])

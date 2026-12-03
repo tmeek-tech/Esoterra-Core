@@ -24,7 +24,7 @@ import net.minecraftforge.common.TierSortingRegistry;
 
 /**
  * Bronze tools (0.45.0, the bronze card's pick): the step between flint and iron. Bronze is fired Hot from copper and
- * tin ({@link ModMetals#BRONZE_MIX}), so it comes before there is iron, which wants Searing; since 0.91.0 the copper and
+ * tin ({@link ModMetals#BRONZE_MIX}), so it comes before there is iron, which wants Searing; since 0.92.0 the copper and
  * tin are cast, melted in a crucible and poured by a hand crank of stone, no iron needed. Its tools mine what flint
  * does, as fast, but last three times as long, and there is a sword where flint has only a knife. What wants an iron
  * pickaxe (gold quartz, diamonds) still does.

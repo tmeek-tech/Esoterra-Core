@@ -110,7 +110,7 @@ enum Formation {
 	/**
 	 * Coal: flat seams a block to three thick, two to four one over another with the rock between, wide and gently
 	 * waving, in the rock laid down as sediment (stone, sandstone, terracotta, limestone); most under the forests,
-	 * plains and swamps where the old coal swamps were. Since 0.91.0 (Taran: "Make thin coal seams so that the veins
+	 * plains and swamps where the old coal swamps were. Since 0.92.0 (Taran: "Make thin coal seams so that the veins
 	 * don't end abruptly") a seam thins to a block at its edge and frays out past it, a block thick, in patches that
 	 * thin out over another half of its size.
 	 */

@@ -9485,7 +9485,96 @@ oil did, but they stand in the world only where a player pours them; Taran asked
 flowing texture, on falls and spreading edges, is still a tar's, streaked down the fall. Seen close, the ripples lean a
 little to one side, which repeats from block to block as a faint slant, not as lines.
 
-## 128. Every ingot cast but bronze, a hand crank of stone, darker crucibles, coal seams that fray out, and rotted wood in shipwrecks, mineshafts and strongholds (0.91.0)
+## 128. Nether quartz in crimsite veins, moved from Exploration Remix, and crimsite nether quartz ore (0.91.0)
+
+Taran wrote on 2026-12-03 at 13:44 UTC: "Can you move the nether quartz veins to the Progression Remix mod and add
+crimsite nether quartz?" Exploration Remix had drawn the Nether's quartz in long veins of Create's crimsite through the
+netherrack since its 0.33.3, with vanilla's nether quartz ore as their ore. Read as: the veins move here, drawn as they
+were and in the same places, with a new ore of this mod's, nether quartz set in crimsite, as their ore, and Exploration
+Remix stops drawing them (its 0.36.2, a pull request of its own). Built on main at 0.90.0 (ea207440).
+
+Three cards were posted on 2026-12-03 at 13:56 UTC, each built on its recommended pick meanwhile: the ore's look (A,
+vanilla's quartz shards, built; B, druses of quartz prisms; C, thin seams of quartz), whether vanilla's quartz ore should
+fringe the veins (Taran chose "A thin fringe of it" at 14:04, built), and whether the ore mines like crimsite or like
+vanilla's quartz ore (like crimsite, a little harder, built). Two are still open.
+
+**The ore.** `Mineral.NETHER_QUARTZ` in `Host.CRIMSITE` alone: `mcremix:crimsite_nether_quartz_ore`, "Crimsite Nether
+Quartz Ore", four looks drawn at random like every ore of this mod's. Any pickaxe mines it (`Tier.NONE`) for one of
+vanilla's quartz, more with Fortune (`ore_drops`), and 2 to 5 experience, as vanilla's nether quartz ore gives; Silk
+Touch keeps the block; a bare hand gets nothing. It breaks like crimsite, a little harder, as every ore of this mod's
+breaks like its rock: hardness 4.5 (deepslate's 3 and 1.5), half again vanilla's nether quartz ore's 3. Red on maps. It
+is in `forge:ores/quartz`, `forge:ores`, `forge:ore_rates/singular`, `mineable/pickaxe` and `mcremix:ores/nether_quartz`,
+blocks and items. Create's crushing (`crushing/nether_quartz_ore`, the tag) gives two quartz, a third one time in four and
+an experience nugget three times in four over 350 ticks, as Create crushes vanilla's nether quartz ore, without its
+netherrack.
+
+**Its look** (`gen_ores.NETHER_QUARTZ_LOOK`, `'vanilla'`): vanilla's own nether quartz drawing lifted off netherrack onto
+each of crimsite's four textures (`lifted_nether_quartz`), its crystals as vanilla draws them and the red rim round
+them, which vanilla takes from netherrack, set to a red of crimsite's own (its pixels' 81st percentile of light, where
+vanilla's rim sits in netherrack's); the second and fourth looks are the drawing turned over its diagonal, the third and
+fourth with its shards moved. `'crystals'` (B) and `'seams'` (C) draw quartz prisms and veinlets as the other ores are
+drawn (`draw_nether_quartz`), and either can be had by changing the one word.
+
+**The veins** (`NetherQuartzVeins`, `NetherQuartzVeinsFeature`). Exploration Remix's code, moved: vanilla's ore vein
+noises and numbers (OreVeinifier) redrawn for the Nether, whose noise settings turn ore veins off, on 4 by 8 by 4 cells
+from the Nether's floor to its roof, 8 rows off each, ribbons half as thick again as vanilla's (0.12) and no raw blocks.
+The noises are seeded from the names Exploration Remix gave them and hashed with its hash, so in a world begun with its
+veins they run on into new ground in the same places. The feature runs once a chunk, with no placement, at
+underground_ores in every Nether biome (`forge/biome_modifier/nether_quartz_veins.json`), a step before vanilla's Nether
+ores, and sets the chunk's blocks straight into its sections, crimsite for a vein's rock and the new ore for its quartz,
+in netherrack alone (`mcremix:nether_quartz_vein_host`), never basalt, blackstone, nylium, soul sand or soul soil.
+`remove_scattered_quartz.json` takes vanilla's scattered quartz out of the Nether: `ore_quartz_nether` and
+`ore_quartz_deltas` (Amplified Nether keeps both ids) from every step, as vanilla lays its Nether ores at
+underground_decoration. A new `region` hands out the vein blocks of any run of columns; a chunk's are `region` over its
+own, block for block and in the same order as before.
+
+**The fringe** (Taran's card). Netherrack touching a vein block face to face is vanilla's nether quartz ore one time in
+fifteen (`FRINGE_CHANCE`), by the world's seed and the block's place alone (a hash with a salt Exploration Remix never
+used). A vein block counts once laid: in the chunk, where the vein took netherrack; just over its border, where the chunk
+beside it holds netherrack there (it lays the vein in its turn) or the vein's rock or ore already, read through the
+generation region, so a fringe comes out the same whichever of two chunks is drawn first. The netherrack in a vein's
+gaps (three blocks in ten of a ribbon are no vein) is fringe too, so a few of vanilla's ore lie inside a vein as well as
+round it. Over the noise alone, with every block netherrack, the fringe holds about three of vanilla's ore for every ten
+of the new ore in the veins.
+
+**Tests.** `NetherQuartzTests` (new, six): `crimsiteNetherQuartzOreIsTheNethersQuartzOre` (the block, its host, any
+pickaxe, the tags, harder than crimsite, red on maps, one quartz and experience to a flint pickaxe, itself to Silk Touch,
+nothing to a hand, two quartz crushed), `theNethersBiomesDrawTheVeinsInPlaceOfScatteredQuartz` (the five Nether biomes
+draw the veins once at underground_ores and scatter no quartz in any step, their gold and ancient debris kept a step
+later; plains and the deep dark draw none), `veinsKeepOffTheFloorAndRoofAndComeOutTheSameEveryTime` (the rows, a chunk's
+blocks its own and the same each time, and `region` over a chunk, across chunks or inside one giving the chunk's blocks
+in the same order), `veinsComeOutAsExplorationRemixDrewThem` (the 256 chunks round the world's middle, for 256 rows and
+128, give Exploration Remix 0.36.1's counts and the hash of its blocks in order: 150,752 rock, 35,856 quartz and none of
+256 rows), `aVeinIsAboutAPercentOfTheRowsAndATenthToAThirdQuartz` (and the fringe one in fifteen), and
+`drawingAChunksVeinsCutsNetherrackAloneWithAFringe` (a chunk 20,000 blocks off filled with netherrack shot through with
+basalt, blackstone, soul sand and glass, the row of columns round it in the chunks beside it too: every block comes out
+exactly as worked out apart, rock and quartz where the noise puts a vein in netherrack, the rest left be, the fringe
+exactly where it falls, some of it touching vein over the border alone, nothing over the border changed).
+`OreTests`' experience check takes nether quartz with coal, lapis and diamond. The six run in a batch of their own
+(`netherQuartzVeins`), which the game runs after the default batch: added to the default batch, they moved
+`RuinTests.ruinsAreTheSameAcrossChunks` to a spot on the test grid where the plains library placed in parts lost a fallen
+log and the vines over it (six blocks, where the test allows four), the chunk seam gap known since 0.38.0; in their own
+batch every test of the default batch keeps its place, and that one its one block of difference.
+
+**Checked** on 2026-12-03. `./gradlew build`: `mcremix-1.20.1-0.91.0.jar`, 10,279,415 bytes, SHA-256
+`8bff2a2b…50d79876`, in `builds` with its zip. GameTests: 740 of 740 plain, 748 of 748 with `-Pcompanions` and 740 of
+740 with `-Pquests` (174 quests), six new. gen_assets run twice: the first wrote the ore's 4 textures, 5 models, its
+blockstate, loot table, recipe, tags, words and the veins' worldgen files, the second changed nothing; `check_zfight`
+finds 0 fights. Exploration Remix's noise, run there for the same seed and chunks, gave the numbers the new test holds.
+In a dev client joined to a dev server (seed 8675309, the vanilla Nether's 128 rows), 144 chunks of the Nether round
+the middle held 47,676 crimsite, 13,144 crimsite nether quartz ore, 4,517 of vanilla's nether quartz ore (the fringe;
+the scattered quartz would be thousands more) and no quartz block: 331, 91 and 31 a chunk. Seen in the caverns with
+night vision: the veins' crimsite walls, floors and roofs with the ore in them, the fringe of vanilla's ore on the
+netherrack beside them, and one spot with each of the three looks, swapped in and reloaded with F3+T. Pictures in
+`builds/screenshots/0.91.0`.
+
+**Known gaps** (not to fix unless asked): veins Exploration Remix drew keep vanilla's nether quartz ore in their crimsite
+and have no fringe; only new chunks get the new ore and the fringe, and where old ground meets new a vein runs on with
+the other ore. There is no switch for the veins: a data pack can take `mcremix:nether_quartz_veins` out with a biome
+modifier, and put the scattered quartz back by overriding `remove_scattered_quartz.json`. The fringe falls in the gaps
+inside a vein as well as round it.
+
+## 129. Every ingot cast but bronze, a hand crank of stone, darker crucibles, coal seams that fray out, and rotted wood in shipwrecks, mineshafts and strongholds (0.92.0)
 
 Taran wrote on 2026-12-03 at 13:22 UTC: "Can you coordinate these changes and fixes? - Make crucibles a darker brown -
 Make thin coal seams so that the veins don't end ubruptly. - Use the rotted wood blocks for shipwrecks, in strongholds,
@@ -9494,7 +9583,9 @@ blister steel and bronze. - Remove mixing recipes for brass and bronze.", and at
 you have it take stone instead of andesite alloy?" Read as: no fire makes an ingot but the Bronze Mix's (blister steel
 is pressed, not fired, into steel), every ore that fired or smelted into one melts in the crucible instead, and the
 crucible is heated and tipped early enough that copper and tin are still cast before iron. Built on main at 0.90.0
-(ea207440), which is the shared source.
+(ea207440), the shared source, as 0.91.0 (#86, written back at 15:06 UTC); a thread of Taran's Exploration Remix
+project merged its own 0.91.0 (section 128, the nether quartz veins, #87) into main at 15:08, so this merged main in
+and became 0.92.0, with both.
 
 **Casting** (project memory `crucible-casting-cards.md`).
 - Off: vanilla's smelting and blasting of copper and gold ores (deepslate and the Nether's gold ore too) and of raw
@@ -9563,16 +9654,18 @@ kiln and Furnace tests use recipes still fired; `RuinTests.ruinsAreTheSameAcross
 carpet and snow, which grow or settle on a ruin after it is placed (the new tests moved its ruins onto ground where a
 fallen log's vines differ from chunk to chunk; the ruin's blocks still have to match).
 
-**Checked** on 2026-12-03. `./gradlew build`: `mcremix-1.20.1-0.91.0.jar`, 10,273,628 bytes, SHA-256
-`3f745b0c…2434d8da60`, in `builds` with its zip. GameTests: 745 of 745 plain, 753 of 753 with `-Pcompanions` and 745 of
-745 with `-Pquests` (175 quests), 11 new. gen_assets, gen_quests and gen_rot run again on the final source change
-nothing; `check_zfight` finds 0 fights. On a dev server (seed 20261203), driven over RCON, the wood of generated
+**Checked** on 2026-12-03. As 0.91.0, before the merge: GameTests 745 of 745 plain, 753 of 753 with `-Pcompanions`
+and 745 of 745 with `-Pquests` (175 quests), 11 new; its jar (`3f745b0c…2434d8da60`) is out of `builds` again. Merged
+with main's 0.91.0 as 0.92.0: `./gradlew build`: `mcremix-1.20.1-0.92.0.jar`, 10,294,418 bytes, SHA-256 `87c54eb1…bf41a7d5f8`, in
+`builds` with its zip; GameTests 751 of 751 plain, 759 of 759 with `-Pcompanions` and 751 of
+751 with `-Pquests`. gen_assets, gen_quests and gen_rot run again on the merged source change nothing;
+`check_zfight` finds 0 fights. On a dev server (seed 20261203), driven over RCON, the wood of generated
 structures counted by tag: a shipwreck's 0.80 rotted (475 of 595), a stronghold's 0.30 (86 of 287), a mineshaft's 0.39
 (866 of 2,193) and, once the wood under its corridors rotted too, 0.46 (996 of 2,179) on a new world of the same seed.
 One review round, the test runs and that count found four bugs, all fixed: a door's sound half fell from its rotted one
 under `/place`, the crucible's tooltip said every ingot is cast, Immersive Weathering smelted its iron back into ingots,
 and the wood under a mineshaft's corridors never rotted. The crucible's texture before and after is in
-`builds/screenshots/0.91.0`.
+`builds/screenshots/0.92.0`.
 
 **Known gaps** (not to fix unless asked): the darker crucibles and the rotted structures were not looked at in a dev
 client, and a frayed coal seam was measured in a GameTest, not seen in a generated world. Structures from other mods

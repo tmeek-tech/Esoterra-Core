@@ -520,7 +520,7 @@ public class RuinTests {
 	/**
 	 * A village's houses span chunks, and each chunk places its part of a house separately: placed in four parts, a house
 	 * comes out as it does placed whole, give or take a stray bit of rubble at the seams and what grows on it. What grows
-	 * back (vines, grass, moss and the like) isn't counted, since it grows on whatever is there: from 0.91.0, when the
+	 * back (vines, grass, moss and the like) isn't counted, since it grows on whatever is there: from 0.92.0, when the
 	 * tests added moved this one to where a fallen log across a seam carried four vines.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)

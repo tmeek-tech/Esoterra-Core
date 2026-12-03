@@ -361,7 +361,7 @@ def recipes():
                                      'results': [item('mcremix:lead_sheet')]})
 
     # ---- bronze: three copper to one tin, packed in clay and fired Hot (before iron), or alloyed in the crucible.
-    # Since 0.91.0 the copper and tin are cast, melted in a crucible and poured, which a hand crank of stone does before
+    # Since 0.92.0 the copper and tin are cast, melted in a crucible and poured, which a hand crank of stone does before
     # there is iron (gen_assets); the pack itself is the one firing into ingots left besides blister steel (Taran: "Turn
     # all ingot smelting recipes into crucible melting and casting recipes, except for blister steel and bronze"). No
     # heated mixer makes it any more (Taran: "Remove mixing recipes for brass and bronze")

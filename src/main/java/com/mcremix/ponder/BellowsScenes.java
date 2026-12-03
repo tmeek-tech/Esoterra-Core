@@ -38,7 +38,7 @@ public class BellowsScenes {
 		BlockPos kiln = util.grid().at(2, 2, 2);
 		Selection drive = util.select().fromTo(0, 1, 2, 1, 1, 2);
 		Vec3 nozzle = util.vector().of(2, 1 + 5 / 16f, 2.5);
-		// bronze mix, which fires Hot: the scene fired malachite into copper until 0.91.0, when copper was cast
+		// bronze mix, which fires Hot: the scene fired malachite into copper until 0.92.0, when copper was cast
 		ItemStack[] bronze = { ModMetals.BRONZE_MIX.asStack(8), ModMetals.BRONZE_MIX.asStack(8),
 			ItemStack.EMPTY, ItemStack.EMPTY };
 

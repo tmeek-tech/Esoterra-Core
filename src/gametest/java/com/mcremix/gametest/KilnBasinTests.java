@@ -39,7 +39,7 @@ import net.minecraftforge.items.IItemHandler;
  * A kiln under a Create basin heats it by its own fire, as a blaze burner would, and passes the heat from below up as
  * it is. It burns fuel for the basin only when the basin holds ingredients and the fuel is hot enough for heated
  * recipes. Melting a honey block into honey (a heated mixing recipe) is the yardstick, read the way Create's mixer
- * reads it; brass was until 0.91.0, when its mixing went (Taran: "Remove mixing recipes for brass and bronze").
+ * reads it; brass was until 0.92.0, when its mixing went (Taran: "Remove mixing recipes for brass and bronze").
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -151,7 +151,7 @@ public class KilnBasinTests {
 
 	/**
 	 * The whole chain: a honey block in a basin on a coke-fired kiln, under a running mixer, melts into a bucket of
-	 * honey; and brass, whose mixing is gone since 0.91.0, waits in the basin unmixed.
+	 * honey; and brass, whose mixing is gone since 0.92.0, waits in the basin unmixed.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
 	public static void kilnHeatedBasinMeltsHoney(GameTestHelper h) {

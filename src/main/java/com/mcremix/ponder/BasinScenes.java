@@ -61,7 +61,7 @@ public class BasinScenes {
 		scene.idle(90);
 
 		// melting honey is a heated recipe: the honey block waits in the basin until it is hot enough. Brass was the
-		// example until 0.91.0, when its mixing went (it is alloyed in the crucible)
+		// example until 0.92.0, when its mixing went (it is alloyed in the crucible)
 		ItemStack honey = new ItemStack(Items.HONEY_BLOCK);
 		scene.overlay().showControls(util.vector().topOf(basin), Pointing.RIGHT, 30).withItem(honey);
 		scene.idle(10);

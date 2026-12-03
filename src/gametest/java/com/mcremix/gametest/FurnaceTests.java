@@ -48,7 +48,7 @@ public class FurnaceTests {
 		BlockPos furnace = p(2, 2, 4), smoker = p(7, 2, 4), blast = p(12, 2, 4), lit = p(7, 2, 10);
 		hopperFed(h, furnace, Blocks.FURNACE, new ItemStack(Items.COBBLESTONE, 4), new ItemStack(Items.COAL, 4));
 		hopperFed(h, smoker, Blocks.SMOKER, new ItemStack(Items.BEEF, 4), new ItemStack(Items.COAL, 4));
-		// an iron helmet, which blasts into a nugget: raw gold no longer blasts at all since 0.91.0 (it is cast)
+		// an iron helmet, which blasts into a nugget: raw gold no longer blasts at all since 0.92.0 (it is cast)
 		hopperFed(h, blast, Blocks.BLAST_FURNACE, new ItemStack(Items.IRON_HELMET), new ItemStack(Items.COAL, 4));
 		// one already burning, with a full load, should go out
 		h.setBlock(lit, Blocks.FURNACE.defaultBlockState().setValue(AbstractFurnaceBlock.LIT, true));

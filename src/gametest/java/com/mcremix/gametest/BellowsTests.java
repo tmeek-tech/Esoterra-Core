@@ -123,7 +123,7 @@ public class BellowsTests {
 
 	/**
 	 * A kiln on a lit campfire is Warm, too cold for sand. A bellows blowing into the campfire makes it Hot and the sand
-	 * fires into glass; stopping the shaft drops it back to Warm. (Raw copper until 0.91.0, when copper was cast.)
+	 * fires into glass; stopping the shaft drops it back to Warm. (Raw copper until 0.92.0, when copper was cast.)
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 900)
 	public static void bellowsFansACampfireKilnToHot(GameTestHelper h) {

@@ -52,7 +52,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Section 128 of BUILD_NOTES (0.91.0, Taran: "Use the rotted wood blocks for shipwrecks, in strongholds, and in abandoned
+ * Section 129 of BUILD_NOTES (0.92.0, Taran: "Use the rotted wood blocks for shipwrecks, in strongholds, and in abandoned
  * mineshafts"): as a shipwreck, mineshaft or stronghold is placed, a share of its wood rots ({@link StructureRot}).
  */
 @GameTestHolder(McRemix.ID)

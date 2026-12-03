@@ -21,7 +21,7 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 
 /**
- * Rot in the timber of structures left a long time in the damp (0.91.0, Taran: "Use the rotted wood blocks for
+ * Rot in the timber of structures left a long time in the damp (0.92.0, Taran: "Use the rotted wood blocks for
  * shipwrecks, in strongholds, and in abandoned mineshafts"). As each chunk of one is placed
  * ({@code StructureStartMixin}), some of the wood its pieces set there rots into {@link RottedWood}: most of a
  * shipwreck's, a good part of a mineshaft's props, planking and the pillars under it ({@link #below}), some of a

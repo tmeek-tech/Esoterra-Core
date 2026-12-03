@@ -163,11 +163,12 @@ public class OreTests {
 				&& drops.get(0).getCount() <= dig.max(), what + " should drop " + dig.min() + " to " + dig.max() + " "
 					+ dig.drop() + ", drops " + drops);
 		}
-		// coal, lapis and diamond ores give experience, as vanilla's do; the metals' do not
+		// coal, lapis, diamond and (0.91.0) nether quartz ores give experience, as vanilla's do; the metals' do not
 		for (Mineral mineral : Mineral.values())
 			for (Host host : mineral.hosts)
 				h.assertTrue((ModOres.ore(mineral, host) instanceof DropExperienceBlock) == (mineral == Mineral.COAL
-					|| mineral == Mineral.LAPIS || mineral == Mineral.DIAMOND), mineral + " in " + host
+					|| mineral == Mineral.LAPIS || mineral == Mineral.DIAMOND || mineral == Mineral.NETHER_QUARTZ),
+					mineral + " in " + host
 					+ (mineral.xpMax() > 0 ? " should" : " should not") + " give experience");
 		AABB box = new AABB(h.absolutePos(pos)).inflate(2);
 		h.getLevel().getEntitiesOfClass(ExperienceOrb.class, box).forEach(ExperienceOrb::discard);
@@ -312,8 +313,8 @@ public class OreTests {
 	}
 
 	/**
-	 * Coal seams fray (0.91.0, Taran: "Make thin coal seams so that the veins don't end abruptly"): past a seam's edge it
-	 * runs on a block thick, in patches that thin out the further out they are, where before 0.91.0 it stopped at its
+	 * Coal seams fray (0.92.0, Taran: "Make thin coal seams so that the veins don't end abruptly"): past a seam's edge it
+	 * runs on a block thick, in patches that thin out the further out they are, where before 0.92.0 it stopped at its
 	 * edge, as other seams still do.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
@@ -809,7 +810,7 @@ public class OreTests {
 	/**
 	 * Each mineral goes its own way to its metal (Taran's card): oxides fire into a bloom or melt into the metal,
 	 * sulfides roast first and give off sulfur dioxide, and none of the sulfides melts or crushes straight into metal.
-	 * Since 0.91.0 every metal but iron's is cast: no mineral fires into an ingot, and each melts at its metal's heat
+	 * Since 0.92.0 every metal but iron's is cast: no mineral fires into an ingot, and each melts at its metal's heat
 	 * or the heat it fired at, whichever is hotter.
 	 */
 	@GameTest(template = GT.PLATFORM)

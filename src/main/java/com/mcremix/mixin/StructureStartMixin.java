@@ -17,7 +17,7 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 
 /**
  * Once a structure's pieces have set their blocks in a chunk, the wood of one left long in the damp rots
- * ({@link StructureRot}: shipwrecks, mineshafts and strongholds, 0.91.0). Runs for {@code /place structure} too.
+ * ({@link StructureRot}: shipwrecks, mineshafts and strongholds, 0.92.0). Runs for {@code /place structure} too.
  */
 @Mixin(StructureStart.class)
 public abstract class StructureStartMixin {

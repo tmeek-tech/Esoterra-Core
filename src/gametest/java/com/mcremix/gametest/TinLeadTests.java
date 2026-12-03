@@ -80,7 +80,7 @@ public class TinLeadTests {
 
 	/**
 	 * Cassiterite and galena break with a flint pickaxe into themselves, and stream tin in river gravel and sand with a
-	 * flint shovel. Galena roasts Hot into litharge, giving off sulfur dioxide. Since 0.91.0, when every metal is cast,
+	 * flint shovel. Galena roasts Hot into litharge, giving off sulfur dioxide. Since 0.92.0, when every metal is cast,
 	 * cassiterite and litharge melt Hot in a crucible into tin and lead, as hot as they fired until then, and fire into
 	 * nothing; galena, a sulfide, still has to be roasted first. Neither ore is raw ore, and Create's crushing of any tin
 	 * or lead ore, another mod's too, gives the mineral.
@@ -204,7 +204,7 @@ public class TinLeadTests {
 
 	/**
 	 * Three copper ingots, one of tin and a clay ball make a bronze mix, which fires Hot into four bronze ingots, so
-	 * bronze comes before iron: since 0.91.0 the copper and tin are cast, poured by a hand crank of stone. Neither
+	 * bronze comes before iron: since 0.92.0 the copper and tin are cast, poured by a hand crank of stone. Neither
 	 * Create's mixer nor this mod's mixes bronze or brass any more. Bronze tools rank after flint and before iron: a
 	 * bronze pickaxe mines what flint does but not gold quartz, and they last three times as long as flint.
 	 */
