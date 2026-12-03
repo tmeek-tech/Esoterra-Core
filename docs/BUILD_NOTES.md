@@ -9713,3 +9713,59 @@ ilmenite, galena, cassiterite, coal and emerald, and held in hand. Pictures, wit
 `builds/screenshots/0.93.0`.
 
 **Known gaps** (not to fix unless asked): native copper, zinc calcine and litharge are still generated lumps.
+
+## 131. The quest book rearranged and trimmed, with real-world notes (0.94.0)
+
+Taran wrote on 2026-12-03 at 16:19 UTC: "Can you improve the quests in the quest book? I've written down what I've
+found so far but also please do some rearanging on your own." Their list: take out the ruins quests; put decor, dyes
+and off-roaders in one chapter; put turning and heat and cooling in one chapter; move the molten metal quests to other
+chapters; give brief descriptions of mechanics, since the in-depth explanations are in Ponder; lay the turning chapter
+out as unrelated tips and take out "Clockwork Brass" and "Bread from the Mill"; and in some quests mention the real-world
+inspirations and throw in some fun facts. Built on main at 0.93.0 (98c29344), the shared source. Only
+`tools/gen_quests.py` and the book it writes change, with one comment in `QuestBookTests`.
+
+The book goes from 19 chapters and 175 quests to 14 chapters and 168, with no side roads (`chapter_groups.snbt` is
+written empty when no chapter is one; FTB Quests counts its default group, so it reports one group):
+- **Gone**: the Ruins chapter (A Ruined Village, Bringing People Back, A Cold Furnace; the Hearth's campfire quest
+  already says vanilla's furnaces are cold), Clockwork Brass, Bread from the Mill, and Heat and Cooling's Sinks and Fans
+  and Cold Water, folded into Friction Heat and The Water Cooler. `structure()` went with the ruins quest, its only user.
+- **Turning, Heat and Cooling**, the old Turning and Heat and Cooling in one: 18 tips in three rows (supports and the
+  materials; goggles, machines, bits and weathering; heat and cooling), none waiting on another, each opened by the
+  quest elsewhere that makes it worth knowing. Andesite Alloy and the Bellows wait on Searing (alloy needs iron or zinc
+  nuggets), Copper Parts and Weathering on Pouring, Iron Parts, Goggles, Machines in Every Metal and the pipes on the
+  Mechanical Press, 512 RPM on Steel Casing, and the cooling tips on Aluminium Casing (Coolant on PVC). Iron Parts and
+  Bits and Blades came from Bloom Iron, 512 RPM from Steel, the pipes from Molten Metal; Brass went to the Hearth.
+- **Molten Metal**, split up: the Crucible and Pouring to the Hearth, after Hot, so Tin and Lead, Bronze and Brass
+  follow the pour; Sand Molds and the Big Crucible to Bloom Iron, after the press; Every Pipe Has a Ceiling to the tips.
+- **Sulfur and Dyes**, split up: Sulfur to Crude Oil (it comes out of sour gas), Sulfuric Acid and Gunpowder to Liquid
+  Air beside nitric acid and platinum, the Lead-Acid and Sodium-Sulfur Batteries to Electricity, and the dyes to
+  **Decor, Dyes and Off-Roading**: decor along the top, the earth colours and the coal tar dyes on the left, and
+  Off-Road's eight quests, from the Tree Tap to the car, on the right. It comes last, as Decor did.
+- **Text**: each quest says what to make and why in a line or two, and leaves the detail to Ponder, with a grey
+  `@Ponder:` pointer where a scene has it. Some 60 quests gain a line on the real thing behind them, each fact checked:
+  Ötzi's flint dagger, the Vikings' bog iron, Darby's coke (1709), zinc boiling before copper melts, Huntsman's crucible
+  steel, why pig iron is called that, Cowper's stoves, Bessemer, Lister's carbolic acid, Baekeland, Faraday naming the
+  anode, Planté's battery, Les Baux, Hall and Héroult (born and died in the same years), ICI's polyethylene, the Hunter
+  process, the SR-71's Soviet titanium, Czochralski's pen, Drake's well, Diesel's engine on peanut oil, the Aurelia's
+  V6, the Claus process, Linde, Haber–Bosch, Ostwald, lazy argon, liquid oxygen on a magnet, Apollo's 382 kg, Perkin's
+  mauve, Wickham's seeds, Buna and Goodyear among them.
+- **Gates**: the Bellows and Andesite Alloy waited on Hot, which makes neither. A quest that waited on one that moved
+  or went waits on the step that matters now: the Pressurizer on Steel Casing, Salt on Salt Water and Searing (not
+  Brass), Ochre and Sienna on Andesite Alloy (a Millstone grinds it). Bakelite is "the first synthetic plastic".
+- **Layouts** tidied where a dependency line squeezed between two quests or ran over an empty row: the Steel Furnace
+  loses its empty row, Crude Oil's quests fan round Six Cuts, the moon's after-landing quests fan out at half steps,
+  the car's four parts fan into it, and Electric Heat sits over Coils. `gen_quests.py` warns of no crossings.
+
+Quest ids are hashed from chapter and key, so a moved quest gets a new id and its progress in an old world is lost;
+every world so far is a test world (Taran, 2026-11-28).
+
+**Checked** on 2026-12-03: `./gradlew build`: `mcremix-1.20.1-0.94.0.jar`, 10,290,164 bytes, SHA-256
+`34046124…483f74bd63`, in `builds` with its zip; GameTests 751 of 751 plain and 751 of 751 with `-Pquests`, where
+FTB Quests loaded "1 chapter groups, 14 chapters, 168 quests" (book 184df9df43044f3b; a first `-Pquests` run, before
+two lines were reworded, passed too). `gen_quests.py` warns of nothing, and each chapter's layout was drawn and looked
+over. Each real-world line was checked against a source, and four were tightened on checking: the Statue of
+Liberty's green took two or three decades, Lister used carbolic acid from 1865, Bronze Age tin travelled thousands of
+kilometres, and Perkin made mauve from aniline, not with bleach.
+
+**Known gaps** (not to fix unless asked): the book wasn't opened in a dev client, so its look in FTB Quests' own screen
+was judged from the layout and FTB Quests' load count only.

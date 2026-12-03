@@ -6,21 +6,21 @@
 	icon: "mcremix:liquid_air_bucket"
 	id: "3560E0D166C1B6E3"
 	images: [ ]
-	order_index: 13
+	order_index: 11
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: [
 				"5CD85503C7FA27AB"
-				"252B1D6D21683A9C"
+				"4B6E4A6F9B50CD48"
 				"211EDAB3AE1ED6F2"
 			]
 			description: [
-				"An Encased Fan blowing into a Pressurizer's vessel feeds it air, and from 256 RPM the Pressurizer squeezes it hot. A Steel Condenser with coolant in its jacket chills it, and an aluminium Expansion Valve lets it go, a fifth of it turning liquid."
+				"An Encased Fan blowing into a Pressurizer's vessel feeds it air, and from 256 RPM the Pressurizer squeezes it hot. A Steel Condenser on coolant chills it, and an aluminium Expansion Valve lets it go, a fifth of it turning liquid. The rest comes out cold, ready for another lap."
 				""
-				"The rest comes out cold, ready for another lap."
+				"Carl von Linde liquefied air the same way, in 1895."
 				""
-				"&7JEI: the Liquefying tab.&r"
+				"&7JEI: the Liquefying tab. Ponder: the Expansion Valve.&r"
 			]
 			id: "6E06FDD802380DCB"
 			rewards: [ ]
@@ -64,9 +64,11 @@
 				"5CDB9FE65D68D6E3"
 			]
 			description: [
-				"Aluminium Column Sections join like steel ones, but need no heat and no condenser: to liquid air, the world is a furnace. Nitrogen comes off the top, oxygen the bottom and argon a section of its own between. Spare sections sit just under the top and draw nothing, and goggles show which section draws what."
+				"Aluminium Column Sections join like steel ones, but need no heat and no condenser: to liquid air, the world is a furnace. Nitrogen comes off the top, oxygen the bottom and argon from a section between."
 				""
-				"Argon and oxygen boil only 3 °C apart, so the column needs extra sections between them, or liquid nitrogen piped back into its top as reflux. It frosts up and grows icicles as it runs, and melts beside anything &6Hot&r."
+				"Argon and oxygen boil only 3 °C apart, so the column needs extra sections between them, or liquid nitrogen piped back into its top. It frosts up as it runs, and melts beside anything &6Hot&r."
+				""
+				"&7Ponder: the aluminium column section.&r"
 			]
 			id: "4A92C81CCC100231"
 			rewards: [ ]
@@ -116,9 +118,9 @@
 				"5EEDEEC2867C3143"
 			]
 			description: [
-				"Press iron nuggets with alumina into iron catalyst pellets. Drop one in a Pressurizer's vessel and nitrogen and hydrogen squeeze into ammonia over &6Hot&r heat."
+				"Press iron nuggets with alumina into iron catalyst pellets. Drop one in a Pressurizer's vessel and nitrogen and hydrogen squeeze into ammonia over &6Hot&r heat. Squeeze ammonia with carbon dioxide for urea, bone meal by the bucket."
 				""
-				"Squeeze ammonia with carbon dioxide for urea, bone meal by the bucket: on a crop it grows one stage."
+				"That's the Haber–Bosch process, and the fertiliser it makes feeds about half the world."
 			]
 			id: "5242ADDF56F91A4D"
 			rewards: [ ]
@@ -164,7 +166,7 @@
 			description: [
 				"Burn ammonia and oxygen over platinum gauze in a &cSearing&r Steel Furnace for nitrogen dioxide, a brown, poisonous haze. Stir it with water in a vat for nitric acid, or with caustic soda for sodium nitrite."
 				""
-				"Every coal tar dye needs nitric acid, so make plenty."
+				"Every coal tar dye needs nitric acid, so make plenty. Wilhelm Ostwald's platinum route, patented in 1902, still makes nearly all of it."
 			]
 			id: "64207D5B90DBDEF5"
 			rewards: [ ]
@@ -182,12 +184,65 @@
 		}
 		{
 			dependencies: [
+				"37850B33140A98BF"
+				"754D20403EEE0165"
+			]
+			description: [
+				"Burn sulfur in a Furnace for sulfur dioxide, and platinum gauze in a &6Hot&r Steel Furnace turns that into sulfur trioxide. Stir it into water in a vat for sulfuric acid, but half fogs off as acid mist unless there's acid in the vat already. Mixed with nitric acid, it nitrates four times as fast."
+				""
+				"Real acid plants used platinum too, until cheaper vanadium took over."
+				""
+				"&7Ponder: sulfuric acid.&r"
+			]
+			id: "07AC5A965A84976D"
+			rewards: [ ]
+			subtitle: "Sulfur, burnt twice"
+			tasks: [
+				{
+					id: "2FAC0D6B910ABBFF"
+					item: "mcremix:sulfuric_acid_bucket"
+					type: "item"
+				}
+			]
+			title: "Sulfuric Acid"
+			x: 8.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"37850B33140A98BF"
+				"64207D5B90DBDEF5"
+			]
+			description: [
+				"Soda ash and nitric acid give saltpetre, and saltpetre with sulfur and charcoal gives gunpowder. The creepers can keep theirs."
+				""
+				"Chinese alchemists stumbled on it in the 9th century, looking for an elixir of life."
+			]
+			id: "0390CAAF99DF6832"
+			optional: true
+			rewards: [ ]
+			subtitle: "Made, not hunted"
+			tasks: [
+				{
+					id: "72155833635E1383"
+					item: "mcremix:saltpetre"
+					type: "item"
+				}
+			]
+			title: "Gunpowder"
+			x: 8.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
 				"4A92C81CCC100231"
 			]
 			description: [
 				"Pipe argon into an Arc Furnace's sides and each sponge gives half an ingot more. Or have a Spout fill a glass tube with it for an argon tube, which glows violet with enough volts across it."
 				""
-				"Power Grid's growth lamps are sealed in it too."
+				"Its name is Greek for 'lazy': it reacts with almost nothing."
+				""
+				"&7Ponder: the argon tube.&r"
 			]
 			id: "3EEC4B6E68B06CB6"
 			optional: true
@@ -210,7 +265,7 @@
 				"57EB3C92DD68A1E7"
 			]
 			description: [
-				"Liquid air holds a little neon, a mB for every 55 buckets split. It gathers at the very top of the air column, and only a pipe on the top face of its top section draws it off."
+				"Liquid air holds a little neon, a mB for every 55 buckets split: about its real share of air. It gathers at the very top of the air column, and only a pipe on the top face of its top section draws it off."
 				""
 				"A mB fills one of Power Grid's neon bulbs or regulator tubes."
 			]

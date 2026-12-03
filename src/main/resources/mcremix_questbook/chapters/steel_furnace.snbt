@@ -6,7 +6,7 @@
 	icon: "mcremix:steel_furnace"
 	id: "6919BD736A32B311"
 	images: [ ]
-	order_index: 8
+	order_index: 7
 	quest_links: [ ]
 	quests: [
 		{
@@ -15,9 +15,11 @@
 				"670861ACF270D86D"
 			]
 			description: [
-				"Use Steel Casing on a Furnace for a Steel Furnace. It fires what a Furnace fires and heats a boiler or basin on top the same way, but burns only fluid fuel pumped up from underneath, and still needs lighting."
+				"Use Steel Casing on a Furnace for a Steel Furnace. It fires what a Furnace fires and heats what's on top the same way, but burns only fluid fuel pumped up from underneath, and still needs lighting."
 				""
 				"It's sealed: no heat comes up through it, and a Bellows does nothing for it."
+				""
+				"&7Ponder: the Steel Furnace.&r"
 			]
 			id: "48D6B6311A24539C"
 			rewards: [ ]
@@ -38,9 +40,7 @@
 				"48D6B6311A24539C"
 			]
 			description: [
-				"Lit, it burns every drop that arrives, and how hot depends on the fuel and how fast it comes. Pumps move fuel in step with their speed, so the pump is your thermostat. Each fuel has a ceiling: wood spirit stops at &6Hot&r, ethanol and coal tar at &cSearing&r."
-				""
-				"Pump faster than the ceiling can use and the extra goes up the chimney. Pump into it unlit and the fuel pours out the front."
+				"Lit, it burns every drop that arrives, and how hot depends on the fuel and how fast it comes, so the pump is your thermostat. Each fuel has a ceiling: wood spirit stops at &6Hot&r, ethanol and coal tar at &cSearing&r."
 				""
 				"&7JEI: the Steel Furnace Fuel tab.&r"
 			]
@@ -90,12 +90,10 @@
 		}
 		{
 			dependencies: [
-				"6A4065E4125B400F"
+				"76805D734AD34BD5"
 			]
 			description: [
-				"The Pressurizer is a steel machine with a piston pump inside, and its speed is its pressure. Each job has a minimum speed, and twice as fast works twice as quick."
-				""
-				"It's a beast to turn, so gear it up. Jobs that need heat take it from the block underneath, and the dial on the front reads the pressure."
+				"The Pressurizer is a steel machine with a piston pump inside, and its speed is its pressure: each job has a minimum speed, and faster works quicker. It's a beast to turn, so gear it up."
 				""
 				"&7JEI: the Pressurizing tab. Ponder: the Pressurizer.&r"
 			]
@@ -111,7 +109,7 @@
 			]
 			title: "The Pressurizer"
 			x: 0.0d
-			y: 3.5d
+			y: 1.75d
 		}
 		{
 			dependencies: [
@@ -121,9 +119,9 @@
 				"008AD6AA8A865A86"
 			]
 			description: [
-				"Run ethanol over alumina, in a Steel Furnace at &6Hot&r or a hot tube, and it turns to ethylene gas. A Pressurizer at full steel speed over &eWarm&r heat or more squeezes that into polyethylene pellets, and pellets pressed over a heated basin make a Polyethylene Bushing."
+				"Ethanol over alumina, in a Steel Furnace at &6Hot&r or a hot tube, turns to ethylene gas. A Pressurizer at full steel speed over &eWarm&r heat or more squeezes that into pellets, and pellets pressed over a heated basin make a Polyethylene Bushing. Every aluminium and titanium bracket and casing takes one."
 				""
-				"Every aluminium and titanium bracket and casing takes a bushing, and Power Grid's integrated circuit takes pellets."
+				"Chemists at ICI found polyethylene by accident in 1933, squeezing ethylene very, very hard."
 			]
 			id: "50BDB9AB61AE564C"
 			rewards: [ ]
@@ -137,7 +135,7 @@
 			]
 			title: "Polyethylene"
 			x: 1.75d
-			y: 3.5d
+			y: 1.75d
 		}
 		{
 			dependencies: [
@@ -147,7 +145,7 @@
 			description: [
 				"Aluminium Casing takes a Polyethylene Bushing and is the base for aluminium gearboxes, clutches, gearshifts, chain drives and machines: steel's speed with no drag, if you mind the heat."
 				""
-				"About that heat: aluminium supports warm up as they turn. See the Heat and Cooling chapter."
+				"Aluminium supports warm up as they turn. The cooling tips are in Turning, Heat and Cooling."
 			]
 			id: "22308AEB6DC1499F"
 			rewards: [ ]
@@ -163,7 +161,7 @@
 			]
 			title: "Aluminium Casing"
 			x: 3.5d
-			y: 3.5d
+			y: 1.75d
 		}
 		{
 			dependencies: [
@@ -171,9 +169,9 @@
 				"5EEDEEC2867C3143"
 			]
 			description: [
-				"Chlorine and ethylene stirred in a vat over ferric chloride make ethylene dichloride. A Steel Furnace cracks that at &cSearing&r into vinyl chloride, a Pressurizer squeezes that into PVC resin, and a press makes the resin into sheets, which craft into pipes."
+				"Chlorine and ethylene stirred in a vat over ferric chloride make ethylene dichloride. A Steel Furnace cracks that at &cSearing&r into vinyl chloride, a Pressurizer squeezes that into PVC resin, and a press makes the resin into sheets for pipes."
 				""
-				"PVC pipes lie flat on block faces, and a pump reaches twice as far through them as through other pipe, so they're the pick for long runs. They take only &3Cold&r fluids and never weather."
+				"PVC pipes lie flat on block faces, and a pump reaches twice as far through them, so they suit long runs. They take only &3Cold&r fluids and never weather."
 			]
 			id: "3F805F9CA871A2D4"
 			rewards: [ ]
@@ -187,18 +185,16 @@
 			]
 			title: "PVC Pipes"
 			x: 1.75d
-			y: 5.25d
+			y: 3.5d
 		}
 		{
 			dependencies: [
 				"3F805F9CA871A2D4"
 			]
 			description: [
-				"Cracking ethylene dichloride gives off hydrogen chloride. An Electrolyser splits it back into chlorine and hydrogen, or stir it into water for hydrochloric acid."
+				"Cracking ethylene dichloride gives off hydrogen chloride. Stir it into water for hydrochloric acid, or split it back into chlorine and hydrogen with an Electrolyser."
 				""
-				"Poured out, the acid strips rust and patina back to bare metal, though waxed metal is sealed against it. A Spout of it cleans weathered parts riding a belt."
-				""
-				"Let loose, hydrogen chloride hangs as a mist that rusts the metal under it."
+				"Poured out, the acid strips rust and patina back to bare metal, though wax seals metal against it. Let loose, hydrogen chloride hangs as a mist that rusts the metal under it."
 			]
 			id: "11220AE969A46307"
 			rewards: [ ]
@@ -212,16 +208,18 @@
 			]
 			title: "Hydrochloric Acid"
 			x: 3.5d
-			y: 5.25d
+			y: 3.5d
 		}
 		{
 			dependencies: [
 				"211EDAB3AE1ED6F2"
 			]
 			description: [
-				"A Pressurizer over &6Hot&r heat squeezes water into pressurised steam, and that's all a boiler of steel tanks runs on: no water, no fire. It needs only half the tanks for each level, too."
+				"A Pressurizer over &6Hot&r heat squeezes water into pressurised steam, and that's all a boiler of steel tanks runs on: no water, no fire, and only half the tanks for each level."
 				""
 				"Steam its engines don't use builds pressure. Give it a whistle to vent, or it bursts."
+				""
+				"&7Ponder: the steel steam engine.&r"
 			]
 			id: "1B0187F98E1ACA62"
 			rewards: [ ]
@@ -235,20 +233,18 @@
 			]
 			title: "Pressurised Steam"
 			x: 0.0d
-			y: 5.25d
+			y: 3.5d
 		}
 		{
 			dependencies: [
 				"211EDAB3AE1ED6F2"
 			]
 			description: [
-				"Run a Pressurizer backwards and it pulls a vacuum, its needle dropping below zero, sealing whatever lies in its vessel over a &6Hot&r fire. Power Grid's light bulbs and vacuum tubes are made this way now, not by hand."
+				"Run a Pressurizer backwards and it pulls a vacuum, sealing whatever lies in its vessel over a &6Hot&r fire. Power Grid's light bulbs and vacuum tubes are made this way now, not by hand."
 				""
 				"Deeper vacuums need more speed: bulbs seal from 128 RPM, tubes from 256, and the cathode ray tube needs 512."
 				""
-				"A few are filled with a gas piped into the vessel: hydrogen, or later neon and argon from liquid air."
-				""
-				"&7JEI: the Vacuum Sealing tab.&r"
+				"&7JEI: the Vacuum Sealing tab. Ponder: the Pressurizer.&r"
 			]
 			id: "57EB3C92DD68A1E7"
 			rewards: [ ]
@@ -262,7 +258,7 @@
 			]
 			title: "Vacuum Sealing"
 			x: -1.75d
-			y: 3.5d
+			y: 1.75d
 		}
 	]
 	subtitle: [

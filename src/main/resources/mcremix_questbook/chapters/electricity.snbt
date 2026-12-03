@@ -6,7 +6,7 @@
 	icon: "mcremix:electrolyser"
 	id: "6E20C1F41CA459A1"
 	images: [ ]
-	order_index: 6
+	order_index: 5
 	quest_links: [ ]
 	quests: [
 		{
@@ -17,7 +17,7 @@
 			description: [
 				"Power Grid adds real circuits: generators, wire, transformers and devices that care about volts and amps. Its own Ponder scenes explain its parts better than this book could."
 				""
-				"Here its parts are made as real ones are. Wire is drawn from an ingot on a Coil Winder, resistors are carbon, magnets are steel and insulators are glass. Its boards and switches take Bakelite, and the boards are etched in ferric chloride."
+				"Here its parts are made as real ones are: wire drawn on a Coil Winder, carbon resistors, steel magnets, glass insulators, and Bakelite boards etched in ferric chloride."
 				""
 				"&7JEI: the Coiling tab. Ponder: the Coil Winder.&r"
 			]
@@ -43,13 +43,11 @@
 		{
 			dependencies: [
 				"79D3C636DD73D69C"
-				"6D7CDDADA949BC04"
+				"4C34D16860176D81"
 				"417852A32B92B847"
 			]
 			description: [
-				"Power Grid's resistors, relays, gauges, meters, diodes and transistors are soldered together. Two parts tin to one of lead, melted together, make solder: a campfire under the crucible is enough."
-				""
-				"Cast it into bars and draw them into wire on the Coil Winder."
+				"Power Grid's finer parts are soldered together. Two parts tin to one of lead, melted together, make solder: a campfire under the crucible is enough. Cast it into bars and draw them into wire on the Coil Winder."
 			]
 			id: "698AF0BD57A22B9D"
 			rewards: [ ]
@@ -70,9 +68,9 @@
 				"79D3C636DD73D69C"
 			]
 			description: [
-				"Power Grid's coils come off the Coil Winder too: copper wire into a Copper Coil, iron wire round a brick into a Resistive Coil. The faster it turns, the faster it winds. Once you have aluminium, it rolls capacitors as well."
+				"Power Grid's coils come off the Coil Winder: copper wire into a Copper Coil, iron wire round a brick into a Resistive Coil. The faster it turns, the faster it winds."
 				""
-				"It comes in andesite and every metal from copper to titanium, each held to its metal's top speed."
+				"&7Ponder: the Coil Winder.&r"
 			]
 			id: "6AEF9F7DC91405D5"
 			rewards: [ ]
@@ -91,12 +89,10 @@
 		{
 			dependencies: [
 				"6AEF9F7DC91405D5"
-				"36D4E952BA3CE9EC"
+				"2468E92E3AA7A9B7"
 			]
 			description: [
-				"Power Grid's generator is copper coils strung on shafts round rotors and a commutator, and it has to be excited before it gives anything."
-				""
-				"Its rotor and commutator come together on Mechanical Crafters, which come only in brass."
+				"Power Grid's generator is copper coils strung on shafts round rotors and a commutator, and it has to be excited before it gives anything. Its rotor and commutator come together on Mechanical Crafters."
 				""
 				"&7Ponder: the generator parts show how to build and start one.&r"
 			]
@@ -124,9 +120,7 @@
 				"319C7C5E0FF2477D"
 			]
 			description: [
-				"A generator gives one voltage and every device wants another. A transformer steps it up or down."
-				""
-				"Your next two devices pull opposite ways: the Electrolyser wants a few volts, the Spark Plug about a thousand."
+				"A generator gives one voltage and every device wants another. A transformer steps it up or down: the Electrolyser wants a few volts, the Spark Plug about a thousand."
 			]
 			id: "4B4A1C9CC8E643DD"
 			rewards: [ ]
@@ -148,11 +142,11 @@
 				"670869AA09CABEE6"
 			]
 			description: [
-				"An Electrolyser goes on the side of a basin or vat and splits what's inside. Fit a Carbon Electrode as its anode (+) first, then its cathode."
+				"An Electrolyser goes on the side of a basin or vat and splits what's inside, through two Carbon Electrodes: the anode (+) first, then the cathode."
 				""
-				"It behaves like a real cell. Below about 4 V almost nothing flows; past that the current shoots up, so a generator wired straight across will cook it. Step the voltage down or wire several in series. Wired backwards, nothing flows."
+				"Like a real cell, it passes almost nothing below about 4 V and far too much well above, so step the voltage down or wire several in series. The anode burns away as it works."
 				""
-				"The anode burns away with the power through it, so driving it gently costs less carbon per batch."
+				"Michael Faraday named the anode and cathode, in 1834."
 				""
 				"&7Ponder: the Electrolyser. JEI: the Electrolysis tab.&r"
 			]
@@ -216,9 +210,9 @@
 				"764E14D4DF0D32B5"
 			]
 			description: [
-				"Split salt water for chlorine, hydrogen and caustic soda. On a basin the gases escape, and chlorine rolls out as a low yellow-green cloud that hurts anything breathing and kills the plants under it. A vat keeps both gases, ready to pipe away."
+				"Split salt water for chlorine, hydrogen and caustic soda. On a basin the gases escape, and loose chlorine rolls out as a low yellow-green cloud that hurts anything breathing and kills the plants under it. A vat keeps both gases, ready to pipe away."
 				""
-				"Iron stirred with chlorine and water in a vat makes ferric chloride, which etches Power Grid's circuit boards."
+				"Iron stirred with chlorine and water in a vat makes ferric chloride, the etchant hobbyists still use on circuit boards."
 			]
 			id: "5EEDEEC2867C3143"
 			rewards: [ ]
@@ -239,7 +233,9 @@
 				"4B4A1C9CC8E643DD"
 			]
 			description: [
-				"A Spark Plug screws into a Furnace's or Steel Furnace's side or back. It sparks only from about 900 V, so step up with a transformer. While it sparks it lights any fuel there to catch, and a switch or relay in its circuit decides when. No more running round with flint and steel."
+				"A Spark Plug screws into a Furnace's or Steel Furnace's side or back and, from about 900 V, sparks its fuel alight. A switch or relay in its circuit decides when."
+				""
+				"&7Ponder: the Spark Plug.&r"
 			]
 			id: "53D6AD1F23844450"
 			optional: true
@@ -277,7 +273,63 @@
 				}
 			]
 			title: "Electric Heat"
-			x: 0.0d
+			x: 1.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"07AC5A965A84976D"
+				"417852A32B92B847"
+			]
+			description: [
+				"Lead plates pasted with litharge in sulfuric acid hold twice what Power Grid's Battery does, at any heat. It comes empty. Gaston Planté built the first in 1859, and cars still start on them."
+				""
+				"Charged past full, it gasses acid fog that stings and rusts whatever's near. A Threshold Switch on it can stop the generator through a clutch."
+				""
+				"&7Goggles show its charge, and when it's gassing.&r"
+			]
+			id: "6FDB9F23EFB953F8"
+			optional: true
+			rewards: [ ]
+			subtitle: "Twice a Battery, and it gasses"
+			tasks: [
+				{
+					id: "7FC7DD22805BBD07"
+					item: "mcremix:lead_acid_battery"
+					type: "item"
+				}
+			]
+			title: "Lead-Acid Battery"
+			x: 7.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"37850B33140A98BF"
+				"0F1BA0A8623F6A0C"
+				"008AD6AA8A865A86"
+				"5AF40633E36AE46C"
+			]
+			description: [
+				"Molten sodium in a beta-alumina tube, molten sulfur round it, sealed in steel. It holds four times what Power Grid's Battery does and comes full, but works only with &eWarm&r heat or hotter under every block of its bottom."
+				""
+				"Real ones run at about 300 °C, backing up power grids."
+				""
+				"&7Ponder: the Sodium-Sulfur Battery.&r"
+			]
+			id: "057D7C81438651F5"
+			optional: true
+			rewards: [ ]
+			subtitle: "Four Batteries in one, kept hot"
+			tasks: [
+				{
+					id: "0644CD72192BCD9F"
+					item: "mcremix:sodium_sulfur_battery"
+					type: "item"
+				}
+			]
+			title: "Sodium-Sulfur Battery"
+			x: 8.75d
 			y: -1.75d
 		}
 	]

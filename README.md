@@ -632,10 +632,11 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 167 quests in 19 chapters, from the first fire to the moon, with
-the ruins and the decor blocks as side roads. Each quest names a goal, an item in hand or a block seen working, and
-explains why it matters and the rule behind it, pointing to JEI and Ponder for the rest. It never gives a layout or a
-recipe, so how each step is built is yours to work out. Quests give no rewards, and every quest shows from the start,
+time it starts, unless a book is already there: 168 quests in 14 chapters, from the first fire to the moon, with
+Turning, Heat and Cooling a chapter of tips that open as they become useful. Each quest names a goal, an item in hand
+or a block seen working, and explains why it matters and the rule behind it in a line or two, pointing to JEI and
+Ponder for the rest; some end on the real thing behind them. It never gives a layout or a recipe, so how each step is
+built is yours to work out. Quests give no rewards, and every quest shows from the start,
 locked until the ones before it are done. A later version of the mod updates the book only while nobody has changed it
 (it keeps a note of what it wrote in `mcremix_book.txt` there); a changed book, or one a modpack brought, is left
 alone. Delete the folder to get the mod's book back; quest progress is kept.

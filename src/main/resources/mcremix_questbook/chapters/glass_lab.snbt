@@ -6,7 +6,7 @@
 	icon: "mcremix:round_flask"
 	id: "7511BD78FBEEFB44"
 	images: [ ]
-	order_index: 5
+	order_index: 4
 	quest_links: [ ]
 	quests: [
 		{
@@ -15,9 +15,11 @@
 				"4718C7B7C98B7081"
 			]
 			description: [
-				"Coking coal gives off coal tar, and charring logs wood spirit, into a tank in the Furnace. Pipe either off from any side, or bucket it out. The tank holds a bucket of one; overflow, or the other one, burns off at the chimney."
+				"Coking coal gives off coal tar, and charring logs wood spirit, into a tank in the Furnace. Pump either off from any side, or bucket it out."
 				""
-				"Remember that black goo? Almost every chemical in this book starts with coal tar."
+				"Remember that black goo? Almost every chemical in this book starts with coal tar. Gas works used to throw it away, until chemists found dyes and medicines in it."
+				""
+				"&7Ponder: coal tar.&r"
 			]
 			id: "670861ACF270D86D"
 			rewards: [ ]
@@ -39,7 +41,7 @@
 				"4718C7B7C98B7081"
 			]
 			description: [
-				"Charring logs gives off a little wood spirit per log: acetone, methanol and vinegar in one, waiting to be split."
+				"Charring logs gives off a little wood spirit per log: acetone, methanol and vinegar in one, waiting to be split. That's why methanol is still called wood alcohol."
 			]
 			id: "227161A851D43479"
 			rewards: [ ]
@@ -63,11 +65,13 @@
 			description: [
 				"Lab glass is eight pieces, clamped in lab benches or standing alone. Each takes heat from what's under it, like a basin, up to &6Hot&r. Give it &cSearing&r and it cracks."
 				""
-				"Hot glass also cracks in rain or beside water, so give your lab a roof. Cracked glass hisses, then shatters five seconds later, spilling everything. Mining glass without Silk Touch shatters it too, so lift it with an empty hand instead."
+				"Hot glass cracks in rain or beside water too, so give your lab a roof. Lift pieces with an empty hand: mined, glass shatters."
+				""
+				"&7Ponder: the lab bench.&r"
 			]
 			id: "674C069C050D3746"
 			rewards: [ ]
-			subtitle: "Glassware on retort stands"
+			subtitle: "Glassware on lab benches"
 			tasks: [
 				{
 					id: "061F41B748F4E622"
@@ -84,9 +88,9 @@
 				"674C069C050D3746"
 			]
 			description: [
-				"A still is a round flask over heat, a still head with a thermometer, a coil condenser on its arm and a cow receiver under the drip, with glass column pieces between flask and head when a mixture needs them."
+				"A still is a round flask over heat, a still head, a coil condenser on its arm with water running through, and a cow receiver under the drip, with glass column pieces between flask and head when cuts boil close together."
 				""
-				"A bucket comes over cut by cut, lightest first, each into its own flask, and the leftovers stay behind. The condenser needs water running through it, and cuts that boil close together need column pieces to come over at full pace."
+				"A bucket comes over cut by cut, lightest first, each into its own flask. The cow receiver is named for its udder."
 				""
 				"&7JEI: the Distilling tab. Ponder: the still head.&r"
 			]
@@ -167,11 +171,9 @@
 				"0066D6427AE070DE"
 			]
 			description: [
-				"Buckets only lift whole buckets, so a 300 mB cut of methanol is stuck where it fell. A flask carries any amount of one liquid, up to a bucket: take the cut out of the cow receiver, then pour it wherever it's needed."
+				"Buckets only lift whole buckets. A flask carries any amount of one liquid, up to a bucket: take a cut out of the cow receiver and pour it wherever it's needed."
 				""
-				"Lab glass lifted with an empty hand keeps what's inside, mid-batch and all, and carries on where you set it down."
-				""
-				"An empty flask scoops up a liquid like a bucket, and clicked onto a lab bench it stands there with the rest of the glass."
+				"&7Ponder: the flask.&r"
 			]
 			id: "43CF2295D20781AA"
 			optional: true
@@ -193,9 +195,7 @@
 				"3120A738668C125F"
 			]
 			description: [
-				"Sugar in water ferments into wash by itself: in a cool basin with nothing working it, a batch at a time, or in a vat, a batch for every bucket it holds. Distil the wash at &eWarm&r for ethanol."
-				""
-				"Ethanol fuels the Steel Furnace and starts you on ethylene."
+				"Sugar in water ferments into wash by itself, in a cool basin with nothing working it or in a vat. Distil the wash at &eWarm&r for ethanol, which fuels the Steel Furnace and leads to ethylene."
 				""
 				"&7JEI: the Fermenting tab.&r"
 			]
@@ -220,7 +220,7 @@
 			description: [
 				"The hot tube handles catalyst jobs up to &6Hot&r. Run methanol over copper mesh in it and out comes formaldehyde."
 				""
-				"&7JEI: the Steel Furnace tab lists the hot tube's jobs too.&r"
+				"&7JEI: the Steel Furnace tab lists the hot tube's jobs too. Ponder: the hot tube.&r"
 			]
 			id: "5A80D4145EDA62A2"
 			rewards: [ ]
@@ -242,9 +242,9 @@
 				"3AC9A7994C4F9DC0"
 			]
 			description: [
-				"Limestone or chalk fired at &cSearing&r burns to quicklime, giving off carbon dioxide. Wash it into slaked lime, then mix that with soda ash and water for caustic soda and chalk."
+				"Limestone or chalk fired at &cSearing&r burns to quicklime. Wash it into slaked lime, then mix that with soda ash and water for caustic soda. Soda ash comes from kelp, fired to ash and washed."
 				""
-				"Soda ash comes from kelp: fire it to ash and wash that. Later, splitting salt water makes caustic soda by the bucket."
+				"In the 1700s, Scottish islanders burned kelp by the ton for soda ash, for glass and soap."
 			]
 			id: "2F5032893F65C980"
 			rewards: [ ]
@@ -266,9 +266,9 @@
 				"3AC9A7994C4F9DC0"
 			]
 			description: [
-				"Stand tanks on a full layer of Create's andesite scaffolding and they form a vat, up to three wide and five high. It's closed, so it keeps the gases a basin would lose, and it holds up to four fluids at once in layers."
+				"Stand tanks on a full layer of Create's andesite scaffolding and they form a vat. It's closed, so it keeps the gases a basin would lose, and it holds up to four fluids at once in layers."
 				""
-				"Left alone it settles and ferments. A mixer used on its side stirs it, but only one of the vat's own metal: copper for Create's copper tanks. Create's own mixer won't fit."
+				"Left alone it settles and ferments. A mixer of the vat's own metal on its side stirs it: copper for Create's copper tanks."
 				""
 				"&7JEI: the Vat Mixing tab. Ponder: the copper mixer.&r"
 			]
@@ -298,9 +298,9 @@
 				"764E14D4DF0D32B5"
 			]
 			description: [
-				"Carbolic oil settles in a settling flask into naphthalene and strained oil. Shake the strained oil with caustic soda in a separating funnel for sodium phenolate under a layer of creosote."
+				"Carbolic oil settles into naphthalene and strained oil. Shaken with caustic soda, the strained oil gives sodium phenolate, and carbon dioxide stirred into that in a vat gives phenol. The carbon dioxide comes off fermenting and burning lime, by pipe only."
 				""
-				"Stir sodium phenolate with carbon dioxide in a vat for phenol and soda ash. Carbon dioxide comes off fermenting and burning lime, and travels by pipe only: there's no bucket of it."
+				"As carbolic acid, phenol was the first surgical antiseptic: Joseph Lister's, from 1865."
 			]
 			id: "4C4C483FDFE2E0E1"
 			rewards: [ ]
@@ -322,15 +322,15 @@
 				"5A80D4145EDA62A2"
 			]
 			description: [
-				"Press phenol and formaldehyde together in a heated basin and they set into Bakelite, the first plastic. It's an ingredient, never a material for parts."
+				"Press phenol and formaldehyde together in a heated basin and they set into Bakelite. It's an ingredient, never a material for parts. With steel, it unlocks Create: Power Grid."
 				""
-				"With steel, it unlocks Create: Power Grid."
+				"Leo Baekeland made it in 1907, and soon it was in everything from telephones to radios."
 			]
 			id: "29CC8F5AB0429C0C"
 			rewards: [ ]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "The first plastic"
+			subtitle: "The first synthetic plastic"
 			tasks: [
 				{
 					id: "45F90097D54A7106"

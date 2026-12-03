@@ -6,7 +6,7 @@
 	icon: "mcremix:crude_oil_bucket"
 	id: "57EFAED641A3365B"
 	images: [ ]
-	order_index: 12
+	order_index: 10
 	quest_links: [ ]
 	quests: [
 		{
@@ -17,6 +17,10 @@
 				"Crude oil hides in sealed pockets deep underground, between y -40 and -16, under every biome. A skin of stone keeps them off caves and water, so the only way to find one is to dig."
 				""
 				"Spilt crude creeps out slowly, clings like cobweb and burns."
+				""
+				"Edwin Drake's famous well of 1859 struck oil just 21 metres down."
+				""
+				"&7Ponder: crude oil.&r"
 			]
 			id: "19CD54A7B8257823"
 			rewards: [ ]
@@ -83,9 +87,9 @@
 				"695A658C30C5B030"
 			]
 			description: [
-				"The diesel engine is one block built round a steel flywheel. Crank it briskly for two seconds and it catches, running on diesel or, weaker, kerosene, and turning the way it was cranked."
+				"The diesel engine is one block built round a steel flywheel. Crank it briskly for two seconds and it catches, running on diesel or, weaker, kerosene. Run it dry or overload it and it stalls: back to the crank."
 				""
-				"Run it dry or overload it and it stalls. Back to the crank."
+				"At the 1900 Paris World's Fair, a diesel ran on peanut oil."
 				""
 				"&7JEI: the Diesel Engine tab. Ponder: the diesel engine.&r"
 			]
@@ -113,6 +117,8 @@
 			]
 			description: [
 				"Naphtha and pressurised steam crack in a Steel Furnace at &cSearing&r into ethylene and fuel gas, and fuel gas burns &bBlazing&r. A little butadiene comes off too, for synthetic rubber."
+				""
+				"&7Ponder: naphtha.&r"
 			]
 			icon: "mcremix:naphtha_bucket"
 			id: "0DC65B29A0E81B0B"
@@ -127,7 +133,7 @@
 				}
 			]
 			title: "Cracking Naphtha"
-			x: 3.5d
+			x: 0.0d
 			y: -1.75d
 		}
 		{
@@ -139,7 +145,7 @@
 			description: [
 				"Lay alumina in a Steel Furnace's chamber and naphtha reforms at &6Hot&r into gasoline, giving off hydrogen. No steam needed. A hot tube does it too, a little at a time."
 				""
-				"&7Ponder: the Steel Furnace, naphtha or gasoline.&r"
+				"&7Ponder: naphtha or gasoline.&r"
 			]
 			id: "68E9C213795BDD64"
 			rewards: [ ]
@@ -152,7 +158,7 @@
 				}
 			]
 			title: "Reforming Naphtha"
-			x: 5.25d
+			x: 3.5d
 			y: -1.75d
 		}
 		{
@@ -160,9 +166,9 @@
 				"68E9C213795BDD64"
 			]
 			description: [
-				"A V6 with its pistons out in the open: twice the diesel's speed at half its strength. A redstone signal starts it and keeps it going; cut the signal and it stops."
+				"A V6 with its pistons out in the open: twice the diesel's speed at half its strength. A redstone signal starts it and keeps it going, and if it stalls with the signal on, it tries again by itself."
 				""
-				"Stall it with the signal on and it tries again by itself. No crank, no sore arm."
+				"Lancia put the first V6 in a production car, the Aurelia, in 1950."
 				""
 				"&7JEI: the Gasoline Engine tab. Ponder: the gasoline engine.&r"
 			]
@@ -178,7 +184,7 @@
 			]
 			title: "The Gasoline Engine"
 			x: 5.25d
-			y: 0.0d
+			y: -1.75d
 		}
 		{
 			dependencies: [
@@ -186,6 +192,8 @@
 			]
 			description: [
 				"Heavy oil settles into paraffin wax and fuel oil. Wax waxes anything honeycomb does, so the bees can take a break, and it makes candles."
+				""
+				"Paraffin is Latin for 'little affinity': it hardly reacts with anything."
 			]
 			id: "1C5F8BD2CFAE28F0"
 			optional: true
@@ -223,6 +231,32 @@
 			title: "Petroleum Coke"
 			x: 1.75d
 			y: 1.75d
+		}
+		{
+			dependencies: [
+				"695A658C30C5B030"
+				"109BD4CCCD1F5D59"
+			]
+			description: [
+				"Sour gas is fuel gas carrying hydrogen sulfide, which poisons and flashes. Clean it and the sulfur comes out as a bonus: pipe the gas through a vat of red mud, then air the foul mud in an open basin. At scale, wash it with soda ash and burn the hydrogen sulfide over alumina in a Steel Furnace into molten sulfur."
+				""
+				"That last trick is the Claus process, from 1883, still how refineries get their sulfur. Or dig for it: native sulfur crusts the rock round lava deep underground."
+				""
+				"&7Ponder: sulfur. JEI: the Airing tab.&r"
+			]
+			id: "37850B33140A98BF"
+			rewards: [ ]
+			subtitle: "Cleaned out of sour gas"
+			tasks: [
+				{
+					id: "60A3CAA926593711"
+					item: "mcremix:sulfur"
+					type: "item"
+				}
+			]
+			title: "Sulfur"
+			x: 1.75d
+			y: -1.75d
 		}
 	]
 	subtitle: [
