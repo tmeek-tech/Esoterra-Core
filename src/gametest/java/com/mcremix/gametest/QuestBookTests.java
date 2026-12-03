@@ -63,7 +63,8 @@ public class QuestBookTests {
 	/**
 	 * Every item a quest asks for or shows exists, every block state a quest looks for parses against its block, every
 	 * block tag it looks for has blocks in it, every stat it counts is one the game keeps (the off-roader's distance),
-	 * the structure tag the ruins quest wants exists, every dimension a quest sends you to is in the game (the moon's),
+	 * any structure tag a quest wants has structures in it (none since the ruins chapter went, 0.94.0), every dimension a
+ * quest sends you to is in the game (the moon's),
 	 * and every quest a quest waits on is in the book.
 	 */
 	@GameTest(template = GT.PLATFORM)

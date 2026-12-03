@@ -6,7 +6,7 @@
 	icon: "mcremix:steel_column_section"
 	id: "250B7BEF978DAF9D"
 	images: [ ]
-	order_index: 11
+	order_index: 9
 	quest_links: [ ]
 	quests: [
 		{
@@ -15,9 +15,9 @@
 				"77A54992179DB0AA"
 			]
 			description: [
-				"Steel Column Sections join like Create's tanks, up to three across and sixteen high, each block layer a section. Heat under the column boils its feed: each block under it at the mixture's heat adds more, and hotter adds more again."
+				"Steel Column Sections join like Create's tanks, up to three across and sixteen high, each layer a section. Heat under the column boils the feed in its bottom section, and each cut condenses in its own section above, in boiling order."
 				""
-				"Feed goes in at the bottom, the residue stays there, and each cut condenses in its own section above, in boiling order."
+				"Every oil refinery runs on columns like this one."
 				""
 				"&7Ponder: the column section.&r"
 			]
@@ -63,7 +63,7 @@
 			description: [
 				"A pipe on a section's side draws that section's cut. Leave one undrawn and it fills its section and stalls the whole column."
 				""
-				"Each mixture needs a section for every cut, with empty sections between close ones. Cuts a short column has no room for escape over the top."
+				"Each mixture needs a section for every cut, with empty sections between close ones. Goggles say how much taller to build."
 				""
 				"&7JEI: the Distilling tab gives the sections each mixture needs.&r"
 			]
@@ -87,7 +87,9 @@
 				"7B195200D9D3485B"
 			]
 			description: [
-				"Pipe some of the top cut back into the top section and it stands in for the empty sections close cuts need, at the cost of pace. It makes no room for a cut the column is simply too short for."
+				"Pipe some of the top cut back into the top section and it stands in for the empty sections close cuts need, at the cost of pace."
+				""
+				"&7Ponder: the column section.&r"
 			]
 			icon: "create:mechanical_pump"
 			id: "57C79F579F0F6029"
@@ -110,11 +112,11 @@
 				"7B195200D9D3485B"
 			]
 			description: [
-				"Cuts leave as hot as their section. Carbolic oil, creosote and vinegar come out too hot for any PVC pipe, and pitch is always kept warm. A Steel Condenser anywhere but beside a column cools hot cuts inline."
+				"Cuts leave as hot as their section: carbolic oil, creosote and vinegar come out too hot for PVC, and pitch is always warm. A Steel Condenser away from a column cools hot cuts inline."
 				""
 				"Whatever escapes over the top hangs low as solvent vapour and flashes into flame at anything &eWarm&r or hotter. Mind your furnaces."
 				""
-				"&7JEI: the Cooling Hot Cuts tab.&r"
+				"&7JEI: the Cooling Hot Cuts tab. Ponder: the steel condenser.&r"
 			]
 			id: "05AB9648C2B564F3"
 			optional: true
