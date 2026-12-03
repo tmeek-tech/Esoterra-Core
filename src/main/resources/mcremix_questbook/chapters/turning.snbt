@@ -169,6 +169,7 @@
 		{
 			dependencies: [
 				"3296CE900D1C9370"
+				"60DCCA3E81D9F97D"
 			]
 			description: [
 				"Copper supports spin to 256 RPM, twice andesite, but copper shafts and cogs only carry light loads. It's your early road to full speed."
@@ -222,18 +223,16 @@
 			dependencies: [
 				"2D5A296BEAA4D578"
 				"5CF0F2FE999D2187"
-				"3AC9A7994C4F9DC0"
+				"60DCCA3E81D9F97D"
 			]
 			description: [
-				"A basin on a Furnace is heated by the fuel burning inside. &cSearing&r heats it like a fed Blaze Burner, enough for brass; &eWarm&r or &6Hot&r only warms it. Heat from under the Furnace passes up as it is, so a soul campfire beneath only warms the basin."
+				"Brass is alloyed in a crucible, not a mixer: melt copper and zinc in one, &cSearing&r, and pour the brass. Zinc comes from sphalerite: roast it &6Hot&r into zinc calcine, which melts &cSearing&r."
 				""
-				"Zinc comes from sphalerite: roast it &6Hot&r into zinc calcine, then fire that &cSearing&r."
-				""
-				"Superheated recipes still want a Blaze Burner on Blaze Cake, later Power Grid's basin heater run hot enough, or a Steel Furnace burning &bBlazing&r."
+				"A basin on a Furnace is heated by the fuel burning inside: &cSearing&r heats it like a fed Blaze Burner, &eWarm&r or &6Hot&r only warms it. Superheated recipes want a Blaze Burner on Blaze Cake, later Power Grid's basin heater run hot enough, or a Steel Furnace burning &bBlazing&r."
 			]
 			id: "36D4E952BA3CE9EC"
 			rewards: [ ]
-			subtitle: "A heated basin, no blazes needed"
+			subtitle: "Copper and zinc, melted together"
 			tasks: [
 				{
 					id: "502A8E24B52D373D"

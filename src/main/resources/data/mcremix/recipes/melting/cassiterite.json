@@ -1,0 +1,11 @@
+{
+  "type": "mcremix:melting",
+  "ingredient": {
+    "item": "mcremix:cassiterite"
+  },
+  "result": {
+    "fluid": "mcremix:molten_tin",
+    "amount": 90
+  },
+  "heat": "hot"
+}

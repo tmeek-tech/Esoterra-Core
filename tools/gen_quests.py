@@ -169,21 +169,21 @@ c.q('charcoal', 3, 0, 'Warm: Charcoal', 'One scale for every fire', [
 	"into bricks and terracotta. A Furnace on a campfire stays {Warm} forever, for free.",
 	"@JEI: the Furnace tab gives each firing's heat, and the Furnace Heat tab shows what burns how hot.",
 ], [item('minecraft:charcoal')], deps=['furnace'])
-c.q('hot', 4, 0, 'Hot: Glass and Copper', 'Charcoal and coal burn Hot', [
-	"Charcoal and coal burn {Hot}, as does fire or lava under the Furnace: enough for glass and smooth stone, and "
-	"to fire green malachite, native copper and gold quartz into metal. Iron and ancient debris want hotter fires.",
-	"Brassy chalcopyrite roasts {Hot} into copper matte, then wants {Searing}. Roasting fumes sulfur dioxide, and "
-	"what the Furnace can't hold sinks round it, choking. Roast outdoors, or pipe it off.",
-	"Copper is your first real metal, for Create's parts and the first tier of your own.",
-], [item('minecraft:glass'), item('minecraft:copper_ingot')], deps=['charcoal', 'light'])
+c.q('hot', 4, 0, 'Hot: Glass and Roasting', 'Charcoal and coal burn Hot', [
+	"Charcoal and coal burn {Hot}, as does fire or lava under the Furnace: enough for glass, smooth stone and "
+	"bronze. Iron and ancient debris want hotter fires.",
+	"No ore fires into an ingot any more: metal melts in a crucible and is poured. Brassy chalcopyrite roasts {Hot} "
+	"into copper matte first, fuming sulfur dioxide, and what the Furnace can't hold sinks round it, choking. Roast "
+	"outdoors, or pipe it off.",
+], [item('minecraft:glass')], deps=['charcoal', 'light'])
 c.q('tin_lead', 4, 1, 'Tin and Lead', 'Soft metals from heavy ores', [
-	"Cassiterite fires {Hot} straight into tin. Galena roasts into litharge first, fuming like chalcopyrite, and "
-	"the litharge fires into lead.",
+	"Cassiterite melts {Hot} in a crucible into tin. Galena roasts {Hot} into litharge first, fuming like "
+	"chalcopyrite, and the litharge melts {Hot} into lead.",
 	"Neither does much alone: tin hardens copper into bronze, and with lead makes solder.",
-], [item('mcremix:tin_ingot'), item('mcremix:lead_ingot')], deps=['hot'])
+], [item('mcremix:tin_ingot'), item('mcremix:lead_ingot')], deps=['hot', 'molten_metal:pour'])
 c.q('bronze', 5, 1, 'Bronze', 'The first alloy, before iron', [
 	"Three copper to one tin, packed in clay as a bronze mix and fired {Hot}, come out as four bronze ingots: the "
-	"tin melts and soaks into the copper. Create's heated mixer and the crucible alloy them too.",
+	"tin melts and soaks into the copper. The crucible alloys them too.",
 	"Bronze tools last three times as long as flint, and there's a sword. Gold quartz and diamonds still want "
 	"iron.",
 ], [item('mcremix:bronze_pickaxe')], deps=['tin_lead'], icon='mcremix:bronze_ingot')
@@ -195,8 +195,8 @@ c.q('coke', 5, 0, 'Coal Coke', 'Coal baked hotter', [
 c.q('searing', 6, 0, 'Searing', 'The heat iron needs', [
 	"Get a Furnace to {Searing}: Coal Coke or blaze rods in the firebox, or soul fire, a soul campfire or a fed "
 	"Blaze Burner underneath.",
-	"{Searing} is where iron, steel and brass begin. Goggles show a Furnace's exact heat, its fuel and what each "
-	"slot is waiting for, and a comparator reads its heat.",
+	"{Searing} is where copper, iron, steel and brass begin. Goggles show a Furnace's exact heat, its fuel and what "
+	"each slot is waiting for, and a comparator reads its heat.",
 ], [look('mcremix:kiln[heat=3]', 'Look at a Searing Furnace', 'mcremix:coal_coke')], deps=['coke'], **MILESTONE)
 
 # ---------------------------------------------------------------- 2. Turning
@@ -247,7 +247,7 @@ c.q('copper', 3, 0, 'Copper Parts', 'Full speed, light duty', [
 	"Copper weathers within a day, anywhere, and each stage adds a little friction at its supports. Honeycomb "
 	"waxes it and an axe scrapes it, same as copper blocks.",
 	"Copper gearboxes, clutches, gearshifts and chain drives are built on Create's copper casing.",
-], [item('mcremix:copper_shaft')], deps=['limits'])
+], [item('mcremix:copper_shaft')], deps=['limits', 'molten_metal:pour'])
 c.q('weathering', 4, -1, 'Weathering', 'Fast, and never quite all the way', [
 	"Copper and iron weather fast, and each block stops at a stage of its own, weathered or fully weathered. "
 	"Within a day a build gets a lived-in patchwork instead of one flat green.",
@@ -255,14 +255,13 @@ c.q('weathering', 4, -1, 'Weathering', 'Fast, and never quite all the way', [
 	"so rust runs down a wall. Indoor machines stay clean.",
 	"Honeycomb seals a block as it is. Scrape it back a stage with an axe and it weathers back to the same stage.",
 ], [item('minecraft:honeycomb')], deps=['copper', 'bloom_iron:iron'], optional=True)
-c.q('brass', 4, 0, 'Brass', 'A heated basin, no blazes needed', [
-	"A basin on a Furnace is heated by the fuel burning inside. {Searing} heats it like a fed Blaze Burner, "
-	"enough for brass; {Warm} or {Hot} only warms it. Heat from under the Furnace passes up as it is, so a soul "
-	"campfire beneath only warms the basin.",
-	"Zinc comes from sphalerite: roast it {Hot} into zinc calcine, then fire that {Searing}.",
-	"Superheated recipes still want a Blaze Burner on Blaze Cake, later Power Grid's basin heater run hot "
-	"enough, or a Steel Furnace burning {Blazing}.",
-], [item('create:brass_ingot')], deps=['copper', 'hearth:searing', 'bloom_iron:press'])
+c.q('brass', 4, 0, 'Brass', 'Copper and zinc, melted together', [
+	"Brass is alloyed in a crucible, not a mixer: melt copper and zinc in one, {Searing}, and pour the brass. "
+	"Zinc comes from sphalerite: roast it {Hot} into zinc calcine, which melts {Searing}.",
+	"A basin on a Furnace is heated by the fuel burning inside: {Searing} heats it like a fed Blaze Burner, "
+	"{Warm} or {Hot} only warms it. Superheated recipes want a Blaze Burner on Blaze Cake, later Power Grid's "
+	"basin heater run hot enough, or a Steel Furnace burning {Blazing}.",
+], [item('create:brass_ingot')], deps=['copper', 'hearth:searing', 'molten_metal:pour'])
 c.q('brass_parts', 5, 0, 'Clockwork Brass', 'Delicate and fancy', [
 	"Brass parts are fine clockwork: polished, pretty and delicate. Their supports stop at 96 RPM and their "
 	"shafts carry little more than wood's. Brass already has some powerful machines, so its parts don't get to "
@@ -389,22 +388,27 @@ c.q('bessemer', 4, 1, 'The Bessemer Converter', 'Blow the carbon out', [
 c = Chapter('molten_metal', 'Molten Metal', 'Pipes, heat and the crucible', 'mcremix:crucible')
 c.q('crucible', 0, 0, 'The Crucible', 'Melting by the heat below', [
 	"Clay shaped like a pot and fired {Hot} becomes a crucible. It hangs on a shaft between two posts and melts "
-	"what goes in by the heat underneath: tin and lead at {Warm}, zinc and aluminium at {Hot}, copper, gold, brass "
-	"and bronze at {Searing}, and iron, steel and netherite only at {Blazing}, over a superheated Blaze Burner or, "
-	"later, Power Grid's basin heater past 1,200 °C.",
-	"Old tools and armour melt for half the metal that went into them. Copper and zinc together come out as "
-	"brass, copper and tin as bronze.",
+	"what goes in by the heat underneath, a lit Furnace as hot as it burns: tin and lead at {Warm}, zinc and "
+	"aluminium at {Hot}, copper, gold, brass and bronze at {Searing}, and iron, steel and netherite only at "
+	"{Blazing}, over a superheated Blaze Burner or, later, Power Grid's basin heater past 1,200 °C.",
+	"Ores melt too, some hotter than their metal. The Furnace fires no ore into an ingot now, so copper, tin, "
+	"lead, zinc and gold are all cast. Old tools and armour melt for half the metal that went into them, and "
+	"copper and zinc together come out as brass, copper and tin as bronze.",
 	"@JEI: the Melting and Alloying tabs.",
 ], [item('mcremix:crucible')], deps=['hearth:hot'])
-c.q('molds', 1, 0, 'Pouring', 'Tip it into sand', [
-	"Turn the crucible's shaft to tip it. It pours whatever rises over the lip onto what's in front: a Sand Mold "
-	"set down or on a depot or belt, a tank, another crucible, or the floor, where it spills and sets as rough "
-	"metal. Aim carefully.",
-	"A press in a basin rams sand round an ingot or block to make a mold. A full mold sets in two seconds and "
-	"the casting breaks out.",
+c.q('pour', 1, 0, 'Pouring', 'Tip it with a crank', [
+	"Turn a crucible's shaft and it tips, pouring whatever rises over the lip onto what's in front. A hand crank "
+	"does it, no iron needed. A full turn lays it on its side; turn back to stand it up.",
+	"On the ground, metal spills and sets as rough metal, and a pickaxe breaks it back into ingots and nuggets. "
+	"Messy, but it's copper and tin long before iron. Aim carefully.",
+], [item('create:hand_crank'), item('minecraft:copper_ingot')], deps=['crucible'])
+c.q('molds', 2, 0, 'Sand Molds', 'Tip it into sand', [
+	"A press in a basin rams sand round an ingot or block to make a mold. Set one down, or on a depot or belt, "
+	"under the lip: a full mold sets in two seconds and the casting breaks out clean.",
+	"A crucible also pours into a tank, a basin or another crucible.",
 	"@JEI: the Casting tab. Ponder: the crucible.",
-], [item('mcremix:sand_ingot_mold')], deps=['crucible', 'bloom_iron:press'])
-c.q('big', 2, 0, 'The Big Crucible', 'Twenty-seven as one', [
+], [item('mcremix:sand_ingot_mold')], deps=['pour', 'bloom_iron:press'])
+c.q('big', 3, 0, 'The Big Crucible', 'Twenty-seven as one', [
 	"Twenty-seven crucibles in a 3x3x3 cube join into one big crucible. Heat all nine columns and it melts and "
 	"pours nine times as fast. Tipping it takes real muscle.",
 ], [look('mcremix:crucible[formed=true]', 'Look at a big crucible', 'mcremix:crucible')], deps=['molds'],

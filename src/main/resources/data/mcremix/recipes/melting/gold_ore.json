@@ -1,0 +1,18 @@
+{
+  "type": "mcremix:melting",
+  "ingredient": [
+    {
+      "item": "minecraft:gold_ore"
+    },
+    {
+      "item": "minecraft:deepslate_gold_ore"
+    },
+    {
+      "item": "minecraft:nether_gold_ore"
+    }
+  ],
+  "result": {
+    "fluid": "mcremix:molten_gold",
+    "amount": 90
+  }
+}

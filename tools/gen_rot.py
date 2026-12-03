@@ -17,6 +17,10 @@ The blockstates and models are vanilla's own, pointed at the rotted textures.
 A rotted block leaves a stick about a third of the time (Taran's card), and itself with Silk Touch, as glass does. It is
 in none of the item tags recipes and furnaces read, so it makes no planks or tools; it is in the block tags that make
 fences join, villagers and zombies treat doors as wooden, and mushrooms grow on it in any light, as on podzol.
+
+0.91.0 (Taran: "Use the rotted wood blocks for shipwrecks, in strongholds, and in abandoned mineshafts"): those rot as
+they generate too (StructureRot), most of a shipwreck's wood, a good part of a mineshaft's, some of a stronghold's, by
+the structure tags mcremix:rots/most, rots/some and rots/little written here.
 """
 import math
 import os
@@ -466,15 +470,22 @@ def tags():
     D.add_tag('minecraft', 'blocks', 'mushroom_grow_block', m([n for k in WHOLE for n in blocks(k)]))
     for kind in ('blocks', 'items'):
         D.add_tag('mcremix', kind, 'rotted_wood', m(blocks()))
+    # 0.91.0 (Taran: "Use the rotted wood blocks for shipwrecks, in strongholds, and in abandoned mineshafts"): the
+    # structures whose wood rots as they generate (StructureRot), by how much of it: a pack can add its own to any
+    D.add_tag('mcremix', 'worldgen/structure', 'rots/most', ['#minecraft:shipwreck'])
+    D.add_tag('mcremix', 'worldgen/structure', 'rots/some', ['#minecraft:mineshaft'])
+    D.add_tag('mcremix', 'worldgen/structure', 'rots/little', ['minecraft:stronghold'])
 
 
 TAIL = ' Leaves a _stick_ now and then; _Silk Touch_ keeps it whole.'
+# since 0.91.0 shipwrecks, mineshafts and strongholds rot too, not only ruined villages
+FOUND = 'in _ruins_, _shipwrecks_, _mineshafts_ and _strongholds_'
 SUMMARIES = {
-    'log': 'Timber from a _ruined village_, gone soft with years of rain. _Mushrooms_ grow on it in any light.' + TAIL,
-    'planks': ('Floorboards from a _ruined village_, gone soft with years of rain. Fine to walk on, but _jump_ or '
-               '_drop_ onto them and they may give way.' + TAIL),
-    'fence': 'Timber from a _ruined village_, gone soft with years of rain.' + TAIL,
-    'door': 'From a _ruined village_: boards missing, iron rusted, and it still shuts.' + TAIL,
+    'log': f'Timber gone soft with years of damp, {FOUND}. _Mushrooms_ grow on it in any light.' + TAIL,
+    'planks': (f'Floorboards gone soft with years of damp, {FOUND}. Fine to walk on, but _jump_ or _drop_ onto them '
+               'and they may give way.' + TAIL),
+    'fence': f'Timber gone soft with years of damp, {FOUND}.' + TAIL,
+    'door': f'Boards missing, iron rusted, and it still shuts. Found {FOUND}.' + TAIL,
 }
 SUMMARIES.update({'wood': SUMMARIES['log'], 'stripped_log': SUMMARIES['log'], 'stripped_wood': SUMMARIES['log'],
                   'stairs': SUMMARIES['planks'], 'slab': SUMMARIES['planks'], 'fence_gate': SUMMARIES['fence'],

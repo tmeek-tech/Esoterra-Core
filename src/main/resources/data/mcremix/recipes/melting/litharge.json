@@ -1,0 +1,11 @@
+{
+  "type": "mcremix:melting",
+  "ingredient": {
+    "item": "mcremix:litharge"
+  },
+  "result": {
+    "fluid": "mcremix:molten_lead",
+    "amount": 90
+  },
+  "heat": "hot"
+}

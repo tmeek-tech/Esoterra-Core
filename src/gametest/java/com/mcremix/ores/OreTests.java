@@ -8,8 +8,11 @@ import java.util.Set;
 
 import com.mcremix.McRemix;
 import com.mcremix.compat.Leftovers;
+import com.mcremix.crucible.CrucibleRecipes;
+import com.mcremix.crucible.MeltingRecipe;
 import com.mcremix.flint.FlintTools;
 import com.mcremix.fluids.Chemical;
+import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.gametest.GT;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnProcessing;
@@ -305,6 +308,59 @@ public class OreTests {
 				}
 		}
 		h.assertTrue(clipped > 0, "some pipes, seams or lenses should reach higher than they are drawn");
+		h.succeed();
+	}
+
+	/**
+	 * Coal seams fray (0.91.0, Taran: "Make thin coal seams so that the veins don't end abruptly"): past a seam's edge it
+	 * runs on a block thick, in patches that thin out the further out they are, where before 0.91.0 it stopped at its
+	 * edge, as other seams still do.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
+	public static void coalSeamsThinOutPastTheirEdge(GameTestHelper h) {
+		long seed = 0x5EED0F0AEL;
+		Body.Climate anywhere = (x, z) -> true;
+		h.assertTrue(Formation.NATIVE_COPPER.spec.fray == 0 && Formation.ILMENITE.spec.fray == 0,
+			"only coal's seams should fray");
+		for (Formation formation : List.of(Formation.COAL, Formation.COAL_DEEP)) {
+			Spec s = formation.spec;
+			h.assertTrue(s.fray > 0, formation + " should fray");
+			// past this a block is out in the fray, however far its own edge comes; the fray gives out by its end
+			double edge = Math.sqrt(1 + s.rough), end = edge * (1 + s.fray), middle = (edge + end) / 2;
+			int bodies = 0;
+			for (int i = 0; i < 40 && bodies < 2; i++) {
+				Body body = Body.plan(formation, seed, i, 0, 3, anywhere);
+				if (body == null)
+					continue;
+				bodies++;
+				int[] columns = new int[2], coal = new int[2];
+				for (int x = body.minX; x <= body.maxX; x++)
+					for (int z = body.minZ; z <= body.maxZ; z++) {
+						double dx = x + 0.5 - body.cx, dz = z + 0.5 - body.cz;
+						double u = (dx * body.cos + dz * body.sin) / body.a, w = (-dx * body.sin + dz * body.cos) / body.c;
+						double r = Math.sqrt(u * u + w * w);
+						if (r <= edge || r >= end)
+							continue;
+						int half = r < middle ? 0 : 1;
+						columns[half]++;
+						boolean any = false, last = false;
+						for (int v = body.minV; v <= body.maxV; v++) {
+							boolean here = body.at(x, v, z, v, Body.NO_DEPTH) != Body.NONE;
+							h.assertFalse(here && last, formation + " at " + x + ", " + v + ", " + z
+								+ " should be a block thick out past its edge");
+							any |= here;
+							last = here;
+						}
+						if (any)
+							coal[half]++;
+					}
+				double near = coal[0] / (double) columns[0], far = coal[1] / (double) columns[1];
+				h.assertTrue(coal[0] > 0, formation + " should run on past its edge");
+				h.assertTrue(near > far, formation + " should thin out further from its edge: " + near
+					+ " of the columns nearer it have coal, " + far + " further out");
+			}
+			h.assertTrue(bodies == 2, formation + " should have bodies in some of 40 cells");
+		}
 		h.succeed();
 	}
 
@@ -738,9 +794,23 @@ public class OreTests {
 			+ " give off sulfur dioxide, gives " + p.get().byproduct());
 	}
 
+	/** {@code input} melts in a crucible into {@code metal}, an ingot's worth, from {@code heat} up, and fires into nothing. */
+	private static void melts(GameTestHelper h, Item input, MoltenMetal metal, HeatLevel heat) {
+		h.assertTrue(KilnProcessing.find(h.getLevel(), new ItemStack(input)).isEmpty(),
+			input + " should no longer fire in a Furnace: every metal is cast");
+		Optional<MeltingRecipe> m = CrucibleRecipes.melting(h.getLevel(), new ItemStack(input));
+		h.assertTrue(m.isPresent(), input + " should melt in a crucible");
+		h.assertTrue(MoltenMetal.of(m.get().getResult()) == metal && m.get().getResult().getAmount() == MoltenMetal.INGOT,
+			input + " should melt into an ingot's worth of " + metal + ", melts into " + m.get().getResult().getAmount()
+				+ " mB of " + MoltenMetal.of(m.get().getResult()));
+		h.assertTrue(m.get().getHeat() == heat, input + " should melt " + heat + ", melts " + m.get().getHeat());
+	}
+
 	/**
-	 * Each mineral goes its own way to its metal (Taran's card): oxides fire into a bloom or the metal, sulfides roast
-	 * first and give off sulfur dioxide, and none of the sulfides melts or crushes straight into metal.
+	 * Each mineral goes its own way to its metal (Taran's card): oxides fire into a bloom or melt into the metal,
+	 * sulfides roast first and give off sulfur dioxide, and none of the sulfides melts or crushes straight into metal.
+	 * Since 0.91.0 every metal but iron's is cast: no mineral fires into an ingot, and each melts at its metal's heat
+	 * or the heat it fired at, whichever is hotter.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void eachMineralGoesItsOwnWayToItsMetal(GameTestHelper h) {
@@ -748,13 +818,13 @@ public class OreTests {
 		fires(h, ModOres.BOG_IRON.get(), bloom, HeatLevel.SEARING, false);
 		fires(h, ModOres.HEMATITE.get(), bloom, HeatLevel.SEARING, false);
 		fires(h, ModOres.MAGNETITE.get(), bloom, HeatLevel.SEARING, false);
-		fires(h, ModOres.MALACHITE.get(), Items.COPPER_INGOT, HeatLevel.HOT, false);
-		fires(h, ModOres.NATIVE_COPPER.get(), Items.COPPER_INGOT, HeatLevel.HOT, false);
+		melts(h, ModOres.MALACHITE.get(), MoltenMetal.COPPER, HeatLevel.SEARING);
+		melts(h, ModOres.NATIVE_COPPER.get(), MoltenMetal.COPPER, HeatLevel.SEARING);
 		fires(h, ModOres.CHALCOPYRITE.get(), ModOres.COPPER_MATTE.get(), HeatLevel.HOT, true);
-		fires(h, ModOres.COPPER_MATTE.get(), Items.COPPER_INGOT, HeatLevel.SEARING, true);
+		melts(h, ModOres.COPPER_MATTE.get(), MoltenMetal.COPPER, HeatLevel.SEARING);
 		fires(h, ModOres.SPHALERITE.get(), ModOres.ZINC_CALCINE.get(), HeatLevel.HOT, true);
-		fires(h, ModOres.ZINC_CALCINE.get(), AllItems.ZINC_INGOT.get(), HeatLevel.SEARING, false);
-		fires(h, ModOres.GOLD_QUARTZ.get(), Items.GOLD_INGOT, HeatLevel.HOT, false);
+		melts(h, ModOres.ZINC_CALCINE.get(), MoltenMetal.ZINC, HeatLevel.SEARING);
+		melts(h, ModOres.GOLD_QUARTZ.get(), MoltenMetal.GOLD, HeatLevel.SEARING);
 		fires(h, ModOres.PYRITE.get(), ModOres.HEMATITE.get(), HeatLevel.HOT, true);
 		// two blooms at Blazing from any iron ore, as Create's crushed raw iron gave before it went (0.87.0)
 		for (Item iron : List.of(ModOres.BOG_IRON.get(), ModOres.HEMATITE.get(), ModOres.MAGNETITE.get(), Items.IRON_ORE,

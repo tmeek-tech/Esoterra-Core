@@ -1,0 +1,10 @@
+{
+  "type": "mcremix:melting",
+  "ingredient": {
+    "item": "mcremix:copper_matte"
+  },
+  "result": {
+    "fluid": "mcremix:molten_copper",
+    "amount": 90
+  }
+}

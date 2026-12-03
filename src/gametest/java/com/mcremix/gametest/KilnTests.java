@@ -311,8 +311,9 @@ public class KilnTests {
 		expect(h, Items.CLAY, Items.TERRACOTTA, HeatLevel.WARM);
 		expect(h, Items.WET_SPONGE, Items.SPONGE, HeatLevel.WARM);
 		expect(h, Items.SAND, Items.GLASS, HeatLevel.HOT);
-		expect(h, Items.RAW_GOLD, Items.GOLD_INGOT, HeatLevel.HOT);
-		expect(h, Items.RAW_COPPER, Items.COPPER_INGOT, HeatLevel.HOT);
+		// every metal is cast since 0.91.0: raw gold and copper, and their old ores, melt in a crucible instead
+		for (Item raw : List.of(Items.RAW_GOLD, Items.RAW_COPPER, Items.GOLD_ORE, Items.COPPER_ORE))
+			h.assertFalse(KilnProcessing.find(level, new ItemStack(raw)).isPresent(), raw + " should no longer fire");
 		expect(h, Items.COAL, ModItems.COAL_COKE.get(), HeatLevel.HOT);
 		expect(h, Items.RAW_IRON, ModItems.IRON_BLOOM.get(), HeatLevel.SEARING);
 		expect(h, Items.IRON_ORE, ModItems.IRON_BLOOM.get(), HeatLevel.SEARING);

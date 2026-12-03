@@ -14,6 +14,7 @@ import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.fluids.Spills;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.heat.HeatSources;
+import com.mcremix.kiln.KilnBlock;
 import com.mcremix.registry.ModFluids;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -43,6 +44,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -67,7 +69,9 @@ import net.minecraftforge.items.ItemStackHandler;
  * <ul>
  * <li><b>Heat</b> comes from underneath, as a boiler's does: a big crucible is as hot as the coolest of its nine
  * columns, and melts nine times as fast as a small one at that heat. Metal melts at its own heat: zinc Hot; copper,
- * gold and brass Searing; iron, steel and netherite Blazing (a superheated blaze burner).</li>
+ * gold and brass Searing; iron, steel and netherite Blazing (a superheated blaze burner). Since 0.91.0, when every ingot
+ * is cast, a Furnace it stands on heats it as hot as the Furnace's chamber is ({@link #heatUnder}), so copper melts
+ * over Coal Coke with no trip to the Nether.</li>
  * <li><b>Melting</b> goes one item at a time, an ingot's worth in five seconds at the least heat, half that for every
  * level hotter. An item goes in only while its metal will still fit.</li>
  * <li><b>Tipping</b>: a full turn of the shaft lays the crucible on its side, and turning back stands it up again. It
@@ -282,11 +286,24 @@ public class CrucibleBlockEntity extends KineticBlockEntity implements MetalPour
 		HeatLevel least = HeatLevel.BLAZING;
 		for (int x = 0; x < size(); x++)
 			for (int z = 0; z < size(); z++) {
-				HeatLevel column = HeatSources.heatBelow(level, worldPosition.offset(x, 0, z));
+				HeatLevel column = heatUnder(level, worldPosition.offset(x, 0, z));
 				if (!column.isAtLeast(least))
 					least = column;
 			}
 		return least;
+	}
+
+	/**
+	 * The heat under a crucible's block at {@code pos}. A Furnace or Steel Furnace it stands on heats it as hot as the
+	 * Furnace's own chamber is, its fire fanned or not, and the heat under the Furnace passing up through it as it does
+	 * to the chamber (0.91.0: every ingot is cast, and a crucible on a Furnace of Coal Coke melts copper); anything else
+	 * heats it as it heats any device.
+	 */
+	public static HeatLevel heatUnder(BlockGetter level, BlockPos pos) {
+		BlockState below = level.getBlockState(pos.below());
+		if (below.getBlock() instanceof KilnBlock && below.hasProperty(KilnBlock.HEAT))
+			return HeatLevel.byId(below.getValue(KilnBlock.HEAT));
+		return HeatSources.heatBelow(level, pos);
 	}
 
 	private void melt() {

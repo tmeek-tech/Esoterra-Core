@@ -80,7 +80,7 @@ public class CrucibleScenes {
 
 		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("Zinc melts Hot. Copper, gold and brass need Searing, from a fed Blaze Burner. Iron, steel and netherite need a superheated one")
+			.text("Zinc melts Hot. Copper, gold and brass need Searing: a fed Blaze Burner, or a Furnace burning Coal Coke. Iron, steel and netherite need Blazing")
 			.pointAt(util.vector().blockSurface(burner, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(40);

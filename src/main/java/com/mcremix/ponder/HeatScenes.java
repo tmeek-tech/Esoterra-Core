@@ -8,6 +8,7 @@ import com.mcremix.kiln.KilnBlock;
 import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModMetals;
 import com.mcremix.registry.ModOres;
 import com.mcremix.smithing.StoneAnvilBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -142,13 +143,13 @@ public class HeatScenes {
 		scene.idle(30);
 		scene.overlay().showControls(firebox, Pointing.LEFT, 25).rightClick().withItem(new ItemStack(Items.FLINT_AND_STEEL));
 		scene.idle(10);
-		setKiln(scene, util, kiln, new ItemStack[] { ModOres.MALACHITE.asStack(6), new ItemStack(Items.SAND, 8),
+		setKiln(scene, util, kiln, new ItemStack[] { ModMetals.BRONZE_MIX.asStack(6), new ItemStack(Items.SAND, 8),
 			new ItemStack(Items.COAL, 4), ItemStack.EMPTY }, new ItemStack(Items.CHARCOAL, 7), ItemStack.EMPTY,
 			HeatLevel.HOT, true);
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Charcoal and coal burn Hot: enough for glass, copper, gold and Coal Coke")
+			.text("Charcoal and coal burn Hot: enough for glass, bronze and Coal Coke")
 			.pointAt(firebox)
 			.placeNearTarget();
 		scene.idle(100);

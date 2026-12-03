@@ -14,9 +14,9 @@
 				"690A67A6D21199B1"
 			]
 			description: [
-				"Clay shaped like a pot and fired &6Hot&r becomes a crucible. It hangs on a shaft between two posts and melts what goes in by the heat underneath: tin and lead at &eWarm&r, zinc and aluminium at &6Hot&r, copper, gold, brass and bronze at &cSearing&r, and iron, steel and netherite only at &bBlazing&r, over a superheated Blaze Burner or, later, Power Grid's basin heater past 1,200 °C."
+				"Clay shaped like a pot and fired &6Hot&r becomes a crucible. It hangs on a shaft between two posts and melts what goes in by the heat underneath, a lit Furnace as hot as it burns: tin and lead at &eWarm&r, zinc and aluminium at &6Hot&r, copper, gold, brass and bronze at &cSearing&r, and iron, steel and netherite only at &bBlazing&r, over a superheated Blaze Burner or, later, Power Grid's basin heater past 1,200 °C."
 				""
-				"Old tools and armour melt for half the metal that went into them. Copper and zinc together come out as brass, copper and tin as bronze."
+				"Ores melt too, some hotter than their metal. The Furnace fires no ore into an ingot now, so copper, tin, lead, zinc and gold are all cast. Old tools and armour melt for half the metal that went into them, and copper and zinc together come out as brass, copper and tin as bronze."
 				""
 				"&7JEI: the Melting and Alloying tabs.&r"
 			]
@@ -37,12 +37,40 @@
 		{
 			dependencies: [
 				"57E4D8BA15816733"
+			]
+			description: [
+				"Turn a crucible's shaft and it tips, pouring whatever rises over the lip onto what's in front. A hand crank does it, no iron needed. A full turn lays it on its side; turn back to stand it up."
+				""
+				"On the ground, metal spills and sets as rough metal, and a pickaxe breaks it back into ingots and nuggets. Messy, but it's copper and tin long before iron. Aim carefully."
+			]
+			id: "60DCCA3E81D9F97D"
+			rewards: [ ]
+			subtitle: "Tip it with a crank"
+			tasks: [
+				{
+					id: "6AFFE2EDB65A8F17"
+					item: "create:hand_crank"
+					type: "item"
+				}
+				{
+					id: "704A76319BC01619"
+					item: "minecraft:copper_ingot"
+					type: "item"
+				}
+			]
+			title: "Pouring"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"60DCCA3E81D9F97D"
 				"3AC9A7994C4F9DC0"
 			]
 			description: [
-				"Turn the crucible's shaft to tip it. It pours whatever rises over the lip onto what's in front: a Sand Mold set down or on a depot or belt, a tank, another crucible, or the floor, where it spills and sets as rough metal. Aim carefully."
+				"A press in a basin rams sand round an ingot or block to make a mold. Set one down, or on a depot or belt, under the lip: a full mold sets in two seconds and the casting breaks out clean."
 				""
-				"A press in a basin rams sand round an ingot or block to make a mold. A full mold sets in two seconds and the casting breaks out."
+				"A crucible also pours into a tank, a basin or another crucible."
 				""
 				"&7JEI: the Casting tab. Ponder: the crucible.&r"
 			]
@@ -56,8 +84,8 @@
 					type: "item"
 				}
 			]
-			title: "Pouring"
-			x: 1.75d
+			title: "Sand Molds"
+			x: 3.5d
 			y: 0.0d
 		}
 		{
@@ -83,7 +111,7 @@
 				}
 			]
 			title: "The Big Crucible"
-			x: 3.5d
+			x: 5.25d
 			y: 0.0d
 		}
 		{

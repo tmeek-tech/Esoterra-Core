@@ -110,13 +110,15 @@ enum Formation {
 	/**
 	 * Coal: flat seams a block to three thick, two to four one over another with the rock between, wide and gently
 	 * waving, in the rock laid down as sediment (stone, sandstone, terracotta, limestone); most under the forests,
-	 * plains and swamps where the old coal swamps were.
+	 * plains and swamps where the old coal swamps were. Since 0.91.0 (Taran: "Make thin coal seams so that the veins
+	 * don't end abruptly") a seam thins to a block at its edge and frays out past it, a block thick, in patches that
+	 * thin out over another half of its size.
 	 */
 	COAL(new Spec(Shape.SEAMS, Pattern.SOLID, Mineral.COAL).cell(160).biomes("coal", 0.7, 0.4).y(0, 112).stack(2).below(1)
-		.size(24, 40, 0.6, 1.4, 18, 30).seams(2, 4, 5, 10).undulate(2)),
-	/** The Deep Gardens' coal, in thick seams through the limestone and deepslate under its oil. */
+		.size(24, 40, 0.6, 1.4, 18, 30).seams(2, 4, 5, 10).undulate(2).fray(0.5)),
+	/** The Deep Gardens' coal, in thick seams through the limestone and deepslate under its oil, fraying as coal's do. */
 	COAL_DEEP(new Spec(Shape.SEAMS, Pattern.SOLID, Mineral.COAL).cell(160).chance(0.7).y(-470, -300).stack(3)
-		.size(28, 44, 1, 2, 20, 34).seams(3, 5, 6, 10).undulate(3)),
+		.size(28, 44, 1, 2, 20, 34).seams(3, 5, 6, 10).undulate(3).fray(0.5)),
 	/**
 	 * Lapis lazuli in a lens of white marble, limestone the heat of the rock round it baked: blue patches through it,
 	 * richest at its heart. Under mountains and hills most.
@@ -268,6 +270,8 @@ enum Formation {
 		double taper = 1;
 		double aMin, aMax, bMin, bMax, cMin, cMax;
 		double dipMin, dipMax, undulate, rough = 0.3, fill = 1;
+		/** How far seams run on past their edge, thinning out in patches, as a share of their size; 0 where they stop. */
+		double fray;
 		int podsMin, podsMax, seamsMin, seamsMax;
 		double podMin, podMax, spacingMin, spacingMax;
 
@@ -424,6 +428,12 @@ enum Formation {
 			return this;
 		}
 
+		/** Seams that thin to a block at their edge and run on past it, breaking up, this share of their size further. */
+		Spec fray(double share) {
+			fray = share;
+			return this;
+		}
+
 		Spec seams(int min, int max, double spacingMin, double spacingMax) {
 			seamsMin = min;
 			seamsMax = max;
@@ -438,7 +448,7 @@ enum Formation {
 				case VEIN -> Math.hypot(aMax, bMax + cMax * 2 + 2);
 				case PODS -> aMax + podMax;
 				case PIPE -> Math.max(aMax, cMax) + Math.tan(Math.toRadians(dipMax)) * bMax + Body.PIPE_WANDER;
-				default -> Math.max(aMax, cMax);
+				default -> Math.max(aMax, cMax) * (1 + fray);
 			};
 			return (int) Math.ceil(r * (1 + rough) + 1);
 		}

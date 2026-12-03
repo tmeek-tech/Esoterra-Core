@@ -49,7 +49,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * ({@link #giveWay}), as farmland is trampled. Walking on it is safe. Its models, textures, loot, tags and names come
  * from tools/gen_rot.py.
  * <p>
- * Only ruins have it: {@link Rot} rots a village's wood as it generates, and wood elsewhere never rots.
+ * Only ruins and old structures have it: {@link Rot} rots a village's wood as it generates, and since 0.91.0
+ * {@link StructureRot} a shipwreck's, a mineshaft's and a stronghold's. Wood elsewhere never rots.
  */
 public final class RottedWood {
 	/**

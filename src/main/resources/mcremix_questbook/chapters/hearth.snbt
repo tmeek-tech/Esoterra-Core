@@ -200,11 +200,9 @@
 				"380C39E07B5A7809"
 			]
 			description: [
-				"Charcoal and coal burn &6Hot&r, as does fire or lava under the Furnace: enough for glass and smooth stone, and to fire green malachite, native copper and gold quartz into metal. Iron and ancient debris want hotter fires."
+				"Charcoal and coal burn &6Hot&r, as does fire or lava under the Furnace: enough for glass, smooth stone and bronze. Iron and ancient debris want hotter fires."
 				""
-				"Brassy chalcopyrite roasts &6Hot&r into copper matte, then wants &cSearing&r. Roasting fumes sulfur dioxide, and what the Furnace can't hold sinks round it, choking. Roast outdoors, or pipe it off."
-				""
-				"Copper is your first real metal, for Create's parts and the first tier of your own."
+				"No ore fires into an ingot any more: metal melts in a crucible and is poured. Brassy chalcopyrite roasts &6Hot&r into copper matte first, fuming sulfur dioxide, and what the Furnace can't hold sinks round it, choking. Roast outdoors, or pipe it off."
 			]
 			id: "690A67A6D21199B1"
 			rewards: [ ]
@@ -215,22 +213,18 @@
 					item: "minecraft:glass"
 					type: "item"
 				}
-				{
-					id: "66D678EA48FD0477"
-					item: "minecraft:copper_ingot"
-					type: "item"
-				}
 			]
-			title: "Hot: Glass and Copper"
+			title: "Hot: Glass and Roasting"
 			x: 7.0d
 			y: 0.0d
 		}
 		{
 			dependencies: [
 				"690A67A6D21199B1"
+				"60DCCA3E81D9F97D"
 			]
 			description: [
-				"Cassiterite fires &6Hot&r straight into tin. Galena roasts into litharge first, fuming like chalcopyrite, and the litharge fires into lead."
+				"Cassiterite melts &6Hot&r in a crucible into tin. Galena roasts &6Hot&r into litharge first, fuming like chalcopyrite, and the litharge melts &6Hot&r into lead."
 				""
 				"Neither does much alone: tin hardens copper into bronze, and with lead makes solder."
 			]
@@ -258,7 +252,7 @@
 				"417852A32B92B847"
 			]
 			description: [
-				"Three copper to one tin, packed in clay as a bronze mix and fired &6Hot&r, come out as four bronze ingots: the tin melts and soaks into the copper. Create's heated mixer and the crucible alloy them too."
+				"Three copper to one tin, packed in clay as a bronze mix and fired &6Hot&r, come out as four bronze ingots: the tin melts and soaks into the copper. The crucible alloys them too."
 				""
 				"Bronze tools last three times as long as flint, and there's a sword. Gold quartz and diamonds still want iron."
 			]
@@ -307,7 +301,7 @@
 			description: [
 				"Get a Furnace to &cSearing&r: Coal Coke or blaze rods in the firebox, or soul fire, a soul campfire or a fed Blaze Burner underneath."
 				""
-				"&cSearing&r is where iron, steel and brass begin. Goggles show a Furnace's exact heat, its fuel and what each slot is waiting for, and a comparator reads its heat."
+				"&cSearing&r is where copper, iron, steel and brass begin. Goggles show a Furnace's exact heat, its fuel and what each slot is waiting for, and a comparator reads its heat."
 			]
 			id: "5CF0F2FE999D2187"
 			rewards: [ ]
