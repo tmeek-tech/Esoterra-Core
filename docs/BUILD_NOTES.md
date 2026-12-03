@@ -9798,3 +9798,59 @@ among them `aSpineColoursAnArgonTubesWholeLine` with the new id and tag. The jar
 
 **Known gaps** (not to fix unless asked): `-Pquests` and `-Pcompanions` weren't run (nothing here touches them), and a
 spine from a real Esoterra: Depths jar wasn't tried on a tube in game.
+
+## 133. Esoterra: Core: the new name, the mod id esoterra_core and a README to publish (0.95.0)
+
+Taran wrote on 2026-12-03 at 22:06 UTC: "Can you rename this mod to Esoterra: Core and get the readme ready to publish
+this mod?" On the cards that followed, Taran chose to change the mod id too, to `esoterra_core` (the Java packages
+stay), and to rename the GitHub repo to Esoterra-Core themselves once this merges. Built on main at 0.94.0 (5fa82d4c),
+the shared source, with 0.94.1 merged in (#90, section 132: Esoterra: Depths' spine read under its new id, merged at
+22:24 UTC by a thread of Taran's Esoterra: Depths project, without the share).
+
+**The name.** `mod_name` is Esoterra: Core, so the mods list, JEI and Jade show it; so do the creative tab, the quest
+book's title (its first quest is Welcome to Esoterra), the quest book's log lines and marker, and the dye colours'
+start-up error. The jar is `esoterra-core-<minecraft>-<version>.jar` (`archives_name` in `gradle.properties`) and the
+Gradle project `esoterra-core`. `mods.toml` gains a `displayURL` and an `issueTrackerURL` on
+github.com/tmeek-tech/Esoterra-Core, its licence is MIT (Taran's `LICENSE.txt`; it said All Rights Reserved), and its
+description is new.
+
+**The id.** `mod_id` is `esoterra_core`. `assets/mcremix`, `data/mcremix` (main and GameTest), `mcremix_questbook` and
+`mcremix.mixins.json` moved to `esoterra_core` names, and every lowercase `mcremix` token in the code, data and tools
+became `esoterra_core` (ids, tags, lang keys, mixin `@Unique` prefixes, system properties, the refmap), except in
+`com.mcremix` and `com/mcremix`. Kept as `mcremix`, each with a comment: the Java packages and class names (`McRemix`),
+`mod_group`; the moon's terrain salt (`MoonChunkGenerator.SEED`), so the moon looks as it did; the GameTest world's
+`level-seed`, so the tests stand on the same ground; the quest ids' salt in `gen_quests.make_id`, so quest progress
+keeps its ids; and `QuestBook.OLD_MARKER`. Three generators (`gen_ores`, `gen_rot`, `gen_wood`) and `gen_assets`'
+Ponder text reader build the Java package's path from separate strings (`'com', 'mcremix'`): those stay too. The
+nether quartz veins' noises are hashed from `explorationremix:` names and never had the id in them.
+
+**The quest book.** A book installed by an earlier version keeps its marker under the old name, `mcremix_book.txt`:
+the installer renames it to `esoterra_core_book.txt` first, so an unchanged book still updates (a new case in
+`QuestBookTests`). Without that, FTB Quests would keep a book naming items that no longer exist.
+
+**What this does to worlds.** Every block, item, fluid, entity and recipe id changed, so a world from before loses the
+mod's blocks and items, and its settings move to `serverconfig/esoterra_core-server.toml` (an old
+`mcremix-server.toml` is ignored). Every world so far is a test world (Taran, 2026-11-28).
+
+**Esoterra: Depths**, Taran's other mod (Exploration Remix, `explorationremix`, until its 0.36.6), looks up this
+mod's deep ores, kimberlite diamonds and crude oil by id, and its 0.36.6 already looks for `esoterra_core`, so it
+needs nothing more. Its nether quartz vein noises here keep their `explorationremix:` names, so the veins stay put.
+
+**The README** is written for GitHub, CurseForge and Modrinth: what the mod is, its features, requirements, installing,
+settings, compatibility, building, licence and credits, with links that work outside GitHub (on the repo's new name).
+The full feature guide that was the README moved to `docs/FEATURES.md`, and building, the generators and the code's
+layout to `docs/DEVELOPING.md`. A new feature goes in `docs/FEATURES.md`, and in the README's list if it is a headline.
+`DESIGN.md` takes the new name and ids; the build notes and test reports before this keep the old ones as history.
+
+**Checked** on 2026-12-03: `./gradlew build`: `esoterra-core-1.20.1-0.95.0.jar`, 10,482,312 bytes (192 KB more than
+0.94.0, from the longer paths and ids), SHA-256 `3a2ec6e5…57fdf72d`, in `builds` with its zip; its `mods.toml` says
+`esoterra_core`, Esoterra: Core, 0.95.0 and MIT, and no entry or string in it names `mcremix` but the package, the
+old marker and the moon's salt. GameTests 751 of 751 plain, 759 of 759 with `-Pcompanions` and 751 of 751 with
+`-Pquests` (FTB Quests loaded 14 chapters and 168 quests) before 0.94.1 was merged in, and 751 of 751 plain after.
+`tools/gen_assets.py` writes exactly main's files with the id moved, but for the creative tab's title and the 67
+Ponder schematics, each equal to main's once parsed with the id changed; `tools/gen_quests.py` changes only the two
+titles, the index's header and the book's version (7bfc09ee439fa06c), with every quest id as it was. A dev client
+reached the title screen with the block atlas built and no missing model, texture or blockstate in its log.
+
+**Known gaps** (not to fix unless asked): no world was joined in the client, and the jar was not run on a real Forge
+server. The README's links to the repo work once Taran renames it to Esoterra-Core.
