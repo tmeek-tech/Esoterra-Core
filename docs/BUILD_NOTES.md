@@ -9769,3 +9769,30 @@ kilometres, and Perkin made mauve from aniline, not with bleach.
 
 **Known gaps** (not to fix unless asked): the book wasn't opened in a dev client, so its look in FTB Quests' own screen
 was judged from the layout and FTB Quests' load count only.
+
+## 132. Esoterra: Depths' spine read under its new id (0.94.1)
+
+Taran wrote on 2026-12-03, in the Exploration Remix project: "Can you also rename this mod to Esoterra: Depths?", and
+"I don't have any existing worlds that aren't test worlds so don't worry about existing worlds loading." Exploration
+Remix became Esoterra: Depths in its 0.36.6 (pull request #159 there), and its mod id changed from `explorationremix`
+to `esoterra_depths`. This mod reads one thing of that mod's, the Chimney Spider Spine an argon tube takes its colour
+from (0.69.3), so it reads it under the new id. Built on main at 0.94.0 (5fa82d4).
+
+- `TubeColour.SPINE` is `esoterra_depths:chimney_lurker_fang` and `TubeColour.TAG` is `esoterra_depths:neon`. A spine
+  from an Exploration Remix jar does nothing to a tube, as a spine with no colour never did.
+- The argon tube's tooltip (`tools/gen_decor.py` and the lang line it writes) says "A Chimney Spider Spine from
+  Esoterra: Depths". The README's "Plays alongside" row and its argon tube paragraph, and the javadocs of
+  `TubeColour`, `ArgonTubeBlock` and `DecorTests`, name Esoterra: Depths.
+
+Taran has also named this mod Esoterra: Core, with the mod id `esoterra_core` ("I also changed the mod id to
+esoterra_core so can you replace every reference to it?"), and Esoterra: Depths 0.36.6 already looks for its ores,
+crude oil and argon tubes under `esoterra_core`. This build is still Minecraft Remix, `mcremix`: the two connect once
+this mod carries the new id.
+
+**Checked** on 2026-12-03: `./gradlew build`: `mcremix-1.20.1-0.94.1.jar`, 10,290,177 bytes, SHA-256
+`0a8f560a…d18835cb0f`, in project files `progression-remix-builds` with its zip; GameTests 751 of 751 plain,
+among them `aSpineColoursAnArgonTubesWholeLine` with the new id and tag. The jar's `TubeColour` holds
+`esoterra_depths:chimney_lurker_fang` and `esoterra_depths:neon`, and its lang file the new tooltip.
+
+**Known gaps** (not to fix unless asked): `-Pquests` and `-Pcompanions` weren't run (nothing here touches them), and a
+spine from a real Esoterra: Depths jar wasn't tried on a tube in game.

@@ -703,11 +703,12 @@ public class DecorTests {
 	}
 
 	/**
-	 * A Chimney Spider Spine from Exploration Remix lights an argon tube's whole line in its colour: the tubes joined to it
+	 * A Chimney Spider Spine from Esoterra: Depths lights an argon tube's whole line in its colour: the tubes joined to it
 	 * along its axis, each lit or dark as it was, and not a tube beyond a gap or one lying across the line's end. On a
 	 * line already that colour it changes nothing. A tube set on to the end of a coloured line takes its colour. Only a
-	 * spine with a colour counts: one from before Exploration Remix 0.29.1 has none. (Exploration Remix is not loaded
-	 * here, so a spine is checked by its id and tag, as the tube reads them from one in the hand.)
+	 * spine with a colour counts: one from before Esoterra: Depths 0.29.1 (then Exploration Remix) has none. (Esoterra:
+	 * Depths is not loaded here, so a spine is checked by its id and tag, as the tube reads them from one in the hand;
+	 * since 0.94.1 those are esoterra_depths:chimney_lurker_fang and esoterra_depths:neon, its new mod id's.)
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
 	public static void aSpineColoursAnArgonTubesWholeLine(GameTestHelper h) {

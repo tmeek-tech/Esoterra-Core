@@ -11,7 +11,7 @@ electrolysis on Create: Power Grid's circuits, aluminium that runs hot unless it
 | Forge | 47.4.6 (works on 47.1.3 and later) |
 | Required | Create 6.0.7 or later 6.0.x, Ponder (ships with Create), Create: Power Grid 0.6.2 or later, Architectury API (Power Grid needs it) |
 | Optional | Immersive Weathering, JEI, FTB Quests (the mod brings its own quest book) |
-| Plays alongside | William Wythers' Overhauled Overworld, Better Combat, Exploration Remix (its deep layers hold the richest ores) |
+| Plays alongside | William Wythers' Overhauled Overworld, Better Combat, Esoterra: Depths (Exploration Remix until its 0.36.6; its deep layers hold the richest ores) |
 
 ## What is in 0.33.0
 
@@ -533,7 +533,7 @@ they end), **catwalk stairs** railed on their open sides, **railings** that go o
 ladders** whose cage starts two blocks up, above your head, all rusting a little where they get wet. **Creosote timber**, dark and oily
 like railway sleepers (logs, planks, stairs, slabs, fences, gates and **posts** that join into crossarms and hold
 lanterns), weeps a little in hot sun. **Argon tubes** glow violet on a Power Grid circuit at 800 V and join end to
-end; a Chimney Spider Spine from Exploration Remix (0.29.1 or later), used on a tube, lights its whole line in its
+end; a Chimney Spider Spine from Esoterra: Depths (0.36.6 or later, with this mod's 0.94.1 or later), used on a tube, lights its whole line in its
 spider's colour: magenta, violet, lime or light blue. A Spout soaks bare timber in creosote from the glass lab's still (250 mB a stripped log, 100 a plank) into
 creosote timber; argon tubes are creative only until argon can be made.
 
