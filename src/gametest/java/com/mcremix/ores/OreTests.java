@@ -160,11 +160,12 @@ public class OreTests {
 				&& drops.get(0).getCount() <= dig.max(), what + " should drop " + dig.min() + " to " + dig.max() + " "
 					+ dig.drop() + ", drops " + drops);
 		}
-		// coal, lapis and diamond ores give experience, as vanilla's do; the metals' do not
+		// coal, lapis, diamond and (0.91.0) nether quartz ores give experience, as vanilla's do; the metals' do not
 		for (Mineral mineral : Mineral.values())
 			for (Host host : mineral.hosts)
 				h.assertTrue((ModOres.ore(mineral, host) instanceof DropExperienceBlock) == (mineral == Mineral.COAL
-					|| mineral == Mineral.LAPIS || mineral == Mineral.DIAMOND), mineral + " in " + host
+					|| mineral == Mineral.LAPIS || mineral == Mineral.DIAMOND || mineral == Mineral.NETHER_QUARTZ),
+					mineral + " in " + host
 					+ (mineral.xpMax() > 0 ? " should" : " should not") + " give experience");
 		AABB box = new AABB(h.absolutePos(pos)).inflate(2);
 		h.getLevel().getEntitiesOfClass(ExperienceOrb.class, box).forEach(ExperienceOrb::discard);

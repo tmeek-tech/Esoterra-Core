@@ -56,6 +56,16 @@ still want iron.
 or calcite, nor out of Create's ore stones (asurine, crimsite, ochrum and veridium) or the cut and polished blocks made
 from them: no nuggets, crushed ore, quartz, red sand or bone meal.
 
+**Nether quartz in crimsite veins.** The Nether's quartz comes in long winding veins of Create's crimsite through the
+netherrack, as vanilla's ore veins run copper ore through granite. About a fifth of a vein is **Crimsite Nether Quartz
+Ore**, nether quartz set in crimsite (a tenth at a stretch's edge, up to three tenths deep in it), and about one block in
+fifteen of the netherrack touching a vein is vanilla's nether quartz ore, a thin fringe round it. The veins run from the
+Nether's floor to its roof, Amplified Nether's too, and cut netherrack alone, never basalt, blackstone, nylium, soul sand
+or soul soil; vanilla's scattered quartz is gone. The ore gives one quartz and some experience to any pickaxe, more with
+Fortune and itself with Silk Touch, as vanilla's does; it breaks like crimsite, a little harder, and crushes into two
+quartz and now and then a third. The veins came from Exploration Remix, which drew them from its 0.33.3 to 0.36.1 with
+vanilla's ore in them, and fall in the same places, so a Nether begun with those goes on with the same veins.
+
 **Heat and the Furnace.** Vanilla's furnace (now the **Cold Furnace**), smoker and blast furnace have gone cold. The
 **Furnace** takes their place: crafted exactly like vanilla's, from eight cobblestone, and in vanilla's furnace
 textures, but its front is cut open and it has no menu. Click things into its upper chamber and fuel into its

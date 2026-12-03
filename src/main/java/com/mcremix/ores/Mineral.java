@@ -30,6 +30,11 @@ import java.util.List;
  * <p>Since 0.54.0 (Taran's ask: a reason to go back to the moon) armalcolite, found only on the moon and named for
  * Apollo 11's crew: titanium ore richer than ilmenite, in the hearts of the ilmenite beds under the moon's dark plains
  * ({@link com.mcremix.moon.MoonTerrain#bed}), so in smooth basalt alone. It crushes straight into rutile.
+ *
+ * <p>Since 0.91.0 (Taran, 2026-12-03: "Can you move the nether quartz veins to the Progression Remix mod and add
+ * crimsite nether quartz?") nether quartz in Create's crimsite: the ore of the Nether's quartz veins, which run as
+ * crimsite through the netherrack ({@link NetherQuartzVeins}), so in crimsite alone. It drops vanilla's quartz, with
+ * vanilla's experience, to any pickaxe, as vanilla's nether quartz ore does.
  */
 public enum Mineral {
 	BOG_IRON("bog_iron", Tier.SHOVEL, "mcremix:bog_iron", 1, 1, MUD, CLAY, DIRT, GRAVEL),
@@ -65,7 +70,8 @@ public enum Mineral {
 		ANDESITE, ASURINE, GRAVEL, SAND),
 	GALENA("galena", Tier.STONE, "mcremix:galena", 1, 1, STONE, DEEPSLATE, TUFF, GRANITE, DIORITE, ANDESITE, LIMESTONE,
 		CALCITE, DRIPSTONE, ASURINE, OCHRUM),
-	ARMALCOLITE("armalcolite", Tier.IRON, "mcremix:armalcolite", 1, 1, SMOOTH_BASALT);
+	ARMALCOLITE("armalcolite", Tier.IRON, "mcremix:armalcolite", 1, 1, SMOOTH_BASALT),
+	NETHER_QUARTZ("nether_quartz", Tier.NONE, "minecraft:quartz", 1, 1, CRIMSITE);
 
 	/** What it takes to mine one for its drops: a shovel, a flint (stone-tier) pickaxe, an iron one, or any pickaxe. */
 	public enum Tier { NONE, SHOVEL, STONE, IRON }
@@ -95,10 +101,13 @@ public enum Mineral {
 		return hosts.contains(host);
 	}
 
-	/** The experience an ore of it drops when mined for its mineral, as vanilla's coal, lapis and diamond ores do. */
+	/**
+	 * The experience an ore of it drops when mined for its mineral, as vanilla's coal, lapis, diamond and nether quartz
+	 * ores do.
+	 */
 	public int xpMin() {
 		return switch (this) {
-			case LAPIS -> 2;
+			case LAPIS, NETHER_QUARTZ -> 2;
 			case DIAMOND -> 3;
 			default -> 0;
 		};
@@ -107,7 +116,7 @@ public enum Mineral {
 	public int xpMax() {
 		return switch (this) {
 			case COAL -> 2;
-			case LAPIS -> 5;
+			case LAPIS, NETHER_QUARTZ -> 5;
 			case DIAMOND -> 7;
 			default -> 0;
 		};
