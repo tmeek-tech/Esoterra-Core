@@ -845,7 +845,7 @@ def lang():
             'A glass tube of _argon_ that _glows violet_ with about _800 V_ across its two ends, as a _transformer_ '
             'gives, and stays lit down to _600 V_. Tubes set end to end _join_ into one line; wire them _in series_ '
             'with short jumpers between the ends, each needing its 800 V, or feed each on its own. A _Chimney Spider '
-            'Spine_ from Exploration Remix, used on a tube, lights its _whole line_ in its spider\'s colour.'),
+            'Spine_ from Esoterra: Depths, used on a tube, lights its _whole line_ in its spider\'s colour.'),
         'esoterra_core.goggles.argon_tube.colour': 'Colour: %s',
         'esoterra_core.argon_tube.colour.violet': 'Violet',
         'esoterra_core.argon_tube.colour.magenta': 'Magenta',

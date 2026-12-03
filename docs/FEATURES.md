@@ -30,7 +30,7 @@ everywhere and sulfur round deep lava. Each
 ore comes in every rock it is found in, drawn on that rock, so a body running from stone into granite, tuff or
 Create's stones changes with it, and each block shows one of four layouts, so a body's face does not repeat. Nothing
 on the surface gives a body away: find them in caves, or dig. Each mineral goes its own way to its metal: iron's
-fire into a bloom, the rest melt in the crucible and are cast, and sulfides roast first and give off sulfur dioxide. With Exploration Remix the deep
+fire into a bloom, the rest melt in the crucible and are cast, and sulfides roast first and give off sulfur dioxide. With Esoterra: Depths the deep
 layers hold the biggest bodies.
 
 **Tin, lead and bronze.** Cassiterite melts Hot in a crucible into tin; galena roasts Hot into litharge, giving off
@@ -51,7 +51,7 @@ fifteen of the netherrack touching a vein is vanilla's nether quartz ore, a thin
 Nether's floor to its roof, Amplified Nether's too, and cut netherrack alone, never basalt, blackstone, nylium, soul sand
 or soul soil; vanilla's scattered quartz is gone. The ore gives one quartz and some experience to any pickaxe, more with
 Fortune and itself with Silk Touch, as vanilla's does; it breaks like crimsite, a little harder, and crushes into two
-quartz and now and then a third. The veins came from Exploration Remix, which drew them from its 0.33.3 to 0.36.1 with
+quartz and now and then a third. The veins came from Esoterra: Depths, which drew them from its 0.33.3 to 0.36.1 with
 vanilla's ore in them, and fall in the same places, so a Nether begun with those goes on with the same veins.
 
 **Heat and the Furnace.** Vanilla's furnace (now the **Cold Furnace**), smoker and blast furnace have gone cold. The
@@ -477,7 +477,7 @@ Hot, purple at Searing, blue at Blazing. So does a **Block of Titanium**, in a F
 heater, a burner, lava or molten metal on any side): it turns **Gold-Tinted**, **Purple-Tinted** and **Blue-Tinted**
 a stage at a time, as deep as the hottest thing touching it, and keeps it until acid strips it.
 
-**Making titanium.** Titanium has to be mined: **ilmenite**, from seams low in Exploration Remix's Basalt Galleries
+**Making titanium.** Titanium has to be mined: **ilmenite**, from seams low in Esoterra: Depths' Basalt Galleries
 (y -689 and down; deep in the deepslate in a world without them), crushes into **black sand**, and Power Grid's
 electromagnet pulls the iron out of it, leaving **rutile**. Salt water in a heated basin with nothing working it boils
 down to **salt**; melted in a crucible, an Electrolyser splits it into **molten sodium** and
@@ -520,7 +520,7 @@ they end), **catwalk stairs** railed on their open sides, **railings** that go o
 ladders** whose cage starts two blocks up, above your head, all rusting a little where they get wet. **Creosote timber**, dark and oily
 like railway sleepers (logs, planks, stairs, slabs, fences, gates and **posts** that join into crossarms and hold
 lanterns), weeps a little in hot sun. **Argon tubes** glow violet on a Power Grid circuit at 800 V and join end to
-end; a Chimney Spider Spine from Exploration Remix (0.29.1 or later), used on a tube, lights its whole line in its
+end; a Chimney Spider Spine from Esoterra: Depths (0.36.6 or later, with this mod's 0.94.1 or later), used on a tube, lights its whole line in its
 spider's colour: magenta, violet, lime or light blue. A Spout soaks bare timber in creosote from the glass lab's still (250 mB a stripped log, 100 a plank) into
 creosote timber; argon tubes are creative only until argon can be made.
 

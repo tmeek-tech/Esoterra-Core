@@ -138,9 +138,9 @@ Gameplay settings are per world, in `saves/<world>/serverconfig/esoterra_core-se
 
 ## Compatibility
 
-- **[Exploration Remix](https://github.com/tmeek-tech/Exploration-Remix)**, its companion mod, extends the
-  underground to y -784. Its deep layers hold the biggest ore bodies, and its Seep Beds fill with this mod's crude
-  oil.
+- **[Esoterra: Depths](https://github.com/tmeek-tech/Exploration-Remix)** (Exploration Remix until its 0.36.6), its
+  companion mod, extends the underground to y -784. Its deep layers hold the biggest ore bodies, its Seep Beds fill
+  with this mod's crude oil, and a Chimney Spider Spine from it lights an argon tube's whole line in its colour.
 - **Immersive Weathering**: its iron weathers too, and some ruined houses have burned down to charred shells.
 - **Better Combat**: the flint knife fights as a dagger.
 - **William Wythers' Overhauled Overworld** works alongside it.
