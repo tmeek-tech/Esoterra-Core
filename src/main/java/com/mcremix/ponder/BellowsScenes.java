@@ -4,6 +4,7 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnBlock;
 import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModMetals;
 import com.mcremix.registry.ModOres;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
@@ -37,19 +38,20 @@ public class BellowsScenes {
 		BlockPos kiln = util.grid().at(2, 2, 2);
 		Selection drive = util.select().fromTo(0, 1, 2, 1, 1, 2);
 		Vec3 nozzle = util.vector().of(2, 1 + 5 / 16f, 2.5);
-		ItemStack[] copper = { ModOres.MALACHITE.asStack(8), ModOres.MALACHITE.asStack(8),
+		// bronze mix, which fires Hot: the scene fired malachite into copper until 0.92.0, when copper was cast
+		ItemStack[] bronze = { ModMetals.BRONZE_MIX.asStack(8), ModMetals.BRONZE_MIX.asStack(8),
 			ItemStack.EMPTY, ItemStack.EMPTY };
 
 		scene.world().showSection(util.select().position(fire), Direction.DOWN);
 		scene.idle(5);
 		scene.world().showSection(util.select().position(kiln), Direction.DOWN);
-		HeatScenes.setKiln(scene, util, kiln, copper, ItemStack.EMPTY, ItemStack.EMPTY, HeatLevel.WARM,
+		HeatScenes.setKiln(scene, util, kiln, bronze, ItemStack.EMPTY, ItemStack.EMPTY, HeatLevel.WARM,
 			KilnBlockEntity.SlotState.TOO_COLD);
 		scene.idle(15);
 
 		scene.overlay().showText(70)
 			.attachKeyFrame()
-			.text("On its own, this campfire only gets the furnace Warm. Copper wants Hot")
+			.text("On its own, this campfire only gets the furnace Warm. Bronze wants Hot")
 			.pointAt(util.vector().blockSurface(kiln, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(80);
@@ -64,7 +66,7 @@ public class BellowsScenes {
 			.placeNearTarget();
 		scene.idle(80);
 
-		HeatScenes.setKiln(scene, util, kiln, copper, ItemStack.EMPTY, ItemStack.EMPTY, HeatLevel.HOT, true);
+		HeatScenes.setKiln(scene, util, kiln, bronze, ItemStack.EMPTY, ItemStack.EMPTY, HeatLevel.HOT, true);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)

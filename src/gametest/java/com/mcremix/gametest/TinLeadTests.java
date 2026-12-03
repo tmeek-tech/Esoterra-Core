@@ -33,6 +33,8 @@ import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModMetals;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModPowerGrid;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.deployer.DeployerApplicationRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
@@ -78,9 +80,10 @@ public class TinLeadTests {
 
 	/**
 	 * Cassiterite and galena break with a flint pickaxe into themselves, and stream tin in river gravel and sand with a
-	 * flint shovel. Cassiterite fires Hot straight into tin, an oxide as malachite is; galena roasts Hot into litharge,
-	 * giving off sulfur dioxide, and litharge fires Hot into lead. Neither is raw ore, so neither melts or crushes
-	 * straight into metal, and Create's crushing of any tin or lead ore, another mod's too, gives the mineral.
+	 * flint shovel. Galena roasts Hot into litharge, giving off sulfur dioxide. Since 0.92.0, when every metal is cast,
+	 * cassiterite and litharge melt Hot in a crucible into tin and lead, as hot as they fired until then, and fire into
+	 * nothing; galena, a sulfide, still has to be roasted first. Neither ore is raw ore, and Create's crushing of any tin
+	 * or lead ore, another mod's too, gives the mineral.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void cassiteriteAndGalenaGoTheirOwnWaysToTinAndLead(GameTestHelper h) {
@@ -100,15 +103,24 @@ public class TinLeadTests {
 		h.assertTrue(ModOres.ore(Mineral.CASSITERITE, Host.LIMESTONE) == null,
 			"cassiterite should not occur in limestone");
 
-		fires(h, ModOres.CASSITERITE.get(), ModMetals.TIN_INGOT.get(), HeatLevel.HOT, false);
 		fires(h, ModOres.GALENA.get(), ModOres.LITHARGE.get(), HeatLevel.HOT, true);
-		fires(h, ModOres.LITHARGE.get(), ModMetals.LEAD_INGOT.get(), HeatLevel.HOT, false);
-		var raw = ItemTags.create(new ResourceLocation("forge", "raw_materials"));
-		for (Item ore : List.of(ModOres.CASSITERITE.get(), ModOres.GALENA.get())) {
-			h.assertFalse(new ItemStack(ore).is(raw), ore + " should not be raw ore");
-			h.assertTrue(CrucibleRecipes.melting(h.getLevel(), new ItemStack(ore)).isEmpty(),
-				ore + " should not melt straight into metal");
+		for (Item oxide : List.of(ModOres.CASSITERITE.get(), ModOres.LITHARGE.get())) {
+			MoltenMetal metal = oxide == ModOres.CASSITERITE.get() ? MoltenMetal.TIN : MoltenMetal.LEAD;
+			h.assertTrue(KilnProcessing.find(h.getLevel(), new ItemStack(oxide)).isEmpty(),
+				oxide + " should no longer fire: tin and lead are cast");
+			var melt = CrucibleRecipes.melting(h.getLevel(), new ItemStack(oxide));
+			h.assertTrue(melt.isPresent() && melt.get().getHeat() == HeatLevel.HOT
+				&& melt.get().getResult().isFluidEqual(metal.stack(1))
+				&& melt.get().getResult().getAmount() == MoltenMetal.INGOT,
+				oxide + " should melt Hot into an ingot's worth of " + metal + ", melts " + melt.map(
+					r -> r.getHeat() + " into " + r.getResult().getAmount() + " mB of " + MoltenMetal.of(r.getResult()))
+					.orElse("not at all"));
 		}
+		var raw = ItemTags.create(new ResourceLocation("forge", "raw_materials"));
+		for (Item ore : List.of(ModOres.CASSITERITE.get(), ModOres.GALENA.get()))
+			h.assertFalse(new ItemStack(ore).is(raw), ore + " should not be raw ore");
+		h.assertTrue(CrucibleRecipes.melting(h.getLevel(), ModOres.GALENA.asStack()).isEmpty(),
+			"galena should be roasted first, not melted straight into lead");
 		var recipes = h.getLevel().getRecipeManager();
 		record Crush(String metal, Block ore, Item mineral) {}
 		for (Crush crush : List.of(new Crush("tin", ModOres.ore(Mineral.CASSITERITE, Host.GRANITE), ModOres.CASSITERITE.get()),
@@ -192,8 +204,9 @@ public class TinLeadTests {
 
 	/**
 	 * Three copper ingots, one of tin and a clay ball make a bronze mix, which fires Hot into four bronze ingots, so
-	 * bronze comes before iron. Bronze tools rank after flint and before iron: a bronze pickaxe mines what flint does but
-	 * not gold quartz, and they last three times as long as flint.
+	 * bronze comes before iron: since 0.92.0 the copper and tin are cast, poured by a hand crank of stone. Neither
+	 * Create's mixer nor this mod's mixes bronze or brass any more. Bronze tools rank after flint and before iron: a
+	 * bronze pickaxe mines what flint does but not gold quartz, and they last three times as long as flint.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void bronzeIsFiredHotIntoToolsBetweenFlintAndIron(GameTestHelper h) {
@@ -201,6 +214,13 @@ public class TinLeadTests {
 		h.assertTrue(takes(mix, new ItemStack(Items.COPPER_INGOT)) && takes(mix, ModMetals.TIN_INGOT.asStack())
 			&& takes(mix, new ItemStack(Items.CLAY_BALL)) && mix.getIngredients().size() == 5,
 			"three copper, a tin and a clay ball should make a bronze mix");
+		var recipes = h.getLevel().getRecipeManager();
+		for (Recipe<?> r : recipes.getRecipes())
+			if (r.getType() == AllRecipeTypes.MIXING.getType()) {
+				ItemStack made = r.getResultItem(h.getLevel().registryAccess());
+				h.assertFalse(made.is(ModMetals.BRONZE_INGOT.get()) || made.is(AllItems.BRASS_INGOT.get()),
+					r.getId() + " should not mix brass or bronze: both are alloyed in the crucible");
+			}
 		var fired = KilnProcessing.find(h.getLevel(), ModMetals.BRONZE_MIX.asStack());
 		h.assertTrue(fired.isPresent() && fired.get().minHeat() == HeatLevel.HOT
 			&& fired.get().result().is(ModMetals.BRONZE_INGOT.get()) && fired.get().result().getCount() == 4,

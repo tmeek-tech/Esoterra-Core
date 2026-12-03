@@ -5,7 +5,7 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModOres;
-import com.simibubi.create.AllItems;
+import com.simibubi.create.AllFluids;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -60,14 +60,12 @@ public class BasinScenes {
 			.placeNearTarget();
 		scene.idle(90);
 
-		// brass is a heated recipe: copper and zinc wait in the basin until it is hot enough
-		ItemStack copper = new ItemStack(Items.COPPER_INGOT);
-		ItemStack zinc = AllItems.ZINC_INGOT.asStack();
-		scene.overlay().showControls(util.vector().topOf(basin), Pointing.LEFT, 30).withItem(copper);
-		scene.overlay().showControls(util.vector().topOf(basin), Pointing.RIGHT, 30).withItem(zinc);
+		// melting honey is a heated recipe: the honey block waits in the basin until it is hot enough. Brass was the
+		// example until 0.92.0, when its mixing went (it is alloyed in the crucible)
+		ItemStack honey = new ItemStack(Items.HONEY_BLOCK);
+		scene.overlay().showControls(util.vector().topOf(basin), Pointing.RIGHT, 30).withItem(honey);
 		scene.idle(10);
-		scene.world().createItemOnBeltLike(basin, Direction.UP, copper);
-		scene.world().createItemOnBeltLike(basin, Direction.UP, zinc);
+		scene.world().createItemOnBeltLike(basin, Direction.UP, honey);
 		scene.idle(30);
 
 		Vec3 firebox = util.vector().blockSurface(kiln, Direction.WEST).add(0, -0.3, 0);
@@ -81,7 +79,7 @@ public class BasinScenes {
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Charcoal and coal burn only Hot: enough to warm a basin, not enough for heated recipes like brass")
+			.text("Charcoal and coal burn only Hot: enough to warm a basin, not enough for heated recipes like melting honey")
 			.pointAt(firebox)
 			.placeNearTarget();
 		scene.idle(100);
@@ -100,18 +98,16 @@ public class BasinScenes {
 			.text("A Searing fire heats it like a fed Blaze Burner. Burn Coal Coke, or fan charcoal with a Bellows")
 			.pointAt(firebox)
 			.placeNearTarget();
-		// at 64 RPM the mixer's head is down from its 20th tick to its 66th; as it rises, the copper and zinc are gone
-		// and the brass stays in the basin, which has no spout
+		// at 64 RPM the mixer's head is down from its 20th tick to its 66th; as it rises, the honey block is gone and
+		// its honey stays in the basin, which has no spout
 		scene.idle(70);
-		scene.world().modifyBlockEntityNBT(util.select().position(basin), BasinBlockEntity.class, nbt -> {
-			nbt.put("InputItems", new ItemStackHandler(9).serializeNBT());
-			ItemStackHandler output = new ItemStackHandler(9);
-			output.setStackInSlot(0, AllItems.BRASS_INGOT.asStack(2));
-			nbt.put("OutputItems", output.serializeNBT());
-		});
+		scene.world().modifyBlockEntityNBT(util.select().position(basin), BasinBlockEntity.class,
+			nbt -> nbt.put("InputItems", new ItemStackHandler(9).serializeNBT()));
+		ElectrolysisScenes.setBasin(scene, basin, FluidStack.EMPTY,
+			new FluidStack(AllFluids.HONEY.get().getSource(), 1000));
 		scene.idle(40);
 
-		HeatScenes.setKiln(scene, util, kiln, new ItemStack[] { ModOres.MALACHITE.asStack(4), ItemStack.EMPTY,
+		HeatScenes.setKiln(scene, util, kiln, new ItemStack[] { ModOres.HEMATITE.asStack(4), ItemStack.EMPTY,
 			ItemStack.EMPTY, ItemStack.EMPTY }, ModItems.COAL_COKE.asStack(7), ItemStack.EMPTY, HeatLevel.SEARING, true);
 		scene.overlay().showText(90)
 			.attachKeyFrame()

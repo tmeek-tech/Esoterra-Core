@@ -62,6 +62,12 @@ nether quartz in Create's crimsite, the ore of the Nether's quartz veins, which 
 own shards on the crimsite by default), dropping vanilla's quartz with vanilla's experience, and crushed as Create
 crushes vanilla's nether quartz ore. This writes the veins' feature, the tag of what they cut (netherrack alone) and
 takes vanilla's scattered nether quartz out of the Nether (Taran's card: the veins alone).
+
+0.92.0 (Taran: "Turn all ingot smelting recipes into crucible melting and casting recipes, except for blister steel and
+bronze"): no mineral fires into an ingot. Each melts in the crucible at its metal's heat, or at the heat it fired at if
+that was hotter (cassiterite and litharge Hot, copper matte and zinc calcine Searing), and the metal is poured; what was
+roasted first (chalcopyrite, sphalerite, galena) still roasts in the Furnace. A hand crank of stone tips a crucible, so
+copper and tin are poured, and bronze packed from them, before there is iron.
 """
 import json
 import math
@@ -1152,7 +1158,7 @@ METAL = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite
          'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead', 'armalcolite': 'titanium',
          'nether_quartz': 'quartz'}
 # the minerals that are raw ore as vanilla's raw iron, copper and gold are: Create crushes them, the crucible melts them.
-# Not cassiterite: tin melts Warm, but its ore only gives it up when the fire's carbon takes its oxygen
+# Not cassiterite: tin melts Warm, but its ore gives it up only Hot, so it has a melting of its own (recipes)
 RAW = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper', 'native_copper': 'copper',
        'gold_quartz': 'gold'}
 
@@ -1230,29 +1236,30 @@ def recipes():
     G.recipe('magnetization/magnetite', {
         'type': 'powergrid:magnetization', 'ingredients': [G.item('mcremix:magnetite')],
         'results': [G.item('minecraft:iron_nugget', 9), {'item': 'minecraft:iron_nugget', 'count': 9, 'chance': 0.75}]})
-    # copper: malachite gives up its carbon dioxide and native copper only melts; chalcopyrite is roasted to matte,
-    # and the matte blown Searing until the last of its sulfur is gone
-    firing('copper_ingot_from_malachite', 'mcremix:malachite', 'minecraft:copper_ingot', 'hot', 200,
-           ('mcremix:carbon_dioxide', 50))
-    firing('copper_ingot_from_native_copper', 'mcremix:native_copper', 'minecraft:copper_ingot', 'hot', 100)
-    firing('copper_matte', 'mcremix:chalcopyrite', 'mcremix:copper_matte', 'hot', 200, (SO2, 100))
-    firing('copper_ingot_from_copper_matte', 'mcremix:copper_matte', 'minecraft:copper_ingot', 'searing', 200,
-           (SO2, 50))
-    # zinc: sphalerite roasted to calcine, and the calcine fired Searing, the fire's carbon taking its oxygen
+    # every metal is cast since 0.92.0 (Taran: "Turn all ingot smelting recipes into crucible melting and casting
+    # recipes, except for blister steel and bronze"): what fired into an ingot in the Furnace melts in the crucible,
+    # at its metal's heat or the heat it fired at, whichever is hotter, an ingot's worth (90 mB) a piece, and the metal
+    # is poured. Malachite, native copper and gold quartz melt as raw copper and gold (gen_crucible_data's raw_*),
+    # Searing as their metals do; what is roasted first still roasts in the Furnace
+    # copper: chalcopyrite is roasted to matte, and the matte melts down Searing. Its sulfur all goes off in the
+    # roasting now (the matte's blowing gave off the last 50 mB until 0.92.0)
+    firing('copper_matte', 'mcremix:chalcopyrite', 'mcremix:copper_matte', 'hot', 200, (SO2, 150))
+    G.melting('copper_matte', G.item('mcremix:copper_matte'), 'copper', 90)
+    # zinc: sphalerite roasted to calcine, and the calcine melted Searing, as it fired until 0.92.0, though zinc
+    # itself melts Hot
     firing('zinc_calcine', 'mcremix:sphalerite', 'mcremix:zinc_calcine', 'hot', 200, (SO2, 100))
-    firing('zinc_ingot_from_zinc_calcine', 'mcremix:zinc_calcine', 'create:zinc_ingot', 'searing', 200)
-    # gold: fired out of its quartz, or crushed out of it. Until 0.87.0 it crushed as raw gold into Create's crushed
+    G.melting('zinc_calcine', G.item('mcremix:zinc_calcine'), 'zinc', 90, heat='searing')
+    # gold: melted out of its quartz, or crushed out of it. Until 0.87.0 it crushed as raw gold into Create's crushed
     # gold, which washed into nine nuggets and half the time a quartz; now the crushing wheel frees both itself
-    firing('gold_ingot_from_gold_quartz', 'mcremix:gold_quartz', 'minecraft:gold_ingot', 'hot', 200)
     G.recipe('crushing/gold_quartz', {
         'type': 'create:crushing', 'ingredients': [G.item('mcremix:gold_quartz')], 'processingTime': 400,
         'results': [G.item('minecraft:gold_nugget', 9), {'item': 'minecraft:quartz', 'chance': 0.5},
                     {'item': 'create:experience_nugget', 'count': 2, 'chance': 0.75}]})
-    # tin: cassiterite fired Hot, the fire's carbon taking its oxygen (0.45.0)
-    firing('tin_ingot_from_cassiterite', 'mcremix:cassiterite', 'mcremix:tin_ingot', 'hot', 200)
-    # lead: galena roasted to litharge, giving off sulfur dioxide, and the litharge fired Hot into lead
+    # tin: cassiterite melted Hot, as it fired from 0.45.0 to 0.92.0, though tin itself melts Warm
+    G.melting('cassiterite', G.item('mcremix:cassiterite'), 'tin', 90, heat='hot')
+    # lead: galena roasted to litharge, giving off sulfur dioxide, and the litharge melted Hot into lead
     firing('litharge', 'mcremix:galena', 'mcremix:litharge', 'hot', 200, (SO2, 100))
-    firing('lead_ingot_from_litharge', 'mcremix:litharge', 'mcremix:lead_ingot', 'hot', 200)
+    G.melting('litharge', G.item('mcremix:litharge'), 'lead', 90, heat='hot')
     # titanium: ilmenite crushed is black sand, which the electromagnet sorts into rutile. Since Taran's ask of
     # 2026-11-30 (titanium has to be mined) it is the only black sand: basalt no longer crushes or mills into it, and
     # the beaches' ilmenite sand, which washed into it, is gone
@@ -1462,25 +1469,26 @@ SUMMARIES = {
     'magnetite': ('Black and _magnetic_, in lenses deep in the _deepslate_. Fires into a bloom, or Power Grid\'s '
                   '_electromagnet_ sorts it for more iron.'),
     'malachite': ('Green copper ore near the ground: on top of copper deposits, and under _deserts_, _badlands_ and '
-                  '_savannas_. _Fire_ it _Hot_ into copper.'),
+                  '_savannas_. _Melt_ it _Searing_ in a crucible and cast the copper.'),
     'chalcopyrite': ('Brassy copper ore in big bodies under _hills_ and _mountains_. _Roast_ it _Hot_ into _copper '
                      'matte_ first, and mind the _sulfur dioxide_.'),
-    'copper_matte': 'Roasted chalcopyrite. _Fire_ it _Searing_ to blow out the last sulfur, and copper is left.',
-    'native_copper': 'Copper as the ground made it, in sheets through _basalt_. It only needs _melting_.',
+    'copper_matte': 'Roasted chalcopyrite. _Melt_ it _Searing_ in a crucible, and the copper runs out of it.',
+    'native_copper': ('Copper as the ground made it, in sheets through _basalt_. It only needs _melting_, '
+                      '_Searing_, in a crucible.'),
     'sphalerite': ('Zinc ore, in pods through _limestone_ and stone. _Roast_ it _Hot_ into _zinc calcine_, giving '
                    'off _sulfur dioxide_.'),
-    'zinc_calcine': "Roasted sphalerite. _Fired Searing_, the fire's carbon takes its oxygen and leaves _zinc_.",
+    'zinc_calcine': "Roasted sphalerite. _Melted Searing_ in a crucible, it gives up its oxygen and leaves _zinc_.",
     'gold_quartz': ('Milky quartz shot through with gold, in long thin veins, richest under _badlands_ and '
-                    '_mountains_. _Crush_ it, or _fire_ it _Hot_.'),
+                    '_mountains_. _Crush_ it, or _melt_ it _Searing_ in a crucible.'),
     'ilmenite': ('Black titanium ore, in seams low in the _Basalt Galleries_, from y -689 down (deep in the '
                  '_deepslate_ without them). Crushed, it is _black sand_.'),
     'pyrite': ('_Fool\'s gold_, scattered through the rock. _Roasted Hot_ it turns to _hematite_, giving off '
                '_sulfur dioxide_.'),
     'cassiterite': ("Tin's ore, dark and heavy: in steep lodes round _granite_, and as pebbles in the sand and gravel "
-                    'under some _rivers_. _Fire_ it _Hot_ into tin.'),
+                    'under some _rivers_. _Melt_ it _Hot_ in a crucible and cast the tin.'),
     'galena': ("Lead's ore, in grey cubes: in pods with _zinc_ through _limestone_, and in veins. _Roast_ it _Hot_ into "
                '_litharge_, giving off _sulfur dioxide_.'),
-    'litharge': 'Roasted galena. _Fired Hot_, the fire\'s carbon takes its oxygen and leaves _lead_.',
+    'litharge': 'Roasted galena. _Melted Hot_ in a crucible, it gives up its oxygen and leaves _lead_.',
     'armalcolite': ("Titanium ore found only on the _moon_, named for Apollo 11's crew: in the hearts of the _ilmenite_ "
                     'beds under its _dark plains_. _Crush_ it for _rutile_.'),
 }

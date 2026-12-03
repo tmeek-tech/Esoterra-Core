@@ -2809,6 +2809,31 @@ def gen_recipes():
     # ancient debris needs a Blazing kiln (see firing/netherite_scrap), not a lava fan
     disabled('minecraft', 'netherite_scrap')
     disabled('minecraft', 'netherite_scrap_from_blasting')
+    # every ingot is cast now (Taran, 0.92.0: "Turn all ingot smelting recipes into crucible melting and casting
+    # recipes, except for blister steel and bronze"): vanilla's copper and gold ores and raw ores no longer smelt or
+    # blast into ingots, nor Create's raw zinc. They melt in the crucible instead (gen_crucible_data), and the metal is
+    # poured into sand molds or onto the ground, where it sets as rough metal that mines back into ingots
+    for metal, sources in (('copper', ('copper_ore', 'deepslate_copper_ore', 'raw_copper')),
+                           ('gold', ('gold_ore', 'deepslate_gold_ore', 'nether_gold_ore', 'raw_gold'))):
+        for source in sources:
+            for how in ('smelting', 'blasting'):
+                disabled('minecraft', f'{metal}_ingot_from_{how}_{source}')
+    disabled('create', 'smelting/zinc_ingot_from_raw_ore')
+    disabled('create', 'blasting/zinc_ingot_from_raw_ore')
+    # nor, where Immersive Weathering is, its iron blocks, doors and trapdoors, clean or rusted, back into an ingot:
+    # they melt in the crucible as that ingot's worth (gen_crucible_data)
+    for stage in IW_IRON_STAGES:
+        for how in ('', '_blasting'):
+            disabled('immersive_weathering', f'iron_ingot_from_{stage}_block{how}')
+    # brass and bronze are alloyed in the crucible, not stirred in a heated basin (Taran, 0.92.0: "Remove mixing
+    # recipes for brass and bronze"); bronze's own mixing recipe is gone from gen_metals
+    disabled('create', 'mixing/brass_ingot')
+    # the hand crank takes stone where Create's takes andesite alloy (Taran, 0.92.0), so a crucible is tipped and
+    # poured before there is iron or zinc for the alloy: copper and tin are cast, and bronze packed from them, first
+    write_json(data('create', 'recipes', 'crafting', 'kinetics', 'hand_crank.json'), {
+        'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['CCC', '  A'],
+        'key': {'A': {'tag': 'forge:stone'}, 'C': {'tag': 'minecraft:planks'}},
+        'result': item('create:hand_crank'), 'show_notification': True})
 
     # smokers and blast furnaces are villager workstations only; build them around a kiln or a salvaged furnace
     core = [item('mcremix:kiln'), item('minecraft:furnace')]
@@ -4822,7 +4847,9 @@ def gen_fluid_textures():
     save_png(metal_block_texture('steel'), asset('textures', 'block', 'steel_block.png'))
     save_png(metal_block_texture('aluminium'), asset('textures', 'block', 'aluminium_block.png'))
 
-    fired = ((0xB0, 0x6A, 0x48), (0x7E, 0x46, 0x2E), (0xCA, 0x86, 0x60))
+    # a darker brown since 0.92.0 (Taran: "Make crucibles a darker brown"), a quarter darker and less orange than the
+    # terracotta it was ((0xB0, 0x6A, 0x48) and its shades), with the same soft mottling and soot
+    fired = ((0x7C, 0x50, 0x38), (0x5A, 0x38, 0x28), (0x94, 0x66, 0x4A))
     inside = ((0x3E, 0x32, 0x2E), (0x24, 0x1C, 0x1A), (0x5C, 0x4A, 0x42))
     # a pot's walls show rows 2-14 of its texture; a big pot's, rows 4-46 of one three times the size
     save_png(clay_texture(1230, *fired, soot=0.55, rim=(2, 3)), asset('textures', 'block', 'crucible.png'))
@@ -5188,9 +5215,17 @@ BLOCK_PATTERNS = ['minecraft:iron_block', 'minecraft:gold_block', 'minecraft:cop
                   'mcremix:aluminium_block', 'mcremix:tin_block', 'mcremix:lead_block', 'mcremix:bronze_block']
 
 
-def melting(path, ingredient, metal, amount):
-    recipe('melting/' + path, {'type': 'mcremix:melting', 'ingredient': ingredient,
-                               'result': {'fluid': f'mcremix:molten_{metal}', 'amount': amount}})
+# Immersive Weathering's stages of iron, each with an item tag of what it smelted back into an ingot until 0.92.0
+IW_IRON_STAGES = ('clean', 'exposed', 'weathered', 'rusted')
+
+
+def melting(path, ingredient, metal, amount, heat=None):
+    """What the crucible melts `ingredient` into. With no `heat` it melts at its metal's own heat (MeltingRecipe)."""
+    obj = {'type': 'mcremix:melting', 'ingredient': ingredient,
+           'result': {'fluid': f'mcremix:molten_{metal}', 'amount': amount}}
+    if heat:
+        obj['heat'] = heat
+    recipe('melting/' + path, obj)
 
 
 # the ingots in each piece of gear, as crafted
@@ -5238,6 +5273,18 @@ def gen_crucible_data():
             melting(f'raw_{metal}_block', {'tag': f'forge:storage_blocks/raw_{metal}'}, metal, 810)
     # blister steel only needs the press to beat it into ingots, but melts as well as any steel
     melting('blister_steel', item('mcremix:blister_steel'), 'steel', 90)
+    # vanilla's own copper and gold ore blocks, wherever one still turns up, melt for the ingot they smelted into until
+    # 0.92.0 (the nether's gold ore too: mined, it gives nuggets as ever)
+    melting('copper_ore', [item('minecraft:copper_ore'), item('minecraft:deepslate_copper_ore')], 'copper', 90)
+    melting('gold_ore', [item('minecraft:gold_ore'), item('minecraft:deepslate_gold_ore'),
+                         item('minecraft:nether_gold_ore')], 'gold', 90)
+    # Immersive Weathering's iron blocks, doors and trapdoors, which it smelted back into an ingot until 0.92.0, when
+    # it is there
+    for stage in IW_IRON_STAGES:
+        write_json(data('mcremix', 'recipes', 'melting', f'immersive_weathering_{stage}_iron.json'), {
+            'conditions': [{'type': 'forge:mod_loaded', 'modid': 'immersive_weathering'}],
+            'type': 'mcremix:melting', 'ingredient': {'tag': f'immersive_weathering:{stage}_iron_smelting'},
+            'result': {'fluid': 'mcremix:molten_iron', 'amount': 90}})
     gear_melting()
 
     def alloying(name, fluids, result, amount, heat, time, items=()):
@@ -5246,7 +5293,7 @@ def gen_crucible_data():
             'fluids': [{'fluid': f'mcremix:molten_{m}', 'amount': a} for m, a in fluids],
             'items': [{'ingredient': i, 'count': c} for i, c in items],
             'result': {'fluid': f'mcremix:molten_{result}', 'amount': amount}, 'heat': heat, 'time': time})
-    # Create mixes brass from an ingot each of copper and zinc
+    # brass as Create's heated mixer made it until 0.92.0: an ingot each of copper and zinc
     alloying('brass', [('copper', 90), ('zinc', 90)], 'brass', 180, 'searing', 40)
     # crucible steel: four ingots of iron and a coke, in a quarter of the time a cementation pack takes
     alloying('steel', [('iron', 360)], 'steel', 360, 'blazing', 200, items=[({'tag': 'mcremix:coke'}, 1)])
@@ -5378,11 +5425,13 @@ def fluid_lang():
         'block.mcremix.crucible': 'Crucible',
         'block.mcremix.crucible.tooltip.summary': (
             'Melts metal, ore, and metal _tools and armour_ (into half their metal) with the heat _underneath_ it, '
-            'and _tips over_ as its shaft turns to pour. _27 placed as a cube_ join into one big crucible.'),
+            'and _tips over_ as its shaft turns to pour. Copper, tin, lead, zinc and gold are all _cast_ from one. '
+            '_27 placed as a cube_ join into one big crucible.'),
         'block.mcremix.crucible.tooltip.condition1': 'Heat',
         'block.mcremix.crucible.tooltip.behaviour1': (
-            'Zinc and aluminium melt _Hot_; copper, gold and brass _Searing_; iron, steel and netherite need a '
-            '_superheated_ Blaze Burner. A big crucible needs heat under _every column_, and melts nine times as fast.'),
+            'Tin and lead melt _Warm_; zinc and aluminium _Hot_; copper, gold and brass _Searing_; iron, steel and '
+            'netherite _Blazing_. A _Furnace_ under it heats it as hot as the Furnace is. A big crucible needs heat '
+            'under _every column_, and melts nine times as fast.'),
         'block.mcremix.crucible.tooltip.condition2': 'Turning its shaft',
         'block.mcremix.crucible.tooltip.behaviour2': (
             '_A full turn_ lays it on its side, and turning back stands it up. It pours whatever rises _over the lip_ '

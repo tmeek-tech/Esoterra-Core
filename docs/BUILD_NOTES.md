@@ -9573,3 +9573,103 @@ and have no fringe; only new chunks get the new ore and the fringe, and where ol
 the other ore. There is no switch for the veins: a data pack can take `mcremix:nether_quartz_veins` out with a biome
 modifier, and put the scattered quartz back by overriding `remove_scattered_quartz.json`. The fringe falls in the gaps
 inside a vein as well as round it.
+
+## 129. Every ingot cast but bronze, a hand crank of stone, darker crucibles, coal seams that fray out, and rotted wood in shipwrecks, mineshafts and strongholds (0.92.0)
+
+Taran wrote on 2026-12-03 at 13:22 UTC: "Can you coordinate these changes and fixes? - Make crucibles a darker brown -
+Make thin coal seams so that the veins don't end ubruptly. - Use the rotted wood blocks for shipwrecks, in strongholds,
+and in abandoned mineshafts. - Turn all ingot smelting recipes into crucible melting and casting recipes, except for
+blister steel and bronze. - Remove mixing recipes for brass and bronze.", and at 13:54: "For the hand crank recipe, can
+you have it take stone instead of andesite alloy?" Read as: no fire makes an ingot but the Bronze Mix's (blister steel
+is pressed, not fired, into steel), every ore that fired or smelted into one melts in the crucible instead, and the
+crucible is heated and tipped early enough that copper and tin are still cast before iron. Built on main at 0.90.0
+(ea207440), the shared source, as 0.91.0 (#86, written back at 15:06 UTC); a thread of Taran's Exploration Remix
+project merged its own 0.91.0 (section 128, the nether quartz veins, #87) into main at 15:08, so this merged main in
+and became 0.92.0, with both.
+
+**Casting** (project memory `crucible-casting-cards.md`).
+- Off: vanilla's smelting and blasting of copper and gold ores (deepslate and the Nether's gold ore too) and of raw
+  copper and gold into ingots, Create's of raw zinc, and the Furnace's firing of malachite, native copper, copper matte,
+  gold quartz, zinc calcine, cassiterite and litharge into ingots (`firing/*_ingot_from_*`), and where Immersive
+  Weathering is, its smelting and blasting of its iron blocks, doors and trapdoors, clean or rusted, back into an ingot
+  (found by the companions' GameTests). Each melts in the crucible instead, 90 mB a piece, at its metal's heat or the
+  heat it fired at, whichever is hotter: malachite, native copper and gold quartz as raw copper and gold, and the matte,
+  vanilla's copper ore and the calcine Searing; cassiterite and litharge Hot (tin and lead melt Warm, but their ores
+  give them up only Hot). Roasting chalcopyrite, sphalerite and galena stays in the Furnace; the matte's roasting gives
+  off all its sulfur dioxide (150 mB), since nothing blows it now. Kept: iron's bloom, the blast furnace's pig iron, the
+  Arc Furnace's titanium, blister steel, and vanilla's smelting of iron and gold tools down to nuggets (not ingots).
+- **A Furnace heats a crucible standing on it** as hot as its chamber (`CrucibleBlockEntity.heatUnder`, the block's
+  `heat` property), fanned or not, so a crucible on a Furnace of Coal Coke is Searing and melts copper with no trip to
+  the Nether; on charcoal it is Hot.
+- **Mixing gone**: Create's `mixing/brass_ingot` is off and the mod's `mixing/bronze_ingot` removed. Brass is alloyed
+  only in the crucible (an ingot each of copper and zinc, Searing), bronze there too or from the Bronze Mix (three copper
+  ingots, one tin and a clay ball, fired Hot into four), which stays.
+- **The hand crank takes stone** (Taran): `create:crafting/kinetics/hand_crank` is three planks over a `forge:stone`
+  (Create's millstone takes the same tag) where Create's takes andesite alloy. So before any iron or zinc: copper over
+  Coal Coke and tin over charcoal melt in a crucible on a Furnace, a stone crank tips it, the metal poured on the ground
+  sets as rough metal that a flint pickaxe mines back into ingots, and the ingots pack into the Bronze Mix. A card about
+  how bronze should come before iron was withdrawn when Taran's ask settled it.
+- Tooltips, Ponder text and quests follow. The basin scene and its tests melt a honey block where they mixed brass; the
+  bellows scene fires a Bronze Mix where it fired malachite; the heat and crucible scenes name glass, bronze and Coal
+  Coke at Hot and a Furnace of Coal Coke at Searing. In the quest book the Hearth's Hot quest is Glass and Roasting, Tin
+  and Lead and Copper wait on a new Pouring quest in Molten Metal (a hand crank and a copper ingot, before Sand Molds),
+  and Brass is melted together (175 quests, 174 before).
+
+**Darker crucibles.** The fired clay's palette in `gen_assets` goes from terracotta's (0xB0, 0x6A, 0x48) to
+(0x7C, 0x50, 0x38), its shadow and light likewise, with the same mottling and soot, for the small and big pots: mean
+luma 108 to 81, the darkest pixel 59, nothing near black. Its map colour is terracotta brown. The inside, frame and
+unfired crucible are as they were.
+
+**Coal seams that fray out** (`ores/Body`, `Formation.Spec.fray`). A seam that frays (coal's and the Deep Gardens',
+`fray(0.5)`) thins to a block at its edge, where before it stopped there two or three thick, and runs on past it a block
+thick, out to half as far again as its size, in patches (a noise of its own, four blocks across) that thin out the
+further out they are, until the last gives out. Other seams end at their edge as before. The body's reach and the
+cells it is looked for in grow to match, so no fray is cut off at a cell's edge.
+
+**Rotted wood in old structures** (`village/StructureRot`, `mixin/StructureStartMixin`). As each chunk of a structure is
+placed (`StructureStart.placeInChunk`, which `/place structure` uses too), the wood its pieces set there rots by the
+structure tags `mcremix:rots/most` (`#minecraft:shipwreck`, 0.7 of it), `rots/some` (`#minecraft:mineshaft`, 0.45) and
+`rots/little` (`minecraft:stronghold`, 0.3), which a pack can add its own structures to; villages rot as ruins, as
+before, and nothing else rots. Wood standing in water (waterlogged) is 1.3 times as likely to have rotted, and rot
+comes in patches three blocks across, a layer of three high at a time, as a ruin's does. Every roll is seeded by the
+world and the block's place, a door's by its lower half's, so a structure rots the same whichever chunk comes first; a
+door rots whole whichever half is met first. Rotted blocks keep every property (facing, half, hinge, open, fence arms,
+water) and are set without telling their neighbours, as world generation sets blocks, so under `/place` a door's sound
+half doesn't fall from its rotted one. A mineshaft's corridors and crossings lay their floor planks a block under
+their own boxes where they cross a cave, and a corridor props its floor on log pillars as much as 20 blocks further
+down, to the cave's floor: that wood rots too (`StructureRot.below`, 21 blocks under a corridor's box, one under a
+crossing's), which the first count of a real mineshaft found missing (0.39 of its wood rotted, not 0.45). The rotted
+wood's tooltips say where it is found.
+
+**Tests.** New: `CastingTests` (no fire's recipe makes an ingot but bronze from the Bronze Mix; three Furnaces, on
+coke, charcoal and unlit, melt copper and tin, tin only, and nothing in the crucibles on them; the hand crank takes
+planks and stone, not andesite alloy), `StructureRotTests` (each structure's share by its tag; every kind rots as it
+stood; a door rots whole whichever half the rot reaches; each share rots near enough, more in the wet and never less;
+a shipwreck placed far off a chunk at a time, last chunk first, in world generation's regions, rots most of its wood,
+each block as its place says; a mineshaft corridor built over a cave 21 deep floors it and props it on four pillars of
+20 logs, and that wood rots as its place says, the deepest logs in part, while the planks the pillars stand on stay
+sound), `OreTests.coalSeamsThinOutPastTheirEdge`, `KilnBasinTests.brassIsNoLongerMixed`. Changed: the ore and tin and
+lead tests expect meltings where they expected firings; the basin tests melt honey; the bellows test fires sand; the
+kiln and Furnace tests use recipes still fired; `RuinTests.ruinsAreTheSameAcrossChunks` leaves out plants, vines, moss
+carpet and snow, which grow or settle on a ruin after it is placed (the new tests moved its ruins onto ground where a
+fallen log's vines differ from chunk to chunk; the ruin's blocks still have to match).
+
+**Checked** on 2026-12-03. As 0.91.0, before the merge: GameTests 745 of 745 plain, 753 of 753 with `-Pcompanions`
+and 745 of 745 with `-Pquests` (175 quests), 11 new; its jar (`3f745b0c…2434d8da60`) is out of `builds` again. Merged
+with main's 0.91.0 as 0.92.0: `./gradlew build`: `mcremix-1.20.1-0.92.0.jar`, 10,294,418 bytes, SHA-256 `87c54eb1…bf41a7d5f8`, in
+`builds` with its zip; GameTests 751 of 751 plain, 759 of 759 with `-Pcompanions` and 751 of
+751 with `-Pquests`. gen_assets, gen_quests and gen_rot run again on the merged source change nothing;
+`check_zfight` finds 0 fights. On a dev server (seed 20261203), driven over RCON, the wood of generated
+structures counted by tag: a shipwreck's 0.80 rotted (475 of 595), a stronghold's 0.30 (86 of 287), a mineshaft's 0.39
+(866 of 2,193) and, once the wood under its corridors rotted too, 0.46 (996 of 2,179) on a new world of the same seed.
+One review round, the test runs and that count found four bugs, all fixed: a door's sound half fell from its rotted one
+under `/place`, the crucible's tooltip said every ingot is cast, Immersive Weathering smelted its iron back into ingots,
+and the wood under a mineshaft's corridors never rotted. The crucible's texture before and after is in
+`builds/screenshots/0.92.0`.
+
+**Known gaps** (not to fix unless asked): the darker crucibles and the rotted structures were not looked at in a dev
+client, and a frayed coal seam was measured in a GameTest, not seen in a generated world. Structures from other mods
+rot only if a pack adds them to the `rots` tags. Wood a structure's piece sets outside its own box rots only where
+`StructureRot.below` knows of it (a mineshaft's corridors and crossings); none other was found. Read as outside the ask,
+and kept: iron's ores fire into a bloom that is pressed into an ingot, the blast furnace taps pig iron and the Arc
+Furnace makes titanium, none of them firing an ore straight into an ingot.

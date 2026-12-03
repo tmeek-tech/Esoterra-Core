@@ -11,6 +11,7 @@ import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllFluids;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
@@ -29,6 +30,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.items.IItemHandler;
@@ -36,13 +38,14 @@ import net.minecraftforge.items.IItemHandler;
 /**
  * A kiln under a Create basin heats it by its own fire, as a blaze burner would, and passes the heat from below up as
  * it is. It burns fuel for the basin only when the basin holds ingredients and the fuel is hot enough for heated
- * recipes. Brass (copper and zinc, a heated mixing recipe) is the yardstick, read the way Create's mixer reads it.
+ * recipes. Melting a honey block into honey (a heated mixing recipe) is the yardstick, read the way Create's mixer
+ * reads it; brass was until 0.92.0, when its mixing went (Taran: "Remove mixing recipes for brass and bronze").
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
 public class KilnBasinTests {
 
-	/** A basin on the kiln at {@code kiln}, holding a copper and a zinc ingot when {@code ingredients}. */
+	/** A basin on the kiln at {@code kiln}, holding a honey block when {@code ingredients}. */
 	static BasinBlockEntity basinOn(GameTestHelper h, BlockPos kiln, boolean ingredients) {
 		BlockPos pos = kiln.above();
 		h.setBlock(pos, AllBlocks.BASIN.getDefaultState());
@@ -50,17 +53,15 @@ public class KilnBasinTests {
 			h.fail("no basin", pos);
 			return null;
 		}
-		if (ingredients) {
-			basin.inputInventory.insertItem(0, new ItemStack(Items.COPPER_INGOT), false);
-			basin.inputInventory.insertItem(1, AllItems.ZINC_INGOT.asStack(), false);
-		}
+		if (ingredients)
+			basin.inputInventory.insertItem(0, new ItemStack(Items.HONEY_BLOCK), false);
 		return basin;
 	}
 
-	static Recipe<?> brass(GameTestHelper h) {
-		ResourceLocation id = new ResourceLocation("create", "mixing/brass_ingot");
+	static Recipe<?> honey(GameTestHelper h) {
+		ResourceLocation id = new ResourceLocation("create", "mixing/honey");
 		Recipe<?> recipe = h.getLevel().getRecipeManager().byKey(id).orElse(null);
-		h.assertTrue(recipe != null, "Create's brass mixing recipe is missing");
+		h.assertTrue(recipe != null, "Create's honey mixing recipe is missing");
 		return recipe;
 	}
 
@@ -79,7 +80,7 @@ public class KilnBasinTests {
 	}
 
 	/**
-	 * Eight kilns, each with a basin on top. Lit coke, and lit charcoal fanned by a bellows, heat the basin for brass;
+	 * Eight kilns, each with a basin on top. Lit coke, and lit charcoal fanned by a bellows, heat the basin for honey;
 	 * plain charcoal only warms it, and a lit kiln burns its fuel under an empty basin all the same; coke never lit
 	 * stays in the firebox. A fed blaze burner under a kiln heats the basin through it, a soul campfire (Searing for the
 	 * kiln's chamber) only warms it, and a superheated burner superheats it.
@@ -106,19 +107,19 @@ public class KilnBasinTests {
 		KilnTests.kiln(h, unlit).insertFuel(new ItemStack(ModItems.COAL_COKE.get(), 2));
 
 		h.runAtTickTime(60, () -> {
-			Recipe<?> brass = brass(h);
+			Recipe<?> honey = honey(h);
 			List<String> wrong = new ArrayList<>();
-			expect(h, coke, onCoke, brass, true, BlazeBurnerBlock.HeatLevel.KINDLED, true, "heated", wrong);
-			expect(h, charcoal, onCharcoal, brass, true, BlazeBurnerBlock.HeatLevel.SMOULDERING, false, "warm", wrong);
-			expect(h, fanned, onFanned, brass, true, BlazeBurnerBlock.HeatLevel.KINDLED, true, "heated", wrong);
-			expect(h, burner, onBurner, brass, false, BlazeBurnerBlock.HeatLevel.KINDLED, true, "heated", wrong);
-			expect(h, soul, onSoul, brass, false, BlazeBurnerBlock.HeatLevel.SMOULDERING, false, "warm", wrong);
+			expect(h, coke, onCoke, honey, true, BlazeBurnerBlock.HeatLevel.KINDLED, true, "heated", wrong);
+			expect(h, charcoal, onCharcoal, honey, true, BlazeBurnerBlock.HeatLevel.SMOULDERING, false, "warm", wrong);
+			expect(h, fanned, onFanned, honey, true, BlazeBurnerBlock.HeatLevel.KINDLED, true, "heated", wrong);
+			expect(h, burner, onBurner, honey, false, BlazeBurnerBlock.HeatLevel.KINDLED, true, "heated", wrong);
+			expect(h, soul, onSoul, honey, false, BlazeBurnerBlock.HeatLevel.SMOULDERING, false, "warm", wrong);
 			// heated recipes run on superheated heat too, as on a superheated blaze burner
-			expect(h, superheated, onSuperheated, brass, false, BlazeBurnerBlock.HeatLevel.SEETHING, true, "superheated",
+			expect(h, superheated, onSuperheated, honey, false, BlazeBurnerBlock.HeatLevel.SEETHING, true, "superheated",
 				wrong);
 			// lit, coke burns under an empty basin too; never lit, it waits in the firebox
-			expect(h, empty, onEmpty, brass, true, BlazeBurnerBlock.HeatLevel.KINDLED, false, "heated", wrong);
-			expect(h, unlit, onUnlit, brass, false, BlazeBurnerBlock.HeatLevel.NONE, false, "none", wrong);
+			expect(h, empty, onEmpty, honey, true, BlazeBurnerBlock.HeatLevel.KINDLED, false, "heated", wrong);
+			expect(h, unlit, onUnlit, honey, false, BlazeBurnerBlock.HeatLevel.NONE, false, "none", wrong);
 			if (KilnTests.kiln(h, unlit).getFuelItem().getCount() != 2)
 				wrong.add("the unlit kiln should keep both coke, has " + KilnTests.kiln(h, unlit).getFuelItem());
 			// the soul campfire still makes the chamber Searing: only the basin is held back
@@ -129,17 +130,17 @@ public class KilnBasinTests {
 		});
 	}
 
-	/** One kiln: whether it burns fuel, what it gives the basin, whether brass matches, and what its goggles say. */
-	static void expect(GameTestHelper h, BlockPos pos, BasinBlockEntity basin, Recipe<?> brass, boolean burning,
-		BlazeBurnerBlock.HeatLevel heat, boolean brassMatches, String goggleKey, List<String> wrong) {
+	/** One kiln: whether it burns fuel, what it gives the basin, whether honey matches, and what its goggles say. */
+	static void expect(GameTestHelper h, BlockPos pos, BasinBlockEntity basin, Recipe<?> honey, boolean burning,
+		BlazeBurnerBlock.HeatLevel heat, boolean honeyMatches, String goggleKey, List<String> wrong) {
 		KilnBlockEntity kiln = KilnTests.kiln(h, pos);
 		String where = "kiln at " + pos + ": ";
 		if (kiln.isBurningFuel() != burning)
 			wrong.add(where + (burning ? "should" : "should not") + " be burning fuel");
 		if (kiln.basinHeat() != heat)
 			wrong.add(where + "gives the basin " + kiln.basinHeat() + ", want " + heat);
-		if (BasinRecipe.match(basin, brass) != brassMatches)
-			wrong.add(where + "brass " + (brassMatches ? "should" : "should not") + " match");
+		if (BasinRecipe.match(basin, honey) != honeyMatches)
+			wrong.add(where + "honey " + (honeyMatches ? "should" : "should not") + " match");
 		String keys = goggles(kiln);
 		if (!keys.contains("[mcremix.goggles.basin." + goggleKey + "]"))
 			wrong.add(where + "goggles should say basin." + goggleKey + ", say " + keys);
@@ -148,9 +149,12 @@ public class KilnBasinTests {
 			wrong.add(where + "goggles should " + (hint ? "" : "not ") + "say what would heat the basin");
 	}
 
-	/** The whole chain: copper and zinc in a basin on a coke-fired kiln, under a running mixer, become two brass. */
+	/**
+	 * The whole chain: a honey block in a basin on a coke-fired kiln, under a running mixer, melts into a bucket of
+	 * honey; and brass, whose mixing is gone since 0.92.0, waits in the basin unmixed.
+	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
-	public static void kilnHeatedBasinMixesBrass(GameTestHelper h) {
+	public static void kilnHeatedBasinMeltsHoney(GameTestHelper h) {
 		BlockPos kiln = p(4, 2, 4);
 		h.setBlock(kiln, ModBlocks.KILN.getDefaultState());
 		BasinBlockEntity basin = basinOn(h, kiln, true);
@@ -161,10 +165,32 @@ public class KilnBasinTests {
 		KilnTests.lit(h, kiln, new ItemStack(ModItems.COAL_COKE.get(), 2));
 
 		h.succeedWhen(() -> {
-			int brass = count(basin.getOutputInventory(), AllItems.BRASS_INGOT.get());
-			h.assertTrue(brass == 2, "the basin should end up with two brass ingots, has " + brass + "; the kiln gives it "
-				+ KilnTests.kiln(h, kiln).basinHeat());
-			h.assertTrue(count(basin.getInputInventory(), Items.COPPER_INGOT) == 0, "the copper should be used up");
+			int honey = ElectrolysisTests.amount(ElectrolysisTests.fluids(basin),
+				new FluidStack(AllFluids.HONEY.get().getSource(), 1));
+			h.assertTrue(honey == 1000, "the basin should end up with a bucket of honey, has " + honey
+				+ " mB; the kiln gives it " + KilnTests.kiln(h, kiln).basinHeat());
+			h.assertTrue(count(basin.getInputInventory(), Items.HONEY_BLOCK) == 0, "the honey block should be used up");
+		});
+	}
+
+	/** Copper and zinc in a basin on a coke-fired kiln, under a running mixer, stay as they are: brass is cast now. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void brassIsNoLongerMixed(GameTestHelper h) {
+		BlockPos kiln = p(4, 2, 4);
+		h.setBlock(kiln, ModBlocks.KILN.getDefaultState());
+		BasinBlockEntity basin = basinOn(h, kiln, false);
+		basin.inputInventory.insertItem(0, new ItemStack(Items.COPPER_INGOT), false);
+		basin.inputInventory.insertItem(1, AllItems.ZINC_INGOT.asStack(), false);
+		GT.motor(h, p(5, 6, 4), Direction.DOWN, 64);
+		h.setBlock(p(5, 5, 4), AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+		h.setBlock(p(4, 5, 4), AllBlocks.MECHANICAL_MIXER.getDefaultState());
+		KilnTests.lit(h, kiln, new ItemStack(ModItems.COAL_COKE.get(), 2));
+		h.runAtTickTime(160, () -> {
+			h.assertTrue(count(basin.getOutputInventory(), AllItems.BRASS_INGOT.get()) == 0,
+				"no brass should be mixed in a heated basin");
+			h.assertTrue(count(basin.getInputInventory(), Items.COPPER_INGOT) == 1
+				&& count(basin.getInputInventory(), AllItems.ZINC_INGOT.get()) == 1, "the copper and zinc should wait");
+			h.succeed();
 		});
 	}
 }

@@ -122,8 +122,8 @@ public class BellowsTests {
 	}
 
 	/**
-	 * A kiln on a lit campfire is Warm, too cold for raw copper. A bellows blowing into the campfire makes it Hot and
-	 * the copper fires; stopping the shaft drops it back to Warm.
+	 * A kiln on a lit campfire is Warm, too cold for sand. A bellows blowing into the campfire makes it Hot and the sand
+	 * fires into glass; stopping the shaft drops it back to Warm. (Raw copper until 0.92.0, when copper was cast.)
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 900)
 	public static void bellowsFansACampfireKilnToHot(GameTestHelper h) {
@@ -133,15 +133,15 @@ public class BellowsTests {
 		h.setBlock(still.below(), litCampfire());
 		h.setBlock(still, ModBlocks.KILN.getDefaultState());
 		bellows(h, bellows, Direction.WEST, 32);
-		kiln(h, fanned).insertIntoChamber(new ItemStack(Items.RAW_COPPER));
-		kiln(h, still).insertIntoChamber(new ItemStack(Items.RAW_COPPER));
+		kiln(h, fanned).insertIntoChamber(new ItemStack(Items.SAND));
+		kiln(h, still).insertIntoChamber(new ItemStack(Items.SAND));
 
 		h.startSequence()
 			.thenExecuteAfter(20, () -> {
 				KilnBlockEntity k = kiln(h, fanned), s = kiln(h, still);
 				h.assertTrue(s.getHeat() == HeatLevel.WARM, "a campfire alone should make a kiln Warm, it is " + s.getHeat());
 				h.assertTrue(s.getSlotState(0) == KilnBlockEntity.SlotState.TOO_COLD,
-					"raw copper over a bare campfire should be too cold, slot is " + s.getSlotState(0));
+					"sand over a bare campfire should be too cold, slot is " + s.getSlotState(0));
 				h.assertTrue(k.getHeat() == HeatLevel.HOT, "a fanned campfire should make the kiln Hot, it is " + k.getHeat());
 				h.assertTrue(k.isBoostedByBellows(), "the kiln should know it is fanned");
 				List<Component> lines = new ArrayList<>();
@@ -150,10 +150,10 @@ public class BellowsTests {
 					"kiln goggles should say it is fanned: " + Keys.of(lines));
 				expectEffect(h, bellows, "fanning");
 			})
-			.thenWaitUntil(() -> h.assertTrue(KilnTests.trayCount(kiln(h, fanned), Items.COPPER_INGOT) == 1,
-				"the fanned kiln should fire the raw copper"))
+			.thenWaitUntil(() -> h.assertTrue(KilnTests.trayCount(kiln(h, fanned), Items.GLASS) == 1,
+				"the fanned kiln should fire the sand"))
 			.thenExecute(() -> {
-				h.assertTrue(KilnTests.trayCount(kiln(h, still), Items.COPPER_INGOT) == 0, "the unfanned kiln should not");
+				h.assertTrue(KilnTests.trayCount(kiln(h, still), Items.GLASS) == 0, "the unfanned kiln should not");
 				((CreativeMotorBlockEntity) h.getBlockEntity(motor)).generatedSpeed.setValue(0);
 			})
 			.thenExecuteAfter(20, () -> {
@@ -181,7 +181,7 @@ public class BellowsTests {
 
 		kiln(h, charcoal).insertIntoChamber(new ItemStack(Items.RAW_IRON, 4));
 		KilnTests.lit(h, charcoal, new ItemStack(Items.CHARCOAL, 4));
-		kiln(h, plain).insertIntoChamber(new ItemStack(Items.RAW_COPPER, 4));
+		kiln(h, plain).insertIntoChamber(new ItemStack(Items.SAND, 4));
 		KilnTests.lit(h, plain, new ItemStack(Items.CHARCOAL, 4));
 		kiln(h, coke).insertIntoChamber(new ItemStack(Items.RAW_IRON, 4));
 		KilnTests.lit(h, coke, new ItemStack(ModItems.COAL_COKE.get(), 2));

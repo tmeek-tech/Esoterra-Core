@@ -24,7 +24,7 @@ final class Body {
 	static final int NO_DEPTH = Integer.MIN_VALUE;
 
 	private static final long EDGE = 0x5ED6E1L, WAVE = 0xA7E5L, PINCH = 0x91C4L, WEB = 0x3EBL, CLUMP = 0xC1B9L,
-		WITH = 0xACCE55L, CAP_LINE = 0xCA9L, XENO = 0x8E9011L;
+		WITH = 0xACCE55L, CAP_LINE = 0xCA9L, XENO = 0x8E9011L, FRAY = 0xF4A7L;
 	/** How far a vein's middle wanders off its plane, in blocks. */
 	private static final double WANDER = 1.5;
 	/** How far a pipe's middle wanders off its line as it rises, in blocks. */
@@ -83,7 +83,8 @@ final class Body {
 			up = high;
 		} else {
 			podT = podV = podR = null;
-			across = Math.max(a, c) * grow;
+			// seams that fray run on past their edge, as far again as a share of their size
+			across = Math.max(a, c) * grow * (1 + s.fray);
 			up = b * grow;
 		}
 		if (s.shape == Shape.SEAMS) {
@@ -167,7 +168,7 @@ final class Body {
 			case VEIN -> sq(u / a) <= grow;
 			case PODS -> Math.abs(u) <= a + 2 + spec.podMax * 1.2 && Math.abs(s) <= spec.podMax * 1.2;
 			case PIPE -> sq(Math.max(0, Math.abs(u) - Math.abs(tanDip) * b - PIPE_WANDER) / a) + sq(s / c) <= grow;
-			default -> sq(u / a) + sq(s / c) <= grow;
+			default -> sq(u / a) + sq(s / c) <= grow * sq(1 + spec.fray);
 		};
 	}
 
@@ -239,17 +240,24 @@ final class Body {
 			case SEAMS -> {
 				double q = sq(u / a) + sq(w / c);
 				double edge = 1 + s.rough * Hash.noise(seed ^ EDGE, x, z, 9);
-				if (q > edge)
-					return NONE;
-				d = q / edge;
+				// how far out into its fray a block is: 0 within its edge, 1 where the last of it gives out
+				double out = 0;
+				if (q > edge) {
+					if (s.fray <= 0)
+						return NONE;
+					out = (Math.sqrt(q / edge) - 1) / s.fray;
+					if (out >= 1)
+						return NONE;
+				}
+				d = Math.min(1, q / edge);
 				double h = dv - s.undulate * Hash.noise(seed ^ WAVE, x, z, 19);
-				double half = Math.max(0.5, b * (1 - 0.4 * d));
+				// a seam that frays thins to a block at its edge and runs on a block thick; one that does not stops there
+				double half = s.fray > 0 ? 0.5 + Math.max(0, b - 0.5) * (1 - d) : Math.max(0.5, b * (1 - 0.4 * d));
 				boolean in = false;
-				for (double seam : seams)
-					if (Math.abs(h - seam) <= half) {
-						in = true;
-						break;
-					}
+				for (int n = 0; n < seams.length && !in; n++)
+					// past its edge each seam breaks into patches, fewer and smaller the further out, until none is left
+					in = Math.abs(h - seams[n]) <= half
+						&& (out == 0 || 0.5 + 0.5 * Hash.noise(seed ^ FRAY ^ n, x, z, 4) > 0.1 + 0.8 * out);
 				if (!in)
 					return NONE;
 			}

@@ -35,20 +35,21 @@ bread needs no iron), and dough bakes on a campfire or in fan smoke. Create's ca
 worldgen would place them. In their place
 are real minerals in a few big ore bodies: banded hematite beds, black magnetite lenses, bog iron in swamp mud,
 porphyry copper capped with green malachite, native copper sheets in basalt, strings of sphalerite pods, steep gold
-quartz veins, ilmenite seams, bauxite under jungles and savannas, rock salt under deserts, coal in flat seams, lapis
+quartz veins, ilmenite seams, bauxite under jungles and savannas, rock salt under deserts, coal in flat seams that
+thin and fray out at their edges, lapis
 in lenses of white marble, diamonds in pipes of dark kimberlite, steep lodes of dark cassiterite (tin) and its pebbles
 in the sand and gravel under some rivers, galena (lead) in pods with sphalerite and in veins of its own, pyrite
 everywhere and sulfur round deep lava. Each
 ore comes in every rock it is found in, drawn on that rock, so a body running from stone into granite, tuff or
 Create's stones changes with it, and each block shows one of four layouts, so a body's face does not repeat. Nothing
-on the surface gives a body away: find them in caves, or dig. Each mineral goes its own way to its metal: oxides
-fire into a bloom or the metal, sulfides roast first and give off sulfur dioxide. With Exploration Remix the deep
+on the surface gives a body away: find them in caves, or dig. Each mineral goes its own way to its metal: iron's
+fire into a bloom, the rest melt in the crucible and are cast, and sulfides roast first and give off sulfur dioxide. With Exploration Remix the deep
 layers hold the biggest bodies.
 
-**Tin, lead and bronze.** Cassiterite fires Hot into tin; galena roasts Hot into litharge, giving off sulfur dioxide,
-and the litharge fires into lead. Both come as ingots, nuggets and blocks, lead as pressed sheets too, and both melt
+**Tin, lead and bronze.** Cassiterite melts Hot in a crucible into tin; galena roasts Hot into litharge, giving off
+sulfur dioxide, and the litharge melts Hot into lead. Both come as ingots, nuggets and blocks, lead as pressed sheets too, and both melt
 Warm, so a campfire under a crucible melts them. Three copper and one tin packed in clay are a **Bronze Mix**, fired
-Hot into four bronze ingots (Create's heated mixer and the crucible make bronze too), so bronze comes before iron:
+Hot into four bronze ingots (the crucible makes bronze too), so bronze comes before iron:
 bronze tools and a sword mine what flint does, as fast, and last three times as long, while gold quartz and diamonds
 still want iron.
 
@@ -81,7 +82,7 @@ from underneath needs no lighting.
 
 **Steam and mixing.** A furnace heats a Create steam boiler or basin standing on it. A Warm or Hot fire only keeps a
 boiler simmering, as a campfire would, and is too cool for heated recipes; a Searing one (Coal Coke, or charcoal
-fanned by a Bellows) heats either like a fed blaze burner, so steam engines and brass no longer wait for blazes. Heat
+fanned by a Bellows) heats either like a fed blaze burner, so steam engines and heated recipes no longer wait for blazes. Heat
 from under the furnace passes up unchanged, and a lit furnace burns its fuel whether or not the boiler or basin has
 work, firing its chamber at the same time. Superheating takes a blaze burner, or a Steel Furnace burning hydrogen or
 ethylene at Blazing.
@@ -260,15 +261,18 @@ its metal. They go faster the more power they take, up to their metal's pump spe
 aluminium), draw what Power Grid's draws, and hold, rust or melt as their metal's pipes do. There is no brass one: the
 Brass Mechanical Pump's handwheel does its job, and one from an older world is Power Grid's pump.
 
-**The Crucible.** A fired clay pot hung on a shaft. It melts ingots, nuggets, sheets, blocks and ore
-(90 mB an ingot) with the heat under it: tin, lead and solder at Warm; zinc and aluminium at Hot; copper, gold, brass
+**The Crucible.** A fired clay pot hung on a shaft, its clay a dark fired brown. It melts ingots, nuggets, sheets,
+blocks and ore (90 mB an ingot) with the heat under it, a lit Furnace it stands on as hot as the Furnace burns: tin, lead and solder at Warm; zinc and aluminium at Hot; copper, gold, brass
 and bronze at Searing; iron, steel and netherite over a superheated Blaze Burner. Metal tools and armour, Create's
 diving gear among them, melt into half the metal they were made of. Metals that meet in it join as brass, bronze
 (copper and tin), solder (tin and lead), steel (iron and a Coal Coke) or netherite (gold and netherite scrap). Turning its shaft tips it over to pour whatever rises over its lip into what is in front: a **Sand
 Mold** set down in front of it or on a depot or belt (pressed from sand round an ingot or a block; set down, it turns
 its runner to the stream), which sets and breaks out as an ingot or a block; a tank; another crucible; or the ground, where molten metal runs like slow lava, starts fires and sets into
 rough metal that mines back into ingots. Twenty-seven crucibles placed as a cube join into one big crucible that works
-nine times as fast.
+nine times as fast. **Metal is cast:** nothing fires or smelts into a metal ingot but the Bronze Mix, so every ore that did
+melts in the crucible instead (iron still comes from the bloom, and blister steel is pressed into steel), and Create's
+mixer makes no brass or bronze. Create's hand crank takes stone instead of andesite alloy, so a crucible on a Furnace
+of Coal Coke is tipped and poured before there is iron.
 
 **Power Grid and Bakelite.** Create: Power Grid is required now: its motor and transformer core take steel, and its
 circuit boards, switches, buttons and sockets take **Bakelite**. Coking coal in the Furnace gives off **coal tar**, and
@@ -517,7 +521,8 @@ in the new colours, but take them from dye.
 chests. They generate as ruins, with mossy stone, broken windows, burnt-out torches, cold campfires, cobwebs and weedy
 fields; with Immersive Weathering, some houses have burned down to charred shells. Their timber has **rotted**, more
 the older the ruin and the more rain reached it: rotted logs, planks, stairs, slabs, fences, gates, and doors and
-trapdoors with boards missing, in every overworld wood. Rotted wood breaks in a moment and leaves a stick now and then
+trapdoors with boards missing, in every overworld wood. Shipwrecks, abandoned mineshafts and strongholds have rotted
+too: most of a wreck's timber, a good part of a mineshaft's, some of a stronghold's. Rotted wood breaks in a moment and leaves a stick now and then
 (itself with Silk Touch), mushrooms grow on it in any light, and a rotted floor can give way if you jump or drop onto
 it. After dark, the zombies that spawn in a ruin are zombie villagers, one at a time, until it has three about; past
 that they are plain zombies until one of the three is gone. Villagers cannot breed; the only way to get one is to cure

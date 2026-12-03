@@ -400,7 +400,7 @@ public class ModBlocks {
 	 */
 	public static final BlockEntry<CrucibleBlock> CRUCIBLE = REGISTRATE.block("crucible", CrucibleBlock::new)
 		.initialProperties(() -> Blocks.TERRACOTTA)
-		.properties(p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(2f, 6f).sound(SoundType.DECORATED_POT)
+		.properties(p -> p.mapColor(MapColor.TERRACOTTA_BROWN).strength(2f, 6f).sound(SoundType.DECORATED_POT)
 			.noOcclusion())
 		.addLayer(() -> RenderType::cutoutMipped)
 		.onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 2.0))

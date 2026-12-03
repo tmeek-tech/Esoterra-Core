@@ -360,17 +360,16 @@ def recipes():
     G.recipe('pressing/lead_sheet', {'type': 'create:pressing', 'ingredients': [{'tag': 'forge:ingots/lead'}],
                                      'results': [item('mcremix:lead_sheet')]})
 
-    # ---- bronze: three copper to one tin, packed in clay and fired Hot (before iron), mixed in a heated basin as
-    # Create mixes brass, or alloyed in the crucible
+    # ---- bronze: three copper to one tin, packed in clay and fired Hot (before iron), or alloyed in the crucible.
+    # Since 0.92.0 the copper and tin are cast, melted in a crucible and poured, which a hand crank of stone does before
+    # there is iron (gen_assets); the pack itself is the one firing into ingots left besides blister steel (Taran: "Turn
+    # all ingot smelting recipes into crucible melting and casting recipes, except for blister steel and bronze"). No
+    # heated mixer makes it any more (Taran: "Remove mixing recipes for brass and bronze")
     G.recipe('bronze_mix', {
         'type': 'minecraft:crafting_shapeless', 'category': 'misc',
         'ingredients': [{'tag': 'forge:ingots/copper'}] * 3 + [{'tag': 'forge:ingots/tin'}, item('minecraft:clay_ball')],
         'result': item('mcremix:bronze_mix')})
     G.firing('bronze_ingot_from_bronze_mix', item('mcremix:bronze_mix'), 'mcremix:bronze_ingot', 'hot', 400, count=4)
-    G.recipe('mixing/bronze_ingot', {
-        'type': 'create:mixing', 'heatRequirement': 'heated',
-        'ingredients': [{'tag': 'forge:ingots/copper'}] * 3 + [{'tag': 'forge:ingots/tin'}],
-        'results': [item('mcremix:bronze_ingot', 4)]})
     alloying('bronze', [('copper', 270), ('tin', 90)], 'bronze', 360, 'searing', 80)
     # ---- solder: two parts tin to one of lead, Warm, drawn into wire on the Coil Winder, a bar into four
     alloying('solder', [('tin', 180), ('lead', 90)], 'solder', 270, 'warm', 40)
