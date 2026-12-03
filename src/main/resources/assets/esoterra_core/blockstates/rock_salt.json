@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "esoterra_core:block/rock_salt"
+      },
+      {
+        "model": "esoterra_core:block/rock_salt_1"
+      },
+      {
+        "model": "esoterra_core:block/rock_salt_2"
+      },
+      {
+        "model": "esoterra_core:block/rock_salt_3"
+      }
+    ]
+  }
+}

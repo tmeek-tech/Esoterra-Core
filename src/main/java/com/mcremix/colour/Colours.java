@@ -37,14 +37,14 @@ public class Colours {
 		FireBlockAccessor fire = (FireBlockAccessor) Blocks.FIRE;
 		// what a dispenser does with a carpet: puts it on a llama in front of it
 		DispenseItemBehavior carpet = ((DispenserBlockAccessor) Blocks.DISPENSER)
-			.mcremix$getDispenseMethod(new ItemStack(Items.PURPLE_CARPET));
+			.esoterra_core$getDispenseMethod(new ItemStack(Items.PURPLE_CARPET));
 		for (ColourBlocks.ColourSet set : ColourBlocks.SETS.values()) {
 			NewColour c = set.colour;
 			// wool and carpets burn as vanilla's do
-			fire.mcremix$setFlammable(set.wool.get(), 30, 60);
-			fire.mcremix$setFlammable(set.carpet.get(), 60, 20);
+			fire.esoterra_core$setFlammable(set.wool.get(), 30, 60);
+			fire.esoterra_core$setFlammable(set.carpet.get(), 60, 20);
 			// the wool a sheep of the colour is sheared for
-			SheepAccessor.mcremix$woolByColour().put(c.dye(), set.wool.get());
+			SheepAccessor.esoterra_core$woolByColour().put(c.dye(), set.wool.get());
 			// Create's colours for it (nixie tubes, sails): a light and a dark
 			DyeHelper.addDye(c.dye(), c.diffuse, darker(c.diffuse), () -> set.wool.get());
 			// dispensers place shulker boxes, as vanilla's (see ShulkerBoxBlockMixin), and put carpets on llamas

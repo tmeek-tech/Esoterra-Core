@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "esoterra_core:block/ore/scorchia_gold_quartz_ore_3"
+  }
+}

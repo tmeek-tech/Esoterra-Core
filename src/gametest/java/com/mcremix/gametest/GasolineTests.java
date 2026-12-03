@@ -131,7 +131,7 @@ public class GasolineTests {
 			.thenIdle(20)
 			.thenExecute(() -> {
 				h.assertTrue(!engine.running() && engine.starting() == 0, "with no signal it should not start");
-				h.assertTrue(goggles(engine).contains("[mcremix.goggles.gasoline_engine.switched_off]"),
+				h.assertTrue(goggles(engine).contains("[esoterra_core.goggles.gasoline_engine.switched_off]"),
 					"its goggles should say it is switched off: " + goggles(engine));
 				h.setBlock(key, Blocks.REDSTONE_BLOCK);
 				keyed[0] = h.getTick();
@@ -148,7 +148,7 @@ public class GasolineTests {
 					&& engine.calculateAddedStressCapacity() == GasolineEngineBlockEntity.SU_PER_RPM,
 					"it should run at 64 RPM with 128 su a RPM, runs at " + engine.getSpeed() + " with "
 						+ engine.calculateAddedStressCapacity());
-				h.assertTrue(goggles(engine).contains("[mcremix.goggles.gasoline_engine.running]"),
+				h.assertTrue(goggles(engine).contains("[esoterra_core.goggles.gasoline_engine.running]"),
 					"its goggles should say it runs: " + goggles(engine));
 				fuel[0] = engine.tank().getFluidAmount();
 			})
@@ -161,7 +161,7 @@ public class GasolineTests {
 			.thenExecuteAfter(1, () -> {
 				h.assertTrue(!engine.running() && !engine.powered() && engine.stall() == FuelEngineBlockEntity.Stall.NONE,
 					"with the signal gone it should stop, not stall: " + engine.stall());
-				h.assertTrue(goggles(engine).contains("[mcremix.goggles.gasoline_engine.switched_off]"),
+				h.assertTrue(goggles(engine).contains("[esoterra_core.goggles.gasoline_engine.switched_off]"),
 					"its goggles should say it is switched off: " + goggles(engine));
 			})
 			.thenIdle(20)
@@ -187,7 +187,7 @@ public class GasolineTests {
 				h.assertTrue(Math.abs(naphtha.calculateAddedStressCapacity()
 					- GasolineEngineBlockEntity.SU_PER_RPM * EngineFuel.LESSER_POWER) < 1e-3,
 					"on naphtha it should run at 3/4 power, " + naphtha.calculateAddedStressCapacity() + " su a RPM");
-				h.assertTrue(goggles(naphtha).contains("[mcremix.goggles.gasoline_engine.running_weaker]"),
+				h.assertTrue(goggles(naphtha).contains("[esoterra_core.goggles.gasoline_engine.running_weaker]"),
 					"its goggles should say it runs weaker: " + goggles(naphtha));
 			})
 			.thenWaitUntil(() -> h.assertTrue(dry.stall() == FuelEngineBlockEntity.Stall.DRY,
@@ -196,12 +196,12 @@ public class GasolineTests {
 				stalled[0] = h.getTick();
 				h.assertTrue(!dry.running() && dry.powered(), "it should stall with its signal still on");
 				String said = goggles(dry);
-				h.assertTrue(said.contains("[mcremix.goggles.gasoline_engine.stalled_dry]")
-					&& said.contains("[mcremix.goggles.gasoline_engine.no_fuel]"),
+				h.assertTrue(said.contains("[esoterra_core.goggles.gasoline_engine.stalled_dry]")
+					&& said.contains("[esoterra_core.goggles.gasoline_engine.no_fuel]"),
 					"its goggles should say it ran dry and needs fuel: " + said);
 				fluids(dry, Direction.DOWN).fill(Chemical.GASOLINE.stack(500), FluidAction.EXECUTE);
 				said = goggles(dry);
-				h.assertTrue(said.contains("[mcremix.goggles.gasoline_engine.retrying]"),
+				h.assertTrue(said.contains("[esoterra_core.goggles.gasoline_engine.retrying]"),
 					"given fuel, its goggles should say when it will try again: " + said);
 			})
 			.thenExecuteAfter(GasolineEngineBlockEntity.RETRY_TICKS - 5, () -> h.assertTrue(!dry.running()

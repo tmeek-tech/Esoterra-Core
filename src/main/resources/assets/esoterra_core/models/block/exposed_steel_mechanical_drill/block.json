@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/mechanical_drill/block",
+  "textures": {
+    "4": "esoterra_core:block/machine/exposed_steel/mechanical_drill_top",
+    "10": "esoterra_core:block/machine/exposed_steel/andesite_casing_very_short",
+    "gearbox_top": "esoterra_core:block/exposed_steel_casing",
+    "particle": "esoterra_core:block/exposed_steel_gearbox",
+    "gearbox": "esoterra_core:block/exposed_steel_gearbox"
+  }
+}

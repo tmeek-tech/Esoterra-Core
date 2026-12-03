@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "esoterra_core:block/deepslate_pyrite_ore"
+      },
+      {
+        "model": "esoterra_core:block/deepslate_pyrite_ore_1"
+      },
+      {
+        "model": "esoterra_core:block/deepslate_pyrite_ore_2"
+      },
+      {
+        "model": "esoterra_core:block/deepslate_pyrite_ore_3"
+      }
+    ]
+  }
+}

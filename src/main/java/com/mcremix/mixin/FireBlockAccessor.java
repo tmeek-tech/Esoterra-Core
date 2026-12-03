@@ -10,5 +10,5 @@ import net.minecraft.world.level.block.FireBlock;
 @Mixin(FireBlock.class)
 public interface FireBlockAccessor {
 	@Invoker("setFlammable")
-	void mcremix$setFlammable(Block block, int encouragement, int flammability);
+	void esoterra_core$setFlammable(Block block, int encouragement, int flammability);
 }

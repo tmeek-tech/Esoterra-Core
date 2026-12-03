@@ -29,18 +29,18 @@ public class SteelFurnaceCategory extends AbstractRecipeCategory<SteelFurnaceRec
 		RecipeType.create(McRemix.ID, "steel_furnace", SteelFurnaceRecipe.class);
 
 	public SteelFurnaceCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.steel_furnace"),
+		super(TYPE, Component.translatable("esoterra_core.jei.steel_furnace"),
 			gui.createDrawableItemStack(new ItemStack(ModBlocks.STEEL_FURNACE.get())), Page.WIDTH, Page.HEIGHT);
 	}
 
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, SteelFurnaceRecipe recipe, IFocusGroup focuses) {
 		// the one item that goes in is the catalyst; a third fluid out is given off into the byproduct tank (0.71.0)
-		Component catalyst = Component.translatable("mcremix.jei.steel_furnace.catalyst", recipe.catalystLasts());
+		Component catalyst = Component.translatable("esoterra_core.jei.steel_furnace.catalyst", recipe.catalystLasts());
 		List<FluidStack> results = recipe.getFluidResults();
 		for (IRecipeSlotBuilder slot : Page.processing(builder, recipe, (fluid, tooltip) -> {
 			if (results.size() > 2 && fluid == results.get(2))
-				tooltip.add(Component.translatable("mcremix.jei.steel_furnace.given_off"));
+				tooltip.add(Component.translatable("esoterra_core.jei.steel_furnace.given_off"));
 		}))
 			slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(catalyst));
 	}
@@ -61,6 +61,6 @@ public class SteelFurnaceCategory extends AbstractRecipeCategory<SteelFurnaceRec
 	public void getTooltip(ITooltipBuilder tooltip, SteelFurnaceRecipe recipe, IRecipeSlotsView slots, double mouseX,
 		double mouseY) {
 		if (Page.overBar(mouseX, mouseY))
-			tooltip.add(Component.translatable("mcremix.jei.hotter_is_faster"));
+			tooltip.add(Component.translatable("esoterra_core.jei.hotter_is_faster"));
 	}
 }

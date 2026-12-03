@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "esoterra_core:block/fusion_heater"
+    },
+    "lit=true": {
+      "model": "esoterra_core:block/fusion_heater_lit"
+    }
+  }
+}

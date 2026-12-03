@@ -6,11 +6,11 @@ package com.mcremix.sawing;
  * {@link SawBlades#of(com.simibubi.create.content.kinetics.saw.SawBlockEntity)}, which leaves other mods' saws out.
  */
 public interface FittedBlade {
-	SawBlades mcremix$blades();
+	SawBlades esoterra_core$blades();
 
 	/** Fits another blade; the caller gives back the old one and syncs the saw. */
-	void mcremix$setBlades(SawBlades blades);
+	void esoterra_core$setBlades(SawBlades blades);
 
 	/** Whether the item on the blade is skating across it uncut, the blade being too soft for it. */
-	boolean mcremix$isSkating();
+	boolean esoterra_core$isSkating();
 }

@@ -124,13 +124,13 @@ public class BellowsBlockEntity extends KineticBlockEntity {
 	}
 
 	private static MutableComponent line(String key, ChatFormatting color) {
-		return Component.translatable("mcremix.goggles.bellows." + key).withStyle(color);
+		return Component.translatable("esoterra_core.goggles.bellows." + key).withStyle(color);
 	}
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-		tooltip.add(Component.literal("    ").append(Component.translatable("block.mcremix.bellows")));
+		tooltip.add(Component.literal("    ").append(Component.translatable("block.esoterra_core.bellows")));
 		tooltip.add(Component.literal("    ").append(describeEffect()));
 		return true;
 	}

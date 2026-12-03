@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "aqua_dye",
+  "ingredients": [
+    {
+      "item": "esoterra_core:teal_dye"
+    },
+    {
+      "item": "minecraft:white_dye"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:aqua_dye",
+    "count": 2
+  }
+}

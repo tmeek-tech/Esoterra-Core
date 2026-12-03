@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/steam_engine/item",
-  "textures": {
-    "0": "create:block/cam_linkage",
-    "1": "mcremix:block/brass_steam_engine",
-    "particle": "mcremix:block/brass_steam_engine"
-  }
-}

@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_saw/horizontal",
+  "textures": {
+    "slit": "esoterra_core:block/machine/blue_tinted_titanium/mechanical_saw_top_no_slot",
+    "particle": "esoterra_core:block/blue_tinted_titanium_casing",
+    "gearbox_top": "esoterra_core:block/blue_tinted_titanium_casing",
+    "encased_belt": "esoterra_core:block/blue_tinted_titanium_chain_drive",
+    "gearbox": "esoterra_core:block/blue_tinted_titanium_gearbox",
+    "andesite_casing_short": "esoterra_core:block/machine/blue_tinted_titanium/andesite_casing_short"
+  }
+}

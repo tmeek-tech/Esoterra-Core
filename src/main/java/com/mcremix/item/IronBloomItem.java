@@ -58,7 +58,7 @@ public class IronBloomItem extends Item {
 	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
 		int strikes = getStrikes(stack);
 		if (strikes > 0)
-			tooltip.add(Component.translatable("item.mcremix.iron_bloom.worked", strikes, STRIKES_NEEDED)
+			tooltip.add(Component.translatable("item.esoterra_core.iron_bloom.worked", strikes, STRIKES_NEEDED)
 				.withStyle(ChatFormatting.GOLD));
 	}
 }

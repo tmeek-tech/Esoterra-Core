@@ -1,21 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:plum_candle_cake",
-    "mcremix:lilac_candle_cake",
-    "mcremix:indigo_candle_cake",
-    "mcremix:periwinkle_candle_cake",
-    "mcremix:malachite_green_candle_cake",
-    "mcremix:mint_candle_cake",
-    "mcremix:maroon_candle_cake",
-    "mcremix:orchid_candle_cake",
-    "mcremix:ochre_candle_cake",
-    "mcremix:tan_candle_cake",
-    "mcremix:sienna_candle_cake",
-    "mcremix:coral_candle_cake",
-    "mcremix:teal_candle_cake",
-    "mcremix:aqua_candle_cake",
-    "mcremix:forest_green_candle_cake",
-    "mcremix:sage_candle_cake"
+    "esoterra_core:plum_candle_cake",
+    "esoterra_core:lilac_candle_cake",
+    "esoterra_core:indigo_candle_cake",
+    "esoterra_core:periwinkle_candle_cake",
+    "esoterra_core:malachite_green_candle_cake",
+    "esoterra_core:mint_candle_cake",
+    "esoterra_core:maroon_candle_cake",
+    "esoterra_core:orchid_candle_cake",
+    "esoterra_core:ochre_candle_cake",
+    "esoterra_core:tan_candle_cake",
+    "esoterra_core:sienna_candle_cake",
+    "esoterra_core:coral_candle_cake",
+    "esoterra_core:teal_candle_cake",
+    "esoterra_core:aqua_candle_cake",
+    "esoterra_core:forest_green_candle_cake",
+    "esoterra_core:sage_candle_cake"
   ]
 }

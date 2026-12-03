@@ -1,0 +1,19 @@
+{
+  "formula": "Al",
+  "items": [
+    "esoterra_core:aluminium_ingot",
+    "esoterra_core:aluminium_nugget",
+    "esoterra_core:aluminium_sheet",
+    "esoterra_core:aluminium_block"
+  ],
+  "fluids": [
+    "esoterra_core:molten_aluminium"
+  ],
+  "atoms": [
+    {
+      "l": "Al",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

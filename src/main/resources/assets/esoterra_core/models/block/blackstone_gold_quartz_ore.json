@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "esoterra_core:block/ore/blackstone_gold_quartz_ore_side",
+    "end": "esoterra_core:block/ore/blackstone_gold_quartz_ore_end"
+  }
+}

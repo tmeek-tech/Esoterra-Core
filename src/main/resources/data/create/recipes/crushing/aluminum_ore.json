@@ -8,11 +8,11 @@
   "processingTime": 250,
   "results": [
     {
-      "item": "mcremix:bauxite",
+      "item": "esoterra_core:bauxite",
       "count": 2
     },
     {
-      "item": "mcremix:bauxite",
+      "item": "esoterra_core:bauxite",
       "chance": 0.5
     }
   ]

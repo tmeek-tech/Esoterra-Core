@@ -1,0 +1,17 @@
+{
+  "type": "esoterra_core:pressurizing",
+  "heat": "warm",
+  "min_speed": 512,
+  "processingTime": 60,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:ethylene",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:polyethylene_pellets"
+    }
+  ]
+}

@@ -25,13 +25,13 @@ import net.minecraftforge.registries.ForgeRegistries;
  * A kiln recipe with an explicit minimum heat.
  * <pre>
  * {
- *   "type": "mcremix:firing",
+ *   "type": "esoterra_core:firing",
  *   "ingredient": { "item": "minecraft:raw_iron" },
- *   "result": { "item": "mcremix:iron_bloom" },
+ *   "result": { "item": "esoterra_core:iron_bloom" },
  *   "heat": "searing",          // minimum heat, default "hot"
  *   "bonus_heat": "blazing",    // optional: at this heat the result count doubles
  *   "time": 300,                // ticks at the minimum heat, default 200
- *   "byproduct": { "fluid": "mcremix:coal_tar", "amount": 50 }  // optional: given off as each item fires
+ *   "byproduct": { "fluid": "esoterra_core:coal_tar", "amount": 50 }  // optional: given off as each item fires
  * }
  * </pre>
  * Every heat level above the minimum halves the time. A byproduct collects in the Furnace for pipes to draw off. With

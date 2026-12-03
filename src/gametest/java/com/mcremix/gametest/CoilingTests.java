@@ -96,7 +96,7 @@ public class CoilingTests {
 
 		h.runAtTickTime(40, () -> {
 			h.assertTrue(andesite.made().isEmpty(), "at 128 RPM no coil should be done after 2 seconds, has " + andesite.made());
-			h.assertTrue(goggles(andesite).contains("[mcremix.goggles.coil_winder.winding]"), goggles(andesite));
+			h.assertTrue(goggles(andesite).contains("[esoterra_core.goggles.coil_winder.winding]"), goggles(andesite));
 			h.assertTrue(andesite.fill(0) > 0, "its bobbin should be filling");
 		});
 		h.runAtTickTime(115, () -> {
@@ -105,7 +105,7 @@ public class CoilingTests {
 			h.assertTrue(andesite.holdsNothing(), "two coils should use everything it held");
 			h.assertTrue(copper.made().getCount() == 4, "the copper winder at 256 RPM should wind twice as fast, has "
 				+ copper.made());
-			h.assertTrue(goggles(andesite).contains("[mcremix.goggles.coil_winder.empty]"), goggles(andesite));
+			h.assertTrue(goggles(andesite).contains("[esoterra_core.goggles.coil_winder.empty]"), goggles(andesite));
 			GT.click(h, player, slow, Direction.NORTH, .5, ItemStack.EMPTY);
 			h.assertTrue(GT.count(player, ModdedItems.COPPER_COIL.get()) == 2, "an empty hand should take both coils");
 			h.assertTrue(andesite.made().isEmpty(), "and leave none behind");
@@ -128,9 +128,9 @@ public class CoilingTests {
 		h.runAtTickTime(40, () -> {
 			h.assertTrue(winder.made().isEmpty(), "with no brick nothing should be wound");
 			String lines = goggles(winder);
-			h.assertTrue(lines.contains("[mcremix.goggles.coil_winder.waiting]") && lines.contains("[item.minecraft.brick]"),
+			h.assertTrue(lines.contains("[esoterra_core.goggles.coil_winder.waiting]") && lines.contains("[item.minecraft.brick]"),
 				"its goggles should say it wants a brick: " + lines);
-			h.assertTrue(goggles(idle).contains("[mcremix.goggles.coil_winder.still]"), goggles(idle));
+			h.assertTrue(goggles(idle).contains("[esoterra_core.goggles.coil_winder.still]"), goggles(idle));
 			ItemStack left = funnel(winder, Direction.UP).insertItem(0, new ItemStack(Items.BRICK), false);
 			h.assertTrue(left.isEmpty(), "a funnel should put the brick in, left " + left);
 		});

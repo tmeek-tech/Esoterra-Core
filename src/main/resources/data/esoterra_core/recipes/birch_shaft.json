@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L",
+    "L"
+  ],
+  "key": {
+    "L": {
+      "tag": "minecraft:birch_logs"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:birch_shaft",
+    "count": 6
+  }
+}

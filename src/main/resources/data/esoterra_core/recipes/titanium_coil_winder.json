@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "C",
+    "G"
+  ],
+  "key": {
+    "S": {
+      "item": "esoterra_core:titanium_shaft"
+    },
+    "C": {
+      "item": "esoterra_core:titanium_casing"
+    },
+    "G": {
+      "item": "esoterra_core:titanium_cogwheel"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:titanium_coil_winder"
+  }
+}

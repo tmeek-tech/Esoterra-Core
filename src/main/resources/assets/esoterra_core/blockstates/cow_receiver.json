@@ -1,0 +1,135 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cow_receiver"
+      }
+    },
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cow_receiver",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cow_receiver",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "cracked": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cow_receiver",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cow_receiver_cracked"
+      }
+    },
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cow_receiver_cracked",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cow_receiver_cracked",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "cracked": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cow_receiver_cracked",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bench": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/cow_receiver"
+      }
+    },
+    {
+      "when": {
+        "bench": "true",
+        "base": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/base"
+      }
+    },
+    {
+      "when": {
+        "bench": "true",
+        "hang": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/hang_north"
+      }
+    },
+    {
+      "when": {
+        "bench": "true",
+        "hang": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/hang_east"
+      }
+    },
+    {
+      "when": {
+        "bench": "true",
+        "hang": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/hang_south"
+      }
+    },
+    {
+      "when": {
+        "bench": "true",
+        "hang": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/hang_west"
+      }
+    }
+  ]
+}

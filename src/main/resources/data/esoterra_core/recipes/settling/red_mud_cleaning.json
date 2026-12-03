@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:settling",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:red_mud"
+    },
+    {
+      "fluid": "esoterra_core:sour_gas",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:foul_red_mud"
+    },
+    {
+      "fluid": "esoterra_core:fuel_gas",
+      "amount": 150
+    }
+  ]
+}

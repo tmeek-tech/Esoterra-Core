@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:pvc_resin"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:pvc_sheet"
+    }
+  ]
+}

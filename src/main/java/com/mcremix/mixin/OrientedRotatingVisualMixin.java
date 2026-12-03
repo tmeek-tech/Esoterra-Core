@@ -23,7 +23,7 @@ import dev.engine_room.flywheel.api.model.Model;
 public abstract class OrientedRotatingVisualMixin {
 	@WrapOperation(method = "<init>", at = @At(value = "INVOKE",
 		target = "Ldev/engine_room/flywheel/api/instance/InstancerProvider;instancer(Ldev/engine_room/flywheel/api/instance/InstanceType;Ldev/engine_room/flywheel/api/model/Model;)Ldev/engine_room/flywheel/api/instance/Instancer;"))
-	private Instancer<?> mcremix$woodenShaftHalf(InstancerProvider provider, InstanceType<?> type, Model model,
+	private Instancer<?> esoterra_core$woodenShaftHalf(InstancerProvider provider, InstanceType<?> type, Model model,
 		Operation<Instancer<?>> original, @Local(argsOnly = true) KineticBlockEntity be) {
 		return original.call(provider, type, ModPartialModels.moverModel(model, be.getBlockState()));
 	}

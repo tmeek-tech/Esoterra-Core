@@ -1,0 +1,26 @@
+{
+  "type": "esoterra_core:pressurizing",
+  "heat": "hot",
+  "min_speed": 256,
+  "processingTime": 20,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:ammonia",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:carbon_dioxide",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:urea",
+      "count": 4
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 50
+    }
+  ]
+}

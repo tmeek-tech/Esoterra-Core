@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mcremix:aluminium_block",
+    "esoterra_core:aluminium_block",
     {
       "id": "#forge:storage_blocks/aluminum",
       "required": false

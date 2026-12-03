@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_trapdoor_top",
+  "textures": {
+    "texture": "esoterra_core:block/rotted_dark_oak_trapdoor"
+  }
+}

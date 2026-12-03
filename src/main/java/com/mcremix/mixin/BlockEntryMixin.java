@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 @Mixin(value = BlockEntry.class, remap = false)
 public abstract class BlockEntryMixin {
 	@ModifyReturnValue(method = "has", at = @At("RETURN"))
-	private boolean mcremix$standIns(boolean has, BlockState state) {
+	private boolean esoterra_core$standIns(boolean has, BlockState state) {
 		return has || CreateStandIn.standsFor((BlockEntry<?>) (Object) this, state.getBlock());
 	}
 }

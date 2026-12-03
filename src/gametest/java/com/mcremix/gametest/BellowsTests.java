@@ -56,7 +56,7 @@ public class BellowsTests {
 
 	static void expectEffect(GameTestHelper h, BlockPos bellows, String key) {
 		String shown = effect(h, bellows);
-		h.assertTrue(shown.contains("[mcremix.goggles.bellows." + key + "]"),
+		h.assertTrue(shown.contains("[esoterra_core.goggles.bellows." + key + "]"),
 			"the bellows at " + bellows + " should say " + key + ", says " + shown);
 	}
 
@@ -146,7 +146,7 @@ public class BellowsTests {
 				h.assertTrue(k.isBoostedByBellows(), "the kiln should know it is fanned");
 				List<Component> lines = new ArrayList<>();
 				k.addToGoggleTooltip(lines, false);
-				h.assertTrue(Keys.of(lines).contains("[mcremix.goggles.kiln_bellows]"),
+				h.assertTrue(Keys.of(lines).contains("[esoterra_core.goggles.kiln_bellows]"),
 					"kiln goggles should say it is fanned: " + Keys.of(lines));
 				expectEffect(h, bellows, "fanning");
 			})

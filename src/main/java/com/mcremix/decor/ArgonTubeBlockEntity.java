@@ -184,15 +184,15 @@ public class ArgonTubeBlockEntity extends ElectricBlockEntity implements IHaveGo
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		TubeColour colour = colour();
-		tooltip.add(line(Component.translatable("block.mcremix.argon_tube")));
-		tooltip.add(line(Component.translatable("mcremix.goggles.argon_tube.colour",
+		tooltip.add(line(Component.translatable("block.esoterra_core.argon_tube")));
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.argon_tube.colour",
 			Component.translatable(colour.translationKey()).withStyle(s -> s.withColor(colour.rgb)))
 			.withStyle(ChatFormatting.GRAY)));
-		tooltip.add(line(Component.translatable("mcremix.goggles.argon_tube.volts", Math.round(volts))
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.argon_tube.volts", Math.round(volts))
 			.withStyle(ChatFormatting.GRAY)));
-		tooltip.add(line(lit ? Component.translatable("mcremix.goggles.argon_tube.lit", Math.round(amps * 1000))
+		tooltip.add(line(lit ? Component.translatable("esoterra_core.goggles.argon_tube.lit", Math.round(amps * 1000))
 			.withStyle(s -> s.withColor(colour.rgb))
-			: Component.translatable("mcremix.goggles.argon_tube.too_low", Math.round(STRIKE_VOLTS))
+			: Component.translatable("esoterra_core.goggles.argon_tube.too_low", Math.round(STRIKE_VOLTS))
 				.withStyle(ChatFormatting.DARK_GRAY)));
 		return true;
 	}

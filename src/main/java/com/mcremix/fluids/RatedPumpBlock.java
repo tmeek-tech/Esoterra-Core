@@ -21,7 +21,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A mechanical pump in brass, iron, steel or aluminium, pumping exactly as Create's. Its limits come from its material
- * like any part's (the {@code mcremix:kinetic_material/*} tags): brass pumps run to 96 RPM, Create's copper one and iron
+ * like any part's (the {@code esoterra_core:kinetic_material/*} tags): brass pumps run to 96 RPM, Create's copper one and iron
  * ones to 256, steel and aluminium ones to 512, and an aluminium one heats as it turns, as aluminium friction points
  * do. An iron or steel one rusts as their pipes do ({@link Rusting}), and a brass one has a handwheel setting the most
  * it lets through ({@link Throttled}).

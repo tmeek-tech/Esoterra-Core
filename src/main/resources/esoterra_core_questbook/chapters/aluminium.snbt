@@ -1,0 +1,200 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "aluminium"
+	group: ""
+	icon: "esoterra_core:aluminium_ingot"
+	id: "66048D303709E097"
+	images: [ ]
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"6BD37C7E20889D52"
+			]
+			description: [
+				"Bauxite is red, pebbly ground a few blocks under jungles and savannas, where rain has washed everything but the aluminium out of the soil. Dig through the dirt to find it."
+				""
+				"It's named for Les Baux in Provence, where it was first found in 1821. From here on, every step can be worked out from what you see."
+			]
+			id: "3F4C5E0A2AB19ACB"
+			rewards: [ ]
+			subtitle: "Red earth under the tropics"
+			tasks: [
+				{
+					id: "6A92CB4B52B2B4C4"
+					item: "esoterra_core:bauxite"
+					type: "item"
+				}
+			]
+			title: "Bauxite"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3F4C5E0A2AB19ACB"
+				"2F5032893F65C980"
+			]
+			description: [
+				"Bauxite dissolves in caustic soda in a heated basin into bauxite liquor, leaving red mud behind. That's the Bayer process, still how nearly all alumina is made."
+			]
+			id: "109BD4CCCD1F5D59"
+			rewards: [ ]
+			subtitle: "Dissolved in caustic soda"
+			tasks: [
+				{
+					id: "4065F2E473FD4785"
+					item: "esoterra_core:bauxite_liquor_bucket"
+					type: "item"
+				}
+			]
+			title: "Bauxite Liquor"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"109BD4CCCD1F5D59"
+			]
+			description: [
+				"Left to stand cool, the liquor settles out aluminium hydroxide and hands back some caustic soda: a batch at a time in a basin with nothing working it, or a batch for every bucket a vat holds."
+				""
+				"&7JEI: the Settling tab. Ponder: aluminium hydroxide.&r"
+			]
+			id: "42115E5A5C8D65E6"
+			rewards: [ ]
+			subtitle: "Leave it to stand"
+			tasks: [
+				{
+					id: "23B142F854CCD31B"
+					item: "esoterra_core:aluminium_hydroxide"
+					type: "item"
+				}
+			]
+			title: "Settling"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"42115E5A5C8D65E6"
+			]
+			description: [
+				"Fire aluminium hydroxide at &cSearing&r for alumina, the white powder electrolysis turns into metal. Keep a stash: it's a catalyst later too."
+			]
+			id: "008AD6AA8A865A86"
+			rewards: [ ]
+			subtitle: "Fired white"
+			tasks: [
+				{
+					id: "10736BCACB583D0E"
+					item: "esoterra_core:alumina"
+					type: "item"
+				}
+			]
+			title: "Alumina"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"008AD6AA8A865A86"
+				"4C34D16860176D81"
+			]
+			description: [
+				"An Electrolyser splits alumina into molten aluminium, no heat needed: the current keeps the melt hot. Pipe it off and cast it. It eats far more charge than salt water, so this is where a good circuit pays for itself."
+				""
+				"Charles Hall and Paul Héroult found this in 1886, an ocean apart. Both were born in 1863, and both died in 1914."
+			]
+			id: "028B0660FD4BDF35"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Split by current"
+			tasks: [
+				{
+					id: "122EA9EFA2B41414"
+					item: "esoterra_core:aluminium_ingot"
+					type: "item"
+				}
+			]
+			title: "Aluminium"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"028B0660FD4BDF35"
+			]
+			description: [
+				"Aluminium supports spin to 512 RPM with no drag, and aluminium never weathers. The catch: its shafts and cogs carry only light loads, and it melts beside anything &6Hot&r, from lava to a lit Furnace or molten metal."
+				""
+				"Its pipes take only &eWarm&r fluids and its tanks make no boiler. Every aluminium bracket and casing needs a Polyethylene Bushing, from the Steel Furnace chapter."
+			]
+			id: "44DB9B8C2FC1DCE2"
+			rewards: [ ]
+			subtitle: "Steel's speed, no drag, and a weakness"
+			tasks: [
+				{
+					id: "70D3FABDDC3D2D9F"
+					item: "esoterra_core:aluminium_sheet"
+					type: "item"
+				}
+			]
+			title: "Light and Soft"
+			x: 8.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"028B0660FD4BDF35"
+			]
+			description: [
+				"Bolt a heat sink to a Power Grid device, base against it, and the device takes more power before it overheats. A fan blowing through the fins sheds far more."
+				""
+				"&7Ponder: the heat sink.&r"
+			]
+			id: "39CE89A28527ED35"
+			rewards: [ ]
+			subtitle: "Fins for hot devices"
+			tasks: [
+				{
+					id: "02712F8A40BB22C9"
+					item: "esoterra_core:heat_sink"
+					type: "item"
+				}
+			]
+			title: "The Heat Sink"
+			x: 8.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"109BD4CCCD1F5D59"
+			]
+			description: [
+				"All that red mud piling up? Fire it &eWarm&r into red mud bricks, with stairs, slabs and walls of their own."
+			]
+			id: "33DDABD396D7D304"
+			optional: true
+			rewards: [ ]
+			subtitle: "Waste made into walls"
+			tasks: [
+				{
+					id: "08D9ECC131F21778"
+					item: "esoterra_core:red_mud_bricks"
+					type: "item"
+				}
+			]
+			title: "Red Mud Bricks"
+			x: 1.75d
+			y: 1.75d
+		}
+	]
+	subtitle: [
+		"From bauxite to the everyday late metal"
+	]
+	title: "Aluminium"
+}

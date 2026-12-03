@@ -1,0 +1,6 @@
+{
+  "parent": "esoterra_core:block/argon_tube_lit",
+  "textures": {
+    "glow": "esoterra_core:block/argon_tube_glow_magenta"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "C",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/brass"
+    },
+    "C": {
+      "tag": "forge:ingots/brass"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:brass_fluid_pipe",
+    "count": 4
+  }
+}

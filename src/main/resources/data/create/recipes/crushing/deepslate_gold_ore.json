@@ -8,10 +8,10 @@
   "processingTime": 350,
   "results": [
     {
-      "item": "mcremix:gold_quartz"
+      "item": "esoterra_core:gold_quartz"
     },
     {
-      "item": "mcremix:gold_quartz",
+      "item": "esoterra_core:gold_quartz",
       "chance": 0.75
     },
     {

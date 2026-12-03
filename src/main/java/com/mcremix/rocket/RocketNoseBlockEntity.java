@@ -137,7 +137,7 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 		if (!(level instanceof ServerLevel server))
 			return false;
 		if (countdown >= 0) {
-			abort(server, Component.translatable("mcremix.rocket.held"));
+			abort(server, Component.translatable("esoterra_core.rocket.held"));
 			return true;
 		}
 		if (seatedHere(player)) {
@@ -148,7 +148,7 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 			return false;
 		BlockPos seat = freeSeat(server);
 		if (seat == null) {
-			player.displayClientMessage(Component.translatable("mcremix.rocket.full").withStyle(ChatFormatting.GOLD),
+			player.displayClientMessage(Component.translatable("esoterra_core.rocket.full").withStyle(ChatFormatting.GOLD),
 				true);
 			return true;
 		}
@@ -213,7 +213,7 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 			survey(server);
 			RocketSurvey.Problem problem = survey.firstBlocking();
 			if (problem != null) {
-				abort(server, Component.translatable("mcremix.rocket.aborted", problem.text()));
+				abort(server, Component.translatable("esoterra_core.rocket.aborted", problem.text()));
 				return;
 			}
 		}
@@ -231,7 +231,7 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 		if (countdown > 0 && countdown % 20 == 0) {
 			beep(server, countdown <= IGNITION ? 1.4f : 1);
 			title(server, Component.literal(String.valueOf(countdown / 20)), countdown == IGNITION
-				? Component.translatable("mcremix.rocket.ignition").withStyle(ChatFormatting.GOLD) : null);
+				? Component.translatable("esoterra_core.rocket.ignition").withStyle(ChatFormatting.GOLD) : null);
 			dirty = true;
 		}
 		if (countdown == 0)
@@ -257,21 +257,21 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 		RocketSurvey survey = this.survey;
 		countdown = -1;
 		if (survey == null || survey.stack.engine() == null) {
-			abort(server, Component.translatable("mcremix.rocket.held"));
+			abort(server, Component.translatable("esoterra_core.rocket.held"));
 			return;
 		}
 		List<Pair<Entity, Integer>> riders = riders(server);
 		RocketContraption contraption = new RocketContraption();
 		try {
 			if (!contraption.assemble(server, survey.stack)) {
-				abort(server, Component.translatable("mcremix.rocket.held"));
+				abort(server, Component.translatable("esoterra_core.rocket.held"));
 				return;
 			}
 		} catch (AssemblyException e) {
 			abort(server, e.component);
 			return;
 		}
-		title(server, Component.translatable("mcremix.rocket.lift_off").withStyle(ChatFormatting.AQUA), null);
+		title(server, Component.translatable("esoterra_core.rocket.lift_off").withStyle(ChatFormatting.AQUA), null);
 		server.playSound(null, worldPosition, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.5f, 0.5f);
 		// its engine goes up burning; its crew leave their seats on the ground for the same seats aloft
 		lit.clear();
@@ -387,7 +387,7 @@ public class RocketNoseBlockEntity extends RocketPartBlockEntity {
 		RocketNoseBlockEntity core = core(RocketNoseBlockEntity.class);
 		if (core == null)
 			return false;
-		tooltip.add(RocketSurvey.line(Component.translatable("mcremix.goggles.rocket.title")));
+		tooltip.add(RocketSurvey.line(Component.translatable("esoterra_core.goggles.rocket.title")));
 		if (core.countdown >= 0)
 			tooltip.add(RocketSurvey.line(RocketSurvey.lang("counting", (core.countdown + 19) / 20)
 				.withStyle(ChatFormatting.AQUA)));

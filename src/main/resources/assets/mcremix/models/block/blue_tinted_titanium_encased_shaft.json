@@ -1,7 +1,0 @@
-{
-  "parent": "create:block/encased_shaft/block",
-  "textures": {
-    "casing": "mcremix:block/blue_tinted_titanium_casing",
-    "opening": "mcremix:block/blue_tinted_titanium_gearbox"
-  }
-}

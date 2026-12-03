@@ -1,13 +1,13 @@
 {
   "replace": false,
   "values": [
-    "mcremix:rotted_oak_door",
-    "mcremix:rotted_spruce_door",
-    "mcremix:rotted_birch_door",
-    "mcremix:rotted_jungle_door",
-    "mcremix:rotted_acacia_door",
-    "mcremix:rotted_dark_oak_door",
-    "mcremix:rotted_mangrove_door",
-    "mcremix:rotted_cherry_door"
+    "esoterra_core:rotted_oak_door",
+    "esoterra_core:rotted_spruce_door",
+    "esoterra_core:rotted_birch_door",
+    "esoterra_core:rotted_jungle_door",
+    "esoterra_core:rotted_acacia_door",
+    "esoterra_core:rotted_dark_oak_door",
+    "esoterra_core:rotted_mangrove_door",
+    "esoterra_core:rotted_cherry_door"
   ]
 }

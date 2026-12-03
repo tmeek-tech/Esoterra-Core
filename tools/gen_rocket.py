@@ -44,11 +44,11 @@ def run(gen):
 
 
 def fluid(name, amount):
-    return {'fluid': name if ':' in name else f'mcremix:{name}', 'amount': amount}
+    return {'fluid': name if ':' in name else f'esoterra_core:{name}', 'amount': amount}
 
 
 def item(name, count=1):
-    return G.item(name if ':' in name else f'mcremix:{name}', count)
+    return G.item(name if ':' in name else f'esoterra_core:{name}', count)
 
 
 # ------------------------------------------------------------------------------------------------ the moon's rock
@@ -199,55 +199,55 @@ def write_model(name, parent, textures):
 
 def moon_models():
     for name in ('regolith', 'dark_regolith'):
-        tex = f'mcremix:block/{name}'
+        tex = f'esoterra_core:block/{name}'
         write_model(name, 'minecraft:block/cube_all', {'all': tex})
         write_model(name + '_footprints', 'minecraft:block/cube_bottom_top',
                     {'top': tex + '_footprints', 'side': tex, 'bottom': tex})
         # plain dust turned at random, as sand is, so it doesn't tile; prints point the way the walker went
-        variants = {'footprints=none': [{'model': f'mcremix:block/{name}', 'y': y} if y else
-                                        {'model': f'mcremix:block/{name}'} for y in (0, 90, 180, 270)]}
+        variants = {'footprints=none': [{'model': f'esoterra_core:block/{name}', 'y': y} if y else
+                                        {'model': f'esoterra_core:block/{name}'} for y in (0, 90, 180, 270)]}
         for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
-            v = {'model': f'mcremix:block/{name}_footprints'}
+            v = {'model': f'esoterra_core:block/{name}_footprints'}
             if y:
                 v['y'] = y
             variants[f'footprints={facing}'] = v
         G.write_json(G.asset('blockstates', name + '.json'), {'variants': variants})
-        G.write_json(G.asset('models', 'item', name + '.json'), {'parent': f'mcremix:block/{name}'})
+        G.write_json(G.asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{name}'})
     for name, _, _ in ROCKS:
-        write_model(name, 'minecraft:block/cube_all', {'all': f'mcremix:block/{name}'})
-        G.write_json(G.asset('blockstates', name + '.json'), {'variants': {'': {'model': f'mcremix:block/{name}'}}})
-        G.write_json(G.asset('models', 'item', name + '.json'), {'parent': f'mcremix:block/{name}'})
+        write_model(name, 'minecraft:block/cube_all', {'all': f'esoterra_core:block/{name}'})
+        G.write_json(G.asset('blockstates', name + '.json'), {'variants': {'': {'model': f'esoterra_core:block/{name}'}}})
+        G.write_json(G.asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{name}'})
     for family, full, shapes in SHAPES:
-        tex = f'mcremix:block/{full}'
+        tex = f'esoterra_core:block/{full}'
         faces = {'bottom': tex, 'top': tex, 'side': tex}
         if 'stairs' in shapes:
             write_model(family + '_stairs', 'minecraft:block/stairs', faces)
             write_model(family + '_stairs_inner', 'minecraft:block/inner_stairs', faces)
             write_model(family + '_stairs_outer', 'minecraft:block/outer_stairs', faces)
             G.write_json(G.asset('blockstates', family + '_stairs.json'),
-                         G.stairs_states(f'mcremix:block/{family}_stairs'))
+                         G.stairs_states(f'esoterra_core:block/{family}_stairs'))
             G.write_json(G.asset('models', 'item', family + '_stairs.json'),
-                         {'parent': f'mcremix:block/{family}_stairs'})
+                         {'parent': f'esoterra_core:block/{family}_stairs'})
         if 'slab' in shapes:
             write_model(family + '_slab', 'minecraft:block/slab', faces)
             write_model(family + '_slab_top', 'minecraft:block/slab_top', faces)
             G.write_json(G.asset('blockstates', family + '_slab.json'), {'variants': {
-                'type=bottom': {'model': f'mcremix:block/{family}_slab'},
-                'type=top': {'model': f'mcremix:block/{family}_slab_top'},
-                'type=double': {'model': f'mcremix:block/{full}'}}})
-            G.write_json(G.asset('models', 'item', family + '_slab.json'), {'parent': f'mcremix:block/{family}_slab'})
+                'type=bottom': {'model': f'esoterra_core:block/{family}_slab'},
+                'type=top': {'model': f'esoterra_core:block/{family}_slab_top'},
+                'type=double': {'model': f'esoterra_core:block/{full}'}}})
+            G.write_json(G.asset('models', 'item', family + '_slab.json'), {'parent': f'esoterra_core:block/{family}_slab'})
         if 'wall' in shapes:
             for suffix, parent in (('_post', 'template_wall_post'), ('_side', 'template_wall_side'),
                                    ('_side_tall', 'template_wall_side_tall'), ('_inventory', 'wall_inventory')):
                 write_model(family + '_wall' + suffix, f'minecraft:block/{parent}', {'wall': tex})
-            G.write_json(G.asset('blockstates', family + '_wall.json'), G.wall_states(f'mcremix:block/{family}_wall'))
+            G.write_json(G.asset('blockstates', family + '_wall.json'), G.wall_states(f'esoterra_core:block/{family}_wall'))
             G.write_json(G.asset('models', 'item', family + '_wall.json'),
-                         {'parent': f'mcremix:block/{family}_wall_inventory'})
+                         {'parent': f'esoterra_core:block/{family}_wall_inventory'})
 
 
 def shaped_ids():
     """Every stairs, slab and wall of the family, by shape."""
-    return {shape: [f'mcremix:{family}_{shape}' for family, _, shapes in SHAPES if shape in shapes]
+    return {shape: [f'esoterra_core:{family}_{shape}' for family, _, shapes in SHAPES if shape in shapes]
             for shape in ('stairs', 'slab', 'wall')}
 
 
@@ -257,10 +257,10 @@ def slab_loot(name):
     return {
         'type': 'minecraft:block',
         'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
-            'type': 'minecraft:item', 'name': f'mcremix:{name}',
+            'type': 'minecraft:item', 'name': f'esoterra_core:{name}',
             'functions': [{'function': 'minecraft:set_count', 'count': 2, 'add': False,
                            'conditions': [{'condition': 'minecraft:block_state_property',
-                                           'block': f'mcremix:{name}', 'properties': {'type': 'double'}}]},
+                                           'block': f'esoterra_core:{name}', 'properties': {'type': 'double'}}]},
                           {'function': 'minecraft:explosion_decay'}]}]}]}
 
 
@@ -280,17 +280,17 @@ def biome(sky):
 
 
 def moon_data():
-    loot = lambda name, obj: G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), obj)
+    loot = lambda name, obj: G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), obj)
     for name in ('regolith', 'dark_regolith', 'cobbled_anorthosite', 'polished_anorthosite', 'anorthosite_bricks'):
         loot(name, G.loot_self(name))
     # anorthosite breaks into cobbles, as stone does, but for silk touch
     loot('anorthosite', {
         'type': 'minecraft:block',
         'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:alternatives', 'children': [
-            {'type': 'minecraft:item', 'name': 'mcremix:anorthosite', 'conditions': [{
+            {'type': 'minecraft:item', 'name': 'esoterra_core:anorthosite', 'conditions': [{
                 'condition': 'minecraft:match_tool', 'predicate': {'enchantments': [{
                     'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}]},
-            {'type': 'minecraft:item', 'name': 'mcremix:cobbled_anorthosite',
+            {'type': 'minecraft:item', 'name': 'esoterra_core:cobbled_anorthosite',
              'conditions': [{'condition': 'minecraft:survives_explosion'}]}]}]}]})
     for shape, ids in shaped_ids().items():
         for full_id in ids:
@@ -298,23 +298,23 @@ def moon_data():
             loot(name, slab_loot(name) if shape == 'slab' else G.loot_self(name))
 
     # the dimension: from bedrock at y 0 up 256, ultrawarm so water boils away as in the Nether, beds working
-    G.write_json(G.data('mcremix', 'dimension_type', 'moon.json'), {
-        'ambient_light': 0.0, 'bed_works': True, 'coordinate_scale': 1.0, 'effects': 'mcremix:moon',
+    G.write_json(G.data('esoterra_core', 'dimension_type', 'moon.json'), {
+        'ambient_light': 0.0, 'bed_works': True, 'coordinate_scale': 1.0, 'effects': 'esoterra_core:moon',
         'has_ceiling': False, 'has_raids': False, 'has_skylight': True, 'height': 256,
         'infiniburn': '#minecraft:infiniburn_overworld', 'logical_height': 256, 'min_y': 0,
         'monster_spawn_block_light_limit': 0, 'monster_spawn_light_level': 0, 'natural': True,
         'piglin_safe': False, 'respawn_anchor_works': False, 'ultrawarm': True})
-    G.write_json(G.data('mcremix', 'dimension', 'moon.json'), {
-        'type': 'mcremix:moon',
-        'generator': {'type': 'mcremix:moon', 'biome_source': {
-            'type': 'mcremix:moon', 'highlands': 'mcremix:lunar_highlands', 'plains': 'mcremix:lunar_mare'}}})
-    G.write_json(G.data('mcremix', 'worldgen', 'biome', 'lunar_highlands.json'), biome(0))
-    G.write_json(G.data('mcremix', 'worldgen', 'biome', 'lunar_mare.json'), biome(0))
+    G.write_json(G.data('esoterra_core', 'dimension', 'moon.json'), {
+        'type': 'esoterra_core:moon',
+        'generator': {'type': 'esoterra_core:moon', 'biome_source': {
+            'type': 'esoterra_core:moon', 'highlands': 'esoterra_core:lunar_highlands', 'plains': 'esoterra_core:lunar_mare'}}})
+    G.write_json(G.data('esoterra_core', 'worldgen', 'biome', 'lunar_highlands.json'), biome(0))
+    G.write_json(G.data('esoterra_core', 'worldgen', 'biome', 'lunar_mare.json'), biome(0))
     # running out of air where there is none: like drowning, it goes through armour and doesn't knock you back
-    G.write_json(G.data('mcremix', 'damage_type', 'vacuum.json'), {
-        'effects': 'drowning', 'exhaustion': 0.0, 'message_id': 'mcremix.vacuum', 'scaling': 'never'})
-    D.add_tag('minecraft', 'damage_type', 'bypasses_armor', ['mcremix:vacuum'])
-    D.add_tag('minecraft', 'damage_type', 'no_impact', ['mcremix:vacuum'])
+    G.write_json(G.data('esoterra_core', 'damage_type', 'vacuum.json'), {
+        'effects': 'drowning', 'exhaustion': 0.0, 'message_id': 'esoterra_core.vacuum', 'scaling': 'never'})
+    D.add_tag('minecraft', 'damage_type', 'bypasses_armor', ['esoterra_core:vacuum'])
+    D.add_tag('minecraft', 'damage_type', 'no_impact', ['esoterra_core:vacuum'])
 
 
 # ------------------------------------------------------------------------------------------------ the rocket's data
@@ -341,7 +341,7 @@ def section_blocks(b, name, y, facing='west', origin=(2, 2), **props):
         state = {'part': str(part), **props}
         if faces:
             state['facing'] = facing
-        b[(x0 + part % 3, y + part // 9, z0 + part // 3 % 3)] = (f'mcremix:{name}', state)
+        b[(x0 + part % 3, y + part // 9, z0 + part // 3 % 3)] = (f'esoterra_core:{name}', state)
 
 
 def stack_blocks(b, y, *names, **props):
@@ -372,8 +372,8 @@ def rocket_ponder():
     # kerosene in steel; liquid oxygen and hydrogen, which would crack steel, in aluminium
     def fuel_lines(b):
         for x in (0, 1):
-            b[(x, 1, 2)] = G.axis_pipe('mcremix:steel_fluid_pipe', 'east', 'west')
-            b[(x, 1, 4)] = G.axis_pipe('mcremix:aluminium_fluid_pipe', 'east', 'west')
+            b[(x, 1, 2)] = G.axis_pipe('esoterra_core:steel_fluid_pipe', 'east', 'west')
+            b[(x, 1, 4)] = G.axis_pipe('esoterra_core:aluminium_fluid_pipe', 'east', 'west')
 
     b = {}
     G.plate(b, 7, 'plant')
@@ -399,14 +399,14 @@ def rocket_ponder():
     G.plate(b, 7, 'moon')
     top = stack_blocks(b, 1, 'rocket_engine', 'rocket_kerosene_tank', 'rocket_oxygen_tank', 'rocket_oxygen_tank',
                        'rocket_nose')
-    G.prop(b, (6, 1, 4), ('mcremix:anorthosite', {}))
-    G.prop(b, (5, 1, 6), ('mcremix:cobbled_anorthosite', {}))
-    G.prop(b, (6, 1, 5), ('mcremix:cobbled_anorthosite_slab', {'type': 'bottom', 'waterlogged': 'false'}))
+    G.prop(b, (6, 1, 4), ('esoterra_core:anorthosite', {}))
+    G.prop(b, (5, 1, 6), ('esoterra_core:cobbled_anorthosite', {}))
+    G.prop(b, (6, 1, 5), ('esoterra_core:cobbled_anorthosite_slab', {'type': 'bottom', 'waterlogged': 'false'}))
     G.save_structure('rocket/landing', (7, top, 7), b)
 
     b = {}
     G.plate(b, 5, 'plant')
-    b[(3, 1, 3)] = ('mcremix:fusion_heater', {'lit': 'false'})
+    b[(3, 1, 3)] = ('esoterra_core:fusion_heater', {'lit': 'false'})
     controller = (3, 2, 3)
     for x in (3, 4):
         for z in (3, 4):
@@ -430,7 +430,7 @@ def rocket_ponder():
                      'EnginePos': G.block_pos_nbt((0, 0, -2)), 'EnginePower': ('float', 0.0),
                      'EngineType': ('string', 'create:steam_engine')})
     for x in (0, 1, 2):
-        b[(x, 1, 3)] = G.axis_pipe('mcremix:steel_fluid_pipe', 'east', 'west')
+        b[(x, 1, 3)] = G.axis_pipe('esoterra_core:steel_fluid_pipe', 'east', 'west')
     for pier in ((4, 1, 3), (3, 1, 4), (4, 1, 4)):
         G.prop(b, pier, ('create:industrial_iron_block', {}))
     G.lamp_post(b, 4, 0)
@@ -440,7 +440,7 @@ def rocket_ponder():
 
 
 def rocket_data():
-    loot = lambda name, obj: G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), obj)
+    loot = lambda name, obj: G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), obj)
     # a section drops once, from whichever part is broken: the rest go with it, dropping nothing (a player's break
     # drops from the core instead), so a drill or an explosion that takes one part still leaves the section's item.
     # Not the pad: since 0.70.0 it forms from steel casing round andesite bars, and each of its blocks drops what was
@@ -453,8 +453,8 @@ def rocket_data():
     # a whole one drops plain, stacking with new ones
     engine = G.loot_self('rocket_engine')
     engine['pools'][0]['entries'][0]['functions'] = [{
-        'function': 'minecraft:copy_state', 'block': 'mcremix:rocket_engine', 'properties': ['crumpled'],
-        'conditions': [{'condition': 'minecraft:block_state_property', 'block': 'mcremix:rocket_engine',
+        'function': 'minecraft:copy_state', 'block': 'esoterra_core:rocket_engine', 'properties': ['crumpled'],
+        'conditions': [{'condition': 'minecraft:block_state_property', 'block': 'esoterra_core:rocket_engine',
                         'properties': {'crumpled': 'true'}}]}]
     loot('rocket_engine', engine)
 
@@ -466,7 +466,7 @@ def recipes():
     # hydrogen the same way (0.54.0), the valve taking it only with liquid nitrogen chilling it first
     for gas in ('oxygen', 'hydrogen'):
         G.recipe(f'pressurizing/hot_compressed_{gas}', {
-            'type': 'mcremix:pressurizing', 'heat': 'cold', 'min_speed': 256, 'processingTime': 10,
+            'type': 'esoterra_core:pressurizing', 'heat': 'cold', 'min_speed': 256, 'processingTime': 10,
             'ingredients': [fluid(gas, 100)], 'results': [fluid(f'hot_compressed_{gas}', 100)]})
 
     # the rocket's sections but the pad (formed from its blocks since 0.70.0), each built on the mechanical crafter. No
@@ -523,7 +523,7 @@ def recipes():
         'result': item(name, count)})
     smelt = lambda name, ingredient, result, xp=0.1: G.recipe(f'smelting/{name}', {
         'type': 'minecraft:smelting', 'category': 'blocks', 'ingredient': item(ingredient),
-        'result': result if ':' in result else f'mcremix:{result}', 'experience': xp, 'cookingtime': 200})
+        'result': result if ':' in result else f'esoterra_core:{result}', 'experience': xp, 'cookingtime': 200})
     smelt('anorthosite', 'cobbled_anorthosite', 'anorthosite')
     # regolith is mostly glass-forming rock dust: it fires into glass, the moon having no sand
     smelt('glass_from_regolith', 'regolith', 'minecraft:glass')
@@ -534,7 +534,7 @@ def recipes():
     for name, helium in (('regolith', 10), ('dark_regolith', 25)):
         G.firing(f'glass_from_{name}', item(name), 'minecraft:glass', 'hot', 200)
         G.firing(f'helium_3_from_{name}', item(name), 'minecraft:glass', 'blazing', 200,
-                 byproduct=('mcremix:helium_3', helium))
+                 byproduct=('esoterra_core:helium_3', helium))
     # the fusion heater: an aluminium vessel in a titanium casing, magnets round it to hold the plasma and a circuit
     # to keep it lit
     crafted('fusion_heater', ['TMT', 'MAM', 'TCT'],
@@ -551,7 +551,7 @@ def recipes():
         if 'wall' in shapes:
             shaped(family + '_wall', ['###', '###'], {'#': base}, 6)
     cut = lambda source, result, count=1: G.recipe(f'stonecutting/{result}_from_{source}', {
-        'type': 'minecraft:stonecutting', 'ingredient': item(source), 'result': f'mcremix:{result}', 'count': count})
+        'type': 'minecraft:stonecutting', 'ingredient': item(source), 'result': f'esoterra_core:{result}', 'count': count})
     for result in ('polished_anorthosite', 'anorthosite_bricks', 'polished_anorthosite_stairs',
                    'anorthosite_brick_stairs', 'anorthosite_brick_wall'):
         cut('anorthosite', result)
@@ -571,252 +571,252 @@ def recipes():
 # ------------------------------------------------------------------------------------------------ tags
 
 def tags():
-    D.add_tag('mcremix', 'fluids', 'cryogenic', ['mcremix:liquid_oxygen', 'mcremix:liquid_hydrogen'])
-    D.add_tag('minecraft', 'blocks', 'mineable/shovel', ['mcremix:regolith', 'mcremix:dark_regolith'])
-    rock = [f'mcremix:{name}' for name, _, _ in ROCKS]
+    D.add_tag('esoterra_core', 'fluids', 'cryogenic', ['esoterra_core:liquid_oxygen', 'esoterra_core:liquid_hydrogen'])
+    D.add_tag('minecraft', 'blocks', 'mineable/shovel', ['esoterra_core:regolith', 'esoterra_core:dark_regolith'])
+    rock = [f'esoterra_core:{name}' for name, _, _ in ROCKS]
     shapes = shaped_ids()
-    sections = [f'mcremix:{name}' for name in SECTIONS]
+    sections = [f'esoterra_core:{name}' for name in SECTIONS]
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', rock + shapes['stairs'] + shapes['slab'] + shapes['wall']
-              + sections + ['mcremix:fusion_heater'])
-    D.add_tag('minecraft', 'blocks', 'needs_iron_tool', sections + ['mcremix:fusion_heater'])
+              + sections + ['esoterra_core:fusion_heater'])
+    D.add_tag('minecraft', 'blocks', 'needs_iron_tool', sections + ['esoterra_core:fusion_heater'])
     # a burning engine is Blazing (HeatSources reads its lit property): aluminium beside it melts
-    D.add_tag('mcremix', 'blocks', 'heat_sources/blazing', ['mcremix:rocket_engine'])
+    D.add_tag('esoterra_core', 'blocks', 'heat_sources/blazing', ['esoterra_core:rocket_engine'])
     for kind in ('blocks', 'items'):
         D.add_tag('minecraft', kind, 'stairs', shapes['stairs'])
         D.add_tag('minecraft', kind, 'slabs', shapes['slab'])
         D.add_tag('minecraft', kind, 'walls', shapes['wall'])
     # stone tools and kilns can be made on the moon
-    D.add_tag('minecraft', 'items', 'stone_tool_materials', ['mcremix:cobbled_anorthosite'])
-    D.add_tag('minecraft', 'items', 'stone_crafting_materials', ['mcremix:cobbled_anorthosite'])
-    D.add_tag('forge', 'items', 'cobblestone', ['mcremix:cobbled_anorthosite'])
-    D.add_tag('forge', 'blocks', 'cobblestone', ['mcremix:cobbled_anorthosite'])
+    D.add_tag('minecraft', 'items', 'stone_tool_materials', ['esoterra_core:cobbled_anorthosite'])
+    D.add_tag('minecraft', 'items', 'stone_crafting_materials', ['esoterra_core:cobbled_anorthosite'])
+    D.add_tag('forge', 'items', 'cobblestone', ['esoterra_core:cobbled_anorthosite'])
+    D.add_tag('forge', 'blocks', 'cobblestone', ['esoterra_core:cobbled_anorthosite'])
 
 
 # ------------------------------------------------------------------------------------------------ text
 
 def lang():
     text = {
-        'block.mcremix.expansion_valve.tooltip.summary': (
+        'block.esoterra_core.expansion_valve.tooltip.summary': (
             'Where gases are _liquefied_. Pipe _compressed air_, _nitrogen_, _oxygen_ or _hydrogen_ into any _side_: it '
             'expands through the valve and a _fifth_ of it turns _liquid_, coming out of the _bottom_. The rest comes '
             'out of the _top_ as the gas again, cold: pipe it back into the _Pressurizer_ to go round again. With '
             'nothing on its top, that gas is _let go_. Like all aluminium it _never rusts_, and _melts_ with anything '
             '_Hot_ beside it.'),
         # hydrogen (0.54.0) only cools as it expands once it starts below about 200 K
-        'block.mcremix.expansion_valve.tooltip.condition2': 'Hydrogen',
-        'block.mcremix.expansion_valve.tooltip.behaviour2': (
+        'block.esoterra_core.expansion_valve.tooltip.condition2': 'Hydrogen',
+        'block.esoterra_core.expansion_valve.tooltip.behaviour2': (
             'Warms as it expands, unless it starts colder than _200 K_. Pipe _liquid nitrogen_ in too: a mB of it '
             'boils off for each mB of _liquid hydrogen_ made.'),
-        'mcremix.goggles.expansion_valve.idle': 'Idle: pipe compressed air, nitrogen, oxygen or hydrogen into a side',
-        'mcremix.goggles.expansion_valve.needs_chill': 'Hydrogen warms as it expands: pipe in liquid nitrogen to chill it',
-        'mcremix.jei.liquefying.chill': 'Chills it first: a mB boils off for each mB of liquid made',
-        'mcremix.jei.info.liquid_oxygen': (
+        'esoterra_core.goggles.expansion_valve.idle': 'Idle: pipe compressed air, nitrogen, oxygen or hydrogen into a side',
+        'esoterra_core.goggles.expansion_valve.needs_chill': 'Hydrogen warms as it expands: pipe in liquid nitrogen to chill it',
+        'esoterra_core.jei.liquefying.chill': 'Chills it first: a mB boils off for each mB of liquid made',
+        'esoterra_core.jei.info.liquid_oxygen': (
             'Made by squeezing oxygen in a Pressurizer, cooling it on coolant in a steel condenser and letting it '
             'through an expansion valve, as liquid air is. A rocket engine burns kerosene or liquid hydrogen in it. '
             'Steel, iron and PVC crack with it in them; copper, aluminium and glass take it. Spilt, it boils away in a '
             'moment into oxygen, freezing water beside it.'),
-        'mcremix.jei.info.liquid_hydrogen': (
+        'esoterra_core.jei.info.liquid_hydrogen': (
             'Made by squeezing hydrogen in a Pressurizer, cooling it on coolant in a steel condenser and letting it '
             'through an expansion valve with liquid nitrogen piped in to chill it. A rocket engine burns it in liquid '
             'oxygen: kilo for kilo it is worth 38% more than kerosene, but takes nearly three times the room, and it '
             'boils off in its tanks as it waits. Steel, iron and PVC crack with it in them. Spilt, it boils away in a '
             'moment into hydrogen.'),
         # the moon
-        'block.mcremix.regolith': 'Regolith',
-        'block.mcremix.regolith.tooltip.summary': (
+        'block.esoterra_core.regolith': 'Regolith',
+        'block.esoterra_core.regolith.tooltip.summary': (
             "The moon's _grey dust_. Walk on it and your _footprints_ stay: there's no wind to blow them away. Fires "
             'into _glass_, and fired _Blazing_ it gives off _10 mB_ of _helium-3_ too.'),
-        'block.mcremix.dark_regolith': 'Dark Regolith',
-        'block.mcremix.dark_regolith.tooltip.summary': (
+        'block.esoterra_core.dark_regolith': 'Dark Regolith',
+        'block.esoterra_core.dark_regolith.tooltip.summary': (
             "The dust of the moon's _dark plains_, ground out of the _basalt_ under it. _Ilmenite_ lies in beds a few "
             'blocks down, _armalcolite_ at their hearts. Fires into _glass_, and fired _Blazing_ it gives off _25 mB_ '
             'of _helium-3_ too.'),
-        'block.mcremix.anorthosite': 'Anorthosite',
-        'block.mcremix.anorthosite.tooltip.summary': (
+        'block.esoterra_core.anorthosite': 'Anorthosite',
+        'block.esoterra_core.anorthosite.tooltip.summary': (
             "The bright rock of the moon's _highlands_, nearly all one white feldspar."),
-        'block.mcremix.cobbled_anorthosite': 'Cobbled Anorthosite',
-        'block.mcremix.cobbled_anorthosite_stairs': 'Cobbled Anorthosite Stairs',
-        'block.mcremix.cobbled_anorthosite_slab': 'Cobbled Anorthosite Slab',
-        'block.mcremix.cobbled_anorthosite_wall': 'Cobbled Anorthosite Wall',
-        'block.mcremix.polished_anorthosite': 'Polished Anorthosite',
-        'block.mcremix.polished_anorthosite_stairs': 'Polished Anorthosite Stairs',
-        'block.mcremix.polished_anorthosite_slab': 'Polished Anorthosite Slab',
-        'block.mcremix.anorthosite_bricks': 'Anorthosite Bricks',
-        'block.mcremix.anorthosite_brick_stairs': 'Anorthosite Brick Stairs',
-        'block.mcremix.anorthosite_brick_slab': 'Anorthosite Brick Slab',
-        'block.mcremix.anorthosite_brick_wall': 'Anorthosite Brick Wall',
-        'biome.mcremix.lunar_highlands': 'Lunar Highlands',
-        'biome.mcremix.lunar_mare': 'Lunar Mare',
-        'death.attack.mcremix.vacuum': '%1$s ran out of air',
-        'death.attack.mcremix.vacuum.player': '%1$s ran out of air while fighting %2$s',
+        'block.esoterra_core.cobbled_anorthosite': 'Cobbled Anorthosite',
+        'block.esoterra_core.cobbled_anorthosite_stairs': 'Cobbled Anorthosite Stairs',
+        'block.esoterra_core.cobbled_anorthosite_slab': 'Cobbled Anorthosite Slab',
+        'block.esoterra_core.cobbled_anorthosite_wall': 'Cobbled Anorthosite Wall',
+        'block.esoterra_core.polished_anorthosite': 'Polished Anorthosite',
+        'block.esoterra_core.polished_anorthosite_stairs': 'Polished Anorthosite Stairs',
+        'block.esoterra_core.polished_anorthosite_slab': 'Polished Anorthosite Slab',
+        'block.esoterra_core.anorthosite_bricks': 'Anorthosite Bricks',
+        'block.esoterra_core.anorthosite_brick_stairs': 'Anorthosite Brick Stairs',
+        'block.esoterra_core.anorthosite_brick_slab': 'Anorthosite Brick Slab',
+        'block.esoterra_core.anorthosite_brick_wall': 'Anorthosite Brick Wall',
+        'biome.esoterra_core.lunar_highlands': 'Lunar Highlands',
+        'biome.esoterra_core.lunar_mare': 'Lunar Mare',
+        'death.attack.esoterra_core.vacuum': '%1$s ran out of air',
+        'death.attack.esoterra_core.vacuum.player': '%1$s ran out of air while fighting %2$s',
         # helium-3 and the fusion heater (0.54.0)
-        'fluid.mcremix.helium_3': 'Helium-3',
-        'block.mcremix.helium_3': 'Helium-3',
-        'block.mcremix.fusion_heater': 'Fusion Heater',
-        'block.mcremix.fusion_heater.tooltip.summary': (
+        'fluid.esoterra_core.helium_3': 'Helium-3',
+        'block.esoterra_core.helium_3': 'Helium-3',
+        'block.esoterra_core.fusion_heater': 'Fusion Heater',
+        'block.esoterra_core.fusion_heater.tooltip.summary': (
             'Burns _helium-3_ under one of Create\'s _boilers_, as hot as _two superheated_ Blaze Burners. Pipe the '
             'helium-3 into any side but its top.'),
-        'block.mcremix.fusion_heater.tooltip.condition1': 'Under a working boiler',
-        'block.mcremix.fusion_heater.tooltip.behaviour1': (
+        'block.esoterra_core.fusion_heater.tooltip.condition1': 'Under a working boiler',
+        'block.esoterra_core.fusion_heater.tooltip.behaviour1': (
             'Burns _1 mB_ a second, so a bucket lasts _17 minutes_. Under a boiler with no engine or whistle, it waits '
             'and burns nothing.'),
-        'mcremix.goggles.fusion_heater.fuel': 'Helium-3: %s / %s mB',
-        'mcremix.goggles.fusion_heater.burning': 'Burning: heat 4 to the boiler, %s minutes left',
-        'mcremix.goggles.fusion_heater.no_fuel': 'Out of helium-3: pipe some into a side',
-        'mcremix.goggles.fusion_heater.no_boiler': 'Waiting: put it under a boiler with an engine or whistle',
+        'esoterra_core.goggles.fusion_heater.fuel': 'Helium-3: %s / %s mB',
+        'esoterra_core.goggles.fusion_heater.burning': 'Burning: heat 4 to the boiler, %s minutes left',
+        'esoterra_core.goggles.fusion_heater.no_fuel': 'Out of helium-3: pipe some into a side',
+        'esoterra_core.goggles.fusion_heater.no_boiler': 'Waiting: put it under a boiler with an engine or whistle',
         # the rocket (0.47.0): its sections
-        'block.mcremix.launch_pad': 'Launch Pad',
-        'block.mcremix.launch_pad.tooltip.summary': (
+        'block.esoterra_core.launch_pad': 'Launch Pad',
+        'block.esoterra_core.launch_pad.tooltip.summary': (
             'Where a rocket _stands_ and _fuels_. Stack its sections on it, _engine first_. Pipe _kerosene_, _liquid '
             'hydrogen_ and _liquid oxygen_ into its _sides_: each goes up to its own tanks, lowest first. The smoke '
             'rolls out of _vents_ at its front and back.'),
-        'block.mcremix.launch_pad.tooltip.condition1': 'Given a redstone signal',
-        'block.mcremix.launch_pad.tooltip.behaviour1': (
+        'block.esoterra_core.launch_pad.tooltip.condition1': 'Given a redstone signal',
+        'block.esoterra_core.launch_pad.tooltip.behaviour1': (
             'Starts the _10 second_ countdown, if someone sits in the nose and the rocket can make the trip.'),
-        'block.mcremix.rocket_engine': 'Rocket Engine',
-        'block.mcremix.rocket_engine.tooltip.summary': (
+        'block.esoterra_core.rocket_engine': 'Rocket Engine',
+        'block.esoterra_core.rocket_engine.tooltip.summary': (
             'Burns _kerosene_ or _liquid hydrogen_ in _liquid oxygen_ for _1,500 kN_ of thrust: enough to lift a '
             'rocket of up to _139 tonnes_ off the ground. Goes at the _bottom_ of each stage, on its fins. _Blazing_ '
             'hot while it burns, its bell glowing hotter as it climbs.'),
         # JEI's Furnace heat page notes when it heats from below (0.46.1)
-        'mcremix.jei.below.rocket_engine': 'Only while it burns, from three seconds before lift-off',
-        'block.mcremix.rocket_engine.tooltip.condition1': 'Burning',
-        'block.mcremix.rocket_engine.tooltip.behaviour1': (
+        'esoterra_core.jei.below.rocket_engine': 'Only while it burns, from three seconds before lift-off',
+        'block.esoterra_core.rocket_engine.tooltip.condition1': 'Burning',
+        'block.esoterra_core.rocket_engine.tooltip.behaviour1': (
             'Drinks _182 mB_ of kerosene and _326 mB_ of liquid oxygen a second, or _754 mB_ of liquid hydrogen and '
             '_282 mB_ of liquid oxygen. Whatever is under it gets _scorched_.'),
         # the landing (0.54.0, Taran's card: legs crumple, mend with plates)
-        'block.mcremix.rocket_engine.tooltip.condition2': 'Landing',
-        'block.mcremix.rocket_engine.tooltip.behaviour2': (
+        'block.esoterra_core.rocket_engine.tooltip.condition2': 'Landing',
+        'block.esoterra_core.rocket_engine.tooltip.behaviour2': (
             "Its fins are its _legs_. Down faster than _3 m/s_, they _crumple_, and it won't fly again until you use "
             '_4 Titanium Sheets_ on it. Faster than _6 m/s_ hurts the crew too.'),
-        'mcremix.rocket.crumpled_item': 'Legs crumpled: use %s Titanium Sheets on it to mend them',
-        'block.mcremix.rocket_kerosene_tank': 'Rocket Kerosene Tank',
-        'block.mcremix.rocket_kerosene_tank.tooltip.summary': (
+        'esoterra_core.rocket.crumpled_item': 'Legs crumpled: use %s Titanium Sheets on it to mend them',
+        'block.esoterra_core.rocket_kerosene_tank': 'Rocket Kerosene Tank',
+        'block.esoterra_core.rocket_kerosene_tank.tooltip.summary': (
             "Holds _12,000 mB_ of _kerosene_. Stacks over a stage's _engine_; about _two oxygen tanks_ burn with each "
             'one.'),
-        'block.mcremix.rocket_oxygen_tank': 'Rocket Oxygen Tank',
-        'block.mcremix.rocket_oxygen_tank.tooltip.summary': (
+        'block.esoterra_core.rocket_oxygen_tank': 'Rocket Oxygen Tank',
+        'block.esoterra_core.rocket_oxygen_tank.tooltip.summary': (
             'Holds _12,000 mB_ of _liquid oxygen_, in aluminium, which the cold doesn\'t crack. Stacks over a stage\'s '
             '_engine_: about _two_ to each kerosene tank, or one to nearly _three_ hydrogen tanks.'),
         # the rocket's upgrades (0.54.0): a second fuel and stages
-        'block.mcremix.rocket_hydrogen_tank': 'Rocket Hydrogen Tank',
-        'block.mcremix.rocket_hydrogen_tank.tooltip.summary': (
+        'block.esoterra_core.rocket_hydrogen_tank': 'Rocket Hydrogen Tank',
+        'block.esoterra_core.rocket_hydrogen_tank.tooltip.summary': (
             'Holds _12,000 mB_ of _liquid hydrogen_ under quilted blankets. Kilo for kilo it is worth _38%_ more than '
             "kerosene, but takes nearly _three times_ the room, and it _boils off_ while it waits: _4 mB_ a second."),
-        'block.mcremix.rocket_decoupler': 'Rocket Decoupler',
-        'block.mcremix.rocket_decoupler.tooltip.summary': (
+        'block.esoterra_core.rocket_decoupler': 'Rocket Decoupler',
+        'block.esoterra_core.rocket_decoupler.tooltip.summary': (
             'Splits a rocket into _stages_, each with its own _engine_ and _tanks_: stack the next engine on it. When '
             'the stage below _runs dry_, it _drops away_ for good and the next engine lights.'),
-        'block.mcremix.rocket_cargo_hold': 'Rocket Cargo Hold',
-        'block.mcremix.rocket_cargo_hold.tooltip.summary': (
+        'block.esoterra_core.rocket_cargo_hold': 'Rocket Cargo Hold',
+        'block.esoterra_core.rocket_cargo_hold.tooltip.summary': (
             'Holds as much as a _double chest_ and keeps it through the flight. Goes over a rocket\'s _tanks_, under '
             'its _nose_. Every item aboard weighs _10 kg_.'),
-        'block.mcremix.rocket_nose': 'Rocket Nose',
-        'block.mcremix.rocket_nose.tooltip.summary': (
+        'block.esoterra_core.rocket_nose': 'Rocket Nose',
+        'block.esoterra_core.rocket_nose.tooltip.summary': (
             "The top of a rocket, with a _cabin_ for _three_. Wear _Goggles_ to see whether the rocket can make the "
             'trip, and why not; _sneak_ for the whole flight plan.'),
-        'block.mcremix.rocket_nose.tooltip.condition1': 'Boarding',
-        'block.mcremix.rocket_nose.tooltip.behaviour1': (
+        'block.esoterra_core.rocket_nose.tooltip.condition1': 'Boarding',
+        'block.esoterra_core.rocket_nose.tooltip.behaviour1': (
             '_Use_ it to take a seat. Use it again from your seat, or power the _pad_, to start the _10 second_ '
             'countdown. Anyone using it then _holds_ the launch.'),
-        'block.mcremix.rocket_nose.tooltip.condition2': 'Flying',
-        'block.mcremix.rocket_nose.tooltip.behaviour2': (
+        'block.esoterra_core.rocket_nose.tooltip.condition2': 'Flying',
+        'block.esoterra_core.rocket_nose.tooltip.behaviour2': (
             'It climbs and crosses by itself, from Earth to the _moon_ or back, dropping _spent stages_ on the way, and '
             'comes down over the _same spot_ on the other side. Bring fuel for the _way home_.'),
-        'block.mcremix.rocket_nose.tooltip.condition3': 'Landing',
-        'block.mcremix.rocket_nose.tooltip.behaviour3': (
+        'block.esoterra_core.rocket_nose.tooltip.condition3': 'Landing',
+        'block.esoterra_core.rocket_nose.tooltip.behaviour3': (
             'Whoever boarded first flies it down: _W_ and _S_ work the _throttle_. With no player aboard, it lands '
             'itself.'),
-        'entity.mcremix.rocket': 'Rocket',
-        'entity.mcremix.rocket_seat': 'Rocket Seat',
-        'mcremix.goggles.rocket.title': 'Rocket',
-        'mcremix.goggles.rocket.ready.to_moon': 'Ready for the moon',
-        'mcremix.goggles.rocket.ready.to_earth': 'Ready to fly home',
-        'mcremix.goggles.rocket.not_ready': 'Not ready to launch:',
-        'mcremix.goggles.rocket.mass': 'Mass: %s t full, %s t empty',
-        'mcremix.goggles.rocket.thrust': 'Thrust: %s kN',
-        'mcremix.goggles.rocket.lift': 'Thrust to weight: %s on Earth, %s on the moon',
-        'mcremix.goggles.rocket.delta_v.to_moon': 'Delta-v: %s of %s m/s to the moon',
-        'mcremix.goggles.rocket.delta_v.to_earth': 'Delta-v: %s of %s m/s home',
-        'mcremix.goggles.rocket.fuel.held': 'Tanks: %s',
-        'mcremix.goggles.rocket.fuel.kerosene_held': 'kerosene %s mB in %s',
-        'mcremix.goggles.rocket.fuel.hydrogen_held': 'liquid hydrogen %s mB in %s',
-        'mcremix.goggles.rocket.fuel.oxygen_held': 'liquid oxygen %s mB in %s',
-        'mcremix.goggles.rocket.fuel.kerosene': 'kerosene',
-        'mcremix.goggles.rocket.fuel.hydrogen': 'hydrogen',
-        'mcremix.goggles.rocket.stages': 'Stages: %s',
-        'mcremix.goggles.rocket.stage': 'Stage %s: %s in %s tanks, oxygen in %s, %s',
-        'mcremix.goggles.rocket.stage.drops_at': 'drops %s s up',
-        'mcremix.goggles.rocket.stage.drops_crossing': 'drops in the crossing',
-        'mcremix.goggles.rocket.stage.lands': 'lands',
-        'mcremix.goggles.rocket.seats': 'Seats: %s of %s taken',
-        'mcremix.goggles.rocket.climb': 'Climb: %s s, %s m/s',
-        'mcremix.goggles.rocket.crossing': 'Crossing: %s m/s',
-        'mcremix.goggles.rocket.landing': 'Landing: %s m/s kept back',
-        'mcremix.goggles.rocket.boiling': 'Boils dry in %s minutes',
-        'mcremix.goggles.rocket.weights': '%s sections: %s t of rocket, %s t of fuel, %s t of cargo and crew',
-        'mcremix.goggles.rocket.counting': 'Lift-off in %s',
-        'mcremix.goggles.rocket.surveying': 'Sizing up the rocket...',
-        'mcremix.goggles.rocket.tank': '%s of %s mB',
-        'mcremix.goggles.rocket.hold': 'Holds a double chest of cargo',
-        'mcremix.goggles.rocket.no_nose': 'Put a Rocket Nose on top to see its sums',
-        'mcremix.rocket.problem.nowhere': 'Rockets only fly between Earth and the moon',
-        'mcremix.rocket.problem.no_engine': 'No Rocket Engine at the bottom',
-        'mcremix.rocket.problem.no_nose': 'No Rocket Nose on top',
-        'mcremix.rocket.problem.out_of_order': (
+        'entity.esoterra_core.rocket': 'Rocket',
+        'entity.esoterra_core.rocket_seat': 'Rocket Seat',
+        'esoterra_core.goggles.rocket.title': 'Rocket',
+        'esoterra_core.goggles.rocket.ready.to_moon': 'Ready for the moon',
+        'esoterra_core.goggles.rocket.ready.to_earth': 'Ready to fly home',
+        'esoterra_core.goggles.rocket.not_ready': 'Not ready to launch:',
+        'esoterra_core.goggles.rocket.mass': 'Mass: %s t full, %s t empty',
+        'esoterra_core.goggles.rocket.thrust': 'Thrust: %s kN',
+        'esoterra_core.goggles.rocket.lift': 'Thrust to weight: %s on Earth, %s on the moon',
+        'esoterra_core.goggles.rocket.delta_v.to_moon': 'Delta-v: %s of %s m/s to the moon',
+        'esoterra_core.goggles.rocket.delta_v.to_earth': 'Delta-v: %s of %s m/s home',
+        'esoterra_core.goggles.rocket.fuel.held': 'Tanks: %s',
+        'esoterra_core.goggles.rocket.fuel.kerosene_held': 'kerosene %s mB in %s',
+        'esoterra_core.goggles.rocket.fuel.hydrogen_held': 'liquid hydrogen %s mB in %s',
+        'esoterra_core.goggles.rocket.fuel.oxygen_held': 'liquid oxygen %s mB in %s',
+        'esoterra_core.goggles.rocket.fuel.kerosene': 'kerosene',
+        'esoterra_core.goggles.rocket.fuel.hydrogen': 'hydrogen',
+        'esoterra_core.goggles.rocket.stages': 'Stages: %s',
+        'esoterra_core.goggles.rocket.stage': 'Stage %s: %s in %s tanks, oxygen in %s, %s',
+        'esoterra_core.goggles.rocket.stage.drops_at': 'drops %s s up',
+        'esoterra_core.goggles.rocket.stage.drops_crossing': 'drops in the crossing',
+        'esoterra_core.goggles.rocket.stage.lands': 'lands',
+        'esoterra_core.goggles.rocket.seats': 'Seats: %s of %s taken',
+        'esoterra_core.goggles.rocket.climb': 'Climb: %s s, %s m/s',
+        'esoterra_core.goggles.rocket.crossing': 'Crossing: %s m/s',
+        'esoterra_core.goggles.rocket.landing': 'Landing: %s m/s kept back',
+        'esoterra_core.goggles.rocket.boiling': 'Boils dry in %s minutes',
+        'esoterra_core.goggles.rocket.weights': '%s sections: %s t of rocket, %s t of fuel, %s t of cargo and crew',
+        'esoterra_core.goggles.rocket.counting': 'Lift-off in %s',
+        'esoterra_core.goggles.rocket.surveying': 'Sizing up the rocket...',
+        'esoterra_core.goggles.rocket.tank': '%s of %s mB',
+        'esoterra_core.goggles.rocket.hold': 'Holds a double chest of cargo',
+        'esoterra_core.goggles.rocket.no_nose': 'Put a Rocket Nose on top to see its sums',
+        'esoterra_core.rocket.problem.nowhere': 'Rockets only fly between Earth and the moon',
+        'esoterra_core.rocket.problem.no_engine': 'No Rocket Engine at the bottom',
+        'esoterra_core.rocket.problem.no_nose': 'No Rocket Nose on top',
+        'esoterra_core.rocket.problem.out_of_order': (
             '%s at %s is out of place: each stage an engine, then tanks, a decoupler between stages, then any holds '
             'and the nose on top'),
-        'mcremix.rocket.problem.no_fuel_tank': 'No kerosene or hydrogen tank',
-        'mcremix.rocket.problem.no_oxygen_tank': 'No liquid oxygen tank',
-        'mcremix.rocket.problem.stage_no_fuel_tank': 'Stage %s has no kerosene or hydrogen tank',
-        'mcremix.rocket.problem.stage_no_oxygen_tank': 'Stage %s has no liquid oxygen tank',
-        'mcremix.rocket.problem.mixed_fuels': 'Stage %s has kerosene and hydrogen tanks: each stage burns one fuel',
-        'mcremix.rocket.problem.crumpled': 'The legs of the engine at %s are crumpled: mend them with Titanium Sheets',
-        'mcremix.rocket.problem.boils_off': 'The hydrogen for the way home boils off: fly back within %s minutes',
-        'mcremix.rocket.problem.no_pad': 'Not standing on a Launch Pad',
-        'mcremix.rocket.problem.no_crew': 'Nobody aboard: someone has to sit in the nose',
-        'mcremix.rocket.problem.blocked': "Something's in the way above, at %s",
-        'mcremix.rocket.problem.too_heavy': 'Too heavy to lift off: thrust to weight %s, needs %s',
-        'mcremix.rocket.problem.short': 'Not enough fuel: %s of %s m/s',
-        'mcremix.rocket.problem.cant_land': 'Too heavy to land softly: it would hit at %s m/s',
-        'mcremix.rocket.problem.spare_kerosene': "%s mB of kerosene won't burn: not enough liquid oxygen for it",
-        'mcremix.rocket.problem.spare_oxygen': "%s mB of liquid oxygen won't burn: not enough kerosene for it",
-        'mcremix.rocket.problem.spare_hydrogen': "%s mB of liquid hydrogen won't burn: not enough liquid oxygen for it",
-        'mcremix.rocket.problem.spare_oxygen_hydrogen': (
+        'esoterra_core.rocket.problem.no_fuel_tank': 'No kerosene or hydrogen tank',
+        'esoterra_core.rocket.problem.no_oxygen_tank': 'No liquid oxygen tank',
+        'esoterra_core.rocket.problem.stage_no_fuel_tank': 'Stage %s has no kerosene or hydrogen tank',
+        'esoterra_core.rocket.problem.stage_no_oxygen_tank': 'Stage %s has no liquid oxygen tank',
+        'esoterra_core.rocket.problem.mixed_fuels': 'Stage %s has kerosene and hydrogen tanks: each stage burns one fuel',
+        'esoterra_core.rocket.problem.crumpled': 'The legs of the engine at %s are crumpled: mend them with Titanium Sheets',
+        'esoterra_core.rocket.problem.boils_off': 'The hydrogen for the way home boils off: fly back within %s minutes',
+        'esoterra_core.rocket.problem.no_pad': 'Not standing on a Launch Pad',
+        'esoterra_core.rocket.problem.no_crew': 'Nobody aboard: someone has to sit in the nose',
+        'esoterra_core.rocket.problem.blocked': "Something's in the way above, at %s",
+        'esoterra_core.rocket.problem.too_heavy': 'Too heavy to lift off: thrust to weight %s, needs %s',
+        'esoterra_core.rocket.problem.short': 'Not enough fuel: %s of %s m/s',
+        'esoterra_core.rocket.problem.cant_land': 'Too heavy to land softly: it would hit at %s m/s',
+        'esoterra_core.rocket.problem.spare_kerosene': "%s mB of kerosene won't burn: not enough liquid oxygen for it",
+        'esoterra_core.rocket.problem.spare_oxygen': "%s mB of liquid oxygen won't burn: not enough kerosene for it",
+        'esoterra_core.rocket.problem.spare_hydrogen': "%s mB of liquid hydrogen won't burn: not enough liquid oxygen for it",
+        'esoterra_core.rocket.problem.spare_oxygen_hydrogen': (
             "%s mB of liquid oxygen won't burn: not enough liquid hydrogen for it"),
-        'mcremix.rocket.problem.spare_kerosene_in_stage': (
+        'esoterra_core.rocket.problem.spare_kerosene_in_stage': (
             "Stage %2$s: %1$s mB of kerosene won't burn, not enough liquid oxygen for it"),
-        'mcremix.rocket.problem.spare_oxygen_in_stage': (
+        'esoterra_core.rocket.problem.spare_oxygen_in_stage': (
             "Stage %2$s: %1$s mB of liquid oxygen won't burn, not enough kerosene for it"),
-        'mcremix.rocket.problem.spare_hydrogen_in_stage': (
+        'esoterra_core.rocket.problem.spare_hydrogen_in_stage': (
             "Stage %2$s: %1$s mB of liquid hydrogen won't burn, not enough liquid oxygen for it"),
-        'mcremix.rocket.problem.spare_oxygen_hydrogen_in_stage': (
+        'esoterra_core.rocket.problem.spare_oxygen_hydrogen_in_stage': (
             "Stage %2$s: %1$s mB of liquid oxygen won't burn, not enough liquid hydrogen for it"),
-        'mcremix.rocket.problem.one_way': 'Not enough fuel left for the trip home',
-        'mcremix.rocket.full': 'Every seat is taken',
-        'mcremix.rocket.held': 'Launch held',
-        'mcremix.rocket.aborted': 'Launch aborted: %s',
-        'mcremix.rocket.ignition': 'Ignition',
-        'mcremix.rocket.lift_off': 'Lift-off!',
+        'esoterra_core.rocket.problem.one_way': 'Not enough fuel left for the trip home',
+        'esoterra_core.rocket.full': 'Every seat is taken',
+        'esoterra_core.rocket.held': 'Launch held',
+        'esoterra_core.rocket.aborted': 'Launch aborted: %s',
+        'esoterra_core.rocket.ignition': 'Ignition',
+        'esoterra_core.rocket.lift_off': 'Lift-off!',
         # stages dropping away, and the landing
-        'mcremix.rocket.staged': 'Stage %s spent and dropped: stage %s lit',
-        'mcremix.rocket.staged_crossing': 'A spent stage dropped away in the crossing',
-        'mcremix.rocket.staged_crossing_many': '%s spent stages dropped away in the crossing',
-        'mcremix.rocket.landed': 'Down at %s m/s',
-        'mcremix.rocket.crumpled': 'Down at %s m/s: the legs crumpled. Mend them with %s Titanium Sheets',
-        'mcremix.rocket.mend_short': 'Mending the legs takes %s Titanium Sheets',
-        'mcremix.rocket.mended': 'Legs mended',
-        'mcremix.rocket.hud.height': 'Height %s m',
-        'mcremix.rocket.hud.sink': 'Sink %s m/s',
-        'mcremix.rocket.hud.speed': 'Climb %s m/s',
-        'mcremix.rocket.hud.fuel': 'Fuel',
-        'mcremix.rocket.hud.throttle': 'Throttle %s%%',
-        'mcremix.rocket.hud.keys': 'W/S: throttle',
-        'mcremix.rocket.hud.computer': 'Flight computer',
+        'esoterra_core.rocket.staged': 'Stage %s spent and dropped: stage %s lit',
+        'esoterra_core.rocket.staged_crossing': 'A spent stage dropped away in the crossing',
+        'esoterra_core.rocket.staged_crossing_many': '%s spent stages dropped away in the crossing',
+        'esoterra_core.rocket.landed': 'Down at %s m/s',
+        'esoterra_core.rocket.crumpled': 'Down at %s m/s: the legs crumpled. Mend them with %s Titanium Sheets',
+        'esoterra_core.rocket.mend_short': 'Mending the legs takes %s Titanium Sheets',
+        'esoterra_core.rocket.mended': 'Legs mended',
+        'esoterra_core.rocket.hud.height': 'Height %s m',
+        'esoterra_core.rocket.hud.sink': 'Sink %s m/s',
+        'esoterra_core.rocket.hud.speed': 'Climb %s m/s',
+        'esoterra_core.rocket.hud.fuel': 'Fuel',
+        'esoterra_core.rocket.hud.throttle': 'Throttle %s%%',
+        'esoterra_core.rocket.hud.keys': 'W/S: throttle',
+        'esoterra_core.rocket.hud.computer': 'Flight computer',
     }
 
     def update(obj):
         # a section with no room to go down says nothing since 0.70.0, as every placing refusal is (Taran's card)
-        obj.pop('mcremix.rocket.no_room', None)
+        obj.pop('esoterra_core.rocket.no_room', None)
         obj.update(text)
     D.merge_json(G.asset('lang', 'en_us.json'), update)

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "esoterra_core:cobbled_anorthosite"
+  },
+  "result": "esoterra_core:cobbled_anorthosite_wall",
+  "count": 1
+}

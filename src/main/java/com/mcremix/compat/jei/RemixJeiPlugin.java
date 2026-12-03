@@ -160,38 +160,38 @@ public class RemixJeiPlugin implements IModPlugin {
 
 		// campfires go down unlit, and a stick rubbed on one or on a Furnace lights it (0.85.0, kiln/FireByFriction)
 		registration.addItemStackInfo(List.of(new ItemStack(Items.CAMPFIRE), new ItemStack(Items.SOUL_CAMPFIRE),
-			new ItemStack(Items.STICK)), Component.translatable("mcremix.jei.info.fire_by_friction"));
-		registration.addItemStackInfo(List.of(ModItems.SLAG.asStack()), Component.translatable("mcremix.jei.info.slag"));
+			new ItemStack(Items.STICK)), Component.translatable("esoterra_core.jei.info.fire_by_friction"));
+		registration.addItemStackInfo(List.of(ModItems.SLAG.asStack()), Component.translatable("esoterra_core.jei.info.slag"));
 		// what water coolers and radiators do with what goes through them, which no recipe shows
 		registration.addItemStackInfo(List.of(ModBlocks.WATER_COOLER.asStack()),
-			Component.translatable("mcremix.jei.info.water_cooler"));
+			Component.translatable("esoterra_core.jei.info.water_cooler"));
 		registration.addItemStackInfo(List.of(ModBlocks.RADIATOR.asStack()),
-			Component.translatable("mcremix.jei.info.radiator"));
+			Component.translatable("esoterra_core.jei.info.radiator"));
 		for (Chemical chemical : new Chemical[] { Chemical.WARM_WATER, Chemical.COLD_WATER, Chemical.COOLANT,
 			Chemical.HOT_COOLANT, Chemical.LIQUID_NITROGEN, Chemical.LIQUID_AIR, Chemical.LIQUID_OXYGEN,
 			Chemical.LIQUID_HYDROGEN })
 			registration.addItemStackInfo(List.of(ModFluids.chemical(chemical).bucket().asStack()),
-				Component.translatable("mcremix.jei.info." + chemical.id));
+				Component.translatable("esoterra_core.jei.info." + chemical.id));
 		// the sulfur works and dye works (stage 5): the diazo salts keep only cold, and two gases that no recipe shows
 		// the harm of
 		for (Chemical chemical : DiazoSalts.SALTS) {
 			registration.addItemStackInfo(List.of(ModFluids.chemical(chemical).bucket().asStack()),
-				Component.translatable("mcremix.jei.info.diazo_salt"));
+				Component.translatable("esoterra_core.jei.info.diazo_salt"));
 			registration.addIngredientInfo(List.of(chemical.stack(1000)), ForgeTypes.FLUID_STACK,
-				Component.translatable("mcremix.jei.info.diazo_salt"));
+				Component.translatable("esoterra_core.jei.info.diazo_salt"));
 		}
 		for (Chemical chemical : new Chemical[] { Chemical.HYDROGEN_SULFIDE, Chemical.SULFUR_TRIOXIDE })
 			registration.addIngredientInfo(List.of(chemical.stack(1000)), ForgeTypes.FLUID_STACK,
-				Component.translatable("mcremix.jei.info." + chemical.id));
+				Component.translatable("esoterra_core.jei.info." + chemical.id));
 		// the off-roader (0.48.0): latex comes from a tree tap, which no recipe shows
 		registration.addIngredientInfo(List.of(Chemical.LATEX.stack(1000)), ForgeTypes.FLUID_STACK,
-			Component.translatable("mcremix.jei.info.latex"));
+			Component.translatable("esoterra_core.jei.info.latex"));
 		registration.addItemStackInfo(List.of(ModFluids.chemical(Chemical.LATEX).bucket().asStack(),
-			ModCar.TREE_TAP.asStack()), Component.translatable("mcremix.jei.info.latex"));
+			ModCar.TREE_TAP.asStack()), Component.translatable("esoterra_core.jei.info.latex"));
 		// multiblocks built a block at a time (0.63.0), of ordinary blocks (0.70.0): what each is built from
 		for (Blueprint blueprint : ModAssembly.blueprints())
 			registration.addItemStackInfo(List.of(blueprint.icon()),
-				Component.translatable("mcremix.jei.info.assembly", BlueprintIcon.bill(blueprint)));
+				Component.translatable("esoterra_core.jei.info.assembly", BlueprintIcon.bill(blueprint)));
 	}
 
 	/** Mirrors {@link com.mcremix.kiln.KilnProcessing#find}: firing recipes first, then smelting that is not food. */

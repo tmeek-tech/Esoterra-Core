@@ -1,0 +1,25 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    [
+      {
+        "item": "create:exposed_copper_tile_slab"
+      },
+      {
+        "item": "create:weathered_copper_tile_slab"
+      },
+      {
+        "item": "create:oxidized_copper_tile_slab"
+      }
+    ],
+    {
+      "fluidTag": "esoterra_core:vinegar",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "create:copper_tile_slab"
+    }
+  ]
+}

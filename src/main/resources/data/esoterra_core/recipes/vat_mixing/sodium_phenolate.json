@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:strained_carbolic_oil",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:sodium_phenolate",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:creosote",
+      "amount": 250
+    }
+  ]
+}

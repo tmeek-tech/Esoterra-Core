@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "esoterra_core:block/tan_glazed_terracotta",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "esoterra_core:block/tan_glazed_terracotta",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "esoterra_core:block/tan_glazed_terracotta"
+    },
+    "facing=west": {
+      "model": "esoterra_core:block/tan_glazed_terracotta",
+      "y": 90
+    }
+  }
+}

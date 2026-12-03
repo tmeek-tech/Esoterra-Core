@@ -39,7 +39,7 @@ public class KnappingCategory extends AbstractRecipeCategory<KnappingCategory.Di
 	}
 
 	public KnappingCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.knapping"),
+		super(TYPE, Component.translatable("esoterra_core.jei.knapping"),
 			gui.createDrawableItemStack(FlintTools.KNAPPED_FLINT.asStack()), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -60,7 +60,7 @@ public class KnappingCategory extends AbstractRecipeCategory<KnappingCategory.Di
 		scene.block(Blocks.STONE.defaultBlockState(), Scene.MACHINE);
 		scene.item(new ItemStack(Items.FLINT), Scene.MACHINE, .5f, 1.02f + jump, .5f, .6f, 20);
 		scene.close();
-		Page.bar(graphics, false, Component.translatable("mcremix.jei.knapping.strikes", Knapping.STRIKES_NEEDED), null,
+		Page.bar(graphics, false, Component.translatable("esoterra_core.jei.knapping.strikes", Knapping.STRIKES_NEEDED), null,
 			false);
 	}
 }

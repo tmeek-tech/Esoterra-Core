@@ -1,8 +1,0 @@
-{
-  "parent": "mcremix:block/water_cooler",
-  "textures": {
-    "top": "mcremix:block/water_cooler_top_oxidized",
-    "side": "mcremix:block/water_cooler_side_oxidized",
-    "particle": "mcremix:block/water_cooler_side_oxidized"
-  }
-}

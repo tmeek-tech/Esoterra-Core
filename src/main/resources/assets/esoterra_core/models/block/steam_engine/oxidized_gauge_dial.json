@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/steam_engine/gauge_dial",
+  "textures": {
+    "0": "esoterra_core:block/oxidized_boiler_gauge",
+    "particle": "esoterra_core:block/oxidized_boiler_gauge"
+  }
+}

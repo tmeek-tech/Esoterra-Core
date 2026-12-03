@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_bearing",
+  "textures": {
+    "back": "esoterra_core:block/machine/oak/gearbox",
+    "side": "esoterra_core:block/machine/oak/mechanical_bearing_side"
+  }
+}

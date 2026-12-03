@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Finds z-fighting in Minecraft Remix's models (0.62.0, Taran: "Can you find and fix any z fighting issues?"): two faces
+Finds z-fighting in Esoterra: Core's models (0.62.0, Taran: "Can you find and fix any z fighting issues?"): two faces
 drawn together that lie in one plane, face the same way and overlap, so the game draws both at the same depth and they
 flicker in stripes as the camera moves. Run from the repository root, once the mod has compiled (it reads vanilla's,
 Create's and Power Grid's models and textures out of Gradle's caches):
@@ -44,7 +44,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, 'src', 'main', 'resources', 'assets')
-MOD = 'mcremix'
+MOD = 'esoterra_core'
 
 NEAR = 0.1          # pixels: faces this close (and parallel) are checked as well as faces in one plane
 CLOSE = 0.02        # pixels: closer than this fights within about 20 blocks ('near'); farther only far off ('far')

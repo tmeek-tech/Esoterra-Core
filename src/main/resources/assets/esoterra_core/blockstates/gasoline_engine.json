@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "esoterra_core:block/gasoline_engine"
+    },
+    "facing=east": {
+      "model": "esoterra_core:block/gasoline_engine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "esoterra_core:block/gasoline_engine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "esoterra_core:block/gasoline_engine",
+      "y": 270
+    }
+  }
+}

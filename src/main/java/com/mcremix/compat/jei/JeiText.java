@@ -22,13 +22,13 @@ final class JeiText {
 			case SEARING -> 0xA88400;
 			case BLAZING -> 0x1E8FA8;
 		};
-		return Component.translatable("mcremix.heat." + heat.getSerializedName())
+		return Component.translatable("esoterra_core.heat." + heat.getSerializedName())
 			.withStyle(s -> s.withColor(TextColor.fromRgb(rgb)));
 	}
 
 	/** "Searing · 15s" */
 	static Component heatAndTime(HeatLevel heat, int ticks) {
-		return Component.translatable("mcremix.jei.heat_and_time", heat(heat), seconds(ticks));
+		return Component.translatable("esoterra_core.jei.heat_and_time", heat(heat), seconds(ticks));
 	}
 
 	static String seconds(int ticks) {

@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:naphthalenesulfonic_acid",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:naphthol",
+      "count": 2
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "heatRequirement": "heated"
+}

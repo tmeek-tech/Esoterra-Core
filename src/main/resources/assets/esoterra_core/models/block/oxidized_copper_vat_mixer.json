@@ -1,0 +1,7 @@
+{
+  "parent": "esoterra_core:block/vat_mixer/block",
+  "textures": {
+    "tank": "esoterra_core:block/oxidized_fluid_tank",
+    "particle": "esoterra_core:block/oxidized_fluid_tank"
+  }
+}

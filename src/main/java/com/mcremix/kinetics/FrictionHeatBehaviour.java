@@ -101,7 +101,7 @@ public class FrictionHeatBehaviour extends ThermalBehaviour {
 			applyTickPower(FrictionHeat.power(heating, kinetic.getSpeed()));
 		if (server) {
 			// Power Grid multiplies what a block sheds by the fans on it; here a fan is worth at most one heat sink
-			float multiplier = Math.max(1, ((ThermalBehaviourAccessor) this).mcremix$getCoolingMultiplier());
+			float multiplier = Math.max(1, ((ThermalBehaviourAccessor) this).esoterra_core$getCoolingMultiplier());
 			setDissipationFactor((FrictionHeat.DISSIPATION + FrictionHeat.fanCooling(multiplier - 1)) / multiplier);
 		}
 		super.tick();

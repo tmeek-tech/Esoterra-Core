@@ -1,0 +1,19 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    [
+      {
+        "item": "esoterra_core:exposed_steel_bracket"
+      }
+    ],
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:steel_bracket"
+    }
+  ]
+}

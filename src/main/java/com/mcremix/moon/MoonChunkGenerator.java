@@ -41,6 +41,7 @@ public class MoonChunkGenerator extends ChunkGenerator {
 		.group(BiomeSource.CODEC.fieldOf("biome_source").forGetter(g -> g.biomeSource))
 		.apply(i, i.stable(MoonChunkGenerator::new)));
 
+	/** Salted with the mod's id before 0.95.0, mcremix, so the moon's terrain stays as it was. */
 	private static final ResourceLocation SEED = new ResourceLocation("mcremix", "moon_terrain");
 	/** One terrain per world, keyed by the world's random state, which carries its seed. */
 	private final Map<RandomState, MoonTerrain> terrains = new WeakHashMap<>();

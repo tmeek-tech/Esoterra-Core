@@ -41,14 +41,14 @@ public class PressurizingCategory extends AbstractRecipeCategory<PressurizingRec
 		RecipeType.create(McRemix.ID, "pressurizing", PressurizingRecipe.class);
 
 	public PressurizingCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.pressurizing"),
+		super(TYPE, Component.translatable("esoterra_core.jei.pressurizing"),
 			gui.createDrawableItemStack(new ItemStack(ModBlocks.PRESSURIZER.get())), Page.WIDTH, Page.HEIGHT);
 	}
 
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, PressurizingRecipe recipe, IFocusGroup focuses) {
 		// the one item that goes in is the catalyst, dropped into the vessel
-		Component catalyst = Component.translatable("mcremix.jei.pressurizing.catalyst",
+		Component catalyst = Component.translatable("esoterra_core.jei.pressurizing.catalyst",
 			JeiText.decimal(recipe.catalystLasts() / 1000.0));
 		for (IRecipeSlotBuilder slot : Page.processing(builder, recipe, (fluid, tooltip) -> {}))
 			slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(catalyst));
@@ -88,11 +88,11 @@ public class PressurizingCategory extends AbstractRecipeCategory<PressurizingRec
 	static Component conditions(PressurizingRecipe recipe) {
 		int ticks = Math.max(1, recipe.getProcessingDuration());
 		Component pace = recipe.getFluidResults().isEmpty()
-			? Component.translatable("mcremix.jei.pressurizing.seconds", JeiText.seconds(ticks))
-			: Component.translatable("mcremix.jei.pressurizing.rate", rate(recipe.getFluidResults().get(0), ticks));
+			? Component.translatable("esoterra_core.jei.pressurizing.seconds", JeiText.seconds(ticks))
+			: Component.translatable("esoterra_core.jei.pressurizing.rate", rate(recipe.getFluidResults().get(0), ticks));
 		if (recipe.heat() == HeatLevel.COLD)
-			return Component.translatable("mcremix.jei.pressurizing.unheated", recipe.minSpeed(), pace);
-		return Component.translatable("mcremix.jei.pressurizing.heated", recipe.minSpeed(), JeiText.heat(recipe.heat()),
+			return Component.translatable("esoterra_core.jei.pressurizing.unheated", recipe.minSpeed(), pace);
+		return Component.translatable("esoterra_core.jei.pressurizing.heated", recipe.minSpeed(), JeiText.heat(recipe.heat()),
 			pace);
 	}
 
@@ -106,8 +106,8 @@ public class PressurizingCategory extends AbstractRecipeCategory<PressurizingRec
 		double mouseY) {
 		if (!Page.overBar(mouseX, mouseY) || recipe.heat() != HeatLevel.COLD && mouseX >= Page.BAR_SLOT_X)
 			return;
-		tooltip.add(Component.translatable("mcremix.jei.pressurizing.speed", recipe.minSpeed()));
+		tooltip.add(Component.translatable("esoterra_core.jei.pressurizing.speed", recipe.minSpeed()));
 		if (recipe.heat() != HeatLevel.COLD)
-			tooltip.add(Component.translatable("mcremix.jei.pressurizing.heat"));
+			tooltip.add(Component.translatable("esoterra_core.jei.pressurizing.heat"));
 	}
 }

@@ -142,10 +142,10 @@ public class KilnBasinTests {
 		if (BasinRecipe.match(basin, honey) != honeyMatches)
 			wrong.add(where + "honey " + (honeyMatches ? "should" : "should not") + " match");
 		String keys = goggles(kiln);
-		if (!keys.contains("[mcremix.goggles.basin." + goggleKey + "]"))
+		if (!keys.contains("[esoterra_core.goggles.basin." + goggleKey + "]"))
 			wrong.add(where + "goggles should say basin." + goggleKey + ", say " + keys);
 		boolean hint = !heat.isAtLeast(BlazeBurnerBlock.HeatLevel.FADING);
-		if (keys.contains("[mcremix.goggles.basin.hint]") != hint)
+		if (keys.contains("[esoterra_core.goggles.basin.hint]") != hint)
 			wrong.add(where + "goggles should " + (hint ? "" : "not ") + "say what would heat the basin");
 	}
 

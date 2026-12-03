@@ -1,0 +1,13 @@
+{
+  "parent": "create:block/mechanical_piston/sticky/item",
+  "textures": {
+    "0": "esoterra_core:block/machine/crimson/andesite_casing_piston",
+    "1": "esoterra_core:block/machine/crimson/piston_bottom",
+    "1_0": "esoterra_core:block/crimson_axis",
+    "1_1": "esoterra_core:block/crimson_axis_top",
+    "2": "esoterra_core:block/machine/crimson/gearbox",
+    "3": "esoterra_core:block/machine/crimson/piston_inner",
+    "4": "minecraft:block/crimson_planks",
+    "particle": "esoterra_core:block/crimson_axis"
+  }
+}

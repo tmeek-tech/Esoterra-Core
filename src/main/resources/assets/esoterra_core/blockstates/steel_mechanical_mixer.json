@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "patina=none": {
+      "model": "esoterra_core:block/steel_mechanical_mixer/block"
+    },
+    "patina=exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_mixer/block"
+    },
+    "patina=weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_mixer/block"
+    },
+    "patina=oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_mixer/block"
+    },
+    "patina=waxed": {
+      "model": "esoterra_core:block/steel_mechanical_mixer/block"
+    },
+    "patina=waxed_exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_mixer/block"
+    },
+    "patina=waxed_weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_mixer/block"
+    },
+    "patina=waxed_oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_mixer/block"
+    }
+  }
+}

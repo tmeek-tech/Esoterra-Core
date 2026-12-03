@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "STS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "T": {
+      "item": "esoterra_core:steel_fluid_tank"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:steel_column_section",
+    "count": 2
+  }
+}

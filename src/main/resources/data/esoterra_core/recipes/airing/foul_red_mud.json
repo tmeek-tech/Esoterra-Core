@@ -1,0 +1,17 @@
+{
+  "type": "esoterra_core:airing",
+  "processingTime": 400,
+  "ingredients": [
+    {
+      "item": "esoterra_core:foul_red_mud"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:red_mud"
+    },
+    {
+      "item": "esoterra_core:sulfur"
+    }
+  ]
+}

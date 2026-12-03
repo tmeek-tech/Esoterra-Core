@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:naphthol"
+    },
+    {
+      "item": "esoterra_core:naphthol"
+    },
+    {
+      "item": "esoterra_core:sodium_nitrite"
+    },
+    {
+      "fluid": "esoterra_core:ferric_chloride",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:forest_green_dye",
+      "count": 8
+    }
+  ]
+}

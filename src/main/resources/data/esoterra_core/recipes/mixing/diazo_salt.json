@@ -1,0 +1,30 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:sodium_nitrite"
+    },
+    [
+      {
+        "item": "minecraft:ice"
+      },
+      {
+        "item": "minecraft:packed_ice"
+      }
+    ],
+    {
+      "fluid": "esoterra_core:aniline",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:diazo_salt",
+      "amount": 250
+    }
+  ]
+}

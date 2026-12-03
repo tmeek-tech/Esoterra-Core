@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gearshift/block",
-  "textures": {
-    "0": "mcremix:block/bamboo_gearshift_on",
-    "1": "mcremix:block/bamboo_gearbox",
-    "2": "mcremix:block/bamboo_frame",
-    "particle": "mcremix:block/bamboo_gearshift_on"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "parent": "create:block/steam_engine/gauge",
-  "textures": {
-    "0": "mcremix:block/rusted_iron_boiler_gauge",
-    "particle": "mcremix:block/rusted_iron_boiler_gauge"
-  }
-}

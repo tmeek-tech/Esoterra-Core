@@ -11,7 +11,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * Logs ({@code #mcremix:needs_an_axe}, which holds {@code #minecraft:logs}) break only with an axe: bare hands, and any
+ * Logs ({@code #esoterra_core:needs_an_axe}, which holds {@code #minecraft:logs}) break only with an axe: bare hands, and any
  * tool that isn't one, make no headway on them. So the first thing made is a flint hatchet, which crafts in the
  * inventory grid from knapped flint and a stick, and leaves drop sticks more often for it ({@link LeafSticksModifier}).
  * Starting on a log without an axe just makes no headway, with no pop-up (Taran asked for none). Saws, explosions and

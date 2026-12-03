@@ -74,7 +74,7 @@ public class LabGlassItem extends BlockItem {
 			if (kept.get(key) instanceof CompoundTag tag && tag.contains("FluidName", Tag.TAG_STRING)) {
 				FluidStack fluid = FluidStack.loadFluidStackFromNBT(tag);
 				if (!fluid.isEmpty())
-					lines.add(Component.translatable("mcremix.lab_glass.holds", fluid.getDisplayName(),
+					lines.add(Component.translatable("esoterra_core.lab_glass.holds", fluid.getDisplayName(),
 						fluid.getAmount()).withStyle(ChatFormatting.GRAY));
 			}
 		for (String key : keys)
@@ -83,12 +83,12 @@ public class LabGlassItem extends BlockItem {
 				for (int i = 0; i < items.size(); i++) {
 					ItemStack item = ItemStack.of(items.getCompound(i));
 					if (!item.isEmpty())
-						lines.add(Component.translatable("mcremix.lab_glass.item", item.getHoverName(),
+						lines.add(Component.translatable("esoterra_core.lab_glass.item", item.getHoverName(),
 							item.getCount()).withStyle(ChatFormatting.GRAY));
 				}
 			}
 		if (kept.contains("Batch", Tag.TAG_COMPOUND))
-			lines.add(Component.translatable("mcremix.lab_glass.batch").withStyle(ChatFormatting.GOLD));
+			lines.add(Component.translatable("esoterra_core.lab_glass.batch").withStyle(ChatFormatting.GOLD));
 		return lines;
 	}
 

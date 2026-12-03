@@ -1,0 +1,56 @@
+{
+  "formula": "SiHCl3",
+  "fluids": [
+    "esoterra_core:crude_trichlorosilane",
+    "esoterra_core:trichlorosilane"
+  ],
+  "atoms": [
+    {
+      "l": "Si",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "l": "H",
+      "x": 0.0,
+      "y": -1.0
+    },
+    {
+      "l": "Cl",
+      "x": 1.3,
+      "y": 0.0
+    },
+    {
+      "l": "Cl",
+      "x": -1.3,
+      "y": -0.0
+    },
+    {
+      "l": "Cl",
+      "x": -0.0,
+      "y": 1.3
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      1
+    ],
+    [
+      0,
+      4,
+      1
+    ]
+  ]
+}

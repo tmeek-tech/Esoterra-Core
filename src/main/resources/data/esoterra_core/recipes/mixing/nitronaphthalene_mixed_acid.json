@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:naphthalene"
+    },
+    {
+      "item": "esoterra_core:naphthalene"
+    },
+    {
+      "fluid": "esoterra_core:mixed_acid",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:nitronaphthalene",
+      "count": 2
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "processingTime": 100
+}

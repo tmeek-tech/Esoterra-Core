@@ -1,0 +1,15 @@
+{
+  "formula": "C",
+  "items": [
+    "minecraft:diamond",
+    "minecraft:diamond_block",
+    "esoterra_core:carbon_electrode"
+  ],
+  "atoms": [
+    {
+      "l": "C",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

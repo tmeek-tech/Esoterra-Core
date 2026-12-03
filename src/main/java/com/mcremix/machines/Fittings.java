@@ -82,14 +82,14 @@ public final class Fittings {
 				return;
 			old = new ItemStack(fitted.item());
 			if (!level.isClientSide)
-				((FittedBits) drill).mcremix$setBits(bits);
+				((FittedBits) drill).esoterra_core$setBits(bits);
 		} else if (blade != null && be instanceof SawBlockEntity saw && SawBlades.of(saw) != null) {
 			SawBlades fitted = SawBlades.of(saw);
 			if (fitted == blade)
 				return;
 			old = new ItemStack(fitted.item());
 			if (!level.isClientSide)
-				((FittedBlade) saw).mcremix$setBlades(blade);
+				((FittedBlade) saw).esoterra_core$setBlades(blade);
 		} else
 			return;
 		event.setCanceled(true);

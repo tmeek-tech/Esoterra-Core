@@ -33,7 +33,7 @@ public abstract class ArmVisualMixin extends SingleAxisRotatingVisual<ArmBlockEn
 		@At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;ARM_CLAW_BASE_GOGGLES" + PART),
 		@At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;ARM_CLAW_GRIP_UPPER" + PART),
 		@At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;ARM_CLAW_GRIP_LOWER" + PART) })
-	private PartialModel mcremix$tier(PartialModel part) {
+	private PartialModel esoterra_core$tier(PartialModel part) {
 		return ModPartialModels.machinePart(part, blockEntity.getBlockState());
 	}
 }

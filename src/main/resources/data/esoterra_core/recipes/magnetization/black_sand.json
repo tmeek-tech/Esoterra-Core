@@ -1,0 +1,22 @@
+{
+  "type": "powergrid:magnetization",
+  "ingredients": [
+    {
+      "item": "esoterra_core:black_sand"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:rutile"
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 2
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 2,
+      "chance": 0.5
+    }
+  ]
+}

@@ -52,14 +52,14 @@ public class KineticLimits {
 
 	/** Every kinetic block entity keeps its strain, through {@code KineticBlockEntityMixin}. */
 	public interface Strained {
-		Strain mcremix$strain();
+		Strain esoterra_core$strain();
 
 		/** The stress its network draws, which clients hear too. */
-		float mcremix$networkStress();
+		float esoterra_core$networkStress();
 	}
 
 	public static boolean wobbling(KineticBlockEntity be) {
-		return be instanceof Strained strained && strained.mcremix$strain().wobbling;
+		return be instanceof Strained strained && strained.esoterra_core$strain().wobbling;
 	}
 
 	/**

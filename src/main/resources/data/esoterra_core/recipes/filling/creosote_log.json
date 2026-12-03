@@ -1,0 +1,23 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "type": "forge:difference",
+      "base": {
+        "tag": "forge:stripped_logs"
+      },
+      "subtracted": {
+        "tag": "esoterra_core:creosote_timber"
+      }
+    },
+    {
+      "fluidTag": "esoterra_core:creosote",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:creosote_log"
+    }
+  ]
+}

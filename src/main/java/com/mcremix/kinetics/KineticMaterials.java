@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * What any kinetic block is made of. This mod's parts, brackets, casings and machines know their material (an encased
  * part's is its casing's; the part inside is {@link EncasedPart#innerPart}); everything else, Create's
- * own blocks among them, is looked up in the {@code mcremix:kinetic_material/*} block tags, so packs can retune them.
+ * own blocks among them, is looked up in the {@code esoterra_core:kinetic_material/*} block tags, so packs can retune them.
  * Create's shaft, cogs, gearbox, clutch, gearshift, chain drives, andesite-cased blocks, andesite machines and crushing
  * wheel are andesite; its brass-cased blocks (the crafter, arm, speed controller, sequenced gearshift and brass encased
  * shaft and cogs) are brass; its pump is copper.

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "esoterra_core:block/ore/scoria_ilmenite_ore_2"
+  }
+}

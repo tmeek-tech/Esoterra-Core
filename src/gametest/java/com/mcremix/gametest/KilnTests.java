@@ -369,7 +369,7 @@ public class KilnTests {
 			List<Component> lines = new ArrayList<>();
 			kiln.addToGoggleTooltip(lines, false);
 			String keys = Keys.of(lines);
-			for (String key : new String[] { "mcremix.goggles.heat", "mcremix.heat.searing", "mcremix.goggles.fuel" })
+			for (String key : new String[] { "esoterra_core.goggles.heat", "esoterra_core.heat.searing", "esoterra_core.goggles.fuel" })
 				h.assertTrue(keys.contains(key), "kiln goggles should mention " + key + ", shows " + keys);
 			h.assertTrue(kiln.getSlotState(0) == KilnBlockEntity.SlotState.FIRING, "coke should fire raw iron, slot is " + kiln.getSlotState(0));
 			h.succeed();

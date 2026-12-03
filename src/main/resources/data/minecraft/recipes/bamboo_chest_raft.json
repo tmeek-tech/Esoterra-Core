@@ -4,7 +4,7 @@
   "group": "chest_boat",
   "ingredients": [
     {
-      "tag": "mcremix:wooden_chests"
+      "tag": "esoterra_core:wooden_chests"
     },
     {
       "item": "minecraft:bamboo_raft"

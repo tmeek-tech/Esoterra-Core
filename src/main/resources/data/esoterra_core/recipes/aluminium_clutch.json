@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:aluminium_casing"
+    },
+    {
+      "item": "esoterra_core:aluminium_shaft"
+    },
+    {
+      "tag": "forge:dusts/redstone"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:aluminium_clutch"
+  }
+}

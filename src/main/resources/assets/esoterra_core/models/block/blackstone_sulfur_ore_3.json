@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "esoterra_core:block/ore/blackstone_sulfur_ore_3_side",
+    "end": "esoterra_core:block/ore/blackstone_sulfur_ore_3_end"
+  }
+}

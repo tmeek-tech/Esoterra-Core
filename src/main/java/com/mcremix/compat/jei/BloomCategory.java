@@ -35,7 +35,7 @@ public class BloomCategory extends AbstractRecipeCategory<BloomCategory.Display>
 	}
 
 	public BloomCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.bloom_striking"),
+		super(TYPE, Component.translatable("esoterra_core.jei.bloom_striking"),
 			gui.createDrawableItemStack(new ItemStack(ModBlocks.STONE_ANVIL.get())), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -61,7 +61,7 @@ public class BloomCategory extends AbstractRecipeCategory<BloomCategory.Display>
 			Scene.MACHINE);
 		scene.item(ModItems.IRON_BLOOM.asStack(), Scene.MACHINE, .5f, 14.2f / 16 + jump, .5f, .6f, 20);
 		scene.close();
-		Page.bar(graphics, false, Component.translatable("mcremix.jei.strikes", IronBloomItem.STRIKES_NEEDED), null,
+		Page.bar(graphics, false, Component.translatable("esoterra_core.jei.strikes", IronBloomItem.STRIKES_NEEDED), null,
 			false);
 	}
 }

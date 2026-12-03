@@ -127,8 +127,8 @@ public class FlaskItem extends BlockItem {
 	@Override
 	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
 		FluidStack fluid = contents(stack);
-		tooltip.add((fluid.isEmpty() ? Component.translatable("mcremix.flask.empty", CAPACITY)
-			: Component.translatable("mcremix.flask.holds", fluid.getDisplayName(), fluid.getAmount(), CAPACITY))
+		tooltip.add((fluid.isEmpty() ? Component.translatable("esoterra_core.flask.empty", CAPACITY)
+			: Component.translatable("esoterra_core.flask.holds", fluid.getDisplayName(), fluid.getAmount(), CAPACITY))
 			.withStyle(ChatFormatting.GRAY));
 	}
 

@@ -49,12 +49,12 @@ public class LeftoversTests {
 
 		// what makes something left out goes with it, and so does what takes only what is gone from the game
 		for (String id : List.of("minecraft:smoker", "minecraft:blast_furnace", "minecraft:raw_iron",
-			"minecraft:raw_iron_block", "mcremix:melting/raw_iron_block", "mcremix:melting/raw_zinc",
-			"mcremix:firing/iron_bloom_from_raw_iron", "mcremix:blast_furnace/raw_iron"))
+			"minecraft:raw_iron_block", "esoterra_core:melting/raw_iron_block", "esoterra_core:melting/raw_zinc",
+			"esoterra_core:firing/iron_bloom_from_raw_iron", "esoterra_core:blast_furnace/raw_iron"))
 			hides(h, id, cold, true);
 		// what a Cold Furnace or a mineral still goes into stays, and so does the furnace recipe, which makes a kiln
-		for (String id : List.of("minecraft:furnace", "minecraft:furnace_minecart", "mcremix:melting/raw_iron",
-			"mcremix:melting/raw_copper", "mcremix:firing/iron_bloom_from_hematite", "mcremix:blast_furnace/hematite"))
+		for (String id : List.of("minecraft:furnace", "minecraft:furnace_minecart", "esoterra_core:melting/raw_iron",
+			"esoterra_core:melting/raw_copper", "esoterra_core:firing/iron_bloom_from_hematite", "esoterra_core:blast_furnace/hematite"))
 			hides(h, id, cold, false);
 		// with furnaces lit again (the server config), the smoker and blast furnace come back with their recipes
 		hides(h, "minecraft:smoker", lit, false);

@@ -23,9 +23,9 @@ import net.minecraftforge.fluids.FluidStack;
  * What the crucible melts one item into.
  * <pre>
  * {
- *   "type": "mcremix:melting",
+ *   "type": "esoterra_core:melting",
  *   "ingredient": { "tag": "forge:ingots/copper" },
- *   "result": { "fluid": "mcremix:molten_copper", "amount": 90 },
+ *   "result": { "fluid": "esoterra_core:molten_copper", "amount": 90 },
  *   "heat": "searing",   // the least heat it melts at; by default the heat of what it melts into
  *   "time": 100          // ticks at that heat, by default 100 for every 90 mB
  * }

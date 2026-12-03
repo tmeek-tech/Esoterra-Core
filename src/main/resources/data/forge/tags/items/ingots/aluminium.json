@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mcremix:aluminium_ingot",
+    "esoterra_core:aluminium_ingot",
     {
       "id": "#forge:ingots/aluminum",
       "required": false

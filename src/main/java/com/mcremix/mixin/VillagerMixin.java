@@ -19,7 +19,7 @@ import net.minecraft.world.entity.npc.Villager;
 public abstract class VillagerMixin {
 
 	@Inject(method = "canBreed", at = @At("HEAD"), cancellable = true)
-	private void mcremix$noBreeding(CallbackInfoReturnable<Boolean> cir) {
+	private void esoterra_core$noBreeding(CallbackInfoReturnable<Boolean> cir) {
 		if (RemixConfig.get(RemixConfig.DISABLE_VILLAGER_BREEDING))
 			cir.setReturnValue(false);
 	}

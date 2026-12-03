@@ -1,0 +1,28 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "tag": "forge:wires/iron"
+    },
+    {
+      "tag": "forge:plates/iron"
+    }
+  ],
+  "results": [
+    {
+      "item": "powergrid:light_bulb"
+    }
+  ],
+  "min_speed": 128,
+  "heat": "hot",
+  "processingTime": 100
+}

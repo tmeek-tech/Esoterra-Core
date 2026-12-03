@@ -1,7 +1,0 @@
-{
-  "parent": "mcremix:block/vat_mixer/block",
-  "textures": {
-    "tank": "mcremix:block/steel_fluid_tank",
-    "particle": "mcremix:block/steel_fluid_tank"
-  }
-}

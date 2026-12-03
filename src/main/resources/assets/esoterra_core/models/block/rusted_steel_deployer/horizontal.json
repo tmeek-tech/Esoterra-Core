@@ -1,0 +1,12 @@
+{
+  "parent": "create:block/deployer/horizontal",
+  "textures": {
+    "5": "esoterra_core:block/machine/rusted_steel/andesite_casing_piston",
+    "6": "esoterra_core:block/machine/rusted_steel/piston_bottom",
+    "7": "esoterra_core:block/machine/rusted_steel/piston_inner",
+    "particle": "esoterra_core:block/rusted_steel_casing",
+    "gearbox_top": "esoterra_core:block/rusted_steel_casing",
+    "gearbox": "esoterra_core:block/rusted_steel_gearbox",
+    "andesite_casing_short": "esoterra_core:block/machine/rusted_steel/andesite_casing_short"
+  }
+}

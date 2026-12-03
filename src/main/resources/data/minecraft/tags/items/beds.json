@@ -1,21 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:plum_bed",
-    "mcremix:lilac_bed",
-    "mcremix:indigo_bed",
-    "mcremix:periwinkle_bed",
-    "mcremix:malachite_green_bed",
-    "mcremix:mint_bed",
-    "mcremix:maroon_bed",
-    "mcremix:orchid_bed",
-    "mcremix:ochre_bed",
-    "mcremix:tan_bed",
-    "mcremix:sienna_bed",
-    "mcremix:coral_bed",
-    "mcremix:teal_bed",
-    "mcremix:aqua_bed",
-    "mcremix:forest_green_bed",
-    "mcremix:sage_bed"
+    "esoterra_core:plum_bed",
+    "esoterra_core:lilac_bed",
+    "esoterra_core:indigo_bed",
+    "esoterra_core:periwinkle_bed",
+    "esoterra_core:malachite_green_bed",
+    "esoterra_core:mint_bed",
+    "esoterra_core:maroon_bed",
+    "esoterra_core:orchid_bed",
+    "esoterra_core:ochre_bed",
+    "esoterra_core:tan_bed",
+    "esoterra_core:sienna_bed",
+    "esoterra_core:coral_bed",
+    "esoterra_core:teal_bed",
+    "esoterra_core:aqua_bed",
+    "esoterra_core:forest_green_bed",
+    "esoterra_core:sage_bed"
   ]
 }

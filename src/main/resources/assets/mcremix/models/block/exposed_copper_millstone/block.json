@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/millstone/block",
-  "textures": {
-    "0": "mcremix:block/exposed_copper_gearbox",
-    "5": "mcremix:block/machine/exposed_copper/millstone",
-    "particle": "mcremix:block/exposed_copper_casing"
-  }
-}

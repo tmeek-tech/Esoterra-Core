@@ -28,7 +28,7 @@ public abstract class SinglePoolElementMixin {
 	protected Either<ResourceLocation, StructureTemplate> template;
 
 	@Inject(method = "getSettings", at = @At("RETURN"))
-	private void mcremix$ruinVillages(Rotation rotation, BoundingBox box, boolean keepJigsaws,
+	private void esoterra_core$ruinVillages(Rotation rotation, BoundingBox box, boolean keepJigsaws,
 		CallbackInfoReturnable<StructurePlaceSettings> cir) {
 		RuinProcessor ruin = RuinProcessor.forTemplate(template);
 		if (ruin != null)

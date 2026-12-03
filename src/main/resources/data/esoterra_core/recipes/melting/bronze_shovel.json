@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "esoterra_core:bronze_shovel"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_bronze",
+    "amount": 45
+  }
+}

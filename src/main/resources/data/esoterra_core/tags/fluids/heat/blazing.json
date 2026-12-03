@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:molten_iron",
+    "esoterra_core:flowing_molten_iron",
+    "esoterra_core:molten_steel",
+    "esoterra_core:flowing_molten_steel",
+    "esoterra_core:molten_netherite",
+    "esoterra_core:flowing_molten_netherite"
+  ]
+}

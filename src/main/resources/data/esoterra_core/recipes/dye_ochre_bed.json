@@ -1,0 +1,108 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "bed",
+  "ingredients": [
+    {
+      "item": "esoterra_core:ochre_dye"
+    },
+    [
+      {
+        "item": "minecraft:white_bed"
+      },
+      {
+        "item": "minecraft:orange_bed"
+      },
+      {
+        "item": "minecraft:magenta_bed"
+      },
+      {
+        "item": "minecraft:light_blue_bed"
+      },
+      {
+        "item": "minecraft:yellow_bed"
+      },
+      {
+        "item": "minecraft:lime_bed"
+      },
+      {
+        "item": "minecraft:pink_bed"
+      },
+      {
+        "item": "minecraft:gray_bed"
+      },
+      {
+        "item": "minecraft:light_gray_bed"
+      },
+      {
+        "item": "minecraft:cyan_bed"
+      },
+      {
+        "item": "minecraft:purple_bed"
+      },
+      {
+        "item": "minecraft:blue_bed"
+      },
+      {
+        "item": "minecraft:brown_bed"
+      },
+      {
+        "item": "minecraft:green_bed"
+      },
+      {
+        "item": "minecraft:red_bed"
+      },
+      {
+        "item": "minecraft:black_bed"
+      },
+      {
+        "item": "esoterra_core:plum_bed"
+      },
+      {
+        "item": "esoterra_core:lilac_bed"
+      },
+      {
+        "item": "esoterra_core:indigo_bed"
+      },
+      {
+        "item": "esoterra_core:periwinkle_bed"
+      },
+      {
+        "item": "esoterra_core:malachite_green_bed"
+      },
+      {
+        "item": "esoterra_core:mint_bed"
+      },
+      {
+        "item": "esoterra_core:maroon_bed"
+      },
+      {
+        "item": "esoterra_core:orchid_bed"
+      },
+      {
+        "item": "esoterra_core:tan_bed"
+      },
+      {
+        "item": "esoterra_core:sienna_bed"
+      },
+      {
+        "item": "esoterra_core:coral_bed"
+      },
+      {
+        "item": "esoterra_core:teal_bed"
+      },
+      {
+        "item": "esoterra_core:aqua_bed"
+      },
+      {
+        "item": "esoterra_core:forest_green_bed"
+      },
+      {
+        "item": "esoterra_core:sage_bed"
+      }
+    ]
+  ],
+  "result": {
+    "item": "esoterra_core:ochre_bed"
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "parent": "mcremix:block/spruce_bearing/item",
-  "textures": {
-    "back": "mcremix:block/machine/spruce/gearbox",
-    "side": "mcremix:block/machine/spruce/mechanical_bearing_side",
-    "top": "create:block/bearing_top"
-  }
-}

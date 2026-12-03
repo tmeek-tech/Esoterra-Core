@@ -116,7 +116,7 @@ public class CompanionTests {
 
 	/**
 	 * Better Combat gives the flint knife a dagger's moves, the hatchet an axe's and the pickaxe a pickaxe's, and the
-	 * bronze sword, axe and pickaxe (0.45.0) their kind's: each preset named in data/mcremix/weapon_attributes is one
+	 * bronze sword, axe and pickaxe (0.45.0) their kind's: each preset named in data/esoterra_core/weapon_attributes is one
 	 * Better Combat has.
 	 */
 	static void betterCombatKnowsFlintTools(GameTestHelper h) {

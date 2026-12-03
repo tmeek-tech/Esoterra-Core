@@ -42,8 +42,8 @@ import net.minecraftforge.items.ItemStackHandler;
  */
 public class DyeScenes {
 	/** The recipes the scenes' vats show as mixing, for their goggles. */
-	private static final String CLAUS_WASH = "mcremix:vat_mixing/claus_wash";
-	private static final String SULFURIC_ACID = "mcremix:vat_mixing/sulfuric_acid";
+	private static final String CLAUS_WASH = "esoterra_core:vat_mixing/claus_wash";
+	private static final String SULFURIC_ACID = "esoterra_core:vat_mixing/sulfuric_acid";
 
 	/** Red mud in a vat for a small works, then the Claus wash, still and Steel Furnace: sour_gas_cleaning/intro. */
 	public static void sourGas(SceneBuilder builder, SceneBuildingUtil util) {

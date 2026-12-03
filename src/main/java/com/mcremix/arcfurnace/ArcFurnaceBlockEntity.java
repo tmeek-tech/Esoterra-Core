@@ -436,7 +436,7 @@ public class ArcFurnaceBlockEntity extends ElectricBlockEntity implements IHaveG
 		float room = jacket.workable(spent) - warmed;
 		if (room <= 0)
 			return;
-		double mass = ((ThermalBehaviourAccessor) thermal).mcremix$getThermalMass();
+		double mass = ((ThermalBehaviourAccessor) thermal).esoterra_core$getThermalMass();
 		// joules this tick: never more than would bring it down to the air's temperature, nor than its feed can take
 		double joules = Math.min(Math.min(with.conductance() * over / 20.0, over * mass), room * with.joules());
 		thermal.applyTickPower(-joules * 20);
@@ -822,38 +822,38 @@ public class ArcFurnaceBlockEntity extends ElectricBlockEntity implements IHaveG
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-		tooltip.add(line(Component.translatable("block.mcremix.arc_furnace")));
-		MutableComponent clamps = Component.translatable("mcremix.goggles.arc_furnace.electrodes")
+		tooltip.add(line(Component.translatable("block.esoterra_core.arc_furnace")));
+		MutableComponent clamps = Component.translatable("esoterra_core.goggles.arc_furnace.electrodes")
 			.withStyle(ChatFormatting.GRAY);
 		for (int i = 0; i < ELECTRODES; i++) {
 			clamps.append(Component.literal(i == 0 ? " " : ", "));
 			clamps.append(electrodes[i].isEmpty()
-				? Component.translatable("mcremix.goggles.arc_furnace.no_electrode").withStyle(ChatFormatting.RED)
+				? Component.translatable("esoterra_core.goggles.arc_furnace.no_electrode").withStyle(ChatFormatting.RED)
 				: Component.literal(Math.round(100 * (1 - CarbonElectrodeItem.wear(electrodes[i]))) + "%")
 					.withStyle(ChatFormatting.GRAY));
 		}
 		tooltip.add(line(clamps));
-		tooltip.add(line(Component.translatable("mcremix.goggles.arc_furnace.reading", String.format("%.1f", volts),
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.arc_furnace.reading", String.format("%.1f", volts),
 			String.format("%.1f", amps), Math.round(watts)).withStyle(ChatFormatting.GRAY)));
 		if (thermalBehaviour != null)
-			tooltip.add(line(Component.translatable("mcremix.goggles.arc_furnace.temperature",
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.arc_furnace.temperature",
 				Math.round(thermalBehaviour.getTemperature())).withStyle(ChatFormatting.GRAY)));
 		if (!charge.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.arc_furnace.melting", charge.getCount(),
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.arc_furnace.melting", charge.getCount(),
 				charge.getHoverName(), Math.round(100 * progress())).withStyle(ChatFormatting.GRAY)));
 		if (!made.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.arc_furnace.made", made.getCount(),
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.arc_furnace.made", made.getCount(),
 				made.getHoverName()).withStyle(ChatFormatting.GRAY)));
 		if (!argon.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.arc_furnace.argon", argon.getFluidAmount(),
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.arc_furnace.argon", argon.getFluidAmount(),
 				ARGON_CAPACITY).withStyle(ChatFormatting.AQUA)));
 		if (jacket.feed.isEmpty() && jacket.output.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.arc_furnace.jacket_dry")
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.arc_furnace.jacket_dry")
 				.withStyle(ChatFormatting.GOLD)));
 		else
 			jacket.addGoggleLines(tooltip);
 		if (status != Status.WORKING)
-			tooltip.add(line(Component.translatable("mcremix.goggles.arc_furnace." + status.name().toLowerCase(),
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.arc_furnace." + status.name().toLowerCase(),
 				Math.round(MELTS_FROM)).withStyle(ChatFormatting.DARK_GRAY)));
 		return true;
 	}

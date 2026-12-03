@@ -2,7 +2,7 @@
   "type": "create:cutting",
   "ingredients": [
     {
-      "item": "mcremix:bakelite"
+      "item": "esoterra_core:bakelite"
     }
   ],
   "processingTime": 50,

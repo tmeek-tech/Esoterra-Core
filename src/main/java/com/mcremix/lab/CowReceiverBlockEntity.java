@@ -372,16 +372,16 @@ public class CowReceiverBlockEntity extends SmartBlockEntity implements IHaveGog
 		for (int step = 0; step < FLASKS; step++) {
 			int i = Math.floorMod(current() + step, FLASKS);
 			FluidTank flask = flasks[i];
-			Component what = flask.isEmpty() ? Component.translatable("mcremix.goggles.cow_receiver.empty")
-				: Component.translatable("mcremix.goggles.cow_receiver.holds", flask.getFluid().getDisplayName(),
+			Component what = flask.isEmpty() ? Component.translatable("esoterra_core.goggles.cow_receiver.empty")
+				: Component.translatable("esoterra_core.goggles.cow_receiver.holds", flask.getFluid().getDisplayName(),
 					flask.getFluidAmount());
-			Component side = Component.translatable("mcremix.goggles.cow_receiver.side." + sideOf(i).getName());
+			Component side = Component.translatable("esoterra_core.goggles.cow_receiver.side." + sideOf(i).getName());
 			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable(
-				step == 0 ? "mcremix.goggles.cow_receiver.under_drip" : "mcremix.goggles.cow_receiver.flask", side, what)
+				step == 0 ? "esoterra_core.goggles.cow_receiver.under_drip" : "esoterra_core.goggles.cow_receiver.flask", side, what)
 				.withStyle(step == 0 ? ChatFormatting.AQUA : ChatFormatting.GRAY)));
 		}
 		if (!vent.isEmpty())
-			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.cow_receiver.vent",
+			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("esoterra_core.goggles.cow_receiver.vent",
 				vent.getFluid().getDisplayName(), vent.getFluidAmount()).withStyle(ChatFormatting.GRAY)));
 		return true;
 	}

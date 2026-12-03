@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:steel_block"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:steel_ingot",
+    "count": 9
+  }
+}

@@ -179,7 +179,7 @@ public class VillageTests {
 						contraband.add(name + ": " + stack);
 				}
 		}
-		h.assertTrue(contraband.isEmpty(), "village chests should hold none of mcremix:village_contraband, found " + contraband);
+		h.assertTrue(contraband.isEmpty(), "village chests should hold none of esoterra_core:village_contraband, found " + contraband);
 		h.assertTrue(items > 500, "village chests should still hold their other loot, 1600 rolls gave " + items + " items");
 
 		// chests elsewhere keep theirs

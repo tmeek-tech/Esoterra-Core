@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:alumina"
+    },
+    {
+      "item": "esoterra_core:alumina"
+    },
+    {
+      "item": "esoterra_core:soda_ash"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:unfired_beta_alumina_tube"
+    }
+  ]
+}

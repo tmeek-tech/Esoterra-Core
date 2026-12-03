@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:diesel",
+    "esoterra_core:hot_diesel"
+  ]
+}

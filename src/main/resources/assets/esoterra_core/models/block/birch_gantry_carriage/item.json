@@ -1,0 +1,13 @@
+{
+  "parent": "create:block/gantry_carriage/item",
+  "textures": {
+    "0": "esoterra_core:block/birch_axis",
+    "10": "esoterra_core:block/machine/birch/pinion",
+    "11": "esoterra_core:block/birch_axis_top",
+    "12": "esoterra_core:block/machine/birch/pinion_bottom",
+    "3": "esoterra_core:block/machine/birch/cogwheel",
+    "9": "esoterra_core:block/machine/birch/windmill_bearing_side",
+    "opening": "esoterra_core:block/machine/birch/gearbox",
+    "particle": "esoterra_core:block/machine/birch/andesite_casing"
+  }
+}

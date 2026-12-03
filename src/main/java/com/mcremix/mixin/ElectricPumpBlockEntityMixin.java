@@ -26,7 +26,7 @@ public abstract class ElectricPumpBlockEntityMixin {
 	@SuppressWarnings("unchecked")
 	@WrapOperation(method = "distributePressureTo", at = @At(value = "INVOKE",
 		target = "Ljava/util/List;add(Ljava/lang/Object;)Z"))
-	private boolean mcremix$halfSteps(List<Object> frontier, Object entry, Operation<Boolean> original) {
+	private boolean esoterra_core$halfSteps(List<Object> frontier, Object entry, Operation<Boolean> original) {
 		Pair<Integer, BlockPos> step = (Pair<Integer, BlockPos>) entry;
 		BlockPos pos = step.getSecond();
 		int reach = PvcPipes.reach(((BlockEntity) (Object) this).getLevel(), pos);
@@ -35,7 +35,7 @@ public abstract class ElectricPumpBlockEntityMixin {
 
 	/** As for Create's pump, from the electric pump's own configured range. */
 	@ModifyVariable(method = "distributePressureTo", at = @At("LOAD"), name = "maxDistance")
-	private int mcremix$inHalfBlocks(int maxDistance, @Local(name = "connectedPos") BlockPos next) {
+	private int esoterra_core$inHalfBlocks(int maxDistance, @Local(name = "connectedPos") BlockPos next) {
 		return 2 * ElectricPumpBlockEntity.getRange() + 1 - PvcPipes.reach(((BlockEntity) (Object) this).getLevel(), next);
 	}
 }

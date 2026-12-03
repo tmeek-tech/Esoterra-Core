@@ -9,5 +9,5 @@ import com.simibubi.create.content.fluids.tank.FluidTankBlock;
 @Mixin(value = FluidTankBlock.class, remap = false)
 public interface FluidTankBlockAccessor {
 	@Accessor("creative")
-	boolean mcremix$isCreative();
+	boolean esoterra_core$isCreative();
 }

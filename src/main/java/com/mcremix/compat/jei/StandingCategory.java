@@ -33,7 +33,7 @@ abstract class StandingCategory<T extends BasinRecipe> extends AbstractRecipeCat
 	private final String key;
 
 	StandingCategory(RecipeType<T> type, String key, IDrawable icon) {
-		super(type, Component.translatable("mcremix.jei." + key), icon, Page.WIDTH, Page.HEIGHT);
+		super(type, Component.translatable("esoterra_core.jei." + key), icon, Page.WIDTH, Page.HEIGHT);
 		this.key = key;
 	}
 
@@ -50,7 +50,7 @@ abstract class StandingCategory<T extends BasinRecipe> extends AbstractRecipeCat
 		basin(scene, recipe);
 		scene.close();
 		Page.bar(graphics, false,
-			Component.translatable("mcremix.jei." + key + ".time", JeiText.seconds(recipe.getProcessingDuration())), null,
+			Component.translatable("esoterra_core.jei." + key + ".time", JeiText.seconds(recipe.getProcessingDuration())), null,
 			false);
 	}
 
@@ -58,8 +58,8 @@ abstract class StandingCategory<T extends BasinRecipe> extends AbstractRecipeCat
 	public void getTooltip(ITooltipBuilder tooltip, T recipe, IRecipeSlotsView slots, double mouseX, double mouseY) {
 		if (!Page.overBar(mouseX, mouseY))
 			return;
-		tooltip.add(Component.translatable("mcremix.jei." + key + ".basin"));
-		tooltip.add(Component.translatable("mcremix.jei." + key + ".vat"));
+		tooltip.add(Component.translatable("esoterra_core.jei." + key + ".basin"));
+		tooltip.add(Component.translatable("esoterra_core.jei." + key + ".vat"));
 	}
 
 	/** Create's basin with what goes into {@code recipe} in it: its first fluid, and its items floating there. */

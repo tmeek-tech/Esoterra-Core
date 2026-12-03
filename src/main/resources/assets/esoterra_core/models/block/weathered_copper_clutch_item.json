@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/clutch/item",
+  "textures": {
+    "0": "esoterra_core:block/weathered_copper_clutch_off",
+    "1": "esoterra_core:block/weathered_copper_gearbox",
+    "4": "esoterra_core:block/weathered_copper_frame",
+    "particle": "esoterra_core:block/weathered_copper_axis",
+    "1_0": "esoterra_core:block/weathered_copper_axis",
+    "1_1": "esoterra_core:block/weathered_copper_axis_top"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/encased_chain_drive/item",
+  "textures": {
+    "side": "esoterra_core:block/purple_tinted_titanium_chain_drive",
+    "1": "esoterra_core:block/purple_tinted_titanium_gearbox",
+    "particle": "esoterra_core:block/purple_tinted_titanium_casing",
+    "1_0": "esoterra_core:block/titanium_axis",
+    "1_1": "esoterra_core:block/titanium_axis_top"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:nitronaphthalene"
+    },
+    {
+      "item": "esoterra_core:nitronaphthalene"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "fluid": "esoterra_core:vinegar",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:naphthylamine",
+      "count": 2
+    }
+  ],
+  "heatRequirement": "heated"
+}

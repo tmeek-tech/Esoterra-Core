@@ -14,7 +14,7 @@ import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 public abstract class WhistleBlockEntityMixin {
 
 	@Inject(method = "isPowered", at = @At("HEAD"), cancellable = true)
-	private void mcremix$venting(CallbackInfoReturnable<Boolean> cir) {
+	private void esoterra_core$venting(CallbackInfoReturnable<Boolean> cir) {
 		FluidTankBlockEntity tank = ((WhistleBlockEntity) (Object) this).getTank();
 		if (tank != null && tank.boiler instanceof PressureBoilerData boiler && boiler.venting)
 			cir.setReturnValue(true);

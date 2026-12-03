@@ -335,10 +335,10 @@ def column_section():
     its `down` property.
     """
     for prefix, _, _ in LOOKS:
-        tex = {'side': f'mcremix:block/{prefix}steel_column_section',
-               'top': f'mcremix:block/{prefix}steel_column_section_top',
-               'flange': f'mcremix:block/{prefix}steel_column_flange',
-               'particle': f'mcremix:block/{prefix}steel_column_section'}
+        tex = {'side': f'esoterra_core:block/{prefix}steel_column_section',
+               'top': f'esoterra_core:block/{prefix}steel_column_section_top',
+               'flange': f'esoterra_core:block/{prefix}steel_column_flange',
+               'particle': f'esoterra_core:block/{prefix}steel_column_section'}
         cube = D.el((0, 0, 0), (16, 16, 16), {
             d: D.face('#top' if d in ('up', 'down') else '#side', [0, 0, 16, 16], cull=d)
             for d in ('north', 'east', 'south', 'west', 'up', 'down')})
@@ -351,9 +351,9 @@ def column_section():
         # a nozzle on the north side, turned to the others by the blockstate: wider and deeper than the rim a Create
         # pipe draws where it joins (3 to 13 across, 2 deep), so its flange shows round it
         D.model(f'{prefix}steel_column_nozzle', {
-            'textures': {'nozzle': f'mcremix:block/{prefix}steel_column_nozzle',
-                         'flange': f'mcremix:block/{prefix}steel_column_flange',
-                         'particle': f'mcremix:block/{prefix}steel_column_section'},
+            'textures': {'nozzle': f'esoterra_core:block/{prefix}steel_column_nozzle',
+                         'flange': f'esoterra_core:block/{prefix}steel_column_flange',
+                         'particle': f'esoterra_core:block/{prefix}steel_column_section'},
             'elements': [D.el((1, 1, -2), (15, 15, 0), {
                 'north': D.face('#nozzle', [1, 1, 15, 15]),
                 'up': D.face('#flange', [1, 4, 15, 6]), 'down': D.face('#flange', [1, 4, 15, 6]),
@@ -364,16 +364,16 @@ def column_section():
         prefix = stage[0]
         when = D.patina_when(stage)
         parts.append({'when': {**when, 'down': 'false'},
-                      'apply': {'model': f'mcremix:block/{prefix}steel_column_section'}})
+                      'apply': {'model': f'esoterra_core:block/{prefix}steel_column_section'}})
         parts.append({'when': {**when, 'down': 'true'},
-                      'apply': {'model': f'mcremix:block/{prefix}steel_column_section_stacked'}})
+                      'apply': {'model': f'esoterra_core:block/{prefix}steel_column_section_stacked'}})
         for side, y in turn.items():
-            apply = {'model': f'mcremix:block/{prefix}steel_column_nozzle'}
+            apply = {'model': f'esoterra_core:block/{prefix}steel_column_nozzle'}
             if y:
                 apply['y'] = y
             parts.append({'when': {**when, side: 'true'}, 'apply': apply})
     D.states('steel_column_section', {'multipart': parts})
-    D.item_model('steel_column_section', {'parent': 'mcremix:block/steel_column_section'})
+    D.item_model('steel_column_section', {'parent': 'esoterra_core:block/steel_column_section'})
 
 
 def condenser_elements(flush):
@@ -422,11 +422,11 @@ def condenser():
     into it, turned by the blockstate to face the column. Lying along z or x, it is the upright one tipped over.
     """
     for prefix, _, _ in LOOKS:
-        tex = {'shell': f'mcremix:block/{prefix}steel_condenser_shell',
-               'head': f'mcremix:block/{prefix}steel_condenser_head',
-               'flange': f'mcremix:block/{prefix}steel_column_flange',
-               'neck': f'mcremix:block/{prefix}steel_vapour_line_end',
-               'particle': f'mcremix:block/{prefix}steel_condenser_shell'}
+        tex = {'shell': f'esoterra_core:block/{prefix}steel_condenser_shell',
+               'head': f'esoterra_core:block/{prefix}steel_condenser_head',
+               'flange': f'esoterra_core:block/{prefix}steel_column_flange',
+               'neck': f'esoterra_core:block/{prefix}steel_vapour_line_end',
+               'particle': f'esoterra_core:block/{prefix}steel_condenser_shell'}
         D.model(f'{prefix}steel_condenser', {'parent': 'minecraft:block/block', 'textures': tex,
                                             'elements': condenser_elements(False)})
         D.model(f'{prefix}steel_condenser_flush', {'parent': 'minecraft:block/block', 'textures': tex,
@@ -438,18 +438,18 @@ def condenser():
         for axis in ('x', 'y', 'z'):
             for against in ('none', 'north', 'east', 'south', 'west'):
                 if axis == 'y' and against != 'none':
-                    v = {'model': f'mcremix:block/{look}steel_condenser_flush'}
+                    v = {'model': f'esoterra_core:block/{look}steel_condenser_flush'}
                     if turn[against]:
                         v['y'] = turn[against]
                 else:
-                    v = {'model': f'mcremix:block/{look}steel_condenser'}
+                    v = {'model': f'esoterra_core:block/{look}steel_condenser'}
                     if axis != 'y':
                         v['x'] = 90
                     if axis == 'x':
                         v['y'] = 90
                 variants[f'against={against},axis={axis},patina={patina}'] = v
     D.states('steel_condenser', {'variants': variants})
-    D.item_model('steel_condenser', {'parent': 'mcremix:block/steel_condenser'})
+    D.item_model('steel_condenser', {'parent': 'esoterra_core:block/steel_condenser'})
 
 
 def vapour_line():
@@ -459,10 +459,10 @@ def vapour_line():
     north side, flanged at both ends. The blocks the line is laid as draw themselves with them too.
     """
     for prefix, _, _ in LOOKS:
-        tex = {'pipe': f'mcremix:block/{prefix}steel_vapour_line',
-               'end': f'mcremix:block/{prefix}steel_vapour_line_end',
-               'flange': f'mcremix:block/{prefix}steel_column_flange',
-               'particle': f'mcremix:block/{prefix}steel_vapour_line'}
+        tex = {'pipe': f'esoterra_core:block/{prefix}steel_vapour_line',
+               'end': f'esoterra_core:block/{prefix}steel_vapour_line_end',
+               'flange': f'esoterra_core:block/{prefix}steel_column_flange',
+               'particle': f'esoterra_core:block/{prefix}steel_vapour_line'}
         sides = lambda y0, y1: {d: D.face('#pipe', [4, 16 - y1, 12, 16 - y0]) for d in ('north', 'south', 'east',
                                                                                         'west')}
         foot = D.el((3, 0, 3), (13, 1, 13), {
@@ -490,8 +490,8 @@ def vapour_line():
         prefix = 'exposed_' if rusted == 'true' else ''
         for facing in ('north', 'east', 'south', 'west'):
             variants[f'facing={facing},piece=straight,rusted={rusted}'] = {
-                'model': f'mcremix:block/steel_condenser/{prefix}vapour_line'}
-            v = {'model': f'mcremix:block/steel_condenser/{prefix}vapour_elbow'}
+                'model': f'esoterra_core:block/steel_condenser/{prefix}vapour_line'}
+            v = {'model': f'esoterra_core:block/steel_condenser/{prefix}vapour_elbow'}
             if turn[facing]:
                 v['y'] = turn[facing]
             variants[f'facing={facing},piece=elbow,rusted={rusted}'] = v
@@ -505,28 +505,28 @@ def recipes():
     # four steel sheets round a steel fluid tank make two sections
     G.recipe('steel_column_section', {
         'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': [' S ', 'STS', ' S '],
-        'key': {'S': sheet, 'T': G.item('mcremix:steel_fluid_tank')},
-        'result': G.item('mcremix:steel_column_section', 2)})
+        'key': {'S': sheet, 'T': G.item('esoterra_core:steel_fluid_tank')},
+        'result': G.item('esoterra_core:steel_column_section', 2)})
     # a steel shell round copper tubes, which carry the heat away
     G.recipe('steel_condenser', {
         'type': 'minecraft:crafting_shapeless', 'category': 'building',
-        'ingredients': [G.item('mcremix:steel_fluid_tank'), G.item('mcremix:steel_fluid_pipe'),
-                        G.item('mcremix:steel_fluid_pipe')] + [{'tag': 'forge:plates/copper'}] * 4,
-        'result': G.item('mcremix:steel_condenser')})
+        'ingredients': [G.item('esoterra_core:steel_fluid_tank'), G.item('esoterra_core:steel_fluid_pipe'),
+                        G.item('esoterra_core:steel_fluid_pipe')] + [{'tag': 'forge:plates/copper'}] * 4,
+        'result': G.item('esoterra_core:steel_condenser')})
 
 
 def loot_and_tags():
     for name in BLOCKS:
-        G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), G.loot_self(name))
-    m = lambda names: [f'mcremix:{n}' for n in names]
+        G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), G.loot_self(name))
+    m = lambda names: [f'esoterra_core:{n}' for n in names]
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', m(BLOCKS))
     # the condenser's vapour line mines as the condenser does, and drops nothing of its own: it takes the condenser
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', m(['vapour_line']))
     # steel, as its pipes and tanks: nothing it holds is too hot for it
-    D.add_tag('mcremix', 'blocks', 'fluid_ceiling/searing', m(BLOCKS))
+    D.add_tag('esoterra_core', 'blocks', 'fluid_ceiling/searing', m(BLOCKS))
     # a warm cut does what its plain form does: hot creosote soaks timber, hot vinegar cleans patina
-    D.add_tag('mcremix', 'fluids', 'creosote', m(['creosote', 'hot_creosote']))
-    D.add_tag('mcremix', 'fluids', 'vinegar', m(['vinegar', 'hot_vinegar']))
+    D.add_tag('esoterra_core', 'fluids', 'creosote', m(['creosote', 'hot_creosote']))
+    D.add_tag('esoterra_core', 'fluids', 'vinegar', m(['vinegar', 'hot_vinegar']))
 
 
 # ------------------------------------------------------------------------------------------------ structures
@@ -547,12 +547,12 @@ def section(origin, width, height, pos, nozzles=(), condenser=None):
     for side in nozzles:
         props[side] = 'true'
     if pos == origin:
-        nbt = {'id': ('string', 'mcremix:steel_column_section'), 'Size': ('int', width), 'Height': ('int', height)}
+        nbt = {'id': ('string', 'esoterra_core:steel_column_section'), 'Size': ('int', width), 'Height': ('int', height)}
         if condenser:
             nbt['Column'] = ('compound', {'Condenser': block_pos(condenser)})
     else:
-        nbt = {'id': ('string', 'mcremix:steel_column_section'), 'Controller': block_pos(origin)}
-    return ('mcremix:steel_column_section', props, nbt)
+        nbt = {'id': ('string', 'esoterra_core:steel_column_section'), 'Controller': block_pos(origin)}
+    return ('esoterra_core:steel_column_section', props, nbt)
 
 
 def column(b, origin, width, height, nozzles=None, condenser=None):
@@ -566,14 +566,14 @@ def column(b, origin, width, height, nozzles=None, condenser=None):
                 b[pos] = section(origin, width, height, pos, nozzles.get(pos, ()), condenser)
 
 
-def pipe(*sides, block='mcremix:steel_fluid_pipe'):
+def pipe(*sides, block='esoterra_core:steel_fluid_pipe'):
     """A pipe of the plant: steel, which takes every cut hot (0.51.0; Create's copper before)."""
     return G.axis_pipe(block, *sides)
 
 
 def pvc(face='down', *sides):
     """A PVC pipe lying on {@code face} of the block beside it, open toward {@code sides}: cold water's pipe."""
-    return ('mcremix:pvc_pipe', dict({d: 'true' if d in sides else 'false'
+    return ('esoterra_core:pvc_pipe', dict({d: 'true' if d in sides else 'false'
                                       for d in ('north', 'south', 'east', 'west', 'up', 'down')},
                                      face=face, waterlogged='false'))
 
@@ -581,7 +581,7 @@ def pvc(face='down', *sides):
 def caged_ladder(b, x, z, ys, facing):
     """A steel caged ladder up a face, caged from its third rung block, as in catwalk/intro."""
     for i, y in enumerate(ys):
-        b[(x, y, z)] = ('mcremix:steel_caged_ladder', {'facing': facing, 'ladders_below': str(min(i, 2)),
+        b[(x, y, z)] = ('esoterra_core:steel_caged_ladder', {'facing': facing, 'ladders_below': str(min(i, 2)),
                                                        'patina': 'none', 'waterlogged': 'false'})
 
 
@@ -591,7 +591,7 @@ def floor(b, size, heater_at, heater):
 
 
 # a column's condenser in Ponder, standing upright against the column on its west (Taran, 0.36.1)
-UPRIGHT_AGAINST_WEST = ('mcremix:steel_condenser', {'axis': 'y', 'against': 'west', 'patina': 'none'})
+UPRIGHT_AGAINST_WEST = ('esoterra_core:steel_condenser', {'axis': 'y', 'against': 'west', 'patina': 'none'})
 
 
 def ponder_schematics():
@@ -621,7 +621,7 @@ def ponder_schematics():
     # a caged ladder up the column's back, and drums of coal tar in the far corner
     caged_ladder(b, 3, 4, (1, 2, 3, 4), 'south')
     for pos in ((6, 1, 6), (5, 1, 6), (6, 1, 5)):
-        G.prop(b, pos, G.steel_tank(pos, 'mcremix:coal_tar', 8000, window=False))
+        G.prop(b, pos, G.steel_tank(pos, 'esoterra_core:coal_tar', 8000, window=False))
     G.save_structure('steel_column/intro', (7, 7, 7), b)
 
     b = {}
@@ -636,17 +636,17 @@ def ponder_schematics():
     for x in (5, 6):
         b[(x, 1, 3)] = pvc('down', 'east', 'west')
     b[(4, 1, 2)] = pipe('down', 'up')
-    b[(4, 2, 2)] = ('mcremix:steel_mechanical_pump', {'facing': 'up', 'waterlogged': 'false'})
+    b[(4, 2, 2)] = ('esoterra_core:steel_mechanical_pump', {'facing': 'up', 'waterlogged': 'false'})
     b[(4, 3, 2)] = pipe('down', 'west')
     b[(3, 3, 2)] = pipe('east', 'south')
     G.lamp_post(b, 0, 6)
     for pos in ((6, 1, 6), (5, 1, 6)):
-        G.prop(b, pos, G.steel_tank(pos, 'mcremix:wood_spirit', 8000, window=False))
+        G.prop(b, pos, G.steel_tank(pos, 'esoterra_core:wood_spirit', 8000, window=False))
     G.save_structure('steel_column/reflux', (7, 6, 7), b)
 
     b = {}
     G.plate(b, 5, 'plant')
-    b[(2, 1, 2)] = ('mcremix:steel_condenser', {'axis': 'x', 'against': 'none', 'patina': 'none'})
+    b[(2, 1, 2)] = ('esoterra_core:steel_condenser', {'axis': 'x', 'against': 'none', 'patina': 'none'})
     for x in (0, 1, 3, 4):
         b[(x, 1, 2)] = pipe('east', 'west')
     b[(2, 1, 1)] = pipe('north', 'south')
@@ -660,60 +660,60 @@ def ponder_schematics():
 def lang():
     rusts = ' Like all steel it _rusts_ a little where it gets wet; _honeycomb_ waxes it.'
     text = {
-        'block.mcremix.steel_column_section': 'Steel Column Section',
-        'block.mcremix.steel_column_section.tooltip.summary': (
+        'block.esoterra_core.steel_column_section': 'Steel Column Section',
+        'block.esoterra_core.steel_column_section.tooltip.summary': (
             'A riveted, flanged section of a _fractionating column_. Stack them _up to sixteen high_ and _one to three '
             'across_ over _heat_, with a _steel condenser_ beside the bottom one. Pipe _feed_ into the bottom section: '
             'every cut comes out at once, each from _its own section_, the lightest over the top to the condenser and '
             'the residue from the bottom. Cuts leave _as hot_ as their section.' + rusts),
-        'block.mcremix.steel_condenser': 'Steel Condenser',
-        'block.mcremix.steel_condenser.tooltip.summary': (
+        'block.esoterra_core.steel_condenser': 'Steel Condenser',
+        'block.esoterra_core.steel_condenser.tooltip.summary': (
             'Copper tubes in a steel shell with a flanged head at each end, cooled by _water_, _cold water_ or '
             '_coolant_ piped into the shell between them, which come out warm. Placed against a _steel column\'s_ '
             'bottom section it _stands upright_ beside it, a neck of its shell running into it, and condenses the '
             'column\'s _top cut_, which comes out of its _bottom_. Anywhere else it _lies on its side_ and cools a '
             '_hot cut_ piped into one end into its plain form out of the other. A _wrench_ stands it up or lays it '
             'down.' + rusts),
-        'block.mcremix.vapour_line': 'Vapour Line',
-        'entity.mcremix.solvent_vapour': 'Solvent Vapour',
+        'block.esoterra_core.vapour_line': 'Vapour Line',
+        'entity.esoterra_core.solvent_vapour': 'Solvent Vapour',
         # the column's goggles
-        'mcremix.goggles.steel_column.size': '%s sections high, %s by %s',
-        'mcremix.goggles.steel_column.idle': 'Idle: pipe feed into the bottom section',
-        'mcremix.goggles.steel_column.wont_distil': '%s won\'t split',
-        'mcremix.goggles.steel_column.no_condenser': 'Needs a steel condenser beside its bottom section',
-        'mcremix.goggles.steel_column.too_cold': 'Too cold: needs %s heat under it',
-        'mcremix.goggles.steel_column.held_up_condenser': 'Held up: its condenser is full',
-        'mcremix.goggles.steel_column.held_up': 'Held up: section %s is full, draw its cut off',
-        'mcremix.goggles.steel_column.running': 'Splitting %s',
-        'mcremix.goggles.steel_column.heat': '%s of %s blocks under it %s or hotter, pace %s',
-        'mcremix.goggles.steel_column.reflux': 'Reflux ratio %s',
-        'mcremix.goggles.steel_column.needs_or_reflux': '%s sections short: build it taller, or send back reflux',
-        'mcremix.goggles.steel_column.needs': '%s sections short: build it taller',
-        'mcremix.goggles.steel_column.venting': '%s mB a second escaping over the top',
-        'mcremix.goggles.steel_column.sections': 'From the top:',
-        'mcremix.goggles.steel_column.top': '%s, over to the condenser',
-        'mcremix.goggles.steel_column.separating': 'separating',
-        'mcremix.goggles.steel_column.holding': ': %s %s / %s mB',
-        'mcremix.goggles.steel_column.feed': 'Feed: %s %s / %s mB',
-        'mcremix.goggles.steel_column.reflux_held': 'Reflux: %s %s / %s mB',
-        'mcremix.goggles.steel_column.no_room': 'No section for %s: it escapes over the top',
-        'mcremix.goggles.steel_column.empty': 'nothing',
+        'esoterra_core.goggles.steel_column.size': '%s sections high, %s by %s',
+        'esoterra_core.goggles.steel_column.idle': 'Idle: pipe feed into the bottom section',
+        'esoterra_core.goggles.steel_column.wont_distil': '%s won\'t split',
+        'esoterra_core.goggles.steel_column.no_condenser': 'Needs a steel condenser beside its bottom section',
+        'esoterra_core.goggles.steel_column.too_cold': 'Too cold: needs %s heat under it',
+        'esoterra_core.goggles.steel_column.held_up_condenser': 'Held up: its condenser is full',
+        'esoterra_core.goggles.steel_column.held_up': 'Held up: section %s is full, draw its cut off',
+        'esoterra_core.goggles.steel_column.running': 'Splitting %s',
+        'esoterra_core.goggles.steel_column.heat': '%s of %s blocks under it %s or hotter, pace %s',
+        'esoterra_core.goggles.steel_column.reflux': 'Reflux ratio %s',
+        'esoterra_core.goggles.steel_column.needs_or_reflux': '%s sections short: build it taller, or send back reflux',
+        'esoterra_core.goggles.steel_column.needs': '%s sections short: build it taller',
+        'esoterra_core.goggles.steel_column.venting': '%s mB a second escaping over the top',
+        'esoterra_core.goggles.steel_column.sections': 'From the top:',
+        'esoterra_core.goggles.steel_column.top': '%s, over to the condenser',
+        'esoterra_core.goggles.steel_column.separating': 'separating',
+        'esoterra_core.goggles.steel_column.holding': ': %s %s / %s mB',
+        'esoterra_core.goggles.steel_column.feed': 'Feed: %s %s / %s mB',
+        'esoterra_core.goggles.steel_column.reflux_held': 'Reflux: %s %s / %s mB',
+        'esoterra_core.goggles.steel_column.no_room': 'No section for %s: it escapes over the top',
+        'esoterra_core.goggles.steel_column.empty': 'nothing',
         # the condenser's
-        'mcremix.goggles.steel_condenser.column': 'Condensing for the column beside it',
-        'mcremix.goggles.steel_condenser.inline': 'Inline: cools a hot cut piped into an end',
-        'mcremix.goggles.steel_condenser.dry': 'Nothing to cool with',
-        'mcremix.goggles.steel_condenser.warm_full': 'Its warm water has nowhere to go',
-        'mcremix.goggles.steel_condenser.full': 'Full: draw off what it made',
-        'mcremix.goggles.steel_condenser.working': 'Working',
-        'mcremix.goggles.steel_condenser.ready': 'Ready',
-        'mcremix.goggles.steel_condenser.rate': 'Up to %s mB a tick',
-        'mcremix.goggles.steel_condenser.venting': '%s mB a second escaping',
-        'mcremix.goggles.steel_condenser.holding': '%s %s / %s mB',
+        'esoterra_core.goggles.steel_condenser.column': 'Condensing for the column beside it',
+        'esoterra_core.goggles.steel_condenser.inline': 'Inline: cools a hot cut piped into an end',
+        'esoterra_core.goggles.steel_condenser.dry': 'Nothing to cool with',
+        'esoterra_core.goggles.steel_condenser.warm_full': 'Its warm water has nowhere to go',
+        'esoterra_core.goggles.steel_condenser.full': 'Full: draw off what it made',
+        'esoterra_core.goggles.steel_condenser.working': 'Working',
+        'esoterra_core.goggles.steel_condenser.ready': 'Ready',
+        'esoterra_core.goggles.steel_condenser.rate': 'Up to %s mB a tick',
+        'esoterra_core.goggles.steel_condenser.venting': '%s mB a second escaping',
+        'esoterra_core.goggles.steel_condenser.holding': '%s %s / %s mB',
         # JEI
-        'mcremix.jei.distilling.column': 'In a steel column: %s sections, every cut at once',
-        'mcremix.jei.distilling.column_reflux': 'Or %s with a reflux ratio of 1, at half the pace',
-        'mcremix.jei.distilling.close_column': 'In a steel column: %s more sections between them, or reflux',
-        'mcremix.jei.steel_condenser_cooling': 'Cooling Hot Cuts',
-        'mcremix.jei.steel_condenser_cooling.rate': '%s mB/t',
+        'esoterra_core.jei.distilling.column': 'In a steel column: %s sections, every cut at once',
+        'esoterra_core.jei.distilling.column_reflux': 'Or %s with a reflux ratio of 1, at half the pace',
+        'esoterra_core.jei.distilling.close_column': 'In a steel column: %s more sections between them, or reflux',
+        'esoterra_core.jei.steel_condenser_cooling': 'Cooling Hot Cuts',
+        'esoterra_core.jei.steel_condenser_cooling.rate': '%s mB/t',
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

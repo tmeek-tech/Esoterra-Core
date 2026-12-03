@@ -99,7 +99,7 @@ public class HeatSinkBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		if (device == null || device instanceof FrictionHeatBehaviour friction && !friction.heats() && !friction.warm()
 			|| device.blockEntity instanceof RadiatorBlockEntity)
 			return null;
-		BlockPos tracked = ((ThermalBehaviourAccessor) device).mcremix$getTrackedBehaviour();
+		BlockPos tracked = ((ThermalBehaviourAccessor) device).esoterra_core$getTrackedBehaviour();
 		if (tracked != null) {
 			ThermalBehaviour keeper = BlockEntityBehaviour.get(level, tracked, ThermalBehaviour.TYPE);
 			if (keeper != null)
@@ -118,7 +118,7 @@ public class HeatSinkBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		// a behaviour starts below absolute zero until its first ticks have found the air temperature
 		if (device != null && sink > ThermalBehaviour.ABSOLUTE_ZERO && device.getTemperature() > ThermalBehaviour.ABSOLUTE_ZERO) {
 			float difference = device.getTemperature() - sink;
-			float deviceMass = ((ThermalBehaviourAccessor) device).mcremix$getThermalMass();
+			float deviceMass = ((ThermalBehaviourAccessor) device).esoterra_core$getThermalMass();
 			// joules this tick, but never more than would leave the two at one temperature, so a light device cannot
 			// swing past the sink and back
 			double energy = CONDUCTANCE * difference / 20.0;
@@ -136,11 +136,11 @@ public class HeatSinkBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-		tooltip.add(Component.literal("    ").append(Component.translatable("block.mcremix.heat_sink")));
-		tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.heat_sink.temperature",
+		tooltip.add(Component.literal("    ").append(Component.translatable("block.esoterra_core.heat_sink")));
+		tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.heat_sink.temperature",
 			Math.round(thermal.getTemperature())).withStyle(ChatFormatting.GRAY)));
 		if (device() == null)
-			tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.heat_sink.loose")
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.heat_sink.loose")
 				.withStyle(ChatFormatting.DARK_GRAY)));
 		return true;
 	}

@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class CatSitOnBlockGoalMixin {
 	@WrapOperation(method = "isValidTarget", at = @At(value = "INVOKE",
 		target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z"))
-	private boolean mcremix$woodChests(BlockState state, Block block, Operation<Boolean> original) {
+	private boolean esoterra_core$woodChests(BlockState state, Block block, Operation<Boolean> original) {
 		return original.call(state, block) || block == Blocks.CHEST && state.getBlock() instanceof WoodChestBlock;
 	}
 }

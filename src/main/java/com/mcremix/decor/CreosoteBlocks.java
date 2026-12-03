@@ -66,11 +66,11 @@ public class CreosoteBlocks {
 	 */
 	public static void setup() {
 		FireBlockAccessor fire = (FireBlockAccessor) Blocks.FIRE;
-		fire.mcremix$setFlammable(ModDecor.CREOSOTE_LOG.get(), 5, 5);
-		fire.mcremix$setFlammable(ModDecor.CREOSOTE_POST.get(), 5, 5);
+		fire.esoterra_core$setFlammable(ModDecor.CREOSOTE_LOG.get(), 5, 5);
+		fire.esoterra_core$setFlammable(ModDecor.CREOSOTE_POST.get(), 5, 5);
 		for (Block sawn : new Block[] { ModDecor.CREOSOTE_PLANKS.get(), ModDecor.CREOSOTE_STAIRS.get(),
 			ModDecor.CREOSOTE_SLAB.get(), ModDecor.CREOSOTE_FENCE.get(), ModDecor.CREOSOTE_FENCE_GATE.get() })
-			fire.mcremix$setFlammable(sawn, 5, 20);
+			fire.esoterra_core$setFlammable(sawn, 5, 20);
 	}
 
 	/**

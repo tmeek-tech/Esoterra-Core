@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "axis_along_first=false,facing=down,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_ground",
+      "x": 180
+    },
+    "axis_along_first=false,facing=down,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_ground",
+      "x": 180
+    },
+    "axis_along_first=false,facing=down,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_ground",
+      "x": 180
+    },
+    "axis_along_first=false,facing=east,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_wall"
+    },
+    "axis_along_first=false,facing=east,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_wall"
+    },
+    "axis_along_first=false,facing=east,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_wall"
+    },
+    "axis_along_first=false,facing=north,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_wall",
+      "x": 90,
+      "y": 270
+    },
+    "axis_along_first=false,facing=north,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_wall",
+      "x": 90,
+      "y": 270
+    },
+    "axis_along_first=false,facing=north,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_wall",
+      "x": 90,
+      "y": 270
+    },
+    "axis_along_first=false,facing=south,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_wall",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=south,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_wall",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=south,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_wall",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=up,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_ground"
+    },
+    "axis_along_first=false,facing=up,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_ground"
+    },
+    "axis_along_first=false,facing=up,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_ground"
+    },
+    "axis_along_first=false,facing=west,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_wall",
+      "y": 180
+    },
+    "axis_along_first=false,facing=west,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_wall",
+      "y": 180
+    },
+    "axis_along_first=false,facing=west,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_wall",
+      "y": 180
+    },
+    "axis_along_first=true,facing=down,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_ground",
+      "x": 180,
+      "y": 90
+    },
+    "axis_along_first=true,facing=down,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_ground",
+      "x": 180,
+      "y": 90
+    },
+    "axis_along_first=true,facing=down,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_ground",
+      "x": 180,
+      "y": 90
+    },
+    "axis_along_first=true,facing=east,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_wall",
+      "x": 90
+    },
+    "axis_along_first=true,facing=east,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_wall",
+      "x": 90
+    },
+    "axis_along_first=true,facing=east,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_wall",
+      "x": 90
+    },
+    "axis_along_first=true,facing=north,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_wall",
+      "y": 270
+    },
+    "axis_along_first=true,facing=north,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_wall",
+      "y": 270
+    },
+    "axis_along_first=true,facing=north,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_wall",
+      "y": 270
+    },
+    "axis_along_first=true,facing=south,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_wall",
+      "y": 90
+    },
+    "axis_along_first=true,facing=south,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_wall",
+      "y": 90
+    },
+    "axis_along_first=true,facing=south,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_wall",
+      "y": 90
+    },
+    "axis_along_first=true,facing=up,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_ground",
+      "y": 90
+    },
+    "axis_along_first=true,facing=up,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_ground",
+      "y": 90
+    },
+    "axis_along_first=true,facing=up,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_ground",
+      "y": 90
+    },
+    "axis_along_first=true,facing=west,type=cog": {
+      "model": "esoterra_core:block/bracket/bamboo/cog_wall",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=true,facing=west,type=pipe": {
+      "model": "esoterra_core:block/bracket/bamboo/pipe_wall",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=true,facing=west,type=shaft": {
+      "model": "esoterra_core:block/bracket/bamboo/shaft_wall",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

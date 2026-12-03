@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "esoterra_core:creosote_log"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:creosote_planks",
+    "count": 4
+  }
+}

@@ -98,7 +98,7 @@ public enum DrillBits {
 	/** The bits fitted to a drill. Null for other mods' drills, which keep their own rules. */
 	@Nullable
 	public static DrillBits of(DrillBlockEntity drill) {
-		return takes(drill.getBlockState()) ? ((FittedBits) drill).mcremix$bits() : null;
+		return takes(drill.getBlockState()) ? ((FittedBits) drill).esoterra_core$bits() : null;
 	}
 
 	/** Create's drill and this mod's take bits; other mods' drills, built on Create's, are left alone. */
@@ -147,14 +147,14 @@ public enum DrillBits {
 
 	/** "Stone bits: cut like a stone pickaxe", for item tooltips and goggles. */
 	public MutableComponent describe() {
-		return Component.translatable("mcremix.drill_bits." + id());
+		return Component.translatable("esoterra_core.drill_bits." + id());
 	}
 
 	/** Goggle lines: which bits, which pickaxe they cut like, and how fast. */
 	public void addGoggleInfo(List<Component> tooltip) {
 		tooltip.add(indent().append(describe().withStyle(ChatFormatting.WHITE)));
-		tooltip.add(indent().append(Component.translatable("mcremix.goggles.drill_bits.speed",
-			Component.translatable("mcremix.drill_bits.speed." + id())).withStyle(ChatFormatting.GRAY)));
+		tooltip.add(indent().append(Component.translatable("esoterra_core.goggles.drill_bits.speed",
+			Component.translatable("esoterra_core.drill_bits.speed." + id())).withStyle(ChatFormatting.GRAY)));
 	}
 
 	/**
@@ -169,16 +169,16 @@ public enum DrillBits {
 		if (!breakable(level, target, state) || canCut(state))
 			return false;
 
-		tooltip.add(indent().append(Component.translatable("mcremix.tooltip.drill.too_hard",
-			Component.translatable("mcremix.drill_bits.material." + id())).withStyle(ChatFormatting.GOLD)));
+		tooltip.add(indent().append(Component.translatable("esoterra_core.tooltip.drill.too_hard",
+			Component.translatable("esoterra_core.drill_bits.material." + id())).withStyle(ChatFormatting.GOLD)));
 		List<Component> others = new ArrayList<>();
 		for (DrillBits b : values())
 			if (b.canCut(state))
-				others.add(Component.translatable("mcremix.drill_bits.material." + b.id()));
+				others.add(Component.translatable("esoterra_core.drill_bits.material." + b.id()));
 		MutableComponent hint = others.isEmpty()
-			? Component.translatable("mcremix.tooltip.drill.none_cut", state.getBlock().getName())
-			: Component.translatable("mcremix.tooltip.drill.needs", state.getBlock().getName(),
-				Component.translatable("mcremix.drill_bits.list." + others.size(), others.toArray()));
+			? Component.translatable("esoterra_core.tooltip.drill.none_cut", state.getBlock().getName())
+			: Component.translatable("esoterra_core.tooltip.drill.needs", state.getBlock().getName(),
+				Component.translatable("esoterra_core.drill_bits.list." + others.size(), others.toArray()));
 		tooltip.add(indent().append(hint.withStyle(ChatFormatting.GRAY)));
 		return true;
 	}

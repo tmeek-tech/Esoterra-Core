@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/mechanical_saw/vertical",
+  "textures": {
+    "gearbox_top": "esoterra_core:block/rusted_iron_casing",
+    "gearbox": "esoterra_core:block/rusted_iron_gearbox",
+    "andesite_casing_short": "esoterra_core:block/machine/rusted_iron/andesite_casing_short",
+    "particle": "esoterra_core:block/machine/rusted_iron/mechanical_saw_top",
+    "mechanical_saw_top": "esoterra_core:block/machine/rusted_iron/mechanical_saw_top"
+  }
+}

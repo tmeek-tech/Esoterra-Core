@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:pyrite_ore",
+    "esoterra_core:deepslate_pyrite_ore",
+    "esoterra_core:tuff_pyrite_ore",
+    "esoterra_core:granite_pyrite_ore",
+    "esoterra_core:diorite_pyrite_ore",
+    "esoterra_core:andesite_pyrite_ore",
+    "esoterra_core:calcite_pyrite_ore",
+    "esoterra_core:dripstone_pyrite_ore",
+    "esoterra_core:limestone_pyrite_ore"
+  ]
+}

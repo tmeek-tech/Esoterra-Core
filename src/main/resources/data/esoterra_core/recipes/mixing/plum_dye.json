@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:aniline",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:bleach",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:plum_dye",
+      "count": 8
+    }
+  ]
+}

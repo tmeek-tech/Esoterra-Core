@@ -1,7 +1,0 @@
-{
-  "parent": "create:block/bearing/top",
-  "textures": {
-    "bearing_side": "mcremix:block/machine/jungle/mechanical_bearing_side",
-    "particle": "mcremix:block/machine/jungle/mechanical_bearing_side"
-  }
-}

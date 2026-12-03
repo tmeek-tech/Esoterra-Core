@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class KineticBlockEntityRendererMixin {
 	@WrapOperation(method = "kineticRotationTransform", at = @At(value = "INVOKE",
 		target = "Lnet/createmod/catnip/render/SuperByteBuffer;rotateCentered(FLnet/minecraft/core/Direction;)Ldev/engine_room/flywheel/lib/transform/Affine;"))
-	private static Affine<?> mcremix$wobble(SuperByteBuffer buffer, float angle, Direction direction,
+	private static Affine<?> esoterra_core$wobble(SuperByteBuffer buffer, float angle, Direction direction,
 		Operation<Affine<?>> original, @Local(argsOnly = true) KineticBlockEntity be) {
 		if (!KineticLimits.wobbling(be))
 			return original.call(buffer, angle, direction);
@@ -35,7 +35,7 @@ public abstract class KineticBlockEntityRendererMixin {
 
 	@WrapOperation(method = "renderSafe", at = @At(value = "INVOKE",
 		target = "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntityRenderer;getRenderedBlockState(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;)Lnet/minecraft/world/level/block/state/BlockState;"))
-	private BlockState mcremix$woodenShaft(KineticBlockEntityRenderer<?> renderer, KineticBlockEntity be,
+	private BlockState esoterra_core$woodenShaft(KineticBlockEntityRenderer<?> renderer, KineticBlockEntity be,
 		Operation<BlockState> original) {
 		return ModPartialModels.moverShaft(original.call(renderer, be), be.getBlockState());
 	}

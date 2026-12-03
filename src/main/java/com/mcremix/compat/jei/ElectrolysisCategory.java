@@ -29,7 +29,7 @@ public class ElectrolysisCategory extends AbstractRecipeCategory<ElectrolysisRec
 	static final int AMPS = 10;
 
 	public ElectrolysisCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.electrolysis"),
+		super(TYPE, Component.translatable("esoterra_core.jei.electrolysis"),
 			gui.createDrawableItemStack(new ItemStack(ModBlocks.ELECTROLYSER.get())), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -37,7 +37,7 @@ public class ElectrolysisCategory extends AbstractRecipeCategory<ElectrolysisRec
 	public void setRecipe(IRecipeLayoutBuilder builder, ElectrolysisRecipe recipe, IFocusGroup focuses) {
 		Page.processing(builder, recipe, (fluid, tooltip) -> {
 			if (Chemical.isGas(fluid))
-				tooltip.add(Component.translatable("mcremix.jei.electrolysis.gas"));
+				tooltip.add(Component.translatable("esoterra_core.jei.electrolysis.gas"));
 		});
 	}
 
@@ -53,7 +53,7 @@ public class ElectrolysisCategory extends AbstractRecipeCategory<ElectrolysisRec
 			.setValue(ElectrolyserBlock.ANODE, true).setValue(ElectrolyserBlock.CATHODE, true), -1, Scene.MACHINE, 0);
 		scene.close();
 		int ticks = recipe.charge() * 20 / AMPS;
-		Page.bar(graphics, false, Component.translatable("mcremix.jei.electrolysis.charge", recipe.charge(),
+		Page.bar(graphics, false, Component.translatable("esoterra_core.jei.electrolysis.charge", recipe.charge(),
 			JeiText.seconds(ticks), AMPS), null, false);
 	}
 
@@ -62,7 +62,7 @@ public class ElectrolysisCategory extends AbstractRecipeCategory<ElectrolysisRec
 		double mouseY) {
 		if (!Page.overBar(mouseX, mouseY))
 			return;
-		tooltip.add(Component.translatable("mcremix.jei.electrolysis.charge.note"));
-		tooltip.add(Component.translatable("mcremix.jei.electrolysis.anode"));
+		tooltip.add(Component.translatable("esoterra_core.jei.electrolysis.charge.note"));
+		tooltip.add(Component.translatable("esoterra_core.jei.electrolysis.anode"));
 	}
 }

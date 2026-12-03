@@ -115,7 +115,7 @@ def textures():
     for name, img in pictures.items():
         G.save_png(img, G.asset('textures', 'item', name + '.png'))
         G.write_json(G.asset('models', 'item', name + '.json'),
-                     {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+                     {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
 
 # ------------------------------------------------------------------------------------------------ recipes
@@ -125,32 +125,32 @@ def recipes():
     # zinc oxide pressed with alumina, as the iron catalyst is iron and alumina
     G.recipe('compacting/zinc_catalyst', {
         'type': 'create:compacting',
-        'ingredients': [item('mcremix:zinc_oxide')] * 4 + [item('mcremix:alumina')],
-        'results': [item('mcremix:zinc_catalyst', 2)]})
+        'ingredients': [item('esoterra_core:zinc_oxide')] * 4 + [item('esoterra_core:alumina')],
+        'results': [item('esoterra_core:zinc_catalyst', 2)]})
     # Lebedev's process: two ethanol give a butadiene, a hydrogen and two water, which goes up the chimney; the
     # catalyst lasts 16 buckets of ethanol, as alumina does making ethylene, and the Steel Furnace or hot tube picks
     # this job over ethylene's when the zinc catalyst is what lies in it (SteelFurnaceRecipe.pick)
     G.recipe('steel_furnace/butadiene', {
-        'type': 'mcremix:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
-        'ingredients': [item('mcremix:zinc_catalyst'), {'fluid': 'mcremix:ethanol', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:butadiene', 'amount': 125}, {'fluid': 'mcremix:hydrogen', 'amount': 125}]})
+        'type': 'esoterra_core:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
+        'ingredients': [item('esoterra_core:zinc_catalyst'), {'fluid': 'esoterra_core:ethanol', 'amount': 250}],
+        'results': [{'fluid': 'esoterra_core:butadiene', 'amount': 125}, {'fluid': 'esoterra_core:hydrogen', 'amount': 125}]})
     # Buna: butadiene squeezed with a touch of sodium, no heat wanted, at PVC resin's speed; a bale is worth a raw
     # rubber, so a tyre's rubber takes as much ethanol as it would latex
     G.recipe('pressurizing/polybutadiene', {
-        'type': 'mcremix:pressurizing', 'heat': 'cold', 'min_speed': 256, 'processingTime': 80,
-        'ingredients': [{'fluid': 'mcremix:butadiene', 'amount': 125}, {'fluid': 'mcremix:molten_sodium', 'amount': 5}],
-        'results': [item('mcremix:polybutadiene')]})
+        'type': 'esoterra_core:pressurizing', 'heat': 'cold', 'min_speed': 256, 'processingTime': 80,
+        'ingredients': [{'fluid': 'esoterra_core:butadiene', 'amount': 125}, {'fluid': 'esoterra_core:molten_sodium', 'amount': 5}],
+        'results': [item('esoterra_core:polybutadiene')]})
     # cured as raw rubber is, into the same rubber
     G.recipe('mixing/rubber_from_polybutadiene', {
         'type': 'create:mixing', 'heatRequirement': 'heated',
-        'ingredients': [item('mcremix:polybutadiene')] * 4 + [{'tag': 'forge:dusts/sulfur'}],
-        'results': [item('mcremix:rubber', 4)]})
+        'ingredients': [item('esoterra_core:polybutadiene')] * 4 + [{'tag': 'forge:dusts/sulfur'}],
+        'results': [item('esoterra_core:rubber', 4)]})
 
 
 # ------------------------------------------------------------------------------------------------ structures
 
 def pipe(*sides):
-    return G.axis_pipe('mcremix:steel_fluid_pipe', *sides)
+    return G.axis_pipe('esoterra_core:steel_fluid_pipe', *sides)
 
 
 def ponder_schematics():
@@ -163,15 +163,15 @@ def ponder_schematics():
     """
     b = {}
     G.plate(b, 5, 'plant')
-    b[(0, 1, 3)] = G.steel_tank((0, 1, 3), 'mcremix:ethanol', 8000)
+    b[(0, 1, 3)] = G.steel_tank((0, 1, 3), 'esoterra_core:ethanol', 8000)
     b[(0, 1, 2)] = pipe('south', 'east')
-    b[(1, 1, 2)] = ('mcremix:steel_furnace', {'chimney': 'true', 'facing': 'north', 'heat': 0, 'lit': 'false'})
+    b[(1, 1, 2)] = ('esoterra_core:steel_furnace', {'chimney': 'true', 'facing': 'north', 'heat': 0, 'lit': 'false'})
     b[(1, 2, 2)] = pipe('down', 'east')
     b[(2, 2, 2)] = pipe('west', 'east')
     b[(2, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
-    b[(3, 1, 2)] = ('mcremix:pressurizer', {'facing': 'north', 'vessel': 'true'})
-    b[(3, 2, 2)] = ('mcremix:pressurizer_vessel', {'north': 'false', 'east': 'true', 'south': 'false', 'west': 'true'})
-    b[(4, 1, 2)] = G.steel_tank((4, 1, 2), 'mcremix:molten_sodium', 4000)
+    b[(3, 1, 2)] = ('esoterra_core:pressurizer', {'facing': 'north', 'vessel': 'true'})
+    b[(3, 2, 2)] = ('esoterra_core:pressurizer_vessel', {'north': 'false', 'east': 'true', 'south': 'false', 'west': 'true'})
+    b[(4, 1, 2)] = G.steel_tank((4, 1, 2), 'esoterra_core:molten_sodium', 4000)
     b[(4, 2, 2)] = pipe('down', 'west')
     G.lamp_post(b, 4, 4)
     G.save_structure('rubber/synthetic', (5, 4, 5), b)
@@ -181,20 +181,20 @@ def ponder_schematics():
 
 def lang():
     text = {
-        'item.mcremix.zinc_catalyst': 'Zinc Catalyst',
-        'item.mcremix.zinc_catalyst.tooltip.summary': (
+        'item.esoterra_core.zinc_catalyst': 'Zinc Catalyst',
+        'item.esoterra_core.zinc_catalyst.tooltip.summary': (
             'Zinc oxide _pressed_ with _alumina_. Laid in a _Steel Furnace\'s_ chamber or a _hot tube_, it turns '
             '_ethanol_ at _Hot_ into _butadiene_ and _hydrogen_, where alumina would give ethylene. A tablet lasts '
             '_16 buckets_ of ethanol.'),
-        'item.mcremix.polybutadiene': 'Polybutadiene',
-        'item.mcremix.polybutadiene.tooltip.summary': (
+        'item.esoterra_core.polybutadiene': 'Polybutadiene',
+        'item.esoterra_core.polybutadiene.tooltip.summary': (
             'Synthetic rubber: _butadiene_ squeezed with a touch of _molten sodium_, as _Buna_ was. Cure it hot with '
             '_sulfur_, as raw rubber is, into the same _rubber_.'),
-        'entity.mcremix.butadiene_cloud': 'Butadiene Cloud',
+        'entity.esoterra_core.butadiene_cloud': 'Butadiene Cloud',
         # a Steel Furnace or hot tube with ethanol and neither catalyst names both
-        'mcremix.goggles.either': '%s or %s',
+        'esoterra_core.goggles.either': '%s or %s',
         # cracking's butadiene, given off as a third fluid (Taran's card: butadiene both ways)
-        'mcremix.jei.steel_furnace.given_off': (
+        'esoterra_core.jei.steel_furnace.given_off': (
             'Given off into the byproduct tank for a pipe to draw off. Once a bucket\'s worth waits there, the rest '
             'burns off at the chimney.'),
     }

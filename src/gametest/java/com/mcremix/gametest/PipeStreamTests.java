@@ -105,7 +105,7 @@ public class PipeStreamTests {
 			throw new IllegalStateException("can't read what a pipe connection comes from", e);
 		}
 		h.assertTrue(end instanceof OpenEndedPipe, "the pipe should be open " + side + ", it ends in " + end);
-		return ((OpenEndStream.Holder) end).mcremix$stream();
+		return ((OpenEndStream.Holder) end).esoterra_core$stream();
 	}
 
 	/** The stream out of the end of the pipe at {@code rel} toward {@code side}, or null while it isn't an open end. */
@@ -119,7 +119,7 @@ public class PipeStreamTests {
 			Field source = PipeConnection.class.getDeclaredField("source");
 			source.setAccessible(true);
 			return ((Optional<?>) source.get(connection)).orElse(null) instanceof OpenEndStream.Holder end
-				? end.mcremix$stream() : null;
+				? end.esoterra_core$stream() : null;
 		} catch (ReflectiveOperationException e) {
 			throw new IllegalStateException("can't read what a pipe connection comes from", e);
 		}

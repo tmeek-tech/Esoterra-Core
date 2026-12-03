@@ -60,7 +60,7 @@ public class CastingCategory extends AbstractRecipeCategory<CastingCategory.Disp
 	}
 
 	public CastingCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.casting"),
+		super(TYPE, Component.translatable("esoterra_core.jei.casting"),
 			gui.createDrawableItemStack(ModBlocks.SAND_INGOT_MOLD.asStack()), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -95,7 +95,7 @@ public class CastingCategory extends AbstractRecipeCategory<CastingCategory.Disp
 		scene.fluid(metal, Scene.MACHINE, .5f - STREAM, mold.runnerFloor(), lipZ - STREAM, .5f + STREAM, lipY,
 			lipZ + STREAM);
 		scene.close();
-		Page.bar(graphics, false, Component.translatable("mcremix.jei.casting.sets",
+		Page.bar(graphics, false, Component.translatable("esoterra_core.jei.casting.sets",
 			JeiText.seconds(SandMoldItem.COOLING_TICKS)), null, false);
 	}
 
@@ -103,6 +103,6 @@ public class CastingCategory extends AbstractRecipeCategory<CastingCategory.Disp
 	public void getTooltip(ITooltipBuilder tooltip, Display recipe, IRecipeSlotsView slots, double mouseX,
 		double mouseY) {
 		if (Page.overBar(mouseX, mouseY))
-			tooltip.add(Component.translatable("mcremix.jei.casting.how"));
+			tooltip.add(Component.translatable("esoterra_core.jei.casting.how"));
 	}
 }

@@ -19,7 +19,7 @@ public abstract class StabilizedBearingVisualMixin {
 	@ModifyExpressionValue(method = "<init>", at = {
 		@At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;BEARING_TOP" + PART),
 		@At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;SHAFT_HALF" + PART) })
-	private PartialModel mcremix$wooden(PartialModel part, @Local(argsOnly = true) MovementContext context) {
+	private PartialModel esoterra_core$wooden(PartialModel part, @Local(argsOnly = true) MovementContext context) {
 		return ModPartialModels.machinePart(part, context.state);
 	}
 }

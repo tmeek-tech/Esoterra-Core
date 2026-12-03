@@ -1,14 +1,14 @@
 {
   "replace": false,
   "values": [
-    "mcremix:steel_block",
-    "mcremix:aluminium_block",
-    "mcremix:titanium_block",
-    "mcremix:exposed_steel_block",
-    "mcremix:waxed_steel_block",
-    "mcremix:waxed_exposed_steel_block",
-    "mcremix:gold_tinted_titanium_block",
-    "mcremix:purple_tinted_titanium_block",
-    "mcremix:blue_tinted_titanium_block"
+    "esoterra_core:steel_block",
+    "esoterra_core:aluminium_block",
+    "esoterra_core:titanium_block",
+    "esoterra_core:exposed_steel_block",
+    "esoterra_core:waxed_steel_block",
+    "esoterra_core:waxed_exposed_steel_block",
+    "esoterra_core:gold_tinted_titanium_block",
+    "esoterra_core:purple_tinted_titanium_block",
+    "esoterra_core:blue_tinted_titanium_block"
   ]
 }

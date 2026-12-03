@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:diazo_salt",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:aniline",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:yellow_dye",
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/cogwheel",
+  "textures": {
+    "0": "esoterra_core:block/exposed_steel_cogwheel_axis",
+    "3": "esoterra_core:block/exposed_steel_axis_top",
+    "1_2": "esoterra_core:block/exposed_steel_cogwheel",
+    "particle": "esoterra_core:block/exposed_steel_cogwheel"
+  }
+}

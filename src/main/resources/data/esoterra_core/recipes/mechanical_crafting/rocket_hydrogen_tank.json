@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "B": {
+      "tag": "forge:plates/brass"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "F": {
+      "item": "esoterra_core:aluminium_fluid_tank"
+    },
+    "I": {
+      "item": "esoterra_core:aluminium_fluid_pipe"
+    }
+  },
+  "pattern": [
+    " BBBBB ",
+    "WWWWWWW",
+    "WAFFFAW",
+    "WWWWWWW",
+    " BBIBB "
+  ],
+  "result": {
+    "item": "esoterra_core:rocket_hydrogen_tank"
+  }
+}

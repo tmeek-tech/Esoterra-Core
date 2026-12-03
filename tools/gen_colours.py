@@ -685,7 +685,7 @@ GLAZED = {'plum': _quatrefoil, 'lilac': _fleur, 'indigo': _star, 'periwinkle': _
 
 def ours(text, colour):
     """A vanilla purple file, made the new colour's: purple things become ours, everything else stays vanilla's."""
-    text = re.sub(r'minecraft:(block/|item/)?purple_', lambda m: f'mcremix:{m.group(1) or ""}{colour}_', text)
+    text = re.sub(r'minecraft:(block/|item/)?purple_', lambda m: f'esoterra_core:{m.group(1) or ""}{colour}_', text)
     text = text.replace('forge:dyes/purple', f'forge:dyes/{colour}')
     return text
 
@@ -712,7 +712,7 @@ def dye_texture(colour):
 def gen_vanilla_assets():
     for name in jar_names(MC, 'assets/minecraft/blockstates/purple_'):
         for c in NAMES:
-            write_json(res('assets', 'mcremix', 'blockstates', os.path.basename(name).replace('purple', c, 1)),
+            write_json(res('assets', 'esoterra_core', 'blockstates', os.path.basename(name).replace('purple', c, 1)),
                        json.loads(ours(MC.read(name).decode(), c)))
     textures = set()
     for folder in ('block', 'item'):
@@ -724,12 +724,12 @@ def gen_vanilla_assets():
                 if kind in RENDER_TYPES:
                     model['render_type'] = RENDER_TYPES[kind]
                 for t in model.get('textures', {}).values():
-                    if t.startswith('mcremix:'):
-                        textures.add(t[len('mcremix:'):].replace(c, '{c}', 1))
-                write_json(res('assets', 'mcremix', 'models', folder, base.replace('purple', c, 1)), model)
+                    if t.startswith('esoterra_core:'):
+                        textures.add(t[len('esoterra_core:'):].replace(c, '{c}', 1))
+                write_json(res('assets', 'esoterra_core', 'models', folder, base.replace('purple', c, 1)), model)
     for t in sorted(textures):
         for c in NAMES:
-            out = res('assets', 'mcremix', 'textures', t.format(c=c) + '.png')
+            out = res('assets', 'esoterra_core', 'textures', t.format(c=c) + '.png')
             if t == 'block/{c}_glazed_terracotta':
                 save_png(glazed_figure(c).crop((0, 0, 16, 16)), out)
             elif t == 'item/{c}_dye':
@@ -744,7 +744,7 @@ def gen_vanilla_assets():
                  res('assets', 'minecraft', 'textures', 'entity', 'shulker', f'shulker_{c}.png'))
         # a llama's carpet (LlamaDecorLayerMixin)
         save_png(recolour_from(MC, 'assets/minecraft/textures/entity/llama/decor/{c}.png', c),
-                 res('assets', 'mcremix', 'textures', 'entity', 'llama', 'decor', c + '.png'))
+                 res('assets', 'esoterra_core', 'textures', 'entity', 'llama', 'decor', c + '.png'))
 
 
 def mixes():
@@ -757,26 +757,26 @@ def gen_dye_recipes():
     bog iron (limonite, the yellow earth painters dug), fired into sienna as raw sienna is burnt; teal is verdigris,
     the crust copper grows in vinegar in the air; forest green is naphthol green, naphthol nitrosated and taken up by
     iron, as wool was dyed dark green."""
-    write_json(res('data', 'mcremix', 'recipes', 'milling', 'ochre_dye.json'), {
+    write_json(res('data', 'esoterra_core', 'recipes', 'milling', 'ochre_dye.json'), {
         'type': 'create:milling', 'processingTime': 150,
-        'ingredients': [{'item': 'mcremix:bog_iron'}],
-        'results': [{'item': 'mcremix:ochre_dye', 'count': 2}, {'item': 'mcremix:ochre_dye', 'chance': 0.25}]})
-    write_json(res('data', 'mcremix', 'recipes', 'firing', 'sienna_dye.json'), {
-        'type': 'mcremix:firing', 'ingredient': {'item': 'mcremix:ochre_dye'},
-        'result': {'item': 'mcremix:sienna_dye'}, 'heat': 'hot', 'time': 200})
-    write_json(res('data', 'mcremix', 'recipes', 'airing', 'teal_dye.json'), {
-        'type': 'mcremix:airing', 'processingTime': 400,
-        'ingredients': [{'tag': 'forge:ingots/copper'}, {'fluid': 'mcremix:vinegar', 'amount': 250}],
-        'results': [{'item': 'mcremix:teal_dye', 'count': 4}]})
-    write_json(res('data', 'mcremix', 'recipes', 'mixing', 'forest_green_dye.json'), {
+        'ingredients': [{'item': 'esoterra_core:bog_iron'}],
+        'results': [{'item': 'esoterra_core:ochre_dye', 'count': 2}, {'item': 'esoterra_core:ochre_dye', 'chance': 0.25}]})
+    write_json(res('data', 'esoterra_core', 'recipes', 'firing', 'sienna_dye.json'), {
+        'type': 'esoterra_core:firing', 'ingredient': {'item': 'esoterra_core:ochre_dye'},
+        'result': {'item': 'esoterra_core:sienna_dye'}, 'heat': 'hot', 'time': 200})
+    write_json(res('data', 'esoterra_core', 'recipes', 'airing', 'teal_dye.json'), {
+        'type': 'esoterra_core:airing', 'processingTime': 400,
+        'ingredients': [{'tag': 'forge:ingots/copper'}, {'fluid': 'esoterra_core:vinegar', 'amount': 250}],
+        'results': [{'item': 'esoterra_core:teal_dye', 'count': 4}]})
+    write_json(res('data', 'esoterra_core', 'recipes', 'mixing', 'forest_green_dye.json'), {
         'type': 'create:mixing',
-        'ingredients': [{'item': 'mcremix:naphthol'}, {'item': 'mcremix:naphthol'}, {'item': 'mcremix:sodium_nitrite'},
-                        {'fluid': 'mcremix:ferric_chloride', 'amount': 250}],
-        'results': [{'item': 'mcremix:forest_green_dye', 'count': 8}]})
+        'ingredients': [{'item': 'esoterra_core:naphthol'}, {'item': 'esoterra_core:naphthol'}, {'item': 'esoterra_core:sodium_nitrite'},
+                        {'fluid': 'esoterra_core:ferric_chloride', 'amount': 250}],
+        'results': [{'item': 'esoterra_core:forest_green_dye', 'count': 8}]})
 
 
 def wool_like(kind, colour):
-    return f'mcremix:{colour}_{kind}' if colour in NAMES else f'minecraft:{colour}_{kind}'
+    return f'esoterra_core:{colour}_{kind}' if colour in NAMES else f'minecraft:{colour}_{kind}'
 
 
 def dye_item(colour):
@@ -786,17 +786,17 @@ def dye_item(colour):
 def gen_vanilla_data():
     for name in jar_names(MC, 'data/minecraft/loot_tables/blocks/purple_'):
         for c in NAMES:
-            write_json(res('data', 'mcremix', 'loot_tables', 'blocks', os.path.basename(name).replace('purple', c, 1)),
+            write_json(res('data', 'esoterra_core', 'loot_tables', 'blocks', os.path.basename(name).replace('purple', c, 1)),
                        json.loads(ours(MC.read(name).decode(), c)))
     for c in NAMES:
-        write_json(res('data', 'mcremix', 'loot_tables', 'entities', 'sheep', c + '.json'),
+        write_json(res('data', 'esoterra_core', 'loot_tables', 'entities', 'sheep', c + '.json'),
                    json.loads(ours(MC.read('data/minecraft/loot_tables/entities/sheep/purple.json').decode(), c)))
     for name in jar_names(MC, 'data/minecraft/recipes/'):
         base = os.path.basename(name)
         if 'purple' not in base or base in SKIP_RECIPES or base.startswith('dye_purple_'):
             continue
         for c in NAMES:
-            write_json(res('data', 'mcremix', 'recipes', base.replace('purple', c, 1)),
+            write_json(res('data', 'esoterra_core', 'recipes', base.replace('purple', c, 1)),
                        json.loads(ours(MC.read(name).decode(), c)))
     # dyeing wool, carpets and beds: each colour's recipe takes any other colour's, so vanilla's are written again
     # (in vanilla's namespace, over its own) to take ours as well
@@ -807,10 +807,10 @@ def gen_vanilla_data():
                       'ingredients': [{'item': dye_item(c)},
                                       [{'item': wool_like(kind, o)} for o in ALL if o != c]],
                       'result': {'item': wool_like(kind, c)}}
-            ns = 'mcremix' if c in NAMES else 'minecraft'
+            ns = 'esoterra_core' if c in NAMES else 'minecraft'
             write_json(res('data', ns, 'recipes', f'dye_{c}_{kind}.json'), recipe)
     for shade, (base, other) in mixes().items():
-        write_json(res('data', 'mcremix', 'recipes', f'{shade}_dye.json'), {
+        write_json(res('data', 'esoterra_core', 'recipes', f'{shade}_dye.json'), {
             'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'group': f'{shade}_dye',
             'ingredients': [{'item': dye_item(base)}, {'item': dye_item(other)}],
             'result': {'item': dye_item(shade), 'count': 2}})
@@ -822,14 +822,14 @@ def gen_vanilla_data():
             continue
         rel = name[len('data/minecraft/advancements/'):]
         for c in NAMES:
-            text = MC.read(name).decode().replace('minecraft:dye_purple_', f'mcremix:dye_{c}_')
+            text = MC.read(name).decode().replace('minecraft:dye_purple_', f'esoterra_core:dye_{c}_')
             text = ours(text, c).replace('has_purple_', f'has_{c}_')
-            write_json(res('data', 'mcremix', 'advancements', *rel.replace('purple', c).split('/')), json.loads(text))
+            write_json(res('data', 'esoterra_core', 'advancements', *rel.replace('purple', c).split('/')), json.loads(text))
     template = MC.read('data/minecraft/advancements/recipes/misc/pink_dye_from_red_white_dye.json').decode()
     for shade, (base, _) in mixes().items():
-        text = (template.replace('minecraft:pink_dye_from_red_white_dye', f'mcremix:{shade}_dye')
+        text = (template.replace('minecraft:pink_dye_from_red_white_dye', f'esoterra_core:{shade}_dye')
                 .replace('minecraft:red_dye', dye_item(base)).replace('has_red_dye', f'has_{base}_dye'))
-        write_json(res('data', 'mcremix', 'advancements', 'recipes', 'misc', f'{shade}_dye.json'), json.loads(text))
+        write_json(res('data', 'esoterra_core', 'advancements', 'recipes', 'misc', f'{shade}_dye.json'), json.loads(text))
     # tags: wherever vanilla or Forge lists a purple thing, ours go too
     for jar, ns_prefix in ((MC, 'data/minecraft/tags/'), (FORGE, 'data/forge/tags/')):
         for name in jar_names(jar, ns_prefix):
@@ -858,7 +858,7 @@ def vanilla_lang():
         for c in NAMES:
             m = re.match(r'(block|item)\.minecraft\.purple_(.*)$', key)
             if m and kind_of('purple_' + m.group(2)):
-                lang[f'{m.group(1)}.mcremix.{c}_{m.group(2)}'] = value.replace('Purple', DISPLAY[c])
+                lang[f'{m.group(1)}.esoterra_core.{c}_{m.group(2)}'] = value.replace('Purple', DISPLAY[c])
             elif key.endswith('.purple'):  # banner patterns, firework stars, shields, colour names
                 lang[key[:-len('purple')] + c] = value.replace('Purple', DISPLAY[c])
     return lang
@@ -925,7 +925,7 @@ def gen_colours():
     gen_vanilla_data()
     gen_dye_recipes()
     gen_create()
-    path = res('assets', 'mcremix', 'lang', 'en_us.json')
+    path = res('assets', 'esoterra_core', 'lang', 'en_us.json')
     lang = json.load(open(path)) if os.path.exists(path) else {}
     lang.update(vanilla_lang())
     lang.update(create_lang())

@@ -1,0 +1,19 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:chlorine",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:bleach",
+      "amount": 500
+    }
+  ]
+}

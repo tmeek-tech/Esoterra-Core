@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/gearbox/block",
-  "textures": {
-    "0": "mcremix:block/acacia_casing",
-    "1": "mcremix:block/acacia_gearbox",
-    "particle": "mcremix:block/acacia_casing"
-  }
-}

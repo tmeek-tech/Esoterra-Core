@@ -1,0 +1,23 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "type": "forge:difference",
+      "base": {
+        "tag": "minecraft:planks"
+      },
+      "subtracted": {
+        "tag": "esoterra_core:creosote_timber"
+      }
+    },
+    {
+      "fluidTag": "esoterra_core:creosote",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:creosote_planks"
+    }
+  ]
+}

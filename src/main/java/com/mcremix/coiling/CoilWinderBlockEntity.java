@@ -269,18 +269,18 @@ public class CoilWinderBlockEntity extends KineticBlockEntity {
 		for (int slot = 0; slot < INPUT_SLOTS; slot++) {
 			ItemStack stack = inputs.getStackInSlot(slot);
 			if (!stack.isEmpty())
-				tooltip.add(line(Component.translatable("mcremix.goggles.coil_winder.holds", stack.getCount(),
+				tooltip.add(line(Component.translatable("esoterra_core.goggles.coil_winder.holds", stack.getCount(),
 					stack.getHoverName()).withStyle(ChatFormatting.GRAY)));
 		}
 		ItemStack coils = made();
 		if (!coils.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.coil_winder.made", coils.getCount(),
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.coil_winder.made", coils.getCount(),
 				coils.getHoverName()).withStyle(ChatFormatting.GRAY)));
 	}
 
 	/** What it is doing, or what it waits for: what the recipe its things go into still wants, by name. */
 	private Component status() {
-		String key = "mcremix.goggles.coil_winder.";
+		String key = "esoterra_core.goggles.coil_winder.";
 		boolean empty = holdsNothing();
 		CoilingRecipe found = level == null ? null : CoilingRecipe.find(level, inputs).orElse(null);
 		if (found != null) {

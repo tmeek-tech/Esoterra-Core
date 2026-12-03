@@ -1,16 +1,16 @@
 {
   "replace": false,
   "values": [
-    "mcremix:galena_ore",
-    "mcremix:deepslate_galena_ore",
-    "mcremix:tuff_galena_ore",
-    "mcremix:granite_galena_ore",
-    "mcremix:diorite_galena_ore",
-    "mcremix:andesite_galena_ore",
-    "mcremix:limestone_galena_ore",
-    "mcremix:calcite_galena_ore",
-    "mcremix:dripstone_galena_ore",
-    "mcremix:asurine_galena_ore",
-    "mcremix:ochrum_galena_ore"
+    "esoterra_core:galena_ore",
+    "esoterra_core:deepslate_galena_ore",
+    "esoterra_core:tuff_galena_ore",
+    "esoterra_core:granite_galena_ore",
+    "esoterra_core:diorite_galena_ore",
+    "esoterra_core:andesite_galena_ore",
+    "esoterra_core:limestone_galena_ore",
+    "esoterra_core:calcite_galena_ore",
+    "esoterra_core:dripstone_galena_ore",
+    "esoterra_core:asurine_galena_ore",
+    "esoterra_core:ochrum_galena_ore"
   ]
 }

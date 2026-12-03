@@ -1,0 +1,29 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "searing",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:naphtha",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:pressurized_steam",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:ethylene",
+      "amount": 150
+    },
+    {
+      "fluid": "esoterra_core:fuel_gas",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:butadiene",
+      "amount": 25
+    }
+  ]
+}

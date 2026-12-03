@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CBC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "esoterra_core:oak_shaft"
+    },
+    "B": [
+      {
+        "item": "minecraft:stripped_oak_log"
+      },
+      {
+        "item": "minecraft:stripped_oak_wood"
+      }
+    ]
+  },
+  "result": {
+    "item": "esoterra_core:oak_gearbox"
+  }
+}

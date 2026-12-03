@@ -105,12 +105,12 @@ public class BoilerTests {
 
 			String cokeLines = goggles(KilnTests.kiln(h, coke)), charcoalLines = goggles(KilnTests.kiln(h, charcoal)),
 				superLines = goggles(KilnTests.kiln(h, superheated));
-			h.assertTrue(cokeLines.contains("[mcremix.goggles.boiler.kindled]") && !cokeLines.contains("[mcremix.goggles.boiler.hint]"),
+			h.assertTrue(cokeLines.contains("[esoterra_core.goggles.boiler.kindled]") && !cokeLines.contains("[esoterra_core.goggles.boiler.hint]"),
 				"goggles on the coke kiln: " + cokeLines);
-			h.assertTrue(charcoalLines.contains("[mcremix.goggles.boiler.passive]") && charcoalLines.contains("[mcremix.goggles.boiler.hint]"),
+			h.assertTrue(charcoalLines.contains("[esoterra_core.goggles.boiler.passive]") && charcoalLines.contains("[esoterra_core.goggles.boiler.hint]"),
 				"goggles on the charcoal kiln: " + charcoalLines);
-			h.assertTrue(superLines.contains("[mcremix.goggles.boiler.superheated]"), "goggles on the kiln over a superheated burner: " + superLines);
-			h.assertFalse(goggles(KilnTests.kiln(h, noEngine)).contains("mcremix.goggles.boiler"), "no boiler lines without an engine");
+			h.assertTrue(superLines.contains("[esoterra_core.goggles.boiler.superheated]"), "goggles on the kiln over a superheated burner: " + superLines);
+			h.assertFalse(goggles(KilnTests.kiln(h, noEngine)).contains("esoterra_core.goggles.boiler"), "no boiler lines without an engine");
 			h.succeed();
 		});
 	}

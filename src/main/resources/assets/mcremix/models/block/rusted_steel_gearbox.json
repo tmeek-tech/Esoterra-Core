@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/gearbox/block",
-  "textures": {
-    "0": "mcremix:block/rusted_steel_casing",
-    "1": "mcremix:block/rusted_steel_gearbox",
-    "particle": "mcremix:block/rusted_steel_casing"
-  }
-}

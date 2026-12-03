@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "esoterra_core:block/aluminium_electric_pump",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "esoterra_core:block/aluminium_electric_pump",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "esoterra_core:block/aluminium_electric_pump"
+    },
+    "facing=south": {
+      "model": "esoterra_core:block/aluminium_electric_pump",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "esoterra_core:block/aluminium_electric_pump",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "esoterra_core:block/aluminium_electric_pump",
+      "y": 270
+    }
+  }
+}

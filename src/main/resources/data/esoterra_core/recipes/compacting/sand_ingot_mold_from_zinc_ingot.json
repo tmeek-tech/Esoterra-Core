@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "create:zinc_ingot"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:sand_ingot_mold"
+    },
+    {
+      "item": "create:zinc_ingot"
+    }
+  ]
+}

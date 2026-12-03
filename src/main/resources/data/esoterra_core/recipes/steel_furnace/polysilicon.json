@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "blazing",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:trichlorosilane",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:polysilicon"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen_chloride",
+      "amount": 300
+    }
+  ]
+}

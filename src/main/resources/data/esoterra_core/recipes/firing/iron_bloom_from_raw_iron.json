@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "minecraft:raw_iron"
+  },
+  "result": {
+    "item": "esoterra_core:iron_bloom"
+  },
+  "heat": "searing",
+  "time": 300
+}

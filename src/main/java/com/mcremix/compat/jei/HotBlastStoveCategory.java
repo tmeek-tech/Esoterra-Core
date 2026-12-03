@@ -36,7 +36,7 @@ public class HotBlastStoveCategory extends AbstractRecipeCategory<Gas> {
 	private static final int STOVE_X = 80, STOVE_Y = 4, SCALE = 9;
 
 	public HotBlastStoveCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.hot_blast_stove"),
+		super(TYPE, Component.translatable("esoterra_core.jei.hot_blast_stove"),
 			gui.createDrawableItemStack(ModBlastFurnace.STOVE_ITEM.asStack()), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -54,7 +54,7 @@ public class HotBlastStoveCategory extends AbstractRecipeCategory<Gas> {
 		Page.fluid(Page.input(builder, 0, 2), gas.chemical.stack(burnt(gas)));
 		Page.fluid(Page.input(builder, 1, 2), Chemical.AIR.stack(BLOWN))
 			.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(
-				"mcremix.jei.blast_furnace.fan", Math.round(HotBlastStoveBlockEntity.AIR_PER_RPM))));
+				"esoterra_core.jei.blast_furnace.fan", Math.round(HotBlastStoveBlockEntity.AIR_PER_RPM))));
 		Page.fluid(Page.output(builder, 0, 1, 1), Chemical.HOT_BLAST.stack(BLOWN));
 	}
 
@@ -72,7 +72,7 @@ public class HotBlastStoveCategory extends AbstractRecipeCategory<Gas> {
 				at.getX(), HotBlastStove.HEIGHT - 1 - layer, at.getZ(), SCALE);
 		}
 		scene.close();
-		Page.bar(graphics, false, Component.translatable("mcremix.jei.hot_blast_stove.heat",
+		Page.bar(graphics, false, Component.translatable("esoterra_core.jei.hot_blast_stove.heat",
 			JeiText.decimal(gas.heat)), null, false);
 	}
 
@@ -80,9 +80,9 @@ public class HotBlastStoveCategory extends AbstractRecipeCategory<Gas> {
 	public void getTooltip(ITooltipBuilder tooltip, Gas gas, IRecipeSlotsView slots, double mouseX, double mouseY) {
 		if (!Page.overBar(mouseX, mouseY))
 			return;
-		tooltip.add(Component.translatable("mcremix.jei.hot_blast_stove.hottest",
+		tooltip.add(Component.translatable("esoterra_core.jei.hot_blast_stove.hottest",
 			Math.round(HotBlastStoveBlockEntity.HOTTEST)));
-		tooltip.add(Component.translatable("mcremix.jei.hot_blast_stove.blast",
+		tooltip.add(Component.translatable("esoterra_core.jei.hot_blast_stove.blast",
 			Math.round(HotBlastStoveBlockEntity.BLOWS_FROM), HotBlastStoveBlockEntity.BLOW_RATE));
 	}
 }

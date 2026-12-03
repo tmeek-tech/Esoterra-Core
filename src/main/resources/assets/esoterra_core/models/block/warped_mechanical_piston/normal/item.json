@@ -1,0 +1,14 @@
+{
+  "parent": "create:block/mechanical_piston/normal/item",
+  "textures": {
+    "0": "esoterra_core:block/machine/warped/andesite_casing_piston",
+    "1": "esoterra_core:block/machine/warped/piston_bottom",
+    "1_0": "esoterra_core:block/warped_axis",
+    "1_1": "esoterra_core:block/warped_axis_top",
+    "2": "esoterra_core:block/machine/warped/gearbox",
+    "3": "esoterra_core:block/machine/warped/piston_inner",
+    "4": "minecraft:block/warped_planks",
+    "5": "minecraft:block/warped_planks",
+    "particle": "esoterra_core:block/warped_axis"
+  }
+}

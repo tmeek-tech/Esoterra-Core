@@ -13,7 +13,7 @@ import net.minecraft.world.level.ItemLike;
 @Mixin(Sheep.class)
 public interface SheepAccessor {
 	@Accessor("ITEM_BY_DYE")
-	static Map<DyeColor, ItemLike> mcremix$woolByColour() {
+	static Map<DyeColor, ItemLike> esoterra_core$woolByColour() {
 		throw new AssertionError();
 	}
 }

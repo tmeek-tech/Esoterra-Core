@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_saw/horizontal",
+  "textures": {
+    "slit": "esoterra_core:block/machine/weathered_steel/mechanical_saw_top_no_slot",
+    "particle": "esoterra_core:block/weathered_steel_casing",
+    "gearbox_top": "esoterra_core:block/weathered_steel_casing",
+    "encased_belt": "esoterra_core:block/weathered_steel_chain_drive",
+    "gearbox": "esoterra_core:block/weathered_steel_gearbox",
+    "andesite_casing_short": "esoterra_core:block/machine/weathered_steel/andesite_casing_short"
+  }
+}

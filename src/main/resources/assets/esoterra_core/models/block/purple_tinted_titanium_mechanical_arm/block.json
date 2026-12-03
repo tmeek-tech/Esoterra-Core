@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/mechanical_arm/block",
+  "textures": {
+    "3": "esoterra_core:block/machine/purple_tinted_titanium/mechanical_arm",
+    "7": "esoterra_core:block/machine/purple_tinted_titanium/brass_block",
+    "particle": "esoterra_core:block/purple_tinted_titanium_casing"
+  }
+}

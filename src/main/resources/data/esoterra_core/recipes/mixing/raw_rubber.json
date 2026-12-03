@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:latex",
+      "amount": 250
+    },
+    {
+      "fluidTag": "esoterra_core:vinegar",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:raw_rubber"
+    }
+  ]
+}

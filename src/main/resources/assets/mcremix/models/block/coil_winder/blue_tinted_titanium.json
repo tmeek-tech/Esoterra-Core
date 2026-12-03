@@ -1,8 +1,0 @@
-{
-  "parent": "mcremix:block/coil_winder/frame",
-  "textures": {
-    "casing": "mcremix:block/blue_tinted_titanium_casing",
-    "axis": "mcremix:block/titanium_axis",
-    "particle": "mcremix:block/blue_tinted_titanium_casing"
-  }
-}

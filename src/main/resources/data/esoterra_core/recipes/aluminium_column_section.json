@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "STS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/aluminium"
+    },
+    "T": {
+      "item": "esoterra_core:aluminium_fluid_tank"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:aluminium_column_section",
+    "count": 2
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "hot",
+  "processingTime": 100,
+  "catalyst_lasts": 300,
+  "ingredients": [
+    {
+      "item": "esoterra_core:crude_silicon"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen_chloride",
+      "amount": 300
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:crude_trichlorosilane",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 100
+    }
+  ]
+}

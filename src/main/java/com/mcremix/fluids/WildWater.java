@@ -39,8 +39,8 @@ import net.minecraftforge.fml.common.Mod;
  * Water taken from the world is not all the same, whether by bucket, by an open pipe end a pump draws through, or by a
  * hose pulley (see the OpenEndedPipe and FluidDrainingBehaviour mixins): from the sea it is salt water, and anywhere
  * cold enough to snow cold water (Taran's call: any snowy biome, its lakes and springs as well as its frozen rivers).
- * The sea is any biome in the {@code mcremix:salt_water} tag, the oceans and beaches, frozen ones too; cold water comes
- * wherever the biome is cold enough to snow at that height, and from any biome in {@code mcremix:cold_water}, which
+ * The sea is any biome in the {@code esoterra_core:salt_water} tag, the oceans and beaches, frozen ones too; cold water comes
+ * wherever the biome is cold enough to snow at that height, and from any biome in {@code esoterra_core:cold_water}, which
  * holds every biome tagged {@code forge:is_snowy}, since a worldgen mod can make it rain in a snowy biome (WWOO does, in
  * patches of snowy plains and all over ice spikes).
  */
@@ -81,7 +81,7 @@ public class WildWater {
 	 */
 	public static void setup() {
 		DispenseItemBehavior plain = ((DispenserBlockAccessor) Blocks.DISPENSER)
-			.mcremix$getDispenseMethod(new ItemStack(Items.BUCKET));
+			.esoterra_core$getDispenseMethod(new ItemStack(Items.BUCKET));
 		DefaultDispenseItemBehavior dropping = new DefaultDispenseItemBehavior();
 		DispenserBlock.registerBehavior(Items.BUCKET, (source, stack) -> {
 			ServerLevel level = source.getLevel();

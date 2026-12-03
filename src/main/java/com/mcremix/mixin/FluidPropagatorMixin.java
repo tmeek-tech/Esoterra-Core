@@ -33,14 +33,14 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class FluidPropagatorMixin {
 	@WrapOperation(method = "propagateChangedPipe", at = @At(value = "INVOKE",
 		target = "Lcom/tterrag/registrate/util/entry/BlockEntry;has(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
-	private static boolean mcremix$anyPump(BlockEntry<?> pump, BlockState state, Operation<Boolean> original) {
+	private static boolean esoterra_core$anyPump(BlockEntry<?> pump, BlockState state, Operation<Boolean> original) {
 		return state.getBlock() instanceof PumpBlock || original.call(pump, state);
 	}
 
 	@SuppressWarnings("unchecked")
 	@WrapOperation(method = "propagateChangedPipe", at = @At(value = "INVOKE",
 		target = "Ljava/util/List;add(Ljava/lang/Object;)Z"))
-	private static boolean mcremix$halfSteps(List<Object> frontier, Object entry, Operation<Boolean> original,
+	private static boolean esoterra_core$halfSteps(List<Object> frontier, Object entry, Operation<Boolean> original,
 		@Local(argsOnly = true) LevelAccessor level) {
 		Pair<Integer, BlockPos> step = (Pair<Integer, BlockPos>) entry;
 		int distance = step.getFirst();
@@ -52,12 +52,12 @@ public abstract class FluidPropagatorMixin {
 
 	@WrapOperation(method = "propagateChangedPipe", at = @At(value = "INVOKE",
 		target = "Lcom/simibubi/create/content/fluids/FluidPropagator;getPumpRange()I"))
-	private static int mcremix$inHalfBlocks(Operation<Integer> original) {
+	private static int esoterra_core$inHalfBlocks(Operation<Integer> original) {
 		return original.call() * 2;
 	}
 
 	@Inject(method = "isOpenEnd", at = @At("HEAD"), cancellable = true)
-	private static void mcremix$closedOnOtherMetal(BlockGetter level, BlockPos pos, Direction side,
+	private static void esoterra_core$closedOnOtherMetal(BlockGetter level, BlockPos pos, Direction side,
 		CallbackInfoReturnable<Boolean> cir) {
 		if (PipeMetal.clash(level.getBlockState(pos), level.getBlockState(pos.relative(side))))
 			cir.setReturnValue(false);

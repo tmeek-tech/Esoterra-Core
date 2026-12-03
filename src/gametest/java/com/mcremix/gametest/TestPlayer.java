@@ -22,7 +22,7 @@ public class TestPlayer extends FakePlayer {
 	public final Map<Stat<?>, Integer> stats = new HashMap<>();
 
 	public TestPlayer(ServerLevel level) {
-		super(level, new GameProfile(UUID.randomUUID(), "mcremix_test"));
+		super(level, new GameProfile(UUID.randomUUID(), "esoterra_core_test"));
 	}
 
 	@Override

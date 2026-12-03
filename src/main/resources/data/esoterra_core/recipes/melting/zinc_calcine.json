@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "esoterra_core:zinc_calcine"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_zinc",
+    "amount": 90
+  },
+  "heat": "searing"
+}

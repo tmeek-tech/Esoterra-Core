@@ -40,19 +40,19 @@ public class ShaftSupport {
 
 	/** Every kinetic block entity remembers whether its part has been held, through {@code KineticBlockEntityMixin}. */
 	public interface Holdable {
-		boolean mcremix$wasHeld();
+		boolean esoterra_core$wasHeld();
 
-		void mcremix$setHeld(boolean held);
+		void esoterra_core$setHeld(boolean held);
 	}
 
 	private static boolean wasHeld(@Nullable BlockEntity be) {
-		return !(be instanceof Holdable holdable) || holdable.mcremix$wasHeld();
+		return !(be instanceof Holdable holdable) || holdable.esoterra_core$wasHeld();
 	}
 
 	/** Marks a part as held, so it drops off once nothing holds it. */
 	static void markHeld(@Nullable BlockEntity be) {
-		if (be instanceof Holdable holdable && !holdable.mcremix$wasHeld()) {
-			holdable.mcremix$setHeld(true);
+		if (be instanceof Holdable holdable && !holdable.esoterra_core$wasHeld()) {
+			holdable.esoterra_core$setHeld(true);
 			be.setChanged();
 		}
 	}

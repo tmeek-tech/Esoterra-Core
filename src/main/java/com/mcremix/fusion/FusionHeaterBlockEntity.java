@@ -114,14 +114,14 @@ public class FusionHeaterBlockEntity extends SmartBlockEntity implements IHaveGo
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		tooltip.add(line(getBlockState().getBlock().getName()));
-		tooltip.add(line(Component.translatable("mcremix.goggles.fusion_heater.fuel", fuel.getFluidAmount(), CAPACITY)
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.fusion_heater.fuel", fuel.getFluidAmount(), CAPACITY)
 			.withStyle(ChatFormatting.GRAY)));
 		if (lit())
-			tooltip.add(line(Component.translatable("mcremix.goggles.fusion_heater.burning",
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.fusion_heater.burning",
 				String.format("%.0f", Math.ceil(minutesLeft()))).withStyle(ChatFormatting.GREEN)));
 		else
 			tooltip.add(line(Component.translatable(fuel.isEmpty() && burning <= 0
-				? "mcremix.goggles.fusion_heater.no_fuel" : "mcremix.goggles.fusion_heater.no_boiler")
+				? "esoterra_core.goggles.fusion_heater.no_fuel" : "esoterra_core.goggles.fusion_heater.no_boiler")
 				.withStyle(ChatFormatting.GOLD)));
 		return true;
 	}

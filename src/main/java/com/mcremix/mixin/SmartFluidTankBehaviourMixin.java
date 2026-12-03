@@ -26,10 +26,10 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 @Mixin(value = SmartFluidTankBehaviour.class, remap = false)
 public abstract class SmartFluidTankBehaviourMixin {
 	@Unique
-	private int mcremix$overheat;
+	private int esoterra_core$overheat;
 
 	@Inject(method = "tick", at = @At("TAIL"))
-	private void mcremix$overheat(CallbackInfo ci) {
+	private void esoterra_core$overheat(CallbackInfo ci) {
 		SmartFluidTankBehaviour self = (SmartFluidTankBehaviour) (Object) this;
 		Level level = self.getWorld();
 		BlockPos pos = self.getPos();
@@ -40,7 +40,7 @@ public abstract class SmartFluidTankBehaviourMixin {
 		boolean cracks = FluidHeat.cracksInCold(state);
 		IFluidHandler handler = ceiling == null && !cracks ? null : self.getCapability().orElse(null);
 		if (handler == null) {
-			mcremix$overheat = 0;
+			esoterra_core$overheat = 0;
 			return;
 		}
 		FluidStack tooHot = FluidStack.EMPTY, tooCold = FluidStack.EMPTY;
@@ -57,7 +57,7 @@ public abstract class SmartFluidTankBehaviourMixin {
 		}
 		ServerLevel server = (ServerLevel) level;
 		FluidStack held = tooHot.isEmpty() ? tooCold : tooHot;
-		mcremix$overheat = Overheating.check(server, pos, state, 1, 1, !tooHot.isEmpty(), !tooCold.isEmpty(),
-			mcremix$overheat, () -> Overheating.giveWay(server, pos, state, held));
+		esoterra_core$overheat = Overheating.check(server, pos, state, 1, 1, !tooHot.isEmpty(), !tooCold.isEmpty(),
+			esoterra_core$overheat, () -> Overheating.giveWay(server, pos, state, held));
 	}
 }

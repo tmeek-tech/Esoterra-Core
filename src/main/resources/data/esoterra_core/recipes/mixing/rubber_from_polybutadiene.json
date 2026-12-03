@@ -1,0 +1,27 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:polybutadiene"
+    },
+    {
+      "item": "esoterra_core:polybutadiene"
+    },
+    {
+      "item": "esoterra_core:polybutadiene"
+    },
+    {
+      "item": "esoterra_core:polybutadiene"
+    },
+    {
+      "tag": "forge:dusts/sulfur"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:rubber",
+      "count": 4
+    }
+  ]
+}

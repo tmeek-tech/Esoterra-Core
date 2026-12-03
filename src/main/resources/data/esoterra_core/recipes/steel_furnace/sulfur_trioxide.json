@@ -1,0 +1,21 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "hot",
+  "processingTime": 100,
+  "catalyst_lasts": 64000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:platinum_gauze"
+    },
+    {
+      "fluid": "esoterra_core:sulfur_dioxide",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:sulfur_trioxide",
+      "amount": 100
+    }
+  ]
+}

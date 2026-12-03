@@ -117,7 +117,7 @@ public final class NetherQuartzVeins {
 
 	/**
 	 * Sets the chunk's part of the veins: Create's crimsite for the vein's rock and nether quartz in crimsite for its
-	 * ore, in netherrack alone (the block tag {@code mcremix:nether_quartz_vein_host}; Taran: "can you have them only
+	 * ore, in netherrack alone (the block tag {@code esoterra_core:nether_quartz_vein_host}; Taran: "can you have them only
 	 * replace netherack?"), so a vein never cuts the basalt deltas' basalt and blackstone, nylium, soul sand or soul soil.
 	 * Then the fringe: netherrack touching a vein block face to face is vanilla's nether quartz ore where
 	 * {@link #inFringe} says so. A vein block just over the chunk's border counts where {@code around} holds netherrack

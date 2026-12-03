@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:weathered_copper_cogwheel"
+    },
+    {
+      "tag": "esoterra_core:waxes"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:waxed_weathered_copper_cogwheel"
+  }
+}

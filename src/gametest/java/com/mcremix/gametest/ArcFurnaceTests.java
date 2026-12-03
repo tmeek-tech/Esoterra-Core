@@ -336,7 +336,7 @@ public class ArcFurnaceTests {
 
 		List<Component> lines = new ArrayList<>();
 		h.assertTrue(((IHaveGoggleInformation) h.getBlockEntity(gantryCorner)).addToGoggleTooltip(lines, false)
-			&& Keys.of(lines).contains("[block.mcremix.arc_furnace]"), "goggles should read it from any block: "
+			&& Keys.of(lines).contains("[block.esoterra_core.arc_furnace]"), "goggles should read it from any block: "
 				+ Keys.of(lines));
 
 		h.assertTrue(HeatSinkBlockEntity.deviceAt(h.getLevel(), h.absolutePos(deckCorner)) == furnace.thermal()

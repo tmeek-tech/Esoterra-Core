@@ -1,0 +1,13 @@
+{
+  "parent": "create:block/gantry_carriage/item",
+  "textures": {
+    "0": "esoterra_core:block/bamboo_axis",
+    "10": "esoterra_core:block/machine/bamboo/pinion",
+    "11": "esoterra_core:block/bamboo_axis_top",
+    "12": "esoterra_core:block/machine/bamboo/pinion_bottom",
+    "3": "esoterra_core:block/machine/bamboo/cogwheel",
+    "9": "esoterra_core:block/machine/bamboo/windmill_bearing_side",
+    "opening": "esoterra_core:block/machine/bamboo/gearbox",
+    "particle": "esoterra_core:block/machine/bamboo/andesite_casing"
+  }
+}

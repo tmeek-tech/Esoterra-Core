@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/bearing/top",
+  "textures": {
+    "bearing_side": "esoterra_core:block/machine/jungle/mechanical_bearing_side",
+    "particle": "esoterra_core:block/machine/jungle/mechanical_bearing_side"
+  }
+}

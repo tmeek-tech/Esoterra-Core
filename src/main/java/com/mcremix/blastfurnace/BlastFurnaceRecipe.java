@@ -20,9 +20,9 @@ import net.minecraftforge.items.wrapper.RecipeWrapper;
  * ingot's worth it gives counts as an ore for the blast, flux and slag it takes, so a block of raw iron is nine.
  * <pre>
  * {
- *   "type": "mcremix:blast_furnace",
- *   "ingredients": [{ "item": "mcremix:hematite" }],
- *   "results": [{ "fluid": "mcremix:molten_pig_iron", "amount": 90 }]
+ *   "type": "esoterra_core:blast_furnace",
+ *   "ingredients": [{ "item": "esoterra_core:hematite" }],
+ *   "results": [{ "fluid": "esoterra_core:molten_pig_iron", "amount": 90 }]
  * }
  * </pre>
  */

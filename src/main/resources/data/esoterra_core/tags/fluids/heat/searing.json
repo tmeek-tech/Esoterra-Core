@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:molten_gold",
+    "esoterra_core:flowing_molten_gold",
+    "esoterra_core:molten_copper",
+    "esoterra_core:flowing_molten_copper",
+    "esoterra_core:molten_brass",
+    "esoterra_core:flowing_molten_brass",
+    "esoterra_core:molten_bronze",
+    "esoterra_core:flowing_molten_bronze",
+    "esoterra_core:molten_pig_iron",
+    "esoterra_core:flowing_molten_pig_iron"
+  ]
+}

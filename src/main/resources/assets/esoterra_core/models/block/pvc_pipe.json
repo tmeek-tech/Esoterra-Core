@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "esoterra_core:block/pvc_pipe",
+    "pipe": "esoterra_core:block/pvc_pipe",
+    "fitting": "esoterra_core:block/pvc_fitting"
+  }
+}

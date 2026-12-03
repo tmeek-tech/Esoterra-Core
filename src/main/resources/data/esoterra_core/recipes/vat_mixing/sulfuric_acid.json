@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:sulfur_trioxide",
+      "amount": 250
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "fumes": {
+    "fluid": "esoterra_core:sulfur_trioxide",
+    "amount": 125
+  }
+}

@@ -318,9 +318,9 @@ public class AssemblyTests {
 			&& plan.missing().get(ModBlocks.CRUCIBLE.get()) == 1 && plan.blocked() == 1,
 			"it should need five casings and a crucible, one in the way: " + plan.missing() + ", " + plan.blocked());
 		String said = Keys.of(Assembly.needs(plan));
-		h.assertTrue(said.startsWith("[mcremix.assembly.of][block.mcremix.blast_furnace_hearth][mcremix.assembly.needs]")
-			&& said.contains("5[block.mcremix.steel_casing]") && said.contains("1[block.mcremix.crucible]")
-			&& said.contains("[mcremix.assembly.blocked]1"), "it should say what it needs: " + said);
+		h.assertTrue(said.startsWith("[esoterra_core.assembly.of][block.esoterra_core.blast_furnace_hearth][esoterra_core.assembly.needs]")
+			&& said.contains("5[block.esoterra_core.steel_casing]") && said.contains("1[block.esoterra_core.crucible]")
+			&& said.contains("[esoterra_core.assembly.blocked]1"), "it should say what it needs: " + said);
 
 		h.assertTrue(Assembly.guess(h.getLevel(), h.absolutePos(wall), Blocks.STONE_BRICKS, false) == null,
 			"a row of stone bricks shouldn't look like a furnace");
@@ -351,7 +351,7 @@ public class AssemblyTests {
 			List<Component> tooltip = new ArrayList<>();
 			icon.getItem().appendHoverText(icon, h.getLevel(), tooltip, TooltipFlag.NORMAL);
 			String said = Keys.of(tooltip);
-			h.assertTrue(said.startsWith("[mcremix.assembly.built_from]"), "it should say what it is built of: " + said);
+			h.assertTrue(said.startsWith("[esoterra_core.assembly.built_from]"), "it should say what it is built of: " + said);
 		}
 		h.succeed();
 	}

@@ -27,7 +27,7 @@ public abstract class PumpBlockEntityMixin {
 	@SuppressWarnings("unchecked")
 	@WrapOperation(method = "distributePressureTo", at = @At(value = "INVOKE",
 		target = "Ljava/util/List;add(Ljava/lang/Object;)Z"))
-	private boolean mcremix$halfSteps(List<Object> frontier, Object entry, Operation<Boolean> original) {
+	private boolean esoterra_core$halfSteps(List<Object> frontier, Object entry, Operation<Boolean> original) {
 		Pair<Integer, BlockPos> step = (Pair<Integer, BlockPos>) entry;
 		BlockPos pos = step.getSecond();
 		int reach = PvcPipes.reach(((BlockEntity) (Object) this).getLevel(), pos);
@@ -39,7 +39,7 @@ public abstract class PumpBlockEntityMixin {
 	 * from the configured range each time, since what this returns is stored back in place of Create's.
 	 */
 	@ModifyVariable(method = "distributePressureTo", at = @At("LOAD"), name = "maxDistance")
-	private int mcremix$inHalfBlocks(int maxDistance, @Local(name = "connectedPos") BlockPos next) {
+	private int esoterra_core$inHalfBlocks(int maxDistance, @Local(name = "connectedPos") BlockPos next) {
 		return 2 * FluidPropagator.getPumpRange() + 1 - PvcPipes.reach(((BlockEntity) (Object) this).getLevel(), next);
 	}
 }

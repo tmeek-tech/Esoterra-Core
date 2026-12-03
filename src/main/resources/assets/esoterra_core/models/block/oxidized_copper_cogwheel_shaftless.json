@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/cogwheel_shaftless",
+  "textures": {
+    "1_2": "esoterra_core:block/oxidized_copper_cogwheel",
+    "particle": "esoterra_core:block/oxidized_copper_cogwheel"
+  }
+}

@@ -39,7 +39,7 @@ public class TieredChainGearshiftBlockEntity extends ChainGearshiftBlockEntity {
 		// the rest of the row turns this many times as fast as this gearshift, whichever end the drive comes in at
 		float ratio = getModifier();
 		if (ratio > 1)
-			tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.chain_gearshift",
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.chain_gearshift",
 				RATIO.format(ratio)).withStyle(ChatFormatting.GOLD)));
 		return true;
 	}

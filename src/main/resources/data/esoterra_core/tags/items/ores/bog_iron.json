@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:mud_bog_iron_ore",
+    "esoterra_core:clay_bog_iron_ore",
+    "esoterra_core:dirt_bog_iron_ore",
+    "esoterra_core:gravel_bog_iron_ore"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/acacia_planks",
+    "up": "esoterra_core:block/acacia_crafting_table_top",
+    "north": "esoterra_core:block/acacia_crafting_table_front",
+    "west": "esoterra_core:block/acacia_crafting_table_front",
+    "east": "esoterra_core:block/acacia_crafting_table_side",
+    "south": "esoterra_core:block/acacia_crafting_table_side",
+    "particle": "esoterra_core:block/acacia_crafting_table_front"
+  }
+}

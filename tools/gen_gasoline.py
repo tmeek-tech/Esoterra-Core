@@ -450,17 +450,17 @@ def still_parts(phase=0.0):
     return els
 
 
-ENGINE_TEXTURES = {name: f'mcremix:block/gasoline_engine_{name}' for name in TEXTURES}
-ENGINE_TEXTURES.update({'plate': 'mcremix:block/diesel_engine_body', 'base': 'mcremix:block/diesel_engine_base',
-                        'fitting': 'mcremix:block/diesel_engine_fitting',
-                        'particle': 'mcremix:block/gasoline_engine_block'})
-ROTATING_TEXTURES = {'shaft': 'mcremix:block/steel_axis', 'shaft_end': 'mcremix:block/steel_axis_top',
-                     'flywheel': 'mcremix:block/gasoline_engine_flywheel',
-                     'block': 'mcremix:block/gasoline_engine_block', 'brass': 'mcremix:block/gasoline_engine_brass',
-                     'particle': 'mcremix:block/gasoline_engine_flywheel'}
-PART_TEXTURES = {'piston': 'mcremix:block/gasoline_engine_piston', 'flywheel': 'mcremix:block/gasoline_engine_flywheel',
-                 'block': 'mcremix:block/gasoline_engine_block', 'brass': 'mcremix:block/gasoline_engine_brass',
-                 'particle': 'mcremix:block/gasoline_engine_piston'}
+ENGINE_TEXTURES = {name: f'esoterra_core:block/gasoline_engine_{name}' for name in TEXTURES}
+ENGINE_TEXTURES.update({'plate': 'esoterra_core:block/diesel_engine_body', 'base': 'esoterra_core:block/diesel_engine_base',
+                        'fitting': 'esoterra_core:block/diesel_engine_fitting',
+                        'particle': 'esoterra_core:block/gasoline_engine_block'})
+ROTATING_TEXTURES = {'shaft': 'esoterra_core:block/steel_axis', 'shaft_end': 'esoterra_core:block/steel_axis_top',
+                     'flywheel': 'esoterra_core:block/gasoline_engine_flywheel',
+                     'block': 'esoterra_core:block/gasoline_engine_block', 'brass': 'esoterra_core:block/gasoline_engine_brass',
+                     'particle': 'esoterra_core:block/gasoline_engine_flywheel'}
+PART_TEXTURES = {'piston': 'esoterra_core:block/gasoline_engine_piston', 'flywheel': 'esoterra_core:block/gasoline_engine_flywheel',
+                 'block': 'esoterra_core:block/gasoline_engine_block', 'brass': 'esoterra_core:block/gasoline_engine_brass',
+                 'particle': 'esoterra_core:block/gasoline_engine_piston'}
 
 
 def engine():
@@ -476,12 +476,12 @@ def engine():
     turn = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
     variants = {}
     for facing, y in turn.items():
-        v = {'model': 'mcremix:block/gasoline_engine'}
+        v = {'model': 'esoterra_core:block/gasoline_engine'}
         if y:
             v['y'] = y
         variants[f'facing={facing}'] = v
     D.states('gasoline_engine', {'variants': variants})
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'gasoline_engine.json'), G.loot_self('gasoline_engine'))
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'gasoline_engine.json'), G.loot_self('gasoline_engine'))
 
 
 # ------------------------------------------------------------------------------------------------ recipes and tags
@@ -491,30 +491,30 @@ def recipes():
     # naphtha reformed over alumina at Hot, as a refinery's reformer makes high-octane gasoline, giving off hydrogen;
     # with no alumina in the chamber, naphtha and steam crack instead (SteelFurnaceRecipe.pick)
     G.recipe('steel_furnace/naphtha_reforming', {
-        'type': 'mcremix:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
-        'ingredients': [item('mcremix:alumina'), {'fluid': 'mcremix:naphtha', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:gasoline', 'amount': 225}, {'fluid': 'mcremix:hydrogen', 'amount': 50}]})
+        'type': 'esoterra_core:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
+        'ingredients': [item('esoterra_core:alumina'), {'fluid': 'esoterra_core:naphtha', 'amount': 250}],
+        'results': [{'fluid': 'esoterra_core:gasoline', 'amount': 225}, {'fluid': 'esoterra_core:hydrogen', 'amount': 50}]})
     # the engine (0.61.0, a V6): three pistons, a belt for its cams, a tank and a dash of redstone for its spark, on
     # aluminium
     G.recipe('gasoline_engine', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['PPP', 'BTR', 'AAA'],
         'key': {'P': item('create:mechanical_piston'), 'A': {'tag': 'forge:plates/aluminium'},
                 'B': item('create:belt_connector'), 'T': item('create:fluid_tank'), 'R': item('minecraft:redstone')},
-        'result': item('mcremix:gasoline_engine')})
+        'result': item('esoterra_core:gasoline_engine')})
 
 
 def tags():
-    D.add_tag('mcremix', 'fluids', 'gasoline', ['mcremix:gasoline'])
-    D.add_tag('mcremix', 'fluids', 'naphtha', ['mcremix:naphtha'])
+    D.add_tag('esoterra_core', 'fluids', 'gasoline', ['esoterra_core:gasoline'])
+    D.add_tag('esoterra_core', 'fluids', 'naphtha', ['esoterra_core:naphtha'])
     # as other mods' engines and generators know it
-    D.add_tag('forge', 'fluids', 'gasoline', ['mcremix:gasoline'])
-    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['mcremix:gasoline_engine'])
+    D.add_tag('forge', 'fluids', 'gasoline', ['esoterra_core:gasoline'])
+    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['esoterra_core:gasoline_engine'])
 
 
 # ------------------------------------------------------------------------------------------------ structures
 
 def pipe(*sides):
-    return ('mcremix:steel_fluid_pipe', dict({d: 'true' if d in sides else 'false'
+    return ('esoterra_core:steel_fluid_pipe', dict({d: 'true' if d in sides else 'false'
                                               for d in ('north', 'south', 'east', 'west', 'up', 'down')},
                                              waterlogged='false'))
 
@@ -527,7 +527,7 @@ def ponder_schematics():
     """
     b = {}
     G.plate(b, 5, 'plant')
-    b[(2, 1, 2)] = ('mcremix:gasoline_engine', {'facing': 'north'})
+    b[(2, 1, 2)] = ('esoterra_core:gasoline_engine', {'facing': 'north'})
     b[(2, 1, 1)] = ('minecraft:lever', {'face': 'floor', 'facing': 'north', 'powered': 'false'})
     b[(3, 1, 2)] = ('create:shaft', {'axis': 'x', 'waterlogged': 'false'})
     b[(4, 1, 2)] = ('create:encased_fan', {'facing': 'east'})
@@ -543,44 +543,44 @@ def ponder_schematics():
 
 def lang():
     text = {
-        'block.mcremix.gasoline_engine': 'Gasoline Engine',
-        'block.mcremix.gasoline_engine.tooltip.summary': (
+        'block.esoterra_core.gasoline_engine': 'Gasoline Engine',
+        'block.esoterra_core.gasoline_engine.tooltip.summary': (
             'A _V6_, its six pistons out where you can watch them. Pipe _gasoline_ or _naphtha_ into its _top_ or '
             '_bottom_, or pour it in by bucket. It gives _64 RPM_ and _8,192 su_, twice the diesel\'s speed at half '
             'its strength, burning a bucket every _50 seconds_. Naphtha gives _three quarters_ of that.'),
-        'block.mcremix.gasoline_engine.tooltip.condition1': 'Starting',
-        'block.mcremix.gasoline_engine.tooltip.behaviour1': (
+        'block.esoterra_core.gasoline_engine.tooltip.condition1': 'Starting',
+        'block.esoterra_core.gasoline_engine.tooltip.behaviour1': (
             'No crank: a _redstone signal_ is its key. With fuel in it, its starter turns it over and it runs while '
             'the signal stays. Cut the signal and it stops.'),
-        'block.mcremix.gasoline_engine.tooltip.condition2': 'Stalling',
-        'block.mcremix.gasoline_engine.tooltip.behaviour2': (
+        'block.esoterra_core.gasoline_engine.tooltip.condition2': 'Stalling',
+        'block.esoterra_core.gasoline_engine.tooltip.behaviour2': (
             'It _stalls_ when it runs _dry_ or what it drives is _too much_ for it, and with the signal still on '
             'tries again every _3 seconds_.'),
-        'block.mcremix.gasoline_engine.tooltip.condition3': 'On the moon',
-        'block.mcremix.gasoline_engine.tooltip.behaviour3': (
+        'block.esoterra_core.gasoline_engine.tooltip.condition3': 'On the moon',
+        'block.esoterra_core.gasoline_engine.tooltip.behaviour3': (
             'There is no _air_ to burn in: pipe _oxygen_ in with the fuel, _half_ as much as the fuel it burns.'),
         # 0.66.0: the off-roader's engine is this block itself
-        'block.mcremix.gasoline_engine.tooltip.condition4': 'In an off-roader',
-        'block.mcremix.gasoline_engine.tooltip.behaviour4': (
+        'block.esoterra_core.gasoline_engine.tooltip.condition4': 'In an off-roader',
+        'block.esoterra_core.gasoline_engine.tooltip.behaviour4': (
             'It\'s the car\'s engine too: click it onto an _off-roader\'s chassis_ before the body goes on.'),
-        'mcremix.goggles.gasoline_engine.running': 'Running on %s',
-        'mcremix.goggles.gasoline_engine.running_weaker': 'Running on %s: three quarters of its power',
-        'mcremix.goggles.gasoline_engine.stalled_dry': 'Stalled: it ran dry',
-        'mcremix.goggles.gasoline_engine.stalled_overloaded': 'Stalled: what it drives was too much for it',
-        'mcremix.goggles.gasoline_engine.stalled_no_oxygen': 'Stalled: it ran out of oxygen',
-        'mcremix.goggles.gasoline_engine.no_fuel': 'Needs gasoline or naphtha',
-        'mcremix.goggles.gasoline_engine.no_air': 'No air to burn in: pipe in oxygen with the fuel',
-        'mcremix.goggles.gasoline_engine.starting': 'Turning over',
-        'mcremix.goggles.gasoline_engine.switched_off': 'Off: give it a redstone signal to start it',
-        'mcremix.goggles.gasoline_engine.retrying': 'Trying again in %s s',
-        'mcremix.goggles.gasoline_engine.fuel': '%s %s / %s mB, %s seconds',
-        'mcremix.goggles.gasoline_engine.oxygen': 'Oxygen %s / %s mB, %s seconds',
-        'mcremix.jei.gasoline_engine': 'Gasoline Engine',
-        'mcremix.jei.gasoline_engine.piped': 'Piped into its top or bottom, or poured in',
-        'mcremix.jei.gasoline_engine.start': 'Redstone starts it',
+        'esoterra_core.goggles.gasoline_engine.running': 'Running on %s',
+        'esoterra_core.goggles.gasoline_engine.running_weaker': 'Running on %s: three quarters of its power',
+        'esoterra_core.goggles.gasoline_engine.stalled_dry': 'Stalled: it ran dry',
+        'esoterra_core.goggles.gasoline_engine.stalled_overloaded': 'Stalled: what it drives was too much for it',
+        'esoterra_core.goggles.gasoline_engine.stalled_no_oxygen': 'Stalled: it ran out of oxygen',
+        'esoterra_core.goggles.gasoline_engine.no_fuel': 'Needs gasoline or naphtha',
+        'esoterra_core.goggles.gasoline_engine.no_air': 'No air to burn in: pipe in oxygen with the fuel',
+        'esoterra_core.goggles.gasoline_engine.starting': 'Turning over',
+        'esoterra_core.goggles.gasoline_engine.switched_off': 'Off: give it a redstone signal to start it',
+        'esoterra_core.goggles.gasoline_engine.retrying': 'Trying again in %s s',
+        'esoterra_core.goggles.gasoline_engine.fuel': '%s %s / %s mB, %s seconds',
+        'esoterra_core.goggles.gasoline_engine.oxygen': 'Oxygen %s / %s mB, %s seconds',
+        'esoterra_core.jei.gasoline_engine': 'Gasoline Engine',
+        'esoterra_core.jei.gasoline_engine.piped': 'Piped into its top or bottom, or poured in',
+        'esoterra_core.jei.gasoline_engine.start': 'Redstone starts it',
         # the Steel Furnace's and the hot tube's text, with reforming in it, and since 0.71.0 (gen_rubber.py) ethanol
         # over the zinc catalyst into butadiene, and the butadiene cracking gives off
-        'block.mcremix.steel_furnace.tooltip.behaviour1': (
+        'block.esoterra_core.steel_furnace.tooltip.behaviour1': (
             'Pipe or pour a fluid it works into its _front_, _sides_ or _top_ and it waits in the _feed tank_; a '
             'second fluid a job takes waits in a tank of its own. What it gives waits there for a _pipe_ to draw it '
             'off. _Ethanol_ over _alumina_ in the chamber gives _ethylene_ at _Hot_, or over the _zinc catalyst_ '
@@ -588,7 +588,7 @@ def lang():
             '_Searing_; _naphtha_ with _steam_ cracks into _ethylene_ and _fuel gas_ at _Searing_, giving off a little '
             '_butadiene_ into the _byproduct tank_, or over _alumina_ is reformed into _gasoline_ and _hydrogen_ at '
             '_Hot_.'),
-        'block.mcremix.hot_tube.tooltip.summary': (
+        'block.esoterra_core.hot_tube.tooltip.summary': (
             'A glass tube over a _fire_ with a _catalyst_ inside: the _Steel Furnace\'s_ catalyst jobs that need no '
             'more than _Hot_, 250 mB at a time. _Methanol_ over _copper mesh_ gives _formaldehyde_, _ethanol_ over '
             '_alumina_ gives _ethylene_ and over the _zinc catalyst_ _butadiene_, _naphtha_ over _alumina_ gives '

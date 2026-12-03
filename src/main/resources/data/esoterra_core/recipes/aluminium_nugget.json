@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:aluminium_ingot"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:aluminium_nugget",
+    "count": 9
+  }
+}

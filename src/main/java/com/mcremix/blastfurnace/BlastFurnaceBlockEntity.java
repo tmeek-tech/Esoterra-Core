@@ -65,7 +65,7 @@ import net.minecraftforge.items.ItemStackHandler;
  * core keeps everything and does the work; the others hand on to it what is asked of them.
  * <ul>
  * <li><b>Charging</b>: ore, coke and flux go in at its top, from the hand, funnels, chutes, hoppers or arms
- * ({@link BlastFurnaceRecipe}, tags {@code mcremix:coke} and {@code mcremix:blast_furnace_flux}).</li>
+ * ({@link BlastFurnaceRecipe}, tags {@code esoterra_core:coke} and {@code esoterra_core:blast_furnace_flux}).</li>
  * <li><b>The blast</b>: an encased fan blowing into any side of its bosh gives it air, {@link #AIR_PER_RPM} RPM to the
  * mB a tick; air and hot blast piped into the bosh's sides go into its tanks. The blast sets the pace: every mB of it
  * burns a {@link #COKE_BLAST}th of a coke and gives a mB of top gas, and each ore takes {@code COKE_BLAST} over the ores
@@ -601,9 +601,9 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 		if (!f.complete())
 			return Component.translatable(f.problem().key());
 		if (Moon.isAirless(level))
-			return Component.translatable("mcremix.blast_furnace.no_air");
+			return Component.translatable("esoterra_core.blast_furnace.no_air");
 		if (cokeLeft <= 0 && coke() == 0)
-			return Component.translatable("mcremix.blast_furnace.no_coke");
+			return Component.translatable("esoterra_core.blast_furnace.no_coke");
 		setLit(true);
 		level.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.8f, 0.7f);
 		return null;
@@ -1124,7 +1124,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 		BlastFurnaceBlockEntity core = core();
 		if (core == null) {
 			tooltip.add(line(getBlockState().getBlock().getName()));
-			tooltip.add(line(Component.translatable("mcremix.goggles.blast_furnace.no_hearth")
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.blast_furnace.no_hearth")
 				.withStyle(ChatFormatting.GOLD)));
 			return true;
 		}
@@ -1132,7 +1132,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 	}
 
 	private boolean coreTooltip(List<Component> tooltip) {
-		tooltip.add(line(Component.translatable("mcremix.goggles.blast_furnace")));
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.blast_furnace")));
 		Furnace f = furnace();
 		Problem shown = level != null && level.isClientSide ? problem : f.problem();
 		if (shown != Problem.NONE) {
@@ -1140,27 +1140,27 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 			return true;
 		}
 		int rings = f.rings().size();
-		tooltip.add(line(Component.translatable("mcremix.goggles.blast_furnace.rings", rings,
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.blast_furnace.rings", rings,
 			decimal(oresPerCoke(rings)), decimal(2 * oresPerCoke(rings))).withStyle(ChatFormatting.GRAY)));
-		MutableComponent burdenLine = Component.translatable("mcremix.goggles.blast_furnace.burden", ores(), coke(),
+		MutableComponent burdenLine = Component.translatable("esoterra_core.goggles.blast_furnace.burden", ores(), coke(),
 			flux());
 		tooltip.add(line(burdenLine.withStyle(ChatFormatting.GRAY)));
 		if (!smelting.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.blast_furnace.smelting", smelting.getHoverName(),
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.blast_furnace.smelting", smelting.getHoverName(),
 				Math.round(100 * progress())).withStyle(ChatFormatting.GRAY)));
 		if (blastRate > 0)
-			tooltip.add(line(Component.translatable(hotRate > 0 ? "mcremix.goggles.blast_furnace.hot_blast"
-				: "mcremix.goggles.blast_furnace.blast", decimal(blastRate)).withStyle(ChatFormatting.GRAY)));
-		tooltip.add(line(Component.translatable("mcremix.goggles.blast_furnace.hearth", iron.getFluidAmount(),
+			tooltip.add(line(Component.translatable(hotRate > 0 ? "esoterra_core.goggles.blast_furnace.hot_blast"
+				: "esoterra_core.goggles.blast_furnace.blast", decimal(blastRate)).withStyle(ChatFormatting.GRAY)));
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.blast_furnace.hearth", iron.getFluidAmount(),
 			IRON_HOLDS, slag, SLAG_HOLDS).withStyle(ChatFormatting.GRAY)));
-		tooltip.add(line(Component.translatable(flaring() ? "mcremix.goggles.blast_furnace.flaring"
-			: "mcremix.goggles.blast_furnace.gas", gas.getFluidAmount(), GAS_HOLDS)
+		tooltip.add(line(Component.translatable(flaring() ? "esoterra_core.goggles.blast_furnace.flaring"
+			: "esoterra_core.goggles.blast_furnace.gas", gas.getFluidAmount(), GAS_HOLDS)
 			.withStyle(flaring() ? ChatFormatting.GOLD : ChatFormatting.GRAY)));
 		if (!tapping.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.blast_furnace.tapping")
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.blast_furnace.tapping")
 				.withStyle(ChatFormatting.GOLD)));
 		if (status != Status.WORKING)
-			tooltip.add(line(Component.translatable("mcremix.goggles.blast_furnace."
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.blast_furnace."
 				+ status.name().toLowerCase(java.util.Locale.ROOT)).withStyle(ChatFormatting.DARK_GRAY)));
 		return true;
 	}

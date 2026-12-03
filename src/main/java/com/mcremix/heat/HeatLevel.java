@@ -75,7 +75,7 @@ public enum HeatLevel implements StringRepresentable {
 	}
 
 	public MutableComponent displayName() {
-		return Component.translatable("mcremix.heat." + getSerializedName()).withStyle(color);
+		return Component.translatable("esoterra_core.heat." + getSerializedName()).withStyle(color);
 	}
 
 	@Override

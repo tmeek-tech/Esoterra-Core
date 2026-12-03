@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "axis=x": [
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore_1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore_2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore_3",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=y": [
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore"
+      },
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore_1"
+      },
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore_2"
+      },
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore_3"
+      }
+    ],
+    "axis=z": [
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore_1",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore_2",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/basalt_native_copper_ore_3",
+        "x": 90
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "esoterra_core:block/rotted_birch_planks"
+  }
+}

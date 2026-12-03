@@ -34,7 +34,7 @@ public abstract class MechanicalCrafterBlockEntityMixin {
 
 	@WrapOperation(method = "tick", at = @At(value = "INVOKE",
 		target = "Ljava/util/Collection;forEach(Ljava/util/function/Consumer;)V"))
-	private void mcremix$recipeRemainders(Collection<ItemStack> grid, Consumer<ItemStack> remainders,
+	private void esoterra_core$recipeRemainders(Collection<ItemStack> grid, Consumer<ItemStack> remainders,
 		Operation<Void> original, @Local(name = "containers") List<ItemStack> containers) {
 		original.call(grid, remainders);
 		Level level = ((BlockEntity) (Object) this).getLevel();

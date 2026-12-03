@@ -21,9 +21,9 @@ import net.minecraftforge.items.wrapper.RecipeWrapper;
  * {@link #energy()} joules into it.
  * <pre>
  * {
- *   "type": "mcremix:arc_furnace",
- *   "ingredients": [{ "item": "mcremix:titanium_sponge" }],
- *   "results": [{ "item": "mcremix:titanium_ingot" }],
+ *   "type": "esoterra_core:arc_furnace",
+ *   "ingredients": [{ "item": "esoterra_core:titanium_sponge" }],
+ *   "results": [{ "item": "esoterra_core:titanium_ingot" }],
  *   "energy": 16000      // joules for each, put in by an arc of at least ArcFurnaceBlockEntity.MELTS_FROM watts
  * }
  * </pre>

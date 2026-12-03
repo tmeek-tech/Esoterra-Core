@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,frosted=false": {
+      "model": "esoterra_core:block/expansion_valve"
+    },
+    "facing=north,frosted=true": {
+      "model": "esoterra_core:block/frosted_expansion_valve"
+    },
+    "facing=east,frosted=false": {
+      "model": "esoterra_core:block/expansion_valve",
+      "y": 90
+    },
+    "facing=east,frosted=true": {
+      "model": "esoterra_core:block/frosted_expansion_valve",
+      "y": 90
+    },
+    "facing=south,frosted=false": {
+      "model": "esoterra_core:block/expansion_valve",
+      "y": 180
+    },
+    "facing=south,frosted=true": {
+      "model": "esoterra_core:block/frosted_expansion_valve",
+      "y": 180
+    },
+    "facing=west,frosted=false": {
+      "model": "esoterra_core:block/expansion_valve",
+      "y": 270
+    },
+    "facing=west,frosted=true": {
+      "model": "esoterra_core:block/frosted_expansion_valve",
+      "y": 270
+    }
+  }
+}

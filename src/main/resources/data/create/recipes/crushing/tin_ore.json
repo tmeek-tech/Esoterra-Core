@@ -8,10 +8,10 @@
   "processingTime": 250,
   "results": [
     {
-      "item": "mcremix:cassiterite"
+      "item": "esoterra_core:cassiterite"
     },
     {
-      "item": "mcremix:cassiterite",
+      "item": "esoterra_core:cassiterite",
       "chance": 0.75
     },
     {

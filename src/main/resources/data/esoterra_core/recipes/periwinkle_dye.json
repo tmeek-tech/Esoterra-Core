@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "periwinkle_dye",
+  "ingredients": [
+    {
+      "item": "esoterra_core:indigo_dye"
+    },
+    {
+      "item": "minecraft:white_dye"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:periwinkle_dye",
+    "count": 2
+  }
+}

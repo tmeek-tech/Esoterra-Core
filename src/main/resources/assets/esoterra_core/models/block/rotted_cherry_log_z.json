@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_uv_locked_z",
+  "textures": {
+    "end": "esoterra_core:block/rotted_cherry_log_top",
+    "side": "esoterra_core:block/rotted_cherry_log"
+  }
+}

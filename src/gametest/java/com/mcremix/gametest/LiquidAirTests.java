@@ -176,7 +176,7 @@ public class LiquidAirTests {
 				+ " gives " + of(chilled));
 			FluidStack still = fluids(warm, Direction.EAST).drain(1000, FluidAction.SIMULATE);
 			h.assertFalse(still.getFluid().isSame(Chemical.COMPRESSED_AIR.fluid()), "on water it should chill none");
-			h.assertTrue(ColumnTests.goggles(warm).contains("[mcremix.goggles.steel_condenser.needs_coolant]"),
+			h.assertTrue(ColumnTests.goggles(warm).contains("[esoterra_core.goggles.steel_condenser.needs_coolant]"),
 				"its goggles should say it needs coolant: " + ColumnTests.goggles(warm));
 			h.succeed();
 		});
@@ -237,7 +237,7 @@ public class LiquidAirTests {
 			h.assertTrue(valve.liquid().isEmpty() && valve.inlet().getFluidAmount() >= 1000 - Liquefying.LIQUID_SHARE,
 				"unchilled, it should liquefy none, has " + of(valve.liquid().getFluid()) + " with "
 					+ valve.inlet().getFluidAmount() + " mB waiting");
-			h.assertTrue(valve.wantsChill() && goggles(valve).contains("[mcremix.goggles.expansion_valve.needs_chill]"),
+			h.assertTrue(valve.wantsChill() && goggles(valve).contains("[esoterra_core.goggles.expansion_valve.needs_chill]"),
 				"and say it wants chilling: " + goggles(valve));
 			h.assertTrue(side(valve, Direction.WEST).fill(Chemical.LIQUID_NITROGEN.stack(100), FluidAction.EXECUTE) == 100
 				&& valve.chill().getFluidAmount() == 100, "liquid nitrogen piped into a side should go to chill it");

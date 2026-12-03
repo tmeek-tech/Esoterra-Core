@@ -9,10 +9,10 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder.Pro
  * cool with nothing working it, or in a vat, which ferments a batch for every bucket it holds at once.
  * <pre>
  * {
- *   "type": "mcremix:fermenting",
+ *   "type": "esoterra_core:fermenting",
  *   "ingredients": [{ "item": "minecraft:sugar" }, { "item": "minecraft:sugar" },
  *     { "fluid": "minecraft:water", "amount": 250 }],
- *   "results": [{ "fluid": "mcremix:ethanol", "amount": 250 }],
+ *   "results": [{ "fluid": "esoterra_core:ethanol", "amount": 250 }],
  *   "processingTime": 600      // ticks a batch takes to ferment
  * }
  * </pre>

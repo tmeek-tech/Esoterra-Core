@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "C",
+    "G"
+  ],
+  "key": {
+    "S": {
+      "item": "esoterra_core:iron_shaft"
+    },
+    "C": {
+      "item": "esoterra_core:iron_casing"
+    },
+    "G": {
+      "item": "esoterra_core:iron_cogwheel"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:iron_coil_winder"
+  }
+}

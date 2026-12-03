@@ -1,0 +1,26 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:zinc_oxide"
+    },
+    {
+      "item": "esoterra_core:zinc_oxide"
+    },
+    {
+      "item": "esoterra_core:zinc_oxide"
+    },
+    {
+      "item": "esoterra_core:zinc_oxide"
+    },
+    {
+      "item": "esoterra_core:alumina"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:zinc_catalyst",
+      "count": 2
+    }
+  ]
+}

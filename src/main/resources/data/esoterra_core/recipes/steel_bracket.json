@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "PCP"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:nuggets/steel"
+    },
+    "P": {
+      "tag": "forge:ingots/steel"
+    },
+    "C": {
+      "tag": "forge:plates/steel"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:steel_bracket",
+    "count": 4
+  }
+}

@@ -128,7 +128,7 @@ public class WaterCoolerBlockEntity extends SmartBlockEntity implements IHaveGog
 		float room = tanks.workable(spent) - warmed;
 		if (room <= 0)
 			return Job.FULL;
-		double mass = ((ThermalBehaviourAccessor) device).mcremix$getThermalMass();
+		double mass = ((ThermalBehaviourAccessor) device).esoterra_core$getThermalMass();
 		// joules this tick: never more than would bring it down to the air's temperature, nor than its feed can take
 		double joules = Math.min(Math.min(with.conductance() * over / 20.0, over * mass), room * with.joules());
 		device.applyTickPower(-joules * 20);
@@ -183,9 +183,9 @@ public class WaterCoolerBlockEntity extends SmartBlockEntity implements IHaveGog
 		tooltip.add(line(getBlockState().getBlock().getName()));
 		ThermalBehaviour device = device();
 		if (device != null && device.getTemperature() > ThermalBehaviour.ABSOLUTE_ZERO)
-			tooltip.add(line(Component.translatable("mcremix.goggles.water_cooler.device",
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.water_cooler.device",
 				Math.round(device.getTemperature())).withStyle(ChatFormatting.GRAY)));
-		tooltip.add(line(Component.translatable("mcremix.goggles.water_cooler." + job.name().toLowerCase(Locale.ROOT))
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.water_cooler." + job.name().toLowerCase(Locale.ROOT))
 			.withStyle(job.color)));
 		tanks.addGoggleLines(tooltip);
 		return true;

@@ -26,10 +26,10 @@ import net.minecraftforge.fluids.FluidStack;
  * Metals that join in the crucible once both are molten, sometimes with something solid stirred in.
  * <pre>
  * {
- *   "type": "mcremix:alloying",
- *   "fluids": [ { "fluid": "mcremix:molten_iron", "amount": 360 } ],
- *   "items": [ { "ingredient": { "item": "mcremix:coal_coke" }, "count": 1 } ],
- *   "result": { "fluid": "mcremix:molten_steel", "amount": 360 },
+ *   "type": "esoterra_core:alloying",
+ *   "fluids": [ { "fluid": "esoterra_core:molten_iron", "amount": 360 } ],
+ *   "items": [ { "ingredient": { "item": "esoterra_core:coal_coke" }, "count": 1 } ],
+ *   "result": { "fluid": "esoterra_core:molten_steel", "amount": 360 },
  *   "heat": "blazing",
  *   "time": 200          // ticks at that heat
  * }

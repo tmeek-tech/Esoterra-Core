@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:kiln"
+    },
+    {
+      "item": "esoterra_core:steel_casing"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:steel_furnace"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:chalcopyrite_ore",
+    "esoterra_core:deepslate_chalcopyrite_ore",
+    "esoterra_core:andesite_chalcopyrite_ore",
+    "esoterra_core:diorite_chalcopyrite_ore",
+    "esoterra_core:granite_chalcopyrite_ore",
+    "esoterra_core:tuff_chalcopyrite_ore",
+    "esoterra_core:limestone_chalcopyrite_ore",
+    "esoterra_core:veridium_chalcopyrite_ore",
+    "esoterra_core:asurine_chalcopyrite_ore"
+  ]
+}

@@ -9,7 +9,7 @@
       "tag": "forge:plates/copper"
     },
     "B": {
-      "item": "mcremix:bakelite"
+      "item": "esoterra_core:bakelite"
     }
   },
   "pattern": [

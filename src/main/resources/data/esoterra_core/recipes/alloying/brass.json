@@ -1,0 +1,20 @@
+{
+  "type": "esoterra_core:alloying",
+  "fluids": [
+    {
+      "fluid": "esoterra_core:molten_copper",
+      "amount": 90
+    },
+    {
+      "fluid": "esoterra_core:molten_zinc",
+      "amount": 90
+    }
+  ],
+  "items": [],
+  "result": {
+    "fluid": "esoterra_core:molten_brass",
+    "amount": 180
+  },
+  "heat": "searing",
+  "time": 40
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "esoterra_core:block/rotted_cherry_slab"
+    },
+    "type=double": {
+      "model": "esoterra_core:block/rotted_cherry_planks"
+    },
+    "type=top": {
+      "model": "esoterra_core:block/rotted_cherry_slab_top"
+    }
+  }
+}

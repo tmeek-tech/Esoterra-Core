@@ -18,12 +18,12 @@ import net.minecraftforge.registries.ForgeRegistries;
  * cannot hold. A vat stirs Create's own mixing too, if it is wet and needs no heat ({@link Vat#mixing}).
  * <pre>
  * {
- *   "type": "mcremix:vat_mixing",
- *   "ingredients": [{ "fluid": "mcremix:hydrogen_chloride", "amount": 250 },
+ *   "type": "esoterra_core:vat_mixing",
+ *   "ingredients": [{ "fluid": "esoterra_core:hydrogen_chloride", "amount": 250 },
  *     { "fluid": "minecraft:water", "amount": 250 }],
- *   "results": [{ "fluid": "mcremix:hydrochloric_acid", "amount": 500 }],
+ *   "results": [{ "fluid": "esoterra_core:hydrochloric_acid", "amount": 500 }],
  *   "processingTime": 100,     // optional: how slowly it mixes, as Create's mixing recipes say it
- *   "fumes": { "fluid": "mcremix:sulfur_trioxide", "amount": 125 }  // optional: let go into the air each batch
+ *   "fumes": { "fluid": "esoterra_core:sulfur_trioxide", "amount": 125 }  // optional: let go into the air each batch
  * }
  * </pre>
  */

@@ -1,0 +1,48 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "B": {
+      "tag": "forge:plates/brass"
+    },
+    "K": {
+      "item": "esoterra_core:steel_casing"
+    },
+    "I": {
+      "item": "esoterra_core:steel_fluid_pipe"
+    },
+    "P": {
+      "item": "esoterra_core:steel_mechanical_pump"
+    },
+    "S": {
+      "item": "esoterra_core:spark_plug"
+    },
+    "p": {
+      "item": "esoterra_core:aluminium_mechanical_pump"
+    },
+    "i": {
+      "item": "esoterra_core:aluminium_fluid_pipe"
+    },
+    "t": {
+      "tag": "forge:plates/titanium"
+    },
+    "T": {
+      "item": "esoterra_core:titanium_plating"
+    },
+    "E": {
+      "tag": "forge:plates/steel"
+    }
+  },
+  "pattern": [
+    " BBBBB ",
+    "KIPSpiK",
+    "KKtttKK",
+    "TKKtKKT",
+    "TKEEEKT",
+    "TEEEEET",
+    "TEE EET"
+  ],
+  "result": {
+    "item": "esoterra_core:rocket_engine"
+  }
+}

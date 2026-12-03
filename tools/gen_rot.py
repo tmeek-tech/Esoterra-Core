@@ -20,7 +20,7 @@ fences join, villagers and zombies treat doors as wooden, and mushrooms grow on 
 
 0.92.0 (Taran: "Use the rotted wood blocks for shipwrecks, in strongholds, and in abandoned mineshafts"): those rot as
 they generate too (StructureRot), most of a shipwreck's wood, a good part of a mineshaft's, some of a stronghold's, by
-the structure tags mcremix:rots/most, rots/some and rots/little written here.
+the structure tags esoterra_core:rots/most, rots/some and rots/little written here.
 """
 import math
 import os
@@ -384,9 +384,9 @@ def own_textures(w):
 
 
 def rotted_ref(ref):
-    """minecraft:block/oak_slab -> mcremix:block/rotted_oak_slab, for a model or a texture."""
+    """minecraft:block/oak_slab -> esoterra_core:block/rotted_oak_slab, for a model or a texture."""
     folder, name = ref.split(':', 1)[-1].split('/', 1)
-    return f'mcremix:{folder}/rotted_{name}'
+    return f'esoterra_core:{folder}/rotted_{name}'
 
 
 def copy_model(name, own, done):
@@ -439,7 +439,7 @@ def loot():
     for kind, pattern in KINDS:
         for w in WOODS:
             name = 'rotted_' + pattern % w
-            block = 'mcremix:' + name
+            block = 'esoterra_core:' + name
             itself = {'type': 'minecraft:item', 'name': block, 'conditions': [silk]}
             if kind == 'slab':
                 itself['functions'] = [{'function': 'minecraft:set_count', 'count': 2, 'add': False, 'conditions': [
@@ -450,15 +450,15 @@ def loot():
             if kind == 'door':  # a door drops once, from its lower half
                 conditions.insert(0, {'condition': 'minecraft:block_state_property', 'block': block,
                                       'properties': {'half': 'lower'}})
-            G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), {
+            G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), {
                 'type': 'minecraft:block',
                 'pools': [{'rolls': 1, 'bonus_rolls': 0, 'conditions': conditions,
                            'entries': [{'type': 'minecraft:alternatives', 'children': [itself, stick]}]}],
-                'random_sequence': f'mcremix:blocks/{name}'})
+                'random_sequence': f'esoterra_core:blocks/{name}'})
 
 
 def tags():
-    m = lambda names: [f'mcremix:{n}' for n in names]
+    m = lambda names: [f'esoterra_core:{n}' for n in names]
     D.add_tag('minecraft', 'blocks', 'mineable/axe', m(blocks()))
     # blocks only: fences join sound wooden fences, villagers open the doors and zombies break them in as wooden ones.
     # The item tags are left out, as recipes and furnaces read them
@@ -469,12 +469,12 @@ def tags():
     # mushrooms grow on whole rotted wood in any light, as on podzol
     D.add_tag('minecraft', 'blocks', 'mushroom_grow_block', m([n for k in WHOLE for n in blocks(k)]))
     for kind in ('blocks', 'items'):
-        D.add_tag('mcremix', kind, 'rotted_wood', m(blocks()))
+        D.add_tag('esoterra_core', kind, 'rotted_wood', m(blocks()))
     # 0.92.0 (Taran: "Use the rotted wood blocks for shipwrecks, in strongholds, and in abandoned mineshafts"): the
     # structures whose wood rots as they generate (StructureRot), by how much of it: a pack can add its own to any
-    D.add_tag('mcremix', 'worldgen/structure', 'rots/most', ['#minecraft:shipwreck'])
-    D.add_tag('mcremix', 'worldgen/structure', 'rots/some', ['#minecraft:mineshaft'])
-    D.add_tag('mcremix', 'worldgen/structure', 'rots/little', ['minecraft:stronghold'])
+    D.add_tag('esoterra_core', 'worldgen/structure', 'rots/most', ['#minecraft:shipwreck'])
+    D.add_tag('esoterra_core', 'worldgen/structure', 'rots/some', ['#minecraft:mineshaft'])
+    D.add_tag('esoterra_core', 'worldgen/structure', 'rots/little', ['minecraft:stronghold'])
 
 
 TAIL = ' Leaves a _stick_ now and then; _Silk Touch_ keeps it whole.'
@@ -498,6 +498,6 @@ def lang():
     for kind, pattern in KINDS:
         for w in WOODS:
             name = 'rotted_' + pattern % w
-            text[f'block.mcremix.{name}'] = 'Rotted ' + names[f'block.minecraft.{pattern % w}']
-            text[f'block.mcremix.{name}.tooltip.summary'] = SUMMARIES[kind]
+            text[f'block.esoterra_core.{name}'] = 'Rotted ' + names[f'block.minecraft.{pattern % w}']
+            text[f'block.esoterra_core.{name}.tooltip.summary'] = SUMMARIES[kind]
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

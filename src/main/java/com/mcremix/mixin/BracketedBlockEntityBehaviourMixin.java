@@ -28,18 +28,18 @@ public abstract class BracketedBlockEntityBehaviourMixin {
 	 * burnt or melted away) stayed drawn on clients, and counted in their goggles (0.46.1).
 	 */
 	@Inject(method = "read", at = @At("HEAD"))
-	private void mcremix$noneWritten(CompoundTag nbt, boolean clientPacket, CallbackInfo ci) {
+	private void esoterra_core$noneWritten(CompoundTag nbt, boolean clientPacket, CallbackInfo ci) {
 		if (clientPacket && !nbt.contains("Bracket"))
 			bracket = null;
 	}
 
 	@Inject(method = "applyBracket", at = @At("TAIL"))
-	private void mcremix$fitted(BlockState state, CallbackInfo ci) {
+	private void esoterra_core$fitted(BlockState state, CallbackInfo ci) {
 		Brackets.changed((BracketedBlockEntityBehaviour) (Object) this);
 	}
 
 	@Inject(method = "removeBracket", at = @At("RETURN"))
-	private void mcremix$removed(boolean inOnReplacedContext, CallbackInfoReturnable<BlockState> cir) {
+	private void esoterra_core$removed(boolean inOnReplacedContext, CallbackInfoReturnable<BlockState> cir) {
 		if (cir.getReturnValue() != null && !inOnReplacedContext)
 			Brackets.changed((BracketedBlockEntityBehaviour) (Object) this);
 	}

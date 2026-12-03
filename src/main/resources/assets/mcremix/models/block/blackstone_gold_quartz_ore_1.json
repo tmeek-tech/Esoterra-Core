@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "mcremix:block/ore/blackstone_gold_quartz_ore_1_side",
-    "end": "mcremix:block/ore/blackstone_gold_quartz_ore_1_end"
-  }
-}

@@ -246,20 +246,20 @@ public class PressureBoilerData extends BoilerData {
 			.forGoggles(tooltip);
 		CreateLang.builder().add(getSizeComponent(true, false)).forGoggles(tooltip, 1);
 		// Create draws water's bar from the levels of water, which here are the levels of steam
-		CreateLang.builder().add(Component.translatable("mcremix.boiler.steam").withStyle(ChatFormatting.GRAY)
-			.append(Component.translatable("mcremix.boiler.steam_dots").withStyle(ChatFormatting.DARK_GRAY))
+		CreateLang.builder().add(Component.translatable("esoterra_core.boiler.steam").withStyle(ChatFormatting.GRAY)
+			.append(Component.translatable("esoterra_core.boiler.steam_dots").withStyle(ChatFormatting.DARK_GRAY))
 			.append(getWaterComponent(false, false))).forGoggles(tooltip, 1);
 		float fill = Math.min(1, pressure / (float) BURST_AT);
 		ChatFormatting colour = fill < .3f ? ChatFormatting.GREEN : fill < .6f ? ChatFormatting.YELLOW
 			: ChatFormatting.RED;
-		CreateLang.builder().add(Component.translatable("mcremix.boiler.pressure").withStyle(ChatFormatting.GRAY)
+		CreateLang.builder().add(Component.translatable("esoterra_core.boiler.pressure").withStyle(ChatFormatting.GRAY)
 			.append(Component.literal(" " + Math.round(fill * 100) + "%").withStyle(colour))).forGoggles(tooltip, 1);
 
 		if (attachedEngines > 0) {
 			tooltip.add(CommonComponents.EMPTY);
 			int forSize = getMaxHeatLevelForBoilerSize(boilerSize);
 			if (forSize > 0 && steamLevels == 0) {
-				CreateLang.builder().add(Component.translatable("mcremix.boiler.steam_input_rate"))
+				CreateLang.builder().add(Component.translatable("esoterra_core.boiler.steam_input_rate"))
 					.style(ChatFormatting.GRAY)
 					.forGoggles(tooltip);
 				CreateLang.number(steamSupply)
@@ -286,10 +286,10 @@ public class PressureBoilerData extends BoilerData {
 
 		int spare = spare(boilerSize);
 		if (venting)
-			tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.boiler.venting")
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.boiler.venting")
 				.withStyle(ChatFormatting.DARK_GRAY)));
 		else if (spare > 0)
-			tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.boiler.building", spare)
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.boiler.building", spare)
 				.withStyle(ChatFormatting.GOLD)));
 		return true;
 	}

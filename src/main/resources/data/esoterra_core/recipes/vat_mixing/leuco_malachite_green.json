@@ -1,0 +1,27 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:benzaldehyde",
+      "amount": 125
+    },
+    {
+      "fluid": "esoterra_core:dimethylaniline",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:leuco_malachite_green",
+      "count": 4
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 125
+    }
+  ]
+}

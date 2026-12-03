@@ -1,0 +1,169 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "esoterra_core:block/blast_furnace/stove_shell",
+    "stone_brick": "esoterra_core:block/blast_furnace/stone_brick",
+    "shell": "esoterra_core:block/blast_furnace/stove_shell",
+    "cap_shell": "esoterra_core:block/blast_furnace/cap_28",
+    "steel": "esoterra_core:block/blast_furnace/steel",
+    "glow": "esoterra_core:block/blast_furnace/glow"
+  },
+  "elements": [
+    {
+      "from": [
+        10.201,
+        0,
+        2.0
+      ],
+      "to": [
+        21.799,
+        16,
+        30.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell",
+          "uv": [
+            5.1005,
+            0.0,
+            10.8995,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#shell",
+          "uv": [
+            5.1005,
+            0.0,
+            10.8995,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        0,
+        10.201
+      ],
+      "to": [
+        30.0,
+        16,
+        21.799
+      ],
+      "faces": {
+        "east": {
+          "texture": "#shell",
+          "uv": [
+            5.1005,
+            0.0,
+            10.8995,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#shell",
+          "uv": [
+            5.1005,
+            0.0,
+            10.8995,
+            8.0
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          16,
+          8,
+          16
+        ]
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        2.0,
+        0,
+        10.201
+      ],
+      "to": [
+        30.0,
+        16,
+        21.799
+      ],
+      "faces": {
+        "east": {
+          "texture": "#shell",
+          "uv": [
+            5.1005,
+            0.0,
+            10.8995,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#shell",
+          "uv": [
+            5.1005,
+            0.0,
+            10.8995,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        0,
+        10.201
+      ],
+      "to": [
+        30.0,
+        16,
+        21.799
+      ],
+      "faces": {
+        "east": {
+          "texture": "#shell",
+          "uv": [
+            5.1005,
+            0.0,
+            10.8995,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#shell",
+          "uv": [
+            5.1005,
+            0.0,
+            10.8995,
+            8.0
+          ]
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "y",
+        "origin": [
+          16,
+          8,
+          16
+        ]
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
+    }
+  ]
+}

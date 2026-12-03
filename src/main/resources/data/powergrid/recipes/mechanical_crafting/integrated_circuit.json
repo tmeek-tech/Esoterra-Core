@@ -9,13 +9,13 @@
       "item": "minecraft:gold_nugget"
     },
     "P": {
-      "item": "mcremix:polyethylene_pellets"
+      "item": "esoterra_core:polyethylene_pellets"
     },
     "S": {
       "tag": "forge:wires/solder"
     },
     "W": {
-      "item": "mcremix:silicon_wafer"
+      "item": "esoterra_core:silicon_wafer"
     }
   },
   "pattern": [

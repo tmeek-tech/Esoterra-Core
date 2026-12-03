@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:pvc_pipe",
+    "esoterra_core:pvc_pipe_corner"
+  ]
+}

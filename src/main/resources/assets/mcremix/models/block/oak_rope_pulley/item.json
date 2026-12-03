@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/rope_pulley/item",
-  "textures": {
-    "0": "mcremix:block/oak_axis",
-    "1": "mcremix:block/machine/oak/rope_pulley",
-    "1_1": "mcremix:block/oak_axis_top"
-  }
-}

@@ -77,7 +77,7 @@ public class DrillTests {
 
 	/** Fits bits to the drill at {@code pos} straight through its block entity, as setup for a test. */
 	static void fit(GameTestHelper h, BlockPos pos, DrillBits bits) {
-		((FittedBits) drillAt(h, pos)).mcremix$setBits(bits);
+		((FittedBits) drillAt(h, pos)).esoterra_core$setBits(bits);
 	}
 
 	/** A drill at {@code pos} facing {@code facing} with {@code bits} fitted, driven by a creative motor behind it. */
@@ -125,7 +125,7 @@ public class DrillTests {
 				List<Component> hover = new ArrayList<>();
 				drillAt(h, drillPos).addToTooltip(hover, false);
 				String keys = Keys.of(hover);
-				if (!lane.cuts() && !(keys.contains("[mcremix.tooltip.drill.too_hard]") && keys.contains("[mcremix.drill_bits.material." + lane.bits().id() + "]")))
+				if (!lane.cuts() && !(keys.contains("[esoterra_core.tooltip.drill.too_hard]") && keys.contains("[esoterra_core.drill_bits.material." + lane.bits().id() + "]")))
 					wrong.add(where + "stuck on " + lane.target() + " shows " + keys);
 				if (lane.cuts() && keys.contains("too_hard"))
 					wrong.add(where + "says it is stuck after cutting " + lane.target());
@@ -133,9 +133,9 @@ public class DrillTests {
 			h.assertTrue(wrong.isEmpty(), "drill bits: " + wrong);
 
 			// the hint names every bit that would cut it
-			expectHint(h, DrillBits.GOLD, Blocks.IRON_ORE, "[mcremix.drill_bits.list.3]", "stone", "iron", "diamond");
-			expectHint(h, DrillBits.IRON, Blocks.OBSIDIAN, "[mcremix.drill_bits.list.1]", "diamond");
-			expectHint(h, DrillBits.STONE, Blocks.GOLD_ORE, "[mcremix.drill_bits.list.2]", "iron", "diamond");
+			expectHint(h, DrillBits.GOLD, Blocks.IRON_ORE, "[esoterra_core.drill_bits.list.3]", "stone", "iron", "diamond");
+			expectHint(h, DrillBits.IRON, Blocks.OBSIDIAN, "[esoterra_core.drill_bits.list.1]", "diamond");
+			expectHint(h, DrillBits.STONE, Blocks.GOLD_ORE, "[esoterra_core.drill_bits.list.2]", "iron", "diamond");
 			h.succeed();
 		});
 	}
@@ -147,9 +147,9 @@ public class DrillTests {
 		List<Component> lines = new ArrayList<>();
 		boolean stuck = bits.addStuckInfo(lines, h.getLevel(), h.absolutePos(at), drill);
 		String keys = Keys.of(lines);
-		h.assertTrue(stuck && keys.contains("[mcremix.tooltip.drill.needs]") && keys.contains(list), bits + " on " + target + " shows " + keys);
+		h.assertTrue(stuck && keys.contains("[esoterra_core.tooltip.drill.needs]") && keys.contains(list), bits + " on " + target + " shows " + keys);
 		for (String n : needed)
-			h.assertTrue(keys.contains("[mcremix.drill_bits.material." + n + "]"), bits + " on " + target + " should name " + n + " bits: " + keys);
+			h.assertTrue(keys.contains("[esoterra_core.drill_bits.material." + n + "]"), bits + " on " + target + " should name " + n + " bits: " + keys);
 		h.setBlock(p(15, 3, 15), Blocks.AIR);
 	}
 
@@ -515,7 +515,7 @@ public class DrillTests {
 		fit(h, melted, DrillBits.DIAMOND);
 		h.setBlock(byFire, ModMachines.get(MachineKind.SAW, KineticMaterial.ALUMINIUM).get().defaultBlockState()
 			.setValue(SawBlock.FACING, Direction.UP));
-		((FittedBlade) h.getBlockEntity(byFire)).mcremix$setBlades(SawBlades.DIAMOND);
+		((FittedBlade) h.getBlockEntity(byFire)).esoterra_core$setBlades(SawBlades.DIAMOND);
 		CrucibleTests.searing(h, byFire.south());
 		fixedDrill(h, burnt, body(KineticMaterial.TITANIUM), DrillBits.GOLD, Direction.EAST, 256);
 		h.runAtTickTime(5, () -> FrictionHeat.melt(GT.kinetic(h, melted)));

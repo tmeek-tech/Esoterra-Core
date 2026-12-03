@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "mcremix:block/rotted_oak_planks",
-    "side": "mcremix:block/rotted_oak_planks",
-    "top": "mcremix:block/rotted_oak_planks"
-  }
-}

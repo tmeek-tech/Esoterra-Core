@@ -23,7 +23,7 @@ public abstract class OreFeatureMixin {
 
 	@WrapOperation(method = "doPlace", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/LevelChunkSection;"
 		+ "setBlockState(IIILnet/minecraft/world/level/block/state/BlockState;Z)Lnet/minecraft/world/level/block/state/BlockState;"))
-	private BlockState mcremix$noVanillaOre(LevelChunkSection section, int x, int y, int z, BlockState state,
+	private BlockState esoterra_core$noVanillaOre(LevelChunkSection section, int x, int y, int z, BlockState state,
 		boolean lock, Operation<BlockState> original, @Local(argsOnly = true) WorldGenLevel level) {
 		if (!VanillaOres.keptOut(level, state))
 			return original.call(section, x, y, z, state, lock);

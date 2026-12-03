@@ -20,10 +20,10 @@ import net.minecraftforge.fluids.FluidStack;
  * charge, so the more current, the faster it goes.
  * <pre>
  * {
- *   "type": "mcremix:electrolysis",
- *   "ingredients": [{ "fluid": "mcremix:salt_water", "amount": 250 }],
- *   "results": [{ "fluid": "mcremix:chlorine", "amount": 125 }, { "fluid": "mcremix:hydrogen", "amount": 125 },
- *     { "fluid": "mcremix:caustic_soda", "amount": 125 }],
+ *   "type": "esoterra_core:electrolysis",
+ *   "ingredients": [{ "fluid": "esoterra_core:salt_water", "amount": 250 }],
+ *   "results": [{ "fluid": "esoterra_core:chlorine", "amount": 125 }, { "fluid": "esoterra_core:hydrogen", "amount": 125 },
+ *     { "fluid": "esoterra_core:caustic_soda", "amount": 125 }],
  *   "charge": 100              // coulombs a batch takes: 100 A splits one a second
  * }
  * </pre>

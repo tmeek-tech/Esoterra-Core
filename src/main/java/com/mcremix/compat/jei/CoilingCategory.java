@@ -35,7 +35,7 @@ public class CoilingCategory extends AbstractRecipeCategory<CoilingRecipe> {
 	static final int SPEED = KineticMaterial.ANDESITE.maxSpeed;
 
 	public CoilingCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.coiling"),
+		super(TYPE, Component.translatable("esoterra_core.jei.coiling"),
 			gui.createDrawableItemStack(new ItemStack(ModCoiling.winder(KineticMaterial.ANDESITE))), Page.WIDTH,
 			Page.HEIGHT);
 	}
@@ -70,13 +70,13 @@ public class CoilingCategory extends AbstractRecipeCategory<CoilingRecipe> {
 	/** "2.5s at 128 RPM". */
 	static Component conditions(CoilingRecipe recipe) {
 		int ticks = Math.max(1, Math.round(recipe.getProcessingDuration() / CoilWinderBlockEntity.progressPerTick(SPEED)));
-		return Component.translatable("mcremix.jei.coiling.time", JeiText.seconds(ticks), SPEED);
+		return Component.translatable("esoterra_core.jei.coiling.time", JeiText.seconds(ticks), SPEED);
 	}
 
 	@Override
 	public void getTooltip(ITooltipBuilder tooltip, CoilingRecipe recipe, IRecipeSlotsView slots, double mouseX,
 		double mouseY) {
 		if (Page.overBar(mouseX, mouseY))
-			tooltip.add(Component.translatable("mcremix.jei.coiling.speed"));
+			tooltip.add(Component.translatable("esoterra_core.jei.coiling.speed"));
 	}
 }

@@ -491,7 +491,7 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 	// ------------------------------------------------------------------------------------------------ goggles
 
 	private static MutableComponent lang(String key, Object... args) {
-		return Component.translatable("mcremix.goggles.steel_condenser." + key, args);
+		return Component.translatable("esoterra_core.goggles.steel_condenser." + key, args);
 	}
 
 	@Override

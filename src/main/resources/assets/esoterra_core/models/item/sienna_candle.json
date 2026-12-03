@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "esoterra_core:item/sienna_candle"
+  },
+  "render_type": "minecraft:cutout"
+}

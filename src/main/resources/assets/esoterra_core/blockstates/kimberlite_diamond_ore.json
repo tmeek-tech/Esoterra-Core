@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "esoterra_core:block/kimberlite_diamond_ore"
+      },
+      {
+        "model": "esoterra_core:block/kimberlite_diamond_ore_1"
+      },
+      {
+        "model": "esoterra_core:block/kimberlite_diamond_ore_2"
+      },
+      {
+        "model": "esoterra_core:block/kimberlite_diamond_ore_3"
+      }
+    ]
+  }
+}

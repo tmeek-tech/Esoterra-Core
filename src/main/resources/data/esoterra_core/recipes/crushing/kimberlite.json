@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:kimberlite"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "item": "minecraft:diamond",
+      "chance": 0.02
+    }
+  ]
+}

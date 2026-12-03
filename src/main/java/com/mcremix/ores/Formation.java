@@ -13,7 +13,7 @@ import net.minecraft.world.level.biome.Biome;
  *
  * <p>Sizes are half sizes in blocks: {@code a} along the body's strike, {@code b} up and down (a vein's: down its dip),
  * {@code c} across. Where a formation needs a biome, it is the biome on the ground over the body's centre
- * ({@link SurfaceClimate}), from a biome tag {@code mcremix:ore_bodies/<formation>} that packs can change. The deep
+ * ({@link SurfaceClimate}), from a biome tag {@code esoterra_core:ore_bodies/<formation>} that packs can change. The deep
  * formations sit at the depths of Exploration Remix's layers (its default bounds) and are left out of worlds that do not
  * go that deep; they find their rocks the same way as the rest, by what each block is.
  */
@@ -331,7 +331,7 @@ enum Formation {
 			return this;
 		}
 
-		/** A body's chance in a cell whose centre is under a biome in {@code mcremix:ore_bodies/<tag>}, and elsewhere. */
+		/** A body's chance in a cell whose centre is under a biome in {@code esoterra_core:ore_bodies/<tag>}, and elsewhere. */
 		Spec biomes(String tag, double in, double out) {
 			biomes = TagKey.create(Registries.BIOME, McRemix.asResource("ore_bodies/" + tag));
 			chanceIn = in;

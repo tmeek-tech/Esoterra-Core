@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/rope_pulley/item",
+  "textures": {
+    "0": "esoterra_core:block/warped_axis",
+    "1": "esoterra_core:block/machine/warped/rope_pulley",
+    "1_1": "esoterra_core:block/warped_axis_top"
+  }
+}

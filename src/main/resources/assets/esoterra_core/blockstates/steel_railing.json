@@ -1,0 +1,224 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "patina": "none|waxed",
+        "north": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/steel_railing_side"
+      }
+    },
+    {
+      "when": {
+        "patina": "none|waxed",
+        "east": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/steel_railing_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "patina": "none|waxed",
+        "south": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/steel_railing_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "patina": "none|waxed",
+        "west": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/steel_railing_side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "patina": "none|waxed",
+            "north": "true"
+          },
+          {
+            "patina": "none|waxed",
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "esoterra_core:block/steel_railing_post"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "patina": "none|waxed",
+            "east": "true"
+          },
+          {
+            "patina": "none|waxed",
+            "north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "esoterra_core:block/steel_railing_post",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "patina": "none|waxed",
+            "south": "true"
+          },
+          {
+            "patina": "none|waxed",
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "esoterra_core:block/steel_railing_post",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "patina": "none|waxed",
+            "west": "true"
+          },
+          {
+            "patina": "none|waxed",
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "esoterra_core:block/steel_railing_post",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+        "north": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/exposed_steel_railing_side"
+      }
+    },
+    {
+      "when": {
+        "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+        "east": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/exposed_steel_railing_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+        "south": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/exposed_steel_railing_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+        "west": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/exposed_steel_railing_side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+            "north": "true"
+          },
+          {
+            "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "esoterra_core:block/exposed_steel_railing_post"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+            "east": "true"
+          },
+          {
+            "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+            "north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "esoterra_core:block/exposed_steel_railing_post",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+            "south": "true"
+          },
+          {
+            "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "esoterra_core:block/exposed_steel_railing_post",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+            "west": "true"
+          },
+          {
+            "patina": "exposed|weathered|oxidized|waxed_exposed|waxed_weathered|waxed_oxidized",
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "esoterra_core:block/exposed_steel_railing_post",
+        "y": 270
+      }
+    }
+  ]
+}

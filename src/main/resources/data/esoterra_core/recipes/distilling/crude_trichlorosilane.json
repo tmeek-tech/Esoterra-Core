@@ -1,0 +1,28 @@
+{
+  "type": "esoterra_core:distilling",
+  "heat": "warm",
+  "processingTime": 600,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:crude_trichlorosilane",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:trichlorosilane",
+      "amount": 950
+    },
+    {
+      "fluid": "esoterra_core:ferric_chloride",
+      "amount": 50
+    }
+  ],
+  "boiling_points": [
+    32,
+    316
+  ],
+  "close": [
+    false
+  ]
+}

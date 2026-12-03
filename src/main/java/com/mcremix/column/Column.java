@@ -873,7 +873,7 @@ public class Column {
 	}
 
 	private static MutableComponent lang(String key, Object... args) {
-		return Component.translatable("mcremix.goggles.steel_column." + key, args);
+		return Component.translatable("esoterra_core.goggles.steel_column." + key, args);
 	}
 
 	/** The goggles' lines for the column, looked at on section {@code layer}. */
@@ -897,7 +897,7 @@ public class Column {
 			return;
 		}
 		if (air())
-			tooltip.add(line(Component.translatable("mcremix.goggles.air_column.boiling",
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.air_column.boiling",
 				String.format(java.util.Locale.ROOT, "%.1f", boilRate())).withStyle(ChatFormatting.GRAY)));
 		else
 			tooltip.add(line(lang("heat", heaters, width * width, recipe.heat().displayName(), pace)
@@ -946,7 +946,7 @@ public class Column {
 	}
 
 	private static Component tank(String key, FluidTank tank) {
-		return lang(key, tank.isEmpty() ? Component.translatable("mcremix.goggles.steel_column.empty")
+		return lang(key, tank.isEmpty() ? Component.translatable("esoterra_core.goggles.steel_column.empty")
 			: tank.getFluid().getDisplayName(), tank.getFluidAmount(), tank.getCapacity()).withStyle(ChatFormatting.GRAY);
 	}
 

@@ -1,0 +1,8 @@
+{
+  "parent": "esoterra_core:block/dark_oak_bearing/item",
+  "textures": {
+    "back": "esoterra_core:block/machine/dark_oak/gearbox",
+    "side": "esoterra_core:block/machine/dark_oak/mechanical_bearing_side",
+    "top": "create:block/bearing_top"
+  }
+}

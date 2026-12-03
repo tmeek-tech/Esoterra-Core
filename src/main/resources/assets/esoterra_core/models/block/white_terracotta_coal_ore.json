@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "esoterra_core:block/ore/white_terracotta_coal_ore_side",
+    "end": "esoterra_core:block/ore/white_terracotta_coal_ore_end"
+  }
+}

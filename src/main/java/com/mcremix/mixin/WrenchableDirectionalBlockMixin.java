@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class WrenchableDirectionalBlockMixin {
 
 	@Inject(method = "getRotatedBlockState", at = @At("HEAD"), cancellable = true)
-	private void mcremix$turnBracket(BlockState original, Direction targetedFace, CallbackInfoReturnable<BlockState> cir) {
+	private void esoterra_core$turnBracket(BlockState original, Direction targetedFace, CallbackInfoReturnable<BlockState> cir) {
 		if ((Object) this instanceof BracketBlock)
 			cir.setReturnValue(original.cycle(BracketBlock.AXIS_ALONG_FIRST_COORDINATE));
 	}

@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/gearshift/item",
+  "textures": {
+    "0": "esoterra_core:block/rusted_iron_gearshift_off",
+    "1": "esoterra_core:block/rusted_iron_gearbox",
+    "particle": "esoterra_core:block/rusted_iron_axis",
+    "1_0": "esoterra_core:block/rusted_iron_axis",
+    "1_1": "esoterra_core:block/rusted_iron_axis_top"
+  }
+}

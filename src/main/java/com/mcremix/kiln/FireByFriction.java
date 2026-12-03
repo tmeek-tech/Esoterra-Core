@@ -32,7 +32,7 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Fire by friction (Taran, 2026-12-01: "Let players light campfires and furnaces with sticks before flint and steel").
- * A player holding use with a stick ({@code #mcremix:fire_sticks}) on an unlit campfire, or on a Furnace or Steel
+ * A player holding use with a stick ({@code #esoterra_core:fire_sticks}) on an unlit campfire, or on a Furnace or Steel
  * Furnace with fuel in it to catch, rubs it: smoke rises, thicker as it goes, and after {@link #RUB_TICKS} of rubbing
  * it catches and the stick is used up. Letting go for longer than {@link #GAP}, or rubbing something else, starts it
  * over. Flint and steel and fire charges still light at once, and they are what a Deployer lights with: a Deployer

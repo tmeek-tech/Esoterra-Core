@@ -1,0 +1,12 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:cementation_pack"
+  },
+  "result": {
+    "item": "esoterra_core:blister_steel",
+    "count": 4
+  },
+  "heat": "searing",
+  "time": 800
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "esoterra_core:block/exposed_steel_flywheel",
+    "1": "esoterra_core:block/exposed_steel_axis",
+    "2": "esoterra_core:block/exposed_steel_axis_top",
+    "particle": "esoterra_core:block/exposed_steel_flywheel"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "esoterra_core:aluminium_mechanical_pump",
+      "required": false
+    }
+  ]
+}

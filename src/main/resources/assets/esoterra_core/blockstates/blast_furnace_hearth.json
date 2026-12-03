@@ -1,0 +1,215 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "part": "4",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_lower"
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "north",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_upper"
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_upper_lit"
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_runner"
+      }
+    },
+    {
+      "when": {
+        "part": "12",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_notch"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_lower",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "east",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_upper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_upper_lit",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_runner",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "12",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_notch",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_lower",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "south",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_upper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_upper_lit",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_runner",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "12",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_notch",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_lower",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "west",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_upper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_upper_lit",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_runner",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "12",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/hearth_notch",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "0|1|2|3|5|6|7|8|9|11|14|15|16|17"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/part"
+      }
+    }
+  ]
+}

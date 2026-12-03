@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CBC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "esoterra_core:titanium_cogwheel"
+    },
+    "B": {
+      "item": "esoterra_core:titanium_casing"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:titanium_gearbox"
+  }
+}

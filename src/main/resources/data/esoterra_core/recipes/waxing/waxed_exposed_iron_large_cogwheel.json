@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:exposed_iron_large_cogwheel"
+    },
+    {
+      "tag": "esoterra_core:waxes"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:waxed_exposed_iron_large_cogwheel"
+  }
+}

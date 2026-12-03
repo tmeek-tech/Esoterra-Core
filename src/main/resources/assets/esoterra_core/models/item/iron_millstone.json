@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/millstone/item",
+  "textures": {
+    "0": "esoterra_core:block/iron_gearbox",
+    "5": "esoterra_core:block/machine/iron/millstone",
+    "particle": "esoterra_core:block/iron_casing"
+  }
+}

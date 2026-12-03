@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/cogwheel",
-  "textures": {
-    "0": "mcremix:block/titanium_cogwheel_axis",
-    "3": "mcremix:block/titanium_axis_top",
-    "1_2": "mcremix:block/titanium_cogwheel",
-    "particle": "mcremix:block/titanium_cogwheel"
-  }
-}

@@ -1,0 +1,28 @@
+{
+  "formula": "O2",
+  "fluids": [
+    "esoterra_core:oxygen",
+    "esoterra_core:hot_compressed_oxygen",
+    "esoterra_core:compressed_oxygen",
+    "esoterra_core:liquid_oxygen"
+  ],
+  "atoms": [
+    {
+      "l": "O",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "l": "O",
+      "x": 1.2,
+      "y": 0.0
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      2
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "esoterra_core:block/cherry_bearing/item",
+  "textures": {
+    "back": "esoterra_core:block/machine/cherry/gearbox",
+    "side": "esoterra_core:block/machine/cherry/mechanical_bearing_side",
+    "top": "create:block/bearing_top"
+  }
+}

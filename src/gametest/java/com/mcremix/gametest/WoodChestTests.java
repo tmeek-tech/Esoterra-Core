@@ -138,14 +138,14 @@ public class WoodChestTests {
 					wrong.add(name + " is not cut with an axe");
 				if (kind == Kind.CRAFTING_TABLE) {
 					if (!stack.is(ModTags.Items.CRAFTING_TABLES))
-						wrong.add(name + " is not in mcremix:crafting_tables");
+						wrong.add(name + " is not in esoterra_core:crafting_tables");
 					continue;
 				}
 				if (kind == Kind.BARREL) {
 					if (!stack.is(forgeItems("barrels/wooden")) || !state.is(forgeBlocks("barrels/wooden")))
 						wrong.add(name + " is not in forge:barrels/wooden");
 					if (!stack.is(ModTags.Items.WOODEN_BARRELS))
-						wrong.add(name + " is not in mcremix:wooden_barrels");
+						wrong.add(name + " is not in esoterra_core:wooden_barrels");
 					if (!state.is(simplyMounted))
 						wrong.add(name + " is not carried on Create's contraptions");
 					if (!state.is(BlockTags.GUARDED_BY_PIGLINS))
@@ -163,7 +163,7 @@ public class WoodChestTests {
 					&& state.is(forgeBlocks("chests/trapped"))))
 					wrong.add(name + (kind == Kind.TRAPPED_CHEST ? " is not" : " is") + " in forge:chests/trapped");
 				if ((kind == Kind.CHEST) != stack.is(anyChest))
-					wrong.add(name + (kind == Kind.CHEST ? " is not" : " is") + " in mcremix:wooden_chests");
+					wrong.add(name + (kind == Kind.CHEST ? " is not" : " is") + " in esoterra_core:wooden_chests");
 				if (!state.is(mounted))
 					wrong.add(name + " is not carried on Create's contraptions");
 				if (!state.is(BlockTags.GUARDED_BY_PIGLINS))
@@ -176,11 +176,11 @@ public class WoodChestTests {
 			}
 			if (new ItemStack(wood.planks.get()).is(ModTags.Items.PLANKS_WITH_OWN_CHESTS) == (wood == WoodSpecies.OAK))
 				wrong.add(wood.id + " planks " + (wood == WoodSpecies.OAK ? "are" : "are not")
-					+ " in mcremix:planks_with_own_chests");
+					+ " in esoterra_core:planks_with_own_chests");
 			if (new ItemStack(wood.planks.get()).is(ModTags.Items.PLANKS_WITH_OWN_BARRELS)
 				== (wood == WoodSpecies.SPRUCE))
 				wrong.add(wood.id + " planks " + (wood == WoodSpecies.SPRUCE ? "are" : "are not")
-					+ " in mcremix:planks_with_own_barrels");
+					+ " in esoterra_core:planks_with_own_barrels");
 		}
 		h.assertTrue(ModWoodBlocks.items().size() == 40, "there should be 40 new blocks, not "
 			+ ModWoodBlocks.items().size());

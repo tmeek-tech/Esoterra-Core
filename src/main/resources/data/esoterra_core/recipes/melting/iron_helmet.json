@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "minecraft:iron_helmet"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_iron",
+    "amount": 225
+  }
+}

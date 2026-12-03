@@ -48,7 +48,7 @@ import net.minecraft.world.ticks.TickPriority;
 /**
  * A PVC pipe: thin and white, lying flat on a block face, joining as {@link PvcPipes} says. It is part of Create's
  * fluid network like any pipe, one per block space, but pumps reach twice as far through it. It only holds Cold fluids
- * (the {@code mcremix:fluid_ceiling/cold} tag): anything hotter makes it sag and burst ({@link Failure#SAGS}). It never
+ * (the {@code esoterra_core:fluid_ceiling/cold} tag): anything hotter makes it sag and burst ({@link Failure#SAGS}). It never
  * weathers.
  */
 public class PvcPipeBlock extends Block implements IBE<PvcPipeBlockEntity>, SimpleWaterloggedBlock, IWrenchable,

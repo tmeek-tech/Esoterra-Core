@@ -21,13 +21,13 @@ import net.minecraft.world.level.Level;
 public abstract class SteamEngineBlockEntityMixin {
 
 	@Inject(method = "tick", at = @At("HEAD"), cancellable = true)
-	private void mcremix$matchBoiler(CallbackInfo ci) {
+	private void esoterra_core$matchBoiler(CallbackInfo ci) {
 		if (SteamEngines.match((SteamEngineBlockEntity) (Object) this))
 			ci.cancel();
 	}
 
 	@ModifyReturnValue(method = "isValid", at = @At("RETURN"))
-	private boolean mcremix$ownMetal(boolean valid) {
+	private boolean esoterra_core$ownMetal(boolean valid) {
 		SteamEngineBlockEntity engine = (SteamEngineBlockEntity) (Object) this;
 		Level level = engine.getLevel();
 		if (level == null || !(engine.getBlockState().getBlock() instanceof MetalSteamEngineBlock metal))

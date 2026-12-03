@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "esoterra_core:anorthosite_bricks"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:anorthosite_brick_wall",
+    "count": 6
+  }
+}

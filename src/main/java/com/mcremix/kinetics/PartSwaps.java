@@ -59,11 +59,11 @@ public final class PartSwaps {
 		BracketedBlockEntityBehaviour behaviour = !powered && be instanceof SmartBlockEntity smart
 			? smart.getBehaviour(BracketedBlockEntityBehaviour.TYPE) : null;
 		BlockState bracket = behaviour == null ? null : behaviour.getBracket();
-		boolean held = be instanceof ShaftSupport.Holdable holdable && holdable.mcremix$wasHeld();
+		boolean held = be instanceof ShaftSupport.Holdable holdable && holdable.esoterra_core$wasHeld();
 		if (bracket == null && !held)
 			return;
 		if (bracket != null)
-			((BracketedBlockEntityBehaviourAccessor) behaviour).mcremix$setBracket(null);
+			((BracketedBlockEntityBehaviourAccessor) behaviour).esoterra_core$setBracket(null);
 		CARRIED.computeIfAbsent(level, l -> new HashMap<>()).put(pos.immutable(), new Carried(bracket, held, old));
 	}
 

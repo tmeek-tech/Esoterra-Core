@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:molten_sodium",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:ammonia",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:sodamide",
+      "count": 4
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 125
+    }
+  ]
+}

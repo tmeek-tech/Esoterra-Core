@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I",
+    "I"
+  ],
+  "key": {
+    "I": {
+      "item": "esoterra_core:aluminium_ingot"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:aluminium_shaft",
+    "count": 6
+  }
+}

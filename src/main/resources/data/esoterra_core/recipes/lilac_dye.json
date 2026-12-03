@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "lilac_dye",
+  "ingredients": [
+    {
+      "item": "esoterra_core:plum_dye"
+    },
+    {
+      "item": "minecraft:white_dye"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:lilac_dye",
+    "count": 2
+  }
+}

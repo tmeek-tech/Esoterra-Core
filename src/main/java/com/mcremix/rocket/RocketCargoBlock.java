@@ -46,7 +46,7 @@ public class RocketCargoBlock extends RocketSectionBlock<RocketCargoBlockEntity>
 		if (hold == null)
 			return InteractionResult.PASS;
 		player.openMenu(new SimpleMenuProvider((id, inventory, p) -> ChestMenu.sixRows(id, inventory,
-			hold.container(p)), Component.translatable("block.mcremix.rocket_cargo_hold")));
+			hold.container(p)), Component.translatable("block.esoterra_core.rocket_cargo_hold")));
 		return InteractionResult.SUCCESS;
 	}
 

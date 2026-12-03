@@ -43,16 +43,16 @@ public class ClientEvents {
 		BlockState state = item.getBlock().defaultBlockState();
 		HeatLevel ceiling = FluidHeat.ceiling(state);
 		if (ceiling != null)
-			event.getToolTip().add(1, Component.translatable("mcremix.tooltip.fluid_ceiling", ceiling.displayName())
+			event.getToolTip().add(1, Component.translatable("esoterra_core.tooltip.fluid_ceiling", ceiling.displayName())
 				.withStyle(ChatFormatting.GRAY));
 		if (FluidHeat.cracksInCold(state))
-			event.getToolTip().add(ceiling != null ? 2 : 1, Component.translatable("mcremix.tooltip.cracks_in_cold")
+			event.getToolTip().add(ceiling != null ? 2 : 1, Component.translatable("esoterra_core.tooltip.cracks_in_cold")
 				.withStyle(ChatFormatting.GRAY));
 		Patina patina = Patina.of(event.getItemStack());
 		// iron and steel rust rather than oxidize; a titanium machine keeps its tint in the same place: gold, purple or
 		// blue
 		if (patina != Patina.NONE) {
-			String kind = !Patina.has(state) ? "mcremix.tint." : Patina.rusts(state) ? "mcremix.rust." : "mcremix.patina.";
+			String kind = !Patina.has(state) ? "esoterra_core.tint." : Patina.rusts(state) ? "esoterra_core.rust." : "esoterra_core.patina.";
 			event.getToolTip().add(1, Component.translatable(kind + patina.getSerializedName())
 				.withStyle(ChatFormatting.GRAY));
 		}

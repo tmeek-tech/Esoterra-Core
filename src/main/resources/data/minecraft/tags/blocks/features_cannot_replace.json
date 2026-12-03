@@ -1,15 +1,15 @@
 {
   "replace": false,
   "values": [
-    "mcremix:spruce_chest",
-    "mcremix:birch_chest",
-    "mcremix:jungle_chest",
-    "mcremix:acacia_chest",
-    "mcremix:dark_oak_chest",
-    "mcremix:mangrove_chest",
-    "mcremix:cherry_chest",
-    "mcremix:bamboo_chest",
-    "mcremix:crimson_chest",
-    "mcremix:warped_chest"
+    "esoterra_core:spruce_chest",
+    "esoterra_core:birch_chest",
+    "esoterra_core:jungle_chest",
+    "esoterra_core:acacia_chest",
+    "esoterra_core:dark_oak_chest",
+    "esoterra_core:mangrove_chest",
+    "esoterra_core:cherry_chest",
+    "esoterra_core:bamboo_chest",
+    "esoterra_core:crimson_chest",
+    "esoterra_core:warped_chest"
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "superheated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:zinc_oxide"
+    },
+    {
+      "item": "esoterra_core:zinc_oxide"
+    },
+    {
+      "tag": "forge:gems/quartz"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:phosphor",
+      "count": 2
+    }
+  ]
+}

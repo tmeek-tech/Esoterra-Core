@@ -1,0 +1,42 @@
+{
+  "type": "esoterra_core:distilling",
+  "heat": "warm",
+  "processingTime": 200,
+  "still": "air_column",
+  "extra_sections": 4,
+  "reflux": "esoterra_core:liquid_nitrogen",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:liquid_air",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:nitrogen",
+      "amount": 780
+    },
+    {
+      "fluid": "esoterra_core:argon",
+      "amount": 10
+    },
+    {
+      "fluid": "esoterra_core:oxygen",
+      "amount": 210
+    }
+  ],
+  "boiling_points": [
+    -196,
+    -186,
+    -183
+  ],
+  "close": [
+    false,
+    true,
+    true
+  ],
+  "trace": {
+    "fluid": "esoterra_core:neon",
+    "every": 55000
+  }
+}

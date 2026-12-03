@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 @Mixin(CampfireBlock.class)
 public abstract class CampfireBlockMixin {
 	@Inject(method = "getStateForPlacement", at = @At("RETURN"), cancellable = true)
-	private void mcremix$placedUnlit(BlockPlaceContext context, CallbackInfoReturnable<BlockState> cir) {
+	private void esoterra_core$placedUnlit(BlockPlaceContext context, CallbackInfoReturnable<BlockState> cir) {
 		BlockState state = cir.getReturnValue();
 		if (state != null && state.hasProperty(CampfireBlock.LIT))
 			cir.setReturnValue(state.setValue(CampfireBlock.LIT, false));

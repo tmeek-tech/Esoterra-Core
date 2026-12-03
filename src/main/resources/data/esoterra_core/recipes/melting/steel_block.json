@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:storage_blocks/steel"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_steel",
+    "amount": 810
+  }
+}

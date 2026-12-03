@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/encased_chain_drive/item",
+  "textures": {
+    "side": "esoterra_core:block/titanium_chain_gearshift_off",
+    "1": "esoterra_core:block/titanium_gearbox",
+    "particle": "esoterra_core:block/titanium_casing",
+    "1_0": "esoterra_core:block/titanium_axis",
+    "1_1": "esoterra_core:block/titanium_axis_top"
+  }
+}

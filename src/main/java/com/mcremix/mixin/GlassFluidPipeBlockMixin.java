@@ -17,7 +17,7 @@ public abstract class GlassFluidPipeBlockMixin {
 	@ModifyArg(method = "onWrenched", at = @At(value = "INVOKE", remap = true,
 		target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"),
 		index = 1)
-	private BlockState mcremix$keepPatina(BlockState pipe, @Local(argsOnly = true) BlockState glass) {
+	private BlockState esoterra_core$keepPatina(BlockState pipe, @Local(argsOnly = true) BlockState glass) {
 		return Patina.copy(glass, pipe);
 	}
 }

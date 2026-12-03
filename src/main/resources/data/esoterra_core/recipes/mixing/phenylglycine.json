@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:aniline",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:chloroacetic_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:phenylglycine",
+      "count": 4
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 250
+    }
+  ],
+  "heatRequirement": "heated"
+}

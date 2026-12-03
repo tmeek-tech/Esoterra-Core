@@ -37,7 +37,7 @@ public final class BronzeTools {
 
 	/**
 	 * Ranked after flint and before iron, so it mines whatever flint and stone did and nothing iron's rank is needed for.
-	 * Nothing needs bronze in particular: its tag, {@code mcremix:needs_bronze_tool}, is empty unless a pack fills it.
+	 * Nothing needs bronze in particular: its tag, {@code esoterra_core:needs_bronze_tool}, is empty unless a pack fills it.
 	 * Mended on an anvil with bronze ingots.
 	 */
 	public static final Tier BRONZE = TierSortingRegistry.registerTier(

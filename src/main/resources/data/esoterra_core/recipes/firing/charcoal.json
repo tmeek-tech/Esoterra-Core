@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "tag": "minecraft:logs_that_burn"
+  },
+  "result": {
+    "item": "minecraft:charcoal"
+  },
+  "heat": "warm",
+  "time": 300,
+  "byproduct": {
+    "fluid": "esoterra_core:wood_spirit",
+    "amount": 50
+  }
+}

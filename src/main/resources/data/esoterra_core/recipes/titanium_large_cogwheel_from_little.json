@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:titanium_cogwheel"
+    },
+    {
+      "item": "esoterra_core:titanium_ingot"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:titanium_large_cogwheel"
+  }
+}

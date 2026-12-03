@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:anvil",
+    "esoterra_core:stone_anvil",
+    "esoterra_core:chipped_stone_anvil",
+    "esoterra_core:damaged_stone_anvil"
+  ]
+}

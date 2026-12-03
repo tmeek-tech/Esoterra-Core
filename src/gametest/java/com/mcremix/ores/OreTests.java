@@ -968,7 +968,7 @@ public class OreTests {
 		for (String gone : List.of("crushing/black_sand_from_basalt", "crushing/black_sand_from_polished_basalt",
 			"crushing/black_sand_from_smooth_basalt", "milling/black_sand_from_basalt",
 			"milling/black_sand_from_polished_basalt", "milling/black_sand_from_smooth_basalt", "splashing/ilmenite_sand"))
-			h.assertTrue(recipes.byKey(McRemix.asResource(gone)).isEmpty(), "mcremix:" + gone + " should be gone");
+			h.assertTrue(recipes.byKey(McRemix.asResource(gone)).isEmpty(), "esoterra_core:" + gone + " should be gone");
 		h.assertFalse(ForgeRegistries.BLOCKS.containsKey(McRemix.asResource("ilmenite_sand")),
 			"the beaches' ilmenite sand should be gone");
 
@@ -1001,7 +1001,7 @@ public class OreTests {
 			new Step("magnetization/black_sand", blackSand, rutile)))
 			h.assertTrue(recipes.byKey(McRemix.asResource(step.id())).map(r -> r.getIngredients().get(0)
 				.test(new ItemStack(step.in())) && outputs(r, level).stream().anyMatch(o -> o.is(step.out())))
-				.orElse(false), "mcremix:" + step.id() + " should turn " + step.in() + " into " + step.out());
+				.orElse(false), "esoterra_core:" + step.id() + " should turn " + step.in() + " into " + step.out());
 		h.succeed();
 	}
 

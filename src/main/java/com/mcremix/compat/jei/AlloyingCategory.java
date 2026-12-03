@@ -24,7 +24,7 @@ public class AlloyingCategory extends AbstractRecipeCategory<AlloyingRecipe> {
 		RecipeType.create(McRemix.ID, "alloying", AlloyingRecipe.class);
 
 	public AlloyingCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.alloying"),
+		super(TYPE, Component.translatable("esoterra_core.jei.alloying"),
 			gui.createDrawableItemStack(new ItemStack(ModBlocks.CRUCIBLE.get())), Page.WIDTH, Page.HEIGHT);
 	}
 

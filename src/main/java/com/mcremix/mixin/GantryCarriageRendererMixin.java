@@ -18,7 +18,7 @@ public abstract class GantryCarriageRendererMixin {
 	@WrapOperation(method = "renderSafe", at = @At(value = "INVOKE",
 		target = "Lnet/createmod/catnip/render/CachedBuffers;partial(Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"
 			+ "Lnet/minecraft/world/level/block/state/BlockState;)Lnet/createmod/catnip/render/SuperByteBuffer;"))
-	private SuperByteBuffer mcremix$woodenCogs(PartialModel part, BlockState state, Operation<SuperByteBuffer> original) {
+	private SuperByteBuffer esoterra_core$woodenCogs(PartialModel part, BlockState state, Operation<SuperByteBuffer> original) {
 		return original.call(ModPartialModels.machinePart(part, state), state);
 	}
 }

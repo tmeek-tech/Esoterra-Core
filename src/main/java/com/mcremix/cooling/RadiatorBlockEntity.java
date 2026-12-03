@@ -105,7 +105,7 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	/** How many times faster than in still air the fans blowing through it make it chill: 1 with none. */
 	public float fans() {
-		return level != null && !level.isClientSide ? ((ThermalBehaviourAccessor) air).mcremix$getCoolingMultiplier()
+		return level != null && !level.isClientSide ? ((ThermalBehaviourAccessor) air).esoterra_core$getCoolingMultiplier()
 			: fans;
 	}
 
@@ -328,7 +328,7 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		List<RadiatorBlockEntity> blocks = panel();
 		Component name = getBlockState().getBlock().getName();
-		tooltip.add(line(blocks.size() > 1 ? Component.translatable("mcremix.goggles.radiator.panel", name, blocks.size())
+		tooltip.add(line(blocks.size() > 1 ? Component.translatable("esoterra_core.goggles.radiator.panel", name, blocks.size())
 			: name));
 		float rate = 0;
 		int blown = 0;
@@ -342,21 +342,21 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			full |= r.job == Job.FULL;
 		}
 		Job shown = rate > 0 ? Job.CHILLING : passing ? Job.PASSING : full ? Job.FULL : Job.IDLE;
-		String key = "mcremix.goggles.radiator." + shown.name().toLowerCase(Locale.ROOT);
+		String key = "esoterra_core.goggles.radiator." + shown.name().toLowerCase(Locale.ROOT);
 		tooltip.add(line((shown == Job.CHILLING ? Component.translatable(key, Math.round(rate * 20))
 			: Component.translatable(key)).withStyle(shown.color)));
 		if (blown == 0)
-			tooltip.add(line(Component.translatable("mcremix.goggles.radiator.still").withStyle(ChatFormatting.DARK_GRAY)));
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.radiator.still").withStyle(ChatFormatting.DARK_GRAY)));
 		else if (blocks.size() == 1)
-			tooltip.add(line(Component.translatable("mcremix.goggles.radiator.fans",
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.radiator.fans",
 				String.format(Locale.ROOT, "%.1f", fans())).withStyle(ChatFormatting.AQUA)));
 		else
-			tooltip.add(line(Component.translatable("mcremix.goggles.radiator.fanned_blocks", blown, blocks.size())
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.radiator.fanned_blocks", blown, blocks.size())
 				.withStyle(ChatFormatting.AQUA)));
 		for (boolean feed : new boolean[] { true, false }) {
 			FluidStack held = total(blocks, feed);
 			if (!held.isEmpty())
-				tooltip.add(line(Component.translatable("mcremix.goggles.coolant", held.getDisplayName(),
+				tooltip.add(line(Component.translatable("esoterra_core.goggles.coolant", held.getDisplayName(),
 					held.getAmount(), CoolantTanks.CAPACITY * blocks.size()).withStyle(ChatFormatting.GRAY)));
 		}
 		return true;

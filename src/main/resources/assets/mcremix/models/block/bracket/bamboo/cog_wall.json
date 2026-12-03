@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/bracket/cog/wall",
-  "textures": {
-    "bracket": "mcremix:block/bamboo_bracket",
-    "plate": "mcremix:block/bamboo_bracket_plate",
-    "particle": "mcremix:block/bamboo_bracket_plate"
-  }
-}

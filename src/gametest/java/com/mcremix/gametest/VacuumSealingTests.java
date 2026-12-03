@@ -100,8 +100,8 @@ public class VacuumSealingTests {
 			h.assertTrue(squeezer.job() == Job.TURN_TO_SEAL && squeezer.pressure() > 0,
 				"turned the squeezing way it should wait to be turned back: " + squeezer.job());
 			String lines = PressurizerTests.goggles(squeezer);
-			h.assertTrue(lines.contains("[mcremix.goggles.pressurizer.turn_to_seal]"), lines);
-			h.assertTrue(PressurizerTests.goggles(sealer).contains("[mcremix.goggles.pressurizer.sealing]"),
+			h.assertTrue(lines.contains("[esoterra_core.goggles.pressurizer.turn_to_seal]"), lines);
+			h.assertTrue(PressurizerTests.goggles(sealer).contains("[esoterra_core.goggles.pressurizer.sealing]"),
 				PressurizerTests.goggles(sealer));
 		});
 		h.runAtTickTime(130, () -> {
@@ -174,7 +174,7 @@ public class VacuumSealingTests {
 		h.runAtTickTime(30, () -> {
 			h.assertTrue(sealer.job() == Job.SEAL_WAITING, "short of an iron sheet it should wait, it is " + sealer.job());
 			String lines = PressurizerTests.goggles(sealer);
-			h.assertTrue(lines.contains("[mcremix.goggles.pressurizer.seal_waiting]"), lines);
+			h.assertTrue(lines.contains("[esoterra_core.goggles.pressurizer.seal_waiting]"), lines);
 			h.assertTrue(side.insertItem(2, AllItems.IRON_SHEET.asStack(), false).isEmpty(),
 				"a funnel should lay in the iron sheet");
 		});
@@ -205,11 +205,11 @@ public class VacuumSealingTests {
 			"hydrogen should go to the gas tank while a hydrogen tube's parts lie in the vessel: " + barretter.sealGas());
 		h.assertTrue(PressurizerTests.pipes(regulator, Direction.NORTH).fill(Chemical.NEON.stack(1), FluidAction.EXECUTE) == 1,
 			"neon should go to the gas tank");
-		h.assertTrue(PressurizerTests.goggles(barretter).contains("[mcremix.goggles.pressurizer.gas]"),
+		h.assertTrue(PressurizerTests.goggles(barretter).contains("[esoterra_core.goggles.pressurizer.gas]"),
 			PressurizerTests.goggles(barretter));
 		h.runAtTickTime(40, () -> {
 			String lines = PressurizerTests.goggles(waiting);
-			h.assertTrue(waiting.job() == Job.SEAL_WAITING && lines.contains("[mcremix.goggles.pressurizer.gas_wanted]"),
+			h.assertTrue(waiting.job() == Job.SEAL_WAITING && lines.contains("[esoterra_core.goggles.pressurizer.gas_wanted]"),
 				"with no gas it should wait, saying how much of which: " + waiting.job() + ", " + lines);
 		});
 		h.runAtTickTime(130, () -> {

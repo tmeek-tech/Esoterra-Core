@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "#": {
-      "tag": "mcremix:wooden_chests"
+      "tag": "esoterra_core:wooden_chests"
     },
     "-": {
       "item": "minecraft:shulker_shell"

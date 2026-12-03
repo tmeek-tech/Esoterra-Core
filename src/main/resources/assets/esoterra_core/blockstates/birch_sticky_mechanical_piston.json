@@ -1,0 +1,160 @@
+{
+  "variants": {
+    "axis_along_first=false,facing=down,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block",
+      "x": 180
+    },
+    "axis_along_first=false,facing=down,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block",
+      "x": 180
+    },
+    "axis_along_first=false,facing=down,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block",
+      "x": 180
+    },
+    "axis_along_first=false,facing=east,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block_rotated",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=east,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block_rotated",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=east,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block_rotated",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=north,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block",
+      "x": 90
+    },
+    "axis_along_first=false,facing=north,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block",
+      "x": 90
+    },
+    "axis_along_first=false,facing=north,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block",
+      "x": 90
+    },
+    "axis_along_first=false,facing=south,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=false,facing=south,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=false,facing=south,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=false,facing=up,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block"
+    },
+    "axis_along_first=false,facing=up,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block"
+    },
+    "axis_along_first=false,facing=up,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block"
+    },
+    "axis_along_first=false,facing=west,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block_rotated",
+      "x": 90,
+      "y": 270
+    },
+    "axis_along_first=false,facing=west,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block_rotated",
+      "x": 90,
+      "y": 270
+    },
+    "axis_along_first=false,facing=west,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block_rotated",
+      "x": 90,
+      "y": 270
+    },
+    "axis_along_first=true,facing=down,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block_rotated",
+      "x": 180
+    },
+    "axis_along_first=true,facing=down,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block_rotated",
+      "x": 180
+    },
+    "axis_along_first=true,facing=down,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block_rotated",
+      "x": 180
+    },
+    "axis_along_first=true,facing=east,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=true,facing=east,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=true,facing=east,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=true,facing=north,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block_rotated",
+      "x": 90
+    },
+    "axis_along_first=true,facing=north,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block_rotated",
+      "x": 90
+    },
+    "axis_along_first=true,facing=north,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block_rotated",
+      "x": 90
+    },
+    "axis_along_first=true,facing=south,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block_rotated",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=true,facing=south,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block_rotated",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=true,facing=south,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block_rotated",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=true,facing=up,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block_rotated"
+    },
+    "axis_along_first=true,facing=up,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block_rotated"
+    },
+    "axis_along_first=true,facing=up,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block_rotated"
+    },
+    "axis_along_first=true,facing=west,state=extended": {
+      "model": "esoterra_core:block/birch_mechanical_piston/extended/block",
+      "x": 90,
+      "y": 270
+    },
+    "axis_along_first=true,facing=west,state=moving": {
+      "model": "esoterra_core:block/birch_mechanical_piston/moving/block",
+      "x": 90,
+      "y": 270
+    },
+    "axis_along_first=true,facing=west,state=retracted": {
+      "model": "esoterra_core:block/birch_mechanical_piston/sticky/block",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

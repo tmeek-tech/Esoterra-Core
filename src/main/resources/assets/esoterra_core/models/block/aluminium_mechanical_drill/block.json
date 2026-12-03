@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/mechanical_drill/block",
+  "textures": {
+    "4": "esoterra_core:block/machine/aluminium/mechanical_drill_top",
+    "10": "esoterra_core:block/machine/aluminium/andesite_casing_very_short",
+    "gearbox_top": "esoterra_core:block/aluminium_casing",
+    "particle": "esoterra_core:block/aluminium_gearbox",
+    "gearbox": "esoterra_core:block/aluminium_gearbox"
+  }
+}

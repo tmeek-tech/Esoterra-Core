@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_press/item",
+  "textures": {
+    "8": "esoterra_core:block/machine/copper/mechanical_press_side",
+    "particle": "esoterra_core:block/machine/copper/mechanical_press_side",
+    "gearbox_top": "esoterra_core:block/copper_casing",
+    "gearbox": "esoterra_core:block/copper_gearbox",
+    "mechanical_press_top": "esoterra_core:block/machine/copper/mechanical_press_top",
+    "mechanical_press_bottom": "esoterra_core:block/machine/copper/mechanical_press_bottom"
+  }
+}

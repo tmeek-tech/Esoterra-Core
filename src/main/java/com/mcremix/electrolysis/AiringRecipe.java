@@ -17,9 +17,9 @@ import net.minecraftforge.fluids.FluidStack;
  * every batch ({@link #inVat}). Foul red mud goes red again and drops its sulfur; indigo melt turns to indigo.
  * <pre>
  * {
- *   "type": "mcremix:airing",
- *   "ingredients": [{ "item": "mcremix:foul_red_mud" }],
- *   "results": [{ "item": "mcremix:red_mud" }, { "item": "mcremix:sulfur" }],
+ *   "type": "esoterra_core:airing",
+ *   "ingredients": [{ "item": "esoterra_core:foul_red_mud" }],
+ *   "results": [{ "item": "esoterra_core:red_mud" }, { "item": "esoterra_core:sulfur" }],
  *   "processingTime": 400      // ticks a batch takes in the air
  * }
  * </pre>

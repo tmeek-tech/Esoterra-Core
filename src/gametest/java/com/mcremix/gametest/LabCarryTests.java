@@ -300,7 +300,7 @@ public class LabCarryTests {
 			h.assertTrue(held.getFluid().isSame(Chemical.METHANOL.fluid()) && held.getAmount() == 300,
 				"the other should hold the whole 300 mB cut of methanol, holds " + held.getAmount());
 			h.assertTrue(cut.getMaxStackSize() == 1, "a flask holding something should not stack");
-			h.assertTrue(GlassLabTests.says(cut.getHoverName(), "item.mcremix.flask.filled"),
+			h.assertTrue(GlassLabTests.says(cut.getHoverName(), "item.esoterra_core.flask.filled"),
 				"a flask holding something should be named for it, is " + cut.getHoverName().getString());
 			Formulas.Index formulas = Formulas.Index.of(FormulaTests.formulas().values());
 			h.assertTrue(formulas.of(cut) != null && formulas.of(cut) == formulas.of(Chemical.METHANOL.fluid())

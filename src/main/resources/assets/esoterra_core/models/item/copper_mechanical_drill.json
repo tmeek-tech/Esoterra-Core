@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/mechanical_drill/item",
+  "textures": {
+    "8": "esoterra_core:block/machine/copper/mechanical_drill_top",
+    "10": "esoterra_core:block/machine/copper/andesite_casing_very_short",
+    "gearbox": "esoterra_core:block/copper_gearbox"
+  }
+}

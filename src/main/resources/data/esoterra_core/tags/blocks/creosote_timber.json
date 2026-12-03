@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:creosote_log",
+    "esoterra_core:creosote_planks",
+    "esoterra_core:creosote_stairs",
+    "esoterra_core:creosote_slab",
+    "esoterra_core:creosote_fence",
+    "esoterra_core:creosote_fence_gate",
+    "esoterra_core:creosote_post"
+  ]
+}

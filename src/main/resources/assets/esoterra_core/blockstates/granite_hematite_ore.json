@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "esoterra_core:block/granite_hematite_ore"
+      },
+      {
+        "model": "esoterra_core:block/granite_hematite_ore_1"
+      },
+      {
+        "model": "esoterra_core:block/granite_hematite_ore_2"
+      },
+      {
+        "model": "esoterra_core:block/granite_hematite_ore_3"
+      }
+    ]
+  }
+}

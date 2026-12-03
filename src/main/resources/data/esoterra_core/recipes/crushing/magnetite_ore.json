@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:ores/magnetite"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "esoterra_core:magnetite"
+    },
+    {
+      "item": "esoterra_core:magnetite",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    }
+  ]
+}

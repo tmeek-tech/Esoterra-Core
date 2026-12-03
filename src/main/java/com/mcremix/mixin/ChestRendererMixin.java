@@ -24,7 +24,7 @@ public abstract class ChestRendererMixin {
 	private boolean xmasTextures;
 
 	@Inject(method = "getMaterial", at = @At("HEAD"), cancellable = true, remap = false)
-	private void mcremix$woodChests(BlockEntity blockEntity, ChestType type, CallbackInfoReturnable<Material> cir) {
+	private void esoterra_core$woodChests(BlockEntity blockEntity, ChestType type, CallbackInfoReturnable<Material> cir) {
 		if (!xmasTextures && blockEntity.getBlockState().getBlock() instanceof WoodenChest chest)
 			cir.setReturnValue(WoodChestMaterials.of(chest, type));
 	}

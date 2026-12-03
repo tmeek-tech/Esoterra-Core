@@ -1,0 +1,43 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    [
+      {
+        "type": "forge:partial_nbt",
+        "item": "create:fluid_pipe",
+        "nbt": {
+          "BlockStateTag": {
+            "patina": "exposed"
+          }
+        }
+      },
+      {
+        "type": "forge:partial_nbt",
+        "item": "create:fluid_pipe",
+        "nbt": {
+          "BlockStateTag": {
+            "patina": "weathered"
+          }
+        }
+      },
+      {
+        "type": "forge:partial_nbt",
+        "item": "create:fluid_pipe",
+        "nbt": {
+          "BlockStateTag": {
+            "patina": "oxidized"
+          }
+        }
+      }
+    ],
+    {
+      "fluidTag": "esoterra_core:vinegar",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "create:fluid_pipe"
+    }
+  ]
+}

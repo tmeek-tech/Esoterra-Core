@@ -8,10 +8,10 @@
   "processingTime": 250,
   "results": [
     {
-      "item": "mcremix:chalcopyrite"
+      "item": "esoterra_core:chalcopyrite"
     },
     {
-      "item": "mcremix:chalcopyrite",
+      "item": "esoterra_core:chalcopyrite",
       "chance": 0.75
     },
     {

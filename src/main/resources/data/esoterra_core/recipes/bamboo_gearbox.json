@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CBC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "esoterra_core:bamboo_shaft"
+    },
+    "B": [
+      {
+        "item": "minecraft:stripped_bamboo_block"
+      }
+    ]
+  },
+  "result": {
+    "item": "esoterra_core:bamboo_gearbox"
+  }
+}

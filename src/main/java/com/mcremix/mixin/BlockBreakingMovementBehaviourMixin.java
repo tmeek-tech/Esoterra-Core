@@ -26,19 +26,19 @@ public abstract class BlockBreakingMovementBehaviourMixin {
 		+ "Lnet/minecraft/world/level/block/state/BlockState;)Z";
 
 	@Redirect(method = "visitNewPosition", at = @At(value = "INVOKE", target = CAN_BREAK))
-	private boolean mcremix$fittedOnVisit(BlockBreakingMovementBehaviour self, Level world, BlockPos pos,
+	private boolean esoterra_core$fittedOnVisit(BlockBreakingMovementBehaviour self, Level world, BlockPos pos,
 		BlockState state, MovementContext context, BlockPos visited) {
 		return Fittings.canBreak(self, world, pos, state, context);
 	}
 
 	@Redirect(method = "tickBreaker", at = @At(value = "INVOKE", target = CAN_BREAK))
-	private boolean mcremix$fittedWhileBreaking(BlockBreakingMovementBehaviour self, Level world, BlockPos pos,
+	private boolean esoterra_core$fittedWhileBreaking(BlockBreakingMovementBehaviour self, Level world, BlockPos pos,
 		BlockState state, MovementContext context) {
 		return Fittings.canBreak(self, world, pos, state, context);
 	}
 
 	@Inject(method = "getBlockBreakingSpeed", at = @At("RETURN"), cancellable = true)
-	private void mcremix$fittedSpeed(MovementContext context, CallbackInfoReturnable<Float> cir) {
+	private void esoterra_core$fittedSpeed(MovementContext context, CallbackInfoReturnable<Float> cir) {
 		float speed = Fittings.speed((BlockBreakingMovementBehaviour) (Object) this, context);
 		if (speed != 1)
 			cir.setReturnValue(cir.getReturnValueF() * speed);

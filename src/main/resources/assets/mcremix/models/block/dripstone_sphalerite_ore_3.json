@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "mcremix:block/ore/dripstone_sphalerite_ore_3"
-  }
-}

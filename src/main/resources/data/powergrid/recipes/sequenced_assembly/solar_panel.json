@@ -10,15 +10,15 @@
       "chance": 100.0
     },
     {
-      "item": "mcremix:silicon_wafer",
+      "item": "esoterra_core:silicon_wafer",
       "chance": 3.0
     },
     {
-      "item": "mcremix:aluminium_sheet",
+      "item": "esoterra_core:aluminium_sheet",
       "chance": 3.0
     },
     {
-      "item": "mcremix:polyethylene_pellets",
+      "item": "esoterra_core:polyethylene_pellets",
       "chance": 3.0
     }
   ],
@@ -30,7 +30,7 @@
           "item": "powergrid:incomplete_solar_panel"
         },
         {
-          "item": "mcremix:polyethylene_pellets"
+          "item": "esoterra_core:polyethylene_pellets"
         }
       ],
       "results": [
@@ -46,7 +46,7 @@
           "item": "powergrid:incomplete_solar_panel"
         },
         {
-          "item": "mcremix:silicon_wafer"
+          "item": "esoterra_core:silicon_wafer"
         }
       ],
       "results": [

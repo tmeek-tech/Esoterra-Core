@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/millstone/block",
-  "textures": {
-    "0": "mcremix:block/rusted_iron_gearbox",
-    "5": "mcremix:block/machine/rusted_iron/millstone",
-    "particle": "mcremix:block/rusted_iron_casing"
-  }
-}

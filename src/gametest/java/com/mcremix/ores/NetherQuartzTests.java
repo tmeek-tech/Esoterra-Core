@@ -78,7 +78,7 @@ public class NetherQuartzTests {
 	public static void crimsiteNetherQuartzOreIsTheNethersQuartzOre(GameTestHelper h) {
 		Block ore = ModOres.ore(Mineral.NETHER_QUARTZ, Host.CRIMSITE);
 		h.assertTrue(ore != null && ForgeRegistries.BLOCKS.getKey(ore).equals(McRemix.asResource(
-			"crimsite_nether_quartz_ore")), "nether quartz in crimsite should be mcremix:crimsite_nether_quartz_ore, is " + ore);
+			"crimsite_nether_quartz_ore")), "nether quartz in crimsite should be esoterra_core:crimsite_nether_quartz_ore, is " + ore);
 		h.assertTrue(Mineral.NETHER_QUARTZ.hosts.equals(List.of(Host.CRIMSITE)), "nether quartz should sit in crimsite "
 			+ "alone, sits in " + Mineral.NETHER_QUARTZ.hosts);
 		h.assertTrue(Rocks.ore(Mineral.NETHER_QUARTZ, crimsite().defaultBlockState()) == ore.defaultBlockState(),

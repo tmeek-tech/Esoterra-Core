@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "C",
+    "I"
+  ],
+  "key": {
+    "S": {
+      "item": "create:cogwheel"
+    },
+    "I": {
+      "item": "create:whisk"
+    },
+    "C": {
+      "item": "esoterra_core:aluminium_casing"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:aluminium_mechanical_mixer"
+  }
+}

@@ -141,18 +141,18 @@ public class SparkPlugBlockEntity extends ElectricBlockEntity implements IHaveGo
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-		tooltip.add(line(Component.translatable("block.mcremix.spark_plug")));
-		tooltip.add(line(Component.translatable("mcremix.goggles.spark_plug.volts", Math.round(volts))
+		tooltip.add(line(Component.translatable("block.esoterra_core.spark_plug")));
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.spark_plug.volts", Math.round(volts))
 			.withStyle(ChatFormatting.GRAY)));
 		if (sparking)
-			tooltip.add(line(Component.translatable("mcremix.goggles.spark_plug.sparking",
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.spark_plug.sparking",
 				String.format("%.1f", amps * 1000)).withStyle(ChatFormatting.GOLD)));
 		else
-			tooltip.add(line(Component.translatable("mcremix.goggles.spark_plug.too_low", Math.round(SPARK_VOLTS))
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.spark_plug.too_low", Math.round(SPARK_VOLTS))
 				.withStyle(ChatFormatting.DARK_GRAY)));
 		KilnBlockEntity furnace = furnace();
 		String state = furnace == null ? "none" : furnace.isLit() ? "lit" : "out";
-		tooltip.add(line(Component.translatable("mcremix.goggles.spark_plug.furnace." + state)
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.spark_plug.furnace." + state)
 			.withStyle(ChatFormatting.GRAY)));
 		return true;
 	}

@@ -1,0 +1,21 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "searing",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:ethylene_dichloride",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:vinyl_chloride",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:hydrogen_chloride",
+      "amount": 250
+    }
+  ]
+}

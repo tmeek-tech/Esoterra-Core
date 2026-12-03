@@ -1,0 +1,25 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "tag": "forge:plates/iron"
+    },
+    {
+      "tag": "forge:wires/iron"
+    },
+    {
+      "item": "esoterra_core:quicklime"
+    }
+  ],
+  "results": [
+    {
+      "item": "powergrid:triode"
+    }
+  ],
+  "min_speed": 256,
+  "heat": "hot",
+  "processingTime": 100
+}

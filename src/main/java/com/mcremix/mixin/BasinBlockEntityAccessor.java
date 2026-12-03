@@ -10,5 +10,5 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 public interface BasinBlockEntityAccessor {
 	/** How hot the basin is kept from below, the Furnace included ({@link BasinBlockEntityMixin}). */
 	@Invoker("getHeatLevel")
-	HeatLevel mcremix$getHeatLevel();
+	HeatLevel esoterra_core$getHeatLevel();
 }

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "PTP",
+    " C "
+  ],
+  "key": {
+    "S": {
+      "item": "esoterra_core:titanium_shaft"
+    },
+    "P": {
+      "tag": "forge:plates/titanium"
+    },
+    "T": {
+      "item": "esoterra_core:steel_fluid_tank"
+    },
+    "C": {
+      "item": "esoterra_core:titanium_casing"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:titanium_pressurizer"
+  }
+}

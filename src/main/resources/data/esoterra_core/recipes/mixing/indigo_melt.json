@@ -1,0 +1,61 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:phenylglycine"
+    },
+    {
+      "item": "esoterra_core:sodamide"
+    },
+    {
+      "item": "esoterra_core:sodamide"
+    },
+    {
+      "item": "esoterra_core:sodamide"
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 750
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:indigo_melt",
+      "amount": 750
+    }
+  ],
+  "heatRequirement": "heated"
+}

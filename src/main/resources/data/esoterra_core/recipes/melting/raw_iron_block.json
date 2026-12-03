@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:storage_blocks/raw_iron"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_iron",
+    "amount": 810
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "esoterra_core:block/coil_winder/frame",
+  "textures": {
+    "casing": "esoterra_core:block/exposed_iron_casing",
+    "axis": "esoterra_core:block/exposed_iron_axis",
+    "particle": "esoterra_core:block/exposed_iron_casing"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "esoterra_core:block/radiator",
+  "textures": {
+    "panel": "esoterra_core:block/radiator_panel_oxidized",
+    "tube": "esoterra_core:block/radiator_tube_oxidized"
+  }
+}

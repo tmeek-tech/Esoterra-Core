@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the FTB Quests book the mod ships into src/main/resources/mcremix_questbook/ (0.39.0).
+"""Writes the FTB Quests book the mod ships into src/main/resources/esoterra_core_questbook/ (0.39.0).
 
 Taran's ask (2026-11-18): a quest book that walks through the progression but leaves the solutions to the
 player. Taran's cards: the book ships inside the jar (com.mcremix.compat.QuestBook copies it into
@@ -29,7 +29,7 @@ import hashlib
 import os
 import sys
 
-OUT = os.path.join('src', 'main', 'resources', 'mcremix_questbook')
+OUT = os.path.join('src', 'main', 'resources', 'esoterra_core_questbook')
 SPACING = 1.75  # grid units between neighbouring quests
 
 HEAT = {
@@ -42,6 +42,7 @@ HEAT = {
 
 
 def make_id(*parts):
+	# salted with the mod's id before 0.95.0, mcremix, so quest ids (and the progress saved against them) stay put
 	h = int(hashlib.sha1(':'.join(('mcremix',) + parts).encode()).hexdigest()[:16], 16) & 0x7FFFFFFFFFFFFFFF
 	return '%016X' % (h or 1)
 
@@ -121,8 +122,8 @@ MILESTONE = dict(shape='hexagon', size=1.5)
 
 # ---------------------------------------------------------------- 1. The Hearth
 # fire, the heat scale, and since 0.94.0 the crucible and pouring (Molten Metal's first half) and brass
-c = Chapter('hearth', 'The Hearth', 'Everything starts with fire', 'mcremix:kiln')
-c.q('welcome', 0, 0, 'Welcome to the Remix', 'How this book works', [
+c = Chapter('hearth', 'The Hearth', 'Everything starts with fire', 'esoterra_core:kiln')
+c.q('welcome', 0, 0, 'Welcome to Esoterra', 'How this book works', [
 	"This book runs from your first fire to the moon. Each quest says what to make and why it works, never how to "
 	"build it. That part's yours.",
 	"JEI has every recipe and the heat, speed or charge it needs. Ponder has the details: hover over an item and hold "
@@ -136,7 +137,7 @@ c.q('flint', 1, 0, 'Flint Tools', 'Wood and stone are out', [
 	"Flint is quick but brittle, so pack spares. Later, a Millstone turns gravel into flint every time.",
 	"Ötzi the Iceman carried a flint dagger too, 5,300 years ago.",
 	"@Ponder: flint.",
-], [item('mcremix:flint_pickaxe')], deps=['welcome'])
+], [item('esoterra_core:flint_pickaxe')], deps=['welcome'])
 c.q('ores', 1, 1, 'Real Ores', 'A few big bodies, not specks everywhere', [
 	"Iron, copper, zinc, tin, lead, gold, coal, lapis and diamonds come from real minerals now, in a few big ore "
 	"bodies that take on the rock they run through. Coal lies in flat seams, lapis in lenses of white marble, "
@@ -145,7 +146,7 @@ c.q('ores', 1, 1, 'Real Ores', 'A few big bodies, not specks everywhere', [
 	"which kept the Vikings in iron, and tin pebbles under some rivers. Gold quartz and diamonds want an iron "
 	"pickaxe.",
 	"@Each mineral's tooltip says where it's found.",
-], [check()], deps=['flint'], icon='mcremix:hematite')
+], [check()], deps=['flint'], icon='esoterra_core:hematite')
 c.q('campfire', 2, -1, 'Food Goes on the Fire', "Vanilla's furnaces have gone cold", [
 	"Vanilla's furnace, smoker and blast furnace have gone cold: no menus, no smelting.",
 	"Cook on a campfire. It goes down unlit, so hold use on it with a stick and rub until it catches. Later, an "
@@ -155,13 +156,13 @@ c.q('furnace', 2, 0, 'The Furnace', 'No menu, and a cut-open front', [
 	"The furnace recipe now makes the Furnace, and it has no menu. Click things to fire into the upper chamber and "
 	"fuel into the firebox. Hoppers and funnels work it too. It won't take food.",
 	"@Ponder: the Furnace.",
-], [item('mcremix:kiln')], deps=['flint'])
+], [item('esoterra_core:kiln')], deps=['flint'])
 c.q('light', 3, 1, 'Light It', 'Fuel waits for a flame', [
 	"Fuel doesn't light itself. Rub a stick on it, holding use, until it catches; flint and steel does it in one "
 	"strike, once you have iron.",
 	"Once lit, it burns all its fuel, work or no work, so load it when you mean it. A shovel puts it out and keeps "
 	"the fuel. Heat from the block underneath needs no lighting.",
-], [look('mcremix:kiln[lit=true]', 'Look at a lit Furnace', 'minecraft:flint_and_steel')], deps=['furnace'])
+], [look('esoterra_core:kiln[lit=true]', 'Look at a lit Furnace', 'minecraft:flint_and_steel')], deps=['furnace'])
 c.q('charcoal', 3, 0, 'Warm: Charcoal', 'One scale for every fire', [
 	"Every fire sits on one scale: {Warm}, {Hot}, {Searing}, {Blazing}. Each recipe has a minimum, and every level "
 	"above it halves the time.",
@@ -183,7 +184,7 @@ c.q('crucible', 4, 1, 'The Crucible', 'Melting by the heat below', [
 	"Ores melt too, some hotter than their metal, and metals that meet inside alloy. Old tools melt for half the "
 	"metal that went into them.",
 	"@JEI: the Melting and Alloying tabs. Ponder: the crucible.",
-], [item('mcremix:crucible')], deps=['hot'])
+], [item('esoterra_core:crucible')], deps=['hot'])
 c.q('pour', 5, 1, 'Pouring', 'Tip it with a crank', [
 	"Turn a crucible's shaft and it tips, pouring onto whatever's in front. A hand crank of stone does it, no iron "
 	"needed.",
@@ -196,25 +197,25 @@ c.q('tin_lead', 5, 2, 'Tin and Lead', 'Soft metals from heavy ores', [
 	"litharge melts {Hot} into lead.",
 	"Neither does much alone: tin hardens copper into bronze, and with lead makes solder. Lead is Pb, for the Latin "
 	"plumbum: Roman plumbers worked in lead.",
-], [item('mcremix:tin_ingot'), item('mcremix:lead_ingot')], deps=['pour'])
+], [item('esoterra_core:tin_ingot'), item('esoterra_core:lead_ingot')], deps=['pour'])
 c.q('bronze', 6, 2, 'Bronze', 'The first alloy, before iron', [
 	"Three copper to one tin, packed in clay as a bronze mix and fired {Hot}, come out as four bronze ingots. The "
 	"crucible alloys them too.",
 	"Bronze tools last three times as long as flint, and there's a sword. Gold quartz and diamonds still want iron.",
 	"Tin is scarce, so Bronze Age traders carried it thousands of kilometres.",
-], [item('mcremix:bronze_pickaxe')], deps=['tin_lead'], icon='mcremix:bronze_ingot')
+], [item('esoterra_core:bronze_pickaxe')], deps=['tin_lead'], icon='esoterra_core:bronze_ingot')
 c.q('coke', 5, 0, 'Coal Coke', 'Coal baked hotter', [
 	"Fire coal at {Hot} and it cokes into Coal Coke, which burns {Searing} and lasts twice as long.",
 	"Coking also leaves coal tar in a tank inside the Furnace. Past a bucket it burns off at the chimney, so ignore "
 	"it for now. Later, that black goo is one of the most useful things you make.",
 	"Abraham Darby first smelted iron with coke in 1709, and ironworks no longer had to eat forests for charcoal.",
-], [item('mcremix:coal_coke')], deps=['hot'])
+], [item('esoterra_core:coal_coke')], deps=['hot'])
 c.q('searing', 6, 0, 'Searing', 'The heat iron needs', [
 	"Get a Furnace to {Searing}: Coal Coke or blaze rods in the firebox, or soul fire, a soul campfire or a fed "
 	"Blaze Burner underneath.",
 	"{Searing} is where copper, iron, steel and brass begin. Goggles show a Furnace's exact heat, its fuel and what "
 	"each slot is waiting for, and a comparator reads its heat.",
-], [look('mcremix:kiln[heat=3]', 'Look at a Searing Furnace', 'mcremix:coal_coke')], deps=['coke'], **MILESTONE)
+], [look('esoterra_core:kiln[heat=3]', 'Look at a Searing Furnace', 'esoterra_core:coal_coke')], deps=['coke'], **MILESTONE)
 c.q('brass', 6, 1, 'Brass', 'Copper and zinc, melted together', [
 	"Melt copper and zinc in one crucible at {Searing} and pour brass. Zinc comes from sphalerite: roast it {Hot} "
 	"into zinc calcine, which melts {Searing}.",
@@ -247,7 +248,7 @@ c.q('wood', 2, 0, 'Wood Is the Fuse', 'The cheapest parts give way first', [
 	"shafts carry less load than anything else.",
 	"So put a wooden shaft between an engine and a risky machine. When the machine gets greedy, the wood snaps "
 	"first. Real machines do the same with shear pins.",
-], [look_tag('#mcremix:wooden_shafts', 'Look at a wooden shaft', 'mcremix:oak_shaft')], deps=['hearth:flint'],
+], [look_tag('#esoterra_core:wooden_shafts', 'Look at a wooden shaft', 'esoterra_core:oak_shaft')], deps=['hearth:flint'],
 	optional=True)
 c.q('alloy', 3, 0, 'Andesite Alloy', "Create's own tier, steady and slow", [
 	"Create's own shafts, cogs, gearboxes and machines are the andesite tier. They never weather and their shafts "
@@ -258,19 +259,19 @@ c.q('copper', 4, 0, 'Copper Parts', 'Full speed, light duty', [
 	"Copper supports spin to 256 RPM, twice andesite, but copper shafts and cogs only carry light loads. It's your "
 	"early road to full speed.",
 	"Copper gearboxes, clutches, gearshifts and chain drives are built on Create's copper casing.",
-], [item('mcremix:copper_shaft')], deps=['hearth:pour'])
+], [item('esoterra_core:copper_shaft')], deps=['hearth:pour'])
 c.q('iron_parts', 5, 0, 'Iron Parts', 'Full speed, any load', [
 	"Iron supports spin to 256 RPM like copper's, but iron shafts and cogs take any load. The price: iron supports "
 	"are a little heavier to turn.",
 	"Iron Casing, made from iron sheet, is the base for iron gearboxes, clutches, gearshifts, chain drives and "
 	"machines.",
-], [item('mcremix:iron_casing')], deps=['bloom_iron:press'])
+], [item('esoterra_core:iron_casing')], deps=['bloom_iron:press'])
 c.q('steel_parts', 6, 0, '512 RPM', 'Fast, unbreakable and heavy', [
 	"Steel supports spin to 512 RPM, and steel shafts and cogs take any load. The price: steel supports are the "
 	"heaviest to turn.",
 	"Machines draw stress per RPM, so at 512 one works twice as fast for twice the stress. Spend speed where it pays.",
 	"@Ponder: steel casing.",
-], [item('mcremix:steel_shaft')], deps=['steel:steel_casing'])
+], [item('esoterra_core:steel_shaft')], deps=['steel:steel_casing'])
 c.q('goggles', 1.5, 1, "Engineer's Goggles", 'See what a block is doing', [
 	"Goggles show what a placed block is up to: each part's material, what holds it and its limits, a Furnace's "
 	"heat and fuel, what a machine is waiting for.",
@@ -300,7 +301,7 @@ c.q('bellows', 0, 2, 'The Bellows', 'One level hotter', [
 	"{Searing}. A fanned campfire under a Furnace makes it {Hot} for free.",
 	"Egyptian tomb paintings show smiths working bellows 3,500 years ago.",
 	"@Ponder: the Bellows.",
-], [item('mcremix:bellows')], deps=['hearth:searing'])
+], [item('esoterra_core:bellows')], deps=['hearth:searing'])
 c.q('boiler', 1, 2, 'Steam from Fire', 'A Furnace under a boiler', [
 	"A Furnace heats a boiler or basin on top by the fuel burning inside. {Searing} boils it like a fed Blaze "
 	"Burner; {Warm} or {Hot} only keeps it simmering. Heat from under the Furnace passes up as it is.",
@@ -322,37 +323,37 @@ c.q('friction', 3, 2, 'Friction Heat', 'Aluminium warms as it turns', [
 	"A heat sink bolted on carries it to about 384 RPM, and a fan through the fins all the way to 512. Titanium "
 	"heats three times as much.",
 	"@Ponder: a heat sink, or any aluminium casing.",
-], [item('mcremix:aluminium_gearbox')], deps=['steel_furnace:al_casing'])
+], [item('esoterra_core:aluminium_gearbox')], deps=['steel_furnace:al_casing'])
 c.q('water_cooler', 4, 2, 'The Water Cooler', 'Water takes the heat away', [
 	"A water cooler bolts on like a heat sink and carries the heat off in water, faster than anything else. Pump the "
 	"warm water away or it stops. It cools Power Grid devices too.",
 	"Water drawn anywhere it snows is cold water, and cools twice as well.",
 	"@Ponder: the water cooler.",
-], [item('mcremix:water_cooler')], deps=['steel_furnace:al_casing'])
+], [item('esoterra_core:water_cooler')], deps=['steel_furnace:al_casing'])
 c.q('radiator', 5, 2, 'Radiators', 'Chill it and send it round', [
 	"Radiators side by side join into a panel that chills warm water into cold water and hot coolant back into "
 	"coolant, faster with fans blowing through it.",
 	"Close the loop: warm water out of the cooler, cold water back in.",
 	"@Ponder: the radiator.",
-], [item('mcremix:radiator')], deps=['steel_furnace:al_casing'])
+], [item('esoterra_core:radiator')], deps=['steel_furnace:al_casing'])
 c.q('coolant', 6, 2, 'Coolant', 'Three times water', [
 	"Ethylene dichloride and caustic soda mixed over heat give ethylene glycol, and glycol with water is coolant. In "
 	"a water cooler it takes heat three times as fast as water.",
 	"It never wears out, so build the loop once. It's the same glycol that keeps car engines from freezing.",
-], [item('mcremix:coolant_bucket')], deps=['steel_furnace:pvc'])
+], [item('esoterra_core:coolant_bucket')], deps=['steel_furnace:pvc'])
 
 # ---------------------------------------------------------------- 3. Bloom Iron
-c = Chapter('bloom_iron', 'Bloom Iron', 'Iron is struck, not smelted', 'mcremix:iron_bloom')
+c = Chapter('bloom_iron', 'Bloom Iron', 'Iron is struck, not smelted', 'esoterra_core:iron_bloom')
 c.q('bloom', 0, 0, "Iron Ore Won't Smelt", 'Fire it into a bloom', [
 	"Iron ore no longer smelts into ingots. Fire bog iron, hematite or magnetite at {Searing} for a glowing Iron "
 	"Bloom: spongy iron full of slag that has to be beaten out.",
 	"Bloomeries made iron this way for thousands of years before the blast furnace.",
 	"@Ponder: the iron bloom. JEI: the Furnace and Striking Blooms tabs.",
-], [item('mcremix:iron_bloom')], deps=['hearth:searing'])
+], [item('esoterra_core:iron_bloom')], deps=['hearth:searing'])
 c.q('stone_anvil', 1, 0, 'A Stone Anvil', 'Strike before you have iron', [
 	"Your first blooms meet a Stone Anvil: four strikes a bloom. It cracks as you work and crumbles after about "
 	"fifteen. No menu, no repairs: it's a rock you hit things on.",
-], [item('mcremix:stone_anvil')], deps=['bloom'])
+], [item('esoterra_core:stone_anvil')], deps=['bloom'])
 c.q('iron', 2, 0, 'Iron', 'An ingot, and sometimes slag', [
 	"Each bloom gives an ingot, and half the time a lump of slag. An iron anvil lasts about a hundred blooms, and a "
 	"Mechanical Press takes the hammer out of your hands for good.",
@@ -362,7 +363,7 @@ c.q('slag', 3, -1, 'Slag', 'Waste worth keeping', [
 	"Don't bin it. Slag fertilises like bone meal, and washing it with an Encased Fan gives back iron nuggets and "
 	"gravel. Later, a Power Grid electromagnet pulls more iron out of it.",
 	"Steelworks really did sell their slag as fertiliser.",
-], [item('mcremix:slag')], deps=['iron'], optional=True)
+], [item('esoterra_core:slag')], deps=['iron'], optional=True)
 c.q('press', 3, 0, 'The Mechanical Press', 'Strikes, presses and beats', [
 	"The press costs a block of iron. It strikes blooms, presses ingots into sheets, and later it's the only thing "
 	"that beats blister steel into steel.",
@@ -372,34 +373,34 @@ c.q('molds', 4, 0, 'Sand Molds', 'Tip it into sand', [
 	"depot or belt: a full mold sets in two seconds and the casting breaks out clean.",
 	"A crucible pours into a tank, a basin or another crucible too.",
 	"@JEI: the Casting tab. Ponder: the crucible.",
-], [item('mcremix:sand_ingot_mold')], deps=['press', 'hearth:pour'])
+], [item('esoterra_core:sand_ingot_mold')], deps=['press', 'hearth:pour'])
 c.q('big', 5, 0, 'The Big Crucible', 'Twenty-seven as one', [
 	"Twenty-seven crucibles in a 3x3x3 cube join into one big crucible. Heat all nine columns and it melts and pours "
 	"nine times as fast. Tipping it takes real muscle.",
-], [look('mcremix:crucible[formed=true]', 'Look at a big crucible', 'mcremix:crucible')], deps=['molds'],
+], [look('esoterra_core:crucible[formed=true]', 'Look at a big crucible', 'esoterra_core:crucible')], deps=['molds'],
 	optional=True)
 
 # ---------------------------------------------------------------- 4. Steel
-c = Chapter('steel', 'Steel', 'Iron that soaked up carbon', 'mcremix:steel_ingot')
+c = Chapter('steel', 'Steel', 'Iron that soaked up carbon', 'esoterra_core:steel_ingot')
 c.q('pack', 0, 0, 'A Cementation Pack', 'Iron sealed in coke', [
 	"Make steel the way cementation furnaces did: iron packed in coke and sealed in, to soak up the carbon. Real "
 	"ones baked their bars for a week or more.",
-], [item('mcremix:cementation_pack')], deps=['bloom_iron:iron', 'hearth:coke'])
+], [item('esoterra_core:cementation_pack')], deps=['bloom_iron:iron', 'hearth:coke'])
 c.q('blister', 1, 0, 'Blister Steel', 'The slowest firing there is', [
 	"Fire a pack at {Searing}, from any heat source, and it comes out as Blister Steel. It's the slowest firing "
 	"there is, so start it and go do something else.",
 	"Blister steel is brittle, its skin bubbled with blisters, and crafts into nothing.",
 	"@Ponder: the cementation pack.",
-], [item('mcremix:blister_steel')], deps=['pack'])
+], [item('esoterra_core:blister_steel')], deps=['pack'])
 c.q('steel', 2, 0, 'Steel', 'Beaten under a press', [
 	"Only a Mechanical Press beats blister steel into steel ingots, and presses those into sheets.",
 	"Much later, a crucible over {Blazing} heat alloys iron and coke straight into molten steel, four times as fast. "
 	"Benjamin Huntsman, a clockmaker after better springs, made crucible steel in the 1740s.",
-], [item('mcremix:steel_ingot')], deps=['blister', 'bloom_iron:press'], **MILESTONE)
+], [item('esoterra_core:steel_ingot')], deps=['blister', 'bloom_iron:press'], **MILESTONE)
 c.q('steel_casing', 3, 0, 'Steel Casing', 'The casing for 512 RPM', [
 	"Steel Casing, made from steel sheet, is the base for steel gearboxes, clutches, gearshifts, chain drives and "
 	"machines. Used on a Furnace, it makes a Steel Furnace.",
-], [item('mcremix:steel_casing')], deps=['steel'])
+], [item('esoterra_core:steel_casing')], deps=['steel'])
 # the blast furnace (0.53.0): the bulk route, once steel plates come easily
 c.q('blast_furnace', 2, 1, 'The Blast Furnace', 'Iron by the bucket', [
 	"Blister steel won't keep a steelworks going. A blast furnace smelts ore into molten pig iron for as long as you "
@@ -407,117 +408,117 @@ c.q('blast_furnace', 2, 1, 'The Blast Furnace', 'Iron by the bucket', [
 	"Build it a section at a time: hearth, bosh, stack rings and top. Charge ore, coke and flux at the top, blow air "
 	"into the bosh with an Encased Fan, and light it.",
 	"@Ponder: the blast furnace's hearth.",
-], [look('mcremix:blast_furnace_hearth[lit=true]', 'Look at a lit Blast Furnace', 'mcremix:blast_furnace_hearth')],
+], [look('esoterra_core:blast_furnace_hearth[lit=true]', 'Look at a lit Blast Furnace', 'esoterra_core:blast_furnace_hearth')],
 	deps=['steel', 'hearth:crucible'])
 c.q('pig_iron', 3, 1, 'Pig Iron', 'Tap the hearth', [
 	"Pig iron runs from the taphole into whatever stands under the runner: Sand Molds, a crucible or a converter. "
 	"It's iron full of carbon, brittle and good for nothing yet.",
 	"It's named for the old sand beds, where ingots branching off a main runner looked like piglets feeding from a "
 	"sow.",
-], [item('mcremix:pig_iron')], deps=['blast_furnace'])
+], [item('esoterra_core:pig_iron')], deps=['blast_furnace'])
 c.q('hot_blast', 2, 2, 'Hot Blast', 'Twice the iron on the same coke', [
 	"A Hot Blast Stove burns the furnace's own top gas to heat its bricks, then blows air through them. Piped into "
 	"the bosh, hot blast smelts twice as fast on the same coke. It's {Searing}, so steel pipes only.",
 	"Real blast furnaces still stand beside stoves like these, patented by Edward Cowper in 1857.",
 	"@Ponder: the hot blast stove.",
-], [look('mcremix:hot_blast_stove[lit=true]', 'Look at a lit Hot Blast Stove', 'mcremix:hot_blast_stove')],
+], [look('esoterra_core:hot_blast_stove[lit=true]', 'Look at a lit Hot Blast Stove', 'esoterra_core:hot_blast_stove')],
 	deps=['blast_furnace'])
 c.q('bessemer', 4, 1, 'The Bessemer Converter', 'Blow the carbon out', [
 	"Fill a converter with molten pig iron and blow air through it. The carbon burns out, and that burning keeps the "
 	"metal molten, so it needs no fire. Tip it to pour steel. Oxygen piped in blows five times as fast.",
 	"Henry Bessemer patented it in 1856, and steel stopped being a luxury.",
 	"@Ponder: the Bessemer converter.",
-], [item('mcremix:bessemer_converter')], deps=['pig_iron'])
+], [item('esoterra_core:bessemer_converter')], deps=['pig_iron'])
 
 # ---------------------------------------------------------------- 5. Tar, Spirit and Glass
-c = Chapter('glass_lab', 'Tar, Spirit and Glass', 'The first chemistry, a bucket at a time', 'mcremix:round_flask')
+c = Chapter('glass_lab', 'Tar, Spirit and Glass', 'The first chemistry, a bucket at a time', 'esoterra_core:round_flask')
 c.q('tar', 0, -1, 'Coal Tar', 'What coking gives off', [
 	"Coking coal gives off coal tar, and charring logs wood spirit, into a tank in the Furnace. Pump either off from "
 	"any side, or bucket it out.",
 	"Remember that black goo? Almost every chemical in this book starts with coal tar. Gas works used to throw it "
 	"away, until chemists found dyes and medicines in it.",
 	"@Ponder: coal tar.",
-], [item('mcremix:coal_tar_bucket')], deps=['hearth:coke', 'bloom_iron:iron'])
+], [item('esoterra_core:coal_tar_bucket')], deps=['hearth:coke', 'bloom_iron:iron'])
 c.q('spirit', 0, 1, 'Wood Spirit', 'What charring gives off', [
 	"Charring logs gives off a little wood spirit per log: acetone, methanol and vinegar in one, waiting to be split. "
 	"That's why methanol is still called wood alcohol.",
-], [item('mcremix:wood_spirit_bucket')], deps=['hearth:charcoal', 'bloom_iron:iron'])
+], [item('esoterra_core:wood_spirit_bucket')], deps=['hearth:charcoal', 'bloom_iron:iron'])
 c.q('glassware', 1, 0, 'Lab Glass', 'Glassware on lab benches', [
 	"Lab glass is eight pieces, clamped in lab benches or standing alone. Each takes heat from what's under it, like "
 	"a basin, up to {Hot}. Give it {Searing} and it cracks.",
 	"Hot glass cracks in rain or beside water too, so give your lab a roof. Lift pieces with an empty hand: mined, "
 	"glass shatters.",
 	"@Ponder: the lab bench.",
-], [item('mcremix:round_flask')], deps=['hearth:hot', 'bloom_iron:iron'])
+], [item('esoterra_core:round_flask')], deps=['hearth:hot', 'bloom_iron:iron'])
 c.q('still', 2, 0, 'The Still', 'A bucket at a time, cut by cut', [
 	"A still is a round flask over heat, a still head, a coil condenser on its arm with water running through, and a "
 	"cow receiver under the drip, with glass column pieces between flask and head when cuts boil close together.",
 	"A bucket comes over cut by cut, lightest first, each into its own flask. The cow receiver is named for its "
 	"udder.",
 	"@JEI: the Distilling tab. Ponder: the still head.",
-], [item('mcremix:still_head'), item('mcremix:coil_condenser'), item('mcremix:cow_receiver')], deps=['glassware'])
+], [item('esoterra_core:still_head'), item('esoterra_core:coil_condenser'), item('esoterra_core:cow_receiver')], deps=['glassware'])
 c.q('tar_cuts', 3, -1, 'Splitting Coal Tar', 'Light oil, carbolic oil, creosote and pitch', [
 	"Coal tar distils at {Hot} into light oil, carbolic oil and creosote, with pitch left in the flask.",
 	"Nothing goes to waste. Pitch binds electrodes and briquettes, creosote soaks timber and burns as fuel, carbolic "
 	"oil hides phenol and naphthalene, and light oil is fuel now and the start of the dyes much later.",
-], [item('mcremix:pitch_bucket')], deps=['still', 'tar'])
+], [item('esoterra_core:pitch_bucket')], deps=['still', 'tar'])
 c.q('spirit_cuts', 3, 1, 'Splitting Wood Spirit', 'Acetone, methanol and vinegar', [
 	"Wood spirit distils at {Warm} into acetone and methanol, leaving vinegar. The two boil only 9 °C apart, so a "
 	"bare still is slow to split them. Column pieces fix that.",
 	"Vinegar strips copper's patina, the way acid strips rust.",
-], [item('mcremix:methanol_bucket')], deps=['still', 'spirit'])
+], [item('esoterra_core:methanol_bucket')], deps=['still', 'spirit'])
 c.q('flask', 3, 2, 'Flasks', 'A cut in your pocket', [
 	"Buckets only lift whole buckets. A flask carries any amount of one liquid, up to a bucket: take a cut out of the "
 	"cow receiver and pour it wherever it's needed.",
 	"@Ponder: the flask.",
-], [item('mcremix:flask')], deps=['spirit_cuts'], optional=True)
+], [item('esoterra_core:flask')], deps=['spirit_cuts'], optional=True)
 c.q('ethanol', 3, 0, 'Wash and Ethanol', 'Sugar ferments, the still does the rest', [
 	"Sugar in water ferments into wash by itself, in a cool basin with nothing working it or in a vat. Distil the "
 	"wash at {Warm} for ethanol, which fuels the Steel Furnace and leads to ethylene.",
 	"@JEI: the Fermenting tab.",
-], [item('mcremix:ethanol_bucket')], deps=['still'])
+], [item('esoterra_core:ethanol_bucket')], deps=['still'])
 c.q('formaldehyde', 4, 1, 'Formaldehyde', 'Methanol over hot copper', [
 	"The hot tube handles catalyst jobs up to {Hot}. Run methanol over copper mesh in it and out comes "
 	"formaldehyde.",
 	"@JEI: the Steel Furnace tab lists the hot tube's jobs too. Ponder: the hot tube.",
-], [item('mcremix:formaldehyde_bucket')], deps=['spirit_cuts'])
+], [item('esoterra_core:formaldehyde_bucket')], deps=['spirit_cuts'])
 c.q('caustic', 4, -2, 'Caustic Soda', 'From lime and kelp', [
 	"Limestone or chalk fired at {Searing} burns to quicklime. Wash it into slaked lime, then mix that with soda ash "
 	"and water for caustic soda. Soda ash comes from kelp, fired to ash and washed.",
 	"In the 1700s, Scottish islanders burned kelp by the ton for soda ash, for glass and soap.",
-], [item('mcremix:caustic_soda_bucket')], deps=['hearth:searing', 'bloom_iron:press'])
+], [item('esoterra_core:caustic_soda_bucket')], deps=['hearth:searing', 'bloom_iron:press'])
 c.q('vat', 5, -2, 'A Vat', 'Closed tanks on scaffolding', [
 	"Stand tanks on a full layer of Create's andesite scaffolding and they form a vat. It's closed, so it keeps the "
 	"gases a basin would lose, and it holds up to four fluids at once in layers.",
 	"Left alone it settles and ferments. A mixer of the vat's own metal on its side stirs it: copper for Create's "
 	"copper tanks.",
 	"@JEI: the Vat Mixing tab. Ponder: the copper mixer.",
-], [item('create:andesite_scaffolding'), item('mcremix:copper_mechanical_mixer')], deps=['turning:machines', 'bloom_iron:press'])
+], [item('create:andesite_scaffolding'), item('esoterra_core:copper_mechanical_mixer')], deps=['turning:machines', 'bloom_iron:press'])
 c.q('phenol', 5, -1, 'Phenol', 'Out of carbolic oil', [
 	"Carbolic oil settles into naphthalene and strained oil. Shaken with caustic soda, the strained oil gives sodium "
 	"phenolate, and carbon dioxide stirred into that in a vat gives phenol. The carbon dioxide comes off fermenting "
 	"and burning lime, by pipe only.",
 	"As carbolic acid, phenol was the first surgical antiseptic: Joseph Lister's, from 1865.",
-], [item('mcremix:phenol_bucket')], deps=['tar_cuts', 'caustic', 'vat'])
+], [item('esoterra_core:phenol_bucket')], deps=['tar_cuts', 'caustic', 'vat'])
 c.q('bakelite', 6, 0, 'Bakelite', 'The first synthetic plastic', [
 	"Press phenol and formaldehyde together in a heated basin and they set into Bakelite. It's an ingredient, never "
 	"a material for parts. With steel, it unlocks Create: Power Grid.",
 	"Leo Baekeland made it in 1907, and soon it was in everything from telephones to radios.",
-], [item('mcremix:bakelite')], deps=['phenol', 'formaldehyde'], **MILESTONE)
+], [item('esoterra_core:bakelite')], deps=['phenol', 'formaldehyde'], **MILESTONE)
 
 # ---------------------------------------------------------------- 6. Electricity
-c = Chapter('electricity', 'Electricity', 'Create: Power Grid, and pulling things apart with current', 'mcremix:electrolyser')
+c = Chapter('electricity', 'Electricity', 'Create: Power Grid, and pulling things apart with current', 'esoterra_core:electrolyser')
 c.q('power_grid', 0, 0, 'Create: Power Grid', 'Real circuits, volts and amps', [
 	"Power Grid adds real circuits: generators, wire, transformers and devices that care about volts and amps. Its "
 	"own Ponder scenes explain its parts better than this book could.",
 	"Here its parts are made as real ones are: wire drawn on a Coil Winder, carbon resistors, steel magnets, glass "
 	"insulators, and Bakelite boards etched in ferric chloride.",
 	"@JEI: the Coiling tab. Ponder: the Coil Winder.",
-], [item('mcremix:coil_winder'), item('powergrid:wire')], deps=['glass_lab:bakelite', 'steel:steel'])
+], [item('esoterra_core:coil_winder'), item('powergrid:wire')], deps=['glass_lab:bakelite', 'steel:steel'])
 c.q('solder', 1, 1, 'Solder', 'Tin and lead, in every joint', [
 	"Power Grid's finer parts are soldered together. Two parts tin to one of lead, melted together, make solder: a "
 	"campfire under the crucible is enough. Cast it into bars and draw them into wire on the Coil Winder.",
-], [item('mcremix:solder_wire')], deps=['power_grid', 'bloom_iron:molds', 'hearth:tin_lead'])
+], [item('esoterra_core:solder_wire')], deps=['power_grid', 'bloom_iron:molds', 'hearth:tin_lead'])
 c.q('coils', 1, 0, 'Coils', 'Wound, not crafted', [
 	"Power Grid's coils come off the Coil Winder: copper wire into a Copper Coil, iron wire round a brick into a "
 	"Resistive Coil. The faster it turns, the faster it winds.",
@@ -539,25 +540,25 @@ c.q('electrolyser', 4, 0, 'The Electrolyser', 'Volts to start, amps to work', [
 	"or wire several in series. The anode burns away as it works.",
 	"Michael Faraday named the anode and cathode, in 1834.",
 	"@Ponder: the Electrolyser. JEI: the Electrolysis tab.",
-], [item('mcremix:electrolyser'), item('mcremix:carbon_electrode'),
-	look('mcremix:electrolyser[anode=true,cathode=true]', 'Look at an Electrolyser with both electrodes',
-		'mcremix:carbon_electrode')], deps=['transformer', 'glass_lab:tar_cuts'], **MILESTONE)
+], [item('esoterra_core:electrolyser'), item('esoterra_core:carbon_electrode'),
+	look('esoterra_core:electrolyser[anode=true,cathode=true]', 'Look at an Electrolyser with both electrodes',
+		'esoterra_core:carbon_electrode')], deps=['transformer', 'glass_lab:tar_cuts'], **MILESTONE)
 c.q('salt_water', 5, 1, 'Salt Water', 'Only from the sea', [
 	"Water taken in an ocean or beach biome, by bucket, pump or hose pulley, is salt water.",
 	"It fills Power Grid's batteries too: copper and zinc in brine, like Volta's first pile.",
-], [item('mcremix:salt_water_bucket')], deps=['bloom_iron:iron'])
+], [item('esoterra_core:salt_water_bucket')], deps=['bloom_iron:iron'])
 c.q('chlorine', 5, 0, 'Chlorine', 'Splitting the sea', [
 	"Split salt water for chlorine, hydrogen and caustic soda. On a basin the gases escape, and loose chlorine rolls "
 	"out as a low yellow-green cloud that hurts anything breathing and kills the plants under it. A vat keeps both "
 	"gases, ready to pipe away.",
 	"Iron stirred with chlorine and water in a vat makes ferric chloride, the etchant hobbyists still use on circuit "
 	"boards.",
-], [item('mcremix:ferric_chloride_bucket')], deps=['electrolyser', 'salt_water', 'glass_lab:vat'])
+], [item('esoterra_core:ferric_chloride_bucket')], deps=['electrolyser', 'salt_water', 'glass_lab:vat'])
 c.q('spark_plug', 3, -1, 'The Spark Plug', 'Light a fire from a circuit', [
 	"A Spark Plug screws into a Furnace's or Steel Furnace's side or back and, from about 900 V, sparks its fuel "
 	"alight. A switch or relay in its circuit decides when.",
 	"@Ponder: the Spark Plug.",
-], [item('mcremix:spark_plug')], deps=['transformer'], optional=True)
+], [item('esoterra_core:spark_plug')], deps=['transformer'], optional=True)
 c.q('electric_heat', 1, -1, 'Electric Heat', 'Heat with no fire', [
 	"Power Grid's heating coil and basin heater count by their real temperature: 200 °C is {Warm}, 400 {Hot}, 600 "
 	"{Searing} and 1,200 {Blazing}. Under a Furnace they heat it with no fuel at all.",
@@ -570,111 +571,111 @@ c.q('lead_acid', 4, -1, 'Lead-Acid Battery', 'Twice a Battery, and it gasses', [
 	"Charged past full, it gasses acid fog that stings and rusts whatever's near. A Threshold Switch on it can stop "
 	"the generator through a clutch.",
 	"@Goggles show its charge, and when it's gassing.",
-], [item('mcremix:lead_acid_battery')], deps=['liquid_air:sulfuric', 'hearth:tin_lead'], optional=True)
+], [item('esoterra_core:lead_acid_battery')], deps=['liquid_air:sulfuric', 'hearth:tin_lead'], optional=True)
 c.q('sodium_sulfur', 5, -1, 'Sodium-Sulfur Battery', 'Four Batteries in one, kept hot', [
 	"Molten sodium in a beta-alumina tube, molten sulfur round it, sealed in steel. It holds four times what Power "
 	"Grid's Battery does and comes full, but works only with {Warm} heat or hotter under every block of its bottom.",
 	"Real ones run at about 300 °C, backing up power grids.",
 	"@Ponder: the Sodium-Sulfur Battery.",
-], [item('mcremix:sodium_sulfur_battery')],
+], [item('esoterra_core:sodium_sulfur_battery')],
 	deps=['crude_oil:sulfur', 'titanium:sodium', 'aluminium:alumina', 'steel_furnace:blazing'], optional=True)
 
 # ---------------------------------------------------------------- 7. Aluminium
-c = Chapter('aluminium', 'Aluminium', 'From bauxite to the everyday late metal', 'mcremix:aluminium_ingot')
+c = Chapter('aluminium', 'Aluminium', 'From bauxite to the everyday late metal', 'esoterra_core:aluminium_ingot')
 c.q('bauxite', 0, 0, 'Bauxite', 'Red earth under the tropics', [
 	"Bauxite is red, pebbly ground a few blocks under jungles and savannas, where rain has washed everything but the "
 	"aluminium out of the soil. Dig through the dirt to find it.",
 	"It's named for Les Baux in Provence, where it was first found in 1821. From here on, every step can be worked "
 	"out from what you see.",
-], [item('mcremix:bauxite')], deps=['electricity:electrolyser'])
+], [item('esoterra_core:bauxite')], deps=['electricity:electrolyser'])
 c.q('liquor', 1, 0, 'Bauxite Liquor', 'Dissolved in caustic soda', [
 	"Bauxite dissolves in caustic soda in a heated basin into bauxite liquor, leaving red mud behind. That's the "
 	"Bayer process, still how nearly all alumina is made.",
-], [item('mcremix:bauxite_liquor_bucket')], deps=['bauxite', 'glass_lab:caustic'])
+], [item('esoterra_core:bauxite_liquor_bucket')], deps=['bauxite', 'glass_lab:caustic'])
 c.q('hydroxide', 2, 0, 'Settling', 'Leave it to stand', [
 	"Left to stand cool, the liquor settles out aluminium hydroxide and hands back some caustic soda: a batch at a "
 	"time in a basin with nothing working it, or a batch for every bucket a vat holds.",
 	"@JEI: the Settling tab. Ponder: aluminium hydroxide.",
-], [item('mcremix:aluminium_hydroxide')], deps=['liquor'])
+], [item('esoterra_core:aluminium_hydroxide')], deps=['liquor'])
 c.q('alumina', 3, 0, 'Alumina', 'Fired white', [
 	"Fire aluminium hydroxide at {Searing} for alumina, the white powder electrolysis turns into metal. Keep a "
 	"stash: it's a catalyst later too.",
-], [item('mcremix:alumina')], deps=['hydroxide'])
+], [item('esoterra_core:alumina')], deps=['hydroxide'])
 c.q('aluminium', 4, 0, 'Aluminium', 'Split by current', [
 	"An Electrolyser splits alumina into molten aluminium, no heat needed: the current keeps the melt hot. Pipe it "
 	"off and cast it. It eats far more charge than salt water, so this is where a good circuit pays for itself.",
 	"Charles Hall and Paul Héroult found this in 1886, an ocean apart. Both were born in 1863, and both died in "
 	"1914.",
-], [item('mcremix:aluminium_ingot')], deps=['alumina', 'bloom_iron:molds'], **MILESTONE)
+], [item('esoterra_core:aluminium_ingot')], deps=['alumina', 'bloom_iron:molds'], **MILESTONE)
 c.q('light_soft', 5, 0, 'Light and Soft', "Steel's speed, no drag, and a weakness", [
 	"Aluminium supports spin to 512 RPM with no drag, and aluminium never weathers. The catch: its shafts and cogs "
 	"carry only light loads, and it melts beside anything {Hot}, from lava to a lit Furnace or molten metal.",
 	"Its pipes take only {Warm} fluids and its tanks make no boiler. Every aluminium bracket and casing needs a "
 	"Polyethylene Bushing, from the Steel Furnace chapter.",
-], [item('mcremix:aluminium_sheet')], deps=['aluminium'])
+], [item('esoterra_core:aluminium_sheet')], deps=['aluminium'])
 c.q('heat_sink', 5, 1, 'The Heat Sink', 'Fins for hot devices', [
 	"Bolt a heat sink to a Power Grid device, base against it, and the device takes more power before it overheats. "
 	"A fan blowing through the fins sheds far more.",
 	"@Ponder: the heat sink.",
-], [item('mcremix:heat_sink')], deps=['aluminium'])
+], [item('esoterra_core:heat_sink')], deps=['aluminium'])
 c.q('red_mud', 1, 1, 'Red Mud Bricks', 'Waste made into walls', [
 	"All that red mud piling up? Fire it {Warm} into red mud bricks, with stairs, slabs and walls of their own.",
-], [item('mcremix:red_mud_bricks')], deps=['liquor'], optional=True)
+], [item('esoterra_core:red_mud_bricks')], deps=['liquor'], optional=True)
 
 # ---------------------------------------------------------------- 8. The Steel Furnace
-c = Chapter('steel_furnace', 'The Steel Furnace', 'Fluid fuel, the Pressurizer and plastics', 'mcremix:steel_furnace')
+c = Chapter('steel_furnace', 'The Steel Furnace', 'Fluid fuel, the Pressurizer and plastics', 'esoterra_core:steel_furnace')
 c.q('steel_furnace', 0, 0, 'The Steel Furnace', 'A Furnace cased in steel', [
 	"Use Steel Casing on a Furnace for a Steel Furnace. It fires what a Furnace fires and heats what's on top the "
 	"same way, but burns only fluid fuel pumped up from underneath, and still needs lighting.",
 	"It's sealed: no heat comes up through it, and a Bellows does nothing for it.",
 	"@Ponder: the Steel Furnace.",
-], [item('mcremix:steel_furnace')], deps=['steel:steel_casing', 'glass_lab:tar'])
+], [item('esoterra_core:steel_furnace')], deps=['steel:steel_casing', 'glass_lab:tar'])
 c.q('flow', 1, 0, 'Flow Is Heat', "The pump's speed sets the fire", [
 	"Lit, it burns every drop that arrives, and how hot depends on the fuel and how fast it comes, so the pump is "
 	"your thermostat. Each fuel has a ceiling: wood spirit stops at {Hot}, ethanol and coal tar at {Searing}.",
 	"@JEI: the Steel Furnace Fuel tab.",
-], [look('mcremix:steel_furnace[heat=3]', 'Look at a Searing Steel Furnace', 'mcremix:steel_furnace')],
+], [look('esoterra_core:steel_furnace[heat=3]', 'Look at a Searing Steel Furnace', 'esoterra_core:steel_furnace')],
 	deps=['steel_furnace'])
 c.q('blazing', 2, 0, 'Blazing', 'The hottest fire', [
 	"Only the richest fuels reach {Blazing}: hydrogen and ethylene, and later fuel gas. At {Blazing} a Steel Furnace "
 	"superheats a boiler or basin on top, like a Blaze Burner on Blaze Cake.",
-], [look('mcremix:steel_furnace[heat=4]', 'Look at a Blazing Steel Furnace', 'minecraft:blaze_powder')],
+], [look('esoterra_core:steel_furnace[heat=4]', 'Look at a Blazing Steel Furnace', 'minecraft:blaze_powder')],
 	deps=['flow', 'electricity:chlorine'])
 c.q('pressurizer', 0, 1, 'The Pressurizer', 'Speed is pressure', [
 	"The Pressurizer is a steel machine with a piston pump inside, and its speed is its pressure: each job has a "
 	"minimum speed, and faster works quicker. It's a beast to turn, so gear it up.",
 	"@JEI: the Pressurizing tab. Ponder: the Pressurizer.",
-], [item('mcremix:pressurizer')], deps=['steel:steel_casing'])
+], [item('esoterra_core:pressurizer')], deps=['steel:steel_casing'])
 c.q('polyethylene', 1, 1, 'Polyethylene', 'Ethylene squeezed solid', [
 	"Ethanol over alumina, in a Steel Furnace at {Hot} or a hot tube, turns to ethylene gas. A Pressurizer at full "
 	"steel speed over {Warm} heat or more squeezes that into pellets, and pellets pressed over a heated basin make a "
 	"Polyethylene Bushing. Every aluminium and titanium bracket and casing takes one.",
 	"Chemists at ICI found polyethylene by accident in 1933, squeezing ethylene very, very hard.",
-], [item('mcremix:polyethylene_bushing')], deps=['pressurizer', 'flow', 'glass_lab:ethanol', 'aluminium:alumina'])
+], [item('esoterra_core:polyethylene_bushing')], deps=['pressurizer', 'flow', 'glass_lab:ethanol', 'aluminium:alumina'])
 c.q('al_casing', 2, 1, 'Aluminium Casing', 'Aluminium supports at last', [
 	"Aluminium Casing takes a Polyethylene Bushing and is the base for aluminium gearboxes, clutches, gearshifts, "
 	"chain drives and machines: steel's speed with no drag, if you mind the heat.",
 	"Aluminium supports warm up as they turn. The cooling tips are in Turning, Heat and Cooling.",
-], [item('mcremix:aluminium_casing')], deps=['polyethylene', 'aluminium:light_soft'], **MILESTONE)
+], [item('esoterra_core:aluminium_casing')], deps=['polyethylene', 'aluminium:light_soft'], **MILESTONE)
 c.q('pvc', 1, 2, 'PVC Pipes', 'Thin, white and long', [
 	"Chlorine and ethylene stirred in a vat over ferric chloride make ethylene dichloride. A Steel Furnace cracks that "
 	"at {Searing} into vinyl chloride, a Pressurizer squeezes that into PVC resin, and a press makes the resin into "
 	"sheets for pipes.",
 	"PVC pipes lie flat on block faces, and a pump reaches twice as far through them, so they suit long runs. They "
 	"take only {Cold} fluids and never weather.",
-], [item('mcremix:pvc_pipe')], deps=['polyethylene', 'electricity:chlorine'])
+], [item('esoterra_core:pvc_pipe')], deps=['polyethylene', 'electricity:chlorine'])
 c.q('acid', 2, 2, 'Hydrochloric Acid', 'Rust remover', [
 	"Cracking ethylene dichloride gives off hydrogen chloride. Stir it into water for hydrochloric acid, or split it "
 	"back into chlorine and hydrogen with an Electrolyser.",
 	"Poured out, the acid strips rust and patina back to bare metal, though wax seals metal against it. Let loose, "
 	"hydrogen chloride hangs as a mist that rusts the metal under it.",
-], [item('mcremix:hydrochloric_acid_bucket')], deps=['pvc'])
+], [item('esoterra_core:hydrochloric_acid_bucket')], deps=['pvc'])
 c.q('steam', 0, 2, 'Pressurised Steam', 'Steel boilers need no fire', [
 	"A Pressurizer over {Hot} heat squeezes water into pressurised steam, and that's all a boiler of steel tanks "
 	"runs on: no water, no fire, and only half the tanks for each level.",
 	"Steam its engines don't use builds pressure. Give it a whistle to vent, or it bursts.",
 	"@Ponder: the steel steam engine.",
-], [item('mcremix:steel_steam_engine')], deps=['pressurizer'])
+], [item('esoterra_core:steel_steam_engine')], deps=['pressurizer'])
 c.q('vacuum', -1, 1, 'Vacuum Sealing', 'The Pressurizer, run backwards', [
 	"Run a Pressurizer backwards and it pulls a vacuum, sealing whatever lies in its vessel over a {Hot} fire. Power "
 	"Grid's light bulbs and vacuum tubes are made this way now, not by hand.",
@@ -683,64 +684,64 @@ c.q('vacuum', -1, 1, 'Vacuum Sealing', 'The Pressurizer, run backwards', [
 ], [item('powergrid:light_bulb')], deps=['pressurizer'])
 
 # ---------------------------------------------------------------- 9. Titanium
-c = Chapter('titanium', 'Titanium', 'The top tier, if you can keep it cool', 'mcremix:titanium_ingot')
+c = Chapter('titanium', 'Titanium', 'The top tier, if you can keep it cool', 'esoterra_core:titanium_ingot')
 c.q('black_sand', 0, 0, 'Black Sand', 'Crushed ilmenite', [
 	"Titanium has to be dug for, and deep. Ilmenite lies in stacked black seams low in the Basalt Galleries, from y "
 	"-689 down, and nothing gives a seam away: search the halls' walls, or dig, and mind the lava's tide. (No "
 	"Galleries? Then it's the deepslate, y -60 to -16.)",
 	"Crush it into black sand. Unlikely as it looks, that's where titanium starts.",
-], [item('mcremix:black_sand')], deps=['turning:water_cooler'])
+], [item('esoterra_core:black_sand')], deps=['turning:water_cooler'])
 c.q('rutile', 1, 0, 'Rutile', 'What the magnet leaves', [
 	"Power Grid's electromagnet pulls the iron out of black sand as nuggets. What's left is rutile, titanium's ore.",
-], [item('mcremix:rutile')], deps=['black_sand'])
+], [item('esoterra_core:rutile')], deps=['black_sand'])
 c.q('briquette', 2, 0, 'Rutile Briquettes', 'Rutile and carbon, pressed', [
 	"A press binds rutile and coke into briquettes. When chlorine meets them, the coke's carbon steals the rutile's "
 	"oxygen.",
-], [item('mcremix:rutile_briquette')], deps=['rutile', 'glass_lab:tar_cuts'])
+], [item('esoterra_core:rutile_briquette')], deps=['rutile', 'glass_lab:tar_cuts'])
 c.q('salt', 0, 1, 'Salt', 'Boiled out of the sea', [
 	"Salt water in a heated basin with no mixer or press over it boils down to salt.",
 	"@JEI: the Boiling tab.",
-], [item('mcremix:salt')], deps=['electricity:salt_water', 'hearth:searing'])
+], [item('esoterra_core:salt')], deps=['electricity:salt_water', 'hearth:searing'])
 c.q('sodium', 1, 1, 'Molten Sodium', 'Split from molten salt', [
 	"A crucible over {Hot} heat melts salt, and an Electrolyser splits the molten salt into molten sodium and "
 	"chlorine.",
 	"Keep sodium away from water. It goes off with a bang and a burst of fire.",
-], [item('mcremix:molten_sodium_bucket')], deps=['salt', 'hearth:crucible', 'electricity:electrolyser'])
+], [item('esoterra_core:molten_sodium_bucket')], deps=['salt', 'hearth:crucible', 'electricity:electrolyser'])
 c.q('sponge', 3, 1, 'Titanium Sponge', 'Chlorine, then sodium', [
 	"Chlorine run over a briquette in a {Blazing} Steel Furnace comes off as titanium tetrachloride, a gas that "
 	"fumes into white smoke and acid mist if it gets loose. Stir it in a vat with molten sodium for titanium sponge "
 	"and salt, and the salt goes round again.",
 	"Sodium makes this the Hunter process, from 1910. Most titanium is made with magnesium now.",
-], [item('mcremix:titanium_sponge')], deps=['briquette', 'sodium', 'steel_furnace:blazing'])
+], [item('esoterra_core:titanium_sponge')], deps=['briquette', 'sodium', 'steel_furnace:blazing'])
 c.q('arc', 3, -1, 'The Arc Furnace', 'An arc over a cooled hearth', [
 	"The Arc Furnace is a Power Grid multiblock, built a block at a time, with three Carbon Electrodes hanging from "
 	"its gantry. It melts nothing until enough power runs through it, and run dry it overheats fast, so pipe water "
 	"into its jacket.",
 	"Paul Héroult, of aluminium fame, built the first arc furnace for steel in 1900.",
 	"@Ponder: the Arc Furnace. JEI: the Arc Furnace tab.",
-], [look_tag('#mcremix:arc_furnace', 'Build an Arc Furnace', 'mcremix:arc_furnace')],
+], [look_tag('#esoterra_core:arc_furnace', 'Build an Arc Furnace', 'esoterra_core:arc_furnace')],
 	deps=['electricity:transformer', 'turning:water_cooler'])
 c.q('titanium', 4, 0, 'Titanium', 'Sponge, melted down', [
 	"The arc melts titanium sponge into ingots. Load it by hand, funnel or arm, and park a depot, belt or chest under "
 	"its spout to catch the pour.",
 	"The SR-71 Blackbird spy plane was built of titanium bought, very quietly, from the Soviet Union.",
-], [item('mcremix:titanium_ingot')], deps=['sponge', 'arc'], **MILESTONE)
+], [item('esoterra_core:titanium_ingot')], deps=['sponge', 'arc'], **MILESTONE)
 c.q('crude_silicon', 4, -1, 'Crude Silicon', 'Quartz, robbed of its oxygen', [
 	"A press binds quartz and coke with pitch into a briquette, and in the arc the coke takes the quartz's oxygen. "
 	"What's left is silicon, 98% pure, which is far too dirty for a chip.",
-], [item('mcremix:crude_silicon')], deps=['arc'])
+], [item('esoterra_core:crude_silicon')], deps=['arc'])
 c.q('polysilicon', 5, -1, 'Polysilicon', 'As pure as anything gets', [
 	"Crude silicon in a {Hot} Steel Furnace turns hydrogen chloride into crude trichlorosilane, a liquid that boils "
 	"just under blood heat. Distil the iron out of it.",
 	"Run it with hydrogen through a {Blazing} Steel Furnace and pure silicon settles in the tray, giving the hydrogen "
 	"chloride back for another round. Chip-grade silicon is 99.9999999% pure: nine nines.",
-], [item('mcremix:polysilicon')], deps=['crude_silicon', 'steel_furnace:acid', 'steel_furnace:blazing'])
+], [item('esoterra_core:polysilicon')], deps=['crude_silicon', 'steel_furnace:acid', 'steel_furnace:blazing'])
 c.q('wafers', 6, -1, 'Silicon Wafers', 'What chips are made on', [
 	"Melt polysilicon into an ingot in the Arc Furnace and saw it into wafers. Power Grid's diodes, transistors, chips "
 	"and solar panels are all built on them.",
 	"Real ingots are pulled from the melt as one crystal, a trick Jan Czochralski found in 1916 by dipping his pen in "
 	"molten tin instead of ink.",
-], [item('mcremix:silicon_wafer')], deps=['polysilicon'])
+], [item('esoterra_core:silicon_wafer')], deps=['polysilicon'])
 c.q('ti_parts', 5, 0, 'Rock-solid', '2,048 RPM, if you can cool it', [
 	"Titanium supports spin to 2,048 RPM, four times steel, with no drag, any load and no weathering. Its casing "
 	"takes a bushing, like aluminium's.",
@@ -749,32 +750,32 @@ c.q('ti_parts', 5, 0, 'Rock-solid', '2,048 RPM, if you can cool it', [
 	"coolant for the top speeds.",
 	"Heat leaves temper colours, gold, purple and blue, that stay until acid strips them.",
 	"@Ponder: titanium casing.",
-], [item('mcremix:titanium_casing')], deps=['titanium', 'turning:coolant'])
+], [item('esoterra_core:titanium_casing')], deps=['titanium', 'turning:coolant'])
 c.q('ti_pressurizer', 5, 1, 'The Titanium Pressurizer', 'Four times the pace', [
 	"In titanium the Pressurizer spins to 2,048 RPM, so its jobs run up to four times as fast. It heats and burns "
 	"like any titanium machine, though, so past about 128 RPM it wants a water cooler.",
-], [item('mcremix:titanium_pressurizer')], deps=['ti_parts'], optional=True)
+], [item('esoterra_core:titanium_pressurizer')], deps=['ti_parts'], optional=True)
 
 # ---------------------------------------------------------------- 10. The Steel Column
-c = Chapter('steel_column', 'The Steel Column', 'Distilling nonstop, every cut at once', 'mcremix:steel_column_section')
+c = Chapter('steel_column', 'The Steel Column', 'Distilling nonstop, every cut at once', 'esoterra_core:steel_column_section')
 c.q('sections', 0, 0, 'Column Sections', 'Split nonstop', [
 	"Steel Column Sections join like Create's tanks, up to three across and sixteen high, each layer a section. Heat "
 	"under the column boils the feed in its bottom section, and each cut condenses in its own section above, in "
 	"boiling order.",
 	"Every oil refinery runs on columns like this one.",
 	"@Ponder: the column section.",
-], [item('mcremix:steel_column_section')], deps=['glass_lab:still', 'steel:steel'])
+], [item('esoterra_core:steel_column_section')], deps=['glass_lab:still', 'steel:steel'])
 c.q('condenser', 1, 0, 'The Steel Condenser', 'Without one, nothing moves', [
 	"A Steel Condenser beside the bottom section takes the vapour from the top one. No condenser, no column. Water, "
 	"cold water or coolant through its jacket sets how much it condenses, each better than the last.",
-], [item('mcremix:steel_condenser')], deps=['sections'])
+], [item('esoterra_core:steel_condenser')], deps=['sections'])
 c.q('draw', 2, 0, 'Draw Every Cut', 'A cut nobody draws holds everything up', [
 	"A pipe on a section's side draws that section's cut. Leave one undrawn and it fills its section and stalls the "
 	"whole column.",
 	"Each mixture needs a section for every cut, with empty sections between close ones. Goggles say how much taller "
 	"to build.",
 	"@JEI: the Distilling tab gives the sections each mixture needs.",
-], [check()], deps=['condenser'], icon='mcremix:steel_fluid_pipe')
+], [check()], deps=['condenser'], icon='esoterra_core:steel_fluid_pipe')
 c.q('reflux', 3, -1, 'Reflux', 'Trade pace for height', [
 	"Pipe some of the top cut back into the top section and it stands in for the empty sections close cuts need, at "
 	"the cost of pace.",
@@ -786,17 +787,17 @@ c.q('hot_cuts', 3, 1, 'Hot Cuts', 'Some cuts leave hot', [
 	"Whatever escapes over the top hangs low as solvent vapour and flashes into flame at anything {Warm} or hotter. "
 	"Mind your furnaces.",
 	"@JEI: the Cooling Hot Cuts tab. Ponder: the steel condenser.",
-], [item('mcremix:hot_creosote_bucket')], deps=['draw'], optional=True)
+], [item('esoterra_core:hot_creosote_bucket')], deps=['draw'], optional=True)
 
 # ---------------------------------------------------------------- 11. Crude Oil
-c = Chapter('crude_oil', 'Crude Oil', 'Dug for, pumped up and split', 'mcremix:crude_oil_bucket')
+c = Chapter('crude_oil', 'Crude Oil', 'Dug for, pumped up and split', 'esoterra_core:crude_oil_bucket')
 c.q('pocket', 0, 0, 'Oil Pockets', 'Found only by digging', [
 	"Crude oil hides in sealed pockets deep underground, between y -40 and -16, under every biome. A skin of stone "
 	"keeps them off caves and water, so the only way to find one is to dig.",
 	"Spilt crude creeps out slowly, clings like cobweb and burns.",
 	"Edwin Drake's famous well of 1859 struck oil just 21 metres down.",
 	"@Ponder: crude oil.",
-], [item('mcremix:crude_oil_bucket')], deps=['steel_column:condenser'])
+], [item('esoterra_core:crude_oil_bucket')], deps=['steel_column:condenser'])
 c.q('hose', 0, 1, 'An Endless Pocket', 'Pumped up, not mined out', [
 	"To a hose pulley, any pocket is endless, however small. The catch: crude comes up at a slow, fixed rate, however "
 	"fast the pump turns.",
@@ -806,38 +807,38 @@ c.q('cuts', 1, 0, 'Six Cuts', 'Crude, split', [
 	"Crude distils at {Hot} into sour gas, naphtha, kerosene, diesel and heavy oil, with bitumen left behind. Sour "
 	"gas leaves by the still's vent or the condenser's gas outlet.",
 	"Kerosene, diesel and heavy oil come out of a column hot, and bitumen is always warm.",
-], [item('mcremix:diesel_bucket')], deps=['pocket'])
+], [item('esoterra_core:diesel_bucket')], deps=['pocket'])
 c.q('engine', 2, 0, 'The Diesel Engine', 'Crank it to start', [
 	"The diesel engine is one block built round a steel flywheel. Crank it briskly for two seconds and it catches, "
 	"running on diesel or, weaker, kerosene. Run it dry or overload it and it stalls: back to the crank.",
 	"At the 1900 Paris World's Fair, a diesel ran on peanut oil.",
 	"@JEI: the Diesel Engine tab. Ponder: the diesel engine.",
-], [item('mcremix:diesel_engine')], deps=['cuts'], **MILESTONE)
+], [item('esoterra_core:diesel_engine')], deps=['cuts'], **MILESTONE)
 c.q('cracking', 0, -1, 'Cracking Naphtha', 'More ethylene', [
 	"Naphtha and pressurised steam crack in a Steel Furnace at {Searing} into ethylene and fuel gas, and fuel gas "
 	"burns {Blazing}. A little butadiene comes off too, for synthetic rubber.",
 	"@Ponder: naphtha.",
-], [check()], deps=['cuts', 'steel_furnace:steam', 'steel_furnace:flow'], icon='mcremix:naphtha_bucket',
+], [check()], deps=['cuts', 'steel_furnace:steam', 'steel_furnace:flow'], icon='esoterra_core:naphtha_bucket',
 	optional=True)
 c.q('reforming', 2, -1, 'Reforming Naphtha', 'Gasoline over alumina', [
 	"Lay alumina in a Steel Furnace's chamber and naphtha reforms at {Hot} into gasoline, giving off hydrogen. No "
 	"steam needed. A hot tube does it too, a little at a time.",
 	"@Ponder: naphtha or gasoline.",
-], [item('mcremix:gasoline_bucket')], deps=['cuts', 'aluminium:alumina', 'steel_furnace:steel_furnace'])
+], [item('esoterra_core:gasoline_bucket')], deps=['cuts', 'aluminium:alumina', 'steel_furnace:steel_furnace'])
 c.q('gasoline_engine', 3, -1, 'The Gasoline Engine', 'Redstone is its key', [
 	"A V6 with its pistons out in the open: twice the diesel's speed at half its strength. A redstone signal starts "
 	"it and keeps it going, and if it stalls with the signal on, it tries again by itself.",
 	"Lancia put the first V6 in a production car, the Aurelia, in 1950.",
 	"@JEI: the Gasoline Engine tab. Ponder: the gasoline engine.",
-], [item('mcremix:gasoline_engine')], deps=['reforming'])
+], [item('esoterra_core:gasoline_engine')], deps=['reforming'])
 c.q('wax', 2, 1, 'Paraffin Wax', 'Heavy oil, settled', [
 	"Heavy oil settles into paraffin wax and fuel oil. Wax waxes anything honeycomb does, so the bees can take a "
 	"break, and it makes candles.",
 	"Paraffin is Latin for 'little affinity': it hardly reacts with anything.",
-], [item('mcremix:paraffin_wax')], deps=['cuts'], optional=True)
+], [item('esoterra_core:paraffin_wax')], deps=['cuts'], optional=True)
 c.q('pet_coke', 1, 1, 'Petroleum Coke', 'Coke from the bottom of the barrel', [
 	"Boil bitumen down in a basin over {Searing} heat for petroleum coke, which stands in for Coal Coke everywhere.",
-], [item('mcremix:petroleum_coke')], deps=['cuts'], optional=True)
+], [item('esoterra_core:petroleum_coke')], deps=['cuts'], optional=True)
 # sulfur (0.94.0 moved it here from Sulfur and Dyes: it comes out of sour gas)
 c.q('sulfur', 1, -1, 'Sulfur', 'Cleaned out of sour gas', [
 	"Sour gas is fuel gas carrying hydrogen sulfide, which poisons and flashes. Clean it and the sulfur comes out as "
@@ -846,31 +847,31 @@ c.q('sulfur', 1, -1, 'Sulfur', 'Cleaned out of sour gas', [
 	"That last trick is the Claus process, from 1883, still how refineries get their sulfur. Or dig for it: native "
 	"sulfur crusts the rock round lava deep underground.",
 	"@Ponder: sulfur. JEI: the Airing tab.",
-], [item('mcremix:sulfur')], deps=['cuts', 'aluminium:liquor'])
+], [item('esoterra_core:sulfur')], deps=['cuts', 'aluminium:liquor'])
 
 # ---------------------------------------------------------------- 12. Liquid Air
-c = Chapter('liquid_air', 'Liquid Air', 'Squeezed, chilled and split', 'mcremix:liquid_air_bucket')
+c = Chapter('liquid_air', 'Liquid Air', 'Squeezed, chilled and split', 'esoterra_core:liquid_air_bucket')
 c.q('valve', 0, 0, 'The Liquefier', 'Squeeze, chill, let go', [
 	"An Encased Fan blowing into a Pressurizer's vessel feeds it air, and from 256 RPM the Pressurizer squeezes it "
 	"hot. A Steel Condenser on coolant chills it, and an aluminium Expansion Valve lets it go, a fifth of it turning "
 	"liquid. The rest comes out cold, ready for another lap.",
 	"Carl von Linde liquefied air the same way, in 1895.",
 	"@JEI: the Liquefying tab. Ponder: the Expansion Valve.",
-], [item('mcremix:expansion_valve')], deps=['steel_column:condenser', 'turning:coolant',
+], [item('esoterra_core:expansion_valve')], deps=['steel_column:condenser', 'turning:coolant',
 	'steel_furnace:pressurizer'])
 c.q('liquid', 1, 0, 'Liquid Air', 'Cold enough to crack steel', [
 	"Liquid air is cryogenic. Steel and iron pipes, pumps and tanks frost white, then crack and burst, and PVC fares "
 	"no better. Copper, brass and aluminium take it, and tooltips say what cracks.",
 	"Spilt, it boils off in seconds, freezing the water beside it.",
-], [item('mcremix:liquid_air_bucket')], deps=['valve'])
+], [item('esoterra_core:liquid_air_bucket')], deps=['valve'])
 c.q('air_column', 2, 0, 'The Air Column', "Boiled by the world's warmth", [
 	"Aluminium Column Sections join like steel ones, but need no heat and no condenser: to liquid air, the world is a "
 	"furnace. Nitrogen comes off the top, oxygen the bottom and argon from a section between.",
 	"Argon and oxygen boil only 3 °C apart, so the column needs extra sections between them, or liquid nitrogen "
 	"piped back into its top. It frosts up as it runs, and melts beside anything {Hot}.",
 	"@Ponder: the aluminium column section.",
-], [look('mcremix:aluminium_column_section[frost=2]', 'Look at an air column grown icicles',
-	'mcremix:aluminium_column_section')], deps=['liquid'], **MILESTONE)
+], [look('esoterra_core:aluminium_column_section[frost=2]', 'Look at an air column grown icicles',
+	'esoterra_core:aluminium_column_section')], deps=['liquid'], **MILESTONE)
 c.q('oxygen', 3, -1, 'Oxygen', 'A hotter fire', [
 	"Pipe oxygen into a lit Steel Furnace beside its fuel and the fire burns twice as hot, its ceiling a level "
 	"higher. Let loose, oxygen makes fire spread.",
@@ -880,17 +881,17 @@ c.q('ammonia', 3, 0, 'Ammonia and Urea', 'Nitrogen, fixed', [
 	"hydrogen squeeze into ammonia over {Hot} heat. Squeeze ammonia with carbon dioxide for urea, bone meal by the "
 	"bucket.",
 	"That's the Haber–Bosch process, and the fertiliser it makes feeds about half the world.",
-], [item('mcremix:urea')], deps=['air_column', 'electricity:chlorine'])
+], [item('esoterra_core:urea')], deps=['air_column', 'electricity:chlorine'])
 c.q('platinum', 4, 1, 'Platinum', 'Rare in red sand', [
 	"Washing red sand turns up a platinum nugget about once in a hundred. Hoard them: nuggets make a gauze, a "
 	"catalyst that lasts a long time.",
-], [item('mcremix:platinum_gauze')], deps=['aluminium:bauxite'])
+], [item('esoterra_core:platinum_gauze')], deps=['aluminium:bauxite'])
 c.q('nitric', 4, 0, 'Nitric Acid', 'Ammonia, burnt', [
 	"Burn ammonia and oxygen over platinum gauze in a {Searing} Steel Furnace for nitrogen dioxide, a brown, "
 	"poisonous haze. Stir it with water in a vat for nitric acid, or with caustic soda for sodium nitrite.",
 	"Every coal tar dye needs nitric acid, so make plenty. Wilhelm Ostwald's platinum route, patented in 1902, still "
 	"makes nearly all of it.",
-], [item('mcremix:nitric_acid_bucket')], deps=['ammonia', 'platinum', 'oxygen'])
+], [item('esoterra_core:nitric_acid_bucket')], deps=['ammonia', 'platinum', 'oxygen'])
 # sulfuric acid and gunpowder (0.94.0 moved them here from Sulfur and Dyes, beside the other acid)
 c.q('sulfuric', 5, 1, 'Sulfuric Acid', 'Sulfur, burnt twice', [
 	"Burn sulfur in a Furnace for sulfur dioxide, and platinum gauze in a {Hot} Steel Furnace turns that into sulfur "
@@ -898,18 +899,18 @@ c.q('sulfuric', 5, 1, 'Sulfuric Acid', 'Sulfur, burnt twice', [
 	"the vat already. Mixed with nitric acid, it nitrates four times as fast.",
 	"Real acid plants used platinum too, until cheaper vanadium took over.",
 	"@Ponder: sulfuric acid.",
-], [item('mcremix:sulfuric_acid_bucket')], deps=['crude_oil:sulfur', 'platinum'])
+], [item('esoterra_core:sulfuric_acid_bucket')], deps=['crude_oil:sulfur', 'platinum'])
 c.q('gunpowder', 5, 0, 'Gunpowder', 'Made, not hunted', [
 	"Soda ash and nitric acid give saltpetre, and saltpetre with sulfur and charcoal gives gunpowder. The creepers "
 	"can keep theirs.",
 	"Chinese alchemists stumbled on it in the 9th century, looking for an elixir of life.",
-], [item('mcremix:saltpetre')], deps=['crude_oil:sulfur', 'nitric'], optional=True)
+], [item('esoterra_core:saltpetre')], deps=['crude_oil:sulfur', 'nitric'], optional=True)
 c.q('argon', 2, -1, 'Argon', 'A bonus and a glow', [
 	"Pipe argon into an Arc Furnace's sides and each sponge gives half an ingot more. Or have a Spout fill a glass "
 	"tube with it for an argon tube, which glows violet with enough volts across it.",
 	"Its name is Greek for 'lazy': it reacts with almost nothing.",
 	"@Ponder: the argon tube.",
-], [item('mcremix:argon_tube')], deps=['air_column'], optional=True)
+], [item('esoterra_core:argon_tube')], deps=['air_column'], optional=True)
 c.q('neon', 1, -1, 'Neon', 'A trace at the very top', [
 	"Liquid air holds a little neon, a mB for every 55 buckets split: about its real share of air. It gathers at the "
 	"very top of the air column, and only a pipe on the top face of its top section draws it off.",
@@ -918,36 +919,36 @@ c.q('neon', 1, -1, 'Neon', 'A trace at the very top', [
 c.q('nitrogen', 2, 1, 'Liquid Nitrogen', 'The coldest coolant', [
 	"In a water cooler, liquid nitrogen cools six times as fast as water and boils off as nitrogen. A Steel "
 	"Condenser's jacket and radiators won't take it.",
-], [item('mcremix:liquid_nitrogen_bucket')], deps=['air_column'], optional=True)
+], [item('esoterra_core:liquid_nitrogen_bucket')], deps=['air_column'], optional=True)
 
 # ---------------------------------------------------------------- 13. The Moon
-c = Chapter('moon', 'The Moon', 'Up, across and down again', 'mcremix:rocket_nose')
+c = Chapter('moon', 'The Moon', 'Up, across and down again', 'esoterra_core:rocket_nose')
 c.q('lox', 0, 0, 'Liquid Oxygen', 'Most of a rocket', [
 	"The liquefier takes the air column's oxygen as it takes air: squeezed, chilled and let through the Expansion "
 	"Valve, a fifth of it comes out liquid. It cracks steel and iron, as liquid air does.",
 	"A rocket is mostly fuel at lift-off, and most of its fuel is liquid oxygen, so give the plant a head start.",
 	"Liquid oxygen is pale blue, and a magnet picks it up.",
-], [item('mcremix:liquid_oxygen_bucket')], deps=['liquid_air:air_column'])
+], [item('esoterra_core:liquid_oxygen_bucket')], deps=['liquid_air:air_column'])
 c.q('engine', 1, -1, 'Rocket Engine', 'Lit by a spark plug', [
 	"A steel pump for the kerosene and an aluminium one for the oxygen feed a titanium chamber over a steel bell, "
 	"between four fins, and a spark plug lights it. Mechanical Crafters put it together, as they do every part of a "
 	"rocket.",
-], [item('mcremix:rocket_engine')], deps=['titanium:titanium', 'electricity:spark_plug'])
+], [item('esoterra_core:rocket_engine')], deps=['titanium:titanium', 'electricity:spark_plug'])
 c.q('tanks', 1, 0, 'Fuel Tanks', 'Two of oxygen to one of kerosene', [
 	"Kerosene rides in titanium, liquid oxygen in aluminium, which the cold doesn't crack. The engine burns nearly two "
 	"parts oxygen to one, so stack about two oxygen tanks to each kerosene tank: the wrong mix leaves fuel unburnt.",
 	"The Saturn V's first stage burned the same pair.",
-], [item('mcremix:rocket_kerosene_tank'), item('mcremix:rocket_oxygen_tank')], deps=['lox', 'crude_oil:cuts'])
+], [item('esoterra_core:rocket_kerosene_tank'), item('esoterra_core:rocket_oxygen_tank')], deps=['lox', 'crude_oil:cuts'])
 c.q('nose', 1, 1, 'Rocket Nose', 'It does the sums', [
 	"A cabin for three under a titanium cone. It weighs the whole rocket against the engine's thrust and works out "
 	"how far the fuel aboard will take it, by Tsiolkovsky's rocket equation of 1903.",
 	"Reaching the moon takes 4,500 m/s, coming home 1,200, so a rocket that comes back is mostly fuel. Cargo weighs "
 	"too: 10 kg an item.",
-], [item('mcremix:rocket_nose')], deps=['titanium:wafers'])
+], [item('esoterra_core:rocket_nose')], deps=['titanium:wafers'])
 c.q('pad', 2, -1, 'Launch Pad', 'Fuelled from below', [
 	"Steel casing round andesite bars, for the rocket to stand on. Pipe kerosene and liquid oxygen into its sides and "
 	"each goes up to its own tanks, lowest first.",
-], [look('mcremix:launch_pad', 'Build a Launch Pad', 'mcremix:launch_pad')], deps=['steel:steel'])
+], [look('esoterra_core:launch_pad', 'Build a Launch Pad', 'esoterra_core:launch_pad')], deps=['steel:steel'])
 c.q('air', 2, 1, 'Bring Air', "There's none up there", [
 	"Create's diving helmet breathes from a backtank on the moon as it does under water, but there's no air to top it "
 	"up from. A Spout fills one with oxygen or air on a depot or belt: a bucket is a full load, fifteen minutes of "
@@ -959,13 +960,13 @@ c.q('launch', 2, 0, 'To the Moon', 'Ten, nine, eight...', [
 	"climbs until the sky goes black, crosses over and comes down on its engine, over the spot it left from.",
 	"Up there you fall six times slower and jump three times as high.",
 	"@Ponder: any part of the rocket.",
-], [dimension('mcremix:moon', 'Reach the moon', 'mcremix:regolith')],
+], [dimension('esoterra_core:moon', 'Reach the moon', 'esoterra_core:regolith')],
 	deps=['engine', 'tanks', 'nose', 'pad', 'air'], **MILESTONE)
 c.q('rock', 3, -1.5, 'Moon Rock', 'Bright highlands, dark plains', [
 	"The highlands are white anorthosite. The plains are basalt under darker dust, with ilmenite a few blocks down, "
 	"where on Earth it lies deep. The oldest, deepest craters keep ice in their floors, the moon's only water.",
 	"Apollo brought 382 kg of it home.",
-], [item('mcremix:cobbled_anorthosite')], deps=['launch'])
+], [item('esoterra_core:cobbled_anorthosite')], deps=['launch'])
 c.q('home', 3, 0.5, 'The Way Home', 'A quarter of the way out', [
 	"Going home is the same again: sit in and count down. Nothing on the moon makes kerosene, so the fuel home rides "
 	"out in the tanks. Hydrogen kept for the trip boils off while you look around, so don't dawdle.",
@@ -977,147 +978,147 @@ c.q('stages', 3, -0.5, 'Staging', 'Leave the empties behind', [
 	"dry, it drops away for good and the next engine lights.",
 	"What it sheds, the rest no longer lifts, so a tall rocket carries more cargo, not just more fuel.",
 	"@Ponder: the Rocket Decoupler.",
-], [item('mcremix:rocket_decoupler')], deps=['launch'])
+], [item('esoterra_core:rocket_decoupler')], deps=['launch'])
 c.q('hydrogen', 4, -0.5, 'Liquid Hydrogen', 'Light, bulky, leaky', [
 	"Squeezed and chilled, hydrogen liquefies in the Expansion Valve as oxygen does, but only with liquid nitrogen "
 	"piped in to chill it first. The valve uses the nitrogen up as it goes.",
 	"Kilo for kilo it pushes 38% harder than kerosene, but takes nearly three times the room and boils off while it "
 	"waits. Upper stages, fuelled just before launch, suit it best: the Saturn V's burned it.",
-], [item('mcremix:liquid_hydrogen_bucket')], deps=['stages', 'liquid_air:air_column'])
+], [item('esoterra_core:liquid_hydrogen_bucket')], deps=['stages', 'liquid_air:air_column'])
 c.q('landing', 3, 1.5, 'Soft Landing', 'Under 3 m/s', [
 	"Near the ground, whoever boarded first flies it down: W and S work the throttle, with height, sink rate and fuel "
 	"on screen. With nobody aboard, it lands itself.",
 	"Faster than 3 m/s, the legs crumple and it won't fly until 4 Titanium Sheets mend them. Faster than 6 m/s, the "
 	"crew feels it too.",
 	"@Ponder: the Rocket Engine.",
-], [check('Landed softly')], deps=['launch'], icon='mcremix:rocket_engine')
+], [check('Landed softly')], deps=['launch'], icon='esoterra_core:rocket_engine')
 c.q('armalcolite', 4, -1.5, 'Armalcolite', 'Titanium from the moon', [
 	"The moon's own titanium ore, named for Apollo 11's crew. It sits at the hearts of the ilmenite beds under the "
 	"dark plains, richer than the ilmenite round it. Crush it for rutile.",
-], [item('mcremix:armalcolite')], deps=['rock'])
+], [item('esoterra_core:armalcolite')], deps=['rock'])
 c.q('fusion', 4, -2.5, 'Fusion Heater', 'Moon dust, burning', [
 	"Regolith fired {Blazing} in a Furnace gives off helium-3 with its glass, the dark regolith of the plains the "
 	"most. Pump it off as you would the Furnace's other gases.",
 	"A Fusion Heater burns it under a boiler, as hot as two superheated Blaze Burners. A bucket lasts 17 minutes.",
 	"The solar wind has been sowing the moon's dust with helium-3 for billions of years. Earth has hardly any.",
 	"@Ponder: the Fusion Heater.",
-], [item('mcremix:fusion_heater')], deps=['rock'])
+], [item('esoterra_core:fusion_heater')], deps=['rock'])
 
 # ---------------------------------------------------------------- 14. Decor, Dyes and Off-Roading
 # Taran, 0.94.0: decor, dyes and off-roaders in one chapter. Decor along the top, the dyes (earth colours, then the
 # coal tar dyes) on the left, the off-roader on the right.
-c = Chapter('decor', 'Decor, Dyes and Off-Roading', 'Colour, decoration and a car to drive', 'mcremix:offroader_wheel')
+c = Chapter('decor', 'Decor, Dyes and Off-Roading', 'Colour, decoration and a car to drive', 'esoterra_core:offroader_wheel')
 c.q('movers', 0, -2, 'Wooden Movers', 'Drawbridges before andesite', [
 	"Mechanical bearings, pistons, gantries and rope pulleys come in every wood, before you have andesite alloy, so "
 	"drawbridges and gates can match what they're built into.",
-], [item('mcremix:oak_mechanical_bearing')], optional=True)
+], [item('esoterra_core:oak_mechanical_bearing')], optional=True)
 c.q('creosote', 1, -2, 'Creosote Timber', 'Soaked dark', [
 	"A Spout of creosote soaks stripped logs and planks into creosote timber, with posts, fences and stairs of its "
 	"own. It's what kept railway sleepers and telegraph poles from rotting.",
-], [item('mcremix:creosote_log')], deps=['glass_lab:tar_cuts'], optional=True)
+], [item('esoterra_core:creosote_log')], deps=['glass_lab:tar_cuts'], optional=True)
 c.q('catwalks', 2, -2, 'Catwalks', 'Steel walkways', [
 	"Steel catwalks, catwalk stairs, railings and caged ladders, for getting round a plant without falling into it. "
 	"They rust where they get wet, but only to the first stage.",
 	"@Ponder: the catwalk.",
-], [item('mcremix:steel_catwalk')], deps=['steel:steel'], optional=True)
+], [item('esoterra_core:steel_catwalk')], deps=['steel:steel'], optional=True)
 c.q('plating', 3, -2, 'Titanium Plating', 'Tinted by fire', [
 	"Fire titanium plating in a Furnace and it takes the colour of the heat: gold at {Hot}, purple at {Searing}, blue "
 	"at {Blazing}. A colour only gets deeper, and acid strips it back.",
-], [item('mcremix:titanium_plating')], deps=['titanium:titanium'], optional=True)
+], [item('esoterra_core:titanium_plating')], deps=['titanium:titanium'], optional=True)
 c.q('earth', 0, 0, 'Ochre and Sienna', 'Paint from a bog', [
 	"Grind bog iron in a Millstone for ochre, the yellow earth people have painted with since the caves. Fire it at "
 	"{Hot} and it burns red-brown: sienna, named for the Tuscan city. White dye pales them to tan and coral.",
-], [item('mcremix:ochre_dye'), item('mcremix:sienna_dye')], deps=['turning:alloy'], optional=True)
+], [item('esoterra_core:ochre_dye'), item('esoterra_core:sienna_dye')], deps=['turning:alloy'], optional=True)
 c.q('tiles', 0, 1, 'Encaustic Tiles', 'Four make a figure', [
 	"Each new colour's glazed terracotta is a Victorian encaustic tile. Place four facing round and they join into a "
 	"bigger figure, as vanilla's do.",
 	"The Victorians copied them from medieval church floors.",
-], [item('mcremix:ochre_glazed_terracotta')], deps=['earth'], optional=True)
+], [item('esoterra_core:ochre_glazed_terracotta')], deps=['earth'], optional=True)
 c.q('teal', 1, 0, 'Teal', 'What copper grows in vinegar', [
 	"Leave copper in vinegar in a basin with nothing over it and it grows verdigris, the green crust on old copper "
 	"roofs. That's teal dye. White pales it to aqua.",
 	"Verdigris is old French for 'green of Greece'.",
-], [item('mcremix:teal_dye')], deps=['glass_lab:spirit_cuts'], optional=True)
+], [item('esoterra_core:teal_dye')], deps=['glass_lab:spirit_cuts'], optional=True)
 c.q('aniline', 2, 1, 'Aniline', 'The root of the dyes', [
 	"Nitrate light oil into nitrobenzene, then cook that with iron and vinegar into aniline. All basin work; JEI has "
 	"each step. Every coal tar dye starts here.",
 	"It's named for anil, the indigo plant, because it was first distilled out of indigo.",
 	"@Ponder: aniline.",
-], [item('mcremix:aniline_bucket')], deps=['liquid_air:nitric', 'glass_lab:tar_cuts'], **MILESTONE)
+], [item('esoterra_core:aniline_bucket')], deps=['liquid_air:nitric', 'glass_lab:tar_cuts'], **MILESTONE)
 c.q('diazo', 3, 0, 'Keep It on Ice', 'Diazo salts spoil warm', [
 	"Aniline, hydrochloric acid, sodium nitrite and ice give a diazo salt, and diazo salts are fussy. Unless ice or "
 	"snow touches whatever holds one, or it stands somewhere cold enough to snow, it breaks down. Heat ruins it "
 	"outright.",
 	"Real dye works keep theirs on ice too.",
-], [item('mcremix:diazo_salt_bucket')], deps=['aniline', 'steel_furnace:acid'])
+], [item('esoterra_core:diazo_salt_bucket')], deps=['aniline', 'steel_furnace:acid'])
 c.q('maroon', 4, -1, 'Maroon', 'Needs the acid', [
 	"Maroon comes from naphthylamine's diazo salt with naphthol, and naphthol needs sulfuric acid. Yellow, orange and "
 	"red come from diazo salts too, so you'll get plenty of practice.",
 	"Maroon is French marron: chestnut.",
-], [item('mcremix:maroon_dye')], deps=['liquid_air:sulfuric', 'diazo'])
+], [item('esoterra_core:maroon_dye')], deps=['liquid_air:sulfuric', 'diazo'])
 c.q('forest', 4, 0, 'Forest Green', 'Naphthol, held by iron', [
 	"Naphthol, sodium nitrite and ferric chloride make naphthol green, an old dark green for wool. White pales it to "
 	"sage.",
-], [item('mcremix:forest_green_dye')], deps=['liquid_air:sulfuric', 'diazo'])
+], [item('esoterra_core:forest_green_dye')], deps=['liquid_air:sulfuric', 'diazo'])
 c.q('plum', 3, 1, 'Plum', 'The first coal tar dye', [
 	"Aniline and bleach make plum. Aniline made the first coal tar dye too: mauve, in 1856, when 18-year-old William "
 	"Perkin, trying to make quinine, started the synthetic dye industry by accident.",
 	"It's one of five colours only the dye works makes.",
-], [item('mcremix:plum_dye')], deps=['aniline'])
+], [item('esoterra_core:plum_dye')], deps=['aniline'])
 c.q('pale', 4, 1, 'Pale Shades', 'Four more colours', [
 	"Mix plum, indigo and malachite green with white for lilac, periwinkle and mint, and plum with pink for orchid. "
 	"Every new colour goes on everything vanilla and Create dye, from wool and glass to seats and sails.",
-], [item('mcremix:lilac_dye')], deps=['plum'], optional=True)
+], [item('esoterra_core:lilac_dye')], deps=['plum'], optional=True)
 c.q('indigo', 2, 2, 'Indigo', 'Melted and aired', [
 	"Indigo comes from phenylglycine melted with caustic soda, the melt aired into dye. Sodamide in the melt triples "
 	"it.",
 	"Nearly all the indigo in blue jeans is still made this way.",
-], [item('mcremix:indigo_dye')], deps=['aniline'])
+], [item('esoterra_core:indigo_dye')], deps=['aniline'])
 c.q('malachite', 3, 2, 'Malachite Green', 'Turned green at the end', [
 	"Benzaldehyde and dimethylaniline give a colourless base, and ferric chloride turns it green at the last step.",
 	"It's named for the mineral's colour. There's no malachite in it.",
-], [item('mcremix:malachite_green_dye')], deps=['aniline'])
+], [item('esoterra_core:malachite_green_dye')], deps=['aniline'])
 c.q('tap', 6, 0, 'Tree Tap', 'Jungle trees bleed', [
 	"Latex runs under a jungle tree's bark. Fit a Tree Tap to a living trunk, one with its own leaves on top, and it "
 	"drips into a basin or tank below, a millibucket a second: tap a grove, not a tree.",
 	"Asia's first rubber plantations grew from Brazilian seeds Henry Wickham shipped out in 1876.",
 	"@Ponder: the tree tap.",
-], [item('mcremix:latex_bucket')])
+], [item('esoterra_core:latex_bucket')])
 # synthetic rubber (0.71.0): the tree tap or the chemistry opens Rubber, whichever comes first
 c.q('synthetic', 6, 1, 'Synthetic Rubber', 'No jungle required', [
 	"Ethanol over a Zinc Catalyst, zinc oxide pressed with alumina, comes off a {Hot} Steel Furnace or hot tube as "
 	"butadiene. A Pressurizer squeezes that with a touch of molten sodium into polybutadiene.",
 	"That's Buna: BUtadiene and NAtrium, sodium's Latin name.",
 	"@Ponder: polybutadiene.",
-], [item('mcremix:polybutadiene')], deps=['steel_furnace:polyethylene', 'titanium:sodium'])
+], [item('esoterra_core:polybutadiene')], deps=['steel_furnace:polyethylene', 'titanium:sodium'])
 c.q('rubber', 7, 0, 'Rubber', 'Set, then cured', [
 	"A splash of vinegar sets latex into raw rubber: soft, sticky and no good on a wheel yet. Mixed hot with sulfur, "
 	"it cures tough and springy. Polybutadiene cures the same way.",
 	"That's vulcanising, which Charles Goodyear worked out in 1839.",
-], [item('mcremix:rubber')], deps=['tap', 'synthetic'], any_dep=True)
+], [item('esoterra_core:rubber')], deps=['tap', 'synthetic'], any_dep=True)
 c.q('wheel', 8, -1, 'Wheels', 'Tyres on steel rims', [
 	"Rubber pressed hot round a steel bead makes a tyre, and a tyre on a steel rim makes a wheel. A car takes four.",
-], [item('mcremix:offroader_wheel', 4)], deps=['rubber', 'steel:steel'])
+], [item('esoterra_core:offroader_wheel', 4)], deps=['rubber', 'steel:steel'])
 c.q('chassis', 8, 0, 'Chassis', "The frame it's built on", [
 	"A steel ladder frame with its gearbox and shafts already in. Set it down where the car will stand: everything "
 	"else is fitted on the spot.",
-], [item('mcremix:offroader_chassis')], deps=['steel:steel'])
+], [item('esoterra_core:offroader_chassis')], deps=['steel:steel'])
 c.q('engine', 8, 1, 'Under the Hood', 'Pistons in plain sight', [
 	"The car takes a Gasoline Engine as it is. Diesels need not apply. It sits down in the hood, so you can watch the "
 	"pistons go and still see the road: about 160 km/h flat out, on gasoline or, weaker, naphtha.",
-], [item('mcremix:gasoline_engine')], deps=['crude_oil:gasoline_engine'])
+], [item('esoterra_core:gasoline_engine')], deps=['crude_oil:gasoline_engine'])
 c.q('body', 8, 2, 'Body', 'Brass, a trunk and an awning', [
 	"Brass casing round a plank deck, a cog on the hood, a trunk at the back and an awning over the lot. The seats "
 	"are Create's, fitted by hand, four at most.",
 	"Drop a chest of any wood in the trunk, or two of one wood for a double. Dye or a banner dresses the awning.",
-], [item('mcremix:offroader_body')], deps=['hearth:brass'])
+], [item('esoterra_core:offroader_body')], deps=['hearth:brass'])
 c.q('drive', 9, 0.5, 'Off-Roader', 'Built where it stands', [
 	"Set the chassis down, then click on four wheels, a Gasoline Engine, the body, a seat or four and a chest or two. "
 	"Pour in gasoline and climb in.",
 	"It drives as a real one does: it leans into corners, slides on ice and crawls up hills a block at a time. Hit "
 	"something hard and you'll feel it, and so will any mob in the way.",
 	"@Ponder: any part of the car.",
-], [stat('mcremix:offroader_one_cm', 10000, 'Drive 100 m', 'mcremix:offroader_chassis')],
+], [stat('esoterra_core:offroader_one_cm', 10000, 'Drive 100 m', 'esoterra_core:offroader_chassis')],
 	deps=['wheel', 'chassis', 'engine', 'body'], **MILESTONE)
 
 
@@ -1196,7 +1197,7 @@ def build():
 	groups = [{'id': side_group, 'title': 'Side Roads', 'icon': 'minecraft:mossy_cobblestone'}]
 	files['chapter_groups.snbt'] = {'chapter_groups': groups if any(ch.side for ch in CHAPTERS) else []}
 	files['data.snbt'] = {
-		'version': 13, 'title': 'Minecraft Remix', 'icon': 'mcremix:kiln',
+		'version': 13, 'title': 'Esoterra: Core', 'icon': 'esoterra_core:kiln',
 		'default_reward_team': False, 'default_consume_items': False, 'default_autoclaim_rewards': 'disabled',
 		'default_quest_shape': 'circle', 'default_quest_disable_jei': False, 'emergency_items_cooldown': 300,
 		'drop_loot_crates': False, 'loot_crate_no_drop': {'passive': 4000, 'monster': 600, 'boss': 0},
@@ -1268,7 +1269,7 @@ def main():
 		with open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n') as f:
 			f.write(body)
 	with open(os.path.join(OUT, 'index.txt'), 'w', encoding='utf-8', newline='\n') as f:
-		f.write('# The quest book Minecraft Remix installs for FTB Quests, made by tools/gen_quests.py.\n')
+		f.write('# The quest book Esoterra: Core installs for FTB Quests, made by tools/gen_quests.py.\n')
 		f.write('book ' + digest.hexdigest()[:16] + '\n')
 		for name in sorted(text_files):
 			f.write(name + '\n')

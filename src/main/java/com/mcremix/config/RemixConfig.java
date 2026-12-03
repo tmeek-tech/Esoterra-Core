@@ -36,7 +36,7 @@ public class RemixConfig {
 
 		b.push("kinetics");
 		KINETIC_LIMITS = b.comment("Supports break when spun past their material's top speed, and any kinetic part when its network draws",
-				"more stress than its material carries (materials come from the mcremix:kinetic_material/* block tags).")
+				"more stress than its material carries (materials come from the esoterra_core:kinetic_material/* block tags).")
 			.define("enableLimits", true);
 		OVERLOAD_GRACE_TICKS = b.comment("How long a support grinds past its top speed before it breaks, in ticks.")
 			.defineInRange("overloadGraceTicks", 60, 10, 1200);
@@ -86,9 +86,9 @@ public class RemixConfig {
 		b.pop();
 
 		b.push("heat");
-		KILN_SPEED = b.comment("Multiplier on how fast the Furnace (mcremix:kiln) fires things.")
+		KILN_SPEED = b.comment("Multiplier on how fast the Furnace (esoterra_core:kiln) fires things.")
 			.defineInRange("kilnSpeed", 1.0, 0.1, 10.0);
-		COLD_FURNACES = b.comment("Blocks in the mcremix:cold_furnaces tag (vanilla's furnace, the Cold Furnace in game, and the smoker and blast furnace)",
+		COLD_FURNACES = b.comment("Blocks in the esoterra_core:cold_furnaces tag (vanilla's furnace, the Cold Furnace in game, and the smoker and blast furnace)",
 				"stop cooking and their menus stay shut.",
 				"Smokers and blast furnaces still work as villager workstations.")
 			.define("coldFurnaces", true);

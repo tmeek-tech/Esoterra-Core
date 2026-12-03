@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/item",
+  "textures": {
+    "1": "esoterra_core:block/aluminium_pipes",
+    "particle": "esoterra_core:block/aluminium_block"
+  }
+}

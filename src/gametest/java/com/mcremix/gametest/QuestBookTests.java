@@ -130,11 +130,11 @@ public class QuestBookTests {
 	/**
 	 * The installer writes the book into an empty folder (or one holding only FTB Quests' empty book), leaves it be at
 	 * the same version, replaces an earlier version only while nobody has changed it (deleting a chapter the new book no
-	 * longer has), and never writes over a changed book, a book of someone else's, or anything outside the folder.
+	 * longer has, and taking a book under the marker's name from before 0.95.0 as its own), and never writes over a changed book, a book of someone else's, or anything outside the folder.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void questBookInstallsOnlyOverItsOwnUnchangedBook(GameTestHelper h) throws IOException {
-		Path tmp = Files.createTempDirectory("mcremix_questbook");
+		Path tmp = Files.createTempDirectory("esoterra_core_questbook");
 		try {
 			QuestBook.Book book = QuestBook.Book.read(QuestBook::resource);
 			Path a = tmp.resolve("a"), marker = a.resolve(QuestBook.MARKER);
@@ -159,6 +159,14 @@ public class QuestBookTests {
 			Files.writeString(marker, Files.readString(marker).replace("book " + book.version(), "book 0"));
 			h.assertTrue(QuestBook.install(a, QuestBook::resource) == QuestBook.Result.KEPT_CHANGED, "a changed book should be kept");
 			h.assertTrue(!Arrays.equals(Files.readAllBytes(a.resolve(someChapter)), book.files().get(someChapter)), "the change should stay");
+
+			// an unchanged book installed before 0.95.0, whose marker has the mod's old id in its name
+			Path f = tmp.resolve("f");
+			QuestBook.install(f, QuestBook::resource);
+			Files.writeString(f.resolve(QuestBook.OLD_MARKER), Files.readString(f.resolve(QuestBook.MARKER)).replace("book " + book.version(), "book 0"));
+			Files.delete(f.resolve(QuestBook.MARKER));
+			h.assertTrue(QuestBook.install(f, QuestBook::resource) == QuestBook.Result.UPDATED, "a book under the old marker should be updated");
+			h.assertTrue(Files.isRegularFile(f.resolve(QuestBook.MARKER)) && !Files.exists(f.resolve(QuestBook.OLD_MARKER)), "the marker should take its new name");
 
 			// an earlier version with a chapter someone added
 			Path c = tmp.resolve("c");

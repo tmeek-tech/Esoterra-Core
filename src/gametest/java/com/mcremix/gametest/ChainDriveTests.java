@@ -265,11 +265,11 @@ public class ChainDriveTests {
 			TieredChainGearshiftBlockEntity off = (TieredChainGearshiftBlockEntity) h.getBlockEntity(unpowered);
 			h.assertTrue(on.getModifier() == 2, "a full signal should double the row, the modifier is " + on.getModifier());
 			String onKeys = goggles(on), offKeys = goggles(off);
-			h.assertTrue(onKeys.contains("[mcremix.goggles.chain_gearshift]2"), "the powered one should say its row turns "
+			h.assertTrue(onKeys.contains("[esoterra_core.goggles.chain_gearshift]2"), "the powered one should say its row turns "
 				+ "2x as fast, says " + onKeys);
-			h.assertTrue(onKeys.contains("[mcremix.goggles.material.copper]"), "the material lines should follow, says "
+			h.assertTrue(onKeys.contains("[esoterra_core.goggles.material.copper]"), "the material lines should follow, says "
 				+ onKeys);
-			h.assertFalse(offKeys.contains("mcremix.goggles.chain_gearshift"), "an unpowered one has no ratio to show, says "
+			h.assertFalse(offKeys.contains("esoterra_core.goggles.chain_gearshift"), "an unpowered one has no ratio to show, says "
 				+ offKeys);
 			h.succeed();
 		});

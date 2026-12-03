@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "B": {
+      "tag": "forge:plates/brass"
+    },
+    "K": {
+      "item": "esoterra_core:steel_casing"
+    },
+    "F": {
+      "item": "create:brass_funnel"
+    },
+    "C": {
+      "tag": "forge:chests/wooden"
+    }
+  },
+  "pattern": [
+    " BBBBB ",
+    "KKKKKKK",
+    "KFCKCFK",
+    "KKKKKKK",
+    " BBBBB "
+  ],
+  "result": {
+    "item": "esoterra_core:rocket_cargo_hold"
+  }
+}

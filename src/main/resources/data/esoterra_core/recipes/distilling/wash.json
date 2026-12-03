@@ -1,0 +1,28 @@
+{
+  "type": "esoterra_core:distilling",
+  "heat": "warm",
+  "processingTime": 600,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:wash",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:ethanol",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:warm_water",
+      "amount": 750
+    }
+  ],
+  "boiling_points": [
+    78,
+    100
+  ],
+  "close": [
+    false
+  ]
+}

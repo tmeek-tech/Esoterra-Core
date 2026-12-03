@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "mcremix:bog_iron",
-    "mcremix:hematite",
-    "mcremix:magnetite"
+    "esoterra_core:bog_iron",
+    "esoterra_core:hematite",
+    "esoterra_core:magnetite"
   ]
 }

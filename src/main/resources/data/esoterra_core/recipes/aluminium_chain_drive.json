@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:aluminium_casing"
+    },
+    {
+      "tag": "forge:nuggets/aluminium"
+    },
+    {
+      "tag": "forge:nuggets/aluminium"
+    },
+    {
+      "tag": "forge:nuggets/aluminium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:aluminium_chain_drive"
+  }
+}

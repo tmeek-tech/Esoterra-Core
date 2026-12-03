@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "C",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/aluminium"
+    },
+    "C": {
+      "tag": "forge:ingots/aluminium"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:aluminium_fluid_pipe",
+    "count": 4
+  }
+}

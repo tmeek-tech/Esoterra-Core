@@ -1,0 +1,8 @@
+{
+  "parent": "esoterra_core:block/bamboo_bearing/item",
+  "textures": {
+    "back": "esoterra_core:block/machine/bamboo/gearbox",
+    "side": "esoterra_core:block/machine/bamboo/mechanical_bearing_side",
+    "top": "create:block/bearing_top"
+  }
+}

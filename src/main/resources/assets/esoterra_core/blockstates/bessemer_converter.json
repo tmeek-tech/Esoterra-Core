@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "esoterra_core:block/blast_furnace/converter_cradle"
+    },
+    "facing=east": {
+      "model": "esoterra_core:block/blast_furnace/converter_cradle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "esoterra_core:block/blast_furnace/converter_cradle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "esoterra_core:block/blast_furnace/converter_cradle",
+      "y": 270
+    }
+  }
+}

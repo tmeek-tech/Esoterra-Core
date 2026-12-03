@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "mcremix:block/exposed_steel_block_2"
-  }
-}

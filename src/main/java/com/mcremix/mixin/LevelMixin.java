@@ -20,20 +20,20 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class LevelMixin {
 
 	@Inject(method = "getRainLevel", at = @At("HEAD"), cancellable = true)
-	private void mcremix$noRainOnTheMoon(float partialTick, CallbackInfoReturnable<Float> cir) {
+	private void esoterra_core$noRainOnTheMoon(float partialTick, CallbackInfoReturnable<Float> cir) {
 		if (Moon.is((Level) (Object) this))
 			cir.setReturnValue(0f);
 	}
 
 	@Inject(method = "getThunderLevel", at = @At("HEAD"), cancellable = true)
-	private void mcremix$noThunderOnTheMoon(float partialTick, CallbackInfoReturnable<Float> cir) {
+	private void esoterra_core$noThunderOnTheMoon(float partialTick, CallbackInfoReturnable<Float> cir) {
 		if (Moon.is((Level) (Object) this))
 			cir.setReturnValue(0f);
 	}
 
 	@Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",
 		at = @At("RETURN"))
-	private void mcremix$carryAcrossSwap(BlockPos pos, BlockState state, int flags, int recursionLeft,
+	private void esoterra_core$carryAcrossSwap(BlockPos pos, BlockState state, int flags, int recursionLeft,
 		CallbackInfoReturnable<Boolean> cir) {
 		PartSwaps.afterSet((Level) (Object) this, pos);
 	}

@@ -1,21 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:plum_stained_glass_pane",
-    "mcremix:lilac_stained_glass_pane",
-    "mcremix:indigo_stained_glass_pane",
-    "mcremix:periwinkle_stained_glass_pane",
-    "mcremix:malachite_green_stained_glass_pane",
-    "mcremix:mint_stained_glass_pane",
-    "mcremix:maroon_stained_glass_pane",
-    "mcremix:orchid_stained_glass_pane",
-    "mcremix:ochre_stained_glass_pane",
-    "mcremix:tan_stained_glass_pane",
-    "mcremix:sienna_stained_glass_pane",
-    "mcremix:coral_stained_glass_pane",
-    "mcremix:teal_stained_glass_pane",
-    "mcremix:aqua_stained_glass_pane",
-    "mcremix:forest_green_stained_glass_pane",
-    "mcremix:sage_stained_glass_pane"
+    "esoterra_core:plum_stained_glass_pane",
+    "esoterra_core:lilac_stained_glass_pane",
+    "esoterra_core:indigo_stained_glass_pane",
+    "esoterra_core:periwinkle_stained_glass_pane",
+    "esoterra_core:malachite_green_stained_glass_pane",
+    "esoterra_core:mint_stained_glass_pane",
+    "esoterra_core:maroon_stained_glass_pane",
+    "esoterra_core:orchid_stained_glass_pane",
+    "esoterra_core:ochre_stained_glass_pane",
+    "esoterra_core:tan_stained_glass_pane",
+    "esoterra_core:sienna_stained_glass_pane",
+    "esoterra_core:coral_stained_glass_pane",
+    "esoterra_core:teal_stained_glass_pane",
+    "esoterra_core:aqua_stained_glass_pane",
+    "esoterra_core:forest_green_stained_glass_pane",
+    "esoterra_core:sage_stained_glass_pane"
   ]
 }

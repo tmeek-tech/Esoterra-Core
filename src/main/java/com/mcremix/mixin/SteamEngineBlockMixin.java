@@ -21,7 +21,7 @@ public abstract class SteamEngineBlockMixin {
 
 	// Create's classes are not remapped, so the override goes by its SRG name outside the development environment
 	@ModifyReturnValue(method = { "canSurvive", "m_7898_" }, at = @At("RETURN"))
-	private boolean mcremix$notOnOtherMetals(boolean survives, BlockState state, LevelReader level, BlockPos pos) {
+	private boolean esoterra_core$notOnOtherMetals(boolean survives, BlockState state, LevelReader level, BlockPos pos) {
 		return survives && FluidPartMaterial.of(level.getBlockState(pos.relative(SteamEngineBlock.getConnectedDirection(state)
 			.getOpposite()))) == null;
 	}

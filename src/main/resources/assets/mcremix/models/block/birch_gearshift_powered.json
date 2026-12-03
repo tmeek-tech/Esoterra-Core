@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gearshift/block",
-  "textures": {
-    "0": "mcremix:block/birch_gearshift_on",
-    "1": "mcremix:block/birch_gearbox",
-    "2": "mcremix:block/birch_frame",
-    "particle": "mcremix:block/birch_gearshift_on"
-  }
-}

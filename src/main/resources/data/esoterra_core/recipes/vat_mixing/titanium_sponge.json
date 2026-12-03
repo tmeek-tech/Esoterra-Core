@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:titanium_tetrachloride",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:molten_sodium",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:titanium_sponge"
+    },
+    {
+      "item": "esoterra_core:salt",
+      "count": 4
+    }
+  ]
+}

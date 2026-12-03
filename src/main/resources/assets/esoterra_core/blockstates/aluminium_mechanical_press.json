@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "esoterra_core:block/aluminium_mechanical_press/block"
+    },
+    "facing=east": {
+      "model": "esoterra_core:block/aluminium_mechanical_press/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "esoterra_core:block/aluminium_mechanical_press/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "esoterra_core:block/aluminium_mechanical_press/block",
+      "y": 270
+    }
+  }
+}

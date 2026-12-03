@@ -1,0 +1,14 @@
+{
+  "type": "esoterra_core:blast_furnace",
+  "ingredients": [
+    {
+      "item": "minecraft:raw_iron"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:molten_pig_iron",
+      "amount": 90
+    }
+  ]
+}

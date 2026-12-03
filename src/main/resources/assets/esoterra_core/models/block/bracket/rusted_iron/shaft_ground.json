@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/bracket/shaft/ground",
+  "textures": {
+    "bracket": "esoterra_core:block/rusted_iron_bracket",
+    "plate": "esoterra_core:block/rusted_iron_bracket_plate",
+    "particle": "esoterra_core:block/rusted_iron_bracket_plate"
+  }
+}

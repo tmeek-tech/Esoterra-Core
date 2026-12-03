@@ -1,0 +1,27 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:aniline_salt"
+    },
+    {
+      "item": "esoterra_core:aniline_salt"
+    },
+    {
+      "item": "esoterra_core:aniline_salt"
+    },
+    {
+      "item": "esoterra_core:aniline_salt"
+    },
+    {
+      "fluid": "esoterra_core:ferric_chloride",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:black_dye",
+      "count": 8
+    }
+  ]
+}

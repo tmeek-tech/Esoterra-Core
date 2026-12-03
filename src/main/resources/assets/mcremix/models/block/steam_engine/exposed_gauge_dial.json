@@ -1,7 +1,0 @@
-{
-  "parent": "create:block/steam_engine/gauge_dial",
-  "textures": {
-    "0": "mcremix:block/exposed_boiler_gauge",
-    "particle": "mcremix:block/exposed_boiler_gauge"
-  }
-}

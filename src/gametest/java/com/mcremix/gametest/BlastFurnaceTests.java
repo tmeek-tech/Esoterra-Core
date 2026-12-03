@@ -519,7 +519,7 @@ public class BlastFurnaceTests {
 		GT.click(h, player, tall.offset(1, 0, 2), Direction.SOUTH, .5, new ItemStack(Items.FLINT_AND_STEEL));
 		h.assertTrue(player.actionBar.isEmpty() && !whole.isLit(),
 			"a whole furnace with no coke should stay out, saying nothing: " + said(player));
-		h.assertTrue(Keys.of(whole.light()).equals("[mcremix.blast_furnace.no_coke]"), "for want of coke");
+		h.assertTrue(Keys.of(whole.light()).equals("[esoterra_core.blast_furnace.no_coke]"), "for want of coke");
 		charge(h, tall, 4, ModItems.COAL_COKE.asStack());
 		ItemStack flint = new ItemStack(Items.FLINT_AND_STEEL);
 		GT.click(h, player, tall.offset(1, 0, 2), Direction.SOUTH, .5, flint);
@@ -528,7 +528,7 @@ public class BlastFurnaceTests {
 		List<Component> lines = new ArrayList<>();
 		((IHaveGoggleInformation) h.getBlockEntity(topOf(tall, 4))).addToGoggleTooltip(lines, false);
 		String read = Keys.of(lines);
-		h.assertTrue(read.contains("[mcremix.goggles.blast_furnace]") && read.contains("[mcremix.goggles.blast_furnace"
+		h.assertTrue(read.contains("[esoterra_core.goggles.blast_furnace]") && read.contains("[esoterra_core.goggles.blast_furnace"
 			+ ".rings]4"), "goggles on its top should read the furnace, four rings tall: " + read);
 		lines.clear();
 		((IHaveGoggleInformation) h.getBlockEntity(noTop.offset(0, 3, 0))).addToGoggleTooltip(lines, false);
@@ -536,7 +536,7 @@ public class BlastFurnaceTests {
 			"goggles on the ring with nothing on it should say it wants a top: " + Keys.of(lines));
 		lines.clear();
 		((IHaveGoggleInformation) h.getBlockEntity(lone)).addToGoggleTooltip(lines, false);
-		h.assertTrue(Keys.of(lines).contains("[mcremix.goggles.blast_furnace.no_hearth]"),
+		h.assertTrue(Keys.of(lines).contains("[esoterra_core.goggles.blast_furnace.no_hearth]"),
 			"a bosh on the ground should say it has no hearth: " + Keys.of(lines));
 		ItemStack unused = new ItemStack(Items.FLINT_AND_STEEL);
 		GT.click(h, player, lone.offset(1, 0, 2), Direction.SOUTH, .5, unused);
@@ -621,7 +621,7 @@ public class BlastFurnaceTests {
 
 		List<Component> lines = new ArrayList<>();
 		((IHaveGoggleInformation) h.getBlockEntity(ring)).addToGoggleTooltip(lines, false);
-		h.assertTrue(Keys.of(lines).contains("[mcremix.goggles.blast_furnace.burden]1532"),
+		h.assertTrue(Keys.of(lines).contains("[esoterra_core.goggles.blast_furnace.burden]1532"),
 			"goggles on its ring should read what it holds: " + Keys.of(lines));
 		h.succeed();
 	}
@@ -1010,7 +1010,7 @@ public class BlastFurnaceTests {
 		GT.click(h, player, origin, Direction.NORTH, .5, new ItemStack(Items.FLINT_AND_STEEL));
 		h.assertTrue(!stove.isLit() && player.actionBar.isEmpty(),
 			"with no gas it should stay out, saying nothing (Taran asked for no pop-up): " + said(player));
-		h.assertTrue(Keys.of(stove.light()).equals("[mcremix.hot_blast_stove.no_gas]"), "for want of gas");
+		h.assertTrue(Keys.of(stove.light()).equals("[esoterra_core.hot_blast_stove.no_gas]"), "for want of gas");
 		IFluidHandler side = plinth(stove, Direction.WEST);
 		h.assertTrue(side.fill(CoolingTests.water(100), FluidAction.EXECUTE) == 0, "no water goes in");
 		h.assertTrue(side.fill(Chemical.BLAST_FURNACE_GAS.stack(1000), FluidAction.EXECUTE) == 1000,
@@ -1221,10 +1221,10 @@ public class BlastFurnaceTests {
 			.fill(Chemical.HYDROGEN.stack(100), FluidAction.EXECUTE);
 		Component stoveWhy = stove.light();
 		MoonTests.leave(moon, at, at.above(2), at.above(3), at.above(4), stoveCore);
-		h.assertTrue(why != null && Keys.of(why).equals("[mcremix.blast_furnace.no_air]") && !core.isLit(),
+		h.assertTrue(why != null && Keys.of(why).equals("[esoterra_core.blast_furnace.no_air]") && !core.isLit(),
 			"a furnace on the moon should stay out for want of air: " + (why == null ? "it lit" : Keys.of(why)));
 		h.assertTrue(status == Status.NO_AIR, "and its goggles should say so: " + status);
-		h.assertTrue(stoveWhy != null && Keys.of(stoveWhy).equals("[mcremix.blast_furnace.no_air]"),
+		h.assertTrue(stoveWhy != null && Keys.of(stoveWhy).equals("[esoterra_core.blast_furnace.no_air]"),
 			"so should a stove: " + (stoveWhy == null ? "it lit" : Keys.of(stoveWhy)));
 		h.succeed();
 	}

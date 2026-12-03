@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/encased_fan/item",
+  "textures": {
+    "2": "esoterra_core:block/steel_gearbox",
+    "fan_casing": "esoterra_core:block/machine/steel/fan_casing",
+    "particle": "esoterra_core:block/machine/steel/fan_side",
+    "fan_side": "esoterra_core:block/machine/steel/fan_side"
+  }
+}

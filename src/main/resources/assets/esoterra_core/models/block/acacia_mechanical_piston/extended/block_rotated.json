@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_piston/extended/block_rotated",
+  "textures": {
+    "0": "esoterra_core:block/machine/acacia/andesite_casing_piston",
+    "1": "esoterra_core:block/machine/acacia/piston_bottom",
+    "2": "esoterra_core:block/machine/acacia/gearbox",
+    "3": "esoterra_core:block/machine/acacia/piston_inner",
+    "4": "minecraft:block/acacia_planks",
+    "particle": "esoterra_core:block/machine/acacia/andesite_casing_piston"
+  }
+}

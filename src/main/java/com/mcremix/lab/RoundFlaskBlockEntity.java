@@ -821,8 +821,8 @@ public class RoundFlaskBlockEntity extends SmartBlockEntity implements IHaveGogg
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		boolean reflux = refluxCondenser() != null;
 		tooltip.add(CoilCondenserBlockEntity.line(Component.translatable(
-			reflux ? "mcremix.goggles.still.reflux_flask" : "block.mcremix.round_flask")));
-		String key = "mcremix.goggles.still." + job.name().toLowerCase(Locale.ROOT);
+			reflux ? "esoterra_core.goggles.still.reflux_flask" : "block.esoterra_core.round_flask")));
+		String key = "esoterra_core.goggles.still." + job.name().toLowerCase(Locale.ROOT);
 		Component line = job == Job.INCOMPLETE ? Component.translatable(key + "." + missing)
 			: job == Job.TOO_COLD ? Component.translatable(key, heat.displayName())
 			: Component.translatable(key);
@@ -831,15 +831,15 @@ public class RoundFlaskBlockEntity extends SmartBlockEntity implements IHaveGogg
 		if (vapour > 0) {
 			Component what = recipe != null && cut < recipe.cuts().size() ? recipe.cuts().get(cut).getDisplayName()
 				: Component.literal("?");
-			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.still.vapour", vapour,
+			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("esoterra_core.goggles.still.vapour", vapour,
 				what).withStyle(ChatFormatting.YELLOW)));
 		}
 		if (recipe != null)
-			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.still.cut",
+			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("esoterra_core.goggles.still.cut",
 				Math.min(cut + 1, recipe.cuts().size()), recipe.cuts().size()).withStyle(ChatFormatting.GRAY)));
 		for (FluidStack fluid : contents())
 			if (!fluid.isEmpty())
-				tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.still.holds",
+				tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("esoterra_core.goggles.still.holds",
 					fluid.getDisplayName(), fluid.getAmount()).withStyle(ChatFormatting.GRAY)));
 		return true;
 	}

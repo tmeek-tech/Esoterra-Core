@@ -24,7 +24,7 @@ public class MultiPlayerGameModeMixin {
 	private Minecraft minecraft;
 
 	@Inject(method = "isServerControlledInventory", at = @At("HEAD"), cancellable = true)
-	private void mcremix$ownInventoryWithoutAChest(CallbackInfoReturnable<Boolean> cir) {
+	private void esoterra_core$ownInventoryWithoutAChest(CallbackInfoReturnable<Boolean> cir) {
 		if (minecraft.player != null && minecraft.player.getVehicle() instanceof OffRoader car && !car.hasChest())
 			cir.setReturnValue(false);
 	}

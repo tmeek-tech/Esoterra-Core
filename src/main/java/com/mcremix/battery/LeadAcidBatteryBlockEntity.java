@@ -133,12 +133,12 @@ public class LeadAcidBatteryBlockEntity extends MultiBlockBatteryEntity implemen
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		LeadAcidBatteryBlockEntity battery = controllerOrSelf();
-		tooltip.add(line(Component.translatable("block.mcremix.lead_acid_battery")));
-		tooltip.add(line(Component.translatable("mcremix.goggles.lead_acid_battery.charge",
+		tooltip.add(line(Component.translatable("block.esoterra_core.lead_acid_battery")));
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.lead_acid_battery.charge",
 			String.format("%,d", Math.round(battery.energy / 3600)), String.format("%,d", Math.round(battery.capacity / 3600)))
 			.withStyle(ChatFormatting.GRAY)));
 		if (isGassing())
-			tooltip.add(line(Component.translatable("mcremix.goggles.lead_acid_battery.gassing")
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.lead_acid_battery.gassing")
 				.withStyle(ChatFormatting.GOLD)));
 		return true;
 	}

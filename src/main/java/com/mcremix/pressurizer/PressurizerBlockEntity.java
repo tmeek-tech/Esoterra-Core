@@ -801,7 +801,7 @@ public class PressurizerBlockEntity extends KineticBlockEntity {
 	/** Its own goggle lines, under Create's stress ones: what it is doing, what it holds and what it has made. */
 	public void addStatus(List<Component> tooltip) {
 		tooltip.add(line(getBlockState().getBlock().getName()));
-		String key = "mcremix.goggles.pressurizer." + job.name().toLowerCase(Locale.ROOT);
+		String key = "esoterra_core.goggles.pressurizer." + job.name().toLowerCase(Locale.ROOT);
 		MutableComponent doing = switch (job) {
 			case TOO_SLOW -> Component.translatable(key, wantsSpeed);
 			case TOO_COLD -> Component.translatable(key, wantsHeat.displayName());
@@ -813,33 +813,33 @@ public class PressurizerBlockEntity extends KineticBlockEntity {
 		};
 		tooltip.add(line(doing.withStyle(job.color)));
 		if (!feed.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.pressurizer.feed", feed.getFluid().getDisplayName(),
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.pressurizer.feed", feed.getFluid().getDisplayName(),
 				feed.getFluidAmount()).withStyle(ChatFormatting.GRAY)));
 		if (!coFeed.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.pressurizer.feed",
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.pressurizer.feed",
 				coFeed.getFluid().getDisplayName(), coFeed.getFluidAmount()).withStyle(ChatFormatting.GRAY)));
 		if (!gas.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.pressurizer.gas", gas.getFluid().getDisplayName(),
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.pressurizer.gas", gas.getFluid().getDisplayName(),
 				gas.getFluidAmount()).withStyle(ChatFormatting.GRAY)));
 		for (int slot = 0; slot < SEALING_SLOTS; slot++) {
 			ItemStack held = sealing.getStackInSlot(slot);
 			if (!held.isEmpty())
-				tooltip.add(line(Component.translatable("mcremix.goggles.pressurizer.to_seal", held.getCount(),
+				tooltip.add(line(Component.translatable("esoterra_core.goggles.pressurizer.to_seal", held.getCount(),
 					held.getHoverName()).withStyle(ChatFormatting.GRAY)));
 		}
 		ItemStack lying = catalyst.getStackInSlot(0);
 		if (!lying.isEmpty()) {
 			PressurizingRecipe recipe = recipe();
 			int lasts = recipe == null || recipe.catalyst() == null ? 0 : recipe.catalystLasts();
-			tooltip.add(line(Component.translatable("mcremix.goggles.pressurizer.catalyst", lying.getCount(),
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.pressurizer.catalyst", lying.getCount(),
 				lying.getHoverName(), lasts == 0 ? 0 : 100 * catalystWear / lasts).withStyle(ChatFormatting.AQUA)));
 		}
 		if (!output.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.pressurizer.output",
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.pressurizer.output",
 				output.getFluid().getDisplayName(), output.getFluidAmount()).withStyle(ChatFormatting.GRAY)));
 		ItemStack stack = made.getStackInSlot(0);
 		if (!stack.isEmpty())
-			tooltip.add(line(Component.translatable("mcremix.goggles.pressurizer.made", stack.getCount(),
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.pressurizer.made", stack.getCount(),
 				stack.getHoverName()).withStyle(ChatFormatting.GRAY)));
 	}
 
@@ -875,10 +875,10 @@ public class PressurizerBlockEntity extends KineticBlockEntity {
 		List<FluidStack> gases = wanted.getMatchingFluidStacks();
 		Component name = gases.isEmpty() ? Component.empty() : gases.get(0).getDisplayName();
 		int more = wanted.getRequiredAmount() - (wanted.test(gas.getFluid()) ? gas.getFluidAmount() : 0);
-		Component gasWanted = Component.translatable("mcremix.goggles.pressurizer.gas_wanted", more, name);
+		Component gasWanted = Component.translatable("esoterra_core.goggles.pressurizer.gas_wanted", more, name);
 		if (KindSlots.unmet(nearest.getIngredients(), sealing).isEmpty())
 			return gasWanted;
-		return Component.empty().append(items).append(Component.translatable("mcremix.goggles.wants.and"))
+		return Component.empty().append(items).append(Component.translatable("esoterra_core.goggles.wants.and"))
 			.append(gasWanted);
 	}
 
@@ -895,9 +895,9 @@ public class PressurizerBlockEntity extends KineticBlockEntity {
 		PressurizingRecipe recipe = recipe();
 		if (recipe != null && recipe.coFeed() != null && feed.getFluidAmount() >= recipe.feed().getRequiredAmount()
 			&& !recipe.coFeed().getMatchingFluidStacks().isEmpty())
-			return Component.translatable("mcremix.goggles.pressurizer.waiting_for", recipe.coFeed().getRequiredAmount(),
+			return Component.translatable("esoterra_core.goggles.pressurizer.waiting_for", recipe.coFeed().getRequiredAmount(),
 				recipe.coFeed().getMatchingFluidStacks().get(0).getDisplayName());
-		return Component.translatable("mcremix.goggles.pressurizer.waiting");
+		return Component.translatable("esoterra_core.goggles.pressurizer.waiting");
 	}
 
 	private static Component line(Component text) {

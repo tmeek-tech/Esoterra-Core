@@ -414,23 +414,23 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 		boolean kinetic = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		if (kinetic)
 			tooltip.add(Component.empty());
-		tooltip.add(line(Component.translatable("block.mcremix.bessemer_converter")));
-		tooltip.add(line(Component.translatable("mcremix.goggles.crucible.holds", stored(), HOLDS)
+		tooltip.add(line(Component.translatable("block.esoterra_core.bessemer_converter")));
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.crucible.holds", stored(), HOLDS)
 			.withStyle(ChatFormatting.GRAY)));
 		if (pig > 0)
 			tooltip.add(metal(MoltenMetal.PIG_IRON, pig));
 		if (steel > 0)
 			tooltip.add(metal(MoltenMetal.STEEL, steel));
 		if (blast != Blast.NONE)
-			tooltip.add(line(Component.translatable(blast == Blast.OXYGEN ? "mcremix.goggles.bessemer_converter.oxygen"
-				: "mcremix.goggles.bessemer_converter.air", Math.round(blastRate)).withStyle(ChatFormatting.GOLD)));
+			tooltip.add(line(Component.translatable(blast == Blast.OXYGEN ? "esoterra_core.goggles.bessemer_converter.oxygen"
+				: "esoterra_core.goggles.bessemer_converter.air", Math.round(blastRate)).withStyle(ChatFormatting.GOLD)));
 		else if (pig > 0)
-			tooltip.add(line(Component.translatable(tilt >= BLOWS_BELOW ? "mcremix.goggles.bessemer_converter.tipped"
-				: "mcremix.goggles.bessemer_converter.no_blast", Math.round(BLOWS_BELOW))
+			tooltip.add(line(Component.translatable(tilt >= BLOWS_BELOW ? "esoterra_core.goggles.bessemer_converter.tipped"
+				: "esoterra_core.goggles.bessemer_converter.no_blast", Math.round(BLOWS_BELOW))
 				.withStyle(ChatFormatting.DARK_GRAY)));
 		if (tilt > 0)
-			tooltip.add(line(Component.translatable(pouring.isEmpty() ? "mcremix.goggles.crucible.tipped"
-				: "mcremix.goggles.crucible.pouring", Math.round(tilt)).withStyle(ChatFormatting.GRAY)));
+			tooltip.add(line(Component.translatable(pouring.isEmpty() ? "esoterra_core.goggles.crucible.tipped"
+				: "esoterra_core.goggles.crucible.pouring", Math.round(tilt)).withStyle(ChatFormatting.GRAY)));
 		return true;
 	}
 

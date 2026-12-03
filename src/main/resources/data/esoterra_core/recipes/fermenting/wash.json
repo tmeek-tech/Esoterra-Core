@@ -1,0 +1,26 @@
+{
+  "type": "esoterra_core:fermenting",
+  "processingTime": 600,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:wash",
+      "amount": 1000
+    },
+    {
+      "fluid": "esoterra_core:carbon_dioxide",
+      "amount": 50
+    }
+  ]
+}

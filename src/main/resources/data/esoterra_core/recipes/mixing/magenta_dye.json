@@ -1,0 +1,31 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:aniline_salt"
+    },
+    {
+      "item": "esoterra_core:aniline_salt"
+    },
+    {
+      "item": "esoterra_core:aniline_salt"
+    },
+    {
+      "item": "esoterra_core:aniline_salt"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "fluid": "esoterra_core:nitrobenzene",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:magenta_dye",
+      "count": 8
+    }
+  ],
+  "heatRequirement": "heated"
+}

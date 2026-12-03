@@ -6,7 +6,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 
-/** An item that burns. How hot it burns in a kiln comes from the mcremix:kiln_fuel/* tags. */
+/** An item that burns. How hot it burns in a kiln comes from the esoterra_core:kiln_fuel/* tags. */
 public class FuelItem extends Item {
 	private final int burnTime;
 

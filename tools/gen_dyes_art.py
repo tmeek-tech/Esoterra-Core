@@ -32,7 +32,7 @@ def items():
     import gen_chem_items
     for name in ITEMS:
         G.save_png(gen_chem_items.texture(name), G.asset('textures', 'item', name + '.png'))
-        A.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+        A.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
 
 def sulfur_block():
@@ -57,6 +57,6 @@ def sulfur_block():
                 col = glint
             img.putpixel((x, y), col + (255,))
     A.png(img, 'sulfur_block')
-    A.model('sulfur_block', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'mcremix:block/sulfur_block'}})
-    A.states('sulfur_block', {'variants': {'': {'model': 'mcremix:block/sulfur_block'}}})
-    A.item_model('sulfur_block', {'parent': 'mcremix:block/sulfur_block'})
+    A.model('sulfur_block', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'esoterra_core:block/sulfur_block'}})
+    A.states('sulfur_block', {'variants': {'': {'model': 'esoterra_core:block/sulfur_block'}}})
+    A.item_model('sulfur_block', {'parent': 'esoterra_core:block/sulfur_block'})

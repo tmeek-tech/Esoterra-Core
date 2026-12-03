@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:sulfur_block"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:sulfur",
+    "count": 9
+  }
+}

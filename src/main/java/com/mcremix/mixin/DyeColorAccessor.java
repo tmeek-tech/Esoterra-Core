@@ -10,7 +10,7 @@ import net.minecraft.world.level.material.MapColor;
 @Mixin(DyeColor.class)
 public interface DyeColorAccessor {
 	@Invoker("<init>")
-	static DyeColor mcremix$create(String constant, int ordinal, int id, String name, int textureDiffuseColor,
+	static DyeColor esoterra_core$create(String constant, int ordinal, int id, String name, int textureDiffuseColor,
 		MapColor mapColor, int fireworkColor, int textColor) {
 		throw new AssertionError();
 	}

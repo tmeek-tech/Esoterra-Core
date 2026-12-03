@@ -1,0 +1,19 @@
+{
+  "type": "powergrid:magnetization",
+  "ingredients": [
+    {
+      "item": "esoterra_core:magnetite"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 9
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 9,
+      "chance": 0.75
+    }
+  ]
+}

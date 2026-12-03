@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "create:limestone"
+  },
+  "result": {
+    "item": "esoterra_core:quicklime"
+  },
+  "heat": "searing",
+  "time": 200,
+  "byproduct": {
+    "fluid": "esoterra_core:carbon_dioxide",
+    "amount": 50
+  }
+}

@@ -22,7 +22,7 @@ public abstract class MapBannerMixin {
 	@Shadow @Final private DyeColor color;
 
 	@Inject(method = "getDecoration", at = @At("HEAD"), cancellable = true)
-	private void mcremix$nearestFlag(CallbackInfoReturnable<MapDecoration.Type> cir) {
+	private void esoterra_core$nearestFlag(CallbackInfoReturnable<MapDecoration.Type> cir) {
 		NewColour c = NewColour.of(color);
 		if (c != null)
 			cir.setReturnValue(MapDecoration.Type.valueOf("BANNER_" + c.nearestVanilla().name()));

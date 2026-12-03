@@ -1,0 +1,8 @@
+{
+  "parent": "esoterra_core:block/jungle_bearing/item",
+  "textures": {
+    "back": "esoterra_core:block/machine/jungle/gearbox",
+    "side": "esoterra_core:block/machine/jungle/mechanical_bearing_side",
+    "top": "create:block/bearing_top"
+  }
+}

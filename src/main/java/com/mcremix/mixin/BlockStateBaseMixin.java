@@ -50,13 +50,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public abstract class BlockStateBaseMixin {
 
 	@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
-	private void mcremix$weather(ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
+	private void esoterra_core$weather(ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
 		if (Weathering.randomTick((BlockState) (Object) this, level, pos, random))
 			ci.cancel();
 	}
 
 	@Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)
-	private void mcremix$mustBeHeld(LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
+	private void esoterra_core$mustBeHeld(LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
 		BlockState state = (BlockState) (Object) this;
 		if (state.getBlock() instanceof BracketBlock)
 			cir.setReturnValue(Brackets.isBolted(level, pos, state));
@@ -70,7 +70,7 @@ public abstract class BlockStateBaseMixin {
 
 	@Inject(method = "getShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;",
 		at = @At("HEAD"), cancellable = true)
-	private void mcremix$bracketShape(BlockGetter level, BlockPos pos, CollisionContext context,
+	private void esoterra_core$bracketShape(BlockGetter level, BlockPos pos, CollisionContext context,
 		CallbackInfoReturnable<VoxelShape> cir) {
 		BlockState state = (BlockState) (Object) this;
 		if (state.getBlock() instanceof BracketBlock)
@@ -79,18 +79,18 @@ public abstract class BlockStateBaseMixin {
 
 	@Inject(method = "canBeReplaced(Lnet/minecraft/world/item/context/BlockPlaceContext;)Z", at = @At("HEAD"),
 		cancellable = true)
-	private void mcremix$partIntoBracket(BlockPlaceContext context, CallbackInfoReturnable<Boolean> cir) {
+	private void esoterra_core$partIntoBracket(BlockPlaceContext context, CallbackInfoReturnable<Boolean> cir) {
 		if (((BlockState) (Object) this).getBlock() instanceof BracketBlock && Brackets.takesPart(context.getItemInHand()))
 			cir.setReturnValue(true);
 	}
 
 	@Inject(method = "onRemove", at = @At("HEAD"))
-	private void mcremix$carryAcrossSwap(Level level, BlockPos pos, BlockState next, boolean isMoving, CallbackInfo ci) {
+	private void esoterra_core$carryAcrossSwap(Level level, BlockPos pos, BlockState next, boolean isMoving, CallbackInfo ci) {
 		PartSwaps.beforeRemove(level, pos, (BlockState) (Object) this, next, isMoving);
 	}
 
 	@Inject(method = "onPlace", at = @At("RETURN"))
-	private void mcremix$checkPlaced(Level level, BlockPos pos, BlockState old, boolean isMoving, CallbackInfo ci) {
+	private void esoterra_core$checkPlaced(Level level, BlockPos pos, BlockState old, boolean isMoving, CallbackInfo ci) {
 		BlockState state = (BlockState) (Object) this;
 		if (FrictionPoints.mustBeHeld(state) && ShaftSupport.enabled())
 			ShaftSupport.enqueue(level, pos);
@@ -106,7 +106,7 @@ public abstract class BlockStateBaseMixin {
 	}
 
 	@Inject(method = "updateShape", at = @At("HEAD"), cancellable = true)
-	private void mcremix$bracketFallsOff(Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos,
+	private void esoterra_core$bracketFallsOff(Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos,
 		BlockPos neighbourPos, CallbackInfoReturnable<BlockState> cir) {
 		BlockState state = (BlockState) (Object) this;
 		if (state.getBlock() instanceof BracketBlock && direction == Brackets.foot(state)
@@ -115,7 +115,7 @@ public abstract class BlockStateBaseMixin {
 	}
 
 	@Inject(method = "updateShape", at = @At("RETURN"))
-	private void mcremix$recheckHold(Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos,
+	private void esoterra_core$recheckHold(Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos,
 		BlockPos neighbourPos, CallbackInfoReturnable<BlockState> cir) {
 		BlockState state = cir.getReturnValue();
 		if (FrictionPoints.mustBeHeld(state))

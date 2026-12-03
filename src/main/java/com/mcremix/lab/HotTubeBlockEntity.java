@@ -171,10 +171,10 @@ public class HotTubeBlockEntity extends BenchGlassBlockEntity {
 		Optional<SteelFurnaceRecipe> found = find(level, in[0].getFluid(), catalyst());
 		// every catalyst that would do, ethanol's two among them (0.71.0)
 		if (found.isPresent() && job.equals("no_catalyst"))
-			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.bench.needs",
+			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("esoterra_core.goggles.bench.needs",
 				SteelFurnaceRecipe.catalystNames(jobsFor(level, in[0].getFluid()))).withStyle(ChatFormatting.RED)));
 		if (found.isPresent() && wear > 0)
-			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.steel_furnace.wear",
+			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("esoterra_core.goggles.steel_furnace.wear",
 				found.get().catalyst().getItems()[0].getHoverName(), 100 * wear / found.get().catalystLasts())
 				.withStyle(ChatFormatting.GRAY)));
 	}

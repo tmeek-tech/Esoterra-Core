@@ -208,14 +208,14 @@ public class SandMoldItem extends BlockItem {
 	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
 		MoltenMetal metal = metal(stack);
 		if (metal == null) {
-			tooltip.add(Component.translatable("mcremix.mold.empty", capacity).withStyle(ChatFormatting.GRAY));
+			tooltip.add(Component.translatable("esoterra_core.mold.empty", capacity).withStyle(ChatFormatting.GRAY));
 			return;
 		}
-		Component name = Component.translatable("fluid.mcremix.molten_" + metal.id);
+		Component name = Component.translatable("fluid.esoterra_core.molten_" + metal.id);
 		if (cooling(stack) > 0)
-			tooltip.add(Component.translatable("mcremix.mold.setting", name).withStyle(ChatFormatting.GOLD));
+			tooltip.add(Component.translatable("esoterra_core.mold.setting", name).withStyle(ChatFormatting.GOLD));
 		else
-			tooltip.add(Component.translatable("mcremix.mold.holds", amount(stack), capacity, name)
+			tooltip.add(Component.translatable("esoterra_core.mold.holds", amount(stack), capacity, name)
 				.withStyle(ChatFormatting.GRAY));
 	}
 }

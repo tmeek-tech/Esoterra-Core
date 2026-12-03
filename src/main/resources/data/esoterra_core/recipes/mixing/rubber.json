@@ -1,0 +1,27 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:raw_rubber"
+    },
+    {
+      "item": "esoterra_core:raw_rubber"
+    },
+    {
+      "item": "esoterra_core:raw_rubber"
+    },
+    {
+      "item": "esoterra_core:raw_rubber"
+    },
+    {
+      "tag": "forge:dusts/sulfur"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:rubber",
+      "count": 4
+    }
+  ]
+}

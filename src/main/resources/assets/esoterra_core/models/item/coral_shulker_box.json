@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/template_shulker_box",
+  "textures": {
+    "particle": "esoterra_core:block/coral_shulker_box"
+  }
+}

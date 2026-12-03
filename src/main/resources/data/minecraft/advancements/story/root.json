@@ -4,7 +4,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "mcremix:crafting_tables"
+            "tag": "esoterra_core:crafting_tables"
           }
         ]
       },

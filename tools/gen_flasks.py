@@ -59,18 +59,18 @@ def elements(lift=0):
 
 def model():
     """The flask in hand, and standing in a lab bench (Taran, 2026-11-30: every piece of glassware right-clicks onto a
-    bench), where it is a block, mcremix:flask: a pixel up, on the bench's base rather than down in it, so even a
+    bench), where it is a block, esoterra_core:flask: a pixel up, on the bench's base rather than down in it, so even a
     little in it shows above the base; in the lab's own glass, as the rest of the glass on benches is, cracking as it
     does. The bench's clamp rings its neck (gen_assets' bench_parts)."""
-    lab = {'glass': 'mcremix:block/lab_glass', 'cork': 'mcremix:item/flask_cork', 'particle': 'mcremix:block/lab_glass'}
+    lab = {'glass': 'esoterra_core:block/lab_glass', 'cork': 'esoterra_core:item/flask_cork', 'particle': 'esoterra_core:block/lab_glass'}
     G.write_json(G.asset('models', 'block', 'flask.json'),
                  {'parent': 'minecraft:block/block', 'textures': lab, 'elements': elements(1)})
     G.write_json(G.asset('models', 'block', 'flask_cracked.json'),
-                 {'parent': 'mcremix:block/flask', 'textures': {'glass': 'mcremix:block/lab_glass_cracked',
-                                                                'particle': 'mcremix:block/lab_glass_cracked'}})
+                 {'parent': 'esoterra_core:block/flask', 'textures': {'glass': 'esoterra_core:block/lab_glass_cracked',
+                                                                'particle': 'esoterra_core:block/lab_glass_cracked'}})
     G.write_json(G.asset('models', 'item', 'flask.json'), {
-        'textures': {'glass': 'mcremix:item/flask_glass', 'cork': 'mcremix:item/flask_cork',
-                     'particle': 'mcremix:item/flask_glass'},
+        'textures': {'glass': 'esoterra_core:item/flask_glass', 'cork': 'esoterra_core:item/flask_cork',
+                     'particle': 'esoterra_core:item/flask_glass'},
         'elements': elements(),
         # a small bottle, so drawn larger than a block is: it fills a slot, and sits in the hand like a potion
         'display': {
@@ -90,4 +90,4 @@ def recipe():
     # a glass bottle, stoppered: any wooden button does for the cork
     G.recipe('crafting/flask', {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
                                 'ingredients': [G.item('minecraft:glass_bottle'), {'tag': 'minecraft:wooden_buttons'}],
-                                'result': G.item('mcremix:flask')})
+                                'result': G.item('esoterra_core:flask')})

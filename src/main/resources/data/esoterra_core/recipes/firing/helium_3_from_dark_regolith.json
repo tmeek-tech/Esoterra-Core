@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:dark_regolith"
+  },
+  "result": {
+    "item": "minecraft:glass"
+  },
+  "heat": "blazing",
+  "time": 200,
+  "byproduct": {
+    "fluid": "esoterra_core:helium_3",
+    "amount": 25
+  }
+}

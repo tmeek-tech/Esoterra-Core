@@ -1,0 +1,7 @@
+{
+  "parent": "esoterra_core:block/large_cogwheel_shaftless_base",
+  "textures": {
+    "4": "esoterra_core:block/oxidized_copper_large_cogwheel",
+    "particle": "esoterra_core:block/oxidized_copper_large_cogwheel"
+  }
+}

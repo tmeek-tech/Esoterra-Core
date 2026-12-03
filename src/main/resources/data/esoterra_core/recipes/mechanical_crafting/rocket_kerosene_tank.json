@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "B": {
+      "tag": "forge:plates/brass"
+    },
+    "T": {
+      "item": "esoterra_core:titanium_plating"
+    },
+    "F": {
+      "item": "esoterra_core:steel_fluid_tank"
+    },
+    "I": {
+      "item": "esoterra_core:steel_fluid_pipe"
+    }
+  },
+  "pattern": [
+    " BBBBB ",
+    "TTTTTTT",
+    "TTFFFTT",
+    "TTTTTTT",
+    " BBIBB "
+  ],
+  "result": {
+    "item": "esoterra_core:rocket_kerosene_tank"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "esoterra_core:block/sand_ingot_mold"
+    },
+    "facing=east": {
+      "model": "esoterra_core:block/sand_ingot_mold",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "esoterra_core:block/sand_ingot_mold",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "esoterra_core:block/sand_ingot_mold",
+      "y": 270
+    }
+  }
+}

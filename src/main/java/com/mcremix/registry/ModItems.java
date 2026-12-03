@@ -80,7 +80,7 @@ public class ModItems {
 
 	/**
 	 * Bitumen boiled down over Searing heat, as in a refinery's coker drums: a second coke, which does whatever Coal Coke
-	 * does (the {@code mcremix:coke} tag). Burns Searing.
+	 * does (the {@code esoterra_core:coke} tag). Burns Searing.
 	 */
 	public static final ItemEntry<FuelItem> PETROLEUM_COKE = REGISTRATE.item("petroleum_coke", p -> new FuelItem(p, 3200))
 		.register();
@@ -158,7 +158,7 @@ public class ModItems {
 
 	/**
 	 * A waxy plastic sleeve for a shaft to turn in, pressed from polyethylene pellets over a heated basin. Aluminium and
-	 * titanium friction points take one, as the item tag mcremix:polyethylene.
+	 * titanium friction points take one, as the item tag esoterra_core:polyethylene.
 	 */
 	public static final ItemEntry<Item> POLYETHYLENE_BUSHING = REGISTRATE.item("polyethylene_bushing", Item::new)
 		.register();

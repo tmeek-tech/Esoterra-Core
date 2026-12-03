@@ -1,0 +1,26 @@
+{
+  "type": "esoterra_core:pressurizing",
+  "heat": "hot",
+  "min_speed": 256,
+  "processingTime": 20,
+  "catalyst_lasts": 16000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:iron_catalyst"
+    },
+    {
+      "fluid": "esoterra_core:nitrogen",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 300
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:ammonia",
+      "amount": 200
+    }
+  ]
+}

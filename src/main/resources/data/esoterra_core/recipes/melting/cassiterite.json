@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "esoterra_core:cassiterite"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_tin",
+    "amount": 90
+  },
+  "heat": "hot"
+}

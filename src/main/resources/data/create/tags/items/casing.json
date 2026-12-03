@@ -1,9 +1,9 @@
 {
   "replace": false,
   "values": [
-    "mcremix:iron_casing",
-    "mcremix:steel_casing",
-    "mcremix:aluminium_casing",
-    "mcremix:titanium_casing"
+    "esoterra_core:iron_casing",
+    "esoterra_core:steel_casing",
+    "esoterra_core:aluminium_casing",
+    "esoterra_core:titanium_casing"
   ]
 }

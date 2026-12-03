@@ -1,0 +1,19 @@
+{
+  "type": "esoterra_core:airing",
+  "processingTime": 400,
+  "ingredients": [
+    {
+      "tag": "forge:ingots/copper"
+    },
+    {
+      "fluid": "esoterra_core:vinegar",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:teal_dye",
+      "count": 4
+    }
+  ]
+}

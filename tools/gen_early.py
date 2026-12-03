@@ -12,7 +12,7 @@ Fire (0.85.0, Taran's ask of 2026-12-01): the campfire is two sticks on two logs
 
 Flint: flint knapped on stone (flint/Knapping) gives Knapped Flint, which makes a pickaxe, hatchet, shovel, hoe and
 knife in vanilla's shapes (flint/FlintTools), but for the hatchet: logs break only with an axe (flint/LogsNeedAnAxe,
-the mcremix:needs_an_axe tag written here), so the hatchet comes first and crafts in the inventory's 2x2 grid, from
+the esoterra_core:needs_an_axe tag written here), so the hatchet comes first and crafts in the inventory's 2x2 grid, from
 knapped flint and a stick that leaves drop more often (flint/LeafSticksModifier, written here). Wooden and stone tools
 are no longer made: their recipes are off, the loot modifier written here swaps them for flint ones in any loot, and
 the code takes them out of JEI, the creative tabs, mobs' hands and trades (flint/OldTools). The Ponder scene's text is
@@ -165,16 +165,16 @@ def textures():
 
 def models():
     D.item_model('knapped_flint', {'parent': 'minecraft:item/generated',
-                                   'textures': {'layer0': 'mcremix:item/knapped_flint'}})
+                                   'textures': {'layer0': 'esoterra_core:item/knapped_flint'}})
     for tool in TOOLS:
         D.item_model('flint_' + tool, {'parent': 'minecraft:item/handheld',
-                                       'textures': {'layer0': f'mcremix:item/flint_{tool}'}})
+                                       'textures': {'layer0': f'esoterra_core:item/flint_{tool}'}})
 
 
 # ------------------------------------------------------------------------------------------------ data
 
 def recipes():
-    flint, stick = G.item('mcremix:knapped_flint'), {'tag': 'forge:rods/wooden'}
+    flint, stick = G.item('esoterra_core:knapped_flint'), {'tag': 'forge:rods/wooden'}
     shapes = {
         'pickaxe': ['KKK', ' S ', ' S '],
         'hatchet': ['KK', 'KS'],  # 2x2, so it can come first: logs need an axe
@@ -185,14 +185,14 @@ def recipes():
     for tool, pattern in shapes.items():
         G.recipe('crafting/flint_' + tool, {
             'type': 'minecraft:crafting_shaped', 'category': 'equipment', 'pattern': pattern,
-            'key': {'K': flint, 'S': stick}, 'result': G.item('mcremix:flint_' + tool)})
+            'key': {'K': flint, 'S': stick}, 'result': G.item('esoterra_core:flint_' + tool)})
     for material in ('wooden', 'stone'):
         for kind in REPLACES.values():
             G.disabled('minecraft', f'{material}_{kind}')
     # the recipe book learns each once there is Knapped Flint to make it with, as vanilla's did with cobblestone
     for tool in TOOLS:
         unlock('combat' if tool == 'knife' else 'tools', 'crafting/flint_' + tool, 'has_knapped_flint',
-               {'items': ['mcremix:knapped_flint']})
+               {'items': ['esoterra_core:knapped_flint']})
 
     # a campfire is two sticks on two logs (Taran, 0.85.0): no coal, and it crafts in the inventory's 2x2 grid. It goes
     # down unlit, and a stick rubbed on it lights it (kiln/FireByFriction). Vanilla's own id, so the recipe book still
@@ -211,7 +211,7 @@ def recipes():
         'result': G.item('minecraft:cookie', 8), 'show_notification': True})
     # a water bottle kneads flour into dough as Create's water bucket does, and is given back
     G.recipe('crafting/dough_from_water_bottle', {
-        'type': 'mcremix:crafting_shapeless_keep_bottle', 'category': 'misc',
+        'type': 'esoterra_core:crafting_shapeless_keep_bottle', 'category': 'misc',
         'ingredients': [{'tag': 'forge:flour/wheat'},
                         {'type': 'forge:partial_nbt', 'item': 'minecraft:potion', 'nbt': {'Potion': 'minecraft:water'}}],
         'result': G.item('create:dough')})
@@ -220,48 +220,48 @@ def recipes():
 
 def unlock(group, recipe, criterion, items):
     """A recipe advancement as vanilla's: the recipe book learns `recipe` once the player holds `items`."""
-    G.write_json(G.data('mcremix', 'advancements', 'recipes', group, recipe.split('/')[-1] + '.json'), {
+    G.write_json(G.data('esoterra_core', 'advancements', 'recipes', group, recipe.split('/')[-1] + '.json'), {
         'parent': 'minecraft:recipes/root',
         'criteria': {
             criterion: {'conditions': {'items': [items]}, 'trigger': 'minecraft:inventory_changed'},
-            'has_the_recipe': {'conditions': {'recipe': 'mcremix:' + recipe}, 'trigger': 'minecraft:recipe_unlocked'}},
+            'has_the_recipe': {'conditions': {'recipe': 'esoterra_core:' + recipe}, 'trigger': 'minecraft:recipe_unlocked'}},
         'requirements': [[criterion, 'has_the_recipe']],
-        'rewards': {'recipes': ['mcremix:' + recipe]},
+        'rewards': {'recipes': ['esoterra_core:' + recipe]},
         'sends_telemetry_event': False})
 
 
 def tags():
-    tools = [f'mcremix:flint_{tool}' for tool in TOOLS]
-    D.add_tag('mcremix', 'items', 'flint_tools', tools)
+    tools = [f'esoterra_core:flint_{tool}' for tool in TOOLS]
+    D.add_tag('esoterra_core', 'items', 'flint_tools', tools)
     for tool in TOOLS:
-        D.add_tag('minecraft', 'items', KIND_TAGS[tool], [f'mcremix:flint_{tool}'])
+        D.add_tag('minecraft', 'items', KIND_TAGS[tool], [f'esoterra_core:flint_{tool}'])
     # vanilla lists its pickaxes by name for amethyst clusters to drop all four shards
-    D.add_tag('minecraft', 'items', 'cluster_max_harvestables', ['mcremix:flint_pickaxe'])
+    D.add_tag('minecraft', 'items', 'cluster_max_harvestables', ['esoterra_core:flint_pickaxe'])
     # what flint is knapped on: natural stone of the overworld and the nether, cobblestone, and the stone anvils
-    D.add_tag('mcremix', 'blocks', 'knapping_stones', [
+    D.add_tag('esoterra_core', 'blocks', 'knapping_stones', [
         '#minecraft:base_stone_overworld', '#minecraft:base_stone_nether', '#forge:cobblestone', '#forge:stone',
-        'minecraft:smooth_stone', 'mcremix:stone_anvil', 'mcremix:chipped_stone_anvil', 'mcremix:damaged_stone_anvil'])
+        'minecraft:smooth_stone', 'esoterra_core:stone_anvil', 'esoterra_core:chipped_stone_anvil', 'esoterra_core:damaged_stone_anvil'])
     # nothing needs flint in particular (FlintTools.FLINT ranks after stone, so it mines whatever stone did)
-    D.add_tag('mcremix', 'blocks', 'needs_flint_tool', [])
+    D.add_tag('esoterra_core', 'blocks', 'needs_flint_tool', [])
     # what bare hands, or any tool but an axe, make no headway on (flint/LogsNeedAnAxe)
-    D.add_tag('mcremix', 'blocks', 'needs_an_axe', ['#minecraft:logs'])
+    D.add_tag('esoterra_core', 'blocks', 'needs_an_axe', ['#minecraft:logs'])
 
 
 def loot():
-    G.write_json(G.data('mcremix', 'loot_modifiers', 'swap_old_tools.json'),
-                 {'type': 'mcremix:swap_old_tools', 'conditions': []})
+    G.write_json(G.data('esoterra_core', 'loot_modifiers', 'swap_old_tools.json'),
+                 {'type': 'esoterra_core:swap_old_tools', 'conditions': []})
     # leaves drop a stick a tenth of the time on top of vanilla's fiftieth, unless taken whole by shears or silk touch
-    G.write_json(G.data('mcremix', 'loot_modifiers', 'leaf_sticks.json'),
-                 {'type': 'mcremix:leaf_sticks', 'conditions': [{'condition': 'minecraft:survives_explosion'}],
+    G.write_json(G.data('esoterra_core', 'loot_modifiers', 'leaf_sticks.json'),
+                 {'type': 'esoterra_core:leaf_sticks', 'conditions': [{'condition': 'minecraft:survives_explosion'}],
                   'chance': 0.1})
     D.merge_json(G.data('forge', 'loot_modifiers', 'global_loot_modifiers.json'),
-                 lambda obj: obj['entries'].extend(['mcremix:swap_old_tools', 'mcremix:leaf_sticks']))
+                 lambda obj: obj['entries'].extend(['esoterra_core:swap_old_tools', 'esoterra_core:leaf_sticks']))
 
 
 def advancements():
     """Vanilla's first tool advancements, pointed at flint: getting an upgrade is the flint pickaxe now, the stone age
     shows one, and a flint hatchet scrapes wax off copper as any axe does."""
-    pick = {'item': 'mcremix:flint_pickaxe', 'nbt': '{Damage:0}'}
+    pick = {'item': 'esoterra_core:flint_pickaxe', 'nbt': '{Damage:0}'}
     G.write_json(G.data('minecraft', 'advancements', 'story', 'mine_stone.json'), {
         'parent': 'minecraft:story/root',
         'criteria': {'get_stone': {'conditions': {'items': [{'tag': 'minecraft:stone_tool_materials'}]},
@@ -272,7 +272,7 @@ def advancements():
         'requirements': [['get_stone']], 'sends_telemetry_event': True})
     G.write_json(G.data('minecraft', 'advancements', 'story', 'upgrade_tools.json'), {
         'parent': 'minecraft:story/mine_stone',
-        'criteria': {'flint_pickaxe': {'conditions': {'items': [{'items': ['mcremix:flint_pickaxe']}]},
+        'criteria': {'flint_pickaxe': {'conditions': {'items': [{'items': ['esoterra_core:flint_pickaxe']}]},
                                        'trigger': 'minecraft:inventory_changed'}},
         'display': {'announce_to_chat': True,
                     'description': {'translate': 'advancements.story.upgrade_tools.description'},
@@ -293,7 +293,7 @@ def advancements():
             {'condition': 'minecraft:match_tool', 'predicate': axes}]},
             'trigger': 'minecraft:item_used_on_block'}},
         'display': {'announce_to_chat': True, 'description': {'translate': 'advancements.husbandry.wax_off.description'},
-                    'frame': 'task', 'hidden': False, 'icon': {'item': 'mcremix:flint_hatchet', 'nbt': '{Damage:0}'},
+                    'frame': 'task', 'hidden': False, 'icon': {'item': 'esoterra_core:flint_hatchet', 'nbt': '{Damage:0}'},
                     'show_toast': True, 'title': {'translate': 'advancements.husbandry.wax_off.title'}},
         'requirements': [['wax_off']], 'sends_telemetry_event': True})
 
@@ -301,7 +301,7 @@ def advancements():
 def weapon_attributes():
     """Better Combat's moves for each, where it is installed: the knife a dagger's, the rest their kind's."""
     for tool, preset in (('knife', 'dagger'), ('hatchet', 'axe'), ('pickaxe', 'pickaxe')):
-        G.write_json(G.data('mcremix', 'weapon_attributes', f'flint_{tool}.json'), {'parent': 'bettercombat:' + preset})
+        G.write_json(G.data('esoterra_core', 'weapon_attributes', f'flint_{tool}.json'), {'parent': 'bettercombat:' + preset})
 
 
 def ponder_schematics():
@@ -323,12 +323,12 @@ def ponder_schematics():
 
 def lang():
     text = {
-        'item.mcremix.knapped_flint': 'Knapped Flint',
-        'item.mcremix.knapped_flint.tooltip.summary': (
+        'item.esoterra_core.knapped_flint': 'Knapped Flint',
+        'item.esoterra_core.knapped_flint.tooltip.summary': (
             'Flint struck on _stone_ until a sharp flake comes away: use flint on any stone _four times_. Makes '
             '_flint tools_, the _hatchet_ first, since logs need an axe.'),
-        'mcremix.jei.knapping': 'Knapping',
-        'mcremix.jei.knapping.strikes': '%s strikes on stone',
+        'esoterra_core.jei.knapping': 'Knapping',
+        'esoterra_core.jei.knapping.strikes': '%s strikes on stone',
         # vanilla's first tutorial hint says to punch the tree
         'tutorial.find_tree.description': 'Its logs need a flint hatchet',
     }
@@ -341,7 +341,7 @@ def lang():
                     'brittle_: as fast as _iron_, but lasts _half as long_ as stone.'),
     }
     for tool in TOOLS:
-        key = f'item.mcremix.flint_{tool}'
+        key = f'item.esoterra_core.flint_{tool}'
         text[key] = 'Flint ' + tool.capitalize()
         text[key + '.tooltip.summary'] = summaries.get(
             tool, '_Sharp but brittle_: as fast as _iron_, but lasts _half as long_ as stone.')

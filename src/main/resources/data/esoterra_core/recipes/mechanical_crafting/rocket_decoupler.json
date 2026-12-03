@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "T": {
+      "item": "esoterra_core:titanium_plating"
+    },
+    "B": {
+      "tag": "forge:plates/brass"
+    },
+    "N": {
+      "item": "minecraft:piston"
+    },
+    "G": {
+      "tag": "forge:gunpowder"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "TBTBTBT",
+    "NGMGMGN",
+    "TBTBTBT"
+  ],
+  "result": {
+    "item": "esoterra_core:rocket_decoupler"
+  }
+}

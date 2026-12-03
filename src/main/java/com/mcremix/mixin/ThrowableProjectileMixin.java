@@ -17,7 +17,7 @@ import net.minecraft.world.entity.projectile.ThrowableProjectile;
 public abstract class ThrowableProjectileMixin {
 	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE",
 		target = "Lnet/minecraft/world/entity/projectile/ThrowableProjectile;getGravity()F"))
-	private float mcremix$moonGravity(float gravity) {
+	private float esoterra_core$moonGravity(float gravity) {
 		return Moon.is(((Entity) (Object) this).level()) ? (float) (gravity * Moon.GRAVITY) : gravity;
 	}
 }

@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "tag": "forge:nuggets/zinc"
+  },
+  "result": {
+    "item": "esoterra_core:zinc_oxide"
+  },
+  "heat": "searing",
+  "time": 100
+}

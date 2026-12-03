@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "mcremix:wooden_chests"
+      "tag": "esoterra_core:wooden_chests"
     },
     {
       "item": "minecraft:minecart"

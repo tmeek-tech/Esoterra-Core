@@ -92,7 +92,7 @@ public enum SawBlades {
 	/** The blade fitted to a saw. Null for other mods' saws, which keep their own rules. */
 	@Nullable
 	public static SawBlades of(SawBlockEntity saw) {
-		return takes(saw.getBlockState()) ? ((FittedBlade) saw).mcremix$blades() : null;
+		return takes(saw.getBlockState()) ? ((FittedBlade) saw).esoterra_core$blades() : null;
 	}
 
 	/** Create's saw and this mod's take blades; other mods' saws, built on Create's, are left alone. */
@@ -112,14 +112,14 @@ public enum SawBlades {
 
 	/** "Gold blade: cuts wood, too soft for stone", for item tooltips and goggles. */
 	public MutableComponent describe() {
-		return Component.translatable("mcremix.saw_blade." + id());
+		return Component.translatable("esoterra_core.saw_blade." + id());
 	}
 
 	/** Goggle lines: which blade, what it cuts, and how fast. */
 	public void addGoggleInfo(List<Component> tooltip) {
 		tooltip.add(indent().append(describe().withStyle(ChatFormatting.WHITE)));
-		tooltip.add(indent().append(Component.translatable("mcremix.goggles.drill_bits.speed",
-			Component.translatable("mcremix.drill_bits.speed." + id())).withStyle(ChatFormatting.GRAY)));
+		tooltip.add(indent().append(Component.translatable("esoterra_core.goggles.drill_bits.speed",
+			Component.translatable("esoterra_core.drill_bits.speed." + id())).withStyle(ChatFormatting.GRAY)));
 	}
 
 	private static MutableComponent indent() {

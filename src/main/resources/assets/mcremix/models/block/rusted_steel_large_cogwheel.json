@@ -1,9 +1,0 @@
-{
-  "parent": "mcremix:block/large_cogwheel_base",
-  "textures": {
-    "0": "mcremix:block/rusted_steel_cogwheel_axis",
-    "3": "mcremix:block/rusted_steel_axis_top",
-    "4": "mcremix:block/rusted_steel_large_cogwheel",
-    "particle": "mcremix:block/rusted_steel_large_cogwheel"
-  }
-}

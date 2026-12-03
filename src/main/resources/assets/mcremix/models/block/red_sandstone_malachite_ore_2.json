@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "top": "mcremix:block/ore/red_sandstone_malachite_ore_2_top",
-    "side": "mcremix:block/ore/red_sandstone_malachite_ore_2_side",
-    "bottom": "mcremix:block/ore/red_sandstone_malachite_ore_2_bottom"
-  }
-}

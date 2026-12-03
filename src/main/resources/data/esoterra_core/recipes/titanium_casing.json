@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:titanium_sheet"
+    },
+    [
+      {
+        "tag": "forge:stripped_logs"
+      },
+      {
+        "tag": "forge:stripped_wood"
+      }
+    ],
+    {
+      "tag": "esoterra_core:polyethylene"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:titanium_casing"
+  }
+}

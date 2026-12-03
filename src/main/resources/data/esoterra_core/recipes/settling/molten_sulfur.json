@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:settling",
+  "processingTime": 20,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:molten_sulfur",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:sulfur"
+    }
+  ]
+}

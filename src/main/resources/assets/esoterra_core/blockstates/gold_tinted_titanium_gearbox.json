@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "esoterra_core:block/gold_tinted_titanium_gearbox",
+      "x": 90,
+      "y": 90,
+      "uvlock": true
+    },
+    "axis=y": {
+      "model": "esoterra_core:block/gold_tinted_titanium_gearbox",
+      "uvlock": true
+    },
+    "axis=z": {
+      "model": "esoterra_core:block/gold_tinted_titanium_gearbox",
+      "x": 90,
+      "y": 180,
+      "uvlock": true
+    }
+  }
+}

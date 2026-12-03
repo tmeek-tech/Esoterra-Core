@@ -1,0 +1,12 @@
+{
+  "parent": "create:block/deployer/vertical",
+  "textures": {
+    "5": "esoterra_core:block/machine/exposed_steel/andesite_casing_piston",
+    "6": "esoterra_core:block/machine/exposed_steel/piston_bottom",
+    "7": "esoterra_core:block/machine/exposed_steel/piston_inner",
+    "particle": "esoterra_core:block/exposed_steel_casing",
+    "gearbox_top": "esoterra_core:block/exposed_steel_casing",
+    "gearbox": "esoterra_core:block/exposed_steel_gearbox",
+    "andesite_casing_short": "esoterra_core:block/machine/exposed_steel/andesite_casing_short"
+  }
+}

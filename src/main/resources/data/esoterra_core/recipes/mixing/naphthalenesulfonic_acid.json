@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:naphthalene"
+    },
+    {
+      "item": "esoterra_core:naphthalene"
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:naphthalenesulfonic_acid",
+      "amount": 250
+    }
+  ],
+  "heatRequirement": "heated"
+}

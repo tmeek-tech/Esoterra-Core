@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "mcremix:block/ore/basalt_ilmenite_ore_side",
-    "end": "mcremix:block/ore/basalt_ilmenite_ore_end"
-  }
-}

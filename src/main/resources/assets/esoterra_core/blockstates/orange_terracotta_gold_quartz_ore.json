@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "esoterra_core:block/orange_terracotta_gold_quartz_ore"
+      },
+      {
+        "model": "esoterra_core:block/orange_terracotta_gold_quartz_ore_1"
+      },
+      {
+        "model": "esoterra_core:block/orange_terracotta_gold_quartz_ore_2"
+      },
+      {
+        "model": "esoterra_core:block/orange_terracotta_gold_quartz_ore_3"
+      }
+    ]
+  }
+}

@@ -71,7 +71,7 @@ public final class KineticTooltips {
 	/** A support's Stability: the fastest it turns before it grinds itself apart. */
 	private static void stability(List<Component> list, KineticMaterial material, boolean goggles) {
 		Stability stability = Stability.of(material);
-		list.add(Component.translatable("mcremix.tooltip.stability").withStyle(ChatFormatting.GRAY));
+		list.add(Component.translatable("esoterra_core.tooltip.stability").withStyle(ChatFormatting.GRAY));
 		LangBuilder line = bar(Stability.values().length, stability.ordinal() + 1, stability.color);
 		if (goggles)
 			line.add(CreateLang.number(material.maxSpeed)).text(" ").add(CreateLang.translate("generic.unit.rpm"));
@@ -83,7 +83,7 @@ public final class KineticTooltips {
 	/** A shaft or cog's Strength: the most stress its network may draw before it gives way. */
 	private static void strength(List<Component> list, KineticMaterial material, boolean goggles) {
 		Strength strength = Strength.of(material);
-		list.add(Component.translatable("mcremix.tooltip.strength").withStyle(ChatFormatting.GRAY));
+		list.add(Component.translatable("esoterra_core.tooltip.strength").withStyle(ChatFormatting.GRAY));
 		LangBuilder line = bar(Strength.values().length, strength.ordinal() + 1, strength.color);
 		if (goggles && material.maxLoad > 0)
 			line.add(CreateLang.number(material.maxLoad)).text(" ").add(CreateLang.translate("generic.unit.stress"));

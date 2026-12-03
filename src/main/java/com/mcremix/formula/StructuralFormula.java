@@ -21,7 +21,7 @@ import net.minecraft.util.GsonHelper;
  * A compound's structural formula, drawn on the tooltips of what is made of it (Taran, 0.25.0): its atoms laid out in
  * bond lengths, x east and y down, the bonds between them, brackets round groups and loose signs, with the formula
  * written out under the drawing; or an element on its own, its symbol alone ({@link #isElement}). tools/gen_assets.py
- * lays them out into assets/mcremix/formulas, one file each; the items listed and the buckets of the fluids listed show
+ * lays them out into assets/esoterra_core/formulas, one file each; the items listed and the buckets of the fluids listed show
  * it, and so do the fluids themselves in JEI.
  */
 public record StructuralFormula(String formula, List<ResourceLocation> items, List<ResourceLocation> fluids,

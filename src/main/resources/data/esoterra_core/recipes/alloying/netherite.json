@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:alloying",
+  "fluids": [
+    {
+      "fluid": "esoterra_core:molten_gold",
+      "amount": 360
+    }
+  ],
+  "items": [
+    {
+      "ingredient": {
+        "item": "minecraft:netherite_scrap"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "fluid": "esoterra_core:molten_netherite",
+    "amount": 90
+  },
+  "heat": "blazing",
+  "time": 200
+}

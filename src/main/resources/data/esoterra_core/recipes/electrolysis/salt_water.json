@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:electrolysis",
+  "charge": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:salt_water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:chlorine",
+      "amount": 125
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 125
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 125
+    }
+  ]
+}

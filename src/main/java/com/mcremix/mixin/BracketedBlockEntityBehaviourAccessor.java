@@ -11,5 +11,5 @@ import net.minecraft.world.level.block.state.BlockState;
 @Mixin(value = BracketedBlockEntityBehaviour.class, remap = false)
 public interface BracketedBlockEntityBehaviourAccessor {
 	@Accessor("bracket")
-	void mcremix$setBracket(BlockState bracket);
+	void esoterra_core$setBracket(BlockState bracket);
 }

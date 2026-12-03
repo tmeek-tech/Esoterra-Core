@@ -1,0 +1,13 @@
+{
+  "parent": "create:block/gantry_carriage/item",
+  "textures": {
+    "0": "esoterra_core:block/mangrove_axis",
+    "10": "esoterra_core:block/machine/mangrove/pinion",
+    "11": "esoterra_core:block/mangrove_axis_top",
+    "12": "esoterra_core:block/machine/mangrove/pinion_bottom",
+    "3": "esoterra_core:block/machine/mangrove/cogwheel",
+    "9": "esoterra_core:block/machine/mangrove/windmill_bearing_side",
+    "opening": "esoterra_core:block/machine/mangrove/gearbox",
+    "particle": "esoterra_core:block/machine/mangrove/andesite_casing"
+  }
+}

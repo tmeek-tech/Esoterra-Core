@@ -133,7 +133,7 @@ public class VatMixerBlockEntity extends KineticBlockEntity {
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
 		tooltip.add(Component.literal("    ").append(Component.translatable(
-			"mcremix.goggles.vat_mixer." + doing.name().toLowerCase(Locale.ROOT)).withStyle(doing.color)));
+			"esoterra_core.goggles.vat_mixer." + doing.name().toLowerCase(Locale.ROOT)).withStyle(doing.color)));
 		return true;
 	}
 }

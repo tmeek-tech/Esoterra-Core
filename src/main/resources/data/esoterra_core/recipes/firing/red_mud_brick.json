@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:red_mud"
+  },
+  "result": {
+    "item": "esoterra_core:red_mud_brick"
+  },
+  "heat": "warm",
+  "time": 160
+}

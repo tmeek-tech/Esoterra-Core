@@ -1,0 +1,52 @@
+{
+  "type": "esoterra_core:distilling",
+  "heat": "hot",
+  "processingTime": 600,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:crude_oil",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:sour_gas",
+      "amount": 50
+    },
+    {
+      "fluid": "esoterra_core:naphtha",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:kerosene",
+      "amount": 150
+    },
+    {
+      "fluid": "esoterra_core:diesel",
+      "amount": 200
+    },
+    {
+      "fluid": "esoterra_core:heavy_oil",
+      "amount": 200
+    },
+    {
+      "fluid": "esoterra_core:bitumen",
+      "amount": 150
+    }
+  ],
+  "boiling_points": [
+    20,
+    100,
+    210,
+    300,
+    375,
+    400
+  ],
+  "close": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ]
+}

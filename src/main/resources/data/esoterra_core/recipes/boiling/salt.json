@@ -1,0 +1,16 @@
+{
+  "type": "esoterra_core:boiling",
+  "heatRequirement": "heated",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:salt_water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:salt"
+    }
+  ]
+}

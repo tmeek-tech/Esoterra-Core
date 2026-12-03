@@ -1,11 +1,11 @@
 {
   "replace": false,
   "values": [
-    "mcremix:sphalerite_ore",
-    "mcremix:deepslate_sphalerite_ore",
-    "mcremix:limestone_sphalerite_ore",
-    "mcremix:calcite_sphalerite_ore",
-    "mcremix:dripstone_sphalerite_ore",
-    "mcremix:asurine_sphalerite_ore"
+    "esoterra_core:sphalerite_ore",
+    "esoterra_core:deepslate_sphalerite_ore",
+    "esoterra_core:limestone_sphalerite_ore",
+    "esoterra_core:calcite_sphalerite_ore",
+    "esoterra_core:dripstone_sphalerite_ore",
+    "esoterra_core:asurine_sphalerite_ore"
   ]
 }

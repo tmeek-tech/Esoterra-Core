@@ -14,7 +14,7 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 public abstract class AbstractArrowMixin {
 	// vanilla's (double) 0.05F, folded by the compiler
 	@ModifyConstant(method = "tick", constant = @Constant(doubleValue = 0.05000000074505806D))
-	private double mcremix$moonGravity(double gravity) {
+	private double esoterra_core$moonGravity(double gravity) {
 		return Moon.is(((Entity) (Object) this).level()) ? gravity * Moon.GRAVITY : gravity;
 	}
 }

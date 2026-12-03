@@ -30,7 +30,7 @@ public class ArcFurnaceCategory extends AbstractRecipeCategory<ArcFurnaceRecipe>
 	private static final float WATTS = 20 * 20 / ArcFurnaceBlockEntity.ARC_RESISTANCE;
 
 	public ArcFurnaceCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.arc_furnace"),
+		super(TYPE, Component.translatable("esoterra_core.jei.arc_furnace"),
 			gui.createDrawableItemStack(ModBlocks.ARC_FURNACE_ITEM.asStack()), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -53,7 +53,7 @@ public class ArcFurnaceCategory extends AbstractRecipeCategory<ArcFurnaceRecipe>
 		graphics.renderItem(ModBlocks.ARC_FURNACE_ITEM.asStack(), 0, 0);
 		ms.popPose();
 		int ticks = Math.round(recipe.energy() / WATTS * 20);
-		Page.bar(graphics, false, Component.translatable("mcremix.jei.arc_furnace.energy",
+		Page.bar(graphics, false, Component.translatable("esoterra_core.jei.arc_furnace.energy",
 			JeiText.decimal(recipe.energy() / 1000.0), JeiText.seconds(ticks), JeiText.decimal(WATTS / 1000.0)), null,
 			false);
 	}
@@ -63,8 +63,8 @@ public class ArcFurnaceCategory extends AbstractRecipeCategory<ArcFurnaceRecipe>
 		double mouseY) {
 		if (!Page.overBar(mouseX, mouseY))
 			return;
-		tooltip.add(Component.translatable("mcremix.jei.arc_furnace.energy.note"));
-		tooltip.add(Component.translatable("mcremix.jei.arc_furnace.weak", Math.round(ArcFurnaceBlockEntity.MELTS_FROM)));
-		tooltip.add(Component.translatable("mcremix.jei.arc_furnace.argon", ArcFurnaceBlockEntity.ARGON_PER_MELT));
+		tooltip.add(Component.translatable("esoterra_core.jei.arc_furnace.energy.note"));
+		tooltip.add(Component.translatable("esoterra_core.jei.arc_furnace.weak", Math.round(ArcFurnaceBlockEntity.MELTS_FROM)));
+		tooltip.add(Component.translatable("esoterra_core.jei.arc_furnace.argon", ArcFurnaceBlockEntity.ARGON_PER_MELT));
 	}
 }

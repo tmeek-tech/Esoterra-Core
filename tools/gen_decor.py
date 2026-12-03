@@ -25,8 +25,8 @@ CREOSOTE_BLOCKS = ['creosote_log', 'creosote_planks', 'creosote_stairs', 'creoso
 # coal tar in the glass lab (stage 1, 0.31.0) and argon from the air column (stage 4). Until then a block is creative only
 # (Taran's card, 2026-11-15: no stand-in recipes), so its fluid is None and its Spout recipes, and the empty glass tube's
 # own, are left out. The stage that adds each fluid sets its id here, and the recipes below appear.
-CREOSOTE_FLUID = 'mcremix:creosote'
-ARGON_FLUID = 'mcremix:argon'
+CREOSOTE_FLUID = 'esoterra_core:creosote'
+ARGON_FLUID = 'esoterra_core:argon'
 
 
 def run(gen):
@@ -236,8 +236,8 @@ def textures():
 # ------------------------------------------------------------------------------------------------ catwalk
 
 def stage_textures(prefix, *names):
-    tex = {n: f'mcremix:block/{prefix}steel_{n}' for n in names}
-    tex['particle'] = f'mcremix:block/{prefix}steel_catwalk_frame'
+    tex = {n: f'esoterra_core:block/{prefix}steel_{n}' for n in names}
+    tex['particle'] = f'esoterra_core:block/{prefix}steel_catwalk_frame'
     return tex
 
 
@@ -269,9 +269,9 @@ def catwalk():
     parts = []
     for stage in STAGES:
         prefix = stage[0]
-        parts.append({'when': patina_when(stage), 'apply': {'model': f'mcremix:block/{prefix}steel_catwalk_grating'}})
+        parts.append({'when': patina_when(stage), 'apply': {'model': f'esoterra_core:block/{prefix}steel_catwalk_grating'}})
         for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
-            apply = {'model': f'mcremix:block/{prefix}steel_catwalk_edge' + ('_side' if y % 180 else '')}
+            apply = {'model': f'esoterra_core:block/{prefix}steel_catwalk_edge' + ('_side' if y % 180 else '')}
             if y:
                 apply['y'] = y
             parts.append({'when': {**patina_when(stage), side: 'false'}, 'apply': apply})
@@ -286,7 +286,7 @@ def catwalk():
                                        for d in ('north', 'south', 'east', 'west')}}),
         *[el(a, b, box_faces('#catwalk_frame', a, b)) for a, b in (
             ((0, 4, 0), (16, 8, 1)), ((0, 4, 15), (16, 8, 16)), ((0, 4, 1), (1, 8, 15)), ((15, 4, 1), (16, 8, 15)))]]})
-    item_model('steel_catwalk', {'parent': 'mcremix:block/steel_catwalk_inventory'})
+    item_model('steel_catwalk', {'parent': 'esoterra_core:block/steel_catwalk_inventory'})
 
 
 # ------------------------------------------------------------------------------------------------ catwalk stairs
@@ -337,7 +337,7 @@ def catwalk_stairs():
         prefix = stage[0]
         for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
             for name, when in (('', {}), ('_rail_left', {'left': 'true'}), ('_rail_right', {'right': 'true'})):
-                apply = {'model': f'mcremix:block/{prefix}steel_catwalk_stairs{name}'}
+                apply = {'model': f'esoterra_core:block/{prefix}steel_catwalk_stairs{name}'}
                 if y:
                     apply['y'] = y
                 parts.append({'when': {**patina_when(stage), 'facing': facing, **when}, 'apply': apply})
@@ -378,7 +378,7 @@ def railing():
     """
     for prefix, _, _ in STAGES:
         tex = stage_textures(prefix, 'rail')
-        tex['particle'] = f'mcremix:block/{prefix}steel_rail'
+        tex['particle'] = f'esoterra_core:block/{prefix}steel_rail'
         model(f'{prefix}steel_railing_side', {'parent': 'minecraft:block/block', 'textures': tex,
                                               'elements': railing_elements()})
         model(f'{prefix}steel_railing_post', {'parent': 'minecraft:block/block', 'textures': tex,
@@ -388,21 +388,21 @@ def railing():
     for stage in STAGES:
         prefix = stage[0]
         for side, y in sides:
-            apply = {'model': f'mcremix:block/{prefix}steel_railing_side'}
+            apply = {'model': f'esoterra_core:block/{prefix}steel_railing_side'}
             if y:
                 apply['y'] = y
             parts.append({'when': {**patina_when(stage), side: 'true'}, 'apply': apply})
         # the post at the north-west corner, turned to each corner in turn: the corner between a side and the one before
         for (side, y), (before, _) in zip(sides, sides[-1:] + sides[:-1]):
-            apply = {'model': f'mcremix:block/{prefix}steel_railing_post'}
+            apply = {'model': f'esoterra_core:block/{prefix}steel_railing_post'}
             if y:
                 apply['y'] = y
             either = [{**patina_when(stage), side: 'true'}, {**patina_when(stage), before: 'true'}]
             parts.append({'when': {'OR': either}, 'apply': apply})
     states('steel_railing', {'multipart': parts})
     posts = [RAILING_POST, ((14, 0, 0), (16, 16, 2))]
-    item_model('steel_railing', {'parent': 'minecraft:block/block', 'textures': {'rail': 'mcremix:block/steel_rail',
-                                                                                 'particle': 'mcremix:block/steel_rail'},
+    item_model('steel_railing', {'parent': 'minecraft:block/block', 'textures': {'rail': 'esoterra_core:block/steel_rail',
+                                                                                 'particle': 'esoterra_core:block/steel_rail'},
                                  'display': stairs_display(),
                                  'elements': [dict(e, **{'from': [e['from'][0], e['from'][1], e['from'][2] + 7],
                                                          'to': [e['to'][0], e['to'][1], e['to'][2] + 7]})
@@ -426,7 +426,7 @@ def caged_ladder():
             ((0, 1.5, 12), (0.75, 16, 13)), ((15.25, 1.5, 12), (16, 16, 13))]
     for prefix, _, _ in STAGES:
         tex = stage_textures(prefix, 'rail')
-        tex['particle'] = f'mcremix:block/{prefix}steel_rail'
+        tex['particle'] = f'esoterra_core:block/{prefix}steel_rail'
         model(f'{prefix}steel_caged_ladder', {'parent': 'minecraft:block/block', 'textures': tex,
                                               'elements': [el(a, b, box_faces('#rail', a, b)) for a, b in ladder]})
         model(f'{prefix}steel_caged_ladder_cage', {'parent': 'minecraft:block/block', 'textures': tex,
@@ -436,12 +436,12 @@ def caged_ladder():
         prefix = stage[0]
         for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
             for name, when in (('', {}), ('_cage', {'ladders_below': '2'})):
-                apply = {'model': f'mcremix:block/{prefix}steel_caged_ladder{name}'}
+                apply = {'model': f'esoterra_core:block/{prefix}steel_caged_ladder{name}'}
                 if y:
                     apply['y'] = y
                 parts.append({'when': {**patina_when(stage), 'facing': facing, **when}, 'apply': apply})
     states('steel_caged_ladder', {'multipart': parts})
-    tex = {'rail': 'mcremix:block/steel_rail', 'particle': 'mcremix:block/steel_rail'}
+    tex = {'rail': 'esoterra_core:block/steel_rail', 'particle': 'esoterra_core:block/steel_rail'}
     item_model('steel_caged_ladder', {'parent': 'minecraft:block/block', 'textures': tex, 'display': stairs_display(),
                                       'elements': [el(a, b, box_faces('#rail', a, b)) for a, b in ladder + cage]})
 
@@ -466,27 +466,27 @@ def creosote_textures():
 
 
 def creosote():
-    log = {'side': 'mcremix:block/creosote_log', 'end': 'mcremix:block/creosote_log_top'}
+    log = {'side': 'esoterra_core:block/creosote_log', 'end': 'esoterra_core:block/creosote_log_top'}
     model('creosote_log', {'parent': 'minecraft:block/cube_column', 'textures': log})
     model('creosote_log_horizontal', {'parent': 'minecraft:block/cube_column_horizontal', 'textures': log})
     states('creosote_log', {'variants': {
-        'axis=y': {'model': 'mcremix:block/creosote_log'},
-        'axis=z': {'model': 'mcremix:block/creosote_log_horizontal', 'x': 90},
-        'axis=x': {'model': 'mcremix:block/creosote_log_horizontal', 'x': 90, 'y': 90}}})
-    planks = {'all': 'mcremix:block/creosote_planks'}
+        'axis=y': {'model': 'esoterra_core:block/creosote_log'},
+        'axis=z': {'model': 'esoterra_core:block/creosote_log_horizontal', 'x': 90},
+        'axis=x': {'model': 'esoterra_core:block/creosote_log_horizontal', 'x': 90, 'y': 90}}})
+    planks = {'all': 'esoterra_core:block/creosote_planks'}
     model('creosote_planks', {'parent': 'minecraft:block/cube_all', 'textures': planks})
-    states('creosote_planks', {'variants': {'': {'model': 'mcremix:block/creosote_planks'}}})
-    side = {'bottom': 'mcremix:block/creosote_planks', 'top': 'mcremix:block/creosote_planks',
-            'side': 'mcremix:block/creosote_planks'}
+    states('creosote_planks', {'variants': {'': {'model': 'esoterra_core:block/creosote_planks'}}})
+    side = {'bottom': 'esoterra_core:block/creosote_planks', 'top': 'esoterra_core:block/creosote_planks',
+            'side': 'esoterra_core:block/creosote_planks'}
     for name, parent in (('creosote_stairs', 'stairs'), ('creosote_stairs_inner', 'inner_stairs'),
                          ('creosote_stairs_outer', 'outer_stairs'), ('creosote_slab', 'slab'),
                          ('creosote_slab_top', 'slab_top')):
         model(name, {'parent': f'minecraft:block/{parent}', 'textures': side})
-    states('creosote_stairs', G.stairs_states('mcremix:block/creosote_stairs'))
-    states('creosote_slab', {'variants': {'type=bottom': {'model': 'mcremix:block/creosote_slab'},
-                                          'type=top': {'model': 'mcremix:block/creosote_slab_top'},
-                                          'type=double': {'model': 'mcremix:block/creosote_planks'}}})
-    tex = {'texture': 'mcremix:block/creosote_planks'}
+    states('creosote_stairs', G.stairs_states('esoterra_core:block/creosote_stairs'))
+    states('creosote_slab', {'variants': {'type=bottom': {'model': 'esoterra_core:block/creosote_slab'},
+                                          'type=top': {'model': 'esoterra_core:block/creosote_slab_top'},
+                                          'type=double': {'model': 'esoterra_core:block/creosote_planks'}}})
+    tex = {'texture': 'esoterra_core:block/creosote_planks'}
     for name, parent in (('creosote_fence_post', 'fence_post'), ('creosote_fence_side', 'fence_side'),
                          ('creosote_fence_inventory', 'fence_inventory'),
                          ('creosote_fence_gate', 'template_fence_gate'),
@@ -494,9 +494,9 @@ def creosote():
                          ('creosote_fence_gate_wall', 'template_fence_gate_wall'),
                          ('creosote_fence_gate_wall_open', 'template_fence_gate_wall_open')):
         model(name, {'parent': f'minecraft:block/{parent}', 'textures': tex})
-    parts = [{'apply': {'model': 'mcremix:block/creosote_fence_post'}}]
+    parts = [{'apply': {'model': 'esoterra_core:block/creosote_fence_post'}}]
     for side_, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
-        apply = {'model': 'mcremix:block/creosote_fence_side', 'uvlock': True}
+        apply = {'model': 'esoterra_core:block/creosote_fence_side', 'uvlock': True}
         if y:
             apply['y'] = y
         parts.append({'when': {side_: 'true'}, 'apply': apply})
@@ -507,7 +507,7 @@ def creosote():
             for open_ in ('false', 'true'):
                 name = 'creosote_fence_gate' + ('_wall' if in_wall == 'true' else '') + \
                        ('_open' if open_ == 'true' else '')
-                v = {'model': f'mcremix:block/{name}', 'uvlock': True}
+                v = {'model': f'esoterra_core:block/{name}', 'uvlock': True}
                 if y:
                     v['y'] = y
                 gate[f'facing={facing},in_wall={in_wall},open={open_}'] = v
@@ -517,7 +517,7 @@ def creosote():
         **{d: face('#side', [5, 0, 11, 16]) for d in ('north', 'south', 'east', 'west')},
         'up': face('#end', [5, 5, 11, 11], cull='up'), 'down': face('#end', [5, 5, 11, 11], cull='down')})
     model('creosote_post', {'parent': 'minecraft:block/block',
-                            'textures': {**log, 'particle': 'mcremix:block/creosote_log'}, 'elements': [post]})
+                            'textures': {**log, 'particle': 'esoterra_core:block/creosote_log'}, 'elements': [post]})
     # where posts join, a stub of the same pole from the middle of the block to the face, drawn pointing up; and under a
     # lying post with a lantern hung from it, the top of a chain, as vanilla draws chain
     stub = el((5, 11, 5), (11, 16, 11), {d: face('#side', [5, 0, 11, 5]) for d in ('north', 'south', 'east', 'west')})
@@ -530,23 +530,23 @@ def creosote():
                                         'east': {'uv': [3, 11, 6, 16], 'texture': '#chain'}}}]
     model('creosote_post_chain', {'parent': 'minecraft:block/block', 'textures': {'chain': 'minecraft:block/chain'},
                                   'elements': chain})
-    parts = [{'when': {'axis': 'y'}, 'apply': {'model': 'mcremix:block/creosote_post'}},
-             {'when': {'axis': 'z'}, 'apply': {'model': 'mcremix:block/creosote_post', 'x': 90}},
-             {'when': {'axis': 'x'}, 'apply': {'model': 'mcremix:block/creosote_post', 'x': 90, 'y': 90}}]
+    parts = [{'when': {'axis': 'y'}, 'apply': {'model': 'esoterra_core:block/creosote_post'}},
+             {'when': {'axis': 'z'}, 'apply': {'model': 'esoterra_core:block/creosote_post', 'x': 90}},
+             {'when': {'axis': 'x'}, 'apply': {'model': 'esoterra_core:block/creosote_post', 'x': 90, 'y': 90}}]
     # a stub only across the post's axis, as the block sets them: along it a stub would lie inside the post, its sides
     # in the plane of the post's and flickering against them
     for side_, turn, across in (('up', {}, 'x|z'), ('down', {'x': 180}, 'x|z'), ('north', {'x': 90}, 'x|y'),
                                 ('east', {'x': 90, 'y': 90}, 'y|z'), ('south', {'x': 90, 'y': 180}, 'x|y'),
                                 ('west', {'x': 90, 'y': 270}, 'y|z')):
         parts.append({'when': {side_: 'true', 'axis': across},
-                      'apply': {'model': 'mcremix:block/creosote_post_stub', **turn}})
-    parts.append({'when': {'chain': 'true'}, 'apply': {'model': 'mcremix:block/creosote_post_chain'}})
+                      'apply': {'model': 'esoterra_core:block/creosote_post_stub', **turn}})
+    parts.append({'when': {'chain': 'true'}, 'apply': {'model': 'esoterra_core:block/creosote_post_chain'}})
     states('creosote_post', {'multipart': parts})
     for name, parent in (('creosote_log', 'creosote_log'), ('creosote_planks', 'creosote_planks'),
                          ('creosote_stairs', 'creosote_stairs'), ('creosote_slab', 'creosote_slab'),
                          ('creosote_fence', 'creosote_fence_inventory'),
                          ('creosote_fence_gate', 'creosote_fence_gate'), ('creosote_post', 'creosote_post')):
-        item_model(name, {'parent': f'mcremix:block/{parent}'})
+        item_model(name, {'parent': f'esoterra_core:block/{parent}'})
 
 
 # ------------------------------------------------------------------------------------------------ argon tubes
@@ -607,13 +607,13 @@ def argon_textures():
             if 0 <= x < 16:
                 px[x, y] = (150, 152, 158, 255) if w < 1 else (96, 98, 104, 255)
     G.save_png(tube, G.asset('textures', 'item', 'glass_tube.png'))
-    item_model('glass_tube', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'mcremix:item/glass_tube'}})
+    item_model('glass_tube', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'esoterra_core:item/glass_tube'}})
 
 
 def argon_tube():
     """Drawn standing up: the glass tube, the gas inside it, a cap at each end or a thin collar where tubes join."""
-    tex = {'glass': 'mcremix:block/argon_tube_glass', 'glow': 'mcremix:block/argon_tube_glow',
-           'cap': 'mcremix:block/argon_tube_cap', 'particle': 'mcremix:block/argon_tube_glass'}
+    tex = {'glass': 'esoterra_core:block/argon_tube_glass', 'glow': 'esoterra_core:block/argon_tube_glow',
+           'cap': 'esoterra_core:block/argon_tube_cap', 'particle': 'esoterra_core:block/argon_tube_glass'}
     tube = el((6, 0, 6), (10, 16, 10), {d: face('#glass', [6, 0, 10, 16]) for d in ('north', 'south', 'east', 'west')})
     model('argon_tube_glass', {'parent': 'minecraft:block/block', 'textures': tex, 'elements': [tube]})
     core = lambda lit: el((6.5, 0, 6.5), (9.5, 16, 9.5), {
@@ -621,8 +621,8 @@ def argon_tube():
         light=lit, shade=not lit)
     model('argon_tube_lit', {'parent': 'minecraft:block/block', 'textures': tex, 'elements': [core(True)]})
     for colour in TUBE_COLOURS:
-        model(f'argon_tube_lit_{colour}', {'parent': 'mcremix:block/argon_tube_lit',
-                                           'textures': {'glow': f'mcremix:block/argon_tube_glow_{colour}'}})
+        model(f'argon_tube_lit_{colour}', {'parent': 'esoterra_core:block/argon_tube_lit',
+                                           'textures': {'glow': f'esoterra_core:block/argon_tube_glow_{colour}'}})
     # unlit, the gas is not seen: only a fine dark electrode wire runs a little way in from each end
     wire = [el((7.5, 0, 7.5), (8.5, 4, 8.5), box_faces('#cap', (7.5, 0, 7.5), (8.5, 4, 8.5))),
             el((7.5, 12, 7.5), (8.5, 16, 8.5), box_faces('#cap', (7.5, 12, 7.5), (8.5, 16, 8.5)))]
@@ -638,7 +638,7 @@ def argon_tube():
     parts = []
     for axis, rot in turns.items():
         top_end, bottom_end = ('joins_neg', 'joins_pos') if axis == 'z' else ('joins_pos', 'joins_neg')
-        add = lambda m, when: parts.append({'when': {'axis': axis, **when}, 'apply': {'model': f'mcremix:block/{m}',
+        add = lambda m, when: parts.append({'when': {'axis': axis, **when}, 'apply': {'model': f'esoterra_core:block/{m}',
                                                                                          **rot}})
         add('argon_tube_glass', {})
         add('argon_tube_lit', {'lit': 'true', 'colour': 'violet'})
@@ -661,27 +661,27 @@ def argon_tube():
 
 def shaped(name, pattern, key, count=1):
     G.recipe(name, {'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': pattern, 'key': key,
-                    'result': G.item(f'mcremix:{name}', count)})
+                    'result': G.item(f'esoterra_core:{name}', count)})
 
 
 def recipes():
     sheet, nugget = {'tag': 'forge:plates/steel'}, {'tag': 'forge:nuggets/steel'}
     shaped('steel_catwalk', ['N N', 'SSS'], {'S': sheet, 'N': nugget}, 3)
-    shaped('steel_catwalk_stairs', ['C  ', 'CC '], {'C': G.item('mcremix:steel_catwalk')}, 2)
+    shaped('steel_catwalk_stairs', ['C  ', 'CC '], {'C': G.item('esoterra_core:steel_catwalk')}, 2)
     shaped('steel_railing', ['NNN', 'N N'], {'N': nugget}, 2)
     shaped('steel_caged_ladder', ['N N', 'SNS', 'N N'], {'S': sheet, 'N': nugget}, 3)
     # creosote poured over bare timber by a Spout (Taran's card, 2026-11-15); a log only once its bark is off, as real
     # poles are peeled before they are treated
     untreated = lambda base: {'type': 'forge:difference', 'base': base,
-                              'subtracted': {'tag': 'mcremix:creosote_timber'}}
+                              'subtracted': {'tag': 'esoterra_core:creosote_timber'}}
     if CREOSOTE_FLUID:
         for name, ingredient, amount in (('creosote_log', untreated({'tag': 'forge:stripped_logs'}), 250),
                                          ('creosote_planks', untreated({'tag': 'minecraft:planks'}), 100)):
             G.recipe(f'filling/{name}', {'type': 'create:filling',
                                          # creosote or hot creosote from a steel column (gen_column.py)
                                          'ingredients': [ingredient, {'fluidTag': CREOSOTE_FLUID, 'amount': amount}],
-                                         'results': [G.item(f'mcremix:{name}')]})
-    planks, log = G.item('mcremix:creosote_planks'), G.item('mcremix:creosote_log')
+                                         'results': [G.item(f'esoterra_core:{name}')]})
+    planks, log = G.item('esoterra_core:creosote_planks'), G.item('esoterra_core:creosote_log')
     shaped('creosote_planks', ['#'], {'#': log}, 4)
     shaped('creosote_stairs', ['#  ', '## ', '###'], {'#': planks}, 4)
     shaped('creosote_slab', ['###'], {'#': planks}, 6)
@@ -693,31 +693,31 @@ def recipes():
         shaped('glass_tube', ['N', 'G', 'N'], {'G': G.item('minecraft:glass_pane'), 'N': {'tag': 'forge:nuggets/iron'}},
                2)
         G.recipe('filling/argon_tube', {'type': 'create:filling',
-                                        'ingredients': [G.item('mcremix:glass_tube'),
+                                        'ingredients': [G.item('esoterra_core:glass_tube'),
                                                         {'fluid': ARGON_FLUID, 'amount': 50}],
-                                        'results': [G.item('mcremix:argon_tube')]})
+                                        'results': [G.item('esoterra_core:argon_tube')]})
 
 
 def loot_and_tags():
     for name in STEEL_BLOCKS + CREOSOTE_BLOCKS + ['argon_tube']:
         if name not in ('steel_railing', 'creosote_slab'):
-            G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), G.loot_self(name))
+            G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), G.loot_self(name))
     # a railing drops one for each side it has; a double slab both halves
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'steel_railing.json'), {
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'steel_railing.json'), {
         'type': 'minecraft:block', 'pools': [
-            {'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:item', 'name': 'mcremix:steel_railing'}],
-             'conditions': [{'condition': 'minecraft:block_state_property', 'block': 'mcremix:steel_railing',
+            {'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:item', 'name': 'esoterra_core:steel_railing'}],
+             'conditions': [{'condition': 'minecraft:block_state_property', 'block': 'esoterra_core:steel_railing',
                              'properties': {side: 'true'}}, {'condition': 'minecraft:survives_explosion'}]}
             for side in ('north', 'east', 'south', 'west')]})
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'creosote_slab.json'), {
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'creosote_slab.json'), {
         'type': 'minecraft:block',
         'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
-            'type': 'minecraft:item', 'name': 'mcremix:creosote_slab',
+            'type': 'minecraft:item', 'name': 'esoterra_core:creosote_slab',
             'functions': [{'function': 'minecraft:set_count', 'count': 2, 'add': False,
                            'conditions': [{'condition': 'minecraft:block_state_property',
-                                           'block': 'mcremix:creosote_slab', 'properties': {'type': 'double'}}]},
+                                           'block': 'esoterra_core:creosote_slab', 'properties': {'type': 'double'}}]},
                           {'function': 'minecraft:explosion_decay'}]}]}]})
-    m = lambda names: [f'mcremix:{n}' for n in names]
+    m = lambda names: [f'esoterra_core:{n}' for n in names]
     add_tag('minecraft', 'blocks', 'mineable/pickaxe', m(STEEL_BLOCKS))
     add_tag('minecraft', 'blocks', 'mineable/axe', m(CREOSOTE_BLOCKS))
     add_tag('minecraft', 'blocks', 'climbable', m(['steel_caged_ladder']))
@@ -730,7 +730,7 @@ def loot_and_tags():
         add_tag('minecraft', kind, 'wooden_slabs', m(['creosote_slab']))
         add_tag('minecraft', kind, 'wooden_fences', m(['creosote_fence']))
         add_tag('minecraft', kind, 'fence_gates', m(['creosote_fence_gate']))
-        add_tag('mcremix', kind, 'creosote_timber', m(CREOSOTE_BLOCKS))
+        add_tag('esoterra_core', kind, 'creosote_timber', m(CREOSOTE_BLOCKS))
     # the vanilla stripped logs and woods, under Forge's name, for the Spout to creosote (other mods add theirs)
     woods = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry']
     add_tag('forge', 'items', 'stripped_logs', [f'minecraft:stripped_{w}_log' for w in woods]
@@ -747,7 +747,7 @@ def catwalk_state(walks, stairs, pos):
         n = (x + dx, y, z + dz)
         joined = n in walks or (n in stairs and (stairs[n] in ('east', 'west')) == (dx != 0))
         props[side] = 'true' if joined else 'false'
-    return ('mcremix:steel_catwalk', props)
+    return ('esoterra_core:steel_catwalk', props)
 
 
 def ponder_schematics():
@@ -761,14 +761,14 @@ def ponder_schematics():
     b = {}
     G.plate(b, 7, 'plant')
     for y in range(1, 7):
-        b[(3, y, 3)] = ('mcremix:steel_block', {})
+        b[(3, y, 3)] = ('esoterra_core:steel_block', {})
     ladder = [(3, y, 2) for y in range(3, 7)]
     walks = {(x, 2, z) for x in range(2, 5) for z in range(2, 5)} - {(3, 2, 3)}
     stairs = {(5, 2, 3): 'west', (6, 1, 3): 'west'}
     for pos in walks:
         b[pos] = catwalk_state(walks, stairs, pos)
     for pos, facing in stairs.items():
-        b[pos] = ('mcremix:steel_catwalk_stairs', {'facing': facing, 'left': 'true', 'right': 'true',
+        b[pos] = ('esoterra_core:steel_catwalk_stairs', {'facing': facing, 'left': 'true', 'right': 'true',
                                                    'patina': 'none', 'waterlogged': 'false'})
     rails = {}
     for x, _, z in walks:
@@ -777,11 +777,11 @@ def ponder_schematics():
             if n not in walks and n not in stairs and n != (3, 2, 3) and (x, 3, z) not in ladder:
                 rails.setdefault((x, 3, z), set()).add(side)
     for pos, sides in rails.items():
-        b[pos] = ('mcremix:steel_railing', {**{s: 'true' if s in sides else 'false'
+        b[pos] = ('esoterra_core:steel_railing', {**{s: 'true' if s in sides else 'false'
                                                for s in ('north', 'east', 'south', 'west')},
                                             'patina': 'none', 'waterlogged': 'false'})
     for i, pos in enumerate(ladder):
-        b[pos] = ('mcremix:steel_caged_ladder', {'facing': 'north', 'ladders_below': str(min(i, 2)), 'patina': 'none',
+        b[pos] = ('esoterra_core:steel_caged_ladder', {'facing': 'north', 'ladders_below': str(min(i, 2)), 'patina': 'none',
                                                   'waterlogged': 'false'})
     G.save_structure('catwalk/intro', (7, 7, 7), b)
 
@@ -791,7 +791,7 @@ def ponder_schematics():
         for y in range(1, 4):
             b[(x, y, 3)] = ('minecraft:black_concrete', {})
     for x in (1, 2, 3):
-        b[(x, 2, 2)] = ('mcremix:argon_tube', {'axis': 'x', 'lit': 'false', 'joins_neg': 'false',
+        b[(x, 2, 2)] = ('esoterra_core:argon_tube', {'axis': 'x', 'lit': 'false', 'joins_neg': 'false',
                                                'joins_pos': 'false'})
     b[(4, 1, 1)] = ('powergrid:creative_voltage_source', {'facing': 'west'})
     G.save_structure('argon_tube/intro', (5, 4, 5), b)
@@ -802,58 +802,58 @@ def ponder_schematics():
 def lang():
     rusts = ' Like all steel it _rusts_ a little where it gets wet; _honeycomb_ waxes it.'
     text = {
-        'block.mcremix.steel_catwalk': 'Steel Catwalk',
-        'block.mcremix.steel_catwalk.tooltip.summary': (
+        'block.esoterra_core.steel_catwalk': 'Steel Catwalk',
+        'block.esoterra_core.steel_catwalk.tooltip.summary': (
             'Steel _bar grating_ in the top of its block, so it lies _flush_ with the floor beside it. Light passes '
             'through, but rain doesn\'t. An edge band shows wherever it doesn\'t run on into another catwalk. Stand '
             '_railings_ on its edges.' + rusts),
-        'block.mcremix.steel_catwalk_stairs': 'Steel Catwalk Stairs',
-        'block.mcremix.steel_catwalk_stairs.tooltip.summary': (
+        'block.esoterra_core.steel_catwalk_stairs': 'Steel Catwalk Stairs',
+        'block.esoterra_core.steel_catwalk_stairs.tooltip.summary': (
             'Grating treads on steel stringers, climbing the way you face to a catwalk ahead. Each open side has a '
             '_handrail_; set stairs side by side for a _wide flight_ with rails only on the outside.' + rusts),
-        'block.mcremix.steel_railing': 'Steel Railing',
-        'block.mcremix.steel_railing.tooltip.summary': (
+        'block.esoterra_core.steel_railing': 'Steel Railing',
+        'block.esoterra_core.steel_railing.tooltip.summary': (
             'A guard rail with a handrail, knee rail and _toe board_. It goes on the edge you aim at, or in front of '
             'you; use another on it to rail _another side_ (one that has rusted or been waxed joins only one like it). '
             'Nothing can _jump_ it.' + rusts),
-        'block.mcremix.steel_caged_ladder': 'Steel Caged Ladder',
-        'block.mcremix.steel_caged_ladder.tooltip.summary': (
+        'block.esoterra_core.steel_caged_ladder': 'Steel Caged Ladder',
+        'block.esoterra_core.steel_caged_ladder.tooltip.summary': (
             'A steel ladder with a _safety cage_ around the climber, so you can\'t fall off it. The cage starts _two '
             'blocks up_, above your head, so you can step in at the foot.' + rusts),
-        'block.mcremix.creosote_log': 'Creosote Log',
-        'block.mcremix.creosote_log.tooltip.summary': (
+        'block.esoterra_core.creosote_log': 'Creosote Log',
+        'block.esoterra_core.creosote_log.tooltip.summary': (
             'A peeled log soaked in _creosote_ by a _Spout_, dark and oily like a telegraph pole. Its end shows the '
             'paler heartwood the creosote never reached. It _weeps_ a little in hot sun.'),
-        'block.mcremix.creosote_planks': 'Creosote Planks',
-        'block.mcremix.creosote_planks.tooltip.summary': (
+        'block.esoterra_core.creosote_planks': 'Creosote Planks',
+        'block.esoterra_core.creosote_planks.tooltip.summary': (
             'Planks soaked in _creosote_ by a _Spout_, dark like railway sleepers. They _weep_ a little in hot sun, '
             'and burn as any wood does.'),
-        'block.mcremix.creosote_stairs': 'Creosote Stairs',
-        'block.mcremix.creosote_slab': 'Creosote Slab',
-        'block.mcremix.creosote_fence': 'Creosote Fence',
-        'block.mcremix.creosote_fence_gate': 'Creosote Fence Gate',
-        'block.mcremix.creosote_post': 'Creosote Post',
-        'block.mcremix.creosote_post.tooltip.summary': (
+        'block.esoterra_core.creosote_stairs': 'Creosote Stairs',
+        'block.esoterra_core.creosote_slab': 'Creosote Slab',
+        'block.esoterra_core.creosote_fence': 'Creosote Fence',
+        'block.esoterra_core.creosote_fence_gate': 'Creosote Fence Gate',
+        'block.esoterra_core.creosote_post': 'Creosote Post',
+        'block.esoterra_core.creosote_post.tooltip.summary': (
             'A creosoted pole, standing or lying like a log, for _jetties_, _telegraph poles_ and posts. Posts _join_ '
             'where one meets another\'s side, so a crossarm meets its pole. _Lanterns_, _bells_ and _hanging signs_ '
             'hang from it, and _torches_ stand on a standing one.'),
-        'item.mcremix.glass_tube': 'Glass Tube',
-        'item.mcremix.glass_tube.tooltip.summary': (
+        'item.esoterra_core.glass_tube': 'Glass Tube',
+        'item.esoterra_core.glass_tube.tooltip.summary': (
             'A glass tube with an electrode sealed into each end. A _Spout_ fills it with _argon_.'),
-        'block.mcremix.argon_tube': 'Argon Tube',
-        'block.mcremix.argon_tube.tooltip.summary': (
+        'block.esoterra_core.argon_tube': 'Argon Tube',
+        'block.esoterra_core.argon_tube.tooltip.summary': (
             'A glass tube of _argon_ that _glows violet_ with about _800 V_ across its two ends, as a _transformer_ '
             'gives, and stays lit down to _600 V_. Tubes set end to end _join_ into one line; wire them _in series_ '
             'with short jumpers between the ends, each needing its 800 V, or feed each on its own. A _Chimney Spider '
             'Spine_ from Esoterra: Depths, used on a tube, lights its _whole line_ in its spider\'s colour.'),
-        'mcremix.goggles.argon_tube.colour': 'Colour: %s',
-        'mcremix.argon_tube.colour.violet': 'Violet',
-        'mcremix.argon_tube.colour.magenta': 'Magenta',
-        'mcremix.argon_tube.colour.lime': 'Lime',
-        'mcremix.argon_tube.colour.light_blue': 'Light blue',
-        'mcremix.goggles.argon_tube.volts': 'Across it: %s V',
-        'mcremix.goggles.argon_tube.lit': 'Glowing, %s mA',
-        'mcremix.goggles.argon_tube.too_low': 'Dark: needs %s V to strike',
+        'esoterra_core.goggles.argon_tube.colour': 'Colour: %s',
+        'esoterra_core.argon_tube.colour.violet': 'Violet',
+        'esoterra_core.argon_tube.colour.magenta': 'Magenta',
+        'esoterra_core.argon_tube.colour.lime': 'Lime',
+        'esoterra_core.argon_tube.colour.light_blue': 'Light blue',
+        'esoterra_core.goggles.argon_tube.volts': 'Across it: %s V',
+        'esoterra_core.goggles.argon_tube.lit': 'Glowing, %s mA',
+        'esoterra_core.goggles.argon_tube.too_low': 'Dark: needs %s V to strike',
     }
     G_lang = G.asset('lang', 'en_us.json')
     merge_json(G_lang, lambda obj: obj.update(text))

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "esoterra_core:block/rotted_stripped_cherry_log_x"
+    },
+    "axis=y": {
+      "model": "esoterra_core:block/rotted_stripped_cherry_log_y"
+    },
+    "axis=z": {
+      "model": "esoterra_core:block/rotted_stripped_cherry_log_z"
+    }
+  }
+}

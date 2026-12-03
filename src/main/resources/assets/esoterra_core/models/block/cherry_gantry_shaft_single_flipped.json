@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/gantry_shaft_single_flipped",
+  "textures": {
+    "0": "esoterra_core:block/cherry_axis",
+    "1": "esoterra_core:block/cherry_axis_top",
+    "2": "esoterra_core:block/machine/cherry/gantry_shaft_flipped",
+    "3": "esoterra_core:block/machine/cherry/cogwheel"
+  }
+}

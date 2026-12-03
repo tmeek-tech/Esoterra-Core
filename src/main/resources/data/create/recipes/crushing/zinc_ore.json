@@ -8,10 +8,10 @@
   "processingTime": 250,
   "results": [
     {
-      "item": "mcremix:sphalerite"
+      "item": "esoterra_core:sphalerite"
     },
     {
-      "item": "mcremix:sphalerite",
+      "item": "esoterra_core:sphalerite",
       "chance": 0.75
     },
     {

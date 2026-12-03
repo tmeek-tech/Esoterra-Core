@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=south,patina=none": {
+      "model": "esoterra_core:block/coil_winder/andesite"
+    },
+    "facing=south,patina=exposed": {
+      "model": "esoterra_core:block/coil_winder/andesite"
+    },
+    "facing=south,patina=weathered": {
+      "model": "esoterra_core:block/coil_winder/andesite"
+    },
+    "facing=south,patina=oxidized": {
+      "model": "esoterra_core:block/coil_winder/andesite"
+    },
+    "facing=south,patina=waxed": {
+      "model": "esoterra_core:block/coil_winder/andesite"
+    },
+    "facing=south,patina=waxed_exposed": {
+      "model": "esoterra_core:block/coil_winder/andesite"
+    },
+    "facing=south,patina=waxed_weathered": {
+      "model": "esoterra_core:block/coil_winder/andesite"
+    },
+    "facing=south,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/coil_winder/andesite"
+    },
+    "facing=west,patina=none": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 90
+    },
+    "facing=west,patina=exposed": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 90
+    },
+    "facing=west,patina=weathered": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 90
+    },
+    "facing=west,patina=oxidized": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 90
+    },
+    "facing=west,patina=waxed": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 90
+    },
+    "facing=west,patina=waxed_exposed": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 90
+    },
+    "facing=west,patina=waxed_weathered": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 90
+    },
+    "facing=west,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 90
+    },
+    "facing=north,patina=none": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 180
+    },
+    "facing=north,patina=exposed": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 180
+    },
+    "facing=north,patina=weathered": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 180
+    },
+    "facing=north,patina=oxidized": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 180
+    },
+    "facing=north,patina=waxed": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 180
+    },
+    "facing=north,patina=waxed_exposed": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 180
+    },
+    "facing=north,patina=waxed_weathered": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 180
+    },
+    "facing=north,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 180
+    },
+    "facing=east,patina=none": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 270
+    },
+    "facing=east,patina=exposed": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 270
+    },
+    "facing=east,patina=weathered": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 270
+    },
+    "facing=east,patina=oxidized": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 270
+    },
+    "facing=east,patina=waxed": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 270
+    },
+    "facing=east,patina=waxed_exposed": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 270
+    },
+    "facing=east,patina=waxed_weathered": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 270
+    },
+    "facing=east,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/coil_winder/andesite",
+      "y": 270
+    }
+  }
+}

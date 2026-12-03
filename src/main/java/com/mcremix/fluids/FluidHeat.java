@@ -17,7 +17,7 @@ import net.minecraftforge.fluids.FluidStack;
  * rate other mods' fluids and blocks.
  * <p>
  * The cold end (stage 4): liquid air and liquid nitrogen are cryogenic, colder than {@link #CRYOGENIC_BELOW} K or
- * tagged {@code mcremix:cryogenic}, and steel, iron and PVC parts (the {@code mcremix:cracks_in_cold} block tag) crack in
+ * tagged {@code esoterra_core:cryogenic}, and steel, iron and PVC parts (the {@code esoterra_core:cracks_in_cold} block tag) crack in
  * that cold; copper, brass, aluminium and glass take it.
  */
 public class FluidHeat {
@@ -25,7 +25,7 @@ public class FluidHeat {
 	public static final int CRYOGENIC_BELOW = 150;
 
 	/**
-	 * A fluid's heat: its {@code mcremix:heat/*} tag, or failing that its temperature in kelvin, so other mods' fluids
+	 * A fluid's heat: its {@code esoterra_core:heat/*} tag, or failing that its temperature in kelvin, so other mods' fluids
 	 * are rated without a tag (water and Create's fluids are 300 K, lava 1300 K).
 	 */
 	public static HeatLevel of(Fluid fluid) {
@@ -78,7 +78,7 @@ public class FluidHeat {
 		return ceiling != null && !ceiling.isAtLeast(of(fluid));
 	}
 
-	/** Whether a fluid is so cold it cracks steel, iron and PVC: its {@code mcremix:cryogenic} tag, or its temperature. */
+	/** Whether a fluid is so cold it cracks steel, iron and PVC: its {@code esoterra_core:cryogenic} tag, or its temperature. */
 	public static boolean cryogenic(Fluid fluid) {
 		return fluid.is(ModTags.Fluids.CRYOGENIC) || fluid.getFluidType().getTemperature() < CRYOGENIC_BELOW;
 	}

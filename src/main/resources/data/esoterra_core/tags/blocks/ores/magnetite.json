@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:magnetite_ore",
+    "esoterra_core:deepslate_magnetite_ore",
+    "esoterra_core:tuff_magnetite_ore",
+    "esoterra_core:basalt_magnetite_ore",
+    "esoterra_core:smooth_basalt_magnetite_ore",
+    "esoterra_core:blackstone_magnetite_ore",
+    "esoterra_core:andesite_magnetite_ore",
+    "esoterra_core:diorite_magnetite_ore",
+    "esoterra_core:asurine_magnetite_ore"
+  ]
+}

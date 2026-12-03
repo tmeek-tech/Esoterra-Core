@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/millstone/block",
-  "textures": {
-    "0": "mcremix:block/titanium_gearbox",
-    "5": "mcremix:block/machine/titanium/millstone",
-    "particle": "mcremix:block/titanium_casing"
-  }
-}

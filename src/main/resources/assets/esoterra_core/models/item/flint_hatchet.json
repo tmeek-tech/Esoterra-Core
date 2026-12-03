@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "esoterra_core:item/flint_hatchet"
+  }
+}

@@ -6,8 +6,8 @@ package com.mcremix.drilling;
  * {@link DrillBits#of(com.simibubi.create.content.kinetics.drill.DrillBlockEntity)}, which leaves other mods' drills out.
  */
 public interface FittedBits {
-	DrillBits mcremix$bits();
+	DrillBits esoterra_core$bits();
 
 	/** Fits other bits; the caller gives back the old ones and syncs the drill. */
-	void mcremix$setBits(DrillBits bits);
+	void esoterra_core$setBits(DrillBits bits);
 }

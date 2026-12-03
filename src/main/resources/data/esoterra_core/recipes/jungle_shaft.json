@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L",
+    "L"
+  ],
+  "key": {
+    "L": {
+      "tag": "minecraft:jungle_logs"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:jungle_shaft",
+    "count": 6
+  }
+}

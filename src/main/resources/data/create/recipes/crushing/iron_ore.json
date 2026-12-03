@@ -8,10 +8,10 @@
   "processingTime": 250,
   "results": [
     {
-      "item": "mcremix:hematite"
+      "item": "esoterra_core:hematite"
     },
     {
-      "item": "mcremix:hematite",
+      "item": "esoterra_core:hematite",
       "chance": 0.75
     },
     {

@@ -70,7 +70,7 @@ public class RocketPartBlockEntity extends SmartBlockEntity implements IHaveGogg
 		tooltip.add(RocketSurvey.line(getBlockState().getBlock().getName()));
 		addSectionTooltip(tooltip);
 		addPartNotes(tooltip);
-		tooltip.add(RocketSurvey.line(Component.translatable("mcremix.goggles.rocket.no_nose")
+		tooltip.add(RocketSurvey.line(Component.translatable("esoterra_core.goggles.rocket.no_nose")
 			.withStyle(ChatFormatting.GRAY)));
 		return true;
 	}

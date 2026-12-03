@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/clutch/item",
+  "textures": {
+    "0": "esoterra_core:block/cherry_clutch_off",
+    "1": "esoterra_core:block/cherry_gearbox",
+    "4": "esoterra_core:block/cherry_frame",
+    "particle": "esoterra_core:block/cherry_axis",
+    "1_0": "esoterra_core:block/cherry_axis",
+    "1_1": "esoterra_core:block/cherry_axis_top"
+  }
+}

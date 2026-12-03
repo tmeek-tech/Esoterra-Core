@@ -338,16 +338,16 @@ public class ElectrolyserBlockEntity extends ElectricBlockEntity implements IHav
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-		tooltip.add(line(Component.translatable("block.mcremix.electrolyser")));
+		tooltip.add(line(Component.translatable("block.esoterra_core.electrolyser")));
 		tooltip.add(line(electrodeLine("anode", anode)));
 		tooltip.add(line(electrodeLine("cathode", cathode)));
-		tooltip.add(line(Component.translatable("mcremix.goggles.electrolyser.reading", String.format("%.1f", volts),
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.electrolyser.reading", String.format("%.1f", volts),
 			String.format("%.1f", amps)).withStyle(ChatFormatting.GRAY)));
 		if (thermalBehaviour != null)
-			tooltip.add(line(Component.translatable("mcremix.goggles.electrolyser.temperature",
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.electrolyser.temperature",
 				Math.round(thermalBehaviour.getTemperature())).withStyle(ChatFormatting.GRAY)));
 		if (status != Status.WORKING)
-			tooltip.add(line(Component.translatable("mcremix.goggles.electrolyser." + status.name().toLowerCase())
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.electrolyser." + status.name().toLowerCase())
 				.withStyle(ChatFormatting.DARK_GRAY)));
 		return true;
 	}
@@ -358,8 +358,8 @@ public class ElectrolyserBlockEntity extends ElectricBlockEntity implements IHav
 
 	private static Component electrodeLine(String side, ItemStack electrode) {
 		if (electrode.isEmpty())
-			return Component.translatable("mcremix.goggles.electrolyser.no_" + side).withStyle(ChatFormatting.RED);
-		return Component.translatable("mcremix.goggles.electrolyser." + side,
+			return Component.translatable("esoterra_core.goggles.electrolyser.no_" + side).withStyle(ChatFormatting.RED);
+		return Component.translatable("esoterra_core.goggles.electrolyser." + side,
 			Math.round(100 * (1 - CarbonElectrodeItem.wear(electrode)))).withStyle(ChatFormatting.GRAY);
 	}
 

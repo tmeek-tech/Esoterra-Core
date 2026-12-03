@@ -1,0 +1,121 @@
+{
+  "parent": "esoterra_core:block/sand_ingot_mold",
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "esoterra_core:filled": 1
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.03125
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_iron"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.0625
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_gold"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.09375
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_copper"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.125
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_zinc"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.15625
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_brass"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.1875
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_steel"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.21875
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_netherite"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.25
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_aluminium"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.28125
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_tin"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.3125
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_lead"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.34375
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_bronze"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.375
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_solder"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.40625
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_pig_iron"
+    }
+  ]
+}

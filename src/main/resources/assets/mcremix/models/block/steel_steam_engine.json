@@ -1,7 +1,0 @@
-{
-  "parent": "create:block/steam_engine/block",
-  "textures": {
-    "1": "mcremix:block/steel_steam_engine",
-    "particle": "mcremix:block/steel_steam_engine"
-  }
-}

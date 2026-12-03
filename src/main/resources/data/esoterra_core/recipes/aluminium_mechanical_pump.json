@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:aluminium_cogwheel"
+    },
+    {
+      "item": "esoterra_core:aluminium_fluid_pipe"
+    },
+    {
+      "tag": "esoterra_core:polyethylene"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:aluminium_mechanical_pump"
+  }
+}

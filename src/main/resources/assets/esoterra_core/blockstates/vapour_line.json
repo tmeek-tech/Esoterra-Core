@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "facing=north,piece=straight,rusted=false": {
+      "model": "esoterra_core:block/steel_condenser/vapour_line"
+    },
+    "facing=north,piece=elbow,rusted=false": {
+      "model": "esoterra_core:block/steel_condenser/vapour_elbow"
+    },
+    "facing=east,piece=straight,rusted=false": {
+      "model": "esoterra_core:block/steel_condenser/vapour_line"
+    },
+    "facing=east,piece=elbow,rusted=false": {
+      "model": "esoterra_core:block/steel_condenser/vapour_elbow",
+      "y": 90
+    },
+    "facing=south,piece=straight,rusted=false": {
+      "model": "esoterra_core:block/steel_condenser/vapour_line"
+    },
+    "facing=south,piece=elbow,rusted=false": {
+      "model": "esoterra_core:block/steel_condenser/vapour_elbow",
+      "y": 180
+    },
+    "facing=west,piece=straight,rusted=false": {
+      "model": "esoterra_core:block/steel_condenser/vapour_line"
+    },
+    "facing=west,piece=elbow,rusted=false": {
+      "model": "esoterra_core:block/steel_condenser/vapour_elbow",
+      "y": 270
+    },
+    "facing=north,piece=straight,rusted=true": {
+      "model": "esoterra_core:block/steel_condenser/exposed_vapour_line"
+    },
+    "facing=north,piece=elbow,rusted=true": {
+      "model": "esoterra_core:block/steel_condenser/exposed_vapour_elbow"
+    },
+    "facing=east,piece=straight,rusted=true": {
+      "model": "esoterra_core:block/steel_condenser/exposed_vapour_line"
+    },
+    "facing=east,piece=elbow,rusted=true": {
+      "model": "esoterra_core:block/steel_condenser/exposed_vapour_elbow",
+      "y": 90
+    },
+    "facing=south,piece=straight,rusted=true": {
+      "model": "esoterra_core:block/steel_condenser/exposed_vapour_line"
+    },
+    "facing=south,piece=elbow,rusted=true": {
+      "model": "esoterra_core:block/steel_condenser/exposed_vapour_elbow",
+      "y": 180
+    },
+    "facing=west,piece=straight,rusted=true": {
+      "model": "esoterra_core:block/steel_condenser/exposed_vapour_line"
+    },
+    "facing=west,piece=elbow,rusted=true": {
+      "model": "esoterra_core:block/steel_condenser/exposed_vapour_elbow",
+      "y": 270
+    }
+  }
+}

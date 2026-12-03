@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:hematite_ore",
+    "esoterra_core:deepslate_hematite_ore",
+    "esoterra_core:granite_hematite_ore",
+    "esoterra_core:tuff_hematite_ore",
+    "esoterra_core:red_sandstone_hematite_ore",
+    "esoterra_core:terracotta_hematite_ore",
+    "esoterra_core:white_terracotta_hematite_ore",
+    "esoterra_core:orange_terracotta_hematite_ore",
+    "esoterra_core:yellow_terracotta_hematite_ore",
+    "esoterra_core:red_terracotta_hematite_ore",
+    "esoterra_core:brown_terracotta_hematite_ore",
+    "esoterra_core:light_gray_terracotta_hematite_ore",
+    "esoterra_core:limestone_hematite_ore",
+    "esoterra_core:calcite_hematite_ore",
+    "esoterra_core:crimsite_hematite_ore",
+    "esoterra_core:ochrum_hematite_ore",
+    "esoterra_core:blackstone_hematite_ore"
+  ]
+}

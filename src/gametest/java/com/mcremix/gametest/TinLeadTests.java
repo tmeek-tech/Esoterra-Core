@@ -348,7 +348,7 @@ public class TinLeadTests {
 			battery.gas(LeadAcidBatteryBlockEntity.JOULES_PER_FOG / 2);
 			h.assertTrue(h.getLevel().getEntitiesOfClass(SulfurTrioxideFog.class, above).isEmpty(),
 				"half a lot past full should let no fog loose yet");
-			h.assertTrue(goggles(battery).contains("[mcremix.goggles.lead_acid_battery.gassing]"),
+			h.assertTrue(goggles(battery).contains("[esoterra_core.goggles.lead_acid_battery.gassing]"),
 				"its goggles should say it is gassing: " + goggles(battery));
 			battery.gas(LeadAcidBatteryBlockEntity.JOULES_PER_FOG / 2 + 1);
 			List<SulfurTrioxideFog> fog = h.getLevel().getEntitiesOfClass(SulfurTrioxideFog.class, above);
@@ -380,7 +380,7 @@ public class TinLeadTests {
 			LeadAcidBatteryBlockEntity empty = battery(h, at[0]), full = battery(h, at[1]), under = battery(h, at[2]);
 			h.assertTrue(empty.getEnergy() > 0, "an empty battery on 14 V should charge from empty, has " + empty.getEnergy());
 			h.assertTrue(!empty.isGassing(), "a battery charging from empty should not gas");
-			h.assertTrue(full.isGassing() && goggles(full).contains("[mcremix.goggles.lead_acid_battery.gassing]"),
+			h.assertTrue(full.isGassing() && goggles(full).contains("[esoterra_core.goggles.lead_acid_battery.gassing]"),
 				"a full battery on 14 V should gas and its goggles say so: " + goggles(full));
 			h.assertTrue(Math.abs(full.getEnergy() - full.getCapacity()) < 1, "a full battery should stay full, has "
 				+ full.getEnergy() + " of " + full.getCapacity());

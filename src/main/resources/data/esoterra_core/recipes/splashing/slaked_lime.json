@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:quicklime"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:slaked_lime"
+    }
+  ]
+}

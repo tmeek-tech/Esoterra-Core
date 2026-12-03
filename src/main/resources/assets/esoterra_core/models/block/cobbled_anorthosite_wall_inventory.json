@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "esoterra_core:block/cobbled_anorthosite"
+  }
+}

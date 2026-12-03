@@ -1,17 +1,17 @@
 {
   "replace": false,
   "values": [
-    "mcremix:chlorine",
-    "mcremix:carbon_dioxide",
-    "mcremix:sour_gas",
-    "mcremix:sulfur_dioxide",
-    "mcremix:ammonia",
-    "mcremix:nitrogen_dioxide",
-    "mcremix:nitrogen",
-    "mcremix:argon",
-    "mcremix:hydrogen_sulfide",
-    "mcremix:acid_fog",
-    "mcremix:vacuum",
-    "mcremix:blast_furnace_gas"
+    "esoterra_core:chlorine",
+    "esoterra_core:carbon_dioxide",
+    "esoterra_core:sour_gas",
+    "esoterra_core:sulfur_dioxide",
+    "esoterra_core:ammonia",
+    "esoterra_core:nitrogen_dioxide",
+    "esoterra_core:nitrogen",
+    "esoterra_core:argon",
+    "esoterra_core:hydrogen_sulfide",
+    "esoterra_core:acid_fog",
+    "esoterra_core:vacuum",
+    "esoterra_core:blast_furnace_gas"
   ]
 }

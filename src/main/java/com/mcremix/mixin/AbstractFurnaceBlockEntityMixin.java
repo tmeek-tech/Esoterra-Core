@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class AbstractFurnaceBlockEntityMixin {
 
 	@Inject(method = "serverTick", at = @At("HEAD"), cancellable = true)
-	private static void mcremix$staysCold(Level level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity furnace,
+	private static void esoterra_core$staysCold(Level level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity furnace,
 		CallbackInfo ci) {
 		// on the moon there is no air for a furnace's fire either
 		if (!FurnaceLockout.isCold(state) && !Moon.isAirless(level))

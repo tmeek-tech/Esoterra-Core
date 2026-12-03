@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/millstone/block",
+  "textures": {
+    "0": "esoterra_core:block/exposed_copper_gearbox",
+    "5": "esoterra_core:block/machine/exposed_copper/millstone",
+    "particle": "esoterra_core:block/exposed_copper_casing"
+  }
+}

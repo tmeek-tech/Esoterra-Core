@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G",
+    "C",
+    "I"
+  ],
+  "key": {
+    "G": {
+      "item": "create:cogwheel"
+    },
+    "I": {
+      "tag": "forge:stone"
+    },
+    "C": {
+      "item": "esoterra_core:titanium_casing"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:titanium_millstone"
+  }
+}

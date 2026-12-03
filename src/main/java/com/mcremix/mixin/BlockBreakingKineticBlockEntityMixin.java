@@ -31,7 +31,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class BlockBreakingKineticBlockEntityMixin {
 
 	@Inject(method = "canBreak", at = @At("RETURN"), cancellable = true)
-	private void mcremix$fittedHardness(BlockState stateToBreak, float blockHardness,
+	private void esoterra_core$fittedHardness(BlockState stateToBreak, float blockHardness,
 		CallbackInfoReturnable<Boolean> cir) {
 		if (!cir.getReturnValueZ())
 			return;
@@ -59,7 +59,7 @@ public abstract class BlockBreakingKineticBlockEntityMixin {
 	}
 
 	@Inject(method = "getBreakSpeed", at = @At("RETURN"), cancellable = true)
-	private void mcremix$fittedSpeed(CallbackInfoReturnable<Float> cir) {
+	private void esoterra_core$fittedSpeed(CallbackInfoReturnable<Float> cir) {
 		BlockBreakingKineticBlockEntity self = (BlockBreakingKineticBlockEntity) (Object) this;
 		float speed = self instanceof DrillBlockEntity drill ? Fittings.speed(DrillBits.of(drill))
 			: self instanceof SawBlockEntity saw ? Fittings.speed(SawBlades.of(saw)) : 1;
@@ -68,18 +68,18 @@ public abstract class BlockBreakingKineticBlockEntityMixin {
 	}
 
 	@Inject(method = "write", at = @At("TAIL"))
-	private void mcremix$writeBits(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
-		if (this instanceof FittedBits fitted && fitted.mcremix$bits() != DrillBits.IRON)
-			compound.putString(DrillBits.TAG, fitted.mcremix$bits().id());
+	private void esoterra_core$writeBits(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
+		if (this instanceof FittedBits fitted && fitted.esoterra_core$bits() != DrillBits.IRON)
+			compound.putString(DrillBits.TAG, fitted.esoterra_core$bits().id());
 	}
 
 	@Inject(method = "read", at = @At("TAIL"))
-	private void mcremix$readBits(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
+	private void esoterra_core$readBits(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
 		if (!(this instanceof FittedBits fitted))
 			return;
-		DrillBits before = fitted.mcremix$bits();
-		fitted.mcremix$setBits(DrillBits.of(compound));
-		if (clientPacket && before != fitted.mcremix$bits())
+		DrillBits before = fitted.esoterra_core$bits();
+		fitted.esoterra_core$setBits(DrillBits.of(compound));
+		if (clientPacket && before != fitted.esoterra_core$bits())
 			Fittings.refitted((BlockBreakingKineticBlockEntity) (Object) this);
 	}
 }

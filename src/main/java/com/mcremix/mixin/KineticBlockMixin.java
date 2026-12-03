@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class KineticBlockMixin {
 	// Create's classes are not remapped, so the override goes by its SRG name outside the development environment
 	@Inject(method = { "onRemove", "m_6810_" }, at = @At("HEAD"), cancellable = true)
-	private void mcremix$keepThroughTint(BlockState state, Level level, BlockPos pos, BlockState newState,
+	private void esoterra_core$keepThroughTint(BlockState state, Level level, BlockPos pos, BlockState newState,
 		boolean moving, CallbackInfo ci) {
 		if (Tints.sameButTint(state, newState))
 			ci.cancel();
@@ -34,7 +34,7 @@ public abstract class KineticBlockMixin {
 	 * leaves everything where it was, so it is let through the same way.
 	 */
 	@Inject(method = { "onPlace", "m_6807_" }, at = @At("RETURN"))
-	private void mcremix$turnThroughTint(BlockState state, Level level, BlockPos pos, BlockState oldState,
+	private void esoterra_core$turnThroughTint(BlockState state, Level level, BlockPos pos, BlockState oldState,
 		boolean moving, CallbackInfo ci) {
 		if (Tints.sameButTint(oldState, state) && level.getBlockEntity(pos) instanceof KineticBlockEntity kinetic)
 			kinetic.preventSpeedUpdate = 2;

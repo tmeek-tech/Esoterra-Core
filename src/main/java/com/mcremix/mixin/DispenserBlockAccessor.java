@@ -11,5 +11,5 @@ import net.minecraft.world.level.block.DispenserBlock;
 @Mixin(DispenserBlock.class)
 public interface DispenserBlockAccessor {
 	@Invoker("getDispenseMethod")
-	DispenseItemBehavior mcremix$getDispenseMethod(ItemStack stack);
+	DispenseItemBehavior esoterra_core$getDispenseMethod(ItemStack stack);
 }

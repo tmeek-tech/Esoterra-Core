@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "esoterra_core:block/indigo_concrete_powder"
+      },
+      {
+        "model": "esoterra_core:block/indigo_concrete_powder",
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/indigo_concrete_powder",
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/indigo_concrete_powder",
+        "y": 270
+      }
+    ]
+  }
+}

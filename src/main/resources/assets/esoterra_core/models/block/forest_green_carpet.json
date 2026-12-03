@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "esoterra_core:block/forest_green_wool"
+  }
+}

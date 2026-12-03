@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B",
+    "C",
+    "I"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bamboo_slab"
+    },
+    "C": [
+      {
+        "item": "minecraft:stripped_bamboo_block"
+      }
+    ],
+    "I": {
+      "item": "esoterra_core:bamboo_gearbox"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:bamboo_gantry_carriage"
+  }
+}

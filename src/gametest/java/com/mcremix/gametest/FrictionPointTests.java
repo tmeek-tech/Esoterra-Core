@@ -77,7 +77,7 @@ public class FrictionPointTests {
 	}
 
 	static boolean held(GameTestHelper h, BlockPos rel) {
-		return h.getBlockEntity(rel) instanceof ShaftSupport.Holdable holdable && holdable.mcremix$wasHeld();
+		return h.getBlockEntity(rel) instanceof ShaftSupport.Holdable holdable && holdable.esoterra_core$wasHeld();
 	}
 
 	/** Whether nothing went up above the hotbar: what won't go says nothing (Taran asked for no pop-up). */
@@ -324,7 +324,7 @@ public class FrictionPointTests {
 				material + " should be " + row[2] + ", is " + Strength.of(material));
 		}
 		Language lang = Language.getInstance();
-		for (String key : new String[] { "mcremix.tooltip.stability", "mcremix.tooltip.strength" })
+		for (String key : new String[] { "esoterra_core.tooltip.stability", "esoterra_core.tooltip.strength" })
 			h.assertTrue(lang.has(key), "the lang file should name " + key);
 		for (Stability level : Stability.values())
 			h.assertTrue(lang.has(level.key()), "the lang file should name " + level.key());
@@ -631,7 +631,7 @@ public class FrictionPointTests {
 			CompoundTag sent = be.getUpdateTag();
 			BracketedBlockEntityBehaviour behaviour = be.getBehaviour(BracketedBlockEntityBehaviour.TYPE);
 			// a client's copy, with the bracket it was last told of
-			((BracketedBlockEntityBehaviourAccessor) behaviour).mcremix$setBracket(fitted[0]);
+			((BracketedBlockEntityBehaviourAccessor) behaviour).esoterra_core$setBracket(fitted[0]);
 			be.handleUpdateTag(sent);
 			h.assertTrue(behaviour.getBracket() == null, "told of the part with no bracket, a client should take its "
 				+ "bracket off too, it has " + behaviour.getBracket());

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "P"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:slimeballs"
+    },
+    "P": {
+      "item": "esoterra_core:oak_mechanical_piston"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:oak_sticky_mechanical_piston"
+  }
+}

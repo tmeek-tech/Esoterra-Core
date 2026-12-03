@@ -289,18 +289,18 @@ public final class CarClient {
 		int kmh = (int) Math.round(car.speed() * 3.6);
 		int gear = car.gear();
 		String gearText = !car.has(OffRoader.ENGINE) ? "-" : gear < 0 ? "R" : gear == 0 ? "N" : String.valueOf(gear);
-		Component speed = Component.translatable("mcremix.offroader.dial.speed", kmh);
-		Component geared = Component.translatable("mcremix.offroader.dial.gear", gearText);
+		Component speed = Component.translatable("esoterra_core.offroader.dial.speed", kmh);
+		Component geared = Component.translatable("esoterra_core.offroader.dial.gear", gearText);
 		graphics.drawString(mc.font, speed, x, y, 0xF0F0E8, true);
 		graphics.drawString(mc.font, geared, x, y + 10, 0xD8D8D0, true);
 		// the fuel gauge: ten bars, the last ones going amber, then red
 		double share = car.fuel() / OffRoader.SPEC.tank;
 		int bars = (int) Math.ceil(share * 10 - 1e-6);
 		// beside the speed, clear of the widest it shows (0.53.3: three figures, now it goes past 100 km/h)
-		int column = Math.max(mc.font.width(Component.translatable("mcremix.offroader.dial.speed", 888)),
+		int column = Math.max(mc.font.width(Component.translatable("esoterra_core.offroader.dial.speed", 888)),
 			mc.font.width(geared));
 		int fx = x + column + 6, fy = y + 11;
-		graphics.drawString(mc.font, Component.translatable("mcremix.offroader.dial.fuel"), fx, y, 0xD8D8D0, true);
+		graphics.drawString(mc.font, Component.translatable("esoterra_core.offroader.dial.fuel"), fx, y, 0xD8D8D0, true);
 		for (int i = 0; i < 10; i++) {
 			int colour = i >= bars ? 0x60303030 : bars <= 2 ? 0xFFD8603C : bars <= 4 ? 0xFFE0B040 : 0xFFB8D890;
 			graphics.fill(fx + i * 3, fy, fx + i * 3 + 2, fy + 6, colour);
@@ -308,6 +308,6 @@ public final class CarClient {
 		if (!car.has(OffRoader.ENGINE))
 			return;
 		if (car.fuel() <= 0)
-			graphics.drawString(mc.font, Component.translatable("mcremix.offroader.dial.empty"), x, y - 10, 0xE07050, true);
+			graphics.drawString(mc.font, Component.translatable("esoterra_core.offroader.dial.empty"), x, y - 10, 0xE07050, true);
 	}
 }

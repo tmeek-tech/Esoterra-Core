@@ -25,8 +25,8 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
  * shipwrecks, in strongholds, and in abandoned mineshafts"). As each chunk of one is placed
  * ({@code StructureStartMixin}), some of the wood its pieces set there rots into {@link RottedWood}: most of a
  * shipwreck's, a good part of a mineshaft's props, planking and the pillars under it ({@link #below}), some of a
- * stronghold's doors, floors and library, by the structure tags {@code mcremix:rots/most}, {@code mcremix:rots/some}
- * and {@code mcremix:rots/little}, which a pack can add its own structures to. Wood standing in water (waterlogged) rots
+ * stronghold's doors, floors and library, by the structure tags {@code esoterra_core:rots/most}, {@code esoterra_core:rots/some}
+ * and {@code esoterra_core:rots/little}, which a pack can add its own structures to. Wood standing in water (waterlogged) rots
  * more, and rot comes in patches, as in a ruin ({@link Rot}). Every roll is seeded by the world and the block's place
  * (a door's by its lower half's), so a structure rots the same whichever chunk is placed first.
  */

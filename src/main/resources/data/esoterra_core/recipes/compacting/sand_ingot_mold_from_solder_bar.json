@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "esoterra_core:solder_bar"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:sand_ingot_mold"
+    },
+    {
+      "item": "esoterra_core:solder_bar"
+    }
+  ]
+}

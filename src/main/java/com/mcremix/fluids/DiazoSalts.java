@@ -184,7 +184,7 @@ public final class DiazoSalts {
 	public static Component warning(Level level, List<FluidStack> held, List<BlockPos> blocks) {
 		if (held.stream().noneMatch(DiazoSalts::isSalt) || keptCold(level, blocks))
 			return null;
-		return Component.literal("    ").append(Component.translatable("mcremix.goggles.diazo_salt.warming")
+		return Component.literal("    ").append(Component.translatable("esoterra_core.goggles.diazo_salt.warming")
 			.withStyle(ChatFormatting.GOLD));
 	}
 }

@@ -1,0 +1,12 @@
+{
+  "parent": "esoterra_core:block/expansion_valve",
+  "textures": {
+    "drum": "esoterra_core:block/frosted_expansion_valve_drum",
+    "head": "esoterra_core:block/frosted_expansion_valve_head",
+    "flange": "esoterra_core:block/frosted_aluminium_column_flange",
+    "stub": "esoterra_core:block/frosted_expansion_valve_stub",
+    "stub_flange": "esoterra_core:block/frozen_aluminium_column_flange",
+    "stub_end": "esoterra_core:block/frosted_expansion_valve_port",
+    "particle": "esoterra_core:block/frosted_expansion_valve_drum"
+  }
+}

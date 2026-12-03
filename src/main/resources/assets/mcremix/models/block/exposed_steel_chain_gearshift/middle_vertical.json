@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/encased_chain_drive/middle_vertical",
-  "textures": {
-    "side": "mcremix:block/exposed_steel_chain_gearshift_off",
-    "particle": "mcremix:block/exposed_steel_casing",
-    "1": "mcremix:block/exposed_steel_chain_drive_middle"
-  }
-}

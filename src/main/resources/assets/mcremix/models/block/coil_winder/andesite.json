@@ -1,8 +1,0 @@
-{
-  "parent": "mcremix:block/coil_winder/frame",
-  "textures": {
-    "casing": "create:block/andesite_casing",
-    "axis": "create:block/axis",
-    "particle": "create:block/andesite_casing"
-  }
-}

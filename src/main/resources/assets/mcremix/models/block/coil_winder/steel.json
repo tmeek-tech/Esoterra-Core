@@ -1,8 +1,0 @@
-{
-  "parent": "mcremix:block/coil_winder/frame",
-  "textures": {
-    "casing": "mcremix:block/steel_casing",
-    "axis": "mcremix:block/steel_axis",
-    "particle": "mcremix:block/steel_casing"
-  }
-}

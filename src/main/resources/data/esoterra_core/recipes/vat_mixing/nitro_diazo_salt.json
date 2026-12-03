@@ -1,0 +1,32 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:sodium_nitrite"
+    },
+    {
+      "item": "esoterra_core:nitroaniline"
+    },
+    {
+      "item": "esoterra_core:nitroaniline"
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:cold_water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:nitro_diazo_salt",
+      "amount": 250
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ]
+}

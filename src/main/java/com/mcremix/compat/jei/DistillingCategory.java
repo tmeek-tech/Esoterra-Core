@@ -34,7 +34,7 @@ public class DistillingCategory extends AbstractRecipeCategory<DistillingRecipe>
 		RecipeType.create(McRemix.ID, "distilling", DistillingRecipe.class);
 
 	public DistillingCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.distilling"),
+		super(TYPE, Component.translatable("esoterra_core.jei.distilling"),
 			gui.createDrawableItemStack(new ItemStack(ModBlocks.ROUND_FLASK.get())), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -47,27 +47,27 @@ public class DistillingCategory extends AbstractRecipeCategory<DistillingRecipe>
 				i++;
 			if (recipe.airColumn()) {
 				// every cut a gas, each drawn off its own section, the heaviest from the bottom
-				tooltip.add(Component.translatable("mcremix.jei.distilling.cut", i + 1, recipe.boilingPoint(i))
+				tooltip.add(Component.translatable("esoterra_core.jei.distilling.cut", i + 1, recipe.boilingPoint(i))
 					.withStyle(ChatFormatting.GOLD));
 				if (ColumnLayout.paired(recipe, i))
-					tooltip.add(Component.translatable("mcremix.jei.distilling.close_air_column", recipe.extraSections())
+					tooltip.add(Component.translatable("esoterra_core.jei.distilling.close_air_column", recipe.extraSections())
 						.withStyle(ChatFormatting.GRAY));
 				return;
 			}
 			if (i >= results.size() - 1) {
-				tooltip.add(Component.translatable("mcremix.jei.distilling.residue").withStyle(ChatFormatting.GOLD));
+				tooltip.add(Component.translatable("esoterra_core.jei.distilling.residue").withStyle(ChatFormatting.GOLD));
 				return;
 			}
-			tooltip.add(Component.translatable("mcremix.jei.distilling.cut", i + 1, recipe.boilingPoint(i))
+			tooltip.add(Component.translatable("esoterra_core.jei.distilling.cut", i + 1, recipe.boilingPoint(i))
 				.withStyle(ChatFormatting.GOLD));
 			if (com.mcremix.fluids.Chemical.isGas(fluid)) {
-				tooltip.add(Component.translatable("mcremix.jei.distilling.gas").withStyle(ChatFormatting.GRAY));
+				tooltip.add(Component.translatable("esoterra_core.jei.distilling.gas").withStyle(ChatFormatting.GRAY));
 				return;
 			}
 			if (recipe.close(i))
-				tooltip.add(Component.translatable("mcremix.jei.distilling.close").withStyle(ChatFormatting.GRAY));
+				tooltip.add(Component.translatable("esoterra_core.jei.distilling.close").withStyle(ChatFormatting.GRAY));
 			if (ColumnLayout.paired(recipe, i))
-				tooltip.add(Component.translatable("mcremix.jei.distilling.close_column", recipe.extraSections())
+				tooltip.add(Component.translatable("esoterra_core.jei.distilling.close_column", recipe.extraSections())
 					.withStyle(ChatFormatting.GRAY));
 		});
 		if (!recipe.airColumn())
@@ -77,7 +77,7 @@ public class DistillingCategory extends AbstractRecipeCategory<DistillingRecipe>
 			Page.fluid(builder.addSlot(RecipeIngredientRole.OUTPUT, Page.BAR_SLOT_X, Page.BAR_SLOT_Y)
 				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1), new FluidStack(recipe.trace(), 1))
 				.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(
-					"mcremix.jei.distilling.trace", JeiText.decimal(recipe.traceEvery() / 1000f))
+					"esoterra_core.jei.distilling.trace", JeiText.decimal(recipe.traceEvery() / 1000f))
 					.withStyle(ChatFormatting.GOLD)));
 		}
 	}
@@ -94,7 +94,7 @@ public class DistillingCategory extends AbstractRecipeCategory<DistillingRecipe>
 		scene.block(air ? ModAir.AIR_COLUMN_SECTION.getDefaultState().setValue(AirColumnSectionBlock.FROST, 1)
 			: ModBlocks.ROUND_FLASK.getDefaultState(), Scene.MACHINE);
 		scene.close();
-		Page.bar(graphics, !air, air ? Component.translatable("mcremix.jei.distilling.no_heat")
+		Page.bar(graphics, !air, air ? Component.translatable("esoterra_core.jei.distilling.no_heat")
 			: JeiText.heatAndTime(recipe.heat(), recipe.getProcessingDuration()), null, !air);
 	}
 
@@ -107,18 +107,18 @@ public class DistillingCategory extends AbstractRecipeCategory<DistillingRecipe>
 			// only the aluminium column: a section for every cut, more for a close pair, which liquid nitrogen covers
 			float most = ColumnLayout.mostReflux(recipe);
 			int bare = ColumnLayout.needed(recipe, 0), refluxed = ColumnLayout.needed(recipe, most);
-			tooltip.add(Component.translatable("mcremix.jei.distilling.air_column", bare).withStyle(ChatFormatting.GOLD));
+			tooltip.add(Component.translatable("esoterra_core.jei.distilling.air_column", bare).withStyle(ChatFormatting.GOLD));
 			if (refluxed < bare)
-				tooltip.add(Component.translatable("mcremix.jei.distilling.air_column_reflux", refluxed,
+				tooltip.add(Component.translatable("esoterra_core.jei.distilling.air_column_reflux", refluxed,
 					JeiText.decimal(most)).withStyle(ChatFormatting.GRAY));
 			return;
 		}
-		tooltip.add(Component.translatable("mcremix.jei.distilling.time"));
+		tooltip.add(Component.translatable("esoterra_core.jei.distilling.time"));
 		// in a steel column: a section for every cut and the residue, and more for a close pair, which reflux covers
 		int bare = ColumnLayout.needed(recipe, 0), refluxed = ColumnLayout.needed(recipe, 1);
-		tooltip.add(Component.translatable("mcremix.jei.distilling.column", bare).withStyle(ChatFormatting.GOLD));
+		tooltip.add(Component.translatable("esoterra_core.jei.distilling.column", bare).withStyle(ChatFormatting.GOLD));
 		if (refluxed < bare)
-			tooltip.add(Component.translatable("mcremix.jei.distilling.column_reflux", refluxed)
+			tooltip.add(Component.translatable("esoterra_core.jei.distilling.column_reflux", refluxed)
 				.withStyle(ChatFormatting.GRAY));
 	}
 }

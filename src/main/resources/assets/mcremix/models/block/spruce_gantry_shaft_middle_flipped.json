@@ -1,6 +1,0 @@
-{
-  "parent": "create:block/gantry_shaft_middle_flipped",
-  "textures": {
-    "2": "mcremix:block/machine/spruce/gantry_shaft_flipped"
-  }
-}

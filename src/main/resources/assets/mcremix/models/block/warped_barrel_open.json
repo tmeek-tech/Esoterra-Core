@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "mcremix:block/warped_barrel_bottom",
-    "side": "mcremix:block/warped_barrel_side",
-    "top": "mcremix:block/warped_barrel_top_open"
-  }
-}

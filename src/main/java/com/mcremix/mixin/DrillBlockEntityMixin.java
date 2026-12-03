@@ -14,15 +14,15 @@ import com.simibubi.create.content.kinetics.drill.DrillBlockEntity;
 @Mixin(value = DrillBlockEntity.class, remap = false)
 public abstract class DrillBlockEntityMixin implements FittedBits {
 	@Unique
-	private DrillBits mcremix$bits = DrillBits.IRON;
+	private DrillBits esoterra_core$bits = DrillBits.IRON;
 
 	@Override
-	public DrillBits mcremix$bits() {
-		return mcremix$bits;
+	public DrillBits esoterra_core$bits() {
+		return esoterra_core$bits;
 	}
 
 	@Override
-	public void mcremix$setBits(DrillBits bits) {
-		mcremix$bits = bits;
+	public void esoterra_core$setBits(DrillBits bits) {
+		esoterra_core$bits = bits;
 	}
 }

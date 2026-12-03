@@ -1,8 +1,0 @@
-{
-  "parent": "mcremix:block/kiln",
-  "textures": {
-    "particle": "mcremix:block/steel_casing",
-    "side": "mcremix:block/steel_casing",
-    "top": "mcremix:block/steel_casing"
-  }
-}

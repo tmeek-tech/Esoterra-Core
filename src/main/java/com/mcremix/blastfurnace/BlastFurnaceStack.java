@@ -57,7 +57,7 @@ public final class BlastFurnaceStack {
 		NONE, NO_BOSH, NO_RING, TOO_MANY_RINGS, NO_TOP, OUT_OF_ORDER, TURNED;
 
 		public String key() {
-			return "mcremix.goggles.blast_furnace." + name().toLowerCase(java.util.Locale.ROOT);
+			return "esoterra_core.goggles.blast_furnace." + name().toLowerCase(java.util.Locale.ROOT);
 		}
 	}
 

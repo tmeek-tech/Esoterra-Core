@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/gearbox/block",
-  "textures": {
-    "0": "mcremix:block/dark_oak_casing",
-    "1": "mcremix:block/dark_oak_gearbox",
-    "particle": "mcremix:block/dark_oak_casing"
-  }
-}

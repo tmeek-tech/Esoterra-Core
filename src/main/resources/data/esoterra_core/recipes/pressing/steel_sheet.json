@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:steel_ingot"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:steel_sheet"
+    }
+  ]
+}

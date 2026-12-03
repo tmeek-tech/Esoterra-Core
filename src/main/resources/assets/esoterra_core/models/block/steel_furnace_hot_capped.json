@@ -1,0 +1,6 @@
+{
+  "parent": "esoterra_core:block/steel_furnace_capped",
+  "textures": {
+    "inside": "esoterra_core:block/kiln_inside_lit"
+  }
+}

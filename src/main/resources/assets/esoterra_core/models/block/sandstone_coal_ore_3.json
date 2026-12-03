@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "esoterra_core:block/ore/sandstone_coal_ore_3_top",
+    "side": "esoterra_core:block/ore/sandstone_coal_ore_3_side",
+    "bottom": "esoterra_core:block/ore/sandstone_coal_ore_3_bottom"
+  }
+}

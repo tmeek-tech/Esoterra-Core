@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/shaft",
-  "textures": {
-    "0": "mcremix:block/rusted_steel_axis",
-    "1": "mcremix:block/rusted_steel_axis_top",
-    "particle": "mcremix:block/rusted_steel_axis"
-  }
-}

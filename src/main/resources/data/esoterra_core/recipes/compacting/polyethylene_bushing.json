@@ -1,0 +1,17 @@
+{
+  "type": "create:compacting",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:polyethylene_pellets"
+    },
+    {
+      "item": "esoterra_core:polyethylene_pellets"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:polyethylene_bushing"
+    }
+  ]
+}

@@ -806,13 +806,13 @@ public class CrucibleBlockEntity extends KineticBlockEntity implements MetalPour
 	}
 
 	private void describe(List<Component> tooltip) {
-		tooltip.add(line(Component.translatable(isFormed() ? "mcremix.goggles.crucible.big" : "block.mcremix.crucible")));
-		tooltip.add(line(Component.translatable("mcremix.goggles.heat").withStyle(ChatFormatting.GRAY)
+		tooltip.add(line(Component.translatable(isFormed() ? "esoterra_core.goggles.crucible.big" : "block.esoterra_core.crucible")));
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.heat").withStyle(ChatFormatting.GRAY)
 			.append(heat.displayName())));
 		if (isFormed() && heat == HeatLevel.COLD)
-			tooltip.add(line(Component.translatable("mcremix.goggles.crucible.every_column")
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.crucible.every_column")
 				.withStyle(ChatFormatting.DARK_GRAY)));
-		tooltip.add(line(Component.translatable("mcremix.goggles.crucible.holds", stored(), capacity())
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.crucible.holds", stored(), capacity())
 			.withStyle(ChatFormatting.GRAY)));
 		for (FluidStack fluid : fluids)
 			tooltip.add(Component.literal("     ").append(fluid.getDisplayName().copy().withStyle(ChatFormatting.GOLD))
@@ -825,7 +825,7 @@ public class CrucibleBlockEntity extends KineticBlockEntity implements MetalPour
 			Component status = Component.empty();
 			MeltingRecipe recipe = CrucibleRecipes.melting(level, stack).orElse(null);
 			if (recipe != null && !heat.isAtLeast(recipe.getHeat()))
-				status = Component.translatable("mcremix.goggles.needs_heat", recipe.getHeat().displayName())
+				status = Component.translatable("esoterra_core.goggles.needs_heat", recipe.getHeat().displayName())
 					.withStyle(ChatFormatting.RED);
 			else if (i == meltingSlot && recipe != null && !shownMelting) {
 				shownMelting = true;
@@ -838,13 +838,13 @@ public class CrucibleBlockEntity extends KineticBlockEntity implements MetalPour
 		if (alloying != null)
 			level.getRecipeManager().byKey(alloying).ifPresent(r -> {
 				if (r instanceof AlloyingRecipe recipe)
-					tooltip.add(line(Component.translatable("mcremix.goggles.crucible.alloying",
+					tooltip.add(line(Component.translatable("esoterra_core.goggles.crucible.alloying",
 						recipe.getResult().getDisplayName(),
 						Math.min(99, alloyProgress * 100 / recipe.timeAt(heat))).withStyle(ChatFormatting.GREEN)));
 			});
 		if (tilt > 0)
-			tooltip.add(line(Component.translatable(pouring.isEmpty() ? "mcremix.goggles.crucible.tipped"
-				: "mcremix.goggles.crucible.pouring", Math.round(tilt)).withStyle(ChatFormatting.GRAY)));
+			tooltip.add(line(Component.translatable(pouring.isEmpty() ? "esoterra_core.goggles.crucible.tipped"
+				: "esoterra_core.goggles.crucible.pouring", Math.round(tilt)).withStyle(ChatFormatting.GRAY)));
 	}
 
 	private static Component line(Component text) {
