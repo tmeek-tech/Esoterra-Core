@@ -7,7 +7,13 @@ items have it. Light comes from the top left.
 quartz"): each patch of one letter is lit in three tones along the light, a pixel on the body's lit edge steps a tone
 up and one on its shadowed edge a tone down, flat crystal faces (pyrite's and galena's cubes) keep one tone and only
 the edge steps, and the outline and the crevices ('O' inside a drawing) take a darkened tone of the colours beside
-them, as vanilla's raw ores do, never near-black."""
+them, as vanilla's raw ores do, never near-black.
+
+0.93.0 draws three more that were still lumps from gen_ores (Taran: "make new textures for armalcolite, malachite, and
+magnetite that have good shading and are recognizable as what they are"): magnetite as two black octahedra grown
+together, malachite as a broken piece of its bubbly crust, banded inside along the bubbles, and armalcolite as a chip of
+the moon's smooth basalt with its laths in it, dark with a bronze edge and tan where their ends catch the light, as on
+its ore."""
 import math
 
 from PIL import Image
@@ -36,6 +42,9 @@ SHADE = {
     'sphalerite': {},
     'copper_matte': {'family': {'B': 'M', 'W': 'M'}},
     'chalcopyrite': {'keep': 'ogvbt'},
+    'magnetite': {'flat': 'WBCDbcd'},
+    'malachite': {'flat': 'Wabcdefghi'},
+    'armalcolite': {'flat': 'TDG'},
 }
 
 ART = {
@@ -220,6 +229,69 @@ ART = {
         '................',
     ), {'W': '#FFF6C0', 'L': '#E8CE5C', 'E': '#F4DE7A', 'M': '#C9A63E', 'm': '#AE8E30', 'o': '#E0983A',
         'g': '#D0507E', 'v': '#9A4CC0', 'b': '#3F74D8', 't': '#2AA6B0'}),
+    # two octahedra grown together, iron black with a blue-steel sheen (0.93.0): the lit face of each (A, a) shaded,
+    # the others one tone apiece, a glint at each top; the second octahedron its own letters so it shades apart
+    'magnetite': ((
+        '................',
+        '......W.........',
+        '.....WAB........',
+        '....AAABB.......',
+        '...AAAABBB......',
+        '..AAAAABBBB.....',
+        '.AAAAAABBBBB....',
+        '..CCAAABBDDW....',
+        '...CCCADDDaab...',
+        '....CCCDDaaabb..',
+        '.....CCDaaaabbb.',
+        '......C..ccadd..',
+        '..........ccd...',
+        '...........c....',
+        '................',
+        '................',
+    ), {'W': '#C8D2E6', 'A': '#525A6C', 'B': '#373B47', 'C': '#2D3039', 'D': '#24262D',
+        'a': '#525A6C', 'b': '#373B47', 'c': '#2D3039', 'd': '#24262D'}),
+    # a piece broken off a bubbly crust of malachite (0.93.0): the bubbles round its top and left, its bands following
+    # them inward (dark rind, light, mid, dark again) to an eye, cut off where it broke on the lower right; lit as a
+    # dome from the top left, each band in three tones (a-c light, d-f mid, g-i dark), a glint on the lit side
+    'malachite': ((
+        '................',
+        '......ggg.hhi...',
+        '.....ggagghbh...',
+        '....ggaaaabbh...',
+        '..gggaWddaebhii.',
+        '.ggaaWdgghebbci.',
+        '.gaaddgabbhefci.',
+        '.ggadgabebbhcci.',
+        '..gaahbehebifci.',
+        '..hbbhbeeecifc..',
+        '..hbbehbcccif...',
+        '..hhbeiiiiiic...',
+        '...iccccfff.....',
+        '...iccccc.......',
+        '...iiiii........',
+        '................',
+    ), {'W': '#DDF7E8', 'a': '#86EAB3', 'b': '#72D6A0', 'c': '#5EC28E', 'd': '#43B279', 'e': '#2B9F67',
+        'f': '#058C56', 'g': '#2E8056', 'h': '#176E45', 'i': '#005D35'}),
+    # a chip of the moon's smooth basalt with laths of armalcolite in it as on its ore (0.93.0): each lath a bronze
+    # lit edge (T) over a dark body (D), tan (G) at the end that catches the light, the longest standing out of the top
+    'armalcolite': ((
+        '................',
+        '................',
+        '................',
+        '....RRRRRR.GD...',
+        '...RGDRRRRRTD...',
+        '..RTDRRRRRTD....',
+        '..RTDRRRTTDRR...',
+        '..RRRRTTDDRRRR..',
+        '..RRTTDDRRRRRR..',
+        '..RRDDRRRRRRRR..',
+        '..RRRRRRRRRRRR..',
+        '..RGDRRRTTTGRR..',
+        '...RTDRRDDDDR...',
+        '....TDRRRRRR....',
+        '......RRRR......',
+        '................',
+    ), {'R': '#6A6B72', 'T': '#A08868', 'D': '#3A3330', 'G': '#E2CA9C'}),
 }
 
 
