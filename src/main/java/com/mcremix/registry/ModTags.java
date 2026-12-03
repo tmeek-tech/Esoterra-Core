@@ -59,6 +59,11 @@ public class ModTags {
 		/** Logs a tree tap goes into, latex dripping from them while their tree lives (0.48.0). */
 		public static final TagKey<Block> LATEX_LOGS = tag("latex_logs");
 		/**
+		 * What the Nether's quartz veins cut through (0.91.0, {@link com.mcremix.ores.NetherQuartzVeins}): netherrack
+		 * alone, so the basalt deltas' basalt and blackstone, nylium, soul sand and soul soil stay whole.
+		 */
+		public static final TagKey<Block> NETHER_QUARTZ_VEIN_HOST = tag("nether_quartz_vein_host");
+		/**
 		 * What a ruined village's houses have been stripped of, about half of it gone (see
 		 * {@link com.mcremix.village.Collapse}): beds, chests, barrels and workstations. Bells are left.
 		 */

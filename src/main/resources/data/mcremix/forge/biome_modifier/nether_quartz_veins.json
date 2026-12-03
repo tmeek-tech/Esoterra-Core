@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "mcremix:nether_quartz_veins",
+  "step": "underground_ores"
+}

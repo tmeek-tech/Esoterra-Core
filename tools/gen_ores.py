@@ -55,6 +55,13 @@ with the raw ores (compat/Leftovers.java). What they did goes on: vanilla's and 
 minerals that replaced them, gold quartz crushes straight into gold nuggets and quartz, the iron minerals fire into two
 blooms at Blazing, and Power Grid's electromagnet pulls magnetite's iron out as nuggets. Washing crushed ore into
 nuggets, iron's way round the bloom, goes with them.
+
+0.91.0 (Taran: "Can you move the nether quartz veins to the Progression Remix mod and add crimsite nether quartz?"):
+nether quartz in Create's crimsite, the ore of the Nether's quartz veins, which run as crimsite through the netherrack
+(NetherQuartzVeins.java, moved here from Exploration Remix 0.33.3 to 0.36.1): drawn as NETHER_QUARTZ_LOOK says (vanilla's
+own shards on the crimsite by default), dropping vanilla's quartz with vanilla's experience, and crushed as Create
+crushes vanilla's nether quartz ore. This writes the veins' feature, the tag of what they cut (netherrack alone) and
+takes vanilla's scattered nether quartz out of the Nether (Taran's card: the veins alone).
 """
 import json
 import math
@@ -111,7 +118,7 @@ def read_minerals():
 
 HOSTS = read_hosts()
 MINERALS = read_minerals()
-assert len(HOSTS) == 33 and len(MINERALS) == 17, (len(HOSTS), len(MINERALS))
+assert len(HOSTS) == 33 and len(MINERALS) == 18, (len(HOSTS), len(MINERALS))
 
 
 def block_id(mineral, host):
@@ -207,6 +214,9 @@ PAL = {
     'armalcolite': [(58, 50, 46), (76, 66, 60), (98, 86, 76), (132, 116, 100), (178, 160, 134)],
     # its item, a darker lump of it, the laths' edges the lighter shades
     'armalcolite_lump': [(50, 43, 40), (60, 52, 48), (72, 63, 57), (88, 77, 69), (106, 93, 83)],
+    # nether quartz (0.91.0), as vanilla draws it on its nether quartz ore: the brown shade under a shard, its sides, its
+    # lit faces and its glint
+    'nether_quartz': [(111, 88, 67), (182, 164, 142), (212, 202, 186), (234, 229, 222)],
 }
 
 
@@ -706,11 +716,144 @@ def draw_armalcolite(face, rng, host):
             face.shade_rock(x, y + 1, 0.86)
 
 
+# How nether quartz in crimsite is drawn (0.91.0, Taran's card): 'vanilla', vanilla's own shards of quartz lifted off its
+# nether quartz ore onto the crimsite; 'crystals', drawn as this mod draws its minerals, as six-sided prisms of quartz
+# lying every way; 'seams', thin veinlets of quartz through the crimsite, a crystal grown here and there along them.
+NETHER_QUARTZ_LOOK = 'vanilla'
+
+
+def vanilla_quartz_shards():
+    """Vanilla's nether quartz ore taken apart: each shard of quartz on it (the pixels where it differs from netherrack,
+    joined side to side or corner to corner) as {(x, y): colour}, largest first. A pixel vanilla draws in one of
+    netherrack's own reds, the lit rim along a shard's top, is None: it is drawn in the rock the shard is set in."""
+    ore = C.jar_png(C.MC, 'assets/minecraft/textures/block/nether_quartz_ore.png').convert('RGBA').load()
+    rack = C.jar_png(C.MC, 'assets/minecraft/textures/block/netherrack.png').convert('RGBA').load()
+    rack_reds = {rack[x, y][:3] for x in range(16) for y in range(16)}
+    cells = {(x, y): ore[x, y][:3] for x in range(16) for y in range(16) if ore[x, y] != rack[x, y]}
+    shards, seen = [], set()
+    for start in sorted(cells):
+        if start in seen:
+            continue
+        seen.add(start)
+        todo, shard = [start], {}
+        while todo:
+            x, y = todo.pop()
+            shard[(x, y)] = None if cells[(x, y)] in rack_reds else cells[(x, y)]
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    n = (x + dx, y + dy)
+                    if n in cells and n not in seen:
+                        seen.add(n)
+                        todo.append(n)
+        shards.append(shard)
+    return sorted(shards, key=lambda shard: -len(shard))
+
+
+def lifted_nether_quartz(img, k):
+    """Vanilla's own quartz on the crimsite (NETHER_QUARTZ_LOOK 'vanilla'): its first look is vanilla's nether quartz
+    ore with crimsite for the netherrack. The second turns the shards across the diagonal, which keeps their light from
+    the top left; the third and fourth move each shard, turned or not, to another spot of the face, nearest first where
+    it fits clear of the others. A shard's lit rim, which vanilla draws in netherrack's lighter red (the red of the
+    lightest third of netherrack's pixels but the few lightest), is drawn in crimsite's red as light among the crimsite's
+    pixels."""
+    face = Face(img)
+    px = face.img.load()
+    reds = sorted((px[x, y][:3] for x in range(16) for y in range(16)), key=sum)
+    rim = reds[int(len(reds) * 0.81)]
+    shards = vanilla_quartz_shards()
+    if k % 2:
+        shards = [{(y, x): c for (x, y), c in shard.items()} for shard in shards]
+    rng = random.Random(4205 + 101 * k)
+    for shard in shards:
+        moves = [(0, 0)]
+        if k >= 2:
+            xs, ys = [x for x, _ in shard], [y for _, y in shard]
+            moves = [(dx, dy) for dx in range(1 - min(xs), 15 - max(xs)) for dy in range(1 - min(ys), 15 - max(ys))
+                     if (dx, dy) != (0, 0)]
+            rng.shuffle(moves)
+            moves.sort(key=lambda m: -(abs(m[0]) + abs(m[1])) if len(shard) < 20 else abs(m[0]) + abs(m[1]))
+            moves.append((0, 0))
+        for dx, dy in moves:
+            cells = {(x + dx, y + dy): c for (x, y), c in shard.items()}
+            if face.free(cells, 0) or (dx, dy) == (0, 0):
+                break
+        for (x, y), colour in cells.items():
+            face.put(x, y, rim if colour is None else colour)
+    return face.img
+
+
+def quartz_prism(x, y, d, length, pal):
+    """The cells of a six-sided prism of quartz growing from (x, y) in the direction d, up or up and to a side, as
+    {(x, y): colour}: its face to the light along its left or top, its shaded face along its right or bottom, darkest at
+    its foot, its pointed end glinting."""
+    side = (0, 1) if d == (1, -1) else (1, 0)
+    cells = {}
+    for i in range(length):
+        cells[(x + d[0] * i, y + d[1] * i)] = pal[3] if i == length - 1 else pal[2]
+        if i < length - 1:
+            cells.setdefault((x + d[0] * i + side[0], y + d[1] * i + side[1]), pal[0] if i == 0 else pal[1])
+    return cells
+
+
+def draw_nether_quartz(face, rng, host):
+    """Nether quartz in crimsite, drawn as NETHER_QUARTZ_LOOK says ('vanilla' is lifted_nether_quartz, not drawn here).
+    'crystals': two druses of prisms fanning up from one foot each, and a lone prism or two, a shadow from each into the
+    rock.
+    'seams': two thin veinlets of quartz across the face, lit along their tops and shadowed under, a small crystal grown
+    out of each."""
+    pal = PAL['nether_quartz']
+    if NETHER_QUARTZ_LOOK == 'seams':
+        for n in range(2):
+            for _ in range(60):
+                length = rng.randint(8, 11)
+                x0, y0 = rng.randint(1, 15 - length), rng.randint(3, 12)
+                slope = rng.choice((-0.5, -0.35, 0.35, 0.5))
+                cells, y = [], float(y0)
+                for i in range(length):
+                    cells.append((x0 + i, round(y)))
+                    y += slope + rng.choice((-0.4, 0.0, 0.0, 0.4))
+                if all(2 <= cy <= 13 for _, cy in cells) and face.free(cells, 1):
+                    break
+            else:
+                continue
+            for i, (x, y) in enumerate(cells):
+                face.put(x, y, pal[2] if 0 < i < len(cells) - 1 else pal[1])
+            for (x, y) in cells:
+                face.shade_rock(x, y + 1, 0.7)
+                face.shade_rock(x + 1, y + 1, 0.85)
+            # a crystal grown out of the seam, pointing up off its middle, its tip glinting
+            x, y = cells[len(cells) // 2 + rng.randint(-2, 2)]
+            for t, colour in ((1, pal[1]), (2, pal[3])):
+                if (x, y - t) not in face.taken:
+                    face.put(x, y - t, colour)
+            face.put(x + 1, y - 1, pal[0]) if (x + 1, y - 1) not in face.taken else None
+            face.put(*rng.choice(cells[1:-1]), pal[3])
+        return
+    # two druses of two or three prisms fanning up from one foot, and a lone prism or two
+    for n in range(rng.randint(3, 4)):
+        for _ in range(60):
+            x, y = rng.randint(3, 12), rng.randint(5, 13)
+            cells = {}
+            for d in (rng.sample(((-1, -1), (0, -1), (1, -1)), rng.choice((2, 3))) if n < 2
+                      else [rng.choice(((-1, -1), (0, -1), (1, -1)))]):
+                for at, colour in quartz_prism(x + d[0], y, d, rng.randint(3, 5) if n < 2 else 3, pal).items():
+                    cells.setdefault(at, colour)
+            if face.free(cells, 1):
+                break
+        else:
+            continue
+        for (x, y), colour in cells.items():
+            face.put(x, y, colour)
+        for (x, y) in cells:
+            face.shade_rock(x + 1, y + 1, 0.72)
+
+
 DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_magnetite,
         'malachite': draw_malachite, 'chalcopyrite': draw_chalcopyrite, 'native_copper': draw_native_copper,
         'sphalerite': draw_sphalerite, 'gold_quartz': draw_gold_quartz, 'ilmenite': draw_ilmenite,
         'pyrite': draw_pyrite, 'sulfur': draw_sulfur, 'lapis': draw_lapis, 'diamond': draw_diamond,
-        'cassiterite': draw_cassiterite, 'galena': draw_galena, 'armalcolite': draw_armalcolite}
+        'cassiterite': draw_cassiterite, 'galena': draw_galena, 'armalcolite': draw_armalcolite,
+        'nether_quartz': draw_nether_quartz}
 
 
 def ore_faces(mineral, host, k=0):
@@ -723,6 +866,8 @@ def ore_faces(mineral, host, k=0):
 
 
 def ore_face(mineral, host, face_name, img, k=0):
+    if mineral == 'nether_quartz' and NETHER_QUARTZ_LOOK == 'vanilla':
+        return lifted_nether_quartz(img, k)
     # the same pattern in every rock, as vanilla's stone and deepslate ores share theirs; each face of a block its own,
     # and each look its own
     seed = sum(ord(ch) * (i + 1) for i, ch in enumerate(mineral)) * 31 + {'all': 0, 'side': 1, 'end': 2, 'top': 2,
@@ -1004,7 +1149,8 @@ def loot():
 METAL = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper',
          'chalcopyrite': 'copper', 'native_copper': 'copper', 'sphalerite': 'zinc', 'gold_quartz': 'gold',
          'ilmenite': 'titanium', 'pyrite': 'sulfur', 'sulfur': 'sulfur', 'coal': 'coal', 'lapis': 'lapis',
-         'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead', 'armalcolite': 'titanium'}
+         'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead', 'armalcolite': 'titanium',
+         'nether_quartz': 'quartz'}
 # the minerals that are raw ore as vanilla's raw iron, copper and gold are: Create crushes them, the crucible melts them.
 # Not cassiterite: tin melts Warm, but its ore only gives it up when the fire's carbon takes its oxygen
 RAW = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper', 'native_copper': 'copper',
@@ -1121,6 +1267,14 @@ def recipes():
     # cassiterite's and galena's are Create's own tin and lead ore crushing, taken over above
     for mineral, (_, drop, low, high, _) in MINERALS.items():
         if mineral in ('cassiterite', 'galena'):
+            continue
+        if mineral == 'nether_quartz':
+            # as Create crushes vanilla's nether quartz ore (crushing/nether_quartz_ore), but with no netherrack back:
+            # this mod's crushing gets nothing out of crimsite
+            G.recipe('crushing/nether_quartz_ore', {
+                'type': 'create:crushing', 'ingredients': [{'tag': 'mcremix:ores/nether_quartz'}], 'processingTime': 350,
+                'results': [G.item(drop, 2), {'item': drop, 'chance': 0.25},
+                            {'item': 'create:experience_nugget', 'chance': 0.75}]})
             continue
         G.recipe(f'crushing/{mineral}_ore', {
             'type': 'create:crushing', 'ingredients': [{'tag': f'mcremix:ores/{mineral}'}], 'processingTime': 250,
@@ -1272,6 +1426,22 @@ def worldgen():
     G.write_json(G.data('mcremix', 'forge', 'biome_modifier', 'remove_replaced_ores.json'), {
         'type': 'forge:remove_features', 'biomes': '#minecraft:is_overworld', 'features': REPLACED,
         'steps': ['underground_ores']})
+    # the Nether's quartz veins (0.91.0, from Exploration Remix): no placement, once a chunk in every Nether biome, and
+    # NetherQuartzVeins draws the chunk's part of every vein, crimsite and nether quartz in crimsite, in netherrack alone
+    G.write_json(G.data('mcremix', 'worldgen', 'configured_feature', 'nether_quartz_veins.json'),
+                 {'type': 'mcremix:nether_quartz_veins', 'config': {}})
+    G.write_json(G.data('mcremix', 'worldgen', 'placed_feature', 'nether_quartz_veins.json'),
+                 {'feature': 'mcremix:nether_quartz_veins', 'placement': []})
+    G.write_json(G.data('mcremix', 'forge', 'biome_modifier', 'nether_quartz_veins.json'), {
+        'type': 'forge:add_features', 'biomes': '#minecraft:is_nether', 'features': 'mcremix:nether_quartz_veins',
+        'step': 'underground_ores'})
+    D.add_tag('mcremix', 'blocks', 'nether_quartz_vein_host', ['minecraft:netherrack'])
+    # and the veins alone (Taran's card): vanilla's scattered nether quartz out of the Nether, Amplified Nether's
+    # doubled scatter too, which keeps vanilla's two ids. Vanilla lays the Nether's ores at underground_decoration, a
+    # step after the veins; no steps named, Forge takes them out of every step
+    G.write_json(G.data('mcremix', 'forge', 'biome_modifier', 'remove_scattered_quartz.json'), {
+        'type': 'forge:remove_features', 'biomes': '#minecraft:is_nether',
+        'features': ['minecraft:ore_quartz_nether', 'minecraft:ore_quartz_deltas']})
 
 
 # ------------------------------------------------------------------------------------------------ text
@@ -1280,7 +1450,7 @@ MINERAL_NAMES = {'bog_iron': 'Bog Iron', 'hematite': 'Hematite', 'magnetite': 'M
                  'chalcopyrite': 'Chalcopyrite', 'native_copper': 'Native Copper', 'sphalerite': 'Sphalerite',
                  'gold_quartz': 'Gold Quartz', 'ilmenite': 'Ilmenite', 'pyrite': 'Pyrite', 'sulfur': 'Sulfur',
                  'coal': 'Coal', 'lapis': 'Lapis Lazuli', 'diamond': 'Diamond', 'cassiterite': 'Cassiterite',
-                 'galena': 'Galena', 'armalcolite': 'Armalcolite'}
+                 'galena': 'Galena', 'armalcolite': 'Armalcolite', 'nether_quartz': 'Nether Quartz'}
 # what an ore block of a mineral is called after the rock's name: a block of a coal seam is a coal seam
 ORE_NOUN = {'coal': 'Coal Seam'}
 
@@ -1339,6 +1509,9 @@ def lang():
             'breaks into _salt_.'),
         'item.mcremix.bauxite.tooltip.summary': (
             "Aluminium's ore, mined from _bauxite_ just under the ground of _jungles_ and _savannas_."),
+        'block.mcremix.crimsite_nether_quartz_ore.tooltip.summary': (
+            "The Nether's _quartz_, set in Create's _crimsite_: in long winding _veins_ of crimsite through the "
+            '_netherrack_, from the Nether\'s floor to its roof. Any pickaxe mines it.'),
         'block.mcremix.kimberlite': 'Kimberlite',
         'block.mcremix.kimberlite.tooltip.summary': (
             'Dark rock risen from far down in carrot-shaped _pipes_, the only place _diamonds_ are found. _Crushed_, '
