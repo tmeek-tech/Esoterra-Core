@@ -48,7 +48,8 @@ grey-brown laths with a bronze shine along one side. It crushes straight into ru
 
 0.61.1 (Taran: the ores' items "just recolored copies of existing items", to be "unique and recognizable as what they
 are"): bog iron, hematite, pyrite, galena, cassiterite, ilmenite, sphalerite, copper matte and chalcopyrite are drawn
-pixel by pixel in gen_ore_items.py; gold quartz keeps 0.52.2's drawing, as Taran asked.
+pixel by pixel in gen_ore_items.py; gold quartz keeps 0.52.2's drawing, as Taran asked. 0.93.0 draws magnetite,
+malachite and armalcolite there too (Taran: "recognizable as what they are").
 
 0.87.0 (Taran: "Replace or remove Create's crushed raw ores"): they are gone (crushed_ores), and JEI leaves them out
 with the raw ores (compat/Leftovers.java). What they did goes on: vanilla's and Create's old ore blocks crush into the
@@ -218,8 +219,6 @@ PAL = {
     'litharge': [(150, 88, 30), (192, 124, 46), (222, 164, 72), (242, 200, 116)],
     # armalcolite (0.54.0): grey-brown, a little lighter than the basalt's shadows, with a bronze shine
     'armalcolite': [(58, 50, 46), (76, 66, 60), (98, 86, 76), (132, 116, 100), (178, 160, 134)],
-    # its item, a darker lump of it, the laths' edges the lighter shades
-    'armalcolite_lump': [(50, 43, 40), (60, 52, 48), (72, 63, 57), (88, 77, 69), (106, 93, 83)],
     # nether quartz (0.91.0), as vanilla draws it on its nether quartz ore: the brown shade under a shard, its sides, its
     # lit faces and its glint
     'nether_quartz': [(111, 88, 67), (182, 164, 142), (212, 202, 186), (234, 229, 222)],
@@ -1012,20 +1011,6 @@ def item_texture(name):
     rng = random.Random(sum(map(ord, name)) * 17)
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     px = img.load()
-    if name == 'magnetite':
-        # one black octahedron, its four faces lit from the top left
-        pal = PAL['magnetite']
-        cells = diamond(8, 8, 6)
-        for (x, y) in cells:
-            dx, dy = x - 8, y - 8
-            i = 3 if dx <= 0 and dy <= 0 else 2 if dy <= 0 else 1 if dx <= 0 else 0
-            if abs(dx) + abs(dy) == 6:
-                i = max(0, i - 1)
-            px[x, y] = pal[i] + (255,)
-        for t in range(-5, 1):
-            px[8, 8 + t] = pal[3] + (255,)
-        px[6, 5] = (190, 196, 210, 255)
-        return img
     if name == 'native_copper':
         # a branching nugget of copper
         pal = PAL['native_copper']
@@ -1040,27 +1025,13 @@ def item_texture(name):
         for (x, y) in list(mask)[:2]:
             px[x, y] = PAL['patina'][0] + (255,)
         return img
-    pal = {'malachite': PAL['malachite'], 'zinc_calcine': PAL['zinc_calcine'], 'litharge': PAL['litharge'],
-           'armalcolite': PAL['armalcolite_lump']}[name]
+    pal = {'zinc_calcine': PAL['zinc_calcine'], 'litharge': PAL['litharge']}[name]
     mask = lump_mask(rng)
     shade_lump(img, mask, pal, rng)
     spots = sorted(mask)
-    if name == 'malachite':
-        for (x, y) in spots:
-            if round(math.hypot(x - 6, y - 10) * 1.3) % 3 == 0:
-                px[x, y] = PAL['malachite'][0] + (255,)
-    elif name == 'zinc_calcine':
+    if name == 'zinc_calcine':
         for (x, y) in rng.sample(spots, 9):
             px[x, y] = PAL['zinc_calcine'][0] + (255,)
-    elif name == 'armalcolite':
-        # laths of it bundled together, their edges catching the light along the lump
-        for start in ((4, 6), (5, 9), (7, 4)):
-            for i in range(7):
-                x, y = start[0] + i, start[1] + i // 2
-                if (x, y) in mask and rng.random() < 0.8:
-                    px[x, y] = PAL['armalcolite'][3] + (255,)
-        for (x, y) in rng.sample(spots, 2):
-            px[x, y] = PAL['armalcolite'][4] + (255,)
     elif name == 'litharge':
         # scaly, flecked with the red of minium where it roasted longest
         for (x, y) in rng.sample(spots, 6):

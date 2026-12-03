@@ -9673,3 +9673,43 @@ rot only if a pack adds them to the `rots` tags. Wood a structure's piece sets o
 `StructureRot.below` knows of it (a mineshaft's corridors and crossings); none other was found. Read as outside the ask,
 and kept: iron's ores fire into a bloom that is pressed into an ingot, the blast furnace taps pig iron and the Arc
 Furnace makes titanium, none of them firing an ore straight into an ingot.
+
+## 130. Armalcolite, malachite and magnetite drawn as the minerals they are (0.93.0)
+
+Taran wrote on 2026-12-03 at 15:56 UTC: "Can you make new textures for armalcolite, malachite, and magnetite that have
+good shading and are recognizable as what they are?" (magnetite and malachite were among the textures marked in the
+texture picker on 2026-11-30). These three items were still gen_ores' generated lumps: magnetite one octahedron in
+four flat tones, malachite a green lump ringed with dark specks, armalcolite a brown lump flecked with tan. Read as the
+items only: the ore blocks keep their looks. Built on main at 0.92.0 (7ec35af5), the shared source.
+
+Each is now drawn pixel by pixel in `tools/gen_ore_items.py` (`ART`) and shaded there (`SHADE`) as 0.65.0's ore items
+are, its outline a darkened tone of the colours beside it, never near-black.
+- **Magnetite**: two octahedra grown together, iron black with a blue-steel sheen, as on its ore. Each one's lit face
+  (upper left) is shaded in three tones, its other three faces one tone apiece, with a glint at each top.
+- **Malachite**: a piece broken off a bubbly (botryoidal) crust. Bubbles round its top and left, and inside, the bands
+  follow them inward (a dark rind, then light, mid and dark again) to an eye, cut off on the lower right where it broke.
+  It is lit as a dome from the top left, each band in three tones, with a glint on the lit side.
+- **Armalcolite**: a chip of the moon's smooth basalt with laths of armalcolite in it, as its ore has them: each lath a
+  bronze lit edge over a dark body, tan at the end that catches the light, the longest standing out of the chip's top.
+  Drafts that drew the laths standing free, as crystals, read as sticks, bones or pencils at sixteen pixels.
+
+Contrast (luma of the inner pixels; vanilla's flint 0.53 and 0.47, emerald 0.53 and 0.29, raw iron 0.48 and 0.33):
+
+| Item | Mean | Darkest over mean | SD over mean | Darkest pixel |
+| --- | --- | --- | --- | --- |
+| Magnetite | 75 (was 71) | 0.43 (0.23) | 0.51 (0.70) | 22 (16) |
+| Malachite | 136 (98) | 0.40 (0.51) | 0.36 (0.63) | 43 (22) |
+| Armalcolite | 106 (82) | 0.45 (0.54) | 0.37 (0.37) | 29 (20) |
+
+`gen_ores.item_texture` loses its drawing of the three and the `armalcolite_lump` palette. Native copper, zinc calcine
+and litharge, not asked about, keep their generated looks.
+
+**Checked** on 2026-12-03: `./gradlew build`: `mcremix-1.20.1-0.93.0.jar`, 10,294,928 bytes, SHA-256 `327371cd…a8e5c10a3a`, in
+`builds` with its zip; GameTests 751 of 751 plain, 759 of 759 with `-Pcompanions` and 751 of 751 with `-Pquests`
+(175 quests). The first plain run failed `partFrictionFollowsMaterialAndWeathering` once (its exposed copper shaft
+weathered as it turned, a known flake), and passed on the rerun. `gen_assets` changes the three item PNGs and nothing
+else. In a dev client joined to a dev server: the three in item frames over their ores, in the hotbar beside
+ilmenite, galena, cassiterite, coal and emerald, and held in hand. Pictures, with the items before and after, in
+`builds/screenshots/0.93.0`.
+
+**Known gaps** (not to fix unless asked): native copper, zinc calcine and litharge are still generated lumps.
