@@ -52,7 +52,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * axis, tubes join into one line ({@link #JOINS_NEG}, {@link #JOINS_POS}): the caps where they meet shrink to a thin
  * collar, and each still has its terminals there, so a line is wired in series with short jumpers between tubes, as
  * real sign tubes are, or each tube fed on its own. It glows in its {@link #COLOUR}: violet, argon's own, until a
- * Chimney Spider Spine from Exploration Remix is used on it, which lights its whole line in the spine's colour
+ * Chimney Spider Spine from Esoterra: Depths is used on it, which lights its whole line in the spine's colour
  * ({@link TubeColour}); a tube set on to the end of a line takes the line's colour.
  */
 public class ArgonTubeBlock extends ElectricBlock implements IBE<ArgonTubeBlockEntity> {

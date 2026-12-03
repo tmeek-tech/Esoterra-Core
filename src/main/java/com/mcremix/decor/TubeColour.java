@@ -12,10 +12,11 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * The colour an argon tube glows ({@link ArgonTubeBlock#COLOUR}). Argon on its own glows violet. A Chimney Spider Spine
- * from Exploration Remix, Taran's other mod, used on a tube lights its whole line in its spider's colour (Taran's ask,
- * 2026-11-30): the spine is the item {@link #SPINE}, and since Exploration Remix 0.29.1 it keeps its spider's colour as
- * the string tag {@link #TAG}, one of the names here. A spine from before that has no colour and does nothing to a tube.
- * Nothing here needs Exploration Remix loaded: without it there are no spines, and every tube glows violet.
+ * from Esoterra: Depths, Taran's other mod, used on a tube lights its whole line in its spider's colour (Taran's ask,
+ * 2026-11-30): the spine is the item {@link #SPINE}, and it keeps its spider's colour as the string tag {@link #TAG}, one
+ * of the names here. Esoterra: Depths was Exploration Remix, mod id explorationremix, until its 0.36.6 (0.94.1 here);
+ * a spine of that mod, or one from before its 0.29.1 with no colour, does nothing to a tube.
+ * Nothing here needs Esoterra: Depths loaded: without it there are no spines, and every tube glows violet.
  */
 public enum TubeColour implements StringRepresentable {
 	VIOLET("violet", MapColor.COLOR_PURPLE, 0xA860FF),
@@ -23,15 +24,15 @@ public enum TubeColour implements StringRepresentable {
 	LIME("lime", MapColor.COLOR_LIGHT_GREEN, 0xB0FF46),
 	LIGHT_BLUE("light_blue", MapColor.COLOR_LIGHT_BLUE, 0x7DAFFF);
 
-	/** Exploration Remix's Chimney Spider Spine. */
-	public static final ResourceLocation SPINE = new ResourceLocation("explorationremix", "chimney_lurker_fang");
+	/** Esoterra: Depths' Chimney Spider Spine. */
+	public static final ResourceLocation SPINE = new ResourceLocation("esoterra_depths", "chimney_lurker_fang");
 	/** The spine's colour, one of these colours' names. */
-	public static final String TAG = "explorationremix:neon";
+	public static final String TAG = "esoterra_depths:neon";
 
 	private final String name;
 	/** Its colour on maps. */
 	public final MapColor map;
-	/** Its glow, as Exploration Remix colours its spiders and spines: the goggles' text, and the dust as it takes. */
+	/** Its glow, as Esoterra: Depths colours its spiders and spines: the goggles' text, and the dust as it takes. */
 	public final int rgb;
 
 	TubeColour(String name, MapColor map, int rgb) {
