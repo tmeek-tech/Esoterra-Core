@@ -25,7 +25,7 @@ import net.minecraftforge.fluids.FluidStack;
 public final class OpenEndStream {
 	/** The end's own interface onto its stream, added to Create's {@code OpenEndedPipe}. */
 	public interface Holder {
-		OpenEndStream mcremix$stream();
+		OpenEndStream esoterra_core$stream();
 	}
 
 	/** How long a path is kept before it is worked out again, in ticks: the world under it may have changed. */

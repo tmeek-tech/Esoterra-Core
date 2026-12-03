@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/shaft",
-  "textures": {
-    "0": "mcremix:block/exposed_iron_axis",
-    "1": "mcremix:block/exposed_iron_axis_top",
-    "particle": "mcremix:block/exposed_iron_axis"
-  }
-}

@@ -121,13 +121,13 @@ public class SodiumSulfurBatteryTests {
 				h.assertTrue(Math.abs(on.getEnergy() - on.getCapacity()) < 1, "it should come full");
 				h.assertTrue(!off.isHot() && cold(off),
 					"on stone it should be cold, at " + off.resistanceNow() + " ohms");
-				h.assertTrue(goggles(off).contains("[mcremix.goggles.sodium_sulfur_battery.cold]"), goggles(off));
+				h.assertTrue(goggles(off).contains("[esoterra_core.goggles.sodium_sulfur_battery.cold]"), goggles(off));
 				SodiumSulfurBatteryBlockEntity base = battery(h, stack.above()), top = battery(h, stack.above(2));
 				h.assertTrue(base.isController() && base.getSize() == 2
 					&& Math.abs(base.getCapacity() - 2 * SodiumSulfurBatteryBlock.SPEC.getMaxCharge()) < 2,
 					"two stacked should join into one battery twice the size");
 				h.assertTrue(top.isHot() && base.resistanceNow() < 1f, "one magma block under its base should run it");
-				h.assertTrue(goggles(top).contains("[mcremix.goggles.sodium_sulfur_battery.hot]"), goggles(top));
+				h.assertTrue(goggles(top).contains("[esoterra_core.goggles.sodium_sulfur_battery.hot]"), goggles(top));
 				h.assertTrue(battery(h, mixed).getSize() == 1
 					&& h.getBlockEntity(mixed.above()) instanceof MultiBlockBatteryEntity theirs && theirs.isController(),
 					"a Power Grid Battery on top should stay a battery of its own");

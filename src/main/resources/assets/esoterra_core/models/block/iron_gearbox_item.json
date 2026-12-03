@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/gearbox/item",
+  "textures": {
+    "0": "esoterra_core:block/iron_casing",
+    "1": "esoterra_core:block/iron_gearbox",
+    "particle": "esoterra_core:block/iron_casing",
+    "1_0": "esoterra_core:block/iron_axis",
+    "1_1": "esoterra_core:block/iron_axis_top"
+  }
+}

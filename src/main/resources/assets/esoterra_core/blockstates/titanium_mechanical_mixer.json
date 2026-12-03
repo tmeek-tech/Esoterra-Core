@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "patina=none": {
+      "model": "esoterra_core:block/titanium_mechanical_mixer/block"
+    },
+    "patina=exposed": {
+      "model": "esoterra_core:block/gold_tinted_titanium_mechanical_mixer/block"
+    },
+    "patina=weathered": {
+      "model": "esoterra_core:block/purple_tinted_titanium_mechanical_mixer/block"
+    },
+    "patina=oxidized": {
+      "model": "esoterra_core:block/blue_tinted_titanium_mechanical_mixer/block"
+    },
+    "patina=waxed": {
+      "model": "esoterra_core:block/titanium_mechanical_mixer/block"
+    },
+    "patina=waxed_exposed": {
+      "model": "esoterra_core:block/gold_tinted_titanium_mechanical_mixer/block"
+    },
+    "patina=waxed_weathered": {
+      "model": "esoterra_core:block/purple_tinted_titanium_mechanical_mixer/block"
+    },
+    "patina=waxed_oxidized": {
+      "model": "esoterra_core:block/blue_tinted_titanium_mechanical_mixer/block"
+    }
+  }
+}

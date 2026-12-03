@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "C",
+    "G"
+  ],
+  "key": {
+    "S": {
+      "item": "esoterra_core:copper_shaft"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "G": {
+      "item": "esoterra_core:copper_cogwheel"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:copper_coil_winder"
+  }
+}

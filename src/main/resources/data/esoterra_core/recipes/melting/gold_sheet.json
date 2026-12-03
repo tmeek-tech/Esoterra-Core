@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:plates/gold"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_gold",
+    "amount": 90
+  }
+}

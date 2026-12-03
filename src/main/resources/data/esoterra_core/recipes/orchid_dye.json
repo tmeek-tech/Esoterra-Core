@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "orchid_dye",
+  "ingredients": [
+    {
+      "item": "esoterra_core:plum_dye"
+    },
+    {
+      "item": "minecraft:pink_dye"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:orchid_dye",
+    "count": 2
+  }
+}

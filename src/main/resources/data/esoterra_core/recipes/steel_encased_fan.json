@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "C",
+    "P"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "C": {
+      "item": "esoterra_core:steel_casing"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:steel_encased_fan"
+  }
+}

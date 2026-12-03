@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "esoterra_core:block/hot_compressed_nitrogen"
+    }
+  }
+}

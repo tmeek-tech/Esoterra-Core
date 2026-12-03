@@ -1,6 +1,0 @@
-{
-  "parent": "create:block/gantry_shaft_middle_powered",
-  "textures": {
-    "2": "mcremix:block/machine/mangrove/gantry_shaft_powered"
-  }
-}

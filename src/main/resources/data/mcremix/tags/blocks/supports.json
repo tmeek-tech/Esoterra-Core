@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "#mcremix:friction_points",
-      "required": false
-    }
-  ]
-}

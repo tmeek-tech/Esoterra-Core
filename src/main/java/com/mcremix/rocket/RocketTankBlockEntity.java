@@ -137,7 +137,7 @@ public class RocketTankBlockEntity extends RocketPartBlockEntity {
 	@Override
 	protected void addSectionTooltip(List<Component> tooltip) {
 		FluidStack held = fluid();
-		tooltip.add(RocketSurvey.line(Component.translatable("mcremix.goggles.rocket.tank",
+		tooltip.add(RocketSurvey.line(Component.translatable("esoterra_core.goggles.rocket.tank",
 			RocketSurvey.whole(held.getAmount()), RocketSurvey.whole(RocketPlan.TANK_CAPACITY))
 			.withStyle(ChatFormatting.GRAY)));
 	}
@@ -147,7 +147,7 @@ public class RocketTankBlockEntity extends RocketPartBlockEntity {
 	protected void addPartNotes(List<Component> tooltip) {
 		FluidStack held = fluid();
 		if (kind() == RocketSection.Kind.HYDROGEN_TANK && !held.isEmpty())
-			tooltip.add(RocketSurvey.line(Component.translatable("mcremix.goggles.rocket.boiling",
+			tooltip.add(RocketSurvey.line(Component.translatable("esoterra_core.goggles.rocket.boiling",
 				String.format("%.0f", held.getAmount() / (BOIL_OFF * 60.0))).withStyle(ChatFormatting.DARK_GRAY)));
 	}
 }

@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:ochre_dye"
+  },
+  "result": {
+    "item": "esoterra_core:sienna_dye"
+  },
+  "heat": "hot",
+  "time": 200
+}

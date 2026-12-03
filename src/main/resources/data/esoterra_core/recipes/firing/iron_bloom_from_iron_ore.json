@@ -1,0 +1,17 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": [
+    {
+      "item": "minecraft:iron_ore"
+    },
+    {
+      "item": "minecraft:deepslate_iron_ore"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:iron_bloom"
+  },
+  "heat": "searing",
+  "time": 400,
+  "bonus_heat": "blazing"
+}

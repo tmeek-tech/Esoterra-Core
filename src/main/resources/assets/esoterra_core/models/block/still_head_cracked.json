@@ -1,0 +1,7 @@
+{
+  "parent": "esoterra_core:block/still_head",
+  "textures": {
+    "glass": "esoterra_core:block/lab_glass_cracked",
+    "particle": "esoterra_core:block/lab_glass_cracked"
+  }
+}

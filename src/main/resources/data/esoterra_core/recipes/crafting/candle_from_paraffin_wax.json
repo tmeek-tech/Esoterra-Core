@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "W"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "W": {
+      "item": "esoterra_core:paraffin_wax"
+    }
+  },
+  "result": {
+    "item": "minecraft:candle"
+  }
+}

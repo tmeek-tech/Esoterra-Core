@@ -1,7 +1,0 @@
-{
-  "parent": "mcremix:block/steel_furnace",
-  "textures": {
-    "inside": "mcremix:block/kiln_inside_lit",
-    "embers": "mcremix:block/kiln_embers"
-  }
-}

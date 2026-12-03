@@ -18,7 +18,7 @@ public abstract class StabilizedBearingMovementBehaviourMixin {
 	@WrapOperation(method = "renderInContraption", at = @At(value = "INVOKE",
 		target = "Lnet/createmod/catnip/render/CachedBuffers;partial(Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"
 			+ "Lnet/minecraft/world/level/block/state/BlockState;)Lnet/createmod/catnip/render/SuperByteBuffer;"))
-	private SuperByteBuffer mcremix$woodenTop(PartialModel part, BlockState state, Operation<SuperByteBuffer> original) {
+	private SuperByteBuffer esoterra_core$woodenTop(PartialModel part, BlockState state, Operation<SuperByteBuffer> original) {
 		return original.call(ModPartialModels.machinePart(part, state), state);
 	}
 }

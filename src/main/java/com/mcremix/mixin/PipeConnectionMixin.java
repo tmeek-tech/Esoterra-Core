@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 @Mixin(value = PipeConnection.class, remap = false)
 public abstract class PipeConnectionMixin {
 	@ModifyVariable(method = "tickFlowProgress", at = @At("STORE"), ordinal = 0)
-	private float mcremix$slowed(float flowSpeed, @Local(argsOnly = true) Level world,
+	private float esoterra_core$slowed(float flowSpeed, @Local(argsOnly = true) Level world,
 		@Local(argsOnly = true) BlockPos pos) {
 		FluidPartMaterial material = FluidPartMaterial.of(world.getBlockState(pos));
 		return material == null ? flowSpeed : flowSpeed / material.slowdown();

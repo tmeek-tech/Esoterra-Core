@@ -90,7 +90,7 @@ public class SteelFurnaceRecipe extends ProcessingRecipe<RecipeWrapper> {
 			ItemStack first = r.catalyst().getItems()[0];
 			if (named.add(first.getItem()))
 				names = names == null ? first.getHoverName().copy()
-					: Component.translatable("mcremix.goggles.either", names, first.getHoverName());
+					: Component.translatable("esoterra_core.goggles.either", names, first.getHoverName());
 		}
 		return names == null ? Component.empty() : names;
 	}

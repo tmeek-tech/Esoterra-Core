@@ -1,0 +1,7 @@
+{
+  "parent": "powergrid:block/electric_pump",
+  "textures": {
+    "0": "esoterra_core:block/weathered_iron_electric_pump",
+    "particle": "esoterra_core:block/weathered_iron_electric_pump"
+  }
+}

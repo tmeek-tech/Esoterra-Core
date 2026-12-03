@@ -1,0 +1,19 @@
+{
+  "type": "create:milling",
+  "processingTime": 150,
+  "ingredients": [
+    {
+      "item": "esoterra_core:bog_iron"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:ochre_dye",
+      "count": 2
+    },
+    {
+      "item": "esoterra_core:ochre_dye",
+      "chance": 0.25
+    }
+  ]
+}

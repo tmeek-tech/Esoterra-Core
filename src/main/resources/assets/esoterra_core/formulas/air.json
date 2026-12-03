@@ -1,0 +1,51 @@
+{
+  "formula": "N2 + O2",
+  "fluids": [
+    "esoterra_core:air",
+    "esoterra_core:hot_compressed_air",
+    "esoterra_core:compressed_air",
+    "esoterra_core:liquid_air",
+    "esoterra_core:hot_blast"
+  ],
+  "atoms": [
+    {
+      "l": "N",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "l": "N",
+      "x": 1.2,
+      "y": 0.0
+    },
+    {
+      "l": "O",
+      "x": 3.4,
+      "y": 0
+    },
+    {
+      "l": "O",
+      "x": 4.6,
+      "y": 0.0
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      2,
+      3,
+      2
+    ]
+  ],
+  "signs": [
+    {
+      "s": "+",
+      "x": 2.2,
+      "y": 0
+    }
+  ]
+}

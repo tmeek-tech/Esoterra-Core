@@ -1,0 +1,20 @@
+{
+  "type": "esoterra_core:alloying",
+  "fluids": [
+    {
+      "fluid": "esoterra_core:molten_tin",
+      "amount": 180
+    },
+    {
+      "fluid": "esoterra_core:molten_lead",
+      "amount": 90
+    }
+  ],
+  "items": [],
+  "result": {
+    "fluid": "esoterra_core:molten_solder",
+    "amount": 270
+  },
+  "heat": "warm",
+  "time": 40
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B",
+    "C",
+    "I"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:cherry_slab"
+    },
+    "C": [
+      {
+        "item": "minecraft:stripped_cherry_log"
+      },
+      {
+        "item": "minecraft:stripped_cherry_wood"
+      }
+    ],
+    "I": {
+      "item": "esoterra_core:cherry_gearbox"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:cherry_gantry_carriage"
+  }
+}

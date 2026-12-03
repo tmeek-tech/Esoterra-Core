@@ -41,11 +41,11 @@ def run(gen):
 
 
 def fluid(name, amount):
-    return {'fluid': name if ':' in name else f'mcremix:{name}', 'amount': amount}
+    return {'fluid': name if ':' in name else f'esoterra_core:{name}', 'amount': amount}
 
 
 def item(name, count=1):
-    return G.item(name if ':' in name else f'mcremix:{name}', count)
+    return G.item(name if ':' in name else f'esoterra_core:{name}', count)
 
 
 # ------------------------------------------------------------------------------------------------ item pictures
@@ -59,7 +59,7 @@ def item_textures():
     for name in ('offroader_wheel', 'tyre', 'raw_rubber', 'rubber', 'offroader_body', 'offroader_chassis'):
         G.save_png(gen_car_items.texture(name), G.asset('textures', 'item', name + '.png'))
         G.write_json(G.asset('models', 'item', name + '.json'),
-                     {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+                     {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
 
 # ------------------------------------------------------------------------------------------------ the tree tap
@@ -83,7 +83,7 @@ def tree_tap():
     tex = '#tap'
     G.write_json(G.asset('models', 'block', 'tree_tap.json'), {
         'parent': 'minecraft:block/block',
-        'textures': {'tap': 'mcremix:block/tree_tap', 'particle': 'mcremix:block/tree_tap'},
+        'textures': {'tap': 'esoterra_core:block/tree_tap', 'particle': 'esoterra_core:block/tree_tap'},
         'elements': [
             # the plate nailed over the cut in the bark
             {'from': [5, 6, 0], 'to': [11, 11, 1],
@@ -97,10 +97,10 @@ def tree_tap():
         ],
     })
     G.write_json(G.asset('blockstates', 'tree_tap.json'), {'variants': {
-        f'facing={facing}': {'model': 'mcremix:block/tree_tap', **({'y': y} if y else {})}
+        f'facing={facing}': {'model': 'esoterra_core:block/tree_tap', **({'y': y} if y else {})}
         for facing, y in (('south', 0), ('west', 90), ('north', 180), ('east', 270))}})
     G.write_json(G.asset('models', 'item', 'tree_tap.json'),
-                 {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'mcremix:item/tree_tap'}})
+                 {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'esoterra_core:item/tree_tap'}})
     G.save_png(gen_car_items.texture('tree_tap'), G.asset('textures', 'item', 'tree_tap.png'))
 
 
@@ -131,8 +131,8 @@ def ponder():
                 b[(x, 5, z)] = leaves(1 if x == 2 or z == 2 else 2)
             if x == 2 or z == 2:
                 b[(x, 6, z)] = leaves(1 if (x, z) == (2, 2) else 2)
-    b[(1, 2, 2)] = ('mcremix:tree_tap', {'facing': 'west'},
-                    {'id': ('string', 'mcremix:tree_tap'), 'Living': ('byte', 1)})
+    b[(1, 2, 2)] = ('esoterra_core:tree_tap', {'facing': 'west'},
+                    {'id': ('string', 'esoterra_core:tree_tap'), 'Living': ('byte', 1)})
     b[(1, 1, 2)] = ('create:basin', {'facing': 'down'})
     G.plant(b, (4, 1, 4), 'minecraft:fern')
     G.plant(b, (3, 1, 4), 'minecraft:grass')
@@ -149,12 +149,12 @@ def sounds():
         shutil.copyfile(os.path.join(SOUNDS, name + '.ogg'), os.path.join(out, name + '.ogg'))
     # the gasoline engine's (0.55.0; a V6's since 0.61.0), the car's only engine since 0.66.0
     events = {
-        'offroader.gasoline_low': {'sounds': [{'name': 'mcremix:offroader/gasoline_low'}],
-                                   'subtitle': 'subtitles.mcremix.offroader.engine'},
-        'offroader.gasoline_high': {'sounds': [{'name': 'mcremix:offroader/gasoline_high'}],
-                                    'subtitle': 'subtitles.mcremix.offroader.engine'},
-        'offroader.gasoline_start': {'sounds': [{'name': 'mcremix:offroader/gasoline_start'}],
-                                     'subtitle': 'subtitles.mcremix.offroader.engine_start'},
+        'offroader.gasoline_low': {'sounds': [{'name': 'esoterra_core:offroader/gasoline_low'}],
+                                   'subtitle': 'subtitles.esoterra_core.offroader.engine'},
+        'offroader.gasoline_high': {'sounds': [{'name': 'esoterra_core:offroader/gasoline_high'}],
+                                    'subtitle': 'subtitles.esoterra_core.offroader.engine'},
+        'offroader.gasoline_start': {'sounds': [{'name': 'esoterra_core:offroader/gasoline_start'}],
+                                     'subtitle': 'subtitles.esoterra_core.offroader.engine_start'},
     }
     def merge(obj):
         for gone in ('offroader.engine_low', 'offroader.engine_high', 'offroader.engine_start'):
@@ -167,9 +167,9 @@ def sounds():
 
 def data():
     for name in ('car_crash', 'run_over'):
-        G.write_json(G.data('mcremix', 'damage_type', name + '.json'),
-                     {'message_id': f'mcremix.{name}', 'scaling': 'never', 'exhaustion': 0.1})
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'tree_tap.json'), G.loot_self('tree_tap'))
+        G.write_json(G.data('esoterra_core', 'damage_type', name + '.json'),
+                     {'message_id': f'esoterra_core.{name}', 'scaling': 'never', 'exhaustion': 0.1})
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'tree_tap.json'), G.loot_self('tree_tap'))
 
 
 def recipes():
@@ -182,7 +182,7 @@ def recipes():
     # latex set with a dash of vinegar, as acid sets it on a plantation
     G.recipe('mixing/raw_rubber', {
         'type': 'create:mixing',
-        'ingredients': [fluid('latex', 250), {'fluidTag': 'mcremix:vinegar', 'amount': 25}],
+        'ingredients': [fluid('latex', 250), {'fluidTag': 'esoterra_core:vinegar', 'amount': 25}],
         'results': [item('raw_rubber')]})
     # cured hot with sulfur, as Goodyear did
     G.recipe('mixing/rubber', {
@@ -213,70 +213,70 @@ def recipes():
 
 
 def tags():
-    D.add_tag('mcremix', 'blocks', 'latex_logs', ['minecraft:jungle_log', 'minecraft:jungle_wood'])
-    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['mcremix:tree_tap'])
-    D.add_tag('forge', 'items', 'rubber', ['mcremix:rubber'])
+    D.add_tag('esoterra_core', 'blocks', 'latex_logs', ['minecraft:jungle_log', 'minecraft:jungle_wood'])
+    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['esoterra_core:tree_tap'])
+    D.add_tag('forge', 'items', 'rubber', ['esoterra_core:rubber'])
 
 
 # ------------------------------------------------------------------------------------------------ text
 
 def lang():
     text = {
-        'entity.mcremix.offroader': 'Off-Roader',
-        'item.mcremix.offroader_chassis': 'Off-Roader Chassis',
-        'item.mcremix.offroader_chassis.tooltip.summary': (
+        'entity.esoterra_core.offroader': 'Off-Roader',
+        'item.esoterra_core.offroader_chassis': 'Off-Roader Chassis',
+        'item.esoterra_core.offroader_chassis.tooltip.summary': (
             'The frame an _off-roader_ is built on. Set it down where there\'s room, then fit _four wheels_, a '
             '_Gasoline Engine_, a _body_, up to _four of Create\'s seats_ and _two chests_ by hand. A _wrench_ '
             'takes parts back off.'),
-        'item.mcremix.offroader_chassis.tooltip.condition1': 'Driving',
-        'item.mcremix.offroader_chassis.tooltip.behaviour1': (
+        'item.esoterra_core.offroader_chassis.tooltip.condition1': 'Driving',
+        'item.esoterra_core.offroader_chassis.tooltip.behaviour1': (
             '_W_ and _S_ drive and brake, _A_ and _D_ steer, _Space_ is the handbrake. Sneak to get out. Use the '
             '_chest_ in the trunk, or sneak and use the car anywhere, to open it.'),
-        'item.mcremix.offroader_wheel': 'Off-Roader Wheel',
-        'item.mcremix.offroader_wheel.tooltip.summary': (
+        'item.esoterra_core.offroader_wheel': 'Off-Roader Wheel',
+        'item.esoterra_core.offroader_wheel.tooltip.summary': (
             'A _tyre two blocks tall_ on a steel rim: big enough to roll up a block without a bump. A chassis takes '
             '_four_, each on its own spring.'),
-        'item.mcremix.offroader_body': 'Off-Roader Body',
-        'item.mcremix.offroader_body.tooltip.summary': (
+        'item.esoterra_core.offroader_body': 'Off-Roader Body',
+        'item.esoterra_core.offroader_body.tooltip.summary': (
             '_Brass casing_ round a plank deck under a striped _awning_, with a _trunk_ at the back for _two '
             'chests_ of any one wood. Covers the engine and takes up to _four seats_. _Dye_ colours the awning, or '
             'lay a _banner_ over it.'),
-        'item.mcremix.raw_rubber': 'Raw Rubber',
-        'item.mcremix.raw_rubber.tooltip.summary': (
+        'item.esoterra_core.raw_rubber': 'Raw Rubber',
+        'item.esoterra_core.raw_rubber.tooltip.summary': (
             'Latex set with a dash of _vinegar_. Still soft and sticky: cure it hot with _sulfur_.'),
-        'item.mcremix.rubber': 'Rubber',
-        'item.mcremix.rubber.tooltip.summary': 'Cured with sulfur: tough, springy and fit for a _tyre_.',
-        'item.mcremix.tyre': 'Tyre',
-        'item.mcremix.tyre.tooltip.summary': 'Rubber pressed hot round a _steel bead_.',
-        'block.mcremix.tree_tap': 'Tree Tap',
-        'block.mcremix.tree_tap.tooltip.summary': (
+        'item.esoterra_core.rubber': 'Rubber',
+        'item.esoterra_core.rubber.tooltip.summary': 'Cured with sulfur: tough, springy and fit for a _tyre_.',
+        'item.esoterra_core.tyre': 'Tyre',
+        'item.esoterra_core.tyre.tooltip.summary': 'Rubber pressed hot round a _steel bead_.',
+        'block.esoterra_core.tree_tap': 'Tree Tap',
+        'block.esoterra_core.tree_tap.tooltip.summary': (
             'Goes into the side of a _jungle log_. While its tree is _alive_, with its own leaves still on top, '
             '_latex_ drips out at _1 mB a second_ into a basin or tank under it.'),
-        'mcremix.jei.info.latex': (
+        'esoterra_core.jei.info.latex': (
             'Drips from a Tree Tap in a living jungle tree, a mB a second, into a basin or tank under it. Vinegar '
             'sets it into raw rubber.'),
-        'mcremix.offroader.no_seat': 'No free seat',
-        'mcremix.offroader.no_body': 'Fit a body first',
-        'mcremix.offroader.body_in_way': 'Take the body off to get at the engine',
-        'mcremix.offroader.tank_full': 'The tank is full',
-        'mcremix.offroader.fuel': 'Fuel: %s / %s mB',
-        'mcremix.offroader.chest': 'Off-Roader Chest',
-        'mcremix.offroader.no_engine': 'It has no engine',
-        'mcremix.offroader.no_wheels': 'It\'s missing a wheel',
+        'esoterra_core.offroader.no_seat': 'No free seat',
+        'esoterra_core.offroader.no_body': 'Fit a body first',
+        'esoterra_core.offroader.body_in_way': 'Take the body off to get at the engine',
+        'esoterra_core.offroader.tank_full': 'The tank is full',
+        'esoterra_core.offroader.fuel': 'Fuel: %s / %s mB',
+        'esoterra_core.offroader.chest': 'Off-Roader Chest',
+        'esoterra_core.offroader.no_engine': 'It has no engine',
+        'esoterra_core.offroader.no_wheels': 'It\'s missing a wheel',
         # its engine is a Gasoline Engine (0.66.0): it runs on gasoline or naphtha, and turns a diesel away
-        'mcremix.offroader.no_fuel': 'The tank is empty: pour in gasoline or naphtha',
-        'mcremix.offroader.wrong_fuel': 'Its V6 runs on gasoline or naphtha',
-        'mcremix.offroader.not_diesel': 'A diesel won\'t fit: it takes a Gasoline Engine',
-        'mcremix.offroader.dial.speed': '%s km/h',
-        'mcremix.offroader.dial.gear': 'Gear %s',
-        'mcremix.offroader.dial.fuel': 'Fuel',
-        'mcremix.offroader.dial.empty': 'Out of fuel',
-        'subtitles.mcremix.offroader.engine': 'Engine runs',
-        'subtitles.mcremix.offroader.engine_start': 'Engine starts',
-        'death.attack.mcremix.car_crash': '%1$s crashed',
-        'death.attack.mcremix.car_crash.player': '%1$s crashed while fighting %2$s',
-        'death.attack.mcremix.run_over': '%1$s was run over by %2$s',
-        'death.attack.mcremix.run_over.item': '%1$s was run over by %2$s using %3$s',
-        'stat.mcremix.offroader_one_cm': 'Distance by Off-Roader',
+        'esoterra_core.offroader.no_fuel': 'The tank is empty: pour in gasoline or naphtha',
+        'esoterra_core.offroader.wrong_fuel': 'Its V6 runs on gasoline or naphtha',
+        'esoterra_core.offroader.not_diesel': 'A diesel won\'t fit: it takes a Gasoline Engine',
+        'esoterra_core.offroader.dial.speed': '%s km/h',
+        'esoterra_core.offroader.dial.gear': 'Gear %s',
+        'esoterra_core.offroader.dial.fuel': 'Fuel',
+        'esoterra_core.offroader.dial.empty': 'Out of fuel',
+        'subtitles.esoterra_core.offroader.engine': 'Engine runs',
+        'subtitles.esoterra_core.offroader.engine_start': 'Engine starts',
+        'death.attack.esoterra_core.car_crash': '%1$s crashed',
+        'death.attack.esoterra_core.car_crash.player': '%1$s crashed while fighting %2$s',
+        'death.attack.esoterra_core.run_over': '%1$s was run over by %2$s',
+        'death.attack.esoterra_core.run_over.item': '%1$s was run over by %2$s using %3$s',
+        'stat.esoterra_core.offroader_one_cm': 'Distance by Off-Roader',
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

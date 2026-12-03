@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 public abstract class CopperFluidBlockMixin {
 	// Create's classes are not remapped, so the override goes by its SRG name outside the development environment
 	@Inject(method = { "createBlockStateDefinition", "m_7926_" }, at = @At("TAIL"))
-	private void mcremix$patina(StateDefinition.Builder<Block, BlockState> builder, CallbackInfo ci) {
+	private void esoterra_core$patina(StateDefinition.Builder<Block, BlockState> builder, CallbackInfo ci) {
 		if (Patina.takenBy(getClass()))
 			builder.add(Patina.PROPERTY);
 	}

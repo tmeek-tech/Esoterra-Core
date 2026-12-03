@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": [
+    {
+      "item": "minecraft:copper_ore"
+    },
+    {
+      "item": "minecraft:deepslate_copper_ore"
+    }
+  ],
+  "result": {
+    "fluid": "esoterra_core:molten_copper",
+    "amount": 90
+  }
+}

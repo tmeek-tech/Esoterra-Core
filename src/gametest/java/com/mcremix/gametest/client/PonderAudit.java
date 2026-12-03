@@ -82,7 +82,7 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID, value = Dist.CLIENT)
 public final class PonderAudit {
-	private static final String OPTIONS = System.getProperty("mcremix.ponderAudit");
+	private static final String OPTIONS = System.getProperty("esoterra_core.ponderAudit");
 	/** Ticks a scene plays before each shot, after a seek: Ponder fades its text back in after a skip. */
 	private static final int LEAD = 20;
 	/** How long after its keyframe a box is shot: its text is in by then. */

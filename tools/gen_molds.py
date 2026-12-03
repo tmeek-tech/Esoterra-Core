@@ -25,7 +25,7 @@ MOLDS = {
     'sand_block_mold': {'body': (0, 0, 0, 16, 14, 16), 'hollow': (3, 4, 3, 13, 14, 13),
                         'runner': (6.5, 12, 0, 9.5, 14, 3)},
 }
-SAND, INSIDE = 'mcremix:block/sand_mold', 'mcremix:block/sand_mold_inside'
+SAND, INSIDE = 'esoterra_core:block/sand_mold', 'esoterra_core:block/sand_mold_inside'
 # one 32nd of the "metal" property for each molten metal, in MoltenMetal's order
 METAL_STEP = 1 / 32
 
@@ -133,20 +133,20 @@ def models():
         # filled, it shows its metal: the last override that matches is the one drawn, so each metal's comes after
         # the plain filled one, in order
         metals = [metal for metal, _ in G.MOLTEN]
-        overrides = [{'predicate': {'mcremix:filled': 1}, 'model': f'mcremix:item/{name}_filled'}]
-        overrides += [{'predicate': {'mcremix:filled': 1, 'mcremix:metal': (k + 1) * METAL_STEP},
-                       'model': f'mcremix:item/{name}_filled_{metal}'} for k, metal in enumerate(metals)]
+        overrides = [{'predicate': {'esoterra_core:filled': 1}, 'model': f'esoterra_core:item/{name}_filled'}]
+        overrides += [{'predicate': {'esoterra_core:filled': 1, 'esoterra_core:metal': (k + 1) * METAL_STEP},
+                       'model': f'esoterra_core:item/{name}_filled_{metal}'} for k, metal in enumerate(metals)]
         G.write_json(G.asset('models', 'item', name + '.json'), {
-            'parent': f'mcremix:block/{name}', 'display': display, 'overrides': overrides})
+            'parent': f'esoterra_core:block/{name}', 'display': display, 'overrides': overrides})
         G.write_json(G.asset('models', 'item', name + '_filled.json'), {
             'parent': 'minecraft:block/block', 'display': display,
-            'textures': dict(textures, metal=f'mcremix:block/molten_{metals[0]}_still'),
+            'textures': dict(textures, metal=f'esoterra_core:block/molten_{metals[0]}_still'),
             'elements': sand_elements(**m) + metal_elements(m['hollow'], m['runner'])})
         for metal in metals:
             G.write_json(G.asset('models', 'item', f'{name}_filled_{metal}.json'), {
-                'parent': f'mcremix:item/{name}_filled', 'textures': {'metal': f'mcremix:block/molten_{metal}_still'}})
+                'parent': f'esoterra_core:item/{name}_filled', 'textures': {'metal': f'esoterra_core:block/molten_{metal}_still'}})
         G.write_json(G.asset('blockstates', name + '.json'), {'variants': {
-            f'facing={f}': dict({'model': f'mcremix:block/{name}'}, **({'y': y} if y else {}))
+            f'facing={f}': dict({'model': f'esoterra_core:block/{name}'}, **({'y': y} if y else {}))
             for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
 
 
@@ -155,15 +155,15 @@ def models():
 def loot():
     """Mined, a mold comes away whole, with what metal it holds, as SandMoldBlockEntity saves it."""
     for name in MOLDS:
-        G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), {
+        G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), {
             'type': 'minecraft:block',
             'pools': [{'rolls': 1, 'bonus_rolls': 0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
-                       'entries': [{'type': 'minecraft:item', 'name': f'mcremix:{name}', 'functions': [{
+                       'entries': [{'type': 'minecraft:item', 'name': f'esoterra_core:{name}', 'functions': [{
                            'function': 'minecraft:copy_nbt', 'source': 'block_entity',
                            'ops': [{'source': key, 'target': key, 'op': 'replace'}
                                    for key in ('Metal', 'Amount', 'Cooling')]}]}]}],
-            'random_sequence': f'mcremix:blocks/{name}'})
+            'random_sequence': f'esoterra_core:blocks/{name}'})
 
 
 def tags():
-    D.add_tag('minecraft', 'blocks', 'mineable/shovel', [f'mcremix:{name}' for name in MOLDS])
+    D.add_tag('minecraft', 'blocks', 'mineable/shovel', [f'esoterra_core:{name}' for name in MOLDS])

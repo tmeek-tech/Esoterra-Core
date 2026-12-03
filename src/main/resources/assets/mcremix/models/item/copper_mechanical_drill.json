@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/mechanical_drill/item",
-  "textures": {
-    "8": "mcremix:block/machine/copper/mechanical_drill_top",
-    "10": "mcremix:block/machine/copper/andesite_casing_very_short",
-    "gearbox": "mcremix:block/copper_gearbox"
-  }
-}

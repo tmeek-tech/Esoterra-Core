@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class HoneycombItemMixin {
 
 	@Inject(method = "getWaxed", at = @At("HEAD"), cancellable = true)
-	private static void mcremix$waxPatina(BlockState state, CallbackInfoReturnable<Optional<BlockState>> cir) {
+	private static void esoterra_core$waxPatina(BlockState state, CallbackInfoReturnable<Optional<BlockState>> cir) {
 		if (Patina.has(state))
 			cir.setReturnValue(Patina.waxed(state));
 	}

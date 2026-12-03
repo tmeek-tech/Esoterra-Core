@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:aniline",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:aniline_salt",
+      "count": 4
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ]
+}

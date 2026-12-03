@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/gantry_carriage/horizontal",
+  "textures": {
+    "0": "esoterra_core:block/warped_axis",
+    "10": "esoterra_core:block/machine/warped/pinion",
+    "6": "esoterra_core:block/machine/warped/pinion_bottom",
+    "9": "esoterra_core:block/machine/warped/windmill_bearing_side",
+    "opening": "esoterra_core:block/machine/warped/gearbox",
+    "particle": "esoterra_core:block/machine/warped/andesite_casing"
+  }
+}

@@ -73,7 +73,7 @@ import org.slf4j.Logger;
 
 @Mod(McRemix.ID)
 public class McRemix {
-	public static final String ID = "mcremix";
+	public static final String ID = "esoterra_core";
 	public static final Logger LOGGER = LogUtils.getLogger();
 
 	public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(ID)

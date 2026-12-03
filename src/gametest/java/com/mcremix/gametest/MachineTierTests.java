@@ -174,7 +174,7 @@ public class MachineTierTests {
 				beside.put(s.getBlock().getDescriptionId(), String.valueOf(s.getValue(DeployerBlock.FACING)));
 		}
 		h.assertTrue(beside.size() == 2 && beside.containsKey("block.create.deployer")
-			&& beside.containsKey("block.mcremix.copper_deployer") && beside.values().stream().allMatch("up"::equals),
+			&& beside.containsKey("block.esoterra_core.copper_deployer") && beside.values().stream().allMatch("up"::equals),
 			"Create's deployer and a copper one should be placed beside the steel deployer, facing up: " + beside);
 		h.succeed();
 	}
@@ -302,11 +302,11 @@ public class MachineTierTests {
 		h.setBlock(iron, tier(MachineKind.MILLSTONE, KineticMaterial.IRON));
 		float[] fresh = new float[1];
 		h.runAtTickTime(20, () -> {
-			fresh[0] = ((KineticLimits.Strained) GT.kinetic(h, iron)).mcremix$networkStress();
+			fresh[0] = ((KineticLimits.Strained) GT.kinetic(h, iron)).esoterra_core$networkStress();
 			PatinaTests.setPatina(h, iron, Patina.OXIDIZED);
 		});
 		h.runAtTickTime(25, () -> {
-			float rusted = ((KineticLimits.Strained) GT.kinetic(h, iron)).mcremix$networkStress();
+			float rusted = ((KineticLimits.Strained) GT.kinetic(h, iron)).esoterra_core$networkStress();
 			h.assertTrue(Math.abs(rusted - fresh[0] - .25f * 256) < .01f,
 				"rusted, the iron millstone should draw 64 su more at 256 RPM: " + fresh[0] + " then " + rusted);
 		});
@@ -371,7 +371,7 @@ public class MachineTierTests {
 		BlockPos drill = p(2, 2, 4), deployer = p(6, 2, 4), crafter = p(10, 2, 4);
 		h.setBlock(drill, tier(MachineKind.DRILL, KineticMaterial.COPPER).defaultBlockState()
 			.setValue(DrillBlock.FACING, Direction.UP));
-		((FittedBits) h.getBlockEntity(drill)).mcremix$setBits(DrillBits.DIAMOND);
+		((FittedBits) h.getBlockEntity(drill)).esoterra_core$setBits(DrillBits.DIAMOND);
 		h.setBlock(deployer, AllBlocks.DEPLOYER.getDefaultState().setValue(DeployerBlock.FACING, Direction.NORTH));
 		h.setBlock(crafter, AllBlocks.MECHANICAL_CRAFTER.getDefaultState()
 			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));

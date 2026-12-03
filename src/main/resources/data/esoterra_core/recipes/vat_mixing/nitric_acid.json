@@ -1,0 +1,19 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:nitrogen_dioxide",
+      "amount": 250
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:nitric_acid",
+      "amount": 500
+    }
+  ]
+}

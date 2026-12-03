@@ -384,7 +384,7 @@ public enum Chemical {
 	/**
 	 * Whether it is so cold it cracks steel, iron and PVC, and boils away when poured out: liquid air, liquid nitrogen and,
 	 * since 0.46.0, liquid oxygen.
-	 * Other mods' fluids are rated by the {@code mcremix:cryogenic} tag ({@link FluidHeat#cryogenic}).
+	 * Other mods' fluids are rated by the {@code esoterra_core:cryogenic} tag ({@link FluidHeat#cryogenic}).
 	 */
 	public boolean cryogenic() {
 		return temperature < FluidHeat.CRYOGENIC_BELOW;

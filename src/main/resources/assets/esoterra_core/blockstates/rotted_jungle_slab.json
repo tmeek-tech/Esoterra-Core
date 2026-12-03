@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "esoterra_core:block/rotted_jungle_slab"
+    },
+    "type=double": {
+      "model": "esoterra_core:block/rotted_jungle_planks"
+    },
+    "type=top": {
+      "model": "esoterra_core:block/rotted_jungle_slab_top"
+    }
+  }
+}

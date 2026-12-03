@@ -28,11 +28,11 @@ def run(gen):
 
 
 def fluid(name, amount):
-    return {'fluid': name if ':' in name else f'mcremix:{name}', 'amount': amount}
+    return {'fluid': name if ':' in name else f'esoterra_core:{name}', 'amount': amount}
 
 
 def item(name, count=1):
-    return G.item(name if ':' in name else f'mcremix:{name}', count)
+    return G.item(name if ':' in name else f'esoterra_core:{name}', count)
 
 
 def items(name, count):
@@ -54,7 +54,7 @@ def mixing(name, ingredients, results, heated=False, time=None):
 
 
 def vat_mixing(name, ingredients, results, time=None, fumes=None):
-    obj = {'type': 'mcremix:vat_mixing', 'ingredients': ingredients, 'results': results}
+    obj = {'type': 'esoterra_core:vat_mixing', 'ingredients': ingredients, 'results': results}
     if time:
         obj['processingTime'] = time
     if fumes:
@@ -77,11 +77,11 @@ def sulfur():
     # red mud, the gasworks way: a vat of it left to stand cleans sour gas piped in, each mud taking 250 mB and turning
     # foul; aired in an open basin, or in a vat with oxygen, it goes red again and drops the sulfur it took
     G.recipe('settling/red_mud_cleaning', {
-        'type': 'mcremix:settling', 'processingTime': 100,
+        'type': 'esoterra_core:settling', 'processingTime': 100,
         'ingredients': [item('red_mud'), fluid('sour_gas', 250)],
         'results': [item('foul_red_mud'), fluid('fuel_gas', 150)]})
     G.recipe('airing/foul_red_mud', {
-        'type': 'mcremix:airing', 'processingTime': 400,
+        'type': 'esoterra_core:airing', 'processingTime': 400,
         'ingredients': [item('foul_red_mud')],
         'results': [item('red_mud'), item('sulfur')]})
     # the Claus process, the refinery way: sour gas washed in soda ash solution, the foul soda stripped of its hydrogen
@@ -90,17 +90,17 @@ def sulfur():
     vat_mixing('claus_wash', [fluid('sour_gas', 250), fluid('soda_ash_solution', 150)],
         [fluid('fuel_gas', 150), fluid('foul_soda', 250)])
     G.recipe('distilling/foul_soda', {
-        'type': 'mcremix:distilling', 'heat': 'warm', 'processingTime': 600,
+        'type': 'esoterra_core:distilling', 'heat': 'warm', 'processingTime': 600,
         'ingredients': [fluid('foul_soda', 1000)],
         'results': [fluid('hydrogen_sulfide', 400), fluid('soda_ash_solution', 600)],
         'boiling_points': [-60, 100], 'close': [False]})
     G.recipe('steel_furnace/claus', {
-        'type': 'mcremix:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
+        'type': 'esoterra_core:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
         'ingredients': [item('alumina'), fluid('hydrogen_sulfide', 100)],
         'results': [fluid('molten_sulfur', 100), fluid('minecraft:water', 100)]})
     # molten sulfur sets in a basin or vat with no heat under it, 100 mB a sulfur
     G.recipe('settling/molten_sulfur', {
-        'type': 'mcremix:settling', 'processingTime': 20,
+        'type': 'esoterra_core:settling', 'processingTime': 20,
         'ingredients': [fluid('molten_sulfur', 100)],
         'results': [item('sulfur')]})
     G.recipe('sulfur_block', {
@@ -113,12 +113,12 @@ def sulfur():
 
 def acids():
     # sulfur burnt in the Furnace: it burns away, its sulfur dioxide collecting in the Furnace's tank
-    G.write_json(G.data('mcremix', 'recipes', 'firing', 'sulfur.json'), {
-        'type': 'mcremix:firing', 'ingredient': item('sulfur'), 'heat': 'warm', 'time': 100,
+    G.write_json(G.data('esoterra_core', 'recipes', 'firing', 'sulfur.json'), {
+        'type': 'esoterra_core:firing', 'ingredient': item('sulfur'), 'heat': 'warm', 'time': 100,
         'byproduct': fluid('sulfur_dioxide', 100)})
     # the contact process: sulfur dioxide over the platinum gauze at Hot, the draught giving the oxygen
     G.recipe('steel_furnace/sulfur_trioxide', {
-        'type': 'mcremix:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 64000,
+        'type': 'esoterra_core:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 64000,
         'ingredients': [item('platinum_gauze'), fluid('sulfur_dioxide', 100)],
         'results': [fluid('sulfur_trioxide', 100)]})
     # into water, half of it goes up as an acid fog; soaked up in sulfuric acid, none does (Taran's pick)
@@ -198,7 +198,7 @@ def dyes():
     vat_mixing('sodamide', [fluid('molten_sodium', 250), fluid('ammonia', 250)],
         [item('sodamide', 4), fluid('hydrogen', 125)])
     G.recipe('airing/indigo_melt', {
-        'type': 'mcremix:airing', 'processingTime': 200,
+        'type': 'esoterra_core:airing', 'processingTime': 200,
         'ingredients': [fluid('indigo_melt', 250)],
         'results': [item('indigo_dye', 8), fluid('caustic_soda', 250)]})
     # malachite green: benzal chloride from benzene and chlorine, benzaldehyde from that, dimethylaniline over alumina,
@@ -208,7 +208,7 @@ def dyes():
     mixing('benzaldehyde', [fluid('benzal_chloride', 250), fluid('minecraft:water', 250)],
            [fluid('benzaldehyde', 250), fluid('hydrochloric_acid', 250)], heated=True)
     G.recipe('steel_furnace/dimethylaniline', {
-        'type': 'mcremix:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
+        'type': 'esoterra_core:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
         'ingredients': [item('alumina'), fluid('aniline', 100), fluid('methanol', 200)],
         'results': [fluid('dimethylaniline', 100), fluid('minecraft:water', 200)]})
     vat_mixing('leuco_malachite_green', [fluid('benzaldehyde', 125), fluid('dimethylaniline', 250),
@@ -227,35 +227,35 @@ def gunpowder():
 # ------------------------------------------------------------------------------------------------ tags
 
 def tags():
-    m = lambda names: [f'mcremix:{n}' for n in names]
+    m = lambda names: [f'esoterra_core:{n}' for n in names]
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', m(BLOCKS))
     # what keeps a diazo salt cold, touching its tank, basin or vat
-    D.add_tag('mcremix', 'blocks', 'keeps_cold', ['minecraft:ice', 'minecraft:packed_ice', 'minecraft:blue_ice',
+    D.add_tag('esoterra_core', 'blocks', 'keeps_cold', ['minecraft:ice', 'minecraft:packed_ice', 'minecraft:blue_ice',
                                                   'minecraft:snow_block', 'minecraft:powder_snow'])
     D.add_tag('minecraft', 'damage_type', 'bypasses_armor', m(['hydrogen_sulfide', 'acid_fog']))
-    D.add_tag('forge', 'items', 'dusts/sulfur', ['mcremix:sulfur'])
-    D.add_tag('forge', 'items', 'dusts', ['mcremix:sulfur'])
-    D.add_tag('forge', 'items', 'storage_blocks/sulfur', ['mcremix:sulfur_block'])
-    D.add_tag('forge', 'items', 'storage_blocks', ['mcremix:sulfur_block'])
-    D.add_tag('forge', 'blocks', 'storage_blocks/sulfur', ['mcremix:sulfur_block'])
-    D.add_tag('forge', 'blocks', 'storage_blocks', ['mcremix:sulfur_block'])
+    D.add_tag('forge', 'items', 'dusts/sulfur', ['esoterra_core:sulfur'])
+    D.add_tag('forge', 'items', 'dusts', ['esoterra_core:sulfur'])
+    D.add_tag('forge', 'items', 'storage_blocks/sulfur', ['esoterra_core:sulfur_block'])
+    D.add_tag('forge', 'items', 'storage_blocks', ['esoterra_core:sulfur_block'])
+    D.add_tag('forge', 'blocks', 'storage_blocks/sulfur', ['esoterra_core:sulfur_block'])
+    D.add_tag('forge', 'blocks', 'storage_blocks', ['esoterra_core:sulfur_block'])
 
 
 def damage_types():
     for name in ('hydrogen_sulfide', 'acid_fog'):
-        G.write_json(G.data('mcremix', 'damage_type', name + '.json'),
-                     {'message_id': f'mcremix.{name}', 'scaling': 'when_caused_by_living_non_player',
+        G.write_json(G.data('esoterra_core', 'damage_type', name + '.json'),
+                     {'message_id': f'esoterra_core.{name}', 'scaling': 'when_caused_by_living_non_player',
                       'exhaustion': 0.0})
 
 
 def loot():
     for name in BLOCKS:
-        G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), G.loot_self(name))
+        G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), G.loot_self(name))
 
 
 # ------------------------------------------------------------------------------------------------ structures
 
-def pipe(*sides, block='mcremix:steel_fluid_pipe'):
+def pipe(*sides, block='esoterra_core:steel_fluid_pipe'):
     """A pipe of the gas works: steel (0.51.0; Create's copper before)."""
     return (block, dict({d: 'true' if d in sides else 'false'
                          for d in ('north', 'south', 'east', 'west', 'up', 'down')}, waterlogged='false'))
@@ -285,7 +285,7 @@ def vat_mixer(b, vat_pos):
     """A copper vat mixer on the north side of a one-block vat, facing into it, turned by a cogwheel to its west on a
     bracket, on a creative motor, both on andesite casing, as in vat/mixer."""
     x, y, z = vat_pos
-    b[(x, y, z - 1)] = ('mcremix:copper_vat_mixer', {'facing': 'south', 'patina': 'none'})
+    b[(x, y, z - 1)] = ('esoterra_core:copper_vat_mixer', {'facing': 'south', 'patina': 'none'})
     b[(x - 1, y, z - 1)] = G.bracketed('create:cogwheel', 'create:metal_bracket', axis='z')
     b[(x - 1, y, z - 2)] = ('create:creative_motor', {'facing': 'south'})
     b[(x - 1, y - 1, z - 1)] = ('create:andesite_casing', {})
@@ -293,7 +293,7 @@ def vat_mixer(b, vat_pos):
 
 
 def steel_furnace(facing='south'):
-    return ('mcremix:steel_furnace', {'chimney': 'false', 'facing': facing, 'heat': 0, 'lit': 'false'})
+    return ('esoterra_core:steel_furnace', {'chimney': 'false', 'facing': facing, 'heat': 0, 'lit': 'false'})
 
 
 def ponder_schematics():
@@ -358,130 +358,130 @@ def ponder_schematics():
 def lang():
     text = {
         # blocks
-        'block.mcremix.sulfur_block': 'Block of Sulfur',
-        'block.mcremix.sulfur_block.tooltip.summary': (
+        'block.esoterra_core.sulfur_block': 'Block of Sulfur',
+        'block.esoterra_core.sulfur_block.tooltip.summary': (
             'Nine _sulfur_ pressed together, and what _molten sulfur_ sets into poured out in the world.'),
         # items
-        'item.mcremix.sulfur': 'Sulfur',
-        'item.mcremix.sulfur.tooltip.summary': (
+        'item.esoterra_core.sulfur': 'Sulfur',
+        'item.esoterra_core.sulfur.tooltip.summary': (
             'Yellow crystals, from _sour gas_ cleaned either way: _foul red mud_ aired, or _molten sulfur_ from the '
             '_Claus process_ set in a cool basin. _Fired_ in a Furnace it burns away to _sulfur dioxide_; with '
             '_saltpetre_ and _charcoal_ it is _gunpowder_.'),
-        'item.mcremix.foul_red_mud': 'Foul Red Mud',
-        'item.mcremix.foul_red_mud.tooltip.summary': (
+        'item.esoterra_core.foul_red_mud': 'Foul Red Mud',
+        'item.esoterra_core.foul_red_mud.tooltip.summary': (
             '_Red mud_ gone black with the _hydrogen sulfide_ it took out of _sour gas_ in a vat. Left in an _open '
             'basin_, with nothing over it, it goes _red again_ in the air and drops a _sulfur_: 20 seconds a mud. In a '
             '_vat_ it airs with _50 mB of oxygen_ piped in.'),
-        'item.mcremix.aniline_salt': 'Aniline Salt',
-        'item.mcremix.aniline_salt.tooltip.summary': (
+        'item.esoterra_core.aniline_salt': 'Aniline Salt',
+        'item.esoterra_core.aniline_salt.tooltip.summary': (
             'Aniline with its _hydrochloric acid_, white crystals as dye works bought it: for _magenta_ and _black_.'),
-        'item.mcremix.acetanilide': 'Acetanilide',
-        'item.mcremix.acetanilide.tooltip.summary': (
+        'item.esoterra_core.acetanilide': 'Acetanilide',
+        'item.esoterra_core.acetanilide.tooltip.summary': (
             '_Aniline_ heated with _vinegar_. Nitrated in _mixed acid_, it is the start of _nitroaniline_.'),
-        'item.mcremix.nitroacetanilide': 'Nitroacetanilide',
-        'item.mcremix.nitroacetanilide.tooltip.summary': (
+        'item.esoterra_core.nitroacetanilide': 'Nitroacetanilide',
+        'item.esoterra_core.nitroacetanilide.tooltip.summary': (
             'Heated with _hydrochloric acid_ it gives _nitroaniline_, and its _vinegar_ back.'),
-        'item.mcremix.nitroaniline': 'Nitroaniline',
-        'item.mcremix.nitroaniline.tooltip.summary': (
+        'item.esoterra_core.nitroaniline': 'Nitroaniline',
+        'item.esoterra_core.nitroaniline.tooltip.summary': (
             'Yellow crystals. _Diazotised_, kept cold, it is _nitro diazo salt_, for _para red_.'),
-        'item.mcremix.nitronaphthalene': 'Nitronaphthalene',
-        'item.mcremix.nitronaphthalene.tooltip.summary': (
+        'item.esoterra_core.nitronaphthalene': 'Nitronaphthalene',
+        'item.esoterra_core.nitronaphthalene.tooltip.summary': (
             '_Naphthalene_ nitrated. _Iron_ and a little _vinegar_, heated, make it _naphthylamine_.'),
-        'item.mcremix.naphthylamine': 'Naphthylamine',
-        'item.mcremix.naphthylamine.tooltip.summary': (
+        'item.esoterra_core.naphthylamine': 'Naphthylamine',
+        'item.esoterra_core.naphthylamine.tooltip.summary': (
             '_Diazotised_, kept cold, it is _naphthyl diazo salt_, for _maroon_.'),
-        'item.mcremix.naphthol': 'Naphthol',
-        'item.mcremix.naphthol.tooltip.summary': (
+        'item.esoterra_core.naphthol': 'Naphthol',
+        'item.esoterra_core.naphthol.tooltip.summary': (
             '_Naphthalenesulfonic acid_ melted with _caustic soda_: what _para red_ and _maroon_ are coupled to.'),
-        'item.mcremix.phenylglycine': 'Phenylglycine',
-        'item.mcremix.phenylglycine.tooltip.summary': (
+        'item.esoterra_core.phenylglycine': 'Phenylglycine',
+        'item.esoterra_core.phenylglycine.tooltip.summary': (
             '_Aniline_ heated with _chloroacetic acid_. Melted with _caustic soda_ it gives the _indigo melt_; '
             '_sodamide_ in the melt triples the yield.'),
-        'item.mcremix.sodamide': 'Sodamide',
-        'item.mcremix.sodamide.tooltip.summary': (
+        'item.esoterra_core.sodamide': 'Sodamide',
+        'item.esoterra_core.sodamide.tooltip.summary': (
             '_Molten sodium_ and _ammonia_ stirred in a vat. In the _indigo melt_ it triples the indigo.'),
-        'item.mcremix.leuco_malachite_green': 'Leucomalachite Green',
-        'item.mcremix.leuco_malachite_green.tooltip.summary': (
+        'item.esoterra_core.leuco_malachite_green': 'Leucomalachite Green',
+        'item.esoterra_core.leuco_malachite_green.tooltip.summary': (
             '_Benzaldehyde_ and _dimethylaniline_ joined: a colourless base that _ferric chloride_ turns _malachite '
             'green_.'),
-        'item.mcremix.saltpetre': 'Saltpetre',
-        'item.mcremix.saltpetre.tooltip.summary': (
+        'item.esoterra_core.saltpetre': 'Saltpetre',
+        'item.esoterra_core.saltpetre.tooltip.summary': (
             'Sodium nitrate, from _nitric acid_ and _soda ash_. With _sulfur_ and _charcoal_, _gunpowder_.'),
         # buckets that need saying
-        'item.mcremix.diazo_salt_bucket.tooltip.summary': (
+        'item.esoterra_core.diazo_salt_bucket.tooltip.summary': (
             '_Keep it on ice_: in a tank, basin or vat that no _ice_, _packed ice_, _blue ice_, _snow_ or _powder '
             'snow_ touches, outside a snowy place, a _tenth_ of it breaks down every _10 seconds_. Heated, it breaks '
             'down at once, into _phenol_. Pipes carry it without loss. For _aniline yellow_ and _orange_.'),
-        'item.mcremix.nitro_diazo_salt_bucket.tooltip.summary': (
+        'item.esoterra_core.nitro_diazo_salt_bucket.tooltip.summary': (
             '_Keep it on ice_, as all diazo salts: a _tenth_ of it breaks down every _10 seconds_ where no ice or snow '
             'touches it. With _naphthol_ and _caustic soda_ it couples into _para red_.'),
-        'item.mcremix.naphthyl_diazo_salt_bucket.tooltip.summary': (
+        'item.esoterra_core.naphthyl_diazo_salt_bucket.tooltip.summary': (
             '_Keep it on ice_, as all diazo salts: a _tenth_ of it breaks down every _10 seconds_ where no ice or snow '
             'touches it. With _naphthol_ and _caustic soda_ it couples into _maroon_.'),
-        'item.mcremix.molten_sulfur_bucket.tooltip.summary': (
+        'item.esoterra_core.molten_sulfur_bucket.tooltip.summary': (
             '_Warm_, so no PVC carries it. In a basin or vat with no heat under it, it sets into _sulfur_, 100 mB a '
             'second; poured out, it sets into a _block of sulfur_. Standing in it scalds.'),
-        'item.mcremix.indigo_melt_bucket.tooltip.summary': (
+        'item.esoterra_core.indigo_melt_bucket.tooltip.summary': (
             '_Warm_. Aired in an _open basin_, with nothing over it, or in a vat with _oxygen_, it turns to _indigo '
             'dye_ and gives its _caustic soda_ back.'),
-        'item.mcremix.sulfuric_acid_bucket.tooltip.summary': (
+        'item.esoterra_core.sulfuric_acid_bucket.tooltip.summary': (
             'From _sulfur trioxide_ stirred into water in a vat: half fogs off unless _sulfuric acid_ is piped back '
             'in to soak it up. Poured out, it strips _rust_ and _patina_ and soaks away.'),
-        'item.mcremix.mixed_acid_bucket.tooltip.summary': (
+        'item.esoterra_core.mixed_acid_bucket.tooltip.summary': (
             '_Nitric_ and _sulfuric acid_ together: it nitrates _four times as fast_, and gives its sulfuric acid '
             'back.'),
         # gases
-        'entity.mcremix.hydrogen_sulfide_cloud': 'Hydrogen Sulfide',
-        'entity.mcremix.acid_fog': 'Acid Fog',
-        'death.attack.mcremix.hydrogen_sulfide': '%1$s breathed in hydrogen sulfide',
-        'death.attack.mcremix.hydrogen_sulfide.player': '%1$s breathed in hydrogen sulfide while fighting %2$s',
-        'death.attack.mcremix.acid_fog': '%1$s choked in an acid fog',
-        'death.attack.mcremix.acid_fog.player': '%1$s choked in an acid fog while fighting %2$s',
+        'entity.esoterra_core.hydrogen_sulfide_cloud': 'Hydrogen Sulfide',
+        'entity.esoterra_core.acid_fog': 'Acid Fog',
+        'death.attack.esoterra_core.hydrogen_sulfide': '%1$s breathed in hydrogen sulfide',
+        'death.attack.esoterra_core.hydrogen_sulfide.player': '%1$s breathed in hydrogen sulfide while fighting %2$s',
+        'death.attack.esoterra_core.acid_fog': '%1$s choked in an acid fog',
+        'death.attack.esoterra_core.acid_fog.player': '%1$s choked in an acid fog while fighting %2$s',
         # goggles
-        'mcremix.goggles.vat.airing': 'Airing',
-        'mcremix.goggles.diazo_salt.warming': 'Warming: a tenth of its diazo salt breaks down every 10 seconds. '
+        'esoterra_core.goggles.vat.airing': 'Airing',
+        'esoterra_core.goggles.diazo_salt.warming': 'Warming: a tenth of its diazo salt breaks down every 10 seconds. '
                                               'Put ice or snow against it',
         # the machines that changed
-        'block.mcremix.steel_furnace.tooltip.condition3': 'Sulfur works',
-        'block.mcremix.steel_furnace.tooltip.behaviour3': (
+        'block.esoterra_core.steel_furnace.tooltip.condition3': 'Sulfur works',
+        'block.esoterra_core.steel_furnace.tooltip.behaviour3': (
             'Pipe _hydrogen sulfide_ in over _alumina_ at _Hot_ for _molten sulfur_ and water; _sulfur dioxide_ over '
             '_platinum gauze_ at _Hot_ for _sulfur trioxide_; _aniline_ with _methanol_ over _alumina_ for '
             '_dimethylaniline_. Hydrogen sulfide piped into the _bottom_ burns as fuel, puffing a mB of _sulfur '
             'dioxide_ for every mB.'),
-        'block.mcremix.steel_furnace.tooltip.behaviour2': (
+        'block.esoterra_core.steel_furnace.tooltip.behaviour2': (
             'Pump _wood spirit_, _ethanol_, _acetone_, _light oil_, _creosote_, _coal tar_, _fuel oil_, _sour gas_, '
             '_hydrogen sulfide_, _hydrogen_, _ethylene_ or _fuel gas_ in from _underneath_ and _light_ it: the faster '
             'the pump, the _hotter_ it burns, up to what that fuel can reach, and anything faster is _lost_. Only '
             '_hydrogen_, _ethylene_ and _fuel gas_ reach _Blazing_. _Sour gas_ puffs out _sulfur dioxide_, which chokes '
             'and kills plants, and _hydrogen sulfide_ twice as much. Unlit, gas fuel _escapes_ out of the front and '
             'liquid fuel _spills_ out. It takes no solid fuel, no heat from below and no bellows.'),
-        'block.mcremix.kiln.tooltip.condition4': 'Coking coal, charring logs, burning sulfur',
-        'block.mcremix.kiln.tooltip.behaviour4': (
+        'block.esoterra_core.kiln.tooltip.condition4': 'Coking coal, charring logs, burning sulfur',
+        'block.esoterra_core.kiln.tooltip.behaviour4': (
             'Coal gives off _coal tar_ as it cokes, logs _wood spirit_ as they char, limestone _carbon dioxide_ as it '
             'burns to lime, and _sulfur_ burns away, at _Warm_, into _sulfur dioxide_. Draw it off with a _pump_ and '
             'pipe, or a _bucket_ (the gases only by pipe); once a bucket\'s worth waits in the Furnace, the rest goes '
             'up the chimney, the tar and spirit _burning off_ and the sulfur dioxide _sinking_ round it, choking. '
             'Carbon dioxide waiting in it goes up the chimney when tar or spirit comes.'),
         # JEI
-        'mcremix.jei.airing': 'Airing',
-        'mcremix.jei.airing.time': 'Airs in %s',
-        'mcremix.jei.airing.basin': 'In an open basin, with nothing over it, no mixer and no heat: a batch at a time',
-        'mcremix.jei.airing.vat': 'In a vat, with 50 mB of oxygen piped in for each batch: a batch for every bucket '
+        'esoterra_core.jei.airing': 'Airing',
+        'esoterra_core.jei.airing.time': 'Airs in %s',
+        'esoterra_core.jei.airing.basin': 'In an open basin, with nothing over it, no mixer and no heat: a batch at a time',
+        'esoterra_core.jei.airing.vat': 'In a vat, with 50 mB of oxygen piped in for each batch: a batch for every bucket '
                                   'it holds',
-        'mcremix.jei.vat_mixing.fumes': '%s mB fogs off',
-        'mcremix.jei.vat_mixing.fumes.note': 'Each batch lets that much %s go into the air over the vat',
-        'mcremix.jei.steel_furnace_fuel.hydrogen_sulfide': 'Puffs out a mB of sulfur dioxide for every mB burnt',
-        'mcremix.jei.info.diazo_salt': (
+        'esoterra_core.jei.vat_mixing.fumes': '%s mB fogs off',
+        'esoterra_core.jei.vat_mixing.fumes.note': 'Each batch lets that much %s go into the air over the vat',
+        'esoterra_core.jei.steel_furnace_fuel.hydrogen_sulfide': 'Puffs out a mB of sulfur dioxide for every mB burnt',
+        'esoterra_core.jei.info.diazo_salt': (
             'Keep it on ice. In a tank, basin or vat that no ice, packed ice, blue ice, snow block or powder snow '
             'touches, outside a snowy biome, a tenth of it breaks down every 10 seconds, fizzing off as nitrogen: '
             'about half is gone in a minute. In a heated basin it breaks down at once, plain diazo salt into half as '
             'much phenol. Pipes carry it without loss.'),
-        'mcremix.jei.info.hydrogen_sulfide': (
+        'esoterra_core.jei.info.hydrogen_sulfide': (
             'Stripped out of foul soda in a still, at Warm. Let loose it is deadly: it sinks and pools, and poisons '
             'whatever breathes it, two damage a second through any armour. A thin cloud shows as a faint yellow '
             'haze; a thick one, half a bucket or more, shows nothing at all. It burns, and at a flame flashes into '
             'sulfur dioxide.'),
-        'mcremix.jei.info.sulfur_trioxide': (
+        'esoterra_core.jei.info.sulfur_trioxide': (
             'Sulfur dioxide burnt over platinum gauze. Let loose, or fogging off as it is stirred into water, it is a '
             'white acid fog that sinks, stings whatever breathes it and rusts and weathers the metal under it, as '
             'hydrogen chloride mist does.'),

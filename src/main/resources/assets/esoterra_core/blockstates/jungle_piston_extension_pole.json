@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "esoterra_core:block/jungle_piston_extension_pole",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "esoterra_core:block/jungle_piston_extension_pole",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "esoterra_core:block/jungle_piston_extension_pole",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "esoterra_core:block/jungle_piston_extension_pole",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "esoterra_core:block/jungle_piston_extension_pole"
+    },
+    "facing=west": {
+      "model": "esoterra_core:block/jungle_piston_extension_pole",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

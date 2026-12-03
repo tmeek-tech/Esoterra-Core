@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "facing=down,type=normal": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/normal/head",
+      "x": 180
+    },
+    "facing=down,type=sticky": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/sticky/head",
+      "x": 180
+    },
+    "facing=east,type=normal": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/normal/head",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,type=sticky": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/sticky/head",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,type=normal": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/normal/head",
+      "x": 90
+    },
+    "facing=north,type=sticky": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/sticky/head",
+      "x": 90
+    },
+    "facing=south,type=normal": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/normal/head",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,type=sticky": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/sticky/head",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,type=normal": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/normal/head"
+    },
+    "facing=up,type=sticky": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/sticky/head"
+    },
+    "facing=west,type=normal": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/normal/head",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,type=sticky": {
+      "model": "esoterra_core:block/dark_oak_mechanical_piston/sticky/head",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

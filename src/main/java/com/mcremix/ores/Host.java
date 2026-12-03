@@ -57,7 +57,7 @@ public enum Host {
 	/** Frothy lava rock: Create's striated bands, and a quarter of Exploration Remix's Wasteland. */
 	SCORIA("scoria", "create:scoria", () -> Blocks.BLACKSTONE, Look.CUBE, MapColor.COLOR_BROWN),
 	/** Kimberlite, the dark rock of the pipes diamonds come up in: a rock of this mod's own ({@link OwnRock}). */
-	KIMBERLITE("kimberlite", "mcremix:kimberlite", () -> Blocks.STONE, Look.CUBE, MapColor.TERRACOTTA_CYAN),
+	KIMBERLITE("kimberlite", "esoterra_core:kimberlite", () -> Blocks.STONE, Look.CUBE, MapColor.TERRACOTTA_CYAN),
 	/** Sand, soft ground (0.45.0): stream tin lies in the sand and gravel under rivers, dug with a shovel. */
 	SAND("sand", "minecraft:sand", () -> Blocks.SAND, Look.CUBE, true);
 

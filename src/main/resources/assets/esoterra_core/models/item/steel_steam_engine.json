@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/steam_engine/item",
+  "textures": {
+    "0": "create:block/cam_linkage",
+    "1": "esoterra_core:block/steel_steam_engine",
+    "particle": "esoterra_core:block/steel_steam_engine"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "minecraft:kelp"
+  },
+  "result": {
+    "item": "esoterra_core:kelp_ash"
+  },
+  "heat": "warm",
+  "time": 100
+}

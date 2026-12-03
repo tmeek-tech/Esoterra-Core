@@ -1,8 +1,0 @@
-{
-  "parent": "mcremix:block/mangrove_bearing/item",
-  "textures": {
-    "back": "mcremix:block/machine/mangrove/gearbox",
-    "side": "mcremix:block/machine/mangrove/mechanical_bearing_side",
-    "top": "create:block/bearing_top"
-  }
-}

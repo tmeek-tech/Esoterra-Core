@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:moon",
+  "generator": {
+    "type": "esoterra_core:moon",
+    "biome_source": {
+      "type": "esoterra_core:moon",
+      "highlands": "esoterra_core:lunar_highlands",
+      "plains": "esoterra_core:lunar_mare"
+    }
+  }
+}

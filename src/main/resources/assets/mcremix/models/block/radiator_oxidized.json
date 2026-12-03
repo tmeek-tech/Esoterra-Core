@@ -1,7 +1,0 @@
-{
-  "parent": "mcremix:block/radiator",
-  "textures": {
-    "panel": "mcremix:block/radiator_panel_oxidized",
-    "tube": "mcremix:block/radiator_tube_oxidized"
-  }
-}

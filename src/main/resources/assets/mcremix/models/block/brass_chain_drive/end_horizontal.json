@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/encased_chain_drive/end_horizontal",
-  "textures": {
-    "side": "mcremix:block/brass_chain_drive",
-    "particle": "mcremix:block/brass_casing",
-    "2": "mcremix:block/brass_chain_drive_end"
-  }
-}

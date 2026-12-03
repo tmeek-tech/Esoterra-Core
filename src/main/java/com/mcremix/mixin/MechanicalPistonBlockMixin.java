@@ -16,7 +16,7 @@ public abstract class MechanicalPistonBlockMixin {
 	// Create's classes are not remapped, so the override goes by its SRG name outside the development environment
 	@ModifyExpressionValue(method = { "use", "m_6227_" }, at = @At(value = "FIELD",
 		target = "Lcom/simibubi/create/AllBlocks;STICKY_MECHANICAL_PISTON:Lcom/tterrag/registrate/util/entry/BlockEntry;"))
-	private BlockEntry<?> mcremix$woodenSticky(BlockEntry<?> sticky) {
+	private BlockEntry<?> esoterra_core$woodenSticky(BlockEntry<?> sticky) {
 		return (Object) this instanceof WoodenMover piston ? ModMovers.get(MoverKind.STICKY_PISTON, piston.wood())
 			: sticky;
 	}

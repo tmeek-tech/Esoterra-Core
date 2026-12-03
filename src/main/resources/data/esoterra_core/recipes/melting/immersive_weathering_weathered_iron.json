@@ -1,0 +1,16 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersive_weathering"
+    }
+  ],
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "immersive_weathering:weathered_iron_smelting"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_iron",
+    "amount": 90
+  }
+}

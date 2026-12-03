@@ -26,20 +26,20 @@ public abstract class FluidPipeBlockMixin {
 	@ModifyArg(method = "onWrenched", at = @At(value = "INVOKE", remap = true,
 		target = "Lnet/minecraft/world/level/Level;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"),
 		index = 1)
-	private BlockState mcremix$keepPatina(BlockState glass, @Local(argsOnly = true) BlockState pipe) {
+	private BlockState esoterra_core$keepPatina(BlockState glass, @Local(argsOnly = true) BlockState pipe) {
 		return Patina.copy(pipe, glass);
 	}
 
 	@WrapOperation(method = "updateBlockState", at = @At(value = "INVOKE",
 		target = "Lcom/simibubi/create/content/fluids/pipes/FluidPipeBlock;canConnectTo(Lnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;)Z"))
-	private boolean mcremix$ownMetal(BlockAndTintGetter level, BlockPos at, BlockState neighbour, Direction side,
+	private boolean esoterra_core$ownMetal(BlockAndTintGetter level, BlockPos at, BlockState neighbour, Direction side,
 		Operation<Boolean> original, @Local(argsOnly = true) BlockState state) {
 		return !PipeMetal.clash(state, neighbour) && original.call(level, at, neighbour, side);
 	}
 
 	@WrapOperation(method = "shouldDrawRim", at = @At(value = "INVOKE",
 		target = "Lcom/simibubi/create/content/fluids/pipes/FluidPipeBlock;canConnectTo(Lnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;)Z"))
-	private static boolean mcremix$rimOnOtherMetal(BlockAndTintGetter level, BlockPos at, BlockState neighbour,
+	private static boolean esoterra_core$rimOnOtherMetal(BlockAndTintGetter level, BlockPos at, BlockState neighbour,
 		Direction side, Operation<Boolean> original, @Local(argsOnly = true) BlockState state) {
 		return !PipeMetal.clash(state, neighbour) && original.call(level, at, neighbour, side);
 	}

@@ -3,13 +3,13 @@
   "category": "misc",
   "key": {
     "B": {
-      "item": "mcremix:bakelite"
+      "item": "esoterra_core:bakelite"
     },
     "N": {
       "tag": "forge:nuggets/copper"
     },
     "K": {
-      "tag": "mcremix:coke"
+      "tag": "esoterra_core:coke"
     }
   },
   "pattern": [

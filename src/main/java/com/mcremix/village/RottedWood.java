@@ -184,7 +184,7 @@ public final class RottedWood {
 				boolean log = kind == Kind.LOG || kind == Kind.WOOD || kind == Kind.STRIPPED_LOG
 					|| kind == Kind.STRIPPED_WOOD;
 				if (kind != Kind.DOOR && kind != Kind.TRAPDOOR)
-					fire.mcremix$setFlammable(block, 5, log ? 5 : 20);
+					fire.esoterra_core$setFlammable(block, 5, log ? 5 : 20);
 				ComposterBlock.COMPOSTABLES.put(block.asItem(), COMPOST);
 			}
 	}

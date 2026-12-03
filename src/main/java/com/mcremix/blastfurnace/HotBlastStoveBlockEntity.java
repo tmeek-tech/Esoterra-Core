@@ -305,9 +305,9 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity implements IHaveG
 		if (level == null || level.isClientSide)
 			return null;
 		if (Moon.isAirless(level))
-			return Component.translatable("mcremix.blast_furnace.no_air");
+			return Component.translatable("esoterra_core.blast_furnace.no_air");
 		if (Gas.of(gas.getFluid()) == null)
-			return Component.translatable("mcremix.hot_blast_stove.no_gas");
+			return Component.translatable("esoterra_core.hot_blast_stove.no_gas");
 		setLit(true);
 		level.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.8f, 0.9f);
 		return null;
@@ -491,24 +491,24 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity implements IHaveG
 		HotBlastStoveBlockEntity core = core();
 		if (core == null)
 			return false;
-		tooltip.add(line(Component.translatable("block.mcremix.hot_blast_stove")));
-		tooltip.add(line(Component.translatable("mcremix.goggles.hot_blast_stove.bricks", Math.round(core.bricks))
+		tooltip.add(line(Component.translatable("block.esoterra_core.hot_blast_stove")));
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.hot_blast_stove.bricks", Math.round(core.bricks))
 			.withStyle(ChatFormatting.GRAY)));
 		Gas fuel = Gas.of(core.gas.getFluid());
 		if (core.burning() && fuel != null)
-			tooltip.add(line(Component.translatable("mcremix.goggles.hot_blast_stove.burning",
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.hot_blast_stove.burning",
 				core.gas.getFluid().getDisplayName(), core.burnt).withStyle(ChatFormatting.GOLD)));
 		else
-			tooltip.add(line(Component.translatable(core.lit ? "mcremix.goggles.hot_blast_stove.hottest"
-				: fuel == null ? "mcremix.goggles.hot_blast_stove.no_gas" : "mcremix.goggles.hot_blast_stove.unlit")
+			tooltip.add(line(Component.translatable(core.lit ? "esoterra_core.goggles.hot_blast_stove.hottest"
+				: fuel == null ? "esoterra_core.goggles.hot_blast_stove.no_gas" : "esoterra_core.goggles.hot_blast_stove.unlit")
 				.withStyle(ChatFormatting.DARK_GRAY)));
 		if (core.blown > 0)
-			tooltip.add(line(Component.translatable("mcremix.goggles.hot_blast_stove.blowing", core.blown)
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.hot_blast_stove.blowing", core.blown)
 				.withStyle(ChatFormatting.GRAY)));
 		else if (core.bricks < BLOWS_FROM)
-			tooltip.add(line(Component.translatable("mcremix.goggles.hot_blast_stove.too_cool", Math.round(BLOWS_FROM))
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.hot_blast_stove.too_cool", Math.round(BLOWS_FROM))
 				.withStyle(ChatFormatting.DARK_GRAY)));
-		tooltip.add(line(Component.translatable("mcremix.goggles.hot_blast_stove.holds", core.air.getFluidAmount(),
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.hot_blast_stove.holds", core.air.getFluidAmount(),
 			core.gas.getFluidAmount(), core.hotBlast.getFluidAmount()).withStyle(ChatFormatting.GRAY)));
 		return true;
 	}

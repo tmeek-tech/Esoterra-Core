@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "esoterra_core:pvc_sheet"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:pvc_pipe",
+    "count": 8
+  }
+}

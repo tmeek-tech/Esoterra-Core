@@ -1,0 +1,25 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:exposed_cut_copper"
+      },
+      {
+        "item": "minecraft:weathered_cut_copper"
+      },
+      {
+        "item": "minecraft:oxidized_cut_copper"
+      }
+    ],
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:cut_copper"
+    }
+  ]
+}

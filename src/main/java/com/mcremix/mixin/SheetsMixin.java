@@ -27,7 +27,7 @@ public abstract class SheetsMixin {
 	@Shadow @Final @Mutable public static List<Material> SHULKER_TEXTURE_LOCATION;
 
 	@Inject(method = "<clinit>", at = @At("RETURN"))
-	private static void mcremix$newColours(CallbackInfo ci) {
+	private static void esoterra_core$newColours(CallbackInfo ci) {
 		SHULKER_TEXTURE_LOCATION = Arrays.stream(DyeColor.values())
 			.map(c -> new Material(Sheets.SHULKER_SHEET, new ResourceLocation("entity/shulker/shulker_" + c.getName())))
 			.collect(ImmutableList.toImmutableList());

@@ -25,7 +25,7 @@ public abstract class ContraptionColliderMixin {
 		target = "Lcom/simibubi/create/content/kinetics/base/BlockBreakingMovementBehaviour;"
 			+ "canBreak(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;"
 			+ "Lnet/minecraft/world/level/block/state/BlockState;)Z"))
-	private static boolean mcremix$fitted(BlockBreakingMovementBehaviour behaviour, Level world, BlockPos pos,
+	private static boolean esoterra_core$fitted(BlockBreakingMovementBehaviour behaviour, Level world, BlockPos pos,
 		BlockState state, Operation<Boolean> original, @Local StructureBlockInfo blockInfo) {
 		return original.call(behaviour, world, pos, state) && Fittings.cuts(behaviour, blockInfo.nbt(), state);
 	}

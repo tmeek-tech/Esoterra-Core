@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_piston/sticky/block",
+  "textures": {
+    "0": "esoterra_core:block/machine/cherry/andesite_casing",
+    "1": "esoterra_core:block/machine/cherry/piston_bottom",
+    "2": "esoterra_core:block/machine/cherry/gearbox",
+    "4": "minecraft:block/cherry_planks",
+    "6": "esoterra_core:block/machine/cherry/andesite_casing_piston",
+    "particle": "esoterra_core:block/machine/cherry/andesite_casing"
+  }
+}

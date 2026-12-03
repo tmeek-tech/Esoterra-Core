@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/mechanical_drill/block",
+  "textures": {
+    "4": "esoterra_core:block/machine/titanium/mechanical_drill_top",
+    "10": "esoterra_core:block/machine/titanium/andesite_casing_very_short",
+    "gearbox_top": "esoterra_core:block/titanium_casing",
+    "particle": "esoterra_core:block/titanium_gearbox",
+    "gearbox": "esoterra_core:block/titanium_gearbox"
+  }
+}

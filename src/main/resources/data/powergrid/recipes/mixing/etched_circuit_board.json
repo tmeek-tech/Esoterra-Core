@@ -6,7 +6,7 @@
       "item": "powergrid:unetched_circuit"
     },
     {
-      "fluid": "mcremix:ferric_chloride",
+      "fluid": "esoterra_core:ferric_chloride",
       "amount": 250
     }
   ],

@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gearshift/block",
-  "textures": {
-    "0": "mcremix:block/titanium_clutch_on",
-    "1": "mcremix:block/titanium_gearbox",
-    "2": "mcremix:block/titanium_frame",
-    "particle": "mcremix:block/titanium_clutch_on"
-  }
-}

@@ -1,0 +1,25 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    [
+      {
+        "item": "esoterra_core:exposed_copper_gearbox"
+      },
+      {
+        "item": "esoterra_core:weathered_copper_gearbox"
+      },
+      {
+        "item": "esoterra_core:oxidized_copper_gearbox"
+      }
+    ],
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:copper_gearbox"
+    }
+  ]
+}

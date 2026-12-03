@@ -1,0 +1,7 @@
+{
+  "parent": "esoterra_core:block/kiln_capped",
+  "textures": {
+    "inside": "esoterra_core:block/kiln_inside_lit",
+    "embers": "esoterra_core:block/kiln_embers"
+  }
+}

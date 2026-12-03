@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mcremix:malachite",
-    "mcremix:native_copper"
+    "esoterra_core:malachite",
+    "esoterra_core:native_copper"
   ]
 }

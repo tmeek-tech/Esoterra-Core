@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/gearbox/item",
+  "textures": {
+    "0": "esoterra_core:block/brass_casing",
+    "1": "esoterra_core:block/brass_gearbox",
+    "particle": "esoterra_core:block/brass_casing",
+    "1_0": "esoterra_core:block/brass_axis",
+    "1_1": "esoterra_core:block/brass_axis_top"
+  }
+}

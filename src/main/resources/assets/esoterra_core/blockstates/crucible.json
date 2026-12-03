@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=north,formed=false": {
+      "model": "esoterra_core:block/crucible/frame"
+    },
+    "facing=north,formed=true": {
+      "model": "esoterra_core:block/crucible/formed"
+    },
+    "facing=east,formed=false": {
+      "model": "esoterra_core:block/crucible/frame",
+      "y": 90
+    },
+    "facing=east,formed=true": {
+      "model": "esoterra_core:block/crucible/formed"
+    },
+    "facing=south,formed=false": {
+      "model": "esoterra_core:block/crucible/frame"
+    },
+    "facing=south,formed=true": {
+      "model": "esoterra_core:block/crucible/formed"
+    },
+    "facing=west,formed=false": {
+      "model": "esoterra_core:block/crucible/frame",
+      "y": 90
+    },
+    "facing=west,formed=true": {
+      "model": "esoterra_core:block/crucible/formed"
+    }
+  }
+}

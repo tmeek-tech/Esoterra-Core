@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/gearshift/item",
+  "textures": {
+    "0": "esoterra_core:block/blue_tinted_titanium_gearshift_off",
+    "1": "esoterra_core:block/blue_tinted_titanium_gearbox",
+    "particle": "esoterra_core:block/titanium_axis",
+    "1_0": "esoterra_core:block/titanium_axis",
+    "1_1": "esoterra_core:block/titanium_axis_top"
+  }
+}

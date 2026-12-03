@@ -51,7 +51,7 @@ public class WoodBlockItem extends BlockItem {
 	public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target,
 		InteractionHand hand) {
 		if (fitsChestTo(target)) {
-			((AbstractChestedHorseInvoker) target).mcremix$equipChest(player, stack);
+			((AbstractChestedHorseInvoker) target).esoterra_core$equipChest(player, stack);
 			return InteractionResult.sidedSuccess(player.level().isClientSide);
 		}
 		return super.interactLivingEntity(stack, player, target, hand);

@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 public abstract class ClientLevelMixin {
 	/** Above about y 350 over Earth the sky goes dark toward black, climbing in a rocket ({@link HighSky}). */
 	@Inject(method = "getSkyColor", at = @At("RETURN"), cancellable = true)
-	private void mcremix$darkenAloft(Vec3 pos, float partialTick, CallbackInfoReturnable<Vec3> cir) {
+	private void esoterra_core$darkenAloft(Vec3 pos, float partialTick, CallbackInfoReturnable<Vec3> cir) {
 		float dark = HighSky.darkness((ClientLevel) (Object) this, pos.y);
 		if (dark > 0)
 			cir.setReturnValue(cir.getReturnValue().scale(1 - dark));
@@ -33,14 +33,14 @@ public abstract class ClientLevelMixin {
 
 	/** ... and the stars come out, by day as by night. */
 	@Inject(method = "getStarBrightness", at = @At("RETURN"), cancellable = true)
-	private void mcremix$starsAloft(float partialTick, CallbackInfoReturnable<Float> cir) {
+	private void esoterra_core$starsAloft(float partialTick, CallbackInfoReturnable<Float> cir) {
 		float dark = HighSky.darkness((ClientLevel) (Object) this);
 		if (dark > cir.getReturnValueF())
 			cir.setReturnValue(dark);
 	}
 
 	@Inject(method = "sendBlockUpdated", at = @At("HEAD"))
-	private void mcremix$redrawVat(BlockPos pos, BlockState oldState, BlockState newState, int flags,
+	private void esoterra_core$redrawVat(BlockPos pos, BlockState oldState, BlockState newState, int flags,
 		CallbackInfo ci) {
 		VatLook.blockChanged((ClientLevel) (Object) this, pos);
 	}

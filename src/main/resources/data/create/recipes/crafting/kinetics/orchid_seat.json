@@ -3,7 +3,7 @@
   "category": "building",
   "ingredients": [
     {
-      "item": "mcremix:orchid_wool"
+      "item": "esoterra_core:orchid_wool"
     },
     {
       "tag": "minecraft:wooden_slabs"

@@ -54,7 +54,7 @@ public class CarbonElectrodeItem extends Item {
 	@Override
 	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
 		if (wear(stack) > 0)
-			tooltip.add(Component.translatable("item.mcremix.carbon_electrode.left", Math.round(100 * (1 - wear(stack))))
+			tooltip.add(Component.translatable("item.esoterra_core.carbon_electrode.left", Math.round(100 * (1 - wear(stack))))
 				.withStyle(ChatFormatting.GRAY));
 	}
 }

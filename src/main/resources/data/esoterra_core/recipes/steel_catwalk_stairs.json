@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "C  ",
+    "CC "
+  ],
+  "key": {
+    "C": {
+      "item": "esoterra_core:steel_catwalk"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:steel_catwalk_stairs",
+    "count": 2
+  }
+}

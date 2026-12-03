@@ -49,14 +49,14 @@ public class BlueprintIcon extends Item {
 			if (!first)
 				list.append(", ");
 			first = false;
-			list.append(Component.translatable("mcremix.assembly.count", entry.getValue(), entry.getKey().getName()));
+			list.append(Component.translatable("esoterra_core.assembly.count", entry.getValue(), entry.getKey().getName()));
 		}
 		return list;
 	}
 
 	@Override
 	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("mcremix.assembly.built_from", bill(blueprint()))
+		tooltip.add(Component.translatable("esoterra_core.assembly.built_from", bill(blueprint()))
 			.withStyle(ChatFormatting.GRAY));
 	}
 }

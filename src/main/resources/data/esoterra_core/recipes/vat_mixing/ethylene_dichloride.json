@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:chlorine",
+      "amount": 1000
+    },
+    {
+      "fluid": "esoterra_core:ethylene",
+      "amount": 1000
+    },
+    {
+      "fluid": "esoterra_core:ferric_chloride",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:ethylene_dichloride",
+      "amount": 1000
+    }
+  ]
+}

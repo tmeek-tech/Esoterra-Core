@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "esoterra_core:block/rotted_jungle_planks",
+    "side": "esoterra_core:block/rotted_jungle_planks",
+    "top": "esoterra_core:block/rotted_jungle_planks"
+  }
+}

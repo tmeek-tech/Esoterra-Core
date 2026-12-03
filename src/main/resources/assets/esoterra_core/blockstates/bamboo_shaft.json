@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "esoterra_core:block/bamboo_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "esoterra_core:block/bamboo_shaft"
+    },
+    "axis=z": {
+      "model": "esoterra_core:block/bamboo_shaft",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

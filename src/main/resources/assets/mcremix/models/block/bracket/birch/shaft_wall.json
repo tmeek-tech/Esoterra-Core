@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/bracket/shaft/wall",
-  "textures": {
-    "bracket": "mcremix:block/birch_bracket",
-    "plate": "mcremix:block/birch_bracket_plate",
-    "particle": "mcremix:block/birch_bracket_plate"
-  }
-}

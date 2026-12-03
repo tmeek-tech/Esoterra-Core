@@ -14,5 +14,5 @@ import net.minecraft.world.item.ItemStack;
 @Mixin(AbstractChestedHorse.class)
 public interface AbstractChestedHorseInvoker {
 	@Invoker("equipChest")
-	void mcremix$equipChest(Player player, ItemStack chest);
+	void esoterra_core$equipChest(Player player, ItemStack chest);
 }

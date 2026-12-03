@@ -68,7 +68,7 @@ public final class KineticRatings {
 		}
 
 		public String key() {
-			return "mcremix.tooltip.strength." + name().toLowerCase(Locale.ROOT);
+			return "esoterra_core.tooltip.strength." + name().toLowerCase(Locale.ROOT);
 		}
 	}
 
@@ -98,7 +98,7 @@ public final class KineticRatings {
 		}
 
 		public String key() {
-			return "mcremix.tooltip.stability." + name().toLowerCase(Locale.ROOT);
+			return "esoterra_core.tooltip.stability." + name().toLowerCase(Locale.ROOT);
 		}
 	}
 }

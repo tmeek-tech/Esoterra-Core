@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "minecraft:golden_pickaxe"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_gold",
+    "amount": 135
+  }
+}

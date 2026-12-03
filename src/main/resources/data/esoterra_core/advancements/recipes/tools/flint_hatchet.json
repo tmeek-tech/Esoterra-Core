@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_knapped_flint": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esoterra_core:knapped_flint"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "esoterra_core:crafting/flint_hatchet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_knapped_flint",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "esoterra_core:crafting/flint_hatchet"
+    ]
+  },
+  "sends_telemetry_event": false
+}

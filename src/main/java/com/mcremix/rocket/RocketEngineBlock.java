@@ -117,7 +117,7 @@ public class RocketEngineBlock extends RocketSectionBlock<RocketPartBlockEntity>
 			return super.use(state, level, pos, player, hand, hit);
 		if (held.getCount() < MEND_SHEETS && !player.getAbilities().instabuild) {
 			if (!level.isClientSide)
-				player.displayClientMessage(Component.translatable("mcremix.rocket.mend_short", MEND_SHEETS)
+				player.displayClientMessage(Component.translatable("esoterra_core.rocket.mend_short", MEND_SHEETS)
 					.withStyle(ChatFormatting.GOLD), true);
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
@@ -125,7 +125,7 @@ public class RocketEngineBlock extends RocketSectionBlock<RocketPartBlockEntity>
 			mend(server, origin(pos, state));
 			if (!player.getAbilities().instabuild)
 				held.shrink(MEND_SHEETS);
-			player.displayClientMessage(Component.translatable("mcremix.rocket.mended")
+			player.displayClientMessage(Component.translatable("esoterra_core.rocket.mended")
 				.withStyle(ChatFormatting.GREEN), true);
 		}
 		return InteractionResult.sidedSuccess(level.isClientSide);
@@ -149,7 +149,7 @@ public class RocketEngineBlock extends RocketSectionBlock<RocketPartBlockEntity>
 		TooltipFlag flag) {
 		super.appendHoverText(stack, level, tooltip, flag);
 		if (crumpled(stack))
-			tooltip.add(Component.translatable("mcremix.rocket.crumpled_item", MEND_SHEETS)
+			tooltip.add(Component.translatable("esoterra_core.rocket.crumpled_item", MEND_SHEETS)
 				.withStyle(ChatFormatting.GOLD));
 	}
 

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "esoterra_core:block/damaged_stone_anvil"
+    },
+    "facing=south": {
+      "model": "esoterra_core:block/damaged_stone_anvil",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "esoterra_core:block/damaged_stone_anvil",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "esoterra_core:block/damaged_stone_anvil",
+      "y": 270
+    }
+  }
+}

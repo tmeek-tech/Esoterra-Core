@@ -85,7 +85,7 @@ def textures():
     G.save_png(G.create_item_texture('ingot', SILICON_SHADES), G.asset('textures', 'item', 'silicon_ingot.png'))
     G.save_png(wafer_texture(4806), G.asset('textures', 'item', 'silicon_wafer.png'))
     for name in ITEMS:
-        D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+        D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
 
 # ------------------------------------------------------------------------------------------------ sodium-sulfur battery
@@ -225,26 +225,26 @@ def battery():
     item_png(tube_texture(4814, FIRED, True), 'beta_alumina_tube')
     item_png(incomplete_battery_texture(4815), 'incomplete_sodium_sulfur_battery')
     D.model(BATTERY, {'parent': 'minecraft:block/cube_column', 'textures': {
-        'side': f'mcremix:block/{BATTERY}_side', 'end': f'mcremix:block/{BATTERY}_top',
-        'particle': f'mcremix:block/{BATTERY}_side'}})
-    D.states(BATTERY, {'variants': {'': {'model': f'mcremix:block/{BATTERY}'}}})
-    D.item_model(BATTERY, {'parent': f'mcremix:block/{BATTERY}'})
+        'side': f'esoterra_core:block/{BATTERY}_side', 'end': f'esoterra_core:block/{BATTERY}_top',
+        'particle': f'esoterra_core:block/{BATTERY}_side'}})
+    D.states(BATTERY, {'variants': {'': {'model': f'esoterra_core:block/{BATTERY}'}}})
+    D.item_model(BATTERY, {'parent': f'esoterra_core:block/{BATTERY}'})
     for name in BATTERY_ITEMS:
-        D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+        D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
     # Power Grid's Battery adds what charge a broken one held to the item this drops
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', BATTERY + '.json'), G.loot_self(BATTERY))
-    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['mcremix:' + BATTERY])
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', BATTERY + '.json'), G.loot_self(BATTERY))
+    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['esoterra_core:' + BATTERY])
     # the Ponder scene: a battery two blocks high, joined into one, on a magma block
     b = {}
     G.plate(b, 5, 'plant')
     b[(2, 1, 2)] = ('minecraft:magma_block', {})
     for y in (2, 3):
-        nbt = {'id': ('string', 'mcremix:' + BATTERY), 'LastKnownPos': G.block_pos_nbt((2, y, 2))}
+        nbt = {'id': ('string', 'esoterra_core:' + BATTERY), 'LastKnownPos': G.block_pos_nbt((2, y, 2))}
         if y == 2:
             nbt.update({'Size': ('int', 1), 'Height': ('int', 2)})
         else:
             nbt['Controller'] = G.block_pos_nbt((2, 2, 2))
-        b[(2, y, 2)] = ('mcremix:' + BATTERY, {}, nbt)
+        b[(2, y, 2)] = ('esoterra_core:' + BATTERY, {}, nbt)
     G.lamp_post(b, 0, 4)
     G.save_structure(BATTERY + '/intro', (5, 4, 5), b)
 
@@ -286,20 +286,20 @@ def assembly(path, base, loops, results, sequence, transitional):
 
 def recipes():
     item = G.item
-    coke, bakelite, wax = {'tag': 'mcremix:coke'}, item('mcremix:bakelite'), {'tag': 'mcremix:waxes'}
+    coke, bakelite, wax = {'tag': 'esoterra_core:coke'}, item('esoterra_core:bakelite'), {'tag': 'esoterra_core:waxes'}
     copper_wire, iron_wire, gold_wire = ({'tag': f'forge:wires/{m}'} for m in ('copper', 'iron', 'gold'))
     iron_plate, copper_plate = {'tag': 'forge:plates/iron'}, {'tag': 'forge:plates/copper'}
     steel_plate, aluminium_plate = {'tag': 'forge:plates/steel'}, {'tag': 'forge:plates/aluminium'}
     casing, coils, wafer = item('powergrid:conductive_casing'), {'tag': 'forge:copper_coils'}, item(
-        'mcremix:silicon_wafer')
-    pvc = item('mcremix:pvc_sheet')
+        'esoterra_core:silicon_wafer')
+    pvc = item('esoterra_core:pvc_sheet')
     # tin-lead solder (0.45.0, the solder card: every soldered part), drawn into wire on the Coil Winder (gen_metals)
     solder = {'tag': 'forge:wires/solder'}
 
     # ---- wire: drawn through a die on the Coil Winder, an ingot into four, in place of sawing plates (card 5)
     for metal, wire, colour in WIRES:
         G.recipe(f'coiling/{metal}_wire', {
-            'type': 'mcremix:coiling', 'processingTime': 160, 'colour': colour,
+            'type': 'esoterra_core:coiling', 'processingTime': 160, 'colour': colour,
             'ingredients': [{'tag': f'forge:ingots/{metal}'}], 'results': [item(wire, 4)]})
         G.disabled('powergrid', f'cutting/{metal}_wire_cutting')
     # sheathed in PVC, not kelp (card 6): four wires to a sheet, and a cord's jacket
@@ -329,11 +329,11 @@ def recipes():
     shapeless('resistor', [coke, bakelite, copper_wire, copper_wire, solder], 'powergrid:resistor', 4)
     shaped('potentiometer', ['B', 'N', 'K'], {'B': bakelite, 'N': {'tag': 'forge:nuggets/copper'}, 'K': coke},
            'powergrid:potentiometer')
-    shapeless('varistor', [item('mcremix:zinc_oxide'), copper_wire, copper_wire], 'powergrid:varistor')
-    G.firing('zinc_oxide', {'tag': 'forge:nuggets/zinc'}, 'mcremix:zinc_oxide', 'searing', 100)
+    shapeless('varistor', [item('esoterra_core:zinc_oxide'), copper_wire, copper_wire], 'powergrid:varistor')
+    G.firing('zinc_oxide', {'tag': 'forge:nuggets/zinc'}, 'esoterra_core:zinc_oxide', 'searing', 100)
     # capacitors: aluminium foil rolled up in waxed paper on the Coil Winder (card 7); honeycomb's beeswax works too
     G.recipe('coiling/capacitor', {
-        'type': 'mcremix:coiling', 'processingTime': 320, 'colour': '#d4d9de',
+        'type': 'esoterra_core:coiling', 'processingTime': 320, 'colour': '#d4d9de',
         'ingredients': [aluminium_plate] * 2 + [item('minecraft:paper')] * 2 + [wax],
         'results': [item('powergrid:capacitor', 4)]})
     G.disabled('powergrid', 'crafting/capacitor')
@@ -343,7 +343,7 @@ def recipes():
     assembly('battery', casing, 3, [('powergrid:battery', 100), ('powergrid:conductive_casing', 5),
                                     ('create:copper_sheet', 2), ('powergrid:zinc_sheet', 2)],
              [deploy(battery, copper_plate), deploy(battery, {'tag': 'forge:plates/zinc'}),
-              step('filling', battery, {'fluid': 'mcremix:salt_water', 'amount': 250})], battery)
+              step('filling', battery, {'fluid': 'esoterra_core:salt_water', 'amount': 250})], battery)
     G.disabled('powergrid', 'mixing/acid')
 
     # ---- the sodium-sulfur battery (Taran's ask with card 4): beta-alumina tubes, alumina pressed with soda ash and
@@ -351,21 +351,21 @@ def recipes():
     # spouted into it and molten sulfur round it, and the press seals it, a cell to a loop
     G.recipe('compacting/unfired_beta_alumina_tube', {
         'type': 'create:compacting',
-        'ingredients': [item('mcremix:alumina'), item('mcremix:alumina'), item('mcremix:soda_ash')],
-        'results': [item('mcremix:unfired_beta_alumina_tube')]})
-    G.firing('beta_alumina_tube', item('mcremix:unfired_beta_alumina_tube'), 'mcremix:beta_alumina_tube', 'blazing',
+        'ingredients': [item('esoterra_core:alumina'), item('esoterra_core:alumina'), item('esoterra_core:soda_ash')],
+        'results': [item('esoterra_core:unfired_beta_alumina_tube')]})
+    G.firing('beta_alumina_tube', item('esoterra_core:unfired_beta_alumina_tube'), 'esoterra_core:beta_alumina_tube', 'blazing',
              400)
-    cell = item('mcremix:incomplete_sodium_sulfur_battery')
+    cell = item('esoterra_core:incomplete_sodium_sulfur_battery')
     G.recipe('sequenced_assembly/sodium_sulfur_battery', {
-        'type': 'create:sequenced_assembly', 'ingredient': item('mcremix:steel_casing'), 'loops': 2,
-        'results': [item('mcremix:sodium_sulfur_battery')], 'transitionalItem': cell,
-        'sequence': [deploy(cell, item('mcremix:beta_alumina_tube')),
-                     step('filling', cell, {'fluid': 'mcremix:molten_sodium', 'amount': 100}),
-                     step('filling', cell, {'fluid': 'mcremix:molten_sulfur', 'amount': 250}),
+        'type': 'create:sequenced_assembly', 'ingredient': item('esoterra_core:steel_casing'), 'loops': 2,
+        'results': [item('esoterra_core:sodium_sulfur_battery')], 'transitionalItem': cell,
+        'sequence': [deploy(cell, item('esoterra_core:beta_alumina_tube')),
+                     step('filling', cell, {'fluid': 'esoterra_core:molten_sodium', 'amount': 100}),
+                     step('filling', cell, {'fluid': 'esoterra_core:molten_sulfur', 'amount': 250}),
                      step('pressing', cell)]})
     # sulfur melts at 115 °C, so the crucible melts it back into what settles out of it
-    G.recipe('melting/sulfur', {'type': 'mcremix:melting', 'ingredient': item('mcremix:sulfur'),
-                                'result': {'fluid': 'mcremix:molten_sulfur', 'amount': 100}})
+    G.recipe('melting/sulfur', {'type': 'esoterra_core:melting', 'ingredient': item('esoterra_core:sulfur'),
+                                'result': {'fluid': 'esoterra_core:molten_sulfur', 'amount': 100}})
 
     # ---- boards: copper pressed onto the Bakelite blank, then printed with a wax resist through the schematic,
     # where Power Grid had dough. (A spout would lose the board's design: Power Grid carries it only through deployers
@@ -395,36 +395,36 @@ def recipes():
     # quartz and coke bound with pitch by a press, as a rutile briquette is
     G.recipe('compacting/quartz_briquette', {
         'type': 'create:compacting',
-        'ingredients': [{'tag': 'forge:gems/quartz'}, coke, {'fluid': 'mcremix:pitch', 'amount': 50}],
-        'results': [item('mcremix:quartz_briquette')]})
+        'ingredients': [{'tag': 'forge:gems/quartz'}, coke, {'fluid': 'esoterra_core:pitch', 'amount': 50}],
+        'results': [item('esoterra_core:quartz_briquette')]})
     # the arc takes the quartz's oxygen off with the coke: crude silicon, with iron still in it
-    G.recipe('arc_furnace/crude_silicon', {'type': 'mcremix:arc_furnace', 'energy': 32000,
-                                           'ingredients': [item('mcremix:quartz_briquette')],
-                                           'results': [item('mcremix:crude_silicon')]})
+    G.recipe('arc_furnace/crude_silicon', {'type': 'esoterra_core:arc_furnace', 'energy': 32000,
+                                           'ingredients': [item('esoterra_core:quartz_briquette')],
+                                           'results': [item('esoterra_core:crude_silicon')]})
     # hydrogen chloride run over it, Hot, in a Steel Furnace or a hot tube: Si + 3 HCl -> SiHCl3 + H2, the iron going
     # with it as ferric chloride; a crude silicon wears away for each batch
     G.recipe('steel_furnace/crude_trichlorosilane', {
-        'type': 'mcremix:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 300,
-        'ingredients': [item('mcremix:crude_silicon'), {'fluid': 'mcremix:hydrogen_chloride', 'amount': 300}],
-        'results': [{'fluid': 'mcremix:crude_trichlorosilane', 'amount': 100}, {'fluid': 'mcremix:hydrogen', 'amount': 100}]})
+        'type': 'esoterra_core:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 300,
+        'ingredients': [item('esoterra_core:crude_silicon'), {'fluid': 'esoterra_core:hydrogen_chloride', 'amount': 300}],
+        'results': [{'fluid': 'esoterra_core:crude_trichlorosilane', 'amount': 100}, {'fluid': 'esoterra_core:hydrogen', 'amount': 100}]})
     # distilled: trichlorosilane boils at 32 degrees, and the iron stays in the flask as ferric chloride
     G.recipe('distilling/crude_trichlorosilane', {
-        'type': 'mcremix:distilling', 'heat': 'warm', 'processingTime': 600,
-        'ingredients': [{'fluid': 'mcremix:crude_trichlorosilane', 'amount': 1000}],
-        'results': [{'fluid': 'mcremix:trichlorosilane', 'amount': 950}, {'fluid': 'mcremix:ferric_chloride', 'amount': 50}],
+        'type': 'esoterra_core:distilling', 'heat': 'warm', 'processingTime': 600,
+        'ingredients': [{'fluid': 'esoterra_core:crude_trichlorosilane', 'amount': 1000}],
+        'results': [{'fluid': 'esoterra_core:trichlorosilane', 'amount': 950}, {'fluid': 'esoterra_core:ferric_chloride', 'amount': 50}],
         'boiling_points': [32, 316], 'close': [False]})
     # the Siemens process: with hydrogen at Blazing it lays down pure silicon and gives back its hydrogen chloride,
     # SiHCl3 + H2 -> Si + 3 HCl, so the hydrogen chloride and hydrogen go round and round
     G.recipe('steel_furnace/polysilicon', {
-        'type': 'mcremix:steel_furnace', 'heat': 'blazing', 'processingTime': 200,
-        'ingredients': [{'fluid': 'mcremix:trichlorosilane', 'amount': 100}, {'fluid': 'mcremix:hydrogen', 'amount': 100}],
-        'results': [item('mcremix:polysilicon'), {'fluid': 'mcremix:hydrogen_chloride', 'amount': 300}]})
+        'type': 'esoterra_core:steel_furnace', 'heat': 'blazing', 'processingTime': 200,
+        'ingredients': [{'fluid': 'esoterra_core:trichlorosilane', 'amount': 100}, {'fluid': 'esoterra_core:hydrogen', 'amount': 100}],
+        'results': [item('esoterra_core:polysilicon'), {'fluid': 'esoterra_core:hydrogen_chloride', 'amount': 300}]})
     # melted in the Arc Furnace's cold hearth into a bar, which a saw slices into wafers
-    G.recipe('arc_furnace/silicon_ingot', {'type': 'mcremix:arc_furnace', 'energy': 16000,
-                                           'ingredients': [item('mcremix:polysilicon')],
-                                           'results': [item('mcremix:silicon_ingot')]})
-    G.recipe('cutting/silicon_wafer', {'type': 'create:cutting', 'ingredients': [item('mcremix:silicon_ingot')],
-                                       'processingTime': 100, 'results': [item('mcremix:silicon_wafer', 8)]})
+    G.recipe('arc_furnace/silicon_ingot', {'type': 'esoterra_core:arc_furnace', 'energy': 16000,
+                                           'ingredients': [item('esoterra_core:polysilicon')],
+                                           'results': [item('esoterra_core:silicon_ingot')]})
+    G.recipe('cutting/silicon_wafer', {'type': 'create:cutting', 'ingredients': [item('esoterra_core:silicon_ingot')],
+                                       'processingTime': 100, 'results': [item('esoterra_core:silicon_wafer', 8)]})
 
     # ---- what is made on a wafer: a diode and a static induction transistor are a die between their contacts, a BJT
     # a die in a metal can with gold bond wire; a chip a die with gold bond wires and copper leads in a polyethylene
@@ -437,20 +437,20 @@ def recipes():
         # an NPN die gets its wafer first, a PNP its gold, as Power Grid has them; the die is soldered into the can
         parts = [deploy(can, wafer), deploy(can, solder), deploy(can, gold_wire)]
         assembly(name, iron_plate, 1, [(f'powergrid:{name}', 100), (f'powergrid:{other}', 10),
-                                       ('create:iron_sheet', 3), ('mcremix:silicon_wafer', 3)],
+                                       ('create:iron_sheet', 3), ('esoterra_core:silicon_wafer', 3)],
                  (parts if name == 'bjt_npn' else parts[::-1]) + [step('pressing', can)], can)
     panel = item('powergrid:incomplete_solar_panel')
     assembly('solar_panel', item('minecraft:glass_pane'), 1,
-             [('powergrid:solar_panel', 100), ('mcremix:silicon_wafer', 3), ('mcremix:aluminium_sheet', 3),
-              ('mcremix:polyethylene_pellets', 3)],
-             [deploy(panel, item('mcremix:polyethylene_pellets')), deploy(panel, wafer), step('cutting', panel),
+             [('powergrid:solar_panel', 100), ('esoterra_core:silicon_wafer', 3), ('esoterra_core:aluminium_sheet', 3),
+              ('esoterra_core:polyethylene_pellets', 3)],
+             [deploy(panel, item('esoterra_core:polyethylene_pellets')), deploy(panel, wafer), step('cutting', panel),
               deploy(panel, copper_wire), step('pressing', panel), deploy(panel, aluminium_plate)], panel)
 
     # ---- the cathode ray tube's screen: zinc oxide and quartz fired together into willemite, 2 ZnO + SiO2
     G.recipe('mixing/phosphor', {
         'type': 'create:mixing', 'heatRequirement': 'superheated',
-        'ingredients': [item('mcremix:zinc_oxide'), item('mcremix:zinc_oxide'), {'tag': 'forge:gems/quartz'}],
-        'results': [item('mcremix:phosphor', 2)]})
+        'ingredients': [item('esoterra_core:zinc_oxide'), item('esoterra_core:zinc_oxide'), {'tag': 'forge:gems/quartz'}],
+        'results': [item('esoterra_core:phosphor', 2)]})
 
 
 # ------------------------------------------------------------------------------------------------ text
@@ -479,24 +479,24 @@ def lang():
             'What Power Grid\'s _diodes_, _transistors_, _integrated circuits_ and _solar panels_ are made on.'),
     }
     for name in ITEMS:
-        key = 'item.mcremix.' + name
+        key = 'item.esoterra_core.' + name
         text[key] = G.title_case(name)
         text[key + '.tooltip.summary'] = tips[name]
     text.update({
-        'block.mcremix.sodium_sulfur_battery': 'Sodium-Sulfur Battery',
-        'block.mcremix.sodium_sulfur_battery.tooltip.summary': (
+        'block.esoterra_core.sodium_sulfur_battery': 'Sodium-Sulfur Battery',
+        'block.esoterra_core.sodium_sulfur_battery.tooltip.summary': (
             'Power Grid\'s _Battery_ four times over, and it comes _full_: the sodium is the charge. It works only '
             '_hot_, with _Warm_ heat or hotter under every block of its bottom. Cold, it keeps its charge but gives '
             'and takes none.'),
-        'item.mcremix.unfired_beta_alumina_tube': 'Unfired Beta-Alumina Tube',
-        'item.mcremix.unfired_beta_alumina_tube.tooltip.summary': (
+        'item.esoterra_core.unfired_beta_alumina_tube': 'Unfired Beta-Alumina Tube',
+        'item.esoterra_core.unfired_beta_alumina_tube.tooltip.summary': (
             '_Alumina_ pressed with _soda ash_. Fired at _Blazing_ heat, it becomes a _Beta-Alumina Tube_.'),
-        'item.mcremix.beta_alumina_tube': 'Beta-Alumina Tube',
-        'item.mcremix.beta_alumina_tube.tooltip.summary': (
+        'item.esoterra_core.beta_alumina_tube': 'Beta-Alumina Tube',
+        'item.esoterra_core.beta_alumina_tube.tooltip.summary': (
             'A ceramic that lets _sodium_ through, hot, and nothing else: the heart of a _Sodium-Sulfur Battery_.'),
-        'item.mcremix.incomplete_sodium_sulfur_battery': 'Incomplete Sodium-Sulfur Battery',
-        'mcremix.goggles.sodium_sulfur_battery.charge': 'Charge: %s of %s Wh',
-        'mcremix.goggles.sodium_sulfur_battery.hot': 'Hot: working',
-        'mcremix.goggles.sodium_sulfur_battery.cold': 'Cold: needs %s heat or hotter under every block of its bottom',
+        'item.esoterra_core.incomplete_sodium_sulfur_battery': 'Incomplete Sodium-Sulfur Battery',
+        'esoterra_core.goggles.sodium_sulfur_battery.charge': 'Charge: %s of %s Wh',
+        'esoterra_core.goggles.sodium_sulfur_battery.hot': 'Hot: working',
+        'esoterra_core.goggles.sodium_sulfur_battery.cold': 'Cold: needs %s heat or hotter under every block of its bottom',
     })
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

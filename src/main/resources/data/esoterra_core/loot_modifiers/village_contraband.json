@@ -1,0 +1,6 @@
+{
+  "type": "esoterra_core:remove_items",
+  "conditions": [],
+  "table_prefix": "minecraft:chests/village/",
+  "items": "esoterra_core:village_contraband"
+}

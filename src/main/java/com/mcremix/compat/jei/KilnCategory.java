@@ -50,7 +50,7 @@ public class KilnCategory extends AbstractRecipeCategory<KilnCategory.Display> {
 	}
 
 	public KilnCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.kiln"), gui.createDrawableItemStack(new ItemStack(ModBlocks.KILN.get())),
+		super(TYPE, Component.translatable("esoterra_core.jei.kiln"), gui.createDrawableItemStack(new ItemStack(ModBlocks.KILN.get())),
 			Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -62,7 +62,7 @@ public class KilnCategory extends AbstractRecipeCategory<KilnCategory.Display> {
 			Page.output(builder, i++, recipe.outputs(), 1).addItemStack(recipe.result());
 		if (!recipe.byproduct().isEmpty())
 			Page.fluid(Page.output(builder, i, recipe.outputs(), 1), recipe.byproduct())
-				.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("mcremix.jei.byproduct")));
+				.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("esoterra_core.jei.byproduct")));
 	}
 
 	@Override
@@ -77,9 +77,9 @@ public class KilnCategory extends AbstractRecipeCategory<KilnCategory.Display> {
 		Component heat = JeiText.heatAndTime(recipe.heat(), recipe.ticks());
 		Component bonus = null;
 		if (recipe.bonusHeat() != null) {
-			bonus = Component.translatable("mcremix.jei.bonus", JeiText.heat(recipe.bonusHeat()));
+			bonus = Component.translatable("esoterra_core.jei.bonus", JeiText.heat(recipe.bonusHeat()));
 			if (!Page.fits(heat, bonus, false))
-				bonus = Component.translatable("mcremix.jei.bonus.short", JeiText.heat(recipe.bonusHeat()));
+				bonus = Component.translatable("esoterra_core.jei.bonus.short", JeiText.heat(recipe.bonusHeat()));
 		}
 		Page.bar(graphics, false, heat, bonus, false);
 	}
@@ -88,8 +88,8 @@ public class KilnCategory extends AbstractRecipeCategory<KilnCategory.Display> {
 	public void getTooltip(ITooltipBuilder tooltip, Display recipe, IRecipeSlotsView slots, double mouseX, double mouseY) {
 		if (!Page.overBar(mouseX, mouseY))
 			return;
-		tooltip.add(Component.translatable("mcremix.jei.hotter_is_faster"));
+		tooltip.add(Component.translatable("esoterra_core.jei.hotter_is_faster"));
 		if (recipe.bonusHeat() != null)
-			tooltip.add(Component.translatable("mcremix.jei.bonus.note", recipe.bonusHeat().displayName()));
+			tooltip.add(Component.translatable("esoterra_core.jei.bonus.note", recipe.bonusHeat().displayName()));
 	}
 }

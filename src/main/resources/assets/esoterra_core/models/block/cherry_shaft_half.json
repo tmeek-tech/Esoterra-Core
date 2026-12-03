@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/shaft_half",
+  "textures": {
+    "0": "esoterra_core:block/cherry_axis",
+    "1": "esoterra_core:block/cherry_axis_top",
+    "particle": "esoterra_core:block/cherry_axis"
+  }
+}

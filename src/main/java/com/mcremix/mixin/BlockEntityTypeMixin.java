@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 @Mixin(BlockEntityType.class)
 public abstract class BlockEntityTypeMixin {
 	@Inject(method = "isValid", at = @At("HEAD"), cancellable = true)
-	private void mcremix$newColours(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+	private void esoterra_core$newColours(BlockState state, CallbackInfoReturnable<Boolean> cir) {
 		Object self = this;
 		if (self == BlockEntityType.BED && state.getBlock() instanceof BedBlock bed && NewColour.isNew(bed.getColor())
 			|| self == BlockEntityType.BANNER && state.getBlock() instanceof AbstractBannerBlock banner

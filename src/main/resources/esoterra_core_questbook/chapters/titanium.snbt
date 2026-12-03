@@ -1,0 +1,332 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "titanium"
+	group: ""
+	icon: "esoterra_core:titanium_ingot"
+	id: "0AD91464536080CC"
+	images: [ ]
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"2E6B9007F1BBDE0A"
+			]
+			description: [
+				"Titanium has to be dug for, and deep. Ilmenite lies in stacked black seams low in the Basalt Galleries, from y -689 down, and nothing gives a seam away: search the halls' walls, or dig, and mind the lava's tide. (No Galleries? Then it's the deepslate, y -60 to -16.)"
+				""
+				"Crush it into black sand. Unlikely as it looks, that's where titanium starts."
+			]
+			id: "374660BCC5E1AEFA"
+			rewards: [ ]
+			subtitle: "Crushed ilmenite"
+			tasks: [
+				{
+					id: "436F44C28096F4BD"
+					item: "esoterra_core:black_sand"
+					type: "item"
+				}
+			]
+			title: "Black Sand"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"374660BCC5E1AEFA"
+			]
+			description: [
+				"Power Grid's electromagnet pulls the iron out of black sand as nuggets. What's left is rutile, titanium's ore."
+			]
+			id: "743B693E5D5E50DB"
+			rewards: [ ]
+			subtitle: "What the magnet leaves"
+			tasks: [
+				{
+					id: "65C68004DB759921"
+					item: "esoterra_core:rutile"
+					type: "item"
+				}
+			]
+			title: "Rutile"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"743B693E5D5E50DB"
+				"670869AA09CABEE6"
+			]
+			description: [
+				"A press binds rutile and coke into briquettes. When chlorine meets them, the coke's carbon steals the rutile's oxygen."
+			]
+			id: "7A3890CA9363650C"
+			rewards: [ ]
+			subtitle: "Rutile and carbon, pressed"
+			tasks: [
+				{
+					id: "0901671B3BAE4E63"
+					item: "esoterra_core:rutile_briquette"
+					type: "item"
+				}
+			]
+			title: "Rutile Briquettes"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"41213510650AA21C"
+				"5CF0F2FE999D2187"
+			]
+			description: [
+				"Salt water in a heated basin with no mixer or press over it boils down to salt."
+				""
+				"&7JEI: the Boiling tab.&r"
+			]
+			id: "60A2C5B8A5DFDBF4"
+			rewards: [ ]
+			subtitle: "Boiled out of the sea"
+			tasks: [
+				{
+					id: "33DB06B45D29815C"
+					item: "esoterra_core:salt"
+					type: "item"
+				}
+			]
+			title: "Salt"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"60A2C5B8A5DFDBF4"
+				"6E7BF491CDFA83F6"
+				"6BD37C7E20889D52"
+			]
+			description: [
+				"A crucible over &6Hot&r heat melts salt, and an Electrolyser splits the molten salt into molten sodium and chlorine."
+				""
+				"Keep sodium away from water. It goes off with a bang and a burst of fire."
+			]
+			id: "0F1BA0A8623F6A0C"
+			rewards: [ ]
+			subtitle: "Split from molten salt"
+			tasks: [
+				{
+					id: "3E3573DBD980BC6E"
+					item: "esoterra_core:molten_sodium_bucket"
+					type: "item"
+				}
+			]
+			title: "Molten Sodium"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"7A3890CA9363650C"
+				"0F1BA0A8623F6A0C"
+				"5AF40633E36AE46C"
+			]
+			description: [
+				"Chlorine run over a briquette in a &bBlazing&r Steel Furnace comes off as titanium tetrachloride, a gas that fumes into white smoke and acid mist if it gets loose. Stir it in a vat with molten sodium for titanium sponge and salt, and the salt goes round again."
+				""
+				"Sodium makes this the Hunter process, from 1910. Most titanium is made with magnesium now."
+			]
+			id: "21B67815CE8A2BA9"
+			rewards: [ ]
+			subtitle: "Chlorine, then sodium"
+			tasks: [
+				{
+					id: "716B79C45ED980F3"
+					item: "esoterra_core:titanium_sponge"
+					type: "item"
+				}
+			]
+			title: "Titanium Sponge"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"4B4A1C9CC8E643DD"
+				"2E6B9007F1BBDE0A"
+			]
+			description: [
+				"The Arc Furnace is a Power Grid multiblock, built a block at a time, with three Carbon Electrodes hanging from its gantry. It melts nothing until enough power runs through it, and run dry it overheats fast, so pipe water into its jacket."
+				""
+				"Paul Héroult, of aluminium fame, built the first arc furnace for steel in 1900."
+				""
+				"&7Ponder: the Arc Furnace. JEI: the Arc Furnace tab.&r"
+			]
+			id: "488876A9C1DE16B0"
+			rewards: [ ]
+			subtitle: "An arc over a cooled hearth"
+			tasks: [
+				{
+					icon: "esoterra_core:arc_furnace"
+					id: "2EE4A59255E1351A"
+					observe_type: 1
+					timer: 10L
+					title: "Build an Arc Furnace"
+					to_observe: "#esoterra_core:arc_furnace"
+					type: "observation"
+				}
+			]
+			title: "The Arc Furnace"
+			x: 5.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"21B67815CE8A2BA9"
+				"488876A9C1DE16B0"
+			]
+			description: [
+				"The arc melts titanium sponge into ingots. Load it by hand, funnel or arm, and park a depot, belt or chest under its spout to catch the pour."
+				""
+				"The SR-71 Blackbird spy plane was built of titanium bought, very quietly, from the Soviet Union."
+			]
+			id: "26629077D11A6817"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Sponge, melted down"
+			tasks: [
+				{
+					id: "0D0229BDE491990C"
+					item: "esoterra_core:titanium_ingot"
+					type: "item"
+				}
+			]
+			title: "Titanium"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"488876A9C1DE16B0"
+			]
+			description: [
+				"A press binds quartz and coke with pitch into a briquette, and in the arc the coke takes the quartz's oxygen. What's left is silicon, 98% pure, which is far too dirty for a chip."
+			]
+			id: "65D6C6A5BB5AE16F"
+			rewards: [ ]
+			subtitle: "Quartz, robbed of its oxygen"
+			tasks: [
+				{
+					id: "4DE72F419B595B54"
+					item: "esoterra_core:crude_silicon"
+					type: "item"
+				}
+			]
+			title: "Crude Silicon"
+			x: 7.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"65D6C6A5BB5AE16F"
+				"11220AE969A46307"
+				"5AF40633E36AE46C"
+			]
+			description: [
+				"Crude silicon in a &6Hot&r Steel Furnace turns hydrogen chloride into crude trichlorosilane, a liquid that boils just under blood heat. Distil the iron out of it."
+				""
+				"Run it with hydrogen through a &bBlazing&r Steel Furnace and pure silicon settles in the tray, giving the hydrogen chloride back for another round. Chip-grade silicon is 99.9999999% pure: nine nines."
+			]
+			id: "1E38AFF2BE8C3C7D"
+			rewards: [ ]
+			subtitle: "As pure as anything gets"
+			tasks: [
+				{
+					id: "68499797164A971F"
+					item: "esoterra_core:polysilicon"
+					type: "item"
+				}
+			]
+			title: "Polysilicon"
+			x: 8.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"1E38AFF2BE8C3C7D"
+			]
+			description: [
+				"Melt polysilicon into an ingot in the Arc Furnace and saw it into wafers. Power Grid's diodes, transistors, chips and solar panels are all built on them."
+				""
+				"Real ingots are pulled from the melt as one crystal, a trick Jan Czochralski found in 1916 by dipping his pen in molten tin instead of ink."
+			]
+			id: "4DB31E8809C122B4"
+			rewards: [ ]
+			subtitle: "What chips are made on"
+			tasks: [
+				{
+					id: "72CC645EA3FC4DC0"
+					item: "esoterra_core:silicon_wafer"
+					type: "item"
+				}
+			]
+			title: "Silicon Wafers"
+			x: 10.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"26629077D11A6817"
+				"4B6E4A6F9B50CD48"
+			]
+			description: [
+				"Titanium supports spin to 2,048 RPM, four times steel, with no drag, any load and no weathering. Its casing takes a bushing, like aluminium's."
+				""
+				"The catch: they need twice aluminium's cooling at the same speed, and past 1,000 °C they burn, flaring white and setting fire across the gap, then crumble to powder. Fast titanium needs water coolers, on cold water or coolant for the top speeds."
+				""
+				"Heat leaves temper colours, gold, purple and blue, that stay until acid strips them."
+				""
+				"&7Ponder: titanium casing.&r"
+			]
+			id: "36F8B6611C6A4123"
+			rewards: [ ]
+			subtitle: "2,048 RPM, if you can cool it"
+			tasks: [
+				{
+					id: "016BB4F57DBCCEEA"
+					item: "esoterra_core:titanium_casing"
+					type: "item"
+				}
+			]
+			title: "Rock-solid"
+			x: 8.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"36F8B6611C6A4123"
+			]
+			description: [
+				"In titanium the Pressurizer spins to 2,048 RPM, so its jobs run up to four times as fast. It heats and burns like any titanium machine, though, so past about 128 RPM it wants a water cooler."
+			]
+			id: "5FE6C35DB5660149"
+			optional: true
+			rewards: [ ]
+			subtitle: "Four times the pace"
+			tasks: [
+				{
+					id: "0242848E2F6DDB43"
+					item: "esoterra_core:titanium_pressurizer"
+					type: "item"
+				}
+			]
+			title: "The Titanium Pressurizer"
+			x: 8.75d
+			y: 1.75d
+		}
+	]
+	subtitle: [
+		"The top tier, if you can keep it cool"
+	]
+	title: "Titanium"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "sage_dye",
+  "ingredients": [
+    {
+      "item": "esoterra_core:forest_green_dye"
+    },
+    {
+      "item": "minecraft:white_dye"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:sage_dye",
+    "count": 2
+  }
+}

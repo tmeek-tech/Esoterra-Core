@@ -1,0 +1,20 @@
+{
+  "type": "esoterra_core:airing",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:indigo_melt",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:indigo_dye",
+      "count": 8
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 250
+    }
+  ]
+}

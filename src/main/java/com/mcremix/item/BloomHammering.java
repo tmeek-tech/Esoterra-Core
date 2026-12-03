@@ -27,7 +27,7 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Right-clicking an anvil with an iron bloom strikes it. Four strikes beat out an ingot and some slag. Any block in
- * {@code #mcremix:bloom_anvils} works: iron anvils rarely wear, stone anvils crack often and crumble after their third
+ * {@code #esoterra_core:bloom_anvils} works: iron anvils rarely wear, stone anvils crack often and crumble after their third
  * crack.
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID)

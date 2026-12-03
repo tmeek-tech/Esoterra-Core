@@ -62,7 +62,7 @@
           "item": "powergrid:incomplete_battery"
         },
         {
-          "fluid": "mcremix:salt_water",
+          "fluid": "esoterra_core:salt_water",
           "amount": 250
         }
       ],

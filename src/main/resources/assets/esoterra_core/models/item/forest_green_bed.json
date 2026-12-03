@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/template_bed",
+  "textures": {
+    "particle": "esoterra_core:block/forest_green_wool"
+  }
+}

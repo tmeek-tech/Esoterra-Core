@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/bracket/cog/ground",
-  "textures": {
-    "bracket": "mcremix:block/exposed_iron_bracket",
-    "plate": "mcremix:block/exposed_iron_bracket_plate",
-    "particle": "mcremix:block/exposed_iron_bracket_plate"
-  }
-}

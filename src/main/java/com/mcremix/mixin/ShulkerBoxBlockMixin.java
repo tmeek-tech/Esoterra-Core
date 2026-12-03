@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.ShulkerBoxBlock;
 @Mixin(ShulkerBoxBlock.class)
 public abstract class ShulkerBoxBlockMixin {
 	@Inject(method = "getBlockByColor", at = @At("HEAD"), cancellable = true)
-	private static void mcremix$newColours(DyeColor colour, CallbackInfoReturnable<Block> cir) {
+	private static void esoterra_core$newColours(DyeColor colour, CallbackInfoReturnable<Block> cir) {
 		NewColour c = colour == null ? null : NewColour.of(colour);
 		if (c != null) {
 			var box = ColourBlocks.of(c).shulkerBox;

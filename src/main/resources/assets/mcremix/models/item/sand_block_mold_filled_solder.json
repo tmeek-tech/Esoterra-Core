@@ -1,6 +1,0 @@
-{
-  "parent": "mcremix:item/sand_block_mold_filled",
-  "textures": {
-    "metal": "mcremix:block/molten_solder_still"
-  }
-}

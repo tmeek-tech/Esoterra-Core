@@ -1,20 +1,20 @@
 {
   "replace": false,
   "values": [
-    "mcremix:copper_mechanical_saw",
-    "mcremix:iron_mechanical_saw",
-    "mcremix:steel_mechanical_saw",
-    "mcremix:aluminium_mechanical_saw",
-    "mcremix:titanium_mechanical_saw",
-    "mcremix:copper_mechanical_drill",
-    "mcremix:iron_mechanical_drill",
-    "mcremix:steel_mechanical_drill",
-    "mcremix:aluminium_mechanical_drill",
-    "mcremix:titanium_mechanical_drill",
-    "mcremix:copper_deployer",
-    "mcremix:iron_deployer",
-    "mcremix:steel_deployer",
-    "mcremix:aluminium_deployer",
-    "mcremix:titanium_deployer"
+    "esoterra_core:copper_mechanical_saw",
+    "esoterra_core:iron_mechanical_saw",
+    "esoterra_core:steel_mechanical_saw",
+    "esoterra_core:aluminium_mechanical_saw",
+    "esoterra_core:titanium_mechanical_saw",
+    "esoterra_core:copper_mechanical_drill",
+    "esoterra_core:iron_mechanical_drill",
+    "esoterra_core:steel_mechanical_drill",
+    "esoterra_core:aluminium_mechanical_drill",
+    "esoterra_core:titanium_mechanical_drill",
+    "esoterra_core:copper_deployer",
+    "esoterra_core:iron_deployer",
+    "esoterra_core:steel_deployer",
+    "esoterra_core:aluminium_deployer",
+    "esoterra_core:titanium_deployer"
   ]
 }

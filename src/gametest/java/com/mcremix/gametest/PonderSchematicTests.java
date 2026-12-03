@@ -33,7 +33,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The Ponder scenes' schematics (assets/mcremix/ponder), read as the game reads them. A block that no longer exists, or
+ * The Ponder scenes' schematics (assets/esoterra_core/ponder), read as the game reads them. A block that no longer exists, or
  * a property its block doesn't have, loads silently as air or as the block's default, so a scene would show a gap or
  * the wrong block without a word; these check every schematic's palette against the game's registries instead. Ponder
  * itself runs only on the client: the scenes are checked there by the dev-only PonderAudit (client/PonderAudit.java).

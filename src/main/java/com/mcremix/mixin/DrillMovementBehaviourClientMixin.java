@@ -24,7 +24,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 public abstract class DrillMovementBehaviourClientMixin {
 
 	@Inject(method = "renderInContraption", at = @At("HEAD"), cancellable = true)
-	private void mcremix$fittedHead(MovementContext context, VirtualRenderWorld renderWorld,
+	private void esoterra_core$fittedHead(MovementContext context, VirtualRenderWorld renderWorld,
 		ContraptionMatrices matrices, MultiBufferSource buffer, CallbackInfo ci) {
 		if (((Object) this).getClass() != DrillMovementBehaviour.class)
 			return;
@@ -35,7 +35,7 @@ public abstract class DrillMovementBehaviourClientMixin {
 	}
 
 	@Inject(method = "createVisual", at = @At("HEAD"), cancellable = true)
-	private void mcremix$fittedVisual(VisualizationContext visualizationContext, VirtualRenderWorld simulationWorld,
+	private void esoterra_core$fittedVisual(VisualizationContext visualizationContext, VirtualRenderWorld simulationWorld,
 		MovementContext movementContext, CallbackInfoReturnable<ActorVisual> cir) {
 		if (((Object) this).getClass() == DrillMovementBehaviour.class)
 			cir.setReturnValue(new TieredDrillVisual.Actor(visualizationContext, simulationWorld, movementContext,

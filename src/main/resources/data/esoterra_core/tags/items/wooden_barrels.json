@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:barrel",
+    "esoterra_core:oak_barrel",
+    "esoterra_core:birch_barrel",
+    "esoterra_core:jungle_barrel",
+    "esoterra_core:acacia_barrel",
+    "esoterra_core:dark_oak_barrel",
+    "esoterra_core:mangrove_barrel",
+    "esoterra_core:cherry_barrel",
+    "esoterra_core:bamboo_barrel",
+    "esoterra_core:crimson_barrel",
+    "esoterra_core:warped_barrel"
+  ]
+}

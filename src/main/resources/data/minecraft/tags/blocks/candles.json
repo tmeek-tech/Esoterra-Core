@@ -1,21 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:plum_candle",
-    "mcremix:lilac_candle",
-    "mcremix:indigo_candle",
-    "mcremix:periwinkle_candle",
-    "mcremix:malachite_green_candle",
-    "mcremix:mint_candle",
-    "mcremix:maroon_candle",
-    "mcremix:orchid_candle",
-    "mcremix:ochre_candle",
-    "mcremix:tan_candle",
-    "mcremix:sienna_candle",
-    "mcremix:coral_candle",
-    "mcremix:teal_candle",
-    "mcremix:aqua_candle",
-    "mcremix:forest_green_candle",
-    "mcremix:sage_candle"
+    "esoterra_core:plum_candle",
+    "esoterra_core:lilac_candle",
+    "esoterra_core:indigo_candle",
+    "esoterra_core:periwinkle_candle",
+    "esoterra_core:malachite_green_candle",
+    "esoterra_core:mint_candle",
+    "esoterra_core:maroon_candle",
+    "esoterra_core:orchid_candle",
+    "esoterra_core:ochre_candle",
+    "esoterra_core:tan_candle",
+    "esoterra_core:sienna_candle",
+    "esoterra_core:coral_candle",
+    "esoterra_core:teal_candle",
+    "esoterra_core:aqua_candle",
+    "esoterra_core:forest_green_candle",
+    "esoterra_core:sage_candle"
   ]
 }

@@ -73,7 +73,7 @@ public class RatedPumpBlockEntity extends PumpBlockEntity {
 	/** The handwheel: lets all through until it is turned down. */
 	private static class Handwheel extends ScrollValueBehaviour {
 		Handwheel(SmartBlockEntity be, int top) {
-			super(Component.translatable("mcremix.pump.max_flow"), be, new HandwheelBox());
+			super(Component.translatable("esoterra_core.pump.max_flow"), be, new HandwheelBox());
 			between(1, top);
 			value = top;
 		}
@@ -81,8 +81,8 @@ public class RatedPumpBlockEntity extends PumpBlockEntity {
 		@Override
 		public ValueSettingsBoard createBoard(Player player, BlockHitResult hitResult) {
 			return new ValueSettingsBoard(label, max, 4,
-				ImmutableList.of(Component.translatable("mcremix.pump.max_flow.row")), new ValueSettingsFormatter(
-					settings -> Component.translatable("mcremix.pump.max_flow.value", Math.max(1, settings.value()))));
+				ImmutableList.of(Component.translatable("esoterra_core.pump.max_flow.row")), new ValueSettingsFormatter(
+					settings -> Component.translatable("esoterra_core.pump.max_flow.value", Math.max(1, settings.value()))));
 		}
 
 		/** A brass pump placed before it had a handwheel lets all through, as it did. */

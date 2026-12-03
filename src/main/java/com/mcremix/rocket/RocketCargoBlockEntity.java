@@ -129,7 +129,7 @@ public class RocketCargoBlockEntity extends RocketPartBlockEntity {
 
 	@Override
 	protected void addSectionTooltip(List<Component> tooltip) {
-		tooltip.add(RocketSurvey.line(Component.translatable("mcremix.goggles.rocket.hold")
+		tooltip.add(RocketSurvey.line(Component.translatable("esoterra_core.goggles.rocket.hold")
 			.withStyle(ChatFormatting.GRAY)));
 	}
 }

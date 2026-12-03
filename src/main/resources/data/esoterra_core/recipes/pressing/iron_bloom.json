@@ -1,0 +1,17 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:iron_bloom"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "esoterra_core:slag",
+      "chance": 0.5
+    }
+  ]
+}

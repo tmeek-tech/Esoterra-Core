@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "esoterra_core:blister_steel"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_steel",
+    "amount": 90
+  }
+}

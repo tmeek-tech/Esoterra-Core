@@ -1,0 +1,151 @@
+{
+  "textures": {
+    "body": "esoterra_core:block/diesel_engine_body",
+    "flywheel": "esoterra_core:block/diesel_engine_flywheel",
+    "polished": "esoterra_core:block/diesel_engine_polished",
+    "stack": "esoterra_core:block/diesel_engine_stack",
+    "particle": "esoterra_core:block/diesel_engine_polished"
+  },
+  "elements": [
+    {
+      "from": [
+        7.75,
+        5.5,
+        7.75
+      ],
+      "to": [
+        8.25,
+        8,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#polished",
+          "uv": [
+            0.5,
+            0.5,
+            2.5,
+            0.5
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#polished",
+          "uv": [
+            0.5,
+            0.5,
+            2.5,
+            0.5
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#polished",
+          "uv": [
+            0.5,
+            0.5,
+            2.5,
+            0.5
+          ],
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#polished",
+          "uv": [
+            0.5,
+            0.5,
+            2.5,
+            0.5
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#polished",
+          "uv": [
+            7.75,
+            7.75,
+            8.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#polished",
+          "uv": [
+            7.75,
+            7.75,
+            8.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.25,
+        4,
+        7.25
+      ],
+      "to": [
+        8.75,
+        5.5,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#polished",
+          "uv": [
+            7.25,
+            10.5,
+            8.75,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#polished",
+          "uv": [
+            7.25,
+            10.5,
+            8.75,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#polished",
+          "uv": [
+            7.25,
+            10.5,
+            8.75,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#polished",
+          "uv": [
+            7.25,
+            10.5,
+            8.75,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#polished",
+          "uv": [
+            7.25,
+            7.25,
+            8.75,
+            8.75
+          ]
+        },
+        "down": {
+          "texture": "#polished",
+          "uv": [
+            7.25,
+            7.25,
+            8.75,
+            8.75
+          ]
+        }
+      }
+    }
+  ]
+}

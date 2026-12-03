@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:naphthol"
+    },
+    {
+      "item": "esoterra_core:naphthol"
+    },
+    {
+      "fluid": "esoterra_core:naphthyl_diazo_salt",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:maroon_dye",
+      "count": 8
+    }
+  ]
+}

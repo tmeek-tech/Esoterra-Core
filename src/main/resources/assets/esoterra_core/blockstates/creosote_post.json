@@ -1,0 +1,101 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "y"
+      },
+      "apply": {
+        "model": "esoterra_core:block/creosote_post"
+      }
+    },
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "esoterra_core:block/creosote_post",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "esoterra_core:block/creosote_post",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "axis": "x|z"
+      },
+      "apply": {
+        "model": "esoterra_core:block/creosote_post_stub"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "axis": "x|z"
+      },
+      "apply": {
+        "model": "esoterra_core:block/creosote_post_stub",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "axis": "x|y"
+      },
+      "apply": {
+        "model": "esoterra_core:block/creosote_post_stub",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "axis": "y|z"
+      },
+      "apply": {
+        "model": "esoterra_core:block/creosote_post_stub",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "axis": "x|y"
+      },
+      "apply": {
+        "model": "esoterra_core:block/creosote_post_stub",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "axis": "y|z"
+      },
+      "apply": {
+        "model": "esoterra_core:block/creosote_post_stub",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "chain": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/creosote_post_chain"
+      }
+    }
+  ]
+}

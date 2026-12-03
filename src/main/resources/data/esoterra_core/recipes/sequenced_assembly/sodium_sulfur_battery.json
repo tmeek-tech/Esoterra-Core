@@ -1,0 +1,80 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "esoterra_core:steel_casing"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "item": "esoterra_core:sodium_sulfur_battery"
+    }
+  ],
+  "transitionalItem": {
+    "item": "esoterra_core:incomplete_sodium_sulfur_battery"
+  },
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_sodium_sulfur_battery"
+        },
+        {
+          "item": "esoterra_core:beta_alumina_tube"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_sodium_sulfur_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_sodium_sulfur_battery"
+        },
+        {
+          "fluid": "esoterra_core:molten_sodium",
+          "amount": 100
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_sodium_sulfur_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_sodium_sulfur_battery"
+        },
+        {
+          "fluid": "esoterra_core:molten_sulfur",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_sodium_sulfur_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_sodium_sulfur_battery"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_sodium_sulfur_battery"
+        }
+      ]
+    }
+  ]
+}

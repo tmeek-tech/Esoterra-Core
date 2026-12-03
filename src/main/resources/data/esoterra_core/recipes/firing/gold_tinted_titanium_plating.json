@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:titanium_plating"
+  },
+  "result": {
+    "item": "esoterra_core:gold_tinted_titanium_plating"
+  },
+  "heat": "hot",
+  "time": 200
+}

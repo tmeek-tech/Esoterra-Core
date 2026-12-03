@@ -24,7 +24,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
  * and keeps it up to date with the mod for as long as nobody changes it. FTB Quests stays optional: without it this
  * does nothing.
  * <p>
- * The book is made by tools/gen_quests.py into resources/mcremix_questbook, whose index.txt names the book's version
+ * The book is made by tools/gen_quests.py into resources/esoterra_core_questbook, whose index.txt names the book's version
  * (a hash of its files) and every file in it. Installing writes {@value #MARKER} into the book folder with that
  * version and a hash of each file written. When the mod brings a new version, the book is replaced only if every file
  * still matches its hash and no chapter was added: a book changed in FTB Quests' editor is left alone, as is a book
@@ -32,9 +32,11 @@ import net.minecraftforge.fml.loading.FMLPaths;
  * generator, so progress carries over when the book is replaced.
  */
 public final class QuestBook {
-	static final String RESOURCES = "/mcremix_questbook/";
+	static final String RESOURCES = "/esoterra_core_questbook/";
 	static final String INDEX = "index.txt";
-	public static final String MARKER = "mcremix_book.txt";
+	public static final String MARKER = "esoterra_core_book.txt";
+	/** The marker's name before 0.95.0, when the mod's id was mcremix: such a book is taken as this mod's own. */
+	public static final String OLD_MARKER = "mcremix_book.txt";
 
 	public enum Result {
 		/** There was no book: this one was written. */
@@ -58,17 +60,17 @@ public final class QuestBook {
 		Path folder = FMLPaths.CONFIGDIR.get().resolve("ftbquests").resolve("quests");
 		try {
 			switch (install(folder, QuestBook::resource)) {
-				case INSTALLED -> McRemix.LOGGER.info("Installed the Minecraft Remix quest book in {}", folder);
-				case UPDATED -> McRemix.LOGGER.info("Updated the Minecraft Remix quest book in {}", folder);
-				case KEPT_CHANGED -> McRemix.LOGGER.info("The quest book in {} was changed after Minecraft Remix "
+				case INSTALLED -> McRemix.LOGGER.info("Installed the Esoterra: Core quest book in {}", folder);
+				case UPDATED -> McRemix.LOGGER.info("Updated the Esoterra: Core quest book in {}", folder);
+				case KEPT_CHANGED -> McRemix.LOGGER.info("The quest book in {} was changed after Esoterra: Core "
 					+ "installed it, so this version's book was not written over it. Delete the folder to get the new "
 					+ "book (quest progress is kept)", folder);
 				case KEPT_OTHER -> McRemix.LOGGER.info("Kept the quest book already in {}; delete the folder to get "
-					+ "Minecraft Remix's book", folder);
+					+ "Esoterra: Core's book", folder);
 				case UP_TO_DATE -> {}
 			}
 		} catch (IOException | RuntimeException e) {
-			McRemix.LOGGER.error("Could not install the Minecraft Remix quest book in {}", folder, e);
+			McRemix.LOGGER.error("Could not install the Esoterra: Core quest book in {}", folder, e);
 		}
 	}
 
@@ -89,6 +91,9 @@ public final class QuestBook {
 	public static Result install(Path folder, Source source) throws IOException {
 		Book book = Book.read(source);
 		Path marker = folder.resolve(MARKER);
+		Path oldMarker = folder.resolve(OLD_MARKER);
+		if (!Files.exists(marker) && Files.isRegularFile(oldMarker))
+			Files.move(oldMarker, marker);
 		if (Files.isRegularFile(marker)) {
 			Marker old = Marker.read(marker);
 			if (book.version.equals(old.version))
@@ -129,7 +134,7 @@ public final class QuestBook {
 
 		void write(Path folder) throws IOException {
 			StringBuilder marker = new StringBuilder()
-				.append("# Minecraft Remix wrote this quest book and keeps it up to date with the mod, as long as\n")
+				.append("# Esoterra: Core wrote this quest book and keeps it up to date with the mod, as long as\n")
 				.append("# none of the files below has changed. Delete this file to keep the book as it is for good.\n")
 				.append("book ").append(version).append('\n');
 			for (Map.Entry<String, byte[]> file : files.entrySet()) {

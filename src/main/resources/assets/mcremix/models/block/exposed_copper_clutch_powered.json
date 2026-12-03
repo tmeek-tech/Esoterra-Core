@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gearshift/block",
-  "textures": {
-    "0": "mcremix:block/exposed_copper_clutch_on",
-    "1": "mcremix:block/exposed_copper_gearbox",
-    "2": "mcremix:block/exposed_copper_frame",
-    "particle": "mcremix:block/exposed_copper_clutch_on"
-  }
-}

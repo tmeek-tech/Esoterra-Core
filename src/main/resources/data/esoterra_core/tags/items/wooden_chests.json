@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:chest",
+    "esoterra_core:spruce_chest",
+    "esoterra_core:birch_chest",
+    "esoterra_core:jungle_chest",
+    "esoterra_core:acacia_chest",
+    "esoterra_core:dark_oak_chest",
+    "esoterra_core:mangrove_chest",
+    "esoterra_core:cherry_chest",
+    "esoterra_core:bamboo_chest",
+    "esoterra_core:crimson_chest",
+    "esoterra_core:warped_chest"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    [
+      {
+        "item": "esoterra_core:exposed_iron_clutch"
+      },
+      {
+        "item": "esoterra_core:weathered_iron_clutch"
+      },
+      {
+        "item": "esoterra_core:rusted_iron_clutch"
+      }
+    ],
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:iron_clutch"
+    }
+  ]
+}

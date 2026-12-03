@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "mcremix:block/rotted_acacia_planks",
-    "side": "mcremix:block/rotted_acacia_planks",
-    "top": "mcremix:block/rotted_acacia_planks"
-  }
-}

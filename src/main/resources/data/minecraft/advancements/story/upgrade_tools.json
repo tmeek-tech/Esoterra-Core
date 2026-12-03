@@ -6,7 +6,7 @@
         "items": [
           {
             "items": [
-              "mcremix:flint_pickaxe"
+              "esoterra_core:flint_pickaxe"
             ]
           }
         ]
@@ -22,7 +22,7 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "mcremix:flint_pickaxe",
+      "item": "esoterra_core:flint_pickaxe",
       "nbt": "{Damage:0}"
     },
     "show_toast": true,

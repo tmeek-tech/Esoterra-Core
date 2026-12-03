@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/bracket/cog/ground",
-  "textures": {
-    "bracket": "mcremix:block/aluminium_bracket",
-    "plate": "mcremix:block/aluminium_bracket_plate",
-    "particle": "mcremix:block/aluminium_bracket_plate"
-  }
-}

@@ -19,7 +19,7 @@ public class ModCreativeTab {
 	private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, McRemix.ID);
 
 	public static final RegistryObject<CreativeModeTab> MAIN = TABS.register("main", () -> CreativeModeTab.builder()
-		.title(Component.translatable("itemGroup.mcremix.main"))
+		.title(Component.translatable("itemGroup.esoterra_core.main"))
 		.icon(() -> new ItemStack(ModBlocks.KILN.get()))
 		.displayItems((params, output) -> {
 			for (RegistryEntry<Item> entry : McRemix.REGISTRATE.getAll(Registries.ITEM))

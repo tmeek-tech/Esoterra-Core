@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:steel_fluid_pipe",
+    "esoterra_core:steel_mechanical_pump",
+    "esoterra_core:steel_electric_pump",
+    "esoterra_core:steel_fluid_tank",
+    "esoterra_core:steel_column_section",
+    "esoterra_core:steel_condenser"
+  ]
+}

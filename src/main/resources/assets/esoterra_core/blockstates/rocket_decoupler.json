@@ -1,0 +1,20 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "part": "0|1|2|3|5|6|7|8"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/decoupler_part"
+      }
+    },
+    {
+      "when": {
+        "part": "4"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/decoupler"
+      }
+    }
+  ]
+}

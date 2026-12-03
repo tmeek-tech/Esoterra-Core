@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "esoterra_core:block/cobbled_anorthosite",
+    "top": "esoterra_core:block/cobbled_anorthosite",
+    "side": "esoterra_core:block/cobbled_anorthosite"
+  }
+}

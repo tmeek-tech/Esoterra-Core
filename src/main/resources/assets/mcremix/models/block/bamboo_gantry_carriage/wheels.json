@@ -1,7 +1,0 @@
-{
-  "parent": "create:block/gantry_carriage/wheels",
-  "textures": {
-    "3": "mcremix:block/machine/bamboo/cogwheel",
-    "particle": "mcremix:block/machine/bamboo/andesite_casing"
-  }
-}

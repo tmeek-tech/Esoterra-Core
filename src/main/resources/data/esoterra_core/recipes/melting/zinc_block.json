@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:storage_blocks/zinc"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_zinc",
+    "amount": 810
+  }
+}

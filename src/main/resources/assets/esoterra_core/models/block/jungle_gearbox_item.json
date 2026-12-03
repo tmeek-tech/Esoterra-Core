@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/gearbox/item",
+  "textures": {
+    "0": "esoterra_core:block/jungle_casing",
+    "1": "esoterra_core:block/jungle_gearbox",
+    "particle": "esoterra_core:block/jungle_casing",
+    "1_0": "esoterra_core:block/jungle_axis",
+    "1_1": "esoterra_core:block/jungle_axis_top"
+  }
+}

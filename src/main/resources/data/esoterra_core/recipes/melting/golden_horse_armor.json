@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "minecraft:golden_horse_armor"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_gold",
+    "amount": 360
+  }
+}

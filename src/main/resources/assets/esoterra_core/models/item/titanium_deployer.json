@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/deployer/item",
+  "textures": {
+    "10": "esoterra_core:block/machine/titanium/andesite_casing_piston",
+    "6": "esoterra_core:block/machine/titanium/piston_bottom",
+    "7": "esoterra_core:block/machine/titanium/piston_inner",
+    "gearbox_top": "esoterra_core:block/titanium_casing",
+    "gearbox": "esoterra_core:block/titanium_gearbox",
+    "andesite_casing_short": "esoterra_core:block/machine/titanium/andesite_casing_short"
+  }
+}

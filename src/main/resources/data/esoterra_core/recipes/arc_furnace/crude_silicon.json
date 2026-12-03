@@ -1,0 +1,14 @@
+{
+  "type": "esoterra_core:arc_furnace",
+  "energy": 32000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:quartz_briquette"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:crude_silicon"
+    }
+  ]
+}

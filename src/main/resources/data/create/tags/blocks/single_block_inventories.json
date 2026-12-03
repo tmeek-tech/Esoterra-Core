@@ -1,21 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:plum_shulker_box",
-    "mcremix:lilac_shulker_box",
-    "mcremix:indigo_shulker_box",
-    "mcremix:periwinkle_shulker_box",
-    "mcremix:malachite_green_shulker_box",
-    "mcremix:mint_shulker_box",
-    "mcremix:maroon_shulker_box",
-    "mcremix:orchid_shulker_box",
-    "mcremix:ochre_shulker_box",
-    "mcremix:tan_shulker_box",
-    "mcremix:sienna_shulker_box",
-    "mcremix:coral_shulker_box",
-    "mcremix:teal_shulker_box",
-    "mcremix:aqua_shulker_box",
-    "mcremix:forest_green_shulker_box",
-    "mcremix:sage_shulker_box"
+    "esoterra_core:plum_shulker_box",
+    "esoterra_core:lilac_shulker_box",
+    "esoterra_core:indigo_shulker_box",
+    "esoterra_core:periwinkle_shulker_box",
+    "esoterra_core:malachite_green_shulker_box",
+    "esoterra_core:mint_shulker_box",
+    "esoterra_core:maroon_shulker_box",
+    "esoterra_core:orchid_shulker_box",
+    "esoterra_core:ochre_shulker_box",
+    "esoterra_core:tan_shulker_box",
+    "esoterra_core:sienna_shulker_box",
+    "esoterra_core:coral_shulker_box",
+    "esoterra_core:teal_shulker_box",
+    "esoterra_core:aqua_shulker_box",
+    "esoterra_core:forest_green_shulker_box",
+    "esoterra_core:sage_shulker_box"
   ]
 }

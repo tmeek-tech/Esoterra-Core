@@ -46,11 +46,11 @@ public final class FrictionGoggles {
 		String holder = null;
 		if (inner != null) {
 			holder = "casing";
-			tooltip.add(line(material == null ? Component.translatable("mcremix.goggles.friction_point")
-				: Component.translatable("mcremix.goggles.casing", material(material)), ChatFormatting.AQUA));
+			tooltip.add(line(material == null ? Component.translatable("esoterra_core.goggles.friction_point")
+				: Component.translatable("esoterra_core.goggles.casing", material(material)), ChatFormatting.AQUA));
 			addTint(tooltip, state, null);
 			boolean weathered = FrictionPoints.weathering(inner) > 0;
-			tooltip.add(line(Component.translatable("mcremix.goggles.inside", inner.getBlock().getName()),
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.inside", inner.getBlock().getName()),
 				weathered ? ChatFormatting.GOLD : ChatFormatting.GRAY));
 		} else {
 			if (material != null)
@@ -68,39 +68,39 @@ public final class FrictionGoggles {
 			if (bracket != null && Brackets.isBolted(level, pos, bracket)) {
 				holder = "bracket";
 				KineticMaterial held = KineticMaterials.of(bracket);
-				tooltip.add(line(held == null ? Component.translatable("mcremix.goggles.friction_point")
-					: Component.translatable("mcremix.goggles.bracket", material(held)), ChatFormatting.AQUA));
+				tooltip.add(line(held == null ? Component.translatable("esoterra_core.goggles.friction_point")
+					: Component.translatable("esoterra_core.goggles.bracket", material(held)), ChatFormatting.AQUA));
 				if (bracket.getBlock() instanceof TieredKinetic tieredBracket)
-					addWeathering(tooltip, tieredBracket.variant(), "mcremix.goggles.bracket_weathering");
-				addTint(tooltip, bracket, "mcremix.goggles.bracket_weathering");
+					addWeathering(tooltip, tieredBracket.variant(), "esoterra_core.goggles.bracket_weathering");
+				addTint(tooltip, bracket, "esoterra_core.goggles.bracket_weathering");
 			} else if (FrictionPoints.inSpeedControllerSlot(level, pos, state)) {
-				tooltip.add(line(Component.translatable("mcremix.goggles.held.speed_controller"), ChatFormatting.GRAY));
+				tooltip.add(line(Component.translatable("esoterra_core.goggles.held.speed_controller"), ChatFormatting.GRAY));
 			} else {
 				int distance = FrictionPoints.distanceToHolder(level, pos, state);
 				if (distance > 0)
-					tooltip.add(line(distance == 1 ? Component.translatable("mcremix.goggles.held.1")
-						: Component.translatable("mcremix.goggles.held", distance), ChatFormatting.GRAY));
+					tooltip.add(line(distance == 1 ? Component.translatable("esoterra_core.goggles.held.1")
+						: Component.translatable("esoterra_core.goggles.held", distance), ChatFormatting.GRAY));
 				int span = FrictionPoints.span(state);
-				tooltip.add(line(span == 1 ? Component.translatable("mcremix.goggles.span.1")
-					: Component.translatable("mcremix.goggles.span", span), ChatFormatting.GRAY));
+				tooltip.add(line(span == 1 ? Component.translatable("esoterra_core.goggles.span.1")
+					: Component.translatable("esoterra_core.goggles.span", span), ChatFormatting.GRAY));
 			}
 		} else if (inner == null && limits.frictionPoint()) {
-			tooltip.add(line(Component.translatable("mcremix.goggles.friction_point"), ChatFormatting.AQUA));
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.friction_point"), ChatFormatting.AQUA));
 		}
 
 		float friction = FrictionPoints.friction(be);
 		if (friction > 0)
-			tooltip.add(line(Component.translatable("mcremix.goggles.friction",
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.friction",
 				new BigDecimal(friction).stripTrailingZeros().toPlainString()), ChatFormatting.GRAY));
 		KineticMaterial speed = limits.speed();
 		if (speed != null)
-			tooltip.add(line(Component.translatable("mcremix.goggles.max_speed", speed.maxSpeed), ChatFormatting.GRAY));
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.max_speed", speed.maxSpeed), ChatFormatting.GRAY));
 		else if (bare)
-			tooltip.add(line(Component.translatable("mcremix.goggles.no_top_speed"), ChatFormatting.GRAY));
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.no_top_speed"), ChatFormatting.GRAY));
 		KineticMaterial load = limits.load();
 		if (load != null)
-			tooltip.add(line(load.maxLoad > 0 ? Component.translatable("mcremix.goggles.max_load", load.maxLoad)
-				: Component.translatable("mcremix.goggles.max_load_unlimited"), ChatFormatting.GRAY));
+			tooltip.add(line(load.maxLoad > 0 ? Component.translatable("esoterra_core.goggles.max_load", load.maxLoad)
+				: Component.translatable("esoterra_core.goggles.max_load_unlimited"), ChatFormatting.GRAY));
 
 		FrictionHeatBehaviour heat = FrictionHeat.of(be);
 		if (heat != null && heat.getTemperature() > ThermalBehaviour.ABSOLUTE_ZERO && (heat.heats() || heat.warm())) {
@@ -110,14 +110,14 @@ public final class FrictionGoggles {
 			boolean burns = hot == KineticMaterial.TITANIUM;
 			float limit = FrictionHeat.limit(hot), glows = FrictionHeat.glowsFrom(hot);
 			float warning = burns ? limit - 50 : FrictionHeat.DRIPS_FROM;
-			tooltip.add(line(Component.translatable(burns ? "mcremix.goggles.temperature.burns" : "mcremix.goggles.temperature",
+			tooltip.add(line(Component.translatable(burns ? "esoterra_core.goggles.temperature.burns" : "esoterra_core.goggles.temperature",
 				Math.round(temperature), Math.round(limit)), temperature >= warning ? ChatFormatting.RED
 					: temperature >= glows ? ChatFormatting.GOLD : ChatFormatting.GRAY));
 		}
 
 		KineticLimits.Breach breach = KineticLimits.exceeded(be, stressOf(be));
 		if (breach != null) {
-			String key = breach.cause() == KineticLimits.Cause.LOAD ? "mcremix.goggles.wobbling" : "mcremix.goggles.grinding";
+			String key = breach.cause() == KineticLimits.Cause.LOAD ? "esoterra_core.goggles.wobbling" : "esoterra_core.goggles.grinding";
 			tooltip.add(line(Component.translatable(breach.holder() && holder != null ? key + "." + holder : key),
 				ChatFormatting.RED));
 		}
@@ -126,7 +126,7 @@ public final class FrictionGoggles {
 
 	/** The stress the part's network draws, as the client last heard it. */
 	private static float stressOf(KineticBlockEntity be) {
-		return be instanceof KineticLimits.Strained strained ? strained.mcremix$networkStress() : 0;
+		return be instanceof KineticLimits.Strained strained ? strained.esoterra_core$networkStress() : 0;
 	}
 
 	/** Its weathering stage and wax, for parts and brackets that weather; {@code wrapKey} puts "Bracket: " before it. */
@@ -139,7 +139,7 @@ public final class FrictionGoggles {
 		WeatherState tint = Tints.of(state);
 		if (tint == WeatherState.UNAFFECTED)
 			return;
-		Component text = Component.translatable("mcremix.goggles.tint." + tint.name().toLowerCase(Locale.ROOT));
+		Component text = Component.translatable("esoterra_core.goggles.tint." + tint.name().toLowerCase(Locale.ROOT));
 		tooltip.add(line(wrapKey == null ? text : Component.translatable(wrapKey, text), ChatFormatting.LIGHT_PURPLE));
 	}
 
@@ -149,15 +149,15 @@ public final class FrictionGoggles {
 		if (!material.weathers)
 			return;
 		String stageKey = material.rusts() ? "rust" : "patina";
-		Component text = Component.translatable("mcremix.goggles." + stageKey + "." + stage.name().toLowerCase(Locale.ROOT));
+		Component text = Component.translatable("esoterra_core.goggles." + stageKey + "." + stage.name().toLowerCase(Locale.ROOT));
 		tooltip.add(line(wrapKey == null ? text : Component.translatable(wrapKey, text),
 			KineticMaterial.weatheringFriction(stage) > 0 ? ChatFormatting.GOLD : ChatFormatting.GREEN));
 		if (waxed)
-			tooltip.add(line(Component.translatable("mcremix.goggles.waxed"), ChatFormatting.YELLOW));
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.waxed"), ChatFormatting.YELLOW));
 	}
 
 	public static MutableComponent material(KineticMaterial material) {
-		return Component.translatable("mcremix.goggles.material." + material.prefix);
+		return Component.translatable("esoterra_core.goggles.material." + material.prefix);
 	}
 
 	private static MutableComponent line(Component text, ChatFormatting style) {

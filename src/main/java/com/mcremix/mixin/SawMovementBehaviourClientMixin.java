@@ -19,7 +19,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 public abstract class SawMovementBehaviourClientMixin {
 
 	@Inject(method = "renderInContraption", at = @At("HEAD"), cancellable = true)
-	private void mcremix$fittedBlade(MovementContext context, VirtualRenderWorld renderWorld,
+	private void esoterra_core$fittedBlade(MovementContext context, VirtualRenderWorld renderWorld,
 		ContraptionMatrices matrices, MultiBufferSource buffer, CallbackInfo ci) {
 		if (((Object) this).getClass() != SawMovementBehaviour.class)
 			return;

@@ -1,0 +1,38 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "B": {
+      "tag": "forge:plates/brass"
+    },
+    "T": {
+      "item": "esoterra_core:titanium_plating"
+    },
+    "X": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "O": {
+      "item": "minecraft:glass_pane"
+    },
+    "R": {
+      "item": "powergrid:crt"
+    },
+    "S": {
+      "tag": "create:seats"
+    }
+  },
+  "pattern": [
+    "   B   ",
+    "   T   ",
+    "  TTT  ",
+    " TTTTT ",
+    "BBBBBBB",
+    "TTTXTTT",
+    "TOTRTOT",
+    "TTSSSTT",
+    "BBBBBBB"
+  ],
+  "result": {
+    "item": "esoterra_core:rocket_nose"
+  }
+}

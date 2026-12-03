@@ -162,16 +162,16 @@ public class SandMoldTests {
 				String drawn = null;
 				for (JsonElement entry : overrides) {
 					JsonObject predicate = entry.getAsJsonObject().getAsJsonObject("predicate");
-					if (predicate.get("mcremix:filled").getAsFloat() <= 1
-						&& (!predicate.has("mcremix:metal") || predicate.get("mcremix:metal").getAsFloat() <= value))
+					if (predicate.get("esoterra_core:filled").getAsFloat() <= 1
+						&& (!predicate.has("esoterra_core:metal") || predicate.get("esoterra_core:metal").getAsFloat() <= value))
 						drawn = entry.getAsJsonObject().get("model").getAsString();
 				}
 				String model = mold + "_filled_" + metal.id;
-				h.assertTrue(("mcremix:item/" + model).equals(drawn),
+				h.assertTrue(("esoterra_core:item/" + model).equals(drawn),
 					"a " + mold + " full of " + metal.id + " should be drawn as " + model + ", not " + drawn);
 				String texture = json("models", "item", model + ".json").getAsJsonObject("textures").get("metal")
 					.getAsString();
-				h.assertTrue(texture.equals("mcremix:block/molten_" + metal.id + "_still"),
+				h.assertTrue(texture.equals("esoterra_core:block/molten_" + metal.id + "_still"),
 					model + " should show molten " + metal.id + ", not " + texture);
 			}
 		}

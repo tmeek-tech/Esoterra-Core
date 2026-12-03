@@ -1,8 +1,0 @@
-{
-  "parent": "mcremix:block/crimson_bearing/item",
-  "textures": {
-    "back": "mcremix:block/machine/crimson/gearbox",
-    "side": "mcremix:block/machine/crimson/mechanical_bearing_side",
-    "top": "create:block/bearing_top"
-  }
-}

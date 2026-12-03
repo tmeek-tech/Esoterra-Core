@@ -214,7 +214,7 @@ def textures():
     G.save_png(petroleum_coke(), G.asset('textures', 'item', 'petroleum_coke.png'))
     G.save_png(paraffin_wax(), G.asset('textures', 'item', 'paraffin_wax.png'))
     for name in ('petroleum_coke', 'paraffin_wax'):
-        D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+        D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
 
 # ------------------------------------------------------------------------------------------------ the engine
@@ -440,20 +440,20 @@ def still_parts():
     return els
 
 
-ENGINE_TEXTURES = {'body': 'mcremix:block/diesel_engine_body', 'cylinder': 'mcremix:block/diesel_engine_cylinder',
-                   'stack': 'mcremix:block/diesel_engine_stack', 'tank': 'mcremix:block/diesel_engine_tank',
-                   'base': 'mcremix:block/diesel_engine_base', 'fitting': 'mcremix:block/diesel_engine_fitting',
-                   'inlet': 'mcremix:block/diesel_engine_inlet', 'bore': 'mcremix:block/diesel_engine_bore',
-                   'particle': 'mcremix:block/diesel_engine_body'}
-PART_TEXTURES = {'body': 'mcremix:block/diesel_engine_body', 'flywheel': 'mcremix:block/diesel_engine_flywheel',
-                 'polished': 'mcremix:block/diesel_engine_polished', 'stack': 'mcremix:block/diesel_engine_stack',
-                 'particle': 'mcremix:block/diesel_engine_polished'}
+ENGINE_TEXTURES = {'body': 'esoterra_core:block/diesel_engine_body', 'cylinder': 'esoterra_core:block/diesel_engine_cylinder',
+                   'stack': 'esoterra_core:block/diesel_engine_stack', 'tank': 'esoterra_core:block/diesel_engine_tank',
+                   'base': 'esoterra_core:block/diesel_engine_base', 'fitting': 'esoterra_core:block/diesel_engine_fitting',
+                   'inlet': 'esoterra_core:block/diesel_engine_inlet', 'bore': 'esoterra_core:block/diesel_engine_bore',
+                   'particle': 'esoterra_core:block/diesel_engine_body'}
+PART_TEXTURES = {'body': 'esoterra_core:block/diesel_engine_body', 'flywheel': 'esoterra_core:block/diesel_engine_flywheel',
+                 'polished': 'esoterra_core:block/diesel_engine_polished', 'stack': 'esoterra_core:block/diesel_engine_stack',
+                 'particle': 'esoterra_core:block/diesel_engine_polished'}
 # the moving parts EngineParts places, each its own model under diesel_engine/
 PARTS = {'crank': crank_elements, 'rod': rod_elements, 'piston': piston_elements, 'governor': governor_elements,
          'flyball': flyball_elements, 'rain_cap': rain_cap_elements}
 # its shaft is steel, as the steel flywheel's is
-FLYWHEEL_TEXTURES = {'flywheel': 'mcremix:block/diesel_engine_flywheel', 'shaft': 'mcremix:block/steel_axis',
-                     'shaft_end': 'mcremix:block/steel_axis_top', 'particle': 'mcremix:block/diesel_engine_flywheel'}
+FLYWHEEL_TEXTURES = {'flywheel': 'esoterra_core:block/diesel_engine_flywheel', 'shaft': 'esoterra_core:block/steel_axis',
+                     'shaft_end': 'esoterra_core:block/steel_axis_top', 'particle': 'esoterra_core:block/diesel_engine_flywheel'}
 
 
 def diesel_engine():
@@ -472,12 +472,12 @@ def diesel_engine():
     turn = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
     variants = {}
     for facing, y in turn.items():
-        v = {'model': 'mcremix:block/diesel_engine'}
+        v = {'model': 'esoterra_core:block/diesel_engine'}
         if y:
             v['y'] = y
         variants[f'facing={facing}'] = v
     D.states('diesel_engine', {'variants': variants})
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'diesel_engine.json'), G.loot_self('diesel_engine'))
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'diesel_engine.json'), G.loot_self('diesel_engine'))
 
 
 # ------------------------------------------------------------------------------------------------ the steel flywheel
@@ -523,27 +523,27 @@ def steel_flywheel():
         D.png(flywheel_texture(shades, rust, 4609), f'{prefix}steel_flywheel')
         D.model(f'steel_flywheel/{prefix}flywheel', {
             'parent': 'minecraft:block/block', 'ambientocclusion': False,
-            'textures': {'0': f'mcremix:block/{prefix}steel_flywheel', '1': f'mcremix:block/{prefix}steel_axis',
-                         '2': f'mcremix:block/{prefix}steel_axis_top',
-                         'particle': f'mcremix:block/{prefix}steel_flywheel'}})
+            'textures': {'0': f'esoterra_core:block/{prefix}steel_flywheel', '1': f'esoterra_core:block/{prefix}steel_axis',
+                         '2': f'esoterra_core:block/{prefix}steel_axis_top',
+                         'particle': f'esoterra_core:block/{prefix}steel_flywheel'}})
         D.model(f'steel_flywheel/{prefix}block', {
-            'parent': f'mcremix:block/steel_flywheel/{prefix}flywheel', 'loader': 'forge:obj', 'flip_v': True,
+            'parent': f'esoterra_core:block/steel_flywheel/{prefix}flywheel', 'loader': 'forge:obj', 'flip_v': True,
             'model': 'create:models/block/flywheel/flywheel_shaftless.obj'})
     D.model('steel_flywheel/item', {
-        'parent': 'mcremix:block/steel_flywheel/flywheel', 'loader': 'forge:obj', 'flip_v': True,
+        'parent': 'esoterra_core:block/steel_flywheel/flywheel', 'loader': 'forge:obj', 'flip_v': True,
         'model': 'create:models/block/flywheel/flywheel.obj',
         'display': {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.4, 0.4, 0.4]},
                     'fixed': {'rotation': [90, 0, 0], 'translation': [0, 0, -1],
                               'scale': [0.375, 0.375, 0.375]}}})
-    D.item_model('steel_flywheel', {'parent': 'mcremix:block/steel_flywheel/item'})
+    D.item_model('steel_flywheel', {'parent': 'esoterra_core:block/steel_flywheel/item'})
     variants = {}
     for axis, turn in FLYWHEEL_AXES.items():
         for patina in G.PATINAS:
             prefix = '' if patina in ('none', 'waxed') else 'exposed_'
-            variants[f'axis={axis},patina={patina}'] = {'model': f'mcremix:block/steel_flywheel/{prefix}block',
+            variants[f'axis={axis},patina={patina}'] = {'model': f'esoterra_core:block/steel_flywheel/{prefix}block',
                                                          **turn}
     D.states('steel_flywheel', {'variants': variants})
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'steel_flywheel.json'), G.loot_self('steel_flywheel'))
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'steel_flywheel.json'), G.loot_self('steel_flywheel'))
 
 
 # ------------------------------------------------------------------------------------------------ recipes
@@ -556,9 +556,9 @@ def recipes():
     # crude oil split, lightest first: sour gas goes off as a gas (the still's vent, the column condenser's gas
     # outlet), bitumen is what is left; Hot, as coal tar, 30 seconds a bucket in the still
     G.recipe('distilling/crude_oil', {
-        'type': 'mcremix:distilling', 'heat': 'hot', 'processingTime': 600,
-        'ingredients': [{'fluid': 'mcremix:crude_oil', 'amount': 1000}],
-        'results': [{'fluid': f'mcremix:{f}', 'amount': a} for f, a in
+        'type': 'esoterra_core:distilling', 'heat': 'hot', 'processingTime': 600,
+        'ingredients': [{'fluid': 'esoterra_core:crude_oil', 'amount': 1000}],
+        'results': [{'fluid': f'esoterra_core:{f}', 'amount': a} for f, a in
                     (('sour_gas', 50), ('naphtha', 250), ('kerosene', 150), ('diesel', 200), ('heavy_oil', 200),
                      ('bitumen', 150))],
         'boiling_points': [20, 100, 210, 300, 375, 400], 'close': [False] * 5})
@@ -566,24 +566,24 @@ def recipes():
     # both from ethanol and from cracking) a little butadiene, given off into the byproduct tank as a third fluid, a
     # sixth of the ethylene as from a real cracker, burning off at the chimney if no pipe draws it
     G.recipe('steel_furnace/naphtha_cracking', {
-        'type': 'mcremix:steel_furnace', 'heat': 'searing', 'processingTime': 100,
-        'ingredients': [{'fluid': 'mcremix:naphtha', 'amount': 250},
-                        {'fluid': 'mcremix:pressurized_steam', 'amount': 100}],
-        'results': [{'fluid': 'mcremix:ethylene', 'amount': 150}, {'fluid': 'mcremix:fuel_gas', 'amount': 100},
-                    {'fluid': 'mcremix:butadiene', 'amount': 25}]})
+        'type': 'esoterra_core:steel_furnace', 'heat': 'searing', 'processingTime': 100,
+        'ingredients': [{'fluid': 'esoterra_core:naphtha', 'amount': 250},
+                        {'fluid': 'esoterra_core:pressurized_steam', 'amount': 100}],
+        'results': [{'fluid': 'esoterra_core:ethylene', 'amount': 150}, {'fluid': 'esoterra_core:fuel_gas', 'amount': 100},
+                    {'fluid': 'esoterra_core:butadiene', 'amount': 25}]})
     # heavy oil left to stand cool drops its wax; what is left is fuel oil
     G.recipe('settling/paraffin_wax', {
-        'type': 'mcremix:settling', 'processingTime': 200,
-        'ingredients': [{'fluid': 'mcremix:heavy_oil', 'amount': 250}],
-        'results': [item('mcremix:paraffin_wax'), {'fluid': 'mcremix:fuel_oil', 'amount': 225}]})
+        'type': 'esoterra_core:settling', 'processingTime': 200,
+        'ingredients': [{'fluid': 'esoterra_core:heavy_oil', 'amount': 250}],
+        'results': [item('esoterra_core:paraffin_wax'), {'fluid': 'esoterra_core:fuel_oil', 'amount': 225}]})
     # bitumen boiled down over Searing heat, as a coker drum does: petroleum coke, and no gas off it
     G.recipe('boiling/petroleum_coke', {
-        'type': 'mcremix:boiling', 'heatRequirement': 'heated', 'processingTime': 200,
-        'ingredients': [{'fluid': 'mcremix:bitumen', 'amount': 250}], 'results': [item('mcremix:petroleum_coke', 2)]})
+        'type': 'esoterra_core:boiling', 'heatRequirement': 'heated', 'processingTime': 200,
+        'ingredients': [{'fluid': 'esoterra_core:bitumen', 'amount': 250}], 'results': [item('esoterra_core:petroleum_coke', 2)]})
     # paraffin wax does what honeycomb does: a candle on string, and vanilla's and Create's waxed copper
     G.recipe('crafting/candle_from_paraffin_wax', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['S', 'W'],
-        'key': {'S': item('minecraft:string'), 'W': item('mcremix:paraffin_wax')}, 'result': item('minecraft:candle')})
+        'key': {'S': item('minecraft:string'), 'W': item('esoterra_core:paraffin_wax')}, 'result': item('minecraft:candle')})
     for stage in ('', 'exposed_', 'weathered_', 'oxidized_'):
         for block in VANILLA_WAXABLE:
             name = stage + block
@@ -593,44 +593,44 @@ def recipes():
                 name = name.replace('_block', '')
             G.recipe(f'waxing/waxed_{name}_from_paraffin_wax', {
                 'type': 'minecraft:crafting_shapeless', 'category': 'building',
-                'ingredients': [item(f'minecraft:{name}'), item('mcremix:paraffin_wax')],
+                'ingredients': [item(f'minecraft:{name}'), item('esoterra_core:paraffin_wax')],
                 'result': item(f'minecraft:waxed_{name}')})
         # and Create's copper shingles and tiles, as its own honeycomb recipes wax them (0.46.1)
         for shape in ('shingles', 'shingle_slab', 'shingle_stairs', 'tiles', 'tile_slab', 'tile_stairs'):
             name = f'{stage}copper_{shape}'
             G.recipe(f'waxing/waxed_{name}_from_paraffin_wax', {
                 'type': 'minecraft:crafting_shapeless', 'category': 'building',
-                'ingredients': [item(f'create:{name}'), item('mcremix:paraffin_wax')],
+                'ingredients': [item(f'create:{name}'), item('esoterra_core:paraffin_wax')],
                 'result': item(f'create:waxed_{name}')})
     # the steel flywheel, as Create's brass one is made: eight ingots round a shaft, in steel
     G.recipe('steel_flywheel', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['CCC', 'CAC', 'CCC'],
-        'key': {'C': {'tag': 'forge:ingots/steel'}, 'A': item('mcremix:steel_shaft')},
-        'result': item('mcremix:steel_flywheel')})
+        'key': {'C': {'tag': 'forge:ingots/steel'}, 'A': item('esoterra_core:steel_shaft')},
+        'result': item('esoterra_core:steel_flywheel')})
     # the engine: a steel flywheel (Taran, 0.36.0), a piston for the cylinder, a steel tank for fuel, in steel plate
     G.recipe('diesel_engine', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['SPS', 'FTS'],
         'key': {'S': {'tag': 'forge:plates/steel'}, 'P': item('create:mechanical_piston'),
-                'F': item('mcremix:steel_flywheel'), 'T': item('mcremix:steel_fluid_tank')},
-        'result': item('mcremix:diesel_engine')})
+                'F': item('esoterra_core:steel_flywheel'), 'T': item('esoterra_core:steel_fluid_tank')},
+        'result': item('esoterra_core:diesel_engine')})
 
 
 def tags():
-    m = lambda names: [f'mcremix:{n}' for n in names]
-    D.add_tag('mcremix', 'items', 'coke', m(['coal_coke', 'petroleum_coke']))
-    D.add_tag('mcremix', 'items', 'waxes', ['minecraft:honeycomb', 'mcremix:paraffin_wax'])
+    m = lambda names: [f'esoterra_core:{n}' for n in names]
+    D.add_tag('esoterra_core', 'items', 'coke', m(['coal_coke', 'petroleum_coke']))
+    D.add_tag('esoterra_core', 'items', 'waxes', ['minecraft:honeycomb', 'esoterra_core:paraffin_wax'])
     # the engine runs on a cut drawn hot as it does on the cold one
-    D.add_tag('mcremix', 'fluids', 'diesel', m(['diesel', 'hot_diesel']))
-    D.add_tag('mcremix', 'fluids', 'kerosene', m(['kerosene', 'hot_kerosene']))
-    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['mcremix:diesel_engine', 'mcremix:steel_flywheel'])
+    D.add_tag('esoterra_core', 'fluids', 'diesel', m(['diesel', 'hot_diesel']))
+    D.add_tag('esoterra_core', 'fluids', 'kerosene', m(['kerosene', 'hot_kerosene']))
+    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['esoterra_core:diesel_engine', 'esoterra_core:steel_flywheel'])
 
 
 def damage_types():
     # the hydrogen sulfide in sour gas (SourGasCloud), and the sulfur dioxide off it burnt (SulfurDioxideCloud); armour
     # does nothing for either (gen_assets puts both in bypasses_armor)
     for name in ('sour_gas', 'sulfur_dioxide'):
-        G.write_json(G.data('mcremix', 'damage_type', name + '.json'),
-                     {'message_id': f'mcremix.{name}', 'scaling': 'when_caused_by_living_non_player',
+        G.write_json(G.data('esoterra_core', 'damage_type', name + '.json'),
+                     {'message_id': f'esoterra_core.{name}', 'scaling': 'when_caused_by_living_non_player',
                       'exhaustion': 0.0})
 
 
@@ -640,24 +640,24 @@ def worldgen():
     goes in with the underground decoration, after caves and ancient cities are cut, so it can seal itself off from
     them.
     """
-    G.write_json(G.data('mcremix', 'worldgen', 'configured_feature', 'oil_pocket.json'),
-                 {'type': 'mcremix:oil_pocket', 'config': {}})
-    G.write_json(G.data('mcremix', 'worldgen', 'placed_feature', 'oil_pocket.json'), {
-        'feature': 'mcremix:oil_pocket',
+    G.write_json(G.data('esoterra_core', 'worldgen', 'configured_feature', 'oil_pocket.json'),
+                 {'type': 'esoterra_core:oil_pocket', 'config': {}})
+    G.write_json(G.data('esoterra_core', 'worldgen', 'placed_feature', 'oil_pocket.json'), {
+        'feature': 'esoterra_core:oil_pocket',
         'placement': [{'type': 'minecraft:rarity_filter', 'chance': 36}, {'type': 'minecraft:in_square'},
                       {'type': 'minecraft:height_range',
                        'height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': -40},
                                   'max_inclusive': {'absolute': -16}}},
                       {'type': 'minecraft:biome'}]})
-    G.write_json(G.data('mcremix', 'forge', 'biome_modifier', 'oil_pocket.json'), {
-        'type': 'forge:add_features', 'biomes': '#minecraft:is_overworld', 'features': 'mcremix:oil_pocket',
+    G.write_json(G.data('esoterra_core', 'forge', 'biome_modifier', 'oil_pocket.json'), {
+        'type': 'forge:add_features', 'biomes': '#minecraft:is_overworld', 'features': 'esoterra_core:oil_pocket',
         'step': 'underground_decoration'})
 
 
 # ------------------------------------------------------------------------------------------------ structures
 
 def pipe(*sides):
-    return ('mcremix:steel_fluid_pipe', dict({d: 'true' if d in sides else 'false'
+    return ('esoterra_core:steel_fluid_pipe', dict({d: 'true' if d in sides else 'false'
                                        for d in ('north', 'south', 'east', 'west', 'up', 'down')}, waterlogged='false'))
 
 
@@ -673,7 +673,7 @@ def ponder_schematics():
     out of its top and away to the back.
     """
     deep = ('minecraft:deepslate', {'axis': 'y'})
-    oil = ('mcremix:crude_oil', {'level': '0'})
+    oil = ('esoterra_core:crude_oil', {'level': '0'})
     tank = lambda pos: G.steel_tank(pos)
     b = {}
     G.plate(b, 7, 'cave')
@@ -690,7 +690,7 @@ def ponder_schematics():
     b[(3, 5, 3)] = ('create:hose_pulley', {'facing': 'north'})
     b[(4, 5, 3)] = ('create:creative_motor', {'facing': 'west'})
     b[(2, 5, 3)] = pipe('west', 'east')
-    b[(1, 5, 3)] = ('mcremix:steel_mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
+    b[(1, 5, 3)] = ('esoterra_core:steel_mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
     b[(1, 5, 4)] = ('create:cogwheel', {'axis': 'x', 'waterlogged': 'false'})
     b[(2, 5, 4)] = ('create:creative_motor', {'facing': 'west'})
     b[(0, 5, 3)] = tank((0, 5, 3))
@@ -698,7 +698,7 @@ def ponder_schematics():
 
     b = {}
     G.plate(b, 5, 'plant')
-    b[(2, 1, 2)] = ('mcremix:diesel_engine', {'facing': 'north'})
+    b[(2, 1, 2)] = ('esoterra_core:diesel_engine', {'facing': 'north'})
     b[(1, 1, 2)] = ('create:hand_crank', {'facing': 'west', 'waterlogged': 'false'})
     b[(3, 1, 2)] = ('create:shaft', {'axis': 'x', 'waterlogged': 'false'})
     b[(4, 1, 2)] = ('create:gearbox', {'axis': 'y'})
@@ -709,7 +709,7 @@ def ponder_schematics():
 
     b = {}
     G.plate(b, 5, 'plant')
-    b[(2, 1, 2)] = ('mcremix:steel_furnace', {'chimney': 'true', 'facing': 'north', 'heat': 0, 'lit': 'true'})
+    b[(2, 1, 2)] = ('esoterra_core:steel_furnace', {'chimney': 'true', 'facing': 'north', 'heat': 0, 'lit': 'true'})
     b[(1, 1, 2)] = pipe('west', 'east')
     b[(3, 1, 2)] = pipe('west', 'east')
     for x in (0, 4):
@@ -725,61 +725,61 @@ def ponder_schematics():
 def lang():
     text = {
         # items
-        'item.mcremix.petroleum_coke': 'Petroleum Coke',
-        'item.mcremix.petroleum_coke.tooltip.summary': (
+        'item.esoterra_core.petroleum_coke': 'Petroleum Coke',
+        'item.esoterra_core.petroleum_coke.tooltip.summary': (
             'Bitumen boiled down in a _basin_ over _Searing_ heat. Works wherever _Coal Coke_ does: it burns _Searing_, '
             'makes _steel_, and goes into _cementation packs_, _Carbon Electrodes_ and _Rutile Briquettes_.'),
-        'item.mcremix.paraffin_wax': 'Paraffin Wax',
-        'item.mcremix.paraffin_wax.tooltip.summary': (
+        'item.esoterra_core.paraffin_wax': 'Paraffin Wax',
+        'item.esoterra_core.paraffin_wax.tooltip.summary': (
             'Drops out of _heavy oil_ left to stand cool. Does what _honeycomb_ does: _waxes_ copper and steel, and '
             'makes a _candle_ on string.'),
         # the engine
-        'block.mcremix.diesel_engine': 'Diesel Engine',
-        'block.mcremix.diesel_engine.tooltip.summary': (
+        'block.esoterra_core.diesel_engine': 'Diesel Engine',
+        'block.esoterra_core.diesel_engine.tooltip.summary': (
             'An old stationary engine, opened up: one cylinder, its crank in plain sight, a _flywheel_ and a smoke '
             'stack. Pipe _diesel_ or _kerosene_ into its _back_ or _bottom_, or pour it in by bucket. It gives '
             '_32 RPM_ and _16,384 su_, a whole steam engine\'s worth, burning a bucket of diesel every _50 seconds_. '
             'Kerosene gives _three quarters_ of that.'),
-        'block.mcremix.diesel_engine.tooltip.condition1': 'Starting',
-        'block.mcremix.diesel_engine.tooltip.behaviour1': (
+        'block.esoterra_core.diesel_engine.tooltip.condition1': 'Starting',
+        'block.esoterra_core.diesel_engine.tooltip.behaviour1': (
             'It must be _cranked_: with fuel in it, turn its shaft at _8 RPM_ or more, by a _hand crank_ or any turning '
             'shaft, for _2 seconds_, and it catches, turning the way it was cranked.'),
-        'block.mcremix.diesel_engine.tooltip.condition2': 'Stalling',
-        'block.mcremix.diesel_engine.tooltip.behaviour2': (
+        'block.esoterra_core.diesel_engine.tooltip.condition2': 'Stalling',
+        'block.esoterra_core.diesel_engine.tooltip.behaviour2': (
             'It _stalls_ when it runs _dry_, or when what it drives is _too much_ for it, and must be cranked again.'),
         # 0.46.1, Taran's card: there is no air on the moon to burn diesel in
-        'block.mcremix.diesel_engine.tooltip.condition3': 'On the moon',
-        'block.mcremix.diesel_engine.tooltip.behaviour3': (
+        'block.esoterra_core.diesel_engine.tooltip.condition3': 'On the moon',
+        'block.esoterra_core.diesel_engine.tooltip.behaviour3': (
             'There is no _air_ to burn in: pipe _oxygen_ in with the fuel, _half_ as much as the fuel it burns, or it '
             'won\'t catch, and it _stalls_ when the oxygen runs out.'),
-        'mcremix.goggles.diesel_engine.running': 'Running on %s',
-        'mcremix.goggles.diesel_engine.running_weaker': 'Running on %s: three quarters of its power',
-        'mcremix.goggles.diesel_engine.stalled_dry': 'Stalled: it ran dry',
-        'mcremix.goggles.diesel_engine.stalled_overloaded': 'Stalled: what it drives was too much for it',
-        'mcremix.goggles.diesel_engine.no_fuel': 'Needs diesel or kerosene',
-        'mcremix.goggles.diesel_engine.catching': 'Catching: %s%%',
-        'mcremix.goggles.diesel_engine.crank': 'Crank it to start: its shaft at %s RPM or more for %s seconds',
-        'mcremix.goggles.diesel_engine.fuel': '%s %s / %s mB, %s seconds',
-        'mcremix.goggles.diesel_engine.stalled_no_oxygen': 'Stalled: it ran out of oxygen',
-        'mcremix.goggles.diesel_engine.no_air': 'No air to burn in: pipe in oxygen with the fuel',
-        'mcremix.goggles.diesel_engine.oxygen': 'Oxygen %s / %s mB, %s seconds',
+        'esoterra_core.goggles.diesel_engine.running': 'Running on %s',
+        'esoterra_core.goggles.diesel_engine.running_weaker': 'Running on %s: three quarters of its power',
+        'esoterra_core.goggles.diesel_engine.stalled_dry': 'Stalled: it ran dry',
+        'esoterra_core.goggles.diesel_engine.stalled_overloaded': 'Stalled: what it drives was too much for it',
+        'esoterra_core.goggles.diesel_engine.no_fuel': 'Needs diesel or kerosene',
+        'esoterra_core.goggles.diesel_engine.catching': 'Catching: %s%%',
+        'esoterra_core.goggles.diesel_engine.crank': 'Crank it to start: its shaft at %s RPM or more for %s seconds',
+        'esoterra_core.goggles.diesel_engine.fuel': '%s %s / %s mB, %s seconds',
+        'esoterra_core.goggles.diesel_engine.stalled_no_oxygen': 'Stalled: it ran out of oxygen',
+        'esoterra_core.goggles.diesel_engine.no_air': 'No air to burn in: pipe in oxygen with the fuel',
+        'esoterra_core.goggles.diesel_engine.oxygen': 'Oxygen %s / %s mB, %s seconds',
         # gases
-        'entity.mcremix.sour_gas_cloud': 'Sour Gas',
-        'entity.mcremix.fuel_gas_cloud': 'Fuel Gas',
-        'entity.mcremix.sulfur_dioxide_cloud': 'Sulfur Dioxide',
-        'death.attack.mcremix.sour_gas': '%1$s breathed in sour gas',
-        'death.attack.mcremix.sour_gas.player': '%1$s breathed in sour gas while fighting %2$s',
-        'death.attack.mcremix.sulfur_dioxide': '%1$s choked on sulfur dioxide',
-        'death.attack.mcremix.sulfur_dioxide.player': '%1$s choked on sulfur dioxide while fighting %2$s',
+        'entity.esoterra_core.sour_gas_cloud': 'Sour Gas',
+        'entity.esoterra_core.fuel_gas_cloud': 'Fuel Gas',
+        'entity.esoterra_core.sulfur_dioxide_cloud': 'Sulfur Dioxide',
+        'death.attack.esoterra_core.sour_gas': '%1$s breathed in sour gas',
+        'death.attack.esoterra_core.sour_gas.player': '%1$s breathed in sour gas while fighting %2$s',
+        'death.attack.esoterra_core.sulfur_dioxide': '%1$s choked on sulfur dioxide',
+        'death.attack.esoterra_core.sulfur_dioxide.player': '%1$s choked on sulfur dioxide while fighting %2$s',
         # the Steel Furnace's second feed and new fuels
-        'mcremix.goggles.steel_furnace.waiting_for': 'Needs %s mB of %s with it',
-        'block.mcremix.steel_furnace.tooltip.behaviour1': (
+        'esoterra_core.goggles.steel_furnace.waiting_for': 'Needs %s mB of %s with it',
+        'block.esoterra_core.steel_furnace.tooltip.behaviour1': (
             'Pipe or pour a fluid it works into its _front_, _sides_ or _top_ and it waits in the _feed tank_; a '
             'second fluid a job takes waits in a tank of its own. What it gives waits there for a _pipe_ to draw it '
             'off. _Ethanol_ over _alumina_ in the chamber gives _ethylene_ at _Hot_; _ethylene dichloride_ cracks into '
             '_vinyl chloride_ and _hydrogen chloride_ at _Searing_; _naphtha_ with _steam_ cracks into _ethylene_ and '
             '_fuel gas_ at _Searing_.'),
-        'block.mcremix.steel_furnace.tooltip.behaviour2': (
+        'block.esoterra_core.steel_furnace.tooltip.behaviour2': (
             'Pump _wood spirit_, _ethanol_, _acetone_, _light oil_, _creosote_, _coal tar_, _fuel oil_, _sour gas_, '
             '_hydrogen_, _ethylene_ or _fuel gas_ in from _underneath_ and _light_ it: the faster the pump, the '
             '_hotter_ it burns, up to what that fuel can reach, and anything faster is _lost_. Only _hydrogen_, '
@@ -787,25 +787,25 @@ def lang():
             'plants. Unlit, gas fuel _escapes_ out of the front and liquid fuel _spills_ out. It takes no solid fuel, '
             'no heat from below and no bellows.'),
         # the column's gas outlet
-        'mcremix.goggles.steel_column.gas_over': '%s: a gas, over the top to the condenser',
-        'mcremix.goggles.steel_condenser.gas_venting': '%s mB of gas a second escaping: its gas outlet is full',
+        'esoterra_core.goggles.steel_column.gas_over': '%s: a gas, over the top to the condenser',
+        'esoterra_core.goggles.steel_condenser.gas_venting': '%s mB of gas a second escaping: its gas outlet is full',
         # JEI
-        'mcremix.jei.distilling.gas': 'A gas: it leaves the still by the cow receiver\'s vent, and a steel column '
+        'esoterra_core.jei.distilling.gas': 'A gas: it leaves the still by the cow receiver\'s vent, and a steel column '
                                       'through its condenser, to pipe off from its ends',
-        'mcremix.jei.steel_furnace_fuel.sour': 'Puffs out a mB of sulfur dioxide for every %s mB burnt',
-        'mcremix.jei.diesel_engine': 'Diesel Engine',
-        'mcremix.jei.diesel_engine.piped': 'Piped into its back or bottom, or poured in',
-        'mcremix.jei.diesel_engine.speed': '%s RPM',
-        'mcremix.jei.diesel_engine.capacity': '%s su',
-        'mcremix.jei.diesel_engine.burns': '%s mB/t: %ss a bucket',
-        'mcremix.jei.diesel_engine.crank': 'Crank it to start',
+        'esoterra_core.jei.steel_furnace_fuel.sour': 'Puffs out a mB of sulfur dioxide for every %s mB burnt',
+        'esoterra_core.jei.diesel_engine': 'Diesel Engine',
+        'esoterra_core.jei.diesel_engine.piped': 'Piped into its back or bottom, or poured in',
+        'esoterra_core.jei.diesel_engine.speed': '%s RPM',
+        'esoterra_core.jei.diesel_engine.capacity': '%s su',
+        'esoterra_core.jei.diesel_engine.burns': '%s mB/t: %ss a bucket',
+        'esoterra_core.jei.diesel_engine.crank': 'Crank it to start',
         # the steel flywheel
-        'block.mcremix.steel_flywheel': 'Steel Flywheel',
-        'block.mcremix.steel_flywheel.tooltip.summary': (
+        'block.esoterra_core.steel_flywheel': 'Steel Flywheel',
+        'block.esoterra_core.steel_flywheel.tooltip.summary': (
             'Create\'s _Flywheel_ in _steel_: an imposing wheel to set on a shaft line, and what a _Diesel Engine_ is '
             'built round. Like other steel it _rusts_ where it gets wet, only to its first stage; _honeycomb_ or '
             '_paraffin wax_ keeps it as it is.'),
-        'block.mcremix.steel_flywheel.tooltip.condition1': 'When Powered by Kinetics',
-        'block.mcremix.steel_flywheel.tooltip.behaviour1': 'Starts spinning.',
+        'block.esoterra_core.steel_flywheel.tooltip.condition1': 'When Powered by Kinetics',
+        'block.esoterra_core.steel_flywheel.tooltip.behaviour1': 'Starts spinning.',
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

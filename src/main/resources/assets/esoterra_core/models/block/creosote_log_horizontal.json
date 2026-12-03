@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "esoterra_core:block/creosote_log",
+    "end": "esoterra_core:block/creosote_log_top"
+  }
+}

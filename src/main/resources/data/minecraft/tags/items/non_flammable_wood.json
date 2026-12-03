@@ -1,13 +1,13 @@
 {
   "replace": false,
   "values": [
-    "mcremix:crimson_chest",
-    "mcremix:crimson_trapped_chest",
-    "mcremix:crimson_crafting_table",
-    "mcremix:crimson_barrel",
-    "mcremix:warped_chest",
-    "mcremix:warped_trapped_chest",
-    "mcremix:warped_crafting_table",
-    "mcremix:warped_barrel"
+    "esoterra_core:crimson_chest",
+    "esoterra_core:crimson_trapped_chest",
+    "esoterra_core:crimson_crafting_table",
+    "esoterra_core:crimson_barrel",
+    "esoterra_core:warped_chest",
+    "esoterra_core:warped_trapped_chest",
+    "esoterra_core:warped_crafting_table",
+    "esoterra_core:warped_barrel"
   ]
 }

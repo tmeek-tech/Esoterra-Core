@@ -1,0 +1,29 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "powergrid:heavy_wire_connector"
+    },
+    {
+      "tag": "forge:plates/iron"
+    },
+    {
+      "item": "esoterra_core:quicklime"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "item": "powergrid:thyratron"
+    }
+  ],
+  "min_speed": 256,
+  "heat": "hot",
+  "processingTime": 100
+}

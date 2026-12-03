@@ -1,21 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:plum_terracotta",
-    "mcremix:lilac_terracotta",
-    "mcremix:indigo_terracotta",
-    "mcremix:periwinkle_terracotta",
-    "mcremix:malachite_green_terracotta",
-    "mcremix:mint_terracotta",
-    "mcremix:maroon_terracotta",
-    "mcremix:orchid_terracotta",
-    "mcremix:ochre_terracotta",
-    "mcremix:tan_terracotta",
-    "mcremix:sienna_terracotta",
-    "mcremix:coral_terracotta",
-    "mcremix:teal_terracotta",
-    "mcremix:aqua_terracotta",
-    "mcremix:forest_green_terracotta",
-    "mcremix:sage_terracotta"
+    "esoterra_core:plum_terracotta",
+    "esoterra_core:lilac_terracotta",
+    "esoterra_core:indigo_terracotta",
+    "esoterra_core:periwinkle_terracotta",
+    "esoterra_core:malachite_green_terracotta",
+    "esoterra_core:mint_terracotta",
+    "esoterra_core:maroon_terracotta",
+    "esoterra_core:orchid_terracotta",
+    "esoterra_core:ochre_terracotta",
+    "esoterra_core:tan_terracotta",
+    "esoterra_core:sienna_terracotta",
+    "esoterra_core:coral_terracotta",
+    "esoterra_core:teal_terracotta",
+    "esoterra_core:aqua_terracotta",
+    "esoterra_core:forest_green_terracotta",
+    "esoterra_core:sage_terracotta"
   ]
 }

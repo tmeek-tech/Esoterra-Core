@@ -1,10 +1,10 @@
 {
   "replace": false,
   "entries": [
-    "mcremix:village_contraband",
-    "mcremix:keep_patina",
-    "mcremix:keep_fittings",
-    "mcremix:swap_old_tools",
-    "mcremix:leaf_sticks"
+    "esoterra_core:village_contraband",
+    "esoterra_core:keep_patina",
+    "esoterra_core:keep_fittings",
+    "esoterra_core:swap_old_tools",
+    "esoterra_core:leaf_sticks"
   ]
 }

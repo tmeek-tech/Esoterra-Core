@@ -67,7 +67,7 @@ public class SawTests {
 
 	/** Fits a blade to the saw at {@code pos} straight through its block entity, as setup for a test. */
 	static void fit(GameTestHelper h, BlockPos pos, SawBlades blades) {
-		((FittedBlade) sawAt(h, pos)).mcremix$setBlades(blades);
+		((FittedBlade) sawAt(h, pos)).esoterra_core$setBlades(blades);
 	}
 
 	/** An upward saw with {@code blades} fitted, its shaft running east-west, driven by a creative motor on its west. */
@@ -98,7 +98,7 @@ public class SawTests {
 	}
 
 	static boolean skating(GameTestHelper h, BlockPos pos) {
-		return ((FittedBlade) sawAt(h, pos)).mcremix$isSkating();
+		return ((FittedBlade) sawAt(h, pos)).esoterra_core$isSkating();
 	}
 
 	/** Puts an item on the blade the way a funnel or hopper would. Returns what did not fit. */
@@ -344,7 +344,7 @@ public class SawTests {
 			if (s.getBlock() instanceof SawBlock)
 				beside.put(s.getBlock().getDescriptionId(), String.valueOf(s.getValue(SawBlock.FACING)));
 		}
-		h.assertTrue(beside.size() == 2 && beside.containsKey("block.mcremix.aluminium_mechanical_saw")
+		h.assertTrue(beside.size() == 2 && beside.containsKey("block.esoterra_core.aluminium_mechanical_saw")
 			&& beside.containsKey("block.create.mechanical_saw") && beside.values().stream().allMatch("up"::equals),
 			"an aluminium saw and Create's saw should be placed beside it, facing up: " + beside + " (clicks " + first + ", " + second + ")");
 

@@ -3,7 +3,7 @@
   "category": "redstone",
   "key": {
     "C": {
-      "tag": "mcremix:wooden_chests"
+      "tag": "esoterra_core:wooden_chests"
     },
     "I": {
       "item": "minecraft:iron_ingot"

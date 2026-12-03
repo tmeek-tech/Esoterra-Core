@@ -3,7 +3,7 @@
   "category": "building",
   "ingredients": [
     {
-      "item": "mcremix:aqua_wool"
+      "item": "esoterra_core:aqua_wool"
     },
     {
       "tag": "minecraft:wooden_slabs"

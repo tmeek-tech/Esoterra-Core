@@ -729,43 +729,43 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 			if (escaping != null) {
 				boolean gas = escaping.gas();
 				String key = gas ? "venting" : blocked ? "backing_up" : "spilling";
-				tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.steel_furnace." + key,
+				tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace." + key,
 					escaping.stack(1).getDisplayName()).withStyle(ChatFormatting.GOLD)));
 			} else if (!pool.isEmpty()) {
-				tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.steel_furnace.pooled",
+				tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace.pooled",
 					pool.getFluid().getDisplayName(), pool.getFluidAmount()).withStyle(ChatFormatting.GRAY)));
 			} else {
-				tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.steel_furnace.no_fuel")
+				tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace.no_fuel")
 					.withStyle(ChatFormatting.DARK_GRAY)));
 				return;
 			}
 			tooltip.add(Component.literal("    ")
-				.append(Component.translatable("mcremix.goggles.furnace.unlit").withStyle(ChatFormatting.GOLD)));
+				.append(Component.translatable("esoterra_core.goggles.furnace.unlit").withStyle(ChatFormatting.GOLD)));
 			return;
 		}
 		if (burning == null) {
-			tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.steel_furnace.no_fuel")
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace.no_fuel")
 				.withStyle(ChatFormatting.DARK_GRAY)));
 			return;
 		}
 		HeatLevel at = SteelFurnaceFuels.heatAt(heatBurnt(), ceiling());
-		tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.steel_furnace.burning",
+		tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace.burning",
 			burning.stack(1).getDisplayName(), mb(flow), at.displayName()).withStyle(ChatFormatting.GRAY)));
 		if (enriched())
-			tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.steel_furnace.oxygen",
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace.oxygen",
 				ceiling().displayName()).withStyle(ChatFormatting.AQUA)));
 		if (isRich()) {
-			tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.steel_furnace.rich",
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace.rich",
 				burning.maxFlow()).withStyle(ChatFormatting.GOLD)));
 			return;
 		}
 		for (HeatLevel next : HeatLevel.values())
 			if (next.ordinal() > at.ordinal() && burning.flowFor(next) > 0) {
-				tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.steel_furnace.hotter",
+				tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace.hotter",
 					burning.flowFor(next), next.displayName()).withStyle(ChatFormatting.DARK_GRAY)));
 				return;
 			}
-		tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.steel_furnace.ceiling",
+		tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace.ceiling",
 			burning.stack(1).getDisplayName()).withStyle(ChatFormatting.DARK_GRAY)));
 	}
 
@@ -801,7 +801,7 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 	protected Component slotStatus(int slot) {
 		ItemStack stack = chamber.getStackInSlot(slot);
 		if (getSlotState(slot) == SlotState.IDLE && isCatalyst(stack))
-			return Component.translatable("mcremix.goggles.steel_furnace.catalyst").withStyle(ChatFormatting.AQUA);
+			return Component.translatable("esoterra_core.goggles.steel_furnace.catalyst").withStyle(ChatFormatting.AQUA);
 		return super.slotStatus(slot);
 	}
 
@@ -816,16 +816,16 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 			case WORKING -> Component.literal(
 				(int) (100 * Math.min(1, jobProgress / (float) Math.max(1, jobRequired))) + "%")
 				.withStyle(ChatFormatting.GREEN);
-			case TOO_COLD -> Component.translatable("mcremix.goggles.needs_heat", r.heat().displayName())
+			case TOO_COLD -> Component.translatable("esoterra_core.goggles.needs_heat", r.heat().displayName())
 				.withStyle(ChatFormatting.RED);
 			// every catalyst that would do, ethanol's two among them (0.71.0)
-			case NO_CATALYST -> Component.translatable("mcremix.goggles.steel_furnace.no_catalyst",
+			case NO_CATALYST -> Component.translatable("esoterra_core.goggles.steel_furnace.no_catalyst",
 				SteelFurnaceRecipe.catalystNames(recipes)).withStyle(ChatFormatting.RED);
-			case FULL -> Component.translatable("mcremix.goggles.steel_furnace.full").withStyle(ChatFormatting.GOLD);
+			case FULL -> Component.translatable("esoterra_core.goggles.steel_furnace.full").withStyle(ChatFormatting.GOLD);
 			case WAITING -> feed.getFluidAmount() >= r.feed().getRequiredAmount() && r.coFeed() != null
-				? Component.translatable("mcremix.goggles.steel_furnace.waiting_for", r.coFeed().getRequiredAmount(),
+				? Component.translatable("esoterra_core.goggles.steel_furnace.waiting_for", r.coFeed().getRequiredAmount(),
 					r.coFeed().getMatchingFluidStacks().get(0).getDisplayName()).withStyle(ChatFormatting.GRAY)
-				: Component.translatable("mcremix.goggles.steel_furnace.waiting", r.feed().getRequiredAmount())
+				: Component.translatable("esoterra_core.goggles.steel_furnace.waiting", r.feed().getRequiredAmount())
 					.withStyle(ChatFormatting.GRAY);
 			case IDLE -> Component.empty();
 		};
@@ -837,12 +837,12 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 				.withStyle(ChatFormatting.WHITE)).append(Component.literal(" " + coFeed.getFluidAmount() + " mB")
 				.withStyle(ChatFormatting.GRAY)));
 		if (r != null && r.catalyst() != null && catalystWear > 0)
-			tooltip.add(Component.literal("     ").append(Component.translatable("mcremix.goggles.steel_furnace.wear",
+			tooltip.add(Component.literal("     ").append(Component.translatable("esoterra_core.goggles.steel_furnace.wear",
 				r.catalyst().getItems()[0].getHoverName(), 100 * catalystWear / r.catalystLasts()))
 				.withStyle(ChatFormatting.DARK_GRAY));
 		for (FluidTank tank : products)
 			if (!tank.isEmpty())
-				tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.byproduct",
+				tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.byproduct",
 					tank.getFluid().getDisplayName(), tank.getFluidAmount(), PRODUCT_CAPACITY)
 					.withStyle(ChatFormatting.GRAY)));
 		return true;

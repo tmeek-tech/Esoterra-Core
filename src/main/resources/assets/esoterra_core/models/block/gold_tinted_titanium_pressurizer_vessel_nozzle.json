@@ -1,0 +1,74 @@
+{
+  "textures": {
+    "side": "esoterra_core:block/gold_tinted_titanium_pressurizer_vessel_side",
+    "top": "esoterra_core:block/gold_tinted_titanium_pressurizer_vessel_top",
+    "valve": "esoterra_core:block/pressurizer_valve",
+    "port": "esoterra_core:block/gold_tinted_titanium_pressurizer_side",
+    "particle": "esoterra_core:block/gold_tinted_titanium_pressurizer_vessel_side"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        4,
+        0
+      ],
+      "to": [
+        12,
+        12,
+        2
+      ],
+      "faces": {
+        "east": {
+          "texture": "#side",
+          "uv": [
+            4,
+            8,
+            12,
+            10
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            4,
+            8,
+            12,
+            10
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#side",
+          "uv": [
+            4,
+            8,
+            12,
+            10
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            4,
+            8,
+            12,
+            10
+          ],
+          "rotation": 0
+        },
+        "north": {
+          "texture": "#port",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

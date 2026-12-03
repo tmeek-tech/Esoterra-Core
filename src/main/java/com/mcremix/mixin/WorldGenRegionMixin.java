@@ -21,7 +21,7 @@ public abstract class WorldGenRegionMixin {
 
 	@Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",
 		at = @At("HEAD"), cancellable = true)
-	private void mcremix$noVanillaOre(BlockPos pos, BlockState state, int flags, int recursionLeft,
+	private void esoterra_core$noVanillaOre(BlockPos pos, BlockState state, int flags, int recursionLeft,
 		CallbackInfoReturnable<Boolean> cir) {
 		WorldGenRegion region = (WorldGenRegion) (Object) this;
 		if (!VanillaOres.keptOut(region, state))

@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:ingots/brass"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_brass",
+    "amount": 90
+  }
+}

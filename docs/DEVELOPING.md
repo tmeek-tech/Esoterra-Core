@@ -1,0 +1,134 @@
+# Developing Esoterra: Core
+
+The mod's id is `esoterra_core` (`mcremix` before 0.95.0); its Java code stays in the package `com.mcremix`.
+
+## Building
+
+Needs JDK 17 (Gradle downloads one through the foojay toolchain resolver if none is installed) and network access to:
+
+- `services.gradle.org` and `plugins.gradle.org` (Gradle and its plugins)
+- `maven.neoforged.net`, `maven.minecraftforge.net` (ModDevGradle and Forge)
+- `piston-meta.mojang.com`, `piston-data.mojang.com`, `libraries.minecraft.net`, `resources.download.minecraft.net`
+  (Minecraft itself)
+- `maven.parchmentmc.org` (parameter names)
+- `maven.createmod.net` (Create, Ponder, Flywheel), `maven.ithundxr.dev` (Registrate), `maven.blamejared.com` (JEI)
+- `repo.maven.apache.org` (Maven Central), `api.foojay.io` (JDK download, only if no JDK 17 is installed)
+- `api.modrinth.com` (Create: Power Grid and Architectury API, and the companion mods with `-Pcompanions`)
+- `maven.ftb.dev` (FTB Quests, FTB Library and FTB Teams, only with `-Pquests`)
+
+```
+./gradlew build          # the jar, build/libs/esoterra-core-1.20.1-<version>.jar
+./gradlew runClient      # dev client with Create, Ponder, Flywheel, Power Grid and JEI
+./gradlew runServer
+./gradlew runGameTestServer   # the GameTests in src/gametest; -Pcompanions also loads IW, WWOO and
+                              # Better Combat (runClient takes -Pcompanions too)
+./gradlew runClient -Pquests  # also loads FTB Quests, to see the quest book (/ftbquests open_book)
+./gradlew runClient -PjoinServer=localhost -PponderAudit=check,shots,quit
+                              # with runServer up: plays every Ponder scene, checks its blocks and text keys,
+                              # and shoots it at 1280x720 into run/ponder-audit (tools/ponder_sheets.py lays
+                              # the shots out); only=<scene id> for one scene; with shots, film=<from>-<to>
+                              # shoots every tick from one to the other instead of the keyframes
+./gradlew runClient -Pembeddium   # also loads Embeddium, as Oculus players have it
+```
+
+If `create_version=6.0.8-+` in `gradle.properties` does not resolve, set it to `6.0.7-281`.
+
+## Generated resources
+
+Textures, models, blockstates, lang, loot tables, tags, recipes and Ponder schematics are written by
+`tools/gen_assets.py` (needs Python 3 and Pillow). The script owns `src/main/resources/assets/esoterra_core` and
+`src/main/resources/data` and wipes them each run, so change the script rather than the files. Near the end it runs
+`tools/gen_colours.py`, which writes the new colours' files from vanilla's and Create's purple ones (Create's dyed
+blocks under `assets/create` and `data/create`, bed and shulker box textures under `assets/minecraft`); it reads the
+Minecraft, Forge and Create jars `gradle.properties` names from Gradle's caches, so run `./gradlew compileJava` once
+before it. Ponder text is read
+straight from the `*Scenes.java` classes, so after editing scene text, rerun it:
+
+```
+python3 -m pip install pillow
+python3 tools/gen_assets.py
+```
+
+Most textures are drawn procedurally. The shaft and cog textures only reuse the shape of Create's UV layout
+(`tools/uv_masks.json`) so they fit Create's models, which are referenced as parents, and the gearbox, clutch and
+gearshift casings are drawn from scratch to fit Create's models of them. The brass, iron, steel and aluminium
+pipes, pumps and tanks, and the weathered copper and rusted iron ones, are Create's own copper textures recoloured: they are kept as palettes in
+`tools/create_fluid_textures.json` (Create is MIT licensed). The electric pumps and the sodium-sulfur and lead-acid
+batteries are Power Grid's own pump and Battery recoloured, kept the same way in `tools/powergrid_textures.json` (Create: Power
+Grid is Apache-2.0 licensed). Exposed and weathered iron and exposed steel are drawn clean, then rusted in patches
+(`rust_patches` in `gen_assets.py`). The metal blocks are drawn as each metal is worked
+(`tools/gen_metal_blocks.py`), most of the ores' items pixel by pixel (`tools/gen_ore_items.py`), as are the
+cokes, the iron bloom, slag, bauxite, rutile, the briquettes, titanium sponge and silicon
+(`tools/gen_ingredient_items.py`), and the chemicals' items and the new colours' dyes shaded as vanilla shades its
+items (`tools/gen_chem_items.py`). Each molten metal's still and flowing textures are drawn in its own
+colours (`tools/gen_molten.py`), the hot metals glowing and those that melt low shining like liquid silver. The
+chemical works' other liquids and gases are drawn as what they are (`tools/gen_fluids.py`): thin ones clear, oils and
+tars glossy, cloudy ones milky, the melts glowing, the cryogenic ones boiling and the gases a haze, and crude oil, which
+generates in pools, in small even ripples that tile without lines; salt, warm and cold water use vanilla's water
+textures, tinted. The creosote
+wood, black sand and gold quartz start from a vanilla, Create or Power Grid texture of the same kind, moved to the
+material's colour by `gen_colours.restyle`. The cementation pack and bronze mix are tubs of clay heaped with what goes
+into them (`clay_pack_texture`).
+
+The decorative blocks (catwalks to argon tubes) are written by `tools/gen_decor.py`, which `gen_assets.py` runs last,
+after `gen_colours.py`, adding its lines to the lang file and tags written before it.
+
+The FTB Quests book is written by `tools/gen_quests.py` into `src/main/resources/esoterra_core_questbook` (outside what
+`gen_assets.py` wipes), with the book as data in the script: change the script and run `python3 tools/gen_quests.py`.
+Quest ids come from each quest's key, so keep keys as they are or players lose that quest's progress.
+
+## Layout
+
+```
+src/main/java/com/mcremix/
+  heat/         HeatLevel scale, HeatSources (what counts as hot underneath), BellowsTarget
+  kiln/         The Furnace (the kiln in code): block, block entity, firing recipe type, fuels, furnace lockout
+  bellows/      Bellows block and block entity (what it blows into and why)
+  item/         Coal coke, iron bloom (and anvil hammering), slag
+  smithing/     Stone anvil
+  machines/     Machine tiers: the copper, iron, steel and aluminium machines, casing swaps, fitting bits and blades
+  drilling/     Drill bits and the tiered drill
+  sawing/       Saw blades and the tiered saw
+  movers/       Wooden bearings, pistons, poles, gantries and rope pulleys
+  fluids/       Fluid heat and part ratings, overheating, brass, iron, steel and aluminium pipes, pumps and
+                tanks, copper patina and iron rust, rusted iron leaking, steel pressure boilers, molten metal, rough metal and spills, the chemicals (coal tar to
+                hydrogen, glycol and coolant), salt water from the sea and cold water where it snows, the chlorine
+                cloud, solvent vapour, sour gas, fuel gas and sulfur dioxide, crude oil and its cuts, the steel column's hot cuts, and warm water and hot coolant poured out
+                turning to water and coolant
+  crucible/     The crucible, its melting and alloying recipes, and sand molds
+  lab/          The glass lab: lab glass, the still's pieces, the bench glassware and basin reflux
+  column/       The steel fractionating column, where its cuts go, and the steel condenser and its vapour line
+  oil/          Oil pockets and the diesel engine
+  electrolysis/ The Electrolyser and Carbon Electrodes, vats, settling and electrolysis recipes, and gases let loose
+  heatsink/     The aluminium heat sink and its share of Power Grid's heat model
+  cooling/      Water coolers, radiator panels and what each works with
+  decor/        Steel catwalks, catwalk stairs, railings and caged ladders, creosote timber and posts, argon tubes
+  kinetics/     Shaft, cog, gearbox, clutch, gearshift and chain drive materials, supports, brackets and
+                casings, speed/load limits, friction heat and melting aluminium, and how copper and iron weather,
+                whichever mod adds them
+  village/      Empty and ruined villages, no breeding, village loot filter
+  colour/       The sixteen new colours, their blocks and items, and what joins them to vanilla's and Create's
+  compat/       Immersive Weathering soot, Power Grid heater temperatures (looked up at runtime, no compile dependency),
+                JEI tabs (compiled against JEI's API, loaded only when JEI is installed), and installing the quest
+                book for FTB Quests (plain files, no compile dependency)
+  ores/         The real minerals, their ore blocks in every rock, and the ore bodies laid out by geology
+  metals/       Bronze tools (tin, lead, bronze and solder themselves are in registry/ModMetals)
+  battery/      The sodium-sulfur and lead-acid batteries
+  rocket/       The rocket's sections and stack, its stages, sums, checks and flight, its landing, and its exhaust
+  fusion/       The fusion heater, which boils a boiler on helium-3
+  moon/         The moon: its terrain, regolith, gravity, air, fire and backtank filling
+  ponder/       Ponder scenes and plugin
+  client/       Renderers, Flywheel visuals, partial models, bellows particles and sounds, the moon's sky and air bar,
+                and the rocket's count, landing instruments and smoke
+  mixin/        Kinetic limits, cold furnaces, the heat basins read, fitted bits and blades, Create taking machine
+                tiers and wooden movers for its own and drawing them, the drill and
+                saw goggle lines, the random tick every block's weathering passes through, and the hooks into Create's
+                pipes, tanks, boilers and whistles, and basins settling, tanks holding a vat, open pipe ends letting
+                gas go, Power Grid's fans cooling the support they blow on, and the new colours joining vanilla's
+                dye colours (and the places vanilla counts sixteen)
+src/gametest/   GameTests for the gameplay checklist (never packaged into the jar)
+docs/           FEATURES.md (the full guide), DESIGN.md (the plan), BUILD_NOTES.md (what to check on the first
+                compile, and each version's notes), TEST_REPORT.md, DEVELOPING.md (this file)
+tools/          gen_assets.py, the UV masks it uses and Create's fluid textures it recolours, gen_colours.py and
+                gen_decor.py, and gen_quests.py (the quest book)
+```

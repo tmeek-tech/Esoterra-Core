@@ -72,7 +72,7 @@ public class WoodTests {
 					wrong.add(name + " has no item");
 			}
 			if (!new ItemStack(part(wood, KineticPart.SHAFT)).is(woodenShafts))
-				wrong.add(wood.id + "_shaft is not in mcremix:wooden_shafts");
+				wrong.add(wood.id + "_shaft is not in esoterra_core:wooden_shafts");
 		}
 		h.assertTrue(WoodSpecies.CRIMSON.fireproof && WoodSpecies.WARPED.fireproof && !WoodSpecies.OAK.fireproof,
 			"crimson and warped should be the fireproof woods");

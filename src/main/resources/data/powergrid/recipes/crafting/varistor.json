@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "mcremix:zinc_oxide"
+      "item": "esoterra_core:zinc_oxide"
     },
     {
       "tag": "forge:wires/copper"

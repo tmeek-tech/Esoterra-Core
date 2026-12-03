@@ -32,14 +32,14 @@ public abstract class SheepMixin {
 	@Shadow public abstract boolean isSheared();
 
 	@Inject(method = "getColor", at = @At("HEAD"), cancellable = true)
-	private void mcremix$getColor(CallbackInfoReturnable<DyeColor> cir) {
+	private void esoterra_core$getColor(CallbackInfoReturnable<DyeColor> cir) {
 		byte b = ((Sheep) (Object) this).getEntityData().get(DATA_WOOL_ID);
 		if ((b & MCREMIX_HIGH_COLOUR) != 0)
 			cir.setReturnValue(DyeColor.byId(NewColour.FIRST_ID + (b & 15)));
 	}
 
 	@Inject(method = "setColor", at = @At("HEAD"), cancellable = true)
-	private void mcremix$setColor(DyeColor colour, CallbackInfo ci) {
+	private void esoterra_core$setColor(DyeColor colour, CallbackInfo ci) {
 		Sheep sheep = (Sheep) (Object) this;
 		byte b = sheep.getEntityData().get(DATA_WOOL_ID);
 		int id = colour.getId();
@@ -50,7 +50,7 @@ public abstract class SheepMixin {
 	}
 
 	@Inject(method = "getDefaultLootTable", at = @At("HEAD"), cancellable = true)
-	private void mcremix$lootTable(CallbackInfoReturnable<ResourceLocation> cir) {
+	private void esoterra_core$lootTable(CallbackInfoReturnable<ResourceLocation> cir) {
 		if (isSheared())
 			return;
 		NewColour colour = NewColour.of(getColor());

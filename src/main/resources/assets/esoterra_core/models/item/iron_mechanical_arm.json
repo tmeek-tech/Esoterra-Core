@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/mechanical_arm/item",
+  "textures": {
+    "5": "esoterra_core:block/machine/iron/mechanical_arm",
+    "7": "esoterra_core:block/machine/iron/brass_block",
+    "8": "esoterra_core:block/iron_casing",
+    "particle": "esoterra_core:block/iron_casing"
+  }
+}

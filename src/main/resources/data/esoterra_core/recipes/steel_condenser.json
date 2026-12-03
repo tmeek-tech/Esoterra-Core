@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "esoterra_core:steel_fluid_tank"
+    },
+    {
+      "item": "esoterra_core:steel_fluid_pipe"
+    },
+    {
+      "item": "esoterra_core:steel_fluid_pipe"
+    },
+    {
+      "tag": "forge:plates/copper"
+    },
+    {
+      "tag": "forge:plates/copper"
+    },
+    {
+      "tag": "forge:plates/copper"
+    },
+    {
+      "tag": "forge:plates/copper"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:steel_condenser"
+  }
+}

@@ -6,7 +6,7 @@
       "tag": "forge:wires/solder"
     },
     "W": {
-      "item": "mcremix:silicon_wafer"
+      "item": "esoterra_core:silicon_wafer"
     },
     "C": {
       "tag": "forge:plates/copper"

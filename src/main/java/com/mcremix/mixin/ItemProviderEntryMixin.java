@@ -19,7 +19,7 @@ import net.minecraft.world.item.Item;
 @Mixin(value = ItemProviderEntry.class, remap = false)
 public abstract class ItemProviderEntryMixin {
 	@ModifyReturnValue(method = "is", at = @At("RETURN"))
-	private boolean mcremix$standIns(boolean is, Item item) {
+	private boolean esoterra_core$standIns(boolean is, Item item) {
 		return is || (item instanceof BlockItem block && (Object) this instanceof BlockEntry<?> entry
 			&& CreateStandIn.standsFor(entry, block.getBlock()));
 	}

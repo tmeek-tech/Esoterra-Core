@@ -1,0 +1,34 @@
+{
+  "type": "esoterra_core:distilling",
+  "heat": "warm",
+  "processingTime": 600,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:wood_spirit",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:acetone",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:methanol",
+      "amount": 300
+    },
+    {
+      "fluid": "esoterra_core:vinegar",
+      "amount": 600
+    }
+  ],
+  "boiling_points": [
+    56,
+    65,
+    100
+  ],
+  "close": [
+    true,
+    true
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:sodium_nitrite"
+    },
+    {
+      "item": "esoterra_core:naphthylamine"
+    },
+    {
+      "item": "esoterra_core:naphthylamine"
+    },
+    [
+      {
+        "item": "minecraft:ice"
+      },
+      {
+        "item": "minecraft:packed_ice"
+      }
+    ],
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:naphthyl_diazo_salt",
+      "amount": 250
+    }
+  ]
+}

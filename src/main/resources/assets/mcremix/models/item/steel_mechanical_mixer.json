@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/mechanical_mixer/item",
-  "textures": {
-    "2": "mcremix:block/steel_casing",
-    "4": "mcremix:block/machine/steel/mixer_base_side",
-    "11": "mcremix:block/machine/steel/mechanical_press_top",
-    "particle": "mcremix:block/machine/steel/mixer_base_side"
-  }
-}

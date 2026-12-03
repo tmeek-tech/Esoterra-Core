@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_two_candles",
+  "textures": {
+    "all": "esoterra_core:block/aqua_candle_lit",
+    "particle": "esoterra_core:block/aqua_candle_lit"
+  },
+  "render_type": "minecraft:cutout"
+}

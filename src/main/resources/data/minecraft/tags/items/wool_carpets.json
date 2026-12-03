@@ -1,21 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:plum_carpet",
-    "mcremix:lilac_carpet",
-    "mcremix:indigo_carpet",
-    "mcremix:periwinkle_carpet",
-    "mcremix:malachite_green_carpet",
-    "mcremix:mint_carpet",
-    "mcremix:maroon_carpet",
-    "mcremix:orchid_carpet",
-    "mcremix:ochre_carpet",
-    "mcremix:tan_carpet",
-    "mcremix:sienna_carpet",
-    "mcremix:coral_carpet",
-    "mcremix:teal_carpet",
-    "mcremix:aqua_carpet",
-    "mcremix:forest_green_carpet",
-    "mcremix:sage_carpet"
+    "esoterra_core:plum_carpet",
+    "esoterra_core:lilac_carpet",
+    "esoterra_core:indigo_carpet",
+    "esoterra_core:periwinkle_carpet",
+    "esoterra_core:malachite_green_carpet",
+    "esoterra_core:mint_carpet",
+    "esoterra_core:maroon_carpet",
+    "esoterra_core:orchid_carpet",
+    "esoterra_core:ochre_carpet",
+    "esoterra_core:tan_carpet",
+    "esoterra_core:sienna_carpet",
+    "esoterra_core:coral_carpet",
+    "esoterra_core:teal_carpet",
+    "esoterra_core:aqua_carpet",
+    "esoterra_core:forest_green_carpet",
+    "esoterra_core:sage_carpet"
   ]
 }

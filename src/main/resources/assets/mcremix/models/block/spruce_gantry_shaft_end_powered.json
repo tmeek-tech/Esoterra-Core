@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gantry_shaft_end_powered",
-  "textures": {
-    "0": "mcremix:block/spruce_axis",
-    "1": "mcremix:block/spruce_axis_top",
-    "2": "mcremix:block/machine/spruce/gantry_shaft_powered",
-    "3": "mcremix:block/machine/spruce/cogwheel"
-  }
-}

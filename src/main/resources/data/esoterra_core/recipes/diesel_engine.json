@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "FTS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "P": {
+      "item": "create:mechanical_piston"
+    },
+    "F": {
+      "item": "esoterra_core:steel_flywheel"
+    },
+    "T": {
+      "item": "esoterra_core:steel_fluid_tank"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:diesel_engine"
+  }
+}

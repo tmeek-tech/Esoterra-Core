@@ -37,25 +37,25 @@ public class SteelFurnaceFuelCategory extends AbstractRecipeCategory<SteelFurnac
 	private static final int FURNACE_X = 34, FURNACE_Y = -3, SLOT_X = 7, SLOT_Y = 17;
 
 	public SteelFurnaceFuelCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.steel_furnace_fuel"),
+		super(TYPE, Component.translatable("esoterra_core.jei.steel_furnace_fuel"),
 			gui.createDrawableItemStack(new ItemStack(ModBlocks.STEEL_FURNACE.get())), Page.WIDTH, 48);
 	}
 
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, SteelFurnaceFuels.Fuel fuel, IFocusGroup focuses) {
-		Component note = Component.translatable("mcremix.jei.steel_furnace_fuel.piped");
+		Component note = Component.translatable("esoterra_core.jei.steel_furnace_fuel.piped");
 		Page.fluid(builder.addSlot(RecipeIngredientRole.INPUT, SLOT_X, SLOT_Y)
 				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1))
 			.addFluidStack(fuel.fluid().get(), 1000)
 			.addRichTooltipCallback((view, tooltip) -> {
 				tooltip.add(note);
-				tooltip.add(Component.translatable("mcremix.jei.steel_furnace_fuel.oxygen",
+				tooltip.add(Component.translatable("esoterra_core.jei.steel_furnace_fuel.oxygen",
 					com.mcremix.kiln.SteelFurnaceBlockEntity.FUEL_PER_OXYGEN));
 				if (fuel.sulfurUnits() == 1)
-					tooltip.add(Component.translatable("mcremix.jei.steel_furnace_fuel.sour",
+					tooltip.add(Component.translatable("esoterra_core.jei.steel_furnace_fuel.sour",
 						SteelFurnaceFuels.SULFUR_PER_SOUR_GAS));
 				else if (fuel.sour())
-					tooltip.add(Component.translatable("mcremix.jei.steel_furnace_fuel.hydrogen_sulfide"));
+					tooltip.add(Component.translatable("esoterra_core.jei.steel_furnace_fuel.hydrogen_sulfide"));
 			});
 	}
 
@@ -74,7 +74,7 @@ public class SteelFurnaceFuelCategory extends AbstractRecipeCategory<SteelFurnac
 			int flow = fuel.flowFor(level);
 			if (flow == 0)
 				continue;
-			Component amount = Component.translatable("mcremix.jei.steel_furnace_fuel.rate", flow);
+			Component amount = Component.translatable("esoterra_core.jei.steel_furnace_fuel.rate", flow);
 			graphics.drawString(font, JeiText.heat(level), TABLE_X, y, JeiText.GREY, false);
 			graphics.drawString(font, amount, TABLE_RIGHT - font.width(amount), y, JeiText.GREY, false);
 			y += LINE;
@@ -93,7 +93,7 @@ public class SteelFurnaceFuelCategory extends AbstractRecipeCategory<SteelFurnac
 				continue;
 			if (line-- == 0) {
 				// Create's pumps move 1 mB a tick for every 2 RPM
-				tooltip.add(Component.translatable("mcremix.jei.steel_furnace_fuel.pump", flow * 2));
+				tooltip.add(Component.translatable("esoterra_core.jei.steel_furnace_fuel.pump", flow * 2));
 				return;
 			}
 		}

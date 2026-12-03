@@ -26,7 +26,7 @@ public abstract class SingleAxisRotatingVisualMixin {
 		+ "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;FLnet/minecraft/core/Direction;"
 		+ "Ldev/engine_room/flywheel/api/model/Model;)V", at = @At(value = "INVOKE",
 		target = "Ldev/engine_room/flywheel/api/instance/InstancerProvider;instancer(Ldev/engine_room/flywheel/api/instance/InstanceType;Ldev/engine_room/flywheel/api/model/Model;)Ldev/engine_room/flywheel/api/instance/Instancer;"))
-	private Instancer<?> mcremix$woodenShaft(InstancerProvider provider, InstanceType<?> type, Model model,
+	private Instancer<?> esoterra_core$woodenShaft(InstancerProvider provider, InstanceType<?> type, Model model,
 		Operation<Instancer<?>> original, @Local(argsOnly = true) KineticBlockEntity be) {
 		return original.call(provider, type, ModPartialModels.moverModel(model, be.getBlockState()));
 	}

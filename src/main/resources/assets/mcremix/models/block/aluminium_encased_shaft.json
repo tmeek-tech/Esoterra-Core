@@ -1,7 +1,0 @@
-{
-  "parent": "create:block/encased_shaft/block",
-  "textures": {
-    "casing": "mcremix:block/aluminium_casing",
-    "opening": "mcremix:block/aluminium_gearbox"
-  }
-}

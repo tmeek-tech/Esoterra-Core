@@ -132,13 +132,13 @@ public class SodiumSulfurBatteryBlockEntity extends MultiBlockBatteryEntity impl
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		SodiumSulfurBatteryBlockEntity battery = controllerOrSelf();
-		tooltip.add(line(Component.translatable("block.mcremix.sodium_sulfur_battery")));
-		tooltip.add(line(Component.translatable("mcremix.goggles.sodium_sulfur_battery.charge",
+		tooltip.add(line(Component.translatable("block.esoterra_core.sodium_sulfur_battery")));
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.sodium_sulfur_battery.charge",
 			String.format("%,d", Math.round(battery.energy / 3600)), String.format("%,d", Math.round(battery.capacity / 3600)))
 			.withStyle(ChatFormatting.GRAY)));
 		tooltip.add(line(battery.hot
-			? Component.translatable("mcremix.goggles.sodium_sulfur_battery.hot").withStyle(ChatFormatting.GOLD)
-			: Component.translatable("mcremix.goggles.sodium_sulfur_battery.cold", NEEDS.displayName())
+			? Component.translatable("esoterra_core.goggles.sodium_sulfur_battery.hot").withStyle(ChatFormatting.GOLD)
+			: Component.translatable("esoterra_core.goggles.sodium_sulfur_battery.cold", NEEDS.displayName())
 				.withStyle(ChatFormatting.DARK_GRAY)));
 		return true;
 	}

@@ -1,0 +1,564 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "decor"
+	group: ""
+	icon: "esoterra_core:offroader_wheel"
+	id: "61E3610D62247B9E"
+	images: [ ]
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [ ]
+			description: [
+				"Mechanical bearings, pistons, gantries and rope pulleys come in every wood, before you have andesite alloy, so drawbridges and gates can match what they're built into."
+			]
+			id: "602279B76C948C62"
+			optional: true
+			rewards: [ ]
+			subtitle: "Drawbridges before andesite"
+			tasks: [
+				{
+					id: "49F10C4387D30C1F"
+					item: "esoterra_core:oak_mechanical_bearing"
+					type: "item"
+				}
+			]
+			title: "Wooden Movers"
+			x: 0.0d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"670869AA09CABEE6"
+			]
+			description: [
+				"A Spout of creosote soaks stripped logs and planks into creosote timber, with posts, fences and stairs of its own. It's what kept railway sleepers and telegraph poles from rotting."
+			]
+			id: "24AEC0BA3B84E00B"
+			optional: true
+			rewards: [ ]
+			subtitle: "Soaked dark"
+			tasks: [
+				{
+					id: "591C2E86FE54D811"
+					item: "esoterra_core:creosote_log"
+					type: "item"
+				}
+			]
+			title: "Creosote Timber"
+			x: 1.75d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"77A54992179DB0AA"
+			]
+			description: [
+				"Steel catwalks, catwalk stairs, railings and caged ladders, for getting round a plant without falling into it. They rust where they get wet, but only to the first stage."
+				""
+				"&7Ponder: the catwalk.&r"
+			]
+			id: "085E3568CA79FBD3"
+			optional: true
+			rewards: [ ]
+			subtitle: "Steel walkways"
+			tasks: [
+				{
+					id: "4C8AA820D1A4BD56"
+					item: "esoterra_core:steel_catwalk"
+					type: "item"
+				}
+			]
+			title: "Catwalks"
+			x: 3.5d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"26629077D11A6817"
+			]
+			description: [
+				"Fire titanium plating in a Furnace and it takes the colour of the heat: gold at &6Hot&r, purple at &cSearing&r, blue at &bBlazing&r. A colour only gets deeper, and acid strips it back."
+			]
+			id: "4DDE2D3BF8228432"
+			optional: true
+			rewards: [ ]
+			subtitle: "Tinted by fire"
+			tasks: [
+				{
+					id: "5DB9DAD719DCC5D3"
+					item: "esoterra_core:titanium_plating"
+					type: "item"
+				}
+			]
+			title: "Titanium Plating"
+			x: 5.25d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"541D0DC718F4FF4B"
+			]
+			description: [
+				"Grind bog iron in a Millstone for ochre, the yellow earth people have painted with since the caves. Fire it at &6Hot&r and it burns red-brown: sienna, named for the Tuscan city. White dye pales them to tan and coral."
+			]
+			id: "521471F4E5D12286"
+			optional: true
+			rewards: [ ]
+			subtitle: "Paint from a bog"
+			tasks: [
+				{
+					id: "636182F3062BDFC1"
+					item: "esoterra_core:ochre_dye"
+					type: "item"
+				}
+				{
+					id: "54086886A664C1C1"
+					item: "esoterra_core:sienna_dye"
+					type: "item"
+				}
+			]
+			title: "Ochre and Sienna"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"521471F4E5D12286"
+			]
+			description: [
+				"Each new colour's glazed terracotta is a Victorian encaustic tile. Place four facing round and they join into a bigger figure, as vanilla's do."
+				""
+				"The Victorians copied them from medieval church floors."
+			]
+			id: "16AA9B4C24DF3043"
+			optional: true
+			rewards: [ ]
+			subtitle: "Four make a figure"
+			tasks: [
+				{
+					id: "35AA37E2FCEBD695"
+					item: "esoterra_core:ochre_glazed_terracotta"
+					type: "item"
+				}
+			]
+			title: "Encaustic Tiles"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"0066D6427AE070DE"
+			]
+			description: [
+				"Leave copper in vinegar in a basin with nothing over it and it grows verdigris, the green crust on old copper roofs. That's teal dye. White pales it to aqua."
+				""
+				"Verdigris is old French for 'green of Greece'."
+			]
+			id: "52125DB9A0BB3A7F"
+			optional: true
+			rewards: [ ]
+			subtitle: "What copper grows in vinegar"
+			tasks: [
+				{
+					id: "705F3070209730B1"
+					item: "esoterra_core:teal_dye"
+					type: "item"
+				}
+			]
+			title: "Teal"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"64207D5B90DBDEF5"
+				"670869AA09CABEE6"
+			]
+			description: [
+				"Nitrate light oil into nitrobenzene, then cook that with iron and vinegar into aniline. All basin work; JEI has each step. Every coal tar dye starts here."
+				""
+				"It's named for anil, the indigo plant, because it was first distilled out of indigo."
+				""
+				"&7Ponder: aniline.&r"
+			]
+			id: "669786AA9FFC320E"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "The root of the dyes"
+			tasks: [
+				{
+					id: "18B22A5B43FA1607"
+					item: "esoterra_core:aniline_bucket"
+					type: "item"
+				}
+			]
+			title: "Aniline"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"669786AA9FFC320E"
+				"11220AE969A46307"
+			]
+			description: [
+				"Aniline, hydrochloric acid, sodium nitrite and ice give a diazo salt, and diazo salts are fussy. Unless ice or snow touches whatever holds one, or it stands somewhere cold enough to snow, it breaks down. Heat ruins it outright."
+				""
+				"Real dye works keep theirs on ice too."
+			]
+			id: "71CDBD5925ABB162"
+			rewards: [ ]
+			subtitle: "Diazo salts spoil warm"
+			tasks: [
+				{
+					id: "31D25CF0F09A3F8E"
+					item: "esoterra_core:diazo_salt_bucket"
+					type: "item"
+				}
+			]
+			title: "Keep It on Ice"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"07AC5A965A84976D"
+				"71CDBD5925ABB162"
+			]
+			description: [
+				"Maroon comes from naphthylamine's diazo salt with naphthol, and naphthol needs sulfuric acid. Yellow, orange and red come from diazo salts too, so you'll get plenty of practice."
+				""
+				"Maroon is French marron: chestnut."
+			]
+			id: "3BC182307094DCB0"
+			rewards: [ ]
+			subtitle: "Needs the acid"
+			tasks: [
+				{
+					id: "0C115E697BF86806"
+					item: "esoterra_core:maroon_dye"
+					type: "item"
+				}
+			]
+			title: "Maroon"
+			x: 7.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"07AC5A965A84976D"
+				"71CDBD5925ABB162"
+			]
+			description: [
+				"Naphthol, sodium nitrite and ferric chloride make naphthol green, an old dark green for wool. White pales it to sage."
+			]
+			id: "068F6D66677BE4E5"
+			rewards: [ ]
+			subtitle: "Naphthol, held by iron"
+			tasks: [
+				{
+					id: "6AD3FC5AA98BEC0D"
+					item: "esoterra_core:forest_green_dye"
+					type: "item"
+				}
+			]
+			title: "Forest Green"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"669786AA9FFC320E"
+			]
+			description: [
+				"Aniline and bleach make plum. Aniline made the first coal tar dye too: mauve, in 1856, when 18-year-old William Perkin, trying to make quinine, started the synthetic dye industry by accident."
+				""
+				"It's one of five colours only the dye works makes."
+			]
+			id: "0956CDA252F43600"
+			rewards: [ ]
+			subtitle: "The first coal tar dye"
+			tasks: [
+				{
+					id: "213DB66FB776696A"
+					item: "esoterra_core:plum_dye"
+					type: "item"
+				}
+			]
+			title: "Plum"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"0956CDA252F43600"
+			]
+			description: [
+				"Mix plum, indigo and malachite green with white for lilac, periwinkle and mint, and plum with pink for orchid. Every new colour goes on everything vanilla and Create dye, from wool and glass to seats and sails."
+			]
+			id: "34AE5735B35824F2"
+			optional: true
+			rewards: [ ]
+			subtitle: "Four more colours"
+			tasks: [
+				{
+					id: "54AAD5CD2E12BE0F"
+					item: "esoterra_core:lilac_dye"
+					type: "item"
+				}
+			]
+			title: "Pale Shades"
+			x: 7.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"669786AA9FFC320E"
+			]
+			description: [
+				"Indigo comes from phenylglycine melted with caustic soda, the melt aired into dye. Sodamide in the melt triples it."
+				""
+				"Nearly all the indigo in blue jeans is still made this way."
+			]
+			id: "04E8B0802D9C849E"
+			rewards: [ ]
+			subtitle: "Melted and aired"
+			tasks: [
+				{
+					id: "7BABC094ECB9E5C8"
+					item: "esoterra_core:indigo_dye"
+					type: "item"
+				}
+			]
+			title: "Indigo"
+			x: 3.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"669786AA9FFC320E"
+			]
+			description: [
+				"Benzaldehyde and dimethylaniline give a colourless base, and ferric chloride turns it green at the last step."
+				""
+				"It's named for the mineral's colour. There's no malachite in it."
+			]
+			id: "1AD56936FE4E25EA"
+			rewards: [ ]
+			subtitle: "Turned green at the end"
+			tasks: [
+				{
+					id: "1EC1829B420E2C24"
+					item: "esoterra_core:malachite_green_dye"
+					type: "item"
+				}
+			]
+			title: "Malachite Green"
+			x: 5.25d
+			y: 3.5d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Latex runs under a jungle tree's bark. Fit a Tree Tap to a living trunk, one with its own leaves on top, and it drips into a basin or tank below, a millibucket a second: tap a grove, not a tree."
+				""
+				"Asia's first rubber plantations grew from Brazilian seeds Henry Wickham shipped out in 1876."
+				""
+				"&7Ponder: the tree tap.&r"
+			]
+			id: "37B74A7145EDFFC7"
+			rewards: [ ]
+			subtitle: "Jungle trees bleed"
+			tasks: [
+				{
+					id: "65D8FA45CF0239DB"
+					item: "esoterra_core:latex_bucket"
+					type: "item"
+				}
+			]
+			title: "Tree Tap"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"50BDB9AB61AE564C"
+				"0F1BA0A8623F6A0C"
+			]
+			description: [
+				"Ethanol over a Zinc Catalyst, zinc oxide pressed with alumina, comes off a &6Hot&r Steel Furnace or hot tube as butadiene. A Pressurizer squeezes that with a touch of molten sodium into polybutadiene."
+				""
+				"That's Buna: BUtadiene and NAtrium, sodium's Latin name."
+				""
+				"&7Ponder: polybutadiene.&r"
+			]
+			id: "4758CE5635C6809E"
+			rewards: [ ]
+			subtitle: "No jungle required"
+			tasks: [
+				{
+					id: "4CD0B590A3CEBCF3"
+					item: "esoterra_core:polybutadiene"
+					type: "item"
+				}
+			]
+			title: "Synthetic Rubber"
+			x: 10.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"37B74A7145EDFFC7"
+				"4758CE5635C6809E"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A splash of vinegar sets latex into raw rubber: soft, sticky and no good on a wheel yet. Mixed hot with sulfur, it cures tough and springy. Polybutadiene cures the same way."
+				""
+				"That's vulcanising, which Charles Goodyear worked out in 1839."
+			]
+			id: "2C1CE80B0EF2743E"
+			rewards: [ ]
+			subtitle: "Set, then cured"
+			tasks: [
+				{
+					id: "04881CDB4F205544"
+					item: "esoterra_core:rubber"
+					type: "item"
+				}
+			]
+			title: "Rubber"
+			x: 12.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2C1CE80B0EF2743E"
+				"77A54992179DB0AA"
+			]
+			description: [
+				"Rubber pressed hot round a steel bead makes a tyre, and a tyre on a steel rim makes a wheel. A car takes four."
+			]
+			id: "524442B9A6EFE008"
+			rewards: [ ]
+			subtitle: "Tyres on steel rims"
+			tasks: [
+				{
+					count: 4L
+					id: "45011F6A2F9688F2"
+					item: "esoterra_core:offroader_wheel"
+					type: "item"
+				}
+			]
+			title: "Wheels"
+			x: 14.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"77A54992179DB0AA"
+			]
+			description: [
+				"A steel ladder frame with its gearbox and shafts already in. Set it down where the car will stand: everything else is fitted on the spot."
+			]
+			id: "38208668539E628D"
+			rewards: [ ]
+			subtitle: "The frame it's built on"
+			tasks: [
+				{
+					id: "42E4483C3DE4774D"
+					item: "esoterra_core:offroader_chassis"
+					type: "item"
+				}
+			]
+			title: "Chassis"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"572A092DC2C0A9B6"
+			]
+			description: [
+				"The car takes a Gasoline Engine as it is. Diesels need not apply. It sits down in the hood, so you can watch the pistons go and still see the road: about 160 km/h flat out, on gasoline or, weaker, naphtha."
+			]
+			id: "006A980F75EFA36D"
+			rewards: [ ]
+			subtitle: "Pistons in plain sight"
+			tasks: [
+				{
+					id: "4B23A9D4C9AC4ACE"
+					item: "esoterra_core:gasoline_engine"
+					type: "item"
+				}
+			]
+			title: "Under the Hood"
+			x: 14.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"2468E92E3AA7A9B7"
+			]
+			description: [
+				"Brass casing round a plank deck, a cog on the hood, a trunk at the back and an awning over the lot. The seats are Create's, fitted by hand, four at most."
+				""
+				"Drop a chest of any wood in the trunk, or two of one wood for a double. Dye or a banner dresses the awning."
+			]
+			id: "368E9F5055F31E36"
+			rewards: [ ]
+			subtitle: "Brass, a trunk and an awning"
+			tasks: [
+				{
+					id: "1078B9AFB8FE595D"
+					item: "esoterra_core:offroader_body"
+					type: "item"
+				}
+			]
+			title: "Body"
+			x: 14.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"524442B9A6EFE008"
+				"38208668539E628D"
+				"006A980F75EFA36D"
+				"368E9F5055F31E36"
+			]
+			description: [
+				"Set the chassis down, then click on four wheels, a Gasoline Engine, the body, a seat or four and a chest or two. Pour in gasoline and climb in."
+				""
+				"It drives as a real one does: it leans into corners, slides on ice and crawls up hills a block at a time. Hit something hard and you'll feel it, and so will any mob in the way."
+				""
+				"&7Ponder: any part of the car.&r"
+			]
+			id: "095B9493ADA5D7BB"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Built where it stands"
+			tasks: [
+				{
+					icon: "esoterra_core:offroader_chassis"
+					id: "5E8E8B22E1C5AE54"
+					stat: "esoterra_core:offroader_one_cm"
+					title: "Drive 100 m"
+					type: "stat"
+					value: 10000
+				}
+			]
+			title: "Off-Roader"
+			x: 15.75d
+			y: 0.875d
+		}
+	]
+	subtitle: [
+		"Colour, decoration and a car to drive"
+	]
+	title: "Decor, Dyes and Off-Roading"
+}

@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mcremix:flint_knife",
-    "mcremix:bronze_sword"
+    "esoterra_core:flint_knife",
+    "esoterra_core:bronze_sword"
   ]
 }

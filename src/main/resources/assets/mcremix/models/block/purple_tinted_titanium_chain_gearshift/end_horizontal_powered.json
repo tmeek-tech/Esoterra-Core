@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/encased_chain_drive/end_horizontal",
-  "textures": {
-    "side": "mcremix:block/purple_tinted_titanium_chain_gearshift_on",
-    "particle": "mcremix:block/purple_tinted_titanium_casing",
-    "2": "mcremix:block/purple_tinted_titanium_chain_drive_end"
-  }
-}

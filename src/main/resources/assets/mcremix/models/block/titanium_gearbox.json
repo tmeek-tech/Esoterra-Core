@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/gearbox/block",
-  "textures": {
-    "0": "mcremix:block/titanium_casing",
-    "1": "mcremix:block/titanium_gearbox",
-    "particle": "mcremix:block/titanium_casing"
-  }
-}

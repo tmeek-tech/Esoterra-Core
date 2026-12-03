@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/mechanical_mixer/block",
+  "textures": {
+    "2": "esoterra_core:block/rusted_iron_casing",
+    "4": "esoterra_core:block/machine/rusted_iron/mixer_base_side",
+    "11": "esoterra_core:block/machine/rusted_iron/mechanical_press_top",
+    "particle": "esoterra_core:block/machine/rusted_iron/mixer_base_side"
+  }
+}

@@ -28,7 +28,7 @@ public class MeltingCategory extends AbstractRecipeCategory<MeltingRecipe> {
 	private static final float WALL = 4 / 16f, FLOOR = 2 / 16f, RIM = 13 / 16f;
 
 	public MeltingCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.melting"),
+		super(TYPE, Component.translatable("esoterra_core.jei.melting"),
 			gui.createDrawableItemStack(new ItemStack(ModBlocks.CRUCIBLE.get())), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -55,8 +55,8 @@ public class MeltingCategory extends AbstractRecipeCategory<MeltingRecipe> {
 
 	/** Under a crucible's heat and time: hotter is faster, and so is a big crucible. */
 	static void crucibleTimes(ITooltipBuilder tooltip) {
-		tooltip.add(Component.translatable("mcremix.jei.hotter_is_faster"));
-		tooltip.add(Component.translatable("mcremix.jei.big_crucible"));
+		tooltip.add(Component.translatable("esoterra_core.jei.hotter_is_faster"));
+		tooltip.add(Component.translatable("esoterra_core.jei.big_crucible"));
 	}
 
 	/** A crucible over {@code heat}, its shaft turning and {@code metal} molten in its pot. */

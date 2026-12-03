@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gantry_shaft/block_end",
-  "textures": {
-    "0": "mcremix:block/dark_oak_axis",
-    "1": "mcremix:block/dark_oak_axis_top",
-    "2": "mcremix:block/machine/dark_oak/gantry_shaft",
-    "3": "mcremix:block/machine/dark_oak/cogwheel"
-  }
-}

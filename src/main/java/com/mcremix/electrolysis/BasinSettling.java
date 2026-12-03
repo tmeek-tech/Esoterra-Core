@@ -88,7 +88,7 @@ public class BasinSettling {
 
 	/** Nothing heats it: no fire, or a Blaze Burner with nothing to burn. */
 	public static boolean cool(BasinBlockEntity basin) {
-		HeatLevel heat = ((BasinBlockEntityAccessor) basin).mcremix$getHeatLevel();
+		HeatLevel heat = ((BasinBlockEntityAccessor) basin).esoterra_core$getHeatLevel();
 		return heat == HeatLevel.NONE || heat == HeatLevel.SMOULDERING;
 	}
 

@@ -17,7 +17,7 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 /**
  * A shapeless recipe that gives back the glass bottle a water bottle was poured from, as a bucket recipe gives back the
  * bucket: flour and a water bottle knead into dough (0.41.0), so bread need not wait for iron for a bucket. Written as
- * {@code mcremix:crafting_shapeless_keep_bottle}, otherwise exactly as vanilla's shapeless recipes. Create's mixer gives
+ * {@code esoterra_core:crafting_shapeless_keep_bottle}, otherwise exactly as vanilla's shapeless recipes. Create's mixer gives
  * the bottle back through this; its Mechanical Crafter through {@code MechanicalCrafterBlockEntityMixin}.
  */
 public class KeepBottleRecipe extends ShapelessRecipe {

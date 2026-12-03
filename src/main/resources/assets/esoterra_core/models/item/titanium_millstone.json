@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/millstone/item",
+  "textures": {
+    "0": "esoterra_core:block/titanium_gearbox",
+    "5": "esoterra_core:block/machine/titanium/millstone",
+    "particle": "esoterra_core:block/titanium_casing"
+  }
+}

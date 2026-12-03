@@ -84,27 +84,27 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 		for (Holder<Block> holder : BuiltInRegistries.BLOCK.getTagOrEmpty(tag)) {
 			Block block = holder.value();
 			if (block == Blocks.LAVA)
-				add(below, notes, Items.LAVA_BUCKET, "mcremix.jei.below.lava");
+				add(below, notes, Items.LAVA_BUCKET, "esoterra_core.jei.below.lava");
 			else if (block == Blocks.FIRE)
-				add(below, notes, Items.FLINT_AND_STEEL, "mcremix.jei.below.fire");
+				add(below, notes, Items.FLINT_AND_STEEL, "esoterra_core.jei.below.fire");
 			else if (block == Blocks.SOUL_FIRE)
-				add(below, notes, Items.SOUL_SOIL, "mcremix.jei.below.soul_fire");
+				add(below, notes, Items.SOUL_SOIL, "esoterra_core.jei.below.soul_fire");
 			else if (block instanceof RocketEngineBlock && block.asItem() != Items.AIR)
-				add(below, notes, block.asItem(), "mcremix.jei.below.rocket_engine");
+				add(below, notes, block.asItem(), "esoterra_core.jei.below.rocket_engine");
 			else if (block.asItem() != Items.AIR)
 				add(below, notes, block.asItem(), null);
 		}
 		// Create's blaze burner, by how well it is fed
 		String burner = switch (heat) {
-			case WARM -> "mcremix.jei.below.hungry_burner";
-			case SEARING -> "mcremix.jei.below.fed_burner";
-			case BLAZING -> "mcremix.jei.below.superheated_burner";
+			case WARM -> "esoterra_core.jei.below.hungry_burner";
+			case SEARING -> "esoterra_core.jei.below.fed_burner";
+			case BLAZING -> "esoterra_core.jei.below.superheated_burner";
 			default -> null;
 		};
 		if (burner != null)
 			add(below, notes, AllBlocks.BLAZE_BURNER.asItem(), burner);
 		if (heat == HeatLevel.BLAZING)
-			add(below, notes, AllItems.BLAZE_CAKE.get(), "mcremix.jei.below.superheated_burner");
+			add(below, notes, AllItems.BLAZE_CAKE.get(), "esoterra_core.jei.below.superheated_burner");
 		// electric heaters count by temperature
 		int celsius = switch (heat) {
 			case WARM -> 200;
@@ -116,7 +116,7 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 			Item item = holder.value().asItem();
 			if (item != Items.AIR) {
 				below.add(new ItemStack(item));
-				notes.put(item, Component.translatable("mcremix.jei.below.electric", celsius));
+				notes.put(item, Component.translatable("esoterra_core.jei.below.electric", celsius));
 			}
 		}
 		return below;
@@ -129,14 +129,14 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 	}
 
 	public KilnHeatCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.kiln_heat"),
+		super(TYPE, Component.translatable("esoterra_core.jei.kiln_heat"),
 			gui.createDrawableItemStack(new ItemStack(ModBlocks.BELLOWS.get())), Page.WIDTH, Page.HEIGHT);
 	}
 
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, Display recipe, IFocusGroup focuses) {
 		if (!recipe.fuels().isEmpty()) {
-			Component lit = Component.translatable("mcremix.jei.fuel.lit");
+			Component lit = Component.translatable("esoterra_core.jei.fuel.lit");
 			builder.addSlot(RecipeIngredientRole.INPUT, FUEL_X, SLOT_Y)
 				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1)
 				.addItemStacks(recipe.fuels())
@@ -150,7 +150,7 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 					.map(stack -> recipe.notes().get(stack.getItem()))
 					.ifPresent(tooltip::add));
 		if (recipe.fanned()) {
-			Component note = Component.translatable("mcremix.jei.fanned.note", JeiText.heat(HeatLevel.byId(recipe.heat().ordinal() - 1)));
+			Component note = Component.translatable("esoterra_core.jei.fanned.note", JeiText.heat(HeatLevel.byId(recipe.heat().ordinal() - 1)));
 			builder.addSlot(RecipeIngredientRole.CATALYST, BELOW_X, FANNED_Y)
 				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1)
 				.addItemStack(new ItemStack(ModBlocks.BELLOWS.get()))
@@ -169,11 +169,11 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 		Page.bar(graphics, true, JeiText.heat(recipe.heat()), null, false);
 
 		if (!recipe.fuels().isEmpty())
-			caption(graphics, "mcremix.jei.fuel", FUEL_X, SLOT_Y);
+			caption(graphics, "esoterra_core.jei.fuel", FUEL_X, SLOT_Y);
 		if (!recipe.below().isEmpty())
-			caption(graphics, "mcremix.jei.below", BELOW_X, SLOT_Y);
+			caption(graphics, "esoterra_core.jei.below", BELOW_X, SLOT_Y);
 		if (recipe.fanned())
-			caption(graphics, "mcremix.jei.fanned", BELOW_X, FANNED_Y);
+			caption(graphics, "esoterra_core.jei.fanned", BELOW_X, FANNED_Y);
 	}
 
 	/** A word over the slot at ({@code x}, {@code y}). */

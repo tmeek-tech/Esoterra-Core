@@ -1,9 +1,9 @@
 {
   "replace": false,
   "values": [
-    "mcremix:red_mud_brick_stairs",
-    "mcremix:cobbled_anorthosite_stairs",
-    "mcremix:polished_anorthosite_stairs",
-    "mcremix:anorthosite_brick_stairs"
+    "esoterra_core:red_mud_brick_stairs",
+    "esoterra_core:cobbled_anorthosite_stairs",
+    "esoterra_core:polished_anorthosite_stairs",
+    "esoterra_core:anorthosite_brick_stairs"
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/rope_pulley/block",
+  "textures": {
+    "1": "esoterra_core:block/machine/bamboo/rope_pulley",
+    "particle": "esoterra_core:block/machine/bamboo/gearbox"
+  }
+}

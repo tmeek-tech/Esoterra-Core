@@ -1,0 +1,13 @@
+{
+  "parent": "create:block/gantry_carriage/item",
+  "textures": {
+    "0": "esoterra_core:block/spruce_axis",
+    "10": "esoterra_core:block/machine/spruce/pinion",
+    "11": "esoterra_core:block/spruce_axis_top",
+    "12": "esoterra_core:block/machine/spruce/pinion_bottom",
+    "3": "esoterra_core:block/machine/spruce/cogwheel",
+    "9": "esoterra_core:block/machine/spruce/windmill_bearing_side",
+    "opening": "esoterra_core:block/machine/spruce/gearbox",
+    "particle": "esoterra_core:block/machine/spruce/andesite_casing"
+  }
+}

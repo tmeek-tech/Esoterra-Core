@@ -27,7 +27,7 @@ public abstract class BearingVisualMixin<B extends KineticBlockEntity> extends O
 
 	@ModifyExpressionValue(method = "<init>", at = @At(value = "FIELD",
 		target = "Lcom/simibubi/create/AllPartialModels;BEARING_TOP:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"))
-	private PartialModel mcremix$woodenTop(PartialModel top) {
+	private PartialModel esoterra_core$woodenTop(PartialModel top) {
 		return ModPartialModels.machinePart(top, blockEntity.getBlockState());
 	}
 }

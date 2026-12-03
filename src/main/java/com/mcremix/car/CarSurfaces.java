@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * What a block is to a tyre (0.48.0): first by the block tags mcremix:car_surfaces/&lt;surface&gt; (so a pack can sort
+ * What a block is to a tyre (0.48.0): first by the block tags esoterra_core:car_surfaces/&lt;surface&gt; (so a pack can sort
  * its own blocks), then by what the block is in the vanilla game, then by the sound it makes underfoot. Anything else is
  * road.
  */

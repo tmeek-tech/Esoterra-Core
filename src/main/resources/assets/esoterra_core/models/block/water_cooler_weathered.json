@@ -1,0 +1,8 @@
+{
+  "parent": "esoterra_core:block/water_cooler",
+  "textures": {
+    "top": "esoterra_core:block/water_cooler_top_weathered",
+    "side": "esoterra_core:block/water_cooler_side_weathered",
+    "particle": "esoterra_core:block/water_cooler_side_weathered"
+  }
+}

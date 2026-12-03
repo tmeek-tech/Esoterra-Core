@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLA",
+    "L  ",
+    "IC "
+  ],
+  "key": {
+    "L": {
+      "tag": "forge:plates/brass"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "I": {
+      "item": "create:precision_mechanism"
+    },
+    "C": {
+      "item": "esoterra_core:iron_casing"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:iron_mechanical_arm"
+  }
+}

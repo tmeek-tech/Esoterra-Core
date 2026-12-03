@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:base_stone_nether",
+    "#forge:cobblestone",
+    "#forge:stone",
+    "minecraft:smooth_stone",
+    "esoterra_core:stone_anvil",
+    "esoterra_core:chipped_stone_anvil",
+    "esoterra_core:damaged_stone_anvil"
+  ]
+}

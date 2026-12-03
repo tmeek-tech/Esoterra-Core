@@ -16,13 +16,13 @@ import net.minecraft.core.BlockPos;
 @Mixin(value = ThermalBehaviour.class, remap = false)
 public interface ThermalBehaviourAccessor {
 	@Accessor("thermalMass")
-	float mcremix$getThermalMass();
+	float esoterra_core$getThermalMass();
 
 	@Accessor("trackedBehaviour")
 	@Nullable
-	BlockPos mcremix$getTrackedBehaviour();
+	BlockPos esoterra_core$getTrackedBehaviour();
 
 	/** How many times faster than in still air it sheds heat, for the fans blowing through it (1 with none). */
 	@Accessor("totalCoolingFactorMultiplier")
-	float mcremix$getCoolingMultiplier();
+	float esoterra_core$getCoolingMultiplier();
 }

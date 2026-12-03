@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "ingredients": [
+    {
+      "tag": "forge:nuggets/iron"
+    },
+    {
+      "fluid": "esoterra_core:chlorine",
+      "amount": 250
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:ferric_chloride",
+      "amount": 250
+    }
+  ]
+}

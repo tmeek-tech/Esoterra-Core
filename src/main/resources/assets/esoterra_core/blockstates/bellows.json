@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "esoterra_core:block/bellows"
+    },
+    "facing=east": {
+      "model": "esoterra_core:block/bellows",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "esoterra_core:block/bellows",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "esoterra_core:block/bellows",
+      "y": 270
+    }
+  }
+}

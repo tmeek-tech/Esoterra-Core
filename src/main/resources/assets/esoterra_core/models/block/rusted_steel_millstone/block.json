@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/millstone/block",
+  "textures": {
+    "0": "esoterra_core:block/rusted_steel_gearbox",
+    "5": "esoterra_core:block/machine/rusted_steel/millstone",
+    "particle": "esoterra_core:block/rusted_steel_casing"
+  }
+}

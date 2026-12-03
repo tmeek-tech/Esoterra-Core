@@ -10,11 +10,11 @@
       "chance": 100.0
     },
     {
-      "item": "mcremix:steel_sheet",
+      "item": "esoterra_core:steel_sheet",
       "chance": 5.0
     },
     {
-      "item": "mcremix:steel_nugget",
+      "item": "esoterra_core:steel_nugget",
       "chance": 3.0
     }
   ],

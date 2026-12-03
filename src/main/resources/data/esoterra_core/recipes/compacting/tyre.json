@@ -1,0 +1,35 @@
+{
+  "type": "create:compacting",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:rubber"
+    },
+    {
+      "item": "esoterra_core:rubber"
+    },
+    {
+      "item": "esoterra_core:rubber"
+    },
+    {
+      "item": "esoterra_core:rubber"
+    },
+    {
+      "item": "esoterra_core:rubber"
+    },
+    {
+      "item": "esoterra_core:rubber"
+    },
+    {
+      "item": "esoterra_core:steel_nugget"
+    },
+    {
+      "item": "esoterra_core:steel_nugget"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:tyre"
+    }
+  ]
+}

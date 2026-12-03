@@ -1,7 +1,0 @@
-{
-  "parent": "create:block/rope_pulley/block",
-  "textures": {
-    "1": "mcremix:block/machine/mangrove/rope_pulley",
-    "particle": "mcremix:block/machine/mangrove/gearbox"
-  }
-}

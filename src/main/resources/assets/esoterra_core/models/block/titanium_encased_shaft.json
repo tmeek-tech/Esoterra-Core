@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/encased_shaft/block",
+  "textures": {
+    "casing": "esoterra_core:block/titanium_casing",
+    "opening": "esoterra_core:block/titanium_gearbox"
+  }
+}

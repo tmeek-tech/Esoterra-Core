@@ -9,5 +9,5 @@ import net.minecraftforge.fluids.FluidType;
 @Mixin(value = FluidType.class, remap = false)
 public interface FluidTypeAccessor {
 	@Accessor("renderProperties")
-	void mcremix$setRenderProperties(Object properties);
+	void esoterra_core$setRenderProperties(Object properties);
 }

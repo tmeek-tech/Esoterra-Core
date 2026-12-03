@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Generates Minecraft Remix's resource files: textures, block/item models, blockstates, lang, loot tables,
+Generates Esoterra: Core's resource files: textures, block/item models, blockstates, lang, loot tables,
 tags, recipes, ponder schematics and ponder text. Run from the repository root:
 
     python3 tools/gen_assets.py
 
 Everything it writes is plain data and is committed, so the mod builds without running this script.
-It owns src/main/resources/assets/mcremix and src/main/resources/data outright and wipes them first: edit this
+It owns src/main/resources/assets/esoterra_core and src/main/resources/data outright and wipes them first: edit this
 script, not the files it writes.
 Ponder text is read straight out of the scene classes so the English stays next to the scene code.
 Needs Pillow (python3 -m pip install pillow).
@@ -27,7 +27,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'src', 'main', 'resources')
-ASSETS = os.path.join(RES, 'assets', 'mcremix')
+ASSETS = os.path.join(RES, 'assets', 'esoterra_core')
 DATA = os.path.join(RES, 'data')
 MASKS = json.load(open(os.path.join(ROOT, 'tools', 'uv_masks.json')))
 
@@ -1275,7 +1275,7 @@ def all_faces(tex, skip=()):
 
 
 def kiln_model(chimney=True):
-    """The Furnace (mcremix:kiln; the kiln in code), in vanilla's furnace textures so it reads as a furnace at a
+    """The Furnace (esoterra_core:kiln; the kiln in code), in vanilla's furnace textures so it reads as a furnace at a
     glance. Its front (north) is cut open: a low firebox opening (y 2-5) and a chamber opening (y 7-12) above a grate,
     with the side texture running on round them, so the stonework matches the other faces. The chimney stub on top
     is left out when something rests on it (KilnBlock.CHIMNEY)."""
@@ -1306,8 +1306,8 @@ def kiln_model(chimney=True):
     return {
         'parent': 'block/block',
         'textures': {'particle': 'minecraft:block/furnace_side', 'side': 'minecraft:block/furnace_side',
-                     'top': 'minecraft:block/furnace_top', 'inside': 'mcremix:block/kiln_inside',
-                     'embers': 'mcremix:block/kiln_ash', 'grate': 'mcremix:block/kiln_grate'},
+                     'top': 'minecraft:block/furnace_top', 'inside': 'esoterra_core:block/kiln_inside',
+                     'embers': 'esoterra_core:block/kiln_ash', 'grate': 'esoterra_core:block/kiln_grate'},
         'elements': elements,
     }
 
@@ -1351,8 +1351,8 @@ def bellows_parts():
         boxed([7.5, 10, 12], [8.5, 11, 13], M, faces=('north', 'east', 'west', 'up', 'down')),
     ]
     textures = {'particle': 'minecraft:block/spruce_planks', 'planks': 'minecraft:block/spruce_planks',
-                'casing': 'create:block/andesite_casing', 'nozzle': 'mcremix:block/bellows_nozzle',
-                'leather': 'mcremix:block/bellows_leather', 'metal': 'create:block/andesite_block',
+                'casing': 'create:block/andesite_casing', 'nozzle': 'esoterra_core:block/bellows_nozzle',
+                'leather': 'esoterra_core:block/bellows_leather', 'metal': 'create:block/andesite_block',
                 'axis': 'create:block/axis', 'axis_top': 'create:block/axis_top'}
 
     def model(elements):
@@ -1386,7 +1386,7 @@ MACHINE_TIERS = ('copper', 'iron', 'steel', 'aluminium', 'titanium')
 
 def machines(*kinds):
     """Every tier of these machines (all of them when none are named), as block ids."""
-    return [f'mcremix:{tier}_{kind}' for kind in TIERED_MACHINES if not kinds or kind in kinds
+    return [f'esoterra_core:{tier}_{kind}' for kind in TIERED_MACHINES if not kinds or kind in kinds
             for tier in MACHINE_TIERS]
 
 
@@ -1399,9 +1399,9 @@ def blade_name(material):
 
 
 # each tier's casing (EncasingCasing), which its machines are crafted with and swapped to
-TIER_CASINGS = {'copper': 'create:copper_casing', 'iron': 'mcremix:iron_casing',
-                'steel': 'mcremix:steel_casing', 'aluminium': 'mcremix:aluminium_casing',
-                'titanium': 'mcremix:titanium_casing'}
+TIER_CASINGS = {'copper': 'create:copper_casing', 'iron': 'esoterra_core:iron_casing',
+                'steel': 'esoterra_core:steel_casing', 'aluminium': 'esoterra_core:aluminium_casing',
+                'titanium': 'esoterra_core:titanium_casing'}
 # the textures of Create's models for each machine that a tier changes, the block's, the item's and those of the arm's
 # moving parts (ModPartialModels): a texture of tools/create_machine_textures.json in the tier's colours, or the tier's
 # own casing, gearbox face or chain drive. The rest (heads, blades, axles, the arm's cog) stay Create's
@@ -1540,9 +1540,9 @@ def stone_anvil_model(wear):
     name = STONE_ANVILS[wear]
     return {
         'parent': 'block/block',
-        'textures': {'particle': f'mcremix:block/{name}_side', 'foot': 'minecraft:block/cobblestone',
-                     'waist': 'minecraft:block/stone', 'top': f'mcremix:block/{name}_top',
-                     'side': f'mcremix:block/{name}_side', 'broken': 'mcremix:block/stone_anvil_broken'},
+        'textures': {'particle': f'esoterra_core:block/{name}_side', 'foot': 'minecraft:block/cobblestone',
+                     'waist': 'minecraft:block/stone', 'top': f'esoterra_core:block/{name}_top',
+                     'side': f'esoterra_core:block/{name}_side', 'broken': 'esoterra_core:block/stone_anvil_broken'},
         'elements': elements,
     }
 
@@ -1595,7 +1595,7 @@ BRACKET_TURNS = {('false', 'down'): (180, 0, 'ground'), ('false', 'east'): (0, 0
 
 def bracket_states(tex):
     return {f'axis_along_first={first},facing={facing},type={kind}': dict(
-                {'model': f'mcremix:block/bracket/{tex}/{kind}_{lie}'}, **({'x': x} if x else {}), **({'y': y} if y else {}))
+                {'model': f'esoterra_core:block/bracket/{tex}/{kind}_{lie}'}, **({'x': x} if x else {}), **({'y': y} if y else {}))
             for (first, facing), (x, y, lie) in BRACKET_TURNS.items() for kind in ('cog', 'pipe', 'shaft')}
 
 
@@ -1676,7 +1676,7 @@ def large_cogwheel_base(name):
 def clockwork_models():
     """Brass shafts and cogs look fine and delicate, like a clock's works (Taran): a slender plain arbor, and thin
     spoked wheels with slender teeth, the large one with a hoop across its spokes."""
-    textures = {'0': 'mcremix:block/brass_clockwork', 'particle': 'mcremix:block/brass_clockwork'}
+    textures = {'0': 'esoterra_core:block/brass_clockwork', 'particle': 'esoterra_core:block/brass_clockwork'}
     small = clockwork_wheel(6, 9, 8, [0, 45], 1)
     large = clockwork_wheel(11.5, 15, 16, [0, 22.5, 45, -22.5], 1.5, hoop=6)
     half_side = {'uv': [0, 8, 3, 16], 'rotation': 90, 'texture': '#0'}
@@ -1749,7 +1749,7 @@ def clock_bridge_model(kind, lie):
             frm, to = turned(frm, to)
         elements.append(clockwork_box([round(c, 3) for c in frm], [round(c, 3) for c in to], turn=turn, axis='z'))
     return {'parent': 'block/block',
-            'textures': {'0': 'mcremix:block/brass_clockwork', 'particle': 'mcremix:block/brass_clockwork'},
+            'textures': {'0': 'esoterra_core:block/brass_clockwork', 'particle': 'esoterra_core:block/brass_clockwork'},
             'elements': elements}
 
 
@@ -1757,43 +1757,43 @@ def gen_models_and_states():
     for capped in ('', '_capped'):
         write_json(asset('models', 'block', f'kiln{capped}.json'), kiln_model(chimney=not capped))
         write_json(asset('models', 'block', f'kiln_lit{capped}.json'), {
-            'parent': f'mcremix:block/kiln{capped}',
-            'textures': {'inside': 'mcremix:block/kiln_inside_lit', 'embers': 'mcremix:block/kiln_embers'}})
+            'parent': f'esoterra_core:block/kiln{capped}',
+            'textures': {'inside': 'esoterra_core:block/kiln_inside_lit', 'embers': 'esoterra_core:block/kiln_embers'}})
         # heated from underneath with its own fire out: the inside glows over cold ash
         write_json(asset('models', 'block', f'kiln_hot{capped}.json'), {
-            'parent': f'mcremix:block/kiln{capped}', 'textures': {'inside': 'mcremix:block/kiln_inside_lit'}})
+            'parent': f'esoterra_core:block/kiln{capped}', 'textures': {'inside': 'esoterra_core:block/kiln_inside_lit'}})
     variants_kiln = {}
     for facing, y in [('north', 0), ('east', 90), ('south', 180), ('west', 270)]:
         for heat in range(5):
             for chimney in ('false', 'true'):
                 for lit in ('false', 'true'):
                     look = '_lit' if lit == 'true' else '_hot' if heat > 0 else ''
-                    v = {'model': f'mcremix:block/kiln{look}' + ('' if chimney == 'true' else '_capped')}
+                    v = {'model': f'esoterra_core:block/kiln{look}' + ('' if chimney == 'true' else '_capped')}
                     if y:
                         v['y'] = y
                     variants_kiln[f'chimney={chimney},facing={facing},heat={heat},lit={lit}'] = v
     write_json(asset('blockstates', 'kiln.json'), {'variants': variants_kiln})
-    write_json(asset('models', 'item', 'kiln.json'), {'parent': 'mcremix:block/kiln'})
+    write_json(asset('models', 'item', 'kiln.json'), {'parent': 'esoterra_core:block/kiln'})
     # the Steel Furnace: the Furnace's shape, cased in steel
-    steel = 'mcremix:block/steel_casing'
+    steel = 'esoterra_core:block/steel_casing'
     for capped in ('', '_capped'):
         write_json(asset('models', 'block', f'steel_furnace{capped}.json'), {
-            'parent': f'mcremix:block/kiln{capped}', 'textures': {'particle': steel, 'side': steel, 'top': steel}})
+            'parent': f'esoterra_core:block/kiln{capped}', 'textures': {'particle': steel, 'side': steel, 'top': steel}})
         write_json(asset('models', 'block', f'steel_furnace_lit{capped}.json'), {
-            'parent': f'mcremix:block/steel_furnace{capped}',
-            'textures': {'inside': 'mcremix:block/kiln_inside_lit', 'embers': 'mcremix:block/kiln_embers'}})
+            'parent': f'esoterra_core:block/steel_furnace{capped}',
+            'textures': {'inside': 'esoterra_core:block/kiln_inside_lit', 'embers': 'esoterra_core:block/kiln_embers'}})
         write_json(asset('models', 'block', f'steel_furnace_hot{capped}.json'), {
-            'parent': f'mcremix:block/steel_furnace{capped}', 'textures': {'inside': 'mcremix:block/kiln_inside_lit'}})
+            'parent': f'esoterra_core:block/steel_furnace{capped}', 'textures': {'inside': 'esoterra_core:block/kiln_inside_lit'}})
     write_json(asset('blockstates', 'steel_furnace.json'), {'variants': {
         k: dict(v, model=v['model'].replace('block/kiln', 'block/steel_furnace')) for k, v in variants_kiln.items()}})
-    write_json(asset('models', 'item', 'steel_furnace.json'), {'parent': 'mcremix:block/steel_furnace'})
+    write_json(asset('models', 'item', 'steel_furnace.json'), {'parent': 'esoterra_core:block/steel_furnace'})
 
     for name in ('large_cogwheel', 'large_cogwheel_shaftless'):
         write_json(asset('models', 'block', name + '_base.json'), large_cogwheel_base(name))
     for tex in TEXTURE_STAGES:
-        t = lambda n: f'mcremix:block/{tex}_{n}'
+        t = lambda n: f'esoterra_core:block/{tex}_{n}'
         # what turns in a holder: its own material's shafts, plain titanium in a tinted titanium one
-        a = lambda n: f'mcremix:block/{"titanium" if holds_only(tex) else tex}_{n}'
+        a = lambda n: f'esoterra_core:block/{"titanium" if holds_only(tex) else tex}_{n}'
         if not holds_only(tex):
             write_json(asset('models', 'block', f'{tex}_shaft.json'), {
                 'parent': 'create:block/shaft',
@@ -1842,11 +1842,11 @@ def gen_models_and_states():
                 'textures': {'0': t('cogwheel_axis'), '3': t('axis_top'), '1_2': t('cogwheel'),
                              'particle': t('cogwheel')}})
             write_json(asset('models', 'block', f'{tex}_large_cogwheel.json'), {
-                'parent': 'mcremix:block/large_cogwheel_base',
+                'parent': 'esoterra_core:block/large_cogwheel_base',
                 'textures': {'0': t('cogwheel_axis'), '3': t('axis_top'), '4': t('large_cogwheel'),
                              'particle': t('large_cogwheel')}})
             write_json(asset('models', 'block', f'{tex}_large_cogwheel_shaftless.json'), {
-                'parent': 'mcremix:block/large_cogwheel_shaftless_base',
+                'parent': 'esoterra_core:block/large_cogwheel_shaftless_base',
                 'textures': {'4': t('large_cogwheel'), 'particle': t('large_cogwheel')}})
             # an encased cog turns without its shaft, which comes out of the casing in halves where a shaft meets it
             write_json(asset('models', 'block', f'{tex}_cogwheel_shaftless.json'), {
@@ -1877,12 +1877,12 @@ def gen_models_and_states():
     for name, material, part, stage, waxed, tex in VARIANTS:
         if part == 'bracket':
             write_json(asset('blockstates', name + '.json'), {'variants': bracket_states(tex)})
-            write_json(asset('models', 'item', name + '.json'), {'parent': 'mcremix:block/bracket/brass/shaft_ground'}
+            write_json(asset('models', 'item', name + '.json'), {'parent': 'esoterra_core:block/bracket/brass/shaft_ground'}
                        if tex == 'brass' else {
                 'parent': 'create:block/bracket/item',
-                'textures': {'bracket': f'mcremix:block/{tex}_bracket', 'plate': f'mcremix:block/{tex}_bracket_plate'}})
+                'textures': {'bracket': f'esoterra_core:block/{tex}_bracket', 'plate': f'esoterra_core:block/{tex}_bracket_plate'}})
             continue
-        model = f'mcremix:block/{tex}_{part}'
+        model = f'esoterra_core:block/{tex}_{part}'
         # gearboxes keep their casing texture upright whichever way they lie, as Create's does
         lock = {'uvlock': True} if part == 'gearbox' else {}
         turns = {'x': {'x': 90, 'y': 90}, 'y': {}, 'z': {'x': 90, 'y': 180}}
@@ -1903,15 +1903,15 @@ def gen_models_and_states():
         write_json(asset('models', 'block', name + '.json'), parts[name])
     write_json(asset('models', 'item', 'bellows.json'), parts['item'])
     write_json(asset('blockstates', 'bellows.json'), {'variants': {
-        f'facing={facing}': dict({'model': 'mcremix:block/bellows'}, **({'y': y} if y else {}))
+        f'facing={facing}': dict({'model': 'esoterra_core:block/bellows'}, **({'y': y} if y else {}))
         for facing, y in [('north', 0), ('east', 90), ('south', 180), ('west', 270)]}})
 
     for wear, name in enumerate(STONE_ANVILS):
         write_json(asset('models', 'block', name + '.json'), stone_anvil_model(wear))
-        write_json(asset('models', 'item', name + '.json'), {'parent': f'mcremix:block/{name}'})
+        write_json(asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{name}'})
         # the model's top runs along x; StoneAnvilBlock faces across the placer's view, as vanilla anvils do
         write_json(asset('blockstates', name + '.json'), {'variants': {
-            f'facing={facing}': dict({'model': f'mcremix:block/{name}'}, **({'y': y} if y else {}))
+            f'facing={facing}': dict({'model': f'esoterra_core:block/{name}'}, **({'y': y} if y else {}))
             for facing, y in [('east', 0), ('south', 90), ('west', 180), ('north', 270)]}})
 
     # fitted bits are Create's drill head with their own texture (texture "2", the vanilla anvil on Create's own),
@@ -1922,7 +1922,7 @@ def gen_models_and_states():
     # fitted blades are Create's blade with their own texture, which TieredSawRenderer draws in place of Create's.
     # Like Create's, a still blade is the turning blade's model with a still texture
     for material in SAWS:
-        turning = f'mcremix:block/{blade_name(material)}'
+        turning = f'esoterra_core:block/{blade_name(material)}'
         still = turning + '_static'
         for lie in ('horizontal', 'vertical'):
             for spin, parent, tex in (('active', 'active', turning), ('reversed', 'reversed', turning),
@@ -1933,20 +1933,20 @@ def gen_models_and_states():
     for material in FITTINGS:
         for name in (bits_name(material), blade_name(material)):
             write_json(asset('models', 'item', name + '.json'),
-                       {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+                       {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
     for metal in ('iron', 'steel', 'aluminium', 'titanium'):
         write_json(asset('models', 'block', f'{metal}_casing.json'),
-                   {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'mcremix:block/{metal}_casing'}})
-        write_json(asset('models', 'item', f'{metal}_casing.json'), {'parent': f'mcremix:block/{metal}_casing'})
+                   {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'esoterra_core:block/{metal}_casing'}})
+        write_json(asset('models', 'item', f'{metal}_casing.json'), {'parent': f'esoterra_core:block/{metal}_casing'})
         write_json(asset('blockstates', f'{metal}_casing.json'),
-                   {'variants': {'': {'model': f'mcremix:block/{metal}_casing'}}})
+                   {'variants': {'': {'model': f'esoterra_core:block/{metal}_casing'}}})
 
     for item in ['coal_coke', 'iron_bloom', 'slag', 'cementation_pack', 'blister_steel', 'steel_ingot', 'steel_nugget',
                  'steel_sheet', 'aluminium_ingot', 'aluminium_nugget', 'aluminium_sheet', 'bakelite', 'bauxite',
                  'aluminium_hydroxide', 'alumina']:
         write_json(asset('models', 'item', item + '.json'),
-                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{item}'}})
+                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{item}'}})
 
 
 # ------------------------------------------------------------------------------------------------ lang
@@ -2200,11 +2200,11 @@ CREATE_PONDER_SHARED = {
 def create_ponder_lang():
     lang = {}
     for scene_id, (header, *texts) in CREATE_PONDER_TEXT.items():
-        lang[f'mcremix.ponder.{scene_id}.header'] = header
+        lang[f'esoterra_core.ponder.{scene_id}.header'] = header
         for i, text in enumerate(texts, 1):
-            lang[f'mcremix.ponder.{scene_id}.text_{i}'] = text
+            lang[f'esoterra_core.ponder.{scene_id}.text_{i}'] = text
     for key, text in CREATE_PONDER_SHARED.items():
-        lang[f'mcremix.ponder.shared.{key}'] = text
+        lang[f'esoterra_core.ponder.shared.{key}'] = text
     return lang
 
 
@@ -2221,245 +2221,245 @@ def ponder_lang():
             if not m:
                 continue
             scene_id = m.group(1)
-            lang[f'mcremix.ponder.{scene_id}.header'] = m.group(2)
+            lang[f'esoterra_core.ponder.{scene_id}.header'] = m.group(2)
             texts = re.findall(r'\.text\("((?:[^"\\]|\\.)*)"\)', method)
             for i, text in enumerate(texts, 1):
-                lang[f'mcremix.ponder.{scene_id}.text_{i}'] = text
+                lang[f'esoterra_core.ponder.{scene_id}.text_{i}'] = text
     return lang
 
 
 def gen_lang():
     lang = {
-        'itemGroup.mcremix.main': 'Minecraft Remix',
+        'itemGroup.esoterra_core.main': 'Esoterra: Core',
         # the kiln is the Furnace in game (vanilla's furnace is renamed in its own namespace, below)
-        'block.mcremix.kiln': 'Furnace',
-        'block.mcremix.kiln.tooltip.summary': 'Fires, smelts and bakes without a menu. Load the _upper chamber_ with things to fire and the _low firebox_ with fuel and _light_ it, or put it on a _heat source_. _Sneak_ to take things back out, the fuel last.',
-        'block.mcremix.kiln.tooltip.condition1': 'Heat',
-        'block.mcremix.kiln.tooltip.behaviour1': 'Wood burns _Warm_, charcoal and coal _Hot_, coke and blaze rods _Searing_. Heat from below counts too, and needs no lighting.',
-        'block.mcremix.kiln.tooltip.condition2': 'Lighting',
-        'block.mcremix.kiln.tooltip.behaviour2': 'Rub a _stick_ on it, holding use, till it catches; or use _flint and steel_ or a _fire charge_ on it, or fit a _spark plug_. Once lit it burns its fuel whether or not it has work, and goes out when the fuel is gone. A _shovel_ puts it out and leaves the fuel in.',
-        'block.mcremix.kiln.tooltip.condition3': 'Under a boiler or basin',
-        'block.mcremix.kiln.tooltip.behaviour3': 'Heats it like a Blaze Burner: a _Searing_ fire boils a _steam boiler_ and is hot enough for _heated_ mixing and compacting; a _Warm_ or _Hot_ one only keeps a boiler simmering.',
-        'block.mcremix.kiln.tooltip.condition4': 'Coking coal, charring logs',
-        'block.mcremix.kiln.tooltip.behaviour4': 'Coal gives off _coal tar_ as it cokes, logs _wood spirit_ as they char, and limestone _carbon dioxide_ as it burns to lime. Draw it off with a _pump_ and pipe, or a _bucket_ (the gas only by pipe); once a bucket\'s worth waits in the Furnace, the rest goes up the chimney, the tar and spirit _burning off_. Carbon dioxide waiting in it goes up the chimney when tar or spirit comes.',
-        'block.mcremix.bellows': 'Bellows',
-        'block.mcremix.bellows.tooltip.summary': 'Blows air into the block its _nozzle_ faces while its shaft turns. Feeds fires: _one heat level hotter_, up to _Searing_.',
-        'block.mcremix.bellows.tooltip.condition1': 'Facing a furnace, or a fire with a furnace on it',
-        'block.mcremix.bellows.tooltip.behaviour1': 'The furnace burns _one level hotter_. Fuel it fans burns _twice as fast_. It cannot light a furnace with no fire.',
-        'block.mcremix.bellows.tooltip.condition2': 'Facing a lit campfire',
-        'block.mcremix.bellows.tooltip.behaviour2': 'Food on it cooks _twice as fast_.',
-        'block.mcremix.stone_anvil': 'Stone Anvil',
-        'block.mcremix.chipped_stone_anvil': 'Chipped Stone Anvil',
-        'block.mcremix.damaged_stone_anvil': 'Damaged Stone Anvil',
-        'item.mcremix.stone_drill_bits': 'Stone Drill Bits',
-        'item.mcremix.stone_drill_bits.tooltip.summary': 'Cut what a _stone pickaxe_ can, a little _slower_ than iron bits, for _half the stress_.',
-        'item.mcremix.iron_drill_bits': 'Iron Drill Bits',
-        'item.mcremix.iron_drill_bits.tooltip.summary': 'The bits every _Mechanical Drill_ comes with. Cut what an _iron pickaxe_ can.',
-        'item.mcremix.golden_drill_bits': 'Golden Drill Bits',
-        'item.mcremix.golden_drill_bits.tooltip.summary': 'Cut _twice as fast_ as iron bits for _half the stress_, but only what a _golden pickaxe_ can: no iron, copper or lapis ore.',
-        'item.mcremix.diamond_drill_bits': 'Diamond Drill Bits',
-        'item.mcremix.diamond_drill_bits.tooltip.summary': 'The only bits that cut _obsidian_ and _ancient debris_. A little faster than iron bits, for _twice the stress_.',
-        'item.mcremix.stone_saw_blade': 'Stone Saw Blade',
-        'item.mcremix.stone_saw_blade.tooltip.summary': 'Cuts wood and _stone_ a little _slower_ than an iron blade, for _half the stress_.',
-        'item.mcremix.iron_saw_blade': 'Iron Saw Blade',
-        'item.mcremix.iron_saw_blade.tooltip.summary': 'The blade every _Mechanical Saw_ comes with. Cuts wood and stone.',
-        'item.mcremix.golden_saw_blade': 'Golden Saw Blade',
-        'item.mcremix.golden_saw_blade.tooltip.summary': 'Cuts wood _twice as fast_ as an iron blade for _half the stress_, but gold is _too soft for stone_: stone skates across it uncut.',
-        'item.mcremix.diamond_saw_blade': 'Diamond Saw Blade',
-        'item.mcremix.diamond_saw_blade.tooltip.summary': 'Cuts wood and stone _a third faster_ than an iron blade, for _twice the stress_.',
-        'item.mcremix.coal_coke': 'Coal Coke',
-        'item.mcremix.coal_coke.tooltip.summary': 'Coal baked Hot in a furnace. Burns _Searing_, hot enough for iron.',
-        'item.mcremix.iron_bloom': 'Iron Bloom',
-        'item.mcremix.iron_bloom.tooltip.summary': 'Spongy iron full of slag. Strike it on an _anvil_ (a _Stone Anvil_ will do) or put it under a _Mechanical Press_.',
-        'item.mcremix.iron_bloom.worked': 'Worked %s / %s',
-        'item.mcremix.slag': 'Slag',
-        'item.mcremix.slag.tooltip.summary': 'Bloomery waste. Works as _fertiliser_ like bone meal, and washing it in front of an _Encased Fan_ recovers _iron nuggets_.',
-        'item.mcremix.blister_steel': 'Blister Steel',
-        'item.mcremix.blister_steel.tooltip.summary': 'Iron that has soaked up carbon from _coal coke_, its skin _blistered_ and brittle. Only a _Mechanical Press_ can beat it into a _steel ingot_.',
-        'item.mcremix.steel_ingot': 'Steel Ingot',
-        'item.mcremix.steel_ingot.tooltip.summary': 'Iron hardened with carbon. Its supports turn up to _512 RPM_, and its shafts and cogs take _any load_.',
-        'item.mcremix.steel_nugget': 'Steel Nugget',
-        'item.mcremix.steel_sheet': 'Steel Sheet',
-        'block.mcremix.iron_casing': 'Iron Casing',
-        'block.mcremix.iron_casing.tooltip.summary': 'Made like Create\'s casings: apply an _iron sheet_ to a stripped log. Iron gearboxes, clutches, gearshifts, chain drives, encased shafts and cogs and iron machines are built on it. Never rusts.',
-        'block.mcremix.steel_casing': 'Steel Casing',
-        'block.mcremix.steel_casing.tooltip.summary': 'Made like Create\'s casings: apply a _steel sheet_ to a stripped log. Steel gearboxes, clutches, gearshifts and chain drives are built on it.',
-        'item.mcremix.bakelite': 'Bakelite',
-        'item.mcremix.bakelite.tooltip.summary': 'The first plastic: _coal tar_ set hard with _wood spirit_ by a _press_ over a _heated_ basin.',
-        'item.mcremix.bauxite': 'Bauxite',
-        'item.mcremix.bauxite.tooltip.summary': "Aluminium's ore. _Washing red sand_ with a fan turns some up beside the gold.",
-        'item.mcremix.aluminium_hydroxide': 'Aluminium Hydroxide',
-        'item.mcremix.aluminium_hydroxide.tooltip.summary': 'Settles out of _bauxite liquor_ as it cools. _Fire_ it at _Searing_ into _alumina_.',
-        'item.mcremix.alumina': 'Alumina',
-        'item.mcremix.alumina.tooltip.summary': 'The white powder _electrolysis_ turns into _aluminium_.',
-        'entity.mcremix.chlorine_cloud': 'Chlorine Cloud',
-        'entity.mcremix.ethylene_cloud': 'Ethylene Cloud',
-        'entity.mcremix.vinyl_chloride_haze': 'Vinyl Chloride Haze',
-        'entity.mcremix.hydrogen_chloride_mist': 'Hydrogen Chloride Mist',
-        'death.attack.mcremix.chlorine': '%1$s choked on chlorine',
-        'death.attack.mcremix.chlorine.player': '%1$s choked on chlorine while fighting %2$s',
-        'item.mcremix.aluminium_ingot': 'Aluminium Ingot',
-        'item.mcremix.aluminium_ingot.tooltip.summary': 'Light and soft. Its supports turn up to _512 RPM_ with _no drag_ and nothing of it _weathers_, but its shafts and cogs take only _light loads_, and it _melts_ beside anything _Hot_.',
-        'item.mcremix.aluminium_nugget': 'Aluminium Nugget',
-        'item.mcremix.aluminium_sheet': 'Aluminium Sheet',
-        'block.mcremix.aluminium_casing': 'Aluminium Casing',
-        'block.mcremix.aluminium_casing.tooltip.summary': 'Crafted from an _aluminium sheet_, a stripped log and _polyethylene_, since every aluminium support needs polyethylene. Aluminium gearboxes, clutches, gearshifts and chain drives are built on it.',
-        'item.mcremix.cementation_pack': 'Cementation Pack',
-        'item.mcremix.cementation_pack.tooltip.summary': 'Iron ingots packed in _coal coke_ and sealed in clay, the way steel was made in cementation chests. Fired at _Searing_ heat, the iron soaks up carbon and comes out as four _blister steel_.',
-        'mcremix.heat.cold': 'Cold',
-        'mcremix.heat.warm': 'Warm',
-        'mcremix.heat.hot': 'Hot',
-        'mcremix.heat.searing': 'Searing',
-        'mcremix.heat.blazing': 'Blazing',
-        'mcremix.goggles.heat': 'Heat: ',
-        'mcremix.goggles.fuel': 'Fuel: %ss left (%s)',
-        'mcremix.goggles.needs_heat': 'needs %s',
-        'mcremix.goggles.tray_full': 'output full',
-        'mcremix.goggles.byproduct': '%s: %s / %s mB',
-        'mcremix.goggles.burning_off': 'Full: what it gives off is burning away',
-        'mcremix.goggles.burning_off.hint': 'Draw it off with a pump and pipe, or a bucket',
-        'mcremix.goggles.cannot_fire': 'cannot be fired',
-        'mcremix.goggles.kiln_bellows': 'Fanned by bellows: one level hotter',
-        'mcremix.goggles.boiler.none': 'Too cold to heat the boiler above',
-        'mcremix.goggles.boiler.passive': 'Keeps the boiler above simmering, as a campfire would',
-        'mcremix.goggles.boiler.kindled': 'Boils the boiler above like a fed Blaze Burner',
-        'mcremix.goggles.boiler.superheated': 'Boils the boiler above like a superheated Blaze Burner',
-        'mcremix.goggles.boiler.hint': 'A Searing fire would boil it: Coal Coke, or charcoal with a Bellows',
-        'mcremix.goggles.basin.none': 'Too cold to heat the basin above',
-        'mcremix.goggles.basin.warm': 'Only warms the basin above, as a campfire would: not enough for heated recipes',
-        'mcremix.goggles.basin.heated': 'Heats the basin above like a fed Blaze Burner',
-        'mcremix.goggles.basin.superheated': 'Heats the basin above like a superheated Blaze Burner',
-        'mcremix.goggles.basin.hint': 'A Searing fire would heat it: Coal Coke, or charcoal with a Bellows',
-        'mcremix.goggles.bellows.fanning': 'Fanning the furnace: one level hotter',
-        'mcremix.goggles.bellows.no_fire': 'No fire to fan',
-        'mcremix.goggles.bellows.max_heat': 'The furnace cannot burn any hotter',
-        'mcremix.goggles.bellows.campfire': 'The campfire cooks twice as fast',
-        'mcremix.goggles.bellows.nothing_above': 'No furnace above this fire to heat',
-        'mcremix.goggles.bellows.nothing': 'Nothing to blow into',
-        'mcremix.goggles.bellows.still': 'Not turning',
-        'mcremix.goggles.material.wooden': 'Wooden',
-        'mcremix.goggles.material.andesite': 'Andesite',
-        'mcremix.goggles.material.brass': 'Brass',
-        'mcremix.goggles.material.copper': 'Copper',
-        'mcremix.goggles.material.iron': 'Iron',
-        'mcremix.goggles.material.steel': 'Steel',
-        'mcremix.goggles.material.aluminium': 'Aluminium',
-        'mcremix.goggles.material.titanium': 'Titanium',
-        'mcremix.goggles.max_speed': 'Stability: up to %s RPM',
-        'mcremix.goggles.no_top_speed': 'Turns as fast as the supports holding it allow',
-        'mcremix.goggles.max_load': 'Strength: up to %s su',
-        'mcremix.goggles.max_load_unlimited': 'Strength: takes any load',
-        'mcremix.goggles.friction_point': 'Support',
-        'mcremix.goggles.bracket': 'Support: %s bracket',
-        'mcremix.goggles.bracket_weathering': 'Bracket: %s',
-        'mcremix.goggles.held.1': 'Held by the support beside it',
-        'mcremix.goggles.held': 'Held by a support %s blocks along',
-        'mcremix.goggles.held.speed_controller': 'Held by the speed controller below',
-        'mcremix.goggles.span.1': 'Reaches 1 block from a support',
-        'mcremix.goggles.span': 'Reaches %s blocks from a support',
-        'mcremix.goggles.wobbling': 'Overloaded: wobbling loose!',
-        'mcremix.goggles.grinding': 'Too fast: grinding itself apart!',
-        'mcremix.goggles.grinding.bracket': 'Too fast: its bracket is grinding itself apart!',
-        'mcremix.goggles.grinding.casing': 'Too fast: its casing is grinding itself apart!',
-        'mcremix.goggles.casing': 'Support: %s casing',
-        'mcremix.goggles.inside': 'Holds: %s',
-        'mcremix.goggles.temperature': 'Temperature: %s °C (melts at %s °C)',
-        'mcremix.goggles.patina.unaffected': 'Bright',
-        'mcremix.goggles.patina.exposed': 'Tarnished',
-        'mcremix.goggles.patina.weathered': 'Weathered',
-        'mcremix.goggles.patina.oxidized': 'Oxidized',
-        'mcremix.goggles.rust.unaffected': 'Clean',
-        'mcremix.goggles.rust.exposed': 'Spotted with rust',
-        'mcremix.goggles.rust.weathered': 'Rusty',
-        'mcremix.goggles.rust.oxidized': 'Rusted through',
-        'mcremix.goggles.friction': 'Friction: %s su per RPM',
-        'mcremix.goggles.waxed': 'Waxed',
-        'mcremix.goggles.chain_gearshift': 'The rest of its row turns %s\u00d7 as fast',
-        'mcremix.drill_bits.stone': 'Stone bits: cut like a stone pickaxe',
-        'mcremix.drill_bits.iron': 'Iron bits: cut like an iron pickaxe',
-        'mcremix.drill_bits.gold': 'Gold bits: cut like a golden pickaxe',
-        'mcremix.drill_bits.diamond': 'Diamond bits: cut like a diamond pickaxe',
-        'mcremix.drill_bits.speed.stone': 'at two thirds the speed of iron',
-        'mcremix.drill_bits.speed.iron': 'at the usual speed',
-        'mcremix.drill_bits.speed.gold': 'twice as fast as iron',
-        'mcremix.drill_bits.speed.diamond': 'a third faster than iron',
-        'mcremix.drill_bits.material.stone': 'stone',
-        'mcremix.drill_bits.material.iron': 'iron',
-        'mcremix.drill_bits.material.gold': 'gold',
-        'mcremix.drill_bits.material.diamond': 'diamond',
-        'mcremix.drill_bits.list.1': '%s bits',
-        'mcremix.drill_bits.list.2': '%s or %s bits',
-        'mcremix.drill_bits.list.3': '%s, %s or %s bits',
-        'mcremix.drill_bits.list.4': '%s, %s, %s or %s bits',
-        'mcremix.goggles.drill_bits.speed': 'Cuts %s',
-        'mcremix.tooltip.drill.too_hard': 'Too hard for %s bits',
-        'mcremix.tooltip.drill.needs': '%s needs %s',
-        'mcremix.tooltip.drill.none_cut': 'No drill bits cut %s',
+        'block.esoterra_core.kiln': 'Furnace',
+        'block.esoterra_core.kiln.tooltip.summary': 'Fires, smelts and bakes without a menu. Load the _upper chamber_ with things to fire and the _low firebox_ with fuel and _light_ it, or put it on a _heat source_. _Sneak_ to take things back out, the fuel last.',
+        'block.esoterra_core.kiln.tooltip.condition1': 'Heat',
+        'block.esoterra_core.kiln.tooltip.behaviour1': 'Wood burns _Warm_, charcoal and coal _Hot_, coke and blaze rods _Searing_. Heat from below counts too, and needs no lighting.',
+        'block.esoterra_core.kiln.tooltip.condition2': 'Lighting',
+        'block.esoterra_core.kiln.tooltip.behaviour2': 'Rub a _stick_ on it, holding use, till it catches; or use _flint and steel_ or a _fire charge_ on it, or fit a _spark plug_. Once lit it burns its fuel whether or not it has work, and goes out when the fuel is gone. A _shovel_ puts it out and leaves the fuel in.',
+        'block.esoterra_core.kiln.tooltip.condition3': 'Under a boiler or basin',
+        'block.esoterra_core.kiln.tooltip.behaviour3': 'Heats it like a Blaze Burner: a _Searing_ fire boils a _steam boiler_ and is hot enough for _heated_ mixing and compacting; a _Warm_ or _Hot_ one only keeps a boiler simmering.',
+        'block.esoterra_core.kiln.tooltip.condition4': 'Coking coal, charring logs',
+        'block.esoterra_core.kiln.tooltip.behaviour4': 'Coal gives off _coal tar_ as it cokes, logs _wood spirit_ as they char, and limestone _carbon dioxide_ as it burns to lime. Draw it off with a _pump_ and pipe, or a _bucket_ (the gas only by pipe); once a bucket\'s worth waits in the Furnace, the rest goes up the chimney, the tar and spirit _burning off_. Carbon dioxide waiting in it goes up the chimney when tar or spirit comes.',
+        'block.esoterra_core.bellows': 'Bellows',
+        'block.esoterra_core.bellows.tooltip.summary': 'Blows air into the block its _nozzle_ faces while its shaft turns. Feeds fires: _one heat level hotter_, up to _Searing_.',
+        'block.esoterra_core.bellows.tooltip.condition1': 'Facing a furnace, or a fire with a furnace on it',
+        'block.esoterra_core.bellows.tooltip.behaviour1': 'The furnace burns _one level hotter_. Fuel it fans burns _twice as fast_. It cannot light a furnace with no fire.',
+        'block.esoterra_core.bellows.tooltip.condition2': 'Facing a lit campfire',
+        'block.esoterra_core.bellows.tooltip.behaviour2': 'Food on it cooks _twice as fast_.',
+        'block.esoterra_core.stone_anvil': 'Stone Anvil',
+        'block.esoterra_core.chipped_stone_anvil': 'Chipped Stone Anvil',
+        'block.esoterra_core.damaged_stone_anvil': 'Damaged Stone Anvil',
+        'item.esoterra_core.stone_drill_bits': 'Stone Drill Bits',
+        'item.esoterra_core.stone_drill_bits.tooltip.summary': 'Cut what a _stone pickaxe_ can, a little _slower_ than iron bits, for _half the stress_.',
+        'item.esoterra_core.iron_drill_bits': 'Iron Drill Bits',
+        'item.esoterra_core.iron_drill_bits.tooltip.summary': 'The bits every _Mechanical Drill_ comes with. Cut what an _iron pickaxe_ can.',
+        'item.esoterra_core.golden_drill_bits': 'Golden Drill Bits',
+        'item.esoterra_core.golden_drill_bits.tooltip.summary': 'Cut _twice as fast_ as iron bits for _half the stress_, but only what a _golden pickaxe_ can: no iron, copper or lapis ore.',
+        'item.esoterra_core.diamond_drill_bits': 'Diamond Drill Bits',
+        'item.esoterra_core.diamond_drill_bits.tooltip.summary': 'The only bits that cut _obsidian_ and _ancient debris_. A little faster than iron bits, for _twice the stress_.',
+        'item.esoterra_core.stone_saw_blade': 'Stone Saw Blade',
+        'item.esoterra_core.stone_saw_blade.tooltip.summary': 'Cuts wood and _stone_ a little _slower_ than an iron blade, for _half the stress_.',
+        'item.esoterra_core.iron_saw_blade': 'Iron Saw Blade',
+        'item.esoterra_core.iron_saw_blade.tooltip.summary': 'The blade every _Mechanical Saw_ comes with. Cuts wood and stone.',
+        'item.esoterra_core.golden_saw_blade': 'Golden Saw Blade',
+        'item.esoterra_core.golden_saw_blade.tooltip.summary': 'Cuts wood _twice as fast_ as an iron blade for _half the stress_, but gold is _too soft for stone_: stone skates across it uncut.',
+        'item.esoterra_core.diamond_saw_blade': 'Diamond Saw Blade',
+        'item.esoterra_core.diamond_saw_blade.tooltip.summary': 'Cuts wood and stone _a third faster_ than an iron blade, for _twice the stress_.',
+        'item.esoterra_core.coal_coke': 'Coal Coke',
+        'item.esoterra_core.coal_coke.tooltip.summary': 'Coal baked Hot in a furnace. Burns _Searing_, hot enough for iron.',
+        'item.esoterra_core.iron_bloom': 'Iron Bloom',
+        'item.esoterra_core.iron_bloom.tooltip.summary': 'Spongy iron full of slag. Strike it on an _anvil_ (a _Stone Anvil_ will do) or put it under a _Mechanical Press_.',
+        'item.esoterra_core.iron_bloom.worked': 'Worked %s / %s',
+        'item.esoterra_core.slag': 'Slag',
+        'item.esoterra_core.slag.tooltip.summary': 'Bloomery waste. Works as _fertiliser_ like bone meal, and washing it in front of an _Encased Fan_ recovers _iron nuggets_.',
+        'item.esoterra_core.blister_steel': 'Blister Steel',
+        'item.esoterra_core.blister_steel.tooltip.summary': 'Iron that has soaked up carbon from _coal coke_, its skin _blistered_ and brittle. Only a _Mechanical Press_ can beat it into a _steel ingot_.',
+        'item.esoterra_core.steel_ingot': 'Steel Ingot',
+        'item.esoterra_core.steel_ingot.tooltip.summary': 'Iron hardened with carbon. Its supports turn up to _512 RPM_, and its shafts and cogs take _any load_.',
+        'item.esoterra_core.steel_nugget': 'Steel Nugget',
+        'item.esoterra_core.steel_sheet': 'Steel Sheet',
+        'block.esoterra_core.iron_casing': 'Iron Casing',
+        'block.esoterra_core.iron_casing.tooltip.summary': 'Made like Create\'s casings: apply an _iron sheet_ to a stripped log. Iron gearboxes, clutches, gearshifts, chain drives, encased shafts and cogs and iron machines are built on it. Never rusts.',
+        'block.esoterra_core.steel_casing': 'Steel Casing',
+        'block.esoterra_core.steel_casing.tooltip.summary': 'Made like Create\'s casings: apply a _steel sheet_ to a stripped log. Steel gearboxes, clutches, gearshifts and chain drives are built on it.',
+        'item.esoterra_core.bakelite': 'Bakelite',
+        'item.esoterra_core.bakelite.tooltip.summary': 'The first plastic: _coal tar_ set hard with _wood spirit_ by a _press_ over a _heated_ basin.',
+        'item.esoterra_core.bauxite': 'Bauxite',
+        'item.esoterra_core.bauxite.tooltip.summary': "Aluminium's ore. _Washing red sand_ with a fan turns some up beside the gold.",
+        'item.esoterra_core.aluminium_hydroxide': 'Aluminium Hydroxide',
+        'item.esoterra_core.aluminium_hydroxide.tooltip.summary': 'Settles out of _bauxite liquor_ as it cools. _Fire_ it at _Searing_ into _alumina_.',
+        'item.esoterra_core.alumina': 'Alumina',
+        'item.esoterra_core.alumina.tooltip.summary': 'The white powder _electrolysis_ turns into _aluminium_.',
+        'entity.esoterra_core.chlorine_cloud': 'Chlorine Cloud',
+        'entity.esoterra_core.ethylene_cloud': 'Ethylene Cloud',
+        'entity.esoterra_core.vinyl_chloride_haze': 'Vinyl Chloride Haze',
+        'entity.esoterra_core.hydrogen_chloride_mist': 'Hydrogen Chloride Mist',
+        'death.attack.esoterra_core.chlorine': '%1$s choked on chlorine',
+        'death.attack.esoterra_core.chlorine.player': '%1$s choked on chlorine while fighting %2$s',
+        'item.esoterra_core.aluminium_ingot': 'Aluminium Ingot',
+        'item.esoterra_core.aluminium_ingot.tooltip.summary': 'Light and soft. Its supports turn up to _512 RPM_ with _no drag_ and nothing of it _weathers_, but its shafts and cogs take only _light loads_, and it _melts_ beside anything _Hot_.',
+        'item.esoterra_core.aluminium_nugget': 'Aluminium Nugget',
+        'item.esoterra_core.aluminium_sheet': 'Aluminium Sheet',
+        'block.esoterra_core.aluminium_casing': 'Aluminium Casing',
+        'block.esoterra_core.aluminium_casing.tooltip.summary': 'Crafted from an _aluminium sheet_, a stripped log and _polyethylene_, since every aluminium support needs polyethylene. Aluminium gearboxes, clutches, gearshifts and chain drives are built on it.',
+        'item.esoterra_core.cementation_pack': 'Cementation Pack',
+        'item.esoterra_core.cementation_pack.tooltip.summary': 'Iron ingots packed in _coal coke_ and sealed in clay, the way steel was made in cementation chests. Fired at _Searing_ heat, the iron soaks up carbon and comes out as four _blister steel_.',
+        'esoterra_core.heat.cold': 'Cold',
+        'esoterra_core.heat.warm': 'Warm',
+        'esoterra_core.heat.hot': 'Hot',
+        'esoterra_core.heat.searing': 'Searing',
+        'esoterra_core.heat.blazing': 'Blazing',
+        'esoterra_core.goggles.heat': 'Heat: ',
+        'esoterra_core.goggles.fuel': 'Fuel: %ss left (%s)',
+        'esoterra_core.goggles.needs_heat': 'needs %s',
+        'esoterra_core.goggles.tray_full': 'output full',
+        'esoterra_core.goggles.byproduct': '%s: %s / %s mB',
+        'esoterra_core.goggles.burning_off': 'Full: what it gives off is burning away',
+        'esoterra_core.goggles.burning_off.hint': 'Draw it off with a pump and pipe, or a bucket',
+        'esoterra_core.goggles.cannot_fire': 'cannot be fired',
+        'esoterra_core.goggles.kiln_bellows': 'Fanned by bellows: one level hotter',
+        'esoterra_core.goggles.boiler.none': 'Too cold to heat the boiler above',
+        'esoterra_core.goggles.boiler.passive': 'Keeps the boiler above simmering, as a campfire would',
+        'esoterra_core.goggles.boiler.kindled': 'Boils the boiler above like a fed Blaze Burner',
+        'esoterra_core.goggles.boiler.superheated': 'Boils the boiler above like a superheated Blaze Burner',
+        'esoterra_core.goggles.boiler.hint': 'A Searing fire would boil it: Coal Coke, or charcoal with a Bellows',
+        'esoterra_core.goggles.basin.none': 'Too cold to heat the basin above',
+        'esoterra_core.goggles.basin.warm': 'Only warms the basin above, as a campfire would: not enough for heated recipes',
+        'esoterra_core.goggles.basin.heated': 'Heats the basin above like a fed Blaze Burner',
+        'esoterra_core.goggles.basin.superheated': 'Heats the basin above like a superheated Blaze Burner',
+        'esoterra_core.goggles.basin.hint': 'A Searing fire would heat it: Coal Coke, or charcoal with a Bellows',
+        'esoterra_core.goggles.bellows.fanning': 'Fanning the furnace: one level hotter',
+        'esoterra_core.goggles.bellows.no_fire': 'No fire to fan',
+        'esoterra_core.goggles.bellows.max_heat': 'The furnace cannot burn any hotter',
+        'esoterra_core.goggles.bellows.campfire': 'The campfire cooks twice as fast',
+        'esoterra_core.goggles.bellows.nothing_above': 'No furnace above this fire to heat',
+        'esoterra_core.goggles.bellows.nothing': 'Nothing to blow into',
+        'esoterra_core.goggles.bellows.still': 'Not turning',
+        'esoterra_core.goggles.material.wooden': 'Wooden',
+        'esoterra_core.goggles.material.andesite': 'Andesite',
+        'esoterra_core.goggles.material.brass': 'Brass',
+        'esoterra_core.goggles.material.copper': 'Copper',
+        'esoterra_core.goggles.material.iron': 'Iron',
+        'esoterra_core.goggles.material.steel': 'Steel',
+        'esoterra_core.goggles.material.aluminium': 'Aluminium',
+        'esoterra_core.goggles.material.titanium': 'Titanium',
+        'esoterra_core.goggles.max_speed': 'Stability: up to %s RPM',
+        'esoterra_core.goggles.no_top_speed': 'Turns as fast as the supports holding it allow',
+        'esoterra_core.goggles.max_load': 'Strength: up to %s su',
+        'esoterra_core.goggles.max_load_unlimited': 'Strength: takes any load',
+        'esoterra_core.goggles.friction_point': 'Support',
+        'esoterra_core.goggles.bracket': 'Support: %s bracket',
+        'esoterra_core.goggles.bracket_weathering': 'Bracket: %s',
+        'esoterra_core.goggles.held.1': 'Held by the support beside it',
+        'esoterra_core.goggles.held': 'Held by a support %s blocks along',
+        'esoterra_core.goggles.held.speed_controller': 'Held by the speed controller below',
+        'esoterra_core.goggles.span.1': 'Reaches 1 block from a support',
+        'esoterra_core.goggles.span': 'Reaches %s blocks from a support',
+        'esoterra_core.goggles.wobbling': 'Overloaded: wobbling loose!',
+        'esoterra_core.goggles.grinding': 'Too fast: grinding itself apart!',
+        'esoterra_core.goggles.grinding.bracket': 'Too fast: its bracket is grinding itself apart!',
+        'esoterra_core.goggles.grinding.casing': 'Too fast: its casing is grinding itself apart!',
+        'esoterra_core.goggles.casing': 'Support: %s casing',
+        'esoterra_core.goggles.inside': 'Holds: %s',
+        'esoterra_core.goggles.temperature': 'Temperature: %s °C (melts at %s °C)',
+        'esoterra_core.goggles.patina.unaffected': 'Bright',
+        'esoterra_core.goggles.patina.exposed': 'Tarnished',
+        'esoterra_core.goggles.patina.weathered': 'Weathered',
+        'esoterra_core.goggles.patina.oxidized': 'Oxidized',
+        'esoterra_core.goggles.rust.unaffected': 'Clean',
+        'esoterra_core.goggles.rust.exposed': 'Spotted with rust',
+        'esoterra_core.goggles.rust.weathered': 'Rusty',
+        'esoterra_core.goggles.rust.oxidized': 'Rusted through',
+        'esoterra_core.goggles.friction': 'Friction: %s su per RPM',
+        'esoterra_core.goggles.waxed': 'Waxed',
+        'esoterra_core.goggles.chain_gearshift': 'The rest of its row turns %s\u00d7 as fast',
+        'esoterra_core.drill_bits.stone': 'Stone bits: cut like a stone pickaxe',
+        'esoterra_core.drill_bits.iron': 'Iron bits: cut like an iron pickaxe',
+        'esoterra_core.drill_bits.gold': 'Gold bits: cut like a golden pickaxe',
+        'esoterra_core.drill_bits.diamond': 'Diamond bits: cut like a diamond pickaxe',
+        'esoterra_core.drill_bits.speed.stone': 'at two thirds the speed of iron',
+        'esoterra_core.drill_bits.speed.iron': 'at the usual speed',
+        'esoterra_core.drill_bits.speed.gold': 'twice as fast as iron',
+        'esoterra_core.drill_bits.speed.diamond': 'a third faster than iron',
+        'esoterra_core.drill_bits.material.stone': 'stone',
+        'esoterra_core.drill_bits.material.iron': 'iron',
+        'esoterra_core.drill_bits.material.gold': 'gold',
+        'esoterra_core.drill_bits.material.diamond': 'diamond',
+        'esoterra_core.drill_bits.list.1': '%s bits',
+        'esoterra_core.drill_bits.list.2': '%s or %s bits',
+        'esoterra_core.drill_bits.list.3': '%s, %s or %s bits',
+        'esoterra_core.drill_bits.list.4': '%s, %s, %s or %s bits',
+        'esoterra_core.goggles.drill_bits.speed': 'Cuts %s',
+        'esoterra_core.tooltip.drill.too_hard': 'Too hard for %s bits',
+        'esoterra_core.tooltip.drill.needs': '%s needs %s',
+        'esoterra_core.tooltip.drill.none_cut': 'No drill bits cut %s',
         # a shaft or cog's Strength, the load it carries, and a support's Stability, its top speed (Taran, 0.27.0)
-        'mcremix.tooltip.strength': 'Strength:',
-        'mcremix.tooltip.strength.flimsy': 'Flimsy',
-        'mcremix.tooltip.strength.delicate': 'Delicate',
-        'mcremix.tooltip.strength.light_duty': 'Light-duty',
-        'mcremix.tooltip.strength.sturdy': 'Sturdy',
-        'mcremix.tooltip.strength.unbreakable': 'Unbreakable',
-        'mcremix.tooltip.stability': 'Stability:',
-        'mcremix.tooltip.stability.wobbly': 'Wobbly',
-        'mcremix.tooltip.stability.shaky': 'Shaky',
-        'mcremix.tooltip.stability.steady': 'Steady',
-        'mcremix.tooltip.stability.stable': 'Stable',
-        'mcremix.tooltip.stability.very_stable': 'Very Stable',
-        'mcremix.tooltip.stability.rock_solid': 'Rock-solid',
-        'mcremix.saw_blade.stone': 'Stone blade: cuts wood and stone',
-        'mcremix.saw_blade.iron': 'Iron blade: cuts wood and stone',
-        'mcremix.saw_blade.gold': 'Gold blade: cuts wood, too soft for stone',
-        'mcremix.saw_blade.diamond': 'Diamond blade: cuts wood and stone',
-        'mcremix.jei.kiln': 'Furnace',
-        'mcremix.jei.kiln_heat': 'Furnace Heat',
-        'mcremix.jei.bloom_striking': 'Striking Blooms',
-        'mcremix.jei.heat_and_time': '%s \u00b7 %ss',
-        'mcremix.jei.time': '%ss a batch',
-        'mcremix.jei.bonus': '%s: twice as many',
-        'mcremix.jei.bonus.short': '%s: \u00d72',
-        'mcremix.jei.bonus.note': 'At %s or hotter, twice as many come out',
-        'mcremix.jei.byproduct': 'Given off as each one fires. Draw it off the Furnace with a pipe or a bucket; once a bucket\'s worth waits there, the rest burns off.',
-        'mcremix.jei.hotter_is_faster': 'Each heat level above this halves the time',
-        'mcremix.jei.big_crucible': 'A big crucible works nine times as fast',
-        'mcremix.jei.melting': 'Melting',
-        'mcremix.jei.alloying': 'Alloying',
-        'mcremix.jei.casting': 'Casting',
-        'mcremix.jei.casting.sets': 'Sets in %ss',
-        'mcremix.jei.casting.how': 'Tip a Crucible to pour over a Sand Mold, set down in front of it or on a depot or belt. Full, the mold sets, then the casting breaks out and the sand falls away',
-        'mcremix.jei.settling': 'Settling',
-        'mcremix.jei.settling.time': 'Left to stand %ss',
-        'mcremix.jei.settling.basin': 'In a basin with no heat under it and no mixer or press over it, or in a vat',
-        'mcremix.jei.settling.vat': 'A vat settles a batch for each bucket it holds, up to 16 at once',
-        'mcremix.jei.electrolysis': 'Electrolysis',
-        'mcremix.jei.electrolysis.charge': '%s C: %ss at %s A',
-        'mcremix.jei.electrolysis.charge.note': 'Charge is amps times seconds: the more current through the Electrolyser, the faster it splits',
-        'mcremix.jei.electrolysis.anode': 'Its anode burns away with the power through it, whatever it splits',
-        'mcremix.jei.electrolysis.gas': 'A gas: it escapes from a basin, and only a vat keeps it',
-        'mcremix.jei.fuel': 'Fuel',
-        'mcremix.jei.fuel.lit': 'Burns once the Furnace is lit: a stick rubbed on it, flint and steel, a fire charge or a spark plug',
-        'mcremix.jei.below': 'Below',
-        'mcremix.jei.fanned': 'Fanned',
-        'mcremix.jei.fanned.note': 'A Bellows fanning a %s fire',
-        'mcremix.jei.below.lava': 'Lava under it',
-        'mcremix.jei.below.fire': 'Fire under it',
-        'mcremix.jei.below.soul_fire': 'Soul fire under it (light soul soil or soul sand)',
-        'mcremix.jei.below.furnace': 'A Furnace burning %s or hotter under it',
-        'mcremix.jei.below.hungry_burner': 'A blaze burner with nothing to burn',
-        'mcremix.jei.below.fed_burner': 'A blaze burner fed with fuel',
-        'mcremix.jei.below.superheated_burner': 'A blaze burner superheated with a Blaze Cake',
-        'mcremix.jei.below.electric': 'At %s\u00b0C or hotter',
-        'mcremix.jei.strikes': '%s strikes on an anvil',
-        'mcremix.jei.info.slag': 'Use it on crops and saplings like bone meal. Washing it in front of an Encased Fan recovers iron nuggets.',
-        'mcremix.jei.info.fire_by_friction': 'Campfires go down unlit. Hold use with a stick on one, or on a Furnace with fuel in it, and after a few seconds of rubbing it catches, using up the stick. Flint and steel does it in one strike.',
-        'mcremix.ponder.ui.pause': 'Pause',
-        'mcremix.ponder.ui.play': 'Play',
-        'mcremix.ponder.tag.heat': 'Heat',
-        'mcremix.ponder.tag.heat.description': 'Furnaces, bellows, crucibles, heat sinks, fuels and heat sources',
-        'mcremix.ponder.tag.kinetic_materials': 'Kinetic Materials',
-        'mcremix.ponder.tag.kinetic_materials.description': 'Shafts, cogs, gearboxes, clutches, gearshifts, chain drives and brackets made of wood, andesite, brass, copper, iron, steel, aluminium and titanium, and the supports that hold them',
+        'esoterra_core.tooltip.strength': 'Strength:',
+        'esoterra_core.tooltip.strength.flimsy': 'Flimsy',
+        'esoterra_core.tooltip.strength.delicate': 'Delicate',
+        'esoterra_core.tooltip.strength.light_duty': 'Light-duty',
+        'esoterra_core.tooltip.strength.sturdy': 'Sturdy',
+        'esoterra_core.tooltip.strength.unbreakable': 'Unbreakable',
+        'esoterra_core.tooltip.stability': 'Stability:',
+        'esoterra_core.tooltip.stability.wobbly': 'Wobbly',
+        'esoterra_core.tooltip.stability.shaky': 'Shaky',
+        'esoterra_core.tooltip.stability.steady': 'Steady',
+        'esoterra_core.tooltip.stability.stable': 'Stable',
+        'esoterra_core.tooltip.stability.very_stable': 'Very Stable',
+        'esoterra_core.tooltip.stability.rock_solid': 'Rock-solid',
+        'esoterra_core.saw_blade.stone': 'Stone blade: cuts wood and stone',
+        'esoterra_core.saw_blade.iron': 'Iron blade: cuts wood and stone',
+        'esoterra_core.saw_blade.gold': 'Gold blade: cuts wood, too soft for stone',
+        'esoterra_core.saw_blade.diamond': 'Diamond blade: cuts wood and stone',
+        'esoterra_core.jei.kiln': 'Furnace',
+        'esoterra_core.jei.kiln_heat': 'Furnace Heat',
+        'esoterra_core.jei.bloom_striking': 'Striking Blooms',
+        'esoterra_core.jei.heat_and_time': '%s \u00b7 %ss',
+        'esoterra_core.jei.time': '%ss a batch',
+        'esoterra_core.jei.bonus': '%s: twice as many',
+        'esoterra_core.jei.bonus.short': '%s: \u00d72',
+        'esoterra_core.jei.bonus.note': 'At %s or hotter, twice as many come out',
+        'esoterra_core.jei.byproduct': 'Given off as each one fires. Draw it off the Furnace with a pipe or a bucket; once a bucket\'s worth waits there, the rest burns off.',
+        'esoterra_core.jei.hotter_is_faster': 'Each heat level above this halves the time',
+        'esoterra_core.jei.big_crucible': 'A big crucible works nine times as fast',
+        'esoterra_core.jei.melting': 'Melting',
+        'esoterra_core.jei.alloying': 'Alloying',
+        'esoterra_core.jei.casting': 'Casting',
+        'esoterra_core.jei.casting.sets': 'Sets in %ss',
+        'esoterra_core.jei.casting.how': 'Tip a Crucible to pour over a Sand Mold, set down in front of it or on a depot or belt. Full, the mold sets, then the casting breaks out and the sand falls away',
+        'esoterra_core.jei.settling': 'Settling',
+        'esoterra_core.jei.settling.time': 'Left to stand %ss',
+        'esoterra_core.jei.settling.basin': 'In a basin with no heat under it and no mixer or press over it, or in a vat',
+        'esoterra_core.jei.settling.vat': 'A vat settles a batch for each bucket it holds, up to 16 at once',
+        'esoterra_core.jei.electrolysis': 'Electrolysis',
+        'esoterra_core.jei.electrolysis.charge': '%s C: %ss at %s A',
+        'esoterra_core.jei.electrolysis.charge.note': 'Charge is amps times seconds: the more current through the Electrolyser, the faster it splits',
+        'esoterra_core.jei.electrolysis.anode': 'Its anode burns away with the power through it, whatever it splits',
+        'esoterra_core.jei.electrolysis.gas': 'A gas: it escapes from a basin, and only a vat keeps it',
+        'esoterra_core.jei.fuel': 'Fuel',
+        'esoterra_core.jei.fuel.lit': 'Burns once the Furnace is lit: a stick rubbed on it, flint and steel, a fire charge or a spark plug',
+        'esoterra_core.jei.below': 'Below',
+        'esoterra_core.jei.fanned': 'Fanned',
+        'esoterra_core.jei.fanned.note': 'A Bellows fanning a %s fire',
+        'esoterra_core.jei.below.lava': 'Lava under it',
+        'esoterra_core.jei.below.fire': 'Fire under it',
+        'esoterra_core.jei.below.soul_fire': 'Soul fire under it (light soul soil or soul sand)',
+        'esoterra_core.jei.below.furnace': 'A Furnace burning %s or hotter under it',
+        'esoterra_core.jei.below.hungry_burner': 'A blaze burner with nothing to burn',
+        'esoterra_core.jei.below.fed_burner': 'A blaze burner fed with fuel',
+        'esoterra_core.jei.below.superheated_burner': 'A blaze burner superheated with a Blaze Cake',
+        'esoterra_core.jei.below.electric': 'At %s\u00b0C or hotter',
+        'esoterra_core.jei.strikes': '%s strikes on an anvil',
+        'esoterra_core.jei.info.slag': 'Use it on crops and saplings like bone meal. Washing it in front of an Encased Fan recovers iron nuggets.',
+        'esoterra_core.jei.info.fire_by_friction': 'Campfires go down unlit. Hold use with a stick on one, or on a Furnace with fuel in it, and after a few seconds of rubbing it catches, using up the stick. Flint and steel does it in one strike.',
+        'esoterra_core.ponder.ui.pause': 'Pause',
+        'esoterra_core.ponder.ui.play': 'Play',
+        'esoterra_core.ponder.tag.heat': 'Heat',
+        'esoterra_core.ponder.tag.heat.description': 'Furnaces, bellows, crucibles, heat sinks, fuels and heat sources',
+        'esoterra_core.ponder.tag.kinetic_materials': 'Kinetic Materials',
+        'esoterra_core.ponder.tag.kinetic_materials.description': 'Shafts, cogs, gearboxes, clutches, gearshifts, chain drives and brackets made of wood, andesite, brass, copper, iron, steel, aluminium and titanium, and the supports that hold them',
     }
     part_names = {'shaft': 'Shaft', 'cogwheel': 'Cogwheel', 'large_cogwheel': 'Large Cogwheel', 'gearbox': 'Gearbox',
                   'clutch': 'Clutch', 'gearshift': 'Gearshift', 'chain_drive': 'Chain Drive',
@@ -2499,56 +2499,56 @@ def gen_lang():
     }
     holders = 'a gearbox, clutch, gearshift, chain drive, machine, casing or bolted bracket'
     for name, material, part, stage, waxed, tex in VARIANTS:
-        lang[f'block.mcremix.{name}'] = tinted_title(name.replace('_' + part, '')) + ' ' + part_names[part]
-        lang[f'block.mcremix.{name}.tooltip.summary'] = (
+        lang[f'block.esoterra_core.{name}'] = tinted_title(name.replace('_' + part, '')) + ' ' + part_names[part]
+        lang[f'block.esoterra_core.{name}.tooltip.summary'] = (
             (part_summaries if part in BARE else support_summaries)[material]
             + (' Cut from a stem, it _does not burn_.' if tex in FIREPROOF_WOODS else ''))
         if part in BARE:
             span = SPANS[material]
-            lang[f'block.mcremix.{name}.tooltip.condition1'] = 'Needs holding'
-            lang[f'block.mcremix.{name}.tooltip.behaviour1'] = (
+            lang[f'block.esoterra_core.{name}.tooltip.condition1'] = 'Needs holding'
+            lang[f'block.esoterra_core.{name}.tooltip.behaviour1'] = (
                 f'Goes only within _{span} block{"s" if span > 1 else ""}_ of a _support_ along its axis '
                 f'({holders}), counting through the shafts and cogs between, and _drops off_ when that goes. It turns '
                 'as fast as its supports allow. Place it into a _bracket_ standing on its own, or hold one in your '
                 'offhand to fit it as you place it.')
-            lang[f'block.mcremix.{name}.tooltip.condition2'] = 'When encased'
-            lang[f'block.mcremix.{name}.tooltip.behaviour2'] = (
+            lang[f'block.esoterra_core.{name}.tooltip.condition2'] = 'When encased'
+            lang[f'block.esoterra_core.{name}.tooltip.behaviour2'] = (
                 'Use a _casing_ of any material on it: the casing is a _support_ that sets its _top speed_, whatever '
                 'the part is made of, and keeps it out of the weather. A _wrench_ while sneaking takes the casing off '
                 'again.')
         if part == 'bracket':
-            lang[f'block.mcremix.{name}.tooltip.condition1'] = 'Used on a shaft or cog'
-            lang[f'block.mcremix.{name}.tooltip.behaviour1'] = (
+            lang[f'block.esoterra_core.{name}.tooltip.condition1'] = 'Used on a shaft or cog'
+            lang[f'block.esoterra_core.{name}.tooltip.behaviour1'] = (
                 'Bolts to the _solid block_ beside the part and makes it a _support_: it holds itself up, other '
                 'shafts and cogs can reach out from it, and it turns as fast as the _bracket_ allows, whatever the '
                 'part is made of. It falls off if that block goes. Hold it in your _offhand_ to fit it as you place a '
                 'part.')
-            lang[f'block.mcremix.{name}.tooltip.condition2'] = 'Placed on its own'
-            lang[f'block.mcremix.{name}.tooltip.behaviour2'] = (
+            lang[f'block.esoterra_core.{name}.tooltip.condition2'] = 'Placed on its own'
+            lang[f'block.esoterra_core.{name}.tooltip.behaviour2'] = (
                 'Goes down against a _solid face_, and a shaft or cog placed into it lies along it and is held by it. '
                 'A _wrench_ turns it to take a shaft the other way.')
         if part == 'gearbox':
-            lang[f'block.mcremix.{name}.tooltip.condition1'] = 'When placed'
-            lang[f'block.mcremix.{name}.tooltip.behaviour1'] = (
+            lang[f'block.esoterra_core.{name}.tooltip.condition1'] = 'When placed'
+            lang[f'block.esoterra_core.{name}.tooltip.behaviour1'] = (
                 'Stands upright, or _lies on its side_ to meet a shaft above or below it. _Sneak_ to lay it down anywhere.')
         if part == 'chain_drive':
-            lang[f'block.mcremix.{name}.tooltip.condition1'] = 'In a row'
-            lang[f'block.mcremix.{name}.tooltip.behaviour1'] = (
+            lang[f'block.esoterra_core.{name}.tooltip.condition1'] = 'In a row'
+            lang[f'block.esoterra_core.{name}.tooltip.behaviour1'] = (
                 "_Relays rotation_ to the chain drives beside it, of any material, like Create's Encased Chain Drive.")
         if part in switched:
-            lang[f'block.mcremix.{name}.tooltip.condition1'] = 'When powered by redstone'
-            lang[f'block.mcremix.{name}.tooltip.behaviour1'] = switched[part]
+            lang[f'block.esoterra_core.{name}.tooltip.condition1'] = 'When powered by redstone'
+            lang[f'block.esoterra_core.{name}.tooltip.behaviour1'] = switched[part]
     for name in STONE_ANVILS:
-        lang[f'block.mcremix.{name}.tooltip.summary'] = (
+        lang[f'block.esoterra_core.{name}.tooltip.summary'] = (
             'A rough anvil for beating out _iron blooms_ before you have iron. No menu. _Cracks_ as you work it, '
             'and crumbles to _cobblestone_ after about _fifteen_ blooms.')
     for material in FITTINGS:
-        lang[f'item.mcremix.{bits_name(material)}.tooltip.condition1'] = 'When used on a Mechanical Drill'
-        lang[f'item.mcremix.{bits_name(material)}.tooltip.behaviour1'] = (
+        lang[f'item.esoterra_core.{bits_name(material)}.tooltip.condition1'] = 'When used on a Mechanical Drill'
+        lang[f'item.esoterra_core.{bits_name(material)}.tooltip.behaviour1'] = (
             'Fits them to it, and its old bits _pop out_. A _Deployer_ holding them fits them too. A broken drill '
             '_keeps_ its bits.')
-        lang[f'item.mcremix.{blade_name(material)}.tooltip.condition1'] = 'When used on a Mechanical Saw'
-        lang[f'item.mcremix.{blade_name(material)}.tooltip.behaviour1'] = (
+        lang[f'item.esoterra_core.{blade_name(material)}.tooltip.condition1'] = 'When used on a Mechanical Saw'
+        lang[f'item.esoterra_core.{blade_name(material)}.tooltip.behaviour1'] = (
             'Fits it to the saw, and its old blade _pops out_. A _Deployer_ holding it fits it too. A broken saw '
             '_keeps_ its blade.')
     lang.update(ponder_lang())
@@ -2585,7 +2585,7 @@ def gen_lang():
 def loot_self(name):
     return {
         'type': 'minecraft:block',
-        'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:item', 'name': f'mcremix:{name}'}],
+        'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:item', 'name': f'esoterra_core:{name}'}],
                    'conditions': [{'condition': 'minecraft:survives_explosion'}]}],
     }
 
@@ -2595,24 +2595,24 @@ def tag(values, required=True):
 
 
 def gen_data():
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'kiln.json'), loot_self('kiln'))
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'steel_furnace.json'), loot_self('steel_furnace'))
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'bellows.json'), loot_self('bellows'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'kiln.json'), loot_self('kiln'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'steel_furnace.json'), loot_self('steel_furnace'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'bellows.json'), loot_self('bellows'))
     for name, *_ in VARIANTS:
-        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+        write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
     for name in STONE_ANVILS:
-        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'iron_casing.json'), loot_self('iron_casing'))
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'steel_casing.json'), loot_self('steel_casing'))
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'aluminium_casing.json'), loot_self('aluminium_casing'))
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'titanium_casing.json'), loot_self('titanium_casing'))
+        write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'iron_casing.json'), loot_self('iron_casing'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'steel_casing.json'), loot_self('steel_casing'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'aluminium_casing.json'), loot_self('aluminium_casing'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'titanium_casing.json'), loot_self('titanium_casing'))
     # every tier of the machines that make things drops itself; a drill or saw keeps its bits or blade (keep_fittings)
     for block in machines():
         name = block.split(':')[1]
-        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
-    write_json(data('minecraft', 'tags', 'blocks', 'mineable', 'shovel.json'), tag(['mcremix:black_sand']))
+        write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+    write_json(data('minecraft', 'tags', 'blocks', 'mineable', 'shovel.json'), tag(['esoterra_core:black_sand']))
     # what a ruined village keeps only some of (0.38.0, ruins): beds, chests, barrels, workstations and cauldrons
-    write_json(data('mcremix', 'tags', 'blocks', 'ruin_salvage.json'), tag(
+    write_json(data('esoterra_core', 'tags', 'blocks', 'ruin_salvage.json'), tag(
         ['#minecraft:beds'] + ['minecraft:' + b for b in (
             'chest', 'trapped_chest', 'barrel', 'crafting_table', 'smithing_table', 'fletching_table',
             'cartography_table', 'loom', 'stonecutter', 'grindstone', 'lectern', 'composter', 'cauldron',
@@ -2623,33 +2623,33 @@ def gen_data():
     write_json(data('create', 'tags', 'items', 'contraption_controlled.json'),
                tag(machines('mechanical_saw', 'mechanical_drill', 'deployer')))
 
-    metal_parts = [f'mcremix:{v[0]}' for v in VARIANTS if v[1] != 'wooden']
+    metal_parts = [f'esoterra_core:{v[0]}' for v in VARIANTS if v[1] != 'wooden']
     write_json(data('minecraft', 'tags', 'blocks', 'mineable', 'pickaxe.json'),
-               tag(['mcremix:kiln', 'mcremix:steel_furnace'] + metal_parts + [f'mcremix:{n}' for n in STONE_ANVILS]
+               tag(['esoterra_core:kiln', 'esoterra_core:steel_furnace'] + metal_parts + [f'esoterra_core:{n}' for n in STONE_ANVILS]
                    + machines()
-                   + ['mcremix:iron_casing', 'mcremix:steel_casing', 'mcremix:aluminium_casing',
-                      'mcremix:titanium_casing', 'mcremix:heat_sink',
-                      'mcremix:electrolyser', 'mcremix:spark_plug', 'mcremix:pressurizer', 'mcremix:pressurizer_vessel',
-                      'mcremix:water_cooler',
-                      'mcremix:radiator', 'mcremix:arc_furnace', 'mcremix:lab_bench']
-                   + ['mcremix:red_mud_bricks', 'mcremix:red_mud_brick_stairs', 'mcremix:red_mud_brick_slab',
-                      'mcremix:red_mud_brick_wall']
+                   + ['esoterra_core:iron_casing', 'esoterra_core:steel_casing', 'esoterra_core:aluminium_casing',
+                      'esoterra_core:titanium_casing', 'esoterra_core:heat_sink',
+                      'esoterra_core:electrolyser', 'esoterra_core:spark_plug', 'esoterra_core:pressurizer', 'esoterra_core:pressurizer_vessel',
+                      'esoterra_core:water_cooler',
+                      'esoterra_core:radiator', 'esoterra_core:arc_furnace', 'esoterra_core:lab_bench']
+                   + ['esoterra_core:red_mud_bricks', 'esoterra_core:red_mud_brick_stairs', 'esoterra_core:red_mud_brick_slab',
+                      'esoterra_core:red_mud_brick_wall']
                    + fluid_pickaxe_blocks() + encased_blocks() + vat_mixers_mined_with('pickaxe')
                    + titanium_pickaxe_blocks()))
-    wooden_parts = [f'mcremix:{v[0]}' for v in VARIANTS if v[1] == 'wooden']
+    wooden_parts = [f'esoterra_core:{v[0]}' for v in VARIANTS if v[1] == 'wooden']
     write_json(data('minecraft', 'tags', 'blocks', 'mineable', 'axe.json'),
-               tag(wooden_parts + ['mcremix:bellows'] + [m for m in machines() if not m.endswith('_millstone')]
-                   + ['mcremix:iron_casing', 'mcremix:steel_casing', 'mcremix:aluminium_casing',
-                      'mcremix:titanium_casing']
+               tag(wooden_parts + ['esoterra_core:bellows'] + [m for m in machines() if not m.endswith('_millstone')]
+                   + ['esoterra_core:iron_casing', 'esoterra_core:steel_casing', 'esoterra_core:aluminium_casing',
+                      'esoterra_core:titanium_casing']
                    + encased_blocks() + vat_mixers_mined_with('axe') + movers()))
     # any wood's shaft does where a recipe wants a wooden one; the block tag is what the quest book's wooden shaft
     # quest looks for (tools/gen_quests.py)
-    write_json(data('mcremix', 'tags', 'items', 'wooden_shafts.json'),
-               tag([f'mcremix:{wood}_shaft' for wood in WOODS]))
-    write_json(data('mcremix', 'tags', 'blocks', 'wooden_shafts.json'),
-               tag([f'mcremix:{wood}_shaft' for wood in WOODS]))
+    write_json(data('esoterra_core', 'tags', 'items', 'wooden_shafts.json'),
+               tag([f'esoterra_core:{wood}_shaft' for wood in WOODS]))
+    write_json(data('esoterra_core', 'tags', 'blocks', 'wooden_shafts.json'),
+               tag([f'esoterra_core:{wood}_shaft' for wood in WOODS]))
     # Iron, Steel, Aluminium and Titanium Casing are Create's casings: windows, encasing and the rest look for this tag
-    casings = ['mcremix:iron_casing', 'mcremix:steel_casing', 'mcremix:aluminium_casing', 'mcremix:titanium_casing']
+    casings = ['esoterra_core:iron_casing', 'esoterra_core:steel_casing', 'esoterra_core:aluminium_casing', 'esoterra_core:titanium_casing']
     write_json(data('create', 'tags', 'blocks', 'casing.json'), tag(casings))
     write_json(data('create', 'tags', 'items', 'casing.json'), tag(casings))
     # a schematicannon places these with what they hold, as it does Create's own
@@ -2657,25 +2657,25 @@ def gen_data():
                tag(movers('mechanical_piston', 'sticky_mechanical_piston', 'mechanical_bearing', 'rope_pulley')))
     # steel under the common names, so other mods' recipes take it
     for kind, name in (('ingots', 'steel_ingot'), ('nuggets', 'steel_nugget'), ('plates', 'steel_sheet')):
-        write_json(data('forge', 'tags', 'items', kind, 'steel.json'), tag([f'mcremix:{name}']))
+        write_json(data('forge', 'tags', 'items', kind, 'steel.json'), tag([f'esoterra_core:{name}']))
     # aluminium too, under both spellings: other mods' recipes ask for "aluminum", and this mod's own (the crucible's
     # melting among them) take other mods' aluminum as well
     for kind, name in (('ingots', 'aluminium_ingot'), ('nuggets', 'aluminium_nugget'), ('plates', 'aluminium_sheet')):
-        write_json(data('forge', 'tags', 'items', kind, 'aluminum.json'), tag([f'mcremix:{name}']))
+        write_json(data('forge', 'tags', 'items', kind, 'aluminum.json'), tag([f'esoterra_core:{name}']))
         write_json(data('forge', 'tags', 'items', kind, 'aluminium.json'),
-                   tag([f'mcremix:{name}', {'id': f'#forge:{kind}/aluminum', 'required': False}]))
+                   tag([f'esoterra_core:{name}', {'id': f'#forge:{kind}/aluminum', 'required': False}]))
     for kind, name in (('ingots', 'titanium_ingot'), ('nuggets', 'titanium_nugget'), ('plates', 'titanium_sheet')):
-        write_json(data('forge', 'tags', 'items', kind, 'titanium.json'), tag([f'mcremix:{name}']))
+        write_json(data('forge', 'tags', 'items', kind, 'titanium.json'), tag([f'esoterra_core:{name}']))
 
     # heat sources: anything beneath a kiln
-    write_json(data('mcremix', 'tags', 'blocks', 'heat_sources', 'warm.json'),
+    write_json(data('esoterra_core', 'tags', 'blocks', 'heat_sources', 'warm.json'),
                tag(['minecraft:campfire', 'minecraft:magma_block']))
-    write_json(data('mcremix', 'tags', 'blocks', 'heat_sources', 'hot.json'), tag(['minecraft:fire', 'minecraft:lava']))
-    write_json(data('mcremix', 'tags', 'blocks', 'heat_sources', 'searing.json'),
+    write_json(data('esoterra_core', 'tags', 'blocks', 'heat_sources', 'hot.json'), tag(['minecraft:fire', 'minecraft:lava']))
+    write_json(data('esoterra_core', 'tags', 'blocks', 'heat_sources', 'searing.json'),
                tag(['minecraft:soul_campfire', 'minecraft:soul_fire']))
-    write_json(data('mcremix', 'tags', 'blocks', 'heat_sources', 'blazing.json'), tag([]))
+    write_json(data('esoterra_core', 'tags', 'blocks', 'heat_sources', 'blazing.json'), tag([]))
     # read by temperature instead (HeatSources.fromCelsius); bellows cannot fan these
-    write_json(data('mcremix', 'tags', 'blocks', 'heat_sources', 'electric.json'),
+    write_json(data('esoterra_core', 'tags', 'blocks', 'heat_sources', 'electric.json'),
                tag(['powergrid:basin_heater', 'powergrid:heating_coil'], required=False))
 
     # what Create's blocks and the fluid parts are made of (KineticMaterials; this mod's parts know their own). Create's
@@ -2693,45 +2693,45 @@ def gen_data():
              'create:rotation_speed_controller', 'create:sequenced_gearshift']
     andesite += [f'create:{m}' for m, base in MACHINES.items() if base == 'andesite'] + ['create:crushing_wheel']
     brass += [f'create:{m}' for m, base in MACHINES.items() if base == 'brass']
-    pump = lambda m: [f'mcremix:{pump_name(m)}']
+    pump = lambda m: [f'esoterra_core:{pump_name(m)}']
     materials = {'wooden': ['create:wooden_bracket'], 'andesite': andesite, 'brass': brass + pump('brass'),
                  'copper': ['create:mechanical_pump'], 'iron': pump('iron'),
-                 'steel': pump('steel') + ['mcremix:pressurizer'], 'aluminium': pump('aluminium'), 'titanium': []}
+                 'steel': pump('steel') + ['esoterra_core:pressurizer'], 'aluminium': pump('aluminium'), 'titanium': []}
     for material, blocks in materials.items():
-        write_json(data('mcremix', 'tags', 'blocks', 'kinetic_material', material + '.json'),
+        write_json(data('esoterra_core', 'tags', 'blocks', 'kinetic_material', material + '.json'),
                    tag(blocks, required=False))
     # friction points beyond the machines, gearboxes and the rest FrictionPoints knows: none of this mod's own now the
     # Steel Spring is gone, but packs can add them. And what turns but holds nothing: Create's flywheel and this mod's
     # steel one, and Create's crushing wheel (Taran), which carries any load but turns no faster than andesite's top
     # speed (supports, as players know them since 0.23.0; the tag's old name is kept inside it for packs that used it)
-    write_json(data('mcremix', 'tags', 'blocks', 'supports.json'),
-               tag([{'id': '#mcremix:friction_points', 'required': False}]))
-    write_json(data('mcremix', 'tags', 'blocks', 'friction_points.json'), tag([]))
+    write_json(data('esoterra_core', 'tags', 'blocks', 'supports.json'),
+               tag([{'id': '#esoterra_core:friction_points', 'required': False}]))
+    write_json(data('esoterra_core', 'tags', 'blocks', 'friction_points.json'), tag([]))
     holds_nothing = tag(['create:flywheel', 'create:crushing_wheel'], required=False)
-    holds_nothing['values'].append('mcremix:steel_flywheel')
-    write_json(data('mcremix', 'tags', 'blocks', 'holds_no_shafts.json'), holds_nothing)
+    holds_nothing['values'].append('esoterra_core:steel_flywheel')
+    write_json(data('esoterra_core', 'tags', 'blocks', 'holds_no_shafts.json'), holds_nothing)
     # what an iron bloom can be struck on (BloomHammering)
-    write_json(data('mcremix', 'tags', 'blocks', 'bloom_anvils.json'),
-               tag(['#minecraft:anvil'] + [f'mcremix:{n}' for n in STONE_ANVILS]))
-    write_json(data('mcremix', 'tags', 'blocks', 'cold_furnaces.json'),
+    write_json(data('esoterra_core', 'tags', 'blocks', 'bloom_anvils.json'),
+               tag(['#minecraft:anvil'] + [f'esoterra_core:{n}' for n in STONE_ANVILS]))
+    write_json(data('esoterra_core', 'tags', 'blocks', 'cold_furnaces.json'),
                tag(['minecraft:furnace', 'minecraft:smoker', 'minecraft:blast_furnace']))
 
     # kiln fuels
-    write_json(data('mcremix', 'tags', 'items', 'kiln_fuel', 'warm.json'),
+    write_json(data('esoterra_core', 'tags', 'items', 'kiln_fuel', 'warm.json'),
                tag(['#minecraft:logs_that_burn', '#minecraft:planks', 'minecraft:stick']))
     # Immersive Weathering chars wood that fire passes over; charred wood is half way to charcoal, so it burns Hot
     charred = [{'id': f'immersive_weathering:charred_{n}', 'required': False}
                for n in ['log', 'planks', 'slab', 'stairs', 'fence', 'fence_gate']]
-    write_json(data('mcremix', 'tags', 'items', 'kiln_fuel', 'hot.json'),
+    write_json(data('esoterra_core', 'tags', 'items', 'kiln_fuel', 'hot.json'),
                {'replace': False, 'values': ['minecraft:charcoal', 'minecraft:coal', 'minecraft:coal_block',
                                              'minecraft:lava_bucket'] + charred})
-    write_json(data('mcremix', 'tags', 'items', 'kiln_fuel', 'searing.json'),
-               tag(['mcremix:coal_coke', 'mcremix:petroleum_coke', 'minecraft:blaze_rod']))
+    write_json(data('esoterra_core', 'tags', 'items', 'kiln_fuel', 'searing.json'),
+               tag(['esoterra_core:coal_coke', 'esoterra_core:petroleum_coke', 'minecraft:blaze_rod']))
     # what lights a Furnace or Steel Furnace by hand or from a deployer, as they light a campfire
-    write_json(data('mcremix', 'tags', 'items', 'furnace_lighters.json'),
+    write_json(data('esoterra_core', 'tags', 'items', 'furnace_lighters.json'),
                tag(['minecraft:flint_and_steel', 'minecraft:fire_charge']))
     # what a player rubs on a campfire or Furnace to light it, slowly, before flint and steel (kiln/FireByFriction)
-    write_json(data('mcremix', 'tags', 'items', 'fire_sticks.json'), tag(['#forge:rods/wooden']))
+    write_json(data('esoterra_core', 'tags', 'items', 'fire_sticks.json'), tag(['#forge:rods/wooden']))
 
     contraband = ['minecraft:diamond', 'minecraft:emerald', 'minecraft:iron_ingot', 'minecraft:gold_ingot',
                   'minecraft:iron_sword', 'minecraft:iron_pickaxe', 'minecraft:iron_shovel', 'minecraft:iron_axe',
@@ -2743,18 +2743,18 @@ def gen_data():
                   'minecraft:diamond_boots', 'minecraft:saddle', 'minecraft:iron_horse_armor',
                   'minecraft:golden_horse_armor', 'minecraft:diamond_horse_armor', 'minecraft:obsidian',
                   'minecraft:enchanted_book']
-    write_json(data('mcremix', 'tags', 'items', 'village_contraband.json'), tag(contraband))
-    write_json(data('mcremix', 'loot_modifiers', 'village_contraband.json'), {
-        'type': 'mcremix:remove_items', 'conditions': [], 'table_prefix': 'minecraft:chests/village/',
-        'items': 'mcremix:village_contraband'})
+    write_json(data('esoterra_core', 'tags', 'items', 'village_contraband.json'), tag(contraband))
+    write_json(data('esoterra_core', 'loot_modifiers', 'village_contraband.json'), {
+        'type': 'esoterra_core:remove_items', 'conditions': [], 'table_prefix': 'minecraft:chests/village/',
+        'items': 'esoterra_core:village_contraband'})
     # Create's copper pipes, pumps and tanks drop with their patina, so they go back down as they were
-    write_json(data('mcremix', 'loot_modifiers', 'keep_patina.json'), {'type': 'mcremix:keep_patina', 'conditions': []})
+    write_json(data('esoterra_core', 'loot_modifiers', 'keep_patina.json'), {'type': 'esoterra_core:keep_patina', 'conditions': []})
     # a drill or saw broken with other bits or another blade keeps them in the item (KeepFittingsModifier)
-    write_json(data('mcremix', 'loot_modifiers', 'keep_fittings.json'),
-               {'type': 'mcremix:keep_fittings', 'conditions': []})
+    write_json(data('esoterra_core', 'loot_modifiers', 'keep_fittings.json'),
+               {'type': 'esoterra_core:keep_fittings', 'conditions': []})
     write_json(data('forge', 'loot_modifiers', 'global_loot_modifiers.json'),
-               {'replace': False, 'entries': ['mcremix:village_contraband', 'mcremix:keep_patina',
-                                              'mcremix:keep_fittings']})
+               {'replace': False, 'entries': ['esoterra_core:village_contraband', 'esoterra_core:keep_patina',
+                                              'esoterra_core:keep_fittings']})
 
     gen_fluid_data()
     gen_recipes()
@@ -2762,7 +2762,7 @@ def gen_data():
 
 
 def recipe(path, obj):
-    write_json(data('mcremix', 'recipes', path + '.json'), obj)
+    write_json(data('esoterra_core', 'recipes', path + '.json'), obj)
 
 
 def disabled(ns, path):
@@ -2777,7 +2777,7 @@ def item(i, count=1):
 
 
 def firing(path, ingredient, result, heat, time, count=1, bonus=None, byproduct=None):
-    obj = {'type': 'mcremix:firing', 'ingredient': ingredient, 'result': item(result, count), 'heat': heat,
+    obj = {'type': 'esoterra_core:firing', 'ingredient': ingredient, 'result': item(result, count), 'heat': heat,
            'time': time}
     if bonus:
         obj['bonus_heat'] = bonus
@@ -2836,7 +2836,7 @@ def gen_recipes():
         'result': item('create:hand_crank'), 'show_notification': True})
 
     # smokers and blast furnaces are villager workstations only; build them around a kiln or a salvaged furnace
-    core = [item('mcremix:kiln'), item('minecraft:furnace')]
+    core = [item('esoterra_core:kiln'), item('minecraft:furnace')]
     write_json(data('minecraft', 'recipes', 'smoker.json'), {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': [' L ', 'LKL', ' L '],
         'key': {'L': {'tag': 'minecraft:logs'}, 'K': core}, 'result': item('minecraft:smoker')})
@@ -2849,14 +2849,14 @@ def gen_recipes():
     # the recipe book offers it as soon as a player picks up cobblestone (vanilla's furnace is no longer made)
     write_json(data('minecraft', 'recipes', 'furnace.json'), {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['###', '# #', '###'],
-        'key': {'#': {'tag': 'minecraft:stone_crafting_materials'}}, 'result': item('mcremix:kiln')})
+        'key': {'#': {'tag': 'minecraft:stone_crafting_materials'}}, 'result': item('esoterra_core:kiln')})
 
     # the vanilla anvil's shape in stone: smooth stone face, a stone waist, a cobblestone foot
     recipe('stone_anvil', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc',
         'pattern': ['SSS', ' T ', 'CCC'],
         'key': {'S': item('minecraft:smooth_stone'), 'T': {'tag': 'forge:stone'}, 'C': {'tag': 'forge:cobblestone'}},
-        'result': item('mcremix:stone_anvil')})
+        'result': item('esoterra_core:stone_anvil')})
 
     # drill bits and saw blades, fitted to any drill or saw: three of the material around an iron ingot make bits, and
     # around an iron sheet a blade (Taran's card). Iron ones are what every drill and saw comes with
@@ -2867,20 +2867,20 @@ def gen_recipes():
                            (blade_name(material), {'tag': 'forge:plates/iron'})):
             recipe(name, {
                 'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': [' B ', 'BIB'],
-                'key': {'B': ingredient, 'I': core}, 'result': item(f'mcremix:{name}')})
+                'key': {'B': ingredient, 'I': core}, 'result': item(f'esoterra_core:{name}')})
 
     # lid of planks, leather bag around the andesite outlet, base with the drive shaft
     recipe('bellows', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc',
         'pattern': ['PPP', 'LAL', 'PSP'],
         'key': {'P': {'tag': 'minecraft:planks'}, 'L': {'tag': 'forge:leather'}, 'A': item('create:andesite_alloy'),
-                'S': [{'tag': 'mcremix:wooden_shafts'}, item('create:shaft')]},
-        'result': item('mcremix:bellows')})
+                'S': [{'tag': 'esoterra_core:wooden_shafts'}, item('create:shaft')]},
+        'result': item('esoterra_core:bellows')})
 
     # Warm: ceramics and charcoal, the things wood fire can do
     # logs give off wood spirit as they char, for pipes to draw off the Furnace
     firing('charcoal', {'tag': 'minecraft:logs_that_burn'}, 'minecraft:charcoal', 'warm', 300,
-           byproduct=('mcremix:wood_spirit', 50))
+           byproduct=('esoterra_core:wood_spirit', 50))
     firing('brick', item('minecraft:clay_ball'), 'minecraft:brick', 'warm', 160)
     firing('terracotta', item('minecraft:clay'), 'minecraft:terracotta', 'warm', 300)
     firing('sponge', item('minecraft:wet_sponge'), 'minecraft:sponge', 'warm', 200)
@@ -2888,198 +2888,198 @@ def gen_recipes():
     firing('lime_dye', item('minecraft:sea_pickle'), 'minecraft:lime_dye', 'warm', 200)
     # Hot
     # coal gives off its tar as it cokes, for pipes to draw off the Furnace
-    firing('coal_coke', item('minecraft:coal'), 'mcremix:coal_coke', 'hot', 400, byproduct=('mcremix:coal_tar', 50))
+    firing('coal_coke', item('minecraft:coal'), 'esoterra_core:coal_coke', 'hot', 400, byproduct=('esoterra_core:coal_tar', 50))
     # Bakelite: the phenol in coal tar set hard with the formaldehyde wood spirit makes, under heat and pressure
     # iron dissolved in chlorine water: the circuit board etchant. It takes a gas, so only a vat can mix it
     recipe('vat_mixing/ferric_chloride', {
-        'type': 'mcremix:vat_mixing',
-        'ingredients': [{'tag': 'forge:nuggets/iron'}, {'fluid': 'mcremix:chlorine', 'amount': 250},
+        'type': 'esoterra_core:vat_mixing',
+        'ingredients': [{'tag': 'forge:nuggets/iron'}, {'fluid': 'esoterra_core:chlorine', 'amount': 250},
                         {'fluid': 'minecraft:water', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:ferric_chloride', 'amount': 250}]})
+        'results': [{'fluid': 'esoterra_core:ferric_chloride', 'amount': 250}]})
     # the Bayer process: bauxite dissolved in hot caustic soda, leaving red mud; the liquor settles out aluminium
     # hydroxide as it cools, which is fired into alumina
     recipe('mixing/bauxite_liquor', {
         'type': 'create:mixing', 'heatRequirement': 'heated',
-        'ingredients': [item('mcremix:bauxite'), item('mcremix:bauxite'),
-                        {'fluid': 'mcremix:caustic_soda', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:bauxite_liquor', 'amount': 250}, item('mcremix:red_mud')]})
+        'ingredients': [item('esoterra_core:bauxite'), item('esoterra_core:bauxite'),
+                        {'fluid': 'esoterra_core:caustic_soda', 'amount': 250}],
+        'results': [{'fluid': 'esoterra_core:bauxite_liquor', 'amount': 250}, item('esoterra_core:red_mud')]})
     # Create's red sand washing, with bauxite beside its gold nuggets and dead bushes
     write_json(data('create', 'recipes', 'splashing', 'red_sand.json'), {
         'type': 'create:splashing', 'ingredients': [item('minecraft:red_sand')],
         'results': [{'item': 'minecraft:gold_nugget', 'count': 3, 'chance': 0.125},
-                    {'item': 'mcremix:bauxite', 'chance': 0.25},
+                    {'item': 'esoterra_core:bauxite', 'chance': 0.25},
                     {'item': 'minecraft:dead_bush', 'chance': 0.05}]})
     recipe('compacting/bakelite', {
         'type': 'create:compacting', 'heatRequirement': 'heated',
-        'ingredients': [{'fluid': 'mcremix:phenol', 'amount': 50}, {'fluid': 'mcremix:formaldehyde', 'amount': 50}],
-        'results': [item('mcremix:bakelite')]})
+        'ingredients': [{'fluid': 'esoterra_core:phenol', 'amount': 50}, {'fluid': 'esoterra_core:formaldehyde', 'amount': 50}],
+        'results': [item('esoterra_core:bakelite')]})
     firing('popped_chorus_fruit', item('minecraft:chorus_fruit'), 'minecraft:popped_chorus_fruit', 'hot', 200)
     # Searing: iron blooms
-    firing('iron_bloom_from_raw_iron', item('minecraft:raw_iron'), 'mcremix:iron_bloom', 'searing', 300)
+    firing('iron_bloom_from_raw_iron', item('minecraft:raw_iron'), 'esoterra_core:iron_bloom', 'searing', 300)
     # since 0.87.0 every iron ore fires into two blooms at Blazing, as Create's crushed raw iron did before it went
     firing('iron_bloom_from_iron_ore', [item('minecraft:iron_ore'), item('minecraft:deepslate_iron_ore')],
-           'mcremix:iron_bloom', 'searing', 400, bonus='blazing')
+           'esoterra_core:iron_bloom', 'searing', 400, bonus='blazing')
     # Searing: iron packed in coke and sealed in clay soaks up carbon, the slowest firing there is
-    firing('blister_steel', item('mcremix:cementation_pack'), 'mcremix:blister_steel', 'searing', 800, count=4)
-    firing('alumina', item('mcremix:aluminium_hydroxide'), 'mcremix:alumina', 'searing', 300)
+    firing('blister_steel', item('esoterra_core:cementation_pack'), 'esoterra_core:blister_steel', 'searing', 800, count=4)
+    firing('alumina', item('esoterra_core:aluminium_hydroxide'), 'esoterra_core:alumina', 'searing', 300)
     # Blazing
     firing('netherite_scrap', item('minecraft:ancient_debris'), 'minecraft:netherite_scrap', 'blazing', 400)
 
     # Create processing
     recipe('pressing/iron_bloom', {
-        'type': 'create:pressing', 'ingredients': [item('mcremix:iron_bloom')],
-        'results': [item('minecraft:iron_ingot'), {'item': 'mcremix:slag', 'chance': 0.5}]})
+        'type': 'create:pressing', 'ingredients': [item('esoterra_core:iron_bloom')],
+        'results': [item('minecraft:iron_ingot'), {'item': 'esoterra_core:slag', 'chance': 0.5}]})
     recipe('splashing/slag', {
-        'type': 'create:splashing', 'ingredients': [item('mcremix:slag')],
+        'type': 'create:splashing', 'ingredients': [item('esoterra_core:slag')],
         'results': [{'item': 'minecraft:iron_nugget', 'chance': 0.5}, {'item': 'minecraft:iron_nugget', 'chance': 0.25},
                     {'item': 'minecraft:gravel', 'chance': 0.3}]})
     # Power Grid's electromagnet pulls twice the iron out of slag that washing does, but leaves no gravel
     recipe('magnetization/slag', {
-        'type': 'powergrid:magnetization', 'ingredients': [item('mcremix:slag')],
+        'type': 'powergrid:magnetization', 'ingredients': [item('esoterra_core:slag')],
         'results': [item('minecraft:iron_nugget'), {'item': 'minecraft:iron_nugget', 'chance': 0.5}]})
 
     # a cementation pack: four iron ingots in four coal coke, sealed with a clay ball, in any order
     recipe('cementation_pack', {
         'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-        'ingredients': [item('minecraft:iron_ingot')] * 4 + [{'tag': 'mcremix:coke'}] * 4 + [item('minecraft:clay_ball')],
-        'result': item('mcremix:cementation_pack')})
+        'ingredients': [item('minecraft:iron_ingot')] * 4 + [{'tag': 'esoterra_core:coke'}] * 4 + [item('minecraft:clay_ball')],
+        'result': item('esoterra_core:cementation_pack')})
     # steel: blister steel only a Mechanical Press can beat into ingots; ingots press into sheets, and a sheet applied to
     # a stripped log makes Steel Casing, as Create makes its casings
-    recipe('pressing/steel_ingot', {'type': 'create:pressing', 'ingredients': [item('mcremix:blister_steel')],
-                                    'results': [item('mcremix:steel_ingot')]})
-    recipe('pressing/steel_sheet', {'type': 'create:pressing', 'ingredients': [item('mcremix:steel_ingot')],
-                                    'results': [item('mcremix:steel_sheet')]})
+    recipe('pressing/steel_ingot', {'type': 'create:pressing', 'ingredients': [item('esoterra_core:blister_steel')],
+                                    'results': [item('esoterra_core:steel_ingot')]})
+    recipe('pressing/steel_sheet', {'type': 'create:pressing', 'ingredients': [item('esoterra_core:steel_ingot')],
+                                    'results': [item('esoterra_core:steel_sheet')]})
     recipe('steel_nugget', {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-                            'ingredients': [item('mcremix:steel_ingot')], 'result': item('mcremix:steel_nugget', 9)})
+                            'ingredients': [item('esoterra_core:steel_ingot')], 'result': item('esoterra_core:steel_nugget', 9)})
     recipe('steel_ingot_from_nuggets', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['NNN', 'NNN', 'NNN'],
-        'key': {'N': item('mcremix:steel_nugget')}, 'result': item('mcremix:steel_ingot')})
+        'key': {'N': item('esoterra_core:steel_nugget')}, 'result': item('esoterra_core:steel_ingot')})
     for base, under in (('log', 'forge:stripped_logs'), ('wood', 'forge:stripped_wood')):
         recipe(f'item_application/steel_casing_from_{base}', {
-            'type': 'create:item_application', 'ingredients': [{'tag': under}, item('mcremix:steel_sheet')],
-            'results': [item('mcremix:steel_casing')]})
+            'type': 'create:item_application', 'ingredients': [{'tag': under}, item('esoterra_core:steel_sheet')],
+            'results': [item('esoterra_core:steel_casing')]})
         # Iron Casing the same way, from Create's iron sheet: what iron's gearboxes, encased parts and machines are
         # built on (Taran, 0.23.0), in place of Create's Block of Industrial Iron
         recipe(f'item_application/iron_casing_from_{base}', {
             'type': 'create:item_application', 'ingredients': [{'tag': under}, {'tag': 'forge:plates/iron'}],
-            'results': [item('mcremix:iron_casing')]})
+            'results': [item('esoterra_core:iron_casing')]})
 
     # aluminium is made into sheets, nuggets and casing as steel is
     recipe('pressing/aluminium_sheet', {'type': 'create:pressing', 'ingredients': [{'tag': 'forge:ingots/aluminium'}],
-                                        'results': [item('mcremix:aluminium_sheet')]})
+                                        'results': [item('esoterra_core:aluminium_sheet')]})
     recipe('aluminium_nugget', {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-                                'ingredients': [item('mcremix:aluminium_ingot')],
-                                'result': item('mcremix:aluminium_nugget', 9)})
+                                'ingredients': [item('esoterra_core:aluminium_ingot')],
+                                'result': item('esoterra_core:aluminium_nugget', 9)})
     recipe('aluminium_ingot_from_nuggets', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['NNN', 'NNN', 'NNN'],
-        'key': {'N': item('mcremix:aluminium_nugget')}, 'result': item('mcremix:aluminium_ingot')})
+        'key': {'N': item('esoterra_core:aluminium_nugget')}, 'result': item('esoterra_core:aluminium_ingot')})
     # Aluminium Casing takes polyethylene, which locks every aluminium friction point built on it until stage 4 (Taran:
     # aluminium and titanium friction points all use polyethylene), so it is crafted rather than applied to a log
     recipe('aluminium_casing', {
         'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-        'ingredients': [item('mcremix:aluminium_sheet'), [{'tag': 'forge:stripped_logs'}, {'tag': 'forge:stripped_wood'}],
-                        {'tag': 'mcremix:polyethylene'}],
-        'result': item('mcremix:aluminium_casing')})
+        'ingredients': [item('esoterra_core:aluminium_sheet'), [{'tag': 'forge:stripped_logs'}, {'tag': 'forge:stripped_wood'}],
+                        {'tag': 'esoterra_core:polyethylene'}],
+        'result': item('esoterra_core:aluminium_casing')})
 
     # titanium the same, its casing taking polyethylene as aluminium's does
     recipe('pressing/titanium_sheet', {'type': 'create:pressing', 'ingredients': [{'tag': 'forge:ingots/titanium'}],
-                                       'results': [item('mcremix:titanium_sheet')]})
+                                       'results': [item('esoterra_core:titanium_sheet')]})
     recipe('titanium_nugget', {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-                               'ingredients': [item('mcremix:titanium_ingot')],
-                               'result': item('mcremix:titanium_nugget', 9)})
+                               'ingredients': [item('esoterra_core:titanium_ingot')],
+                               'result': item('esoterra_core:titanium_nugget', 9)})
     recipe('titanium_ingot_from_nuggets', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['NNN', 'NNN', 'NNN'],
-        'key': {'N': item('mcremix:titanium_nugget')}, 'result': item('mcremix:titanium_ingot')})
+        'key': {'N': item('esoterra_core:titanium_nugget')}, 'result': item('esoterra_core:titanium_ingot')})
     recipe('titanium_casing', {
         'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-        'ingredients': [item('mcremix:titanium_sheet'), [{'tag': 'forge:stripped_logs'}, {'tag': 'forge:stripped_wood'}],
-                        {'tag': 'mcremix:polyethylene'}],
-        'result': item('mcremix:titanium_casing')})
+        'ingredients': [item('esoterra_core:titanium_sheet'), [{'tag': 'forge:stripped_logs'}, {'tag': 'forge:stripped_wood'}],
+                        {'tag': 'esoterra_core:polyethylene'}],
+        'result': item('esoterra_core:titanium_casing')})
 
     # kinetic parts. Wooden ones are made of a single wood each: its logs make its shafts, and its stripped log or
     # stripped wood is the casing of its gearbox and clutch
     redstone_dust = {'tag': 'forge:dusts/redstone'}
     for wood in WOODS:
-        shaft, casing = item(f'mcremix:{wood}_shaft'), stripped_wood(wood)
+        shaft, casing = item(f'esoterra_core:{wood}_shaft'), stripped_wood(wood)
         recipe(f'{wood}_shaft', {
             'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['L', 'L'],
-            'key': {'L': {'tag': wood_logs(wood)}}, 'result': item(f'mcremix:{wood}_shaft', 6)})
+            'key': {'L': {'tag': wood_logs(wood)}}, 'result': item(f'esoterra_core:{wood}_shaft', 6)})
         recipe(f'{wood}_gearbox', {
             'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': [' C ', 'CBC', ' C '],
-            'key': {'C': shaft, 'B': casing}, 'result': item(f'mcremix:{wood}_gearbox')})
+            'key': {'C': shaft, 'B': casing}, 'result': item(f'esoterra_core:{wood}_gearbox')})
         # wood has no cogs, so its gearshift is its gearbox with redstone
         recipe(f'{wood}_clutch', {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
                                   'ingredients': [casing, shaft, redstone_dust],
-                                  'result': item(f'mcremix:{wood}_clutch')})
+                                  'result': item(f'esoterra_core:{wood}_clutch')})
         recipe(f'{wood}_gearshift', {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-                                     'ingredients': [item(f'mcremix:{wood}_gearbox'), redstone_dust],
-                                     'result': item(f'mcremix:{wood}_gearshift')})
+                                     'ingredients': [item(f'esoterra_core:{wood}_gearbox'), redstone_dust],
+                                     'result': item(f'esoterra_core:{wood}_gearshift')})
     for metal, ingot in [('brass', 'create:brass_ingot'), ('copper', 'minecraft:copper_ingot'),
-                         ('iron', 'minecraft:iron_ingot'), ('steel', 'mcremix:steel_ingot'),
-                         ('aluminium', 'mcremix:aluminium_ingot'), ('titanium', 'mcremix:titanium_ingot')]:
+                         ('iron', 'minecraft:iron_ingot'), ('steel', 'esoterra_core:steel_ingot'),
+                         ('aluminium', 'esoterra_core:aluminium_ingot'), ('titanium', 'esoterra_core:titanium_ingot')]:
         recipe(f'{metal}_shaft', {
             'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['I', 'I'],
-            'key': {'I': item(ingot)}, 'result': item(f'mcremix:{metal}_shaft', 6)})
+            'key': {'I': item(ingot)}, 'result': item(f'esoterra_core:{metal}_shaft', 6)})
         recipe(f'{metal}_cogwheel', {
             'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-            'ingredients': [item(f'mcremix:{metal}_shaft'), item(ingot)], 'result': item(f'mcremix:{metal}_cogwheel')})
+            'ingredients': [item(f'esoterra_core:{metal}_shaft'), item(ingot)], 'result': item(f'esoterra_core:{metal}_cogwheel')})
         recipe(f'{metal}_large_cogwheel', {
             'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-            'ingredients': [item(f'mcremix:{metal}_shaft'), item(ingot), item(ingot)],
-            'result': item(f'mcremix:{metal}_large_cogwheel')})
+            'ingredients': [item(f'esoterra_core:{metal}_shaft'), item(ingot), item(ingot)],
+            'result': item(f'esoterra_core:{metal}_large_cogwheel')})
         recipe(f'{metal}_large_cogwheel_from_little', {
             'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-            'ingredients': [item(f'mcremix:{metal}_cogwheel'), item(ingot)],
-            'result': item(f'mcremix:{metal}_large_cogwheel')})
+            'ingredients': [item(f'esoterra_core:{metal}_cogwheel'), item(ingot)],
+            'result': item(f'esoterra_core:{metal}_large_cogwheel')})
     # gearboxes: four parts around a casing, the same plus as Create's gearbox
     for name, rim, core in [
-            ('brass_gearbox', item('mcremix:brass_cogwheel'), item('create:brass_casing')),
-            ('copper_gearbox', item('mcremix:copper_cogwheel'), item('create:copper_casing')),
-            ('iron_gearbox', item('mcremix:iron_cogwheel'), item('mcremix:iron_casing')),
-            ('steel_gearbox', item('mcremix:steel_cogwheel'), item('mcremix:steel_casing')),
-            ('aluminium_gearbox', item('mcremix:aluminium_cogwheel'), item('mcremix:aluminium_casing')),
-            ('titanium_gearbox', item('mcremix:titanium_cogwheel'), item('mcremix:titanium_casing'))]:
+            ('brass_gearbox', item('esoterra_core:brass_cogwheel'), item('create:brass_casing')),
+            ('copper_gearbox', item('esoterra_core:copper_cogwheel'), item('create:copper_casing')),
+            ('iron_gearbox', item('esoterra_core:iron_cogwheel'), item('esoterra_core:iron_casing')),
+            ('steel_gearbox', item('esoterra_core:steel_cogwheel'), item('esoterra_core:steel_casing')),
+            ('aluminium_gearbox', item('esoterra_core:aluminium_cogwheel'), item('esoterra_core:aluminium_casing')),
+            ('titanium_gearbox', item('esoterra_core:titanium_cogwheel'), item('esoterra_core:titanium_casing'))]:
         recipe(name, {
             'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': [' C ', 'CBC', ' C '],
-            'key': {'C': rim, 'B': core}, 'result': item(f'mcremix:{name}')})
+            'key': {'C': rim, 'B': core}, 'result': item(f'esoterra_core:{name}')})
     # clutches and gearshifts: Create's recipes, a casing, a part and redstone, in each metal
     for name, ingredients in [
-            ('copper_clutch', [item('create:copper_casing'), item('mcremix:copper_shaft')]),
-            ('copper_gearshift', [item('create:copper_casing'), item('mcremix:copper_cogwheel')]),
-            ('iron_clutch', [item('mcremix:iron_casing'), item('mcremix:iron_shaft')]),
-            ('iron_gearshift', [item('mcremix:iron_casing'), item('mcremix:iron_cogwheel')]),
-            ('steel_clutch', [item('mcremix:steel_casing'), item('mcremix:steel_shaft')]),
-            ('steel_gearshift', [item('mcremix:steel_casing'), item('mcremix:steel_cogwheel')]),
-            ('aluminium_clutch', [item('mcremix:aluminium_casing'), item('mcremix:aluminium_shaft')]),
-            ('aluminium_gearshift', [item('mcremix:aluminium_casing'), item('mcremix:aluminium_cogwheel')]),
-            ('titanium_clutch', [item('mcremix:titanium_casing'), item('mcremix:titanium_shaft')]),
-            ('titanium_gearshift', [item('mcremix:titanium_casing'), item('mcremix:titanium_cogwheel')])]:
+            ('copper_clutch', [item('create:copper_casing'), item('esoterra_core:copper_shaft')]),
+            ('copper_gearshift', [item('create:copper_casing'), item('esoterra_core:copper_cogwheel')]),
+            ('iron_clutch', [item('esoterra_core:iron_casing'), item('esoterra_core:iron_shaft')]),
+            ('iron_gearshift', [item('esoterra_core:iron_casing'), item('esoterra_core:iron_cogwheel')]),
+            ('steel_clutch', [item('esoterra_core:steel_casing'), item('esoterra_core:steel_shaft')]),
+            ('steel_gearshift', [item('esoterra_core:steel_casing'), item('esoterra_core:steel_cogwheel')]),
+            ('aluminium_clutch', [item('esoterra_core:aluminium_casing'), item('esoterra_core:aluminium_shaft')]),
+            ('aluminium_gearshift', [item('esoterra_core:aluminium_casing'), item('esoterra_core:aluminium_cogwheel')]),
+            ('titanium_clutch', [item('esoterra_core:titanium_casing'), item('esoterra_core:titanium_shaft')]),
+            ('titanium_gearshift', [item('esoterra_core:titanium_casing'), item('esoterra_core:titanium_cogwheel')])]:
         recipe(name, {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-                      'ingredients': ingredients + [redstone_dust], 'result': item(f'mcremix:{name}')})
+                      'ingredients': ingredients + [redstone_dust], 'result': item(f'esoterra_core:{name}')})
     # chain drives: Create's, a casing and three nuggets for the chain, in each metal; a chain gearshift is a chain
     # drive with an electron tube
     for metal, casing in [('brass', item('create:brass_casing')), ('copper', item('create:copper_casing')),
-                          ('iron', item('mcremix:iron_casing')), ('steel', item('mcremix:steel_casing')),
-                          ('aluminium', item('mcremix:aluminium_casing')), ('titanium', item('mcremix:titanium_casing'))]:
+                          ('iron', item('esoterra_core:iron_casing')), ('steel', item('esoterra_core:steel_casing')),
+                          ('aluminium', item('esoterra_core:aluminium_casing')), ('titanium', item('esoterra_core:titanium_casing'))]:
         nugget = {'tag': f'forge:nuggets/{metal}'}
         recipe(f'{metal}_chain_drive', {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
                                         'ingredients': [casing, nugget, nugget, nugget],
-                                        'result': item(f'mcremix:{metal}_chain_drive')})
+                                        'result': item(f'esoterra_core:{metal}_chain_drive')})
         if metal != 'brass':
             recipe(f'{metal}_chain_gearshift', {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-                                                'ingredients': [item(f'mcremix:{metal}_chain_drive'),
+                                                'ingredients': [item(f'esoterra_core:{metal}_chain_drive'),
                                                                 item('create:electron_tube')],
-                                                'result': item(f'mcremix:{metal}_chain_gearshift')})
+                                                'result': item(f'esoterra_core:{metal}_chain_gearshift')})
     # brackets in Create's shape, four at a time: a row of nuggets (sticks for wood) over a plate of ingots (planks) either
     # side of a sheet (stripped log); aluminium's and titanium's sheet is polyethylene, as their other friction points
     # take
     def bracket(name, nugget, plate, core):
         recipe(name, {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['SSS', 'PCP'],
-                      'key': {'S': nugget, 'P': plate, 'C': core}, 'result': item(f'mcremix:{name}', 4)})
+                      'key': {'S': nugget, 'P': plate, 'C': core}, 'result': item(f'esoterra_core:{name}', 4)})
     for wood in WOODS:
         bracket(f'{wood}_bracket', {'tag': 'forge:rods/wooden'}, item(f'minecraft:{wood}_planks'), stripped_wood(wood))
     for metal in ('brass', 'copper', 'iron', 'steel', 'aluminium', 'titanium'):
-        core = {'tag': 'mcremix:polyethylene'} if metal in ('aluminium', 'titanium') else {'tag': f'forge:plates/{metal}'}
+        core = {'tag': 'esoterra_core:polyethylene'} if metal in ('aluminium', 'titanium') else {'tag': f'forge:plates/{metal}'}
         bracket(f'{metal}_bracket', {'tag': f'forge:nuggets/{metal}'}, {'tag': f'forge:ingots/{metal}'}, core)
     # Create's metal bracket is the andesite one now that iron has its own: andesite alloy either side, zinc nuggets on
     # top. Its wooden bracket gives way to the eleven woods' own
@@ -3096,8 +3096,8 @@ def gen_recipes():
             continue
         recipe(f'waxing/waxed_{name}', {
             'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-            'ingredients': [item(f'mcremix:{name}'), {'tag': 'mcremix:waxes'}],
-            'result': item(f'mcremix:waxed_{name}')})
+            'ingredients': [item(f'esoterra_core:{name}'), {'tag': 'esoterra_core:waxes'}],
+            'result': item(f'esoterra_core:waxed_{name}')})
 
 
 # ------------------------------------------------------------------------------------------------ ponder schematics
@@ -3186,11 +3186,11 @@ FLOORS = {
     # deep underground, under the oil pocket
     'cave': ('minecraft:deepslate', 'minecraft:cobbled_deepslate', 'edged'),
     # the moon: its grey highland dust, the darker dust of the plains round it (0.54.0)
-    'moon': ('mcremix:regolith', 'mcremix:dark_regolith', 'edged'),
+    'moon': ('esoterra_core:regolith', 'esoterra_core:dark_regolith', 'edged'),
 }
 FLOOR_STATES = {'minecraft:grass_block': {'snowy': 'false'}, 'minecraft:stripped_dark_oak_wood': {'axis': 'y'},
-                'minecraft:deepslate': {'axis': 'y'}, 'mcremix:regolith': {'footprints': 'none'},
-                'mcremix:dark_regolith': {'footprints': 'none'}}
+                'minecraft:deepslate': {'axis': 'y'}, 'esoterra_core:regolith': {'footprints': 'none'},
+                'esoterra_core:dark_regolith': {'footprints': 'none'}}
 
 
 def plate(blocks, size=5, style='plant'):
@@ -3229,7 +3229,7 @@ def write_props():
 def lamp_post(blocks, x, z, height=2):
     """A creosote post {@code height} high with a lantern on top: the plant's lighting."""
     for y in range(1, height + 1):
-        prop(blocks, (x, y, z), ('mcremix:creosote_post', dict({d: 'false' for d in
+        prop(blocks, (x, y, z), ('esoterra_core:creosote_post', dict({d: 'false' for d in
                                                                 ('north', 'east', 'south', 'west', 'up', 'down')},
                                                                axis='y', chain='false', waterlogged='false')))
     prop(blocks, (x, height + 1, z), lantern())
@@ -3237,7 +3237,7 @@ def lamp_post(blocks, x, z, height=2):
 
 def railing(blocks, pos, *sides):
     """A steel railing along {@code sides} of {@code pos}."""
-    prop(blocks, pos, ('mcremix:steel_railing', dict({s: 'true' if s in sides else 'false'
+    prop(blocks, pos, ('esoterra_core:steel_railing', dict({s: 'true' if s in sides else 'false'
                                                       for s in ('north', 'east', 'south', 'west')},
                                                      patina='none', waterlogged='false')))
 
@@ -3286,7 +3286,7 @@ def bracketed(part, bracket, axis='x', facing='up'):
     kind = 'cog' if 'cogwheel' in part else 'shaft'
     state = {'facing': ('string', facing), 'type': ('string', kind),
              'axis_along_first': ('string', 'false' if along_first else 'true')}
-    be = 'create:simple_kinetic' if part.startswith('create:') else 'mcremix:tiered_kinetic'
+    be = 'create:simple_kinetic' if part.startswith('create:') else 'esoterra_core:tiered_kinetic'
     return (part, {'axis': axis}, {'id': ('string', be),
                                    'Bracket': ('compound', {'Name': ('string', bracket),
                                                             'Properties': ('compound', state)})})
@@ -3307,7 +3307,7 @@ def save_structure(path, size, blocks):
 
 
 def kiln_state(facing='west', chimney=True):
-    return ('mcremix:kiln', {'chimney': 'true' if chimney else 'false', 'facing': facing, 'heat': 0, 'lit': 'false'})
+    return ('esoterra_core:kiln', {'chimney': 'true' if chimney else 'false', 'facing': facing, 'heat': 0, 'lit': 'false'})
 
 
 def power_grid_recipe(path, obj):
@@ -3321,14 +3321,14 @@ def gen_power_grid_recipes():
     power_grid_recipe('mechanical_crafting/electric_motor', {
         'type': 'create:mechanical_crafting', 'acceptMirrored': True,
         'key': {'C': {'tag': 'forge:copper_coils'}, 'E': item('powergrid:conductive_casing'),
-                'I': {'tag': 'forge:plates/steel'}, 'K': {'tag': 'mcremix:coke'}, 'M': item('powergrid:magnet'),
+                'I': {'tag': 'forge:plates/steel'}, 'K': {'tag': 'esoterra_core:coke'}, 'M': item('powergrid:magnet'),
                 'S': item('create:shaft')},
         'pattern': [' ICI ', 'CMSMC', ' ICI ', ' KEK '], 'result': item('powergrid:electric_motor')})
     core = item('powergrid:incomplete_transformer_core')
     power_grid_recipe('sequenced_assembly/transformer_core', {
         'type': 'create:sequenced_assembly', 'ingredient': {'tag': 'forge:plates/steel'}, 'loops': 3,
         'results': [{'item': 'powergrid:transformer_core', 'chance': 100.0},
-                    {'item': 'mcremix:steel_sheet', 'chance': 5.0}, {'item': 'mcremix:steel_nugget', 'chance': 3.0}],
+                    {'item': 'esoterra_core:steel_sheet', 'chance': 5.0}, {'item': 'esoterra_core:steel_nugget', 'chance': 3.0}],
         'sequence': [{'type': 'create:deploying', 'ingredients': [core, {'tag': 'forge:plates/steel'}],
                       'results': [core]},
                      {'type': 'create:pressing', 'ingredients': [core], 'results': [core]}],
@@ -3336,12 +3336,12 @@ def gen_power_grid_recipes():
     # blank boards are sawn from Bakelite, not wooden slabs, and the small switches, the button and the socket
     # get a Bakelite body
     power_grid_recipe('cutting/empty_circuit_slabs', {
-        'type': 'create:cutting', 'ingredients': [item('mcremix:bakelite')], 'processingTime': 50,
+        'type': 'create:cutting', 'ingredients': [item('esoterra_core:bakelite')], 'processingTime': 50,
         'results': [item('powergrid:empty_circuit', 2)]})
     # circuit boards are etched in ferric chloride, not Blazing Acid (which nothing takes since 0.40.0)
     power_grid_recipe('mixing/etched_circuit_board', {
         'type': 'create:mixing', 'heatRequirement': 'heated',
-        'ingredients': [item('powergrid:unetched_circuit'), {'fluid': 'mcremix:ferric_chloride', 'amount': 250}],
+        'ingredients': [item('powergrid:unetched_circuit'), {'fluid': 'esoterra_core:ferric_chloride', 'amount': 250}],
         'results': [item('powergrid:incomplete_circuit')]})
     # an integrated circuit is a silicon die (0.40.0, gen_powergrid) on copper leads, gold bond wires above and below
     # it, cased in polyethylene; since 0.45.0 its leads are soldered to it (the solder card), two solder wire on top of
@@ -3349,10 +3349,10 @@ def gen_power_grid_recipes():
     power_grid_recipe('mechanical_crafting/integrated_circuit', {
         'type': 'create:mechanical_crafting', 'acceptMirrored': True,
         'key': {'C': {'tag': 'forge:wires/copper'}, 'G': item('minecraft:gold_nugget'),
-                'P': item('mcremix:polyethylene_pellets'), 'S': {'tag': 'forge:wires/solder'},
-                'W': item('mcremix:silicon_wafer')},
+                'P': item('esoterra_core:polyethylene_pellets'), 'S': {'tag': 'forge:wires/solder'},
+                'W': item('esoterra_core:silicon_wafer')},
         'pattern': [' PGP ', 'CCWCC', 'SPGPS'], 'result': item('powergrid:integrated_circuit')})
-    casing, bakelite = item('powergrid:conductive_casing'), item('mcremix:bakelite')
+    casing, bakelite = item('powergrid:conductive_casing'), item('esoterra_core:bakelite')
     for name, parts in (('lv_switch', [item('minecraft:lever'), item('powergrid:pins')]),
                         ('mv_switch', [item('minecraft:lever'), {'tag': 'forge:plates/copper'}]),
                         ('lv_button', [item('minecraft:stone_button'), item('powergrid:pins')]),
@@ -3397,7 +3397,7 @@ def gen_ponder():
     plate(b, 5, 'hearth')
     b[(1, 1, 2)] = ('create:blaze_burner', {'blaze': 'kindled', 'facing': 'west'})
     b[(1, 2, 2)] = kiln_state()
-    b[(3, 1, 2)] = ('mcremix:stone_anvil', {'facing': 'west'})
+    b[(3, 1, 2)] = ('esoterra_core:stone_anvil', {'facing': 'west'})
     # a quench tub behind the anvil, and a barrel with a lantern on it
     prop(b, (4, 1, 3), ('minecraft:water_cauldron', {'level': '3'}))
     prop(b, (4, 1, 4), barrel())
@@ -3415,7 +3415,7 @@ def gen_ponder():
     b = {}
     plate(b, 5, 'hearth')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
-    b[(1, 1, 2)] = ('mcremix:bellows', {'facing': 'east'})
+    b[(1, 1, 2)] = ('esoterra_core:bellows', {'facing': 'east'})
     b[(2, 1, 2)] = ('minecraft:campfire', {'lit': 'true', 'facing': 'west'})
     b[(2, 2, 2)] = kiln_state()
     woodpile(b, [(4, 1), (4, 2), (4, 3)], 'z')
@@ -3425,9 +3425,9 @@ def gen_ponder():
     # every other part
     b = {}
     plate(b, 5, 'create')
-    rows = {0: ('mcremix:oak_shaft', 'mcremix:oak_bracket'), 1: ('mcremix:brass_shaft', 'mcremix:brass_bracket'),
-            2: ('create:shaft', 'create:metal_bracket'), 3: ('mcremix:copper_shaft', 'mcremix:copper_bracket'),
-            4: ('mcremix:iron_shaft', 'mcremix:iron_bracket')}
+    rows = {0: ('esoterra_core:oak_shaft', 'esoterra_core:oak_bracket'), 1: ('esoterra_core:brass_shaft', 'esoterra_core:brass_bracket'),
+            2: ('create:shaft', 'create:metal_bracket'), 3: ('esoterra_core:copper_shaft', 'esoterra_core:copper_bracket'),
+            4: ('esoterra_core:iron_shaft', 'esoterra_core:iron_bracket')}
     for z, (name, bracket) in rows.items():
         for x in range(5):
             b[(x, 1, z)] = bracketed(name, bracket) if x % 2 == 0 else (name, {'axis': 'x'})
@@ -3438,10 +3438,10 @@ def gen_ponder():
     b = {}
     plate(b, 5, 'create')
     for x in range(5):
-        b[(x, 1, 1)] = bracketed('mcremix:iron_shaft', 'mcremix:iron_bracket') if x % 2 == 0 \
-            else ('mcremix:iron_shaft', {'axis': 'x'})
-        b[(x, 1, 2)] = bracketed('mcremix:steel_shaft', 'mcremix:steel_bracket') if x % 2 == 0 \
-            else ('mcremix:steel_shaft', {'axis': 'x'})
+        b[(x, 1, 1)] = bracketed('esoterra_core:iron_shaft', 'esoterra_core:iron_bracket') if x % 2 == 0 \
+            else ('esoterra_core:iron_shaft', {'axis': 'x'})
+        b[(x, 1, 2)] = bracketed('esoterra_core:steel_shaft', 'esoterra_core:steel_bracket') if x % 2 == 0 \
+            else ('esoterra_core:steel_shaft', {'axis': 'x'})
     b[(2, 1, 4)] = ('minecraft:stripped_spruce_log', {'axis': 'y'})
     save_structure('kinetics/steel', (5, 3, 5), b)
 
@@ -3449,14 +3449,14 @@ def gen_ponder():
     # as its material reaches (4, 2 and 6 since 0.27.0), and the shaft of a motor to the south
     b = {}
     plate(b, 9, 'create')
-    b[(4, 1, 6)] = ('mcremix:copper_gearbox', {'axis': 'y'})
+    b[(4, 1, 6)] = ('esoterra_core:copper_gearbox', {'axis': 'y'})
     for x in range(4):
-        b[(x, 1, 6)] = ('mcremix:copper_shaft', {'axis': 'x'})
+        b[(x, 1, 6)] = ('esoterra_core:copper_shaft', {'axis': 'x'})
     for x in (5, 6):
-        b[(x, 1, 6)] = ('mcremix:oak_shaft', {'axis': 'x'})
+        b[(x, 1, 6)] = ('esoterra_core:oak_shaft', {'axis': 'x'})
     for z in range(6):
-        b[(4, 1, z)] = ('mcremix:steel_shaft', {'axis': 'z'})
-    b[(4, 1, 7)] = ('mcremix:copper_shaft', {'axis': 'z'})
+        b[(4, 1, z)] = ('esoterra_core:steel_shaft', {'axis': 'z'})
+    b[(4, 1, 7)] = ('esoterra_core:copper_shaft', {'axis': 'z'})
     b[(4, 1, 8)] = ('create:creative_motor', {'facing': 'north'})
     save_structure('kinetics/friction_points', (9, 3, 9), b)
 
@@ -3464,10 +3464,10 @@ def gen_ponder():
     b = {}
     plate(b, 5, 'create')
     for x in range(5):
-        b[(x, 1, 2)] = ('mcremix:copper_shaft', {'axis': 'x'})
+        b[(x, 1, 2)] = ('esoterra_core:copper_shaft', {'axis': 'x'})
     b[(2, 1, 0)] = ('minecraft:stone_bricks', {})
     for x in (1, 2, 3):
-        b[(x, 2, 0)] = ('mcremix:iron_shaft', {'axis': 'x'})
+        b[(x, 2, 0)] = ('esoterra_core:iron_shaft', {'axis': 'x'})
     save_structure('kinetics/brackets', (5, 4, 5), b)
 
     # a motor turning an andesite shaft into Create's speed controller, a steel large cog in its top slot and steel
@@ -3477,27 +3477,27 @@ def gen_ponder():
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(1, 1, 2)] = ('create:shaft', {'axis': 'x'})
     b[(2, 1, 2)] = ('create:rotation_speed_controller', {'axis': 'x'})
-    b[(2, 2, 2)] = ('mcremix:steel_large_cogwheel', {'axis': 'z'})
+    b[(2, 2, 2)] = ('esoterra_core:steel_large_cogwheel', {'axis': 'z'})
     for z in (3, 4):
-        b[(2, 2, z)] = ('mcremix:steel_shaft', {'axis': 'z'})
+        b[(2, 2, z)] = ('esoterra_core:steel_shaft', {'axis': 'z'})
     save_structure('kinetics/speed_controller', (5, 3, 5), b)
 
     # a motor turning copper shafts either side of a copper gearbox; the scene encases them
     b = {}
     plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
-    b[(1, 1, 2)] = ('mcremix:copper_shaft', {'axis': 'x'})
-    b[(2, 1, 2)] = ('mcremix:copper_gearbox', {'axis': 'y'})
+    b[(1, 1, 2)] = ('esoterra_core:copper_shaft', {'axis': 'x'})
+    b[(2, 1, 2)] = ('esoterra_core:copper_gearbox', {'axis': 'y'})
     for x in (3, 4):
-        b[(x, 1, 2)] = ('mcremix:copper_shaft', {'axis': 'x'})
+        b[(x, 1, 2)] = ('esoterra_core:copper_shaft', {'axis': 'x'})
     save_structure('kinetics/encasing', (5, 3, 5), b)
 
     # a wooden shaft between a bracketed copper one on the motor's side and a bracketed andesite one on the fan's
     b = {}
     plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
-    b[(1, 1, 2)] = bracketed('mcremix:copper_shaft', 'mcremix:copper_bracket')
-    b[(2, 1, 2)] = ('mcremix:oak_shaft', {'axis': 'x'})
+    b[(1, 1, 2)] = bracketed('esoterra_core:copper_shaft', 'esoterra_core:copper_bracket')
+    b[(2, 1, 2)] = ('esoterra_core:oak_shaft', {'axis': 'x'})
     b[(3, 1, 2)] = bracketed('create:shaft', 'create:metal_bracket')
     b[(4, 1, 2)] = ('create:encased_fan', {'facing': 'east'})
     save_structure('kinetics/wood_fuse', (5, 3, 5), b)
@@ -3507,13 +3507,13 @@ def gen_ponder():
     b = {}
     plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
-    b[(1, 1, 2)] = ('mcremix:oak_shaft', {'axis': 'x'})
-    b[(2, 1, 2)] = ('mcremix:oak_gearbox', {'axis': 'y'})
-    b[(3, 1, 2)] = ('mcremix:oak_clutch', {'axis': 'x', 'powered': 'false'})
-    b[(4, 1, 2)] = ('mcremix:oak_shaft', {'axis': 'x'})
-    b[(2, 1, 1)] = ('mcremix:oak_shaft', {'axis': 'z'})
-    b[(2, 1, 3)] = ('mcremix:oak_gearshift', {'axis': 'z', 'powered': 'false'})
-    b[(2, 1, 4)] = ('mcremix:oak_shaft', {'axis': 'z'})
+    b[(1, 1, 2)] = ('esoterra_core:oak_shaft', {'axis': 'x'})
+    b[(2, 1, 2)] = ('esoterra_core:oak_gearbox', {'axis': 'y'})
+    b[(3, 1, 2)] = ('esoterra_core:oak_clutch', {'axis': 'x', 'powered': 'false'})
+    b[(4, 1, 2)] = ('esoterra_core:oak_shaft', {'axis': 'x'})
+    b[(2, 1, 1)] = ('esoterra_core:oak_shaft', {'axis': 'z'})
+    b[(2, 1, 3)] = ('esoterra_core:oak_gearshift', {'axis': 'z', 'powered': 'false'})
+    b[(2, 1, 4)] = ('esoterra_core:oak_shaft', {'axis': 'z'})
     save_structure('kinetics/woods', (5, 3, 5), b)
 
     b = {}
@@ -3521,11 +3521,11 @@ def gen_ponder():
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(2, 1, 2)] = ('create:gearbox', {'axis': 'y'})
     for x in (1, 3, 4):
-        b[(x, 1, 2)] = ('mcremix:copper_shaft', {'axis': 'x'})
+        b[(x, 1, 2)] = ('esoterra_core:copper_shaft', {'axis': 'x'})
     for z in (0, 1, 3, 4):
-        b[(2, 1, z)] = ('mcremix:copper_shaft', {'axis': 'z'})
+        b[(2, 1, z)] = ('esoterra_core:copper_shaft', {'axis': 'z'})
     for y in (2, 3):
-        b[(2, y, 2)] = ('mcremix:copper_shaft', {'axis': 'y'})
+        b[(2, y, 2)] = ('esoterra_core:copper_shaft', {'axis': 'y'})
     save_structure('kinetics/gearboxes', (5, 4, 5), b)
 
     # the scene swaps Create's clutch for ours; the lever beside it is shown later
@@ -3534,7 +3534,7 @@ def gen_ponder():
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(2, 1, 2)] = ('create:clutch', {'axis': 'x', 'powered': 'false'})
     for x in (1, 3, 4):
-        b[(x, 1, 2)] = ('mcremix:copper_shaft', {'axis': 'x'})
+        b[(x, 1, 2)] = ('esoterra_core:copper_shaft', {'axis': 'x'})
     b[(2, 1, 1)] = ('minecraft:lever', {'face': 'floor', 'facing': 'east', 'powered': 'false'})
     save_structure('kinetics/clutches', (5, 3, 5), b)
 
@@ -3543,11 +3543,11 @@ def gen_ponder():
     b = {}
     plate(b, 5, 'create')
     b[(1, 1, 0)] = ('create:creative_motor', {'facing': 'south'})
-    b[(1, 1, 1)] = ('mcremix:copper_shaft', {'axis': 'z'})
+    b[(1, 1, 1)] = ('esoterra_core:copper_shaft', {'axis': 'z'})
     for x, part in ((1, 'start'), (2, 'middle'), (3, 'end')):
         b[(x, 1, 2)] = ('create:encased_chain_drive', {'axis': 'z', 'axis_along_first': 'true', 'part': part})
     for z in (3, 4):
-        b[(3, 1, z)] = ('mcremix:copper_shaft', {'axis': 'z'})
+        b[(3, 1, z)] = ('esoterra_core:copper_shaft', {'axis': 'z'})
     b[(1, 1, 3)] = ('minecraft:lever', {'face': 'floor', 'facing': 'south', 'powered': 'false'})
     save_structure('kinetics/chain_drives', (5, 3, 5), b)
 
@@ -3584,7 +3584,7 @@ def gen_machine_ponder():
     plate(b, 5, 'create')
     b[(4, 1, 2)] = ('create:mechanical_press', {'facing': 'west'})
     for x, material in ((3, 'copper'), (2, 'iron'), (1, 'steel'), (0, 'aluminium')):
-        b[(x, 1, 2)] = (f'mcremix:{material}_mechanical_press', {'facing': 'west', 'patina': 'none'})
+        b[(x, 1, 2)] = (f'esoterra_core:{material}_mechanical_press', {'facing': 'west', 'patina': 'none'})
     save_structure('machines/tiers', (5, 3, 5), b)
 
 
@@ -3652,11 +3652,11 @@ def gen_crucible_ponder():
     b = {}
     plate(b, 5, 'hearth')
     b[(2, 1, 2)] = ('create:blaze_burner', {'blaze': 'kindled', 'facing': 'north'})
-    b[(2, 2, 2)] = ('mcremix:crucible', {'facing': 'west', 'formed': 'false'})
+    b[(2, 2, 2)] = ('esoterra_core:crucible', {'facing': 'west', 'formed': 'false'})
     b[(2, 2, 3)] = ('create:shaft', {'axis': 'z', 'waterlogged': 'false'})
     b[(2, 2, 4)] = ('create:creative_motor', {'facing': 'north'})
     b[(1, 1, 2)] = ('create:depot', {})
-    b[(1, 1, 1)] = ('mcremix:rough_brass', {'layers': 3})
+    b[(1, 1, 1)] = ('esoterra_core:rough_brass', {'layers': 3})
     # the motor on a block of mud brick, and a barrel with a lantern on it
     prop(b, (2, 1, 4), ('minecraft:mud_bricks', {}))
     prop(b, (4, 1, 3), barrel())
@@ -3666,8 +3666,8 @@ def gen_crucible_ponder():
 
 def steel_tank(pos, fluid=None, amount=0, material='steel', window=True):
     """A one-block tank of this mod's {@code material}, its own controller, holding {@code amount} of {@code fluid}."""
-    return (f'mcremix:{material}_fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window' if window else 'plain'},
-            tank_nbt(pos, pos, 1, 1, fluid, amount, be=f'mcremix:{material}_fluid_tank', window=window))
+    return (f'esoterra_core:{material}_fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window' if window else 'plain'},
+            tank_nbt(pos, pos, 1, 1, fluid, amount, be=f'esoterra_core:{material}_fluid_tank', window=window))
 
 
 def lone_tank_nbt(pos):
@@ -3712,7 +3712,7 @@ def gen_heat_sink_ponder():
     b = {}
     plate(b, 5, 'plant')
     b[(2, 1, 2)] = ('powergrid:electric_motor', {'facing': 'east'})
-    b[(2, 2, 2)] = ('mcremix:heat_sink', {'facing': 'down'})
+    b[(2, 2, 2)] = ('esoterra_core:heat_sink', {'facing': 'down'})
     b[(2, 2, 1)] = ('create:encased_fan', {'facing': 'south'})
     b[(2, 2, 0)] = ('create:creative_motor', {'facing': 'south'})
     # casings under the fan and its motor, and a lamp
@@ -3733,9 +3733,9 @@ def gen_cooling_ponder():
     plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     for x in (1, 3, 4):
-        b[(x, 1, 2)] = ('mcremix:aluminium_shaft', {'axis': 'x'})
-    b[(2, 1, 2)] = ('mcremix:aluminium_gearbox', {'axis': 'y'})
-    b[(2, 2, 2)] = ('mcremix:heat_sink', {'facing': 'down'})
+        b[(x, 1, 2)] = ('esoterra_core:aluminium_shaft', {'axis': 'x'})
+    b[(2, 1, 2)] = ('esoterra_core:aluminium_gearbox', {'axis': 'y'})
+    b[(2, 2, 2)] = ('esoterra_core:heat_sink', {'facing': 'down'})
     for y in (1, 2):
         b[(2, y, 1)] = ('create:encased_fan', {'facing': 'south'})
         b[(2, y, 0)] = ('create:creative_motor', {'facing': 'south'})
@@ -3743,26 +3743,26 @@ def gen_cooling_ponder():
 
     # the loop in aluminium, which holds warm water and goes with the cooler and the radiators
     def pipe(*sides):
-        return axis_pipe('mcremix:aluminium_fluid_pipe', *sides)
+        return axis_pipe('esoterra_core:aluminium_fluid_pipe', *sides)
     b = {}
     plate(b, 7, 'plant')
     b[(0, 1, 3)] = ('create:creative_motor', {'facing': 'east'})
-    b[(1, 1, 3)] = ('mcremix:aluminium_gearbox', {'axis': 'y'})
-    b[(1, 2, 3)] = ('mcremix:water_cooler', {'facing': 'down'})
+    b[(1, 1, 3)] = ('esoterra_core:aluminium_gearbox', {'axis': 'y'})
+    b[(1, 2, 3)] = ('esoterra_core:water_cooler', {'facing': 'down'})
     # warm water out of the cooler's side and east into the panel
     b[(2, 2, 3)] = pipe('east', 'west')
-    b[(3, 2, 3)] = ('mcremix:aluminium_mechanical_pump', {'facing': 'east', 'waterlogged': 'false'})
+    b[(3, 2, 3)] = ('esoterra_core:aluminium_mechanical_pump', {'facing': 'east', 'waterlogged': 'false'})
     b[(3, 2, 2)] = ('create:cogwheel', {'axis': 'x'})
     b[(2, 2, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(4, 2, 3)] = pipe('east', 'west')
     for y in (2, 3):
         for z in (2, 3, 4):
-            b[(5, y, z)] = ('mcremix:radiator', {'axis': 'x'})
+            b[(5, y, z)] = ('esoterra_core:radiator', {'axis': 'x'})
     for z in (2, 3, 4):
         b[(5, 1, z)] = ('create:encased_fan', {'facing': 'up'})
         b[(5, 0, z)] = ('create:creative_motor', {'facing': 'up'})
     # cold water back out of the panel's top row and over into the top of the cooler
-    b[(4, 3, 3)] = ('mcremix:aluminium_mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
+    b[(4, 3, 3)] = ('esoterra_core:aluminium_mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
     b[(4, 3, 4)] = ('create:cogwheel', {'axis': 'x'})
     b[(3, 3, 4)] = ('create:creative_motor', {'facing': 'east'})
     b[(3, 3, 3)] = pipe('east', 'west')
@@ -3821,9 +3821,9 @@ def gen_electrolysis_ponder():
     b = {}
     plate(b, 5, 'plant')
     b[(2, 1, 2)] = ('create:basin', {'facing': 'down'})
-    b[(1, 1, 2)] = ('mcremix:electrolyser', {'facing': 'east', 'anode': 'false', 'cathode': 'false'})
+    b[(1, 1, 2)] = ('esoterra_core:electrolyser', {'facing': 'east', 'anode': 'false', 'cathode': 'false'})
     b[(1, 1, 0)] = ('powergrid:creative_voltage_source', {'facing': 'west'})
-    b[(1, 2, 2)] = ('mcremix:heat_sink', {'facing': 'down'})
+    b[(1, 2, 2)] = ('esoterra_core:heat_sink', {'facing': 'down'})
     lamp_post(b, 0, 4)
     save_structure('electrolysis/basin', (5, 4, 5), b)
 
@@ -3839,14 +3839,14 @@ def gen_electrolysis_ponder():
                                 tank_nbt((x, y, z), controller, 2, 2, window=False))
     # facing east: their electrodes reach east into the tank
     for z in (1, 2):
-        b[(0, 3, z)] = ('mcremix:electrolyser', {'facing': 'east', 'anode': 'true', 'cathode': 'true'})
+        b[(0, 3, z)] = ('esoterra_core:electrolyser', {'facing': 'east', 'anode': 'true', 'cathode': 'true'})
     b[(0, 1, 0)] = ('powergrid:creative_voltage_source', {'facing': 'west'})
     b[(0, 1, 2)] = ('minecraft:chest', {'facing': 'west', 'type': 'single', 'waterlogged': 'false'})
     # pulling out what the vat makes (0.28.0)
     b[(0, 1, 1)] = ('create:andesite_funnel', {'facing': 'west', 'extracting': 'true', 'powered': 'false',
                                                'waterlogged': 'false'})
-    b[(1, 4, 1)] = axis_pipe('mcremix:steel_fluid_pipe', 'up', 'down')
-    b[(2, 4, 2)] = axis_pipe('mcremix:steel_fluid_pipe', 'up', 'down')
+    b[(1, 4, 1)] = axis_pipe('esoterra_core:steel_fluid_pipe', 'up', 'down')
+    b[(2, 4, 2)] = axis_pipe('esoterra_core:steel_fluid_pipe', 'up', 'down')
     lamp_post(b, 0, 4)
     save_structure('electrolysis/vat', (5, 5, 5), b)
 
@@ -3862,7 +3862,7 @@ def gen_stage4_ponder():
     b = {}
     plate(b, 5, 'hearth')
     b[(2, 1, 2)] = kiln_state()
-    b[(2, 1, 1)] = ('mcremix:spark_plug', {'facing': 'south'})
+    b[(2, 1, 1)] = ('esoterra_core:spark_plug', {'facing': 'south'})
     b[(4, 1, 1)] = ('powergrid:creative_voltage_source', {'facing': 'west'})
     woodpile(b, [(1, 4), (2, 4), (3, 4)], 'x')
     save_structure('spark_plug/intro', (5, 3, 5), b)
@@ -3870,8 +3870,8 @@ def gen_stage4_ponder():
     b = {}
     plate(b, 5, 'plant')
     b[(2, 2, 2)] = kiln_state()
-    b[(2, 1, 2)] = axis_pipe('mcremix:steel_fluid_pipe', 'east', 'up')
-    b[(3, 1, 2)] = ('mcremix:steel_mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
+    b[(2, 1, 2)] = axis_pipe('esoterra_core:steel_fluid_pipe', 'east', 'up')
+    b[(3, 1, 2)] = ('esoterra_core:steel_mechanical_pump', {'facing': 'west', 'waterlogged': 'false'})
     b[(3, 1, 3)] = bracketed('create:cogwheel', 'create:metal_bracket')
     b[(4, 1, 3)] = ('create:creative_motor', {'facing': 'west'})
     b[(4, 1, 2)] = steel_tank((4, 1, 2))
@@ -3890,7 +3890,7 @@ def gen_stage4_ponder():
                                 tank_nbt((x, y, z), controller, 2, 2, window=False))
     # the mixer faces the vat; a cog beside it turns its cog, bracketed to a casing under it and driven by a motor on
     # another
-    b[(2, 2, 1)] = ('mcremix:copper_vat_mixer', {'facing': 'south', 'patina': 'none'})
+    b[(2, 2, 1)] = ('esoterra_core:copper_vat_mixer', {'facing': 'south', 'patina': 'none'})
     b[(1, 2, 1)] = bracketed('create:cogwheel', 'create:metal_bracket', axis='z')
     b[(1, 2, 0)] = ('create:creative_motor', {'facing': 'south'})
     b[(1, 1, 1)] = ('create:andesite_casing', {})
@@ -3906,14 +3906,14 @@ def gen_stage4_ponder():
     for stand in ((2, 1, 2), (0, 1, 3), (0, 1, 4)):
         b[stand] = ('create:industrial_iron_block', {})
     b[(2, 2, 2)] = ('create:blaze_burner', {'blaze': 'kindled', 'facing': 'north'})
-    b[(2, 3, 2)] = ('mcremix:pressurizer', {'facing': 'north', 'vessel': 'true'})
-    b[(2, 4, 2)] = ('mcremix:pressurizer_vessel', {d: 'false' for d in ('north', 'east', 'south', 'west')})
-    b[(1, 3, 2)] = ('mcremix:steel_cogwheel', {'axis': 'x'})
-    b[(1, 2, 3)] = ('mcremix:steel_large_cogwheel', {'axis': 'x'})
-    b[(0, 2, 3)] = ('mcremix:steel_gearbox', {'axis': 'y'})
+    b[(2, 3, 2)] = ('esoterra_core:pressurizer', {'facing': 'north', 'vessel': 'true'})
+    b[(2, 4, 2)] = ('esoterra_core:pressurizer_vessel', {d: 'false' for d in ('north', 'east', 'south', 'west')})
+    b[(1, 3, 2)] = ('esoterra_core:steel_cogwheel', {'axis': 'x'})
+    b[(1, 2, 3)] = ('esoterra_core:steel_large_cogwheel', {'axis': 'x'})
+    b[(0, 2, 3)] = ('esoterra_core:steel_gearbox', {'axis': 'y'})
     b[(0, 2, 4)] = ('create:creative_motor', {'facing': 'north'})
     for x in (0, 1):
-        b[(x, 4, 2)] = axis_pipe('mcremix:steel_fluid_pipe', 'east', 'west')
+        b[(x, 4, 2)] = axis_pipe('esoterra_core:steel_fluid_pipe', 'east', 'west')
     lamp_post(b, 4, 0)
     save_structure('pressurizer/intro', (5, 5, 5), b)
 
@@ -3943,20 +3943,20 @@ def fluid_blocks(material):
         names.append(electric_pump_name(material))
     if material in TANK_MATERIALS:
         names.append(tank_name(material))
-    return [f'mcremix:{n}' for n in names]
+    return [f'esoterra_core:{n}' for n in names]
 
 
 def fluid_pickaxe_blocks():
     """The metal pipes, pumps and tanks and the rest of the fluid blocks a pickaxe mines."""
     metal = [b for m in FLUID_MATERIALS for b in fluid_blocks(m)]
-    metal += [f'mcremix:{engine_name(m)}' for m in ENGINE_MATERIALS]
-    return (metal + ['mcremix:steel_block', 'mcremix:aluminium_block', 'mcremix:crucible']
-            + [f'mcremix:{b}' for b in WEATHERED_METAL_BLOCKS['steel']]
-            + [f'mcremix:rough_{m}' for m, _ in MOLTEN] + PVC_BLOCKS)
+    metal += [f'esoterra_core:{engine_name(m)}' for m in ENGINE_MATERIALS]
+    return (metal + ['esoterra_core:steel_block', 'esoterra_core:aluminium_block', 'esoterra_core:crucible']
+            + [f'esoterra_core:{b}' for b in WEATHERED_METAL_BLOCKS['steel']]
+            + [f'esoterra_core:rough_{m}' for m, _ in MOLTEN] + PVC_BLOCKS)
 
 
 # PVC pipes and the corner pieces between them
-PVC_BLOCKS = ['mcremix:pvc_pipe', 'mcremix:pvc_pipe_corner']
+PVC_BLOCKS = ['esoterra_core:pvc_pipe', 'esoterra_core:pvc_pipe_corner']
 
 
 
@@ -4318,12 +4318,12 @@ def gen_weathered_metal_blocks():
         for n, look in enumerate(looks):
             save_png(weathered_metal_block_texture(metal, n), asset('textures', 'block', look + '.png'))
             write_json(asset('models', 'block', look + '.json'),
-                       {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'mcremix:block/{look}'}})
+                       {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'esoterra_core:block/{look}'}})
         for name, models in ((weathered, looks), (waxed, [f'{metal}_block']), (waxed_weathered, looks)):
-            write_json(asset('models', 'item', name + '.json'), {'parent': f'mcremix:block/{models[0]}'})
-            variants = [{'model': f'mcremix:block/{m}'} for m in models]
+            write_json(asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{models[0]}'})
+            variants = [{'model': f'esoterra_core:block/{m}'} for m in models]
             write_json(asset('blockstates', name + '.json'), {'variants': {'': variants if len(variants) > 1 else variants[0]}})
-            write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+            write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
 
 
 # The titanium block's temper colours (0.68.0). Taran: "Titanium should weather with heat instead and have three
@@ -4335,7 +4335,7 @@ TINTED_TITANIUM_LOOKS = (9, 4, 12, 20)
 
 
 def tinted_titanium_blocks():
-    return [f'mcremix:{prefix}titanium_block' for prefix in TINT_PREFIXES.values() if prefix]
+    return [f'esoterra_core:{prefix}titanium_block' for prefix in TINT_PREFIXES.values() if prefix]
 
 
 def tinted_titanium_block_texture(prefix, look=0):
@@ -4359,17 +4359,17 @@ def gen_tinted_titanium_blocks():
         for n, look in enumerate(looks):
             save_png(tinted_titanium_block_texture(prefix, n), asset('textures', 'block', look + '.png'))
             write_json(asset('models', 'block', look + '.json'),
-                       {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'mcremix:block/{look}'}})
-        write_json(asset('models', 'item', name + '.json'), {'parent': f'mcremix:block/{looks[0]}'})
+                       {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'esoterra_core:block/{look}'}})
+        write_json(asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{looks[0]}'})
         write_json(asset('blockstates', name + '.json'),
-                   {'variants': {'': [{'model': f'mcremix:block/{look}'} for look in looks]}})
-        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+                   {'variants': {'': [{'model': f'esoterra_core:block/{look}'} for look in looks]}})
+        write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
     tints = list(TINT_PREFIXES.values())
     heats = [None, 'hot', 'searing', 'blazing']
     for i, prefix in enumerate(tints):
         for j in range(i + 1, len(tints)):
             path = f'{tints[j]}titanium_block' + (f'_from_{prefix[:-1]}' if prefix else '')
-            firing(path, item(f'mcremix:{prefix}titanium_block'), f'mcremix:{tints[j]}titanium_block', heats[j], 400)
+            firing(path, item(f'esoterra_core:{prefix}titanium_block'), f'esoterra_core:{tints[j]}titanium_block', heats[j], 400)
 
 
 # a model drawn facing down, turned to each facing: x 90 turns its base to the south, then y turns it round
@@ -4448,8 +4448,8 @@ def heat_sink_model():
             **{side: {'uv': [4, 0, 12, 6], 'texture': f} for side in ('east', 'west')},
             **{side: {'uv': [14, 0, 15, 6], 'texture': f} for side in ('north', 'south')})))
     return {'parent': 'minecraft:block/block',
-            'textures': {'base': 'mcremix:block/heat_sink_base', 'fin': 'mcremix:block/heat_sink_fin',
-                         'particle': 'mcremix:block/heat_sink_fin'},
+            'textures': {'base': 'esoterra_core:block/heat_sink_base', 'fin': 'esoterra_core:block/heat_sink_fin',
+                         'particle': 'esoterra_core:block/heat_sink_fin'},
             'elements': elements}
 
 
@@ -4457,30 +4457,30 @@ def gen_heat_sink():
     save_png(heat_sink_fin_texture(1250), asset('textures', 'block', 'heat_sink_fin.png'))
     save_png(heat_sink_base_texture(1251), asset('textures', 'block', 'heat_sink_base.png'))
     write_json(asset('models', 'block', 'heat_sink.json'), heat_sink_model())
-    write_json(asset('models', 'item', 'heat_sink.json'), {'parent': 'mcremix:block/heat_sink'})
+    write_json(asset('models', 'item', 'heat_sink.json'), {'parent': 'esoterra_core:block/heat_sink'})
     write_json(asset('blockstates', 'heat_sink.json'), {'variants': {
-        f'facing={facing}': dict({'model': 'mcremix:block/heat_sink'}, **rot) for facing, rot in DOWN_TURNS.items()}})
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'heat_sink.json'), loot_self('heat_sink'))
+        f'facing={facing}': dict({'model': 'esoterra_core:block/heat_sink'}, **rot) for facing, rot in DOWN_TURNS.items()}})
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'heat_sink.json'), loot_self('heat_sink'))
     # four sheets for fins on a base of three ingots
     recipe('heat_sink', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['S S', 'S S', 'III'],
         'key': {'S': {'tag': 'forge:plates/aluminium'}, 'I': {'tag': 'forge:ingots/aluminium'}},
-        'result': item('mcremix:heat_sink')})
+        'result': item('esoterra_core:heat_sink')})
 
 
 def heat_sink_lang():
     return {
-        'block.mcremix.heat_sink': 'Heat Sink',
-        'block.mcremix.heat_sink.tooltip.summary': (
+        'block.esoterra_core.heat_sink': 'Heat Sink',
+        'block.esoterra_core.heat_sink.tooltip.summary': (
             'Finned aluminium. Bolted onto a _Power Grid_ device or an _aluminium_ or _titanium support_, it '
             'draws out the heat and sheds it, so the device takes _more power_ and the support turns _faster_ '
             'before either overheats. A _fan_ blowing through its fins makes it shed _far more_. Past _660 °C_ it '
             '_melts_, as aluminium does: titanium turning fast needs a _water cooler_.'),
-        'block.mcremix.heat_sink.tooltip.condition1': 'When placed',
-        'block.mcremix.heat_sink.tooltip.behaviour1': (
+        'block.esoterra_core.heat_sink.tooltip.condition1': 'When placed',
+        'block.esoterra_core.heat_sink.tooltip.behaviour1': (
             'Its base goes against the block you place it on. Put _several_ on one block for more cooling.'),
-        'mcremix.goggles.heat_sink.temperature': 'Temperature: %s °C',
-        'mcremix.goggles.heat_sink.loose': 'Not bolted to anything that heats up',
+        'esoterra_core.goggles.heat_sink.temperature': 'Temperature: %s °C',
+        'esoterra_core.goggles.heat_sink.loose': 'Not bolted to anything that heats up',
     }
 
 
@@ -4599,7 +4599,7 @@ def gen_red_mud_bricks():
              asset('textures', 'item', 'red_mud_brick.png'))
     for name in ('red_mud', 'red_mud_brick'):
         write_json(asset('models', 'item', name + '.json'),
-                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
     tex = 'minecraft:block/mud_bricks'
     faces = {'bottom': tex, 'top': tex, 'side': tex}
@@ -4620,55 +4620,55 @@ def gen_red_mud_bricks():
     for name, model in (('red_mud_bricks', 'red_mud_bricks'), ('red_mud_brick_stairs', 'red_mud_brick_stairs'),
                         ('red_mud_brick_slab', 'red_mud_brick_slab'),
                         ('red_mud_brick_wall', 'red_mud_brick_wall_inventory')):
-        write_json(asset('models', 'item', name + '.json'), {'parent': f'mcremix:block/{model}'})
+        write_json(asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{model}'})
     write_json(asset('blockstates', 'red_mud_bricks.json'),
-               {'variants': {'': {'model': 'mcremix:block/red_mud_bricks_north_west_mirrored'}}})
-    write_json(asset('blockstates', 'red_mud_brick_stairs.json'), stairs_states('mcremix:block/red_mud_brick_stairs'))
+               {'variants': {'': {'model': 'esoterra_core:block/red_mud_bricks_north_west_mirrored'}}})
+    write_json(asset('blockstates', 'red_mud_brick_stairs.json'), stairs_states('esoterra_core:block/red_mud_brick_stairs'))
     write_json(asset('blockstates', 'red_mud_brick_slab.json'), {'variants': {
-        'type=bottom': {'model': 'mcremix:block/red_mud_brick_slab'},
-        'type=top': {'model': 'mcremix:block/red_mud_brick_slab_top'},
-        'type=double': {'model': 'mcremix:block/red_mud_bricks'}}})
-    write_json(asset('blockstates', 'red_mud_brick_wall.json'), wall_states('mcremix:block/red_mud_brick_wall'))
+        'type=bottom': {'model': 'esoterra_core:block/red_mud_brick_slab'},
+        'type=top': {'model': 'esoterra_core:block/red_mud_brick_slab_top'},
+        'type=double': {'model': 'esoterra_core:block/red_mud_bricks'}}})
+    write_json(asset('blockstates', 'red_mud_brick_wall.json'), wall_states('esoterra_core:block/red_mud_brick_wall'))
 
     for name in ('red_mud_bricks', 'red_mud_brick_stairs', 'red_mud_brick_wall'):
-        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+        write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
     # a double slab drops both halves
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'red_mud_brick_slab.json'), {
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'red_mud_brick_slab.json'), {
         'type': 'minecraft:block',
         'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
-            'type': 'minecraft:item', 'name': 'mcremix:red_mud_brick_slab',
+            'type': 'minecraft:item', 'name': 'esoterra_core:red_mud_brick_slab',
             'functions': [{'function': 'minecraft:set_count', 'count': 2, 'add': False,
                            'conditions': [{'condition': 'minecraft:block_state_property',
-                                           'block': 'mcremix:red_mud_brick_slab', 'properties': {'type': 'double'}}]},
+                                           'block': 'esoterra_core:red_mud_brick_slab', 'properties': {'type': 'double'}}]},
                           {'function': 'minecraft:explosion_decay'}]}]}]})
     for kind in ('blocks', 'items'):
         for name, family in (('stairs', 'stairs'), ('slab', 'slabs'), ('wall', 'walls')):
-            write_json(data('minecraft', 'tags', kind, family + '.json'), tag([f'mcremix:red_mud_brick_{name}']))
+            write_json(data('minecraft', 'tags', kind, family + '.json'), tag([f'esoterra_core:red_mud_brick_{name}']))
 
-    firing('red_mud_brick', item('mcremix:red_mud'), 'mcremix:red_mud_brick', 'warm', 160)
-    bricks = item('mcremix:red_mud_bricks')
+    firing('red_mud_brick', item('esoterra_core:red_mud'), 'esoterra_core:red_mud_brick', 'warm', 160)
+    bricks = item('esoterra_core:red_mud_bricks')
     shaped = lambda name, pattern, key, count=1: recipe(name, {
         'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': pattern, 'key': key,
-        'result': item(f'mcremix:{name}', count)})
-    shaped('red_mud_bricks', ['##', '##'], {'#': item('mcremix:red_mud_brick')})
+        'result': item(f'esoterra_core:{name}', count)})
+    shaped('red_mud_bricks', ['##', '##'], {'#': item('esoterra_core:red_mud_brick')})
     shaped('red_mud_brick_stairs', ['#  ', '## ', '###'], {'#': bricks}, 4)
     shaped('red_mud_brick_slab', ['###'], {'#': bricks}, 6)
     shaped('red_mud_brick_wall', ['###', '###'], {'#': bricks}, 6)
     for name, count in (('red_mud_brick_stairs', 1), ('red_mud_brick_slab', 2), ('red_mud_brick_wall', 1)):
         recipe(f'stonecutting/{name}', {'type': 'minecraft:stonecutting', 'ingredient': bricks,
-                                         'result': f'mcremix:{name}', 'count': count})
+                                         'result': f'esoterra_core:{name}', 'count': count})
 
 
 def red_mud_lang():
     return {
-        'item.mcremix.red_mud': 'Red Mud',
-        'item.mcremix.red_mud.tooltip.summary': (
+        'item.esoterra_core.red_mud': 'Red Mud',
+        'item.esoterra_core.red_mud.tooltip.summary': (
             "What's left when _bauxite_ dissolves: iron-red sludge. _Fire_ it in the Furnace into _red mud bricks_."),
-        'item.mcremix.red_mud_brick': 'Red Mud Brick',
-        'block.mcremix.red_mud_bricks': 'Red Mud Bricks',
-        'block.mcremix.red_mud_brick_stairs': 'Red Mud Brick Stairs',
-        'block.mcremix.red_mud_brick_slab': 'Red Mud Brick Slab',
-        'block.mcremix.red_mud_brick_wall': 'Red Mud Brick Wall',
+        'item.esoterra_core.red_mud_brick': 'Red Mud Brick',
+        'block.esoterra_core.red_mud_bricks': 'Red Mud Bricks',
+        'block.esoterra_core.red_mud_brick_stairs': 'Red Mud Brick Stairs',
+        'block.esoterra_core.red_mud_brick_slab': 'Red Mud Brick Slab',
+        'block.esoterra_core.red_mud_brick_wall': 'Red Mud Brick Wall',
     }
 
 
@@ -4703,7 +4703,7 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
 def gen_chemicals():
     import gen_fluids
     for name in CHEMICALS:
-        particle = f'mcremix:block/{name}_still'
+        particle = f'esoterra_core:block/{name}_still'
         if name == 'molten_sodium':
             # a metal too, so drawn as the molten metals are (0.82.0)
             save_molten('sodium', name)
@@ -4718,20 +4718,20 @@ def gen_chemicals():
             write_json(asset('textures', 'block', f'{name}_flow.png.mcmeta'), gen_fluids.flow_meta(name))
         # drawn as a fluid; the block model only gives the particles
         write_json(asset('models', 'block', name + '.json'), {'textures': {'particle': particle}})
-        write_json(asset('blockstates', name + '.json'), {'variants': {'': {'model': f'mcremix:block/{name}'}}})
+        write_json(asset('blockstates', name + '.json'), {'variants': {'': {'model': f'esoterra_core:block/{name}'}}})
         if name not in GASES:
             write_json(asset('models', 'item', f'{name}_bucket.json'),
                        {'parent': 'forge:item/bucket_drip', 'loader': 'forge:fluid_container',
-                        'fluid': f'mcremix:{name}'})
+                        'fluid': f'esoterra_core:{name}'})
 
 
 def chemical_lang():
     lang = {}
     for name in CHEMICALS:
-        lang[f'fluid.mcremix.{name}'] = title_case(name)
-        lang[f'block.mcremix.{name}'] = title_case(name)
+        lang[f'fluid.esoterra_core.{name}'] = title_case(name)
+        lang[f'block.esoterra_core.{name}'] = title_case(name)
         if name not in GASES:
-            lang[f'item.mcremix.{name}_bucket'] = title_case(name) + ' Bucket'
+            lang[f'item.esoterra_core.{name}_bucket'] = title_case(name) + ' Bucket'
     return lang
 
 
@@ -4875,7 +4875,7 @@ TANK_SHAPES = {'plain': '', 'window': '_window', 'window_ne': '_window_ne', 'win
 
 def fluid_particle(m):
     """What breaking one throws up: its metal's block (FluidPartModels.particle)."""
-    return {'iron': 'minecraft:block/iron_block', 'brass': 'create:block/brass_block'}.get(m, f'mcremix:block/{m}_block')
+    return {'iron': 'minecraft:block/iron_block', 'brass': 'create:block/brass_block'}.get(m, f'esoterra_core:block/{m}_block')
 
 
 def cell_box(frm, to, textures):
@@ -4993,7 +4993,7 @@ def thin_pipe_item_model(m):
                                    'down': {'uv': [4, 8, 8, 0], 'rotation': 180, 'texture': '#1'}}),
         ([3, 3, 0], [13, 13, 2], rim), ([3, 3, 14], [13, 13, 16], rim)]
     return {'parent': 'minecraft:block/block',
-            'textures': {'1': f'mcremix:block/{m}_pipes', 'particle': fluid_particle(m)},
+            'textures': {'1': f'esoterra_core:block/{m}_pipes', 'particle': fluid_particle(m)},
             'elements': [{'from': [squeeze(c) for c in frm], 'to': [squeeze(c) for c in to], 'faces': faces}
                          for frm, to, faces in elements],
             'display': {'fixed': {'rotation': [0, 90, 0], 'scale': [0.5, 0.5, 0.5]}}}
@@ -5053,11 +5053,11 @@ def brass_valve(turn=lambda c: c):
 def brass_pump_models():
     """The Brass Mechanical Pump: Create's flanges, a shallower impeller and the valve, for its block, its cog and its
     item (which lies along x, the valve on top)."""
-    textures = {'0': 'mcremix:block/brass_clockwork', '4': 'mcremix:block/brass_pump',
+    textures = {'0': 'esoterra_core:block/brass_clockwork', '4': 'esoterra_core:block/brass_pump',
                 'particle': fluid_particle('brass')}
     block = {'parent': 'block/block', 'textures': textures,
              'elements': CREATE_PUMP_MODELS['block'] + brass_valve()}
-    cog = {'parent': 'block/block', 'texture_size': [32, 32], 'textures': {'2': 'mcremix:block/brass_pump'},
+    cog = {'parent': 'block/block', 'texture_size': [32, 32], 'textures': {'2': 'esoterra_core:block/brass_pump'},
            'elements': shortened(CREATE_PUMP_MODELS['cog'], 2, BRASS_IMPELLER_END)}
     flanges = [e for e in CREATE_PUMP_MODELS['item'] if e['from'][0] in (0, 13)]
     impeller = [e for e in CREATE_PUMP_MODELS['item'] if e['from'][0] not in (0, 13)]
@@ -5080,12 +5080,12 @@ def gen_fluid_models():
         write_json(asset('blockstates', pipe + '.json'), {'multipart': parts})
         write_json(asset('models', 'item', pipe + '.json'), thin_pipe_item_model(m) if m == 'brass' else {
             'parent': 'create:block/fluid_pipe/item',
-            'textures': {'1': f'mcremix:block/{m}_pipes', 'particle': fluid_particle(m)}})
+            'textures': {'1': f'esoterra_core:block/{m}_pipes', 'particle': fluid_particle(m)}})
         if m == 'brass':
             pump = pump_name(m)
             block, cog, item = brass_pump_models()
             write_json(asset('blockstates', pump + '.json'), {'variants': {
-                f'facing={f}': dict({'model': f'mcremix:block/{pump}/block'}, **r)
+                f'facing={f}': dict({'model': f'esoterra_core:block/{pump}/block'}, **r)
                 for f, r in FACING_ROTATIONS.items()}})
             write_json(asset('models', 'block', pump, 'block.json'), block)
             write_json(asset('models', 'block', pump, 'cog.json'), cog)
@@ -5097,9 +5097,9 @@ def gen_fluid_models():
                 for f, r in FACING_ROTATIONS.items()}})
             write_json(asset('models', 'item', pump + '.json'), {
                 'parent': 'create:block/mechanical_pump/item',
-                'textures': {'4': f'mcremix:block/{m}_pump', 'particle': fluid_particle(m)}})
+                'textures': {'4': f'esoterra_core:block/{m}_pump', 'particle': fluid_particle(m)}})
             write_json(asset('models', 'block', pump, 'cog.json'), {
-                'parent': 'create:block/mechanical_pump/cog', 'textures': {'2': f'mcremix:block/{m}_pump'}})
+                'parent': 'create:block/mechanical_pump/cog', 'textures': {'2': f'esoterra_core:block/{m}_pump'}})
         if m in TANK_MATERIALS:
             tank = tank_name(m)
             ends = {('false', 'false'): 'middle', ('false', 'true'): 'top', ('true', 'false'): 'bottom',
@@ -5107,7 +5107,7 @@ def gen_fluid_models():
             write_json(asset('blockstates', tank + '.json'), {'variants': {
                 f'bottom={bottom},shape={shape},top={top}': {'model': f'create:block/fluid_tank/block_{end}{suffix}'}
                 for (bottom, top), end in ends.items() for shape, suffix in TANK_SHAPES.items()}})
-            sprite = f'mcremix:block/{tank}'
+            sprite = f'esoterra_core:block/{tank}'
             write_json(asset('models', 'item', tank + '.json'), {
                 'parent': 'create:block/fluid_tank/block_single_window',
                 'textures': {'0': sprite + '_top', '1': sprite, '4': sprite + '_inner', '5': sprite + '_window_single',
@@ -5116,16 +5116,16 @@ def gen_fluid_models():
     for m, _ in MOLTEN:
         # molten metal is drawn as a fluid; its block model only gives the particles
         write_json(asset('models', 'block', f'molten_{m}.json'),
-                   {'textures': {'particle': f'mcremix:block/molten_{m}_still'}})
-        write_json(asset('blockstates', f'molten_{m}.json'), {'variants': {'': {'model': f'mcremix:block/molten_{m}'}}})
+                   {'textures': {'particle': f'esoterra_core:block/molten_{m}_still'}})
+        write_json(asset('blockstates', f'molten_{m}.json'), {'variants': {'': {'model': f'esoterra_core:block/molten_{m}'}}})
         write_json(asset('models', 'item', f'molten_{m}_bucket.json'),
                    {'parent': 'forge:item/bucket_drip', 'loader': 'forge:fluid_container',
-                    'fluid': f'mcremix:molten_{m}'})
+                    'fluid': f'esoterra_core:molten_{m}'})
         # rough metal stands in layers, as snow does
         variants = {}
         for layers in range(1, 9):
             name = f'rough_{m}' if layers == 8 else f'rough_{m}_height{2 * layers}'
-            tex = f'mcremix:block/rough_{m}'
+            tex = f'esoterra_core:block/rough_{m}'
             if layers == 8:
                 model = {'parent': 'minecraft:block/cube_all', 'textures': {'all': tex}}
             else:
@@ -5137,21 +5137,21 @@ def gen_fluid_models():
                              **{side: {'uv': [0, 16 - h, 16, 16], 'texture': '#texture', 'cullface': side}
                                 for side in ('north', 'south', 'east', 'west')}}}]}
             write_json(asset('models', 'block', name + '.json'), model)
-            variants[f'layers={layers}'] = {'model': f'mcremix:block/{name}'}
+            variants[f'layers={layers}'] = {'model': f'esoterra_core:block/{name}'}
         write_json(asset('blockstates', f'rough_{m}.json'), {'variants': variants})
 
     for metal in ('steel', 'aluminium'):
         write_json(asset('models', 'block', f'{metal}_block.json'),
-                   {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'mcremix:block/{metal}_block'}})
-        write_json(asset('models', 'item', f'{metal}_block.json'), {'parent': f'mcremix:block/{metal}_block'})
+                   {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'esoterra_core:block/{metal}_block'}})
+        write_json(asset('models', 'item', f'{metal}_block.json'), {'parent': f'esoterra_core:block/{metal}_block'})
         write_json(asset('blockstates', f'{metal}_block.json'),
-                   {'variants': {'': {'model': f'mcremix:block/{metal}_block'}}})
+                   {'variants': {'': {'model': f'esoterra_core:block/{metal}_block'}}})
 
     # the crucible: its frame stands as the block, its pot (which tips) and the shaft's end are partial models drawn by
     # CrucibleRenderer, which also draws all of a big crucible, so a formed block shows nothing of its own
-    textures = {'pot': 'mcremix:block/crucible', 'inside': 'mcremix:block/crucible_inside',
-                'frame': 'mcremix:block/crucible_frame', 'particle': 'mcremix:block/crucible'}
-    big = dict(textures, pot='mcremix:block/crucible_large', inside='mcremix:block/crucible_large_inside')
+    textures = {'pot': 'esoterra_core:block/crucible', 'inside': 'esoterra_core:block/crucible_inside',
+                'frame': 'esoterra_core:block/crucible_frame', 'particle': 'esoterra_core:block/crucible'}
+    big = dict(textures, pot='esoterra_core:block/crucible_large', inside='esoterra_core:block/crucible_large_inside')
     write_json(asset('models', 'block', 'crucible', 'frame.json'),
                {'parent': 'minecraft:block/block', 'textures': textures, 'elements': frame_elements(False)})
     write_json(asset('models', 'block', 'crucible', 'frame_large.json'),
@@ -5160,7 +5160,7 @@ def gen_fluid_models():
                {'parent': 'minecraft:block/block', 'textures': textures, 'elements': pot_elements(False)})
     write_json(asset('models', 'block', 'crucible', 'pot_large.json'),
                {'textures': big, 'elements': pot_elements(True)})
-    write_json(asset('models', 'block', 'crucible', 'formed.json'), {'textures': {'particle': 'mcremix:block/crucible'}})
+    write_json(asset('models', 'block', 'crucible', 'formed.json'), {'textures': {'particle': 'esoterra_core:block/crucible'}})
     write_json(asset('models', 'block', 'crucible', 'shaft.json'), {
         'parent': 'minecraft:block/block',
         'textures': {'0': 'create:block/axis', '1': 'create:block/axis_top', 'particle': 'create:block/axis'},
@@ -5176,13 +5176,13 @@ def gen_fluid_models():
         'elements': frame_elements(False) + pot_elements(False)})
     write_json(asset('blockstates', 'crucible.json'), {'variants': {
         f'facing={f},formed={formed}': (
-            {'model': 'mcremix:block/crucible/formed'} if formed == 'true'
-            else dict({'model': 'mcremix:block/crucible/frame'}, **({'y': 90} if f in ('east', 'west') else {})))
+            {'model': 'esoterra_core:block/crucible/formed'} if formed == 'true'
+            else dict({'model': 'esoterra_core:block/crucible/frame'}, **({'y': 90} if f in ('east', 'west') else {})))
         for f in ('north', 'east', 'south', 'west') for formed in ('false', 'true')}})
     write_json(asset('models', 'item', 'unfired_crucible.json'), {
-        'parent': 'mcremix:block/crucible/pot',
-        'textures': {'pot': 'mcremix:block/unfired_crucible', 'inside': 'mcremix:block/unfired_crucible',
-                     'particle': 'mcremix:block/unfired_crucible'}})
+        'parent': 'esoterra_core:block/crucible/pot',
+        'textures': {'pot': 'esoterra_core:block/unfired_crucible', 'inside': 'esoterra_core:block/unfired_crucible',
+                     'particle': 'esoterra_core:block/unfired_crucible'}})
     # the sand molds' models are gen_molds.py's (0.47.2: the molds are blocks)
 
 # what each metal's ingot, nugget, block, sheet, raw ore and crushed ore are called, as tags or items; None where
@@ -5207,12 +5207,12 @@ METAL_FORMS = {
 }
 # patterns pressed into sand for a mold: anything ingot-shaped, brick included, or block-shaped
 INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:copper_ingot', 'create:zinc_ingot',
-                  'create:brass_ingot', 'mcremix:steel_ingot', 'minecraft:netherite_ingot', 'minecraft:brick',
-                  'mcremix:aluminium_ingot', 'mcremix:tin_ingot', 'mcremix:lead_ingot', 'mcremix:bronze_ingot',
-                  'mcremix:solder_bar', 'mcremix:pig_iron']
+                  'create:brass_ingot', 'esoterra_core:steel_ingot', 'minecraft:netherite_ingot', 'minecraft:brick',
+                  'esoterra_core:aluminium_ingot', 'esoterra_core:tin_ingot', 'esoterra_core:lead_ingot', 'esoterra_core:bronze_ingot',
+                  'esoterra_core:solder_bar', 'esoterra_core:pig_iron']
 BLOCK_PATTERNS = ['minecraft:iron_block', 'minecraft:gold_block', 'minecraft:copper_block', 'create:zinc_block',
-                  'create:brass_block', 'mcremix:steel_block', 'minecraft:netherite_block', 'minecraft:bricks',
-                  'mcremix:aluminium_block', 'mcremix:tin_block', 'mcremix:lead_block', 'mcremix:bronze_block']
+                  'create:brass_block', 'esoterra_core:steel_block', 'minecraft:netherite_block', 'minecraft:bricks',
+                  'esoterra_core:aluminium_block', 'esoterra_core:tin_block', 'esoterra_core:lead_block', 'esoterra_core:bronze_block']
 
 
 # Immersive Weathering's stages of iron, each with an item tag of what it smelted back into an ingot until 0.92.0
@@ -5221,8 +5221,8 @@ IW_IRON_STAGES = ('clean', 'exposed', 'weathered', 'rusted')
 
 def melting(path, ingredient, metal, amount, heat=None):
     """What the crucible melts `ingredient` into. With no `heat` it melts at its metal's own heat (MeltingRecipe)."""
-    obj = {'type': 'mcremix:melting', 'ingredient': ingredient,
-           'result': {'fluid': f'mcremix:molten_{metal}', 'amount': amount}}
+    obj = {'type': 'esoterra_core:melting', 'ingredient': ingredient,
+           'result': {'fluid': f'esoterra_core:molten_{metal}', 'amount': amount}}
     if heat:
         obj['heat'] = heat
     recipe('melting/' + path, obj)
@@ -5259,7 +5259,7 @@ def gear_melting():
 
 
 def gen_crucible_data():
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'crucible.json'), loot_self('crucible'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'crucible.json'), loot_self('crucible'))
     for metal, forms in METAL_FORMS.items():
         melting(f'{metal}_ingot', {'tag': f'forge:ingots/{metal}'}, metal, 90)
         if forms.get('block', True):
@@ -5272,7 +5272,7 @@ def gen_crucible_data():
             melting(f'raw_{metal}', {'tag': f'forge:raw_materials/{metal}'}, metal, 90)
             melting(f'raw_{metal}_block', {'tag': f'forge:storage_blocks/raw_{metal}'}, metal, 810)
     # blister steel only needs the press to beat it into ingots, but melts as well as any steel
-    melting('blister_steel', item('mcremix:blister_steel'), 'steel', 90)
+    melting('blister_steel', item('esoterra_core:blister_steel'), 'steel', 90)
     # vanilla's own copper and gold ore blocks, wherever one still turns up, melt for the ingot they smelted into until
     # 0.92.0 (the nether's gold ore too: mined, it gives nuggets as ever)
     melting('copper_ore', [item('minecraft:copper_ore'), item('minecraft:deepslate_copper_ore')], 'copper', 90)
@@ -5281,22 +5281,22 @@ def gen_crucible_data():
     # Immersive Weathering's iron blocks, doors and trapdoors, which it smelted back into an ingot until 0.92.0, when
     # it is there
     for stage in IW_IRON_STAGES:
-        write_json(data('mcremix', 'recipes', 'melting', f'immersive_weathering_{stage}_iron.json'), {
+        write_json(data('esoterra_core', 'recipes', 'melting', f'immersive_weathering_{stage}_iron.json'), {
             'conditions': [{'type': 'forge:mod_loaded', 'modid': 'immersive_weathering'}],
-            'type': 'mcremix:melting', 'ingredient': {'tag': f'immersive_weathering:{stage}_iron_smelting'},
-            'result': {'fluid': 'mcremix:molten_iron', 'amount': 90}})
+            'type': 'esoterra_core:melting', 'ingredient': {'tag': f'immersive_weathering:{stage}_iron_smelting'},
+            'result': {'fluid': 'esoterra_core:molten_iron', 'amount': 90}})
     gear_melting()
 
     def alloying(name, fluids, result, amount, heat, time, items=()):
         recipe('alloying/' + name, {
-            'type': 'mcremix:alloying',
-            'fluids': [{'fluid': f'mcremix:molten_{m}', 'amount': a} for m, a in fluids],
+            'type': 'esoterra_core:alloying',
+            'fluids': [{'fluid': f'esoterra_core:molten_{m}', 'amount': a} for m, a in fluids],
             'items': [{'ingredient': i, 'count': c} for i, c in items],
-            'result': {'fluid': f'mcremix:molten_{result}', 'amount': amount}, 'heat': heat, 'time': time})
+            'result': {'fluid': f'esoterra_core:molten_{result}', 'amount': amount}, 'heat': heat, 'time': time})
     # brass as Create's heated mixer made it until 0.92.0: an ingot each of copper and zinc
     alloying('brass', [('copper', 90), ('zinc', 90)], 'brass', 180, 'searing', 40)
     # crucible steel: four ingots of iron and a coke, in a quarter of the time a cementation pack takes
-    alloying('steel', [('iron', 360)], 'steel', 360, 'blazing', 200, items=[({'tag': 'mcremix:coke'}, 1)])
+    alloying('steel', [('iron', 360)], 'steel', 360, 'blazing', 200, items=[({'tag': 'esoterra_core:coke'}, 1)])
     # netherite as vanilla makes it: four gold ingots and four scrap for an ingot
     alloying('netherite', [('gold', 360)], 'netherite', 90, 'blazing', 200,
              items=[(item('minecraft:netherite_scrap'), 4)])
@@ -5305,26 +5305,26 @@ def gen_crucible_data():
     for metal in ('steel', 'aluminium'):
         recipe(f'{metal}_block', {
             'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': ['III', 'III', 'III'],
-            'key': {'I': {'tag': f'forge:ingots/{metal}'}}, 'result': item(f'mcremix:{metal}_block')})
+            'key': {'I': {'tag': f'forge:ingots/{metal}'}}, 'result': item(f'esoterra_core:{metal}_block')})
         recipe(f'{metal}_ingot_from_block', {
-            'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [item(f'mcremix:{metal}_block')],
-            'result': item(f'mcremix:{metal}_ingot', 9)})
+            'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [item(f'esoterra_core:{metal}_block')],
+            'result': item(f'esoterra_core:{metal}_ingot', 9)})
 
     # a crucible is shaped from clay like a pot and fired Hot
     recipe('unfired_crucible', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['C C', 'C C', 'CCC'],
-        'key': {'C': item('minecraft:clay_ball')}, 'result': item('mcremix:unfired_crucible')})
-    firing('crucible', item('mcremix:unfired_crucible'), 'mcremix:crucible', 'hot', 400)
+        'key': {'C': item('minecraft:clay_ball')}, 'result': item('esoterra_core:unfired_crucible')})
+    firing('crucible', item('esoterra_core:unfired_crucible'), 'esoterra_core:crucible', 'hot', 400)
 
     # sand molds: a Mechanical Press rams sand round a pattern in a basin, and the pattern comes back out
     for pattern in INGOT_PATTERNS:
         recipe(f'compacting/sand_ingot_mold_from_{pattern.split(":")[1]}', {
             'type': 'create:compacting', 'ingredients': [item('minecraft:sand'), item(pattern)],
-            'results': [item('mcremix:sand_ingot_mold'), item(pattern)]})
+            'results': [item('esoterra_core:sand_ingot_mold'), item(pattern)]})
     for pattern in BLOCK_PATTERNS:
         recipe(f'compacting/sand_block_mold_from_{pattern.split(":")[1]}', {
             'type': 'create:compacting', 'ingredients': [item('minecraft:sand')] * 4 + [item(pattern)],
-            'results': [item('mcremix:sand_block_mold'), item(pattern)]})
+            'results': [item('esoterra_core:sand_block_mold'), item(pattern)]})
 
 
 # what rust does to this mod's iron pipes, pumps and tanks (Leaks): rusted through, they drip, and leak only with the
@@ -5341,127 +5341,127 @@ ALUMINIUM_MELTS = ('Never weathers, but holds fluids only up to _Warm_: with any
 
 def fluid_lang():
     lang = {
-        'mcremix.tooltip.fluid_ceiling': 'Holds fluids up to %s',
-        'mcremix.boiler.pressure': 'Pressure',
-        'mcremix.boiler.venting': 'Venting spare steam through its whistle',
-        'mcremix.boiler.building': 'Steam for %s more engines is building pressure',
-        'death.attack.mcremix.scalding': '%1$s was scalded by a bursting boiler',
-        'death.attack.mcremix.scalding.player': '%1$s was scalded by a bursting boiler while fighting %2$s',
+        'esoterra_core.tooltip.fluid_ceiling': 'Holds fluids up to %s',
+        'esoterra_core.boiler.pressure': 'Pressure',
+        'esoterra_core.boiler.venting': 'Venting spare steam through its whistle',
+        'esoterra_core.boiler.building': 'Steam for %s more engines is building pressure',
+        'death.attack.esoterra_core.scalding': '%1$s was scalded by a bursting boiler',
+        'death.attack.esoterra_core.scalding.player': '%1$s was scalded by a bursting boiler while fighting %2$s',
     }
     for m, _ in MOLTEN:
         name = title_case(m)
-        lang[f'fluid.mcremix.molten_{m}'] = f'Molten {name}'
-        lang[f'block.mcremix.molten_{m}'] = f'Molten {name}'
-        lang[f'item.mcremix.molten_{m}_bucket'] = f'Molten {name} Bucket'
-        lang[f'block.mcremix.rough_{m}'] = f'Rough {name}'
-        lang[f'block.mcremix.rough_{m}.tooltip.summary'] = (
+        lang[f'fluid.esoterra_core.molten_{m}'] = f'Molten {name}'
+        lang[f'block.esoterra_core.molten_{m}'] = f'Molten {name}'
+        lang[f'item.esoterra_core.molten_{m}_bucket'] = f'Molten {name} Bucket'
+        lang[f'block.esoterra_core.rough_{m}'] = f'Rough {name}'
+        lang[f'block.esoterra_core.rough_{m}.tooltip.summary'] = (
             f'Molten {m} that _set where it spilled_. Mine it for the {m} back: an ingot for every _90 mB_ in it, '
             'the rest as nuggets.')
-    lang['block.mcremix.steel_block'] = 'Block of Steel'
-    lang['block.mcremix.steel_block.tooltip.summary'] = (
+    lang['block.esoterra_core.steel_block'] = 'Block of Steel'
+    lang['block.esoterra_core.steel_block.tooltip.summary'] = (
         'Left _wet_, it gets _spotted with rust_, as steel parts do, and no rustier. _Wax_ keeps it as it is; an _axe_ '
         'scrapes it back.')
-    lang['block.mcremix.exposed_steel_block'] = 'Exposed Steel'
-    lang['block.mcremix.waxed_steel_block'] = 'Waxed Block of Steel'
-    lang['block.mcremix.waxed_exposed_steel_block'] = 'Waxed Exposed Steel'
-    lang['block.mcremix.aluminium_block'] = 'Block of Aluminium'
+    lang['block.esoterra_core.exposed_steel_block'] = 'Exposed Steel'
+    lang['block.esoterra_core.waxed_steel_block'] = 'Waxed Block of Steel'
+    lang['block.esoterra_core.waxed_exposed_steel_block'] = 'Waxed Exposed Steel'
+    lang['block.esoterra_core.aluminium_block'] = 'Block of Aluminium'
 
     for m in ('brass', 'iron', 'aluminium'):
         name = title_case(m)
-        lang[f'block.mcremix.{pipe_name(m)}'] = f'{name} Fluid Pipe'
-        lang[f'block.mcremix.{pump_name(m)}'] = f'{name} Mechanical Pump'
-        lang[f'block.mcremix.{tank_name(m)}'] = f'{name} Fluid Tank'
-    lang['block.mcremix.brass_fluid_pipe.tooltip.summary'] = (
+        lang[f'block.esoterra_core.{pipe_name(m)}'] = f'{name} Fluid Pipe'
+        lang[f'block.esoterra_core.{pump_name(m)}'] = f'{name} Mechanical Pump'
+        lang[f'block.esoterra_core.{tank_name(m)}'] = f'{name} Fluid Tank'
+    lang['block.esoterra_core.brass_fluid_pipe.tooltip.summary'] = (
         'Thin and fine, like brass clockwork, and holds fluids up to _Hot_, like lava. A line with a brass pipe in it '
         'carries only _half_ as much.')
-    lang['block.mcremix.brass_mechanical_pump.tooltip.summary'] = (
+    lang['block.esoterra_core.brass_mechanical_pump.tooltip.summary'] = (
         'Turns no faster than _96 RPM_, like every brass support. Holds fluids up to _Hot_.')
-    lang['block.mcremix.brass_mechanical_pump.tooltip.condition1'] = 'Its handwheel'
-    lang['block.mcremix.brass_mechanical_pump.tooltip.behaviour1'] = (
+    lang['block.esoterra_core.brass_mechanical_pump.tooltip.condition1'] = 'Its handwheel'
+    lang['block.esoterra_core.brass_mechanical_pump.tooltip.behaviour1'] = (
         'Sets the _most it lets through_, from _1 to 24 mB a tick_, all it moves at 96 RPM. _Hold right-click_ on the '
         'handwheel to set it.')
-    lang['mcremix.pump.max_flow'] = 'Max Flow (mB/t)'
-    lang['mcremix.pump.max_flow.row'] = 'mB/t'
-    lang['mcremix.pump.max_flow.value'] = '%s mB/t'
-    lang['block.mcremix.brass_fluid_tank.tooltip.summary'] = (
+    lang['esoterra_core.pump.max_flow'] = 'Max Flow (mB/t)'
+    lang['esoterra_core.pump.max_flow.row'] = 'mB/t'
+    lang['esoterra_core.pump.max_flow.value'] = '%s mB/t'
+    lang['block.esoterra_core.brass_fluid_tank.tooltip.summary'] = (
         'Holds fluids up to _Hot_ and makes a _boiler_ as Create\'s tanks do, for _Brass Steam Engines_. Brass tanks '
         'make a vat like any other, but _no mixer_ fits one.')
     rust = IRON_RUST
-    lang['block.mcremix.iron_fluid_pipe.tooltip.summary'] = (
+    lang['block.esoterra_core.iron_fluid_pipe.tooltip.summary'] = (
         'Holds fluids up to _Hot_, like copper. ' + rust.format(' while fluid goes through'))
-    lang['block.mcremix.iron_mechanical_pump.tooltip.summary'] = (
+    lang['block.esoterra_core.iron_mechanical_pump.tooltip.summary'] = (
         'Turns up to _256 RPM_ like Create\'s, and holds fluids up to _Hot_. ' + rust.format(' while fluid goes through'))
-    lang['block.mcremix.iron_fluid_tank.tooltip.summary'] = (
+    lang['block.esoterra_core.iron_fluid_tank.tooltip.summary'] = (
         'Holds fluids up to _Hot_ and makes a _boiler_ as Create\'s tanks do, for _Iron Steam Engines_. '
         + rust.format(' while it holds anything'))
     melts = ALUMINIUM_MELTS
-    lang['block.mcremix.aluminium_fluid_pipe.tooltip.summary'] = 'Light and soft. ' + melts
-    lang['block.mcremix.aluminium_mechanical_pump.tooltip.summary'] = (
+    lang['block.esoterra_core.aluminium_fluid_pipe.tooltip.summary'] = 'Light and soft. ' + melts
+    lang['block.esoterra_core.aluminium_mechanical_pump.tooltip.summary'] = (
         'Turns up to _512 RPM_ on a _polyethylene bushing_, and _heats up_ turning fast, as aluminium supports '
         'do. ' + melts)
-    lang['block.mcremix.aluminium_fluid_tank.tooltip.summary'] = (
+    lang['block.esoterra_core.aluminium_fluid_tank.tooltip.summary'] = (
         'Makes _no boiler_, so no steam engine goes on it, and a vat of aluminium tanks takes only an _aluminium '
         'mixer_. ' + melts)
-    lang['block.mcremix.steel_fluid_pipe'] = 'Steel Fluid Pipe'
-    lang['block.mcremix.steel_fluid_pipe.tooltip.summary'] = (
+    lang['block.esoterra_core.steel_fluid_pipe'] = 'Steel Fluid Pipe'
+    lang['block.esoterra_core.steel_fluid_pipe.tooltip.summary'] = (
         'Holds fluids up to _Searing_: molten copper, gold and brass. Iron, steel and netherite are too hot for any '
         'pipe: _pour_ them from a crucible. ' + STEEL_RUST)
-    lang['block.mcremix.steel_mechanical_pump'] = 'Steel Mechanical Pump'
-    lang['block.mcremix.steel_mechanical_pump.tooltip.summary'] = (
+    lang['block.esoterra_core.steel_mechanical_pump'] = 'Steel Mechanical Pump'
+    lang['block.esoterra_core.steel_mechanical_pump.tooltip.summary'] = (
         'Turns up to _512 RPM_, twice what Create\'s pump takes, and holds fluids up to _Searing_. ' + STEEL_RUST)
-    lang['block.mcremix.steel_fluid_tank'] = 'Steel Fluid Tank'
-    lang['block.mcremix.steel_fluid_tank.tooltip.summary'] = (
+    lang['block.esoterra_core.steel_fluid_tank'] = 'Steel Fluid Tank'
+    lang['block.esoterra_core.steel_fluid_tank.tooltip.summary'] = (
         'Holds fluids up to _Searing_. As a boiler for _Steel Steam Engines_ it boils no water and wants no fire: it '
         'runs only on _pressurised steam_ piped in, every _10 mB a tick_ a level. It is _compact_, a level for every '
         '_two_ tanks, but steam its engines do not use builds _pressure_. ' + STEEL_RUST)
-    lang['block.mcremix.steel_fluid_tank.tooltip.condition1'] = 'With a steam whistle'
-    lang['block.mcremix.steel_fluid_tank.tooltip.behaviour1'] = 'The whistle _vents_ the spare steam, screaming.'
-    lang['block.mcremix.steel_fluid_tank.tooltip.condition2'] = 'Without one'
-    lang['block.mcremix.steel_fluid_tank.tooltip.behaviour2'] = (
+    lang['block.esoterra_core.steel_fluid_tank.tooltip.condition1'] = 'With a steam whistle'
+    lang['block.esoterra_core.steel_fluid_tank.tooltip.behaviour1'] = 'The whistle _vents_ the spare steam, screaming.'
+    lang['block.esoterra_core.steel_fluid_tank.tooltip.condition2'] = 'Without one'
+    lang['block.esoterra_core.steel_fluid_tank.tooltip.behaviour2'] = (
         'It hisses and groans, then _bursts_: its tanks fall, what they held is lost and the steam _scalds_ whoever '
         'is near.')
 
     lang.update({
-        'block.mcremix.crucible': 'Crucible',
-        'block.mcremix.crucible.tooltip.summary': (
+        'block.esoterra_core.crucible': 'Crucible',
+        'block.esoterra_core.crucible.tooltip.summary': (
             'Melts metal, ore, and metal _tools and armour_ (into half their metal) with the heat _underneath_ it, '
             'and _tips over_ as its shaft turns to pour. Copper, tin, lead, zinc and gold are all _cast_ from one. '
             '_27 placed as a cube_ join into one big crucible.'),
-        'block.mcremix.crucible.tooltip.condition1': 'Heat',
-        'block.mcremix.crucible.tooltip.behaviour1': (
+        'block.esoterra_core.crucible.tooltip.condition1': 'Heat',
+        'block.esoterra_core.crucible.tooltip.behaviour1': (
             'Tin and lead melt _Warm_; zinc and aluminium _Hot_; copper, gold and brass _Searing_; iron, steel and '
             'netherite _Blazing_. A _Furnace_ under it heats it as hot as the Furnace is. A big crucible needs heat '
             'under _every column_, and melts nine times as fast.'),
-        'block.mcremix.crucible.tooltip.condition2': 'Turning its shaft',
-        'block.mcremix.crucible.tooltip.behaviour2': (
+        'block.esoterra_core.crucible.tooltip.condition2': 'Turning its shaft',
+        'block.esoterra_core.crucible.tooltip.behaviour2': (
             '_A full turn_ lays it on its side, and turning back stands it up. It pours whatever rises _over the lip_ '
             'onto what is in front: a _sand mold_ on a depot or belt, a tank, another crucible, or the ground.'),
-        'block.mcremix.crucible.tooltip.condition3': 'Alloys',
-        'block.mcremix.crucible.tooltip.behaviour3': (
+        'block.esoterra_core.crucible.tooltip.condition3': 'Alloys',
+        'block.esoterra_core.crucible.tooltip.behaviour3': (
             '_Copper and zinc_ join as brass; _iron and coal coke_ as steel; _gold and netherite scrap_ as '
             'netherite.'),
-        'item.mcremix.unfired_crucible': 'Unfired Crucible',
-        'item.mcremix.unfired_crucible.tooltip.summary': 'Clay shaped into a pot. Fire it _Hot_ in a furnace for a '
+        'item.esoterra_core.unfired_crucible': 'Unfired Crucible',
+        'item.esoterra_core.unfired_crucible.tooltip.summary': 'Clay shaped into a pot. Fire it _Hot_ in a furnace for a '
                                                          '_Crucible_.',
-        'block.mcremix.sand_ingot_mold': 'Sand Ingot Mold',
-        'block.mcremix.sand_ingot_mold.tooltip.summary': (
+        'block.esoterra_core.sand_ingot_mold': 'Sand Ingot Mold',
+        'block.esoterra_core.sand_ingot_mold.tooltip.summary': (
             'Sand rammed round an ingot, or a brick, by a _Mechanical Press_ in a basin. Set it down, or on a depot '
             'or belt, under a crucible\'s stream: it takes _90 mB_ of metal; full, it _sets_, and an _ingot_ breaks '
             'out of the sand.'),
-        'block.mcremix.sand_block_mold': 'Sand Block Mold',
-        'block.mcremix.sand_block_mold.tooltip.summary': (
+        'block.esoterra_core.sand_block_mold': 'Sand Block Mold',
+        'block.esoterra_core.sand_block_mold.tooltip.summary': (
             'Sand rammed round a block by a _Mechanical Press_ in a basin. Set it down, or on a depot or belt, under '
             'a crucible\'s stream: it takes _810 mB_ of metal; full, it _sets_, and a _block_ breaks out of the '
             'sand.'),
-        'mcremix.mold.empty': 'Empty: takes %s mB',
-        'mcremix.mold.holds': 'Holds %s of %s mB of %s',
-        'mcremix.mold.setting': 'Full of %s, setting',
-        'mcremix.goggles.crucible.big': 'Big Crucible',
-        'mcremix.goggles.crucible.every_column': 'Every column needs heat beneath it',
-        'mcremix.goggles.crucible.holds': 'Holds %s of %s mB',
-        'mcremix.goggles.crucible.alloying': 'Making %s: %s%%',
-        'mcremix.goggles.crucible.tipped': 'Tipped %s\u00b0',
-        'mcremix.goggles.crucible.pouring': 'Tipped %s\u00b0, pouring',
+        'esoterra_core.mold.empty': 'Empty: takes %s mB',
+        'esoterra_core.mold.holds': 'Holds %s of %s mB of %s',
+        'esoterra_core.mold.setting': 'Full of %s, setting',
+        'esoterra_core.goggles.crucible.big': 'Big Crucible',
+        'esoterra_core.goggles.crucible.every_column': 'Every column needs heat beneath it',
+        'esoterra_core.goggles.crucible.holds': 'Holds %s of %s mB',
+        'esoterra_core.goggles.crucible.alloying': 'Making %s: %s%%',
+        'esoterra_core.goggles.crucible.tipped': 'Tipped %s\u00b0',
+        'esoterra_core.goggles.crucible.pouring': 'Tipped %s\u00b0, pouring',
     })
 
     # Create's copper pipes, pumps and tanks, dropped weathered or waxed, say so under their name; iron ones and iron
@@ -5470,8 +5470,8 @@ def fluid_lang():
         for stage in ([''] if waxed else []) + ['exposed', 'weathered', 'oxidized']:
             key = (waxed + stage).rstrip('_')
             if key:
-                lang[f'mcremix.patina.{key}'] = title_case(key)
-                lang[f'mcremix.rust.{key}'] = title_case(key.replace('oxidized', 'rusted'))
+                lang[f'esoterra_core.patina.{key}'] = title_case(key)
+                lang[f'esoterra_core.rust.{key}'] = title_case(key.replace('oxidized', 'rusted'))
     return lang
 
 
@@ -5482,7 +5482,7 @@ def gen_fluid_part_recipes():
     sheet upright and its item vault iron's sheet, barrel and sheet, so iron pipes are made only across and an iron
     tank has its sheets either side of the barrel."""
     for m in FLUID_MATERIALS:
-        pipe = f'mcremix:{pipe_name(m)}'
+        pipe = f'esoterra_core:{pipe_name(m)}'
         keys = {'S': {'tag': f'forge:plates/{m}'}, 'C': {'tag': f'forge:ingots/{m}'}}
         patterns = [(pipe_name(m), ['SCS'])]
         if m != 'iron':
@@ -5491,82 +5491,82 @@ def gen_fluid_part_recipes():
             recipe(name, {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': pattern, 'key': keys,
                           'result': item(pipe, 4)})
         if m in PUMP_MATERIALS:
-            ingredients = [item(f'mcremix:{m}_cogwheel'), item(pipe)]
+            ingredients = [item(f'esoterra_core:{m}_cogwheel'), item(pipe)]
             if m == 'aluminium':
-                ingredients.append({'tag': 'mcremix:polyethylene'})
+                ingredients.append({'tag': 'esoterra_core:polyethylene'})
             recipe(pump_name(m), {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-                                  'ingredients': ingredients, 'result': item(f'mcremix:{pump_name(m)}')})
+                                  'ingredients': ingredients, 'result': item(f'esoterra_core:{pump_name(m)}')})
         if m in ELECTRIC_PUMP_MATERIALS:
             recipe(electric_pump_name(m), {
                 'type': 'minecraft:crafting_shapeless', 'category': 'misc',
                 'ingredients': [item('powergrid:electric_motor'), item(pipe)],
-                'result': item(f'mcremix:{electric_pump_name(m)}')})
+                'result': item(f'esoterra_core:{electric_pump_name(m)}')})
         if m in TANK_MATERIALS:
             pattern = ['SBS'] if m == 'iron' else ['S', 'B', 'S']
             recipe(tank_name(m), {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': pattern,
                                   'key': {'S': {'tag': f'forge:plates/{m}'}, 'B': {'tag': 'forge:barrels/wooden'}},
-                                  'result': item(f'mcremix:{tank_name(m)}')})
+                                  'result': item(f'esoterra_core:{tank_name(m)}')})
 
 
 def gen_fluid_data():
     for m in FLUID_MATERIALS:
         for block in fluid_blocks(m):
             name = block.split(':')[1]
-            write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'steel_block.json'), loot_self('steel_block'))
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'aluminium_block.json'), loot_self('aluminium_block'))
+            write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'steel_block.json'), loot_self('steel_block'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'aluminium_block.json'), loot_self('aluminium_block'))
     gen_crucible_data()
 
     # how hot a fluid each part holds (FluidHeat.ceiling); untagged blocks hold anything
-    write_json(data('mcremix', 'tags', 'blocks', 'fluid_ceiling', 'cold.json'), tag(PVC_BLOCKS))
-    write_json(data('mcremix', 'tags', 'blocks', 'fluid_ceiling', 'warm.json'), tag(fluid_blocks('aluminium')))
-    write_json(data('mcremix', 'tags', 'blocks', 'fluid_ceiling', 'hot.json'),
+    write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'cold.json'), tag(PVC_BLOCKS))
+    write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'warm.json'), tag(fluid_blocks('aluminium')))
+    write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'hot.json'),
                tag(CREATE_FLUID_BLOCKS + fluid_blocks('brass') + fluid_blocks('iron')))
-    write_json(data('mcremix', 'tags', 'blocks', 'fluid_ceiling', 'searing.json'), tag(fluid_blocks('steel')))
+    write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'searing.json'), tag(fluid_blocks('steel')))
     gen_fluid_part_recipes()
     # how hot each fluid is (FluidHeat.of); fluids with no tag go by their temperature
     for heat in ('warm', 'hot', 'searing', 'blazing'):
-        fluids = [f'mcremix:{flow}molten_{m}' for m, h in MOLTEN if h == heat for flow in ('', 'flowing_')]
+        fluids = [f'esoterra_core:{flow}molten_{m}' for m, h in MOLTEN if h == heat for flow in ('', 'flowing_')]
         if heat == 'hot':
             fluids = ['minecraft:lava', 'minecraft:flowing_lava'] + fluids
-        write_json(data('mcremix', 'tags', 'fluids', 'heat', heat + '.json'), tag(fluids))
+        write_json(data('esoterra_core', 'tags', 'fluids', 'heat', heat + '.json'), tag(fluids))
 
     # rough metal needs the pickaxe its metal's block needs
     write_json(data('minecraft', 'tags', 'blocks', 'needs_stone_tool.json'),
-               tag([f'mcremix:rough_{m}' for m in ('iron', 'copper', 'zinc', 'brass', 'steel', 'aluminium')]
-                   + ['mcremix:aluminium_block']))
+               tag([f'esoterra_core:rough_{m}' for m in ('iron', 'copper', 'zinc', 'brass', 'steel', 'aluminium')]
+                   + ['esoterra_core:aluminium_block']))
     write_json(data('minecraft', 'tags', 'blocks', 'needs_iron_tool.json'),
-               tag(['mcremix:rough_gold', 'mcremix:steel_block', 'mcremix:titanium_block']
-                   + [f'mcremix:{b}' for bs in WEATHERED_METAL_BLOCKS.values() for b in bs] + tinted_titanium_blocks()
+               tag(['esoterra_core:rough_gold', 'esoterra_core:steel_block', 'esoterra_core:titanium_block']
+                   + [f'esoterra_core:{b}' for bs in WEATHERED_METAL_BLOCKS.values() for b in bs] + tinted_titanium_blocks()
                    + titanium_plating_blocks()))
-    write_json(data('minecraft', 'tags', 'blocks', 'needs_diamond_tool.json'), tag(['mcremix:rough_netherite']))
-    write_json(data('forge', 'tags', 'blocks', 'storage_blocks', 'steel.json'), tag(['mcremix:steel_block']))
-    write_json(data('forge', 'tags', 'items', 'storage_blocks', 'steel.json'), tag(['mcremix:steel_block']))
+    write_json(data('minecraft', 'tags', 'blocks', 'needs_diamond_tool.json'), tag(['esoterra_core:rough_netherite']))
+    write_json(data('forge', 'tags', 'blocks', 'storage_blocks', 'steel.json'), tag(['esoterra_core:steel_block']))
+    write_json(data('forge', 'tags', 'items', 'storage_blocks', 'steel.json'), tag(['esoterra_core:steel_block']))
     for kind in ('blocks', 'items'):
-        write_json(data('forge', 'tags', kind, 'storage_blocks', 'aluminum.json'), tag(['mcremix:aluminium_block']))
+        write_json(data('forge', 'tags', kind, 'storage_blocks', 'aluminum.json'), tag(['esoterra_core:aluminium_block']))
         write_json(data('forge', 'tags', kind, 'storage_blocks', 'aluminium.json'),
-                   tag(['mcremix:aluminium_block', {'id': '#forge:storage_blocks/aluminum', 'required': False}]))
+                   tag(['esoterra_core:aluminium_block', {'id': '#forge:storage_blocks/aluminum', 'required': False}]))
     write_json(data('minecraft', 'tags', 'blocks', 'beacon_base_blocks.json'),
-               tag(['mcremix:steel_block', 'mcremix:aluminium_block', 'mcremix:titanium_block']
-                   + [f'mcremix:{b}' for bs in WEATHERED_METAL_BLOCKS.values() for b in bs] + tinted_titanium_blocks()))
+               tag(['esoterra_core:steel_block', 'esoterra_core:aluminium_block', 'esoterra_core:titanium_block']
+                   + [f'esoterra_core:{b}' for bs in WEATHERED_METAL_BLOCKS.values() for b in bs] + tinted_titanium_blocks()))
     # what a bursting steel boiler does to whoever is near (PressureBoilerData)
-    write_json(data('mcremix', 'damage_type', 'scalding.json'),
-               {'message_id': 'mcremix.scalding', 'scaling': 'when_caused_by_living_non_player', 'exhaustion': 0.1,
+    write_json(data('esoterra_core', 'damage_type', 'scalding.json'),
+               {'message_id': 'esoterra_core.scalding', 'scaling': 'when_caused_by_living_non_player', 'exhaustion': 0.1,
                 'effects': 'burning'})
     # chlorine choking whoever is in its cloud (ChlorineCloud); armour does nothing for it
-    write_json(data('mcremix', 'damage_type', 'chlorine.json'),
-               {'message_id': 'mcremix.chlorine', 'scaling': 'when_caused_by_living_non_player', 'exhaustion': 0.0})
+    write_json(data('esoterra_core', 'damage_type', 'chlorine.json'),
+               {'message_id': 'esoterra_core.chlorine', 'scaling': 'when_caused_by_living_non_player', 'exhaustion': 0.0})
     write_json(data('minecraft', 'tags', 'damage_type', 'bypasses_armor.json'),
-               tag(['mcremix:chlorine', 'mcremix:carbon_dioxide', 'mcremix:sour_gas', 'mcremix:sulfur_dioxide']))
+               tag(['esoterra_core:chlorine', 'esoterra_core:carbon_dioxide', 'esoterra_core:sour_gas', 'esoterra_core:sulfur_dioxide']))
     # running out of air in a pool of CO2 (CarbonDioxideCloud), as drowning does
-    write_json(data('mcremix', 'damage_type', 'carbon_dioxide.json'),
-               {'message_id': 'mcremix.carbon_dioxide', 'scaling': 'when_caused_by_living_non_player', 'exhaustion': 0.0})
+    write_json(data('esoterra_core', 'damage_type', 'carbon_dioxide.json'),
+               {'message_id': 'esoterra_core.carbon_dioxide', 'scaling': 'when_caused_by_living_non_player', 'exhaustion': 0.0})
     # where water taken by bucket, pump or hose pulley is salt water, and where it is cold water (WildWater)
-    write_json(data('mcremix', 'tags', 'worldgen', 'biome', 'salt_water.json'),
+    write_json(data('esoterra_core', 'tags', 'worldgen', 'biome', 'salt_water.json'),
                tag(['#minecraft:is_ocean', '#minecraft:is_beach']))
     # every snowy biome, whatever its climate says: WWOO gives snowy plains, taigas and beaches patches where it rains,
     # and ice spikes, groves and frozen rivers rain all over
-    write_json(data('mcremix', 'tags', 'worldgen', 'biome', 'cold_water.json'),
+    write_json(data('esoterra_core', 'tags', 'worldgen', 'biome', 'cold_water.json'),
                tag(['#forge:is_snowy', 'minecraft:frozen_river']))
 
 # ------------------------------------------------------------------------------------------------ steam engines
@@ -5591,7 +5591,7 @@ def gen_steam_engines():
     draws as it runs, stay as they are. Made as Create makes its own, on a block of the metal instead of copper."""
     for n, m in enumerate(ENGINE_MATERIALS):
         name = engine_name(m)
-        sprite = f'mcremix:block/{name}'
+        sprite = f'esoterra_core:block/{name}'
         save_png(recolour('engine', m, 1500 + n), asset('textures', 'block', name + '.png'))
         write_json(asset('models', 'block', name + '.json'), {
             'parent': 'create:block/steam_engine/block', 'textures': {'1': sprite, 'particle': sprite}})
@@ -5601,7 +5601,7 @@ def gen_steam_engines():
         variants = {}
         for face, turns in ENGINE_TURNS.items():
             for facing, (x, y) in turns.items():
-                variant = {'model': f'mcremix:block/{name}'}
+                variant = {'model': f'esoterra_core:block/{name}'}
                 if x:
                     variant['x'] = x
                 if y:
@@ -5609,11 +5609,11 @@ def gen_steam_engines():
                 for waterlogged in ('false', 'true'):
                     variants[f'face={face},facing={facing},waterlogged={waterlogged}'] = variant
         write_json(asset('blockstates', name + '.json'), {'variants': variants})
-        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+        write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
         recipe(name, {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['P', 'A', 'B'],
                       'key': {'P': {'tag': 'forge:plates/gold'}, 'A': item('create:andesite_alloy'),
                               'B': {'tag': f'forge:storage_blocks/{m}'}},
-                      'result': item(f'mcremix:{name}')})
+                      'result': item(f'esoterra_core:{name}')})
 
 
 # the boiler gauges drawn in other metals, by the prefix of their names: each engine metal's, iron's at each stage of
@@ -5648,7 +5648,7 @@ def gen_boiler_gauges():
     ModPartialModels.boilerGauge): Create's copper casing and the bright fittings on it in the metal's colours, rusting
     with iron tanks and weathering with Create's copper ones, and its glass and dial face as they are."""
     for n, (prefix, palette) in enumerate(BOILER_GAUGES.items()):
-        sprite = f'mcremix:block/{prefix}boiler_gauge'
+        sprite = f'esoterra_core:block/{prefix}boiler_gauge'
         save_png(boiler_gauge_texture(palette, 1600 + n), asset('textures', 'block', f'{prefix}boiler_gauge.png'))
         for part in ('gauge', 'gauge_dial'):
             write_json(asset('models', 'block', 'steam_engine', f'{prefix}{part}.json'), {
@@ -5659,11 +5659,11 @@ def steam_engine_lang():
     lang = {}
     for m in ENGINE_MATERIALS:
         name = title_case(m)
-        lang[f'block.mcremix.{engine_name(m)}'] = f'{name} Steam Engine'
-        lang[f'block.mcremix.{engine_name(m)}.tooltip.summary'] = (
+        lang[f'block.esoterra_core.{engine_name(m)}'] = f'{name} Steam Engine'
+        lang[f'block.esoterra_core.{engine_name(m)}.tooltip.summary'] = (
             f'Create\'s steam engine in {m}. It runs as Create\'s does, as fast and as strong from each level of its '
             f'boiler, but goes only on _{name} Fluid Tanks_.')
-    lang['block.mcremix.steel_steam_engine.tooltip.summary'] += (
+    lang['block.esoterra_core.steel_steam_engine.tooltip.summary'] += (
         ' A steel boiler runs only on _pressurised steam_ piped in. It is _compact_, but _bursts_ unless a whistle '
         'vents the steam its engines do not use.')
     return lang
@@ -5696,19 +5696,19 @@ def gen_electric_pumps():
             palette = prefix + m if prefix else m
             save_png(recolour('electric_pump', palette, 1510 + 10 * n + k, greys=False),
                      asset('textures', 'block', prefix + name + '.png'))
-            sprite = f'mcremix:block/{prefix}{name}'
+            sprite = f'esoterra_core:block/{prefix}{name}'
             write_json(asset('models', 'block', prefix + name + '.json'), {
                 'parent': 'powergrid:block/electric_pump', 'textures': {'0': sprite, 'particle': sprite}})
-        write_json(asset('models', 'item', name + '.json'), {'parent': f'mcremix:block/{name}'})
+        write_json(asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{name}'})
         variants = {}
         for facing, turn in ELECTRIC_PUMP_TURNS.items():
             if not looks:
-                variants[f'facing={facing}'] = dict({'model': f'mcremix:block/{name}'}, **turn)
+                variants[f'facing={facing}'] = dict({'model': f'esoterra_core:block/{name}'}, **turn)
                 continue
             for waxed in ('', 'waxed_'):
                 for patina, prefix in looks.items():
                     value = waxed + patina if patina != 'none' else waxed.rstrip('_') or 'none'
-                    variants[f'facing={facing},patina={value}'] = dict({'model': f'mcremix:block/{prefix}{name}'},
+                    variants[f'facing={facing},patina={value}'] = dict({'model': f'esoterra_core:block/{prefix}{name}'},
                                                                         **turn)
         write_json(asset('blockstates', name + '.json'), {'variants': variants})
 
@@ -5719,14 +5719,14 @@ def electric_pump_lang():
     speeds = {'iron': 256, 'steel': 512, 'aluminium': 512}
     for m in ELECTRIC_PUMP_MATERIALS:
         name = title_case(m)
-        lang[f'block.mcremix.{electric_pump_name(m)}'] = f'{name} Electric Pump'
-        lang[f'block.mcremix.{electric_pump_name(m)}.tooltip.summary'] = (
+        lang[f'block.esoterra_core.{electric_pump_name(m)}'] = f'{name} Electric Pump'
+        lang[f'block.esoterra_core.{electric_pump_name(m)}.tooltip.summary'] = (
             f'Power Grid\'s _Electric Pump_ in {m}. It pumps as Power Grid\'s does, faster the more _power_ it takes, '
             f'but only up to _{speeds[m]} RPM_, as fast as {m} mechanical pumps turn, and it _overheats_ on much '
             f'more power than that takes.' + ('' if m == 'aluminium' else f' Holds fluids up to _{ceilings[m]}_.'))
-    lang['block.mcremix.iron_electric_pump.tooltip.summary'] += ' ' + IRON_RUST.format(' while fluid goes through')
-    lang['block.mcremix.steel_electric_pump.tooltip.summary'] += ' ' + STEEL_RUST
-    lang['block.mcremix.aluminium_electric_pump.tooltip.summary'] += ' ' + ALUMINIUM_MELTS
+    lang['block.esoterra_core.iron_electric_pump.tooltip.summary'] += ' ' + IRON_RUST.format(' while fluid goes through')
+    lang['block.esoterra_core.steel_electric_pump.tooltip.summary'] += ' ' + STEEL_RUST
+    lang['block.esoterra_core.aluminium_electric_pump.tooltip.summary'] += ' ' + ALUMINIUM_MELTS
     return lang
 
 
@@ -5738,8 +5738,8 @@ def gen_steam_engine_ponder():
     b = {}
     plate(b, 9, 'create')
     for x, m in zip((0, 2, 4, 6), ['copper'] + ENGINE_MATERIALS):
-        tank = 'create:fluid_tank' if m == 'copper' else f'mcremix:{tank_name(m)}'
-        engine = 'create:steam_engine' if m == 'copper' else f'mcremix:{engine_name(m)}'
+        tank = 'create:fluid_tank' if m == 'copper' else f'esoterra_core:{tank_name(m)}'
+        engine = 'create:steam_engine' if m == 'copper' else f'esoterra_core:{engine_name(m)}'
         controller = (x, 1, 4)
         for y in (1, 2):
             nbt = tank_nbt((x, y, 4), controller, 1, 2, 'minecraft:water', 16000, be=tank, window=False)
@@ -5747,13 +5747,13 @@ def gen_steam_engine_ponder():
                 nbt['Boiler'][1]['Engines'] = ('int', 1)
             b[(x, y, 4)] = (tank, {'top': str(y == 2).lower(), 'bottom': str(y == 1).lower(), 'shape': 'plain'}, nbt)
         b[(x, 1, 3)] = (engine, {'face': 'wall', 'facing': 'north', 'waterlogged': 'false'},
-                        {'id': ('string', 'create:steam_engine' if m == 'copper' else 'mcremix:metal_steam_engine'),
+                        {'id': ('string', 'create:steam_engine' if m == 'copper' else 'esoterra_core:metal_steam_engine'),
                          'ScrollValue': ('int', 0)})
         b[(x, 1, 1)] = ('create:powered_shaft', {'axis': 'x', 'waterlogged': 'false'},
                         {'id': ('string', 'create:powered_shaft'), 'Direction': ('int', 1),
                          'EnginePos': block_pos_nbt((0, 0, -2)), 'EnginePower': ('float', 0.0),
                          'EngineType': ('string', engine)})
-    aluminium = f'mcremix:{tank_name("aluminium")}'
+    aluminium = f'esoterra_core:{tank_name("aluminium")}'
     for y in (1, 2):
         b[(8, y, 4)] = (aluminium, {'top': str(y == 2).lower(), 'bottom': str(y == 1).lower(), 'shape': 'window'},
                         tank_nbt((8, y, 4), (8, 1, 4), 1, 2, be=aluminium))
@@ -5961,9 +5961,9 @@ def electrolyser_model():
             {'up': {'uv': [0, row, 4, row + 4], 'texture': t}},
             **{side: {'uv': [4, row, 8, row + 2], 'texture': t} for side in sides})))
     return {'parent': 'minecraft:block/block',
-            'textures': {'bakelite': 'mcremix:block/electrolyser_bakelite', 'plate': 'mcremix:block/electrolyser_plate',
-                         'terminals': 'mcremix:block/electrolyser_poles',
-                         'particle': 'mcremix:block/electrolyser_bakelite'},
+            'textures': {'bakelite': 'esoterra_core:block/electrolyser_bakelite', 'plate': 'esoterra_core:block/electrolyser_plate',
+                         'terminals': 'esoterra_core:block/electrolyser_poles',
+                         'particle': 'esoterra_core:block/electrolyser_bakelite'},
             'elements': elements}
 
 
@@ -5972,7 +5972,7 @@ def electrode_rod_model(x):
     collar, so what is fitted shows, and it runs on through the head and plate, twelve pixels into the basin or vat
     the Electrolyser is fixed to."""
     r = '#rod'
-    return {'textures': {'rod': 'mcremix:block/carbon_electrode', 'particle': 'mcremix:block/carbon_electrode'},
+    return {'textures': {'rod': 'esoterra_core:block/carbon_electrode', 'particle': 'esoterra_core:block/carbon_electrode'},
             'elements': [box([x, -12, 7], [x + 2, 15, 9], dict(
                 {'down': {'uv': [x, 0, x + 2, 2], 'texture': r}, 'up': {'uv': [x, 0, x + 2, 2], 'texture': r}},
                 **{side: {'uv': [x, 2, x + 2, 16], 'texture': r} for side in ('north', 'south', 'east', 'west')}))]}
@@ -5992,92 +5992,92 @@ def gen_electrolysis():
     write_json(asset('models', 'block', 'electrolyser.json'), electrolyser_model())
     for side, x in (('anode', 4), ('cathode', 10)):
         write_json(asset('models', 'block', f'electrolyser_{side}.json'), electrode_rod_model(x))
-    write_json(asset('models', 'item', 'electrolyser.json'), {'parent': 'mcremix:block/electrolyser'})
+    write_json(asset('models', 'item', 'electrolyser.json'), {'parent': 'esoterra_core:block/electrolyser'})
     for name in ('carbon_electrode', 'unbaked_carbon_electrode'):
         write_json(asset('models', 'item', name + '.json'),
-                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
     parts = []
     for facing, rot in DOWN_TURNS.items():
-        parts.append({'when': {'facing': facing}, 'apply': dict({'model': 'mcremix:block/electrolyser'}, **rot)})
+        parts.append({'when': {'facing': facing}, 'apply': dict({'model': 'esoterra_core:block/electrolyser'}, **rot)})
         for side in ('anode', 'cathode'):
             parts.append({'when': {'facing': facing, side: 'true'},
-                          'apply': dict({'model': f'mcremix:block/electrolyser_{side}'}, **rot)})
+                          'apply': dict({'model': f'esoterra_core:block/electrolyser_{side}'}, **rot)})
     write_json(asset('blockstates', 'electrolyser.json'), {'multipart': parts})
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'electrolyser.json'), loot_self('electrolyser'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'electrolyser.json'), loot_self('electrolyser'))
 
     # coke bound with pitch by a press, then baked hard in the Furnace
     recipe('compacting/unbaked_carbon_electrode', {
         'type': 'create:compacting',
-        'ingredients': [{'tag': 'mcremix:coke'}, {'tag': 'mcremix:coke'},
-                        {'fluid': 'mcremix:pitch', 'amount': 100}],
-        'results': [item('mcremix:unbaked_carbon_electrode')]})
-    firing('carbon_electrode', item('mcremix:unbaked_carbon_electrode'), 'mcremix:carbon_electrode', 'hot', 300)
+        'ingredients': [{'tag': 'esoterra_core:coke'}, {'tag': 'esoterra_core:coke'},
+                        {'fluid': 'esoterra_core:pitch', 'amount': 100}],
+        'results': [item('esoterra_core:unbaked_carbon_electrode')]})
+    firing('carbon_electrode', item('esoterra_core:unbaked_carbon_electrode'), 'esoterra_core:carbon_electrode', 'hot', 300)
     # copper terminals on a Bakelite head, on a steel plate
     recipe('electrolyser', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['CBC', 'SSS'],
-        'key': {'C': {'tag': 'forge:ingots/copper'}, 'B': item('mcremix:bakelite'),
+        'key': {'C': {'tag': 'forge:ingots/copper'}, 'B': item('esoterra_core:bakelite'),
                 'S': {'tag': 'forge:plates/steel'}},
-        'result': item('mcremix:electrolyser')})
+        'result': item('esoterra_core:electrolyser')})
     # bauxite liquor left to cool, in a basin nothing is working or in a vat, settles out aluminium hydroxide and
     # gives back some of the caustic soda that dissolved it
     recipe('settling/aluminium_hydroxide', {
-        'type': 'mcremix:settling', 'processingTime': 200,
-        'ingredients': [{'fluid': 'mcremix:bauxite_liquor', 'amount': 250}],
-        'results': [item('mcremix:aluminium_hydroxide'), {'fluid': 'mcremix:caustic_soda', 'amount': 100}]})
+        'type': 'esoterra_core:settling', 'processingTime': 200,
+        'ingredients': [{'fluid': 'esoterra_core:bauxite_liquor', 'amount': 250}],
+        'results': [item('esoterra_core:aluminium_hydroxide'), {'fluid': 'esoterra_core:caustic_soda', 'amount': 100}]})
     # salt water split by a current: chlorine at the anode, hydrogen at the cathode, caustic soda left in the water
     recipe('electrolysis/salt_water', {
-        'type': 'mcremix:electrolysis', 'charge': 100,
-        'ingredients': [{'fluid': 'mcremix:salt_water', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:chlorine', 'amount': 125}, {'fluid': 'mcremix:hydrogen', 'amount': 125},
-                    {'fluid': 'mcremix:caustic_soda', 'amount': 125}]})
+        'type': 'esoterra_core:electrolysis', 'charge': 100,
+        'ingredients': [{'fluid': 'esoterra_core:salt_water', 'amount': 250}],
+        'results': [{'fluid': 'esoterra_core:chlorine', 'amount': 125}, {'fluid': 'esoterra_core:hydrogen', 'amount': 125},
+                    {'fluid': 'esoterra_core:caustic_soda', 'amount': 125}]})
     # alumina split into molten aluminium, an ingot's worth; the current through it keeps it molten
     recipe('electrolysis/alumina', {
-        'type': 'mcremix:electrolysis', 'charge': 500, 'ingredients': [item('mcremix:alumina')],
-        'results': [{'fluid': 'mcremix:molten_aluminium', 'amount': 90}]})
+        'type': 'esoterra_core:electrolysis', 'charge': 500, 'ingredients': [item('esoterra_core:alumina')],
+        'results': [{'fluid': 'esoterra_core:molten_aluminium', 'amount': 90}]})
 
 
 def electrolysis_lang():
     return {
-        'block.mcremix.electrolyser': 'Electrolyser',
-        'block.mcremix.electrolyser.tooltip.summary': (
+        'block.esoterra_core.electrolyser': 'Electrolyser',
+        'block.esoterra_core.electrolyser.tooltip.summary': (
             'Splits what is in a _basin_ or a _vat_ with a heavy current, carried into it by two _Carbon Electrodes_. '
             'A _Power Grid_ device: wire its _+_ and _-_ terminals across a source.'),
-        'block.mcremix.electrolyser.tooltip.condition1': 'When placed',
-        'block.mcremix.electrolyser.tooltip.behaviour1': (
+        'block.esoterra_core.electrolyser.tooltip.condition1': 'When placed',
+        'block.esoterra_core.electrolyser.tooltip.behaviour1': (
             'Its electrodes go into the block you place it against: the _side of a basin_ or the _side of a vat_. '
             'A basin lets the _gases_ it makes escape; a vat keeps them for its pipes.'),
-        'block.mcremix.electrolyser.tooltip.condition2': 'When used',
-        'block.mcremix.electrolyser.tooltip.behaviour2': (
+        'block.esoterra_core.electrolyser.tooltip.condition2': 'When used',
+        'block.esoterra_core.electrolyser.tooltip.behaviour2': (
             'With a _Carbon Electrode_ in hand, fits it, the _anode_ (+) first. With an empty hand, takes one out.'),
-        'block.mcremix.electrolyser.tooltip.condition3': 'When powered',
-        'block.mcremix.electrolyser.tooltip.behaviour3': (
+        'block.esoterra_core.electrolyser.tooltip.condition3': 'When powered',
+        'block.esoterra_core.electrolyser.tooltip.behaviour3': (
             'Needs about _4 V_ to start. Past that the _current_, and how fast it splits, climb steeply, and so does '
             'its heat. The _anode burns away_ with the power through it, the _cathode_ a tenth as fast.'),
-        'item.mcremix.carbon_electrode': 'Carbon Electrode',
-        'item.mcremix.carbon_electrode.tooltip.summary': (
+        'item.esoterra_core.carbon_electrode': 'Carbon Electrode',
+        'item.esoterra_core.carbon_electrode.tooltip.summary': (
             'Coke and tar baked hard. Fitted in an _Electrolyser_, it carries the current into the liquid. It _burns '
             'away_ as it works, faster the _more power_ goes through it.'),
-        'item.mcremix.carbon_electrode.left': '%s%% left',
-        'item.mcremix.unbaked_carbon_electrode': 'Unbaked Carbon Electrode',
-        'item.mcremix.unbaked_carbon_electrode.tooltip.summary': (
+        'item.esoterra_core.carbon_electrode.left': '%s%% left',
+        'item.esoterra_core.unbaked_carbon_electrode': 'Unbaked Carbon Electrode',
+        'item.esoterra_core.unbaked_carbon_electrode.tooltip.summary': (
             '_Coal coke_ bound with _pitch_ by a _press_. _Fire_ it _Hot_ in the Furnace to bake it into a '
             '_Carbon Electrode_.'),
-        'mcremix.goggles.electrolyser.anode': 'Anode (+): %s%% left',
-        'mcremix.goggles.electrolyser.cathode': 'Cathode (-): %s%% left',
-        'mcremix.goggles.electrolyser.no_anode': 'No anode (+)',
-        'mcremix.goggles.electrolyser.no_cathode': 'No cathode (-)',
-        'mcremix.goggles.electrolyser.reading': '%s V, %s A',
-        'mcremix.goggles.electrolyser.temperature': 'Temperature: %s °C',
-        'mcremix.goggles.electrolyser.no_electrodes': 'Fit two Carbon Electrodes to start',
-        'mcremix.goggles.electrolyser.no_vessel': 'Not on the side of a basin or a vat',
-        'mcremix.goggles.electrolyser.nothing_to_split': 'Nothing here it can split',
-        'mcremix.goggles.electrolyser.no_current': 'No current: wire it across 4 V or more',
-        'mcremix.goggles.vat': 'Vat, %s×%s×%s',
-        'mcremix.goggles.vat.idle': 'Nothing to settle, ferment, split or mix',
-        'mcremix.goggles.vat.splitting': 'Splitting: %s A',
-        'mcremix.goggles.vat.no_current': 'Waiting for current from its Electrolysers',
-        'mcremix.goggles.vat.settling': 'Settling',
-        'mcremix.goggles.vat.waiting': '%s items waiting for an inventory beside or under its scaffolding, or a funnel on it',
+        'esoterra_core.goggles.electrolyser.anode': 'Anode (+): %s%% left',
+        'esoterra_core.goggles.electrolyser.cathode': 'Cathode (-): %s%% left',
+        'esoterra_core.goggles.electrolyser.no_anode': 'No anode (+)',
+        'esoterra_core.goggles.electrolyser.no_cathode': 'No cathode (-)',
+        'esoterra_core.goggles.electrolyser.reading': '%s V, %s A',
+        'esoterra_core.goggles.electrolyser.temperature': 'Temperature: %s °C',
+        'esoterra_core.goggles.electrolyser.no_electrodes': 'Fit two Carbon Electrodes to start',
+        'esoterra_core.goggles.electrolyser.no_vessel': 'Not on the side of a basin or a vat',
+        'esoterra_core.goggles.electrolyser.nothing_to_split': 'Nothing here it can split',
+        'esoterra_core.goggles.electrolyser.no_current': 'No current: wire it across 4 V or more',
+        'esoterra_core.goggles.vat': 'Vat, %s×%s×%s',
+        'esoterra_core.goggles.vat.idle': 'Nothing to settle, ferment, split or mix',
+        'esoterra_core.goggles.vat.splitting': 'Splitting: %s A',
+        'esoterra_core.goggles.vat.no_current': 'Waiting for current from its Electrolysers',
+        'esoterra_core.goggles.vat.settling': 'Settling',
+        'esoterra_core.goggles.vat.waiting': '%s items waiting for an inventory beside or under its scaffolding, or a funnel on it',
     }
 
 
@@ -6182,21 +6182,21 @@ def gen_plastics():
     save_png(bushing_texture(1301), asset('textures', 'item', 'polyethylene_bushing.png'))
     for name in ('polyethylene_pellets', 'polyethylene_bushing'):
         write_json(asset('models', 'item', name + '.json'),
-                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
     # what aluminium and titanium friction points take: the aluminium casing and bracket, and all that is built on the
     # casing
-    write_json(data('mcremix', 'tags', 'items', 'polyethylene.json'), tag(['mcremix:polyethylene_bushing']))
+    write_json(data('esoterra_core', 'tags', 'items', 'polyethylene.json'), tag(['esoterra_core:polyethylene_bushing']))
     # pellets pressed together over a heated basin, as Bakelite is
     recipe('compacting/polyethylene_bushing', {
         'type': 'create:compacting', 'heatRequirement': 'heated',
-        'ingredients': [item('mcremix:polyethylene_pellets'), item('mcremix:polyethylene_pellets')],
-        'results': [item('mcremix:polyethylene_bushing')]})
+        'ingredients': [item('esoterra_core:polyethylene_pellets'), item('esoterra_core:polyethylene_pellets')],
+        'results': [item('esoterra_core:polyethylene_bushing')]})
     # sugar in water, left to stand in a basin nothing is working or in a vat, ferments into a weak wash, giving off
     # CO2 (which a vat keeps); a still makes ethanol of the wash
     recipe('fermenting/wash', {
-        'type': 'mcremix:fermenting', 'processingTime': 600,
+        'type': 'esoterra_core:fermenting', 'processingTime': 600,
         'ingredients': [item('minecraft:sugar'), item('minecraft:sugar'), {'fluid': 'minecraft:water', 'amount': 1000}],
-        'results': [{'fluid': 'mcremix:wash', 'amount': 1000}, {'fluid': 'mcremix:carbon_dioxide', 'amount': 50}]})
+        'results': [{'fluid': 'esoterra_core:wash', 'amount': 1000}, {'fluid': 'esoterra_core:carbon_dioxide', 'amount': 50}]})
     # PVC: resin pressed into sheets, sheets made into pipes that lie flat on block faces
     save_png(gen_chem_items.texture('pvc_resin'), asset('textures', 'item', 'pvc_resin.png'))
     save_png(create_item_texture('sheet', PVC_SHADES), asset('textures', 'item', 'pvc_sheet.png'))
@@ -6205,50 +6205,50 @@ def gen_plastics():
     save_png(pvc_block_texture(1306, fitting=True), asset('textures', 'block', 'pvc_fitting.png'))
     for name in ('pvc_resin', 'pvc_sheet', 'pvc_pipe'):
         write_json(asset('models', 'item', name + '.json'),
-                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
     # the pipe and its corner pieces are drawn by PvcPipeModel; the model file only names their textures
     write_json(asset('models', 'block', 'pvc_pipe.json'),
-               {'parent': 'minecraft:block/block', 'textures': {'particle': 'mcremix:block/pvc_pipe',
-                                                                  'pipe': 'mcremix:block/pvc_pipe',
-                                                                  'fitting': 'mcremix:block/pvc_fitting'}})
+               {'parent': 'minecraft:block/block', 'textures': {'particle': 'esoterra_core:block/pvc_pipe',
+                                                                  'pipe': 'esoterra_core:block/pvc_pipe',
+                                                                  'fitting': 'esoterra_core:block/pvc_fitting'}})
     for name in ('pvc_pipe', 'pvc_pipe_corner'):
-        write_json(asset('blockstates', name + '.json'), {'variants': {'': {'model': 'mcremix:block/pvc_pipe'}}})
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'pvc_pipe.json'), loot_self('pvc_pipe'))
-    recipe('pressing/pvc_sheet', {'type': 'create:pressing', 'ingredients': [item('mcremix:pvc_resin')],
-                                  'results': [item('mcremix:pvc_sheet')]})
+        write_json(asset('blockstates', name + '.json'), {'variants': {'': {'model': 'esoterra_core:block/pvc_pipe'}}})
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'pvc_pipe.json'), loot_self('pvc_pipe'))
+    recipe('pressing/pvc_sheet', {'type': 'create:pressing', 'ingredients': [item('esoterra_core:pvc_resin')],
+                                  'results': [item('esoterra_core:pvc_sheet')]})
     # three sheets in a row roll into eight pipes: thin pipe, made for long runs
     recipe('crafting/pvc_pipe', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['SSS'],
-                                 'key': {'S': {'item': 'mcremix:pvc_sheet'}},
-                                 'result': {'item': 'mcremix:pvc_pipe', 'count': 8}})
+                                 'key': {'S': {'item': 'esoterra_core:pvc_sheet'}},
+                                 'result': {'item': 'esoterra_core:pvc_pipe', 'count': 8}})
     # hydrogen chloride split back into chlorine and hydrogen: both gases, so only a vat keeps them
     recipe('electrolysis/hydrogen_chloride', {
-        'type': 'mcremix:electrolysis', 'charge': 100,
-        'ingredients': [{'fluid': 'mcremix:hydrogen_chloride', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:chlorine', 'amount': 125}, {'fluid': 'mcremix:hydrogen', 'amount': 125}]})
+        'type': 'esoterra_core:electrolysis', 'charge': 100,
+        'ingredients': [{'fluid': 'esoterra_core:hydrogen_chloride', 'amount': 250}],
+        'results': [{'fluid': 'esoterra_core:chlorine', 'amount': 125}, {'fluid': 'esoterra_core:hydrogen', 'amount': 125}]})
     # the Steel Furnace: a Furnace cased in steel, as using steel casing on one does in the world
     recipe('crafting/steel_furnace', {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-                                      'ingredients': [item('mcremix:kiln'), item('mcremix:steel_casing')],
-                                      'result': item('mcremix:steel_furnace')})
+                                      'ingredients': [item('esoterra_core:kiln'), item('esoterra_core:steel_casing')],
+                                      'result': item('esoterra_core:steel_furnace')})
     # ethanol run over hot alumina loses its water and comes off as ethylene; the alumina wears slowly
     recipe('steel_furnace/ethylene', {
-        'type': 'mcremix:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
-        'ingredients': [item('mcremix:alumina'), {'fluid': 'mcremix:ethanol', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:ethylene', 'amount': 250}]})
+        'type': 'esoterra_core:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
+        'ingredients': [item('esoterra_core:alumina'), {'fluid': 'esoterra_core:ethanol', 'amount': 250}],
+        'results': [{'fluid': 'esoterra_core:ethylene', 'amount': 250}]})
     # ethylene dichloride cracked: vinyl chloride, and hydrogen chloride given off with it
     recipe('steel_furnace/vinyl_chloride', {
-        'type': 'mcremix:steel_furnace', 'heat': 'searing', 'processingTime': 100,
-        'ingredients': [{'fluid': 'mcremix:ethylene_dichloride', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:vinyl_chloride', 'amount': 250},
-                    {'fluid': 'mcremix:hydrogen_chloride', 'amount': 250}]})
+        'type': 'esoterra_core:steel_furnace', 'heat': 'searing', 'processingTime': 100,
+        'ingredients': [{'fluid': 'esoterra_core:ethylene_dichloride', 'amount': 250}],
+        'results': [{'fluid': 'esoterra_core:vinyl_chloride', 'amount': 250},
+                    {'fluid': 'esoterra_core:hydrogen_chloride', 'amount': 250}]})
     # a Spout of hydrochloric acid scrubs weathered parts and blocks back to bare metal; waxed ones are sealed
     for bare, weathered, mod in acid_cleaning():
         obj = {'type': 'create:filling',
-               'ingredients': [weathered, {'fluid': 'mcremix:hydrochloric_acid', 'amount': ACID_PER_ITEM}],
+               'ingredients': [weathered, {'fluid': 'esoterra_core:hydrochloric_acid', 'amount': ACID_PER_ITEM}],
                'results': [item(bare)]}
         if mod:
             obj = {'conditions': [{'type': 'forge:mod_loaded', 'modid': mod}], **obj}
         ns, name = bare.split(':')
-        recipe(f'filling/acid/{name if ns == "mcremix" else ns + "_" + name}', obj)
+        recipe(f'filling/acid/{name if ns == "esoterra_core" else ns + "_" + name}', obj)
 
 
 # what a Spout of acid uses to clean one item
@@ -6262,8 +6262,8 @@ def acid_cleaning():
     for material in ('copper', 'iron', 'steel'):
         stages = [s for s in STAGES[1:] if not past_last_stage(material, s)]
         for part in PARTS:
-            out.append((f'mcremix:{material}_{part}',
-                        [item(f'mcremix:{stage_prefix(material, s)}{material}_{part}') for s in stages], None))
+            out.append((f'esoterra_core:{material}_{part}',
+                        [item(f'esoterra_core:{stage_prefix(material, s)}{material}_{part}') for s in stages], None))
     # Create's copper pipes, pumps and tanks carry their patina on the item, and this mod's iron and steel ones their rust
     for part, material in ([(p, 'copper') for p in ('create:fluid_pipe', 'create:mechanical_pump', 'create:fluid_tank')]
                            + [(p, 'iron') for p in fluid_blocks('iron')] + [(p, 'steel') for p in fluid_blocks('steel')]):
@@ -6289,49 +6289,49 @@ def acid_cleaning():
 
 def plastics_lang():
     return {
-        'item.mcremix.polyethylene_pellets': 'Polyethylene Pellets',
-        'item.mcremix.polyethylene_bushing': 'Polyethylene Bushing',
-        'item.mcremix.polyethylene_bushing.tooltip.summary': 'A waxy plastic sleeve for a shaft to turn in, pressed from _polyethylene pellets_ by a _press_ over a _heated_ basin. _Aluminium_ and _titanium_ supports take one.',
-        'mcremix.jei.fermenting': 'Fermenting',
-        'mcremix.jei.fermenting.time': 'Left to stand %ss',
-        'mcremix.jei.fermenting.basin': 'In a basin with no heat under it and no mixer or press over it, or in a vat',
-        'mcremix.jei.fermenting.vat': 'A vat ferments a batch for each bucket it holds, up to 16 at once',
-        'mcremix.goggles.vat.fermenting': 'Fermenting',
-        'item.mcremix.pvc_resin': 'PVC Resin',
-        'item.mcremix.pvc_sheet': 'PVC Sheet',
-        'block.mcremix.pvc_pipe': 'PVC Pipe',
-        'block.mcremix.pvc_pipe.tooltip.summary': 'A thin white pipe that lies flat on a block face, like red alloy, and runs round _inside and outside corners_. Pumps push _twice as far_ through it. It only carries _Cold_ fluids: anything hotter makes it _sag and burst_.',
-        'block.mcremix.pvc_pipe.tooltip.condition1': 'Joining',
-        'block.mcremix.pvc_pipe.tooltip.behaviour1': 'Runs on the same face join up, and it _rises to meet_ a pump, tank, basin or pipe beside it. Use a _wrench_ on a joint to cut it, and again to mend it.',
-        'block.mcremix.pvc_pipe_corner': 'PVC Pipe Corner',
-        'block.mcremix.steel_furnace': 'Steel Furnace',
-        'block.mcremix.steel_furnace.tooltip.summary': 'A _Furnace_ cased in steel: it fires what a Furnace fires and works _fluids_ too, but burns only _fuel piped in from underneath_. Use _steel casing_ on a Furnace to make one.',
-        'block.mcremix.steel_furnace.tooltip.condition1': 'Fluid jobs',
-        'block.mcremix.steel_furnace.tooltip.behaviour1': 'Pipe or pour a fluid it works into its _front_, _sides_ or _top_ and it waits in the _feed tank_; what it gives waits there for a _pipe_ to draw it off. _Ethanol_ over _alumina_ in the chamber gives _ethylene_ at _Hot_; _ethylene dichloride_ cracks into _vinyl chloride_ and _hydrogen chloride_ at _Searing_.',
-        'block.mcremix.steel_furnace.tooltip.condition2': 'Fuel',
-        'block.mcremix.steel_furnace.tooltip.behaviour2': 'Pump _wood spirit_, _ethanol_, _acetone_, _light oil_, _creosote_, _coal tar_, _hydrogen_ or _ethylene_ in from _underneath_ and _light_ it: the faster the pump, the _hotter_ it burns, up to what that fuel can reach, and anything faster is _lost_. Only _hydrogen_ and _ethylene_ reach _Blazing_. Unlit, gas fuel _escapes_ out of the front and liquid fuel _spills_ out. It takes no solid fuel, no heat from below and no bellows.',
-        'mcremix.goggles.steel_furnace.no_fuel': 'No fuel coming in from underneath',
-        'mcremix.goggles.steel_furnace.burning': 'Burning %s, %s mB a tick: %s',
-        'mcremix.goggles.steel_furnace.hotter': '%s mB a tick would burn %s',
-        'mcremix.goggles.steel_furnace.ceiling': '%s burns no hotter',
-        'mcremix.goggles.steel_furnace.rich': 'Fed faster than it burns: past %s mB a tick is lost',
-        'mcremix.goggles.steel_furnace.venting': '%s escaping out of the front',
-        'mcremix.goggles.steel_furnace.spilling': '%s spilling out of the front',
-        'mcremix.goggles.steel_furnace.backing_up': '%s backing up: it has nowhere to spill',
-        'mcremix.goggles.steel_furnace.pooled': '%s pooled inside, %s mB',
-        'mcremix.goggles.furnace.unlit': 'Not lit: rub a stick on it, or use flint and steel',
-        'mcremix.goggles.bellows.sealed': 'A Steel Furnace is sealed: air does nothing for it',
-        'mcremix.jei.steel_furnace_fuel': 'Steel Furnace Fuel',
-        'mcremix.jei.steel_furnace_fuel.piped': 'Piped into a lit Steel Furnace from underneath and burnt as it comes; what comes faster than it burns is lost',
-        'mcremix.jei.steel_furnace_fuel.rate': '%s mB a tick',
-        'mcremix.jei.steel_furnace_fuel.pump': 'A pump turning at %s RPM moves that much',
-        'mcremix.goggles.steel_furnace.catalyst': 'Catalyst',
-        'mcremix.goggles.steel_furnace.no_catalyst': 'Needs %s in the chamber',
-        'mcremix.goggles.steel_furnace.full': 'Full: take out or draw off what it made',
-        'mcremix.goggles.steel_furnace.waiting': 'Needs %s mB to start',
-        'mcremix.goggles.steel_furnace.wear': '%s worn %s%%',
-        'mcremix.jei.steel_furnace': 'Steel Furnace',
-        'mcremix.jei.steel_furnace.catalyst': 'Lies in the chamber; one wears away every %s mB',
+        'item.esoterra_core.polyethylene_pellets': 'Polyethylene Pellets',
+        'item.esoterra_core.polyethylene_bushing': 'Polyethylene Bushing',
+        'item.esoterra_core.polyethylene_bushing.tooltip.summary': 'A waxy plastic sleeve for a shaft to turn in, pressed from _polyethylene pellets_ by a _press_ over a _heated_ basin. _Aluminium_ and _titanium_ supports take one.',
+        'esoterra_core.jei.fermenting': 'Fermenting',
+        'esoterra_core.jei.fermenting.time': 'Left to stand %ss',
+        'esoterra_core.jei.fermenting.basin': 'In a basin with no heat under it and no mixer or press over it, or in a vat',
+        'esoterra_core.jei.fermenting.vat': 'A vat ferments a batch for each bucket it holds, up to 16 at once',
+        'esoterra_core.goggles.vat.fermenting': 'Fermenting',
+        'item.esoterra_core.pvc_resin': 'PVC Resin',
+        'item.esoterra_core.pvc_sheet': 'PVC Sheet',
+        'block.esoterra_core.pvc_pipe': 'PVC Pipe',
+        'block.esoterra_core.pvc_pipe.tooltip.summary': 'A thin white pipe that lies flat on a block face, like red alloy, and runs round _inside and outside corners_. Pumps push _twice as far_ through it. It only carries _Cold_ fluids: anything hotter makes it _sag and burst_.',
+        'block.esoterra_core.pvc_pipe.tooltip.condition1': 'Joining',
+        'block.esoterra_core.pvc_pipe.tooltip.behaviour1': 'Runs on the same face join up, and it _rises to meet_ a pump, tank, basin or pipe beside it. Use a _wrench_ on a joint to cut it, and again to mend it.',
+        'block.esoterra_core.pvc_pipe_corner': 'PVC Pipe Corner',
+        'block.esoterra_core.steel_furnace': 'Steel Furnace',
+        'block.esoterra_core.steel_furnace.tooltip.summary': 'A _Furnace_ cased in steel: it fires what a Furnace fires and works _fluids_ too, but burns only _fuel piped in from underneath_. Use _steel casing_ on a Furnace to make one.',
+        'block.esoterra_core.steel_furnace.tooltip.condition1': 'Fluid jobs',
+        'block.esoterra_core.steel_furnace.tooltip.behaviour1': 'Pipe or pour a fluid it works into its _front_, _sides_ or _top_ and it waits in the _feed tank_; what it gives waits there for a _pipe_ to draw it off. _Ethanol_ over _alumina_ in the chamber gives _ethylene_ at _Hot_; _ethylene dichloride_ cracks into _vinyl chloride_ and _hydrogen chloride_ at _Searing_.',
+        'block.esoterra_core.steel_furnace.tooltip.condition2': 'Fuel',
+        'block.esoterra_core.steel_furnace.tooltip.behaviour2': 'Pump _wood spirit_, _ethanol_, _acetone_, _light oil_, _creosote_, _coal tar_, _hydrogen_ or _ethylene_ in from _underneath_ and _light_ it: the faster the pump, the _hotter_ it burns, up to what that fuel can reach, and anything faster is _lost_. Only _hydrogen_ and _ethylene_ reach _Blazing_. Unlit, gas fuel _escapes_ out of the front and liquid fuel _spills_ out. It takes no solid fuel, no heat from below and no bellows.',
+        'esoterra_core.goggles.steel_furnace.no_fuel': 'No fuel coming in from underneath',
+        'esoterra_core.goggles.steel_furnace.burning': 'Burning %s, %s mB a tick: %s',
+        'esoterra_core.goggles.steel_furnace.hotter': '%s mB a tick would burn %s',
+        'esoterra_core.goggles.steel_furnace.ceiling': '%s burns no hotter',
+        'esoterra_core.goggles.steel_furnace.rich': 'Fed faster than it burns: past %s mB a tick is lost',
+        'esoterra_core.goggles.steel_furnace.venting': '%s escaping out of the front',
+        'esoterra_core.goggles.steel_furnace.spilling': '%s spilling out of the front',
+        'esoterra_core.goggles.steel_furnace.backing_up': '%s backing up: it has nowhere to spill',
+        'esoterra_core.goggles.steel_furnace.pooled': '%s pooled inside, %s mB',
+        'esoterra_core.goggles.furnace.unlit': 'Not lit: rub a stick on it, or use flint and steel',
+        'esoterra_core.goggles.bellows.sealed': 'A Steel Furnace is sealed: air does nothing for it',
+        'esoterra_core.jei.steel_furnace_fuel': 'Steel Furnace Fuel',
+        'esoterra_core.jei.steel_furnace_fuel.piped': 'Piped into a lit Steel Furnace from underneath and burnt as it comes; what comes faster than it burns is lost',
+        'esoterra_core.jei.steel_furnace_fuel.rate': '%s mB a tick',
+        'esoterra_core.jei.steel_furnace_fuel.pump': 'A pump turning at %s RPM moves that much',
+        'esoterra_core.goggles.steel_furnace.catalyst': 'Catalyst',
+        'esoterra_core.goggles.steel_furnace.no_catalyst': 'Needs %s in the chamber',
+        'esoterra_core.goggles.steel_furnace.full': 'Full: take out or draw off what it made',
+        'esoterra_core.goggles.steel_furnace.waiting': 'Needs %s mB to start',
+        'esoterra_core.goggles.steel_furnace.wear': '%s worn %s%%',
+        'esoterra_core.jei.steel_furnace': 'Steel Furnace',
+        'esoterra_core.jei.steel_furnace.catalyst': 'Lies in the chamber; one wears away every %s mB',
     }
 
 
@@ -6340,7 +6340,7 @@ def plastics_lang():
 # The vat form of each mixer that fits a vat: its tier, the mixer it is a form of, and the tools that mine it, as they
 # mine the mixer. Copper, iron, steel and aluminium mixers fit vats of their own metal (Taran); Create's own, the
 # andesite one, works only over basins, and no mixer fits a brass vat (VatMixerBlock.Kind)
-VAT_MIXERS = [(m, f'mcremix:{m}_mechanical_mixer', ('pickaxe', 'axe'))
+VAT_MIXERS = [(m, f'esoterra_core:{m}_mechanical_mixer', ('pickaxe', 'axe'))
               for m in ('copper', 'iron', 'steel', 'aluminium')]
 
 
@@ -6349,15 +6349,15 @@ def vat_mixer(tier):
 
 
 def vat_mixers_mined_with(tool):
-    return [f'mcremix:{vat_mixer(tier)}' for tier, _, tools in VAT_MIXERS if tool in tools]
+    return [f'esoterra_core:{vat_mixer(tier)}' for tier, _, tools in VAT_MIXERS if tool in tools]
 
 
 def vat_mixer_tank(tier, stage):
     """The tank side a vat mixer is drawn in (Taran, 0.23.0): its vat's, Create's own for copper, at the mixer's own
     stage of weathering."""
     if tier == 'copper':
-        return 'create:block/fluid_tank' if stage == 'unaffected' else f'mcremix:block/{stage}_fluid_tank'
-    return f'mcremix:block/{stage_prefix(tier, stage)}{tank_name(tier)}'
+        return 'create:block/fluid_tank' if stage == 'unaffected' else f'esoterra_core:block/{stage}_fluid_tank'
+    return f'esoterra_core:block/{stage_prefix(tier, stage)}{tank_name(tier)}'
 
 
 def vat_mixer_model():
@@ -6383,46 +6383,46 @@ def gen_vat_mixers():
         for stage in set(patinas.values()):
             texture = vat_mixer_tank(tier, stage)
             write_json(asset('models', 'block', stage_prefix(tier, stage) + name + '.json'), {
-                'parent': 'mcremix:block/vat_mixer/block', 'textures': {'tank': texture, 'particle': texture}})
+                'parent': 'esoterra_core:block/vat_mixer/block', 'textures': {'tank': texture, 'particle': texture}})
         variants = {}
         for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
             for patina, stage in patinas.items():
                 key = f'facing={facing}' + (f',patina={patina}' if patina else '')
-                model = f'mcremix:block/{stage_prefix(tier, stage)}{name}'
+                model = f'esoterra_core:block/{stage_prefix(tier, stage)}{name}'
                 variants[key] = dict({'model': model}, **({'y': y} if y else {}))
         write_json(asset('blockstates', name + '.json'), {'variants': variants})
         loot = loot_self(name)
         loot['pools'][0]['entries'][0]['name'] = mixer
-        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot)
+        write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot)
     # chlorine and ethylene join into ethylene dichloride over ferric chloride, which is used up only slowly
     recipe('vat_mixing/ethylene_dichloride', {
-        'type': 'mcremix:vat_mixing',
-        'ingredients': [{'fluid': 'mcremix:chlorine', 'amount': 1000}, {'fluid': 'mcremix:ethylene', 'amount': 1000},
-                        {'fluid': 'mcremix:ferric_chloride', 'amount': 25}],
-        'results': [{'fluid': 'mcremix:ethylene_dichloride', 'amount': 1000}]})
+        'type': 'esoterra_core:vat_mixing',
+        'ingredients': [{'fluid': 'esoterra_core:chlorine', 'amount': 1000}, {'fluid': 'esoterra_core:ethylene', 'amount': 1000},
+                        {'fluid': 'esoterra_core:ferric_chloride', 'amount': 25}],
+        'results': [{'fluid': 'esoterra_core:ethylene_dichloride', 'amount': 1000}]})
     # hydrogen chloride dissolves in water as hydrochloric acid
     recipe('vat_mixing/hydrochloric_acid', {
-        'type': 'mcremix:vat_mixing',
-        'ingredients': [{'fluid': 'mcremix:hydrogen_chloride', 'amount': 250},
+        'type': 'esoterra_core:vat_mixing',
+        'ingredients': [{'fluid': 'esoterra_core:hydrogen_chloride', 'amount': 250},
                         {'fluid': 'minecraft:water', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:hydrochloric_acid', 'amount': 500}]})
+        'results': [{'fluid': 'esoterra_core:hydrochloric_acid', 'amount': 500}]})
 
 
 def vat_mixer_lang():
     # the vat forms are called after their mixers, so they need no names of their own
     return {
-        'mcremix.goggles.vat.mixing': 'Mixing',
-        'mcremix.goggles.vat_mixer.still': 'Not turning',
-        'mcremix.goggles.vat_mixer.too_slow': 'Turning too slowly to stir',
-        'mcremix.goggles.vat_mixer.no_vat': 'Not fixed to a vat',
-        'mcremix.goggles.vat_mixer.other_material': 'Does not fit a vat of this material',
-        'mcremix.goggles.vat_mixer.idle': 'Nothing in the vat to mix',
-        'mcremix.goggles.vat_mixer.mixing': 'Mixing',
-        'mcremix.jei.vat_mixing': 'Vat Mixing',
-        'mcremix.jei.vat_mixing.time': '%ss a batch at %s RPM',
-        'mcremix.jei.vat_mixing.vat': 'Only in a vat, which holds gases: a basin lets them go',
-        'mcremix.jei.vat_mixing.mixer': 'A mixer used on a vat\'s side goes on as its vat form. Copper, iron, steel and aluminium mixers each stir vats of their own metal; Create\'s mixer works only over basins, and no mixer fits a brass vat',
-        'mcremix.jei.vat_mixing.batches': 'Each mixer stirs four batches at a time; a big vat wants several',
+        'esoterra_core.goggles.vat.mixing': 'Mixing',
+        'esoterra_core.goggles.vat_mixer.still': 'Not turning',
+        'esoterra_core.goggles.vat_mixer.too_slow': 'Turning too slowly to stir',
+        'esoterra_core.goggles.vat_mixer.no_vat': 'Not fixed to a vat',
+        'esoterra_core.goggles.vat_mixer.other_material': 'Does not fit a vat of this material',
+        'esoterra_core.goggles.vat_mixer.idle': 'Nothing in the vat to mix',
+        'esoterra_core.goggles.vat_mixer.mixing': 'Mixing',
+        'esoterra_core.jei.vat_mixing': 'Vat Mixing',
+        'esoterra_core.jei.vat_mixing.time': '%ss a batch at %s RPM',
+        'esoterra_core.jei.vat_mixing.vat': 'Only in a vat, which holds gases: a basin lets them go',
+        'esoterra_core.jei.vat_mixing.mixer': 'A mixer used on a vat\'s side goes on as its vat form. Copper, iron, steel and aluminium mixers each stir vats of their own metal; Create\'s mixer works only over basins, and no mixer fits a brass vat',
+        'esoterra_core.jei.vat_mixing.batches': 'Each mixer stirs four batches at a time; a big vat wants several',
     }
 
 
@@ -6471,8 +6471,8 @@ def spark_plug_elements(dz=0):
 
 
 def spark_plug_textures():
-    return {'shell': 'mcremix:block/spark_plug_shell', 'bakelite': 'mcremix:block/electrolyser_bakelite',
-            'terminals': 'mcremix:block/electrolyser_terminals', 'particle': 'mcremix:block/spark_plug_shell'}
+    return {'shell': 'esoterra_core:block/spark_plug_shell', 'bakelite': 'esoterra_core:block/electrolyser_bakelite',
+            'terminals': 'esoterra_core:block/electrolyser_terminals', 'particle': 'esoterra_core:block/spark_plug_shell'}
 
 
 def gen_spark_plug():
@@ -6487,29 +6487,29 @@ def gen_spark_plug():
                             'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [0.5, 0.5, 0.5]},
                             'fixed': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [0.8, 0.8, 0.8]}}})
     write_json(asset('blockstates', 'spark_plug.json'), {'variants': {
-        f'facing={facing}': dict({'model': 'mcremix:block/spark_plug'}, **rot) for facing, rot in DOWN_TURNS.items()}})
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'spark_plug.json'), loot_self('spark_plug'))
+        f'facing={facing}': dict({'model': 'esoterra_core:block/spark_plug'}, **rot) for facing, rot in DOWN_TURNS.items()}})
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'spark_plug.json'), loot_self('spark_plug'))
     # a copper core in a Bakelite insulator, in an iron shell
     recipe('spark_plug', {
         'type': 'minecraft:crafting_shaped', 'category': 'redstone', 'pattern': ['C', 'B', 'I'],
-        'key': {'C': {'tag': 'forge:ingots/copper'}, 'B': item('mcremix:bakelite'), 'I': {'tag': 'forge:ingots/iron'}},
-        'result': item('mcremix:spark_plug')})
+        'key': {'C': {'tag': 'forge:ingots/copper'}, 'B': item('esoterra_core:bakelite'), 'I': {'tag': 'forge:ingots/iron'}},
+        'result': item('esoterra_core:spark_plug')})
 
 
 def spark_plug_lang():
     return {
-        'block.mcremix.spark_plug': 'Spark Plug',
-        'block.mcremix.spark_plug.tooltip.summary': 'Screws into the _side of a Furnace or Steel Furnace_ and _lights it_ with a spark. It sparks only with about _1,000 V_ across it, so it wants a _transformer_ stepping the voltage up.',
-        'block.mcremix.spark_plug.tooltip.condition1': 'When placed',
-        'block.mcremix.spark_plug.tooltip.behaviour1': 'Goes on any side of a furnace _but its front_, low by the firebox. Its _+_ is the copper cap, its _-_ the lug on the iron shell.',
-        'block.mcremix.spark_plug.tooltip.condition2': 'When powered',
-        'block.mcremix.spark_plug.tooltip.behaviour2': 'Sparks the whole time _900 V_ or more are across it, lit furnace or not, drawing only about _10 mA_, and _lights the furnace_ as soon as there is fuel in it to catch. Put a _switch_ or _relay_ in its circuit to decide when. It _never wears out_.',
-        'mcremix.goggles.spark_plug.volts': '%s V across it',
-        'mcremix.goggles.spark_plug.sparking': 'Sparking, %s mA',
-        'mcremix.goggles.spark_plug.too_low': 'Not sparking: it wants %s V or more',
-        'mcremix.goggles.spark_plug.furnace.lit': 'Furnace lit',
-        'mcremix.goggles.spark_plug.furnace.out': 'Furnace out',
-        'mcremix.goggles.spark_plug.furnace.none': 'Not screwed into a furnace',
+        'block.esoterra_core.spark_plug': 'Spark Plug',
+        'block.esoterra_core.spark_plug.tooltip.summary': 'Screws into the _side of a Furnace or Steel Furnace_ and _lights it_ with a spark. It sparks only with about _1,000 V_ across it, so it wants a _transformer_ stepping the voltage up.',
+        'block.esoterra_core.spark_plug.tooltip.condition1': 'When placed',
+        'block.esoterra_core.spark_plug.tooltip.behaviour1': 'Goes on any side of a furnace _but its front_, low by the firebox. Its _+_ is the copper cap, its _-_ the lug on the iron shell.',
+        'block.esoterra_core.spark_plug.tooltip.condition2': 'When powered',
+        'block.esoterra_core.spark_plug.tooltip.behaviour2': 'Sparks the whole time _900 V_ or more are across it, lit furnace or not, drawing only about _10 mA_, and _lights the furnace_ as soon as there is fuel in it to catch. Put a _switch_ or _relay_ in its circuit to decide when. It _never wears out_.',
+        'esoterra_core.goggles.spark_plug.volts': '%s V across it',
+        'esoterra_core.goggles.spark_plug.sparking': 'Sparking, %s mA',
+        'esoterra_core.goggles.spark_plug.too_low': 'Not sparking: it wants %s V or more',
+        'esoterra_core.goggles.spark_plug.furnace.lit': 'Furnace lit',
+        'esoterra_core.goggles.spark_plug.furnace.out': 'Furnace out',
+        'esoterra_core.goggles.spark_plug.furnace.none': 'Not screwed into a furnace',
     }
 
 
@@ -6736,8 +6736,8 @@ def needle_model():
     N, V = '#needle', '#valve'
     thin = lambda tex: {d: face(tex) for d in ('south', 'east', 'west', 'up', 'down')}
     return {
-        'textures': {'needle': 'mcremix:block/pressurizer_needle', 'valve': 'mcremix:block/pressurizer_valve',
-                     'particle': 'mcremix:block/pressurizer_needle'},
+        'textures': {'needle': 'esoterra_core:block/pressurizer_needle', 'valve': 'esoterra_core:block/pressurizer_valve',
+                     'particle': 'esoterra_core:block/pressurizer_needle'},
         'elements': [box([7.5, 8, 16.05], [8.5, 10, 16.25], thin(N)),
                      box([7.75, 10, 16.05], [8.25, 12.25, 16.25], thin(N)),
                      box([7.3, 7.3, 16.05], [8.7, 8.7, 16.45], thin(V))]}
@@ -6762,13 +6762,13 @@ def pressurizer_models(name):
     """A Pressurizer's block models in one metal, drawn facing north (its dial) and turned by its blockstate: one with
     a vessel on it, and name_open for one from before 0.24.0 with no room for a vessel, whose top is a port that still
     takes pipes; its vessel's, and the nozzle its vessel puts out to a pipe."""
-    tex = lambda face_name: f'mcremix:block/{name}_{face_name}'
+    tex = lambda face_name: f'esoterra_core:block/{name}_{face_name}'
     body = {'front': tex('front'), 'back': tex('top'), 'axis': tex('axis'), 'top': tex('top'), 'port': tex('side'),
             'bottom': tex('bottom'), 'particle': tex('axis')}
     write_json(asset('models', 'block', name + '.json'), {'textures': body, 'elements': pressurizer_body_elements()})
     write_json(asset('models', 'block', name + '_open.json'),
                {'textures': body, 'elements': pressurizer_body_elements('#port')})
-    vessel = {'side': tex('vessel_side'), 'top': tex('vessel_top'), 'valve': 'mcremix:block/pressurizer_valve',
+    vessel = {'side': tex('vessel_side'), 'top': tex('vessel_top'), 'valve': 'esoterra_core:block/pressurizer_valve',
               'port': tex('side'), 'particle': tex('vessel_side')}
     write_json(asset('models', 'block', name + '_vessel.json'),
                {'textures': vessel, 'elements': vessel_elements('#side', '#top', '#valve')})
@@ -6791,12 +6791,12 @@ def vessel_multipart(model, when=None):
 
 def pressurizer_item_model(name):
     """The item shows the Pressurizer with its vessel on it, two blocks tall, shrunk to fit a slot."""
-    tex = lambda face_name: f'mcremix:block/{name}_{face_name}'
+    tex = lambda face_name: f'esoterra_core:block/{name}_{face_name}'
     write_json(asset('models', 'item', name + '.json'), {
         'parent': 'minecraft:block/block',
         'textures': {'front': tex('front'), 'back': tex('top'), 'axis': tex('axis'), 'top': tex('top'),
                      'bottom': tex('bottom'), 'vessel_side': tex('vessel_side'), 'vessel_top': tex('vessel_top'),
-                     'valve': 'mcremix:block/pressurizer_valve', 'particle': tex('axis')},
+                     'valve': 'esoterra_core:block/pressurizer_valve', 'particle': tex('axis')},
         'elements': pressurizer_body_elements() + vessel_elements('#vessel_side', '#vessel_top', '#valve', lift=16),
         'display': {
             'gui': {'rotation': [30, 225, 0], 'translation': [0, -3.2, 0], 'scale': [0.4, 0.4, 0.4]},
@@ -6824,27 +6824,27 @@ def gen_pressurizer():
     variants = {}
     for facing, turn in FACING_TURNS:
         for vessel in ('true', 'false'):
-            variant = {'model': 'mcremix:block/pressurizer' + ('' if vessel == 'true' else '_open')}
+            variant = {'model': 'esoterra_core:block/pressurizer' + ('' if vessel == 'true' else '_open')}
             if turn:
                 variant['y'] = turn
             variants[f'facing={facing},vessel={vessel}'] = variant
     write_json(asset('blockstates', 'pressurizer.json'), {'variants': variants})
     write_json(asset('blockstates', 'pressurizer_vessel.json'),
-               {'multipart': vessel_multipart('mcremix:block/pressurizer_vessel')})
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'pressurizer.json'), loot_self('pressurizer'))
+               {'multipart': vessel_multipart('esoterra_core:block/pressurizer_vessel')})
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'pressurizer.json'), loot_self('pressurizer'))
     # a steel tank to hold the pressure, a steel shaft to drive it, on a steel casing
     recipe('pressurizer', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': [' S ', 'PTP', ' C '],
-        'key': {'S': item('mcremix:steel_shaft'), 'P': {'tag': 'forge:plates/steel'},
-                'T': item('mcremix:steel_fluid_tank'), 'C': item('mcremix:steel_casing')},
-        'result': item('mcremix:pressurizer')})
+        'key': {'S': item('esoterra_core:steel_shaft'), 'P': {'tag': 'forge:plates/steel'},
+                'T': item('esoterra_core:steel_fluid_tank'), 'C': item('esoterra_core:steel_casing')},
+        'result': item('esoterra_core:pressurizer')})
     for name, feed, result, heat, speed, time in (
-            ('polyethylene_pellets', {'fluid': 'mcremix:ethylene', 'amount': 100}, item('mcremix:polyethylene_pellets'),
+            ('polyethylene_pellets', {'fluid': 'esoterra_core:ethylene', 'amount': 100}, item('esoterra_core:polyethylene_pellets'),
              'warm', 512, 60),
-            ('pvc_resin', {'fluid': 'mcremix:vinyl_chloride', 'amount': 100}, item('mcremix:pvc_resin'), 'cold', 256, 80),
+            ('pvc_resin', {'fluid': 'esoterra_core:vinyl_chloride', 'amount': 100}, item('esoterra_core:pvc_resin'), 'cold', 256, 80),
             ('pressurized_steam', {'fluidTag': 'minecraft:water', 'amount': 20},
-             {'fluid': 'mcremix:pressurized_steam', 'amount': 20}, 'hot', 128, 1)):
-        recipe(f'pressurizing/{name}', {'type': 'mcremix:pressurizing', 'heat': heat, 'min_speed': speed,
+             {'fluid': 'esoterra_core:pressurized_steam', 'amount': 20}, 'hot', 128, 1)):
+        recipe(f'pressurizing/{name}', {'type': 'esoterra_core:pressurizing', 'heat': heat, 'min_speed': speed,
                                         'processingTime': time, 'ingredients': [feed], 'results': [result]})
 
 
@@ -6870,7 +6870,7 @@ def gen_titanium_pressurizer():
     for facing, turn in FACING_TURNS:
         for vessel in ('true', 'false'):
             for patina, prefix in tint_patinas():
-                variant = {'model': f'mcremix:block/{prefix}titanium_pressurizer' + ('' if vessel == 'true' else '_open')}
+                variant = {'model': f'esoterra_core:block/{prefix}titanium_pressurizer' + ('' if vessel == 'true' else '_open')}
                 if turn:
                     variant['y'] = turn
                 variants[f'facing={facing},patina={patina},vessel={vessel}'] = variant
@@ -6880,55 +6880,55 @@ def gen_titanium_pressurizer():
         patinas.setdefault(prefix, []).append(patina)
     write_json(asset('blockstates', 'titanium_pressurizer_vessel.json'), {'multipart': [
         part for prefix, names in patinas.items()
-        for part in vessel_multipart(f'mcremix:block/{prefix}titanium_pressurizer_vessel', {'patina': '|'.join(names)})]})
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'titanium_pressurizer.json'), loot_self('titanium_pressurizer'))
+        for part in vessel_multipart(f'esoterra_core:block/{prefix}titanium_pressurizer_vessel', {'patina': '|'.join(names)})]})
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'titanium_pressurizer.json'), loot_self('titanium_pressurizer'))
     recipe('titanium_pressurizer', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': [' S ', 'PTP', ' C '],
-        'key': {'S': item('mcremix:titanium_shaft'), 'P': {'tag': 'forge:plates/titanium'},
-                'T': item('mcremix:steel_fluid_tank'), 'C': item('mcremix:titanium_casing')},
-        'result': item('mcremix:titanium_pressurizer')})
+        'key': {'S': item('esoterra_core:titanium_shaft'), 'P': {'tag': 'forge:plates/titanium'},
+                'T': item('esoterra_core:steel_fluid_tank'), 'C': item('esoterra_core:titanium_casing')},
+        'result': item('esoterra_core:titanium_pressurizer')})
 
 
 def pressurizer_lang():
     return {
-        'block.mcremix.pressurizer': 'Pressurizer',
-        'block.mcremix.pressurizer.tooltip.summary': 'Squeezes the fluid piped into it, its _shaft_ working a pump into the _pressure vessel_ on top. _Speed is pressure_: each job needs a _least speed_, and faster than that is quicker. It needs _room above_ for its vessel.',
-        'block.mcremix.pressurizer.tooltip.condition1': 'What it squeezes',
-        'block.mcremix.pressurizer.tooltip.behaviour1': '_Ethylene_ into _polyethylene pellets_ at _512 RPM_, with _heat_ under it. _Vinyl chloride_ into _PVC resin_ at _256 RPM_, heated or not. _Water_ into _pressurised steam_ at _128 RPM_, over a _Hot_ fire.',
-        'block.mcremix.pressurizer.tooltip.condition2': 'Pressurised steam',
-        'block.mcremix.pressurizer.tooltip.behaviour2': 'It is all a _steel boiler_ runs on: every _10 mB a tick_ piped in is a boiler level. It makes _20 mB a tick at 128 RPM_, twice that at 256 and _80 at 512_.',
-        'block.mcremix.pressurizer.tooltip.condition3': 'Pipes and funnels',
-        'block.mcremix.pressurizer.tooltip.behaviour3': 'Fluid goes in at any of the _four sides_ of its _vessel_, which reaches out to meet each pipe, and what it makes is drawn off the same sides: fluid by _pumps_, items by _funnels_ or an _empty hand_. Its _shaft_ goes in at _either side_ of the lower block, left or right of the dial.',
-        'block.mcremix.pressurizer.tooltip.condition4': 'The dial',
-        'block.mcremix.pressurizer.tooltip.behaviour4': 'Reads the _pressure_, which is how fast it turns: from nothing to the _top speed_ of its metal, each mark a quarter of it. Past top speed the needle is in the _red_; turned the other way it drops _below zero_, into the _blue_, as it pulls a vacuum.',
-        'block.mcremix.pressurizer_vessel': 'Pressurizer Vessel',
-        'block.mcremix.titanium_pressurizer_vessel': 'Titanium Pressurizer Vessel',
-        'block.mcremix.titanium_pressurizer': 'Titanium Pressurizer',
-        'block.mcremix.titanium_pressurizer.tooltip.summary': 'The Pressurizer in _titanium_: it takes up to _2048 RPM_ where the steel one stops at _512_, so it squeezes up to _four times as fast_. Like all titanium it _heats as it turns_ and _burns_ if nothing cools it: past about _128 RPM_ give it a _Water Cooler_.',
-        'block.mcremix.titanium_pressurizer.tooltip.condition1': 'What it squeezes',
-        'block.mcremix.titanium_pressurizer.tooltip.behaviour1': 'The same as the steel one: _ethylene_ into _polyethylene pellets_ at _512 RPM_ over _heat_, _vinyl chloride_ into _PVC resin_ at _256 RPM_, _water_ into _pressurised steam_ at _128 RPM_ over a _Hot_ fire. Twice as fast is twice as quick, and steam comes at up to _320 mB a tick_ at 2048.',
-        'block.mcremix.titanium_pressurizer.tooltip.condition2': 'Temper colours',
-        'block.mcremix.titanium_pressurizer.tooltip.behaviour2': 'Heat turns it _gold_, _purple_ and _blue_ for good; _hydrochloric acid_ strips it back.',
-        'mcremix.jei.pressurizing': 'Pressurizing',
-        'mcremix.jei.pressurizing.heated': '%s RPM \u00b7 %s \u00b7 %s',
-        'mcremix.jei.pressurizing.unheated': '%s RPM \u00b7 %s',
-        'mcremix.jei.pressurizing.seconds': '%ss',
-        'mcremix.jei.pressurizing.rate': '%s mB a tick',
-        'mcremix.jei.pressurizing.speed': 'Its least speed, %s RPM: nothing happens slower, and twice as fast is twice as quick',
-        'mcremix.jei.pressurizing.heat': 'The heat under the Pressurizer, at least; any hotter works the same',
-        'mcremix.goggles.pressurizer.idle': 'Idle: pipe in what to squeeze',
-        'mcremix.goggles.pressurizer.working': 'Squeezing',
-        'mcremix.goggles.pressurizer.too_slow': 'Too slow: this needs %s RPM',
-        'mcremix.goggles.pressurizer.too_cold': 'Too cold: this needs %s heat under it',
-        'mcremix.goggles.pressurizer.waiting': 'Waiting for a full batch',
-        'mcremix.goggles.pressurizer.full': 'Full: draw off what it made',
-        'mcremix.goggles.pressurizer.feed': 'Holding %s, %s mB',
-        'mcremix.goggles.pressurizer.output': 'Made %s, %s mB',
-        'mcremix.goggles.pressurizer.made': 'Made %s %s',
-        'mcremix.boiler.steam': 'Steam',
+        'block.esoterra_core.pressurizer': 'Pressurizer',
+        'block.esoterra_core.pressurizer.tooltip.summary': 'Squeezes the fluid piped into it, its _shaft_ working a pump into the _pressure vessel_ on top. _Speed is pressure_: each job needs a _least speed_, and faster than that is quicker. It needs _room above_ for its vessel.',
+        'block.esoterra_core.pressurizer.tooltip.condition1': 'What it squeezes',
+        'block.esoterra_core.pressurizer.tooltip.behaviour1': '_Ethylene_ into _polyethylene pellets_ at _512 RPM_, with _heat_ under it. _Vinyl chloride_ into _PVC resin_ at _256 RPM_, heated or not. _Water_ into _pressurised steam_ at _128 RPM_, over a _Hot_ fire.',
+        'block.esoterra_core.pressurizer.tooltip.condition2': 'Pressurised steam',
+        'block.esoterra_core.pressurizer.tooltip.behaviour2': 'It is all a _steel boiler_ runs on: every _10 mB a tick_ piped in is a boiler level. It makes _20 mB a tick at 128 RPM_, twice that at 256 and _80 at 512_.',
+        'block.esoterra_core.pressurizer.tooltip.condition3': 'Pipes and funnels',
+        'block.esoterra_core.pressurizer.tooltip.behaviour3': 'Fluid goes in at any of the _four sides_ of its _vessel_, which reaches out to meet each pipe, and what it makes is drawn off the same sides: fluid by _pumps_, items by _funnels_ or an _empty hand_. Its _shaft_ goes in at _either side_ of the lower block, left or right of the dial.',
+        'block.esoterra_core.pressurizer.tooltip.condition4': 'The dial',
+        'block.esoterra_core.pressurizer.tooltip.behaviour4': 'Reads the _pressure_, which is how fast it turns: from nothing to the _top speed_ of its metal, each mark a quarter of it. Past top speed the needle is in the _red_; turned the other way it drops _below zero_, into the _blue_, as it pulls a vacuum.',
+        'block.esoterra_core.pressurizer_vessel': 'Pressurizer Vessel',
+        'block.esoterra_core.titanium_pressurizer_vessel': 'Titanium Pressurizer Vessel',
+        'block.esoterra_core.titanium_pressurizer': 'Titanium Pressurizer',
+        'block.esoterra_core.titanium_pressurizer.tooltip.summary': 'The Pressurizer in _titanium_: it takes up to _2048 RPM_ where the steel one stops at _512_, so it squeezes up to _four times as fast_. Like all titanium it _heats as it turns_ and _burns_ if nothing cools it: past about _128 RPM_ give it a _Water Cooler_.',
+        'block.esoterra_core.titanium_pressurizer.tooltip.condition1': 'What it squeezes',
+        'block.esoterra_core.titanium_pressurizer.tooltip.behaviour1': 'The same as the steel one: _ethylene_ into _polyethylene pellets_ at _512 RPM_ over _heat_, _vinyl chloride_ into _PVC resin_ at _256 RPM_, _water_ into _pressurised steam_ at _128 RPM_ over a _Hot_ fire. Twice as fast is twice as quick, and steam comes at up to _320 mB a tick_ at 2048.',
+        'block.esoterra_core.titanium_pressurizer.tooltip.condition2': 'Temper colours',
+        'block.esoterra_core.titanium_pressurizer.tooltip.behaviour2': 'Heat turns it _gold_, _purple_ and _blue_ for good; _hydrochloric acid_ strips it back.',
+        'esoterra_core.jei.pressurizing': 'Pressurizing',
+        'esoterra_core.jei.pressurizing.heated': '%s RPM \u00b7 %s \u00b7 %s',
+        'esoterra_core.jei.pressurizing.unheated': '%s RPM \u00b7 %s',
+        'esoterra_core.jei.pressurizing.seconds': '%ss',
+        'esoterra_core.jei.pressurizing.rate': '%s mB a tick',
+        'esoterra_core.jei.pressurizing.speed': 'Its least speed, %s RPM: nothing happens slower, and twice as fast is twice as quick',
+        'esoterra_core.jei.pressurizing.heat': 'The heat under the Pressurizer, at least; any hotter works the same',
+        'esoterra_core.goggles.pressurizer.idle': 'Idle: pipe in what to squeeze',
+        'esoterra_core.goggles.pressurizer.working': 'Squeezing',
+        'esoterra_core.goggles.pressurizer.too_slow': 'Too slow: this needs %s RPM',
+        'esoterra_core.goggles.pressurizer.too_cold': 'Too cold: this needs %s heat under it',
+        'esoterra_core.goggles.pressurizer.waiting': 'Waiting for a full batch',
+        'esoterra_core.goggles.pressurizer.full': 'Full: draw off what it made',
+        'esoterra_core.goggles.pressurizer.feed': 'Holding %s, %s mB',
+        'esoterra_core.goggles.pressurizer.output': 'Made %s, %s mB',
+        'esoterra_core.goggles.pressurizer.made': 'Made %s %s',
+        'esoterra_core.boiler.steam': 'Steam',
         # padded as Create pads Water, so its bar lines up with Size's
-        'mcremix.boiler.steam_dots': '... ',
-        'mcremix.boiler.steam_input_rate': 'Pressurised steam input rate',
+        'esoterra_core.boiler.steam_dots': '... ',
+        'esoterra_core.boiler.steam_input_rate': 'Pressurised steam input rate',
     }
 
 
@@ -7043,8 +7043,8 @@ def water_cooler_model():
         {'up': {'uv': [1, 1, 15, 15], 'texture': t}},
         **{side: {'uv': [1, 4, 15, 12], 'texture': j} for side in ('north', 'south', 'east', 'west')}))
     return {'parent': 'minecraft:block/block',
-            'textures': {'base': 'mcremix:block/water_cooler_base', 'top': 'mcremix:block/water_cooler_top',
-                         'side': 'mcremix:block/water_cooler_side', 'particle': 'mcremix:block/water_cooler_side'},
+            'textures': {'base': 'esoterra_core:block/water_cooler_base', 'top': 'esoterra_core:block/water_cooler_top',
+                         'side': 'esoterra_core:block/water_cooler_side', 'particle': 'esoterra_core:block/water_cooler_side'},
             'elements': [base, jacket]}
 
 
@@ -7154,9 +7154,9 @@ def radiator_model():
         elements.append(box([x, 2, z], [x + 2, 14, z + 2],
                             {side: {'uv': [0, 2, 2, 14], 'texture': t} for side in ('north', 'south', 'east', 'west')}))
     return {'parent': 'minecraft:block/block',
-            'textures': {'header': 'mcremix:block/radiator_header', 'panel': 'mcremix:block/radiator_panel',
-                         'fin': 'mcremix:block/radiator_fin', 'tube': 'mcremix:block/radiator_tube',
-                         'particle': 'mcremix:block/radiator_header'},
+            'textures': {'header': 'esoterra_core:block/radiator_header', 'panel': 'esoterra_core:block/radiator_panel',
+                         'fin': 'esoterra_core:block/radiator_fin', 'tube': 'esoterra_core:block/radiator_tube',
+                         'particle': 'esoterra_core:block/radiator_header'},
             'elements': elements}
 
 
@@ -7169,22 +7169,22 @@ def gen_cooling():
         save_png(water_cooler_side_texture(1274, stage), asset('textures', 'block', f'water_cooler_side{sfx}.png'))
         if sfx:
             write_json(asset('models', 'block', f'water_cooler{sfx}.json'), {
-                'parent': 'mcremix:block/water_cooler',
-                'textures': {'top': f'mcremix:block/water_cooler_top{sfx}', 'side': f'mcremix:block/water_cooler_side{sfx}',
-                             'particle': f'mcremix:block/water_cooler_side{sfx}'}})
+                'parent': 'esoterra_core:block/water_cooler',
+                'textures': {'top': f'esoterra_core:block/water_cooler_top{sfx}', 'side': f'esoterra_core:block/water_cooler_side{sfx}',
+                             'particle': f'esoterra_core:block/water_cooler_side{sfx}'}})
     save_png(water_cooler_base_texture(1275), asset('textures', 'block', 'water_cooler_base.png'))
     write_json(asset('models', 'block', 'water_cooler.json'), water_cooler_model())
-    write_json(asset('models', 'item', 'water_cooler.json'), {'parent': 'mcremix:block/water_cooler'})
+    write_json(asset('models', 'item', 'water_cooler.json'), {'parent': 'esoterra_core:block/water_cooler'})
     write_json(asset('blockstates', 'water_cooler.json'), {'variants': {
-        f'facing={facing},patina={patina}': dict({'model': f'mcremix:block/water_cooler{look_suffix(stage)}'}, **rot)
+        f'facing={facing},patina={patina}': dict({'model': f'esoterra_core:block/water_cooler{look_suffix(stage)}'}, **rot)
         for facing, rot in DOWN_TURNS.items() for patina, stage in PATINAS.items()}})
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'water_cooler.json'), loot_self('water_cooler'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'water_cooler.json'), loot_self('water_cooler'))
     # a heat sink with a copper jacket and two pipe fittings on it
     recipe('water_cooler', {
         'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-        'ingredients': [item('mcremix:heat_sink'), item('create:fluid_pipe'), item('create:fluid_pipe'),
+        'ingredients': [item('esoterra_core:heat_sink'), item('create:fluid_pipe'), item('create:fluid_pipe'),
                         {'tag': 'forge:plates/copper'}, {'tag': 'forge:plates/copper'}],
-        'result': item('mcremix:water_cooler')})
+        'result': item('esoterra_core:water_cooler')})
 
     save_png(radiator_header_texture(1271), asset('textures', 'block', 'radiator_header.png'))
     for stage in COPPER_STAGES:
@@ -7193,103 +7193,103 @@ def gen_cooling():
         save_png(radiator_tube_texture(1272, stage), asset('textures', 'block', f'radiator_tube{sfx}.png'))
         if sfx:
             write_json(asset('models', 'block', f'radiator{sfx}.json'), {
-                'parent': 'mcremix:block/radiator',
-                'textures': {'panel': f'mcremix:block/radiator_panel{sfx}', 'tube': f'mcremix:block/radiator_tube{sfx}'}})
+                'parent': 'esoterra_core:block/radiator',
+                'textures': {'panel': f'esoterra_core:block/radiator_panel{sfx}', 'tube': f'esoterra_core:block/radiator_tube{sfx}'}})
     save_png(radiator_fin_texture(1276), asset('textures', 'block', 'radiator_fin.png'))
     write_json(asset('models', 'block', 'radiator.json'), radiator_model())
-    write_json(asset('models', 'item', 'radiator.json'), {'parent': 'mcremix:block/radiator'})
+    write_json(asset('models', 'item', 'radiator.json'), {'parent': 'esoterra_core:block/radiator'})
     turns = {'y': {}, 'z': {'x': 90}, 'x': {'x': 90, 'y': 90}}
     write_json(asset('blockstates', 'radiator.json'), {'variants': {
-        f'axis={axis},patina={patina}': dict({'model': f'mcremix:block/radiator{look_suffix(stage)}'}, **rot)
+        f'axis={axis},patina={patina}': dict({'model': f'esoterra_core:block/radiator{look_suffix(stage)}'}, **rot)
         for axis, rot in turns.items() for patina, stage in PATINAS.items()}})
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'radiator.json'), loot_self('radiator'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'radiator.json'), loot_self('radiator'))
     # thin fins on tubes: three pipes between two columns of sheets make two
     recipe('radiator', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['SPS', 'SPS', 'SPS'],
         'key': {'S': {'tag': 'forge:plates/aluminium'}, 'P': item('create:fluid_pipe')},
-        'result': item('mcremix:radiator', 2)})
+        'result': item('esoterra_core:radiator', 2)})
     # a fan's air blows on through a radiator, so one fan under a panel cools the whole column above it
-    write_json(data('create', 'tags', 'blocks', 'fan_transparent.json'), tag(['mcremix:radiator']))
+    write_json(data('create', 'tags', 'blocks', 'fan_transparent.json'), tag(['esoterra_core:radiator']))
     # ethylene dichloride boiled with caustic soda: the soda takes its chlorine as salt, leaving ethylene glycol, and
     # the salt water goes back to be electrolysed
     recipe('mixing/ethylene_glycol', {
         'type': 'create:mixing', 'heatRequirement': 'heated',
-        'ingredients': [{'fluid': 'mcremix:ethylene_dichloride', 'amount': 250},
-                        {'fluid': 'mcremix:caustic_soda', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:ethylene_glycol', 'amount': 250},
-                    {'fluid': 'mcremix:salt_water', 'amount': 250}]})
+        'ingredients': [{'fluid': 'esoterra_core:ethylene_dichloride', 'amount': 250},
+                        {'fluid': 'esoterra_core:caustic_soda', 'amount': 250}],
+        'results': [{'fluid': 'esoterra_core:ethylene_glycol', 'amount': 250},
+                    {'fluid': 'esoterra_core:salt_water', 'amount': 250}]})
     # coolant is glycol and water, half and half
     recipe('mixing/coolant', {
         'type': 'create:mixing',
-        'ingredients': [{'fluid': 'mcremix:ethylene_glycol', 'amount': 250},
+        'ingredients': [{'fluid': 'esoterra_core:ethylene_glycol', 'amount': 250},
                         {'fluid': 'minecraft:water', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:coolant', 'amount': 500}]})
+        'results': [{'fluid': 'esoterra_core:coolant', 'amount': 500}]})
 
 
 def cooling_lang():
     return {
-        'block.mcremix.water_cooler': 'Water Cooler',
-        'block.mcremix.water_cooler.tooltip.summary': (
+        'block.esoterra_core.water_cooler': 'Water Cooler',
+        'block.esoterra_core.water_cooler.tooltip.summary': (
             'A heat sink with a _water jacket_. Bolted onto a _Power Grid_ device or an _aluminium_ or _titanium '
             'support_, it draws the heat into _water_ piped through it, faster than any heat sink, and gives it '
             'back as _warm water_. _Cold water_ cools twice as fast, and _coolant_ three times as fast, coming out '
             '_hot_.'),
-        'block.mcremix.water_cooler.tooltip.condition1': 'When placed',
-        'block.mcremix.water_cooler.tooltip.behaviour1': (
+        'block.esoterra_core.water_cooler.tooltip.condition1': 'When placed',
+        'block.esoterra_core.water_cooler.tooltip.behaviour1': (
             'Its base goes against the block you place it on. Pipe water or coolant in on any other face, and pipe '
             'what comes out away, or it stops when it is full.'),
-        'block.mcremix.radiator': 'Radiator',
-        'block.mcremix.radiator.tooltip.summary': (
+        'block.esoterra_core.radiator': 'Radiator',
+        'block.esoterra_core.radiator.tooltip.summary': (
             'Thin aluminium fins on copper tubes. It chills any _water_ into _cold water_, and _hot coolant_ back into '
             '_coolant_: slowly on its own, _much faster_ with an encased fan blowing through it. Cold water and '
             'coolant pass straight through.'),
-        'block.mcremix.radiator.tooltip.condition1': 'When placed',
-        'block.mcremix.radiator.tooltip.behaviour1': (
+        'block.esoterra_core.radiator.tooltip.condition1': 'When placed',
+        'block.esoterra_core.radiator.tooltip.behaviour1': (
             'It faces you, or the radiator you place it against. Radiators _side by side_ facing the same way _join_ '
             'into one panel that shares what it holds, with pipes on its front or back anywhere. Every block chills its '
             'share, so a bigger panel chills more, and a _fan under each column_ blowing up cools the whole column.'),
-        'mcremix.goggles.water_cooler.device': 'Cooling something at %s °C',
-        'mcremix.goggles.water_cooler.cooling': 'Cooling',
-        'mcremix.goggles.water_cooler.idle': 'Nothing warm to cool',
-        'mcremix.goggles.water_cooler.loose': 'Not bolted to anything that heats up',
-        'mcremix.goggles.water_cooler.dry': 'Nothing to cool with',
-        'mcremix.goggles.water_cooler.full': 'What it gives back has nowhere to go',
-        'mcremix.goggles.radiator.chilling': 'Chilling %s mB a second',
-        'mcremix.goggles.radiator.passing': 'Already cold: passing straight through',
-        'mcremix.goggles.radiator.idle': 'Nothing to chill',
-        'mcremix.goggles.radiator.full': 'Full: what it gives out has nowhere to go',
-        'mcremix.goggles.radiator.panel': '%s panel of %s blocks',
-        'mcremix.goggles.radiator.fans': 'Fans blowing through it: %sx as fast',
-        'mcremix.goggles.radiator.fanned_blocks': 'Fans blowing through %s of its %s blocks',
-        'mcremix.goggles.radiator.still': 'Still air: a fan blowing through it chills much faster',
-        'mcremix.goggles.coolant': '%s: %s / %s mB',
-        'mcremix.jei.info.water_cooler': (
+        'esoterra_core.goggles.water_cooler.device': 'Cooling something at %s °C',
+        'esoterra_core.goggles.water_cooler.cooling': 'Cooling',
+        'esoterra_core.goggles.water_cooler.idle': 'Nothing warm to cool',
+        'esoterra_core.goggles.water_cooler.loose': 'Not bolted to anything that heats up',
+        'esoterra_core.goggles.water_cooler.dry': 'Nothing to cool with',
+        'esoterra_core.goggles.water_cooler.full': 'What it gives back has nowhere to go',
+        'esoterra_core.goggles.radiator.chilling': 'Chilling %s mB a second',
+        'esoterra_core.goggles.radiator.passing': 'Already cold: passing straight through',
+        'esoterra_core.goggles.radiator.idle': 'Nothing to chill',
+        'esoterra_core.goggles.radiator.full': 'Full: what it gives out has nowhere to go',
+        'esoterra_core.goggles.radiator.panel': '%s panel of %s blocks',
+        'esoterra_core.goggles.radiator.fans': 'Fans blowing through it: %sx as fast',
+        'esoterra_core.goggles.radiator.fanned_blocks': 'Fans blowing through %s of its %s blocks',
+        'esoterra_core.goggles.radiator.still': 'Still air: a fan blowing through it chills much faster',
+        'esoterra_core.goggles.coolant': '%s: %s / %s mB',
+        'esoterra_core.jei.info.water_cooler': (
             'Bolt it onto a Power Grid device or an aluminium or titanium support and pipe water, cold water or coolant '
             'through it. It takes heat in step with how far above the air that is: on water 15 W for each degree, on '
             'cold water twice that, on coolant three times. Water comes out warm, coolant hot.'),
-        'mcremix.jei.info.radiator': (
+        'esoterra_core.jei.info.radiator': (
             'Chills any water into cold water, and hot coolant back into coolant: half a millibucket a tick for each '
             'block in still air, and much faster with a fan blowing through it. Radiators side by side join into a '
             'panel. Cold water and coolant pass straight through.'),
-        'mcremix.jei.info.warm_water': (
+        'esoterra_core.jei.info.warm_water': (
             'What a Water Cooler gives back for water. A Radiator chills it into cold water. Poured out, it is only '
             'water.'),
-        'mcremix.jei.info.cold_water': (
+        'esoterra_core.jei.info.cold_water': (
             'Taken by bucket, pump or hose pulley in any snowy biome or wherever else it snows, or chilled by a '
             'Radiator. In a Water Cooler it '
             'takes heat twice as fast as water. Poured out, it is only water.'),
-        'mcremix.jei.info.coolant': (
+        'esoterra_core.jei.info.coolant': (
             'Glycol and water. In a Water Cooler it takes heat three times as fast as water and comes out as hot '
             'coolant, which a Radiator cools back. It never wears out, so keep it going round a loop of coolers and '
             'radiators.'),
-        'mcremix.jei.info.hot_coolant': (
+        'esoterra_core.jei.info.hot_coolant': (
             'What a Water Cooler gives back for coolant. A Radiator cools it back into coolant. Poured out, it is only '
             'coolant.'),
     }
 
 
 def clean():
-    """Everything under assets/mcremix, data/ and the colours' files in Create's and vanilla's assets is generated;
+    """Everything under assets/esoterra_core, data/ and the colours' files in Create's and vanilla's assets is generated;
     start from nothing so renamed files do not linger (mauve's and rose's did, 0.58.0)."""
     import shutil
     for d in (ASSETS, DATA, os.path.join(RES, 'assets', 'create'), os.path.join(RES, 'assets', 'minecraft')):
@@ -7310,7 +7310,7 @@ def encasing_looks():
 
 
 def encased_blocks():
-    return [f'mcremix:{look}_encased_{kind}' for look in encasing_looks() for kind in ENCASED_KINDS]
+    return [f'esoterra_core:{look}_encased_{kind}' for look in encasing_looks() for kind in ENCASED_KINDS]
 
 
 def encasing_textures(casing):
@@ -7324,10 +7324,10 @@ def encasing_textures(casing):
                 'inside': 'minecraft:block/stripped_' + ('spruce' if casing == 'andesite' else 'dark_oak') + '_log_top',
                 'side': f'create:block/{casing}_encased_cogwheel_side'}
     own = {'copper': 'create:block/copper_casing'}
-    return {'casing': own.get(casing, f'mcremix:block/{casing}_casing'),
-            'opening': f'mcremix:block/{casing}_encased_opening' if casing in own else f'mcremix:block/{casing}_gearbox',
+    return {'casing': own.get(casing, f'esoterra_core:block/{casing}_casing'),
+            'opening': f'esoterra_core:block/{casing}_encased_opening' if casing in own else f'esoterra_core:block/{casing}_gearbox',
             'inside': 'minecraft:block/stripped_spruce_log_top',
-            'side': f'mcremix:block/{casing}_encased_cogwheel_side'}
+            'side': f'esoterra_core:block/{casing}_encased_cogwheel_side'}
 
 
 def encasing_base(casing):
@@ -7380,7 +7380,7 @@ def gen_encased_parts():
     for casing in encasing_looks():
         t = encasing_textures(casing)
         create_own = casing in ('andesite', 'brass')
-        shaft_model = f'create:block/encased_shaft/block_{casing}' if create_own else f'mcremix:block/{casing}_encased_shaft'
+        shaft_model = f'create:block/encased_shaft/block_{casing}' if create_own else f'esoterra_core:block/{casing}_encased_shaft'
         if not create_own:
             write_json(asset('models', 'block', f'{casing}_encased_shaft.json'), {
                 'parent': 'create:block/encased_shaft/block',
@@ -7394,7 +7394,7 @@ def gen_encased_parts():
             for top in ('false', 'true'):
                 for bottom in ('false', 'true'):
                     suffix = ('_top' if top == 'true' else '') + ('_bottom' if bottom == 'true' else '')
-                    model = (f'create:block/{name}{suffix}' if create_own else f'mcremix:block/{name}{suffix}')
+                    model = (f'create:block/{name}{suffix}' if create_own else f'esoterra_core:block/{name}{suffix}')
                     if not create_own:
                         write_json(asset('models', 'block', f'{name}{suffix}.json'), {
                             'parent': f'create:block/encased_{kind}/block{suffix}',
@@ -7408,7 +7408,7 @@ def gen_encased_parts():
 
 def encased_lang():
     kinds = {'shaft': 'Encased Shaft', 'cogwheel': 'Encased Cogwheel', 'large_cogwheel': 'Encased Large Cogwheel'}
-    return {f'block.mcremix.{look}_encased_{kind}': f'{tinted_title(look)} {kinds[kind]}'
+    return {f'block.esoterra_core.{look}_encased_{kind}': f'{tinted_title(look)} {kinds[kind]}'
             for look in encasing_looks() for kind in ENCASED_KINDS}
 
 
@@ -7500,9 +7500,9 @@ def recoloured(name, shades, brass=False, regions=None, stone=False):
 
 def machine_textures(look):
     """Where a tier's machine models find each of their textures (MACHINE_MODELS)."""
-    own = {'casing': f'mcremix:block/{look}_casing', 'gearbox': f'mcremix:block/{look}_gearbox',
-           'chain_drive': f'mcremix:block/{look}_chain_drive'}
-    return lambda name: own.get(name, f'mcremix:block/machine/{look}/{name}')
+    own = {'casing': f'esoterra_core:block/{look}_casing', 'gearbox': f'esoterra_core:block/{look}_gearbox',
+           'chain_drive': f'esoterra_core:block/{look}_chain_drive'}
+    return lambda name: own.get(name, f'esoterra_core:block/machine/{look}/{name}')
 
 
 def gen_machine_tiers():
@@ -7541,21 +7541,21 @@ def gen_machine_tiers():
             for key, (model, x, y) in machine_states(kind).items():
                 turn = dict(({'x': x} if x else {}), **({'y': y} if y else {}))
                 if tier == 'aluminium':
-                    variants[key] = dict({'model': f'mcremix:block/{tier}_{kind}/{model}'}, **turn)
+                    variants[key] = dict({'model': f'esoterra_core:block/{tier}_{kind}/{model}'}, **turn)
                     continue
                 for patina, stage in PATINAS.items():
                     look = stage_prefix(tier, stage) + tier
                     variants[(key + ',' if key else '') + f'patina={patina}'] = dict(
-                        {'model': f'mcremix:block/{look}_{kind}/{model}'}, **turn)
+                        {'model': f'esoterra_core:block/{look}_{kind}/{model}'}, **turn)
             write_json(asset('blockstates', f'{tier}_{kind}.json'), {'variants': variants})
             pattern, keys, count = MACHINE_RECIPES[kind]
             recipe(f'{tier}_{kind}', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': pattern,
                                       'key': dict(keys, C=item(TIER_CASINGS[tier])),
-                                      'result': item(f'mcremix:{tier}_{kind}', count)})
+                                      'result': item(f'esoterra_core:{tier}_{kind}', count)})
 
 
 def machine_lang():
-    return {f'block.mcremix.{tier}_{kind}': title_case(f'{tier}_{kind}') for kind in TIERED_MACHINES
+    return {f'block.esoterra_core.{tier}_{kind}': title_case(f'{tier}_{kind}') for kind in TIERED_MACHINES
             for tier in MACHINE_TIERS}
 
 
@@ -7598,7 +7598,7 @@ MOVER_FRICTION_POINTS = ('mechanical_bearing', 'mechanical_piston', 'sticky_mech
 
 def movers(*blocks):
     """Every wood's movers of these kinds (all of them when none are named), as block ids."""
-    return [f'mcremix:{wood}_{block}' for block in CREATE_MOVERS['blockstates'] if not blocks or block in blocks
+    return [f'esoterra_core:{wood}_{block}' for block in CREATE_MOVERS['blockstates'] if not blocks or block in blocks
             for wood in WOODS]
 
 
@@ -7618,9 +7618,9 @@ def mover_texture(name, wood):
 
 def mover_textures(wood):
     """What stands in for each of Create's textures in a wood's movers."""
-    own = {f'create:block/{name}': f'mcremix:block/machine/{wood}/{name}' for name in MOVER_TEXTURES}
-    own.update({'create:block/axis': f'mcremix:block/{wood}_axis',
-                'create:block/axis_top': f'mcremix:block/{wood}_axis_top',
+    own = {f'create:block/{name}': f'esoterra_core:block/machine/{wood}/{name}' for name in MOVER_TEXTURES}
+    own.update({'create:block/axis': f'esoterra_core:block/{wood}_axis',
+                'create:block/axis_top': f'esoterra_core:block/{wood}_axis_top',
                 'block/piston_side': f'minecraft:block/{wood}_planks',
                 'block/piston_top': f'minecraft:block/{wood}_planks'})
     return lambda texture: own.get(texture, texture)
@@ -7653,14 +7653,14 @@ def gen_wooden_movers():
         for block, variants in CREATE_MOVERS['blockstates'].items():
             name = f'{wood}_{block}'
             write_json(asset('blockstates', name + '.json'), {'variants': {
-                key: dict(v, model=f'mcremix:block/{wood}_{own(v["model"])}') for key, v in variants.items()}})
+                key: dict(v, model=f'esoterra_core:block/{wood}_{own(v["model"])}') for key, v in variants.items()}})
             loot = loot_self(name)
             if block == 'mechanical_piston_head':
-                loot['pools'][0]['entries'][0]['name'] = f'mcremix:{wood}_piston_extension_pole'
-            write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot)
+                loot['pools'][0]['entries'][0]['name'] = f'esoterra_core:{wood}_piston_extension_pole'
+            write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot)
         for block, model in CREATE_MOVERS['items'].items():
             write_json(asset('models', 'item', f'{wood}_{block}.json'), dict(
-                {'parent': f'mcremix:block/{wood}_{own(model["parent"])}'},
+                {'parent': f'esoterra_core:block/{wood}_{own(model["parent"])}'},
                 **({'textures': {var: texture(t) for var, t in model['textures'].items()}} if 'textures' in model
                    else {})))
         mover_recipes(wood)
@@ -7675,23 +7675,23 @@ def mover_recipes(wood):
 
     def shaped(block, pattern, keys, count=1):
         recipe(f'{wood}_{block}', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': pattern,
-                                   'key': keys, 'result': item(f'mcremix:{wood}_{block}', count)})
+                                   'key': keys, 'result': item(f'esoterra_core:{wood}_{block}', count)})
     column = ['B', 'C', 'I']
-    shaped('mechanical_bearing', column, {'B': slab, 'C': stripped_wood(wood), 'I': item(f'mcremix:{wood}_shaft')})
+    shaped('mechanical_bearing', column, {'B': slab, 'C': stripped_wood(wood), 'I': item(f'esoterra_core:{wood}_shaft')})
     shaped('mechanical_piston', column,
-           {'B': slab, 'C': stripped_wood(wood), 'I': item(f'mcremix:{wood}_piston_extension_pole')})
+           {'B': slab, 'C': stripped_wood(wood), 'I': item(f'esoterra_core:{wood}_piston_extension_pole')})
     shaped('sticky_mechanical_piston', ['S', 'P'],
-           {'S': {'tag': 'forge:slimeballs'}, 'P': item(f'mcremix:{wood}_mechanical_piston')})
+           {'S': {'tag': 'forge:slimeballs'}, 'P': item(f'esoterra_core:{wood}_mechanical_piston')})
     shaped('piston_extension_pole', ['P', 'S', 'P'], {'P': planks, 'S': {'tag': 'forge:rods/wooden'}}, 8)
-    shaped('gantry_carriage', column, {'B': slab, 'C': stripped_wood(wood), 'I': item(f'mcremix:{wood}_gearbox')})
+    shaped('gantry_carriage', column, {'B': slab, 'C': stripped_wood(wood), 'I': item(f'esoterra_core:{wood}_gearbox')})
     shaped('gantry_shaft', ['P', 'R', 'P'], {'P': planks, 'R': {'tag': 'forge:dusts/redstone'}}, 8)
     shaped('rope_pulley', column, {'B': stripped_wood(wood), 'C': {'tag': 'minecraft:wool'}, 'I': slab})
 
 
 def mover_lang():
-    lang = {f'block.mcremix.{wood}_{block}': title_case(f'{wood}_{block}')
+    lang = {f'block.esoterra_core.{wood}_{block}': title_case(f'{wood}_{block}')
             for block in CREATE_MOVERS['blockstates'] for wood in WOODS}
-    lang.update({f'block.mcremix.{wood}_sticky_mechanical_piston': 'Sticky ' + title_case(f'{wood}_mechanical_piston')
+    lang.update({f'block.esoterra_core.{wood}_sticky_mechanical_piston': 'Sticky ' + title_case(f'{wood}_mechanical_piston')
                  for wood in WOODS})
     return lang
 
@@ -7718,7 +7718,7 @@ def black_sand_texture(seed):
 
 
 def titanium_pickaxe_blocks():
-    return ['mcremix:titanium_block', 'mcremix:titanium_pressurizer', 'mcremix:titanium_pressurizer_vessel'] \
+    return ['esoterra_core:titanium_block', 'esoterra_core:titanium_pressurizer', 'esoterra_core:titanium_pressurizer_vessel'] \
         + tinted_titanium_blocks() + titanium_plating_blocks()
 
 
@@ -7737,36 +7737,36 @@ def gen_titanium():
     for name in ('titanium_ingot', 'titanium_nugget', 'titanium_sheet', 'rutile', 'salt', 'titanium_sponge',
                  'titanium_dioxide'):
         write_json(asset('models', 'item', name + '.json'),
-                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
     save_png(metal_block_texture('titanium'), asset('textures', 'block', 'titanium_block.png'))
     save_png(black_sand_texture(1289), asset('textures', 'block', 'black_sand.png'))
     for name in ('titanium_block', 'black_sand'):
         write_json(asset('models', 'block', name + '.json'),
-                   {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'mcremix:block/{name}'}})
-        write_json(asset('models', 'item', name + '.json'), {'parent': f'mcremix:block/{name}'})
-        write_json(asset('blockstates', name + '.json'), {'variants': {'': {'model': f'mcremix:block/{name}'}}})
-        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+                   {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'esoterra_core:block/{name}'}})
+        write_json(asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{name}'})
+        write_json(asset('blockstates', name + '.json'), {'variants': {'': {'model': f'esoterra_core:block/{name}'}}})
+        write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
     for kind in ('blocks', 'items'):
-        write_json(data('forge', 'tags', kind, 'storage_blocks', 'titanium.json'), tag(['mcremix:titanium_block']))
+        write_json(data('forge', 'tags', kind, 'storage_blocks', 'titanium.json'), tag(['esoterra_core:titanium_block']))
     recipe('titanium_block', {
         'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': ['III', 'III', 'III'],
-        'key': {'I': {'tag': 'forge:ingots/titanium'}}, 'result': item('mcremix:titanium_block')})
+        'key': {'I': {'tag': 'forge:ingots/titanium'}}, 'result': item('esoterra_core:titanium_block')})
     recipe('titanium_ingot_from_block', {
-        'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [item('mcremix:titanium_block')],
-        'result': item('mcremix:titanium_ingot', 9)})
+        'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [item('esoterra_core:titanium_block')],
+        'result': item('esoterra_core:titanium_ingot', 9)})
 
     # mined ilmenite crushed fine is black sand (gen_ores.py), and Power Grid's electromagnet pulls its iron out, leaving
     # rutile. Basalt crushed or milled was black sand too until Taran's ask of 2026-11-30: titanium has to be mined
     recipe('magnetization/black_sand', {
-        'type': 'powergrid:magnetization', 'ingredients': [item('mcremix:black_sand')],
-        'results': [item('mcremix:rutile'), item('minecraft:iron_nugget', 2),
+        'type': 'powergrid:magnetization', 'ingredients': [item('esoterra_core:black_sand')],
+        'results': [item('esoterra_core:rutile'), item('minecraft:iron_nugget', 2),
                     {'item': 'minecraft:iron_nugget', 'count': 2, 'chance': 0.5}]})
     # burnt titanium is titanium dioxide, which is what rutile is, and the whitest pigment there is
-    write_json(data('mcremix', 'tags', 'items', 'rutile.json'), tag(['mcremix:rutile', 'mcremix:titanium_dioxide']))
+    write_json(data('esoterra_core', 'tags', 'items', 'rutile.json'), tag(['esoterra_core:rutile', 'esoterra_core:titanium_dioxide']))
     recipe('white_dye_from_titanium_dioxide', {
         'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'group': 'white_dye',
-        'ingredients': [item('mcremix:titanium_dioxide')], 'result': item('minecraft:white_dye', 2)})
+        'ingredients': [item('esoterra_core:titanium_dioxide')], 'result': item('minecraft:white_dye', 2)})
 
 
 def titanium_plating_texture(look, seed):
@@ -7800,7 +7800,7 @@ def titanium_plating_texture(look, seed):
 
 
 def titanium_plating_blocks():
-    return [f'mcremix:{prefix}titanium_plating' for prefix in TINT_PREFIXES.values()]
+    return [f'esoterra_core:{prefix}titanium_plating' for prefix in TINT_PREFIXES.values()]
 
 
 def gen_titanium_plating():
@@ -7811,18 +7811,18 @@ def gen_titanium_plating():
         name = f'{prefix}titanium_plating'
         save_png(titanium_plating_texture(prefix + 'titanium', 1311 + n), asset('textures', 'block', name + '.png'))
         write_json(asset('models', 'block', name + '.json'),
-                   {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'mcremix:block/{name}'}})
-        write_json(asset('models', 'item', name + '.json'), {'parent': f'mcremix:block/{name}'})
-        write_json(asset('blockstates', name + '.json'), {'variants': {'': {'model': f'mcremix:block/{name}'}}})
-        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+                   {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'esoterra_core:block/{name}'}})
+        write_json(asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{name}'})
+        write_json(asset('blockstates', name + '.json'), {'variants': {'': {'model': f'esoterra_core:block/{name}'}}})
+        write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
     recipe('titanium_plating', {
         'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': ['SS', 'SS'],
-        'key': {'S': {'tag': 'forge:plates/titanium'}}, 'result': item('mcremix:titanium_plating', 4)})
+        'key': {'S': {'tag': 'forge:plates/titanium'}}, 'result': item('esoterra_core:titanium_plating', 4)})
     heats = [None, 'hot', 'searing', 'blazing']
     for i, prefix in enumerate(tints):
         for j in range(i + 1, len(tints)):
             path = f'{tints[j]}titanium_plating' + (f'_from_{prefix[:-1]}' if prefix else '')
-            firing(path, item(f'mcremix:{prefix}titanium_plating'), f'mcremix:{tints[j]}titanium_plating',
+            firing(path, item(f'esoterra_core:{prefix}titanium_plating'), f'esoterra_core:{tints[j]}titanium_plating',
                    heats[j], 200)
 
 
@@ -7832,7 +7832,7 @@ def titanium_plating_lang():
                'back to a lighter one. _Hydrochloric acid_ strips the colour off.')
     lang = {}
     for prefix in TINT_PREFIXES.values():
-        key = f'block.mcremix.{prefix}titanium_plating'
+        key = f'block.esoterra_core.{prefix}titanium_plating'
         lang[key] = tinted_title(prefix + 'titanium') + ' Plating'
         lang[key + '.tooltip.summary'] = summary
     return lang
@@ -7846,7 +7846,7 @@ def titanium_block_lang():
                'acid_ strips the colour off.')
     lang = {}
     for prefix in TINT_PREFIXES.values():
-        key = f'block.mcremix.{prefix}titanium_block'
+        key = f'block.esoterra_core.{prefix}titanium_block'
         if prefix:
             lang[key] = tinted_title(prefix + 'titanium')
         lang[key + '.tooltip.summary'] = summary
@@ -7855,44 +7855,44 @@ def titanium_block_lang():
 
 def titanium_lang():
     return {
-        'item.mcremix.titanium_ingot': 'Titanium Ingot',
-        'item.mcremix.titanium_ingot.tooltip.summary': (
+        'item.esoterra_core.titanium_ingot': 'Titanium Ingot',
+        'item.esoterra_core.titanium_ingot.tooltip.summary': (
             'Light, strong and slow to give up its heat. Its supports turn up to _2048 RPM_ with _no drag_, and its '
             'shafts and cogs take _any load_, but its supports need _twice the cooling_ aluminium\'s do, and _burn_ '
             'past _1000 °C_.'),
-        'item.mcremix.titanium_nugget': 'Titanium Nugget',
-        'item.mcremix.titanium_sheet': 'Titanium Sheet',
-        'block.mcremix.titanium_casing': 'Titanium Casing',
-        'block.mcremix.titanium_casing.tooltip.summary': (
+        'item.esoterra_core.titanium_nugget': 'Titanium Nugget',
+        'item.esoterra_core.titanium_sheet': 'Titanium Sheet',
+        'block.esoterra_core.titanium_casing': 'Titanium Casing',
+        'block.esoterra_core.titanium_casing.tooltip.summary': (
             'Crafted from a _titanium sheet_, a stripped log and _polyethylene_, since every titanium support '
             'needs polyethylene. Titanium gearboxes, clutches, gearshifts and chain drives are built on it.'),
-        'block.mcremix.titanium_block': 'Block of Titanium',
-        'block.mcremix.black_sand': 'Black Sand',
-        'block.mcremix.black_sand.tooltip.summary': (
+        'block.esoterra_core.titanium_block': 'Block of Titanium',
+        'block.esoterra_core.black_sand': 'Black Sand',
+        'block.esoterra_core.black_sand.tooltip.summary': (
             '_Ilmenite_ crushed fine: dark grains of iron ore with _rutile_ among them. Power Grid\'s _electromagnet_ '
             'pulls the iron out and leaves the rutile.'),
-        'item.mcremix.rutile': 'Rutile',
-        'item.mcremix.rutile.tooltip.summary': (
+        'item.esoterra_core.rutile': 'Rutile',
+        'item.esoterra_core.rutile.tooltip.summary': (
             "Titanium's ore, red-black crystals of _titanium dioxide_. Pressed with _coal coke_ and _pitch_ into "
             '_briquettes_, which _chlorine_ run over in a _Steel Furnace_ at _Blazing_ heat turns into _titanium '
             'tetrachloride_.'),
-        'item.mcremix.salt': 'Salt',
-        'item.mcremix.salt.tooltip.summary': (
+        'item.esoterra_core.salt': 'Salt',
+        'item.esoterra_core.salt.tooltip.summary': (
             'Boiled out of _salt water_ in a _heated basin_ with nothing working it. Melted in a _crucible_, an '
             '_Electrolyser_ splits it into _sodium_ and _chlorine_.'),
-        'item.mcremix.titanium_sponge': 'Titanium Sponge',
-        'item.mcremix.titanium_sponge.tooltip.summary': (
+        'item.esoterra_core.titanium_sponge': 'Titanium Sponge',
+        'item.esoterra_core.titanium_sponge.tooltip.summary': (
             'Titanium as sodium leaves it, porous and full of salt. An _Arc Furnace_ melts it down into _ingots_.'),
-        'item.mcremix.titanium_dioxide': 'Titanium Dioxide',
-        'item.mcremix.titanium_dioxide.tooltip.summary': (
+        'item.esoterra_core.titanium_dioxide': 'Titanium Dioxide',
+        'item.esoterra_core.titanium_dioxide.tooltip.summary': (
             'The white powder burnt titanium crumbles into. It does for _rutile_ again, and makes _white dye_.'),
-        'mcremix.goggles.temperature.burns': 'Temperature: %s °C (burns at %s °C)',
-        'mcremix.goggles.tint.exposed': 'Tinted gold by heat',
-        'mcremix.goggles.tint.weathered': 'Tinted purple by heat',
-        'mcremix.goggles.tint.oxidized': 'Tinted blue by heat',
-        'mcremix.tint.exposed': 'Gold-tinted',
-        'mcremix.tint.weathered': 'Purple-tinted',
-        'mcremix.tint.oxidized': 'Blue-tinted',
+        'esoterra_core.goggles.temperature.burns': 'Temperature: %s °C (burns at %s °C)',
+        'esoterra_core.goggles.tint.exposed': 'Tinted gold by heat',
+        'esoterra_core.goggles.tint.weathered': 'Tinted purple by heat',
+        'esoterra_core.goggles.tint.oxidized': 'Tinted blue by heat',
+        'esoterra_core.tint.exposed': 'Gold-tinted',
+        'esoterra_core.tint.weathered': 'Purple-tinted',
+        'esoterra_core.tint.oxidized': 'Blue-tinted',
     }
 
 
@@ -7905,41 +7905,41 @@ def gen_titanium_chain():
     import gen_ingredient_items
     save_png(gen_ingredient_items.texture('rutile_briquette'), asset('textures', 'item', 'rutile_briquette.png'))
     write_json(asset('models', 'item', 'rutile_briquette.json'),
-               {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'mcremix:item/rutile_briquette'}})
+               {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'esoterra_core:item/rutile_briquette'}})
 
     # salt water boiled down in a heated basin nothing works leaves its salt
     recipe('boiling/salt', {
-        'type': 'mcremix:boiling', 'heatRequirement': 'heated', 'processingTime': 200,
-        'ingredients': [{'fluid': 'mcremix:salt_water', 'amount': 500}], 'results': [item('mcremix:salt')]})
+        'type': 'esoterra_core:boiling', 'heatRequirement': 'heated', 'processingTime': 200,
+        'ingredients': [{'fluid': 'esoterra_core:salt_water', 'amount': 500}], 'results': [item('esoterra_core:salt')]})
     # the crucible melts salt, Hot
-    recipe('melting/salt', {'type': 'mcremix:melting', 'ingredient': item('mcremix:salt'),
-                            'result': {'fluid': 'mcremix:molten_salt', 'amount': 100}})
+    recipe('melting/salt', {'type': 'esoterra_core:melting', 'ingredient': item('esoterra_core:salt'),
+                            'result': {'fluid': 'esoterra_core:molten_salt', 'amount': 100}})
     # molten salt split by a current: sodium at the cathode, chlorine at the anode
     recipe('electrolysis/molten_salt', {
-        'type': 'mcremix:electrolysis', 'charge': 100,
-        'ingredients': [{'fluid': 'mcremix:molten_salt', 'amount': 100}],
-        'results': [{'fluid': 'mcremix:molten_sodium', 'amount': 50}, {'fluid': 'mcremix:chlorine', 'amount': 50}]})
+        'type': 'esoterra_core:electrolysis', 'charge': 100,
+        'ingredients': [{'fluid': 'esoterra_core:molten_salt', 'amount': 100}],
+        'results': [{'fluid': 'esoterra_core:molten_sodium', 'amount': 50}, {'fluid': 'esoterra_core:chlorine', 'amount': 50}]})
     # rutile and coke bound with pitch by a press, as the Carbon Electrode's coke is
     recipe('compacting/rutile_briquette', {
         'type': 'create:compacting',
-        'ingredients': [{'tag': 'mcremix:rutile'}, {'tag': 'mcremix:coke'}, {'fluid': 'mcremix:pitch', 'amount': 50}],
-        'results': [item('mcremix:rutile_briquette')]})
+        'ingredients': [{'tag': 'esoterra_core:rutile'}, {'tag': 'esoterra_core:coke'}, {'fluid': 'esoterra_core:pitch', 'amount': 50}],
+        'results': [item('esoterra_core:rutile_briquette')]})
     # chlorine over a briquette at Blazing: the coke takes the rutile's oxygen and the chlorine its titanium; one
     # briquette for each batch
     recipe('steel_furnace/titanium_tetrachloride', {
-        'type': 'mcremix:steel_furnace', 'heat': 'blazing', 'processingTime': 100, 'catalyst_lasts': 200,
-        'ingredients': [item('mcremix:rutile_briquette'), {'fluid': 'mcremix:chlorine', 'amount': 200}],
-        'results': [{'fluid': 'mcremix:titanium_tetrachloride', 'amount': 100}]})
+        'type': 'esoterra_core:steel_furnace', 'heat': 'blazing', 'processingTime': 100, 'catalyst_lasts': 200,
+        'ingredients': [item('esoterra_core:rutile_briquette'), {'fluid': 'esoterra_core:chlorine', 'amount': 200}],
+        'results': [{'fluid': 'esoterra_core:titanium_tetrachloride', 'amount': 100}]})
     # the Kroll process: sodium takes the chlorine back as salt, leaving titanium as a sponge; the salt goes round again
     recipe('vat_mixing/titanium_sponge', {
-        'type': 'mcremix:vat_mixing',
-        'ingredients': [{'fluid': 'mcremix:titanium_tetrachloride', 'amount': 100},
-                        {'fluid': 'mcremix:molten_sodium', 'amount': 200}],
-        'results': [item('mcremix:titanium_sponge'), item('mcremix:salt', 4)]})
+        'type': 'esoterra_core:vat_mixing',
+        'ingredients': [{'fluid': 'esoterra_core:titanium_tetrachloride', 'amount': 100},
+                        {'fluid': 'esoterra_core:molten_sodium', 'amount': 200}],
+        'results': [item('esoterra_core:titanium_sponge'), item('esoterra_core:salt', 4)]})
     # the sponge melted down in the water-cooled hearth, and frozen into an ingot
     recipe('arc_furnace/titanium_ingot', {
-        'type': 'mcremix:arc_furnace', 'energy': 16000,
-        'ingredients': [item('mcremix:titanium_sponge')], 'results': [item('mcremix:titanium_ingot')]})
+        'type': 'esoterra_core:arc_furnace', 'energy': 16000,
+        'ingredients': [item('esoterra_core:titanium_sponge')], 'results': [item('esoterra_core:titanium_ingot')]})
 
 
 def gen_titanium_ponder():
@@ -7951,33 +7951,33 @@ def gen_titanium_ponder():
     plate(b, 5, 'create')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     for x in (1, 3, 4):
-        b[(x, 1, 2)] = ('mcremix:titanium_shaft', {'axis': 'x'})
-    b[(2, 1, 2)] = ('mcremix:titanium_gearbox', {'axis': 'y'})
-    b[(2, 2, 2)] = ('mcremix:water_cooler', {'facing': 'down'})
+        b[(x, 1, 2)] = ('esoterra_core:titanium_shaft', {'axis': 'x'})
+    b[(2, 1, 2)] = ('esoterra_core:titanium_gearbox', {'axis': 'y'})
+    b[(2, 2, 2)] = ('esoterra_core:water_cooler', {'facing': 'down'})
     b[(2, 1, 0)] = ('minecraft:oak_planks', {})
     for x, prefix in enumerate(TINT_PREFIXES.values(), 1):
-        b[(x, 1, 4)] = (f'mcremix:{prefix}titanium_plating', {})
+        b[(x, 1, 4)] = (f'esoterra_core:{prefix}titanium_plating', {})
     save_structure('titanium/heat', (5, 3, 5), b)
 
 
 def titanium_chain_lang():
     return {
-        'item.mcremix.rutile_briquette': 'Rutile Briquette',
-        'item.mcremix.rutile_briquette.tooltip.summary': (
+        'item.esoterra_core.rutile_briquette': 'Rutile Briquette',
+        'item.esoterra_core.rutile_briquette.tooltip.summary': (
             '_Rutile_ and _coal coke_ bound with _pitch_ by a press. _Chlorine_ run over it in a _Steel Furnace_ at '
             '_Blazing_ heat comes off as _titanium tetrachloride_, the coke taking the rutile\'s oxygen; one wears away '
             'for each batch.'),
-        'mcremix.goggles.arc_furnace.reading': '%s V, %s A, %s W',
-        'mcremix.goggles.arc_furnace.melting': 'Melting %s × %s: %s%%',
-        'mcremix.goggles.arc_furnace.made': 'Made: %s × %s',
-        'mcremix.goggles.arc_furnace.no_current': 'No current',
-        'mcremix.goggles.arc_furnace.too_weak': 'Too weak an arc to melt anything: it takes %s W',
-        'mcremix.jei.arc_furnace': 'Arc Furnace',
-        'mcremix.jei.arc_furnace.energy': '%s kJ: %ss at %s kW',
-        'mcremix.jei.arc_furnace.energy.note': 'Each takes that much energy, so the more power through the arc, the faster it melts',
-        'mcremix.jei.arc_furnace.weak': 'Under %s W the arc only warms the hearth',
-        'mcremix.jei.boiling': 'Boiling',
-        'mcremix.jei.boiling.basin': 'In a basin over a fed Blaze Burner or a Furnace burning Searing or hotter, with no mixer or press over it',
+        'esoterra_core.goggles.arc_furnace.reading': '%s V, %s A, %s W',
+        'esoterra_core.goggles.arc_furnace.melting': 'Melting %s × %s: %s%%',
+        'esoterra_core.goggles.arc_furnace.made': 'Made: %s × %s',
+        'esoterra_core.goggles.arc_furnace.no_current': 'No current',
+        'esoterra_core.goggles.arc_furnace.too_weak': 'Too weak an arc to melt anything: it takes %s W',
+        'esoterra_core.jei.arc_furnace': 'Arc Furnace',
+        'esoterra_core.jei.arc_furnace.energy': '%s kJ: %ss at %s kW',
+        'esoterra_core.jei.arc_furnace.energy.note': 'Each takes that much energy, so the more power through the arc, the faster it melts',
+        'esoterra_core.jei.arc_furnace.weak': 'Under %s W the arc only warms the hearth',
+        'esoterra_core.jei.boiling': 'Boiling',
+        'esoterra_core.jei.boiling.basin': 'In a basin over a fed Blaze Burner or a Furnace burning Searing or hotter, with no mixer or press over it',
     }
 
 
@@ -8203,7 +8203,7 @@ def gen_formulas():
         return ['create:' + i for i in ids]
 
     def mr(*ids):
-        return ['mcremix:' + i for i in ids]
+        return ['esoterra_core:' + i for i in ids]
 
     # water, as liquid, ice and snow, and the mod's steam, warm water and cold water
     f = formula('water', 'H2O', mc('ice', 'packed_ice', 'blue_ice', 'snow', 'snow_block', 'snowball',
@@ -9024,7 +9024,7 @@ def gen_formula_font():
                     img.putpixel((4 * i + x, y), (255, 255, 255, 255))
     save_png(img, asset('textures', 'font', 'formula_small.png'))
     write_json(asset('font', 'formula_small.json'), {'providers': [
-        {'type': 'bitmap', 'file': 'mcremix:font/formula_small.png', 'height': 5, 'ascent': 5, 'chars': [chars]}]})
+        {'type': 'bitmap', 'file': 'esoterra_core:font/formula_small.png', 'height': 5, 'ascent': 5, 'chars': [chars]}]})
 
 
 # ------------------------------------------------------------------------------------------------ ponder pause button
@@ -9576,13 +9576,13 @@ def lab_glass_loot(name):
     2026-11-30). A lab bench it stood in drops as a bench. A player breaking it in a bench leaves the bench standing
     instead, and an empty hand lifts it out whole (LabGlassBlock)."""
     def state(**props):
-        return {'condition': 'minecraft:block_state_property', 'block': f'mcremix:{name}', 'properties': props}
+        return {'condition': 'minecraft:block_state_property', 'block': f'esoterra_core:{name}', 'properties': props}
     silk = {'condition': 'minecraft:match_tool',
             'predicate': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}
     loot = loot_self(name)
     loot['pools'][0]['conditions'] += [state(cracked='false'), silk]
     loot['pools'].append({'rolls': 1, 'bonus_rolls': 0,
-                          'entries': [{'type': 'minecraft:item', 'name': 'mcremix:lab_bench'}],
+                          'entries': [{'type': 'minecraft:item', 'name': 'esoterra_core:lab_bench'}],
                           'conditions': [{'condition': 'minecraft:survives_explosion'}, state(bench='true')]})
     return loot
 
@@ -9600,11 +9600,11 @@ def gen_glass_lab():
         save_png(gen_chem_items.texture(name), asset('textures', 'item', name + '.png'))
     for name in ['copper_mesh'] + list(LAB_POWDERS):
         write_json(asset('models', 'item', name + '.json'),
-                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
-    textures = {'glass': 'mcremix:block/lab_glass', 'stand': 'mcremix:block/retort_stand',
-                'coil': 'mcremix:block/lab_coil', 'thermometer': 'mcremix:block/thermometer',
-                'particle': 'mcremix:block/lab_glass'}
+    textures = {'glass': 'esoterra_core:block/lab_glass', 'stand': 'esoterra_core:block/retort_stand',
+                'coil': 'esoterra_core:block/lab_coil', 'thermometer': 'esoterra_core:block/thermometer',
+                'particle': 'esoterra_core:block/lab_glass'}
     for name, elements in lab_models().items():
         used = {k: v for k, v in textures.items()
                 if k == 'particle' or any(f'#{k}' in json.dumps(e) for e in elements)}
@@ -9612,14 +9612,14 @@ def gen_glass_lab():
         write_json(asset('models', 'block', name + '.json'),
                    {'parent': 'minecraft:block/block', 'textures': used, 'elements': elements})
         write_json(asset('models', 'block', name + '_cracked.json'),
-                   {'parent': f'mcremix:block/{name}', 'textures': {'glass': 'mcremix:block/lab_glass_cracked',
-                                                                    'particle': 'mcremix:block/lab_glass_cracked'}})
+                   {'parent': f'esoterra_core:block/{name}', 'textures': {'glass': 'esoterra_core:block/lab_glass_cracked',
+                                                                    'particle': 'esoterra_core:block/lab_glass_cracked'}})
 
     def model(name, cracked):
-        return f'mcremix:block/{name}' + ('_cracked' if cracked else '')
+        return f'esoterra_core:block/{name}' + ('_cracked' if cracked else '')
 
     # the lab bench (Taran, 2026-11-30): its rod and clamp for each piece, and the casing base under the lowest
-    bench_textures = {'stand': 'mcremix:block/retort_stand', 'particle': 'mcremix:block/retort_stand'}
+    bench_textures = {'stand': 'esoterra_core:block/retort_stand', 'particle': 'esoterra_core:block/retort_stand'}
     parts = bench_parts()
     for name, elements in parts.items():
         write_json(asset('models', 'block', 'lab_bench', name + '.json'),
@@ -9636,27 +9636,27 @@ def gen_glass_lab():
     for old in glob.glob(asset('models', 'block', 'lab_bench', '*.json')):
         if os.path.basename(old)[:-5] not in keep:
             os.remove(old)
-    casing = {'casing': 'mcremix:block/lab_bench_base', 'particle': 'create:block/andesite_casing'}
+    casing = {'casing': 'esoterra_core:block/lab_bench_base', 'particle': 'create:block/andesite_casing'}
     write_json(asset('models', 'block', 'lab_bench', 'base.json'),
                {'parent': 'minecraft:block/block', 'textures': casing, 'elements': bench_base()})
     write_json(asset('models', 'item', 'lab_bench.json'),
                {'parent': 'minecraft:block/block', 'textures': dict(bench_textures, **casing),
                 'elements': drop_hidden_faces(bench_parts()['empty']) + bench_base()})
-    base = {'when': {'bench': 'true', 'base': 'true'}, 'apply': {'model': 'mcremix:block/lab_bench/base'}}
-    hangs = [{'when': {'bench': 'true', 'hang': side}, 'apply': {'model': f'mcremix:block/lab_bench/hang_{side}'}}
+    base = {'when': {'bench': 'true', 'base': 'true'}, 'apply': {'model': 'esoterra_core:block/lab_bench/base'}}
+    hangs = [{'when': {'bench': 'true', 'hang': side}, 'apply': {'model': f'esoterra_core:block/lab_bench/hang_{side}'}}
              for side in HANG_SIDES]
     write_json(asset('blockstates', 'lab_bench.json'), {'multipart': [
-        {'apply': {'model': 'mcremix:block/lab_bench/empty'}},
-        {'when': {'base': 'true'}, 'apply': {'model': 'mcremix:block/lab_bench/base'}}]
-        + [{'when': {'hang': side}, 'apply': {'model': f'mcremix:block/lab_bench/hang_{side}'}} for side in HANG_SIDES]})
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'lab_bench.json'), loot_self('lab_bench'))
+        {'apply': {'model': 'esoterra_core:block/lab_bench/empty'}},
+        {'when': {'base': 'true'}, 'apply': {'model': 'esoterra_core:block/lab_bench/base'}}]
+        + [{'when': {'hang': side}, 'apply': {'model': f'esoterra_core:block/lab_bench/hang_{side}'}} for side in HANG_SIDES]})
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'lab_bench.json'), loot_self('lab_bench'))
 
     def multipart(variants, benches):
         """A piece's blockstate: its glass as it was, then its bench's rod and clamp when it is in one
         (benches: when, part), the bench's base when that bench has one, and its bar when it hangs from a bench
         beside it."""
         cases = [{'when': dict(kv.split('=') for kv in key.split(',')), 'apply': v} for key, v in variants.items()]
-        cases += [{'when': dict(when, bench='true'), 'apply': {'model': f'mcremix:block/lab_bench/{part}'}}
+        cases += [{'when': dict(when, bench='true'), 'apply': {'model': f'esoterra_core:block/lab_bench/{part}'}}
                   for when, part in benches]
         return {'multipart': cases + [base] + hangs}
 
@@ -9686,30 +9686,30 @@ def gen_glass_lab():
     # standing (facing down) or beside a basin it is clamped at its middle; facing down it may say any shape
     condenser['multipart'].insert(-1 - len(hangs), {'when': {'OR': [{'bench': 'true', 'facing': 'down|up'},
                                                        {'bench': 'true', 'shape': 'upright|basin'}]},
-                                       'apply': {'model': 'mcremix:block/lab_bench/coil_condenser'}})
+                                       'apply': {'model': 'esoterra_core:block/lab_bench/coil_condenser'}})
     write_json(asset('blockstates', 'coil_condenser.json'), condenser)
     for name in LAB_PIECES:
         write_json(asset('models', 'item', name + '.json'),
-                   {'parent': f'mcremix:block/{name}_upright' if name == 'coil_condenser' else f'mcremix:block/{name}'})
-        write_json(data('mcremix', 'loot_tables', 'blocks', name + '.json'), lab_glass_loot(name))
+                   {'parent': f'esoterra_core:block/{name}_upright' if name == 'coil_condenser' else f'esoterra_core:block/{name}'})
+        write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), lab_glass_loot(name))
     # the hand flask in a bench (FlaskBlock; its models are gen_flasks'), which stands nowhere else
     write_json(asset('blockstates', 'flask.json'), multipart({
         f'cracked={str(c).lower()}': {'model': model('flask', c)} for c in (False, True)}, [({}, 'flask')]))
-    write_json(data('mcremix', 'loot_tables', 'blocks', 'flask.json'), lab_glass_loot('flask'))
+    write_json(data('esoterra_core', 'loot_tables', 'blocks', 'flask.json'), lab_glass_loot('flask'))
 
     # each piece takes an iron nugget for its fittings and clamp; a pane goes where a glass tube does (the glass pipe
     # these took went in 0.51.0). The lab bench's rod is two nuggets, its base andesite alloy
     glass, pane = {'tag': 'forge:glass/colorless'}, {'tag': 'forge:glass_panes/colorless'}
-    nugget, flask = {'tag': 'forge:nuggets/iron'}, item('mcremix:round_flask')
+    nugget, flask = {'tag': 'forge:nuggets/iron'}, item('esoterra_core:round_flask')
 
     def shaped(name, pattern, key, count=1, rid=None):
         recipe('crafting/' + (rid or name), {'type': 'minecraft:crafting_shaped', 'category': 'misc',
                                              'pattern': pattern, 'key': key,
-                                             'result': {'item': f'mcremix:{name}', 'count': count}})
+                                             'result': {'item': f'esoterra_core:{name}', 'count': count}})
 
     def shapeless(name, ingredients):
         recipe('crafting/' + name, {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-                                    'ingredients': ingredients, 'result': item(f'mcremix:{name}')})
+                                    'ingredients': ingredients, 'result': item(f'esoterra_core:{name}')})
     shaped('round_flask', [' N ', 'G G', 'GGG'], {'N': nugget, 'G': glass})
     shapeless('glass_column', [pane, pane, pane, nugget])
     shapeless('still_head', [flask, pane, {'tag': 'forge:dusts/redstone'}])
@@ -9727,60 +9727,60 @@ def gen_glass_lab():
     # heat, half that for each level hotter
     def distilling(name, heat, feed, cuts, residue, points, close=()):
         recipe('distilling/' + name, {
-            'type': 'mcremix:distilling', 'heat': heat, 'processingTime': 600,
-            'ingredients': [{'fluid': f'mcremix:{feed}', 'amount': 1000}],
+            'type': 'esoterra_core:distilling', 'heat': heat, 'processingTime': 600,
+            'ingredients': [{'fluid': f'esoterra_core:{feed}', 'amount': 1000}],
             'results': [{'fluid': f, 'amount': a} for f, a in cuts + [residue]],
             'boiling_points': points, 'close': [c in close for c, _ in cuts]})
-    distilling('wash', 'warm', 'wash', [('mcremix:ethanol', 250)], ('mcremix:warm_water', 750), [78, 100])
-    distilling('wood_spirit', 'warm', 'wood_spirit', [('mcremix:acetone', 100), ('mcremix:methanol', 300)],
-               ('mcremix:vinegar', 600), [56, 65, 100], close=('mcremix:acetone', 'mcremix:methanol'))
-    distilling('coal_tar', 'hot', 'coal_tar', [('mcremix:light_oil', 150), ('mcremix:carbolic_oil', 250),
-                                               ('mcremix:creosote', 250)], ('mcremix:pitch', 350), [120, 200, 250, 360])
+    distilling('wash', 'warm', 'wash', [('esoterra_core:ethanol', 250)], ('esoterra_core:warm_water', 750), [78, 100])
+    distilling('wood_spirit', 'warm', 'wood_spirit', [('esoterra_core:acetone', 100), ('esoterra_core:methanol', 300)],
+               ('esoterra_core:vinegar', 600), [56, 65, 100], close=('esoterra_core:acetone', 'esoterra_core:methanol'))
+    distilling('coal_tar', 'hot', 'coal_tar', [('esoterra_core:light_oil', 150), ('esoterra_core:carbolic_oil', 250),
+                                               ('esoterra_core:creosote', 250)], ('esoterra_core:pitch', 350), [120, 200, 250, 360])
 
     # methanol over hot copper loses hydrogen and comes off as formaldehyde, in a Steel Furnace or a hot tube
     recipe('steel_furnace/formaldehyde', {
-        'type': 'mcremix:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
-        'ingredients': [item('mcremix:copper_mesh'), {'fluid': 'mcremix:methanol', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:formaldehyde', 'amount': 250}]})
+        'type': 'esoterra_core:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 16000,
+        'ingredients': [item('esoterra_core:copper_mesh'), {'fluid': 'esoterra_core:methanol', 'amount': 250}],
+        'results': [{'fluid': 'esoterra_core:formaldehyde', 'amount': 250}]})
     # carbolic oil left to stand cool grows naphthalene; the oil strained off it still has the phenol in it
     recipe('settling/naphthalene', {
-        'type': 'mcremix:settling', 'processingTime': 200,
-        'ingredients': [{'fluid': 'mcremix:carbolic_oil', 'amount': 250}],
-        'results': [item('mcremix:naphthalene', 2), {'fluid': 'mcremix:strained_carbolic_oil', 'amount': 250}]})
+        'type': 'esoterra_core:settling', 'processingTime': 200,
+        'ingredients': [{'fluid': 'esoterra_core:carbolic_oil', 'amount': 250}],
+        'results': [item('esoterra_core:naphthalene', 2), {'fluid': 'esoterra_core:strained_carbolic_oil', 'amount': 250}]})
     # washed with caustic soda, its phenol goes into the watery layer and the neutral oil floats off as creosote
     recipe('vat_mixing/sodium_phenolate', {
-        'type': 'mcremix:vat_mixing', 'processingTime': 100,
-        'ingredients': [{'fluid': 'mcremix:strained_carbolic_oil', 'amount': 250},
-                        {'fluid': 'mcremix:caustic_soda', 'amount': 250}],
-        'results': [{'fluid': 'mcremix:sodium_phenolate', 'amount': 250}, {'fluid': 'mcremix:creosote', 'amount': 250}]})
+        'type': 'esoterra_core:vat_mixing', 'processingTime': 100,
+        'ingredients': [{'fluid': 'esoterra_core:strained_carbolic_oil', 'amount': 250},
+                        {'fluid': 'esoterra_core:caustic_soda', 'amount': 250}],
+        'results': [{'fluid': 'esoterra_core:sodium_phenolate', 'amount': 250}, {'fluid': 'esoterra_core:creosote', 'amount': 250}]})
     # CO2 bubbled through it springs the phenol, leaving soda ash; a gas, so only a vat does it
     recipe('vat_mixing/phenol', {
-        'type': 'mcremix:vat_mixing', 'processingTime': 100,
-        'ingredients': [{'fluid': 'mcremix:sodium_phenolate', 'amount': 250},
-                        {'fluid': 'mcremix:carbon_dioxide', 'amount': 250}],
-        'results': [item('mcremix:soda_ash'), {'fluid': 'mcremix:phenol', 'amount': 250}]})
+        'type': 'esoterra_core:vat_mixing', 'processingTime': 100,
+        'ingredients': [{'fluid': 'esoterra_core:sodium_phenolate', 'amount': 250},
+                        {'fluid': 'esoterra_core:carbon_dioxide', 'amount': 250}],
+        'results': [item('esoterra_core:soda_ash'), {'fluid': 'esoterra_core:phenol', 'amount': 250}]})
     # caustic soda the old way: kelp ash washed into soda ash, lime burnt and slaked, and the two mixed
-    firing('kelp_ash', item('minecraft:kelp'), 'mcremix:kelp_ash', 'warm', 100)
-    recipe('splashing/soda_ash', {'type': 'create:splashing', 'ingredients': [item('mcremix:kelp_ash')],
-                                  'results': [{'item': 'mcremix:soda_ash', 'chance': 0.5}]})
-    firing('quicklime', item('create:limestone'), 'mcremix:quicklime', 'searing', 200,
-           byproduct=('mcremix:carbon_dioxide', 50))
-    firing('quicklime_from_chalk', item('mcremix:chalk'), 'mcremix:quicklime', 'searing', 200,
-           byproduct=('mcremix:carbon_dioxide', 50))
-    recipe('splashing/slaked_lime', {'type': 'create:splashing', 'ingredients': [item('mcremix:quicklime')],
-                                     'results': [item('mcremix:slaked_lime')]})
+    firing('kelp_ash', item('minecraft:kelp'), 'esoterra_core:kelp_ash', 'warm', 100)
+    recipe('splashing/soda_ash', {'type': 'create:splashing', 'ingredients': [item('esoterra_core:kelp_ash')],
+                                  'results': [{'item': 'esoterra_core:soda_ash', 'chance': 0.5}]})
+    firing('quicklime', item('create:limestone'), 'esoterra_core:quicklime', 'searing', 200,
+           byproduct=('esoterra_core:carbon_dioxide', 50))
+    firing('quicklime_from_chalk', item('esoterra_core:chalk'), 'esoterra_core:quicklime', 'searing', 200,
+           byproduct=('esoterra_core:carbon_dioxide', 50))
+    recipe('splashing/slaked_lime', {'type': 'create:splashing', 'ingredients': [item('esoterra_core:quicklime')],
+                                     'results': [item('esoterra_core:slaked_lime')]})
     recipe('mixing/caustic_soda_from_soda_ash', {
         'type': 'create:mixing',
-        'ingredients': [item('mcremix:soda_ash'), item('mcremix:slaked_lime'), {'fluid': 'minecraft:water', 'amount': 250}],
-        'results': [item('mcremix:chalk'), {'fluid': 'mcremix:caustic_soda', 'amount': 250}]})
+        'ingredients': [item('esoterra_core:soda_ash'), item('esoterra_core:slaked_lime'), {'fluid': 'minecraft:water', 'amount': 250}],
+        'results': [item('esoterra_core:chalk'), {'fluid': 'esoterra_core:caustic_soda', 'amount': 250}]})
 
     # a Spout of vinegar takes the patina off copper, as acid takes rust off iron; it leaves iron as it is
     for bare, weathered in vinegar_cleaning():
         ns, name = bare.split(':')
-        recipe(f'filling/vinegar/{name if ns == "mcremix" else ns + "_" + name}', {
+        recipe(f'filling/vinegar/{name if ns == "esoterra_core" else ns + "_" + name}', {
             'type': 'create:filling',
             # the tag: hot vinegar drawn from a steel column cleans as well (gen_column.py)
-            'ingredients': [weathered, {'fluidTag': 'mcremix:vinegar', 'amount': ACID_PER_ITEM}],
+            'ingredients': [weathered, {'fluidTag': 'esoterra_core:vinegar', 'amount': ACID_PER_ITEM}],
             'results': [item(bare)]})
 
 
@@ -9789,7 +9789,7 @@ def vinegar_cleaning():
     out = []
     stages = STAGES[1:]
     for part in PARTS:
-        out.append((f'mcremix:copper_{part}', [item(f'mcremix:{stage_prefix("copper", s)}copper_{part}') for s in stages]))
+        out.append((f'esoterra_core:copper_{part}', [item(f'esoterra_core:{stage_prefix("copper", s)}copper_{part}') for s in stages]))
     for part in ('create:fluid_pipe', 'create:mechanical_pump', 'create:fluid_tank'):
         out.append((part, [{'type': 'forge:partial_nbt', 'item': part, 'nbt': {'BlockStateTag': {'patina': s}}}
                            for s in stages]))
@@ -9817,11 +9817,11 @@ def gen_lab_ponder():
     plate(b, style='lab')
     b[(1, 1, 2)] = ('minecraft:campfire', {'facing': 'north', 'lit': 'true', 'signal_fire': 'false',
                                           'waterlogged': 'false'})
-    b[(1, 2, 2)] = benched('mcremix:round_flask', {'cracked': 'false'}, True)
-    b[(1, 3, 2)] = benched('mcremix:glass_column', {'cracked': 'false'}, False)
-    b[(1, 4, 2)] = benched('mcremix:still_head', {'cracked': 'false', 'facing': 'east', 'powered': 'false'}, False)
-    b[(2, 4, 2)] = ('mcremix:coil_condenser', {'cracked': 'false', 'facing': 'west', 'shape': 'still'})
-    b[(2, 3, 2)] = ('mcremix:cow_receiver', {'cracked': 'false', 'facing': 'east', 'turn': '0', 'powered': 'false'})
+    b[(1, 2, 2)] = benched('esoterra_core:round_flask', {'cracked': 'false'}, True)
+    b[(1, 3, 2)] = benched('esoterra_core:glass_column', {'cracked': 'false'}, False)
+    b[(1, 4, 2)] = benched('esoterra_core:still_head', {'cracked': 'false', 'facing': 'east', 'powered': 'false'}, False)
+    b[(2, 4, 2)] = ('esoterra_core:coil_condenser', {'cracked': 'false', 'facing': 'west', 'shape': 'still'})
+    b[(2, 3, 2)] = ('esoterra_core:cow_receiver', {'cracked': 'false', 'facing': 'east', 'turn': '0', 'powered': 'false'})
     # the receiver on a wooden post
     for y in (1, 2):
         b[(2, y, 2)] = ('minecraft:dark_oak_fence', {'north': 'false', 'east': 'false', 'south': 'false',
@@ -9840,13 +9840,13 @@ def gen_lab_ponder():
     fire = ('minecraft:fire', {'age': '0', 'north': 'false', 'east': 'false', 'south': 'false', 'west': 'false',
                                'up': 'false'})
     b[(0, 0, 2)], b[(0, 1, 2)] = ('minecraft:netherrack', {}), fire
-    b[(0, 2, 2)] = ('mcremix:hot_tube', {'cracked': 'false', 'axis': 'z'})
-    b[(1, 1, 2)] = benched('mcremix:settling_flask', {'cracked': 'false'}, True)
-    b[(2, 2, 2)] = benched('mcremix:separating_funnel', {'cracked': 'false'}, True)
+    b[(0, 2, 2)] = ('esoterra_core:hot_tube', {'cracked': 'false', 'axis': 'z'})
+    b[(1, 1, 2)] = benched('esoterra_core:settling_flask', {'cracked': 'false'}, True)
+    b[(2, 2, 2)] = benched('esoterra_core:separating_funnel', {'cracked': 'false'}, True)
     b[(2, 1, 2)] = ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'window'}, lone_tank_nbt((2, 1, 2)))
     b[(4, 0, 2)], b[(4, 1, 2)] = ('minecraft:netherrack', {}), fire
-    b[(4, 2, 2)] = benched('mcremix:round_flask', {'cracked': 'false'}, True)
-    b[(4, 3, 2)] = benched('mcremix:coil_condenser', {'cracked': 'false', 'facing': 'down', 'shape': 'upright'}, False)
+    b[(4, 2, 2)] = benched('esoterra_core:round_flask', {'cracked': 'false'}, True)
+    b[(4, 3, 2)] = benched('esoterra_core:coil_condenser', {'cracked': 'false', 'facing': 'down', 'shape': 'upright'}, False)
     # bookcases in the right-hand corner, a lantern and a brewing stand on them
     prop(b, (0, 1, 4), ('minecraft:bookshelf', {}))
     prop(b, (1, 1, 4), ('minecraft:bookshelf', {}))
@@ -9856,11 +9856,11 @@ def gen_lab_ponder():
 
     b = {}
     plate(b, 5, 'lab')
-    b[(2, 1, 2)] = ('mcremix:lab_bench', {'base': 'true'})
-    b[(2, 2, 2)] = ('mcremix:lab_bench', {'base': 'false'})
+    b[(2, 1, 2)] = ('esoterra_core:lab_bench', {'base': 'true'})
+    b[(2, 2, 2)] = ('esoterra_core:lab_bench', {'base': 'false'})
     # hanging from the upper bench, a flask in one and another bench beyond it
-    b[(3, 2, 2)] = ('mcremix:round_flask', {'cracked': 'false', 'bench': 'true', 'base': 'false', 'hang': 'west'})
-    b[(4, 2, 2)] = ('mcremix:lab_bench', {'base': 'false', 'hang': 'west'})
+    b[(3, 2, 2)] = ('esoterra_core:round_flask', {'cracked': 'false', 'bench': 'true', 'base': 'false', 'hang': 'west'})
+    b[(4, 2, 2)] = ('esoterra_core:lab_bench', {'base': 'false', 'hang': 'west'})
     # the same corner as the bench's: bookcases with a lantern and a brewing stand on them
     prop(b, (0, 1, 4), ('minecraft:bookshelf', {}))
     prop(b, (1, 1, 4), ('minecraft:bookshelf', {}))
@@ -9871,195 +9871,195 @@ def gen_lab_ponder():
 
 def lab_lang():
     lang = {
-        'block.mcremix.lab_bench': 'Lab Bench',
-        'block.mcremix.lab_bench.tooltip.summary': (
+        'block.esoterra_core.lab_bench': 'Lab Bench',
+        'block.esoterra_core.lab_bench.tooltip.summary': (
             'A retort stand for _lab glass_: click any piece onto it, a _flask_ too, and its clamp holds it. An _empty '
             'hand_ lifts the piece back out, _whole_ with what it holds, and leaves the bench. Benches _stack_, only '
             'the bottom one on its _casing base_, and one set beside a bench in mid air _hangs_ from it. Take away '
             'what holds them up and they _come down_, like scaffolding.'),
-        'block.mcremix.round_flask': 'Round Flask',
-        'block.mcremix.round_flask.tooltip.summary': (
+        'block.esoterra_core.round_flask': 'Round Flask',
+        'block.esoterra_core.round_flask.tooltip.summary': (
             'The bottom of a _lab still_, standing on a _heat source_ like a basin: fill it with a _bucket_ or pipe. '
             'With a _coil condenser_ standing on it instead, it is a _reflux flask_.'),
-        'block.mcremix.round_flask.tooltip.condition1': 'As a still',
-        'block.mcremix.round_flask.tooltip.behaviour1': (
+        'block.esoterra_core.round_flask.tooltip.condition1': 'As a still',
+        'block.esoterra_core.round_flask.tooltip.behaviour1': (
             'Put a _still head_ on it, up to three _glass column pieces_ between, a _coil condenser_ on the head\'s arm '
             'and a _cow receiver_ under the condenser. A bucket of _wash_, _wood spirit_ or _coal tar_ comes over a '
             '_cut_ at a time, lightest first; what is left stays in the flask, to be drained.'),
-        'block.mcremix.round_flask.tooltip.condition2': 'As a reflux flask',
-        'block.mcremix.round_flask.tooltip.behaviour2': (
+        'block.esoterra_core.round_flask.tooltip.condition2': 'As a reflux flask',
+        'block.esoterra_core.round_flask.tooltip.behaviour2': (
             'Cooks what Create mixes in a _heated_ basin from _fluids_ alone, a bucket at a time over a _fire_, losing '
             'nothing: the condenser runs what boils back down.'),
-        'block.mcremix.round_flask.tooltip.condition3': 'Lab glass',
-        'block.mcremix.round_flask.tooltip.behaviour3': (
+        'block.esoterra_core.round_flask.tooltip.condition3': 'Lab glass',
+        'block.esoterra_core.round_flask.tooltip.behaviour3': (
             'Nothing past _Hot_: over _Searing_ heat it _cracks_. Hot glass also cracks if _rain_ falls on it or '
             '_water_ stands beside it. A cracked piece _shatters_ five seconds later, spilling what it held. An '
             '_empty hand_ lifts a piece up _whole_, keeping what it holds, mid-batch and all, and it carries on where '
             'it is set down; mined without _Silk Touch_, it gives _no glass_ back.'),
-        'block.mcremix.round_flask.tooltip.condition4': 'By hand',
-        'block.mcremix.round_flask.tooltip.behaviour4': (
+        'block.esoterra_core.round_flask.tooltip.condition4': 'By hand',
+        'block.esoterra_core.round_flask.tooltip.behaviour4': (
             'A _bucket_ takes back a bucket of what it made, or of what went in while nothing is working it, and a '
             '_flask_ any amount. _Sneak_ with an _empty hand_ to tip out what a bucket could take, part-buckets and '
             'all. Piped in a little at a time, it starts a second after the last of it comes.'),
-        'block.mcremix.glass_column': 'Glass Column Piece',
-        'block.mcremix.glass_column.tooltip.summary': (
+        'block.esoterra_core.glass_column': 'Glass Column Piece',
+        'block.esoterra_core.glass_column.tooltip.summary': (
             'Goes between a _round flask_ and its _still head_, up to three. Cuts that boil _close together_, as '
             'acetone and methanol do, come over at a quarter of the pace in a bare still, _half_ with one piece and '
             '_full pace_ with two; a third adds nothing.'),
-        'block.mcremix.still_head': 'Still Head',
-        'block.mcremix.still_head.tooltip.summary': (
+        'block.esoterra_core.still_head': 'Still Head',
+        'block.esoterra_core.still_head.tooltip.summary': (
             'Tops a _lab still_, its arm toward where it is placed facing. Its _thermometer_ shows the vapour\'s '
             'temperature through goggles, and gives a short _redstone pulse_ each time a cut ends. The still turns '
             'its _cow receiver_ itself.'),
-        'block.mcremix.coil_condenser': 'Coil Condenser',
-        'block.mcremix.coil_condenser.tooltip.summary': (
+        'block.esoterra_core.coil_condenser': 'Coil Condenser',
+        'block.esoterra_core.coil_condenser.tooltip.summary': (
             'Turns vapour back into liquid. Place it against a _still head\'s arm_, on a _round flask_, or on a '
             '_basin\'s side_. Pipe or pour _water_ in: it comes out _warm_. _Cold water_ runs a still twice as fast, '
             '_coolant_ three times. With nothing to cool with, the still waits.'),
-        'block.mcremix.coil_condenser.tooltip.condition1': 'On a heated basin',
-        'block.mcremix.coil_condenser.tooltip.behaviour1': (
+        'block.esoterra_core.coil_condenser.tooltip.condition1': 'On a heated basin',
+        'block.esoterra_core.coil_condenser.tooltip.behaviour1': (
             'A heated basin recipe loses a _quarter as much again_ of the _ethanol_, _methanol_ or _ethylene '
             'dichloride_ it takes as vapour. A condenser on its side runs it back, and nothing is lost.'),
-        'block.mcremix.coil_condenser.tooltip.condition2': 'By hand',
-        'block.mcremix.coil_condenser.tooltip.behaviour2': (
+        'block.esoterra_core.coil_condenser.tooltip.condition2': 'By hand',
+        'block.esoterra_core.coil_condenser.tooltip.behaviour2': (
             'A _bucket_ of water fills it, and takes back a bucket of its _warm water_ or of its water. _Sneak_ with '
             'an _empty hand_ to tip it out, part-buckets and all.'),
-        'block.mcremix.cow_receiver': 'Cow Receiver',
-        'block.mcremix.cow_receiver.tooltip.summary': (
+        'block.esoterra_core.cow_receiver': 'Cow Receiver',
+        'block.esoterra_core.cow_receiver.tooltip.summary': (
             'Four flasks under a still\'s condenser, a bucket each. A cut waits until the flask under the drip is '
             'empty or holds the same, so two cuts never mix.'),
-        'block.mcremix.cow_receiver.tooltip.condition1': 'Turning it',
-        'block.mcremix.cow_receiver.tooltip.behaviour1': (
+        'block.esoterra_core.cow_receiver.tooltip.condition1': 'Turning it',
+        'block.esoterra_core.cow_receiver.tooltip.behaviour1': (
             'The still turns the next flask under the drip as each cut ends. Turn it yourself with a _wrench_ or a '
             '_redstone pulse_; a pulse just after the still\'s own turn, as the still head\'s is, counts as that '
             'same turn. A _bucket_ takes from the flask on the side you click, a hand '
             '_flask_ takes its whole cut, and _sneaking_ with an empty hand tips it out; _pipes_ draw from them all.'),
-        'block.mcremix.hot_tube': 'Hot Tube',
-        'block.mcremix.hot_tube.tooltip.summary': (
+        'block.esoterra_core.hot_tube': 'Hot Tube',
+        'block.esoterra_core.hot_tube.tooltip.summary': (
             'A glass tube over a _fire_ with a _catalyst_ inside: the _Steel Furnace\'s_ catalyst jobs that need no '
             'more than _Hot_, 250 mB at a time. _Methanol_ over _copper mesh_ gives _formaldehyde_, _ethanol_ over '
             '_alumina_ gives _ethylene_. Right-click with the catalyst to put it in, with an empty hand to take it '
             'out.'),
-        'block.mcremix.hot_tube.tooltip.condition1': 'By hand',
-        'block.mcremix.hot_tube.tooltip.behaviour1': (
+        'block.esoterra_core.hot_tube.tooltip.condition1': 'By hand',
+        'block.esoterra_core.hot_tube.tooltip.behaviour1': (
             'A _bucket_ fills it, and takes back a bucket of what it made or of what went in. _Sneak_ with an _empty '
             'hand_ to tip it out, part-buckets and all.'),
-        'block.mcremix.settling_flask': 'Settling Flask',
-        'block.mcremix.settling_flask.tooltip.summary': (
+        'block.esoterra_core.settling_flask': 'Settling Flask',
+        'block.esoterra_core.settling_flask.tooltip.summary': (
             'What settles out of a fluid left to stand _cool_ settles here, a batch at a time, with no heat under it: '
             '_naphthalene_ out of _carbolic oil_. Take what settled with an _empty hand_, or a _funnel_ or _chute_.'),
-        'block.mcremix.settling_flask.tooltip.condition1': 'By hand',
-        'block.mcremix.settling_flask.tooltip.behaviour1': (
+        'block.esoterra_core.settling_flask.tooltip.condition1': 'By hand',
+        'block.esoterra_core.settling_flask.tooltip.behaviour1': (
             'A _bucket_ fills it, and takes back a bucket of what it made or of what went in. _Sneak_ with an _empty '
             'hand_ to tip it out, part-buckets and all; what settled stays.'),
-        'block.mcremix.separating_funnel': 'Separating Funnel',
-        'block.mcremix.separating_funnel.tooltip.summary': (
+        'block.esoterra_core.separating_funnel': 'Separating Funnel',
+        'block.esoterra_core.separating_funnel.tooltip.summary': (
             'Two liquids shaken together settle into two layers: what a _vat_ mixes from liquids alone, a batch at a '
             'time. The _heavier_ layer comes out of the _tap_ to a pipe _under_ it, the _lighter_ to a pipe on its '
             '_top_ or _sides_. _Strained carbolic oil_ and _caustic soda_ give _sodium phenolate_ under _creosote_.'),
-        'block.mcremix.separating_funnel.tooltip.condition1': 'By hand',
-        'block.mcremix.separating_funnel.tooltip.behaviour1': (
+        'block.esoterra_core.separating_funnel.tooltip.condition1': 'By hand',
+        'block.esoterra_core.separating_funnel.tooltip.behaviour1': (
             'A _bucket_ fills it, and takes back a bucket of a layer or of what went in. _Sneak_ with an _empty hand_ '
             'to tip it out, part-buckets and all.'),
-        'item.mcremix.flask': 'Flask',
-        'item.mcremix.flask.filled': 'Flask of %s',
+        'item.esoterra_core.flask': 'Flask',
+        'item.esoterra_core.flask.filled': 'Flask of %s',
         # standing in a lab bench, as goggles name it
-        'block.mcremix.flask': 'Flask',
-        'item.mcremix.flask.tooltip.summary': (
+        'block.esoterra_core.flask': 'Flask',
+        'item.esoterra_core.flask.tooltip.summary': (
             'Carries up to a bucket of one _liquid_, _any amount_ of it: a _cut_ out of a _cow receiver_, whole, to '
             'any lab glass, basin or tank. Empty, it _scoops up_ a liquid like a bucket.'),
-        'item.mcremix.flask.tooltip.condition1': 'Used on what holds fluids',
-        'item.mcremix.flask.tooltip.behaviour1': (
+        'item.esoterra_core.flask.tooltip.condition1': 'Used on what holds fluids',
+        'item.esoterra_core.flask.tooltip.behaviour1': (
             '_Pours in_ what fits. If nothing does, it _takes_ up to its fill. _Spouts_ fill it and _item drains_ '
             'empty it.'),
-        'item.mcremix.flask.tooltip.condition2': 'Sneaking, used on nothing',
-        'item.mcremix.flask.tooltip.behaviour2': 'Tips it out.',
-        'item.mcremix.flask.tooltip.condition3': 'Clicked onto a lab bench',
-        'item.mcremix.flask.tooltip.behaviour3': (
+        'item.esoterra_core.flask.tooltip.condition2': 'Sneaking, used on nothing',
+        'item.esoterra_core.flask.tooltip.behaviour2': 'Tips it out.',
+        'item.esoterra_core.flask.tooltip.condition3': 'Clicked onto a lab bench',
+        'item.esoterra_core.flask.tooltip.behaviour3': (
             'It _stands in it_, holding what it holds, and pipes and buckets work it like a little tank. An _empty '
             'hand_ lifts it back out.'),
-        'item.mcremix.flask.tooltip.condition4': 'Lab glass',
-        'item.mcremix.flask.tooltip.behaviour4': 'No _gas_, and nothing past _Hot_.',
-        'mcremix.flask.empty': 'Empty: holds up to %s mB',
-        'mcremix.flask.holds': '%s: %s / %s mB',
-        'mcremix.lab_glass.holds': '%s: %s mB',
-        'mcremix.lab_glass.item': '%s × %s',
-        'mcremix.lab_glass.batch': 'Part-way through a batch',
-        'item.mcremix.copper_mesh': 'Copper Mesh',
-        'item.mcremix.copper_mesh.tooltip.summary': (
+        'item.esoterra_core.flask.tooltip.condition4': 'Lab glass',
+        'item.esoterra_core.flask.tooltip.behaviour4': 'No _gas_, and nothing past _Hot_.',
+        'esoterra_core.flask.empty': 'Empty: holds up to %s mB',
+        'esoterra_core.flask.holds': '%s: %s / %s mB',
+        'esoterra_core.lab_glass.holds': '%s: %s mB',
+        'esoterra_core.lab_glass.item': '%s × %s',
+        'esoterra_core.lab_glass.batch': 'Part-way through a batch',
+        'item.esoterra_core.copper_mesh': 'Copper Mesh',
+        'item.esoterra_core.copper_mesh.tooltip.summary': (
             'The catalyst _methanol_ runs over to become _formaldehyde_, in a _hot tube_ or a _Steel Furnace\'s_ '
             'chamber, at _Hot_. Wears away slowly.'),
-        'item.mcremix.naphthalene': 'Naphthalene',
-        'item.mcremix.naphthalene.tooltip.summary': 'White flakes that grow in _carbolic oil_ left to stand cool.',
-        'item.mcremix.kelp_ash': 'Kelp Ash',
-        'item.mcremix.kelp_ash.tooltip.summary': (
+        'item.esoterra_core.naphthalene': 'Naphthalene',
+        'item.esoterra_core.naphthalene.tooltip.summary': 'White flakes that grow in _carbolic oil_ left to stand cool.',
+        'item.esoterra_core.kelp_ash': 'Kelp Ash',
+        'item.esoterra_core.kelp_ash.tooltip.summary': (
             '_Kelp_ burnt _Warm_ in the Furnace. _Washed_ with a fan through water, it gives _soda ash_.'),
-        'item.mcremix.soda_ash': 'Soda Ash',
-        'item.mcremix.soda_ash.tooltip.summary': (
+        'item.esoterra_core.soda_ash': 'Soda Ash',
+        'item.esoterra_core.soda_ash.tooltip.summary': (
             'Mixed with _slaked lime_ and _water_ in a basin, it makes _caustic soda_, leaving _chalk_.'),
-        'item.mcremix.quicklime': 'Quicklime',
-        'item.mcremix.quicklime.tooltip.summary': (
+        'item.esoterra_core.quicklime': 'Quicklime',
+        'item.esoterra_core.quicklime.tooltip.summary': (
             '_Limestone_ or _chalk_ burnt _Searing_ in the Furnace, its _CO2_ going into the Furnace\'s tank. '
             '_Washed_ with a fan through water, it slakes.'),
-        'item.mcremix.slaked_lime': 'Slaked Lime',
-        'item.mcremix.slaked_lime.tooltip.summary': 'Quicklime washed with water. Makes _caustic soda_ of _soda ash_.',
-        'item.mcremix.chalk': 'Chalk',
-        'item.mcremix.chalk.tooltip.summary': 'Left when lime makes caustic soda. Burns back into _quicklime_.',
-        'fluid.mcremix.light_oil': 'Light Oil',
-        'item.mcremix.bakelite.tooltip.summary': (
+        'item.esoterra_core.slaked_lime': 'Slaked Lime',
+        'item.esoterra_core.slaked_lime.tooltip.summary': 'Quicklime washed with water. Makes _caustic soda_ of _soda ash_.',
+        'item.esoterra_core.chalk': 'Chalk',
+        'item.esoterra_core.chalk.tooltip.summary': 'Left when lime makes caustic soda. Burns back into _quicklime_.',
+        'fluid.esoterra_core.light_oil': 'Light Oil',
+        'item.esoterra_core.bakelite.tooltip.summary': (
             'The first plastic: _phenol_ set hard with _formaldehyde_ by a _press_ over a _heated_ basin.'),
-        'entity.mcremix.carbon_dioxide_cloud': 'Carbon Dioxide Cloud',
-        'death.attack.mcremix.carbon_dioxide': '%1$s suffocated in a pool of carbon dioxide',
-        'death.attack.mcremix.carbon_dioxide.player': '%1$s suffocated in a pool of carbon dioxide whilst fighting %2$s',
-        'mcremix.jei.distilling': 'Distilling',
-        'mcremix.jei.distilling.cut': 'Cut %s: comes over at %s °C',
-        'mcremix.jei.distilling.close': 'Boils close to its neighbour: a quarter of the pace in a bare still, half with '
+        'entity.esoterra_core.carbon_dioxide_cloud': 'Carbon Dioxide Cloud',
+        'death.attack.esoterra_core.carbon_dioxide': '%1$s suffocated in a pool of carbon dioxide',
+        'death.attack.esoterra_core.carbon_dioxide.player': '%1$s suffocated in a pool of carbon dioxide whilst fighting %2$s',
+        'esoterra_core.jei.distilling': 'Distilling',
+        'esoterra_core.jei.distilling.cut': 'Cut %s: comes over at %s °C',
+        'esoterra_core.jei.distilling.close': 'Boils close to its neighbour: a quarter of the pace in a bare still, half with '
                                         'one glass column piece, and full pace with two',
-        'mcremix.jei.distilling.residue': 'Left in the flask, to be drained',
-        'mcremix.jei.distilling.time': 'A bucket at a time. Each level hotter halves the time, cold water in the '
+        'esoterra_core.jei.distilling.residue': 'Left in the flask, to be drained',
+        'esoterra_core.jei.distilling.time': 'A bucket at a time. Each level hotter halves the time, cold water in the '
                                        'condenser halves it again, and coolant takes a third',
-        'mcremix.goggles.still.idle': 'Idle',
-        'mcremix.goggles.still.filling': 'Filling: it starts once nothing more comes',
-        'mcremix.goggles.still.wont_distil': 'That does not distil',
-        'mcremix.goggles.still.incomplete.head': 'Needs a still head on it',
-        'mcremix.goggles.still.incomplete.columns': 'Too many glass column pieces: three at most',
-        'mcremix.goggles.still.incomplete.condenser': 'Needs a coil condenser on the still head\'s arm',
-        'mcremix.goggles.still.incomplete.receiver': 'Needs a cow receiver under the condenser',
-        'mcremix.goggles.still.too_cold': 'Too cold to boil: %s',
-        'mcremix.goggles.still.no_water': 'The condenser needs water',
-        'mcremix.goggles.still.waiting_flask': 'Waiting for a flask: turn the cow receiver',
-        'mcremix.goggles.still.distilling': 'Distilling',
-        'mcremix.goggles.still.done': 'Done: drain what is left',
-        'mcremix.goggles.still.refluxing': 'Refluxing',
-        'mcremix.goggles.still.full': 'Full: drain what it made',
-        'mcremix.goggles.still.cracked': 'Cracked!',
-        'mcremix.goggles.still.vapour': 'Thermometer: %s °C, %s coming over',
-        'mcremix.goggles.still.cut': 'Cut %s of %s',
-        'mcremix.goggles.still.holds': '%s: %s mB',
-        'mcremix.goggles.still.reflux_flask': 'Reflux Flask',
-        'mcremix.goggles.still.no_flask': 'Needs a round flask under it',
-        'mcremix.goggles.coil_condenser.dry': 'Needs water piped or poured in',
-        'mcremix.goggles.coil_condenser.full': 'Its warm water has nowhere to go',
-        'mcremix.goggles.coil_condenser.condensing': 'Condensing',
-        'mcremix.goggles.coil_condenser.ready': 'Ready',
-        'mcremix.goggles.cow_receiver.empty': 'empty',
-        'mcremix.goggles.cow_receiver.holds': '%s, %s mB',
-        'mcremix.goggles.cow_receiver.under_drip': 'Under the drip (%s): %s',
-        'mcremix.goggles.cow_receiver.flask': '%s: %s',
-        'mcremix.goggles.cow_receiver.vent': 'Venting %s: %s mB',
-        'mcremix.goggles.bench.idle': 'Idle',
-        'mcremix.goggles.bench.waiting': 'Waiting for enough to work',
-        'mcremix.goggles.bench.working': 'Working: %s%%',
-        'mcremix.goggles.bench.too_cold': 'Too cold: %s',
-        'mcremix.goggles.bench.warm': 'Too warm to settle: take it off the heat',
-        'mcremix.goggles.bench.no_catalyst': 'Needs its catalyst inside',
-        'mcremix.goggles.bench.needs': 'Needs %s',
-        'mcremix.goggles.bench.full': 'Full: drain what it made',
-        'mcremix.goggles.bench.cracked': 'Cracked!',
-        'mcremix.goggles.bench.item': '%s × %s',
+        'esoterra_core.goggles.still.idle': 'Idle',
+        'esoterra_core.goggles.still.filling': 'Filling: it starts once nothing more comes',
+        'esoterra_core.goggles.still.wont_distil': 'That does not distil',
+        'esoterra_core.goggles.still.incomplete.head': 'Needs a still head on it',
+        'esoterra_core.goggles.still.incomplete.columns': 'Too many glass column pieces: three at most',
+        'esoterra_core.goggles.still.incomplete.condenser': 'Needs a coil condenser on the still head\'s arm',
+        'esoterra_core.goggles.still.incomplete.receiver': 'Needs a cow receiver under the condenser',
+        'esoterra_core.goggles.still.too_cold': 'Too cold to boil: %s',
+        'esoterra_core.goggles.still.no_water': 'The condenser needs water',
+        'esoterra_core.goggles.still.waiting_flask': 'Waiting for a flask: turn the cow receiver',
+        'esoterra_core.goggles.still.distilling': 'Distilling',
+        'esoterra_core.goggles.still.done': 'Done: drain what is left',
+        'esoterra_core.goggles.still.refluxing': 'Refluxing',
+        'esoterra_core.goggles.still.full': 'Full: drain what it made',
+        'esoterra_core.goggles.still.cracked': 'Cracked!',
+        'esoterra_core.goggles.still.vapour': 'Thermometer: %s °C, %s coming over',
+        'esoterra_core.goggles.still.cut': 'Cut %s of %s',
+        'esoterra_core.goggles.still.holds': '%s: %s mB',
+        'esoterra_core.goggles.still.reflux_flask': 'Reflux Flask',
+        'esoterra_core.goggles.still.no_flask': 'Needs a round flask under it',
+        'esoterra_core.goggles.coil_condenser.dry': 'Needs water piped or poured in',
+        'esoterra_core.goggles.coil_condenser.full': 'Its warm water has nowhere to go',
+        'esoterra_core.goggles.coil_condenser.condensing': 'Condensing',
+        'esoterra_core.goggles.coil_condenser.ready': 'Ready',
+        'esoterra_core.goggles.cow_receiver.empty': 'empty',
+        'esoterra_core.goggles.cow_receiver.holds': '%s, %s mB',
+        'esoterra_core.goggles.cow_receiver.under_drip': 'Under the drip (%s): %s',
+        'esoterra_core.goggles.cow_receiver.flask': '%s: %s',
+        'esoterra_core.goggles.cow_receiver.vent': 'Venting %s: %s mB',
+        'esoterra_core.goggles.bench.idle': 'Idle',
+        'esoterra_core.goggles.bench.waiting': 'Waiting for enough to work',
+        'esoterra_core.goggles.bench.working': 'Working: %s%%',
+        'esoterra_core.goggles.bench.too_cold': 'Too cold: %s',
+        'esoterra_core.goggles.bench.warm': 'Too warm to settle: take it off the heat',
+        'esoterra_core.goggles.bench.no_catalyst': 'Needs its catalyst inside',
+        'esoterra_core.goggles.bench.needs': 'Needs %s',
+        'esoterra_core.goggles.bench.full': 'Full: drain what it made',
+        'esoterra_core.goggles.bench.cracked': 'Cracked!',
+        'esoterra_core.goggles.bench.item': '%s × %s',
     }
     for side in ('north', 'east', 'south', 'west'):
-        lang[f'mcremix.goggles.cow_receiver.side.{side}'] = side
+        lang[f'esoterra_core.goggles.cow_receiver.side.{side}'] = side
     return lang
 
 

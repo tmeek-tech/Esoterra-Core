@@ -1,0 +1,12 @@
+{
+  "parent": "create:block/deployer/horizontal",
+  "textures": {
+    "5": "esoterra_core:block/machine/gold_tinted_titanium/andesite_casing_piston",
+    "6": "esoterra_core:block/machine/gold_tinted_titanium/piston_bottom",
+    "7": "esoterra_core:block/machine/gold_tinted_titanium/piston_inner",
+    "particle": "esoterra_core:block/gold_tinted_titanium_casing",
+    "gearbox_top": "esoterra_core:block/gold_tinted_titanium_casing",
+    "gearbox": "esoterra_core:block/gold_tinted_titanium_gearbox",
+    "andesite_casing_short": "esoterra_core:block/machine/gold_tinted_titanium/andesite_casing_short"
+  }
+}

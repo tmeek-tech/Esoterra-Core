@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gearshift/block",
-  "textures": {
-    "0": "mcremix:block/rusted_steel_gearshift_on",
-    "1": "mcremix:block/rusted_steel_gearbox",
-    "2": "mcremix:block/rusted_steel_frame",
-    "particle": "mcremix:block/rusted_steel_gearshift_on"
-  }
-}

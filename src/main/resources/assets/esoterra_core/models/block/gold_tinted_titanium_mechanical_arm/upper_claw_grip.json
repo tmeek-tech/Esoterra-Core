@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/mechanical_arm/upper_claw_grip",
+  "textures": {
+    "5": "esoterra_core:block/machine/gold_tinted_titanium/mechanical_arm"
+  }
+}

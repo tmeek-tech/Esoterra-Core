@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left_open",
+  "textures": {
+    "bottom": "esoterra_core:block/rotted_cherry_door_bottom",
+    "top": "esoterra_core:block/rotted_cherry_door_top"
+  }
+}

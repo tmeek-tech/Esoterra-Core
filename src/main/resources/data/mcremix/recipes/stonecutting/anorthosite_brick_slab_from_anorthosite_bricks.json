@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "mcremix:anorthosite_bricks"
-  },
-  "result": "mcremix:anorthosite_brick_slab",
-  "count": 2
-}

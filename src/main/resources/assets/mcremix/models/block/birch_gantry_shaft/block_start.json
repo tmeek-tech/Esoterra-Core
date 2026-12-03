@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gantry_shaft/block_start",
-  "textures": {
-    "0": "mcremix:block/birch_axis",
-    "1": "mcremix:block/birch_axis_top",
-    "2": "mcremix:block/machine/birch/gantry_shaft",
-    "3": "mcremix:block/machine/birch/cogwheel"
-  }
-}

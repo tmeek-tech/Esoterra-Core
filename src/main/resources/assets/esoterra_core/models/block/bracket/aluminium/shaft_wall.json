@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/bracket/shaft/wall",
+  "textures": {
+    "bracket": "esoterra_core:block/aluminium_bracket",
+    "plate": "esoterra_core:block/aluminium_bracket_plate",
+    "particle": "esoterra_core:block/aluminium_bracket_plate"
+  }
+}

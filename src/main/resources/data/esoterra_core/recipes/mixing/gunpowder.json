@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:sulfur"
+    },
+    {
+      "item": "esoterra_core:saltpetre"
+    },
+    {
+      "item": "esoterra_core:saltpetre"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:gunpowder",
+      "count": 4
+    }
+  ]
+}

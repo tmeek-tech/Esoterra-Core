@@ -1,0 +1,4 @@
+{
+  "parent": "esoterra_core:block/lilac_stained_glass",
+  "render_type": "minecraft:translucent"
+}

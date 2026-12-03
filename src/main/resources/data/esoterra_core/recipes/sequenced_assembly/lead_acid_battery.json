@@ -1,0 +1,66 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "powergrid:conductive_casing"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "item": "esoterra_core:lead_acid_battery"
+    }
+  ],
+  "transitionalItem": {
+    "item": "esoterra_core:incomplete_lead_acid_battery"
+  },
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_lead_acid_battery"
+        },
+        {
+          "tag": "forge:plates/lead"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_lead_acid_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_lead_acid_battery"
+        },
+        {
+          "item": "esoterra_core:litharge"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_lead_acid_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_lead_acid_battery"
+        },
+        {
+          "fluid": "esoterra_core:sulfuric_acid",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_lead_acid_battery"
+        }
+      ]
+    }
+  ]
+}

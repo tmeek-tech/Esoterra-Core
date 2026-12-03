@@ -1,0 +1,12 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:magnetite"
+  },
+  "result": {
+    "item": "esoterra_core:iron_bloom"
+  },
+  "heat": "searing",
+  "time": 300,
+  "bonus_heat": "blazing"
+}

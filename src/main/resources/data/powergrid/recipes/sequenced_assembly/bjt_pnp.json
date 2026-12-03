@@ -18,7 +18,7 @@
       "chance": 3.0
     },
     {
-      "item": "mcremix:silicon_wafer",
+      "item": "esoterra_core:silicon_wafer",
       "chance": 3.0
     }
   ],
@@ -62,7 +62,7 @@
           "item": "powergrid:incomplete_bjt_pnp"
         },
         {
-          "item": "mcremix:silicon_wafer"
+          "item": "esoterra_core:silicon_wafer"
         }
       ],
       "results": [

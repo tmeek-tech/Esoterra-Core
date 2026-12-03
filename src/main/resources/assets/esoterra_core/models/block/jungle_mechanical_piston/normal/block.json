@@ -1,0 +1,12 @@
+{
+  "parent": "create:block/mechanical_piston/normal/block",
+  "textures": {
+    "0": "esoterra_core:block/machine/jungle/andesite_casing",
+    "1": "esoterra_core:block/machine/jungle/piston_bottom",
+    "2": "esoterra_core:block/machine/jungle/gearbox",
+    "4": "minecraft:block/jungle_planks",
+    "5": "minecraft:block/jungle_planks",
+    "6": "esoterra_core:block/machine/jungle/andesite_casing_piston",
+    "particle": "esoterra_core:block/machine/jungle/andesite_casing"
+  }
+}

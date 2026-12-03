@@ -1,0 +1,108 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wool",
+  "ingredients": [
+    {
+      "item": "esoterra_core:tan_dye"
+    },
+    [
+      {
+        "item": "minecraft:white_wool"
+      },
+      {
+        "item": "minecraft:orange_wool"
+      },
+      {
+        "item": "minecraft:magenta_wool"
+      },
+      {
+        "item": "minecraft:light_blue_wool"
+      },
+      {
+        "item": "minecraft:yellow_wool"
+      },
+      {
+        "item": "minecraft:lime_wool"
+      },
+      {
+        "item": "minecraft:pink_wool"
+      },
+      {
+        "item": "minecraft:gray_wool"
+      },
+      {
+        "item": "minecraft:light_gray_wool"
+      },
+      {
+        "item": "minecraft:cyan_wool"
+      },
+      {
+        "item": "minecraft:purple_wool"
+      },
+      {
+        "item": "minecraft:blue_wool"
+      },
+      {
+        "item": "minecraft:brown_wool"
+      },
+      {
+        "item": "minecraft:green_wool"
+      },
+      {
+        "item": "minecraft:red_wool"
+      },
+      {
+        "item": "minecraft:black_wool"
+      },
+      {
+        "item": "esoterra_core:plum_wool"
+      },
+      {
+        "item": "esoterra_core:lilac_wool"
+      },
+      {
+        "item": "esoterra_core:indigo_wool"
+      },
+      {
+        "item": "esoterra_core:periwinkle_wool"
+      },
+      {
+        "item": "esoterra_core:malachite_green_wool"
+      },
+      {
+        "item": "esoterra_core:mint_wool"
+      },
+      {
+        "item": "esoterra_core:maroon_wool"
+      },
+      {
+        "item": "esoterra_core:orchid_wool"
+      },
+      {
+        "item": "esoterra_core:ochre_wool"
+      },
+      {
+        "item": "esoterra_core:sienna_wool"
+      },
+      {
+        "item": "esoterra_core:coral_wool"
+      },
+      {
+        "item": "esoterra_core:teal_wool"
+      },
+      {
+        "item": "esoterra_core:aqua_wool"
+      },
+      {
+        "item": "esoterra_core:forest_green_wool"
+      },
+      {
+        "item": "esoterra_core:sage_wool"
+      }
+    ]
+  ],
+  "result": {
+    "item": "esoterra_core:tan_wool"
+  }
+}

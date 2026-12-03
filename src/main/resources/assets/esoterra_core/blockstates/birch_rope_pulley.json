@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "esoterra_core:block/birch_rope_pulley/block",
+      "y": 90
+    },
+    "axis=z": {
+      "model": "esoterra_core:block/birch_rope_pulley/block"
+    }
+  }
+}

@@ -89,8 +89,8 @@ public class SparkPlugTests {
 					"the spark should light the planks");
 				h.assertTrue(furnace.getHeat() != HeatLevel.COLD, "lit planks should heat it, it is " + furnace.getHeat());
 				String sparkingGoggles = goggles(sparking);
-				h.assertTrue(sparkingGoggles.contains("[mcremix.goggles.spark_plug.sparking]")
-					&& sparkingGoggles.contains("[mcremix.goggles.spark_plug.furnace.lit]"),
+				h.assertTrue(sparkingGoggles.contains("[esoterra_core.goggles.spark_plug.sparking]")
+					&& sparkingGoggles.contains("[esoterra_core.goggles.spark_plug.furnace.lit]"),
 					"the goggles should show it sparking and its furnace lit: " + sparkingGoggles);
 
 				h.assertFalse(weak.isSparking(), "at 500 V the plug should not spark");
@@ -98,8 +98,8 @@ public class SparkPlugTests {
 				h.assertTrue(Math.abs(weak.volts() - 500) < 5, "500 V should be across it, " + weak.volts() + " V are");
 				h.assertFalse(cold.isLit(), "the planks by a plug at 500 V should sit unlit");
 				String weakGoggles = goggles(weak);
-				h.assertTrue(weakGoggles.contains("[mcremix.goggles.spark_plug.too_low]900")
-					&& weakGoggles.contains("[mcremix.goggles.spark_plug.furnace.out]"),
+				h.assertTrue(weakGoggles.contains("[esoterra_core.goggles.spark_plug.too_low]900")
+					&& weakGoggles.contains("[esoterra_core.goggles.spark_plug.furnace.out]"),
 					"the goggles should show it wants 900 V and its furnace out: " + weakGoggles);
 
 				h.assertTrue(steelFurnace.isLit() && steelFurnace.getHeat() != HeatLevel.COLD,

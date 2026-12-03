@@ -172,7 +172,7 @@ def size_for(w):
 # ------------------------------------------------------------------------------------------------ textures
 
 def tex(name):
-    return f'mcremix:block/rocket/{name}'
+    return f'esoterra_core:block/rocket/{name}'
 
 
 def save(img, name):
@@ -1028,7 +1028,7 @@ def models():
                                      ('nose_tip', NOSE_TIP_FROM, NOSE_TIP_FROM, None)):
         NOSE_CONE.write(G.asset('models', 'block', 'rocket', name + '.obj'), CONE_TEXTURE, centre=(C, C), foot=foot,
                         above=above, below=below)
-        model(name, gen_obj.obj_model(f'mcremix:models/block/rocket/{name}.obj', cone_textures))
+        model(name, gen_obj.obj_model(f'esoterra_core:models/block/rocket/{name}.obj', cone_textures))
 
     # the pad: a deck of plates, the flame trench through it north to south, its vents at each end (0.54.0)
     elements = [element((-16, 0, -16), (32, 16, 32), {
@@ -1057,7 +1057,7 @@ def models():
         'loader': 'forge:composite', 'textures': {'particle': tex('cabin')}, 'display': display(0.5, 8, 0.16),
         'children': {
             'cabin': {**base, 'textures': t, 'elements': untinted(scaled(shifted(nose, -32), 0.5, (C, 8, C)))},
-            'cone': gen_obj.obj_model('mcremix:models/item/rocket_nose_cone.obj', {'surface': tex('nose_cone')},
+            'cone': gen_obj.obj_model('esoterra_core:models/item/rocket_nose_cone.obj', {'surface': tex('nose_cone')},
                                       item=True)}})
     for block, name, middle, turn in (('rocket_kerosene_tank', 'kerosene_tank', 16, 45),
                                       ('rocket_oxygen_tank', 'oxygen_tank', 16, 45),
@@ -1119,14 +1119,14 @@ def blockstates():
             for part, y in FIN_PARTS.items():
                 for crumpled_ in ('false', 'true'):
                     name_ = 'engine_fin' if crumpled_ == 'false' else f'engine_fin_crumpled_{FIN_BUCKLE[part]}'
-                    apply = {'model': f'mcremix:block/rocket/{name_}'}
+                    apply = {'model': f'esoterra_core:block/rocket/{name_}'}
                     if y:
                         apply['y'] = y
                     cases.append({'when': {'part': str(part), 'crumpled': crumpled_}, 'apply': apply})
         if block == 'rocket_nose':
             drawn |= {NOSE_CONE_PART, NOSE_TIP_PART}
         others = '|'.join(str(p) for p in range(parts) if p not in drawn)
-        cases.append({'when': {'part': others}, 'apply': {'model': f'mcremix:block/rocket/{name}_part'}})
+        cases.append({'when': {'part': others}, 'apply': {'model': f'esoterra_core:block/rocket/{name}_part'}})
         drawers = [(core, name)] + ([(NOSE_CONE_PART, 'nose_cone'), (NOSE_TIP_PART, 'nose_tip')]
                                     if block == 'rocket_nose' else [])
         for part, model in drawers:
@@ -1134,21 +1134,21 @@ def blockstates():
                 # never turned: a blockstate's turn moves an OBJ's corners and normals but not the shading baked into
                 # its colours, so its east and west flats would be lit as north and south; the cone stands on its
                 # block's middle and looks the same a quarter turn round, so it needs no turn
-                cases.append({'when': {'part': str(part)}, 'apply': {'model': f'mcremix:block/rocket/{model}'}})
+                cases.append({'when': {'part': str(part)}, 'apply': {'model': f'esoterra_core:block/rocket/{model}'}})
             elif faces:
                 for facing, y in FACING_Y.items():
-                    apply = {'model': f'mcremix:block/rocket/{model}'}
+                    apply = {'model': f'esoterra_core:block/rocket/{model}'}
                     if y:
                         apply['y'] = y
                     cases.append({'when': {'part': str(part), 'facing': facing}, 'apply': apply})
             elif lit:
                 cases.append({'when': {'part': str(part), 'lit': 'false'},
-                              'apply': {'model': f'mcremix:block/rocket/{model}'}})
+                              'apply': {'model': f'esoterra_core:block/rocket/{model}'}})
                 for heat in range(len(HEAT_RINGS)):
                     cases.append({'when': {'part': str(part), 'lit': 'true', 'heat': str(heat)},
-                                  'apply': {'model': f'mcremix:block/rocket/{model}_lit_{heat}'}})
+                                  'apply': {'model': f'esoterra_core:block/rocket/{model}_lit_{heat}'}})
             else:
-                cases.append({'when': {'part': str(part)}, 'apply': {'model': f'mcremix:block/rocket/{model}'}})
+                cases.append({'when': {'part': str(part)}, 'apply': {'model': f'esoterra_core:block/rocket/{model}'}})
         G.write_json(G.asset('blockstates', block + '.json'), {'multipart': cases})
 
 
@@ -1245,5 +1245,5 @@ def fusion_heater():
         **base, 'textures': {**textures, 'plasma': tex('fusion_heater_plasma'), 'glow': tex('fusion_heater_top_glow')},
         'elements': [cube(), glow]})
     G.write_json(G.asset('blockstates', 'fusion_heater.json'), {'variants': {
-        'lit=false': {'model': 'mcremix:block/fusion_heater'}, 'lit=true': {'model': 'mcremix:block/fusion_heater_lit'}}})
-    G.write_json(G.asset('models', 'item', 'fusion_heater.json'), {'parent': 'mcremix:block/fusion_heater'})
+        'lit=false': {'model': 'esoterra_core:block/fusion_heater'}, 'lit=true': {'model': 'esoterra_core:block/fusion_heater_lit'}}})
+    G.write_json(G.asset('models', 'item', 'fusion_heater.json'), {'parent': 'esoterra_core:block/fusion_heater'})

@@ -3,10 +3,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "mcremix:coke"
+      "tag": "esoterra_core:coke"
     },
     {
-      "item": "mcremix:bakelite"
+      "item": "esoterra_core:bakelite"
     },
     {
       "tag": "forge:wires/copper"

@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "key": {
+    "T": {
+      "tag": "forge:plates/titanium"
+    },
+    "M": {
+      "item": "powergrid:magnet"
+    },
+    "A": {
+      "item": "esoterra_core:aluminium_fluid_tank"
+    },
+    "C": {
+      "item": "powergrid:integrated_circuit"
+    }
+  },
+  "pattern": [
+    "TMT",
+    "MAM",
+    "TCT"
+  ],
+  "result": {
+    "item": "esoterra_core:fusion_heater"
+  }
+}

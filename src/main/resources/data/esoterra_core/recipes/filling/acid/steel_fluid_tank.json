@@ -1,0 +1,25 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    [
+      {
+        "type": "forge:partial_nbt",
+        "item": "esoterra_core:steel_fluid_tank",
+        "nbt": {
+          "BlockStateTag": {
+            "patina": "exposed"
+          }
+        }
+      }
+    ],
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:steel_fluid_tank"
+    }
+  ]
+}

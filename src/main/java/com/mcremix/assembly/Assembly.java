@@ -291,14 +291,14 @@ public final class Assembly {
 			if (!first)
 				list.append(", ");
 			first = false;
-			list.append(Component.translatable("mcremix.assembly.count", entry.getValue(), entry.getKey().getName()));
+			list.append(Component.translatable("esoterra_core.assembly.count", entry.getValue(), entry.getKey().getName()));
 		}
-		MutableComponent line = first ? Component.translatable("mcremix.assembly.clear")
-			: Component.translatable("mcremix.assembly.needs", list);
+		MutableComponent line = first ? Component.translatable("esoterra_core.assembly.clear")
+			: Component.translatable("esoterra_core.assembly.needs", list);
 		if (plan.blocked() > 0)
-			line.append(" ").append(Component.translatable("mcremix.assembly.blocked", plan.blocked())
+			line.append(" ").append(Component.translatable("esoterra_core.assembly.blocked", plan.blocked())
 				.withStyle(ChatFormatting.RED));
-		return Component.translatable("mcremix.assembly.of", plan.blueprint().icon().getHoverName(), line)
+		return Component.translatable("esoterra_core.assembly.of", plan.blueprint().icon().getHoverName(), line)
 			.withStyle(ChatFormatting.GOLD);
 	}
 

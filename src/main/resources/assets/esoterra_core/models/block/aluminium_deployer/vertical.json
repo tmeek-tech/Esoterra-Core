@@ -1,0 +1,12 @@
+{
+  "parent": "create:block/deployer/vertical",
+  "textures": {
+    "5": "esoterra_core:block/machine/aluminium/andesite_casing_piston",
+    "6": "esoterra_core:block/machine/aluminium/piston_bottom",
+    "7": "esoterra_core:block/machine/aluminium/piston_inner",
+    "particle": "esoterra_core:block/aluminium_casing",
+    "gearbox_top": "esoterra_core:block/aluminium_casing",
+    "gearbox": "esoterra_core:block/aluminium_gearbox",
+    "andesite_casing_short": "esoterra_core:block/machine/aluminium/andesite_casing_short"
+  }
+}

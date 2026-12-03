@@ -39,33 +39,33 @@ public abstract class OpenEndedPipeMixin extends FlowSource implements OpenEndSt
 	private BlockPos outputPos;
 
 	@Unique
-	private OpenEndStream mcremix$stream;
+	private OpenEndStream esoterra_core$stream;
 
 	private OpenEndedPipeMixin(BlockFace location) {
 		super(location);
 	}
 
 	@Override
-	public OpenEndStream mcremix$stream() {
-		if (mcremix$stream == null) {
+	public OpenEndStream esoterra_core$stream() {
+		if (esoterra_core$stream == null) {
 			BlockPos d = outputPos.subtract(pos);
-			mcremix$stream = new OpenEndStream(pos, Direction.fromDelta(d.getX(), d.getY(), d.getZ()));
+			esoterra_core$stream = new OpenEndStream(pos, Direction.fromDelta(d.getX(), d.getY(), d.getZ()));
 		}
-		return mcremix$stream;
+		return esoterra_core$stream;
 	}
 
 	@ModifyExpressionValue(method = "removeFluidFromSpace", at = @At(value = "NEW", target = "net/minecraftforge/fluids/FluidStack"))
-	private FluidStack mcremix$wildWater(FluidStack drawn) {
+	private FluidStack esoterra_core$wildWater(FluidStack drawn) {
 		OpenEndedPipe pipe = (OpenEndedPipe) (Object) this;
 		return WildWater.drawn(pipe.getWorld(), pipe.getOutputPos(), drawn);
 	}
 
 	@Inject(method = "provideFluidToSpace", at = @At("HEAD"), cancellable = true)
-	private void mcremix$thrown(FluidStack fluid, boolean simulate, CallbackInfoReturnable<Boolean> cir) {
+	private void esoterra_core$thrown(FluidStack fluid, boolean simulate, CallbackInfoReturnable<Boolean> cir) {
 		if (world instanceof ServerLevel level && level.isLoaded(outputPos)
 			&& PipeStreams.throwsInto(level, outputPos, fluid)
 			&& FluidHelper.hasBlockState(fluid.getFluid()))
-			cir.setReturnValue(mcremix$stream().provide(level, fluid, simulate));
+			cir.setReturnValue(esoterra_core$stream().provide(level, fluid, simulate));
 	}
 
 	/** Every tick something flows out of the end (or in, which it ignores). */
@@ -73,17 +73,17 @@ public abstract class OpenEndedPipeMixin extends FlowSource implements OpenEndSt
 	public void whileFlowPresent(Level level, boolean pulling) {
 		super.whileFlowPresent(level, pulling);
 		if (!pulling)
-			mcremix$stream().tick(level);
+			esoterra_core$stream().tick(level);
 	}
 
 	@Inject(method = "serializeNBT", at = @At("RETURN"))
-	private void mcremix$writeStream(CallbackInfoReturnable<CompoundTag> cir) {
-		mcremix$stream().write(cir.getReturnValue());
+	private void esoterra_core$writeStream(CallbackInfoReturnable<CompoundTag> cir) {
+		esoterra_core$stream().write(cir.getReturnValue());
 	}
 
 	@Inject(method = "fromNBT", at = @At("RETURN"))
-	private static void mcremix$readStream(CompoundTag compound, BlockPos blockEntityPos,
+	private static void esoterra_core$readStream(CompoundTag compound, BlockPos blockEntityPos,
 		CallbackInfoReturnable<OpenEndedPipe> cir) {
-		((OpenEndStream.Holder) cir.getReturnValue()).mcremix$stream().read(compound);
+		((OpenEndStream.Holder) cir.getReturnValue()).esoterra_core$stream().read(compound);
 	}
 }

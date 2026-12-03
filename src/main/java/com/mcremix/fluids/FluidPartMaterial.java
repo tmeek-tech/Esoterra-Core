@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * What this mod's pipes, pumps and tanks are made of: brass, iron, steel or aluminium. Copper ones are Create's own.
- * How hot a fluid each can hold is data, in the {@code mcremix:fluid_ceiling/*} block tags; this decides what the part
+ * How hot a fluid each can hold is data, in the {@code esoterra_core:fluid_ceiling/*} block tags; this decides what the part
  * looks like, how it fails when something too hot goes through it, and what else its metal does: brass pipes are thin
  * and slow a line to half; iron rusts and, rusted through, leaks ({@link Leaks}); steel rusts too, but never past its
  * first stage; aluminium melts beside anything Hot. Glass pipes went in 0.51.0 (Taran).

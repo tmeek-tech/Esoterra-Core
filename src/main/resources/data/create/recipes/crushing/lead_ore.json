@@ -8,10 +8,10 @@
   "processingTime": 250,
   "results": [
     {
-      "item": "mcremix:galena"
+      "item": "esoterra_core:galena"
     },
     {
-      "item": "mcremix:galena",
+      "item": "esoterra_core:galena",
       "chance": 0.75
     },
     {

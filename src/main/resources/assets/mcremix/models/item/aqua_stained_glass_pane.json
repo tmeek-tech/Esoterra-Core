@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mcremix:block/aqua_stained_glass"
-  },
-  "render_type": "minecraft:translucent"
-}

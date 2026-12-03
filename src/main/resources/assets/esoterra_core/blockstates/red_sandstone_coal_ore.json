@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "esoterra_core:block/red_sandstone_coal_ore"
+      },
+      {
+        "model": "esoterra_core:block/red_sandstone_coal_ore_1"
+      },
+      {
+        "model": "esoterra_core:block/red_sandstone_coal_ore_2"
+      },
+      {
+        "model": "esoterra_core:block/red_sandstone_coal_ore_3"
+      }
+    ]
+  }
+}

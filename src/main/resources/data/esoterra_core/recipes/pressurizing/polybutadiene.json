@@ -1,0 +1,21 @@
+{
+  "type": "esoterra_core:pressurizing",
+  "heat": "cold",
+  "min_speed": 256,
+  "processingTime": 80,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:butadiene",
+      "amount": 125
+    },
+    {
+      "fluid": "esoterra_core:molten_sodium",
+      "amount": 5
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:polybutadiene"
+    }
+  ]
+}

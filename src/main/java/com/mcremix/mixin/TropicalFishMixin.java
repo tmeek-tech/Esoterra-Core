@@ -19,7 +19,7 @@ import net.minecraft.world.item.DyeColor;
 public abstract class TropicalFishMixin {
 	@Redirect(method = "finalizeSpawn",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/DyeColor;values()[Lnet/minecraft/world/item/DyeColor;"))
-	private DyeColor[] mcremix$vanillaColours() {
+	private DyeColor[] esoterra_core$vanillaColours() {
 		return Arrays.copyOf(DyeColor.values(), NewColour.FIRST_ID);
 	}
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_arm/base",
+  "textures": {
+    "3": "esoterra_core:block/machine/aluminium/brass_block",
+    "5": "esoterra_core:block/machine/aluminium/mechanical_arm"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=south,patina=none": {
+      "model": "esoterra_core:block/coil_winder/iron"
+    },
+    "facing=south,patina=exposed": {
+      "model": "esoterra_core:block/coil_winder/exposed_iron"
+    },
+    "facing=south,patina=weathered": {
+      "model": "esoterra_core:block/coil_winder/weathered_iron"
+    },
+    "facing=south,patina=oxidized": {
+      "model": "esoterra_core:block/coil_winder/rusted_iron"
+    },
+    "facing=south,patina=waxed": {
+      "model": "esoterra_core:block/coil_winder/iron"
+    },
+    "facing=south,patina=waxed_exposed": {
+      "model": "esoterra_core:block/coil_winder/exposed_iron"
+    },
+    "facing=south,patina=waxed_weathered": {
+      "model": "esoterra_core:block/coil_winder/weathered_iron"
+    },
+    "facing=south,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/coil_winder/rusted_iron"
+    },
+    "facing=west,patina=none": {
+      "model": "esoterra_core:block/coil_winder/iron",
+      "y": 90
+    },
+    "facing=west,patina=exposed": {
+      "model": "esoterra_core:block/coil_winder/exposed_iron",
+      "y": 90
+    },
+    "facing=west,patina=weathered": {
+      "model": "esoterra_core:block/coil_winder/weathered_iron",
+      "y": 90
+    },
+    "facing=west,patina=oxidized": {
+      "model": "esoterra_core:block/coil_winder/rusted_iron",
+      "y": 90
+    },
+    "facing=west,patina=waxed": {
+      "model": "esoterra_core:block/coil_winder/iron",
+      "y": 90
+    },
+    "facing=west,patina=waxed_exposed": {
+      "model": "esoterra_core:block/coil_winder/exposed_iron",
+      "y": 90
+    },
+    "facing=west,patina=waxed_weathered": {
+      "model": "esoterra_core:block/coil_winder/weathered_iron",
+      "y": 90
+    },
+    "facing=west,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/coil_winder/rusted_iron",
+      "y": 90
+    },
+    "facing=north,patina=none": {
+      "model": "esoterra_core:block/coil_winder/iron",
+      "y": 180
+    },
+    "facing=north,patina=exposed": {
+      "model": "esoterra_core:block/coil_winder/exposed_iron",
+      "y": 180
+    },
+    "facing=north,patina=weathered": {
+      "model": "esoterra_core:block/coil_winder/weathered_iron",
+      "y": 180
+    },
+    "facing=north,patina=oxidized": {
+      "model": "esoterra_core:block/coil_winder/rusted_iron",
+      "y": 180
+    },
+    "facing=north,patina=waxed": {
+      "model": "esoterra_core:block/coil_winder/iron",
+      "y": 180
+    },
+    "facing=north,patina=waxed_exposed": {
+      "model": "esoterra_core:block/coil_winder/exposed_iron",
+      "y": 180
+    },
+    "facing=north,patina=waxed_weathered": {
+      "model": "esoterra_core:block/coil_winder/weathered_iron",
+      "y": 180
+    },
+    "facing=north,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/coil_winder/rusted_iron",
+      "y": 180
+    },
+    "facing=east,patina=none": {
+      "model": "esoterra_core:block/coil_winder/iron",
+      "y": 270
+    },
+    "facing=east,patina=exposed": {
+      "model": "esoterra_core:block/coil_winder/exposed_iron",
+      "y": 270
+    },
+    "facing=east,patina=weathered": {
+      "model": "esoterra_core:block/coil_winder/weathered_iron",
+      "y": 270
+    },
+    "facing=east,patina=oxidized": {
+      "model": "esoterra_core:block/coil_winder/rusted_iron",
+      "y": 270
+    },
+    "facing=east,patina=waxed": {
+      "model": "esoterra_core:block/coil_winder/iron",
+      "y": 270
+    },
+    "facing=east,patina=waxed_exposed": {
+      "model": "esoterra_core:block/coil_winder/exposed_iron",
+      "y": 270
+    },
+    "facing=east,patina=waxed_weathered": {
+      "model": "esoterra_core:block/coil_winder/weathered_iron",
+      "y": 270
+    },
+    "facing=east,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/coil_winder/rusted_iron",
+      "y": 270
+    }
+  }
+}

@@ -1,7 +1,0 @@
-{
-  "parent": "mcremix:block/large_cogwheel_shaftless_base",
-  "textures": {
-    "4": "mcremix:block/iron_large_cogwheel",
-    "particle": "mcremix:block/iron_large_cogwheel"
-  }
-}

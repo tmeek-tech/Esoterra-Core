@@ -1,0 +1,31 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:acetanilide"
+    },
+    {
+      "item": "esoterra_core:acetanilide"
+    },
+    {
+      "item": "esoterra_core:acetanilide"
+    },
+    {
+      "item": "esoterra_core:acetanilide"
+    },
+    {
+      "fluid": "esoterra_core:mixed_acid",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:nitroacetanilide",
+      "count": 4
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    }
+  ]
+}

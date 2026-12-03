@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "tan_dye",
+  "ingredients": [
+    {
+      "item": "esoterra_core:ochre_dye"
+    },
+    {
+      "item": "minecraft:white_dye"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:tan_dye",
+    "count": 2
+  }
+}

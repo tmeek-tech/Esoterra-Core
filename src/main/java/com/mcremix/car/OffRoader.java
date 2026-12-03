@@ -480,7 +480,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		String why = !has(ENGINE) ? "no_engine" : (parts() & ALL_WHEELS) != ALL_WHEELS ? "no_wheels"
 			: tank.fuel <= 0 ? "no_fuel" : null;
 		if (why != null)
-			player.displayClientMessage(Component.translatable("mcremix.offroader." + why), true);
+			player.displayClientMessage(Component.translatable("esoterra_core.offroader." + why), true);
 	}
 
 	@Override
@@ -1174,7 +1174,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		if (held.is(ModOil.DIESEL_ENGINE.asItem())) {
 			// a gasoline engine or nothing (0.66.0)
 			if (!client)
-				player.displayClientMessage(Component.translatable("mcremix.offroader.not_diesel"), true);
+				player.displayClientMessage(Component.translatable("esoterra_core.offroader.not_diesel"), true);
 			return InteractionResult.sidedSuccess(client);
 		}
 		if (held.is(ModCar.BODY.get()))
@@ -1207,7 +1207,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		if (seat < 0) {
 			if (!client)
 				player.displayClientMessage(Component.translatable(
-					has(BODY) ? "mcremix.offroader.no_seat" : "mcremix.offroader.no_body"), true);
+					has(BODY) ? "esoterra_core.offroader.no_seat" : "esoterra_core.offroader.no_body"), true);
 			return InteractionResult.sidedSuccess(client);
 		}
 		if (!client) {
@@ -1320,7 +1320,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			return InteractionResult.PASS;
 		if (has(BODY)) {
 			if (!level().isClientSide)
-				player.displayClientMessage(Component.translatable("mcremix.offroader.body_in_way"), true);
+				player.displayClientMessage(Component.translatable("esoterra_core.offroader.body_in_way"), true);
 			return InteractionResult.sidedSuccess(level().isClientSide);
 		}
 		if (!level().isClientSide) {
@@ -1347,7 +1347,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 	private InteractionResult fitSeat(Player player, ItemStack held, DyeColor colour, Vector3d at) {
 		if (!has(BODY)) {
 			if (!level().isClientSide)
-				player.displayClientMessage(Component.translatable("mcremix.offroader.no_body"), true);
+				player.displayClientMessage(Component.translatable("esoterra_core.offroader.no_body"), true);
 			return InteractionResult.sidedSuccess(level().isClientSide);
 		}
 		int best = -1;
@@ -1558,18 +1558,18 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 		if (level().isClientSide)
 			return InteractionResult.SUCCESS;
 		if (!tank.takes(kind)) {
-			player.displayClientMessage(Component.translatable("mcremix.offroader.wrong_fuel"), true);
+			player.displayClientMessage(Component.translatable("esoterra_core.offroader.wrong_fuel"), true);
 			return InteractionResult.SUCCESS;
 		}
 		if (tank.fuel >= SPEC.tank - 1) {
-			player.displayClientMessage(Component.translatable("mcremix.offroader.tank_full"), true);
+			player.displayClientMessage(Component.translatable("esoterra_core.offroader.tank_full"), true);
 			return InteractionResult.SUCCESS;
 		}
 		var result = FluidUtil.tryEmptyContainerAndStow(held, tank, new PlayerMainInvWrapper(player.getInventory()),
 			(int) (SPEC.tank - tank.fuel), player, true);
 		if (result.isSuccess()) {
 			player.setItemInHand(hand, result.getResult());
-			player.displayClientMessage(Component.translatable("mcremix.offroader.fuel", (int) tank.fuel,
+			player.displayClientMessage(Component.translatable("esoterra_core.offroader.fuel", (int) tank.fuel,
 				(int) SPEC.tank), true);
 		}
 		return InteractionResult.SUCCESS;
@@ -1662,7 +1662,7 @@ public class OffRoader extends Entity implements HasCustomInventoryScreen {
 			return;
 		player.openMenu(new SimpleMenuProvider((id, inventory, p) -> chests > 1
 			? ChestMenu.sixRows(id, inventory, chest)
-			: ChestMenu.threeRows(id, inventory, chest), Component.translatable("mcremix.offroader.chest")));
+			: ChestMenu.threeRows(id, inventory, chest), Component.translatable("esoterra_core.offroader.chest")));
 	}
 
 	/** What is in its chests, all 54 slots, a second chest's after the first's. */

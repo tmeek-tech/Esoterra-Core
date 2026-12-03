@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/gantry_carriage/wheels",
+  "textures": {
+    "3": "esoterra_core:block/machine/bamboo/cogwheel",
+    "particle": "esoterra_core:block/machine/bamboo/andesite_casing"
+  }
+}

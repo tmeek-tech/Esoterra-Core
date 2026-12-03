@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:naphthalene"
+    },
+    {
+      "item": "esoterra_core:naphthalene"
+    },
+    {
+      "fluid": "esoterra_core:nitric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:nitronaphthalene",
+      "count": 2
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "processingTime": 400
+}

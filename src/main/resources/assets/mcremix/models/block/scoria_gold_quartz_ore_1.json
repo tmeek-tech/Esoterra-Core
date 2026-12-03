@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "mcremix:block/ore/scoria_gold_quartz_ore_1"
-  }
-}

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "esoterra_core:block/white_terracotta_malachite_ore"
+      },
+      {
+        "model": "esoterra_core:block/white_terracotta_malachite_ore_1"
+      },
+      {
+        "model": "esoterra_core:block/white_terracotta_malachite_ore_2"
+      },
+      {
+        "model": "esoterra_core:block/white_terracotta_malachite_ore_3"
+      }
+    ]
+  }
+}

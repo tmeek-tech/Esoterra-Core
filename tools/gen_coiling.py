@@ -171,17 +171,17 @@ def frame_elements():
 
 
 def frame_textures(look):
-    casing = 'create:block/andesite_casing' if look == 'andesite' else f'mcremix:block/{look}_casing'
+    casing = 'create:block/andesite_casing' if look == 'andesite' else f'esoterra_core:block/{look}_casing'
     # titanium's tints are on what holds a part, not on its rods
     metal = 'titanium' if look.endswith('titanium') else look
-    axis = 'create:block/axis' if look == 'andesite' else f'mcremix:block/{metal}_axis'
+    axis = 'create:block/axis' if look == 'andesite' else f'esoterra_core:block/{metal}_axis'
     return {'casing': casing, 'axis': axis, 'particle': casing}
 
 
 def shaft_textures(metal):
     if metal == 'andesite':
         return {'shaft': 'create:block/axis', 'shaft_end': 'create:block/axis_top'}
-    return {'shaft': f'mcremix:block/{metal}_axis', 'shaft_end': f'mcremix:block/{metal}_axis_top'}
+    return {'shaft': f'esoterra_core:block/{metal}_axis', 'shaft_end': f'esoterra_core:block/{metal}_axis_top'}
 
 
 def shaft_across():
@@ -196,13 +196,13 @@ def models():
     folder = lambda *path: G.asset('models', 'block', 'coil_winder', *path)
     G.write_json(folder('frame.json'), {'elements': frame_elements()})
     for look in every_look():
-        G.write_json(folder(look + '.json'), {'parent': 'mcremix:block/coil_winder/frame',
+        G.write_json(folder(look + '.json'), {'parent': 'esoterra_core:block/coil_winder/frame',
                                               'textures': frame_textures(look)})
     G.write_json(folder('bobbin.json'), {'textures': dict(BOBBIN_TEXTURES, particle=BOBBIN_TEXTURES['bobbin']),
                                          'elements': bobbin_elements()})
     for step in range(1, WIRE_STEPS + 1):
         G.write_json(folder(f'wire_{step}.json'), {
-            'textures': {'wire': 'mcremix:block/coil_winder/wire', 'particle': 'mcremix:block/coil_winder/wire'},
+            'textures': {'wire': 'esoterra_core:block/coil_winder/wire', 'particle': 'esoterra_core:block/coil_winder/wire'},
             'elements': wire_elements(step)})
     G.write_json(folder('guide.json'), {
         'textures': {'guide': 'create:block/brass_block', 'particle': 'create:block/brass_block'},
@@ -210,7 +210,7 @@ def models():
     # the item: the winder in its fresh metal, its shaft and bobbin across it and a copper coil half wound, front on
     for metal in METALS:
         textures = dict(frame_textures(metal), **shaft_textures(metal), **BOBBIN_TEXTURES,
-                        wire='mcremix:block/coil_winder/copper_wire', guide='create:block/brass_block')
+                        wire='esoterra_core:block/coil_winder/copper_wire', guide='create:block/brass_block')
         G.write_json(G.asset('models', 'item', winder(metal) + '.json'), {
             'parent': 'minecraft:block/block',
             'textures': textures,
@@ -224,7 +224,7 @@ def blockstates():
         variants = {}
         for facing, turn in FACINGS:
             for patina, look in looks(metal).items():
-                variant = {'model': f'mcremix:block/coil_winder/{look}'}
+                variant = {'model': f'esoterra_core:block/coil_winder/{look}'}
                 if turn:
                     variant['y'] = turn
                 variants[f'facing={facing},patina={patina}'] = variant
@@ -235,7 +235,7 @@ def blockstates():
 
 def part(metal, name):
     """A winder's parts in its metal: Create's own for andesite."""
-    return f'create:{name}' if metal == 'andesite' else f'mcremix:{metal}_{name}'
+    return f'create:{name}' if metal == 'andesite' else f'esoterra_core:{metal}_{name}'
 
 
 def casing(metal):
@@ -249,17 +249,17 @@ def recipes():
         G.recipe(winder(metal), {
             'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['S', 'C', 'G'],
             'key': {'S': item(part(metal, 'shaft')), 'C': item(casing(metal)), 'G': item(part(metal, 'cogwheel'))},
-            'result': item('mcremix:' + winder(metal))})
+            'result': item('esoterra_core:' + winder(metal))})
     # Power Grid's two coils, wound in place of their hand recipes; a copper coil takes 2.5 seconds at andesite's
     # 128 RPM, a resistive one, with less wire, under 2. A heating coil wound on wood would burn, so since 0.40.0 the
     # resistive one is wound on fired clay, a Brick, as real elements are. (The winder's other jobs, drawing wire and
     # rolling capacitors, are gen_powergrid's.)
     G.recipe('coiling/copper_coil', {
-        'type': 'mcremix:coiling', 'processingTime': 400, 'colour': '#c8794a',
+        'type': 'esoterra_core:coiling', 'processingTime': 400, 'colour': '#c8794a',
         'ingredients': [{'tag': 'forge:wires/copper'}] * 4 + [item('minecraft:stick')] + [item('create:cardboard')] * 2,
         'results': [item('powergrid:copper_coil')]})
     G.recipe('coiling/resistive_coil', {
-        'type': 'mcremix:coiling', 'processingTime': 300, 'colour': '#8f9294',
+        'type': 'esoterra_core:coiling', 'processingTime': 300, 'colour': '#8f9294',
         'ingredients': [{'tag': 'forge:wires/iron'}] * 4 + [item('minecraft:brick')],
         'results': [item('powergrid:resistive_coil')]})
     G.disabled('powergrid', 'crafting/copper_coil')
@@ -267,12 +267,12 @@ def recipes():
 
 
 def tags():
-    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['mcremix:' + winder(m) for m in METALS])
+    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['esoterra_core:' + winder(m) for m in METALS])
 
 
 def loot():
     for metal in METALS:
-        G.write_json(G.data('mcremix', 'loot_tables', 'blocks', winder(metal) + '.json'), G.loot_self(winder(metal)))
+        G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', winder(metal) + '.json'), G.loot_self(winder(metal)))
 
 
 def ponder_schematics():
@@ -284,7 +284,7 @@ def ponder_schematics():
     G.plate(b, 5, 'plant')
     b[(0, 1, 2)] = ('create:creative_motor', {'facing': 'east'})
     b[(1, 1, 2)] = ('create:shaft', {'axis': 'x', 'waterlogged': 'false'})
-    b[(2, 1, 2)] = ('mcremix:coil_winder', {'facing': 'north', 'patina': 'none'})
+    b[(2, 1, 2)] = ('esoterra_core:coil_winder', {'facing': 'north', 'patina': 'none'})
     b[(3, 1, 2)] = ('create:andesite_funnel', {'facing': 'east', 'extracting': 'true', 'powered': 'false',
                                                'waterlogged': 'false'})
     G.lamp_post(b, 0, 4)
@@ -297,7 +297,7 @@ def lang():
     text = {}
     speeds = {'andesite': 128, 'copper': 256, 'iron': 256, 'steel': 512, 'aluminium': 512, 'titanium': 2048}
     for metal in METALS:
-        key = 'block.mcremix.' + winder(metal)
+        key = 'block.esoterra_core.' + winder(metal)
         text[key] = G.title_case(winder(metal))
         text[key + '.tooltip.summary'] = (
             'Winds Power Grid\'s _coils_ and _capacitors_ on a bobbin turned by its _shaft_, which goes in at _either '
@@ -314,7 +314,7 @@ def lang():
         text[key + '.tooltip.behaviour2'] = (
             'A Copper Coil takes _2.5 seconds at 128 RPM_, half that at 256 and so on. Each metal turns as fast as its '
             'shafts: _andesite 128 RPM_, _copper and iron 256_, _steel and aluminium 512_, _titanium 2048_.')
-    g = 'mcremix.goggles.coil_winder.'
+    g = 'esoterra_core.goggles.coil_winder.'
     text.update({
         g + 'winding': 'Winding %s, %s%%',
         g + 'still': 'Holds enough for %s, but is not turning',
@@ -323,12 +323,12 @@ def lang():
         g + 'waiting': 'Still wants %s',
         g + 'holds': 'Holds %s %s',
         g + 'made': 'Done: %s %s',
-        'mcremix.goggles.wants.count': '%s %s',
-        'mcremix.goggles.wants.comma': ', ',
-        'mcremix.goggles.wants.and': ' and ',
-        'mcremix.jei.coiling': 'Coiling',
-        'mcremix.jei.coiling.time': '%ss at %s RPM',
-        'mcremix.jei.coiling.speed': (
+        'esoterra_core.goggles.wants.count': '%s %s',
+        'esoterra_core.goggles.wants.comma': ', ',
+        'esoterra_core.goggles.wants.and': ' and ',
+        'esoterra_core.jei.coiling': 'Coiling',
+        'esoterra_core.jei.coiling.time': '%ss at %s RPM',
+        'esoterra_core.jei.coiling.speed': (
             'At andesite\'s top speed. It winds as fast as it turns: twice as fast at 256 RPM, a copper or iron '
             'winder\'s top speed, and four times at 512, steel\'s and aluminium\'s'),
     })

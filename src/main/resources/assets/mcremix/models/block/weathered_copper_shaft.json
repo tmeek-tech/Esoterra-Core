@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/shaft",
-  "textures": {
-    "0": "mcremix:block/weathered_copper_axis",
-    "1": "mcremix:block/weathered_copper_axis_top",
-    "particle": "mcremix:block/weathered_copper_axis"
-  }
-}

@@ -29,11 +29,11 @@ import net.minecraft.world.level.Level;
  * Vanilla's chest, crafting table and barrel, which are oak's and spruce's, made from planks (and a barrel's slabs) of
  * any wood but those with one of their own: vanilla's wood's, another mod's, or more than one wood together. A wood
  * with its own makes its own instead, by its own recipe, from its planks (and slabs) all alike, so the two never both
- * fit a grid. Written as {@code mcremix:crafting_shaped_mixed_planks}, otherwise as vanilla's shaped recipes: the key is
+ * fit a grid. Written as {@code esoterra_core:crafting_shaped_mixed_planks}, otherwise as vanilla's shaped recipes: the key is
  * what JEI and the recipe book show and place (the planks without one of their own), {@code takes} gives the tag each of
  * the key's letters takes when the grid is matched ({@code minecraft:planks} unless it says otherwise; a barrel's slabs
  * {@code minecraft:wooden_slabs}), and {@code own} the planks of the woods with their own ({@code
- * mcremix:planks_with_own_chests} unless it says otherwise).
+ * esoterra_core:planks_with_own_chests} unless it says otherwise).
  */
 public class MixedPlanksRecipe extends ShapedRecipe {
 	/** The same shape with what each place takes when the grid is matched, which the grid is matched against. */

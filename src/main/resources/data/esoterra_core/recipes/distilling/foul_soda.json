@@ -1,0 +1,28 @@
+{
+  "type": "esoterra_core:distilling",
+  "heat": "warm",
+  "processingTime": 600,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:foul_soda",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:hydrogen_sulfide",
+      "amount": 400
+    },
+    {
+      "fluid": "esoterra_core:soda_ash_solution",
+      "amount": 600
+    }
+  ],
+  "boiling_points": [
+    -60,
+    100
+  ],
+  "close": [
+    false
+  ]
+}

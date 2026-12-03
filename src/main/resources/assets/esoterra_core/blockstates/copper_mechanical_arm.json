@@ -1,0 +1,60 @@
+{
+  "variants": {
+    "ceiling=false,patina=none": {
+      "model": "esoterra_core:block/copper_mechanical_arm/block"
+    },
+    "ceiling=false,patina=exposed": {
+      "model": "esoterra_core:block/exposed_copper_mechanical_arm/block"
+    },
+    "ceiling=false,patina=weathered": {
+      "model": "esoterra_core:block/weathered_copper_mechanical_arm/block"
+    },
+    "ceiling=false,patina=oxidized": {
+      "model": "esoterra_core:block/oxidized_copper_mechanical_arm/block"
+    },
+    "ceiling=false,patina=waxed": {
+      "model": "esoterra_core:block/copper_mechanical_arm/block"
+    },
+    "ceiling=false,patina=waxed_exposed": {
+      "model": "esoterra_core:block/exposed_copper_mechanical_arm/block"
+    },
+    "ceiling=false,patina=waxed_weathered": {
+      "model": "esoterra_core:block/weathered_copper_mechanical_arm/block"
+    },
+    "ceiling=false,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/oxidized_copper_mechanical_arm/block"
+    },
+    "ceiling=true,patina=none": {
+      "model": "esoterra_core:block/copper_mechanical_arm/block",
+      "x": 180
+    },
+    "ceiling=true,patina=exposed": {
+      "model": "esoterra_core:block/exposed_copper_mechanical_arm/block",
+      "x": 180
+    },
+    "ceiling=true,patina=weathered": {
+      "model": "esoterra_core:block/weathered_copper_mechanical_arm/block",
+      "x": 180
+    },
+    "ceiling=true,patina=oxidized": {
+      "model": "esoterra_core:block/oxidized_copper_mechanical_arm/block",
+      "x": 180
+    },
+    "ceiling=true,patina=waxed": {
+      "model": "esoterra_core:block/copper_mechanical_arm/block",
+      "x": 180
+    },
+    "ceiling=true,patina=waxed_exposed": {
+      "model": "esoterra_core:block/exposed_copper_mechanical_arm/block",
+      "x": 180
+    },
+    "ceiling=true,patina=waxed_weathered": {
+      "model": "esoterra_core:block/weathered_copper_mechanical_arm/block",
+      "x": 180
+    },
+    "ceiling=true,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/oxidized_copper_mechanical_arm/block",
+      "x": 180
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "minecraft:iron_axe"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_iron",
+    "amount": 135
+  }
+}

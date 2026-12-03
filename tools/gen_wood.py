@@ -11,7 +11,7 @@ table ... Make the textures high quality"), which this saves.
 
 Eight of a wood's own planks make its chest and four its table, six with two of its slabs its barrel, and its chest
 with a tripwire hook its trapped chest. Vanilla's wood's planks, planks of different woods, or another mod's make
-vanilla's, through the recipe type mcremix:crafting_shaped_mixed_planks (MixedPlanksRecipe), so there is never more
+vanilla's, through the recipe type esoterra_core:crafting_shaped_mixed_planks (MixedPlanksRecipe), so there is never more
 than one answer in the grid. Every recipe that takes vanilla's chest (the hopper, chest minecart, shulker box and chest
 boats) takes any wood's, every one that takes vanilla's crafting table (Create's blueprint and mechanical crafter) any
 wood's, and every one that takes vanilla's barrel (Create's postboxes) any wood's.
@@ -62,7 +62,7 @@ def names(kind):
 
 
 def m(ids):
-    return [f'mcremix:{i}' for i in ids]
+    return [f'esoterra_core:{i}' for i in ids]
 
 
 # ------------------------------------------------------------------------------------------------ textures
@@ -101,27 +101,27 @@ def models():
         for kind in ('chest', 'trapped_chest'):
             name = f'{w}_{kind}'
             D.model(name, {'textures': {'particle': f'minecraft:block/{w}_planks'}})
-            D.states(name, {'variants': {'': {'model': f'mcremix:block/{name}'}}})
+            D.states(name, {'variants': {'': {'model': f'esoterra_core:block/{name}'}}})
             D.item_model(name, {'parent': vanilla_model('item/chest'),
                                 'textures': {'particle': f'minecraft:block/{w}_planks'}})
         name = f'{w}_crafting_table'
-        tex = lambda face: f'mcremix:block/{name}_{face}'
+        tex = lambda face: f'esoterra_core:block/{name}_{face}'
         D.model(name, {'parent': vanilla_model('block/cube'), 'textures': {
             'down': f'minecraft:block/{w}_planks', 'up': tex('top'), 'north': tex('front'), 'west': tex('front'),
             'east': tex('side'), 'south': tex('side'), 'particle': tex('front')}})
-        D.states(name, {'variants': {'': {'model': f'mcremix:block/{name}'}}})
-        D.item_model(name, {'parent': f'mcremix:block/{name}'})
+        D.states(name, {'variants': {'': {'model': f'esoterra_core:block/{name}'}}})
+        D.item_model(name, {'parent': f'esoterra_core:block/{name}'})
     # a barrel as vanilla's: its top shut or open, turned to face the way it was placed
     states = C.jar_json(C.MC, 'assets/minecraft/blockstates/barrel.json')
     for w in BARREL_WOODS:
         name = f'{w}_barrel'
-        tex = lambda face: f'mcremix:block/{name}_{face}'
+        tex = lambda face: f'esoterra_core:block/{name}_{face}'
         for model, top in ((name, tex('top')), (name + '_open', tex('top_open'))):
             D.model(model, {'parent': vanilla_model('block/cube_bottom_top'),
                             'textures': {'bottom': tex('bottom'), 'side': tex('side'), 'top': top}})
-        D.states(name, {'variants': {k: dict(v, model=v['model'].replace('minecraft:block/barrel', 'mcremix:block/' + name))
+        D.states(name, {'variants': {k: dict(v, model=v['model'].replace('minecraft:block/barrel', 'esoterra_core:block/' + name))
                                      for k, v in states['variants'].items()}})
-        D.item_model(name, {'parent': f'mcremix:block/{name}'})
+        D.item_model(name, {'parent': f'esoterra_core:block/{name}'})
 
 
 # ------------------------------------------------------------------------------------------------ data
@@ -130,24 +130,24 @@ def loot():
     """As vanilla's: a chest or barrel keeps the name it was given in an anvil, a crafting table is itself."""
     for kind in KINDS + ('barrel',):
         for name in names(kind):
-            entry = {'type': 'minecraft:item', 'name': 'mcremix:' + name}
+            entry = {'type': 'minecraft:item', 'name': 'esoterra_core:' + name}
             if kind != 'crafting_table':
                 entry['functions'] = [{'function': 'minecraft:copy_name', 'source': 'block_entity'}]
-            G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), {
+            G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), {
                 'type': 'minecraft:block',
                 'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [entry],
                            'conditions': [{'condition': 'minecraft:survives_explosion'}]}],
-                'random_sequence': f'mcremix:blocks/{name}'})
+                'random_sequence': f'esoterra_core:blocks/{name}'})
 
 
 # vanilla's own planks of a wood with no chest of its own, or another mod's: what makes vanilla's chest and table
 OTHER_PLANKS = {'type': 'forge:difference', 'base': {'tag': 'minecraft:planks'},
-                'subtracted': {'tag': 'mcremix:planks_with_own_chests'}}
+                'subtracted': {'tag': 'esoterra_core:planks_with_own_chests'}}
 # and the planks and slabs of a wood with no barrel of its own (spruce's), or another mod's: what makes vanilla's barrel
 BARREL_PLANKS = {'type': 'forge:difference', 'base': {'tag': 'minecraft:planks'},
-                 'subtracted': {'tag': 'mcremix:planks_with_own_barrels'}}
+                 'subtracted': {'tag': 'esoterra_core:planks_with_own_barrels'}}
 BARREL_SLABS = {'type': 'forge:difference', 'base': {'tag': 'minecraft:wooden_slabs'},
-                'subtracted': {'tag': 'mcremix:slabs_with_own_barrels'}}
+                'subtracted': {'tag': 'esoterra_core:slabs_with_own_barrels'}}
 CHEST = ['###', '# #', '###']
 TABLE = ['##', '##']
 BARREL = ['PSP', 'P P', 'PSP']
@@ -161,34 +161,34 @@ def recipes():
     for w in WOODS:
         own = {'item': f'minecraft:{w}_planks'}
         G.recipe(f'{w}_chest', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'group': 'chest',
-                                'pattern': CHEST, 'key': {'#': own}, 'result': {'item': f'mcremix:{w}_chest'},
+                                'pattern': CHEST, 'key': {'#': own}, 'result': {'item': f'esoterra_core:{w}_chest'},
                                 'show_notification': True})
         G.recipe(f'{w}_trapped_chest', {'type': 'minecraft:crafting_shapeless', 'category': 'redstone',
                                         'group': 'trapped_chest',
-                                        'ingredients': [{'item': f'mcremix:{w}_chest'},
+                                        'ingredients': [{'item': f'esoterra_core:{w}_chest'},
                                                         {'item': 'minecraft:tripwire_hook'}],
-                                        'result': {'item': f'mcremix:{w}_trapped_chest'}})
+                                        'result': {'item': f'esoterra_core:{w}_trapped_chest'}})
         G.recipe(f'{w}_crafting_table', {'type': 'minecraft:crafting_shaped', 'category': 'misc',
                                          'group': 'crafting_table', 'pattern': TABLE, 'key': {'#': own},
-                                         'result': {'item': f'mcremix:{w}_crafting_table'},
+                                         'result': {'item': f'esoterra_core:{w}_crafting_table'},
                                          'show_notification': False})
     for w in BARREL_WOODS:
         G.recipe(f'{w}_barrel', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'group': 'barrel',
                                  'pattern': BARREL, 'key': {'P': {'item': f'minecraft:{w}_planks'},
                                                             'S': {'item': f'minecraft:{w}_slab'}},
-                                 'result': {'item': f'mcremix:{w}_barrel'}, 'show_notification': True})
+                                 'result': {'item': f'esoterra_core:{w}_barrel'}, 'show_notification': True})
     # vanilla's from oak, mixed or other mods' planks (the key is what JEI and the recipe book show; MixedPlanksRecipe
     # takes any planks but all one wood that has its own)
-    vanilla_recipe('chest', {'type': 'mcremix:crafting_shaped_mixed_planks', 'category': 'misc', 'group': 'chest',
+    vanilla_recipe('chest', {'type': 'esoterra_core:crafting_shaped_mixed_planks', 'category': 'misc', 'group': 'chest',
                              'pattern': CHEST, 'key': {'#': OTHER_PLANKS}, 'result': {'item': 'minecraft:chest'},
                              'show_notification': True})
-    vanilla_recipe('crafting_table', {'type': 'mcremix:crafting_shaped_mixed_planks', 'category': 'misc',
+    vanilla_recipe('crafting_table', {'type': 'esoterra_core:crafting_shaped_mixed_planks', 'category': 'misc',
                                       'group': 'crafting_table', 'pattern': TABLE, 'key': {'#': OTHER_PLANKS},
                                       'result': {'item': 'minecraft:crafting_table'}, 'show_notification': False})
-    vanilla_recipe('barrel', {'type': 'mcremix:crafting_shaped_mixed_planks', 'category': 'misc', 'group': 'barrel',
+    vanilla_recipe('barrel', {'type': 'esoterra_core:crafting_shaped_mixed_planks', 'category': 'misc', 'group': 'barrel',
                               'pattern': BARREL, 'key': {'P': BARREL_PLANKS, 'S': BARREL_SLABS},
                               'takes': {'P': 'minecraft:planks', 'S': 'minecraft:wooden_slabs'},
-                              'own': 'mcremix:planks_with_own_barrels',
+                              'own': 'esoterra_core:planks_with_own_barrels',
                               'result': {'item': 'minecraft:barrel'}, 'show_notification': True})
     trapped = C.jar_json(C.MC, 'data/minecraft/recipes/trapped_chest.json')
     trapped['group'] = 'trapped_chest'
@@ -198,17 +198,17 @@ def recipes():
                                                  'cherry')]
     for path in ['hopper', 'chest_minecart', 'shulker_box', 'bamboo_chest_raft'] + chest_boats:
         vanilla_recipe(path, swapped(C.jar_json(C.MC, f'data/minecraft/recipes/{path}.json'),
-                                     'minecraft:chest', 'mcremix:wooden_chests'))
+                                     'minecraft:chest', 'esoterra_core:wooden_chests'))
     # and what takes vanilla's crafting table, any wood's
     for path in ('crafting/appliances/crafting_blueprint', 'crafting/kinetics/mechanical_crafter'):
         G.write_json(G.data('create', 'recipes', path + '.json'),
                      swapped(C.jar_json(C.CREATE, f'data/create/recipes/{path}.json'),
-                             'minecraft:crafting_table', 'mcremix:crafting_tables'))
+                             'minecraft:crafting_table', 'esoterra_core:crafting_tables'))
     # and what takes vanilla's barrel, any wood's: Create's postboxes, its own colours' and the new colours' (written
     # by gen_colours before this)
     for path in postboxes('recipes'):
         G.write_json(G.data('create', 'recipes', path + '.json'),
-                     swapped(postbox_json('recipes', path), 'minecraft:barrel', 'mcremix:wooden_barrels'))
+                     swapped(postbox_json('recipes', path), 'minecraft:barrel', 'esoterra_core:wooden_barrels'))
 
 
 POSTBOX_DIR = 'crafting/logistics'
@@ -269,28 +269,28 @@ def advancements():
     for path in postboxes('advancements'):
         adv = postbox_json('advancements', path)
         assert adv['criteria']['has_barrel']['conditions']['items'] == [{'items': ['minecraft:barrel']}], path
-        adv['criteria']['has_barrel']['conditions']['items'] = [{'tag': 'mcremix:wooden_barrels'}]
+        adv['criteria']['has_barrel']['conditions']['items'] = [{'tag': 'esoterra_core:wooden_barrels'}]
         G.write_json(G.data('create', 'advancements', 'recipes', 'building_blocks', *(path + '.json').split('/')), adv)
     root = C.jar_json(C.MC, 'data/minecraft/advancements/story/root.json')
     assert root['criteria']['crafting_table']['conditions']['items'] == [{'items': ['minecraft:crafting_table']}]
-    root['criteria']['crafting_table']['conditions']['items'] = [{'tag': 'mcremix:crafting_tables'}]
+    root['criteria']['crafting_table']['conditions']['items'] = [{'tag': 'esoterra_core:crafting_tables'}]
     G.write_json(G.data('minecraft', 'advancements', 'story', 'root.json'), root)
     # and Create's blueprint, which takes any wood's table, comes to the book once the player holds any wood's
     path = 'recipes/misc/crafting/appliances/crafting_blueprint'
     blueprint = C.jar_json(C.CREATE, f'data/create/advancements/{path}.json')
     assert blueprint['criteria']['has_item']['conditions']['items'] == [{'items': ['minecraft:crafting_table']}]
-    blueprint['criteria']['has_item']['conditions']['items'] = [{'tag': 'mcremix:crafting_tables'}]
+    blueprint['criteria']['has_item']['conditions']['items'] = [{'tag': 'esoterra_core:crafting_tables'}]
     G.write_json(G.data('create', 'advancements', path + '.json'), blueprint)
 
 
 def unlock(group, recipe, criterion, items):
-    G.write_json(G.data('mcremix', 'advancements', 'recipes', group, recipe + '.json'), {
+    G.write_json(G.data('esoterra_core', 'advancements', 'recipes', group, recipe + '.json'), {
         'parent': 'minecraft:recipes/root',
         'criteria': {
             criterion: {'conditions': {'items': items}, 'trigger': 'minecraft:inventory_changed'},
-            'has_the_recipe': {'conditions': {'recipe': 'mcremix:' + recipe}, 'trigger': 'minecraft:recipe_unlocked'}},
+            'has_the_recipe': {'conditions': {'recipe': 'esoterra_core:' + recipe}, 'trigger': 'minecraft:recipe_unlocked'}},
         'requirements': [[criterion, 'has_the_recipe']],
-        'rewards': {'recipes': ['mcremix:' + recipe]},
+        'rewards': {'recipes': ['esoterra_core:' + recipe]},
         'sends_telemetry_event': False})
 
 
@@ -314,12 +314,12 @@ def tags():
     D.add_tag('minecraft', 'items', 'non_flammable_wood',
               m(f'{w}_{kind}' for w in FIREPROOF for kind in KINDS + ('barrel',)))
     # what recipes take in place of vanilla's chest and crafting table, and the planks that make their own
-    D.add_tag('mcremix', 'items', 'wooden_chests', ['minecraft:chest'] + m(chests))
-    D.add_tag('mcremix', 'items', 'crafting_tables', ['minecraft:crafting_table'] + m(tables))
-    D.add_tag('mcremix', 'items', 'planks_with_own_chests', [f'minecraft:{w}_planks' for w in WOODS])
-    D.add_tag('mcremix', 'items', 'wooden_barrels', ['minecraft:barrel'] + m(barrels))
-    D.add_tag('mcremix', 'items', 'planks_with_own_barrels', [f'minecraft:{w}_planks' for w in BARREL_WOODS])
-    D.add_tag('mcremix', 'items', 'slabs_with_own_barrels', [f'minecraft:{w}_slab' for w in BARREL_WOODS])
+    D.add_tag('esoterra_core', 'items', 'wooden_chests', ['minecraft:chest'] + m(chests))
+    D.add_tag('esoterra_core', 'items', 'crafting_tables', ['minecraft:crafting_table'] + m(tables))
+    D.add_tag('esoterra_core', 'items', 'planks_with_own_chests', [f'minecraft:{w}_planks' for w in WOODS])
+    D.add_tag('esoterra_core', 'items', 'wooden_barrels', ['minecraft:barrel'] + m(barrels))
+    D.add_tag('esoterra_core', 'items', 'planks_with_own_barrels', [f'minecraft:{w}_planks' for w in BARREL_WOODS])
+    D.add_tag('esoterra_core', 'items', 'slabs_with_own_barrels', [f'minecraft:{w}_slab' for w in BARREL_WOODS])
 
 
 def lang():
@@ -327,10 +327,10 @@ def lang():
     text = {}
     for w in WOODS:
         wood = vanilla_names[f'block.minecraft.{w}_planks'].removesuffix(' Planks')
-        text[f'block.mcremix.{w}_chest'] = f'{wood} Chest'
-        text[f'block.mcremix.{w}_trapped_chest'] = f'Trapped {wood} Chest'
-        text[f'block.mcremix.{w}_crafting_table'] = f'{wood} Crafting Table'
+        text[f'block.esoterra_core.{w}_chest'] = f'{wood} Chest'
+        text[f'block.esoterra_core.{w}_trapped_chest'] = f'Trapped {wood} Chest'
+        text[f'block.esoterra_core.{w}_crafting_table'] = f'{wood} Crafting Table'
     for w in BARREL_WOODS:
         wood = vanilla_names[f'block.minecraft.{w}_planks'].removesuffix(' Planks')
-        text[f'block.mcremix.{w}_barrel'] = f'{wood} Barrel'
+        text[f'block.esoterra_core.{w}_barrel'] = f'{wood} Barrel'
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

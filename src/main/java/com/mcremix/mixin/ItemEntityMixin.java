@@ -13,7 +13,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 @Mixin(ItemEntity.class)
 public abstract class ItemEntityMixin {
 	@ModifyConstant(method = "tick", constant = @Constant(doubleValue = -0.04D))
-	private double mcremix$moonGravity(double gravity) {
+	private double esoterra_core$moonGravity(double gravity) {
 		return Moon.is(((Entity) (Object) this).level()) ? gravity * Moon.GRAVITY : gravity;
 	}
 }

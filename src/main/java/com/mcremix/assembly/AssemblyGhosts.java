@@ -70,7 +70,7 @@ public final class AssemblyGhosts {
 		if (plan == null)
 			return;
 		for (Blueprint.Need need : plan.needs()) {
-			Object slot = "mcremix_assembly_" + need.pos().asLong();
+			Object slot = "esoterra_core_assembly_" + need.pos().asLong();
 			if (need.block() != null) {
 				BlockState ghost = need.block().defaultBlockState();
 				GhostBlocks.getInstance().showGhost(slot, new Ghost(ghost, need.pos()),

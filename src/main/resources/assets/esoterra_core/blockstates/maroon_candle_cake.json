@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "esoterra_core:block/maroon_candle_cake"
+    },
+    "lit=true": {
+      "model": "esoterra_core:block/maroon_candle_cake_lit"
+    }
+  }
+}

@@ -45,9 +45,9 @@ public enum TubeColour implements StringRepresentable {
 		return name;
 	}
 
-	/** The words for it: "mcremix.argon_tube.colour." and its name. */
+	/** The words for it: "esoterra_core.argon_tube.colour." and its name. */
 	public String translationKey() {
-		return "mcremix.argon_tube.colour." + name;
+		return "esoterra_core.argon_tube.colour." + name;
 	}
 
 	@Nullable

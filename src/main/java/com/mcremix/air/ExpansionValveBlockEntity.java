@@ -421,7 +421,7 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 	// ------------------------------------------------------------------------------------------------ goggles
 
 	private static MutableComponent lang(String key, Object... args) {
-		return Component.translatable("mcremix.goggles.expansion_valve." + key, args);
+		return Component.translatable("esoterra_core.goggles.expansion_valve." + key, args);
 	}
 
 	private static Component line(Component text) {

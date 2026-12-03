@@ -60,7 +60,7 @@ public final class RocketSurvey {
 	}
 
 	/**
-	 * What stops a launch ({@code blocking}), or only warns: a lang key under {@code mcremix.rocket.problem.}. An
+	 * What stops a launch ({@code blocking}), or only warns: a lang key under {@code esoterra_core.rocket.problem.}. An
 	 * argument that is a block's lang key is shown as its name.
 	 */
 	public record Problem(String key, boolean blocking, List<String> args) {
@@ -68,7 +68,7 @@ public final class RocketSurvey {
 			Object[] shown = args.stream()
 				.map(a -> a.startsWith("block.") ? (Object) Component.translatable(a) : a)
 				.toArray();
-			return Component.translatable("mcremix.rocket.problem." + key, shown);
+			return Component.translatable("esoterra_core.rocket.problem." + key, shown);
 		}
 
 		CompoundTag write() {
@@ -485,7 +485,7 @@ public final class RocketSurvey {
 	}
 
 	private static String blockKey(RocketStack.Section section) {
-		return "block.mcremix." + switch (section.kind()) {
+		return "block.esoterra_core." + switch (section.kind()) {
 			case PAD -> "launch_pad";
 			case ENGINE -> "rocket_engine";
 			case KEROSENE_TANK -> "rocket_kerosene_tank";
@@ -692,7 +692,7 @@ public final class RocketSurvey {
 	}
 
 	static MutableComponent lang(String key, Object... args) {
-		return Component.translatable("mcremix.goggles.rocket." + key, args);
+		return Component.translatable("esoterra_core.goggles.rocket." + key, args);
 	}
 
 	static Component line(Component text) {

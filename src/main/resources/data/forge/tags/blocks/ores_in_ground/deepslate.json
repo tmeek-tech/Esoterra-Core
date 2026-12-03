@@ -1,16 +1,16 @@
 {
   "replace": false,
   "values": [
-    "mcremix:deepslate_hematite_ore",
-    "mcremix:deepslate_magnetite_ore",
-    "mcremix:deepslate_chalcopyrite_ore",
-    "mcremix:deepslate_sphalerite_ore",
-    "mcremix:deepslate_gold_quartz_ore",
-    "mcremix:deepslate_ilmenite_ore",
-    "mcremix:deepslate_pyrite_ore",
-    "mcremix:deepslate_sulfur_ore",
-    "mcremix:deepslate_coal_ore",
-    "mcremix:deepslate_cassiterite_ore",
-    "mcremix:deepslate_galena_ore"
+    "esoterra_core:deepslate_hematite_ore",
+    "esoterra_core:deepslate_magnetite_ore",
+    "esoterra_core:deepslate_chalcopyrite_ore",
+    "esoterra_core:deepslate_sphalerite_ore",
+    "esoterra_core:deepslate_gold_quartz_ore",
+    "esoterra_core:deepslate_ilmenite_ore",
+    "esoterra_core:deepslate_pyrite_ore",
+    "esoterra_core:deepslate_sulfur_ore",
+    "esoterra_core:deepslate_coal_ore",
+    "esoterra_core:deepslate_cassiterite_ore",
+    "esoterra_core:deepslate_galena_ore"
   ]
 }

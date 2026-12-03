@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "create:netherite_diving_boots"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_netherite",
+    "amount": 45
+  }
+}

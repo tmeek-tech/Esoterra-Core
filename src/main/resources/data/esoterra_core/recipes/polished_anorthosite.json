@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "esoterra_core:anorthosite"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:polished_anorthosite",
+    "count": 4
+  }
+}

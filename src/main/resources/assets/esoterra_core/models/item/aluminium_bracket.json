@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/bracket/item",
+  "textures": {
+    "bracket": "esoterra_core:block/aluminium_bracket",
+    "plate": "esoterra_core:block/aluminium_bracket_plate"
+  }
+}

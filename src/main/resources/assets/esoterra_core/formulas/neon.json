@@ -1,0 +1,13 @@
+{
+  "formula": "Ne",
+  "fluids": [
+    "esoterra_core:neon"
+  ],
+  "atoms": [
+    {
+      "l": "Ne",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

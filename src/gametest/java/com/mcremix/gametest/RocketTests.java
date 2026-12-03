@@ -476,17 +476,17 @@ public class RocketTests {
 		// a tank under the engine, named and placed
 		List<BlockPos> engineHigh = stack(h, p(6, 2, 1), pad(), keroseneTank(), engine(), oxygenTank(), nose());
 		RocketSurvey.Problem low = problem(survey(h, p(6, 2, 1)), "out_of_order");
-		h.assertTrue(low != null && low.args().equals(List.of("block.mcremix.rocket_kerosene_tank",
+		h.assertTrue(low != null && low.args().equals(List.of("block.esoterra_core.rocket_kerosene_tank",
 			at(h.absolutePos(engineHigh.get(1).offset(1, 0, 1))))), "the tank under its engine is out of order: " + low);
 		// a tank over a cargo hold
 		stack(h, p(1, 2, 6), pad(), engine(), keroseneTank(), hold(), oxygenTank(), nose());
 		RocketSurvey.Problem overHold = problem(survey(h, p(1, 2, 6)), "out_of_order");
-		h.assertTrue(overHold != null && overHold.args().get(0).equals("block.mcremix.rocket_oxygen_tank"),
+		h.assertTrue(overHold != null && overHold.args().get(0).equals("block.esoterra_core.rocket_oxygen_tank"),
 			"a tank over a hold is out of order: " + overHold);
 		// anything on the nose
 		stack(h, p(11, 2, 6), pad(), engine(), keroseneTank(), oxygenTank(), nose(), hold());
 		RocketSurvey.Problem topped = problem(survey(h, p(11, 2, 6)), "out_of_order");
-		h.assertTrue(topped != null && topped.args().get(0).equals("block.mcremix.rocket_cargo_hold"),
+		h.assertTrue(topped != null && topped.args().get(0).equals("block.esoterra_core.rocket_cargo_hold"),
 			"the nose belongs on top: " + topped);
 
 		// a tank of kerosene and two of oxygen: empty, short of the trip; full, it gets there and no further
@@ -693,9 +693,9 @@ public class RocketTests {
 		List<Component> lines2 = new ArrayList<>();
 		((RocketPartBlockEntity) h.getBlockEntity(k2.offset(2, 1, 0))).addToGoggleTooltip(lines2, false);
 		String shown = Keys.of(lines2);
-		h.assertTrue(shown.contains("[mcremix.goggles.rocket.tank]4,000") || shown.contains("[mcremix.goggles.rocket.tank]4000"),
+		h.assertTrue(shown.contains("[esoterra_core.goggles.rocket.tank]4,000") || shown.contains("[esoterra_core.goggles.rocket.tank]4000"),
 			"goggles should show the tank's fuel: " + shown);
-		h.assertTrue(shown.contains("[mcremix.goggles.rocket.no_nose]"), "and that it has no nose yet: " + shown);
+		h.assertTrue(shown.contains("[esoterra_core.goggles.rocket.no_nose]"), "and that it has no nose yet: " + shown);
 		h.succeed();
 	}
 
@@ -807,7 +807,7 @@ public class RocketTests {
 		// a decoupler with no engine over it; a stage with no fuel tank; kerosene and hydrogen in one stage
 		stack(h, p(1, 2, 1), pad(), engine(), keroseneTank(), oxygenTank(), decoupler(), keroseneTank(), nose());
 		RocketSurvey.Problem headless = problem(survey(h, p(1, 2, 1)), "out_of_order");
-		h.assertTrue(headless != null && headless.args().get(0).equals("block.mcremix.rocket_kerosene_tank"),
+		h.assertTrue(headless != null && headless.args().get(0).equals("block.esoterra_core.rocket_kerosene_tank"),
 			"over a decoupler goes an engine: " + headless);
 		stack(h, p(11, 2, 1), pad(), engine(), oxygenTank(), decoupler(), engine(), keroseneTank(), oxygenTank(),
 			nose());
@@ -817,7 +817,7 @@ public class RocketTests {
 		h.assertTrue(problems(survey(h, p(1, 2, 11))).contains("mixed_fuels"), "one engine burns one fuel");
 		stack(h, p(11, 2, 11), pad(), decoupler(), engine(), keroseneTank(), oxygenTank(), nose());
 		RocketSurvey.Problem under = problem(survey(h, p(11, 2, 11)), "out_of_order");
-		h.assertTrue(under != null && under.args().get(0).equals("block.mcremix.rocket_decoupler"),
+		h.assertTrue(under != null && under.args().get(0).equals("block.esoterra_core.rocket_decoupler"),
 			"a decoupler goes between stages, not under the engine: " + under);
 		h.succeed();
 	}
@@ -897,7 +897,7 @@ public class RocketTests {
 			h.assertTrue(held(h, at.get(3)) == 12_000, "liquid oxygen keeps");
 			List<Component> lines2 = new ArrayList<>();
 			((RocketPartBlockEntity) h.getBlockEntity(at.get(2))).addToGoggleTooltip(lines2, false);
-			h.assertTrue(Keys.of(lines2).contains("[mcremix.goggles.rocket.boiling]"),
+			h.assertTrue(Keys.of(lines2).contains("[esoterra_core.goggles.rocket.boiling]"),
 				"goggles should say it boils away: " + Keys.of(lines2));
 			h.succeed();
 		});
@@ -932,12 +932,12 @@ public class RocketTests {
 		Item sheet = ModItems.TITANIUM_SHEET.get();
 		GT.click(h, fixer, ENGINE.offset(0, 0, 1), HATCH, 0.5, new ItemStack(sheet, 3));
 		h.assertTrue(crumpled(h, ENGINE) && fixer.getMainHandItem().getCount() == 3
-			&& actionBar(fixer).contains("[mcremix.rocket.mend_short]" + RocketEngineBlock.MEND_SHEETS),
+			&& actionBar(fixer).contains("[esoterra_core.rocket.mend_short]" + RocketEngineBlock.MEND_SHEETS),
 			"three sheets shouldn't mend it: " + actionBar(fixer));
 		GT.click(h, fixer, ENGINE.offset(0, 1, 2), HATCH, 0.5, new ItemStack(sheet, 5));
 		h.assertTrue(RocketSection.parts(Kind.ENGINE, ENGINE).stream()
 			.noneMatch(part -> RocketEngineBlock.isCrumpled(h.getBlockState(part))), "four should mend every part");
-		h.assertTrue(fixer.getMainHandItem().getCount() == 1 && actionBar(fixer).contains("[mcremix.rocket.mended]"),
+		h.assertTrue(fixer.getMainHandItem().getCount() == 1 && actionBar(fixer).contains("[esoterra_core.rocket.mended]"),
 			"using four of them: " + fixer.getMainHandItem() + ", " + actionBar(fixer));
 		RocketSurvey mended = survey(h, PAD);
 		h.assertTrue(mended.canLaunch() && problem(mended, "crumpled") == null, "mended, it can fly: "
@@ -1013,7 +1013,7 @@ public class RocketTests {
 		h.runAfterDelay(32, () -> h.succeedWhen(() -> {
 			h.assertFalse(rocket.isAlive(), "waiting for it to come down: " + rocket.altitude() + " m");
 			h.assertTrue(crumpled(h, ENGINE), "falling free from 40 m, its legs should crumple");
-			h.assertTrue(actionBar(pilot).stream().anyMatch(m -> m.startsWith("[mcremix.rocket.crumpled]")),
+			h.assertTrue(actionBar(pilot).stream().anyMatch(m -> m.startsWith("[esoterra_core.rocket.crumpled]")),
 				"its pilot should be told: " + actionBar(pilot));
 			pilot.stopRiding();
 		}));
@@ -1078,7 +1078,7 @@ public class RocketTests {
 			"each should have a seat of their own, the first the middle one");
 		TestPlayer fourth = GT.player(h, BESIDE);
 		use(h, fourth, NOSE);
-		h.assertTrue(!fourth.isPassenger() && actionBar(fourth).contains("[mcremix.rocket.full]"),
+		h.assertTrue(!fourth.isPassenger() && actionBar(fourth).contains("[esoterra_core.rocket.full]"),
 			"a fourth should find it full: " + actionBar(fourth));
 		RocketSurvey three = survey(h, PAD);
 		h.assertTrue(three.seated == 3 && three.players == 3 && three.crew == 3 * RocketPlan.RIDER_MASS,
@@ -1098,8 +1098,8 @@ public class RocketTests {
 		List<Component> lines = new ArrayList<>();
 		((RocketPartBlockEntity) h.getBlockEntity(OXYGEN.offset(2, 1, 0))).addToGoggleTooltip(lines, false);
 		String shown = Keys.of(lines);
-		h.assertTrue(shown.contains("[mcremix.goggles.rocket.counting]")
-			&& shown.contains("[mcremix.goggles.rocket.ready.to_moon]"), "goggles should show the count: " + shown);
+		h.assertTrue(shown.contains("[esoterra_core.goggles.rocket.counting]")
+			&& shown.contains("[esoterra_core.goggles.rocket.ready.to_moon]"), "goggles should show the count: " + shown);
 
 		h.runAfterDelay(LIT_BY, () -> {
 			h.assertTrue(lit(h), "the engine should light three seconds out");

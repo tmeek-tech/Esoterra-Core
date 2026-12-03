@@ -26,7 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A tree tap (0.48.0): a copper spout set in a cut in a jungle log's bark (the {@code mcremix:latex_logs} tag). From a
+ * A tree tap (0.48.0): a copper spout set in a cut in a jungle log's bark (the {@code esoterra_core:latex_logs} tag). From a
  * living tree latex drips from it into whatever stands under it: see {@link TreeTapBlockEntity}. It faces the way its
  * spout points, away from the log.
  */

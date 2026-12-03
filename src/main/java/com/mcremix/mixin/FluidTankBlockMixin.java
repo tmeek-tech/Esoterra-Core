@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class FluidTankBlockMixin {
 	// Create's classes are not remapped, so the override goes by its SRG name outside the development environment
 	@Inject(method = { "onRemove", "m_6810_" }, at = @At("HEAD"))
-	private void mcremix$breakUpVat(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving,
+	private void esoterra_core$breakUpVat(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving,
 		CallbackInfo ci) {
 		if (level.isClientSide || moving || state.is(newState.getBlock()))
 			return;
@@ -36,11 +36,11 @@ public abstract class FluidTankBlockMixin {
 			return;
 		FluidTankBlockEntity controller = tank.isController() ? tank : tank.getControllerBE();
 		if (controller != null)
-			((VatHolder) controller).mcremix$vat().breakUp();
+			((VatHolder) controller).esoterra_core$vat().breakUp();
 	}
 
 	@Inject(method = "onWrenched", at = @At("HEAD"), cancellable = true)
-	private void mcremix$keepVatShut(BlockState state, UseOnContext context,
+	private void esoterra_core$keepVatShut(BlockState state, UseOnContext context,
 		CallbackInfoReturnable<InteractionResult> cir) {
 		if (Vat.at(context.getLevel(), context.getClickedPos()) != null)
 			cir.setReturnValue(InteractionResult.PASS);

@@ -30,19 +30,19 @@ public abstract class FluidDrainingBehaviourMixin {
 	 */
 	@ModifyExpressionValue(method = { "continueSearch", "continueValidation" }, at = @At(value = "INVOKE",
 		target = "Lcom/simibubi/create/content/fluids/transfer/FluidDrainingBehaviour;maxBlocks()I"))
-	private int mcremix$endlessOil(int most) {
+	private int esoterra_core$endlessOil(int most) {
 		return OilWells.isCrude(fluid) ? 0 : most;
 	}
 
 	/** ... whatever the server's bottomless fluid settings say. */
 	@ModifyExpressionValue(method = { "continueSearch", "continueValidation" }, at = @At(value = "INVOKE",
 		target = "Lcom/simibubi/create/content/fluids/transfer/FluidDrainingBehaviour;canDrainInfinitely(Lnet/minecraft/world/level/material/Fluid;)Z"))
-	private boolean mcremix$oilBottomless(boolean bottomless) {
+	private boolean esoterra_core$oilBottomless(boolean bottomless) {
 		return bottomless || OilWells.isCrude(fluid);
 	}
 
 	@ModifyReturnValue(method = "getDrainableFluid", at = @At("RETURN"))
-	private FluidStack mcremix$wildWater(FluidStack drawn, @Local(argsOnly = true) BlockPos root) {
+	private FluidStack esoterra_core$wildWater(FluidStack drawn, @Local(argsOnly = true) BlockPos root) {
 		return WildWater.drawn(((FluidDrainingBehaviour) (Object) this).getWorld(), root, drawn);
 	}
 }

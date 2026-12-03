@@ -1,0 +1,141 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "steel_column"
+	group: ""
+	icon: "esoterra_core:steel_column_section"
+	id: "250B7BEF978DAF9D"
+	images: [ ]
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"3120A738668C125F"
+				"77A54992179DB0AA"
+			]
+			description: [
+				"Steel Column Sections join like Create's tanks, up to three across and sixteen high, each layer a section. Heat under the column boils the feed in its bottom section, and each cut condenses in its own section above, in boiling order."
+				""
+				"Every oil refinery runs on columns like this one."
+				""
+				"&7Ponder: the column section.&r"
+			]
+			id: "0CEBDB8A282691E9"
+			rewards: [ ]
+			subtitle: "Split nonstop"
+			tasks: [
+				{
+					id: "2DD71CA539244965"
+					item: "esoterra_core:steel_column_section"
+					type: "item"
+				}
+			]
+			title: "Column Sections"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0CEBDB8A282691E9"
+			]
+			description: [
+				"A Steel Condenser beside the bottom section takes the vapour from the top one. No condenser, no column. Water, cold water or coolant through its jacket sets how much it condenses, each better than the last."
+			]
+			id: "5CD85503C7FA27AB"
+			rewards: [ ]
+			subtitle: "Without one, nothing moves"
+			tasks: [
+				{
+					id: "67EA7965A66C8443"
+					item: "esoterra_core:steel_condenser"
+					type: "item"
+				}
+			]
+			title: "The Steel Condenser"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5CD85503C7FA27AB"
+			]
+			description: [
+				"A pipe on a section's side draws that section's cut. Leave one undrawn and it fills its section and stalls the whole column."
+				""
+				"Each mixture needs a section for every cut, with empty sections between close ones. Goggles say how much taller to build."
+				""
+				"&7JEI: the Distilling tab gives the sections each mixture needs.&r"
+			]
+			icon: "esoterra_core:steel_fluid_pipe"
+			id: "7B195200D9D3485B"
+			rewards: [ ]
+			subtitle: "A cut nobody draws holds everything up"
+			tasks: [
+				{
+					id: "3A95DD6950665E4C"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Draw Every Cut"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7B195200D9D3485B"
+			]
+			description: [
+				"Pipe some of the top cut back into the top section and it stands in for the empty sections close cuts need, at the cost of pace."
+				""
+				"&7Ponder: the column section.&r"
+			]
+			icon: "create:mechanical_pump"
+			id: "57C79F579F0F6029"
+			optional: true
+			rewards: [ ]
+			subtitle: "Trade pace for height"
+			tasks: [
+				{
+					id: "163FCA21620CCA7A"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Reflux"
+			x: 5.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"7B195200D9D3485B"
+			]
+			description: [
+				"Cuts leave as hot as their section: carbolic oil, creosote and vinegar come out too hot for PVC, and pitch is always warm. A Steel Condenser away from a column cools hot cuts inline."
+				""
+				"Whatever escapes over the top hangs low as solvent vapour and flashes into flame at anything &eWarm&r or hotter. Mind your furnaces."
+				""
+				"&7JEI: the Cooling Hot Cuts tab. Ponder: the steel condenser.&r"
+			]
+			id: "05AB9648C2B564F3"
+			optional: true
+			rewards: [ ]
+			subtitle: "Some cuts leave hot"
+			tasks: [
+				{
+					id: "6E57EAD1D90C22DE"
+					item: "esoterra_core:hot_creosote_bucket"
+					type: "item"
+				}
+			]
+			title: "Hot Cuts"
+			x: 5.25d
+			y: 1.75d
+		}
+	]
+	subtitle: [
+		"Distilling nonstop, every cut at once"
+	]
+	title: "The Steel Column"
+}

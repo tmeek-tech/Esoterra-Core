@@ -49,7 +49,7 @@ public abstract class BenchGlassBlockEntity extends SmartBlockEntity implements 
 	private final IFluidHandler byHand = new Handler(null, true);
 	private final LazyOptional<IFluidHandler> handCap = LazyOptional.of(() -> byHand);
 	protected HeatLevel heat = HeatLevel.COLD;
-	/** What it is doing: its goggles key, under {@code mcremix.goggles.bench}. */
+	/** What it is doing: its goggles key, under {@code esoterra_core.goggles.bench}. */
 	protected String job = "idle";
 	protected int progress;
 	protected int required;
@@ -395,17 +395,17 @@ public abstract class BenchGlassBlockEntity extends SmartBlockEntity implements 
 		addDetails(tooltip);
 		for (FluidStack fluid : contents())
 			if (!fluid.isEmpty())
-				tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.still.holds",
+				tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("esoterra_core.goggles.still.holds",
 					fluid.getDisplayName(), fluid.getAmount()).withStyle(ChatFormatting.GRAY)));
 		for (ItemStack stack : items())
 			if (!stack.isEmpty())
-				tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("mcremix.goggles.bench.item",
+				tooltip.add(CoilCondenserBlockEntity.line(Component.translatable("esoterra_core.goggles.bench.item",
 					stack.getHoverName(), stack.getCount()).withStyle(ChatFormatting.GRAY)));
 		return true;
 	}
 
 	protected Component jobLine() {
-		String key = "mcremix.goggles.bench." + job;
+		String key = "esoterra_core.goggles.bench." + job;
 		return switch (job) {
 			case "working" -> Component.translatable(key, required <= 0 ? 0 : 100 * progress / required)
 				.withStyle(ChatFormatting.GREEN);

@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:ingots/netherite"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_netherite",
+    "amount": 90
+  }
+}

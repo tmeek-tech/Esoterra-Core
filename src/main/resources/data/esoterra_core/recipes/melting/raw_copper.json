@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:raw_materials/copper"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_copper",
+    "amount": 90
+  }
+}

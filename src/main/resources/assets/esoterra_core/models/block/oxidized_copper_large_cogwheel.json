@@ -1,0 +1,9 @@
+{
+  "parent": "esoterra_core:block/large_cogwheel_base",
+  "textures": {
+    "0": "esoterra_core:block/oxidized_copper_cogwheel_axis",
+    "3": "esoterra_core:block/oxidized_copper_axis_top",
+    "4": "esoterra_core:block/oxidized_copper_large_cogwheel",
+    "particle": "esoterra_core:block/oxidized_copper_large_cogwheel"
+  }
+}

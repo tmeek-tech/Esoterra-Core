@@ -1,0 +1,13 @@
+{
+  "parent": "create:block/gantry_carriage/item",
+  "textures": {
+    "0": "esoterra_core:block/crimson_axis",
+    "10": "esoterra_core:block/machine/crimson/pinion",
+    "11": "esoterra_core:block/crimson_axis_top",
+    "12": "esoterra_core:block/machine/crimson/pinion_bottom",
+    "3": "esoterra_core:block/machine/crimson/cogwheel",
+    "9": "esoterra_core:block/machine/crimson/windmill_bearing_side",
+    "opening": "esoterra_core:block/machine/crimson/gearbox",
+    "particle": "esoterra_core:block/machine/crimson/andesite_casing"
+  }
+}

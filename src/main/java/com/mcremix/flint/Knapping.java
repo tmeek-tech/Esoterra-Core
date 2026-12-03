@@ -26,7 +26,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * Flint used on stone ({@code #mcremix:knapping_stones}) is struck against it, and the fourth strike in a row on the
+ * Flint used on stone ({@code #esoterra_core:knapping_stones}) is struck against it, and the fourth strike in a row on the
  * same block chips a flake off as Knapped Flint, using up the flint. Holding the use key strikes every few ticks, and a
  * Deployer holding flint strikes once a push. Striking another block starts again.
  */

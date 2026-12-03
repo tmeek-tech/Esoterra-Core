@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:oak_shaft",
+    "esoterra_core:spruce_shaft",
+    "esoterra_core:birch_shaft",
+    "esoterra_core:jungle_shaft",
+    "esoterra_core:acacia_shaft",
+    "esoterra_core:dark_oak_shaft",
+    "esoterra_core:mangrove_shaft",
+    "esoterra_core:cherry_shaft",
+    "esoterra_core:bamboo_shaft",
+    "esoterra_core:crimson_shaft",
+    "esoterra_core:warped_shaft"
+  ]
+}

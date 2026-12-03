@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/gearbox/item",
+  "textures": {
+    "0": "esoterra_core:block/bamboo_casing",
+    "1": "esoterra_core:block/bamboo_gearbox",
+    "particle": "esoterra_core:block/bamboo_casing",
+    "1_0": "esoterra_core:block/bamboo_axis",
+    "1_1": "esoterra_core:block/bamboo_axis_top"
+  }
+}

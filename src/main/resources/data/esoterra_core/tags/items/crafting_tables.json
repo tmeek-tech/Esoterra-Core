@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:crafting_table",
+    "esoterra_core:spruce_crafting_table",
+    "esoterra_core:birch_crafting_table",
+    "esoterra_core:jungle_crafting_table",
+    "esoterra_core:acacia_crafting_table",
+    "esoterra_core:dark_oak_crafting_table",
+    "esoterra_core:mangrove_crafting_table",
+    "esoterra_core:cherry_crafting_table",
+    "esoterra_core:bamboo_crafting_table",
+    "esoterra_core:crimson_crafting_table",
+    "esoterra_core:warped_crafting_table"
+  ]
+}

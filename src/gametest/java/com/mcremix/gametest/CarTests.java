@@ -159,7 +159,7 @@ public class CarTests {
 		ItemStack diesel = ModOil.DIESEL_ENGINE.asStack();
 		use(car, player, diesel, 0, 0.5, 1.2);
 		h.assertTrue(!car.has(OffRoader.ENGINE) && diesel.getCount() == 1, "a diesel engine went in");
-		h.assertTrue(said(player, "[mcremix.offroader.not_diesel]"), "it didn't say it won't take a diesel");
+		h.assertTrue(said(player, "[esoterra_core.offroader.not_diesel]"), "it didn't say it won't take a diesel");
 		ItemStack engine = ModOil.GASOLINE_ENGINE.asStack();
 		use(car, player, engine, 0, 0.5, 1.2);
 		h.assertTrue(car.has(OffRoader.ENGINE) && engine.isEmpty(), "the gasoline engine didn't go in");
@@ -415,7 +415,7 @@ public class CarTests {
 			use(car, player, bucket, 0.9, 0.3, -1.5);
 			h.assertTrue(car.tankFuel() == 0 && player.getMainHandItem().is(bucket.getItem()),
 				"its tank took " + wrong + ": " + car.tankFuel());
-			h.assertTrue(said(player, "[mcremix.offroader.wrong_fuel]"), "it didn't say it wants gasoline");
+			h.assertTrue(said(player, "[esoterra_core.offroader.wrong_fuel]"), "it didn't say it wants gasoline");
 		}
 		use(car, player, ModFluids.chemical(Chemical.GASOLINE).bucket().asStack(), 0.9, 0.3, -1.5);
 		use(car, player, ModFluids.chemical(Chemical.NAPHTHA).bucket().asStack(), 0.9, 0.3, -1.5);
@@ -429,7 +429,7 @@ public class CarTests {
 		h.assertTrue(Math.abs(copy.tankFuel() - 2000) < 1, "the tank's gasoline was lost on loading");
 		player.actionBar.clear();
 		use(car, player, ModFluids.chemical(Chemical.DIESEL).bucket().asStack(), 0.9, 0.3, -1.5);
-		h.assertTrue(Math.abs(car.tankFuel() - 2000) < 1 && said(player, "[mcremix.offroader.wrong_fuel]"),
+		h.assertTrue(Math.abs(car.tankFuel() - 2000) < 1 && said(player, "[esoterra_core.offroader.wrong_fuel]"),
 			"with no engine in, it took diesel: " + car.tankFuel());
 		h.succeed();
 	}

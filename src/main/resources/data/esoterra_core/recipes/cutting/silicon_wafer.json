@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:silicon_ingot"
+    }
+  ],
+  "processingTime": 100,
+  "results": [
+    {
+      "item": "esoterra_core:silicon_wafer",
+      "count": 8
+    }
+  ]
+}

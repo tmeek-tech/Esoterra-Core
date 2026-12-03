@@ -1,0 +1,20 @@
+{
+  "type": "esoterra_core:electrolysis",
+  "charge": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:hydrogen_chloride",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:chlorine",
+      "amount": 125
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 125
+    }
+  ]
+}

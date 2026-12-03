@@ -78,7 +78,7 @@ def run(gen):
 
 
 def tex(name):
-    return f'mcremix:block/arc_furnace/{name}'
+    return f'esoterra_core:block/arc_furnace/{name}'
 
 
 def save(img, name):
@@ -790,7 +790,7 @@ FACING_Y = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
 
 def blockstates():
     def apply(name, facing):
-        a = {'model': f'mcremix:block/arc_furnace/{name}'}
+        a = {'model': f'esoterra_core:block/arc_furnace/{name}'}
         if FACING_Y[facing]:
             a['y'] = FACING_Y[facing]
         return a
@@ -807,7 +807,7 @@ def blockstates():
             parts.append({'when': {'part': str(UPPER_PART), 'facing': facing, 'patina': G.patina_keys(stage)},
                           'apply': apply('upper' + sfx(stage), facing)})
     others = '|'.join(str(p) for p in range(36) if p not in (LOWER_PART, UPPER_PART))
-    parts.append({'when': {'part': others}, 'apply': {'model': 'mcremix:block/arc_furnace/part'}})
+    parts.append({'when': {'part': others}, 'apply': {'model': 'esoterra_core:block/arc_furnace/part'}})
     G.write_json(G.asset('blockstates', 'arc_furnace_part.json'), {'multipart': parts})
 
 
@@ -815,10 +815,10 @@ def blockstates():
 
 def tags():
     import gen_decor as D
-    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['mcremix:arc_furnace_part'])
+    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['esoterra_core:arc_furnace_part'])
     # both its blocks, for the quest that watches for one being looked at
-    D.add_tag('mcremix', 'blocks', 'arc_furnace', ['mcremix:arc_furnace', 'mcremix:arc_furnace_part'])
-    D.add_tag('minecraft', 'blocks', 'needs_stone_tool', ['mcremix:arc_furnace', 'mcremix:arc_furnace_part'])
+    D.add_tag('esoterra_core', 'blocks', 'arc_furnace', ['esoterra_core:arc_furnace', 'esoterra_core:arc_furnace_part'])
+    D.add_tag('minecraft', 'blocks', 'needs_stone_tool', ['esoterra_core:arc_furnace', 'esoterra_core:arc_furnace_part'])
 
 
 def furnace_blocks(b, origin, facing='north', **props):
@@ -828,9 +828,9 @@ def furnace_blocks(b, origin, facing='north', **props):
         x, y, z = part % 3, part // 9, part // 3 % 3
         state = {'facing': facing, 'lit': 'false', 'patina': 'none', **props}
         if part == 35:
-            b[(ox + x, oy + y, oz + z)] = ('mcremix:arc_furnace', state)
+            b[(ox + x, oy + y, oz + z)] = ('esoterra_core:arc_furnace', state)
         else:
-            b[(ox + x, oy + y, oz + z)] = ('mcremix:arc_furnace_part', {'part': str(part), **state})
+            b[(ox + x, oy + y, oz + z)] = ('esoterra_core:arc_furnace_part', {'part': str(part), **state})
 
 
 def ponder():
@@ -845,7 +845,7 @@ def ponder():
     b[(3, 1, 1)] = ('create:depot', {})
     b[(5, 1, 5)] = ('powergrid:creative_voltage_source', {'facing': 'west'})
     for x in (0, 1):
-        b[(x, 2, 3)] = G.axis_pipe('mcremix:steel_fluid_pipe', 'east', 'west')
+        b[(x, 2, 3)] = G.axis_pipe('esoterra_core:steel_fluid_pipe', 'east', 'west')
     G.lamp_post(b, 0, 6)
     G.save_structure('arc_furnace/intro', (7, 5, 7), b)
 
@@ -855,32 +855,32 @@ def ponder():
 def lang():
     import gen_decor as D
     text = {
-        'block.mcremix.arc_furnace': 'Arc Furnace',
-        'block.mcremix.arc_furnace_part': 'Arc Furnace',
-        'block.mcremix.arc_furnace.tooltip.summary': (
+        'block.esoterra_core.arc_furnace': 'Arc Furnace',
+        'block.esoterra_core.arc_furnace_part': 'Arc Furnace',
+        'block.esoterra_core.arc_furnace.tooltip.summary': (
             'A _Power Grid_ multiblock, _three across_ and _four tall_. An arc from '
             '_three Carbon Electrodes_ melts _titanium sponge_ into _ingots_, a _quartz briquette_ down to _crude '
             'silicon_ and _polysilicon_ into a _silicon ingot_, in a water-cooled copper vessel, since molten titanium '
             'eats any other. Funnels, arms and pipes reach it at _any_ of its blocks.'),
-        'block.mcremix.arc_furnace.tooltip.condition1': 'When powered',
-        'block.mcremix.arc_furnace.tooltip.behaviour1': (
+        'block.esoterra_core.arc_furnace.tooltip.condition1': 'When powered',
+        'block.esoterra_core.arc_furnace.tooltip.behaviour1': (
             'Wire the _transformer_\'s two terminals across a source. The arc is a heavy load of _a quarter ohm_, with '
             'no + or -: _20 V_ drive _80 A_, _1.6 kW_. It melts only from _400 W_; the more power, the faster.'),
-        'block.mcremix.arc_furnace.tooltip.condition2': 'Cooling',
-        'block.mcremix.arc_furnace.tooltip.behaviour2': (
+        'block.esoterra_core.arc_furnace.tooltip.condition2': 'Cooling',
+        'block.esoterra_core.arc_furnace.tooltip.behaviour2': (
             'It sheds only _150 W_ itself. Pipe _water_, _cold water_ or _coolant_ into its sides: its jacket carries '
             'off about _2.5 kW_ on water and gives it back _warm_.'),
-        'block.mcremix.arc_furnace.tooltip.condition4': 'Pouring',
-        'block.mcremix.arc_furnace.tooltip.behaviour4': (
+        'block.esoterra_core.arc_furnace.tooltip.condition4': 'Pouring',
+        'block.esoterra_core.arc_furnace.tooltip.behaviour4': (
             'With _16_ made, or nothing left to melt, it lifts its electrodes and _tips_, pouring onto a _depot_, '
             '_belt_ or _chest_ under its spout.'),
-        'mcremix.goggles.arc_furnace.electrodes': 'Electrodes:',
-        'mcremix.goggles.arc_furnace.no_electrode': 'none',
-        'mcremix.goggles.arc_furnace.temperature': 'Vessel: %s °C',
-        'mcremix.goggles.arc_furnace.jacket_dry': 'Jacket dry: pipe in water to cool it',
-        'mcremix.goggles.arc_furnace.no_electrodes': 'Needs a Carbon Electrode in each of its three clamps',
-        'mcremix.goggles.arc_furnace.nothing_to_melt': 'Nothing in the vessel to melt',
-        'mcremix.goggles.arc_furnace.full': 'Full: put something under its spout, or take out what it made',
-        'mcremix.goggles.arc_furnace.pouring': 'Pouring',
+        'esoterra_core.goggles.arc_furnace.electrodes': 'Electrodes:',
+        'esoterra_core.goggles.arc_furnace.no_electrode': 'none',
+        'esoterra_core.goggles.arc_furnace.temperature': 'Vessel: %s °C',
+        'esoterra_core.goggles.arc_furnace.jacket_dry': 'Jacket dry: pipe in water to cool it',
+        'esoterra_core.goggles.arc_furnace.no_electrodes': 'Needs a Carbon Electrode in each of its three clamps',
+        'esoterra_core.goggles.arc_furnace.nothing_to_melt': 'Nothing in the vessel to melt',
+        'esoterra_core.goggles.arc_furnace.full': 'Full: put something under its spout, or take out what it made',
+        'esoterra_core.goggles.arc_furnace.pouring': 'Pouring',
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

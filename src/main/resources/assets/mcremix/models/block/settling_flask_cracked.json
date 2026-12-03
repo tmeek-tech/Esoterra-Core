@@ -1,7 +1,0 @@
-{
-  "parent": "mcremix:block/settling_flask",
-  "textures": {
-    "glass": "mcremix:block/lab_glass_cracked",
-    "particle": "mcremix:block/lab_glass_cracked"
-  }
-}

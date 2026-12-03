@@ -47,7 +47,7 @@ public class BlastFurnaceCategory extends AbstractRecipeCategory<BlastFurnaceRec
 	private static final int RINGS = 1;
 
 	public BlastFurnaceCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.blast_furnace"),
+		super(TYPE, Component.translatable("esoterra_core.jei.blast_furnace"),
 			gui.createDrawableItemStack(ModBlastFurnace.HEARTH_ITEM.asStack()), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -80,10 +80,10 @@ public class BlastFurnaceCategory extends AbstractRecipeCategory<BlastFurnaceRec
 		Page.input(builder, 0, 3).addItemStacks(ores);
 		Page.input(builder, 1, 3).addItemStacks(tagged(ModTags.Items.COKE, cokes(recipe)))
 			.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(
-				"mcremix.jei.blast_furnace.coke")));
+				"esoterra_core.jei.blast_furnace.coke")));
 		Page.input(builder, 2, 3).addItemStacks(tagged(ModTags.Items.BLAST_FURNACE_FLUX, fluxes))
 			.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(
-				"mcremix.jei.blast_furnace.flux")));
+				"esoterra_core.jei.blast_furnace.flux")));
 
 		FluidStack iron = recipe.result();
 		iron.setAmount(iron.getAmount() * charged);
@@ -91,7 +91,7 @@ public class BlastFurnaceCategory extends AbstractRecipeCategory<BlastFurnaceRec
 		Page.output(builder, 1, 3, 1).addItemStack(ModItems.SLAG.asStack(fluxes));
 		Page.fluid(Page.output(builder, 2, 3, 1), Chemical.BLAST_FURNACE_GAS.stack(blast(recipe)))
 			.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(
-				"mcremix.jei.blast_furnace.gas")));
+				"esoterra_core.jei.blast_furnace.gas")));
 	}
 
 	private static List<ItemStack> tagged(TagKey<Item> tag, int count) {
@@ -107,7 +107,7 @@ public class BlastFurnaceCategory extends AbstractRecipeCategory<BlastFurnaceRec
 		Page.arrow(graphics, 3);
 		AllGuiTextures.JEI_SHADOW.render(graphics, FURNACE_X - 12, FURNACE_Y + 62);
 		drawFurnace(graphics, FURNACE_X, FURNACE_Y, SCALE, RINGS, true);
-		Page.bar(graphics, false, Component.translatable("mcremix.jei.blast_furnace.blast", blast(recipe)), null,
+		Page.bar(graphics, false, Component.translatable("esoterra_core.jei.blast_furnace.blast", blast(recipe)), null,
 			false);
 	}
 
@@ -143,8 +143,8 @@ public class BlastFurnaceCategory extends AbstractRecipeCategory<BlastFurnaceRec
 		double mouseY) {
 		if (!Page.overBar(mouseX, mouseY))
 			return;
-		tooltip.add(Component.translatable("mcremix.jei.blast_furnace.coke"));
-		tooltip.add(Component.translatable("mcremix.jei.blast_furnace.fan",
+		tooltip.add(Component.translatable("esoterra_core.jei.blast_furnace.coke"));
+		tooltip.add(Component.translatable("esoterra_core.jei.blast_furnace.fan",
 			Math.round(BlastFurnaceBlockEntity.AIR_PER_RPM)));
 	}
 }

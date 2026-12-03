@@ -20,7 +20,7 @@ public abstract class BacktankBlockEntityMixin {
 		at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;tick()V",
 			shift = At.Shift.AFTER),
 		cancellable = true)
-	private void mcremix$noAirToSqueeze(CallbackInfo ci) {
+	private void esoterra_core$noAirToSqueeze(CallbackInfo ci) {
 		if (Moon.isAirless(((BlockEntity) (Object) this).getLevel()))
 			ci.cancel();
 	}

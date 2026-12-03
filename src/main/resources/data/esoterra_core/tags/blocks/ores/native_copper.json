@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:basalt_native_copper_ore",
+    "esoterra_core:smooth_basalt_native_copper_ore",
+    "esoterra_core:blackstone_native_copper_ore",
+    "esoterra_core:scorchia_native_copper_ore",
+    "esoterra_core:scoria_native_copper_ore",
+    "esoterra_core:andesite_native_copper_ore"
+  ]
+}

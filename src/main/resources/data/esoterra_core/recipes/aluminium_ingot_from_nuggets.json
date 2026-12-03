@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "esoterra_core:aluminium_nugget"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:aluminium_ingot"
+  }
+}

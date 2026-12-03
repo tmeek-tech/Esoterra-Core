@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/bracket/pipe/ground",
-  "textures": {
-    "bracket": "mcremix:block/steel_bracket",
-    "plate": "mcremix:block/steel_bracket_plate",
-    "particle": "mcremix:block/steel_bracket_plate"
-  }
-}

@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/mechanical_saw/vertical",
+  "textures": {
+    "gearbox_top": "esoterra_core:block/blue_tinted_titanium_casing",
+    "gearbox": "esoterra_core:block/blue_tinted_titanium_gearbox",
+    "andesite_casing_short": "esoterra_core:block/machine/blue_tinted_titanium/andesite_casing_short",
+    "particle": "esoterra_core:block/machine/blue_tinted_titanium/mechanical_saw_top",
+    "mechanical_saw_top": "esoterra_core:block/machine/blue_tinted_titanium/mechanical_saw_top"
+  }
+}

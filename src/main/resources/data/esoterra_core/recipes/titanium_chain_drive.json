@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:titanium_casing"
+    },
+    {
+      "tag": "forge:nuggets/titanium"
+    },
+    {
+      "tag": "forge:nuggets/titanium"
+    },
+    {
+      "tag": "forge:nuggets/titanium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:titanium_chain_drive"
+  }
+}

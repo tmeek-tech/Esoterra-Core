@@ -1,0 +1,13 @@
+{
+  "parent": "create:block/mechanical_piston/sticky/item",
+  "textures": {
+    "0": "esoterra_core:block/machine/dark_oak/andesite_casing_piston",
+    "1": "esoterra_core:block/machine/dark_oak/piston_bottom",
+    "1_0": "esoterra_core:block/dark_oak_axis",
+    "1_1": "esoterra_core:block/dark_oak_axis_top",
+    "2": "esoterra_core:block/machine/dark_oak/gearbox",
+    "3": "esoterra_core:block/machine/dark_oak/piston_inner",
+    "4": "minecraft:block/dark_oak_planks",
+    "particle": "esoterra_core:block/dark_oak_axis"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "catwalk_grating": "esoterra_core:block/steel_catwalk_grating",
+    "catwalk_grating_side": "esoterra_core:block/steel_catwalk_grating_side",
+    "catwalk_frame": "esoterra_core:block/steel_catwalk_frame",
+    "particle": "esoterra_core:block/steel_catwalk_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#catwalk_grating",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#catwalk_grating",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#catwalk_grating_side",
+          "uv": [
+            0,
+            1,
+            16,
+            3
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#catwalk_grating_side",
+          "uv": [
+            0,
+            1,
+            16,
+            3
+          ],
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#catwalk_grating_side",
+          "uv": [
+            0,
+            1,
+            16,
+            3
+          ],
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#catwalk_grating_side",
+          "uv": [
+            0,
+            1,
+            16,
+            3
+          ],
+          "cullface": "west"
+        }
+      }
+    }
+  ]
+}

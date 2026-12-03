@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/mechanical_arm/claw_base",
+  "textures": {
+    "5": "esoterra_core:block/machine/exposed_steel/mechanical_arm"
+  }
+}

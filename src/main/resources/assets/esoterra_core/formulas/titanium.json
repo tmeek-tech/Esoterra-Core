@@ -1,0 +1,17 @@
+{
+  "formula": "Ti",
+  "items": [
+    "esoterra_core:titanium_ingot",
+    "esoterra_core:titanium_nugget",
+    "esoterra_core:titanium_sheet",
+    "esoterra_core:titanium_block",
+    "esoterra_core:titanium_sponge"
+  ],
+  "atoms": [
+    {
+      "l": "Ti",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

@@ -66,7 +66,7 @@ public class FuelEngineCategory extends AbstractRecipeCategory<FuelEngineCategor
 	}
 
 	/**
-	 * The engine's kind, its block id, which its text is under (mcremix.jei.{name}.*), its block and flywheel, speed
+	 * The engine's kind, its block id, which its text is under (esoterra_core.jei.{name}.*), its block and flywheel, speed
 	 * and strength.
 	 */
 	private final EngineFuel kind;
@@ -80,7 +80,7 @@ public class FuelEngineCategory extends AbstractRecipeCategory<FuelEngineCategor
 
 	private FuelEngineCategory(IGuiHelper gui, RecipeType<Fuel> type, EngineFuel kind, String name,
 		Supplier<? extends Block> block, PartialModel flywheel, int speed, float suPerRpm, String start) {
-		super(type, Component.translatable("mcremix.jei." + name),
+		super(type, Component.translatable("esoterra_core.jei." + name),
 			gui.createDrawableItemStack(new ItemStack(block.get())), Page.WIDTH, 48);
 		this.kind = kind;
 		this.name = name;
@@ -105,7 +105,7 @@ public class FuelEngineCategory extends AbstractRecipeCategory<FuelEngineCategor
 
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, Fuel fuel, IFocusGroup focuses) {
-		Component note = Component.translatable("mcremix.jei." + name + ".piped");
+		Component note = Component.translatable("esoterra_core.jei." + name + ".piped");
 		IRecipeSlotBuilder slot = Page.fluid(builder.addSlot(RecipeIngredientRole.INPUT, SLOT_X, SLOT_Y)
 			.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1));
 		for (FluidStack stack : fuel.stacks())
@@ -135,10 +135,10 @@ public class FuelEngineCategory extends AbstractRecipeCategory<FuelEngineCategor
 		int seconds = 1000 / FuelEngineBlockEntity.BURN / 20;
 		// the lines both engines share are under the diesel engine's keys, the first engine's
 		Component[] lines = {
-			Component.translatable("mcremix.jei.diesel_engine.speed", speed),
-			Component.translatable("mcremix.jei.diesel_engine.capacity", String.format(java.util.Locale.ROOT, "%,d", su)),
-			Component.translatable("mcremix.jei.diesel_engine.burns", FuelEngineBlockEntity.BURN, seconds),
-			Component.translatable("mcremix.jei." + name + "." + start) };
+			Component.translatable("esoterra_core.jei.diesel_engine.speed", speed),
+			Component.translatable("esoterra_core.jei.diesel_engine.capacity", String.format(java.util.Locale.ROOT, "%,d", su)),
+			Component.translatable("esoterra_core.jei.diesel_engine.burns", FuelEngineBlockEntity.BURN, seconds),
+			Component.translatable("esoterra_core.jei." + name + "." + start) };
 		int y = TEXT_Y;
 		for (Component line : lines) {
 			graphics.drawString(font, line, TEXT_X, y, JeiText.GREY, false);

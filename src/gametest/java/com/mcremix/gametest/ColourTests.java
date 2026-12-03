@@ -348,9 +348,9 @@ public class ColourTests {
 		h.assertTrue(washed.is(plum().banner.get().asItem()) && BannerBlockEntity.getPatternCount(washed) == 0,
 			"washing a plum banner left " + washed + " " + washed.getTag());
 		DispenserBlockAccessor dispenser = (DispenserBlockAccessor) Blocks.DISPENSER;
-		var vanilla = dispenser.mcremix$getDispenseMethod(new ItemStack(Items.PURPLE_CARPET));
+		var vanilla = dispenser.esoterra_core$getDispenseMethod(new ItemStack(Items.PURPLE_CARPET));
 		for (NewColour c : NewColour.values())
-			h.assertTrue(dispenser.mcremix$getDispenseMethod(new ItemStack(ColourBlocks.of(c).carpet.get())) == vanilla,
+			h.assertTrue(dispenser.esoterra_core$getDispenseMethod(new ItemStack(ColourBlocks.of(c).carpet.get())) == vanilla,
 				"a dispenser does not put " + c.id + " carpet on a llama");
 		h.succeed();
 	}
@@ -363,15 +363,15 @@ public class ColourTests {
 	public static void theRecipeBookHasTheNewColoursAsItHasVanillas(GameTestHelper h) {
 		var recipes = h.getLevel().getRecipeManager();
 		for (String id : List.of("minecraft:dye_red_wool", "minecraft:dye_red_carpet", "minecraft:dye_red_bed",
-			"mcremix:dye_plum_wool", "mcremix:dye_plum_carpet", "mcremix:dye_plum_bed")) {
+			"esoterra_core:dye_plum_wool", "esoterra_core:dye_plum_carpet", "esoterra_core:dye_plum_bed")) {
 			var recipe = recipes.byKey(new ResourceLocation(id)).orElse(null);
 			h.assertTrue(recipe instanceof CraftingRecipe crafting && crafting.category() == CraftingBookCategory.BUILDING,
 				id + " is not in the recipe book's building tab");
 		}
 		var advancements = h.getLevel().getServer().getAdvancements();
-		for (String id : List.of("mcremix:recipes/building_blocks/plum_stained_glass",
-			"mcremix:recipes/building_blocks/dye_plum_wool", "mcremix:recipes/decorations/plum_bed",
-			"mcremix:recipes/misc/lilac_dye", "mcremix:recipes/misc/orchid_dye", "mcremix:recipes/misc/sage_dye",
+		for (String id : List.of("esoterra_core:recipes/building_blocks/plum_stained_glass",
+			"esoterra_core:recipes/building_blocks/dye_plum_wool", "esoterra_core:recipes/decorations/plum_bed",
+			"esoterra_core:recipes/misc/lilac_dye", "esoterra_core:recipes/misc/orchid_dye", "esoterra_core:recipes/misc/sage_dye",
 			"create:recipes/building_blocks/crafting/kinetics/plum_seat",
 			"create:recipes/misc/crafting/kinetics/plum_valve_handle_from_other_valve_handle"))
 			h.assertTrue(advancements.getAdvancement(new ResourceLocation(id)) != null, id + " does not unlock its recipe");

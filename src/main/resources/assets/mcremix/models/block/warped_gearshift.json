@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gearshift/block",
-  "textures": {
-    "0": "mcremix:block/warped_gearshift_off",
-    "1": "mcremix:block/warped_gearbox",
-    "2": "mcremix:block/warped_frame",
-    "particle": "mcremix:block/warped_gearshift_off"
-  }
-}

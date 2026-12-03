@@ -135,7 +135,7 @@ def run(gen):
 
 
 def tex(name):
-    return f'mcremix:block/blast_furnace/{name}'
+    return f'esoterra_core:block/blast_furnace/{name}'
 
 
 def save(img, name):
@@ -888,7 +888,7 @@ def write_obj(location, shapes, frame=(0, 0, 0), colours=True, transform=None):
         f.write('# made by tools/gen_blast_furnace.py: each material takes the texture its model names after it\n')
         for material in dict.fromkeys(shape[2] for shape in shapes):
             f.write(f'newmtl {material}\nmap_Kd #{material}\n')
-    return f'mcremix:models/{location}.obj'
+    return f'esoterra_core:models/{location}.obj'
 
 
 def smooth_model(name, shapes, textures, frame):
@@ -968,7 +968,7 @@ def models():
         **BASE, 'textures': CONVERTER_TEXTURES, 'elements': R.untinted(cradle() + vessel()),
         'display': R.display(1, 8, 0.625, 225)})
     G.write_json(G.asset('models', 'item', 'pig_iron.json'),
-                 {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'mcremix:item/pig_iron'}})
+                 {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'esoterra_core:item/pig_iron'}})
 
 
 # A blockstate turns a model's faces but not the shading an OBJ model bakes into its colours, so a smooth model turned a
@@ -985,7 +985,7 @@ STOVE_TOP_BLOCK = {'north': (0, 0), 'east': (1, 0), 'south': (1, 1), 'west': (0,
 
 
 def apply(name, facing, folder='blast_furnace'):
-    a = {'model': f'mcremix:block/{folder}/{name}'}
+    a = {'model': f'esoterra_core:block/{folder}/{name}'}
     if FACING_Y[facing]:
         a['y'] = FACING_Y[facing]
     return a
@@ -1021,12 +1021,12 @@ def blockstates():
             cases.append({'when': {'part': str(FOOT)}, 'apply': apply('top_hopper', 'north')})
             for facing in FACING_Y:
                 for part, turn in DUCTS.items():
-                    a = {'model': 'mcremix:block/blast_furnace/top_duct'}
+                    a = {'model': 'esoterra_core:block/blast_furnace/top_duct'}
                     if (FACING_Y[facing] + turn) % 360:
                         a['y'] = (FACING_Y[facing] + turn) % 360
                     cases.append({'when': {'part': str(part), 'facing': facing, 'duct': 'true'}, 'apply': a})
         others = '|'.join(str(p) for p in range(18) if p not in draws)
-        cases.append({'when': {'part': others}, 'apply': {'model': 'mcremix:block/blast_furnace/part'}})
+        cases.append({'when': {'part': others}, 'apply': {'model': 'esoterra_core:block/blast_furnace/part'}})
         G.write_json(G.asset('blockstates', f'blast_furnace_{kind}.json'), {'multipart': cases})
 
     cases = []
@@ -1037,9 +1037,9 @@ def blockstates():
         cases.append({'when': {'part': '4|8|12|16|20', 'facing': facing}, 'apply': apply('stove_shell', facing)})
         cases.append({'when': {'part': '24', 'facing': facing}, 'apply': apply('stove_dome', facing)})
         cases.append({'when': {'part': '24', 'facing': facing},
-                      'apply': {'model': f'mcremix:block/blast_furnace/stove_smooth_{facing}'}})
+                      'apply': {'model': f'esoterra_core:block/blast_furnace/stove_smooth_{facing}'}})
     others = '|'.join(str(p) for p in range(28) if p % 4)
-    cases.append({'when': {'part': others}, 'apply': {'model': 'mcremix:block/blast_furnace/stove_part'}})
+    cases.append({'when': {'part': others}, 'apply': {'model': 'esoterra_core:block/blast_furnace/stove_part'}})
     G.write_json(G.asset('blockstates', 'hot_blast_stove.json'), {'multipart': cases})
 
     G.write_json(G.asset('blockstates', 'bessemer_converter.json'), {'variants': {
@@ -1052,43 +1052,43 @@ SECTIONS = ['blast_furnace_hearth', 'blast_furnace_bosh', 'blast_furnace_stack',
 # what a blast furnace smelts, and the pig iron each gives: an ingot's worth an ore, a block of raw iron nine
 ORES = [('raw_iron', ['minecraft:raw_iron'], 90), ('raw_iron_block', ['minecraft:raw_iron_block'], 810),
         ('iron_ore', ['minecraft:iron_ore', 'minecraft:deepslate_iron_ore'], 90),
-        ('hematite', ['mcremix:hematite'], 90), ('magnetite', ['mcremix:magnetite'], 90),
-        ('bog_iron', ['mcremix:bog_iron'], 90)]
-FLUX = ['create:limestone', 'minecraft:calcite', 'mcremix:chalk', 'mcremix:quicklime']
+        ('hematite', ['esoterra_core:hematite'], 90), ('magnetite', ['esoterra_core:magnetite'], 90),
+        ('bog_iron', ['esoterra_core:bog_iron'], 90)]
+FLUX = ['create:limestone', 'minecraft:calcite', 'esoterra_core:chalk', 'esoterra_core:quicklime']
 
 
 def data():
     # the sections and the stove have no loot tables or recipes: since 0.70.0 they form from what they are built of
     # (BlastFurnaceSection, HotBlastStove) and come apart into it, each formed block dropping what went into its place
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'bessemer_converter.json'),
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'bessemer_converter.json'),
                  G.loot_self('bessemer_converter'))
     # the converter: a brick-lined steel pot on a shaft in an industrial iron cradle
     G.recipe('bessemer_converter', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['P P', 'PBP', 'ISI'],
         'key': {'P': {'tag': 'forge:plates/steel'}, 'B': G.item('minecraft:bricks'),
                 'I': G.item('create:industrial_iron_block'), 'S': G.item('create:shaft')},
-        'result': G.item('mcremix:bessemer_converter')})
+        'result': G.item('esoterra_core:bessemer_converter')})
 
     for name, items, iron in ORES:
         ingredient = [G.item(i) for i in items] if len(items) > 1 else G.item(items[0])
         G.recipe(f'blast_furnace/{name}', {
-            'type': 'mcremix:blast_furnace', 'ingredients': [ingredient],
-            'results': [{'fluid': 'mcremix:molten_pig_iron', 'amount': iron}]})
+            'type': 'esoterra_core:blast_furnace', 'ingredients': [ingredient],
+            'results': [{'fluid': 'esoterra_core:molten_pig_iron', 'amount': iron}]})
 
     # top gas poisons and slows whoever breathes it (BlastFurnaceGasCloud); armour does nothing for it
-    G.write_json(G.data('mcremix', 'damage_type', 'blast_furnace_gas.json'),
-                 {'message_id': 'mcremix.blast_furnace_gas', 'scaling': 'when_caused_by_living_non_player',
+    G.write_json(G.data('esoterra_core', 'damage_type', 'blast_furnace_gas.json'),
+                 {'message_id': 'esoterra_core.blast_furnace_gas', 'scaling': 'when_caused_by_living_non_player',
                   'exhaustion': 0.0})
 
 
 def tags():
     import gen_decor as D
-    blocks = [f'mcremix:{n}' for n in SECTIONS + ['hot_blast_stove', 'bessemer_converter']]
+    blocks = [f'esoterra_core:{n}' for n in SECTIONS + ['hot_blast_stove', 'bessemer_converter']]
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', blocks)
-    D.add_tag('minecraft', 'blocks', 'needs_stone_tool', blocks + ['mcremix:rough_pig_iron'])
-    D.add_tag('forge', 'items', 'ingots/pig_iron', ['mcremix:pig_iron'])
-    D.add_tag('mcremix', 'items', 'blast_furnace_flux', FLUX)
-    D.add_tag('minecraft', 'damage_type', 'bypasses_armor', ['mcremix:blast_furnace_gas'])
+    D.add_tag('minecraft', 'blocks', 'needs_stone_tool', blocks + ['esoterra_core:rough_pig_iron'])
+    D.add_tag('forge', 'items', 'ingots/pig_iron', ['esoterra_core:pig_iron'])
+    D.add_tag('esoterra_core', 'items', 'blast_furnace_flux', FLUX)
+    D.add_tag('minecraft', 'damage_type', 'bypasses_armor', ['esoterra_core:blast_furnace_gas'])
 
 
 # ------------------------------------------------------------------------------------------------ Ponder
@@ -1107,7 +1107,7 @@ def section_blocks(b, kind, origin, facing='north', lit=False, ducts=()):
     ox, oy, oz = origin
     for part in range(SECTION_PARTS[kind]):
         x, y, z = turned((part % 3, part // 9, part // 3 % 3), facing, 3)
-        b[(ox + x, oy + y, oz + z)] = (f'mcremix:blast_furnace_{kind}', {
+        b[(ox + x, oy + y, oz + z)] = (f'esoterra_core:blast_furnace_{kind}', {
             'part': str(part), 'facing': facing, 'lit': 'true' if lit else 'false',
             'duct': 'true' if part in ducts else 'false'})
 
@@ -1129,7 +1129,7 @@ def stove_blocks(b, origin, facing='north'):
     ox, oy, oz = origin
     for part in range(28):
         x, y, z = turned((part % 2, part // 4, part // 2 % 2), facing, 2)
-        b[(ox + x, oy + y, oz + z)] = ('mcremix:hot_blast_stove', {'part': str(part), 'facing': facing,
+        b[(ox + x, oy + y, oz + z)] = ('esoterra_core:hot_blast_stove', {'part': str(part), 'facing': facing,
                                                                   'lit': 'false'})
 
 
@@ -1138,11 +1138,11 @@ def fan(facing):
 
 
 def pipe(*sides):
-    return G.axis_pipe('mcremix:steel_fluid_pipe', *sides)
+    return G.axis_pipe('esoterra_core:steel_fluid_pipe', *sides)
 
 
 def pump(facing):
-    return ('mcremix:steel_mechanical_pump', {'facing': facing, 'waterlogged': 'false'})
+    return ('esoterra_core:steel_mechanical_pump', {'facing': facing, 'waterlogged': 'false'})
 
 
 SUPPORT = ('create:industrial_iron_block', {})
@@ -1215,7 +1215,7 @@ def ponder():
     G.plate(b, 7, 'plant')
     for x in range(1, 6):
         b[(x, 1, 3)] = SUPPORT
-    b[(3, 2, 3)] = ('mcremix:bessemer_converter', {'facing': 'north'})
+    b[(3, 2, 3)] = ('esoterra_core:bessemer_converter', {'facing': 'north'})
     b[(2, 2, 3)] = ('create:shaft', {'axis': 'x', 'waterlogged': 'false'})
     b[(1, 2, 3)] = ('create:creative_motor', {'facing': 'east'})
     b[(4, 2, 3)] = fan('west')
@@ -1230,125 +1230,125 @@ def ponder():
 def lang():
     import gen_decor as D
     text = {
-        'block.mcremix.blast_furnace_hearth': 'Blast Furnace Hearth',
-        'block.mcremix.blast_furnace_bosh': 'Blast Furnace Bosh',
-        'block.mcremix.blast_furnace_stack': 'Blast Furnace Stack Ring',
-        'block.mcremix.blast_furnace_top': 'Blast Furnace Top',
-        'block.mcremix.hot_blast_stove': 'Hot Blast Stove',
-        'block.mcremix.bessemer_converter': 'Bessemer Converter',
-        'item.mcremix.pig_iron': 'Pig Iron',
-        'item.mcremix.pig_iron.tooltip.summary': (
+        'block.esoterra_core.blast_furnace_hearth': 'Blast Furnace Hearth',
+        'block.esoterra_core.blast_furnace_bosh': 'Blast Furnace Bosh',
+        'block.esoterra_core.blast_furnace_stack': 'Blast Furnace Stack Ring',
+        'block.esoterra_core.blast_furnace_top': 'Blast Furnace Top',
+        'block.esoterra_core.hot_blast_stove': 'Hot Blast Stove',
+        'block.esoterra_core.bessemer_converter': 'Bessemer Converter',
+        'item.esoterra_core.pig_iron': 'Pig Iron',
+        'item.esoterra_core.pig_iron.tooltip.summary': (
             'What a _blast furnace_ makes: iron with _4%_ carbon in it, brittle and quick to melt (_Searing_). A '
             '_Bessemer Converter_ blows it into _steel_.'),
-        'block.mcremix.rough_pig_iron.tooltip.summary': (
+        'block.esoterra_core.rough_pig_iron.tooltip.summary': (
             'Molten pig iron that _set where it spilled_. Mine it for the pig iron back: an ingot for every _90 mB_ in '
             'it.'),
-        'block.mcremix.blast_furnace_hearth.tooltip.summary': (
+        'block.esoterra_core.blast_furnace_hearth.tooltip.summary': (
             'The foot of a _blast furnace_, three across. Build a _bosh_ on it, then _one to four stack rings_ and a '
             '_top_, each forming from its own blocks.'),
-        'block.mcremix.blast_furnace_hearth.tooltip.condition1': 'Tapping',
-        'block.mcremix.blast_furnace_hearth.tooltip.behaviour1': (
+        'block.esoterra_core.blast_furnace_hearth.tooltip.condition1': 'Tapping',
+        'block.esoterra_core.blast_furnace_hearth.tooltip.behaviour1': (
             'Molten _pig iron_ gathers in it, 18 ingots at most, and runs from the _taphole_ once something under the '
             'runner takes it: a _converter_, _crucible_ or _sand molds_. A _redstone_ signal keeps it plugged.'),
-        'block.mcremix.blast_furnace_hearth.tooltip.condition2': 'Slag',
-        'block.mcremix.blast_furnace_hearth.tooltip.behaviour2': (
+        'block.esoterra_core.blast_furnace_hearth.tooltip.condition2': 'Slag',
+        'block.esoterra_core.blast_furnace_hearth.tooltip.behaviour2': (
             'Slag runs from the _notch_ on its left onto a _depot_, _belt_ or _chest_ under the trough; funnels take it '
             'from any hearth block too.'),
-        'block.mcremix.blast_furnace_bosh.tooltip.summary': (
+        'block.esoterra_core.blast_furnace_bosh.tooltip.summary': (
             'Where the blast goes in. An _encased fan_ against its side gives air, _1 mB a tick for every 16 RPM_; '
             'pipe in _air_ or _hot blast_ too. The blast sets the pace, up to _two ores a second_.'),
-        'block.mcremix.blast_furnace_stack.tooltip.summary': (
+        'block.esoterra_core.blast_furnace_stack.tooltip.summary': (
             'Each ring past the first gets _half an ore more_ out of every coke: two ores a coke on one ring, three '
             'and a half on four.'),
-        'block.mcremix.blast_furnace_top.tooltip.summary': (
+        'block.esoterra_core.blast_furnace_top.tooltip.summary': (
             'Charge _ore_, _coke_ and _flux_ (limestone, calcite, chalk or quicklime) in at the top or its sides. Every '
             'mB of blast gives a mB of _top gas_, for pipes at the _middle of a side_ to draw off; what nothing draws '
             '_burns off_ at the hopper.'),
-        'block.mcremix.blast_furnace_top.tooltip.condition1': 'Lighting',
-        'block.mcremix.blast_furnace_top.tooltip.behaviour1': (
+        'block.esoterra_core.blast_furnace_top.tooltip.condition1': 'Lighting',
+        'block.esoterra_core.blast_furnace_top.tooltip.behaviour1': (
             'Use _flint and steel_ on any block once it holds coke. Out of coke, it goes out; a _shovel_ puts it out.'),
-        'block.mcremix.hot_blast_stove.tooltip.summary': (
+        'block.esoterra_core.hot_blast_stove.tooltip.summary': (
             'Two across, seven tall. Burns _top gas_, _hydrogen_, _fuel gas_ or _ethylene_ piped into its plinth to '
             'heat its bricks, up to _1,300 °C_, and blows _air_ through them as _hot blast_ once they pass _900 °C_.'),
-        'block.mcremix.hot_blast_stove.tooltip.condition1': 'Hot blast',
-        'block.mcremix.hot_blast_stove.tooltip.behaviour1': (
+        'block.esoterra_core.hot_blast_stove.tooltip.condition1': 'Hot blast',
+        'block.esoterra_core.hot_blast_stove.tooltip.behaviour1': (
             'Pipe it into a bosh with _steel_ pipes: it smelts _twice as fast_ on the same coke. A stove takes a mB of '
             'top gas for every _4_ of hot blast it gives.'),
-        'block.mcremix.hot_blast_stove.tooltip.condition2': 'Lighting',
-        'block.mcremix.hot_blast_stove.tooltip.behaviour2': (
+        'block.esoterra_core.hot_blast_stove.tooltip.condition2': 'Lighting',
+        'block.esoterra_core.hot_blast_stove.tooltip.behaviour2': (
             'Light it with _flint and steel_. Out of gas the flame goes out, but bricks still over _600 °C_ light the '
             'next gas themselves. A _shovel_ puts it out for good.'),
-        'block.mcremix.bessemer_converter.tooltip.summary': (
+        'block.esoterra_core.bessemer_converter.tooltip.summary': (
             'Blows molten _pig iron_ into _steel_, 18 ingots at a time. Fill it _upright_ from the taphole, a crucible '
             'or a bucket.'),
-        'block.mcremix.bessemer_converter.tooltip.condition1': 'Blowing',
-        'block.mcremix.bessemer_converter.tooltip.behaviour1': (
+        'block.esoterra_core.bessemer_converter.tooltip.condition1': 'Blowing',
+        'block.esoterra_core.bessemer_converter.tooltip.behaviour1': (
             'A _fan_ blowing into its _wind box_, or _air_ or _oxygen_ piped in, blows through the metal: _250 mB of '
             'air_ or _50 of oxygen_ an ingot. The carbon burning keeps it molten; no heat needed.'),
-        'block.mcremix.bessemer_converter.tooltip.condition2': 'Pouring',
-        'block.mcremix.bessemer_converter.tooltip.behaviour2': (
+        'block.esoterra_core.bessemer_converter.tooltip.condition2': 'Pouring',
+        'block.esoterra_core.bessemer_converter.tooltip.behaviour2': (
             'Turn the shaft on its other side to _tip_ it, as a crucible tips. It pours its _steel_ first, onto molds, '
             'a crucible or the ground.'),
-        'mcremix.blast_furnace.no_air': 'Nothing burns without air',
-        'mcremix.blast_furnace.no_coke': 'Charge some coke first',
-        'mcremix.hot_blast_stove.no_gas': 'Pipe in some gas to burn first',
-        'mcremix.goggles.blast_furnace': 'Blast Furnace',
-        'mcremix.goggles.blast_furnace.no_hearth': 'Not on a hearth',
-        'mcremix.goggles.blast_furnace.no_bosh': 'Needs a bosh on the hearth',
-        'mcremix.goggles.blast_furnace.no_ring': 'Needs a stack ring on the bosh',
-        'mcremix.goggles.blast_furnace.too_many_rings': 'Too many rings: four at most',
-        'mcremix.goggles.blast_furnace.no_top': 'Needs a top on the stack',
-        'mcremix.goggles.blast_furnace.out_of_order': 'Out of order: hearth, bosh, rings, top',
-        'mcremix.goggles.blast_furnace.turned': 'Its sections face different ways',
-        'mcremix.goggles.blast_furnace.none': 'Complete',
-        'mcremix.goggles.blast_furnace.rings': '%s rings: %s ores a coke, %s on hot blast',
-        'mcremix.goggles.blast_furnace.burden': 'Charged: %s ore, %s coke, %s flux',
-        'mcremix.goggles.blast_furnace.smelting': 'Smelting %s: %s%%',
-        'mcremix.goggles.blast_furnace.blast': 'Blast: %s mB a tick',
-        'mcremix.goggles.blast_furnace.hot_blast': 'Hot blast: %s mB a tick',
-        'mcremix.goggles.blast_furnace.hearth': 'Hearth: %s / %s mB pig iron, %s / %s slag',
-        'mcremix.goggles.blast_furnace.gas': 'Top gas: %s / %s mB',
-        'mcremix.goggles.blast_furnace.flaring': 'Top gas: %s / %s mB, burning off',
-        'mcremix.goggles.blast_furnace.tapping': 'Tapping',
-        'mcremix.goggles.blast_furnace.working': 'Working',
-        'mcremix.goggles.blast_furnace.incomplete': 'Incomplete',
-        'mcremix.goggles.blast_furnace.unlit': 'Unlit: light it with flint and steel',
-        'mcremix.goggles.blast_furnace.nothing_to_smelt': 'Nothing to smelt: charge ore at the top',
-        'mcremix.goggles.blast_furnace.no_flux': 'No flux: charge limestone, calcite, chalk or quicklime',
-        'mcremix.goggles.blast_furnace.no_blast': 'No blast: a fan into the bosh, or air piped in',
-        'mcremix.goggles.blast_furnace.hearth_full': 'Hearth full: tap it',
-        'mcremix.goggles.blast_furnace.slag_full': 'Full of slag: let it out of the notch',
-        'mcremix.goggles.blast_furnace.out_of_coke': 'Out of coke: it went out',
-        'mcremix.goggles.blast_furnace.no_air': 'No air: nothing burns here',
-        'mcremix.goggles.hot_blast_stove.bricks': 'Checker bricks: %s °C',
-        'mcremix.goggles.hot_blast_stove.burning': 'Burning %s, %s mB a tick',
-        'mcremix.goggles.hot_blast_stove.hottest': 'Lit, at its hottest',
-        'mcremix.goggles.hot_blast_stove.no_gas': 'No gas to burn',
-        'mcremix.goggles.hot_blast_stove.unlit': 'Unlit: light it with flint and steel',
-        'mcremix.goggles.hot_blast_stove.blowing': 'Blowing %s mB of hot blast a tick',
-        'mcremix.goggles.hot_blast_stove.too_cool': 'Blows only over %s °C',
-        'mcremix.goggles.hot_blast_stove.holds': 'Air %s, gas %s, hot blast %s mB',
-        'mcremix.goggles.bessemer_converter.air': 'Blowing air, %s mB a tick',
-        'mcremix.goggles.bessemer_converter.oxygen': 'Blowing oxygen, %s mB a tick',
-        'mcremix.goggles.bessemer_converter.no_blast': 'No blast: a fan into its wind box, or air piped in',
-        'mcremix.goggles.bessemer_converter.tipped': 'Blows only within %s° of upright',
-        'entity.mcremix.blast_furnace_gas_cloud': 'Blast Furnace Gas',
-        'death.attack.mcremix.blast_furnace_gas': '%1$s breathed in blast furnace gas',
-        'death.attack.mcremix.blast_furnace_gas.player': '%1$s breathed in blast furnace gas while fighting %2$s',
-        'mcremix.jei.blast_furnace': 'Blast Furnace',
-        'mcremix.jei.blast_furnace.blast': '%s mB of blast, half that hot',
-        'mcremix.jei.blast_furnace.coke': ('A coke smelts 2 ores on one stack ring, half an ore more for each ring past '
+        'esoterra_core.blast_furnace.no_air': 'Nothing burns without air',
+        'esoterra_core.blast_furnace.no_coke': 'Charge some coke first',
+        'esoterra_core.hot_blast_stove.no_gas': 'Pipe in some gas to burn first',
+        'esoterra_core.goggles.blast_furnace': 'Blast Furnace',
+        'esoterra_core.goggles.blast_furnace.no_hearth': 'Not on a hearth',
+        'esoterra_core.goggles.blast_furnace.no_bosh': 'Needs a bosh on the hearth',
+        'esoterra_core.goggles.blast_furnace.no_ring': 'Needs a stack ring on the bosh',
+        'esoterra_core.goggles.blast_furnace.too_many_rings': 'Too many rings: four at most',
+        'esoterra_core.goggles.blast_furnace.no_top': 'Needs a top on the stack',
+        'esoterra_core.goggles.blast_furnace.out_of_order': 'Out of order: hearth, bosh, rings, top',
+        'esoterra_core.goggles.blast_furnace.turned': 'Its sections face different ways',
+        'esoterra_core.goggles.blast_furnace.none': 'Complete',
+        'esoterra_core.goggles.blast_furnace.rings': '%s rings: %s ores a coke, %s on hot blast',
+        'esoterra_core.goggles.blast_furnace.burden': 'Charged: %s ore, %s coke, %s flux',
+        'esoterra_core.goggles.blast_furnace.smelting': 'Smelting %s: %s%%',
+        'esoterra_core.goggles.blast_furnace.blast': 'Blast: %s mB a tick',
+        'esoterra_core.goggles.blast_furnace.hot_blast': 'Hot blast: %s mB a tick',
+        'esoterra_core.goggles.blast_furnace.hearth': 'Hearth: %s / %s mB pig iron, %s / %s slag',
+        'esoterra_core.goggles.blast_furnace.gas': 'Top gas: %s / %s mB',
+        'esoterra_core.goggles.blast_furnace.flaring': 'Top gas: %s / %s mB, burning off',
+        'esoterra_core.goggles.blast_furnace.tapping': 'Tapping',
+        'esoterra_core.goggles.blast_furnace.working': 'Working',
+        'esoterra_core.goggles.blast_furnace.incomplete': 'Incomplete',
+        'esoterra_core.goggles.blast_furnace.unlit': 'Unlit: light it with flint and steel',
+        'esoterra_core.goggles.blast_furnace.nothing_to_smelt': 'Nothing to smelt: charge ore at the top',
+        'esoterra_core.goggles.blast_furnace.no_flux': 'No flux: charge limestone, calcite, chalk or quicklime',
+        'esoterra_core.goggles.blast_furnace.no_blast': 'No blast: a fan into the bosh, or air piped in',
+        'esoterra_core.goggles.blast_furnace.hearth_full': 'Hearth full: tap it',
+        'esoterra_core.goggles.blast_furnace.slag_full': 'Full of slag: let it out of the notch',
+        'esoterra_core.goggles.blast_furnace.out_of_coke': 'Out of coke: it went out',
+        'esoterra_core.goggles.blast_furnace.no_air': 'No air: nothing burns here',
+        'esoterra_core.goggles.hot_blast_stove.bricks': 'Checker bricks: %s °C',
+        'esoterra_core.goggles.hot_blast_stove.burning': 'Burning %s, %s mB a tick',
+        'esoterra_core.goggles.hot_blast_stove.hottest': 'Lit, at its hottest',
+        'esoterra_core.goggles.hot_blast_stove.no_gas': 'No gas to burn',
+        'esoterra_core.goggles.hot_blast_stove.unlit': 'Unlit: light it with flint and steel',
+        'esoterra_core.goggles.hot_blast_stove.blowing': 'Blowing %s mB of hot blast a tick',
+        'esoterra_core.goggles.hot_blast_stove.too_cool': 'Blows only over %s °C',
+        'esoterra_core.goggles.hot_blast_stove.holds': 'Air %s, gas %s, hot blast %s mB',
+        'esoterra_core.goggles.bessemer_converter.air': 'Blowing air, %s mB a tick',
+        'esoterra_core.goggles.bessemer_converter.oxygen': 'Blowing oxygen, %s mB a tick',
+        'esoterra_core.goggles.bessemer_converter.no_blast': 'No blast: a fan into its wind box, or air piped in',
+        'esoterra_core.goggles.bessemer_converter.tipped': 'Blows only within %s° of upright',
+        'entity.esoterra_core.blast_furnace_gas_cloud': 'Blast Furnace Gas',
+        'death.attack.esoterra_core.blast_furnace_gas': '%1$s breathed in blast furnace gas',
+        'death.attack.esoterra_core.blast_furnace_gas.player': '%1$s breathed in blast furnace gas while fighting %2$s',
+        'esoterra_core.jei.blast_furnace': 'Blast Furnace',
+        'esoterra_core.jei.blast_furnace.blast': '%s mB of blast, half that hot',
+        'esoterra_core.jei.blast_furnace.coke': ('A coke smelts 2 ores on one stack ring, half an ore more for each ring past '
                                            'it, and twice as many on hot blast'),
-        'mcremix.jei.blast_furnace.flux': 'A flux for every two ores, each making a slag',
-        'mcremix.jei.blast_furnace.gas': 'A mB for every mB of blast: half as much on hot blast',
-        'mcremix.jei.blast_furnace.fan': 'An encased fan blows in 1 mB of air a tick for every %s RPM',
-        'mcremix.jei.bessemer_converter': 'Bessemer Converter',
-        'mcremix.jei.bessemer_converter.air': '%s mB of air or %s of oxygen',
-        'mcremix.jei.bessemer_converter.heat': 'No heat needed: the carbon burning keeps it molten',
-        'mcremix.jei.bessemer_converter.fan': 'A fan into its wind box blows in 1 mB of air a tick for every %s RPM',
-        'mcremix.jei.hot_blast_stove': 'Hot Blast Stove',
-        'mcremix.jei.hot_blast_stove.heat': 'Each mB heats its bricks %s °C',
-        'mcremix.jei.hot_blast_stove.hottest': 'Its bricks heat up to %s °C',
-        'mcremix.jei.hot_blast_stove.blast': 'It blows hot blast once they pass %s °C, %s mB a tick',
+        'esoterra_core.jei.blast_furnace.flux': 'A flux for every two ores, each making a slag',
+        'esoterra_core.jei.blast_furnace.gas': 'A mB for every mB of blast: half as much on hot blast',
+        'esoterra_core.jei.blast_furnace.fan': 'An encased fan blows in 1 mB of air a tick for every %s RPM',
+        'esoterra_core.jei.bessemer_converter': 'Bessemer Converter',
+        'esoterra_core.jei.bessemer_converter.air': '%s mB of air or %s of oxygen',
+        'esoterra_core.jei.bessemer_converter.heat': 'No heat needed: the carbon burning keeps it molten',
+        'esoterra_core.jei.bessemer_converter.fan': 'A fan into its wind box blows in 1 mB of air a tick for every %s RPM',
+        'esoterra_core.jei.hot_blast_stove': 'Hot Blast Stove',
+        'esoterra_core.jei.hot_blast_stove.heat': 'Each mB heats its bricks %s °C',
+        'esoterra_core.jei.hot_blast_stove.hottest': 'Its bricks heat up to %s °C',
+        'esoterra_core.jei.hot_blast_stove.blast': 'It blows hot blast once they pass %s °C, %s mB a tick',
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

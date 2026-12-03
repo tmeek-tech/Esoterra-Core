@@ -1,0 +1,79 @@
+{
+  "textures": {
+    "body": "esoterra_core:block/diesel_engine_body",
+    "flywheel": "esoterra_core:block/diesel_engine_flywheel",
+    "polished": "esoterra_core:block/diesel_engine_polished",
+    "stack": "esoterra_core:block/diesel_engine_stack",
+    "particle": "esoterra_core:block/diesel_engine_polished"
+  },
+  "elements": [
+    {
+      "from": [
+        5.75,
+        15.5,
+        0.75
+      ],
+      "to": [
+        8.75,
+        16.0,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stack",
+          "uv": [
+            7.25,
+            0.5,
+            10.25,
+            0.5
+          ]
+        },
+        "south": {
+          "texture": "#stack",
+          "uv": [
+            5.75,
+            0.5,
+            8.75,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#stack",
+          "uv": [
+            0.75,
+            0.5,
+            3.75,
+            0.5
+          ]
+        },
+        "east": {
+          "texture": "#stack",
+          "uv": [
+            12.25,
+            0.5,
+            15.25,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#stack",
+          "uv": [
+            5.75,
+            0.75,
+            8.75,
+            3.75
+          ]
+        },
+        "down": {
+          "texture": "#stack",
+          "uv": [
+            5.75,
+            12.25,
+            8.75,
+            15.25
+          ]
+        }
+      }
+    }
+  ]
+}

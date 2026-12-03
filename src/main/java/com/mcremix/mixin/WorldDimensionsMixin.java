@@ -23,7 +23,7 @@ import net.minecraft.world.level.levelgen.WorldDimensions;
 @Mixin(WorldDimensions.class)
 public abstract class WorldDimensionsMixin {
 	@Inject(method = "checkStability", at = @At("HEAD"), cancellable = true)
-	private static void mcremix$moonIsNoExperiment(ResourceKey<LevelStem> key, LevelStem stem,
+	private static void esoterra_core$moonIsNoExperiment(ResourceKey<LevelStem> key, LevelStem stem,
 		CallbackInfoReturnable<Lifecycle> cir) {
 		if (key == Moon.STEM)
 			cir.setReturnValue(Lifecycle.stable());
@@ -31,7 +31,7 @@ public abstract class WorldDimensionsMixin {
 
 	/** The count of dimensions vanilla holds against its own three, leaving the moon out. */
 	@ModifyExpressionValue(method = "bake", at = @At(value = "INVOKE", target = "Ljava/util/List;size()I"))
-	private int mcremix$leaveOutTheMoon(int dimensions, @Local(argsOnly = true) Registry<LevelStem> stems) {
+	private int esoterra_core$leaveOutTheMoon(int dimensions, @Local(argsOnly = true) Registry<LevelStem> stems) {
 		boolean moon = stems.containsKey(Moon.STEM) || ((WorldDimensions) (Object) this).dimensions().containsKey(Moon.STEM);
 		return moon ? dimensions - 1 : dimensions;
 	}

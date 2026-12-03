@@ -303,7 +303,7 @@ public class ColumnTests {
 		ColumnLayout.Plan plan = column.column().plan(h.getLevel());
 		h.assertTrue(plan != null && plan.more() == 2 && plan.refluxable() == 2 && Math.abs(plan.vented()[0] - 2 / 3f) < 1e-4,
 			"three high, wood spirit should be two sections short and lose two thirds of its acetone");
-		h.assertTrue(goggles(column).contains("[mcremix.goggles.steel_column.needs_or_reflux]2"),
+		h.assertTrue(goggles(column).contains("[esoterra_core.goggles.steel_column.needs_or_reflux]2"),
 			"the goggles should say two more sections or reflux: " + goggles(column));
 		int[] most = { 0 };
 		boolean[] seen = { false };
@@ -358,7 +358,7 @@ public class ColumnTests {
 				"with a reflux ratio of 1 nothing should escape: " + c.vented() + " mB vented lately");
 			h.assertTrue(c.boilRate() == Column.PACE_PER_HEATER / 2, "a reflux ratio of 1 should halve its pace, it boils "
 				+ c.boilRate() + " mB a tick");
-			h.assertTrue(goggles(column).contains("[mcremix.goggles.steel_column.reflux]"), "the goggles should give the"
+			h.assertTrue(goggles(column).contains("[esoterra_core.goggles.steel_column.reflux]"), "the goggles should give the"
 				+ " ratio: " + goggles(column));
 		});
 	}
@@ -392,9 +392,9 @@ public class ColumnTests {
 			.thenExecuteAfter(30, () -> {
 				for (int i = 0; i < 2; i++)
 					h.assertTrue(columns[i].column().feed().getFluidAmount() == feed[i], "held up, it should boil nothing");
-				h.assertTrue(goggles(columns[0]).contains("[mcremix.goggles.steel_column.held_up]1"),
+				h.assertTrue(goggles(columns[0]).contains("[esoterra_core.goggles.steel_column.held_up]1"),
 					"the goggles should say section 1 holds it up: " + goggles(columns[0]));
-				h.assertTrue(goggles(columns[1]).contains("[mcremix.goggles.steel_column.held_up_condenser]"),
+				h.assertTrue(goggles(columns[1]).contains("[esoterra_core.goggles.steel_column.held_up_condenser]"),
 					"the goggles should say the condenser holds it up: " + goggles(columns[1]));
 				fluids(columns[0], Direction.WEST).drain(1000, FluidAction.EXECUTE);
 				fluids(condensers[1], Direction.NORTH).drain(1000, FluidAction.EXECUTE);
@@ -425,7 +425,7 @@ public class ColumnTests {
 				Column c = column.column();
 				h.assertTrue(c.job() == Column.Job.NO_CONDENSER && c.feed().getFluidAmount() == 1000,
 					"with no condenser it should wait and boil nothing: " + c.job() + ", " + c.feed().getFluidAmount());
-				h.assertTrue(goggles(column).contains("[mcremix.goggles.steel_column.no_condenser]"),
+				h.assertTrue(goggles(column).contains("[esoterra_core.goggles.steel_column.no_condenser]"),
 					"the goggles should say it needs a condenser: " + goggles(column));
 				h.assertTrue(idleCondenser.column() == idle, "a condenser beside an empty column should serve it");
 				condenser(h, base.east(), Direction.Axis.Z, water());
@@ -715,7 +715,7 @@ public class ColumnTests {
 				+ " the bottom holds " + of(c.section(0).getFluid()));
 			h.assertTrue(most[0] > 0 && seen[0], "the ethanol should have escaped beside the condenser: most vented "
 				+ most[0] + ", a cloud seen " + seen[0]);
-			h.assertTrue(goggles(condenser).contains("[mcremix.goggles.steel_condenser.dry]"),
+			h.assertTrue(goggles(condenser).contains("[esoterra_core.goggles.steel_condenser.dry]"),
 				"the goggles should say it is dry: " + goggles(condenser));
 		});
 	}

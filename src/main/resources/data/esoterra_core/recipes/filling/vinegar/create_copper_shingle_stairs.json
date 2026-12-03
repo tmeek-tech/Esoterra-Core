@@ -1,0 +1,25 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    [
+      {
+        "item": "create:exposed_copper_shingle_stairs"
+      },
+      {
+        "item": "create:weathered_copper_shingle_stairs"
+      },
+      {
+        "item": "create:oxidized_copper_shingle_stairs"
+      }
+    ],
+    {
+      "fluidTag": "esoterra_core:vinegar",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "create:copper_shingle_stairs"
+    }
+  ]
+}

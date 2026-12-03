@@ -1,6 +1,0 @@
-{
-  "parent": "mcremix:item/sand_ingot_mold_filled",
-  "textures": {
-    "metal": "mcremix:block/molten_gold_still"
-  }
-}

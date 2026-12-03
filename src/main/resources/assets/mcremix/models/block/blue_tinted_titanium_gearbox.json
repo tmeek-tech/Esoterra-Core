@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/gearbox/block",
-  "textures": {
-    "0": "mcremix:block/blue_tinted_titanium_casing",
-    "1": "mcremix:block/blue_tinted_titanium_gearbox",
-    "particle": "mcremix:block/blue_tinted_titanium_casing"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "mcremix:block/creosote_log",
-    "end": "mcremix:block/creosote_log_top"
-  }
-}

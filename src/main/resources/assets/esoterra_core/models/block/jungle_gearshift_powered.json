@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/gearshift/block",
+  "textures": {
+    "0": "esoterra_core:block/jungle_gearshift_on",
+    "1": "esoterra_core:block/jungle_gearbox",
+    "2": "esoterra_core:block/jungle_frame",
+    "particle": "esoterra_core:block/jungle_gearshift_on"
+  }
+}

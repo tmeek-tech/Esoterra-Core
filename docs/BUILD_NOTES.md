@@ -1,5 +1,7 @@
 # Build notes: first compile
 
+**Since 0.95.0 (section 132) the mod is Esoterra: Core, mod id `esoterra_core`.** Read `mcremix` in the sections before it as `esoterra_core` wherever it is an id, a tag, a lang key, a path under `assets/` or `data/`, the mixins file or the quest book folder, and `mcremix-1.20.1-<version>.jar` as `esoterra-core-1.20.1-<version>.jar`. The Java code stays in the package `com.mcremix`.
+
 The 0.1.0 code was written without a compiler: the session that wrote it could not reach the Forge, Mojang or Create
 mavens. Every Create, Ponder, Flywheel, Forge and vanilla API it calls was checked by hand against their sources
 (Create 6.0.8, Ponder 1.0, Flywheel 1.0, Forge 47 / 1.20.1 with Parchment names), but nothing has been built or run.

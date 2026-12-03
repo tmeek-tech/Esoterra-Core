@@ -23,7 +23,7 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 public abstract class StructureStartMixin {
 
 	@Inject(method = "placeInChunk", at = @At("TAIL"))
-	private void mcremix$rot(WorldGenLevel level, StructureManager structures, ChunkGenerator generator,
+	private void esoterra_core$rot(WorldGenLevel level, StructureManager structures, ChunkGenerator generator,
 		RandomSource random, BoundingBox chunk, ChunkPos pos, CallbackInfo ci) {
 		StructureStart start = (StructureStart) (Object) this;
 		StructureRot.apply(level, start.getStructure(), start.getPieces(), chunk);

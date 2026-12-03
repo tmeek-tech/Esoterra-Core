@@ -142,7 +142,7 @@ public class PressurizerTests {
 				"at 512 RPM over magma it should have made two pellets by now, it made " + working.made());
 			h.assertTrue(working.feed().getAmount() == 800, "two pellets should take 200 mB, " + working.feed().getAmount()
 				+ " mB are left");
-			h.assertTrue(goggles(working).contains("[mcremix.goggles.pressurizer.working]"), goggles(working));
+			h.assertTrue(goggles(working).contains("[esoterra_core.goggles.pressurizer.working]"), goggles(working));
 			GT.click(h, player, heated.above(), Direction.NORTH, 0.5, ItemStack.EMPTY);
 			h.assertTrue(working.made().isEmpty() && GT.count(player, ModItems.POLYETHYLENE_PELLETS.get()) == 2,
 				"an empty hand on its vessel should take the pellets out, it took "
@@ -150,7 +150,7 @@ public class PressurizerTests {
 
 			h.assertTrue(all[1].job() == Job.TOO_SLOW && all[1].made().isEmpty(),
 				"at 256 RPM it should be too slow, it is " + all[1].job() + " and made " + all[1].made());
-			h.assertTrue(goggles(all[1]).contains("[mcremix.goggles.pressurizer.too_slow]512"), goggles(all[1]));
+			h.assertTrue(goggles(all[1]).contains("[esoterra_core.goggles.pressurizer.too_slow]512"), goggles(all[1]));
 			h.assertTrue(all[2].job() == Job.TOO_COLD && all[2].made().isEmpty(),
 				"with no heat under it it should be too cold, it is " + all[2].job() + " and made " + all[2].made());
 			h.succeed();

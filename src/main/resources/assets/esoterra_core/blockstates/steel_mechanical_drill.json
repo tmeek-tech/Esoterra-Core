@@ -1,0 +1,212 @@
+{
+  "variants": {
+    "facing=up,patina=none": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block"
+    },
+    "facing=up,patina=exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block"
+    },
+    "facing=up,patina=weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block"
+    },
+    "facing=up,patina=oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block"
+    },
+    "facing=up,patina=waxed": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block"
+    },
+    "facing=up,patina=waxed_exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block"
+    },
+    "facing=up,patina=waxed_weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block"
+    },
+    "facing=up,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block"
+    },
+    "facing=down,patina=none": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block",
+      "x": 180
+    },
+    "facing=down,patina=exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block",
+      "x": 180
+    },
+    "facing=down,patina=weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block",
+      "x": 180
+    },
+    "facing=down,patina=oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block",
+      "x": 180
+    },
+    "facing=down,patina=waxed": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block",
+      "x": 180
+    },
+    "facing=down,patina=waxed_exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block",
+      "x": 180
+    },
+    "facing=down,patina=waxed_weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block",
+      "x": 180
+    },
+    "facing=down,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block",
+      "x": 180
+    },
+    "facing=north,patina=none": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block",
+      "x": 90
+    },
+    "facing=north,patina=exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block",
+      "x": 90
+    },
+    "facing=north,patina=weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block",
+      "x": 90
+    },
+    "facing=north,patina=oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block",
+      "x": 90
+    },
+    "facing=north,patina=waxed": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block",
+      "x": 90
+    },
+    "facing=north,patina=waxed_exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block",
+      "x": 90
+    },
+    "facing=north,patina=waxed_weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block",
+      "x": 90
+    },
+    "facing=north,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block",
+      "x": 90
+    },
+    "facing=east,patina=none": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,patina=exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,patina=weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,patina=oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,patina=waxed": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,patina=waxed_exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,patina=waxed_weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south,patina=none": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,patina=exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,patina=weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,patina=oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,patina=waxed": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,patina=waxed_exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,patina=waxed_weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,patina=none": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,patina=exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,patina=weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,patina=oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,patina=waxed": {
+      "model": "esoterra_core:block/steel_mechanical_drill/block",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,patina=waxed_exposed": {
+      "model": "esoterra_core:block/exposed_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,patina=waxed_weathered": {
+      "model": "esoterra_core:block/weathered_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/rusted_steel_mechanical_drill/block",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

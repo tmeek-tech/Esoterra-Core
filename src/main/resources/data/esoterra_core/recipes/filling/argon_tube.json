@@ -1,0 +1,17 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "esoterra_core:glass_tube"
+    },
+    {
+      "fluid": "esoterra_core:argon",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:argon_tube"
+    }
+  ]
+}

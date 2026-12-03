@@ -36,7 +36,7 @@ public final class FlintTools {
 
 	/**
 	 * Ranked after stone and before iron, so it mines whatever a stone tool could. Nothing needs flint in particular:
-	 * its tag, {@code mcremix:needs_flint_tool}, is empty unless a pack fills it. Mended on an anvil with Knapped Flint,
+	 * its tag, {@code esoterra_core:needs_flint_tool}, is empty unless a pack fills it. Mended on an anvil with Knapped Flint,
 	 * as stone tools were with what made them.
 	 */
 	public static final Tier FLINT = TierSortingRegistry.registerTier(

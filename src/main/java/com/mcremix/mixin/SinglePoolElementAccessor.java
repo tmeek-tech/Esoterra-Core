@@ -13,5 +13,5 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 @Mixin(SinglePoolElement.class)
 public interface SinglePoolElementAccessor {
 	@Accessor("template")
-	Either<ResourceLocation, StructureTemplate> mcremix$template();
+	Either<ResourceLocation, StructureTemplate> esoterra_core$template();
 }

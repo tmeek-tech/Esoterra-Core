@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_glazed_terracotta",
+  "textures": {
+    "pattern": "esoterra_core:block/forest_green_glazed_terracotta"
+  }
+}

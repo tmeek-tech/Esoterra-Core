@@ -1,7 +1,0 @@
-{
-  "parent": "create:block/mechanical_bearing",
-  "textures": {
-    "back": "mcremix:block/machine/jungle/gearbox",
-    "side": "mcremix:block/machine/jungle/mechanical_bearing_side"
-  }
-}

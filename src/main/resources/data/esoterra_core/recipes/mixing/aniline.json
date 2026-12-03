@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "fluid": "esoterra_core:nitrobenzene",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:vinegar",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:aniline",
+      "amount": 250
+    }
+  ],
+  "heatRequirement": "heated"
+}

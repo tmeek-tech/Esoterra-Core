@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "footprints=none": [
+      {
+        "model": "esoterra_core:block/regolith"
+      },
+      {
+        "model": "esoterra_core:block/regolith",
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/regolith",
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/regolith",
+        "y": 270
+      }
+    ],
+    "footprints=north": {
+      "model": "esoterra_core:block/regolith_footprints"
+    },
+    "footprints=east": {
+      "model": "esoterra_core:block/regolith_footprints",
+      "y": 90
+    },
+    "footprints=south": {
+      "model": "esoterra_core:block/regolith_footprints",
+      "y": 180
+    },
+    "footprints=west": {
+      "model": "esoterra_core:block/regolith_footprints",
+      "y": 270
+    }
+  }
+}

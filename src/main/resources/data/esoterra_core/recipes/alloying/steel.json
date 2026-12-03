@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:alloying",
+  "fluids": [
+    {
+      "fluid": "esoterra_core:molten_iron",
+      "amount": 360
+    }
+  ],
+  "items": [
+    {
+      "ingredient": {
+        "tag": "esoterra_core:coke"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "fluid": "esoterra_core:molten_steel",
+    "amount": 360
+  },
+  "heat": "blazing",
+  "time": 200
+}

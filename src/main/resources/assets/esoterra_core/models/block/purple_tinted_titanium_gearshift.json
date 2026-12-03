@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/gearshift/block",
+  "textures": {
+    "0": "esoterra_core:block/purple_tinted_titanium_gearshift_off",
+    "1": "esoterra_core:block/purple_tinted_titanium_gearbox",
+    "2": "esoterra_core:block/purple_tinted_titanium_frame",
+    "particle": "esoterra_core:block/purple_tinted_titanium_gearshift_off"
+  }
+}

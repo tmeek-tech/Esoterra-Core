@@ -48,7 +48,7 @@ public final class TintedWater {
 		FluidType water = ForgeMod.WATER_TYPE.get();
 		IClientFluidTypeExtensions before = IClientFluidTypeExtensions.of(water);
 		if (!(before instanceof Extension))
-			((FluidTypeAccessor) water).mcremix$setRenderProperties(new Extension(before));
+			((FluidTypeAccessor) water).esoterra_core$setRenderProperties(new Extension(before));
 	}
 
 	/** What the server said of a chunk: all of its coloured water, which replaces what was known of it. */

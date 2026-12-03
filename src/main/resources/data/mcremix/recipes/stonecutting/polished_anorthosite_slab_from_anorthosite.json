@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "mcremix:anorthosite"
-  },
-  "result": "mcremix:polished_anorthosite_slab",
-  "count": 2
-}

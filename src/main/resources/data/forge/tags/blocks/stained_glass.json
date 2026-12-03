@@ -1,21 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:plum_stained_glass",
-    "mcremix:lilac_stained_glass",
-    "mcremix:indigo_stained_glass",
-    "mcremix:periwinkle_stained_glass",
-    "mcremix:malachite_green_stained_glass",
-    "mcremix:mint_stained_glass",
-    "mcremix:maroon_stained_glass",
-    "mcremix:orchid_stained_glass",
-    "mcremix:ochre_stained_glass",
-    "mcremix:tan_stained_glass",
-    "mcremix:sienna_stained_glass",
-    "mcremix:coral_stained_glass",
-    "mcremix:teal_stained_glass",
-    "mcremix:aqua_stained_glass",
-    "mcremix:forest_green_stained_glass",
-    "mcremix:sage_stained_glass"
+    "esoterra_core:plum_stained_glass",
+    "esoterra_core:lilac_stained_glass",
+    "esoterra_core:indigo_stained_glass",
+    "esoterra_core:periwinkle_stained_glass",
+    "esoterra_core:malachite_green_stained_glass",
+    "esoterra_core:mint_stained_glass",
+    "esoterra_core:maroon_stained_glass",
+    "esoterra_core:orchid_stained_glass",
+    "esoterra_core:ochre_stained_glass",
+    "esoterra_core:tan_stained_glass",
+    "esoterra_core:sienna_stained_glass",
+    "esoterra_core:coral_stained_glass",
+    "esoterra_core:teal_stained_glass",
+    "esoterra_core:aqua_stained_glass",
+    "esoterra_core:forest_green_stained_glass",
+    "esoterra_core:sage_stained_glass"
   ]
 }

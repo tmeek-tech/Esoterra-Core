@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mcremix:flint_shovel",
-    "mcremix:bronze_shovel"
+    "esoterra_core:flint_shovel",
+    "esoterra_core:bronze_shovel"
   ]
 }

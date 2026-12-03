@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/shaft",
-  "textures": {
-    "0": "mcremix:block/aluminium_axis",
-    "1": "mcremix:block/aluminium_axis_top",
-    "particle": "mcremix:block/aluminium_axis"
-  }
-}

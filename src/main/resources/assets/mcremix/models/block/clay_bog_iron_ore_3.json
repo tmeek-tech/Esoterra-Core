@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "mcremix:block/ore/clay_bog_iron_ore_3"
-  }
-}

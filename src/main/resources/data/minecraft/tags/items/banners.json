@@ -1,21 +1,21 @@
 {
   "replace": false,
   "values": [
-    "mcremix:plum_banner",
-    "mcremix:lilac_banner",
-    "mcremix:indigo_banner",
-    "mcremix:periwinkle_banner",
-    "mcremix:malachite_green_banner",
-    "mcremix:mint_banner",
-    "mcremix:maroon_banner",
-    "mcremix:orchid_banner",
-    "mcremix:ochre_banner",
-    "mcremix:tan_banner",
-    "mcremix:sienna_banner",
-    "mcremix:coral_banner",
-    "mcremix:teal_banner",
-    "mcremix:aqua_banner",
-    "mcremix:forest_green_banner",
-    "mcremix:sage_banner"
+    "esoterra_core:plum_banner",
+    "esoterra_core:lilac_banner",
+    "esoterra_core:indigo_banner",
+    "esoterra_core:periwinkle_banner",
+    "esoterra_core:malachite_green_banner",
+    "esoterra_core:mint_banner",
+    "esoterra_core:maroon_banner",
+    "esoterra_core:orchid_banner",
+    "esoterra_core:ochre_banner",
+    "esoterra_core:tan_banner",
+    "esoterra_core:sienna_banner",
+    "esoterra_core:coral_banner",
+    "esoterra_core:teal_banner",
+    "esoterra_core:aqua_banner",
+    "esoterra_core:forest_green_banner",
+    "esoterra_core:sage_banner"
   ]
 }

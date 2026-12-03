@@ -22,7 +22,7 @@ import net.minecraft.world.item.context.UseOnContext;
 public abstract class BracketBlockItemMixin {
 
 	@Inject(method = "useOn", at = @At("HEAD"), cancellable = true, remap = true)
-	private void mcremix$boltToSolid(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
+	private void esoterra_core$boltToSolid(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
 		BracketBlockItem item = (BracketBlockItem) (Object) this;
 		BracketedBlockEntityBehaviour behaviour = FrictionPoints.brackets(context.getLevel(), context.getClickedPos());
 		if (behaviour == null || !behaviour.canHaveBracket())

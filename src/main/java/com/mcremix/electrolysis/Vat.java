@@ -166,7 +166,7 @@ public class Vat {
 		FluidTankBlockEntity controller = part.getControllerBE();
 		if (controller == null)
 			return null;
-		Vat vat = ((VatHolder) controller).mcremix$vat();
+		Vat vat = ((VatHolder) controller).esoterra_core$vat();
 		return vat.formed ? vat : null;
 	}
 
@@ -382,7 +382,7 @@ public class Vat {
 
 	/** A standing vat is closed: its tanks' windows shut, those of a vat from before it was too. */
 	private void closeWindows() {
-		if (!((FluidTankBlockEntityAccessor) tank).mcremix$window())
+		if (!((FluidTankBlockEntityAccessor) tank).esoterra_core$window())
 			return;
 		hadWindows = true;
 		tank.setWindows(false);
@@ -506,7 +506,7 @@ public class Vat {
 			for (int x = 0; x < tank.getWidth(); x++)
 				for (int z = 0; z < tank.getWidth(); z++)
 					if (level.getBlockEntity(origin.offset(x, y, z)) instanceof FluidTankBlockEntity part)
-						((FluidTankBlockEntityAccessor) part).mcremix$refreshCapability();
+						((FluidTankBlockEntityAccessor) part).esoterra_core$refreshCapability();
 	}
 
 	/**
@@ -1080,18 +1080,18 @@ public class Vat {
 	// goggles
 
 	public void addToGoggleTooltip(List<Component> tooltip) {
-		tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.vat",
+		tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.vat",
 			tank.getWidth(), tank.getWidth(), tank.getHeight() + 1)));
 		Component doing;
 		if (workingId == null)
-			doing = Component.translatable("mcremix.goggles.vat.idle");
+			doing = Component.translatable("esoterra_core.goggles.vat.idle");
 		else if (splitting)
-			doing = amps > 0.05f ? Component.translatable("mcremix.goggles.vat.splitting", Math.round(amps))
-				: Component.translatable("mcremix.goggles.vat.no_current");
+			doing = amps > 0.05f ? Component.translatable("esoterra_core.goggles.vat.splitting", Math.round(amps))
+				: Component.translatable("esoterra_core.goggles.vat.no_current");
 		else if (mixing)
-			doing = Component.translatable("mcremix.goggles.vat.mixing");
+			doing = Component.translatable("esoterra_core.goggles.vat.mixing");
 		else
-			doing = Component.translatable("mcremix.goggles.vat." + (fermenting ? "fermenting" : airing ? "airing" : "settling"));
+			doing = Component.translatable("esoterra_core.goggles.vat." + (fermenting ? "fermenting" : airing ? "airing" : "settling"));
 		tooltip.add(Component.literal("    ").append(doing.copy().withStyle(ChatFormatting.GRAY)));
 		List<FluidStack> held = new ArrayList<>();
 		for (FluidTank layer : contents())
@@ -1104,7 +1104,7 @@ public class Vat {
 		for (int slot = 0; slot < SLOTS; slot++)
 			waiting += outputs.getStackInSlot(slot).getCount();
 		if (waiting > 0)
-			tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.vat.waiting", waiting)
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.vat.waiting", waiting)
 				.withStyle(ChatFormatting.DARK_GRAY)));
 	}
 

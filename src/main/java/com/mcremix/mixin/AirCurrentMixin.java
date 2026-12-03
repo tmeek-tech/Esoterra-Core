@@ -34,17 +34,17 @@ public abstract class AirCurrentMixin {
 	@Shadow
 	public float maxDistance;
 	@Unique
-	private ThermalBehaviour mcremix$blownOn;
+	private ThermalBehaviour esoterra_core$blownOn;
 
 	@Inject(method = "rebuild()V", at = @At("HEAD"))
-	private void mcremix$forgetBlownOn(CallbackInfo ci) {
-		if (mcremix$blownOn != null)
-			mcremix$blownOn.removeCoolingMultiplier((AirCurrent) (Object) this);
-		mcremix$blownOn = null;
+	private void esoterra_core$forgetBlownOn(CallbackInfo ci) {
+		if (esoterra_core$blownOn != null)
+			esoterra_core$blownOn.removeCoolingMultiplier((AirCurrent) (Object) this);
+		esoterra_core$blownOn = null;
 	}
 
 	@Inject(method = "rebuild()V", at = @At("TAIL"))
-	private void mcremix$coolBlownOn(CallbackInfo ci) {
+	private void esoterra_core$coolBlownOn(CallbackInfo ci) {
 		Level level = source.getAirCurrentWorld();
 		if (level == null || level.isClientSide || direction == null)
 			return;
@@ -64,6 +64,6 @@ public abstract class AirCurrentMixin {
 		if (strength <= 0)
 			return;
 		heat.addCoolingMultiplier((AirCurrent) (Object) this, strength);
-		mcremix$blownOn = heat;
+		esoterra_core$blownOn = heat;
 	}
 }

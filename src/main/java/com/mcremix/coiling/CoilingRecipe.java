@@ -27,7 +27,7 @@ import net.minecraftforge.items.wrapper.RecipeWrapper;
  * grinds ({@link CoilWinderBlockEntity#progressPerTick}). {@code colour} is the wire's, which the bobbin fills with.
  * <pre>
  * {
- *   "type": "mcremix:coiling",
+ *   "type": "esoterra_core:coiling",
  *   "ingredients": [{ "tag": "forge:wires/iron" }, ... , { "item": "minecraft:stick" }],
  *   "results": [{ "item": "powergrid:resistive_coil" }],
  *   "processingTime": 300,

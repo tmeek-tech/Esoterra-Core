@@ -1,8 +1,0 @@
-{
-  "parent": "mcremix:block/crucible/pot",
-  "textures": {
-    "pot": "mcremix:block/unfired_crucible",
-    "inside": "mcremix:block/unfired_crucible",
-    "particle": "mcremix:block/unfired_crucible"
-  }
-}

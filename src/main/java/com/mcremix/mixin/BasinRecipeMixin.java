@@ -16,7 +16,7 @@ import net.minecraft.world.item.crafting.Recipe;
 public class BasinRecipeMixin {
 	@Inject(method = "apply(Lcom/simibubi/create/content/processing/basin/BasinBlockEntity;Lnet/minecraft/world/item/crafting/Recipe;)Z",
 		at = @At("RETURN"))
-	private static void mcremix$boilOff(BasinBlockEntity basin, Recipe<?> recipe, CallbackInfoReturnable<Boolean> cir) {
+	private static void esoterra_core$boilOff(BasinBlockEntity basin, Recipe<?> recipe, CallbackInfoReturnable<Boolean> cir) {
 		if (cir.getReturnValueZ())
 			BasinReflux.after(basin, recipe);
 	}

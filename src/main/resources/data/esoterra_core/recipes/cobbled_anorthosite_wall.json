@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "esoterra_core:cobbled_anorthosite"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:cobbled_anorthosite_wall",
+    "count": 6
+  }
+}

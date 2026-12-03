@@ -194,7 +194,7 @@ public class CoilCondenserBlockEntity extends SmartBlockEntity implements IHaveG
 			state = "condensing";
 		else
 			state = "ready";
-		tooltip.add(line(Component.translatable("mcremix.goggles.coil_condenser." + state)
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.coil_condenser." + state)
 			.withStyle(state.equals("condensing") || state.equals("ready") ? ChatFormatting.GREEN : ChatFormatting.GOLD)));
 		tanks.addGoggleLines(tooltip);
 		return true;

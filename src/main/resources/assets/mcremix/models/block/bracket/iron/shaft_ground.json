@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/bracket/shaft/ground",
-  "textures": {
-    "bracket": "mcremix:block/iron_bracket",
-    "plate": "mcremix:block/iron_bracket_plate",
-    "particle": "mcremix:block/iron_bracket_plate"
-  }
-}

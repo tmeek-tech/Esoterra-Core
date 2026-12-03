@@ -22,14 +22,14 @@ public abstract class BearingRendererMixin {
 	@WrapOperation(method = "renderSafe", at = @At(value = "INVOKE",
 		target = "Lnet/createmod/catnip/render/CachedBuffers;partial(" + PARTIAL
 			+ ")Lnet/createmod/catnip/render/SuperByteBuffer;"))
-	private SuperByteBuffer mcremix$woodenTop(PartialModel part, BlockState state, Operation<SuperByteBuffer> original) {
+	private SuperByteBuffer esoterra_core$woodenTop(PartialModel part, BlockState state, Operation<SuperByteBuffer> original) {
 		return original.call(ModPartialModels.machinePart(part, state), state);
 	}
 
 	@WrapOperation(method = "getRotatedModel", at = @At(value = "INVOKE",
 		target = "Lnet/createmod/catnip/render/CachedBuffers;partialFacing(" + PARTIAL
 			+ "Lnet/minecraft/core/Direction;)Lnet/createmod/catnip/render/SuperByteBuffer;"))
-	private SuperByteBuffer mcremix$woodenShaft(PartialModel part, BlockState state, Direction facing,
+	private SuperByteBuffer esoterra_core$woodenShaft(PartialModel part, BlockState state, Direction facing,
 		Operation<SuperByteBuffer> original) {
 		return original.call(ModPartialModels.machinePart(part, state), state, facing);
 	}

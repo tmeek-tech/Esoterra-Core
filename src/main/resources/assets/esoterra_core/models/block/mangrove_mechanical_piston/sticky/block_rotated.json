@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/mechanical_piston/sticky/block_rotated",
+  "textures": {
+    "0": "esoterra_core:block/machine/mangrove/andesite_casing_piston",
+    "1": "esoterra_core:block/machine/mangrove/piston_bottom",
+    "2": "esoterra_core:block/machine/mangrove/gearbox",
+    "4": "minecraft:block/mangrove_planks",
+    "particle": "esoterra_core:block/machine/mangrove/andesite_casing_piston"
+  }
+}

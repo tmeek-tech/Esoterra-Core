@@ -25,14 +25,14 @@ import net.minecraft.resources.ResourceLocation;
 public final class PonderPause {
 	/** The pause sign and the play sign, side by side, drawn as Ponder draws its own buttons (tools/gen_assets.py). */
 	private static final ResourceLocation ICONS = McRemix.asResource("textures/gui/ponder_pause.png");
-	public static final String PAUSE = "mcremix.ponder.ui.pause";
-	public static final String PLAY = "mcremix.ponder.ui.play";
+	public static final String PAUSE = "esoterra_core.ponder.ui.pause";
+	public static final String PLAY = "esoterra_core.ponder.ui.play";
 
 	private PonderPause() {}
 
 	/** What Ponder's scene screen gains here. */
 	public interface Pausable {
-		boolean mcremix$paused();
+		boolean esoterra_core$paused();
 	}
 
 	/** The pause button: its key toggles it only when pressed afresh, not while held from opening Ponder, nor repeating. */

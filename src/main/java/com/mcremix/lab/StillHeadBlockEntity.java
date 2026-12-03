@@ -74,8 +74,8 @@ public class StillHeadBlockEntity extends SmartBlockEntity implements IHaveGoggl
 		RoundFlaskBlockEntity flask = flask();
 		if (flask == null) {
 			tooltip.add(CoilCondenserBlockEntity.line(getBlockState().getBlock().getName()));
-			String why = level != null && tooManyColumns() ? "mcremix.goggles.still.incomplete.columns"
-				: "mcremix.goggles.still.no_flask";
+			String why = level != null && tooManyColumns() ? "esoterra_core.goggles.still.incomplete.columns"
+				: "esoterra_core.goggles.still.no_flask";
 			tooltip.add(CoilCondenserBlockEntity.line(Component.translatable(why)
 				.withStyle(net.minecraft.ChatFormatting.GOLD)));
 			return true;

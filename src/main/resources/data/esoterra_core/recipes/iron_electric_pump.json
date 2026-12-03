@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "powergrid:electric_motor"
+    },
+    {
+      "item": "esoterra_core:iron_fluid_pipe"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:iron_electric_pump"
+  }
+}

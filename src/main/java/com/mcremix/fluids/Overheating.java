@@ -186,7 +186,7 @@ public class Overheating {
 		int height = controller.getHeight();
 		// emptied first, so none of it moves into what is left of the tank as the blocks go
 		FluidStack held = controller.getTankInventory().drain(Integer.MAX_VALUE, FluidAction.EXECUTE);
-		List<FluidStack> others = ((VatHolder) controller).mcremix$vat().drainLiquids();
+		List<FluidStack> others = ((VatHolder) controller).esoterra_core$vat().drainLiquids();
 		List<BlockPos> spots = new ArrayList<>();
 		// the gap, and round it, a level at a time from the bottom up
 		List<BlockPos> beside = new ArrayList<>();

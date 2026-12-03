@@ -1,0 +1,49 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/empty"
+      }
+    },
+    {
+      "when": {
+        "base": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/base"
+      }
+    },
+    {
+      "when": {
+        "hang": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/hang_north"
+      }
+    },
+    {
+      "when": {
+        "hang": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/hang_east"
+      }
+    },
+    {
+      "when": {
+        "hang": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/hang_south"
+      }
+    },
+    {
+      "when": {
+        "hang": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/lab_bench/hang_west"
+      }
+    }
+  ]
+}

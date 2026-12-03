@@ -1,0 +1,43 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    [
+      {
+        "type": "forge:partial_nbt",
+        "item": "create:fluid_tank",
+        "nbt": {
+          "BlockStateTag": {
+            "patina": "exposed"
+          }
+        }
+      },
+      {
+        "type": "forge:partial_nbt",
+        "item": "create:fluid_tank",
+        "nbt": {
+          "BlockStateTag": {
+            "patina": "weathered"
+          }
+        }
+      },
+      {
+        "type": "forge:partial_nbt",
+        "item": "create:fluid_tank",
+        "nbt": {
+          "BlockStateTag": {
+            "patina": "oxidized"
+          }
+        }
+      }
+    ],
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "create:fluid_tank"
+    }
+  ]
+}

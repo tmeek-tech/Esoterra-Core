@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gearshift/block",
-  "textures": {
-    "0": "mcremix:block/jungle_clutch_off",
-    "1": "mcremix:block/jungle_gearbox",
-    "2": "mcremix:block/jungle_frame",
-    "particle": "mcremix:block/jungle_clutch_off"
-  }
-}

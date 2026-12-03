@@ -25,7 +25,7 @@ row of the texture, a slant of `length` above it the top of the shape.
     shape = Revolved([(24, 23), (48, 15), (80, 0)], sides=8)
     shape.write(path, (32, 64), centre=(8, 8), foot=32, below=48)    # the part of it under y 48, drawn from a block
                                                                       # whose foot is at y 32
-    model = obj_model('mcremix:models/block/rocket/nose_tip.obj', {'surface': 'mcremix:block/rocket/nose_cone'})
+    model = obj_model('esoterra_core:models/block/rocket/nose_tip.obj', {'surface': 'esoterra_core:block/rocket/nose_cone'})
 """
 import math
 import os
@@ -205,7 +205,7 @@ class Revolved:
 
 def obj_model(model, textures, item=False, render_type='minecraft:cutout'):
     """
-    The JSON for a model drawn from an OBJ file: model is its location ('mcremix:models/block/x.obj'), textures what
+    The JSON for a model drawn from an OBJ file: model is its location ('esoterra_core:models/block/x.obj'), textures what
     its materials take (the material's name to a texture). A block's carries its shading in its colours; an item's is
     lit by its normals, so it lets the game shade it.
     """

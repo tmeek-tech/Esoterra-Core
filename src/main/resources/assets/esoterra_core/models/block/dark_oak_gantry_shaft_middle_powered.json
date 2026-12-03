@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/gantry_shaft_middle_powered",
+  "textures": {
+    "2": "esoterra_core:block/machine/dark_oak/gantry_shaft_powered"
+  }
+}

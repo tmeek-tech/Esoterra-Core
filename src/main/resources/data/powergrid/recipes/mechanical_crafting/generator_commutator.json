@@ -6,13 +6,13 @@
       "item": "powergrid:pins"
     },
     "K": {
-      "tag": "mcremix:coke"
+      "tag": "esoterra_core:coke"
     },
     "M": {
       "tag": "forge:plates/copper"
     },
     "B": {
-      "item": "mcremix:bakelite"
+      "item": "esoterra_core:bakelite"
     },
     "H": {
       "item": "create:shaft"

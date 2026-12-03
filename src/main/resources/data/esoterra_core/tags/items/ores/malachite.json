@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:malachite_ore",
+    "esoterra_core:granite_malachite_ore",
+    "esoterra_core:diorite_malachite_ore",
+    "esoterra_core:andesite_malachite_ore",
+    "esoterra_core:tuff_malachite_ore",
+    "esoterra_core:limestone_malachite_ore",
+    "esoterra_core:calcite_malachite_ore",
+    "esoterra_core:sandstone_malachite_ore",
+    "esoterra_core:red_sandstone_malachite_ore",
+    "esoterra_core:terracotta_malachite_ore",
+    "esoterra_core:white_terracotta_malachite_ore",
+    "esoterra_core:orange_terracotta_malachite_ore",
+    "esoterra_core:yellow_terracotta_malachite_ore",
+    "esoterra_core:red_terracotta_malachite_ore",
+    "esoterra_core:brown_terracotta_malachite_ore",
+    "esoterra_core:light_gray_terracotta_malachite_ore",
+    "esoterra_core:veridium_malachite_ore"
+  ]
+}

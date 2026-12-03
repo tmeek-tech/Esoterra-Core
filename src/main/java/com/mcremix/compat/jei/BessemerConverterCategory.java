@@ -39,7 +39,7 @@ public class BessemerConverterCategory extends AbstractRecipeCategory<BessemerCo
 	}
 
 	public BessemerConverterCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.bessemer_converter"),
+		super(TYPE, Component.translatable("esoterra_core.jei.bessemer_converter"),
 			gui.createDrawableItemStack(ModBlastFurnace.CONVERTER.asStack()), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -50,7 +50,7 @@ public class BessemerConverterCategory extends AbstractRecipeCategory<BessemerCo
 			.addFluidStack(Chemical.AIR.fluid(), BessemerConverterBlockEntity.AIR_PER_INGOT)
 			.addFluidStack(Chemical.OXYGEN.fluid(), BessemerConverterBlockEntity.OXYGEN_PER_INGOT)
 			.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(
-				"mcremix.jei.bessemer_converter.fan", Math.round(BessemerConverterBlockEntity.AIR_PER_RPM))));
+				"esoterra_core.jei.bessemer_converter.fan", Math.round(BessemerConverterBlockEntity.AIR_PER_RPM))));
 		Page.fluid(Page.output(builder, 0, 1, 1), MoltenMetal.STEEL.stack(MoltenMetal.INGOT));
 	}
 
@@ -65,7 +65,7 @@ public class BessemerConverterCategory extends AbstractRecipeCategory<BessemerCo
 		scene.fluid(MoltenMetal.STEEL.stack(MoltenMetal.INGOT), Scene.MACHINE, 6 / 16f, 13.5f / 16, 8.5f / 16,
 			10 / 16f, 14.5f / 16, 12.5f / 16);
 		scene.close();
-		Page.bar(graphics, false, Component.translatable("mcremix.jei.bessemer_converter.air",
+		Page.bar(graphics, false, Component.translatable("esoterra_core.jei.bessemer_converter.air",
 			BessemerConverterBlockEntity.AIR_PER_INGOT, BessemerConverterBlockEntity.OXYGEN_PER_INGOT), null, false);
 	}
 
@@ -74,8 +74,8 @@ public class BessemerConverterCategory extends AbstractRecipeCategory<BessemerCo
 		double mouseY) {
 		if (!Page.overBar(mouseX, mouseY))
 			return;
-		tooltip.add(Component.translatable("mcremix.jei.bessemer_converter.heat"));
-		tooltip.add(Component.translatable("mcremix.jei.bessemer_converter.fan",
+		tooltip.add(Component.translatable("esoterra_core.jei.bessemer_converter.heat"));
+		tooltip.add(Component.translatable("esoterra_core.jei.bessemer_converter.fan",
 			Math.round(BessemerConverterBlockEntity.AIR_PER_RPM)));
 	}
 }

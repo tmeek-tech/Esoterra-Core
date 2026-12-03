@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:sphalerite"
+  },
+  "result": {
+    "item": "esoterra_core:zinc_calcine"
+  },
+  "heat": "hot",
+  "time": 200,
+  "byproduct": {
+    "fluid": "esoterra_core:sulfur_dioxide",
+    "amount": 100
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:unbaked_carbon_electrode"
+  },
+  "result": {
+    "item": "esoterra_core:carbon_electrode"
+  },
+  "heat": "hot",
+  "time": 300
+}

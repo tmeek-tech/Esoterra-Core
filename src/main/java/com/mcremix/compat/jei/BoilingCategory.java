@@ -40,10 +40,10 @@ public class BoilingCategory extends StandingCategory<BoilingRecipe> {
 		// a blaze burner fed, or superheated, or a Furnace burning as hot (KilnBlockEntity.basinHeatOf)
 		boolean superheated = recipe.getRequiredHeat() == HeatCondition.SUPERHEATED;
 		Map<Item, Component> notes = new HashMap<>();
-		Component burner = Component.translatable(superheated ? "mcremix.jei.below.superheated_burner"
-			: "mcremix.jei.below.fed_burner");
+		Component burner = Component.translatable(superheated ? "esoterra_core.jei.below.superheated_burner"
+			: "esoterra_core.jei.below.fed_burner");
 		notes.put(AllBlocks.BLAZE_BURNER.asItem(), burner);
-		notes.put(ModBlocks.KILN.asItem(), Component.translatable("mcremix.jei.below.furnace",
+		notes.put(ModBlocks.KILN.asItem(), Component.translatable("esoterra_core.jei.below.furnace",
 			(superheated ? HeatLevel.BLAZING : HeatLevel.SEARING).displayName()));
 		List<ItemStack> sources = superheated
 			? List.of(AllBlocks.BLAZE_BURNER.asStack(), AllItems.BLAZE_CAKE.asStack(), ModBlocks.KILN.asStack())
@@ -75,7 +75,7 @@ public class BoilingCategory extends StandingCategory<BoilingRecipe> {
 	}
 
 	private static Component heatAndTime(BoilingRecipe recipe) {
-		return Component.translatable("mcremix.jei.heat_and_time", heatName(recipe.getRequiredHeat()),
+		return Component.translatable("esoterra_core.jei.heat_and_time", heatName(recipe.getRequiredHeat()),
 			JeiText.seconds(recipe.getProcessingDuration()));
 	}
 
@@ -86,7 +86,7 @@ public class BoilingCategory extends StandingCategory<BoilingRecipe> {
 		if (!Page.overBar(mouseX, mouseY) || mouseX >= Page.BAR_SLOT_X)
 			return;
 		if (!Page.besideFire(heatAndTime(recipe)))
-			tooltip.add(Component.translatable("mcremix.jei.time", JeiText.seconds(recipe.getProcessingDuration())));
-		tooltip.add(Component.translatable("mcremix.jei.boiling.basin"));
+			tooltip.add(Component.translatable("esoterra_core.jei.time", JeiText.seconds(recipe.getProcessingDuration())));
+		tooltip.add(Component.translatable("esoterra_core.jei.boiling.basin"));
 	}
 }

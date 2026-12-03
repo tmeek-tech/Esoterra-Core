@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "mcremix:block/anorthosite_bricks",
-    "top": "mcremix:block/anorthosite_bricks",
-    "side": "mcremix:block/anorthosite_bricks"
-  }
-}

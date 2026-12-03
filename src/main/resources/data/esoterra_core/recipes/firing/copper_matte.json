@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:chalcopyrite"
+  },
+  "result": {
+    "item": "esoterra_core:copper_matte"
+  },
+  "heat": "hot",
+  "time": 200,
+  "byproduct": {
+    "fluid": "esoterra_core:sulfur_dioxide",
+    "amount": 150
+  }
+}

@@ -30,11 +30,11 @@ import net.minecraftforge.items.wrapper.RecipeWrapper;
  * through the condenser into the cow receiver's flasks, and what is left stays in the round flask.
  * <pre>
  * {
- *   "type": "mcremix:distilling",
+ *   "type": "esoterra_core:distilling",
  *   "heat": "warm",                       // the least heat it boils at; each level hotter halves the time
- *   "ingredients": [{ "fluid": "mcremix:wood_spirit", "amount": 1000 }],
- *   "results": [{ "fluid": "mcremix:acetone", "amount": 100 }, { "fluid": "mcremix:methanol", "amount": 300 },
- *     { "fluid": "mcremix:vinegar", "amount": 600 }],   // the cuts, lightest first; the last is what is left
+ *   "ingredients": [{ "fluid": "esoterra_core:wood_spirit", "amount": 1000 }],
+ *   "results": [{ "fluid": "esoterra_core:acetone", "amount": 100 }, { "fluid": "esoterra_core:methanol", "amount": 300 },
+ *     { "fluid": "esoterra_core:vinegar", "amount": 600 }],   // the cuts, lightest first; the last is what is left
  *   "boiling_points": [56, 65, 100],      // in °C, for the thermometer and JEI; the residue's is where it starts
  *   "close": [true, true, false],         // cuts that boil close together come over slowly in a bare still
  *   "processingTime": 600                 // ticks the whole batch takes at its own heat
@@ -48,7 +48,7 @@ import net.minecraftforge.items.wrapper.RecipeWrapper;
  * {@code "reflux"} names what is piped into its top as reflux when that is not its top cut (liquid nitrogen).
  * <p>
  * Since 0.40.0 a mixture may carry a trace too little to make a cut of its own, {@code "trace": { "fluid":
- * "mcremix:neon", "every": 55000 }}: a mB of it for every so many mB of the mixture split, which the column gathers in
+ * "esoterra_core:neon", "every": 55000 }}: a mB of it for every so many mB of the mixture split, which the column gathers in
  * its top section and gives up only through its very top (the air's neon, Taran's pick).
  */
 public class DistillingRecipe extends ProcessingRecipe<RecipeWrapper> {

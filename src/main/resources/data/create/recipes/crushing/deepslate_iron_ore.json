@@ -8,10 +8,10 @@
   "processingTime": 350,
   "results": [
     {
-      "item": "mcremix:magnetite"
+      "item": "esoterra_core:magnetite"
     },
     {
-      "item": "mcremix:magnetite",
+      "item": "esoterra_core:magnetite",
       "chance": 0.75
     },
     {

@@ -10,9 +10,9 @@ import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 public interface FluidTankBlockEntityAccessor {
 	/** Hands out the tank's fluids afresh, so pipes find a vat's, or the tank's own again once it is no vat. */
 	@Invoker("refreshCapability")
-	void mcremix$refreshCapability();
+	void esoterra_core$refreshCapability();
 
 	/** Whether its windows are open, so what it holds shows. */
 	@Accessor("window")
-	boolean mcremix$window();
+	boolean esoterra_core$window();
 }

@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:bauxite"
+    },
+    {
+      "item": "esoterra_core:bauxite"
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:bauxite_liquor",
+      "amount": 250
+    },
+    {
+      "item": "esoterra_core:red_mud"
+    }
+  ]
+}

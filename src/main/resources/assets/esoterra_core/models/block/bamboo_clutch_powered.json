@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/gearshift/block",
+  "textures": {
+    "0": "esoterra_core:block/bamboo_clutch_on",
+    "1": "esoterra_core:block/bamboo_gearbox",
+    "2": "esoterra_core:block/bamboo_frame",
+    "particle": "esoterra_core:block/bamboo_clutch_on"
+  }
+}

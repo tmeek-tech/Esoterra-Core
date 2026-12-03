@@ -1,14 +1,14 @@
 {
   "replace": false,
   "values": [
-    "mcremix:creosote_fence",
-    "mcremix:rotted_oak_fence",
-    "mcremix:rotted_spruce_fence",
-    "mcremix:rotted_birch_fence",
-    "mcremix:rotted_jungle_fence",
-    "mcremix:rotted_acacia_fence",
-    "mcremix:rotted_dark_oak_fence",
-    "mcremix:rotted_mangrove_fence",
-    "mcremix:rotted_cherry_fence"
+    "esoterra_core:creosote_fence",
+    "esoterra_core:rotted_oak_fence",
+    "esoterra_core:rotted_spruce_fence",
+    "esoterra_core:rotted_birch_fence",
+    "esoterra_core:rotted_jungle_fence",
+    "esoterra_core:rotted_acacia_fence",
+    "esoterra_core:rotted_dark_oak_fence",
+    "esoterra_core:rotted_mangrove_fence",
+    "esoterra_core:rotted_cherry_fence"
   ]
 }

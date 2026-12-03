@@ -180,7 +180,7 @@ public final class RuinSpawns {
 	static boolean village(StructureStart start) {
 		for (StructurePiece piece : start.getPieces())
 			if (piece instanceof PoolElementStructurePiece pool && pool.getElement() instanceof SinglePoolElement single
-				&& RuinProcessor.forTemplate(((SinglePoolElementAccessor) single).mcremix$template()) != null)
+				&& RuinProcessor.forTemplate(((SinglePoolElementAccessor) single).esoterra_core$template()) != null)
 				return true;
 		return false;
 	}

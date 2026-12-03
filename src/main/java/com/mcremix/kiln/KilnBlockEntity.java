@@ -824,20 +824,20 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
-		tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.heat").withStyle(ChatFormatting.GRAY))
+		tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.heat").withStyle(ChatFormatting.GRAY))
 			.append(heat.displayName()));
 		if (boosted)
 			tooltip.add(Component.literal("    ")
-				.append(Component.translatable("mcremix.goggles.kiln_bellows").withStyle(ChatFormatting.GOLD)));
+				.append(Component.translatable("esoterra_core.goggles.kiln_bellows").withStyle(ChatFormatting.GOLD)));
 		addFuelTooltip(tooltip);
 		if (activeBoilerAbove() != null) {
 			float boiling = boilerHeat();
 			String key = boiling >= 2 ? "superheated" : boiling >= 1 ? "kindled" : boiling == 0 ? "passive" : "none";
-			tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.boiler." + key)
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.boiler." + key)
 				.withStyle(boiling >= 1 ? ChatFormatting.GOLD : ChatFormatting.GRAY)));
 			if (boiling < 1)
 				tooltip.add(Component.literal("    ")
-					.append(Component.translatable("mcremix.goggles.boiler.hint").withStyle(ChatFormatting.DARK_GRAY)));
+					.append(Component.translatable("esoterra_core.goggles.boiler.hint").withStyle(ChatFormatting.DARK_GRAY)));
 		}
 		if (level != null && level.getBlockEntity(worldPosition.above()) instanceof BasinBlockEntity) {
 			boolean heating = basinHeat.isAtLeast(BlazeBurnerBlock.HeatLevel.FADING);
@@ -847,21 +847,21 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 				case FADING, KINDLED -> "heated";
 				case SEETHING -> "superheated";
 			};
-			tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.basin." + key)
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.basin." + key)
 				.withStyle(heating ? ChatFormatting.GOLD : ChatFormatting.GRAY)));
 			if (!heating)
 				tooltip.add(Component.literal("    ")
-					.append(Component.translatable("mcremix.goggles.basin.hint").withStyle(ChatFormatting.DARK_GRAY)));
+					.append(Component.translatable("esoterra_core.goggles.basin.hint").withStyle(ChatFormatting.DARK_GRAY)));
 		}
 		FluidStack held = byproducts.getFluid();
 		if (!held.isEmpty())
-			tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.byproduct",
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.byproduct",
 				held.getDisplayName(), held.getAmount(), BYPRODUCT_CAPACITY).withStyle(ChatFormatting.GRAY)));
 		if (isBurningOff()) {
 			tooltip.add(Component.literal("    ")
-				.append(Component.translatable("mcremix.goggles.burning_off").withStyle(ChatFormatting.GOLD)));
+				.append(Component.translatable("esoterra_core.goggles.burning_off").withStyle(ChatFormatting.GOLD)));
 			tooltip.add(Component.literal("    ")
-				.append(Component.translatable("mcremix.goggles.burning_off.hint").withStyle(ChatFormatting.DARK_GRAY)));
+				.append(Component.translatable("esoterra_core.goggles.burning_off.hint").withStyle(ChatFormatting.DARK_GRAY)));
 		}
 		for (int i = 0; i < CHAMBER_SLOTS; i++) {
 			ItemStack stack = chamber.getStackInSlot(i);
@@ -878,21 +878,21 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 	protected void addFuelTooltip(List<Component> tooltip) {
 		if (isBurningFuel())
 			tooltip.add(Component.literal("    ")
-				.append(Component.translatable("mcremix.goggles.fuel", burnTime / 20, fuelHeat.displayName())
+				.append(Component.translatable("esoterra_core.goggles.fuel", burnTime / 20, fuelHeat.displayName())
 					.withStyle(ChatFormatting.GRAY)));
 		else if (canLight())
 			tooltip.add(Component.literal("    ")
-				.append(Component.translatable("mcremix.goggles.furnace.unlit").withStyle(ChatFormatting.GOLD)));
+				.append(Component.translatable("esoterra_core.goggles.furnace.unlit").withStyle(ChatFormatting.GOLD)));
 	}
 
 	/** How the goggles show what a chamber slot is doing. */
 	protected Component slotStatus(int slot) {
 		return switch (slotStates[slot]) {
 			case FIRING -> Component.literal((int) (getProgress(slot) * 100) + "%").withStyle(ChatFormatting.GREEN);
-			case TOO_COLD -> Component.translatable("mcremix.goggles.needs_heat", neededHeat[slot].displayName())
+			case TOO_COLD -> Component.translatable("esoterra_core.goggles.needs_heat", neededHeat[slot].displayName())
 				.withStyle(ChatFormatting.RED);
-			case BLOCKED -> Component.translatable("mcremix.goggles.tray_full").withStyle(ChatFormatting.GOLD);
-			case IDLE -> Component.translatable("mcremix.goggles.cannot_fire").withStyle(ChatFormatting.DARK_GRAY);
+			case BLOCKED -> Component.translatable("esoterra_core.goggles.tray_full").withStyle(ChatFormatting.GOLD);
+			case IDLE -> Component.translatable("esoterra_core.goggles.cannot_fire").withStyle(ChatFormatting.DARK_GRAY);
 		};
 	}
 

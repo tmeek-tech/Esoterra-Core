@@ -35,10 +35,10 @@ import net.minecraft.world.level.block.state.BlockState;
 @Mixin(value = FluidTransportBehaviour.class, remap = false)
 public abstract class FluidTransportBehaviourMixin {
 	@Unique
-	private int mcremix$overheat;
+	private int esoterra_core$overheat;
 
 	@Inject(method = "tick", at = @At("HEAD"))
-	private void mcremix$overheat(CallbackInfo ci) {
+	private void esoterra_core$overheat(CallbackInfo ci) {
 		FluidTransportBehaviour self = (FluidTransportBehaviour) (Object) this;
 		Level level = self.getWorld();
 		BlockPos pos = self.getPos();
@@ -52,7 +52,7 @@ public abstract class FluidTransportBehaviourMixin {
 		HeatLevel ceiling = FluidHeat.ceiling(state);
 		boolean cracks = FluidHeat.cracksInCold(state);
 		if (ceiling == null && !cracks) {
-			mcremix$overheat = 0;
+			esoterra_core$overheat = 0;
 			return;
 		}
 		boolean tooHot = false, tooCold = false;
@@ -71,12 +71,12 @@ public abstract class FluidTransportBehaviourMixin {
 			&& !(self.blockEntity instanceof KineticBlockEntity))
 			tooHot = AluminiumMelting.besideHeat(level, pos);
 		ServerLevel server = (ServerLevel) level;
-		mcremix$overheat = Overheating.check(server, pos, state, 1, 1, tooHot, tooCold, mcremix$overheat,
+		esoterra_core$overheat = Overheating.check(server, pos, state, 1, 1, tooHot, tooCold, esoterra_core$overheat,
 			() -> Overheating.giveWay(server, pos, state));
 	}
 
 	@Inject(method = "initialize", at = @At("TAIL"))
-	private void mcremix$rejoin(CallbackInfo ci) {
+	private void esoterra_core$rejoin(CallbackInfo ci) {
 		FluidTransportBehaviour self = (FluidTransportBehaviour) (Object) this;
 		Level level = self.getWorld();
 		if (level != null && !level.isClientSide && !self.blockEntity.isVirtual())

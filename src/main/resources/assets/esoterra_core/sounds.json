@@ -1,0 +1,26 @@
+{
+  "offroader.gasoline_low": {
+    "sounds": [
+      {
+        "name": "esoterra_core:offroader/gasoline_low"
+      }
+    ],
+    "subtitle": "subtitles.esoterra_core.offroader.engine"
+  },
+  "offroader.gasoline_high": {
+    "sounds": [
+      {
+        "name": "esoterra_core:offroader/gasoline_high"
+      }
+    ],
+    "subtitle": "subtitles.esoterra_core.offroader.engine"
+  },
+  "offroader.gasoline_start": {
+    "sounds": [
+      {
+        "name": "esoterra_core:offroader/gasoline_start"
+      }
+    ],
+    "subtitle": "subtitles.esoterra_core.offroader.engine_start"
+  }
+}

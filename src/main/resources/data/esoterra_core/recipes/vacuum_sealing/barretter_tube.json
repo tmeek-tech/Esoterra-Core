@@ -1,0 +1,26 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "tag": "forge:wires/iron"
+    },
+    {
+      "tag": "forge:plates/iron"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "item": "powergrid:barretter_tube"
+    }
+  ],
+  "min_speed": 256,
+  "heat": "hot",
+  "processingTime": 100
+}

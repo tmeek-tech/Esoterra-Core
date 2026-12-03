@@ -372,7 +372,7 @@ public class GlassLabTests {
 					"four column pieces should be one too many, it is " + tooTall.job() + " " + tooTall.missing());
 				List<Component> lines = new ArrayList<>();
 				((StillHeadBlockEntity) h.getBlockEntity(tall.above(5))).addToGoggleTooltip(lines, false);
-				h.assertTrue(lines.stream().anyMatch(l -> says(l, "mcremix.goggles.still.incomplete.columns")),
+				h.assertTrue(lines.stream().anyMatch(l -> says(l, "esoterra_core.goggles.still.incomplete.columns")),
 					"the still head on four column pieces should say there are too many, not that it needs a flask");
 			})
 			.thenSucceed();

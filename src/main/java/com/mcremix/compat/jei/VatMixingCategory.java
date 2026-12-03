@@ -40,7 +40,7 @@ public class VatMixingCategory extends AbstractRecipeCategory<VatMixingRecipe> {
 	private static final int RPM = 64;
 
 	public VatMixingCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.vat_mixing"),
+		super(TYPE, Component.translatable("esoterra_core.jei.vat_mixing"),
 			gui.createDrawableItemStack(AllBlocks.MECHANICAL_MIXER.asStack()), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -64,11 +64,11 @@ public class VatMixingCategory extends AbstractRecipeCategory<VatMixingRecipe> {
 		scene.part(ModPartialModels.shaftlessCog(KineticMaterial.STEEL, WeatherState.UNAFFECTED), 0, Scene.ABOVE, 1,
 			90, AnimatedKinetics.getCurrentAngle(), 0);
 		scene.close();
-		Component time = Component.translatable("mcremix.jei.vat_mixing.time",
+		Component time = Component.translatable("esoterra_core.jei.vat_mixing.time",
 			JeiText.seconds(VatMixerBlockEntity.stirTicks(recipe, RPM)), RPM);
 		// what fogs off each batch into the air over it, where there is room to say so; the bar's tooltip says it too
 		Component fumes = recipe.fumes().isEmpty() ? null
-			: Component.translatable("mcremix.jei.vat_mixing.fumes", recipe.fumes().getAmount());
+			: Component.translatable("esoterra_core.jei.vat_mixing.fumes", recipe.fumes().getAmount());
 		Page.bar(graphics, false, time, fumes != null && Page.fits(time, fumes, false) ? fumes : null, false);
 	}
 
@@ -85,10 +85,10 @@ public class VatMixingCategory extends AbstractRecipeCategory<VatMixingRecipe> {
 		double mouseY) {
 		if (!Page.overBar(mouseX, mouseY))
 			return;
-		tooltip.add(Component.translatable("mcremix.jei.vat_mixing.vat"));
-		tooltip.add(Component.translatable("mcremix.jei.vat_mixing.mixer"));
-		tooltip.add(Component.translatable("mcremix.jei.vat_mixing.batches"));
+		tooltip.add(Component.translatable("esoterra_core.jei.vat_mixing.vat"));
+		tooltip.add(Component.translatable("esoterra_core.jei.vat_mixing.mixer"));
+		tooltip.add(Component.translatable("esoterra_core.jei.vat_mixing.batches"));
 		if (!recipe.fumes().isEmpty())
-			tooltip.add(Component.translatable("mcremix.jei.vat_mixing.fumes.note", recipe.fumes().getDisplayName()));
+			tooltip.add(Component.translatable("esoterra_core.jei.vat_mixing.fumes.note", recipe.fumes().getDisplayName()));
 	}
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/bracket/cog/wall",
-  "textures": {
-    "bracket": "mcremix:block/weathered_copper_bracket",
-    "plate": "mcremix:block/weathered_copper_bracket_plate",
-    "particle": "mcremix:block/weathered_copper_bracket_plate"
-  }
-}

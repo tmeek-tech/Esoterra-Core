@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:sulfur_ore",
+    "esoterra_core:deepslate_sulfur_ore",
+    "esoterra_core:tuff_sulfur_ore",
+    "esoterra_core:basalt_sulfur_ore",
+    "esoterra_core:smooth_basalt_sulfur_ore",
+    "esoterra_core:blackstone_sulfur_ore",
+    "esoterra_core:scorchia_sulfur_ore",
+    "esoterra_core:scoria_sulfur_ore"
+  ]
+}

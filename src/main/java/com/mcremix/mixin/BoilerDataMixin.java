@@ -23,7 +23,7 @@ public abstract class BoilerDataMixin {
 
 	@WrapOperation(method = "evaluate", at = @At(value = "INVOKE",
 		target = "Lcom/tterrag/registrate/util/entry/BlockEntry;has(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
-	private boolean mcremix$ownMetalsEngines(BlockEntry<?> entry, BlockState attached, Operation<Boolean> original,
+	private boolean esoterra_core$ownMetalsEngines(BlockEntry<?> entry, BlockState attached, Operation<Boolean> original,
 		@Local(ordinal = 0) BlockState tank) {
 		if (entry == AllBlocks.STEAM_ENGINE && attached.getBlock() instanceof MetalSteamEngineBlock engine)
 			return engine.runsOn(tank);

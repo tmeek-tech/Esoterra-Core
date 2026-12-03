@@ -1,0 +1,8 @@
+{
+  "parent": "esoterra_core:block/acacia_bearing/item",
+  "textures": {
+    "back": "esoterra_core:block/machine/acacia/gearbox",
+    "side": "esoterra_core:block/machine/acacia/mechanical_bearing_side",
+    "top": "create:block/bearing_top"
+  }
+}

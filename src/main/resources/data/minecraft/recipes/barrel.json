@@ -1,5 +1,5 @@
 {
-  "type": "mcremix:crafting_shaped_mixed_planks",
+  "type": "esoterra_core:crafting_shaped_mixed_planks",
   "category": "misc",
   "group": "barrel",
   "pattern": [
@@ -14,7 +14,7 @@
         "tag": "minecraft:planks"
       },
       "subtracted": {
-        "tag": "mcremix:planks_with_own_barrels"
+        "tag": "esoterra_core:planks_with_own_barrels"
       }
     },
     "S": {
@@ -23,7 +23,7 @@
         "tag": "minecraft:wooden_slabs"
       },
       "subtracted": {
-        "tag": "mcremix:slabs_with_own_barrels"
+        "tag": "esoterra_core:slabs_with_own_barrels"
       }
     }
   },
@@ -31,7 +31,7 @@
     "P": "minecraft:planks",
     "S": "minecraft:wooden_slabs"
   },
-  "own": "mcremix:planks_with_own_barrels",
+  "own": "esoterra_core:planks_with_own_barrels",
   "result": {
     "item": "minecraft:barrel"
   },

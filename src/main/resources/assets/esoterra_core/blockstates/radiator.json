@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "axis=y,patina=none": {
+      "model": "esoterra_core:block/radiator"
+    },
+    "axis=y,patina=exposed": {
+      "model": "esoterra_core:block/radiator_exposed"
+    },
+    "axis=y,patina=weathered": {
+      "model": "esoterra_core:block/radiator_weathered"
+    },
+    "axis=y,patina=oxidized": {
+      "model": "esoterra_core:block/radiator_oxidized"
+    },
+    "axis=y,patina=waxed": {
+      "model": "esoterra_core:block/radiator"
+    },
+    "axis=y,patina=waxed_exposed": {
+      "model": "esoterra_core:block/radiator_exposed"
+    },
+    "axis=y,patina=waxed_weathered": {
+      "model": "esoterra_core:block/radiator_weathered"
+    },
+    "axis=y,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/radiator_oxidized"
+    },
+    "axis=z,patina=none": {
+      "model": "esoterra_core:block/radiator",
+      "x": 90
+    },
+    "axis=z,patina=exposed": {
+      "model": "esoterra_core:block/radiator_exposed",
+      "x": 90
+    },
+    "axis=z,patina=weathered": {
+      "model": "esoterra_core:block/radiator_weathered",
+      "x": 90
+    },
+    "axis=z,patina=oxidized": {
+      "model": "esoterra_core:block/radiator_oxidized",
+      "x": 90
+    },
+    "axis=z,patina=waxed": {
+      "model": "esoterra_core:block/radiator",
+      "x": 90
+    },
+    "axis=z,patina=waxed_exposed": {
+      "model": "esoterra_core:block/radiator_exposed",
+      "x": 90
+    },
+    "axis=z,patina=waxed_weathered": {
+      "model": "esoterra_core:block/radiator_weathered",
+      "x": 90
+    },
+    "axis=z,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/radiator_oxidized",
+      "x": 90
+    },
+    "axis=x,patina=none": {
+      "model": "esoterra_core:block/radiator",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,patina=exposed": {
+      "model": "esoterra_core:block/radiator_exposed",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,patina=weathered": {
+      "model": "esoterra_core:block/radiator_weathered",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,patina=oxidized": {
+      "model": "esoterra_core:block/radiator_oxidized",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,patina=waxed": {
+      "model": "esoterra_core:block/radiator",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,patina=waxed_exposed": {
+      "model": "esoterra_core:block/radiator_exposed",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,patina=waxed_weathered": {
+      "model": "esoterra_core:block/radiator_weathered",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,patina=waxed_oxidized": {
+      "model": "esoterra_core:block/radiator_oxidized",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

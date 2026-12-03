@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/encased_cogwheel/block_bottom",
+  "textures": {
+    "1": "minecraft:block/stripped_spruce_log_top",
+    "4": "esoterra_core:block/copper_encased_opening",
+    "casing": "create:block/copper_casing",
+    "particle": "create:block/copper_casing",
+    "side": "esoterra_core:block/copper_encased_cogwheel_side"
+  }
+}

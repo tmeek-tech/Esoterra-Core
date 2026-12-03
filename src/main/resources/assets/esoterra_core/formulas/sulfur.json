@@ -1,0 +1,17 @@
+{
+  "formula": "S",
+  "items": [
+    "esoterra_core:sulfur",
+    "esoterra_core:sulfur_block"
+  ],
+  "fluids": [
+    "esoterra_core:molten_sulfur"
+  ],
+  "atoms": [
+    {
+      "l": "S",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

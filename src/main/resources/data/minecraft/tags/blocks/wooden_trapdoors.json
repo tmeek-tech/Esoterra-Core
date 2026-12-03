@@ -1,13 +1,13 @@
 {
   "replace": false,
   "values": [
-    "mcremix:rotted_oak_trapdoor",
-    "mcremix:rotted_spruce_trapdoor",
-    "mcremix:rotted_birch_trapdoor",
-    "mcremix:rotted_jungle_trapdoor",
-    "mcremix:rotted_acacia_trapdoor",
-    "mcremix:rotted_dark_oak_trapdoor",
-    "mcremix:rotted_mangrove_trapdoor",
-    "mcremix:rotted_cherry_trapdoor"
+    "esoterra_core:rotted_oak_trapdoor",
+    "esoterra_core:rotted_spruce_trapdoor",
+    "esoterra_core:rotted_birch_trapdoor",
+    "esoterra_core:rotted_jungle_trapdoor",
+    "esoterra_core:rotted_acacia_trapdoor",
+    "esoterra_core:rotted_dark_oak_trapdoor",
+    "esoterra_core:rotted_mangrove_trapdoor",
+    "esoterra_core:rotted_cherry_trapdoor"
   ]
 }

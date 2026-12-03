@@ -21,7 +21,7 @@ import net.minecraft.core.Direction;
 public abstract class RotatingInstanceMixin {
 	@Inject(method = "setup(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/core/Direction$Axis;F)Lcom/simibubi/create/content/kinetics/base/RotatingInstance;",
 		at = @At("RETURN"))
-	private void mcremix$wobble(KineticBlockEntity be, Direction.Axis axis, float speed,
+	private void esoterra_core$wobble(KineticBlockEntity be, Direction.Axis axis, float speed,
 		CallbackInfoReturnable<RotatingInstance> cir) {
 		if (KineticLimits.wobbling(be))
 			((RotatingInstance) (Object) this).setRotationAxis(Wobble.axis(axis, be.getBlockPos()));

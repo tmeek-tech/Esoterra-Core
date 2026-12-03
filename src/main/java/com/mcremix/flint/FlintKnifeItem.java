@@ -8,7 +8,7 @@ import net.minecraftforge.common.ToolActions;
 
 /**
  * A flint knife, in place of the sword: it stabs rather than sweeps. Better Combat, where installed, gives it a
- * dagger's moves (data/mcremix/weapon_attributes).
+ * dagger's moves (data/esoterra_core/weapon_attributes).
  */
 public class FlintKnifeItem extends SwordItem {
 	public FlintKnifeItem(Tier tier, int damage, float speed, Properties properties) {

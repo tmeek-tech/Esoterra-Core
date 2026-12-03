@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mcremix:aluminium_nugget",
+    "esoterra_core:aluminium_nugget",
     {
       "id": "#forge:nuggets/aluminum",
       "required": false

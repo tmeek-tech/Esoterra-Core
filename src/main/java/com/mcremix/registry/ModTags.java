@@ -38,7 +38,7 @@ public class ModTags {
 
 		/**
 		 * Kinetic blocks that hold shafts and cogs whatever their kind, supports as players know them (see
-		 * {@link com.mcremix.kinetics.FrictionPoints}). Its old name, {@code mcremix:friction_points}, is part of it, so
+		 * {@link com.mcremix.kinetics.FrictionPoints}). Its old name, {@code esoterra_core:friction_points}, is part of it, so
 		 * packs that used that still work.
 		 */
 		public static final TagKey<Block> FRICTION_POINTS = tag("supports");

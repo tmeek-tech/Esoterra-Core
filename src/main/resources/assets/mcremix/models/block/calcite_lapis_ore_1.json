@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "mcremix:block/ore/calcite_lapis_ore_1"
-  }
-}

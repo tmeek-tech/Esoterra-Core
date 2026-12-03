@@ -1,0 +1,12 @@
+{
+  "parent": "create:block/mechanical_piston/normal/block",
+  "textures": {
+    "0": "esoterra_core:block/machine/spruce/andesite_casing",
+    "1": "esoterra_core:block/machine/spruce/piston_bottom",
+    "2": "esoterra_core:block/machine/spruce/gearbox",
+    "4": "minecraft:block/spruce_planks",
+    "5": "minecraft:block/spruce_planks",
+    "6": "esoterra_core:block/machine/spruce/andesite_casing_piston",
+    "particle": "esoterra_core:block/machine/spruce/andesite_casing"
+  }
+}

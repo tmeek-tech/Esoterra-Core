@@ -1,0 +1,12 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:bronze_mix"
+  },
+  "result": {
+    "item": "esoterra_core:bronze_ingot",
+    "count": 4
+  },
+  "heat": "hot",
+  "time": 400
+}

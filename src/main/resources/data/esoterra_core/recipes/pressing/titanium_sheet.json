@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/titanium"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:titanium_sheet"
+    }
+  ]
+}

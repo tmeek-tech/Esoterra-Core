@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:kelp_ash"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:soda_ash",
+      "chance": 0.5
+    }
+  ]
+}

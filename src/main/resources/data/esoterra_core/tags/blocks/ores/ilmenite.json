@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:deepslate_ilmenite_ore",
+    "esoterra_core:tuff_ilmenite_ore",
+    "esoterra_core:basalt_ilmenite_ore",
+    "esoterra_core:smooth_basalt_ilmenite_ore",
+    "esoterra_core:blackstone_ilmenite_ore",
+    "esoterra_core:scorchia_ilmenite_ore",
+    "esoterra_core:scoria_ilmenite_ore"
+  ]
+}

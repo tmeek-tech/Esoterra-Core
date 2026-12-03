@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "esoterra_core:block/rotted_birch_log_top",
+    "side": "esoterra_core:block/rotted_birch_log"
+  }
+}

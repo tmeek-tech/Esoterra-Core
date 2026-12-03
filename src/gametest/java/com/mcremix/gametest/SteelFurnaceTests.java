@@ -191,8 +191,8 @@ public class SteelFurnaceTests {
 					"hydrogen at 20 mB a tick should burn Blazing, burns " + furnace.flow() + " at " + furnace.getHeat());
 				h.assertTrue(furnace.isRich(), "20 mB a tick is more than hydrogen burns at Blazing");
 				String keys = goggles(furnace);
-				h.assertTrue(keys.contains("[mcremix.goggles.steel_furnace.burning]")
-					&& keys.contains("[mcremix.goggles.steel_furnace.rich]"), "its goggles should say fuel is lost: " + keys);
+				h.assertTrue(keys.contains("[esoterra_core.goggles.steel_furnace.burning]")
+					&& keys.contains("[esoterra_core.goggles.steel_furnace.rich]"), "its goggles should say fuel is lost: " + keys);
 				feeding[0] = false;
 			})
 			.thenExecuteAfter(12, () -> h.assertTrue(furnace.isLit(), "it should burn on a moment after the fuel stops"))
@@ -241,15 +241,15 @@ public class SteelFurnaceTests {
 		h.assertTrue(backedUp.isBlocked() && backedUp.pooled().getAmount() == 1000, "the walled-up one should be full");
 		h.assertTrue(venting.pooled().isEmpty() && venting.escaping() != null && venting.escaping().gas(),
 			"hydrogen should not pool");
-		h.assertTrue(goggles(spilling).contains("[mcremix.goggles.steel_furnace.spilling]")
-			&& goggles(spilling).contains("[mcremix.goggles.furnace.unlit]"), "goggles: " + goggles(spilling));
-		h.assertTrue(goggles(backedUp).contains("[mcremix.goggles.steel_furnace.backing_up]"),
+		h.assertTrue(goggles(spilling).contains("[esoterra_core.goggles.steel_furnace.spilling]")
+			&& goggles(spilling).contains("[esoterra_core.goggles.furnace.unlit]"), "goggles: " + goggles(spilling));
+		h.assertTrue(goggles(backedUp).contains("[esoterra_core.goggles.steel_furnace.backing_up]"),
 			"goggles: " + goggles(backedUp));
-		h.assertTrue(goggles(venting).contains("[mcremix.goggles.steel_furnace.venting]"), "goggles: " + goggles(venting));
+		h.assertTrue(goggles(venting).contains("[esoterra_core.goggles.steel_furnace.venting]"), "goggles: " + goggles(venting));
 
 		h.startSequence()
 			.thenExecuteAfter(25, () -> {
-				h.assertTrue(goggles(spilling).contains("[mcremix.goggles.steel_furnace.pooled]"),
+				h.assertTrue(goggles(spilling).contains("[esoterra_core.goggles.steel_furnace.pooled]"),
 					"with the ethanol stopped, goggles should show what is pooled: " + goggles(spilling));
 				h.assertTrue(spilling.light(), "the pooled ethanol should catch");
 				h.assertTrue(spilling.pooled().isEmpty(), "lit, the pool should flare off");

@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:armalcolite"
+    }
+  ],
+  "processingTime": 200,
+  "results": [
+    {
+      "item": "esoterra_core:rutile",
+      "count": 2
+    },
+    {
+      "item": "esoterra_core:rutile",
+      "chance": 0.5
+    }
+  ]
+}

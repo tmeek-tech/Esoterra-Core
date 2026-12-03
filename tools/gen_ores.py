@@ -1066,7 +1066,7 @@ def models():
             column = look in ('COLUMN', 'PILLAR') or 'end' in ore_faces(mineral, host)
             looks = []
             for k in range(VARIANTS):
-                tex = f'mcremix:block/ore/{variant(name, k)}'
+                tex = f'esoterra_core:block/ore/{variant(name, k)}'
                 if column:
                     model = {'parent': 'minecraft:block/cube_column',
                              'textures': {'side': tex + '_side', 'end': tex + '_end'}}
@@ -1076,7 +1076,7 @@ def models():
                 else:
                     model = {'parent': 'minecraft:block/cube_all', 'textures': {'all': tex}}
                 D.model(variant(name, k), model)
-                looks.append(f'mcremix:block/{variant(name, k)}')
+                looks.append(f'esoterra_core:block/{variant(name, k)}')
             if look == 'PILLAR':
                 D.states(name, {'variants': {'axis=x': [{'model': m, 'x': 90, 'y': 90} for m in looks],
                                              'axis=y': [{'model': m} for m in looks],
@@ -1087,11 +1087,11 @@ def models():
     for name in OWN_ROCKS:
         for k in range(VARIANTS):
             D.model(variant(name, k), {'parent': 'minecraft:block/cube_all',
-                                       'textures': {'all': f'mcremix:block/{variant(name, k)}'}})
-        D.states(name, {'variants': {'': [{'model': f'mcremix:block/{variant(name, k)}'} for k in range(VARIANTS)]}})
-        D.item_model(name, {'parent': f'mcremix:block/{name}'})
+                                       'textures': {'all': f'esoterra_core:block/{variant(name, k)}'}})
+        D.states(name, {'variants': {'': [{'model': f'esoterra_core:block/{variant(name, k)}'} for k in range(VARIANTS)]}})
+        D.item_model(name, {'parent': f'esoterra_core:block/{name}'})
     for name in ITEMS:
-        D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+        D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
 
 def ore_loot(name, drop, low, high):
@@ -1104,22 +1104,22 @@ def ore_loot(name, drop, low, high):
                    'formula': 'minecraft:ore_drops'}, {'function': 'minecraft:explosion_decay'}]
     return {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
         'type': 'minecraft:alternatives', 'children': [
-            {'type': 'minecraft:item', 'name': f'mcremix:{name}', 'conditions': [{
+            {'type': 'minecraft:item', 'name': f'esoterra_core:{name}', 'conditions': [{
                 'condition': 'minecraft:match_tool',
                 'predicate': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}]},
             {'type': 'minecraft:item', 'name': drop, 'functions': functions}]}]}],
-        'random_sequence': f'mcremix:blocks/{name}'}
+        'random_sequence': f'esoterra_core:blocks/{name}'}
 
 
 def loot():
     for mineral, (_, drop, low, high, hosts) in MINERALS.items():
         for host in hosts:
             name = block_id(mineral, host)
-            G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), ore_loot(name, drop, low, high))
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'bauxite_ore.json'),
-                 ore_loot('bauxite_ore', 'mcremix:bauxite', 1, 2))
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'rock_salt.json'), ore_loot('rock_salt', 'mcremix:salt', 2, 4))
-    G.write_json(G.data('mcremix', 'loot_tables', 'blocks', 'kimberlite.json'), G.loot_self('kimberlite'))
+            G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), ore_loot(name, drop, low, high))
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'bauxite_ore.json'),
+                 ore_loot('bauxite_ore', 'esoterra_core:bauxite', 1, 2))
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'rock_salt.json'), ore_loot('rock_salt', 'esoterra_core:salt', 2, 4))
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'kimberlite.json'), G.loot_self('kimberlite'))
 
 
 # the metal each mineral is an ore of, for forge:ores/<metal>
@@ -1135,7 +1135,7 @@ RAW = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite':
 
 
 def tags():
-    m = lambda names: [f'mcremix:{n}' for n in names]
+    m = lambda names: [f'esoterra_core:{n}' for n in names]
     hard, soft = [], []
     for mineral, (tier, _, _, _, hosts) in MINERALS.items():
         names = ore_blocks(mineral)
@@ -1146,7 +1146,7 @@ def tags():
         elif tier == 'IRON':
             D.add_tag('minecraft', 'blocks', 'needs_iron_tool', m(names))
         for kind in ('blocks', 'items'):
-            D.add_tag('mcremix', kind, f'ores/{mineral}', m(names))
+            D.add_tag('esoterra_core', kind, f'ores/{mineral}', m(names))
             D.add_tag('forge', kind, f'ores/{METAL[mineral]}', m(names))
             D.add_tag('forge', kind, 'ores', m(names))
             D.add_tag('forge', kind, 'ores_in_ground/stone', m([block_id(mineral, 'stone')] if 'stone' in hosts else []))
@@ -1183,7 +1183,7 @@ def tags():
     for metal, mineral in (('tin', 'cassiterite'), ('lead', 'galena')):
         G.write_json(G.data('create', 'recipes', 'crushing', f'{metal}_ore.json'), {
             'type': 'create:crushing', 'ingredients': [{'tag': f'forge:ores/{metal}'}], 'processingTime': 250,
-            'results': [G.item(f'mcremix:{mineral}'), {'item': f'mcremix:{mineral}', 'chance': 0.75},
+            'results': [G.item(f'esoterra_core:{mineral}'), {'item': f'esoterra_core:{mineral}', 'chance': 0.75},
                         {'item': 'create:experience_nugget', 'chance': 0.75}]})
 
 
@@ -1191,21 +1191,21 @@ def firing(path, ingredient, result, heat, time, byproduct=None, bonus=None):
     G.firing(path, {'item': ingredient}, result, heat, time, bonus=bonus, byproduct=byproduct)
 
 
-SO2 = 'mcremix:sulfur_dioxide'
+SO2 = 'esoterra_core:sulfur_dioxide'
 
 
 def recipes():
     # iron: the oxides fire into a bloom as raw iron did, and since 0.87.0 into two at Blazing, as Create's crushed
     # raw iron did before it went
     for mineral in ('bog_iron', 'hematite', 'magnetite'):
-        firing(f'iron_bloom_from_{mineral}', f'mcremix:{mineral}', 'mcremix:iron_bloom', 'searing', 300,
+        firing(f'iron_bloom_from_{mineral}', f'esoterra_core:{mineral}', 'esoterra_core:iron_bloom', 'searing', 300,
                bonus='blazing')
-    firing('hematite_from_pyrite', 'mcremix:pyrite', 'mcremix:hematite', 'hot', 200, (SO2, 100))
+    firing('hematite_from_pyrite', 'esoterra_core:pyrite', 'esoterra_core:hematite', 'hot', 200, (SO2, 100))
     # Power Grid's electromagnet pulls magnetite clean of its rock: more iron than a bloom. Until 0.87.0 it gave
     # Create's crushed raw iron (one, and three quarters of another); now the iron in it as nuggets, as it pulls the
     # iron out of black sand and slag
     G.recipe('magnetization/magnetite', {
-        'type': 'powergrid:magnetization', 'ingredients': [G.item('mcremix:magnetite')],
+        'type': 'powergrid:magnetization', 'ingredients': [G.item('esoterra_core:magnetite')],
         'results': [G.item('minecraft:iron_nugget', 9), {'item': 'minecraft:iron_nugget', 'count': 9, 'chance': 0.75}]})
     # every metal is cast since 0.92.0 (Taran: "Turn all ingot smelting recipes into crucible melting and casting
     # recipes, except for blister steel and bronze"): what fired into an ingot in the Furnace melts in the crucible,
@@ -1214,33 +1214,33 @@ def recipes():
     # Searing as their metals do; what is roasted first still roasts in the Furnace
     # copper: chalcopyrite is roasted to matte, and the matte melts down Searing. Its sulfur all goes off in the
     # roasting now (the matte's blowing gave off the last 50 mB until 0.92.0)
-    firing('copper_matte', 'mcremix:chalcopyrite', 'mcremix:copper_matte', 'hot', 200, (SO2, 150))
-    G.melting('copper_matte', G.item('mcremix:copper_matte'), 'copper', 90)
+    firing('copper_matte', 'esoterra_core:chalcopyrite', 'esoterra_core:copper_matte', 'hot', 200, (SO2, 150))
+    G.melting('copper_matte', G.item('esoterra_core:copper_matte'), 'copper', 90)
     # zinc: sphalerite roasted to calcine, and the calcine melted Searing, as it fired until 0.92.0, though zinc
     # itself melts Hot
-    firing('zinc_calcine', 'mcremix:sphalerite', 'mcremix:zinc_calcine', 'hot', 200, (SO2, 100))
-    G.melting('zinc_calcine', G.item('mcremix:zinc_calcine'), 'zinc', 90, heat='searing')
+    firing('zinc_calcine', 'esoterra_core:sphalerite', 'esoterra_core:zinc_calcine', 'hot', 200, (SO2, 100))
+    G.melting('zinc_calcine', G.item('esoterra_core:zinc_calcine'), 'zinc', 90, heat='searing')
     # gold: melted out of its quartz, or crushed out of it. Until 0.87.0 it crushed as raw gold into Create's crushed
     # gold, which washed into nine nuggets and half the time a quartz; now the crushing wheel frees both itself
     G.recipe('crushing/gold_quartz', {
-        'type': 'create:crushing', 'ingredients': [G.item('mcremix:gold_quartz')], 'processingTime': 400,
+        'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:gold_quartz')], 'processingTime': 400,
         'results': [G.item('minecraft:gold_nugget', 9), {'item': 'minecraft:quartz', 'chance': 0.5},
                     {'item': 'create:experience_nugget', 'count': 2, 'chance': 0.75}]})
     # tin: cassiterite melted Hot, as it fired from 0.45.0 to 0.92.0, though tin itself melts Warm
-    G.melting('cassiterite', G.item('mcremix:cassiterite'), 'tin', 90, heat='hot')
+    G.melting('cassiterite', G.item('esoterra_core:cassiterite'), 'tin', 90, heat='hot')
     # lead: galena roasted to litharge, giving off sulfur dioxide, and the litharge melted Hot into lead
-    firing('litharge', 'mcremix:galena', 'mcremix:litharge', 'hot', 200, (SO2, 100))
-    G.melting('litharge', G.item('mcremix:litharge'), 'lead', 90, heat='hot')
+    firing('litharge', 'esoterra_core:galena', 'esoterra_core:litharge', 'hot', 200, (SO2, 100))
+    G.melting('litharge', G.item('esoterra_core:litharge'), 'lead', 90, heat='hot')
     # titanium: ilmenite crushed is black sand, which the electromagnet sorts into rutile. Since Taran's ask of
     # 2026-11-30 (titanium has to be mined) it is the only black sand: basalt no longer crushes or mills into it, and
     # the beaches' ilmenite sand, which washed into it, is gone
     G.recipe('crushing/black_sand_from_ilmenite', {
-        'type': 'create:crushing', 'ingredients': [G.item('mcremix:ilmenite')], 'processingTime': 200,
-        'results': [G.item('mcremix:black_sand'), {'item': 'mcremix:black_sand', 'chance': 0.5}]})
+        'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:ilmenite')], 'processingTime': 200,
+        'results': [G.item('esoterra_core:black_sand'), {'item': 'esoterra_core:black_sand', 'chance': 0.5}]})
     # armalcolite (0.54.0), the moon's own: richer than ilmenite, and with too little iron in it to want sorting
     G.recipe('crushing/rutile_from_armalcolite', {
-        'type': 'create:crushing', 'ingredients': [G.item('mcremix:armalcolite')], 'processingTime': 200,
-        'results': [G.item('mcremix:rutile', 2), {'item': 'mcremix:rutile', 'chance': 0.5}]})
+        'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:armalcolite')], 'processingTime': 200,
+        'results': [G.item('esoterra_core:rutile', 2), {'item': 'esoterra_core:rutile', 'chance': 0.5}]})
     # an ore block (as Silk Touch takes it) crushes into its mineral, more than mining gives, as Create's ores do;
     # cassiterite's and galena's are Create's own tin and lead ore crushing, taken over above
     for mineral, (_, drop, low, high, _) in MINERALS.items():
@@ -1250,27 +1250,27 @@ def recipes():
             # as Create crushes vanilla's nether quartz ore (crushing/nether_quartz_ore), but with no netherrack back:
             # this mod's crushing gets nothing out of crimsite
             G.recipe('crushing/nether_quartz_ore', {
-                'type': 'create:crushing', 'ingredients': [{'tag': 'mcremix:ores/nether_quartz'}], 'processingTime': 350,
+                'type': 'create:crushing', 'ingredients': [{'tag': 'esoterra_core:ores/nether_quartz'}], 'processingTime': 350,
                 'results': [G.item(drop, 2), {'item': drop, 'chance': 0.25},
                             {'item': 'create:experience_nugget', 'chance': 0.75}]})
             continue
         G.recipe(f'crushing/{mineral}_ore', {
-            'type': 'create:crushing', 'ingredients': [{'tag': f'mcremix:ores/{mineral}'}], 'processingTime': 250,
+            'type': 'create:crushing', 'ingredients': [{'tag': f'esoterra_core:ores/{mineral}'}], 'processingTime': 250,
             'results': [G.item(drop, high), {'item': drop, 'chance': 0.75},
                         {'item': 'create:experience_nugget', 'chance': 0.75}]})
     # bauxite ore's crushing is Create's own aluminium ore crushing, taken over (crushed_ores below)
     # diamonds are won by crushing kimberlite: now and then one is in a block that shows none
     G.recipe('crushing/kimberlite', {
-        'type': 'create:crushing', 'ingredients': [G.item('mcremix:kimberlite')], 'processingTime': 250,
+        'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:kimberlite')], 'processingTime': 250,
         'results': [G.item('minecraft:gravel'), {'item': 'minecraft:diamond', 'chance': 0.02}]})
     G.recipe('crushing/rock_salt', {
-        'type': 'create:crushing', 'ingredients': [G.item('mcremix:rock_salt')], 'processingTime': 200,
-        'results': [G.item('mcremix:salt', 4), {'item': 'mcremix:salt', 'count': 2, 'chance': 0.5}]})
+        'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:rock_salt')], 'processingTime': 200,
+        'results': [G.item('esoterra_core:salt', 4), {'item': 'esoterra_core:salt', 'count': 2, 'chance': 0.5}]})
     # the card on old sources: washed red sand keeps its gold and platinum (real placers), but bauxite is mined now
     G.write_json(G.data('create', 'recipes', 'splashing', 'red_sand.json'), {
         'type': 'create:splashing', 'ingredients': [G.item('minecraft:red_sand')],
         'results': [{'item': 'minecraft:gold_nugget', 'count': 3, 'chance': 0.125},
-                    {'item': 'mcremix:platinum_nugget', 'chance': 0.01},
+                    {'item': 'esoterra_core:platinum_nugget', 'chance': 0.01},
                     {'item': 'minecraft:dead_bush', 'chance': 0.05}]})
 
 
@@ -1289,7 +1289,7 @@ CRUSHED_INTO = {'iron_ore': 'hematite', 'deepslate_iron_ore': 'magnetite', 'copp
 # (gen_assets.gen_recipes, Taran's stone crushing ask)
 OWNED = {'crushing/tin_ore', 'crushing/lead_ore'} | {
     f'crushing/{stone}{form}' for stone in ('asurine', 'crimsite', 'ochrum', 'veridium') for form in ('', '_recycling')}
-HERE = {'minecraft', 'forge', 'create', 'mcremix', 'powergrid'}
+HERE = {'minecraft', 'forge', 'create', 'esoterra_core', 'powergrid'}
 
 
 def loads_only_with_another_mod(recipe):
@@ -1340,7 +1340,7 @@ def crushed_ores():
         elif path == 'crushing/aluminum_ore':
             # bauxite is aluminium's ore; this was this mod's bauxite ore crushing until 0.87.0, and both matched it
             recipe = {'type': 'create:crushing', 'ingredients': recipe['ingredients'], 'processingTime': 250,
-                      'results': [G.item('mcremix:bauxite', 2), {'item': 'mcremix:bauxite', 'chance': 0.5}]}
+                      'results': [G.item('esoterra_core:bauxite', 2), {'item': 'esoterra_core:bauxite', 'chance': 0.5}]}
         elif path == 'sequenced_assembly/precision_mechanism':
             recipe = dict(recipe, results=without_crushed_gold(recipe['results']))
         else:
@@ -1391,33 +1391,33 @@ REPLACED = ['minecraft:ore_iron_upper', 'minecraft:ore_iron_middle', 'minecraft:
 
 def worldgen():
     for name, values in BODY_BIOMES.items():
-        G.write_json(G.data('mcremix', 'tags', 'worldgen', 'biome', 'ore_bodies', name + '.json'),
+        G.write_json(G.data('esoterra_core', 'tags', 'worldgen', 'biome', 'ore_bodies', name + '.json'),
                      {'replace': False, 'values': values})
-    G.write_json(G.data('mcremix', 'worldgen', 'configured_feature', 'ore_bodies.json'),
-                 {'type': 'mcremix:ore_bodies', 'config': {}})
+    G.write_json(G.data('esoterra_core', 'worldgen', 'configured_feature', 'ore_bodies.json'),
+                 {'type': 'esoterra_core:ore_bodies', 'config': {}})
     # no placement: once a chunk, at its corner, and OreBodies draws the chunk's part of every body reaching it
-    G.write_json(G.data('mcremix', 'worldgen', 'placed_feature', 'ore_bodies.json'),
-                 {'feature': 'mcremix:ore_bodies', 'placement': []})
-    G.write_json(G.data('mcremix', 'forge', 'biome_modifier', 'ore_bodies.json'), {
-        'type': 'forge:add_features', 'biomes': '#minecraft:is_overworld', 'features': 'mcremix:ore_bodies',
+    G.write_json(G.data('esoterra_core', 'worldgen', 'placed_feature', 'ore_bodies.json'),
+                 {'feature': 'esoterra_core:ore_bodies', 'placement': []})
+    G.write_json(G.data('esoterra_core', 'forge', 'biome_modifier', 'ore_bodies.json'), {
+        'type': 'forge:add_features', 'biomes': '#minecraft:is_overworld', 'features': 'esoterra_core:ore_bodies',
         'step': 'underground_ores'})
-    G.write_json(G.data('mcremix', 'forge', 'biome_modifier', 'remove_replaced_ores.json'), {
+    G.write_json(G.data('esoterra_core', 'forge', 'biome_modifier', 'remove_replaced_ores.json'), {
         'type': 'forge:remove_features', 'biomes': '#minecraft:is_overworld', 'features': REPLACED,
         'steps': ['underground_ores']})
     # the Nether's quartz veins (0.91.0, from Exploration Remix): no placement, once a chunk in every Nether biome, and
     # NetherQuartzVeins draws the chunk's part of every vein, crimsite and nether quartz in crimsite, in netherrack alone
-    G.write_json(G.data('mcremix', 'worldgen', 'configured_feature', 'nether_quartz_veins.json'),
-                 {'type': 'mcremix:nether_quartz_veins', 'config': {}})
-    G.write_json(G.data('mcremix', 'worldgen', 'placed_feature', 'nether_quartz_veins.json'),
-                 {'feature': 'mcremix:nether_quartz_veins', 'placement': []})
-    G.write_json(G.data('mcremix', 'forge', 'biome_modifier', 'nether_quartz_veins.json'), {
-        'type': 'forge:add_features', 'biomes': '#minecraft:is_nether', 'features': 'mcremix:nether_quartz_veins',
+    G.write_json(G.data('esoterra_core', 'worldgen', 'configured_feature', 'nether_quartz_veins.json'),
+                 {'type': 'esoterra_core:nether_quartz_veins', 'config': {}})
+    G.write_json(G.data('esoterra_core', 'worldgen', 'placed_feature', 'nether_quartz_veins.json'),
+                 {'feature': 'esoterra_core:nether_quartz_veins', 'placement': []})
+    G.write_json(G.data('esoterra_core', 'forge', 'biome_modifier', 'nether_quartz_veins.json'), {
+        'type': 'forge:add_features', 'biomes': '#minecraft:is_nether', 'features': 'esoterra_core:nether_quartz_veins',
         'step': 'underground_ores'})
-    D.add_tag('mcremix', 'blocks', 'nether_quartz_vein_host', ['minecraft:netherrack'])
+    D.add_tag('esoterra_core', 'blocks', 'nether_quartz_vein_host', ['minecraft:netherrack'])
     # and the veins alone (Taran's card): vanilla's scattered nether quartz out of the Nether, Amplified Nether's
     # doubled scatter too, which keeps vanilla's two ids. Vanilla lays the Nether's ores at underground_decoration, a
     # step after the veins; no steps named, Forge takes them out of every step
-    G.write_json(G.data('mcremix', 'forge', 'biome_modifier', 'remove_scattered_quartz.json'), {
+    G.write_json(G.data('esoterra_core', 'forge', 'biome_modifier', 'remove_scattered_quartz.json'), {
         'type': 'forge:remove_features', 'biomes': '#minecraft:is_nether',
         'features': ['minecraft:ore_quartz_nether', 'minecraft:ore_quartz_deltas']})
 
@@ -1474,25 +1474,25 @@ def lang():
         for host in hosts:
             prefix = '' if host == 'stone' else host_name(host) + ' '
             noun = ORE_NOUN.get(mineral, MINERAL_NAMES[mineral] + ' Ore')
-            text[f'block.mcremix.{block_id(mineral, host)}'] = f'{prefix}{noun}'
+            text[f'block.esoterra_core.{block_id(mineral, host)}'] = f'{prefix}{noun}'
     for name in ITEMS:
-        text[f'item.mcremix.{name}'] = MINERAL_NAMES.get(name, ' '.join(w.capitalize() for w in name.split('_')))
-        text[f'item.mcremix.{name}.tooltip.summary'] = SUMMARIES[name]
+        text[f'item.esoterra_core.{name}'] = MINERAL_NAMES.get(name, ' '.join(w.capitalize() for w in name.split('_')))
+        text[f'item.esoterra_core.{name}.tooltip.summary'] = SUMMARIES[name]
     text.update({
-        'block.mcremix.bauxite_ore': 'Bauxite Ore',
-        'block.mcremix.bauxite_ore.tooltip.summary': (
+        'block.esoterra_core.bauxite_ore': 'Bauxite Ore',
+        'block.esoterra_core.bauxite_ore.tooltip.summary': (
             "_Aluminium's_ ore: red-brown laterite in a blanket just under the ground of _jungles_ and _savannas_."),
-        'block.mcremix.rock_salt': 'Rock Salt',
-        'block.mcremix.rock_salt.tooltip.summary': (
+        'block.esoterra_core.rock_salt': 'Rock Salt',
+        'block.esoterra_core.rock_salt.tooltip.summary': (
             'Halite in thick beds, left by seas that dried up long ago, deep under _deserts_ and _badlands_. It '
             'breaks into _salt_.'),
-        'item.mcremix.bauxite.tooltip.summary': (
+        'item.esoterra_core.bauxite.tooltip.summary': (
             "Aluminium's ore, mined from _bauxite_ just under the ground of _jungles_ and _savannas_."),
-        'block.mcremix.crimsite_nether_quartz_ore.tooltip.summary': (
+        'block.esoterra_core.crimsite_nether_quartz_ore.tooltip.summary': (
             "The Nether's _quartz_, set in Create's _crimsite_: in long winding _veins_ of crimsite through the "
             '_netherrack_, from the Nether\'s floor to its roof. Any pickaxe mines it.'),
-        'block.mcremix.kimberlite': 'Kimberlite',
-        'block.mcremix.kimberlite.tooltip.summary': (
+        'block.esoterra_core.kimberlite': 'Kimberlite',
+        'block.esoterra_core.kimberlite.tooltip.summary': (
             'Dark rock risen from far down in carrot-shaped _pipes_, the only place _diamonds_ are found. _Crushed_, '
             'it gives up the odd one.'),
     })

@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/encased_fan/block",
+  "textures": {
+    "3": "esoterra_core:block/machine/weathered_copper/andesite_funnel_frame",
+    "back": "esoterra_core:block/weathered_copper_gearbox",
+    "fan_casing": "esoterra_core:block/machine/weathered_copper/fan_casing",
+    "particle": "esoterra_core:block/machine/weathered_copper/fan_side",
+    "fan_side": "esoterra_core:block/machine/weathered_copper/fan_side"
+  }
+}

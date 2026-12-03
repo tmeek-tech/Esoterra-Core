@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:sour_gas",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:soda_ash_solution",
+      "amount": 150
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:fuel_gas",
+      "amount": 150
+    },
+    {
+      "fluid": "esoterra_core:foul_soda",
+      "amount": 250
+    }
+  ]
+}

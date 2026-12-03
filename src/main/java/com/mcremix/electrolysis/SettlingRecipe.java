@@ -9,9 +9,9 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder.Pro
  * which settles a batch for every bucket it holds at once.
  * <pre>
  * {
- *   "type": "mcremix:settling",
- *   "ingredients": [{ "fluid": "mcremix:bauxite_liquor", "amount": 250 }],
- *   "results": [{ "item": "mcremix:aluminium_hydroxide" }, { "fluid": "mcremix:caustic_soda", "amount": 100 }],
+ *   "type": "esoterra_core:settling",
+ *   "ingredients": [{ "fluid": "esoterra_core:bauxite_liquor", "amount": 250 }],
+ *   "results": [{ "item": "esoterra_core:aluminium_hydroxide" }, { "fluid": "esoterra_core:caustic_soda", "amount": 100 }],
  *   "processingTime": 200      // ticks a batch takes to settle
  * }
  * </pre>

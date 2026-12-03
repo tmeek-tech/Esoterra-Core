@@ -25,7 +25,7 @@ public abstract class GantryCarriageVisualMixin extends ShaftVisual<GantryCarria
 
 	@ModifyExpressionValue(method = "<init>", at = @At(value = "FIELD",
 		target = "Lcom/simibubi/create/AllPartialModels;GANTRY_COGS:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"))
-	private PartialModel mcremix$woodenCogs(PartialModel cogs) {
+	private PartialModel esoterra_core$woodenCogs(PartialModel cogs) {
 		return ModPartialModels.machinePart(cogs, blockEntity.getBlockState());
 	}
 }

@@ -9,10 +9,10 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder.Pro
  * water goes off as steam.
  * <pre>
  * {
- *   "type": "mcremix:boiling",
+ *   "type": "esoterra_core:boiling",
  *   "heatRequirement": "heated",
- *   "ingredients": [{ "fluid": "mcremix:salt_water", "amount": 500 }],
- *   "results": [{ "item": "mcremix:salt" }],
+ *   "ingredients": [{ "fluid": "esoterra_core:salt_water", "amount": 500 }],
+ *   "results": [{ "item": "esoterra_core:salt" }],
  *   "processingTime": 200      // ticks a batch takes to boil down
  * }
  * </pre>

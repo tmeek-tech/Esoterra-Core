@@ -141,9 +141,9 @@ public final class KindSlots {
 		int i = 0;
 		for (Map.Entry<String, Integer> want : wants.entrySet()) {
 			if (i > 0)
-				list.append(Component.translatable(i == wants.size() - 1 ? "mcremix.goggles.wants.and"
-					: "mcremix.goggles.wants.comma"));
-			list.append(Component.translatable("mcremix.goggles.wants.count", want.getValue(), names.get(want.getKey())));
+				list.append(Component.translatable(i == wants.size() - 1 ? "esoterra_core.goggles.wants.and"
+					: "esoterra_core.goggles.wants.comma"));
+			list.append(Component.translatable("esoterra_core.goggles.wants.count", want.getValue(), names.get(want.getKey())));
 			i++;
 		}
 		return list;

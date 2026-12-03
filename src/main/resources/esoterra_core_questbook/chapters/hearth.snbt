@@ -1,0 +1,409 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "hearth"
+	group: ""
+	icon: "esoterra_core:kiln"
+	id: "516F243A66F6DDDF"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [ ]
+			description: [
+				"This book runs from your first fire to the moon. Each quest says what to make and why it works, never how to build it. That part's yours."
+				""
+				"JEI has every recipe and the heat, speed or charge it needs. Ponder has the details: hover over an item and hold W. Engineer's Goggles show what a placed block is doing."
+				""
+				"Turning, Heat and Cooling is a box of tips rather than a road. Read them as they open."
+				""
+				"Item quests tick themselves off. If one doesn't, click the task."
+			]
+			icon: "minecraft:writable_book"
+			id: "1626CEC5328F5382"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "How this book works"
+			tasks: [
+				{
+					id: "50A6BEBC1E63857E"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Welcome to Esoterra"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1626CEC5328F5382"
+			]
+			description: [
+				"Wooden and stone tools are gone, and fists won't break logs. Knap flint from gravel on any stone, and make the hatchet first: it crafts in your inventory, and broken leaves drop its stick."
+				""
+				"Flint is quick but brittle, so pack spares. Later, a Millstone turns gravel into flint every time."
+				""
+				"Ötzi the Iceman carried a flint dagger too, 5,300 years ago."
+				""
+				"&7Ponder: flint.&r"
+			]
+			id: "39E181355BA6BAE4"
+			rewards: [ ]
+			subtitle: "Wood and stone are out"
+			tasks: [
+				{
+					id: "37C09D08625DB3ED"
+					item: "esoterra_core:flint_pickaxe"
+					type: "item"
+				}
+			]
+			title: "Flint Tools"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"39E181355BA6BAE4"
+			]
+			description: [
+				"Iron, copper, zinc, tin, lead, gold, coal, lapis and diamonds come from real minerals now, in a few big ore bodies that take on the rock they run through. Coal lies in flat seams, lapis in lenses of white marble, diamonds in pipes of dark kimberlite."
+				""
+				"Nothing on the surface gives one away: find them in caves, or dig. A shovel turns up bog iron in swamp mud, which kept the Vikings in iron, and tin pebbles under some rivers. Gold quartz and diamonds want an iron pickaxe."
+				""
+				"&7Each mineral's tooltip says where it's found.&r"
+			]
+			icon: "esoterra_core:hematite"
+			id: "044997E51492AF72"
+			rewards: [ ]
+			subtitle: "A few big bodies, not specks everywhere"
+			tasks: [
+				{
+					id: "48AAB86A2E61C9F1"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Real Ores"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"39E181355BA6BAE4"
+			]
+			description: [
+				"Vanilla's furnace, smoker and blast furnace have gone cold: no menus, no smelting."
+				""
+				"Cook on a campfire. It goes down unlit, so hold use on it with a stick and rub until it catches. Later, an Encased Fan blowing through fire smokes food in bulk."
+			]
+			id: "2A24C5248E6A15BB"
+			rewards: [ ]
+			subtitle: "Vanilla's furnaces have gone cold"
+			tasks: [
+				{
+					id: "73EB0FD6094F38CE"
+					item: "minecraft:campfire"
+					type: "item"
+				}
+			]
+			title: "Food Goes on the Fire"
+			x: 3.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"39E181355BA6BAE4"
+			]
+			description: [
+				"The furnace recipe now makes the Furnace, and it has no menu. Click things to fire into the upper chamber and fuel into the firebox. Hoppers and funnels work it too. It won't take food."
+				""
+				"&7Ponder: the Furnace.&r"
+			]
+			id: "6C06A8D2FE2265D4"
+			rewards: [ ]
+			subtitle: "No menu, and a cut-open front"
+			tasks: [
+				{
+					id: "29AA74CA6B016190"
+					item: "esoterra_core:kiln"
+					type: "item"
+				}
+			]
+			title: "The Furnace"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6C06A8D2FE2265D4"
+			]
+			description: [
+				"Fuel doesn't light itself. Rub a stick on it, holding use, until it catches; flint and steel does it in one strike, once you have iron."
+				""
+				"Once lit, it burns all its fuel, work or no work, so load it when you mean it. A shovel puts it out and keeps the fuel. Heat from the block underneath needs no lighting."
+			]
+			id: "380C39E07B5A7809"
+			rewards: [ ]
+			subtitle: "Fuel waits for a flame"
+			tasks: [
+				{
+					icon: "minecraft:flint_and_steel"
+					id: "56F5E09C159A870B"
+					observe_type: 2
+					timer: 10L
+					title: "Look at a lit Furnace"
+					to_observe: "esoterra_core:kiln[lit=true]"
+					type: "observation"
+				}
+			]
+			title: "Light It"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"6C06A8D2FE2265D4"
+			]
+			description: [
+				"Every fire sits on one scale: &eWarm&r, &6Hot&r, &cSearing&r, &bBlazing&r. Each recipe has a minimum, and every level above it halves the time."
+				""
+				"Wood burns &eWarm&r, as does a campfire or magma block under the Furnace: enough to char logs and fire clay into bricks and terracotta. A Furnace on a campfire stays &eWarm&r forever, for free."
+				""
+				"&7JEI: the Furnace tab gives each firing's heat, and the Furnace Heat tab shows what burns how hot.&r"
+			]
+			id: "466E58C303880A27"
+			rewards: [ ]
+			subtitle: "One scale for every fire"
+			tasks: [
+				{
+					id: "5CBE8993824B8BDB"
+					item: "minecraft:charcoal"
+					type: "item"
+				}
+			]
+			title: "Warm: Charcoal"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"466E58C303880A27"
+				"380C39E07B5A7809"
+			]
+			description: [
+				"Charcoal and coal burn &6Hot&r, as does fire or lava under the Furnace: enough for glass, smooth stone and bronze."
+				""
+				"No ore fires into an ingot any more: metal melts in a crucible and is poured. Brassy chalcopyrite roasts &6Hot&r into copper matte first, fuming sulfur dioxide, and what the Furnace can't hold sinks round it, choking. Roast outdoors, or pipe it off."
+			]
+			id: "690A67A6D21199B1"
+			rewards: [ ]
+			subtitle: "Charcoal and coal burn Hot"
+			tasks: [
+				{
+					id: "75C181D5C84656E9"
+					item: "minecraft:glass"
+					type: "item"
+				}
+			]
+			title: "Hot: Glass and Roasting"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"690A67A6D21199B1"
+			]
+			description: [
+				"Clay shaped like a pot and fired &6Hot&r becomes a crucible. It melts what goes in by the heat underneath, a lit Furnace as hot as it burns: tin and lead at &eWarm&r, zinc at &6Hot&r, copper and gold at &cSearing&r, iron and steel only at &bBlazing&r."
+				""
+				"Ores melt too, some hotter than their metal, and metals that meet inside alloy. Old tools melt for half the metal that went into them."
+				""
+				"&7JEI: the Melting and Alloying tabs. Ponder: the crucible.&r"
+			]
+			id: "6E7BF491CDFA83F6"
+			rewards: [ ]
+			subtitle: "Melting by the heat below"
+			tasks: [
+				{
+					id: "1B4D5312C862E718"
+					item: "esoterra_core:crucible"
+					type: "item"
+				}
+			]
+			title: "The Crucible"
+			x: 7.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"6E7BF491CDFA83F6"
+			]
+			description: [
+				"Turn a crucible's shaft and it tips, pouring onto whatever's in front. A hand crank of stone does it, no iron needed."
+				""
+				"On the ground, metal sets as rough metal, and a pickaxe breaks it back into ingots and nuggets. Messy, but it's copper and tin long before iron. Aim carefully."
+				""
+				"&7Ponder: the crucible.&r"
+			]
+			id: "6F9E6EF8E326CDB4"
+			rewards: [ ]
+			subtitle: "Tip it with a crank"
+			tasks: [
+				{
+					id: "13FB25D84A6EAC31"
+					item: "create:hand_crank"
+					type: "item"
+				}
+				{
+					id: "40A5E129A077670F"
+					item: "minecraft:copper_ingot"
+					type: "item"
+				}
+			]
+			title: "Pouring"
+			x: 8.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"6F9E6EF8E326CDB4"
+			]
+			description: [
+				"Cassiterite melts &6Hot&r into tin. Galena roasts &6Hot&r into litharge first, fuming like chalcopyrite, and the litharge melts &6Hot&r into lead."
+				""
+				"Neither does much alone: tin hardens copper into bronze, and with lead makes solder. Lead is Pb, for the Latin plumbum: Roman plumbers worked in lead."
+			]
+			id: "417852A32B92B847"
+			rewards: [ ]
+			subtitle: "Soft metals from heavy ores"
+			tasks: [
+				{
+					id: "144EB1C466A9FB11"
+					item: "esoterra_core:tin_ingot"
+					type: "item"
+				}
+				{
+					id: "4931DFE34F2CF519"
+					item: "esoterra_core:lead_ingot"
+					type: "item"
+				}
+			]
+			title: "Tin and Lead"
+			x: 8.75d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"417852A32B92B847"
+			]
+			description: [
+				"Three copper to one tin, packed in clay as a bronze mix and fired &6Hot&r, come out as four bronze ingots. The crucible alloys them too."
+				""
+				"Bronze tools last three times as long as flint, and there's a sword. Gold quartz and diamonds still want iron."
+				""
+				"Tin is scarce, so Bronze Age traders carried it thousands of kilometres."
+			]
+			icon: "esoterra_core:bronze_ingot"
+			id: "44C0EF2D2157F08C"
+			rewards: [ ]
+			subtitle: "The first alloy, before iron"
+			tasks: [
+				{
+					id: "308BCD6D1412EA0A"
+					item: "esoterra_core:bronze_pickaxe"
+					type: "item"
+				}
+			]
+			title: "Bronze"
+			x: 10.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"690A67A6D21199B1"
+			]
+			description: [
+				"Fire coal at &6Hot&r and it cokes into Coal Coke, which burns &cSearing&r and lasts twice as long."
+				""
+				"Coking also leaves coal tar in a tank inside the Furnace. Past a bucket it burns off at the chimney, so ignore it for now. Later, that black goo is one of the most useful things you make."
+				""
+				"Abraham Darby first smelted iron with coke in 1709, and ironworks no longer had to eat forests for charcoal."
+			]
+			id: "35D075A91FFA3F0D"
+			rewards: [ ]
+			subtitle: "Coal baked hotter"
+			tasks: [
+				{
+					id: "3E64DF6DF16C8B4E"
+					item: "esoterra_core:coal_coke"
+					type: "item"
+				}
+			]
+			title: "Coal Coke"
+			x: 8.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"35D075A91FFA3F0D"
+			]
+			description: [
+				"Get a Furnace to &cSearing&r: Coal Coke or blaze rods in the firebox, or soul fire, a soul campfire or a fed Blaze Burner underneath."
+				""
+				"&cSearing&r is where copper, iron, steel and brass begin. Goggles show a Furnace's exact heat, its fuel and what each slot is waiting for, and a comparator reads its heat."
+			]
+			id: "5CF0F2FE999D2187"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "The heat iron needs"
+			tasks: [
+				{
+					icon: "esoterra_core:coal_coke"
+					id: "2D77A14A17FD6A38"
+					observe_type: 2
+					timer: 10L
+					title: "Look at a Searing Furnace"
+					to_observe: "esoterra_core:kiln[heat=3]"
+					type: "observation"
+				}
+			]
+			title: "Searing"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6F9E6EF8E326CDB4"
+				"5CF0F2FE999D2187"
+			]
+			description: [
+				"Melt copper and zinc in one crucible at &cSearing&r and pour brass. Zinc comes from sphalerite: roast it &6Hot&r into zinc calcine, which melts &cSearing&r."
+				""
+				"You'll want it for Mechanical Crafters, which come only in brass."
+				""
+				"Zinc boils at 907 °C, before copper even melts, so for centuries brass was made by soaking zinc vapour into hot copper instead."
+			]
+			id: "2468E92E3AA7A9B7"
+			rewards: [ ]
+			subtitle: "Copper and zinc, melted together"
+			tasks: [
+				{
+					id: "19D086AE68D5AF9B"
+					item: "create:brass_ingot"
+					type: "item"
+				}
+			]
+			title: "Brass"
+			x: 10.5d
+			y: 1.75d
+		}
+	]
+	subtitle: [
+		"Everything starts with fire"
+	]
+	title: "The Hearth"
+}

@@ -1,0 +1,27 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:leuco_malachite_green"
+    },
+    {
+      "item": "esoterra_core:leuco_malachite_green"
+    },
+    {
+      "item": "esoterra_core:leuco_malachite_green"
+    },
+    {
+      "item": "esoterra_core:leuco_malachite_green"
+    },
+    {
+      "fluid": "esoterra_core:ferric_chloride",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:malachite_green_dye",
+      "count": 8
+    }
+  ]
+}

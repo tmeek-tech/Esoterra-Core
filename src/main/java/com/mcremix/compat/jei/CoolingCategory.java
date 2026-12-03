@@ -50,7 +50,7 @@ public class CoolingCategory extends AbstractRecipeCategory<CoolingCategory.Cool
 	}
 
 	public CoolingCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.steel_condenser_cooling"),
+		super(TYPE, Component.translatable("esoterra_core.jei.steel_condenser_cooling"),
 			gui.createDrawableItemStack(new ItemStack(ModColumn.STEEL_CONDENSER.get())), Page.WIDTH, 48);
 	}
 
@@ -61,7 +61,7 @@ public class CoolingCategory extends AbstractRecipeCategory<CoolingCategory.Cool
 			.addFluidStack(cooling.hot().fluid(), 1000)
 			.addRichTooltipCallback((view, tooltip) -> {
 				if (WarmCuts.coolantOnly(cooling.hot().fluid()))
-					tooltip.add(Component.translatable("mcremix.jei.cooling.coolant_only").withStyle(ChatFormatting.GRAY));
+					tooltip.add(Component.translatable("esoterra_core.jei.cooling.coolant_only").withStyle(ChatFormatting.GRAY));
 			});
 		Page.fluid(builder.addSlot(RecipeIngredientRole.OUTPUT, OUT_X, SLOT_Y)
 				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1))
@@ -83,7 +83,7 @@ public class CoolingCategory extends AbstractRecipeCategory<CoolingCategory.Cool
 				new Row(Chemical.COOLANT.fluid(), Coolants.COOLANT));
 		for (Row row : rows) {
 			Component name = row.fluid().getFluidType().getDescription();
-			Component amount = Component.translatable("mcremix.jei.steel_condenser_cooling.rate",
+			Component amount = Component.translatable("esoterra_core.jei.steel_condenser_cooling.rate",
 				SteelCondenserBlockEntity.rateWith(row.with()));
 			graphics.drawString(font, name, TABLE_X, y, JeiText.GREY, false);
 			graphics.drawString(font, amount, TABLE_RIGHT - font.width(amount), y, JeiText.GREY, false);

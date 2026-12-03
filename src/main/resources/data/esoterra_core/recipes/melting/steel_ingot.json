@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:ingots/steel"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_steel",
+    "amount": 90
+  }
+}

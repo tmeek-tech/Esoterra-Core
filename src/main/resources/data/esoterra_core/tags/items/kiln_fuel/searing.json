@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:coal_coke",
+    "esoterra_core:petroleum_coke",
+    "minecraft:blaze_rod"
+  ]
+}

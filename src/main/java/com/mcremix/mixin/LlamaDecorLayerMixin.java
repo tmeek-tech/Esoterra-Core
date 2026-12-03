@@ -22,7 +22,7 @@ public abstract class LlamaDecorLayerMixin {
 	@Shadow @Final @Mutable private static ResourceLocation[] TEXTURE_LOCATION;
 
 	@Inject(method = "<clinit>", at = @At("RETURN"))
-	private static void mcremix$newColours(CallbackInfo ci) {
+	private static void esoterra_core$newColours(CallbackInfo ci) {
 		ResourceLocation[] all = Arrays.copyOf(TEXTURE_LOCATION, NewColour.FIRST_ID + NewColour.values().length);
 		for (NewColour c : NewColour.values())
 			all[NewColour.FIRST_ID + c.ordinal()] = McRemix.asResource("textures/entity/llama/decor/" + c.id + ".png");

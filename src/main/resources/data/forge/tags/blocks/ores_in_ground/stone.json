@@ -1,16 +1,16 @@
 {
   "replace": false,
   "values": [
-    "mcremix:hematite_ore",
-    "mcremix:magnetite_ore",
-    "mcremix:malachite_ore",
-    "mcremix:chalcopyrite_ore",
-    "mcremix:sphalerite_ore",
-    "mcremix:gold_quartz_ore",
-    "mcremix:pyrite_ore",
-    "mcremix:sulfur_ore",
-    "mcremix:coal_ore",
-    "mcremix:cassiterite_ore",
-    "mcremix:galena_ore"
+    "esoterra_core:hematite_ore",
+    "esoterra_core:magnetite_ore",
+    "esoterra_core:malachite_ore",
+    "esoterra_core:chalcopyrite_ore",
+    "esoterra_core:sphalerite_ore",
+    "esoterra_core:gold_quartz_ore",
+    "esoterra_core:pyrite_ore",
+    "esoterra_core:sulfur_ore",
+    "esoterra_core:coal_ore",
+    "esoterra_core:cassiterite_ore",
+    "esoterra_core:galena_ore"
   ]
 }

@@ -1,0 +1,139 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "part": "1",
+        "crumpled": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_fin"
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "crumpled": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_fin_crumpled_a"
+      }
+    },
+    {
+      "when": {
+        "part": "5",
+        "crumpled": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_fin",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "5",
+        "crumpled": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_fin_crumpled_b",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "7",
+        "crumpled": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_fin",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "7",
+        "crumpled": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_fin_crumpled_b",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "3",
+        "crumpled": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_fin",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "3",
+        "crumpled": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_fin_crumpled_a",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "0|2|6|8|9|10|11|12|13|14|15|16|17"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_part"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "lit": "true",
+        "heat": "0"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_lit_0"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "lit": "true",
+        "heat": "1"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_lit_1"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "lit": "true",
+        "heat": "2"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_lit_2"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "lit": "true",
+        "heat": "3"
+      },
+      "apply": {
+        "model": "esoterra_core:block/rocket/engine_lit_3"
+      }
+    }
+  ]
+}

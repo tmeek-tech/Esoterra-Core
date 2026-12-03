@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class BlockMixin {
 
 	@Inject(method = "isRandomlyTicking", at = @At("HEAD"), cancellable = true)
-	private void mcremix$patinaAges(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+	private void esoterra_core$patinaAges(BlockState state, CallbackInfoReturnable<Boolean> cir) {
 		if (Patina.ages(state) || Weathering.pastLastStage(state))
 			cir.setReturnValue(true);
 	}

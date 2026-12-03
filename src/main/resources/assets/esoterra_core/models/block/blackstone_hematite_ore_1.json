@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "esoterra_core:block/ore/blackstone_hematite_ore_1_side",
+    "end": "esoterra_core:block/ore/blackstone_hematite_ore_1_end"
+  }
+}

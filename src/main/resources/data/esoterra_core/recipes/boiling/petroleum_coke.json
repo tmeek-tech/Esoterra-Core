@@ -1,0 +1,17 @@
+{
+  "type": "esoterra_core:boiling",
+  "heatRequirement": "heated",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:bitumen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:petroleum_coke",
+      "count": 2
+    }
+  ]
+}

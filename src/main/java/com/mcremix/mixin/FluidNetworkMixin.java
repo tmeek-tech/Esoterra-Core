@@ -50,55 +50,55 @@ public abstract class FluidNetworkMixin {
 	FluidStack fluid;
 
 	@Unique
-	private int mcremix$lookedOver = -1;
+	private int esoterra_core$lookedOver = -1;
 	@Unique
-	private long mcremix$rustCheckedAt = Long.MIN_VALUE;
+	private long esoterra_core$rustCheckedAt = Long.MIN_VALUE;
 	@Unique
-	private int mcremix$slowdown = 1;
+	private int esoterra_core$slowdown = 1;
 	@Unique
-	private List<BlockPos> mcremix$leaking = List.of();
+	private List<BlockPos> esoterra_core$leaking = List.of();
 	@Unique
-	private List<BlockPos> mcremix$throttles = List.of();
+	private List<BlockPos> esoterra_core$throttles = List.of();
 	@Unique
-	private int mcremix$gasHeld;
+	private int esoterra_core$gasHeld;
 
 	@ModifyExpressionValue(method = "tick", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD,
 		target = "Lcom/simibubi/create/content/fluids/FluidNetwork;transferSpeed:I"))
-	private int mcremix$slowed(int speed) {
-		mcremix$lookOver();
-		int slowed = mcremix$slowdown > 1 ? Math.max(1, speed / mcremix$slowdown) : speed;
-		for (BlockPos pos : mcremix$throttles)
+	private int esoterra_core$slowed(int speed) {
+		esoterra_core$lookOver();
+		int slowed = esoterra_core$slowdown > 1 ? Math.max(1, speed / esoterra_core$slowdown) : speed;
+		for (BlockPos pos : esoterra_core$throttles)
 			if (world.isLoaded(pos) && world.getBlockEntity(pos) instanceof RatedPumpBlockEntity pump)
 				slowed = Math.min(slowed, pump.maxFlow());
 		return slowed;
 	}
 
 	@Inject(method = "tick", at = @At("RETURN"))
-	private void mcremix$leak(CallbackInfo ci) {
+	private void esoterra_core$leak(CallbackInfo ci) {
 		if (fluid.isEmpty() || !(world instanceof ServerLevel level) || !Leaks.losesFluid())
 			return;
-		mcremix$lookOver();
-		if (mcremix$leaking.isEmpty())
+		esoterra_core$lookOver();
+		if (esoterra_core$leaking.isEmpty())
 			return;
 		// scraped, cleaned or waxed since the line was looked over, a pipe stops at once
-		mcremix$leaking.removeIf(pos -> !level.isLoaded(pos) || !Leaks.leaks(level.getBlockState(pos)));
-		if (mcremix$leaking.isEmpty())
+		esoterra_core$leaking.removeIf(pos -> !level.isLoaded(pos) || !Leaks.leaks(level.getBlockState(pos)));
+		if (esoterra_core$leaking.isEmpty())
 			return;
 		IFluidHandler handler = source.orElse(null);
 		if (handler == null)
 			return;
-		FluidStack lost = handler.drain(new FluidStack(fluid, mcremix$leaking.size() * Leaks.PER_TICK),
+		FluidStack lost = handler.drain(new FluidStack(fluid, esoterra_core$leaking.size() * Leaks.PER_TICK),
 			FluidAction.EXECUTE);
-		mcremix$gasHeld = Leaks.escape(level, mcremix$leaking, lost, mcremix$gasHeld);
+		esoterra_core$gasHeld = Leaks.escape(level, esoterra_core$leaking, lost, esoterra_core$gasHeld);
 	}
 
 	@Unique
-	private void mcremix$lookOver() {
+	private void esoterra_core$lookOver() {
 		long now = world.getGameTime();
-		if (visited.size() == mcremix$lookedOver && now - mcremix$rustCheckedAt < Leaks.INTERVAL)
+		if (visited.size() == esoterra_core$lookedOver && now - esoterra_core$rustCheckedAt < Leaks.INTERVAL)
 			return;
-		mcremix$lookedOver = visited.size();
-		mcremix$rustCheckedAt = now;
+		esoterra_core$lookedOver = visited.size();
+		esoterra_core$rustCheckedAt = now;
 		int slowdown = 1;
 		List<BlockPos> leaking = new ArrayList<>();
 		List<BlockPos> throttles = new ArrayList<>();
@@ -118,8 +118,8 @@ public abstract class FluidNetworkMixin {
 			if (state.getBlock() instanceof RatedPumpBlock.Throttled)
 				throttles.add(pos);
 		}
-		mcremix$slowdown = slowdown;
-		mcremix$leaking = leaking;
-		mcremix$throttles = throttles;
+		esoterra_core$slowdown = slowdown;
+		esoterra_core$leaking = leaking;
+		esoterra_core$throttles = throttles;
 	}
 }

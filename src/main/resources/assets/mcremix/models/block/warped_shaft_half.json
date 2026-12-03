@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/shaft_half",
-  "textures": {
-    "0": "mcremix:block/warped_axis",
-    "1": "mcremix:block/warped_axis_top",
-    "particle": "mcremix:block/warped_axis"
-  }
-}

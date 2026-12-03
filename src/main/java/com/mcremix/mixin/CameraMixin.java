@@ -24,7 +24,7 @@ public abstract class CameraMixin {
 	protected abstract void setPosition(Vec3 pos);
 
 	@Inject(method = "setup", at = @At("TAIL"))
-	private void mcremix$frameTheRocket(BlockGetter level, Entity entity, boolean detached, boolean mirrored,
+	private void esoterra_core$frameTheRocket(BlockGetter level, Entity entity, boolean detached, boolean mirrored,
 		float partialTick, CallbackInfo ci) {
 		if (!detached || entity == null)
 			return;

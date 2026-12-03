@@ -48,7 +48,7 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "mcremix:flint_hatchet",
+      "item": "esoterra_core:flint_hatchet",
       "nbt": "{Damage:0}"
     },
     "show_toast": true,

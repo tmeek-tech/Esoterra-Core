@@ -51,7 +51,7 @@ public class FluidLookTests {
 					String.format("%s's tint #%06X should be a blue", id, tint));
 				continue;
 			}
-			h.assertTrue(particle.equals("mcremix:block/" + id + "_still"),
+			h.assertTrue(particle.equals("esoterra_core:block/" + id + "_still"),
 				id + "'s particle should be its own still texture, not " + particle);
 			for (String kind : new String[] { "still", "flow" }) {
 				String name = id + "_" + kind + ".png";

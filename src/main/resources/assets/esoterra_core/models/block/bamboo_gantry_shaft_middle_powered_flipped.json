@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/gantry_shaft_middle_powered_flipped",
+  "textures": {
+    "2": "esoterra_core:block/machine/bamboo/gantry_shaft_powered_flipped"
+  }
+}

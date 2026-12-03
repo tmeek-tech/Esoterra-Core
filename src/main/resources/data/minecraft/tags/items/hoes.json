@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mcremix:flint_hoe",
-    "mcremix:bronze_hoe"
+    "esoterra_core:flint_hoe",
+    "esoterra_core:bronze_hoe"
   ]
 }

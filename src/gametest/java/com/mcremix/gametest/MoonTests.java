@@ -219,7 +219,7 @@ public class MoonTests {
 				h.assertTrue(onEarth.running(), "on Earth it should run on the air");
 				h.assertTrue(!engine.running() && engine.cranked() == 0,
 					"with no oxygen on the moon it should not catch, cranked " + engine.cranked());
-				h.assertTrue(CrudeOilTests.goggles(engine).contains("[mcremix.goggles.diesel_engine.no_air]"),
+				h.assertTrue(CrudeOilTests.goggles(engine).contains("[esoterra_core.goggles.diesel_engine.no_air]"),
 					"its goggles should say it has no air: " + CrudeOilTests.goggles(engine));
 				h.assertTrue(back.fill(Chemical.OXYGEN.stack(100), FluidAction.EXECUTE) == 100,
 					"on the moon it should take oxygen at its back");
@@ -236,7 +236,7 @@ public class MoonTests {
 				h.assertTrue(burnt >= 198 && burnt <= 202, "100 mB of oxygen should burn 200 mB of diesel, burnt " + burnt);
 				h.assertTrue(engine.oxygen().isEmpty() && engine.tank().getFluidAmount() > 0,
 					"the oxygen should be gone and diesel left: " + engine.tank().getFluidAmount() + " mB");
-				h.assertTrue(goggles.contains("[mcremix.goggles.diesel_engine.stalled_no_oxygen]"),
+				h.assertTrue(goggles.contains("[esoterra_core.goggles.diesel_engine.stalled_no_oxygen]"),
 					"its goggles should say it ran out of oxygen: " + goggles);
 			})
 			.thenSucceed();
@@ -262,7 +262,7 @@ public class MoonTests {
 				String said = GasolineTests.goggles(engine);
 				h.assertTrue(engine.powered() && !engine.running() && engine.starting() == 0,
 					"with no oxygen on the moon it should not turn over: powered " + engine.powered());
-				h.assertTrue(said.contains("[mcremix.goggles.gasoline_engine.no_air]"),
+				h.assertTrue(said.contains("[esoterra_core.goggles.gasoline_engine.no_air]"),
 					"its goggles should say it has no air: " + said);
 				h.assertTrue(top.fill(Chemical.OXYGEN.stack(100), FluidAction.EXECUTE) == 100,
 					"on the moon it should take oxygen at its top");
@@ -509,14 +509,14 @@ public class MoonTests {
 				"the heater under the working boiler should burn its helium-3, has " + burning.fuel().getFluidAmount());
 			String heat = BoilerTests.boilerHeat(BoilerTests.tank(h, working.above()));
 			h.assertTrue(heat.equals("4"), "it should boil the boiler at heat 4, is " + heat);
-			h.assertTrue(goggles(burning).contains("[mcremix.goggles.fusion_heater.burning]"),
+			h.assertTrue(goggles(burning).contains("[esoterra_core.goggles.fusion_heater.burning]"),
 				"its goggles should say it burns: " + goggles(burning));
 			for (BlockPos waiting : List.of(alone, idle))
 				h.assertTrue(!heater(h, waiting).lit() && heater(h, waiting).fuel().getFluidAmount() == 100,
 					"the heater at " + waiting + " should wait and burn nothing");
 			h.assertTrue(BoilerTests.boilerHeat(BoilerTests.tank(h, idle.above())).equals("none"),
 				"the boiler with nothing to drive should get no heat");
-			h.assertTrue(goggles(heater(h, idle)).contains("[mcremix.goggles.fusion_heater.no_boiler]"),
+			h.assertTrue(goggles(heater(h, idle)).contains("[esoterra_core.goggles.fusion_heater.no_boiler]"),
 				"and its heater should say why: " + goggles(heater(h, idle)));
 		});
 	}

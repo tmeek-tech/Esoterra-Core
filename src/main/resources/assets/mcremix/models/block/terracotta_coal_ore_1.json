@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "mcremix:block/ore/terracotta_coal_ore_1_side",
-    "end": "mcremix:block/ore/terracotta_coal_ore_1_end"
-  }
-}

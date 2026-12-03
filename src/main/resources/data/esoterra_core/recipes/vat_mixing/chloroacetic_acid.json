@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:vinegar",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:chlorine",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:chloroacetic_acid",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:hydrogen_chloride",
+      "amount": 250
+    }
+  ]
+}

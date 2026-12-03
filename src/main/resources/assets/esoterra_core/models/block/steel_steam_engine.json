@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/steam_engine/block",
+  "textures": {
+    "1": "esoterra_core:block/steel_steam_engine",
+    "particle": "esoterra_core:block/steel_steam_engine"
+  }
+}

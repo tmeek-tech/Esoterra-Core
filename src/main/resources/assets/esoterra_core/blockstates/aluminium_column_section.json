@@ -1,0 +1,175 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "frost": "0",
+        "down": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/aluminium_column_section"
+      }
+    },
+    {
+      "when": {
+        "frost": "0",
+        "down": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/aluminium_column_section_stacked"
+      }
+    },
+    {
+      "when": {
+        "frost": "0",
+        "north": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/aluminium_column_nozzle"
+      }
+    },
+    {
+      "when": {
+        "frost": "0",
+        "east": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/aluminium_column_nozzle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "frost": "0",
+        "south": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/aluminium_column_nozzle",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "frost": "0",
+        "west": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/aluminium_column_nozzle",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "frost": "1",
+        "down": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frosted_aluminium_column_section"
+      }
+    },
+    {
+      "when": {
+        "frost": "1",
+        "down": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frosted_aluminium_column_section_stacked"
+      }
+    },
+    {
+      "when": {
+        "frost": "1",
+        "north": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frosted_aluminium_column_nozzle"
+      }
+    },
+    {
+      "when": {
+        "frost": "1",
+        "east": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frosted_aluminium_column_nozzle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "frost": "1",
+        "south": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frosted_aluminium_column_nozzle",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "frost": "1",
+        "west": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frosted_aluminium_column_nozzle",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "frost": "2",
+        "down": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frozen_aluminium_column_section"
+      }
+    },
+    {
+      "when": {
+        "frost": "2",
+        "down": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frozen_aluminium_column_section_stacked"
+      }
+    },
+    {
+      "when": {
+        "frost": "2",
+        "north": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frozen_aluminium_column_nozzle"
+      }
+    },
+    {
+      "when": {
+        "frost": "2",
+        "east": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frozen_aluminium_column_nozzle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "frost": "2",
+        "south": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frozen_aluminium_column_nozzle",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "frost": "2",
+        "west": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/frozen_aluminium_column_nozzle",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/encased_fan/item",
-  "textures": {
-    "2": "mcremix:block/steel_gearbox",
-    "fan_casing": "mcremix:block/machine/steel/fan_casing",
-    "particle": "mcremix:block/machine/steel/fan_side",
-    "fan_side": "mcremix:block/machine/steel/fan_side"
-  }
-}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:flint_pickaxe",
+    "esoterra_core:flint_hatchet",
+    "esoterra_core:flint_shovel",
+    "esoterra_core:flint_hoe",
+    "esoterra_core:flint_knife"
+  ]
+}

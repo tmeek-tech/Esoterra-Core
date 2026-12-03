@@ -34,7 +34,7 @@ public abstract class CraftingMenuMixin extends RecipeBookMenu<CraftingContainer
 	}
 
 	@Inject(method = "stillValid", at = @At("HEAD"), cancellable = true)
-	private void mcremix$woodTables(Player player, CallbackInfoReturnable<Boolean> cir) {
+	private void esoterra_core$woodTables(Player player, CallbackInfoReturnable<Boolean> cir) {
 		Block table = access.evaluate((level, pos) -> level.getBlockState(pos).getBlock(), Blocks.AIR);
 		if (table instanceof WoodCraftingTableBlock)
 			cir.setReturnValue(AbstractContainerMenu.stillValid(access, player, table));

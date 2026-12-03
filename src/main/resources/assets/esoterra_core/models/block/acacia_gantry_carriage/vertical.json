@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/gantry_carriage/vertical",
+  "textures": {
+    "0": "esoterra_core:block/acacia_axis",
+    "10": "esoterra_core:block/machine/acacia/pinion",
+    "6": "esoterra_core:block/machine/acacia/pinion_bottom",
+    "9": "esoterra_core:block/machine/acacia/windmill_bearing_side",
+    "opening": "esoterra_core:block/machine/acacia/gearbox",
+    "particle": "esoterra_core:block/machine/acacia/andesite_casing"
+  }
+}

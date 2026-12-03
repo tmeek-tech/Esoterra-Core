@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/gantry_shaft_start_powered_flipped",
+  "textures": {
+    "0": "esoterra_core:block/spruce_axis",
+    "1": "esoterra_core:block/spruce_axis_top",
+    "2": "esoterra_core:block/machine/spruce/gantry_shaft_powered_flipped",
+    "3": "esoterra_core:block/machine/spruce/cogwheel"
+  }
+}

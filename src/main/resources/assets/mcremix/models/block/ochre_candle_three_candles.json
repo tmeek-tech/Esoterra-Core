@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/template_three_candles",
-  "textures": {
-    "all": "mcremix:block/ochre_candle",
-    "particle": "mcremix:block/ochre_candle"
-  },
-  "render_type": "minecraft:cutout"
-}

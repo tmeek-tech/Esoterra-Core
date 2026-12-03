@@ -1,11 +1,11 @@
 {
   "replace": false,
   "values": [
-    "mcremix:bog_iron",
-    "mcremix:hematite",
-    "mcremix:magnetite",
-    "mcremix:malachite",
-    "mcremix:native_copper",
-    "mcremix:gold_quartz"
+    "esoterra_core:bog_iron",
+    "esoterra_core:hematite",
+    "esoterra_core:magnetite",
+    "esoterra_core:malachite",
+    "esoterra_core:native_copper",
+    "esoterra_core:gold_quartz"
   ]
 }

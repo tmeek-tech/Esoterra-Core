@@ -151,7 +151,7 @@ public final class VatLook {
 			return null;
 		if (!(level.getBlockEntity(at) instanceof FluidTankBlockEntity controller) || !controller.isController())
 			return null;
-		return ((VatHolder) controller).mcremix$vat().formed() ? controller : null;
+		return ((VatHolder) controller).esoterra_core$vat().formed() ? controller : null;
 	}
 
 	/** Has every block a vat with its controller at {@code controller} could take up, its scaffolding too, built again. */

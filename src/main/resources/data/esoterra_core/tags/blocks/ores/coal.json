@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:coal_ore",
+    "esoterra_core:deepslate_coal_ore",
+    "esoterra_core:tuff_coal_ore",
+    "esoterra_core:sandstone_coal_ore",
+    "esoterra_core:red_sandstone_coal_ore",
+    "esoterra_core:terracotta_coal_ore",
+    "esoterra_core:white_terracotta_coal_ore",
+    "esoterra_core:orange_terracotta_coal_ore",
+    "esoterra_core:yellow_terracotta_coal_ore",
+    "esoterra_core:red_terracotta_coal_ore",
+    "esoterra_core:brown_terracotta_coal_ore",
+    "esoterra_core:light_gray_terracotta_coal_ore",
+    "esoterra_core:limestone_coal_ore",
+    "esoterra_core:ochrum_coal_ore"
+  ]
+}

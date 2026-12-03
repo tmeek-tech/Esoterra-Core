@@ -1,0 +1,27 @@
+{
+  "type": "esoterra_core:coiling",
+  "processingTime": 300,
+  "colour": "#8f9294",
+  "ingredients": [
+    {
+      "tag": "forge:wires/iron"
+    },
+    {
+      "tag": "forge:wires/iron"
+    },
+    {
+      "tag": "forge:wires/iron"
+    },
+    {
+      "tag": "forge:wires/iron"
+    },
+    {
+      "item": "minecraft:brick"
+    }
+  ],
+  "results": [
+    {
+      "item": "powergrid:resistive_coil"
+    }
+  ]
+}

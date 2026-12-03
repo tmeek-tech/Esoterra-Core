@@ -53,40 +53,40 @@ public abstract class SawBlockEntityMixin implements FittedBlade {
 	public abstract Vec3 getItemMovementVec();
 
 	@Unique
-	private SawBlades mcremix$blades = SawBlades.IRON;
+	private SawBlades esoterra_core$blades = SawBlades.IRON;
 	@Unique
-	private boolean mcremix$skating;
+	private boolean esoterra_core$skating;
 
 	@Override
-	public SawBlades mcremix$blades() {
-		return mcremix$blades;
+	public SawBlades esoterra_core$blades() {
+		return esoterra_core$blades;
 	}
 
 	@Override
-	public void mcremix$setBlades(SawBlades blades) {
-		mcremix$blades = blades;
+	public void esoterra_core$setBlades(SawBlades blades) {
+		esoterra_core$blades = blades;
 	}
 
 	@Override
-	public boolean mcremix$isSkating() {
-		return mcremix$skating;
+	public boolean esoterra_core$isSkating() {
+		return esoterra_core$skating;
 	}
 
 	@Unique
-	private SawBlockEntity mcremix$self() {
+	private SawBlockEntity esoterra_core$self() {
 		return (SawBlockEntity) (Object) this;
 	}
 
 	/** Whether this saw's work is done here: on the server, or in a Ponder scene. */
 	@Unique
-	private boolean mcremix$logical() {
-		SawBlockEntity self = mcremix$self();
+	private boolean esoterra_core$logical() {
+		SawBlockEntity self = esoterra_core$self();
 		return self.getLevel() != null && (!self.getLevel().isClientSide || self.isVirtual());
 	}
 
 	@Inject(method = "getRecipes", at = @At("RETURN"), cancellable = true)
-	private void mcremix$bladeHardness(CallbackInfoReturnable<List<? extends Recipe<?>>> cir) {
-		SawBlades blades = SawBlades.of(mcremix$self());
+	private void esoterra_core$bladeHardness(CallbackInfoReturnable<List<? extends Recipe<?>>> cir) {
+		SawBlades blades = SawBlades.of(esoterra_core$self());
 		List<? extends Recipe<?>> recipes = cir.getReturnValue();
 		if (blades == null || blades.cutsStone || recipes.isEmpty())
 			return;
@@ -98,16 +98,16 @@ public abstract class SawBlockEntityMixin implements FittedBlade {
 			return;
 		cir.setReturnValue(usable);
 		if (usable.isEmpty())
-			mcremix$skate();
+			esoterra_core$skate();
 	}
 
 	/** The item on the blade is too hard for it; called while the saw looks for recipes. */
 	@Unique
-	private void mcremix$skate() {
-		if (mcremix$skating)
+	private void esoterra_core$skate() {
+		if (esoterra_core$skating)
 			return;
-		mcremix$skating = true;
-		SawBlockEntity self = mcremix$self();
+		esoterra_core$skating = true;
+		SawBlockEntity self = esoterra_core$self();
 		if (self.getLevel() != null && !self.getLevel().isClientSide)
 			self.getLevel().playSound(null, self.getBlockPos(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, .5f,
 				1.5f + self.getLevel().random.nextFloat() * .3f);
@@ -115,26 +115,26 @@ public abstract class SawBlockEntityMixin implements FittedBlade {
 
 	/** Nothing was cut when an item skated across: no chips or cutting sound as it leaves the blade. */
 	@Inject(method = "applyRecipe", at = @At("HEAD"))
-	private void mcremix$skated(CallbackInfo ci) {
-		if (mcremix$skating)
+	private void esoterra_core$skated(CallbackInfo ci) {
+		if (esoterra_core$skating)
 			playEvent = ItemStack.EMPTY;
 	}
 
 	@Inject(method = "start", at = @At("HEAD"))
-	private void mcremix$startFresh(ItemStack inserted, CallbackInfo ci) {
-		if (mcremix$logical())
-			mcremix$skating = false;
+	private void esoterra_core$startFresh(ItemStack inserted, CallbackInfo ci) {
+		if (esoterra_core$logical())
+			esoterra_core$skating = false;
 	}
 
 	/** A new item on the blade: the cut takes Create's time divided by the blade's speed. */
 	@Inject(method = "start", at = @At("RETURN"))
-	private void mcremix$bladeSpeed(ItemStack inserted, CallbackInfo ci) {
-		SawBlades blades = SawBlades.of(mcremix$self());
-		if (blades == null || !mcremix$logical() || inventory.isEmpty() || !canProcess())
+	private void esoterra_core$bladeSpeed(ItemStack inserted, CallbackInfo ci) {
+		SawBlades blades = SawBlades.of(esoterra_core$self());
+		if (blades == null || !esoterra_core$logical() || inventory.isEmpty() || !canProcess())
 			return;
-		if (mcremix$skating) {
+		if (esoterra_core$skating) {
 			// Create passes an item it cannot cut in a few ticks, or one at high speed; hold it long enough to see
-			float perTick = Mth.clamp(Math.abs(mcremix$self().getSpeed()) / 24, 1, 128);
+			float perTick = Mth.clamp(Math.abs(esoterra_core$self().getSpeed()) / 24, 1, 128);
 			inventory.remainingTime = inventory.recipeDuration = 5 + SKATE_TICKS * perTick;
 			return;
 		}
@@ -144,17 +144,17 @@ public abstract class SawBlockEntityMixin implements FittedBlade {
 
 	/** At every return: while an item skates, Create's tick goes back before its end, waiting for the time to run down. */
 	@Inject(method = "tick", at = @At("RETURN"))
-	private void mcremix$skatingParticles(CallbackInfo ci) {
-		SawBlockEntity self = mcremix$self();
-		if (self.getLevel() != null && self.getLevel().isClientSide && mcremix$skating && self.getSpeed() != 0
+	private void esoterra_core$skatingParticles(CallbackInfo ci) {
+		SawBlockEntity self = esoterra_core$self();
+		if (self.getLevel() != null && self.getLevel().isClientSide && esoterra_core$skating && self.getSpeed() != 0
 			&& !inventory.isEmpty() && !inventory.appliedRecipe)
-			mcremix$spawnSkatingParticles(inventory.getStackInSlot(0));
+			esoterra_core$spawnSkatingParticles(inventory.getStackInSlot(0));
 	}
 
 	/** Sparks and grit off the top of the blade, thrown the way the item travels. */
 	@Unique
-	private void mcremix$spawnSkatingParticles(ItemStack stack) {
-		SawBlockEntity self = mcremix$self();
+	private void esoterra_core$spawnSkatingParticles(ItemStack stack) {
+		SawBlockEntity self = esoterra_core$self();
 		RandomSource r = self.getLevel().random;
 		Vec3 top = VecHelper.getCenterOf(self.getBlockPos()).add(0, .55, 0);
 		Vec3 along = getItemMovementVec();
@@ -170,19 +170,19 @@ public abstract class SawBlockEntityMixin implements FittedBlade {
 
 	/** At every return: Create's write goes back early for saves and for syncs that carry no cutting sound. */
 	@Inject(method = "write", at = @At("RETURN"))
-	private void mcremix$writeBlade(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
-		if (mcremix$blades != SawBlades.IRON)
-			compound.putString(SawBlades.TAG, mcremix$blades.id());
-		if (mcremix$skating)
+	private void esoterra_core$writeBlade(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
+		if (esoterra_core$blades != SawBlades.IRON)
+			compound.putString(SawBlades.TAG, esoterra_core$blades.id());
+		if (esoterra_core$skating)
 			compound.putBoolean("McRemixSkating", true);
 	}
 
 	@Inject(method = "read", at = @At("TAIL"))
-	private void mcremix$readBlade(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
-		SawBlades before = mcremix$blades;
-		mcremix$blades = SawBlades.of(compound);
-		mcremix$skating = compound.getBoolean("McRemixSkating");
-		if (clientPacket && before != mcremix$blades)
-			Fittings.refitted(mcremix$self());
+	private void esoterra_core$readBlade(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
+		SawBlades before = esoterra_core$blades;
+		esoterra_core$blades = SawBlades.of(compound);
+		esoterra_core$skating = compound.getBoolean("McRemixSkating");
+		if (clientPacket && before != esoterra_core$blades)
+			Fittings.refitted(esoterra_core$self());
 	}
 }

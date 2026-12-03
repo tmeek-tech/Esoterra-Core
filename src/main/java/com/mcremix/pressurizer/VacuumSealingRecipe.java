@@ -36,10 +36,10 @@ import net.minecraftforge.items.wrapper.RecipeWrapper;
  * ({@link #gas()}).
  * <pre>
  * {
- *   "type": "mcremix:vacuum_sealing",
+ *   "type": "esoterra_core:vacuum_sealing",
  *   "ingredients": [{ "item": "minecraft:glass_pane" }, ... ],
  *   "results": [{ "item": "powergrid:light_bulb" }],   // a gas, if any, goes with the ingredients:
- *                                                      // { "fluid": "mcremix:neon", "amount": 1 }
+ *                                                      // { "fluid": "esoterra_core:neon", "amount": 1 }
  *   "min_speed": 128,
  *   "heat": "hot",
  *   "processingTime": 100

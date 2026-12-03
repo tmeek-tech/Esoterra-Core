@@ -1,5 +1,5 @@
 {
-  "type": "mcremix:crafting_shaped_mixed_planks",
+  "type": "esoterra_core:crafting_shaped_mixed_planks",
   "category": "misc",
   "group": "chest",
   "pattern": [
@@ -14,7 +14,7 @@
         "tag": "minecraft:planks"
       },
       "subtracted": {
-        "tag": "mcremix:planks_with_own_chests"
+        "tag": "esoterra_core:planks_with_own_chests"
       }
     }
   },

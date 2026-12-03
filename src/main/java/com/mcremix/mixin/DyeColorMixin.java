@@ -34,13 +34,13 @@ public abstract class DyeColorMixin {
 	@Shadow @Final @Mutable public static StringRepresentable.EnumCodec<DyeColor> CODEC;
 
 	@Inject(method = "<clinit>", at = @At("RETURN"))
-	private static void mcremix$addColours(CallbackInfo ci) {
+	private static void esoterra_core$addColours(CallbackInfo ci) {
 		DyeColor[] old = DyeColor.values();
 		NewColour[] added = NewColour.values();
 		DyeColor[] all = Arrays.copyOf(old, old.length + added.length);
 		for (int i = 0; i < added.length; i++) {
 			NewColour c = added[i];
-			all[old.length + i] = DyeColorAccessor.mcremix$create(c.name(), old.length + i,
+			all[old.length + i] = DyeColorAccessor.esoterra_core$create(c.name(), old.length + i,
 				old.length + i, c.id, c.diffuse, c.mapColor, c.firework, c.text);
 		}
 		setValues(all);
@@ -64,7 +64,7 @@ public abstract class DyeColorMixin {
 			}
 			throw new IllegalStateException("DyeColor has no array of its values");
 		} catch (ReflectiveOperationException e) {
-			throw new IllegalStateException("Could not add Minecraft Remix's dye colours", e);
+			throw new IllegalStateException("Could not add Esoterra: Core's dye colours", e);
 		}
 	}
 }

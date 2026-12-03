@@ -26,7 +26,7 @@ public abstract class PistonContraptionMixin {
 	@ModifyExpressionValue(method = "collectExtensions", at = {
 		@At(value = "FIELD", target = "Lcom/simibubi/create/AllBlocks;MECHANICAL_PISTON_HEAD" + ENTRY),
 		@At(value = "FIELD", target = "Lcom/simibubi/create/AllBlocks;PISTON_EXTENSION_POLE" + ENTRY) })
-	private BlockEntry<?> mcremix$woodenHeadAndPole(BlockEntry<?> entry, @Local(argsOnly = true) Level level,
+	private BlockEntry<?> esoterra_core$woodenHeadAndPole(BlockEntry<?> entry, @Local(argsOnly = true) Level level,
 		@Local(argsOnly = true) BlockPos pos) {
 		if (!(level.getBlockState(pos).getBlock() instanceof WoodenMover piston))
 			return entry;

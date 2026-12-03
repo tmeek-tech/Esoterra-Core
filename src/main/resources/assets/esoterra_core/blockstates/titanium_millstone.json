@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "patina=none": {
+      "model": "esoterra_core:block/titanium_millstone/block"
+    },
+    "patina=exposed": {
+      "model": "esoterra_core:block/gold_tinted_titanium_millstone/block"
+    },
+    "patina=weathered": {
+      "model": "esoterra_core:block/purple_tinted_titanium_millstone/block"
+    },
+    "patina=oxidized": {
+      "model": "esoterra_core:block/blue_tinted_titanium_millstone/block"
+    },
+    "patina=waxed": {
+      "model": "esoterra_core:block/titanium_millstone/block"
+    },
+    "patina=waxed_exposed": {
+      "model": "esoterra_core:block/gold_tinted_titanium_millstone/block"
+    },
+    "patina=waxed_weathered": {
+      "model": "esoterra_core:block/purple_tinted_titanium_millstone/block"
+    },
+    "patina=waxed_oxidized": {
+      "model": "esoterra_core:block/blue_tinted_titanium_millstone/block"
+    }
+  }
+}

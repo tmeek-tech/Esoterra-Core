@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:gold_quartz_ore",
+    "esoterra_core:deepslate_gold_quartz_ore",
+    "esoterra_core:granite_gold_quartz_ore",
+    "esoterra_core:diorite_gold_quartz_ore",
+    "esoterra_core:andesite_gold_quartz_ore",
+    "esoterra_core:tuff_gold_quartz_ore",
+    "esoterra_core:blackstone_gold_quartz_ore",
+    "esoterra_core:basalt_gold_quartz_ore",
+    "esoterra_core:smooth_basalt_gold_quartz_ore",
+    "esoterra_core:terracotta_gold_quartz_ore",
+    "esoterra_core:white_terracotta_gold_quartz_ore",
+    "esoterra_core:orange_terracotta_gold_quartz_ore",
+    "esoterra_core:yellow_terracotta_gold_quartz_ore",
+    "esoterra_core:red_terracotta_gold_quartz_ore",
+    "esoterra_core:brown_terracotta_gold_quartz_ore",
+    "esoterra_core:light_gray_terracotta_gold_quartz_ore",
+    "esoterra_core:limestone_gold_quartz_ore",
+    "esoterra_core:scorchia_gold_quartz_ore",
+    "esoterra_core:scoria_gold_quartz_ore"
+  ]
+}

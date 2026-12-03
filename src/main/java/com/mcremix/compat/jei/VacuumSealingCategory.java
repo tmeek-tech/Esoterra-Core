@@ -36,7 +36,7 @@ public class VacuumSealingCategory extends AbstractRecipeCategory<VacuumSealingR
 		RecipeType.create(McRemix.ID, "vacuum_sealing", VacuumSealingRecipe.class);
 
 	public VacuumSealingCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.vacuum_sealing"),
+		super(TYPE, Component.translatable("esoterra_core.jei.vacuum_sealing"),
 			gui.createDrawableItemStack(new ItemStack(ModBlocks.PRESSURIZER.get())), Page.WIDTH, Page.HEIGHT);
 	}
 
@@ -77,11 +77,11 @@ public class VacuumSealingCategory extends AbstractRecipeCategory<VacuumSealingR
 
 	/** "256 RPM · Hot · 5s". */
 	static Component conditions(VacuumSealingRecipe recipe) {
-		Component pace = Component.translatable("mcremix.jei.pressurizing.seconds",
+		Component pace = Component.translatable("esoterra_core.jei.pressurizing.seconds",
 			JeiText.seconds(Math.max(1, recipe.getProcessingDuration())));
 		if (recipe.heat() == HeatLevel.COLD)
-			return Component.translatable("mcremix.jei.pressurizing.unheated", recipe.minSpeed(), pace);
-		return Component.translatable("mcremix.jei.pressurizing.heated", recipe.minSpeed(), JeiText.heat(recipe.heat()),
+			return Component.translatable("esoterra_core.jei.pressurizing.unheated", recipe.minSpeed(), pace);
+		return Component.translatable("esoterra_core.jei.pressurizing.heated", recipe.minSpeed(), JeiText.heat(recipe.heat()),
 			pace);
 	}
 
@@ -90,8 +90,8 @@ public class VacuumSealingCategory extends AbstractRecipeCategory<VacuumSealingR
 		double mouseY) {
 		if (!Page.overBar(mouseX, mouseY) || recipe.heat() != HeatLevel.COLD && mouseX >= Page.BAR_SLOT_X)
 			return;
-		tooltip.add(Component.translatable("mcremix.jei.vacuum_sealing.speed", recipe.minSpeed()));
+		tooltip.add(Component.translatable("esoterra_core.jei.vacuum_sealing.speed", recipe.minSpeed()));
 		if (recipe.heat() != HeatLevel.COLD)
-			tooltip.add(Component.translatable("mcremix.jei.vacuum_sealing.heat"));
+			tooltip.add(Component.translatable("esoterra_core.jei.vacuum_sealing.heat"));
 	}
 }

@@ -348,7 +348,7 @@ public final class RocketClient {
 			graphics.fill(bx - 2, hover, bx + 8, hover + 1, 0xFFF0F0E8);
 		}
 		int tx = x + 12;
-		graphics.drawString(mc.font, Component.translatable("mcremix.rocket.hud.height", whole(rocket.altitude())), tx, y,
+		graphics.drawString(mc.font, Component.translatable("esoterra_core.rocket.hud.height", whole(rocket.altitude())), tx, y,
 			text, true);
 		double v = rocket.velocity();
 		int colour = text;
@@ -356,21 +356,21 @@ public final class RocketClient {
 			double braking = braking(rocket);
 			colour = braking > 0.9 ? 0xFFE0603C : braking > 0.6 ? 0xFFE0B040 : 0xFFB8D890;
 		}
-		graphics.drawString(mc.font, Component.translatable(v < 0 ? "mcremix.rocket.hud.sink" : "mcremix.rocket.hud.speed",
+		graphics.drawString(mc.font, Component.translatable(v < 0 ? "esoterra_core.rocket.hud.sink" : "esoterra_core.rocket.hud.speed",
 			String.format("%.1f", Math.abs(v))), tx, y + 12, colour, true);
-		graphics.drawString(mc.font, Component.translatable("mcremix.rocket.hud.fuel"), tx, y + 24, label, true);
+		graphics.drawString(mc.font, Component.translatable("esoterra_core.rocket.hud.fuel"), tx, y + 24, label, true);
 		float fuel = rocket.fuelLeft();
 		int bars = (int) Math.ceil(fuel * 10 - 1e-6);
 		for (int i = 0; i < 10; i++) {
 			int c = i >= bars ? 0x60303030 : bars <= 2 ? 0xFFD8603C : bars <= 4 ? 0xFFE0B040 : 0xFFB8D890;
 			graphics.fill(tx + 30 + i * 5, y + 25, tx + 33 + i * 5, y + 32, c);
 		}
-		graphics.drawString(mc.font, Component.translatable("mcremix.rocket.hud.throttle",
+		graphics.drawString(mc.font, Component.translatable("esoterra_core.rocket.hud.throttle",
 			Math.round(rocket.throttle() * 100)), tx, y + 36, label, true);
 		if (flying)
-			graphics.drawString(mc.font, Component.translatable("mcremix.rocket.hud.keys"), tx, y + 50, 0xFFE0C070, true);
+			graphics.drawString(mc.font, Component.translatable("esoterra_core.rocket.hud.keys"), tx, y + 50, 0xFFE0C070, true);
 		else if (landing)
-			graphics.drawString(mc.font, Component.translatable("mcremix.rocket.hud.computer"), tx, y + 50, label, true);
+			graphics.drawString(mc.font, Component.translatable("esoterra_core.rocket.hud.computer"), tx, y + 50, label, true);
 	}
 
 	static String whole(double value) {

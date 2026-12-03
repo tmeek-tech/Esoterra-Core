@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "esoterra_core:steel_mechanical_pump",
+      "required": false
+    },
+    {
+      "id": "esoterra_core:pressurizer",
+      "required": false
+    }
+  ]
+}

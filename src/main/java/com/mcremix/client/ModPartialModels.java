@@ -256,7 +256,7 @@ public class ModPartialModels {
 		}
 	}
 
-	/** Create's model {@code create:block/<path>} in a wood's colours: {@code mcremix:block/<wood>_<path>}. */
+	/** Create's model {@code create:block/<path>} in a wood's colours: {@code esoterra_core:block/<wood>_<path>}. */
 	private static PartialModel moverPart(WoodSpecies wood, PartialModel create) {
 		String path = create.modelLocation().getPath().substring("block/".length());
 		return PartialModel.of(McRemix.asResource("block/" + wood.id + "_" + path));

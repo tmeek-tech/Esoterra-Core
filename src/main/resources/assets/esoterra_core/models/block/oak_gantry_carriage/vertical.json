@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/gantry_carriage/vertical",
+  "textures": {
+    "0": "esoterra_core:block/oak_axis",
+    "10": "esoterra_core:block/machine/oak/pinion",
+    "6": "esoterra_core:block/machine/oak/pinion_bottom",
+    "9": "esoterra_core:block/machine/oak/windmill_bearing_side",
+    "opening": "esoterra_core:block/machine/oak/gearbox",
+    "particle": "esoterra_core:block/machine/oak/andesite_casing"
+  }
+}

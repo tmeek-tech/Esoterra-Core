@@ -18,7 +18,7 @@ import com.simibubi.create.content.kinetics.steamEngine.PoweredShaftBlockEntity;
 public abstract class ContraptionMixin {
 
 	@WrapOperation(method = "capture", constant = @Constant(classValue = PoweredShaftBlockEntity.class))
-	private boolean mcremix$carryOwnParts(Object blockEntity, Operation<Boolean> original) {
+	private boolean esoterra_core$carryOwnParts(Object blockEntity, Operation<Boolean> original) {
 		return !(blockEntity instanceof TieredKineticBlockEntity) && original.call(blockEntity);
 	}
 }

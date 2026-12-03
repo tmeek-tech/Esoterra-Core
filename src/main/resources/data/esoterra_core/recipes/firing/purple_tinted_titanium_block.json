@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:titanium_block"
+  },
+  "result": {
+    "item": "esoterra_core:purple_tinted_titanium_block"
+  },
+  "heat": "searing",
+  "time": 400
+}

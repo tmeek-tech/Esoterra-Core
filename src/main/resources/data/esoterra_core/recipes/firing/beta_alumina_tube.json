@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:unfired_beta_alumina_tube"
+  },
+  "result": {
+    "item": "esoterra_core:beta_alumina_tube"
+  },
+  "heat": "blazing",
+  "time": 400
+}

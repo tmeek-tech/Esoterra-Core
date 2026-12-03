@@ -23,7 +23,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * The steel flywheel (Taran, 0.36.0): Create's flywheel in steel, set on a shaft line and spun, and what a diesel
  * engine is built round. It turns as Create's does, its shaft running through it and on out of both sides, and like
- * Create's it holds no shafts ({@code mcremix:holds_no_shafts}). Like the rest of this mod's steel it rusts where it
+ * Create's it holds no shafts ({@code esoterra_core:holds_no_shafts}). Like the rest of this mod's steel it rusts where it
  * gets wet, only to its first stage ({@link Patina}); wax keeps it as it is. Its block entity's renderer and visual
  * turn the wheel and a steel shaft through it (client/SteelFlywheelVisual).
  */

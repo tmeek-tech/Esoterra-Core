@@ -1,15 +1,15 @@
 {
   "replace": false,
   "values": [
-    "mcremix:oak_barrel",
-    "mcremix:birch_barrel",
-    "mcremix:jungle_barrel",
-    "mcremix:acacia_barrel",
-    "mcremix:dark_oak_barrel",
-    "mcremix:mangrove_barrel",
-    "mcremix:cherry_barrel",
-    "mcremix:bamboo_barrel",
-    "mcremix:crimson_barrel",
-    "mcremix:warped_barrel"
+    "esoterra_core:oak_barrel",
+    "esoterra_core:birch_barrel",
+    "esoterra_core:jungle_barrel",
+    "esoterra_core:acacia_barrel",
+    "esoterra_core:dark_oak_barrel",
+    "esoterra_core:mangrove_barrel",
+    "esoterra_core:cherry_barrel",
+    "esoterra_core:bamboo_barrel",
+    "esoterra_core:crimson_barrel",
+    "esoterra_core:warped_barrel"
   ]
 }

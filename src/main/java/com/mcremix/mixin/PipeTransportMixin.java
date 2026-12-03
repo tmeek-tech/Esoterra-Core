@@ -25,14 +25,14 @@ import net.minecraft.world.level.block.state.BlockState;
 	remap = false)
 public abstract class PipeTransportMixin {
 	@Inject(method = "canHaveFlowToward", at = @At("RETURN"), cancellable = true)
-	private void mcremix$notIntoOtherMetal(BlockState state, Direction direction, CallbackInfoReturnable<Boolean> cir) {
+	private void esoterra_core$notIntoOtherMetal(BlockState state, Direction direction, CallbackInfoReturnable<Boolean> cir) {
 		if (cir.getReturnValue() && PipeMetal.clashToward(((FluidTransportBehaviour) (Object) this).blockEntity,
 			state, direction))
 			cir.setReturnValue(false);
 	}
 
 	@Inject(method = "getRenderedRimAttachment", at = @At("RETURN"), cancellable = true)
-	private void mcremix$rimOnOtherMetal(BlockAndTintGetter world, BlockPos pos, BlockState state, Direction direction,
+	private void esoterra_core$rimOnOtherMetal(BlockAndTintGetter world, BlockPos pos, BlockState state, Direction direction,
 		CallbackInfoReturnable<AttachmentTypes> cir) {
 		if (PipeMetal.endsToward(state, direction) && PipeMetal.clash(state, world.getBlockState(pos.relative(direction))))
 			cir.setReturnValue(state.getBlock() instanceof GlassFluidPipeBlock ? AttachmentTypes.PARTIAL_RIM

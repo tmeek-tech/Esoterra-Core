@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/bracket/shaft/ground",
-  "textures": {
-    "bracket": "mcremix:block/jungle_bracket",
-    "plate": "mcremix:block/jungle_bracket_plate",
-    "particle": "mcremix:block/jungle_bracket_plate"
-  }
-}

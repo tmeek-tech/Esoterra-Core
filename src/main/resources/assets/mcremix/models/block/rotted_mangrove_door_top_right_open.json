@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/door_top_right_open",
-  "textures": {
-    "bottom": "mcremix:block/rotted_mangrove_door_bottom",
-    "top": "mcremix:block/rotted_mangrove_door_top"
-  }
-}

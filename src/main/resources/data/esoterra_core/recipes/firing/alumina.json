@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:aluminium_hydroxide"
+  },
+  "result": {
+    "item": "esoterra_core:alumina"
+  },
+  "heat": "searing",
+  "time": 300
+}

@@ -70,7 +70,7 @@ public class CoolantTanks implements IFluidHandler {
 	public void addGoggleLines(List<Component> tooltip) {
 		for (FluidTank tank : new FluidTank[] {feed, output})
 			if (!tank.isEmpty())
-				tooltip.add(Component.literal("    ").append(Component.translatable("mcremix.goggles.coolant",
+				tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.coolant",
 					tank.getFluid().getDisplayName(), tank.getFluidAmount(), tank.getCapacity())
 					.withStyle(ChatFormatting.GRAY)));
 	}

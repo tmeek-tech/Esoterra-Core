@@ -1,0 +1,21 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "hot",
+  "processingTime": 100,
+  "catalyst_lasts": 16000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:copper_mesh"
+    },
+    {
+      "fluid": "esoterra_core:methanol",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:formaldehyde",
+      "amount": 250
+    }
+  ]
+}

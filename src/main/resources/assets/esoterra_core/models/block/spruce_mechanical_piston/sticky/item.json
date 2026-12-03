@@ -1,0 +1,13 @@
+{
+  "parent": "create:block/mechanical_piston/sticky/item",
+  "textures": {
+    "0": "esoterra_core:block/machine/spruce/andesite_casing_piston",
+    "1": "esoterra_core:block/machine/spruce/piston_bottom",
+    "1_0": "esoterra_core:block/spruce_axis",
+    "1_1": "esoterra_core:block/spruce_axis_top",
+    "2": "esoterra_core:block/machine/spruce/gearbox",
+    "3": "esoterra_core:block/machine/spruce/piston_inner",
+    "4": "minecraft:block/spruce_planks",
+    "particle": "esoterra_core:block/spruce_axis"
+  }
+}

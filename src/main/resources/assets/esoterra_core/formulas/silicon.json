@@ -1,0 +1,16 @@
+{
+  "formula": "Si",
+  "items": [
+    "esoterra_core:crude_silicon",
+    "esoterra_core:polysilicon",
+    "esoterra_core:silicon_ingot",
+    "esoterra_core:silicon_wafer"
+  ],
+  "atoms": [
+    {
+      "l": "Si",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

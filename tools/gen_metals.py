@@ -285,20 +285,20 @@ def items():
 
 def models():
     for name in items():
-        D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+        D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
     for tool in TOOLS:
         D.item_model(f'bronze_{tool}', {'parent': 'minecraft:item/handheld',
-                                        'textures': {'layer0': f'mcremix:item/bronze_{tool}'}})
+                                        'textures': {'layer0': f'esoterra_core:item/bronze_{tool}'}})
     for metal in METALS:
         name = f'{metal}_block'
-        D.model(name, {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'mcremix:block/{name}'}})
-        D.states(name, {'variants': {'': {'model': f'mcremix:block/{name}'}}})
-        D.item_model(name, {'parent': f'mcremix:block/{name}'})
+        D.model(name, {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'esoterra_core:block/{name}'}})
+        D.states(name, {'variants': {'': {'model': f'esoterra_core:block/{name}'}}})
+        D.item_model(name, {'parent': f'esoterra_core:block/{name}'})
     D.model(BATTERY, {'parent': 'minecraft:block/cube_column', 'textures': {
-        'side': f'mcremix:block/{BATTERY}_side', 'end': f'mcremix:block/{BATTERY}_top',
-        'particle': f'mcremix:block/{BATTERY}_side'}})
-    D.states(BATTERY, {'variants': {'': {'model': f'mcremix:block/{BATTERY}'}}})
-    D.item_model(BATTERY, {'parent': f'mcremix:block/{BATTERY}'})
+        'side': f'esoterra_core:block/{BATTERY}_side', 'end': f'esoterra_core:block/{BATTERY}_top',
+        'particle': f'esoterra_core:block/{BATTERY}_side'}})
+    D.states(BATTERY, {'variants': {'': {'model': f'esoterra_core:block/{BATTERY}'}}})
+    D.item_model(BATTERY, {'parent': f'esoterra_core:block/{BATTERY}'})
 
 
 # ------------------------------------------------------------------------------------------------ data
@@ -306,35 +306,35 @@ def models():
 def loot():
     # Power Grid's Battery adds what charge a broken one held to the item this drops
     for name in [f'{metal}_block' for metal in METALS] + [BATTERY]:
-        G.write_json(G.data('mcremix', 'loot_tables', 'blocks', name + '.json'), G.loot_self(name))
+        G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), G.loot_self(name))
 
 
 def tags():
     for metal in METALS:
-        D.add_tag('forge', 'items', f'ingots/{metal}', [f'mcremix:{metal}_ingot'])
-        D.add_tag('forge', 'items', f'storage_blocks/{metal}', [f'mcremix:{metal}_block'])
-        D.add_tag('forge', 'blocks', f'storage_blocks/{metal}', [f'mcremix:{metal}_block'])
+        D.add_tag('forge', 'items', f'ingots/{metal}', [f'esoterra_core:{metal}_ingot'])
+        D.add_tag('forge', 'items', f'storage_blocks/{metal}', [f'esoterra_core:{metal}_block'])
+        D.add_tag('forge', 'blocks', f'storage_blocks/{metal}', [f'esoterra_core:{metal}_block'])
         for shape in FORMS[metal]:
             D.add_tag('forge', 'items', {'nugget': 'nuggets', 'sheet': 'plates'}[shape] + f'/{metal}',
-                      [f'mcremix:{metal}_{shape}'])
-    D.add_tag('forge', 'items', 'ingots/solder', ['mcremix:solder_bar'])
-    D.add_tag('forge', 'items', 'wires/solder', ['mcremix:solder_wire'])
-    blocks = [f'mcremix:{metal}_block' for metal in METALS]
-    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', blocks + ['mcremix:' + BATTERY])
+                      [f'esoterra_core:{metal}_{shape}'])
+    D.add_tag('forge', 'items', 'ingots/solder', ['esoterra_core:solder_bar'])
+    D.add_tag('forge', 'items', 'wires/solder', ['esoterra_core:solder_wire'])
+    blocks = [f'esoterra_core:{metal}_block' for metal in METALS]
+    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', blocks + ['esoterra_core:' + BATTERY])
     # rough metal needs the pickaxe its metal's block needs; solder has no block, and any pickaxe mines it
-    D.add_tag('minecraft', 'blocks', 'needs_stone_tool', blocks + [f'mcremix:rough_{m}' for m in METALS])
+    D.add_tag('minecraft', 'blocks', 'needs_stone_tool', blocks + [f'esoterra_core:rough_{m}' for m in METALS])
     # bronze tools are tools of their kind, and nothing needs bronze in particular (BronzeTools.BRONZE ranks after
     # flint, so it mines whatever flint did)
     for tool in TOOLS:
-        D.add_tag('minecraft', 'items', KIND_TAGS[tool], [f'mcremix:bronze_{tool}'])
-    D.add_tag('minecraft', 'items', 'cluster_max_harvestables', ['mcremix:bronze_pickaxe'])
-    D.add_tag('mcremix', 'blocks', 'needs_bronze_tool', [])
+        D.add_tag('minecraft', 'items', KIND_TAGS[tool], [f'esoterra_core:bronze_{tool}'])
+    D.add_tag('minecraft', 'items', 'cluster_max_harvestables', ['esoterra_core:bronze_pickaxe'])
+    D.add_tag('esoterra_core', 'blocks', 'needs_bronze_tool', [])
 
 
 def weapon_attributes():
     """Better Combat's moves for the sword, axe and pickaxe, where it is installed, as for the flint tools."""
     for tool in ('sword', 'axe', 'pickaxe'):
-        G.write_json(G.data('mcremix', 'weapon_attributes', f'bronze_{tool}.json'), {'parent': 'bettercombat:' + tool})
+        G.write_json(G.data('esoterra_core', 'weapon_attributes', f'bronze_{tool}.json'), {'parent': 'bettercombat:' + tool})
 
 
 def unlock(group, recipe, criterion, items_or_tag):
@@ -347,18 +347,18 @@ def recipes():
     for metal in METALS:
         G.recipe(f'{metal}_block', {
             'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': ['III', 'III', 'III'],
-            'key': {'I': {'tag': f'forge:ingots/{metal}'}}, 'result': item(f'mcremix:{metal}_block')})
+            'key': {'I': {'tag': f'forge:ingots/{metal}'}}, 'result': item(f'esoterra_core:{metal}_block')})
         G.recipe(f'{metal}_ingot_from_block', {
-            'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [item(f'mcremix:{metal}_block')],
-            'result': item(f'mcremix:{metal}_ingot', 9)})
+            'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [item(f'esoterra_core:{metal}_block')],
+            'result': item(f'esoterra_core:{metal}_ingot', 9)})
         G.recipe(f'{metal}_nugget', {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-                                     'ingredients': [item(f'mcremix:{metal}_ingot')],
-                                     'result': item(f'mcremix:{metal}_nugget', 9)})
+                                     'ingredients': [item(f'esoterra_core:{metal}_ingot')],
+                                     'result': item(f'esoterra_core:{metal}_nugget', 9)})
         G.recipe(f'{metal}_ingot_from_nuggets', {
             'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['NNN', 'NNN', 'NNN'],
-            'key': {'N': item(f'mcremix:{metal}_nugget')}, 'result': item(f'mcremix:{metal}_ingot')})
+            'key': {'N': item(f'esoterra_core:{metal}_nugget')}, 'result': item(f'esoterra_core:{metal}_ingot')})
     G.recipe('pressing/lead_sheet', {'type': 'create:pressing', 'ingredients': [{'tag': 'forge:ingots/lead'}],
-                                     'results': [item('mcremix:lead_sheet')]})
+                                     'results': [item('esoterra_core:lead_sheet')]})
 
     # ---- bronze: three copper to one tin, packed in clay and fired Hot (before iron), or alloyed in the crucible.
     # Since 0.92.0 the copper and tin are cast, melted in a crucible and poured, which a hand crank of stone does before
@@ -368,14 +368,14 @@ def recipes():
     G.recipe('bronze_mix', {
         'type': 'minecraft:crafting_shapeless', 'category': 'misc',
         'ingredients': [{'tag': 'forge:ingots/copper'}] * 3 + [{'tag': 'forge:ingots/tin'}, item('minecraft:clay_ball')],
-        'result': item('mcremix:bronze_mix')})
-    G.firing('bronze_ingot_from_bronze_mix', item('mcremix:bronze_mix'), 'mcremix:bronze_ingot', 'hot', 400, count=4)
+        'result': item('esoterra_core:bronze_mix')})
+    G.firing('bronze_ingot_from_bronze_mix', item('esoterra_core:bronze_mix'), 'esoterra_core:bronze_ingot', 'hot', 400, count=4)
     alloying('bronze', [('copper', 270), ('tin', 90)], 'bronze', 360, 'searing', 80)
     # ---- solder: two parts tin to one of lead, Warm, drawn into wire on the Coil Winder, a bar into four
     alloying('solder', [('tin', 180), ('lead', 90)], 'solder', 270, 'warm', 40)
     G.recipe('coiling/solder_wire', {
-        'type': 'mcremix:coiling', 'processingTime': 160, 'colour': '#c5c9cb',
-        'ingredients': [{'tag': 'forge:ingots/solder'}], 'results': [item('mcremix:solder_wire', 4)]})
+        'type': 'esoterra_core:coiling', 'processingTime': 160, 'colour': '#c5c9cb',
+        'ingredients': [{'tag': 'forge:ingots/solder'}], 'results': [item('esoterra_core:solder_wire', 4)]})
 
     # ---- bronze tools, in vanilla's shapes
     shapes = {'pickaxe': ['III', ' S ', ' S '], 'axe': ['II', 'IS', ' S'], 'shovel': ['I', 'S', 'S'],
@@ -384,77 +384,77 @@ def recipes():
         G.recipe('crafting/bronze_' + tool, {
             'type': 'minecraft:crafting_shaped', 'category': 'equipment', 'pattern': pattern,
             'key': {'I': {'tag': 'forge:ingots/bronze'}, 'S': {'tag': 'forge:rods/wooden'}},
-            'result': item('mcremix:bronze_' + tool)})
+            'result': item('esoterra_core:bronze_' + tool)})
         unlock('combat' if tool == 'sword' else 'tools', 'crafting/bronze_' + tool, 'has_bronze_ingot',
                {'tag': 'forge:ingots/bronze'})
         # the crucible melts a tool back into half its bronze, worn or not, as iron's
-        G.melting(f'bronze_{tool}', item(f'mcremix:bronze_{tool}'), 'bronze', 45 * TOOL_INGOTS[tool])
+        G.melting(f'bronze_{tool}', item(f'esoterra_core:bronze_{tool}'), 'bronze', 45 * TOOL_INGOTS[tool])
 
     # ---- the lead-acid battery: on the line a Conductive Casing takes a lead sheet, litharge pasted on it, and
     # sulfuric acid, three cells' worth, as Power Grid's Battery takes copper, zinc and brine
-    cell = item('mcremix:incomplete_' + BATTERY)
+    cell = item('esoterra_core:incomplete_' + BATTERY)
     G.recipe('sequenced_assembly/' + BATTERY, {
         'type': 'create:sequenced_assembly', 'ingredient': item('powergrid:conductive_casing'), 'loops': 3,
-        'results': [item('mcremix:' + BATTERY)], 'transitionalItem': cell,
+        'results': [item('esoterra_core:' + BATTERY)], 'transitionalItem': cell,
         'sequence': [{'type': 'create:deploying', 'ingredients': [cell, {'tag': 'forge:plates/lead'}],
                       'results': [cell]},
-                     {'type': 'create:deploying', 'ingredients': [cell, item('mcremix:litharge')], 'results': [cell]},
+                     {'type': 'create:deploying', 'ingredients': [cell, item('esoterra_core:litharge')], 'results': [cell]},
                      {'type': 'create:filling',
-                      'ingredients': [cell, {'fluid': 'mcremix:sulfuric_acid', 'amount': 250}], 'results': [cell]}]})
+                      'ingredients': [cell, {'fluid': 'esoterra_core:sulfuric_acid', 'amount': 250}], 'results': [cell]}]})
 
 
 def alloying(name, fluids, result, amount, heat, time):
     """The crucible joins `fluids` into `result`, as gen_assets' alloying does for brass."""
     G.recipe('alloying/' + name, {
-        'type': 'mcremix:alloying', 'fluids': [{'fluid': f'mcremix:molten_{m}', 'amount': a} for m, a in fluids],
-        'items': [], 'result': {'fluid': f'mcremix:molten_{result}', 'amount': amount}, 'heat': heat, 'time': time})
+        'type': 'esoterra_core:alloying', 'fluids': [{'fluid': f'esoterra_core:molten_{m}', 'amount': a} for m, a in fluids],
+        'items': [], 'result': {'fluid': f'esoterra_core:molten_{result}', 'amount': amount}, 'heat': heat, 'time': time})
 
 
 # ------------------------------------------------------------------------------------------------ text
 
 def lang():
     text = {
-        'item.mcremix.tin_ingot': 'Tin Ingot',
-        'item.mcremix.tin_ingot.tooltip.summary': (
+        'item.esoterra_core.tin_ingot': 'Tin Ingot',
+        'item.esoterra_core.tin_ingot.tooltip.summary': (
             'Soft and bright, and it _melts_ over a _campfire_. With _copper_ it makes _bronze_, with _lead_ '
             '_solder_.'),
-        'item.mcremix.tin_nugget': 'Tin Nugget',
-        'block.mcremix.tin_block': 'Block of Tin',
-        'item.mcremix.lead_ingot': 'Lead Ingot',
-        'item.mcremix.lead_ingot.tooltip.summary': (
+        'item.esoterra_core.tin_nugget': 'Tin Nugget',
+        'block.esoterra_core.tin_block': 'Block of Tin',
+        'item.esoterra_core.lead_ingot': 'Lead Ingot',
+        'item.esoterra_core.lead_ingot.tooltip.summary': (
             'Heavy and soft, and it _melts_ over a _campfire_. With _tin_ it makes _solder_; pressed into _sheets_ it '
             'makes the plates of a _Lead-Acid Battery_.'),
-        'item.mcremix.lead_nugget': 'Lead Nugget',
-        'item.mcremix.lead_sheet': 'Lead Sheet',
-        'block.mcremix.lead_block': 'Block of Lead',
-        'item.mcremix.bronze_mix': 'Bronze Mix',
-        'item.mcremix.bronze_mix.tooltip.summary': (
+        'item.esoterra_core.lead_nugget': 'Lead Nugget',
+        'item.esoterra_core.lead_sheet': 'Lead Sheet',
+        'block.esoterra_core.lead_block': 'Block of Lead',
+        'item.esoterra_core.bronze_mix': 'Bronze Mix',
+        'item.esoterra_core.bronze_mix.tooltip.summary': (
             'Three _copper_ ingots and one of _tin_, cut up and packed in clay. Fired _Hot_, the tin melts and soaks '
             'into the copper: four _bronze ingots_, before there\'s any iron.'),
-        'item.mcremix.bronze_ingot': 'Bronze Ingot',
-        'item.mcremix.bronze_ingot.tooltip.summary': (
+        'item.esoterra_core.bronze_ingot': 'Bronze Ingot',
+        'item.esoterra_core.bronze_ingot.tooltip.summary': (
             'Copper hardened with tin. Its tools mine what _flint_ does, as fast, and last _three times_ as long. '
             '_Gold quartz_ and _diamonds_ still want _iron_.'),
-        'item.mcremix.bronze_nugget': 'Bronze Nugget',
-        'block.mcremix.bronze_block': 'Block of Bronze',
-        'item.mcremix.solder_bar': 'Solder Bar',
-        'item.mcremix.solder_bar.tooltip.summary': (
+        'item.esoterra_core.bronze_nugget': 'Bronze Nugget',
+        'block.esoterra_core.bronze_block': 'Block of Bronze',
+        'item.esoterra_core.solder_bar': 'Solder Bar',
+        'item.esoterra_core.solder_bar.tooltip.summary': (
             'Two parts _tin_ to one of _lead_, alloyed _Warm_ in the _crucible_ and cast. The _Coil Winder_ draws it '
             'into _Solder Wire_.'),
-        'item.mcremix.solder_wire': 'Solder Wire',
-        'item.mcremix.solder_wire.tooltip.summary': (
+        'item.esoterra_core.solder_wire': 'Solder Wire',
+        'item.esoterra_core.solder_wire.tooltip.summary': (
             'What _Power Grid_\'s parts are soldered with: resistors, relays, gauges, diodes, transistors and chips.'),
-        'block.mcremix.rough_solder.tooltip.summary': (
+        'block.esoterra_core.rough_solder.tooltip.summary': (
             'Molten solder that _set where it spilled_. Mine it for the solder back: a bar for every _90 mB_ in it; '
             'the rest is lost.'),
-        'block.mcremix.' + BATTERY: 'Lead-Acid Battery',
-        'block.mcremix.' + BATTERY + '.tooltip.summary': (
+        'block.esoterra_core.' + BATTERY: 'Lead-Acid Battery',
+        'block.esoterra_core.' + BATTERY + '.tooltip.summary': (
             'Power Grid\'s _Battery_ twice over, at any heat. It comes _empty_. Charged past _full_ it _gasses acid '
             'fog_, which stings and _rusts_ the metal round it, so cut the charge once it\'s full.'),
-        'item.mcremix.incomplete_' + BATTERY: 'Incomplete Lead-Acid Battery',
-        'mcremix.goggles.lead_acid_battery.charge': 'Charge: %s of %s Wh',
-        'mcremix.goggles.lead_acid_battery.gassing': 'Gassing: charged past full',
+        'item.esoterra_core.incomplete_' + BATTERY: 'Incomplete Lead-Acid Battery',
+        'esoterra_core.goggles.lead_acid_battery.charge': 'Charge: %s of %s Wh',
+        'esoterra_core.goggles.lead_acid_battery.gassing': 'Gassing: charged past full',
     }
     for tool in TOOLS:
-        text[f'item.mcremix.bronze_{tool}'] = 'Bronze ' + tool.capitalize()
+        text[f'item.esoterra_core.bronze_{tool}'] = 'Bronze ' + tool.capitalize()
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

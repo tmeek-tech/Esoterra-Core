@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/mechanical_piston/sticky/block_rotated",
+  "textures": {
+    "0": "esoterra_core:block/machine/crimson/andesite_casing_piston",
+    "1": "esoterra_core:block/machine/crimson/piston_bottom",
+    "2": "esoterra_core:block/machine/crimson/gearbox",
+    "4": "minecraft:block/crimson_planks",
+    "particle": "esoterra_core:block/machine/crimson/andesite_casing_piston"
+  }
+}

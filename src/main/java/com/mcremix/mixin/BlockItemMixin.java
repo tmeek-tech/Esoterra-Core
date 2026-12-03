@@ -42,7 +42,7 @@ public abstract class BlockItemMixin {
 	protected abstract boolean canPlace(BlockPlaceContext context, BlockState state);
 
 	@ModifyVariable(method = "getPlacementState", at = @At("STORE"), ordinal = 0)
-	private BlockState mcremix$bracketPlacement(BlockState state, BlockPlaceContext context) {
+	private BlockState esoterra_core$bracketPlacement(BlockState state, BlockPlaceContext context) {
 		if (((BlockItem) (Object) this).getBlock() instanceof BracketBlock bracket)
 			return Brackets.placementState(bracket, context);
 		if (state != null && FrictionPoints.isBare(state)) {
@@ -54,7 +54,7 @@ public abstract class BlockItemMixin {
 	}
 
 	@Inject(method = "canPlace", at = @At("RETURN"), cancellable = true)
-	private void mcremix$offhandBracket(BlockPlaceContext context, BlockState state, CallbackInfoReturnable<Boolean> cir) {
+	private void esoterra_core$offhandBracket(BlockPlaceContext context, BlockState state, CallbackInfoReturnable<Boolean> cir) {
 		if (cir.getReturnValueZ() || !FrictionPoints.mustBeHeld(state) || !ShaftSupport.enabled())
 			return;
 		Player player = context.getPlayer();
@@ -69,7 +69,7 @@ public abstract class BlockItemMixin {
 	}
 
 	@Inject(method = "getPlacementState", at = @At("HEAD"), cancellable = true)
-	private void mcremix$vatForm(BlockPlaceContext context, CallbackInfoReturnable<BlockState> cir) {
+	private void esoterra_core$vatForm(BlockPlaceContext context, CallbackInfoReturnable<BlockState> cir) {
 		VatMixerBlock.Placement placement = VatMixerBlock.placement(getBlock(), context);
 		if (placement != null)
 			cir.setReturnValue(placement.state() != null && canPlace(context, placement.state()) ? placement.state() : null);

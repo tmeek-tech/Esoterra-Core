@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/gantry_carriage/vertical",
+  "textures": {
+    "0": "esoterra_core:block/jungle_axis",
+    "10": "esoterra_core:block/machine/jungle/pinion",
+    "6": "esoterra_core:block/machine/jungle/pinion_bottom",
+    "9": "esoterra_core:block/machine/jungle/windmill_bearing_side",
+    "opening": "esoterra_core:block/machine/jungle/gearbox",
+    "particle": "esoterra_core:block/machine/jungle/andesite_casing"
+  }
+}

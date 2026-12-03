@@ -104,7 +104,7 @@ public class RocketEntity extends AbstractContraptionEntity {
 		EntityDataSerializers.OPTIONAL_UUID);
 
 	/** Keeps the rocket's chunk loaded while it flies, riders or none. */
-	private static final TicketType<ChunkPos> TICKET = TicketType.create("mcremix_rocket",
+	private static final TicketType<ChunkPos> TICKET = TicketType.create("esoterra_core_rocket",
 		Comparator.comparingLong(ChunkPos::toLong), 60);
 	/** Riders crossing with the rocket, who may get off it for the moment it takes. */
 	private static final Set<UUID> CROSSING = new HashSet<>();
@@ -524,7 +524,7 @@ public class RocketEntity extends AbstractContraptionEntity {
 		server.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 30, 1.4, 0.2, 1.4, 0.15);
 		for (Entity rider : getPassengers())
 			if (rider instanceof ServerPlayer player)
-				player.displayClientMessage(Component.translatable("mcremix.rocket.staged", stage, stage + 1)
+				player.displayClientMessage(Component.translatable("esoterra_core.rocket.staged", stage, stage + 1)
 					.withStyle(ChatFormatting.AQUA), true);
 	}
 
@@ -650,13 +650,13 @@ public class RocketEntity extends AbstractContraptionEntity {
 				0.5f);
 			for (Entity rider : getPassengers())
 				if (rider instanceof ServerPlayer player)
-					player.displayClientMessage(Component.translatable("mcremix.rocket.crumpled",
+					player.displayClientMessage(Component.translatable("esoterra_core.rocket.crumpled",
 						String.format("%.1f", speed), RocketEngineBlock.MEND_SHEETS).withStyle(ChatFormatting.GOLD),
 						true);
 		} else
 			for (Entity rider : getPassengers())
 				if (rider instanceof ServerPlayer player)
-					player.displayClientMessage(Component.translatable("mcremix.rocket.landed",
+					player.displayClientMessage(Component.translatable("esoterra_core.rocket.landed",
 						String.format("%.1f", speed)).withStyle(ChatFormatting.GREEN), true);
 		// the engines go out as it settles, the burning one's legs crumpled if it came down too fast
 		Map<BlockPos, StructureBlockInfo> blocks = contraption.getBlocks();
@@ -775,8 +775,8 @@ public class RocketEntity extends AbstractContraptionEntity {
 					player.teleportTo(to, at.x, at.y, at.z, player.getYRot(), player.getXRot());
 					arrived = player.level() == to ? player : null;
 					if (arrived != null && dropped > 0)
-						player.displayClientMessage(Component.translatable(dropped == 1 ? "mcremix.rocket.staged_crossing"
-							: "mcremix.rocket.staged_crossing_many", dropped).withStyle(ChatFormatting.AQUA), true);
+						player.displayClientMessage(Component.translatable(dropped == 1 ? "esoterra_core.rocket.staged_crossing"
+							: "esoterra_core.rocket.staged_crossing_many", dropped).withStyle(ChatFormatting.AQUA), true);
 				} else {
 					CompoundTag saved = rider.serializeNBT();
 					rider.discard();

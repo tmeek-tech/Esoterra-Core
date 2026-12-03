@@ -89,7 +89,7 @@ public enum Patina implements StringRepresentable {
 	 */
 	public static boolean has(BlockState state) {
 		return state.hasProperty(PROPERTY)
-			&& !(state.getBlock() instanceof FluidTankBlockAccessor tank && tank.mcremix$isCreative())
+			&& !(state.getBlock() instanceof FluidTankBlockAccessor tank && tank.esoterra_core$isCreative())
 			&& !(state.getBlock() instanceof MachineBody body && !body.material().weathers)
 			&& !(state.getBlock() instanceof PressurizerVesselBlock.Tinted);
 	}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "mcremix:block/rotted_cherry_planks",
-    "side": "mcremix:block/rotted_cherry_planks",
-    "top": "mcremix:block/rotted_cherry_planks"
-  }
-}

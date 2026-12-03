@@ -1,0 +1,29 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "searing",
+  "processingTime": 100,
+  "catalyst_lasts": 64000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:platinum_gauze"
+    },
+    {
+      "fluid": "esoterra_core:ammonia",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:oxygen",
+      "amount": 175
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:nitrogen_dioxide",
+      "amount": 100
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 150
+    }
+  ]
+}

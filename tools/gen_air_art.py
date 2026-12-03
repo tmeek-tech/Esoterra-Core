@@ -406,10 +406,10 @@ def column_section():
     for a section standing on another, its bottom flange left off (Taran, 0.36.1).
     """
     for prefix, _ in FROSTS:
-        tex = {'side': f'mcremix:block/{prefix}aluminium_column_section',
-               'top': f'mcremix:block/{prefix}aluminium_column_section_top',
-               'flange': f'mcremix:block/{prefix}aluminium_column_flange',
-               'particle': f'mcremix:block/{prefix}aluminium_column_section'}
+        tex = {'side': f'esoterra_core:block/{prefix}aluminium_column_section',
+               'top': f'esoterra_core:block/{prefix}aluminium_column_section_top',
+               'flange': f'esoterra_core:block/{prefix}aluminium_column_flange',
+               'particle': f'esoterra_core:block/{prefix}aluminium_column_section'}
         cube = D.el((0, 0, 0), (16, 16, 16), {
             d: D.face('#top' if d in ('up', 'down') else '#side', [0, 0, 16, 16], cull=d)
             for d in ('north', 'east', 'south', 'west', 'up', 'down')})
@@ -417,16 +417,16 @@ def column_section():
         top = [C.lip(side, 15, 16) for side in SIDES]
         foot = [C.lip(side, 0, 1) for side in SIDES]
         if prefix == 'frozen_':
-            tex['ice'] = 'mcremix:block/aluminium_column_icicle'
+            tex['ice'] = 'esoterra_core:block/aluminium_column_icicle'
             top += icicles()
         model(f'{prefix}aluminium_column_section', {'parent': 'minecraft:block/block', 'textures': tex,
                                                     'elements': [cube] + foot + top})
         model(f'{prefix}aluminium_column_section_stacked', {'parent': 'minecraft:block/block', 'textures': tex,
                                                             'elements': [cube] + top})
         model(f'{prefix}aluminium_column_nozzle', {
-            'textures': {'nozzle': f'mcremix:block/{prefix}aluminium_column_nozzle',
-                         'flange': f'mcremix:block/{prefix}aluminium_column_flange',
-                         'particle': f'mcremix:block/{prefix}aluminium_column_section'},
+            'textures': {'nozzle': f'esoterra_core:block/{prefix}aluminium_column_nozzle',
+                         'flange': f'esoterra_core:block/{prefix}aluminium_column_flange',
+                         'particle': f'esoterra_core:block/{prefix}aluminium_column_section'},
             'elements': [D.el((1, 1, -2), (15, 15, 0), {
                 'north': D.face('#nozzle', [1, 1, 15, 15]),
                 'up': D.face('#flange', [1, 4, 15, 6]), 'down': D.face('#flange', [1, 4, 15, 6]),
@@ -435,16 +435,16 @@ def column_section():
     for prefix, level in FROSTS:
         when = {'frost': str(level)}
         parts.append({'when': {**when, 'down': 'false'},
-                      'apply': {'model': f'mcremix:block/{prefix}aluminium_column_section'}})
+                      'apply': {'model': f'esoterra_core:block/{prefix}aluminium_column_section'}})
         parts.append({'when': {**when, 'down': 'true'},
-                      'apply': {'model': f'mcremix:block/{prefix}aluminium_column_section_stacked'}})
+                      'apply': {'model': f'esoterra_core:block/{prefix}aluminium_column_section_stacked'}})
         for side, y in TURN.items():
-            apply = {'model': f'mcremix:block/{prefix}aluminium_column_nozzle'}
+            apply = {'model': f'esoterra_core:block/{prefix}aluminium_column_nozzle'}
             if y:
                 apply['y'] = y
             parts.append({'when': {**when, side: 'true'}, 'apply': apply})
     states('aluminium_column_section', {'multipart': parts})
-    item_model('aluminium_column_section', {'parent': 'mcremix:block/aluminium_column_section'})
+    item_model('aluminium_column_section', {'parent': 'esoterra_core:block/aluminium_column_section'})
 
 
 # ------------------------------------------------------------------------------------------------ valve textures
@@ -651,37 +651,37 @@ def valve_elements():
     return els
 
 
-VALVE_TEXTURES = {'drum': 'mcremix:block/expansion_valve_drum', 'head': 'mcremix:block/expansion_valve_head',
-                  'flange': 'mcremix:block/aluminium_column_flange', 'stub': 'mcremix:block/expansion_valve_stub',
-                  'stub_flange': 'mcremix:block/aluminium_column_flange',
-                  'stub_end': 'mcremix:block/expansion_valve_port', 'inlet': 'mcremix:block/expansion_valve_inlet',
-                  'body': 'mcremix:block/expansion_valve_body', 'wheel': 'mcremix:block/expansion_valve_handwheel',
-                  'particle': 'mcremix:block/expansion_valve_drum'}
+VALVE_TEXTURES = {'drum': 'esoterra_core:block/expansion_valve_drum', 'head': 'esoterra_core:block/expansion_valve_head',
+                  'flange': 'esoterra_core:block/aluminium_column_flange', 'stub': 'esoterra_core:block/expansion_valve_stub',
+                  'stub_flange': 'esoterra_core:block/aluminium_column_flange',
+                  'stub_end': 'esoterra_core:block/expansion_valve_port', 'inlet': 'esoterra_core:block/expansion_valve_inlet',
+                  'body': 'esoterra_core:block/expansion_valve_body', 'wheel': 'esoterra_core:block/expansion_valve_handwheel',
+                  'particle': 'esoterra_core:block/expansion_valve_drum'}
 # working, its drum and stubs frost over, the stubs (which carry the coldest of it) the thickest; its inlet, valve and
 # handwheel stay bare
-FROSTED_TEXTURES = {'drum': 'mcremix:block/frosted_expansion_valve_drum',
-                    'head': 'mcremix:block/frosted_expansion_valve_head',
-                    'flange': 'mcremix:block/frosted_aluminium_column_flange',
-                    'stub': 'mcremix:block/frosted_expansion_valve_stub',
-                    'stub_flange': 'mcremix:block/frozen_aluminium_column_flange',
-                    'stub_end': 'mcremix:block/frosted_expansion_valve_port',
-                    'particle': 'mcremix:block/frosted_expansion_valve_drum'}
+FROSTED_TEXTURES = {'drum': 'esoterra_core:block/frosted_expansion_valve_drum',
+                    'head': 'esoterra_core:block/frosted_expansion_valve_head',
+                    'flange': 'esoterra_core:block/frosted_aluminium_column_flange',
+                    'stub': 'esoterra_core:block/frosted_expansion_valve_stub',
+                    'stub_flange': 'esoterra_core:block/frozen_aluminium_column_flange',
+                    'stub_end': 'esoterra_core:block/frosted_expansion_valve_port',
+                    'particle': 'esoterra_core:block/frosted_expansion_valve_drum'}
 
 
 def expansion_valve():
     model('expansion_valve', {'parent': 'minecraft:block/block', 'textures': VALVE_TEXTURES,
                               'elements': valve_elements()})
-    model('frosted_expansion_valve', {'parent': 'mcremix:block/expansion_valve', 'textures': FROSTED_TEXTURES})
+    model('frosted_expansion_valve', {'parent': 'esoterra_core:block/expansion_valve', 'textures': FROSTED_TEXTURES})
     variants = {}
     for facing, y in TURN.items():
         for frosted in ('false', 'true'):
-            v = {'model': 'mcremix:block/' + ('frosted_' if frosted == 'true' else '') + 'expansion_valve'}
+            v = {'model': 'esoterra_core:block/' + ('frosted_' if frosted == 'true' else '') + 'expansion_valve'}
             if y:
                 v['y'] = y
             variants[f'facing={facing},frosted={frosted}'] = v
     states('expansion_valve', {'variants': variants})
     # block/block, which the model is drawn on, gives the item the display every block item has, as the condenser's
-    item_model('expansion_valve', {'parent': 'mcremix:block/expansion_valve'})
+    item_model('expansion_valve', {'parent': 'esoterra_core:block/expansion_valve'})
 
 
 # ------------------------------------------------------------------------------------------------ items
@@ -726,4 +726,4 @@ def items():
                 'sodium_nitrite': gen_chem_items.texture('sodium_nitrite')}
     for name, img in textures.items():
         G.save_png(img, G.asset('textures', 'item', name + '.png'))
-        item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mcremix:item/{name}'}})
+        item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})

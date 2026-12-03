@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "layers=1": {
+      "model": "esoterra_core:block/rough_iron_height2"
+    },
+    "layers=2": {
+      "model": "esoterra_core:block/rough_iron_height4"
+    },
+    "layers=3": {
+      "model": "esoterra_core:block/rough_iron_height6"
+    },
+    "layers=4": {
+      "model": "esoterra_core:block/rough_iron_height8"
+    },
+    "layers=5": {
+      "model": "esoterra_core:block/rough_iron_height10"
+    },
+    "layers=6": {
+      "model": "esoterra_core:block/rough_iron_height12"
+    },
+    "layers=7": {
+      "model": "esoterra_core:block/rough_iron_height14"
+    },
+    "layers=8": {
+      "model": "esoterra_core:block/rough_iron"
+    }
+  }
+}

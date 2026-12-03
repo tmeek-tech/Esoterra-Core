@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "esoterra_core:block/rusted_iron_large_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "esoterra_core:block/rusted_iron_large_cogwheel"
+    },
+    "axis=z": {
+      "model": "esoterra_core:block/rusted_iron_large_cogwheel",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/bracket/cog/ground",
+  "textures": {
+    "bracket": "esoterra_core:block/spruce_bracket",
+    "plate": "esoterra_core:block/spruce_bracket_plate",
+    "particle": "esoterra_core:block/spruce_bracket_plate"
+  }
+}

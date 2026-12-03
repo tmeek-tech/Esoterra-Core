@@ -41,10 +41,10 @@ public abstract class CapManipulationBehaviourBaseMixin {
 
 	/** The outlet it last listened to, so it listens once, though it looks again every few seconds. */
 	@Unique
-	private LazyOptional<?> mcremix$heard;
+	private LazyOptional<?> esoterra_core$heard;
 
 	@Inject(method = "findNewCapability", at = @At("RETURN"))
-	private void mcremix$vatOutlet(CallbackInfo ci) {
+	private void esoterra_core$vatOutlet(CallbackInfo ci) {
 		BlockEntityBehaviour self = (BlockEntityBehaviour) (Object) this;
 		if (targetCapability.isPresent() || !(self.blockEntity instanceof FunnelBlockEntity)
 			|| capability() != ForgeCapabilities.ITEM_HANDLER)
@@ -59,8 +59,8 @@ public abstract class CapManipulationBehaviourBaseMixin {
 		if (!outlet.isPresent())
 			return;
 		targetCapability = outlet;
-		if (outlet != mcremix$heard)
+		if (outlet != esoterra_core$heard)
 			outlet.addListener(this::onHandlerInvalidated);
-		mcremix$heard = outlet;
+		esoterra_core$heard = outlet;
 	}
 }

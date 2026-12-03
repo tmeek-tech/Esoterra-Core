@@ -33,7 +33,7 @@ public class LiquefyingCategory extends AbstractRecipeCategory<Liquefying.Liquef
 	private static final int IN_X = 7, OUT_X = 61, SLOT_Y = 17, VALVE_X = 22, VALVE_Y = -3, TEXT_X = 90, TEXT_Y = 12;
 
 	public LiquefyingCategory(IGuiHelper gui) {
-		super(TYPE, Component.translatable("mcremix.jei.liquefying"),
+		super(TYPE, Component.translatable("esoterra_core.jei.liquefying"),
 			gui.createDrawableItemStack(new ItemStack(ModAir.EXPANSION_VALVE.get())), Page.WIDTH, 48);
 	}
 
@@ -50,7 +50,7 @@ public class LiquefyingCategory extends AbstractRecipeCategory<Liquefying.Liquef
 					.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1))
 				.addFluidStack(recipe.chill().fluid(), through / Liquefying.LIQUID_SHARE)
 				.addRichTooltipCallback((view, tooltip) -> tooltip.add(
-					Component.translatable("mcremix.jei.liquefying.chill").withStyle(ChatFormatting.GRAY)));
+					Component.translatable("esoterra_core.jei.liquefying.chill").withStyle(ChatFormatting.GRAY)));
 		Page.fluid(builder.addSlot(RecipeIngredientRole.OUTPUT, OUT_X, SLOT_Y + 10)
 				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1))
 			.addFluidStack(recipe.liquid().fluid(), through / Liquefying.LIQUID_SHARE);
@@ -58,7 +58,7 @@ public class LiquefyingCategory extends AbstractRecipeCategory<Liquefying.Liquef
 				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1))
 			.addFluidStack(recipe.gas().fluid(), through - through / Liquefying.LIQUID_SHARE)
 			.addRichTooltipCallback((view, tooltip) -> tooltip.add(
-				Component.translatable("mcremix.jei.liquefying.round").withStyle(ChatFormatting.GRAY)));
+				Component.translatable("esoterra_core.jei.liquefying.round").withStyle(ChatFormatting.GRAY)));
 	}
 
 	@Override
@@ -70,7 +70,7 @@ public class LiquefyingCategory extends AbstractRecipeCategory<Liquefying.Liquef
 			.setValue(ExpansionValveBlock.FROSTED, true), Scene.MACHINE);
 		scene.close();
 		Font font = Minecraft.getInstance().font;
-		graphics.drawWordWrap(font, Component.translatable("mcremix.jei.liquefying.share", ExpansionValveBlockEntity.RATE),
+		graphics.drawWordWrap(font, Component.translatable("esoterra_core.jei.liquefying.share", ExpansionValveBlockEntity.RATE),
 			TEXT_X, TEXT_Y, 173 - TEXT_X, JeiText.GREY);
 	}
 }

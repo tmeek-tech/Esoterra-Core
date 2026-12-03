@@ -412,8 +412,8 @@ public class CrudeOilTests {
 		h.onEachTick(() -> {
 			if (!clouds(h, SourGasCloud.class, fullBase.east(), 2).isEmpty())
 				escaped[0] = true;
-			if (full.gasVented() > 0 && ColumnTests.goggles(full).contains("[mcremix.goggles.steel_condenser.gas_venting]")
-				&& !ColumnTests.goggles(full).contains("[mcremix.goggles.steel_condenser.venting]"))
+			if (full.gasVented() > 0 && ColumnTests.goggles(full).contains("[esoterra_core.goggles.steel_condenser.gas_venting]")
+				&& !ColumnTests.goggles(full).contains("[esoterra_core.goggles.steel_condenser.venting]"))
 				said[0] = true;
 		});
 		h.succeedWhen(() -> {
@@ -487,7 +487,7 @@ public class CrudeOilTests {
 			h.assertTrue(holds(drawn, Chemical.BUTADIENE, 50), "a pipe should draw the butadiene off, drew " + of(drawn));
 			h.assertTrue(dry.job() == SteelFurnaceBlockEntity.Job.WAITING && dry.feed().getAmount() == 500,
 				"without steam it should wait: " + dry.job());
-			h.assertTrue(SteelFurnaceTests.goggles(dry).contains("[mcremix.goggles.steel_furnace.waiting_for]"),
+			h.assertTrue(SteelFurnaceTests.goggles(dry).contains("[esoterra_core.goggles.steel_furnace.waiting_for]"),
 				"its goggles should say what it waits for: " + SteelFurnaceTests.goggles(dry));
 		});
 	}
@@ -676,7 +676,7 @@ public class CrudeOilTests {
 					&& engine.calculateAddedStressCapacity() == DieselEngineBlockEntity.SU_PER_RPM,
 					"it should run at 32 RPM with 512 su a RPM, runs at " + engine.getSpeed() + " with "
 						+ engine.calculateAddedStressCapacity());
-				h.assertTrue(goggles(engine).contains("[mcremix.goggles.diesel_engine.running]"),
+				h.assertTrue(goggles(engine).contains("[esoterra_core.goggles.diesel_engine.running]"),
 					"its goggles should say it runs: " + goggles(engine));
 			})
 			.thenWaitUntil(() -> h.assertTrue(!engine.running(), "waiting for it to run dry"))
@@ -685,7 +685,7 @@ public class CrudeOilTests {
 				long ran = stopped[0] - started[0];
 				h.assertTrue(engine.stall() == DieselEngineBlockEntity.Stall.DRY && ran >= 95 && ran <= 105,
 					"100 mB should run it about 100 ticks, then stall it dry: ran " + ran + ", " + engine.stall());
-				h.assertTrue(goggles(engine).contains("[mcremix.goggles.diesel_engine.stalled_dry]"),
+				h.assertTrue(goggles(engine).contains("[esoterra_core.goggles.diesel_engine.stalled_dry]"),
 					"its goggles should say it ran dry: " + goggles(engine));
 			})
 			.thenIdle(60)
@@ -710,12 +710,12 @@ public class CrudeOilTests {
 			h.assertTrue(kerosene.running() && Math.abs(kerosene.calculateAddedStressCapacity()
 				- DieselEngineBlockEntity.SU_PER_RPM * 0.75f) < 1e-3, "on hot kerosene it should run at 3/4 power, "
 					+ kerosene.calculateAddedStressCapacity() + " su a RPM");
-			h.assertTrue(goggles(kerosene).contains("[mcremix.goggles.diesel_engine.running_weaker]"),
+			h.assertTrue(goggles(kerosene).contains("[esoterra_core.goggles.diesel_engine.running_weaker]"),
 				"its goggles should say it runs weaker: " + goggles(kerosene));
 			h.assertTrue(!slow.running() && slow.cranked() == 0, "4 RPM is too slow a crank");
-			h.assertTrue(goggles(slow).contains("[mcremix.goggles.diesel_engine.crank]"),
+			h.assertTrue(goggles(slow).contains("[esoterra_core.goggles.diesel_engine.crank]"),
 				"its goggles should say to crank it: " + goggles(slow));
-			h.assertTrue(!empty.running() && goggles(empty).contains("[mcremix.goggles.diesel_engine.no_fuel]"),
+			h.assertTrue(!empty.running() && goggles(empty).contains("[esoterra_core.goggles.diesel_engine.no_fuel]"),
 				"with no fuel it should not catch, and say so: " + goggles(empty));
 			// run dry and refilled with diesel in the same tick, it never stopped: it takes the diesel's power
 			kerosene.tank().setFluid(Chemical.DIESEL.stack(100));
@@ -745,7 +745,7 @@ public class CrudeOilTests {
 			.thenExecute(() -> loaded[0] = true)
 			.thenWaitUntil(() -> h.assertTrue(!engine.running(), "waiting for it to stall"))
 			.thenExecute(() -> h.assertTrue(engine.stall() == DieselEngineBlockEntity.Stall.OVERLOADED
-				&& goggles(engine).contains("[mcremix.goggles.diesel_engine.stalled_overloaded]"),
+				&& goggles(engine).contains("[esoterra_core.goggles.diesel_engine.stalled_overloaded]"),
 				"it should stall overloaded: " + engine.stall() + ", " + goggles(engine)))
 			.thenIdle(60)
 			.thenExecute(() -> {

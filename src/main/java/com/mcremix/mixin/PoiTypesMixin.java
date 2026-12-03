@@ -28,20 +28,20 @@ import net.minecraftforge.registries.ForgeRegistries;
 @Mixin(PoiTypes.class)
 public abstract class PoiTypesMixin {
 	@Inject(method = "forState", at = @At("HEAD"), cancellable = true)
-	private static void mcremix$newBedsAreHomes(BlockState state, CallbackInfoReturnable<Optional<Holder<PoiType>>> cir) {
-		if (mcremix$isNewBedHead(state))
+	private static void esoterra_core$newBedsAreHomes(BlockState state, CallbackInfoReturnable<Optional<Holder<PoiType>>> cir) {
+		if (esoterra_core$isNewBedHead(state))
 			cir.setReturnValue(ForgeRegistries.POI_TYPES.getHolder(PoiTypes.HOME));
 		else if (state.getBlock() instanceof WoodBarrelBlock)
 			cir.setReturnValue(ForgeRegistries.POI_TYPES.getHolder(PoiTypes.FISHERMAN));
 	}
 
 	@Inject(method = "hasPoi", at = @At("HEAD"), cancellable = true)
-	private static void mcremix$newBedsHavePoi(BlockState state, CallbackInfoReturnable<Boolean> cir) {
-		if (mcremix$isNewBedHead(state) || state.getBlock() instanceof WoodBarrelBlock)
+	private static void esoterra_core$newBedsHavePoi(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+		if (esoterra_core$isNewBedHead(state) || state.getBlock() instanceof WoodBarrelBlock)
 			cir.setReturnValue(true);
 	}
 
-	private static boolean mcremix$isNewBedHead(BlockState state) {
+	private static boolean esoterra_core$isNewBedHead(BlockState state) {
 		return state.getBlock() instanceof BedBlock bed && NewColour.isNew(bed.getColor())
 			&& state.getValue(BedBlock.PART) == BedPart.HEAD;
 	}

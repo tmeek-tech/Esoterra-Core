@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "esoterra_core:red_mud_brick"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:red_mud_bricks"
+  }
+}

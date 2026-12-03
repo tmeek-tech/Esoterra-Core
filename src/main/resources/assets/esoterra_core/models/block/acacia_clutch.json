@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/gearshift/block",
+  "textures": {
+    "0": "esoterra_core:block/acacia_clutch_off",
+    "1": "esoterra_core:block/acacia_gearbox",
+    "2": "esoterra_core:block/acacia_frame",
+    "particle": "esoterra_core:block/acacia_clutch_off"
+  }
+}

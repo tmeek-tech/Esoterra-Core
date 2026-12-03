@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#esoterra_core:friction_points",
+      "required": false
+    }
+  ]
+}

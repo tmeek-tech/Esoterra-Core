@@ -1,7 +1,0 @@
-{
-  "parent": "mcremix:block/still_head",
-  "textures": {
-    "glass": "mcremix:block/lab_glass_cracked",
-    "particle": "mcremix:block/lab_glass_cracked"
-  }
-}

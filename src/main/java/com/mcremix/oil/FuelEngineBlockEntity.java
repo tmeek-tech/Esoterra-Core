@@ -90,7 +90,7 @@ public abstract class FuelEngineBlockEntity extends GeneratingKineticBlockEntity
 	/** Its capacity a RPM at its full power. */
 	public abstract float suPerRpm();
 
-	/** Its block's id, which its goggle lines are under: mcremix.goggles.{name}.*. */
+	/** Its block's id, which its goggle lines are under: esoterra_core.goggles.{name}.*. */
 	protected abstract String name();
 
 	/** A server tick while it isn't running: whatever gets it started. */
@@ -248,7 +248,7 @@ public abstract class FuelEngineBlockEntity extends GeneratingKineticBlockEntity
 	// ---------------------------------------------------------------- goggles
 
 	protected MutableComponent lang(String key, Object... args) {
-		return Component.translatable("mcremix.goggles." + name() + "." + key, args);
+		return Component.translatable("esoterra_core.goggles." + name() + "." + key, args);
 	}
 
 	protected static void line(List<Component> tooltip, MutableComponent text) {

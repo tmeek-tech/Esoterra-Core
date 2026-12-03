@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "esoterra_core:block/ore/limestone_coal_ore_2_side",
+    "end": "esoterra_core:block/ore/limestone_coal_ore_2_end"
+  }
+}

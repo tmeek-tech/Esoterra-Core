@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:light_oil",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:mixed_acid",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:nitrobenzene",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "processingTime": 100
+}
