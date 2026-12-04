@@ -348,6 +348,42 @@ def material_texture(stage, mask_name, seed):
     return rust_patches(img, look, seed, inside)
 
 
+# Iron, Steel, Aluminium and Titanium Casing are drawn by gen_casings (Taran, 2026-12-04: "Can you draw better textures
+# for casing blocks? Give three options for each."), each metal in the one of its three designs Taran picked, and every
+# look of the metal (iron's and steel's rust, titanium's temper colours) in the same design. What is built on a casing's
+# face follows it: gearboxes, clutches, gearshifts, chain drives, encased parts' slotted sides, Pressurizers, and the
+# tiers' machines, whose colours casing_shades reads from it. CASING_DESIGNS in the environment (iron=log,steel=...)
+# draws other designs, for comparing them.
+CASING_DESIGNS = {'iron': 'panelled', 'steel': 'riveted', 'aluminium': 'polished', 'titanium': 'bevel'}
+CASING_DESIGNS.update(dict(kv.split('=') for kv in os.environ.get('CASING_DESIGNS', '').split(',') if kv))
+
+
+def casing_design(stage):
+    """The gen_casings design a look's casing is drawn in, or None for one drawn by casing_texture itself (copper,
+    brass's polished one aside, and the woods)."""
+    import gen_casings
+    for metal, key in CASING_DESIGNS.items():
+        if stage in [stage_prefix(metal, s) + metal for s in STAGES]:
+            return gen_casings.design(metal, key)
+    return None
+
+
+def drawn_casing(stage, seed, hole, edges, notches, rust):
+    """A casing face drawn by gen_casings in this look's colours: rust laid on its metal in patches as on every
+    rusting part (rust_patches), a temper colour's next colour in soft patches as on a block of titanium
+    (tinted_titanium_block_texture), and the bushing a gearbox's shaft comes out of on top."""
+    design = casing_design(stage)
+    img, layout = design.face(PALETTES[stage], edges, notches or ())
+    speck = PALETTES[stage][3]
+    if speck and stage in TINTED:
+        soft_patches(img, speck, seed * 31 + 7, 0.2, 0.4, 0.2)
+    if rust:
+        rust_patches(img, stage, seed, lambda x, y: design.metal(layout, x, y))
+    if hole:
+        bushing(img, stage)
+    return img
+
+
 def casing_texture(stage, seed, hole=False, edges='tblr', notches=None, rust=True):
     """Gearbox casing: a bevelled frame of the material around a sunken panel. Metal frames are riveted at the
     corners around a darker plate; wood is a dark board frame around upright planks. The side texture (hole=True)
@@ -356,7 +392,9 @@ def casing_texture(stage, seed, hole=False, edges='tblr', notches=None, rust=Tru
     connected texture, names the inner corners ('tl', 'tr', 'bl', 'br') that get a corner of frame where the panel runs
     on past both sides but not across the diagonal; a connected texture also only rivets corners that have frame.
     Iron and steel rust in patches over frame and panel (rust_patches) unless rust is off, and the bushing goes on
-    over them."""
+    over them. Iron, steel, aluminium and titanium are drawn by gen_casings instead (drawn_casing)."""
+    if casing_design(stage):
+        return drawn_casing(stage, seed, hole, edges, notches, rust)
     base, dark, light, speck = PALETTES[stage]
     rnd = random.Random(seed)
     wood = stage in WOODS
