@@ -498,6 +498,92 @@ public class OreTests {
 	}
 
 	/**
+	 * Cassiterite in the Upper Caves (0.97.0; Taran, 2026-12-04: "Can you make cassiterite generate in the Upper Caves
+	 * with Depths installed?"): a world that goes below the old floor, as Esoterra: Depths' does, gets lodes of its own
+	 * through the caves above it, under every biome, so it holds well over twice the tin lodes a world without the deep
+	 * layers has up there, which keeps its own as they were. They are no bigger than those, stop a block under the
+	 * ground and hold cassiterite in the caves' rows, and the Blue Reaches stay richer (deeper is richer). The tin lodes,
+	 * the Blue Reaches' lodes and stream tin are all still drawn with the deep layers.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
+	public static void upperCavesHoldTinLodesWithDepths(GameTestHelper h) {
+		int floor = Formation.UpperCaves.FLOOR, bottom = Formation.Galleries.BOTTOM, top = 319;
+		h.assertTrue(floor == -64, "the Upper Caves should go down to the old floor, y -64, go to " + floor);
+		Level level = h.getLevel();
+		int minY = level.getMinBuildHeight(), maxY = level.getMaxBuildHeight() - 1;
+		Formation upper = Formation.TIN_LODES_UPPER;
+		Spec s = upper.spec;
+		h.assertFalse(OreBodies.drawnIn(s, minY, maxY),
+			"the Upper Caves' own tin lodes should be left out of a world as shallow as vanilla's");
+		h.assertTrue(OreBodies.drawnIn(s, bottom, top),
+			"the Upper Caves' own tin lodes should be drawn in a world with Esoterra: Depths' layers");
+		for (Formation kept : List.of(Formation.TIN_LODES, Formation.STREAM_TIN)) {
+			h.assertTrue(OreBodies.drawnIn(kept.spec, minY, maxY), kept + " should still be drawn without the deep layers");
+			h.assertTrue(OreBodies.drawnIn(kept.spec, bottom, top), kept + " should still be drawn with the deep layers");
+		}
+		h.assertTrue(OreBodies.drawnIn(Formation.TIN_LODES_DEEP.spec, bottom, top),
+			"the Blue Reaches' tin lodes should still be drawn with the deep layers");
+		h.assertTrue(s.mineral == Mineral.CASSITERITE && s.mode == Mode.HEIGHT && s.below == 1 && s.vMin >= floor
+			&& s.vMax <= 64 && s.chanceOut > 0, "the Upper Caves' tin lodes should be cassiterite centred in the caves "
+			+ "over the old floor under every biome, stopping a block under the ground, are centred at y " + s.vMin
+			+ " to " + s.vMax + ", " + s.chanceOut + " of the cells outside the tin biomes");
+		Spec lodes = Formation.TIN_LODES.spec, deep = Formation.TIN_LODES_DEEP.spec;
+		h.assertTrue(s.aMax <= lodes.aMax && s.bMax <= lodes.bMax && s.cMax <= lodes.cMax && s.aMax < deep.aMax
+			&& s.cMax < deep.cMax, "the Upper Caves' tin lodes should be no bigger than the tin lodes, and smaller than "
+			+ "the Blue Reaches'");
+
+		// lodes in a square 4,320 blocks across, under the tin biomes and outside them
+		long seed = 0x5EED0F0AEL;
+		int across = 4320;
+		for (boolean tinBiome : List.of(true, false)) {
+			Body.Climate climate = (x, z) -> tinBiome;
+			double before = perSquareKm(Formation.TIN_LODES, seed, across, climate);
+			double added = perSquareKm(upper, seed, across, climate);
+			double reaches = perSquareKm(Formation.TIN_LODES_DEEP, seed, across, climate);
+			String where = tinBiome ? "under the tin biomes" : "elsewhere";
+			h.assertTrue(before > 0 && before + added >= 2.5 * before, "with Depths the Upper Caves should have well over "
+				+ "twice the tin lodes " + where + ", have " + (before + added) + " a square km to " + before);
+			h.assertTrue(reaches > before + added, "the Blue Reaches should have more tin lodes than the Upper Caves "
+				+ where + ", have " + reaches + " a square km to " + (before + added));
+		}
+
+		// a few of the lodes hold cassiterite in the caves' rows, none of it in the ground's top block
+		int ground = 72, bodies = 0, ores = 0;
+		for (int i = 0; i < 16 && bodies < 4; i++) {
+			Body body = Body.plan(upper, seed, i, 0, 5, (x, z) -> false);
+			if (body == null)
+				continue;
+			bodies++;
+			int highest = OreBodies.highest(body, ground);
+			h.assertTrue(highest <= ground - 1, upper + "'s lode in cell " + i + " should stop under the ground, "
+				+ "reaches y " + highest);
+			int step = Math.max(1, (body.maxX - body.minX) / 24);
+			for (int x = body.minX; x <= body.maxX; x += step)
+				for (int z = body.minZ; z <= body.maxZ; z += step)
+					for (int y = Math.max(body.minV, floor); y <= highest; y++)
+						if (body.at(x, y, z, y, Body.NO_DEPTH) == Body.MAIN)
+							ores++;
+		}
+		h.assertTrue(bodies == 4 && ores > 0, "the Upper Caves' tin lodes should hold cassiterite over the old floor, "
+			+ bodies + " lodes held " + ores);
+		h.succeed();
+	}
+
+	/** How many bodies of a formation are centred in a square {@code across} blocks wide, a square kilometre. */
+	private static double perSquareKm(Formation formation, long seed, int across, Body.Climate climate) {
+		Spec s = formation.spec;
+		int cells = Math.floorDiv(across - 1, s.cell), bodies = 0;
+		for (int i = 0; i <= cells; i++)
+			for (int k = 0; k <= cells; k++)
+				for (int j = 0; j < s.stack; j++) {
+					Body body = Body.plan(formation, seed, i, j, k, climate);
+					if (body != null && body.cx < across && body.cz < across)
+						bodies++;
+				}
+		return bodies * 1e6 / ((double) across * across);
+	}
+
+	/**
 	 * Drawing a chunk far from the tests turns only rock into ore: a magnetite lens planned there takes its stone, the
 	 * glass through it stays glass, and a vanilla copper ore in granite becomes chalcopyrite in granite.
 	 */

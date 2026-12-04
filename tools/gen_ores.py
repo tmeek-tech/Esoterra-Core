@@ -1455,8 +1455,8 @@ SUMMARIES = {
                  '_deepslate_ without them). Crushed, it is _black sand_.'),
     'pyrite': ('_Fool\'s gold_, scattered through the rock. _Roasted Hot_ it turns to _hematite_, giving off '
                '_sulfur dioxide_.'),
-    'cassiterite': ("Tin's ore, dark and heavy: in steep lodes round _granite_, and as pebbles in the sand and gravel "
-                    'under some _rivers_. _Melt_ it _Hot_ in a crucible and cast the tin.'),
+    'cassiterite': ("Tin's ore, dark and heavy: in steep lodes through the _Upper Caves_, most round _granite_, and as "
+                    'pebbles in the sand and gravel under some _rivers_. _Melt_ it _Hot_ in a crucible and cast the tin.'),
     'galena': ("Lead's ore, in grey cubes: in pods with _zinc_ through _limestone_, and in veins. _Roast_ it _Hot_ into "
                '_litharge_, giving off _sulfur dioxide_.'),
     'litharge': 'Roasted galena. _Melted Hot_ in a crucible, it gives up its oxygen and leaves _lead_.',

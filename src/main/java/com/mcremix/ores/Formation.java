@@ -170,7 +170,20 @@ enum Formation {
 		.chance(0.6).y(-470, -300).stack(3).size(14, 24, 0, 0, 0, 0).pods(4, 6, 5, 10).fill(0.6)),
 	/** Galena in steep thin veins of its own, through stone and granite, stopping a block under the ground. */
 	GALENA_VEINS(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.GALENA).cell(208).chance(0.45).y(-56, 40).below(1)
-		.size(14, 26, 10, 20, 0.8, 1.5).dip(60, 90).fill(0.7));
+		.size(14, 26, 10, 20, 0.8, 1.5).dip(60, 90).fill(0.7)),
+
+	// ------------------------------------------------------------------------------ Upper Caves tin (0.97.0)
+	/**
+	 * The Upper Caves' tin lodes (Taran, 2026-12-04: "Can you make cassiterite generate in the Upper Caves with Depths
+	 * installed?"): in a world that goes below the old floor, as Esoterra: Depths' does, more steep lodes of cassiterite
+	 * through the caves above it, under every biome and most under the hills, mountains, taiga and birch forest that
+	 * hold {@link #TIN_LODES}, which stay as they are. They are as big as those (the Blue Reaches' are bigger, deeper
+	 * being richer) and stop a block under the ground (no hints). A world without the deep layers keeps only
+	 * {@link #TIN_LODES} up here.
+	 */
+	TIN_LODES_UPPER(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.CASSITERITE).cell(144).biomes("tin", 0.75, 0.5)
+		.y(-48, 40).onlyWhereBottomBelow(UpperCaves.FLOOR).below(1).size(14, 26, 12, 22, 0.8, 1.6).dip(65, 90)
+		.fill(0.7));
 
 	/**
 	 * The order bodies are drawn in: the kimberlite pipes first, then the marble lenses, then the rest. A body only
@@ -221,6 +234,16 @@ enum Formation {
 	enum Mode { HEIGHT, DEPTH }
 
 	/**
+	 * Esoterra: Depths' Upper Caves, the pack's own caves: they go down to the old floor, y -64, where vanilla's world
+	 * ends. A world that goes deeper has Depths' layers under them.
+	 */
+	static final class UpperCaves {
+		static final int FLOOR = -64;
+
+		private UpperCaves() {}
+	}
+
+	/**
 	 * Exploration Remix's Basalt Galleries, its bottom layer, by its default bounds: 144 rows from y -641 down to the
 	 * bedrock at -784.
 	 */
@@ -266,6 +289,8 @@ enum Formation {
 		int ceiling = Integer.MAX_VALUE;
 		/** The formation is drawn only in a world whose bottom is above this height. */
 		int bottomAbove = Integer.MIN_VALUE;
+		/** The formation is drawn only in a world whose bottom is below this height. */
+		int bottomBelow = Integer.MAX_VALUE;
 		/** A pipe's width at its root, as a share of its width at its top. */
 		double taper = 1;
 		double aMin, aMax, bMin, bMax, cMin, cMax;
@@ -318,6 +343,15 @@ enum Formation {
 		 */
 		Spec onlyWhereBottomAbove(int y) {
 			bottomAbove = y;
+			return this;
+		}
+
+		/**
+		 * Drawn only in a world whose bottom is below this height: one that goes deeper than vanilla's, as Esoterra:
+		 * Depths' does, whose caves the formation is for.
+		 */
+		Spec onlyWhereBottomBelow(int y) {
+			bottomBelow = y;
 			return this;
 		}
 
