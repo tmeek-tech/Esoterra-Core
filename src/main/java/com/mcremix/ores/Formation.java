@@ -15,7 +15,8 @@ import net.minecraft.world.level.biome.Biome;
  * {@code c} across. Where a formation needs a biome, it is the biome on the ground over the body's centre
  * ({@link SurfaceClimate}), from a biome tag {@code esoterra_core:ore_bodies/<formation>} that packs can change. The deep
  * formations sit at the depths of Exploration Remix's layers (its default bounds) and are left out of worlds that do not
- * go that deep; they find their rocks the same way as the rest, by what each block is.
+ * go that deep; they find their rocks the same way as the rest, by what each block is. The Blue Reaches, the first of
+ * those layers, hold no copper or tin ore ({@link BlueReaches}).
  */
 enum Formation {
 	// ------------------------------------------------------------------------------------------------- iron
@@ -39,6 +40,7 @@ enum Formation {
 		.depth(1, 3).size(8, 16, 1, 1.5, 6, 12).fill(0.5)),
 
 	// ----------------------------------------------------------------------------------------------- copper
+	// (the Blue Reaches' porphyry stocks, centred y -250 to -110, were taken out in 0.100.0: see BlueReaches)
 	/**
 	 * Porphyry copper: a tall stock of chalcopyrite in a web of veinlets, ringed by pyrite, its top (within about 18
 	 * blocks of the ground) weathered to green malachite and its last few blocks leached bare. Under hills and mountains
@@ -46,9 +48,6 @@ enum Formation {
 	 */
 	PORPHYRY(new Spec(Shape.STOCK, Pattern.STOCKWORK, Mineral.CHALCOPYRITE).halo(Mineral.PYRITE).cap(Mineral.MALACHITE, 18)
 		.cell(256).biomes("porphyry", 0.75, 0.3).y(-16, 56).size(12, 20, 20, 32, 12, 20)),
-	/** The Blue Reaches' porphyry stocks, big and deep under everything. */
-	PORPHYRY_DEEP(new Spec(Shape.STOCK, Pattern.STOCKWORK, Mineral.CHALCOPYRITE).halo(Mineral.PYRITE).cell(224)
-		.chance(0.6).y(-250, -110).stack(2).size(16, 26, 26, 40, 16, 26)),
 	/** Copper oxide: pods of malachite near the ground of deserts, badlands and savannas. */
 	COPPER_OXIDE(new Spec(Shape.LENS, Pattern.SPECKS, Mineral.MALACHITE).cell(160).biomes("copper_oxide", 0.55, 0)
 		.depth(5, 22).size(10, 18, 3, 6, 8, 14).fill(0.5)),
@@ -141,16 +140,14 @@ enum Formation {
 
 	// ------------------------------------------------------------------------------------ tin and lead (0.45.0)
 	// (new formations go at the end: a formation's place in this list seeds its bodies, so one put in between would
-	// move every body after it in worlds already made)
+	// move every body after it in worlds already made; taking one out, as 0.100.0 took out the Blue Reaches' porphyry
+	// stocks and tin lodes, moves them too)
 	/**
 	 * Tin lodes: steep veins of cassiterite in and round granite, under hills, mountains and the cold uplands most. They
 	 * stop a block under the ground, as nothing shows from above (Taran's card: no hints).
 	 */
 	TIN_LODES(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.CASSITERITE).cell(208).biomes("tin", 0.65, 0.25).y(-48, 48)
 		.below(1).size(14, 26, 12, 22, 0.8, 1.6).dip(65, 90).fill(0.7)),
-	/** The Blue Reaches' tin lodes, longer and richer, through its deepslate, tuff and asurine. */
-	TIN_LODES_DEEP(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.CASSITERITE).cell(160).chance(0.7).y(-264, -96)
-		.stack(3).size(20, 34, 14, 26, 1, 2).dip(60, 90).fill(0.75)),
 	/**
 	 * Stream tin: cassiterite pebbles worn out of the lodes and left in the sand and gravel a block or two under some
 	 * rivers, the first tin. A river is too narrow for a body's centre to be likely in one, so a body is planned anywhere
@@ -177,9 +174,9 @@ enum Formation {
 	 * The Upper Caves' tin lodes (Taran, 2026-12-04: "Can you make cassiterite generate in the Upper Caves with Depths
 	 * installed?"): in a world that goes below the old floor, as Esoterra: Depths' does, more steep lodes of cassiterite
 	 * through the caves above it, under every biome and most under the hills, mountains, taiga and birch forest that
-	 * hold {@link #TIN_LODES}, which stay as they are. They are as big as those (the Blue Reaches' are bigger, deeper
-	 * being richer) and stop a block under the ground (no hints). A world without the deep layers keeps only
-	 * {@link #TIN_LODES} up here.
+	 * hold {@link #TIN_LODES}, which stay as they are. They are as big as those and stop a block under the ground (no
+	 * hints). A world without the deep layers keeps only {@link #TIN_LODES} up here. Since 0.100.0 these, with the tin
+	 * lodes and stream tin, are all the tin there is: the Blue Reaches' bigger lodes are gone ({@link BlueReaches}).
 	 */
 	TIN_LODES_UPPER(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.CASSITERITE).cell(144).biomes("tin", 0.75, 0.5)
 		.y(-48, 40).onlyWhereBottomBelow(UpperCaves.FLOOR).below(1).size(14, 26, 12, 22, 0.8, 1.6).dip(65, 90)
@@ -241,6 +238,19 @@ enum Formation {
 		static final int FLOOR = -64;
 
 		private UpperCaves() {}
+	}
+
+	/**
+	 * Esoterra: Depths' Blue Reaches, its first layer under the Upper Caves and the band below them, by its default
+	 * bounds: y -81 down to -272. Since 0.100.0 (Taran, 2026-12-04: "Can you take chalcopyrite and cassiterite out of
+	 * the blue reaches?") no copper or tin ore lies in them: their porphyry stocks (chalcopyrite ringed by pyrite,
+	 * centred y -250 to -110) and their tin lodes (centred y -264 to -96) are gone, and no other body of chalcopyrite,
+	 * malachite, native copper or cassiterite reaches their rows. Their magnetite, zinc and diamonds stay.
+	 */
+	static final class BlueReaches {
+		static final int TOP = -81, BOTTOM = -272;
+
+		private BlueReaches() {}
 	}
 
 	/**

@@ -31,7 +31,8 @@ ore comes in every rock it is found in, drawn on that rock, so a body running fr
 Create's stones changes with it, and each block shows one of four layouts, so a body's face does not repeat. Nothing
 on the surface gives a body away: find them in caves, or dig. Each mineral goes its own way to its metal: iron's
 fire into a bloom, the rest melt in the crucible and are cast, and sulfides roast first and give off sulfur dioxide. With Esoterra: Depths the deep
-layers hold the biggest bodies, and the caves above them, its Upper Caves, more tin lodes.
+layers hold the biggest bodies, but no copper or tin ore in the first of them, the Blue Reaches, and the caves above
+them, its Upper Caves, more tin lodes.
 
 **Tin, lead and bronze.** Cassiterite melts Hot in a crucible into tin; galena roasts Hot into litharge, giving off
 sulfur dioxide, and the litharge melts Hot into lead. Both come as ingots, nuggets and blocks, lead as pressed sheets too, and both melt
