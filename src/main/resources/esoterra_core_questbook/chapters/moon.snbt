@@ -17,8 +17,6 @@
 				"The liquefier takes the air column's oxygen as it takes air: squeezed, chilled and let through the Expansion Valve, a fifth of it comes out liquid. It cracks steel and iron, as liquid air does."
 				""
 				"A rocket is mostly fuel at lift-off, and most of its fuel is liquid oxygen, so give the plant a head start."
-				""
-				"Liquid oxygen is pale blue, and a magnet picks it up."
 			]
 			id: "34AEA39C3F5BFEAF"
 			rewards: [ ]
@@ -62,9 +60,7 @@
 				"695A658C30C5B030"
 			]
 			description: [
-				"Kerosene rides in titanium, liquid oxygen in aluminium, which the cold doesn't crack. The engine burns nearly two parts oxygen to one, so stack about two oxygen tanks to each kerosene tank: the wrong mix leaves fuel unburnt."
-				""
-				"The Saturn V's first stage burned the same pair."
+				"Kerosene rides in titanium, liquid oxygen in aluminium, which the cold doesn't crack: the same pair the Saturn V's first stage burned. The engine burns nearly two parts oxygen to one, so stack about two oxygen tanks to each kerosene tank: the wrong mix leaves fuel unburnt."
 			]
 			id: "0142328604892101"
 			rewards: [ ]
@@ -166,7 +162,7 @@
 				"2572C9F375A2AA39"
 			]
 			description: [
-				"Stack the engine, the tanks and the nose on the pad, fill it up, sit in and start the countdown. The rocket climbs until the sky goes black, crosses over and comes down on its engine, over the spot it left from."
+				"Stack the engine, the tanks and the nose on the pad, fuel it and start the countdown. The rocket climbs until the sky goes black, crosses over and comes down on its engine, over the spot it left from."
 				""
 				"Up there you fall six times slower and jump three times as high."
 				""
@@ -197,7 +193,7 @@
 			description: [
 				"The highlands are white anorthosite. The plains are basalt under darker dust, with ilmenite a few blocks down, where on Earth it lies deep. The oldest, deepest craters keep ice in their floors, the moon's only water."
 				""
-				"Apollo brought 382 kg of it home."
+				"All six Apollo landings brought home 382 kg of it: at 10 kg an item, 38 items of cargo."
 			]
 			id: "628BC5128776B07B"
 			rewards: [ ]
@@ -339,11 +335,9 @@
 				"628BC5128776B07B"
 			]
 			description: [
-				"Regolith fired &bBlazing&r in a Furnace gives off helium-3 with its glass, the dark regolith of the plains the most. Pump it off as you would the Furnace's other gases."
+				"Billions of years of solar wind have sown the moon's dust with helium-3, which Earth hardly has. Fire regolith &bBlazing&r in a Furnace and it comes off with the glass, the dark regolith of the plains giving the most. Pump it off as you would the Furnace's other gases."
 				""
 				"A Fusion Heater burns it under a boiler, as hot as two superheated Blaze Burners. A bucket lasts 17 minutes."
-				""
-				"The solar wind has been sowing the moon's dust with helium-3 for billions of years. Earth has hardly any."
 				""
 				"&7Ponder: the Fusion Heater.&r"
 			]

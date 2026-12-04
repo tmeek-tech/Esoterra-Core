@@ -17,7 +17,7 @@
 			description: [
 				"Coking coal gives off coal tar, and charring logs wood spirit, into a tank in the Furnace. Pump either off from any side, or bucket it out."
 				""
-				"Remember that black goo? Almost every chemical in this book starts with coal tar. Gas works used to throw it away, until chemists found dyes and medicines in it."
+				"Remember that black goo? Gas works threw it away until chemists found dyes and medicines in it, and almost every chemical in this book starts with it too."
 				""
 				"&7Ponder: coal tar.&r"
 			]
@@ -90,7 +90,7 @@
 			description: [
 				"A still is a round flask over heat, a still head, a coil condenser on its arm with water running through, and a cow receiver under the drip, with glass column pieces between flask and head when cuts boil close together."
 				""
-				"A bucket comes over cut by cut, lightest first, each into its own flask. The cow receiver is named for its udder."
+				"A bucket comes over cut by cut, lightest first, each into its own flask on the cow receiver, which is named for the udder it looks like."
 				""
 				"&7JEI: the Distilling tab. Ponder: the still head.&r"
 			]
@@ -148,9 +148,9 @@
 				"227161A851D43479"
 			]
 			description: [
-				"Wood spirit distils at &eWarm&r into acetone and methanol, leaving vinegar. The two boil only 9 °C apart, so a bare still is slow to split them. Column pieces fix that."
+				"Wood spirit distils at &eWarm&r into acetone and methanol, leaving vinegar, which strips copper's patina the way acid strips rust."
 				""
-				"Vinegar strips copper's patina, the way acid strips rust."
+				"Acetone and methanol boil only 9 °C apart, so a bare still is slow to split them. Column pieces fix that."
 			]
 			id: "0066D6427AE070DE"
 			rewards: [ ]
@@ -242,9 +242,9 @@
 				"3AC9A7994C4F9DC0"
 			]
 			description: [
-				"Limestone or chalk fired at &cSearing&r burns to quicklime. Wash it into slaked lime, then mix that with soda ash and water for caustic soda. Soda ash comes from kelp, fired to ash and washed."
+				"Limestone or chalk fired at &cSearing&r burns to quicklime. Wash it into slaked lime, then mix that with soda ash and water for caustic soda."
 				""
-				"In the 1700s, Scottish islanders burned kelp by the ton for soda ash, for glass and soap."
+				"Soda ash comes from kelp, fired to ash and washed, as it did for the Scottish islanders who burned kelp by the ton in the 1700s, for glass and soap."
 			]
 			id: "2F5032893F65C980"
 			rewards: [ ]
@@ -299,8 +299,6 @@
 			]
 			description: [
 				"Carbolic oil settles into naphthalene and strained oil. Shaken with caustic soda, the strained oil gives sodium phenolate, and carbon dioxide stirred into that in a vat gives phenol. The carbon dioxide comes off fermenting and burning lime, by pipe only."
-				""
-				"As carbolic acid, phenol was the first surgical antiseptic: Joseph Lister's, from 1865."
 			]
 			id: "4C4C483FDFE2E0E1"
 			rewards: [ ]
@@ -322,9 +320,9 @@
 				"5A80D4145EDA62A2"
 			]
 			description: [
-				"Press phenol and formaldehyde together in a heated basin and they set into Bakelite. It's an ingredient, never a material for parts. With steel, it unlocks Create: Power Grid."
+				"Press phenol and formaldehyde together in a heated basin and they set into Bakelite. It's an ingredient, never a material for parts."
 				""
-				"Leo Baekeland made it in 1907, and soon it was in everything from telephones to radios."
+				"With steel, it unlocks Create: Power Grid, and electrics are where it began: Leo Baekeland made it in 1907, and most of his early batches went into electrical insulators."
 			]
 			id: "29CC8F5AB0429C0C"
 			rewards: [ ]

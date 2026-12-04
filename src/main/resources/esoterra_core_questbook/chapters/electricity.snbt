@@ -146,8 +146,6 @@
 				""
 				"Like a real cell, it passes almost nothing below about 4 V and far too much well above, so step the voltage down or wire several in series. The anode burns away as it works."
 				""
-				"Michael Faraday named the anode and cathode, in 1834."
-				""
 				"&7Ponder: the Electrolyser. JEI: the Electrolysis tab.&r"
 			]
 			id: "6BD37C7E20889D52"
@@ -282,7 +280,7 @@
 				"417852A32B92B847"
 			]
 			description: [
-				"Lead plates pasted with litharge in sulfuric acid hold twice what Power Grid's Battery does, at any heat. It comes empty. Gaston Planté built the first in 1859, and cars still start on them."
+				"Lead plates pasted with litharge in sulfuric acid, the battery that still starts cars, hold twice what Power Grid's Battery does, at any heat. It comes empty."
 				""
 				"Charged past full, it gasses acid fog that stings and rusts whatever's near. A Threshold Switch on it can stop the generator through a clutch."
 				""
@@ -311,9 +309,7 @@
 				"5AF40633E36AE46C"
 			]
 			description: [
-				"Molten sodium in a beta-alumina tube, molten sulfur round it, sealed in steel. It holds four times what Power Grid's Battery does and comes full, but works only with &eWarm&r heat or hotter under every block of its bottom."
-				""
-				"Real ones run at about 300 °C, backing up power grids."
+				"Molten sodium in a beta-alumina tube, molten sulfur round it, sealed in steel. It holds four times what Power Grid's Battery does and comes full, but works only with &eWarm&r heat or hotter under every block of its bottom, like the real ones backing up power grids, which run at about 300 °C."
 				""
 				"&7Ponder: the Sodium-Sulfur Battery.&r"
 			]

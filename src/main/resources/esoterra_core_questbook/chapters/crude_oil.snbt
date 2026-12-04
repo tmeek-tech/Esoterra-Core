@@ -18,8 +18,6 @@
 				""
 				"Spilt crude creeps out slowly, clings like cobweb and burns."
 				""
-				"Edwin Drake's famous well of 1859 struck oil just 21 metres down."
-				""
 				"&7Ponder: crude oil.&r"
 			]
 			id: "19CD54A7B8257823"
@@ -87,9 +85,9 @@
 				"695A658C30C5B030"
 			]
 			description: [
-				"The diesel engine is one block built round a steel flywheel. Crank it briskly for two seconds and it catches, running on diesel or, weaker, kerosene. Run it dry or overload it and it stalls: back to the crank."
+				"The diesel engine is one block built round a steel flywheel. Crank it briskly for two seconds and it catches, no spark needed: like a real diesel, it squeezes its air hot enough to light the fuel."
 				""
-				"At the 1900 Paris World's Fair, a diesel ran on peanut oil."
+				"It runs on diesel or, weaker, kerosene. Run it dry or overload it and it stalls: back to the crank."
 				""
 				"&7JEI: the Diesel Engine tab. Ponder: the diesel engine.&r"
 			]
@@ -168,8 +166,6 @@
 			description: [
 				"A V6 with its pistons out in the open: twice the diesel's speed at half its strength. A redstone signal starts it and keeps it going, and if it stalls with the signal on, it tries again by itself."
 				""
-				"Lancia put the first V6 in a production car, the Aurelia, in 1950."
-				""
 				"&7JEI: the Gasoline Engine tab. Ponder: the gasoline engine.&r"
 			]
 			id: "572A092DC2C0A9B6"
@@ -193,7 +189,7 @@
 			description: [
 				"Heavy oil settles into paraffin wax and fuel oil. Wax waxes anything honeycomb does, so the bees can take a break, and it makes candles."
 				""
-				"Paraffin is Latin for 'little affinity': it hardly reacts with anything."
+				"It seals so well because it hardly reacts with anything: paraffin is Latin for 'little affinity'."
 			]
 			id: "1C5F8BD2CFAE28F0"
 			optional: true
@@ -238,9 +234,9 @@
 				"109BD4CCCD1F5D59"
 			]
 			description: [
-				"Sour gas is fuel gas carrying hydrogen sulfide, which poisons and flashes. Clean it and the sulfur comes out as a bonus: pipe the gas through a vat of red mud, then air the foul mud in an open basin. At scale, wash it with soda ash and burn the hydrogen sulfide over alumina in a Steel Furnace into molten sulfur."
+				"Sour gas is fuel gas carrying hydrogen sulfide, which poisons and flashes. Clean it and the sulfur comes out as a bonus: pipe the gas through a vat of red mud, then air the foul mud in an open basin. At scale, wash it with soda ash and burn the hydrogen sulfide over alumina in a Steel Furnace into molten sulfur: the Claus process, from 1883, still how refineries get theirs."
 				""
-				"That last trick is the Claus process, from 1883, still how refineries get their sulfur. Or dig for it: native sulfur crusts the rock round lava deep underground."
+				"Or dig for it: native sulfur crusts the rock round lava deep underground."
 				""
 				"&7Ponder: sulfur. JEI: the Airing tab.&r"
 			]

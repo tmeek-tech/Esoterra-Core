@@ -15,7 +15,7 @@
 				"35D075A91FFA3F0D"
 			]
 			description: [
-				"Make steel the way cementation furnaces did: iron packed in coke and sealed in, to soak up the carbon. Real ones baked their bars for a week or more."
+				"Sealed in a pack of coke, iron soaks up carbon, as the bars in old cementation furnaces did."
 			]
 			id: "7726CC1946BE6CBC"
 			rewards: [ ]
@@ -36,7 +36,7 @@
 				"7726CC1946BE6CBC"
 			]
 			description: [
-				"Fire a pack at &cSearing&r, from any heat source, and it comes out as Blister Steel. It's the slowest firing there is, so start it and go do something else."
+				"Fire a pack at &cSearing&r, from any heat source, and it comes out as Blister Steel. It's the slowest firing there is, so start it and go do something else: real cementation furnaces baked their bars for a week or more."
 				""
 				"Blister steel is brittle, its skin bubbled with blisters, and crafts into nothing."
 				""
@@ -64,7 +64,7 @@
 			description: [
 				"Only a Mechanical Press beats blister steel into steel ingots, and presses those into sheets."
 				""
-				"Much later, a crucible over &bBlazing&r heat alloys iron and coke straight into molten steel, four times as fast. Benjamin Huntsman, a clockmaker after better springs, made crucible steel in the 1740s."
+				"Much later, a crucible over &bBlazing&r heat alloys iron and coke straight into molten steel, four times as fast. That's crucible steel, which Benjamin Huntsman, a clockmaker after better springs, made in the 1740s."
 			]
 			id: "77A54992179DB0AA"
 			rewards: [ ]
@@ -138,9 +138,9 @@
 				"647A0E78EA4E034F"
 			]
 			description: [
-				"Pig iron runs from the taphole into whatever stands under the runner: Sand Molds, a crucible or a converter. It's iron full of carbon, brittle and good for nothing yet."
+				"Pig iron runs from the taphole into whatever stands under the runner: Sand Molds, a crucible or a converter. Its name comes from the old sand beds, where ingots branching off a runner looked like piglets feeding from a sow."
 				""
-				"It's named for the old sand beds, where ingots branching off a main runner looked like piglets feeding from a sow."
+				"It's iron full of carbon, brittle and good for nothing yet."
 			]
 			id: "3A428122E3316CCD"
 			rewards: [ ]
@@ -161,9 +161,7 @@
 				"647A0E78EA4E034F"
 			]
 			description: [
-				"A Hot Blast Stove burns the furnace's own top gas to heat its bricks, then blows air through them. Piped into the bosh, hot blast smelts twice as fast on the same coke. It's &cSearing&r, so steel pipes only."
-				""
-				"Real blast furnaces still stand beside stoves like these, patented by Edward Cowper in 1857."
+				"A Hot Blast Stove burns the furnace's own top gas to heat its bricks, then blows air through them, just like the Cowper stoves that have stood beside real blast furnaces since 1857. Piped into the bosh, hot blast smelts twice as fast on the same coke. It's &cSearing&r, so steel pipes only."
 				""
 				"&7Ponder: the hot blast stove.&r"
 			]
@@ -190,9 +188,7 @@
 				"3A428122E3316CCD"
 			]
 			description: [
-				"Fill a converter with molten pig iron and blow air through it. The carbon burns out, and that burning keeps the metal molten, so it needs no fire. Tip it to pour steel. Oxygen piped in blows five times as fast."
-				""
-				"Henry Bessemer patented it in 1856, and steel stopped being a luxury."
+				"Henry Bessemer's converter, patented in 1856, made steel cheap, and it needs no fire. Fill it with molten pig iron and blow air through it: the carbon burns out, and that burning keeps the metal molten. Tip it to pour steel, and pipe in oxygen to blow five times as fast."
 				""
 				"&7Ponder: the Bessemer converter.&r"
 			]

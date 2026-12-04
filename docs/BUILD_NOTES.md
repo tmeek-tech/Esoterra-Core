@@ -9854,3 +9854,53 @@ reached the title screen with the block atlas built and no missing model, textur
 
 **Known gaps** (not to fix unless asked): no world was joined in the client, and the jar was not run on a real Forge
 server. The README's links to the repo work once Taran renames it to Esoterra-Core.
+
+## 134. The quest book's real-world notes woven in, and obvious steps left out (0.96.0)
+
+Taran wrote on 2026-12-03 at 23:42 UTC: "Can you make all the fun facts in the quest book relevant and not thrown in
+awkwardly. Also take out instructions for things that are obvious." Built on main at 0.95.0 (8b399950), the shared
+source. Only `tools/gen_quests.py` and the book it writes change, with a line each in `docs/DESIGN.md` and
+`docs/FEATURES.md`.
+
+- **Woven in**: each real-world note now sits in the sentence about what it explains (a name, how a thing is made, or
+  why the game works that way) instead of trailing as a line of its own: bloomeries in the bloom, Darby's coke beside
+  the heat iron needs, zinc boiling before copper melts beside pouring brass, the Statue of Liberty beside how fast
+  copper weathers, the cementation furnaces' week beside the slowest firing, pig iron's piglets beside the runner and
+  Sand Molds, Cowper's stoves, Bessemer's converter needing no fire, the cow receiver's udder, the Hunter, Bayer, Claus
+  and Haber–Bosch processes, Ostwald's platinum, vanadium taking over from platinum, the Saturn V's kerosene and
+  oxygen, Buna, vulcanising, the diazo salts on ice, blue jeans' indigo and malachite green's missing malachite.
+- **Made to fit** where the old line didn't: Ötzi carried an antler tool to resharpen his flint (flint is brittle);
+  fanned charcoal melts copper, as a 3,500-year-old Egyptian tomb painting of smiths treading bellows to heat a
+  crucible shows; glycol coolant is what's in a car's radiator; Bakelite unlocks Power Grid, and most of Baekeland's
+  early batches went into electrical insulators; the lead-acid battery is the one that still starts cars; sodium-sulfur
+  batteries like the real ones backing up power grids; the aluminium electrolyser eats anodes as real smelters do; the
+  arc melts titanium sponge as real titanium works do; the diesel catches with no spark, squeezing its air hot enough
+  to light the fuel; argon ("lazy") keeps the air off the arc's melt; Linde's cold gas went round again as the
+  liquefier's does; paraffin's "little affinity" is why wax seals; aniline, first distilled out of indigo, now makes
+  it; Apollo's 382 kg of moon rock is 38 items of cargo at the rocket's 10 kg an item; and the solar wind is where the
+  regolith's helium-3 came from.
+- **Cut**, as explaining nothing in their quest: lead's symbol, Les Baux, Hall and Héroult's shared birth and death
+  years, Faraday naming the electrodes (William Whewell coined both words for him), Lister's antiseptic, the SR-71's
+  Soviet titanium, Czochralski's pen, Drake's shallow well, a diesel on peanut oil, the Aurelia's V6, liquid oxygen on a
+  magnet, the magnesium that replaced the Hunter process, maroon's chestnut, verdigris's Greece, sienna's city,
+  Planté's date and Wickham's seeds.
+- **Obvious steps** gone: clicking a task, digging for ore or bauxite, loading the arc by hand, placing four tiles,
+  sitting in the rocket, a car taking four wheels (the task asks for four), and setting the chassis down and climbing
+  in (the car's quest now lists its parts once).
+
+65 of 168 quests are reworded, from 8,236 words to 8,086. Keys, titles, subtitles, tasks, icons, places and
+dependencies are untouched (compared quest by quest), so every quest id is as it was. `gen_quests.py`'s docstring
+gains the rule. Each new tie was checked against a source: Ötzi's retoucher (Wierer et al., PLOS ONE 2018), the
+Rekhmire tomb's foot bellows and crucible, the Bessemer blow needing no fuel, Hall–Héroult cells kept molten by their
+current while their carbon anodes burn, titanium sponge melted in vacuum arc furnaces under vacuum or argon,
+Baekeland's shellac hunt and insulators, the Linde cycle's returned cold gas and diesel compression ignition. Each game
+claim was checked against the code: a bellows lifts a Furnace's Hot fire to Searing and a crucible on it takes that
+heat, the electrolyser's anode wears by the energy through it, argon is a shield gas over the arc's melt, and cargo
+weighs 10 kg an item.
+
+**Checked** on 2026-12-04: `./gradlew build`: `esoterra-core-1.20.1-0.96.0.jar`, 10,481,738 bytes, SHA-256
+`9ab6ce64…4e06a0f363`, in `builds` with its zip, carrying book 1d1ef4cdd0a53f31; GameTests 751 of 751 plain and 751
+of 751 with `-Pquests`, where FTB Quests loaded 14 chapters and 168 quests. `gen_quests.py` warns of nothing.
+
+**Known gaps** (not to fix unless asked): the book wasn't opened in FTB Quests' own screen in a dev client, so its
+look there is judged from the text and FTB Quests' load count.
