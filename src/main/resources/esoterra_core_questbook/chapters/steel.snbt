@@ -64,7 +64,7 @@
 			description: [
 				"Only a Mechanical Press beats blister steel into steel ingots, and presses those into sheets."
 				""
-				"Much later, a crucible over &bBlazing&r heat alloys iron and coke straight into molten steel, four times as fast. That's crucible steel, which Benjamin Huntsman, a clockmaker after better springs, made in the 1740s."
+				"Much later, a crucible over &bBlazing&r heat alloys iron and coke straight into molten steel, four times as fast. That's crucible steel, first made in Europe in the 1740s by a clockmaker after better springs."
 			]
 			id: "77A54992179DB0AA"
 			rewards: [ ]
@@ -105,13 +105,13 @@
 		}
 		{
 			dependencies: [
-				"77A54992179DB0AA"
+				"76805D734AD34BD5"
 				"6E7BF491CDFA83F6"
 			]
 			description: [
 				"Blister steel won't keep a steelworks going. A blast furnace smelts ore into molten pig iron for as long as you feed it."
 				""
-				"Build it a section at a time: hearth, bosh, stack rings and top. Charge ore, coke and flux at the top, blow air into the bosh with an Encased Fan, and light it."
+				"Build it a section at a time: a hearth, which is a crucible ringed in steel casing, then the bosh, stack rings and top. Charge ore, coke and flux at the top, blow air into the bosh with an Encased Fan, and light it."
 				""
 				"&7Ponder: the blast furnace's hearth.&r"
 			]
@@ -130,7 +130,7 @@
 				}
 			]
 			title: "The Blast Furnace"
-			x: 3.5d
+			x: 5.25d
 			y: 1.75d
 		}
 		{
@@ -153,7 +153,7 @@
 				}
 			]
 			title: "Pig Iron"
-			x: 5.25d
+			x: 7.0d
 			y: 1.75d
 		}
 		{
@@ -161,7 +161,7 @@
 				"647A0E78EA4E034F"
 			]
 			description: [
-				"A Hot Blast Stove burns the furnace's own top gas to heat its bricks, then blows air through them, just like the Cowper stoves that have stood beside real blast furnaces since 1857. Piped into the bosh, hot blast smelts twice as fast on the same coke. It's &cSearing&r, so steel pipes only."
+				"A Hot Blast Stove burns the furnace's own top gas to heat its bricks, then blows air through them, just like the stoves that have stood beside real blast furnaces since 1860. Piped into the bosh, hot blast smelts twice as fast on the same coke. It's &cSearing&r, so steel pipes only."
 				""
 				"&7Ponder: the hot blast stove.&r"
 			]
@@ -180,7 +180,7 @@
 				}
 			]
 			title: "Hot Blast"
-			x: 3.5d
+			x: 5.25d
 			y: 3.5d
 		}
 		{
@@ -188,7 +188,7 @@
 				"3A428122E3316CCD"
 			]
 			description: [
-				"Henry Bessemer's converter, patented in 1856, made steel cheap, and it needs no fire. Fill it with molten pig iron and blow air through it: the carbon burns out, and that burning keeps the metal molten. Tip it to pour steel, and pipe in oxygen to blow five times as fast."
+				"Bessemer's converter, patented in 1856, made steel cheap, and it needs no fire. Fill it with molten pig iron and blow air through it: the carbon burns out, and that burning keeps the metal molten. Tip it to pour steel, and pipe in oxygen to blow five times as fast."
 				""
 				"&7Ponder: the Bessemer converter.&r"
 			]
@@ -203,7 +203,7 @@
 				}
 			]
 			title: "The Bessemer Converter"
-			x: 7.0d
+			x: 8.75d
 			y: 1.75d
 		}
 	]

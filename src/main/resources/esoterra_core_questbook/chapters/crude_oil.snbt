@@ -11,7 +11,7 @@
 	quests: [
 		{
 			dependencies: [
-				"5CD85503C7FA27AB"
+				"4718C7B7C98B7081"
 			]
 			description: [
 				"Crude oil hides in sealed pockets deep underground, between y -40 and -16, under every biome. A skin of stone keeps them off caves and water, so the only way to find one is to dig."
@@ -60,6 +60,7 @@
 		{
 			dependencies: [
 				"19CD54A7B8257823"
+				"3120A738668C125F"
 			]
 			description: [
 				"Crude distils at &6Hot&r into sour gas, naphtha, kerosene, diesel and heavy oil, with bitumen left behind. Sour gas leaves by the still's vent or the condenser's gas outlet."
@@ -83,13 +84,14 @@
 		{
 			dependencies: [
 				"695A658C30C5B030"
+				"77A54992179DB0AA"
 			]
 			description: [
 				"The diesel engine is one block built round a steel flywheel. Crank it briskly for two seconds and it catches, no spark needed: like a real diesel, it squeezes its air hot enough to light the fuel."
 				""
 				"It runs on diesel or, weaker, kerosene. Run it dry or overload it and it stalls: back to the crank."
 				""
-				"&7JEI: the Diesel Engine tab. Ponder: the diesel engine.&r"
+				"&7Ponder: the diesel engine.&r"
 			]
 			id: "47DD51764B4270C4"
 			rewards: [ ]
@@ -131,7 +133,7 @@
 				}
 			]
 			title: "Cracking Naphtha"
-			x: 0.0d
+			x: 1.75d
 			y: -1.75d
 		}
 		{
@@ -162,11 +164,12 @@
 		{
 			dependencies: [
 				"68E9C213795BDD64"
+				"44DB9B8C2FC1DCE2"
 			]
 			description: [
 				"A V6 with its pistons out in the open: twice the diesel's speed at half its strength. A redstone signal starts it and keeps it going, and if it stalls with the signal on, it tries again by itself."
 				""
-				"&7JEI: the Gasoline Engine tab. Ponder: the gasoline engine.&r"
+				"&7Ponder: the gasoline engine.&r"
 			]
 			id: "572A092DC2C0A9B6"
 			rewards: [ ]
@@ -227,32 +230,6 @@
 			title: "Petroleum Coke"
 			x: 1.75d
 			y: 1.75d
-		}
-		{
-			dependencies: [
-				"695A658C30C5B030"
-				"109BD4CCCD1F5D59"
-			]
-			description: [
-				"Sour gas is fuel gas carrying hydrogen sulfide, which poisons and flashes. Clean it and the sulfur comes out as a bonus: pipe the gas through a vat of red mud, then air the foul mud in an open basin. At scale, wash it with soda ash and burn the hydrogen sulfide over alumina in a Steel Furnace into molten sulfur: the Claus process, from 1883, still how refineries get theirs."
-				""
-				"Or dig for it: native sulfur crusts the rock round lava deep underground."
-				""
-				"&7Ponder: sulfur. JEI: the Airing tab.&r"
-			]
-			id: "37850B33140A98BF"
-			rewards: [ ]
-			subtitle: "Cleaned out of sour gas"
-			tasks: [
-				{
-					id: "60A3CAA926593711"
-					item: "esoterra_core:sulfur"
-					type: "item"
-				}
-			]
-			title: "Sulfur"
-			x: 1.75d
-			y: -1.75d
 		}
 	]
 	subtitle: [
