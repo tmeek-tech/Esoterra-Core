@@ -17,8 +17,6 @@
 				"JEI has every recipe and the heat, speed or charge it needs. Ponder has the details: hover over an item and hold W. Engineer's Goggles show what a placed block is doing."
 				""
 				"Turning, Heat and Cooling is a box of tips rather than a road. Read them as they open."
-				""
-				"Item quests tick themselves off. If one doesn't, click the task."
 			]
 			icon: "minecraft:writable_book"
 			id: "1626CEC5328F5382"
@@ -44,9 +42,7 @@
 			description: [
 				"Wooden and stone tools are gone, and fists won't break logs. Knap flint from gravel on any stone, and make the hatchet first: it crafts in your inventory, and broken leaves drop its stick."
 				""
-				"Flint is quick but brittle, so pack spares. Later, a Millstone turns gravel into flint every time."
-				""
-				"Ötzi the Iceman carried a flint dagger too, 5,300 years ago."
+				"Flint is quick but brittle: 5,300 years ago, Ötzi the Iceman carried an antler tool just to resharpen his. Pack spares, and later a Millstone turns gravel into flint every time."
 				""
 				"&7Ponder: flint.&r"
 			]
@@ -71,7 +67,7 @@
 			description: [
 				"Iron, copper, zinc, tin, lead, gold, coal, lapis and diamonds come from real minerals now, in a few big ore bodies that take on the rock they run through. Coal lies in flat seams, lapis in lenses of white marble, diamonds in pipes of dark kimberlite."
 				""
-				"Nothing on the surface gives one away: find them in caves, or dig. A shovel turns up bog iron in swamp mud, which kept the Vikings in iron, and tin pebbles under some rivers. Gold quartz and diamonds want an iron pickaxe."
+				"Nothing on the surface gives one away. A shovel turns up bog iron in swamp mud, which kept the Vikings in iron, and tin pebbles under some rivers. Gold quartz and diamonds want an iron pickaxe."
 				""
 				"&7Each mineral's tooltip says where it's found.&r"
 			]
@@ -274,7 +270,7 @@
 			description: [
 				"Cassiterite melts &6Hot&r into tin. Galena roasts &6Hot&r into litharge first, fuming like chalcopyrite, and the litharge melts &6Hot&r into lead."
 				""
-				"Neither does much alone: tin hardens copper into bronze, and with lead makes solder. Lead is Pb, for the Latin plumbum: Roman plumbers worked in lead."
+				"Neither does much alone: tin hardens copper into bronze, and with lead makes solder."
 			]
 			id: "417852A32B92B847"
 			rewards: [ ]
@@ -300,11 +296,9 @@
 				"417852A32B92B847"
 			]
 			description: [
-				"Three copper to one tin, packed in clay as a bronze mix and fired &6Hot&r, come out as four bronze ingots. The crucible alloys them too."
+				"Three copper to one tin, packed in clay as a bronze mix and fired &6Hot&r, come out as four bronze ingots, and the crucible alloys them too. Tin is the precious part: Bronze Age traders carried it thousands of kilometres."
 				""
 				"Bronze tools last three times as long as flint, and there's a sword. Gold quartz and diamonds still want iron."
-				""
-				"Tin is scarce, so Bronze Age traders carried it thousands of kilometres."
 			]
 			icon: "esoterra_core:bronze_ingot"
 			id: "44C0EF2D2157F08C"
@@ -326,11 +320,9 @@
 				"690A67A6D21199B1"
 			]
 			description: [
-				"Fire coal at &6Hot&r and it cokes into Coal Coke, which burns &cSearing&r and lasts twice as long."
+				"Fire coal at &6Hot&r and it cokes into Coal Coke, which burns &cSearing&r, the heat iron needs, and lasts twice as long. Abraham Darby first smelted iron with coke in 1709, so ironworks no longer had to eat forests for charcoal."
 				""
 				"Coking also leaves coal tar in a tank inside the Furnace. Past a bucket it burns off at the chimney, so ignore it for now. Later, that black goo is one of the most useful things you make."
-				""
-				"Abraham Darby first smelted iron with coke in 1709, and ironworks no longer had to eat forests for charcoal."
 			]
 			id: "35D075A91FFA3F0D"
 			rewards: [ ]
@@ -381,11 +373,9 @@
 				"5CF0F2FE999D2187"
 			]
 			description: [
-				"Melt copper and zinc in one crucible at &cSearing&r and pour brass. Zinc comes from sphalerite: roast it &6Hot&r into zinc calcine, which melts &cSearing&r."
+				"Melt copper and zinc in one crucible at &cSearing&r and pour brass, which is more than real smiths could do for centuries: zinc boils at 907 °C, before copper even melts, so they soaked zinc vapour into hot copper instead."
 				""
-				"You'll want it for Mechanical Crafters, which come only in brass."
-				""
-				"Zinc boils at 907 °C, before copper even melts, so for centuries brass was made by soaking zinc vapour into hot copper instead."
+				"Zinc comes from sphalerite: roast it &6Hot&r into zinc calcine, which melts &cSearing&r. You'll want brass for Mechanical Crafters, which come in nothing else."
 			]
 			id: "2468E92E3AA7A9B7"
 			rewards: [ ]

@@ -14,7 +14,7 @@
 				"2E6B9007F1BBDE0A"
 			]
 			description: [
-				"Titanium has to be dug for, and deep. Ilmenite lies in stacked black seams low in the Basalt Galleries, from y -689 down, and nothing gives a seam away: search the halls' walls, or dig, and mind the lava's tide. (No Galleries? Then it's the deepslate, y -60 to -16.)"
+				"Titanium has to be dug for, and deep. Ilmenite lies in stacked black seams low in the Basalt Galleries, from y -689 down, and nothing gives a seam away, so search the halls' walls and mind the lava's tide. (No Galleries? Then it's the deepslate, y -60 to -16.)"
 				""
 				"Crush it into black sand. Unlikely as it looks, that's where titanium starts."
 			]
@@ -131,9 +131,7 @@
 				"5AF40633E36AE46C"
 			]
 			description: [
-				"Chlorine run over a briquette in a &bBlazing&r Steel Furnace comes off as titanium tetrachloride, a gas that fumes into white smoke and acid mist if it gets loose. Stir it in a vat with molten sodium for titanium sponge and salt, and the salt goes round again."
-				""
-				"Sodium makes this the Hunter process, from 1910. Most titanium is made with magnesium now."
+				"Chlorine run over a briquette in a &bBlazing&r Steel Furnace comes off as titanium tetrachloride, a gas that fumes into white smoke and acid mist if it gets loose. Stir it in a vat with molten sodium for titanium sponge and salt, and the salt goes round again. That's the Hunter process, from 1910."
 			]
 			id: "21B67815CE8A2BA9"
 			rewards: [ ]
@@ -155,9 +153,9 @@
 				"2E6B9007F1BBDE0A"
 			]
 			description: [
-				"The Arc Furnace is a Power Grid multiblock, built a block at a time, with three Carbon Electrodes hanging from its gantry. It melts nothing until enough power runs through it, and run dry it overheats fast, so pipe water into its jacket."
+				"Paul Héroult, of aluminium fame, built the first arc furnace for steel in 1900. This one is a Power Grid multiblock, built a block at a time, with three Carbon Electrodes hanging from its gantry."
 				""
-				"Paul Héroult, of aluminium fame, built the first arc furnace for steel in 1900."
+				"It melts nothing until enough power runs through it, and run dry it overheats fast, so pipe water into its jacket."
 				""
 				"&7Ponder: the Arc Furnace. JEI: the Arc Furnace tab.&r"
 			]
@@ -185,9 +183,7 @@
 				"488876A9C1DE16B0"
 			]
 			description: [
-				"The arc melts titanium sponge into ingots. Load it by hand, funnel or arm, and park a depot, belt or chest under its spout to catch the pour."
-				""
-				"The SR-71 Blackbird spy plane was built of titanium bought, very quietly, from the Soviet Union."
+				"The arc melts titanium sponge into ingots, as it does in real titanium works. Park a depot, belt or chest under its spout to catch the pour."
 			]
 			id: "26629077D11A6817"
 			rewards: [ ]
@@ -257,8 +253,6 @@
 			]
 			description: [
 				"Melt polysilicon into an ingot in the Arc Furnace and saw it into wafers. Power Grid's diodes, transistors, chips and solar panels are all built on them."
-				""
-				"Real ingots are pulled from the melt as one crystal, a trick Jan Czochralski found in 1916 by dipping his pen in molten tin instead of ink."
 			]
 			id: "4DB31E8809C122B4"
 			rewards: [ ]

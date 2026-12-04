@@ -261,11 +261,9 @@
 				"6F9E6EF8E326CDB4"
 			]
 			description: [
-				"Copper weathers within a day, anywhere. Iron only rusts while wet, so indoor machines stay clean. Each block stops at a stage of its own, and every stage adds a little friction at a support."
+				"Copper weathers within a day, anywhere, which took the Statue of Liberty two or three decades. Iron only rusts while wet, so indoor machines stay clean. Each block stops at a stage of its own, and every stage adds a little friction at a support."
 				""
 				"Honeycomb seals a block as it is, and an axe scrapes it back a stage."
-				""
-				"The Statue of Liberty is copper too. It took two or three decades to turn green."
 			]
 			id: "060ABCEC2D22B788"
 			optional: true
@@ -289,7 +287,7 @@
 			description: [
 				"A turning Bellows blows into whatever its nozzle faces, and a fire it fans burns a level hotter, up to &cSearing&r. A fanned campfire under a Furnace makes it &6Hot&r for free."
 				""
-				"Egyptian tomb paintings show smiths working bellows 3,500 years ago."
+				"Fanned charcoal is hot enough to melt copper, as Egyptian smiths knew: a tomb painting 3,500 years old shows them treading bellows to heat a crucible."
 				""
 				"&7Ponder: the Bellows.&r"
 			]
@@ -438,9 +436,9 @@
 				"3F805F9CA871A2D4"
 			]
 			description: [
-				"Ethylene dichloride and caustic soda mixed over heat give ethylene glycol, and glycol with water is coolant. In a water cooler it takes heat three times as fast as water."
+				"Ethylene dichloride and caustic soda mixed over heat give ethylene glycol, and glycol with water is coolant, as in a car's radiator. In a water cooler it takes heat three times as fast as water."
 				""
-				"It never wears out, so build the loop once. It's the same glycol that keeps car engines from freezing."
+				"It never wears out, so build the loop once."
 			]
 			id: "4B6E4A6F9B50CD48"
 			rewards: [ ]

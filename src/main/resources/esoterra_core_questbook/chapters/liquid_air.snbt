@@ -16,9 +16,7 @@
 				"211EDAB3AE1ED6F2"
 			]
 			description: [
-				"An Encased Fan blowing into a Pressurizer's vessel feeds it air, and from 256 RPM the Pressurizer squeezes it hot. A Steel Condenser on coolant chills it, and an aluminium Expansion Valve lets it go, a fifth of it turning liquid. The rest comes out cold, ready for another lap."
-				""
-				"Carl von Linde liquefied air the same way, in 1895."
+				"An Encased Fan blowing into a Pressurizer's vessel feeds it air, and from 256 RPM the Pressurizer squeezes it hot. A Steel Condenser on coolant chills it, and an aluminium Expansion Valve lets it go, a fifth of it turning liquid. The rest comes out cold, ready for another lap: that's how Carl von Linde liquefied air in 1895."
 				""
 				"&7JEI: the Liquefying tab. Ponder: the Expansion Valve.&r"
 			]
@@ -118,9 +116,9 @@
 				"5EEDEEC2867C3143"
 			]
 			description: [
-				"Press iron nuggets with alumina into iron catalyst pellets. Drop one in a Pressurizer's vessel and nitrogen and hydrogen squeeze into ammonia over &6Hot&r heat. Squeeze ammonia with carbon dioxide for urea, bone meal by the bucket."
+				"Press iron nuggets with alumina into iron catalyst pellets. Drop one in a Pressurizer's vessel and nitrogen and hydrogen squeeze into ammonia over &6Hot&r heat."
 				""
-				"That's the Haber–Bosch process, and the fertiliser it makes feeds about half the world."
+				"That's the Haber–Bosch process, and its fertiliser feeds about half the world: squeeze ammonia with carbon dioxide for urea, bone meal by the bucket."
 			]
 			id: "5242ADDF56F91A4D"
 			rewards: [ ]
@@ -164,9 +162,9 @@
 				"4E069455AC7A5FE8"
 			]
 			description: [
-				"Burn ammonia and oxygen over platinum gauze in a &cSearing&r Steel Furnace for nitrogen dioxide, a brown, poisonous haze. Stir it with water in a vat for nitric acid, or with caustic soda for sodium nitrite."
+				"Burn ammonia and oxygen over platinum gauze in a &cSearing&r Steel Furnace for nitrogen dioxide, a brown, poisonous haze. Stir it with water in a vat for nitric acid, or with caustic soda for sodium nitrite. Burning ammonia over platinum is Wilhelm Ostwald's route, patented in 1902, and it still makes nearly all nitric acid."
 				""
-				"Every coal tar dye needs nitric acid, so make plenty. Wilhelm Ostwald's platinum route, patented in 1902, still makes nearly all of it."
+				"Every coal tar dye needs nitric acid, so make plenty."
 			]
 			id: "64207D5B90DBDEF5"
 			rewards: [ ]
@@ -188,9 +186,7 @@
 				"754D20403EEE0165"
 			]
 			description: [
-				"Burn sulfur in a Furnace for sulfur dioxide, and platinum gauze in a &6Hot&r Steel Furnace turns that into sulfur trioxide. Stir it into water in a vat for sulfuric acid, but half fogs off as acid mist unless there's acid in the vat already. Mixed with nitric acid, it nitrates four times as fast."
-				""
-				"Real acid plants used platinum too, until cheaper vanadium took over."
+				"Burn sulfur in a Furnace for sulfur dioxide, and platinum gauze in a &6Hot&r Steel Furnace turns that into sulfur trioxide, as it did in real acid plants until cheaper vanadium took over. Stir it into water in a vat for sulfuric acid, but half fogs off as acid mist unless there's acid in the vat already. Mixed with nitric acid, it nitrates four times as fast."
 				""
 				"&7Ponder: sulfuric acid.&r"
 			]
@@ -214,9 +210,7 @@
 				"64207D5B90DBDEF5"
 			]
 			description: [
-				"Soda ash and nitric acid give saltpetre, and saltpetre with sulfur and charcoal gives gunpowder. The creepers can keep theirs."
-				""
-				"Chinese alchemists stumbled on it in the 9th century, looking for an elixir of life."
+				"Soda ash and nitric acid give saltpetre, and saltpetre with sulfur and charcoal gives gunpowder, the mix Chinese alchemists stumbled on in the 9th century while looking for an elixir of life. The creepers can keep theirs."
 			]
 			id: "0390CAAF99DF6832"
 			optional: true
@@ -238,9 +232,9 @@
 				"4A92C81CCC100231"
 			]
 			description: [
-				"Pipe argon into an Arc Furnace's sides and each sponge gives half an ingot more. Or have a Spout fill a glass tube with it for an argon tube, which glows violet with enough volts across it."
+				"Pipe argon into an Arc Furnace's sides and it blankets the melt: each sponge gives half an ingot more. Its name is Greek for 'lazy': it reacts with almost nothing, so it keeps the air off the hot metal."
 				""
-				"Its name is Greek for 'lazy': it reacts with almost nothing."
+				"Or have a Spout fill a glass tube with it for an argon tube, which glows violet with enough volts across it."
 				""
 				"&7Ponder: the argon tube.&r"
 			]

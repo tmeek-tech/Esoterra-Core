@@ -622,7 +622,7 @@ ores, all gone from the game, are left out too (and out of the creative tabs), w
 time it starts, unless a book is already there: 168 quests in 14 chapters, from the first fire to the moon, with
 Turning, Heat and Cooling a chapter of tips that open as they become useful. Each quest names a goal, an item in hand
 or a block seen working, and explains why it matters and the rule behind it in a line or two, pointing to JEI and
-Ponder for the rest; some end on the real thing behind them. It never gives a layout or a recipe, so how each step is
+Ponder for the rest; many tie in the real thing behind them. It never gives a layout or a recipe, so how each step is
 built is yours to work out. Quests give no rewards, and every quest shows from the start,
 locked until the ones before it are done. A later version of the mod updates the book only while nobody has changed it
 (it keeps a note of what it wrote in `esoterra_core_book.txt` there); a changed book, or one a modpack brought, is left

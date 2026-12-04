@@ -14,9 +14,9 @@
 				"6BD37C7E20889D52"
 			]
 			description: [
-				"Bauxite is red, pebbly ground a few blocks under jungles and savannas, where rain has washed everything but the aluminium out of the soil. Dig through the dirt to find it."
+				"Bauxite is red, pebbly ground a few blocks under jungles and savannas, where rain has washed everything but the aluminium out of the soil."
 				""
-				"It's named for Les Baux in Provence, where it was first found in 1821. From here on, every step can be worked out from what you see."
+				"From here on, every step can be worked out from what you see."
 			]
 			id: "3F4C5E0A2AB19ACB"
 			rewards: [ ]
@@ -104,9 +104,9 @@
 				"4C34D16860176D81"
 			]
 			description: [
-				"An Electrolyser splits alumina into molten aluminium, no heat needed: the current keeps the melt hot. Pipe it off and cast it. It eats far more charge than salt water, so this is where a good circuit pays for itself."
+				"An Electrolyser splits alumina into molten aluminium, no heat needed: the current keeps the melt hot. Pipe it off and cast it. That's the process Charles Hall and Paul Héroult each found in 1886, an ocean apart."
 				""
-				"Charles Hall and Paul Héroult found this in 1886, an ocean apart. Both were born in 1863, and both died in 1914."
+				"It eats far more charge than salt water, and anodes too, as real smelters do. This is where a good circuit pays for itself."
 			]
 			id: "028B0660FD4BDF35"
 			rewards: [ ]
