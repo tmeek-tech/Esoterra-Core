@@ -6,12 +6,12 @@
 	icon: "esoterra_core:aluminium_ingot"
 	id: "66048D303709E097"
 	images: [ ]
-	order_index: 6
+	order_index: 7
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: [
-				"6BD37C7E20889D52"
+				"39E181355BA6BAE4"
 			]
 			description: [
 				"Bauxite is red, pebbly ground a few blocks under jungles and savannas, where rain has washed everything but the aluminium out of the soil."
@@ -38,7 +38,7 @@
 				"2F5032893F65C980"
 			]
 			description: [
-				"Bauxite dissolves in caustic soda in a heated basin into bauxite liquor, leaving red mud behind. That's the Bayer process, still how nearly all alumina is made."
+				"Bauxite dissolves in caustic soda in a heated basin into bauxite liquor, leaving red mud behind. That's still how nearly all alumina is made, by a process worked out in the 1880s for cotton dyers."
 			]
 			id: "109BD4CCCD1F5D59"
 			rewards: [ ]
@@ -61,7 +61,7 @@
 			description: [
 				"Left to stand cool, the liquor settles out aluminium hydroxide and hands back some caustic soda: a batch at a time in a basin with nothing working it, or a batch for every bucket a vat holds."
 				""
-				"&7JEI: the Settling tab. Ponder: aluminium hydroxide.&r"
+				"&7Ponder: aluminium hydroxide.&r"
 			]
 			id: "42115E5A5C8D65E6"
 			rewards: [ ]
@@ -101,10 +101,11 @@
 		{
 			dependencies: [
 				"008AD6AA8A865A86"
-				"4C34D16860176D81"
+				"19C6B7DF3104EC98"
+				"4378878CA9F22A01"
 			]
 			description: [
-				"An Electrolyser splits alumina into molten aluminium, no heat needed: the current keeps the melt hot. Pipe it off and cast it. That's the process Charles Hall and Paul Héroult each found in 1886, an ocean apart."
+				"An Electrolyser splits alumina into molten aluminium, no heat needed: the current keeps the melt hot. Pipe it off and cast it. Aluminium cost about as much as silver until 1886, when two chemists an ocean apart each found this process."
 				""
 				"It eats far more charge than salt water, and anodes too, as real smelters do. This is where a good circuit pays for itself."
 			]
@@ -191,6 +192,32 @@
 			title: "Red Mud Bricks"
 			x: 1.75d
 			y: 1.75d
+		}
+		{
+			dependencies: [
+				"44DB9B8C2FC1DCE2"
+				"50BDB9AB61AE564C"
+			]
+			description: [
+				"Aluminium Casing takes a Polyethylene Bushing and is the base for aluminium gearboxes, clutches, gearshifts, chain drives and machines: steel's speed with no drag, if you mind the heat."
+				""
+				"Aluminium supports warm up as they turn. The cooling tips are in Turning, Heat and Cooling."
+			]
+			id: "2EDD577252068B26"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Aluminium supports at last"
+			tasks: [
+				{
+					id: "5B1D4D03947B6F7E"
+					item: "esoterra_core:aluminium_casing"
+					type: "item"
+				}
+			]
+			title: "Aluminium Casing"
+			x: 10.5d
+			y: 0.0d
 		}
 	]
 	subtitle: [

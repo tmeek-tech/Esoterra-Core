@@ -9971,3 +9971,104 @@ only below y -64. GameTests on the final tree: 752 of 752 plain, 760 of 760 with
 **Known gaps** (not to fix unless asked): Depths' limestone, veridium, ochrum and terracotta blobs near the ground
 (about a tenth of the rock above y 8) hold no cassiterite, so a lode crossing one leaves it bare; chunks generated
 before 0.97.0 keep what they had; the lodes were counted, not seen in a client.
+
+## 136. The quest book regrouped, with true dependencies, no JEI and no names players won't know (0.98.0)
+
+Taran wrote on 2026-12-04, in this order (UTC): at 00:39, "I don't care about Otzi the Iceman. I don't know who that
+is."; at 00:44, in the project chat, "Can you organize the quest book? Put everything in categories that make sense
+and make sure dependent quests are true dependencies. If it's not obvious from JEI then give a brief explanation of
+why the previous quest allows the current one."; at 00:51, "Knowing the history of when these processes were used is
+interesting though. Especially if it's particularly unexpected."; and at 01:29, "Don't mention JEI in any of the
+quests. Assume the player already knows how to use JEI." One release does all four. Built on main at 0.97.0 (185cfcd5,
+whose tree is c0a807b6's), the shared source. Only `tools/gen_quests.py` and the book it writes change, with lines in
+`docs/DESIGN.md`, `docs/FEATURES.md` and the README (the quest count).
+
+**Chapters**: 16, from 14, and 169 quests, from 168. Each now holds what its name says:
+- Two new chapters. **Electrolysis**: The Electrolyser, Salt Water and Chlorine (from Electricity), Salt and Molten
+  Sodium (from Titanium). **Acids**: Hydrochloric Acid (from the Steel Furnace; its key `acid` is now `hydrochloric`),
+  Sulfur (from Crude Oil), Platinum, Nitric Acid, Sulfuric Acid and Gunpowder (from Liquid Air).
+- **Electricity** keeps Power Grid's circuits and gains what runs on them: Vacuum Sealing (from the Steel Furnace, as
+  it makes Power Grid's bulbs and tubes) and Crude Silicon, Polysilicon and Silicon Wafers (from Titanium). Its
+  subtitle is "Create: Power Grid, from wire to chips", its icon a copper coil, and A Generator its milestone now the
+  Electrolyser has left.
+- **The Hearth** gains Copper (a copper ingot, after Pouring and Searing; Pouring asks for the hand crank alone) and
+  the casting from Bloom Iron: Sand Molds and The Big Crucible. **Aluminium** gains Aluminium Casing (from the Steel
+  Furnace).
+- Order: the Hearth, Turning, Heat and Cooling, Bloom Iron, Steel, Tar, Spirit and Glass, Electricity, Electrolysis,
+  Aluminium, the Steel Furnace, the Steel Column, Crude Oil, Liquid Air, Acids, Titanium, the Moon, and Decor, Dyes
+  and Off-Roading.
+- The 18 quests that changed chapter have new ids (an id hashes chapter and key), so their progress starts over. Every
+  world is a test world.
+
+**True dependencies.** Every dependency was checked against the recipes (this mod's, Create's and Power Grid's), the
+multiblock blueprints and the heat code. Each now gives its quest an ingredient, the machine that makes it, the heat
+it takes or the thing that makes it work; 53 of the 168 quests changed, and Turning, Heat and Cooling still has no
+quest waiting on another of its own.
+- **False ones gone**: Create: Power Grid waited on Bakelite and steel, though its Coil Winder and wire take copper
+  and andesite alloy (now those); Bauxite on the Electrolyser (now Flint Tools: it's dug); Oil Pockets on the Steel
+  Condenser (now Iron, for the bucket); Platinum on Bauxite (now the press: an Encased Fan washes red sand); Sulfur on
+  crude oil (now Flint Tools: native sulfur is dug); Black Sand on the water cooler (now Brass: crushing wheels are
+  built on Mechanical Crafters); the Arc Furnace on the water cooler (now the Electrolyser, whose Carbon Electrodes it
+  hangs, beside the transformer); Rock-solid on Coolant (now Polyethylene, for the bushing); Coolant on PVC (now
+  Polyethylene and Chlorine, for ethylene dichloride); the Steel Furnace on Coal Tar (it's steel casing on a Furnace;
+  Flow Is Heat waits on the tar now); Column Sections on the still; the Stone Anvil on the bloom (it's smooth stone,
+  fired Hot); Flasks on Splitting Wood Spirit (now the still); Forest Green on the diazo salts (now nitric and
+  sulfuric acid); Staging on the launch (now the Rocket Engine); Liquid Hydrogen on Staging (now Liquid Nitrogen and
+  Chlorine, for the hydrogen); 512 RPM on Steel Casing (now Steel); the Launch Pad on Steel (now Steel Casing, which
+  it's built of); the water cooler and radiators on Aluminium Casing (now the Heat Sink and aluminium sheet); copper
+  parts, Machines in Every Metal, Weathering and pipes on Pouring or the press (now Copper); Synthetic Rubber on
+  Polyethylene (now the Pressurizer, sodium, ethanol and alumina).
+- **Missing ones added**: the diesel engine's steel; the gasoline engine's aluminium sheet; the fuel tanks' and the
+  nose's titanium, and the nose's vacuum-sealed tube; the liquefier's aluminium valve; the generator's Bakelite and
+  steel; Coils' press (cardboard); ethanol's andesite alloy (the basin); copper for formaldehyde's mesh, teal and the
+  tree tap; brass for the wheels and chassis (Mechanical Crafters); polysilicon's hydrochloric acid; the blast
+  furnace's crucible; Bronze's and Brass's copper; the rutile magnet's generator.
+- **A word on why** where the recipes don't show it: Andesite Alloy (its iron or zinc needs a Searing fire first),
+  Searing (a basin on a Searing Furnace counts as heated, as on a fed Blaze Burner, which salt, caustic soda and
+  Bakelite need), Caustic Soda (fans do the washing and mixers the mixing, both built with iron sheet off the press),
+  A Vat (copper casing on a mixer makes the copper mixer), The Blast Furnace (its hearth is a crucible ringed in steel
+  casing), Coolant (where ethylene dichloride comes from), Blazing, Ammonia and Liquid Hydrogen (the hydrogen comes
+  off salt water split in a vat), The Liquefier (water leaves the air too warm, so coolant), Black Sand (crushing
+  wheels, built on Mechanical Crafters), Rutile (the electromagnet needs a generator behind it), Platinum (an Encased
+  Fan does the washing), The Arc Furnace (a transformer core on its gantry), Bakelite (the generator, the Electrolyser
+  and the Spark Plug take it, not Power Grid as a whole) and Hydrochloric Acid (chlorine stirred into vinegar or light
+  oil gives off hydrogen chloride, long before ethylene dichloride does). The Welcome quest says a quest opens once
+  the ones it needs are done.
+- **Layouts**: Tar, Spirit and Glass is laid out round the still (coal tar above it, wood spirit below, their cuts to
+  the right); Electricity, Electrolysis, Acids, Bloom Iron and the Moon are new or tidied. `gen_quests.py` warns of no
+  crossing lines.
+
+**Names and history** (Taran, 00:39 and 00:51). Ötzi is cut: flint is just brittle now. Names players won't know went
+and their dates stayed, with the surprising part kept where there was one: iron first smelted with coke in 1709;
+crucible steel first made in Europe in the 1740s, by a clockmaker after better springs; the stoves beside blast
+furnaces since 1860 (Cowper's was patented in 1857 but first built in 1859 or 1860, so the date moved); Bakelite first
+made in 1907; alumina still made by a process worked out in the 1880s for cotton dyers; aluminium about as dear as
+silver until 1886, when two chemists an ocean apart each found the process, and one of them built the first successful
+arc furnace for steel in 1900; polyethylene stumbled on in 1933; the first pure titanium, in 1910; refineries' sulfur
+by a process from 1883; air first liquefied nonstop in 1895; ammonia made this way since 1913, its fertiliser feeding
+about half the world; nitric acid by a route patented in 1902; the rocket equation first worked out in 1810, nearly a
+century before anyone flew a plane (Tsiolkovsky's 1903 paper came later, so the date moved); mauve in 1856, found by
+an 18-year-old trying to make a malaria drug; and the first battery, copper and zinc in brine, in 1800. Kept, as names
+everyone knows or that are on the thing: Bessemer ("Henry" dropped), Goodyear, Apollo and the Saturn V.
+
+**No JEI** (Taran, 01:29). All 24 mentions are out: the Welcome quest's JEI line, the grey pointers (five dropped, 17
+cut to their Ponder half) and Aniline's "JEI has each step". The hot tube's quest now says what its pointer said: it
+handles the Steel Furnace's catalyst jobs up to Hot. `gen_quests.py`'s docstring gains the rules.
+
+**Sources** for the new claims: William Moore's rocket equation of 1810, published in full in 1813 (his treatise;
+Wikipedia), and Tsiolkovsky's paper of May 1903, months before the Wrights flew; the Hunter process's 99.9% titanium
+of 1910, the first pure titanium; Cowper's patent of 19 May 1857 and his first stove (1859, Science Museum Group;
+1860, Britannica); Hall and Héroult's process found independently in 1886, aluminium priced near silver before it
+(Physics Today, ACS, Science History Institute); Héroult's furnace at La Praz in 1900, the first commercially
+successful arc furnace for steel; Linde's continuous liquefaction of 1895; the Bayer process, patented 1887 and 1888
+to supply alumina to the textile industry as a mordant, still making nearly all alumina; Volta's pile of 1800, zinc
+and copper discs between brine-soaked cloth.
+
+**Checked** on 2026-12-04: `./gradlew build`: `esoterra-core-1.20.1-0.98.0.jar`, 10,483,870 bytes, SHA-256
+`f64ec353…4a32093d`, in `builds` with its zip, carrying book 5d2473ba5796fa36 in 16 chapter files; GameTests 752 of
+752 plain and 752 of 752 with `-Pquests`, where FTB Quests loaded 16 chapters and 169 quests. `gen_quests.py` warns of
+nothing, and run again it writes the same book.
+
+**Known gaps** (not to fix unless asked): the book wasn't opened in FTB Quests' own screen in a dev client, so its
+layout there is judged from the positions and the crossing check; quests that changed chapter start over (test worlds
+only).

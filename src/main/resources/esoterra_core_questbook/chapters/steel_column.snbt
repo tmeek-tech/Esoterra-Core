@@ -11,7 +11,6 @@
 	quests: [
 		{
 			dependencies: [
-				"3120A738668C125F"
 				"77A54992179DB0AA"
 			]
 			description: [
@@ -62,8 +61,6 @@
 				"A pipe on a section's side draws that section's cut. Leave one undrawn and it fills its section and stalls the whole column."
 				""
 				"Each mixture needs a section for every cut, with empty sections between close ones. Goggles say how much taller to build."
-				""
-				"&7JEI: the Distilling tab gives the sections each mixture needs.&r"
 			]
 			icon: "esoterra_core:steel_fluid_pipe"
 			id: "7B195200D9D3485B"
@@ -114,7 +111,7 @@
 				""
 				"Whatever escapes over the top hangs low as solvent vapour and flashes into flame at anything &eWarm&r or hotter. Mind your furnaces."
 				""
-				"&7JEI: the Cooling Hot Cuts tab. Ponder: the steel condenser.&r"
+				"&7Ponder: the steel condenser.&r"
 			]
 			id: "05AB9648C2B564F3"
 			optional: true

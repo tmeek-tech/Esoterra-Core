@@ -1,0 +1,159 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "acids"
+	group: ""
+	icon: "esoterra_core:sulfuric_acid_bucket"
+	id: "14D1708B66DFB197"
+	images: [ ]
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"Chlorine stirred into vinegar or light oil in a vat gives off hydrogen chloride, and so does cracking ethylene dichloride. Stir it into water in a vat for hydrochloric acid, or split it back into chlorine and hydrogen with an Electrolyser."
+				""
+				"Poured out, the acid strips rust and patina back to bare metal, though wax seals metal against it. Let loose, hydrogen chloride hangs as a mist that rusts the metal under it."
+			]
+			id: "235B86F05A44489C"
+			rewards: [ ]
+			subtitle: "Rust remover"
+			tasks: [
+				{
+					id: "0077322FF1EB7DC0"
+					item: "esoterra_core:hydrochloric_acid_bucket"
+					type: "item"
+				}
+			]
+			title: "Hydrochloric Acid"
+			x: 0.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"3AC9A7994C4F9DC0"
+			]
+			description: [
+				"An Encased Fan washing red sand turns up a platinum nugget about once in a hundred. Hoard them: nuggets make a gauze, a catalyst that lasts a long time."
+			]
+			id: "755426362648C75A"
+			rewards: [ ]
+			subtitle: "Rare in red sand"
+			tasks: [
+				{
+					id: "28E92C9586D1067C"
+					item: "esoterra_core:platinum_gauze"
+					type: "item"
+				}
+			]
+			title: "Platinum"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"39E181355BA6BAE4"
+			]
+			description: [
+				"Native sulfur crusts the rock round lava deep underground."
+				""
+				"Crude oil's sour gas carries more, as hydrogen sulfide, which poisons and flashes. Pipe the gas through a vat of red mud, then air the foul mud in an open basin. At scale, wash it with soda ash and burn the hydrogen sulfide over alumina in a Steel Furnace into molten sulfur, as refineries still do, by a process from 1883."
+				""
+				"&7Ponder: sulfur.&r"
+			]
+			id: "33985E4CA0475CF3"
+			rewards: [ ]
+			subtitle: "Dug up, or cleaned out of sour gas"
+			tasks: [
+				{
+					id: "768908582E409F8F"
+					item: "esoterra_core:sulfur"
+					type: "item"
+				}
+			]
+			title: "Sulfur"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"755426362648C75A"
+				"5242ADDF56F91A4D"
+				"4E069455AC7A5FE8"
+			]
+			description: [
+				"Burn ammonia and oxygen over platinum gauze in a &cSearing&r Steel Furnace for nitrogen dioxide, a brown, poisonous haze. Stir it with water in a vat for nitric acid, or with caustic soda for sodium nitrite. Patented in 1902, burning ammonia over platinum still makes nearly all nitric acid."
+				""
+				"Every coal tar dye needs nitric acid, so make plenty."
+			]
+			id: "1507C0D6C030E902"
+			rewards: [ ]
+			subtitle: "Ammonia, burnt"
+			tasks: [
+				{
+					id: "7860B2BD56A9DF80"
+					item: "esoterra_core:nitric_acid_bucket"
+					type: "item"
+				}
+			]
+			title: "Nitric Acid"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"33985E4CA0475CF3"
+				"755426362648C75A"
+				"66503F11B0F24374"
+			]
+			description: [
+				"Burn sulfur in a Furnace for sulfur dioxide, and platinum gauze in a &6Hot&r Steel Furnace turns that into sulfur trioxide, as it did in real acid plants until cheaper vanadium took over. Stir it into water in a vat for sulfuric acid, but half fogs off as acid mist unless there's acid in the vat already. Mixed with nitric acid, it nitrates four times as fast."
+				""
+				"&7Ponder: sulfuric acid.&r"
+			]
+			id: "1507D5C8C34759E1"
+			rewards: [ ]
+			subtitle: "Sulfur, burnt twice"
+			tasks: [
+				{
+					id: "453C0544BC4A8F46"
+					item: "esoterra_core:sulfuric_acid_bucket"
+					type: "item"
+				}
+			]
+			title: "Sulfuric Acid"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"33985E4CA0475CF3"
+				"1507C0D6C030E902"
+			]
+			description: [
+				"Soda ash and nitric acid give saltpetre, and saltpetre with sulfur and charcoal gives gunpowder, the mix Chinese alchemists stumbled on in the 9th century while looking for an elixir of life. The creepers can keep theirs."
+			]
+			id: "262F85A1AF5BF3FC"
+			optional: true
+			rewards: [ ]
+			subtitle: "Made, not hunted"
+			tasks: [
+				{
+					id: "1E40CB89105121B9"
+					item: "esoterra_core:saltpetre"
+					type: "item"
+				}
+			]
+			title: "Gunpowder"
+			x: 3.5d
+			y: 3.5d
+		}
+	]
+	subtitle: [
+		"Hydrochloric, nitric and sulfuric"
+	]
+	title: "Acids"
+}

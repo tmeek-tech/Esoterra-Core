@@ -6,7 +6,7 @@
 	icon: "esoterra_core:rocket_nose"
 	id: "17CEC49D482D3D41"
 	images: [ ]
-	order_index: 12
+	order_index: 14
 	quest_links: [ ]
 	quests: [
 		{
@@ -58,6 +58,7 @@
 			dependencies: [
 				"34AEA39C3F5BFEAF"
 				"695A658C30C5B030"
+				"26629077D11A6817"
 			]
 			description: [
 				"Kerosene rides in titanium, liquid oxygen in aluminium, which the cold doesn't crack: the same pair the Saturn V's first stage burned. The engine burns nearly two parts oxygen to one, so stack about two oxygen tanks to each kerosene tank: the wrong mix leaves fuel unburnt."
@@ -83,10 +84,12 @@
 		}
 		{
 			dependencies: [
-				"4DB31E8809C122B4"
+				"26629077D11A6817"
+				"67665856049CE00D"
+				"3DF657EDB3006F1C"
 			]
 			description: [
-				"A cabin for three under a titanium cone. It weighs the whole rocket against the engine's thrust and works out how far the fuel aboard will take it, by Tsiolkovsky's rocket equation of 1903."
+				"A cabin for three under a titanium cone. It weighs the whole rocket against the engine's thrust and works out how far the fuel aboard will take it, by the rocket equation, first worked out in 1810, nearly a century before anyone flew a plane."
 				""
 				"Reaching the moon takes 4,500 m/s, coming home 1,200, so a rocket that comes back is mostly fuel. Cargo weighs too: 10 kg an item."
 			]
@@ -106,7 +109,7 @@
 		}
 		{
 			dependencies: [
-				"77A54992179DB0AA"
+				"76805D734AD34BD5"
 			]
 			description: [
 				"Steel casing round andesite bars, for the rocket to stand on. Pipe kerosene and liquid oxygen into its sides and each goes up to its own tanks, lowest first."
@@ -207,7 +210,7 @@
 			]
 			title: "Moon Rock"
 			x: 5.25d
-			y: -2.625d
+			y: -1.75d
 		}
 		{
 			dependencies: [
@@ -232,11 +235,11 @@
 			]
 			title: "The Way Home"
 			x: 5.25d
-			y: 0.875d
+			y: 0.0d
 		}
 		{
 			dependencies: [
-				"2A4BD427D5333ADB"
+				"6C2E99F90EB05A4C"
 			]
 			description: [
 				"A Decoupler splits a rocket into stages, each with its own engine and tanks. The bottom one burns first; run dry, it drops away for good and the next engine lights."
@@ -256,16 +259,16 @@
 				}
 			]
 			title: "Staging"
-			x: 5.25d
-			y: -0.875d
+			x: 1.75d
+			y: -3.5d
 		}
 		{
 			dependencies: [
-				"145D632979F35B0C"
-				"4A92C81CCC100231"
+				"18CA0D2DD68D0D5E"
+				"281D3C0BF60C95A1"
 			]
 			description: [
-				"Squeezed and chilled, hydrogen liquefies in the Expansion Valve as oxygen does, but only with liquid nitrogen piped in to chill it first. The valve uses the nitrogen up as it goes."
+				"Split from salt water in a vat, hydrogen liquefies in the Expansion Valve as oxygen does, but only with liquid nitrogen piped in to chill it first. The valve uses the nitrogen up as it goes."
 				""
 				"Kilo for kilo it pushes 38% harder than kerosene, but takes nearly three times the room and boils off while it waits. Upper stages, fuelled just before launch, suit it best: the Saturn V's burned it."
 			]
@@ -280,8 +283,8 @@
 				}
 			]
 			title: "Liquid Hydrogen"
-			x: 7.0d
-			y: -0.875d
+			x: 0.0d
+			y: -1.75d
 		}
 		{
 			dependencies: [
@@ -307,7 +310,7 @@
 			]
 			title: "Soft Landing"
 			x: 5.25d
-			y: 2.625d
+			y: 1.75d
 		}
 		{
 			dependencies: [
@@ -353,7 +356,7 @@
 			]
 			title: "Fusion Heater"
 			x: 7.0d
-			y: -4.375d
+			y: -0.875d
 		}
 	]
 	subtitle: [

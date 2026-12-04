@@ -1,0 +1,154 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "electrolysis"
+	group: ""
+	icon: "esoterra_core:electrolyser"
+	id: "0F0CDF8AC9AE565E"
+	images: [ ]
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"4B4A1C9CC8E643DD"
+				"670869AA09CABEE6"
+			]
+			description: [
+				"An Electrolyser goes on the side of a basin or vat and splits what's inside, through two Carbon Electrodes: the anode (+) first, then the cathode."
+				""
+				"Like a real cell, it passes almost nothing below about 4 V and far too much well above, so step the voltage down or wire several in series. The anode burns away as it works."
+				""
+				"&7Ponder: the Electrolyser.&r"
+			]
+			id: "19C6B7DF3104EC98"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Volts to start, amps to work"
+			tasks: [
+				{
+					id: "50FEBA649097FCD8"
+					item: "esoterra_core:electrolyser"
+					type: "item"
+				}
+				{
+					id: "5AA71A5D0C977BBF"
+					item: "esoterra_core:carbon_electrode"
+					type: "item"
+				}
+				{
+					icon: "esoterra_core:carbon_electrode"
+					id: "27650ECB1DCB6CFB"
+					observe_type: 2
+					timer: 10L
+					title: "Look at an Electrolyser with both electrodes"
+					to_observe: "esoterra_core:electrolyser[anode=true,cathode=true]"
+					type: "observation"
+				}
+			]
+			title: "The Electrolyser"
+			x: 0.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"4718C7B7C98B7081"
+			]
+			description: [
+				"Water taken in an ocean or beach biome, by bucket, pump or hose pulley, is salt water."
+				""
+				"It fills Power Grid's batteries too: copper and zinc in brine, like the first battery ever made, in 1800."
+			]
+			id: "5729AE5CFCC2D65D"
+			rewards: [ ]
+			subtitle: "Only from the sea"
+			tasks: [
+				{
+					id: "14F3230FF6C21F58"
+					item: "esoterra_core:salt_water_bucket"
+					type: "item"
+				}
+			]
+			title: "Salt Water"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"19C6B7DF3104EC98"
+				"5729AE5CFCC2D65D"
+				"764E14D4DF0D32B5"
+			]
+			description: [
+				"Split salt water for chlorine, hydrogen and caustic soda. On a basin the gases escape, and loose chlorine rolls out as a low yellow-green cloud that hurts anything breathing and kills the plants under it. A vat keeps both gases, ready to pipe away."
+				""
+				"Iron stirred with chlorine and water in a vat makes ferric chloride, the etchant hobbyists still use on circuit boards."
+			]
+			id: "281D3C0BF60C95A1"
+			rewards: [ ]
+			subtitle: "Splitting the sea"
+			tasks: [
+				{
+					id: "65B2C49A5F1B4D50"
+					item: "esoterra_core:ferric_chloride_bucket"
+					type: "item"
+				}
+			]
+			title: "Chlorine"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5729AE5CFCC2D65D"
+				"5CF0F2FE999D2187"
+			]
+			description: [
+				"Salt water in a heated basin with no mixer or press over it boils down to salt."
+			]
+			id: "77B57C3871021E41"
+			rewards: [ ]
+			subtitle: "Boiled out of the sea"
+			tasks: [
+				{
+					id: "5CCA6C82FAB16911"
+					item: "esoterra_core:salt"
+					type: "item"
+				}
+			]
+			title: "Salt"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"77B57C3871021E41"
+				"19C6B7DF3104EC98"
+				"6E7BF491CDFA83F6"
+			]
+			description: [
+				"A crucible over &6Hot&r heat melts salt, and an Electrolyser splits the molten salt into molten sodium and chlorine."
+				""
+				"Keep sodium away from water. It goes off with a bang and a burst of fire."
+			]
+			id: "4EA5CCF85AF6EEFD"
+			rewards: [ ]
+			subtitle: "Split from molten salt"
+			tasks: [
+				{
+					id: "2BF6F8D972170544"
+					item: "esoterra_core:molten_sodium_bucket"
+					type: "item"
+				}
+			]
+			title: "Molten Sodium"
+			x: 3.5d
+			y: -1.75d
+		}
+	]
+	subtitle: [
+		"Pulling the sea apart with current"
+	]
+	title: "Electrolysis"
+}

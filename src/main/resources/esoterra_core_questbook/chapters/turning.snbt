@@ -96,7 +96,7 @@
 			description: [
 				"Create's own shafts, cogs, gearboxes and machines are the andesite tier. They never weather and their shafts take any load, but their supports top out at 128 RPM."
 				""
-				"Slow, sturdy and maintenance-free: the workhorse for heavy machines all game."
+				"Slow, sturdy and maintenance-free: the workhorse for heavy machines all game. It takes iron or zinc, and either needs a &cSearing&r fire first."
 			]
 			id: "541D0DC718F4FF4B"
 			rewards: [ ]
@@ -114,7 +114,7 @@
 		}
 		{
 			dependencies: [
-				"6F9E6EF8E326CDB4"
+				"72D10DA6E05DEDBB"
 			]
 			description: [
 				"Copper supports spin to 256 RPM, twice andesite, but copper shafts and cogs only carry light loads. It's your early road to full speed."
@@ -160,7 +160,7 @@
 		}
 		{
 			dependencies: [
-				"76805D734AD34BD5"
+				"77A54992179DB0AA"
 			]
 			description: [
 				"Steel supports spin to 512 RPM, and steel shafts and cogs take any load. The price: steel supports are the heaviest to turn."
@@ -208,7 +208,7 @@
 		}
 		{
 			dependencies: [
-				"3AC9A7994C4F9DC0"
+				"72D10DA6E05DEDBB"
 			]
 			description: [
 				"Create's press, mixer, millstone, fan, saw, drill, deployer and arm also come in copper, iron, steel, aluminium and titanium, each held to its metal's top speed."
@@ -258,7 +258,7 @@
 		}
 		{
 			dependencies: [
-				"6F9E6EF8E326CDB4"
+				"72D10DA6E05DEDBB"
 			]
 			description: [
 				"Copper weathers within a day, anywhere, which took the Statue of Liberty two or three decades. Iron only rusts while wet, so indoor machines stay clean. Each block stops at a stage of its own, and every stage adds a little friction at a support."
@@ -307,7 +307,7 @@
 		}
 		{
 			dependencies: [
-				"5CF0F2FE999D2187"
+				"72D10DA6E05DEDBB"
 				"3AC9A7994C4F9DC0"
 			]
 			description: [
@@ -333,7 +333,7 @@
 		}
 		{
 			dependencies: [
-				"3AC9A7994C4F9DC0"
+				"72D10DA6E05DEDBB"
 			]
 			description: [
 				"Fluids sit on the fire scale too: water is &3Cold&r, lava &6Hot&r, molten metal as hot as it melts. Brass, copper and iron pipes take up to &6Hot&r, steel &cSearing&r, aluminium only &eWarm&r and PVC only &3Cold&r. Past its ceiling, a part glows, then bursts or melts."
@@ -358,7 +358,7 @@
 		}
 		{
 			dependencies: [
-				"22308AEB6DC1499F"
+				"2EDD577252068B26"
 			]
 			description: [
 				"Aluminium supports warm up as they turn: at 256 RPM one settles near 600 °C, and at 512 it melts about a minute after a cold start. Only the support heats, so an aluminium shaft in a steel bracket stays cool."
@@ -383,7 +383,7 @@
 		}
 		{
 			dependencies: [
-				"22308AEB6DC1499F"
+				"39CE89A28527ED35"
 			]
 			description: [
 				"A water cooler bolts on like a heat sink and carries the heat off in water, faster than anything else. Pump the warm water away or it stops. It cools Power Grid devices too."
@@ -408,7 +408,7 @@
 		}
 		{
 			dependencies: [
-				"22308AEB6DC1499F"
+				"44DB9B8C2FC1DCE2"
 			]
 			description: [
 				"Radiators side by side join into a panel that chills warm water into cold water and hot coolant back into coolant, faster with fans blowing through it."
@@ -433,10 +433,11 @@
 		}
 		{
 			dependencies: [
-				"3F805F9CA871A2D4"
+				"50BDB9AB61AE564C"
+				"281D3C0BF60C95A1"
 			]
 			description: [
-				"Ethylene dichloride and caustic soda mixed over heat give ethylene glycol, and glycol with water is coolant, as in a car's radiator. In a water cooler it takes heat three times as fast as water."
+				"Chlorine and ethylene stirred in a vat over ferric chloride give ethylene dichloride, and that mixed with caustic soda over heat gives ethylene glycol. Glycol with water is coolant, as in a car's radiator. In a water cooler it takes heat three times as fast as water."
 				""
 				"It never wears out, so build the loop once."
 			]

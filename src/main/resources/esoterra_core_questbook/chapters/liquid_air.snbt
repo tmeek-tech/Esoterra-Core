@@ -14,11 +14,12 @@
 				"5CD85503C7FA27AB"
 				"4B6E4A6F9B50CD48"
 				"211EDAB3AE1ED6F2"
+				"44DB9B8C2FC1DCE2"
 			]
 			description: [
-				"An Encased Fan blowing into a Pressurizer's vessel feeds it air, and from 256 RPM the Pressurizer squeezes it hot. A Steel Condenser on coolant chills it, and an aluminium Expansion Valve lets it go, a fifth of it turning liquid. The rest comes out cold, ready for another lap: that's how Carl von Linde liquefied air in 1895."
+				"An Encased Fan blowing into a Pressurizer's vessel feeds it air, and from 256 RPM the Pressurizer squeezes it hot. A Steel Condenser on coolant chills it, as water leaves it too warm, and an aluminium Expansion Valve lets it go, a fifth of it turning liquid. The rest comes out cold, ready for another lap: that's how air was first liquefied nonstop, in 1895."
 				""
-				"&7JEI: the Liquefying tab. Ponder: the Expansion Valve.&r"
+				"&7Ponder: the Expansion Valve.&r"
 			]
 			id: "6E06FDD802380DCB"
 			rewards: [ ]
@@ -113,12 +114,12 @@
 		{
 			dependencies: [
 				"4A92C81CCC100231"
-				"5EEDEEC2867C3143"
+				"281D3C0BF60C95A1"
 			]
 			description: [
-				"Press iron nuggets with alumina into iron catalyst pellets. Drop one in a Pressurizer's vessel and nitrogen and hydrogen squeeze into ammonia over &6Hot&r heat."
+				"Press iron nuggets with alumina into iron catalyst pellets. Drop one in a Pressurizer's vessel and nitrogen and hydrogen squeeze into ammonia over &6Hot&r heat. The hydrogen comes off salt water split in a vat."
 				""
-				"That's the Haber–Bosch process, and its fertiliser feeds about half the world: squeeze ammonia with carbon dioxide for urea, bone meal by the bucket."
+				"Made this way since 1913, its fertiliser feeds about half the world: squeeze ammonia with carbon dioxide for urea, bone meal by the bucket."
 			]
 			id: "5242ADDF56F91A4D"
 			rewards: [ ]
@@ -132,99 +133,6 @@
 			]
 			title: "Ammonia and Urea"
 			x: 5.25d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"3F4C5E0A2AB19ACB"
-			]
-			description: [
-				"Washing red sand turns up a platinum nugget about once in a hundred. Hoard them: nuggets make a gauze, a catalyst that lasts a long time."
-			]
-			id: "754D20403EEE0165"
-			rewards: [ ]
-			subtitle: "Rare in red sand"
-			tasks: [
-				{
-					id: "32562D19247D1A48"
-					item: "esoterra_core:platinum_gauze"
-					type: "item"
-				}
-			]
-			title: "Platinum"
-			x: 7.0d
-			y: 1.75d
-		}
-		{
-			dependencies: [
-				"5242ADDF56F91A4D"
-				"754D20403EEE0165"
-				"4E069455AC7A5FE8"
-			]
-			description: [
-				"Burn ammonia and oxygen over platinum gauze in a &cSearing&r Steel Furnace for nitrogen dioxide, a brown, poisonous haze. Stir it with water in a vat for nitric acid, or with caustic soda for sodium nitrite. Burning ammonia over platinum is Wilhelm Ostwald's route, patented in 1902, and it still makes nearly all nitric acid."
-				""
-				"Every coal tar dye needs nitric acid, so make plenty."
-			]
-			id: "64207D5B90DBDEF5"
-			rewards: [ ]
-			subtitle: "Ammonia, burnt"
-			tasks: [
-				{
-					id: "44D1FDA78E2D50B5"
-					item: "esoterra_core:nitric_acid_bucket"
-					type: "item"
-				}
-			]
-			title: "Nitric Acid"
-			x: 7.0d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"37850B33140A98BF"
-				"754D20403EEE0165"
-			]
-			description: [
-				"Burn sulfur in a Furnace for sulfur dioxide, and platinum gauze in a &6Hot&r Steel Furnace turns that into sulfur trioxide, as it did in real acid plants until cheaper vanadium took over. Stir it into water in a vat for sulfuric acid, but half fogs off as acid mist unless there's acid in the vat already. Mixed with nitric acid, it nitrates four times as fast."
-				""
-				"&7Ponder: sulfuric acid.&r"
-			]
-			id: "07AC5A965A84976D"
-			rewards: [ ]
-			subtitle: "Sulfur, burnt twice"
-			tasks: [
-				{
-					id: "2FAC0D6B910ABBFF"
-					item: "esoterra_core:sulfuric_acid_bucket"
-					type: "item"
-				}
-			]
-			title: "Sulfuric Acid"
-			x: 8.75d
-			y: 1.75d
-		}
-		{
-			dependencies: [
-				"37850B33140A98BF"
-				"64207D5B90DBDEF5"
-			]
-			description: [
-				"Soda ash and nitric acid give saltpetre, and saltpetre with sulfur and charcoal gives gunpowder, the mix Chinese alchemists stumbled on in the 9th century while looking for an elixir of life. The creepers can keep theirs."
-			]
-			id: "0390CAAF99DF6832"
-			optional: true
-			rewards: [ ]
-			subtitle: "Made, not hunted"
-			tasks: [
-				{
-					id: "72155833635E1383"
-					item: "esoterra_core:saltpetre"
-					type: "item"
-				}
-			]
-			title: "Gunpowder"
-			x: 8.75d
 			y: 0.0d
 		}
 		{
@@ -256,7 +164,7 @@
 		{
 			dependencies: [
 				"4A92C81CCC100231"
-				"57EB3C92DD68A1E7"
+				"3DF657EDB3006F1C"
 			]
 			description: [
 				"Liquid air holds a little neon, a mB for every 55 buckets split: about its real share of air. It gathers at the very top of the air column, and only a pipe on the top face of its top section draws it off."

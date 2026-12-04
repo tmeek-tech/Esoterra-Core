@@ -3,7 +3,7 @@
 	default_quest_shape: ""
 	filename: "electricity"
 	group: ""
-	icon: "esoterra_core:electrolyser"
+	icon: "powergrid:copper_coil"
 	id: "6E20C1F41CA459A1"
 	images: [ ]
 	order_index: 5
@@ -11,15 +11,15 @@
 	quests: [
 		{
 			dependencies: [
-				"29CC8F5AB0429C0C"
-				"77A54992179DB0AA"
+				"72D10DA6E05DEDBB"
+				"541D0DC718F4FF4B"
 			]
 			description: [
 				"Power Grid adds real circuits: generators, wire, transformers and devices that care about volts and amps. Its own Ponder scenes explain its parts better than this book could."
 				""
 				"Here its parts are made as real ones are: wire drawn on a Coil Winder, carbon resistors, steel magnets, glass insulators, and Bakelite boards etched in ferric chloride."
 				""
-				"&7JEI: the Coiling tab. Ponder: the Coil Winder.&r"
+				"&7Ponder: the Coil Winder.&r"
 			]
 			id: "79D3C636DD73D69C"
 			rewards: [ ]
@@ -43,29 +43,7 @@
 		{
 			dependencies: [
 				"79D3C636DD73D69C"
-				"4C34D16860176D81"
-				"417852A32B92B847"
-			]
-			description: [
-				"Power Grid's finer parts are soldered together. Two parts tin to one of lead, melted together, make solder: a campfire under the crucible is enough. Cast it into bars and draw them into wire on the Coil Winder."
-			]
-			id: "698AF0BD57A22B9D"
-			rewards: [ ]
-			subtitle: "Tin and lead, in every joint"
-			tasks: [
-				{
-					id: "7FA24D10AE0BF28A"
-					item: "esoterra_core:solder_wire"
-					type: "item"
-				}
-			]
-			title: "Solder"
-			x: 1.75d
-			y: 1.75d
-		}
-		{
-			dependencies: [
-				"79D3C636DD73D69C"
+				"3AC9A7994C4F9DC0"
 			]
 			description: [
 				"Power Grid's coils come off the Coil Winder: copper wire into a Copper Coil, iron wire round a brick into a Resistive Coil. The faster it turns, the faster it winds."
@@ -89,6 +67,8 @@
 		{
 			dependencies: [
 				"6AEF9F7DC91405D5"
+				"29CC8F5AB0429C0C"
+				"77A54992179DB0AA"
 				"2468E92E3AA7A9B7"
 			]
 			description: [
@@ -98,6 +78,8 @@
 			]
 			id: "319C7C5E0FF2477D"
 			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
 			subtitle: "Rotation into current"
 			tasks: [
 				{
@@ -139,96 +121,6 @@
 		{
 			dependencies: [
 				"4B4A1C9CC8E643DD"
-				"670869AA09CABEE6"
-			]
-			description: [
-				"An Electrolyser goes on the side of a basin or vat and splits what's inside, through two Carbon Electrodes: the anode (+) first, then the cathode."
-				""
-				"Like a real cell, it passes almost nothing below about 4 V and far too much well above, so step the voltage down or wire several in series. The anode burns away as it works."
-				""
-				"&7Ponder: the Electrolyser. JEI: the Electrolysis tab.&r"
-			]
-			id: "6BD37C7E20889D52"
-			rewards: [ ]
-			shape: "hexagon"
-			size: 1.5d
-			subtitle: "Volts to start, amps to work"
-			tasks: [
-				{
-					id: "2157AA0C79269652"
-					item: "esoterra_core:electrolyser"
-					type: "item"
-				}
-				{
-					id: "6448E4D5A111D8F7"
-					item: "esoterra_core:carbon_electrode"
-					type: "item"
-				}
-				{
-					icon: "esoterra_core:carbon_electrode"
-					id: "1FA333E8B8894885"
-					observe_type: 2
-					timer: 10L
-					title: "Look at an Electrolyser with both electrodes"
-					to_observe: "esoterra_core:electrolyser[anode=true,cathode=true]"
-					type: "observation"
-				}
-			]
-			title: "The Electrolyser"
-			x: 7.0d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"4718C7B7C98B7081"
-			]
-			description: [
-				"Water taken in an ocean or beach biome, by bucket, pump or hose pulley, is salt water."
-				""
-				"It fills Power Grid's batteries too: copper and zinc in brine, like Volta's first pile."
-			]
-			id: "41213510650AA21C"
-			rewards: [ ]
-			subtitle: "Only from the sea"
-			tasks: [
-				{
-					id: "2A4ECAED6F1910C7"
-					item: "esoterra_core:salt_water_bucket"
-					type: "item"
-				}
-			]
-			title: "Salt Water"
-			x: 8.75d
-			y: 1.75d
-		}
-		{
-			dependencies: [
-				"6BD37C7E20889D52"
-				"41213510650AA21C"
-				"764E14D4DF0D32B5"
-			]
-			description: [
-				"Split salt water for chlorine, hydrogen and caustic soda. On a basin the gases escape, and loose chlorine rolls out as a low yellow-green cloud that hurts anything breathing and kills the plants under it. A vat keeps both gases, ready to pipe away."
-				""
-				"Iron stirred with chlorine and water in a vat makes ferric chloride, the etchant hobbyists still use on circuit boards."
-			]
-			id: "5EEDEEC2867C3143"
-			rewards: [ ]
-			subtitle: "Splitting the sea"
-			tasks: [
-				{
-					id: "609ED27AF6DDEDE7"
-					item: "esoterra_core:ferric_chloride_bucket"
-					type: "item"
-				}
-			]
-			title: "Chlorine"
-			x: 8.75d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"4B4A1C9CC8E643DD"
 			]
 			description: [
 				"A Spark Plug screws into a Furnace's or Steel Furnace's side or back and, from about 900 V, sparks its fuel alight. A switch or relay in its circuit decides when."
@@ -247,8 +139,8 @@
 				}
 			]
 			title: "The Spark Plug"
-			x: 5.25d
-			y: -1.75d
+			x: 7.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
@@ -276,7 +168,56 @@
 		}
 		{
 			dependencies: [
-				"07AC5A965A84976D"
+				"79D3C636DD73D69C"
+				"4378878CA9F22A01"
+				"417852A32B92B847"
+			]
+			description: [
+				"Power Grid's finer parts are soldered together. Two parts tin to one of lead, melted together, make solder: a campfire under the crucible is enough. Cast it into bars and draw them into wire on the Coil Winder."
+			]
+			id: "698AF0BD57A22B9D"
+			rewards: [ ]
+			subtitle: "Tin and lead, in every joint"
+			tasks: [
+				{
+					id: "7FA24D10AE0BF28A"
+					item: "esoterra_core:solder_wire"
+					type: "item"
+				}
+			]
+			title: "Solder"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"79D3C636DD73D69C"
+				"211EDAB3AE1ED6F2"
+			]
+			description: [
+				"Run a Pressurizer backwards and it pulls a vacuum, sealing whatever lies in its vessel over a &6Hot&r fire. Power Grid's light bulbs and vacuum tubes are made this way now, not by hand."
+				""
+				"Deeper vacuums need more speed: bulbs seal from 128 RPM, tubes from 256, and the cathode ray tube needs 512."
+				""
+				"&7Ponder: the Pressurizer.&r"
+			]
+			id: "3DF657EDB3006F1C"
+			rewards: [ ]
+			subtitle: "The Pressurizer, run backwards"
+			tasks: [
+				{
+					id: "17BB141AAC07B404"
+					item: "powergrid:light_bulb"
+					type: "item"
+				}
+			]
+			title: "Vacuum Sealing"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"1507D5C8C34759E1"
 				"417852A32B92B847"
 			]
 			description: [
@@ -298,13 +239,13 @@
 				}
 			]
 			title: "Lead-Acid Battery"
-			x: 7.0d
+			x: 5.25d
 			y: -1.75d
 		}
 		{
 			dependencies: [
-				"37850B33140A98BF"
-				"0F1BA0A8623F6A0C"
+				"33985E4CA0475CF3"
+				"4EA5CCF85AF6EEFD"
 				"008AD6AA8A865A86"
 				"5AF40633E36AE46C"
 			]
@@ -325,12 +266,79 @@
 				}
 			]
 			title: "Sodium-Sulfur Battery"
-			x: 8.75d
+			x: 7.0d
 			y: -1.75d
+		}
+		{
+			dependencies: [
+				"488876A9C1DE16B0"
+			]
+			description: [
+				"A press binds quartz and coke with pitch into a briquette, and in the Arc Furnace the coke takes the quartz's oxygen. What's left is silicon, 98% pure, which is far too dirty for a chip."
+			]
+			id: "5BBCCBAFAA770813"
+			rewards: [ ]
+			subtitle: "Quartz, robbed of its oxygen"
+			tasks: [
+				{
+					id: "28F428EE25B7FB38"
+					item: "esoterra_core:crude_silicon"
+					type: "item"
+				}
+			]
+			title: "Crude Silicon"
+			x: 3.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"5BBCCBAFAA770813"
+				"235B86F05A44489C"
+				"5AF40633E36AE46C"
+			]
+			description: [
+				"Crude silicon in a &6Hot&r Steel Furnace turns hydrogen chloride into crude trichlorosilane, a liquid that boils just under blood heat. Distil the iron out of it."
+				""
+				"Run it with hydrogen through a &bBlazing&r Steel Furnace and pure silicon settles in the tray, giving the hydrogen chloride back for another round. Chip-grade silicon is 99.9999999% pure: nine nines."
+			]
+			id: "0E6220A88C8912E0"
+			rewards: [ ]
+			subtitle: "As pure as anything gets"
+			tasks: [
+				{
+					id: "03549A5F9CF6ECCE"
+					item: "esoterra_core:polysilicon"
+					type: "item"
+				}
+			]
+			title: "Polysilicon"
+			x: 5.25d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"0E6220A88C8912E0"
+			]
+			description: [
+				"Melt polysilicon into an ingot in the Arc Furnace and saw it into wafers. Power Grid's diodes, transistors, chips and solar panels are all built on them."
+			]
+			id: "67665856049CE00D"
+			rewards: [ ]
+			subtitle: "What chips are made on"
+			tasks: [
+				{
+					id: "3B294160577C220A"
+					item: "esoterra_core:silicon_wafer"
+					type: "item"
+				}
+			]
+			title: "Silicon Wafers"
+			x: 7.0d
+			y: 3.5d
 		}
 	]
 	subtitle: [
-		"Create: Power Grid, and pulling things apart with current"
+		"Create: Power Grid, from wire to chips"
 	]
 	title: "Electricity"
 }
