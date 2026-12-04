@@ -12,9 +12,9 @@
 		{
 			dependencies: [ ]
 			description: [
-				"This book runs from your first fire to the moon. Each quest says what to make and why it works, never how to build it. That part's yours."
+				"This book runs from your first fire to the moon. A quest opens once the ones it needs are done, and says what to make and why it works, never how to build it. That part's yours."
 				""
-				"JEI has every recipe and the heat, speed or charge it needs. Ponder has the details: hover over an item and hold W. Engineer's Goggles show what a placed block is doing."
+				"Ponder has the details: hover over an item and hold W. Engineer's Goggles show what a placed block is doing."
 				""
 				"Turning, Heat and Cooling is a box of tips rather than a road. Read them as they open."
 			]
@@ -42,7 +42,7 @@
 			description: [
 				"Wooden and stone tools are gone, and fists won't break logs. Knap flint from gravel on any stone, and make the hatchet first: it crafts in your inventory, and broken leaves drop its stick."
 				""
-				"Flint is quick but brittle: 5,300 years ago, Ötzi the Iceman carried an antler tool just to resharpen his. Pack spares, and later a Millstone turns gravel into flint every time."
+				"Flint is quick but brittle, so pack spares. Later, a Millstone turns gravel into flint every time."
 				""
 				"&7Ponder: flint.&r"
 			]
@@ -167,8 +167,6 @@
 				"Every fire sits on one scale: &eWarm&r, &6Hot&r, &cSearing&r, &bBlazing&r. Each recipe has a minimum, and every level above it halves the time."
 				""
 				"Wood burns &eWarm&r, as does a campfire or magma block under the Furnace: enough to char logs and fire clay into bricks and terracotta. A Furnace on a campfire stays &eWarm&r forever, for free."
-				""
-				"&7JEI: the Furnace tab gives each firing's heat, and the Furnace Heat tab shows what burns how hot.&r"
 			]
 			id: "466E58C303880A27"
 			rewards: [ ]
@@ -217,7 +215,7 @@
 				""
 				"Ores melt too, some hotter than their metal, and metals that meet inside alloy. Old tools melt for half the metal that went into them."
 				""
-				"&7JEI: the Melting and Alloying tabs. Ponder: the crucible.&r"
+				"&7Ponder: the crucible.&r"
 			]
 			id: "6E7BF491CDFA83F6"
 			rewards: [ ]
@@ -240,7 +238,7 @@
 			description: [
 				"Turn a crucible's shaft and it tips, pouring onto whatever's in front. A hand crank of stone does it, no iron needed."
 				""
-				"On the ground, metal sets as rough metal, and a pickaxe breaks it back into ingots and nuggets. Messy, but it's copper and tin long before iron. Aim carefully."
+				"On the ground, metal sets as rough metal, and a pickaxe breaks it back into ingots and nuggets. Messy, but it works. Aim carefully."
 				""
 				"&7Ponder: the crucible.&r"
 			]
@@ -251,11 +249,6 @@
 				{
 					id: "13FB25D84A6EAC31"
 					item: "create:hand_crank"
-					type: "item"
-				}
-				{
-					id: "40A5E129A077670F"
-					item: "minecraft:copper_ingot"
 					type: "item"
 				}
 			]
@@ -293,34 +286,10 @@
 		}
 		{
 			dependencies: [
-				"417852A32B92B847"
-			]
-			description: [
-				"Three copper to one tin, packed in clay as a bronze mix and fired &6Hot&r, come out as four bronze ingots, and the crucible alloys them too. Tin is the precious part: Bronze Age traders carried it thousands of kilometres."
-				""
-				"Bronze tools last three times as long as flint, and there's a sword. Gold quartz and diamonds still want iron."
-			]
-			icon: "esoterra_core:bronze_ingot"
-			id: "44C0EF2D2157F08C"
-			rewards: [ ]
-			subtitle: "The first alloy, before iron"
-			tasks: [
-				{
-					id: "308BCD6D1412EA0A"
-					item: "esoterra_core:bronze_pickaxe"
-					type: "item"
-				}
-			]
-			title: "Bronze"
-			x: 10.5d
-			y: 3.5d
-		}
-		{
-			dependencies: [
 				"690A67A6D21199B1"
 			]
 			description: [
-				"Fire coal at &6Hot&r and it cokes into Coal Coke, which burns &cSearing&r, the heat iron needs, and lasts twice as long. Abraham Darby first smelted iron with coke in 1709, so ironworks no longer had to eat forests for charcoal."
+				"Fire coal at &6Hot&r and it cokes into Coal Coke, which burns &cSearing&r, the heat iron needs, and lasts twice as long. Iron was first smelted with coke in 1709, so ironworks no longer had to eat forests for charcoal."
 				""
 				"Coking also leaves coal tar in a tank inside the Furnace. Past a bucket it burns off at the chimney, so ignore it for now. Later, that black goo is one of the most useful things you make."
 			]
@@ -345,7 +314,7 @@
 			description: [
 				"Get a Furnace to &cSearing&r: Coal Coke or blaze rods in the firebox, or soul fire, a soul campfire or a fed Blaze Burner underneath."
 				""
-				"&cSearing&r is where copper, iron, steel and brass begin. Goggles show a Furnace's exact heat, its fuel and what each slot is waiting for, and a comparator reads its heat."
+				"&cSearing&r is where copper, iron, steel and brass begin, and a basin on a &cSearing&r Furnace counts as heated, as on a fed Blaze Burner. Goggles show a Furnace's exact heat, its fuel and what each slot is waiting for, and a comparator reads its heat."
 			]
 			id: "5CF0F2FE999D2187"
 			rewards: [ ]
@@ -373,6 +342,54 @@
 				"5CF0F2FE999D2187"
 			]
 			description: [
+				"Copper melts at &cSearing&r. Native copper and malachite go into the crucible as they are, chalcopyrite once it's roasted into matte."
+				""
+				"It's what fast shafts, casings, pipes and Power Grid's wire are made of."
+			]
+			id: "72D10DA6E05DEDBB"
+			rewards: [ ]
+			subtitle: "The first metal machines want"
+			tasks: [
+				{
+					id: "1418E112025E6426"
+					item: "minecraft:copper_ingot"
+					type: "item"
+				}
+			]
+			title: "Copper"
+			x: 10.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"417852A32B92B847"
+				"72D10DA6E05DEDBB"
+			]
+			description: [
+				"Three copper to one tin, packed in clay as a bronze mix and fired &6Hot&r, come out as four bronze ingots, and the crucible alloys them too. Tin is the precious part: Bronze Age traders carried it thousands of kilometres."
+				""
+				"Bronze tools last three times as long as flint, and there's a sword. Gold quartz and diamonds still want iron."
+			]
+			icon: "esoterra_core:bronze_ingot"
+			id: "44C0EF2D2157F08C"
+			rewards: [ ]
+			subtitle: "The first alloy, before iron"
+			tasks: [
+				{
+					id: "308BCD6D1412EA0A"
+					item: "esoterra_core:bronze_pickaxe"
+					type: "item"
+				}
+			]
+			title: "Bronze"
+			x: 10.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"72D10DA6E05DEDBB"
+			]
+			description: [
 				"Melt copper and zinc in one crucible at &cSearing&r and pour brass, which is more than real smiths could do for centuries: zinc boils at 907 °C, before copper even melts, so they soaked zinc vapour into hot copper instead."
 				""
 				"Zinc comes from sphalerite: roast it &6Hot&r into zinc calcine, which melts &cSearing&r. You'll want brass for Mechanical Crafters, which come in nothing else."
@@ -388,8 +405,60 @@
 				}
 			]
 			title: "Brass"
-			x: 10.5d
+			x: 12.25d
 			y: 1.75d
+		}
+		{
+			dependencies: [
+				"6F9E6EF8E326CDB4"
+				"3AC9A7994C4F9DC0"
+			]
+			description: [
+				"A press in a basin rams sand round an ingot or block to make a mold. Set one under a crucible's lip, or on a depot or belt: a full mold sets in two seconds and the casting breaks out clean."
+				""
+				"A crucible pours into a tank, a basin or another crucible too."
+				""
+				"&7Ponder: the crucible.&r"
+			]
+			id: "4378878CA9F22A01"
+			rewards: [ ]
+			subtitle: "Tip it into sand"
+			tasks: [
+				{
+					id: "526BF62C6E82C843"
+					item: "esoterra_core:sand_ingot_mold"
+					type: "item"
+				}
+			]
+			title: "Sand Molds"
+			x: 7.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"6E7BF491CDFA83F6"
+			]
+			description: [
+				"Twenty-seven crucibles in a 3x3x3 cube join into one big crucible. Heat all nine columns and it melts and pours nine times as fast. Tipping it takes real muscle."
+			]
+			id: "1E9F8F26D0AD5190"
+			optional: true
+			rewards: [ ]
+			subtitle: "Twenty-seven as one"
+			tasks: [
+				{
+					icon: "esoterra_core:crucible"
+					id: "14C5D1B2E6CCB0FE"
+					observe_type: 2
+					timer: 10L
+					title: "Look at a big crucible"
+					to_observe: "esoterra_core:crucible[formed=true]"
+					type: "observation"
+				}
+			]
+			title: "The Big Crucible"
+			x: 5.25d
+			y: 3.5d
 		}
 	]
 	subtitle: [

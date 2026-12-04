@@ -6,13 +6,12 @@
 	icon: "esoterra_core:steel_furnace"
 	id: "6919BD736A32B311"
 	images: [ ]
-	order_index: 7
+	order_index: 8
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: [
 				"76805D734AD34BD5"
-				"670861ACF270D86D"
 			]
 			description: [
 				"Use Steel Casing on a Furnace for a Steel Furnace. It fires what a Furnace fires and heats what's on top the same way, but burns only fluid fuel pumped up from underneath, and still needs lighting."
@@ -38,11 +37,10 @@
 		{
 			dependencies: [
 				"48D6B6311A24539C"
+				"670861ACF270D86D"
 			]
 			description: [
 				"Lit, it burns every drop that arrives, and how hot depends on the fuel and how fast it comes, so the pump is your thermostat. Each fuel has a ceiling: wood spirit stops at &6Hot&r, ethanol and coal tar at &cSearing&r."
-				""
-				"&7JEI: the Steel Furnace Fuel tab.&r"
 			]
 			id: "66503F11B0F24374"
 			rewards: [ ]
@@ -65,10 +63,10 @@
 		{
 			dependencies: [
 				"66503F11B0F24374"
-				"5EEDEEC2867C3143"
+				"281D3C0BF60C95A1"
 			]
 			description: [
-				"Only the richest fuels reach &bBlazing&r: hydrogen and ethylene, and later fuel gas. At &bBlazing&r a Steel Furnace superheats a boiler or basin on top, like a Blaze Burner on Blaze Cake."
+				"Only the richest fuels reach &bBlazing&r: hydrogen and ethylene, and later fuel gas. Hydrogen comes off salt water split in a vat. At &bBlazing&r a Steel Furnace superheats a boiler or basin on top, like a Blaze Burner on Blaze Cake."
 			]
 			id: "5AF40633E36AE46C"
 			rewards: [ ]
@@ -95,7 +93,7 @@
 			description: [
 				"The Pressurizer is a steel machine with a piston pump inside, and its speed is its pressure: each job has a minimum speed, and faster works quicker. It's a beast to turn, so gear it up."
 				""
-				"&7JEI: the Pressurizing tab. Ponder: the Pressurizer.&r"
+				"&7Ponder: the Pressurizer.&r"
 			]
 			id: "211EDAB3AE1ED6F2"
 			rewards: [ ]
@@ -119,7 +117,7 @@
 				"008AD6AA8A865A86"
 			]
 			description: [
-				"Ethanol over alumina, in a Steel Furnace at &6Hot&r or a hot tube, turns to ethylene gas. A Pressurizer at full steel speed over &eWarm&r heat or more squeezes that into pellets, the way ICI's chemists stumbled on polyethylene in 1933: squeezing ethylene very, very hard."
+				"Ethanol over alumina, in a Steel Furnace at &6Hot&r or a hot tube, turns to ethylene gas. A Pressurizer at full steel speed over &eWarm&r heat or more squeezes that into pellets, the way polyethylene was stumbled on in 1933: squeezing ethylene very, very hard."
 				""
 				"Pellets pressed over a heated basin make a Polyethylene Bushing. Every aluminium and titanium bracket and casing takes one."
 			]
@@ -140,33 +138,7 @@
 		{
 			dependencies: [
 				"50BDB9AB61AE564C"
-				"44DB9B8C2FC1DCE2"
-			]
-			description: [
-				"Aluminium Casing takes a Polyethylene Bushing and is the base for aluminium gearboxes, clutches, gearshifts, chain drives and machines: steel's speed with no drag, if you mind the heat."
-				""
-				"Aluminium supports warm up as they turn. The cooling tips are in Turning, Heat and Cooling."
-			]
-			id: "22308AEB6DC1499F"
-			rewards: [ ]
-			shape: "hexagon"
-			size: 1.5d
-			subtitle: "Aluminium supports at last"
-			tasks: [
-				{
-					id: "2BAD4C84698983D7"
-					item: "esoterra_core:aluminium_casing"
-					type: "item"
-				}
-			]
-			title: "Aluminium Casing"
-			x: 3.5d
-			y: 1.75d
-		}
-		{
-			dependencies: [
-				"50BDB9AB61AE564C"
-				"5EEDEEC2867C3143"
+				"281D3C0BF60C95A1"
 			]
 			description: [
 				"Chlorine and ethylene stirred in a vat over ferric chloride make ethylene dichloride. A Steel Furnace cracks that at &cSearing&r into vinyl chloride, a Pressurizer squeezes that into PVC resin, and a press makes the resin into sheets for pipes."
@@ -185,29 +157,6 @@
 			]
 			title: "PVC Pipes"
 			x: 1.75d
-			y: 3.5d
-		}
-		{
-			dependencies: [
-				"3F805F9CA871A2D4"
-			]
-			description: [
-				"Cracking ethylene dichloride gives off hydrogen chloride. Stir it into water for hydrochloric acid, or split it back into chlorine and hydrogen with an Electrolyser."
-				""
-				"Poured out, the acid strips rust and patina back to bare metal, though wax seals metal against it. Let loose, hydrogen chloride hangs as a mist that rusts the metal under it."
-			]
-			id: "11220AE969A46307"
-			rewards: [ ]
-			subtitle: "Rust remover"
-			tasks: [
-				{
-					id: "54E2B359418FBDEB"
-					item: "esoterra_core:hydrochloric_acid_bucket"
-					type: "item"
-				}
-			]
-			title: "Hydrochloric Acid"
-			x: 3.5d
 			y: 3.5d
 		}
 		{
@@ -234,31 +183,6 @@
 			title: "Pressurised Steam"
 			x: 0.0d
 			y: 3.5d
-		}
-		{
-			dependencies: [
-				"211EDAB3AE1ED6F2"
-			]
-			description: [
-				"Run a Pressurizer backwards and it pulls a vacuum, sealing whatever lies in its vessel over a &6Hot&r fire. Power Grid's light bulbs and vacuum tubes are made this way now, not by hand."
-				""
-				"Deeper vacuums need more speed: bulbs seal from 128 RPM, tubes from 256, and the cathode ray tube needs 512."
-				""
-				"&7JEI: the Vacuum Sealing tab. Ponder: the Pressurizer.&r"
-			]
-			id: "57EB3C92DD68A1E7"
-			rewards: [ ]
-			subtitle: "The Pressurizer, run backwards"
-			tasks: [
-				{
-					id: "7BD75EBA67EF0CB7"
-					item: "powergrid:light_bulb"
-					type: "item"
-				}
-			]
-			title: "Vacuum Sealing"
-			x: -1.75d
-			y: 1.75d
 		}
 	]
 	subtitle: [

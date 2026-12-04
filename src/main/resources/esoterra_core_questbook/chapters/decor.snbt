@@ -6,11 +6,13 @@
 	icon: "esoterra_core:offroader_wheel"
 	id: "61E3610D62247B9E"
 	images: [ ]
-	order_index: 13
+	order_index: 15
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: [ ]
+			dependencies: [
+				"39E181355BA6BAE4"
+			]
 			description: [
 				"Mechanical bearings, pistons, gantries and rope pulleys come in every wood, before you have andesite alloy, so drawbridges and gates can match what they're built into."
 			]
@@ -149,6 +151,7 @@
 		{
 			dependencies: [
 				"0066D6427AE070DE"
+				"72D10DA6E05DEDBB"
 			]
 			description: [
 				"Leave copper in vinegar in a basin with nothing over it and it grows verdigris, the green crust on old copper roofs. That's teal dye. White pales it to aqua."
@@ -170,11 +173,12 @@
 		}
 		{
 			dependencies: [
-				"64207D5B90DBDEF5"
+				"1507C0D6C030E902"
 				"670869AA09CABEE6"
+				"0066D6427AE070DE"
 			]
 			description: [
-				"Nitrate light oil into nitrobenzene, then cook that with iron and vinegar into aniline. All basin work; JEI has each step."
+				"Nitrate light oil into nitrobenzene, then cook that with iron and vinegar into aniline: all basin work."
 				""
 				"Every coal tar dye starts here, indigo included, which is only fair: aniline was first distilled out of indigo and is named for anil, the indigo plant."
 				""
@@ -199,7 +203,7 @@
 		{
 			dependencies: [
 				"669786AA9FFC320E"
-				"11220AE969A46307"
+				"235B86F05A44489C"
 			]
 			description: [
 				"Aniline, hydrochloric acid, sodium nitrite and ice give a diazo salt, and diazo salts are fussy. Unless ice or snow touches whatever holds one, or it stands somewhere cold enough to snow, it breaks down, which is why real dye works keep theirs on ice too. Heat ruins it outright."
@@ -220,7 +224,7 @@
 		}
 		{
 			dependencies: [
-				"07AC5A965A84976D"
+				"1507D5C8C34759E1"
 				"71CDBD5925ABB162"
 			]
 			description: [
@@ -242,8 +246,8 @@
 		}
 		{
 			dependencies: [
-				"07AC5A965A84976D"
-				"71CDBD5925ABB162"
+				"1507D5C8C34759E1"
+				"1507C0D6C030E902"
 			]
 			description: [
 				"Naphthol, sodium nitrite and ferric chloride make naphthol green, an old dark green for wool. White pales it to sage."
@@ -267,7 +271,7 @@
 				"669786AA9FFC320E"
 			]
 			description: [
-				"Aniline and bleach make plum. Aniline made the first coal tar dye too: mauve, in 1856, when 18-year-old William Perkin, trying to make quinine, started the synthetic dye industry by accident."
+				"Aniline and bleach make plum. Aniline made the first coal tar dye too: mauve, in 1856, when an 18-year-old trying to make a malaria drug started the synthetic dye industry by accident."
 				""
 				"It's one of five colours only the dye works makes."
 			]
@@ -350,7 +354,10 @@
 			y: 3.5d
 		}
 		{
-			dependencies: [ ]
+			dependencies: [
+				"72D10DA6E05DEDBB"
+				"3AC9A7994C4F9DC0"
+			]
 			description: [
 				"Latex runs under a jungle tree's bark. Fit a Tree Tap to a living trunk, one with its own leaves on top, and it drips into a basin or tank below, a millibucket a second: tap a grove, not a tree."
 				""
@@ -372,8 +379,10 @@
 		}
 		{
 			dependencies: [
-				"50BDB9AB61AE564C"
-				"0F1BA0A8623F6A0C"
+				"211EDAB3AE1ED6F2"
+				"4EA5CCF85AF6EEFD"
+				"2A3F16D2B751D16F"
+				"008AD6AA8A865A86"
 			]
 			description: [
 				"Ethanol over a Zinc Catalyst, zinc oxide pressed with alumina, comes off a &6Hot&r Steel Furnace or hot tube as butadiene. A Pressurizer squeezes that with a touch of molten sodium into polybutadiene: Buna, for BUtadiene and NAtrium, sodium's Latin name."
@@ -421,6 +430,7 @@
 			dependencies: [
 				"2C1CE80B0EF2743E"
 				"77A54992179DB0AA"
+				"2468E92E3AA7A9B7"
 			]
 			description: [
 				"Rubber pressed hot round a steel bead makes a tyre, and a tyre on a steel rim makes a wheel."
@@ -443,6 +453,7 @@
 		{
 			dependencies: [
 				"77A54992179DB0AA"
+				"2468E92E3AA7A9B7"
 			]
 			description: [
 				"A steel ladder frame with its gearbox and shafts already in. Set it down where the car will stand: everything else is fitted on the spot."

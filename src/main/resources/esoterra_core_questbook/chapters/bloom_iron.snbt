@@ -16,7 +16,7 @@
 			description: [
 				"Iron ore no longer smelts into ingots. Fire bog iron, hematite or magnetite at &cSearing&r for a glowing Iron Bloom: spongy iron full of slag that has to be beaten out, the way bloomeries made iron for thousands of years before the blast furnace."
 				""
-				"&7Ponder: the iron bloom. JEI: the Furnace and Striking Blooms tabs.&r"
+				"&7Ponder: the iron bloom.&r"
 			]
 			id: "21A22298535A522F"
 			rewards: [ ]
@@ -34,7 +34,7 @@
 		}
 		{
 			dependencies: [
-				"21A22298535A522F"
+				"690A67A6D21199B1"
 			]
 			description: [
 				"Your first blooms meet a Stone Anvil: four strikes a bloom. It cracks as you work and crumbles after about fifteen. No menu, no repairs: it's a rock you hit things on."
@@ -50,11 +50,12 @@
 				}
 			]
 			title: "A Stone Anvil"
-			x: 1.75d
-			y: 0.0d
+			x: 0.0d
+			y: 1.75d
 		}
 		{
 			dependencies: [
+				"21A22298535A522F"
 				"2B464E5EC7982C1A"
 			]
 			description: [
@@ -75,7 +76,7 @@
 				}
 			]
 			title: "Iron"
-			x: 3.5d
+			x: 1.75d
 			y: 0.0d
 		}
 		{
@@ -97,7 +98,7 @@
 				}
 			]
 			title: "Slag"
-			x: 5.25d
+			x: 3.5d
 			y: -1.75d
 		}
 		{
@@ -119,59 +120,7 @@
 				}
 			]
 			title: "The Mechanical Press"
-			x: 5.25d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"3AC9A7994C4F9DC0"
-				"6F9E6EF8E326CDB4"
-			]
-			description: [
-				"A press in a basin rams sand round an ingot or block to make a mold. Set one under a crucible's lip, or on a depot or belt: a full mold sets in two seconds and the casting breaks out clean."
-				""
-				"A crucible pours into a tank, a basin or another crucible too."
-				""
-				"&7JEI: the Casting tab. Ponder: the crucible.&r"
-			]
-			id: "4C34D16860176D81"
-			rewards: [ ]
-			subtitle: "Tip it into sand"
-			tasks: [
-				{
-					id: "62DC54E538B15C38"
-					item: "esoterra_core:sand_ingot_mold"
-					type: "item"
-				}
-			]
-			title: "Sand Molds"
-			x: 7.0d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"4C34D16860176D81"
-			]
-			description: [
-				"Twenty-seven crucibles in a 3x3x3 cube join into one big crucible. Heat all nine columns and it melts and pours nine times as fast. Tipping it takes real muscle."
-			]
-			id: "3D7C7505968AE404"
-			optional: true
-			rewards: [ ]
-			subtitle: "Twenty-seven as one"
-			tasks: [
-				{
-					icon: "esoterra_core:crucible"
-					id: "341C3F6A06E7D9B9"
-					observe_type: 2
-					timer: 10L
-					title: "Look at a big crucible"
-					to_observe: "esoterra_core:crucible[formed=true]"
-					type: "observation"
-				}
-			]
-			title: "The Big Crucible"
-			x: 8.75d
+			x: 3.5d
 			y: 0.0d
 		}
 	]

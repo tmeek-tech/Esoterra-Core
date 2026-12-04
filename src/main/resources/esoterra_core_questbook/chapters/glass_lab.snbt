@@ -32,7 +32,7 @@
 				}
 			]
 			title: "Coal Tar"
-			x: 0.0d
+			x: 1.75d
 			y: -1.75d
 		}
 		{
@@ -54,7 +54,7 @@
 				}
 			]
 			title: "Wood Spirit"
-			x: 0.0d
+			x: 1.75d
 			y: 1.75d
 		}
 		{
@@ -80,7 +80,7 @@
 				}
 			]
 			title: "Lab Glass"
-			x: 1.75d
+			x: 0.0d
 			y: 0.0d
 		}
 		{
@@ -92,7 +92,7 @@
 				""
 				"A bucket comes over cut by cut, lightest first, each into its own flask on the cow receiver, which is named for the udder it looks like."
 				""
-				"&7JEI: the Distilling tab. Ponder: the still head.&r"
+				"&7Ponder: the still head.&r"
 			]
 			id: "3120A738668C125F"
 			rewards: [ ]
@@ -115,7 +115,7 @@
 				}
 			]
 			title: "The Still"
-			x: 3.5d
+			x: 1.75d
 			y: 0.0d
 		}
 		{
@@ -139,7 +139,7 @@
 				}
 			]
 			title: "Splitting Coal Tar"
-			x: 5.25d
+			x: 3.5d
 			y: -1.75d
 		}
 		{
@@ -163,12 +163,12 @@
 				}
 			]
 			title: "Splitting Wood Spirit"
-			x: 5.25d
+			x: 3.5d
 			y: 1.75d
 		}
 		{
 			dependencies: [
-				"0066D6427AE070DE"
+				"3120A738668C125F"
 			]
 			description: [
 				"Buckets only lift whole buckets. A flask carries any amount of one liquid, up to a bucket: take a cut out of the cow receiver and pour it wherever it's needed."
@@ -187,17 +187,16 @@
 				}
 			]
 			title: "Flasks"
-			x: 5.25d
-			y: 3.5d
+			x: 0.0d
+			y: 1.75d
 		}
 		{
 			dependencies: [
 				"3120A738668C125F"
+				"541D0DC718F4FF4B"
 			]
 			description: [
 				"Sugar in water ferments into wash by itself, in a cool basin with nothing working it or in a vat. Distil the wash at &eWarm&r for ethanol, which fuels the Steel Furnace and leads to ethylene."
-				""
-				"&7JEI: the Fermenting tab.&r"
 			]
 			id: "2A3F16D2B751D16F"
 			rewards: [ ]
@@ -210,17 +209,18 @@
 				}
 			]
 			title: "Wash and Ethanol"
-			x: 5.25d
+			x: 3.5d
 			y: 0.0d
 		}
 		{
 			dependencies: [
 				"0066D6427AE070DE"
+				"72D10DA6E05DEDBB"
 			]
 			description: [
-				"The hot tube handles catalyst jobs up to &6Hot&r. Run methanol over copper mesh in it and out comes formaldehyde."
+				"The hot tube handles the Steel Furnace's catalyst jobs up to &6Hot&r, a little at a time. Run methanol over copper mesh in it and out comes formaldehyde."
 				""
-				"&7JEI: the Steel Furnace tab lists the hot tube's jobs too. Ponder: the hot tube.&r"
+				"&7Ponder: the hot tube.&r"
 			]
 			id: "5A80D4145EDA62A2"
 			rewards: [ ]
@@ -233,7 +233,7 @@
 				}
 			]
 			title: "Formaldehyde"
-			x: 7.0d
+			x: 5.25d
 			y: 1.75d
 		}
 		{
@@ -242,7 +242,7 @@
 				"3AC9A7994C4F9DC0"
 			]
 			description: [
-				"Limestone or chalk fired at &cSearing&r burns to quicklime. Wash it into slaked lime, then mix that with soda ash and water for caustic soda."
+				"Limestone or chalk fired at &cSearing&r burns to quicklime. Wash it into slaked lime, then mix that with soda ash and water for caustic soda. Fans do the washing and mixers the mixing, and both need iron sheet off the press."
 				""
 				"Soda ash comes from kelp, fired to ash and washed, as it did for the Scottish islanders who burned kelp by the ton in the 1700s, for glass and soap."
 			]
@@ -257,7 +257,7 @@
 				}
 			]
 			title: "Caustic Soda"
-			x: 7.0d
+			x: 5.25d
 			y: -3.5d
 		}
 		{
@@ -268,9 +268,9 @@
 			description: [
 				"Stand tanks on a full layer of Create's andesite scaffolding and they form a vat. It's closed, so it keeps the gases a basin would lose, and it holds up to four fluids at once in layers."
 				""
-				"Left alone it settles and ferments. A mixer of the vat's own metal on its side stirs it: copper for Create's copper tanks."
+				"Left alone it settles and ferments. A mixer of the vat's own metal on its side stirs it: copper for Create's copper tanks, so use copper casing on a mixer."
 				""
-				"&7JEI: the Vat Mixing tab. Ponder: the copper mixer.&r"
+				"&7Ponder: the copper mixer.&r"
 			]
 			id: "764E14D4DF0D32B5"
 			rewards: [ ]
@@ -288,7 +288,7 @@
 				}
 			]
 			title: "A Vat"
-			x: 8.75d
+			x: 7.0d
 			y: -3.5d
 		}
 		{
@@ -311,7 +311,7 @@
 				}
 			]
 			title: "Phenol"
-			x: 8.75d
+			x: 7.0d
 			y: -1.75d
 		}
 		{
@@ -322,7 +322,7 @@
 			description: [
 				"Press phenol and formaldehyde together in a heated basin and they set into Bakelite. It's an ingredient, never a material for parts."
 				""
-				"With steel, it unlocks Create: Power Grid, and electrics are where it began: Leo Baekeland made it in 1907, and most of his early batches went into electrical insulators."
+				"Power Grid's generator, the Electrolyser and the Spark Plug all take it. Electrics are where it began: it was first made in 1907, and most early batches went into electrical insulators."
 			]
 			id: "29CC8F5AB0429C0C"
 			rewards: [ ]
@@ -337,7 +337,7 @@
 				}
 			]
 			title: "Bakelite"
-			x: 10.5d
+			x: 8.75d
 			y: 0.0d
 		}
 	]
