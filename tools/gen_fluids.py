@@ -88,7 +88,9 @@ LOOKS = {
     'hot_creosote': {'kind': 'tar', 'body': 0x503A22, 'light': 0xB09C74, 'hot': True},
     'hot_vinegar': {'kind': 'clear', 'body': 0xE0C48A, 'alpha': 170, 'hot': True},
     # ----- crude oil and its cuts (0.33.0)
-    'crude_oil': {'kind': 'tar', 'body': 0x2C2318, 'light': 0x90887A, 'film': True, 'pool': True},
+    # crude oil black, not brown (0.99.0, Taran: "Can you make crude oil more black and less brown?"), its lights a
+    # touch softer (`gloss`) so that on a body this dark they stand out from it no more than before
+    'crude_oil': {'kind': 'tar', 'body': 0x1E1D1C, 'light': 0x8C8C90, 'gloss': 0.75, 'film': True, 'pool': True},
     'naphtha': {'kind': 'clear', 'body': 0xEADEB6, 'alpha': 160},
     'kerosene': {'kind': 'clear', 'body': 0xE6DCAE, 'alpha': 165},
     'diesel': {'kind': 'oily', 'body': 0xD6B656, 'alpha': 190},
