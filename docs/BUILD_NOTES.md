@@ -10077,7 +10077,8 @@ only).
 
 Taran wrote on 2026-12-04 at 00:46 UTC: "Can you make crude oil more black and less brown?" Read as: crude oil's still
 and flowing textures, and its fog, turned from a warm brown to black, keeping 0.90.0's even ripples so that its pools
-still tile without lines; no other fluid changes, heavy oil and fuel oil included. Built on main at 0.96.0 (95604522).
+still tile without lines; no other fluid changes, heavy oil and fuel oil included. Built on main at 0.98.0 (a7379d54),
+the shared source.
 
 **Before.** 0.90.0 drew crude oil on a brown body, #2C2318, with lights of a warm grey, #90887A: #2D251A on average, a
 dark brown of saturation 0.43, its red 19 levels over its blue. Its fog, the colour you see with your head in it, was
@@ -10096,13 +10097,15 @@ turn black with it. gen_assets changes `crude_oil_still.png` and `crude_oil_flow
 textures to the limits they held the old ones to (no row or column over 12% off its frame's mean, no pixel under luma
 22, the darkest 2% at least 0.7 of the mean).
 
-**Checked** on 2026-12-04. `./gradlew build`: `esoterra-core-1.20.1-0.99.0.jar`, 10,481,562 bytes, SHA-256
-`ec74019a…b7816df066`. GameTests: 751 of 751 plain, 759 of 759 with `-Pcompanions` and 751 of 751 with
-`-Pquests`, where FTB Quests loaded 14 chapters and 168 quests. gen_assets run twice changed crude oil's two textures and
-nothing else the first time, and nothing the second. In a dev client joined to a dev server, 0.90.0's pool of crude oil
-(32 blocks by 24 in a stone shore, with oil falling down a pillar behind it), seen from the shore, from above, from a
-corner and at the fall, with 0.96.0's textures and the new ones, swapped and reloaded with F3+T: brown before, black
-now, with no lines in any view; the bucket in the hotbar is black. Pictures in `builds/screenshots/0.99.0`.
+**Checked** on 2026-12-04. `./gradlew build`: `esoterra-core-1.20.1-0.99.0.jar`, 10,483,693 bytes, SHA-256
+`bab59078…910ecee051`, in `builds` with its zip. GameTests: 752 of 752 plain, 760 of 760 with `-Pcompanions` and 752 of
+752 with `-Pquests`, where FTB Quests loaded 16 chapters and 169 quests. gen_assets run twice changed crude oil's two
+textures and nothing else the first time, and nothing the second, nor once more after 0.97.0 and 0.98.0 were merged in.
+In a dev client joined to a dev server (on the build before those two were merged in; neither touches a fluid), 0.90.0's
+pool of crude oil (32 blocks by 24 in a stone shore, with oil falling down a pillar behind it), seen from the shore,
+from above, from a corner and at the fall, with 0.96.0's textures and the new ones, swapped and reloaded with F3+T:
+brown before, black now, with no lines in any view; the bucket in the hotbar is black. Pictures in
+`builds/screenshots/0.99.0`.
 
 **Known gaps** (not to fix unless asked): heavy oil and fuel oil, crude oil's cuts, stay the browns 0.88.0 drew them.
 Esoterra: Depths' Seep Beds weren't looked at in that mod itself; they tile the same texture.

@@ -8,25 +8,25 @@ Newest first: [0.99.0](#0990-crude-oil-black-not-brown), [0.98.0](#0980-the-ques
 
 This covers section 137 of [BUILD_NOTES.md](BUILD_NOTES.md): Taran asked, "Can you make crude oil more black and less
 brown?" Crude oil's still and flowing textures are now black with cool grey ripples where they were a warm brown, its
-fog black to match, and its pools still tile without lines; no other fluid changes. Built on main at 0.96.0 (95604522).
-Tested on 2026-12-04 against the same versions as 0.46.1.
+fog black to match, and its pools still tile without lines; no other fluid changes. Built on main at 0.98.0 (a7379d54),
+which is the shared source. Tested on 2026-12-04 against the same versions as 0.46.1.
 
-**Result:** 0.99.0 built with no errors and passed every GameTest in a fresh test world: 751 of 751 plain, 759 of 759
-with `-Pcompanions` and 751 of 751 with `-Pquests`, where FTB Quests loaded 168 quests. In a dev client joined to a dev
+**Result:** 0.99.0 built with no errors and passed every GameTest in a fresh test world: 752 of 752 plain, 760 of 760
+with `-Pcompanions` and 752 of 752 with `-Pquests`, where FTB Quests loaded 169 quests. In a dev client joined to a dev
 server, a pool of crude oil and a fall of it are brown with 0.96.0's textures and black with the new ones, with no lines
 across the pool. Not checked: the jar on a real Forge server, and a Seep Bed in Esoterra: Depths itself.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build`: `esoterra-core-1.20.1-0.99.0.jar`, 10,481,562 bytes, SHA-256 `ec74019a…b7816df066`. Its `mods.toml` says 0.99.0, its crude oil textures are the source's, no PNG carries `caBX`, and nothing of the gametest source set is in it |
-| Generators | Pass | `tools/gen_assets.py` run twice: the first changed `crude_oil_still.png` and `crude_oil_flow.png` and nothing else, the second nothing |
+| Build | Pass | `./gradlew build`: `esoterra-core-1.20.1-0.99.0.jar`, 10,483,693 bytes, SHA-256 `bab59078…910ecee051`; `builds/esoterra-core-1.20.1-0.99.0.zip` holds the same jar. Its `mods.toml` says 0.99.0, its crude oil textures are the source's, no PNG carries `caBX`, and nothing of the gametest source set is in it |
+| Generators | Pass | `tools/gen_assets.py` run twice: the first changed `crude_oil_still.png` and `crude_oil_flow.png` and nothing else, the second nothing; once more after 0.97.0 and 0.98.0 were merged in, nothing |
 | The colour | Pass | Crude oil on average #1F1E1D, saturation 0.06, where it was #2D251A, saturation 0.43 (its red 2 levels over its blue, was 19); mean luma 31 (was 38); fog #1A1918 (was #241C12) |
 | The texture | Pass | Still: sd 0.146 of the mean (was 0.149), the worst row or column of any frame 7.9% off its frame's mean (as before; the test allows 12%), darkest pixel 27 (the test's floor is 22), darkest 2% 0.89 of the mean (was 0.87). Flowing: sd 0.152 of the mean (was 0.146) |
-| GameTests, plain | Pass | 751 of 751, `crudeOilTilesWithoutLines` and `everyChemicalIsDrawnAsWhatItIs` among them |
-| GameTests, with companions | Pass | 759 of 759 |
-| GameTests, with FTB Quests | Pass | 751 of 751 with `-Pquests`: "Loaded 1 chapter groups, 14 chapters, 168 quests, 0 reward tables" |
+| GameTests, plain | Pass | 752 of 752, `crudeOilTilesWithoutLines` and `everyChemicalIsDrawnAsWhatItIs` among them |
+| GameTests, with companions | Pass | 760 of 760 |
+| GameTests, with FTB Quests | Pass | 752 of 752 with `-Pquests`: "Loaded 1 chapter groups, 16 chapters, 169 quests, 0 reward tables" |
 | Review | Pass | The change is two colours, a gloss and a fog colour. Checked: `gloss` scales a tar's lights in both its still and its flowing texture, so the fall matches the pool; `pool` still sends crude oil's still texture through `POOL` and `_even`; no other fluid's texture changed (gen_assets wrote only crude oil's two); heavy oil, whose Javadoc calls it brown, is left alone |
-| In a dev client | Pass | A dev server driven over RCON and a client joined to it, 1280x720: 0.90.0's pool of crude oil, 32 blocks by 24 in a stone shore with oil falling down a pillar behind it, seen from the shore, from above, from a corner and at the fall, each with 0.96.0's textures and the new ones, swapped and reloaded with F3+T. Brown before and black now, with no lines across the pool in any view; the bucket in the hotbar is black ([from the shore](../../builds/screenshots/0.99.0/crude-oil-shore-before-and-after.png), [from a corner](../../builds/screenshots/0.99.0/crude-oil-near-before-and-after.png), [from above](../../builds/screenshots/0.99.0/crude-oil-above-before-and-after.png), [the fall](../../builds/screenshots/0.99.0/crude-oil-fall-before-and-after.png), [the bucket](../../builds/screenshots/0.99.0/crude-oil-bucket-hotbar.png)) |
+| In a dev client | Pass | On the build before 0.97.0 and 0.98.0 were merged in (neither touches a fluid), a dev server driven over RCON and a client joined to it, 1280x720: 0.90.0's pool of crude oil, 32 blocks by 24 in a stone shore with oil falling down a pillar behind it, seen from the shore, from above, from a corner and at the fall, each with 0.96.0's textures and the new ones, swapped and reloaded with F3+T. Brown before and black now, with no lines across the pool in any view; the bucket in the hotbar is black ([from the shore](../../builds/screenshots/0.99.0/crude-oil-shore-before-and-after.png), [from a corner](../../builds/screenshots/0.99.0/crude-oil-near-before-and-after.png), [from above](../../builds/screenshots/0.99.0/crude-oil-above-before-and-after.png), [the fall](../../builds/screenshots/0.99.0/crude-oil-fall-before-and-after.png), [the bucket](../../builds/screenshots/0.99.0/crude-oil-bucket-hotbar.png)) |
 | Not checked | — | The jar on a real Forge server; Esoterra: Depths' Seep Beds themselves |
 
 ## 0.98.0: The quest book regrouped, with true dependencies, no JEI and no names players won't know
