@@ -64,7 +64,7 @@ items (`tools/gen_chem_items.py`). Each molten metal's still and flowing texture
 colours (`tools/gen_molten.py`), the hot metals glowing and those that melt low shining like liquid silver. The
 chemical works' other liquids and gases are drawn as what they are (`tools/gen_fluids.py`): thin ones clear, oils and
 tars glossy, cloudy ones milky, the melts glowing, the cryogenic ones boiling and the gases a haze, and crude oil, which
-generates in pools, in small even ripples that tile without lines; salt, warm and cold water use vanilla's water
+generates in pools, black in small even ripples that tile without lines; salt, warm and cold water use vanilla's water
 textures, tinted. The creosote
 wood, black sand and gold quartz start from a vanilla, Create or Power Grid texture of the same kind, moved to the
 material's colour by `gen_colours.restyle`. The cementation pack and bronze mix are tubs of clay heaped with what goes
