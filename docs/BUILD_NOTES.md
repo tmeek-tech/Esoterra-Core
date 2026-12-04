@@ -9904,3 +9904,70 @@ of 751 with `-Pquests`, where FTB Quests loaded 14 chapters and 168 quests. `gen
 
 **Known gaps** (not to fix unless asked): the book wasn't opened in FTB Quests' own screen in a dev client, so its
 look there is judged from the text and FTB Quests' load count.
+
+## 135. Tin lodes of their own through Esoterra: Depths' Upper Caves (0.97.0)
+
+Taran asked on 2026-12-04 at 00:07 UTC: "Can you make cassiterite generate in the Upper Caves with Depths installed?"
+The Upper Caves are Esoterra: Depths' name for the pack's own caves, from the ground down to the old floor at y -64,
+over its first band and the Blue Reaches. Built on 0.96.0 (5a53bc7b, #92's head, the shared source), which merged into
+main as 95604522 while this was built. Esoterra: Depths needs no change: it makes no tin, and nothing of it touches
+this mod's cassiterite.
+
+**Where tin was** (section 64, 0.45.0). Three formations of cassiterite: the tin lodes (`TIN_LODES`), steep veins
+centred y -48 to 48, a lode in one 208-block cell in four, about two in three under the `ore_bodies/tin` biomes
+(hills, mountains, taiga and birch forest); the Blue Reaches' lodes (`TIN_LODES_DEEP`), y -264 to -96, three slices to
+a 160-block cell, each holding a longer, thicker lode seven times in ten; and stream tin in river sand and gravel. So
+the Upper Caves had tin, but little: about 6 lodes a square kilometre outside the tin biomes and 15 under them, where
+the Blue Reaches have 82 bigger ones.
+
+**What changed** (`ores/Formation.java`, `ores/OreBodies.java`).
+- A new formation at the end of the list (a formation's place seeds its bodies, so none of the others move),
+  `TIN_LODES_UPPER`: steep lodes the tin lodes' size (half sizes 14 to 26 blocks along, 12 to 22 down the dip, 0.8 to
+  1.6 across), centred y -48 to 40, in half the 144-block cells and three in four under the tin biomes, stopping a
+  block under the ground (no hints). With the tin lodes that is about 3.4 times the lodes there were under the tin
+  biomes (51 a square kilometre) and 5.2 times elsewhere (30); the Blue Reaches stay richer.
+- It is drawn only in a world whose bottom is below the old floor, as Depths' is (y -784): a new
+  `Spec.onlyWhereBottomBelow(y)`, the other side of 0.71.1's `onlyWhereBottomAbove`, checked in `OreBodies.drawnIn`,
+  with `Formation.UpperCaves.FLOOR` (-64). A world without the deep layers keeps only the tin lodes up there, as before.
+- Kept: the tin lodes, the Blue Reaches' lodes and stream tin (Claude's reading: the ask adds tin to the Upper Caves
+  rather than moving it there).
+
+**What says so.** Cassiterite's tooltip ("in steep lodes through the _Upper Caves_, most round _granite_", in
+`tools/gen_ores.py` and the lang file, checked equal), DESIGN.md (the tin bullet and a section of its own),
+FEATURES.md and the README's Depths line.
+
+**Tests.** New `OreTests.upperCavesHoldTinLodesWithDepths`: the old floor is -64; the new lodes are left out of the
+flat test world (bottom -64) and drawn in one from -784 to 319, where the tin lodes, stream tin and the Blue Reaches'
+lodes are still drawn; they are cassiterite, set by height, centred over the old floor under every biome and stopping a
+block under the ground, and no bigger than the tin lodes (smaller than the Blue Reaches'); counted by plan over a square
+4,320 blocks across, under the tin biomes and elsewhere, the Upper Caves have well over twice the lodes they had and
+the Blue Reaches still more; and four of the lodes hold cassiterite over the old floor, none in the ground's top block.
+The formation also runs through every check that covers all formations (bodies inside their plans, bodies that stop
+under the ground).
+
+**Counted on a dev server.** `./gradlew runServer -Pcompanions -PexplorationRemix=<jar>`, with Esoterra: Depths 0.37.4
+(its main, c23b8233, as a dev jar zipped from its build as in section 56) and RCON on, a new world on seed 20261204 ("Deep
+world installed: overworld now spans y -784 to 319"), then the same seed again with the new formation switched off.
+Three areas, 912 chunks in all: the 20 by 20 chunks round spawn (x -176 to 143, z -144 to 175) and two of 16 by 16
+(x 384 to 639, z 384 to 639; x -640 to -385, z 480 to 735). Every ore was counted by `fill <a chunk, 128 rows at
+most> minecraft:glass replace #forge:ores/tin` (and `ores/lead`), the reply giving how many it filled:
+
+| Rows | Cassiterite before | Cassiterite after | Galena, after |
+| --- | --- | --- | --- |
+| Upper Caves, y -64 and up | 1,148 (1,141, 7, 0) | 6,125 (3,642, 7, 2,476) | 6,474 |
+| First band, y -80 to -65 | 5 | 5 | 0 |
+| Blue Reaches, y -272 to -81 | 60,829 | 60,817 | 0 |
+
+So the Upper Caves hold about five times the cassiterite they did here, about as much as galena, and the Blue Reaches
+still ten times that. Nothing lay above y 63. The second area held 7 blocks either time, no lode reaching it (a lode lies in about
+half the cells). The few blocks that differ in the Blue Reaches, and galena's few, differ between any two runs of the same seed
+(features written across a chunk's edge come out in whichever order the chunks generate), not by this change.
+
+**Checked** on 2026-12-04: `./gradlew build`: `esoterra-core-1.20.1-0.97.0.jar`, 10,482,385 bytes, SHA-256
+`2b9a41da…3d519e03`, in `builds` with its zip; its `mods.toml` says 0.97.0, and its `Formation` draws the new lodes
+only below y -64. GameTests on the final tree: 752 of 752 plain, 760 of 760 with `-Pcompanions` and 752 of 752 with
+`-Pquests` (FTB Quests loaded 14 chapters and 168 quests). One review round of the change found nothing to fix.
+
+**Known gaps** (not to fix unless asked): Depths' limestone, veridium, ochrum and terracotta blobs near the ground
+(about a tenth of the rock above y 8) hold no cassiterite, so a lode crossing one leaves it bare; chunks generated
+before 0.97.0 keep what they had; the lodes were counted, not seen in a client.

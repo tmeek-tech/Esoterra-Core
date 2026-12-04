@@ -72,12 +72,13 @@ public final class OreBodies {
 	}
 
 	/**
-	 * Whether a formation is drawn in a world from {@code minY} to {@code maxY}: not where its heights lie outside it, and
+	 * Whether a formation is drawn in a world from {@code minY} to {@code maxY}: not where its heights lie outside it,
 	 * not where the world goes deeper than a stand-in's {@link Spec#bottomAbove} (the deepslate's ilmenite seams, which
-	 * a world reaching Exploration Remix's Basalt Galleries has no place for).
+	 * a world reaching Exploration Remix's Basalt Galleries has no place for), and not where it goes no deeper than
+	 * {@link Spec#bottomBelow} (the Upper Caves' own tin lodes, for a world with Esoterra: Depths' layers under them).
 	 */
 	static boolean drawnIn(Spec s, int minY, int maxY) {
-		if (minY <= s.bottomAbove)
+		if (minY <= s.bottomAbove || minY >= s.bottomBelow)
 			return false;
 		return s.mode != Mode.HEIGHT || s.vMax + 64 >= minY && s.vMin - 64 <= maxY;
 	}
