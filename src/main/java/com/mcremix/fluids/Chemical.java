@@ -147,11 +147,11 @@ public enum Chemical {
 	/** Vinegar as it leaves the bottom of a steel column running wood spirit, at 100 °C, steaming a little. */
 	HOT_VINEGAR("hot_vinegar", 0xFFE8D098, MapColor.SAND, 960, 700, 373, true),
 	/**
-	 * Crude oil, from pockets deep in the deepslate (the distillation design, stage 3): black-brown, thick and sticky,
+	 * Crude oil, from pockets deep in the deepslate (the distillation design, stage 3): black, thick and sticky,
 	 * slowing whatever wades through it, and it burns ({@link CrudeOilBlock}). Distilled at Hot, it gives sour gas,
 	 * naphtha, kerosene, diesel and heavy oil, and leaves bitumen.
 	 */
-	CRUDE_OIL("crude_oil", 0xFF241C12, MapColor.COLOR_BLACK, 870, 4000, 300, false),
+	CRUDE_OIL("crude_oil", 0xFF1A1918, MapColor.COLOR_BLACK, 870, 4000, 300, false),
 	/**
 	 * Crude oil's gas, which won't condense: fuel gas carrying hydrogen sulfide, which smells of rotten eggs and is
 	 * deadly. Let loose, it poisons what breathes it and flashes at a flame ({@link SourGasCloud}); burnt in a Steel
