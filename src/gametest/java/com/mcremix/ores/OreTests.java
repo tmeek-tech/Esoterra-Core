@@ -502,8 +502,9 @@ public class OreTests {
 	 * with Depths installed?"): a world that goes below the old floor, as Esoterra: Depths' does, gets lodes of its own
 	 * through the caves above it, under every biome, so it holds well over twice the tin lodes a world without the deep
 	 * layers has up there, which keeps its own as they were. They are no bigger than those, stop a block under the
-	 * ground and hold cassiterite in the caves' rows, and the Blue Reaches stay richer (deeper is richer). The tin lodes,
-	 * the Blue Reaches' lodes and stream tin are all still drawn with the deep layers.
+	 * ground and hold cassiterite in the caves' rows. The tin lodes and stream tin are still drawn with the deep layers;
+	 * the Blue Reaches' bigger lodes, which held most of a deep world's tin, are gone since 0.100.0
+	 * ({@link #noCopperOrTinOreInTheBlueReaches}).
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
 	public static void upperCavesHoldTinLodesWithDepths(GameTestHelper h) {
@@ -521,16 +522,13 @@ public class OreTests {
 			h.assertTrue(OreBodies.drawnIn(kept.spec, minY, maxY), kept + " should still be drawn without the deep layers");
 			h.assertTrue(OreBodies.drawnIn(kept.spec, bottom, top), kept + " should still be drawn with the deep layers");
 		}
-		h.assertTrue(OreBodies.drawnIn(Formation.TIN_LODES_DEEP.spec, bottom, top),
-			"the Blue Reaches' tin lodes should still be drawn with the deep layers");
 		h.assertTrue(s.mineral == Mineral.CASSITERITE && s.mode == Mode.HEIGHT && s.below == 1 && s.vMin >= floor
 			&& s.vMax <= 64 && s.chanceOut > 0, "the Upper Caves' tin lodes should be cassiterite centred in the caves "
 			+ "over the old floor under every biome, stopping a block under the ground, are centred at y " + s.vMin
 			+ " to " + s.vMax + ", " + s.chanceOut + " of the cells outside the tin biomes");
-		Spec lodes = Formation.TIN_LODES.spec, deep = Formation.TIN_LODES_DEEP.spec;
-		h.assertTrue(s.aMax <= lodes.aMax && s.bMax <= lodes.bMax && s.cMax <= lodes.cMax && s.aMax < deep.aMax
-			&& s.cMax < deep.cMax, "the Upper Caves' tin lodes should be no bigger than the tin lodes, and smaller than "
-			+ "the Blue Reaches'");
+		Spec lodes = Formation.TIN_LODES.spec;
+		h.assertTrue(s.aMax <= lodes.aMax && s.bMax <= lodes.bMax && s.cMax <= lodes.cMax,
+			"the Upper Caves' tin lodes should be no bigger than the tin lodes");
 
 		// lodes in a square 4,320 blocks across, under the tin biomes and outside them
 		long seed = 0x5EED0F0AEL;
@@ -539,12 +537,9 @@ public class OreTests {
 			Body.Climate climate = (x, z) -> tinBiome;
 			double before = perSquareKm(Formation.TIN_LODES, seed, across, climate);
 			double added = perSquareKm(upper, seed, across, climate);
-			double reaches = perSquareKm(Formation.TIN_LODES_DEEP, seed, across, climate);
 			String where = tinBiome ? "under the tin biomes" : "elsewhere";
 			h.assertTrue(before > 0 && before + added >= 2.5 * before, "with Depths the Upper Caves should have well over "
 				+ "twice the tin lodes " + where + ", have " + (before + added) + " a square km to " + before);
-			h.assertTrue(reaches > before + added, "the Blue Reaches should have more tin lodes than the Upper Caves "
-				+ where + ", have " + reaches + " a square km to " + (before + added));
 		}
 
 		// a few of the lodes hold cassiterite in the caves' rows, none of it in the ground's top block
@@ -566,6 +561,64 @@ public class OreTests {
 		}
 		h.assertTrue(bodies == 4 && ores > 0, "the Upper Caves' tin lodes should hold cassiterite over the old floor, "
 			+ bodies + " lodes held " + ores);
+		h.succeed();
+	}
+
+	/**
+	 * No copper or tin ore in Esoterra: Depths' Blue Reaches, y -81 to -272 (0.100.0; Taran, 2026-12-04: "Can you take
+	 * chalcopyrite and cassiterite out of the blue reaches?"). In a world as deep as Depths', no body of a formation that
+	 * carries chalcopyrite, malachite, native copper or cassiterite, as its own mineral or with another (porphyry's
+	 * malachite cap), reaches into their rows, whatever its size and in or out of its biomes; those set by depth lie
+	 * within a few dozen blocks of the ground. Copper's three minerals and tin's one still lie elsewhere in such a world,
+	 * and the Blue Reaches keep their magnetite, zinc and diamonds.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
+	public static void noCopperOrTinOreInTheBlueReaches(GameTestHelper h) {
+		int reachesTop = Formation.BlueReaches.TOP, reachesBottom = Formation.BlueReaches.BOTTOM;
+		int bottom = Formation.Galleries.BOTTOM, top = 319;
+		h.assertTrue(reachesTop == -81 && reachesBottom == -272, "the Blue Reaches should be y -81 to -272, are y "
+			+ reachesTop + " to " + reachesBottom);
+		Set<Mineral> copperAndTin = Set.of(Mineral.CHALCOPYRITE, Mineral.MALACHITE, Mineral.NATIVE_COPPER,
+			Mineral.CASSITERITE);
+		Set<Mineral> stillFound = new HashSet<>();
+		long seed = 0x5EED0F0AEL;
+		int bodies = 0;
+		for (Formation formation : Formation.values()) {
+			Spec s = formation.spec;
+			if (!OreBodies.drawnIn(s, bottom, top))
+				continue;
+			Set<Mineral> carried = new HashSet<>();
+			for (Mineral mineral : new Mineral[] { s.mineral, s.accessory, s.halo, s.cap })
+				if (mineral != null && copperAndTin.contains(mineral))
+					carried.add(mineral);
+			if (carried.isEmpty())
+				continue;
+			stillFound.addAll(carried);
+			for (boolean inBiomes : List.of(true, false))
+				for (int i = -12; i < 12; i++)
+					for (int k = -12; k < 12; k++)
+						for (int j = 0; j < s.stack; j++) {
+							Body body = Body.plan(formation, seed, i, j, k, (x, z) -> inBiomes);
+							if (body == null)
+								continue;
+							bodies++;
+							String which = formation + "'s body in cell " + i + ", " + j + ", " + k;
+							if (s.mode == Mode.DEPTH)
+								h.assertTrue(body.maxV <= 40, which + " should lie within 40 blocks of the ground, "
+									+ "reaches " + body.maxV + " down");
+							else
+								h.assertTrue(body.minV > reachesTop || body.maxV < reachesBottom, which + " reaches y "
+									+ body.minV + " to " + body.maxV + ", into the Blue Reaches");
+						}
+		}
+		h.assertTrue(bodies > 0 && stillFound.equals(copperAndTin), "copper's three minerals and cassiterite should "
+			+ "still lie in a world as deep as Depths', outside the Blue Reaches; " + stillFound + " do, in " + bodies
+			+ " bodies");
+		for (Formation kept : List.of(Formation.MAGNETITE_DEEP, Formation.SPHALERITE_DEEP, Formation.KIMBERLITE_DEEP)) {
+			Spec s = kept.spec;
+			h.assertTrue(OreBodies.drawnIn(s, bottom, top) && s.vMin <= reachesTop && s.vMax >= reachesBottom,
+				kept + " should still be drawn in the Blue Reaches");
+		}
 		h.succeed();
 	}
 

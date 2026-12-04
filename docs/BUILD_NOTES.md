@@ -10109,3 +10109,62 @@ brown before, black now, with no lines in any view; the bucket in the hotbar is 
 
 **Known gaps** (not to fix unless asked): heavy oil and fuel oil, crude oil's cuts, stay the browns 0.88.0 drew them.
 Esoterra: Depths' Seep Beds weren't looked at in that mod itself; they tile the same texture.
+
+## 138. No copper or tin ore in Esoterra: Depths' Blue Reaches (0.100.0)
+
+Taran asked on 2026-12-04 at 11:32 UTC: "Can you take chalcopyrite and cassiterite out of the blue reaches?" The Blue
+Reaches are Esoterra: Depths' first layer, y -81 to -272, under its Upper Caves (the pack's own caves, down to the old
+floor at y -64) and the band of band stone between them. Built on main at 0.99.0 (13a8efbf), the shared source.
+Esoterra: Depths needs no change: its deep biomes carry no ore features, and its only copper ore, the chalcopyrite
+veins in the Silver Fern Rift's walls, lies in the Upper Caves and the band (its den rifts stop four rows above the
+band's bottom), not in the Blue Reaches.
+
+**Where the two ores came from there.** Two formations, the only ones whose bodies reached the Blue Reaches' rows:
+the Blue Reaches' porphyry stocks (`PORPHYRY_DEEP`: chalcopyrite in a web of veinlets ringed by pyrite, centred y -250
+to -110, two slices to a 224-block cell, each holding a stock six times in ten, half sizes 16 to 26 by 26 to 40 by 16
+to 26) and their tin lodes (`TIN_LODES_DEEP`: steep veins of cassiterite centred y -264 to -96, three slices to a
+160-block cell, seven times in ten). Their bodies' bounds reached up through the band to y -60. Vanilla's copper
+ore, which the ore bodies' pass turns into chalcopyrite, is never made there: vanilla's copper ore features and noise
+veins lie above y -16 (and 0.44.3's mixins stop the features), and Depths writes none.
+
+**What changed** (`ores/Formation.java`).
+- Both formations are gone, and with the stocks their pyrite rings. A formation's place in the list seeds its bodies,
+  so the bodies of the 24 formations after `PORPHYRY_DEEP` move in new chunks (as 0.53.2's ilmenite sand did; every
+  world so far is a test world). The enum's note on adding formations at the end says so.
+- A new `Formation.BlueReaches` holds the layer's bounds (-81 and -272), beside `UpperCaves` and `Galleries`, with the
+  ask in its Javadoc; the class Javadoc, the copper and tin headings and `TIN_LODES_UPPER`'s Javadoc say the Blue
+  Reaches have no copper or tin.
+- Nothing else reaches those rows. By the bounds `Body` plans, the lowest any other copper or tin body can come is
+  y -79 (the tin lodes and the Upper Caves' lodes, centred no lower than -48 and reaching at most 31 rows below their
+  centre), which is band stone, where no ore is drawn, or the wall of a den rift through the band. Porphyry comes to
+  -54, native copper to -57, and the Wasteland's native copper no higher than -478; malachite pods and stream tin are
+  set by depth, at most 30 blocks under the ground.
+
+**Where copper and tin come from now.** Copper: the porphyry stocks capped with malachite, y -16 to 56, under hills
+and mountains most and anywhere now and then; malachite pods near the ground of deserts, badlands and savannas; native
+copper sheets wherever there is basalt, y -40 to 100, and thicker ones through the Wasteland and the Basalt Galleries;
+vanilla's copper veins in granite, turned into chalcopyrite; and with Depths, the Silver Fern Rift's veins. Tin: the
+tin lodes (y -48 to 48), the Upper Caves' own lodes (0.97.0, only with Depths) and stream tin. What the Blue Reaches
+held was most of a Depths world's copper and tin ore: 0.97.0's count (section 135) found 60,817 cassiterite blocks in
+the Blue Reaches against 6,125 in the Upper Caves, so such a world now has about a tenth of the tin it had, as much as
+the Upper Caves' galena; by plan the Blue Reaches had about 24 porphyry stocks a square kilometre, each about twice the
+size of the 5 to 11 up near the ground. Every world finds its first copper and tin above the band, as before.
+
+**Tests.** New `OreTests.noCopperOrTinOreInTheBlueReaches`: the Blue Reaches are y -81 to -272; in a world from -784 to
+319, every formation drawn there that carries chalcopyrite, malachite, native copper or cassiterite (as its mineral,
+its accessory, its halo or its cap) is planned in 576 cells and every slice, in its biomes and out of them, and none of
+its bodies reaches into those rows, and those set by depth lie within 40 blocks of the ground; all four minerals still
+lie somewhere in such a world; and the Blue Reaches' magnetite, zinc and kimberlite formations are still drawn there.
+`OreTests.upperCavesHoldTinLodesWithDepths` no longer looks for the Blue Reaches' lodes (it held the Upper Caves' lodes
+smaller than theirs and fewer).
+
+**Checked** on 2026-12-04: `./gradlew build`: `esoterra-core-1.20.1-0.100.0.jar`, 10,484,112 bytes, SHA-256
+`3422dbcb…393ad46f`, in `builds` with its zip; its `mods.toml` says 0.100.0, and its `Formation` holds 31 formations,
+neither of the two. GameTests in a fresh test world: 753 of 753 plain and 761 of 761 with `-Pcompanions` (the first
+companions run lost one, `cassiteriteAndGalenaGoTheirOwnWaysToTinAndLead`, whose granite cassiterite ore broke with no
+drop; it touches nothing changed here, and the rerun passed). `-Pquests` not run: nothing here touches the quest book.
+One review round of the change, Claude's own, found nothing to fix.
+
+**Known gaps** (not to fix unless asked): Blue Reaches chunks generated before 0.100.0 keep their copper and tin; in
+new chunks of an old world a moved body that runs into chunks made before is cut off there; the change was not counted
+on a dev server with Depths, as 0.97.0's was (the formations' bounds are what the test checks).
