@@ -6,7 +6,7 @@
 	icon: "esoterra_core:round_flask"
 	id: "7511BD78FBEEFB44"
 	images: [ ]
-	order_index: 4
+	order_index: 3
 	quest_links: [ ]
 	quests: [
 		{
@@ -193,7 +193,7 @@
 		{
 			dependencies: [
 				"3120A738668C125F"
-				"541D0DC718F4FF4B"
+				"088A20E8DBCED8A2"
 			]
 			description: [
 				"Sugar in water ferments into wash by itself, in a cool basin with nothing working it or in a vat. Distil the wash at &eWarm&r for ethanol, which fuels the Steel Furnace and leads to ethylene."
@@ -262,8 +262,7 @@
 		}
 		{
 			dependencies: [
-				"20B01B5CDC744C67"
-				"3AC9A7994C4F9DC0"
+				"7764484DD0EC790F"
 			]
 			description: [
 				"Stand tanks on a full layer of Create's andesite scaffolding and they form a vat. It's closed, so it keeps the gases a basin would lose, and it holds up to four fluids at once in layers."

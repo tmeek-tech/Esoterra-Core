@@ -15,8 +15,6 @@
 				"This book runs from your first fire to the moon. A quest opens once the ones it needs are done, and says what to make and why it works, never how to build it. That part's yours."
 				""
 				"Ponder has the details: hover over an item and hold W. Engineer's Goggles show what a placed block is doing."
-				""
-				"Turning, Heat and Cooling is a box of tips rather than a road. Read them as they open."
 			]
 			icon: "minecraft:writable_book"
 			id: "1626CEC5328F5382"
@@ -309,10 +307,39 @@
 		}
 		{
 			dependencies: [
-				"35D075A91FFA3F0D"
+				"690A67A6D21199B1"
 			]
 			description: [
-				"Get a Furnace to &cSearing&r: Coal Coke or blaze rods in the firebox, or soul fire, a soul campfire or a fed Blaze Burner underneath."
+				"A turning Bellows blows into whatever its nozzle faces. A fire it fans burns a level hotter, up to &cSearing&r, and its fuel twice as fast. A fanned campfire under a Furnace makes it &6Hot&r for free."
+				""
+				"So charcoal reaches &cSearing&r with no coke at all, hot enough to melt copper, as Egyptian smiths knew: a tomb painting 3,500 years old shows them treading bellows to heat a crucible."
+				""
+				"Turn it with a hand crank, or a water wheel, which takes a wooden shaft and no andesite alloy."
+				""
+				"&7Ponder: the Bellows.&r"
+			]
+			id: "2A9B7CB88676CBD9"
+			rewards: [ ]
+			subtitle: "One level hotter"
+			tasks: [
+				{
+					id: "56FEDE7745433E4A"
+					item: "esoterra_core:bellows"
+					type: "item"
+				}
+			]
+			title: "The Bellows"
+			x: 8.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"35D075A91FFA3F0D"
+				"2A9B7CB88676CBD9"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Get a Furnace to &cSearing&r: Coal Coke or blaze rods in the firebox, charcoal under a Bellows, or soul fire, a soul campfire or a fed Blaze Burner underneath."
 				""
 				"&cSearing&r is where copper, iron, steel and brass begin, and a basin on a &cSearing&r Furnace counts as heated, as on a fed Blaze Burner. Goggles show a Furnace's exact heat, its fuel and what each slot is waiting for, and a comparator reads its heat."
 			]
@@ -407,6 +434,158 @@
 			title: "Brass"
 			x: 12.25d
 			y: 1.75d
+		}
+		{
+			dependencies: [
+				"5CF0F2FE999D2187"
+			]
+			description: [
+				"Create's own shafts, cogs, gearboxes and machines are the andesite tier. They never weather and their shafts take any load, but their supports top out at 128 RPM."
+				""
+				"Slow, sturdy and maintenance-free: the workhorse for heavy machines all game. The iron or zinc it takes both want a &cSearing&r fire."
+			]
+			id: "088A20E8DBCED8A2"
+			rewards: [ ]
+			subtitle: "Create's own tier, steady and slow"
+			tasks: [
+				{
+					id: "60C8DF214647DA4B"
+					item: "create:andesite_alloy"
+					type: "item"
+				}
+			]
+			title: "Andesite Alloy"
+			x: 12.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2A9B7CB88676CBD9"
+				"088A20E8DBCED8A2"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Carrying a turn to a Bellows or a machine takes shafts and cogs, and they don't float any more. Each needs a support: a machine, gearbox, casing, or a bracket bolted to something solid. Engines and water wheels drive but hold nothing."
+				""
+				"A support holds the parts in line with it as far as their material reaches: two blocks for wood and brass, four for andesite, copper and iron, six for steel and up."
+				""
+				"&7Ponder: any shaft, bracket or casing.&r"
+			]
+			icon: "create:shaft"
+			id: "580EDCC92840FEBD"
+			rewards: [ ]
+			subtitle: "Every part turns in a support"
+			tasks: [
+				{
+					id: "6C98B103550827D0"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Shafts Need Holding"
+			x: 10.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"580EDCC92840FEBD"
+			]
+			description: [
+				"Stability is how fast a material's supports can turn. Strength is how much load its shafts and cogs carry. A part turns as fast as its supports allow, whatever it's made of."
+				""
+				"Too fast and a support grinds, then drops. Too much load and a shaft wobbles, then snaps. Tooltips show both, and goggles give the numbers."
+				""
+				"&7Ponder: any shaft or cog.&r"
+			]
+			icon: "create:stressometer"
+			id: "4975AEA9B34C3EB6"
+			rewards: [ ]
+			subtitle: "Speed breaks supports, load breaks shafts"
+			tasks: [
+				{
+					id: "2CB4D54E82540D88"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Stability and Strength"
+			x: 12.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"4975AEA9B34C3EB6"
+			]
+			description: [
+				"Wooden parts come in every wood for next to nothing, and they're the weakest: supports stop at 64 RPM, and the shafts carry less load than anything else."
+				""
+				"So put a wooden shaft between an engine and a risky machine. When the machine gets greedy, the wood snaps first. Real machines do the same with shear pins."
+			]
+			id: "643571303D419E55"
+			optional: true
+			rewards: [ ]
+			subtitle: "The cheapest parts give way first"
+			tasks: [
+				{
+					icon: "esoterra_core:oak_shaft"
+					id: "15DC9B6BFAACE0BF"
+					observe_type: 1
+					timer: 10L
+					title: "Look at a wooden shaft"
+					to_observe: "#esoterra_core:wooden_shafts"
+					type: "observation"
+				}
+			]
+			title: "Wood Is the Fuse"
+			x: 14.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"72D10DA6E05DEDBB"
+			]
+			description: [
+				"Copper supports spin to 256 RPM, twice andesite, but copper shafts and cogs only carry light loads. It's your early road to full speed."
+				""
+				"Copper gearboxes, clutches, gearshifts and chain drives are built on Create's copper casing."
+			]
+			id: "6F4FB5DE38534281"
+			rewards: [ ]
+			subtitle: "Full speed, light duty"
+			tasks: [
+				{
+					id: "299EAEEEC25D9EAD"
+					item: "esoterra_core:copper_shaft"
+					type: "item"
+				}
+			]
+			title: "Copper Parts"
+			x: 12.25d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"6F4FB5DE38534281"
+			]
+			description: [
+				"Copper weathers within a day, anywhere, which took the Statue of Liberty two or three decades. Iron only rusts while wet, so indoor machines stay clean. Each block stops at a stage of its own, and every stage adds a little friction at a support."
+				""
+				"Honeycomb seals a block as it is, and an axe scrapes it back a stage."
+			]
+			id: "298936A6EE116A61"
+			optional: true
+			rewards: [ ]
+			subtitle: "Fast, and never quite all the way"
+			tasks: [
+				{
+					id: "7E7322256804689A"
+					item: "minecraft:honeycomb"
+					type: "item"
+				}
+			]
+			title: "Weathering"
+			x: 14.0d
+			y: 3.5d
 		}
 		{
 			dependencies: [

@@ -897,16 +897,19 @@ def leather_texture(seed):
 
 
 def nozzle_texture(seed):
-    """Copper, with the bellows' blowing hole in the middle four pixels (uv 6-10)."""
+    """Fired clay, a tuyere, with the bellows' blowing hole in the middle four pixels (uv 6-10). Copper until 0.102.0,
+    when the Bellows became wood, leather and clay: its lip is sooted by the fire it blows into, and the hole is the
+    clay's own tone darkened, never black."""
     rnd = random.Random(seed)
+    dark, light = (0x92, 0x58, 0x3E), (0xB0, 0x6E, 0x50)  # about terracotta's own tone
     img = Image.new('RGBA', (16, 16))
     for y in range(16):
         for x in range(16):
-            col = mix((0xA4, 0x52, 0x34), (0xE6, 0x8A, 0x63), rnd.uniform(0.3, 0.8))
+            col = mix(dark, light, rnd.uniform(0.3, 0.7))
             if 6 <= x < 10 and 6 <= y < 10:
-                col = (0xF2, 0xA0, 0x7A)  # polished lip
+                col = mix(col, (0, 0, 0), 0.25)  # the sooted lip
                 if 7 <= x < 9 and 7 <= y < 9:
-                    col = (0x1C, 0x13, 0x10)
+                    col = mix(col, (0, 0, 0), 0.45)
             img.putpixel((x, y), col + (255,))
     return img
 
@@ -1352,7 +1355,7 @@ def kiln_model(chimney=True):
 
 def bellows_parts():
     """The bellows, nozzle to the north. The static block model holds the base, the casing the air leaves through,
-    the copper nozzle and the bearing under the shaft. Three partials move: the lid with the yoke hanging off its back,
+    the clay nozzle and the bearing under the shaft. Three partials move: the lid with the yoke hanging off its back,
     the leather bag (squashed from y 2), and the crank (shaft stub, arm and the pin that rides in the yoke slot). The crank pin sits 2.5 px from the shaft, so the lid travels 5 px; BellowsBlockEntity.STROKE."""
     P, C, N, L, M = '#planks', '#casing', '#nozzle', '#leather', '#metal'
 
@@ -1388,10 +1391,13 @@ def bellows_parts():
         boxed([7, 7, 13], [9, 12, 14], M),
         boxed([7.5, 10, 12], [8.5, 11, 13], M, faces=('north', 'east', 'west', 'up', 'down')),
     ]
+    # wood, leather and clay since 0.102.0, as it's made: the casing round the nozzle and the bearing are spruce
+    # casing, the yoke and crank pale oak against the leather, the shaft a spruce one (andesite casing, andesite and a
+    # copper nozzle before)
     textures = {'particle': 'minecraft:block/spruce_planks', 'planks': 'minecraft:block/spruce_planks',
-                'casing': 'create:block/andesite_casing', 'nozzle': 'esoterra_core:block/bellows_nozzle',
-                'leather': 'esoterra_core:block/bellows_leather', 'metal': 'create:block/andesite_block',
-                'axis': 'create:block/axis', 'axis_top': 'create:block/axis_top'}
+                'casing': 'esoterra_core:block/spruce_casing', 'nozzle': 'esoterra_core:block/bellows_nozzle',
+                'leather': 'esoterra_core:block/bellows_leather', 'metal': 'minecraft:block/stripped_oak_log',
+                'axis': 'esoterra_core:block/spruce_axis', 'axis_top': 'esoterra_core:block/spruce_axis_top'}
 
     def model(elements):
         used = {'particle'} | {f['texture'][1:] for e in elements for f in e['faces'].values()}
@@ -2872,6 +2878,12 @@ def gen_recipes():
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['CCC', '  A'],
         'key': {'A': {'tag': 'forge:stone'}, 'C': {'tag': 'minecraft:planks'}},
         'result': item('create:hand_crank'), 'show_notification': True})
+    # and a water wheel takes any wood's shaft as well as Create's (0.102.0, beside the Bellows of wood and clay), so
+    # the first power that isn't an arm comes before andesite alloy: wooden shafts carry it to a Bellows or a crucible
+    write_json(data('create', 'recipes', 'crafting', 'kinetics', 'water_wheel.json'), {
+        'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['SSS', 'SCS', 'SSS'],
+        'key': {'C': [item('create:shaft'), {'tag': 'esoterra_core:wooden_shafts'}], 'S': {'tag': 'minecraft:planks'}},
+        'result': item('create:water_wheel'), 'show_notification': True})
 
     # smokers and blast furnaces are villager workstations only; build them around a kiln or a salvaged furnace
     core = [item('esoterra_core:kiln'), item('minecraft:furnace')]
@@ -2907,11 +2919,14 @@ def gen_recipes():
                 'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': [' B ', 'BIB'],
                 'key': {'B': ingredient, 'I': core}, 'result': item(f'esoterra_core:{name}')})
 
-    # lid of planks, leather bag around the andesite outlet, base with the drive shaft
+    # lid of planks, leather bag around a fired clay nozzle (a brick), base with the drive shaft. Since 0.102.0 no
+    # andesite alloy (Taran: tweak the mechanics where it fits the progression better): the Bellows is wood, leather
+    # and clay, made at Warm, so fanned charcoal is a second road to Searing beside Coal Coke, as it was for the first
+    # copper smiths, and the first thing worth turning from a water wheel
     recipe('bellows', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc',
-        'pattern': ['PPP', 'LAL', 'PSP'],
-        'key': {'P': {'tag': 'minecraft:planks'}, 'L': {'tag': 'forge:leather'}, 'A': item('create:andesite_alloy'),
+        'pattern': ['PPP', 'LBL', 'PSP'],
+        'key': {'P': {'tag': 'minecraft:planks'}, 'L': {'tag': 'forge:leather'}, 'B': item('minecraft:brick'),
                 'S': [{'tag': 'esoterra_core:wooden_shafts'}, item('create:shaft')]},
         'result': item('esoterra_core:bellows')})
 

@@ -6,7 +6,7 @@
 	icon: "esoterra_core:electrolyser"
 	id: "0F0CDF8AC9AE565E"
 	images: [ ]
-	order_index: 6
+	order_index: 5
 	quest_links: [ ]
 	quests: [
 		{

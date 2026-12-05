@@ -6,7 +6,7 @@
 	icon: "esoterra_core:iron_bloom"
 	id: "4E52E4F73EBA83A8"
 	images: [ ]
-	order_index: 2
+	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
@@ -104,7 +104,7 @@
 		{
 			dependencies: [
 				"4718C7B7C98B7081"
-				"541D0DC718F4FF4B"
+				"088A20E8DBCED8A2"
 			]
 			description: [
 				"The press costs a block of iron. It strikes blooms, presses ingots into sheets, and later it's the only thing that beats blister steel into steel."
@@ -122,6 +122,155 @@
 			title: "The Mechanical Press"
 			x: 3.5d
 			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4718C7B7C98B7081"
+				"088A20E8DBCED8A2"
+			]
+			description: [
+				"Drills and saws come with iron bits or an iron blade, cutting what an iron pickaxe or axe would. Use stone, gold or diamond ones on a placed machine to swap them in."
+				""
+				"Gold cuts fastest for half the stress but balks at iron, copper and lapis ore, and only diamond gets through obsidian. A drill that can't cut a block throws sparks."
+				""
+				"&7Ponder: any drill bits or saw blade.&r"
+			]
+			id: "2A6F4DF807C3BE25"
+			rewards: [ ]
+			subtitle: "The body sets the speed, the bits what it cuts"
+			tasks: [
+				{
+					id: "0CF5F383B0EC02C0"
+					item: "create:mechanical_drill"
+					type: "item"
+				}
+			]
+			title: "Bits and Blades"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"3AC9A7994C4F9DC0"
+			]
+			description: [
+				"Iron supports spin to 256 RPM like copper's, but iron shafts and cogs take any load. The price: iron supports are a little heavier to turn."
+				""
+				"Iron Casing, made from iron sheet, is the base for iron gearboxes, clutches, gearshifts, chain drives and machines."
+			]
+			id: "48B70BB7018FC73B"
+			rewards: [ ]
+			subtitle: "Full speed, any load"
+			tasks: [
+				{
+					id: "5C38543EECF289ED"
+					item: "esoterra_core:iron_casing"
+					type: "item"
+				}
+			]
+			title: "Iron Parts"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3AC9A7994C4F9DC0"
+				"72D10DA6E05DEDBB"
+			]
+			description: [
+				"Create's press, mixer, millstone, fan, saw, drill, deployer and arm also come in copper, iron, steel, aluminium and titanium, each held to its metal's top speed."
+				""
+				"Use a casing on a placed machine to change its metal, up or down. The old casing pops out."
+				""
+				"&7Ponder: any machine.&r"
+			]
+			id: "7764484DD0EC790F"
+			rewards: [ ]
+			subtitle: "Swap the casing, swap the tier"
+			tasks: [
+				{
+					id: "45DE2DAFEB6D5745"
+					item: "create:copper_casing"
+					type: "item"
+				}
+			]
+			title: "Machines in Every Metal"
+			x: 5.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"3AC9A7994C4F9DC0"
+			]
+			description: [
+				"Goggles show what a placed block is up to: each part's material, what holds it and its limits, a Furnace's heat and fuel, what a machine is waiting for."
+				""
+				"Their lenses sit in gold sheet, and sheets come only off a press."
+			]
+			id: "63643C082F71E7E4"
+			rewards: [ ]
+			subtitle: "See what a block is doing"
+			tasks: [
+				{
+					id: "7397A5DEF5650EBF"
+					item: "create:goggles"
+					type: "item"
+				}
+			]
+			title: "Engineer's Goggles"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"3AC9A7994C4F9DC0"
+				"72D10DA6E05DEDBB"
+			]
+			description: [
+				"Fluids sit on the fire scale too: water is &3Cold&r, lava &6Hot&r, molten metal as hot as it melts. Brass, copper and iron pipes take up to &6Hot&r, steel &cSearing&r, aluminium only &eWarm&r and PVC only &3Cold&r. Past its ceiling, a part glows, then bursts or melts."
+				""
+				"Plain pipes only join pipes of their own metal; pumps, valves and smart pipes join anything. Tanks of different metals never join."
+				""
+				"&7Tooltips say how hot a fluid each part takes.&r"
+			]
+			id: "2A80B98CAA7D70AF"
+			rewards: [ ]
+			subtitle: "Fluids are hot or cold too"
+			tasks: [
+				{
+					id: "748DAF57444A9F39"
+					item: "create:mechanical_pump"
+					type: "item"
+				}
+			]
+			title: "Every Pipe Has a Ceiling"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"2A80B98CAA7D70AF"
+			]
+			description: [
+				"A Furnace heats a boiler or basin on top by the fuel burning inside. &cSearing&r boils it like a fed Blaze Burner; &eWarm&r or &6Hot&r only keeps it simmering. Heat from under the Furnace passes up as it is."
+				""
+				"Pump it water, and steam power needs no trip to the Nether. Brass, iron and steel have engines of their own, each for tanks of its own metal."
+				""
+				"&7Ponder: the Furnace, or any steam engine.&r"
+			]
+			id: "725B92E4A0AFD45D"
+			rewards: [ ]
+			subtitle: "A Furnace under a boiler"
+			tasks: [
+				{
+					id: "051720904CC86BCD"
+					item: "create:steam_engine"
+					type: "item"
+				}
+			]
+			title: "Steam from Fire"
+			x: 5.25d
+			y: 3.5d
 		}
 	]
 	subtitle: [

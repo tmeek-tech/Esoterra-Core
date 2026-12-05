@@ -2,9 +2,9 @@
   "parent": "block/block",
   "textures": {
     "particle": "minecraft:block/spruce_planks",
-    "metal": "create:block/andesite_block",
-    "axis": "create:block/axis",
-    "axis_top": "create:block/axis_top"
+    "metal": "minecraft:block/stripped_oak_log",
+    "axis": "esoterra_core:block/spruce_axis",
+    "axis_top": "esoterra_core:block/spruce_axis_top"
   },
   "elements": [
     {

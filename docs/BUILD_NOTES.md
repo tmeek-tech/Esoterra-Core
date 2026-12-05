@@ -10246,3 +10246,66 @@ machines (pictures in `builds/screenshots/0.101.0`). One review round, Claude's 
 
 **Known gaps** (not to fix unless asked): Create's own casings, and copper's, brass's and the woods' gearboxes and the
 like, keep their drawing. The designs not picked stay in gen_casings, unused.
+
+## 140. The tips quests in their chapters, and the Bellows and water wheels before andesite alloy (0.102.0)
+
+Taran wrote on 2026-12-05 at 17:41 UTC: "Can you put all the quests about the new Create mechanics into other chapters
+where they fit naturally? Also go ahead and tweak the mechanics if it fits the modpack's progression better." Read as:
+the 18 quests of Turning, Heat and Cooling, the chapter of tips since 0.94.0, each go to the chapter where a player first
+meets what it is about, with true dependencies like every other quest's; and where a mechanic comes at the wrong point
+of the progression, it changes. Built on main at 0.101.0 (4894a5c0), the shared source.
+
+**Where the quests went.** The book is 15 chapters and still 169 quests (book `5f31ce66880cb00f`, no crossing lines).
+`chapters/turning.snbt` is gone, and a book installed by an earlier version and left unchanged loses it when the mod
+updates it. A quest's id comes from its chapter and key, so the 18 have new ids: every world is a test world.
+- The Hearth (25 quests): the Bellows between Hot and Searing, which now opens on Coal Coke or the Bellows, whichever
+  comes first; Andesite Alloy after Searing, since the iron or zinc it takes both come out of a Searing fire (iron from
+  the bloom, zinc from its calcine); the supports along the top row, Shafts Need Holding opening on the Bellows or
+  Andesite Alloy, then Stability and Strength and Wood Is the Fuse; Copper Parts (key `copper_parts`, as the Hearth has
+  a Copper quest) and Weathering under Copper.
+- Bloom Iron (11): Bits and Blades by Iron (a drill takes iron and andesite alloy); round the Mechanical Press Iron
+  Parts, Machines in Every Metal, Engineer's Goggles (a gold sheet) and Every Pipe Has a Ceiling, which waited only on
+  Copper before, though a pipe takes copper sheet; Steam from Fire after the pipes (a steam engine takes a gold sheet,
+  and a boiler wants water pumped in).
+- Steel (9): 512 RPM beside Steel Casing.
+- Aluminium (13): Friction Heat after Aluminium Casing (an aluminium gearbox is built on it), the Water Cooler after
+  the Heat Sink, Radiators after Light and Soft, Coolant on polyethylene and chlorine; Aluminium Casing's paragraph
+  pointing to the tips is gone.
+- Elsewhere a quest that waited on a tips quest waits on it in its new place (ethanol, Power Grid and the earth
+  pigments on Andesite Alloy, the Expansion Valve on Coolant), and the vat now waits on Machines in Every Metal alone,
+  which comes after the press. The Welcome quest no longer points to the tips.
+
+**The Bellows takes a brick where it took andesite alloy** (planks, leather round a brick, planks round a wooden or
+andesite shaft). Its job is one heat level, Hot to Searing, but andesite alloy's iron or zinc nuggets both come out of
+a Searing fire, so until now a Bellows came only after Searing, the heat it is there to reach, and Coal Coke was the
+one first road there. Now charcoal fanned by a Bellows is a second, the one the first copper smiths took: the 15th
+century BC painting in Rekhmire's tomb at Thebes shows them treading foot bellows, whose air ran through a pottery
+nozzle, to melt copper in crucibles. Nothing about fanning changed: fanned fuel still burns twice as fast, so coke
+stays the cheaper way to keep a Furnace Searing, and a Bellows still stops at Searing. The Bellows is drawn as it is
+made: spruce casing round the nozzle and under the shaft (andesite casing before), a fired clay nozzle sooted at its
+lip with its hole the clay's own tone darkened (copper before), a pale stripped oak yoke and crank against the leather
+(andesite before) and a spruce shaft (andesite before). It was registered as spruce-planks wood already (an axe, wood
+sounds).
+
+**Create's water wheel takes any wooden shaft** as well as its own, still eight planks round it, and the large water
+wheel is made from it. Before andesite alloy the only turning was the hand crank (of stone since 0.92.0), which turns
+only while held. Now a stream turns a Bellows, or a crucible, all day on wooden shafts in wooden brackets and gearboxes,
+the wood tier's first real job, and why the supports open with the Bellows. The wheels' speed and stress are Create's,
+as before.
+
+**Tests.** New `BellowsTests.theBellowsAndAWaterWheelComeBeforeAndesiteAlloy`: the Bellows' recipe takes spruce
+planks, leather, a brick and an oak shaft, and no andesite alloy; Create's water wheel recipe takes an oak shaft, still
+takes Create's shaft, and takes birch planks.
+
+**Checked** on 2026-12-05. `./gradlew build`: `esoterra-core-1.20.1-0.102.0.jar`, 10,485,229 bytes, SHA-256
+`b08751db…3283679b`, in `builds` with its zip; its `mods.toml` says 0.102.0, its assets, data and quest book are byte
+for byte the repository's, and it holds no `turning.snbt`. GameTests in a fresh test world: 755 of 755 plain, 763 of 763
+with `-Pcompanions` and 755 of 755 with `-Pquests`, whose run installed the 15 chapters. The first plain run failed
+three: `woodenPartsAreMadeOfOneWood`, which still crafted a Bellows round andesite alloy (a brick now), and two known
+rolls, `frictionPointsGrindAboveTheirSpeedLimit` (the ground-off Metal Bracket pushed past 3 blocks along its shaft, as
+in 0.27.0's runs) and `slagFertilisesLikeBoneMeal` (a sapling not grown in 20 tries); the rerun passed all 755.
+gen_quests: 15 chapters, 169 quests, no crossing lines. gen_assets changed only the Bellows' models, nozzle and recipe,
+and added the water wheel's recipe. The Bellows' look was checked in a render of its model from two sides
+(`builds/screenshots/0.102.0/bellows-before-after.png`), not in game: only its texture names changed, to textures the
+game already draws, and its nozzle. One review round, Claude's own: each moved quest waits only on quests that give it
+something it needs; it found the pipes' false dependency and the wood test's old Bellows recipe, both fixed.

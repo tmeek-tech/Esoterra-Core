@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SCS",
+    "SSS"
+  ],
+  "key": {
+    "C": [
+      {
+        "item": "create:shaft"
+      },
+      {
+        "tag": "esoterra_core:wooden_shafts"
+      }
+    ],
+    "S": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "item": "create:water_wheel"
+  },
+  "show_notification": true
+}

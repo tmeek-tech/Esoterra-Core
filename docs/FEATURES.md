@@ -78,7 +78,9 @@ ethylene at Blazing.
 **Bellows.** A Create-powered Bellows blows into the block its nozzle faces. A furnace there, or a furnace standing on
 a fire there, burns one heat level hotter (up to Searing), and fuel it fans burns twice as fast; a campfire it blows
 into cooks twice as fast. So a campfire-heated furnace reaches Hot with no fuel, and a lava-heated one reaches
-Searing. It works at any speed (2 su per RPM); a crank at the back pumps the lid once per turn.
+Searing. It works at any speed (2 su per RPM); a crank at the back pumps the lid once per turn. It is made of planks,
+leather and a brick round a wooden shaft, with no andesite alloy, so a charcoal fire it fans is a way to Searing
+before there is any Coal Coke.
 
 **Bloom iron.** Iron ore no longer smelts. A Searing furnace fires bog iron, hematite, magnetite or raw iron into a glowing **Iron Bloom**; four strikes on
 an anvil (or one Mechanical Press) beat out an ingot and often **Slag**, which fertilises like bone meal and washes
@@ -144,7 +146,8 @@ support; honeycomb waxes them and axes scrape them.
 **Every wood.** Wooden shafts, brackets, gearboxes, clutches and gearshifts come in all eleven woods, oak to bamboo, so they can
 match what they are built into. Only the look changes: every wooden support tops out at 64 RPM and every wooden shaft gives way first under load. Crimson and warped
 parts are cut from stems and do not burn. Each part is made of one wood: its logs make its shafts, and its stripped log
-or wood cases its gearbox and clutch. The one wooden part of earlier versions loads as oak.
+or wood cases its gearbox and clutch. Create's water wheel takes any wooden shaft as well as its own, so a stream
+turns a Bellows long before there is andesite alloy. The one wooden part of earlier versions loads as oak.
 
 **Wooden movers.** Mechanical bearings, pistons (sticky too) with their poles, gantry carriages and gantry shafts, and
 rope pulleys also come in every wood, for drawbridges and gates. They work exactly like Create's: a wooden piston
@@ -620,9 +623,10 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 169 quests in 16 chapters, each about one thing (the Hearth, Steel,
-Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, with Turning, Heat and Cooling
-a chapter of tips that open as they become useful. Each quest names a goal, an item in hand or a block seen working,
+time it starts, unless a book is already there: 169 quests in 15 chapters, each about one thing (the Hearth, Steel,
+Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
+where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
+heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
 and explains why it matters and the rule behind it in a line or two, pointing to Ponder for the rest; many tie in the
 real thing behind them, and when it happened. It never gives a layout or a recipe, so how each step is built is yours
 to work out. Quests give no rewards, and every quest shows from the start, locked until the quests it truly needs are
