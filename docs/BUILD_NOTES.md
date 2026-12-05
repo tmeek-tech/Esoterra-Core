@@ -10225,16 +10225,24 @@ four new cards at 01:25 UTC (pictures in `builds/screenshots/0.101.0`, the first
   turns away, round a brushed face; `waffle`, Waffle grid, square pockets milled between lit ribs like a rocket tank's
   skin; `socket`, Socket-head screws, a slim polished frame round a bead-blasted face with a screw in each corner.
 
-**Drawn in** (Claude's recommendations, until Taran picks on the cards): iron the cast panel, steel the riveted hatch,
-aluminium the mirror-polished face and titanium the polished bevel.
+**Taran's picks** (2026-12-05, 02:45 to 02:47 UTC, on the cards): iron the riveted plate, steel the riveted hatch,
+aluminium the ribbed extrusion and titanium the socket-head screws, so `CASING_DESIGNS` is `riveted`, `riveted`,
+`ribbed` and `socket`. Their clean looks' spread is 0.30, 0.46, 0.23 and 0.44 of their means, their darkest 2% 0.43,
+0.41, 0.56 and 0.42 of it, and their darkest pixels luma 37, 26, 78 and 27.
 
 **Tests.** New `CasingLookTests.everyMetalCasingIsDrawnCleanly`: each of the 13 looks' casings (16 by 16) and the 7
 connected sheets (128 by 128, each tile wholly drawn or clear, 47 drawn) is opaque, has no pixel under luma 22, and its
 darkest 2% is at least a quarter of its mean (Create's railway casing's is 0.26 and its andesite casing's 0.65; the
 iron-bound log's 0.28 is the lowest of the twelve). `FluidLookTests`' `luma` and `read` are shared with it.
 
-**Checked** so far, on 2026-12-05, on the recommended designs: GameTests in a fresh test world, 754 of 754 plain and 762
-of 762 with `-Pcompanions`.
+**Checked** on 2026-12-05. `./gradlew build`: `esoterra-core-1.20.1-0.101.0.jar`, 10,485,690 bytes, SHA-256
+`2130a973…5052a911`, in `builds` with its zip; its `mods.toml` says 0.101.0 and its textures are the repository's.
+GameTests in a fresh test world: 754 of 754 plain and 762 of 762 with `-Pcompanions` on the picked designs, as on
+Claude's recommendations before them. `-Pquests` not run: nothing here touches the quest book. gen_assets run twice drew
+the picked designs the first time and changed nothing the second. In a dev client joined to a dev server, all twelve
+designs and today's casings were seen in game before Taran picked, each swapped in and reloaded with F3+T: walls of
+casing, a lone casing, a gearbox, an encased shaft, gearboxes in every look of their metal and a row of the tiers'
+machines (pictures in `builds/screenshots/0.101.0`). One review round, Claude's own, found nothing to fix.
 
 **Known gaps** (not to fix unless asked): Create's own casings, and copper's, brass's and the woods' gearboxes and the
 like, keep their drawing. The designs not picked stay in gen_casings, unused.

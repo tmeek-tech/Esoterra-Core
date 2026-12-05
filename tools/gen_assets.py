@@ -354,7 +354,7 @@ def material_texture(stage, mask_name, seed):
 # face follows it: gearboxes, clutches, gearshifts, chain drives, encased parts' slotted sides, Pressurizers, and the
 # tiers' machines, whose colours casing_shades reads from it. CASING_DESIGNS in the environment (iron=log,steel=...)
 # draws other designs, for comparing them.
-CASING_DESIGNS = {'iron': 'panelled', 'steel': 'riveted', 'aluminium': 'polished', 'titanium': 'bevel'}
+CASING_DESIGNS = {'iron': 'riveted', 'steel': 'riveted', 'aluminium': 'ribbed', 'titanium': 'socket'}
 CASING_DESIGNS.update(dict(kv.split('=') for kv in os.environ.get('CASING_DESIGNS', '').split(',') if kv))
 
 
