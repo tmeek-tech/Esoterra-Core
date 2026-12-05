@@ -6,7 +6,7 @@
 	icon: "esoterra_core:steel_ingot"
 	id: "66E1BE389E5BF867"
 	images: [ ]
-	order_index: 3
+	order_index: 2
 	quest_links: [ ]
 	quests: [
 		{
@@ -102,6 +102,31 @@
 			title: "Steel Casing"
 			x: 5.25d
 			y: 0.0d
+		}
+		{
+			dependencies: [
+				"77A54992179DB0AA"
+			]
+			description: [
+				"Steel supports spin to 512 RPM, and steel shafts and cogs take any load. The price: steel supports are the heaviest to turn."
+				""
+				"Machines draw stress per RPM, so at 512 one works twice as fast for twice the stress. Spend speed where it pays."
+				""
+				"&7Ponder: steel casing.&r"
+			]
+			id: "6A4065E4125B400F"
+			rewards: [ ]
+			subtitle: "Fast, unbreakable and heavy"
+			tasks: [
+				{
+					id: "1BCA12671FAD932A"
+					item: "esoterra_core:steel_shaft"
+					type: "item"
+				}
+			]
+			title: "512 RPM"
+			x: 5.25d
+			y: -1.75d
 		}
 		{
 			dependencies: [

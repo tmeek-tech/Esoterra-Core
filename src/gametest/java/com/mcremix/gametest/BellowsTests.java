@@ -12,17 +12,23 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModItems;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
@@ -285,5 +291,34 @@ public class BellowsTests {
 			expectEffect(h, toUnlit, "no_fire");
 			h.succeed();
 		});
+	}
+
+	/**
+	 * Since 0.102.0 the Bellows is wood, leather and a clay nozzle (a brick), with no andesite alloy, so fanned charcoal
+	 * can be the first road to Searing; and Create's water wheel takes any wood's shaft as well as its own, so a wheel
+	 * turns it before there is andesite alloy (Taran: tweak the mechanics where it fits the progression better).
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void theBellowsAndAWaterWheelComeBeforeAndesiteAlloy(GameTestHelper h) {
+		RecipeManager recipes = h.getLevel().getRecipeManager();
+		ItemStack oakShaft = new ItemStack(BuiltInRegistries.ITEM.get(McRemix.asResource("oak_shaft")));
+		h.assertFalse(oakShaft.isEmpty(), "there should be an oak shaft");
+		Recipe<?> bellows = recipes.byKey(McRemix.asResource("bellows")).orElse(null);
+		h.assertTrue(bellows != null, "the Bellows should be craftable");
+		h.assertTrue(PowerGridRecipeTests.takes(bellows, new ItemStack(Items.SPRUCE_PLANKS))
+			&& PowerGridRecipeTests.takes(bellows, new ItemStack(Items.LEATHER))
+			&& PowerGridRecipeTests.takes(bellows, new ItemStack(Items.BRICK))
+			&& PowerGridRecipeTests.takes(bellows, oakShaft),
+			"the Bellows should take planks, leather, a brick and a wooden shaft");
+		h.assertFalse(PowerGridRecipeTests.takes(bellows, AllItems.ANDESITE_ALLOY.asStack()),
+			"the Bellows should not take andesite alloy");
+		Recipe<?> wheel = recipes.byKey(new ResourceLocation("create", "crafting/kinetics/water_wheel")).orElse(null);
+		h.assertTrue(wheel != null, "the water wheel should be craftable");
+		h.assertTrue(PowerGridRecipeTests.takes(wheel, oakShaft), "a water wheel should take a wooden shaft");
+		h.assertTrue(PowerGridRecipeTests.takes(wheel, AllBlocks.SHAFT.asStack()),
+			"a water wheel should still take Create's shaft");
+		h.assertTrue(PowerGridRecipeTests.takes(wheel, new ItemStack(Items.BIRCH_PLANKS)),
+			"a water wheel should take any planks round its shaft");
+		h.succeed();
 	}
 }

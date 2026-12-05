@@ -14,7 +14,6 @@ import com.mcremix.kinetics.KineticVariant;
 import com.mcremix.kinetics.OldWoodenParts;
 import com.mcremix.kinetics.WoodSpecies;
 import com.mcremix.registry.ModBlocks;
-import com.simibubi.create.AllItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -134,9 +133,9 @@ public class WoodTests {
 		if (!GT.craft(h, null, crimson, null, crimson, Items.STRIPPED_CRIMSON_HYPHAE, crimson, null, crimson, null)
 			.is(part(WoodSpecies.CRIMSON, KineticPart.GEARBOX).asItem()))
 			wrong.add("crimson shafts round stripped crimson hyphae should make a crimson gearbox");
-		// a bellows takes any wooden shaft
+		// a bellows takes any wooden shaft (round a brick since 0.102.0, andesite alloy before)
 		Item planks = Items.OAK_PLANKS, leather = Items.LEATHER;
-		ItemStack bellows = GT.craft(h, planks, planks, planks, leather, AllItems.ANDESITE_ALLOY.get(), leather, planks,
+		ItemStack bellows = GT.craft(h, planks, planks, planks, leather, Items.BRICK, leather, planks,
 			part(WoodSpecies.CHERRY, KineticPart.SHAFT), planks);
 		if (!bellows.is(ModBlocks.BELLOWS.get().asItem()))
 			wrong.add("a bellows round a cherry shaft makes " + bellows);

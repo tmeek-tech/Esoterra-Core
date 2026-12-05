@@ -112,7 +112,7 @@ The full guide, with every block, rule and number, is in
 - **Ponder** scenes for every new machine and rule: hold W over an item.
 - **JEI** tabs for every new kind of recipe, with the heat and time each needs.
 - **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 169 quests in
-  16 chapters, each saying what to make and why it works, never how to build it.
+  15 chapters, each saying what to make and why it works, never how to build it.
 - **Engineer's Goggles** show what a placed block is doing, and **Jade** shows which flint tool a block wants.
 
 ## Installing

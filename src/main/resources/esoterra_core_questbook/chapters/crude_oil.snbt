@@ -6,7 +6,7 @@
 	icon: "esoterra_core:crude_oil_bucket"
 	id: "57EFAED641A3365B"
 	images: [ ]
-	order_index: 10
+	order_index: 9
 	quest_links: [ ]
 	quests: [
 		{

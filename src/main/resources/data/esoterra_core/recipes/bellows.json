@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "PPP",
-    "LAL",
+    "LBL",
     "PSP"
   ],
   "key": {
@@ -13,8 +13,8 @@
     "L": {
       "tag": "forge:leather"
     },
-    "A": {
-      "item": "create:andesite_alloy"
+    "B": {
+      "item": "minecraft:brick"
     },
     "S": [
       {

@@ -6,7 +6,7 @@
 	icon: "esoterra_core:offroader_wheel"
 	id: "61E3610D62247B9E"
 	images: [ ]
-	order_index: 15
+	order_index: 14
 	quest_links: [ ]
 	quests: [
 		{
@@ -101,7 +101,7 @@
 		}
 		{
 			dependencies: [
-				"541D0DC718F4FF4B"
+				"088A20E8DBCED8A2"
 			]
 			description: [
 				"Grind bog iron in a Millstone for ochre, the yellow earth people have painted with since the caves. Fire it at &6Hot&r and it burns red-brown: sienna. White dye pales them to tan and coral."

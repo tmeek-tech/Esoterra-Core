@@ -6,7 +6,7 @@
 	icon: "esoterra_core:aluminium_ingot"
 	id: "66048D303709E097"
 	images: [ ]
-	order_index: 7
+	order_index: 6
 	quest_links: [ ]
 	quests: [
 		{
@@ -200,8 +200,6 @@
 			]
 			description: [
 				"Aluminium Casing takes a Polyethylene Bushing and is the base for aluminium gearboxes, clutches, gearshifts, chain drives and machines: steel's speed with no drag, if you mind the heat."
-				""
-				"Aluminium supports warm up as they turn. The cooling tips are in Turning, Heat and Cooling."
 			]
 			id: "2EDD577252068B26"
 			rewards: [ ]
@@ -218,6 +216,105 @@
 			title: "Aluminium Casing"
 			x: 10.5d
 			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2EDD577252068B26"
+			]
+			description: [
+				"Aluminium supports warm up as they turn: at 256 RPM one settles near 600 °C, and at 512 it melts about a minute after a cold start. Only the support heats, so an aluminium shaft in a steel bracket stays cool."
+				""
+				"A heat sink bolted on carries it to about 384 RPM, and a fan through the fins all the way to 512. Titanium heats three times as much."
+				""
+				"&7Ponder: a heat sink, or any aluminium casing.&r"
+			]
+			id: "74413537000FED43"
+			rewards: [ ]
+			subtitle: "Aluminium warms as it turns"
+			tasks: [
+				{
+					id: "6CF514AD0EA5CA60"
+					item: "esoterra_core:aluminium_gearbox"
+					type: "item"
+				}
+			]
+			title: "Friction Heat"
+			x: 12.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"39CE89A28527ED35"
+			]
+			description: [
+				"A water cooler bolts on like a heat sink and carries the heat off in water, faster than anything else. Pump the warm water away or it stops. It cools Power Grid devices too."
+				""
+				"Water drawn anywhere it snows is cold water, and cools twice as well."
+				""
+				"&7Ponder: the water cooler.&r"
+			]
+			id: "04714A39A248C2D3"
+			rewards: [ ]
+			subtitle: "Water takes the heat away"
+			tasks: [
+				{
+					id: "3C02372A64C1A288"
+					item: "esoterra_core:water_cooler"
+					type: "item"
+				}
+			]
+			title: "The Water Cooler"
+			x: 10.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"44DB9B8C2FC1DCE2"
+			]
+			description: [
+				"Radiators side by side join into a panel that chills warm water into cold water and hot coolant back into coolant, faster with fans blowing through it."
+				""
+				"Close the loop: warm water out of the cooler, cold water back in."
+				""
+				"&7Ponder: the radiator.&r"
+			]
+			id: "1B4BD98125B79004"
+			rewards: [ ]
+			subtitle: "Chill it and send it round"
+			tasks: [
+				{
+					id: "3BEF11CB49009E3F"
+					item: "esoterra_core:radiator"
+					type: "item"
+				}
+			]
+			title: "Radiators"
+			x: 10.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"50BDB9AB61AE564C"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"Chlorine and ethylene stirred in a vat over ferric chloride give ethylene dichloride, and that mixed with caustic soda over heat gives ethylene glycol. Glycol with water is coolant, as in a car's radiator. In a water cooler it takes heat three times as fast as water."
+				""
+				"It never wears out, so build the loop once."
+			]
+			id: "5F1ED7F342E5F393"
+			rewards: [ ]
+			subtitle: "Three times water"
+			tasks: [
+				{
+					id: "09E761547EDE5A93"
+					item: "esoterra_core:coolant_bucket"
+					type: "item"
+				}
+			]
+			title: "Coolant"
+			x: 12.25d
+			y: 1.75d
 		}
 	]
 	subtitle: [

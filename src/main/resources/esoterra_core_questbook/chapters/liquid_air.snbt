@@ -6,13 +6,13 @@
 	icon: "esoterra_core:liquid_air_bucket"
 	id: "3560E0D166C1B6E3"
 	images: [ ]
-	order_index: 11
+	order_index: 10
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: [
 				"5CD85503C7FA27AB"
-				"4B6E4A6F9B50CD48"
+				"5F1ED7F342E5F393"
 				"211EDAB3AE1ED6F2"
 				"44DB9B8C2FC1DCE2"
 			]

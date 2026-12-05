@@ -6,13 +6,13 @@
 	icon: "powergrid:copper_coil"
 	id: "6E20C1F41CA459A1"
 	images: [ ]
-	order_index: 5
+	order_index: 4
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: [
 				"72D10DA6E05DEDBB"
-				"541D0DC718F4FF4B"
+				"088A20E8DBCED8A2"
 			]
 			description: [
 				"Power Grid adds real circuits: generators, wire, transformers and devices that care about volts and amps. Its own Ponder scenes explain its parts better than this book could."

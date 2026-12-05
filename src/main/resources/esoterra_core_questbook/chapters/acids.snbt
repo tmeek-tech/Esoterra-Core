@@ -6,7 +6,7 @@
 	icon: "esoterra_core:sulfuric_acid_bucket"
 	id: "14D1708B66DFB197"
 	images: [ ]
-	order_index: 12
+	order_index: 11
 	quest_links: [ ]
 	quests: [
 		{
