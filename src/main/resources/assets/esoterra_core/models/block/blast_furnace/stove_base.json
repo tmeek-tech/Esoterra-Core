@@ -6,6 +6,8 @@
     "particle": "esoterra_core:block/blast_furnace/stove_shell",
     "stone_brick": "esoterra_core:block/blast_furnace/stone_brick",
     "shell": "esoterra_core:block/blast_furnace/stove_shell",
+    "shell_head": "esoterra_core:block/blast_furnace/stove_shell_head",
+    "shell_foot": "esoterra_core:block/blast_furnace/stove_shell_foot",
     "cap_shell": "esoterra_core:block/blast_furnace/cap_28",
     "steel": "esoterra_core:block/blast_furnace/steel",
     "glow": "esoterra_core:block/blast_furnace/glow"
@@ -224,7 +226,7 @@
       ],
       "faces": {
         "north": {
-          "texture": "#shell",
+          "texture": "#shell_foot",
           "uv": [
             5.1005,
             0.0,
@@ -233,7 +235,7 @@
           ]
         },
         "south": {
-          "texture": "#shell",
+          "texture": "#shell_foot",
           "uv": [
             5.1005,
             0.0,
@@ -256,7 +258,7 @@
       ],
       "faces": {
         "east": {
-          "texture": "#shell",
+          "texture": "#shell_foot",
           "uv": [
             5.1005,
             0.0,
@@ -265,7 +267,7 @@
           ]
         },
         "west": {
-          "texture": "#shell",
+          "texture": "#shell_foot",
           "uv": [
             5.1005,
             0.0,
@@ -301,7 +303,7 @@
       ],
       "faces": {
         "east": {
-          "texture": "#shell",
+          "texture": "#shell_foot",
           "uv": [
             5.1005,
             0.0,
@@ -310,7 +312,7 @@
           ]
         },
         "west": {
-          "texture": "#shell",
+          "texture": "#shell_foot",
           "uv": [
             5.1005,
             0.0,
@@ -333,7 +335,7 @@
       ],
       "faces": {
         "east": {
-          "texture": "#shell",
+          "texture": "#shell_foot",
           "uv": [
             5.1005,
             0.0,
@@ -342,7 +344,7 @@
           ]
         },
         "west": {
-          "texture": "#shell",
+          "texture": "#shell_foot",
           "uv": [
             5.1005,
             0.0,

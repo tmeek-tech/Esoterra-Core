@@ -2,8 +2,8 @@
 Art for the air liquefier and what is made beside it: the aluminium column section, bare and frosting over as it runs
 cold, the Linde expansion valve, and the platinum, catalyst, urea and sodium nitrite items. gen_assets.py calls run()
 after gen_column, passing itself. Only textures, block and item models and blockstates are written here; the blocks'
-Java, recipes, loot, tags and lang are written elsewhere. The column section is drawn with gen_column's own plate,
-flange and nozzle painters in aluminium rather than steel, so the two read as one family.
+Java, recipes, loot, tags and lang are written elsewhere. The column section is laid out as gen_column lays out the
+steel column's, on its connected-texture sheet and with its flange lips, but polished rather than drawn as steel.
 """
 import math
 import random

@@ -47,20 +47,22 @@
         "east": {
           "texture": "#flange",
           "uv": [
-            4,
             1,
-            6,
-            15
-          ]
+            4,
+            15,
+            6
+          ],
+          "rotation": 90
         },
         "west": {
           "texture": "#flange",
           "uv": [
-            4,
             1,
-            6,
-            15
-          ]
+            4,
+            15,
+            6
+          ],
+          "rotation": 270
         }
       }
     }
