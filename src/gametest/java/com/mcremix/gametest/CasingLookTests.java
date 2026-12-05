@@ -30,8 +30,10 @@ public class CasingLookTests {
 
 	/**
 	 * Every metal casing's face is 16 pixels square and opaque, and each connected sheet draws Create's 47 tiles whole
-	 * and leaves the rest clear. Every face and tile is drawn cleanly: nothing near-black, and its darkest 2% no darker
-	 * than 0.4 of its mean, its frames and marks shaded as a share of the metal's own lightness rather than in black.
+	 * and leaves the rest clear. Every face and tile has depth as Create's casings do (Taran: "I think all of them are
+	 * too flat"), a bright frame round a panel sunk in its shadow, but nothing near-black, and its darkest 2% no darker
+	 * than a quarter of its mean (Create's railway casing's is 0.26 of it, its andesite casing's 0.65): shadows are a
+	 * share of the metal's own lightness, never black.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void everyMetalCasingIsDrawnCleanly(GameTestHelper h) {
@@ -66,7 +68,7 @@ public class CasingLookTests {
 		h.succeed();
 	}
 
-	/** A face of 16 pixels at (x0, y0): opaque, nothing near-black, its darkest 2% at least 0.4 of its mean. */
+	/** A face of 16 pixels at (x0, y0): opaque, nothing near-black, its darkest 2% at least a quarter of its mean. */
 	private static void clean(GameTestHelper h, String name, BufferedImage image, int x0, int y0) {
 		double[] luma = new double[256];
 		for (int i = 0; i < 256; i++) {
@@ -78,7 +80,7 @@ public class CasingLookTests {
 		double mean = Arrays.stream(luma).average().orElse(0);
 		h.assertTrue(luma[0] >= DARKEST,
 			String.format("%s should have nothing near-black, but its darkest pixel is luma %.0f", name, luma[0]));
-		h.assertTrue(luma[5] >= 0.4 * mean, String.format("%s's darkest 2%% should be at least 0.4 of its mean, not %.2f",
-			name, luma[5] / mean));
+		h.assertTrue(luma[5] >= 0.25 * mean, String.format(
+			"%s's darkest 2%% should be at least a quarter of its mean, not %.2f", name, luma[5] / mean));
 	}
 }
