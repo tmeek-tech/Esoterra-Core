@@ -60,7 +60,9 @@ Grid is Apache-2.0 licensed). Exposed and weathered iron and exposed steel are d
 (`tools/gen_metal_blocks.py`), most of the ores' items pixel by pixel (`tools/gen_ore_items.py`), as are the
 cokes, the iron bloom, slag, bauxite, rutile, the briquettes, titanium sponge and silicon
 (`tools/gen_ingredient_items.py`), and the chemicals' items and the new colours' dyes shaded as vanilla shades its
-items (`tools/gen_chem_items.py`). Each molten metal's still and flowing textures are drawn in its own
+items (`tools/gen_chem_items.py`). The Iron, Steel, Aluminium and Titanium Casings, and so the faces of everything
+built on them, are drawn as Create draws its casings, each metal in one of three designs (`tools/gen_casings.py`;
+`CASING_DESIGNS` in gen_assets says which). Each molten metal's still and flowing textures are drawn in its own
 colours (`tools/gen_molten.py`), the hot metals glowing and those that melt low shining like liquid silver. The
 chemical works' other liquids and gases are drawn as what they are (`tools/gen_fluids.py`): thin ones clear, oils and
 tars glossy, cloudy ones milky, the melts glowing, the cryogenic ones boiling and the gases a haze, and crude oil, which
