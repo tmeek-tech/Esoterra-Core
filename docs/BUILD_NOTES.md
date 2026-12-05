@@ -10168,3 +10168,81 @@ One review round of the change, Claude's own, found nothing to fix.
 **Known gaps** (not to fix unless asked): Blue Reaches chunks generated before 0.100.0 keep their copper and tin; in
 new chunks of an old world a moved body that runs into chunks made before is cut off there; the change was not counted
 on a dev server with Depths, as 0.97.0's was (the formations' bounds are what the test checks).
+
+## 139. The Iron, Steel, Aluminium and Titanium Casings drawn anew (0.101.0)
+
+Taran wrote on 2026-12-04 at 21:30 UTC: "Can you draw better textures for casing blocks? Give three options for each."
+Read as (and said so to Taran): the mod's own Iron, Steel, Aluminium and Titanium Casings, with everything drawn on a
+casing's face following its casing; Create's andesite, brass and copper casings stay Create's. Built on main at 0.100.0
+(6c005967), the shared source.
+
+**Before.** `casing_texture` in gen_assets drew every metal's casing alike: a frame two pixels wide, lit along its top
+and left edges, round a darker plate streaked down its length, with a dark rivet in each corner; titanium's plate had a
+sheen across it.
+
+**What follows a casing's look.** Everything drawn on a casing's face, 449 textures in the four metals' 13 looks (iron's
+and steel's stages of rust, titanium's gold, purple and blue temper colours, and aluminium): the casings' faces and
+connected sheets, the slotted sides of encased cogs, the faces of gearboxes, clutches, gearshifts, chain drives and
+chain gearshifts, the Pressurizers' faces, and the 19 textures of each tier's machines, whose colours `casing_shades`
+reads from their casing.
+
+**How they are drawn.** The new `tools/gen_casings.py` draws a casing as Create draws its own, a frame round a panel,
+from a metal's palette (base, dark, light, speck), so every look of a metal draws the same design in its own colours;
+gen_assets lays rust and temper colours on in patches over it, as on every part, and a gearbox's bushing on top. A
+`Layout` says for each pixel whether it is frame, a notch of frame at an inner corner or panel, for each face Create's
+omnidirectional connected textures make, so a wall of casing has its frame only round its outside and the panel's
+drawing runs on from block to block, while rivets and bolts go on once a block. `CASING_DESIGNS` in gen_assets names the
+design each metal is drawn in, and the same names in the environment (`CASING_DESIGNS=iron=log,steel=bolted`) draw
+others, for comparing them; casing_texture still draws copper's gearboxes and the like, brass's and the woods'.
+
+**Depth.** Twelve drafts went to Taran on four cards at about 22:25 UTC, and Taran answered at 01:08 UTC on 2026-12-05:
+"I think all of them are too flat." Measured against Create's casings, which have a frame brighter than the panel on
+every side (andesite's top 1.85 times its panel, its bottom 1.4), a dark gap just inside it (0.6 to 0.78 of the panel)
+and a panel with grain of its own (sd 0.16 of its mean), the drafts' frames stood barely above their panels on the sides
+away from the light, with no gap and plain panels (aluminium's spread was 0.11 of its mean). So every design now has a
+frame with a dark outer edge and a bright inner face (`frame_t`), a dark gap inside it with a second band of the frame's
+cast shadow on the lit sides (`ring`, `ring2`), a panel with grain or relief, and domed rivets, bolts and screws lit on
+the top left that cast a shadow. The frame's brightest row is 1.07 to 2.9 times the panel on each side (but for the
+polished bevel's bottom, 1.03, its chamfer turning from the light), the spread 0.22 to 0.53 of the mean (Create's
+casings' 0.24 to 0.7), and nothing goes under luma 26 (where shadows overlapped on rusted iron and steel they had gone
+to 14).
+
+**The twelve designs**, all kept in `gen_casings.DESIGNS` under these keys, as Taran saw them in game a second time on
+four new cards at 01:25 UTC (pictures in `builds/screenshots/0.101.0`, the first drafts' in its `first-round`):
+- Iron: `log`, Iron-bound log, an iron frame round stripped spruce boards with dark gaps between them, like Create's
+  andesite casing; `riveted`, Riveted plate, a pale plate sunk in a bright frame with a domed rivet near each corner;
+  `panelled`, Cast panel, cast iron like a stove door, a frame four pixels wide with a deep groove and a round bead
+  round a sunken, sand-cast panel.
+- Steel: `bolted`, Bolted plate, a dark plate mottled with mill scale in a thick frame, with a hex bolt in each corner;
+  `louvred`, Louvred, deep slats across the face, each lit along its top over a dark gap; `riveted`, Riveted hatch, a
+  dark plate riveted all round inside its frame, a rivet every four pixels, so that on a wall the rivets follow its
+  outline.
+- Aluminium: `brushed`, Brushed, rounded, brushed aluminium in a bright rim with rounded corners; `ribbed`, Ribbed
+  extrusion, upright ribs like the heat sink's, each bright on top and shaded into the groove beside it; `polished`,
+  Mirror-polished, a face reflecting a band of sky and a darker band of ground on the diagonal, running on across a
+  wall.
+- Titanium: `bevel`, Polished bevel, a chamfer three pixels wide, bright where it faces the light and dark where it
+  turns away, round a brushed face; `waffle`, Waffle grid, square pockets milled between lit ribs like a rocket tank's
+  skin; `socket`, Socket-head screws, a slim polished frame round a bead-blasted face with a screw in each corner.
+
+**Taran's picks** (2026-12-05, 02:45 to 02:47 UTC, on the cards): iron the riveted plate, steel the riveted hatch,
+aluminium the ribbed extrusion and titanium the socket-head screws, so `CASING_DESIGNS` is `riveted`, `riveted`,
+`ribbed` and `socket`. Their clean looks' spread is 0.30, 0.46, 0.23 and 0.44 of their means, their darkest 2% 0.43,
+0.41, 0.56 and 0.42 of it, and their darkest pixels luma 37, 26, 78 and 27.
+
+**Tests.** New `CasingLookTests.everyMetalCasingIsDrawnCleanly`: each of the 13 looks' casings (16 by 16) and the 7
+connected sheets (128 by 128, each tile wholly drawn or clear, 47 drawn) is opaque, has no pixel under luma 22, and its
+darkest 2% is at least a quarter of its mean (Create's railway casing's is 0.26 and its andesite casing's 0.65; the
+iron-bound log's 0.28 is the lowest of the twelve). `FluidLookTests`' `luma` and `read` are shared with it.
+
+**Checked** on 2026-12-05. `./gradlew build`: `esoterra-core-1.20.1-0.101.0.jar`, 10,485,690 bytes, SHA-256
+`2130a973…5052a911`, in `builds` with its zip; its `mods.toml` says 0.101.0 and its textures are the repository's.
+GameTests in a fresh test world: 754 of 754 plain and 762 of 762 with `-Pcompanions` on the picked designs, as on
+Claude's recommendations before them. `-Pquests` not run: nothing here touches the quest book. gen_assets run twice drew
+the picked designs the first time and changed nothing the second. In a dev client joined to a dev server, all twelve
+designs and today's casings were seen in game before Taran picked, each swapped in and reloaded with F3+T: walls of
+casing, a lone casing, a gearbox, an encased shaft, gearboxes in every look of their metal and a row of the tiers'
+machines (pictures in `builds/screenshots/0.101.0`). One review round, Claude's own, found nothing to fix.
+
+**Known gaps** (not to fix unless asked): Create's own casings, and copper's, brass's and the woods' gearboxes and the
+like, keep their drawing. The designs not picked stay in gen_casings, unused.

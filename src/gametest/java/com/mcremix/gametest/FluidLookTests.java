@@ -110,7 +110,7 @@ public class FluidLookTests {
 	}
 
 	/** The luma of every pixel of every frame, darkest first. */
-	private static double[] luma(BufferedImage image) {
+	static double[] luma(BufferedImage image) {
 		double[] luma = new double[image.getWidth() * image.getHeight()];
 		int i = 0;
 		for (int y = 0; y < image.getHeight(); y++)
@@ -120,11 +120,11 @@ public class FluidLookTests {
 		return luma;
 	}
 
-	private static double luma(int argb) {
+	static double luma(int argb) {
 		return 0.2126 * (argb >> 16 & 255) + 0.7152 * (argb >> 8 & 255) + 0.0722 * (argb & 255);
 	}
 
-	private static BufferedImage read(Path png) {
+	static BufferedImage read(Path png) {
 		try (InputStream in = Files.newInputStream(png)) {
 			return ImageIO.read(in);
 		} catch (IOException e) {
