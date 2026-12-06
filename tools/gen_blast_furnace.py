@@ -38,7 +38,10 @@ the jacket, bands and shells, sand in the runner, and Create's own industrial ir
 """
 import math
 import os
+import random
 import tempfile
+
+from PIL import Image
 
 import gen_arc_furnace as A
 import gen_casings as C
@@ -55,8 +58,9 @@ FIRE_BRICK = [(146, 116, 88), (163, 131, 100), (178, 146, 112), (192, 160, 124),
 # Since 0.70.0 (Taran: "have the blast furnace look more like the blocks it's made of" and "Make sure the blast furnace
 # texture has good shading and details") each part is drawn in the colours and patterns of the blocks it forms from:
 # Stone Bricks since 0.78.0 (vanilla's Bricks before it), in vanilla's own seven shades; the mod's Steel Casing, its
-# faces drawn by gen_casings as the block's are (casing_at) and its other parts in its palette's shades (CASING); and
-# the mod's Steel Pipe (the top's hopper is vanilla's own). Each palette is the block's own, darkest first
+# flats the furnace's steel (shell_face, in the casing's palette and mill scale) and its other parts in its palette's
+# shades (CASING); and the mod's Steel Pipe (the top's hopper is vanilla's own). Each palette is the block's own,
+# darkest first
 STONE = [(90, 89, 90), (99, 99, 99), (106, 109, 106), (120, 118, 120), (127, 127, 127), (139, 137, 139),
          (156, 153, 156)]
 CASING = None  # the Steel Casing's ten shades, set by run() from its palette (casing_shades)
@@ -205,21 +209,124 @@ def stone_at(x, y, dark=0, seed=0):
     return shade(STONE, v + (1 if k == 0 else -1 if k == 1 else 0) - dark)
 
 
-FACES = {}
+# How the furnace's steel is drawn: its jacket, its stack rings' corners and its stoves' shells, each flat as plate in
+# the Steel Casing's palette, mottled with the casing's mill scale, with a joint where each block of casing it formed
+# from meets the next, lit as the casing's frame is and fastened with its heads. Three looks (0.104.0: Taran wanted the
+# column and furnace in the bolted casing's family, and on seeing 0.103.0's casing faces stretched up each flat, "New
+# furnace look, done better"); FURNACE_LOOK in the environment draws another, to compare.
+FURNACE_LOOKS = {
+    'riveted': 'Riveted courses',  # lap seams, each lit along the plate above's edge over its shadow, a row of rivets
+    'banded': 'Steel bands',       # smooth plate under raised hoops, each clamped by one hex bolt on every flat
+    'flanged': 'Bolted flanges',   # a flange ring at every joint, a bolt every four pixels along it, as the column's
+}
+FURNACE_LOOK = os.environ.get('FURNACE_LOOK', 'riveted')
+
+# a rivet's and a small bolt's head, two pixels across, domed and lit on its upper left: the riveted casing's and the
+# steel column's rivet, and the casing's bolt in small
+RIVET = ((1.05, 0.72), (0.6, 0.36))
+SMALL_BOLT = ((1.35, 0.85), (0.75, 0.3))
+MILL = []
 
 
-def casing_at(x, y, w, h):
+def mill(x, y):
+    """The Steel Casing's mill scale (its bolted plate's own noise), about 0 to 1, tiling every 16 pixels."""
+    if not MILL:
+        MILL.extend(C.periodic_noise(random.Random(4401), ((8, 0.55), (4, 0.3), (2, 0.15))))
+    return MILL[y % 16][x % 16]
+
+
+def steel_tone(t):
+    """A tone of the Steel Casing's palette (gen_casings.tone: 0 its dark, 0.5 its base, 1 its light)."""
+    return C.tone(G.PALETTES['steel'], t)
+
+
+def heads_across(w, n=2, every=4):
+    """Where n-pixel heads go across a flat w wide, every few pixels, centred, a pixel clear of either edge."""
+    count = (w - 2 - n) // every + 1
+    span = every * (count - 1) + n
+    first = (w - span) // 2
+    return [first + every * k for k in range(count)]
+
+
+SHELLS = {}
+
+
+def shell_face(w, h, joints, look=None):
     """
-    A pixel of a Steel Casing face w by h pixels, x and y from its top left (held to it), drawn as the block's own face
-    is (gen_casings, in the design gen_assets draws the casing in, CASING_DESIGNS: the bolted plate since 0.103.0), at
-    the flat's own size: a frame standing proud on every side over a dark gap, a panel of dark steel mottled with mill
-    scale, a hex bolt in each corner (one at the top and one at the foot of a flat too narrow for two side by side).
+    A flat of the furnace's steel w by h pixels, its rows top down, with a joint at each row in `joints` (where one
+    block of casing met the next as it was built), drawn in `look` (FURNACE_LOOK unless given).
     """
-    if (w, h) not in FACES:
-        design = C.design('steel', G.CASING_DESIGNS['steel'])
-        FACES[(w, h)] = design.face(G.PALETTES['steel'], 'tblr', (), (w, h))[0]
-    x, y = min(max(x, 0), w - 1), min(max(y, 0), h - 1)
-    return FACES[(w, h)].getpixel((x, y))[:3]
+    look = look or FURNACE_LOOK
+    key = (look, w, h, joints)
+    if key in SHELLS:
+        return SHELLS[key]
+    img = Image.new('RGBA', (w, h))
+    px = img.load()
+    for y in range(h):
+        for x in range(w):
+            px[x, y] = steel_tone(0.4 + 0.22 * (mill(x, y) - 0.5)) + (255,)
+
+    def put(x, y, t):
+        if 0 <= x < w and 0 <= y < h:
+            px[x, y] = steel_tone(t) + (255,)
+
+    def dark(x, y, k):
+        if 0 <= x < w and 0 <= y < h:
+            px[x, y] = C.dim(px[x, y][:3], k) + (255,)
+
+    def head(x0, y0, tones, cast):
+        n = len(tones)
+        for j, row in enumerate(tones):
+            for i, t in enumerate(row):
+                put(x0 + i, y0 + j, t)
+        for i in range(1, n + 1):
+            dark(x0 + n, y0 + i, cast)
+            dark(x0 + i, y0 + n, cast)
+
+    for j in joints:
+        if look == 'riveted':
+            # the plate above laps over this one: its edge lit, its shadow under it, a row of rivets through both
+            for x in range(w):
+                put(x, j, 1.15)
+                put(x, j + 1, -0.05)
+                dark(x, j + 2, 0.84)
+            for x0 in heads_across(w):
+                head(x0, j + 3, RIVET, 0.76)
+        elif look == 'banded':
+            # a hoop standing proud: lit along its top, its face, its underside in shadow and the shadow it casts
+            for x in range(w):
+                put(x, j, 1.3)
+                put(x, j + 1, 0.92)
+                put(x, j + 2, 0.74)
+                put(x, j + 3, 0.0)
+                dark(x, j + 4, 0.72)
+            head((w - 3) // 2, j, C.BOLT, 0.62)
+        else:
+            # a flange ring, as the column's: lit along its top, its face, its underside, its shadow; a bolt every four
+            # pixels along it
+            for x in range(w):
+                put(x, j, 1.3)
+                put(x, j + 1, 0.86)
+                put(x, j + 2, 0.72)
+                put(x, j + 3, 0.05)
+                dark(x, j + 4, 0.75)
+            for x0 in heads_across(w):
+                head(x0, j + 1, SMALL_BOLT, 0.7)
+    C.off_black(img)
+    SHELLS[key] = img
+    return img
+
+
+def shell_at(x, y, w, h, joints, flat=None):
+    """
+    A pixel of a flat of the furnace's steel (shell_face), x and y from its top left; a texture column outside the flat
+    takes its nearest, and the flat's outermost columns lie a shade darker, where it meets the next (`flat` its width
+    on the octagon, if given).
+    """
+    c = shell_face(w, h, joints).getpixel((min(max(x, 0), w - 1), min(max(y, 0), h - 1)))[:3]
+    if flat is not None and flat_edge(x + (32 - w) // 2, flat) < 1:
+        c = C.dim(c, 0.88)
+    return c
 
 
 def flat_edge(x, w, size=32):
@@ -240,8 +347,9 @@ def stack_side():
 
 
 def stack_corner():
-    """A stack ring's flats on its corners: a Steel Casing's face, as the blocks built into it there."""
-    return painted(32, 32, lambda x, y: casing_at(x - 8, y % 16, 16, 16))
+    """A stack ring's flats on its corners: the furnace's steel, as the casing built into it there, a joint at each
+    ring's top."""
+    return painted(32, 32, lambda x, y: shell_at(x - 8, y % 16, 16, 16, (0,), RING))
 
 
 def bosh_side():
@@ -291,10 +399,9 @@ def bustle_top():
 def hearth_side():
     """
     The hearth's jacket, the ring of Steel Casing it forms from, in the rows its flats share (row 0 at its top, 24 rows
-    down to the plinth): on each flat one casing's face the jacket's height, framed round and bolted at its corners as
-    a wall of casing joins up into one.
+    down to the plinth): the furnace's steel, a joint under its band and another where its two blocks meet (row 16).
     """
-    return painted(32, 32, lambda x, y: casing_at(x - 8, y, 16, 24))
+    return painted(32, 32, lambda x, y: shell_at(x - 8, y, 16, 24, (0, 16), JACKET))
 
 
 # a stove's shell from its plinth to the band round its top, in pixels: ten on the plinth's block, a block for each of
@@ -303,10 +410,15 @@ STOVE_FOOT, STOVE_LAYERS, STOVE_HEAD = 10, 5, 4
 STOVE_HEIGHT = STOVE_FOOT + 16 * STOVE_LAYERS + STOVE_HEAD
 
 
+# where a stove's shell has its joints, down from the band round its top: where each layer of casing meets the next,
+# and the lowest where the first meets the shell's foot on the plinth's block
+STOVE_JOINTS = tuple(STOVE_HEAD + 16 * k for k in range(STOVE_LAYERS + 1))
+
+
 def stove_at(x, y):
-    """A pixel of a stove's shell on a flat, y down from the band: the Steel Casing it forms from as a wall of it joins
-    up, one face up each flat, framed round and bolted at its top and foot, its middle courses plain panel."""
-    return casing_at(x - 10, y, 12, STOVE_HEIGHT)
+    """A pixel of a stove's shell on a flat, y down from the band round its top: the furnace's steel, a joint wherever
+    one layer of the casing it formed from met the next."""
+    return shell_at(x - 10, y, 12, STOVE_HEIGHT, STOVE_JOINTS, STOVE_SHELL)
 
 
 def stove_shell():
@@ -422,14 +534,33 @@ def facet(shape, size, paint):
     return painted(w, h, at)
 
 
-def plates(j, rows, inset, courses):
-    """Row j of a cone's Steel Casing plates, `rows` up its slant in `courses` courses: each course's top edge lit as the
-    casing's frame is, the rest a dark panel, in the shadow of the course above along its top; each flat a shade
+def plates(j, rows, inset, courses, x=0):
+    """Row j of a cone's steel, `rows` up its slant in `courses` courses of the furnace's steel (FURNACE_LOOK): mill
+    scale, and where one course meets the next its joint drawn as the shell's are, round the cone; each flat a shade
     darker along its edges, where it meets the next."""
     c = min(j, rows - 1) * courses // rows
     first, last = c * rows // courses, (c + 1) * rows // courses - 1
-    edge = 1 if inset < 1 else 0
-    return shade(CASING, (8 if j == last else 6 if j == last - 1 else 1 if j == first else 3) - edge)
+    t = 0.4 + 0.22 * (mill(x, j) - 0.5)
+    rivet = (x - 1) % 4 == 0
+    if FURNACE_LOOK == 'riveted':
+        # j counts up the slant: the course above laps down over this one's top
+        t = {last: -0.05, last - 1: 0.86 if rivet else t}.get(j, t)
+        if c and j == first:
+            t = 1.15
+    elif FURNACE_LOOK == 'banded':
+        if c and j == first + 1:
+            t = 1.3
+        elif c and j == first:
+            t = 0.0
+    else:
+        if c and j == first + 1:
+            t = 1.3
+        elif c and j == first:
+            t = 0.72 if not rivet else 1.25
+        elif j == last and c < courses - 1:
+            t = 0.05
+    k = 0.88 if inset < 1 else 1.0
+    return C.dim(steel_tone(t), k)
 
 
 def mouth(radius, rim, pal=PIPE, lit=6, throat=1):
@@ -450,7 +581,7 @@ def top_cone():
 
     def paint(i, j, along, inset, x):
         if i == 0:
-            return plates(j, cone_rows, inset, 2)
+            return plates(j, cone_rows, inset, 2, x)
         return shade(CASING, 8)
     return facet(shape, TOP_CONE_SIZE, paint)
 
@@ -466,13 +597,16 @@ def stove_cone():
         if i == 0:
             return shade(CASING, 2)
         if i == 1:
+            # the band round the shell's top, fastened as the shell's joints are: rivets or small bolts every four
+            # pixels, or the hoops' one hex bolt a flat (every eight)
             if j >= 1:
                 return shade(CASING, 9)
-            return shade(CASING, 1 if (x - 1) % 4 == 0 else 6)
+            every = 8 if FURNACE_LOOK == 'banded' else 4
+            return shade(CASING, 1 if (x - 1) % every == 0 else 6)
         if i == 2:
             return shade(CASING, 8)
         if i == 3:
-            return plates(j, cone_rows, inset, 2)
+            return plates(j, cone_rows, inset, 2, x)
         if i == 4:
             return shade(CASING, 7)
         if i == 5:

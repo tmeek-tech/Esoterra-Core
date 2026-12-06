@@ -70,7 +70,7 @@ public class CasingLookTests {
 
 	/**
 	 * Every texture of the steel column, its condenser and vapour line, fresh and rusted, and of the blast furnace's
-	 * casing (its hearth's jacket, its stack rings' corners and its stoves' shells), drawn as the Steel Casing's family.
+	 * steel: its hearth's jacket, its stack rings' corners and its stoves' shells.
 	 */
 	private static final String[] STEEL_FAMILY = { "steel_column_section", "steel_column_section_connected",
 		"steel_column_section_top", "steel_column_section_top_connected", "steel_column_flange", "steel_column_nozzle",
@@ -80,27 +80,42 @@ public class CasingLookTests {
 		"exposed_steel_condenser_shell", "exposed_steel_condenser_head", "exposed_steel_vapour_line",
 		"exposed_steel_vapour_line_end", "blast_furnace/hearth_side", "blast_furnace/stack_corner",
 		"blast_furnace/stove_shell", "blast_furnace/stove_shell_head", "blast_furnace/stove_shell_foot" };
+	/** The liquid air plant's aluminium column's looks and the textures each is drawn with. */
+	private static final String[] ALUMINIUM_LOOKS = { "", "frosted_", "frozen_" };
+	private static final String[] ALUMINIUM_PARTS = { "section", "section_connected", "section_top",
+		"section_top_connected", "flange", "nozzle" };
 
 	/**
-	 * 0.103.0 (Taran: "Can you actually use the bolted plate texture for steel casings and also draw new textures for the
-	 * steel column and the blast furnace that look like part of the same family? Make sure the textures keep up with
-	 * Create's quality."): a lone steel column section's top is the Steel Casing's own face, and so is each corner of a
-	 * blast furnace's stack ring, built of Steel Casing there; and every block's worth of every texture of the family
-	 * is drawn as cleanly as the casings, with their depth but nothing near-black.
+	 * 0.104.0, after 0.103.0 cut the steel column from the Steel Casing's face (Taran: "I liked the column already, maybe
+	 * just a smaller tweak so that it doesn't look like a completely different style", since "the original steel
+	 * column's style was different than Create's or the steel casing's style even though I liked it"): the column keeps
+	 * its rivets where 0.102.0 put them, on its sides and round its top, but each is now a head lit on top that casts a
+	 * shadow below and right of it, as the casing's bolts do. Every texture of the column and of the blast furnace's
+	 * steel ("New furnace look, done better") is lit as Create's blocks are, its brightest 2% at least half again as
+	 * bright as its mean (Create's copper casing's are 1.52 times it, its andesite casing's 1.70 and the Steel Casing's
+	 * 2.23, where 0.102.0's column flange's were 1.33), and every block's worth of it, and of the aluminium column ("Can
+	 * you also do the aluminum column?"), is drawn as cleanly as the casings: nothing near-black.
 	 */
 	@GameTest(template = GT.PLATFORM)
-	public static void theSteelColumnAndBlastFurnaceAreDrawnAsTheSteelCasing(GameTestHelper h) {
-		BufferedImage casing = texture("steel_casing");
-		same(h, "steel_column_section_top", texture("steel_column_section_top"), 0, 0, casing);
-		same(h, "blast_furnace/stack_corner", texture("blast_furnace/stack_corner"), 8, 0, casing);
+	public static void theSteelColumnKeepsItsRivetsInTheSteelCasingsShading(GameTestHelper h) {
+		rivets(h, "steel_column_section", 2, 6, 2, 9, 12, 6, 12, 9);
+		rivets(h, "steel_column_section_top", 2, 2, 6, 2, 10, 2, 12, 2, 2, 6, 12, 6, 2, 10, 12, 10, 2, 12, 6, 12, 10,
+			12, 12, 12);
 		for (String name : STEEL_FAMILY) {
-			BufferedImage image = texture(name);
-			h.assertTrue(image.getWidth() % 16 == 0 && image.getHeight() % 16 == 0,
-				name + " should be whole blocks' worth, not " + image.getWidth() + " x " + image.getHeight());
-			for (int ty = 0; ty < image.getHeight() / 16; ty++)
-				for (int tx = 0; tx < image.getWidth() / 16; tx++)
-					clean(h, name + " at " + tx * 16 + ", " + ty * 16, image, tx * 16, ty * 16);
+			BufferedImage image = blocks(h, name);
+			double[] luma = new double[image.getWidth() * image.getHeight()];
+			for (int i = 0; i < luma.length; i++)
+				luma[i] = FluidLookTests.luma(image.getRGB(i % image.getWidth(), i / image.getWidth()));
+			Arrays.sort(luma);
+			double mean = Arrays.stream(luma).average().orElse(0);
+			double bright = luma[luma.length - 1 - luma.length / 50];
+			h.assertTrue(bright >= 1.5 * mean, String.format(
+				"%s's brightest 2%% should be at least half again as bright as its mean, as Create's are, not %.2f times",
+				name, bright / mean));
 		}
+		for (String look : ALUMINIUM_LOOKS)
+			for (String part : ALUMINIUM_PARTS)
+				blocks(h, look + "aluminium_column_" + part);
 		h.succeed();
 	}
 
@@ -110,11 +125,37 @@ public class CasingLookTests {
 		return FluidLookTests.read(SandMoldTests.resource(path));
 	}
 
-	/** Whether the 16 pixels square of {@code image} at (x0, y0) are {@code face}'s, pixel for pixel. */
-	private static void same(GameTestHelper h, String name, BufferedImage image, int x0, int y0, BufferedImage face) {
+	/** A block texture that is whole blocks' worth, each block's worth drawn cleanly. */
+	private static BufferedImage blocks(GameTestHelper h, String name) {
+		BufferedImage image = texture(name);
+		h.assertTrue(image.getWidth() % 16 == 0 && image.getHeight() % 16 == 0,
+			name + " should be whole blocks' worth, not " + image.getWidth() + " x " + image.getHeight());
+		for (int ty = 0; ty < image.getHeight() / 16; ty++)
+			for (int tx = 0; tx < image.getWidth() / 16; tx++)
+				clean(h, name + " at " + tx * 16 + ", " + ty * 16, image, tx * 16, ty * 16);
+		return image;
+	}
+
+	/**
+	 * Whether {@code name} has a rivet at each (x, y) of {@code at}: a head lit brighter than the face's mean by a third,
+	 * casting a shadow two pixels below and right of it that is no more than two thirds as bright as the head.
+	 */
+	private static void rivets(GameTestHelper h, String name, int... at) {
+		BufferedImage image = texture(name);
+		double mean = 0;
 		for (int i = 0; i < 256; i++)
-			h.assertTrue(image.getRGB(x0 + i % 16, y0 + i / 16) == face.getRGB(i % 16, i / 16), String.format(
-				"%s should be the Steel Casing's face at %d, %d, as the block it is built of", name, i % 16, i / 16));
+			mean += FluidLookTests.luma(image.getRGB(i % 16, i / 16)) / 256;
+		for (int i = 0; i < at.length; i += 2) {
+			int x = at[i], y = at[i + 1];
+			double head = FluidLookTests.luma(image.getRGB(x, y));
+			double shadow = FluidLookTests.luma(image.getRGB(x + 2, y + 2));
+			h.assertTrue(head >= 4 * mean / 3, String.format(
+				"%s should have a rivet's lit head at %d, %d, as 0.102.0 had, not luma %.0f on a face of %.0f", name, x,
+				y, head, mean));
+			h.assertTrue(shadow <= 2 * head / 3, String.format(
+				"%s's rivet at %d, %d should cast a shadow at %d, %d, not luma %.0f under a head of %.0f", name, x, y,
+				x + 2, y + 2, shadow, head));
+		}
 	}
 
 	/** A face of 16 pixels at (x0, y0): opaque, nothing near-black, its darkest 2% at least a quarter of its mean. */

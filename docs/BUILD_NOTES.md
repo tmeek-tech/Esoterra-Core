@@ -10375,3 +10375,77 @@ Ponder's builds of the column and the furnace and its stove placed as structures
 wall of dominoes, so its shell joined up; the vapour line's shading in eight tones read as fluted. One review round,
 Claude's own, of the code and the measured textures: it found the column's bolt shadows under luma 22, now lifted, and
 two docstrings out of date (gen_air_art's still said it drew with gen_column's plate painter); fixed.
+
+## 142. The steel column as it was, in the Steel Casing's shading, the aluminium column touched up, and new steel for the blast furnace (0.104.0)
+
+0.103.0 merged on 2026-12-06 at 00:50 UTC, and Taran wrote at 00:52: "That didn't work at all. Was there something
+wrong with my request?", then "It's technically a texture that's related, it just looks really bad." The request was
+fine; the miss was cutting the column and furnace from the casing's face, so a column read as stacked casings and a
+stove as a row of panels. Of the column, Taran wrote at 00:56: "I liked the column already, maybe just a smaller tweak
+so that it doesn't look like a completely different style", and at 00:59: "I meant maybe just a smaller tweak because
+the original steel column's style was different than Create's or the steel casing's style even though I liked it." Of
+the furnace, asked whether it should also keep its old look with a small tweak, Taran chose "New furnace look, done
+better" (00:57). At 01:01: "Can you also do the aluminum column?" Read as: the steel column drawn as 0.102.0 drew it,
+rivet for rivet and seam for seam, but in the Steel Casing's palette and with Create's shading; the aluminium column
+given the same light touch in the Aluminium Casing's palette; and the blast furnace's steel drawn new, in three looks
+shown in game for Taran to pick from, built on Claude's pick while Taran chooses. The Steel Casing stays the bolted
+plate, and everything else 0.103.0 changed is kept. Built on main at 0.103.0 (87e38571), the shared source.
+
+**The steel column** (`tools/gen_column.py`, fresh and rusted): back to 0.102.0's drawing, each of its seven shades now
+a tone of the Steel Casing's palette (`TONES`), so it is the casing's steel shaded as the casing is:
+- The plate is mottled with the casing's mill scale (its bolted plate's own noise) where it was speckled.
+- Where an edge faces the light it is lit bright, over a dark gap where it turns away: the seams under each joint, the
+  cap round a column's top and the skirt round its foot, the sides where the column ends.
+- The rivets stay where 0.102.0 put them, four down each side and a ring round the top, each now a head two pixels
+  across, lit on its upper left, casting a shadow below and right of it as the casing's bolts do (they were single
+  bright pixels).
+- The flange keeps its four bands, each lit along its top, with bolts. The nozzle, the condenser's shell and head and
+  the vapour line keep their layouts in the same tones, the shell and the vapour line shaded round. The nozzle's models
+  are 0.102.0's again (0.103.0 had turned their narrow faces).
+- Rusted (exposed) steel draws the same in its own palette, with rust in patches as on the exposed casing.
+
+**The aluminium column** (`tools/gen_air_art.py`, plain, frosted and frozen): the same shine across its face, a crisp
+highlight a quarter of the way in, now in tones of the Aluminium Casing's palette, its shadow side running as deep as
+Create's and the casing's do; its corners outlined where the column ends; the bolts round its top and at its nozzle's
+corners domed and casting their shadows; the flange's bands in the same tones.
+
+**The blast furnace** (`tools/gen_blast_furnace.py`): its steel, the stack rings' corners, the hearth's jacket and the
+stoves' shells from foot to head, is drawn as plate in the Steel Casing's palette, mottled with its mill scale, with a
+joint wherever one block of the casing it formed from meets the next (`shell_face`; at the top of each ring's corner,
+under the jacket's band and where its two blocks meet, and between each layer of a stove), each flat a shade darker
+where it meets the next. Three looks (`FURNACE_LOOKS`; `FURNACE_LOOK` in the environment draws another, to compare):
+- `riveted`, Riveted courses: each course laps over the one below, its edge lit over the shadow under it, with a row of
+  rivets through both, as a riveted shell is built.
+- `banded`, Steel bands: smooth plate under a raised hoop at each joint, lit along its top, clamped by one hex bolt on
+  each flat.
+- `flanged`, Bolted flanges: a flange ring at each joint, as the column's, a small bolt every four pixels along it.
+
+The cones' courses are joined in the same look, and the band round a stove's top is fastened as its joints are. Built on
+`riveted` (Claude's pick: it reads most like a real stove and furnace shell, and its rivets match the column's) while
+Taran picks. The stone bricks, the bosh's and bustle's pipes, the hopper, the ducts and the Bessemer converter are as
+they were.
+
+**Tests.** `CasingLookTests.theSteelColumnAndBlastFurnaceAreDrawnAsTheSteelCasing`, which held a section's top and a
+stack ring's corner to the casing's face, is replaced by `theSteelColumnKeepsItsRivetsInTheSteelCasingsShading`: a
+section's side has its four rivets and its top its ring of twelve where 0.102.0 put them, each head at least a third
+brighter than the face's mean and its shadow two pixels below and right no more than two thirds of the head (0.102.0's
+single-pixel rivets fail it, and 0.103.0's casing faces); every texture of the column and of the furnace's steel is lit
+as Create's blocks are, its brightest 2% at least half again as bright as its mean (measured 1.59 to 2.14; Create's
+copper casing 1.52, its andesite casing 1.70, the Steel Casing 2.23, 0.102.0's column flange 1.33); and every block's
+worth of those 25 textures and of the aluminium column's 18 is opaque and clean as the casings are, nothing under luma
+22 and its darkest 2% at least a quarter of its mean.
+
+**Checked** on 2026-12-06. `./gradlew build`: `esoterra-core-1.20.1-0.104.0.jar`, 10,491,738 bytes, SHA-256
+`215e1304…97ec88d1`, in `builds` with its zip; its `mods.toml` says 0.104.0, its assets are byte for byte the
+repository's (10,073 files) and no PNG carries `caBX`. GameTests in a fresh test world: 756 of 756 plain and 764 of 764
+with `-Pcompanions`. gen_assets run twice: the second run changed nothing. In a dev client on a flat world, with
+Ponder's builds of the steel column, the aluminium air column and the furnace and its stove placed as structures, a
+steel column two wide and a rusted one, each photographed from the same place with the old assets and with these
+(`builds/screenshots/0.104.0`: `steel-column-before-after.png` beside 0.102.0's column,
+`aluminium-column-before-after.png` beside the old aluminium column, and `blast-furnace-options-overview.png`,
+`-stove.png` and `-hearth.png`, 0.103.0's furnace beside each of the three looks). Drafts that failed there: single
+bright pixels for rivets read as dots, so they became two-pixel domed heads; ribbed collars on the aluminium column, to
+match the ribbed casing, read as dashed lines, so its bands stay plain. One review round, Claude's own, of the code and
+the measured textures: the rusted column had its rust laid on after its darkest pixels were lifted, which could leave
+rust under luma 26 (none was), now the other way round, with every texture the same; gen_column's docstring still said
+it drew in gen_decor's palettes; fixed.
