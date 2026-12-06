@@ -62,9 +62,16 @@ cokes, the iron bloom, slag, bauxite, rutile, the briquettes, titanium sponge an
 (`tools/gen_ingredient_items.py`), and the chemicals' items and the new colours' dyes shaded as vanilla shades its
 items (`tools/gen_chem_items.py`). The Iron, Steel, Aluminium and Titanium Casings, and so the faces of everything
 built on them, are drawn as Create draws its casings, each metal in one of three designs (`tools/gen_casings.py`;
-`CASING_DESIGNS` in gen_assets says which). The steel column, its condenser and vapour line (`tools/gen_column.py`) and
-the blast furnace's parts built of Steel Casing (`tools/gen_blast_furnace.py`) are cut from the Steel Casing's design,
-at whatever size a face needs (`Design.face(size=...)`), so they change with it. Each molten metal's still and flowing textures are drawn in its own
+`CASING_DESIGNS` in gen_assets says which). The steel column and its condenser (`tools/gen_column.py`) are drawn as
+0.102.0 drew them in clean patches, their sides shaded round, and the vapour line takes the Steel Pipe's texture; the
+aluminium column (`tools/gen_air_art.py`) is shaded in its casing's palette (`gen_casings.tone`), and the blast
+furnace's steel (`tools/gen_blast_furnace.py`) is the Steel Casing's palette in the column's clean patches. The blast
+furnace's bosh, stack rings, top and stoves are smooth OBJ shapes from `tools/gen_obj.py`: a `Revolved` may write
+only some of its flats (`flats`), so a shape in two materials is two of them (the rings' stone and casing), and either
+shows one flat's drawing on every flat (`FACET`) or goes once round the shape (`WRAP`, the stove's body);
+`write(above, below)` cuts a tall shape into a block's worth. Their shading is baked into the mesh, so a blockstate never turns them: the rings take a model for each
+course of the stack (`BlastFurnaceSectionBlock.COURSE`), and each layer of a stove's body is drawn, unturned, by the
+block at its north-west corner. Each molten metal's still and flowing textures are drawn in its own
 colours (`tools/gen_molten.py`), the hot metals glowing and those that melt low shining like liquid silver. The
 chemical works' other liquids and gases are drawn as what they are (`tools/gen_fluids.py`): thin ones clear, oils and
 tars glossy, cloudy ones milky, the melts glowing, the cryogenic ones boiling and the gases a haze, and crude oil, which

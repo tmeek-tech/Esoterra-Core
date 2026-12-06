@@ -120,20 +120,23 @@ public class BlastFurnaceCategory extends AbstractRecipeCategory<BlastFurnaceRec
 		Direction facing = Direction.SOUTH;
 		int height = 3 + rings + 1;
 		Scene scene = Scene.open(graphics, x, y);
-		layer(scene, ModBlastFurnace.TOP, BlastFurnaceSection.DRAWN, facing, false, height - 1, height, scale);
+		layer(scene, ModBlastFurnace.TOP, BlastFurnaceSection.DRAWN, facing, false, rings - 1, height - 1, height,
+			scale);
 		for (int ring = rings - 1; ring >= 0; ring--)
-			layer(scene, ModBlastFurnace.STACK, BlastFurnaceSection.DRAWN, facing, false, 3 + ring, height, scale);
-		layer(scene, ModBlastFurnace.BOSH, BlastFurnaceSection.DRAWN, facing, lit, 2, height, scale);
+			layer(scene, ModBlastFurnace.STACK, BlastFurnaceSection.DRAWN, facing, false, ring, 3 + ring, height, scale);
+		layer(scene, ModBlastFurnace.BOSH, BlastFurnaceSection.DRAWN, facing, lit, 0, 2, height, scale);
 		for (int part : new int[] { BlastFurnaceSection.CORE, BlastFurnaceSection.part(1, 1, 0),
 			BlastFurnaceSection.part(0, 1, 1), BlastFurnaceSection.DRAWN })
-			layer(scene, ModBlastFurnace.HEARTH, part, facing, lit, 0, height, scale);
+			layer(scene, ModBlastFurnace.HEARTH, part, facing, lit, 0, 0, height, scale);
 		scene.close();
 	}
 
+	/** A layer of a section, {@code course} rings up the stack (for the rings, which narrow up it, and the top). */
 	private static void layer(Scene scene, BlockEntry<? extends BlastFurnaceSectionBlock> block, int part,
-		Direction facing, boolean lit, int foot, int height, int scale) {
+		Direction facing, boolean lit, int course, int foot, int height, int scale) {
 		BlockState state = block.getDefaultState().setValue(BlastFurnaceSectionBlock.PART, part)
-			.setValue(BlastFurnaceSectionBlock.FACING, facing).setValue(BlastFurnaceSectionBlock.LIT, lit);
+			.setValue(BlastFurnaceSectionBlock.FACING, facing).setValue(BlastFurnaceSectionBlock.LIT, lit)
+			.setValue(BlastFurnaceSectionBlock.COURSE, Math.min(BlastFurnaceSection.MAX_RINGS - 1, course));
 		BlockPos at = BlastFurnaceSection.offset(part, facing);
 		scene.block(state, at.getX(), height - 1 - foot - at.getY(), at.getZ(), scale);
 	}

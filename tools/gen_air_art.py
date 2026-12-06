@@ -11,6 +11,7 @@ import random
 from PIL import Image
 
 import gen_column as C
+from gen_casings import tone as C_tone
 import gen_decor as D
 
 G = None  # gen_assets, set by run()
@@ -189,14 +190,21 @@ def icicle_texture():
     return img
 
 
-# polished aluminium shaded round across a column's face (Taran, 0.36.3: it should read shiny, not as bricks): the shade
-# of each pixel across a lone section's side, and across the left end, the middle and the right end of a formed
-# column's face, so a formed column is shaded round as one, as Create shades its tanks: a crisp highlight a quarter of
-# the way in from its left, falling off to a broad, soft reflection near its right, with a little light round its edge
-SHINE = {'lone': (3, 5, 6, 6, 5, 4, 4, 4, 4, 3, 3, 2, 2, 2, 3, 3),
-         'left': (3, 5, 6, 6, 6, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4),
-         'middle': (4,) * 16,
-         'right': (4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 2, 3, 3)}
+# polished aluminium shaded round across a column's face (Taran, 0.36.3: it should read shiny, not as bricks): the tone
+# (gen_casings.tone, in the Aluminium Casing's palette) of each pixel across a lone section's side, and across the left
+# end, the middle and the right end of a formed column's face, so a formed column is shaded round as one, as Create
+# shades its tanks: a crisp highlight a quarter of the way in from its left, falling off to a shadow near its right
+# with a little light reflected round its edge. Since 0.104.0 its shadow side runs as deep as Create's and the casing's
+# do.
+SHINE = {'lone': (0.42, 0.85, 1.3, 1.3, 0.9, 0.66, 0.6, 0.56, 0.5, 0.42, 0.3, 0.14, -0.02, -0.06, 0.1, 0.3),
+         'left': (0.42, 0.85, 1.3, 1.3, 1.1, 0.86, 0.74, 0.66, 0.62, 0.6, 0.58, 0.58, 0.58, 0.58, 0.58, 0.58),
+         'middle': (0.58,) * 16,
+         'right': (0.58, 0.58, 0.58, 0.58, 0.58, 0.58, 0.56, 0.5, 0.42, 0.3, 0.14, -0.02, -0.06, -0.06, 0.1, 0.3)}
+
+
+def al(t):
+    """A tone of the Aluminium Casing's palette (gen_assets' PALETTES['aluminium'])."""
+    return C_tone(G.PALETTES['aluminium'], max(-0.4, min(1.3, t))) + (255,)
 
 
 def section_side(left=False, right=False, up=False, down=False):
@@ -213,23 +221,30 @@ def section_side(left=False, right=False, up=False, down=False):
 
     def row(y, d):
         for x in range(16):
-            px[x, y] = D.shade(POLISHED, max(1, min(6, across[x] + d)))
+            px[x, y] = al(across[x] + d)
     for y in range(16):
         row(y, 0)
-    row(0, -2)
-    row(15, -2)
+    # where the column ends, its corner outlined as the casing's frame is at its edge: a little dark on the lit side,
+    # darker on the side turned away
+    for y in range(16):
+        if not left:
+            px[0, y] = al(0.22)
+        if not right:
+            px[15, y] = al(-0.12)
+    row(0, -0.5)
+    row(15, -0.5)
     if up:
-        row(1, -2)
+        row(1, -0.45)
     else:
-        row(1, 2)
-        row(2, 1)
-        row(3, -2)
+        row(1, 0.72)
+        row(2, 0.3)
+        row(3, -0.55)
     if down:
-        row(14, 1)
+        row(14, 0.3)
     else:
-        row(12, -2)
-        row(13, -1)
-        row(14, -1)
+        row(12, -0.55)
+        row(13, -0.3)
+        row(14, -0.3)
     return img
 
 
@@ -238,52 +253,60 @@ def section_top(left=False, right=False, up=False, down=False):
     A section's top or bottom, polished, as the connected texture draws it across a formed column: one brushed plate,
     edged where the column ends, lit along its top and left and shaded along its bottom and right, and a crisp groove
     round it two pixels in from those edges, lit just inside along its top and left. Bolted (Taran, 0.36.1): a bolt
-    head every four pixels along the groove, a row running on across the column as the steel column's rivets do.
+    head every four pixels along the groove, a row running on across the column as the steel column's rivets do, each
+    domed and casting its shadow as the casings' heads do (0.104.0).
     """
     img = Image.new('RGBA', (16, 16))
     px = img.load()
     for y in range(16):
         for x in range(16):
-            px[x, y] = D.shade(POLISHED, 6 if (x + 2 * y) % 11 == 0 else 5)
+            px[x, y] = al(1.0 if (x + 2 * y) % 11 == 0 else 0.8)
     x0, x1 = (0 if left else 2), (15 if right else 13)
     y0, y1 = (0 if up else 2), (15 if down else 13)
     for x in range(x0, x1 + 1):
         if not up:
-            px[x, 2] = D.shade(POLISHED, 2)
+            px[x, 2] = al(0.0)
             if 3 <= x <= 12 or left and x < 3 or right and x > 12:
-                px[x, 3] = D.shade(POLISHED, 6)
+                px[x, 3] = al(1.3)
         if not down:
-            px[x, 13] = D.shade(POLISHED, 2)
+            px[x, 13] = al(0.0)
     for y in range(y0, y1 + 1):
         if not left:
-            px[2, y] = D.shade(POLISHED, 2)
+            px[2, y] = al(0.0)
             if 3 <= y <= 12 or up and y < 3 or down and y > 12:
-                px[3, y] = D.shade(POLISHED, 6)
+                px[3, y] = al(1.3)
         if not right:
-            px[13, y] = D.shade(POLISHED, 2)
+            px[13, y] = al(0.0)
     for i in range(16):
         if not up:
-            px[i, 0] = D.shade(POLISHED, 6)
+            px[i, 0] = al(1.3)
+            px[i, 1] = al(0.62)
         if not left:
-            px[0, i] = D.shade(POLISHED, 6)
+            px[0, i] = al(1.3)
+            px[1, i] = al(0.66)
         if not down:
-            px[i, 15] = D.shade(POLISHED, 2)
+            px[i, 15] = al(-0.1)
         if not right:
-            px[15, i] = D.shade(POLISHED, 2)
+            px[15, i] = al(-0.1)
+
     def bolt(x, y):
-        px[x, y] = D.shade(POLISHED, 6)
+        px[x, y] = al(1.3)
+        if x < 15:
+            px[x + 1, y] = al(0.7)
+        if y < 15:
+            px[x, y + 1] = al(0.45)
         if x < 15 and y < 15:
-            px[x + 1, y + 1] = D.shade(POLISHED, 1)
+            px[x + 1, y + 1] = al(-0.2)
     for i in C.ring(right):
         if not up:
             bolt(i, 2)
         if not down:
-            bolt(i, 13)
+            bolt(i, 12)
     for i in C.ring(down):
         if not left:
             bolt(2, i)
         if not right:
-            bolt(13, i)
+            bolt(12, i)
     return img
 
 
@@ -296,7 +319,7 @@ def polished_flange():
     px = img.load()
     for y in range(16):
         for x in range(16):
-            px[x, y] = D.shade(POLISHED, (6, 5, 4, 2)[y % 4])
+            px[x, y] = al((1.3, 0.82, 0.58, -0.05)[y % 4])
     return img
 
 
@@ -311,17 +334,20 @@ def polished_nozzle():
         for x in range(16):
             d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
             if d < 3.2:
-                i = 0
+                px[x, y] = POLISHED[0] + (255,)
+                continue
             elif d < 4.4:
-                i = 2 if x + y > 15 else 3
+                t = 0.1 if x + y > 15 else 1.1
             elif x in (1, 14) or y in (1, 14):
-                i = 6 if x == 1 or y == 1 else 2
+                t = 1.3 if x == 1 or y == 1 else -0.05
             else:
-                i = 5 if x + y < 15 else 4
-            px[x, y] = D.shade(POLISHED, i)
+                t = 0.82 if x + y < 15 else 0.58
+            px[x, y] = al(t)
     for x, y in ((2, 2), (12, 2), (2, 12), (12, 12)):
-        px[x, y] = D.shade(POLISHED, 6)
-        px[x + 1, y + 1] = D.shade(POLISHED, 2)
+        px[x, y] = al(1.3)
+        px[x + 1, y] = al(0.7)
+        px[x, y + 1] = al(0.45)
+        px[x + 1, y + 1] = al(-0.2)
     return img
 
 

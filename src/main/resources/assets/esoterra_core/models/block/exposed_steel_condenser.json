@@ -4,7 +4,7 @@
     "shell": "esoterra_core:block/exposed_steel_condenser_shell",
     "head": "esoterra_core:block/exposed_steel_condenser_head",
     "flange": "esoterra_core:block/exposed_steel_column_flange",
-    "neck": "esoterra_core:block/exposed_steel_vapour_line_end",
+    "neck": "esoterra_core:block/exposed_steel_pipes",
     "particle": "esoterra_core:block/exposed_steel_condenser_shell"
   },
   "elements": [
@@ -211,8 +211,8 @@
         "east": {
           "texture": "#neck",
           "uv": [
-            0,
-            0,
+            11,
+            11,
             16,
             16
           ]
@@ -270,8 +270,8 @@
         "west": {
           "texture": "#neck",
           "uv": [
-            0,
-            0,
+            11,
+            11,
             16,
             16
           ]
@@ -329,8 +329,8 @@
         "south": {
           "texture": "#neck",
           "uv": [
-            0,
-            0,
+            11,
+            11,
             16,
             16
           ]
@@ -388,8 +388,8 @@
         "north": {
           "texture": "#neck",
           "uv": [
-            0,
-            0,
+            11,
+            11,
             16,
             16
           ]

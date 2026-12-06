@@ -310,6 +310,42 @@ public class BlastFurnaceTests {
 	}
 
 	/**
+	 * 0.105.0 (Taran: "For the blast furnace, just build your recommended picks", the tapered furnace in blocks): each
+	 * ring of the stack is a step narrower than the one under it, and the top's cone starts from its ring's width, so a
+	 * furnace tapers to its top however many rings it has. Every part of a ring takes its course from what it stands on
+	 * as the stack goes up, the top its ring's, and its shape narrows with it.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void eachRingOfTheStackIsANarrowerCourseThanTheOneUnderIt(GameTestHelper h) {
+		BlockPos four = p(1, 2, 1), one = p(6, 2, 1);
+		furnace(h, four, 4);
+		furnace(h, one, 1);
+		double before = -1;
+		for (int ring = 0; ring <= 4; ring++) {
+			Kind kind = ring < 4 ? Kind.STACK : Kind.TOP;
+			int expected = Math.min(ring, BlastFurnaceSection.MAX_RINGS - 1);
+			for (BlockPos at : BlastFurnaceSection.parts(kind, h.absolutePos(four.above(3 + ring)), Direction.NORTH)) {
+				BlockState state = h.getLevel().getBlockState(at);
+				h.assertTrue(state.getBlock() instanceof BlastFurnaceSectionBlock
+					&& state.getValue(BlastFurnaceSectionBlock.COURSE) == expected, (ring < 4 ? "ring " + ring
+						: "the top") + " should be course " + expected + ", but " + at + " is " + state);
+			}
+			if (ring == 4)
+				break;
+			// the middle of its north side: its face steps in, ring by ring
+			BlockPos middle = four.above(3 + ring).offset(BlastFurnaceSection.offset(1, Direction.NORTH));
+			double face = h.getBlockState(middle).getShape(h.getLevel(), h.absolutePos(middle)).min(Direction.Axis.Z);
+			h.assertTrue(face > before, "ring " + ring + "'s north face should stand further in than the one under it's, "
+				+ "but is " + face + " after " + before);
+			before = face;
+		}
+		BlockState top = h.getBlockState(one.offset(1, 4, 1));
+		h.assertTrue(top.getValue(BlastFurnaceSectionBlock.COURSE) == 0,
+			"the top of a furnace one ring tall should start from that ring's width: " + top);
+		h.succeed();
+	}
+
+	/**
 	 * Any block broken out of a section turns the rest of that section, and only that section, back into what it was
 	 * built of, and drops what was built into its place: a casing for a player with a pickaxe, the crucible from its
 	 * middle broken by anything else, nothing by hand, and into the hands of a player who wrenches it. A ring broken

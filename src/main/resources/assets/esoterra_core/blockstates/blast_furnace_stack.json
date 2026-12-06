@@ -3,40 +3,37 @@
     {
       "when": {
         "part": "4",
-        "facing": "north"
+        "course": "0"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stack"
+        "model": "esoterra_core:block/blast_furnace/stack_0"
       }
     },
     {
       "when": {
         "part": "4",
-        "facing": "east"
+        "course": "1"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stack",
-        "y": 90
+        "model": "esoterra_core:block/blast_furnace/stack_1"
       }
     },
     {
       "when": {
         "part": "4",
-        "facing": "south"
+        "course": "2"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stack",
-        "y": 180
+        "model": "esoterra_core:block/blast_furnace/stack_2"
       }
     },
     {
       "when": {
         "part": "4",
-        "facing": "west"
+        "course": "3"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stack",
-        "y": 270
+        "model": "esoterra_core:block/blast_furnace/stack_3"
       }
     },
     {

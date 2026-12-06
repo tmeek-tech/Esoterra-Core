@@ -1,0 +1,7 @@
+# made by tools/gen_blast_furnace.py: each material takes the texture its model names after it
+newmtl bosh
+map_Kd #bosh
+newmtl bosh_top
+map_Kd #bosh_top
+newmtl bustle
+map_Kd #bustle

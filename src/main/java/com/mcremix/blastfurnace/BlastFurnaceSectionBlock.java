@@ -70,6 +70,12 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 	 * pipe, where its top gas goes ({@link BlastFurnaceSection#ductSide}).
 	 */
 	public static final BooleanProperty DUCT = BooleanProperty.create("duct");
+	/**
+	 * How far up the stack a ring is, 0 for the ring on the bosh (0.105.0): the stack narrows ring by ring. The top takes
+	 * the course of the ring it stands on, so its cone starts from that ring's width. Each part takes it from the part
+	 * under it, so it runs up the stack as it is built ({@link #courseOn}).
+	 */
+	public static final IntegerProperty COURSE = IntegerProperty.create("course", 0, BlastFurnaceSection.MAX_RINGS - 1);
 
 	private static final Map<Kind, BlastFurnaceSectionBlock> BY_KIND = new ConcurrentHashMap<>();
 
@@ -80,7 +86,7 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		this.kind = kind;
 		BY_KIND.put(kind, this);
 		registerDefaultState(stateDefinition.any().setValue(PART, 0).setValue(FACING, Direction.NORTH)
-			.setValue(LIT, false).setValue(DUCT, false));
+			.setValue(LIT, false).setValue(DUCT, false).setValue(COURSE, 0));
 	}
 
 	public static BlastFurnaceSectionBlock hearth(Properties properties) {
@@ -101,7 +107,7 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		super.createBlockStateDefinition(builder.add(PART, FACING, LIT, DUCT));
+		super.createBlockStateDefinition(builder.add(PART, FACING, LIT, DUCT, COURSE));
 	}
 
 	/** How much light a part gives: the hearth and bosh glow a little while it burns. */
@@ -232,27 +238,52 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 		return pipe != null && pipe.canHaveFlowToward(level.getBlockState(at), side.getOpposite());
 	}
 
-	/** A pipe joining the middle of a side of the top, or leaving it, puts up or takes away its duct. */
+	/**
+	 * The course a part of a ring or the top takes from what is under it: a ring on the bosh 0 and on a ring the course
+	 * past that ring's; the top its ring's. Over anything else it keeps the one it has, so a stack being rebuilt under it
+	 * doesn't change its look.
+	 */
+	private int courseOn(BlockState state, BlockState under) {
+		BlastFurnaceSectionBlock below = of(under);
+		if (below == null || kind != Kind.STACK && kind != Kind.TOP)
+			return state.getValue(COURSE);
+		if (below.kind != Kind.STACK)
+			return 0;
+		int course = under.getValue(COURSE) + (kind == Kind.STACK ? 1 : 0);
+		return Math.min(BlastFurnaceSection.MAX_RINGS - 1, course);
+	}
+
+	/**
+	 * A pipe joining the middle of a side of the top, or leaving it, puts up or takes away its duct; a ring or top takes
+	 * its course from what is under it as that changes.
+	 */
 	@Override
 	@SuppressWarnings("deprecation")
 	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
 		BlockPos pos, BlockPos neighbourPos) {
+		if (direction == Direction.DOWN)
+			state = state.setValue(COURSE, courseOn(state, neighbour));
 		if (direction == ductSide(state))
 			return state.setValue(DUCT, joins(level, pos, direction));
 		return state;
 	}
 
-	/** Formed beside a pipe already open towards it, the middle of a side of the top has its duct from the start. */
+	/**
+	 * Formed, a ring or top takes its course from what it stands on, and the middle of a side of the top beside a pipe
+	 * already open towards it has its duct from the start.
+	 */
 	@Override
 	@SuppressWarnings("deprecation")
 	public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
 		super.onPlace(state, level, pos, oldState, moving);
-		Direction side = ductSide(state);
-		if (level.isClientSide || moving || side == null)
+		if (level.isClientSide || moving)
 			return;
-		boolean joins = joins(level, pos, side);
-		if (joins != state.getValue(DUCT))
-			level.setBlock(pos, state.setValue(DUCT, joins), Block.UPDATE_ALL);
+		BlockState now = state.setValue(COURSE, courseOn(state, level.getBlockState(pos.below())));
+		Direction side = ductSide(state);
+		if (side != null)
+			now = now.setValue(DUCT, joins(level, pos, side));
+		if (now != state)
+			level.setBlock(pos, now, Block.UPDATE_ALL);
 	}
 
 	// ------------------------------------------------------------------------------------------------ hands
@@ -327,7 +358,7 @@ public class BlastFurnaceSectionBlock extends Block implements IBE<BlastFurnaceB
 	@Override
 	@SuppressWarnings("deprecation")
 	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		VoxelShape shape = BlastFurnaceSection.shape(kind, part(state), facing(state));
+		VoxelShape shape = BlastFurnaceSection.shape(kind, part(state), facing(state), state.getValue(COURSE));
 		return state.getValue(DUCT) ? Shapes.or(shape, BlastFurnaceSection.ductShape(kind, part(state), facing(state)))
 			: shape;
 	}

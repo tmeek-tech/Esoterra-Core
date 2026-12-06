@@ -10375,3 +10375,161 @@ Ponder's builds of the column and the furnace and its stove placed as structures
 wall of dominoes, so its shell joined up; the vapour line's shading in eight tones read as fluted. One review round,
 Claude's own, of the code and the measured textures: it found the column's bolt shadows under luma 22, now lifted, and
 two docstrings out of date (gen_air_art's still said it drew with gen_column's plate painter); fixed.
+
+## 142. The steel column as it was, in the Steel Casing's shading, the aluminium column touched up, and new steel for the blast furnace (0.104.0)
+
+0.103.0 merged on 2026-12-06 at 00:50 UTC, and Taran wrote at 00:52: "That didn't work at all. Was there something
+wrong with my request?", then "It's technically a texture that's related, it just looks really bad." The request was
+fine; the miss was cutting the column and furnace from the casing's face, so a column read as stacked casings and a
+stove as a row of panels. Of the column, Taran wrote at 00:56: "I liked the column already, maybe just a smaller tweak
+so that it doesn't look like a completely different style", and at 00:59: "I meant maybe just a smaller tweak because
+the original steel column's style was different than Create's or the steel casing's style even though I liked it." Of
+the furnace, asked whether it should also keep its old look with a small tweak, Taran chose "New furnace look, done
+better" (00:57). At 01:01: "Can you also do the aluminum column?" Read as: the steel column drawn as 0.102.0 drew it,
+rivet for rivet and seam for seam, but in the Steel Casing's palette and with Create's shading; the aluminium column
+given the same light touch in the Aluminium Casing's palette; and the blast furnace's steel drawn new, in three looks
+shown in game for Taran to pick from, built on Claude's pick while Taran chooses. The Steel Casing stays the bolted
+plate, and everything else 0.103.0 changed is kept. Built on main at 0.103.0 (87e38571), the shared source.
+
+**The steel column** (`tools/gen_column.py`, fresh and rusted): back to 0.102.0's drawing, each of its seven shades now
+a tone of the Steel Casing's palette (`TONES`), so it is the casing's steel shaded as the casing is:
+- The plate is mottled with the casing's mill scale (its bolted plate's own noise) where it was speckled.
+- Where an edge faces the light it is lit bright, over a dark gap where it turns away: the seams under each joint, the
+  cap round a column's top and the skirt round its foot, the sides where the column ends.
+- The rivets stay where 0.102.0 put them, four down each side and a ring round the top, each now a head two pixels
+  across, lit on its upper left, casting a shadow below and right of it as the casing's bolts do (they were single
+  bright pixels).
+- The flange keeps its four bands, each lit along its top, with bolts. The nozzle, the condenser's shell and head and
+  the vapour line keep their layouts in the same tones, the shell and the vapour line shaded round. The nozzle's models
+  are 0.102.0's again (0.103.0 had turned their narrow faces).
+- Rusted (exposed) steel draws the same in its own palette, with rust in patches as on the exposed casing.
+
+**The aluminium column** (`tools/gen_air_art.py`, plain, frosted and frozen): the same shine across its face, a crisp
+highlight a quarter of the way in, now in tones of the Aluminium Casing's palette, its shadow side running as deep as
+Create's and the casing's do; its corners outlined where the column ends; the bolts round its top and at its nozzle's
+corners domed and casting their shadows; the flange's bands in the same tones.
+
+**The blast furnace** (`tools/gen_blast_furnace.py`): its steel, the stack rings' corners, the hearth's jacket and the
+stoves' shells from foot to head, is drawn as plate in the Steel Casing's palette, mottled with its mill scale, with a
+joint wherever one block of the casing it formed from meets the next (`shell_face`; at the top of each ring's corner,
+under the jacket's band and where its two blocks meet, and between each layer of a stove), each flat a shade darker
+where it meets the next. Three looks (`FURNACE_LOOKS`; `FURNACE_LOOK` in the environment draws another, to compare):
+- `riveted`, Riveted courses: each course laps over the one below, its edge lit over the shadow under it, with a row of
+  rivets through both, as a riveted shell is built.
+- `banded`, Steel bands: smooth plate under a raised hoop at each joint, lit along its top, clamped by one hex bolt on
+  each flat.
+- `flanged`, Bolted flanges: a flange ring at each joint, as the column's, a small bolt every four pixels along it.
+
+The cones' courses are joined in the same look, and the band round a stove's top is fastened as its joints are. Built on
+`riveted` (Claude's pick: it reads most like a real stove and furnace shell, and its rivets match the column's) while
+Taran picks. The stone bricks, the bosh's and bustle's pipes, the hopper, the ducts and the Bessemer converter are as
+they were.
+
+**Tests.** `CasingLookTests.theSteelColumnAndBlastFurnaceAreDrawnAsTheSteelCasing`, which held a section's top and a
+stack ring's corner to the casing's face, is replaced by `theSteelColumnKeepsItsRivetsInTheSteelCasingsShading`: a
+section's side has its four rivets and its top its ring of twelve where 0.102.0 put them, each head at least a third
+brighter than the face's mean and its shadow two pixels below and right no more than two thirds of the head (0.102.0's
+single-pixel rivets fail it, and 0.103.0's casing faces); every texture of the column and of the furnace's steel is lit
+as Create's blocks are, its brightest 2% at least half again as bright as its mean (measured 1.59 to 2.14; Create's
+copper casing 1.52, its andesite casing 1.70, the Steel Casing 2.23, 0.102.0's column flange 1.33); and every block's
+worth of those 25 textures and of the aluminium column's 18 is opaque and clean as the casings are, nothing under luma
+22 and its darkest 2% at least a quarter of its mean.
+
+**Checked** on 2026-12-06. `./gradlew build`: `esoterra-core-1.20.1-0.104.0.jar`, 10,491,738 bytes, SHA-256
+`215e1304…97ec88d1`, in `builds` with its zip; its `mods.toml` says 0.104.0, its assets are byte for byte the
+repository's (10,073 files) and no PNG carries `caBX`. GameTests in a fresh test world: 756 of 756 plain and 764 of 764
+with `-Pcompanions`. gen_assets run twice: the second run changed nothing. In a dev client on a flat world, with
+Ponder's builds of the steel column, the aluminium air column and the furnace and its stove placed as structures, a
+steel column two wide and a rusted one, each photographed from the same place with the old assets and with these
+(`builds/screenshots/0.104.0`: `steel-column-before-after.png` beside 0.102.0's column,
+`aluminium-column-before-after.png` beside the old aluminium column, and `blast-furnace-options-overview.png`,
+`-stove.png` and `-hearth.png`, 0.103.0's furnace beside each of the three looks). Drafts that failed there: single
+bright pixels for rivets read as dots, so they became two-pixel domed heads; ribbed collars on the aluminium column, to
+match the ribbed casing, read as dashed lines, so its bands stay plain. One review round, Claude's own, of the code and
+the measured textures: the rusted column had its rust laid on after its darkest pixels were lifted, which could leave
+rust under luma 26 (none was), now the other way round, with every texture the same; gen_column's docstring still said
+it drew in gen_decor's palettes; fixed.
+
+## 143. The steel column stylized and shaded round, its vapour line in Steel Pipe, and the blast furnace in a real furnace's shape with domed stoves (0.105.0)
+
+Of 0.104.0, Taran wrote on 2026-12-06 at 01:46 UTC: "I can't figure out why I still don't like the blast furnace or how
+it could be improved." Claude's read of it in game: all one grey; straight sides under a flat square shelf for the
+bustle, with no taper; a band at every block, so it read as stacked barrels; the stove taller than the furnace; nothing
+to draw the eye. Three directions went to Taran as pictures (`design/blast-furnace-look/` in the project folder): A, a
+tapered steel shell with a round bustle and a shorter domed stove; B, the old stone furnace; C, the same build
+recoloured. Taran asked at 01:58 "What would it look like with A's shape but with blocks?" and, shown A1 (A's taper, the
+stack's stone bricks bound in casing, the bosh's standing pipes, a round bustle with tuyere stocks) and A2 (stepped),
+wrote at 02:05 "A1 might look good". Of the stove and column, at 02:09: "The domed stove looks better but I don't like it
+conceptually because the column and the domed stove are both cylinders in real life. Also the new steel column texture
+doesn't look good"; at 02:16 "make the old texture more stylized instead of realistic"; at 02:17 "I also like how the
+domed stove sits on top of the stone bricks". Shown two stylized columns, flat and shaded round, square on and from a
+corner, Taran wrote at 02:55: "Can you change the steel column texture to the stylized one with rounded shading? Use the
+steel pipe texture for its pipe. For the blast furnace, just build your recommended picks." Claude's picks: A1, and the
+domed stove with a body that is round as a model, not a square block painted round, on its stone brick plinth. Built on
+0.104.0 (2e535fe1, PR #100, unmerged), keeping its aluminium column.
+
+**The steel column** (`tools/gen_column.py`, fresh and rusted): 0.102.0's drawing again, rivet for rivet and seam for
+seam, in 0.102.0's own shades, stylized: the speckle on every pixel gave way to a few clean patches half a shade either
+side of the plate's, with no lone pixels (`patches`: smooth noise that tiles, cut into three levels and cleaned of any
+pixel unlike all four of its neighbours), and a column's sides are shaded round in flat bands, lit a little in from
+where its face starts and darker towards where it ends (`LIT`, `DARK`; narrower on a lone block's face). The rivets are
+0.102.0's, a lit head with a half-lit pixel right of it and its shadow under it. The flanges, nozzles and the
+condenser's shell and heads follow. The vapour line and its elbows are drawn with the Steel Pipe's texture (the exposed
+Steel Pipe's when rusted), so its four textures of its own are gone.
+
+**The blast furnace** (`tools/gen_blast_furnace.py`, `BlastFurnaceSection`): a real furnace's shape, eight-sided all the
+way up, in pixels across its flats:
+- The hearth's jacket stays straight, 40 across, its plate drawn new (below) in 0.104.0's riveted courses.
+- The bosh swells from 36 at its foot to the belly, 44, on a flange as wide as the jacket (which hides the stepped edge
+  of the hearth's cap), its flats standing Steel Pipes in the pipe's own shades. The bustle pipe, a pipe's eight pixels,
+  rings its middle (4 to 12 up), shaded as a round pipe, lit along its upper outside, with a flange at each run's end;
+  it reaches the section's edge, as far out as a model can draw, so it hugs the bosh rather than standing free as in the
+  concept. Eight tuyere stocks come down from it, four turned to the corners, each with its peephole glowing while the
+  furnace burns (`BlastFurnaceSection.TUYERES` follow them).
+- The stack narrows from the belly, each ring three pixels narrower at its top than at its foot, so ring by ring it
+  tapers 44, 41, 38, 35 at their feet. A ring is stone bricks on its four side flats and riveted casing on its four
+  corners, its rivets down both edges where it binds the stone, and every other ring has a band round its top. How far
+  up the stack a ring is is the new block state `COURSE` (0 to 3), taken from the section under it as it forms and kept
+  up to date as the stack changes; each course has its own model (`stack_0` to `stack_3`) and its own collision.
+- The top's cone rises from its ring's width to a flat top round the hopper's bowl, two courses of plate lapped and
+  riveted up its slant, with a band at its foot where its ring has none (`top_0` to `top_3`, by the ring's course).
+- Its steel is plate in the Steel Casing's palette in the steel column's clean patches (`plate`), at 0.55 of the
+  palette where 0.104.0's was 0.4, which read near black on the smooth parts' diagonal flats (Minecraft shades a face
+  turned 45 degrees at about 0.7).
+
+**The hot blast stove** (`HotBlastStove`): on its stone brick plinth, now 8 pixels tall, a round steel body 28 across,
+sixteen flats round, its texture going once round it (gen_obj's new `WRAP`), in the same plate with a few lighter
+patches; a riveted band round it at 52 and at 99 pixels up, a dome 11 tall on top, and a vent out of the dome with a lip
+round its mouth, where it smokes. Each layer of its body is drawn, unturned, by the block at that layer's north-west
+corner as it stands, since an OBJ's shading is baked in and would be wrong turned; its plinth and burner turn with it.
+Its collision follows.
+
+**Code.** `gen_obj.Revolved` takes `flats` (only those flats are written, so a ring's stone and casing are two shapes in
+one model) and a default `mode`, FACET or WRAP. The furnace's write_obj cuts a tall shape a block at a time. The four
+furnace looks of 0.104.0 are down to the riveted one, used only on the hearth's jacket, and its unused mill scale is gone
+(no texture changed). JEI draws the rings at their courses. The stove's Ponder scene shows the room left clear over its
+casing after it forms, where its dome draws; it had been cut off at the top. Models `bosh_smooth`, `stack_0` to `3`,
+`top_0` to `3` and `stove_smooth_0` to `6` replace `stack`, `top`, the stove's shells, dome and four turned smooth
+models; ten old furnace textures went and fifteen came.
+
+**Tests.** `CasingLookTests.theSteelColumnIsStylizedAndShadedRound` replaces 0.104.0's domed-rivet test: a section's
+four side rivets and its top's twelve are where 0.102.0 put them, each head at least 1.25 times the face's mean with its
+shadow under it at most two thirds of the head; each stylized face has at most ten colours (measured 5 to 9); a lone
+section is lit down its left, 1.2 times its right (measured 1.39), and a wall two wide darkens across both blocks
+(1.44); the vapour line's and elbow's models, fresh and rusted, take the Steel Pipe's texture; and every block's worth of
+the column's 16 textures, the furnace's 13 steel ones and the aluminium column's 18 is clean as the casings are.
+`BlastFurnaceTests.eachRingOfTheStackIsANarrowerCourseThanTheOneUnderIt`: in a furnace four rings tall every part of
+each ring is its course and the top its ring's, and the middle of each ring's north side stands further in than the
+one under it; on a furnace one ring tall the top is course 0.
+
+**Checked** on 2026-12-06. `./gradlew build`: `esoterra-core-1.20.1-0.105.0.jar`, 10,526,922 bytes, SHA-256
+`67e8ea8d…fcb7f11e`, in `builds` with its zip; its `mods.toml` says 0.105.0, its assets are byte for byte the
+repository's (10,107 files) and no PNG carries `caBX`. GameTests in a fresh test world: 757 of 757 plain and 765 of 765
+with `-Pcompanions`. gen_assets run twice: the second run changed nothing. In a dev client on a flat world: furnaces one
+to four rings tall facing each way, two of them lit, four stoves (one lit) and a steel column two wide, from above, at eye
+level, close up and from a corner; the furnace's JEI page; the stove's Ponder scene through to its end
+(`builds/screenshots/0.105.0`). Drafts that failed there: casing corners at 0.4 read near black; lines painted along
+each flat's edges stair-stepped up a tapered flat, so the mesh's own shading parts them; a bustle drawn flat read as a
+belt; the stove's darker patches read as stains, so it has lighter ones only. One review round, Claude's own, of the code
+and the pictures: the two unused furnace looks and the mill scale removed, and gen_blast_furnace's docstring, which
+still described the old furnace and stove, rewritten.

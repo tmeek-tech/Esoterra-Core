@@ -92,11 +92,12 @@ public final class BlastFurnaceSection {
 	private static final Map<Integer, Direction> DUCT_SIDES = Map.of(part(1, 0, 0), Direction.NORTH, part(2, 0, 1),
 		Direction.EAST, part(1, 0, 2), Direction.SOUTH, part(0, 0, 1), Direction.WEST);
 	/**
-	 * Just out from the tuyeres' peepholes round the bosh, in pixels across it: where the fire shows through. Four face
-	 * the sides; four, turned, reach out to the bustle pipe's corners.
+	 * Just out from the tuyeres' peepholes round the bosh, in pixels across it: where the fire shows through. Each is low
+	 * on a stock down from the bustle pipe's middle on a flat of the bosh, 22 pixels from its axis: four face the sides
+	 * and four, turned, the corners.
 	 */
-	public static final double[][] TUYERES = { { 24, 3, -0.5 }, { 48.5, 3, 24 }, { 24, 3, 48.5 }, { -0.5, 3, 24 },
-		{ 5.3, 3, 5.3 }, { 42.7, 3, 5.3 }, { 5.3, 3, 42.7 }, { 42.7, 3, 42.7 } };
+	public static final double[][] TUYERES = { { 24, 1.5, 2 }, { 46, 1.5, 24 }, { 24, 1.5, 46 }, { 2, 1.5, 24 },
+		{ 8.4, 1.5, 8.4 }, { 39.6, 1.5, 8.4 }, { 8.4, 1.5, 39.6 }, { 39.6, 1.5, 39.6 } };
 
 	/**
 	 * What each section is built from (0.63.0; since 0.70.0 of ordinary blocks only, Taran: "make them form when you
@@ -193,32 +194,61 @@ public final class BlastFurnaceSection {
 		return section.origin(above, over).equals(origin.above(kind.height)) ? section.facing(over) : null;
 	}
 
-	private static final Map<Kind, List<AABB>> SOLID = new EnumMap<>(Kind.class);
+	/**
+	 * The furnace's shape (0.105.0, Taran's pick of Claude's "A1", a real furnace's shape in its blocks): widths across
+	 * the flats of its eight-sided body, in pixels. The hearth's jacket is straight; the bosh swells from its foot up to
+	 * the belly, its widest; and the stack narrows from the belly up, each ring {@link #STEP} narrower at its top than at
+	 * its foot, so the top's cone starts from the last ring's width. tools/gen_blast_furnace.py draws it to the same
+	 * numbers.
+	 */
+	public static final double JACKET = 40, BOSH_FOOT = 36, BELLY = 44, STEP = 3;
+	/**
+	 * The bustle pipe round the bosh, from and to in pixels up it: a ring of steel pipe round its middle, out to the
+	 * section's edge.
+	 */
+	public static final double BUSTLE_Y0 = 4, BUSTLE_Y1 = 12;
+	/** The top's cone rises to a flat top this far from its axis, this high, where the hopper's bowl sits. */
+	public static final double CONE_TOP_R = 9, CONE_TOP_Y = 10;
+
+	/** How wide across its flats a stack ring of course {@code course} is at its foot (at its top, the next course's). */
+	public static double ringWidth(int course) {
+		return BELLY - STEP * course;
+	}
+
+	/** Each kind's rough shape, as boxes in pixels across the section as drawn facing north, for each course. */
+	private static final Map<Kind, List<List<AABB>>> SOLID = new EnumMap<>(Kind.class);
 
 	static {
 		// the hearth: a plinth, the jacket (eight-sided, as the rest), the taphole's stone arch and the slag notch
-		solid(Kind.HEARTH, 0, 0, 0, 48, 8, 48);
-		octagon(Kind.HEARTH, 4, 8, 32);
-		solid(Kind.HEARTH, 17, 8, 1, 31, 28, 4);
-		solid(Kind.HEARTH, 20, 16, 0, 28, 19, 4);
-		solid(Kind.HEARTH, 1, 8, 17, 4, 26, 31);
-		// the bosh, a little wider than the hearth, and the bustle pipe round it
-		octagon(Kind.BOSH, 2, 0, 16);
-		solid(Kind.BOSH, 0, 6, 0, 48, 13, 6);
-		solid(Kind.BOSH, 0, 6, 42, 48, 13, 48);
-		solid(Kind.BOSH, 0, 6, 0, 6, 13, 48);
-		solid(Kind.BOSH, 42, 6, 0, 48, 13, 48);
-		// a stack ring
-		octagon(Kind.STACK, 5, 0, 16);
-		// the top: its cone, up from the ring's edge at 45 degrees in steps of two pixels, and the hopper's bowl on it,
-		// open at its middle as a Hopper's is (its ducts are DUCT's, only where a pipe joins)
-		for (int y = 0; y < 10; y += 2)
-			octagon(Kind.TOP, y + 6, y, y + 2);
-		solid(Kind.TOP, 16, 10, 16, 32, 11, 32);
-		solid(Kind.TOP, 16, 11, 16, 18, 16, 32);
-		solid(Kind.TOP, 30, 11, 16, 32, 16, 32);
-		solid(Kind.TOP, 18, 11, 16, 30, 16, 18);
-		solid(Kind.TOP, 18, 11, 30, 30, 16, 32);
+		solid(Kind.HEARTH, 0, 0, 0, 0, 48, 8, 48);
+		octagon(Kind.HEARTH, 0, 24 - JACKET / 2, 8, 32);
+		solid(Kind.HEARTH, 0, 17, 8, 1, 31, 28, 4);
+		solid(Kind.HEARTH, 0, 20, 16, 0, 28, 19, 4);
+		solid(Kind.HEARTH, 0, 1, 8, 17, 4, 26, 31);
+		// the bosh, swelling from its foot to the belly, and the bustle pipe round it
+		for (int y = 0; y < 16; y += 4)
+			octagon(Kind.BOSH, 0, 24 - (BOSH_FOOT + (BELLY - BOSH_FOOT) * (y + 2) / 16) / 2, y, y + 4);
+		octagon(Kind.BOSH, 0, 0, BUSTLE_Y0, BUSTLE_Y1);
+		for (int course = 0; course < MAX_RINGS; course++) {
+			// a stack ring, narrowing up it
+			for (int y = 0; y < 16; y += 4)
+				octagon(Kind.STACK, course, 24 - (ringWidth(course) - STEP * (y + 2) / 16) / 2, y, y + 4);
+			// the top: its cone, up from the last ring's edge to its flat top in steps of two pixels, and the
+			// hopper's bowl on it, open at its middle as a Hopper's is (its ducts are DUCT's, only where a pipe joins)
+			double foot = ringWidth(course + 1) / 2;
+			for (int y = 0; y < CONE_TOP_Y; y += 2)
+				octagon(Kind.TOP, course, 24 - (foot - (foot - CONE_TOP_R) * (y + 1) / CONE_TOP_Y), y, y + 2);
+			solid(Kind.TOP, course, 16, 10, 16, 32, 11, 32);
+			solid(Kind.TOP, course, 16, 11, 16, 18, 16, 32);
+			solid(Kind.TOP, course, 30, 11, 16, 32, 16, 32);
+			solid(Kind.TOP, course, 18, 11, 16, 30, 16, 18);
+			solid(Kind.TOP, course, 18, 11, 30, 30, 16, 32);
+		}
+	}
+
+	/** How many courses a kind's shape comes in: the stack's and top's one for each course, the others one. */
+	private static int courses(Kind kind) {
+		return kind == Kind.STACK || kind == Kind.TOP ? MAX_RINGS : 1;
 	}
 
 	/**
@@ -230,29 +260,34 @@ public final class BlastFurnaceSection {
 	private static final VoxelShaper DUCT_ALONG_X = VoxelShaper.forHorizontal(Block.box(0, 4, 4, 16, 12, 12),
 		Direction.NORTH);
 
-	private static final Map<Kind, VoxelShaper[]> SHAPES = new EnumMap<>(Kind.class);
+	private static final Map<Kind, VoxelShaper[][]> SHAPES = new EnumMap<>(Kind.class);
 
 	static {
 		for (Kind kind : Kind.values()) {
-			VoxelShaper[] shapes = new VoxelShaper[kind.parts()];
-			for (int part = 0; part < kind.parts(); part++)
-				shapes[part] = VoxelShaper.forHorizontal(cellShape(kind, part), Direction.NORTH);
+			VoxelShaper[][] shapes = new VoxelShaper[courses(kind)][kind.parts()];
+			for (int course = 0; course < courses(kind); course++)
+				for (int part = 0; part < kind.parts(); part++)
+					shapes[course][part] = VoxelShaper.forHorizontal(cellShape(kind, course, part), Direction.NORTH);
 			SHAPES.put(kind, shapes);
 		}
 	}
 
 	private BlastFurnaceSection() {}
 
-	private static void solid(Kind kind, double x0, double y0, double z0, double x1, double y1, double z1) {
-		SOLID.computeIfAbsent(kind, k -> new ArrayList<>()).add(new AABB(x0, y0, z0, x1, y1, z1));
+	private static void solid(Kind kind, int course, double x0, double y0, double z0, double x1, double y1,
+		double z1) {
+		List<List<AABB>> byCourse = SOLID.computeIfAbsent(kind, k -> new ArrayList<>());
+		while (byCourse.size() <= course)
+			byCourse.add(new ArrayList<>());
+		byCourse.get(course).add(new AABB(x0, y0, z0, x1, y1, z1));
 	}
 
 	/** An eight-sided shell {@code inset} pixels in from the section's sides, from {@code y0} to {@code y1}. */
-	private static void octagon(Kind kind, double inset, double y0, double y1) {
+	private static void octagon(Kind kind, int course, double inset, double y0, double y1) {
 		double a = inset, b = 48 - inset, cut = (b - a) * 0.2;
-		solid(kind, a, y0, a + cut, b, y1, b - cut);
-		solid(kind, a + cut, y0, a, b - cut, y1, b);
-		solid(kind, a + cut / 2, y0, a + cut / 2, b - cut / 2, y1, b - cut / 2);
+		solid(kind, course, a, y0, a + cut, b, y1, b - cut);
+		solid(kind, course, a + cut, y0, a, b - cut, y1, b);
+		solid(kind, course, a + cut / 2, y0, a + cut / 2, b - cut / 2, y1, b - cut / 2);
 	}
 
 	public static int part(int x, int y, int z) {
@@ -316,10 +351,11 @@ public final class BlastFurnaceSection {
 		return at.getX() != 1 || at.getZ() != 1;
 	}
 
-	/** A part's shape, faced {@code facing}. */
-	public static VoxelShape shape(Kind kind, int part, Direction facing) {
-		VoxelShaper[] shapes = SHAPES.get(kind);
-		return shapes[Math.max(0, Math.min(shapes.length - 1, part))].get(facing);
+	/** A part's shape, faced {@code facing}, its section {@code course} rings up the stack (the stack and top). */
+	public static VoxelShape shape(Kind kind, int part, Direction facing, int course) {
+		VoxelShaper[][] shapes = SHAPES.get(kind);
+		VoxelShaper[] its = shapes[Math.max(0, Math.min(shapes.length - 1, course))];
+		return its[Math.max(0, Math.min(its.length - 1, part))].get(facing);
 	}
 
 	/**
@@ -348,12 +384,12 @@ public final class BlastFurnaceSection {
 	}
 
 	/** A part's share of its section's rough shape, as drawn facing north; never quite empty, so it can be hit. */
-	private static VoxelShape cellShape(Kind kind, int part) {
+	private static VoxelShape cellShape(Kind kind, int course, int part) {
 		BlockPos cell = local(part);
 		AABB box = new AABB(cell.getX() * 16, cell.getY() * 16, cell.getZ() * 16, cell.getX() * 16 + 16,
 			cell.getY() * 16 + 16, cell.getZ() * 16 + 16);
 		VoxelShape shape = Shapes.empty();
-		for (AABB piece : SOLID.get(kind)) {
+		for (AABB piece : SOLID.get(kind).get(course)) {
 			if (!piece.intersects(box))
 				continue;
 			AABB in = piece.intersect(box).move(-box.minX, -box.minY, -box.minZ);

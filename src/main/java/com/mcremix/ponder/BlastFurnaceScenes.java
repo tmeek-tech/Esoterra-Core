@@ -241,6 +241,9 @@ public class BlastFurnaceScenes {
 			scene.idle(6);
 		}
 		Assembling.form(scene, stove, stoveAt, Direction.WEST, util.select().fromTo(1, 1, 5, 2, 7, 6));
+		// the room left clear over the casing, where the formed stove's top layer draws its dome (0.105.0)
+		scene.world().showSection(Assembling.layer(util, stove, stoveAt, Direction.WEST, HotBlastStove.HEIGHT - 1),
+			Direction.DOWN);
 		scene.idle(15);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
