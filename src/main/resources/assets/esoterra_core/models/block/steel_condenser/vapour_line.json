@@ -1,9 +1,7 @@
 {
   "textures": {
-    "pipe": "esoterra_core:block/steel_vapour_line",
-    "end": "esoterra_core:block/steel_vapour_line_end",
-    "flange": "esoterra_core:block/steel_column_flange",
-    "particle": "esoterra_core:block/steel_vapour_line"
+    "pipe": "esoterra_core:block/steel_pipes",
+    "particle": "esoterra_core:block/steel_pipes"
   },
   "elements": [
     {
@@ -21,55 +19,55 @@
         "north": {
           "texture": "#pipe",
           "uv": [
-            4,
             0,
-            12,
-            16
+            0.0,
+            4,
+            8.0
           ]
         },
         "south": {
           "texture": "#pipe",
           "uv": [
             4,
+            0.0,
             0,
-            12,
-            16
+            8.0
           ]
         },
         "east": {
           "texture": "#pipe",
           "uv": [
-            4,
             0,
-            12,
-            16
+            0.0,
+            4,
+            8.0
           ]
         },
         "west": {
           "texture": "#pipe",
           "uv": [
             4,
+            0.0,
             0,
-            12,
-            16
+            8.0
           ]
         },
         "up": {
-          "texture": "#end",
+          "texture": "#pipe",
           "uv": [
-            4,
-            4,
-            12,
-            12
+            11.5,
+            11.5,
+            15.5,
+            15.5
           ]
         },
         "down": {
-          "texture": "#end",
+          "texture": "#pipe",
           "uv": [
-            4,
-            4,
-            12,
-            12
+            11.5,
+            11.5,
+            15.5,
+            15.5
           ]
         }
       }
@@ -87,48 +85,52 @@
       ],
       "faces": {
         "north": {
-          "texture": "#flange",
+          "texture": "#pipe",
           "uv": [
-            3,
-            4,
-            13,
-            5
-          ]
+            9.5,
+            16,
+            10,
+            11
+          ],
+          "rotation": 90
         },
         "south": {
-          "texture": "#flange",
+          "texture": "#pipe",
           "uv": [
-            3,
-            4,
-            13,
-            5
-          ]
+            9.5,
+            16,
+            10,
+            11
+          ],
+          "rotation": 90
         },
         "east": {
-          "texture": "#flange",
+          "texture": "#pipe",
           "uv": [
-            3,
-            4,
-            13,
-            5
-          ]
+            9.5,
+            16,
+            10,
+            11
+          ],
+          "rotation": 90
         },
         "west": {
-          "texture": "#flange",
+          "texture": "#pipe",
           "uv": [
-            3,
-            4,
-            13,
-            5
-          ]
+            9.5,
+            16,
+            10,
+            11
+          ],
+          "rotation": 90
         },
         "up": {
-          "texture": "#flange",
+          "texture": "#pipe",
           "uv": [
-            3,
-            3,
-            13,
-            13
+            11,
+            11,
+            16,
+            16
           ]
         }
       }

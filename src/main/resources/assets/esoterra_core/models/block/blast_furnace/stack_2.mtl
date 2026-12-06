@@ -1,0 +1,7 @@
+# made by tools/gen_blast_furnace.py: each material takes the texture its model names after it
+newmtl stone
+map_Kd #stone
+newmtl casing
+map_Kd #casing
+newmtl top
+map_Kd #top

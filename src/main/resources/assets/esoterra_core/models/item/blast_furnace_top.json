@@ -1,7 +1,7 @@
 {
   "loader": "forge:composite",
   "textures": {
-    "particle": "esoterra_core:block/blast_furnace/top_cone"
+    "particle": "esoterra_core:block/blast_furnace/top_cone_0"
   },
   "children": {
     "boxes": {
@@ -9,7 +9,7 @@
       "render_type": "minecraft:cutout",
       "ambientocclusion": false,
       "textures": {
-        "particle": "esoterra_core:block/blast_furnace/top_cone",
+        "particle": "esoterra_core:block/blast_furnace/top_cone_0",
         "top": "minecraft:block/hopper_top",
         "side": "minecraft:block/hopper_outside",
         "inside": "minecraft:block/hopper_inside",
@@ -296,8 +296,8 @@
       "ambientocclusion": false,
       "render_type": "minecraft:cutout",
       "textures": {
-        "particle": "esoterra_core:block/blast_furnace/top_cone",
-        "cone": "esoterra_core:block/blast_furnace/top_cone"
+        "particle": "esoterra_core:block/blast_furnace/top_cone_1",
+        "cone": "esoterra_core:block/blast_furnace/top_cone_1"
       }
     }
   },

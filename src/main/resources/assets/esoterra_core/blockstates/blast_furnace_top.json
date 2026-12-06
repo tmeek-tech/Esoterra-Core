@@ -2,10 +2,38 @@
   "multipart": [
     {
       "when": {
-        "part": "4"
+        "part": "4",
+        "course": "0"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/top"
+        "model": "esoterra_core:block/blast_furnace/top_0"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "course": "1"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/top_1"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "course": "2"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/top_2"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "course": "3"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/top_3"
       }
     },
     {

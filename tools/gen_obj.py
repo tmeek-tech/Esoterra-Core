@@ -7,7 +7,8 @@ A shape is a profile turned about an upright axis: (y, r) pairs from its foot up
 lie from the axis (its apothem), with `sides` flats round it. Two pairs at the same y step it out or in (a flange, a
 ledge); a pair with r = 0 closes it (a point, or a flat cap if its y is the pair before's). Flats face north, north-east
 and so on round from north for eight sides, the way the rocket's octagons face; `turn` (degrees, clockwise from above)
-turns them.
+turns them; `flats`, if given, are the only ones written; `mode` is how its texture is mapped (below) unless write()
+is told.
 
 Shading: Minecraft shades a face by the way it faces (up 1, north and south 0.8, east and west 0.6, down 0.5), but only
 for the six ways, by the nearest. Forge's formula for any normal (QuadLighter.calculateShade) gives the same six and
@@ -45,8 +46,12 @@ def _unit(a, b):
 
 
 class Revolved:
-    def __init__(self, profile, sides=8, turn=0.0, smooth=SMOOTH):
+    def __init__(self, profile, sides=8, turn=0.0, smooth=SMOOTH, flats=None, mode=FACET):
         assert len(profile) >= 2 and sides >= 3
+        self.mode = mode  # how write() maps its texture unless told: FACET or WRAP
+        # which flats it writes (0 the one facing north, round clockwise from above), for a shape in more than one
+        # material, one Revolved for each (0.105.0, the blast furnace's stack rings: stone on four flats, casing on four)
+        self.flats = None if flats is None else frozenset(flats)
         self.profile = [(float(y), float(r)) for y, r in profile]
         assert all(r >= 0 for _, r in self.profile)
         assert all(y1 >= y0 for (y0, _), (y1, _) in zip(self.profile, self.profile[1:])), 'the profile goes up'
@@ -110,7 +115,7 @@ class Revolved:
         px, pz = math.cos(theta), math.sin(theta)  # along it, clockwise from above
         return (dx * r + px * r * self.k * way, y, dz * r + pz * r * self.k * way)
 
-    def write(self, path, size, centre=(8.0, 8.0), foot=0.0, below=None, above=None, colours=True, mode=FACET,
+    def write(self, path, size, centre=(8.0, 8.0), foot=0.0, below=None, above=None, colours=True, mode=None,
               transform=None, material='surface', mtllib='surface.mtl'):
         """
         Writes the shape's mesh, in the block frame of the block that draws it, to an OBJ file at path, and its
@@ -121,6 +126,7 @@ class Revolved:
         last move of each vertex, (x, y, z) in pixels to the same, for an item drawn at another size.
         """
         width, height = size
+        mode = mode or self.mode
         assert self.length <= height + 1e-6, f'{path}: the shape is {self.length:.1f} texels long; the texture {height}'
         positions, uvs, normals, tints, faces = [], [], [], [], []
 
@@ -144,6 +150,8 @@ class Revolved:
             s0, s1 = self.slant[i], self.slant[i + 1]
             (n0, n1) = self.ends[i]
             for side in range(self.sides):
+                if self.flats is not None and side not in self.flats:
+                    continue
                 theta = self.turn + side * 2 * math.pi / self.sides
                 out = (math.sin(theta), -math.cos(theta))
 

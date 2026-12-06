@@ -2,8 +2,8 @@
 Resources for the distillation build's second stage (registry/ModColumn.java): the steel fractionating column's
 sections, the steel condenser and its vapour line (drawn by the condenser and, since 0.55.1, laid as blocks), the
 column's warm cuts' tags, and their Ponder structures. gen_assets.py calls run() after gen_decor, passing itself, and
-this file draws in the Steel Casing's palettes (gen_assets' PALETTES, through gen_casings.tone) and uses gen_decor's
-model helpers, adding to the lang and tag files written before it rather than owning any shared file.
+this file draws in gen_decor's steel palettes and uses its model helpers, adding to the lang and tag files written before
+it rather than owning any shared file. The vapour line is drawn with the Steel Pipe's texture (since 0.105.0).
 """
 import random
 
@@ -14,9 +14,9 @@ import gen_decor as D
 
 G = None  # gen_assets, set by run()
 
-# fresh steel and its one stage of rust: the prefix each look's textures and models take, and its palette and rust
-# (gen_assets' PALETTES and RUST_PATCHES, the Steel Casing's)
-LOOKS = (('', 'steel', None), ('exposed_', 'exposed_steel', None))
+# fresh steel and its one stage of rust, as gen_decor draws them: the prefix each look's textures and models take, its
+# palette and how much rust it shows
+LOOKS = (('', D.STEEL, 0.0), ('exposed_', D.EXPOSED, 0.05))
 STAGES = D.STAGES
 PATINAS = ['none', 'exposed', 'weathered', 'oxidized', 'waxed', 'waxed_exposed', 'waxed_weathered', 'waxed_oxidized']
 BLOCKS = ['steel_column_section', 'steel_condenser']
@@ -41,66 +41,66 @@ def look_of(patina):
 
 
 # ------------------------------------------------------------------------------------------------ textures
-# Drawn as 0.102.0 drew them, rivet for rivet and seam for seam, but shaded as Create shades its blocks and the Steel
-# Casing is (since 0.104.0, Taran: the column's style "was different than Create's or the steel casing's style even
-# though I liked it"): in the casing's palette, mottled with mill scale rather than speckled, edges lit bright where
-# they face the light over a dark gap where they turn away, and domed rivets that cast a shadow.
-
-# the tone (gen_casings.tone: 0 the palette's dark, 0.5 its base, 1 its light) each of 0.102.0's seven shades became
-TONES = (-0.35, 0.0, 0.2, 0.45, 0.74, 1.0, 1.3)
-
-
-def tone(key, t):
-    return C.tone(G.PALETTES[key], t) + (255,)
+# Drawn as 0.102.0 drew them, rivet for rivet and seam for seam, in 0.102.0's own shades of steel, but stylized rather
+# than realistic (0.105.0, Taran: "make the old texture more stylized instead of realistic", then "change the steel
+# column texture to the stylized one with rounded shading"): each pixel's speckle gave way to a few clean patches half
+# a shade either side of the plate's, with no lone pixels, and a column's sides are shaded round in flat bands, lit a
+# little in from where its face starts and darker towards where it ends, as Create shades its pipes and tanks. 0.104.0
+# had shaded it as the Steel Casing is, which Taran thought "doesn't look good".
 
 
-def s(key, i):
-    """0.102.0's shade i (0 darkest to 6 brightest) in the look's palette."""
-    return tone(key, TONES[max(0, min(6, i))])
+def patches(seed, dark=0.27, light=0.73):
+    """
+    Smooth noise that tiles, cut into three levels (-1, 0, 1) and cleaned of lone pixels (a pixel unlike all four of its
+    neighbours takes the commonest of theirs, twice over): a few clean patches.
+    """
+    n = C.periodic_noise(random.Random(seed), ((8, 0.6), (4, 0.4)))
+    g = [[(-1 if n[y][x] < dark else 1 if n[y][x] > light else 0) for x in range(16)] for y in range(16)]
+    for _ in range(2):
+        out = [row[:] for row in g]
+        for y in range(16):
+            for x in range(16):
+                near = [g[(y + dy) % 16][(x + dx) % 16] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+                if g[y][x] not in near:
+                    out[y][x] = max(set(near), key=near.count)
+        g = out
+    return g
 
 
-def mottle(seed):
-    """The Steel Casing's mill scale: smooth noise that tiles, between 0 and 1."""
-    return C.periodic_noise(random.Random(seed), ((8, 0.55), (4, 0.3), (2, 0.15)))
+def colour(pal, v, low=0.0):
+    """Shade v of a palette (0 darkest to 6 brightest) in half steps: halfway between two shades, their mean."""
+    v = max(low, min(6.0, v))
+    i = int(v)
+    if i == v:
+        return D.shade(pal, i)
+    a, b = pal[i], pal[i + 1]
+    return tuple(int(round(a[k] + (b[k] - a[k]) * (v - i))) for k in range(3)) + (255,)
 
 
-def plate(seed, key, t=0.46, depth=0.22):
-    """Plain steel plate with the casing's mill scale on it, a little lighter than the casing's sunk panel."""
-    n = mottle(seed)
+def plate(seed, base=3):
+    """Plain plate as shades: the base shade, a few clean patches half a shade lighter or darker."""
+    return [[base + 0.5 * p for p in row] for row in patches(seed)]
+
+
+def paint(g, pal, rust, seed, low=0.0):
+    """A texture from a grid of shades, and exposed steel's rust over it in patches."""
     img = Image.new('RGBA', (16, 16))
     px = img.load()
     for y in range(16):
         for x in range(16):
-            px[x, y] = tone(key, t + depth * (n[y][x] - 0.5))
+            px[x, y] = colour(pal, g[y][x], low)
+    if rust:
+        D.rusty(img, random.Random(seed + 1), rust)
     return img
 
 
-def darken(px, x, y, k):
-    if 0 <= x < 16 and 0 <= y < 16:
-        c = px[x, y]
-        px[x, y] = C.dim(c[:3], k) + (255,)
-
-
-# a rivet's head, two pixels across, as the riveted steel casing draws its own: domed, lit on its upper left
-RIVET = ((1.05, 0.72), (0.6, 0.36))
-
-
-def rivet(px, key, x, y):
-    """A rivet head, its shadow cast a pixel down and to its right; cut where the texture ends."""
-    for j, row in enumerate(RIVET):
-        for i, t in enumerate(row):
-            if x + i < 16 and y + j < 16:
-                px[x + i, y + j] = tone(key, t)
-    for i in (1, 2):
-        darken(px, x + 2, y + i, 0.76)
-        darken(px, x + i, y + 2, 0.76)
-
-
-def finish(img, key, seed, cover=None):
-    """Rust laid on in patches as on the casing, for the exposed look, and nothing under the mod's darkest shade."""
-    if key != 'steel':
-        G.rust_patches(img, key, seed, cover=cover)
-    return C.off_black(img)
+def rivet(g, x, y):
+    """A rivet head: lit on its upper left, shadowed under."""
+    g[y][x] = 6
+    if x + 1 < 16:
+        g[y][x + 1] = 4
+    if y + 1 < 16:
+        g[y + 1][x] = 1
 
 
 def ct_sheet(tile):
@@ -125,237 +125,180 @@ def ring(end_open):
     return [2, 6, 10, 14 if end_open else 12]
 
 
-def section_side(seed, key, left=False, right=False, up=False, down=False):
+# a column's side shaded round: the columns of pixels a shade lighter where its face starts (it is lit there, a little
+# in from its edge) and a shade darker where it ends, on a face two or more blocks across; a lone block's face, one
+# block across, has both, narrower
+LIT, DARK = range(2, 7), range(7, 14)
+LONE_LIT, LONE_DARK = range(2, 5), range(10, 14)
+
+
+def section_side(seed, pal, rust, left=False, right=False, up=False, down=False):
     """
     A column section's side, as the connected texture draws it on a formed column: plate, a seam under the flange
     round its top and over the one round its bottom, a row of rivets along each, running on across the column. The
     column's top section is capped, a riveted band lit along its top under its top flange, and its bottom section stands
     on a darker skirt; where the column ends at either side, the seam where its plates turn the corner. A lone section
-    is all of these.
+    is all of these. Across, it is shaded round (LIT, DARK), the rivets and seams too.
     """
-    img = plate(seed, key)
-    px = img.load()
+    g = plate(seed)
     if up:
         for x in range(16):
-            px[x, 2] = tone(key, 0.05)
-            px[x, 3] = tone(key, 0.62)
+            g[2][x] = 2
         for x in range(1, 16, 4):
-            rivet(px, key, x, 4)
+            rivet(g, x, 3)
     else:
         for x in range(16):
-            px[x, 2] = tone(key, 1.12)
-            px[x, 3] = tone(key, 0.86)
-            px[x, 4] = tone(key, 0.72)
-            px[x, 5] = tone(key, -0.1)
+            g[2][x], g[3][x], g[4][x] = 5, 4, 1
         for x in range(1, 16, 4):
-            px[x, 3] = tone(key, 1.25)
-            px[x + 1, 3] = tone(key, 1.0)
-            px[x, 4] = tone(key, 0.5)
-            px[x + 1, 4] = tone(key, 0.4)
+            g[3][x] = 6
     if down:
         for x in range(16):
-            px[x, 13] = tone(key, 0.05)
-            px[x, 12] = tone(key, 0.66)
+            g[13][x] = 4
         for x in range(1, 16, 4):
-            rivet(px, key, x, 10)
+            rivet(g, x, 11)
     else:
         for x in range(16):
-            px[x, 11] = tone(key, 0.86)
-            px[x, 12] = tone(key, 0.3)
-            px[x, 13] = tone(key, 0.22)
+            g[11][x], g[12][x], g[13][x] = 1, 2, 2
         for x in range(1, 16, 4):
-            px[x, 12] = tone(key, 0.9)
-            px[x + 1, 12] = tone(key, 0.55)
+            g[12][x] = 4
     if not left:
         for y in range(16):
-            px[0, y] = tone(key, 0.05)
-            px[1, y] = C.dim(px[1, y][:3], 1.12) + (255,)
+            g[y][0] = 1
         for y in (6, 9):
-            rivet(px, key, 2, y)
+            rivet(g, 2, y)
     if not right:
         for y in range(16):
-            px[15, y] = tone(key, 0.72)
-            px[14, y] = C.dim(px[14, y][:3], 0.8) + (255,)
+            g[y][15] = 4
         for y in (6, 9):
-            rivet(px, key, 12, y)
-    return finish(img, key, seed + 1)
+            rivet(g, 12, y)
+    lone = not left and not right
+    lit = (LONE_LIT if lone else LIT) if not left else ()
+    dark = (LONE_DARK if lone else DARK) if not right else ()
+    for y in range(16):
+        for x in lit:
+            g[y][x] += 1
+        for x in dark:
+            g[y][x] -= 1
+    return paint(g, pal, rust, seed, low=1.0)
 
 
-def section_top(seed, key, left=False, right=False, up=False, down=False):
+def section_top(seed, pal, rust, left=False, right=False, up=False, down=False):
     """
     A section's top or bottom, as the connected texture draws it across a formed column: one plate, edged where the
     column ends, lit along its top and left and shaded along its bottom and right, with a ring of rivets two pixels in
     from those edges.
     """
-    img = plate(seed, key)
-    px = img.load()
-    for i in range(16):
-        if not up:
-            px[i, 0] = tone(key, 1.2)
-            darken(px, i, 1, 0.72)
-        if not left:
-            px[0, i] = tone(key, 1.1)
-            darken(px, 1, i, 0.76)
-        if not down:
-            px[i, 15] = tone(key, 0.66)
-        if not right:
-            px[15, i] = tone(key, 0.66)
+    g = plate(seed)
     for i in ring(right):
         if not up:
-            rivet(px, key, i, 2)
+            rivet(g, i, 2)
         if not down:
-            rivet(px, key, i, 12)
+            rivet(g, i, 12)
     for i in ring(down):
         if not left:
-            rivet(px, key, 2, i)
+            rivet(g, 2, i)
         if not right:
-            rivet(px, key, 12, i)
-    return finish(img, key, seed + 1)
+            rivet(g, 12, i)
+    for i in range(16):
+        if not up:
+            g[0][i] = 2
+        if not left:
+            g[i][0] = 2
+        if not down:
+            g[15][i] = 4
+        if not right:
+            g[i][15] = 4
+    return paint(g, pal, rust, seed)
 
 
-def flange(seed, key):
+def flange(seed, pal, rust):
     """
     Flange stock: a bolt row every four pixels down it, lit along its top edge and shaded along its bottom, so any strip
     of it a flange's narrow faces show reads as a bolted ring.
     """
-    n = mottle(seed)
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
-    for y in range(16):
-        band = y % 4
-        for x in range(16):
-            px[x, y] = tone(key, (1.3, 0.86, 0.72, 0.15)[band] + 0.16 * (n[y][x] - 0.5))
+    p = patches(seed)
+    g = [[(5, 4, 4, 2)[y % 4] + 0.5 * p[y][x] * (y % 4 in (1, 2)) for x in range(16)] for y in range(16)]
     for y in range(1, 16, 4):
         for x in range(1, 16, 4):
-            px[x, y] = tone(key, 1.4)
-            px[x + 1, y] = tone(key, 0.5)
-            darken(px, x + 1, y + 1, 0.7)
-    return finish(img, key, seed + 1)
+            g[y][x] = 6
+            g[y][x + 1] = 3
+    return paint(g, pal, rust, seed)
 
 
-def nozzle_face(seed, key):
+def nozzle_face(seed, pal, rust):
     """
     A flanged nozzle seen end on: a bolted flange round a dark bore. The model shows pixels 1 to 15 of it; a Create
     pipe joining it covers 3 to 13 with its rim, so the bolts sit outside that, on the ring left showing.
     """
-    n = mottle(seed)
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
+    g = plate(seed, 4)
     for y in range(16):
         for x in range(16):
             d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
             if d < 3.2:
-                # the bore, its far wall catching light on the lower right
-                px[x, y] = tone(key, -0.35 + (0.3 if x + y > 17 and d > 2.2 else 0))
+                g[y][x] = 0
             elif d < 4.4:
-                px[x, y] = tone(key, 1.1 if x + y > 15 else 0.1)
-            else:
-                px[x, y] = tone(key, 0.74 + 0.22 * (n[y][x] - 0.5))
-    for i in range(1, 15):
-        px[i, 1] = tone(key, 1.2)
-        px[1, i] = tone(key, 1.05)
-        px[i, 14] = tone(key, 0.4)
-        px[14, i] = tone(key, 0.45)
-    for x, y in ((2, 2), (7, 2), (12, 2), (2, 7), (12, 7), (2, 12), (7, 12), (12, 12)):
-        rivet(px, key, x, y)
-    return finish(img, key, seed + 1)
+                g[y][x] = 2
+    for x, y in ((1, 1), (7, 1), (13, 1), (1, 7), (13, 7), (1, 13), (7, 13), (13, 13)):
+        rivet(g, x, y)
+    return paint(g, pal, rust, seed)
 
 
-# a square shell or drum shaded round, as Create shades its pipes and tanks: the tone of each of the twelve pixels
+# a square shell or drum shaded round, as Create shades its pipes and tanks: the shade of each of the twelve pixels
 # across a face, lit a quarter of the way in from one edge and darkening to the other
-ROUND = (0.1, 0.5, 0.95, 1.2, 1.2, 1.0, 0.8, 0.72, 0.55, 0.45, 0.3, 0.1)
+ROUND = (1, 3, 5, 6, 6, 5, 4, 4, 3, 3, 2, 1)
 
 
-def shell(seed, key):
+def shell(seed, pal, rust):
     """
     The condenser's shell, its axis running up the texture as the condenser stands upright: a square shell shaded
     round across its twelve pixels (columns 2 to 13), with a girth seam a quarter of the way in from each end where one
     ring of plate meets the next.
     """
-    n = mottle(seed)
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
+    g = [[ROUND[min(11, max(0, x - 2))] for x in range(16)] for _ in range(16)]
     for x in range(16):
-        t = ROUND[min(11, max(0, x - 2))]
-        for y in range(16):
-            px[x, y] = tone(key, t + 0.1 * (n[y][x] - 0.5))
+        i = g[0][x]
         for y in (4, 11):
-            px[x, y] = tone(key, t * 0.45 - 0.1)
-            px[x, y + 1] = tone(key, min(1.35, t + 0.3))
-    return finish(img, key, seed + 1)
+            g[y][x] = i - 2
+            g[y + 1][x] = i + 1
+    return paint(g, pal, rust, seed)
 
 
-def head(seed, key):
+def head(seed, pal, rust):
     """A condenser's end: a dished head bolted to its flange, the outlet in the middle."""
-    n = mottle(seed)
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
+    p = patches(seed)
+    g = [[3.0] * 16 for _ in range(16)]
     for y in range(16):
         for x in range(16):
             d = max(abs(x - 7.5), abs(y - 7.5))
             r = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
             if r < 2.2:
-                px[x, y] = tone(key, -0.35)
+                g[y][x] = 0
             elif r < 3.4:
-                px[x, y] = tone(key, 1.2 if x + y < 15 else 0.5)
+                g[y][x] = 5
             elif d > 6:
-                if d > 6.6:
-                    px[x, y] = tone(key, 1.15 if (x == 0 or y == 0) else 0.3)
-                else:
-                    px[x, y] = tone(key, 0.1)
+                g[y][x] = 2 if d > 6.6 else 4
             else:
                 # the dish, lit towards its upper left
-                px[x, y] = tone(key, (0.74 if x + y < 13 else 0.42) + 0.2 * (n[y][x] - 0.5))
+                g[y][x] = 3 + (x + y < 13) + 0.5 * p[y][x]
     for x, y in ((2, 2), (7, 1), (12, 2), (1, 7), (13, 7), (2, 12), (7, 13), (12, 12)):
-        rivet(px, key, x, y)
-    return finish(img, key, seed + 1)
-
-
-# the vapour line's side across its sixteen pixels: lit a quarter of the way in, darkening round to its far side
-ACROSS = (0.3, 0.55, 0.95, 1.2, 1.2, 1.0, 0.82, 0.74, 0.6, 0.5, 0.4, 0.3, 0.12, 0.12, 0.22, 0.4)
-
-
-def pipe_side(seed, key):
-    """The vapour line's side: a big steel pipe lit from one side, its middle eight pixels across."""
-    n = mottle(seed)
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
-    for y in range(16):
-        for x in range(16):
-            px[x, y] = tone(key, ACROSS[x] + 0.12 * (n[y][x] - 0.5))
-    return finish(img, key, seed + 1, cover=0.24)
-
-
-def pipe_end(seed, key):
-    """The vapour line's end: a ring of pipe wall round its dark bore."""
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
-    for y in range(16):
-        for x in range(16):
-            r = max(abs(x - 7.5), abs(y - 7.5))
-            if r < 5:
-                px[x, y] = tone(key, -0.35)
-            elif r < 6.5:
-                px[x, y] = tone(key, 1.15 if x + y < 15 else 0.55)
-            else:
-                px[x, y] = tone(key, 0.45)
-    return finish(img, key, seed + 1)
+        rivet(g, x, y)
+    return paint(g, pal, rust, seed)
 
 
 def textures():
-    for prefix, key, _ in LOOKS:
-        side = lambda l, r, u, d: section_side(4501, key, l, r, u, d)
-        top = lambda l, r, u, d: section_top(4502, key, l, r, u, d)
+    for prefix, pal, rust in LOOKS:
+        side = lambda l, r, u, d: section_side(4501, pal, rust, l, r, u, d)
+        top = lambda l, r, u, d: section_top(4502, pal, rust, l, r, u, d)
         D.png(side(False, False, False, False), f'{prefix}steel_column_section')
         D.png(ct_sheet(side), f'{prefix}steel_column_section_connected')
         D.png(top(False, False, False, False), f'{prefix}steel_column_section_top')
         D.png(ct_sheet(top), f'{prefix}steel_column_section_top_connected')
-        D.png(flange(4503, key), f'{prefix}steel_column_flange')
-        D.png(nozzle_face(4504, key), f'{prefix}steel_column_nozzle')
-        D.png(shell(4505, key), f'{prefix}steel_condenser_shell')
-        D.png(head(4506, key), f'{prefix}steel_condenser_head')
-        D.png(pipe_side(4507, key), f'{prefix}steel_vapour_line')
-        D.png(pipe_end(4508, key), f'{prefix}steel_vapour_line_end')
+        D.png(flange(4503, pal, rust), f'{prefix}steel_column_flange')
+        D.png(nozzle_face(4504, pal, rust), f'{prefix}steel_column_nozzle')
+        D.png(shell(4505, pal, rust), f'{prefix}steel_condenser_shell')
+        D.png(head(4506, pal, rust), f'{prefix}steel_condenser_head')
+    # the vapour line, and the ends of the condenser's nozzles and its neck, are drawn with the Steel Pipe's own
+    # texture since 0.105.0 (Taran: "Use the steel pipe texture for its pipe"), so they have none of their own
 
 
 # ------------------------------------------------------------------------------------------------ models
@@ -463,7 +406,7 @@ def condenser_elements(flush):
         nozzles.append(((6, 6, 0), (10, 10, 2), 'north'))
     back = {'east': 'west', 'west': 'east', 'north': 'south', 'south': 'north'}
     for frm, to, out in nozzles:
-        faces = {out: D.face('#neck', [0, 0, 16, 16])}
+        faces = {out: D.face('#neck', RIM_FACE)}
         for d in ('north', 'south', 'east', 'west', 'up', 'down'):
             if d not in (out, back[out]):
                 faces[d] = D.face('#flange', [6, 4, 10, 6])
@@ -480,7 +423,7 @@ def condenser():
         tex = {'shell': f'esoterra_core:block/{prefix}steel_condenser_shell',
                'head': f'esoterra_core:block/{prefix}steel_condenser_head',
                'flange': f'esoterra_core:block/{prefix}steel_column_flange',
-               'neck': f'esoterra_core:block/{prefix}steel_vapour_line_end',
+               'neck': f'esoterra_core:block/{prefix}steel_pipes',
                'particle': f'esoterra_core:block/{prefix}steel_condenser_shell'}
         D.model(f'{prefix}steel_condenser', {'parent': 'minecraft:block/block', 'textures': tex,
                                             'elements': condenser_elements(False)})
@@ -507,34 +450,53 @@ def condenser():
     D.item_model('steel_condenser', {'parent': 'esoterra_core:block/steel_condenser'})
 
 
+# The Steel Pipe's texture (Create's pipe sheet, 32 pixels square, drawn in steel by gen_assets), as Create's own pipe
+# models map it, in sixteenths of the sheet: the pipe's side, eight pixels across and sixteen long, lit down its middle;
+# the face of the rim round a pipe's open end, ten pixels across round its dark bore, and the eight in the middle of it;
+# and the rim's edge, a pixel of it
+PIPE_SIDE = [0, 0, 4, 8]
+RIM_FACE = [11, 11, 16, 16]
+BORE = [11.5, 11.5, 15.5, 15.5]
+RIM_EDGE = [9.5, 16, 10, 11]
+
+
 def vapour_line():
     """
     The partials the condenser draws its vapour line with (client/SteelCondenserRenderer): a length of eight pixel pipe
     rising through a block with a flange at its foot, and an elbow coming up from below and turning out of the block's
-    north side, flanged at both ends. The blocks the line is laid as draw themselves with them too.
+    north side, flanged at both ends. The blocks the line is laid as draw themselves with them too. Since 0.105.0 it is
+    drawn with the Steel Pipe's own texture, mapped as Create maps a pipe's (Taran: "Use the steel pipe texture for its
+    pipe"), its flanges as the rim a pipe draws where it joins something.
     """
     for prefix, _, _ in LOOKS:
-        tex = {'pipe': f'esoterra_core:block/{prefix}steel_vapour_line',
-               'end': f'esoterra_core:block/{prefix}steel_vapour_line_end',
-               'flange': f'esoterra_core:block/{prefix}steel_column_flange',
-               'particle': f'esoterra_core:block/{prefix}steel_vapour_line'}
-        sides = lambda y0, y1: {d: D.face('#pipe', [4, 16 - y1, 12, 16 - y0]) for d in ('north', 'south', 'east',
-                                                                                        'west')}
-        foot = D.el((3, 0, 3), (13, 1, 13), {
-            **{d: D.face('#flange', [3, 4, 13, 5]) for d in ('north', 'south', 'east', 'west')},
-            'up': D.face('#flange', [3, 3, 13, 13])})
-        straight = D.el((4, 0, 4), (12, 16, 12), {**sides(0, 16), 'up': D.face('#end', [4, 4, 12, 12]),
-                                                   'down': D.face('#end', [4, 4, 12, 12])})
+        tex = {'pipe': f'esoterra_core:block/{prefix}steel_pipes',
+               'particle': f'esoterra_core:block/{prefix}steel_pipes'}
+
+        def sides(y0, y1):
+            # up the pipe, the sheet's side read down it; the south and west faces mirrored, as Create's are, so the
+            # pipe is lit the same way round from every side
+            v0, v1 = (16 - y1) / 2, (16 - y0) / 2
+            return {d: D.face('#pipe', [0, v0, 4, v1] if d in ('north', 'east') else [4, v0, 0, v1])
+                    for d in ('north', 'south', 'east', 'west')}
+
+        def flange_faces(*edges):
+            return {d: D.face('#pipe', RIM_EDGE, rotation=90) for d in edges}
+
+        foot = D.el((3, 0, 3), (13, 1, 13), {**flange_faces('north', 'south', 'east', 'west'),
+                                             'up': D.face('#pipe', RIM_FACE)})
+        straight = D.el((4, 0, 4), (12, 16, 12), {**sides(0, 16), 'up': D.face('#pipe', BORE),
+                                                   'down': D.face('#pipe', BORE)})
         D.model(f'steel_condenser/{prefix}vapour_line', {'textures': tex, 'elements': [straight, foot]})
-        rising = D.el((4, 0, 4), (12, 12, 12), {**sides(0, 12), 'up': D.face('#pipe', [4, 4, 12, 12]),
-                                                 'down': D.face('#end', [4, 4, 12, 12])})
+        # the elbow's top, where the pipe turns out north: the pipe's side, lit down its middle as it runs north
+        rising = D.el((4, 0, 4), (12, 12, 12), {**sides(0, 12), 'up': D.face('#pipe', [0, 0, 4, 4]),
+                                                 'down': D.face('#pipe', BORE)})
+        # the run out north, its faces as Create maps a pipe's run out of a block to the north
         out = D.el((4, 4, 0), (12, 12, 4), {
-            'north': D.face('#end', [4, 4, 12, 12]),
-            'east': D.face('#pipe', [12, 4, 16, 12], rotation=90), 'west': D.face('#pipe', [0, 4, 4, 12], rotation=90),
-            'up': D.face('#pipe', [4, 0, 12, 4]), 'down': D.face('#pipe', [4, 12, 12, 16])})
-        end_flange = D.el((3, 3, 0), (13, 13, 1), {
-            **{d: D.face('#flange', [3, 4, 13, 5]) for d in ('east', 'west', 'up', 'down')},
-            'south': D.face('#flange', [3, 3, 13, 13])})
+            'north': D.face('#pipe', BORE),
+            'east': D.face('#pipe', [0, 0, 4, 2], rotation=90), 'west': D.face('#pipe', [0, 2, 4, 0], rotation=90),
+            'up': D.face('#pipe', [0, 2, 4, 0], rotation=180), 'down': D.face('#pipe', [0, 0, 4, 2], rotation=180)})
+        end_flange = D.el((3, 3, 0), (13, 13, 1), {**flange_faces('east', 'west', 'up', 'down'),
+                                                   'south': D.face('#pipe', RIM_FACE)})
         D.model(f'steel_condenser/{prefix}vapour_elbow', {'textures': tex,
                                                           'elements': [rising, out, foot, end_flange]})
     # since 0.55.1 the condenser lays the line as blocks where its run is open (column/VapourLine.java), each drawn

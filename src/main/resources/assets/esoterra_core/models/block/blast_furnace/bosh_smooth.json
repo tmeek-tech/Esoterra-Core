@@ -1,0 +1,16 @@
+{
+  "loader": "forge:obj",
+  "model": "esoterra_core:models/block/blast_furnace/bosh_smooth.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "shade_quads": false,
+  "emissive_ambient": false,
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "esoterra_core:block/blast_furnace/bosh_side",
+    "bosh": "esoterra_core:block/blast_furnace/bosh_side",
+    "bosh_top": "esoterra_core:block/blast_furnace/bosh_top",
+    "bustle": "esoterra_core:block/blast_furnace/bustle"
+  }
+}

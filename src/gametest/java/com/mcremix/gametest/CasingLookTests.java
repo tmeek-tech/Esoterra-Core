@@ -68,55 +68,93 @@ public class CasingLookTests {
 		h.succeed();
 	}
 
-	/**
-	 * Every texture of the steel column, its condenser and vapour line, fresh and rusted, and of the blast furnace's
-	 * steel: its hearth's jacket, its stack rings' corners and its stoves' shells.
-	 */
-	private static final String[] STEEL_FAMILY = { "steel_column_section", "steel_column_section_connected",
+	/** Every texture of the steel column and its condenser, fresh and rusted. */
+	private static final String[] STEEL_COLUMN = { "steel_column_section", "steel_column_section_connected",
 		"steel_column_section_top", "steel_column_section_top_connected", "steel_column_flange", "steel_column_nozzle",
-		"steel_condenser_shell", "steel_condenser_head", "steel_vapour_line", "steel_vapour_line_end",
-		"exposed_steel_column_section", "exposed_steel_column_section_connected", "exposed_steel_column_section_top",
+		"steel_condenser_shell", "steel_condenser_head", "exposed_steel_column_section",
+		"exposed_steel_column_section_connected", "exposed_steel_column_section_top",
 		"exposed_steel_column_section_top_connected", "exposed_steel_column_flange", "exposed_steel_column_nozzle",
-		"exposed_steel_condenser_shell", "exposed_steel_condenser_head", "exposed_steel_vapour_line",
-		"exposed_steel_vapour_line_end", "blast_furnace/hearth_side", "blast_furnace/stack_corner",
-		"blast_furnace/stove_shell", "blast_furnace/stove_shell_head", "blast_furnace/stove_shell_foot" };
+		"exposed_steel_condenser_shell", "exposed_steel_condenser_head" };
+	/** The fresh column's faces, each drawn in a few clean shades. */
+	private static final String[] STYLIZED = { "steel_column_section", "steel_column_section_top",
+		"steel_column_flange", "steel_column_nozzle", "steel_condenser_shell", "steel_condenser_head" };
+	/** The blast furnace's and the hot blast stove's steel: the hearth's jacket, the bosh, the bustle pipe, each ring's
+	 * casing corners, the top's cone on each ring and the stove's round body. */
+	private static final String[] FURNACE_STEEL = { "blast_furnace/hearth_side", "blast_furnace/bosh_side",
+		"blast_furnace/bustle", "blast_furnace/stack_casing_0", "blast_furnace/stack_casing_1",
+		"blast_furnace/stack_casing_2", "blast_furnace/stack_casing_3", "blast_furnace/top_cone_0",
+		"blast_furnace/top_cone_1", "blast_furnace/top_cone_2", "blast_furnace/top_cone_3", "blast_furnace/stove_body" };
 	/** The liquid air plant's aluminium column's looks and the textures each is drawn with. */
 	private static final String[] ALUMINIUM_LOOKS = { "", "frosted_", "frozen_" };
 	private static final String[] ALUMINIUM_PARTS = { "section", "section_connected", "section_top",
 		"section_top_connected", "flange", "nozzle" };
 
 	/**
-	 * 0.104.0, after 0.103.0 cut the steel column from the Steel Casing's face (Taran: "I liked the column already, maybe
-	 * just a smaller tweak so that it doesn't look like a completely different style", since "the original steel
-	 * column's style was different than Create's or the steel casing's style even though I liked it"): the column keeps
-	 * its rivets where 0.102.0 put them, on its sides and round its top, but each is now a head lit on top that casts a
-	 * shadow below and right of it, as the casing's bolts do. Every texture of the column and of the blast furnace's
-	 * steel ("New furnace look, done better") is lit as Create's blocks are, its brightest 2% at least half again as
-	 * bright as its mean (Create's copper casing's are 1.52 times it, its andesite casing's 1.70 and the Steel Casing's
-	 * 2.23, where 0.102.0's column flange's were 1.33), and every block's worth of it, and of the aluminium column ("Can
-	 * you also do the aluminum column?"), is drawn as cleanly as the casings: nothing near-black.
+	 * 0.105.0 (Taran: "make the old texture more stylized instead of realistic", then "Can you change the steel column
+	 * texture to the stylized one with rounded shading? Use the steel pipe texture for its pipe."): the steel column is
+	 * drawn as 0.102.0 drew it, its rivets where 0.102.0 put them, each a lit head over a dark pixel, but in a few clean
+	 * shades rather than 0.102.0's speckle (at most ten to a face), and shaded round across each wall it makes, lit down
+	 * its left and darker to its right, on a lone block as across a wall of two. Its vapour line is drawn with the Steel
+	 * Pipe's own texture. Every texture of the column, of the blast furnace's and stove's steel and of the aluminium
+	 * column (0.104.0, "Can you also do the aluminum column?") is drawn as cleanly as the casings: nothing near-black.
 	 */
 	@GameTest(template = GT.PLATFORM)
-	public static void theSteelColumnKeepsItsRivetsInTheSteelCasingsShading(GameTestHelper h) {
+	public static void theSteelColumnIsStylizedAndShadedRound(GameTestHelper h) {
 		rivets(h, "steel_column_section", 2, 6, 2, 9, 12, 6, 12, 9);
 		rivets(h, "steel_column_section_top", 2, 2, 6, 2, 10, 2, 12, 2, 2, 6, 12, 6, 2, 10, 12, 10, 2, 12, 6, 12, 10,
 			12, 12, 12);
-		for (String name : STEEL_FAMILY) {
-			BufferedImage image = blocks(h, name);
-			double[] luma = new double[image.getWidth() * image.getHeight()];
-			for (int i = 0; i < luma.length; i++)
-				luma[i] = FluidLookTests.luma(image.getRGB(i % image.getWidth(), i / image.getWidth()));
-			Arrays.sort(luma);
-			double mean = Arrays.stream(luma).average().orElse(0);
-			double bright = luma[luma.length - 1 - luma.length / 50];
-			h.assertTrue(bright >= 1.5 * mean, String.format(
-				"%s's brightest 2%% should be at least half again as bright as its mean, as Create's are, not %.2f times",
-				name, bright / mean));
+		for (String name : STYLIZED) {
+			BufferedImage image = texture(name);
+			java.util.Set<Integer> shades = new java.util.HashSet<>();
+			for (int i = 0; i < 256; i++)
+				shades.add(image.getRGB(i % 16, i / 16));
+			h.assertTrue(shades.size() <= 10, String.format(
+				"%s should be drawn in a few clean shades, stylized, not %d", name, shades.size()));
 		}
+		// round: a lone block lit down its left and darker to its right; a wall of two the same across both blocks
+		BufferedImage lone = texture("steel_column_section"), wall = texture("steel_column_section_connected");
+		double lit = mean(lone, 0, 2, 5), dark = mean(lone, 0, 10, 14);
+		h.assertTrue(lit >= 1.2 * dark, String.format(
+			"a lone column block should be lit down its left, 1.2 times as bright as its right, not %.2f", lit / dark));
+		double left = mean(wall, 16, 2, 7), right = mean(wall, 48, 7, 14);
+		h.assertTrue(left >= 1.2 * right && mean(wall, 16, 7, 14) > right && mean(wall, 48, 2, 7) < left,
+			String.format("a wall of two column blocks should be lit down its left and darken across it to its "
+				+ "right, not %.0f to %.0f", left, right));
+		for (String look : new String[] { "", "exposed_" }) {
+			for (String model : new String[] { "vapour_line", "vapour_elbow" }) {
+				String path = "steel_condenser/" + look + model;
+				h.assertTrue(("esoterra_core:block/" + look + "steel_pipes").equals(modelTexture(path, "pipe")),
+					path + " should be drawn with the Steel Pipe's own texture, not " + modelTexture(path, "pipe"));
+			}
+		}
+		for (String name : STEEL_COLUMN)
+			blocks(h, name);
+		for (String name : FURNACE_STEEL)
+			blocks(h, name);
 		for (String look : ALUMINIUM_LOOKS)
 			for (String part : ALUMINIUM_PARTS)
 				blocks(h, look + "aluminium_column_" + part);
 		h.succeed();
+	}
+
+	/** The mean luma of columns x0 to x1 (not including it) of a 16-pixel tile at x, down rows 4 to 11. */
+	private static double mean(BufferedImage image, int x, int x0, int x1) {
+		double sum = 0;
+		for (int y = 20; y < 28; y++)
+			for (int dx = x0; dx < x1; dx++)
+				sum += FluidLookTests.luma(image.getRGB(x + dx, image.getHeight() > 16 ? y : y - 16));
+		return sum / (8 * (x1 - x0));
+	}
+
+	/** The texture a block model in models/block gives a texture variable. */
+	private static String modelTexture(String model, String variable) {
+		try (java.io.Reader reader = java.nio.file.Files.newBufferedReader(
+			SandMoldTests.resource(("models/block/" + model + ".json").split("/")))) {
+			return com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("textures")
+				.get(variable).getAsString();
+		} catch (java.io.IOException e) {
+			throw new IllegalStateException(e);
+		}
 	}
 
 	/** A block texture by its path under textures/block, without .png. */
@@ -137,8 +175,8 @@ public class CasingLookTests {
 	}
 
 	/**
-	 * Whether {@code name} has a rivet at each (x, y) of {@code at}: a head lit brighter than the face's mean by a third,
-	 * casting a shadow two pixels below and right of it that is no more than two thirds as bright as the head.
+	 * Whether {@code name} has a rivet at each (x, y) of {@code at}, as 0.102.0 drew them: a head lit brighter than the
+	 * face's mean by a quarter, over a pixel no more than two thirds as bright as it.
 	 */
 	private static void rivets(GameTestHelper h, String name, int... at) {
 		BufferedImage image = texture(name);
@@ -148,13 +186,13 @@ public class CasingLookTests {
 		for (int i = 0; i < at.length; i += 2) {
 			int x = at[i], y = at[i + 1];
 			double head = FluidLookTests.luma(image.getRGB(x, y));
-			double shadow = FluidLookTests.luma(image.getRGB(x + 2, y + 2));
-			h.assertTrue(head >= 4 * mean / 3, String.format(
+			double under = FluidLookTests.luma(image.getRGB(x, y + 1));
+			h.assertTrue(head >= 1.25 * mean, String.format(
 				"%s should have a rivet's lit head at %d, %d, as 0.102.0 had, not luma %.0f on a face of %.0f", name, x,
 				y, head, mean));
-			h.assertTrue(shadow <= 2 * head / 3, String.format(
-				"%s's rivet at %d, %d should cast a shadow at %d, %d, not luma %.0f under a head of %.0f", name, x, y,
-				x + 2, y + 2, shadow, head));
+			h.assertTrue(under <= 2 * head / 3, String.format(
+				"%s's rivet at %d, %d should have its shadow under it, not luma %.0f under a head of %.0f", name, x, y,
+				under, head));
 		}
 	}
 

@@ -22,11 +22,47 @@
     },
     {
       "when": {
-        "part": "4|8|12|16",
+        "part": "0",
         "facing": "north"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_shell"
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_0"
+      }
+    },
+    {
+      "when": {
+        "part": "4",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_1"
+      }
+    },
+    {
+      "when": {
+        "part": "8",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_2"
+      }
+    },
+    {
+      "when": {
+        "part": "12",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_3"
+      }
+    },
+    {
+      "when": {
+        "part": "16",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_4"
       }
     },
     {
@@ -35,7 +71,7 @@
         "facing": "north"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_shell_head"
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_5"
       }
     },
     {
@@ -44,16 +80,16 @@
         "facing": "north"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_dome"
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_6"
       }
     },
     {
       "when": {
-        "part": "24",
+        "part": "1|2|3|5|6|7|9|10|11|13|14|15|17|18|19|21|22|23|25|26|27",
         "facing": "north"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_smooth_north"
+        "model": "esoterra_core:block/blast_furnace/stove_part"
       }
     },
     {
@@ -80,41 +116,74 @@
     },
     {
       "when": {
-        "part": "4|8|12|16",
+        "part": "2",
         "facing": "east"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_shell",
-        "y": 90
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_0"
       }
     },
     {
       "when": {
-        "part": "20",
+        "part": "6",
         "facing": "east"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_shell_head",
-        "y": 90
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_1"
       }
     },
     {
       "when": {
-        "part": "24",
+        "part": "10",
         "facing": "east"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_dome",
-        "y": 90
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_2"
       }
     },
     {
       "when": {
-        "part": "24",
+        "part": "14",
         "facing": "east"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_smooth_east"
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_3"
+      }
+    },
+    {
+      "when": {
+        "part": "18",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_4"
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_5"
+      }
+    },
+    {
+      "when": {
+        "part": "26",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_6"
+      }
+    },
+    {
+      "when": {
+        "part": "1|3|4|5|7|8|9|11|12|13|15|16|17|19|20|21|23|24|25|27",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_part"
       }
     },
     {
@@ -141,41 +210,74 @@
     },
     {
       "when": {
-        "part": "4|8|12|16",
+        "part": "3",
         "facing": "south"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_shell",
-        "y": 180
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_0"
       }
     },
     {
       "when": {
-        "part": "20",
+        "part": "7",
         "facing": "south"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_shell_head",
-        "y": 180
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_1"
       }
     },
     {
       "when": {
-        "part": "24",
+        "part": "11",
         "facing": "south"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_dome",
-        "y": 180
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_2"
       }
     },
     {
       "when": {
-        "part": "24",
+        "part": "15",
         "facing": "south"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_smooth_south"
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_3"
+      }
+    },
+    {
+      "when": {
+        "part": "19",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_4"
+      }
+    },
+    {
+      "when": {
+        "part": "23",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_5"
+      }
+    },
+    {
+      "when": {
+        "part": "27",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_6"
+      }
+    },
+    {
+      "when": {
+        "part": "1|2|4|5|6|8|9|10|12|13|14|16|17|18|20|21|22|24|25|26",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_part"
       }
     },
     {
@@ -202,46 +304,71 @@
     },
     {
       "when": {
-        "part": "4|8|12|16",
+        "part": "1",
         "facing": "west"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_shell",
-        "y": 270
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_0"
       }
     },
     {
       "when": {
-        "part": "20",
+        "part": "5",
         "facing": "west"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_shell_head",
-        "y": 270
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_1"
       }
     },
     {
       "when": {
-        "part": "24",
+        "part": "9",
         "facing": "west"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_dome",
-        "y": 270
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_2"
       }
     },
     {
       "when": {
-        "part": "24",
+        "part": "13",
         "facing": "west"
       },
       "apply": {
-        "model": "esoterra_core:block/blast_furnace/stove_smooth_west"
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_3"
       }
     },
     {
       "when": {
-        "part": "1|2|3|5|6|7|9|10|11|13|14|15|17|18|19|21|22|23|25|26|27"
+        "part": "17",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_4"
+      }
+    },
+    {
+      "when": {
+        "part": "21",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_5"
+      }
+    },
+    {
+      "when": {
+        "part": "25",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/blast_furnace/stove_smooth_6"
+      }
+    },
+    {
+      "when": {
+        "part": "2|3|4|6|7|8|10|11|12|14|15|16|18|19|20|22|23|24|26|27",
+        "facing": "west"
       },
       "apply": {
         "model": "esoterra_core:block/blast_furnace/stove_part"

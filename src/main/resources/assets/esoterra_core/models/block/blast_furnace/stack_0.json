@@ -1,0 +1,16 @@
+{
+  "loader": "forge:obj",
+  "model": "esoterra_core:models/block/blast_furnace/stack_0.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "shade_quads": false,
+  "emissive_ambient": false,
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "esoterra_core:block/blast_furnace/stone_brick",
+    "stone": "esoterra_core:block/blast_furnace/stack_stone_0",
+    "casing": "esoterra_core:block/blast_furnace/stack_casing_0",
+    "top": "esoterra_core:block/blast_furnace/ring_top"
+  }
+}

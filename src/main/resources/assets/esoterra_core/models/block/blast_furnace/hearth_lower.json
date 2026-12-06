@@ -13,13 +13,7 @@
     "steel": "esoterra_core:block/blast_furnace/steel",
     "sand": "esoterra_core:block/blast_furnace/sand",
     "glow": "esoterra_core:block/blast_furnace/glow",
-    "bosh_side": "esoterra_core:block/blast_furnace/bosh_side",
-    "cap_bosh": "esoterra_core:block/blast_furnace/cap_44",
-    "stack_side": "esoterra_core:block/blast_furnace/stack_side",
-    "stack_corner": "esoterra_core:block/blast_furnace/stack_corner",
-    "ring_top": "esoterra_core:block/blast_furnace/ring_top",
-    "bustle": "esoterra_core:block/blast_furnace/bustle",
-    "bustle_top": "esoterra_core:block/blast_furnace/bustle_top"
+    "peephole": "esoterra_core:block/blast_furnace/peephole"
   },
   "elements": [
     {

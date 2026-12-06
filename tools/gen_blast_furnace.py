@@ -8,33 +8,45 @@ are gen_assets.py's (MOLTEN, ROUGH_METAL, METAL_FORMS), and top gas and hot blas
 metal and chemical.
 
 The furnace's sections are three blocks across, drawn here facing north (the taphole to the north) in pixels from a
-section's lowest north-west corner, to the same numbers as BlastFurnaceSection.java:
-- the hearth, two tall: a stone brick plinth; the steel jacket, eight-sided, riveted plates under a band; the stone
+section's lowest north-west corner, to the same numbers as BlastFurnaceSection.java. Since 0.105.0 (Taran, of Claude's
+directions: "What would it look like with A's shape but with blocks?", "A1 might look good", then "For the blast
+furnace, just build your recommended picks") it has a real furnace's shape in the blocks it is built of: straight at
+its hearth, swelling through its bosh to the belly and tapering up its stack to the top.
+- the hearth, two tall: a stone brick plinth; the steel jacket, eight-sided, riveted plate under a band; the stone
   arch of the taphole on its front with the iron runner out from it; the slag notch's arch and trough on its west;
-- the bosh: a riveted steel shell, the bustle pipe round it and eight tuyeres under the pipe, whose peepholes glow while
-  it burns;
-- a stack ring: stone bricks on its flats facing the sides and steel casing on its corners, narrower than the bosh;
-- the top: a smooth steel cone from the stack ring's edge up to the charging hopper, a Hopper's bowl sitting on it
-  (0.78.0, Taran: "Make it with stone bricks instead of normal bricks and have fewer round shapes on the top. The goal
-  is to make it look good and also believable", for 0.53.6's four round uptakes and four round ducts round a flared
-  hopper); and only where a pipe joins the middle of a side, a square duct out to it (DUCT), where its top gas goes.
-The stove is two across and seven tall, drawn facing north with its burner to the north: a stone brick plinth, a riveted
-steel shell and a smooth cone with the flue on top. The converter is one block: a cradle of Create's industrial iron, drawn
-as the block, and its vessel, a steel pear lined with fire brick, its mouth to the south, which tips
-(BessemerConverterRenderer draws it).
+- the bosh: an eight-sided shell of standing steel pipes, swelling from its foot (on a flange as wide as the jacket) to
+  the belly; the bustle pipe round its middle, out to the section's edge, and eight tuyere stocks down from it, whose
+  peepholes glow while it burns;
+- a stack ring: eight-sided, a step narrower at its top than at its foot, each ring a course narrower than the one under
+  it (BlastFurnaceSectionBlock.COURSE, a model for each course: stack_0 to stack_3); stone bricks on its flats facing
+  the sides, bound in riveted steel casing on its corners, and a band round the top of every other ring;
+- the top: a smooth steel cone from its ring's width up to a flat top round the charging hopper, two courses of plate
+  lapped and riveted up its slant and a band at its foot where its ring has none (top_0 to top_3), a Hopper's bowl
+  sitting on it (0.78.0, Taran: "Make it with stone bricks instead of normal bricks and have fewer round shapes on the
+  top. The goal is to make it look good and also believable"); and only where a pipe joins the middle of a side, a
+  square duct out to it (DUCT), where its top gas goes.
+The stove is two across and seven tall, its burner to the north: a stone brick plinth with the burner on its front, and
+on it a round steel body, sixteen flats round, two riveted bands, a dome and a vent out of the dome's top (0.105.0,
+Taran: "the column and the domed stove are both cylinders in real life", "I also like how the domed stove sits on top of
+the stone bricks"). The converter is one block: a cradle of Create's industrial iron, drawn as the block, and its
+vessel, a steel pear lined with fire brick, its mouth to the south, which tips (BessemerConverterRenderer draws it).
 
 A section's layers are drawn by its middle blocks (a model reaches a block either side of its own): the hearth's lower
-layer by its foot's middle, its upper by the core; its runner and notch reach further out, so its front and west middles
-draw those. The top's ducts are drawn by the blocks they stand in. A stove's layer is drawn by its north-west block.
+layer by its foot's middle, its upper by the core, the bosh, a ring and the top by their middle; the hearth's runner and
+notch reach further out, so its front and west middles draw those. The top's ducts are drawn by the blocks they stand
+in. The bosh, rings and top look the same from every side, so their models are never turned (an OBJ model turned by its
+blockstate loses its baked shading). A stove's plinth is drawn by its north-west block, turned with the stove; each
+layer of its body by the block at that layer's north-west corner in the world, unturned (STOVE_NORTH_WEST).
 
-The cones are smooth: shapes turned about an upright axis, meshes for Forge's OBJ loader written by tools/gen_obj.py
-(shared with the rocket's nose), each block's set in one OBJ file with a material for each texture. The rest are block
-model boxes. Their textures are unrolled a flat at a time (gen_obj's FACET), painted by how far up the profile a texel
-is.
+The smooth parts are shapes turned about an upright axis, meshes for Forge's OBJ loader written by tools/gen_obj.py
+(shared with the rocket's nose), each block's set in one OBJ file with a material for each texture, their shading baked
+in. The rest are block model boxes. The furnace's textures are unrolled a flat at a time (gen_obj's FACET), painted by
+how far up the profile a texel is; the stove's body goes once round it (WRAP), cut a block at a time.
 
 Textures are painted as Create paints its own (gen_rocket_looks): a few shades each, picked by hand. Stone bricks in
-vanilla's own shades for the plinths, arches and stack rings, the darker blue-grey steel of the arc furnace's vessel for
-the jacket, bands and shells, sand in the runner, and Create's own industrial iron; the top's hopper is vanilla's.
+vanilla's own shades for the plinths, arches and stack rings; the furnace's steel in the Steel Casing's palette, in the
+steel column's clean patches (plate); the bosh's and bustle's pipes in the Steel Pipe's shades; sand in the runner, and
+Create's own industrial iron; the top's hopper is vanilla's.
 """
 import math
 import os
@@ -58,9 +70,9 @@ FIRE_BRICK = [(146, 116, 88), (163, 131, 100), (178, 146, 112), (192, 160, 124),
 # Since 0.70.0 (Taran: "have the blast furnace look more like the blocks it's made of" and "Make sure the blast furnace
 # texture has good shading and details") each part is drawn in the colours and patterns of the blocks it forms from:
 # Stone Bricks since 0.78.0 (vanilla's Bricks before it), in vanilla's own seven shades; the mod's Steel Casing, its
-# flats the furnace's steel (shell_face, in the casing's palette and mill scale) and its other parts in its palette's
-# shades (CASING); and the mod's Steel Pipe (the top's hopper is vanilla's own). Each palette is the block's own,
-# darkest first
+# flats the furnace's steel (plate(): the casing's palette in the steel column's clean patches since 0.105.0) and its
+# other parts in its palette's shades (CASING); and the mod's Steel Pipe (the top's hopper is vanilla's own). Each
+# palette is the block's own, darkest first
 STONE = [(90, 89, 90), (99, 99, 99), (106, 109, 106), (120, 118, 120), (127, 127, 127), (139, 137, 139),
          (156, 153, 156)]
 CASING = None  # the Steel Casing's ten shades, set by run() from its palette (casing_shades)
@@ -92,8 +104,18 @@ INDUSTRIAL_IRON = 'create:block/industrial_iron_block'
 FOOT, CORE, FRONT, WEST = 4, 13, 10, 12
 FRAMES = {FOOT: (16, 0, 16), CORE: (16, 16, 16), FRONT: (16, 16, 0), WEST: (0, 16, 16)}
 
-# widths across the flats of the sections' eight-sided bodies (BlastFurnaceSection's insets: 48 less twice each)
-JACKET, BOSH, RING = 40, 44, 38
+# The furnace's shape (0.105.0, Taran's pick of Claude's "A1": a real furnace's shape in the blocks it is built of),
+# BlastFurnaceSection's numbers: widths across the flats of its eight-sided body. The hearth's jacket is straight; the
+# bosh swells from its foot up to the belly, its widest; and the stack narrows from the belly up, each ring STEP
+# narrower at its top than at its foot (BlastFurnaceSectionBlock.COURSE says how far up it a ring is), so the top's
+# cone starts from the last ring's width, however many rings there are.
+JACKET, BOSH_FOOT, BELLY, STEP = 40, 36, 44, 3
+MAX_RINGS = 4  # BlastFurnaceSection.MAX_RINGS
+
+
+def ring_width(course):
+    """A stack ring's width at its foot, `course` rings up the stack (at its top, the next ring's)."""
+    return BELLY - STEP * course
 # the taphole's arch and opening, the runner and its lip; the slag notch's arch, opening and trough (BlastFurnaceSection)
 ARCH = ((17, 8, 1), (31, 28, 4))
 TAPHOLE = (21, 27, 19, 25)
@@ -101,14 +123,22 @@ RUNNER = ((20, 16, -7), (28, 18, 4))
 NOTCH_ARCH = ((1, 8, 17), (4, 26, 31))
 NOTCH_OPENING = (21, 27, 19, 23)
 TROUGH = ((-6, 17, 22), (4, 19, 26))
-# the bustle pipe round the bosh, the tuyeres under it and how far out of the bosh's flats they stand (the side ones
-# stop short of the section's edge, so their peepholes stand proud of them where a model can reach)
-BUSTLE = (6, 13)
-TUYERE_WIDE, TUYERE_OUT, TUYERE_DIAGONAL_OUT = 2, 1.8, 4
-# the top's cone (gen_obj), its (y, r) from the top section's foot up, r the distance of its flats from its axis: from
-# the stack ring's edge up at 45 degrees to a flat top, where the hopper sits (BlastFurnaceSection's rough shape
-# follows it)
-TOP_CONE = [(0, RING / 2), (10, 9), (10, 0)]
+# the bustle pipe round the bosh (BlastFurnaceSection.BUSTLE_Y0, BUSTLE_Y1): a Steel Pipe's eight pixels, from and to
+# up the bosh, bent round it in eight runs, its middle BUSTLE_MIDDLE from the furnace's axis, so its outside is the
+# section's edge, as far out as a model reaches; and the tuyeres, a stock down from its middle on each flat, in to the
+# bosh, the peephole on each glowing while it burns (BlastFurnaceSection.TUYERES are just out from them)
+BUSTLE = (4, 12)
+BUSTLE_MIDDLE = 20
+TUYERE_WIDE, TUYERE_FOOT, TUYERE_FROM = 2, 0.5, 19.5
+# the top's cone (gen_obj): from the last ring's edge up to a flat top CONE_TOP_R from its axis, CONE_TOP_Y up, where the
+# hopper sits (BlastFurnaceSection.CONE_TOP_R, CONE_TOP_Y)
+CONE_TOP_R, CONE_TOP_Y = 9, 10
+
+
+def top_cone_profile(course):
+    """The top's cone, its (y, r) from the top section's foot up, r the distance of its flats from its axis, on the
+    ring of course `course`."""
+    return [(0, ring_width(course + 1) / 2), (CONE_TOP_Y, CONE_TOP_R), (CONE_TOP_Y, 0)]
 # the hopper on it: the bowl of a Hopper, as the block draws its own (from, to in pixels, as vanilla's model has it),
 # in the middle block's top six pixels; its funnel and spout would be inside the cone, so they are left out
 HOPPER_BOWL = (((16, 10, 16), (32, 11, 32)), ((16, 11, 16), (18, 16, 32)), ((30, 11, 16), (32, 16, 32)),
@@ -119,12 +149,15 @@ HOPPER_BOWL = (((16, 10, 16), (32, 11, 32)), ((16, 11, 16), (18, 16, 32)), ((30,
 DUCT = ((4, 4, 0), (12, 12, 17))
 DUCT_FLANGE = ((3, 3, 0), (13, 13, 1))
 
-# the stove (HotBlastStove): the width of its shell, and its burner on the plinth's front
-STOVE_SHELL = 28
-# its smooth top, from the stove's foot: a riveted band round the shell's top, the cone from it at 45 degrees, the
-# flue and the lip round its mouth (HotBlastStove.FLUE)
-STOVE_CONE = [(99, 14), (99, 14.75), (101, 14.75), (101, 14), (111, 4), (111, 2.5), (113.5, 2.5), (113.5, 3.25),
-              (114.5, 3.25), (114.5, 0)]
+# the stove (HotBlastStove), domed since 0.105.0 (Taran: "The domed stove looks better", "the column and the domed stove
+# are both cylinders in real life", "I also like how the domed stove sits on top of the stone bricks"): a round steel
+# body, sixteen flats round, STOVE_R from its axis, on a plinth of stone bricks STOVE_PLINTH tall; a riveted band round
+# it at each of STOVE_BANDS, standing STOVE_BAND_OUT proud; a dome on it, STOVE_DOME tall, and a vent out of the dome's
+# top, its lip round its mouth (HotBlastStove.FLUE); and the burner on the plinth's front
+STOVE_R, STOVE_SIDES, STOVE_PLINTH = 14, 16, 8
+STOVE_BANDS, STOVE_BAND_OUT = ((52, 54), (99, 101)), 0.75
+STOVE_DOME, STOVE_VENT, STOVE_VENT_TOP = 11, 2.5, 114.5
+STOVE_LAYERS = 7
 BURNER = ((11, 2, -3), (21, 10, 0))
 PEEPHOLE = ((15, 5), (17, 7))
 
@@ -209,30 +242,13 @@ def stone_at(x, y, dark=0, seed=0):
     return shade(STONE, v + (1 if k == 0 else -1 if k == 1 else 0) - dark)
 
 
-# How the furnace's steel is drawn: its jacket, its stack rings' corners and its stoves' shells, each flat as plate in
-# the Steel Casing's palette, mottled with the casing's mill scale, with a joint where each block of casing it formed
-# from meets the next, lit as the casing's frame is and fastened with its heads. Three looks (0.104.0: Taran wanted the
-# column and furnace in the bolted casing's family, and on seeing 0.103.0's casing faces stretched up each flat, "New
-# furnace look, done better"); FURNACE_LOOK in the environment draws another, to compare.
-FURNACE_LOOKS = {
-    'riveted': 'Riveted courses',  # lap seams, each lit along the plate above's edge over its shadow, a row of rivets
-    'banded': 'Steel bands',       # smooth plate under raised hoops, each clamped by one hex bolt on every flat
-    'flanged': 'Bolted flanges',   # a flange ring at every joint, a bolt every four pixels along it, as the column's
-}
-FURNACE_LOOK = os.environ.get('FURNACE_LOOK', 'riveted')
+# How the hearth's jacket is drawn: each flat as the furnace's plate (plate()), in riveted courses where each block of
+# casing it formed from meets the next, the plate above lapping over the one below (0.104.0's pick of three looks, for
+# Taran's "New furnace look, done better"; since 0.105.0 the rest of the furnace's steel is drawn as Claude's "A1" drew
+# it: stack_side, top_cone, bosh_side, bustle, stove_body).
 
-# a rivet's and a small bolt's head, two pixels across, domed and lit on its upper left: the riveted casing's and the
-# steel column's rivet, and the casing's bolt in small
+# a rivet's head, two pixels across, domed and lit on its upper left: the riveted casing's
 RIVET = ((1.05, 0.72), (0.6, 0.36))
-SMALL_BOLT = ((1.35, 0.85), (0.75, 0.3))
-MILL = []
-
-
-def mill(x, y):
-    """The Steel Casing's mill scale (its bolted plate's own noise), about 0 to 1, tiling every 16 pixels."""
-    if not MILL:
-        MILL.extend(C.periodic_noise(random.Random(4401), ((8, 0.55), (4, 0.3), (2, 0.15))))
-    return MILL[y % 16][x % 16]
 
 
 def steel_tone(t):
@@ -251,20 +267,20 @@ def heads_across(w, n=2, every=4):
 SHELLS = {}
 
 
-def shell_face(w, h, joints, look=None):
+def shell_face(w, h, joints):
     """
-    A flat of the furnace's steel w by h pixels, its rows top down, with a joint at each row in `joints` (where one
-    block of casing met the next as it was built), drawn in `look` (FURNACE_LOOK unless given).
+    A flat of the hearth's jacket w by h pixels, its rows top down, with a riveted lap at each row in `joints` (where
+    one block of casing met the next as it was built): the plate above's edge lit, its shadow under it, a row of rivets
+    through both.
     """
-    look = look or FURNACE_LOOK
-    key = (look, w, h, joints)
+    key = (w, h, joints)
     if key in SHELLS:
         return SHELLS[key]
     img = Image.new('RGBA', (w, h))
     px = img.load()
     for y in range(h):
         for x in range(w):
-            px[x, y] = steel_tone(0.4 + 0.22 * (mill(x, y) - 0.5)) + (255,)
+            px[x, y] = plate(x, y) + (255,)
 
     def put(x, y, t):
         if 0 <= x < w and 0 <= y < h:
@@ -284,34 +300,12 @@ def shell_face(w, h, joints, look=None):
             dark(x0 + i, y0 + n, cast)
 
     for j in joints:
-        if look == 'riveted':
-            # the plate above laps over this one: its edge lit, its shadow under it, a row of rivets through both
-            for x in range(w):
-                put(x, j, 1.15)
-                put(x, j + 1, -0.05)
-                dark(x, j + 2, 0.84)
-            for x0 in heads_across(w):
-                head(x0, j + 3, RIVET, 0.76)
-        elif look == 'banded':
-            # a hoop standing proud: lit along its top, its face, its underside in shadow and the shadow it casts
-            for x in range(w):
-                put(x, j, 1.3)
-                put(x, j + 1, 0.92)
-                put(x, j + 2, 0.74)
-                put(x, j + 3, 0.0)
-                dark(x, j + 4, 0.72)
-            head((w - 3) // 2, j, C.BOLT, 0.62)
-        else:
-            # a flange ring, as the column's: lit along its top, its face, its underside, its shadow; a bolt every four
-            # pixels along it
-            for x in range(w):
-                put(x, j, 1.3)
-                put(x, j + 1, 0.86)
-                put(x, j + 2, 0.72)
-                put(x, j + 3, 0.05)
-                dark(x, j + 4, 0.75)
-            for x0 in heads_across(w):
-                head(x0, j + 1, SMALL_BOLT, 0.7)
+        for x in range(w):
+            put(x, j, 1.15)
+            put(x, j + 1, -0.05)
+            dark(x, j + 2, 0.84)
+        for x0 in heads_across(w):
+            head(x0, j + 3, RIVET, 0.76)
     C.off_black(img)
     SHELLS[key] = img
     return img
@@ -340,60 +334,316 @@ def stone_brick():
     return painted(16, 16, lambda x, y: stone_at(x, y, seed=3))
 
 
-def stack_side():
-    """A stack ring's flats facing the sides: Stone Bricks, as the blocks built into it there, a shade darker at each
-    flat's edges so the ring reads round."""
-    return painted(32, 32, lambda x, y: stone_at(x, y % 16, 1 if flat_edge(x, RING) < 1.5 else 0, seed=x // 16))
+def patch_grid(seed, size=16, dark=0.27, light=0.73):
+    """
+    The steel column's clean patches (gen_column.patches, 0.105.0, Taran: "make the old texture more stylized instead of
+    realistic"), on a square `size` across: smooth noise that tiles, cut into three levels (-1, 0, 1) and cleaned of
+    lone pixels (a pixel unlike all four of its neighbours takes the commonest of theirs, twice over).
+    """
+    n = C.periodic_noise(random.Random(seed), ((8, 0.6), (4, 0.4)), size)
+    g = [[(-1 if n[y][x] < dark else 1 if n[y][x] > light else 0) for x in range(size)] for y in range(size)]
+    for _ in range(2):
+        out = [row[:] for row in g]
+        for y in range(size):
+            for x in range(size):
+                near = [g[(y + dy) % size][(x + dx) % size] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+                if g[y][x] not in near:
+                    out[y][x] = max(set(near), key=near.count)
+        g = out
+    return g
 
 
-def stack_corner():
-    """A stack ring's flats on its corners: the furnace's steel, as the casing built into it there, a joint at each
-    ring's top."""
-    return painted(32, 32, lambda x, y: shell_at(x - 8, y % 16, 16, 16, (0,), RING))
+PATCHES = []
+# the furnace's and stove's plate: a tone of the Steel Casing's palette, and how far a patch lies off it (since 0.105.0
+# lighter than 0.104.0's 0.4, which read near black on the smooth parts' darker sides)
+PLATE_TONE, PATCH_STEP = 0.55, 0.09
+
+
+def plate(x, y):
+    """
+    A pixel of the furnace's steel: plate in the Steel Casing's palette with a few clean patches a little lighter or
+    darker, drawn as the steel column is since 0.105.0, so the plant's steel is one family.
+    """
+    if not PATCHES:
+        PATCHES.extend(patch_grid(4401))
+    return steel_tone(PLATE_TONE + PATCH_STEP * PATCHES[y % 16][x % 16])
+
+
+def rivet_at(x, row, middle, half):
+    """
+    How a texel of a flat `half` either side of its middle (texture column `middle`) is lit if a rivet is there, or
+    None: a column of rivets two pixels in from each edge, every four pixels, each drawn as the steel column's are (its
+    head lit, a half-lit pixel right of it, its shadow under it).
+    """
+    if row % 4 not in (1, 2):
+        return None
+    for head in (math.floor(middle - half) + 2, math.ceil(middle + half) - 4):
+        if row % 4 == 1 and x == head:
+            return 1.3
+        if row % 4 == 1 and x == head + 1:
+            return 0.8
+        if row % 4 == 2 and x == head:
+            return 0.1
+    return None
+
+
+# a band round the furnace, its rows from its top: lit along its edge, its face, riveted every four pixels, and its
+# underside in shadow; the plate under it in its shadow too (0.105.0: the stack's bands, as Claude's "A1" drew them,
+# at every other ring, so the stack doesn't read as a pile of barrels)
+BAND = (1.2, 0.72, 0.05)
+
+
+def band_at(row, x):
+    """A pixel of a band, `row` rows down from its top (0 to 2)."""
+    t = BAND[row]
+    if row == 1 and (x - 1) % 4 == 0:
+        t = 1.35
+    elif row == 2 and (x - 2) % 4 == 0:
+        t = -0.05
+    return steel_tone(t)
+
+
+STRIP = []
+
+
+def pipe_strip(across, along):
+    """
+    A pixel of the Steel Pipe's own side, as the block draws its pipe (Create's sheet, steel_pipes.png, its plain strip:
+    eight pixels across the pipe, sixteen along it), so the bosh's pipes and the bustle pipe are the pipes they form from.
+    """
+    if not STRIP:
+        img = Image.open(G.asset('textures', 'block', 'steel_pipes.png')).convert('RGB')
+        STRIP.extend([[img.getpixel((a, b)) for b in range(16)] for a in range(8)])
+    return STRIP[min(7, max(0, across))][along % 16]
+
+
+SIZE = (32, 32)
+
+
+# the flange round the bosh's foot, standing on the hearth's top as wide as its jacket: its pipes' foot ring
+BOSH_FLANGE = 1
+
+
+def bosh_shape():
+    """The bosh: the flange round its foot, and the bosh swelling from it up to the belly."""
+    return O.Revolved([(0, JACKET / 2), (BOSH_FLANGE, JACKET / 2), (BOSH_FLANGE, BOSH_FOOT / 2), (16, BELLY / 2)])
+
+
+def bustle_shape():
+    """The bustle pipe, bent round the bosh in eight runs: its underside, outside and top (its inside is in the
+    bosh)."""
+    lo, hi = BUSTLE
+    inner, outer = BUSTLE_MIDDLE - 4, BUSTLE_MIDDLE + 4
+    return O.Revolved([(lo, inner), (lo, outer), (hi, outer), (hi, inner)])
+
+
+def ring_profile(course):
+    """A stack ring, narrowing up it, `course` rings up the stack."""
+    return [(0, ring_width(course) / 2), (16, ring_width(course + 1) / 2)]
+
+
+def cap_shape(r, y=16):
+    """The flat top of a smooth part r from its axis, where nothing stands on it yet."""
+    return O.Revolved([(y, r), (y, 0)])
 
 
 def bosh_side():
     """
-    The bosh's flats: Steel Pipes, as the ring it forms from, standing side by side, each shaded round as the block's
-    pipe is, with a flange at its top and foot, lit along its top and shadowed under it.
+    The bosh's flats: Steel Pipes, as the ring it forms from, standing side by side round it, each the Steel Pipe's own
+    side, with a flange round their tops under the stack, lit along its top and shadowed under it; in the bustle pipe's
+    shadow just under it.
     """
-    def at(x, y):
-        y %= 16
-        v = PIPE_ROUND[(x - 8) % 8]
-        if y == 0 or y == 14:
-            return shade(PIPE, v + 1)
-        if y == 1 or y == 15:
-            return shade(PIPE, v - 2)
-        return shade(PIPE, v - (1 if flat_edge(x, BOSH) < 1 else 0))
-    return painted(32, 32, at)
+    shape = bosh_shape()
+    rise = shape.length - shape.slant[2]
+
+    def paint(i, j, along, inset, x):
+        if i < 2:
+            # the flange round its foot: its face, and its top lit where it shows round the pipes
+            return C.dim(pipe_strip(3, x), 0.8 if i == 0 else 1.15)
+        y = BOSH_FLANGE + along * (16 - BOSH_FLANGE) / rise
+        row = 15 - min(15, int(y))
+        c = pipe_strip((x - 8) % 8, row)
+        k = 1.15 if row == 0 else 0.7 if row == 1 else 0.7 if BUSTLE[0] - 1 <= y < BUSTLE[0] else 1.0
+        return C.dim(c, k)
+    return facet(shape, SIZE, paint)
+
+
+def bosh_top():
+    """The bosh's top, where nothing stands on it yet: its pipes' flanges, lit at its edge."""
+    def paint(i, j, along, inset, x):
+        return pipe_strip(3 if along < 1 else 6, x) if along < 3 else shade(BURDEN, 1)
+    return facet(cap_shape(BELLY / 2), SIZE, paint)
 
 
 def bustle():
     """
-    The bustle pipe round the bosh, seen from its side: a Steel Pipe laid along it, its rows shaded round over the pipe's
-    height (BUSTLE: texture rows 3 to 9), lit along its top, and a flange where each block's pipe meets the next.
+    The bustle pipe, in the Steel Pipe's own colours, shaded as the round pipe it is: lit along its upper outside, where
+    its top turns down, and darkening down its outside to its underside; a flange where each of its eight runs meets the
+    next, lit along its edge.
     """
-    rows = {3: 3, 4: 5, 5: 6, 6: 6, 7: 5, 8: 4, 9: 2}
+    lit = sorted((pipe_strip(a, 4) for a in range(8)), key=sum)  # its eight shades, darkest first
+    outside = (7, 6, 6, 5, 4, 3, 2, 1)  # top down
 
-    def at(x, y):
-        v = rows.get(y, 4)
-        if x == 0:
-            return shade(PIPE, v + 1)
-        if x == 15:
-            return shade(PIPE, v - 2)
-        return shade(PIPE, v)
-    return painted(16, 16, at)
+    def paint(i, j, along, inset, x):
+        k = min(7, int(along))
+        if i == 0:
+            c = lit[1]
+        elif i == 1:
+            c = lit[outside[7 - k]]
+        else:
+            c = lit[(7, 7, 6, 6, 5, 4, 3, 3)[k]]
+        if inset < 1:
+            return lit[7]
+        return C.dim(c, 0.72) if inset < 2 else c
+    return facet(bustle_shape(), SIZE, paint)
 
 
-def bustle_top():
-    """The bustle pipe from above: the top of a pipe, lit, a flange across it where each block's pipe meets the next."""
-    def at(x, y):
-        if x == 0 or y == 0:
+def stack_side(course, stone):
+    """
+    A stack ring's flats, `course` rings up: on those facing the sides Stone Bricks (stone), as the blocks built into it
+    there; on its corners the furnace's steel, as the casing built into it there, its plate running on from ring to
+    ring, riveted down both edges where it binds the stone. Every other ring has a band round its top, binding the
+    whole.
+    """
+    shape = O.Revolved(ring_profile(course))
+    banded = course % 2 == 1
+
+    def paint(i, j, along, inset, x):
+        row = 15 - min(15, int(along * 16 / shape.length))
+        if banded and row < len(BAND):
+            return band_at(row, x)
+        if stone:
+            c = stone_at(x, row, seed=x // 16 + 3 * course)
+        else:
+            t = rivet_at(x, row, SIZE[0] / 2, shape.half_width(along))
+            c = plate(x, row) if t is None else steel_tone(t)
+        return C.dim(c, 0.8) if banded and row == len(BAND) else c
+    return facet(shape, SIZE, paint)
+
+
+def ring_top():
+    """A stack ring's top, where nothing stands on it yet: the casing's frame round its edge, the stone inside it, and
+    what is charged in it in the middle; the same for every ring, painted in from its edge."""
+    def paint(i, j, along, inset, x):
+        if along < 1:
+            return steel_tone(1.1)
+        if along < 2:
+            return steel_tone(0.55)
+        if along < 5:
+            return stone_at(x, j, 1 if along < 3 else 0, seed=5)
+        return shade(BURDEN, 1 + (1 if (x * 5 + j * 3) % 7 == 0 else 0))
+    return facet(cap_shape(BELLY / 2), SIZE, paint)
+
+
+def top_cone(course):
+    """
+    The top's cone on the ring of course `course`: the furnace's steel, in two courses of plate up its slant, the upper
+    lapping over the lower, riveted along its edge; lit along its top edge; its flat top round the hopper's foot, lit;
+    and where the ring under it has no band round its top, a band round its foot instead, so one binds the stack's top
+    whatever ring it ends on.
+    """
+    shape = O.Revolved(top_cone_profile(course))
+    slant = shape.slant[1]
+    lap = int(slant / 2)
+
+    def paint(i, j, along, inset, x):
+        if i == 1:
+            return steel_tone(0.95)
+        if along > slant - 1:
+            return steel_tone(1.15)
+        if course % 2 == 0 and along < len(BAND):
+            return band_at(len(BAND) - 1 - int(along), x)
+        if int(along) == lap:
+            return steel_tone(1.3 if (x - 1) % 4 == 0 else 1.0)
+        if int(along) == lap - 1:
+            return steel_tone(0.15)
+        return plate(x, j)
+    return facet(shape, SIZE, paint)
+
+
+def stove_profile():
+    """
+    The stove's round body from its plinth up, its (y, r) and what each segment of it is, for painting: plain plate,
+    with a pair at each block's foot so each layer's block can draw its own part (gen_obj's above and below); each band,
+    a step out, its face and a step back; the dome, a quarter ellipse up to the vent; and the vent, its lip and its
+    mouth.
+    """
+    profile, kinds = [(STOVE_PLINTH, STOVE_R)], []
+
+    def to(y, r, kind):
+        profile.append((y, r))
+        kinds.append(kind)
+    stops = [(y, None) for y in range(16, 16 * (STOVE_LAYERS - 1) + 1, 16)] + [(b0, b1) for b0, b1 in STOVE_BANDS]
+    for y, band_top in sorted(stops):
+        to(y, STOVE_R, 'plate')
+        if band_top is not None:
+            to(y, STOVE_R + STOVE_BAND_OUT, 'band_under')
+            to(band_top, STOVE_R + STOVE_BAND_OUT, 'band')
+            to(band_top, STOVE_R, 'band_over')
+    foot = profile[-1][0]
+    reach = math.acos(STOVE_VENT / STOVE_R)
+    for k in range(1, 9):
+        t = reach * k / 8
+        to(foot + STOVE_DOME * math.sin(t), STOVE_R * math.cos(t), 'dome')
+    to(STOVE_VENT_TOP - 1, STOVE_VENT, 'vent')
+    to(STOVE_VENT_TOP - 1, STOVE_VENT + 0.75, 'lip_under')
+    to(STOVE_VENT_TOP, STOVE_VENT + 0.75, 'lip')
+    to(STOVE_VENT_TOP, 0, 'mouth')
+    return profile, kinds
+
+
+# the stove's texture goes once round its body (gen_obj's WRAP), six texels a flat, and once up it
+STOVE_BODY_SIZE = (6 * STOVE_SIDES, 128)
+STOVE_PATCHES = []
+
+
+def stove_shape():
+    return O.Revolved(stove_profile()[0], STOVE_SIDES, mode=O.WRAP)
+
+
+def stove_body():
+    """
+    The stove's body, its texture once round it and once up it: the furnace's steel, plain plate in clean patches, as
+    Claude drew the domed stove; each band lit along its top and riveted round its face, casting its shadow on the plate
+    under it; the dome a little lighter; the vent steel pipe, lit round its lip, dark down its mouth.
+    """
+    shape = stove_shape()
+    kinds = stove_profile()[1]
+    w, h = STOVE_BODY_SIZE
+    if not STOVE_PATCHES:
+        STOVE_PATCHES.extend(patch_grid(4407, w))
+    under = {b0 - 1 for b0, _ in STOVE_BANDS}
+
+    def at(x, row):
+        s = min(max(h - row - 0.5, 0.01), shape.length - 0.01)
+        i = max(k for k in range(len(shape.profile) - 1) if shape.slant[k] <= s)
+        along = s - shape.slant[i]
+        kind = kinds[i]
+        patch = max(0, STOVE_PATCHES[row % w][x % w]) * 0.6
+        if kind == 'plate':
+            c = steel_tone(PLATE_TONE + PATCH_STEP * patch)
+            return C.dim(c, 0.8) if int(shape.y_at(s)) in under else c
+        if kind == 'band_under':
+            return steel_tone(0.3)
+        if kind == 'band':
+            return band_at(0 if along >= 1 else 1, x)
+        if kind == 'band_over':
+            return steel_tone(1.0)
+        if kind == 'dome':
+            return steel_tone(PLATE_TONE + 0.05 + PATCH_STEP * patch)
+        if kind == 'vent':
+            return shade(PIPE, 4)
+        if kind == 'lip_under':
+            return shade(PIPE, 2)
+        if kind == 'lip':
             return shade(PIPE, 6)
-        if x == 15 or y == 15:
-            return shade(PIPE, 3)
-        return shade(PIPE, 5)
-    return painted(16, 16, at)
+        return mouth(STOVE_VENT + 0.75 - along, STOVE_VENT, throat=0)
+    return painted(w, h, at)
+
+
+def peephole():
+    """A peephole's glass while nothing burns behind it: dark, a glint at its corner."""
+    return painted(16, 16, lambda x, y: shade(PIPE, 3 if (x, y) == (7, 7) else 0))
 
 
 def hearth_side():
@@ -402,40 +652,6 @@ def hearth_side():
     down to the plinth): the furnace's steel, a joint under its band and another where its two blocks meet (row 16).
     """
     return painted(32, 32, lambda x, y: shell_at(x - 8, y, 16, 24, (0, 16), JACKET))
-
-
-# a stove's shell from its plinth to the band round its top, in pixels: ten on the plinth's block, a block for each of
-# the five layers of casing it forms from, and four under the band in the block above
-STOVE_FOOT, STOVE_LAYERS, STOVE_HEAD = 10, 5, 4
-STOVE_HEIGHT = STOVE_FOOT + 16 * STOVE_LAYERS + STOVE_HEAD
-
-
-# where a stove's shell has its joints, down from the band round its top: where each layer of casing meets the next,
-# and the lowest where the first meets the shell's foot on the plinth's block
-STOVE_JOINTS = tuple(STOVE_HEAD + 16 * k for k in range(STOVE_LAYERS + 1))
-
-
-def stove_at(x, y):
-    """A pixel of a stove's shell on a flat, y down from the band round its top: the furnace's steel, a joint wherever
-    one layer of the casing it formed from met the next."""
-    return shell_at(x - 10, y, 12, STOVE_HEIGHT, STOVE_JOINTS, STOVE_SHELL)
-
-
-def stove_shell():
-    """The shell's middle courses, the four lower layers of casing (row 0 at a block's top)."""
-    return painted(32, 32, lambda x, y: stove_at(x, STOVE_HEAD + 16 + y % 16))
-
-
-def stove_shell_head():
-    """The shell's top: rows 0 to 15 the top layer of casing, bolted under the frame round the shell's top, and rows 28
-    to 31 that frame, the four pixels under the band in the block above (stove_dome)."""
-    return painted(32, 32, lambda x, y: stove_at(x, y - 28 if y >= 28 else STOVE_HEAD + y % 16))
-
-
-def stove_shell_foot():
-    """The shell's foot, the ten pixels of it on the plinth's block (rows 0 to 9): bolted over the frame round its
-    foot."""
-    return painted(32, 32, lambda x, y: stove_at(x, STOVE_HEIGHT - STOVE_FOOT + min(y, STOVE_FOOT - 1)))
 
 
 def steel():
@@ -503,20 +719,6 @@ def cap(w, colour_at=None, size=None, pal=STEEL):
     return img
 
 
-def ring_top():
-    """A stack ring's top with nothing on it: the casing's frame round its edge, the stone inside it, and what is charged
-    in it in the middle."""
-    def at(x, y, depth, lit):
-        if depth < 1:
-            return shade(CASING, 9 if lit > 0 else 5)
-        if depth < 2:
-            return shade(CASING, 6)
-        if depth < 5:
-            return stone_at(x, y, 1 if depth < 3 else 0, seed=5)
-        return shade(BURDEN, 1 + (1 if (x * 5 + y * 3) % 7 == 0 else 0))
-    return cap(RING, at)
-
-
 def facet(shape, size, paint):
     """
     A texture for a smooth shape (gen_obj's FACET: one flat's drawing, which every flat shows), painted by where on the
@@ -534,89 +736,9 @@ def facet(shape, size, paint):
     return painted(w, h, at)
 
 
-def plates(j, rows, inset, courses, x=0):
-    """Row j of a cone's steel, `rows` up its slant in `courses` courses of the furnace's steel (FURNACE_LOOK): mill
-    scale, and where one course meets the next its joint drawn as the shell's are, round the cone; each flat a shade
-    darker along its edges, where it meets the next."""
-    c = min(j, rows - 1) * courses // rows
-    first, last = c * rows // courses, (c + 1) * rows // courses - 1
-    t = 0.4 + 0.22 * (mill(x, j) - 0.5)
-    rivet = (x - 1) % 4 == 0
-    if FURNACE_LOOK == 'riveted':
-        # j counts up the slant: the course above laps down over this one's top
-        t = {last: -0.05, last - 1: 0.86 if rivet else t}.get(j, t)
-        if c and j == first:
-            t = 1.15
-    elif FURNACE_LOOK == 'banded':
-        if c and j == first + 1:
-            t = 1.3
-        elif c and j == first:
-            t = 0.0
-    else:
-        if c and j == first + 1:
-            t = 1.3
-        elif c and j == first:
-            t = 0.72 if not rivet else 1.25
-        elif j == last and c < courses - 1:
-            t = 0.05
-    k = 0.88 if inset < 1 else 1.0
-    return C.dim(steel_tone(t), k)
-
-
 def mouth(radius, rim, pal=PIPE, lit=6, throat=1):
     """An open mouth seen from above, `radius` from its middle: its lip lit out past `rim`, its throat dark inside."""
     return shade(pal, lit if radius > rim else throat)
-
-
-TOP_CONE_SIZE, STOVE_CONE_SIZE = (32, 32), (16, 32)
-
-
-def top_cone():
-    """
-    The top's cone, Steel Casing as the blocks round its edge: two courses of plate up its slant, each lit along its top
-    edge as the casing's frame is; and its flat top round the hopper's foot, lit.
-    """
-    shape = O.Revolved(TOP_CONE)
-    cone_rows = round(shape.slant[1])
-
-    def paint(i, j, along, inset, x):
-        if i == 0:
-            return plates(j, cone_rows, inset, 2, x)
-        return shade(CASING, 8)
-    return facet(shape, TOP_CONE_SIZE, paint)
-
-
-def stove_cone():
-    """A stove's top: a band round the shell's top, a Steel Casing frame lit along its upper edge, bolted, and the ledge
-    over it; two courses of casing plate up the cone; the step to the flue, lit; and the flue, a Steel Pipe, its lip
-    and its dark mouth."""
-    shape = O.Revolved(STOVE_CONE)
-    cone_rows = round(shape.slant[4] - shape.slant[3])
-
-    def paint(i, j, along, inset, x):
-        if i == 0:
-            return shade(CASING, 2)
-        if i == 1:
-            # the band round the shell's top, fastened as the shell's joints are: rivets or small bolts every four
-            # pixels, or the hoops' one hex bolt a flat (every eight)
-            if j >= 1:
-                return shade(CASING, 9)
-            every = 8 if FURNACE_LOOK == 'banded' else 4
-            return shade(CASING, 1 if (x - 1) % every == 0 else 6)
-        if i == 2:
-            return shade(CASING, 8)
-        if i == 3:
-            return plates(j, cone_rows, inset, 2, x)
-        if i == 4:
-            return shade(CASING, 7)
-        if i == 5:
-            return shade(PIPE, 3 if j == 0 else 4)
-        if i == 6:
-            return shade(PIPE, 1)
-        if i == 7:
-            return shade(PIPE, 6)
-        return mouth(STOVE_CONE[-2][1] - along, 2.5, throat=0)
-    return facet(shape, STOVE_CONE_SIZE, paint)
 
 
 def converter_shell():
@@ -658,15 +780,17 @@ def mouth_floor():
 
 def textures():
     save(stone_brick(), 'stone_brick')
-    save(stack_side(), 'stack_side')
-    save(stack_corner(), 'stack_corner')
+    for course in range(MAX_RINGS):
+        save(stack_side(course, True), f'stack_stone_{course}')
+        save(stack_side(course, False), f'stack_casing_{course}')
+        save(top_cone(course), f'top_cone_{course}')
+    save(ring_top(), 'ring_top')
     save(bosh_side(), 'bosh_side')
+    save(bosh_top(), 'bosh_top')
     save(bustle(), 'bustle')
-    save(bustle_top(), 'bustle_top')
     save(hearth_side(), 'hearth_side')
-    save(stove_shell(), 'stove_shell')
-    save(stove_shell_head(), 'stove_shell_head')
-    save(stove_shell_foot(), 'stove_shell_foot')
+    save(stove_body(), 'stove_body')
+    save(peephole(), 'peephole')
     save(steel(), 'steel')
     save(sand(), 'sand')
     save(glow(), 'glow')
@@ -677,13 +801,9 @@ def textures():
     nw, nh = NOTCH_ARCH[1][2] - NOTCH_ARCH[0][2], NOTCH_ARCH[1][1] - NOTCH_ARCH[0][1]
     save(arch(nw, nh, (NOTCH_OPENING[0] - NOTCH_ARCH[0][2], NOTCH_OPENING[1] - NOTCH_ARCH[0][2],
                        NOTCH_OPENING[2] - NOTCH_ARCH[0][1], NOTCH_OPENING[3] - NOTCH_ARCH[0][1]), False), 'notch')
-    # the jacket's and stove's tops their casing's, the bosh's its pipes', the converter's its steel
-    for w, pal in ((JACKET, CASING), (BOSH, PIPE), (STOVE_SHELL, CASING), (VESSEL_BODY[0], STEEL),
-                   (VESSEL_SHOULDER[0], STEEL)):
+    # the jacket's top its casing's, the converter's its steel
+    for w, pal in ((JACKET, CASING), (VESSEL_BODY[0], STEEL), (VESSEL_SHOULDER[0], STEEL)):
         save(cap(w, pal=pal), f'cap_{w}')
-    save(ring_top(), 'ring_top')
-    save(top_cone(), 'top_cone')
-    save(stove_cone(), 'stove_cone')
     save(converter_shell(), 'converter_shell')
     save(mouth_ring(), 'mouth')
     save(lining(), 'lining')
@@ -784,69 +904,60 @@ def notch_trough():
 
 def tuyere_boxes(lit):
     """
-    The eight tuyeres under the bustle pipe, each a short steel stock down from the pipe into a flat of the bosh, a
-    peephole on its face that glows while the furnace burns: four on the flats facing the sides, out to the pipe over
-    them, and four on the flats between, turned 45 degrees and reaching further, to the pipe's corners
-    (BlastFurnaceSection.TUYERES are their peepholes).
+    The eight tuyeres, a steel stock down from the bustle pipe's middle on each flat of the bosh, standing just off it,
+    its peephole low on its outer face, glowing while the furnace burns: four on the flats facing the sides, and four
+    turned 45 degrees on those between (BlastFurnaceSection.TUYERES are just out from the peepholes).
     """
     out = []
-    half, a = TUYERE_WIDE / 2, BOSH / 2
-    c = 24
-    texture = '#glow' if lit else '#cap_bosh'
+    c, w = MIDDLE[0], TUYERE_WIDE
+    lo, hi = TUYERE_FOOT, BUSTLE[0]
+    mid = TUYERE_FROM + w / 2
     sides = {s: face('#steel', [4, 4, 6, 9]) for s in ('north', 'south', 'east', 'west', 'down')}
-    lo, hi, eps = 2, 4, 0.1
+    texture = '#glow' if lit else '#peephole'
+    eps = 0.1  # the peephole stands this proud of the stock's face: any closer and it flickers
 
-    def peephole(frm, to, out_face, angle=0, origin=(c, c)):
-        """The peephole on a stock's outer face, low on it, 0.1 proud (any closer and they flicker)."""
-        x0, x1, z0, z1 = frm[0], to[0], frm[2], to[2]
-        g = {'north': ((x0 + 0.5, lo, z0 - eps), (x1 - 0.5, hi, z0 - eps)),
-             'south': ((x0 + 0.5, lo, z1 + eps), (x1 - 0.5, hi, z1 + eps)),
-             'west': ((x0 - eps, lo, z0 + 0.5), (x0 - eps, hi, z1 - 0.5)),
-             'east': ((x1 + eps, lo, z0 + 0.5), (x1 + eps, hi, z1 - 0.5))}[out_face]
-        out.append(element(g[0], g[1], {out_face: face(texture, [6, 6, 10, 10])}, angle, light=lit, origin=origin))
-
-    for side, (frm, to) in {
-            'north': ((c - half, 1, c - a - TUYERE_OUT), (c + half, BUSTLE[0], c - a)),
-            'south': ((c - half, 1, c + a), (c + half, BUSTLE[0], c + a + TUYERE_OUT)),
-            'west': ((c - a - TUYERE_OUT, 1, c - half), (c - a, BUSTLE[0], c + half)),
-            'east': ((c + a, 1, c - half), (c + a + TUYERE_OUT, BUSTLE[0], c + half))}.items():
-        out.append(element(frm, to, sides))
-        peephole(frm, to, side)
-    # the turned ones: a stock running north to south, turned about its own middle to lie along the diagonal, its
-    # north end out to the north-west or north-east, its south end to the south-east or south-west
-    mid = a + TUYERE_DIAGONAL_OUT / 2
-    for sx, sz in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        cx, cz = c + sx * mid / math.sqrt(2), c + sz * mid / math.sqrt(2)
-        angle = 45 if sx == sz else -45
-        frm, to = (cx - half, 1, cz - TUYERE_DIAGONAL_OUT / 2), (cx + half, BUSTLE[0], cz + TUYERE_DIAGONAL_OUT / 2)
+    def stock(cx, cz, out_face, angle=0):
+        frm, to = (cx - w / 2, lo, cz - w / 2), (cx + w / 2, hi, cz + w / 2)
         out.append(element(frm, to, sides, angle, origin=(cx, cz)))
-        peephole(frm, to, 'north' if sz < 0 else 'south', angle, (cx, cz))
+        x0, x1, z0, z1 = frm[0], to[0], frm[2], to[2]
+        y0, y1 = lo + 0.5, lo + 2.5
+        g = {'north': ((x0 + 0.5, y0, z0 - eps), (x1 - 0.5, y1, z0 - eps)),
+             'south': ((x0 + 0.5, y0, z1 + eps), (x1 - 0.5, y1, z1 + eps)),
+             'west': ((x0 - eps, y0, z0 + 0.5), (x0 - eps, y1, z1 - 0.5)),
+             'east': ((x1 + eps, y0, z0 + 0.5), (x1 + eps, y1, z1 - 0.5))}[out_face]
+        out.append(element(g[0], g[1], {out_face: face(texture, [6, 6, 10, 10])}, angle, light=lit, origin=(cx, cz)))
+
+    for out_face, (dx, dz) in (('north', (0, -1)), ('east', (1, 0)), ('south', (0, 1)), ('west', (-1, 0))):
+        stock(c + dx * mid, c + dz * mid, out_face)
+    # the turned ones: a stock turned about its own middle to face along the diagonal, its north face out to the
+    # north-west or north-east, its south face to the south-east or south-west
+    for sx, sz in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        stock(c + sx * mid / math.sqrt(2), c + sz * mid / math.sqrt(2), 'north' if sz < 0 else 'south',
+              45 if sx == sz else -45)
     return out
 
 
-def bosh(lit):
-    """The bosh: its riveted shell, the bustle pipe round it and the tuyeres under the pipe."""
-    out = octagon(BOSH, 0, 16, '#bosh_side', MIDDLE, top=R.cap_face('#cap_bosh', BOSH))
-    y0, y1 = BUSTLE
-    pipe = {k: '#bustle' for k in 'nsew'} | {'u': '#bustle_top', 'd': '#steel'}
-    out += box((0, y0, 0), (48, y1, 6), pipe, 'nsewud')
-    out += box((0, y0, 42), (48, y1, 48), pipe, 'nsewud')
-    out += box((0, y0, 6), (6, y1, 42), pipe, 'ewud')
-    out += box((42, y0, 6), (48, y1, 42), pipe, 'ewud')
-    out += tuyere_boxes(lit)
-    return out
+def bosh_shapes():
+    """The bosh's smooth shapes: the bosh, its top where nothing stands on it yet, and the bustle pipe round it."""
+    at = (MIDDLE[0], 0, MIDDLE[1])
+    return [(bosh_shape(), at, 'bosh', SIZE, None), (cap_shape(BELLY / 2), at, 'bosh_top', SIZE, None),
+            (bustle_shape(), at, 'bustle', SIZE, None)]
 
 
-def stack():
-    """A stack ring: stone brick on its flats facing the sides and casing on its corners, as it is built, its top showing
-    round what stands on it."""
-    return octagon(RING, 0, 16, ('#stack_side', '#stack_corner'), MIDDLE, top=R.cap_face('#ring_top', RING))
+def ring_shapes(course):
+    """A stack ring's smooth shapes, `course` rings up: stone on its flats facing the sides, casing on its corners, its
+    top where nothing stands on it yet."""
+    at = (MIDDLE[0], 0, MIDDLE[1])
+    profile = ring_profile(course)
+    return [(O.Revolved(profile, flats=(0, 2, 4, 6)), at, 'stone', SIZE, None),
+            (O.Revolved(profile, flats=(1, 3, 5, 7)), at, 'casing', SIZE, None),
+            (cap_shape(ring_width(course + 1) / 2), at, 'top', SIZE, None)]
 
 
-def top_shapes():
-    """The top's smooth shape (0.53.6; since 0.78.0 its cone alone): (shape, where its axis stands, its material, its
-    texture's size, which way it lies if it lies on its side)."""
-    return [(O.Revolved(TOP_CONE), (MIDDLE[0], 0, MIDDLE[1]), 'cone', TOP_CONE_SIZE, None)]
+def top_shapes(course):
+    """The top's smooth shape (0.53.6; since 0.78.0 its cone alone), on the ring of course `course`: (shape, where its
+    axis stands, its material, its texture's size, which way it lies if it lies on its side)."""
+    return [(O.Revolved(top_cone_profile(course)), (MIDDLE[0], 0, MIDDLE[1]), 'cone', SIZE, None)]
 
 
 def hopper():
@@ -872,15 +983,25 @@ SECTION_TEXTURES = {
     'particle': tex('stone_brick'), 'stone_brick': tex('stone_brick'),
     'jacket': tex('hearth_side'), 'cap_jacket': tex(f'cap_{JACKET}'), 'taphole': tex('taphole'),
     'taphole_lit': tex('taphole_lit'), 'notch': tex('notch'), 'steel': tex('steel'),
-    'sand': tex('sand'), 'glow': tex('glow'), 'bosh_side': tex('bosh_side'), 'cap_bosh': tex(f'cap_{BOSH}'),
-    'stack_side': tex('stack_side'), 'stack_corner': tex('stack_corner'), 'ring_top': tex('ring_top'),
-    'bustle': tex('bustle'), 'bustle_top': tex('bustle_top'),
+    'sand': tex('sand'), 'glow': tex('glow'), 'peephole': tex('peephole'),
 }
+# the smooth shapes' textures, by their materials: the bosh's, each ring's and the top's on each ring
+BOSH_SHAPE_TEXTURES = {'particle': tex('bosh_side'), 'bosh': tex('bosh_side'), 'bosh_top': tex('bosh_top'),
+                       'bustle': tex('bustle')}
+
+
+def ring_textures(course):
+    return {'particle': tex('stone_brick'), 'stone': tex(f'stack_stone_{course}'),
+            'casing': tex(f'stack_casing_{course}'), 'top': tex('ring_top')}
+
+
+def top_shape_textures(course):
+    return {'particle': tex(f'top_cone_{course}'), 'cone': tex(f'top_cone_{course}')}
+
+
 # the top's boxes: its hopper, a Hopper's own textures, and its ducts
-TOP_TEXTURES = {'particle': tex('top_cone'), 'top': 'minecraft:block/hopper_top',
+TOP_TEXTURES = {'particle': tex('top_cone_0'), 'top': 'minecraft:block/hopper_top',
                 'side': 'minecraft:block/hopper_outside', 'inside': 'minecraft:block/hopper_inside', 'steel': tex('steel')}
-# the smooth shapes' textures, by their materials
-TOP_SHAPE_TEXTURES = {'particle': tex('top_cone'), 'cone': tex('top_cone')}
 
 
 # the stove, in its own pixels: 32 across
@@ -889,43 +1010,33 @@ STOVE_MIDDLE = (16, 16)
 
 
 def stove_base(lit):
-    """The stove's foot: its plinth, its burner on the front with a peephole that glows while it burns, flanges either
-    side where the gas and air mains would meet it, and the shell's first half block."""
-    out = box((0, 0, 0), (32, 6, 32), '#stone_brick')
-    out += octagon(STOVE_SHELL, 6, 16, '#shell_foot', STOVE_MIDDLE, row_top=16)
+    """The stove's foot: its plinth, its burner on the front with a peephole that glows while it burns, and flanges
+    either side where the gas and air mains would meet it. Its body is smooth (stove_shapes)."""
+    out = box((0, 0, 0), (32, STOVE_PLINTH, 32), '#stone_brick')
     (bx0, by0, bz0), (bx1, by1, bz1) = BURNER
     out += box((bx0, by0, bz0), (bx1, by1, bz1), '#steel', 'newud')
     out += box((14, by1, -2), (18, by1 + 3, 2.5), '#steel', 'newu')
     (px0, py0), (px1, py1) = PEEPHOLE
     out.append(element((px0, py0, bz0 - 0.1), (px1, py1, bz0 - 0.1),
-                       {'north': face('#glow' if lit else '#cap_shell', [6, 6, 10, 10])}, light=lit))
-    out += box((30, 7, 12), (32, 13, 20), '#steel', 'nsewu')
-    out += box((0, 7, 12), (2, 13, 20), '#steel', 'nsewu')
+                       {'north': face('#glow' if lit else '#peephole', [6, 6, 10, 10])}, light=lit))
+    out += box((30, STOVE_PLINTH + 1, 12), (32, STOVE_PLINTH + 7, 20), '#steel', 'nsewud')
+    out += box((0, STOVE_PLINTH + 1, 12), (2, STOVE_PLINTH + 7, 20), '#steel', 'nsewud')
     return out
 
 
-def stove_shell_layer(texture='#shell'):
-    """A block of the shell: one of its middle courses, or with '#shell_head' its top layer of casing."""
-    return octagon(STOVE_SHELL, 0, 16, texture, STOVE_MIDDLE)
-
-
-def stove_dome():
-    """The top block's boxes: the shell's last four pixels, under the band round its top. Its cone is smooth
-    (stove_shapes)."""
-    return octagon(STOVE_SHELL, 0, 4, '#shell_head', STOVE_MIDDLE, row_top=32)
-
-
-def stove_shapes():
-    """The stove's smooth top: its band, cone and flue, about its axis."""
-    return [(O.Revolved(STOVE_CONE), (STOVE_MIDDLE[0], 0, STOVE_MIDDLE[1]), 'cone', STOVE_CONE_SIZE, None)]
+def stove_shapes(layer=None):
+    """The stove's round body, bands, dome and vent, about its axis; the part of it a layer's block draws, if given
+    (each layer is drawn by the block at its north-west corner however the stove faces, its axis at that block's
+    corner, since a blockstate can't turn an OBJ model's shading)."""
+    cut = () if layer is None else ((16 * layer, 16 * layer + 16 if layer < STOVE_LAYERS - 1 else None),)
+    return [(stove_shape(), (STOVE_MIDDLE[0], 0, STOVE_MIDDLE[1]), 'body', STOVE_BODY_SIZE, None, *cut)]
 
 
 STOVE_TEXTURES = {
-    'particle': tex('stove_shell'), 'stone_brick': tex('stone_brick'), 'shell': tex('stove_shell'),
-    'shell_head': tex('stove_shell_head'), 'shell_foot': tex('stove_shell_foot'),
-    'cap_shell': tex(f'cap_{STOVE_SHELL}'), 'steel': tex('steel'), 'glow': tex('glow'),
+    'particle': tex('stove_body'), 'stone_brick': tex('stone_brick'), 'steel': tex('steel'), 'glow': tex('glow'),
+    'peephole': tex('peephole'),
 }
-STOVE_SHAPE_TEXTURES = {'particle': tex('stove_shell'), 'cone': tex('stove_cone')}
+STOVE_SHAPE_TEXTURES = {'particle': tex('stove_body'), 'body': tex('stove_body')}
 
 
 # the converter, in its own block's pixels
@@ -1004,7 +1115,8 @@ def write_obj(location, shapes, frame=(0, 0, 0), colours=True, transform=None):
     models/block/blast_furnace/top.obj), in the frame of the block that draws them (its corner in the drawing's
     pixels, as framed() takes), with a material library beside it naming each material's texture after it (a model's
     textures give them). Each shape is (shape, where its foot's axis stands (x, y, z) in the drawing's pixels, its
-    material, its texture's size, the way it lies on its side or None). gen_obj writes each upright about its own axis;
+    material, its texture's size, the way it lies on its side or None, and if it is cut to the part between two heights,
+    (above, below), gen_obj's, either None for no cut). gen_obj writes each upright about its own axis;
     here it is laid down if it lies, its normals and the shading baked from them turned with it, and moved into place.
     transform: a last move of each vertex in pixels, for an item drawn at another size. Returns the model's location.
     """
@@ -1013,9 +1125,11 @@ def write_obj(location, shapes, frame=(0, 0, 0), colours=True, transform=None):
     lines = ['# made by tools/gen_blast_furnace.py with tools/gen_obj.py', f'mtllib {lib}']
     count = 0
     with tempfile.TemporaryDirectory() as tmp:
-        for n, (shape, at, material, size, laid) in enumerate(shapes):
+        for n, (shape, at, material, size, laid, *cut) in enumerate(shapes):
             part = os.path.join(tmp, f'{n}.obj')
-            shape.write(part, size, centre=(0, 0), foot=0, colours=colours, material=material)
+            above, below = cut[0] if cut else (None, None)
+            shape.write(part, size, centre=(0, 0), foot=0, colours=colours, material=material, above=above,
+                        below=below)
             with open(part) as f:
                 written = f.read().splitlines()
             turn = LAID[laid] if laid else (lambda x, y, z: (x, y, z))
@@ -1093,23 +1207,22 @@ def models():
     model('hearth_upper_lit', framed(upper_lit, FRAMES[CORE]), SECTION_TEXTURES)
     model('hearth_runner', framed(runner(), FRAMES[FRONT]), SECTION_TEXTURES)
     model('hearth_notch', framed(notch_trough(), FRAMES[WEST]), SECTION_TEXTURES)
-    model('bosh', framed(bosh(False), FRAMES[FOOT]), SECTION_TEXTURES)
-    model('bosh_lit', framed(bosh(True), FRAMES[FOOT]), SECTION_TEXTURES)
-    model('stack', framed(stack(), FRAMES[FOOT]), SECTION_TEXTURES)
-    smooth_model('top', top_shapes(), TOP_SHAPE_TEXTURES, FRAMES[FOOT])
+    model('bosh', framed(tuyere_boxes(False), FRAMES[FOOT]), SECTION_TEXTURES)
+    model('bosh_lit', framed(tuyere_boxes(True), FRAMES[FOOT]), SECTION_TEXTURES)
+    smooth_model('bosh_smooth', bosh_shapes(), BOSH_SHAPE_TEXTURES, FRAMES[FOOT])
+    for course in range(MAX_RINGS):
+        smooth_model(f'stack_{course}', ring_shapes(course), ring_textures(course), FRAMES[FOOT])
+        smooth_model(f'top_{course}', top_shapes(course), top_shape_textures(course), FRAMES[FOOT])
     model('top_hopper', framed(hopper(), FRAMES[FOOT]), TOP_TEXTURES)
     model('top_duct', duct(), TOP_TEXTURES)
     # every other block draws nothing, but crumbles as its section does
-    for name, particle in (('part', 'stone_brick'), ('stove_part', 'stove_shell')):
+    for name, particle in (('part', 'stone_brick'), ('stove_part', 'stove_body')):
         G.write_json(G.asset('models', 'block', 'blast_furnace', name + '.json'), {'textures': {'particle': tex(particle)}})
 
     model('stove_base', stove_base(False), STOVE_TEXTURES)
     model('stove_base_lit', stove_base(True), STOVE_TEXTURES)
-    model('stove_shell', stove_shell_layer(), STOVE_TEXTURES)
-    model('stove_shell_head', stove_shell_layer('#shell_head'), STOVE_TEXTURES)
-    model('stove_dome', stove_dome(), STOVE_TEXTURES)
-    for facing, (x, z) in STOVE_TOP_BLOCK.items():
-        smooth_model(f'stove_smooth_{facing}', stove_shapes(), STOVE_SHAPE_TEXTURES, (x * 16, 6 * 16, z * 16))
+    for layer in range(STOVE_LAYERS):
+        smooth_model(f'stove_smooth_{layer}', stove_shapes(layer), STOVE_SHAPE_TEXTURES, (0, 16 * layer, 0))
 
     model('converter_cradle', cradle(), CONVERTER_TEXTURES)
     G.write_json(G.asset('models', 'block', 'bessemer_converter', 'vessel.json'),
@@ -1118,16 +1231,14 @@ def models():
     # the items
     hearth = lower + upper + runner() + notch_trough()
     item_model('blast_furnace_hearth', hearth, SECTION_TEXTURES, 0.5, MIDDLE, 8, 0.21)
-    item_model('blast_furnace_bosh', bosh(False), SECTION_TEXTURES, 0.5, MIDDLE, 4, 0.21)
-    item_model('blast_furnace_stack', stack(), SECTION_TEXTURES, 0.5, MIDDLE, 4, 0.21)
-    item_model('blast_furnace_top', hopper(), TOP_TEXTURES, 0.5, MIDDLE, 7, 0.21, shapes=top_shapes(),
-               shape_textures=TOP_SHAPE_TEXTURES)
-    stove = stove_base(False)
-    for layer in range(1, 6):
-        stove += shifted(stove_shell_layer('#shell_head' if layer == 5 else '#shell'), 0, layer * 16, 0)
-    stove += shifted(stove_dome(), 0, 6 * 16, 0)
-    item_model('hot_blast_stove', stove, STOVE_TEXTURES, 0.25, STOVE_MIDDLE, 14.3, 0.12, shapes=stove_shapes(),
-               shape_textures=STOVE_SHAPE_TEXTURES)
+    item_model('blast_furnace_bosh', tuyere_boxes(False), SECTION_TEXTURES, 0.5, MIDDLE, 4, 0.21, shapes=bosh_shapes(),
+               shape_textures=BOSH_SHAPE_TEXTURES)
+    item_model('blast_furnace_stack', [], SECTION_TEXTURES, 0.5, MIDDLE, 4, 0.21, shapes=ring_shapes(0),
+               shape_textures=ring_textures(0))
+    item_model('blast_furnace_top', hopper(), TOP_TEXTURES, 0.5, MIDDLE, 7, 0.21, shapes=top_shapes(1),
+               shape_textures=top_shape_textures(1))
+    item_model('hot_blast_stove', stove_base(False), STOVE_TEXTURES, 0.25, STOVE_MIDDLE, 14.3, 0.12,
+               shapes=stove_shapes(), shape_textures=STOVE_SHAPE_TEXTURES)
     G.write_json(G.asset('models', 'item', 'bessemer_converter.json'), {
         **BASE, 'textures': CONVERTER_TEXTURES, 'elements': R.untinted(cradle() + vessel()),
         'display': R.display(1, 8, 0.625, 225)})
@@ -1137,15 +1248,13 @@ def models():
 
 # A blockstate turns a model's faces but not the shading an OBJ model bakes into its colours, so a smooth model turned a
 # quarter would shade its east and west flats as its north and south ones. So smooth models are never turned: the
-# top's cone (and the hopper on it) stand round its middle the same whichever way it faces, and the stove's cone has a
-# model for each way,
-# its axis at the corner of the block that draws it that the stove's middle is at: the block a stove faced each way
-# has its top's north-west part (24) in, across its two by two (HotBlastStove's parts turned about its middle).
-UNTURNED = {'top'}
+# bosh, the rings and the top's cone (and the hopper on it) stand round the section's middle the same whichever way it
+# faces, and the stove's body is drawn a layer at a time by the block at the layer's north-west corner, whichever of its
+# parts that is (STOVE_NORTH_WEST: HotBlastStove's parts turned about its middle), its axis at that block's corner.
 # the top's side middles (BlastFurnaceSection's parts), each by the way out of it as drawn facing north, in degrees
 # round from north as a blockstate turns a model: where a duct stands out to a pipe (the top_duct model faces north)
 DUCTS = {1: 0, 5: 90, 7: 180, 3: 270}
-STOVE_TOP_BLOCK = {'north': (0, 0), 'east': (1, 0), 'south': (1, 1), 'west': (0, 1)}
+STOVE_NORTH_WEST = {'north': 0, 'east': 2, 'south': 3, 'west': 1}
 
 
 def apply(name, facing, folder='blast_furnace'):
@@ -1155,13 +1264,18 @@ def apply(name, facing, folder='blast_furnace'):
     return a
 
 
-# the blocks that draw each section, and what they draw, lit or not
+def smooth(name):
+    return {'model': f'esoterra_core:block/blast_furnace/{name}'}
+
+
+# the blocks that draw each section's boxes, and what they draw, lit or not; each section's smooth shapes are drawn by
+# its foot's middle too (blockstates)
 SECTION_DRAWS = {
     'hearth': {FOOT: ('hearth_lower', False), CORE: ('hearth_upper', True), FRONT: ('hearth_runner', False),
                WEST: ('hearth_notch', False)},
     'bosh': {FOOT: ('bosh', True)},
-    'stack': {FOOT: ('stack', False)},
-    'top': {FOOT: ('top', False)},
+    'stack': {},
+    'top': {},
 }
 SECTION_PARTS = {'hearth': 18, 'bosh': 9, 'stack': 9, 'top': 9}
 
@@ -1175,11 +1289,16 @@ def blockstates():
                     for lit in ('false', 'true'):
                         cases.append({'when': {'part': str(part), 'facing': facing, 'lit': lit},
                                       'apply': apply(name + ('_lit' if lit == 'true' else ''), facing)})
-                elif name in UNTURNED:
-                    if facing == 'north':
-                        cases.append({'when': {'part': str(part)}, 'apply': apply(name, facing)})
                 else:
                     cases.append({'when': {'part': str(part), 'facing': facing}, 'apply': apply(name, facing)})
+        drawing = set(draws)
+        if kind == 'bosh':
+            cases.append({'when': {'part': str(FOOT)}, 'apply': smooth('bosh_smooth')})
+        if kind in ('stack', 'top'):
+            # each ring, and the top on it, as wide as how far up the stack it is (COURSE)
+            drawing.add(FOOT)
+            for course in range(MAX_RINGS):
+                cases.append({'when': {'part': str(FOOT), 'course': str(course)}, 'apply': smooth(f'{kind}_{course}')})
         if kind == 'top':
             # the hopper on the cone, and a duct out of each side's middle a pipe joins (DUCT)
             cases.append({'when': {'part': str(FOOT)}, 'apply': apply('top_hopper', 'north')})
@@ -1189,8 +1308,8 @@ def blockstates():
                     if (FACING_Y[facing] + turn) % 360:
                         a['y'] = (FACING_Y[facing] + turn) % 360
                     cases.append({'when': {'part': str(part), 'facing': facing, 'duct': 'true'}, 'apply': a})
-        others = '|'.join(str(p) for p in range(18) if p not in draws)
-        cases.append({'when': {'part': others}, 'apply': {'model': 'esoterra_core:block/blast_furnace/part'}})
+        others = '|'.join(str(p) for p in range(18) if p not in drawing)
+        cases.append({'when': {'part': others}, 'apply': smooth('part')})
         G.write_json(G.asset('blockstates', f'blast_furnace_{kind}.json'), {'multipart': cases})
 
     cases = []
@@ -1198,13 +1317,13 @@ def blockstates():
         for lit in ('false', 'true'):
             cases.append({'when': {'part': '0', 'facing': facing, 'lit': lit},
                           'apply': apply('stove_base' + ('_lit' if lit == 'true' else ''), facing)})
-        cases.append({'when': {'part': '4|8|12|16', 'facing': facing}, 'apply': apply('stove_shell', facing)})
-        cases.append({'when': {'part': '20', 'facing': facing}, 'apply': apply('stove_shell_head', facing)})
-        cases.append({'when': {'part': '24', 'facing': facing}, 'apply': apply('stove_dome', facing)})
-        cases.append({'when': {'part': '24', 'facing': facing},
-                      'apply': {'model': f'esoterra_core:block/blast_furnace/stove_smooth_{facing}'}})
-    others = '|'.join(str(p) for p in range(28) if p % 4)
-    cases.append({'when': {'part': others}, 'apply': {'model': 'esoterra_core:block/blast_furnace/stove_part'}})
+        corner = STOVE_NORTH_WEST[facing]
+        for layer in range(STOVE_LAYERS):
+            cases.append({'when': {'part': str(4 * layer + corner), 'facing': facing},
+                          'apply': smooth(f'stove_smooth_{layer}')})
+        # every other block draws nothing, but crumbles as the stove does
+        others = '|'.join(str(p) for p in range(4 * STOVE_LAYERS) if p and p % 4 != corner)
+        cases.append({'when': {'part': others, 'facing': facing}, 'apply': smooth('stove_part')})
     G.write_json(G.asset('blockstates', 'hot_blast_stove.json'), {'multipart': cases})
 
     G.write_json(G.asset('blockstates', 'bessemer_converter.json'), {'variants': {
@@ -1266,15 +1385,16 @@ def turned(local, facing, width):
     return {'north': (x, y, z), 'east': (n - z, y, x), 'south': (n - x, y, n - z), 'west': (z, y, n - x)}[facing]
 
 
-def section_blocks(b, kind, origin, facing='north', lit=False, ducts=()):
+def section_blocks(b, kind, origin, facing='north', lit=False, ducts=(), course=0):
     """A whole section into a Ponder schematic, its lowest north-west corner at origin; `ducts`, the top's parts a pipe
-    joins."""
+    joins; `course`, how far up the stack a ring is, or for the top the ring it stands on (BlastFurnaceSectionBlock's
+    COURSE, which the world works out as the furnace is built)."""
     ox, oy, oz = origin
     for part in range(SECTION_PARTS[kind]):
         x, y, z = turned((part % 3, part // 9, part // 3 % 3), facing, 3)
         b[(ox + x, oy + y, oz + z)] = (f'esoterra_core:blast_furnace_{kind}', {
             'part': str(part), 'facing': facing, 'lit': 'true' if lit else 'false',
-            'duct': 'true' if part in ducts else 'false'})
+            'duct': 'true' if part in ducts else 'false', 'course': str(course)})
 
 
 def furnace_blocks(b, origin, rings=2, ducts=()):
@@ -1284,8 +1404,8 @@ def furnace_blocks(b, origin, rings=2, ducts=()):
     section_blocks(b, 'hearth', (ox, oy, oz))
     section_blocks(b, 'bosh', (ox, oy + 2, oz))
     for ring in range(rings):
-        section_blocks(b, 'stack', (ox, oy + 3 + ring, oz))
-    section_blocks(b, 'top', (ox, oy + 3 + rings, oz), ducts=ducts)
+        section_blocks(b, 'stack', (ox, oy + 3 + ring, oz), course=ring)
+    section_blocks(b, 'top', (ox, oy + 3 + rings, oz), ducts=ducts, course=rings - 1)
     return oy + 3 + rings
 
 
