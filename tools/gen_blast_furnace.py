@@ -41,6 +41,7 @@ import os
 import tempfile
 
 import gen_arc_furnace as A
+import gen_casings as C
 import gen_obj as O
 import gen_rocket_looks as R
 
@@ -53,13 +54,21 @@ FIRE_BRICK = [(146, 116, 88), (163, 131, 100), (178, 146, 112), (192, 160, 124),
               (226, 201, 166)]
 # Since 0.70.0 (Taran: "have the blast furnace look more like the blocks it's made of" and "Make sure the blast furnace
 # texture has good shading and details") each part is drawn in the colours and patterns of the blocks it forms from:
-# Stone Bricks since 0.78.0 (vanilla's Bricks before it), in vanilla's own seven shades; the mod's Steel Casing, a light
-# frame round a dark panel; and the mod's Steel Pipe (the top's hopper is vanilla's own). Each palette is the block's
-# own, darkest first, with Steel Casing's darkest lifted off near black
+# Stone Bricks since 0.78.0 (vanilla's Bricks before it), in vanilla's own seven shades; the mod's Steel Casing, its
+# faces drawn by gen_casings as the block's are (casing_at) and its other parts in its palette's shades (CASING); and
+# the mod's Steel Pipe (the top's hopper is vanilla's own). Each palette is the block's own, darkest first
 STONE = [(90, 89, 90), (99, 99, 99), (106, 109, 106), (120, 118, 120), (127, 127, 127), (139, 137, 139),
          (156, 153, 156)]
-CASING = [(48, 48, 52), (53, 53, 57), (58, 58, 62), (63, 63, 67), (69, 69, 73), (78, 77, 81), (88, 87, 90),
-          (97, 96, 99), (106, 104, 107), (113, 111, 113)]
+CASING = None  # the Steel Casing's ten shades, set by run() from its palette (casing_shades)
+# where on the Steel Casing's palette each of CASING's ten shades lies (gen_casings.tone: 0 its dark, 0.5 its base, 1
+# its light), darkest first: its frame's dark outer edge (0.02) and lit face (1.3), as gen_casings draws the casing
+# (0.103.0, Taran: "draw new textures for the steel column and the blast furnace that look like part of the same
+# family" as the bolted Steel Casing, "Make sure the textures keep up with Create's quality")
+CASING_TONES = (0.02, 0.14, 0.25, 0.36, 0.45, 0.55, 0.72, 0.88, 1.1, 1.3)
+
+
+def casing_shades():
+    return [C.tone(G.PALETTES['steel'], t) for t in CASING_TONES]
 PIPE = [(60, 61, 65), (69, 70, 74), (78, 79, 83), (88, 88, 92), (100, 99, 102), (112, 110, 112), (124, 122, 123)]
 # a Steel Pipe's shading across it, eight pixels wide, as the block draws its pipe: lit down its middle
 PIPE_ROUND = [1, 3, 5, 6, 6, 5, 3, 1]
@@ -121,10 +130,11 @@ NOSE_OUT = 2.5
 
 
 def run(gen):
-    global G
+    global G, CASING
     G = gen
     R.G = gen
     A.G = gen
+    CASING = casing_shades()
     textures()
     models()
     blockstates()
@@ -195,25 +205,21 @@ def stone_at(x, y, dark=0, seed=0):
     return shade(STONE, v + (1 if k == 0 else -1 if k == 1 else 0) - dark)
 
 
+FACES = {}
+
+
 def casing_at(x, y, w, h):
     """
-    A pixel of a Steel Casing face w by h pixels, x and y from its top left (held to it), drawn as the block's own: a
-    frame two pixels wide, lit along its top and left and shadowed along its bottom and right, a bolt in each corner,
-    and the panel set into it, in the frame's shadow along its top and left and catching the light along its bottom and
-    right.
+    A pixel of a Steel Casing face w by h pixels, x and y from its top left (held to it), drawn as the block's own face
+    is (gen_casings, in the design gen_assets draws the casing in, CASING_DESIGNS: the bolted plate since 0.103.0), at
+    the flat's own size: a frame standing proud on every side over a dark gap, a panel of dark steel mottled with mill
+    scale, a hex bolt in each corner (one at the top and one at the foot of a flat too narrow for two side by side).
     """
+    if (w, h) not in FACES:
+        design = C.design('steel', G.CASING_DESIGNS['steel'])
+        FACES[(w, h)] = design.face(G.PALETTES['steel'], 'tblr', (), (w, h))[0]
     x, y = min(max(x, 0), w - 1), min(max(y, 0), h - 1)
-    r, b = w - 1 - x, h - 1 - y
-    edge = min(x, y, r, b)
-    if edge == 0:
-        if (x == 0 or y == 0) and r > 0 and b > 0:
-            return shade(CASING, 9 if y == 0 else 8)
-        return shade(CASING, 2 if (r == 0 or b == 0) and x > 0 and y > 0 else 5)
-    if edge == 1:
-        return shade(CASING, 1 if min(x, r) == 1 and min(y, b) == 1 else 6)
-    if edge == 2:
-        return shade(CASING, 0 if x == 2 or y == 2 else 5)
-    return shade(CASING, 3)
+    return FACES[(w, h)].getpixel((x, y))[:3]
 
 
 def flat_edge(x, w, size=32):
@@ -285,19 +291,39 @@ def bustle_top():
 def hearth_side():
     """
     The hearth's jacket, the ring of Steel Casing it forms from, in the rows its flats share (row 0 at its top, 24 rows
-    down to the plinth): on each flat a casing's face sitting on the plinth, and over it half of one.
+    down to the plinth): on each flat one casing's face the jacket's height, framed round and bolted at its corners as
+    a wall of casing joins up into one.
     """
-    def at(x, y):
-        if y < 8:
-            return casing_at(x - 8, y, 16, 8)
-        return casing_at(x - 8, y - 8, 16, 16)
-    return painted(32, 32, at)
+    return painted(32, 32, lambda x, y: casing_at(x - 8, y, 16, 24))
+
+
+# a stove's shell from its plinth to the band round its top, in pixels: ten on the plinth's block, a block for each of
+# the five layers of casing it forms from, and four under the band in the block above
+STOVE_FOOT, STOVE_LAYERS, STOVE_HEAD = 10, 5, 4
+STOVE_HEIGHT = STOVE_FOOT + 16 * STOVE_LAYERS + STOVE_HEAD
+
+
+def stove_at(x, y):
+    """A pixel of a stove's shell on a flat, y down from the band: the Steel Casing it forms from as a wall of it joins
+    up, one face up each flat, framed round and bolted at its top and foot, its middle courses plain panel."""
+    return casing_at(x - 10, y, 12, STOVE_HEIGHT)
 
 
 def stove_shell():
-    """A stove's shell, the Steel Casing it forms from: on each flat of each block a casing's face, as narrow as the flat
-    is, so its courses stack as the blocks do."""
-    return painted(32, 32, lambda x, y: casing_at(x - 10, y % 16, 12, 16))
+    """The shell's middle courses, the four lower layers of casing (row 0 at a block's top)."""
+    return painted(32, 32, lambda x, y: stove_at(x, STOVE_HEAD + 16 + y % 16))
+
+
+def stove_shell_head():
+    """The shell's top: rows 0 to 15 the top layer of casing, bolted under the frame round the shell's top, and rows 28
+    to 31 that frame, the four pixels under the band in the block above (stove_dome)."""
+    return painted(32, 32, lambda x, y: stove_at(x, y - 28 if y >= 28 else STOVE_HEAD + y % 16))
+
+
+def stove_shell_foot():
+    """The shell's foot, the ten pixels of it on the plinth's block (rows 0 to 9): bolted over the frame round its
+    foot."""
+    return painted(32, 32, lambda x, y: stove_at(x, STOVE_HEIGHT - STOVE_FOOT + min(y, STOVE_FOOT - 1)))
 
 
 def steel():
@@ -505,6 +531,8 @@ def textures():
     save(bustle_top(), 'bustle_top')
     save(hearth_side(), 'hearth_side')
     save(stove_shell(), 'stove_shell')
+    save(stove_shell_head(), 'stove_shell_head')
+    save(stove_shell_foot(), 'stove_shell_foot')
     save(steel(), 'steel')
     save(sand(), 'sand')
     save(glow(), 'glow')
@@ -730,7 +758,7 @@ def stove_base(lit):
     """The stove's foot: its plinth, its burner on the front with a peephole that glows while it burns, flanges either
     side where the gas and air mains would meet it, and the shell's first half block."""
     out = box((0, 0, 0), (32, 6, 32), '#stone_brick')
-    out += octagon(STOVE_SHELL, 6, 16, '#shell', STOVE_MIDDLE, row_top=16)
+    out += octagon(STOVE_SHELL, 6, 16, '#shell_foot', STOVE_MIDDLE, row_top=16)
     (bx0, by0, bz0), (bx1, by1, bz1) = BURNER
     out += box((bx0, by0, bz0), (bx1, by1, bz1), '#steel', 'newud')
     out += box((14, by1, -2), (18, by1 + 3, 2.5), '#steel', 'newu')
@@ -742,15 +770,15 @@ def stove_base(lit):
     return out
 
 
-def stove_shell_layer():
-    """A block of the shell."""
-    return octagon(STOVE_SHELL, 0, 16, '#shell', STOVE_MIDDLE)
+def stove_shell_layer(texture='#shell'):
+    """A block of the shell: one of its middle courses, or with '#shell_head' its top layer of casing."""
+    return octagon(STOVE_SHELL, 0, 16, texture, STOVE_MIDDLE)
 
 
 def stove_dome():
     """The top block's boxes: the shell's last four pixels, under the band round its top. Its cone is smooth
     (stove_shapes)."""
-    return octagon(STOVE_SHELL, 0, 4, '#shell', STOVE_MIDDLE, row_top=16)
+    return octagon(STOVE_SHELL, 0, 4, '#shell_head', STOVE_MIDDLE, row_top=32)
 
 
 def stove_shapes():
@@ -760,6 +788,7 @@ def stove_shapes():
 
 STOVE_TEXTURES = {
     'particle': tex('stove_shell'), 'stone_brick': tex('stone_brick'), 'shell': tex('stove_shell'),
+    'shell_head': tex('stove_shell_head'), 'shell_foot': tex('stove_shell_foot'),
     'cap_shell': tex(f'cap_{STOVE_SHELL}'), 'steel': tex('steel'), 'glow': tex('glow'),
 }
 STOVE_SHAPE_TEXTURES = {'particle': tex('stove_shell'), 'cone': tex('stove_cone')}
@@ -943,6 +972,7 @@ def models():
     model('stove_base', stove_base(False), STOVE_TEXTURES)
     model('stove_base_lit', stove_base(True), STOVE_TEXTURES)
     model('stove_shell', stove_shell_layer(), STOVE_TEXTURES)
+    model('stove_shell_head', stove_shell_layer('#shell_head'), STOVE_TEXTURES)
     model('stove_dome', stove_dome(), STOVE_TEXTURES)
     for facing, (x, z) in STOVE_TOP_BLOCK.items():
         smooth_model(f'stove_smooth_{facing}', stove_shapes(), STOVE_SHAPE_TEXTURES, (x * 16, 6 * 16, z * 16))
@@ -960,7 +990,7 @@ def models():
                shape_textures=TOP_SHAPE_TEXTURES)
     stove = stove_base(False)
     for layer in range(1, 6):
-        stove += shifted(stove_shell_layer(), 0, layer * 16, 0)
+        stove += shifted(stove_shell_layer('#shell_head' if layer == 5 else '#shell'), 0, layer * 16, 0)
     stove += shifted(stove_dome(), 0, 6 * 16, 0)
     item_model('hot_blast_stove', stove, STOVE_TEXTURES, 0.25, STOVE_MIDDLE, 14.3, 0.12, shapes=stove_shapes(),
                shape_textures=STOVE_SHAPE_TEXTURES)
@@ -1034,7 +1064,8 @@ def blockstates():
         for lit in ('false', 'true'):
             cases.append({'when': {'part': '0', 'facing': facing, 'lit': lit},
                           'apply': apply('stove_base' + ('_lit' if lit == 'true' else ''), facing)})
-        cases.append({'when': {'part': '4|8|12|16|20', 'facing': facing}, 'apply': apply('stove_shell', facing)})
+        cases.append({'when': {'part': '4|8|12|16', 'facing': facing}, 'apply': apply('stove_shell', facing)})
+        cases.append({'when': {'part': '20', 'facing': facing}, 'apply': apply('stove_shell_head', facing)})
         cases.append({'when': {'part': '24', 'facing': facing}, 'apply': apply('stove_dome', facing)})
         cases.append({'when': {'part': '24', 'facing': facing},
                       'apply': {'model': f'esoterra_core:block/blast_furnace/stove_smooth_{facing}'}})

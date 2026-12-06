@@ -10309,3 +10309,69 @@ and added the water wheel's recipe. The Bellows' look was checked in a render of
 (`builds/screenshots/0.102.0/bellows-before-after.png`), not in game: only its texture names changed, to textures the
 game already draws, and its nozzle. One review round, Claude's own: each moved quest waits only on quests that give it
 something it needs; it found the pipes' false dependency and the wood test's old Bellows recipe, both fixed.
+
+## 141. The Steel Casing's bolted plate, and the steel column and blast furnace drawn in its family (0.103.0)
+
+Taran wrote on 2026-12-05 at 23:06 UTC: "Can you actually use the bolted plate texture for steel casings and also draw
+new textures for the steel column and the blast furnace that look like part of the same family? Make sure the textures
+keep up with Create's quality." Read as: the Steel Casing drawn in 0.101.0's bolted plate, one of the three steel
+designs (Taran had picked the riveted hatch), with everything drawn on its face following; and the steel fractionating
+column, its condenser, nozzles and vapour line, fresh and rusted, and the blast furnace's parts built of Steel Casing,
+drawn from that design with Create's depth. Built on main at 0.102.0 (42009157), the shared source.
+
+**The Steel Casing.** `CASING_DESIGNS['steel']` is `bolted`: a dark plate mottled with mill scale in a thick frame, a
+hex bolt in each corner. 109 textures follow it, in steel's four looks: the casing's face and connected sheet, the faces
+of steel gearboxes, clutches, gearshifts, chain drives and chain gearshifts, the encased cog's slotted side, the
+Pressurizer's five faces and the 56 textures of the steel tier's machines.
+
+**A face of any size.** gen_casings draws a face of any size (`Design.face(size=...)`, a `Layout` that size), with its
+bolts or without (`details`); a head that would crowd its neighbour across a narrow face goes in the middle
+(`corner_head`), and the panels' grain repeats every 16 pixels. Every 16-pixel face is drawn byte for byte as before:
+the 47 sets of edges and notches a face is drawn with, for each of the twelve designs in each look of its metal, 1,833
+faces, were compared with 0.102.0's drawing. `off_black` lifts the darkest pixels to luma 26 as the faces always did,
+and the column calls it again after drawing its own bolts.
+
+**The column** (`tools/gen_column.py`, both looks; exposed steel in its own palette with rust in patches, as the
+casing's exposed look):
+- A section's side is the casing's plate: its frame along the top under the section's flange, which stands over it, so
+  what shows is the flange, then the dark gap under it; down the sides where the column ends; and along the bottom where
+  it stands on the ground, the panel sunk between. A row of hex nuts hangs under each flange, every eight pixels so it
+  runs on evenly round a column two or three wide, and the bottom section's foot is bolted down.
+- A lone section's top (and bottom) is the Steel Casing's own face; across a formed column its frame runs only round the
+  column's edge, with a bolt where it turns a corner.
+- The flange stock is bright machined steel, its strip lit along its top, so every joint of a column shows a bright
+  flange over a dark gap. A nozzle's narrow faces now show that strip, turned (they showed the stock's rows of bolts
+  before).
+- A nozzle end on: a bright flange, its rim lit along its top and left as the casing's frame is, a bolt in each corner
+  half under the rim of a pipe joined to it, and a raised neck round a dark bore. A condenser's heads the same flange
+  round a dished head, domed and lit on its upper left round the outlet. The condenser's shell is shaded round in the
+  casing's tones with faint mill scale and a girth seam a quarter of the way from each end; the vapour line is shaded
+  round in two-pixel steps, its end a bright wall round a dark bore inside its flange.
+
+**The blast furnace** (`tools/gen_blast_furnace.py`): every part of it built of Steel Casing is that casing's face,
+drawn by gen_casings at the size of the flat it is on. A stack ring's corners are the casing's own face. The hearth's
+jacket is one face its full 24 pixels tall on each flat (a face with half of one over it before), framed round and
+bolted at its corners as a wall of casing joins up. A stove's shell is one face 94 pixels tall up each flat, from its
+plinth to the band round its top, framed round and bolted only at its top and foot (a 12 by 16 face to each block, with
+two bolts, before): three textures now, `stove_shell` for its middle courses, `stove_shell_head` for its top layer and
+the four pixels under its band, and `stove_shell_foot` for the ten on the plinth's block, with a `stove_shell_head`
+model for the top layer. The cones, the rings' tops and the jacket's and stoves' caps take the casing's shades
+(`CASING_TONES` on its palette, in place of ten hand-picked shades). The stone bricks, the bosh's and bustle's steel
+pipes, the hopper, the ducts and the Bessemer converter are as they were.
+
+**Tests.** New `CasingLookTests.theSteelColumnAndBlastFurnaceAreDrawnAsTheSteelCasing`: a lone section's top and a stack
+ring's corner are the Steel Casing's face pixel for pixel, and every block's worth of every texture of the column, its
+condenser and vapour line, fresh and rusted, and of the furnace's casing parts is opaque, nothing under luma 22, its
+darkest 2% at least a quarter of its mean (measured 0.37 to 0.94; its darkest pixel luma 26).
+
+**Checked** on 2026-12-05. `./gradlew build`: `esoterra-core-1.20.1-0.103.0.jar`, 10,490,596 bytes, SHA-256
+`5a62f81b…16c10db0`, in `builds` with its zip; its `mods.toml` says 0.103.0, its assets are byte for byte the
+repository's (10,073 files) and no PNG carries `caBX`. GameTests in a fresh test world: 756 of 756 plain and 764 of 764
+with `-Pcompanions`. gen_assets run twice: the second run changed nothing. In a dev client on a flat world, with
+Ponder's builds of the column and the furnace and its stove placed as structures, a column two wide, a rusted one and
+0.101.0's row of casings, each photographed from the same place with 0.102.0's assets and with these
+(`builds/screenshots/0.103.0`: `steel-casing`, `blast-furnace`, `steel-column` and `steel-column-close`, each
+`-before-after.png`). Drafts that failed there: two bolts stacked down the middle of each block of a stove read as a
+wall of dominoes, so its shell joined up; the vapour line's shading in eight tones read as fluted. One review round,
+Claude's own, of the code and the measured textures: it found the column's bolt shadows under luma 22, now lifted, and
+two docstrings out of date (gen_air_art's still said it drew with gen_column's plate painter); fixed.

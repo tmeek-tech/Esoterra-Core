@@ -68,6 +68,55 @@ public class CasingLookTests {
 		h.succeed();
 	}
 
+	/**
+	 * Every texture of the steel column, its condenser and vapour line, fresh and rusted, and of the blast furnace's
+	 * casing (its hearth's jacket, its stack rings' corners and its stoves' shells), drawn as the Steel Casing's family.
+	 */
+	private static final String[] STEEL_FAMILY = { "steel_column_section", "steel_column_section_connected",
+		"steel_column_section_top", "steel_column_section_top_connected", "steel_column_flange", "steel_column_nozzle",
+		"steel_condenser_shell", "steel_condenser_head", "steel_vapour_line", "steel_vapour_line_end",
+		"exposed_steel_column_section", "exposed_steel_column_section_connected", "exposed_steel_column_section_top",
+		"exposed_steel_column_section_top_connected", "exposed_steel_column_flange", "exposed_steel_column_nozzle",
+		"exposed_steel_condenser_shell", "exposed_steel_condenser_head", "exposed_steel_vapour_line",
+		"exposed_steel_vapour_line_end", "blast_furnace/hearth_side", "blast_furnace/stack_corner",
+		"blast_furnace/stove_shell", "blast_furnace/stove_shell_head", "blast_furnace/stove_shell_foot" };
+
+	/**
+	 * 0.103.0 (Taran: "Can you actually use the bolted plate texture for steel casings and also draw new textures for the
+	 * steel column and the blast furnace that look like part of the same family? Make sure the textures keep up with
+	 * Create's quality."): a lone steel column section's top is the Steel Casing's own face, and so is each corner of a
+	 * blast furnace's stack ring, built of Steel Casing there; and every block's worth of every texture of the family
+	 * is drawn as cleanly as the casings, with their depth but nothing near-black.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void theSteelColumnAndBlastFurnaceAreDrawnAsTheSteelCasing(GameTestHelper h) {
+		BufferedImage casing = texture("steel_casing");
+		same(h, "steel_column_section_top", texture("steel_column_section_top"), 0, 0, casing);
+		same(h, "blast_furnace/stack_corner", texture("blast_furnace/stack_corner"), 8, 0, casing);
+		for (String name : STEEL_FAMILY) {
+			BufferedImage image = texture(name);
+			h.assertTrue(image.getWidth() % 16 == 0 && image.getHeight() % 16 == 0,
+				name + " should be whole blocks' worth, not " + image.getWidth() + " x " + image.getHeight());
+			for (int ty = 0; ty < image.getHeight() / 16; ty++)
+				for (int tx = 0; tx < image.getWidth() / 16; tx++)
+					clean(h, name + " at " + tx * 16 + ", " + ty * 16, image, tx * 16, ty * 16);
+		}
+		h.succeed();
+	}
+
+	/** A block texture by its path under textures/block, without .png. */
+	private static BufferedImage texture(String name) {
+		String[] path = ("textures/block/" + name + ".png").split("/");
+		return FluidLookTests.read(SandMoldTests.resource(path));
+	}
+
+	/** Whether the 16 pixels square of {@code image} at (x0, y0) are {@code face}'s, pixel for pixel. */
+	private static void same(GameTestHelper h, String name, BufferedImage image, int x0, int y0, BufferedImage face) {
+		for (int i = 0; i < 256; i++)
+			h.assertTrue(image.getRGB(x0 + i % 16, y0 + i / 16) == face.getRGB(i % 16, i / 16), String.format(
+				"%s should be the Steel Casing's face at %d, %d, as the block it is built of", name, i % 16, i / 16));
+	}
+
 	/** A face of 16 pixels at (x0, y0): opaque, nothing near-black, its darkest 2% at least a quarter of its mean. */
 	private static void clean(GameTestHelper h, String name, BufferedImage image, int x0, int y0) {
 		double[] luma = new double[256];

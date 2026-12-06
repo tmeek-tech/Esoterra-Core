@@ -87,32 +87,35 @@ CORNERS = ('tl', 'tr', 'bl', 'br')
 class Layout:
     """Which part of a face each pixel is: frame (the side it lies along and how deep into the frame it is, 0 at
     the block's edge), a corner of frame where the wall turns in (a notch: its corner and depth), or panel (with the
-    framed sides it lies against, for the shadow the frame casts on it)."""
+    framed sides it lies against, for the shadow the frame casts on it). A face is 16 pixels square, as a block's is,
+    unless `size` gives another (a narrower flat of the blast furnace's casing, say)."""
 
-    def __init__(self, edges, notches, width, rounded=0):
+    def __init__(self, edges, notches, width, rounded=0, size=(16, 16)):
         self.edges, self.width = edges, width
+        self.w, self.h = size
+        r, b = self.w - 1, self.h - 1
         self.notches = tuple(notches or ())
         self.cells = {}
         w = width
-        for y in range(16):
-            for x in range(16):
+        for y in range(self.h):
+            for x in range(self.w):
                 near = []
                 if 't' in edges and y < w:
                     near.append(('t', y))
-                if 'b' in edges and y > 15 - w:
-                    near.append(('b', 15 - y))
+                if 'b' in edges and y > b - w:
+                    near.append(('b', b - y))
                 if 'l' in edges and x < w:
                     near.append(('l', x))
-                if 'r' in edges and x > 15 - w:
-                    near.append(('r', 15 - x))
+                if 'r' in edges and x > r - w:
+                    near.append(('r', r - x))
                 if near:
                     d = min(n[1] for n in near)
                     sides = ''.join(sorted((s for s, dd in near if dd == d), key='tblr'.index))
                     self.cells[(x, y)] = ('frame', sides, d)
                     continue
                 for n in self.notches:
-                    dx = x if n[1] == 'l' else 15 - x
-                    dy = y if n[0] == 't' else 15 - y
+                    dx = x if n[1] == 'l' else r - x
+                    dy = y if n[0] == 't' else b - y
                     if dx < w and dy < w:
                         self.cells[(x, y)] = ('notch', n, max(dx, dy))
                         break
@@ -127,8 +130,8 @@ class Layout:
                 for dx in range(rounded):
                     for dy in range(rounded):
                         if dx + dy < rounded:
-                            x = w + dx if corner[1] == 'l' else 15 - w - dx
-                            y = w + dy if corner[0] == 't' else 15 - w - dy
+                            x = w + dx if corner[1] == 'l' else r - w - dx
+                            y = w + dy if corner[0] == 't' else b - w - dy
                             self.cells[(x, y)] = ('frame', corner, w - 1)
                             self.round.add((x, y))
         for (x, y), cell in list(self.cells.items()):
@@ -153,8 +156,8 @@ class Layout:
         once-a-block detail such as a bolt goes on, as (corner, x and y of its corner pixel)."""
         out = []
         for corner in CORNERS:
-            x = 0 if corner[1] == 'l' else 15
-            y = 0 if corner[0] == 't' else 15
+            x = 0 if corner[1] == 'l' else self.w - 1
+            y = 0 if corner[0] == 't' else self.h - 1
             if (corner[0] in self.edges and corner[1] in self.edges) or corner in self.notches:
                 out.append((corner, x, y))
         return out
@@ -176,10 +179,10 @@ def wobble(x, y, side, amount):
     return amount * ((u * 5 + (3 if side in ('b', 'r') else 0)) % 7 - 3) / 3
 
 
-def draw(fn):
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
+def draw(fn, size=(16, 16)):
+    img = Image.new('RGBA', size)
+    for y in range(size[1]):
+        for x in range(size[0]):
             img.putpixel((x, y), tuple(fn(x, y)) + (255,))
     return img
 
@@ -200,13 +203,25 @@ def lift(c, floor):
     return tuple(clamp(v * floor / lum) for v in c)
 
 
-def shade(px, x, y, k):
+def off_black(img):
+    """img with its darkest pixels lifted to luma DARKEST: where shadows overlap (a ring's corner, a bolt's shadow on
+    it) they stop short of black, as everywhere in the mod."""
+    px = img.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            c = px[x, y][:3]
+            if luma(c) < DARKEST:
+                put(px, x, y, lift(c, DARKEST))
+    return img
+
+
+def shade(px, x, y, k, size=(16, 16)):
     """Darken what is drawn at x, y by a share of its own lightness (a shadow cast on it)."""
-    if 0 <= x < 16 and 0 <= y < 16:
+    if 0 <= x < size[0] and 0 <= y < size[1]:
         put(px, x, y, dim(px[x, y][:3], k))
 
 
-def boss(px, pal, x, y, tones, cast=0.68):
+def boss(px, pal, x, y, tones, cast=0.68, size=(16, 16)):
     """A raised head (a rivet, a bolt, a screw) of len(tones) pixels square at x, y: each pixel's tone given, lit on
     its upper left, and the shadow it casts a pixel down and to the right of it."""
     n = len(tones)
@@ -214,8 +229,20 @@ def boss(px, pal, x, y, tones, cast=0.68):
         for i in range(n):
             put(px, x + i, y + j, tone(pal, tones[j][i]))
     for i in range(1, n + 1):
-        shade(px, x + n, y + i, cast)
-        shade(px, x + i, y + n, cast)
+        shade(px, x + n, y + i, cast, size)
+        shade(px, x + i, y + n, cast, size)
+
+
+def corner_head(layout, corner, n):
+    """Where an n-pixel head goes in a corner of a face's panel, three pixels in from its edges (its top left): in
+    the middle across (or up) a face too narrow (or short) for two side by side, as on the blast furnace's stove."""
+    x = 3 if corner[1] == 'l' else layout.w - 3 - n
+    if layout.w - 3 - n < 3 + n + 1:
+        x = (layout.w - n) // 2
+    y = 3 if corner[0] == 't' else layout.h - 3 - n
+    if layout.h - 3 - n < 3 + n + 1:
+        y = (layout.h - n) // 2
+    return x, y
 
 
 RIVET = ((1.35, 0.85), (0.75, 0.3))
@@ -249,8 +276,8 @@ class Design:
     def notch(self, pal, corner, d, x, y):
         """A corner of frame where a wall of casing turns in, as Create draws it: the ends of two frames meeting, the
         lip's tone at its inner pixel."""
-        dx = x if corner[1] == 'l' else 15 - x
-        dy = y if corner[0] == 't' else 15 - y
+        dx = x if corner[1] == 'l' else self.size[0] - 1 - x
+        dy = y if corner[0] == 't' else self.size[1] - 1 - y
         if self.width == 2 and (dx == 0) != (dy == 0):
             return mix(self.frame(pal, corner, 0, x, y), self.frame(pal, corner, 1, x, y), 0.5)
         return self.frame(pal, corner, min(dx, dy) if self.width > 2 else d, x, y)
@@ -275,8 +302,12 @@ class Design:
                 k *= v
         return k
 
-    def face(self, pal, edges='tblr', notches=()):
-        layout = Layout(edges, notches, self.width, self.rounded)
+    def face(self, pal, edges='tblr', notches=(), size=(16, 16), details=True):
+        """A face `size` pixels across (16 square, a block's, unless given) framed on `edges`, notched at `notches`:
+        the image and its Layout. With details off, its frame and panel alone, for a block of the family that puts
+        its own bolts on them (the steel column's sections)."""
+        self.size = size
+        layout = Layout(edges, notches, self.width, self.rounded, size)
 
         def fn(x, y):
             kind, a, d = layout.cells[(x, y)]
@@ -285,17 +316,11 @@ class Design:
             if kind == 'notch':
                 return self.notch(pal, a, d, x, y)
             return dim(self.panel(pal, x, y), self.shadow(a, d))
-        img = draw(fn)
+        img = draw(fn, size)
         px = img.load()
-        self.details(px, pal, layout)
-        # where shadows overlap (a ring's corner, a bolt's shadow on it) they stop short of black, as everywhere in
-        # the mod: nothing darker than luma DARKEST
-        for y in range(16):
-            for x in range(16):
-                c = px[x, y][:3]
-                if luma(c) < DARKEST:
-                    put(px, x, y, lift(c, DARKEST))
-        return img, layout
+        if details:
+            self.details(px, pal, layout)
+        return off_black(img), layout
 
 
 def along_edges(layout, inset, every=4, first=3):
@@ -303,10 +328,12 @@ def along_edges(layout, inset, every=4, first=3):
     from block to block: the top left pixel of each 2-pixel head, as (x, y). A head that would straddle a block's edge
     where the wall runs on is drawn in halves, one in each block."""
     out = set()
-    span = [u for u in range(-1, 16) if (u - first) % every == 0]
-    for u in span:
-        for e, (x, y) in (('t', (u, inset)), ('b', (u, 14 - inset)), ('l', (inset, u)), ('r', (14 - inset, u))):
-            if e in layout.edges:
+    for u in range(-1, max(layout.w, layout.h)):
+        if (u - first) % every:
+            continue
+        for e, (x, y), length in (('t', (u, inset), layout.w), ('b', (u, layout.h - 2 - inset), layout.w),
+                                  ('l', (inset, u), layout.h), ('r', (layout.w - 2 - inset, u), layout.h)):
+            if e in layout.edges and u < length:
                 out.add((x, y))
     return out
 
@@ -318,12 +345,12 @@ def heads(px, pal, layout, places, tones=RIVET, cast=0.68):
         for j in range(n):
             for i in range(n):
                 xx, yy = x + i, y + j
-                if 0 <= xx < 16 and 0 <= yy < 16 and layout.kind(xx, yy) == 'panel':
+                if 0 <= xx < layout.w and 0 <= yy < layout.h and layout.kind(xx, yy) == 'panel':
                     put(px, xx, yy, tone(pal, tones[j][i]))
         for i in range(1, n + 1):
             for xx, yy in ((x + n, y + i), (x + i, y + n)):
-                if 0 <= xx < 16 and 0 <= yy < 16 and layout.kind(xx, yy) == 'panel':
-                    shade(px, xx, yy, cast)
+                if 0 <= xx < layout.w and 0 <= yy < layout.h and layout.kind(xx, yy) == 'panel':
+                    shade(px, xx, yy, cast, (layout.w, layout.h))
 
 
 # ------------------------------------------------------------------------------------------------ iron
@@ -353,7 +380,7 @@ class IronOnLog(Design):
         row, board = y % 4, (y // 4) % 4
         if row == 3:
             return tone(SPRUCE, -0.4)  # the gap under each board
-        return tone(SPRUCE, (0.85, 0.55, 0.32)[row] + self.grain[board][x])
+        return tone(SPRUCE, (0.85, 0.55, 0.32)[row] + self.grain[board][x % 16])
 
     nails = ((3, 2), (12, 2), (3, 13), (12, 13))
 
@@ -362,12 +389,13 @@ class IronOnLog(Design):
 
     def details(self, px, pal, layout):
         # an iron nail's head in each corner of the boards, and its shadow
+        size = (layout.w, layout.h)
         for corner, x, y in layout.corners():
-            nx = 3 if corner[1] == 'l' else 12
-            ny = 2 if corner[0] == 't' else 13
+            nx = 3 if corner[1] == 'l' else layout.w - 4
+            ny = 2 if corner[0] == 't' else layout.h - 3
             put(px, nx, ny, tone(pal, 1.1))
-            shade(px, nx + 1, ny + 1, 0.62)
-            shade(px, nx + 1, ny, 0.8)
+            shade(px, nx + 1, ny + 1, 0.62, size)
+            shade(px, nx + 1, ny, 0.8, size)
 
 
 class IronRiveted(Design):
@@ -379,11 +407,11 @@ class IronRiveted(Design):
         self.n = periodic_noise(random.Random(4201), ((8, 0.5), (4, 0.3), (2, 0.2)))
 
     def panel(self, pal, x, y):
-        return tone(pal, 0.12 + 0.2 * (self.n[y][x] - 0.5))
+        return tone(pal, 0.12 + 0.2 * (self.n[y % 16][x % 16] - 0.5))
 
     def details(self, px, pal, layout):
         for corner, x, y in layout.corners():
-            boss(px, pal, 3 if corner[1] == 'l' else 11, 3 if corner[0] == 't' else 11, RIVET)
+            boss(px, pal, *corner_head(layout, corner, 2), RIVET, size=(layout.w, layout.h))
 
 
 class IronPanelled(Design):
@@ -400,13 +428,13 @@ class IronPanelled(Design):
         self.n = periodic_noise(random.Random(4301), ((4, 0.6), (2, 0.4)))
 
     def notch(self, pal, corner, d, x, y):
-        dx = x if corner[1] == 'l' else 15 - x
-        dy = y if corner[0] == 't' else 15 - y
+        dx = x if corner[1] == 'l' else self.size[0] - 1 - x
+        dy = y if corner[0] == 't' else self.size[1] - 1 - y
         return self.frame(pal, corner, min(dx, dy), x, y)
 
     def panel(self, pal, x, y):
         # sand-cast: a fine, even grain
-        return tone(pal, 0.16 + 0.16 * (self.n[y][x] - 0.5))
+        return tone(pal, 0.16 + 0.16 * (self.n[y % 16][x % 16] - 0.5))
 
 
 # ------------------------------------------------------------------------------------------------ steel
@@ -422,11 +450,11 @@ class SteelBolted(Design):
         self.n = periodic_noise(random.Random(4401), ((8, 0.55), (4, 0.3), (2, 0.15)))
 
     def panel(self, pal, x, y):
-        return tone(pal, 0.36 + 0.22 * (self.n[y][x] - 0.5))
+        return tone(pal, 0.36 + 0.22 * (self.n[y % 16][x % 16] - 0.5))
 
     def details(self, px, pal, layout):
         for corner, x, y in layout.corners():
-            boss(px, pal, 3 if corner[1] == 'l' else 10, 3 if corner[0] == 't' else 10, BOLT, cast=0.62)
+            boss(px, pal, *corner_head(layout, corner, 3), BOLT, cast=0.62, size=(layout.w, layout.h))
 
 
 class SteelLouvred(Design):
@@ -450,14 +478,14 @@ class SteelRiveted(Design):
         self.n = periodic_noise(random.Random(4501), ((8, 0.5), (4, 0.5)))
 
     def panel(self, pal, x, y):
-        return tone(pal, 0.34 + 0.16 * (self.n[y][x] - 0.5))
+        return tone(pal, 0.34 + 0.16 * (self.n[y % 16][x % 16] - 0.5))
 
     def details(self, px, pal, layout):
         # a rivet every four pixels a pixel in from each framed side, running on evenly along a wall; softer than a
         # lone rivet, so that a row of them reads as a seam rather than as dots
         places = along_edges(layout, 3)
         for corner in layout.notches:
-            places.add((3 if corner[1] == 'l' else 11, 3 if corner[0] == 't' else 11))
+            places.add((3 if corner[1] == 'l' else layout.w - 5, 3 if corner[0] == 't' else layout.h - 5))
         heads(px, pal, layout, places, ((1.0, 0.7), (0.58, 0.36)), 0.78)
 
 
@@ -478,7 +506,7 @@ class AluminiumBrushed(Design):
         self.streak = [[rows[y] + rnd.uniform(-0.05, 0.05) for _ in range(16)] for y in range(16)]
 
     def panel(self, pal, x, y):
-        return tone(pal, 0.14 + self.streak[y][x])
+        return tone(pal, 0.14 + self.streak[y % 16][x % 16])
 
 
 class AluminiumRibbed(Design):
@@ -526,7 +554,7 @@ class TitaniumBevel(Design):
         self.grain = [[rnd.uniform(-0.03, 0.03) for _ in range(16)] for _ in range(16)]
 
     def panel(self, pal, x, y):
-        return tone(pal, 0.4 + self.streak[y] + self.grain[y][x])
+        return tone(pal, 0.4 + self.streak[y % 16] + self.grain[y % 16][x % 16])
 
 
 class TitaniumWaffle(Design):
@@ -566,13 +594,13 @@ class TitaniumSocket(Design):
         self.grain = [[rnd.uniform(-0.05, 0.05) for _ in range(16)] for _ in range(16)]
 
     def panel(self, pal, x, y):
-        return tone(pal, 0.4 + self.grain[y][x])
+        return tone(pal, 0.4 + self.grain[y % 16][x % 16])
 
     SCREW = ((0.9, 1.3, 0.8), (1.2, -0.2, 0.55), (0.7, 0.45, 0.28))
 
     def details(self, px, pal, layout):
         for corner, x, y in layout.corners():
-            boss(px, pal, 3 if corner[1] == 'l' else 10, 3 if corner[0] == 't' else 10, self.SCREW, cast=0.62)
+            boss(px, pal, *corner_head(layout, corner, 3), self.SCREW, cast=0.62, size=(layout.w, layout.h))
 
 
 DESIGNS = {

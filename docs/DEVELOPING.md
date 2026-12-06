@@ -62,7 +62,9 @@ cokes, the iron bloom, slag, bauxite, rutile, the briquettes, titanium sponge an
 (`tools/gen_ingredient_items.py`), and the chemicals' items and the new colours' dyes shaded as vanilla shades its
 items (`tools/gen_chem_items.py`). The Iron, Steel, Aluminium and Titanium Casings, and so the faces of everything
 built on them, are drawn as Create draws its casings, each metal in one of three designs (`tools/gen_casings.py`;
-`CASING_DESIGNS` in gen_assets says which). Each molten metal's still and flowing textures are drawn in its own
+`CASING_DESIGNS` in gen_assets says which). The steel column, its condenser and vapour line (`tools/gen_column.py`) and
+the blast furnace's parts built of Steel Casing (`tools/gen_blast_furnace.py`) are cut from the Steel Casing's design,
+at whatever size a face needs (`Design.face(size=...)`), so they change with it. Each molten metal's still and flowing textures are drawn in its own
 colours (`tools/gen_molten.py`), the hot metals glowing and those that melt low shining like liquid silver. The
 chemical works' other liquids and gases are drawn as what they are (`tools/gen_fluids.py`): thin ones clear, oils and
 tars glossy, cloudy ones milky, the melts glowing, the cryogenic ones boiling and the gases a haze, and crude oil, which
