@@ -60,7 +60,7 @@
 			description: [
 				"Native sulfur crusts the rock round lava deep underground."
 				""
-				"Crude oil's sour gas carries more, as hydrogen sulfide, which poisons and flashes. Pipe the gas through a vat of red mud, then air the foul mud in an open basin. At scale, wash it with soda ash and burn the hydrogen sulfide over alumina in a Steel Furnace into molten sulfur, as refineries still do, by a process from 1883."
+				"Crude oil's sour gas carries more, as hydrogen sulfide, which poisons and flashes. Pipe the gas through a vat of red mud, then air the foul mud in an open basin. At scale, wash it with soda ash and burn the hydrogen sulfide over alumina in a Steel Furnace into molten sulfur, as refineries still do, by a process from 1883: most of the world's sulfur now comes from cleaning oil and gas, not from mines."
 				""
 				"&7Ponder: sulfur.&r"
 			]
@@ -85,7 +85,7 @@
 				"4E069455AC7A5FE8"
 			]
 			description: [
-				"Burn ammonia and oxygen over platinum gauze in a &cSearing&r Steel Furnace for nitrogen dioxide, a brown, poisonous haze. Stir it with water in a vat for nitric acid, or with caustic soda for sodium nitrite. Patented in 1902, burning ammonia over platinum still makes nearly all nitric acid."
+				"Burn ammonia and oxygen over platinum gauze in a &cSearing&r Steel Furnace for nitrogen dioxide, a brown, poisonous haze. Stir it with water in a vat for nitric acid, or with caustic soda for sodium nitrite. Patented in 1902, burning ammonia over platinum still makes nearly all nitric acid, the gas touching the gauze for about a thousandth of a second."
 				""
 				"Every coal tar dye needs nitric acid, so make plenty."
 			]
@@ -134,7 +134,7 @@
 				"1507C0D6C030E902"
 			]
 			description: [
-				"Soda ash and nitric acid give saltpetre, and saltpetre with sulfur and charcoal gives gunpowder, the mix Chinese alchemists stumbled on in the 9th century while looking for an elixir of life. The creepers can keep theirs."
+				"Soda ash and nitric acid give saltpetre, and saltpetre with sulfur and charcoal gives gunpowder, the mix Chinese alchemists stumbled on in the 9th century while looking for an elixir of life. One of their books warns it had burnt alchemists' hands and faces, and the house down. The creepers can keep theirs."
 			]
 			id: "262F85A1AF5BF3FC"
 			optional: true

@@ -65,7 +65,7 @@
 			description: [
 				"Iron, copper, zinc, tin, lead, gold, coal, lapis and diamonds come from real minerals now, in a few big ore bodies that take on the rock they run through. Coal lies in flat seams, lapis in lenses of white marble, diamonds in pipes of dark kimberlite."
 				""
-				"Nothing on the surface gives one away. A shovel turns up bog iron in swamp mud, which kept the Vikings in iron, and tin pebbles under some rivers. Gold quartz and diamonds want an iron pickaxe."
+				"Nothing on the surface gives one away. A shovel turns up tin pebbles under some rivers, and bog iron in swamp mud, which kept the Vikings in iron: a thousand years ago they smelted it in Newfoundland, at North America's first known ironworks. Gold quartz and diamonds want an iron pickaxe."
 				""
 				"&7Each mineral's tooltip says where it's found.&r"
 			]
@@ -287,7 +287,7 @@
 				"690A67A6D21199B1"
 			]
 			description: [
-				"Fire coal at &6Hot&r and it cokes into Coal Coke, which burns &cSearing&r, the heat iron needs, and lasts twice as long. Iron was first smelted with coke in 1709, so ironworks no longer had to eat forests for charcoal."
+				"Fire coal at &6Hot&r and it cokes into Coal Coke, which burns &cSearing&r, the heat iron needs, and lasts twice as long. Iron was first smelted with coke in 1709, so ironworks no longer had to eat forests: a furnace on charcoal could clear a square kilometre of woodland a year."
 				""
 				"Coking also leaves coal tar in a tank inside the Furnace. Past a bucket it burns off at the chimney, so ignore it for now. Later, that black goo is one of the most useful things you make."
 			]
@@ -312,7 +312,7 @@
 			description: [
 				"A turning Bellows blows into whatever its nozzle faces. A fire it fans burns a level hotter, up to &cSearing&r, and its fuel twice as fast. A fanned campfire under a Furnace makes it &6Hot&r for free."
 				""
-				"So charcoal reaches &cSearing&r with no coke at all, hot enough to melt copper, as Egyptian smiths knew: a tomb painting 3,500 years old shows them treading bellows to heat a crucible."
+				"So charcoal reaches &cSearing&r with no coke at all, hot enough to melt copper, as Egyptian smiths knew: a tomb painting 3,500 years old shows them heating a crucible on leather bellows, each worker rocking from one bag to the other and pulling the empty one up by a string."
 				""
 				"Turn it with a hand crank, or a water wheel, which takes a wooden shaft and no andesite alloy."
 				""
@@ -393,7 +393,7 @@
 				"72D10DA6E05DEDBB"
 			]
 			description: [
-				"Three copper to one tin, packed in clay as a bronze mix and fired &6Hot&r, come out as four bronze ingots, and the crucible alloys them too. Tin is the precious part: Bronze Age traders carried it thousands of kilometres."
+				"Three copper to one tin, packed in clay as a bronze mix and fired &6Hot&r, come out as four bronze ingots, and the crucible alloys them too. Tin is the precious part: Bronze Age traders carried it thousands of kilometres, and wrecks off Israel over 3,000 years old held tin mined in Britain."
 				""
 				"Bronze tools last three times as long as flint, and there's a sword. Gold quartz and diamonds still want iron."
 			]
@@ -417,7 +417,7 @@
 				"72D10DA6E05DEDBB"
 			]
 			description: [
-				"Melt copper and zinc in one crucible at &cSearing&r and pour brass, which is more than real smiths could do for centuries: zinc boils at 907 °C, before copper even melts, so they soaked zinc vapour into hot copper instead."
+				"Melt copper and zinc in one crucible at &cSearing&r and pour brass, which is more than real smiths could do for centuries: zinc boils at 907 °C, before copper even melts, so they soaked zinc vapour into hot copper instead, which is how Rome made its brass coins."
 				""
 				"Zinc comes from sphalerite: roast it &6Hot&r into zinc calcine, which melts &cSearing&r. You'll want brass for Mechanical Crafters, which come in nothing else."
 			]
@@ -519,7 +519,7 @@
 			description: [
 				"Wooden parts come in every wood for next to nothing, and they're the weakest: supports stop at 64 RPM, and the shafts carry less load than anything else."
 				""
-				"So put a wooden shaft between an engine and a risky machine. When the machine gets greedy, the wood snaps first. Real machines do the same with shear pins."
+				"So put a wooden shaft between an engine and a risky machine. When the machine gets greedy, the wood snaps first. Real machines do the same with shear pins: when a snowblower swallows a rock, a cheap pin snaps and the gearbox lives."
 			]
 			id: "643571303D419E55"
 			optional: true
@@ -568,7 +568,7 @@
 				"6F4FB5DE38534281"
 			]
 			description: [
-				"Copper weathers within a day, anywhere, which took the Statue of Liberty two or three decades. Iron only rusts while wet, so indoor machines stay clean. Each block stops at a stage of its own, and every stage adds a little friction at a support."
+				"Copper weathers within a day, anywhere, which took the Statue of Liberty about twenty years. In 1906 Congress voted money to paint it, until the public protested and engineers found the green was protecting the copper. Iron only rusts while wet, so indoor machines stay clean. Each block stops at a stage of its own, and every stage adds a little friction at a support."
 				""
 				"Honeycomb seals a block as it is, and an axe scrapes it back a stage."
 			]

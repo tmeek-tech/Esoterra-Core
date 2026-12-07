@@ -16,7 +16,7 @@
 			description: [
 				"Titanium has to be dug for, and deep. Ilmenite lies in stacked black seams low in the Basalt Galleries, from y -689 down, and nothing gives a seam away, so search the halls' walls and mind the lava's tide. (No Galleries? Then it's the deepslate, y -60 to -16.)"
 				""
-				"Crushing wheels, built on Mechanical Crafters, grind it into black sand. Unlikely as it looks, that's where titanium starts."
+				"Crushing wheels, built on Mechanical Crafters, grind it into black sand. Unlikely as it looks, that's where titanium starts: it was first found in 1791, in black sand from a Cornish valley."
 			]
 			id: "374660BCC5E1AEFA"
 			rewards: [ ]
@@ -83,7 +83,7 @@
 				"5AF40633E36AE46C"
 			]
 			description: [
-				"Chlorine run over a briquette in a &bBlazing&r Steel Furnace comes off as titanium tetrachloride, a gas that fumes into white smoke and acid mist if it gets loose. Stir it in a vat with molten sodium for titanium sponge and salt, and the salt goes round again. That's how the first pure titanium was made, in 1910."
+				"Chlorine run over a briquette in a &bBlazing&r Steel Furnace comes off as titanium tetrachloride, a gas that fumes into white smoke and acid mist if it gets loose. Stir it in a vat with molten sodium for titanium sponge and salt, and the salt goes round again. That's how the first pure titanium was made, in 1910, nearly 120 years after the metal was found."
 			]
 			id: "21B67815CE8A2BA9"
 			rewards: [ ]
@@ -105,7 +105,7 @@
 				"19C6B7DF3104EC98"
 			]
 			description: [
-				"One of the two chemists behind aluminium's process built the first successful arc furnace for steel, in 1900. This one is a Power Grid multiblock, built a block at a time, with a transformer core on its gantry and three Carbon Electrodes hanging from it."
+				"One of the two chemists behind aluminium's process built the first successful arc furnace for steel, in 1900, and arcs now make over a quarter of the world's steel and most of America's. This one is a Power Grid multiblock, built a block at a time, with a transformer core on its gantry and three Carbon Electrodes hanging from it."
 				""
 				"It melts nothing until enough power runs through it, and run dry it overheats fast, so pipe water into its jacket."
 				""

@@ -64,7 +64,7 @@
 			description: [
 				"Only a Mechanical Press beats blister steel into steel ingots, and presses those into sheets."
 				""
-				"Much later, a crucible over &bBlazing&r heat alloys iron and coke straight into molten steel, four times as fast. That's crucible steel, first made in Europe in the 1740s by a clockmaker after better springs."
+				"Much later, a crucible over &bBlazing&r heat alloys iron and coke straight into molten steel, four times as fast. That's crucible steel, first made in Europe in the 1740s by a clockmaker after better springs. Local cutlers refused it as too hard to work, then, alarmed by French knives made of it, tried to have its export banned."
 			]
 			id: "77A54992179DB0AA"
 			rewards: [ ]
@@ -186,7 +186,7 @@
 				"647A0E78EA4E034F"
 			]
 			description: [
-				"A Hot Blast Stove burns the furnace's own top gas to heat its bricks, then blows air through them, just like the stoves that have stood beside real blast furnaces since 1860. Piped into the bosh, hot blast smelts twice as fast on the same coke. It's &cSearing&r, so steel pipes only."
+				"A Hot Blast Stove burns the furnace's own top gas to heat its bricks, then blows air through them, just like the stoves that have stood beside real blast furnaces since 1860. Piped into the bosh, hot blast smelts twice as fast on the same coke: the first hot blast, in 1828, cut the coal a ton of iron took by over a third. It's &cSearing&r, so steel pipes only."
 				""
 				"&7Ponder: the hot blast stove.&r"
 			]
@@ -213,7 +213,7 @@
 				"3A428122E3316CCD"
 			]
 			description: [
-				"Bessemer's converter, patented in 1856, made steel cheap, and it needs no fire. Fill it with molten pig iron and blow air through it: the carbon burns out, and that burning keeps the metal molten. Tip it to pour steel, and pipe in oxygen to blow five times as fast."
+				"Bessemer's converter, patented in 1856, made steel cheap, blowing a charge in about twenty minutes where cementation took a week, and it needs no fire. Fill it with molten pig iron and blow air through it: the carbon burns out, and that burning keeps the metal molten. Tip it to pour steel, and pipe in oxygen to blow five times as fast."
 				""
 				"&7Ponder: the Bessemer converter.&r"
 			]

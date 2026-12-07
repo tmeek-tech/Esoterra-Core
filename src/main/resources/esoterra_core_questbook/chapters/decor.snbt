@@ -36,7 +36,7 @@
 				"670869AA09CABEE6"
 			]
 			description: [
-				"A Spout of creosote soaks stripped logs and planks into creosote timber, with posts, fences and stairs of its own. It's what kept railway sleepers and telegraph poles from rotting."
+				"A Spout of creosote soaks stripped logs and planks into creosote timber, with posts, fences and stairs of its own. It's what kept railway sleepers and telegraph poles from rotting: a creosoted sleeper can last thirty years or more."
 			]
 			id: "24AEC0BA3B84E00B"
 			optional: true
@@ -104,7 +104,7 @@
 				"088A20E8DBCED8A2"
 			]
 			description: [
-				"Grind bog iron in a Millstone for ochre, the yellow earth people have painted with since the caves. Fire it at &6Hot&r and it burns red-brown: sienna. White dye pales them to tan and coral."
+				"Grind bog iron in a Millstone for ochre, the yellow earth people have painted with since the caves: one in South Africa held a workshop grinding it into pigment 100,000 years ago. Fire it at &6Hot&r and it burns red-brown: sienna. White dye pales them to tan and coral."
 			]
 			id: "521471F4E5D12286"
 			optional: true
@@ -131,7 +131,7 @@
 				"521471F4E5D12286"
 			]
 			description: [
-				"Each new colour's glazed terracotta is a Victorian encaustic tile, a style revived from medieval church floors. Four turned round join into a bigger figure."
+				"Each new colour's glazed terracotta is a Victorian encaustic tile, a style revived from medieval church floors and laid in about a thousand patterns down the US Capitol's corridors. Four turned round join into a bigger figure."
 			]
 			id: "16AA9B4C24DF3043"
 			optional: true
@@ -154,7 +154,7 @@
 				"72D10DA6E05DEDBB"
 			]
 			description: [
-				"Leave copper in vinegar in a basin with nothing over it and it grows verdigris, the green crust on old copper roofs. That's teal dye. White pales it to aqua."
+				"Leave copper in vinegar in a basin with nothing over it and it grows verdigris, the green crust on old copper roofs. Painters got their green the same way from Roman times on, hanging copper over soured wine. That's teal dye. White pales it to aqua."
 			]
 			id: "52125DB9A0BB3A7F"
 			optional: true
@@ -180,7 +180,7 @@
 			description: [
 				"Nitrate light oil into nitrobenzene, then cook that with iron and vinegar into aniline: all basin work."
 				""
-				"Every coal tar dye starts here, indigo included, which is only fair: aniline was first distilled out of indigo and is named for anil, the indigo plant."
+				"Every coal tar dye starts here, indigo included, which is only fair: aniline was first distilled out of indigo and is named for anil, the indigo plant, from the Sanskrit for dark blue."
 				""
 				"&7Ponder: aniline.&r"
 			]
@@ -271,7 +271,7 @@
 				"669786AA9FFC320E"
 			]
 			description: [
-				"Aniline and bleach make plum. Aniline made the first coal tar dye too: mauve, in 1856, when an 18-year-old trying to make a malaria drug started the synthetic dye industry by accident."
+				"Aniline and bleach make plum. Aniline made the first coal tar dye too: mauve, in 1856, when an 18-year-old trying to make a malaria drug started the synthetic dye industry by accident. Three years later Britain was so mad for it that a humour magazine diagnosed 'the mauve measles'."
 				""
 				"It's one of five colours only the dye works makes."
 			]
@@ -316,7 +316,7 @@
 				"669786AA9FFC320E"
 			]
 			description: [
-				"Indigo comes from phenylglycine melted with caustic soda, the melt aired into dye, which is still how nearly all the indigo in blue jeans is made. Sodamide in the melt triples it."
+				"Indigo comes from phenylglycine melted with caustic soda, the melt aired into dye, and sodamide in the melt triples it. That's still how nearly all the indigo in blue jeans is made. Synthetic indigo went on sale in 1897, and within 17 years India's indigo fields had shrunk by more than four-fifths."
 			]
 			id: "04E8B0802D9C849E"
 			rewards: [ ]
@@ -359,7 +359,7 @@
 				"3AC9A7994C4F9DC0"
 			]
 			description: [
-				"Latex runs under a jungle tree's bark. Fit a Tree Tap to a living trunk, one with its own leaves on top, and it drips into a basin or tank below, a millibucket a second: tap a grove, not a tree."
+				"Latex runs under a jungle tree's bark. Fit a Tree Tap to a living trunk, one with its own leaves on top, and it drips into a basin or tank below, a millibucket a second: tap a grove, not a tree, as real tappers do, working a few hundred trees a day."
 				""
 				"&7Ponder: the tree tap.&r"
 			]
@@ -410,7 +410,7 @@
 			]
 			dependency_requirement: "one_completed"
 			description: [
-				"A splash of vinegar sets latex into raw rubber: soft, sticky and no good on a wheel yet. Mixed hot with sulfur, it cures tough and springy: vulcanising, which Charles Goodyear worked out in 1839. Polybutadiene cures the same way."
+				"A splash of vinegar sets latex into raw rubber: soft, sticky and no good on a wheel yet. Mixed hot with sulfur, it cures tough and springy: vulcanising, which Charles Goodyear worked out in 1839. He died in debt, and the tyre company named after him came 38 years later, owing him nothing but the name. Polybutadiene cures the same way."
 			]
 			id: "2C1CE80B0EF2743E"
 			rewards: [ ]

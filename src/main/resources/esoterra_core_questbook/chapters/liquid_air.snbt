@@ -17,7 +17,7 @@
 				"44DB9B8C2FC1DCE2"
 			]
 			description: [
-				"An Encased Fan blowing into a Pressurizer's vessel feeds it air, and from 256 RPM the Pressurizer squeezes it hot. A Steel Condenser on coolant chills it, as water leaves it too warm, and an aluminium Expansion Valve lets it go, a fifth of it turning liquid. The rest comes out cold, ready for another lap: that's how air was first liquefied nonstop, in 1895."
+				"An Encased Fan blowing into a Pressurizer's vessel feeds it air, and from 256 RPM the Pressurizer squeezes it hot. A Steel Condenser on coolant chills it, as water leaves it too warm, and an aluminium Expansion Valve lets it go, a fifth of it turning liquid. The rest comes out cold, ready for another lap: that's how air was first liquefied nonstop, in 1895, at about three litres an hour."
 				""
 				"&7Ponder: the Expansion Valve.&r"
 			]
@@ -40,7 +40,7 @@
 				"6E06FDD802380DCB"
 			]
 			description: [
-				"Liquid air is cryogenic. Steel and iron pipes, pumps and tanks frost white, then crack and burst, and PVC fares no better. Copper, brass and aluminium take it, and tooltips say what cracks."
+				"Liquid air is cryogenic. Steel and iron pipes, pumps and tanks frost white, then crack and burst, and PVC fares no better. Copper, brass and aluminium take it: cold that makes steel brittle leaves them tough, which is why real liquid oxygen tanks are often aluminium. Tooltips say what cracks."
 				""
 				"Spilt, it boils off in seconds, freezing the water beside it."
 			]
@@ -119,7 +119,7 @@
 			description: [
 				"Press iron nuggets with alumina into iron catalyst pellets. Drop one in a Pressurizer's vessel and nitrogen and hydrogen squeeze into ammonia over &6Hot&r heat. The hydrogen comes off salt water split in a vat."
 				""
-				"Made this way since 1913, its fertiliser feeds about half the world: squeeze ammonia with carbon dioxide for urea, bone meal by the bucket."
+				"Made this way since 1913, ammonia's fertiliser feeds about half the world. Before that, farms relied on seabird droppings dug on islands off Peru, then saltpetre mined in Chile. Squeeze ammonia with carbon dioxide for urea, bone meal by the bucket."
 			]
 			id: "5242ADDF56F91A4D"
 			rewards: [ ]
@@ -140,7 +140,7 @@
 				"4A92C81CCC100231"
 			]
 			description: [
-				"Pipe argon into an Arc Furnace's sides and it blankets the melt: each sponge gives half an ingot more. Its name is Greek for 'lazy': it reacts with almost nothing, so it keeps the air off the hot metal."
+				"Pipe argon into an Arc Furnace's sides and it blankets the melt: each sponge gives half an ingot more. Its name is Greek for 'lazy': it reacts with almost nothing, which is why it keeps the air off the hot metal, and why nearly 1% of the air went unnoticed until 1894."
 				""
 				"Or have a Spout fill a glass tube with it for an argon tube, which glows violet with enough volts across it."
 				""
@@ -169,7 +169,7 @@
 			description: [
 				"Liquid air holds a little neon, a mB for every 55 buckets split: about its real share of air. It gathers at the very top of the air column, and only a pipe on the top face of its top section draws it off."
 				""
-				"A mB fills one of Power Grid's neon bulbs or regulator tubes."
+				"A mB fills one of Power Grid's neon bulbs or regulator tubes. Neon lights began with leftovers too: a French firm liquefying air had neon to spare, and showed the first neon tubes in Paris in 1910."
 			]
 			id: "24CA6F1827E4ACDA"
 			optional: true

@@ -10593,3 +10593,70 @@ pipes, and iron's at each rust stage; and a right-click with a wrench turning a 
 Create's partial rims either side (`builds/screenshots/0.106.0`). One review round, Claude's own, of the diff against
 Create's glass pipe code: every check Create makes for its glass pipe is by `instanceof`, so it takes these as its own,
 and the copper patina mixin goes by exact class, so they never weather as copper.
+
+## 145. The quest book's real-world notes expanded (0.107.0)
+
+Taran asked on 2026-12-07 at 16:36 UTC: "Can you expand on the real world references in the quest book to make them
+sound interesting and well researched?" Read as: every real-world note the book already had gains the detail that
+makes it worth reading, a number, a date or what actually happened, still inside the sentence about what it explains
+(0.96.0's rule), with no names players won't know (0.98.0's), and quests with no note get none. Built on main at
+0.106.0 (167b475b), the shared source. Only `tools/gen_quests.py` and the book it writes change, with a line each in
+`docs/DESIGN.md` and `docs/FEATURES.md`.
+
+- **The Hearth**: bog iron kept the Vikings in iron, smelted in Newfoundland a thousand years ago at North America's
+  first known ironworks; before coke (1709) a charcoal furnace could clear a square kilometre of woodland a year; the
+  Egyptian tomb painting's bellows workers rock from bag to bag and pull the empty one up by a string; 3,000-year-old
+  wrecks off Israel held tin mined in Britain; Rome made its brass coins from zinc vapour soaked into copper; a
+  snowblower's shear pin; Congress voted in 1906 to paint the Statue of Liberty until the public protested and
+  engineers found the green was protecting the copper.
+- **Bloom Iron and Steel**: bloomeries at about 1,200 °C, short of iron's 1,538; over two million tonnes of slag a
+  year sold to farmers by 1906; the cutlers who refused crucible steel as too hard to work, then, alarmed by French
+  knives made of it, tried to have its export banned; the first hot blast (1828) cutting the coal for a ton of iron by
+  over a third; Bessemer's converter, patented 1856, blowing a charge in about twenty minutes.
+- **Tar Spirit and Glass, Electricity, Electrolysis**: aspirin and saccharin found in coal tar; wood alcohol from
+  charring wood until 1923; twenty tonnes of kelp to a tonne of ash; Bakelite made in 1907 to stand in for shellac, an
+  insect resin; the lead-acid battery from 1859; sodium-sulfur cells at about 300 °C, first built by Ford for electric
+  cars; nine nines as one stray atom in a billion; the first battery (1800), copper and zinc in brine, by the man the
+  volt is named after; chlorine's Greek name and its weight against air.
+- **Aluminium**: the Bayer process made for cotton dyers' mordant; the Washington Monument capped in aluminium (1884)
+  when it cost as much as silver, two years before the process; over a tonne of red mud a tonne of alumina; glycol
+  sold in the 1920s as permanent antifreeze because it didn't boil away.
+- **Steel Furnace, Crude Oil, Liquid Air, Acids**: the first full-size polyethylene plant opening the day the Second
+  World War began, squeezing harder than the sea's deepest; a diesel squeezing its air into a twentieth; Linde's three
+  litres an hour in 1895; aluminium liquid oxygen tanks; guano from Peru, then Chilean saltpetre, before 1913; argon's
+  "lazy" and its 1% of the air unnoticed until 1894; neon tubes from an air plant's leftovers, Paris 1910; most sulfur
+  now from cleaning oil and gas, by a process of 1883; a thousandth of a second on the platinum gauze; the alchemists'
+  book warning that gunpowder burnt hands, faces and the house down.
+- **Titanium and the Moon**: titanium found in 1791 in black sand from a Cornish valley and first made pure in 1910;
+  the first successful arc furnace for steel (1900), arcs now making over a quarter of the world's steel and most of
+  America's; the Saturn V's first stage burning over 2,000 tonnes in two and a half minutes; the rocket equation of
+  1810, nearly a century before anyone flew a plane; shadowed craters colder than Pluto; hydrogen boiling at -253 °C;
+  armalcolite's ARM-AL-COL and its being found on Earth only later; Earth's air and magnetic field turning away the
+  solar wind that brings helium-3.
+- **Decor, Dyes and Off-Roading**: creosoted sleepers lasting thirty years or more; a 100,000-year-old ochre workshop
+  in a South African cave; about a thousand tile patterns down the US Capitol's corridors; painters' verdigris from
+  copper hung over soured wine since Roman times; aniline named from the Sanskrit for dark blue; "the mauve measles";
+  India's indigo fields shrinking by more than four-fifths within 17 years of synthetic indigo; tappers working a few
+  hundred trees a day; Goodyear dying in debt, 38 years before the tyre company that only took his name.
+
+53 of 169 quests are reworded, from 7,864 words to 8,548. Keys, titles, subtitles, tasks, icons, places and
+dependencies are untouched (compared quest by quest), so every quest id is as it was. `gen_quests.py`'s docstring
+gains the rule. Each fact was checked against a source before it went in, among them Parks Canada on L'Anse aux
+Meadows, the Metropolitan Museum on the Rekhmire tomb's bellows, Berger et al. (PLOS ONE 2019) on the Haifa tin
+ingots, the National Park Service on the Washington Monument's cap and Hopewell Furnace's woodland, the Architect of
+the Capitol on the Minton tiles, Henshilwood et al. (Science 2011) on Blombos Cave, NASA's Lunar Reconnaissance
+Orbiter on the cold craters, the USGS on recovered sulfur and the FAO on rubber tapping. Left out as not sure enough:
+Queen Victoria wearing mauve, the polyethylene plant's pressure as a figure (sources disagree, so it is set against
+the deepest sea instead) and a count of lac insects to a pound of shellac.
+
+One review round, Claude's own, re-reading every note against its source, found one fix: the ammonia quest named only
+Peru's guano as what farms used before 1913, when Chilean saltpetre had taken over from it; both are named now.
+
+**Checked** on 2026-12-07: `./gradlew build`: `esoterra-core-1.20.1-0.107.0.jar`, 10,544,069 bytes, SHA-256
+`33045120…dd7152f9`, in `builds` with its zip, carrying book f825774df596143d; GameTests 762 of 762 plain and 762 of
+762 with `-Pquests`, where FTB Quests loaded 15 chapters and 169 quests. `gen_quests.py` warns of nothing, and a
+second run changed nothing. No quest mentions JEI or names any of the people 0.98.0 took out.
+
+**Known gaps** (not to fix unless asked): the book wasn't opened in FTB Quests' own screen in a dev client, so its
+look there is judged from the text and FTB Quests' load count. While building, maven.ithundxr.dev/mirror answered 502
+for everything but Registrate; a local Gradle init script (not committed) limited it to Registrate for this build.

@@ -17,7 +17,7 @@
 			description: [
 				"Coking coal gives off coal tar, and charring logs wood spirit, into a tank in the Furnace. Pump either off from any side, or bucket it out."
 				""
-				"Remember that black goo? Gas works threw it away until chemists found dyes and medicines in it, and almost every chemical in this book starts with it too."
+				"Remember that black goo? Gas works threw it away until chemists found dyes, aspirin and even saccharin in it, and almost every chemical in this book starts with it too."
 				""
 				"&7Ponder: coal tar.&r"
 			]
@@ -41,7 +41,7 @@
 				"4718C7B7C98B7081"
 			]
 			description: [
-				"Charring logs gives off a little wood spirit per log: acetone, methanol and vinegar in one, waiting to be split. That's why methanol is still called wood alcohol."
+				"Charring logs gives off a little wood spirit per log: acetone, methanol and vinegar in one, waiting to be split. That's why methanol is still called wood alcohol: until 1923, nearly all of it came from charring wood."
 			]
 			id: "227161A851D43479"
 			rewards: [ ]
@@ -244,7 +244,7 @@
 			description: [
 				"Limestone or chalk fired at &cSearing&r burns to quicklime. Wash it into slaked lime, then mix that with soda ash and water for caustic soda. Fans do the washing and mixers the mixing, and both need iron sheet off the press."
 				""
-				"Soda ash comes from kelp, fired to ash and washed, as it did for the Scottish islanders who burned kelp by the ton in the 1700s, for glass and soap."
+				"Soda ash comes from kelp, fired to ash and washed, as it did for the Scottish islanders who burned kelp for glassworks and soapworks in the 1700s, some twenty tonnes of seaweed to a tonne of ash."
 			]
 			id: "2F5032893F65C980"
 			rewards: [ ]
@@ -321,7 +321,7 @@
 			description: [
 				"Press phenol and formaldehyde together in a heated basin and they set into Bakelite. It's an ingredient, never a material for parts."
 				""
-				"Power Grid's generator, the Electrolyser and the Spark Plug all take it. Electrics are where it began: it was first made in 1907, and most early batches went into electrical insulators."
+				"Power Grid's generator, the Electrolyser and the Spark Plug all take it. Electrics are where it began: it was first made in 1907 as a stand-in for shellac, an insect resin the electrical trade couldn't get enough of, and most early batches went into insulators."
 			]
 			id: "29CC8F5AB0429C0C"
 			rewards: [ ]

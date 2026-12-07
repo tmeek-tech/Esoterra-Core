@@ -221,7 +221,7 @@
 				"417852A32B92B847"
 			]
 			description: [
-				"Lead plates pasted with litharge in sulfuric acid, the battery that still starts cars, hold twice what Power Grid's Battery does, at any heat. It comes empty."
+				"Lead plates pasted with litharge in sulfuric acid hold twice what Power Grid's Battery does, at any heat. It's the first rechargeable battery, from 1859, and still the one that starts cars. It comes empty."
 				""
 				"Charged past full, it gasses acid fog that stings and rusts whatever's near. A Threshold Switch on it can stop the generator through a clutch."
 				""
@@ -250,7 +250,7 @@
 				"5AF40633E36AE46C"
 			]
 			description: [
-				"Molten sodium in a beta-alumina tube, molten sulfur round it, sealed in steel. It holds four times what Power Grid's Battery does and comes full, but works only with &eWarm&r heat or hotter under every block of its bottom, like the real ones backing up power grids, which run at about 300 °C."
+				"Molten sodium in a beta-alumina tube, molten sulfur round it, sealed in steel. It holds four times what Power Grid's Battery does and comes full, but works only with &eWarm&r heat or hotter under every block of its bottom, like the real ones, which run at about 300 °C. Ford first built them in the 1960s, for electric cars; later ones backed up whole power grids."
 				""
 				"&7Ponder: the Sodium-Sulfur Battery.&r"
 			]
@@ -299,7 +299,7 @@
 			description: [
 				"Crude silicon in a &6Hot&r Steel Furnace turns hydrogen chloride into crude trichlorosilane, a liquid that boils just under blood heat. Distil the iron out of it."
 				""
-				"Run it with hydrogen through a &bBlazing&r Steel Furnace and pure silicon settles in the tray, giving the hydrogen chloride back for another round. Chip-grade silicon is 99.9999999% pure: nine nines."
+				"Run it with hydrogen through a &bBlazing&r Steel Furnace and pure silicon settles in the tray, giving the hydrogen chloride back for another round. Chip-grade silicon is 99.9999999% pure: nine nines, or one stray atom in a billion."
 			]
 			id: "0E6220A88C8912E0"
 			rewards: [ ]

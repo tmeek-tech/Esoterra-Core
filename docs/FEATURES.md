@@ -630,7 +630,8 @@ Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to th
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
 and explains why it matters and the rule behind it in a line or two, pointing to Ponder for the rest; many tie in the
-real thing behind them, and when it happened. It never gives a layout or a recipe, so how each step is built is yours
+real thing behind them, when it happened and what surprised people at the time. It never gives a layout or a recipe,
+so how each step is built is yours
 to work out. Quests give no rewards, and every quest shows from the start, locked until the quests it truly needs are
 done (an ingredient, the machine, the heat it takes or what makes it work), with a word on why where the recipes don't
 show it. A later version of the mod updates the book only while nobody has changed it
