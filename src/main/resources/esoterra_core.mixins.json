@@ -52,6 +52,7 @@
     "HoneycombItemMixin",
     "HosePulleyFluidHandlerMixin",
     "ItemEntityMixin",
+    "ItemMixin",
     "ItemProviderEntryMixin",
     "KineticBlockEntityMixin",
     "KineticBlockMixin",

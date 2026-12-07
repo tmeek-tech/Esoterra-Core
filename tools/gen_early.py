@@ -17,6 +17,11 @@ knapped flint and a stick that leaves drop more often (flint/LeafSticksModifier,
 are no longer made: their recipes are off, the loot modifier written here swaps them for flint ones in any loot, and
 the code takes them out of JEI, the creative tabs, mobs' hands and trades (flint/OldTools). The Ponder scene's text is
 gen_assets' ponder_lang's, from FlintScenes.java.
+
+Loose flint (0.108.0, Taran's ask of 2026-12-07): flint is placeable, as one to four knobbly lumps in a block
+(flint/LooseFlintBlock, placed by flint/LooseFlint), and lies loose on cave floors near the surface
+(flint/LooseFlintFeature). Its texture, four models, blockstate, loot table, ground tag, name and world generation are
+written here.
 """
 from PIL import Image
 
@@ -43,6 +48,7 @@ def run(gen):
     weapon_attributes()
     ponder_schematics()
     lang()
+    loose_flint()
 
 
 # ------------------------------------------------------------------------------------------------ textures
@@ -310,6 +316,8 @@ def ponder_schematics():
     G.plate(b, 5, 'field')
     b[(1, 1, 2)] = ('minecraft:gravel', {})
     b[(3, 1, 2)] = ('minecraft:stone', {})
+    # room over the stone for the flint set down on it at the end: a scene sets blocks only where its schematic reaches
+    b[(3, 2, 2)] = ('minecraft:air', {})
     # a log fallen at the back, and grass and a flower round it
     for x in (2, 3):
         G.prop(b, (x, 1, 4), G.log('minecraft:oak_log', 'x'))
@@ -346,3 +354,146 @@ def lang():
         text[key + '.tooltip.summary'] = summaries.get(
             tool, '_Sharp but brittle_: as fast as _iron_, but lasts _half as long_ as stone.')
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))
+
+
+# ------------------------------------------------------------------------------------------------ loose flint
+
+# Loose flint's texture, a patch for each face of its lumps: the tops of their bodies (rows 0-3), the tops of the
+# smaller boxes on them (rows 4-5), the bodies' sides (rows 8-9, lit along the top) and the small boxes' sides (rows
+# 11-12). Mostly dark glassy flint with a light ripple across it, as broken flint shows, and the pale chalky crust a
+# flint nodule wears over one corner, never down the middle of a side, where it reads as stripes. Nothing near-black:
+# the darkest flint is about half the texture's mean.
+LOOSE_PALETTE = {
+    'f': (62, 62, 70), 'm': (80, 80, 90), 'l': (106, 107, 118), 'g': (146, 149, 160),  # flint: body, mid, ripple, glint
+    'c': (206, 200, 186), 'k': (182, 176, 162), 'q': (152, 147, 136),  # crust: light, mid, where it meets the flint
+    '.': (80, 80, 90),
+}
+LOOSE_TEXTURE = [
+    'ckqfm' + 'kqmlm' + 'fmlmq' + '.',
+    'kqmlf' + 'qmlgm' + 'mlmqk' + '.',
+    'qmlmf' + 'mlmfm' + 'lmfqk' + '.',
+    'mlmff' + 'fmfmf' + 'mffkc' + '.',
+    'kqm' + 'qml' + 'mlq' + 'fmk' + '....',
+    'qml' + 'mlm' + 'lmf' + 'mqk' + '....',
+    '................',
+    '................',
+    'qllllmlllllmlllq',
+    'kmmfmmmffmmmfmmk',
+    '................',
+    'llmlllllmlllllqk',
+    'fmfmmfmmfqkmmfmf',
+    '................',
+    '................',
+    '................',
+]
+
+# Each lump: its body (from, to) in pixels, a smaller box set on it off its middle, a lump of its own off one side (or
+# None), which patches its faces take (body top, small top: the column each starts at) and its turn about y. A count's
+# model is its lumps, facing north; LooseFlintBlock.SHAPES follows their boxes, unturned, in each facing.
+LUMP_A = dict(body=((3, 0, 3), (7, 2, 7)), cap=((4, 2, 3), (7, 3, 6)), side=((2, 0, 4), (3, 1, 6)), u=(0, 0), turn=0)
+LUMP_B = dict(body=((8, 0, 8), (13, 2, 11)), cap=((8, 2, 9), (11, 3, 11)), side=None, u=(5, 3), turn=22.5)
+LUMP_C = dict(body=((4, 0, 10), (7, 2, 13)), cap=((5, 2, 10), (7, 3, 12)), side=None, u=(10, 6), turn=-22.5)
+LUMP_D = dict(body=((10, 0, 3), (13, 2, 6)), cap=((10, 2, 4), (12, 3, 6)), side=((9, 0, 4), (10, 1, 5)), u=(5, 9),
+              turn=0)
+LOOSE_LUMPS = {
+    1: [dict(body=((6, 0, 6), (10, 2, 10)), cap=((7, 2, 6), (10, 3, 9)), side=((10, 0, 7), (11, 1, 9)), u=(10, 0),
+             turn=0)],
+    2: [LUMP_A, LUMP_B],
+    3: [LUMP_A, LUMP_B, LUMP_C],
+    4: [LUMP_A, LUMP_B, LUMP_C, LUMP_D],
+}
+
+
+def loose_texture():
+    img = Image.new('RGBA', (16, 16))
+    for y, row in enumerate(LOOSE_TEXTURE):
+        if len(row) != 16:
+            raise SystemExit(f'loose flint: row {y} is {len(row)} wide')
+        for x, ch in enumerate(row):
+            img.putpixel((x, y), LOOSE_PALETTE[ch] + (255,))
+    return img
+
+
+def lump_elements(lump):
+    """A lump's body, the small box on it and the lump off its side, as model elements turned together about the
+    middle of its body."""
+    (x0, y0, z0), (x1, y1, z1) = lump['body']
+    turn = lump['turn']
+    pivot = [(x0 + x1) / 2, 0, (z0 + z1) / 2]
+    body_u, cap_u = lump['u']
+
+    def uv(u, v, w, h):
+        """A w by h patch of the texture from (u, v), moved left as far as it must be to stay on it."""
+        u = min(u, 16 - w)
+        return [u, v, u + w, v + h]
+
+    def element(frm, to, top, top_v, side_v, side_u):
+        w, h, d = to[0] - frm[0], to[1] - frm[1], to[2] - frm[2]
+        # each side from a different stretch of the strip, so no two read as the same
+        faces = {
+            'up': {'uv': uv(top, top_v, w, d), 'texture': '#flint'},
+            'north': {'uv': uv(side_u, side_v, w, h), 'texture': '#flint'},
+            'south': {'uv': uv(side_u + 4, side_v, w, h), 'texture': '#flint'},
+            'west': {'uv': uv(side_u + 8, side_v, d, h), 'texture': '#flint'},
+            'east': {'uv': uv(side_u + 11, side_v, d, h), 'texture': '#flint'},
+        }
+        if frm[1] == 0:
+            faces['down'] = {'uv': uv(top, top_v, w, d), 'texture': '#flint', 'cullface': 'down'}
+        el = {'from': list(frm), 'to': list(to), 'faces': faces}
+        if turn:
+            el['rotation'] = {'origin': pivot, 'axis': 'y', 'angle': turn}
+        return el
+
+    out = [element(lump['body'][0], lump['body'][1], body_u, 0, 8, body_u % 4),
+           element(lump['cap'][0], lump['cap'][1], cap_u, 4, 11, cap_u % 5)]
+    if lump['side']:
+        out.append(element(lump['side'][0], lump['side'][1], cap_u + 3, 4, 12, 1))
+    return out
+
+
+def loose_flint():
+    G.save_png(loose_texture(), G.asset('textures', 'block', 'loose_flint.png'))
+    tex = 'esoterra_core:block/loose_flint'
+    for pieces, lumps in LOOSE_LUMPS.items():
+        G.write_json(G.asset('models', 'block', f'loose_flint_{pieces}.json'), {
+            'textures': {'flint': tex, 'particle': tex},
+            'elements': [el for lump in lumps for el in lump_elements(lump)]})
+    # each count turned by its facing, set when it goes down, so its outline turns with it (LooseFlintBlock.SHAPES; its
+    # spot in the block is moved a little too, by where it lies)
+    D.states('loose_flint', {'variants': {
+        f'facing={facing},pieces={pieces}': dict({'model': f'esoterra_core:block/loose_flint_{pieces}'},
+                                                 **({'y': y} if y else {}))
+        for pieces in LOOSE_LUMPS for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
+    # it breaks into its flint, a piece for each lump, as sea pickles do
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'loose_flint.json'), {
+        'type': 'minecraft:block',
+        'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
+            'type': 'minecraft:item', 'name': 'minecraft:flint',
+            'functions': [{'function': 'minecraft:set_count', 'count': n, 'add': False, 'conditions': [{
+                'condition': 'minecraft:block_state_property', 'block': 'esoterra_core:loose_flint',
+                'properties': {'pieces': str(n)}}]} for n in range(2, 5)] + [{'function': 'minecraft:explosion_decay'}]}]}]})
+    # what it lies on in caves (flint/LooseFlintFeature): natural rock and ground, Create's stones, this mod's own rock
+    # and ore, and Esoterra: Depths' cave rock where it is installed; nothing built, so no planks, cobblestone or bricks
+    D.add_tag('esoterra_core', 'blocks', 'loose_flint_ground', [
+        '#minecraft:base_stone_overworld', '#minecraft:dirt', '#minecraft:sand', '#minecraft:terracotta', '#forge:gravel',
+        '#forge:ores', 'minecraft:sandstone', 'minecraft:red_sandstone', 'minecraft:calcite', 'minecraft:dripstone_block',
+        'minecraft:clay', 'minecraft:smooth_basalt', 'minecraft:basalt', 'minecraft:blackstone',
+        'create:asurine', 'create:crimsite', 'create:limestone', 'create:ochrum', 'create:scoria', 'create:scorchia',
+        'create:veridium', 'esoterra_core:kimberlite', 'esoterra_core:rock_salt',
+        {'id': '#esoterra_depths:cave_rock', 'required': False}])
+    D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update({'block.esoterra_core.loose_flint': 'Flint'}))
+
+    # a few columns a chunk, each looked down from the ground for a cave floor (the feature does the looking)
+    G.write_json(G.data('esoterra_core', 'worldgen', 'configured_feature', 'loose_flint.json'),
+                 {'type': 'esoterra_core:loose_flint', 'config': {}})
+    G.write_json(G.data('esoterra_core', 'worldgen', 'placed_feature', 'loose_flint.json'), {
+        'feature': 'esoterra_core:loose_flint',
+        'placement': [{'type': 'minecraft:count', 'count': LOOSE_FLINT_TRIES}, {'type': 'minecraft:in_square'},
+                      {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR_WG'}, {'type': 'minecraft:biome'}]})
+    G.write_json(G.data('esoterra_core', 'forge', 'biome_modifier', 'loose_flint.json'), {
+        'type': 'forge:add_features', 'biomes': '#minecraft:is_overworld', 'features': 'esoterra_core:loose_flint',
+        'step': 'underground_decoration'})
+
+
+# columns a chunk looked down for a cave floor to lay flint on (tuned on a dev server: BUILD_NOTES section 146)
+LOOSE_FLINT_TRIES = 16

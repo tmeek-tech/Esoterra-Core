@@ -1,0 +1,205 @@
+{
+  "textures": {
+    "flint": "esoterra_core:block/loose_flint",
+    "particle": "esoterra_core:block/loose_flint"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        2,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            10,
+            0,
+            14,
+            4
+          ],
+          "texture": "#flint"
+        },
+        "north": {
+          "uv": [
+            2,
+            8,
+            6,
+            10
+          ],
+          "texture": "#flint"
+        },
+        "south": {
+          "uv": [
+            6,
+            8,
+            10,
+            10
+          ],
+          "texture": "#flint"
+        },
+        "west": {
+          "uv": [
+            10,
+            8,
+            14,
+            10
+          ],
+          "texture": "#flint"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            16,
+            10
+          ],
+          "texture": "#flint"
+        },
+        "down": {
+          "uv": [
+            10,
+            0,
+            14,
+            4
+          ],
+          "texture": "#flint",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        3,
+        9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            4,
+            3,
+            7
+          ],
+          "texture": "#flint"
+        },
+        "north": {
+          "uv": [
+            0,
+            11,
+            3,
+            12
+          ],
+          "texture": "#flint"
+        },
+        "south": {
+          "uv": [
+            4,
+            11,
+            7,
+            12
+          ],
+          "texture": "#flint"
+        },
+        "west": {
+          "uv": [
+            8,
+            11,
+            11,
+            12
+          ],
+          "texture": "#flint"
+        },
+        "east": {
+          "uv": [
+            11,
+            11,
+            14,
+            12
+          ],
+          "texture": "#flint"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        0,
+        7
+      ],
+      "to": [
+        11,
+        1,
+        9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            4,
+            4,
+            6
+          ],
+          "texture": "#flint"
+        },
+        "north": {
+          "uv": [
+            1,
+            12,
+            2,
+            13
+          ],
+          "texture": "#flint"
+        },
+        "south": {
+          "uv": [
+            5,
+            12,
+            6,
+            13
+          ],
+          "texture": "#flint"
+        },
+        "west": {
+          "uv": [
+            9,
+            12,
+            11,
+            13
+          ],
+          "texture": "#flint"
+        },
+        "east": {
+          "uv": [
+            12,
+            12,
+            14,
+            13
+          ],
+          "texture": "#flint"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            4,
+            6
+          ],
+          "texture": "#flint",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

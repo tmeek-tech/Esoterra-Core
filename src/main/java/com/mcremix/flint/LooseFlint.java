@@ -1,0 +1,60 @@
+package com.mcremix.flint;
+
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.shapes.CollisionContext;
+
+/**
+ * Flint is placeable (0.108.0, Taran's ask): used on a block it goes down as {@link LooseFlintBlock} where a block would,
+ * or adds a lump to loose flint already there, up to four. Vanilla's flint is no block item, so {@code ItemMixin} sends
+ * its {@code useOn} here, after the block clicked has had its say (a chest still opens) and after {@link Knapping},
+ * which takes a click on stone unless the player is sneaking. Forge's placing events and block snapshots wrap it as
+ * they wrap any block item, so claims and the like still stop it. A Deployer holding flint sets it down too, wherever it
+ * isn't knapping.
+ */
+public final class LooseFlint {
+	private LooseFlint() {}
+
+	/**
+	 * Places loose flint as {@code BlockItem#place} places a block, with the flint in hand as the item. Where it won't go
+	 * (no floor under it, no room) it passes, as flint always did, so an item in the other hand can be used instead.
+	 */
+	public static InteractionResult place(UseOnContext use) {
+		BlockPlaceContext context = new BlockPlaceContext(use);
+		Level level = context.getLevel();
+		if (!context.canPlace())
+			return InteractionResult.PASS;
+		BlockPos pos = context.getClickedPos();
+		Player player = context.getPlayer();
+		LooseFlintBlock block = FlintTools.LOOSE_FLINT.get();
+		BlockState state = block.getStateForPlacement(context);
+		if (state == null || !state.canSurvive(level, pos)
+			|| !level.isUnobstructed(state, pos, player == null ? CollisionContext.empty() : CollisionContext.of(player)))
+			return InteractionResult.PASS;
+		if (!level.setBlock(pos, state, Block.UPDATE_ALL_IMMEDIATE))
+			return InteractionResult.PASS;
+
+		ItemStack held = context.getItemInHand();
+		if (player instanceof ServerPlayer server)
+			CriteriaTriggers.PLACED_BLOCK.trigger(server, pos, held);
+		SoundType sound = state.getSoundType(level, pos, player);
+		level.playSound(player, pos, sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1f) / 2f,
+			sound.getPitch() * .8f);
+		level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
+		if (player == null || !player.getAbilities().instabuild)
+			held.shrink(1);
+		return InteractionResult.sidedSuccess(level.isClientSide);
+	}
+}

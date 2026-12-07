@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "#minecraft:terracotta",
+    "#forge:gravel",
+    "#forge:ores",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "minecraft:clay",
+    "minecraft:smooth_basalt",
+    "minecraft:basalt",
+    "minecraft:blackstone",
+    "create:asurine",
+    "create:crimsite",
+    "create:limestone",
+    "create:ochrum",
+    "create:scoria",
+    "create:scorchia",
+    "create:veridium",
+    "esoterra_core:kimberlite",
+    "esoterra_core:rock_salt",
+    {
+      "id": "#esoterra_depths:cave_rock",
+      "required": false
+    }
+  ]
+}

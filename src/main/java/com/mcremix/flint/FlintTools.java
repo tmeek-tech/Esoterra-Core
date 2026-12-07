@@ -9,6 +9,7 @@ import java.util.function.Supplier;
 import com.google.common.base.Suppliers;
 import com.mcremix.McRemix;
 import com.mcremix.registry.ModTags;
+import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
 import net.minecraft.world.item.AxeItem;
@@ -21,6 +22,10 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.common.ForgeTier;
 import net.minecraftforge.common.TierSortingRegistry;
 
@@ -46,6 +51,15 @@ public final class FlintTools {
 
 	/** Flint struck on stone until a sharp flake comes away: what flint tools are made of. */
 	public static final ItemEntry<Item> KNAPPED_FLINT = REGISTRATE.item("knapped_flint", Item::new)
+		.register();
+
+	/**
+	 * Flint set down, or lying loose on a cave floor near the surface (0.108.0): no item of its own, as flint places it
+	 * ({@link LooseFlint}). Breaks at once by hand, giving its flint back, and never stops anyone walking.
+	 */
+	public static final BlockEntry<LooseFlintBlock> LOOSE_FLINT = REGISTRATE.block("loose_flint", LooseFlintBlock::new)
+		.properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(0f).sound(SoundType.STONE).noCollission()
+			.noOcclusion().offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY))
 		.register();
 
 	// stone's attack numbers, as the tools they replace

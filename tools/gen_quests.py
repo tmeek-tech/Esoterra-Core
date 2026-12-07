@@ -161,8 +161,9 @@ c.q('welcome', 0, 0, 'Welcome to Esoterra', 'How this book works', [
 	"Ponder has the details: hover over an item and hold W. Engineer's Goggles show what a placed block is doing.",
 ], [check()], icon='minecraft:writable_book', **MILESTONE)
 c.q('flint', 1, 0, 'Flint Tools', 'Wood and stone are out', [
-	"Wooden and stone tools are gone, and fists won't break logs. Knap flint from gravel on any stone, and make the "
-	"hatchet first: it crafts in your inventory, and broken leaves drop its stick.",
+	"Wooden and stone tools are gone, and fists won't break logs. Flint turns up in gravel and lies loose in caves "
+	"just under the ground. Knap it on any stone, and make the hatchet first: it crafts in your inventory, and broken "
+	"leaves drop its stick.",
 	"Flint is quick but brittle, so pack spares. Later, a Millstone turns gravel into flint every time.",
 	"@Ponder: flint.",
 ], [item('esoterra_core:flint_pickaxe')], deps=['welcome'])
