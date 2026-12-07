@@ -38,7 +38,7 @@
 				"2F5032893F65C980"
 			]
 			description: [
-				"Bauxite dissolves in caustic soda in a heated basin into bauxite liquor, leaving red mud behind. That's still how nearly all alumina is made, by a process worked out in the 1880s for cotton dyers."
+				"Bauxite dissolves in caustic soda in a heated basin into bauxite liquor, leaving red mud behind. That's still how nearly all alumina is made, by a process worked out in the 1880s for cotton dyers, who used alumina to make their colours stick."
 			]
 			id: "109BD4CCCD1F5D59"
 			rewards: [ ]
@@ -105,7 +105,7 @@
 				"4378878CA9F22A01"
 			]
 			description: [
-				"An Electrolyser splits alumina into molten aluminium, no heat needed: the current keeps the melt hot. Pipe it off and cast it. Aluminium cost about as much as silver until 1886, when two chemists an ocean apart each found this process."
+				"An Electrolyser splits alumina into molten aluminium, no heat needed: the current keeps the melt hot. Pipe it off and cast it. Aluminium cost as much as silver when the Washington Monument was capped with it in 1884, and two years later two chemists an ocean apart each found this process."
 				""
 				"It eats far more charge than salt water, and anodes too, as real smelters do. This is where a good circuit pays for itself."
 			]
@@ -176,7 +176,7 @@
 				"109BD4CCCD1F5D59"
 			]
 			description: [
-				"All that red mud piling up? Fire it &eWarm&r into red mud bricks, with stairs, slabs and walls of their own."
+				"All that red mud piling up? Real refineries make over a tonne of it for every tonne of alumina. Fire it &eWarm&r into red mud bricks, with stairs, slabs and walls of their own."
 			]
 			id: "33DDABD396D7D304"
 			optional: true
@@ -300,7 +300,7 @@
 			description: [
 				"Chlorine and ethylene stirred in a vat over ferric chloride give ethylene dichloride, and that mixed with caustic soda over heat gives ethylene glycol. Glycol with water is coolant, as in a car's radiator. In a water cooler it takes heat three times as fast as water."
 				""
-				"It never wears out, so build the loop once."
+				"It never wears out, so build the loop once: in the 1920s drivers bought glycol as permanent antifreeze, because unlike the alcohol before it, it didn't boil away."
 			]
 			id: "5F1ED7F342E5F393"
 			rewards: [ ]

@@ -14,7 +14,7 @@
 				"5CF0F2FE999D2187"
 			]
 			description: [
-				"Iron ore no longer smelts into ingots. Fire bog iron, hematite or magnetite at &cSearing&r for a glowing Iron Bloom: spongy iron full of slag that has to be beaten out, the way bloomeries made iron for thousands of years before the blast furnace."
+				"Iron ore no longer smelts into ingots. Fire bog iron, hematite or magnetite at &cSearing&r for a glowing Iron Bloom: spongy iron full of slag that has to be beaten out, the way bloomeries made iron for thousands of years before the blast furnace, at about 1,200 °C, well short of the 1,538 it takes to melt iron."
 				""
 				"&7Ponder: the iron bloom.&r"
 			]
@@ -84,7 +84,7 @@
 				"4718C7B7C98B7081"
 			]
 			description: [
-				"Don't bin it: steelworks really did sell their slag to farmers, and here it fertilises like bone meal. Washing it with an Encased Fan gives back iron nuggets and gravel, and later a Power Grid electromagnet pulls more iron out of it."
+				"Don't bin it: steelworks really did sell their slag to farmers, over two million tonnes a year by 1906, and here it fertilises like bone meal. Washing it with an Encased Fan gives back iron nuggets and gravel, and later a Power Grid electromagnet pulls more iron out of it."
 			]
 			id: "5F042604C274D9E9"
 			optional: true

@@ -58,7 +58,7 @@
 			description: [
 				"Water taken in an ocean or beach biome, by bucket, pump or hose pulley, is salt water."
 				""
-				"It fills Power Grid's batteries too: copper and zinc in brine, like the first battery ever made, in 1800."
+				"It fills Power Grid's batteries too, copper and zinc in brine, like the first battery ever made: a stack of copper and zinc discs between brine-soaked cloth, built in 1800 by the man the volt is named after."
 			]
 			id: "5729AE5CFCC2D65D"
 			rewards: [ ]
@@ -81,7 +81,7 @@
 				"764E14D4DF0D32B5"
 			]
 			description: [
-				"Split salt water for chlorine, hydrogen and caustic soda. On a basin the gases escape, and loose chlorine rolls out as a low yellow-green cloud that hurts anything breathing and kills the plants under it. A vat keeps both gases, ready to pipe away."
+				"Split salt water for chlorine, hydrogen and caustic soda. On a basin the gases escape, and loose chlorine, named from the Greek for pale green and two and a half times as heavy as air, rolls out as a low yellow-green cloud that hurts anything breathing and kills the plants under it. A vat keeps both gases, ready to pipe away."
 				""
 				"Iron stirred with chlorine and water in a vat makes ferric chloride, the etchant hobbyists still use on circuit boards."
 			]
