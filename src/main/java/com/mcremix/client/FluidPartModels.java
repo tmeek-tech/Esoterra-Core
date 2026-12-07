@@ -30,7 +30,8 @@ import net.minecraftforge.client.event.ModelEvent;
 /**
  * Brass, iron, steel and aluminium pipes, pumps and tanks are Create's copper ones drawn in their own textures:
  * Create's models, with its pipe rims and tank connected textures, swapped onto this mod's sprites by a
- * {@link SpriteSwapModel}, and brass pipes thinned ({@link ThinPipeModel}). Create's own copper ones are drawn the same
+ * {@link SpriteSwapModel}, and brass pipes thinned ({@link ThinPipeModel}); their windowed pipes are Create's glass pipe
+ * the same way. Create's own copper ones are drawn the same
  * way in weathered copper while they have a {@link Patina}, and iron and steel ones in rusting metal. Every tank also draws what a
  * standing vat adds to it ({@link VatShellModel}), inside those swaps, and the andesite scaffolding under a vat is
  * drawn as its cone and legs ({@link VatStandModel}).
@@ -47,6 +48,22 @@ public class FluidPartModels {
 		BakedModel swapped = new SpriteSwapModel(PipeAttachmentModel.withAO(original), pipeSwaps(material),
 			particle(material));
 		return material.thin() ? new ThinPipeModel(swapped, List.copyOf(pipeSwaps(material).values())) : swapped;
+	}
+
+	/**
+	 * A windowed pipe: Create's glass pipe model, with the rims Create puts on it, drawn in the metal's own window and
+	 * pipe textures, and a brass one thinned as its pipe is.
+	 */
+	public static BakedModel windowedPipe(BakedModel original, FluidPartMaterial material) {
+		Map<ResourceLocation, ResourceLocation> swaps = new HashMap<>(pipeSwaps(material));
+		swaps.put(Create.asResource("block/glass_fluid_pipe"), window(material));
+		BakedModel swapped = new SpriteSwapModel(PipeAttachmentModel.withAO(original), swaps, particle(material));
+		return material.thin() ? new ThinPipeModel(swapped, List.copyOf(swaps.values())) : swapped;
+	}
+
+	/** {@code esoterra_core:block/iron_windowed_pipe}: Create's glass pipe texture in the metal. */
+	private static ResourceLocation window(FluidPartMaterial material) {
+		return McRemix.asResource("block/" + material.id + "_windowed_pipe");
 	}
 
 	public static BakedModel pump(BakedModel original, FluidPartMaterial material) {
@@ -96,7 +113,8 @@ public class FluidPartModels {
 				? metal.lastStage() : stage;
 			Map<WeatherState, Map<ResourceLocation, ResourceLocation>> rust = new EnumMap<>(WeatherState.class);
 			Map<Block, String> parts = Map.of(ModFluidBlocks.pipe(metal).get(), metal.id + "_pipes",
-				ModFluidBlocks.pump(metal).get(), metal.id + "_pump", ModFluidBlocks.tank(metal).get(), metal.tankName());
+				ModFluidBlocks.windowedPipe(metal).get(), metal.id + "_pipes", ModFluidBlocks.pump(metal).get(),
+				metal.id + "_pump", ModFluidBlocks.tank(metal).get(), metal.tankName());
 			parts.forEach((block, particle) -> weather(models, block,
 				stage -> rust.computeIfAbsent(look.apply(stage), s -> rust(metal, s)),
 				stage -> McRemix.asResource("block/" + rustPrefix(look.apply(stage)) + particle)));
@@ -138,7 +156,7 @@ public class FluidPartModels {
 	/** Iron's or steel's own sprites onto their copies a stage rustier. */
 	private static Map<ResourceLocation, ResourceLocation> rust(FluidPartMaterial metal, WeatherState stage) {
 		List<String> sprites = new ArrayList<>(List.of(metal.id + "_pipes", metal.id + "_pipes_connected",
-			metal.id + "_pump"));
+			metal.id + "_windowed_pipe", metal.id + "_pump"));
 		for (String sprite : TANK_SPRITES)
 			sprites.add(metal.tankName() + sprite);
 		sprites.add(metal.tankName() + "_vat");

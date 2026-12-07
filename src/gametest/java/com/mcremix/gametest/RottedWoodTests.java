@@ -421,7 +421,10 @@ public class RottedWoodTests {
 	@GameTest(template = GT.PLATFORM)
 	public static void zombiesInRuinsAreAFewZombieVillagers(GameTestHelper h) {
 		ServerLevel level = h.getLevel();
-		BlockPos at = h.absolutePos(p(1, 2, 1));
+		// the house's corner and the spot inside it in one chunk, wherever the test lands (0.106.0's new tests once put
+		// the corner on a chunk's last column)
+		BlockPos corner = h.absolutePos(p(1, 2, 1));
+		BlockPos at = corner.offset((corner.getX() & 15) == 15 ? 1 : 0, 0, (corner.getZ() & 15) == 15 ? 1 : 0);
 		Structure village = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
 			.get(new ResourceLocation("minecraft", "village_plains"));
 		StructurePoolElement element = RuinTests.element(RuinTests.SMALL_HOUSE);

@@ -41,6 +41,7 @@ import com.mcremix.client.TieredSawRenderer;
 import com.mcremix.client.TieredShaftRenderer;
 import com.mcremix.client.TieredSplitShaftRenderer;
 import com.mcremix.client.TieredSplitShaftVisual;
+import com.mcremix.client.ThinWindowedPipeRenderer;
 import com.mcremix.client.VatMixerRenderer;
 import com.mcremix.crucible.CrucibleBlockEntity;
 import com.mcremix.crucible.SandMoldBlockEntity;
@@ -87,6 +88,9 @@ import com.simibubi.create.content.contraptions.pulley.PulleyBlockEntity;
 import com.simibubi.create.content.contraptions.pulley.PulleyRenderer;
 import com.simibubi.create.content.contraptions.pulley.RopePulleyVisual;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlockEntity;
+import com.simibubi.create.content.fluids.pipes.GlassPipeVisual;
+import com.simibubi.create.content.fluids.pipes.StraightPipeBlockEntity;
+import com.simibubi.create.content.fluids.pipes.TransparentStraightPipeRenderer;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankRenderer;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
@@ -368,6 +372,29 @@ public class ModBlockEntities {
 	public static final BlockEntityEntry<FluidPipeBlockEntity> RATED_PIPE = REGISTRATE
 		.blockEntity("fluid_pipe", FluidPipeBlockEntity::new)
 		.validBlocks(blocks(ModFluidBlocks.pipes().stream()))
+		.register();
+
+	/**
+	 * This mod's windowed pipes are Create's glass pipe block entity, showing what flows through the window as Create's
+	 * does, in types of their own as they are not Create's blocks.
+	 */
+	public static final BlockEntityEntry<StraightPipeBlockEntity> WINDOWED_PIPE = REGISTRATE
+		.blockEntity("windowed_fluid_pipe", StraightPipeBlockEntity::new)
+		.visual(() -> GlassPipeVisual::new, false)
+		.validBlocks(blocks(Arrays.stream(FluidPartMaterial.values()).filter(m -> !m.thin())
+			.map(ModFluidBlocks::windowedPipe)))
+		.renderer(() -> TransparentStraightPipeRenderer::new)
+		.register();
+
+	/**
+	 * The brass one, which is thinner: Create draws the stream as wide as its own pipe's insides, which in a brass pipe is
+	 * as wide as the pipe, so it is drawn thinner here ({@link ThinWindowedPipeRenderer}), and with no Flywheel visual.
+	 */
+	public static final BlockEntityEntry<StraightPipeBlockEntity> THIN_WINDOWED_PIPE = REGISTRATE
+		.blockEntity("thin_windowed_fluid_pipe", StraightPipeBlockEntity::new)
+		.validBlocks(blocks(Arrays.stream(FluidPartMaterial.values()).filter(FluidPartMaterial::thin)
+			.map(ModFluidBlocks::windowedPipe)))
+		.renderer(() -> ThinWindowedPipeRenderer::new)
 		.register();
 
 	/** PVC pipes and the corner pieces between them. */

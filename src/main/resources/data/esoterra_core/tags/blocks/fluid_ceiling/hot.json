@@ -14,9 +14,11 @@
     "esoterra_core:brass_fluid_pipe",
     "esoterra_core:brass_mechanical_pump",
     "esoterra_core:brass_fluid_tank",
+    "esoterra_core:brass_windowed_fluid_pipe",
     "esoterra_core:iron_fluid_pipe",
     "esoterra_core:iron_mechanical_pump",
     "esoterra_core:iron_electric_pump",
-    "esoterra_core:iron_fluid_tank"
+    "esoterra_core:iron_fluid_tank",
+    "esoterra_core:iron_windowed_fluid_pipe"
   ]
 }

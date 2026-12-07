@@ -43,6 +43,11 @@ public enum FluidPartMaterial {
 		return id + "_fluid_pipe";
 	}
 
+	/** {@code iron_windowed_fluid_pipe}: a straight length of the pipe with a window in it, as Create's glass pipe. */
+	public String windowedPipeName() {
+		return id + "_windowed_fluid_pipe";
+	}
+
 	public String pumpName() {
 		return id + "_mechanical_pump";
 	}

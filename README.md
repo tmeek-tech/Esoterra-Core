@@ -60,7 +60,8 @@ The full guide, with every block, rule and number, is in
 - **Bellows and boilers.** Bellows blow a furnace one heat level hotter, and a Furnace heats a Create steam boiler or
   basin standing on it.
 - **Fluids have a temperature.** Every pipe, pump and tank is rated for heat by its metal, so molten metal and hot
-  chemicals need the right plumbing.
+  chemicals need the right plumbing. A wrench puts a window in a brass, iron, steel or aluminium pipe, as it does in
+  Create's copper one.
 
 ### Kinetics
 

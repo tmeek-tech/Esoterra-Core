@@ -7,6 +7,7 @@ import com.mcremix.fluids.FluidHeat;
 import com.mcremix.fluids.MetalElectricPumpBlock;
 import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.fluids.RatedPipeBlock;
+import com.mcremix.fluids.WindowedPipeBlock;
 import com.mcremix.fluids.RatedPumpBlock;
 import com.mcremix.fluids.RatedTankBlock;
 import com.mcremix.fluids.Spills;
@@ -149,7 +150,7 @@ public class AluminiumMelting {
 			return metalIn(tiered.variant().part());
 		if (state.getBlock() instanceof TieredEncased || state.getBlock() instanceof MachineBody)
 			return FrictionHeat.CASING_METAL;
-		if (state.getBlock() instanceof RatedPipeBlock)
+		if (state.getBlock() instanceof RatedPipeBlock || state.getBlock() instanceof WindowedPipeBlock)
 			return PIPE_METAL;
 		if (state.getBlock() instanceof RatedPumpBlock)
 			return PIPE_METAL + metalIn(KineticPart.COGWHEEL);

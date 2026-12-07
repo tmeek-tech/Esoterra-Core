@@ -10533,3 +10533,63 @@ each flat's edges stair-stepped up a tapered flat, so the mesh's own shading par
 belt; the stove's darker patches read as stains, so it has lighter ones only. One review round, Claude's own, of the code
 and the pictures: the two unused furnace looks and the mill scale removed, and gen_blast_furnace's docstring, which
 still described the old furnace and stove, rewritten.
+
+## 144. Windowed pipes in brass, iron, steel and aluminium, made with a wrench (0.106.0)
+
+Taran asked on 2026-12-07 at 10:30 UTC: "Can you make it so that you can right click pipes with a wrench to make them
+windowed and straight, like Create's own pipes?" Create's wrench already does it to Create's copper pipe; this mod's
+brass, iron, steel and aluminium pipes only lost a bracket to it (`RatedPipeBlock.onWrenched`). Read as those four
+metals. PVC pipes keep their own wrench, which cuts a joint, and stay plain white (Claude's reading, said to Taran with
+an offer of windows there too). Built on 0.105.0 (d1697054, main).
+
+**The block.** `WindowedPipeBlock` is Create's `GlassFluidPipeBlock` in each metal, `<metal>_windowed_fluid_pipe`,
+with no item, as Create's glass pipe has none: iron and steel ones carry a `Patina` (`Rusting`), and brass is as thin
+as its pipe (`Thin`, 6 px shapes). `RatedPipeBlock` no longer overrides `onWrenched`, so Create's `FluidPipeBlock`
+does the work: a bracket comes off first; else the pipe straightens along the way it ran, or for a bend or a lone pipe
+across the face clicked, and becomes Create's glass pipe, which `FluidPipeBlockMixin` (where the copper pipe's patina
+was already copied) swaps for the metal's windowed pipe the same way round (`WindowedPipeBlock.windowFor`), water and
+rust kept. Back again, Create's `GlassFluidPipeBlock.onWrenched` asks `toRegularPipe`, which the windowed pipe answers
+with its own metal's pipe, joined up to what is round it, as Create's `AxisPipeBlock` does with copper, and
+`GlassFluidPipeBlockMixin` keeps the rust. Create caches and reloads the flows round the swap, so a running line keeps
+running.
+
+It is the pipe in all but looks, through what already went by material: `PipeMetal.of` (it joins only its own metal,
+with a rim against another), `FluidPartMaterial.Part` (brass's half flow, rust, leaks and drips, bursting past its
+heat), `AluminiumMelting.metalIn` (a pipe's worth of metal), and the heat-ceiling and pickaxe tags (gen_assets
+`rated_fluid_blocks`). Create's copper casing goes on a copper windowed pipe only: on Create's glass pipe it makes a
+copper encased pipe, so `use` passes. Pick-block gives the pipe and a schematic asks for the pipe. Broken, it drops the
+plain pipe (its loot table), which the keep-patina modifier marks with its rust.
+
+**Drawing.** Two block entity types, both Create's `StraightPipeBlockEntity`: `windowed_fluid_pipe` with Create's
+`GlassPipeVisual` and `TransparentStraightPipeRenderer`, as Create registers its glass pipe, and
+`thin_windowed_fluid_pipe` for brass, whose stream Create would draw three pixels from the middle, on a brass pipe's
+wall: `ThinWindowedPipeRenderer` draws it squeezed as the pipe is (`ThinPipeModel.squeeze`), with no Flywheel visual.
+The model is Create's glass pipe (`create:block/fluid_pipe/window`) with its rims, sprite-swapped onto the metal's
+window and pipe textures (`FluidPartModels.windowedPipe`), thinned for brass and rusting as the pipe does. The window
+textures are Create's `glass_fluid_pipe` recoloured into each metal as its pipe textures are, the glass kept
+(gen_assets `gen_windowed_pipe_textures`), with iron's exposed, weathered and rusted stages and steel's exposed one
+rusted in patches: eight textures.
+
+**An old test.** `RottedWoodTests.zombiesInRuinsAreAFewZombieVillagers` failed with `-Pcompanions` ("the test spot is
+off the house"): the five new tests moved it so the house's corner sat on a chunk's last column and the spot inside it
+fell in the next chunk. The corner now moves a block on when it lands there.
+
+**Tests.** `WindowedPipeTests`: `wrenchMakesPipesWindowedAndBack` (a wrench on top of a straight pipe of each metal
+makes its windowed pipe along the pipe, weathered iron staying weathered, a bend becomes a straight windowed pipe,
+copper casing leaves a windowed steel pipe as it is, and a wrench again gives back each pipe straight, rust kept);
+`windowedPipesAreTheirPipes` (the same metal and joins, the same heat ceiling, rust and leaks, brass as thin, aluminium
+as much metal, no item); `windowedPipesCarryAsTheirPipesDo` (water through a windowed iron pipe as through copper,
+through a windowed brass one at half the pace, and not from an iron pipe into Create's windowed copper one);
+`windowedAluminiumMeltsBesideLava` (as its pipe does, while a windowed iron one holds);
+`brokenWindowedPipesGiveBackTheirPipe` (its own pipe, a rusty iron one's just as rusty). `FluidPartTests.line` lays windowed pipes as well as plain ones.
+
+**Checked** on 2026-12-07. `./gradlew build`: `esoterra-core-1.20.1-0.106.0.jar`, 10,542,156 bytes, SHA-256
+`05bb889d…9a4782b2`, in `builds` with its zip; its `mods.toml` says 0.106.0, its assets are byte for byte the
+repository's (10,119 files) and no PNG carries `caBX`. GameTests in a fresh test world: 762 of 762 plain and 770 of 770
+with `-Pcompanions`. gen_assets run twice: the second run changed nothing. In a dev client on a flat world: a row of
+each metal, plain and windowed pipes in turn from a pump to a tank, carrying water or lava, beside Create's copper,
+with what flows showing in every window and brass's stream inside its thin window; upright and crosswise windowed
+pipes, and iron's at each rust stage; and a right-click with a wrench turning a plain iron pipe windowed and back, with
+Create's partial rims either side (`builds/screenshots/0.106.0`). One review round, Claude's own, of the diff against
+Create's glass pipe code: every check Create makes for its glass pipe is by `instanceof`, so it takes these as its own,
+and the copper patina mixin goes by exact class, so they never weather as copper.

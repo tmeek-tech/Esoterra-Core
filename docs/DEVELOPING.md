@@ -52,7 +52,7 @@ python3 tools/gen_assets.py
 Most textures are drawn procedurally. The shaft and cog textures only reuse the shape of Create's UV layout
 (`tools/uv_masks.json`) so they fit Create's models, which are referenced as parents, and the gearbox, clutch and
 gearshift casings are drawn from scratch to fit Create's models of them. The brass, iron, steel and aluminium
-pipes, pumps and tanks, and the weathered copper and rusted iron ones, are Create's own copper textures recoloured: they are kept as palettes in
+pipes (their windowed pipes from Create's glass pipe), pumps and tanks, and the weathered copper and rusted iron ones, are Create's own copper textures recoloured: they are kept as palettes in
 `tools/create_fluid_textures.json` (Create is MIT licensed). The electric pumps and the sodium-sulfur and lead-acid
 batteries are Power Grid's own pump and Battery recoloured, kept the same way in `tools/powergrid_textures.json` (Create: Power
 Grid is Apache-2.0 licensed). Exposed and weathered iron and exposed steel are drawn clean, then rusted in patches

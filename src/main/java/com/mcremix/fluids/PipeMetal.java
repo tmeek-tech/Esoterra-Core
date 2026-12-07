@@ -15,9 +15,10 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * What a plain pipe is made of, which decides what it joins (Taran, 0.23.0): a plain pipe joins only plain pipes of its
- * own metal, Create's pipes, windowed and encased ones too, being copper. Fittings (pumps, valves and smart pipes) are
- * no plain pipes and join pipes of any metal, as does anything that holds fluid, so a line goes on in another metal
- * through a pump or valve. A pipe's end against one of another metal is closed, as against a wall.
+ * own metal, windowed ones too ({@link WindowedPipeBlock}); Create's, windowed and encased ones too, are copper.
+ * Fittings (pumps, valves and smart pipes) are no plain pipes and join pipes of any metal, as does anything that holds
+ * fluid, so a line goes on in another metal through a pump or valve. A pipe's end against one of another metal is
+ * closed, as against a wall.
  */
 public enum PipeMetal {
 	COPPER,
@@ -31,6 +32,8 @@ public enum PipeMetal {
 	@Nullable
 	public static PipeMetal of(BlockState state) {
 		if (state.getBlock() instanceof RatedPipeBlock pipe)
+			return valueOf(pipe.material().name());
+		if (state.getBlock() instanceof WindowedPipeBlock pipe)
 			return valueOf(pipe.material().name());
 		if (PvcPipes.isPipe(state) || PvcPipes.isCorner(state))
 			return PVC;

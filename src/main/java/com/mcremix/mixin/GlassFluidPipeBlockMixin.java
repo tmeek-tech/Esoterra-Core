@@ -10,7 +10,10 @@ import com.simibubi.create.content.fluids.pipes.GlassFluidPipeBlock;
 
 import net.minecraft.world.level.block.state.BlockState;
 
-/** A wrench turns a weathered glass pipe back into a copper pipe just as weathered. */
+/**
+ * A wrench turns a weathered glass pipe back into a copper pipe just as weathered, and a rusted windowed pipe of this
+ * mod's back into its own metal's pipe just as rusty ({@link com.mcremix.fluids.WindowedPipeBlock#toRegularPipe}).
+ */
 @Mixin(value = GlassFluidPipeBlock.class, remap = false)
 public abstract class GlassFluidPipeBlockMixin {
 

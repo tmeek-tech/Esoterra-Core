@@ -5,6 +5,7 @@
     "esoterra_core:aluminium_mechanical_pump",
     "esoterra_core:aluminium_electric_pump",
     "esoterra_core:aluminium_fluid_tank",
+    "esoterra_core:aluminium_windowed_fluid_pipe",
     "esoterra_core:aluminium_column_section",
     "esoterra_core:expansion_valve"
   ]
