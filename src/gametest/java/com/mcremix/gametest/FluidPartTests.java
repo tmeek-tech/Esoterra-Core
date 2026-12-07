@@ -18,6 +18,7 @@ import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.content.fluids.pipes.AxisPipeBlock;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlock;
 import com.simibubi.create.content.fluids.pipes.SmartFluidPipeBlock;
 import com.simibubi.create.content.fluids.pump.PumpBlock;
@@ -89,7 +90,7 @@ public class FluidPartTests {
 
 	/**
 	 * A line along +x from {@code start}: a source of {@code fluid}, a pump pushing east (driven by a cog beside it,
-	 * south, turning at {@code rpm}), the pipes given, and a fluid tank of the kind given at the end.
+	 * south, turning at {@code rpm}), the pipes given (plain or windowed), and a fluid tank of the kind given at the end.
 	 */
 	static BlockPos line(GameTestHelper h, BlockPos start, Fluid fluid, Block pump, Block cog, int rpm, Block target,
 		Block... pipes) {
@@ -101,7 +102,8 @@ public class FluidPartTests {
 		BlockPos at = pumpPos;
 		for (Block pipe : pipes) {
 			at = at.east();
-			h.setBlock(at, ((FluidPipeBlock) pipe).getAxisState(Direction.Axis.X));
+			h.setBlock(at, pipe instanceof FluidPipeBlock plain ? plain.getAxisState(Direction.Axis.X)
+				: pipe.defaultBlockState().setValue(AxisPipeBlock.AXIS, Direction.Axis.X));
 		}
 		h.setBlock(at.east(), target);
 		return at.east();

@@ -3975,6 +3975,12 @@ def pipe_name(m):
     return f'{m}_fluid_pipe'
 
 
+def windowed_pipe_name(m):
+    """A straight length of a metal's pipe with a window in it, which a wrench makes of the pipe and back, as Create's
+    glass pipe of its copper one (Taran, 0.106.0). It has no item: it drops its pipe."""
+    return f'{m}_windowed_fluid_pipe'
+
+
 def pump_name(m):
     return f'{m}_mechanical_pump'
 
@@ -3999,9 +4005,14 @@ def fluid_blocks(material):
     return [f'esoterra_core:{n}' for n in names]
 
 
+def rated_fluid_blocks(material):
+    """Every pipe, windowed pipe, pump and tank of one material: what holds as hot a fluid as its metal does."""
+    return fluid_blocks(material) + [f'esoterra_core:{windowed_pipe_name(material)}']
+
+
 def fluid_pickaxe_blocks():
-    """The metal pipes, pumps and tanks and the rest of the fluid blocks a pickaxe mines."""
-    metal = [b for m in FLUID_MATERIALS for b in fluid_blocks(m)]
+    """The metal pipes, windowed pipes, pumps and tanks and the rest of the fluid blocks a pickaxe mines."""
+    metal = [b for m in FLUID_MATERIALS for b in rated_fluid_blocks(m)]
     metal += [f'esoterra_core:{engine_name(m)}' for m in ENGINE_MATERIALS]
     return (metal + ['esoterra_core:steel_block', 'esoterra_core:aluminium_block', 'esoterra_core:crucible']
             + [f'esoterra_core:{b}' for b in WEATHERED_METAL_BLOCKS['steel']]
@@ -4892,6 +4903,7 @@ def gen_fluid_textures():
     steel_sprites += [('fluid_tank' + suffix, tank_name('steel') + suffix) for suffix in TANK_SPRITES if suffix]
     for k, (sprite, name) in enumerate(steel_sprites):
         save_png(recolour(sprite, 'exposed_steel', 1240 + k), asset('textures', 'block', f'exposed_{name}.png'))
+    gen_windowed_pipe_textures()
 
     for m, _ in MOLTEN:
         save_molten(m, f'molten_{m}')
@@ -4914,6 +4926,19 @@ def gen_fluid_textures():
     save_png(clay_texture(1232, (0xA0, 0xA6, 0xB2), (0x84, 0x8A, 0x98), (0xB6, 0xBC, 0xCA)),
              asset('textures', 'block', 'unfired_crucible.png'))
     # the sand molds' textures are gen_molds.py's (0.47.2: the molds are blocks)
+
+
+def gen_windowed_pipe_textures():
+    """The windowed pipes' window (0.106.0): Create's glass pipe texture in each metal, as the pipes are Create's own
+    drawing in its colours. Its bands and frame take the metal; the glass in the frame stays vanilla's glass and the
+    window itself stays open, so what flows shows through. Iron's at each stage of rust and steel's spotted, as their
+    pipes are (FluidPartModels.rust)."""
+    for n, m in enumerate(FLUID_MATERIALS):
+        save_png(recolour('glass_fluid_pipe', m, 1300 + n), asset('textures', 'block', f'{m}_windowed_pipe.png'))
+    for n, stage in enumerate(RUST_STAGES):
+        save_png(recolour('glass_fluid_pipe', stage + '_iron', 1310 + n),
+                 asset('textures', 'block', f'{stage}_iron_windowed_pipe.png'))
+    save_png(recolour('glass_fluid_pipe', 'exposed_steel', 1320), asset('textures', 'block', 'exposed_steel_windowed_pipe.png'))
 
 
 # the sides of a pipe a multipart piece of Create's pipe model joins, per axis: left, right, up and down
@@ -5134,6 +5159,11 @@ def gen_fluid_models():
         write_json(asset('models', 'item', pipe + '.json'), thin_pipe_item_model(m) if m == 'brass' else {
             'parent': 'create:block/fluid_pipe/item',
             'textures': {'1': f'esoterra_core:block/{m}_pipes', 'particle': fluid_particle(m)}})
+        # the windowed pipe is Create's glass pipe model, turned to its axis as Create's is; FluidPartModels draws it
+        # in the metal's own window and pipe textures, and thins a brass one
+        write_json(asset('blockstates', windowed_pipe_name(m) + '.json'), {'variants': {
+            f'axis={axis}': dict({'model': 'create:block/fluid_pipe/window'}, **turn)
+            for axis, turn in (('x', {'x': 90, 'y': 90}), ('y', {}), ('z', {'x': 90}))}})
         if m == 'brass':
             pump = pump_name(m)
             block, cog, item = brass_pump_models()
@@ -5419,6 +5449,8 @@ def fluid_lang():
     lang['block.esoterra_core.waxed_exposed_steel_block'] = 'Waxed Exposed Steel'
     lang['block.esoterra_core.aluminium_block'] = 'Block of Aluminium'
 
+    for m in FLUID_MATERIALS:
+        lang[f'block.esoterra_core.{windowed_pipe_name(m)}'] = f'Windowed {title_case(m)} Fluid Pipe'
     for m in ('brass', 'iron', 'aluminium'):
         name = title_case(m)
         lang[f'block.esoterra_core.{pipe_name(m)}'] = f'{name} Fluid Pipe'
@@ -5566,16 +5598,21 @@ def gen_fluid_data():
         for block in fluid_blocks(m):
             name = block.split(':')[1]
             write_json(data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), loot_self(name))
+        # a windowed pipe gives back its pipe, as Create's glass pipe its copper one; keep_patina keeps its rust
+        loot = loot_self(pipe_name(m))
+        write_json(data('esoterra_core', 'loot_tables', 'blocks', windowed_pipe_name(m) + '.json'), loot)
     write_json(data('esoterra_core', 'loot_tables', 'blocks', 'steel_block.json'), loot_self('steel_block'))
     write_json(data('esoterra_core', 'loot_tables', 'blocks', 'aluminium_block.json'), loot_self('aluminium_block'))
     gen_crucible_data()
 
     # how hot a fluid each part holds (FluidHeat.ceiling); untagged blocks hold anything
     write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'cold.json'), tag(PVC_BLOCKS))
-    write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'warm.json'), tag(fluid_blocks('aluminium')))
+    write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'warm.json'),
+               tag(rated_fluid_blocks('aluminium')))
     write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'hot.json'),
-               tag(CREATE_FLUID_BLOCKS + fluid_blocks('brass') + fluid_blocks('iron')))
-    write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'searing.json'), tag(fluid_blocks('steel')))
+               tag(CREATE_FLUID_BLOCKS + rated_fluid_blocks('brass') + rated_fluid_blocks('iron')))
+    write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'searing.json'),
+               tag(rated_fluid_blocks('steel')))
     gen_fluid_part_recipes()
     # how hot each fluid is (FluidHeat.of); fluids with no tag go by their temperature
     for heat in ('warm', 'hot', 'searing', 'blazing'):

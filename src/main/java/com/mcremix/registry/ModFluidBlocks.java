@@ -21,6 +21,7 @@ import com.mcremix.fluids.RatedPipeBlock;
 import com.mcremix.fluids.RatedPumpBlock;
 import com.mcremix.fluids.RatedTankBlock;
 import com.mcremix.fluids.RatedTankItem;
+import com.mcremix.fluids.WindowedPipeBlock;
 import com.mcremix.machines.MachineKind;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllDisplaySources;
@@ -44,7 +45,7 @@ import net.minecraft.world.level.material.MapColor;
 
 /**
  * Pipes, pumps and tanks in brass, iron, steel and aluminium: Create's copper ones in other materials, rated for hotter or colder fluids (see {@link com.mcremix.fluids.FluidHeat}) and each doing what its
- * material does ({@link FluidPartMaterial}). Models are Create's own, drawn in their textures by
+ * material does ({@link FluidPartMaterial}), and each pipe's windowed form ({@link WindowedPipeBlock}). Models are Create's own, drawn in their textures by
  * {@link FluidPartModels}. Power Grid's electric pump in each metal that has a pump but brass
  * ({@link MetalElectricPumpBlock}).
  * Steam engines in each metal whose tanks make a boiler, each going on its own metal's tanks
@@ -52,6 +53,8 @@ import net.minecraft.world.level.material.MapColor;
  */
 public class ModFluidBlocks {
 	private static final Map<FluidPartMaterial, BlockEntry<RatedPipeBlock>> PIPES = new EnumMap<>(FluidPartMaterial.class);
+	private static final Map<FluidPartMaterial, BlockEntry<WindowedPipeBlock>> WINDOWED_PIPES =
+		new EnumMap<>(FluidPartMaterial.class);
 	private static final Map<FluidPartMaterial, BlockEntry<RatedPumpBlock>> PUMPS = new EnumMap<>(FluidPartMaterial.class);
 	private static final Map<FluidPartMaterial, BlockEntry<RatedTankBlock>> TANKS = new EnumMap<>(FluidPartMaterial.class);
 	private static final Map<FluidPartMaterial, BlockEntry<MetalElectricPumpBlock>> ELECTRIC_PUMPS =
@@ -64,6 +67,8 @@ public class ModFluidBlocks {
 	static {
 		for (FluidPartMaterial material : FluidPartMaterial.values())
 			PIPES.put(material, registerPipe(material));
+		for (FluidPartMaterial material : FluidPartMaterial.values())
+			WINDOWED_PIPES.put(material, registerWindowedPipe(material));
 		for (FluidPartMaterial material : FluidPartMaterial.values())
 			PUMPS.put(material, registerPump(material));
 		for (FluidPartMaterial material : FluidPartMaterial.values())
@@ -133,6 +138,21 @@ public class ModFluidBlocks {
 			.item()
 			.properties(p -> itemProperties(p, material))
 			.build()
+			.register();
+	}
+
+	/**
+	 * A straight length of the metal's pipe with a window in it, which a wrench makes of the pipe, as Create's glass pipe
+	 * of its copper one: as hard to break as the pipe, and breaking it gives the pipe back (its loot table is data). It
+	 * has no item. Create's glass pipe model, drawn in the metal's own textures by {@link FluidPartModels}.
+	 */
+	private static BlockEntry<WindowedPipeBlock> registerWindowedPipe(FluidPartMaterial material) {
+		return REGISTRATE.block(material.windowedPipeName(), p -> WindowedPipeBlock.create(p, material))
+			.initialProperties(() -> Blocks.IRON_BLOCK)
+			.properties(p -> p.mapColor(color(material)).sound(SoundType.METAL).noOcclusion()
+				.strength(hardness(material), 6f))
+			.addLayer(() -> RenderType::cutoutMipped)
+			.onRegister(CreateRegistrate.blockModel(() -> model -> FluidPartModels.windowedPipe(model, material)))
 			.register();
 	}
 
@@ -223,6 +243,14 @@ public class ModFluidBlocks {
 
 	public static Collection<BlockEntry<RatedPipeBlock>> pipes() {
 		return Collections.unmodifiableCollection(PIPES.values());
+	}
+
+	public static BlockEntry<WindowedPipeBlock> windowedPipe(FluidPartMaterial material) {
+		return WINDOWED_PIPES.get(material);
+	}
+
+	public static Collection<BlockEntry<WindowedPipeBlock>> windowedPipes() {
+		return Collections.unmodifiableCollection(WINDOWED_PIPES.values());
 	}
 
 	public static Collection<BlockEntry<RatedPumpBlock>> pumps() {

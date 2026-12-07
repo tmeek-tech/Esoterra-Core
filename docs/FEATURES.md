@@ -227,7 +227,9 @@ through, from 1 to 24 mB a tick, which is all it moves at 96 RPM. Every pipe, pu
 iron's upright grids are Create's chute and item vault, so iron pipes are made across only and an iron tank has its
 sheets either side of the barrel. Create's copper pipes, pumps and tanks weather like copper blocks, for looks only. A pipe joins only pipes of its
 own metal (copper, brass, iron, steel, aluminium or PVC), while pumps, valves and smart pipes join any, so one
-of them goes between two metals. Iron and brass tanks make Create's ordinary
+of them goes between two metals. As on Create's copper pipes, a wrench on a brass, iron, steel or aluminium pipe makes
+it a straight, windowed length of the same metal, showing what flows through, and a wrench turns it back; it is still
+that pipe in every way, rust and heat included, and breaks back into a plain pipe. Iron and brass tanks make Create's ordinary
 boilers, aluminium ones none. A boiler of **steel tanks** is compact, a level for every two tanks, and runs only on
 pressurised steam piped in from a Pressurizer, not on water and fire (its goggles show its size and steam). Steam its
 engines do not use builds pressure: a steam whistle vents it, screaming, and without one the boiler bursts and scalds

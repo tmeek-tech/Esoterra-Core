@@ -11,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -29,8 +28,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A fluid pipe in brass, iron, steel or aluminium. It joins and carries fluid exactly as Create's copper pipe, but
  * joins only pipes of its own metal, and fittings of any ({@link PipeMetal}). What differs is how hot a fluid it takes
  * (see {@link FluidHeat}) and what its material does ({@link FluidPartMaterial}): a line through brass carries half as
- * much, brass pipes are thinner, and iron and steel ones rust ({@link Rusting}). A wrench takes off a bracket but makes
- * no window.
+ * much, brass pipes are thinner, and iron and steel ones rust ({@link Rusting}). A wrench takes off a bracket, or else
+ * makes a straight length windowed as Create's wrench does its copper pipe, in the pipe's own metal
+ * ({@link WindowedPipeBlock}; until 0.106.0 it made no window).
  */
 public class RatedPipeBlock extends FluidPipeBlock implements FluidPartMaterial.Part {
 	private final FluidPartMaterial material;
@@ -52,11 +52,6 @@ public class RatedPipeBlock extends FluidPipeBlock implements FluidPartMaterial.
 	@Override
 	public FluidPartMaterial material() {
 		return material;
-	}
-
-	@Override
-	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-		return tryRemoveBracket(context) ? InteractionResult.SUCCESS : InteractionResult.PASS;
 	}
 
 	/** As Create's, which only puts its own pipe's sides back right once the bracket is off. */
