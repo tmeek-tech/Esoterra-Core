@@ -10740,3 +10740,54 @@ of 769 plain, 777 of 777 with `-Pcompanions` and 769 of 769 with `-Pquests`, whe
 checked from its tags, not seen. The jar wasn't run on a real Forge server (the environment refuses the installer).
 Chunks generated before 0.108.0 have no loose flint. On stone, adding to a pile takes a click on its lumps, or
 sneaking, since a click on the stone beside them knaps.
+
+## 147. Loose flint as one flat flake a block (0.108.1)
+
+Taran answered the look card on 2026-12-07 at 20:27 UTC (the four others are still waiting): "One flat flake", "a
+single flint flake lying flat on the ground, one per block", not Claude's pick of one to four lumps stacking like sea
+pickles, which 0.108.0 built. Built on 0.108.0 (b26becb5, section 146), on its pull request.
+
+- **The flake**, in `gen_early.py`'s loose flint section: one 16x16 texture drawn from a character map (`FLAKE`), a
+  flake struck off a nodule seen from above, its ridge running from the butt (bottom left) to the tip and lit, with a
+  glint on it, mid flint before the ridge and dark after it, its edge lit to the north and west and shaded to the south
+  and east, and a little of the nodule's pale crust (182, 176, 162) left on the butt. The darkest flint is (52, 52, 59),
+  about half the flake's mean. Where the map has no flake the texture is mid flint, which only its particles show. The
+  model (`loose_flint.json`) is a box a pixel high for each of the flake's ten rows, so its edge is the flake's own and
+  each side shows the edge pixels over it; a side the next row covers whole is left out. Rounder drafts (a pear, a
+  kite and a fan) read as a bag or a rounded square; an angular chip read as flint.
+- **The block**: `pieces` is gone, and with it adding a lump with flint (`canBeReplaced`), the schematicannon's flint
+  per lump (Create's own requirement, `asItem`, now gives the one flint) and the loot table's counts (one flint, if it
+  survives an explosion). `facing` stays: the blockstate turns the one model y 0, 90, 180 and 270 for north, east,
+  south and west, and the outline is the flake's box, `FLAKE` = 4, 3 to 13, 13 facing north, a pixel high, turned with
+  it. Flint used on a flake now passes: the place above has no sturdy floor.
+- **In caves**: the feature lays a flake where it laid one or two lumps, and `LOOSE_FLINT_TRIES` goes from 16 to 21 to
+  keep the flint a chunk about where it was. Counted as in section 146, in a fresh world (seed 20261207, `-Pcompanions`,
+  the 225 chunks round spawn): 980 flakes, 4.36 a chunk (0.108.0: 4.0), in 133 chunks (121); to every hundred cave
+  floor blocks 11.5 flint 4 to 8 down (113 on 985), 11.2 at 9 to 16 (359 on 3,206), 8.7 at 17 to 24 (334 on 3,820)
+  and 3.0 at 25 to 32 (156 on 5,181); 480 under water; 18 outside 4 to 32 by the ground as it ended up.
+- **The look**, seen in a dev client on stone and grass, from straight above in each facing (the drawing turned as the
+  facing says), with its outline, and in two generated shallow caves (pictures in `builds/screenshots/0.108.1`). Its
+  pixel-high stepped edge reads as a dropped flint item's does.
+- **Ponder**: the knapping scene shows one flake on the cave floor and one set down on the stone by a sneaking click,
+  and its last text ends "a flake a block" in place of "up to four together". The Ponder audit (`only=knapping`)
+  played the scene to its end with no problems; its shots show both flakes.
+- **Tests**: `LooseFlintTests.flintGoesDownAsOneFlake` (in place of stacking to four): a click lays a flake, a click
+  on it passes and changes nothing. `looseFlintTurnsWithItsOutline` now reads the model's box from the jar and checks
+  the outline is that box facing north and that box turned in the other three. The breaking test gives one flint and
+  drops one with the floor; `FlintTests.knappingStartsAgainOnAnotherBlock` expects one flake and one flint used on each
+  soft block. The dev-only `/flintcount` counts a flake a block.
+- **Docs**: DESIGN.md (the look card answered, the numbers), FEATURES.md and README.md.
+
+Review, Claude's own, over the diff: nothing found to fix. No `pieces`, `MAX_PIECES` or lump model is left (the
+generator removed the four old models). Read through, not tested: a click on a flake under water passes as a dry one
+does, since the flake under the spot above it is no floor; and 0.108.0's piles of lumps load as a single flake, since
+the game skips a saved property a block no longer has. Main was still 1daca66b.
+
+**Checked** on 2026-12-07: `./gradlew build`: `esoterra-core-1.20.1-0.108.1.jar`, 10,559,210 bytes, SHA-256
+`068093d7…0868b39`, in `builds` with its zip.
+GameTests 769 of 769 plain, 777 of 777 with `-Pcompanions` and 769 of 769 with `-Pquests`, where FTB Quests loaded 15
+chapters and 169 quests.
+
+**Known gaps** (not to fix unless asked): the four other cards (depth, how common, gravel, setting down against
+knapping) are still built on Claude's picks. As in 0.108.0: Esoterra: Depths not loaded in a dev run, the jar not run on a real Forge server, and chunks
+generated before 0.108.0 have no loose flint.

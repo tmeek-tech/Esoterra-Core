@@ -10,8 +10,8 @@ did, iron ore included (every real ore but gold quartz), as fast as iron, but la
 hand out a wooden or stone tool hand out the flint one, and Jade shows the flint tool a block wants where it showed a
 wooden one, the hatchet on a log even bare-handed.
 
-**Loose flint.** Flint sets down: used on the top of a block it lies there as a lump, and each more used on it adds
-one, up to four, which break back into their flint at once. On stone a click knaps, so sneak to set it down there. In
+**Loose flint.** Flint sets down: used on the top of a block it lies there as a single flat flake, one to a block,
+which breaks back into its flint at once. On stone a click knaps, so sneak to set it down there. In
 the overworld it lies loose on cave floors 4 to 32 blocks under the ground, thinning out below 16: about four a chunk,
 one to every ten floor blocks near the top, often under water where the caves are flooded.
 

@@ -18,10 +18,10 @@ are no longer made: their recipes are off, the loot modifier written here swaps 
 the code takes them out of JEI, the creative tabs, mobs' hands and trades (flint/OldTools). The Ponder scene's text is
 gen_assets' ponder_lang's, from FlintScenes.java.
 
-Loose flint (0.108.0, Taran's ask of 2026-12-07): flint is placeable, as one to four knobbly lumps in a block
-(flint/LooseFlintBlock, placed by flint/LooseFlint), and lies loose on cave floors near the surface
-(flint/LooseFlintFeature). Its texture, four models, blockstate, loot table, ground tag, name and world generation are
-written here.
+Loose flint (0.108.0, Taran's ask of 2026-12-07; one flat flake a block since 0.108.1, Taran's card): flint is
+placeable (flint/LooseFlintBlock, placed by flint/LooseFlint), and lies loose on cave floors near the surface
+(flint/LooseFlintFeature). Its texture, model, blockstate, loot table, ground tag, name and world generation are written
+here.
 """
 from PIL import Image
 
@@ -358,120 +358,108 @@ def lang():
 
 # ------------------------------------------------------------------------------------------------ loose flint
 
-# Loose flint's texture, a patch for each face of its lumps: the tops of their bodies (rows 0-3), the tops of the
-# smaller boxes on them (rows 4-5), the bodies' sides (rows 8-9, lit along the top) and the small boxes' sides (rows
-# 11-12). Mostly dark glassy flint with a light ripple across it, as broken flint shows, and the pale chalky crust a
-# flint nodule wears over one corner, never down the middle of a side, where it reads as stripes. Nothing near-black:
-# the darkest flint is about half the texture's mean.
-LOOSE_PALETTE = {
-    'f': (62, 62, 70), 'm': (80, 80, 90), 'l': (106, 107, 118), 'g': (146, 149, 160),  # flint: body, mid, ripple, glint
-    'c': (206, 200, 186), 'k': (182, 176, 162), 'q': (152, 147, 136),  # crust: light, mid, where it meets the flint
+# Loose flint (Taran's card of 2026-12-07: "a single flint flake lying flat on the ground, one per block"): a flake
+# struck off a nodule, seen from above. Its ridge runs from the butt (bottom left) to the tip and catches the light, with
+# a glint on it; the side before it is mid flint, the side after it dark; its edge is lit to the north and west and
+# shaded to the south and east; and a little of the nodule's pale chalky crust is left on the butt. Nothing near-black:
+# the darkest flint is about half the flake's mean. '.' is no flake: the texture is mid flint there, which only the
+# particles it breaks into show.
+FLAKE_PALETTE = {
+    'f': (62, 62, 70), 'm': (80, 80, 90), 'l': (106, 107, 118), 'g': (146, 149, 160),  # flint: dark, mid, ridge, glint
+    'n': (92, 92, 103), 'o': (52, 52, 59),  # its edge: lit, shaded
+    'k': (182, 176, 162),  # the nodule's crust
     '.': (80, 80, 90),
 }
-LOOSE_TEXTURE = [
-    'ckqfm' + 'kqmlm' + 'fmlmq' + '.',
-    'kqmlf' + 'qmlgm' + 'mlmqk' + '.',
-    'qmlmf' + 'mlmfm' + 'lmfqk' + '.',
-    'mlmff' + 'fmfmf' + 'mffkc' + '.',
-    'kqm' + 'qml' + 'mlq' + 'fmk' + '....',
-    'qml' + 'mlm' + 'lmf' + 'mqk' + '....',
+FLAKE = [
     '................',
     '................',
-    'qllllmlllllmlllq',
-    'kmmfmmmffmmmfmmk',
     '................',
-    'llmlllllmlllllqk',
-    'fmfmmfmmfqkmmfmf',
+    '..........nnl...',
+    '........nnmlo...',
+    '.....nnnmmllo...',
+    '.....nmmmglfo...',
+    '.....nmmllffo...',
+    '....nmmllfffo...',
+    '....nmllfffo....',
+    '....nllfffo.....',
+    '....kkffoo......',
+    '.....koo........',
     '................',
     '................',
     '................',
 ]
 
-# Each lump: its body (from, to) in pixels, a smaller box set on it off its middle, a lump of its own off one side (or
-# None), which patches its faces take (body top, small top: the column each starts at) and its turn about y. A count's
-# model is its lumps, facing north; LooseFlintBlock.SHAPES follows their boxes, unturned, in each facing.
-LUMP_A = dict(body=((3, 0, 3), (7, 2, 7)), cap=((4, 2, 3), (7, 3, 6)), side=((2, 0, 4), (3, 1, 6)), u=(0, 0), turn=0)
-LUMP_B = dict(body=((8, 0, 8), (13, 2, 11)), cap=((8, 2, 9), (11, 3, 11)), side=None, u=(5, 3), turn=22.5)
-LUMP_C = dict(body=((4, 0, 10), (7, 2, 13)), cap=((5, 2, 10), (7, 3, 12)), side=None, u=(10, 6), turn=-22.5)
-LUMP_D = dict(body=((10, 0, 3), (13, 2, 6)), cap=((10, 2, 4), (12, 3, 6)), side=((9, 0, 4), (10, 1, 5)), u=(5, 9),
-              turn=0)
-LOOSE_LUMPS = {
-    1: [dict(body=((6, 0, 6), (10, 2, 10)), cap=((7, 2, 6), (10, 3, 9)), side=((10, 0, 7), (11, 1, 9)), u=(10, 0),
-             turn=0)],
-    2: [LUMP_A, LUMP_B],
-    3: [LUMP_A, LUMP_B, LUMP_C],
-    4: [LUMP_A, LUMP_B, LUMP_C, LUMP_D],
-}
 
-
-def loose_texture():
+def flake_texture():
     img = Image.new('RGBA', (16, 16))
-    for y, row in enumerate(LOOSE_TEXTURE):
+    for z, row in enumerate(FLAKE):
         if len(row) != 16:
-            raise SystemExit(f'loose flint: row {y} is {len(row)} wide')
+            raise SystemExit(f'loose flint: row {z} is {len(row)} wide')
         for x, ch in enumerate(row):
-            img.putpixel((x, y), LOOSE_PALETTE[ch] + (255,))
+            img.putpixel((x, z), FLAKE_PALETTE[ch] + (255,))
     return img
 
 
-def lump_elements(lump):
-    """A lump's body, the small box on it and the lump off its side, as model elements turned together about the
-    middle of its body."""
-    (x0, y0, z0), (x1, y1, z1) = lump['body']
-    turn = lump['turn']
-    pivot = [(x0 + x1) / 2, 0, (z0 + z1) / 2]
-    body_u, cap_u = lump['u']
+def flake_rows():
+    """The flake's rows, north to south, as (z, first x, last x + 1): each one run of pixels."""
+    rows = []
+    for z, row in enumerate(FLAKE):
+        xs = [x for x, ch in enumerate(row) if ch != '.']
+        if not xs:
+            continue
+        if xs != list(range(xs[0], xs[-1] + 1)):
+            raise SystemExit(f'loose flint: row {z} has a gap in it')
+        rows.append((z, xs[0], xs[-1] + 1))
+    return rows
 
-    def uv(u, v, w, h):
-        """A w by h patch of the texture from (u, v), moved left as far as it must be to stay on it."""
-        u = min(u, 16 - w)
-        return [u, v, u + w, v + h]
 
-    def element(frm, to, top, top_v, side_v, side_u):
-        w, h, d = to[0] - frm[0], to[1] - frm[1], to[2] - frm[2]
-        # each side from a different stretch of the strip, so no two read as the same
+def flake_elements():
+    """The flake as a box a pixel high for each of its rows, so its outline is the flake's own and each side shows the
+    edge pixels above it. Its top is the row's pixels, as is each side; a side the next row covers whole is left out."""
+    rows = flake_rows()
+    span = {z: (x0, x1) for z, x0, x1 in rows}
+
+    def covered(z, x0, x1):
+        return z in span and span[z][0] <= x0 and span[z][1] >= x1
+
+    out = []
+    for z, x0, x1 in rows:
+        row = [x0, z, x1, z + 1]
         faces = {
-            'up': {'uv': uv(top, top_v, w, d), 'texture': '#flint'},
-            'north': {'uv': uv(side_u, side_v, w, h), 'texture': '#flint'},
-            'south': {'uv': uv(side_u + 4, side_v, w, h), 'texture': '#flint'},
-            'west': {'uv': uv(side_u + 8, side_v, d, h), 'texture': '#flint'},
-            'east': {'uv': uv(side_u + 11, side_v, d, h), 'texture': '#flint'},
+            'up': {'uv': row, 'texture': '#flint'},
+            'down': {'uv': row, 'texture': '#flint', 'cullface': 'down'},
+            'west': {'uv': [x0, z, x0 + 1, z + 1], 'texture': '#flint'},
+            'east': {'uv': [x1 - 1, z, x1, z + 1], 'texture': '#flint'},
         }
-        if frm[1] == 0:
-            faces['down'] = {'uv': uv(top, top_v, w, d), 'texture': '#flint', 'cullface': 'down'}
-        el = {'from': list(frm), 'to': list(to), 'faces': faces}
-        if turn:
-            el['rotation'] = {'origin': pivot, 'axis': 'y', 'angle': turn}
-        return el
-
-    out = [element(lump['body'][0], lump['body'][1], body_u, 0, 8, body_u % 4),
-           element(lump['cap'][0], lump['cap'][1], cap_u, 4, 11, cap_u % 5)]
-    if lump['side']:
-        out.append(element(lump['side'][0], lump['side'][1], cap_u + 3, 4, 12, 1))
+        if not covered(z - 1, x0, x1):
+            faces['north'] = {'uv': [x1, z, x0, z + 1], 'texture': '#flint'}  # seen from the north, east is on the left
+        if not covered(z + 1, x0, x1):
+            faces['south'] = {'uv': row, 'texture': '#flint'}
+        out.append({'from': [x0, 0, z], 'to': [x1, 1, z + 1], 'faces': faces})
     return out
 
 
+def flake_bounds():
+    """The flake's box in pixels, facing north: x0, z0, x1, z1 (LooseFlintBlock.FLAKE must match it)."""
+    rows = flake_rows()
+    return min(r[1] for r in rows), rows[0][0], max(r[2] for r in rows), rows[-1][0] + 1
+
+
 def loose_flint():
-    G.save_png(loose_texture(), G.asset('textures', 'block', 'loose_flint.png'))
+    G.save_png(flake_texture(), G.asset('textures', 'block', 'loose_flint.png'))
     tex = 'esoterra_core:block/loose_flint'
-    for pieces, lumps in LOOSE_LUMPS.items():
-        G.write_json(G.asset('models', 'block', f'loose_flint_{pieces}.json'), {
-            'textures': {'flint': tex, 'particle': tex},
-            'elements': [el for lump in lumps for el in lump_elements(lump)]})
-    # each count turned by its facing, set when it goes down, so its outline turns with it (LooseFlintBlock.SHAPES; its
-    # spot in the block is moved a little too, by where it lies)
+    G.write_json(G.asset('models', 'block', 'loose_flint.json'), {
+        'textures': {'flint': tex, 'particle': tex}, 'elements': flake_elements()})
+    # turned by its facing, set when it goes down, so its outline turns with it (LooseFlintBlock.SHAPES; its spot in
+    # the block is moved a little too, by where it lies)
     D.states('loose_flint', {'variants': {
-        f'facing={facing},pieces={pieces}': dict({'model': f'esoterra_core:block/loose_flint_{pieces}'},
-                                                 **({'y': y} if y else {}))
-        for pieces in LOOSE_LUMPS for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
-    # it breaks into its flint, a piece for each lump, as sea pickles do
+        f'facing={facing}': dict({'model': 'esoterra_core:block/loose_flint'}, **({'y': y} if y else {}))
+        for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
+    # it breaks into its flint
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'loose_flint.json'), {
         'type': 'minecraft:block',
-        'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
-            'type': 'minecraft:item', 'name': 'minecraft:flint',
-            'functions': [{'function': 'minecraft:set_count', 'count': n, 'add': False, 'conditions': [{
-                'condition': 'minecraft:block_state_property', 'block': 'esoterra_core:loose_flint',
-                'properties': {'pieces': str(n)}}]} for n in range(2, 5)] + [{'function': 'minecraft:explosion_decay'}]}]}]})
+        'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:flint'}],
+                   'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
     # what it lies on in caves (flint/LooseFlintFeature): natural rock and ground, Create's stones, this mod's own rock
     # and ore, and Esoterra: Depths' cave rock where it is installed; nothing built, so no planks, cobblestone or bricks
     D.add_tag('esoterra_core', 'blocks', 'loose_flint_ground', [
@@ -495,5 +483,6 @@ def loose_flint():
         'step': 'underground_decoration'})
 
 
-# columns a chunk looked down for a cave floor to lay flint on (tuned on a dev server: BUILD_NOTES section 146)
-LOOSE_FLINT_TRIES = 16
+# columns a chunk looked down for a cave floor to lay flint on (tuned on a dev server: BUILD_NOTES sections 146 and
+# 147; 21 since 0.108.1 keeps the flint a chunk 0.108.0 had, now that each spot is a single flake)
+LOOSE_FLINT_TRIES = 21

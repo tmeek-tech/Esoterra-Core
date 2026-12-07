@@ -21,8 +21,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * Flint lying loose on cave floors near the surface (0.108.0, Taran's ask), so the first flint can come from the first
  * cave as well as from gravel. Its placed feature puts the origin on the ground (the heightmap under any water), a few
  * columns a chunk; each column is looked down for cave floors, which count in full down to {@link #FULL_DEPTH} blocks
- * under the ground and fewer and fewer below that, to none past {@link #DEEPEST}. One floor is picked and a little
- * group of lumps laid on and round it. It is measured from the ground above, not from a height, so a cave under a
+ * under the ground and fewer and fewer below that, to none past {@link #DEEPEST}. One floor is picked and a flake laid
+ * on it, with up to two more round it. It is measured from the ground above, not from a height, so a cave under a
  * mountain and a cave under a beach are alike, and so are the pack's caves with and without Esoterra: Depths, whose
  * Upper Caves are those caves. A floor is natural rock or ground ({@code #esoterra_core:loose_flint_ground}) with a solid
  * top and air or still water above it, so nothing lands in a mineshaft's planks, a dungeon or a stronghold.
@@ -53,7 +53,7 @@ public class LooseFlintFeature extends Feature<NoneFeatureConfiguration> {
 			return false;
 
 		BlockPos first = floors.get(random.nextInt(floors.size()));
-		lay(level, first, random.nextInt(3) == 0 ? 2 : 1, random);
+		lay(level, first, random);
 		// a few more round it, as flint weathered out of one band of rock lies in groups
 		int more = random.nextInt(3);
 		for (int i = 0; i < more; i++) {
@@ -62,7 +62,7 @@ public class LooseFlintFeature extends Feature<NoneFeatureConfiguration> {
 			for (int dy = 1; dy >= -1; dy--) {
 				BlockPos at = near.above(dy);
 				if (liesOn(level, at)) {
-					lay(level, at, random.nextInt(4) == 0 ? 2 : 1, random);
+					lay(level, at, random);
 					break;
 				}
 			}
@@ -72,7 +72,7 @@ public class LooseFlintFeature extends Feature<NoneFeatureConfiguration> {
 
 	/**
 	 * Every cave floor in the column under {@code ground} (the first open block above the ground) from
-	 * {@link #SHALLOWEST} to {@link #DEEPEST} blocks down, highest first: the open block a lump would sit in.
+	 * {@link #SHALLOWEST} to {@link #DEEPEST} blocks down, highest first: the open block a flake would lie in.
 	 */
 	public static List<BlockPos> floors(LevelReader level, BlockPos ground) {
 		List<BlockPos> out = new ArrayList<>();
@@ -106,10 +106,9 @@ public class LooseFlintFeature extends Feature<NoneFeatureConfiguration> {
 		return ground.is(ModTags.Blocks.LOOSE_FLINT_GROUND) && ground.isFaceSturdy(level, below, Direction.UP);
 	}
 
-	private static void lay(WorldGenLevel level, BlockPos pos, int pieces, RandomSource random) {
+	private static void lay(WorldGenLevel level, BlockPos pos, RandomSource random) {
 		BlockState here = level.getBlockState(pos);
 		BlockState flint = FlintTools.LOOSE_FLINT.get().defaultBlockState()
-			.setValue(LooseFlintBlock.PIECES, pieces)
 			.setValue(LooseFlintBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random))
 			.setValue(LooseFlintBlock.WATERLOGGED, here.is(Blocks.WATER));
 		level.setBlock(pos, flint, Block.UPDATE_CLIENTS);

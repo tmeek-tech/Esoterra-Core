@@ -2,7 +2,16 @@ package com.mcremix.gametest;
 
 import static com.mcremix.gametest.GT.p;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import com.mcremix.McRemix;
 import com.mcremix.flint.FlintTools;
@@ -18,6 +27,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
@@ -34,51 +44,49 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Section 146 of BUILD_NOTES (0.108.0; Taran, 2026-12-07: "Can you make flint placeable and have it generate in caves
- * close to the surface?"): flint set down as loose flint, one to four lumps a block, knapping kept on stone unless the
- * player sneaks, loose flint breaking back into its flint, and flint lying on cave floors near the ground.
+ * close to the surface?") and 147 (0.108.1, Taran's card: one flat flake a block): flint set down as loose flint, a
+ * flake a block, knapping kept on stone unless the player sneaks, loose flint breaking back into its flint, and flint
+ * lying on cave floors near the ground.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
 public class LooseFlintTests {
 
-	static int pieces(GameTestHelper h, BlockPos rel) {
-		BlockState state = h.getBlockState(rel);
-		return state.is(FlintTools.LOOSE_FLINT.get()) ? state.getValue(LooseFlintBlock.PIECES) : 0;
+	static boolean flake(GameTestHelper h, BlockPos rel) {
+		return h.getBlockState(rel).is(FlintTools.LOOSE_FLINT.get());
 	}
 
-	/** Flint used on the ground goes down as a lump, and each click on it adds one, up to four. */
+	/** Flint used on the ground goes down as one flake, and flint used on that flake does nothing: one a block. */
 	@GameTest(template = GT.PLATFORM)
-	public static void flintGoesDownAndStacksToFour(GameTestHelper h) {
+	public static void flintGoesDownAsOneFlake(GameTestHelper h) {
 		BlockPos dirt = p(4, 2, 4), above = dirt.above();
 		h.setBlock(dirt, Blocks.DIRT);
 		TestPlayer player = GT.player(h, p(4, 2, 2));
-		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.FLINT, 6));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.FLINT, 3));
 		InteractionResult result = GT.click(h, player, dirt, Direction.UP, 0, player.getMainHandItem());
-		h.assertTrue(result.consumesAction() && pieces(h, above) == 1 && GT.count(player, Items.FLINT) == 5,
-			"flint used on dirt should go down as one lump, got " + result + ", " + h.getBlockState(above) + ", "
+		h.assertTrue(result.consumesAction() && flake(h, above) && GT.count(player, Items.FLINT) == 2,
+			"flint used on dirt should go down as a flake, got " + result + ", " + h.getBlockState(above) + ", "
 				+ GT.count(player, Items.FLINT) + " flint left");
-		for (int n = 2; n <= LooseFlintBlock.MAX_PIECES; n++) {
-			GT.click(h, player, above, Direction.UP, 0, player.getMainHandItem());
-			h.assertTrue(pieces(h, above) == n, "click " + n + " on it should make " + n + " lumps, made " + pieces(h, above));
-		}
-		h.assertTrue(GT.count(player, Items.FLINT) == 2, "four lumps should take four flint, " + GT.count(player,
-			Items.FLINT) + " left of 6");
+		BlockState laid = h.getBlockState(above);
 		result = GT.click(h, player, above, Direction.UP, 0, player.getMainHandItem());
-		h.assertFalse(result.consumesAction(), "a fifth should pass, got " + result);
-		h.assertTrue(pieces(h, above) == 4 && GT.count(player, Items.FLINT) == 2 && h.getBlockState(above.above()).isAir(),
-			"and change nothing: no fifth lump, nothing on top");
+		h.assertFalse(result.consumesAction(), "flint used on the flake should pass, got " + result);
+		h.assertTrue(h.getBlockState(above) == laid && GT.count(player, Items.FLINT) == 2
+			&& h.getBlockState(above.above()).isAir(), "and change nothing: the same flake, nothing on top, the flint in "
+				+ "hand, is " + h.getBlockState(above) + " under " + h.getBlockState(above.above()));
 		h.assertTrue(GT.count(player, FlintTools.KNAPPED_FLINT.get()) == 0, "and knap nothing");
 		h.succeed();
 	}
 
 	/**
-	 * Loose flint lies turned toward whoever set it down and keeps that turn as lumps are added, and its outline turns
-	 * with it: the model is turned by the blockstate, so an outline left facing north would miss the lumps.
+	 * Loose flint lies turned toward whoever set it down, and its outline turns with it: the model is turned by the
+	 * blockstate, so an outline left facing north would miss the flake. The outline facing north is the model's own box
+	 * (read from the model the generator wrote), so the two can't drift apart.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void looseFlintTurnsWithItsOutline(GameTestHelper h) {
@@ -86,26 +94,57 @@ public class LooseFlintTests {
 		h.setBlock(dirt, Blocks.DIRT);
 		TestPlayer player = GT.player(h, p(2, 2, 4));
 		player.setYRot(-90); // looking east, at the dirt
-		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.FLINT, 2));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.FLINT, 1));
 		GT.click(h, player, dirt, Direction.UP, 0, player.getMainHandItem());
-		GT.click(h, player, above, Direction.UP, 0, player.getMainHandItem());
 		BlockState laid = h.getBlockState(above);
-		h.assertTrue(pieces(h, above) == 2 && laid.getValue(LooseFlintBlock.FACING) == Direction.WEST,
-			"two lumps set down by a player looking east should face west, back at them, are " + laid);
+		h.assertTrue(flake(h, above) && laid.getValue(LooseFlintBlock.FACING) == Direction.WEST,
+			"a flake set down by a player looking east should face west, back at them, is " + laid);
 
+		double[] model = modelBox(h);
 		BlockPos abs = h.absolutePos(above);
-		for (int n = 1; n <= LooseFlintBlock.MAX_PIECES; n++) {
-			BlockState north = FlintTools.LOOSE_FLINT.get().defaultBlockState().setValue(LooseFlintBlock.PIECES, n);
-			AABB facingNorth = north.getShape(h.getLevel(), abs).bounds();
-			for (Direction facing : new Direction[] { Direction.EAST, Direction.WEST }) {
-				AABB turned = north.setValue(LooseFlintBlock.FACING, facing).getShape(h.getLevel(), abs).bounds();
-				h.assertTrue(Math.abs(turned.getXsize() - facingNorth.getZsize()) < 1e-6
-					&& Math.abs(turned.getZsize() - facingNorth.getXsize()) < 1e-6,
-					n + " lumps facing " + facing + " should have the north outline turned a quarter, north " + facingNorth
-						+ ", " + facing + " " + turned);
-			}
+		BlockState north = FlintTools.LOOSE_FLINT.get().defaultBlockState();
+		Vec3 offset = north.getOffset(h.getLevel(), abs);
+		AABB facingNorth = north.getShape(h.getLevel(), abs).bounds().move(offset.reverse());
+		AABB expected = new AABB(model[0] / 16, model[1] / 16, model[2] / 16, model[3] / 16, model[4] / 16,
+			model[5] / 16);
+		h.assertTrue(close(facingNorth, expected), "the outline facing north should be the model's box, "
+			+ facingNorth + " against " + expected);
+		for (Direction facing : new Direction[] { Direction.EAST, Direction.SOUTH, Direction.WEST }) {
+			AABB turned = north.setValue(LooseFlintBlock.FACING, facing).getShape(h.getLevel(), abs).bounds()
+				.move(offset.reverse());
+			AABB want = expected;
+			for (int t = 0; t < LooseFlintBlock.turns(facing); t++) // a quarter turn clockwise: (x, z) to (1 - z, x)
+				want = new AABB(1 - want.maxZ, want.minY, want.minX, 1 - want.minZ, want.maxY, want.maxX);
+			h.assertTrue(close(turned, want), "facing " + facing + " the outline should be the model's box turned with "
+				+ "it, " + want + ", is " + turned);
 		}
 		h.succeed();
+	}
+
+	/** The model's box in pixels, from every element: x0, y0, z0, x1, y1, z1. */
+	static double[] modelBox(GameTestHelper h) {
+		String path = "/assets/" + McRemix.ID + "/models/block/loose_flint.json";
+		try (InputStream in = LooseFlintTests.class.getResourceAsStream(path)) {
+			if (in == null)
+				throw new GameTestAssertException("no model at " + path);
+			JsonObject model = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+			double[] box = { 16, 16, 16, 0, 0, 0 };
+			for (JsonElement e : model.getAsJsonArray("elements")) {
+				JsonArray from = e.getAsJsonObject().getAsJsonArray("from"), to = e.getAsJsonObject().getAsJsonArray("to");
+				for (int i = 0; i < 3; i++) {
+					box[i] = Math.min(box[i], from.get(i).getAsDouble());
+					box[i + 3] = Math.max(box[i + 3], to.get(i).getAsDouble());
+				}
+			}
+			return box;
+		} catch (IOException e) {
+			throw new GameTestAssertException("couldn't read " + path + ": " + e);
+		}
+	}
+
+	static boolean close(AABB a, AABB b) {
+		return Math.abs(a.minX - b.minX) < 1e-6 && Math.abs(a.minY - b.minY) < 1e-6 && Math.abs(a.minZ - b.minZ) < 1e-6
+			&& Math.abs(a.maxX - b.maxX) < 1e-6 && Math.abs(a.maxY - b.maxY) < 1e-6 && Math.abs(a.maxZ - b.maxZ) < 1e-6;
 	}
 
 	/** A click on stone still knaps; a sneaking player sets the flint down on it instead. */
@@ -120,7 +159,7 @@ public class LooseFlintTests {
 			"four clicks on stone should knap a flake and set nothing down, above is " + h.getBlockState(above));
 		player.setShiftKeyDown(true);
 		InteractionResult result = GT.click(h, player, stone, Direction.UP, 0, player.getMainHandItem());
-		h.assertTrue(result.consumesAction() && pieces(h, above) == 1 && GT.count(player, Items.FLINT) == 1,
+		h.assertTrue(result.consumesAction() && flake(h, above) && GT.count(player, Items.FLINT) == 1,
 			"a sneaking click on stone should set the flint down, got " + result + ", " + h.getBlockState(above));
 		h.assertTrue(GT.count(player, FlintTools.KNAPPED_FLINT.get()) == 1, "and knap nothing more");
 		h.succeed();
@@ -145,25 +184,25 @@ public class LooseFlintTests {
 		h.succeed();
 	}
 
-	/** Loose flint breaks at once by hand into a flint for each lump, and drops when its floor goes. */
+	/** Loose flint breaks at once by hand into its flint, and drops it when its floor goes. */
 	@GameTest(template = GT.PLATFORM)
 	public static void looseFlintBreaksIntoItsFlint(GameTestHelper h) {
 		BlockPos dirt = p(4, 2, 4), at = dirt.above();
 		h.setBlock(dirt, Blocks.DIRT);
-		BlockState three = FlintTools.LOOSE_FLINT.get().defaultBlockState().setValue(LooseFlintBlock.PIECES, 3);
-		h.setBlock(at, three);
-		h.assertTrue(three.getDestroySpeed(h.getLevel(), h.absolutePos(at)) == 0, "it should break at once");
-		h.assertTrue(three.getBlock().getCloneItemStack(h.getLevel(), h.absolutePos(at), three).is(Items.FLINT),
+		BlockState flake = FlintTools.LOOSE_FLINT.get().defaultBlockState();
+		h.setBlock(at, flake);
+		h.assertTrue(flake.getDestroySpeed(h.getLevel(), h.absolutePos(at)) == 0, "it should break at once");
+		h.assertTrue(flake.getBlock().getCloneItemStack(h.getLevel(), h.absolutePos(at), flake).is(Items.FLINT),
 			"picking it should give flint");
 		List<ItemStack> drops = GT.breakWith(h, at, ItemStack.EMPTY);
 		int flint = drops.stream().filter(s -> s.is(Items.FLINT)).mapToInt(ItemStack::getCount).sum();
-		h.assertTrue(flint == 3 && drops.stream().allMatch(s -> s.is(Items.FLINT)),
-			"three lumps broken by hand should give three flint, gave " + drops);
+		h.assertTrue(flint == 1 && drops.stream().allMatch(s -> s.is(Items.FLINT)),
+			"a flake broken by hand should give one flint, gave " + drops);
 
-		h.setBlock(at, three.setValue(LooseFlintBlock.PIECES, 2));
+		h.setBlock(at, flake);
 		h.setBlock(dirt, Blocks.AIR);
 		h.assertTrue(h.getBlockState(at).isAir(), "loose flint should go with its floor, is " + h.getBlockState(at));
-		h.assertItemEntityCountIs(Items.FLINT, at, 1.5, 2); // two lumps, two flint
+		h.assertItemEntityCountIs(Items.FLINT, at, 1.5, 1);
 		h.succeed();
 	}
 
@@ -205,7 +244,7 @@ public class LooseFlintTests {
 
 		boolean placed = ModFeatures.LOOSE_FLINT.get().place(NoneFeatureConfiguration.INSTANCE, h.getLevel(),
 			h.getLevel().getChunkSource().getGenerator(), RandomSource.create(146), h.absolutePos(ground));
-		h.assertTrue(placed && pieces(h, cave) > 0, "the feature should lay flint on the cave's floor, there is "
+		h.assertTrue(placed && flake(h, cave), "the feature should lay flint on the cave's floor, there is "
 			+ h.getBlockState(cave));
 		h.assertTrue(h.getBlockState(p(1, top - 3, 2)).isAir() && h.getBlockState(p(3, top - 7, 2)).isAir()
 			&& h.getBlockState(cave.above()).isAir(), "and nowhere else");

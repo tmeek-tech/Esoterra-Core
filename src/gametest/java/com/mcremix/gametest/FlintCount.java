@@ -80,7 +80,7 @@ public class FlintCount {
 									continue;
 								any = true;
 								blocks++;
-								int n = state.getValue(LooseFlintBlock.PIECES);
+								int n = 1; // a flake a block since 0.108.1
 								pieces += n;
 								if (state.getValue(LooseFlintBlock.WATERLOGGED))
 									wet += n;

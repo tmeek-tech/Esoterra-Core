@@ -10,7 +10,6 @@ import java.util.Set;
 import com.mcremix.McRemix;
 import com.mcremix.flint.FlintTools;
 import com.mcremix.flint.Knapping;
-import com.mcremix.flint.LooseFlintBlock;
 import com.mcremix.flint.OldTools;
 
 import net.minecraft.core.BlockPos;
@@ -111,8 +110,9 @@ public class FlintTests {
 				GT.click(h, player, pos, Direction.UP, 0, player.getMainHandItem());
 			BlockState laid = h.getBlockState(pos.above());
 			h.assertTrue(laid.is(FlintTools.LOOSE_FLINT.get())
-				&& laid.getValue(LooseFlintBlock.PIECES) == Math.min(Knapping.STRIKES_NEEDED, LooseFlintBlock.MAX_PIECES),
-				"flint clicked on " + soft + " should be laid on it, not struck, got " + laid);
+				&& GT.count(player, Items.FLINT) == Knapping.STRIKES_NEEDED - 1,
+				"flint clicked on " + soft + " should be laid on it as one flake, not struck, got " + laid + " with "
+					+ GT.count(player, Items.FLINT) + " flint left");
 			h.assertTrue(GT.count(player, FlintTools.KNAPPED_FLINT.get()) == 1, "soft blocks should knap nothing");
 			h.setBlock(pos.above(), Blocks.AIR);
 		}

@@ -17,10 +17,10 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
- * Flint is placeable (0.108.0, Taran's ask): used on a block it goes down as {@link LooseFlintBlock} where a block would,
- * or adds a lump to loose flint already there, up to four. Vanilla's flint is no block item, so {@code ItemMixin} sends
- * its {@code useOn} here, after the block clicked has had its say (a chest still opens) and after {@link Knapping},
- * which takes a click on stone unless the player is sneaking. Forge's placing events and block snapshots wrap it as
+ * Flint is placeable (0.108.0, Taran's ask): used on a block it goes down as {@link LooseFlintBlock}, one flake a block,
+ * where a block would. Vanilla's flint is no block item, so {@code ItemMixin} sends its {@code useOn} here, after the
+ * block clicked has had its say (a chest still opens) and after {@link Knapping}, which takes a click on stone unless
+ * the player is sneaking. Forge's placing events and block snapshots wrap it as
  * they wrap any block item, so claims and the like still stop it. A Deployer holding flint sets it down too, wherever it
  * isn't knapping.
  */
