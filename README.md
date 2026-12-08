@@ -29,8 +29,8 @@ The full guide, with every block, rule and number, is in
 
 - **Flint tools.** Wooden and stone tools are gone, and fists won't break logs. Pick up flint lying in caves just
   under the ground or dig it out of gravel, strike it on stone to knap sharp flakes, and make a hatchet right in your
-  inventory, then a pickaxe, shovel, hoe and a knife that stabs rather than sweeps. Flint sets down too, a flat flake
-  to a block.
+  inventory, then a pickaxe, shovel, hoe and a knife that stabs rather than sweeps. Flint sets down too, one or two
+  little dark grey cubes to a block.
 - **Fire from sticks.** A campfire is two sticks on two logs, and it goes down unlit. Rub a stick on it, or on a
   Furnace's fuel, until it catches.
 - **Bread from the mill.** Wheat goes through Create's Millstone into flour, and dough bakes on a campfire or in fan

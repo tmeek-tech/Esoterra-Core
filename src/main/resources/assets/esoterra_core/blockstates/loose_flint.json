@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "esoterra_core:block/loose_flint"
+    "facing=north,pieces=1": {
+      "model": "esoterra_core:block/loose_flint_1"
     },
-    "facing=east": {
-      "model": "esoterra_core:block/loose_flint",
+    "facing=east,pieces=1": {
+      "model": "esoterra_core:block/loose_flint_1",
       "y": 90
     },
-    "facing=south": {
-      "model": "esoterra_core:block/loose_flint",
+    "facing=south,pieces=1": {
+      "model": "esoterra_core:block/loose_flint_1",
       "y": 180
     },
-    "facing=west": {
-      "model": "esoterra_core:block/loose_flint",
+    "facing=west,pieces=1": {
+      "model": "esoterra_core:block/loose_flint_1",
+      "y": 270
+    },
+    "facing=north,pieces=2": {
+      "model": "esoterra_core:block/loose_flint_2"
+    },
+    "facing=east,pieces=2": {
+      "model": "esoterra_core:block/loose_flint_2",
+      "y": 90
+    },
+    "facing=south,pieces=2": {
+      "model": "esoterra_core:block/loose_flint_2",
+      "y": 180
+    },
+    "facing=west,pieces=2": {
+      "model": "esoterra_core:block/loose_flint_2",
       "y": 270
     }
   }

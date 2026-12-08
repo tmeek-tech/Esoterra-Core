@@ -49,8 +49,10 @@ public class FlintScenes {
 			new ItemStack(Items.FLINT));
 		scene.idle(30);
 
+		// it lies on stone or gravel only, so a patch of stone in the grass for it
 		BlockPos cave = util.grid().at(2, 1, 1);
-		scene.world().setBlock(cave, loose(Direction.EAST), false);
+		scene.world().setBlock(cave.below(), Blocks.STONE.defaultBlockState(), false);
+		scene.world().setBlock(cave, loose(2, Direction.EAST), false);
 		scene.world().showSection(util.select().position(cave), Direction.DOWN);
 		scene.idle(10);
 		scene.overlay().showText(60)
@@ -100,19 +102,23 @@ public class FlintScenes {
 		scene.overlay().showControls(top, Pointing.DOWN, 30).rightClick().withItem(flint).whileSneaking();
 		scene.idle(7);
 		BlockPos laid = stone.above();
-		scene.world().setBlock(laid, loose(Direction.NORTH), false);
+		scene.world().setBlock(laid, loose(1, Direction.NORTH), false);
 		scene.world().showSection(util.select().position(laid), Direction.DOWN);
 		scene.idle(20);
+		scene.overlay().showControls(top, Pointing.DOWN, 20).rightClick().withItem(flint).whileSneaking();
+		scene.idle(7);
+		scene.world().setBlock(laid, loose(2, Direction.NORTH), false);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
-			.text("Sneak to set flint down on stone instead. Anywhere else a click sets it down, a flake a block")
+			.text("Sneak to set flint down on stone instead. Anywhere else a click sets it down, two to a spot")
 			.pointAt(top.add(0, 0.1, 0))
 			.placeNearTarget();
 		scene.idle(90);
 		scene.markAsFinished();
 	}
 
-	private static BlockState loose(Direction facing) {
-		return FlintTools.LOOSE_FLINT.get().defaultBlockState().setValue(LooseFlintBlock.FACING, facing);
+	private static BlockState loose(int pieces, Direction facing) {
+		return FlintTools.LOOSE_FLINT.get().defaultBlockState().setValue(LooseFlintBlock.PIECES, pieces)
+			.setValue(LooseFlintBlock.FACING, facing);
 	}
 }

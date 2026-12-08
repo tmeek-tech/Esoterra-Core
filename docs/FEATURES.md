@@ -10,10 +10,11 @@ did, iron ore included (every real ore but gold quartz), as fast as iron, but la
 hand out a wooden or stone tool hand out the flint one, and Jade shows the flint tool a block wants where it showed a
 wooden one, the hatchet on a log even bare-handed.
 
-**Loose flint.** Flint sets down: used on the top of a block it lies there as a single flat flake, one to a block,
-which breaks back into its flint at once. On stone a click knaps, so sneak to set it down there. In
-the overworld it lies loose on cave floors 4 to 32 blocks under the ground, thinning out below 16: about four a chunk,
-one to every ten floor blocks near the top, often under water where the caves are flooded.
+**Loose flint.** Flint sets down: used on the top of a block it lies there as a little dark grey cube, and a second
+used on it adds another, which break back into their flint at once. On stone a click knaps, so sneak to set it down
+there. In the overworld it lies loose on stone and gravel cave floors 4 to 32 blocks under the ground, thinning out
+below 16: four or five a chunk, one to every eight floor blocks near the top, often under water where the caves are
+flooded. With WWOO, the stone buttons it scatters as pebbles over deserts and badlands are flint instead.
 
 **Fire from sticks.** A campfire is two sticks on two logs, made right in the inventory grid with no coal, and it goes
 down unlit. Hold use on it with a stick: it smokes, and after three seconds of rubbing it catches and the stick is used

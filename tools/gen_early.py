@@ -18,10 +18,10 @@ are no longer made: their recipes are off, the loot modifier written here swaps 
 the code takes them out of JEI, the creative tabs, mobs' hands and trades (flint/OldTools). The Ponder scene's text is
 gen_assets' ponder_lang's, from FlintScenes.java.
 
-Loose flint (0.108.0, Taran's ask of 2026-12-07; one flat flake a block since 0.108.1, Taran's card): flint is
-placeable (flint/LooseFlintBlock, placed by flint/LooseFlint), and lies loose on cave floors near the surface
-(flint/LooseFlintFeature). Its texture, model, blockstate, loot table, ground tag, name and world generation are written
-here.
+Loose flint (0.108.0, Taran's ask of 2026-12-07; one or two dark grey cubes a block since 0.108.2, Taran's word): flint
+is placeable (flint/LooseFlintBlock, placed by flint/LooseFlint), lies loose on stone and gravel cave floors near the
+surface (flint/LooseFlintFeature), and takes the place of WWOO's stone buttons (flint/LooseFlint.fromButton). Its
+texture, two models, blockstate, loot table, ground tag, name and world generation are written here.
 """
 from PIL import Image
 
@@ -358,117 +358,81 @@ def lang():
 
 # ------------------------------------------------------------------------------------------------ loose flint
 
-# Loose flint (Taran's card of 2026-12-07: "a single flint flake lying flat on the ground, one per block"): a flake
-# struck off a nodule, seen from above. Its ridge runs from the butt (bottom left) to the tip and catches the light, with
-# a glint on it; the side before it is mid flint, the side after it dark; its edge is lit to the north and west and
-# shaded to the south and east; and a little of the nodule's pale chalky crust is left on the butt. Nothing near-black:
-# the darkest flint is about half the flake's mean. '.' is no flake: the texture is mid flint there, which only the
-# particles it breaks into show.
-FLAKE_PALETTE = {
-    'f': (62, 62, 70), 'm': (80, 80, 90), 'l': (106, 107, 118), 'g': (146, 149, 160),  # flint: dark, mid, ridge, glint
-    'n': (92, 92, 103), 'o': (52, 52, 59),  # its edge: lit, shaded
-    'k': (182, 176, 162),  # the nodule's crust
-    '.': (80, 80, 90),
+# Loose flint (Taran, 2026-12-08: "Can you make flint place in groups of 1-2 but as dark grey cubes?", after one to
+# four lumps in 0.108.0 and a flat flake in 0.108.1): one or two little cubes of dark grey flint a block. The texture is
+# a patch for each kind of face: the cubes' tops, a little lighter, with a glint in one corner as broken flint catches
+# the light, and their sides, darker along the bottom. Nothing near-black. The rest of the texture is the sides' grey,
+# which only the particles it breaks into show.
+CUBE_PALETTE = {
+    't': (86, 86, 96), 'g': (118, 119, 131),  # top, its glint
+    's': (72, 72, 80), 'd': (62, 62, 69),  # side, its bottom row
 }
-FLAKE = [
-    '................',
-    '................',
-    '................',
-    '..........nnl...',
-    '........nnmlo...',
-    '.....nnnmmllo...',
-    '.....nmmmglfo...',
-    '.....nmmllffo...',
-    '....nmmllfffo...',
-    '....nmllfffo....',
-    '....nllfffo.....',
-    '....kkffoo......',
-    '.....koo........',
-    '................',
-    '................',
-    '................',
-]
+CUBE_TEXTURE = [
+    'gtt' + 's' + 'sss' + 's' * 9,
+    'ttt' + 's' + 'sss' + 's' * 9,
+    'ttt' + 's' + 'ddd' + 's' * 9,
+] + ['s' * 16] * 13
+CUBE = 3  # a cube's side, in pixels
+CUBE_TOP, CUBE_SIDE = (0, 0), (4, 0)  # where each patch starts in the texture
+# Each count's cubes facing north, by the corner nearest north-west (x, z) and a turn about y; LooseFlintBlock.SHAPES
+# follows them, unturned, in each facing. Two lie apart, the second turned, so they look dropped, not set out.
+LOOSE_CUBES = {
+    1: [(7, 6, 0)],
+    2: [(4, 5, 0), (9, 8, 22.5)],
+}
 
 
-def flake_texture():
+def cube_texture():
     img = Image.new('RGBA', (16, 16))
-    for z, row in enumerate(FLAKE):
+    for z, row in enumerate(CUBE_TEXTURE):
         if len(row) != 16:
             raise SystemExit(f'loose flint: row {z} is {len(row)} wide')
         for x, ch in enumerate(row):
-            img.putpixel((x, z), FLAKE_PALETTE[ch] + (255,))
+            img.putpixel((x, z), CUBE_PALETTE[ch] + (255,))
     return img
 
 
-def flake_rows():
-    """The flake's rows, north to south, as (z, first x, last x + 1): each one run of pixels."""
-    rows = []
-    for z, row in enumerate(FLAKE):
-        xs = [x for x, ch in enumerate(row) if ch != '.']
-        if not xs:
-            continue
-        if xs != list(range(xs[0], xs[-1] + 1)):
-            raise SystemExit(f'loose flint: row {z} has a gap in it')
-        rows.append((z, xs[0], xs[-1] + 1))
-    return rows
-
-
-def flake_elements():
-    """The flake as a box a pixel high for each of its rows, so its outline is the flake's own and each side shows the
-    edge pixels above it. Its top is the row's pixels, as is each side; a side the next row covers whole is left out."""
-    rows = flake_rows()
-    span = {z: (x0, x1) for z, x0, x1 in rows}
-
-    def covered(z, x0, x1):
-        return z in span and span[z][0] <= x0 and span[z][1] >= x1
-
-    out = []
-    for z, x0, x1 in rows:
-        row = [x0, z, x1, z + 1]
-        faces = {
-            'up': {'uv': row, 'texture': '#flint'},
-            'down': {'uv': row, 'texture': '#flint', 'cullface': 'down'},
-            'west': {'uv': [x0, z, x0 + 1, z + 1], 'texture': '#flint'},
-            'east': {'uv': [x1 - 1, z, x1, z + 1], 'texture': '#flint'},
-        }
-        if not covered(z - 1, x0, x1):
-            faces['north'] = {'uv': [x1, z, x0, z + 1], 'texture': '#flint'}  # seen from the north, east is on the left
-        if not covered(z + 1, x0, x1):
-            faces['south'] = {'uv': row, 'texture': '#flint'}
-        out.append({'from': [x0, 0, z], 'to': [x1, 1, z + 1], 'faces': faces})
-    return out
-
-
-def flake_bounds():
-    """The flake's box in pixels, facing north: x0, z0, x1, z1 (LooseFlintBlock.FLAKE must match it)."""
-    rows = flake_rows()
-    return min(r[1] for r in rows), rows[0][0], max(r[2] for r in rows), rows[-1][0] + 1
+def cube_element(x, z, turn):
+    """A cube of flint, its top and sides from their patches, its bottom left out where a floor covers it."""
+    top = [CUBE_TOP[0], CUBE_TOP[1], CUBE_TOP[0] + CUBE, CUBE_TOP[1] + CUBE]
+    side = [CUBE_SIDE[0], CUBE_SIDE[1], CUBE_SIDE[0] + CUBE, CUBE_SIDE[1] + CUBE]
+    faces = {'up': {'uv': top, 'texture': '#flint'},
+             'down': {'uv': top, 'texture': '#flint', 'cullface': 'down'}}
+    faces.update({d: {'uv': side, 'texture': '#flint'} for d in ('north', 'east', 'south', 'west')})
+    el = {'from': [x, 0, z], 'to': [x + CUBE, CUBE, z + CUBE], 'faces': faces}
+    if turn:
+        el['rotation'] = {'origin': [x + CUBE / 2, 0, z + CUBE / 2], 'axis': 'y', 'angle': turn}
+    return el
 
 
 def loose_flint():
-    G.save_png(flake_texture(), G.asset('textures', 'block', 'loose_flint.png'))
+    G.save_png(cube_texture(), G.asset('textures', 'block', 'loose_flint.png'))
     tex = 'esoterra_core:block/loose_flint'
-    G.write_json(G.asset('models', 'block', 'loose_flint.json'), {
-        'textures': {'flint': tex, 'particle': tex}, 'elements': flake_elements()})
-    # turned by its facing, set when it goes down, so its outline turns with it (LooseFlintBlock.SHAPES; its spot in
-    # the block is moved a little too, by where it lies)
+    for pieces, cubes in LOOSE_CUBES.items():
+        G.write_json(G.asset('models', 'block', f'loose_flint_{pieces}.json'), {
+            'textures': {'flint': tex, 'particle': tex}, 'elements': [cube_element(*c) for c in cubes]})
+    # each count turned by its facing, set when it goes down, so its outline turns with it (LooseFlintBlock.SHAPES; its
+    # spot in the block is moved a little too, by where it lies)
     D.states('loose_flint', {'variants': {
-        f'facing={facing}': dict({'model': 'esoterra_core:block/loose_flint'}, **({'y': y} if y else {}))
-        for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
-    # it breaks into its flint
+        f'facing={facing},pieces={pieces}': dict({'model': f'esoterra_core:block/loose_flint_{pieces}'},
+                                                 **({'y': y} if y else {}))
+        for pieces in LOOSE_CUBES for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
+    # it breaks into its flint, a piece for each cube
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'loose_flint.json'), {
         'type': 'minecraft:block',
-        'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:flint'}],
-                   'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
-    # what it lies on in caves (flint/LooseFlintFeature): natural rock and ground, Create's stones, this mod's own rock
-    # and ore, and Esoterra: Depths' cave rock where it is installed; nothing built, so no planks, cobblestone or bricks
+        'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
+            'type': 'minecraft:item', 'name': 'minecraft:flint',
+            'functions': [{'function': 'minecraft:set_count', 'count': n, 'add': False, 'conditions': [{
+                'condition': 'minecraft:block_state_property', 'block': 'esoterra_core:loose_flint',
+                'properties': {'pieces': str(n)}}]} for n in LOOSE_CUBES if n > 1]
+            + [{'function': 'minecraft:explosion_decay'}]}]}]})
+    # what it lies on in caves (flint/LooseFlintFeature): stone and gravel only (Taran, 2026-12-08: "have them only
+    # generate on top of stone or gravel"): the overworld's stones, Create's, Esoterra: Depths' cave rock where it is
+    # installed, and gravel; no dirt, sand, clay, ore or anything built
     D.add_tag('esoterra_core', 'blocks', 'loose_flint_ground', [
-        '#minecraft:base_stone_overworld', '#minecraft:dirt', '#minecraft:sand', '#minecraft:terracotta', '#forge:gravel',
-        '#forge:ores', 'minecraft:sandstone', 'minecraft:red_sandstone', 'minecraft:calcite', 'minecraft:dripstone_block',
-        'minecraft:clay', 'minecraft:smooth_basalt', 'minecraft:basalt', 'minecraft:blackstone',
+        '#minecraft:base_stone_overworld', '#forge:gravel',
         'create:asurine', 'create:crimsite', 'create:limestone', 'create:ochrum', 'create:scoria', 'create:scorchia',
-        'create:veridium', 'esoterra_core:kimberlite', 'esoterra_core:rock_salt',
-        {'id': '#esoterra_depths:cave_rock', 'required': False}])
+        'create:veridium', {'id': '#esoterra_depths:cave_rock', 'required': False}])
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update({'block.esoterra_core.loose_flint': 'Flint'}))
 
     # a few columns a chunk, each looked down from the ground for a cave floor (the feature does the looking)

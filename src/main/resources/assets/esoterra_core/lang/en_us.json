@@ -1990,7 +1990,7 @@
   "esoterra_core.ponder.knapping.text_3": "Strike it on any stone. The fourth strike chips off a sharp flake: Knapped Flint",
   "esoterra_core.ponder.knapping.text_4": "Flint tools are quick but brittle, so carry spares",
   "esoterra_core.ponder.knapping.text_5": "A Deployer holding flint knaps too, a strike each push",
-  "esoterra_core.ponder.knapping.text_6": "Sneak to set flint down on stone instead. Anywhere else a click sets it down, a flake a block",
+  "esoterra_core.ponder.knapping.text_6": "Sneak to set flint down on stone instead. Anywhere else a click sets it down, two to a spot",
   "esoterra_core.ponder.friction_heat.header": "Friction heat in aluminium",
   "esoterra_core.ponder.friction_heat.text_1": "Aluminium supports, from gearboxes and machines to brackets and casings, warm up as they turn: the faster, the hotter. Titanium heats three times as much",
   "esoterra_core.ponder.friction_heat.text_2": "Only the support heats, so an aluminium shaft in a steel bracket keeps its cool. No other material heats at all",

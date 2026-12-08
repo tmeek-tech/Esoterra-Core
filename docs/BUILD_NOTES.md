@@ -10791,3 +10791,64 @@ chapters and 169 quests.
 **Known gaps** (not to fix unless asked): the four other cards (depth, how common, gravel, setting down against
 knapping) are still built on Claude's picks. As in 0.108.0: Esoterra: Depths not loaded in a dev run, the jar not run on a real Forge server, and chunks
 generated before 0.108.0 have no loose flint.
+
+## 148. Flint as one or two dark grey cubes, on stone or gravel, and WWOO's pebbles as flint (0.108.2)
+
+Taran wrote on 2026-12-08 at 12:02 UTC: "Placed flint doesn't look good as flat flakes either. Can you make flint place
+in groups of 1-2 but as dark grey cubes? Also have them only generate on top of stone or gravel and replace stone
+buttons with WWOO installed." Read as: loose flint is one or two small dark grey cubes a block, a second flint adding
+the second; the cave feature lays it only on stone or gravel floors; and the stone buttons WWOO scatters as pebbles
+become loose flint as chunks generate, wherever they lie. Built on 0.108.1 (daa557af, section 147), on its pull
+request; the depth, how common, gravel and setting-down cards are still waiting.
+
+- **The cubes**, in `gen_early.py`'s loose flint section: one 16x16 texture with a patch for the cubes' tops, (86, 86,
+  96) with a glint (118, 119, 131) in one corner, and one for their sides, (72, 72, 80) darker along the bottom row
+  (62, 62, 69); the rest is the sides' grey, for the particles. A cube is three pixels a side (`CUBE`); one lies a
+  little off the middle (corner 7, 6 facing north), two lie apart (4, 5 and 9, 8), the second turned 22.5 degrees so
+  the pair looks dropped (`LOOSE_CUBES`). Models `loose_flint_1` and `loose_flint_2`; the flake's model is gone.
+- **The block**: `pieces` is back, 1 to 2 (`MAX_PIECES`), with flint used on a single cube adding the second
+  (`canBeReplaced`), the loot table giving two flint for two, a schematicannon taking a flint per cube, and the outline
+  the cubes' boxes (`CUBES`; a turned cube by its unturned box) turned with `facing`.
+- **Stone or gravel**: `esoterra_core:loose_flint_ground` is now `#minecraft:base_stone_overworld`, `#forge:gravel`,
+  Create's asurine, crimsite, limestone, ochrum, scoria, scorchia and veridium, and `#esoterra_depths:cave_rock` (not
+  required). Gone: dirt, sand, terracotta, ores, sandstone, red sandstone, calcite, dripstone, clay, basalt, smooth
+  basalt, blackstone, kimberlite and rock salt. The feature lays a cube, two a third of the time, and up to two more
+  spots round it, two a quarter of the time, as 0.108.0 did, still from 21 columns a chunk. Counted in a fresh world
+  (seed 20261207, `-Pcompanions`, the 225 chunks round spawn): 1,014 flint in 768 blocks, 4.51 a chunk, in 113
+  chunks; to every hundred stone or gravel cave floor blocks 12.5 flint 4 to 8 down (79 on 634), 13.0 at 9 to 16 (299
+  on 2,302), 11.7 at 17 to 24 (404 on 3,447) and 4.5 at 25 to 32 (227 on 5,052); 561 under water.
+- **WWOO's pebbles**: WWOO 2.0.0 places `wythers:decor/stone_buttons`, a `simple_block` of stone buttons pressed
+  (`powered`) on the floor in each facing, from its `decor/desert` (on sand) and `decor/badlands` (on red sand and
+  grass) patches, in its desert and badlands biomes. `WorldGenRegionMixin` gains a second `setBlock` head inject:
+  `LooseFlint.fromButton` turns any stone button pressed flat on a floor into loose flint, facing as the button did,
+  two cubes when `Mth.getSeed(pos)` is a multiple of three. An unpressed button is a working one (a structure's door)
+  and stays, as do wall buttons and other buttons. Counted round a WWOO desert (3920, -112; 25 force-loaded chunks):
+  50 flint on the ground and no stone buttons left.
+- **The look**, seen in a dev client: singles and pairs in each facing on stone and grass, close up, with the outline
+  round a pair, one in a generated cave, and WWOO's desert with its pebbles as flint (pictures in
+  `builds/screenshots/0.108.2`).
+- **Ponder**: the knapping scene lays its cave flint, two cubes, on a block of stone set into the grass plate (flint no
+  longer lies on grass), and ends with two sneaking clicks on the stone, one cube then two: "Sneak to set flint down
+  on stone instead. Anywhere else a click sets it down, two to a spot". The Ponder audit (`only=knapping`) found no
+  problems; its shots show both pairs.
+- **Tests**: `LooseFlintTests.flintGoesDownAndStacksToTwo` (a cube, a second, a third click passes);
+  `looseFlintTurnsWithItsOutline` per count against `loose_flint_1` and `loose_flint_2`; two cubes break into two
+  flint; `flintLiesOnCaveFloorsUnderTheGround` adds a gravel floor (a floor) and dirt and sand floors (not floors); and
+  the new `wwooStoneButtonsBecomeFlint` sets buttons through a real `WorldGenRegion` over the test's chunks, so the
+  mixin runs: a pressed floor stone button becomes flint facing as it did, an unpressed one, a wall one and an oak one
+  stay, about a third become two cubes, and with WWOO loaded every button its pebble feature can give becomes flint.
+  `FlintTests.knappingStartsAgainOnAnotherBlock` expects two cubes and two flint used on each soft block. The dev-only
+  `/flintcount` also counts flint on the ground and stone buttons.
+- **Docs**: DESIGN.md, FEATURES.md and README.md.
+
+Review, Claude's own, over the diff: nothing found to fix. Main was still 1daca66b.
+
+**Checked** on 2026-12-08: `./gradlew build`: `esoterra-core-1.20.1-0.108.2.jar`, 10,561,294 bytes, SHA-256
+`f786d4c0…422ee739b`, in `builds` with its zip; its refmap maps `WorldGenRegionMixin`'s `setBlock` to `m_6933_`.
+GameTests 770 of 770 plain, 778 of 778 with `-Pcompanions` and 770 of 770 with `-Pquests`, where FTB Quests loaded 15 chapters
+and 169 quests.
+
+**Known gaps** (not to fix unless asked): the depth, how common, gravel and setting-down cards are still built on
+Claude's picks. WWOO's badlands weren't visited (its desert was; both use the same buttons). Chunks generated before
+0.108.2 keep WWOO's stone buttons. As before: Esoterra: Depths not loaded in a dev run, and the jar not run on a real
+Forge server.
