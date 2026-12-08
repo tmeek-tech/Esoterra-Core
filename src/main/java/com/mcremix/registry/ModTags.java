@@ -50,6 +50,11 @@ public class ModTags {
 		public static final TagKey<Block> BLOOM_ANVILS = tag("bloom_anvils");
 		/** Blocks flint can be knapped on (see {@link com.mcremix.flint.Knapping}): natural stone and cobblestone. */
 		public static final TagKey<Block> KNAPPING_STONES = tag("knapping_stones");
+		/**
+		 * What loose flint lies on in caves near the surface (0.108.0, {@link com.mcremix.flint.LooseFlintFeature}):
+		 * natural rock and ground, Create's stones, Esoterra: Depths' cave rock and ore, never anything built.
+		 */
+		public static final TagKey<Block> LOOSE_FLINT_GROUND = tag("loose_flint_ground");
 		/** Blocks only flint tools or better mine for drops: none, unless a pack adds some. */
 		public static final TagKey<Block> NEEDS_FLINT_TOOL = tag("needs_flint_tool");
 		/** Blocks only bronze tools or better mine for drops: none, unless a pack adds some. */

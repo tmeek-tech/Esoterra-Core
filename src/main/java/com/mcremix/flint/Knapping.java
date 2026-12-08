@@ -28,7 +28,8 @@ import net.minecraftforge.fml.common.Mod;
 /**
  * Flint used on stone ({@code #esoterra_core:knapping_stones}) is struck against it, and the fourth strike in a row on the
  * same block chips a flake off as Knapped Flint, using up the flint. Holding the use key strikes every few ticks, and a
- * Deployer holding flint strikes once a push. Striking another block starts again.
+ * Deployer holding flint strikes once a push. Striking another block starts again. A sneaking player sets the flint down
+ * on the stone instead ({@link LooseFlint}, 0.108.0), as sneaking places a block on a chest.
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID)
 public class Knapping {
@@ -42,7 +43,7 @@ public class Knapping {
 	@SubscribeEvent
 	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
 		ItemStack held = event.getItemStack();
-		if (!held.is(Items.FLINT))
+		if (!held.is(Items.FLINT) || event.getEntity().isSecondaryUseActive())
 			return;
 		Level level = event.getLevel();
 		BlockPos pos = event.getPos();

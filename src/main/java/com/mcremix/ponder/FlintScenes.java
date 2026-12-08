@@ -2,6 +2,7 @@ package com.mcremix.ponder;
 
 import com.mcremix.flint.FlintTools;
 import com.mcremix.flint.Knapping;
+import com.mcremix.flint.LooseFlintBlock;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
@@ -14,11 +15,17 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-/** Flint (0.41.0): dug out of gravel, knapped on stone into a flake, made into the tools that replace wood and stone. */
+/**
+ * Flint (0.41.0): dug out of gravel or picked up in caves near the surface (0.108.0), knapped on stone into a flake,
+ * made into the tools that replace wood and stone, and set down as loose flint.
+ */
 public class FlintScenes {
 	public static void knapping(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
@@ -40,7 +47,20 @@ public class FlintScenes {
 		scene.world().destroyBlock(gravel);
 		scene.world().createItemEntity(util.vector().centerOf(gravel), util.vector().of(0, 0.2, 0),
 			new ItemStack(Items.FLINT));
-		scene.idle(40);
+		scene.idle(30);
+
+		// it lies on stone or gravel only, so a patch of stone in the grass for it
+		BlockPos cave = util.grid().at(2, 1, 1);
+		scene.world().setBlock(cave.below(), Blocks.STONE.defaultBlockState(), false);
+		scene.world().setBlock(cave, loose(2, Direction.EAST), false);
+		scene.world().showSection(util.select().position(cave), Direction.DOWN);
+		scene.idle(10);
+		scene.overlay().showText(60)
+			.attachKeyFrame()
+			.text("It also lies loose on cave floors a little way under the ground")
+			.pointAt(util.vector().blockSurface(cave, Direction.DOWN).add(0, 0.1, 0))
+			.placeNearTarget();
+		scene.idle(70);
 
 		scene.world().showSection(util.select().position(stone), Direction.DOWN);
 		scene.idle(15);
@@ -75,6 +95,30 @@ public class FlintScenes {
 			.pointAt(top)
 			.placeNearTarget();
 		scene.idle(70);
+
+		// set down: on stone only while sneaking, so a click there still knaps
+		scene.world().modifyEntities(ItemEntity.class, Entity::discard);
+		scene.idle(10);
+		scene.overlay().showControls(top, Pointing.DOWN, 30).rightClick().withItem(flint).whileSneaking();
+		scene.idle(7);
+		BlockPos laid = stone.above();
+		scene.world().setBlock(laid, loose(1, Direction.NORTH), false);
+		scene.world().showSection(util.select().position(laid), Direction.DOWN);
+		scene.idle(20);
+		scene.overlay().showControls(top, Pointing.DOWN, 20).rightClick().withItem(flint).whileSneaking();
+		scene.idle(7);
+		scene.world().setBlock(laid, loose(2, Direction.NORTH), false);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("Sneak to set flint down on stone instead. Anywhere else a click sets it down, two to a spot")
+			.pointAt(top.add(0, 0.1, 0))
+			.placeNearTarget();
+		scene.idle(90);
 		scene.markAsFinished();
+	}
+
+	private static BlockState loose(int pieces, Direction facing) {
+		return FlintTools.LOOSE_FLINT.get().defaultBlockState().setValue(LooseFlintBlock.PIECES, pieces)
+			.setValue(LooseFlintBlock.FACING, facing);
 	}
 }

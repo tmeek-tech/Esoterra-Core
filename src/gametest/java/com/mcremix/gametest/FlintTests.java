@@ -10,6 +10,7 @@ import java.util.Set;
 import com.mcremix.McRemix;
 import com.mcremix.flint.FlintTools;
 import com.mcremix.flint.Knapping;
+import com.mcremix.flint.LooseFlintBlock;
 import com.mcremix.flint.OldTools;
 
 import net.minecraft.core.BlockPos;
@@ -81,7 +82,10 @@ public class FlintTests {
 		h.succeed();
 	}
 
-	/** Strikes count on one block in a row: moving to another starts again, and soft blocks won't knap at all. */
+	/**
+	 * Strikes count on one block in a row: moving to another starts again, and soft blocks won't knap at all: flint
+	 * clicked on them is laid down as loose flint instead (0.108.0).
+	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void knappingStartsAgainOnAnotherBlock(GameTestHelper h) {
 		BlockPos first = p(3, 2, 4), second = p(5, 2, 4);
@@ -97,16 +101,23 @@ public class FlintTests {
 		strike(h, player, first, 2);
 		h.assertTrue(GT.count(player, FlintTools.KNAPPED_FLINT.get()) == 1, "four in a row on one stone should");
 
+		h.assertTrue(GT.count(player, Items.FLINT) == 3, "one flint should have gone into the flake");
+
+		BlockPos pos = p(7, 2, 4);
 		for (Block soft : new Block[] { Blocks.DIRT, Blocks.OAK_PLANKS, Blocks.SAND, Blocks.GRAVEL }) {
-			BlockPos pos = p(7, 2, 4);
 			h.setBlock(pos, soft);
-			for (int i = 0; i < Knapping.STRIKES_NEEDED + 1; i++) {
-				InteractionResult result = GT.click(h, player, pos, Direction.UP, 0, player.getMainHandItem());
-				h.assertFalse(result.consumesAction(), "flint on " + soft + " should do nothing, got " + result);
-			}
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.FLINT, Knapping.STRIKES_NEEDED));
+			for (int i = 0; i < Knapping.STRIKES_NEEDED; i++)
+				GT.click(h, player, pos, Direction.UP, 0, player.getMainHandItem());
+			BlockState laid = h.getBlockState(pos.above());
+			int cubes = Math.min(Knapping.STRIKES_NEEDED, LooseFlintBlock.MAX_PIECES);
+			h.assertTrue(laid.is(FlintTools.LOOSE_FLINT.get()) && laid.getValue(LooseFlintBlock.PIECES) == cubes
+				&& GT.count(player, Items.FLINT) == Knapping.STRIKES_NEEDED - cubes,
+				"flint clicked on " + soft + " should be laid on it, " + cubes + " cubes, not struck, got " + laid + " with "
+					+ GT.count(player, Items.FLINT) + " flint left");
+			h.assertTrue(GT.count(player, FlintTools.KNAPPED_FLINT.get()) == 1, "soft blocks should knap nothing");
+			h.setBlock(pos.above(), Blocks.AIR);
 		}
-		h.assertTrue(GT.count(player, FlintTools.KNAPPED_FLINT.get()) == 1 && GT.count(player, Items.FLINT) == 3,
-			"soft blocks should knap nothing");
 		h.succeed();
 	}
 

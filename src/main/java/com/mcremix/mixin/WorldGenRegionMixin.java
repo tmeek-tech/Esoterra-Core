@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.mcremix.flint.LooseFlint;
 import com.mcremix.ores.VanillaOres;
 
 import net.minecraft.core.BlockPos;
@@ -14,7 +15,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * A feature, fossil or structure setting one of the ores the real minerals replace while a chunk generates (WWOO's
  * cave disks, its volcanic gold and its vents' raw iron, among others) leaves a solid block that was there as it is,
- * and puts the ore's rock in air or water ({@link VanillaOres}).
+ * and puts the ore's rock in air or water ({@link VanillaOres}). A stone button pressed flat on a floor, WWOO's pebbles,
+ * goes down as loose flint instead ({@link LooseFlint#fromButton}, 0.108.2).
  */
 @Mixin(WorldGenRegion.class)
 public abstract class WorldGenRegionMixin {
@@ -29,5 +31,14 @@ public abstract class WorldGenRegionMixin {
 		// a block out of reach is refused here as setBlock would refuse it, before it is read
 		BlockState instead = region.ensureCanWrite(pos) ? VanillaOres.instead(state, region.getBlockState(pos)) : null;
 		cir.setReturnValue(instead != null && region.setBlock(pos, instead, flags, recursionLeft));
+	}
+
+	@Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",
+		at = @At("HEAD"), cancellable = true)
+	private void esoterra_core$flintForButtons(BlockPos pos, BlockState state, int flags, int recursionLeft,
+		CallbackInfoReturnable<Boolean> cir) {
+		BlockState flint = LooseFlint.fromButton(state, pos);
+		if (flint != null)
+			cir.setReturnValue(((WorldGenRegion) (Object) this).setBlock(pos, flint, flags, recursionLeft));
 	}
 }

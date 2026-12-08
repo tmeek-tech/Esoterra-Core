@@ -2,13 +2,19 @@
 
 Everything the mod changes, with its numbers, as of the version in `gradle.properties`. The [README](../README.md) has the overview, and the design plan is in [DESIGN.md](DESIGN.md).
 
-**Flint tools.** Wooden and stone tools are gone, and a log needs an axe, so the first thing made is a flint hatchet. Dig flint out of gravel and strike it on stone: four strikes in a
+**Flint tools.** Wooden and stone tools are gone, and a log needs an axe, so the first thing made is a flint hatchet. Dig flint out of gravel, or pick it up off cave floors 4 to 32 blocks under the ground, and strike it on stone: four strikes in a
 row on any natural stone or cobblestone chip off a sharp flake, **Knapped Flint** (a Deployer holding flint knaps
 too, a strike each push). Three flakes and a stick make the hatchet right in the inventory grid (leaves drop sticks more often for it); flakes and sticks make a pickaxe, shovel and hoe in vanilla's shapes, and a
 **knife** in place of the sword that stabs rather than sweeps (a dagger with Better Combat). Flint mines whatever stone
 did, iron ore included (every real ore but gold quartz), as fast as iron, but lasts 65 uses, half of stone's. Chests, mobs and toolsmiths that would
 hand out a wooden or stone tool hand out the flint one, and Jade shows the flint tool a block wants where it showed a
 wooden one, the hatchet on a log even bare-handed.
+
+**Loose flint.** Flint sets down: used on the top of a block it lies there as a little dark grey cube, and a second
+used on it adds another, which break back into their flint at once. On stone a click knaps, so sneak to set it down
+there. In the overworld it lies loose on stone and gravel cave floors 4 to 32 blocks under the ground, thinning out
+below 16: four or five a chunk, one to every eight floor blocks near the top, often under water where the caves are
+flooded. With WWOO, the stone buttons it scatters as pebbles over deserts and badlands are flint instead.
 
 **Fire from sticks.** A campfire is two sticks on two logs, made right in the inventory grid with no coal, and it goes
 down unlit. Hold use on it with a stick: it smokes, and after three seconds of rubbing it catches and the stick is used
