@@ -3,7 +3,7 @@ so seams and repeats show; with --before, the texture as an older commit drew it
 the drawings still open on one of Taran's cards side by side.
 
   python3 tools/sheet.py OUT.png block/kiln_embers block/crucible ...      the textures named (all if none)
-  python3 tools/sheet.py --before main OUT.png block/kiln_embers ...       old (as main has it) beside new
+  python3 tools/sheet.py --before dev OUT.png block/kiln_embers ...        old (as dev has it) beside new
   python3 tools/sheet.py --options kiln_fire OUT.png                       one card's choices (art_*.OPTIONS)
 
 Needs Pillow and the DejaVu fonts (fonts-dejavu-core); without them it labels in Pillow's small default font.
