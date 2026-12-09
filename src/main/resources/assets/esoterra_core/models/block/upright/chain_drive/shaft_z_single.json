@@ -1,0 +1,141 @@
+{
+  "parent": "block/block",
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gearbox"
+        },
+        "east": {
+          "texture": "#run_turned"
+        },
+        "south": {
+          "texture": "#gearbox"
+        },
+        "west": {
+          "texture": "#run_turned"
+        },
+        "up": {
+          "texture": "#run"
+        },
+        "down": {
+          "texture": "#run"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        0.95
+      ],
+      "to": [
+        14,
+        14,
+        15.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gearbox"
+        },
+        "south": {
+          "texture": "#gearbox"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gearbox"
+        },
+        "east": {
+          "texture": "#run_turned"
+        },
+        "south": {
+          "texture": "#gearbox"
+        },
+        "west": {
+          "texture": "#run_turned"
+        },
+        "up": {
+          "texture": "#run"
+        },
+        "down": {
+          "texture": "#run"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        2,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gearbox"
+        },
+        "east": {
+          "texture": "#run_turned"
+        },
+        "south": {
+          "texture": "#gearbox"
+        },
+        "west": {
+          "texture": "#run_turned"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gearbox"
+        },
+        "east": {
+          "texture": "#run_turned"
+        },
+        "south": {
+          "texture": "#gearbox"
+        },
+        "west": {
+          "texture": "#run_turned"
+        }
+      }
+    }
+  ]
+}

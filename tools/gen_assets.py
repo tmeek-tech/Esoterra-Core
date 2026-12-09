@@ -395,6 +395,12 @@ def casing_texture(stage, seed, hole=False, edges='tblr', notches=None, rust=Tru
     over them. Iron, steel, aluminium and titanium are drawn by gen_casings instead (drawn_casing)."""
     if casing_design(stage):
         return drawn_casing(stage, seed, hole, edges, notches, rust)
+    import art_kinetic
+    if stage in art_kinetic.LOOKS:
+        # copper's casing is drawn by hand (art_kinetic.py); what is built on it is drawn there too, so only a whole
+        # face is asked for here: the casing's colours for its machines (casing_shades)
+        assert edges == 'tblr' and not notches, (stage, edges, notches)
+        return art_kinetic.gearbox(stage) if hole else art_kinetic.casing(stage)
     base, dark, light, speck = PALETTES[stage]
     rnd = random.Random(seed)
     wood = stage in WOODS
@@ -1039,7 +1045,14 @@ def saw_blade_icon(material, ss=4):
 
 
 def gen_textures():
+    import art_kinetic  # noqa: F401  (its drawings register themselves)
+    import art_workshop  # noqa: F401
+    import hand_drawn
     for i, stage in enumerate(TEXTURE_STAGES):
+        # copper's shafts, cogs, casings, clutches, gearshifts, chain drives and brackets are drawn by hand since
+        # 0.110.0 (art_kinetic.py), and saved with the other drawings below
+        if stage in art_kinetic.LOOKS:
+            continue
         if not holds_only(stage):
             save_png(material_texture(stage, 'axis', 100 + i), asset('textures', 'block', stage + '_axis.png'))
             save_png(material_texture(stage, 'axis_top', 200 + i), asset('textures', 'block', stage + '_axis_top.png'))
@@ -1081,9 +1094,8 @@ def gen_textures():
 
     save_png(grate_texture(), asset('textures', 'block', 'kiln_grate.png'))
     # the Furnace's lining and fire bed, the Bellows' leather and nozzle, the stone anvils, the crucibles and their
-    # frame, and the rough metals: drawn by hand as grids since 0.109.0 (art_workshop.py, written by hand_drawn.py)
-    import art_workshop  # noqa: F401  (its drawings register themselves)
-    import hand_drawn
+    # frame, and the rough metals (art_workshop.py, 0.109.0), and copper's kinetic parts (art_kinetic.py, 0.110.0):
+    # drawn by hand as grids, written by hand_drawn.py
     hand_drawn.save(sys.modules[__name__])
 
     for blade in SAWS:
@@ -1411,10 +1423,136 @@ def stone_anvil_model(wear):
     }
 
 
-def chain_drive_states(model, powered=False):
+# Create's chain drive and gearshift models' elements (tools/create_chain_drive_models.json), which the copper looks'
+# models are built from, turned so every face stands upright (baked_model)
+CREATE_CHAIN_MODELS = json.load(open(os.path.join(ROOT, 'tools', 'create_chain_drive_models.json')))
+FACE_DIRS = {'north': (0, 0, -1), 'south': (0, 0, 1), 'east': (1, 0, 0), 'west': (-1, 0, 0), 'up': (0, 1, 0),
+             'down': (0, -1, 0)}
+# each of Create's chain drive models: its shaft's axis, and the way its chain runs on to the next drive (an end's, out
+# of its open side) or the axis it runs along (a middle's)
+CHAIN_MODEL_AXES = {'single': ((0, 0, 1), None), 'end_horizontal': ((1, 0, 0), (0, 0, -1)),
+                    'end_vertical': ((0, 1, 0), (0, 0, 1)), 'middle_horizontal': ((1, 0, 0), (0, 0, 1)),
+                    'middle_vertical': ((0, 1, 0), (0, 0, 1))}
+# how a clutch or gearshift lies on each axis, as Create's blockstates turn its model (its shaft upright)
+GEARSHIFT_TURNS = {'x': {'x': 90, 'y': 90}, 'y': {}, 'z': {'x': 90, 'y': 180}}
+
+
+def turn_vector(v, x=0, y=0):
+    """v, a direction, as a blockstate's x and y turn a model: about x first (x: 90 takes north to down), then about y
+    (y: 90 takes north to east)."""
+    vx, vy, vz = v
+    for _ in range(x // 90 % 4):
+        vy, vz = vz, -vy
+    for _ in range(y // 90 % 4):
+        vx, vz = -vz, vx
+    return vx, vy, vz
+
+
+def face_frame(face):
+    """Where a face's texture's top and right point when Minecraft maps the face by itself (no uv, no rotation), seen
+    from outside it: up on every side, north on top, south underneath."""
+    top = {'up': 'north', 'down': 'south'}.get(face, 'up')
+    right = {'north': 'west', 'south': 'east', 'east': 'north', 'west': 'south'}.get(face, 'east')
+    return FACE_DIRS[top], FACE_DIRS[right]
+
+
+def parallel(a, b):
+    return abs(sum(p * q for p, q in zip(a, b))) == 1
+
+
+def baked_model(elements, x, y, texture_of):
+    """Create's elements as a blockstate's x and y would turn them, with the turn made in the model and every face
+    mapped by Minecraft from where it lies (no uv, no rotation), so its texture stands upright. texture_of(i, face,
+    lo, hi) names the texture variable element i's face (turned) shows, or gives (variable, uv) for a strip of one.
+
+    Create's models show some faces' textures on their sides or upside down (a chain drive at the far end of a row, a
+    clutch on an upright shaft), which its own evenly lit textures bear; a texture lit from the upper left shows it as
+    light from below or the side, so the copper looks' models are built this way (0.110.0). Minecraft puts a face at
+    from or to as its side says (an up face at to's y), and a from past its to turns the faces between it inside out:
+    Create's gearshift sets its plates in that way. Turning keeps that, each axis's ends taken from the axis it was."""
+    names = {v: k for k, v in FACE_DIRS.items()}
+    goes = [turn_vector(tuple(int(i == j) for j in range(3)), x, y) for i in range(3)]
+    out = []
+    for i, e in enumerate(elements):
+        lo, hi = [0] * 3, [0] * 3
+        for axis, v in enumerate(goes):
+            j = next(k for k in range(3) if v[k])
+            if v[j] > 0:
+                lo[j], hi[j] = e['from'][axis], e['to'][axis]
+            else:
+                lo[j], hi[j] = 16 - e['to'][axis], 16 - e['from'][axis]
+        lo, hi = [round(c, 4) for c in lo], [round(c, 4) for c in hi]
+        faces = {}
+        for face in e['faces']:
+            world = names[turn_vector(FACE_DIRS[face], x, y)]
+            got = texture_of(i, world, lo, hi)
+            variable, uv = got if isinstance(got, tuple) else (got, None)
+            faces[world] = dict({'texture': '#' + variable}, **({'uv': uv} if uv else {}))
+        out.append({'from': lo, 'to': hi, 'faces': faces})
+    return {'parent': 'block/block', 'elements': out}
+
+
+def upright_chain_drive(model, x, y):
+    """One of Create's chain drive models, turned x and y as chain_drive_states turns it, built upright (baked_model):
+    on the faces the shaft comes out of, a lone drive shows its gearbox; one in a row, the chain running out from the
+    bushing to the next drive to the face's right, left, top or bottom (end_right, end_left, end_up, end_down) or
+    through it across or up and down (middle, middle_turned); on the rest the chain runs round the drive, across or
+    up and down (run, run_turned), as it does round Create's."""
+    shaft, on = (turn_vector(v, x, y) if v else None for v in CHAIN_MODEL_AXES[model])
+
+    def texture_of(i, face, lo, hi):
+        n = FACE_DIRS[face]
+        top, right = face_frame(face)
+        if parallel(n, shaft):
+            if on is None:
+                return 'gearbox'
+            if model.startswith('middle'):
+                return 'middle' if parallel(on, right) else 'middle_turned'
+            if parallel(on, right):
+                return 'end_right' if on == right else 'end_left'
+            return 'end_up' if on == top else 'end_down'
+        across = (n[1] * shaft[2] - n[2] * shaft[1], n[2] * shaft[0] - n[0] * shaft[2],
+                  n[0] * shaft[1] - n[1] * shaft[0])
+        return 'run' if parallel(across, right) else 'run_turned'
+    return baked_model(CREATE_CHAIN_MODELS[model], x, y, texture_of)
+
+
+def upright_gearshift(axis):
+    """Create's gearshift model (a clutch's too), lying on axis, built upright (baked_model): its sides show the
+    indicator drawn as it is where the shaft runs across them (face) and turned where it runs up and down
+    (face_turned), its ends the frame, the gearbox's plate set in behind, and the plate's sunk edges a strip of the
+    gearbox's own: in the frame's shadow along the top and left, lit along the bottom and right."""
+    turns = GEARSHIFT_TURNS[axis]
+    x, y = turns.get('x', 0), turns.get('y', 0)
+    shaft = turn_vector((0, 1, 0), x, y)
+    names = {v: k for k, v in FACE_DIRS.items()}
+    ends = {1: turn_vector((0, 1, 0), x, y), 2: turn_vector((0, -1, 0), x, y)}
+
+    def texture_of(i, face, lo, hi):
+        n = FACE_DIRS[face]
+        if i == 0:
+            if parallel(n, shaft):
+                return 'frame'
+            return 'face' if parallel(shaft, face_frame(face)[1]) else 'face_turned'
+        if parallel(n, shaft):
+            return 'gearbox'
+        # an edge of a plate's hollow, on the side its name says: in shadow under the frame's top and left lip
+        top, right = face_frame(names[ends[i]])
+        shade = n in (top, tuple(-c for c in right))
+        span = [abs(b - a) for a, b in zip(lo, hi)]
+        across = span[0] if face in ('north', 'south', 'up', 'down') else span[2]
+        upward = span[1] if face not in ('up', 'down') else span[2]
+        wide = across >= upward
+        return 'gearbox', ([2, 15, 14, 16] if wide else [15, 2, 16, 14]) if shade else \
+            ([2, 14, 14, 15] if wide else [14, 2, 15, 14])
+    return baked_model(CREATE_CHAIN_MODELS['gearshift'], x, y, texture_of)
+
+
+def chain_drive_turns():
     """Create's ChainDriveGenerator (MIT) in Python: which of the chain drive models each state of a chain drive
-    shows, turned how. A lone drive shows 'single'; one in a row shows an end or a middle, lying or upright."""
-    states = {}
+    shows (by axis, axis_along_first and part), turned how. A lone drive shows 'single'; one in a row shows an end or
+    a middle, lying or upright."""
+    turns = {}
     for axis in 'xyz':
         for along_first in (False, True):
             for part in ('start', 'middle', 'end', 'none'):
@@ -1438,13 +1576,35 @@ def chain_drive_states(model, powered=False):
                         y = (90 if along_first else 0) + (180 if flip else 0)
                     else:
                         y = 0
-                rot = {k: v % 360 for k, v in (('x', x), ('y', y)) if v % 360}
                 key = f'axis={axis},axis_along_first={str(along_first).lower()},part={part}'
-                for on in (('false', 'true') if powered else (None,)):
-                    full = key + (f',powered={on}' if on else '')
-                    states[full] = dict({'model': f'{model}/{suffix}' + ('_powered' if on == 'true' else '')},
-                                        **rot)
+                turns[key] = (suffix, x % 360, y % 360)
+    return turns
+
+
+def chain_drive_states(model, powered=False, upright=False):
+    """The model each state of a chain drive (or a chain gearshift, powered or not) shows: Create's, turned as
+    chain_drive_turns says, or (upright, the copper looks') one built for that state already turned
+    (upright_chain_drive), named upright_chain_name."""
+    states = {}
+    for key, (suffix, x, y) in chain_drive_turns().items():
+        rot = {} if upright else {k: v for k, v in (('x', x), ('y', y)) if v}
+        shown = f'{model}/upright/{upright_chain_name(key)}' if upright else f'{model}/{suffix}'
+        for on in (('false', 'true') if powered else (None,)):
+            full = key + (f',powered={on}' if on else '')
+            states[full] = dict({'model': shown + ('_powered' if on == 'true' else '')}, **rot)
     return states
+
+
+def upright_chain_name(key):
+    """The upright model a chain drive's state shows, named by its shaft's axis and the axis its chain runs along (in
+    a row: start, middle or end), or its shaft's alone."""
+    props = dict(kv.split('=') for kv in key.split(','))
+    axis, part = props['axis'], props['part']
+    if part == 'none':
+        return f'shaft_{axis}_single'
+    others = [a for a in 'xyz' if a != axis]
+    run = others[0] if props['axis_along_first'] == 'true' else others[1]
+    return f'shaft_{axis}_run_{run}_{part}'
 
 
 # Create's BracketGenerator: for each way a bracket faces, which of its models (lying on the ground or against a wall)
@@ -1654,6 +1814,16 @@ def gen_models_and_states():
 
     for name in ('large_cogwheel', 'large_cogwheel_shaftless'):
         write_json(asset('models', 'block', name + '_base.json'), large_cogwheel_base(name))
+    # the copper looks' chain drives, clutches and gearshifts show every face upright: Create's models built already
+    # turned, one for each way they lie (upright_chain_drive, upright_gearshift), each look's own naming its textures
+    import art_kinetic
+    upright_chains = {}
+    for key, (suffix, x, y) in chain_drive_turns().items():
+        upright_chains[upright_chain_name(key)] = (suffix, x, y)
+    for name, (suffix, x, y) in upright_chains.items():
+        write_json(asset('models', 'block', 'upright', 'chain_drive', name + '.json'), upright_chain_drive(suffix, x, y))
+    for axis in 'xyz':
+        write_json(asset('models', 'block', 'upright', 'gearshift', axis + '.json'), upright_gearshift(axis))
     for tex in TEXTURE_STAGES:
         t = lambda n: f'esoterra_core:block/{tex}_{n}'
         # what turns in a holder: its own material's shafts, plain titanium in a tinted titanium one
@@ -1678,6 +1848,14 @@ def gen_models_and_states():
         if tex != 'brass':
             for part in ('clutch', 'gearshift'):
                 for powered, state in (('', 'off'), ('_powered', 'on')):
+                    if tex in art_kinetic.LOOKS:
+                        for axis in 'xyz':
+                            write_json(asset('models', 'block', f'{tex}_{part}', 'upright', f'{axis}{powered}.json'), {
+                                'parent': f'esoterra_core:block/upright/gearshift/{axis}',
+                                'textures': {'face': t(f'{part}_{state}'), 'face_turned': t(f'{part}_{state}_turned'),
+                                             'gearbox': t('gearbox'), 'frame': t('frame'),
+                                             'particle': t(f'{part}_{state}')}})
+                        continue
                     write_json(asset('models', 'block', f'{tex}_{part}{powered}.json'), {
                         'parent': 'create:block/gearshift/block',
                         'textures': {'0': t(f'{part}_{state}'), '1': t('gearbox'), '2': t('frame'),
@@ -1726,6 +1904,17 @@ def gen_models_and_states():
             if tex == 'brass' and part in NO_BRASS:
                 continue
             for powered, side in sides.items():
+                if tex in art_kinetic.LOOKS:
+                    state = '_' + side.rsplit('_', 1)[1] if part == 'chain_gearshift' else ''
+                    roles = {'gearbox': t('gearbox'), 'end_right': t('chain_drive_end'),
+                             'end_left': t('chain_drive_end_left'), 'end_up': t('chain_drive_end_up'),
+                             'end_down': t('chain_drive_end_down'), 'middle': t('chain_drive_middle'),
+                             'middle_turned': t('chain_drive_middle_turned'), 'run': side,
+                             'run_turned': t(f'{part}{state}_turned'), 'particle': t('casing')}
+                    for name in upright_chains:
+                        write_json(asset('models', 'block', f'{tex}_{part}', 'upright', f'{name}{powered}.json'), {
+                            'parent': f'esoterra_core:block/upright/chain_drive/{name}', 'textures': roles})
+                    continue
                 for suffix, own in [('single', {'1': t('gearbox')})] + [
                         (f'{section}_{lie}', {'2': t('chain_drive_end')} if section == 'end'
                          else {'1': t('chain_drive_middle')})
@@ -1750,12 +1939,17 @@ def gen_models_and_states():
         # gearboxes keep their casing texture upright whichever way they lie, as Create's does
         lock = {'uvlock': True} if part == 'gearbox' else {}
         turns = {'x': {'x': 90, 'y': 90}, 'y': {}, 'z': {'x': 90, 'y': 180}}
+        upright = tex in art_kinetic.LOOKS
         if part in ('clutch', 'gearshift'):
             states = {f'axis={axis},powered={powered}': dict(
                           {'model': model + ('_powered' if powered == 'true' else '')}, **rot)
                       for axis, rot in turns.items() for powered in ('false', 'true')}
+            if upright:
+                states = {f'axis={axis},powered={powered}': {
+                              'model': f'{model}/upright/{axis}' + ('_powered' if powered == 'true' else '')}
+                          for axis in 'xyz' for powered in ('false', 'true')}
         elif part in CHAINS:
-            states = chain_drive_states(model, powered=part == 'chain_gearshift')
+            states = chain_drive_states(model, powered=part == 'chain_gearshift', upright=upright)
         else:
             states = {f'axis={axis}': dict({'model': model}, **rot, **lock) for axis, rot in turns.items()}
         write_json(asset('blockstates', name + '.json'), {'variants': states})
@@ -7196,8 +7390,8 @@ def gen_encased_parts():
             continue
         base = encasing_base(casing)
         if casing == 'copper':
-            opening = base.copy()
-            bushing(opening, casing)
+            import art_kinetic
+            opening = art_kinetic.with_bushing(base, casing)
             save_png(opening, asset('textures', 'block', f'{casing}_encased_opening.png'))
         save_png(encased_cog_side(base), asset('textures', 'block', f'{casing}_encased_cogwheel_side.png'))
         save_png(encased_cog_side_connected(base), asset('textures', 'block', f'{casing}_encased_cogwheel_side_connected.png'))
@@ -7278,7 +7472,11 @@ def machine_shade(c, brass, stone=False):
 
 def casing_shades(stage):
     """The colours of a tier's casing (casing_texture), darkest first: its frame's, then its panel's, without rust,
-    which machine_texture lays on where it lies on each machine."""
+    which machine_texture lays on where it lies on each machine. Copper's are the hand-drawn casing's shades
+    (art_kinetic.machine_shades)."""
+    import art_kinetic
+    if stage in art_kinetic.LOOKS:
+        return art_kinetic.machine_shades(stage)
     img = casing_texture(stage, 600 + TEXTURE_STAGES.index(stage), rust=False)
     frame, panel = [], []
     for y in range(16):

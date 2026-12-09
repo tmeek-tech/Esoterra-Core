@@ -1,0 +1,143 @@
+{
+  "parent": "block/block",
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#face"
+        },
+        "south": {
+          "texture": "#face"
+        },
+        "up": {
+          "texture": "#face"
+        },
+        "north": {
+          "texture": "#face"
+        },
+        "east": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "from": [
+        16,
+        1.95,
+        1.95
+      ],
+      "to": [
+        15,
+        14.05,
+        14.05
+      ],
+      "faces": {
+        "down": {
+          "texture": "#gearbox",
+          "uv": [
+            14,
+            2,
+            15,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gearbox",
+          "uv": [
+            15,
+            2,
+            16,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gearbox",
+          "uv": [
+            15,
+            2,
+            16,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#gearbox",
+          "uv": [
+            14,
+            2,
+            15,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gearbox"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1.95,
+        1.95
+      ],
+      "to": [
+        0,
+        14.05,
+        14.05
+      ],
+      "faces": {
+        "down": {
+          "texture": "#gearbox",
+          "uv": [
+            14,
+            2,
+            15,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gearbox",
+          "uv": [
+            14,
+            2,
+            15,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gearbox",
+          "uv": [
+            15,
+            2,
+            16,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#gearbox",
+          "uv": [
+            15,
+            2,
+            16,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gearbox"
+        }
+      }
+    }
+  ]
+}
