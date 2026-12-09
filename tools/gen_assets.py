@@ -632,64 +632,6 @@ def save_png(img, path):
     img.save(path)
 
 
-def stone_inside_texture(seed, glow=None):
-    """The furnace's sooty stone lining: rounded stones in dark mortar, like a cobblestone wall that has been burnt
-    in for years. It tiles, so the long walls of the chamber show no seams. Lit, embers glow through the joints,
-    brightest low down."""
-    rnd = random.Random(seed)
-    # one stone per cell of a jittered 4x3 grid, wider than tall, wrapped round the edges so the texture tiles
-    seeds = []
-    for gy in range(3):
-        for gx in range(4):
-            seeds.append(((gx + rnd.uniform(0.2, 0.8)) * 4, (gy + rnd.uniform(0.25, 0.75)) * 16 / 3))
-    shade = [rnd.uniform(0.15, 0.85) for _ in seeds]
-
-    def cell(x, y):
-        best, which = None, 0
-        for i, (sx, sy) in enumerate(seeds):
-            dx = min(abs(x + .5 - sx), 16 - abs(x + .5 - sx))
-            dy = min(abs(y + .5 - sy), 16 - abs(y + .5 - sy)) * 1.35
-            d = dx * dx + dy * dy
-            if best is None or d < best:
-                best, which = d, i
-        return which
-
-    cells = [[cell(x, y) for x in range(16)] for y in range(16)]
-    mortar, dark, light = (0x18, 0x16, 0x16), (0x2C, 0x2A, 0x2A), (0x50, 0x4C, 0x4A)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            c = cells[y][x]
-            right, below = cells[y][(x + 1) % 16], cells[(y + 1) % 16][x]
-            left, above = cells[y][(x - 1) % 16], cells[(y - 1) % 16][x]
-            is_mortar = right != c or below != c
-            if is_mortar:
-                col = mortar
-            else:
-                col = mix(dark, light, shade[c] * 0.7 + rnd.uniform(0, 0.3))
-                if left != c or above != c:
-                    col = mix(col, light, 0.35)  # the stone's worn top and left edge
-            if glow is not None:
-                g = max(0.0, (y / 15.0) * 0.8 - 0.1 + rnd.uniform(-0.15, 0.15))
-                col = mix(col, glow, g * (0.9 if is_mortar else 0.4))
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def ember_texture(seed, lit):
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            v = rnd.random()
-            if lit:
-                col = mix((0x5A, 0x1A, 0x08), (0xFF, 0xC2, 0x4A), v ** 1.5)
-            else:
-                col = mix((0x2A, 0x26, 0x24), (0x8E, 0x88, 0x82), v ** 2)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
 def grate_texture():
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     for y in range(16):
@@ -876,123 +818,6 @@ def cementation_pack_texture():
     coke = ((0x26, 0x26, 0x2A), (0x3A, 0x3A, 0x40), (0x55, 0x56, 0x5C))
     return clay_pack_texture(coke[0], [(x, y, coke) for x, y in PACK_LUMPS],
                              [(gen_colours.texture('minecraft:item/iron_ingot'), 9, 6, 5, 3)])
-
-
-def leather_texture(seed):
-    """Folded leather for the bellows bag: a crease every three rows, so squashing the bag squashes the folds."""
-    rnd = random.Random(seed)
-    # redder than spruce, so the bag stands out between the boards
-    dark, mid, light = (0x4A, 0x22, 0x14), (0x82, 0x3E, 0x24), (0xAC, 0x5C, 0x36)
-    img = Image.new('RGBA', (16, 16))
-    sag = [rnd.uniform(-0.06, 0.06) for _ in range(16)]
-    for y in range(16):
-        for x in range(16):
-            # each fold: lit top, body, shadowed crease; the folds sag a little between the corners
-            col = [light, mid, dark][y % 3]
-            col = mix(col, (0, 0, 0), max(0.0, 0.08 + sag[x] + rnd.uniform(-0.04, 0.04)))
-            if x in (0, 15):
-                col = mix(col, dark, 0.5)  # seams at the corners
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def nozzle_texture(seed):
-    """Fired clay, a tuyere, with the bellows' blowing hole in the middle four pixels (uv 6-10). Copper until 0.102.0,
-    when the Bellows became wood, leather and clay: its lip is sooted by the fire it blows into, and the hole is the
-    clay's own tone darkened, never black."""
-    rnd = random.Random(seed)
-    dark, light = (0x92, 0x58, 0x3E), (0xB0, 0x6E, 0x50)  # about terracotta's own tone
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            col = mix(dark, light, rnd.uniform(0.3, 0.7))
-            if 6 <= x < 10 and 6 <= y < 10:
-                col = mix(col, (0, 0, 0), 0.25)  # the sooted lip
-                if 7 <= x < 9 and 7 <= y < 9:
-                    col = mix(col, (0, 0, 0), 0.45)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-STONE_DARK, STONE_MID, STONE_LIGHT = (0x6E, 0x6D, 0x6B), (0x9C, 0x9B, 0x98), (0xBC, 0xBB, 0xB7)
-# hand-placed cracks, in texture pixels: each wear stage adds to the last, so the damage reads at a glance
-TOP_CRACKS = [
-    [(3, 13), (3, 12), (4, 11), (4, 10), (5, 9), (6, 9), (6, 8)],  # chipped: from the edge into the strike zone
-    [(12, 2), (12, 3), (11, 4), (11, 5), (10, 6), (10, 7), (9, 7)],  # damaged: one from the far edge...
-    [(4, 10), (3, 9), (2, 9), (1, 8)],  # ...and a branch off the first
-]
-SIDE_CRACKS = [
-    [(4, 2), (4, 3), (5, 4), (5, 5), (5, 6)],
-    [(11, 2), (11, 3), (10, 4), (10, 5), (11, 6)],
-]
-
-
-def draw_crack(img, pts):
-    for x, y in pts:
-        img.putpixel((x, y), (0x36, 0x33, 0x31, 255))
-    for x, y in pts:
-        # a pale lip below the split, so it reads as a crack rather than a stain
-        nx, ny = x + 1, y + 1
-        if nx < 16 and ny < 16 and (nx, ny) not in pts and (x + 1, y) not in pts:
-            r, g, b, _ = img.getpixel((nx, ny))
-            img.putpixel((nx, ny), mix((r, g, b), STONE_LIGHT, 0.4) + (255,))
-
-
-def stone_anvil_top(wear, seed):
-    """The working face, smooth stone like the recipe's top row: a darker worn rim, a scorched strike zone flecked
-    with iron scale, and cracks as it wears. The face uses rows 2-13 (the top spans z 2-14)."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            col = mix(STONE_MID, STONE_LIGHT, rnd.uniform(0.0, 0.45))
-            if x in (0, 15) or y in (2, 13):
-                col = mix(col, STONE_DARK, 0.45)
-            elif x in (1, 14) or y in (3, 12):
-                col = mix(col, STONE_LIGHT, 0.35)
-            d = math.hypot((x - 7.5) / 4.6, (y - 7.5) / 3.2)
-            if d < 1:  # scorched where hot blooms land
-                col = mix(col, (0x55, 0x48, 0x40), (1 - d) * 0.6 + rnd.uniform(-0.06, 0.06))
-                if rnd.random() < 0.10 * (1 - d) + 0.02:
-                    col = mix(col, (0x9A, 0x55, 0x30), 0.7)
-            img.putpixel((x, y), col + (255,))
-    for crack in TOP_CRACKS[:[0, 1, 3][wear]]:
-        draw_crack(img, crack)
-    return img
-
-
-def stone_anvil_side(wear, seed):
-    """Sides of the top slab, which is five pixels deep and uses rows 2-6: a lit upper edge, a chiselled face and a
-    shadowed lower edge. The other rows repeat the pattern, for break particles."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            col = mix(STONE_DARK, STONE_MID, rnd.uniform(0.45, 0.9))
-            band = (y - 2) % 5
-            if band == 0:
-                col = mix(col, STONE_LIGHT, 0.55)
-            elif band == 4:
-                col = mix(col, STONE_DARK, 0.6)
-            elif (x * 2 + y) % 7 == 0:
-                col = mix(col, STONE_DARK, 0.35)  # chisel marks
-            img.putpixel((x, y), col + (255,))
-    for crack in SIDE_CRACKS[:wear]:
-        draw_crack(img, crack)
-    return img
-
-
-def stone_anvil_broken(seed):
-    """Freshly broken stone, where chips have come off a worn anvil: paler and rough."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            col = mix(STONE_MID, STONE_LIGHT, rnd.uniform(0.3, 1.0))
-            if rnd.random() < 0.12:
-                col = mix(col, STONE_DARK, 0.7)
-            img.putpixel((x, y), col + (255,))
-    return img
 
 
 # saw blades, drawn like vanilla's stonecutter blade: the top half of a disc centred on the bottom edge of the
@@ -1254,17 +1079,12 @@ def gen_textures():
 
     save_png(brass_clockwork_texture(1301), asset('textures', 'block', 'brass_clockwork.png'))
 
-    save_png(stone_inside_texture(7), asset('textures', 'block', 'kiln_inside.png'))
-    save_png(stone_inside_texture(7, glow=(0xFF, 0x8A, 0x2A)), asset('textures', 'block', 'kiln_inside_lit.png'))
-    save_png(ember_texture(11, True), asset('textures', 'block', 'kiln_embers.png'))
-    save_png(ember_texture(11, False), asset('textures', 'block', 'kiln_ash.png'))
     save_png(grate_texture(), asset('textures', 'block', 'kiln_grate.png'))
-    save_png(leather_texture(31), asset('textures', 'block', 'bellows_leather.png'))
-    save_png(nozzle_texture(32), asset('textures', 'block', 'bellows_nozzle.png'))
-    for wear, name in enumerate(STONE_ANVILS):
-        save_png(stone_anvil_top(wear, 40), asset('textures', 'block', name + '_top.png'))
-        save_png(stone_anvil_side(wear, 41), asset('textures', 'block', name + '_side.png'))
-    save_png(stone_anvil_broken(50), asset('textures', 'block', 'stone_anvil_broken.png'))
+    # the Furnace's lining and fire bed, the Bellows' leather and nozzle, the stone anvils, the crucibles and their
+    # frame, and the rough metals: drawn by hand as grids since 0.109.0 (art_workshop.py, written by hand_drawn.py)
+    import art_workshop  # noqa: F401  (its drawings register themselves)
+    import hand_drawn
+    hand_drawn.save(sys.modules[__name__])
 
     for blade in SAWS:
         save_png(saw_blade_strip(blade), asset('textures', 'block', blade_name(blade) + '.png'))
@@ -4294,23 +4114,6 @@ def brass_clockwork_texture(seed):
 
 
 # rough metal: base, dark, light. Iron and steel set grey, zinc a little green as Create's is, netherite near black
-ROUGH_METAL = {
-    'iron': ((0xA8, 0xA8, 0xA8), (0x5E, 0x5E, 0x60), (0xDA, 0xDA, 0xDA)),
-    'gold': ((0xE6, 0xB4, 0x2E), (0x96, 0x66, 0x12), (0xFF, 0xE6, 0x78)),
-    'copper': ((0xC6, 0x6A, 0x40), (0x7A, 0x38, 0x22), (0xEC, 0x9A, 0x6E)),
-    'zinc': ((0xA6, 0xB0, 0xA6), (0x60, 0x6A, 0x64), (0xD0, 0xDA, 0xD2)),
-    'brass': ((0xD2, 0xA2, 0x4A), (0x80, 0x58, 0x20), (0xF2, 0xD2, 0x82)),
-    'steel': PALETTES['steel'][:3],
-    'netherite': ((0x4C, 0x42, 0x46), (0x24, 0x1E, 0x22), (0x74, 0x68, 0x6C)),
-    'aluminium': PALETTES['aluminium'][:3],
-    'tin': PALETTES['tin'][:3],
-    'lead': PALETTES['lead'][:3],
-    'bronze': PALETTES['bronze'][:3],
-    # solder, two parts tin to one of lead, is a little duller than tin
-    'solder': ((0xA6, 0xAB, 0xB0), (0x70, 0x75, 0x7C), (0xD0, 0xD4, 0xD7)),
-    # pig iron, a darker and warmer grey than iron, as a cast pig is
-    'pig_iron': ((0x8C, 0x86, 0x80), (0x5A, 0x55, 0x50), (0xBE, 0xB6, 0xAE)),
-}
 
 
 # Each metal's block is drawn as that metal is worked (gen_metal_blocks): steel as tread plate, aluminium polished,
@@ -4799,28 +4602,6 @@ def chemical_lang():
     return lang
 
 
-def rough_metal_texture(metal, seed):
-    """Spilled metal set hard: smooth rounded lumps run together, shadowed where they meet, each lit on its upper left
-    with a glint. It tiles."""
-    base, dark, light = ROUGH_METAL[metal]
-    rnd = random.Random(seed)
-    lumps = [(gx * 16 / 3 + rnd.uniform(0, 4), gy * 16 / 3 + rnd.uniform(0, 4)) for gx in range(3) for gy in range(3)]
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            near = sorted((math.hypot(dx, dy), dx, dy) for lx, ly in lumps
-                          for dx in [(x - lx + 8) % 16 - 8] for dy in [(y - ly + 8) % 16 - 8])
-            (d1, dx, dy), (d2, _, _) = near[0], near[1]
-            t = 0.58 - (dx + dy) * 0.05 - d1 * 0.03 + rnd.uniform(-0.04, 0.04)
-            col = mix(dark, base, t * 2) if t < 0.5 else mix(base, light, min(1.0, t * 2 - 1))
-            if d2 - d1 < 1.0:
-                col = mix(col, dark, 0.5)
-            elif -2.2 < dx < -0.8 and -2.2 < dy < -0.8:
-                col = mix(col, light, 0.55)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
 def save_molten(look, name):
     """A molten metal's still and flowing textures, drawn in its own colours by gen_molten (0.82.0: until then every
     metal was one grey texture tinted)."""
@@ -4831,41 +4612,9 @@ def save_molten(look, name):
     write_json(asset('textures', 'block', name + '_flow.png.mcmeta'), gen_molten.flow_meta())
 
 
-def clay_texture(seed, base, dark, light, soot=0.0, rim=None, size=16):
-    """Clay, fired or not: smooth with faint mottling. Fired, it is sooted towards the bottom, where the fire licks it,
-    and the rows `rim` (first, last) are a lighter band round its top."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (size, size))
-    for y in range(size):
-        for x in range(size):
-            t = 0.5 + rnd.uniform(-0.12, 0.12) + (0.08 if (x * 7 + y * 3) % 11 == 0 else 0)
-            col = mix(dark, base, t * 2) if t < 0.5 else mix(base, light, t * 2 - 1)
-            if soot:
-                low = (y / size - 0.375) / 0.625
-                col = mix(col, (0x2A, 0x22, 0x20), soot * max(0.0, low) * rnd.uniform(0.6, 1.0))
-            if rim and rim[0] <= y <= rim[1]:
-                col = mix(col, light, 0.4 if y == rim[0] else 0.15)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def andesite_bar_texture(seed):
-    """A bar of andesite alloy, as Create's casings are framed in: streaked along its length, lit down its left."""
-    shades = [(80, 83, 81), (130, 135, 132), (154, 164, 157), (168, 179, 171), (154, 164, 157), (143, 150, 145),
-              (154, 164, 157), (143, 150, 145), (154, 164, 157), (143, 150, 145), (130, 135, 132), (143, 150, 145),
-              (130, 135, 132), (112, 117, 112), (96, 99, 95), (64, 69, 67)]
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            col = mix(shades[x], (0, 0, 0), rnd.uniform(0, 0.06)) if 0 < x < 15 else shades[x]
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
 def gen_fluid_textures():
     """Pipes, pumps and tanks in brass, iron, steel and aluminium, iron's rusting, Create's copper ones
-    weathered, and the molten metals, rough metals, steel block and crucible."""
+    weathered, and the molten metals and the steel and aluminium blocks."""
     for n, m in enumerate(FLUID_MATERIALS):
         seed = 900 + 10 * n
         save_png(recolour('pipes', m, seed), asset('textures', 'block', m + '_pipes.png'))
@@ -4907,24 +4656,10 @@ def gen_fluid_textures():
 
     for m, _ in MOLTEN:
         save_molten(m, f'molten_{m}')
-    for n, (m, _) in enumerate(MOLTEN):
-        save_png(rough_metal_texture(m, 1210 + n), asset('textures', 'block', f'rough_{m}.png'))
     save_png(metal_block_texture('steel'), asset('textures', 'block', 'steel_block.png'))
     save_png(metal_block_texture('aluminium'), asset('textures', 'block', 'aluminium_block.png'))
 
-    # a darker brown since 0.92.0 (Taran: "Make crucibles a darker brown"), a quarter darker and less orange than the
-    # terracotta it was ((0xB0, 0x6A, 0x48) and its shades), with the same soft mottling and soot
-    fired = ((0x7C, 0x50, 0x38), (0x5A, 0x38, 0x28), (0x94, 0x66, 0x4A))
-    inside = ((0x3E, 0x32, 0x2E), (0x24, 0x1C, 0x1A), (0x5C, 0x4A, 0x42))
-    # a pot's walls show rows 2-14 of its texture; a big pot's, rows 4-46 of one three times the size
-    save_png(clay_texture(1230, *fired, soot=0.55, rim=(2, 3)), asset('textures', 'block', 'crucible.png'))
-    save_png(clay_texture(1231, *inside), asset('textures', 'block', 'crucible_inside.png'))
-    save_png(clay_texture(1233, *fired, soot=0.55, rim=(4, 6), size=48),
-             asset('textures', 'block', 'crucible_large.png'))
-    save_png(clay_texture(1234, *inside, size=48), asset('textures', 'block', 'crucible_large_inside.png'))
-    save_png(andesite_bar_texture(1235), asset('textures', 'block', 'crucible_frame.png'))
-    save_png(clay_texture(1232, (0xA0, 0xA6, 0xB2), (0x84, 0x8A, 0x98), (0xB6, 0xBC, 0xCA)),
-             asset('textures', 'block', 'unfired_crucible.png'))
+    # the crucibles' and rough metals' textures are hand-drawn (art_workshop.py), saved by gen_textures
     # the sand molds' textures are gen_molds.py's (0.47.2: the molds are blocks)
 
 

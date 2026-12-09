@@ -49,7 +49,7 @@ python3 -m pip install pillow
 python3 tools/gen_assets.py
 ```
 
-Most textures are drawn procedurally. The shaft and cog textures only reuse the shape of Create's UV layout
+Textures not yet redrawn by hand (below) are drawn procedurally. The shaft and cog textures only reuse the shape of Create's UV layout
 (`tools/uv_masks.json`) so they fit Create's models, which are referenced as parents, and the gearbox, clutch and
 gearshift casings are drawn from scratch to fit Create's models of them. The brass, iron, steel and aluminium
 pipes (their windowed pipes from Create's glass pipe), pumps and tanks, and the weathered copper and rusted iron ones, are Create's own copper textures recoloured: they are kept as palettes in
@@ -87,6 +87,25 @@ after `gen_colours.py`, adding its lines to the lang file and tags written befor
 The FTB Quests book is written by `tools/gen_quests.py` into `src/main/resources/esoterra_core_questbook` (outside what
 `gen_assets.py` wipes), with the book as data in the script: change the script and run `python3 tools/gen_quests.py`.
 Quest ids come from each quest's key, so keep keys as they are or players lose that quest's progress.
+
+### Hand-drawn textures
+
+Since 0.109.0 textures are redrawn by hand, a family at a time, starting with the noisiest (Taran, 9 Dec 2026: draw
+Core's textures the way Esoterra: Depths draws its own). Each one is typed as a grid of letters, one letter a pixel,
+with a palette for the letters, in a drawing file `tools/art_*.py` (the first, `tools/art_workshop.py`: the Furnace's
+lining and fire bed, the Bellows, the stone anvils, the crucibles and their frame, and the rough metals).
+`tools/hand_drawn.py` turns grids into images, holds the rules a drawing keeps (its docstring lists them) and checks
+the first three on every texture it writes: no random shades or flecks, at most 16 colours on a 16 x 16 face, and at
+most a quarter of its pixels standing alone. `gen_assets.py` imports the drawing files and calls `hand_drawn.save()`.
+
+- A palette starts from the vanilla or Create texture nearest the material:
+  `python3 tools/hand_drawn.py vanilla block/furnace_side create:block/andesite_casing` prints one as a grid with its
+  colours. Shapes are lit from the upper left; faces that tile wrap; a family is one grid in many palettes (the rough
+  metals are one drawing in thirteen metals' colours).
+- `python3 tools/sheet.py OUT.png block/kiln_embers ...` draws textures large and tiled three by three, so seams and
+  repeats show; `--before main OUT.png names` puts the old texture beside the new; `--options GROUP OUT.png` draws the
+  looks still open on one of Taran's cards (a drawing file's `OPTIONS`), so the answer is a word away.
+- Check a redrawn texture in game on its block, shaders off, before it ships.
 
 ## Layout
 
@@ -141,5 +160,5 @@ src/gametest/   GameTests for the gameplay checklist (never packaged into the ja
 docs/           FEATURES.md (the full guide), DESIGN.md (the plan), BUILD_NOTES.md (what to check on the first
                 compile, and each version's notes), TEST_REPORT.md, DEVELOPING.md (this file)
 tools/          gen_assets.py, the UV masks it uses and Create's fluid textures it recolours, gen_colours.py and
-                gen_decor.py, and gen_quests.py (the quest book)
+                gen_decor.py, and gen_quests.py (the quest book); hand_drawn.py, sheet.py and the art_*.py drawings
 ```

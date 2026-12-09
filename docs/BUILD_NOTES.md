@@ -10852,3 +10852,68 @@ and 169 quests.
 Claude's picks. WWOO's badlands weren't visited (its desert was; both use the same buttons). Chunks generated before
 0.108.2 keep WWOO's stone buttons. As before: Esoterra: Depths not loaded in a dev run, and the jar not run on a real
 Forge server.
+
+## 149. The workshop drawn by hand: the Furnace, Bellows, stone anvils, crucibles and rough metals (0.109.0)
+
+Taran wrote on 2026-12-09 at 11:41 UTC: "Yes please." to moving Esoterra: Core from procedurally generated textures to
+the way Esoterra: Depths draws its own: each texture a grid typed a letter a pixel, its colours from vanilla's ranges,
+its shapes lit from the upper left with no random flecks, faces that stack sharing their edges, and each looked at on
+its block in game with shaders off. Read as: port the method, then redraw a family at a time, the noisiest that a
+player meets first. Built on 0.108.2 (6d2967b, section 148).
+
+- **Why** (measured on 0.108.2): most block textures were painted by functions that picked a random shade for every
+  pixel (`rnd.uniform` in a loop over the pixels) and strewed random specks over it. That gave a 16 x 16 face 100 to
+  200 colours (the lit Furnace lining 211, the big crucible 380) where vanilla's have 4 to 20, and most of its pixels
+  matched none of the eight round them (0.73 to 0.97 of them; vanilla's blocks 0.01 to 0.22), so the faces read as
+  static. The ore items had been drawn as grids since 0.61.1; the vanilla-derived textures (rock salt, kimberlite) were
+  already fine.
+- **The method**: `tools/hand_drawn.py` turns a grid of letters and a palette into an image, lists the rules a drawing
+  keeps (no random shades or flecks; at most 16 colours a face; at most a quarter of its pixels alone; vanilla's
+  ranges, nothing new in cyan and no warm accent a material lacks; lit from the upper left; faces that tile wrap;
+  stacking tiles share their edges; a family is one grid in many palettes) and checks the first three on every
+  texture it writes; `python3 tools/hand_drawn.py vanilla block/furnace_side` prints a vanilla or Create texture as a
+  grid to start a palette from. `tools/sheet.py` draws textures large and tiled three by three, old beside new
+  (`--before REV`), or a card's looks side by side (`--options GROUP`, from a drawing file's `OPTIONS`). The drawings
+  are in `tools/art_workshop.py`; `gen_assets.gen_textures` imports it and calls `hand_drawn.save()`.
+- **Redrawn**, 32 textures, now 5 to 14 colours each and 0.00 to 0.18 of their pixels alone:
+  - the Furnace's lining (`kiln_inside`, `kiln_inside_lit`): fieldstones blackened by fire in dark joints, one
+    drawing for both; lit, the fire under the grate warms the lowest course, lights its undersides and glows in its
+    joints, in vanilla's campfire and magma colours;
+  - its fire bed (`kiln_embers`, `kiln_ash`): a heap of coals, yellow on their upper left to deep red under, each
+    casting a shadow, in red-hot char; cold, the same heap as charcoal lumps in pale ash;
+  - the Bellows' leather: four soft pleats three rows deep (the bag squashes them as before), a sheen along each
+    pleat's middle, the creases deepest under it and pinched at the boards, one creased across; browner than vanilla's
+    leather item; its nozzle: terracotta, a rim lit on its upper left round a sooted blowing hole;
+  - the stone anvil's top and sides in its three wears and its broken stone: vanilla smooth stone's greys, a dark
+    arris and lit bevel round its face, the strike zone darkened grey and flecked with blue-black iron scale (it was
+    brown with orange scale), the same cracks as before each with a pale lip, and the broken corners in flat pale
+    facets;
+  - the crucibles: fired clay in the same dark brown, a rim lit along its lip over the shadow it casts, faint
+    mottling, and soot licking up the lower third, deepest round the foot; the big pot's 48 x 48 wall the same clay
+    three by three with its own licks of soot, leaning as the draught bends them; inside, blackened clay with a lit
+    inner lip; unfired, vanilla clay's grey-blue with no soot; the frame, andesite alloy bars in Create's casing
+    shades with streaks along their length;
+  - rough metal: one drawing of smooth lumps run together, each lit on its upper left with a glint and creased where
+    they meet, in each of the 13 metals' own colours (`ROUGH_METAL` moved here from gen_assets.py).
+- **Taken out of gen_assets.py**: `stone_inside_texture`, `ember_texture`, `leather_texture`, `nozzle_texture`,
+  `stone_anvil_top`, `stone_anvil_side`, `stone_anvil_broken`, `draw_crack` and their crack lists, `rough_metal_texture`,
+  `clay_texture`, `andesite_bar_texture` and `ROUGH_METAL`. A regenerate changes those 32 PNGs and nothing else, and a
+  second run writes the same bytes.
+- **Looks on Taran's cards**, each built as A and kept as B in `art_workshop.OPTIONS`: the lining (fieldstones or
+  firebrick courses), the fire bed (a heap of coals or charred logs with glowing cracks), the crucible (smooth or
+  ringed as if thrown on a wheel) and rough metal (lumps or flowed lobes). Options sheets, old-and-new sheets and the
+  in-game pictures are in the project's `progression-remix-builds/screenshots/0.109.0`.
+- **Docs**: DEVELOPING.md's new "Hand-drawn textures".
+
+**Checked** on 2026-12-09: `./gradlew build`: `esoterra-core-1.20.1-0.109.0.jar`, 10,543,707 bytes, SHA-256
+`b7b7b3df…052e9c899`, its `mods.toml` 0.109.0; it holds the drawings (its `bellows_leather.png` matches the
+generator's). GameTests 770 of 770 plain, run before the leather's last redraw, which changed that one PNG and no code.
+In a dev client on a dev server (no shaders): the Furnace cold and lit from the height of its openings, the Bellows,
+the three stone anvils and a damaged one close, the crucible in its frame and from above, the unfired pot, a big
+crucible formed from 27, and the 13 rough metals whole and as layers. The first leather read as brick courses on its
+block and was redrawn as soft pleats, then looked at again.
+
+**Known gaps** (not to fix unless asked): GameTests with `-Pcompanions` and `-Pquests` not run (nothing they load
+changed). The Ponder scenes showing these blocks were not shot again. The cards' B looks are drawn for the small pot,
+the lining, the fire bed and four rough metals; the big pot would take the same ringed clay. The rest of Core's textures
+are still painted as before: next, the kinetic parts in wood and copper (casings, gearboxes, cogs), then the machines.
