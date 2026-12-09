@@ -4,8 +4,8 @@ blast furnace multiblock for making steel), the furnace and stoves formed since 
 (BlastFurnaceSection, HotBlastStove), of stone bricks since 0.78.0. gen_assets.py calls run() after gen_arc_furnace,
 passing itself; this file owns their textures, models, blockstates and Ponder schematics, the converter's loot and
 recipe, and adds to the lang and tag files written before it. Pig iron's molten metal, rough metal and crucible melting
-are gen_assets.py's (MOLTEN, ROUGH_METAL, METAL_FORMS), and top gas and hot blast are in its CHEMICALS, as for every
-metal and chemical.
+are gen_assets.py's (MOLTEN, METAL_FORMS; its rough metal is drawn in art_workshop.py's ROUGH_METAL), and top gas and
+hot blast are in its CHEMICALS, as for every metal and chemical.
 
 The furnace's sections are three blocks across, drawn here facing north (the taphole to the north) in pixels from a
 section's lowest north-west corner, to the same numbers as BlastFurnaceSection.java. Since 0.105.0 (Taran, of Claude's
