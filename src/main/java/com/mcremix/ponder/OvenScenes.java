@@ -57,7 +57,7 @@ public class OvenScenes {
 		Vec3 door = oven.at(BeehiveOven.DOOR_MOUTH);
 		Vec3 walls = util.vector().of(2.15, 3.05, 3.5);
 
-		// laid a course at a time, of plain Bricks; the last one in forms the oven
+		// laid a course at a time, of Fire Bricks; the last one in forms the oven
 		Blueprint blueprint = BeehiveOven.BLUEPRINT;
 		Assembling.unform(scene, blueprint, oven.origin, FACING);
 		for (int y = 0; y < BeehiveOven.HEIGHT; y++) {
@@ -68,7 +68,7 @@ public class OvenScenes {
 		scene.idle(15);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("Thirty-two Bricks make a Beehive Oven: a footing, then three rings round a hollow middle, the lowest with a gap in front for its door")
+			.text("Thirty-two Fire Bricks make a Beehive Oven: a footing, then three rings round a hollow middle, the lowest with a gap in front for its door")
 			.pointAt(door)
 			.placeNearTarget();
 		scene.idle(110);

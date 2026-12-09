@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "esoterra_core:fire_bricks"
+  },
+  "result": "esoterra_core:fire_brick_stairs",
+  "count": 1
+}

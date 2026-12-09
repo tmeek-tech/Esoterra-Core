@@ -111,13 +111,15 @@ enum Formation {
 	 * waving, in the rock laid down as sediment (stone, sandstone, terracotta, limestone); most under the forests,
 	 * plains and swamps where the old coal swamps were. Since 0.92.0 (Taran: "Make thin coal seams so that the veins
 	 * don't end abruptly") a seam thins to a block at its edge and frays out past it, a block thick, in patches that
-	 * thin out over another half of its size.
+	 * thin out over another half of its size. Since 0.113.0 (Taran's card: Fire Bricks, a new block) each seam lies on a
+	 * bed of fire clay a block thick, all along it and its patches: the soil its swamp grew in, as underclay lies under
+	 * real coal.
 	 */
 	COAL(new Spec(Shape.SEAMS, Pattern.SOLID, Mineral.COAL).cell(160).biomes("coal", 0.7, 0.4).y(0, 112).stack(2).below(1)
-		.size(24, 40, 0.6, 1.4, 18, 30).seams(2, 4, 5, 10).undulate(2).fray(0.5)),
+		.size(24, 40, 0.6, 1.4, 18, 30).seams(2, 4, 5, 10).undulate(2).fray(0.5).underclay()),
 	/** The Deep Gardens' coal, in thick seams through the limestone and deepslate under its oil, fraying as coal's do. */
 	COAL_DEEP(new Spec(Shape.SEAMS, Pattern.SOLID, Mineral.COAL).cell(160).chance(0.7).y(-470, -300).stack(3)
-		.size(28, 44, 1, 2, 20, 34).seams(3, 5, 6, 10).undulate(3).fray(0.5)),
+		.size(28, 44, 1, 2, 20, 34).seams(3, 5, 6, 10).undulate(3).fray(0.5).underclay()),
 	/**
 	 * Lapis lazuli in a lens of white marble, limestone the heat of the rock round it baked: blue patches through it,
 	 * richest at its heart. Under mountains and hills most.
@@ -307,6 +309,8 @@ enum Formation {
 		double dipMin, dipMax, undulate, rough = 0.3, fill = 1;
 		/** How far seams run on past their edge, thinning out in patches, as a share of their size; 0 where they stop. */
 		double fray;
+		/** Whether each seam lies on a bed of fire clay a block thick (coal's, 0.113.0). */
+		boolean underclay;
 		int podsMin, podsMax, seamsMin, seamsMax;
 		double podMin, podMax, spacingMin, spacingMax;
 
@@ -475,6 +479,12 @@ enum Formation {
 		/** Seams that thin to a block at their edge and run on past it, breaking up, this share of their size further. */
 		Spec fray(double share) {
 			fray = share;
+			return this;
+		}
+
+		/** Each seam lies on a bed of fire clay a block thick, under it and its patches alike. */
+		Spec underclay() {
+			underclay = true;
 			return this;
 		}
 

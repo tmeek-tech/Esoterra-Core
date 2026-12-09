@@ -164,7 +164,7 @@
 			description: [
 				"Every fire sits on one scale: &eWarm&r, &6Hot&r, &cSearing&r, &bBlazing&r. Each recipe has a minimum, and every level above it halves the time."
 				""
-				"Wood burns &eWarm&r, as does a campfire or magma block under the Furnace: enough to char logs and fire clay into bricks and terracotta. A Furnace on a campfire stays &eWarm&r forever, for free."
+				"Wood burns &eWarm&r, as does a campfire or magma block under the Furnace: enough to char logs and bake clay into bricks and terracotta. A Furnace on a campfire stays &eWarm&r forever, for free."
 			]
 			id: "466E58C303880A27"
 			rewards: [ ]
@@ -339,7 +339,32 @@
 			]
 			dependency_requirement: "one_completed"
 			description: [
-				"A Furnace's own fire stops at &6Hot&r. For &cSearing&r, lay thirty-two Bricks: a footing, then three rings round a hollow middle, the lowest with a gap in front for its door. Burn Coal Coke in its firebox, or charcoal with a Bellows blowing into its footing."
+				"Coal Coke and a fanned fire both burn &cSearing&r, but a Furnace's own fire stops at &6Hot&r. Searing work needs a Beehive Oven, and that's built of Fire Bricks."
+				""
+				"Their clay lies a block thick under every coal seam. Miners call it seat earth, because the coal sits on it: it was the swamp's soil 300 million years ago, and it still holds the roots of club-moss trees forty metres tall. Growing, they drew out of it the minerals that make ordinary clay slump in a fire, which is why it fires into brick that takes the heat."
+				""
+				"Fire its balls &6Hot&r. Four bricks make a block."
+			]
+			id: "63A7D35F56891579"
+			rewards: [ ]
+			subtitle: "Somewhere to burn it"
+			tasks: [
+				{
+					id: "06D2ABB19D0A8093"
+					item: "esoterra_core:fire_bricks"
+					type: "item"
+				}
+			]
+			title: "Fire Bricks"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"63A7D35F56891579"
+			]
+			description: [
+				"A Furnace's own fire stops at &6Hot&r. For &cSearing&r, lay thirty-two Fire Bricks: a footing, then three rings round a hollow middle, the lowest with a gap in front for its door. Burn Coal Coke in its firebox, or charcoal with a Bellows blowing into its footing."
 				""
 				"Its brickwork takes about half a minute to warm each level, and holds the heat long after the fire's out. Sixteen pieces fire at once, and coal charged into a &6Hot&r oven cokes on its own gas, as in the ovens that once lined Pennsylvania's coalfields: 38,000 of them in one district in 1913, making half of America's coke."
 				""
@@ -365,7 +390,7 @@
 				}
 			]
 			title: "The Beehive Oven"
-			x: 10.5d
+			x: 12.25d
 			y: 0.0d
 		}
 		{
@@ -389,7 +414,7 @@
 				}
 			]
 			title: "Copper"
-			x: 10.5d
+			x: 12.25d
 			y: 1.75d
 		}
 		{
@@ -414,7 +439,7 @@
 				}
 			]
 			title: "Bronze"
-			x: 10.5d
+			x: 12.25d
 			y: 3.5d
 		}
 		{
@@ -437,7 +462,7 @@
 				}
 			]
 			title: "Brass"
-			x: 12.25d
+			x: 14.0d
 			y: 1.75d
 		}
 		{
@@ -460,7 +485,7 @@
 				}
 			]
 			title: "Andesite Alloy"
-			x: 12.25d
+			x: 14.0d
 			y: 0.0d
 		}
 		{
@@ -488,7 +513,7 @@
 				}
 			]
 			title: "Shafts Need Holding"
-			x: 10.5d
+			x: 12.25d
 			y: -1.75d
 		}
 		{
@@ -514,7 +539,7 @@
 				}
 			]
 			title: "Stability and Strength"
-			x: 12.25d
+			x: 14.0d
 			y: -1.75d
 		}
 		{
@@ -542,7 +567,7 @@
 				}
 			]
 			title: "Wood Is the Fuse"
-			x: 14.0d
+			x: 15.75d
 			y: -1.75d
 		}
 		{
@@ -565,7 +590,7 @@
 				}
 			]
 			title: "Copper Parts"
-			x: 12.25d
+			x: 14.0d
 			y: 3.5d
 		}
 		{
@@ -589,7 +614,7 @@
 				}
 			]
 			title: "Weathering"
-			x: 14.0d
+			x: 15.75d
 			y: 3.5d
 		}
 		{

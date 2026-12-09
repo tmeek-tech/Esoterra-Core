@@ -27,6 +27,7 @@
     "esoterra_core:regolith",
     "esoterra_core:dark_regolith",
     "esoterra_core:sand_ingot_mold",
-    "esoterra_core:sand_block_mold"
+    "esoterra_core:sand_block_mold",
+    "esoterra_core:fire_clay"
   ]
 }

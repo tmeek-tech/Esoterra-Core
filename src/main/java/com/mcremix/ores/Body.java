@@ -4,6 +4,7 @@ import com.mcremix.ores.Formation.Mode;
 import com.mcremix.ores.Formation.Pattern;
 import com.mcremix.ores.Formation.Shape;
 import com.mcremix.ores.Formation.Spec;
+import com.mcremix.registry.ModOven;
 
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
@@ -16,10 +17,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * goes with it ({@code accessory}: pyrite through zinc pods), the ring round its core ({@code halo}: pyrite round
  * porphyry copper) or its weathered top ({@code cap}: malachite over it). {@link #place} turns that into the ore of the
  * rock the block is. A body that is a rock of its own with its mineral in it (lapis in marble, diamonds in kimberlite)
- * also has {@code ROCK}, its own rock with no ore in it.
+ * also has {@code ROCK}, its own rock with no ore in it, and coal's seams have {@code UNDERCLAY}, the bed of fire clay a
+ * block thick under each of them (0.113.0).
  */
 final class Body {
-	static final int NONE = 0, MAIN = 1, ACCESSORY = 2, HALO = 3, CAP = 4, ROCK = 5;
+	static final int NONE = 0, MAIN = 1, ACCESSORY = 2, HALO = 3, CAP = 4, ROCK = 5, UNDERCLAY = 6;
 	/** A depth not looked up: the body does not need to know how far under the ground a block is. */
 	static final int NO_DEPTH = Integer.MIN_VALUE;
 
@@ -118,7 +120,8 @@ final class Body {
 			minV = Math.max(0, (int) Math.round(cv));
 			maxV = minV + (int) Math.ceil(2 * b) + 1;
 		} else {
-			minV = (int) Math.floor(cv - up) - 1;
+			// a block more under seams with underclay, for the bed under the lowest
+			minV = (int) Math.floor(cv - up) - (s.underclay ? 2 : 1);
 			maxV = (int) Math.ceil(cv + up) + 1;
 		}
 	}
@@ -174,7 +177,7 @@ final class Body {
 
 	/**
 	 * What block ({@code x}, {@code y}, {@code z}) is in this body: {@link #NONE}, {@link #MAIN}, {@link #ACCESSORY},
-	 * {@link #HALO}, {@link #CAP} or {@link #ROCK}.
+	 * {@link #HALO}, {@link #CAP}, {@link #ROCK} or {@link #UNDERCLAY}.
 	 *
 	 * @param v     its height, or for a body set by depth, how far under the ground it is
 	 * @param depth how far under the ground it is, or {@link #NO_DEPTH} where the body does not ask
@@ -253,13 +256,18 @@ final class Body {
 				double h = dv - s.undulate * Hash.noise(seed ^ WAVE, x, z, 19);
 				// a seam that frays thins to a block at its edge and runs on a block thick; one that does not stops there
 				double half = s.fray > 0 ? 0.5 + Math.max(0, b - 0.5) * (1 - d) : Math.max(0.5, b * (1 - 0.4 * d));
-				boolean in = false;
-				for (int n = 0; n < seams.length && !in; n++)
+				boolean in = false, under = false;
+				for (int n = 0; n < seams.length && !in; n++) {
 					// past its edge each seam breaks into patches, fewer and smaller the further out, until none is left
-					in = Math.abs(h - seams[n]) <= half
-						&& (out == 0 || 0.5 + 0.5 * Hash.noise(seed ^ FRAY ^ n, x, z, 4) > 0.1 + 0.8 * out);
+					if (out > 0 && 0.5 + 0.5 * Hash.noise(seed ^ FRAY ^ n, x, z, 4) <= 0.1 + 0.8 * out)
+						continue;
+					double off = h - seams[n];
+					in = Math.abs(off) <= half;
+					// the block under a seam's lowest, all along it: the soil its swamp grew in
+					under |= s.underclay && off < -half && off >= -half - 1;
+				}
 				if (!in)
-					return NONE;
+					return under ? UNDERCLAY : NONE;
 			}
 			case PIPE -> {
 				double t = (dv + b) / (2 * b); // 0 at its root, 1 at its top
@@ -341,6 +349,8 @@ final class Body {
 				BlockState ore = Rocks.ore(s.accessory, old);
 				yield ore != null ? ore : Rocks.ore(s.mineral, old);
 			}
+			// fire clay, only in the rock its seam's mineral lies in: never out in a cave's air or water, or in dirt
+			case UNDERCLAY -> Rocks.ore(s.mineral, old) != null ? ModOven.FIRE_CLAY.getDefaultState() : null;
 			case HALO -> Rocks.ore(s.halo, old);
 			case CAP -> Rocks.ore(s.cap, old);
 			default -> s.soft && !isSoft(old) ? null : Rocks.ore(s.mineral, old);

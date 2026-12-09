@@ -49,9 +49,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.ToolActions;
 
 /**
- * A beehive oven's blocks (0.112.0): the parts of one oven, laid a block at a time in Bricks
- * ({@link BeehiveOven#BLUEPRINT}); taking one away turns the rest back into Bricks, as the blast furnace's sections do.
- * Every part has the same block entity, which hands on to the heart in the chamber whatever is asked of it.
+ * A beehive oven's blocks (0.112.0): the parts of one oven, laid a block at a time in Fire Bricks
+ * ({@link BeehiveOven#BLUEPRINT}); taking one away turns the rest back into Fire Bricks, as the blast furnace's sections
+ * do. Every part has the same block entity, which hands on to the heart in the chamber whatever is asked of it.
  * <p>
  * By hand, as the Furnace: fuel goes in at the firebox, anything to fire anywhere else, and an empty hand takes out what
  * is done; a sneaking click takes things back out whatever is in hand. Flint and steel or a fire charge lights its fire,
@@ -166,7 +166,7 @@ public class BeehiveOvenBlock extends Block implements IBE<BeehiveOvenBlockEntit
 	// ------------------------------------------------------------------------------------------------ whole
 
 	/**
-	 * Taking one part away turns the rest of the oven back into Bricks, and the part taken drops its brick; the heart
+	 * Taking one part away turns the rest of the oven back into Fire Bricks, and the part taken drops its brick; the heart
 	 * going (with the rest) drops what the oven held. Not while moving, when Create lifts a contraption's blocks one at
 	 * a time.
 	 */

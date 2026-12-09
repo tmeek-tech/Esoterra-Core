@@ -11,6 +11,7 @@ import com.mcremix.crucible.CrucibleBlockEntity;
 import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnBlockEntity;
+import com.mcremix.kiln.KilnProcessing;
 import com.mcremix.oven.BeehiveOven;
 import com.mcremix.oven.BeehiveOvenBlock;
 import com.mcremix.oven.BeehiveOvenBlockEntity;
@@ -40,6 +41,12 @@ import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -118,23 +125,26 @@ public class BeehiveOvenTests {
 	// ------------------------------------------------------------------------------------------------ building
 
 	/**
-	 * Thirty-two Bricks round a hollow middle, a gap in the front of the second course for the door: the last one set
-	 * down forms the oven, facing the way its door gap does whichever way its builder looks.
+	 * Thirty-two Fire Bricks round a hollow middle (vanilla's Bricks until 0.112.0), a gap in the front of the second
+	 * course for the door: the last one set down forms the oven, facing the way its door gap does whichever way its
+	 * builder looks.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
-	public static void thirtyTwoBricksFormAnOvenFacingItsDoor(GameTestHelper h) {
+	public static void thirtyTwoFireBricksFormAnOvenFacingItsDoor(GameTestHelper h) {
 		Blueprint blueprint = BeehiveOven.BLUEPRINT;
 		int bricks = 0;
 		for (int part = 0; part < blueprint.parts(); part++)
 			if (!blueprint.open(part))
 				bricks++;
-		h.assertTrue(bricks == 32, "an oven should take 32 Bricks, takes " + bricks);
+		h.assertTrue(bricks == 32, "an oven should take 32 Fire Bricks, takes " + bricks);
+		h.assertTrue(blueprint.bill().equals(java.util.Map.of(ModOven.FIRE_BRICKS.get(), 32)),
+			"an oven should be built of Fire Bricks alone, takes " + blueprint.bill());
 		BlockPos at = p(5, 2, 5);
 		AssemblyTests.lay(h, blueprint, at, Direction.EAST, 0);
 		AssemblyTests.assertNotFormed(h, blueprint, at, Direction.EAST);
 		// its builder looks south, across it: it faces east all the same, where its door is
 		TestPlayer player = GT.player(h, p(6, 2, 2));
-		AssemblyTests.place(h, player, part(at, 0, Direction.EAST), Blocks.BRICKS);
+		AssemblyTests.place(h, player, part(at, 0, Direction.EAST), ModOven.FIRE_BRICKS.get());
 		h.runAfterDelay(1, () -> {
 			AssemblyTests.assertFormed(h, blueprint, at, Direction.EAST);
 			h.assertTrue(BeehiveOvenBlock.ovenAt(h.getLevel(), h.absolutePos(part(at, BeehiveOven.CROWN, Direction.EAST)))
@@ -143,7 +153,7 @@ public class BeehiveOvenTests {
 		});
 	}
 
-	/** Broken anywhere, it comes back apart into its Bricks, and what it held drops: its charge and its fuel. */
+	/** Broken anywhere, it comes back apart into its Fire Bricks, and what it held drops: its charge and its fuel. */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void brokenItComesApartAndDropsWhatItHeld(GameTestHelper h) {
 		BlockPos at = p(5, 2, 5);
@@ -155,11 +165,60 @@ public class BeehiveOvenTests {
 		h.runAfterDelay(1, () -> {
 			AssemblyTests.assertTakenApart(h, BeehiveOven.BLUEPRINT, at, Direction.SOUTH, broken);
 			int iron = loose(h, at, Items.RAW_IRON), coke = loose(h, at, ModItems.COAL_COKE.get()),
-				brick = loose(h, at, Items.BRICKS);
+				brick = loose(h, at, ModOven.FIRE_BRICKS.get().asItem());
 			h.assertTrue(iron == 3 && coke == 2 && brick == 1, "taken apart, it should drop its 3 raw iron, 2 coke and "
-				+ "the brick broken out of it: " + iron + " iron, " + coke + " coke, " + brick + " Bricks");
+				+ "the brick broken out of it: " + iron + " iron, " + coke + " coke, " + brick + " Fire Bricks");
 			h.succeed();
 		});
+	}
+
+	/**
+	 * What it is built of (0.113.0, Taran's card: "Fire bricks, a new block"): Fire Clay breaks into four balls, or
+	 * whole to Silk Touch, and digs fastest with a shovel; a ball fires at Hot into a Fire Brick, so a Furnace makes
+	 * them; four bricks make a block of Fire Bricks, which a pickaxe mines and which make stairs, slabs and walls as
+	 * vanilla's bricks do, by hand or on a stonecutter.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void fireClayFiresHotIntoFireBricks(GameTestHelper h) {
+		var level = h.getLevel();
+		BlockPos at = h.absolutePos(p(2, 2, 2));
+		BlockState clay = ModOven.FIRE_CLAY.getDefaultState();
+		List<ItemStack> balls = Block.getDrops(clay, level, at, null, null, ItemStack.EMPTY);
+		h.assertTrue(balls.size() == 1 && balls.get(0).is(ModOven.FIRE_CLAY_BALL.get()) && balls.get(0).getCount() == 4,
+			"fire clay should break into four balls, drops " + balls);
+		ItemStack silk = new ItemStack(Items.IRON_SHOVEL);
+		silk.enchant(Enchantments.SILK_TOUCH, 1);
+		List<ItemStack> whole = Block.getDrops(clay, level, at, null, null, silk);
+		h.assertTrue(whole.size() == 1 && whole.get(0).is(ModOven.FIRE_CLAY.get().asItem()),
+			"fire clay should come up whole to Silk Touch, drops " + whole);
+		h.assertTrue(clay.is(BlockTags.MINEABLE_WITH_SHOVEL), "fire clay should dig fastest with a shovel");
+		Item ball = ModOven.FIRE_CLAY_BALL.get(), brick = ModOven.FIRE_BRICK.get();
+		h.assertTrue(GT.craftInInventory(h, ball, ball, ball, ball).is(ModOven.FIRE_CLAY.get().asItem()),
+			"four balls should pack back into fire clay");
+		var fired = KilnProcessing.find(level, new ItemStack(ball));
+		h.assertTrue(fired.isPresent() && fired.get().result().is(brick) && fired.get().minHeat() == HeatLevel.HOT,
+			"a fire clay ball should fire at Hot into a Fire Brick, fires into "
+				+ fired.map(f -> f.result() + " at " + f.minHeat()).orElse("nothing"));
+		ItemStack bricks = GT.craftInInventory(h, brick, brick, brick, brick);
+		h.assertTrue(bricks.is(ModOven.FIRE_BRICKS.get().asItem()) && bricks.getCount() == 1,
+			"four Fire Bricks should make a block of them, make " + bricks);
+		BlockState block = ModOven.FIRE_BRICKS.getDefaultState();
+		h.assertTrue(block.is(BlockTags.MINEABLE_WITH_PICKAXE) && block.requiresCorrectToolForDrops(),
+			"Fire Bricks should want a pickaxe, as Bricks do");
+		Item b = ModOven.FIRE_BRICKS.get().asItem();
+		ItemStack stairs = GT.craft(h, b, null, null, b, b, null, b, b, b),
+			slab = GT.craft(h, b, b, b), wall = GT.craft(h, b, b, b, b, b, b);
+		h.assertTrue(stairs.is(ModOven.FIRE_BRICK_STAIRS.get().asItem()) && stairs.getCount() == 4
+			&& slab.is(ModOven.FIRE_BRICK_SLAB.get().asItem()) && slab.getCount() == 6
+			&& wall.is(ModOven.FIRE_BRICK_WALL.get().asItem()) && wall.getCount() == 6,
+			"Fire Bricks should make stairs, slabs and walls as Bricks do: " + stairs + ", " + slab + ", " + wall);
+		h.assertTrue(ModOven.FIRE_BRICK_STAIRS.getDefaultState().is(BlockTags.STAIRS)
+			&& ModOven.FIRE_BRICK_SLAB.getDefaultState().is(BlockTags.SLABS)
+			&& ModOven.FIRE_BRICK_WALL.getDefaultState().is(BlockTags.WALLS), "they should be stairs, slabs and walls");
+		var cut = level.getRecipeManager().getRecipesFor(RecipeType.STONECUTTING, new SimpleContainer(new ItemStack(b)),
+			level);
+		h.assertTrue(cut.size() == 3, "a stonecutter should cut Fire Bricks three ways, cuts " + cut.size());
+		h.succeed();
 	}
 
 	// ------------------------------------------------------------------------------------------------ heat
