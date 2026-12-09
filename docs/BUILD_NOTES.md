@@ -11166,3 +11166,40 @@ the hotbar beside vanilla's brick. Pictures in `builds/screenshots/0.113.0`.
 are Claude's picks and can change. Seams generated before 0.113.0 have no fire clay under them, and an oven formed of
 vanilla Bricks before it gives Fire Bricks back when broken (every world is a test world). Esoterra: Depths loaded with
 this and the jar on a real Forge server were not tried.
+
+## 154. The fire bricks, fire clay and their items redrawn, and the Beehive Oven with them (0.114.0)
+
+Taran (2026-12-09, 21:52 UTC), after 0.113.0: "Can you make the textures look better?" Read as the textures 0.113.0
+added (Fire Bricks, Fire Clay, the Fire Brick and the Fire Clay Ball) and the Beehive Oven drawn from them. Compared
+with vanilla's up close and in a dev client, then redrawn (tools/art_workshop.py). A card asks which brick look stays
+(memory: fire-bricks-cards, card 13); this is built on Claude's pick while it waits. Built on main 4e221e22 (0.113.0).
+
+- **Fire Bricks**: 0.113.0's were flat (a spread of 0.13 of the mean against vanilla's bricks' 0.19) and their iron
+  specks, single pixels at 0.6 of the mean, read as holes. Now each brick stands out of its joints as vanilla's do: lit
+  along its top and left end, its corner brightest, shaded along its foot to its lower right corner, the joints sunk in
+  its shadow and darkest where they cross. Three firings' tones (buff, cream and rosy) in the same four steps, each
+  shifting warmer as it darkens, as vanilla's bricks do; a spread of 0.21 of the mean and the darkest 2% at 0.68 of it
+  (vanilla's bricks 0.19 and 0.69), 15 colours. Two other looks are drawn a word apart for the card
+  (`FIRE_BRICK_LOOK`): faint iron specks, and a few bricks flashed orange by the kiln's flame. Card 11's grey and
+  red-brown are redrawn in the same steps.
+- **The oven** is drawn from the same grid (tools/gen_oven.py), so its walls, cone, collar, front and the lining's
+  glow by heat take the new bricks with no change to its code.
+- **The Fire Brick** (item): 0.113.0's lumpy outline read as bread. Now a brick lying as vanilla's lies, its top lit
+  along its front and left edges, its left end and front in shade, a faint speck on its top and one on its front, its
+  outline 0.5 and 0.38 of the body.
+- **Fire Clay**: its lumps barely lit (a spread of 0.043 of the mean; vanilla's clay 0.041), and the roots two longer,
+  fine brown traces where there were two short near-black squiggles. **The Fire Clay Ball**: about the size of vanilla's clay
+  ball, mottled where the fingers pressed it, in fire clay's warm grey, where 0.113.0's was a large smooth ball.
+
+**Checked** on 2026-12-09: `./gradlew build`: `esoterra-core-1.20.1-0.114.0.jar`, 11,162,847 bytes,
+SHA-256 `941987ce…50c7e217`, its `mods.toml` 0.114.0, its `fire_bricks.png` the new one. GameTests 784 of 784 plain;
+`-Pquests` and `-Pcompanions` were not run again, as no code, quest or data file changed since 0.113.0's runs (784
+and 792 of the same), only four textures, the oven's eight textures drawn from them and the art file. The hand-drawn
+checks pass on all four (at most 16 colours, at most a quarter of the pixels alone, faces that wrap), and the
+generators write the same bytes run again. In a dev client on a dev server (no shaders): a lit oven beside a Fire Brick
+wall with its stairs, slab and wall, fire clay and vanilla's bricks, from a corner and close, the four ovens of
+0.113.0 behind; the new items in the hotbar beside vanilla's brick. Pictures in `builds/screenshots/0.114.0`, with a
+before and after.
+
+**Known gaps** (not to fix unless asked): the card on the brick look and cards 10 to 12 are unanswered, so those
+choices are Claude's picks and can change.
