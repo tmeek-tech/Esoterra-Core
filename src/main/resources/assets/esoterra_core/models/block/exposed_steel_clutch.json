@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gearshift/block",
-  "textures": {
-    "0": "esoterra_core:block/exposed_steel_clutch_off",
-    "1": "esoterra_core:block/exposed_steel_gearbox",
-    "2": "esoterra_core:block/exposed_steel_frame",
-    "particle": "esoterra_core:block/exposed_steel_clutch_off"
-  }
-}

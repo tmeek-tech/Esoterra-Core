@@ -1,97 +1,76 @@
 {
   "variants": {
     "axis=x,axis_along_first=false,part=start": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_horizontal",
-      "x": 180
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_x_run_z_start"
     },
     "axis=x,axis_along_first=false,part=middle": {
-      "model": "esoterra_core:block/titanium_chain_drive/middle_horizontal"
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_x_run_z_middle"
     },
     "axis=x,axis_along_first=false,part=end": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_horizontal"
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_x_run_z_end"
     },
     "axis=x,axis_along_first=false,part=none": {
-      "model": "esoterra_core:block/titanium_chain_drive/single",
-      "y": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_x_single"
     },
     "axis=x,axis_along_first=true,part=start": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_horizontal",
-      "x": 270
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_x_run_y_start"
     },
     "axis=x,axis_along_first=true,part=middle": {
-      "model": "esoterra_core:block/titanium_chain_drive/middle_horizontal",
-      "x": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_x_run_y_middle"
     },
     "axis=x,axis_along_first=true,part=end": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_horizontal",
-      "x": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_x_run_y_end"
     },
     "axis=x,axis_along_first=true,part=none": {
-      "model": "esoterra_core:block/titanium_chain_drive/single",
-      "y": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_x_single"
     },
     "axis=y,axis_along_first=false,part=start": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_vertical"
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_y_run_z_start"
     },
     "axis=y,axis_along_first=false,part=middle": {
-      "model": "esoterra_core:block/titanium_chain_drive/middle_vertical"
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_y_run_z_middle"
     },
     "axis=y,axis_along_first=false,part=end": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_vertical",
-      "y": 180
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_y_run_z_end"
     },
     "axis=y,axis_along_first=false,part=none": {
-      "model": "esoterra_core:block/titanium_chain_drive/single",
-      "x": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_y_single"
     },
     "axis=y,axis_along_first=true,part=start": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_vertical",
-      "y": 270
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_y_run_x_start"
     },
     "axis=y,axis_along_first=true,part=middle": {
-      "model": "esoterra_core:block/titanium_chain_drive/middle_vertical",
-      "y": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_y_run_x_middle"
     },
     "axis=y,axis_along_first=true,part=end": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_vertical",
-      "y": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_y_run_x_end"
     },
     "axis=y,axis_along_first=true,part=none": {
-      "model": "esoterra_core:block/titanium_chain_drive/single",
-      "x": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_y_single"
     },
     "axis=z,axis_along_first=false,part=start": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_horizontal",
-      "x": 270,
-      "y": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_z_run_y_start"
     },
     "axis=z,axis_along_first=false,part=middle": {
-      "model": "esoterra_core:block/titanium_chain_drive/middle_horizontal",
-      "x": 90,
-      "y": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_z_run_y_middle"
     },
     "axis=z,axis_along_first=false,part=end": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_horizontal",
-      "x": 90,
-      "y": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_z_run_y_end"
     },
     "axis=z,axis_along_first=false,part=none": {
-      "model": "esoterra_core:block/titanium_chain_drive/single"
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_z_single"
     },
     "axis=z,axis_along_first=true,part=start": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_horizontal",
-      "y": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_z_run_x_start"
     },
     "axis=z,axis_along_first=true,part=middle": {
-      "model": "esoterra_core:block/titanium_chain_drive/middle_horizontal",
-      "y": 90
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_z_run_x_middle"
     },
     "axis=z,axis_along_first=true,part=end": {
-      "model": "esoterra_core:block/titanium_chain_drive/end_horizontal",
-      "y": 270
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_z_run_x_end"
     },
     "axis=z,axis_along_first=true,part=none": {
-      "model": "esoterra_core:block/titanium_chain_drive/single"
+      "model": "esoterra_core:block/titanium_chain_drive/upright/shaft_z_single"
     }
   }
 }

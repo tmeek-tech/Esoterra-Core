@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gearshift/block",
-  "textures": {
-    "0": "esoterra_core:block/titanium_gearshift_on",
-    "1": "esoterra_core:block/titanium_gearbox",
-    "2": "esoterra_core:block/titanium_frame",
-    "particle": "esoterra_core:block/titanium_gearshift_on"
-  }
-}

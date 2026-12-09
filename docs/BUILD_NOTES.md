@@ -10984,3 +10984,70 @@ plate's light comes from the side or below (small; the same fix would do). Shaft
 with them, as Create's does. Along a weathered row the patches repeat drive to drive. The woods' kinetic parts stay as
 they are (Taran's word), and the iron, steel, aluminium, titanium and brass ones are still painted; next on the card:
 the machines, rotted wood, or the world's rocks and the moon.
+
+## 151. Iron's, steel's, aluminium's, titanium's and brass's kinetic parts drawn by hand (0.111.0)
+
+On the card after 0.110.0 Taran chose "Other metals' kinetic parts" (2026-12-09, 14:01 UTC): iron, steel, aluminium,
+titanium and brass shafts, cogs, casings, gearboxes and chain drives, drawn the way copper's are, the casings keeping
+the designs Taran picked on 5 Dec (iron's riveted plate, steel's bolted plate, aluminium's ribs, titanium's socket
+screws). On copper's two cards Taran chose A on both (15:17 UTC): patina in patches, and the casing's sheen, so
+copper stays as built, iron and steel rust in patches the same way, brass takes a sheen like copper's, and copper's B
+drawings are gone from `art_kinetic.OPTIONS`. Built on 0.110.0 (d060798, section 150).
+
+- **Why** (measured on 0.110.0): these metals' 256 kinetic textures were painted a random shade a pixel, 11 to 215
+  colours a face (median 92), with 0.14 to 1.00 of their pixels alone (median 0.69; exposed iron's shaft end 1.00).
+- **Drawn** in `tools/art_metals.py` (new): 411 textures in 13 looks (iron and steel in four wears, aluminium,
+  titanium and its gold, purple and blue tints) and brass, 1 to 16 colours a face (median 12), 0 to 0.19 of the pixels
+  alone (median 0.06).
+  - **Casings**: each design is typed in pieces (its panel as a 16 by 16 grid that tiles, its corner head, and the
+    places its letters take along the metal's palette) and laid out by `gen_casings.Layout` for every frame a face can
+    have, so a wall of casing joins up from Create's 47 connected tiles as before. Iron's plate has faint rolling
+    dashes, steel's small flakes of mill scale, aluminium's ribs run top to bottom, titanium's plate is plain; heads sit
+    in each framed corner and cast their shadow down and to the right. Each design draws in 8 of the 12 metal letters
+    and everything on it snaps to them, so a face keeps to 16 colours with its patches.
+  - **Gearboxes, clutches, gearshifts, chain drives and frames** are the casing with copper's bushing, slot, channels,
+    chain and window laid in, in the metal's letters (`COPPER` swaps art_kinetic's a to h for these). A clutch's or
+    gearshift's turned face, and a chain drive's, is composed upright, not turned, so aluminium's ribs still run top to
+    bottom and the heads still cast down and right.
+  - **Shafts, cogwheels, large cogwheels and brackets** are copper's drawings in each metal; titanium's tints only hold
+    parts (their shafts and cogs are plain titanium), so they have none.
+  - **Brass** is typed in its own colours from Create's brass: the casing with a sheen across it as copper's has, the
+    gearbox, the chain drives with a chain of brass links, and the shafts and cogs.
+  - **Weathered by hand**, where copper's masks put its patina: exposed iron and steel rust in the crevices and seams
+    (EARLY); weathered iron and steel are rust with the bare metal left on the raised parts (LATE); rusted iron and
+    steel have brighter flakes of rust there; the titanium tints take the next temper colour there, at 0.55.
+- **Upright**: these looks' chain drives, chain gearshifts, clutches and gearshifts take the upright models section
+  150 built for copper (`gen_assets.upright_look`), with their turned drawings (134) and the chain running out to the
+  left drawn as its own grid (14): 85 blockstates rewritten (the waxed iron and steel ones too), 996 upright models
+  added, the 252 models built on Create's dropped.
+- **Built on the casings** (`gen_assets.casing_texture` asks `art_metals.casing` for every face of these casings):
+  their 7 connected sheets, the encased cogs' slotted sides, the Pressurizers' faces (steel's and titanium's four
+  looks) and the 247 machine sheets of these metals, which take their shades from the drawings, a little cleaner (a
+  median 23 colours a sheet before, 12 now) and otherwise as they were. The off-roader's engine takes the new steel
+  shaft (its atlas reads `steel_axis`).
+- **Bug fixed** (found on the stands): an encased cog in iron, steel, aluminium or titanium showed spruce wood inside
+  its casing past the cog's teeth: Create's model has a floor and ceiling there, `#1`, which Create draws in the wood
+  of its own casings' panels, and these metals' models kept Create's spruce. They now take the casing's metal in its
+  own shade (`art_metals.encased_inside`, 7 textures; 56 models changed). Copper's encased cogs (Create's copper
+  casing) keep the spruce.
+- A regenerate redraws the 256 and adds the 155 new textures, and rewrites the sheets, models and blockstates above;
+  a second run writes the same bytes. `gen_assets` lost its painted chain drives and brass casings (`chain_run`,
+  `chain_drive_texture`, `brass_casing_texture` and their kin); the woods' parts are drawn as before.
+- **Looks on Taran's cards**, each built as A and kept as B in `art_metals.OPTIONS`: iron's and steel's plates with
+  their faint marks or plain; a gearbox's face with the casing's corner heads round its bushing or the bushing alone;
+  brass's casing with its sheen or plain.
+
+**Checked** on 2026-12-09: `./gradlew build`: `esoterra-core-1.20.1-0.111.0.jar`, 11,031,894 bytes, SHA-256
+`0897ff7a…a582843c`, its `mods.toml` 0.111.0; it holds the drawings (its `steel_chain_drive_end_left.png` matches the
+generator's). GameTests 770 of 770 plain, after the last change. Every drawing passes hand_drawn's checks, and the
+casings and connected sheets keep `CasingLookTests`' floor (luma 22, the darkest 2% at least a quarter of the mean).
+In a dev client on a dev server (no shaders): a wall of each casing with an inner corner; every look's gearbox both
+ways, clutches and gearshifts off and powered; clutches and gearshifts on upright shafts and end-on; chain drive rows
+along x, stacks up y and lone drives in each metal; shafts, cogs, large cogs and encased cogs with each metal's cog
+inside; no model or texture missing in the log.
+
+**Known gaps** (not to fix unless asked): GameTests with `-Pcompanions` and `-Pquests` not run (nothing they load
+changed); the Ponder scenes with these parts not shot again. Brackets keep Create's turned models (as copper's do).
+Along a weathered row the patches repeat block to block. The woods' kinetic parts stay as they are (Taran's word).
+Next on the card: the machines (the Pressurizers, radiators, water coolers and the rest), rotted wood and copper
+casings' specks, or the world's rocks and the moon.

@@ -94,7 +94,8 @@ Since 0.109.0 textures are redrawn by hand, a family at a time, starting with th
 Core's textures the way Esoterra: Depths draws its own). Each one is typed as a grid of letters, one letter a pixel,
 with a palette for the letters, in a drawing file `tools/art_*.py` (`tools/art_workshop.py`: the Furnace's lining and
 fire bed, the Bellows, the stone anvils, the crucibles and their frame, and the rough metals; `tools/art_kinetic.py`:
-copper's shafts, cogs, gearboxes, clutches, gearshifts, chain drives and brackets).
+copper's shafts, cogs, gearboxes, clutches, gearshifts, chain drives and brackets; `tools/art_metals.py`: the same parts
+in iron, steel, aluminium, titanium and brass).
 `tools/hand_drawn.py` turns grids into images, holds the rules a drawing keeps (its docstring lists them) and checks
 the first three on every texture it writes: no random shades or flecks, at most 16 colours on a 16 x 16 face, and at
 most a quarter of its pixels standing alone. `gen_assets.py` imports the drawing files and calls `hand_drawn.save()`.
@@ -111,16 +112,22 @@ most a quarter of its pixels standing alone. `gen_assets.py` imports the drawing
   the metal, A to H the same shades in a patch; two hand-typed masks a grid put the patches, EARLY (exposed copper's
   patina) and LATE (weathered copper's last copper), and `weather()` writes them in. Copper machines take their shades
   from the same palettes (`machine_shades`, read by `gen_assets.casing_shades`).
+- The other metals' kinetic parts (`tools/art_metals.py`, 0.111.0) keep the casing designs of `gen_casings.py`: each
+  design is typed in pieces (a panel grid that tiles, a corner head, its letters' places along the metal's palette)
+  and laid out by `gen_casings.Layout` for every connected tile, so `gen_assets.casing_texture` asks `art_metals.casing`
+  for every face of these casings, and their connected sheets, slotted sides, Pressurizer faces and machine shades
+  follow. Copper's grids are laid in through `COPPER` (its a to h to these letters); patches go where copper's masks
+  put its patina. A design draws in 8 letters and everything on it snaps to them, which keeps a face to 16 colours.
 - Create's models show some faces' textures on their sides or upside down (its own textures are lit evenly), which a
   drawing lit from the upper left shows as light from below. A part whose casing stands still and whose model does
   this takes upright models instead: `gen_assets.baked_model` builds Create's elements already turned for each way the
   part lies, every face mapped upright, and names the texture each face shows by what runs across it
   (`upright_chain_drive`, `upright_gearshift`; Create's elements are kept in `tools/create_chain_drive_models.json`).
   A drawing turned over on its diagonal (`art_kinetic.turned`) keeps its light on the upper left, so one that runs
-  up and down is its twin turned; anything else (a chain running out to the left) is drawn as its own grid. When
-  another metal's chain drives, clutches or gearshifts are drawn by hand, give them their turned drawings and point
-  their blockstates at the upright models too, as the copper looks' are. Gearboxes and encased shafts keep Create's
-  models with `uvlock`, which keeps their faces upright already.
+  up and down is its twin turned; anything else (a chain running out to the left) is drawn as its own grid. Every
+  metal's chain drives, clutches and gearshifts are drawn so since 0.111.0 (`gen_assets.upright_look`: copper, the
+  art_metals looks and brass); a look drawn by hand later goes in `upright_look` with its turned drawings. Gearboxes
+  and encased shafts keep Create's models with `uvlock`, which keeps their faces upright already.
 
 ## Layout
 

@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/encased_chain_drive/end_horizontal",
-  "textures": {
-    "side": "esoterra_core:block/titanium_chain_gearshift_on",
-    "particle": "esoterra_core:block/titanium_casing",
-    "2": "esoterra_core:block/titanium_chain_drive_end"
-  }
-}

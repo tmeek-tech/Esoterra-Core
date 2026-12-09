@@ -1,8 +1,0 @@
-{
-  "parent": "create:block/encased_chain_drive/single",
-  "textures": {
-    "side": "esoterra_core:block/weathered_steel_chain_gearshift_on",
-    "particle": "esoterra_core:block/weathered_steel_casing",
-    "1": "esoterra_core:block/weathered_steel_gearbox"
-  }
-}

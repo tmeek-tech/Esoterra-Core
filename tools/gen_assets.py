@@ -384,6 +384,14 @@ def drawn_casing(stage, seed, hole, edges, notches, rust):
     return img
 
 
+def upright_look(tex):
+    """Whether a look's chain drives, clutches and gearshifts take the upright models (gen_models_and_states): the looks
+    drawn by hand, lit from the upper left, whose faces Create's models would show on their sides."""
+    import art_kinetic
+    import art_metals
+    return tex in art_kinetic.LOOKS or tex in art_metals.LOOKS or tex == 'brass'
+
+
 def casing_texture(stage, seed, hole=False, edges='tblr', notches=None, rust=True):
     """Gearbox casing: a bevelled frame of the material around a sunken panel. Metal frames are riveted at the
     corners around a darker plate; wood is a dark board frame around upright planks. The side texture (hole=True)
@@ -392,7 +400,14 @@ def casing_texture(stage, seed, hole=False, edges='tblr', notches=None, rust=Tru
     connected texture, names the inner corners ('tl', 'tr', 'bl', 'br') that get a corner of frame where the panel runs
     on past both sides but not across the diagonal; a connected texture also only rivets corners that have frame.
     Iron and steel rust in patches over frame and panel (rust_patches) unless rust is off, and the bushing goes on
-    over them. Iron, steel, aluminium and titanium are drawn by gen_casings instead (drawn_casing)."""
+    over them. Iron, steel, aluminium and titanium are drawn by hand in the designs gen_casings drew them in
+    (art_metals.py, 0.111.0); CASING_DESIGNS in the environment still draws gen_casings' others, for comparing them."""
+    import art_metals
+    if stage in art_metals.LOOKS and not os.environ.get('CASING_DESIGNS'):
+        # every face built on these casings asks here: connected sheets, encased parts' openings, Pressurizers and the
+        # machines' shades (casing_shades). Without rust, titanium's tints keep their temper colours, as drawn_casing
+        # kept them
+        return art_metals.casing(stage, hole, edges, notches or (), patches=rust or stage in TINTED)
     if casing_design(stage):
         return drawn_casing(stage, seed, hole, edges, notches, rust)
     import art_kinetic
@@ -564,72 +579,6 @@ def frame_texture(stage, seed):
     for y in range(2, 14):
         for x in range(2, 14):
             img.putpixel((x, y), (0, 0, 0, 0))
-    return img
-
-
-def chain_run(img, stage, x0, x1, top=5):
-    """A run of chain in a channel six pixels deep (rows top to top + 5), from x0 up to x1, in the drive's own
-    material: links seen flat, rings three pixels long, joined by links seen edge-on. The pattern repeats every four
-    pixels, so it runs on unbroken into the next face and the next drive."""
-    base, dark, light, speck = PALETTES[stage]
-    hollow = mix(dark, (0, 0, 0), 0.75)
-    for x in range(x0, x1):
-        p = x % 4
-        for row in range(6):
-            y = top + row
-            if row == 0:
-                col = mix(dark, (0, 0, 0), 0.6)  # in the shadow of the lip above
-            elif row == 5:
-                col = mix(mix(dark, (0, 0, 0), 0.5), light, 0.15)  # the lower lip catches a little light
-            else:
-                col = hollow
-                ring_top, ring_bottom = row == 1 and p == 1, row == 4 and p == 1
-                ring_end = row in (2, 3) and p in (0, 2)
-                edge_on = row in (2, 3) and p == 3
-                if ring_top:
-                    col = mix(base, light, 0.6)
-                elif ring_bottom:
-                    col = mix(base, dark, 0.55)
-                elif ring_end:
-                    col = mix(base, light, 0.3) if row == 2 else mix(base, dark, 0.2)
-                elif edge_on:
-                    col = mix(dark, base, 0.35) if row == 2 else mix(dark, (0, 0, 0), 0.15)
-                if speck and col != hollow and (x * 7 + y * 3) % 5 == 0:
-                    col = mix(col, speck, 0.55)
-            img.putpixel((x, y), col + (255,))
-
-
-def chain_drive_texture(stage, seed, kind, lit=False):
-    """A chain drive's faces, in the casing of its material. 'side': the faces round the shaft, framed along the
-    shaft's ends, with the chain running round the middle in a channel. 'end' and 'middle': the faces the shaft
-    comes out of in a row, the chain running from behind the shaft's bushing out to the next drive on one side or on
-    both. 'gearshift': a side with a redstone window over the chain, glowing while the gearshift is powered."""
-    if kind == 'end':
-        img = casing_texture(stage, seed, edges='tbl')
-        chain_run(img, stage, 8, 16)
-        bushing(img, stage)
-    elif kind == 'middle':
-        img = casing_texture(stage, seed, edges='tb')
-        chain_run(img, stage, 0, 16)
-        bushing(img, stage)
-    else:
-        img = casing_texture(stage, seed, edges='tb')
-        chain_run(img, stage, 0, 16)
-    if kind == 'gearshift':
-        base, dark, light, speck = PALETTES[stage]
-        for y in range(4, 12):
-            for x in range(5, 11):
-                if x in (5, 10) or y in (4, 11):
-                    # the window's bezel, raised: lit above and to the left
-                    t = 0.7 if (y == 4 or x == 5) else 0.25
-                    col = mix(dark, light, t)
-                else:
-                    # redstone behind glass, brightest in the middle
-                    t = 1.0 - (abs(x - 7.5) + abs(y - 7.5)) / 6
-                    col = redstone(lit, max(0.0, min(1.0, t)))
-                    if (x, y) == (6, 5):
-                        col = mix(col, (255, 255, 255), 0.45 if lit else 0.25)  # glint on the glass
-                img.putpixel((x, y), col + (255,))
     return img
 
 
@@ -1046,56 +995,33 @@ def saw_blade_icon(material, ss=4):
 
 def gen_textures():
     import art_kinetic  # noqa: F401  (its drawings register themselves)
+    import art_metals  # noqa: F401
     import art_workshop  # noqa: F401
     import hand_drawn
-    for i, stage in enumerate(TEXTURE_STAGES):
-        # copper's shafts, cogs, casings, clutches, gearshifts, chain drives and brackets are drawn by hand since
-        # 0.110.0 (art_kinetic.py), and saved with the other drawings below
-        if stage in art_kinetic.LOOKS:
-            continue
-        if not holds_only(stage):
-            save_png(material_texture(stage, 'axis', 100 + i), asset('textures', 'block', stage + '_axis.png'))
-            save_png(material_texture(stage, 'axis_top', 200 + i), asset('textures', 'block', stage + '_axis_top.png'))
-        # brass's are polished and decorated, for building with (Taran, 0.23.0)
-        casing = brass_casing_texture if stage == 'brass' else lambda seed, **k: casing_texture(stage, seed, **k)
-        save_png(casing(600 + i), asset('textures', 'block', stage + '_casing.png'))
-        save_png(casing(600 + i, hole=True), asset('textures', 'block', stage + '_gearbox.png'))
-        # brass has no clutch or gearshift (NO_BRASS), whose frame this is
-        if stage != 'brass':
-            save_png(frame_texture(stage, 600 + i), asset('textures', 'block', stage + '_frame.png'))
-            for lit, state in ((False, 'off'), (True, 'on')):
-                save_png(clutch_texture(stage, 600 + i, lit), asset('textures', 'block', f'{stage}_clutch_{state}.png'))
-                save_png(gearshift_texture(stage, 600 + i, lit),
-                         asset('textures', 'block', f'{stage}_gearshift_{state}.png'))
-        # every material's bracket, Create's in its colours; brass's polished and engraved
-        # (brass's is a clock bridge in its clockwork brass instead, clock_bridge_models)
-        for k, kind in enumerate(('bracket', 'bracket_plate')):
-            if stage != 'brass':
-                save_png(bracket_texture(kind, stage, 700 + 100 * k + i),
-                         asset('textures', 'block', f'{stage}_{kind}.png'))
-        if stage in WOODS:
-            continue
-        chain = brass_chain_drive_texture if stage == 'brass' \
-            else lambda seed, kind: chain_drive_texture(stage, seed, kind)
-        for kind in ('end', 'middle'):
-            save_png(chain(600 + i, kind), asset('textures', 'block', f'{stage}_chain_drive_{kind}.png'))
-        save_png(chain(600 + i, 'side'), asset('textures', 'block', f'{stage}_chain_drive.png'))
+    # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
+    # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
+    # 0.110.0 (art_kinetic.py), iron's, steel's, aluminium's, titanium's and brass's since 0.111.0 (art_metals.py),
+    # saved with the other drawings below
+    for stage in WOODS:
+        i = TEXTURE_STAGES.index(stage)
+        save_png(material_texture(stage, 'axis', 100 + i), asset('textures', 'block', stage + '_axis.png'))
+        save_png(material_texture(stage, 'axis_top', 200 + i), asset('textures', 'block', stage + '_axis_top.png'))
+        save_png(casing_texture(stage, 600 + i), asset('textures', 'block', stage + '_casing.png'))
+        save_png(casing_texture(stage, 600 + i, hole=True), asset('textures', 'block', stage + '_gearbox.png'))
+        save_png(frame_texture(stage, 600 + i), asset('textures', 'block', stage + '_frame.png'))
         for lit, state in ((False, 'off'), (True, 'on')):
-            if stage != 'brass':
-                save_png(chain_drive_texture(stage, 600 + i, 'gearshift', lit),
-                         asset('textures', 'block', f'{stage}_chain_gearshift_{state}.png'))
-        if holds_only(stage):
-            continue
-        save_png(material_texture(stage, 'cogwheel_axis', 300 + i), asset('textures', 'block', stage + '_cogwheel_axis.png'))
-        save_png(material_texture(stage, 'cogwheel', 400 + i), asset('textures', 'block', stage + '_cogwheel.png'))
-        save_png(material_texture(stage, 'large_cogwheel', 500 + i), asset('textures', 'block', stage + '_large_cogwheel.png'))
+            save_png(clutch_texture(stage, 600 + i, lit), asset('textures', 'block', f'{stage}_clutch_{state}.png'))
+            save_png(gearshift_texture(stage, 600 + i, lit), asset('textures', 'block', f'{stage}_gearshift_{state}.png'))
+        # every wood's bracket, Create's in its colours
+        for k, kind in enumerate(('bracket', 'bracket_plate')):
+            save_png(bracket_texture(kind, stage, 700 + 100 * k + i), asset('textures', 'block', f'{stage}_{kind}.png'))
 
     save_png(brass_clockwork_texture(1301), asset('textures', 'block', 'brass_clockwork.png'))
 
     save_png(grate_texture(), asset('textures', 'block', 'kiln_grate.png'))
     # the Furnace's lining and fire bed, the Bellows' leather and nozzle, the stone anvils, the crucibles and their
-    # frame, and the rough metals (art_workshop.py, 0.109.0), and copper's kinetic parts (art_kinetic.py, 0.110.0):
-    # drawn by hand as grids, written by hand_drawn.py
+    # frame, and the rough metals (art_workshop.py, 0.109.0), copper's kinetic parts (art_kinetic.py, 0.110.0) and the
+    # other metals' (art_metals.py, 0.111.0): drawn by hand as grids, written by hand_drawn.py
     hand_drawn.save(sys.modules[__name__])
 
     for blade in SAWS:
@@ -1814,9 +1740,9 @@ def gen_models_and_states():
 
     for name in ('large_cogwheel', 'large_cogwheel_shaftless'):
         write_json(asset('models', 'block', name + '_base.json'), large_cogwheel_base(name))
-    # the copper looks' chain drives, clutches and gearshifts show every face upright: Create's models built already
-    # turned, one for each way they lie (upright_chain_drive, upright_gearshift), each look's own naming its textures
-    import art_kinetic
+    # the hand-drawn looks' chain drives, clutches and gearshifts (copper's since 0.110.0, the other metals' and brass's
+    # since 0.111.0) show every face upright: Create's models built already turned, one for each way they lie
+    # (upright_chain_drive, upright_gearshift), each look's own naming its textures
     upright_chains = {}
     for key, (suffix, x, y) in chain_drive_turns().items():
         upright_chains[upright_chain_name(key)] = (suffix, x, y)
@@ -1848,7 +1774,7 @@ def gen_models_and_states():
         if tex != 'brass':
             for part in ('clutch', 'gearshift'):
                 for powered, state in (('', 'off'), ('_powered', 'on')):
-                    if tex in art_kinetic.LOOKS:
+                    if upright_look(tex):
                         for axis in 'xyz':
                             write_json(asset('models', 'block', f'{tex}_{part}', 'upright', f'{axis}{powered}.json'), {
                                 'parent': f'esoterra_core:block/upright/gearshift/{axis}',
@@ -1904,7 +1830,7 @@ def gen_models_and_states():
             if tex == 'brass' and part in NO_BRASS:
                 continue
             for powered, side in sides.items():
-                if tex in art_kinetic.LOOKS:
+                if upright_look(tex):
                     state = '_' + side.rsplit('_', 1)[1] if part == 'chain_gearshift' else ''
                     roles = {'gearbox': t('gearbox'), 'end_right': t('chain_drive_end'),
                              'end_left': t('chain_drive_end_left'), 'end_up': t('chain_drive_end_up'),
@@ -1939,7 +1865,7 @@ def gen_models_and_states():
         # gearboxes keep their casing texture upright whichever way they lie, as Create's does
         lock = {'uvlock': True} if part == 'gearbox' else {}
         turns = {'x': {'x': 90, 'y': 90}, 'y': {}, 'z': {'x': 90, 'y': 180}}
-        upright = tex in art_kinetic.LOOKS
+        upright = upright_look(tex)
         if part in ('clutch', 'gearshift'):
             states = {f'axis={axis},powered={powered}': dict(
                           {'model': model + ('_powered' if powered == 'true' else '')}, **rot)
@@ -4205,85 +4131,6 @@ def shine(t):
 def polish(x, y):
     """Polished brass's soft fall of light across a face, brighter toward its upper left."""
     return 0.06 * (1 - (x + y) / 15)
-
-
-def brass_bushing(img):
-    """A plain polished brass bushing with the arbor's hole through it, where a shaft comes out of a face: a rounded
-    square ring lit on its upper left and shaded on its lower right, round a hole four pixels across, with a fine
-    dark line round it."""
-    for y in range(16):
-        for x in range(16):
-            ax, ay = abs(x - 7.5), abs(y - 7.5)
-            inside = lambda r: ax < r and ay < r and not (ax > r - 1 and ay > r - 1)
-            if inside(2):
-                col = (0x1A, 0x10, 0x06)
-            elif inside(3):
-                col = shine(0.82 if x + y < 15 else 0.46)
-            elif inside(4):
-                col = shine(0.24)
-            else:
-                continue
-            img.putpixel((x, y), col + (255,))
-
-
-def brass_casing_texture(seed, hole=False, edges='tblr'):
-    """A brass gearbox's or chain drive's casing: a smooth polished bevel, bright where the light falls on it, round a
-    plain polished plate with one fine line inset in it. A face a shaft comes out of (hole) has a bushing for it.
-    edges names the sides that have a frame, as casing_texture's."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    top, bottom, left, right = ('t' in edges), ('b' in edges), ('l' in edges), ('r' in edges)
-    x0, x1, y0, y1 = (3 if left else -1), (12 if right else 16), (3 if top else -1), (12 if bottom else 16)
-    for y in range(16):
-        for x in range(16):
-            outer = (left and x == 0) or (right and x == 15) or (top and y == 0) or (bottom and y == 15)
-            inner = not outer and ((left and x == 1) or (right and x == 14) or (top and y == 1) or (bottom and y == 14))
-            if outer or inner:
-                lit = (top and y == (0 if outer else 1)) or (left and x == (0 if outer else 1))
-                t = (0.86 if lit else 0.2) if outer else (0.68 if lit else 0.38)
-            else:
-                t = 0.55 + polish(x, y) + rnd.uniform(-0.012, 0.012)
-                if (left and x == 2) or (top and y == 2):
-                    t -= 0.12  # just below the bevel, in its shadow
-                # the fine inset line, its lower and right edges catching the light
-                if (x in (x0, x1) and y0 <= y <= y1) or (y in (y0, y1) and x0 <= x <= x1):
-                    t -= 0.16
-                elif (x - 1 in (x0, x1) and y0 <= y <= y1) or (y - 1 in (y0, y1) and x0 <= x <= x1):
-                    t += 0.07
-            img.putpixel((x, y), shine(t) + (255,))
-    if hole:
-        brass_bushing(img)
-    return img
-
-
-def brass_chain_run(img, x0, x1, top=5):
-    """A fine polished chain, as a fusee's, in a channel six pixels deep: flat links three pixels long, joined by
-    pins, drawn softly so it reads as a chain without striping the drive. It repeats every three pixels and runs on
-    unbroken across 48 pixels, the next face and the next drive."""
-    for x in range(x0, x1):
-        p = x % 3
-        for row in range(6):
-            if row == 0:
-                t = 0.18  # in the shadow of the lip above
-            elif row == 5:
-                t = 0.3
-            elif row == 2:
-                t = (0.8, 0.7, 0.5)[p]
-            elif row == 3:
-                t = (0.6, 0.52, 0.42)[p]
-            else:
-                t = 0.42 if p == 1 else 0.26
-            img.putpixel((x, top + row), shine(t) + (255,))
-
-
-def brass_chain_drive_texture(seed, kind):
-    """A brass chain drive's faces, as chain_drive_texture's: the chain running round in its channel, and bushings
-    where the shaft comes out."""
-    img = brass_casing_texture(seed, edges='tbl' if kind == 'end' else 'tb')
-    brass_chain_run(img, 8 if kind == 'end' else 0, 16)
-    if kind in ('end', 'middle'):
-        brass_bushing(img)
-    return img
 
 
 def brass_clockwork_texture(seed):
@@ -7336,7 +7183,7 @@ def encasing_textures(casing):
     """The textures an encased block in this casing takes: the casing itself, the opening a shaft comes out of, the
     inside seen through a cog's slot, and the slotted side (a sheet that joins up, for large cogs). Andesite and brass
     are Create's own; copper is Create's casing with an opening and slot cut in; iron, steel, aluminium and titanium are
-    this mod's casings and gearbox faces."""
+    this mod's casings and gearbox faces, with their own metal inside (art_metals.encased_inside), not Create's wood."""
     if casing in ('andesite', 'brass'):
         return {'casing': f'create:block/{casing}_casing',
                 'opening': 'create:block/gearbox' if casing == 'andesite' else 'create:block/brass_gearbox',
@@ -7345,7 +7192,7 @@ def encasing_textures(casing):
     own = {'copper': 'create:block/copper_casing'}
     return {'casing': own.get(casing, f'esoterra_core:block/{casing}_casing'),
             'opening': f'esoterra_core:block/{casing}_encased_opening' if casing in own else f'esoterra_core:block/{casing}_gearbox',
-            'inside': 'minecraft:block/stripped_spruce_log_top',
+            'inside': 'minecraft:block/stripped_spruce_log_top' if casing in own else f'esoterra_core:block/{casing}_encased_inside',
             'side': f'esoterra_core:block/{casing}_encased_cogwheel_side'}
 
 
@@ -7385,8 +7232,10 @@ def encased_cog_side_connected(base):
 
 
 def gen_encased_parts():
+    import art_metals
     for casing in encasing_looks():
-        if casing in ('andesite', 'brass'):
+        # andesite's and brass's are Create's; the metals' slotted sides are drawn by hand (art_metals.encased_side)
+        if casing in ('andesite', 'brass') or casing in art_metals.ENCASED:
             continue
         base = encasing_base(casing)
         if casing == 'copper':

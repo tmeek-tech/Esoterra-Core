@@ -3,7 +3,8 @@
 Taran, 9 Dec 2026, after the workshop (0.109.0): kinetic parts next, but "Can you skip the wood kinetic parts? I think
 they already look good." So only copper's are drawn here: its shafts, cogwheels, gearboxes, clutches, gearshifts,
 chain drives and brackets, and the frame of a clutch's or gearshift's end, in copper, exposed, weathered and oxidized
-copper. The woods', and the iron, steel, aluminium, titanium and brass parts, are still painted by gen_assets.
+copper. The woods' are still painted by gen_assets; iron's, steel's, aluminium's, titanium's and brass's are drawn in
+art_metals.py (0.111.0), from these drawings and the casing designs Taran picked.
 
 One drawing, four palettes (hand_drawn's rule 8). Every grid is typed in the same letters:
   a to h     the metal, darkest to brightest, each palette from vanilla's block of that copper
@@ -843,55 +844,5 @@ for _look in LOOKS:
 
 # ------------------------------------------------------------------------------------------------ options on cards
 
+# Both of copper's cards are answered (Taran, 9 Dec 2026): patina in patches, and the panel's sheen, as built
 OPTIONS = {}
-
-# B for the panel: plain, no sheen; the frame's shadow along its top and left, its far edges lit
-CASING_PLAIN = rows_of('''
-effffffffffffffd
-fbhhhhhhhhhhhhbc
-fhabbbbbbbbbbbfc
-fhbddddddddddefc
-fhbddddddddddefc
-fhbddddddddddefc
-fhbddddddddddefc
-fhbddddddddddefc
-fhbddddddddddefc
-fhbddddddddddefc
-fhbddddddddddefc
-fhbddddddddddefc
-fhbddddddddddefc
-fhbeeeeeeeeeeefc
-ebggggggggggggbc
-cccccccccccccccb
-''')
-
-OPTIONS['copper_patina'] = {
-    'title': 'Copper parts as they weather: patina in patches, or one even colour a stage',
-    'cols': 4,
-    'looks': {
-        'A': ('patina in patches (as built)', [
-            ('exposed gearbox', lambda: gearbox('exposed_copper')),
-            ('weathered gearbox', lambda: gearbox('weathered_copper')),
-            ('exposed chain drive', lambda: chain_drive('exposed_copper', 'middle')),
-            ('weathered chain drive', lambda: chain_drive('weathered_copper', 'middle'))]),
-        'B': ('one even colour a stage', [
-            ('exposed gearbox', lambda: gearbox('exposed_copper', patches=False)),
-            ('weathered gearbox', lambda: gearbox('weathered_copper', patches=False)),
-            ('exposed chain drive', lambda: chain_drive('exposed_copper', 'middle', patches=False)),
-            ('weathered chain drive', lambda: chain_drive('weathered_copper', 'middle', patches=False))]),
-    },
-}
-OPTIONS['copper_panel'] = {
-    'title': "A copper casing's panel: a polished sheen, or plain",
-    'cols': 3,
-    'looks': {
-        'A': ('a sheen across it, as vanilla copper has (as built)', [
-            ('casing', lambda: casing('copper')),
-            ('gearbox', lambda: gearbox('copper')),
-            ('oxidized casing', lambda: casing('oxidized_copper'))]),
-        'B': ('plain', [
-            ('casing', lambda: casing('copper', rows=CASING_PLAIN)),
-            ('gearbox', lambda: gearbox('copper', casing_rows=CASING_PLAIN)),
-            ('oxidized casing', lambda: casing('oxidized_copper', rows=CASING_PLAIN))]),
-    },
-}

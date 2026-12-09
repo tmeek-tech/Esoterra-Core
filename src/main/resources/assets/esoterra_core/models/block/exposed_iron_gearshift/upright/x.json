@@ -1,0 +1,10 @@
+{
+  "parent": "esoterra_core:block/upright/gearshift/x",
+  "textures": {
+    "face": "esoterra_core:block/exposed_iron_gearshift_off",
+    "face_turned": "esoterra_core:block/exposed_iron_gearshift_off_turned",
+    "gearbox": "esoterra_core:block/exposed_iron_gearbox",
+    "frame": "esoterra_core:block/exposed_iron_frame",
+    "particle": "esoterra_core:block/exposed_iron_gearshift_off"
+  }
+}
