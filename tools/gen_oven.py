@@ -19,12 +19,13 @@ blockstate turns it, so each course's body is drawn unturned by the block at tha
 world, whichever part that is (as the hot blast stove's body is); the walls' front flat, which the door and firebox go
 through, is left out of the smooth body for the way the oven faces, and drawn as boxes with its openings in, turned
 with the oven. The door's tunnel, the chamber's lining, the firebox and the chimney's flue are boxes too, their brick
-glowing as hot as the chamber is (HEAT, 0 to 4; full bright from Hot).
+glowing as hot as the chamber is (HEAT, 0 to 4; full bright from Hot) and, since 0.115.0, sooted by the smoke of its
+charges, thickest up the flue and burning off as the brick glows (SOOT_*).
 
 Every texture is the Fire Bricks it is built of (Taran of the blast furnace, 0.70.0: "look more like the blocks it's made
 of"; vanilla's Bricks until 0.112.0): the block's own hand-drawn grid of letters (art_workshop.FIRE_BRICK), laid course
-for course up the flats, the front and the cone, and recoloured letter for letter for the lining by heat (hand_drawn.py
-rule 8), so no pixel is placed at random.
+for course up the flats, the front and the cone, and inside, its courses under the soot, recoloured letter for letter by
+heat (hand_drawn.py rule 8), so no pixel is placed at random.
 """
 import math
 
@@ -90,7 +91,7 @@ def luma(c):
 
 def heat_palette(body):
     """The bricks' letters as the lining shows them at one heat: each letter as light against `body` as it is against
-    the bricks' own body (m) by day, so the courses, joints and specks still show through soot or glow."""
+    the bricks' own body (m) by day, so the courses and joints still show through soot or glow."""
     r, g, b, _ = H.colour(body)
     out = {}
     for letter, c in BRICK.items():
@@ -99,11 +100,135 @@ def heat_palette(body):
     return out
 
 
-# the chamber's lining, the same bricks inside the oven, by how hot it is (HEAT): sooted cold, then glowing dull red,
-# orange, yellow and nearly white; each the same letters in another palette (hand_drawn.py rule 8)
-LINING = [heat_palette(body) for body in ('#443531', '#7B3522', '#B9451A', '#E68724', '#F5D383')]
+# how hot the chamber is (HEAT): cold, then its brick glowing dull red, orange, yellow and nearly white
 HEATS = range(5)
 GLOWS_FROM = 2  # Hot and hotter draw full bright
+
+# ------------------------------------------------------------------------------------------------ soot
+
+# The oven's inside, sooted (Taran, 2026-12-09: "texture the inside of the beehive oven so there's soot"). The smoke a
+# charge gives off rises through the chamber and out of the flue, staining the brick it passes: a crust over the flue,
+# the ceiling and the top of the vault, a coat streaked down the vault's walls, a film halfway down the chamber's and
+# none at their feet, the hearth under the charge only smudged, and the firebox sooted by its own fire. Each is a grid
+# laid over the bricks' courses, rows from the top: '.' clean, 1 a film, 2 a coat, 3 a crust. The joints show through
+# all three, so no wall goes flat (Taran, 2026-12-09: no large flat-textured surfaces). The soot burns off as the brick
+# glows: at Hot the film is gone, at Searing the coat, at Blazing the last of the crust.
+SOOT_FLUE = H.rows_of('''
+    2333333333333333
+    2233333333333333
+    3333333333333333
+    3333333332233333
+    3333333322223333
+    3333333332223333
+    3333333333233333
+    3333333333333333
+    3333333333333333
+    3333333333333333
+    3333333333333333
+    3333332223333333
+    3333332222333333
+    3333332223333333
+    3333332233333333
+    3333332333333333
+''')  # the flue up through the crown, the ceiling round it and the firebox's roof
+SOOT_VAULT = H.rows_of('''
+    3333322333332233
+    3333222333322223
+    3332223333322223
+    3322223333222223
+    3322223333223223
+    2222223333223322
+    2222223333333222
+    2222223333333222
+    2222223333332222
+    2222223333322222
+    2222222333322222
+    2222222222222222
+    3332222222222223
+    3332222222222223
+    3322222111122222
+    3222221111112122
+''')  # the vault's walls, and the firebox's sides and back
+SOOT_LINING = H.rows_of('''
+    2222221111111112
+    2211111111111112
+    2111111121111111
+    1111111222111111
+    1111111211111111
+    11..1111111111..
+    1...111111111...
+    ....111111.11...
+    ....11......1...
+    ....1.......1...
+    ....1...........
+    ................
+    ................
+    ................
+    ................
+    ................
+''')  # the chamber's walls under the vault's (their top row meets its bottom one), and the door's tunnel
+SOOT_HEARTH = H.rows_of('''
+    ..11111.....1...
+    ..1111....11....
+    ..11...11111....
+    ......11111.....
+    .....111111.....
+    .....11111......
+    ....111111..1...
+    1111111111..1111
+    1111111111...111
+    111111111...1111
+    ..1111..1.......
+    ..11111.........
+    ..11111.........
+    ..11111.........
+    ..11......111...
+    .........11111..
+''')  # the chamber's floor and the door's sill
+# each zone's texture name and its soot
+LINING_ZONES = {'flue_lining': SOOT_FLUE, 'vault_lining': SOOT_VAULT, 'lining': SOOT_LINING, 'hearth': SOOT_HEARTH}
+# the lining's bricks are the block's courses, their faces (m) and joints (j) only: soot and glow lie over the shading
+FACES = {letter: 'j' if letter in 'jo' else 'm' for letter in BRICK}
+# the letters of a film, a coat and a crust of soot over a face and over a joint
+SOOTED = {'m': 'ABC', 'j': 'XYZ'}
+# the brick at each heat: cold, buff darkened by the smoke of every firing; then glowing
+BODIES = ('#76604F', '#7B3522', '#B9451A', '#E68724', '#F5D383')
+# the share of the brick's lightness a film, a coat and a crust of soot leave it at each heat: burning off as the brick
+# glows (Claude's pick, built while Taran's card waits), or left on it at every heat, glowing duller than the clean
+# brick round it
+SOOT_LEFTS = {'burns_off': ((0.7, 0.55, 0.44), (0.72, 0.58, 0.47), (1, 0.75, 0.58), (1, 1, 0.8), (1, 1, 1)),
+              'stays': ((0.7, 0.55, 0.44), (0.72, 0.58, 0.47), (0.8, 0.68, 0.58), (0.84, 0.74, 0.64), (0.88, 0.8, 0.72))}
+SOOT_LOOK = 'burns_off'
+SOOT_LEFT = SOOT_LEFTS[SOOT_LOOK]
+# soot itself: the charcoal the Furnace's lining is blackened with
+CHAR = W.LINING_COLD['o']
+
+
+def sooted(mask):
+    """The lining's courses with soot laid over them as `mask` lays it."""
+    return [''.join(b if s == '.' else SOOTED[b][int(s) - 1] for b, s in zip(bricks, soots))
+            for bricks, soots in zip(H.swap(BRICKS, FACES), mask)]
+
+
+def darkened(c, k):
+    """c at k of its lightness, its hue drawn toward soot's charcoal as it darkens."""
+    if k >= 1:
+        return c
+    to = k * luma(c)
+    if to <= luma(CHAR):
+        return CHAR
+    t = (luma(c) - to) / (luma(c) - luma(CHAR))
+    return '#%02X%02X%02X' % tuple(round(a + (b - a) * t) for a, b in zip(H.colour(c)[:3], H.colour(CHAR)[:3]))
+
+
+def lining_palette(heat):
+    """The lining's letters at one heat: its faces and joints as the brick glows, and the soot left over them."""
+    brick_at_heat = heat_palette(BODIES[heat])
+    out = {under: brick_at_heat[under] for under in SOOTED}
+    for under, letters in SOOTED.items():
+        for letter, k in zip(letters, SOOT_LEFT[heat]):
+            out[letter] = darkened(brick_at_heat[under], k)
+    return out
 
 
 def brick(x, y):
@@ -213,8 +338,9 @@ def ring_depth(x, y):
     return 0
 
 
-def lining_texture(heat):
-    return H.draw(BRICKS, LINING[heat])
+def lining_texture(zone, heat):
+    """A zone of the oven's inside at one heat: its courses, sooted as LINING_ZONES lays it."""
+    return H.draw(sooted(LINING_ZONES[zone]), lining_palette(heat))
 
 
 def grate_texture():
@@ -253,7 +379,8 @@ def register_textures():
     H.texture('block/beehive_oven/cone', cone_texture, wrap=False)
     H.texture('block/beehive_oven/front', front_texture, wrap=False)
     for heat in HEATS:
-        H.texture(f'block/beehive_oven/lining_{heat}', lambda heat=heat: lining_texture(heat))
+        for zone in LINING_ZONES:
+            H.texture(f'block/beehive_oven/{zone}_{heat}', lambda zone=zone, heat=heat: lining_texture(zone, heat))
     H.texture('block/beehive_oven/grate', grate_texture)
     H.texture('block/beehive_oven/coals', coals_texture)
 
@@ -365,7 +492,7 @@ def door_tunnel(heat):
     """The door's tunnel through the wall, from the front flat to the chamber: its jambs, the arch's steps, its sill."""
     lining = '#lining'
     light = heat >= GLOWS_FROM
-    out = [plane('up', DOOR_LEFT, DOOR_RIGHT, FRONT_Z, 16, 16, lining, light=light)]
+    out = [plane('up', DOOR_LEFT, DOOR_RIGHT, FRONT_Z, 16, 16, '#hearth', light=light)]
     for n, (y0, y1, l, r) in enumerate(DOOR_ROWS):
         out.append(plane('east', FRONT_Z, 16, y0, y1, l, lining, light=light))
         out.append(plane('west', FRONT_Z, 16, y0, y1, r, lining, light=light))
@@ -380,8 +507,8 @@ def door_tunnel(heat):
 
 def chamber_lining(heat, upper):
     """The chamber's lining, its lower block (the floor, and the door through its front) or its upper (the ceiling,
-    with the flue up out of its middle)."""
-    lining = '#lining'
+    with the flue up out of its middle), each sooted as its zone is."""
+    lining = '#vault' if upper else '#lining'
     light = heat >= GLOWS_FROM
     y0, y1 = (32, 48) if upper else (16, 32)
     out = [plane('east', 16, 32, y0, y1, 16, lining, light=light),
@@ -391,9 +518,9 @@ def chamber_lining(heat, upper):
         out.append(plane('south', 16, 32, y0, y1, 16, lining, light=light))
         a, b = 24 - COLLAR_IN, 24 + COLLAR_IN
         for x0, x1, z0, z1 in ((16, 32, 16, a), (16, 32, b, 32), (16, a, a, b), (b, 32, a, b)):
-            out.append(plane('down', x0, x1, z0, z1, 48, lining, light=light))
+            out.append(plane('down', x0, x1, z0, z1, 48, '#flue', light=light))
     else:
-        out.append(plane('up', 16, 32, 16, 32, 16, lining, light=light))
+        out.append(plane('up', 16, 32, 16, 32, 16, '#hearth', light=light))
         # the front wall, round the door
         out.append(plane('south', 16, DOOR_LEFT, y0, y1, 16, lining, light=light))
         out.append(plane('south', DOOR_RIGHT, 32, y0, y1, 16, lining, light=light))
@@ -406,7 +533,7 @@ def chamber_lining(heat, upper):
 
 def crown(heat):
     """The chimney collar round its mouth, of plain Fire Bricks, and the flue down through it into the chamber."""
-    lining = '#lining'
+    lining = '#flue'
     light = heat >= GLOWS_FROM
     o0, o1, i0, i1 = 24 - COLLAR_OUT, 24 + COLLAR_OUT, 24 - COLLAR_IN, 24 + COLLAR_IN
     out = []
@@ -422,13 +549,14 @@ def crown(heat):
 
 
 def firebox(heat):
-    """The firebox's hollow in the front of the footing: its lining, the grate it burns on and the back of it."""
-    lining = '#lining'
+    """The firebox's hollow in the front of the footing: its lining, sooted by its own fire, the grate it burns on and
+    the back of it."""
+    lining = '#vault'
     light = heat >= GLOWS_FROM
     l, r, b, t, d = FIREBOX_LEFT, FIREBOX_RIGHT, FIREBOX_BOTTOM, FIREBOX_TOP, FIREBOX_DEPTH
     return [plane('east', FRONT_Z, d, b, t, l, lining, light=light),
             plane('west', FRONT_Z, d, b, t, r, lining, light=light),
-            plane('down', l, r, FRONT_Z, d, t, lining, light=light),
+            plane('down', l, r, FRONT_Z, d, t, '#flue', light=light),
             plane('north', l, r, b, t, d, lining, light=light),
             plane('up', l, r, FRONT_Z, d, b, '#grate')]
 
@@ -446,7 +574,8 @@ BOX_TEXTURES = {'particle': FIRE_BRICKS, 'bricks': FIRE_BRICKS, 'front': tex('fr
 
 
 def textures_for(heat):
-    return {**BOX_TEXTURES, 'lining': tex(f'lining_{heat}')}
+    return {**BOX_TEXTURES, 'lining': tex(f'lining_{heat}'), 'vault': tex(f'vault_lining_{heat}'),
+            'flue': tex(f'flue_lining_{heat}'), 'hearth': tex(f'hearth_{heat}')}
 
 
 def model(name, elements, textures, part):

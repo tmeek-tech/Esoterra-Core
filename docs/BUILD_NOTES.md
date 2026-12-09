@@ -11203,3 +11203,44 @@ before and after.
 
 **Known gaps** (not to fix unless asked): the card on the brick look and cards 10 to 12 are unanswered, so those
 choices are Claude's picks and can change.
+
+## 155. Organic fire bricks at a lower contrast, and soot inside the Beehive Oven (0.115.0)
+
+Taran (2026-12-09, 22:43 UTC), after 0.114.0: "It's better, but can you also add some shadows that make the fire clay
+bricks look a little more organic? The lower contrast in the first revision might have looked a little bit better too
+if it didn't have the speckles. Also texture the inside of the beehive oven so there's soot." That also answers the
+look card (card 13) as clean. Built on main 79633a20 (0.114.0).
+
+- **Fire Bricks** (tools/art_workshop.py), drawn as vanilla's mud and stone bricks are made: each brick lit along its
+  top, a little unevenly, its face mottled in small soft shadows a step darker, shaded unevenly along its foot, its
+  lower corners a step darker still; no two bricks alike and no specks. Back near 0.113.0's contrast: a spread of 0.15
+  of the mean and the darkest 2% at 0.75 of it (0.113.0's 0.13 and 0.77, 0.114.0's 0.21 and 0.68, vanilla's mud
+  bricks 0.16 and 0.70), the joints 0.75 of the face where 0.114.0's were 0.67. Fifteen colours in the same letters,
+  so the oven's walls, cone, collar and front follow with no change to their code; card 11's grey and red-brown are
+  redrawn in the same steps. The specks and flashed-brick looks are gone with card 13's answer.
+- **The Fire Brick** (item): its two specks gone, a soft hollow a step darker in its top.
+- **Soot inside the oven** (tools/gen_oven.py). The lining was the bricks recoloured by heat, cold a plain dark brown.
+  Now four grids of soot lie over its courses, drawn as the smoke of a charge stains them on its way out of the flue: a
+  crust over the flue, the ceiling round it and the top of the vault; a coat streaked down the vault's walls; a film in
+  tongues down the top half of the chamber's walls, clean brick at their feet; the hearth and the door's sill only
+  smudged; the firebox's sides and back coated, its roof crusted. Cold, a film, a coat and a crust leave 0.70, 0.55 and
+  0.44 of the brick's lightness, their hue drawn toward the charcoal the Furnace's lining is blackened with, and the
+  clean brick is a smoke-darkened buff (`#76604F`, was `#443531`) so the soot reads against it. The joints show
+  through all three, so no wall goes flat. The soot burns off as the brick glows: at Hot the film is gone, at Searing
+  the coat, at Blazing the last of the crust. A card asks whether it should stay at every heat instead, glowing duller
+  than the clean brick (`SOOT_LOOK = 'stays'`, drawn a word apart). The lining keeps only the bricks' faces and joints,
+  the soot and glow lying over their shading, at most 6 colours a texture: twenty textures where there were five,
+  `lining_N` (the chamber's walls and the door's tunnel), `vault_lining_N`, `flue_lining_N` and `hearth_N`.
+
+**Checked** on 2026-12-09: `./gradlew build`: `esoterra-core-1.20.1-0.115.0.jar`, 11,170,751 bytes,
+SHA-256 `11721d76…60752f3b`, its `mods.toml` 0.115.0, its `fire_bricks.png` and soot textures the new ones. GameTests
+784 of 784 plain; `-Pquests` and `-Pcompanions` were not run again, as no code, quest or data file changed since
+0.113.0's runs (784 and 792 of the same), only textures, the oven's models and the two generators. The hand-drawn
+checks pass on every texture (the soot's at most 6 colours and 0.02 of their pixels alone), and the generators write
+the same bytes run again. In a dev client on a dev server (no shaders), with 0.114.0's resources swapped in for a
+before: a Fire Brick wall beside vanilla's bricks, the ovens from a corner, through a cold oven's door and down its
+chimney; five ovens at Cold to Blazing, seen through their doors. Pictures in `builds/screenshots/0.115.0`, with a
+before and after and the soot at each heat.
+
+**Known gaps** (not to fix unless asked): the soot card and cards 10 to 12 are unanswered, so those choices are
+Claude's picks and can change. The hearth's smudges are mostly under the charge.

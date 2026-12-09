@@ -8,7 +8,10 @@
     "front": "esoterra_core:block/beehive_oven/front",
     "grate": "esoterra_core:block/beehive_oven/grate",
     "coals": "esoterra_core:block/beehive_oven/coals",
-    "lining": "esoterra_core:block/beehive_oven/lining_1"
+    "lining": "esoterra_core:block/beehive_oven/lining_1",
+    "vault": "esoterra_core:block/beehive_oven/vault_lining_1",
+    "flue": "esoterra_core:block/beehive_oven/flue_lining_1",
+    "hearth": "esoterra_core:block/beehive_oven/hearth_1"
   },
   "elements": [
     {
@@ -188,7 +191,7 @@
       ],
       "faces": {
         "east": {
-          "texture": "#lining",
+          "texture": "#flue",
           "uv": [
             4,
             0,
@@ -211,7 +214,7 @@
       ],
       "faces": {
         "west": {
-          "texture": "#lining",
+          "texture": "#flue",
           "uv": [
             4,
             0,
@@ -234,7 +237,7 @@
       ],
       "faces": {
         "south": {
-          "texture": "#lining",
+          "texture": "#flue",
           "uv": [
             4,
             0,
@@ -257,7 +260,7 @@
       ],
       "faces": {
         "north": {
-          "texture": "#lining",
+          "texture": "#flue",
           "uv": [
             4,
             0,
