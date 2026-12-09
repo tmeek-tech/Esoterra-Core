@@ -85,7 +85,8 @@ on its floor, put in at its door, its walls or down its chimney, by hand, hopper
 inside, for an empty hand or a hopper or chest under its footing. Coal charged into a Hot oven cokes on its own gas,
 which keeps the oven Hot with no fuel at all; its tar burns away, and nothing it gives off is kept. A crucible on its
 top is as hot as its chamber, and a boiler or basin on its chimney mouth boils or heats at Searing. Heat under its
-hearth passes up through it, so only a superheated blaze burner there makes it Blazing.
+hearth passes up through it, so only a superheated blaze burner there makes it Blazing. Inside, its brick is sooted
+by the smoke of what it fires, thickest up the chimney, and glows through the soot as it heats, the soot burning off.
 
 **Fire Bricks.** **Fire Clay** lies a block thick under every coal seam: the soil the coal swamps grew in, which fires into brick that takes the heat. Dug with a shovel it breaks into four **Fire Clay Balls** (Silk Touch keeps the block), and a ball fired Hot is a **Fire Brick**. Four make a block of **Fire Bricks**, pale buff, with stairs, a slab and a wall.
 
