@@ -33,6 +33,39 @@ Needs JDK 17 (Gradle downloads one through the foojay toolchain resolver if none
 
 If `create_version=6.0.8-+` in `gradle.properties` does not resolve, set it to `6.0.7-281`.
 
+## Testing only what a change touches
+
+Every GameTest takes about three and a half minutes in the cloud (four cores). A change to one system needs only that
+system's tests, and a texture or model change often needs no game at all:
+
+```
+python3 tools/quicktest.py                 # the GameTests the changes since main touch, run, with why each was picked
+python3 tools/quicktest.py --plan          # only the pick
+python3 tools/quicktest.py --tests 'Kiln*' FlintTests.flintKnaps   # these tests
+./gradlew runGameTestServer -Pgametests=KilnTests,Crucible*        # the same filter, by hand
+python3 tools/look_preview.py              # the textures, models and block states changed since main, on their
+                                           # blocks and items, drawn in 3D into build/look-preview/
+python3 tools/look_preview.py kiln arc_furnace --textures 'block/kiln_*'
+```
+
+- `-Pgametests=` takes simple class names, `Class.method` and globs, comma separated. `QuickTests` (src/gametest)
+  registers only those, with their classes' `@BeforeBatch` and `@AfterBatch` methods, and logs how many it found;
+  none found fails the run. The tests stand on other spots of the test grid than in a whole run, so one that depends
+  on its spot (RuinTests across chunk seams) can differ: the whole runs still go before a build is handed over.
+- `quicktest.py` picks a GameTest class that changed, that names a changed helper of src/gametest, that names a
+  changed class of the mod or another class of its package (read from the compiled classes, or from the sources
+  before a compile), or that names a changed resource by path or id. It lists the changed files no GameTest names
+  (client code, Ponder scenes, art), says when a picked class needs `--companions` or `--quests`, and when
+  `tools/gen_assets.py` or what it writes changed, runs the generator in a scratch copy beside the tests and lists
+  every file it would write differently. The server's log is kept in `build/quicktest/last-run.log`. A class or two take
+  a minute to a minute and a half, every test about 200 s; `--warm` keeps a Gradle daemon for about 15 s less a run.
+- `look_preview.py` draws each block from the south-east and the north-west as the game bakes its model (its
+  rotations, UVs, face shading and cutout), a glowing part in the dark as well, and every texture its faces draw large
+  with its pixel grid, in a second or two. Create's, Forge's and Minecraft's models and textures come from their jars
+  in Gradle's caches, and the metal pipes, pumps and tanks (Create's models, their sprites swapped in
+  `FluidPartModels`) are drawn in their own textures. Not drawn: uvlock, connected textures, block entity renderers
+  and Flywheel visuals; check those on display stands in a dev client.
+
 ## Generated resources
 
 Textures, models, blockstates, lang, loot tables, tags, recipes and Ponder schematics are written by
@@ -104,6 +137,8 @@ most a quarter of its pixels standing alone. `gen_assets.py` imports the drawing
   `python3 tools/hand_drawn.py vanilla block/furnace_side create:block/andesite_casing` prints one as a grid with its
   colours. Shapes are lit from the upper left; faces that tile wrap; a family is one grid in many palettes (the rough
   metals are one drawing in thirteen metals' colours).
+- `python3 tools/look_preview.py` draws the textures changed since main on every block and item that shows them, in
+  3D, without starting the game (see "Testing only what a change touches").
 - `python3 tools/sheet.py OUT.png block/kiln_embers ...` draws textures large and tiled three by three, so seams and
   repeats show; `--before main OUT.png names` puts the old texture beside the new; `--options GROUP OUT.png` draws the
   looks still open on one of Taran's cards (a drawing file's `OPTIONS`), so the answer is a word away.
@@ -182,5 +217,6 @@ src/gametest/   GameTests for the gameplay checklist (never packaged into the ja
 docs/           FEATURES.md (the full guide), DESIGN.md (the plan), BUILD_NOTES.md (what to check on the first
                 compile, and each version's notes), TEST_REPORT.md, DEVELOPING.md (this file)
 tools/          gen_assets.py, the UV masks it uses and Create's fluid textures it recolours, gen_colours.py and
-                gen_decor.py, and gen_quests.py (the quest book); hand_drawn.py, sheet.py and the art_*.py drawings
+                gen_decor.py, and gen_quests.py (the quest book); hand_drawn.py, sheet.py and the art_*.py drawings;
+                quicktest.py (the GameTests a change touches) and look_preview.py (models drawn without the game)
 ```
