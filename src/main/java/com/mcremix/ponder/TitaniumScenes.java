@@ -155,7 +155,7 @@ public class TitaniumScenes {
 		scene.idle(15);
 		scene.overlay().showText(110)
 			.attachKeyFrame()
-			.text("Titanium plating, for building with, takes the same colours in a Furnace: gold at Hot, purple at Searing, blue at Blazing")
+			.text("Titanium plating, for building with, takes the same colours fired: gold at Hot, purple at Searing, blue at Blazing")
 			.pointAt(util.vector().topOf(util.grid().at(2, 1, 4)))
 			.placeNearTarget();
 		scene.idle(120);

@@ -173,52 +173,62 @@ public class BellowsTests {
 	}
 
 	/**
-	 * Blowing straight into a kiln: charcoal (Hot) burns Searing and twice as fast; coke stays Searing at its normal
-	 * rate; an empty, cold kiln stays cold.
+	 * Blowing straight into a kiln: planks (Warm) burn Hot and twice as fast; charcoal and coke, already as hot as a
+	 * Furnace's own fire goes (0.112.0), stay Hot at their normal rate; an empty, cold kiln stays cold.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void bellowsBlowingIntoAKiln(GameTestHelper h) {
-		BlockPos charcoal = p(4, 2, 2), plain = p(4, 2, 6), coke = p(4, 2, 10), cold = p(10, 2, 2);
-		for (BlockPos k : new BlockPos[] { charcoal, plain, coke, cold })
+		BlockPos planks = p(4, 2, 2), plain = p(4, 2, 6), charcoal = p(10, 2, 6), coke = p(4, 2, 10), cold = p(10, 2, 2);
+		for (BlockPos k : new BlockPos[] { planks, plain, charcoal, coke, cold })
 			h.setBlock(k, ModBlocks.KILN.getDefaultState());
+		bellows(h, planks.east(), Direction.WEST, 32);
 		bellows(h, charcoal.east(), Direction.WEST, 32);
 		bellows(h, coke.east(), Direction.WEST, 32);
 		bellows(h, cold.east(), Direction.WEST, 32);
 
+		kiln(h, planks).insertIntoChamber(new ItemStack(Items.SAND, 4));
+		KilnTests.lit(h, planks, new ItemStack(Items.OAK_PLANKS, 8));
+		kiln(h, plain).insertIntoChamber(new ItemStack(Items.SAND, 4));
+		KilnTests.lit(h, plain, new ItemStack(Items.OAK_PLANKS, 8));
 		kiln(h, charcoal).insertIntoChamber(new ItemStack(Items.RAW_IRON, 4));
 		KilnTests.lit(h, charcoal, new ItemStack(Items.CHARCOAL, 4));
-		kiln(h, plain).insertIntoChamber(new ItemStack(Items.SAND, 4));
-		KilnTests.lit(h, plain, new ItemStack(Items.CHARCOAL, 4));
 		kiln(h, coke).insertIntoChamber(new ItemStack(Items.RAW_IRON, 4));
 		KilnTests.lit(h, coke, new ItemStack(ModItems.COAL_COKE.get(), 2));
 
-		int[] before = new int[3];
+		int[] before = new int[4];
 		h.startSequence()
 			.thenExecuteAfter(20, () -> {
-				KilnBlockEntity c = kiln(h, charcoal), p = kiln(h, plain), k = kiln(h, coke), x = kiln(h, cold);
-				h.assertTrue(p.getHeat() == HeatLevel.HOT, "charcoal alone should burn Hot, it is " + p.getHeat());
-				h.assertTrue(c.getHeat() == HeatLevel.SEARING, "fanned charcoal should burn Searing, it is " + c.getHeat());
-				h.assertTrue(c.isBoostedByBellows(), "the charcoal kiln should be fanned");
-				h.assertTrue(k.getHeat() == HeatLevel.SEARING, "coke should burn Searing, it is " + k.getHeat());
-				h.assertFalse(k.isBoostedByBellows(), "bellows cannot push coke past Searing");
+				KilnBlockEntity f = kiln(h, planks), p = kiln(h, plain), c = kiln(h, charcoal), k = kiln(h, coke),
+					x = kiln(h, cold);
+				h.assertTrue(p.getHeat() == HeatLevel.WARM, "planks alone should burn Warm, it is " + p.getHeat());
+				h.assertTrue(f.getHeat() == HeatLevel.HOT && f.isBoostedByBellows(),
+					"fanned planks should burn Hot, it is " + f.getHeat());
+				h.assertTrue(c.getHeat() == HeatLevel.HOT && !c.isBoostedByBellows(),
+					"a bellows cannot fan charcoal past Hot in a Furnace, it is " + c.getHeat());
+				h.assertTrue(k.getHeat() == HeatLevel.HOT && !k.isBoostedByBellows(),
+					"coke should burn a Furnace Hot, fanned or not, it is " + k.getHeat());
 				h.assertTrue(x.getHeat() == HeatLevel.COLD, "a bellows cannot light a cold kiln, it is " + x.getHeat());
-				expectEffect(h, charcoal.east(), "fanning");
+				expectEffect(h, planks.east(), "fanning");
+				expectEffect(h, charcoal.east(), "max_heat");
 				expectEffect(h, coke.east(), "max_heat");
 				expectEffect(h, cold.east(), "no_fire");
-				before[0] = burnTime(c);
+				before[0] = burnTime(f);
 				before[1] = burnTime(p);
-				before[2] = burnTime(k);
+				before[2] = burnTime(c);
+				before[3] = burnTime(k);
 			})
 			.thenExecuteAfter(40, () -> {
-				int fannedBurn = before[0] - burnTime(kiln(h, charcoal));
+				int fannedBurn = before[0] - burnTime(kiln(h, planks));
 				int plainBurn = before[1] - burnTime(kiln(h, plain));
-				int cokeBurn = before[2] - burnTime(kiln(h, coke));
-				String seen = "in 40 ticks fanned charcoal burned " + fannedBurn + ", plain charcoal " + plainBurn
-					+ ", fanned coke " + cokeBurn;
+				int charcoalBurn = before[2] - burnTime(kiln(h, charcoal));
+				int cokeBurn = before[3] - burnTime(kiln(h, coke));
+				String seen = "in 40 ticks fanned planks burned " + fannedBurn + ", plain planks " + plainBurn
+					+ ", fanned charcoal " + charcoalBurn + ", fanned coke " + cokeBurn;
 				McRemix.LOGGER.info("[gametest] {}", seen);
-				h.assertTrue(plainBurn == 40 && fannedBurn == 80 && cokeBurn == 40,
-					"fanned charcoal should burn twice as fast and coke at the normal rate: " + seen);
-				h.assertTrue(kiln(h, coke).getHeat() == HeatLevel.SEARING, "coke under bellows must never reach Blazing");
+				h.assertTrue(plainBurn == 40 && fannedBurn == 80 && charcoalBurn == 40 && cokeBurn == 40,
+					"fanned planks should burn twice as fast, and what a fan can't make hotter at the normal rate: "
+						+ seen);
+				h.assertTrue(kiln(h, coke).getHeat() == HeatLevel.HOT, "coke under bellows must stay Hot in a Furnace");
 			})
 			.thenSucceed();
 	}

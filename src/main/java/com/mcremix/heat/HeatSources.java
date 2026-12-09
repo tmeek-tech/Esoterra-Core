@@ -1,6 +1,7 @@
 package com.mcremix.heat;
 
 import com.mcremix.compat.PowerGridCompat;
+import com.mcremix.oven.BeehiveOvenBlock;
 import com.mcremix.registry.ModTags;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
@@ -20,13 +21,21 @@ public class HeatSources {
 		return heatAt(level, devicePos.below());
 	}
 
-	/** Like {@link #heatOf}, but electric heaters (Power Grid's) are read by their real temperature. */
+	/**
+	 * Like {@link #heatOf}, but electric heaters (Power Grid's) are read by their real temperature, and the top of a
+	 * beehive oven is as hot as its chamber (0.112.0).
+	 */
 	public static HeatLevel heatAt(BlockGetter level, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
 		if (state.is(ModTags.Blocks.HEAT_ELECTRIC)) {
 			float celsius = PowerGridCompat.temperature(level.getBlockEntity(pos));
 			if (!Float.isNaN(celsius))
 				return fromCelsius(celsius);
+		}
+		if (state.getBlock() instanceof BeehiveOvenBlock) {
+			HeatLevel top = BeehiveOvenBlock.topHeat(level, pos, state);
+			if (top != null)
+				return top;
 		}
 		return heatOf(state);
 	}

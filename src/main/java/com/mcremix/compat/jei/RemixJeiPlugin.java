@@ -25,6 +25,7 @@ import com.mcremix.registry.ModAir;
 import com.mcremix.registry.ModAssembly;
 import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModCoiling;
 import com.mcremix.registry.ModColumn;
 import com.mcremix.registry.ModFluidBlocks;
@@ -147,6 +148,10 @@ public class RemixJeiPlugin implements IModPlugin {
 		for (HeatLevel h : HeatLevel.VALUES)
 			if (h != HeatLevel.COLD)
 				heat.add(KilnHeatCategory.Display.of(h));
+		// the beehive oven's own (0.112.0), after the Furnace's: its fire goes a level hotter
+		for (HeatLevel h : HeatLevel.VALUES)
+			if (h != HeatLevel.COLD)
+				heat.add(KilnHeatCategory.Display.oven(h));
 		registration.addRecipes(KilnHeatCategory.TYPE, heat);
 		registration.addRecipes(SteelFurnaceFuelCategory.TYPE, SteelFurnaceFuels.FUELS);
 		registration.addRecipes(FuelEngineCategory.DIESEL, FuelEngineCategory.Fuel.all(com.mcremix.oil.EngineFuel.DIESEL));
@@ -222,6 +227,8 @@ public class RemixJeiPlugin implements IModPlugin {
 	@Override
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.KILN.get()), KilnCategory.TYPE, KilnHeatCategory.TYPE);
+		registration.addRecipeCatalyst(ModOven.OVEN_ITEM.asStack(), KilnCategory.TYPE, KilnHeatCategory.TYPE,
+			BoilingCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.STEEL_FURNACE.get()), SteelFurnaceCategory.TYPE,
 			SteelFurnaceFuelCategory.TYPE, KilnCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.BELLOWS.get()), KilnHeatCategory.TYPE);

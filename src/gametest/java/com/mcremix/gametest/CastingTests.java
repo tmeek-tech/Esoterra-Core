@@ -68,38 +68,40 @@ public class CastingTests {
 	}
 
 	/**
-	 * Three Furnaces, a crucible on each with a malachite and a cassiterite in it. Coal Coke burns Searing, so both melt,
-	 * into copper and tin; charcoal burns Hot, enough for the cassiterite only; a Furnace never lit melts nothing.
+	 * Three Furnaces, a crucible on each with a malachite and a cassiterite in it. A Furnace's own fire goes no hotter
+	 * than Hot (0.112.0), so over Coal Coke only the cassiterite melts, into tin: copper wants Searing, a Beehive Oven's
+	 * (BeehiveOvenTests) or a fed Blaze Burner's under the Furnace, which melts both; a Furnace never lit melts nothing.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 320)
 	public static void aFurnaceHeatsTheCrucibleOnItAsHotAsItBurns(GameTestHelper h) {
-		BlockPos coke = p(2, 2, 3), charcoal = p(7, 2, 3), cold = p(12, 2, 3);
-		for (BlockPos kiln : new BlockPos[] { coke, charcoal, cold })
+		BlockPos coke = p(2, 2, 3), burner = p(7, 3, 3), cold = p(12, 2, 3);
+		for (BlockPos kiln : new BlockPos[] { coke, burner, cold })
 			h.setBlock(kiln, ModBlocks.KILN.getDefaultState());
+		KilnTests.fedBurner(h, burner.below(), new ItemStack(Items.COAL));
 		CrucibleBlockEntity onCoke = CrucibleTests.crucible(h, coke.above(), Direction.SOUTH);
-		CrucibleBlockEntity onCharcoal = CrucibleTests.crucible(h, charcoal.above(), Direction.SOUTH);
+		CrucibleBlockEntity onBurner = CrucibleTests.crucible(h, burner.above(), Direction.SOUTH);
 		CrucibleBlockEntity onCold = CrucibleTests.crucible(h, cold.above(), Direction.SOUTH);
 		KilnTests.lit(h, coke, new ItemStack(ModItems.COAL_COKE.get(), 4));
-		KilnTests.lit(h, charcoal, new ItemStack(Items.CHARCOAL, 4));
 		KilnTests.kiln(h, cold).insertFuel(new ItemStack(ModItems.COAL_COKE.get(), 4));
-		for (CrucibleBlockEntity crucible : List.of(onCoke, onCharcoal, onCold)) {
+		for (CrucibleBlockEntity crucible : List.of(onCoke, onBurner, onCold)) {
 			h.assertTrue(crucible.insert(ModOres.MALACHITE.asStack(), false).isEmpty(), "malachite should go in");
 			h.assertTrue(crucible.insert(ModOres.CASSITERITE.asStack(), false).isEmpty(), "cassiterite should go in");
 		}
 		h.runAtTickTime(20, () -> {
-			HeatLevel searing = CrucibleBlockEntity.heatUnder(h.getLevel(), h.absolutePos(coke.above()));
-			HeatLevel hot = CrucibleBlockEntity.heatUnder(h.getLevel(), h.absolutePos(charcoal.above()));
-			h.assertTrue(searing == HeatLevel.SEARING && hot == HeatLevel.HOT,
-				"a crucible should be as hot as the Furnace under it: coke " + searing + ", charcoal " + hot);
+			HeatLevel hot = CrucibleBlockEntity.heatUnder(h.getLevel(), h.absolutePos(coke.above()));
+			HeatLevel searing = CrucibleBlockEntity.heatUnder(h.getLevel(), h.absolutePos(burner.above()));
+			h.assertTrue(hot == HeatLevel.HOT && searing == HeatLevel.SEARING,
+				"a crucible should be as hot as the Furnace under it: coke " + hot + ", over a burner " + searing);
 		});
 		h.runAtTickTime(280, () -> {
-			h.assertTrue(CrucibleTests.metal(onCoke, MoltenMetal.COPPER) == MoltenMetal.INGOT
-				&& CrucibleTests.metal(onCoke, MoltenMetal.TIN) == MoltenMetal.INGOT,
-				"over coke, the malachite and cassiterite should melt into an ingot each of copper and tin, not "
-					+ CrucibleTests.metal(onCoke, MoltenMetal.COPPER) + " and " + CrucibleTests.metal(onCoke, MoltenMetal.TIN));
-			h.assertTrue(CrucibleTests.metal(onCharcoal, MoltenMetal.TIN) == MoltenMetal.INGOT
-				&& CrucibleTests.metal(onCharcoal, MoltenMetal.COPPER) == 0,
-				"over charcoal, only the cassiterite should melt: copper wants Searing");
+			h.assertTrue(CrucibleTests.metal(onBurner, MoltenMetal.COPPER) == MoltenMetal.INGOT
+				&& CrucibleTests.metal(onBurner, MoltenMetal.TIN) == MoltenMetal.INGOT,
+				"over a burner, the malachite and cassiterite should melt into an ingot each of copper and tin, not "
+					+ CrucibleTests.metal(onBurner, MoltenMetal.COPPER) + " and "
+					+ CrucibleTests.metal(onBurner, MoltenMetal.TIN));
+			h.assertTrue(CrucibleTests.metal(onCoke, MoltenMetal.TIN) == MoltenMetal.INGOT
+				&& CrucibleTests.metal(onCoke, MoltenMetal.COPPER) == 0,
+				"over coke, only the cassiterite should melt: copper wants Searing");
 			h.assertTrue(onCold.stored() == 0, "an unlit Furnace should melt nothing");
 			h.succeed();
 		});

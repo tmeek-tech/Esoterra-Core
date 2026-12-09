@@ -1,0 +1,1310 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/part"
+      }
+    },
+    {
+      "when": {
+        "part": "0",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_0_north"
+      }
+    },
+    {
+      "when": {
+        "part": "9",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_1_north"
+      }
+    },
+    {
+      "when": {
+        "part": "18",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_2_north"
+      }
+    },
+    {
+      "when": {
+        "part": "27",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_3"
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/front"
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "0",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_0"
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "0",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_0"
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "0",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_0"
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "0",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_0"
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "0",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_0"
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "1",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_1"
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "1",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_1"
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "1",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_1"
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "1",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_1"
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "1",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_1"
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "2",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_2"
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "2",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_2"
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "2",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_2"
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "2",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_2"
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "2",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_2"
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "3",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_3"
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "3",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_3"
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "3",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_3"
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "3",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_3"
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "3",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_3"
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "4",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_4"
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "4",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_4"
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "4",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_4"
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "4",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_4"
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "4",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_4"
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "lit": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/fire"
+      }
+    },
+    {
+      "when": {
+        "part": "6",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_0_east"
+      }
+    },
+    {
+      "when": {
+        "part": "15",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_1_east"
+      }
+    },
+    {
+      "when": {
+        "part": "24",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_2_east"
+      }
+    },
+    {
+      "when": {
+        "part": "33",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_3"
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/front",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "0",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "0",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "0",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "0",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "0",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "1",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "1",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "1",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "1",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "1",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "2",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "2",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "2",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "2",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "2",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "3",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "3",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "3",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "3",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "3",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "lit": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/fire",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "8",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_0_south"
+      }
+    },
+    {
+      "when": {
+        "part": "17",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_1_south"
+      }
+    },
+    {
+      "when": {
+        "part": "26",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_2_south"
+      }
+    },
+    {
+      "when": {
+        "part": "35",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_3"
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/front",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "0",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "0",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "0",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "0",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "0",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "1",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "1",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "1",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "1",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "1",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "2",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "2",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "2",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "2",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "2",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "3",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "3",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "3",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "3",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "3",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "lit": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/fire",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "2",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_0_west"
+      }
+    },
+    {
+      "when": {
+        "part": "11",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_1_west"
+      }
+    },
+    {
+      "when": {
+        "part": "20",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_2_west"
+      }
+    },
+    {
+      "when": {
+        "part": "29",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/body_3"
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/front",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "0",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "0",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "0",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "0",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "0",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "1",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "1",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "1",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "1",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "1",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "2",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "2",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "2",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "2",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "2",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "3",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "3",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "3",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "3",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "3",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "10",
+        "heat": "4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/door_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "13",
+        "heat": "4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/chamber_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "22",
+        "heat": "4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/vault_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "31",
+        "heat": "4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/crown_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "heat": "4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/firebox_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "lit": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/beehive_oven/fire",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -10,12 +10,12 @@ import com.mcremix.McRemix;
 import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.fluids.Patina;
 import com.mcremix.heat.HeatLevel;
-import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.kiln.KilnProcessing;
 import com.mcremix.kinetics.KineticMaterial;
 import com.mcremix.kinetics.TieredGearboxBlock;
 import com.mcremix.kinetics.TieredKineticBlockEntity;
 import com.mcremix.machines.MachineKind;
+import com.mcremix.oven.BeehiveOvenBlockEntity;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllBlocks;
@@ -376,18 +376,15 @@ public class SteelTests {
 		h.succeed();
 	}
 
+	/** A cementation pack in a Searing beehive oven (a Furnace's own fire goes no hotter than Hot since 0.112.0). */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 1400)
 	public static void cementationPackFiresIntoBlisterSteel(GameTestHelper h) {
-		BlockPos pos = p(4, 2, 4);
-		h.setBlock(pos, ModBlocks.KILN.getDefaultState());
-		KilnBlockEntity kiln = KilnTests.kiln(h, pos);
-		h.assertTrue(kiln.insertFuel(new ItemStack(ModItems.COAL_COKE.get(), 2)).isEmpty(), "coal coke should go in the firebox");
-		h.assertTrue(kiln.light(), "the coke should catch");
-		h.assertTrue(kiln.insertIntoChamber(new ItemStack(ModItems.CEMENTATION_PACK.get())).isEmpty(),
+		BeehiveOvenBlockEntity oven = BeehiveOvenTests.fired(h, p(4, 2, 4), Direction.NORTH, 1000);
+		h.assertTrue(oven.insertIntoChamber(new ItemStack(ModItems.CEMENTATION_PACK.get())).isEmpty(),
 			"a cementation pack should go in the chamber");
 		h.succeedWhen(() -> {
-			h.assertTrue(kiln.getHeat() == HeatLevel.SEARING, "coal coke should burn Searing; the kiln is " + kiln.getHeat());
-			h.assertTrue(KilnTests.trayCount(kiln, ModItems.BLISTER_STEEL.get()) == 4, "waiting for four blister steel");
+			h.assertTrue(oven.getHeat() == HeatLevel.SEARING, "coal coke should keep the oven Searing; it is " + oven.getHeat());
+			h.assertTrue(BeehiveOvenTests.trayCount(oven, ModItems.BLISTER_STEEL.get()) == 4, "waiting for four blister steel");
 		});
 	}
 }

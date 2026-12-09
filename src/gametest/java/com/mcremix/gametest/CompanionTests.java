@@ -146,7 +146,8 @@ public class CompanionTests {
 	/**
 	 * Power Grid's heaters are read by their temperature: Warm from 200 °C, Hot 400, Searing 600, Blazing 1200. Air
 	 * only cools a heater, so a bellows aimed at one has no fire to fan, and a bellows aimed at a kiln warmed only by
-	 * one does not make it hotter; fuel burning in that kiln is still a fire it fans.
+	 * one does not make it hotter; fuel burning in that kiln is still a fire it fans, to Hot, as hot as a Furnace's fire
+	 * goes (0.112.0).
 	 */
 	static void powerGridHeaterHeatsAKiln(GameTestHelper h) {
 		float[] celsius = { -1000, 22, 199, 200, 399, 400, 599, 600, 1199, 1200, 1500 };
@@ -190,8 +191,8 @@ public class CompanionTests {
 		// Unpowered heaters cool between top-ups (the basin heater by over 50 C a tick), so the kiln sees a little less.
 		BlockPos bellows = kilns[1].below().east();
 		BellowsTests.bellows(h, bellows, Direction.WEST, 32);
-		// two more kilns on coils at 500 C with a bellows blowing into the kiln itself: one empty, one burning
-		// charcoal with raw iron (Searing work) in its chamber
+		// two more kilns on coils with a bellows blowing into the kiln itself: one empty on a coil at 500 C, one on a
+		// coil at 250 C (Warm) burning planks (a Warm fire) with sand (Hot work) in its chamber
 		Block coil = BuiltInRegistries.BLOCK.get(new ResourceLocation("powergrid", "heating_coil"));
 		BlockPos emptyKiln = p(4, 3, 10), fuelledKiln = p(10, 3, 10);
 		Object[] coils = new Object[2];
@@ -202,8 +203,8 @@ public class CompanionTests {
 			coils[c++] = thermal(h, kiln.below());
 			BellowsTests.bellows(h, kiln.east(), Direction.WEST, 32);
 		}
-		KilnTests.lit(h, fuelledKiln, new ItemStack(Items.CHARCOAL, 4));
-		KilnTests.kiln(h, fuelledKiln).insertIntoChamber(new ItemStack(Items.RAW_IRON));
+		KilnTests.lit(h, fuelledKiln, new ItemStack(Items.OAK_PLANKS, 4));
+		KilnTests.kiln(h, fuelledKiln).insertIntoChamber(new ItemStack(Items.SAND));
 		float[] seen = { Float.MAX_VALUE, Float.MAX_VALUE };
 		h.onEachTick(() -> {
 			if (h.getTick() > 2)
@@ -211,8 +212,8 @@ public class CompanionTests {
 					seen[i] = Math.min(seen[i], PowerGridCompat.temperature(h.getBlockEntity(kilns[i].below())));
 			setTemperature(thermals[0], 800);
 			setTemperature(thermals[1], 500);
-			for (Object thermal : coils)
-				setTemperature(thermal, 500);
+			setTemperature(coils[0], 500);
+			setTemperature(coils[1], 250);
 		});
 		h.runAtTickTime(20, () -> {
 			McRemix.LOGGER.info("[gametest] between top-ups the basin heater fell to {} C and the coil to {} C", seen[0], seen[1]);
@@ -227,8 +228,8 @@ public class CompanionTests {
 				"a bellows blowing into a kiln warmed only by a coil should leave it Hot, it is " + empty.getHeat()
 					+ (empty.isBoostedByBellows() ? ", fanned" : ""));
 			BellowsTests.expectEffect(h, emptyKiln.east(), "no_fire");
-			h.assertTrue(fuelled.isBurningFuel() && fuelled.getHeat() == HeatLevel.SEARING && fuelled.isBoostedByBellows(),
-				"charcoal burning in a kiln on a coil is a fire: fanned it should be Searing, the kiln is " + fuelled.getHeat()
+			h.assertTrue(fuelled.isBurningFuel() && fuelled.getHeat() == HeatLevel.HOT && fuelled.isBoostedByBellows(),
+				"planks burning in a kiln on a Warm coil are a fire: fanned it should be Hot, the kiln is " + fuelled.getHeat()
 					+ (fuelled.isBurningFuel() ? ", burning" : ", not burning"));
 			BellowsTests.expectEffect(h, fuelledKiln.east(), "fanning");
 			h.succeed();

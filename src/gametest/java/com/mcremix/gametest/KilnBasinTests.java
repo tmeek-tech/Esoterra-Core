@@ -80,10 +80,10 @@ public class KilnBasinTests {
 	}
 
 	/**
-	 * Eight kilns, each with a basin on top. Lit coke, and lit charcoal fanned by a bellows, heat the basin for honey;
-	 * plain charcoal only warms it, and a lit kiln burns its fuel under an empty basin all the same; coke never lit
-	 * stays in the firebox. A fed blaze burner under a kiln heats the basin through it, a soul campfire (Searing for the
-	 * kiln's chamber) only warms it, and a superheated burner superheats it.
+	 * Eight kilns, each with a basin on top. A Furnace's own fire goes no hotter than Hot (0.112.0), so lit coke, and
+	 * charcoal fanned by a bellows, only warm the basin, as plain charcoal does, and a lit kiln burns its fuel under an
+	 * empty basin all the same; coke never lit stays in the firebox. A fed blaze burner under a kiln heats the basin
+	 * through it, a soul campfire (Searing for the kiln's chamber) only warms it, and a superheated burner superheats it.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void kilnHeatsTheBasinOnTop(GameTestHelper h) {
@@ -109,16 +109,16 @@ public class KilnBasinTests {
 		h.runAtTickTime(60, () -> {
 			Recipe<?> honey = honey(h);
 			List<String> wrong = new ArrayList<>();
-			expect(h, coke, onCoke, honey, true, BlazeBurnerBlock.HeatLevel.KINDLED, true, "heated", wrong);
+			expect(h, coke, onCoke, honey, true, BlazeBurnerBlock.HeatLevel.SMOULDERING, false, "warm", wrong);
 			expect(h, charcoal, onCharcoal, honey, true, BlazeBurnerBlock.HeatLevel.SMOULDERING, false, "warm", wrong);
-			expect(h, fanned, onFanned, honey, true, BlazeBurnerBlock.HeatLevel.KINDLED, true, "heated", wrong);
+			expect(h, fanned, onFanned, honey, true, BlazeBurnerBlock.HeatLevel.SMOULDERING, false, "warm", wrong);
 			expect(h, burner, onBurner, honey, false, BlazeBurnerBlock.HeatLevel.KINDLED, true, "heated", wrong);
 			expect(h, soul, onSoul, honey, false, BlazeBurnerBlock.HeatLevel.SMOULDERING, false, "warm", wrong);
 			// heated recipes run on superheated heat too, as on a superheated blaze burner
 			expect(h, superheated, onSuperheated, honey, false, BlazeBurnerBlock.HeatLevel.SEETHING, true, "superheated",
 				wrong);
 			// lit, coke burns under an empty basin too; never lit, it waits in the firebox
-			expect(h, empty, onEmpty, honey, true, BlazeBurnerBlock.HeatLevel.KINDLED, false, "heated", wrong);
+			expect(h, empty, onEmpty, honey, true, BlazeBurnerBlock.HeatLevel.SMOULDERING, false, "warm", wrong);
 			expect(h, unlit, onUnlit, honey, false, BlazeBurnerBlock.HeatLevel.NONE, false, "none", wrong);
 			if (KilnTests.kiln(h, unlit).getFuelItem().getCount() != 2)
 				wrong.add("the unlit kiln should keep both coke, has " + KilnTests.kiln(h, unlit).getFuelItem());
@@ -145,24 +145,24 @@ public class KilnBasinTests {
 		if (!keys.contains("[esoterra_core.goggles.basin." + goggleKey + "]"))
 			wrong.add(where + "goggles should say basin." + goggleKey + ", say " + keys);
 		boolean hint = !heat.isAtLeast(BlazeBurnerBlock.HeatLevel.FADING);
-		if (keys.contains("[esoterra_core.goggles.basin.hint]") != hint)
+		if (keys.contains("[esoterra_core.goggles.basin.hint_furnace]") != hint)
 			wrong.add(where + "goggles should " + (hint ? "" : "not ") + "say what would heat the basin");
 	}
 
 	/**
-	 * The whole chain: a honey block in a basin on a coke-fired kiln, under a running mixer, melts into a bucket of
-	 * honey; and brass, whose mixing is gone since 0.92.0, waits in the basin unmixed.
+	 * The whole chain: a honey block in a basin on a kiln heated by a fed blaze burner under it (a Furnace's own fire
+	 * only warms a basin since 0.112.0), under a running mixer, melts into a bucket of honey.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
 	public static void kilnHeatedBasinMeltsHoney(GameTestHelper h) {
-		BlockPos kiln = p(4, 2, 4);
+		BlockPos kiln = p(4, 3, 4);
 		h.setBlock(kiln, ModBlocks.KILN.getDefaultState());
+		KilnTests.fedBurner(h, kiln.below(), new ItemStack(Items.COAL));
 		BasinBlockEntity basin = basinOn(h, kiln, true);
 		// the mixer two above the basin, turned by a cogwheel beside it on a creative motor
-		GT.motor(h, p(5, 6, 4), Direction.DOWN, 64);
-		h.setBlock(p(5, 5, 4), AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
-		h.setBlock(p(4, 5, 4), AllBlocks.MECHANICAL_MIXER.getDefaultState());
-		KilnTests.lit(h, kiln, new ItemStack(ModItems.COAL_COKE.get(), 2));
+		GT.motor(h, p(5, 7, 4), Direction.DOWN, 64);
+		h.setBlock(p(5, 6, 4), AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+		h.setBlock(p(4, 6, 4), AllBlocks.MECHANICAL_MIXER.getDefaultState());
 
 		h.succeedWhen(() -> {
 			int honey = ElectrolysisTests.amount(ElectrolysisTests.fluids(basin),
@@ -173,18 +173,21 @@ public class KilnBasinTests {
 		});
 	}
 
-	/** Copper and zinc in a basin on a coke-fired kiln, under a running mixer, stay as they are: brass is cast now. */
+	/**
+	 * Copper and zinc in a heated basin, on a kiln over a fed blaze burner, under a running mixer, stay as they are:
+	 * brass is cast now.
+	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void brassIsNoLongerMixed(GameTestHelper h) {
-		BlockPos kiln = p(4, 2, 4);
+		BlockPos kiln = p(4, 3, 4);
 		h.setBlock(kiln, ModBlocks.KILN.getDefaultState());
+		KilnTests.fedBurner(h, kiln.below(), new ItemStack(Items.COAL));
 		BasinBlockEntity basin = basinOn(h, kiln, false);
 		basin.inputInventory.insertItem(0, new ItemStack(Items.COPPER_INGOT), false);
 		basin.inputInventory.insertItem(1, AllItems.ZINC_INGOT.asStack(), false);
-		GT.motor(h, p(5, 6, 4), Direction.DOWN, 64);
-		h.setBlock(p(5, 5, 4), AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
-		h.setBlock(p(4, 5, 4), AllBlocks.MECHANICAL_MIXER.getDefaultState());
-		KilnTests.lit(h, kiln, new ItemStack(ModItems.COAL_COKE.get(), 2));
+		GT.motor(h, p(5, 7, 4), Direction.DOWN, 64);
+		h.setBlock(p(5, 6, 4), AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+		h.setBlock(p(4, 6, 4), AllBlocks.MECHANICAL_MIXER.getDefaultState());
 		h.runAtTickTime(160, () -> {
 			h.assertTrue(count(basin.getOutputInventory(), AllItems.BRASS_INGOT.get()) == 0,
 				"no brass should be mixed in a heated basin");

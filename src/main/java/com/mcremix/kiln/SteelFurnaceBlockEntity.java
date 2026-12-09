@@ -269,6 +269,18 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 		return true;
 	}
 
+	/** Its fire burns as hot as its fuel does, Blazing with oxygen: the Furnace's cap at Hot is not its. */
+	@Override
+	public HeatLevel fireCap() {
+		return HeatLevel.BLAZING;
+	}
+
+	/** Its own Coal Coke would boil a boiler on it. */
+	@Override
+	protected String heatHint() {
+		return "hint";
+	}
+
 	/** Sealed: air blown at it does nothing. */
 	@Override
 	public boolean takesAir() {

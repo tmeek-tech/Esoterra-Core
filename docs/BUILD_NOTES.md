@@ -11051,3 +11051,71 @@ changed); the Ponder scenes with these parts not shot again. Brackets keep Creat
 Along a weathered row the patches repeat block to block. The woods' kinetic parts stay as they are (Taran's word).
 Next on the card: the machines (the Pressurizers, radiators, water coolers and the rest), rotted wood and copper
 casings' specks, or the world's rocks and the moon.
+
+## 152. The Beehive Oven: a brick multiblock for the heat above Hot, and the Furnace's own fire capped at Hot (0.112.0)
+
+Taran (2026-12-09, 18:04 UTC): "Can you add a beehive oven for smelting anything above hot?", and at 18:06 "Can you also
+make it a multiblock?" Nine design cards went up at about 18:15 UTC (memory: beehive-oven-cards); this was built on
+Claude's pick on each while they wait. Built on main 9f1c591b (0.111.0 and #107, from Taran's Depths project).
+
+- **The oven** (`com.mcremix.oven`: `BeehiveOven`, its Blueprint and layout; `BeehiveOvenBlock`;
+  `BeehiveOvenBlockEntity`, kept by the chamber's lower block, the heart; `registry/ModOven`): thirty-two vanilla
+  Bricks, a 3 by 3 footing and three rings of eight round a hollow middle, the lowest ring's front left out for the
+  door, form it as the last is laid (`ModAssembly`, as the blast furnace forms). It faces the door's gap. Every part's
+  block entity hands on to the heart, so funnels, chutes, hoppers, arms, goggles and comparators reach it from any
+  block: fuel at the firebox, pieces anywhere above the footing, results out of the footing.
+- **Heat** (cards 2, 3 and 7): fuel in its firebox, lit and put out as a Furnace's is, burning twice as fast; wood
+  draws the brickwork to 350 °C, coal and charcoal to 560, Coal Coke and blaze rods to 1,000; it warms 0.35 °C a tick
+  (a level in about half a minute) and cools by 0.04% of its heat over the fire's a tick (Searing about a minute out
+  of the fire, then Hot about another). A Bellows into its footing fans it a level hotter, to Searing at most, warming
+  twice as fast on twice the fuel; its walls say they take no air. Heat under its hearth passes up as through a
+  Furnace; only that makes it Blazing.
+- **Firing** (cards 5 and 8): sixteen places of four, each firing its piece at once on the Furnace's recipes; pieces
+  spread over the floor before they stack; thrown items in the chamber or firebox are taken in; a tray of nine.
+- **Coking** (card 9): coal and wood fired in it give off a gas that burns inside and keeps it as hot as they need
+  with the fire out; nothing is kept (tar and spirit flare at the chimney mouth, sulfur dioxide sinks round it as its
+  cloud, CO2 goes up the chimney).
+- **On its top** (card 1): a crucible or lab glass on any block of its top course is as hot as its chamber
+  (`BeehiveOvenBlock.topHeat` in `HeatSources.heatAt`); a boiler (`BoilerHeater` registry) or basin (the basin mixin)
+  on its chimney mouth gets its heat through the Furnace's table, or what is under its hearth, whichever is more.
+- **The Furnace's own fire stops at Hot** (card 1's pick): `KilnBlockEntity.fireCap()` is Hot (the Steel Furnace's
+  Blazing), fuel and a Bellows alike; heat from below passes through as it is. Fanned fuel that can get no hotter burns
+  at its normal rate. A Bellows on a Furnace fire that can go no hotter says so (`max_heat`); on a Furnace over an
+  electric heater it says there is no fire to fan (`BellowsTarget.hasFire`). Goggles on a Furnace under a boiler or
+  basin say a Beehive Oven or a fed Blaze Burner would do it (`hint_furnace`). So a Furnace's own fire no longer
+  boils, heats a basin for heated recipes, casts copper, makes blooms, quicklime or blister steel; JEI's heat pages
+  split into the Furnace's (capped) and the oven's.
+- **Looks** (cards 4 and 6; Taran: no domes, spheres or large flat-textured surfaces): an eight-sided brick body on a
+  footing course, straight to the chamber's roof and narrowing in a cone to a square chimney collar, a firebox under an
+  iron lintel and an arched door; vanilla's Bricks laid course for course on every flat, recoloured letter for letter
+  for the lining's glow by heat (tools/gen_oven.py; smooth OBJ courses drawn unturned by each course's north-west
+  block, the front flat as boxes with its openings, turned with the oven). What lies on the floor is drawn through the
+  door and down the chimney (`client/BeehiveOvenRenderer`), glowing as it fires; smoke, flames, embers and the coking
+  flare come from the heart on the client.
+- **Text and teaching**: tooltips (the oven's icon, the Furnace, the Bellows, Coal Coke, the crucible, quicklime),
+  goggles, JEI (oven heat pages with the whole oven drawn, the oven as a catalyst for firing, heat and boiling),
+  Ponder (`OvenScenes`: building and firing, coking, a basin on its top; the Furnace's intro, cementation, Bellows and
+  boiler scenes put right for the cap, the Furnace's basin scene replaced by the oven's), and the quest book (the
+  Hearth's Searing milestone is now the Beehive Oven, key kept; coke, Bellows, crucible, steam and blister steel follow).
+
+**Checked** on 2026-12-09: `./gradlew build`: `esoterra-core-1.20.1-0.112.0.jar`, 11,147,903 bytes, SHA-256
+`36246470…48098a5c`, its `mods.toml` 0.112.0. GameTests 782 of 782 plain after the last change to code (then only
+tooltips and a Ponder line changed, which no GameTest reads) (`BeehiveOvenTests`,
+twelve: forming facing the door, breaking, warming, cooling and firing on, Blazing from a burner under it, a Bellows at
+its footing, sixteen pieces at once, coking on its gas, its top's crucible, basin and boiler, clicks, hoppers and a
+chest under it, and the Furnace's cap), 781 of 781 with `-Pquests`, and with `-Pcompanions` 788 of 789: the one failure
+was `moltenSodiumMeetingWaterGoesOffWithABangAndAFire`'s fire roll (gametest-gotchas), which passed twice alone. The
+generators write the same bytes run again. The Ponder audit passes the three oven scenes and the seven changed for the
+cap (the Furnace's intro, iron bloom and cementation scenes, the Bellows', boiler, crucible and titanium heat scenes):
+no missing blocks or keys, no text over the buttons or under the title. Found in review and put right: tooltips and
+the iron bloom scene still said a Furnace alone gets to Searing (titanium's temper colours, petroleum coke). In a dev client on a dev server (no shaders): three ovens set by commands, lit on coke, cold, and coking,
+by day, by night and from a corner; the door glows, embers pop at Searing, smoke and the coking flare rise from the
+chimney; JEI's Furnace and Oven Heat pages, the oven drawn whole on its own; pictures in
+`builds/screenshots/0.112.0`.
+
+**Known gaps** (not to fix unless asked): the nine cards are unanswered, so every choice above is Claude's pick and can
+change (a "no" on the first card puts the Furnace's Searing back). Knock-ons of the Furnace's cap: copper, gold and
+brass no longer melt in a crucible on a Furnace alone, and quicklime's CO2 is kept only by a Furnace over a fed Blaze
+Burner or soul fire, since the oven vents what its charge gives off. An oven moved by a Create contraption, Esoterra:
+Depths loaded with this, and the jar on a real Forge server were not tried. What lies in the chamber is drawn through
+the door and chimney only, as the walls hide it.

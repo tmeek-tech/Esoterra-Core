@@ -25,6 +25,7 @@ import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMachines;
 import com.mcremix.registry.ModMovers;
+import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModPowerGrid;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -75,10 +76,16 @@ public class ModPonderPlugin implements PonderPlugin {
 			.addStoryBoard("kiln/bloom", HeatScenes::ironBloom, HEAT)
 			.addStoryBoard("kiln/cementation", HeatScenes::cementation, HEAT)
 			.addStoryBoard("kiln/boiler", BoilerScenes::kilnBoiler, HEAT)
-			.addStoryBoard("kiln/basin", BasinScenes::kilnBasin, HEAT);
+			.addStoryBoard("beehive_oven/intro", OvenScenes::intro, HEAT);
+		// the beehive oven (0.112.0): the heat above Hot, which a Furnace's own fire no longer reaches
+		entries.forComponents(ModOven.OVEN_ITEM)
+			.addStoryBoard("beehive_oven/intro", OvenScenes::intro, HEAT)
+			.addStoryBoard("beehive_oven/coking", OvenScenes::coking, HEAT)
+			.addStoryBoard("beehive_oven/basin", OvenScenes::basin, HEAT);
 		entries.forComponents(ModItems.COAL_COKE)
+			.addStoryBoard("beehive_oven/coking", OvenScenes::coking, HEAT)
 			.addStoryBoard("kiln/boiler", BoilerScenes::kilnBoiler, HEAT)
-			.addStoryBoard("kiln/basin", BasinScenes::kilnBasin, HEAT);
+			.addStoryBoard("beehive_oven/basin", OvenScenes::basin, HEAT);
 		// flint, knapped on stone into the tools that replace wood and stone (0.41.0)
 		entries.forComponents(FlintTools.KNAPPED_FLINT, FlintTools.PICKAXE, FlintTools.HATCHET, FlintTools.SHOVEL,
 				FlintTools.HOE, FlintTools.KNIFE)
@@ -97,12 +104,13 @@ public class ModPonderPlugin implements PonderPlugin {
 		entries.forComponents(List.copyOf(ModFluidBlocks.tanks()))
 			.addStoryBoard("steam_engine/metals", SteamEngineScenes::metals);
 		helper.forComponents(AllBlocks.BASIN.getId(), AllBlocks.MECHANICAL_MIXER.getId())
-			.addStoryBoard("kiln/basin", BasinScenes::kilnBasin, HEAT);
+			.addStoryBoard("beehive_oven/basin", OvenScenes::basin, HEAT);
 		entries.forComponents(ModBlocks.BELLOWS)
 			.addStoryBoard("bellows/intro", BellowsScenes::intro, HEAT, AllCreatePonderTags.KINETIC_APPLIANCES);
 		entries.forComponents(ModItems.IRON_BLOOM, ModItems.SLAG, ModItems.COAL_COKE)
 			.addStoryBoard("kiln/bloom", HeatScenes::ironBloom, HEAT)
-			.addStoryBoard("kiln/intro", HeatScenes::kilnIntro, HEAT);
+			.addStoryBoard("kiln/intro", HeatScenes::kilnIntro, HEAT)
+			.addStoryBoard("beehive_oven/intro", OvenScenes::intro, HEAT);
 		entries.forComponents(ModItems.CEMENTATION_PACK, ModItems.BLISTER_STEEL)
 			.addStoryBoard("kiln/cementation", HeatScenes::cementation, HEAT);
 		entries.forComponents(ModBlocks.STONE_ANVIL, ModBlocks.CHIPPED_STONE_ANVIL, ModBlocks.DAMAGED_STONE_ANVIL)
@@ -413,6 +421,7 @@ public class ModPonderPlugin implements PonderPlugin {
 
 		entries.addToTag(HEAT)
 			.add(ModBlocks.KILN)
+			.add(ModOven.OVEN_ITEM)
 			.add(ModBlocks.BELLOWS)
 			.add(ModBlocks.STONE_ANVIL)
 			.add(ModItems.IRON_BLOOM)

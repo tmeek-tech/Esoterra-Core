@@ -10,6 +10,7 @@ import com.mcremix.assembly.Blueprint;
 import com.mcremix.assembly.BlueprintIcon;
 import com.mcremix.blastfurnace.BlastFurnaceSection;
 import com.mcremix.blastfurnace.HotBlastStove;
+import com.mcremix.oven.BeehiveOven;
 import com.mcremix.rocket.RocketSection;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
@@ -37,7 +38,7 @@ public final class ModAssembly {
 				BlastFurnaceSection.blueprint(BlastFurnaceSection.Kind.BOSH),
 				BlastFurnaceSection.blueprint(BlastFurnaceSection.Kind.STACK),
 				BlastFurnaceSection.blueprint(BlastFurnaceSection.Kind.TOP), HotBlastStove.BLUEPRINT,
-				RocketSection.PAD);
+				RocketSection.PAD, BeehiveOven.BLUEPRINT);
 		return blueprints;
 	}
 

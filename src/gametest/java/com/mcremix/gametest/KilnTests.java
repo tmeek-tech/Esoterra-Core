@@ -369,9 +369,12 @@ public class KilnTests {
 			List<Component> lines = new ArrayList<>();
 			kiln.addToGoggleTooltip(lines, false);
 			String keys = Keys.of(lines);
-			for (String key : new String[] { "esoterra_core.goggles.heat", "esoterra_core.heat.searing", "esoterra_core.goggles.fuel" })
+			// a Furnace's own fire goes no hotter than Hot (0.112.0), coke's too: the raw iron says what it waits for
+			for (String key : new String[] { "esoterra_core.goggles.heat", "esoterra_core.heat.hot", "esoterra_core.goggles.fuel",
+				"esoterra_core.goggles.needs_heat", "esoterra_core.heat.searing" })
 				h.assertTrue(keys.contains(key), "kiln goggles should mention " + key + ", shows " + keys);
-			h.assertTrue(kiln.getSlotState(0) == KilnBlockEntity.SlotState.FIRING, "coke should fire raw iron, slot is " + kiln.getSlotState(0));
+			h.assertTrue(kiln.getSlotState(0) == KilnBlockEntity.SlotState.TOO_COLD,
+				"raw iron should wait for Searing in a coke Furnace, slot is " + kiln.getSlotState(0));
 			h.succeed();
 		});
 	}

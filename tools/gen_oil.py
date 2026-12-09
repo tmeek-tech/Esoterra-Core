@@ -727,8 +727,9 @@ def lang():
         # items
         'item.esoterra_core.petroleum_coke': 'Petroleum Coke',
         'item.esoterra_core.petroleum_coke.tooltip.summary': (
-            'Bitumen boiled down in a _basin_ over _Searing_ heat. Works wherever _Coal Coke_ does: it burns _Searing_, '
-            'makes _steel_, and goes into _cementation packs_, _Carbon Electrodes_ and _Rutile Briquettes_.'),
+            'Bitumen boiled down in a _basin_ over _Searing_ heat. Works wherever _Coal Coke_ does: it burns _Searing_ '
+            'in a _Beehive Oven_, makes _steel_, and goes into _cementation packs_, _Carbon Electrodes_ and _Rutile '
+            'Briquettes_.'),
         'item.esoterra_core.paraffin_wax': 'Paraffin Wax',
         'item.esoterra_core.paraffin_wax.tooltip.summary': (
             'Drops out of _heavy oil_ left to stand cool. Does what _honeycomb_ does: _waxes_ copper and steel, and '

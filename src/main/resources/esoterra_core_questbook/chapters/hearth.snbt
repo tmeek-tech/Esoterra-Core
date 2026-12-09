@@ -209,7 +209,7 @@
 				"690A67A6D21199B1"
 			]
 			description: [
-				"Clay shaped like a pot and fired &6Hot&r becomes a crucible. It melts what goes in by the heat underneath, a lit Furnace as hot as it burns: tin and lead at &eWarm&r, zinc at &6Hot&r, copper and gold at &cSearing&r, iron and steel only at &bBlazing&r."
+				"Clay shaped like a pot and fired &6Hot&r becomes a crucible. It melts what goes in by the heat underneath, a lit Furnace or a Beehive Oven's top as hot as it burns: tin and lead at &eWarm&r, zinc at &6Hot&r, copper and gold at &cSearing&r, iron and steel only at &bBlazing&r."
 				""
 				"Ores melt too, some hotter than their metal, and metals that meet inside alloy. Old tools melt for half the metal that went into them."
 				""
@@ -287,7 +287,7 @@
 				"690A67A6D21199B1"
 			]
 			description: [
-				"Fire coal at &6Hot&r and it cokes into Coal Coke, which burns &cSearing&r, the heat iron needs, and lasts twice as long. Iron was first smelted with coke in 1709, so ironworks no longer had to eat forests: a furnace on charcoal could clear a square kilometre of woodland a year."
+				"Fire coal at &6Hot&r and it cokes into Coal Coke, which lasts twice as long and burns &cSearing&r in a Beehive Oven, the heat iron needs. Iron was first smelted with coke in 1709, so ironworks no longer had to eat forests: a furnace on charcoal could clear a square kilometre of woodland a year."
 				""
 				"Coking also leaves coal tar in a tank inside the Furnace. Past a bucket it burns off at the chimney, so ignore it for now. Later, that black goo is one of the most useful things you make."
 			]
@@ -310,9 +310,9 @@
 				"690A67A6D21199B1"
 			]
 			description: [
-				"A turning Bellows blows into whatever its nozzle faces. A fire it fans burns a level hotter, up to &cSearing&r, and its fuel twice as fast. A fanned campfire under a Furnace makes it &6Hot&r for free."
+				"A turning Bellows blows into whatever its nozzle faces. A fire it fans burns a level hotter, and its fuel twice as fast: a Furnace's up to &6Hot&r, so a fanned campfire under one makes it &6Hot&r for free, and a Beehive Oven's up to &cSearing&r, blown into its footing."
 				""
-				"So charcoal reaches &cSearing&r with no coke at all, hot enough to melt copper, as Egyptian smiths knew: a tomb painting 3,500 years old shows them heating a crucible on leather bellows, each worker rocking from one bag to the other and pulling the empty one up by a string."
+				"So in an oven charcoal reaches &cSearing&r with no coke at all, hot enough to melt copper, as Egyptian smiths knew: a tomb painting 3,500 years old shows them heating a crucible on leather bellows, each worker rocking from one bag to the other and pulling the empty one up by a string."
 				""
 				"Turn it with a hand crank, or a water wheel, which takes a wooden shaft and no andesite alloy."
 				""
@@ -339,27 +339,32 @@
 			]
 			dependency_requirement: "one_completed"
 			description: [
-				"Get a Furnace to &cSearing&r: Coal Coke or blaze rods in the firebox, charcoal under a Bellows, or soul fire, a soul campfire or a fed Blaze Burner underneath."
+				"A Furnace's own fire stops at &6Hot&r. For &cSearing&r, lay thirty-two Bricks: a footing, then three rings round a hollow middle, the lowest with a gap in front for its door. Burn Coal Coke in its firebox, or charcoal with a Bellows blowing into its footing."
 				""
-				"&cSearing&r is where copper, iron, steel and brass begin, and a basin on a &cSearing&r Furnace counts as heated, as on a fed Blaze Burner. Goggles show a Furnace's exact heat, its fuel and what each slot is waiting for, and a comparator reads its heat."
+				"Its brickwork takes about half a minute to warm each level, and holds the heat long after the fire's out. Sixteen pieces fire at once, and coal charged into a &6Hot&r oven cokes on its own gas, as in the ovens that once lined Pennsylvania's coalfields: 38,000 of them in one district in 1913, making half of America's coke."
+				""
+				"&cSearing&r is where copper, iron, steel and brass begin. A basin on its chimney mouth counts as heated and a boiler boils. A fed Blaze Burner or soul fire under a Furnace gives &cSearing&r too."
+				""
+				"&7Ponder: the Beehive Oven. Goggles show how hot its brickwork is and how long till the next level.&r"
 			]
+			icon: "esoterra_core:beehive_oven"
 			id: "5CF0F2FE999D2187"
 			rewards: [ ]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "The heat iron needs"
+			subtitle: "Searing, the heat iron needs"
 			tasks: [
 				{
-					icon: "esoterra_core:coal_coke"
+					icon: "esoterra_core:beehive_oven"
 					id: "2D77A14A17FD6A38"
 					observe_type: 2
 					timer: 10L
-					title: "Look at a Searing Furnace"
-					to_observe: "esoterra_core:kiln[heat=3]"
+					title: "Look at a Searing Beehive Oven"
+					to_observe: "esoterra_core:beehive_oven[heat=3]"
 					type: "observation"
 				}
 			]
-			title: "Searing"
+			title: "The Beehive Oven"
 			x: 10.5d
 			y: 0.0d
 		}

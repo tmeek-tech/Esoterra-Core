@@ -1,0 +1,291 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/bricks",
+    "bricks": "minecraft:block/bricks",
+    "front": "esoterra_core:block/beehive_oven/front",
+    "grate": "esoterra_core:block/beehive_oven/grate",
+    "coals": "esoterra_core:block/beehive_oven/coals",
+    "lining": "esoterra_core:block/beehive_oven/lining_4"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        9,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bricks",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#bricks",
+          "uv": [
+            1.0,
+            0.0,
+            4.0,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#bricks",
+          "uv": [
+            12.0,
+            0.0,
+            15.0,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#bricks",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        9,
+        12
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "south": {
+          "texture": "#bricks",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#bricks",
+          "uv": [
+            12.0,
+            0.0,
+            15.0,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#bricks",
+          "uv": [
+            1.0,
+            0.0,
+            4.0,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#bricks",
+          "uv": [
+            1.0,
+            12.0,
+            15.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        9,
+        4
+      ],
+      "to": [
+        4,
+        16,
+        12
+      ],
+      "faces": {
+        "west": {
+          "texture": "#bricks",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#bricks",
+          "uv": [
+            1.0,
+            4.0,
+            4.0,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        9,
+        4
+      ],
+      "to": [
+        15,
+        16,
+        12
+      ],
+      "faces": {
+        "east": {
+          "texture": "#bricks",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#bricks",
+          "uv": [
+            12.0,
+            4.0,
+            15.0,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        4,
+        16,
+        12
+      ],
+      "faces": {
+        "east": {
+          "texture": "#lining",
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ]
+        }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        12,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "west": {
+          "texture": "#lining",
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ]
+        }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        4
+      ],
+      "faces": {
+        "south": {
+          "texture": "#lining",
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ]
+        }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        4,
+        0,
+        12
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lining",
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ]
+        }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    }
+  ]
+}

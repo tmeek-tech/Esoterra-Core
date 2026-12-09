@@ -80,7 +80,7 @@ public class ModItems {
 
 	/**
 	 * Bitumen boiled down over Searing heat, as in a refinery's coker drums: a second coke, which does whatever Coal Coke
-	 * does (the {@code esoterra_core:coke} tag). Burns Searing.
+	 * does (the {@code esoterra_core:coke} tag). Burns Searing in a beehive oven; a Furnace's own fire stops at Hot.
 	 */
 	public static final ItemEntry<FuelItem> PETROLEUM_COKE = REGISTRATE.item("petroleum_coke", p -> new FuelItem(p, 3200))
 		.register();
