@@ -10917,3 +10917,70 @@ block and was redrawn as soft pleats, then looked at again.
 changed). The Ponder scenes showing these blocks were not shot again. The cards' B looks are drawn for the small pot,
 the lining, the fire bed and four rough metals; the big pot would take the same ringed clay. The rest of Core's textures
 are still painted as before: next, the kinetic parts in wood and copper (casings, gearboxes, cogs), then the machines.
+
+## 150. Copper's kinetic parts drawn by hand, every face kept upright (0.110.0)
+
+The batch card after 0.109.0 offered the kinetic parts in wood and copper next. Taran then wrote on 2026-12-09 at 12:38
+UTC: "Can you skip the wood kinetic parts? I think they already look good." So this draws only copper's parts, in the
+four looks copper weathers through, the way section 149 set out. Built on 0.109.0 (c172d50, section 149).
+
+- **Why** (measured on 0.109.0): copper's 76 kinetic textures were painted a random shade a pixel, 11 to 133 colours a
+  face with 0.14 to 1.00 of their pixels alone (a shaft's side 0.97: every pixel its own shade).
+- **Drawn** in `tools/art_kinetic.py`: one grid a part in four palettes (copper, exposed, weathered and oxidized copper,
+  each from vanilla's block of that copper), 19 textures a look:
+  - the casing: a rounded frame lit along its top and left, a rivet in each corner, the panel sunk inside it in the
+    frame's shadow, with a polished sheen crossing it corner to corner;
+  - the gearbox: the casing with a bushing in its middle, a ring lit on its upper left round a hole whose far wall
+    catches a little light; the clutch: a slot across the panel with redstone in it, dull or lit; the gearshift: two
+    channels with redstone in them; the frame round a clutch's or gearshift's ends;
+  - the chain drive: the casing's top and bottom bars running on into the next drive's, a channel across the middle
+    carrying the chain (flat links joined by links seen edge-on, four pixels a link, so it runs on unbroken from face
+    to face and drive to drive), the bushing on the shaft's faces; the chain gearshift's window over the chain;
+  - the shaft: a square rod lit along its left with a glint every eight pixels, and its end; the cogwheel and large
+    cogwheel on Create's sheets, hub, disc and teeth each lit on its top and left; the bracket and its plate.
+- **Weathered by hand**: letters a to h are the metal, A to H the same shades where the next look has set in. Two masks
+  a drawing say where: EARLY, the corners and seams that hold water, for exposed copper's patina; LATE, the raised
+  parts that keep their copper longest, for weathered copper's last copper. Oxidized copper is patina through, copper
+  has none.
+- **Copper machines** (Create's machine sheets recoloured by each pixel's brightness) take their shades from the same
+  palettes (`art_kinetic.machine_shades`), weighted as the old shades were, so they look as before in clean shades:
+  5 to 37 colours a sheet where they had 8 to 52. The copper encased shaft's opening is Create's copper casing with
+  this bushing.
+- **Every face upright** (a bug found on the stands): Create's models show some faces' textures on their sides or upside
+  down. The chain drive at the far end of a row is the near end's model turned half round, so its face showed the
+  casing lit from below, its bars meeting its neighbours' wrongly; a clutch or gearshift on an upright shaft showed
+  its sides a quarter turned; a chain drive stack showed its faces on their sides. Create's own textures are lit evenly
+  and bear it; drawings lit from the upper left do not. So the copper looks' chain drives, chain gearshifts, clutches
+  and gearshifts take models built already turned for each way they lie (`gen_assets.baked_model`,
+  `upright_chain_drive`, `upright_gearshift`: 21 chain drive and 3 gearshift models in `models/block/upright/`, from
+  Create's elements in `tools/create_chain_drive_models.json`), every face mapped upright and showing the drawing for
+  what runs across it: the chain running out of the bushing to the right, left, top or bottom, or across or up and
+  down; a clutch's slot along the shaft, a gearshift's channels across it. A drawing that runs up and down is its
+  twin turned over on its diagonal (`art_kinetic.turned`), which keeps the light on the upper left: 44 of those,
+  the chain running out to the left drawn as its own grid (`chain_drive(look, 'end_left')`). The 32 copper
+  blockstates (waxed ones too) name the upright models; a script that turned Create's models found every face's
+  chain, slot and channels running the same way in both, the only differences being the end bars, which Create took
+  from the side texture.
+- A regenerate redraws the 76 copper kinetic textures, adds the 44 turned ones, redraws the encased opening and the 76
+  copper machine sheets, rewrites the 32 blockstates, adds 324 upright models and drops the 76 copper models built on
+  Create's; a second run writes the same bytes.
+- **Looks on Taran's cards**, each built as A and kept as B in `art_kinetic.OPTIONS`: patina in patches or one even
+  colour a stage, and the casing's panel with its sheen or plain.
+
+**Checked** on 2026-12-09: `./gradlew build`: `esoterra-core-1.20.1-0.110.0.jar`, 10,663,220 bytes, SHA-256
+`72bcf381…56b44084`, its `mods.toml` 0.110.0; it holds the drawings (its `copper_chain_drive_end_left.png` matches the
+generator's) and the upright models. GameTests 770 of 770 plain, after the last change. Every drawing passes
+hand_drawn's checks: 5 to 16 colours, 0.01 to 0.19 of the pixels alone. In a dev client on a dev server (no shaders):
+casings, gearboxes, clutches and gearshifts on and off, chain drive rows, cogs, large cogs, shafts with brackets,
+machines and the encased shaft in the four looks; then, for the upright models, chain drive rows along x and z and
+stacks up y with the shaft on every axis, from the front, back, top and closed ends, lone drives on each axis, and
+clutches and gearshifts on each axis from three sides, with no model or texture missing in the log. Flywheel's
+instancing drew no kinetic parts in this software-GL client (Create's own shafts neither); `/flywheel backend
+flywheel:off` in chat draws them.
+
+**Known gaps** (not to fix unless asked): GameTests with `-Pcompanions` and `-Pquests` not run (nothing they load
+changed); the Ponder scenes with these parts not shot again. Brackets keep Create's turned models: on a wall their
+plate's light comes from the side or below (small; the same fix would do). Shafts and cogs spin, so their light turns
+with them, as Create's does. Along a weathered row the patches repeat drive to drive. The woods' kinetic parts stay as
+they are (Taran's word), and the iron, steel, aluminium, titanium and brass ones are still painted; next on the card:
+the machines, rotted wood, or the world's rocks and the moon.

@@ -1,190 +1,148 @@
 {
   "variants": {
     "axis=x,axis_along_first=false,part=start,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal",
-      "x": 180
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_z_start"
     },
     "axis=x,axis_along_first=false,part=start,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal_powered",
-      "x": 180
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_z_start_powered"
     },
     "axis=x,axis_along_first=false,part=middle,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_horizontal"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_z_middle"
     },
     "axis=x,axis_along_first=false,part=middle,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_horizontal_powered"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_z_middle_powered"
     },
     "axis=x,axis_along_first=false,part=end,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_z_end"
     },
     "axis=x,axis_along_first=false,part=end,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal_powered"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_z_end_powered"
     },
     "axis=x,axis_along_first=false,part=none,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_single"
     },
     "axis=x,axis_along_first=false,part=none,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single_powered",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_single_powered"
     },
     "axis=x,axis_along_first=true,part=start,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal",
-      "x": 270
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_y_start"
     },
     "axis=x,axis_along_first=true,part=start,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal_powered",
-      "x": 270
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_y_start_powered"
     },
     "axis=x,axis_along_first=true,part=middle,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_horizontal",
-      "x": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_y_middle"
     },
     "axis=x,axis_along_first=true,part=middle,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_horizontal_powered",
-      "x": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_y_middle_powered"
     },
     "axis=x,axis_along_first=true,part=end,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal",
-      "x": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_y_end"
     },
     "axis=x,axis_along_first=true,part=end,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal_powered",
-      "x": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_run_y_end_powered"
     },
     "axis=x,axis_along_first=true,part=none,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_single"
     },
     "axis=x,axis_along_first=true,part=none,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single_powered",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_x_single_powered"
     },
     "axis=y,axis_along_first=false,part=start,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_vertical"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_z_start"
     },
     "axis=y,axis_along_first=false,part=start,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_vertical_powered"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_z_start_powered"
     },
     "axis=y,axis_along_first=false,part=middle,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_vertical"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_z_middle"
     },
     "axis=y,axis_along_first=false,part=middle,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_vertical_powered"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_z_middle_powered"
     },
     "axis=y,axis_along_first=false,part=end,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_vertical",
-      "y": 180
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_z_end"
     },
     "axis=y,axis_along_first=false,part=end,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_vertical_powered",
-      "y": 180
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_z_end_powered"
     },
     "axis=y,axis_along_first=false,part=none,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single",
-      "x": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_single"
     },
     "axis=y,axis_along_first=false,part=none,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single_powered",
-      "x": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_single_powered"
     },
     "axis=y,axis_along_first=true,part=start,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_vertical",
-      "y": 270
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_x_start"
     },
     "axis=y,axis_along_first=true,part=start,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_vertical_powered",
-      "y": 270
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_x_start_powered"
     },
     "axis=y,axis_along_first=true,part=middle,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_vertical",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_x_middle"
     },
     "axis=y,axis_along_first=true,part=middle,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_vertical_powered",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_x_middle_powered"
     },
     "axis=y,axis_along_first=true,part=end,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_vertical",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_x_end"
     },
     "axis=y,axis_along_first=true,part=end,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_vertical_powered",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_run_x_end_powered"
     },
     "axis=y,axis_along_first=true,part=none,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single",
-      "x": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_single"
     },
     "axis=y,axis_along_first=true,part=none,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single_powered",
-      "x": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_y_single_powered"
     },
     "axis=z,axis_along_first=false,part=start,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal",
-      "x": 270,
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_y_start"
     },
     "axis=z,axis_along_first=false,part=start,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal_powered",
-      "x": 270,
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_y_start_powered"
     },
     "axis=z,axis_along_first=false,part=middle,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_horizontal",
-      "x": 90,
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_y_middle"
     },
     "axis=z,axis_along_first=false,part=middle,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_horizontal_powered",
-      "x": 90,
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_y_middle_powered"
     },
     "axis=z,axis_along_first=false,part=end,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal",
-      "x": 90,
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_y_end"
     },
     "axis=z,axis_along_first=false,part=end,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal_powered",
-      "x": 90,
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_y_end_powered"
     },
     "axis=z,axis_along_first=false,part=none,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_single"
     },
     "axis=z,axis_along_first=false,part=none,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single_powered"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_single_powered"
     },
     "axis=z,axis_along_first=true,part=start,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_x_start"
     },
     "axis=z,axis_along_first=true,part=start,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal_powered",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_x_start_powered"
     },
     "axis=z,axis_along_first=true,part=middle,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_horizontal",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_x_middle"
     },
     "axis=z,axis_along_first=true,part=middle,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/middle_horizontal_powered",
-      "y": 90
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_x_middle_powered"
     },
     "axis=z,axis_along_first=true,part=end,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal",
-      "y": 270
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_x_end"
     },
     "axis=z,axis_along_first=true,part=end,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/end_horizontal_powered",
-      "y": 270
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_run_x_end_powered"
     },
     "axis=z,axis_along_first=true,part=none,powered=false": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_single"
     },
     "axis=z,axis_along_first=true,part=none,powered=true": {
-      "model": "esoterra_core:block/exposed_copper_chain_gearshift/single_powered"
+      "model": "esoterra_core:block/exposed_copper_chain_gearshift/upright/shaft_z_single_powered"
     }
   }
 }
