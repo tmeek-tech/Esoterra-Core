@@ -1,7 +1,7 @@
 {
   "parent": "create:block/encased_large_cogwheel/block",
   "textures": {
-    "1": "minecraft:block/stripped_spruce_log_top",
+    "1": "esoterra_core:block/steel_encased_inside",
     "4": "esoterra_core:block/steel_gearbox",
     "casing": "esoterra_core:block/steel_casing",
     "particle": "esoterra_core:block/steel_casing",

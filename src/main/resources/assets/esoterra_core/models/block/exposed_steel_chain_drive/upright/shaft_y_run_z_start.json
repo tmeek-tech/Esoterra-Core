@@ -1,0 +1,15 @@
+{
+  "parent": "esoterra_core:block/upright/chain_drive/shaft_y_run_z_start",
+  "textures": {
+    "gearbox": "esoterra_core:block/exposed_steel_gearbox",
+    "end_right": "esoterra_core:block/exposed_steel_chain_drive_end",
+    "end_left": "esoterra_core:block/exposed_steel_chain_drive_end_left",
+    "end_up": "esoterra_core:block/exposed_steel_chain_drive_end_up",
+    "end_down": "esoterra_core:block/exposed_steel_chain_drive_end_down",
+    "middle": "esoterra_core:block/exposed_steel_chain_drive_middle",
+    "middle_turned": "esoterra_core:block/exposed_steel_chain_drive_middle_turned",
+    "run": "esoterra_core:block/exposed_steel_chain_drive",
+    "run_turned": "esoterra_core:block/exposed_steel_chain_drive_turned",
+    "particle": "esoterra_core:block/exposed_steel_casing"
+  }
+}

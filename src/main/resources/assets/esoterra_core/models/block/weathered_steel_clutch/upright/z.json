@@ -1,0 +1,10 @@
+{
+  "parent": "esoterra_core:block/upright/gearshift/z",
+  "textures": {
+    "face": "esoterra_core:block/weathered_steel_clutch_off",
+    "face_turned": "esoterra_core:block/weathered_steel_clutch_off_turned",
+    "gearbox": "esoterra_core:block/weathered_steel_gearbox",
+    "frame": "esoterra_core:block/weathered_steel_frame",
+    "particle": "esoterra_core:block/weathered_steel_clutch_off"
+  }
+}

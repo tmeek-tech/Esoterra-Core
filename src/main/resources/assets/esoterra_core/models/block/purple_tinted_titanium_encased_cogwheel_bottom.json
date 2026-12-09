@@ -1,7 +1,7 @@
 {
   "parent": "create:block/encased_cogwheel/block_bottom",
   "textures": {
-    "1": "minecraft:block/stripped_spruce_log_top",
+    "1": "esoterra_core:block/purple_tinted_titanium_encased_inside",
     "4": "esoterra_core:block/purple_tinted_titanium_gearbox",
     "casing": "esoterra_core:block/purple_tinted_titanium_casing",
     "particle": "esoterra_core:block/purple_tinted_titanium_casing",

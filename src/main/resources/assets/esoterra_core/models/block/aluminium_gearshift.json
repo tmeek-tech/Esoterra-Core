@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/gearshift/block",
-  "textures": {
-    "0": "esoterra_core:block/aluminium_gearshift_off",
-    "1": "esoterra_core:block/aluminium_gearbox",
-    "2": "esoterra_core:block/aluminium_frame",
-    "particle": "esoterra_core:block/aluminium_gearshift_off"
-  }
-}

@@ -18,9 +18,10 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 import hand_drawn  # noqa: E402
 import art_kinetic  # noqa: E402,F401  (registers its textures)
+import art_metals  # noqa: E402,F401
 import art_workshop  # noqa: E402,F401
 
-ART = [art_workshop, art_kinetic]
+ART = [art_workshop, art_kinetic, art_metals]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXTURES = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'esoterra_core', 'textures')
 BACK = (46, 48, 52)
