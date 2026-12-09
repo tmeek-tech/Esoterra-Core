@@ -82,6 +82,9 @@ public class ModPonderPlugin implements PonderPlugin {
 			.addStoryBoard("beehive_oven/intro", OvenScenes::intro, HEAT)
 			.addStoryBoard("beehive_oven/coking", OvenScenes::coking, HEAT)
 			.addStoryBoard("beehive_oven/basin", OvenScenes::basin, HEAT);
+		// its Fire Bricks (0.113.0) show what they build
+		entries.forComponents(ModOven.FIRE_BRICKS, ModOven.FIRE_BRICK)
+			.addStoryBoard("beehive_oven/intro", OvenScenes::intro, HEAT);
 		entries.forComponents(ModItems.COAL_COKE)
 			.addStoryBoard("beehive_oven/coking", OvenScenes::coking, HEAT)
 			.addStoryBoard("kiln/boiler", BoilerScenes::kilnBoiler, HEAT)

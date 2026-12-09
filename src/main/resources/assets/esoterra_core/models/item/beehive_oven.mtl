@@ -3,5 +3,7 @@ newmtl footing
 map_Kd #footing
 newmtl wall
 map_Kd #wall
+newmtl upper_wall
+map_Kd #upper_wall
 newmtl cone
 map_Kd #cone

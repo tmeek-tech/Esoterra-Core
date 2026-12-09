@@ -43,6 +43,10 @@ JEI.").
 Hot, so the Searing milestone is the Beehive Oven (its key kept), opened by Coal Coke or the Bellows, either of which
 gets an oven Searing; the quests about coke, the Bellows, the crucible, steam and blister steel follow it.
 
+0.113.0 (Taran's card, 2026-12-09: the oven built of "Fire bricks, a new block"): Fire Bricks sit between the fuel and
+the oven, opened by Coal Coke or the Bellows (a fire that burns Searing wants an oven to burn in) and opening the Beehive
+Oven, which is built of them; the Hearth's quests from the oven on move a column right to make room.
+
 0.102.0 (Taran, 2026-12-05: "Can you put all the quests about the new Create mechanics into other chapters where they
 fit naturally? Also go ahead and tweak the mechanics if it fits the modpack's progression better."): the Turning, Heat
 and Cooling chapter is gone, each of its quests sitting where a player first meets what it's about. The Hearth takes
@@ -199,7 +203,7 @@ c.q('light', 3, 1, 'Light It', 'Fuel waits for a flame', [
 c.q('charcoal', 3, 0, 'Warm: Charcoal', 'One scale for every fire', [
 	"Every fire sits on one scale: {Warm}, {Hot}, {Searing}, {Blazing}. Each recipe has a minimum, and every level "
 	"above it halves the time.",
-	"Wood burns {Warm}, as does a campfire or magma block under the Furnace: enough to char logs and fire clay into "
+	"Wood burns {Warm}, as does a campfire or magma block under the Furnace: enough to char logs and bake clay into "
 	"bricks and terracotta. A Furnace on a campfire stays {Warm} forever, for free.",
 ], [item('minecraft:charcoal')], deps=['furnace'])
 c.q('hot', 4, 0, 'Hot: Glass and Roasting', 'Charcoal and coal burn Hot', [
@@ -247,10 +251,20 @@ c.q('bellows', 5, -1, 'The Bellows', 'One level hotter', [
 	"@Ponder: the Bellows.",
 ], [item('esoterra_core:bellows')], deps=['hot'])
 # since 0.112.0 a Furnace's own fire stops at Hot: Searing is the Beehive Oven's, on coke or charcoal under a Bellows,
-# so either of those opens it (the key is kept, so Bloom Iron and the alloys still hang off it)
-c.q('searing', 6, 0, 'The Beehive Oven', 'Searing, the heat iron needs', [
-	"A Furnace's own fire stops at {Hot}. For {Searing}, lay thirty-two Bricks: a footing, then three rings round a "
-	"hollow middle, the lowest with a gap in front for its door. Burn Coal Coke in its firebox, or charcoal with a "
+# and since 0.113.0 the oven is built of Fire Bricks: coke or the Bellows opens Fire Bricks (a fire that burns Searing
+# wants something to burn in), and Fire Bricks the oven (the key is kept, so Bloom Iron and the alloys still hang off it)
+c.q('fire_bricks', 6, 0, 'Fire Bricks', 'Somewhere to burn it', [
+	"Coal Coke and a fanned fire both burn {Searing}, but a Furnace's own fire stops at {Hot}. Searing work needs a "
+	"Beehive Oven, and that's built of Fire Bricks.",
+	"Their clay lies a block thick under every coal seam. Miners call it seat earth, because the coal sits on it: it "
+	"was the swamp's soil 300 million years ago, and it still holds the roots of club-moss trees forty metres tall. "
+	"Growing, they drew out of it the minerals that make ordinary clay slump in a fire, which is why it fires into "
+	"brick that takes the heat.",
+	"Fire its balls {Hot}. Four bricks make a block.",
+], [item('esoterra_core:fire_bricks')], deps=['coke', 'bellows'], any_dep=True)
+c.q('searing', 7, 0, 'The Beehive Oven', 'Searing, the heat iron needs', [
+	"A Furnace's own fire stops at {Hot}. For {Searing}, lay thirty-two Fire Bricks: a footing, then three rings round "
+	"a hollow middle, the lowest with a gap in front for its door. Burn Coal Coke in its firebox, or charcoal with a "
 	"Bellows blowing into its footing.",
 	"Its brickwork takes about half a minute to warm each level, and holds the heat long after the fire's out. Sixteen "
 	"pieces fire at once, and coal charged into a {Hot} oven cokes on its own gas, as in the ovens that once lined "
@@ -259,19 +273,19 @@ c.q('searing', 6, 0, 'The Beehive Oven', 'Searing, the heat iron needs', [
 	"boils. A fed Blaze Burner or soul fire under a Furnace gives {Searing} too.",
 	"@Ponder: the Beehive Oven. Goggles show how hot its brickwork is and how long till the next level.",
 ], [look('esoterra_core:beehive_oven[heat=3]', 'Look at a Searing Beehive Oven', 'esoterra_core:beehive_oven')],
-	deps=['coke', 'bellows'], any_dep=True, icon='esoterra_core:beehive_oven', **MILESTONE)
-c.q('copper', 6, 1, 'Copper', 'The first metal machines want', [
+	deps=['fire_bricks'], icon='esoterra_core:beehive_oven', **MILESTONE)
+c.q('copper', 7, 1, 'Copper', 'The first metal machines want', [
 	"Copper melts at {Searing}. Native copper and malachite go into the crucible as they are, chalcopyrite once it's "
 	"roasted into matte.",
 	"It's what fast shafts, casings, pipes and Power Grid's wire are made of.",
 ], [item('minecraft:copper_ingot')], deps=['pour', 'searing'])
-c.q('bronze', 6, 2, 'Bronze', 'The first alloy, before iron', [
+c.q('bronze', 7, 2, 'Bronze', 'The first alloy, before iron', [
 	"Three copper to one tin, packed in clay as a bronze mix and fired {Hot}, come out as four bronze ingots, and the "
 	"crucible alloys them too. Tin is the precious part: Bronze Age traders carried it thousands of kilometres, and "
 	"wrecks off Israel over 3,000 years old held tin mined in Britain.",
 	"Bronze tools last three times as long as flint, and there's a sword. Gold quartz and diamonds still want iron.",
 ], [item('esoterra_core:bronze_pickaxe')], deps=['tin_lead', 'copper'], icon='esoterra_core:bronze_ingot')
-c.q('brass', 7, 1, 'Brass', 'Copper and zinc, melted together', [
+c.q('brass', 8, 1, 'Brass', 'Copper and zinc, melted together', [
 	"Melt copper and zinc in one crucible at {Searing} and pour brass, which is more than real smiths could do for "
 	"centuries: zinc boils at 907 °C, before copper even melts, so they soaked zinc vapour into hot copper instead, "
 	"which is how Rome made its brass coins.",
@@ -279,7 +293,7 @@ c.q('brass', 7, 1, 'Brass', 'Copper and zinc, melted together', [
 	"Mechanical Crafters, which come in nothing else.",
 ], [item('create:brass_ingot')], deps=['copper'])
 # Create's own tier (0.102.0, from Turning, Heat and Cooling): its iron or zinc both come out of a Searing fire
-c.q('alloy', 7, 0, 'Andesite Alloy', "Create's own tier, steady and slow", [
+c.q('alloy', 8, 0, 'Andesite Alloy', "Create's own tier, steady and slow", [
 	"Create's own shafts, cogs, gearboxes and machines are the andesite tier. They never weather and their shafts take "
 	"any load, but their supports top out at 128 RPM.",
 	"Slow, sturdy and maintenance-free: the workhorse for heavy machines all game. The iron or zinc it takes both want "
@@ -287,7 +301,7 @@ c.q('alloy', 7, 0, 'Andesite Alloy', "Create's own tier, steady and slow", [
 ], [item('create:andesite_alloy')], deps=['searing'])
 # the supports (0.102.0, from Turning, Heat and Cooling): they matter once something is turned from further off, the
 # Bellows from a water wheel or the first andesite machine, whichever comes first
-c.q('support', 6, -1, 'Shafts Need Holding', 'Every part turns in a support', [
+c.q('support', 7, -1, 'Shafts Need Holding', 'Every part turns in a support', [
 	"Carrying a turn to a Bellows or a machine takes shafts and cogs, and they don't float any more. Each needs a "
 	"support: a machine, gearbox, casing, or a bracket bolted to something solid. Engines and water wheels drive but "
 	"hold nothing.",
@@ -295,14 +309,14 @@ c.q('support', 6, -1, 'Shafts Need Holding', 'Every part turns in a support', [
 	"for andesite, copper and iron, six for steel and up.",
 	"@Ponder: any shaft, bracket or casing.",
 ], [check()], deps=['bellows', 'alloy'], any_dep=True, icon='create:shaft')
-c.q('limits', 7, -1, 'Stability and Strength', 'Speed breaks supports, load breaks shafts', [
+c.q('limits', 8, -1, 'Stability and Strength', 'Speed breaks supports, load breaks shafts', [
 	"Stability is how fast a material's supports can turn. Strength is how much load its shafts and cogs carry. A part "
 	"turns as fast as its supports allow, whatever it's made of.",
 	"Too fast and a support grinds, then drops. Too much load and a shaft wobbles, then snaps. Tooltips show both, and "
 	"goggles give the numbers.",
 	"@Ponder: any shaft or cog.",
 ], [check()], deps=['support'], icon='create:stressometer')
-c.q('wood', 8, -1, 'Wood Is the Fuse', 'The cheapest parts give way first', [
+c.q('wood', 9, -1, 'Wood Is the Fuse', 'The cheapest parts give way first', [
 	"Wooden parts come in every wood for next to nothing, and they're the weakest: supports stop at 64 RPM, and the "
 	"shafts carry less load than anything else.",
 	"So put a wooden shaft between an engine and a risky machine. When the machine gets greedy, the wood snaps first. "
@@ -311,12 +325,12 @@ c.q('wood', 8, -1, 'Wood Is the Fuse', 'The cheapest parts give way first', [
 ], [look_tag('#esoterra_core:wooden_shafts', 'Look at a wooden shaft', 'esoterra_core:oak_shaft')], deps=['limits'],
 	optional=True)
 # copper's parts and weathering (0.102.0, from Turning, Heat and Cooling), under the copper they're made of
-c.q('copper_parts', 7, 2, 'Copper Parts', 'Full speed, light duty', [
+c.q('copper_parts', 8, 2, 'Copper Parts', 'Full speed, light duty', [
 	"Copper supports spin to 256 RPM, twice andesite, but copper shafts and cogs only carry light loads. It's your "
 	"early road to full speed.",
 	"Copper gearboxes, clutches, gearshifts and chain drives are built on Create's copper casing.",
 ], [item('esoterra_core:copper_shaft')], deps=['copper'])
-c.q('weathering', 8, 2, 'Weathering', 'Fast, and never quite all the way', [
+c.q('weathering', 9, 2, 'Weathering', 'Fast, and never quite all the way', [
 	"Copper weathers within a day, anywhere, which took the Statue of Liberty about twenty years. In 1906 Congress "
 	"voted money to paint it, until the public protested and engineers found the green was protecting the copper. Iron "
 	"only rusts while wet, so indoor machines stay clean. Each block stops at a stage of its own, and every stage adds "

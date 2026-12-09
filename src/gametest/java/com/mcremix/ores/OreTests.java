@@ -22,6 +22,7 @@ import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModDyes;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModOres;
+import com.mcremix.registry.ModOven;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -226,8 +227,8 @@ public class OreTests {
 									&& Math.abs(z + 0.5 - body.cz) <= formation.reach,
 									where + " is further from its centre than a chunk looks");
 								h.assertTrue(what == Body.MAIN || (what == Body.ACCESSORY && s.accessory != null)
-									|| (what == Body.HALO && s.halo != null) || (what == Body.ROCK && s.matrix != null),
-									where + " is " + what);
+									|| (what == Body.HALO && s.halo != null) || (what == Body.ROCK && s.matrix != null)
+									|| (what == Body.UNDERCLAY && s.underclay), where + " is " + what);
 								if (s.cap != null && !byDepth) {
 									h.assertTrue(body.at(x, y, z, v, 2) == Body.NONE,
 										where + " should be leached bare just under the ground");
@@ -346,7 +347,8 @@ public class OreTests {
 						columns[half]++;
 						boolean any = false, last = false;
 						for (int v = body.minV; v <= body.maxV; v++) {
-							boolean here = body.at(x, v, z, v, Body.NO_DEPTH) != Body.NONE;
+							// the coal itself: the fire clay under it is another block (fireClayLiesUnderEveryCoalSeam)
+							boolean here = body.at(x, v, z, v, Body.NO_DEPTH) == Body.MAIN;
 							h.assertFalse(here && last, formation + " at " + x + ", " + v + ", " + z
 								+ " should be a block thick out past its edge");
 							any |= here;
@@ -362,6 +364,72 @@ public class OreTests {
 			}
 			h.assertTrue(bodies == 2, formation + " should have bodies in some of 40 cells");
 		}
+		h.succeed();
+	}
+
+	/**
+	 * Fire clay lies a block thick under every coal seam (0.113.0, Taran's card: Fire Bricks, a new block), all along it
+	 * and under its patches past its edge, as underclay lies under real coal: the block under each seam's lowest coal is
+	 * fire clay, every block of fire clay has coal on it, no other formation lies on any, and it is laid only in the rock
+	 * its coal lies in, never in a cave's air or water or in dirt.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
+	public static void fireClayLiesUnderEveryCoalSeam(GameTestHelper h) {
+		long seed = 0x5EED0F0AEL;
+		Body.Climate anywhere = (x, z) -> true;
+		for (Formation formation : Formation.values())
+			h.assertTrue(formation.spec.underclay == (formation == Formation.COAL || formation == Formation.COAL_DEEP),
+				formation + (formation.spec.underclay ? " should not" : " should") + " lie on fire clay");
+		for (Formation formation : List.of(Formation.COAL, Formation.COAL_DEEP)) {
+			int bodies = 0;
+			for (int i = 0; i < 40 && bodies < 2; i++) {
+				Body body = Body.plan(formation, seed, i, 0, 3, anywhere);
+				if (body == null)
+					continue;
+				bodies++;
+				int clay = 0, seams = 0, frayed = 0;
+				double edge = Math.sqrt(1 + formation.spec.rough);
+				for (int x = body.minX; x <= body.maxX; x += 2)
+					for (int z = body.minZ; z <= body.maxZ; z += 2) {
+						double dx = x + 0.5 - body.cx, dz = z + 0.5 - body.cz;
+						double u = (dx * body.cos + dz * body.sin) / body.a, w = (-dx * body.sin + dz * body.cos) / body.c;
+						boolean out = Math.sqrt(u * u + w * w) > edge;
+						int below = Body.NONE;
+						for (int v = body.minV - 2; v <= body.maxV + 2; v++) {
+							int what = body.at(x, v, z, v, Body.NO_DEPTH);
+							String where = formation + " at " + x + ", " + v + ", " + z;
+							if (what == Body.UNDERCLAY) {
+								clay++;
+								h.assertTrue(v >= body.minV, where + " is fire clay under the body's bounds");
+								h.assertTrue(body.at(x, v + 1, z, v + 1, Body.NO_DEPTH) == Body.MAIN,
+									where + " is fire clay with no coal on it");
+							}
+							if (what == Body.MAIN && below != Body.MAIN) {
+								seams++;
+								if (out)
+									frayed++;
+								h.assertTrue(below == Body.UNDERCLAY,
+									where + " is the lowest coal of a seam with " + below + " under it, not fire clay");
+							}
+							below = what;
+						}
+					}
+				h.assertTrue(seams > 0 && clay == seams, formation + " should have a block of fire clay under each column "
+					+ "of each of its seams: " + clay + " under " + seams);
+				h.assertTrue(frayed > 0, formation + " should lie on fire clay out in its fray too");
+			}
+			h.assertTrue(bodies == 2, formation + " should have bodies in some of 40 cells");
+		}
+		Body coal = null;
+		for (int i = 0; coal == null; i++)
+			coal = Body.plan(Formation.COAL, seed, i, 0, 3, anywhere);
+		BlockState fireClay = ModOven.FIRE_CLAY.getDefaultState();
+		for (Block rock : List.of(Blocks.STONE, Blocks.SANDSTONE, Blocks.TERRACOTTA))
+			h.assertTrue(coal.place(Body.UNDERCLAY, rock.defaultBlockState()) == fireClay,
+				"a coal seam in " + rock + " should lie on fire clay");
+		for (Block open : List.of(Blocks.AIR, Blocks.CAVE_AIR, Blocks.WATER, Blocks.DIRT, Blocks.GRANITE))
+			h.assertTrue(coal.place(Body.UNDERCLAY, open.defaultBlockState()) == null,
+				"fire clay should not be laid in " + open + ", where coal does not lie");
 		h.succeed();
 	}
 
@@ -673,6 +741,8 @@ public class OreTests {
 			if (ore != null)
 				stoneOres.add(ore);
 		}
+		// and the fire clay a coal seam lies on, should one cross the chunk (0.113.0)
+		stoneOres.add(ModOven.FIRE_CLAY.getDefaultState());
 		BlockState magnetite = Rocks.ore(Mineral.MAGNETITE, Host.STONE);
 		int found = 0;
 		for (int x = x0; x < x0 + 16; x++)
@@ -734,6 +804,7 @@ public class OreTests {
 			if (ore != null)
 				stoneOres.add(ore);
 		}
+		stoneOres.add(ModOven.FIRE_CLAY.getDefaultState());
 		int rock = 0, gems = 0, geode = 0;
 		for (int x = x0; x < x0 + 16; x++)
 			for (int z = z0; z < z0 + 16; z++)

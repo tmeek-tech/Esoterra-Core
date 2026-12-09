@@ -1,13 +1,14 @@
 """
 The beehive oven (0.112.0, Taran: "Can you add a beehive oven for smelting anything above hot?" and "Can you also make
-it a multiblock?"): thirty-two of vanilla's Bricks laid round a hollow chamber form one oven three blocks across and
-four tall (com.mcremix.oven.BeehiveOven). gen_assets.py calls run() after gen_blast_furnace, passing itself; this file
-owns the oven's textures, models, blockstate, item model and Ponder schematic, and adds to the lang and tag files
-written before it.
+it a multiblock?"): thirty-two Fire Bricks laid round a hollow chamber form one oven three blocks across and four tall
+(com.mcremix.oven.BeehiveOven). gen_assets.py calls run() after gen_blast_furnace, passing itself; this file owns the
+oven's textures, models, blockstate, item model and Ponder schematic, and adds to the lang and tag files written before
+it. Since 0.113.0 (Taran's card: "Fire bricks, a new block") it also owns what the oven is built of: Fire Clay, its
+balls, the Fire Brick and Fire Bricks with their stairs, slab and wall (fire_bricks()), drawn in art_workshop.py.
 
 Its shape, from Claude's recommended picks while Taran's cards wait: an eight-sided brick body on a footing course, its
-walls straight up to the chamber's roof and then narrowing in a cone to a square chimney collar, as a beehive kiln is
-built but with no dome (Taran, 2026-12-09: no domes, spheres or large flat-textured surfaces); a low firebox in the
+walls straight up three blocks and then narrowing in a cone, the top block's alone (Taran, 2026-12-09: "make the slanted
+roof one block high instead of two"), to a square chimney collar, as a beehive kiln is built but with no dome (Taran, 2026-12-09: no domes, spheres or large flat-textured surfaces); a low firebox in the
 front of its footing under an iron lintel, an arched door into the chamber above it, and the chimney mouth in its top.
 Everything is drawn here facing north (the door to the north) in pixels from the oven's lowest north-west corner, 48
 across and 64 tall, to the same numbers as BeehiveOven.java.
@@ -20,12 +21,14 @@ through, is left out of the smooth body for the way the oven faces, and drawn as
 with the oven. The door's tunnel, the chamber's lining, the firebox and the chimney's flue are boxes too, their brick
 glowing as hot as the chamber is (HEAT, 0 to 4; full bright from Hot).
 
-Every texture is vanilla's Bricks, as the blocks it is built of (Taran of the blast furnace, 0.70.0: "look more like the
-blocks it's made of"): its own hand-drawn grid of letters, laid course for course up the flats, the front and the
-cone, and recoloured letter for letter for the lining by heat (hand_drawn.py rule 8), so no pixel is placed at random.
+Every texture is the Fire Bricks it is built of (Taran of the blast furnace, 0.70.0: "look more like the blocks it's made
+of"; vanilla's Bricks until 0.112.0): the block's own hand-drawn grid of letters (art_workshop.FIRE_BRICK), laid course
+for course up the flats, the front and the cone, and recoloured letter for letter for the lining by heat (hand_drawn.py
+rule 8), so no pixel is placed at random.
 """
 import math
 
+import art_workshop as W
 import gen_arc_furnace as A
 import gen_blast_furnace as BF
 import gen_obj as O
@@ -38,8 +41,11 @@ G = None  # gen_assets, set by run()
 
 # BeehiveOven.java's, in pixels across the oven as drawn facing north
 FOOTING, FOOTING_TOP = 24, 4
-WALL, WALL_TOP = 22, 36
-CONE_TOP_R, CONE_TOP = 7, 57
+WALL, WALL_TOP = 22, 48
+# the front flat's drawing and the lower walls' stop here; the upper walls go on to the top of the third block, so the
+# cone is the top block's alone (Taran, 2026-12-09: "make the slanted roof one block high instead of two")
+FRONT_TOP = 36
+CONE_TOP_R, CONE_TOP = 7, 58
 COLLAR_OUT, COLLAR_IN, TOP = 7, 4, 64
 DOOR_LEFT, DOOR_RIGHT, DOOR_SPRING, DOOR_TOP = 19, 29, 26, 30
 FIREBOX_LEFT, FIREBOX_RIGHT, FIREBOX_BOTTOM, FIREBOX_TOP, FIREBOX_DEPTH = 20, 28, 4, 10, 10
@@ -69,51 +75,39 @@ NORTH_WEST = {'north': 0, 'east': 6, 'south': 8, 'west': 2}
 
 # ------------------------------------------------------------------------------------------------ brick
 
-# vanilla's Bricks as it draws them (python3 tools/hand_drawn.py vanilla block/bricks): rows from the top, a course
-# three rows of brick on a row of mortar, every brick eight long, the courses half a brick apart
-BRICKS = [
-    'ffdegggfffdhgfff',
-    'ddchbcddddchbddd',
-    'baaiaaccbaahacbb',
-    'eehiheeeehhiheee',
-    'ggffdfdhgfffdfde',
-    'bddddcbhbcccccbh',
-    'bcdbbbaiaabccbah',
-    'heeeehhihheeeehi',
-    'ffdhgggfdfdhggff',
-    'ddchcdddddbhcddd',
-    'bbahbbccbbaibccc',
-    'ehhiheeeeehiheee',
-    'dfffdfdegfffdfdh',
-    'bdddddchcdddddbh',
-    'abbbbbaiabbbbbai',
-    'heeeeehihheeehii',
-]
-BRICK = {'a': '#733F31', 'b': '#7C4536', 'c': '#8F503F', 'd': '#9B5643', 'e': '#8B6E67', 'f': '#B1624D',
-         'g': '#C66851', 'h': '#A2867D', 'i': '#A9948D'}
+# the Fire Bricks it is built of, as the block draws them (art_workshop.FIRE_BRICK): rows from the top, a course three
+# rows of brick on a joint, every brick eight long, the courses half a brick apart; in the colour on Taran's card
+BRICKS = W.FIRE_BRICK
+BRICK = W.FIRE_BRICK_COLOURS[W.FIRE_BRICK_COLOUR]
 # the iron lintel over the firebox's mouth, vanilla's iron bars' greys: its lit top edge, its face and its shadowed foot
 IRON = {'L': '#8C8C8C', 'M': '#6B6B6B', 'N': '#555555'}
 
+
+def luma(c):
+    r, g, b, _ = H.colour(c)
+    return .299 * r + .587 * g + .114 * b
+
+
+def heat_palette(body):
+    """The bricks' letters as the lining shows them at one heat: each letter as light against `body` as it is against
+    the bricks' own body (m) by day, so the courses, joints and specks still show through soot or glow."""
+    r, g, b, _ = H.colour(body)
+    out = {}
+    for letter, c in BRICK.items():
+        k = luma(c) / luma(BRICK['m'])
+        out[letter] = '#%02X%02X%02X' % tuple(min(255, round(v * k)) for v in (r, g, b))
+    return out
+
+
 # the chamber's lining, the same bricks inside the oven, by how hot it is (HEAT): sooted cold, then glowing dull red,
 # orange, yellow and nearly white; each the same letters in another palette (hand_drawn.py rule 8)
-LINING = [
-    {'a': '#2F2523', 'b': '#352A27', 'c': '#3D302C', 'd': '#443531', 'e': '#3A3532', 'f': '#4E3B34', 'g': '#58423A',
-     'h': '#46403C', 'i': '#4E4843'},
-    {'a': '#5A2519', 'b': '#64291C', 'c': '#71301F', 'd': '#7B3522', 'e': '#6A392E', 'f': '#8A3E27', 'g': '#97442B',
-     'h': '#7A4739', 'i': '#835143'},
-    {'a': '#8C2C12', 'b': '#9A3214', 'c': '#AC3C17', 'd': '#B9451A', 'e': '#A84C2E', 'f': '#CC541F', 'g': '#DB6225',
-     'h': '#BF603C', 'i': '#C96C46'},
-    {'a': '#C45C14', 'b': '#D06A18', 'c': '#DD791E', 'd': '#E68724', 'e': '#DC9149', 'f': '#F09A2D', 'g': '#F7AC3A',
-     'h': '#EBA75C', 'i': '#F1B46A'},
-    {'a': '#E6AE52', 'b': '#ECBB61', 'c': '#F1C771', 'd': '#F5D383', 'e': '#F0D49A', 'f': '#F9DF97', 'g': '#FCEAAF',
-     'h': '#F6E2B2', 'i': '#FAEBC4'},
-]
+LINING = [heat_palette(body) for body in ('#443531', '#7B3522', '#B9451A', '#E68724', '#F5D383')]
 HEATS = range(5)
 GLOWS_FROM = 2  # Hot and hotter draw full bright
 
 
 def brick(x, y):
-    """The letter of vanilla's bricks at a pixel x across and y up from the oven's foot (y in whole pixels)."""
+    """The letter of the fire bricks at a pixel x across and y up from the oven's foot (y in whole pixels)."""
     return BRICKS[15 - int(y) % 16][int(x) % 16]
 
 
@@ -126,6 +120,9 @@ def brick_at(x, y, pal=None):
 
 def tex(name):
     return f'esoterra_core:block/beehive_oven/{name}'
+
+
+FIRE_BRICKS = 'esoterra_core:block/fire_bricks'
 
 
 def facet_column(t):
@@ -143,12 +140,12 @@ def footing_texture():
             return brick_at(facet_column(x), along)
         if i == 1:  # the side, its rows by height
             return brick_at(facet_column(x), along)
-        return H.colour(BRICK['g' if j == 0 else 'f'])  # the ledge's top: the bricks' lit upper faces
+        return H.colour(BRICK['m' if j == 0 else 'd'])  # the ledge's top: the bricks' upper faces, lit as a top
     return BF.facet(shape, (32, 32), paint)
 
 
 def wall_rows(x, y):
-    """A pixel of the walls at a FACET column x and height y: vanilla's bricks, course for course."""
+    """A pixel of the walls at a FACET column x and height y: the fire bricks, course for course."""
     return brick_at(facet_column(x), y)
 
 
@@ -157,6 +154,14 @@ def wall_texture():
 
     def paint(i, j, along, inset, x):
         return wall_rows(x, FOOTING_TOP + shape.slant[i] + along)
+    return BF.facet(shape, (32, 32), paint)
+
+
+def upper_wall_texture():
+    shape = upper_wall_shape()
+
+    def paint(i, j, along, inset, x):
+        return wall_rows(x, FRONT_TOP + shape.slant[i] + along)
     return BF.facet(shape, (32, 32), paint)
 
 
@@ -186,14 +191,14 @@ def front_texture():
         if FIREBOX_LEFT - 1 <= x < FIREBOX_RIGHT + 1 and y == FIREBOX_TOP + 1:
             return H.colour(IRON['L'])
         if in_door(x, y) or FIREBOX_LEFT <= x < FIREBOX_RIGHT and FIREBOX_BOTTOM <= y < FIREBOX_TOP:
-            return H.colour(BRICK['a'])  # the openings: never drawn, cut out of the flat
+            return H.colour(BRICK['o'])  # the openings: never drawn, cut out of the flat
         # the arch: the two rows round the opening above its spring, headers with a joint every third pixel round
         if y >= DOOR_SPRING:
             ring = ring_depth(x, y)
             if ring == 1:
-                return H.colour(BRICK['h'] if (x + y) % 3 == 0 else BRICK['g'])
+                return H.colour(BRICK['j'] if (x + y) % 3 == 0 else BRICK['h'])
             if ring == 2:
-                return H.colour(BRICK['e'] if (x + y) % 3 == 0 else BRICK['d'])
+                return H.colour(BRICK['j'] if (x + y) % 3 == 0 else BRICK['m'])
         return brick_at(x, y)
     return A.painted(32, 32, lambda c, r: at(c, r))
 
@@ -244,6 +249,7 @@ def coals_texture():
 def register_textures():
     H.texture('block/beehive_oven/footing', footing_texture, wrap=False)
     H.texture('block/beehive_oven/wall', wall_texture, wrap=False)
+    H.texture('block/beehive_oven/upper_wall', upper_wall_texture, wrap=False)
     H.texture('block/beehive_oven/cone', cone_texture, wrap=False)
     H.texture('block/beehive_oven/front', front_texture, wrap=False)
     for heat in HEATS:
@@ -262,25 +268,28 @@ def textures():
 
 # ------------------------------------------------------------------------------------------------ smooth shapes
 
-R48 = WALL + (CONE_TOP_R - WALL) * (48 - WALL_TOP) / (CONE_TOP - WALL_TOP)
-
-
 def footing_shape(flats):
     """Its underside, the footing course's side and the ledge it leaves round the foot of the walls."""
     return O.Revolved([(0, 0), (0, FOOTING), (FOOTING_TOP, FOOTING), (FOOTING_TOP, WALL)], 8, flats=flats)
 
 
 def wall_shape(flats):
-    """The walls, straight up from the footing to the cone, with a pair at each block's height to cut them by."""
-    return O.Revolved([(FOOTING_TOP, WALL), (16, WALL), (32, WALL), (WALL_TOP, WALL)], 8, flats=flats)
+    """The lower walls, straight up from the footing to the front flat's top, a pair at each block's height to cut by."""
+    return O.Revolved([(FOOTING_TOP, WALL), (16, WALL), (32, WALL), (FRONT_TOP, WALL)], 8, flats=flats)
+
+
+def upper_wall_shape():
+    """The upper walls, the front flat among them (nothing opens there), on up to the top of the third block."""
+    return O.Revolved([(FRONT_TOP, WALL), (WALL_TOP, WALL)], 8)
 
 
 def cone_shape():
-    """The cone, from the walls up to the collar, a pair where it crosses into the top course."""
-    return O.Revolved([(WALL_TOP, WALL), (48, R48), (CONE_TOP, CONE_TOP_R)], 8)
+    """The cone, the top block's alone, from the walls in to the collar."""
+    return O.Revolved([(WALL_TOP, WALL), (CONE_TOP, CONE_TOP_R)], 8)
 
 
-SHAPE_TEXTURES = {'footing': tex('footing'), 'wall': tex('wall'), 'cone': tex('cone'), 'particle': 'minecraft:block/bricks'}
+SHAPE_TEXTURES = {'footing': tex('footing'), 'wall': tex('wall'), 'upper_wall': tex('upper_wall'), 'cone': tex('cone'),
+                  'particle': FIRE_BRICKS}
 
 
 def body_shapes(course, facing):
@@ -292,9 +301,11 @@ def body_shapes(course, facing):
     if course == 0:
         out.append((footing_shape(None), at, 'footing', (32, 32), None))
     if course <= 2:
-        out.append((wall_shape(flats), at, 'wall', (32, 32), None, (max(lo, FOOTING_TOP), min(hi, WALL_TOP))))
-    if course >= 2:
-        out.append((cone_shape(), at, 'cone', (32, 32), None, (max(lo, WALL_TOP), min(hi, CONE_TOP))))
+        out.append((wall_shape(flats), at, 'wall', (32, 32), None, (max(lo, FOOTING_TOP), min(hi, FRONT_TOP))))
+    if course == 2:
+        out.append((upper_wall_shape(), at, 'upper_wall', (32, 32), None, (FRONT_TOP, WALL_TOP)))
+    if course == 3:
+        out.append((cone_shape(), at, 'cone', (32, 32), None, (WALL_TOP, CONE_TOP)))
     return out
 
 
@@ -342,7 +353,7 @@ def front():
              (FIREBOX_TOP, 16, [(x0, x1)])]
     for y0, y1, l, r in DOOR_ROWS:
         bands.append((y0, y1, [(x0, l), (r, x1)]))
-    bands.append((DOOR_TOP, WALL_TOP, [(x0, x1)]))
+    bands.append((DOOR_TOP, FRONT_TOP, [(x0, x1)]))
     out = []
     for y0, y1, spans in bands:
         for a, b in spans:
@@ -394,7 +405,7 @@ def chamber_lining(heat, upper):
 
 
 def crown(heat):
-    """The chimney collar round its mouth, of plain Bricks, and the flue down through it into the chamber."""
+    """The chimney collar round its mouth, of plain Fire Bricks, and the flue down through it into the chamber."""
     lining = '#lining'
     light = heat >= GLOWS_FROM
     o0, o1, i0, i1 = 24 - COLLAR_OUT, 24 + COLLAR_OUT, 24 - COLLAR_IN, 24 + COLLAR_IN
@@ -430,7 +441,7 @@ def fire():
 
 
 BASE = {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'ambientocclusion': False}
-BOX_TEXTURES = {'particle': 'minecraft:block/bricks', 'bricks': 'minecraft:block/bricks', 'front': tex('front'),
+BOX_TEXTURES = {'particle': FIRE_BRICKS, 'bricks': FIRE_BRICKS, 'front': tex('front'),
                 'grate': tex('grate'), 'coals': tex('coals')}
 
 
@@ -462,9 +473,8 @@ def models():
         model(f'crown_{heat}', crown(heat), textures_for(heat), CROWN)
         model(f'firebox_{heat}', firebox(heat), textures_for(heat), FIREBOX)
     model('fire', fire(), BOX_TEXTURES, FIREBOX)
-    # a part that draws nothing still crumbles as brick does
-    G.write_json(G.asset('models', 'block', 'beehive_oven', 'part.json'),
-                 {'textures': {'particle': 'minecraft:block/bricks'}})
+    # a part that draws nothing still crumbles as fire brick does
+    G.write_json(G.asset('models', 'block', 'beehive_oven', 'part.json'), {'textures': {'particle': FIRE_BRICKS}})
     # the oven as an item, for JEI, Ponder and the quests: the whole oven shrunk to a block, its door to the front
     boxes = front() + door_tunnel(0) + chamber_lining(0, False) + chamber_lining(0, True) + crown(0) + firebox(0)
     shapes = body_shapes(0, 'north') + body_shapes(1, 'north') + body_shapes(2, 'north') + body_shapes(3, None)
@@ -527,8 +537,8 @@ def lang():
             'Searing brickwork would heat it: burn Coal Coke, or charcoal under a Bellows, and give it time'),
         # what its icon (a blueprint's, gen_assembly) says, as Create's tooltips go
         'block.esoterra_core.beehive_oven.tooltip.summary': (
-            'Thirty-two _Bricks_, three across and four tall round a hollow middle, a gap left in the front of the '
-            'second course for its door. Its brickwork soaks up its fire\'s heat _slowly_ and holds it long after: '
+            'Thirty-two _Fire Bricks_, three across and four tall round a hollow middle, a gap left in the front of '
+            'the second course for its door. Its brickwork soaks up its fire\'s heat _slowly_ and holds it long after: '
             'the furnace for _Searing_ work, _sixteen pieces_ at a time.'),
         'block.esoterra_core.beehive_oven.tooltip.condition1': 'Heat',
         'block.esoterra_core.beehive_oven.tooltip.behaviour1': (
@@ -550,8 +560,109 @@ def lang():
         'esoterra_core.jei.oven_heat': '%s in a Beehive Oven',
         'esoterra_core.jei.fuel.lit_oven': (
             'Brings a lit oven\'s brickwork up to this heat, about a level every half minute'),
+        **fire_bricks_lang(),
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))
+
+
+# ------------------------------------------------------------------------------------------------ fire bricks
+
+def fire_bricks():
+    """
+    What the oven is built of (0.113.0, Taran's card: "Fire bricks, a new block"): Fire Clay, a bed of it under every coal
+    seam (com.mcremix.ores.Body), which breaks into four balls as vanilla's clay does (itself to Silk Touch); a ball fired
+    Hot is a Fire Brick, four of them a block of Fire Bricks, cut or crafted into stairs, slabs and walls as vanilla's
+    bricks are. Its textures are drawn in art_workshop.py and written with the rest of the hand-drawn ones.
+    """
+    import gen_decor as D
+    model = lambda name, obj: G.write_json(G.asset('models', 'block', name + '.json'), obj)
+    tex = 'esoterra_core:block/fire_bricks'
+    faces = {'bottom': tex, 'top': tex, 'side': tex}
+    model('fire_clay', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'esoterra_core:block/fire_clay'}})
+    model('fire_bricks', {'parent': 'minecraft:block/cube_all', 'textures': {'all': tex}})
+    for name, parent in (('fire_brick_stairs', 'stairs'), ('fire_brick_stairs_inner', 'inner_stairs'),
+                         ('fire_brick_stairs_outer', 'outer_stairs'), ('fire_brick_slab', 'slab'),
+                         ('fire_brick_slab_top', 'slab_top')):
+        model(name, {'parent': f'minecraft:block/{parent}', 'textures': faces})
+    for suffix, parent in (('_post', 'template_wall_post'), ('_side', 'template_wall_side'),
+                           ('_side_tall', 'template_wall_side_tall'), ('_inventory', 'wall_inventory')):
+        model('fire_brick_wall' + suffix, {'parent': f'minecraft:block/{parent}', 'textures': {'wall': tex}})
+    for name in ('fire_clay_ball', 'fire_brick'):
+        G.write_json(G.asset('models', 'item', name + '.json'),
+                     {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
+    for name, block in (('fire_clay', 'fire_clay'), ('fire_bricks', 'fire_bricks'),
+                        ('fire_brick_stairs', 'fire_brick_stairs'), ('fire_brick_slab', 'fire_brick_slab'),
+                        ('fire_brick_wall', 'fire_brick_wall_inventory')):
+        G.write_json(G.asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{block}'})
+
+    for name in ('fire_clay', 'fire_bricks'):
+        G.write_json(G.asset('blockstates', name + '.json'), {'variants': {'': {'model': f'esoterra_core:block/{name}'}}})
+    G.write_json(G.asset('blockstates', 'fire_brick_stairs.json'), G.stairs_states('esoterra_core:block/fire_brick_stairs'))
+    G.write_json(G.asset('blockstates', 'fire_brick_slab.json'), {'variants': {
+        'type=bottom': {'model': 'esoterra_core:block/fire_brick_slab'},
+        'type=top': {'model': 'esoterra_core:block/fire_brick_slab_top'},
+        'type=double': {'model': 'esoterra_core:block/fire_bricks'}}})
+    G.write_json(G.asset('blockstates', 'fire_brick_wall.json'), G.wall_states('esoterra_core:block/fire_brick_wall'))
+
+    loot = lambda name, obj: G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), obj)
+    for name in ('fire_bricks', 'fire_brick_stairs', 'fire_brick_wall'):
+        loot(name, G.loot_self(name))
+    # a double slab drops both halves
+    loot('fire_brick_slab', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
+        'type': 'minecraft:item', 'name': 'esoterra_core:fire_brick_slab',
+        'functions': [{'function': 'minecraft:set_count', 'count': 2, 'add': False,
+                       'conditions': [{'condition': 'minecraft:block_state_property',
+                                       'block': 'esoterra_core:fire_brick_slab', 'properties': {'type': 'double'}}]},
+                      {'function': 'minecraft:explosion_decay'}]}]}]})
+    # four balls, as vanilla's clay; itself to Silk Touch
+    silk = {'condition': 'minecraft:match_tool',
+            'predicate': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}
+    loot('fire_clay', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
+        'type': 'minecraft:alternatives', 'children': [
+            {'type': 'minecraft:item', 'name': 'esoterra_core:fire_clay', 'conditions': [silk]},
+            {'type': 'minecraft:item', 'name': 'esoterra_core:fire_clay_ball',
+             'conditions': [{'condition': 'minecraft:survives_explosion'}],
+             'functions': [{'function': 'minecraft:set_count', 'count': 4, 'add': False}]}]}]}]})
+
+    for kind in ('blocks', 'items'):
+        for name, family in (('stairs', 'stairs'), ('slab', 'slabs'), ('wall', 'walls')):
+            D.add_tag('minecraft', kind, family, [f'esoterra_core:fire_brick_{name}'])
+    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', ['esoterra_core:fire_bricks', 'esoterra_core:fire_brick_stairs',
+                                                          'esoterra_core:fire_brick_slab', 'esoterra_core:fire_brick_wall'])
+    D.add_tag('minecraft', 'blocks', 'mineable/shovel', ['esoterra_core:fire_clay'])
+
+    G.firing('fire_brick', G.item('esoterra_core:fire_clay_ball'), 'esoterra_core:fire_brick', 'hot', 240)
+    shaped = lambda name, pattern, key, count=1: G.recipe(name, {
+        'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': pattern, 'key': key,
+        'result': G.item(f'esoterra_core:{name}', count)})
+    bricks = G.item('esoterra_core:fire_bricks')
+    shaped('fire_clay', ['##', '##'], {'#': G.item('esoterra_core:fire_clay_ball')})
+    shaped('fire_bricks', ['##', '##'], {'#': G.item('esoterra_core:fire_brick')})
+    shaped('fire_brick_stairs', ['#  ', '## ', '###'], {'#': bricks}, 4)
+    shaped('fire_brick_slab', ['###'], {'#': bricks}, 6)
+    shaped('fire_brick_wall', ['###', '###'], {'#': bricks}, 6)
+    for name, count in (('fire_brick_stairs', 1), ('fire_brick_slab', 2), ('fire_brick_wall', 1)):
+        G.recipe(f'stonecutting/{name}', {'type': 'minecraft:stonecutting', 'ingredient': bricks,
+                                           'result': f'esoterra_core:{name}', 'count': count})
+
+
+def fire_bricks_lang():
+    return {
+        'block.esoterra_core.fire_clay': 'Fire Clay',
+        'block.esoterra_core.fire_clay.tooltip.summary': (
+            'Lies a block thick under every _coal seam_: the soil the coal swamps grew in, the traces of their roots '
+            'still in it. Breaks into _Fire Clay Balls_.'),
+        'item.esoterra_core.fire_clay_ball': 'Fire Clay Ball',
+        'item.esoterra_core.fire_clay_ball.tooltip.summary': (
+            'Clay that takes a fire\'s heat without slumping. Fire it _Hot_ into a _Fire Brick_.'),
+        'item.esoterra_core.fire_brick': 'Fire Brick',
+        'block.esoterra_core.fire_bricks': 'Fire Bricks',
+        'block.esoterra_core.fire_bricks.tooltip.summary': (
+            'Fire clay fired into brick, for lining what burns hottest. _Thirty-two_ of them build a _Beehive Oven_.'),
+        'block.esoterra_core.fire_brick_stairs': 'Fire Brick Stairs',
+        'block.esoterra_core.fire_brick_slab': 'Fire Brick Slab',
+        'block.esoterra_core.fire_brick_wall': 'Fire Brick Wall',
+    }
 
 
 # ------------------------------------------------------------------------------------------------ Ponder
@@ -627,5 +738,6 @@ def run(gen):
     models()
     blockstate()
     tags()
+    fire_bricks()
     lang()
     ponder()

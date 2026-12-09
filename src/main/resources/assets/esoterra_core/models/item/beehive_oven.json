@@ -1,7 +1,7 @@
 {
   "loader": "forge:composite",
   "textures": {
-    "particle": "minecraft:block/bricks"
+    "particle": "esoterra_core:block/fire_bricks"
   },
   "children": {
     "boxes": {
@@ -9,8 +9,8 @@
       "render_type": "minecraft:cutout",
       "ambientocclusion": false,
       "textures": {
-        "particle": "minecraft:block/bricks",
-        "bricks": "minecraft:block/bricks",
+        "particle": "esoterra_core:block/fire_bricks",
+        "bricks": "esoterra_core:block/fire_bricks",
         "front": "esoterra_core:block/beehive_oven/front",
         "grate": "esoterra_core:block/beehive_oven/grate",
         "coals": "esoterra_core:block/beehive_oven/coals",
@@ -1170,7 +1170,7 @@
         {
           "from": [
             6.25,
-            14.25,
+            14.5,
             6.25
           ],
           "to": [
@@ -1185,7 +1185,7 @@
                 1.0,
                 0.0,
                 15.0,
-                7.0
+                6.0
               ]
             },
             "west": {
@@ -1194,7 +1194,7 @@
                 1.0,
                 0.0,
                 4.0,
-                7.0
+                6.0
               ]
             },
             "east": {
@@ -1203,7 +1203,7 @@
                 12.0,
                 0.0,
                 15.0,
-                7.0
+                6.0
               ]
             },
             "up": {
@@ -1220,7 +1220,7 @@
         {
           "from": [
             6.25,
-            14.25,
+            14.5,
             9.0
           ],
           "to": [
@@ -1235,7 +1235,7 @@
                 1.0,
                 0.0,
                 15.0,
-                7.0
+                6.0
               ]
             },
             "west": {
@@ -1244,7 +1244,7 @@
                 12.0,
                 0.0,
                 15.0,
-                7.0
+                6.0
               ]
             },
             "east": {
@@ -1253,7 +1253,7 @@
                 1.0,
                 0.0,
                 4.0,
-                7.0
+                6.0
               ]
             },
             "up": {
@@ -1270,7 +1270,7 @@
         {
           "from": [
             6.25,
-            14.25,
+            14.5,
             7.0
           ],
           "to": [
@@ -1285,7 +1285,7 @@
                 4.0,
                 0.0,
                 12.0,
-                7.0
+                6.0
               ]
             },
             "up": {
@@ -1302,7 +1302,7 @@
         {
           "from": [
             9.0,
-            14.25,
+            14.5,
             7.0
           ],
           "to": [
@@ -1317,7 +1317,7 @@
                 4.0,
                 0.0,
                 12.0,
-                7.0
+                6.0
               ]
             },
             "up": {
@@ -1552,8 +1552,9 @@
       "textures": {
         "footing": "esoterra_core:block/beehive_oven/footing",
         "wall": "esoterra_core:block/beehive_oven/wall",
+        "upper_wall": "esoterra_core:block/beehive_oven/upper_wall",
         "cone": "esoterra_core:block/beehive_oven/cone",
-        "particle": "minecraft:block/bricks"
+        "particle": "esoterra_core:block/fire_bricks"
       }
     }
   },

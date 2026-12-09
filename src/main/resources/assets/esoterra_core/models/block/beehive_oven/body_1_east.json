@@ -10,7 +10,8 @@
   "textures": {
     "footing": "esoterra_core:block/beehive_oven/footing",
     "wall": "esoterra_core:block/beehive_oven/wall",
+    "upper_wall": "esoterra_core:block/beehive_oven/upper_wall",
     "cone": "esoterra_core:block/beehive_oven/cone",
-    "particle": "minecraft:block/bricks"
+    "particle": "esoterra_core:block/fire_bricks"
   }
 }

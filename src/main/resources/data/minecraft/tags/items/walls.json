@@ -3,6 +3,7 @@
   "values": [
     "esoterra_core:red_mud_brick_wall",
     "esoterra_core:cobbled_anorthosite_wall",
-    "esoterra_core:anorthosite_brick_wall"
+    "esoterra_core:anorthosite_brick_wall",
+    "esoterra_core:fire_brick_wall"
   ]
 }

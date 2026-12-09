@@ -58,9 +58,9 @@ The full guide, with every block, rule and number, is in
 - **One heat scale.** Everything that heats shares five levels: Cold, Warm, Hot, Searing and Blazing. Vanilla's
   furnaces go cold, and the Furnace takes their place: an open hearth with no menu, loaded by hand or hopper, heated
   by its fuel and by whatever burns under it. The hotter it runs, the faster it works.
-- **The Beehive Oven.** Thirty-two Bricks round a hollow middle make a brick oven for Searing work: its brickwork warms
-  slowly and holds its heat, sixteen pieces fire at once, coal cokes on its own gas, and its top heats a crucible,
-  basin or boiler. A Furnace's own fire stops at Hot.
+- **The Beehive Oven.** Thirty-two Fire Bricks, fired from the clay under coal seams, round a hollow middle make a
+  brick oven for Searing work: its brickwork warms slowly and holds its heat, sixteen pieces fire at once, coal cokes
+  on its own gas, and its top heats a crucible, basin or boiler. A Furnace's own fire stops at Hot.
 - **Bellows and boilers.** Bellows blow a furnace one heat level hotter, and a Furnace or Beehive Oven heats a Create
   steam boiler or basin standing on it.
 - **Fluids have a temperature.** Every pipe, pump and tank is rated for heat by its metal, so molten metal and hot

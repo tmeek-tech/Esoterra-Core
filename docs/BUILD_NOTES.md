@@ -11119,3 +11119,50 @@ brass no longer melt in a crucible on a Furnace alone, and quicklime's CO2 is ke
 Burner or soul fire, since the oven vents what its charge gives off. An oven moved by a Create contraption, Esoterra:
 Depths loaded with this, and the jar on a real Forge server were not tried. What lies in the chamber is drawn through
 the door and chimney only, as the walls hide it.
+
+## 153. The Beehive Oven's roof one block high, and Fire Bricks to build it, fired from the clay under every coal seam (0.113.0)
+
+Taran (2026-12-09, 20:29 UTC): "Can you make the slanted roof one block high instead of two?" At 20:35 UTC, on the
+oven's sixth card (what it is built from), Taran chose "Fire bricks, a new block" over Claude's pick of vanilla's Bricks.
+Three more cards went up at about 20:40 UTC on the fire bricks (memory: beehive-oven-cards, cards 10 to 12); this is
+built on Claude's pick on each while they wait. Built on main c79df612 (0.112.0).
+
+- **The roof** (`BeehiveOven.WALL_TOP`, `CONE_TOP`; tools/gen_oven.py): the walls rise straight up three blocks, to
+  48 px, and the cone narrows in the top block alone, 48 to 58 px, under the chimney collar (58 to 64); it took the top
+  two blocks before (36 to 57). Each part's collision follows the new cone in three-pixel steps, as before.
+- **Fire Clay** (card 10's pick: a layer under every coal seam; `Formation.Spec.underclay()` on `COAL` and `COAL_DEEP`,
+  `Body.UNDERCLAY`): every seam lies on a bed of fire clay a block thick, its frayed patches too, as real coal lies on
+  its seat earth, the soil its swamp grew in. It is placed only in rock coal is found in (`Rocks.ore` for coal), so
+  never in air, water, dirt or granite. A shovel breaks it into four **Fire Clay Balls** (Silk Touch keeps the block),
+  and four balls make it again.
+- **Fire Bricks** (`registry/ModOven`): a Fire Clay Ball fires Hot into a **Fire Brick** (a Furnace's own fire reaches
+  it, so the oven needs no oven); four make a block of **Fire Bricks**, with stairs (4), a slab (6) and a wall (6) by
+  crafting, or one, two and one by the stonecutter. Bricks' strength, a pickaxe needed; tagged stairs, slabs and walls.
+  Pale buff (card 11's pick), drawn by hand (tools/art_workshop.py: the block, the brick item, the clay and the ball);
+  the light grey and dark red-brown are drawn too and a word apart (`FIRE_BRICK_COLOUR`; sheet.py `--options`).
+- **The oven built of them** (card 6): its Blueprint takes thirty-two Fire Bricks (`BeehiveOven`, `'B'`), and breaking it
+  gives them back. Its textures are the Fire Bricks' grid, laid course for course on every flat, with the lining's glow
+  by heat the same letters in palettes scaled from the bricks' own lightness (`heat_palette`); the footing's ledge is
+  drawn a shade darker, as it lit near white as a top face. Its map colour is the bricks' (`RAW_IRON`).
+- **Text and teaching**: the oven's tooltip and Ponder say Fire Bricks; the clay, ball and bricks have tooltips; the
+  Fire Bricks and the Fire Brick open the oven's Ponder intro. The quest book's Hearth gains **Fire Bricks** ("Somewhere
+  to burn it"), opened by Coal Coke or the Bellows and opening the Beehive Oven, its quests from the oven on a column
+  right; the charcoal quest's "fire clay into bricks" became "bake clay into bricks", fire clay now being its own thing.
+
+**Checked** on 2026-12-09: `./gradlew build`: `esoterra-core-1.20.1-0.113.0.jar`, 11,163,234 bytes,
+SHA-256 `cefc5d90…7748290c`, its `mods.toml` 0.113.0. GameTests 784 of 784 plain, 784 of 784 with `-Pquests` and 792 of
+792 with `-Pcompanions`. `BeehiveOvenTests` has thirteen now: thirty-two Fire Bricks form it facing its door, broken it
+gives them back, and fire clay fires Hot into Fire Bricks (its drops with and without Silk Touch, the recipes, the
+tools that mine them and the tags). `OreTests.fireClayLiesUnderEveryCoalSeam`: on two bodies of each coal formation,
+every fire clay block has coal on it and every seam column has fire clay under it, frayed patches too, and it is
+placed only in rock coal is found in; no other formation has it. The generators write the same bytes run again. The
+Ponder audit passes the oven's three scenes: no missing blocks or keys, no text over the buttons or under the title.
+In a dev client on a dev server (no shaders): four ovens set by commands, one facing each way, Blazing, Searing, Hot
+and cold, by day and by night, with the new cone, the door's glow and smoke; a Fire Brick wall with its stairs, slab
+and wall, fire clay, and a cut face of stone with a coal seam stepping down on its bed of fire clay; the new items in
+the hotbar beside vanilla's brick. Pictures in `builds/screenshots/0.113.0`.
+
+**Known gaps** (not to fix unless asked): cards 10 to 12 and eight of the first nine are unanswered, so those choices
+are Claude's picks and can change. Seams generated before 0.113.0 have no fire clay under them, and an oven formed of
+vanilla Bricks before it gives Fire Bricks back when broken (every world is a test world). Esoterra: Depths loaded with
+this and the jar on a real Forge server were not tried.

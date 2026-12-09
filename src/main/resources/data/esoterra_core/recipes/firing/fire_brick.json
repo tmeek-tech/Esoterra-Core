@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:fire_clay_ball"
+  },
+  "result": {
+    "item": "esoterra_core:fire_brick"
+  },
+  "heat": "hot",
+  "time": 240
+}

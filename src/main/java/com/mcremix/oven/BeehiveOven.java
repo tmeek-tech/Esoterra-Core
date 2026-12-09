@@ -10,7 +10,6 @@ import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -20,12 +19,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A beehive oven's shape (0.112.0, Taran: "Can you add a beehive oven for smelting anything above hot?" and "Can you
- * also make it a multiblock?"): three blocks across and four tall, laid in vanilla's Bricks a block at a time with a gap
- * left in the front for its door, its middle left hollow for its chamber and a hole left in its top for its chimney
- * mouth ({@link #BLUEPRINT}). Formed, it is an eight-sided brick oven on a footing course, its walls standing straight
- * up to the height of its chamber's roof and then narrowing in a cone to a square chimney collar, as a beehive kiln is
- * built but with no dome (Taran, 2026-12-09: no domes, spheres or large flat-textured surfaces): a low firebox in the
- * front of its footing, an arched door into its chamber over it, and its chimney mouth in the top.
+ * also make it a multiblock?"): three blocks across and four tall, laid in Fire Bricks a block at a time (vanilla's
+ * Bricks until 0.112.0; Taran's card: "Fire bricks, a new block") with a gap left in the front for its door, its middle
+ * left hollow for its chamber and a hole left in its top for its chimney mouth ({@link #BLUEPRINT}). Formed, it is an
+ * eight-sided brick oven on a footing course, its walls standing straight up three blocks and then narrowing in a cone,
+ * the top block's alone (Taran, 2026-12-09: "make the slanted roof one block high instead of two"), to a square chimney
+ * collar, as a beehive kiln is built but with no dome (Taran, 2026-12-09: no domes, spheres or large flat-textured
+ * surfaces): a low firebox in the front of its footing, an arched door into its chamber over it, and its chimney mouth
+ * in the top.
  * <p>
  * Its blocks are its parts, numbered {@code x + 3z + 9y} from its lowest north-west corner as drawn facing north, the
  * front to the north; faced another way the whole turns about its middle. Pixel sizes are across the whole oven as drawn
@@ -49,7 +50,7 @@ public final class BeehiveOven {
 	public static final int CORE = CHAMBER;
 
 	/**
-	 * What it is built from: Bricks, nine for the footing, then three courses of eight round a hollow middle, the front
+	 * What it is built from: Fire Bricks, nine for the footing, then three courses of eight round a hollow middle, the front
 	 * one of the lowest left out for the door and the middle of the top left out for the chimney mouth. Thirty-two in
 	 * all. Only the door's gap has a way about it, so the oven faces the way its door gap does.
 	 */
@@ -58,7 +59,7 @@ public final class BeehiveOven {
 		.layer("B.B/B.B/BBB")
 		.layer("BBB/B.B/BBB")
 		.layer("BBB/B.B/BBB")
-		.where('B', () -> Blocks.BRICKS)
+		.where('B', () -> ModOven.FIRE_BRICKS.get())
 		.geometry(BeehiveOven::offset)
 		.formed(new Blueprint.Formed() {
 			@Override
@@ -84,10 +85,13 @@ public final class BeehiveOven {
 
 	/** The footing course: how far its flats stand from the oven's axis, and its height. */
 	public static final double FOOTING = 24, FOOTING_TOP = 4;
-	/** The walls: how far their flats stand from the axis, and where they stop and the cone starts. */
-	public static final double WALL = 22, WALL_TOP = 36;
+	/**
+	 * The walls: how far their flats stand from the axis, and where they stop and the cone starts, at the top of the
+	 * third block, so the roof is the top block's alone (Taran, 2026-12-09).
+	 */
+	public static final double WALL = 22, WALL_TOP = 48;
 	/** The cone: from the walls in to how far its flats stand from the axis at its top, and how high that is. */
-	public static final double CONE_TOP_R = 7, CONE_TOP = 57;
+	public static final double CONE_TOP_R = 7, CONE_TOP = 58;
 	/** The chimney collar: a square from {@link #COLLAR_IN} to {@link #COLLAR_OUT} out of the axis, up to the top. */
 	public static final double COLLAR_OUT = 7, COLLAR_IN = 4, TOP = 64;
 	/** The chamber, the hollow middle column of its second and third blocks. */

@@ -29,7 +29,7 @@ worldgen would place them. In their place
 are real minerals in a few big ore bodies: banded hematite beds, black magnetite lenses, bog iron in swamp mud,
 porphyry copper capped with green malachite, native copper sheets in basalt, strings of sphalerite pods, steep gold
 quartz veins, ilmenite seams, bauxite under jungles and savannas, rock salt under deserts, coal in flat seams that
-thin and fray out at their edges, lapis
+thin and fray out at their edges, on a bed of fire clay, lapis
 in lenses of white marble, diamonds in pipes of dark kimberlite, steep lodes of dark cassiterite (tin) and its pebbles
 in the sand and gravel under some rivers, galena (lead) in pods with sphalerite and in veins of its own, pyrite
 everywhere and sulfur round deep lava. Each
@@ -76,7 +76,7 @@ with a stick rubbed on it, with flint and steel or a fire charge, by hand or fro
 there is anything to fire, until the fuel runs out and the fire dies. A shovel puts it out and leaves the fuel in. Heat
 from underneath needs no lighting.
 
-**The Beehive Oven.** Thirty-two Bricks, a 3 by 3 footing and three rings round a hollow middle with a gap in the front
+**The Beehive Oven.** Thirty-two **Fire Bricks**, a 3 by 3 footing and three rings round a hollow middle with a gap in the front
 of the lowest ring for its door, form a **Beehive Oven** as the last one is laid. Fuel goes in its firebox, low in the
 front, lit and put out as a Furnace's is, and burns twice as fast. Its brickwork warms toward what burns, about a level
 every half minute (wood Warm, coal and charcoal Hot, Coal Coke Searing), and holds its heat long after the fire is out,
@@ -86,6 +86,8 @@ inside, for an empty hand or a hopper or chest under its footing. Coal charged i
 which keeps the oven Hot with no fuel at all; its tar burns away, and nothing it gives off is kept. A crucible on its
 top is as hot as its chamber, and a boiler or basin on its chimney mouth boils or heats at Searing. Heat under its
 hearth passes up through it, so only a superheated blaze burner there makes it Blazing.
+
+**Fire Bricks.** **Fire Clay** lies a block thick under every coal seam: the soil the coal swamps grew in, which fires into brick that takes the heat. Dug with a shovel it breaks into four **Fire Clay Balls** (Silk Touch keeps the block), and a ball fired Hot is a **Fire Brick**. Four make a block of **Fire Bricks**, pale buff, with stairs, a slab and a wall.
 
 **Steam and mixing.** A Furnace or a Beehive Oven heats a Create steam boiler or basin standing on it. A Warm or Hot
 fire only keeps a boiler simmering, as a campfire would, and is too cool for heated recipes, and a Furnace's own fire
