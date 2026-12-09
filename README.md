@@ -143,7 +143,7 @@ Gameplay settings are per world, in `saves/<world>/serverconfig/esoterra_core-se
 
 ## Compatibility
 
-- **[Esoterra: Depths](https://github.com/tmeek-tech/Exploration-Remix)** (Exploration Remix until its 0.36.6), its
+- **[Esoterra: Depths](https://github.com/tmeek-tech/Esoterra-Depths)** (Exploration Remix until its 0.36.6), its
   companion mod, extends the underground to y -784. Its deep layers hold the biggest ore bodies, its Upper Caves more
   tin lodes, its Seep Beds fill with this mod's crude oil, and a Chimney Spider Spine from it lights an argon tube's
   whole line in its colour.
