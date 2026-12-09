@@ -38,8 +38,11 @@ G = None  # gen_assets, set by run()
 
 # BeehiveOven.java's, in pixels across the oven as drawn facing north
 FOOTING, FOOTING_TOP = 24, 4
-WALL, WALL_TOP = 22, 36
-CONE_TOP_R, CONE_TOP = 7, 57
+WALL, WALL_TOP = 22, 48
+# the front flat's drawing and the lower walls' stop here; the upper walls go on to the top of the third block, so the
+# cone is the top block's alone (Taran, 2026-12-09: "make the slanted roof one block high instead of two")
+FRONT_TOP = 36
+CONE_TOP_R, CONE_TOP = 7, 58
 COLLAR_OUT, COLLAR_IN, TOP = 7, 4, 64
 DOOR_LEFT, DOOR_RIGHT, DOOR_SPRING, DOOR_TOP = 19, 29, 26, 30
 FIREBOX_LEFT, FIREBOX_RIGHT, FIREBOX_BOTTOM, FIREBOX_TOP, FIREBOX_DEPTH = 20, 28, 4, 10, 10
@@ -160,6 +163,14 @@ def wall_texture():
     return BF.facet(shape, (32, 32), paint)
 
 
+def upper_wall_texture():
+    shape = upper_wall_shape()
+
+    def paint(i, j, along, inset, x):
+        return wall_rows(x, FRONT_TOP + shape.slant[i] + along)
+    return BF.facet(shape, (32, 32), paint)
+
+
 def cone_texture():
     """The cone: the courses go on up its slant from the walls'."""
     shape = cone_shape()
@@ -244,6 +255,7 @@ def coals_texture():
 def register_textures():
     H.texture('block/beehive_oven/footing', footing_texture, wrap=False)
     H.texture('block/beehive_oven/wall', wall_texture, wrap=False)
+    H.texture('block/beehive_oven/upper_wall', upper_wall_texture, wrap=False)
     H.texture('block/beehive_oven/cone', cone_texture, wrap=False)
     H.texture('block/beehive_oven/front', front_texture, wrap=False)
     for heat in HEATS:
@@ -262,25 +274,27 @@ def textures():
 
 # ------------------------------------------------------------------------------------------------ smooth shapes
 
-R48 = WALL + (CONE_TOP_R - WALL) * (48 - WALL_TOP) / (CONE_TOP - WALL_TOP)
-
-
 def footing_shape(flats):
     """Its underside, the footing course's side and the ledge it leaves round the foot of the walls."""
     return O.Revolved([(0, 0), (0, FOOTING), (FOOTING_TOP, FOOTING), (FOOTING_TOP, WALL)], 8, flats=flats)
 
 
 def wall_shape(flats):
-    """The walls, straight up from the footing to the cone, with a pair at each block's height to cut them by."""
-    return O.Revolved([(FOOTING_TOP, WALL), (16, WALL), (32, WALL), (WALL_TOP, WALL)], 8, flats=flats)
+    """The lower walls, straight up from the footing to the front flat's top, a pair at each block's height to cut by."""
+    return O.Revolved([(FOOTING_TOP, WALL), (16, WALL), (32, WALL), (FRONT_TOP, WALL)], 8, flats=flats)
+
+
+def upper_wall_shape():
+    """The upper walls, the front flat among them (nothing opens there), on up to the top of the third block."""
+    return O.Revolved([(FRONT_TOP, WALL), (WALL_TOP, WALL)], 8)
 
 
 def cone_shape():
-    """The cone, from the walls up to the collar, a pair where it crosses into the top course."""
-    return O.Revolved([(WALL_TOP, WALL), (48, R48), (CONE_TOP, CONE_TOP_R)], 8)
+    """The cone, the top block's alone, from the walls in to the collar."""
+    return O.Revolved([(WALL_TOP, WALL), (CONE_TOP, CONE_TOP_R)], 8)
 
 
-SHAPE_TEXTURES = {'footing': tex('footing'), 'wall': tex('wall'), 'cone': tex('cone'), 'particle': 'minecraft:block/bricks'}
+SHAPE_TEXTURES = {'footing': tex('footing'), 'wall': tex('wall'), 'upper_wall': tex('upper_wall'), 'cone': tex('cone'), 'particle': 'minecraft:block/bricks'}
 
 
 def body_shapes(course, facing):
@@ -292,9 +306,11 @@ def body_shapes(course, facing):
     if course == 0:
         out.append((footing_shape(None), at, 'footing', (32, 32), None))
     if course <= 2:
-        out.append((wall_shape(flats), at, 'wall', (32, 32), None, (max(lo, FOOTING_TOP), min(hi, WALL_TOP))))
-    if course >= 2:
-        out.append((cone_shape(), at, 'cone', (32, 32), None, (max(lo, WALL_TOP), min(hi, CONE_TOP))))
+        out.append((wall_shape(flats), at, 'wall', (32, 32), None, (max(lo, FOOTING_TOP), min(hi, FRONT_TOP))))
+    if course == 2:
+        out.append((upper_wall_shape(), at, 'upper_wall', (32, 32), None, (FRONT_TOP, WALL_TOP)))
+    if course == 3:
+        out.append((cone_shape(), at, 'cone', (32, 32), None, (WALL_TOP, CONE_TOP)))
     return out
 
 
@@ -342,7 +358,7 @@ def front():
              (FIREBOX_TOP, 16, [(x0, x1)])]
     for y0, y1, l, r in DOOR_ROWS:
         bands.append((y0, y1, [(x0, l), (r, x1)]))
-    bands.append((DOOR_TOP, WALL_TOP, [(x0, x1)]))
+    bands.append((DOOR_TOP, FRONT_TOP, [(x0, x1)]))
     out = []
     for y0, y1, spans in bands:
         for a, b in spans:
