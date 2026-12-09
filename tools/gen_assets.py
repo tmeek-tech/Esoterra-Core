@@ -2446,7 +2446,8 @@ def gen_lang():
         'esoterra_core.ponder.ui.pause': 'Pause',
         'esoterra_core.ponder.ui.play': 'Play',
         'esoterra_core.ponder.tag.heat': 'Heat',
-        'esoterra_core.ponder.tag.heat.description': 'Furnaces, bellows, crucibles, heat sinks, fuels and heat sources',
+        'esoterra_core.ponder.tag.heat.description': 'Furnaces, the Beehive Oven, bellows, crucibles, heat sinks, fuels and heat '
+                                                     'sources',
         'esoterra_core.ponder.tag.kinetic_materials': 'Kinetic Materials',
         'esoterra_core.ponder.tag.kinetic_materials.description': 'Shafts, cogs, gearboxes, clutches, gearshifts, chain drives and brackets made of wood, andesite, brass, copper, iron, steel, aluminium and titanium, and the supports that hold them',
     }
@@ -2866,8 +2867,9 @@ def gen_recipes():
 
     # lid of planks, leather bag around a fired clay nozzle (a brick), base with the drive shaft. Since 0.102.0 no
     # andesite alloy (Taran: tweak the mechanics where it fits the progression better): the Bellows is wood, leather
-    # and clay, made at Warm, so fanned charcoal is a second road to Searing beside Coal Coke, as it was for the first
-    # copper smiths, and the first thing worth turning from a water wheel
+    # and clay, made at Warm, so fanned charcoal is a second road to Searing beside Coal Coke (in a Beehive Oven since
+    # 0.112.0, a Furnace's own fire stopping at Hot), as it was for the first copper smiths, and the first thing worth
+    # turning from a water wheel
     recipe('bellows', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc',
         'pattern': ['PPP', 'LBL', 'PSP'],
@@ -3402,13 +3404,15 @@ def gen_ponder():
     prop(b, (4, 2, 4), lantern())
     save_structure('kiln/bloom', (5, 4, 5), b)
 
+    # since 0.112.0 a Furnace's own fire goes no hotter than Hot: it fires its packs Searing over a fed Blaze Burner
     b = {}
     plate(b, 5, 'hearth')
-    b[(2, 1, 2)] = kiln_state()
+    b[(2, 1, 2)] = ('create:blaze_burner', {'blaze': 'kindled', 'facing': 'west'})
+    b[(2, 2, 2)] = kiln_state()
     woodpile(b, [(1, 4), (2, 4), (3, 4)], 'x')
     prop(b, (4, 1, 4), barrel())
     prop(b, (4, 2, 4), lantern())
-    save_structure('kiln/cementation', (5, 3, 5), b)
+    save_structure('kiln/cementation', (5, 4, 5), b)
 
     b = {}
     plate(b, 5, 'hearth')
@@ -3624,24 +3628,6 @@ def gen_boiler_ponder():
         prop(b, pier, ('minecraft:mud_bricks', {}))
     woodpile(b, [(0, 4), (1, 4), (2, 4)], 'x')
     save_structure('kiln/boiler', (5, 4, 5), b)
-
-
-def gen_basin_ponder():
-    """A basin on a kiln, with a mixer over the basin turned by an encased cogwheel beside it (east, behind the mixer
-    from the camera) on a creative motor; encased, the cog is its own support. The basin has no spout, so what
-    it makes stays in it."""
-    b = {}
-    plate(b, 5, 'hearth')
-    b[(2, 1, 2)] = kiln_state(chimney=False)
-    b[(2, 2, 2)] = ('create:basin', {'facing': 'down'})
-    b[(2, 4, 2)] = ('create:mechanical_mixer', {})
-    b[(3, 4, 2)] = ('create:andesite_encased_cogwheel', {'axis': 'y', 'top_shaft': 'true', 'bottom_shaft': 'false'})
-    b[(3, 5, 2)] = ('create:creative_motor', {'facing': 'down'})
-    # a mud brick pier holding up the mixer's drive, and logs for the Furnace
-    for y in (1, 2, 3):
-        prop(b, (3, y, 2), ('minecraft:mud_bricks', {}))
-    woodpile(b, [(1, 4), (2, 4), (3, 4)], 'x')
-    save_structure('kiln/basin', (5, 6, 5), b)
 
 
 def gen_crucible_ponder():
@@ -7704,7 +7690,7 @@ def gen_titanium_plating():
 
 
 def titanium_plating_lang():
-    summary = ('Titanium sheets riveted over a block, for building with. Fired in a _Furnace_ it takes on titanium\'s '
+    summary = ('Titanium sheets riveted over a block, for building with. Fired, it takes on titanium\'s '
                '_temper colours_ for good: _gold_ at _Hot_, _purple_ at _Searing_, _blue_ at _Blazing_, never going '
                'back to a lighter one. _Hydrochloric acid_ strips the colour off.')
     lang = {}
@@ -7718,7 +7704,7 @@ def titanium_plating_lang():
 def titanium_block_lang():
     """The block of titanium in each temper colour (0.68.0): Gold-Tinted Titanium and so on, named as vanilla names
     copper's stages, with plating's summary of how it gets there."""
-    summary = ('Never weathers in the rain. Set beside _heat_, or fired in a _Furnace_, it takes on titanium\'s '
+    summary = ('Never weathers in the rain. Set beside _heat_, or fired, it takes on titanium\'s '
                '_temper colours_ for good: _gold_ at _Hot_, _purple_ at _Searing_, _blue_ at _Blazing_. _Hydrochloric '
                'acid_ strips the colour off.')
     lang = {}
@@ -9960,7 +9946,8 @@ if __name__ == '__main__':
     gen_machine_ponder()
     gen_boiler_ponder()
     gen_steam_engine_ponder()
-    gen_basin_ponder()
+    # the basin heated on a Furnace (kiln/basin) went in 0.112.0, its fire capped at Hot: a basin is heated on a Beehive
+    # Oven's chimney mouth (gen_oven, beehive_oven/basin)
     gen_crucible_ponder()
     gen_tar_ponder()
     gen_heat_sink_ponder()

@@ -681,8 +681,10 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 	}
 
 	/**
-	 * Shows its heat on the parts its glow is seen at, and tells comparators against any of its blocks. Only the
-	 * clients are told: Create's pipes and pumps take a neighbour's block update to mean their pipework changed.
+	 * Shows its heat on every one of its blocks (the parts its glow is seen at draw it; the rest carry it so that
+	 * whichever brick is looked at says how hot the oven is, to a quest or a tooltip), and tells comparators against any
+	 * of its blocks. Only the clients are told: Create's pipes and pumps take a neighbour's block update to mean their
+	 * pipework changed. A level changes about every half minute at most, so this is rare.
 	 */
 	private void showHeat() {
 		BlockPos origin = origin();
@@ -692,7 +694,7 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 			BlockState state = level.getBlockState(at);
 			if (!(state.getBlock() instanceof BeehiveOvenBlock))
 				continue;
-			if (BeehiveOven.glows(part) && state.getValue(BeehiveOvenBlock.HEAT) != heat.ordinal()) {
+			if (state.getValue(BeehiveOvenBlock.HEAT) != heat.ordinal()) {
 				state = state.setValue(BeehiveOvenBlock.HEAT, heat.ordinal());
 				level.setBlock(at, state, Block.UPDATE_CLIENTS);
 			}

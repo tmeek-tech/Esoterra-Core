@@ -156,7 +156,7 @@ public class HeatScenes {
 
 		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("Coal Coke and Blaze Rods burn Searing, which iron needs. Goggles show the heat and what each item is waiting for")
+			.text("Hot is as far as a Furnace's own fire goes, Coal Coke or not. Iron needs Searing: a Beehive Oven, or heat from below. Goggles show what each item waits for")
 			.pointAt(util.vector().topOf(kiln))
 			.placeNearTarget();
 		scene.idle(100);
@@ -258,9 +258,9 @@ public class HeatScenes {
 		scene.world().showSection(util.select().fromTo(1, 1, 2, 1, 2, 2), Direction.DOWN);
 		scene.idle(15);
 
-		scene.overlay().showText(70)
+		scene.overlay().showText(110)
 			.attachKeyFrame()
-			.text("Iron ore won't melt into ingots any more. At Searing, a furnace fires it into a glowing Iron Bloom instead")
+			.text("Iron ore won't melt into ingots any more. At Searing it fires into a glowing Iron Bloom instead: in a Beehive Oven, or a Furnace over a fed Blaze Burner")
 			.pointAt(util.vector().blockSurface(kiln, Direction.WEST))
 			.placeNearTarget();
 		setKiln(scene, util, kiln, new ItemStack[] { ModOres.HEMATITE.asStack(8), ItemStack.EMPTY, ItemStack.EMPTY,
@@ -352,9 +352,10 @@ public class HeatScenes {
 		Scenery.showPlate(scene, util, "kiln/cementation");
 		scene.idle(5);
 
-		BlockPos kiln = util.grid().at(2, 1, 2);
+		// over a fed Blaze Burner, since a Furnace's own fire goes no hotter than Hot (0.112.0)
+		BlockPos kiln = util.grid().at(2, 2, 2);
 		Vec3 front = util.vector().blockSurface(kiln, Direction.WEST);
-		scene.world().showSection(util.select().position(kiln), Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(2, 1, 2, 2, 2, 2), Direction.DOWN);
 		scene.idle(15);
 
 		scene.overlay().showControls(util.vector().topOf(kiln).add(0, 0.5, 0), Pointing.DOWN, 60)
@@ -368,17 +369,17 @@ public class HeatScenes {
 
 		ItemStack packs = new ItemStack(ModItems.CEMENTATION_PACK.get(), 2);
 		setKiln(scene, util, kiln, new ItemStack[] { packs, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY },
-			new ItemStack(ModItems.COAL_COKE.get(), 6), ItemStack.EMPTY, HeatLevel.SEARING, true);
+			ItemStack.EMPTY, ItemStack.EMPTY, HeatLevel.SEARING, true);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("Fire it at Searing, from any heat source. It's the slowest firing there is: the carbon takes its time creeping in")
+			.text("Fire it at Searing: in a Beehive Oven, or a Furnace over a fed Blaze Burner. It's the slowest firing there is: the carbon takes its time creeping in")
 			.pointAt(front)
 			.placeNearTarget();
 		scene.idle(110);
 
 		setKiln(scene, util, kiln, new ItemStack[] { new ItemStack(ModItems.CEMENTATION_PACK.get()), ItemStack.EMPTY,
-			ItemStack.EMPTY, ItemStack.EMPTY }, new ItemStack(ModItems.COAL_COKE.get(), 5),
-			new ItemStack(ModItems.BLISTER_STEEL.get(), 4), HeatLevel.SEARING, true);
+			ItemStack.EMPTY, ItemStack.EMPTY }, ItemStack.EMPTY, new ItemStack(ModItems.BLISTER_STEEL.get(), 4),
+			HeatLevel.SEARING, true);
 		scene.overlay().showControls(front, Pointing.LEFT, 50).withItem(new ItemStack(ModItems.BLISTER_STEEL.get(), 4));
 		scene.overlay().showText(90)
 			.attachKeyFrame()

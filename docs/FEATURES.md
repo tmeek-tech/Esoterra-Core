@@ -67,28 +67,41 @@ textures, but its front is cut open and it has no menu. Click things into its up
 low firebox, watch them glow on the grate, take them out by hand or with a hopper underneath. A sneaking click takes
 things back out whatever is in hand: what is finished, then what waits on the grate, then the fuel. Everything that heats
 shares one scale: Cold, Warm, Hot, Searing, Blazing. Wood burns Warm, charcoal and coal Hot (so does Immersive
-Weathering's charred wood), Coal Coke and blaze rods Searing. A furnace also takes heat from the block under it:
+Weathering's charred wood), Coal Coke and blaze rods Searing, though a Furnace's own fire goes no hotter than Hot
+whatever burns in it: Searing takes a **Beehive Oven**, or heat from below. A furnace also takes heat from the block
+under it:
 campfires and magma (Warm), fire and lava (Hot), soul fire and fed blaze burners (Searing), superheated blaze burners
 (Blazing). Every level above what a recipe needs halves its time. Fuel in the firebox waits until the furnace is lit,
 with a stick rubbed on it, with flint and steel or a fire charge, by hand or from a deployer, or by a Spark Plug; lit, it burns whether or not
 there is anything to fire, until the fuel runs out and the fire dies. A shovel puts it out and leaves the fuel in. Heat
 from underneath needs no lighting.
 
-**Steam and mixing.** A furnace heats a Create steam boiler or basin standing on it. A Warm or Hot fire only keeps a
-boiler simmering, as a campfire would, and is too cool for heated recipes; a Searing one (Coal Coke, or charcoal
-fanned by a Bellows) heats either like a fed blaze burner, so steam engines and heated recipes no longer wait for blazes. Heat
-from under the furnace passes up unchanged, and a lit furnace burns its fuel whether or not the boiler or basin has
+**The Beehive Oven.** Thirty-two Bricks, a 3 by 3 footing and three rings round a hollow middle with a gap in the front
+of the lowest ring for its door, form a **Beehive Oven** as the last one is laid. Fuel goes in its firebox, low in the
+front, lit and put out as a Furnace's is, and burns twice as fast. Its brickwork warms toward what burns, about a level
+every half minute (wood Warm, coal and charcoal Hot, Coal Coke Searing), and holds its heat long after the fire is out,
+firing on as it cools; goggles show how hot it is and how long till the next level. Sixteen pieces fire side by side
+on its floor, put in at its door, its walls or down its chimney, by hand, hopper, chute or funnel; what is done waits
+inside, for an empty hand or a hopper or chest under its footing. Coal charged into a Hot oven cokes on its own gas,
+which keeps the oven Hot with no fuel at all; its tar burns away, and nothing it gives off is kept. A crucible on its
+top is as hot as its chamber, and a boiler or basin on its chimney mouth boils or heats at Searing. Heat under its
+hearth passes up through it, so only a superheated blaze burner there makes it Blazing.
+
+**Steam and mixing.** A Furnace or a Beehive Oven heats a Create steam boiler or basin standing on it. A Warm or Hot
+fire only keeps a boiler simmering, as a campfire would, and is too cool for heated recipes, and a Furnace's own fire
+goes no hotter; a Searing oven (Coal Coke, or charcoal fanned by a Bellows) heats either like a fed blaze burner, so
+steam engines and heated recipes no longer wait for blazes. Heat from under a furnace passes up unchanged, and a lit furnace burns its fuel whether or not the boiler or basin has
 work, firing its chamber at the same time. Superheating takes a blaze burner, or a Steel Furnace burning hydrogen or
 ethylene at Blazing.
 
 **Bellows.** A Create-powered Bellows blows into the block its nozzle faces. A furnace there, or a furnace standing on
-a fire there, burns one heat level hotter (up to Searing), and fuel it fans burns twice as fast; a campfire it blows
-into cooks twice as fast. So a campfire-heated furnace reaches Hot with no fuel, and a lava-heated one reaches
-Searing. It works at any speed (2 su per RPM); a crank at the back pumps the lid once per turn. It is made of planks,
-leather and a brick round a wooden shaft, with no andesite alloy, so a charcoal fire it fans is a way to Searing
-before there is any Coal Coke.
+a fire there, burns one heat level hotter (a Furnace's fire up to Hot, a Beehive Oven's, blown into its footing, up to
+Searing), and fuel it fans burns twice as fast; a campfire it blows into cooks twice as fast. So a campfire-heated
+Furnace reaches Hot with no fuel. It works at any speed (2 su per RPM); a crank at the back pumps the lid once per turn. It is made of planks,
+leather and a brick round a wooden shaft, with no andesite alloy, so charcoal it fans in a Beehive Oven is a way to
+Searing before there is any Coal Coke.
 
-**Bloom iron.** Iron ore no longer smelts. A Searing furnace fires bog iron, hematite, magnetite or raw iron into a glowing **Iron Bloom**; four strikes on
+**Bloom iron.** Iron ore no longer smelts. A Searing Beehive Oven (or a Furnace over a fed Blaze Burner) fires bog iron, hematite, magnetite or raw iron into a glowing **Iron Bloom**; four strikes on
 an anvil (or one Mechanical Press) beat out an ingot and often **Slag**, which fertilises like bone meal and washes
 back into iron nuggets.
 Before there is iron for an anvil, a **Stone Anvil** (smooth stone, stone and cobblestone in the anvil's pattern) does
@@ -96,7 +109,7 @@ the striking: it has no menu, cracks as you work it, and crumbles after about fi
 Blazing gives two blooms. Ancient debris needs a Blazing furnace.
 
 **Steel.** Four iron ingots, four Coal Coke and a clay ball to seal them make a **Cementation Pack**. Fired at Searing,
-from any heat source, the iron soaks up carbon and comes out as four **Blister Steel**, the slowest firing there is.
+in a Beehive Oven or over a fed Blaze Burner, the iron soaks up carbon and comes out as four **Blister Steel**, the slowest firing there is.
 Blister steel is brittle, and only a Mechanical Press beats it into a **steel ingot**. Ingots press into **steel
 sheets**, and a sheet applied to a stripped log makes **Steel Casing**, the way Create makes its casings.
 
@@ -261,7 +274,7 @@ aluminium), draw what Power Grid's draws, and hold, rust or melt as their metal'
 Brass Mechanical Pump's handwheel does its job, and one from an older world is Power Grid's pump.
 
 **The Crucible.** A fired clay pot hung on a shaft, its clay a dark fired brown. It melts ingots, nuggets, sheets,
-blocks and ore (90 mB an ingot) with the heat under it, a lit Furnace it stands on as hot as the Furnace burns: tin, lead and solder at Warm; zinc and aluminium at Hot; copper, gold, brass
+blocks and ore (90 mB an ingot) with the heat under it, a lit Furnace or a Beehive Oven's top it stands on as hot as that burns: tin, lead and solder at Warm; zinc and aluminium at Hot; copper, gold, brass
 and bronze at Searing; iron, steel and netherite over a superheated Blaze Burner. Metal tools and armour, Create's
 diving gear among them, melt into half the metal they were made of. Metals that meet in it join as brass, bronze
 (copper and tin), solder (tin and lead), steel (iron and a Coal Coke) or netherite (gold and netherite scrap). Turning its shaft tips it over to pour whatever rises over its lip into what is in front: a **Sand
@@ -317,8 +330,8 @@ out of carbolic oil; a **separating funnel** shakes the strained oil with causti
 creosote, the heavy layer out of its tap and the light out of its neck; and a coil condenser standing on a round flask
 makes a **reflux flask**, which cooks what a heated basin mixes from fluids alone. Sodium phenolate stirred with CO2 in
 a vat gives **phenol**. CO2 comes from fermenting and from limestone fired at Searing into **quicklime** (slaked in
-water, it mixes with soda ash from kelp ash into caustic soda and chalk); let loose, it sinks into low places and
-smothers what breathes there. Vinegar takes the patina off copper, poured or from a Spout. A heated basin working
+water, it mixes with soda ash from kelp ash into caustic soda and chalk): a Furnace over a fed Blaze Burner keeps it, a
+Beehive Oven lets it up its chimney. Let loose, it sinks into low places and smothers what breathes there. Vinegar takes the patina off copper, poured or from a Spout. A heated basin working
 ethanol, methanol or ethylene dichloride loses a quarter as much again as vapour unless a coil condenser is fitted to
 its side. Lab glass is nearly clear, with a thin white line along the outer edges of a piece so its shape shows,
 and a glint in the corner of each face, as vanilla's glass has. Any piece clicked onto a **lab bench**, a rod on a small

@@ -2,7 +2,6 @@ package com.mcremix.ponder;
 
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.registry.ModItems;
-import com.mcremix.registry.ModOres;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.kinetics.steamEngine.PoweredShaftBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
@@ -70,30 +69,29 @@ public class BoilerScenes {
 			.placeNearTarget();
 		scene.idle(90);
 
+		// a Furnace's own fire goes no hotter than Hot, coke or not (0.112.0): boiling takes Searing
 		scene.overlay().showControls(firebox, Pointing.LEFT, 30).rightClick().withItem(ModItems.COAL_COKE.asStack());
 		scene.idle(10);
 		HeatScenes.setKiln(scene, util, kiln, empty, ModItems.COAL_COKE.asStack(8), ItemStack.EMPTY,
-			HeatLevel.SEARING, false);
-		power(scene, util, tank, shaft, true);
-		scene.overlay().showText(90)
+			HeatLevel.HOT, false);
+		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.colored(PonderPalette.GREEN)
-			.text("A Searing fire boils it like a fed Blaze Burner. Burn Coal Coke, or fan charcoal with a Bellows")
+			.colored(PonderPalette.RED)
+			.text("Coal Coke burns no hotter here: a Furnace's own fire stops at Hot. Boiling takes Searing, as on a Beehive Oven's chimney mouth")
 			.pointAt(firebox)
 			.placeNearTarget();
-		scene.idle(100);
+		scene.idle(110);
 
 		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.colored(PonderPalette.RED)
-			.text("Heat from under the furnace passes straight through. Only fuel burnt inside boils it harder")
+			.text("Heat from under the furnace passes straight through, so a fed Blaze Burner beneath it boils the boiler")
 			.pointAt(util.vector().blockSurface(kiln, Direction.WEST).add(0, -0.45, 0))
 			.placeNearTarget();
 		scene.idle(100);
 
-		HeatScenes.setKiln(scene, util, kiln, new ItemStack[] { ModOres.HEMATITE.asStack(4),
+		HeatScenes.setKiln(scene, util, kiln, new ItemStack[] { new ItemStack(Items.SAND, 8),
 			new ItemStack(Items.CLAY_BALL, 8), ItemStack.EMPTY, ItemStack.EMPTY }, ModItems.COAL_COKE.asStack(7),
-			ItemStack.EMPTY, HeatLevel.SEARING, true);
+			ItemStack.EMPTY, HeatLevel.HOT, true);
 		scene.overlay().showText(90)
 			.attachKeyFrame()
 			.text("Lit, it burns its fuel whether the engine runs or not, and fires its chamber meanwhile")

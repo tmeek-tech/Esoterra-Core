@@ -252,15 +252,15 @@
 				"2A80B98CAA7D70AF"
 			]
 			description: [
-				"A Furnace heats a boiler or basin on top by the fuel burning inside. &cSearing&r boils it like a fed Blaze Burner; &eWarm&r or &6Hot&r only keeps it simmering. Heat from under the Furnace passes up as it is."
+				"A Furnace's own fire only keeps a boiler on it simmering. A Beehive Oven boils one on its chimney mouth once it's &cSearing&r, like a fed Blaze Burner. Heat from under a Furnace passes up as it is."
 				""
 				"Pump it water, and steam power needs no trip to the Nether. Brass, iron and steel have engines of their own, each for tanks of its own metal."
 				""
-				"&7Ponder: the Furnace, or any steam engine.&r"
+				"&7Ponder: the Beehive Oven, or any steam engine.&r"
 			]
 			id: "725B92E4A0AFD45D"
 			rewards: [ ]
-			subtitle: "A Furnace under a boiler"
+			subtitle: "A fire under a boiler"
 			tasks: [
 				{
 					id: "051720904CC86BCD"

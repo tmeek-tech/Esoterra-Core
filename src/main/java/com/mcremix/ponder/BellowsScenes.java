@@ -5,7 +5,6 @@ import com.mcremix.kiln.KilnBlock;
 import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModMetals;
-import com.mcremix.registry.ModOres;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.ponder.api.PonderPalette;
@@ -79,22 +78,23 @@ public class BellowsScenes {
 		scene.idle(10);
 		// facing the camera, since the bellows covers its west side
 		scene.world().setBlock(fire, ModBlocks.KILN.getDefaultState().setValue(KilnBlock.FACING, Direction.NORTH), true);
-		HeatScenes.setKiln(scene, util, fire, new ItemStack[] { ModOres.HEMATITE.asStack(8), ItemStack.EMPTY,
-			ItemStack.EMPTY, ItemStack.EMPTY }, new ItemStack(Items.CHARCOAL, 6), ItemStack.EMPTY, HeatLevel.SEARING, true);
+		// wood, fanned from Warm to Hot: a Furnace's own fire goes no hotter (0.112.0)
+		HeatScenes.setKiln(scene, util, fire, bronze, new ItemStack(Items.OAK_PLANKS, 6), ItemStack.EMPTY,
+			HeatLevel.HOT, true);
 		scene.idle(10);
 		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("Or blow straight into the furnace: its fuel burns a level hotter, but twice as fast. Charcoal reaches Searing")
+			.text("Or blow straight into the furnace: its fuel burns a level hotter, but twice as fast. Even wood reaches Hot")
 			.pointAt(util.vector().blockSurface(fire, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(100);
 
-		scene.overlay().showText(80)
+		scene.overlay().showText(90)
 			.colored(PonderPalette.RED)
-			.text("Bellows can't light a cold furnace, and no amount of puffing gets past Searing. For Blazing, try a superheated Blaze Burner underneath")
+			.text("Bellows can't light a cold furnace, and no amount of puffing gets a Furnace past Hot. Fanned at its footing, a Beehive Oven reaches Searing")
 			.pointAt(util.vector().blockSurface(fire, Direction.NORTH))
 			.placeNearTarget();
-		scene.idle(90);
+		scene.idle(100);
 
 		scene.world().setBlock(fire, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.FACING, Direction.WEST), true);
 		scene.world().modifyBlockEntityNBT(util.select().position(fire), CampfireBlockEntity.class, nbt -> {

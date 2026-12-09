@@ -554,6 +554,69 @@ def lang():
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))
 
 
+# ------------------------------------------------------------------------------------------------ Ponder
+
+def oven_blocks(b, origin, facing='west', heat=0, lit=False):
+    """A whole formed oven into a Ponder schematic, its lowest north-west corner at origin, its door to `facing`; its
+    heart's block entity comes with its block, and each scene sets what it holds."""
+    ox, oy, oz = origin
+    for part in range(PARTS):
+        x, y, z = BF.turned((part % 3, part // 9, part // 3 % 3), facing, 3)
+        b[(ox + x, oy + y, oz + z)] = ('esoterra_core:beehive_oven', {
+            'part': str(part), 'facing': facing, 'heat': str(heat),
+            'lit': 'true' if lit and part == FIREBOX else 'false'})
+
+
+def ponder():
+    """
+    The oven's three scenes' schematics (com.mcremix.ponder.OvenScenes), the oven faced west in each, its door and
+    firebox to the front left of a Ponder scene, as the Furnace's are.
+
+    beehive_oven/intro, 7 by 7, out of doors: an oven from (2, 1, 2), its firebox at (2, 1, 3) and door at (2, 2, 3); a
+    Bellows at (3, 1, 1) blowing south into its footing, turned by a creative motor at (3, 1, 0); logs stacked along the
+    east edge, and a barrel with a lantern on it in the south-east corner.
+
+    beehive_oven/coking, 7 by 7, out of doors: the same oven; a heap of coal blocks along the east edge where the logs
+    were, and the barrel and lantern.
+
+    beehive_oven/basin, 5 by 5, on the hearth: an oven from (1, 1, 1), its chimney mouth at (2, 4, 2) with a basin on it
+    at (2, 5, 2) and a mixer over that at (2, 7, 2); a cogwheel beside the mixer at (3, 7, 2) turns it, driven up out of
+    a gearbox at (3, 6, 2) by a creative motor at (4, 6, 2) on a mud brick pillar standing beside the oven from
+    (4, 1, 2), clear of its body; logs along the south edge.
+    """
+    b = {}
+    G.plate(b, 7, 'field')
+    oven_blocks(b, (2, 1, 2))
+    b[(3, 1, 1)] = ('esoterra_core:bellows', {'facing': 'south'})
+    b[(3, 1, 0)] = ('create:creative_motor', {'facing': 'south'})
+    G.woodpile(b, [(6, 2), (6, 3), (6, 4)], 'z')
+    G.prop(b, (6, 1, 6), G.barrel())
+    G.prop(b, (6, 2, 6), G.lantern())
+    G.save_structure('beehive_oven/intro', (7, 6, 7), b)
+
+    b = {}
+    G.plate(b, 7, 'field')
+    oven_blocks(b, (2, 1, 2))
+    for pos in ((6, 1, 2), (6, 1, 3), (6, 1, 4), (6, 2, 3), (5, 1, 3)):
+        G.prop(b, pos, ('minecraft:coal_block', {}))
+    G.prop(b, (6, 1, 6), G.barrel())
+    G.prop(b, (6, 2, 6), G.lantern())
+    G.save_structure('beehive_oven/coking', (7, 6, 7), b)
+
+    b = {}
+    G.plate(b, 5, 'hearth')
+    oven_blocks(b, (1, 1, 1))
+    b[(2, 5, 2)] = ('create:basin', {'facing': 'down'})
+    b[(2, 7, 2)] = ('create:mechanical_mixer', {})
+    b[(3, 7, 2)] = ('create:cogwheel', {'axis': 'y', 'waterlogged': 'false'})
+    b[(3, 6, 2)] = ('create:gearbox', {'axis': 'z'})
+    b[(4, 6, 2)] = ('create:creative_motor', {'facing': 'west'})
+    for y in range(1, 6):
+        b[(4, y, 2)] = ('minecraft:mud_bricks', {})
+    G.woodpile(b, [(1, 4), (2, 4), (3, 4)], 'x')
+    G.save_structure('beehive_oven/basin', (5, 8, 5), b)
+
+
 def run(gen):
     global G
     G = gen
@@ -565,3 +628,4 @@ def run(gen):
     blockstate()
     tags()
     lang()
+    ponder()

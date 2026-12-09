@@ -36,7 +36,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -292,6 +295,53 @@ public class BeehiveOvenTests {
 			h.assertTrue(blooms == 16, "sixteen blooms should be done together after 15 s at Searing, " + blooms + " are");
 			h.succeed();
 		});
+	}
+
+	/**
+	 * Automation reaches the oven at its parts: a hopper on its chimney mouth charges the chamber, one at its firebox
+	 * feeds the fire without lighting it, and what is done goes down into a chest under its footing. Nothing is pulled
+	 * back out of the chamber.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 500)
+	public static void hoppersChargeItAndAChestUnderItTakesWhatIsDone(GameTestHelper h) {
+		BlockPos at = p(5, 2, 5);
+		Direction facing = Direction.NORTH;
+		BeehiveOvenBlockEntity oven = oven(h, at, facing);
+		// fired a while ago: Searing still, with the fire out
+		bricks(oven, 1000);
+		BlockPos top = part(at, BeehiveOven.CROWN, facing).above();
+		h.setBlock(top, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
+		((HopperBlockEntity) h.getBlockEntity(top)).setItem(0, new ItemStack(Items.RAW_IRON, 4));
+		BlockPos front = part(at, BeehiveOven.FIREBOX, facing).relative(facing);
+		h.setBlock(front, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, facing.getOpposite()));
+		((HopperBlockEntity) h.getBlockEntity(front)).setItem(0, new ItemStack(Items.COAL, 4));
+		BlockPos under = part(at, 0, facing).below();
+		h.setBlock(under, Blocks.CHEST);
+		IItemHandler chamber = oven.partCapability(ForgeCapabilities.ITEM_HANDLER, BeehiveOven.DOOR)
+			.orElseThrow(IllegalStateException::new);
+		h.startSequence()
+			.thenWaitUntil(() -> {
+				int charged = 0;
+				for (int slot = 0; slot < BeehiveOvenBlockEntity.CHAMBER_SLOTS; slot++)
+					charged += oven.getChamberItem(slot).is(Items.RAW_IRON) ? oven.getChamberItem(slot).getCount() : 0;
+				h.assertTrue(charged + trayCount(oven, ModItems.IRON_BLOOM.get()) == 4,
+					"the hopper on its chimney mouth should charge four raw iron, " + charged + " are in");
+				h.assertTrue(oven.getFuelItem().is(Items.COAL) && oven.getFuelItem().getCount() == 4,
+					"the hopper at its firebox should feed it four coal: " + oven.getFuelItem());
+			})
+			.thenExecute(() -> {
+				h.assertFalse(oven.isLit(), "a hopper feeding it fuel should not light it");
+				h.assertTrue(chamber.extractItem(0, 4, false).isEmpty(), "nothing should be pulled out of its chamber");
+			})
+			.thenWaitUntil(() -> {
+				ChestBlockEntity chest = (ChestBlockEntity) h.getBlockEntity(under);
+				int blooms = 0;
+				for (int i = 0; i < chest.getContainerSize(); i++)
+					blooms += chest.getItem(i).is(ModItems.IRON_BLOOM.get()) ? chest.getItem(i).getCount() : 0;
+				h.assertTrue(blooms == 4, "the chest under its footing should get four blooms, has " + blooms);
+			})
+			.thenExecute(() -> h.assertFalse(oven.hasOutput(), "nothing done should be left in it"))
+			.thenSucceed();
 	}
 
 	/**

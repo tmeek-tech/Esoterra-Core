@@ -39,6 +39,10 @@ names players won't know, keeping only a name on the thing (Bessemer) or one eve
 no quest mentions JEI (Taran: "Don't mention JEI in any of the quests. Assume the player already knows how to use
 JEI.").
 
+0.112.0 (Taran, 2026-12-09: "Can you add a beehive oven for smelting anything above hot?"): a Furnace's own fire stops at
+Hot, so the Searing milestone is the Beehive Oven (its key kept), opened by Coal Coke or the Bellows, either of which
+gets an oven Searing; the quests about coke, the Bellows, the crucible, steam and blister steel follow it.
+
 0.102.0 (Taran, 2026-12-05: "Can you put all the quests about the new Create mechanics into other chapters where they
 fit naturally? Also go ahead and tweak the mechanics if it fits the modpack's progression better."): the Turning, Heat
 and Cooling chapter is gone, each of its quests sitting where a player first meets what it's about. The Hearth takes
@@ -206,8 +210,8 @@ c.q('hot', 4, 0, 'Hot: Glass and Roasting', 'Charcoal and coal burn Hot', [
 ], [item('minecraft:glass')], deps=['charcoal', 'light'])
 c.q('crucible', 4, 1, 'The Crucible', 'Melting by the heat below', [
 	"Clay shaped like a pot and fired {Hot} becomes a crucible. It melts what goes in by the heat underneath, a lit "
-	"Furnace as hot as it burns: tin and lead at {Warm}, zinc at {Hot}, copper and gold at {Searing}, iron and steel "
-	"only at {Blazing}.",
+	"Furnace or a Beehive Oven's top as hot as it burns: tin and lead at {Warm}, zinc at {Hot}, copper and gold at "
+	"{Searing}, iron and steel only at {Blazing}.",
 	"Ores melt too, some hotter than their metal, and metals that meet inside alloy. Old tools melt for half the metal "
 	"that went into them.",
 	"@Ponder: the crucible.",
@@ -225,30 +229,37 @@ c.q('tin_lead', 5, 2, 'Tin and Lead', 'Soft metals from heavy ores', [
 	"Neither does much alone: tin hardens copper into bronze, and with lead makes solder.",
 ], [item('esoterra_core:tin_ingot'), item('esoterra_core:lead_ingot')], deps=['pour'])
 c.q('coke', 5, 0, 'Coal Coke', 'Coal baked hotter', [
-	"Fire coal at {Hot} and it cokes into Coal Coke, which burns {Searing}, the heat iron needs, and lasts twice as "
-	"long. Iron was first smelted with coke in 1709, so ironworks no longer had to eat forests: a furnace on charcoal "
-	"could clear a square kilometre of woodland a year.",
+	"Fire coal at {Hot} and it cokes into Coal Coke, which lasts twice as long and burns {Searing} in a Beehive Oven, "
+	"the heat iron needs. Iron was first smelted with coke in 1709, so ironworks no longer had to eat forests: a "
+	"furnace on charcoal could clear a square kilometre of woodland a year.",
 	"Coking also leaves coal tar in a tank inside the Furnace. Past a bucket it burns off at the chimney, so ignore it "
 	"for now. Later, that black goo is one of the most useful things you make.",
 ], [item('esoterra_core:coal_coke')], deps=['hot'])
 # the Bellows (0.102.0: wood, leather and clay, no andesite alloy) fans charcoal to Searing, a second road there
 c.q('bellows', 5, -1, 'The Bellows', 'One level hotter', [
-	"A turning Bellows blows into whatever its nozzle faces. A fire it fans burns a level hotter, up to {Searing}, and "
-	"its fuel twice as fast. A fanned campfire under a Furnace makes it {Hot} for free.",
-	"So charcoal reaches {Searing} with no coke at all, hot enough to melt copper, as Egyptian smiths knew: a tomb "
-	"painting 3,500 years old shows them heating a crucible on leather bellows, each worker rocking from one bag to "
-	"the other and pulling the empty one up by a string.",
+	"A turning Bellows blows into whatever its nozzle faces. A fire it fans burns a level hotter, and its fuel twice as "
+	"fast: a Furnace's up to {Hot}, so a fanned campfire under one makes it {Hot} for free, and a Beehive Oven's up to "
+	"{Searing}, blown into its footing.",
+	"So in an oven charcoal reaches {Searing} with no coke at all, hot enough to melt copper, as Egyptian smiths knew: "
+	"a tomb painting 3,500 years old shows them heating a crucible on leather bellows, each worker rocking from one "
+	"bag to the other and pulling the empty one up by a string.",
 	"Turn it with a hand crank, or a water wheel, which takes a wooden shaft and no andesite alloy.",
 	"@Ponder: the Bellows.",
 ], [item('esoterra_core:bellows')], deps=['hot'])
-c.q('searing', 6, 0, 'Searing', 'The heat iron needs', [
-	"Get a Furnace to {Searing}: Coal Coke or blaze rods in the firebox, charcoal under a Bellows, or soul fire, a soul "
-	"campfire or a fed Blaze Burner underneath.",
-	"{Searing} is where copper, iron, steel and brass begin, and a basin on a {Searing} Furnace counts as heated, as "
-	"on a fed Blaze Burner. Goggles show a Furnace's exact heat, its fuel and what each slot is waiting for, and a "
-	"comparator reads its heat.",
-], [look('esoterra_core:kiln[heat=3]', 'Look at a Searing Furnace', 'esoterra_core:coal_coke')], deps=['coke', 'bellows'],
-	any_dep=True, **MILESTONE)
+# since 0.112.0 a Furnace's own fire stops at Hot: Searing is the Beehive Oven's, on coke or charcoal under a Bellows,
+# so either of those opens it (the key is kept, so Bloom Iron and the alloys still hang off it)
+c.q('searing', 6, 0, 'The Beehive Oven', 'Searing, the heat iron needs', [
+	"A Furnace's own fire stops at {Hot}. For {Searing}, lay thirty-two Bricks: a footing, then three rings round a "
+	"hollow middle, the lowest with a gap in front for its door. Burn Coal Coke in its firebox, or charcoal with a "
+	"Bellows blowing into its footing.",
+	"Its brickwork takes about half a minute to warm each level, and holds the heat long after the fire's out. Sixteen "
+	"pieces fire at once, and coal charged into a {Hot} oven cokes on its own gas, as in the ovens that once lined "
+	"Pennsylvania's coalfields: 38,000 of them in one district in 1913, making half of America's coke.",
+	"{Searing} is where copper, iron, steel and brass begin. A basin on its chimney mouth counts as heated and a boiler "
+	"boils. A fed Blaze Burner or soul fire under a Furnace gives {Searing} too.",
+	"@Ponder: the Beehive Oven. Goggles show how hot its brickwork is and how long till the next level.",
+], [look('esoterra_core:beehive_oven[heat=3]', 'Look at a Searing Beehive Oven', 'esoterra_core:beehive_oven')],
+	deps=['coke', 'bellows'], any_dep=True, icon='esoterra_core:beehive_oven', **MILESTONE)
 c.q('copper', 6, 1, 'Copper', 'The first metal machines want', [
 	"Copper melts at {Searing}. Native copper and malachite go into the crucible as they are, chalcopyrite once it's "
 	"roasted into matte.",
@@ -386,12 +397,12 @@ c.q('pipes', 2, 1, 'Every Pipe Has a Ceiling', 'Fluids are hot or cold too', [
 	"metals never join.",
 	"@Tooltips say how hot a fluid each part takes.",
 ], [item('create:mechanical_pump')], deps=['press', 'hearth:copper'])
-c.q('boiler', 3, 2, 'Steam from Fire', 'A Furnace under a boiler', [
-	"A Furnace heats a boiler or basin on top by the fuel burning inside. {Searing} boils it like a fed Blaze Burner; "
-	"{Warm} or {Hot} only keeps it simmering. Heat from under the Furnace passes up as it is.",
+c.q('boiler', 3, 2, 'Steam from Fire', 'A fire under a boiler', [
+	"A Furnace's own fire only keeps a boiler on it simmering. A Beehive Oven boils one on its chimney mouth once it's "
+	"{Searing}, like a fed Blaze Burner. Heat from under a Furnace passes up as it is.",
 	"Pump it water, and steam power needs no trip to the Nether. Brass, iron and steel have engines of their own, each "
 	"for tanks of its own metal.",
-	"@Ponder: the Furnace, or any steam engine.",
+	"@Ponder: the Beehive Oven, or any steam engine.",
 ], [item('create:steam_engine')], deps=['pipes'])
 
 # ---------------------------------------------------------------- 3. Steel
@@ -400,8 +411,9 @@ c.q('pack', 0, 0, 'A Cementation Pack', 'Iron sealed in coke', [
 	"Sealed in a pack of coke, iron soaks up carbon, as the bars in old cementation furnaces did.",
 ], [item('esoterra_core:cementation_pack')], deps=['bloom_iron:iron', 'hearth:coke'])
 c.q('blister', 1, 0, 'Blister Steel', 'The slowest firing there is', [
-	"Fire a pack at {Searing}, from any heat source, and it comes out as Blister Steel. It's the slowest firing there "
-	"is, so start it and go do something else: real cementation furnaces baked their bars for a week or more.",
+	"Fire a pack at {Searing}, in a Beehive Oven or over a fed Blaze Burner, and it comes out as Blister Steel. It's "
+	"the slowest firing there is, so start it and go do something else: real cementation furnaces baked their bars for "
+	"a week or more.",
 	"Blister steel is brittle, its skin bubbled with blisters, and crafts into nothing.",
 	"@Ponder: the cementation pack.",
 ], [item('esoterra_core:blister_steel')], deps=['pack'])

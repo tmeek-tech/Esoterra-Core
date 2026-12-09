@@ -7,7 +7,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraftforge.common.ForgeHooks;
 
-/** Fuel decides how hot a kiln can burn by itself: wood is Warm, charcoal and coal Hot, coke and blaze rods Searing. */
+/**
+ * Fuel decides how hot a fire can burn by itself: wood is Warm, charcoal and coal Hot, coke and blaze rods Searing. A
+ * Furnace's own fire stops at Hot ({@link KilnBlockEntity#fireCap}); a beehive oven's burns as hot as its fuel.
+ */
 public class KilnFuels {
 
 	public static boolean isFuel(ItemStack stack) {
