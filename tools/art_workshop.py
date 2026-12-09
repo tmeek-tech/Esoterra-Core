@@ -609,83 +609,133 @@ OPTIONS['crucible'] = {
 # ================================================================================================ fire bricks
 #
 # Fire Bricks (0.113.0, Taran's card on the Beehive Oven: "Fire bricks, a new block"): balls of fire clay fired Hot into
-# a pale buff brick that takes the heat a Beehive Oven holds. Laid in running bond as vanilla's bricks are, four courses
-# to a block and two bricks to a course, but in fire clay's own buff, the joints thin and sunk in shadow: each brick lit
-# along its top and left end (l, h at its corner), shaded along its foot and right end (d), the joint darkest under its
-# corner (o). Three firings' tones, buff (h l m d), cream (k c b) and rosy (r q p), and a few iron specks (s), the dark
-# spots fire clay always fires with. One drawing for the block, its stairs, slab and wall and every face of the Beehive
-# Oven (gen_oven.py draws its walls, cone and lining from FIRE_BRICK, recoloured letter for letter by heat).
-FIRE_BRICK = rows_of('''
-    hlllllmjhkkkkkcj
-    lmmsmmdjkcccccbj
-    mddddddjcbbbbbbj
-    jjjjjjjojjjjjjjo
-    rrqjhlllllmjrrrr
-    qqpjlmmmmsdjrqqq
-    pppjmddddddjqppp
-    jjjojjjjjjjojjjj
-    hkkkkkcjhlllllmj
-    kcccccbjlmmmmmdj
-    cbbbbbbjmddddsdj
-    jjjjjjjojjjjjjjo
-    llmjrrrrrrqjhlll
-    msdjrqqqqqpjlmmm
-    dddjqppppppjmddd
-    jjjojjjjjjjojjjj
-''')
-# a loose fire brick as an item, lying with its long side to the front: its top (l) lit along its near edges (h), its
-# front (m, d at its foot) and left end (e, f) in shade, two specks on its top and one on its front
+# a pale buff brick that takes the heat a Beehive Oven holds. Redrawn in 0.114.0 (Taran: "Can you make the textures look
+# better?"): 0.113.0's were flat (a spread of 0.13 of the mean where vanilla's bricks have 0.19) and their iron specks,
+# near-black single pixels, read as holes. Now laid in running bond as vanilla's bricks are, four courses to a block and
+# two bricks to a course, each brick standing out of its joints as vanilla's do: lit along its top and left end (h, H at
+# its corner), its face (m), shaded along its foot (d) to its lower right corner (e), and the joints sunk in its shadow
+# (j, darkest where they cross, o). Three firings' tones in the same four steps, buff (H h m d e), cream (k c b a) and
+# rosy (r q p n); a spread of 0.21 of the mean, the darkest 2% 0.68 of it, as vanilla's bricks (0.19, 0.69). One drawing
+# for the block, its stairs, slab and wall and every face of the Beehive Oven (gen_oven.py draws its walls, cone and
+# lining from FIRE_BRICK, recoloured letter for letter by heat); the faint iron specks (s) and a few bricks flashed
+# orange by the kiln's flame (f u v w) are drawn too, a word apart on Taran's card (FIRE_BRICK_LOOK).
+FIRE_BRICK_LOOKS = {
+    'clean': rows_of('''
+        Hhhhhhmjkkkkkkcj
+        hmmmmmdjkcccccbj
+        mdddddejcbbbbbaj
+        jjjjjjjojjjjjjjo
+        rrqjHhhhhhmjrrrr
+        qqpjhmmmmmdjrqqq
+        ppnjmdddddejqppp
+        jjjojjjjjjjojjjj
+        kkkkkkcjHhhhhhmj
+        kcccccbjhmmmmmdj
+        cbbbbbajmdddddej
+        jjjjjjjojjjjjjjo
+        hhmjrrrrrrqjHhhh
+        mmdjrqqqqqpjhmmm
+        ddejqpppppnjmddd
+        jjjojjjjjjjojjjj
+    '''),
+    'specks': rows_of('''
+        Hhhhhhmjkkkkkkcj
+        hmmsmmdjkcccccbj
+        mdddddejcbbbbbaj
+        jjjjjjjojjjjjjjo
+        rrqjHhhhhhmjrrrr
+        qqpjhmmmmmdjrsqq
+        ppnjmdddddejqppp
+        jjjojjjjjjjojjjj
+        kkkkkkcjHhhhhhmj
+        kcccccbjhmsmmmdj
+        cbbbbbajmdddddej
+        jjjjjjjojjjjjjjo
+        hhmjrrrrrrqjHhhh
+        mmdjrqqqqqpjhmmm
+        ddejqpppppnjmddd
+        jjjojjjjjjjojjjj
+    '''),
+    'flashed': rows_of('''
+        Hhhhhhmjkkkkkkcj
+        hmmmmmdjkcccccbj
+        mdddddejcbbbbbaj
+        jjjjjjjojjjjjjjo
+        ffujHhhhhhmjffff
+        uuvjhmmmmmdjfuuu
+        vvwjmdddddejuvvv
+        jjjojjjjjjjojjjj
+        kkkkkkcjHhhhhhmj
+        kcccccbjhmmmmmdj
+        cbbbbbajmdddddej
+        jjjjjjjojjjjjjjo
+        hhmjffffffujHhhh
+        mmdjfuuuuuvjhmmm
+        ddejuvvvvvwjmddd
+        jjjojjjjjjjojjjj
+    '''),
+}
+FIRE_BRICK_LOOK = 'clean'
+FIRE_BRICK = FIRE_BRICK_LOOKS[FIRE_BRICK_LOOK]
+# a loose fire brick as an item, lying as vanilla's brick lies, long side to the front: its top (l) lit along its front
+# and left edges (H), its left end (e, f) and front (m, d at its foot) in shade, a speck on its top and one on its
+# front, its outline 0.5 of the body on the upper left (p) and 0.38 on the lower right (o)
 FIRE_BRICK_ITEM = rows_of('''
     ................
     ................
-    ................
     ..........pp....
-    .......pppllo...
-    ....pppllllllo..
-    .ppplllllslhhho.
-    .phlllslhhhmmmo.
-    .pehlhhhmmmmmmo.
-    .peeHmmmmmsdddo.
-    .pfehmmmdddoooo.
-    ..ofmdddooo.....
-    ...oooo.........
+    .......pppllpp..
+    ....ppplllllllp.
+    .ppplllllslllHHp
+    peHlllllllHHHmmo
+    peeHHllHHHmmmmmo
+    peeeeHHmmmmsmddo
+    pofeemmmmmdddooo
+    ..pfemmdddooo...
+    ...poddooo......
+    .....po.........
     ................
     ................
     ................
 ''')
 # The colours on Taran's card (Claude's pick, buff, built while it waits): fire clay fires pale buff, as most fire
-# bricks are; or light grey, as bricks of the purest, whitest clay; or dark red-brown, as bricks of clay with more iron
+# bricks are; or light grey, as bricks of the purest, whitest clay; or dark red-brown, as bricks of clay with more iron.
+# Each tone's four steps darken toward a warm brown and lighten toward cream, as vanilla's bricks shift their hue.
 FIRE_BRICK_COLOURS = {
-    'buff': {'h': '#E2C8A0', 'l': '#D8BA92', 'm': '#CCAC84', 'd': '#BD9C76', 'k': '#DDC59C', 'c': '#D3B98E',
-             'b': '#C2A77E', 'r': '#D4B293', 'q': '#C8A486', 'p': '#B79476', 'j': '#AA8B6B', 'o': '#98795B',
-             's': '#84624A'},
-    'grey': {'h': '#D2CFC8', 'l': '#C6C3BC', 'm': '#B8B5AE', 'd': '#A8A59E', 'k': '#CCCBC6', 'c': '#C0BFB9',
-             'b': '#AFAEA8', 'r': '#CBC5BC', 'q': '#BEB8AF', 'p': '#ADA79E', 'j': '#96938C', 'o': '#85827B',
-             's': '#6E655C'},
-    'red_brown': {'h': '#A8664A', 'l': '#9A5B41', 'm': '#8C5139', 'd': '#7C4631', 'k': '#A36A48', 'c': '#955F40',
-                  'b': '#835338', 'r': '#9C5A48', 'q': '#8E5040', 'p': '#7D4537', 'j': '#6A3B2B', 'o': '#5B3224',
-                  's': '#4A2A1E'},
+    'buff': {'H': '#E4CEAB', 'h': '#D9BF99', 'm': '#C9A97F', 'd': '#B6956F', 'e': '#AA8965',
+             'k': '#E5D1AD', 'c': '#D2BA90', 'b': '#BEA47E', 'a': '#B29672',
+             'r': '#D7B79B', 'q': '#C8A085', 'p': '#B58E73', 'n': '#A88268',
+             'f': '#CFA37A', 'u': '#C38E63', 'v': '#AF7E58', 'w': '#A27450',
+             'j': '#8B6F56', 'o': '#82644C', 's': '#9D704D'},
+    'grey': {'H': '#DDD9D2', 'h': '#CECBC3', 'm': '#B9B5AC', 'd': '#A5A199', 'e': '#98948C',
+             'k': '#DBD8D1', 'c': '#C3C1BA', 'b': '#AEACA5', 'a': '#A19E98',
+             'r': '#D2CCC3', 'q': '#BEB5AB', 'p': '#A9A198', 'n': '#9C948C',
+             'f': '#C4BAAC', 'u': '#B3A595', 'v': '#9F9385', 'w': '#92877B',
+             'j': '#7E7871', 'o': '#736E67', 's': '#887B6E'},
+    'red_brown': {'H': '#A36749', 'h': '#9A5F42', 'm': '#8E5339', 'd': '#7F4A33', 'e': '#75442F',
+                  'k': '#A76E4B', 'c': '#99613F', 'b': '#895638', 'a': '#7F4F34',
+                  'r': '#985848', 'q': '#8C4C40', 'p': '#7D4438', 'n': '#733E34',
+                  'f': '#AB653C', 'u': '#A0582F', 'v': '#8E4E2B', 'w': '#834828',
+                  'j': '#5A3C2F', 'o': '#53362A', 's': '#512D20'},
 }
 FIRE_BRICK_COLOUR = 'buff'
+# the item in each colour: its top in the block's lit steps, its end and front darker, as vanilla's brick item is
+FIRE_BRICK_ITEM_COLOURS = {
+    'buff': {'H': '#E1CAA6', 'l': '#D2B68E', 'e': '#B1906B', 'f': '#9C7A5A', 'm': '#9C7A5A', 'd': '#89664A',
+             's': '#9D704D', 'p': '#64543F', 'o': '#4C4030'},
+    'grey': {'H': '#D9D6CE', 'l': '#C5C2B9', 'e': '#A09C93', 'f': '#8A867E', 'm': '#8A867E', 'd': '#76726B',
+             's': '#887B6E', 'p': '#5D5B56', 'o': '#46453F'},
+    'red_brown': {'H': '#A16547', 'l': '#955A3F', 'e': '#7A4731', 'f': '#6A3D2B', 'm': '#6A3D2B', 'd': '#5A3425',
+                  's': '#512D20', 'p': '#472A1D', 'o': '#362016'},
+}
 
 
-def brick_item_palette(block):
-    """The item's palette from the block's: its top in the block's lit shades, its front and end darker by a share of
-    their own lightness, its outline 0.5 and 0.38 of the body beside it, its specks the block's."""
-    def times(c, k):
-        r, g, b, _ = H.colour(c)
-        return '#%02X%02X%02X' % (round(r * k), round(g * k), round(b * k))
-    m, l = block['m'], block['l']
-    return {'H': times(block['h'], 1.06), 'h': block['h'], 'l': l, 'm': times(m, 0.9), 'd': times(m, 0.78),
-            'e': times(l, 0.92), 'f': times(m, 0.85), 's': block['s'], 'p': times(m, 0.5), 'o': times(m, 0.38)}
-
-
-def fire_bricks(colour=None):
-    return H.draw(FIRE_BRICK, FIRE_BRICK_COLOURS[colour or FIRE_BRICK_COLOUR])
+def fire_bricks(colour=None, look=None):
+    return H.draw(FIRE_BRICK_LOOKS[look or FIRE_BRICK_LOOK], FIRE_BRICK_COLOURS[colour or FIRE_BRICK_COLOUR])
 
 
 def fire_brick_item(colour=None):
-    return H.draw(FIRE_BRICK_ITEM, brick_item_palette(FIRE_BRICK_COLOURS[colour or FIRE_BRICK_COLOUR]))
+    return H.draw(FIRE_BRICK_ITEM, FIRE_BRICK_ITEM_COLOURS[colour or FIRE_BRICK_COLOUR])
 
 
 texture('block/fire_bricks', fire_bricks)
@@ -698,10 +748,18 @@ OPTIONS['fire_brick_colour'] = {
                      ('fire_brick', lambda key=key: fire_brick_item(key))])
               for key in FIRE_BRICK_COLOURS},
 }
+OPTIONS['fire_brick_look'] = {
+    'title': 'Fire Bricks: clean, with faint iron specks, or with a few bricks flashed orange',
+    'cols': 3,
+    'looks': {key: (key + (' (as built)' if key == FIRE_BRICK_LOOK else ''),
+                    [('fire_bricks', lambda key=key: fire_bricks(look=key))])
+              for key in FIRE_BRICK_LOOKS},
+}
 
-# Fire clay (underclay), a block thick under every coal seam: the soil the coal swamps grew in, pale grey and soft, in
-# low lumps lit on their upper left (e d, b their shadowed sides) with the dark traces of the roots that grew through it
-# (r, t their ends), as fresh underclay shows them
+# Fire clay (underclay), a block thick under every coal seam: the soil the coal swamps grew in, a soft warm grey, in low
+# lumps barely lit on their upper left (e d, b their shadowed sides; a spread of 0.043 of the mean, as vanilla's clay's
+# 0.041), with two fine brown traces of the roots that grew through it (r, t their ends), as fresh underclay shows them.
+# Until 0.114.0 the roots were short near-black squiggles and read as scribbles.
 FIRE_CLAY = rows_of('''
     cceeeccccccccccc
     ceddddccccbbcccc
@@ -709,39 +767,39 @@ FIRE_CLAY = rows_of('''
     cddddbcccdddddcc
     ccdbbccccdddddcc
     ccccccbcccdbbccc
-    cccccbbcctrrcccc
-    ccccceecccccrtcc
-    cccedddddcccbbcc
-    cccddddddccceeed
+    cccccbbcccccccct
+    ccccceeccccctrrc
+    cccedddddcctbbcc
+    cccddddddcrceeed
     dccdddddbccedddd
-    bctccbbccccedddd
-    bccrrccccccddddd
-    edddctbceedcdbbb
-    ddddbccedddbccce
-    dddbccccdddccccc
+    bccccbbccccedddd
+    bcccccccccdddddd
+    edrrtcbceedcdbbb
+    ddddrtcedddbccce
+    dddbccrcdddccccc
 ''')
-FIRE_CLAY_COLOURS = {'e': '#C8C4B9', 'd': '#BEB9AD', 'c': '#B4AFA3', 'b': '#A9A498', 't': '#958F82', 'r': '#7F786C'}
-# a ball of it, as an item: round and soft, lit on its upper left (H h), shaded to its lower right (m d), a thumb's dent
-# (m) in its top; its outline 0.45 of the clay beside it
+FIRE_CLAY_COLOURS = {'e': '#C2BAA8', 'd': '#BDB5A5', 'c': '#B8B1A2', 'b': '#B3AA9B', 't': '#AE997E', 'r': '#A08A70'}
+# a lump of it, as an item, about the size of vanilla's clay ball: lit on its upper left (H h), mottled where the fingers
+# pressed it (h l), shaded to its lower right (m d); its outline about half the clay beside it (p, o)
 FIRE_CLAY_BALL = rows_of('''
     ................
     ................
     ................
-    .......pppo.....
-    .....pphhhlmo...
-    ....phHHhllllo..
-    ...phHhhllllmmo.
-    ..phhhhllmmllmdo
-    ..phhllllllllmdo
-    ..plllllllllmmdo
-    ..pllllllllmmddo
-    ...ollllllmmddo.
-    ...oommmmmmddo..
-    .....oommmddo...
-    .......ooooo....
+    ................
+    ......pppp......
+    ....pphHhlpp....
+    ...phHhhllmmo...
+    ...phhlhllmdo...
+    ..phhllllmllmo..
+    ..phlhllmmlmdo..
+    ..pllllllmmmdo..
+    ...olllmmmmdo...
+    ....oommddoo....
+    ......oooo......
+    ................
     ................
 ''')
-FIRE_CLAY_BALL_COLOURS = {'H': '#E4E0D6', 'h': '#D2CDC2', 'l': '#BEB9AD', 'm': '#A9A498', 'd': '#938E82',
-                          'p': '#67635B', 'o': '#55514A'}
+FIRE_CLAY_BALL_COLOURS = {'H': '#D7D2C9', 'h': '#C8C2B7', 'l': '#B9B2A5', 'm': '#A59E92', 'd': '#928B7F',
+                          'p': '#635C52', 'o': '#5A5349'}
 texture('block/fire_clay', lambda: H.draw(FIRE_CLAY, FIRE_CLAY_COLOURS))
 texture('item/fire_clay_ball', lambda: H.draw(FIRE_CLAY_BALL, FIRE_CLAY_BALL_COLOURS), wrap=False)
