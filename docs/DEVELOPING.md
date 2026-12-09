@@ -33,17 +33,36 @@ Needs JDK 17 (Gradle downloads one through the foojay toolchain resolver if none
 
 If `create_version=6.0.8-+` in `gradle.properties` does not resolve, set it to `6.0.7-281`.
 
+## Branches and releases
+
+`main` is the version players have: it moves only on a release, and each release is tagged `v<version>`. Work lands
+on `dev` first.
+
+- New work branches from `dev`, and its pull request merges into `dev`. A build takes the version above the last
+  build's (`mod_version` in `gradle.properties`), with a section in `docs/BUILD_NOTES.md` and `docs/TEST_REPORT.md`; a
+  change to only tools, GameTests or docs takes none.
+- A release moves `main` forward to the `dev` commit the published jar was built from, and tags it.
+  `python3 tools/release.py 0.116.0` shows what releasing 0.116.0 would do and lists the pull requests since the last
+  release, for the release notes; `--go` does it. It takes the newest `dev` commit at that version (docs merged after
+  the build go with it), only ever fast-forwards `main`, and stops, changing nothing, when the version is already
+  tagged or not above the last release's.
+- A fix that can't wait for the next release branches from `main` and merges into `main`, with a fourth number on the
+  version it fixes (0.116.0 fixed is 0.116.0.1). `python3 tools/release.py 0.116.0.1 --go` tags it; then `main` is
+  merged into `dev`, keeping `dev`'s own `mod_version`, so `dev` has the fix and the next release fast-forwards again.
+- `tools/quicktest.py` and `tools/look_preview.py` count a branch's changes from where it left `dev`, or `main` for a
+  fix.
+
 ## Testing only what a change touches
 
 Every GameTest takes about three and a half minutes in the cloud (four cores). A change to one system needs only that
 system's tests, and a texture or model change often needs no game at all:
 
 ```
-python3 tools/quicktest.py                 # the GameTests the changes since main touch, run, with why each was picked
+python3 tools/quicktest.py                 # the GameTests this branch's changes touch, run, with why each was picked
 python3 tools/quicktest.py --plan          # only the pick
 python3 tools/quicktest.py --tests 'Kiln*' FlintTests.flintKnaps   # these tests
 ./gradlew runGameTestServer -Pgametests=KilnTests,Crucible*        # the same filter, by hand
-python3 tools/look_preview.py              # the textures, models and block states changed since main, on their
+python3 tools/look_preview.py              # the textures, models and block states this branch changed, on their
                                            # blocks and items, drawn in 3D into build/look-preview/
 python3 tools/look_preview.py kiln arc_furnace --textures 'block/kiln_*'
 ```
@@ -137,10 +156,10 @@ most a quarter of its pixels standing alone. `gen_assets.py` imports the drawing
   `python3 tools/hand_drawn.py vanilla block/furnace_side create:block/andesite_casing` prints one as a grid with its
   colours. Shapes are lit from the upper left; faces that tile wrap; a family is one grid in many palettes (the rough
   metals are one drawing in thirteen metals' colours).
-- `python3 tools/look_preview.py` draws the textures changed since main on every block and item that shows them, in
+- `python3 tools/look_preview.py` draws the textures this branch changed on every block and item that shows them, in
   3D, without starting the game (see "Testing only what a change touches").
 - `python3 tools/sheet.py OUT.png block/kiln_embers ...` draws textures large and tiled three by three, so seams and
-  repeats show; `--before main OUT.png names` puts the old texture beside the new; `--options GROUP OUT.png` draws the
+  repeats show; `--before dev OUT.png names` puts the old texture beside the new; `--options GROUP OUT.png` draws the
   looks still open on one of Taran's cards (a drawing file's `OPTIONS`), so the answer is a word away.
 - Check a redrawn texture in game on its block, shaders off, before it ships.
 - Copper's kinetic parts (`tools/art_kinetic.py`, 0.110.0) are one grid a part in four palettes. Letters a to h are

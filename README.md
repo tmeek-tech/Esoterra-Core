@@ -156,7 +156,8 @@ Gameplay settings are per world, in `saves/<world>/serverconfig/esoterra_core-se
 
 ## Building from source
 
-Needs JDK 17 (Gradle fetches one if none is installed):
+The `main` branch is the version last released, and `dev` holds what comes next. Needs JDK 17 (Gradle
+fetches one if none is installed):
 
 ```
 ./gradlew build   # the jar is in build/libs/esoterra-core-1.20.1-<version>.jar

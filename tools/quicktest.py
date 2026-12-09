@@ -3,7 +3,8 @@
 
 The GameTests run side by side in one server (a batch at a time, every test of a batch at once), so what each test ran
 can't be told apart in a coverage recording the way Esoterra: Depths' unit tests are. A GameTest class is picked by what
-it names instead, for the files changed since main (committed, staged, unstaged and new):
+it names instead, for the files changed since this branch left dev (or main, for a fix to a release; committed,
+staged, unstaged and new):
   - it changed itself, or a helper of src/gametest it names changed (GT, Keys, FlintCount, ...);
   - its compiled code names a changed class of the mod (before a compile: the class's simple name in its source);
   - it names a class of the same package as a changed class: the changed system's tests (a change to
@@ -17,7 +18,7 @@ generator change not yet run.
 Usage (from the repo root or anywhere):
   python3 tools/quicktest.py                  pick the GameTests, run them (runGameTestServer -Pgametests=...)
   python3 tools/quicktest.py --plan           only show the pick and why
-  python3 tools/quicktest.py --since REF      changes since REF instead of since main's merge base
+  python3 tools/quicktest.py --since REF      changes since REF instead of since this branch left dev (or main)
   python3 tools/quicktest.py --files A B      as if A and B had changed (repo-relative paths)
   python3 tools/quicktest.py --tests 'Kiln*' FlintTests.flintKnaps   these (simple class names, Class.method, globs)
   python3 tools/quicktest.py --all            every GameTest (as ./gradlew runGameTestServer)
@@ -51,7 +52,7 @@ GENERATED = ("src/main/resources/assets/", "src/main/resources/data/")   # gen_a
 MAIN_CLASSES = ROOT / "build/classes/java/main"
 GT_CLASSES = ROOT / "build/classes/java/gametest"
 RUN_LOG = ROOT / "build/quicktest/last-run.log"
-DEFAULT_BRANCH = ("origin/main", "main")
+BASE_BRANCHES = ("origin/dev", "dev", "origin/main", "main")   # work branches from dev, a fix to a release from main
 COMPANION_CLASSES = {"CompanionTests"}       # their generated checks need -Pcompanions
 QUEST_CLASSES = {"QuestBookTests"}           # FTB Quests itself is only there with -Pquests
 
@@ -73,13 +74,24 @@ def git(*args):
 
 
 def merge_base(ref=None):
+    """The commit the changes are counted from, and what it is: REF itself if given, else where this branch left dev,
+    or main for a fix to a release: of the merge bases with those branches, the nearest (fewest commits behind HEAD;
+    on a tie dev's)."""
     if ref:
-        return git("rev-parse", "--verify", ref + "^{commit}").strip()
-    for b in DEFAULT_BRANCH:
+        return git("rev-parse", "--verify", ref + "^{commit}").strip(), ref
+    best = None
+    for b in BASE_BRANCHES:
         r = subprocess.run(["git", "merge-base", "HEAD", b], cwd=ROOT, capture_output=True, text=True)
-        if r.returncode == 0:
-            return r.stdout.strip()
-    raise RuntimeError("no main branch to compare with (a shallow clone? git fetch --depth=50 origin main): give --since")
+        if r.returncode != 0:
+            continue
+        base = r.stdout.strip()
+        ahead = int(git("rev-list", "--count", base + "..HEAD").strip())
+        if best is None or ahead < best[0]:
+            best = (ahead, base, b.split("/")[-1])
+    if best is None:
+        raise RuntimeError("no dev or main branch to compare with (a shallow clone? git fetch --depth=50 origin dev):"
+                           " give --since")
+    return best[1], "where this branch left " + best[2]
 
 
 def changed_files(base):
@@ -352,7 +364,7 @@ def run_gametests(patterns, args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plan", action="store_true", help="only show the pick")
-    ap.add_argument("--since", metavar="REF", help="changes since REF (default: where this branch left main)")
+    ap.add_argument("--since", metavar="REF", help="changes since REF (default: where this branch left dev or main)")
     ap.add_argument("--files", nargs="+", metavar="PATH", help="as if these files had changed")
     ap.add_argument("--tests", nargs="+", metavar="GLOB", help="these GameTest classes (simple names, Class.method, globs)")
     ap.add_argument("--all", action="store_true", help="every GameTest")
@@ -369,12 +381,12 @@ def main(argv=None):
         changed, note = sorted(set(args.files)), f"As if changed ({len(args.files)}):"
     else:
         try:
-            base = merge_base(args.since)
+            base, since = merge_base(args.since)
         except RuntimeError as e:
             say(str(e))
             return 2
         changed = changed_files(base)
-        note = f"{len(changed)} files changed since {base[:7]}" + ("" if args.since else " (where this branch left main)") + ":"
+        note = f"{len(changed)} files changed since {base[:7]}" + ("" if args.since else f" ({since})") + ":"
 
     patterns, pick, unseen = None, Pick(), []
     if args.all:
