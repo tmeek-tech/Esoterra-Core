@@ -78,12 +78,15 @@ legacyForge {
             gameDirectory = project.file('run/server')
             programArgument '--nogui'
         }
-        // ./gradlew runGameTestServer runs every test in src/gametest and exits
+        // ./gradlew runGameTestServer runs every test in src/gametest and exits. -Pgametests=KilnTests,Flint*,Class.method
+        // runs only those (src/gametest/.../QuickTests.java; tools/quicktest.py picks them from what changed)
         gameTestServer {
             type = 'gameTestServer'
             sourceSet = sourceSets.gametest
             gameDirectory = project.file('run/gametest')
-            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            def only = project.findProperty('gametests')
+            systemProperty 'forge.enabledGameTestNamespaces', only ? "${mod_id}_quick" : mod_id
+            if (only) systemProperty 'esoterra_core.gametests', only
         }
     }
 }
