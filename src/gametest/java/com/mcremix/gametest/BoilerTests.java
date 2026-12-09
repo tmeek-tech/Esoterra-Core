@@ -65,6 +65,11 @@ public class BoilerTests {
 		return Keys.of(lines);
 	}
 
+	/**
+	 * A Furnace under a boiler heats it as a blaze burner would by what heats it: its own fire, Hot at most since
+	 * 0.112.0, only keeps it simmering, coke and fanned charcoal too; a fed burner under it boils it, a superheated
+	 * one at 2. Its goggles say what would boil it.
+	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void kilnBoilsABoilerLikeABlazeBurner(GameTestHelper h) {
 		BlockPos coke = p(2, 2, 2), charcoal = p(6, 2, 2), fanned = p(10, 2, 2), noEngine = p(2, 2, 7),
@@ -89,9 +94,11 @@ public class BoilerTests {
 					+ boilerHeat(tank(h, kiln.above())) + ", fuel " + KilnTests.kiln(h, kiln).getFuelItem());
 			McRemix.LOGGER.info("[gametest] kiln boilers: {}", seen);
 			h.assertTrue(tank(h, coke.above()).boiler.attachedEngines == 1, "the steam engine should be on the boiler: " + seen);
-			h.assertTrue(boilerHeat(tank(h, coke.above())).equals("1"), "coke should boil the boiler at heat 1: " + seen);
+			h.assertTrue(boilerHeat(tank(h, coke.above())).equals("passive"),
+				"a Furnace's coke fire, Hot, should only simmer it: " + seen);
 			h.assertTrue(boilerHeat(tank(h, charcoal.above())).equals("passive"), "charcoal should only simmer it: " + seen);
-			h.assertTrue(boilerHeat(tank(h, fanned.above())).equals("1"), "fanned charcoal should boil it at heat 1: " + seen);
+			h.assertTrue(boilerHeat(tank(h, fanned.above())).equals("passive"),
+				"fanned charcoal, no hotter than Hot in a Furnace, should only simmer it: " + seen);
 			h.assertTrue(boilerHeat(tank(h, soulCampfire.above())).equals("passive"),
 				"a soul campfire under the kiln should only simmer it: " + seen);
 			h.assertTrue(boilerHeat(tank(h, superheated.above())).equals("2"),
@@ -105,10 +112,13 @@ public class BoilerTests {
 
 			String cokeLines = goggles(KilnTests.kiln(h, coke)), charcoalLines = goggles(KilnTests.kiln(h, charcoal)),
 				superLines = goggles(KilnTests.kiln(h, superheated));
-			h.assertTrue(cokeLines.contains("[esoterra_core.goggles.boiler.kindled]") && !cokeLines.contains("[esoterra_core.goggles.boiler.hint]"),
-				"goggles on the coke kiln: " + cokeLines);
-			h.assertTrue(charcoalLines.contains("[esoterra_core.goggles.boiler.passive]") && charcoalLines.contains("[esoterra_core.goggles.boiler.hint]"),
+			h.assertTrue(cokeLines.contains("[esoterra_core.goggles.boiler.passive]")
+				&& cokeLines.contains("[esoterra_core.goggles.boiler.hint_furnace]"), "goggles on the coke kiln: " + cokeLines);
+			h.assertTrue(charcoalLines.contains("[esoterra_core.goggles.boiler.passive]")
+				&& charcoalLines.contains("[esoterra_core.goggles.boiler.hint_furnace]"),
 				"goggles on the charcoal kiln: " + charcoalLines);
+			h.assertFalse(superLines.contains("[esoterra_core.goggles.boiler.hint_furnace]"),
+				"no hint on a kiln that boils its boiler: " + superLines);
 			h.assertTrue(superLines.contains("[esoterra_core.goggles.boiler.superheated]"), "goggles on the kiln over a superheated burner: " + superLines);
 			h.assertFalse(goggles(KilnTests.kiln(h, noEngine)).contains("esoterra_core.goggles.boiler"), "no boiler lines without an engine");
 			h.succeed();

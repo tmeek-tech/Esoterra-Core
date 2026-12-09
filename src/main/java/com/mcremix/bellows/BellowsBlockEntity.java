@@ -103,14 +103,14 @@ public class BellowsBlockEntity extends KineticBlockEntity {
 		BellowsTarget device = deviceFed();
 		if (device != null) {
 			if (!device.takesAir())
-				return line("sealed", ChatFormatting.GRAY);
+				return line(device.noAirKey(), ChatFormatting.GRAY);
 			if (device.isBoostedByBellows())
 				return line("fanning", ChatFormatting.GOLD);
-			if (device.getHeat() == HeatLevel.COLD)
+			// warm with no fire: its heat comes from an electric heater underneath, or a cooling oven's brickwork
+			if (device.getHeat() == HeatLevel.COLD || !device.hasFire())
 				return line("no_fire", ChatFormatting.GRAY);
-			if (device.getHeat().isAtLeast(HeatLevel.SEARING))
+			if (device.getHeat().isAtLeast(device.fanLimit()))
 				return line("max_heat", ChatFormatting.GRAY);
-			// warm but not fanned: its heat comes from an electric heater underneath, and air only cools those
 			return line("no_fire", ChatFormatting.GRAY);
 		}
 		if (frontState.getBlock() instanceof CampfireBlock)

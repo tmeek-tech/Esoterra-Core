@@ -686,6 +686,7 @@
     "esoterra_core:blast_furnace_top",
     "esoterra_core:hot_blast_stove",
     "esoterra_core:bessemer_converter",
+    "esoterra_core:beehive_oven",
     "esoterra_core:gasoline_engine"
   ]
 }

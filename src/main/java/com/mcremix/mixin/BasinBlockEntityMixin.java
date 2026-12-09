@@ -14,6 +14,8 @@ import com.mcremix.electrolysis.BasinSettling;
 import com.mcremix.electrolysis.BasinVent;
 import com.mcremix.fluids.DiazoSalts;
 import com.mcremix.kiln.KilnBlockEntity;
+import com.mcremix.oven.BeehiveOven;
+import com.mcremix.oven.BeehiveOvenBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -55,8 +57,16 @@ public abstract class BasinBlockEntityMixin {
 	private void esoterra_core$kilnHeat(CallbackInfoReturnable<BlazeBurnerBlock.HeatLevel> cir) {
 		BlockEntity self = (BlockEntity) (Object) this;
 		Level level = self.getLevel();
-		if (level != null && level.getBlockEntity(self.getBlockPos().below()) instanceof KilnBlockEntity kiln)
+		if (level == null)
+			return;
+		BlockEntity below = level.getBlockEntity(self.getBlockPos().below());
+		if (below instanceof KilnBlockEntity kiln)
 			cir.setReturnValue(kiln.basinHeat());
+		// a beehive oven heats a basin on its chimney mouth by its own heat, as a Furnace does (0.112.0)
+		else if (below instanceof BeehiveOvenBlockEntity part && part.part() == BeehiveOven.CROWN) {
+			BeehiveOvenBlockEntity oven = part.core();
+			cir.setReturnValue(oven == null ? BlazeBurnerBlock.HeatLevel.NONE : oven.basinHeat());
+		}
 	}
 
 	// called from the constructor, before the basin's own fields are set, so the vent finds its tanks only when used

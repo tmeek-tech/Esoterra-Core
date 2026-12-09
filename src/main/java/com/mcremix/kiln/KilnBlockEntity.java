@@ -244,8 +244,9 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 			goOut();
 		if (lit) {
 			if (burnTime > 0) {
-				// bellows fanning the fire make it burn twice as fast
-				burnTime -= blown && fuelHeat.boostedByBellows() != fuelHeat ? 2 : 1;
+				// bellows fanning the fire hotter make it burn twice as fast; a fire already as hot as it goes, as fast
+				// as ever
+				burnTime -= blown && capped(fuelHeat.boostedByBellows()) != capped(fuelHeat) ? 2 : 1;
 				if (level.getGameTime() % 100 == 0 && fuelHeat == HeatLevel.WARM && !capped())
 					ImmersiveWeatheringCompat.depositChimneySoot(level, worldPosition, level.random);
 			}
@@ -253,11 +254,44 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 				goOut();
 		}
 
-		HeatLevel burning = isBurningFuel() ? fuelHeat : HeatLevel.COLD;
+		HeatLevel burning = isBurningFuel() ? capped(fuelHeat) : HeatLevel.COLD;
 		HeatLevel unboosted = HeatLevel.max(below, burning);
 		HeatLevel newHeat = heatWith(below, HeatLevel.max(fireBelow, burning), blown);
-		HeatLevel fire = isBurningFuel() ? (blown ? fuelHeat.boostedByBellows() : fuelHeat) : HeatLevel.COLD;
+		HeatLevel fire = isBurningFuel() ? capped(blown ? fuelHeat.boostedByBellows() : fuelHeat) : HeatLevel.COLD;
 		return new Heat(newHeat, fire, newHeat != unboosted);
+	}
+
+	/**
+	 * The hottest its own fire burns, its fuel's or one underneath, fanned or not: Hot (0.112.0, Taran's first card for
+	 * the beehive oven: Coal Coke and a Bellows stop pushing a Furnace past Hot, and all Searing work moves to the oven).
+	 * Heat from underneath still passes up through it as hot as it is, a blaze burner's or a soul campfire's.
+	 */
+	public HeatLevel fireCap() {
+		return HeatLevel.HOT;
+	}
+
+	private HeatLevel capped(HeatLevel fire) {
+		return fire.isAtLeast(fireCap()) ? fireCap() : fire;
+	}
+
+	/**
+	 * What its goggles say would boil the boiler or heat the basin on it, when it doesn't: the last part of an
+	 * {@code esoterra_core.goggles.boiler.} and {@code .basin.} key. A Furnace's own fire never would (0.112.0).
+	 */
+	protected String heatHint() {
+		return "hint_furnace";
+	}
+
+	/** A bellows fans it no hotter than its fire burns ({@link #fireCap}). */
+	@Override
+	public HeatLevel fanLimit() {
+		return fireCap();
+	}
+
+	/** Its own fire, or a fire under it: an electric heater under it warms it with no fire to fan. */
+	@Override
+	public boolean hasFire() {
+		return isBurningFuel() || level != null && HeatSources.fireAt(level, worldPosition.below()) != HeatLevel.COLD;
 	}
 
 	/** Feeds the next fuel in the firebox to the fire; false if there is none. */
@@ -380,10 +414,11 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 
 	/**
 	 * How hot the kiln is: the heat underneath, or the fire (its fuel, or a fire underneath) fanned by a running
-	 * bellows, whichever is hotter. An electric heater underneath counts as heat but not as a fire.
+	 * bellows no hotter than its own fire burns ({@link #fireCap}), whichever is hotter. An electric heater underneath
+	 * counts as heat but not as a fire.
 	 */
-	private static HeatLevel heatWith(HeatLevel below, HeatLevel fire, boolean blown) {
-		return HeatLevel.max(below, blown ? fire.boostedByBellows() : fire);
+	private HeatLevel heatWith(HeatLevel below, HeatLevel fire, boolean blown) {
+		return HeatLevel.max(below, blown ? capped(fire.boostedByBellows()) : fire);
 	}
 
 	// ---------------------------------------------------------------- steam boilers
@@ -837,7 +872,7 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 				.withStyle(boiling >= 1 ? ChatFormatting.GOLD : ChatFormatting.GRAY)));
 			if (boiling < 1)
 				tooltip.add(Component.literal("    ")
-					.append(Component.translatable("esoterra_core.goggles.boiler.hint").withStyle(ChatFormatting.DARK_GRAY)));
+					.append(Component.translatable("esoterra_core.goggles.boiler." + heatHint()).withStyle(ChatFormatting.DARK_GRAY)));
 		}
 		if (level != null && level.getBlockEntity(worldPosition.above()) instanceof BasinBlockEntity) {
 			boolean heating = basinHeat.isAtLeast(BlazeBurnerBlock.HeatLevel.FADING);
@@ -851,7 +886,7 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 				.withStyle(heating ? ChatFormatting.GOLD : ChatFormatting.GRAY)));
 			if (!heating)
 				tooltip.add(Component.literal("    ")
-					.append(Component.translatable("esoterra_core.goggles.basin.hint").withStyle(ChatFormatting.DARK_GRAY)));
+					.append(Component.translatable("esoterra_core.goggles.basin." + heatHint()).withStyle(ChatFormatting.DARK_GRAY)));
 		}
 		FluidStack held = byproducts.getFluid();
 		if (!held.isEmpty())

@@ -183,7 +183,7 @@ public class AssemblyTests {
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void everyMultiblockComesApartIntoWhatItWasBuiltOf(GameTestHelper h) {
 		List<Blueprint> blueprints = ModAssembly.blueprints();
-		h.assertTrue(blueprints.size() == 7, "there should be seven multiblocks, not " + blueprints.size());
+		h.assertTrue(blueprints.size() == 8, "there should be eight multiblocks, not " + blueprints.size());
 		BlockPos[] origins = new BlockPos[blueprints.size()], broken = new BlockPos[blueprints.size()];
 		for (int i = 0; i < blueprints.size(); i++) {
 			origins[i] = p(i % 4 * 4, 2, i / 4 * 5);

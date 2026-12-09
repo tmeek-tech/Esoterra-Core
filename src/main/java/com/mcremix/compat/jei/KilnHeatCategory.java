@@ -9,7 +9,10 @@ import com.mcremix.McRemix;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnBlock;
 import com.mcremix.kiln.KilnFuels;
+import com.mcremix.oven.BeehiveOven;
+import com.mcremix.oven.BeehiveOvenBlock;
 import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModTags;
 import com.mcremix.rocket.RocketEngineBlock;
 import com.simibubi.create.AllBlocks;
@@ -26,6 +29,7 @@ import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,6 +40,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * One page per heat level: the Furnace burning over what heats it that hot from below, the fuels that burn that hot in
@@ -46,17 +51,36 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 	public static final RecipeType<Display> TYPE = RecipeType.create(McRemix.ID, "kiln_heat", Display.class);
 	/** The fuel on the left, under its caption; what goes below on the right, the Bellows over it. */
 	private static final int FUEL_X = 36, BELOW_X = 142, SLOT_Y = 51, FANNED_Y = 19;
+	/** Where the oven's top stands on its pages, and how big a block of it is drawn. */
+	private static final int OVEN_X = 74, OVEN_Y = 14, OVEN_SCALE = 13;
 
-	/** {@code notes} explain the less obvious things under a kiln (lava as its bucket, a burner's state). */
+	/**
+	 * {@code notes} explain the less obvious things under a kiln (lava as its bucket, a burner's state); {@code oven}
+	 * pages are the beehive oven's (0.112.0), whose fire goes a level hotter than a Furnace's.
+	 */
 	public record Display(HeatLevel heat, List<ItemStack> fuels, List<ItemStack> below, Map<Item, Component> notes,
-		boolean fanned) {
+		boolean fanned, boolean oven) {
 
+		/** A Furnace's: its own fire, fanned or not, goes no hotter than Hot. */
 		static Display of(HeatLevel heat) {
+			return of(heat, false);
+		}
+
+		/** A beehive oven's: its brickwork comes up to its fire's heat, Searing at most, fanned or not. */
+		static Display oven(HeatLevel heat) {
+			return of(heat, true);
+		}
+
+		private static Display of(HeatLevel heat, boolean oven) {
+			HeatLevel cap = oven ? HeatLevel.SEARING : HeatLevel.HOT;
 			List<ItemStack> fuels = new ArrayList<>();
 			for (Item item : BuiltInRegistries.ITEM) {
 				ItemStack stack = new ItemStack(item);
 				try {
-					if (KilnFuels.isFuel(stack) && KilnFuels.heatOf(stack) == heat)
+					if (!KilnFuels.isFuel(stack))
+						continue;
+					HeatLevel burns = KilnFuels.heatOf(stack);
+					if ((burns.isAtLeast(cap) ? cap : burns) == heat)
 						fuels.add(stack);
 				} catch (RuntimeException e) {
 					// another mod's item that cannot answer for a bare stack; leave it out
@@ -64,8 +88,9 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 			}
 			Map<Item, Component> notes = new HashMap<>();
 			List<ItemStack> below = KilnHeatCategory.below(heat, notes);
-			boolean fanned = heat == HeatLevel.HOT || heat == HeatLevel.SEARING;
-			return new Display(heat, fuels, below, notes, fanned);
+			// a Bellows fans a fire a level hotter, up to its cap: from Warm to Hot in a Furnace, Searing in an oven
+			boolean fanned = heat.isAtLeast(HeatLevel.HOT) && !heat.isAtLeast(cap.hotter());
+			return new Display(heat, fuels, below, notes, fanned, oven);
 		}
 	}
 
@@ -136,7 +161,8 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, Display recipe, IFocusGroup focuses) {
 		if (!recipe.fuels().isEmpty()) {
-			Component lit = Component.translatable("esoterra_core.jei.fuel.lit");
+			Component lit = Component.translatable(recipe.oven() ? "esoterra_core.jei.fuel.lit_oven"
+				: "esoterra_core.jei.fuel.lit");
 			builder.addSlot(RecipeIngredientRole.INPUT, FUEL_X, SLOT_Y)
 				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1)
 				.addItemStacks(recipe.fuels())
@@ -160,13 +186,19 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 
 	@Override
 	public void draw(Display recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
-		Page.ground(graphics, true);
-		Scene scene = Scene.open(graphics);
-		scene.block(ModBlocks.KILN.getDefaultState().setValue(KilnBlock.FACING, Direction.SOUTH)
-			.setValue(KilnBlock.LIT, true), Scene.MACHINE);
-		scene.close();
-		Scene.heat(graphics, recipe.heat());
-		Page.bar(graphics, true, JeiText.heat(recipe.heat()), null, false);
+		if (recipe.oven()) {
+			drawOven(graphics, recipe.heat());
+			Page.bar(graphics, true, Component.translatable("esoterra_core.jei.oven_heat", JeiText.heat(recipe.heat())),
+				null, false);
+		} else {
+			Page.ground(graphics, true);
+			Scene scene = Scene.open(graphics);
+			scene.block(ModBlocks.KILN.getDefaultState().setValue(KilnBlock.FACING, Direction.SOUTH)
+				.setValue(KilnBlock.LIT, true), Scene.MACHINE);
+			scene.close();
+			Scene.heat(graphics, recipe.heat());
+			Page.bar(graphics, true, JeiText.heat(recipe.heat()), null, false);
+		}
 
 		if (!recipe.fuels().isEmpty())
 			caption(graphics, "esoterra_core.jei.fuel", FUEL_X, SLOT_Y);
@@ -174,6 +206,19 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 			caption(graphics, "esoterra_core.jei.below", BELOW_X, SLOT_Y);
 		if (recipe.fanned())
 			caption(graphics, "esoterra_core.jei.fanned", BELOW_X, FANNED_Y);
+	}
+
+	/** The whole oven, lit and glowing as hot as the page is, its door toward us, standing in the middle of the page. */
+	private static void drawOven(GuiGraphics graphics, HeatLevel heat) {
+		Direction facing = Direction.SOUTH;
+		Scene scene = Scene.open(graphics, OVEN_X, OVEN_Y);
+		for (int part = 0; part < BeehiveOven.PARTS; part++) {
+			BlockPos at = BeehiveOven.offset(part, facing);
+			BlockState state = ModOven.OVEN.get().partState(part, facing)
+				.setValue(BeehiveOvenBlock.HEAT, heat.ordinal()).setValue(BeehiveOvenBlock.LIT, true);
+			scene.block(state, at.getX(), BeehiveOven.HEIGHT - 1 - at.getY(), at.getZ(), OVEN_SCALE);
+		}
+		scene.close();
 	}
 
 	/** A word over the slot at ({@code x}, {@code y}). */

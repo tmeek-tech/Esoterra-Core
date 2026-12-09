@@ -2219,17 +2219,18 @@ def gen_lang():
         'block.esoterra_core.kiln': 'Furnace',
         'block.esoterra_core.kiln.tooltip.summary': 'Fires, smelts and bakes without a menu. Load the _upper chamber_ with things to fire and the _low firebox_ with fuel and _light_ it, or put it on a _heat source_. _Sneak_ to take things back out, the fuel last.',
         'block.esoterra_core.kiln.tooltip.condition1': 'Heat',
-        'block.esoterra_core.kiln.tooltip.behaviour1': 'Wood burns _Warm_, charcoal and coal _Hot_, coke and blaze rods _Searing_. Heat from below counts too, and needs no lighting.',
+        # its own fire goes no hotter than Hot since 0.112.0 (Taran's first card for the beehive oven)
+        'block.esoterra_core.kiln.tooltip.behaviour1': 'Wood burns _Warm_; charcoal, coal and coke _Hot_, as hot as a Furnace\'s own fire goes, fanned or not: _Searing_ work takes a _Beehive Oven_. Heat from below counts too, as hot as it is, and needs no lighting.',
         'block.esoterra_core.kiln.tooltip.condition2': 'Lighting',
         'block.esoterra_core.kiln.tooltip.behaviour2': 'Rub a _stick_ on it, holding use, till it catches; or use _flint and steel_ or a _fire charge_ on it, or fit a _spark plug_. Once lit it burns its fuel whether or not it has work, and goes out when the fuel is gone. A _shovel_ puts it out and leaves the fuel in.',
         'block.esoterra_core.kiln.tooltip.condition3': 'Under a boiler or basin',
-        'block.esoterra_core.kiln.tooltip.behaviour3': 'Heats it like a Blaze Burner: a _Searing_ fire boils a _steam boiler_ and is hot enough for _heated_ mixing and compacting; a _Warm_ or _Hot_ one only keeps a boiler simmering.',
+        'block.esoterra_core.kiln.tooltip.behaviour3': 'Its own fire only keeps a _steam boiler_ simmering and a basin _warm_; a _Blaze Burner_ under it heats them through it as it would. Boiling and _heated_ mixing and compacting take a _Beehive Oven_.',
         'block.esoterra_core.kiln.tooltip.condition4': 'Coking coal, charring logs',
         'block.esoterra_core.kiln.tooltip.behaviour4': 'Coal gives off _coal tar_ as it cokes, logs _wood spirit_ as they char, and limestone _carbon dioxide_ as it burns to lime. Draw it off with a _pump_ and pipe, or a _bucket_ (the gas only by pipe); once a bucket\'s worth waits in the Furnace, the rest goes up the chimney, the tar and spirit _burning off_. Carbon dioxide waiting in it goes up the chimney when tar or spirit comes.',
         'block.esoterra_core.bellows': 'Bellows',
-        'block.esoterra_core.bellows.tooltip.summary': 'Blows air into the block its _nozzle_ faces while its shaft turns. Feeds fires: _one heat level hotter_, up to _Searing_.',
+        'block.esoterra_core.bellows.tooltip.summary': 'Blows air into the block its _nozzle_ faces while its shaft turns. Feeds fires _one heat level hotter_: a Furnace\'s up to _Hot_, a _Beehive Oven\'s_ up to _Searing_.',
         'block.esoterra_core.bellows.tooltip.condition1': 'Facing a furnace, or a fire with a furnace on it',
-        'block.esoterra_core.bellows.tooltip.behaviour1': 'The furnace burns _one level hotter_. Fuel it fans burns _twice as fast_. It cannot light a furnace with no fire.',
+        'block.esoterra_core.bellows.tooltip.behaviour1': 'The fire burns _one level hotter_, as hot as it can go, and its fuel _twice as fast_. Air reaches a Beehive Oven\'s fire through its _footing_, and warms its brickwork twice as fast. It cannot light a furnace with no fire.',
         'block.esoterra_core.bellows.tooltip.condition2': 'Facing a lit campfire',
         'block.esoterra_core.bellows.tooltip.behaviour2': 'Food on it cooks _twice as fast_.',
         'block.esoterra_core.stone_anvil': 'Stone Anvil',
@@ -2252,7 +2253,7 @@ def gen_lang():
         'item.esoterra_core.diamond_saw_blade': 'Diamond Saw Blade',
         'item.esoterra_core.diamond_saw_blade.tooltip.summary': 'Cuts wood and stone _a third faster_ than an iron blade, for _twice the stress_.',
         'item.esoterra_core.coal_coke': 'Coal Coke',
-        'item.esoterra_core.coal_coke.tooltip.summary': 'Coal baked Hot in a furnace. Burns _Searing_, hot enough for iron.',
+        'item.esoterra_core.coal_coke.tooltip.summary': 'Coal baked Hot in a Furnace or Beehive Oven. Burns twice as long as coal, and _Searing_ in a _Beehive Oven_, hot enough for iron; a Furnace\'s own fire goes no hotter than _Hot_.',
         'item.esoterra_core.iron_bloom': 'Iron Bloom',
         'item.esoterra_core.iron_bloom.tooltip.summary': 'Spongy iron full of slag. Strike it on an _anvil_ (a _Stone Anvil_ will do) or put it under a _Mechanical Press_.',
         'item.esoterra_core.iron_bloom.worked': 'Worked %s / %s',
@@ -2308,12 +2309,15 @@ def gen_lang():
         'esoterra_core.goggles.boiler.passive': 'Keeps the boiler above simmering, as a campfire would',
         'esoterra_core.goggles.boiler.kindled': 'Boils the boiler above like a fed Blaze Burner',
         'esoterra_core.goggles.boiler.superheated': 'Boils the boiler above like a superheated Blaze Burner',
-        'esoterra_core.goggles.boiler.hint': 'A Searing fire would boil it: Coal Coke, or charcoal with a Bellows',
+        # what would boil it, by what it stands on (0.112.0): a Steel Furnace, a Furnace, or a Beehive Oven (gen_oven)
+        'esoterra_core.goggles.boiler.hint': 'A Searing fire would boil it: pump its fuel in faster, or one that burns hotter',
+        'esoterra_core.goggles.boiler.hint_furnace': 'A Furnace\'s own fire goes no hotter than Hot: a Beehive Oven would boil it, or a fed Blaze Burner under this Furnace',
         'esoterra_core.goggles.basin.none': 'Too cold to heat the basin above',
         'esoterra_core.goggles.basin.warm': 'Only warms the basin above, as a campfire would: not enough for heated recipes',
         'esoterra_core.goggles.basin.heated': 'Heats the basin above like a fed Blaze Burner',
         'esoterra_core.goggles.basin.superheated': 'Heats the basin above like a superheated Blaze Burner',
-        'esoterra_core.goggles.basin.hint': 'A Searing fire would heat it: Coal Coke, or charcoal with a Bellows',
+        'esoterra_core.goggles.basin.hint': 'A Searing fire would heat it: pump its fuel in faster, or one that burns hotter',
+        'esoterra_core.goggles.basin.hint_furnace': 'A Furnace\'s own fire goes no hotter than Hot: a Beehive Oven would heat it, or a fed Blaze Burner under this Furnace',
         'esoterra_core.goggles.bellows.fanning': 'Fanning the furnace: one level hotter',
         'esoterra_core.goggles.bellows.no_fire': 'No fire to fan',
         'esoterra_core.goggles.bellows.max_heat': 'The furnace cannot burn any hotter',
@@ -2398,7 +2402,8 @@ def gen_lang():
         'esoterra_core.saw_blade.gold': 'Gold blade: cuts wood, too soft for stone',
         'esoterra_core.saw_blade.diamond': 'Diamond blade: cuts wood and stone',
         'esoterra_core.jei.kiln': 'Furnace',
-        'esoterra_core.jei.kiln_heat': 'Furnace Heat',
+        # its pages for a beehive oven too since 0.112.0 (gen_oven)
+        'esoterra_core.jei.kiln_heat': 'Furnace and Oven Heat',
         'esoterra_core.jei.bloom_striking': 'Striking Blooms',
         'esoterra_core.jei.heat_and_time': '%s \u00b7 %ss',
         'esoterra_core.jei.time': '%ss a batch',
@@ -5291,8 +5296,8 @@ def fluid_lang():
         'block.esoterra_core.crucible.tooltip.condition1': 'Heat',
         'block.esoterra_core.crucible.tooltip.behaviour1': (
             'Tin and lead melt _Warm_; zinc and aluminium _Hot_; copper, gold and brass _Searing_; iron, steel and '
-            'netherite _Blazing_. A _Furnace_ under it heats it as hot as the Furnace is. A big crucible needs heat '
-            'under _every column_, and melts nine times as fast.'),
+            'netherite _Blazing_. A _Furnace_ under it heats it as hot as the Furnace is, a _Beehive Oven_ as hot as '
+            'its chamber. A big crucible needs heat under _every column_, and melts nine times as fast.'),
         'block.esoterra_core.crucible.tooltip.condition2': 'Turning its shaft',
         'block.esoterra_core.crucible.tooltip.behaviour2': (
             '_A full turn_ lays it on its side, and turning back stands it up. It pours whatever rises _over the lip_ '
@@ -7849,7 +7854,7 @@ def titanium_chain_lang():
         'esoterra_core.jei.arc_furnace.energy.note': 'Each takes that much energy, so the more power through the arc, the faster it melts',
         'esoterra_core.jei.arc_furnace.weak': 'Under %s W the arc only warms the hearth',
         'esoterra_core.jei.boiling': 'Boiling',
-        'esoterra_core.jei.boiling.basin': 'In a basin over a fed Blaze Burner or a Furnace burning Searing or hotter, with no mixer or press over it',
+        'esoterra_core.jei.boiling.basin': 'In a basin over a fed Blaze Burner or a Searing Beehive Oven, with no mixer or press over it',
     }
 
 
@@ -9871,8 +9876,9 @@ def lab_lang():
             'Mixed with _slaked lime_ and _water_ in a basin, it makes _caustic soda_, leaving _chalk_.'),
         'item.esoterra_core.quicklime': 'Quicklime',
         'item.esoterra_core.quicklime.tooltip.summary': (
-            '_Limestone_ or _chalk_ burnt _Searing_ in the Furnace, its _CO2_ going into the Furnace\'s tank. '
-            '_Washed_ with a fan through water, it slakes.'),
+            '_Limestone_ or _chalk_ burnt _Searing_: in a _Beehive Oven_, its _CO2_ going up the chimney, or in a '
+            'Furnace heated from below, its CO2 going into the Furnace\'s tank. _Washed_ with a fan through water, it '
+            'slakes.'),
         'item.esoterra_core.slaked_lime': 'Slaked Lime',
         'item.esoterra_core.slaked_lime.tooltip.summary': 'Quicklime washed with water. Makes _caustic soda_ of _soda ash_.',
         'item.esoterra_core.chalk': 'Chalk',
@@ -10036,6 +10042,9 @@ if __name__ == '__main__':
     # the blast furnace, its hot blast stoves and the Bessemer converter (0.53.0)
     import gen_blast_furnace
     gen_blast_furnace.run(sys.modules[__name__])
+    # the beehive oven (0.112.0), a brick multiblock for the heat above Hot; it borrows the blast furnace's helpers
+    import gen_oven
+    gen_oven.run(sys.modules[__name__])
     # the gasoline engine and naphtha reforming (0.55.0)
     import gen_gasoline
     gen_gasoline.run(sys.modules[__name__])
