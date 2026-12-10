@@ -27,6 +27,7 @@ import com.mcremix.lab.CoilCondenserBlock;
 import com.mcremix.lab.DistillingRecipe;
 import com.mcremix.lab.RoundFlaskBlockEntity;
 import com.mcremix.lab.Sublimation;
+import com.mcremix.registry.ModColumn;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModHalogens;
 import com.mcremix.registry.ModItems;
@@ -51,6 +52,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
@@ -298,13 +300,18 @@ public class HalogensTests {
 	/**
 	 * The air's krypton and xenon, too little for a cut and boiling well above oxygen, gather at the air column's very
 	 * bottom as crude krypton, a mB for every 81.5 buckets of liquid air split; only a pipe on the bottom face of its
-	 * bottom section draws it off, and that face takes nothing in.
+	 * bottom section draws it off, and that face takes nothing in. A steel column's bottom face has nothing for a pipe
+	 * to join, as before.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 120)
 	public static void crudeKryptonGathersAtTheVeryBottomOfAnAirColumn(GameTestHelper h) {
 		BlockPos base = p(4, 2, 4);
 		ColumnSectionBlockEntity column = LiquidAirTests.airColumn(h, base, 1, 7);
 		fluids(column, Direction.NORTH).fill(Chemical.LIQUID_AIR.stack(1000), FluidAction.EXECUTE);
+		BlockPos steel = p(11, 2, 4);
+		h.setBlock(steel, ModColumn.COLUMN_SECTION.getDefaultState());
+		h.assertFalse(ColumnTests.section(h, steel).getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.DOWN)
+			.isPresent(), "a steel column's bottom face should have nothing for a pipe to join");
 		h.runAtTickTime(20, () -> {
 			// as if all but 10 mB of 81.5 buckets had been split already
 			CompoundTag tag = column.saveWithoutMetadata();

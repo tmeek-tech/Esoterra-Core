@@ -267,7 +267,9 @@ public class ColumnSectionBlockEntity extends SmartBlockEntity implements IMulti
 			return port.cast();
 		if (cap == ForgeCapabilities.FLUID_HANDLER && side == Direction.UP)
 			return top.cast();
-		if (cap == ForgeCapabilities.FLUID_HANDLER && side == Direction.DOWN)
+		// only an air column has a bottom face to draw from: no steel column's mixture carries a heavy trace, and a
+		// pipe under one should find nothing there to join, as before 0.123.0
+		if (cap == ForgeCapabilities.FLUID_HANDLER && side == Direction.DOWN && airColumn())
 			return bottom.cast();
 		return super.getCapability(cap, side);
 	}

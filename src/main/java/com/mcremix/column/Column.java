@@ -652,8 +652,8 @@ public class Column {
 					escape(new FluidStack(recipe.trace(), give - kept));
 			}
 		}
-		// and its heavy trace at its very bottom (0.123.0): what has no room there boils off with the bottom cut, so
-		// it is lost over the top as that cut's gases are
+		// and its heavy trace at its very bottom (0.123.0): what has no room there, once 100 mB wait to be drawn off,
+		// is lost
 		if (recipe.heavy() != null) {
 			heavyOwed += boil;
 			int give = (int) (heavyOwed / recipe.heavyEvery());

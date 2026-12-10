@@ -591,8 +591,8 @@ c.q('caustic', 3, -2, 'Caustic Soda', 'From lime and kelp', [
 # (0.123.0) iodine, the element goal's third stage (gen_halogens): over Caustic Soda, whose kelp ash it comes out of,
 # and caught by the still's coil condenser, which the text names (a line from The Still would cross the tar's)
 c.q('iodine', 3, -3, 'Iodine', 'A violet vapour', [
-	"Soak kelp ash in water in a basin for kelp liquor, and heat that with sulfuric acid under a mixer: the iodine "
-	"comes off as a violet vapour. Warm iodine goes straight from crystal to vapour, and back to crystal only on "
+	"Stir kelp ash into water under a mixer for kelp liquor, and heat that with sulfuric acid under the mixer: the "
+	"iodine comes off as a violet vapour. Warm iodine goes straight from crystal to vapour, and back to crystal only on "
 	"something cool, so fit a coil condenser to the basin's side with water running through it and the crystals "
 	"collect in the basin. Without one, the iodine drifts off.",
 	"@Ponder: iodine.",
@@ -1558,8 +1558,8 @@ ELEMENT_QUESTS = {
 	# (0.123.0) the salts and the air, the goal's third stage (gen_halogens)
 	'bromine': ('esoterra_core:bromine_bucket', [
 		"Chlorine run through bittern turns it orange as the bromine comes free, which is how it was found in 1826, in "
-		"the bittern of a sea-salt works. It's one of only two elements liquid in a warm room, and named for the Greek "
-		"for stench.",
+		"the bittern of a sea-salt works. It's one of only two elements liquid at room temperature, and named for the "
+		"Greek for stench.",
 	]),
 	'krypton': ('esoterra_core:krypton_ampoule', [
 		"Found in 1898 in the last drops of liquid air left to boil away, and named for the Greek for hidden. From 1960 "

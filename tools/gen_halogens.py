@@ -149,7 +149,7 @@ def lang():
         # iodine
         'item.esoterra_core.iodine': 'Iodine',
         'item.esoterra_core.iodine.tooltip.summary': (
-            'Grey-violet crystals with a metallic shine, set from a _violet vapour_. Warmed, they go straight back to '
+            'Grey-violet crystals with a metallic shine, set from a _violet vapour_. Gently warmed, they go straight back to '
             'vapour without melting.'),
         # the liquids
         'item.esoterra_core.kelp_liquor_bucket.tooltip.summary': (
@@ -160,7 +160,7 @@ def lang():
             '_Bittern_ with _chlorine_ stirred through it in a vat: the chlorine has freed its bromine, turning it '
             'orange. Boil it in a still at _Warm_ and the _bromine_ comes over first.'),
         'item.esoterra_core.bromine_bucket.tooltip.summary': (
-            'One of only two elements that are liquid in the warmth of a room. Spilt, it fumes away in a _choking '
+            'One of only two elements that are liquid at room temperature. Spilt, it fumes away in a _choking '
             'red-brown cloud_. It _burns through aluminium_ pipes, pumps and tanks; glass and every other metal hold '
             'it.'),
         'item.esoterra_core.spent_bittern_bucket.tooltip.summary': (

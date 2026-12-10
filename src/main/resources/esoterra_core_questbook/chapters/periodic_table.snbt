@@ -2328,7 +2328,7 @@
 		{
 			dependencies: [ ]
 			description: [
-				"Chlorine run through bittern turns it orange as the bromine comes free, which is how it was found in 1826, in the bittern of a sea-salt works. It's one of only two elements liquid in a warm room, and named for the Greek for stench."
+				"Chlorine run through bittern turns it orange as the bromine comes free, which is how it was found in 1826, in the bittern of a sea-salt works. It's one of only two elements liquid at room temperature, and named for the Greek for stench."
 			]
 			icon: {
 				Count: 1b

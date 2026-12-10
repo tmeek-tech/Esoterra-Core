@@ -10002,8 +10002,8 @@ def lab_lang():
         'item.esoterra_core.naphthalene.tooltip.summary': 'White flakes that grow in _carbolic oil_ left to stand cool.',
         'item.esoterra_core.kelp_ash': 'Kelp Ash',
         'item.esoterra_core.kelp_ash.tooltip.summary': (
-            '_Kelp_ burnt _Warm_ in the Furnace. _Washed_ with a fan through water, it gives _soda ash_; soaked in '
-            '_water_ in a basin, _kelp liquor_, which holds the sea\'s iodine.'),
+            '_Kelp_ burnt _Warm_ in the Furnace. _Washed_ with a fan through water, it gives _soda ash_; stirred into '
+            '_water_ under a mixer, _kelp liquor_, which holds the sea\'s iodine.'),
         'item.esoterra_core.soda_ash': 'Soda Ash',
         'item.esoterra_core.soda_ash.tooltip.summary': (
             'Mixed with _slaked lime_ and _water_ in a basin, it makes _caustic soda_, leaving _chalk_.'),
