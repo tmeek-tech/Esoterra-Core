@@ -1,5 +1,5 @@
 # made by tools/gen_blast_furnace.py: each material takes the texture its model names after it
 newmtl wall
 map_Kd #wall
-newmtl upper_wall
-map_Kd #upper_wall
+newmtl cone
+map_Kd #cone
