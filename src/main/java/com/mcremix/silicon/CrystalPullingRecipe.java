@@ -161,7 +161,8 @@ public class CrystalPullingRecipe extends ProcessingRecipe<RecipeWrapper> {
 	@Override
 	public void readAdditional(JsonObject json) {
 		heat = HeatLevel.byName(GsonHelper.getAsString(json, "heat", "blazing"));
-		maxSpeed = GsonHelper.getAsInt(json, "max_speed", DEFAULT_MAX_SPEED);
+		// a top speed of nothing could never be pulled at
+		maxSpeed = Math.max(1, GsonHelper.getAsInt(json, "max_speed", DEFAULT_MAX_SPEED));
 	}
 
 	@Override

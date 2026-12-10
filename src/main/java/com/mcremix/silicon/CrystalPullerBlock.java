@@ -8,6 +8,8 @@ import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,7 +21,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -76,13 +77,23 @@ public class CrystalPullerBlock extends HorizontalDirectionalBlock implements IB
 		level.setBlock(pos.above(), head(state), Block.UPDATE_ALL);
 	}
 
-	/** With its pull chamber gone, as when an explosion takes it, the furnace goes too. */
+	/**
+	 * With its pull chamber gone, as when a drill or an explosion takes it, the furnace comes apart too, a tick later,
+	 * dropping itself and what it held (a hand breaking the chamber breaks the furnace first, so it drops but once).
+	 */
 	@Override
 	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
 		BlockPos pos, BlockPos neighbourPos) {
 		if (direction == Direction.UP && !(neighbour.getBlock() instanceof CrystalPullerHeadBlock))
-			return Blocks.AIR.defaultBlockState();
+			level.scheduleTick(pos, this, 1);
 		return super.updateShape(state, direction, neighbour, level, pos, neighbourPos);
+	}
+
+	@Override
+	@SuppressWarnings("deprecation")
+	public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		if (!(level.getBlockState(pos.above()).getBlock() instanceof CrystalPullerHeadBlock))
+			level.destroyBlock(pos, true);
 	}
 
 	/**
@@ -97,13 +108,12 @@ public class CrystalPullerBlock extends HorizontalDirectionalBlock implements IB
 			if (!held.isEmpty()) {
 				if (!CrystalPullingRecipe.takes(level, held))
 					return InteractionResult.PASS;
-				if (!level.isClientSide) {
-					ItemStack left = puller.addCharge(held.copy(), false);
-					if (left.getCount() == held.getCount())
-						return InteractionResult.PASS;
-					if (!player.isCreative())
-						player.setItemInHand(hand, left);
-				}
+				// the client tries it on its copy of the charge, so both sides answer alike when it is full
+				ItemStack left = puller.addCharge(held.copy(), level.isClientSide);
+				if (left.getCount() == held.getCount())
+					return InteractionResult.PASS;
+				if (!level.isClientSide && !player.isCreative())
+					player.setItemInHand(hand, left);
 				return InteractionResult.sidedSuccess(level.isClientSide);
 			}
 			ItemStack taken = level.isClientSide ? ItemStack.EMPTY : puller.takeByHand();

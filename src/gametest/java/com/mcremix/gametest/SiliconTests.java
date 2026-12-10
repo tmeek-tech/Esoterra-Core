@@ -5,6 +5,9 @@ import static com.mcremix.gametest.GT.p;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
 import com.mcremix.McRemix;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.Etching;
@@ -21,6 +24,7 @@ import com.mcremix.registry.ModFluidBlocks;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModPowerGrid;
+import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModSilicon;
 import com.mcremix.silicon.CrystalPullerBlock;
 import com.mcremix.silicon.CrystalPullerBlockEntity;
@@ -340,6 +344,40 @@ public class SiliconTests {
 		h.assertTrue(((ProcessingRecipe<?>) ours(h, "crushing/rock_salt")).getRollableResults().stream()
 			.anyMatch(r -> r.getStack().is(ModSilicon.BORAX.get()) && r.getChance() > .1f),
 			"crushing rock salt should give borax more often");
+		h.succeed();
+	}
+
+	/**
+	 * A drill or an explosion taking the pull chamber, with no hand to break the furnace first, brings the furnace down
+	 * a tick later, dropping the Crystal Puller once.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 40)
+	public static void losingItsChamberDropsThePullerOnce(GameTestHelper h) {
+		BlockPos at = p(4, 2, 4);
+		BlockState furnace = ModSilicon.CRYSTAL_PULLER.getDefaultState();
+		h.setBlock(at, furnace);
+		h.setBlock(at.above(), CrystalPullerBlock.head(furnace));
+		h.getLevel().destroyBlock(h.absolutePos(at.above()), true); // as a drill breaks a block
+		h.succeedWhen(() -> {
+			h.assertBlockNotPresent(ModSilicon.CRYSTAL_PULLER.get(), at);
+			AABB box = new AABB(h.absolutePos(at)).inflate(3);
+			int dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class, box,
+				e -> e.getItem().is(ModSilicon.CRYSTAL_PULLER.get().asItem())).stream()
+				.mapToInt(e -> e.getItem().getCount()).sum();
+			h.assertTrue(dropped == 1, "the furnace should drop one Crystal Puller, it dropped " + dropped);
+		});
+	}
+
+	/** A pack's recipe that gives no top speed worth the name is read as 1 RPM, so it can still be pulled. */
+	@GameTest(template = GT.PLATFORM)
+	public static void aTopSpeedOfNothingIsReadAsOneRpm(GameTestHelper h) {
+		JsonObject json = JsonParser.parseString("{\"type\": \"esoterra_core:crystal_pulling\", \"max_speed\": 0, "
+			+ "\"processingTime\": 100, \"ingredients\": [{\"item\": \"esoterra_core:polysilicon\"}], "
+			+ "\"results\": [{\"item\": \"esoterra_core:p_type_boule\"}]}").getAsJsonObject();
+		CrystalPullingRecipe recipe = ModRecipes.CRYSTAL_PULLING_SERIALIZER.get().fromJson(McRemix.asResource("slow"), json);
+		float step = recipe.progressAt(16);
+		h.assertTrue(recipe.maxSpeed() == 1 && Float.isFinite(step) && step > 0,
+			"a top speed of 0 should be read as 1 RPM, not " + recipe.maxSpeed() + " (a step of " + step + ")");
 		h.succeed();
 	}
 

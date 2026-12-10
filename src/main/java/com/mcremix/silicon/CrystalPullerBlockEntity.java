@@ -173,7 +173,7 @@ public class CrystalPullerBlockEntity extends SmartBlockEntity implements IHaveG
 			if (pull > 0)
 				meltBack();
 			now = Status.TOO_FAST;
-		} else if (!gasReady(recipe))
+		} else if (!gasReady(recipe, recipe.progressAt(rpm)))
 			now = Status.NO_GAS;
 		else {
 			float step = recipe.progressAt(rpm);
@@ -269,10 +269,12 @@ public class CrystalPullerBlockEntity extends SmartBlockEntity implements IHaveG
 		sync();
 	}
 
-	private boolean gasReady(CrystalPullingRecipe recipe) {
+	/** Whether the gas a step of {@code step} takes, with what the steps before still owe, is all there. */
+	private boolean gasReady(CrystalPullingRecipe recipe, float step) {
 		if (recipe.gas() == null)
 			return true;
-		return recipe.gas().test(gas.getFluid()) && gas.getFluidAmount() >= Math.max(1, (int) Math.ceil(gasOwed));
+		int needed = Math.max(1, (int) (gasOwed + recipe.gasAmount() * step));
+		return recipe.gas().test(gas.getFluid()) && gas.getFluidAmount() >= needed;
 	}
 
 	/** How hot the block under it is: a Furnace by its chamber, else whatever heats a basin. */

@@ -11310,8 +11310,8 @@ sawn from it are gone. Built on dev 604881ee (0.115.0, #112 and #113).
   Phosphorus, Silicon Wafers (P and N; the old quest's key kept), Hydrofluoric Acid, Photoresist and Etched Wafers (a
   milestone), which the Rocket Nose's quest now waits on.
 
-**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.116.0.jar`, 11,281,784 bytes, SHA-256
-`27fd54e2…c109cd8e`, its `mods.toml` 0.116.0, holding the puller's models, its Ponder schematic and the new formulas.
+**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.116.0.jar`, 11,281,949 bytes, SHA-256
+`8659d492…d23498b9`, its `mods.toml` 0.116.0, holding the puller's models, its Ponder schematic and the new formulas.
 GameTests 793 of 793 plain, 801 of 801 with `-Pcompanions` and 793 of 793 with `-Pquests` after the last change to code
 the tests read (then only the JEI page's heat tooltip changed). `SiliconTests`, nine: a charge melted and drawn into a
 P-type boule by a funnel's charge; red phosphorus growing an N-type one; melting back past 16 RPM; waiting for Blazing
@@ -11328,9 +11328,16 @@ blocks or keys, no text over the buttons or under the title. In a dev client on 
 over superheated Blaze Burners charged by commands, each melting in ten seconds and drawing its boule in a minute at
 16 RPM, by day and by night; the crystal rising in the chamber's window and the finished boule hanging in it; every
 new item in frames; JEI's Crystal Pulling page and its tooltips. Found there and put right: the page's heat tooltip
-ended "at least" without naming the heat. Pictures in `builds/screenshots/0.116.0`, with the three etched wafer looks
+ended "at least" without naming the heat. One review round, its fixes put right with a GameTest each where one can see
+it: a furnace whose chamber a drill or an explosion took vanished without dropping itself (now it comes down a tick
+later and drops once, `losingItsChamberDropsThePullerOnce`); a pack's recipe with a top speed of 0 could never be
+pulled (read as 1 RPM, `aTopSpeedOfNothingIsReadAsOneRpm`); argon is checked for a whole step before it is taken; and a
+click on a puller whose charge slots are full is answered alike on the client and the server. `SiliconTests` 11 of 11
+after them, and the jar built again. Pictures in `builds/screenshots/0.116.0`, with the three etched wafer looks
 moving.
 
 **Known gaps** (not to fix unless asked): the nine cards are unanswered, so every choice above is Claude's pick and can
 change. A puller moved by a Create contraption, Esoterra: Depths loaded with it, and the jar on a real Forge server
-were not tried. Create's fluid tanks have windows, and hydrofluoric acid leaves them alone.
+were not tried. Create's fluid tanks have windows, and hydrofluoric acid leaves them alone. A charge already in the
+crucible is lost if a datapack takes its recipe away before it is pulled. Worlds from before 0.116.0 lose their Silicon
+Ingots and Silicon Wafers (no old-world work, Taran 2026-11-28).

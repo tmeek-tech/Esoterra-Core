@@ -15,16 +15,18 @@ made by three real photolithography loops in photoresist and hydrofluoric acid, 
 glass. Built on dev 604881ee (0.115.0, #112 and #113). Tested on 2026-12-10 against the same versions as 0.46.1.
 
 **Result:** 0.116.0 built with no errors and passed every GameTest: 793 of 793 plain, 801 of 801 with `-Pcompanions`
-and 793 of 793 with `-Pquests`. The first whole run failed three, each put right (below). Not checked: a puller moved
+and 793 of 793 with `-Pquests`, then `SiliconTests` 11 of 11 after the review's fixes. The first whole run failed
+three, each put right (below). Not checked: a puller moved
 by a Create contraption, Esoterra: Depths loaded with it, the jar on a real Forge server, and Taran's answers to the
 cards.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build`: `esoterra-core-1.20.1-0.116.0.jar`, 11,281,784 bytes, SHA-256 `27fd54e2…c109cd8e`; its `mods.toml` says 0.116.0 and it holds the puller's models, its Ponder schematic and the new formulas |
+| Build | Pass | `./gradlew build`: `esoterra-core-1.20.1-0.116.0.jar`, 11,281,949 bytes, SHA-256 `8659d492…d23498b9`; its `mods.toml` says 0.116.0 and it holds the puller's models, its Ponder schematic and the new formulas |
 | Generators | Pass | `python3 tools/gen_assets.py` and `tools/gen_quests.py` (15 chapters, 176 quests) write the same bytes run again |
-| Silicon GameTests | Pass | `SiliconTests`, 9: a P-type boule melted and drawn from a funnel's charge; an N-type one from red phosphorus; melting back past 16 RPM; waiting for Blazing heat, argon and a turning shaft; a broken puller giving back its unmelted charge but the crucible; the wafer chain step by step and the parts by junction; fluorite and borax from veins and rock salt, never with Silk Touch; hydrofluoric acid eating windowed pipes, Create's and steel, but not plain steel; lab glass cracking and spilling it |
+| Silicon GameTests | Pass | `SiliconTests`, 11: a P-type boule melted and drawn from a funnel's charge; an N-type one from red phosphorus; melting back past 16 RPM; waiting for Blazing heat, argon and a turning shaft; a broken puller giving back its unmelted charge but the crucible; the wafer chain step by step and the parts by junction; fluorite and borax from veins and rock salt, never with Silk Touch; hydrofluoric acid eating windowed pipes, Create's and steel, but not plain steel; lab glass cracking and spilling it; a furnace whose chamber a drill takes dropping itself once; a pack's top speed of 0 read as 1 RPM |
 | GameTests | Pass | 793 of 793 plain, 801 of 801 with `-Pcompanions`, 793 of 793 with `-Pquests`, after the last change the tests read (then only the JEI page's heat tooltip). The first whole run failed three: photoresist had no formula (now drawn), the windowed-pipe test looked for the dropped pipe after spilled acid had washed it off (now watched for each tick), and a test named galena's crushing recipe wrongly (it is Create's lead ore recipe) |
+| Review | Pass | One round; put right: a furnace that vanished without dropping itself when a drill or explosion took its chamber, a pack's top speed of 0 (never pulled), argon checked for a whole step before it is taken, a click on a full puller answered alike on both sides; `SiliconTests` 11 of 11 after, and the jar built again. Left as known gaps: a charge lost if a datapack takes its recipe away mid-melt, and older worlds' silicon ingots and wafers (no old-world work) |
 | Ponder | Pass | The dev client's audit on a dev server: the puller's scene, eight keyframes, no missing blocks or text keys, no text over the buttons or under the title |
 | Look | Pass | Dev client on a dev server, no shaders: two pullers over superheated Blaze Burners, each melting its charge in ten seconds and drawing its boule in a minute at 16 RPM, by day and by night; the crystal rising in the chamber's window, the finished boule hanging; every new item in frames; JEI's Crystal Pulling page and tooltips (its heat tooltip put right); pictures in `builds/screenshots/0.116.0` |
 | Not checked | — | A puller moved by a Create contraption; Esoterra: Depths loaded with it; the jar on a real Forge server; Taran's answers to the nine cards and the etched wafer's look |
