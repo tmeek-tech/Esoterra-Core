@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:bittern",
+    "esoterra_core:flowing_bittern",
+    "esoterra_core:spent_bittern",
+    "esoterra_core:flowing_spent_bittern"
+  ]
+}

@@ -143,11 +143,18 @@ WHAT = {
     # (0.121.0) the old metals, the goal's first stage (gen_old_metals): grey arsenic, fired out of white arsenic (the
     # white is its oxide and doesn't count)
     'arsenic': (mr('arsenic'), []),
+    # (0.123.0) the salts and the air, the goal's third stage (gen_halogens): bromine a liquid, krypton a gas (crude
+    # krypton is krypton and xenon, so neither on its own)
+    'bromine': ([], mr('bromine')),
+    'krypton': (mr('krypton_ampoule'), mr('krypton')),
     'strontium': (mr('strontium_ingot', 'strontium_nugget', 'strontium_block'), mr('molten_strontium')),
     'silver': (mr('silver_ingot', 'silver_nugget', 'silver_block'), mr('molten_silver')),
     # tin and lead (0.45.0)
     'tin': (mr('tin_ingot', 'tin_nugget', 'tin_block'), mr('molten_tin')),
     'antimony': (mr('antimony_ingot', 'antimony_nugget', 'antimony_block'), mr('molten_antimony')),
+    # iodine as the crystals its vapour sets into, and xenon, krypton's heavier neighbour
+    'iodine': (mr('iodine'), []),
+    'xenon': (mr('xenon_ampoule'), mr('xenon')),
     'barium': (mr('barium_ingot', 'barium_nugget', 'barium_block'), mr('molten_barium')),
     'platinum': (mr('platinum_nugget', 'platinum_gauze'), []),
     'gold': (mc('gold_ingot', 'gold_nugget', 'gold_block') + cr('golden_sheet') + pg('golden_wire'),
@@ -165,7 +172,7 @@ WHAT = {
 # (0.120.0) the gases sealed in ampoules, by their fluids' names, each with its element: an ampoule is a millibucket of
 # its gas sealed in glass by the Pressurizer (gen_elements, registry/ModElements), drawn in art_elements
 AMPOULES = {'hydrogen': 'hydrogen', 'helium_3': 'helium', 'nitrogen': 'nitrogen', 'oxygen': 'oxygen', 'neon': 'neon',
-            'chlorine': 'chlorine', 'argon': 'argon'}
+            'chlorine': 'chlorine', 'argon': 'argon', 'krypton': 'krypton', 'xenon': 'xenon'}
 
 
 # The families of the periodic table, as Java's PeriodicTable files each element (Element.Category), with the names the

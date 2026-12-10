@@ -6,7 +6,8 @@ and gen_quests.py the chapter.
 An ampoule is a glass tube with a rounded foot, drawn in at the shoulder to a neck and melted shut in a bead at the
 top, upright as vanilla's bottles are. Gases have no colour (but chlorine), so the gas inside is tinted the colour it
 glows in a discharge tube, as collections of the elements show them (the ampoule look card's pick): hydrogen pink,
-helium peach, nitrogen rose, oxygen lilac, neon red-orange, argon lavender; chlorine is its own yellow-green. Letters
+helium peach, nitrogen rose, oxygen lilac, neon red-orange, argon lavender, krypton smoky white, xenon blue; chlorine
+is its own yellow-green. Letters
 in its grid: w the glass's glint, h the gas lit, g the gas, d the gas in shade; n the glass of the neck and bead, empty
 of colour; p and o the outline on its lit and shaded sides, the slate of the mod's other glassware.
 
@@ -74,6 +75,9 @@ GLOW = {
     'neon': '#FF7A47',
     'chlorine': '#C3DE58',
     'argon': '#A497FF',
+    # (0.123.0) krypton a smoky grey-white; xenon a clear blue
+    'krypton': '#B7B7C2',
+    'xenon': '#7C9CFF',
 }
 
 

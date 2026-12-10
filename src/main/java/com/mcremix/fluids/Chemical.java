@@ -403,7 +403,36 @@ public enum Chemical {
 	 * Potassium, condensed out of its vapour: a soft, bright metal that melts at 63 °C, kept Warm as molten sodium is,
 	 * and fiercer than sodium where it touches water, going up in a lilac flame ({@link SodiumBlock}).
 	 */
-	MOLTEN_POTASSIUM("molten_potassium", 0xFFC7C9D4, MapColor.METAL, 828, 500, 380, false);
+	MOLTEN_POTASSIUM("molten_potassium", 0xFFC7C9D4, MapColor.METAL, 828, 500, 380, false),
+	// salts and air (0.123.0, the element goal's third stage): bromine out of bittern, iodine out of kelp ash, and the
+	// air column's heavy cut, krypton and xenon
+	/**
+	 * Bittern with chlorine stirred through it in a vat: the chlorine takes the bromide's place and frees the bromine,
+	 * which turns the liquor orange. Boiled in a still at Warm, the bromine comes over first.
+	 */
+	BROMINE_LIQUOR("bromine_liquor", 0xFFE6A040, MapColor.COLOR_ORANGE, 1250, 1600, 300, true),
+	/**
+	 * Bromine, one of the two elements liquid at room temperature: dark red-brown, three times as heavy as water, and
+	 * fuming a choking red-brown vapour, which its name (Greek for stench) is for. Spilt, it fumes away as a heavy cloud
+	 * ({@link BromineBlock}, {@link BromineCloud}), and aluminium carrying it burns through ({@link FluidHeat#attacks}).
+	 */
+	BROMINE("bromine", 0xFF7A200E, MapColor.TERRACOTTA_RED, 3102, 940, 300, false),
+	/** Bromine liquor once its bromine has boiled off: bittern again, still rich in magnesium, but no bromine. */
+	SPENT_BITTERN("spent_bittern", 0xFFDCD6C0, MapColor.SAND, 1240, 1500, 300, true),
+	/**
+	 * Kelp ash soaked in water: a brown liquor of the sea's salts the kelp gathered, iodide among them. Heated with
+	 * sulfuric acid, it gives off iodine as a violet vapour.
+	 */
+	KELP_LIQUOR("kelp_liquor", 0xFFA08A50, MapColor.COLOR_BROWN, 1100, 1100, 300, true),
+	/**
+	 * The air column's heavy cut: krypton and xenon, which boil well above oxygen and so gather in the bottom of the column,
+	 * drawn off liquid from under it. An air column of its own splits it.
+	 */
+	CRUDE_KRYPTON("crude_krypton", 0xFFE4E0F0, MapColor.SNOW, 2410, 400, 120, true),
+	/** Krypton, about a millionth of the air: a heavy gas that does next to nothing, glowing white in a discharge tube. */
+	KRYPTON("krypton", 0xFFE8E4F2, MapColor.NONE, 4, 10, 290, true, true),
+	/** Xenon, about a ten-millionth of the air: heavier still, glowing blue in a discharge tube. */
+	XENON("xenon", 0xFFE0E6F6, MapColor.NONE, 6, 10, 290, true, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

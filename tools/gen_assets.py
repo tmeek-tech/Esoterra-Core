@@ -4612,6 +4612,9 @@ CHEMICALS = (
     # Electrolyser, and potassium, a metal drawn as the molten metals are, and its vapour
     'bittern', 'molten_magnesium_chloride', 'molten_calcium_chloride', 'molten_strontium_chloride',
     'molten_barium_chloride', 'potassium_vapour', 'molten_potassium',
+    # the salts and the air (0.123.0, gen_halogens): bittern with its bromine freed, bromine, and bittern without it;
+    # kelp ash soaked in water; the air column's heavy cut and the two gases it splits into
+    'bromine_liquor', 'bromine', 'spent_bittern', 'kelp_liquor', 'crude_krypton', 'krypton', 'xenon',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -4619,7 +4622,7 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'compressed_air', 'nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'oxygen', 'argon', 'ammonia',
          'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon', 'hot_compressed_oxygen',
          'compressed_oxygen', 'blast_furnace_gas', 'hot_blast', 'hot_compressed_hydrogen', 'compressed_hydrogen',
-         'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes', 'potassium_vapour'}
+         'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes', 'potassium_vapour', 'krypton', 'xenon'}
 # the chemicals that are metals, drawn as the molten metals are (gen_molten's LOOKS), by their look
 METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury', 'molten_potassium': 'potassium'}
 
@@ -8933,8 +8936,9 @@ def gen_formulas():
     f = formula('sylvite', 'KCl', mr('sylvite'))
     f.bond(f.atom('K', 0, 0, charge='+'), f.atom('Cl', 1.6, 0, charge='-'), 0)
 
-    # bittern is mostly magnesium chloride in water, once the salt has crystallised out of it
-    f = formula('bittern', 'MgCl2 in H2O', fluids=mr('bittern'))
+    # bittern is mostly magnesium chloride in water, once the salt has crystallised out of it, and so is spent bittern,
+    # once the still has taken its bromine (0.123.0)
+    f = formula('bittern', 'MgCl2 in H2O', fluids=mr('bittern', 'spent_bittern'))
     f.atom('Mg', 0, 0, charge='2+')
     f.atom('Cl', 2.3, 0, charge='-', count='2')
     f.sign('+', 3.6, 0)
@@ -8975,6 +8979,22 @@ def gen_formulas():
         ion = f.atom(symbol, 0, 0, charge='2+')
         for x in (-1.6, 1.7):
             f.bond(ion, f.atom('F', x, 0, charge='-'), 0)
+
+    # the salts and the air (0.123.0, gen_halogens): bromine liquor is the bromine chlorine freed, still in the
+    # bittern's water; kelp liquor the sea's iodide the kelp gathered, as sodium iodide, in water; crude krypton the two
+    # gases, krypton and xenon, side by side
+    f = formula('bromine_liquor', 'Br2 in H2O', fluids=mr('bromine_liquor'))
+    f.bond(f.atom('Br', 0, 0), f.atom('Br', 1.5, 0))
+    f.sign('+', 2.9, 0)
+    water_molecule(f, 4.4, -0.3)
+    f = formula('kelp_liquor', 'NaI in H2O', fluids=mr('kelp_liquor'))
+    f.bond(f.atom('Na', 0, 0, charge='+'), f.atom('I', 1.6, 0, charge='-'), 0)
+    f.sign('+', 2.9, 0)
+    water_molecule(f, 4.4, -0.3)
+    f = formula('crude_krypton', 'Kr + Xe', fluids=mr('crude_krypton'))
+    f.atom('Kr', 0, 0)
+    f.sign('+', 1.4, 0)
+    f.atom('Xe', 2.8, 0)
 
     # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
     # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
@@ -9982,7 +10002,8 @@ def lab_lang():
         'item.esoterra_core.naphthalene.tooltip.summary': 'White flakes that grow in _carbolic oil_ left to stand cool.',
         'item.esoterra_core.kelp_ash': 'Kelp Ash',
         'item.esoterra_core.kelp_ash.tooltip.summary': (
-            '_Kelp_ burnt _Warm_ in the Furnace. _Washed_ with a fan through water, it gives _soda ash_.'),
+            '_Kelp_ burnt _Warm_ in the Furnace. _Washed_ with a fan through water, it gives _soda ash_; soaked in '
+            '_water_ in a basin, _kelp liquor_, which holds the sea\'s iodine.'),
         'item.esoterra_core.soda_ash': 'Soda Ash',
         'item.esoterra_core.soda_ash.tooltip.summary': (
             'Mixed with _slaked lime_ and _water_ in a basin, it makes _caustic soda_, leaving _chalk_.'),
@@ -10190,6 +10211,11 @@ if __name__ == '__main__':
     # before gen_elements, whose tags take their items
     import gen_earths
     gen_earths.run(sys.modules[__name__])
+    # the salts and the air (0.123.0), the element goal's third stage: bromine freed from bittern by chlorine, iodine
+    # from kelp ash, and krypton and xenon from the air column's heavy cut; after gen_earths, whose bittern it takes,
+    # and before gen_elements, whose tags take its items
+    import gen_halogens
+    gen_halogens.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

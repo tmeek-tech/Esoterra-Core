@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:kelp_liquor",
+      "amount": 500
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:iodine"
+    },
+    {
+      "fluid": "esoterra_core:sulfur_dioxide",
+      "amount": 25
+    }
+  ]
+}

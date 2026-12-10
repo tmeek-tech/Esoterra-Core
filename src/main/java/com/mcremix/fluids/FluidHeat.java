@@ -19,6 +19,10 @@ import net.minecraftforge.fluids.FluidStack;
  * The cold end (stage 4): liquid air and liquid nitrogen are cryogenic, colder than {@link #CRYOGENIC_BELOW} K or
  * tagged {@code esoterra_core:cryogenic}, and steel, iron and PVC parts (the {@code esoterra_core:cracks_in_cold} block tag) crack in
  * that cold; copper, brass, aluminium and glass take it.
+ * <p>
+ * Bromine (0.123.0; card 32's pick) sets aluminium alight, as the two really do: an aluminium pipe, pump or tank holding
+ * a fluid tagged {@code esoterra_core:burns_aluminium} goes as it would holding something too hot for it, glowing,
+ * smoking and running molten ({@link #attacks}). Every other metal holds it.
  */
 public class FluidHeat {
 	/** Kelvin below which a fluid is cryogenic, whatever its tags. */
@@ -70,12 +74,21 @@ public class FluidHeat {
 		return null;
 	}
 
-	/** Whether a block holding this fluid overheats. */
+	/** Whether a block holding this fluid overheats, or burns as aluminium does in bromine. */
 	public static boolean tooHot(BlockState holder, FluidStack fluid) {
 		if (fluid.isEmpty())
 			return false;
 		HeatLevel ceiling = ceiling(holder);
-		return ceiling != null && !ceiling.isAtLeast(of(fluid));
+		return ceiling != null && !ceiling.isAtLeast(of(fluid)) || attacks(holder, fluid.getFluid());
+	}
+
+	/**
+	 * Whether a fluid sets the part holding it alight: bromine, or anything tagged {@code esoterra_core:burns_aluminium},
+	 * in a part that melts as aluminium does ({@link FluidPartMaterial.Failure#MELTS}).
+	 */
+	public static boolean attacks(BlockState holder, Fluid fluid) {
+		return fluid.is(ModTags.Fluids.BURNS_ALUMINIUM)
+			&& FluidPartMaterial.failureOf(holder) == FluidPartMaterial.Failure.MELTS;
 	}
 
 	/** Whether a fluid is so cold it cracks steel, iron and PVC: its {@code esoterra_core:cryogenic} tag, or its temperature. */

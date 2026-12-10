@@ -38,5 +38,9 @@
   "trace": {
     "fluid": "esoterra_core:neon",
     "every": 55000
+  },
+  "heavy": {
+    "fluid": "esoterra_core:crude_krypton",
+    "every": 81500
   }
 }

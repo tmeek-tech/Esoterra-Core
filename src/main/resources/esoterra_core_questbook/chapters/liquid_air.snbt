@@ -191,6 +191,29 @@
 				"4A92C81CCC100231"
 			]
 			description: [
+				"Liquid air holds a little krypton and xenon, which boil well above its oxygen and gather at the very bottom of the air column as crude krypton, as real air plants find them in the liquid oxygen pooled at the bottom of theirs: a mB for every 81.5 buckets split, ten times their share of the air. Only a pipe on the bottom face of its bottom section draws it off."
+				""
+				"A second air column splits it, krypton over the top and xenon off the bottom, thirteen to one. Seal each into ampoules to keep."
+			]
+			id: "6537D28C097EBD78"
+			rewards: [ ]
+			subtitle: "A trace at the very bottom"
+			tasks: [
+				{
+					id: "601AF233E8A83E15"
+					item: "esoterra_core:krypton_ampoule"
+					type: "item"
+				}
+			]
+			title: "Krypton and Xenon"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"4A92C81CCC100231"
+			]
+			description: [
 				"In a water cooler, liquid nitrogen cools six times as fast as water and boils off as nitrogen. A Steel Condenser's jacket and radiators won't take it."
 			]
 			id: "18CA0D2DD68D0D5E"

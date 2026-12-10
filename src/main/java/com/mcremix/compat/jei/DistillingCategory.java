@@ -72,15 +72,29 @@ public class DistillingCategory extends AbstractRecipeCategory<DistillingRecipe>
 		});
 		if (!recipe.airColumn())
 			Page.heatSources(builder, recipe.heat());
-		else if (recipe.trace() != null) {
-			// the air's neon (0.40.0), too little for a cut, at the end of the bar where heated pages show their heat
-			Page.fluid(builder.addSlot(RecipeIngredientRole.OUTPUT, Page.BAR_SLOT_X, Page.BAR_SLOT_Y)
-				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1), new FluidStack(recipe.trace(), 1))
-				.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(
-					"esoterra_core.jei.distilling.trace", JeiText.decimal(recipe.traceEvery() / 1000f))
-					.withStyle(ChatFormatting.GOLD)));
+		else {
+			// the air's neon (0.40.0), too little for a cut, at the end of the bar where heated pages show their heat,
+			// and its krypton and xenon (0.123.0), gathered at the bottom, beside it
+			int x = Page.BAR_SLOT_X;
+			if (recipe.trace() != null) {
+				Page.fluid(builder.addSlot(RecipeIngredientRole.OUTPUT, x, Page.BAR_SLOT_Y)
+					.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1), new FluidStack(recipe.trace(), 1))
+					.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(
+						"esoterra_core.jei.distilling.trace", JeiText.decimal(recipe.traceEvery() / 1000f))
+						.withStyle(ChatFormatting.GOLD)));
+				x -= HEAVY_SLOT_STEP;
+			}
+			if (recipe.heavy() != null)
+				Page.fluid(builder.addSlot(RecipeIngredientRole.OUTPUT, x, Page.BAR_SLOT_Y)
+					.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1), new FluidStack(recipe.heavy(), 1))
+					.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(
+						"esoterra_core.jei.distilling.heavy", JeiText.decimal(recipe.heavyEvery() / 1000f))
+						.withStyle(ChatFormatting.GOLD)));
 		}
 	}
+
+	/** How far left of the trace's slot the heavy trace's sits, on a page with both. */
+	private static final int HEAVY_SLOT_STEP = 19;
 
 	@Override
 	public void draw(DistillingRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX,

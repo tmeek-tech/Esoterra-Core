@@ -23,7 +23,7 @@ import net.minecraft.world.item.Item;
 public class ModElements {
 	/** The gases sealed in ampoules, by their fluids' names: helium's is the helium-3 the moon's dust gives off. */
 	public static final List<String> GASES = List.of("hydrogen", "helium_3", "nitrogen", "oxygen", "neon", "chlorine",
-		"argon");
+		"argon", "krypton", "xenon");
 
 	private static final Map<String, ItemEntry<Item>> AMPOULES = new LinkedHashMap<>();
 

@@ -5,6 +5,7 @@ import static com.mcremix.McRemix.REGISTRATE;
 import com.mcremix.fluids.BlastFurnaceGasCloud;
 import com.mcremix.fluids.AmmoniaCloud;
 import com.mcremix.fluids.ArgonCloud;
+import com.mcremix.fluids.BromineCloud;
 import com.mcremix.fluids.ButadieneCloud;
 import com.mcremix.fluids.CarbonDioxideCloud;
 import com.mcremix.fluids.ChlorineCloud;
@@ -99,6 +100,9 @@ public class ModEntities {
 		MercuryVapourCloud::new);
 	public static final EntityEntry<ArsenicFumeCloud> ARSENIC_FUME_CLOUD = cloud("arsenic_fume_cloud",
 		ArsenicFumeCloud::new);
+
+	// bromine's vapour (0.123.0): a heavy red-brown cloud off spilt bromine, choking as chlorine's
+	public static final EntityEntry<BromineCloud> BROMINE_CLOUD = cloud("bromine_cloud", BromineCloud::new);
 
 	private static <T extends GasCloud> EntityEntry<T> cloud(String name, EntityType.EntityFactory<T> factory) {
 		return REGISTRATE.<T>entity(name, factory, MobCategory.MISC)

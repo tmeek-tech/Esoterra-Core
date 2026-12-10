@@ -12,6 +12,7 @@
     "esoterra_core:hydrogen_sulfide",
     "esoterra_core:acid_fog",
     "esoterra_core:vacuum",
-    "esoterra_core:blast_furnace_gas"
+    "esoterra_core:blast_furnace_gas",
+    "esoterra_core:bromine"
   ]
 }

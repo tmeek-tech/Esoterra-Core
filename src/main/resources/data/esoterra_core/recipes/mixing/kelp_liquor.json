@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:kelp_ash"
+    },
+    {
+      "item": "esoterra_core:kelp_ash"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:kelp_liquor",
+      "amount": 250
+    }
+  ]
+}

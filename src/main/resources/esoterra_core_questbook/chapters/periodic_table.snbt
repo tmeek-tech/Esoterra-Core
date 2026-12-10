@@ -229,44 +229,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Bromine"
-				"§735 · Halogen"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/bromine.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 17.28d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Krypton"
-				"§736 · Noble gas"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/krypton.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 18.36d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Rubidium"
 				"§737 · Alkali metal"
 				"§8Out of reach, for now"
@@ -485,44 +447,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 16.2d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Iodine"
-				"§753 · Halogen"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/iodine.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 17.28d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Xenon"
-				"§754 · Noble gas"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/xenon.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 18.36d
 			y: 4.32d
 		}
 		{
@@ -2404,6 +2328,70 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Chlorine run through bittern turns it orange as the bromine comes free, which is how it was found in 1826, in the bittern of a sea-salt works. It's one of only two elements liquid in a warm room, and named for the Greek for stench."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/bromine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "133202BD8533B361"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "35 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/bromine"
+					criterion: ""
+					icon: "esoterra_core:bromine_bucket"
+					id: "6BE37FD27FD0D90B"
+					title: "Hold any pure bromine"
+					type: "advancement"
+				}
+			]
+			title: "Bromine"
+			x: 17.28d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Found in 1898 in the last drops of liquid air left to boil away, and named for the Greek for hidden. From 1960 to 1983 the metre itself was set by the wavelength of krypton's orange-red light."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/krypton.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0EDCBC2E323BA3AA"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "36 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/krypton"
+					criterion: ""
+					icon: "esoterra_core:krypton_ampoule"
+					id: "5A711B24F38953D8"
+					title: "Hold any pure krypton"
+					type: "advancement"
+				}
+			]
+			title: "Krypton"
+			x: 18.36d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Fired out of celestine from the lead veins, as the first strontium ore came out of the lead mines at Strontian, the Scottish village it's named for. Its salts are what burn red in fireworks."
 			]
 			icon: {
@@ -2527,6 +2515,70 @@
 			]
 			title: "Antimony"
 			x: 15.12d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Kelp ash liquor heated with sulfuric acid gives off a violet vapour that sets into dark crystals on anything cool, as a saltpetre maker saw in 1811 when too much acid went into his seaweed ash. Its name is the Greek for violet."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/iodine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "454A669CD1F8CDA7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "53 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/iodine"
+					criterion: ""
+					icon: "esoterra_core:iodine"
+					id: "1FF3B1423EA9245F"
+					title: "Hold any pure iodine"
+					type: "advancement"
+				}
+			]
+			title: "Iodine"
+			x: 17.28d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"About a ten-millionth of the air, split from krypton in a second column, as it was first split from krypton six weeks after krypton was found, in 1898. Its name is the Greek for stranger, and its arc lights cinema projectors."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/xenon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "07D9B7F68E2B8208"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "54 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/xenon"
+					criterion: ""
+					icon: "esoterra_core:xenon_ampoule"
+					id: "1D040620096EBC22"
+					title: "Hold any pure xenon"
+					type: "advancement"
+				}
+			]
+			title: "Xenon"
+			x: 18.36d
 			y: 4.32d
 		}
 		{

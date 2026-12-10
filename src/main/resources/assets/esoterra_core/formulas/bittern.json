@@ -1,7 +1,8 @@
 {
   "formula": "MgCl2 in H2O",
   "fluids": [
-    "esoterra_core:bittern"
+    "esoterra_core:bittern",
+    "esoterra_core:spent_bittern"
   ],
   "atoms": [
     {

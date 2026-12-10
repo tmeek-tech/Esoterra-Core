@@ -184,6 +184,17 @@ LOOKS = {
     'molten_strontium_chloride': {'kind': 'melt', 'body': 0xF4AA48, 'light': 0xFFF0C0, 'deep': 0xDE721E},
     'molten_barium_chloride': {'kind': 'melt', 'body': 0xF8BC56, 'light': 0xFFF4CC, 'deep': 0xE68424},
     'potassium_vapour': {'kind': 'gas', 'body': 0xD6C2EA, 'alpha': (80, 120)},
+    # ----- the salts and the air (0.123.0): bromine liquor bittern gone orange with the bromine freed in it; bromine a
+    # dark red-brown liquid, glossy and heavy, opaque in a block as it is in a bottle; spent bittern paler than bittern,
+    # its bromine gone; kelp liquor a weak tea-brown; crude krypton a cryogenic liquid, clear with a faint lilac cast;
+    # krypton and xenon colourless gases, drawn as the faintest grey and blue-grey hazes
+    'bromine_liquor': {'kind': 'clear', 'body': 0xE8A448, 'alpha': 185, 'light': 0xFFE8B8},
+    'bromine': {'kind': 'tar', 'body': 0x7A2614, 'light': 0xD8866A, 'gloss': 0.9},
+    'spent_bittern': {'kind': 'clear', 'body': 0xE6E2CC, 'alpha': 160, 'light': 0xFFFFFF},
+    'kelp_liquor': {'kind': 'clear', 'body': 0xB49660, 'alpha': 190, 'light': 0xF4E2B8},
+    'crude_krypton': {'kind': 'boiling', 'body': 0xD2CCEA, 'alpha': 165},
+    'krypton': {'kind': 'gas', 'body': 0xE4E2EA, 'alpha': (95, 135)},
+    'xenon': {'kind': 'gas', 'body': 0xD8E0F2, 'alpha': (100, 140)},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here
