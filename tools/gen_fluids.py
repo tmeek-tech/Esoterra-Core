@@ -186,8 +186,9 @@ LOOKS = {
     'potassium_vapour': {'kind': 'gas', 'body': 0xD6C2EA, 'alpha': (80, 120)},
     # ----- the salts and the air (0.123.0): bromine liquor bittern gone orange with the bromine freed in it; bromine a
     # dark red-brown liquid, glossy and heavy, opaque in a block as it is in a bottle; spent bittern paler than bittern,
-    # its bromine gone; kelp liquor a weak tea-brown; crude krypton a cryogenic liquid, clear with a faint lilac cast;
-    # krypton and xenon colourless gases, drawn as the faintest grey and blue-grey hazes
+    # its bromine gone; kelp liquor a murky olive, as a seaweed soak is (tan read as bromine liquor beside it); crude
+    # krypton a cryogenic liquid, clear with a faint lilac cast; krypton and xenon colourless gases, drawn as the
+    # faintest grey and blue-grey hazes
     'bromine_liquor': {'kind': 'clear', 'body': 0xE8A448, 'alpha': 185, 'light': 0xFFE8B8},
     'bromine': {'kind': 'tar', 'body': 0x7A2614, 'light': 0xD8866A, 'gloss': 0.9},
     'spent_bittern': {'kind': 'clear', 'body': 0xE6E2CC, 'alpha': 160, 'light': 0xFFFFFF},

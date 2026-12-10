@@ -80,6 +80,18 @@ along for magnesium and 8 for zinc, stops rusting: where it would have rusted, t
 over four looks, until it fizzes away. Magnesium wears twice as fast as zinc; dry iron costs neither anything.
 Goggles show how much it covers and how worn it is.
 
+**The salts and the air.** Chlorine stirred through bittern in a vat turns it orange: **bromine liquor**, which the
+glass still or the Steel Column boils at Warm, the **bromine** coming over first at 59 °C, 50 mB from each bucket, and
+spent bittern left behind that still makes magnesium hydroxide. Bromine is a heavy red-brown liquid that burns through
+aluminium pipes, pumps and tanks, which glow, melt and spill it; every other pipe and tank holds it. Spilt, it fumes
+away within 16 seconds into one heavy red-brown cloud that rolls low and chokes whatever breathes in it, as chlorine
+does. Two kelp ash stirred into 250 mB of water under a mixer make **kelp liquor**; heated with sulfuric acid under the
+mixer it gives off **iodine** as a violet vapour, which sets into crystals in the basin only on a watered coil condenser
+fitted to the basin's side, and otherwise drifts off and is lost. The air column gathers **crude krypton** at its very
+bottom, a mB for every 81.5 buckets of liquid air (ten times the air's real share), drawn off only by a pipe on the
+bottom face of its bottom section; a second air column splits it into **krypton** and **xenon**, 929 to 71, each sealed
+into ampoules.
+
 **No ore from plain stone.** Create's crushing wheels and millstone get nothing out of tuff, diorite, andesite, granite
 or calcite, nor out of Create's ore stones (asurine, crimsite, ochrum and veridium) or the cut and polished blocks made
 from them: no nuggets, crushed ore, quartz, red sand or bone meal.
@@ -689,7 +701,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 225 quests in 16 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 232 quests in 16 chapters, each about one thing (the Hearth, Steel,
 Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
@@ -708,10 +720,10 @@ underneath: this mod's chemicals and their buckets, Create's limestone, and Mine
 quartz, clay, calcite, dripstone and bone meal. Polymers show their repeat unit, salts their ions, sugars their rings.
 A resource pack can change them or add more under `assets/<namespace>/formulas`.
 
-**Every element.** Holding any pure form of an element (anything in its tag `esoterra_core:elements/<name>`) earns
-its hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 33 elements can be
+**Every element.** Holding any pure form of an element (anything in its tag `esoterra_core:elements/<name>`) earns its
+hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 37 elements can be
 reached so far; the rest are faint squares. Gases are held as glass ampoules a Pressurizer seals round a millibucket of
-hydrogen, helium-3, nitrogen, oxygen, neon, chlorine or argon.
+hydrogen, helium-3, nitrogen, oxygen, neon, chlorine, argon, krypton or xenon.
 
 **Bohr models.** An element on its own (a metal's ingots, nuggets, sheets, wires, blocks and melt, diamond, silicon,
 sulfur, red phosphorus, molten sodium, and gases such as hydrogen, oxygen and argon) draws its Bohr model in the same

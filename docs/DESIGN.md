@@ -360,6 +360,15 @@ The goal's second stage: seven metals out of what chemists called earths and alk
 - **Sacrificial anodes.** A bar of magnesium or zinc bolted to iron or steel rusts in its place: the iron and steel joined to it stay bright out to 16 blocks along for magnesium and 8 for zinc, and the anode is eaten away as it works, magnesium twice as fast.
 - **Forms.** Magnesium, calcium, strontium and barium come as ingots, nuggets and blocks, each under its own tarnish; potassium as a liquid, boron as a powder, beryllium as pebbles. The quests sit in the Electrolysis and Steel Column chapters.
 
+### The salts and the air (0.123.0)
+
+The goal's third stage: four elements hiding in the sea's salts and in the air in shares too small for anyone to notice until the 1800s. Built on Claude's picks of cards 20 to 22 and 31 to 34 while they wait.
+
+- **Bromine out of bittern.** Chlorine stirred through bittern in a vat frees its bromine, as nearly all bromine is still made; the glass still or the Steel Column boils the orange liquor at Warm, the bromine over first at 59 °C, and the spent bittern still makes magnesium. Bromine sets aluminium alight, so aluminium pipes, pumps and tanks holding it melt and spill it; spilt, it fumes away in one heavy red-brown cloud that chokes as chlorine does.
+- **Iodine on something cool.** Kelp ash liquor heated with sulfuric acid gives off iodine as a violet vapour, which only a watered coil condenser on the basin's side catches as crystals; without one, the batch's iodine drifts off.
+- **The heavy end of the air.** Krypton and xenon boil well above oxygen, so the air column gathers them at its very bottom as crude krypton, at ten times their real share, a mB for every 81.5 buckets; a pipe on the bottom face of its bottom section draws it off, and a second air column splits it into krypton and xenon, 929 to 71, sealed into ampoules.
+- **Quests.** Iodine sits in Tar, Spirit and Glass, bromine in Electrolysis, krypton and xenon in Liquid Air.
+
 ### New colours (0.29.0, eight more in 0.58.0)
 
 Taran, 2026-11-14: more colours to play with give another good reason to climb the tech tree. The coal tar dyes add four colours and a pale shade of each (Taran), with names of their own as vanilla calls pale red pink (Taran); the full design is `design/new-colours.md` in the project folder. Taran, 2026-11-30 (0.58.0): eight more ("Can you add 8 more colors?"), from Claude's pick on a card, and mauve and rose replaced by plum and orchid ("Can you build your pick and also replace mauve and rose with plum and orchid?").

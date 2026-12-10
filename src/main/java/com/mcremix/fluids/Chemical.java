@@ -420,8 +420,8 @@ public enum Chemical {
 	/** Bromine liquor once its bromine has boiled off: bittern again, still rich in magnesium, but no bromine. */
 	SPENT_BITTERN("spent_bittern", 0xFFDCD6C0, MapColor.SAND, 1240, 1500, 300, true),
 	/**
-	 * Kelp ash soaked in water: a brown liquor of the sea's salts the kelp gathered, iodide among them. Heated with
-	 * sulfuric acid, it gives off iodine as a violet vapour.
+	 * Kelp ash soaked in water: a murky olive liquor of the sea's salts the kelp gathered, iodide among them. Heated
+	 * with sulfuric acid, it gives off iodine as a violet vapour.
 	 */
 	KELP_LIQUOR("kelp_liquor", 0xFF948C54, MapColor.COLOR_BROWN, 1100, 1100, 300, true),
 	/**

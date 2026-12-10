@@ -11731,3 +11731,108 @@ can change. Celestine goes by its sulfide, as barite does, not by its carbonate 
 bang was checked by a GameTest, not seen in the world, and its vapour's flash in the air neither; nor was an anode
 wearing away in a world over time, which GameTests drive with random ticks. Esoterra: Depths loaded with it and the jar on a real Forge server
 were not tried.
+
+## 163. The salts and the air: bromine, iodine, krypton and xenon (0.123.0)
+
+The third stage of the element goal (`design/periodic-table.md`, stage 3), in a thread of its own as Taran asked at
+18:02 UTC on 2026-12-10. Cards 20 (iodine on a coil condenser), 21 (krypton and xenon at ten times their real share) and
+22 (teaching quests in the chapters they fit) were asked in stage 1's thread; cards 31 to 34 (how bromine is boiled off,
+what it does to metal, a spill, iodine with no condenser; memory: element-goal-stage-3) went up at 20:58 UTC. None is
+answered yet, so this is built on Claude's pick of each. Four elements hiding in the sea's salts and in the air in
+shares too small for anyone to notice until the 1800s. The Periodic Table goes from 33 squares in colour to 37. Built on
+dev 98b07c2d (0.122.0); the generator is `tools/gen_halogens.py`, run after `gen_earths`.
+
+- **Bromine** (card 31): chlorine stirred through bittern in a vat (a gas, so only a vat keeps it) turns the bittern
+  orange as the chlorine takes the bromide's place and frees the bromine: 25 mB of chlorine for every 500 mB gives 500
+  mB of **Bromine Liquor**. Boiled in the glass still or the Steel Column at Warm, the bromine comes over first, at 59
+  °C, 50 mB from each bucket, and 950 mB of **Spent Bittern** stays behind, still rich enough in magnesium for slaked
+  lime to bring down magnesium hydroxide (the fluid tag `esoterra_core:bittern` holds both). Nearly all bromine is still
+  made so, chlorine through brines far saltier than the sea, the bromine then stripped out with steam; here the still
+  does the stripping.
+- **Bromine spilt** (card 33; `fluids/BromineBlock`, `BromineCloud`): a dark red-brown, glossy liquid three times as
+  heavy as water, held by buckets, flasks, glass and every metal but aluminium. Poured out, it doesn't stay: each second
+  a standing block fumes 62 mB of vapour into a heavy red-brown cloud and is gone after 16, a bucket's worth of vapour.
+  It runs as thin as water, and what ran off fumes too, 2 mB a block, thickening the one cloud over the spill rather
+  than starting its own, so a wide spill goes off faster but still makes one cloud. The cloud is over five times as
+  heavy as air, so it rolls low and sinks to the ground, lingers half a minute a bucket, and hurts whatever breathes
+  inside it a heart a second through armour, as chlorine does, killing the plants under it. Its own death message:
+  "choked on bromine fumes".
+- **Bromine and aluminium** (card 32; `FluidHeat.attacks`): an aluminium pipe, pump or tank with bromine in it goes as
+  it would holding something too hot for it, glowing and smoking for about five seconds, then melting into rough
+  aluminium and spilling its bromine, which fumes. Every other pipe, pump and tank holds it, steel, iron, copper, brass,
+  PVC and glass alike. What does this is the fluid tag `esoterra_core:burns_aluminium`, which holds bromine.
+- **Iodine** (cards 20 and 34; `lab/Sublimation`, `mixin/BasinRecipeMixin`): two kelp ash stirred into 250 mB of water
+  under a mixer give 250 mB of **Kelp Liquor**, a murky olive soak of the salts the kelp gathered from the sea; 500 mB
+  of it heated with 50 mB of sulfuric acid under the mixer frees an **Iodine** as a violet vapour, giving off 25 mB of
+  sulfur dioxide. Iodine goes straight from crystal to vapour, and back to crystal only on something cool, so the
+  crystal goes into the basin only when a coil condenser fitted to the basin's side has water running through it and
+  room for the water it warms. With none, or a dry one, the batch still runs, but its iodine drifts off over the basin
+  in violet wisps and is lost. Anything a basin makes that is tagged `esoterra_core:sublimes` goes this way. Iodine is
+  drawn as grey-violet crystals with a metallic shine.
+- **Crude krypton** (card 21; `column/Column`, `ColumnSectionBlockEntity`, `DistillingRecipe`): the air column splitting
+  liquid air gathers its krypton and xenon, which boil well above its oxygen, at its very bottom as **Crude Krypton**,
+  as real air plants find them in the liquid oxygen pooled at the bottom of theirs: a mB for every 81.5 buckets split,
+  11.4 and 0.87 parts in a million, ten times their real share. Up to 100 mB waits there, shown on the goggles
+  ("Gathered at the bottom: Crude Krypton, 3 mB"), and only a pipe on the bottom face of the bottom section draws it
+  off. It is a recipe's new `heavy` trace, the counterpart of neon's `trace` at the top, and the JEI page shows it in a
+  slot of its own beside the neon's. Only an air column has that bottom face; a steel column, whose mixtures carry no
+  heavy trace, has none, as before. Crude krypton is cryogenic, so copper, aluminium and glass carry it.
+- **Krypton and xenon**: a second air column, two sections tall, splits crude krypton into **Krypton** over the top
+  (-153 °C) and **Xenon** off the bottom (-108 °C), 929 to 71, thirteen to one as in the air. Each is sealed a mB at a
+  time into an **ampoule** as the other gases are, a glass bottle in a Pressurizer over Hot heat: krypton's tinted the
+  smoky white it glows in a discharge tube, xenon's the blue. On card 21's figures that is about 20 minutes of one steel
+  liquefier's liquid air for a krypton ampoule and about four hours for a xenon one.
+- **Ponder** (`ponder/IodineScenes`, structure `iodine/intro`): a heated basin under a mixer on the glass lab's bench
+  runs a batch of kelp liquor and acid with no condenser, its violet vapour drifting off; then a coil condenser behind
+  it, watered by copper pipes, catches the next batch as crystals in the basin.
+- **Elements and forms**: iodine, the bromine bucket and the krypton and xenon ampoules are in their element tags, so
+  each ticks its square and shows its Bohr model, and so does a flask of bromine; bromine, krypton and xenon are element
+  chemicals, and the liquors, spent bittern and crude krypton show formulas as mixtures.
+- **Quests** (card 22, in the chapters they fit): Iodine in Tar, Spirit and Glass, over Caustic Soda, whose kelp ash it
+  comes out of, after sulfuric acid; Bromine in Electrolysis, after Bittern, the vat and the still; Krypton and Xenon in
+  Liquid Air, after the air column. The table's four new squares are quests, each with a note. Every fact in them was
+  checked: Balard found bromine in 1826 in the bittern of a sea-salt works, freed by chlorine, and named it for the
+  Greek for stench; it and mercury are the only elements liquid at room temperature; nearly all bromine is still made
+  from brines far saltier than the sea; Courtois saw iodine's violet vapour in 1811 when too much sulfuric acid went
+  into the seaweed ash he made saltpetre from, and its name is the Greek for violet; Ramsay and Travers found krypton in
+  1898 in the last of some liquid air left to boil away, naming it for the Greek for hidden, and xenon six weeks later,
+  split from krypton, for the Greek for stranger; krypton's orange-red light set the metre from 1960 to 1983; xenon arc
+  lamps light cinema projectors; and air plants find krypton and xenon in the liquid oxygen at the bottom of their
+  columns.
+- **Fixed on the way**: on the JEI page for splitting liquid air, the words "No heat: it boils in the world's warmth"
+  ran on under the neon slot at the bar's end, and on a page with no trace slot they would run past the bar; they now
+  read "No heat needed".
+
+**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.123.0.jar`, 12,029,915 bytes, SHA-256
+`20330bef…960a9c9b`, its `mods.toml` 0.123.0, holding the halogens' classes, the iodine Ponder structure, the new
+recipes and the quest book. GameTests 831 of 831 plain, 839 of 839 with `-Pcompanions` and 831 of 831 with `-Pquests`.
+Eight new tests, `HalogensTests`: the recipes are in place, spent bittern takes no more chlorine and still makes
+magnesium hydroxide, liquid air's heavy trace is crude krypton every 81,500 mB and crude krypton is cryogenic and split
+only by an air column; chlorine through 1,000 mB of bittern in a vat under a mixer gives 1,000 mB of bromine liquor,
+keeping the chlorine it doesn't use; a glass still boils bromine off its liquor at Warm; an aluminium tank of bromine
+holds a few seconds, then melts into rough aluminium and spills it, fuming, while steel and copper tanks beside it keep
+theirs; spilt bromine fumes into one low cloud that hurts a pig in it, a cloud let loose up high sinks, and the spill
+itself is gone after 16 seconds; iodine comes out of a heated basin only with a watered coil condenser on it, not bare
+or with a dry one, and the condenser warms its water; crude krypton gathers at the very bottom of an air column, drawn
+off by the bottom face only and by no steel column; and a second air column splits it 929 to 71. `ElementTests` and
+`FormulaTests` count the new forms as their elements and the new chemicals as elements or mixtures. The first run of
+`HalogensTests` found the spill making a cloud of its own over every block it ran to (five for one bucket), each fuming
+a quarter as hard as the source, far too much gas: running bromine now only thickens the spill's one cloud. The
+generators write the same bytes run again (`gen_assets.py`; `gen_quests.py`, 16 chapters and 232 quests). The Ponder
+audit played the iodine scene through with no problems found. In a dev client on a dev server: the new items in the
+inventory, pools of bromine (fuming its red-brown haze), bromine liquor, spent bittern, kelp liquor and crude krypton
+(boiling away), the JEI pages for liquid air (neon and crude krypton beside the bar) and crude krypton, the "Quest
+completed!" toast for Krypton, the Periodic Table with Br, Kr, I and Xe ticked, xenon's note and the Liquid Air
+chapter's new quest. That check found three things, put right before release: the JEI words running under the slots
+(above); kelp liquor drawn tan, which beside bromine liquor read as the same thing, now a murky olive; and the iodine
+scene's condenser and pipes, on the camera's side, hiding the basin, now behind it, with the violet wisps drawn bigger
+and spread over the basin's top. A review then found the steel column had gained the air column's bottom face, which
+only air columns now have (tested). The tests those fixes touch passed again (`HalogensTests`, `LiquidAirTests`,
+`ColumnTests`, `ElementTests`, `FormulaTests`, and `QuestBookTests` with `-Pquests`), and a last plain run with every
+fix in passed 831 of 831. Pictures in `builds/screenshots/0.123.0`.
+
+**Known gaps** (not to fix unless asked): cards 20, 21, 22 and 31 to 34 are unanswered, so the still boiling off the
+bromine, aluminium burning, the spill's cloud, iodine lost without a condenser and the tenfold krypton and xenon are
+Claude's picks and can change. Bromine eating aluminium and iodine caught on a condenser were checked by GameTests and
+the Ponder scene, not seen in a world, and a whole run from liquid air to a xenon ampoule was not played through in one
+(GameTests drive each step). Esoterra: Depths loaded with it and the jar on a real Forge server were not tried.
