@@ -116,6 +116,27 @@
         "esoterra_core:metal": 0.40625
       },
       "model": "esoterra_core:item/sand_block_mold_filled_pig_iron"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.4375
+      },
+      "model": "esoterra_core:item/sand_block_mold_filled_silver"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.46875
+      },
+      "model": "esoterra_core:item/sand_block_mold_filled_antimony"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.5
+      },
+      "model": "esoterra_core:item/sand_block_mold_filled_bismuth"
     }
   ]
 }

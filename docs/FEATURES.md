@@ -32,7 +32,7 @@ quartz veins, ilmenite seams, bauxite under jungles and savannas, rock salt unde
 thin and fray out at their edges, on a bed of fire clay, lapis
 in lenses of white marble, diamonds in pipes of dark kimberlite, steep lodes of dark cassiterite (tin) and its pebbles
 in the sand and gravel under some rivers, galena (lead) in pods with sphalerite and in veins of its own, pyrite
-everywhere and sulfur round deep lava. Each
+everywhere and sulfur and vermilion cinnabar round deep lava. Each
 ore comes in every rock it is found in, drawn on that rock, so a body running from stone into granite, tuff or
 Create's stones changes with it, and each block shows one of four layouts, so a body's face does not repeat. Nothing
 on the surface gives a body away: find them in caves, or dig. Each mineral goes its own way to its metal: iron's
@@ -46,6 +46,20 @@ Warm, so a campfire under a crucible melts them. Three copper and one tin packed
 Hot into four bronze ingots (the crucible makes bronze too), so bronze comes before iron:
 bronze tools and a sword mine what flint does, as fast, and last three times as long, while gold quartz and diamonds
 still want iron.
+
+**The old metals.** A **Cupel**, four bone ash (bones fired Hot) pressed into a dish, parts silver from lead: on anything
+Searing it takes molten lead, poured or piped in, four ingots' worth at a time, and soaks it away as litharge, an
+ingot's worth in ten seconds (five Blazing), leaving a silver nugget for every ingot in a bead that flashes as the last
+of the lead goes. An empty hand or a funnel takes the bead; after sixteen ingots the cupel is spent, and a spent one
+crushes into two bone ash. **Cinnabar**, about a tenth of the crust round deep lava, roasts Hot into mercury vapour,
+and **arsenopyrite**, from gold quartz, roasts Hot into hematite and arsenic fumes; a Steel Condenser cools the vapour
+into **mercury** and settles the fumes on its tubes as **white arsenic**, a powder for every 100 mB, which fired Hot
+leaves grey **arsenic**. Escaped vapour sinks as a cloud of Poison and Nausea, and escaped fumes are Poison II and kill
+plants. **Stibnite**, from gold quartz too, melts Hot in a crucible with three iron nuggets into **antimony**, and
+**native bismuth**, from tin ore, melts Warm into **bismuth**, whose 360 mB left in a basin with no heat or work sets in
+half a minute into a placeable **Bismuth Crystal**. Arsenopyrite and stibnite come out of 6% of gold quartz mined (12%
+with Fortune III) and 15% crushed, native bismuth out of tin ore the same. Silver, antimony and bismuth come as ingots,
+nuggets and blocks.
 
 **No ore from plain stone.** Create's crushing wheels and millstone get nothing out of tuff, diorite, andesite, granite
 or calcite, nor out of Create's ore stones (asurine, crimsite, ochrum and veridium) or the cut and polished blocks made
@@ -656,7 +670,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 169 quests in 15 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 209 quests in 16 chapters, each about one thing (the Hearth, Steel,
 Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
@@ -674,6 +688,11 @@ alone. Delete the folder to get the mod's book back; quest progress is kept.
 underneath: this mod's chemicals and their buckets, Create's limestone, and Minecraft's water, ice, snow, sugar,
 quartz, clay, calcite, dripstone and bone meal. Polymers show their repeat unit, salts their ions, sugars their rings.
 A resource pack can change them or add more under `assets/<namespace>/formulas`.
+
+**Every element.** Holding any pure form of an element (anything in its tag `esoterra_core:elements/<name>`) earns
+its hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 26 elements can be
+reached so far; the rest are faint squares. Gases are held as glass ampoules a Pressurizer seals round a millibucket of
+hydrogen, helium-3, nitrogen, oxygen, neon, chlorine or argon.
 
 **Bohr models.** An element on its own (a metal's ingots, nuggets, sheets, wires, blocks and melt, diamond, silicon,
 sulfur, red phosphorus, molten sodium, and gases such as hydrogen, oxygen and argon) draws its Bohr model in the same

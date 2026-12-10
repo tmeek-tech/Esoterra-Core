@@ -150,6 +150,14 @@
     "esoterra_core:ochrum_galena_ore",
     "esoterra_core:smooth_basalt_armalcolite_ore",
     "esoterra_core:crimsite_nether_quartz_ore",
+    "esoterra_core:cinnabar_ore",
+    "esoterra_core:deepslate_cinnabar_ore",
+    "esoterra_core:tuff_cinnabar_ore",
+    "esoterra_core:basalt_cinnabar_ore",
+    "esoterra_core:smooth_basalt_cinnabar_ore",
+    "esoterra_core:blackstone_cinnabar_ore",
+    "esoterra_core:scorchia_cinnabar_ore",
+    "esoterra_core:scoria_cinnabar_ore",
     "esoterra_core:bauxite_ore",
     "esoterra_core:rock_salt"
   ]

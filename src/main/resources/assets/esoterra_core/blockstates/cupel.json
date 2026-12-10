@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "soak=0": {
+      "model": "esoterra_core:block/cupel_0"
+    },
+    "soak=1": {
+      "model": "esoterra_core:block/cupel_1"
+    },
+    "soak=2": {
+      "model": "esoterra_core:block/cupel_2"
+    },
+    "soak=3": {
+      "model": "esoterra_core:block/cupel_3"
+    }
+  }
+}

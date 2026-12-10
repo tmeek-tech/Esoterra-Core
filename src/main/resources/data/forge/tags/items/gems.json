@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "esoterra_core:fluorite"
+    "esoterra_core:fluorite",
+    "esoterra_core:cinnabar"
   ]
 }

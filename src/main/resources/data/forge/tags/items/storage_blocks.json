@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "esoterra_core:sulfur_block"
+    "esoterra_core:sulfur_block",
+    "esoterra_core:silver_block",
+    "esoterra_core:antimony_block",
+    "esoterra_core:bismuth_block"
   ]
 }

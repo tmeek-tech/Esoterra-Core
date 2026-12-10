@@ -221,7 +221,8 @@ public final class OreBodies {
 
 	/**
 	 * Native sulfur on the rock beside lava or magma at ({@code x}, {@code y}, {@code z}), in patches: about a third of
-	 * the rock round deep lava wears a crust, and the rest is bare.
+	 * the rock round deep lava wears a crust, and the rest is bare. Since 0.121.0 some of the crust is cinnabar
+	 * ({@link #cinnabar}).
 	 */
 	private static void crust(WorldGenLevel level, ChunkAccess chunk, long seed, int x, int y, int z, int x0, int z0,
 		BlockPos.MutableBlockPos next) {
@@ -233,10 +234,19 @@ public final class OreBodies {
 			if (Hash.noise(seed ^ 0x5F1L, nx, ny, nz, 10) < 0.12 || Hash.unit(Hash.mix(seed ^ 0x5F2L, nx, ny, nz)) >= 0.6)
 				continue;
 			next.set(nx, ny, nz);
-			BlockState ore = Rocks.ore(Mineral.SULFUR, chunk.getBlockState(next));
+			Mineral mineral = cinnabar(seed, nx, ny, nz) ? Mineral.CINNABAR : Mineral.SULFUR;
+			BlockState ore = Rocks.ore(mineral, chunk.getBlockState(next));
 			if (ore != null)
 				level.setBlock(next, ore, Block.UPDATE_CLIENTS);
 		}
+	}
+
+	/**
+	 * Whether a crust block at ({@code x}, {@code y}, {@code z}) is cinnabar rather than sulfur (0.121.0): mercury's ore
+	 * grows in the same hot springs' crusts, in patches of its own, about one crust block in ten.
+	 */
+	static boolean cinnabar(long seed, int x, int y, int z) {
+		return Hash.noise(seed ^ 0xC1AL, x, y, z, 6) > 0.4 && Hash.unit(Hash.mix(seed ^ 0xC1BL, x, y, z)) < 0.6;
 	}
 
 	/**

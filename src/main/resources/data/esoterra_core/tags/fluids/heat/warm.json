@@ -6,6 +6,8 @@
     "esoterra_core:molten_lead",
     "esoterra_core:flowing_molten_lead",
     "esoterra_core:molten_solder",
-    "esoterra_core:flowing_molten_solder"
+    "esoterra_core:flowing_molten_solder",
+    "esoterra_core:molten_bismuth",
+    "esoterra_core:flowing_molten_bismuth"
   ]
 }

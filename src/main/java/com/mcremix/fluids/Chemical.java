@@ -360,7 +360,24 @@ public enum Chemical {
 	 * A wafer's light-sensitive coat: phenol and formaldehyde stirred into a novolac resin with a naphthyl diazo salt
 	 * for the part light changes, thinned with acetone, as the first positive resists were. A clear amber varnish.
 	 */
-	PHOTORESIST("photoresist", 0xFFC8822E, MapColor.COLOR_ORANGE, 1050, 2200, 300, true);
+	PHOTORESIST("photoresist", 0xFFC8822E, MapColor.COLOR_ORANGE, 1050, 2200, 300, true),
+	// the old metals (0.121.0, the element goal's first stage): what roasting cinnabar and arsenopyrite gives off
+	/**
+	 * Quicksilver, the one metal that is liquid at room temperature: bright, so heavy that iron floats on it, and as
+	 * runny as water. Roasting cinnabar drives it off as a vapour, which a steel condenser turns back into it.
+	 */
+	MERCURY("mercury", 0xFFBEC2C8, MapColor.METAL, 13534, 1530, 300, false),
+	/**
+	 * Mercury boiled off cinnabar roasting in a Furnace, Warm: unseen in life, a faint shimmer here. A steel condenser
+	 * turns it into mercury; let loose it sinks and poisons whatever breathes it ({@link MercuryVapourCloud}).
+	 */
+	MERCURY_VAPOUR("mercury_vapour", 0xFFD6DAE0, MapColor.NONE, 9, 12, 600, true, true),
+	/**
+	 * White arsenic, arsenic trioxide, as a fume off arsenopyrite roasting in a Furnace, Warm. A steel condenser
+	 * settles it out as white arsenic powder; let loose it is a sinking white smoke that poisons and kills plants, as
+	 * old arsenic works' smoke did ({@link ArsenicFumeCloud}).
+	 */
+	ARSENIC_FUMES("arsenic_fumes", 0xFFECEAE4, MapColor.NONE, 17, 12, 600, true, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

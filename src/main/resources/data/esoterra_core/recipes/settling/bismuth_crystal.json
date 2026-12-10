@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:settling",
+  "processingTime": 600,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:molten_bismuth",
+      "amount": 360
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:bismuth_crystal"
+    }
+  ]
+}

@@ -35,6 +35,10 @@ import java.util.List;
  * crimsite nether quartz?") nether quartz in Create's crimsite: the ore of the Nether's quartz veins, which run as
  * crimsite through the netherrack ({@link NetherQuartzVeins}), so in crimsite alone. It drops vanilla's quartz, with
  * vanilla's experience, to any pickaxe, as vanilla's nether quartz ore does.
+ *
+ * <p>Since 0.121.0 (the old metals, the first stage of collecting every element) cinnabar, mercury's ore: vermilion
+ * crystals in blocks among the sulfur crusts round deep lava ({@link OreBodies}), as at California's Sulphur Bank, dug
+ * for its sulfur and then, from 1873, for its mercury. Roasted, it gives off mercury vapour.
  */
 public enum Mineral {
 	BOG_IRON("bog_iron", Tier.SHOVEL, "esoterra_core:bog_iron", 1, 1, MUD, CLAY, DIRT, GRAVEL),
@@ -71,7 +75,9 @@ public enum Mineral {
 	GALENA("galena", Tier.STONE, "esoterra_core:galena", 1, 1, STONE, DEEPSLATE, TUFF, GRANITE, DIORITE, ANDESITE, LIMESTONE,
 		CALCITE, DRIPSTONE, ASURINE, OCHRUM),
 	ARMALCOLITE("armalcolite", Tier.IRON, "esoterra_core:armalcolite", 1, 1, SMOOTH_BASALT),
-	NETHER_QUARTZ("nether_quartz", Tier.NONE, "minecraft:quartz", 1, 1, CRIMSITE);
+	NETHER_QUARTZ("nether_quartz", Tier.NONE, "minecraft:quartz", 1, 1, CRIMSITE),
+	CINNABAR("cinnabar", Tier.NONE, "esoterra_core:cinnabar", 1, 2, STONE, DEEPSLATE, TUFF, BASALT, SMOOTH_BASALT,
+		BLACKSTONE, SCORCHIA, SCORIA);
 
 	/** What it takes to mine one for its drops: a shovel, a flint (stone-tier) pickaxe, an iron one, or any pickaxe. */
 	public enum Tier { NONE, SHOVEL, STONE, IRON }

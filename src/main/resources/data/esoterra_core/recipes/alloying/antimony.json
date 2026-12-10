@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:alloying",
+  "fluids": [],
+  "items": [
+    {
+      "ingredient": {
+        "item": "esoterra_core:stibnite"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:iron_nugget"
+      },
+      "count": 3
+    }
+  ],
+  "result": {
+    "fluid": "esoterra_core:molten_antimony",
+    "amount": 90
+  },
+  "heat": "hot",
+  "time": 80
+}

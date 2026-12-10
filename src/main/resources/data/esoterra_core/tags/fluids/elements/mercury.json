@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:mercury",
+    "esoterra_core:flowing_mercury",
+    "esoterra_core:mercury_vapour",
+    "esoterra_core:flowing_mercury_vapour"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": {
+      "item": "esoterra_core:bone_ash"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:cupel"
+  }
+}

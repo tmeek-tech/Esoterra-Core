@@ -165,15 +165,24 @@ public class ElementTests {
 			.forEach((id, symbol) -> items.put(item(McRemix.ID, id), symbol));
 		Map.of("zinc_nugget", "Zn", "copper_sheet", "Cu", "golden_sheet", "Au", "iron_sheet", "Fe")
 			.forEach((id, symbol) -> items.put(item("create", id), symbol));
+		// the old metals (0.121.0): grey arsenic, silver, antimony and bismuth in every form, and mercury's bucket
+		Map.of("arsenic", "As", "silver_nugget", "Ag", "silver_block", "Ag", "antimony_ingot", "Sb", "bismuth_crystal",
+			"Bi", "native_bismuth", "Bi", "bismuth_block", "Bi").forEach((id, symbol) -> items.put(item(McRemix.ID, id),
+				symbol));
+		items.put(ModFluids.chemical(Chemical.MERCURY).bucket().get(), "Hg");
+		items.put(ModFluids.molten(MoltenMetal.SILVER).bucket().get(), "Ag");
 		items.forEach((item, symbol) -> {
 			Element e = index.of(new ItemStack(item));
 			h.assertTrue(e != null && e.symbol().equals(symbol),
 				item + " should be " + symbol + " on its own, not " + (e == null ? "nothing" : e.symbol()));
 		});
 		// fluids, as a pipe or tank shows them, and by name, as JEI does; their flowing forms are the same fluid
-		Map<Chemical, String> chemicals = Map.of(Chemical.HYDROGEN, "H", Chemical.LIQUID_OXYGEN, "O",
-			Chemical.COMPRESSED_NITROGEN, "N", Chemical.ARGON, "Ar", Chemical.NEON, "Ne", Chemical.HELIUM_3, "He",
-			Chemical.CHLORINE, "Cl", Chemical.MOLTEN_SULFUR, "S", Chemical.MOLTEN_SODIUM, "Na");
+		Map<Chemical, String> chemicals = Map.ofEntries(Map.entry(Chemical.HYDROGEN, "H"),
+			Map.entry(Chemical.LIQUID_OXYGEN, "O"), Map.entry(Chemical.COMPRESSED_NITROGEN, "N"),
+			Map.entry(Chemical.ARGON, "Ar"), Map.entry(Chemical.NEON, "Ne"), Map.entry(Chemical.HELIUM_3, "He"),
+			Map.entry(Chemical.CHLORINE, "Cl"), Map.entry(Chemical.MOLTEN_SULFUR, "S"),
+			Map.entry(Chemical.MOLTEN_SODIUM, "Na"), Map.entry(Chemical.MERCURY, "Hg"),
+			Map.entry(Chemical.MERCURY_VAPOUR, "Hg"));
 		chemicals.forEach((chemical, symbol) -> {
 			ModFluids.Liquid liquid = ModFluids.chemical(chemical);
 			for (var fluid : List.of(liquid.source().get(), liquid.flowing().get())) {
@@ -197,10 +206,13 @@ public class ElementTests {
 			ModItems.SLAG.get(), item("create", "brass_ingot"), item(McRemix.ID, "bronze_ingot"), Items.RAW_IRON,
 			Items.QUARTZ, Items.LAVA_BUCKET, Items.WATER_BUCKET, Items.MILK_BUCKET, Items.COAL, Items.NETHERITE_INGOT,
 			ModSilicon.ETCHED_WAFER.get(), ModSilicon.ETCHED_DIE.get(),
+			// ores and oxides: mercury's, arsenic's and antimony's, white arsenic, and a cupel soaked with litharge
+			item(McRemix.ID, "cinnabar"), item(McRemix.ID, "arsenopyrite"), item(McRemix.ID, "stibnite"),
+			item(McRemix.ID, "white_arsenic"), item(McRemix.ID, "spent_cupel"),
 			ModFluids.molten(MoltenMetal.STEEL).bucket().get(), ModFluids.molten(MoltenMetal.BRASS).bucket().get()))
 			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is no element on its own");
 		for (Chemical chemical : List.of(Chemical.AIR, Chemical.LIQUID_AIR, Chemical.HYDROGEN_CHLORIDE, Chemical.AMMONIA,
-			Chemical.CARBON_DIOXIDE, Chemical.BLAST_FURNACE_GAS))
+			Chemical.CARBON_DIOXIDE, Chemical.BLAST_FURNACE_GAS, Chemical.ARSENIC_FUMES))
 			h.assertTrue(index.of(ModFluids.chemical(chemical).source().get()) == null, chemical.id + " is no element");
 		// everything the index finds is in esoterra_core:elements, as the generator wrote it, buckets included
 		var tag = ForgeRegistries.ITEMS.tags().getTag(TagKey.create(Registries.ITEM, McRemix.asResource("elements")));

@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:storage_blocks/bismuth"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_bismuth",
+    "amount": 810
+  }
+}

@@ -278,6 +278,11 @@ POWDERS = {
     'phenylglycine': ((0xF0, 0xEE, 0xE4), (0.000, -0.010), [(9, 4, 8, 13, 7.0, 5.0, 1.0)], 0.10, {}),
     'kelp_ash': ((0x6C, 0x72, 0x64), (-0.004, -0.006), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.22, {'flecks': 4}),
     'phosphor': ((0xBC, 0xEA, 0x9E), (-0.006, -0.010), [(8, 3, 8, 13, 6.2, 6.0, 1.0)], 0.14, {'glints': 4}),
+    # the old metals (0.121.0): white arsenic, a heavy white powder with a faint grey cast, settled off fumes; bone
+    # ash, chalky and a little warm, burnt bones crumbled, a cupel's worth heaped with a crumb of bone beside it
+    'white_arsenic': ((0xEC, 0xEC, 0xEA), (-0.002, -0.012), [(8, 4, 9, 13, 6.6, 6.6, 1.2)], 0.12, {'glints': 2}),
+    'bone_ash': ((0xEC, 0xE6, 0xD8), (0.002, -0.008), [(7, 3, 8, 13, 5.8, 6.2, 1.0), (12.5, 10, 11, 13, 2.2, 2.2, 0.8)],
+                 0.10, {'clumps': 3}),
 }
 
 
@@ -417,6 +422,16 @@ CRYSTALS = {
                       ('chunk_big', 5, 7)], 0),
     'leuco_malachite_green': ((0xD8, 0xE8, 0xDC), (-0.008, -0.006),
                               [('chunk', 7, 2), ('chunk_small', 2, 4), ('chunk', 9, 7), ('chunk_big', 1, 7)], 0),
+    # the old metals (0.121.0): grey arsenic, brittle steel-grey crystals with a bright metallic face; arsenopyrite,
+    # silver-white prisms, rhombic in section, as it grows in gold quartz; cinnabar, vermilion rhombs
+    'arsenic': ((0x8C, 0x90, 0x98), (-0.004, -0.010),
+                [('chunk_small', 3, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8), ('chunk_big', 5, 7)],
+                0),
+    'arsenopyrite': ((0xB4, 0xB6, 0xB4), (0.000, -0.012),
+                     [('rhomb_small', 2, 3), ('rhomb', 8, 2), ('rhomb', 2, 8), ('rhomb_small', 11, 8)], 0),
+    'cinnabar': ((0xD2, 0x48, 0x22), (0.014, 0.000),
+                 [('rhomb_small', 3, 3), ('rhomb', 9, 2), ('rhomb_small', 11, 8), ('rhomb', 2, 8), ('rhomb', 7, 8)],
+                 (0xF0, 0x74, 0x40)),
     # white to pale yellow, each crystal its own
     'sodium_nitrite': ((0xEC, 0xEA, 0xE0), (0.002, -0.010),
                        [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
@@ -471,6 +486,9 @@ NEEDLES = {
                          [(4, 2, 9, 1), (13, 4, 13, -2), (2, 5, 10, 1), (7, 3, 9, 1), (14, 9, 10, -2)]),
     'naphthylamine': ((0xF0, 0xD4, 0xCE), (0.010, -0.006),
                       [(12, 2, 9, -1), (2, 4, 13, 2), (14, 4, 9, -1), (9, 5, 7, -1), (3, 10, 11, 2)]),
+    # stibnite (0.121.0): long lead-grey blades, as its crystals grow, a sheaf of them fallen mostly one way
+    'stibnite': ((0x8C, 0x90, 0x9A), (-0.004, -0.010),
+                 [(6, 1, 10, 1), (2, 3, 12, 1), (9, 2, 7, 1), (1, 7, 9, 1), (3, 10, 12, 2)]),
 }
 
 
@@ -497,6 +515,10 @@ BEADS = {
     'sodamide': ((0xB8, 0xBA, 0xBE), (-0.004, -0.010),
                  [('granule', 3, 2), ('granule_small', 9, 2), ('granule_wide', 9, 6), ('granule', 1, 7),
                   ('granule_wide', 5, 8), ('granule_small', 11, 11), ('granule', 3, 11)], None),
+    # native bismuth (0.121.0): pinkish silver grains as they come out of the tin lode, some tarnished blue and gold
+    'native_bismuth': ((0xC8, 0xBA, 0xBE), (0.006, -0.010),
+                       [('granule', 4, 2), ('granule_wide', 9, 3), ('granule_small', 1, 7), ('granule', 6, 7),
+                        ('granule_wide', 10, 9), ('granule', 3, 11)], (0x86, 0x98, 0xD8)),
     # the iron catalyst: fused magnetite, dark steel-grey granules, some flecked with the alumina in it
     'iron_catalyst': ((0x54, 0x56, 0x5E), (-0.004, -0.010),
                       [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),

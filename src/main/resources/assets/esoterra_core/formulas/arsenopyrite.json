@@ -1,0 +1,40 @@
+{
+  "formula": "FeAsS",
+  "items": [
+    "esoterra_core:arsenopyrite"
+  ],
+  "atoms": [
+    {
+      "l": "Fe",
+      "x": 0,
+      "y": 0,
+      "q": "2+"
+    },
+    {
+      "l": "As",
+      "x": 2.3,
+      "y": 0
+    },
+    {
+      "l": "S",
+      "x": 3.6,
+      "y": 0.0
+    }
+  ],
+  "bonds": [
+    [
+      1,
+      2,
+      1
+    ]
+  ],
+  "brackets": [
+    {
+      "atoms": [
+        1,
+        2
+      ],
+      "sup": "2-"
+    }
+  ]
+}

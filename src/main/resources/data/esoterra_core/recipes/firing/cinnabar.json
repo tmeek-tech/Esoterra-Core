@@ -1,0 +1,12 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:cinnabar"
+  },
+  "heat": "hot",
+  "time": 200,
+  "byproduct": {
+    "fluid": "esoterra_core:mercury_vapour",
+    "amount": 100
+  }
+}

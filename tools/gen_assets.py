@@ -187,6 +187,11 @@ PALETTES = {
     'tin': ((0xB8, 0xB7, 0xAC), (0x80, 0x7F, 0x75), (0xDE, 0xDD, 0xD3), None),
     'lead': ((0x6E, 0x73, 0x84), (0x4C, 0x50, 0x5E), (0x96, 0x9A, 0xAC), None),
     'bronze': ((0xB4, 0x7A, 0x40), (0x7E, 0x50, 0x28), (0xDA, 0xA4, 0x62), None),
+    # the old metals (0.121.0, gen_old_metals): silver a bright warm white, brighter than tin and aluminium; antimony a
+    # bluish silver, bluer than zinc; bismuth a pinkish silver
+    'silver': ((0xD4, 0xD2, 0xCC), (0x92, 0x90, 0x8A), (0xF6, 0xF5, 0xF0), None),
+    'antimony': ((0xA8, 0xAE, 0xBA), (0x6C, 0x72, 0x80), (0xD2, 0xD8, 0xE2), None),
+    'bismuth': ((0xC4, 0xB4, 0xB8), (0x84, 0x74, 0x7A), (0xE6, 0xDA, 0xDE), None),
     'gold_tinted_titanium': ((0xA3, 0x91, 0x6F), (0x62, 0x52, 0x3A), (0xE4, 0xD5, 0xB3), (0x93, 0x7E, 0x8A)),
     'purple_tinted_titanium': ((0x8D, 0x77, 0x90), (0x51, 0x41, 0x54), (0xD0, 0xBB, 0xD0), (0x7A, 0x82, 0x9E)),
     'blue_tinted_titanium': ((0x74, 0x7E, 0x98), (0x3E, 0x45, 0x5A), (0xBA, 0xC4, 0xD9), (0x87, 0x9B, 0xA8)),
@@ -999,6 +1004,7 @@ def gen_textures():
     import art_workshop  # noqa: F401
     import art_silicon  # noqa: F401  (the silicon wafers' items and the Crystal Puller, 0.116.0)
     import art_elements  # noqa: F401  (the gas ampoules and the Periodic Table chapter's squares, 0.120.0)
+    import art_old_metals  # noqa: F401  (the Cupel, the old metals' blocks and the bismuth crystal, 0.121.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -3778,7 +3784,10 @@ MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zin
           # tin and lead (0.45.0, gen_metals), what they make, and their alloy solder
           ('tin', 'warm'), ('lead', 'warm'), ('bronze', 'searing'), ('solder', 'warm'),
           # the blast furnace's pig iron (0.53.0, gen_blast_furnace): it melts well under iron
-          ('pig_iron', 'searing')]
+          ('pig_iron', 'searing'),
+          # the old metals (0.121.0, gen_old_metals): silver, won from lead in a cupel; antimony, freed from stibnite
+          # by iron; bismuth, native in the tin lodes
+          ('silver', 'searing'), ('antimony', 'hot'), ('bismuth', 'warm')]
 # Create's blocks that hold or carry fluid: copper, so rated Hot
 CREATE_FLUID_BLOCKS = ['create:fluid_pipe', 'create:encased_fluid_pipe', 'create:glass_fluid_pipe',
                        'create:mechanical_pump', 'create:smart_fluid_pipe', 'create:fluid_valve', 'create:fluid_tank',
@@ -4593,6 +4602,9 @@ CHEMICALS = (
     'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen', 'latex', 'blast_furnace_gas', 'hot_blast',
     'hot_compressed_hydrogen', 'compressed_hydrogen', 'liquid_hydrogen', 'helium_3', 'gasoline', 'butadiene',
     'hydrofluoric_acid', 'photoresist',
+    # the old metals (0.121.0, gen_old_metals): mercury, a metal drawn as the molten metals are, and what roasting
+    # cinnabar and arsenopyrite gives off
+    'mercury', 'mercury_vapour', 'arsenic_fumes',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -4600,16 +4612,18 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'compressed_air', 'nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'oxygen', 'argon', 'ammonia',
          'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon', 'hot_compressed_oxygen',
          'compressed_oxygen', 'blast_furnace_gas', 'hot_blast', 'hot_compressed_hydrogen', 'compressed_hydrogen',
-         'helium_3', 'butadiene'}
+         'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes'}
+# the chemicals that are metals, drawn as the molten metals are (gen_molten's LOOKS), by their look
+METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury'}
 
 
 def gen_chemicals():
     import gen_fluids
     for name in CHEMICALS:
         particle = f'esoterra_core:block/{name}_still'
-        if name == 'molten_sodium':
-            # a metal too, so drawn as the molten metals are (0.82.0)
-            save_molten('sodium', name)
+        if name in METAL_CHEMICALS:
+            # a metal too, so drawn as the molten metals are (0.82.0; mercury since 0.121.0)
+            save_molten(METAL_CHEMICALS[name], name)
         elif name in gen_fluids.WATERS:
             # drawn with vanilla's water textures, tinted (Chemical.waterTint, 0.88.0)
             particle = 'minecraft:block/water_still'
@@ -5058,15 +5072,21 @@ METAL_FORMS = {
     'solder': {'nugget': False, 'sheet': False, 'raw': False, 'block': False},
     # pig iron is cast into pigs, and has no nugget or block
     'pig_iron': {'nugget': False, 'sheet': False, 'raw': False, 'block': False},
+    # the old metals (0.121.0, gen_old_metals): their ores are roasted, cupelled or alloyed, never raw
+    'silver': {'nugget': True, 'sheet': False, 'raw': False},
+    'antimony': {'nugget': True, 'sheet': False, 'raw': False},
+    'bismuth': {'nugget': True, 'sheet': False, 'raw': False},
 }
 # patterns pressed into sand for a mold: anything ingot-shaped, brick included, or block-shaped
 INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:copper_ingot', 'create:zinc_ingot',
                   'create:brass_ingot', 'esoterra_core:steel_ingot', 'minecraft:netherite_ingot', 'minecraft:brick',
                   'esoterra_core:aluminium_ingot', 'esoterra_core:tin_ingot', 'esoterra_core:lead_ingot', 'esoterra_core:bronze_ingot',
-                  'esoterra_core:solder_bar', 'esoterra_core:pig_iron']
+                  'esoterra_core:solder_bar', 'esoterra_core:pig_iron', 'esoterra_core:silver_ingot',
+                  'esoterra_core:antimony_ingot', 'esoterra_core:bismuth_ingot']
 BLOCK_PATTERNS = ['minecraft:iron_block', 'minecraft:gold_block', 'minecraft:copper_block', 'create:zinc_block',
                   'create:brass_block', 'esoterra_core:steel_block', 'minecraft:netherite_block', 'minecraft:bricks',
-                  'esoterra_core:aluminium_block', 'esoterra_core:tin_block', 'esoterra_core:lead_block', 'esoterra_core:bronze_block']
+                  'esoterra_core:aluminium_block', 'esoterra_core:tin_block', 'esoterra_core:lead_block', 'esoterra_core:bronze_block',
+                  'esoterra_core:silver_block', 'esoterra_core:antimony_block', 'esoterra_core:bismuth_block']
 
 
 # Immersive Weathering's stages of iron, each with an item tag of what it smelted back into an ingot until 0.92.0
@@ -8285,8 +8305,8 @@ def gen_formulas():
     f.atom('Al', 5.4, -0.55, charge='3+', count='2')
     f.atom('OH', 5.4, 0.75, charge='-', count='4')
 
-    # bone meal is hydroxyapatite: calcium, phosphate and hydroxide ions
-    f = formula('hydroxyapatite', 'Ca5(PO4)3OH', mc('bone_meal'))
+    # bone meal is hydroxyapatite: calcium, phosphate and hydroxide ions; so is bone ash, burnt bones (0.121.0)
+    f = formula('hydroxyapatite', 'Ca5(PO4)3OH', mc('bone_meal') + mr('bone_ash'))
     f.atom('Ca', 0, 0, charge='2+', count='5')
     p = f.atom('P', 3.3, 0)
     group = [p, f.branch(p, 'O', 90, order=2)]
@@ -8867,6 +8887,29 @@ def gen_formulas():
     # litharge, galena roasted: lead oxide
     f = formula('litharge', 'PbO', mr('litharge'))
     f.bond(f.atom('Pb', 0, 0, charge='2+'), f.atom('O', 1.8, 0, charge='2-'), 0)
+
+    # the old metals' ores (0.121.0): cinnabar is mercury sulfide
+    f = formula('cinnabar', 'HgS', mr('cinnabar'))
+    f.bond(f.atom('Hg', 0, 0, charge='2+'), f.atom('S', 1.8, 0, charge='2-'), 0)
+
+    # arsenopyrite is pyrite with an arsenic in place of one sulfur in each pair
+    f = formula('arsenopyrite', 'FeAsS', mr('arsenopyrite'))
+    f.atom('Fe', 0, 0, charge='2+')
+    arsenic = f.atom('As', 2.3, 0)
+    f.bracket([arsenic, f.branch(arsenic, 'S', 0, 1.3)], sup='2-')
+
+    # stibnite: antimony sulfide, two antimony to three sulfur
+    f = formula('stibnite', 'Sb2S3', mr('stibnite'))
+    f.atom('Sb', 0, 0, charge='3+', count='2')
+    f.atom('S', 2.6, 0, charge='2-', count='3')
+
+    # white arsenic, as solid and fume: arsenic trioxide, each arsenic holding an oxygen and the two bridged by a third
+    f = formula('arsenic_trioxide', 'As2O3', mr('white_arsenic'), mr('arsenic_fumes'))
+    left = f.atom('As', 0, 0)
+    bridge = f.branch(left, 'O', 330)
+    right = f.branch(bridge, 'As', 30)
+    f.branch(left, 'O', 150, order=2)
+    f.branch(right, 'O', 30, order=2)
 
     # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
     # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
@@ -10071,6 +10114,11 @@ if __name__ == '__main__':
     # borax and the fluorite
     import gen_silicon
     gen_silicon.run(sys.modules[__name__])
+    # the old metals (0.121.0), the element goal's first stage: silver by the cupel, mercury and arsenic roasted out,
+    # antimony and bismuth; after gen_ores, whose gold quartz and tin lodes hold their ores, and before gen_elements,
+    # whose tags take their items
+    import gen_old_metals
+    gen_old_metals.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

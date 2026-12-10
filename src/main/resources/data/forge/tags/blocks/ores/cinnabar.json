@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:cinnabar_ore",
+    "esoterra_core:deepslate_cinnabar_ore",
+    "esoterra_core:tuff_cinnabar_ore",
+    "esoterra_core:basalt_cinnabar_ore",
+    "esoterra_core:smooth_basalt_cinnabar_ore",
+    "esoterra_core:blackstone_cinnabar_ore",
+    "esoterra_core:scorchia_cinnabar_ore",
+    "esoterra_core:scoria_cinnabar_ore"
+  ]
+}

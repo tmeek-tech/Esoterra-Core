@@ -124,6 +124,12 @@
     "esoterra_core:blast_furnace_top",
     "esoterra_core:hot_blast_stove",
     "esoterra_core:bessemer_converter",
-    "esoterra_core:rough_pig_iron"
+    "esoterra_core:rough_pig_iron",
+    "esoterra_core:silver_block",
+    "esoterra_core:antimony_block",
+    "esoterra_core:bismuth_block",
+    "esoterra_core:rough_silver",
+    "esoterra_core:rough_antimony",
+    "esoterra_core:rough_bismuth"
   ]
 }

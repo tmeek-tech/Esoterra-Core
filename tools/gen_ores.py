@@ -125,7 +125,7 @@ def read_minerals():
 
 HOSTS = read_hosts()
 MINERALS = read_minerals()
-assert len(HOSTS) == 33 and len(MINERALS) == 18, (len(HOSTS), len(MINERALS))
+assert len(HOSTS) == 33 and len(MINERALS) == 19, (len(HOSTS), len(MINERALS))
 
 
 def block_id(mineral, host):
@@ -222,6 +222,9 @@ PAL = {
     # nether quartz (0.91.0), as vanilla draws it on its nether quartz ore: the brown shade under a shard, its sides, its
     # lit faces and its glint
     'nether_quartz': [(111, 88, 67), (182, 164, 142), (212, 202, 186), (234, 229, 222)],
+    # cinnabar (0.121.0): vermilion, from the deep red of its shadowed grains to the scarlet of its streak, with a
+    # bright adamantine glint; warmer than redstone ore's pure red, which it was mistaken for in a dev client
+    'cinnabar': [(112, 30, 16), (166, 48, 22), (214, 74, 34), (240, 116, 64), (252, 186, 138)],
 }
 
 
@@ -566,6 +569,35 @@ def draw_sulfur(face, rng, host):
                 face.shade_rock(x + 1, y + 1, 0.7)
 
 
+# cinnabar's grains: rhombs leaning either way, and a square one
+CINNABAR_GRAINS = (
+    ((0, 0), (1, 0), (0, 1), (1, 1)),
+    ((1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (0, 2), (1, 2)),
+    ((0, 0), (1, 0), (0, 1), (1, 1), (2, 1), (1, 2), (2, 2)),
+    ((1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (3, 1), (1, 2), (2, 2)),
+)
+
+
+def draw_cinnabar(face, rng, host):
+    """Cinnabar (0.121.0): vermilion grains crusted on the rock among the hot springs' sulfur, little rhombs lit from
+    the top left with an adamantine glint at the top of each, and the rock just left of and under a grain stained red
+    where the mercury sulfide has crept into its cracks. (Round grains with a stain hung under them, as first drawn,
+    read as little red flags.)"""
+    pal = PAL['cinnabar']
+    for _ in range(rng.randint(3, 4)):
+        shape = rng.choice(CINNABAR_GRAINS)
+        cells = place(face, rng, lambda x, y: {(x + a, y + b) for a, b in shape})
+        if not cells:
+            continue
+        face.grain(cells, pal, base=2, glint=min(cells, key=lambda c: (c[1], c[0])), shadow=0.74)
+        left = min(cells, key=lambda c: (c[0], -c[1]))
+        for (x, y) in ((left[0] - 1, left[1]), (left[0] - 1, left[1] + 1), (left[0], left[1] + 1)):
+            if 0 <= x < 16 and 0 <= y < 16 and (x, y) not in face.taken:
+                r, g, b, a = face.px[x, y]
+                face.px[x, y] = (round(r * 0.5 + pal[1][0] * 0.5), round(g * 0.5 + pal[1][1] * 0.5),
+                                 round(b * 0.5 + pal[1][2] * 0.5), a)
+
+
 def draw_coal(face, rng, host, face_name):
     """Coal in its seam. On a block's sides a layer of dull coal fills most of its height, its top and bottom edges
     waving a pixel up or down inside the block and meeting its sides at the same rows, so whichever of its looks stands
@@ -858,7 +890,7 @@ DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_
         'sphalerite': draw_sphalerite, 'gold_quartz': draw_gold_quartz, 'ilmenite': draw_ilmenite,
         'pyrite': draw_pyrite, 'sulfur': draw_sulfur, 'lapis': draw_lapis, 'diamond': draw_diamond,
         'cassiterite': draw_cassiterite, 'galena': draw_galena, 'armalcolite': draw_armalcolite,
-        'nether_quartz': draw_nether_quartz}
+        'nether_quartz': draw_nether_quartz, 'cinnabar': draw_cinnabar}
 
 
 def ore_faces(mineral, host, k=0):
@@ -1094,10 +1126,10 @@ def models():
         D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
 
-def ore_loot(name, drop, low, high, gangue=None):
+def ore_loot(name, drop, low, high, gangue=()):
     """An ore's loot as vanilla's: itself with Silk Touch, else its mineral, more with Fortune; and now and then the
-    gangue mineral the vein holds with it (gangue: its item and its chance at each Fortune level, as gravel's flint),
-    which Silk Touch leaves in the block."""
+    gangue minerals the vein holds with it (gangue: a list of each one's item and its chance at each Fortune level, as
+    gravel's flint), which Silk Touch leaves in the block."""
     functions = []
     if (low, high) != (1, 1):
         functions.append({'function': 'minecraft:set_count', 'add': False,
@@ -1111,8 +1143,7 @@ def ore_loot(name, drop, low, high, gangue=None):
                 'predicate': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}]},
             {'type': 'minecraft:item', 'name': drop, 'functions': functions}]}]}],
         'random_sequence': f'esoterra_core:blocks/{name}'}
-    if gangue:
-        extra, chances = gangue
+    for extra, chances in gangue:
         loot['pools'].append({'rolls': 1, 'bonus_rolls': 0, 'entries': [{
             'type': 'minecraft:item', 'name': extra, 'conditions': [
                 {'condition': 'minecraft:inverted', 'term': {
@@ -1126,10 +1157,14 @@ def ore_loot(name, drop, low, high, gangue=None):
 # (0.116.0, the silicon wafers' dopant and hydrofluoric acid cards) the minerals a vein holds beside its ore, which
 # mining it now and then brings out and crushing the ore block (Silk Touch's) more often (ore_recipes): fluorite with
 # galena and sphalerite, as in the Pennines' and Illinois' lead-zinc veins, and borax in the rock salt the dried-up
-# seas laid down, as at Searles Lake
-GANGUE = {'galena': ('esoterra_core:fluorite', [0.06, 0.08, 0.1, 0.12]),
-          'sphalerite': ('esoterra_core:fluorite', [0.06, 0.08, 0.1, 0.12]),
-          'rock_salt': ('esoterra_core:borax', [0.08, 0.1, 0.12, 0.15])}
+# seas laid down, as at Searles Lake. Since 0.121.0 (the old metals) gold quartz holds arsenopyrite and stibnite, as
+# gold veins so often do, and cassiterite native bismuth, as Bolivia's tin lodes do
+GANGUE_CHANCES = [0.06, 0.08, 0.1, 0.12]
+GANGUE = {'galena': [('esoterra_core:fluorite', GANGUE_CHANCES)],
+          'sphalerite': [('esoterra_core:fluorite', GANGUE_CHANCES)],
+          'rock_salt': [('esoterra_core:borax', [0.08, 0.1, 0.12, 0.15])],
+          'gold_quartz': [('esoterra_core:arsenopyrite', GANGUE_CHANCES), ('esoterra_core:stibnite', GANGUE_CHANCES)],
+          'cassiterite': [('esoterra_core:native_bismuth', GANGUE_CHANCES)]}
 
 
 def loot():
@@ -1137,7 +1172,7 @@ def loot():
         for host in hosts:
             name = block_id(mineral, host)
             G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'),
-                         ore_loot(name, drop, low, high, GANGUE.get(mineral)))
+                         ore_loot(name, drop, low, high, GANGUE.get(mineral, ())))
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'bauxite_ore.json'),
                  ore_loot('bauxite_ore', 'esoterra_core:bauxite', 1, 2))
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'rock_salt.json'),
@@ -1150,7 +1185,7 @@ METAL = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite
          'chalcopyrite': 'copper', 'native_copper': 'copper', 'sphalerite': 'zinc', 'gold_quartz': 'gold',
          'ilmenite': 'titanium', 'pyrite': 'sulfur', 'sulfur': 'sulfur', 'coal': 'coal', 'lapis': 'lapis',
          'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead', 'armalcolite': 'titanium',
-         'nether_quartz': 'quartz'}
+         'nether_quartz': 'quartz', 'cinnabar': 'cinnabar'}
 # the minerals that are raw ore as vanilla's raw iron, copper and gold are: Create crushes them, the crucible melts them.
 # Not cassiterite: tin melts Warm, but its ore gives it up only Hot, so it has a melting of its own (recipes)
 RAW = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper', 'native_copper': 'copper',
@@ -1207,12 +1242,14 @@ def tags():
         G.write_json(G.data('create', 'recipes', 'crushing', f'{metal}_ore.json'), {
             'type': 'create:crushing', 'ingredients': [{'tag': f'forge:ores/{metal}'}], 'processingTime': 250,
             'results': [G.item(f'esoterra_core:{mineral}'), {'item': f'esoterra_core:{mineral}', 'chance': 0.75},
-                        {'item': 'create:experience_nugget', 'chance': 0.75}] + FLUORITE.get(mineral, [])})
+                        {'item': 'create:experience_nugget', 'chance': 0.75}] + EXTRAS.get(mineral, [])})
 
 
 # (0.116.0) crushing a galena or sphalerite ore block (any mod's lead ore too) turns up the vein's fluorite more often
-# than mining it does (GANGUE)
-FLUORITE = {mineral: [{'item': 'esoterra_core:fluorite', 'chance': 0.15}] for mineral in ('galena', 'sphalerite')}
+# than mining it does (GANGUE); since 0.121.0 a gold quartz one its arsenopyrite and stibnite, and a cassiterite one
+# (any mod's tin ore too) its native bismuth
+EXTRAS = {mineral: [{'item': extra, 'chance': 0.15} for extra, _ in GANGUE[mineral]]
+          for mineral in ('galena', 'sphalerite', 'gold_quartz', 'cassiterite')}
 
 
 def firing(path, ingredient, result, heat, time, byproduct=None, bonus=None):
@@ -1253,7 +1290,10 @@ def recipes():
     G.recipe('crushing/gold_quartz', {
         'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:gold_quartz')], 'processingTime': 400,
         'results': [G.item('minecraft:gold_nugget', 9), {'item': 'minecraft:quartz', 'chance': 0.5},
-                    {'item': 'create:experience_nugget', 'count': 2, 'chance': 0.75}]})
+                    {'item': 'create:experience_nugget', 'count': 2, 'chance': 0.75},
+                    # (0.121.0) the vein's arsenopyrite and stibnite, now and then
+                    {'item': 'esoterra_core:arsenopyrite', 'chance': 0.1},
+                    {'item': 'esoterra_core:stibnite', 'chance': 0.1}]})
     # tin: cassiterite melted Hot, as it fired from 0.45.0 to 0.92.0, though tin itself melts Warm
     G.melting('cassiterite', G.item('esoterra_core:cassiterite'), 'tin', 90, heat='hot')
     # lead: galena roasted to litharge, giving off sulfur dioxide, and the litharge melted Hot into lead
@@ -1285,7 +1325,7 @@ def recipes():
         G.recipe(f'crushing/{mineral}_ore', {
             'type': 'create:crushing', 'ingredients': [{'tag': f'esoterra_core:ores/{mineral}'}], 'processingTime': 250,
             'results': [G.item(drop, high), {'item': drop, 'chance': 0.75},
-                        {'item': 'create:experience_nugget', 'chance': 0.75}] + FLUORITE.get(mineral, [])})
+                        {'item': 'create:experience_nugget', 'chance': 0.75}] + EXTRAS.get(mineral, [])})
     # bauxite ore's crushing is Create's own aluminium ore crushing, taken over (crushed_ores below)
     # diamonds are won by crushing kimberlite: now and then one is in a block that shows none
     G.recipe('crushing/kimberlite', {
@@ -1459,7 +1499,8 @@ MINERAL_NAMES = {'bog_iron': 'Bog Iron', 'hematite': 'Hematite', 'magnetite': 'M
                  'chalcopyrite': 'Chalcopyrite', 'native_copper': 'Native Copper', 'sphalerite': 'Sphalerite',
                  'gold_quartz': 'Gold Quartz', 'ilmenite': 'Ilmenite', 'pyrite': 'Pyrite', 'sulfur': 'Sulfur',
                  'coal': 'Coal', 'lapis': 'Lapis Lazuli', 'diamond': 'Diamond', 'cassiterite': 'Cassiterite',
-                 'galena': 'Galena', 'armalcolite': 'Armalcolite', 'nether_quartz': 'Nether Quartz'}
+                 'galena': 'Galena', 'armalcolite': 'Armalcolite', 'nether_quartz': 'Nether Quartz',
+                 'cinnabar': 'Cinnabar'}
 # what an ore block of a mineral is called after the rock's name: a block of a coal seam is a coal seam
 ORE_NOUN = {'coal': 'Coal Seam'}
 

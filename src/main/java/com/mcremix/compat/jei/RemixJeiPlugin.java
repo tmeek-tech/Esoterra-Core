@@ -33,6 +33,7 @@ import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMachines;
+import com.mcremix.registry.ModOldMetals;
 import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModSilicon;
 import com.mcremix.registry.ModWoodBlocks;
@@ -113,7 +114,7 @@ public class RemixJeiPlugin implements IModPlugin {
 			new DistillingCategory(gui), new CoolingCategory(gui), FuelEngineCategory.diesel(gui), FuelEngineCategory.gasoline(gui), new LiquefyingCategory(gui),
 			new CoilingCategory(gui), new VacuumSealingCategory(gui), new KnappingCategory(gui),
 			new BlastFurnaceCategory(gui), new HotBlastStoveCategory(gui), new BessemerConverterCategory(gui),
-			new CrystalPullingCategory(gui));
+			new CrystalPullingCategory(gui), new CupellationCategory(gui));
 	}
 
 	@Override
@@ -162,6 +163,7 @@ public class RemixJeiPlugin implements IModPlugin {
 		registration.addRecipes(FuelEngineCategory.GASOLINE,
 			FuelEngineCategory.Fuel.all(com.mcremix.oil.EngineFuel.GASOLINE));
 		registration.addRecipes(CoolingCategory.TYPE, CoolingCategory.Cooling.all());
+		registration.addRecipes(CupellationCategory.TYPE, CupellationCategory.Cupellation.all());
 		registration.addRecipes(LiquefyingCategory.TYPE, Liquefying.ALL);
 		registration.addRecipes(BloomCategory.TYPE, List.of(BloomCategory.Display.INSTANCE));
 		registration.addRecipes(KnappingCategory.TYPE, List.of(KnappingCategory.Display.INSTANCE));
@@ -272,6 +274,7 @@ public class RemixJeiPlugin implements IModPlugin {
 			FermentingCategory.TYPE, AiringCategory.TYPE, ElectrolysisCategory.TYPE, VatMixingCategory.TYPE);
 		// the Crystal Puller grows silicon crystals (0.116.0)
 		registration.addRecipeCatalyst(ModSilicon.CRYSTAL_PULLER.asStack(), CrystalPullingCategory.TYPE);
+		registration.addRecipeCatalyst(new ItemStack(ModOldMetals.CUPEL.get()), CupellationCategory.TYPE);
 		// a Pressurizer squeezes one way and, turned the other, seals in a vacuum
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.PRESSURIZER.get()), PressurizingCategory.TYPE,
 			VacuumSealingCategory.TYPE);

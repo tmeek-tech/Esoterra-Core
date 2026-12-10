@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import javax.annotation.Nullable;
+
 import com.mcremix.McRemix;
 import com.mcremix.column.SteelCondenserBlock;
 import com.mcremix.column.SteelCondenserBlockEntity;
@@ -11,6 +13,7 @@ import com.mcremix.cooling.Coolants;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.WarmCuts;
 import com.mcremix.registry.ModColumn;
+import com.mcremix.registry.ModOldMetals;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 
@@ -32,19 +35,23 @@ import net.minecraft.world.level.material.Fluids;
 
 /**
  * One page for each warm cut a steel condenser cools inline: the hot form in, the plain form out, and how fast it
- * cools with each thing it can be cooled with: for the squeezed gases of stage 4, coolant alone.
+ * cools with each thing it can be cooled with: for the squeezed gases of stage 4, coolant alone. Since 0.121.0 mercury
+ * vapour cooling into mercury, and arsenic fumes settling out as white arsenic, have pages too.
  */
 public class CoolingCategory extends AbstractRecipeCategory<CoolingCategory.Cooling> {
 	public static final RecipeType<Cooling> TYPE = RecipeType.create(McRemix.ID, "steel_condenser_cooling", Cooling.class);
 	private static final int IN_X = 7, OUT_X = 61, SLOT_Y = 17, CONDENSER_X = 22, CONDENSER_Y = -3;
 	private static final int TABLE_X = 90, TABLE_RIGHT = 173, TABLE_Y = 8, LINE = 11;
 
-	/** A warm cut and what it cools into. */
-	public record Cooling(Chemical hot, Chemical plain) {
+	/** A warm cut and what it cools into, or, for arsenic fumes, the white arsenic a bucket of them settles out as. */
+	public record Cooling(Chemical hot, @Nullable Chemical plain, ItemStack settles) {
 		public static List<Cooling> all() {
 			List<Cooling> out = new ArrayList<>();
 			for (Map.Entry<Chemical, Chemical> pair : WarmCuts.pairs().entrySet())
-				out.add(new Cooling(pair.getKey(), pair.getValue()));
+				out.add(new Cooling(pair.getKey(), pair.getValue(), ItemStack.EMPTY));
+			// roasting arsenopyrite's fumes settle out on its tubes as a powder (0.121.0)
+			out.add(new Cooling(Chemical.ARSENIC_FUMES, null, new ItemStack(ModOldMetals.WHITE_ARSENIC.get(),
+				1000 / SteelCondenserBlockEntity.FUMES_PER_WHITE_ARSENIC)));
 			return out;
 		}
 	}
@@ -63,9 +70,14 @@ public class CoolingCategory extends AbstractRecipeCategory<CoolingCategory.Cool
 				if (WarmCuts.coolantOnly(cooling.hot().fluid()))
 					tooltip.add(Component.translatable("esoterra_core.jei.cooling.coolant_only").withStyle(ChatFormatting.GRAY));
 			});
-		Page.fluid(builder.addSlot(RecipeIngredientRole.OUTPUT, OUT_X, SLOT_Y)
-				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1))
-			.addFluidStack(cooling.plain().fluid(), 1000);
+		if (cooling.plain() == null)
+			builder.addSlot(RecipeIngredientRole.OUTPUT, OUT_X, SLOT_Y)
+				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1)
+				.addItemStack(cooling.settles());
+		else
+			Page.fluid(builder.addSlot(RecipeIngredientRole.OUTPUT, OUT_X, SLOT_Y)
+					.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1))
+				.addFluidStack(cooling.plain().fluid(), 1000);
 	}
 
 	@Override

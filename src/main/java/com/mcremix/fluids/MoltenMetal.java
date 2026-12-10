@@ -11,6 +11,7 @@ import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMetals;
+import com.mcremix.registry.ModOldMetals;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 
@@ -22,8 +23,9 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
- * The metals the crucible melts, each a fluid at its real melting heat: tin, lead and solder Warm; zinc and aluminium
- * Hot; copper, gold, brass, bronze and pig iron Searing; iron, steel and netherite Blazing. Amounts go by the measure most mods
+ * The metals the crucible melts, each a fluid at its real melting heat: tin, lead, solder and bismuth Warm; zinc,
+ * aluminium and antimony Hot; copper, gold, silver, brass, bronze and pig iron Searing; iron, steel and netherite
+ * Blazing. Amounts go by the measure most mods
  * with molten metal use: 90 mB an ingot, 10 a nugget, 810 a block. Spilled, a metal runs like slow lava and sets into
  * rough metal that mines back into ingots and nuggets. New metals go at the end.
  */
@@ -70,7 +72,23 @@ public enum MoltenMetal {
 	 * and a Bessemer converter blows the carbon out of it, into steel.
 	 */
 	PIG_IRON("pig_iron", HeatLevel.SEARING, 1423, 0xFFF99A47, 15, MapColor.COLOR_GRAY,
-		() -> ModItems.PIG_IRON.get(), null, null);
+		() -> ModItems.PIG_IRON.get(), null, null),
+	// the old metals (0.121.0, the element goal's first stage)
+	/** Silver melts at 962 °C, a little under gold: Searing, and it pours a brilliant white. A cupel wins it from lead. */
+	SILVER("silver", HeatLevel.SEARING, 1300, 0xFFFDE3CC, 15, MapColor.METAL,
+		() -> ModOldMetals.SILVER_INGOT.get(), () -> ModOldMetals.SILVER_NUGGET.get(),
+		() -> ModOldMetals.SILVER_BLOCK.get().asItem()),
+	/** Antimony melts at 631 °C, Hot like aluminium: a bright bluish silver with a dull glow. Iron frees it from stibnite. */
+	ANTIMONY("antimony", HeatLevel.HOT, 950, 0xFFACB2C0, 8, MapColor.COLOR_LIGHT_GRAY,
+		() -> ModOldMetals.ANTIMONY_INGOT.get(), () -> ModOldMetals.ANTIMONY_NUGGET.get(),
+		() -> ModOldMetals.ANTIMONY_BLOCK.get().asItem()),
+	/**
+	 * Bismuth melts at 271 °C, Warm like tin: a pinkish silver under a skin that shows every colour. Left to set slowly
+	 * in a basin, it grows into a stair-stepped crystal.
+	 */
+	BISMUTH("bismuth", HeatLevel.WARM, 600, 0xFFB3A4B0, 3, MapColor.COLOR_PINK,
+		() -> ModOldMetals.BISMUTH_INGOT.get(), () -> ModOldMetals.BISMUTH_NUGGET.get(),
+		() -> ModOldMetals.BISMUTH_BLOCK.get().asItem());
 
 	public static final int INGOT = 90;
 	public static final int NUGGET = 10;

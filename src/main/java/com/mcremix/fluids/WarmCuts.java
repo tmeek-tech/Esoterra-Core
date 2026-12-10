@@ -22,6 +22,8 @@ import net.minecraftforge.fluids.FluidStack;
  * Air and nitrogen squeezed in a Pressurizer come out warm too (stage 4: squeezing heats a gas), as hot compressed air
  * and hot compressed nitrogen, and the same condenser chills them into compressed air and nitrogen for the expansion
  * valve, but only with coolant in its jacket ({@link #coolantOnly}): water leaves them too warm to liquefy.
+ * <p>
+ * Since 0.121.0 the mercury vapour roasting cinnabar gives off cools in the same condenser into liquid mercury.
  */
 public final class WarmCuts {
 	/** The hottest a fluid can be and still be Cold on the mod's scale ({@link FluidHeat#fromKelvin}, 350 K). */
@@ -44,6 +46,9 @@ public final class WarmCuts {
 		squeezed(Chemical.COMPRESSED_NITROGEN, Chemical.HOT_COMPRESSED_NITROGEN);
 		squeezed(Chemical.COMPRESSED_OXYGEN, Chemical.HOT_COMPRESSED_OXYGEN);
 		squeezed(Chemical.COMPRESSED_HYDROGEN, Chemical.HOT_COMPRESSED_HYDROGEN);
+		// roasting cinnabar's mercury vapour (0.121.0), which water cools back into mercury, as a retort's condenser
+		// does; a column never draws it, so it has no warm form, only the plain one it cools into
+		PLAIN.put(Chemical.MERCURY_VAPOUR, Chemical.MERCURY);
 	}
 
 	private static void squeezed(Chemical plain, Chemical warm) {

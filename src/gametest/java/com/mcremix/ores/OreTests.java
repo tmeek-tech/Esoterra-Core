@@ -21,6 +21,7 @@ import com.mcremix.ores.Formation.Spec;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModDyes;
 import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModOldMetals;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModSilicon;
@@ -128,6 +129,41 @@ public class OreTests {
 		h.succeed();
 	}
 
+	/**
+	 * What a vein now and then gives beside its ore: fluorite with galena and sphalerite and borax with rock salt (0.116.0,
+	 * SiliconTests), arsenopyrite and stibnite with gold quartz and native bismuth with cassiterite (0.121.0,
+	 * OldMetalsTests).
+	 */
+	public static boolean gangue(ItemStack drop) {
+		return drop.is(ModSilicon.FLUORITE.get()) || drop.is(ModSilicon.BORAX.get())
+			|| drop.is(ModOldMetals.ARSENOPYRITE.get()) || drop.is(ModOldMetals.STIBNITE.get())
+			|| drop.is(ModOldMetals.NATIVE_BISMUTH.get());
+	}
+
+	/**
+	 * Some of the crust round deep lava is cinnabar (0.121.0): about one crust block in ten, in patches of its own, so
+	 * the block beside a cinnabar block is cinnabar far more often than chance.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void cinnabarCrustsInPatches(GameTestHelper h) {
+		long seed = 0x5EEDL;
+		int all = 0, cinnabar = 0, both = 0;
+		for (int x = 0; x < 64; x++)
+			for (int y = -64; y < 0; y++)
+				for (int z = 0; z < 64; z++) {
+					all++;
+					if (!OreBodies.cinnabar(seed, x, y, z))
+						continue;
+					cinnabar++;
+					if (OreBodies.cinnabar(seed, x + 1, y, z))
+						both++;
+				}
+		double share = cinnabar / (double) all, beside = both / (double) Math.max(1, cinnabar);
+		h.assertTrue(share > .05 && share < .15, "about one crust block in ten should be cinnabar, " + share + " are");
+		h.assertTrue(beside > 3 * share, "cinnabar should come in patches: beside one, " + beside + " are cinnabar");
+		h.succeed();
+	}
+
 	/** A flint pickaxe mines most ores, gold quartz wants iron, bog iron a shovel, and Silk Touch keeps the ore. */
 	@GameTest(template = GT.PLATFORM)
 	public static void eachOreTakesItsTool(GameTestHelper h) {
@@ -145,6 +181,7 @@ public class OreTests {
 				ModOres.GOLD_QUARTZ.get(), 1, 1),
 			new Dig(ModOres.ore(Mineral.BOG_IRON, Host.MUD), FlintTools.SHOVEL.asStack(), ModOres.BOG_IRON.get(), 1, 1),
 			new Dig(ModOres.ore(Mineral.SULFUR, Host.BASALT), flint, ModDyes.SULFUR.get(), 1, 2),
+			new Dig(ModOres.ore(Mineral.CINNABAR, Host.BASALT), flint, ModOldMetals.CINNABAR.get(), 1, 2),
 			new Dig(ModOres.ROCK_SALT.get(), flint, ModItems.SALT.get(), 2, 4),
 			new Dig(ModOres.BAUXITE_ORE.get(), flint, ModItems.BAUXITE.get(), 1, 2),
 			new Dig(chalcopyrite, silk, chalcopyrite.asItem(), 1, 1),
@@ -155,9 +192,9 @@ public class OreTests {
 				1),
 			new Dig(ModOres.KIMBERLITE.get(), flint, ModOres.KIMBERLITE.get().asItem(), 1, 1))) {
 			h.setBlock(pos, dig.ore());
-			// the fluorite or borax a vein now and then gives beside its ore (0.116.0, SiliconTests) is left out here
-			List<ItemStack> drops = GT.breakWith(h, pos, dig.tool().copy()).stream()
-				.filter(drop -> !drop.is(ModSilicon.FLUORITE.get()) && !drop.is(ModSilicon.BORAX.get())).toList();
+			// what a vein now and then gives beside its ore (gangue) is left out here
+			List<ItemStack> drops = GT.breakWith(h, pos, dig.tool().copy()).stream().filter(drop -> !gangue(drop))
+				.toList();
 			String what = dig.ore() + " mined with " + dig.tool();
 			if (dig.drop() == null) {
 				h.assertTrue(drops.isEmpty(), what + " should drop nothing, drops " + drops);

@@ -11528,3 +11528,91 @@ Pictures in `builds/screenshots/0.120.0`.
 and item-only ampoules are Claude's picks and can change. Only the player's own inventory counts, not a chest or a
 machine they own. The Nickel Cylinder for fluorine waits for build 2, as nickel arrives in stage 6. Esoterra: Depths
 loaded with it and the jar on a real Forge server were not tried.
+
+## 161. The old metals: silver, mercury, antimony, arsenic and bismuth (0.121.0)
+
+The first stage of the element goal (`design/periodic-table.md`, stage 1), the second half of the build Taran started
+at 15:20 UTC on 2026-12-10. Cards 17 to 23 (the cupel, the fumes, bismuth, iodine, krypton and xenon, where the
+teaching quests go, the metals' forms; memory: element-goal-stages-1-3) went up at 16:34 UTC, and this is built on
+Claude's pick of each while they wait. Five elements, each known since antiquity or the Middle Ages and each won from
+something the world already holds, so the Periodic Table goes from 21 squares in colour to 26. Built on dev bf4a8964
+(0.120.0).
+
+- **Silver by the cupel** (card 17; `cupel/CupelBlock`, `CupelBlockEntity`, `client/CupelRenderer`): bones fired Hot
+  are **Bone Ash**, and four pressed together make a **Cupel**, a little dish of it. Set on anything Searing (a fed
+  blaze burner, a soul campfire, a Beehive Oven burning coke under a bellows) it takes molten lead, poured from a
+  crucible or piped in from any side but below, 360 mB (four ingots) at a time. The lead burns to litharge and soaks
+  into the bone ash, an ingot's worth in ten seconds (five Blazing), staining the dish orange in three steps, and
+  every 90 mB that goes leaves a silver nugget's worth in a bead under it: the silver a real galena's lead carries.
+  When the last of the lead goes the bead flashes (a chime and a burst of light, as an assayer's bead can brighten
+  as it sets), glows a few seconds and cools to bright metal; an empty hand or a funnel takes it as nuggets. After
+  1,440 mB (sixteen ingots) the cupel is spent and takes no more. One that has taken any lead mines as a **Spent
+  Cupel**, which crushes into two bone ash. Goggles show the lead, how much it has soaked up and the bead. A Ponder
+  scene (`ponder/CupelScenes`, structure `cupel/cupel`) pours an ingot's worth in from a crucible and soaks it away
+  to the flash, and a JEI page, Cupellation (`compat/jei/CupellationCategory`), has the lead in, the nugget and the
+  spent cupel out, the cupel over a blaze burner and the heat and time.
+- **Mercury** (card 18): **Cinnabar**, vermilion grains, is now part of the crust round deep lava (`OreBodies.crust`,
+  `cinnabar()`): about one crust block in ten, in patches of its own among the sulfur, in any of the eight rocks the
+  crust grows on, any pickaxe mining one or two. Roasted Hot in a Furnace it burns away, 100 mB of **Mercury Vapour**
+  going into the Furnace's tank; piped through a Steel Condenser it cools inline into **Mercury**, a liquid metal
+  drawn as the molten metals are (`Chemical.MERCURY`, in `WarmCuts`). Vapour with nowhere to go, from a full tank or
+  an open pipe, is a **poison cloud** (`fluids/MercuryVapourCloud`) that sinks: Poison and Nausea, a minute a bucket.
+- **Arsenic** (card 18): **Arsenopyrite** in gold quartz veins (mining one 6% of the time, 12% with Fortune III;
+  crushing ore 15%, crushed gold quartz 10%) roasts Hot into hematite and gives off 100 mB of **Arsenic Fumes**.
+  Piped through a Steel Condenser they settle on its tubes as **White Arsenic**, a powder for every 100 mB, up to a
+  stack, which an empty hand or a funnel takes (the condenser's new `dust` handler; its JEI page too). White arsenic
+  fired Hot leaves grey **Arsenic**, the element's crystals. Fumes let loose are a harsher cloud
+  (`fluids/ArsenicFumeCloud`): Poison II, half a minute a bucket, killing the plants under it as chlorine does.
+- **Antimony**: **Stibnite**, also out of gold quartz at the same chances, melts Hot in a crucible with three iron
+  nuggets into 90 mB of molten antimony (an alloying recipe; Sb2S3 + 3 Fe gives 2 Sb and iron sulfide, the old
+  precipitation process). Ingots, nuggets and a block, its face a fern of crystals as cast antimony shows.
+- **Bismuth** (card 19): **Native Bismuth** turns up in tin lodes (cassiterite's ore and pebbles, and any tin ore
+  crushed, at the same chances) and melts Warm. 360 mB of it in a basin with no heat and nothing working it sets in
+  half a minute into a **Bismuth Crystal** (a settling recipe), a placeable block drawn as a stepped hopper crystal
+  under a rainbow film of oxide, which melts back into its bismuth. Cast, it's ingots, nuggets and a block.
+- **Forms** (card 23): silver, antimony and bismuth as ingots, nuggets and blocks with their molten metals, each
+  molten metal's tint the average of its own texture; arsenic as its crystals; mercury a liquid only. All are in
+  their element tags, so each ticks its square and shows its Bohr model; cinnabar, arsenopyrite, stibnite, white
+  arsenic and arsenic fumes show their formulas (HgS, FeAsS, Sb2S3, As2O3), and the ores' rows in the design doc say
+  where each now comes from.
+- **Quests** (card 22, in the chapters they fit): the Hearth's third row under the crucible holds Antimony (after the
+  molds), Bismuth (after tin and lead, and the molds) and Silver from Lead (after tin and lead); the Steel Column
+  chapter holds Mercury and Arsenic beside Hot Cuts. The Periodic Table's five new squares are quests, each with a
+  note. Every fact in them was checked: Newton's star regulus of antimony reduced from stibnite with iron; Devon Great
+  Consols making half the world's arsenic for a time in the 1880s; bismuth told apart from lead and tin in 1753 and
+  found radioactive in 2003, with a half-life over a billion times the universe's age; cupellation since the fourth
+  millennium BC; kohl from stibnite in Egypt about 5,000 years ago; Ag for argentum and Argentina; Hg for
+  hydrargyrum; grey arsenic subliming rather than melting unless squeezed; mercury vapour about seven times as heavy
+  as air.
+
+**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.121.0.jar`, 11,681,217 bytes, SHA-256
+`e2b97cc7…ec400e5d1`, its `mods.toml` 0.121.0, holding the cupel's classes and Ponder structure, the Cupellation page,
+the new recipes and the quest book. GameTests 813 of 813 plain, 821 of 821 with `-Pcompanions` and 813 of 813 with
+`-Pquests`; the plain run's one failure, `FormulaTests` not yet counting mercury as an element, was put right and
+re-run. Nine new tests: `OldMetalsTests` (a cupel on Searing heat soaks two ingots of lead into a two-nugget bead
+that flashes and an empty hand takes, while one on a campfire soaks nothing; one is spent after sixteen ingots and
+mines as a spent cupel; cinnabar and arsenopyrite roast into their gases, and with no room in the tank the gases go up
+the chimney as clouds; a steel condenser cools mercury vapour into mercury and settles white arsenic out of the fumes;
+iron frees antimony and bismuth melts Warm; 360 mB of bismuth in a basin sets into a crystal and 270 mB into nothing;
+mercury's cloud poisons and sickens a pig and leaves a poppy be, and arsenic's poisons and kills the poppy; mining and
+crushing the veins turns up the new ores) and `OreTests.cinnabarCrustsInPatches` (5 to 15% of the crust is cinnabar,
+the block beside a cinnabar one three times as likely to be). `ElementTests` and `FormulaTests` count the new forms
+as their elements and the ores and fumes as compounds. The generators write the same bytes run again (`gen_assets.py`,
+15,846 files; `gen_quests.py`, 16 chapters and 209 quests). The Ponder audit played the cupel scene through with no
+problems found. In a dev client on a dev server: the cinnabar ore in each rock beside redstone ore, the three metal
+blocks, the bismuth crystal, cupels soaking lead on soul campfires and a spent one with its bead, a pool of mercury,
+every new item in the inventory, the five squares' "Quest completed!" toasts and antimony's Bohr model, the
+Cupellation page and its tooltips, the Hearth's third row, the Steel Column's two quests and the Periodic Table with
+26 squares in colour. That check found four things, put right before release: the Ponder scene's third and fourth
+texts overlapped for a second (the soaking now runs under the third); cinnabar's red was close enough to redstone
+ore's to be mistaken for it, so it is drawn a warmer vermilion, ore and item; a pool of mercury read as white marble,
+so its reflections are twice as strong (`gen_molten`'s mirrors take a `contrast`, mercury's 2.0; its tint is the new
+average, `#BEC2C8`); and the Cupellation page's dish sat low under a page of empty space, so it and its burner stand a
+block up, as the Crystal Puller's page has it. The spent cupel's text now says that a cupel which has taken any lead
+mines as one. Pictures in `builds/screenshots/0.121.0`.
+
+**Known gaps** (not to fix unless asked): cards 17 to 23 are unanswered, so the cupel, the fumes and their clouds,
+the bismuth crystal, where the quests sit and the metals' forms are Claude's picks and can change. Lead in a cupel
+mined midway is lost with it. The bead's flash, checked by a GameTest and seen in the Ponder scene, was not caught in
+the world. The poison clouds were checked by GameTests, not looked at in the client. Esoterra: Depths loaded with it
+and the jar on a real Forge server were not tried.

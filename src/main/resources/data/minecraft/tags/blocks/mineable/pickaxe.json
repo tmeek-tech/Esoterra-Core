@@ -362,6 +362,9 @@
     "esoterra_core:rough_bronze",
     "esoterra_core:rough_solder",
     "esoterra_core:rough_pig_iron",
+    "esoterra_core:rough_silver",
+    "esoterra_core:rough_antimony",
+    "esoterra_core:rough_bismuth",
     "esoterra_core:pvc_pipe",
     "esoterra_core:pvc_pipe_corner",
     "esoterra_core:andesite_encased_shaft",
@@ -650,6 +653,14 @@
     "esoterra_core:ochrum_galena_ore",
     "esoterra_core:smooth_basalt_armalcolite_ore",
     "esoterra_core:crimsite_nether_quartz_ore",
+    "esoterra_core:cinnabar_ore",
+    "esoterra_core:deepslate_cinnabar_ore",
+    "esoterra_core:tuff_cinnabar_ore",
+    "esoterra_core:basalt_cinnabar_ore",
+    "esoterra_core:smooth_basalt_cinnabar_ore",
+    "esoterra_core:blackstone_cinnabar_ore",
+    "esoterra_core:scorchia_cinnabar_ore",
+    "esoterra_core:scoria_cinnabar_ore",
     "esoterra_core:bauxite_ore",
     "esoterra_core:rock_salt",
     "esoterra_core:kimberlite",
@@ -693,6 +704,11 @@
     "esoterra_core:fire_brick_wall",
     "esoterra_core:gasoline_engine",
     "esoterra_core:crystal_puller",
-    "esoterra_core:crystal_puller_head"
+    "esoterra_core:crystal_puller_head",
+    "esoterra_core:silver_block",
+    "esoterra_core:antimony_block",
+    "esoterra_core:bismuth_block",
+    "esoterra_core:cupel",
+    "esoterra_core:bismuth_crystal"
   ]
 }

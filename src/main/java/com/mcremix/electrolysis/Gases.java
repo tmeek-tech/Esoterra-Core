@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.mcremix.fluids.AmmoniaCloud;
 import com.mcremix.fluids.ArgonCloud;
+import com.mcremix.fluids.ArsenicFumeCloud;
 import com.mcremix.fluids.BlastFurnaceGasCloud;
 import com.mcremix.fluids.ButadieneCloud;
 import com.mcremix.fluids.CarbonDioxideCloud;
@@ -13,6 +14,7 @@ import com.mcremix.fluids.EthyleneCloud;
 import com.mcremix.fluids.FuelGasCloud;
 import com.mcremix.fluids.HydrogenChlorideMist;
 import com.mcremix.fluids.HydrogenSulfideCloud;
+import com.mcremix.fluids.MercuryVapourCloud;
 import com.mcremix.fluids.NitrogenCloud;
 import com.mcremix.fluids.NitrogenDioxideCloud;
 import com.mcremix.fluids.OxygenCloud;
@@ -78,6 +80,10 @@ public class Gases {
 				BlastFurnaceGasCloud.release(level, at, gas.getAmount());
 			else if (chemical == Chemical.BUTADIENE)
 				ButadieneCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.MERCURY_VAPOUR)
+				MercuryVapourCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.ARSENIC_FUMES)
+				ArsenicFumeCloud.release(level, at, gas.getAmount());
 			else if (chemical == Chemical.TITANIUM_TETRACHLORIDE)
 				fume(level, at, gas.getAmount());
 			else if (chemical != null && chemical.gas)

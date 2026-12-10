@@ -11,6 +11,7 @@
     "esoterra_core:deepslate_sulfur_ore",
     "esoterra_core:deepslate_coal_ore",
     "esoterra_core:deepslate_cassiterite_ore",
-    "esoterra_core:deepslate_galena_ore"
+    "esoterra_core:deepslate_galena_ore",
+    "esoterra_core:deepslate_cinnabar_ore"
   ]
 }

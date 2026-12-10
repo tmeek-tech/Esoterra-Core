@@ -37,6 +37,7 @@ import com.mcremix.registry.ModEntities;
 import com.mcremix.registry.ModCreativeTab;
 import com.mcremix.registry.ModFeatures;
 import com.mcremix.registry.ModMetals;
+import com.mcremix.registry.ModOldMetals;
 import com.mcremix.registry.ModMoon;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModFluids;
@@ -109,6 +110,7 @@ public class McRemix {
 		FlintTools.register();
 		ModOres.register();
 		ModMetals.register();
+		ModOldMetals.register();
 		BronzeTools.register();
 		ModMoon.register(modBus);
 		ModRocket.register(modBus);
