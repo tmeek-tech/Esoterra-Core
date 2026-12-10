@@ -1,0 +1,13 @@
+{
+  "formula": "P",
+  "items": [
+    "esoterra_core:red_phosphorus"
+  ],
+  "atoms": [
+    {
+      "l": "P",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

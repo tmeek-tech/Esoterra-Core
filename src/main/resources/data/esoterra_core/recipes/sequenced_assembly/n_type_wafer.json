@@ -1,0 +1,67 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "esoterra_core:sawn_n_type_wafer"
+  },
+  "transitionalItem": {
+    "item": "esoterra_core:incomplete_n_type_wafer"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "item": "esoterra_core:n_type_wafer",
+      "chance": 1.0
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_n_type_wafer"
+        },
+        {
+          "item": "esoterra_core:alumina"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_n_type_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_n_type_wafer"
+        },
+        {
+          "fluid": "esoterra_core:caustic_soda",
+          "amount": 25
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_n_type_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_n_type_wafer"
+        },
+        {
+          "tag": "create:sandpaper"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_n_type_wafer"
+        }
+      ]
+    }
+  ]
+}

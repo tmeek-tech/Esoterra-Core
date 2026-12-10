@@ -691,6 +691,8 @@
     "esoterra_core:fire_brick_stairs",
     "esoterra_core:fire_brick_slab",
     "esoterra_core:fire_brick_wall",
-    "esoterra_core:gasoline_engine"
+    "esoterra_core:gasoline_engine",
+    "esoterra_core:crystal_puller",
+    "esoterra_core:crystal_puller_head"
   ]
 }

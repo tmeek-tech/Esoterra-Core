@@ -305,8 +305,15 @@ oxide and insulators glass, and the battery is copper and zinc in salt water. Re
 multimeter, diodes, transistors and chips are soldered: two parts tin to one of lead, alloyed in the crucible, cast
 into bars and drawn into **Solder Wire** on the Coil Winder. Chips, transistors, diodes and solar
 panels are made on **silicon wafers**: quartz reduced with coke in the Arc Furnace, worked into trichlorosilane with
-hydrogen chloride in a Steel Furnace, distilled, laid down as polysilicon by hydrogen at Blazing, melted into an ingot
-and sawn. The **Sodium-Sulfur Battery** holds four times what Power Grid's Battery does at a steadier voltage, and comes
+hydrogen chloride in a Steel Furnace, distilled and laid down as polysilicon by hydrogen at Blazing. A **Crystal
+Puller** melts polysilicon with a dopant in a quartz crucible over Blazing heat and, under argon, draws one crystal up
+out of the melt as its shaft turns, at 16 RPM at most (faster, the crystal melts back): boron oxide, from the borax in
+rock salt, grows **P-type** silicon, and red phosphorus, from bone meal in the Arc Furnace, **N-type**. Sawn, lapped,
+etched and polished on the belt, the wafers go into Power Grid's parts by junction: a diode is P and N, transistors
+N-P-N or P-N-P, a solar panel N on P. Fired with an oxide and taken three times through photoresist, a photomask,
+caustic developer and **hydrofluoric acid** (fluorite from lead and zinc veins, in sulfuric acid), a wafer becomes an
+**Etched Wafer**, drawn in a drifting rainbow sheen, which chips and static induction transistors are cut from.
+Hydrofluoric acid eats glass: it etches through windowed pipes and cracks lab glass. The **Sodium-Sulfur Battery** holds four times what Power Grid's Battery does at a steadier voltage, and comes
 full, but works only hot: it needs Warm heat or hotter under every block of its bottom, and cold it keeps its charge but
 gives and takes none. It is built on the assembly line from a Steel Casing, beta-alumina tubes (alumina and soda ash
 fired at Blazing) and spouted molten sodium and molten sulfur; the crucible melts sulfur. The **Lead-Acid Battery**,

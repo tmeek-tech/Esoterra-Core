@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "tag": "esoterra_core:polished_wafers"
+  },
+  "result": {
+    "item": "esoterra_core:oxidized_wafer"
+  },
+  "heat": "searing",
+  "time": 200
+}

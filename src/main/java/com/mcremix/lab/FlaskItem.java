@@ -8,6 +8,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.mcremix.fluids.Chemical;
+import com.mcremix.fluids.Etching;
 import com.mcremix.fluids.FluidHeat;
 import com.mcremix.fluids.WildWater;
 import com.mcremix.heat.HeatLevel;
@@ -107,9 +108,13 @@ public class FlaskItem extends BlockItem {
 		return stack;
 	}
 
-	/** Whether a flask holds {@code fluid}: a liquid, no hotter than Hot, as lab glass takes. */
+	/**
+	 * Whether a flask holds {@code fluid}: a liquid, no hotter than Hot, as lab glass takes, and nothing that eats glass
+	 * (hydrofluoric acid, 0.116.0).
+	 */
 	public static boolean takes(FluidStack fluid) {
-		return !fluid.isEmpty() && !Chemical.isGas(fluid) && HeatLevel.HOT.isAtLeast(FluidHeat.of(fluid));
+		return !fluid.isEmpty() && !Chemical.isGas(fluid) && HeatLevel.HOT.isAtLeast(FluidHeat.of(fluid))
+			&& !Etching.etchesGlass(fluid);
 	}
 
 	@Override

@@ -56,16 +56,11 @@ public class ModPowerGrid {
 	public static final ItemEntry<Item> CRUDE_SILICON = REGISTRATE.item("crude_silicon", Item::new)
 		.register();
 
-	/** Silicon laid down out of trichlorosilane by hydrogen, as pure as anything gets. */
+	/**
+	 * Silicon laid down out of trichlorosilane by hydrogen, as pure as anything gets. A Crystal Puller melts it with a
+	 * dopant and grows a single crystal out of it: see {@link ModSilicon}.
+	 */
 	public static final ItemEntry<Item> POLYSILICON = REGISTRATE.item("polysilicon", Item::new)
-		.register();
-
-	/** Polysilicon melted in the Arc Furnace's hearth and cast into a bar, for a saw to cut into wafers. */
-	public static final ItemEntry<Item> SILICON_INGOT = REGISTRATE.item("silicon_ingot", Item::new)
-		.register();
-
-	/** A slice of a silicon ingot: what Power Grid's diodes, transistors, chips and solar cells are made on. */
-	public static final ItemEntry<Item> SILICON_WAFER = REGISTRATE.item("silicon_wafer", Item::new)
 		.register();
 
 	/** Alumina pressed with soda ash into a tube closed at one end, chalky until it is fired. */

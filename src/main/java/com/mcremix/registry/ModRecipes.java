@@ -20,6 +20,7 @@ import com.mcremix.kiln.SteelFurnaceRecipe;
 import com.mcremix.lab.DistillingRecipe;
 import com.mcremix.pressurizer.PressurizingRecipe;
 import com.mcremix.pressurizer.VacuumSealingRecipe;
+import com.mcremix.silicon.CrystalPullingRecipe;
 import com.mcremix.wood.MixedPlanksRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeSerializer;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
@@ -161,6 +162,17 @@ public class ModRecipes {
 		SERIALIZERS.register("blast_furnace", () -> new ProcessingRecipeSerializer<>(BlastFurnaceRecipe::new));
 	public static final IRecipeTypeInfo BLAST_FURNACE =
 		new TypeInfo("blast_furnace", BLAST_FURNACE_TYPE, BLAST_FURNACE_SERIALIZER);
+
+	/**
+	 * What a Crystal Puller grows (0.116.0): polysilicon and a dopant melted in a quartz crucible, under argon, drawn up
+	 * into a single-crystal boule, P-type or N-type by its dopant.
+	 */
+	public static final RegistryObject<RecipeType<CrystalPullingRecipe>> CRYSTAL_PULLING_TYPE =
+		TYPES.register("crystal_pulling", () -> RecipeType.simple(McRemix.asResource("crystal_pulling")));
+	public static final RegistryObject<ProcessingRecipeSerializer<CrystalPullingRecipe>> CRYSTAL_PULLING_SERIALIZER =
+		SERIALIZERS.register("crystal_pulling", () -> new ProcessingRecipeSerializer<>(CrystalPullingRecipe::new));
+	public static final IRecipeTypeInfo CRYSTAL_PULLING =
+		new TypeInfo("crystal_pulling", CRYSTAL_PULLING_TYPE, CRYSTAL_PULLING_SERIALIZER);
 
 	/** How Create's processing recipes find their type and serializer. */
 	private record TypeInfo(String name, Supplier<? extends RecipeType<?>> type,

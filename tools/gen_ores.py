@@ -1094,31 +1094,54 @@ def models():
         D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
 
-def ore_loot(name, drop, low, high):
-    """An ore's loot as vanilla's: itself with Silk Touch, else its mineral, more with Fortune."""
+def ore_loot(name, drop, low, high, gangue=None):
+    """An ore's loot as vanilla's: itself with Silk Touch, else its mineral, more with Fortune; and now and then the
+    gangue mineral the vein holds with it (gangue: its item and its chance at each Fortune level, as gravel's flint),
+    which Silk Touch leaves in the block."""
     functions = []
     if (low, high) != (1, 1):
         functions.append({'function': 'minecraft:set_count', 'add': False,
                           'count': {'type': 'minecraft:uniform', 'min': low, 'max': high}})
     functions += [{'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune',
                    'formula': 'minecraft:ore_drops'}, {'function': 'minecraft:explosion_decay'}]
-    return {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
+    loot = {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
         'type': 'minecraft:alternatives', 'children': [
             {'type': 'minecraft:item', 'name': f'esoterra_core:{name}', 'conditions': [{
                 'condition': 'minecraft:match_tool',
                 'predicate': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}]},
             {'type': 'minecraft:item', 'name': drop, 'functions': functions}]}]}],
         'random_sequence': f'esoterra_core:blocks/{name}'}
+    if gangue:
+        extra, chances = gangue
+        loot['pools'].append({'rolls': 1, 'bonus_rolls': 0, 'entries': [{
+            'type': 'minecraft:item', 'name': extra, 'conditions': [
+                {'condition': 'minecraft:inverted', 'term': {
+                    'condition': 'minecraft:match_tool',
+                    'predicate': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}},
+                {'condition': 'minecraft:table_bonus', 'enchantment': 'minecraft:fortune', 'chances': chances},
+                {'condition': 'minecraft:survives_explosion'}]}]})
+    return loot
+
+
+# (0.116.0, the silicon wafers' dopant and hydrofluoric acid cards) the minerals a vein holds beside its ore, which
+# mining it now and then brings out and crushing the ore block (Silk Touch's) more often (ore_recipes): fluorite with
+# galena and sphalerite, as in the Pennines' and Illinois' lead-zinc veins, and borax in the rock salt the dried-up
+# seas laid down, as at Searles Lake
+GANGUE = {'galena': ('esoterra_core:fluorite', [0.06, 0.08, 0.1, 0.12]),
+          'sphalerite': ('esoterra_core:fluorite', [0.06, 0.08, 0.1, 0.12]),
+          'rock_salt': ('esoterra_core:borax', [0.08, 0.1, 0.12, 0.15])}
 
 
 def loot():
     for mineral, (_, drop, low, high, hosts) in MINERALS.items():
         for host in hosts:
             name = block_id(mineral, host)
-            G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), ore_loot(name, drop, low, high))
+            G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'),
+                         ore_loot(name, drop, low, high, GANGUE.get(mineral)))
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'bauxite_ore.json'),
                  ore_loot('bauxite_ore', 'esoterra_core:bauxite', 1, 2))
-    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'rock_salt.json'), ore_loot('rock_salt', 'esoterra_core:salt', 2, 4))
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'rock_salt.json'),
+                 ore_loot('rock_salt', 'esoterra_core:salt', 2, 4, GANGUE['rock_salt']))
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'kimberlite.json'), G.loot_self('kimberlite'))
 
 
@@ -1184,7 +1207,12 @@ def tags():
         G.write_json(G.data('create', 'recipes', 'crushing', f'{metal}_ore.json'), {
             'type': 'create:crushing', 'ingredients': [{'tag': f'forge:ores/{metal}'}], 'processingTime': 250,
             'results': [G.item(f'esoterra_core:{mineral}'), {'item': f'esoterra_core:{mineral}', 'chance': 0.75},
-                        {'item': 'create:experience_nugget', 'chance': 0.75}]})
+                        {'item': 'create:experience_nugget', 'chance': 0.75}] + FLUORITE.get(mineral, [])})
+
+
+# (0.116.0) crushing a galena or sphalerite ore block (any mod's lead ore too) turns up the vein's fluorite more often
+# than mining it does (GANGUE)
+FLUORITE = {mineral: [{'item': 'esoterra_core:fluorite', 'chance': 0.15}] for mineral in ('galena', 'sphalerite')}
 
 
 def firing(path, ingredient, result, heat, time, byproduct=None, bonus=None):
@@ -1257,15 +1285,18 @@ def recipes():
         G.recipe(f'crushing/{mineral}_ore', {
             'type': 'create:crushing', 'ingredients': [{'tag': f'esoterra_core:ores/{mineral}'}], 'processingTime': 250,
             'results': [G.item(drop, high), {'item': drop, 'chance': 0.75},
-                        {'item': 'create:experience_nugget', 'chance': 0.75}]})
+                        {'item': 'create:experience_nugget', 'chance': 0.75}] + FLUORITE.get(mineral, [])})
     # bauxite ore's crushing is Create's own aluminium ore crushing, taken over (crushed_ores below)
     # diamonds are won by crushing kimberlite: now and then one is in a block that shows none
     G.recipe('crushing/kimberlite', {
         'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:kimberlite')], 'processingTime': 250,
         'results': [G.item('minecraft:gravel'), {'item': 'minecraft:diamond', 'chance': 0.02}]})
+    # (0.116.0, the dopant card) the dried-up seas that laid the rock salt down left borax in it too (GANGUE): crushed,
+    # a block of it gives up a lump more often than mining does, for the boron a P-type silicon crystal is grown with
     G.recipe('crushing/rock_salt', {
         'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:rock_salt')], 'processingTime': 200,
-        'results': [G.item('esoterra_core:salt', 4), {'item': 'esoterra_core:salt', 'count': 2, 'chance': 0.5}]})
+        'results': [G.item('esoterra_core:salt', 4), {'item': 'esoterra_core:salt', 'count': 2, 'chance': 0.5},
+                    {'item': 'esoterra_core:borax', 'chance': 0.12}]})
     # the card on old sources: washed red sand keeps its gold and platinum (real placers), but bauxite is mined now
     G.write_json(G.data('create', 'recipes', 'splashing', 'red_sand.json'), {
         'type': 'create:splashing', 'ingredients': [G.item('minecraft:red_sand')],

@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "boule": "esoterra_core:block/crystal_puller_boule",
+    "particle": "esoterra_core:block/crystal_puller_boule"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boule"
+        },
+        "south": {
+          "texture": "#boule"
+        },
+        "east": {
+          "texture": "#boule"
+        },
+        "west": {
+          "texture": "#boule"
+        },
+        "up": {
+          "texture": "#boule"
+        },
+        "down": {
+          "texture": "#boule"
+        }
+      }
+    }
+  ]
+}

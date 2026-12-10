@@ -3,12 +3,12 @@
   "energy": 16000,
   "ingredients": [
     {
-      "item": "esoterra_core:polysilicon"
+      "item": "minecraft:quartz_block"
     }
   ],
   "results": [
     {
-      "item": "esoterra_core:silicon_ingot"
+      "item": "esoterra_core:quartz_crucible"
     }
   ]
 }

@@ -5,7 +5,9 @@ insulated in PVC; magnets are hardened steel; generators are laminated steel wit
 resistors are carbon in Bakelite, varistors zinc oxide; capacitors are aluminium foil rolled up in waxed paper; the
 Battery is Volta's pile, wet with brine; the tubes are filled with real gases; and chips and solar panels are made on
 silicon wafers, from quartz reduced with coke in the Arc Furnace and purified the real way (Taran's pick): worked into
-trichlorosilane with hydrogen chloride, distilled, laid down as polysilicon by hydrogen, cast and sawn.
+trichlorosilane with hydrogen chloride, distilled and laid down as polysilicon by hydrogen. Since 0.116.0 the
+polysilicon is grown into P-type and N-type crystals and made into wafers as real ones are (gen_silicon.py), and the
+parts take the wafers their junctions are made of.
 
 The new items are registry/ModPowerGrid.java and the new fluids fluids/Chemical.java; the gas seals themselves are
 gen_vacuum's, the trace of neon off the air column gen_air's, and the electric motor and integrated circuit
@@ -21,16 +23,10 @@ import gen_decor as D
 
 G = None  # gen_assets, set by run()
 
-ITEMS = ['zinc_oxide', 'phosphor', 'quartz_briquette', 'crude_silicon', 'polysilicon', 'silicon_ingot',
-         'silicon_wafer']
+ITEMS = ['zinc_oxide', 'phosphor', 'quartz_briquette', 'crude_silicon', 'polysilicon']
 # what each metal's wire is called in Power Grid, and its colour on the bobbin as the winder draws it
 WIRES = (('copper', 'powergrid:wire', '#c8794a'), ('iron', 'powergrid:iron_wire', '#8f9294'),
          ('gold', 'powergrid:golden_wire', '#e8b830'))
-# silicon's nine shades, darkest first, as Create's ingots are drawn: a dark, faintly blue metallic grey
-SILICON_SHADES = [((c >> 16) & 255, (c >> 8) & 255, c & 255) for c in (
-    0x14161D, 0x1E212B, 0x2A2E3B, 0x383D4D, 0x494F61, 0x5D6478, 0x767E93, 0x99A2B6, 0xC8CFDE)]
-
-
 def run(gen):
     global G
     G = gen
@@ -41,34 +37,6 @@ def run(gen):
 
 
 # ------------------------------------------------------------------------------------------------ textures
-
-def wafer_texture(seed):
-    """A sawn silicon wafer from above: a mirror-grey disc with its flat at the bottom, darker to the lower right, a
-    band of sky light across it and a faint violet bloom where the light glances off, its rim a pixel darker."""
-    rnd = random.Random(seed)
-    shadow, base, light, bloom = (0x30, 0x35, 0x46), (0x76, 0x80, 0x98), (0xE8, 0xEE, 0xFA), (0x8E, 0x7E, 0xC8)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    cx, cy, r = 7.5, 7.0, 6.6
-    for y in range(16):
-        for x in range(16):
-            d = math.hypot(x - cx, y - cy)
-            if d > r or y > 12:
-                continue
-            t = 0.55 - ((x - cx) + (y - cy)) / (3.2 * r) + rnd.uniform(-0.03, 0.03)
-            col = G.mix(shadow, base, min(1.0, t * 1.6)) if t < 0.62 else G.mix(base, light, min(1.0, (t - 0.62) * 2))
-            # the band of light, running from the lower left to the upper right, and a thinner one beside it
-            along = (x - cx) + (y - cy)
-            if abs(along + 2.5) < 1.0:
-                col = G.mix(col, light, 0.7)
-            elif abs(along - 1.5) < 0.6:
-                col = G.mix(col, light, 0.35)
-            elif along > 4:
-                col = G.mix(col, bloom, 0.25)
-            if d > r - 1.0 or y == 12:
-                col = G.mix(col, (0x10, 0x12, 0x18), 0.5)
-            img.putpixel((x, y), col + (255,))
-    return img
-
 
 def textures():
     # zinc oxide: a white powder with a faint lavender shadow, zinc's colour; phosphor: willemite's pale green (both
@@ -82,8 +50,6 @@ def textures():
     import gen_ingredient_items
     for name in ('quartz_briquette', 'crude_silicon', 'polysilicon'):
         G.save_png(gen_ingredient_items.texture(name), G.asset('textures', 'item', name + '.png'))
-    G.save_png(G.create_item_texture('ingot', SILICON_SHADES), G.asset('textures', 'item', 'silicon_ingot.png'))
-    G.save_png(wafer_texture(4806), G.asset('textures', 'item', 'silicon_wafer.png'))
     for name in ITEMS:
         D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
@@ -290,8 +256,10 @@ def recipes():
     copper_wire, iron_wire, gold_wire = ({'tag': f'forge:wires/{m}'} for m in ('copper', 'iron', 'gold'))
     iron_plate, copper_plate = {'tag': 'forge:plates/iron'}, {'tag': 'forge:plates/copper'}
     steel_plate, aluminium_plate = {'tag': 'forge:plates/steel'}, {'tag': 'forge:plates/aluminium'}
-    casing, coils, wafer = item('powergrid:conductive_casing'), {'tag': 'forge:copper_coils'}, item(
-        'esoterra_core:silicon_wafer')
+    casing, coils = item('powergrid:conductive_casing'), {'tag': 'forge:copper_coils'}
+    # the wafers (0.116.0, gen_silicon): P-type and N-type, and etched with a chip's layers
+    p_wafer, n_wafer = item('esoterra_core:p_type_wafer'), item('esoterra_core:n_type_wafer')
+    etched = item('esoterra_core:etched_wafer')
     pvc = item('esoterra_core:pvc_sheet')
     # tin-lead solder (0.45.0, the solder card: every soldered part), drawn into wire on the Coil Winder (gen_metals)
     solder = {'tag': 'forge:wires/solder'}
@@ -419,32 +387,31 @@ def recipes():
         'type': 'esoterra_core:steel_furnace', 'heat': 'blazing', 'processingTime': 200,
         'ingredients': [{'fluid': 'esoterra_core:trichlorosilane', 'amount': 100}, {'fluid': 'esoterra_core:hydrogen', 'amount': 100}],
         'results': [item('esoterra_core:polysilicon'), {'fluid': 'esoterra_core:hydrogen_chloride', 'amount': 300}]})
-    # melted in the Arc Furnace's cold hearth into a bar, which a saw slices into wafers
-    G.recipe('arc_furnace/silicon_ingot', {'type': 'esoterra_core:arc_furnace', 'energy': 16000,
-                                           'ingredients': [item('esoterra_core:polysilicon')],
-                                           'results': [item('esoterra_core:silicon_ingot')]})
-    G.recipe('cutting/silicon_wafer', {'type': 'create:cutting', 'ingredients': [item('esoterra_core:silicon_ingot')],
-                                       'processingTime': 100, 'results': [item('esoterra_core:silicon_wafer', 8)]})
+    # since 0.116.0 polysilicon is grown into a crystal in the Crystal Puller and sawn into wafers (gen_silicon), no
+    # longer cast into an ingot in the Arc Furnace
 
-    # ---- what is made on a wafer: a diode and a static induction transistor are a die between their contacts, a BJT
-    # a die in a metal can with gold bond wire; a chip a die with gold bond wires and copper leads in a polyethylene
-    # package (gen_assets' integrated circuit); a solar panel silicon cells in polyethylene under glass, strung with
-    # copper ribbon in an aluminium frame
-    shaped('diode', ['SWC'], {'S': solder, 'W': wafer, 'C': copper_plate}, 'powergrid:diode')
-    shaped('vfet', ['C ', 'WS', 'I '], {'C': copper_plate, 'W': wafer, 'S': solder, 'I': iron_plate}, 'powergrid:vfet')
-    for name, other in (('bjt_npn', 'bjt_pnp'), ('bjt_pnp', 'bjt_npn')):
+    # ---- what is made on a wafer, by its junctions (0.116.0, the parts card's pick): a diode is a P wafer and an N
+    # wafer between their contacts, one junction; a BJT is three layers in a metal can with gold bond wire, N-P-N or
+    # P-N-P, as its name says; a solar cell is N-type silicon on a P-type wafer, in polyethylene under glass, strung
+    # with copper ribbon in an aluminium frame. A static induction transistor and a chip (gen_assets' integrated
+    # circuit, with gold bond wires and copper leads in a polyethylene package) are etched dies
+    shaped('diode', ['PN', 'SC'], {'P': p_wafer, 'N': n_wafer, 'S': solder, 'C': copper_plate}, 'powergrid:diode')
+    shaped('vfet', ['C ', 'ES', 'I '], {'C': copper_plate, 'E': etched, 'S': solder, 'I': iron_plate}, 'powergrid:vfet')
+    for name, other, layers, outer in (('bjt_npn', 'bjt_pnp', (n_wafer, p_wafer, n_wafer), 'n_type_wafer'),
+                                       ('bjt_pnp', 'bjt_npn', (p_wafer, n_wafer, p_wafer), 'p_type_wafer')):
         can = item(f'powergrid:incomplete_{name}')
-        # an NPN die gets its wafer first, a PNP its gold, as Power Grid has them; the die is soldered into the can
-        parts = [deploy(can, wafer), deploy(can, solder), deploy(can, gold_wire)]
+        # its three layers in the order its name gives them, the die soldered into the can and bonded with gold
+        parts = [deploy(can, layer) for layer in layers] + [deploy(can, solder), deploy(can, gold_wire)]
         assembly(name, iron_plate, 1, [(f'powergrid:{name}', 100), (f'powergrid:{other}', 10),
-                                       ('create:iron_sheet', 3), ('esoterra_core:silicon_wafer', 3)],
-                 (parts if name == 'bjt_npn' else parts[::-1]) + [step('pressing', can)], can)
+                                       ('create:iron_sheet', 3), (f'esoterra_core:{outer}', 3)],
+                 parts + [step('pressing', can)], can)
     panel = item('powergrid:incomplete_solar_panel')
     assembly('solar_panel', item('minecraft:glass_pane'), 1,
-             [('powergrid:solar_panel', 100), ('esoterra_core:silicon_wafer', 3), ('esoterra_core:aluminium_sheet', 3),
+             [('powergrid:solar_panel', 100), ('esoterra_core:p_type_wafer', 3), ('esoterra_core:aluminium_sheet', 3),
               ('esoterra_core:polyethylene_pellets', 3)],
-             [deploy(panel, item('esoterra_core:polyethylene_pellets')), deploy(panel, wafer), step('cutting', panel),
-              deploy(panel, copper_wire), step('pressing', panel), deploy(panel, aluminium_plate)], panel)
+             [deploy(panel, item('esoterra_core:polyethylene_pellets')), deploy(panel, p_wafer), deploy(panel, n_wafer),
+              step('cutting', panel), deploy(panel, copper_wire), step('pressing', panel),
+              deploy(panel, aluminium_plate)], panel)
 
     # ---- the cathode ray tube's screen: zinc oxide and quartz fired together into willemite, 2 ZnO + SiO2
     G.recipe('mixing/phosphor', {
@@ -473,10 +440,7 @@ def lang():
             'each batch.'),
         'polysilicon': (
             'Silicon laid down out of _trichlorosilane_ by _hydrogen_ in a _Blazing_ Steel Furnace, as pure as '
-            'anything gets. The _Arc Furnace_ melts it into an _ingot_.'),
-        'silicon_ingot': 'Polysilicon melted and frozen into a bar. A _saw_ slices it into _eight wafers_.',
-        'silicon_wafer': (
-            'What Power Grid\'s _diodes_, _transistors_, _integrated circuits_ and _solar panels_ are made on.'),
+            'anything gets. A _Crystal Puller_ melts two with a _dopant_ and grows them into a _boule_.'),
     }
     for name in ITEMS:
         key = 'item.esoterra_core.' + name

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "esoterra_core:item/silicon_wafer"
+    "layer0": "esoterra_core:item/sawn_p_type_wafer"
   }
 }

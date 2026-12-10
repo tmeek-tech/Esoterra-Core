@@ -34,6 +34,7 @@ import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMachines;
 import com.mcremix.registry.ModRecipes;
+import com.mcremix.registry.ModSilicon;
 import com.mcremix.registry.ModWoodBlocks;
 import com.mcremix.sawing.SawBlades;
 import com.simibubi.create.AllBlocks;
@@ -111,7 +112,8 @@ public class RemixJeiPlugin implements IModPlugin {
 			new PressurizingCategory(gui), new VatMixingCategory(gui), new ArcFurnaceCategory(gui), new CastingCategory(gui),
 			new DistillingCategory(gui), new CoolingCategory(gui), FuelEngineCategory.diesel(gui), FuelEngineCategory.gasoline(gui), new LiquefyingCategory(gui),
 			new CoilingCategory(gui), new VacuumSealingCategory(gui), new KnappingCategory(gui),
-			new BlastFurnaceCategory(gui), new HotBlastStoveCategory(gui), new BessemerConverterCategory(gui));
+			new BlastFurnaceCategory(gui), new HotBlastStoveCategory(gui), new BessemerConverterCategory(gui),
+			new CrystalPullingCategory(gui));
 	}
 
 	@Override
@@ -140,6 +142,8 @@ public class RemixJeiPlugin implements IModPlugin {
 				recipes.getAllRecipesFor(ModRecipes.VACUUM_SEALING_TYPE.get()));
 			registration.addRecipes(BlastFurnaceCategory.TYPE,
 				recipes.getAllRecipesFor(ModRecipes.BLAST_FURNACE_TYPE.get()));
+			registration.addRecipes(CrystalPullingCategory.TYPE,
+				recipes.getAllRecipesFor(ModRecipes.CRYSTAL_PULLING_TYPE.get()));
 		}
 		// the blast furnace (0.53.0): its stoves and converter have no recipes in data
 		registration.addRecipes(HotBlastStoveCategory.TYPE, HotBlastStoveCategory.all());
@@ -266,6 +270,8 @@ public class RemixJeiPlugin implements IModPlugin {
 			AiringCategory.TYPE, ElectrolysisCategory.TYPE);
 		registration.addRecipeCatalyst(AllBlocks.ANDESITE_SCAFFOLD.asStack(), SettlingCategory.TYPE,
 			FermentingCategory.TYPE, AiringCategory.TYPE, ElectrolysisCategory.TYPE, VatMixingCategory.TYPE);
+		// the Crystal Puller grows silicon crystals (0.116.0)
+		registration.addRecipeCatalyst(ModSilicon.CRYSTAL_PULLER.asStack(), CrystalPullingCategory.TYPE);
 		// a Pressurizer squeezes one way and, turned the other, seals in a vacuum
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.PRESSURIZER.get()), PressurizingCategory.TYPE,
 			VacuumSealingCategory.TYPE);

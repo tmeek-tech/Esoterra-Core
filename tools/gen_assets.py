@@ -997,6 +997,7 @@ def gen_textures():
     import art_kinetic  # noqa: F401  (its drawings register themselves)
     import art_metals  # noqa: F401
     import art_workshop  # noqa: F401
+    import art_silicon  # noqa: F401  (the silicon wafers' items and the Crystal Puller, 0.116.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -3345,12 +3346,12 @@ def gen_power_grid_recipes():
         'results': [item('powergrid:incomplete_circuit')]})
     # an integrated circuit is a silicon die (0.40.0, gen_powergrid) on copper leads, gold bond wires above and below
     # it, cased in polyethylene; since 0.45.0 its leads are soldered to it (the solder card), two solder wire on top of
-    # the four leads
+    # the four leads; since 0.116.0 the die is cut from an etched wafer (gen_silicon)
     power_grid_recipe('mechanical_crafting/integrated_circuit', {
         'type': 'create:mechanical_crafting', 'acceptMirrored': True,
         'key': {'C': {'tag': 'forge:wires/copper'}, 'G': item('minecraft:gold_nugget'),
                 'P': item('esoterra_core:polyethylene_pellets'), 'S': {'tag': 'forge:wires/solder'},
-                'W': item('esoterra_core:silicon_wafer')},
+                'W': item('esoterra_core:etched_wafer')},
         'pattern': [' PGP ', 'CCWCC', 'SPGPS'], 'result': item('powergrid:integrated_circuit')})
     casing, bakelite = item('powergrid:conductive_casing'), item('esoterra_core:bakelite')
     for name, parts in (('lv_switch', [item('minecraft:lever'), item('powergrid:pins')]),
@@ -4589,6 +4590,7 @@ CHEMICALS = (
     'molten_sulfur', 'mixed_acid', 'naphthalenesulfonic_acid', 'crude_trichlorosilane', 'trichlorosilane', 'neon',
     'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen', 'latex', 'blast_furnace_gas', 'hot_blast',
     'hot_compressed_hydrogen', 'compressed_hydrogen', 'liquid_hydrogen', 'helium_3', 'gasoline', 'butadiene',
+    'hydrofluoric_acid', 'photoresist',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -8202,6 +8204,56 @@ def gen_formulas():
     for angle in (90, 210, 330):
         f.atom('OH', *f.off(al, angle, 1.8), charge='-')
 
+    # the silicon wafers' chemicals (0.116.0): fluorite is calcium fluoride, and with sulfuric acid hydrogen fluoride,
+    # which stays a molecule in water, as a weak acid does
+    f = formula('calcium_fluoride', 'CaF2', mr('fluorite'))
+    ca = f.atom('Ca', 0, 0, charge='2+')
+    for x in (-1.7, 1.8):
+        f.bond(ca, f.atom('F', x, 0, charge='-'), 0)
+
+    f = formula('hydrogen_fluoride', 'HF', fluids=mr('hydrofluoric_acid'))
+    f.branch(f.atom('H', 0, 0), 'F', 0)
+
+    # photoresist: novolac, Bakelite's resin before it sets (phenol rings bridged by methylene, a unit of it as
+    # Bakelite's is drawn), and the diazonaphthoquinone made from naphthol that holds it back from the caustic until
+    # light turns it into an acid: its ring a quinone, the oxygen on the corner by the fused side, the N2 beside it
+    f = formula('photoresist', '(C7H6O)n + C10H6N2O', fluids=mr('photoresist'))
+    ring = benzene_ring(f, 0, 0, substituted=(0, 1, 5))
+    f.branch(ring[0], 'OH', 90)
+    bridge = f.branch(ring[1], 'C', 30, h=2, hide=True)
+    f.stub(bridge, -30, 0.8)
+    f.stub(ring[5], 150, 0.8)
+    f.bracket(sub='n', x0=-1.25, x1=2.1)
+    f.sign('+', 3.05, 0)
+    benzo = benzene_ring(f, 4.75, 0, substituted=(1, 2))
+    qx = 4.75 + math.sqrt(3)
+    quinone = [f.atom('C', qx + math.cos(math.radians(a)), -math.sin(math.radians(a)), h=h, hide=True)
+               for a, h in ((90, 0), (30, 0), (-30, 1), (-90, 1))]
+    f.bond(benzo[1], quinone[0])
+    f.bond(quinone[0], quinone[1])
+    f.bond(quinone[1], quinone[2])
+    f.bond(quinone[2], quinone[3], 2, (qx, 0))
+    f.bond(quinone[3], benzo[2])
+    f.branch(quinone[0], 'O', 90, order=2)
+    f.branch(f.branch(quinone[1], 'N', 30, order=2, charge='+'), 'N', 30, order=2, charge='-')
+
+    # borax: sodium ions and a tetraborate ion; boric acid a boron holding three hydroxides, and fired dry, boron oxide
+    f = formula('borax', 'Na2B4O7', mr('borax'))
+    f.atom('Na', 0, 0, charge='+')
+    f.atom('B4O7', 2.4, 0, charge='2-')
+    f.atom('Na', 4.8, 0, charge='+')
+
+    f = formula('boric_acid', 'H3BO3', mr('boric_acid'))
+    b = f.atom('B', 0, 0)
+    for angle, label in ((90, 'OH'), (330, 'OH'), (210, 'HO')):
+        f.branch(b, label, angle, 1.1, end=label == 'HO')
+
+    f = formula('boron_oxide', 'B2O3', mr('boron_oxide'))
+    b1 = f.atom('B', 0, 0)
+    b2 = f.branch(f.branch(b1, 'O', 330), 'B', 30)
+    f.branch(b1, 'O', 150, order=2)
+    f.branch(b2, 'O', 30, order=2)
+
     # calcite, dripstone and limestone are calcium carbonate
     f = formula('calcium_carbonate', 'CaCO3',
                 mc('calcite', 'dripstone_block', 'pointed_dripstone')
@@ -8218,7 +8270,7 @@ def gen_formulas():
                    'quartz_slab', 'quartz_stairs', 'smooth_quartz_slab', 'smooth_quartz_stairs', 'amethyst_shard',
                    'amethyst_block', 'flint')
                 + cr('rose_quartz', 'polished_rose_quartz', 'rose_quartz_block', 'rose_quartz_tiles',
-                     'small_rose_quartz_tiles'))
+                     'small_rose_quartz_tiles') + mr('quartz_crucible'))
     si = f.atom('Si', 0, 0)
     for angle in (0, 90, 180, 270):
         f.stub(f.branch(si, 'O', angle, share=0.5), angle, 0.7)
@@ -8842,7 +8894,10 @@ def gen_formulas():
         'Pt': ('platinum', mr('platinum_nugget', 'platinum_gauze'), []),
         'S': ('sulfur', mr('sulfur', 'sulfur_block'), mr('molten_sulfur')),
         'Ar': ('argon', [], mr('argon')),
-        'Si': ('silicon', mr('crude_silicon', 'polysilicon', 'silicon_ingot', 'silicon_wafer'), []),
+        # (0.116.0) a boule and its wafers are silicon with a few parts per million of boron or phosphorus in it
+        'Si': ('silicon', mr('crude_silicon', 'polysilicon', 'p_type_boule', 'n_type_boule', 'sawn_p_type_wafer',
+                             'sawn_n_type_wafer', 'p_type_wafer', 'n_type_wafer'), []),
+        'P': ('phosphorus', mr('red_phosphorus'), []),
         'Ne': ('neon', [], mr('neon')),
         # tin and lead (0.45.0), given their symbols in 0.46.1
         'Sn': ('tin', mr('tin_ingot', 'tin_nugget', 'tin_block'), mr('molten_tin')),
@@ -10048,6 +10103,11 @@ if __name__ == '__main__':
     # synthetic rubber (0.71.0): the zinc catalyst, polybutadiene, their recipes and Ponder structure
     import gen_rubber
     gen_rubber.run(sys.modules[__name__])
+    # silicon wafers grown and made as real ones are (0.116.0): the dopants, the Crystal Puller, the wafers and their
+    # etching; after gen_powergrid, whose parts take them, and gen_ores, whose rock salt and lead-zinc veins give the
+    # borax and the fluorite
+    import gen_silicon
+    gen_silicon.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

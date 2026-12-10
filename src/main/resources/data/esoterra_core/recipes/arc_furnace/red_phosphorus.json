@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:arc_furnace",
+  "energy": 24000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:phosphate_briquette"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:red_phosphorus",
+      "count": 2
+    }
+  ]
+}
