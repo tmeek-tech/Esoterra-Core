@@ -11341,3 +11341,21 @@ change. A puller moved by a Create contraption, Esoterra: Depths loaded with it,
 were not tried. Create's fluid tanks have windows, and hydrofluoric acid leaves them alone. A charge already in the
 crucible is lost if a datapack takes its recipe away before it is pulled. Worlds from before 0.116.0 lose their Silicon
 Ingots and Silicon Wafers (no old-world work, Taran 2026-11-28).
+
+## 157. The Beehive Oven's slanted roof two blocks high again (0.117.0)
+
+Taran (2026-12-10, 11:13 UTC): "Can you change the model back to a two block high slanted roof?" 0.113.0 had put the
+cone in the top block alone (Taran, 2026-12-09 20:29 UTC); this puts 0.112.0's shape back, in 0.115.0's fire bricks with
+the soot inside. Built on dev 6708c071 (0.116.0).
+
+- **The shape** (`tools/gen_oven.py`): the walls run straight up to 36 pixels (`WALL_TOP`, part way up the third block,
+  the chamber's roof), the cone narrows from there across the rest of the third block and most of the fourth to 57
+  (`CONE_TOP`, radius 7), and the chimney collar sits on it to the top of the fourth block, as in 0.112.0. The cone
+  passes through 48 at the radius that keeps it straight (`R48`), so each course's body model ends where the next one
+  starts. The separate upper-wall texture of 0.113.0 is gone (`upper_wall.png`); the cone wraps the fire bricks as
+  before, and the front's arch and door tunnel stop at `WALL_TOP`.
+- **Collision** (`BeehiveOven.WALL_TOP` 36, `CONE_TOP` 57): the cone's boxes step in three pixels at a time from the
+  walls' top, as in 0.112.0.
+- Unchanged: the Fire Bricks, their soot (burning off as the brick glows), the oven's chamber, vault, crown and flue
+  inside, its heat and recipes.
+
