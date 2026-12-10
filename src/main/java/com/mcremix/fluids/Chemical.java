@@ -423,7 +423,7 @@ public enum Chemical {
 	 * Kelp ash soaked in water: a brown liquor of the sea's salts the kelp gathered, iodide among them. Heated with
 	 * sulfuric acid, it gives off iodine as a violet vapour.
 	 */
-	KELP_LIQUOR("kelp_liquor", 0xFFA08A50, MapColor.COLOR_BROWN, 1100, 1100, 300, true),
+	KELP_LIQUOR("kelp_liquor", 0xFF948C54, MapColor.COLOR_BROWN, 1100, 1100, 300, true),
 	/**
 	 * The air column's heavy cut: krypton and xenon, which boil well above oxygen and so gather in the bottom of the column,
 	 * drawn off liquid from under it. An air column of its own splits it.

@@ -8,16 +8,18 @@ import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
+import net.createmod.ponder.Ponder;
+import net.createmod.ponder.api.ParticleEmitter;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.items.ItemStackHandler;
@@ -41,12 +43,10 @@ public class IodineScenes {
 
 		BlockPos basin = util.grid().at(2, 2, 2);
 		BlockPos mixer = util.grid().at(2, 4, 2);
-		BlockPos condenserPos = util.grid().at(2, 2, 1);
+		BlockPos condenserPos = util.grid().at(3, 2, 2);
 		Selection drive = util.select().fromTo(2, 4, 2, 2, 5, 2);
-		// the condenser and the water pipes up into its foot and back down from its top
-		Selection condenser = util.select().fromTo(1, 1, 1, 2, 3, 1);
-		// over the middle of the basin, where what it gives off rises
-		Vec3 rim = util.vector().of(2.5, 3.05, 2.5);
+		// the condenser, behind the basin, and the water pipes up into its foot and back down from its top
+		Selection condenser = util.select().fromTo(3, 1, 2, 4, 3, 2);
 
 		scene.world().showSection(util.select().fromTo(2, 1, 2, 2, 2, 2), Direction.DOWN);
 		scene.idle(10);
@@ -65,20 +65,20 @@ public class IodineScenes {
 		scene.world().modifyBlockEntity(mixer, MechanicalMixerBlockEntity.class,
 			MechanicalMixerBlockEntity::startProcessingBasin);
 		scene.idle(25);
-		scene.effects().emitParticles(rim, scene.effects().simpleParticleEmitter(Sublimation.VIOLET, new Vec3(0, 0.03, 0)),
-			2, 40);
+		// violet wisps rising off the whole of the basin's top and drifting away
+		scene.effects().emitParticles(util.vector().of(2.5, 3.0, 2.5), wisps(0.4, 0), 3, 50);
 		setBasin(scene, basin, Chemical.KELP_LIQUOR.stack(500), Chemical.SULFURIC_ACID.stack(50));
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
 			.text("The iodine comes off as a violet vapour. Warm iodine goes straight from crystal to vapour, so over an open basin it drifts away and is lost")
-			.pointAt(rim)
+			.pointAt(util.vector().of(2.5, 3.3, 2.5))
 			.placeNearTarget();
 		scene.idle(50);
 		scene.world().setKineticSpeed(drive, 0);
 		scene.idle(60);
 
-		scene.world().showSection(condenser, Direction.SOUTH);
+		scene.world().showSection(condenser, Direction.DOWN);
 		scene.idle(15);
 		scene.world().modifyBlockEntityNBT(util.select().position(condenserPos), CoilCondenserBlockEntity.class,
 			nbt -> nbt.put("Feed", new FluidStack(Fluids.WATER, 1000)
@@ -86,7 +86,7 @@ public class IodineScenes {
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("Fit a coil condenser to the basin's side and pipe water through it: something cool for the vapour to set on")
-			.pointAt(util.vector().blockSurface(condenserPos, Direction.WEST))
+			.pointAt(util.vector().blockSurface(condenserPos, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(110);
 
@@ -94,8 +94,8 @@ public class IodineScenes {
 		scene.world().modifyBlockEntity(mixer, MechanicalMixerBlockEntity.class,
 			MechanicalMixerBlockEntity::startProcessingBasin);
 		scene.idle(25);
-		scene.effects().emitParticles(util.vector().of(2.5, 2.9, 1.5),
-			scene.effects().simpleParticleEmitter(Sublimation.VIOLET, new Vec3(0, -0.01, 0)), 1, 40);
+		// the vapour drawn over to the cool coil instead, and caught there
+		scene.effects().emitParticles(util.vector().of(2.5, 3.0, 2.5), wisps(0.1, 0.4), 2, 40);
 		scene.idle(40);
 		setBasin(scene, basin, FluidStack.EMPTY, FluidStack.EMPTY);
 		scene.world().modifyBlockEntityNBT(util.select().position(basin), BasinBlockEntity.class, nbt -> {
@@ -117,6 +117,18 @@ public class IodineScenes {
 			.placeNearTarget();
 		scene.idle(110);
 		scene.markAsFinished();
+	}
+
+	/** Iodine's violet, drawn larger than the world's own wisps so it reads at Ponder's scale. */
+	private static final DustParticleOptions VIOLET = new DustParticleOptions(Sublimation.VIOLET.getColor(), 2.4f);
+
+	/**
+	 * Violet wisps spread over a basin's top from the point given, leaning up by {@code up} and east, toward a condenser
+	 * on that side, by {@code east}: dust takes the motion it is given only as a lean, about 0.4 against its own drift.
+	 */
+	private static ParticleEmitter wisps(double up, double east) {
+		return (world, x, y, z) -> world.addParticle(VIOLET, x + (Ponder.RANDOM.nextFloat() - .5f) * .7f,
+			y + Ponder.RANDOM.nextFloat() * .15f, z + (Ponder.RANDOM.nextFloat() - .5f) * .7f, east, up, 0);
 	}
 
 	/** Sets the basin's two input fluids, emptying what it held. */

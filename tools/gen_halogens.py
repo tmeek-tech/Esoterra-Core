@@ -118,10 +118,10 @@ def recipes():
 def ponder_schematics():
     """
     iodine/intro, looked at from the north-west, on the glass lab's bench: a basin on a lit Blaze Burner at (2,1,2)
-    under a mechanical mixer, a creative motor on top driving it; a coil condenser on the basin's north side at (2,2,1),
-    facing it, with a copper pipe bringing water up into its foot and another taking it from its top, west and back down
-    into the floor; a barrel with a lantern on it and a dried kelp block for props (IodineScenes). The scene runs a
-    batch with the condenser hidden, then shows it.
+    under a mechanical mixer, a creative motor on top driving it; a coil condenser on the basin's east side at (3,2,2),
+    behind it from the camera so the basin stays in view, facing it, with a copper pipe bringing water up into its foot
+    and another taking it from its top, east and back down into the floor; a barrel with a lantern on it and a dried
+    kelp block for props (IodineScenes). The scene runs a batch with the condenser hidden, then shows it.
     """
     b = {}
     G.plate(b, 5, 'lab')
@@ -129,13 +129,13 @@ def ponder_schematics():
     b[(2, 2, 2)] = ('create:basin', {'facing': 'down'})
     b[(2, 4, 2)] = ('create:mechanical_mixer', {})
     b[(2, 5, 2)] = ('create:creative_motor', {'facing': 'down'})
-    b[(2, 2, 1)] = ('esoterra_core:coil_condenser', {'cracked': 'false', 'facing': 'south', 'shape': 'basin'})
+    b[(3, 2, 2)] = ('esoterra_core:coil_condenser', {'cracked': 'false', 'facing': 'west', 'shape': 'basin'})
     pipe = lambda *sides: G.axis_pipe('create:fluid_pipe', *sides)
-    b[(2, 1, 1)] = pipe('up', 'down')
-    b[(2, 3, 1)] = pipe('down', 'west')
-    b[(1, 3, 1)] = pipe('east', 'down')
-    b[(1, 2, 1)] = pipe('up', 'down')
-    b[(1, 1, 1)] = pipe('up', 'down')
+    b[(3, 1, 2)] = pipe('up', 'down')
+    b[(3, 3, 2)] = pipe('down', 'east')
+    b[(4, 3, 2)] = pipe('west', 'down')
+    b[(4, 2, 2)] = pipe('up', 'down')
+    b[(4, 1, 2)] = pipe('up', 'down')
     G.prop(b, (4, 1, 4), G.barrel())
     G.prop(b, (4, 2, 4), G.lantern())
     G.prop(b, (0, 1, 4), ('minecraft:dried_kelp_block', {}))

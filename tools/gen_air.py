@@ -327,7 +327,9 @@ def lang():
         'esoterra_core.jei.distilling.air_column_reflux': 'Or %s with liquid nitrogen piped into the top at a reflux ratio of %s',
         'esoterra_core.jei.distilling.close_air_column': 'Boils close to its neighbour: %s more sections between them, or '
                                                    'liquid nitrogen reflux',
-        'esoterra_core.jei.distilling.no_heat': 'No heat: it boils in the world\'s warmth',
+        # short, so it clears the trace and heavy trace slots on the bar's end (0.123.0: it ran under them, and past
+        # the bar's end on a page with neither)
+        'esoterra_core.jei.distilling.no_heat': 'No heat needed',
         'esoterra_core.jei.distilling.trace': (
             'A trace, too little for a cut: 1 mB gathers at the very top for every %s buckets split. A pipe on the top '
             'face of the top section draws it off'),

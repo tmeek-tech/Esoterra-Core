@@ -191,7 +191,7 @@ LOOKS = {
     'bromine_liquor': {'kind': 'clear', 'body': 0xE8A448, 'alpha': 185, 'light': 0xFFE8B8},
     'bromine': {'kind': 'tar', 'body': 0x7A2614, 'light': 0xD8866A, 'gloss': 0.9},
     'spent_bittern': {'kind': 'clear', 'body': 0xE6E2CC, 'alpha': 160, 'light': 0xFFFFFF},
-    'kelp_liquor': {'kind': 'clear', 'body': 0xB49660, 'alpha': 190, 'light': 0xF4E2B8},
+    'kelp_liquor': {'kind': 'clear', 'body': 0x9A9258, 'alpha': 190, 'light': 0xE4DEAA},
     'crude_krypton': {'kind': 'boiling', 'body': 0xD2CCEA, 'alpha': 165},
     'krypton': {'kind': 'gas', 'body': 0xE4E2EA, 'alpha': (95, 135)},
     'xenon': {'kind': 'gas', 'body': 0xD8E0F2, 'alpha': (100, 140)},

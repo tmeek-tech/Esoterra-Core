@@ -4798,7 +4798,7 @@
   "esoterra_core.jei.distilling.air_column": "In the aluminium air column only: %s sections, every cut drawn off its own",
   "esoterra_core.jei.distilling.air_column_reflux": "Or %s with liquid nitrogen piped into the top at a reflux ratio of %s",
   "esoterra_core.jei.distilling.close_air_column": "Boils close to its neighbour: %s more sections between them, or liquid nitrogen reflux",
-  "esoterra_core.jei.distilling.no_heat": "No heat: it boils in the world's warmth",
+  "esoterra_core.jei.distilling.no_heat": "No heat needed",
   "esoterra_core.jei.distilling.trace": "A trace, too little for a cut: 1 mB gathers at the very top for every %s buckets split. A pipe on the top face of the top section draws it off",
   "esoterra_core.goggles.steel_column.trace": "Gathered at the top: %s, %s mB",
   "esoterra_core.jei.pressurizing.catalyst": "Dropped into the vessel; one wears away every %s buckets it makes",
