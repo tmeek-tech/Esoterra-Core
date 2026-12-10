@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:p_type_die",
+    "esoterra_core:n_type_die",
+    "esoterra_core:etched_die"
+  ]
+}

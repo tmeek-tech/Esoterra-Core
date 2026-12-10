@@ -2250,7 +2250,7 @@ def gen_lang():
         'item.esoterra_core.iron_saw_blade': 'Iron Saw Blade',
         'item.esoterra_core.iron_saw_blade.tooltip.summary': 'The blade every _Mechanical Saw_ comes with. Cuts wood and stone.',
         'item.esoterra_core.golden_saw_blade': 'Golden Saw Blade',
-        'item.esoterra_core.golden_saw_blade.tooltip.summary': 'Cuts wood _twice as fast_ as an iron blade for _half the stress_, but gold is _too soft for stone_: stone skates across it uncut.',
+        'item.esoterra_core.golden_saw_blade.tooltip.summary': 'Cuts wood _twice as fast_ as an iron blade for _half the stress_, but gold is _too soft for stone_ or _silicon_: they skate across it uncut.',
         'item.esoterra_core.diamond_saw_blade': 'Diamond Saw Blade',
         'item.esoterra_core.diamond_saw_blade.tooltip.summary': 'Cuts wood and stone _a third faster_ than an iron blade, for _twice the stress_.',
         'item.esoterra_core.coal_coke': 'Coal Coke',
@@ -2400,7 +2400,7 @@ def gen_lang():
         'esoterra_core.tooltip.stability.rock_solid': 'Rock-solid',
         'esoterra_core.saw_blade.stone': 'Stone blade: cuts wood and stone',
         'esoterra_core.saw_blade.iron': 'Iron blade: cuts wood and stone',
-        'esoterra_core.saw_blade.gold': 'Gold blade: cuts wood, too soft for stone',
+        'esoterra_core.saw_blade.gold': 'Gold blade: cuts wood, too soft for stone and silicon',
         'esoterra_core.saw_blade.diamond': 'Diamond blade: cuts wood and stone',
         'esoterra_core.jei.kiln': 'Furnace',
         # its pages for a beehive oven too since 0.112.0 (gen_oven)
@@ -3346,12 +3346,13 @@ def gen_power_grid_recipes():
         'results': [item('powergrid:incomplete_circuit')]})
     # an integrated circuit is a silicon die (0.40.0, gen_powergrid) on copper leads, gold bond wires above and below
     # it, cased in polyethylene; since 0.45.0 its leads are soldered to it (the solder card), two solder wire on top of
-    # the four leads; since 0.116.0 the die is cut from an etched wafer (gen_silicon)
+    # the four leads; since 0.116.0 the die is etched (gen_silicon), and since 0.119.0 it is one die sawn from an
+    # etched wafer, four to a wafer, not the whole wafer
     power_grid_recipe('mechanical_crafting/integrated_circuit', {
         'type': 'create:mechanical_crafting', 'acceptMirrored': True,
         'key': {'C': {'tag': 'forge:wires/copper'}, 'G': item('minecraft:gold_nugget'),
                 'P': item('esoterra_core:polyethylene_pellets'), 'S': {'tag': 'forge:wires/solder'},
-                'W': item('esoterra_core:etched_wafer')},
+                'W': item('esoterra_core:etched_die')},
         'pattern': [' PGP ', 'CCWCC', 'SPGPS'], 'result': item('powergrid:integrated_circuit')})
     casing, bakelite = item('powergrid:conductive_casing'), item('esoterra_core:bakelite')
     for name, parts in (('lv_switch', [item('minecraft:lever'), item('powergrid:pins')]),

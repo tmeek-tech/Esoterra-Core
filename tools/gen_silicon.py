@@ -16,8 +16,13 @@ silicon, trichlorosilane, polysilicon) is kept; after it:
               photoresist (phenol and formaldehyde's novolac, with naphthol for its diazo), a photomask held over it
               (kept), a spout of caustic soda to develop it and one of hydrofluoric acid (fluorite with sulfuric acid)
               to etch it -> etched wafer
+  dies        (0.119.0, Taran, 2026-12-10: "make components crafted with dies cut from wafers instead of using the whole
+              wafer") a saw dices a polished or etched wafer into the four whole dies inside its rim, as the etched
+              wafer's picture shows them, the part-dies round the edge lost -> P-type, N-type or etched dies. A gold
+              blade is too soft for silicon as it is for stone (tag sawn_as_stone)
 
-The parts that take them are gen_powergrid's and gen_assets' integrated circuit. This file writes the Crystal Puller's
+The parts that take them are gen_powergrid's and gen_assets' integrated circuit: dies since 0.119.0, but for the solar
+cell, which is a whole wafer as real ones are. This file writes the Crystal Puller's
 models, the items' models, the recipes, tags, loot, Ponder structure and text; the pictures are art_silicon.py's
 (written with the other hand-drawn ones), and the two fluids are in gen_assets' CHEMICALS and gen_fluids' LOOKS.
 gen_assets.py calls run() last, passing itself.
@@ -30,9 +35,11 @@ G = None  # gen_assets, set by run()
 ITEMS = ['borax', 'boric_acid', 'boron_oxide', 'phosphate_briquette', 'red_phosphorus', 'fluorite', 'quartz_crucible',
          'p_type_boule', 'n_type_boule', 'sawn_p_type_wafer', 'sawn_n_type_wafer', 'incomplete_p_type_wafer',
          'incomplete_n_type_wafer', 'p_type_wafer', 'n_type_wafer', 'oxidized_wafer', 'photomask',
-         'incomplete_etched_wafer', 'etched_wafer']
-# the etched wafer's rainbow runs through its eight frames, blended, in two seconds
+         'incomplete_etched_wafer', 'etched_wafer', 'p_type_die', 'n_type_die', 'etched_die']
+# the etched wafer's and etched die's rainbow runs through its eight frames, blended, in two seconds
 ETCHED_FRAMETIME = 5
+# the whole dies inside a wafer's rim, which a saw cuts out of it (the dies card's pick: as many as its picture shows)
+DIES_PER_WAFER = 4
 FACINGS = (('north', 0), ('east', 90), ('south', 180), ('west', 270))
 GLOW = {'block_light': 15, 'sky_light': 15}
 
@@ -54,8 +61,9 @@ def run(gen):
 def item_models():
     for name in ITEMS:
         D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
-    G.write_json(G.asset('textures', 'item', 'etched_wafer.png.mcmeta'),
-                 {'animation': {'frametime': ETCHED_FRAMETIME, 'interpolate': True}})
+    for name in ('etched_wafer', 'etched_die'):
+        G.write_json(G.asset('textures', 'item', f'{name}.png.mcmeta'),
+                     {'animation': {'frametime': ETCHED_FRAMETIME, 'interpolate': True}})
 
 
 def face(tex, cull=None):
@@ -228,6 +236,12 @@ def states_loot_tags():
     D.add_tag('esoterra_core', 'items', 'polished_wafers', ['esoterra_core:p_type_wafer', 'esoterra_core:n_type_wafer'])
     D.add_tag('esoterra_core', 'items', 'wafers', ['esoterra_core:p_type_wafer', 'esoterra_core:n_type_wafer',
                                                    'esoterra_core:oxidized_wafer', 'esoterra_core:etched_wafer'])
+    D.add_tag('esoterra_core', 'items', 'dies', ['esoterra_core:p_type_die', 'esoterra_core:n_type_die',
+                                                 'esoterra_core:etched_die'])
+    # silicon is as hard as stone: a gold blade skates on what a saw slices of it (SawBlades.SAWN_AS_STONE)
+    D.add_tag('esoterra_core', 'items', 'sawn_as_stone', ['esoterra_core:p_type_boule', 'esoterra_core:n_type_boule',
+                                                          'esoterra_core:p_type_wafer', 'esoterra_core:n_type_wafer',
+                                                          'esoterra_core:etched_wafer'])
     D.add_tag('forge', 'items', 'gems/fluorite', ['esoterra_core:fluorite'])
     D.add_tag('forge', 'items', 'gems', ['esoterra_core:fluorite'])
     D.add_tag('forge', 'items', 'dusts/phosphorus', ['esoterra_core:red_phosphorus'])
@@ -295,6 +309,8 @@ def recipes():
                 # and sandpaper polishes it to a mirror, wearing as it does
                 {'type': 'create:deploying', 'ingredients': [wafer, {'tag': 'create:sandpaper'}],
                  'results': [wafer]}]})
+        # ---- dies: the polished wafer diced along the streets between them, as a dicing saw's diamond blade does
+        dice(f'{kind}_type_wafer', f'{kind}_type_die')
 
     # ---- etching
     # fired Searing in air, a polished wafer of either type grows a film of glass, the oxide the pattern is cut in
@@ -328,6 +344,9 @@ def recipes():
             {'type': 'create:filling', 'ingredients': [etching, fluid('caustic_soda', 25)], 'results': [etching]},
             {'type': 'create:filling', 'ingredients': [etching, fluid('hydrofluoric_acid', 25)], 'results': [etching]}]})
 
+    # and an etched wafer into its chips
+    dice('etched_wafer', 'etched_die')
+
     # ---- the Crystal Puller: a steel shaft to turn the seed, a window and a steel chamber to watch it grow in, and a
     # hot zone of graphite on a steel casing
     G.recipe('crystal_puller', {
@@ -336,6 +355,13 @@ def recipes():
                 'G': item('minecraft:glass_pane'), 'E': item('esoterra_core:carbon_electrode'),
                 'C': item('esoterra_core:steel_casing')},
         'result': item('esoterra_core:crystal_puller')})
+
+
+def dice(wafer, die):
+    """A saw cuts the whole dies out of a wafer; the part-dies round its rim are lost (the edge card's pick)."""
+    G.recipe(f'cutting/{wafer}', {
+        'type': 'create:cutting', 'ingredients': [G.item(f'esoterra_core:{wafer}')], 'processingTime': 200,
+        'results': [G.item(f'esoterra_core:{die}', DIES_PER_WAFER)]})
 
 
 # ------------------------------------------------------------------------------------------------ Ponder
@@ -394,10 +420,10 @@ def lang():
             'one: it cracks as it cools.'),
         'item.esoterra_core.p_type_boule': 'P-Type Boule',
         'item.esoterra_core.p_type_boule.tooltip.summary': (
-            'One crystal of silicon with a trace of _boron_ through it. A _saw_ slices it into _16 wafers_.'),
+            'One crystal of silicon with a trace of _boron_ through it. A _saw_ with any blade but soft _gold_ slices it into _16 wafers_.'),
         'item.esoterra_core.n_type_boule': 'N-Type Boule',
         'item.esoterra_core.n_type_boule.tooltip.summary': (
-            'One crystal of silicon with a trace of _phosphorus_ through it. A _saw_ slices it into _16 wafers_.'),
+            'One crystal of silicon with a trace of _phosphorus_ through it. A _saw_ with any blade but soft _gold_ slices it into _16 wafers_.'),
         # wafers
         'item.esoterra_core.sawn_p_type_wafer': 'Sawn P-Type Wafer',
         'item.esoterra_core.sawn_n_type_wafer': 'Sawn N-Type Wafer',
@@ -405,13 +431,13 @@ def lang():
         'item.esoterra_core.incomplete_n_type_wafer': 'Unfinished N-Type Wafer',
         'item.esoterra_core.p_type_wafer': 'P-Type Wafer',
         'item.esoterra_core.p_type_wafer.tooltip.summary': (
-            'Silicon a few electrons short, so _holes_ carry its current. Against an _N-type_ wafer it makes a '
-            '_junction_: a diode, a transistor\'s layers, a solar cell. Its _flats_ are at the _bottom_ and the '
+            'Silicon a few electrons short, so _holes_ carry its current. A _saw_ dices it into _4 dies_ for diodes '
+            'and transistors; whole, it\'s the back of a _solar cell_. Its _flats_ are at the _bottom_ and the '
             '_left_.'),
         'item.esoterra_core.n_type_wafer': 'N-Type Wafer',
         'item.esoterra_core.n_type_wafer.tooltip.summary': (
-            'Silicon with electrons to spare, which carry its current. Against a _P-type_ wafer it makes a '
-            '_junction_: a diode, a transistor\'s layers, a solar cell. Its _flats_ are at the _bottom_ and the '
+            'Silicon with electrons to spare, which carry its current. A _saw_ dices it into _4 dies_ for diodes '
+            'and transistors; whole, it\'s the face of a _solar cell_. Its _flats_ are at the _bottom_ and the '
             '_top_.'),
         'item.esoterra_core.oxidized_wafer': 'Oxidized Wafer',
         'item.esoterra_core.oxidized_wafer.tooltip.summary': (
@@ -425,7 +451,22 @@ def lang():
         'item.esoterra_core.etched_wafer': 'Etched Wafer',
         'item.esoterra_core.etched_wafer.tooltip.summary': (
             'Rows of chips etched _three layers_ deep into a wafer\'s oxide. The rainbow is light split by their '
-            'pattern. _Integrated circuits_ and _static induction transistors_ are cut from it.'),
+            'pattern. A _saw_ cuts out the _4_ whole ones inside its rim.'),
+        # dies
+        'item.esoterra_core.p_type_die': 'P-Type Die',
+        'item.esoterra_core.p_type_die.tooltip.summary': (
+            'A square of _P-type_ silicon sawn from its wafer, a touch _warm_ beside an N-type die. Against an '
+            '_N-type_ die it makes a _junction_: a _diode_ takes one of each, a _transistor_ three, in the order its '
+            'name gives.'),
+        'item.esoterra_core.n_type_die': 'N-Type Die',
+        'item.esoterra_core.n_type_die.tooltip.summary': (
+            'A square of _N-type_ silicon sawn from its wafer, a touch _cool_ beside a P-type die. Against a '
+            '_P-type_ die it makes a _junction_: a _diode_ takes one of each, a _transistor_ three, in the order its '
+            'name gives.'),
+        'item.esoterra_core.etched_die': 'Etched Die',
+        'item.esoterra_core.etched_die.tooltip.summary': (
+            'One chip of an etched wafer, its _bond pads_ round the edge where gold wires join it. _Integrated '
+            'circuits_ and _static induction transistors_ are built on one.'),
         'item.esoterra_core.hydrofluoric_acid_bucket.tooltip.summary': (
             '_Eats glass_: a _windowed pipe_ or _lab glass_ it fills cracks through and breaks, spilling it. Plain '
             'metal pipes and tanks carry it safely. It etches a wafer\'s oxide away.'),

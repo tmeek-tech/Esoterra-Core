@@ -257,9 +257,11 @@ def recipes():
     iron_plate, copper_plate = {'tag': 'forge:plates/iron'}, {'tag': 'forge:plates/copper'}
     steel_plate, aluminium_plate = {'tag': 'forge:plates/steel'}, {'tag': 'forge:plates/aluminium'}
     casing, coils = item('powergrid:conductive_casing'), {'tag': 'forge:copper_coils'}
-    # the wafers (0.116.0, gen_silicon): P-type and N-type, and etched with a chip's layers
+    # the wafers (0.116.0, gen_silicon): P-type and N-type, and etched with a chip's layers; since 0.119.0 the parts
+    # take the dies a saw cuts out of them, four to a wafer, but for the solar cell, a whole wafer as real ones are
     p_wafer, n_wafer = item('esoterra_core:p_type_wafer'), item('esoterra_core:n_type_wafer')
-    etched = item('esoterra_core:etched_wafer')
+    p_die, n_die = item('esoterra_core:p_type_die'), item('esoterra_core:n_type_die')
+    etched = item('esoterra_core:etched_die')
     pvc = item('esoterra_core:pvc_sheet')
     # tin-lead solder (0.45.0, the solder card: every soldered part), drawn into wire on the Coil Winder (gen_metals)
     solder = {'tag': 'forge:wires/solder'}
@@ -390,15 +392,17 @@ def recipes():
     # since 0.116.0 polysilicon is grown into a crystal in the Crystal Puller and sawn into wafers (gen_silicon), no
     # longer cast into an ingot in the Arc Furnace
 
-    # ---- what is made on a wafer, by its junctions (0.116.0, the parts card's pick): a diode is a P wafer and an N
-    # wafer between their contacts, one junction; a BJT is three layers in a metal can with gold bond wire, N-P-N or
-    # P-N-P, as its name says; a solar cell is N-type silicon on a P-type wafer, in polyethylene under glass, strung
-    # with copper ribbon in an aluminium frame. A static induction transistor and a chip (gen_assets' integrated
-    # circuit, with gold bond wires and copper leads in a polyethylene package) are etched dies
-    shaped('diode', ['PN', 'SC'], {'P': p_wafer, 'N': n_wafer, 'S': solder, 'C': copper_plate}, 'powergrid:diode')
+    # ---- what is made of silicon, by its junctions (0.116.0, the parts card's pick), on dies sawn from the wafers
+    # since 0.119.0 (Taran: "make components crafted with dies cut from wafers instead of using the whole wafer"): a
+    # diode is a P die and an N die between their contacts, one junction; a BJT is three layers in a metal can with gold
+    # bond wire, N-P-N or P-N-P, as its name says; a solar cell is N-type silicon on a P-type wafer, a whole wafer each
+    # as real cells are (the solar card's pick), in polyethylene under glass, strung with copper ribbon in an aluminium
+    # frame. A static induction transistor and a chip (gen_assets' integrated circuit, with gold bond wires and copper
+    # leads in a polyethylene package) are etched dies
+    shaped('diode', ['PN', 'SC'], {'P': p_die, 'N': n_die, 'S': solder, 'C': copper_plate}, 'powergrid:diode')
     shaped('vfet', ['C ', 'ES', 'I '], {'C': copper_plate, 'E': etched, 'S': solder, 'I': iron_plate}, 'powergrid:vfet')
-    for name, other, layers, outer in (('bjt_npn', 'bjt_pnp', (n_wafer, p_wafer, n_wafer), 'n_type_wafer'),
-                                       ('bjt_pnp', 'bjt_npn', (p_wafer, n_wafer, p_wafer), 'p_type_wafer')):
+    for name, other, layers, outer in (('bjt_npn', 'bjt_pnp', (n_die, p_die, n_die), 'n_type_die'),
+                                       ('bjt_pnp', 'bjt_npn', (p_die, n_die, p_die), 'p_type_die')):
         can = item(f'powergrid:incomplete_{name}')
         # its three layers in the order its name gives them, the die soldered into the can and bonded with gold
         parts = [deploy(can, layer) for layer in layers] + [deploy(can, solder), deploy(can, gold_wire)]

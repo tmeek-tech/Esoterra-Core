@@ -5,6 +5,7 @@ import java.util.Locale;
 
 import javax.annotation.Nullable;
 
+import com.mcremix.McRemix;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.saw.SawBlockEntity;
@@ -13,6 +14,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -26,7 +29,8 @@ import net.minecraftforge.common.TierSortingRegistry;
 /**
  * The blade fitted to a Mechanical Saw, Create's own or any material's, in the drill bits' materials
  * ({@link com.mcremix.drilling.DrillBits}): the same speeds relative to iron and the same stress. Gold is too soft for
- * stone, so a gold blade only does the wood cutting; a stone item skates across it uncut, throwing sparks. A stone blade
+ * stone, so a gold blade only does the wood cutting; a stone item skates across it uncut, throwing sparks. So does
+ * silicon, as hard as stone (since 0.119.0, {@link #SAWN_AS_STONE}: a boule or wafer used to saw on gold). A stone blade
  * grinds stone as well as wood. A new saw comes with an iron blade; using another blade on a placed saw fits it, the old
  * one popping out ({@link FittedBlade}), and a saw that is broken keeps its blade in the item. In the world every blade
  * fells trees, as any axe would.
@@ -36,6 +40,9 @@ public enum SawBlades {
 	IRON(Tiers.IRON, 1, 4, true),
 	GOLD(Tiers.GOLD, 2, 2, false),
 	DIAMOND(Tiers.DIAMOND, 4 / 3f, 8, true);
+
+	/** Items a saw cuts as it cuts stone, with Create's cutting recipes: the silicon boules and wafers it slices. */
+	public static final TagKey<Item> SAWN_AS_STONE = ItemTags.create(McRemix.asResource("sawn_as_stone"));
 
 	/** Where a saw keeps its blade, on the block entity and in a dropped saw's {@code BlockEntityTag}. */
 	public static final String TAG = "McRemixBlade";
@@ -105,9 +112,9 @@ public enum SawBlades {
 		return TierSortingRegistry.isCorrectTierForDrops(tier, state);
 	}
 
-	/** Whether the blade can do a recipe the saw found for the item on it. */
-	public boolean canUse(Recipe<?> recipe) {
-		return cutsStone || recipe.getType() != RecipeType.STONECUTTING;
+	/** Whether the blade can do a recipe the saw found for {@code item}, the item on it. */
+	public boolean canUse(Recipe<?> recipe, ItemStack item) {
+		return cutsStone || recipe.getType() != RecipeType.STONECUTTING && !item.is(SAWN_AS_STONE);
 	}
 
 	/** "Gold blade: cuts wood, too soft for stone", for item tooltips and goggles. */

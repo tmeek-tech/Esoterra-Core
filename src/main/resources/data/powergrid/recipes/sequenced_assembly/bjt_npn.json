@@ -18,7 +18,7 @@
       "chance": 3.0
     },
     {
-      "item": "esoterra_core:n_type_wafer",
+      "item": "esoterra_core:n_type_die",
       "chance": 3.0
     }
   ],
@@ -30,7 +30,7 @@
           "item": "powergrid:incomplete_bjt_npn"
         },
         {
-          "item": "esoterra_core:n_type_wafer"
+          "item": "esoterra_core:n_type_die"
         }
       ],
       "results": [
@@ -46,7 +46,7 @@
           "item": "powergrid:incomplete_bjt_npn"
         },
         {
-          "item": "esoterra_core:p_type_wafer"
+          "item": "esoterra_core:p_type_die"
         }
       ],
       "results": [
@@ -62,7 +62,7 @@
           "item": "powergrid:incomplete_bjt_npn"
         },
         {
-          "item": "esoterra_core:n_type_wafer"
+          "item": "esoterra_core:n_type_die"
         }
       ],
       "results": [

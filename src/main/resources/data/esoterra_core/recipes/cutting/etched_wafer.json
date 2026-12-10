@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:etched_wafer"
+    }
+  ],
+  "processingTime": 200,
+  "results": [
+    {
+      "item": "esoterra_core:etched_die",
+      "count": 4
+    }
+  ]
+}

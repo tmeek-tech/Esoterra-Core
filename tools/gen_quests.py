@@ -679,6 +679,13 @@ c.q('etched', 6, 2, 'Etched Wafers', 'Circuits drawn in light', [
 	"Each loop draws another layer of circuit, its lines so fine they split light into a rainbow, as a CD does. "
 	"Power Grid's chips and static induction transistors are cut from it.",
 ], [item('esoterra_core:etched_wafer')], deps=['wafers', 'hydrofluoric', 'photoresist'], **MILESTONE)
+# 0.119.0 (Taran, 2026-12-10: "make components crafted with dies cut from wafers instead of using the whole wafer")
+c.q('dies', 6, 3, 'Dies', 'Cut along the streets', [
+	"A saw cuts a polished or etched wafer into square dies along the bare streets between them, as real dicing saws "
+	"do with a diamond blade thinner than a hair. The curved bits round the rim are too small to use.",
+	"Diodes, transistors and chips are built on dies, but a solar cell takes whole wafers: in a real panel, each cell "
+	"is one wafer.",
+], [item('esoterra_core:p_type_die'), item('esoterra_core:n_type_die')], deps=['wafers'])
 
 # ---------------------------------------------------------------- 6. Electrolysis
 # 0.98.0: the Electrolyser and what it pulls out of the sea, from the Electricity and Titanium chapters

@@ -11403,3 +11403,59 @@ electrons); this was built on Claude's pick on each while they wait (memory: boh
 - **For later elements**: the "Map every element to a source" thread's periodic-table chapter reads `tools/elements.py`
   (`grid` lays out the table, `WHAT` the tags); Taran chose that any pure form counts for an element's quest (11:36 UTC),
   which is these tags.
+
+## 159. Parts built on dies sawn from the wafers (0.119.0)
+
+Taran (2026-12-10, 12:05 UTC): "Can you make components crafted with dies cut from wafers instead of using the whole
+wafer?" Seven cards went up from about 12:12 UTC (which dies, dies a wafer, what dices, solar panels, the edge, the
+blade, the etched die's look; memory: silicon-dies-cards); this was built on Claude's pick on each while they wait.
+Built on dev e68f0562 (0.118.0).
+
+- **Dicing** (cards 2, 3 and 5): a saw cuts a polished P-type or N-type wafer, or an etched wafer, into the four whole
+  dies inside its rim, as many as the etched wafer's picture shows (`gen_silicon.DIES_PER_WAFER`, `dice()`; Create's
+  `cutting` recipes `cutting/p_type_wafer`, `cutting/n_type_wafer` and `cutting/etched_wafer`, 200 ticks at Create's
+  speed, divided by the blade's). The part-dies round the rim are lost, as real fabs throw their edge dies away. New
+  items in `registry/ModSilicon`: **P-Type Die**, **N-Type Die** and **Etched Die**, all three in the item tag
+  `esoterra_core:dies`.
+- **The parts** (cards 1 and 4; `gen_powergrid`, `gen_assets`' integrated circuit): a **diode** is a P die and an N
+  die with solder and a copper plate; an **NPN transistor** gets N, P and N dies deployed onto its can, a **PNP** P, N
+  and P, a failed can giving back an outer die now and then where it gave a wafer; the **integrated circuit** and the
+  **static induction transistor** take an etched die. The **solar panel** keeps its P-type and N-type wafers, a whole
+  wafer each, as a real cell is.
+- **Blades** (card 6, any blade but gold): silicon is as hard as stone, and a gold blade, too soft for stone, sawed it
+  until now. The item tag `esoterra_core:sawn_as_stone` holds both boules and the three wafers a saw cuts, and
+  `SawBlades.canUse(recipe, item)` keeps a gold blade from any recipe for an item in it, as from stonecutting:
+  `SawBlockEntityMixin` passes the item on the blade, and it skates off uncut, throwing sparks. The gold blade's tooltip
+  and goggle line say silicon too.
+- **Looks** (card 7; `tools/art_silicon.py`, hand-drawn): a die is its wafer cut square and seen face on, ten pixels
+  across (`DIE_AT`, `DIE`), the saw's cut edge a pixel thick along its bottom and right (`DIE_EDGE`), outlined as the
+  wafers are. P and N dies are their wafer's mirror in the same diagonal bands, tinted by type more strongly than the
+  wafers (`DIE_TINT`), since a square has no flats to tell them by. The etched die is the etched wafer's rainbow
+  (eight frames, blended, `ETCHED_FRAMETIME`) inside a margin of bare silver silicon, two bond pads on each side
+  (`DIE_PADS`); the rainbow alone and pads all round are kept in `art_silicon.OPTIONS['etched_die']` for the card.
+- **Text and teaching**: tooltips on the three dies; the wafers' tooltips now say a saw dices them into four dies for
+  diodes and transistors, and that whole they are a solar cell's back and face; the etched wafer's that a saw cuts out
+  its four whole dies. P and N dies are silicon on their own (`tools/elements.py`), so their tooltips draw silicon's
+  Bohr model; an etched wafer or die is not. The quest book's Electricity chapter has a **Dies** quest after Silicon
+  Wafers (P and N dies; a real dicing saw's diamond blade is thinner than a hair).
+
+**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.119.0.jar`, 11,319,777 bytes, SHA-256
+`f91d4d73…29b2bed6`, its `mods.toml` 0.119.0, holding the dies' models and textures, the dicing recipes and both tags.
+GameTests 801 of 801 plain, 809 of 809 with `-Pcompanions` and 801 of 801 with `-Pquests`. `SiliconTests`: each wafer's
+cutting gives four of its own die and nothing else, and `aSawDicesWafersButAGoldBladeIsTooSoft` runs three saws at 64
+RPM: an iron blade dices a P wafer and a diamond one an etched wafer into four dies each, an N wafer skates off a gold
+blade whole with no die, and a gold blade refuses the boule's slicing that an iron one takes. `PowerGridRecipeTests`:
+the diode, the transistors, the integrated circuit and the static induction transistor take dies and no wafers, the
+solar panel's sequence its wafers and no die. `ElementTests`: P and N dies are silicon, etched wafers and dies are no
+element. The generators write the same bytes run again (`gen_assets.py`; `gen_quests.py`, 15 chapters and 177 quests).
+In a dev client on a dev server (no shaders): iron saws dicing a P wafer and an etched wafer into four dies each and a
+gold one letting an N wafer through whole with sparks; the six silicon items in frames; JEI's sawing page, the P die's
+uses (the diode), the NPN transistor's sequence, and the P die's tooltip drawing silicon's Bohr model. One review round,
+two small findings fixed: JEI shows the gold blade on Create's sawing tab, where it does cut logs, so the boules'
+tooltips now say a gold blade won't cut them; and `ElementTests` checks the N die as well as the P. Pictures in
+`builds/screenshots/0.119.0`, with the three etched die looks moving.
+
+**Known gaps** (not to fix unless asked): the seven cards are unanswered, so every choice above is Claude's pick and
+can change. A saw on a moving contraption, Esoterra: Depths loaded with it, and the jar on a real Forge server were not
+tried. Worlds from before 0.119.0 keep any diodes and transistors already made; wafers held for them now want dicing
+first (no old-world work, Taran 2026-11-28).

@@ -26,6 +26,7 @@ import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModSilicon;
+import com.mcremix.sawing.SawBlades;
 import com.mcremix.silicon.CrystalPullerBlock;
 import com.mcremix.silicon.CrystalPullerBlockEntity;
 import com.mcremix.silicon.CrystalPullerBlockEntity.Status;
@@ -69,7 +70,8 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * Blazing heat and, under argon, draws a P-type or N-type crystal up out of the melt as its shaft turns, melting it back
  * past 16 RPM; the crystal is sawn into wafers lapped, etched and polished on one line, and etched wafers go through
  * three loops of photoresist, photomask, developer and hydrofluoric acid. The dopants and the acid's fluorite come out
- * of the rock salt and the lead and zinc veins, and the acid eats glass.
+ * of the rock salt and the lead and zinc veins, and the acid eats glass. Since 0.119.0 (Taran: "make components crafted
+ * with dies cut from wafers instead of using the whole wafer") a saw dices a polished or etched wafer into four dies.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -285,6 +287,14 @@ public class SiliconTests {
 						.anyMatch(i -> i.test(AllItems.SAND_PAPER.asStack())),
 				"the " + kind + "-type line should lap with alumina, etch in caustic soda and polish with sandpaper");
 		}
+		// dies: the four whole ones inside each wafer's rim
+		for (String[] cut : new String[][] { { "p_type_wafer", "p_type_die" }, { "n_type_wafer", "n_type_die" },
+			{ "etched_wafer", "etched_die" } }) {
+			ProcessingRecipe<?> dicing = (ProcessingRecipe<?>) ours(h, "cutting/" + cut[0]);
+			ItemStack dies = dicing.getResultItem(h.getLevel().registryAccess());
+			h.assertTrue(dies.getCount() == 4 && dies.getItem() == item(cut[1]) && dicing.getRollableResults().size() == 1,
+				"a saw should dice the " + cut[0] + " into 4 " + cut[1] + "s and nothing else, gives " + dies);
+		}
 		ours(h, "firing/oxidized_wafer");
 		SequencedAssemblyRecipe etching = (SequencedAssemblyRecipe) ours(h, "sequenced_assembly/etched_wafer");
 		h.assertTrue(etching.getLoops() == 3, "etching should take three loops, takes " + etching.getLoops());
@@ -304,6 +314,56 @@ public class SiliconTests {
 			&& h.getLevel().getRecipeManager().byKey(McRemix.asResource("cutting/silicon_wafer")).isEmpty(),
 			"the cast ingot and its wafers should be gone");
 		h.succeed();
+	}
+
+	static Item item(String id) {
+		return net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(McRemix.asResource(id));
+	}
+
+	/**
+	 * A saw dices a polished or etched wafer into the four whole dies inside its rim (0.119.0), and a gold blade, too soft
+	 * for stone, is too soft for silicon: a wafer skates across it and comes off whole, as a boule does.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 300)
+	public static void aSawDicesWafersButAGoldBladeIsTooSoft(GameTestHelper h) {
+		BlockPos polished = p(3, 2, 3), etched = p(12, 2, 3), golden = p(3, 2, 12);
+		SawTests.upwardSaw(h, polished, SawBlades.IRON, 64);
+		SawTests.upwardSaw(h, etched, SawBlades.DIAMOND, 64);
+		SawTests.upwardSaw(h, golden, SawBlades.GOLD, 64);
+		boolean[] skated = { false };
+		h.onEachTick(() -> {
+			if (SawTests.skating(h, golden))
+				skated[0] = true;
+		});
+		Recipe<?> slicing = ours(h, "cutting/p_type_boule");
+		h.assertTrue(!SawBlades.GOLD.canUse(slicing, ModSilicon.P_TYPE_BOULE.asStack())
+			&& SawBlades.IRON.canUse(slicing, ModSilicon.P_TYPE_BOULE.asStack()),
+			"a gold blade should leave a boule uncut, an iron one slice it");
+		h.startSequence()
+			.thenExecuteAfter(5, () -> {
+				h.assertTrue(SawTests.feed(h, polished, ModSilicon.P_TYPE_WAFER.asStack()).isEmpty(),
+					"the iron saw should take the P-type wafer");
+				h.assertTrue(SawTests.feed(h, etched, ModSilicon.ETCHED_WAFER.asStack()).isEmpty(),
+					"the diamond saw should take the etched wafer");
+				h.assertTrue(SawTests.feed(h, golden, ModSilicon.N_TYPE_WAFER.asStack()).isEmpty(),
+					"the golden saw should take the N-type wafer");
+			})
+			.thenWaitUntil(() -> {
+				h.assertTrue(SawTests.itemsAround(h, polished, ModSilicon.P_TYPE_DIE.get()) == 4,
+					"the P-type wafer should come off as 4 dies");
+				h.assertTrue(SawTests.itemsAround(h, etched, ModSilicon.ETCHED_DIE.get()) == 4,
+					"the etched wafer should come off as 4 dies");
+				h.assertTrue(SawTests.sawAt(h, golden).inventory.isEmpty(), "the N-type wafer should leave the golden saw");
+			})
+			.thenExecute(() -> {
+				h.assertTrue(skated[0], "the wafer should skate across the golden blade");
+				h.assertTrue(SawTests.itemsAround(h, golden, ModSilicon.N_TYPE_WAFER.get()) == 1
+					&& SawTests.itemsAround(h, golden, ModSilicon.N_TYPE_DIE.get()) == 0,
+					"the N-type wafer should come off the golden saw whole");
+				h.assertTrue(SawTests.itemsAround(h, polished, ModSilicon.P_TYPE_WAFER.get()) == 0,
+					"nothing should be left of the P-type wafer");
+			})
+			.thenSucceed();
 	}
 
 	/**

@@ -136,6 +136,8 @@ public class ElementTests {
 		items.put(Items.OXIDIZED_COPPER, "Cu");
 		items.put(Items.WAXED_WEATHERED_COPPER, "Cu");
 		items.put(ModSilicon.N_TYPE_WAFER.get(), "Si");
+		items.put(ModSilicon.P_TYPE_DIE.get(), "Si");
+		items.put(ModSilicon.N_TYPE_DIE.get(), "Si");
 		items.put(ModSilicon.P_TYPE_BOULE.get(), "Si");
 		items.put(ModSilicon.RED_PHOSPHORUS.get(), "P");
 		items.put(ModFluids.chemical(Chemical.MOLTEN_SODIUM).bucket().get(), "Na");
@@ -179,6 +181,7 @@ public class ElementTests {
 		for (Item item : List.of(ModItems.STEEL_INGOT.get(), ModItems.PIG_IRON.get(), ModItems.SALT.get(),
 			ModItems.SLAG.get(), item("create", "brass_ingot"), item(McRemix.ID, "bronze_ingot"), Items.RAW_IRON,
 			Items.QUARTZ, Items.LAVA_BUCKET, Items.WATER_BUCKET, Items.MILK_BUCKET, Items.COAL, Items.NETHERITE_INGOT,
+			ModSilicon.ETCHED_WAFER.get(), ModSilicon.ETCHED_DIE.get(),
 			ModFluids.molten(MoltenMetal.STEEL).bucket().get(), ModFluids.molten(MoltenMetal.BRASS).bucket().get()))
 			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is no element on its own");
 		for (Chemical chemical : List.of(Chemical.AIR, Chemical.LIQUID_AIR, Chemical.HYDROGEN_CHLORIDE, Chemical.AMMONIA,

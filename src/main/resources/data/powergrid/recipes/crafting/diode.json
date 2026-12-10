@@ -3,10 +3,10 @@
   "category": "misc",
   "key": {
     "P": {
-      "item": "esoterra_core:p_type_wafer"
+      "item": "esoterra_core:p_type_die"
     },
     "N": {
-      "item": "esoterra_core:n_type_wafer"
+      "item": "esoterra_core:n_type_die"
     },
     "S": {
       "tag": "forge:wires/solder"

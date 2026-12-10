@@ -31,7 +31,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Every saw keeps the blade fitted to it, iron until another is fitted, and cuts at that blade's speed. A gold blade does
- * not do stonecutting: of the recipes Create's saw finds for the item on it, the blade keeps those it can use, and when
+ * not do stonecutting, nor cut silicon ({@link SawBlades#SAWN_AS_STONE}): of the recipes Create's saw finds for the
+ * item on it, the blade keeps those it can use, and when
  * that leaves none the item skates across the blade uncut for half a second at any speed, squealing and throwing sparks,
  * then moves on. The blade is saved and synced with the rest of the saw ({@code BlockBreakingKineticBlockEntityMixin}).
  */
@@ -91,8 +92,9 @@ public abstract class SawBlockEntityMixin implements FittedBlade {
 		if (blades == null || blades.cutsStone || recipes.isEmpty())
 			return;
 		List<Recipe<?>> usable = new ArrayList<>();
+		ItemStack item = inventory.getStackInSlot(0);
 		for (Recipe<?> recipe : recipes)
-			if (blades.canUse(recipe))
+			if (blades.canUse(recipe, item))
 				usable.add(recipe);
 		if (usable.size() == recipes.size())
 			return;
