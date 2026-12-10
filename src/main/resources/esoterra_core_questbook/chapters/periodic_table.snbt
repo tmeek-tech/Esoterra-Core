@@ -2408,7 +2408,7 @@
 		{
 			dependencies: [ ]
 			description: [
-				"Freed from its ore in a furnace, zinc boils away as vapour unless something catches it, which kept it a mystery in Europe until the 1700s. India had been distilling it since the 800s."
+				"Freed from its ore in a furnace, zinc boils away as vapour unless something catches it, which kept it a mystery in Europe until the 1700s. India had been distilling it since the 1100s."
 			]
 			icon: {
 				Count: 1b
@@ -2440,7 +2440,7 @@
 		{
 			dependencies: [ ]
 			description: [
-				"Melted out of cassiterite. Tin turned copper into bronze, and gave a whole age of history its name."
+				"Melted out of cassiterite. Tin turned copper into bronze, the metal a whole age of history is named for."
 			]
 			icon: {
 				Count: 1b

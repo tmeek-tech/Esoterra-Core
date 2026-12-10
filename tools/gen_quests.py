@@ -1405,10 +1405,10 @@ ELEMENT_QUESTS = {
 	]),
 	'zinc': ('create:zinc_ingot', [
 		"Freed from its ore in a furnace, zinc boils away as vapour unless something catches it, which kept it a "
-		"mystery in Europe until the 1700s. India had been distilling it since the 800s.",
+		"mystery in Europe until the 1700s. India had been distilling it since the 1100s.",
 	]),
 	'tin': ('esoterra_core:tin_ingot', [
-		"Melted out of cassiterite. Tin turned copper into bronze, and gave a whole age of history its name.",
+		"Melted out of cassiterite. Tin turned copper into bronze, the metal a whole age of history is named for.",
 	]),
 	'platinum': ('esoterra_core:platinum_nugget', [
 		"Washing red sand turns up crude platinum. Spanish miners found it in Colombian gold and called it platina, "

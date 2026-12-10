@@ -19,7 +19,7 @@ Taran's answers to the cards.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Build | Pass | `./gradlew build`: `esoterra-core-1.20.1-0.120.0.jar`, 11,425,195 bytes, SHA-256 `3350fcc6…073932fc`; its `mods.toml` says 0.120.0 and it holds the 118 element advancements, 119 square textures, the seven ampoules' models, textures and recipes, the Periodic Table chapter and the inventory mixin's mapping in its refmap |
+| Build | Pass | `./gradlew build`: `esoterra-core-1.20.1-0.120.0.jar`, 11,425,199 bytes, SHA-256 `81d52847…431a1e8f`; its `mods.toml` says 0.120.0 and it holds the 118 element advancements, 119 square textures, the seven ampoules' models, textures and recipes, the Periodic Table chapter and the inventory mixin's mapping in its refmap |
 | GameTests | Pass | 804 of 804 plain, 812 of 812 with `-Pcompanions` and 804 of 804 with `-Pquests` (three new tests, a new chapter of 22 quests) |
 | `ElementTests` | Pass | Each ampoule is its element and has one sealing recipe, a glass bottle and a millibucket of its own gas, which the Pressurizer finds, while a pane with iron wire and hydrogen finds nothing; every element's advancement exists, hidden, its criterion matching its element (copper ingots and waxed oxidized copper are copper, an iron ingot isn't, a flask of liquid nitrogen is nitrogen, a bucket of molten sodium is sodium, salt is neither sodium nor chlorine); a player given salt earns nothing and given a copper ingot earns copper's advancement |
 | `QuestBookTests` | Pass | Every picture a chapter or quest shows is in the mod, no icon names a picture where FTB Quests wants an item, every advancement a quest waits on is loaded and every quest a picture opens is in the book |

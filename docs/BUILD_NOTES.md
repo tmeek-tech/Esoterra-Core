@@ -11503,8 +11503,8 @@ while they wait. Built on dev cad7b8af (0.119.0).
   yellow-green; items only, not placed. A glass bottle and not a pane, since the gas-filled tubes are sealed from
   panes and a pane recipe would have taken their glass. The Pressurizer's text says so.
 
-**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.120.0.jar`, 11,425,195 bytes, SHA-256
-`3350fcc6…073932fc`, its `mods.toml` 0.120.0, holding the 118 advancements, 119 square textures, the ampoules' models,
+**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.120.0.jar`, 11,425,199 bytes, SHA-256
+`81d52847…431a1e8f`, its `mods.toml` 0.120.0, holding the 118 advancements, 119 square textures, the ampoules' models,
 textures and recipes, the chapter, and the mixin's mapping in its refmap. GameTests 804 of 804 plain, 812 of 812 with
 `-Pcompanions` and 804 of 804 with `-Pquests`. `ElementTests`: each ampoule is its element and has one sealing recipe, a
 glass bottle and a millibucket of its own gas, which a Pressurizer's vessel finds while a pane with iron wire and
@@ -11520,7 +11520,9 @@ unticked, a faint square's hover text and its click, the neon quest's task and t
 the neon ampoule's tooltip with its atom and summary. That check found five display bugs, fixed before release: the
 squares showed as FTB's missing item (a picture is not an item), faint squares showed no hover text, then showed their
 colour codes raw (a picture's hover text is not read for &-codes, so it carries the game's own), the chapter's icon read
-as a beaker of blue, and the hover glow was round. Pictures in `builds/screenshots/0.120.0`.
+as a beaker of blue, and the hover glow was round. Each square's real-world note was checked again; two were put
+right (zinc distilled in India since the 1100s, not the 800s; the Bronze Age named for bronze, not tin).
+Pictures in `builds/screenshots/0.120.0`.
 
 **Known gaps** (not to fix unless asked): cards 13 to 16 are unanswered, so the squares, the faint squares, the tints
 and item-only ampoules are Claude's picks and can change. Only the player's own inventory counts, not a chest or a
