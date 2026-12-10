@@ -6,6 +6,8 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 import com.mcremix.config.RemixConfig;
+import com.mcremix.earths.SacrificialAnodeBlockEntity;
+import com.mcremix.earths.SacrificialAnodes;
 import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.fluids.Patina;
 import com.mcremix.machines.MachineBody;
@@ -33,7 +35,8 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  * stage of its own, the second to last or the last, so a build weathers into a mix. Iron only rusts while wet, or under rustier iron that rust runs down
  * from ({@link #rustierAbove}), though Immersive Weathering's iron rusts anywhere with {@code ironRustsWhenDry} on.
  * Steel rusts where this mod's iron does, but never past its first stage ({@link #lastStage}). Nothing weathers on
- * the moon, where there is no air (0.46.1).
+ * the moon, where there is no air (0.46.1). Since 0.122.0 a sacrificial anode bolted to iron or steel takes the rust of
+ * the iron and steel joined to it instead ({@link SacrificialAnodes}).
  * Every random tick passes through {@link #randomTick} (see
  * {@code BlockStateBaseMixin}); with {@code fastWeathering} off each block keeps its own mod's rules, which for this
  * mod's parts are {@link #mayWeather} and {@link #rust}, and for Create's copper pipes, pumps and tanks, which have
@@ -65,6 +68,9 @@ public class Weathering {
 		// with no air on the moon nothing tarnishes or rusts, in either mode, whoever's block it is (Taran, 0.46.1)
 		if (Moon.isAirless(level))
 			return true;
+		// a sacrificial anode covering iron about to rust takes the rust in its place, in either mode (0.122.0)
+		if (shielded(state, level, pos, stage, random))
+			return true;
 		if (!RemixConfig.get(RemixConfig.FAST_WEATHERING)) {
 			if (!Patina.has(state))
 				return false;
@@ -88,6 +94,36 @@ public class Weathering {
 			return true;
 		if (random.nextFloat() < chancePerRandomTick())
 			next(state).ifPresent(next -> level.setBlockAndUpdate(pos, next));
+		return true;
+	}
+
+	/**
+	 * Whether a sacrificial anode keeps this iron or steel from rusting now (0.122.0, {@link SacrificialAnodes}): iron
+	 * that could rust a step here, wet or under rustier iron and short of its last stage, covered by an anode. The anode
+	 * takes the step in its place as often as the iron would have taken it, and is eaten a little each time; dry iron
+	 * that would not have rusted costs it nothing.
+	 */
+	private static boolean shielded(BlockState state, ServerLevel level, BlockPos pos, Enum<?> stage,
+		RandomSource random) {
+		Block block = state.getBlock();
+		if (!isIron(block, stage) || stage.ordinal() >= lastStage(block).ordinal())
+			return false;
+		boolean fast = RemixConfig.get(RemixConfig.FAST_WEATHERING);
+		if (fast && stage.ordinal() >= finalStage(level, pos))
+			return false;
+		// the lower half weathers a door for both
+		boolean tall = state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF);
+		if (tall && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER)
+			return false;
+		BlockPos top = tall ? pos.above() : pos;
+		if (onlyWhenWet(block, stage) && !isWet(state, level, pos)
+			&& !(tall && isWet(level.getBlockState(top), level, top)) && !rustierAbove(level, top, stage))
+			return false;
+		SacrificialAnodeBlockEntity anode = SacrificialAnodes.covering(level, pos, random);
+		if (anode == null)
+			return false;
+		if (random.nextFloat() < (fast ? chancePerRandomTick() : CHANCE_PER_TICK))
+			anode.absorb(random);
 		return true;
 	}
 

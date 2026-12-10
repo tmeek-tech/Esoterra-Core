@@ -174,6 +174,16 @@ LOOKS = {
     # are a thick white smoke (mercury itself is drawn as a molten metal, gen_molten)
     'mercury_vapour': {'kind': 'gas', 'body': 0xDCE0E6, 'alpha': (90, 130)},
     'arsenic_fumes': {'kind': 'gas', 'body': 0xF2F0EA, 'alpha': (175, 215)},
+    # ----- the light metals (0.122.0): bittern a clear, faintly yellow brine, as it stands in salt pans; the molten
+    # chlorides glow as molten salt does, each a little hotter in colour than the last as their melting points climb
+    # (magnesium's 714 C to barium's 962 C); potassium vapour a thin lilac haze, the colour its flame burns (potassium
+    # itself is drawn as a molten metal, gen_molten)
+    'bittern': {'kind': 'clear', 'body': 0xE6DEB4, 'alpha': 170, 'light': 0xFFFFFF},
+    'molten_magnesium_chloride': {'kind': 'melt', 'body': 0xEC8A3A, 'light': 0xFFF0C0, 'deep': 0xC85A1A},
+    'molten_calcium_chloride': {'kind': 'melt', 'body': 0xF0963C, 'light': 0xFFF0C0, 'deep': 0xD4621A},
+    'molten_strontium_chloride': {'kind': 'melt', 'body': 0xF4AA48, 'light': 0xFFF0C0, 'deep': 0xDE721E},
+    'molten_barium_chloride': {'kind': 'melt', 'body': 0xF8BC56, 'light': 0xFFF4CC, 'deep': 0xE68424},
+    'potassium_vapour': {'kind': 'gas', 'body': 0xD6C2EA, 'alpha': (80, 120)},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

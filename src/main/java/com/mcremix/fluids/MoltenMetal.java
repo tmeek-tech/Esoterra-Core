@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModEarths;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMetals;
@@ -24,10 +25,10 @@ import net.minecraftforge.fluids.FluidStack;
 
 /**
  * The metals the crucible melts, each a fluid at its real melting heat: tin, lead, solder and bismuth Warm; zinc,
- * aluminium and antimony Hot; copper, gold, silver, brass, bronze and pig iron Searing; iron, steel and netherite
- * Blazing. Amounts go by the measure most mods
- * with molten metal use: 90 mB an ingot, 10 a nugget, 810 a block. Spilled, a metal runs like slow lava and sets into
- * rough metal that mines back into ingots and nuggets. New metals go at the end.
+ * aluminium, antimony, magnesium, calcium, strontium and barium Hot; copper, gold, silver, brass, bronze and pig iron
+ * Searing; iron, steel and netherite Blazing. Amounts go by the measure most mods with molten metal use: 90 mB an
+ * ingot, 10 a nugget, 810 a block. Spilled, a metal runs like slow lava and sets into rough metal that mines back into
+ * ingots and nuggets. New metals go at the end.
  */
 public enum MoltenMetal {
 	IRON("iron", HeatLevel.BLAZING, 1850, 0xFFFFCF73, 15, MapColor.METAL,
@@ -88,7 +89,25 @@ public enum MoltenMetal {
 	 */
 	BISMUTH("bismuth", HeatLevel.WARM, 600, 0xFFB3A4B0, 3, MapColor.COLOR_PINK,
 		() -> ModOldMetals.BISMUTH_INGOT.get(), () -> ModOldMetals.BISMUTH_NUGGET.get(),
-		() -> ModOldMetals.BISMUTH_BLOCK.get().asItem());
+		() -> ModOldMetals.BISMUTH_BLOCK.get().asItem()),
+	// the earths (0.122.0, the element goal's second stage): each split out of its molten chloride by an Electrolyser,
+	// Hot, as Humphry Davy first freed them by current in 1808
+	/** Magnesium melts at 650 °C, Hot like aluminium: a bright silver melt under a grey skin, which burns if it can. */
+	MAGNESIUM("magnesium", HeatLevel.HOT, 950, 0xFFCACDD1, 9, MapColor.METAL,
+		() -> ModEarths.MAGNESIUM_INGOT.get(), () -> ModEarths.MAGNESIUM_NUGGET.get(),
+		() -> ModEarths.MAGNESIUM_BLOCK.get().asItem()),
+	/** Calcium melts at 842 °C, still Hot: a pale silver melt with a chalky white skin of its oxide. */
+	CALCIUM("calcium", HeatLevel.HOT, 1140, 0xFFCAC8C2, 10, MapColor.QUARTZ,
+		() -> ModEarths.CALCIUM_INGOT.get(), () -> ModEarths.CALCIUM_NUGGET.get(),
+		() -> ModEarths.CALCIUM_BLOCK.get().asItem()),
+	/** Strontium melts at 777 °C, Hot: a silver melt that skins over pale yellow. */
+	STRONTIUM("strontium", HeatLevel.HOT, 1070, 0xFFCCC8B9, 10, MapColor.SAND,
+		() -> ModEarths.STRONTIUM_INGOT.get(), () -> ModEarths.STRONTIUM_NUGGET.get(),
+		() -> ModEarths.STRONTIUM_BLOCK.get().asItem()),
+	/** Barium melts at 727 °C, Hot: a silver melt with a faint gold cast, skinning over a dull grey. */
+	BARIUM("barium", HeatLevel.HOT, 1020, 0xFFBEBAAE, 9, MapColor.COLOR_LIGHT_GRAY,
+		() -> ModEarths.BARIUM_INGOT.get(), () -> ModEarths.BARIUM_NUGGET.get(),
+		() -> ModEarths.BARIUM_BLOCK.get().asItem());
 
 	public static final int INGOT = 90;
 	public static final int NUGGET = 10;

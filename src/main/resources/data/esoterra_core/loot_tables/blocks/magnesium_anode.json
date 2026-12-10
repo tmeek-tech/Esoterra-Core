@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "esoterra_core:magnesium_anode",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "esoterra_core:magnesium_anode",
+              "properties": [
+                "wear"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "esoterra_core:blocks/magnesium_anode"
+}

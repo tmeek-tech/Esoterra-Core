@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "esoterra_core:calcium_chloride"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_calcium_chloride",
+    "amount": 100
+  }
+}

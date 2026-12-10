@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:barium_ingot"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:barium_nugget",
+    "count": 9
+  }
+}

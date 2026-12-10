@@ -96,6 +96,9 @@ public class ModFluids {
 					: chemical == Chemical.MOLTEN_SULFUR ? new MoltenSulfurBlock(source, p)
 					: chemical == Chemical.VINEGAR ? new VinegarBlock(source, p)
 					: chemical == Chemical.MOLTEN_SODIUM ? new SodiumBlock(source, p)
+					// potassium (0.122.0) goes off harder, in a lilac flame
+					: chemical == Chemical.MOLTEN_POTASSIUM
+						? new SodiumBlock(source, p, SodiumBlock.POTASSIUM_BANG, true)
 					: chemical == Chemical.CRUDE_OIL ? new CrudeOilBlock(source, p)
 					// liquid air, nitrogen and oxygen boil away, into air, nitrogen and oxygen, freezing what they touch
 					: chemical.cryogenic() ? new CryogenicLiquidBlock(source, () -> boilsInto(chemical).stack(1000),

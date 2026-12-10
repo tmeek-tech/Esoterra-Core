@@ -23,7 +23,8 @@ import net.minecraftforge.fluids.FluidStack;
  * and hot compressed nitrogen, and the same condenser chills them into compressed air and nitrogen for the expansion
  * valve, but only with coolant in its jacket ({@link #coolantOnly}): water leaves them too warm to liquefy.
  * <p>
- * Since 0.121.0 the mercury vapour roasting cinnabar gives off cools in the same condenser into liquid mercury.
+ * Since 0.121.0 the mercury vapour roasting cinnabar gives off cools in the same condenser into liquid mercury, and
+ * since 0.122.0 the potassium vapour a Steel Furnace boils out of sylvite into molten potassium.
  */
 public final class WarmCuts {
 	/** The hottest a fluid can be and still be Cold on the mod's scale ({@link FluidHeat#fromKelvin}, 350 K). */
@@ -49,6 +50,9 @@ public final class WarmCuts {
 		// roasting cinnabar's mercury vapour (0.121.0), which water cools back into mercury, as a retort's condenser
 		// does; a column never draws it, so it has no warm form, only the plain one it cools into
 		PLAIN.put(Chemical.MERCURY_VAPOUR, Chemical.MERCURY);
+		// the potassium a Steel Furnace boils out of sylvite with molten sodium (0.122.0), which the same condenser
+		// turns into molten potassium, as the vapour from the real process is condensed
+		PLAIN.put(Chemical.POTASSIUM_VAPOUR, Chemical.MOLTEN_POTASSIUM);
 	}
 
 	private static void squeezed(Chemical plain, Chemical warm) {

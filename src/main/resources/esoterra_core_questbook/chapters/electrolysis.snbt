@@ -146,6 +146,202 @@
 			x: 3.5d
 			y: -1.75d
 		}
+		{
+			dependencies: [
+				"77B57C3871021E41"
+			]
+			description: [
+				"Salt water boiled down leaves a little bittern beside its salt: the bitter liquor the salt crystallised out of. Pipe it out of the basin to keep it. With nowhere to go, it just runs off."
+				""
+				"It's mostly magnesium chloride, and tofu makers in Japan still set their tofu with it."
+			]
+			id: "4DD04FA3EFBD2E30"
+			rewards: [ ]
+			subtitle: "What the salt leaves behind"
+			tasks: [
+				{
+					id: "13767C856E764BCB"
+					item: "esoterra_core:bittern_bucket"
+					type: "item"
+				}
+			]
+			title: "Bittern"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"4DD04FA3EFBD2E30"
+				"4EA5CCF85AF6EEFD"
+				"235B86F05A44489C"
+				"2F5032893F65C980"
+			]
+			description: [
+				"Stir bittern with slaked lime and magnesium hydroxide settles out. Hydrochloric acid turns that into magnesium chloride, which melts in a crucible over &6Hot&r heat and splits like molten salt: molten magnesium at one electrode, chlorine at the other."
+				""
+				"From 1941 a plant on the Texas coast made magnesium for wartime aircraft this way, from seawater and lime burnt from oyster shells."
+			]
+			id: "489A50F5A5C7F483"
+			rewards: [ ]
+			subtitle: "Out of the sea"
+			tasks: [
+				{
+					id: "5F91BD546F6EBBA9"
+					item: "esoterra_core:magnesium_ingot"
+					type: "item"
+				}
+			]
+			title: "Magnesium"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"489A50F5A5C7F483"
+			]
+			description: [
+				"A magnesium or zinc anode fixed to iron or steel corrodes in its place: wet iron and steel joined to it through metal stop rusting while the anode lasts. Magnesium reaches 16 blocks but wears away twice as fast; zinc reaches 8."
+				""
+				"Hot water tanks have a magnesium rod inside for the same reason."
+				""
+				"&7Goggles show how far one reaches and how worn it is.&r"
+			]
+			id: "5EAFBC933F035878"
+			optional: true
+			rewards: [ ]
+			subtitle: "Something to rust instead"
+			tasks: [
+				{
+					id: "5C6CBA4323F65F0E"
+					item: "esoterra_core:magnesium_anode"
+					type: "item"
+				}
+			]
+			title: "Sacrificial Anodes"
+			x: 5.25d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"4EA5CCF85AF6EEFD"
+				"235B86F05A44489C"
+			]
+			description: [
+				"Hydrochloric acid fizzes limestone, calcite or chalk into calcium chloride and carbon dioxide. The chloride melts &6Hot&r and splits like molten salt."
+				""
+				"It's the salt spread on roads too cold for ordinary salt to melt the ice."
+			]
+			id: "29E9B28C439CF5B5"
+			rewards: [ ]
+			subtitle: "Out of limestone"
+			tasks: [
+				{
+					id: "2A3854D6F5238365"
+					item: "esoterra_core:calcium_ingot"
+					type: "item"
+				}
+			]
+			title: "Calcium"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4EA5CCF85AF6EEFD"
+				"235B86F05A44489C"
+				"5CF0F2FE999D2187"
+			]
+			description: [
+				"Lead and zinc veins hold barite, a stone heavy for its size. Fired &cSearing&r, the fire's carbon takes its oxygen and leaves barium sulfide. Hydrochloric acid turns that into barium chloride, giving off hydrogen sulfide, and the chloride melts &6Hot&r and splits like molten salt."
+				""
+				"Barite is barium sulfate, the chalky drink given before an X-ray of the gut: it shows up white, and it's too insoluble for any of its poisonous barium to get in."
+			]
+			id: "5BDA0566C0331515"
+			rewards: [ ]
+			subtitle: "The heavy one"
+			tasks: [
+				{
+					id: "429933C742D58E43"
+					item: "esoterra_core:barium_ingot"
+					type: "item"
+				}
+			]
+			title: "Barium"
+			x: 5.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"5BDA0566C0331515"
+			]
+			description: [
+				"The same veins hold celestine, more rarely. It goes the way barite does: fired &cSearing&r to a sulfide, turned to a chloride by hydrochloric acid, melted &6Hot&r and split."
+				""
+				"Strontium is what burns crimson in fireworks and road flares."
+			]
+			id: "5B7D0E9B9B2EF07E"
+			rewards: [ ]
+			subtitle: "Fireworks red"
+			tasks: [
+				{
+					id: "43946316736A2257"
+					item: "esoterra_core:strontium_ingot"
+					type: "item"
+				}
+			]
+			title: "Strontium"
+			x: 7.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"489A50F5A5C7F483"
+				"067C4836D8B19052"
+			]
+			description: [
+				"Boron oxide stirred with magnesium over &cSearing&r heat gives its oxygen up, leaving crude boron. Hydrochloric acid washes the magnesium back out as magnesium chloride, to be split again, and leaves a brown powder: boron."
+				""
+				"Boron was first freed this way in 1808, with potassium where the magnesium is."
+			]
+			id: "48F2B23CA76151A2"
+			rewards: [ ]
+			subtitle: "Its oxygen taken by magnesium"
+			tasks: [
+				{
+					id: "7BDF3FF1B3E5CA79"
+					item: "esoterra_core:boron"
+					type: "item"
+				}
+			]
+			title: "Pure Boron"
+			x: 7.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"489A50F5A5C7F483"
+				"1B81ED06F8F94D10"
+				"5AF40633E36AE46C"
+			]
+			description: [
+				"Emerald fused with soda ash over &bBlazing&r heat makes beryl frit. Water leaches beryllium hydroxide out of it, and hydrofluoric acid turns that into beryllium fluoride. Stir that into molten magnesium and beryllium comes out as pebbles, leaving magnesium fluoride, which hot sulfuric acid turns back into hydrofluoric acid."
+				""
+				"Beryllium is still freed from its fluoride by magnesium, and it still comes out as pebbles."
+			]
+			id: "234DAE85673DE7A0"
+			rewards: [ ]
+			subtitle: "Out of emerald"
+			tasks: [
+				{
+					id: "142A9433DC720719"
+					item: "esoterra_core:beryllium_pebbles"
+					type: "item"
+				}
+			]
+			title: "Beryllium"
+			x: 7.0d
+			y: 3.5d
+		}
 	]
 	subtitle: [
 		"Pulling the sea apart with current"

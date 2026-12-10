@@ -192,6 +192,22 @@ LOOKS = {
                 'film': [0xD8B456, 0xC46AB4, 0x6C7AD6, 0x5CBCA6]},
     'mercury': {'kind': 'mirror', 'ramp': [0x7C8088, 0x9CA0A8, 0xBEC2C8, 0xDDE0E4, 0xFAFBFC], 'tone': 0.48,
                 'contrast': 2.0},
+    # the light metals (0.122.0): magnesium, calcium, strontium and barium are bright mirrors with reflections as strong
+    # as mercury's, under thin drifts of white oxide, and no glow (they melt from 650 C to 842 C, too cool to glow in
+    # daylight: with aluminium's dull red in their troughs, pools of them read as tan-flecked stone in a dev client);
+    # magnesium the whitest, calcium a warm grey, strontium and barium with the pale straw cast their cut metal has.
+    # Potassium (a chemical: gen_assets' CHEMICALS) melts below boiling water, a mirror like sodium's but tarnishing a
+    # faint violet grey
+    'magnesium': {'kind': 'mirror', 'ramp': [0x8A8E94, 0xA4A9AF, 0xBEC2C7, 0xD8DBDF, 0xF0F2F4], 'tone': 0.56,
+                  'dross': (0xF2F0EA, 0.4, 0.06), 'contrast': 2.0},
+    'calcium': {'kind': 'mirror', 'ramp': [0x8C8A86, 0xA6A49E, 0xC2C0BA, 0xDCDAD4, 0xF2F0EC], 'tone': 0.55,
+                'dross': (0xEEEDE6, 0.4, 0.06), 'contrast': 2.0},
+    'strontium': {'kind': 'mirror', 'ramp': [0x8E8A7C, 0xA8A496, 0xC4C0B0, 0xDEDACA, 0xF4F0E2], 'tone': 0.55,
+                  'dross': (0xEAE6D8, 0.4, 0.06), 'contrast': 2.0},
+    'barium': {'kind': 'mirror', 'ramp': [0x807C72, 0x9A968C, 0xB6B2A6, 0xD2CEC2, 0xECE8DE], 'tone': 0.53,
+               'dross': (0xD8D4C8, 0.4, 0.05), 'contrast': 2.0},
+    'potassium': {'kind': 'mirror', 'ramp': [0x888C98, 0xA4A8B4, 0xC0C4CE, 0xDADCE4, 0xF2F3F8], 'tone': 0.55,
+                  'dross': (0xC8C0D8, 0.8, 0.1)},
 }
 
 

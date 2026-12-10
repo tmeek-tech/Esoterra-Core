@@ -11,6 +11,10 @@
   "results": [
     {
       "item": "esoterra_core:salt"
+    },
+    {
+      "fluid": "esoterra_core:bittern",
+      "amount": 25
     }
   ]
 }

@@ -3,6 +3,10 @@
   "values": [
     "esoterra_core:silver_ingot",
     "esoterra_core:antimony_ingot",
-    "esoterra_core:bismuth_ingot"
+    "esoterra_core:bismuth_ingot",
+    "esoterra_core:magnesium_ingot",
+    "esoterra_core:calcium_ingot",
+    "esoterra_core:strontium_ingot",
+    "esoterra_core:barium_ingot"
   ]
 }

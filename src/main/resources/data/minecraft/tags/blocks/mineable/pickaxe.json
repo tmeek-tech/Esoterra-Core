@@ -365,6 +365,10 @@
     "esoterra_core:rough_silver",
     "esoterra_core:rough_antimony",
     "esoterra_core:rough_bismuth",
+    "esoterra_core:rough_magnesium",
+    "esoterra_core:rough_calcium",
+    "esoterra_core:rough_strontium",
+    "esoterra_core:rough_barium",
     "esoterra_core:pvc_pipe",
     "esoterra_core:pvc_pipe_corner",
     "esoterra_core:andesite_encased_shaft",
@@ -709,6 +713,12 @@
     "esoterra_core:antimony_block",
     "esoterra_core:bismuth_block",
     "esoterra_core:cupel",
-    "esoterra_core:bismuth_crystal"
+    "esoterra_core:bismuth_crystal",
+    "esoterra_core:magnesium_block",
+    "esoterra_core:calcium_block",
+    "esoterra_core:strontium_block",
+    "esoterra_core:barium_block",
+    "esoterra_core:magnesium_anode",
+    "esoterra_core:zinc_anode"
   ]
 }

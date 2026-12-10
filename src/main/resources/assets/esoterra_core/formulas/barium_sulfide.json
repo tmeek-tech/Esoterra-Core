@@ -1,0 +1,27 @@
+{
+  "formula": "BaS",
+  "items": [
+    "esoterra_core:barium_sulfide"
+  ],
+  "atoms": [
+    {
+      "l": "Ba",
+      "x": 0,
+      "y": 0,
+      "q": "2+"
+    },
+    {
+      "l": "S",
+      "x": 1.8,
+      "y": 0,
+      "q": "2-"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      0
+    ]
+  ]
+}

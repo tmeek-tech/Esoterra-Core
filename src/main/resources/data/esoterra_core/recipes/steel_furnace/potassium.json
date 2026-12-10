@@ -1,0 +1,25 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "searing",
+  "processingTime": 100,
+  "catalyst_lasts": 50,
+  "ingredients": [
+    {
+      "item": "esoterra_core:sylvite"
+    },
+    {
+      "fluid": "esoterra_core:molten_sodium",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:potassium_vapour",
+      "amount": 50
+    },
+    {
+      "fluid": "esoterra_core:molten_salt",
+      "amount": 100
+    }
+  ]
+}

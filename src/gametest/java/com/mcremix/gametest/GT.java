@@ -12,8 +12,10 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 import javax.annotation.Nullable;
 
@@ -216,9 +218,18 @@ public final class GT {
 			h.getBlockEntity(rel).saveWithFullMetadata()));
 	}
 
+	/**
+	 * The player each test breaks blocks with (0.122.0). A player made keeps its advancements' listeners registered on the
+	 * server for the rest of the run, so tests mining a block a thousand times, each with a new player, ran the server
+	 * out of memory.
+	 */
+	private static final Map<GameTestHelper, TestPlayer> BREAKERS = new WeakHashMap<>();
+
 	/** Breaks a block the way a survival player holding {@code tool} does, and returns (and removes) what it dropped. */
 	public static List<ItemStack> breakWith(GameTestHelper h, BlockPos rel, ItemStack tool) {
-		TestPlayer player = player(h, rel);
+		TestPlayer player = BREAKERS.computeIfAbsent(h, k -> new TestPlayer(h.getLevel()));
+		Vec3 standAt = h.absoluteVec(Vec3.atBottomCenterOf(rel));
+		player.moveTo(standAt.x, standAt.y, standAt.z, 0, 0);
 		player.setItemInHand(InteractionHand.MAIN_HAND, tool);
 		AABB box = new AABB(h.absolutePos(rel)).inflate(1.5);
 		Set<ItemEntity> before = new HashSet<>(h.getLevel().getEntitiesOfClass(ItemEntity.class, box));

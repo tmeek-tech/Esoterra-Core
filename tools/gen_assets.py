@@ -1005,6 +1005,7 @@ def gen_textures():
     import art_silicon  # noqa: F401  (the silicon wafers' items and the Crystal Puller, 0.116.0)
     import art_elements  # noqa: F401  (the gas ampoules and the Periodic Table chapter's squares, 0.120.0)
     import art_old_metals  # noqa: F401  (the Cupel, the old metals' blocks and the bismuth crystal, 0.121.0)
+    import art_earths  # noqa: F401  (the light metals' blocks and the sacrificial anodes, 0.122.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -3787,7 +3788,9 @@ MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zin
           ('pig_iron', 'searing'),
           # the old metals (0.121.0, gen_old_metals): silver, won from lead in a cupel; antimony, freed from stibnite
           # by iron; bismuth, native in the tin lodes
-          ('silver', 'searing'), ('antimony', 'hot'), ('bismuth', 'warm')]
+          ('silver', 'searing'), ('antimony', 'hot'), ('bismuth', 'warm'),
+          # the light metals (0.122.0, gen_earths): split out of their molten chlorides by the Electrolyser
+          ('magnesium', 'hot'), ('calcium', 'hot'), ('strontium', 'hot'), ('barium', 'hot')]
 # Create's blocks that hold or carry fluid: copper, so rated Hot
 CREATE_FLUID_BLOCKS = ['create:fluid_pipe', 'create:encased_fluid_pipe', 'create:glass_fluid_pipe',
                        'create:mechanical_pump', 'create:smart_fluid_pipe', 'create:fluid_valve', 'create:fluid_tank',
@@ -4605,6 +4608,10 @@ CHEMICALS = (
     # the old metals (0.121.0, gen_old_metals): mercury, a metal drawn as the molten metals are, and what roasting
     # cinnabar and arsenopyrite gives off
     'mercury', 'mercury_vapour', 'arsenic_fumes',
+    # the light metals (0.122.0, gen_earths): what boiling salt water leaves, the chlorides melted for the
+    # Electrolyser, and potassium, a metal drawn as the molten metals are, and its vapour
+    'bittern', 'molten_magnesium_chloride', 'molten_calcium_chloride', 'molten_strontium_chloride',
+    'molten_barium_chloride', 'potassium_vapour', 'molten_potassium',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -4612,9 +4619,9 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'compressed_air', 'nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'oxygen', 'argon', 'ammonia',
          'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon', 'hot_compressed_oxygen',
          'compressed_oxygen', 'blast_furnace_gas', 'hot_blast', 'hot_compressed_hydrogen', 'compressed_hydrogen',
-         'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes'}
+         'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes', 'potassium_vapour'}
 # the chemicals that are metals, drawn as the molten metals are (gen_molten's LOOKS), by their look
-METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury'}
+METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury', 'molten_potassium': 'potassium'}
 
 
 def gen_chemicals():
@@ -5076,17 +5083,25 @@ METAL_FORMS = {
     'silver': {'nugget': True, 'sheet': False, 'raw': False},
     'antimony': {'nugget': True, 'sheet': False, 'raw': False},
     'bismuth': {'nugget': True, 'sheet': False, 'raw': False},
+    # the light metals (0.122.0, gen_earths): won from their chlorides by a current, never mined
+    'magnesium': {'nugget': True, 'sheet': False, 'raw': False},
+    'calcium': {'nugget': True, 'sheet': False, 'raw': False},
+    'strontium': {'nugget': True, 'sheet': False, 'raw': False},
+    'barium': {'nugget': True, 'sheet': False, 'raw': False},
 }
 # patterns pressed into sand for a mold: anything ingot-shaped, brick included, or block-shaped
 INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:copper_ingot', 'create:zinc_ingot',
                   'create:brass_ingot', 'esoterra_core:steel_ingot', 'minecraft:netherite_ingot', 'minecraft:brick',
                   'esoterra_core:aluminium_ingot', 'esoterra_core:tin_ingot', 'esoterra_core:lead_ingot', 'esoterra_core:bronze_ingot',
                   'esoterra_core:solder_bar', 'esoterra_core:pig_iron', 'esoterra_core:silver_ingot',
-                  'esoterra_core:antimony_ingot', 'esoterra_core:bismuth_ingot']
+                  'esoterra_core:antimony_ingot', 'esoterra_core:bismuth_ingot', 'esoterra_core:magnesium_ingot',
+                  'esoterra_core:calcium_ingot', 'esoterra_core:strontium_ingot', 'esoterra_core:barium_ingot']
 BLOCK_PATTERNS = ['minecraft:iron_block', 'minecraft:gold_block', 'minecraft:copper_block', 'create:zinc_block',
                   'create:brass_block', 'esoterra_core:steel_block', 'minecraft:netherite_block', 'minecraft:bricks',
                   'esoterra_core:aluminium_block', 'esoterra_core:tin_block', 'esoterra_core:lead_block', 'esoterra_core:bronze_block',
-                  'esoterra_core:silver_block', 'esoterra_core:antimony_block', 'esoterra_core:bismuth_block']
+                  'esoterra_core:silver_block', 'esoterra_core:antimony_block', 'esoterra_core:bismuth_block',
+                  'esoterra_core:magnesium_block', 'esoterra_core:calcium_block', 'esoterra_core:strontium_block',
+                  'esoterra_core:barium_block']
 
 
 # Immersive Weathering's stages of iron, each with an item tag of what it smelted back into an ingot until 0.92.0
@@ -7794,10 +7809,13 @@ def gen_titanium_chain():
     write_json(asset('models', 'item', 'rutile_briquette.json'),
                {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'esoterra_core:item/rutile_briquette'}})
 
-    # salt water boiled down in a heated basin nothing works leaves its salt
+    # salt water boiled down in a heated basin nothing works leaves its salt, and the bitter liquor the salt crystallised
+    # out of, rich in magnesium (0.122.0); a basin whose bittern has nowhere to go goes on boiling salt and lets it run
+    # off (BoilingRecipe.dry)
     recipe('boiling/salt', {
         'type': 'esoterra_core:boiling', 'heatRequirement': 'heated', 'processingTime': 200,
-        'ingredients': [{'fluid': 'esoterra_core:salt_water', 'amount': 500}], 'results': [item('esoterra_core:salt')]})
+        'ingredients': [{'fluid': 'esoterra_core:salt_water', 'amount': 500}],
+        'results': [item('esoterra_core:salt'), {'fluid': 'esoterra_core:bittern', 'amount': 25}]})
     # the crucible melts salt, Hot
     recipe('melting/salt', {'type': 'esoterra_core:melting', 'ingredient': item('esoterra_core:salt'),
                             'result': {'fluid': 'esoterra_core:molten_salt', 'amount': 100}})
@@ -8910,6 +8928,53 @@ def gen_formulas():
     right = f.branch(bridge, 'As', 30)
     f.branch(left, 'O', 150, order=2)
     f.branch(right, 'O', 30, order=2)
+
+    # the light metals (0.122.0, gen_earths): sylvite is potassium chloride, as rock salt is sodium's
+    f = formula('sylvite', 'KCl', mr('sylvite'))
+    f.bond(f.atom('K', 0, 0, charge='+'), f.atom('Cl', 1.6, 0, charge='-'), 0)
+
+    # bittern is mostly magnesium chloride in water, once the salt has crystallised out of it
+    f = formula('bittern', 'MgCl2 in H2O', fluids=mr('bittern'))
+    f.atom('Mg', 0, 0, charge='2+')
+    f.atom('Cl', 2.3, 0, charge='-', count='2')
+    f.sign('+', 3.6, 0)
+    water_molecule(f, 5.1, -0.3)
+
+    # barite and celestine: barium and strontium sulfate, the sulfate drawn as sulfuric acid is, its two hydrogens gone
+    for name, metal in (('barite', 'Ba'), ('celestine', 'Sr')):
+        f = formula(name, metal + 'SO4', mr(name))
+        f.atom(metal, 0, 0, charge='2+')
+        s = f.atom('S', 3.3, 0)
+        f.branch(s, 'O', 90, order=2)
+        f.branch(s, 'O', 270, order=2)
+        f.branch(s, 'O', 0, charge='-')
+        f.branch(s, 'O', 180, charge='-')
+
+    # barite and celestine fired with the fire's carbon: the sulfides
+    for metal, symbol in (('barium', 'Ba'), ('strontium', 'Sr')):
+        f = formula(metal + '_sulfide', symbol + 'S', mr(metal + '_sulfide'))
+        f.bond(f.atom(symbol, 0, 0, charge='2+'), f.atom('S', 1.8, 0, charge='2-'), 0)
+
+    # the chlorides, as crystals and melted for the Electrolyser: a metal ion between its two chloride ions
+    for metal, symbol in (('magnesium', 'Mg'), ('calcium', 'Ca'), ('strontium', 'Sr'), ('barium', 'Ba')):
+        f = formula(metal + '_chloride', symbol + 'Cl2', mr(metal + '_chloride'), mr('molten_' + metal + '_chloride'))
+        ion = f.atom(symbol, 0, 0, charge='2+')
+        for x in (-1.7, 1.8):
+            f.bond(ion, f.atom('Cl', x, 0, charge='-'), 0)
+
+    # magnesium hydroxide, settled out of bittern by slaked lime, and beryllium's, drawn as slaked lime is
+    for metal, symbol in (('magnesium', 'Mg'), ('beryllium', 'Be')):
+        f = formula(metal + '_hydroxide', symbol + '(OH)2', mr(metal + '_hydroxide'))
+        f.atom(symbol, 0, 0, charge='2+')
+        f.atom('HO', -1.8, 0, charge='-', end=True)
+        f.atom('OH', 1.8, 0, charge='-')
+
+    # the fluorides: beryllium's, which molten magnesium robs of its fluorine, and magnesium's, left over
+    for metal, symbol in (('beryllium', 'Be'), ('magnesium', 'Mg')):
+        f = formula(metal + '_fluoride', symbol + 'F2', mr(metal + '_fluoride'))
+        ion = f.atom(symbol, 0, 0, charge='2+')
+        for x in (-1.6, 1.7):
+            f.bond(ion, f.atom('F', x, 0, charge='-'), 0)
 
     # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
     # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
@@ -10119,6 +10184,12 @@ if __name__ == '__main__':
     # whose tags take their items
     import gen_old_metals
     gen_old_metals.run(sys.modules[__name__])
+    # the light metals (0.122.0), the element goal's second stage: potassium in the Steel Furnace, magnesium, calcium,
+    # strontium and barium split from their molten chlorides, boron and beryllium freed by magnesium, and the
+    # sacrificial anodes; after gen_ores, whose rock salt and lead-zinc veins hold sylvite, barite and celestine, and
+    # before gen_elements, whose tags take their items
+    import gen_earths
+    gen_earths.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

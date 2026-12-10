@@ -8,6 +8,14 @@
     "esoterra_core:molten_aluminium",
     "esoterra_core:flowing_molten_aluminium",
     "esoterra_core:molten_antimony",
-    "esoterra_core:flowing_molten_antimony"
+    "esoterra_core:flowing_molten_antimony",
+    "esoterra_core:molten_magnesium",
+    "esoterra_core:flowing_molten_magnesium",
+    "esoterra_core:molten_calcium",
+    "esoterra_core:flowing_molten_calcium",
+    "esoterra_core:molten_strontium",
+    "esoterra_core:flowing_molten_strontium",
+    "esoterra_core:molten_barium",
+    "esoterra_core:flowing_molten_barium"
   ]
 }

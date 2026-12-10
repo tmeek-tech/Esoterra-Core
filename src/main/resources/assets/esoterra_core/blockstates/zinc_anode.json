@@ -1,0 +1,428 @@
+{
+  "variants": {
+    "face=floor,facing=north,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0"
+    },
+    "face=floor,facing=north,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk"
+    },
+    "face=floor,facing=north,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1"
+    },
+    "face=floor,facing=north,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk"
+    },
+    "face=floor,facing=north,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2"
+    },
+    "face=floor,facing=north,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk"
+    },
+    "face=floor,facing=north,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3"
+    },
+    "face=floor,facing=north,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk"
+    },
+    "face=floor,facing=east,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0",
+      "y": 90
+    },
+    "face=floor,facing=east,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk",
+      "y": 90
+    },
+    "face=floor,facing=east,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1",
+      "y": 90
+    },
+    "face=floor,facing=east,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk",
+      "y": 90
+    },
+    "face=floor,facing=east,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2",
+      "y": 90
+    },
+    "face=floor,facing=east,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk",
+      "y": 90
+    },
+    "face=floor,facing=east,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3",
+      "y": 90
+    },
+    "face=floor,facing=east,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk",
+      "y": 90
+    },
+    "face=floor,facing=south,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0",
+      "y": 180
+    },
+    "face=floor,facing=south,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk",
+      "y": 180
+    },
+    "face=floor,facing=south,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1",
+      "y": 180
+    },
+    "face=floor,facing=south,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk",
+      "y": 180
+    },
+    "face=floor,facing=south,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2",
+      "y": 180
+    },
+    "face=floor,facing=south,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk",
+      "y": 180
+    },
+    "face=floor,facing=south,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3",
+      "y": 180
+    },
+    "face=floor,facing=south,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk",
+      "y": 180
+    },
+    "face=floor,facing=west,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0",
+      "y": 270
+    },
+    "face=floor,facing=west,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk",
+      "y": 270
+    },
+    "face=floor,facing=west,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1",
+      "y": 270
+    },
+    "face=floor,facing=west,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk",
+      "y": 270
+    },
+    "face=floor,facing=west,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2",
+      "y": 270
+    },
+    "face=floor,facing=west,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk",
+      "y": 270
+    },
+    "face=floor,facing=west,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3",
+      "y": 270
+    },
+    "face=floor,facing=west,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk",
+      "y": 270
+    },
+    "face=wall,facing=north,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0",
+      "x": 90
+    },
+    "face=wall,facing=north,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk",
+      "x": 90
+    },
+    "face=wall,facing=north,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1",
+      "x": 90
+    },
+    "face=wall,facing=north,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk",
+      "x": 90
+    },
+    "face=wall,facing=north,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2",
+      "x": 90
+    },
+    "face=wall,facing=north,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk",
+      "x": 90
+    },
+    "face=wall,facing=north,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3",
+      "x": 90
+    },
+    "face=wall,facing=north,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk",
+      "x": 90
+    },
+    "face=wall,facing=east,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=east,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=south,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0",
+      "x": 180
+    },
+    "face=ceiling,facing=south,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk",
+      "x": 180
+    },
+    "face=ceiling,facing=south,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1",
+      "x": 180
+    },
+    "face=ceiling,facing=south,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk",
+      "x": 180
+    },
+    "face=ceiling,facing=south,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2",
+      "x": 180
+    },
+    "face=ceiling,facing=south,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk",
+      "x": 180
+    },
+    "face=ceiling,facing=south,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3",
+      "x": 180
+    },
+    "face=ceiling,facing=south,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk",
+      "x": 180
+    },
+    "face=ceiling,facing=west,sunk=false,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,sunk=true,wear=0": {
+      "model": "esoterra_core:block/zinc_anode_0_sunk",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,sunk=false,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,sunk=true,wear=1": {
+      "model": "esoterra_core:block/zinc_anode_1_sunk",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,sunk=false,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,sunk=true,wear=2": {
+      "model": "esoterra_core:block/zinc_anode_2_sunk",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,sunk=false,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,sunk=true,wear=3": {
+      "model": "esoterra_core:block/zinc_anode_3_sunk",
+      "x": 180,
+      "y": 90
+    }
+  }
+}

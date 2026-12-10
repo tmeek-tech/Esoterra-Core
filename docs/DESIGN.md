@@ -350,6 +350,16 @@ The goal's first stage: five elements known since antiquity or the Middle Ages, 
 - **Freed by iron, grown slowly.** Stibnite, also from gold quartz, melts Hot with three iron nuggets into antimony, the iron taking its sulfur. Native bismuth, from tin lodes, melts Warm, and 360 mB of it set slowly in a basin with no heat grows a placeable stepped crystal under a rainbow film of oxide.
 - **Forms.** Silver, antimony and bismuth come as ingots, nuggets and blocks; arsenic as crystals; mercury as a liquid. The quests that teach them sit in the chapters they fit, the Hearth and the Steel Column.
 
+### The light metals (0.122.0)
+
+The goal's second stage: seven metals out of what chemists called earths and alkalis, which no fire parts from their oxygen, so most come by the Electrolyser, as sodium does. Built on Claude's picks of cards 24 to 30 while they wait.
+
+- **Split from their chlorides.** Salt water boiled down leaves bittern beside its salt, which runs off when there's no room for it. Slaked lime brings magnesium hydroxide out of bittern; hydrochloric acid makes chlorides of that, of limestone, and of the sulfides that barite and celestine (new, out of lead and zinc veins) leave fired Searing. Each chloride melts Hot in a crucible and an Electrolyser splits it into its molten metal and chlorine.
+- **Boiled out by sodium.** Sylvite, red salt from the rock salt beds, lies in a Steel Furnace at Searing while molten sodium runs over it; the potassium boils off as vapour, which a Steel Condenser turns into molten potassium. In water it goes off harder than sodium, in a lilac flame, breaking nothing.
+- **Freed by magnesium.** Boron oxide burnt with magnesium leaves crude boron, washed to a brown powder with hydrochloric acid. Emerald fused with soda ash at Blazing makes a frit; water, hydrofluoric acid and molten magnesium take it on to beryllium pebbles.
+- **Sacrificial anodes.** A bar of magnesium or zinc bolted to iron or steel rusts in its place: the iron and steel joined to it stay bright out to 16 blocks along for magnesium and 8 for zinc, and the anode is eaten away as it works, magnesium twice as fast.
+- **Forms.** Magnesium, calcium, strontium and barium come as ingots, nuggets and blocks, each under its own tarnish; potassium as a liquid, boron as a powder, beryllium as pebbles. The quests sit in the Electrolysis and Steel Column chapters.
+
 ### New colours (0.29.0, eight more in 0.58.0)
 
 Taran, 2026-11-14: more colours to play with give another good reason to climb the tech tree. The coal tar dyes add four colours and a pale shade of each (Taran), with names of their own as vanilla calls pale red pink (Taran); the full design is `design/new-colours.md` in the project folder. Taran, 2026-11-30 (0.58.0): eight more ("Can you add 8 more colors?"), from Claude's pick on a card, and mauve and rose replaced by plum and orchid ("Can you build your pick and also replace mauve and rose with plum and orchid?").

@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:ingots/magnesium"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_magnesium",
+    "amount": 90
+  }
+}

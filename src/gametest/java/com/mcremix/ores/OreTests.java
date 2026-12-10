@@ -21,6 +21,7 @@ import com.mcremix.ores.Formation.Spec;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModDyes;
 import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModEarths;
 import com.mcremix.registry.ModOldMetals;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModOven;
@@ -132,12 +133,14 @@ public class OreTests {
 	/**
 	 * What a vein now and then gives beside its ore: fluorite with galena and sphalerite and borax with rock salt (0.116.0,
 	 * SiliconTests), arsenopyrite and stibnite with gold quartz and native bismuth with cassiterite (0.121.0,
-	 * OldMetalsTests).
+	 * OldMetalsTests), and barite and celestine with galena and sphalerite and sylvite with rock salt (0.122.0,
+	 * EarthsTests).
 	 */
 	public static boolean gangue(ItemStack drop) {
 		return drop.is(ModSilicon.FLUORITE.get()) || drop.is(ModSilicon.BORAX.get())
 			|| drop.is(ModOldMetals.ARSENOPYRITE.get()) || drop.is(ModOldMetals.STIBNITE.get())
-			|| drop.is(ModOldMetals.NATIVE_BISMUTH.get());
+			|| drop.is(ModOldMetals.NATIVE_BISMUTH.get()) || drop.is(ModEarths.SYLVITE.get())
+			|| drop.is(ModEarths.BARITE.get()) || drop.is(ModEarths.CELESTINE.get());
 	}
 
 	/**

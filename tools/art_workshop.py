@@ -193,6 +193,12 @@ ROUGH_METAL = {
     'silver': ('#D4D2CC', '#929088', '#F6F5F0'),
     'antimony': ('#A8AEBA', '#6C7280', '#D2D8E2'),
     'bismuth': ('#C4B4B8', '#84747A', '#E6DADE'),
+    # the light metals (0.122.0): magnesium a flat grey, duller than aluminium; calcium a warm off-white; strontium a
+    # pale straw; barium darker, tarnishing grey as soon as air reaches it
+    'magnesium': ('#C2C4C4', '#86888A', '#E8EAEA'),
+    'calcium': ('#D2D0C8', '#94928A', '#F0EEE8'),
+    'strontium': ('#D0CCB8', '#928E7C', '#EEEADA'),
+    'barium': ('#A8A69C', '#6E6C64', '#CECCC2'),
 }
 
 

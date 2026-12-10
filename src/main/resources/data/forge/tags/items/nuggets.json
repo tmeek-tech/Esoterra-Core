@@ -4,6 +4,10 @@
     "esoterra_core:platinum_nugget",
     "esoterra_core:silver_nugget",
     "esoterra_core:antimony_nugget",
-    "esoterra_core:bismuth_nugget"
+    "esoterra_core:bismuth_nugget",
+    "esoterra_core:magnesium_nugget",
+    "esoterra_core:calcium_nugget",
+    "esoterra_core:strontium_nugget",
+    "esoterra_core:barium_nugget"
   ]
 }

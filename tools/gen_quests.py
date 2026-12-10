@@ -771,6 +771,55 @@ c.q('sodium', 2, -1, 'Molten Sodium', 'Split from molten salt', [
 	"chlorine.",
 	"Keep sodium away from water. It goes off with a bang and a burst of fire.",
 ], [item('esoterra_core:molten_sodium_bucket')], deps=['salt', 'electrolyser', 'hearth:crucible'])
+# (0.122.0) the light metals, the element goal's second stage (gen_earths): bittern from the salt, magnesium, calcium,
+# barium and strontium split from their molten chlorides as sodium is from salt, boron and beryllium freed by
+# magnesium, and the sacrificial anodes. Potassium is the Steel Column's, beside mercury
+c.q('bittern', 2, 1, 'Bittern', 'What the salt leaves behind', [
+	"Salt water boiled down leaves a little bittern beside its salt: the bitter liquor the salt crystallised out of. "
+	"Pipe it out of the basin to keep it. With nowhere to go, it just runs off.",
+	"It's mostly magnesium chloride, and tofu makers in Japan still set their tofu with it.",
+], [item('esoterra_core:bittern_bucket')], deps=['salt'])
+c.q('magnesium', 3, 1, 'Magnesium', 'Out of the sea', [
+	"Stir bittern with slaked lime and magnesium hydroxide settles out. Hydrochloric acid turns that into magnesium "
+	"chloride, which melts in a crucible over {Hot} heat and splits like molten salt: molten magnesium at one "
+	"electrode, chlorine at the other.",
+	"From 1941 a plant on the Texas coast made magnesium for wartime aircraft this way, from seawater and lime burnt "
+	"from oyster shells.",
+], [item('esoterra_core:magnesium_ingot')], deps=['bittern', 'sodium', 'acids:hydrochloric', 'glass_lab:caustic'])
+c.q('anode', 3, 2, 'Sacrificial Anodes', 'Something to rust instead', [
+	"A magnesium or zinc anode fixed to iron or steel corrodes in its place: wet iron and steel joined to it through "
+	"metal stop rusting while the anode lasts. Magnesium reaches 16 blocks but wears away twice as fast; zinc reaches 8.",
+	"Hot water tanks have a magnesium rod inside for the same reason.",
+	"@Goggles show how far one reaches and how worn it is.",
+], [item('esoterra_core:magnesium_anode')], deps=['magnesium'], optional=True)
+c.q('calcium', 3, 0, 'Calcium', 'Out of limestone', [
+	"Hydrochloric acid fizzes limestone, calcite or chalk into calcium chloride and carbon dioxide. The chloride melts "
+	"{Hot} and splits like molten salt.",
+	"It's the salt spread on roads too cold for ordinary salt to melt the ice.",
+], [item('esoterra_core:calcium_ingot')], deps=['sodium', 'acids:hydrochloric'])
+c.q('barium', 3, -1, 'Barium', 'The heavy one', [
+	"Lead and zinc veins hold barite, a stone heavy for its size. Fired {Searing}, the fire's carbon takes its oxygen "
+	"and leaves barium sulfide. Hydrochloric acid turns that into barium chloride, giving off hydrogen sulfide, and the "
+	"chloride melts {Hot} and splits like molten salt.",
+	"Barite is barium sulfate, the chalky drink given before an X-ray of the gut: it shows up white, and it's too "
+	"insoluble for any of its poisonous barium to get in.",
+], [item('esoterra_core:barium_ingot')], deps=['sodium', 'acids:hydrochloric', 'hearth:searing'])
+c.q('strontium', 4, -1, 'Strontium', 'Fireworks red', [
+	"The same veins hold celestine, more rarely. It goes the way barite does: fired {Searing} to a sulfide, turned to "
+	"a chloride by hydrochloric acid, melted {Hot} and split.",
+	"Strontium is what burns crimson in fireworks and road flares.",
+], [item('esoterra_core:strontium_ingot')], deps=['barium'])
+c.q('boron', 4, 1, 'Pure Boron', 'Its oxygen taken by magnesium', [
+	"Boron oxide stirred with magnesium over {Searing} heat gives its oxygen up, leaving crude boron. Hydrochloric "
+	"acid washes the magnesium back out as magnesium chloride, to be split again, and leaves a brown powder: boron.",
+	"Boron was first freed this way in 1808, with potassium where the magnesium is.",
+], [item('esoterra_core:boron')], deps=['magnesium', 'electricity:boron'])
+c.q('beryllium', 4, 2, 'Beryllium', 'Out of emerald', [
+	"Emerald fused with soda ash over {Blazing} heat makes beryl frit. Water leaches beryllium hydroxide out of it, "
+	"and hydrofluoric acid turns that into beryllium fluoride. Stir that into molten magnesium and beryllium comes out "
+	"as pebbles, leaving magnesium fluoride, which hot sulfuric acid turns back into hydrofluoric acid.",
+	"Beryllium is still freed from its fluoride by magnesium, and it still comes out as pebbles.",
+], [item('esoterra_core:beryllium_pebbles')], deps=['magnesium', 'electricity:hydrofluoric', 'steel_furnace:blazing'])
 
 # ---------------------------------------------------------------- 7. Aluminium
 c = Chapter('aluminium', 'Aluminium', 'From bauxite to the everyday late metal', 'esoterra_core:aluminium_ingot')
@@ -942,6 +991,14 @@ c.q('arsenic', 4, 2, 'Arsenic', 'Fumes that settle', [
 	"arsenic. Fired {Hot}, white arsenic leaves grey.",
 	"Fumes that escape poison anyone breathing them, and kill the plants under them.",
 ], [item('esoterra_core:arsenic')], deps=['hot_cuts'])
+# (0.122.0) potassium, boiled out of sylvite by molten sodium in a Steel Furnace and caught by a Steel Condenser
+c.q('potassium', 4, 0, 'Potassium', 'Boiled out by sodium', [
+	"Rock salt holds red sylvite now and then, and crushing it turns up more. Lay sylvite in a Steel Furnace at "
+	"{Searing} and pump in molten sodium: the sodium takes its chlorine as molten salt, and potassium boils off into "
+	"the Furnace's tank. Pipe that vapour through a Steel Condenser and it runs out as molten potassium, which is how "
+	"most potassium is still made.",
+	"Keep it out of water. It goes off harder than sodium, in a lilac flame.",
+], [item('esoterra_core:molten_potassium_bucket')], deps=['hot_cuts', 'steel_furnace:flow', 'electrolysis:sodium'])
 
 # ---------------------------------------------------------------- 10. Crude Oil
 # sulfur went to Acids in 0.98.0
@@ -1382,6 +1439,15 @@ ELEMENT_QUESTS = {
 		"Moon dust fired {Blazing} gives off helium-3, laid down on the Moon by the solar wind. Helium is named for the "
 		"Sun: its yellow line turned up in sunlight in 1868, 27 years before anyone found the gas on Earth.",
 	]),
+	# (0.122.0) the light metals, the goal's second stage (gen_earths)
+	'beryllium': ('esoterra_core:beryllium_pebbles', [
+		"Emerald is a kind of beryl, the stone beryllium is named for and won from. The James Webb Space Telescope's "
+		"18 mirror segments are beryllium under gold, as it barely changes shape in the deep cold of space.",
+	]),
+	'boron': ('esoterra_core:boron', [
+		"Magnesium takes boron oxide's oxygen and leaves a brown powder. The oxide is what lets borosilicate glass take "
+		"the jump from a cold fridge into a hot oven that cracks ordinary glass.",
+	]),
 	'carbon': ('minecraft:diamond', [
 		"Coal and coke are mostly carbon, but not pure. A diamond is: in 1796 one was burned and gave off the same gas "
 		"as charcoal, weight for weight. So is the graphite a carbon electrode is baked into.",
@@ -1401,6 +1467,10 @@ ELEMENT_QUESTS = {
 	'sodium': ('esoterra_core:molten_sodium_bucket', [
 		"The Electrolyser splits molten salt into chlorine and molten sodium, much as sodium was first freed in 1807: "
 		"by a current through molten caustic soda. Keep a bucket of it molten.",
+	]),
+	'magnesium': ('esoterra_core:magnesium_ingot', [
+		"Bittern, left when salt boils out of the sea, is rich in it. It burns a blinding white, which early "
+		"photographers set off in a flash to light their pictures.",
 	]),
 	'aluminium': ('esoterra_core:aluminium_ingot', [
 		"The commonest metal in the ground, and one of the last people learned to free: alumina from bauxite, split by "
@@ -1426,6 +1496,14 @@ ELEMENT_QUESTS = {
 		"The air column splits argon out of liquid air. It's the third gas of the air, after nitrogen and oxygen, with "
 		"more than twenty times as much of it as carbon dioxide.",
 	]),
+	'potassium': ('esoterra_core:molten_potassium_bucket', [
+		"Molten sodium boils it out of sylvite. It's named for potash, plant ashes soaked in pots, and in 1807 it was "
+		"the first metal ever freed by a current: beads like mercury, some bursting into flame as they formed.",
+	]),
+	'calcium': ('esoterra_core:calcium_ingot', [
+		"Limestone, chalk and bone are full of it, though the metal wasn't seen until 1808. It's named for calx, Latin "
+		"for lime, and it's the most common metal in your body.",
+	]),
 	'titanium': ('esoterra_core:titanium_ingot', [
 		"Melted down from sponge, deep in the titanium chain. It was named in 1795 for the Titans of Greek myth, by the "
 		"same chemist who had named uranium six years before.",
@@ -1446,6 +1524,10 @@ ELEMENT_QUESTS = {
 		"Roasted out of arsenopyrite as fumes that settle as white arsenic, fired grey. Grey arsenic won't melt unless "
 		"it's squeezed: heated, it turns straight to vapour.",
 	]),
+	'strontium': ('esoterra_core:strontium_ingot', [
+		"Fired out of celestine from the lead veins, as the first strontium ore came out of the lead mines at "
+		"Strontian, the Scottish village it's named for. Its salts are what burn red in fireworks.",
+	]),
 	'silver': ('esoterra_core:silver_ingot', [
 		"Galena's lead carries a little silver, and a cupel of bone ash soaks the lead away from it. Its symbol, Ag, is "
 		"the Latin argentum, which Argentina is named for.",
@@ -1456,6 +1538,10 @@ ELEMENT_QUESTS = {
 	'antimony': ('esoterra_core:antimony_ingot', [
 		"Melted out of stibnite by iron. Its symbol, Sb, is from stibium, Latin for the stibnite Egyptians ground into "
 		"black eye paint 5,000 years ago.",
+	]),
+	'barium': ('esoterra_core:barium_ingot', [
+		"Barite is named from the Greek for heavy. In 1603 a shoemaker in Bologna who dabbled in alchemy roasted some "
+		"with charcoal and got barium sulfide, a stone that glowed in the dark.",
 	]),
 	'platinum': ('esoterra_core:platinum_nugget', [
 		"Washing red sand turns up crude platinum. Spanish miners found it in Colombian gold and called it platina, "

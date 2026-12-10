@@ -61,6 +61,25 @@ half a minute into a placeable **Bismuth Crystal**. Arsenopyrite and stibnite co
 with Fortune III) and 15% crushed, native bismuth out of tin ore the same. Silver, antimony and bismuth come as ingots,
 nuggets and blocks.
 
+**The light metals.** Salt water boiled down in a heated basin leaves 25 mB of **bittern** beside each salt, which runs
+off when the basin has no room for it. Slaked lime stirred into bittern brings down magnesium hydroxide, and
+hydrochloric acid turns it into magnesium chloride; limestone, calcite or chalk in hydrochloric acid gives calcium
+chloride; **barite** and, half as often, **celestine**, out of galena and sphalerite as fluorite is, fire Searing into
+sulfides that hydrochloric acid turns into barium and strontium chloride, giving off hydrogen sulfide. Each chloride
+melts Hot in a crucible and an Electrolyser splits it as it does molten salt, into its molten metal and chlorine:
+**magnesium**, **calcium**, **strontium** and **barium**, as ingots, nuggets and blocks. **Sylvite**, red salt out of
+rock salt, lies in a Steel Furnace at Searing while molten sodium runs over it, and the potassium boils off into the
+Furnace's tank as vapour, which a Steel Condenser cools into **molten potassium**; in water it goes off harder than
+sodium, in a lilac flame, and breaks nothing. Boron oxide burnt with magnesium over Searing heat and washed in
+hydrochloric acid leaves **boron**, a brown powder; emerald fused with soda ash at Blazing, leached with water, turned
+to a fluoride by hydrofluoric acid and stirred into molten magnesium leaves **beryllium** pebbles.
+
+**Sacrificial anodes.** Three magnesium or zinc ingots over two iron nuggets make an anode, which bolts to any face of
+iron or steel, pipes and shafts included, and works underwater. The iron and steel joined to it, out to 16 blocks
+along for magnesium and 8 for zinc, stops rusting: where it would have rusted, the anode is eaten a little instead,
+over four looks, until it fizzes away. Magnesium wears twice as fast as zinc; dry iron costs neither anything.
+Goggles show how much it covers and how worn it is.
+
 **No ore from plain stone.** Create's crushing wheels and millstone get nothing out of tuff, diorite, andesite, granite
 or calcite, nor out of Create's ore stones (asurine, crimsite, ochrum and veridium) or the cut and polished blocks made
 from them: no nuggets, crushed ore, quartz, red sand or bone meal.
@@ -670,7 +689,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 209 quests in 16 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 225 quests in 16 chapters, each about one thing (the Hearth, Steel,
 Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
@@ -690,7 +709,7 @@ quartz, clay, calcite, dripstone and bone meal. Polymers show their repeat unit,
 A resource pack can change them or add more under `assets/<namespace>/formulas`.
 
 **Every element.** Holding any pure form of an element (anything in its tag `esoterra_core:elements/<name>`) earns
-its hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 26 elements can be
+its hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 33 elements can be
 reached so far; the rest are faint squares. Gases are held as glass ampoules a Pressurizer seals round a millibucket of
 hydrogen, helium-3, nitrogen, oxygen, neon, chlorine or argon.
 

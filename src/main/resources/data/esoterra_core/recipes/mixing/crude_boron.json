@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:boron_oxide"
+    },
+    {
+      "tag": "forge:ingots/magnesium"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:crude_boron"
+    }
+  ]
+}
