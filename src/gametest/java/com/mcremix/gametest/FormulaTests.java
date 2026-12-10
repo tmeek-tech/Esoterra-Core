@@ -14,6 +14,7 @@ import java.util.stream.Stream;
 
 import com.google.gson.JsonParser;
 import com.mcremix.McRemix;
+import com.mcremix.element.Elements;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.formula.Formulas;
 import com.mcremix.formula.StructuralFormula;
@@ -41,8 +42,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Structural formulas (Taran, 0.25.0): each drawing holds the atoms its written formula does, or a whole number of
  * times as many for a corner of a crystal, its charges come to nothing, and what each lists exists. Every compound the
  * card named shows one: this mod's chemicals and their buckets, its plastics and minerals, and Create's and
- * Minecraft's water, ice, sugar, quartz, limestone, calcite, clay and bone meal. A material of one element shows its
- * symbol alone (0.26.0).
+ * Minecraft's water, ice, sugar, quartz, limestone, calcite, clay and bone meal. A material of one element showed its
+ * symbol alone from 0.26.0; since 0.118.0 it shows its Bohr model instead, and no formula ({@link ElementTests}).
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -117,13 +118,23 @@ public class FormulaTests {
 	static final Set<Chemical> MIXTURES = EnumSet.of(Chemical.COAL_TAR, Chemical.PITCH, Chemical.CRUDE_OIL,
 		Chemical.HEAVY_OIL, Chemical.HOT_HEAVY_OIL, Chemical.FUEL_OIL, Chemical.BITUMEN);
 
+	/** The chemicals that are elements on their own, which show their Bohr models (0.118.0). */
+	static final Set<Chemical> ELEMENTS = EnumSet.of(Chemical.HYDROGEN, Chemical.HOT_COMPRESSED_HYDROGEN,
+		Chemical.COMPRESSED_HYDROGEN, Chemical.LIQUID_HYDROGEN, Chemical.HELIUM_3, Chemical.NITROGEN,
+		Chemical.HOT_COMPRESSED_NITROGEN, Chemical.COMPRESSED_NITROGEN, Chemical.LIQUID_NITROGEN, Chemical.OXYGEN,
+		Chemical.HOT_COMPRESSED_OXYGEN, Chemical.COMPRESSED_OXYGEN, Chemical.LIQUID_OXYGEN, Chemical.NEON,
+		Chemical.MOLTEN_SODIUM, Chemical.MOLTEN_SULFUR, Chemical.CHLORINE, Chemical.ARGON);
+
 	@GameTest(template = GT.PLATFORM)
 	public static void compoundsShowTheirFormulas(GameTestHelper h) {
 		Formulas.Index index = Formulas.Index.of(formulas().values());
+		Elements.Index elements = Elements.index();
 		for (Chemical chemical : Chemical.values()) {
-			// coal tar and pitch are mixtures of many things, and so are crude oil and its heavy cuts (0.33.0); molten
-			// sodium shows sodium's symbol alone (0.26.0)
-			boolean compound = !MIXTURES.contains(chemical);
+			// coal tar and pitch are mixtures of many things, and so are crude oil and its heavy cuts (0.33.0); an
+			// element on its own shows its Bohr model instead (0.118.0)
+			boolean element = ELEMENTS.contains(chemical), compound = !MIXTURES.contains(chemical) && !element;
+			h.assertTrue((elements.of(chemical.fluid()) != null) == element,
+				chemical.id + (element ? " is an element on its own" : " is no element on its own"));
 			h.assertTrue((index.of(chemical.fluid()) != null) == compound,
 				chemical.id + (compound ? " should show its formula" : " should show none"));
 			if (!chemical.gas)
@@ -145,25 +156,20 @@ public class FormulaTests {
 		h.assertTrue(index.of(Fluids.WATER) == index.of(new ItemStack(Items.ICE)), "ice should show water's formula");
 		for (Item item : List.of(Items.LAVA_BUCKET, Items.MILK_BUCKET, ModItems.SLAG.get()))
 			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is no compound, and should show no formula");
-		// a material of one element shows that element's symbol alone (Taran, 0.26.0)
-		Map<Item, String> elements = Map.of(Items.IRON_INGOT, "Fe", Items.GOLD_NUGGET, "Au", Items.DIAMOND, "C",
-			ForgeRegistries.ITEMS.getValue(McRemix.asResource("aluminium_sheet")), "Al",
-			ForgeRegistries.ITEMS.getValue(McRemix.asResource("titanium_ingot")), "Ti",
-			ForgeRegistries.ITEMS.getValue(new ResourceLocation("create", "zinc_nugget")), "Zn",
-			ModFluids.chemical(Chemical.MOLTEN_SODIUM).bucket().get(), "Na", ModSilicon.N_TYPE_WAFER.get(), "Si",
-			ModSilicon.RED_PHOSPHORUS.get(), "P");
-		elements.forEach((item, symbol) -> {
-			StructuralFormula formula = index.of(new ItemStack(item));
-			h.assertTrue(formula != null && formula.isElement() && formula.formula().equals(symbol),
-				item + " should show " + symbol + " alone, not " + (formula == null ? "nothing" : formula.formula()));
-		});
-		// tin and lead (0.45.0), and native copper (0.42.0), which went without until 0.46.1
-		Map.of("tin_ingot", "Sn", "tin_block", "Sn", "molten_tin_bucket", "Sn", "lead_sheet", "Pb", "lead_nugget", "Pb",
-			"molten_lead_bucket", "Pb", "native_copper", "Cu").forEach((id, symbol) -> {
-				StructuralFormula formula = index.of(new ItemStack(ForgeRegistries.ITEMS.getValue(McRemix.asResource(id))));
-				h.assertTrue(formula != null && formula.isElement() && formula.formula().equals(symbol),
-					id + " should show " + symbol + " alone, not " + (formula == null ? "nothing" : formula.formula()));
-			});
+		// a material of one element showed that element's symbol alone (Taran, 0.26.0), and since 0.118.0 shows its Bohr
+		// model instead: no formula
+		for (Item item : List.of(Items.IRON_INGOT, Items.GOLD_NUGGET, Items.DIAMOND, Items.COPPER_BLOCK,
+			ForgeRegistries.ITEMS.getValue(McRemix.asResource("aluminium_sheet")),
+			ForgeRegistries.ITEMS.getValue(McRemix.asResource("titanium_ingot")),
+			ForgeRegistries.ITEMS.getValue(McRemix.asResource("tin_ingot")),
+			ForgeRegistries.ITEMS.getValue(McRemix.asResource("molten_lead_bucket")),
+			ForgeRegistries.ITEMS.getValue(McRemix.asResource("native_copper")),
+			ForgeRegistries.ITEMS.getValue(new ResourceLocation("create", "zinc_nugget")),
+			ModFluids.chemical(Chemical.MOLTEN_SODIUM).bucket().get(), ModSilicon.N_TYPE_WAFER.get(),
+			ModSilicon.RED_PHOSPHORUS.get())) {
+			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is an element on its own, and shows no formula");
+			h.assertTrue(elements.of(new ItemStack(item)) != null, item + " should show its Bohr model");
+		}
 		// and the ores' minerals show theirs, as rutile always has (0.46.1)
 		Map<String, String> minerals = new java.util.TreeMap<>(Map.of("hematite", "Fe2O3", "magnetite", "Fe3O4",
 			"pyrite", "FeS2", "chalcopyrite", "CuFeS2", "malachite", "Cu2CO3(OH)2", "sphalerite", "ZnS", "ilmenite",

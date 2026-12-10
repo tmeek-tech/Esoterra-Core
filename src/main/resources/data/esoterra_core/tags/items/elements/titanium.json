@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:titanium_ingot",
+    "esoterra_core:titanium_nugget",
+    "esoterra_core:titanium_sheet",
+    "esoterra_core:titanium_block",
+    "esoterra_core:titanium_sponge",
+    "esoterra_core:gold_tinted_titanium_block",
+    "esoterra_core:purple_tinted_titanium_block",
+    "esoterra_core:blue_tinted_titanium_block"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:lead_ingot",
+    "esoterra_core:lead_nugget",
+    "esoterra_core:lead_sheet",
+    "esoterra_core:lead_block",
+    "esoterra_core:molten_lead_bucket"
+  ]
+}

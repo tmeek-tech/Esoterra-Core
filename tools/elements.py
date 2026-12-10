@@ -1,0 +1,138 @@
+"""
+The periodic table as the mod's tools see it (0.118.0): every element's number, symbol and name, where it sits on the
+table, and what in the game is that element on its own. gen_elements.py writes the element tags and names from it, and
+gen_quests.py can lay out a chapter by it. The physics (shells, colours, families) is Java's,
+com.mcremix.element.PeriodicTable, whose numbers, symbols and names gen_elements checks against these.
+"""
+
+# (number, symbol, name): IUPAC's names, as this mod spells them (aluminium, sulfur, caesium); their names in game are
+# these, capitalised
+ELEMENTS = [
+    (1, 'H', 'hydrogen'), (2, 'He', 'helium'), (3, 'Li', 'lithium'), (4, 'Be', 'beryllium'), (5, 'B', 'boron'),
+    (6, 'C', 'carbon'), (7, 'N', 'nitrogen'), (8, 'O', 'oxygen'), (9, 'F', 'fluorine'), (10, 'Ne', 'neon'),
+    (11, 'Na', 'sodium'), (12, 'Mg', 'magnesium'), (13, 'Al', 'aluminium'), (14, 'Si', 'silicon'),
+    (15, 'P', 'phosphorus'), (16, 'S', 'sulfur'), (17, 'Cl', 'chlorine'), (18, 'Ar', 'argon'), (19, 'K', 'potassium'),
+    (20, 'Ca', 'calcium'), (21, 'Sc', 'scandium'), (22, 'Ti', 'titanium'), (23, 'V', 'vanadium'),
+    (24, 'Cr', 'chromium'), (25, 'Mn', 'manganese'), (26, 'Fe', 'iron'), (27, 'Co', 'cobalt'), (28, 'Ni', 'nickel'),
+    (29, 'Cu', 'copper'), (30, 'Zn', 'zinc'), (31, 'Ga', 'gallium'), (32, 'Ge', 'germanium'), (33, 'As', 'arsenic'),
+    (34, 'Se', 'selenium'), (35, 'Br', 'bromine'), (36, 'Kr', 'krypton'), (37, 'Rb', 'rubidium'),
+    (38, 'Sr', 'strontium'), (39, 'Y', 'yttrium'), (40, 'Zr', 'zirconium'), (41, 'Nb', 'niobium'),
+    (42, 'Mo', 'molybdenum'), (43, 'Tc', 'technetium'), (44, 'Ru', 'ruthenium'), (45, 'Rh', 'rhodium'),
+    (46, 'Pd', 'palladium'), (47, 'Ag', 'silver'), (48, 'Cd', 'cadmium'), (49, 'In', 'indium'), (50, 'Sn', 'tin'),
+    (51, 'Sb', 'antimony'), (52, 'Te', 'tellurium'), (53, 'I', 'iodine'), (54, 'Xe', 'xenon'), (55, 'Cs', 'caesium'),
+    (56, 'Ba', 'barium'), (57, 'La', 'lanthanum'), (58, 'Ce', 'cerium'), (59, 'Pr', 'praseodymium'),
+    (60, 'Nd', 'neodymium'), (61, 'Pm', 'promethium'), (62, 'Sm', 'samarium'), (63, 'Eu', 'europium'),
+    (64, 'Gd', 'gadolinium'), (65, 'Tb', 'terbium'), (66, 'Dy', 'dysprosium'), (67, 'Ho', 'holmium'),
+    (68, 'Er', 'erbium'), (69, 'Tm', 'thulium'), (70, 'Yb', 'ytterbium'), (71, 'Lu', 'lutetium'),
+    (72, 'Hf', 'hafnium'), (73, 'Ta', 'tantalum'), (74, 'W', 'tungsten'), (75, 'Re', 'rhenium'), (76, 'Os', 'osmium'),
+    (77, 'Ir', 'iridium'), (78, 'Pt', 'platinum'), (79, 'Au', 'gold'), (80, 'Hg', 'mercury'), (81, 'Tl', 'thallium'),
+    (82, 'Pb', 'lead'), (83, 'Bi', 'bismuth'), (84, 'Po', 'polonium'), (85, 'At', 'astatine'), (86, 'Rn', 'radon'),
+    (87, 'Fr', 'francium'), (88, 'Ra', 'radium'), (89, 'Ac', 'actinium'), (90, 'Th', 'thorium'),
+    (91, 'Pa', 'protactinium'), (92, 'U', 'uranium'), (93, 'Np', 'neptunium'), (94, 'Pu', 'plutonium'),
+    (95, 'Am', 'americium'), (96, 'Cm', 'curium'), (97, 'Bk', 'berkelium'), (98, 'Cf', 'californium'),
+    (99, 'Es', 'einsteinium'), (100, 'Fm', 'fermium'), (101, 'Md', 'mendelevium'), (102, 'No', 'nobelium'),
+    (103, 'Lr', 'lawrencium'), (104, 'Rf', 'rutherfordium'), (105, 'Db', 'dubnium'), (106, 'Sg', 'seaborgium'),
+    (107, 'Bh', 'bohrium'), (108, 'Hs', 'hassium'), (109, 'Mt', 'meitnerium'), (110, 'Ds', 'darmstadtium'),
+    (111, 'Rg', 'roentgenium'), (112, 'Cn', 'copernicium'), (113, 'Nh', 'nihonium'), (114, 'Fl', 'flerovium'),
+    (115, 'Mc', 'moscovium'), (116, 'Lv', 'livermorium'), (117, 'Ts', 'tennessine'), (118, 'Og', 'oganesson'),
+]
+BY_NAME = {name: (number, symbol) for number, symbol, name in ELEMENTS}
+PERIOD_ENDS = (2, 10, 18, 36, 54, 86, 118)
+
+
+def period(number):
+    return next(p for p, last in enumerate(PERIOD_ENDS, 1) if number <= last)
+
+
+def f_block(number):
+    """Lanthanum to lutetium and actinium to lawrencium: the two rows drawn under the table."""
+    return 57 <= number <= 71 or 89 <= number <= 103
+
+
+def group(number):
+    """The column, 1 to 18, as Java's Element.group gives it; 0 for the two rows under the table."""
+    if f_block(number):
+        return 0
+    if number == 1:
+        return 1
+    if number == 2:
+        return 18
+    p = period(number)
+    i = number - (PERIOD_ENDS[p - 2] + 1)
+    if p in (2, 3):
+        return i + 1 if i < 2 else i + 11
+    if p in (6, 7) and i >= 2:
+        return i - 13  # past the fifteen in the rows under the table, and the third column they leave empty
+    return i + 1
+
+
+def grid(number):
+    """
+    Where an element sits on the table, as (column, row) from the top left: columns 0 to 17 and rows 0 to 6 for the
+    main block, its third column empty in rows 5 and 6; lanthanum to lutetium in row 7 and actinium to lawrencium in row
+    8, in columns 2 to 16.
+    """
+    if f_block(number):
+        return number - (57 if number <= 71 else 89) + 2, 7 if number <= 71 else 8
+    return group(number) - 1, period(number) - 1
+
+
+def mc(*ids):
+    return ['minecraft:' + i for i in ids]
+
+
+def cr(*ids):
+    return ['create:' + i for i in ids]
+
+
+def pg(*ids):
+    return ['powergrid:' + i for i in ids]
+
+
+def mr(*ids):
+    return ['esoterra_core:' + i for i in ids]
+
+
+# What is each element on its own, as (items, fluids): its ingots, nuggets, sheets, wires and storage blocks, its melt,
+# its gas and its liquid, and pure forms of it (the Bohr models' scope card, its first choice: the element materials,
+# everything that showed a lone symbol from 0.26.0, and the gases of hydrogen, nitrogen, oxygen and chlorine). Things
+# built of one metal (shafts, bars, doors, cut copper) are not on their own, and compounds never are (salt is no
+# sodium); an isotope is its element (helium-3 is helium). Buckets of the fluids join their element's item tag
+# (gen_elements), and the periodic table's quests take any of these (Taran, 2026-12-10: "Any pure form counts").
+WHAT = {
+    'hydrogen': ([], mr('hydrogen', 'hot_compressed_hydrogen', 'compressed_hydrogen', 'liquid_hydrogen')),
+    # helium-3 from the moon's dust (0.54.0): helium, a neutron short
+    'helium': ([], mr('helium_3')),
+    # diamond, and the graphite a carbon electrode is baked to
+    'carbon': (mc('diamond', 'diamond_block') + mr('carbon_electrode'), []),
+    'nitrogen': ([], mr('nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'liquid_nitrogen')),
+    'oxygen': ([], mr('oxygen', 'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen')),
+    'neon': ([], mr('neon')),
+    'sodium': ([], mr('molten_sodium')),
+    'aluminium': (mr('aluminium_ingot', 'aluminium_nugget', 'aluminium_sheet', 'aluminium_block'),
+                  mr('molten_aluminium')),
+    # (0.116.0) a boule and its wafers are silicon with a few parts per million of boron or phosphorus in it
+    'silicon': (mr('crude_silicon', 'polysilicon', 'p_type_boule', 'n_type_boule', 'sawn_p_type_wafer',
+                   'sawn_n_type_wafer', 'p_type_wafer', 'n_type_wafer'), []),
+    'phosphorus': (mr('red_phosphorus'), []),
+    'sulfur': (mr('sulfur', 'sulfur_block'), mr('molten_sulfur')),
+    'chlorine': ([], mr('chlorine')),
+    'argon': ([], mr('argon')),
+    # a heat-tinted block is titanium under a film of its oxide a few hundred atoms thick
+    'titanium': (mr('titanium_ingot', 'titanium_nugget', 'titanium_sheet', 'titanium_block', 'titanium_sponge',
+                    'gold_tinted_titanium_block', 'purple_tinted_titanium_block', 'blue_tinted_titanium_block'), []),
+    'iron': (mc('iron_ingot', 'iron_nugget', 'iron_block') + cr('iron_sheet') + pg('iron_wire'), mr('molten_iron')),
+    # a block of copper under any patina, waxed or not
+    'copper': (mc('copper_ingot', 'copper_block', 'exposed_copper', 'weathered_copper', 'oxidized_copper',
+                  'waxed_copper_block', 'waxed_exposed_copper', 'waxed_weathered_copper', 'waxed_oxidized_copper')
+               + cr('copper_nugget', 'copper_sheet') + pg('wire') + mr('copper_mesh', 'native_copper'),
+               mr('molten_copper')),
+    'zinc': (cr('zinc_ingot', 'zinc_nugget', 'zinc_block') + pg('zinc_sheet'), mr('molten_zinc')),
+    # tin and lead (0.45.0)
+    'tin': (mr('tin_ingot', 'tin_nugget', 'tin_block'), mr('molten_tin')),
+    'platinum': (mr('platinum_nugget', 'platinum_gauze'), []),
+    'gold': (mc('gold_ingot', 'gold_nugget', 'gold_block') + cr('golden_sheet') + pg('golden_wire'),
+             mr('molten_gold')),
+    'lead': (mr('lead_ingot', 'lead_nugget', 'lead_sheet', 'lead_block'), mr('molten_lead')),
+}
+

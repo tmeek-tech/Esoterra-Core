@@ -1,6 +1,6 @@
 {
-  "formula": "Si",
-  "items": [
+  "replace": false,
+  "values": [
     "esoterra_core:crude_silicon",
     "esoterra_core:polysilicon",
     "esoterra_core:p_type_boule",
@@ -9,12 +9,5 @@
     "esoterra_core:sawn_n_type_wafer",
     "esoterra_core:p_type_wafer",
     "esoterra_core:n_type_wafer"
-  ],
-  "atoms": [
-    {
-      "l": "Si",
-      "x": 0,
-      "y": 0
-    }
   ]
 }

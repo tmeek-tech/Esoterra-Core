@@ -9,6 +9,9 @@ import javax.annotation.Nullable;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.mcremix.McRemix;
+import com.mcremix.element.BohrTooltip;
+import com.mcremix.element.Element;
+import com.mcremix.element.Elements;
 import com.mcremix.formula.FormulaTooltip;
 import com.mcremix.formula.Formulas;
 import com.mcremix.formula.StructuralFormula;
@@ -23,6 +26,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
@@ -32,7 +36,9 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Structural formulas on tooltips (Taran, 0.25.0), always shown, under the name: of the items each formula lists, of
- * the buckets of its fluids, and of those fluids where JEI shows them, known there by their names.
+ * the buckets of its fluids, and of those fluids where JEI shows them, known there by their names. An element on its
+ * own shows its Bohr model in the same place (Taran, 0.118.0), where it showed its symbol alone from 0.26.0: the items
+ * and fluids in its element tag ({@link Elements}), their buckets and flasks, and the fluids in JEI.
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID, value = Dist.CLIENT)
 public final class FormulaTooltips {
@@ -41,6 +47,7 @@ public final class FormulaTooltips {
 	/** On the mod bus. */
 	public static void onRegisterTooltipFactories(RegisterClientTooltipComponentFactoriesEvent event) {
 		event.register(FormulaTooltip.class, tooltip -> new FormulaTooltipRenderer(tooltip.formula()));
+		event.register(BohrTooltip.class, tooltip -> new BohrTooltipRenderer(tooltip.element()));
 	}
 
 	/** On the mod bus. */
@@ -50,19 +57,34 @@ public final class FormulaTooltips {
 
 	@SubscribeEvent
 	public static void onGatherComponents(RenderTooltipEvent.GatherComponents event) {
-		List<Either<FormattedText, TooltipComponent>> elements = event.getTooltipElements();
-		StructuralFormula formula = Formulas.index().of(event.getItemStack());
-		if (formula == null && event.getItemStack().isEmpty() && !elements.isEmpty())
-			formula = elements.get(0).left().map(FormulaTooltips::fluidNamed).orElse(null);
+		List<Either<FormattedText, TooltipComponent>> lines = event.getTooltipElements();
+		TooltipComponent drawing = drawing(event.getItemStack());
+		if (drawing == null && event.getItemStack().isEmpty() && !lines.isEmpty())
+			drawing = lines.get(0).left().map(FormulaTooltips::fluidNamed).orElse(null);
+		if (drawing != null)
+			lines.add(Math.min(1, lines.size()), Either.right(drawing));
+	}
+
+	/** A compound's structural formula, or else, for an element on its own, its Bohr model. */
+	@Nullable
+	private static TooltipComponent drawing(ItemStack stack) {
+		StructuralFormula formula = Formulas.index().of(stack);
 		if (formula != null)
-			elements.add(Math.min(1, elements.size()), Either.right(new FormulaTooltip(formula)));
+			return new FormulaTooltip(formula);
+		Element element = Elements.index().of(stack);
+		return element == null ? null : new BohrTooltip(element);
 	}
 
 	/** A tooltip with no item whose first line names a fluid, as JEI's tooltips for fluids do. */
 	@Nullable
-	private static StructuralFormula fluidNamed(FormattedText line) {
-		return line instanceof Component component && component.getContents() instanceof TranslatableContents name
-			? Formulas.index().ofName(name.getKey()) : null;
+	private static TooltipComponent fluidNamed(FormattedText line) {
+		if (!(line instanceof Component component && component.getContents() instanceof TranslatableContents name))
+			return null;
+		StructuralFormula formula = Formulas.index().ofName(name.getKey());
+		if (formula != null)
+			return new FormulaTooltip(formula);
+		Element element = Elements.index().ofName(name.getKey());
+		return element == null ? null : new BohrTooltip(element);
 	}
 
 	/** Reads assets/&lt;namespace&gt;/formulas with the other resources, so a resource pack can change them. */
@@ -83,6 +105,7 @@ public final class FormulaTooltips {
 			});
 			Formulas.set(formulas);
 			FormulaTooltipRenderer.forget();
+			BohrTooltipRenderer.forget();
 		}
 	}
 }

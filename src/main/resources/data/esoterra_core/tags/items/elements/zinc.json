@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "create:zinc_ingot",
+    "create:zinc_nugget",
+    "create:zinc_block",
+    "powergrid:zinc_sheet",
+    "esoterra_core:molten_zinc_bucket"
+  ]
+}

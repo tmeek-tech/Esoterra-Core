@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:oxygen",
+    "esoterra_core:flowing_oxygen",
+    "esoterra_core:hot_compressed_oxygen",
+    "esoterra_core:flowing_hot_compressed_oxygen",
+    "esoterra_core:compressed_oxygen",
+    "esoterra_core:flowing_compressed_oxygen",
+    "esoterra_core:liquid_oxygen",
+    "esoterra_core:flowing_liquid_oxygen"
+  ]
+}
