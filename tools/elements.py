@@ -105,6 +105,10 @@ WHAT = {
                  mr('hydrogen', 'hot_compressed_hydrogen', 'compressed_hydrogen', 'liquid_hydrogen')),
     # helium-3 from the moon's dust (0.54.0): helium, a neutron short
     'helium': (mr('helium_3_ampoule'), mr('helium_3')),
+    # (0.122.0) the light metals, the goal's second stage (gen_earths): beryllium as the pebbles molten magnesium frees
+    # from its fluoride, boron as the brown powder acid washes out of crude boron (crude boron still holds magnesium)
+    'beryllium': (mr('beryllium_pebbles'), []),
+    'boron': (mr('boron'), []),
     # diamond, and the graphite a carbon electrode is baked to
     'carbon': (mc('diamond', 'diamond_block') + mr('carbon_electrode'), []),
     'nitrogen': (mr('nitrogen_ampoule'),
@@ -112,6 +116,7 @@ WHAT = {
     'oxygen': (mr('oxygen_ampoule'), mr('oxygen', 'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen')),
     'neon': (mr('neon_ampoule'), mr('neon')),
     'sodium': ([], mr('molten_sodium')),
+    'magnesium': (mr('magnesium_ingot', 'magnesium_nugget', 'magnesium_block'), mr('molten_magnesium')),
     'aluminium': (mr('aluminium_ingot', 'aluminium_nugget', 'aluminium_sheet', 'aluminium_block'),
                   mr('molten_aluminium')),
     # (0.116.0) a boule and its wafers are silicon with a few parts per million of boron or phosphorus in it, and so
@@ -122,6 +127,9 @@ WHAT = {
     'sulfur': (mr('sulfur', 'sulfur_block'), mr('molten_sulfur')),
     'chlorine': (mr('chlorine_ampoule'), mr('chlorine')),
     'argon': (mr('argon_ampoule'), mr('argon')),
+    # potassium is a liquid here, as sodium is, and its vapour is potassium too
+    'potassium': ([], mr('molten_potassium', 'potassium_vapour')),
+    'calcium': (mr('calcium_ingot', 'calcium_nugget', 'calcium_block'), mr('molten_calcium')),
     # a heat-tinted block is titanium under a film of its oxide a few hundred atoms thick
     'titanium': (mr('titanium_ingot', 'titanium_nugget', 'titanium_sheet', 'titanium_block', 'titanium_sponge',
                     'gold_tinted_titanium_block', 'purple_tinted_titanium_block', 'blue_tinted_titanium_block'), []),
@@ -135,10 +143,12 @@ WHAT = {
     # (0.121.0) the old metals, the goal's first stage (gen_old_metals): grey arsenic, fired out of white arsenic (the
     # white is its oxide and doesn't count)
     'arsenic': (mr('arsenic'), []),
+    'strontium': (mr('strontium_ingot', 'strontium_nugget', 'strontium_block'), mr('molten_strontium')),
     'silver': (mr('silver_ingot', 'silver_nugget', 'silver_block'), mr('molten_silver')),
     # tin and lead (0.45.0)
     'tin': (mr('tin_ingot', 'tin_nugget', 'tin_block'), mr('molten_tin')),
     'antimony': (mr('antimony_ingot', 'antimony_nugget', 'antimony_block'), mr('molten_antimony')),
+    'barium': (mr('barium_ingot', 'barium_nugget', 'barium_block'), mr('molten_barium')),
     'platinum': (mr('platinum_nugget', 'platinum_gauze'), []),
     'gold': (mc('gold_ingot', 'gold_nugget', 'gold_block') + cr('golden_sheet') + pg('golden_wire'),
              mr('molten_gold')),

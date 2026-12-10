@@ -130,6 +130,14 @@
     "esoterra_core:bismuth_block",
     "esoterra_core:rough_silver",
     "esoterra_core:rough_antimony",
-    "esoterra_core:rough_bismuth"
+    "esoterra_core:rough_bismuth",
+    "esoterra_core:magnesium_block",
+    "esoterra_core:calcium_block",
+    "esoterra_core:strontium_block",
+    "esoterra_core:barium_block",
+    "esoterra_core:rough_magnesium",
+    "esoterra_core:rough_calcium",
+    "esoterra_core:rough_strontium",
+    "esoterra_core:rough_barium"
   ]
 }

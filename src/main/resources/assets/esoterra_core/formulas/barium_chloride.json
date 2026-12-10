@@ -1,0 +1,41 @@
+{
+  "formula": "BaCl2",
+  "items": [
+    "esoterra_core:barium_chloride"
+  ],
+  "fluids": [
+    "esoterra_core:molten_barium_chloride"
+  ],
+  "atoms": [
+    {
+      "l": "Ba",
+      "x": 0,
+      "y": 0,
+      "q": "2+"
+    },
+    {
+      "l": "Cl",
+      "x": -1.7,
+      "y": 0,
+      "q": "-"
+    },
+    {
+      "l": "Cl",
+      "x": 1.8,
+      "y": 0,
+      "q": "-"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ]
+  ]
+}

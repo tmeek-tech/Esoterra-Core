@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:magnesium_fluoride"
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:hydrofluoric_acid",
+      "amount": 250
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "formula": "SrCl2",
+  "items": [
+    "esoterra_core:strontium_chloride"
+  ],
+  "fluids": [
+    "esoterra_core:molten_strontium_chloride"
+  ],
+  "atoms": [
+    {
+      "l": "Sr",
+      "x": 0,
+      "y": 0,
+      "q": "2+"
+    },
+    {
+      "l": "Cl",
+      "x": -1.7,
+      "y": 0,
+      "q": "-"
+    },
+    {
+      "l": "Cl",
+      "x": 1.8,
+      "y": 0,
+      "q": "-"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ]
+  ]
+}

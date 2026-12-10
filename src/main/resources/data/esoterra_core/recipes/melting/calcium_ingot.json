@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:ingots/calcium"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_calcium",
+    "amount": 90
+  }
+}

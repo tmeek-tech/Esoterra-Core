@@ -19,6 +19,10 @@
     {
       "item": "esoterra_core:borax",
       "chance": 0.12
+    },
+    {
+      "item": "esoterra_core:sylvite",
+      "chance": 0.2
     }
   ]
 }

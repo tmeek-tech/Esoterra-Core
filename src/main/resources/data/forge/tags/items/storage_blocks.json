@@ -4,6 +4,10 @@
     "esoterra_core:sulfur_block",
     "esoterra_core:silver_block",
     "esoterra_core:antimony_block",
-    "esoterra_core:bismuth_block"
+    "esoterra_core:bismuth_block",
+    "esoterra_core:magnesium_block",
+    "esoterra_core:calcium_block",
+    "esoterra_core:strontium_block",
+    "esoterra_core:barium_block"
   ]
 }

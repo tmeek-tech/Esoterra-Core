@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:strontium_sulfide"
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:strontium_chloride"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen_sulfide",
+      "amount": 50
+    }
+  ]
+}

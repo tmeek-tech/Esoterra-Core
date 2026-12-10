@@ -171,6 +171,13 @@ public class ElementTests {
 				symbol));
 		items.put(ModFluids.chemical(Chemical.MERCURY).bucket().get(), "Hg");
 		items.put(ModFluids.molten(MoltenMetal.SILVER).bucket().get(), "Ag");
+		// the light metals (0.122.0): magnesium, calcium, strontium and barium in every form, potassium's bucket, boron's
+		// powder and beryllium's pebbles
+		Map.of("magnesium_ingot", "Mg", "magnesium_block", "Mg", "calcium_nugget", "Ca", "strontium_ingot", "Sr",
+			"barium_block", "Ba", "boron", "B", "beryllium_pebbles", "Be").forEach((id, symbol) -> items.put(
+				item(McRemix.ID, id), symbol));
+		items.put(ModFluids.chemical(Chemical.MOLTEN_POTASSIUM).bucket().get(), "K");
+		items.put(ModFluids.molten(MoltenMetal.BARIUM).bucket().get(), "Ba");
 		items.forEach((item, symbol) -> {
 			Element e = index.of(new ItemStack(item));
 			h.assertTrue(e != null && e.symbol().equals(symbol),
@@ -182,7 +189,8 @@ public class ElementTests {
 			Map.entry(Chemical.ARGON, "Ar"), Map.entry(Chemical.NEON, "Ne"), Map.entry(Chemical.HELIUM_3, "He"),
 			Map.entry(Chemical.CHLORINE, "Cl"), Map.entry(Chemical.MOLTEN_SULFUR, "S"),
 			Map.entry(Chemical.MOLTEN_SODIUM, "Na"), Map.entry(Chemical.MERCURY, "Hg"),
-			Map.entry(Chemical.MERCURY_VAPOUR, "Hg"));
+			Map.entry(Chemical.MERCURY_VAPOUR, "Hg"), Map.entry(Chemical.MOLTEN_POTASSIUM, "K"),
+			Map.entry(Chemical.POTASSIUM_VAPOUR, "K"));
 		chemicals.forEach((chemical, symbol) -> {
 			ModFluids.Liquid liquid = ModFluids.chemical(chemical);
 			for (var fluid : List.of(liquid.source().get(), liquid.flowing().get())) {
@@ -209,10 +217,16 @@ public class ElementTests {
 			// ores and oxides: mercury's, arsenic's and antimony's, white arsenic, and a cupel soaked with litharge
 			item(McRemix.ID, "cinnabar"), item(McRemix.ID, "arsenopyrite"), item(McRemix.ID, "stibnite"),
 			item(McRemix.ID, "white_arsenic"), item(McRemix.ID, "spent_cupel"),
+			// the light metals' minerals, salts and go-betweens, crude boron (it still holds magnesium) and the anodes,
+			// a bar on an iron strap (0.122.0)
+			item(McRemix.ID, "sylvite"), item(McRemix.ID, "barite"), item(McRemix.ID, "magnesium_chloride"),
+			item(McRemix.ID, "barium_sulfide"), item(McRemix.ID, "crude_boron"), item(McRemix.ID, "beryl_frit"),
+			item(McRemix.ID, "beryllium_fluoride"), item(McRemix.ID, "magnesium_anode"), item(McRemix.ID, "zinc_anode"),
 			ModFluids.molten(MoltenMetal.STEEL).bucket().get(), ModFluids.molten(MoltenMetal.BRASS).bucket().get()))
 			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is no element on its own");
 		for (Chemical chemical : List.of(Chemical.AIR, Chemical.LIQUID_AIR, Chemical.HYDROGEN_CHLORIDE, Chemical.AMMONIA,
-			Chemical.CARBON_DIOXIDE, Chemical.BLAST_FURNACE_GAS, Chemical.ARSENIC_FUMES))
+			Chemical.CARBON_DIOXIDE, Chemical.BLAST_FURNACE_GAS, Chemical.ARSENIC_FUMES, Chemical.BITTERN,
+			Chemical.MOLTEN_MAGNESIUM_CHLORIDE))
 			h.assertTrue(index.of(ModFluids.chemical(chemical).source().get()) == null, chemical.id + " is no element");
 		// everything the index finds is in esoterra_core:elements, as the generator wrote it, buckets included
 		var tag = ForgeRegistries.ITEMS.tags().getTag(TagKey.create(Registries.ITEM, McRemix.asResource("elements")));

@@ -20,6 +20,7 @@ import com.mcremix.machines.MachineKind;
 import com.mcremix.movers.MoverKind;
 import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModEarths;
 import com.mcremix.registry.ModFluidBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
@@ -126,6 +127,9 @@ public class ModPonderPlugin implements PonderPlugin {
 		entries.forComponents(ModOldMetals.CUPEL, ModOldMetals.SILVER_INGOT, ModOldMetals.SILVER_NUGGET,
 				ModOldMetals.BONE_ASH, ModOldMetals.SPENT_CUPEL)
 			.addStoryBoard("cupel/cupel", CupelScenes::cupel, HEAT);
+		// (0.122.0) sacrificial anodes, magnesium and zinc, keeping the wet iron joined to them bright
+		entries.forComponents(ModEarths.MAGNESIUM_ANODE, ModEarths.ZINC_ANODE)
+			.addStoryBoard("anode/intro", AnodeScenes::intro);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
 		entries.forComponents(ModBlocks.KILN, tar, spirit)

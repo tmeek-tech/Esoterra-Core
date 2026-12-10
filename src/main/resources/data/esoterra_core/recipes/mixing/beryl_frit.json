@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "superheated",
+  "ingredients": [
+    {
+      "item": "minecraft:emerald"
+    },
+    {
+      "item": "esoterra_core:soda_ash"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:beryl_frit"
+    }
+  ]
+}

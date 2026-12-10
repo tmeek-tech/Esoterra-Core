@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:slaked_lime"
+    },
+    {
+      "fluid": "esoterra_core:bittern",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:magnesium_hydroxide"
+    }
+  ]
+}

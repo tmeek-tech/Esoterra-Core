@@ -1158,11 +1158,17 @@ def ore_loot(name, drop, low, high, gangue=()):
 # mining it now and then brings out and crushing the ore block (Silk Touch's) more often (ore_recipes): fluorite with
 # galena and sphalerite, as in the Pennines' and Illinois' lead-zinc veins, and borax in the rock salt the dried-up
 # seas laid down, as at Searles Lake. Since 0.121.0 (the old metals) gold quartz holds arsenopyrite and stibnite, as
-# gold veins so often do, and cassiterite native bismuth, as Bolivia's tin lodes do
+# gold veins so often do, and cassiterite native bismuth, as Bolivia's tin lodes do. Since 0.122.0 (the light metals)
+# galena and sphalerite hold barite and, more rarely, celestine, as the Pennines' veins hold barite and the lead mines
+# at Strontian held the strontium mineral strontium is named for; and the rock salt sylvite, the potash salt the last
+# of a drying sea leaves on top of its halite
 GANGUE_CHANCES = [0.06, 0.08, 0.1, 0.12]
-GANGUE = {'galena': [('esoterra_core:fluorite', GANGUE_CHANCES)],
-          'sphalerite': [('esoterra_core:fluorite', GANGUE_CHANCES)],
-          'rock_salt': [('esoterra_core:borax', [0.08, 0.1, 0.12, 0.15])],
+GANGUE = {'galena': [('esoterra_core:fluorite', GANGUE_CHANCES), ('esoterra_core:barite', GANGUE_CHANCES),
+                     ('esoterra_core:celestine', [0.03, 0.04, 0.05, 0.06])],
+          'sphalerite': [('esoterra_core:fluorite', GANGUE_CHANCES), ('esoterra_core:barite', GANGUE_CHANCES),
+                         ('esoterra_core:celestine', [0.03, 0.04, 0.05, 0.06])],
+          'rock_salt': [('esoterra_core:borax', [0.08, 0.1, 0.12, 0.15]),
+                        ('esoterra_core:sylvite', [0.08, 0.1, 0.12, 0.15])],
           'gold_quartz': [('esoterra_core:arsenopyrite', GANGUE_CHANCES), ('esoterra_core:stibnite', GANGUE_CHANCES)],
           'cassiterite': [('esoterra_core:native_bismuth', GANGUE_CHANCES)]}
 
@@ -1246,9 +1252,11 @@ def tags():
 
 
 # (0.116.0) crushing a galena or sphalerite ore block (any mod's lead ore too) turns up the vein's fluorite more often
-# than mining it does (GANGUE); since 0.121.0 a gold quartz one its arsenopyrite and stibnite, and a cassiterite one
-# (any mod's tin ore too) its native bismuth
-EXTRAS = {mineral: [{'item': extra, 'chance': 0.15} for extra, _ in GANGUE[mineral]]
+# than mining it does (GANGUE), and since 0.122.0 its barite and celestine; since 0.121.0 a gold quartz one its
+# arsenopyrite and stibnite, and a cassiterite one (any mod's tin ore too) its native bismuth. Each 15% of the time,
+# but a mineral rarer than the vein's others when mined (celestine, at half barite's chances) as much rarer crushed
+EXTRAS = {mineral: [{'item': extra, 'chance': round(0.15 * min(1, chances[0] / GANGUE_CHANCES[0]), 3)}
+                    for extra, chances in GANGUE[mineral]]
           for mineral in ('galena', 'sphalerite', 'gold_quartz', 'cassiterite')}
 
 
@@ -1332,11 +1340,13 @@ def recipes():
         'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:kimberlite')], 'processingTime': 250,
         'results': [G.item('minecraft:gravel'), {'item': 'minecraft:diamond', 'chance': 0.02}]})
     # (0.116.0, the dopant card) the dried-up seas that laid the rock salt down left borax in it too (GANGUE): crushed,
-    # a block of it gives up a lump more often than mining does, for the boron a P-type silicon crystal is grown with
+    # a block of it gives up a lump more often than mining does, for the boron a P-type silicon crystal is grown with;
+    # and since 0.122.0 sylvite, potassium's salt, more often still, as a Steel Furnace takes one for every 50 mB of
+    # potassium
     G.recipe('crushing/rock_salt', {
         'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:rock_salt')], 'processingTime': 200,
         'results': [G.item('esoterra_core:salt', 4), {'item': 'esoterra_core:salt', 'count': 2, 'chance': 0.5},
-                    {'item': 'esoterra_core:borax', 'chance': 0.12}]})
+                    {'item': 'esoterra_core:borax', 'chance': 0.12}, {'item': 'esoterra_core:sylvite', 'chance': 0.2}]})
     # the card on old sources: washed red sand keeps its gold and platinum (real placers), but bauxite is mined now
     G.write_json(G.data('create', 'recipes', 'splashing', 'red_sand.json'), {
         'type': 'create:splashing', 'ingredients': [G.item('minecraft:red_sand')],
@@ -1557,7 +1567,7 @@ def lang():
         'block.esoterra_core.rock_salt': 'Rock Salt',
         'block.esoterra_core.rock_salt.tooltip.summary': (
             'Halite in thick beds, left by seas that dried up long ago, deep under _deserts_ and _badlands_. It '
-            'breaks into _salt_.'),
+            'breaks into _salt_, and now and then _borax_ or red _sylvite_.'),
         'item.esoterra_core.bauxite.tooltip.summary': (
             "Aluminium's ore, mined from _bauxite_ just under the ground of _jungles_ and _savannas_."),
         'block.esoterra_core.crimsite_nether_quartz_ore.tooltip.summary': (

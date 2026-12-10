@@ -377,7 +377,33 @@ public enum Chemical {
 	 * settles it out as white arsenic powder; let loose it is a sinking white smoke that poisons and kills plants, as
 	 * old arsenic works' smoke did ({@link ArsenicFumeCloud}).
 	 */
-	ARSENIC_FUMES("arsenic_fumes", 0xFFECEAE4, MapColor.NONE, 17, 12, 600, true, true);
+	ARSENIC_FUMES("arsenic_fumes", 0xFFECEAE4, MapColor.NONE, 17, 12, 600, true, true),
+	// the earths (0.122.0, the element goal's second stage): what the sea leaves after its salt, the chlorides the
+	// Electrolyser splits into magnesium, calcium, strontium and barium, and potassium
+	/**
+	 * What salt water boiled down leaves beside its salt: a bitter, faintly yellow brine thick with magnesium chloride,
+	 * the nigari Japanese tofu makers set their tofu with. Slaked lime stirred into it brings down magnesium hydroxide.
+	 */
+	BITTERN("bittern", 0xFFE4DEB8, MapColor.SAND, 1250, 1600, 300, true),
+	/** Magnesium chloride melted Hot (714 °C) in a crucible: a clear melt glowing a dull orange, which an Electrolyser splits. */
+	MOLTEN_MAGNESIUM_CHLORIDE("molten_magnesium_chloride", 0xFFE8803A, MapColor.COLOR_ORANGE, 1680, 1400, 1000, false),
+	/** Calcium chloride melted Hot (772 °C): a clear melt glowing orange. */
+	MOLTEN_CALCIUM_CHLORIDE("molten_calcium_chloride", 0xFFEE9240, MapColor.COLOR_ORANGE, 2085, 1400, 1060, false),
+	/** Strontium chloride melted Hot (874 °C): a clear melt glowing a brighter orange. */
+	MOLTEN_STRONTIUM_CHLORIDE("molten_strontium_chloride", 0xFFF2A448, MapColor.COLOR_ORANGE, 2730, 1400, 1160, false),
+	/** Barium chloride melted Hot (962 °C), as hot as a crucible over Hot heat goes: a clear melt glowing yellow-orange. */
+	MOLTEN_BARIUM_CHLORIDE("molten_barium_chloride", 0xFFF6B652, MapColor.COLOR_ORANGE, 3170, 1400, 1250, false),
+	/**
+	 * Potassium boiled out of sylvite by molten sodium in a Steel Furnace (it boils at 759 °C, under the furnace's
+	 * Searing heat): a hot vapour that a steel condenser turns into molten potassium. Let loose, it burns off in the air
+	 * in a lilac flash.
+	 */
+	POTASSIUM_VAPOUR("potassium_vapour", 0xFFD8C4EC, MapColor.NONE, 2, 12, 1100, true, true),
+	/**
+	 * Potassium, condensed out of its vapour: a soft, bright metal that melts at 63 °C, kept Warm as molten sodium is,
+	 * and fiercer than sodium where it touches water, going up in a lilac flame ({@link SodiumBlock}).
+	 */
+	MOLTEN_POTASSIUM("molten_potassium", 0xFFC7C9D4, MapColor.METAL, 828, 500, 380, false);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

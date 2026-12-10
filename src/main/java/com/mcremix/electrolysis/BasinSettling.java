@@ -20,7 +20,8 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 /**
  * A basin left to stand, with no mixer or press over it: cool, what settles settles and what ferments ferments, and
  * with nothing at all over it what airs airs ({@link AiringRecipe}); over heat, what boils down boils down
- * ({@link BoilingRecipe}). A basin does one batch at a time; a vat, never heated, does many at once ({@link Vat}).
+ * ({@link BoilingRecipe}), and with no room for a liquid it leaves, that runs off ({@link BoilingRecipe#dry}). A basin
+ * does one batch at a time; a vat, never heated, does many at once ({@link Vat}).
  */
 public class BasinSettling {
 	/**
@@ -40,9 +41,14 @@ public class BasinSettling {
 					return recipe;
 		if (!holdsFluid(basin))
 			return null;
-		for (BasinRecipe recipe : cool(basin) ? standing(recipes) : boiling(recipes))
+		for (BasinRecipe recipe : cool(basin) ? standing(recipes) : boiling(recipes)) {
 			if (BasinRecipe.match(basin, recipe))
 				return recipe;
+			// what boils down leaving a liquid with no room for it lets the liquid run off (0.122.0): salt water's
+			// bittern never holds its salt up
+			if (recipe instanceof BoilingRecipe boiling && boiling.dry() != boiling && BasinRecipe.match(basin, boiling.dry()))
+				return boiling.dry();
+		}
 		return null;
 	}
 

@@ -90,7 +90,8 @@ public abstract class BasinBlockEntityMixin {
 		if (--esoterra_core$recheck <= 0) {
 			esoterra_core$recheck = 20;
 			BasinRecipe found = BasinSettling.find(self);
-			if (found != esoterra_core$standing)
+			// a boiling that turns dry as the basin fills (0.122.0) is the same batch, and carries on
+			if (found == null || esoterra_core$standing == null || !found.getId().equals(esoterra_core$standing.getId()))
 				esoterra_core$settled = 0;
 			esoterra_core$standing = found;
 		}

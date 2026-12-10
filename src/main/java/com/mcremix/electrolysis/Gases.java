@@ -23,12 +23,17 @@ import com.mcremix.fluids.SulfurDioxideCloud;
 import com.mcremix.fluids.SulfurTrioxideFog;
 import com.mcremix.fluids.VinylChlorideHaze;
 
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fluids.FluidStack;
+
+import org.joml.Vector3f;
 
 /**
  * Gas let out of something open, such as a basin or an open pipe end, goes into the air: chlorine as a poison cloud,
@@ -39,8 +44,9 @@ import net.minecraftforge.fluids.FluidStack;
  * one, titanium tetrachloride fuming into white smoke and that same mist, blast furnace gas as a grey haze that
  * poisons and flashes at a flame, hydrogen sulfide as a deadly sinking cloud unseen when thick, sulfur dioxide as a
  * choking haze that kills plants, sulfur trioxide as a stinging acid fog that eats into metal, butadiene as a sinking
- * haze that flashes at a flame (0.71.0), and the others (air and the compressed gases among them) with a hiss and
- * nothing more. A vat is closed and keeps its gases for pipes to draw off.
+ * haze that flashes at a flame (0.71.0), potassium vapour burning off in a lilac flash (0.122.0), and the others (air
+ * and the compressed gases among them) with a hiss and nothing more. A vat is closed and keeps its gases for pipes to
+ * draw off.
  */
 public class Gases {
 	public static void escape(ServerLevel level, Vec3 at, List<FluidStack> gases) {
@@ -86,6 +92,8 @@ public class Gases {
 				ArsenicFumeCloud.release(level, at, gas.getAmount());
 			else if (chemical == Chemical.TITANIUM_TETRACHLORIDE)
 				fume(level, at, gas.getAmount());
+			else if (chemical == Chemical.POTASSIUM_VAPOUR)
+				flare(level, at, gas.getAmount());
 			else if (chemical != null && chemical.gas)
 				hiss(level, at);
 		}
@@ -101,6 +109,22 @@ public class Gases {
 		level.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 0.3, at.z, puffs, 0.4, 0.2, 0.4, 0.02);
 		level.sendParticles(ParticleTypes.WHITE_ASH, at.x, at.y + 0.3, at.z, puffs * 2, 0.6, 0.3, 0.6, 0.01);
 		HydrogenChlorideMist.release(level, at, amount * 2);
+	}
+
+	/**
+	 * Potassium vapour meets the air (0.122.0): it burns off at once in a lilac flash, potassium's flame colour, with a
+	 * puff of white smoke, its oxide, and sets alight anything standing in it.
+	 */
+	private static void flare(ServerLevel level, Vec3 at, int amount) {
+		level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.5f, 1.4f);
+		int puffs = Math.max(6, Math.min(48, amount / 10));
+		level.sendParticles(new DustParticleOptions(new Vector3f(0.78f, 0.6f, 1f), 1.6f), at.x, at.y + 0.3, at.z, puffs,
+			0.35, 0.25, 0.35, 0);
+		level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.3, at.z, puffs / 3, 0.25, 0.2, 0.25, 0.01);
+		level.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 0.5, at.z, puffs / 4, 0.3, 0.2, 0.3, 0.02);
+		AABB flash = new AABB(at.x - 1, at.y - 0.5, at.z - 1, at.x + 1, at.y + 1.5, at.z + 1);
+		for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, flash))
+			living.setSecondsOnFire(3);
 	}
 
 	/** A gas going off into the air: you hear it go, and see a faint shimmer, and that is all. */

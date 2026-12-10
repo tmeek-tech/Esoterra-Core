@@ -11616,3 +11616,118 @@ the bismuth crystal, where the quests sit and the metals' forms are Claude's pic
 mined midway is lost with it. The bead's flash, checked by a GameTest and seen in the Ponder scene, was not caught in
 the world. The poison clouds were checked by GameTests, not looked at in the client. Esoterra: Depths loaded with it
 and the jar on a real Forge server were not tried.
+
+## 162. The light metals: potassium, magnesium, calcium, strontium, barium, boron and beryllium (0.122.0)
+
+The second stage of the element goal (`design/periodic-table.md`, stage 2), in a thread of its own as Taran asked at
+18:02 UTC on 2026-12-10. Cards 24 to 29 (potassium, the chlorides, bittern, the forms, potassium in water, the
+anodes' reach; memory: element-goal-stage-2) went up at 18:35 UTC and card 30 (how long an anode lasts) later; this
+is built on Claude's pick of each while they wait. Seven metals locked in what chemists called earths and alkalis,
+which no fire could part from their oxygen until Davy put a current through them in 1807 and 1808, so most of them
+come here by the Electrolyser, as sodium does. The Periodic Table goes from 26 squares in colour to 33. Built on dev
+30c0baf9 (0.121.0).
+
+- **Bittern** (card 26; `electrolysis/BoilingRecipe`, `BasinSettling`): salt water boiled down in a heated basin
+  leaves 25 mB of **Bittern** beside each salt, the bitter liquor the salt crystallised out of. Pipe it off to keep
+  it; with no room for it in the basin it runs off and the salt goes on boiling (`BoilingRecipe.dry()`, the same
+  recipe and id without its liquid, so a batch under way carries on as the basin fills).
+- **Magnesium** (card 25): slaked lime stirred into 100 mB of bittern brings down **Magnesium Hydroxide**, and
+  hydrochloric acid turns that into **Magnesium Chloride**. Melted Hot in a crucible it is 100 mB of molten magnesium
+  chloride, which an Electrolyser on a basin or a vat splits as it does molten salt, at twice the charge: 45 mB of
+  **molten magnesium** at the cathode and 50 mB of chlorine at the anode. Dow's Freeport plant made it this way from
+  seawater and oyster-shell lime from 1941.
+- **Calcium**: limestone, calcite or chalk dissolved in hydrochloric acid gives **Calcium Chloride** and 50 mB of
+  carbon dioxide; melted and split the same way.
+- **Barium and strontium**: **Barite** (heavy white blades) and, half as often, **Celestine** (pale blue ones) now come
+  out of galena and sphalerite as fluorite does (mining 6 to 12% and 3 to 6% by Fortune; crushing 15% and 7.5%). Fired
+  Searing, the fire's carbon takes their oxygen and leaves **Barium Sulfide** and **Strontium Sulfide**; hydrochloric
+  acid turns those into the chlorides, giving off 50 mB of hydrogen sulfide, which are melted and split. Celestine goes
+  the way barite does, not by its carbonate as the design had it, so the two spars share one road.
+- **Potassium** (cards 24 and 28): **Sylvite**, red salt, comes out of rock salt now and then (mining 8 to 15% by
+  Fortune, crushing 20%). Laid in a Steel Furnace at Searing with molten sodium pumped in, the sodium takes its
+  chlorine: every 50 mB of sodium gives 50 mB of **Potassium Vapour** into the Furnace's tank and 100 mB of molten salt
+  into its second, a sylvite going for every 50 mB, as most potassium is still made. A Steel Condenser cools the vapour
+  inline into **Molten Potassium** (`WarmCuts`), a liquid metal drawn as the molten metals are. Vapour let out into
+  the air burns off at once in a lilac flash with a puff of white smoke, setting alight anything standing in it
+  (`Gases.flare`). Molten potassium that touches water goes off as sodium does, harder (a creeper's bang, sodium's
+  being two thirds of one) and in a lilac flame, and still breaks no block (`SodiumBlock`).
+- **Boron**: boron oxide stirred with a magnesium ingot over Searing heat burns into **Crude Boron**, caked with
+  magnesia; hydrochloric acid washes that out as magnesium chloride, to be split again, and leaves **Boron**, a brown
+  powder, as it was for a century after it was found.
+- **Beryllium**: emerald, which is beryl, stirred with soda ash over Blazing heat fuses into **Beryl Frit**; 250 mB of
+  water leaches **Beryllium Hydroxide** out of it, 250 mB of hydrofluoric acid turns that into **Beryllium Fluoride**,
+  and 90 mB of molten magnesium takes the fluorine and leaves **Beryllium Pebbles** and **Magnesium Fluoride**, which
+  hot sulfuric acid turns back into hydrofluoric acid. The pebbles are what the real reduction leaves too.
+- **Forms** (card 27): magnesium, calcium, strontium and barium as ingots, nuggets and blocks, with their molten metals
+  (all Hot) and rough metal where they spill; each block's face is drawn as the metal under its own tarnish, a film
+  with fine scratches through it to the bright metal (`tools/art_earths.py`). The molten metals are bright mirrors
+  with mercury's strong reflections under thin drifts of white oxide and no glow, as they melt too cool to glow by
+  day, magnesium the whitest, calcium a warm grey, strontium and barium straw-tinged; each one's tint is its texture's
+  average. Potassium is a liquid like sodium, boron a powder, beryllium pebbles. All are in their element
+  tags, so each ticks its square and shows its Bohr model; the minerals and compounds show their formulas (KCl,
+  BaSO4, SrSO4, BaS, SrS, the chlorides, the hydroxides, the fluorides, and bittern as magnesium chloride in water).
+- **Sacrificial anodes** (cards 6 and 29; `earths/SacrificialAnodeBlock`, `SacrificialAnodeBlockEntity`,
+  `SacrificialAnodes`, `AnodeMetal`): three magnesium or zinc ingots over two iron nuggets cast a **Magnesium Anode**
+  or **Zinc Anode**, a bar on an iron strap that bolts to the floor, wall or ceiling of any iron or steel, pipes and
+  shafts included, and can sit underwater. On a face that isn't whole, a pipe's or a shaft's, it sits 4 px lower with
+  its feet down on the metal (`SacrificialAnodeBlock.SUNK`, kept in step when what it's bolted to changes). Every five seconds it walks the iron and steel joined to the block it is
+  bolted to (this mod's iron and steel parts, machines, pipes, pumps, tanks and steel blocks, Immersive Weathering's
+  iron, and the tag `esoterra_core:iron_and_steel`: vanilla's iron blocks, bars, doors, chains, anvils, cauldrons and
+  hoppers, Create's industrial iron), out to 16 blocks along for magnesium and 8 for zinc. Where iron it covers would
+  have rusted a step (`Weathering.shielded`, in either weathering mode), it doesn't, and the anode is eaten a little
+  instead: dry iron costs it nothing, rust already there stays, and several anodes on the same metal share the work.
+  Magnesium lasts about 1,000 steps of rust and zinc about 2,000 (card 30's pick), over four looks, fresh, pitted, half
+  eaten and nearly gone; then it fizzes away, leaving its water. Mined, it keeps how far it's eaten. Goggles show how
+  many blocks it keeps bright, how far it reaches and how worn it is, or that it is bolted to nothing that rusts. A
+  Ponder scene (`ponder/AnodeScenes`, structure `anode/intro`) rusts one of two iron pipe runs across a pond while the
+  other, an anode on it, stays bright until the anode is gone.
+- **Quests** (card 22, in the chapters they fit): the Electrolysis chapter's new rows hold Bittern (after Salt),
+  Magnesium, Sacrificial Anodes (optional), Calcium, Barium, Strontium, Pure Boron and Beryllium, each after what it
+  truly needs; the Steel Column chapter holds Potassium beside Hot Cuts. The table's seven new squares are quests,
+  each with a note. Every fact in them was checked: Dow's seawater magnesium from 1941, with lime from oyster shells;
+  nigari, bittern, still setting tofu in Japan; calcium chloride melting road ice too cold for salt; barium sulfate
+  as the meal before an X-ray of the gut; strontium's crimson in fireworks and flares, and Strontian's lead mines;
+  boron first freed with potassium in 1808; beryllium still reduced by magnesium into pebbles, and the Webb
+  telescope's 18 beryllium mirror segments; magnesium flash powder; potassium named for potash and, in 1807, the first
+  metal freed by a current; calcium from calx and the most common metal in the body; Casciarolo's Bologna stone of
+  1603, barite roasted with charcoal into a sulfide that glowed in the dark.
+
+**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.122.0.jar`, 11,951,851 bytes, SHA-256
+`d14b5faf…d2d0eaf6`, its `mods.toml` 0.122.0, holding the earths' classes, the anode's Ponder structure, the new
+recipes and the quest book. GameTests 823 of 823 plain, 831 of 831 with `-Pcompanions` and 823 of 823 with
+`-Pquests`. The first plain run ran out of memory in its eighth batch: `GT.breakWith` made a new fake player for every
+block a test broke, and every player made keeps its advancements' listeners registered on the server for the rest of
+the run, so this version's ore test, mining 1,050 blocks, tipped a run already carrying hundreds from stage 1's and the
+silicon tests over the edge. Each test now breaks blocks with one player of its own (`GT.BREAKERS`), and a whole plain
+run takes under three minutes where it took ten. Ten new tests, `EarthsTests`: boiling salt water leaves 25 mB of
+bittern beside each salt, and a basin already full of bittern still boils its salt; the chlorides are made and melt
+Hot into 100 mB, the ingots into 90; an Electrolyser splits 200 mB of molten magnesium chloride into 90 mB of
+magnesium, the chlorine escaping; molten sodium in a Steel Furnace at Searing boils 100 mB of potassium vapour and
+200 mB of molten salt out of two sylvite, and nothing at Hot; a Steel Condenser cools 500 mB of the vapour into molten
+potassium; potassium meeting water hurts a pig four blocks off more than sodium does and breaks no glass; magnesium
+frees boron and beryllium; an anode keeps the wet pipe joined to it bright, 17 blocks for magnesium and 9 for zinc
+counting the one it's bolted to, while the rest rusts, and goggles say so; anodes are eaten through their four looks,
+magnesium in about 1,000 steps of rust and zinc in about 2,000, and keep their wear when mined; and rock salt gives
+sylvite and the veins barite and, half as often, celestine, never with Silk Touch, crushing more often. `ElementTests`,
+`FormulaTests` and `OreTests` count the new forms as their elements, the minerals and compounds as formulas, and
+sylvite, barite and celestine as gangue. The generators write the same bytes run again (`gen_assets.py`;
+`gen_quests.py`, 16 chapters and 225 quests). The Ponder audit played the anode scene through with no problems found.
+In a dev client on a dev server: the four metal blocks and their rough metals beside a block of iron and one of
+silver, pools of every new melt beside aluminium, sodium, mercury, salt water and water, anodes in their four looks on
+blocks of iron, on a wall and under a ceiling, two placed by hand onto iron pipes over a pond, the goggles on one
+("Keeps 10 blocks of iron and steel from rusting, up to 16 along it", for a run of ten pipes), every new item in the
+inventory, the squares' "Quest completed!" toasts and beryllium's Bohr model, the Steel Furnace's potassium page, the
+Electrolysis chapter's new quests and the Periodic Table's left side with Mg, K, Ca, Sr and Ba ticked. That check found
+two things, put right before release: pools of molten magnesium, calcium, strontium and barium read as tan-flecked
+stone, so they lost aluminium's dull red glow and took mercury's stronger reflections under thinner oxide; and an
+anode on a pipe floated a gap above it, the pipe's top being 4 px below its block's face, so an anode on a face that
+isn't whole now sits sunk onto it (both placed by hand onto pipes sat so). The 27 tests those fixes touch passed again
+(`EarthsTests`, `SandMoldTests`, `PonderSchematicTests`, `FluidLookTests`, `ElementTests`, `QuestBookTests`). Pictures
+in `builds/screenshots/0.122.0`.
+
+**Known gaps** (not to fix unless asked): cards 24 to 30 are unanswered, so the potassium furnace, the chlorides'
+road, bittern running off, the forms, potassium's bang, the anodes' reach and how long they last are Claude's picks and
+can change. Celestine goes by its sulfide, as barite does, not by its carbonate as the design had it. Potassium's lilac
+bang was checked by a GameTest, not seen in the world, and its vapour's flash in the air neither; nor was an anode
+wearing away in a world over time, which GameTests drive with random ticks. Esoterra: Depths loaded with it and the jar on a real Forge server
+were not tried.

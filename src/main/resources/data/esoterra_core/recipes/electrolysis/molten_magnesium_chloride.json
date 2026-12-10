@@ -1,0 +1,20 @@
+{
+  "type": "esoterra_core:electrolysis",
+  "charge": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:molten_magnesium_chloride",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:molten_magnesium",
+      "amount": 45
+    },
+    {
+      "fluid": "esoterra_core:chlorine",
+      "amount": 50
+    }
+  ]
+}

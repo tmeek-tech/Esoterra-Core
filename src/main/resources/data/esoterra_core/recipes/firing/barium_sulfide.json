@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:barite"
+  },
+  "result": {
+    "item": "esoterra_core:barium_sulfide"
+  },
+  "heat": "searing",
+  "time": 200
+}

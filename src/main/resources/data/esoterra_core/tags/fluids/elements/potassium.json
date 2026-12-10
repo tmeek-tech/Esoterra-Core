@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:molten_potassium",
+    "esoterra_core:flowing_molten_potassium",
+    "esoterra_core:potassium_vapour",
+    "esoterra_core:flowing_potassium_vapour"
+  ]
+}

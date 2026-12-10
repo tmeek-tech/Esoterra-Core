@@ -176,6 +176,31 @@
 			x: 7.0d
 			y: 3.5d
 		}
+		{
+			dependencies: [
+				"05AB9648C2B564F3"
+				"66503F11B0F24374"
+				"4EA5CCF85AF6EEFD"
+			]
+			description: [
+				"Rock salt holds red sylvite now and then, and crushing it turns up more. Lay sylvite in a Steel Furnace at &cSearing&r and pump in molten sodium: the sodium takes its chlorine as molten salt, and potassium boils off into the Furnace's tank. Pipe that vapour through a Steel Condenser and it runs out as molten potassium, which is how most potassium is still made."
+				""
+				"Keep it out of water. It goes off harder than sodium, in a lilac flame."
+			]
+			id: "1575D98197519990"
+			rewards: [ ]
+			subtitle: "Boiled out by sodium"
+			tasks: [
+				{
+					id: "3C54145E18436280"
+					item: "esoterra_core:molten_potassium_bucket"
+					type: "item"
+				}
+			]
+			title: "Potassium"
+			x: 7.0d
+			y: 0.0d
+		}
 	]
 	subtitle: [
 		"Distilling nonstop, every cut at once"

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:calcium_ingot",
+    "esoterra_core:calcium_nugget",
+    "esoterra_core:calcium_block",
+    "esoterra_core:molten_calcium_bucket"
+  ]
+}

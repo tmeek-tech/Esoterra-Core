@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:beryllium_hydroxide"
+    },
+    {
+      "fluid": "esoterra_core:hydrofluoric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:beryllium_fluoride"
+    }
+  ]
+}

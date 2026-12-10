@@ -283,6 +283,17 @@ POWDERS = {
     'white_arsenic': ((0xEC, 0xEC, 0xEA), (-0.002, -0.012), [(8, 4, 9, 13, 6.6, 6.6, 1.2)], 0.12, {'glints': 2}),
     'bone_ash': ((0xEC, 0xE6, 0xD8), (0.002, -0.008), [(7, 3, 8, 13, 5.8, 6.2, 1.0), (12.5, 10, 11, 13, 2.2, 2.2, 0.8)],
                  0.10, {'clumps': 3}),
+    # the earths (0.122.0): magnesium hydroxide, milk of magnesia, a soft cool white heaped low and broad; beryllium
+    # hydroxide, a gelatinous white settled in clumps; magnesium fluoride, a fine white with a faint violet cast, in
+    # two heaps; crude boron, a greyer brown flecked with the white magnesia caked in it; boron, the brown powder
+    'magnesium_hydroxide': ((0xF0, 0xF2, 0xF2), (-0.004, -0.012), [(8, 5, 10, 13, 7.0, 7.0, 1.6)], 0.08,
+                            {'clumps': 2}),
+    'beryllium_hydroxide': ((0xEE, 0xEE, 0xE8), (-0.002, -0.010), [(7.5, 4, 9, 13, 6.2, 6.6, 1.4)], 0.10,
+                            {'clumps': 5}),
+    'magnesium_fluoride': ((0xF0, 0xEE, 0xF2), (0.004, -0.012),
+                           [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 6, 10, 13, 4.0, 4.0, 1.0)], 0.06, {}),
+    'crude_boron': ((0x66, 0x5A, 0x50), (0.002, -0.004), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.18, {'glints': 8}),
+    'boron': ((0x74, 0x56, 0x3E), (0.004, -0.004), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.14, {}),
 }
 
 
@@ -432,6 +443,28 @@ CRYSTALS = {
     'cinnabar': ((0xD2, 0x48, 0x22), (0.014, 0.000),
                  [('rhomb_small', 3, 3), ('rhomb', 9, 2), ('rhomb_small', 11, 8), ('rhomb', 2, 8), ('rhomb', 7, 8)],
                  (0xF0, 0x74, 0x40)),
+    # the earths (0.122.0): sylvite, salmon-red cubes, some clear; barite, heavy white blades with a honey cast in some;
+    # celestine, pale sky-blue blades; magnesium chloride, white flakes; barium chloride, white rhombs; beryl frit,
+    # glassy green chunks quenched from the melt; beryllium fluoride, clear glassy lumps
+    'sylvite': ((0xD8, 0x7C, 0x5E), (0.010, -0.004),
+                [('chunk_small', 2, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8), ('chunk_big', 5, 7)],
+                (0xF0, 0xD8, 0xCC)),
+    'barite': ((0xEC, 0xE8, 0xDE), (0.002, -0.010),
+               [('leaf', 2, 3), ('leaf_long', 7, 2), ('leaf', 9, 7), ('leaf_long', 1, 8), ('leaf', 5, 11)],
+               (0xE8, 0xD2, 0xA8)),
+    'celestine': ((0xB4, 0xCC, 0xE4), (-0.004, -0.012),
+                  [('leaf_long', 2, 2), ('leaf', 9, 3), ('leaf_long', 4, 7), ('leaf', 1, 11), ('leaf', 8, 11)],
+                  (0xDC, 0xE8, 0xF4)),
+    'magnesium_chloride': ((0xEE, 0xEE, 0xE8), (-0.002, -0.010),
+                           [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
+                            ('chunk_small', 6, 7), ('chunk_small', 10, 9), ('chunk_small', 4, 11)], 0),
+    'barium_chloride': ((0xF0, 0xF0, 0xEC), (-0.002, -0.012),
+                        [('rhomb_small', 3, 3), ('rhomb', 8, 2), ('rhomb', 2, 8), ('rhomb_small', 10, 8)], 0),
+    'beryl_frit': ((0x8C, 0xBC, 0x96), (-0.006, -0.004),
+                   [('chunk', 2, 3), ('chunk_small', 9, 3), ('chunk_small', 11, 8), ('chunk', 1, 8),
+                    ('chunk_big', 5, 7)], (0xC4, 0xE0, 0xC8)),
+    'beryllium_fluoride': ((0xE2, 0xE8, 0xEA), (-0.004, -0.012),
+                           [('chunk', 7, 2), ('chunk_small', 2, 4), ('chunk', 9, 7), ('chunk_big', 1, 7)], 0),
     # white to pale yellow, each crystal its own
     'sodium_nitrite': ((0xEC, 0xEA, 0xE0), (0.002, -0.010),
                        [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
@@ -486,6 +519,9 @@ NEEDLES = {
                          [(4, 2, 9, 1), (13, 4, 13, -2), (2, 5, 10, 1), (7, 3, 9, 1), (14, 9, 10, -2)]),
     'naphthylamine': ((0xF0, 0xD4, 0xCE), (0.010, -0.006),
                       [(12, 2, 9, -1), (2, 4, 13, 2), (14, 4, 9, -1), (9, 5, 7, -1), (3, 10, 11, 2)]),
+    # strontium chloride (0.122.0): long white needles, as it crystallises out of water
+    'strontium_chloride': ((0xF2, 0xF0, 0xEC), (-0.002, -0.012),
+                           [(3, 2, 10, 1), (7, 2, 9, 1), (1, 8, 12, 2), (13, 3, 7, -1), (2, 5, 9, 1)]),
     # stibnite (0.121.0): long lead-grey blades, as its crystals grow, a sheaf of them fallen mostly one way
     'stibnite': ((0x8C, 0x90, 0x9A), (-0.004, -0.010),
                  [(6, 1, 10, 1), (2, 3, 12, 1), (9, 2, 7, 1), (1, 7, 9, 1), (3, 10, 12, 2)]),
@@ -519,6 +555,21 @@ BEADS = {
     'native_bismuth': ((0xC8, 0xBA, 0xBE), (0.006, -0.010),
                        [('granule', 4, 2), ('granule_wide', 9, 3), ('granule_small', 1, 7), ('granule', 6, 7),
                         ('granule_wide', 10, 9), ('granule', 3, 11)], (0x86, 0x98, 0xD8)),
+    # the earths (0.122.0): calcium chloride, white pellets as it's sold to dry the air; barium sulfide, the grey lumps
+    # firing barite with the fire's carbon leaves (black ash, as the trade calls it), flecked white; strontium sulfide
+    # the same, a little browner; beryllium pebbles, grey and metallic, as the magnesium reduction leaves them
+    'calcium_chloride': ((0xEE, 0xEE, 0xE8), (-0.002, -0.010),
+                         [('pellet', 3, 3), ('pellet_tall', 9, 2), ('pellet', 1, 7), ('pellet', 10, 7),
+                          ('pellet_tall', 6, 6), ('pellet', 3, 11), ('pellet', 9, 11)], None),
+    'barium_sulfide': ((0x7A, 0x7A, 0x76), (-0.004, -0.008),
+                       [('granule', 3, 2), ('granule_small', 9, 2), ('granule_wide', 9, 6), ('granule', 1, 7),
+                        ('granule_wide', 5, 8), ('granule_small', 11, 11), ('granule', 3, 11)], (0xD8, 0xD6, 0xCE)),
+    'strontium_sulfide': ((0x8E, 0x86, 0x7A), (0.002, -0.006),
+                          [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),
+                           ('granule', 5, 7), ('granule_small', 2, 11), ('granule_wide', 6, 11)], (0xDE, 0xD8, 0xCA)),
+    'beryllium_pebbles': ((0xA0, 0xA6, 0xAC), (-0.004, -0.010),
+                          [('granule', 4, 2), ('granule_wide', 9, 3), ('granule_small', 1, 7), ('granule', 6, 7),
+                           ('granule_wide', 10, 9), ('granule', 3, 11)], None),
     # the iron catalyst: fused magnetite, dark steel-grey granules, some flecked with the alumina in it
     'iron_catalyst': ((0x54, 0x56, 0x5E), (-0.004, -0.010),
                       [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),

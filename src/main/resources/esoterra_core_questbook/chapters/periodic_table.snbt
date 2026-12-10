@@ -39,44 +39,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Beryllium"
-				"§74 · Alkaline earth metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/beryllium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 1.08d
-			y: 1.08d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Boron"
-				"§75 · Metalloid"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/boron.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 12.96d
-			y: 1.08d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Fluorine"
 				"§79 · Halogen"
 				"§8Out of reach, for now"
@@ -87,63 +49,6 @@
 			width: 1.0d
 			x: 17.28d
 			y: 1.08d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Magnesium"
-				"§712 · Alkaline earth metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/magnesium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 1.08d
-			y: 2.16d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Potassium"
-				"§719 · Alkali metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/potassium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 0.0d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Calcium"
-				"§720 · Alkaline earth metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/calcium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 1.08d
-			y: 3.24d
 		}
 		{
 			alpha: 70
@@ -371,25 +276,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 0.0d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Strontium"
-				"§738 · Alkaline earth metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/strontium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 1.08d
 			y: 4.32d
 		}
 		{
@@ -656,25 +542,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 0.0d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Barium"
-				"§756 · Alkaline earth metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/barium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 1.08d
 			y: 5.4d
 		}
 		{
@@ -1865,6 +1732,70 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Emerald is a kind of beryl, the stone beryllium is named for and won from. The James Webb Space Telescope's 18 mirror segments are beryllium under gold, as it barely changes shape in the deep cold of space."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/beryllium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "002CD808259FA8AB"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "4 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/beryllium"
+					criterion: ""
+					icon: "esoterra_core:beryllium_pebbles"
+					id: "24145FD1BFFA26C7"
+					title: "Hold any pure beryllium"
+					type: "advancement"
+				}
+			]
+			title: "Beryllium"
+			x: 1.08d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Magnesium takes boron oxide's oxygen and leaves a brown powder. The oxide is what lets borosilicate glass take the jump from a cold fridge into a hot oven that cracks ordinary glass."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/boron.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "22F0EC65F8C12699"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "5 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/boron"
+					criterion: ""
+					icon: "esoterra_core:boron"
+					id: "51FD37F88FAC242C"
+					title: "Hold any pure boron"
+					type: "advancement"
+				}
+			]
+			title: "Boron"
+			x: 12.96d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Coal and coke are mostly carbon, but not pure. A diamond is: in 1796 one was burned and gave off the same gas as charcoal, weight for weight. So is the graphite a carbon electrode is baked into."
 			]
 			icon: {
@@ -2020,6 +1951,38 @@
 			]
 			title: "Sodium"
 			x: 0.0d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Bittern, left when salt boils out of the sea, is rich in it. It burns a blinding white, which early photographers set off in a flash to light their pictures."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/magnesium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "53E3BA98B1429F7E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "12 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/magnesium"
+					criterion: ""
+					icon: "esoterra_core:magnesium_ingot"
+					id: "1536AAC5A047DFF2"
+					title: "Hold any pure magnesium"
+					type: "advancement"
+				}
+			]
+			title: "Magnesium"
+			x: 1.08d
 			y: 2.16d
 		}
 		{
@@ -2217,6 +2180,70 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Molten sodium boils it out of sylvite. It's named for potash, plant ashes soaked in pots, and in 1807 it was the first metal ever freed by a current: beads like mercury, some bursting into flame as they formed."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/potassium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0354B24572EBC603"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "19 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/potassium"
+					criterion: ""
+					icon: "esoterra_core:molten_potassium_bucket"
+					id: "6EF3552E4E1B40DF"
+					title: "Hold any pure potassium"
+					type: "advancement"
+				}
+			]
+			title: "Potassium"
+			x: 0.0d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Limestone, chalk and bone are full of it, though the metal wasn't seen until 1808. It's named for calx, Latin for lime, and it's the most common metal in your body."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/calcium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4D2263BF68CD629D"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "20 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/calcium"
+					criterion: ""
+					icon: "esoterra_core:calcium_ingot"
+					id: "053CDAA963298485"
+					title: "Hold any pure calcium"
+					type: "advancement"
+				}
+			]
+			title: "Calcium"
+			x: 1.08d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Melted down from sponge, deep in the titanium chain. It was named in 1795 for the Titans of Greek myth, by the same chemist who had named uranium six years before."
 			]
 			icon: {
@@ -2377,6 +2404,38 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Fired out of celestine from the lead veins, as the first strontium ore came out of the lead mines at Strontian, the Scottish village it's named for. Its salts are what burn red in fireworks."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/strontium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "511B8E190C41D9DA"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "38 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/strontium"
+					criterion: ""
+					icon: "esoterra_core:strontium_ingot"
+					id: "5246BAAC1940BA46"
+					title: "Hold any pure strontium"
+					type: "advancement"
+				}
+			]
+			title: "Strontium"
+			x: 1.08d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Galena's lead carries a little silver, and a cupel of bone ash soaks the lead away from it. Its symbol, Ag, is the Latin argentum, which Argentina is named for."
 			]
 			icon: {
@@ -2469,6 +2528,38 @@
 			title: "Antimony"
 			x: 15.12d
 			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Barite is named from the Greek for heavy. In 1603 a shoemaker in Bologna who dabbled in alchemy roasted some with charcoal and got barium sulfide, a stone that glowed in the dark."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/barium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "01690E7DFBD46624"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "56 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/barium"
+					criterion: ""
+					icon: "esoterra_core:barium_ingot"
+					id: "603958A38955BD92"
+					title: "Hold any pure barium"
+					type: "advancement"
+				}
+			]
+			title: "Barium"
+			x: 1.08d
+			y: 5.4d
 		}
 		{
 			dependencies: [ ]

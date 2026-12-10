@@ -1,0 +1,29 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    [
+      {
+        "item": "create:limestone"
+      },
+      {
+        "item": "minecraft:calcite"
+      },
+      {
+        "item": "esoterra_core:chalk"
+      }
+    ],
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:calcium_chloride"
+    },
+    {
+      "fluid": "esoterra_core:carbon_dioxide",
+      "amount": 50
+    }
+  ]
+}
