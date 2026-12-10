@@ -494,6 +494,34 @@
 			x: 10.5d
 			y: 3.5d
 		}
+		{
+			dependencies: [
+				"67665856049CE00D"
+			]
+			description: [
+				"A saw cuts a polished or etched wafer into square dies along the bare streets between them, as real dicing saws do with a diamond blade thinner than a hair. The curved bits round the rim are too small to use."
+				""
+				"Diodes, transistors and chips are built on dies, but a solar cell takes whole wafers: in a real panel, each cell is one wafer."
+			]
+			id: "5B49BA5A0FC25368"
+			rewards: [ ]
+			subtitle: "Cut along the streets"
+			tasks: [
+				{
+					id: "7965E651E9CF8C08"
+					item: "esoterra_core:p_type_die"
+					type: "item"
+				}
+				{
+					id: "27738338036BD6E3"
+					item: "esoterra_core:n_type_die"
+					type: "item"
+				}
+			]
+			title: "Dies"
+			x: 10.5d
+			y: 5.25d
+		}
 	]
 	subtitle: [
 		"Create: Power Grid, from wire to chips"

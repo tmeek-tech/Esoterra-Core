@@ -6,7 +6,7 @@
       "tag": "forge:plates/copper"
     },
     "E": {
-      "item": "esoterra_core:etched_wafer"
+      "item": "esoterra_core:etched_die"
     },
     "S": {
       "tag": "forge:wires/solder"

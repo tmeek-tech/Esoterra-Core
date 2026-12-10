@@ -26,10 +26,13 @@ import net.minecraft.world.level.material.PushReaction;
  * cards that came with it. 0.40.0's polysilicon is no longer cast into an ingot: a Crystal Puller melts it with a
  * dopant in a quartz crucible and draws a single crystal out of the melt, a P-type boule with boron or an N-type one
  * with phosphorus. A saw slices a boule into wafers, which are lapped with alumina grit, etched clean with caustic
- * soda and polished on one assembly line. Diodes, transistors and solar cells are built of P and N wafers by their
- * junctions; chips and static induction transistors on etched wafers: a wafer fired to grow its oxide, then coated in
- * photoresist, exposed through a photomask, developed in caustic soda and etched in hydrofluoric acid, three layers
- * over, which leaves the rainbow sheen of a patterned wafer.
+ * soda and polished on one assembly line. Diodes and transistors are built of P and N dies by their junctions, and
+ * solar cells of whole P and N wafers; chips and static induction transistors on etched dies, from wafers fired to grow
+ * their oxide, then coated in photoresist, exposed through a photomask, developed in caustic soda and etched in
+ * hydrofluoric acid, three layers over, which leaves the rainbow sheen of a patterned wafer. Since 0.119.0 (Taran,
+ * 2026-12-10: "make components crafted with dies cut from wafers instead of using the whole wafer") a saw dices a
+ * polished or etched wafer into the four whole dies inside its rim, and a gold blade, too soft for stone, is too soft
+ * for silicon ({@link com.mcremix.sawing.SawBlades#SAWN_AS_STONE}).
  * <p>
  * The dopants: borax, which turns up crushing the rock salt under deserts, turned to boric acid with sulfuric acid and
  * fired into boron oxide; and red phosphorus, driven out of bone meal, quartz and coke in the Arc Furnace as it first
@@ -88,6 +91,15 @@ public class ModSilicon {
 		.item("incomplete_etched_wafer", SequencedAssemblyItem::new).register();
 	/** Three layers of a chip etched into its oxide: the grid of dies throws back the light in a rainbow. */
 	public static final ItemEntry<Item> ETCHED_WAFER = REGISTRATE.item("etched_wafer", Item::new).register();
+
+	// ---------------------------------------------------------------------------------------------- dies
+
+	/** A square of P-type silicon sawn out of a polished wafer, four to a wafer: half a diode, a layer of a transistor. */
+	public static final ItemEntry<Item> P_TYPE_DIE = REGISTRATE.item("p_type_die", Item::new).register();
+	/** A square of N-type silicon sawn out of a polished wafer, four to a wafer: half a diode, a layer of a transistor. */
+	public static final ItemEntry<Item> N_TYPE_DIE = REGISTRATE.item("n_type_die", Item::new).register();
+	/** One chip sawn out of an etched wafer, four to a wafer, its bond pads round its edge: an IC's or an SIT's. */
+	public static final ItemEntry<Item> ETCHED_DIE = REGISTRATE.item("etched_die", Item::new).register();
 
 	// ---------------------------------------------------------------------------------------------- the Crystal Puller
 

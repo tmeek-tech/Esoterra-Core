@@ -111,9 +111,10 @@ WHAT = {
     'sodium': ([], mr('molten_sodium')),
     'aluminium': (mr('aluminium_ingot', 'aluminium_nugget', 'aluminium_sheet', 'aluminium_block'),
                   mr('molten_aluminium')),
-    # (0.116.0) a boule and its wafers are silicon with a few parts per million of boron or phosphorus in it
+    # (0.116.0) a boule and its wafers are silicon with a few parts per million of boron or phosphorus in it, and so
+    # (0.119.0) are the P and N dies sawn from them; an etched wafer or die is not, under its oxide and layers
     'silicon': (mr('crude_silicon', 'polysilicon', 'p_type_boule', 'n_type_boule', 'sawn_p_type_wafer',
-                   'sawn_n_type_wafer', 'p_type_wafer', 'n_type_wafer'), []),
+                   'sawn_n_type_wafer', 'p_type_wafer', 'n_type_wafer', 'p_type_die', 'n_type_die'), []),
     'phosphorus': (mr('red_phosphorus'), []),
     'sulfur': (mr('sulfur', 'sulfur_block'), mr('molten_sulfur')),
     'chlorine': ([], mr('chlorine')),

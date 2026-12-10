@@ -309,10 +309,12 @@ hydrogen chloride in a Steel Furnace, distilled and laid down as polysilicon by 
 Puller** melts polysilicon with a dopant in a quartz crucible over Blazing heat and, under argon, draws one crystal up
 out of the melt as its shaft turns, at 16 RPM at most (faster, the crystal melts back): boron oxide, from the borax in
 rock salt, grows **P-type** silicon, and red phosphorus, from bone meal in the Arc Furnace, **N-type**. Sawn, lapped,
-etched and polished on the belt, the wafers go into Power Grid's parts by junction: a diode is P and N, transistors
-N-P-N or P-N-P, a solar panel N on P. Fired with an oxide and taken three times through photoresist, a photomask,
-caustic developer and **hydrofluoric acid** (fluorite from lead and zinc veins, in sulfuric acid), a wafer becomes an
-**Etched Wafer**, drawn in a drifting rainbow sheen, which chips and static induction transistors are cut from.
+etched and polished on the belt, the wafers are diced by a saw into the four whole **dies** inside each one's rim, and
+Power Grid's parts are built of dies by junction: a diode is a P die and an N die, transistors N-P-N or P-N-P; a solar
+panel takes whole wafers, N on P, as real cells do. Fired with an oxide and taken three times through photoresist, a
+photomask, caustic developer and **hydrofluoric acid** (fluorite from lead and zinc veins, in sulfuric acid), a wafer
+becomes an **Etched Wafer**, drawn in a drifting rainbow sheen, which a saw dices into the **etched dies** chips and
+static induction transistors are built on. A gold saw blade, too soft for stone, is too soft for silicon.
 Hydrofluoric acid eats glass: it etches through windowed pipes and cracks lab glass. The **Sodium-Sulfur Battery** holds four times what Power Grid's Battery does at a steadier voltage, and comes
 full, but works only hot: it needs Warm heat or hotter under every block of its bottom, and cold it keeps its charge but
 gives and takes none. It is built on the assembly line from a Steel Casing, beta-alumina tubes (alumina and soda ash

@@ -232,6 +232,90 @@ def incomplete_etched():
 texture('item/incomplete_etched_wafer', lambda: H.draw(incomplete_etched(), OXIDE), wrap=False)
 
 
+# ================================================================================================ dies
+
+# The dies a saw cuts from a wafer (0.119.0, Taran, 2026-12-10: "make components crafted with dies cut from wafers
+# instead of using the whole wafer"): a square chip of the wafer seen face on, DIE pixels across from DIE_AT, the saw's
+# cut edge showing a pixel thick along its bottom and right, as a tile's would lit from the upper left. A P or N die is
+# a piece of its polished wafer, the same mirror bands and bright streak; with no flats to tell them apart it carries
+# its type's tint more strongly than the wafer does, P warm and N cool. An etched die is one die of an etched wafer:
+# the rainbow running across it as across the wafer, inside the margin of bare silver silicon the street left round it,
+# with its bond pads (k), where a chip's gold wires are bonded, set into that margin's inner edge.
+DIE_AT, DIE = 3, 10
+# the sawn edge: s along the bottom, S down the right, darker
+DIE_EDGE = {'s': '#7A808B', 'S': '#6A707A'}
+DIE_TINT = {'p': (11, 3, -8), 'n': (-8, 0, 11)}
+# the bond pads along each side of an etched die, counted from its corner (the look card's pick: two a side)
+DIE_PADS = (3, 6)
+
+
+def die_shape():
+    """The die's face and the cut edge showing below and to the right of it."""
+    end = DIE_AT + DIE
+    face = {(x, y) for x in range(DIE_AT, end) for y in range(DIE_AT, end)}
+    edge = {(x, end) for x in range(DIE_AT + 1, end + 1)} | {(end, y) for y in range(DIE_AT + 1, end)}
+    return face, edge
+
+
+def die_cells(face_letter):
+    face, edge = die_shape()
+    cells = {(x, y): face_letter(x, y) for x, y in face}
+    cells.update({(x, y): 's' if y == DIE_AT + DIE else 'S' for x, y in edge})
+    cells.update(outline(face | edge))
+    return cells
+
+
+def die(kind):
+    """A P or N die: its wafer's mirror, banded as the wafer is across the same diagonal."""
+    return grid(die_cells(lambda x, y: mirror_band(x + y - 2)))
+
+
+def die_colours(kind):
+    return dict(shift(MIRROR, *DIE_TINT[kind]), **DIE_EDGE)
+
+
+for kind in ('p', 'n'):
+    texture(f'item/{kind}_type_die', lambda kind=kind: H.draw(die(kind), die_colours(kind)), wrap=False)
+
+
+def etched_die_frame(frame, pads=DIE_PADS):
+    """One frame of the etched die. The look card's other drawings: the rainbow alone (pads ()), and pads all round
+    (pads 'all', every other pixel of the margin's inner edge)."""
+    def letter(x, y):
+        i, j = x - DIE_AT, y - DIE_AT
+        ring = min(i, j, DIE - 1 - i, DIE - 1 - j)
+        if ring == 0:
+            return 'g' if i + j < DIE else 'G'
+        corner = i in (1, DIE - 2) and j in (1, DIE - 2)
+        along = j if i in (1, DIE - 2) else i
+        if ring == 1 and not corner and (along in pads if pads != 'all' else (i + j) % 2 == 0):
+            return 'k'
+        if i + j in (3, 4):
+            return 'w'
+        return RAINBOW[((x + y + frame * BAND) // BAND) % len(RAINBOW)]
+    return grid(die_cells(letter))
+
+
+def etched_die(**look):
+    rows = []
+    for frame in range(FRAMES):
+        rows += etched_die_frame(frame, **look)
+    # outlined as the P and N dies are, silicon round its edge where the wafer's is oxide
+    return H.draw(rows, dict(ETCHED, g='#C9CED7', G='#A5ABB6', k='#E6E9EE', p=MIRROR['p'], o=MIRROR['o'], **DIE_EDGE))
+
+
+texture('item/etched_die', etched_die, colours=16, wrap=False)
+OPTIONS['etched_die'] = {
+    'title': 'Etched die: two bond pads a side, the rainbow alone, or pads all round',
+    'cols': 3,
+    'looks': {
+        'A': ('two bond pads a side (as built)', [('etched_die', etched_die)]),
+        'B': ('the rainbow alone, in its silver margin', [('etched_die', lambda: etched_die(pads=()))]),
+        'C': ('bond pads all round', [('etched_die', lambda: etched_die(pads='all'))]),
+    },
+}
+
+
 # ================================================================================================ boules
 
 # A boule lies as vanilla's tools do, from its tail at the lower left to its crown at the upper right, where the cone
