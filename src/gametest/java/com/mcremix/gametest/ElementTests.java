@@ -178,6 +178,12 @@ public class ElementTests {
 				item(McRemix.ID, id), symbol));
 		items.put(ModFluids.chemical(Chemical.MOLTEN_POTASSIUM).bucket().get(), "K");
 		items.put(ModFluids.molten(MoltenMetal.BARIUM).bucket().get(), "Ba");
+		// the halogens and the heavy noble gases (0.123.0): iodine's crystals, bromine's bucket, krypton's and xenon's
+		// ampoules
+		items.put(item(McRemix.ID, "iodine"), "I");
+		items.put(ModFluids.chemical(Chemical.BROMINE).bucket().get(), "Br");
+		items.put(ModElements.ampoules().get("krypton").get(), "Kr");
+		items.put(ModElements.ampoules().get("xenon").get(), "Xe");
 		items.forEach((item, symbol) -> {
 			Element e = index.of(new ItemStack(item));
 			h.assertTrue(e != null && e.symbol().equals(symbol),
@@ -190,7 +196,8 @@ public class ElementTests {
 			Map.entry(Chemical.CHLORINE, "Cl"), Map.entry(Chemical.MOLTEN_SULFUR, "S"),
 			Map.entry(Chemical.MOLTEN_SODIUM, "Na"), Map.entry(Chemical.MERCURY, "Hg"),
 			Map.entry(Chemical.MERCURY_VAPOUR, "Hg"), Map.entry(Chemical.MOLTEN_POTASSIUM, "K"),
-			Map.entry(Chemical.POTASSIUM_VAPOUR, "K"));
+			Map.entry(Chemical.POTASSIUM_VAPOUR, "K"), Map.entry(Chemical.BROMINE, "Br"), Map.entry(Chemical.KRYPTON, "Kr"),
+			Map.entry(Chemical.XENON, "Xe"));
 		chemicals.forEach((chemical, symbol) -> {
 			ModFluids.Liquid liquid = ModFluids.chemical(chemical);
 			for (var fluid : List.of(liquid.source().get(), liquid.flowing().get())) {
@@ -222,11 +229,15 @@ public class ElementTests {
 			item(McRemix.ID, "sylvite"), item(McRemix.ID, "barite"), item(McRemix.ID, "magnesium_chloride"),
 			item(McRemix.ID, "barium_sulfide"), item(McRemix.ID, "crude_boron"), item(McRemix.ID, "beryl_frit"),
 			item(McRemix.ID, "beryllium_fluoride"), item(McRemix.ID, "magnesium_anode"), item(McRemix.ID, "zinc_anode"),
+			// kelp ash holds iodine as a salt (0.123.0)
+			item(McRemix.ID, "kelp_ash"),
 			ModFluids.molten(MoltenMetal.STEEL).bucket().get(), ModFluids.molten(MoltenMetal.BRASS).bucket().get()))
 			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is no element on its own");
 		for (Chemical chemical : List.of(Chemical.AIR, Chemical.LIQUID_AIR, Chemical.HYDROGEN_CHLORIDE, Chemical.AMMONIA,
 			Chemical.CARBON_DIOXIDE, Chemical.BLAST_FURNACE_GAS, Chemical.ARSENIC_FUMES, Chemical.BITTERN,
-			Chemical.MOLTEN_MAGNESIUM_CHLORIDE))
+			Chemical.MOLTEN_MAGNESIUM_CHLORIDE,
+			// bromine still in its liquor, iodine still in its kelp's, and krypton with xenon in it (0.123.0)
+			Chemical.BROMINE_LIQUOR, Chemical.SPENT_BITTERN, Chemical.KELP_LIQUOR, Chemical.CRUDE_KRYPTON))
 			h.assertTrue(index.of(ModFluids.chemical(chemical).source().get()) == null, chemical.id + " is no element");
 		// everything the index finds is in esoterra_core:elements, as the generator wrote it, buckets included
 		var tag = ForgeRegistries.ITEMS.tags().getTag(TagKey.create(Registries.ITEM, McRemix.asResource("elements")));
@@ -246,7 +257,8 @@ public class ElementTests {
 	public static void everyGasIsSealedInAnAmpoule(GameTestHelper h) {
 		Elements.Index index = Elements.index();
 		Map<String, String> elementOf = Map.of("hydrogen", "hydrogen", "helium_3", "helium", "nitrogen", "nitrogen",
-			"oxygen", "oxygen", "neon", "neon", "chlorine", "chlorine", "argon", "argon");
+			"oxygen", "oxygen", "neon", "neon", "chlorine", "chlorine", "argon", "argon", "krypton", "krypton", "xenon",
+			"xenon");
 		h.assertTrue(ModElements.ampoules().keySet().equals(elementOf.keySet()),
 			"every gas in the game should have an ampoule: " + ModElements.ampoules().keySet());
 		List<VacuumSealingRecipe> seals = VacuumSealingRecipe.all(h.getLevel());

@@ -21,6 +21,7 @@ import com.mcremix.movers.MoverKind;
 import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModEarths;
+import com.mcremix.registry.ModHalogens;
 import com.mcremix.registry.ModFluidBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
@@ -130,6 +131,10 @@ public class ModPonderPlugin implements PonderPlugin {
 		// (0.122.0) sacrificial anodes, magnesium and zinc, keeping the wet iron joined to them bright
 		entries.forComponents(ModEarths.MAGNESIUM_ANODE, ModEarths.ZINC_ANODE)
 			.addStoryBoard("anode/intro", AnodeScenes::intro);
+		// (0.123.0) iodine, caught as it sublimes off a heated basin by a coil condenser on the basin's side
+		entries.forComponents(ModHalogens.IODINE, ModFluids.chemical(Chemical.KELP_LIQUOR).bucket(),
+				ModBlocks.COIL_CONDENSER)
+			.addStoryBoard("iodine/intro", IodineScenes::intro);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
 		entries.forComponents(ModBlocks.KILN, tar, spirit)

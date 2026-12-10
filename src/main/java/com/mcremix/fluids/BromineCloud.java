@@ -43,6 +43,11 @@ public class BromineCloud extends GasCloud {
 		release(level, at, amount, ModEntities.BROMINE_CLOUD.get());
 	}
 
+	/** {@code amount} mB more of bromine vapour at {@code at}, joining a cloud close by; none starts for it. */
+	public static void thicken(ServerLevel level, Vec3 at, int amount) {
+		thicken(level, at, amount, ModEntities.BROMINE_CLOUD.get());
+	}
+
 	@Override
 	protected int ticksPerBucket() {
 		return TICKS_PER_BUCKET;

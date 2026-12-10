@@ -50,8 +50,7 @@ public abstract class GasCloud extends Entity {
 
 	/** {@code amount} mB of gas let loose at {@code at}: it feeds a cloud of it already there, or starts one. */
 	public static <T extends GasCloud> void release(ServerLevel level, Vec3 at, int amount, EntityType<T> type) {
-		AABB near = new AABB(at, at).inflate(JOIN);
-		GasCloud cloud = level.getEntities(type, near, e -> true).stream().findFirst().orElse(null);
+		GasCloud cloud = near(level, at, type);
 		if (cloud == null) {
 			cloud = type.create(level);
 			if (cloud == null)
@@ -60,6 +59,21 @@ public abstract class GasCloud extends Entity {
 			level.addFreshEntity(cloud);
 		}
 		cloud.feed(amount);
+	}
+
+	/**
+	 * {@code amount} mB more of a gas let loose at {@code at}, if a cloud of it is close by to join (0.123.0): a trickle
+	 * that thickens a cloud but is too little to start one of its own.
+	 */
+	public static <T extends GasCloud> void thicken(ServerLevel level, Vec3 at, int amount, EntityType<T> type) {
+		GasCloud cloud = near(level, at, type);
+		if (cloud != null)
+			cloud.feed(amount);
+	}
+
+	/** A cloud of {@code type} close enough to {@code at} for gas let loose there to join it, if any. */
+	private static <T extends GasCloud> GasCloud near(ServerLevel level, Vec3 at, EntityType<T> type) {
+		return level.getEntities(type, new AABB(at, at).inflate(JOIN), e -> true).stream().findFirst().orElse(null);
 	}
 
 	/** How long a bucket's worth lingers. */
