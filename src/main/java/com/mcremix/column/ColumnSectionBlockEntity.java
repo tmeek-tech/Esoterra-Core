@@ -55,6 +55,8 @@ public class ColumnSectionBlockEntity extends SmartBlockEntity implements IMulti
 	private final LazyOptional<IFluidHandler> port = LazyOptional.of(Port::new);
 	/** What a pipe on its top works with, at the column's very top: the trace gathered there (0.40.0). */
 	private final LazyOptional<IFluidHandler> top = LazyOptional.of(Top::new);
+	/** What a pipe on its bottom face draws: the column's heavy trace, if this block is in its bottom section (0.123.0). */
+	private final LazyOptional<IFluidHandler> bottom = LazyOptional.of(Bottom::new);
 
 	public ColumnSectionBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -265,6 +267,10 @@ public class ColumnSectionBlockEntity extends SmartBlockEntity implements IMulti
 			return port.cast();
 		if (cap == ForgeCapabilities.FLUID_HANDLER && side == Direction.UP)
 			return top.cast();
+		// only an air column has a bottom face to draw from: no steel column's mixture carries a heavy trace, and a
+		// pipe under one should find nothing there to join, as before 0.123.0
+		if (cap == ForgeCapabilities.FLUID_HANDLER && side == Direction.DOWN && airColumn())
+			return bottom.cast();
 		return super.getCapability(cap, side);
 	}
 
@@ -273,11 +279,26 @@ public class ColumnSectionBlockEntity extends SmartBlockEntity implements IMulti
 		super.invalidateCaps();
 		port.invalidate();
 		top.invalidate();
+		bottom.invalidate();
+	}
+
+	/**
+	 * The heavy trace gathered at the column's very bottom (0.123.0, the air's crude krypton), if this block is in its
+	 * bottom section; found afresh each time. A pipe on the bottom face draws it, as one on the top face draws the trace.
+	 */
+	private class Bottom extends Top {
+		@Override
+		IFluidHandler trace() {
+			ColumnSectionBlockEntity c = getControllerBE();
+			if (c == null || worldPosition.getY() != c.worldPosition.getY())
+				return EmptyFluidHandler.INSTANCE;
+			return c.column.bottomHandler();
+		}
 	}
 
 	/** The trace gathered at the column's very top, if this block is in its top section; found afresh each time. */
 	private class Top implements IFluidHandler {
-		private IFluidHandler trace() {
+		IFluidHandler trace() {
 			ColumnSectionBlockEntity c = getControllerBE();
 			if (c == null || worldPosition.getY() - c.worldPosition.getY() != c.height - 1)
 				return EmptyFluidHandler.INSTANCE;

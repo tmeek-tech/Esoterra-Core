@@ -385,6 +385,15 @@ SPRITES = {
                   '.TTTTTTT',
                   'TTTTTTTM',
                   'MMMMMMR.'),
+    # the same plates with a metallic face, a glint where the light strikes it, as iodine's are
+    'flake': ('..TTTT.',
+              '.THTTTT',
+              'TTTTTTM',
+              'MMMMMR.'),
+    'flake_long': ('...TTTTT',
+                   '.THTTTTT',
+                   'TTTTTTTM',
+                   'MMMMMMR.'),
     # beads and grains: a glint on the lit side, the far side turning into shade
     'prill': ('.TT.',
               'THMM',
@@ -465,6 +474,11 @@ CRYSTALS = {
                     ('chunk_big', 5, 7)], (0xC4, 0xE0, 0xC8)),
     'beryllium_fluoride': ((0xE2, 0xE8, 0xEA), (-0.004, -0.012),
                            [('chunk', 7, 2), ('chunk_small', 2, 4), ('chunk', 9, 7), ('chunk_big', 1, 7)], 0),
+    # the salts and the air (0.123.0): iodine, flat grey-violet plates with a metallic shine, each a little more violet
+    # or steelier than the next, as the crystals set from its vapour on a coil condenser
+    'iodine': ((0x52, 0x50, 0x60), (0.010, -0.010),
+               [('flake', 2, 3), ('leaf_long', 7, 2), ('flake', 9, 7), ('flake_long', 1, 8), ('leaf', 5, 11)],
+               (0x66, 0x52, 0x84)),
     # white to pale yellow, each crystal its own
     'sodium_nitrite': ((0xEC, 0xEA, 0xE0), (0.002, -0.010),
                        [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),

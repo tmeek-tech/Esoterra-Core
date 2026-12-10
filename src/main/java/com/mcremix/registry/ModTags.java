@@ -100,6 +100,8 @@ public class ModTags {
 		public static final TagKey<Fluid> CRYOGENIC = tag("cryogenic");
 		/** Eats glass (0.116.0): hydrofluoric acid. See {@link com.mcremix.fluids.Etching}. */
 		public static final TagKey<Fluid> ETCHES_GLASS = tag("etches_glass");
+		/** Sets aluminium alight (0.123.0): bromine. See {@link com.mcremix.fluids.FluidHeat#attacks}. */
+		public static final TagKey<Fluid> BURNS_ALUMINIUM = tag("burns_aluminium");
 
 		private static TagKey<Fluid> tag(String path) {
 			return TagKey.create(Registries.FLUID, McRemix.asResource(path));
@@ -110,6 +112,8 @@ public class ModTags {
 		public static final TagKey<Item> FUEL_WARM = tag("kiln_fuel/warm");
 		public static final TagKey<Item> FUEL_HOT = tag("kiln_fuel/hot");
 		public static final TagKey<Item> FUEL_SEARING = tag("kiln_fuel/searing");
+		/** What goes off as a vapour when a basin makes it, set into crystals only by a coil condenser (0.123.0): iodine. */
+		public static final TagKey<Item> SUBLIMES = tag("sublimes");
 		/** Polyethylene, which aluminium and titanium friction points are made with: the polyethylene bushing. */
 		public static final TagKey<Item> POLYETHYLENE = tag("polyethylene");
 		/** What lights a Furnace or Steel Furnace by hand or from a deployer: flint and steel, a fire charge. */

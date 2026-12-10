@@ -112,6 +112,8 @@ AMPOULE_TEXT = {
     'neon': 'tinted the _red-orange_ it glows in a sign',
     'chlorine': 'needing no tint: its name is Greek for _pale green_',
     'argon': 'tinted the _lavender_ it glows in a discharge tube',
+    'krypton': 'tinted the _smoky white_ it glows in a discharge tube',
+    'xenon': 'tinted the _blue_ it glows in a discharge tube',
 }
 
 

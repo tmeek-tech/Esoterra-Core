@@ -261,8 +261,10 @@ def recipes():
 
     # ---- magnesium: bittern (left by boiling salt water, gen_assets' boiling/salt) stirred with slaked lime brings
     # down magnesium hydroxide (Mg2+ + Ca(OH)2 -> Mg(OH)2 + Ca2+), and hydrochloric acid turns that into the chloride
+    # (since 0.123.0 any bittern, spent bittern too once the still has taken its bromine: gen_halogens' tag)
     G.recipe('mixing/magnesium_hydroxide', {
-        'type': 'create:mixing', 'ingredients': [item('esoterra_core:slaked_lime'), fluid('bittern', 100)],
+        'type': 'create:mixing',
+        'ingredients': [item('esoterra_core:slaked_lime'), {'fluidTag': 'esoterra_core:bittern', 'amount': 100}],
         'results': [item('esoterra_core:magnesium_hydroxide')]})
     G.recipe('mixing/magnesium_chloride', {
         'type': 'create:mixing', 'ingredients': [item('esoterra_core:magnesium_hydroxide'), fluid('hydrochloric_acid', 100)],
@@ -466,7 +468,8 @@ def lang():
         # the fluids
         'item.esoterra_core.bittern_bucket.tooltip.summary': (
             'What _salt water_ boiled down in a heated basin leaves beside its salt, bitter with magnesium chloride. '
-            'With no room for it in the basin it runs off. Stir _slaked lime_ into it for _magnesium hydroxide_.'),
+            'With no room for it in the basin it runs off. Stir _slaked lime_ into it for _magnesium hydroxide_, or '
+            '_chlorine_ through it in a vat for _bromine liquor_.'),
         'item.esoterra_core.molten_potassium_bucket.tooltip.summary': (
             'Keep it away from _water_: it goes off _harder than sodium_, in a lilac flame.'),
         # the anodes

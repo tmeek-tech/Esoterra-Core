@@ -80,7 +80,7 @@ public abstract class FluidTransportBehaviourMixin {
 			PipeConnection.Flow flow = self.getFlow(side);
 			if (flow == null)
 				continue;
-			if (ceiling != null && !ceiling.isAtLeast(FluidHeat.of(flow.fluid))) {
+			if (ceiling != null && !ceiling.isAtLeast(FluidHeat.of(flow.fluid)) || FluidHeat.attacks(state, flow.fluid.getFluid())) {
 				tooHot = true;
 				break;
 			}

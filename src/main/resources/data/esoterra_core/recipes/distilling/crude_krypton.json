@@ -1,0 +1,29 @@
+{
+  "type": "esoterra_core:distilling",
+  "heat": "warm",
+  "processingTime": 200,
+  "still": "air_column",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:crude_krypton",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:krypton",
+      "amount": 929
+    },
+    {
+      "fluid": "esoterra_core:xenon",
+      "amount": 71
+    }
+  ],
+  "boiling_points": [
+    -153,
+    -108
+  ],
+  "close": [
+    false
+  ]
+}

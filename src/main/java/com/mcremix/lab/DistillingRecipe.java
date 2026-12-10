@@ -50,6 +50,10 @@ import net.minecraftforge.items.wrapper.RecipeWrapper;
  * Since 0.40.0 a mixture may carry a trace too little to make a cut of its own, {@code "trace": { "fluid":
  * "esoterra_core:neon", "every": 55000 }}: a mB of it for every so many mB of the mixture split, which the column gathers in
  * its top section and gives up only through its very top (the air's neon, Taran's pick).
+ * <p>
+ * Since 0.123.0 it may carry a heavy trace as well, {@code "heavy": { "fluid": "esoterra_core:crude_krypton", "every":
+ * 81500 }}: one that boils well above its heaviest cut, gathered in its bottom section and given up only through its
+ * very bottom (the air's krypton and xenon, ten times their real share on card 21's pick).
  */
 public class DistillingRecipe extends ProcessingRecipe<RecipeWrapper> {
 	private HeatLevel heat = HeatLevel.WARM;
@@ -67,6 +71,11 @@ public class DistillingRecipe extends ProcessingRecipe<RecipeWrapper> {
 	private Fluid trace;
 	/** mB of the mixture split for each mB of its trace. */
 	private int traceEvery;
+	/** A heavy trace it carries, gathered at the column's very bottom, if any (0.123.0). */
+	@Nullable
+	private Fluid heavy;
+	/** mB of the mixture split for each mB of its heavy trace. */
+	private int heavyEvery;
 
 	public DistillingRecipe(ProcessingRecipeParams params) {
 		super(ModRecipes.DISTILLING, params);
@@ -110,6 +119,17 @@ public class DistillingRecipe extends ProcessingRecipe<RecipeWrapper> {
 	/** mB of the mixture split for each mB of its trace. */
 	public int traceEvery() {
 		return traceEvery;
+	}
+
+	/** The heavy trace it carries, drawn off the column's very bottom, if any. */
+	@Nullable
+	public Fluid heavy() {
+		return heavy;
+	}
+
+	/** mB of the mixture split for each mB of its heavy trace. */
+	public int heavyEvery() {
+		return heavyEvery;
 	}
 
 	/** One fluid to split, in an amount, at least a residue, and cuts that come to no more than the mixture. */
@@ -220,6 +240,14 @@ public class DistillingRecipe extends ProcessingRecipe<RecipeWrapper> {
 			traceEvery = Math.max(1, GsonHelper.getAsInt(given, "every", 1000));
 			trace = fluid == Fluids.EMPTY ? null : fluid;
 		}
+		heavy = null;
+		heavyEvery = 0;
+		if (json.has("heavy")) {
+			JsonObject given = GsonHelper.getAsJsonObject(json, "heavy");
+			Fluid fluid = BuiltInRegistries.FLUID.get(new ResourceLocation(GsonHelper.getAsString(given, "fluid")));
+			heavyEvery = Math.max(1, GsonHelper.getAsInt(given, "every", 1000));
+			heavy = fluid == Fluids.EMPTY ? null : fluid;
+		}
 	}
 
 	@Override
@@ -236,6 +264,9 @@ public class DistillingRecipe extends ProcessingRecipe<RecipeWrapper> {
 		Fluid traced = BuiltInRegistries.FLUID.get(buffer.readResourceLocation());
 		trace = traced == Fluids.EMPTY ? null : traced;
 		traceEvery = buffer.readVarInt();
+		Fluid heavier = BuiltInRegistries.FLUID.get(buffer.readResourceLocation());
+		heavy = heavier == Fluids.EMPTY ? null : heavier;
+		heavyEvery = buffer.readVarInt();
 	}
 
 	@Override
@@ -260,6 +291,12 @@ public class DistillingRecipe extends ProcessingRecipe<RecipeWrapper> {
 			traced.addProperty("every", traceEvery);
 			json.add("trace", traced);
 		}
+		if (heavy != null) {
+			JsonObject heavier = new JsonObject();
+			heavier.addProperty("fluid", BuiltInRegistries.FLUID.getKey(heavy).toString());
+			heavier.addProperty("every", heavyEvery);
+			json.add("heavy", heavier);
+		}
 	}
 
 	@Override
@@ -274,5 +311,7 @@ public class DistillingRecipe extends ProcessingRecipe<RecipeWrapper> {
 		buffer.writeResourceLocation(BuiltInRegistries.FLUID.getKey(reflux == null ? Fluids.EMPTY : reflux));
 		buffer.writeResourceLocation(BuiltInRegistries.FLUID.getKey(trace == null ? Fluids.EMPTY : trace));
 		buffer.writeVarInt(traceEvery);
+		buffer.writeResourceLocation(BuiltInRegistries.FLUID.getKey(heavy == null ? Fluids.EMPTY : heavy));
+		buffer.writeVarInt(heavyEvery);
 	}
 }

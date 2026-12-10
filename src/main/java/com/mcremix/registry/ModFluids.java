@@ -8,6 +8,7 @@ import java.util.Map;
 import com.mcremix.McRemix;
 import com.mcremix.fluids.AcidBlock;
 import com.mcremix.fluids.AmbientLiquidBlock;
+import com.mcremix.fluids.BromineBlock;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.ChemicalFluidType;
 import com.mcremix.fluids.CrudeOilBlock;
@@ -100,6 +101,8 @@ public class ModFluids {
 					: chemical == Chemical.MOLTEN_POTASSIUM
 						? new SodiumBlock(source, p, SodiumBlock.POTASSIUM_BANG, true)
 					: chemical == Chemical.CRUDE_OIL ? new CrudeOilBlock(source, p)
+					// bromine (0.123.0) fumes away into a heavy red-brown cloud
+					: chemical == Chemical.BROMINE ? new BromineBlock(source, p)
 					// liquid air, nitrogen and oxygen boil away, into air, nitrogen and oxygen, freezing what they touch
 					: chemical.cryogenic() ? new CryogenicLiquidBlock(source, () -> boilsInto(chemical).stack(1000),
 						chemical != Chemical.LIQUID_OXYGEN && chemical != Chemical.LIQUID_HYDROGEN, p)
@@ -123,6 +126,8 @@ public class ModFluids {
 			case LIQUID_NITROGEN -> Chemical.NITROGEN;
 			case LIQUID_OXYGEN -> Chemical.OXYGEN;
 			case LIQUID_HYDROGEN -> Chemical.HYDROGEN;
+			// the air column's heavy cut (0.123.0), nearly all krypton
+			case CRUDE_KRYPTON -> Chemical.KRYPTON;
 			default -> Chemical.AIR;
 		};
 	}

@@ -48,7 +48,7 @@ public abstract class SmartFluidTankBehaviourMixin {
 			FluidStack fluid = handler.getFluidInTank(tank);
 			if (fluid.isEmpty())
 				continue;
-			if (ceiling != null && !ceiling.isAtLeast(FluidHeat.of(fluid))) {
+			if (ceiling != null && !ceiling.isAtLeast(FluidHeat.of(fluid)) || FluidHeat.attacks(state, fluid.getFluid())) {
 				tooHot = fluid.copy();
 				break;
 			}

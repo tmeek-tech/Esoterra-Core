@@ -52,14 +52,17 @@ def recipes():
     # the air column's split, lightest first: nitrogen over the top, argon from the middle, oxygen from the bottom; it
     # boils in the world's warmth, so its heat is never asked for. Argon and oxygen boil 3 degrees apart: four extra
     # sections between them, or liquid nitrogen sent back into the top. Since 0.40.0 the air's neon, 18 parts in a
-    # million, gathers at its very top, a mB for every 55 buckets (Taran's pick, for Power Grid's glow tubes)
+    # million, gathers at its very top, a mB for every 55 buckets (Taran's pick, for Power Grid's glow tubes). Since
+    # 0.123.0 its krypton and xenon, which boil well above its oxygen, gather at its very bottom as crude krypton, a mB
+    # for every 81.5 buckets: 11.4 and 0.87 parts in a million, ten times their real share (card 21; gen_halogens)
     G.recipe('distilling/liquid_air', {
         'type': 'esoterra_core:distilling', 'heat': 'warm', 'processingTime': 200, 'still': 'air_column',
         'extra_sections': 4, 'reflux': 'esoterra_core:liquid_nitrogen',
         'ingredients': [fluid('liquid_air', 1000)],
         'results': [fluid('nitrogen', 780), fluid('argon', 10), fluid('oxygen', 210)],
         'boiling_points': [-196, -186, -183], 'close': [False, True, True],
-        'trace': {'fluid': 'esoterra_core:neon', 'every': 55000}})
+        'trace': {'fluid': 'esoterra_core:neon', 'every': 55000},
+        'heavy': {'fluid': 'esoterra_core:crude_krypton', 'every': 81500}})
     # the Ostwald process, done here in one step: ammonia burnt with oxygen over platinum gauze at Searing
     G.recipe('steel_furnace/nitrogen_dioxide', {
         'type': 'esoterra_core:steel_furnace', 'heat': 'searing', 'processingTime': 100, 'catalyst_lasts': 64000,
@@ -324,7 +327,9 @@ def lang():
         'esoterra_core.jei.distilling.air_column_reflux': 'Or %s with liquid nitrogen piped into the top at a reflux ratio of %s',
         'esoterra_core.jei.distilling.close_air_column': 'Boils close to its neighbour: %s more sections between them, or '
                                                    'liquid nitrogen reflux',
-        'esoterra_core.jei.distilling.no_heat': 'No heat: it boils in the world\'s warmth',
+        # short, so it clears the trace and heavy trace slots on the bar's end (0.123.0: it ran under them, and past
+        # the bar's end on a page with neither)
+        'esoterra_core.jei.distilling.no_heat': 'No heat needed',
         'esoterra_core.jei.distilling.trace': (
             'A trace, too little for a cut: 1 mB gathers at the very top for every %s buckets split. A pipe on the top '
             'face of the top section draws it off'),
@@ -346,7 +351,8 @@ def lang():
             'Spilt, it boils away in a moment, freezing water and putting out fire beside it.'),
         'esoterra_core.jei.info.liquid_air': (
             'Made by squeezing air in a Pressurizer, cooling it on coolant in a steel condenser and letting it through '
-            'an expansion valve. The aluminium air column splits it into nitrogen, argon and oxygen. Steel, iron and '
-            'PVC crack with it in them; copper, aluminium, glass and the column take it.'),
+            'an expansion valve. The aluminium air column splits it into nitrogen, argon and oxygen, its neon gathering '
+            'at the top and its krypton and xenon at the bottom. Steel, iron and PVC crack with it in them; copper, '
+            'aluminium, glass and the column take it.'),
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

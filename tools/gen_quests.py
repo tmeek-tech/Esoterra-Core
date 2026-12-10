@@ -588,6 +588,15 @@ c.q('caustic', 3, -2, 'Caustic Soda', 'From lime and kelp', [
 	"Soda ash comes from kelp, fired to ash and washed, as it did for the Scottish islanders who burned kelp for "
 	"glassworks and soapworks in the 1700s, some twenty tonnes of seaweed to a tonne of ash.",
 ], [item('esoterra_core:caustic_soda_bucket')], deps=['hearth:searing', 'bloom_iron:press'])
+# (0.123.0) iodine, the element goal's third stage (gen_halogens): over Caustic Soda, whose kelp ash it comes out of,
+# and caught by the still's coil condenser, which the text names (a line from The Still would cross the tar's)
+c.q('iodine', 3, -3, 'Iodine', 'A violet vapour', [
+	"Stir kelp ash into water under a mixer for kelp liquor, and heat that with sulfuric acid under the mixer: the "
+	"iodine comes off as a violet vapour. Warm iodine goes straight from crystal to vapour, and back to crystal only on "
+	"something cool, so fit a coil condenser to the basin's side with water running through it and the crystals "
+	"collect in the basin. Without one, the iodine drifts off.",
+	"@Ponder: iodine.",
+], [item('esoterra_core:iodine')], deps=['caustic', 'acids:sulfuric'])
 c.q('vat', 4, -2, 'A Vat', 'Closed tanks on scaffolding', [
 	"Stand tanks on a full layer of Create's andesite scaffolding and they form a vat. It's closed, so it keeps the "
 	"gases a basin would lose, and it holds up to four fluids at once in layers.",
@@ -814,6 +823,18 @@ c.q('boron', 4, 1, 'Pure Boron', 'Its oxygen taken by magnesium', [
 	"acid washes the magnesium back out as magnesium chloride, to be split again, and leaves a brown powder: boron.",
 	"Boron was first freed this way in 1808, with potassium where the magnesium is.",
 ], [item('esoterra_core:boron')], deps=['magnesium', 'electricity:boron'])
+# (0.123.0) bromine, the element goal's third stage (gen_halogens): under bittern, which it comes out of. It takes
+# chlorine as well, which the text names: every spot a line from Chlorine reaches crosses the row from salt water to
+# bittern
+c.q('bromine', 2, 2, 'Bromine', 'The bittern turns orange', [
+	"Run chlorine through bittern in a vat and it turns orange as the chlorine frees the bromine, which is how nearly "
+	"all bromine is still made, from brines far saltier than the sea. Boil that liquor in a still or the Steel Column "
+	"at {Warm} and the bromine comes over first, at 59 °C. The spent bittern left behind still gives magnesium.",
+	"Spilt, bromine fumes away in a heavy red-brown cloud that chokes, and it burns through aluminium pipes, pumps and "
+	"tanks. Glass and every other metal hold it.",
+], [{'type': 'advancement', 'advancement': 'esoterra_core:elements/bromine', 'criterion': '',
+	'title': 'Hold any bromine: a flask will do', 'icon': 'esoterra_core:bromine_bucket'}],
+	deps=['bittern', 'glass_lab:vat', 'glass_lab:still'])
 c.q('beryllium', 4, 2, 'Beryllium', 'Out of emerald', [
 	"Emerald fused with soda ash over {Blazing} heat makes beryl frit. Water leaches beryllium hydroxide out of it, "
 	"and hydrofluoric acid turns that into beryllium fluoride. Stir that into molten magnesium and beryllium comes out "
@@ -1100,6 +1121,16 @@ c.q('neon', 1, -1, 'Neon', 'A trace at the very top', [
 	"A mB fills one of Power Grid's neon bulbs or regulator tubes. Neon lights began with leftovers too: a French firm "
 	"liquefying air had neon to spare, and showed the first neon tubes in Paris in 1910.",
 ], [item('powergrid:neon_bulb')], deps=['air_column', 'electricity:vacuum'], optional=True)
+# (0.123.0) krypton and xenon, the element goal's third stage (gen_halogens): the trace at the bottom, under the
+# liquid as neon's is over it
+c.q('krypton', 1, 1, 'Krypton and Xenon', 'A trace at the very bottom', [
+	"Liquid air holds a little krypton and xenon, which boil well above its oxygen and gather at the very bottom of the "
+	"air column as crude krypton, as real air plants find them in the liquid oxygen pooled at the bottom of theirs: a "
+	"mB for every 81.5 buckets split, ten times their share of the air. Only a pipe on the bottom face of its bottom "
+	"section draws it off.",
+	"A second air column splits it, krypton over the top and xenon off the bottom, thirteen to one. Seal each into "
+	"ampoules to keep.",
+], [item('esoterra_core:krypton_ampoule')], deps=['air_column'])
 c.q('nitrogen', 2, 1, 'Liquid Nitrogen', 'The coldest coolant', [
 	"In a water cooler, liquid nitrogen cools six times as fast as water and boils off as nitrogen. A Steel "
 	"Condenser's jacket and radiators won't take it.",
@@ -1524,6 +1555,16 @@ ELEMENT_QUESTS = {
 		"Roasted out of arsenopyrite as fumes that settle as white arsenic, fired grey. Grey arsenic won't melt unless "
 		"it's squeezed: heated, it turns straight to vapour.",
 	]),
+	# (0.123.0) the salts and the air, the goal's third stage (gen_halogens)
+	'bromine': ('esoterra_core:bromine_bucket', [
+		"Chlorine run through bittern turns it orange as the bromine comes free, which is how it was found in 1826, in "
+		"the bittern of a sea-salt works. It's one of only two elements liquid at room temperature, and named for the "
+		"Greek for stench.",
+	]),
+	'krypton': ('esoterra_core:krypton_ampoule', [
+		"Found in 1898 in the last drops of liquid air left to boil away, and named for the Greek for hidden. From 1960 "
+		"to 1983 the metre itself was set by the wavelength of krypton's orange-red light.",
+	]),
 	'strontium': ('esoterra_core:strontium_ingot', [
 		"Fired out of celestine from the lead veins, as the first strontium ore came out of the lead mines at "
 		"Strontian, the Scottish village it's named for. Its salts are what burn red in fireworks.",
@@ -1538,6 +1579,16 @@ ELEMENT_QUESTS = {
 	'antimony': ('esoterra_core:antimony_ingot', [
 		"Melted out of stibnite by iron. Its symbol, Sb, is from stibium, Latin for the stibnite Egyptians ground into "
 		"black eye paint 5,000 years ago.",
+	]),
+	'iodine': ('esoterra_core:iodine', [
+		"Kelp ash liquor heated with sulfuric acid gives off a violet vapour that sets into dark crystals on anything "
+		"cool, as a saltpetre maker saw in 1811 when too much acid went into his seaweed ash. Its name is the Greek for "
+		"violet.",
+	]),
+	'xenon': ('esoterra_core:xenon_ampoule', [
+		"About a ten-millionth of the air, split from krypton in a second column, as it was first split from krypton "
+		"six weeks after krypton was found, in 1898. Its name is the Greek for stranger, and its arc lights cinema "
+		"projectors.",
 	]),
 	'barium': ('esoterra_core:barium_ingot', [
 		"Barite is named from the Greek for heavy. In 1603 a shoemaker in Bologna who dabbled in alchemy roasted some "

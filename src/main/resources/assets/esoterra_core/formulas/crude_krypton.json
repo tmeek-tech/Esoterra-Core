@@ -1,0 +1,25 @@
+{
+  "formula": "Kr + Xe",
+  "fluids": [
+    "esoterra_core:crude_krypton"
+  ],
+  "atoms": [
+    {
+      "l": "Kr",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "l": "Xe",
+      "x": 2.8,
+      "y": 0
+    }
+  ],
+  "signs": [
+    {
+      "s": "+",
+      "x": 1.4,
+      "y": 0
+    }
+  ]
+}

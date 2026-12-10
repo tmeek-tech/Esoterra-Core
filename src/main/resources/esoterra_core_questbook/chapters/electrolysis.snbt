@@ -319,6 +319,34 @@
 		}
 		{
 			dependencies: [
+				"4DD04FA3EFBD2E30"
+				"764E14D4DF0D32B5"
+				"3120A738668C125F"
+			]
+			description: [
+				"Run chlorine through bittern in a vat and it turns orange as the chlorine frees the bromine, which is how nearly all bromine is still made, from brines far saltier than the sea. Boil that liquor in a still or the Steel Column at &eWarm&r and the bromine comes over first, at 59 °C. The spent bittern left behind still gives magnesium."
+				""
+				"Spilt, bromine fumes away in a heavy red-brown cloud that chokes, and it burns through aluminium pipes, pumps and tanks. Glass and every other metal hold it."
+			]
+			id: "2134A1B37323FD53"
+			rewards: [ ]
+			subtitle: "The bittern turns orange"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/bromine"
+					criterion: ""
+					icon: "esoterra_core:bromine_bucket"
+					id: "09730537D3DDDC0C"
+					title: "Hold any bromine: a flask will do"
+					type: "advancement"
+				}
+			]
+			title: "Bromine"
+			x: 3.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
 				"489A50F5A5C7F483"
 				"1B81ED06F8F94D10"
 				"5AF40633E36AE46C"
