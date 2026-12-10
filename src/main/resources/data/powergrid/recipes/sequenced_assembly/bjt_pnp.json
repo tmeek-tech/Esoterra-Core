@@ -18,7 +18,7 @@
       "chance": 3.0
     },
     {
-      "item": "esoterra_core:silicon_wafer",
+      "item": "esoterra_core:p_type_die",
       "chance": 3.0
     }
   ],
@@ -30,7 +30,39 @@
           "item": "powergrid:incomplete_bjt_pnp"
         },
         {
-          "tag": "forge:wires/gold"
+          "item": "esoterra_core:p_type_die"
+        }
+      ],
+      "results": [
+        {
+          "item": "powergrid:incomplete_bjt_pnp"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "powergrid:incomplete_bjt_pnp"
+        },
+        {
+          "item": "esoterra_core:n_type_die"
+        }
+      ],
+      "results": [
+        {
+          "item": "powergrid:incomplete_bjt_pnp"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "powergrid:incomplete_bjt_pnp"
+        },
+        {
+          "item": "esoterra_core:p_type_die"
         }
       ],
       "results": [
@@ -62,7 +94,7 @@
           "item": "powergrid:incomplete_bjt_pnp"
         },
         {
-          "item": "esoterra_core:silicon_wafer"
+          "tag": "forge:wires/gold"
         }
       ],
       "results": [

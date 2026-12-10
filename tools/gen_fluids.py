@@ -166,6 +166,10 @@ LOOKS = {
     'compressed_hydrogen': {'kind': 'gas', 'body': 0xE0EAF6, 'alpha': (117, 157)},
     'helium_3': {'kind': 'gas', 'body': 0xF2EAF4, 'alpha': (97, 137)},
     'butadiene': {'kind': 'gas', 'body': 0xEAE4D8, 'alpha': (115, 155)},
+    # ----- silicon wafers (0.116.0): hydrofluoric acid as clear as water, with a faint green-grey cast; photoresist a
+    # clear amber varnish, thick and glossy, as the first positive resists were
+    'hydrofluoric_acid': {'kind': 'clear', 'body': 0xDEE8E2, 'alpha': 150, 'light': 0xFFFFFF},
+    'photoresist': {'kind': 'oily', 'body': 0xC07A2C, 'alpha': 200, 'light': 0xF2C27A},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

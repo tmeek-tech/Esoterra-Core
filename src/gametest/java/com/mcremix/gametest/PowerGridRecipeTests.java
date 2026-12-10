@@ -11,6 +11,7 @@ import com.mcremix.lab.DistillingRecipe;
 import com.mcremix.registry.ModAir;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModPowerGrid;
+import com.mcremix.registry.ModSilicon;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
@@ -97,12 +98,17 @@ public class PowerGridRecipeTests {
 	 * Since 0.40.0 Power Grid's parts are made as real ones are (Taran's pick): resistors and motor brushes of carbon,
 	 * wire connectors of glass, insulation of PVC, varistors of zinc oxide, magnets of magnetised steel, diodes, chips
 	 * and transistors on silicon wafers, capacitors rolled of aluminium and waxed paper, and a battery of copper and zinc
-	 * in salt water, Volta's pile, so Blazing Acid is not made at all.
+	 * in salt water, Volta's pile, so Blazing Acid is not made at all. Since 0.116.0 the silicon goes by the junctions
+	 * the parts have (the parts card's pick), and since 0.119.0 on dies sawn from the wafers: a diode a P and an N die,
+	 * an NPN transistor N, P and N, a PNP one P, N and P, and chips and static induction transistors an etched die. A
+	 * solar cell is still whole wafers, as real ones are.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void powerGridPartsAreMadeAsRealOnesAre(GameTestHelper h) {
 		ItemStack coke = ModItems.COAL_COKE.asStack(), bakelite = ModItems.BAKELITE.asStack(),
-			pvc = ModItems.PVC_SHEET.asStack(), wafer = ModPowerGrid.SILICON_WAFER.asStack();
+			pvc = ModItems.PVC_SHEET.asStack(), p = ModSilicon.P_TYPE_DIE.asStack(), n = ModSilicon.N_TYPE_DIE.asStack(),
+			etched = ModSilicon.ETCHED_DIE.asStack(), pWafer = ModSilicon.P_TYPE_WAFER.asStack(),
+			nWafer = ModSilicon.N_TYPE_WAFER.asStack(), etchedWafer = ModSilicon.ETCHED_WAFER.asStack();
 		Recipe<?> resistor = recipe(h, "crafting/resistor");
 		h.assertTrue(takes(resistor, coke) && takes(resistor, bakelite) && resistor.getResultItem(
 			h.getLevel().registryAccess()).getCount() == 4, "four resistors should be made of coke on Bakelite");
@@ -114,11 +120,31 @@ public class PowerGridRecipeTests {
 			h.assertTrue(takes(recipe(h, insulated), pvc), insulated + " should be insulated with PVC");
 		h.assertTrue(takes(recipe(h, "crafting/varistor"), ModPowerGrid.ZINC_OXIDE.asStack()),
 			"a varistor should be zinc oxide");
-		for (String chip : new String[] { "crafting/diode", "crafting/vfet", "mechanical_crafting/integrated_circuit" })
-			h.assertTrue(takes(recipe(h, chip), wafer), chip + " should be made on a silicon wafer");
-		h.assertTrue(recipe(h, "sequenced_assembly/bjt_npn") instanceof SequencedAssemblyRecipe bjt
-			&& bjt.getSequence().stream().anyMatch(step -> takes(step.getRecipe(), wafer)),
-			"a transistor should be made on a silicon wafer");
+		Recipe<?> diode = recipe(h, "crafting/diode");
+		h.assertTrue(takes(diode, p) && takes(diode, n) && !takes(diode, etched) && !takes(diode, pWafer)
+			&& !takes(diode, nWafer), "a diode should be a P and an N die, not whole wafers");
+		for (String chip : new String[] { "crafting/vfet", "mechanical_crafting/integrated_circuit" })
+			h.assertTrue(takes(recipe(h, chip), etched) && !takes(recipe(h, chip), p) && !takes(recipe(h, chip), etchedWafer),
+				chip + " should be made on an etched die, not a whole etched wafer");
+		for (String bjt : new String[] { "bjt_npn", "bjt_pnp" }) {
+			Recipe<?> assembly = recipe(h, "sequenced_assembly/" + bjt);
+			h.assertTrue(assembly instanceof SequencedAssemblyRecipe, bjt + " should be put together on a belt");
+			ItemStack outer = bjt.equals("bjt_npn") ? n : p, inner = bjt.equals("bjt_npn") ? p : n;
+			var layers = ((SequencedAssemblyRecipe) assembly).getSequence().stream()
+				.filter(step -> takes(step.getRecipe(), p) || takes(step.getRecipe(), n))
+				.map(step -> takes(step.getRecipe(), outer) ? "outer" : takes(step.getRecipe(), inner) ? "inner" : "?")
+				.toList();
+			h.assertTrue(layers.equals(java.util.List.of("outer", "inner", "outer")),
+				bjt + " should be three dies by its junctions, laid " + layers);
+			h.assertTrue(((SequencedAssemblyRecipe) assembly).getSequence().stream()
+					.noneMatch(step -> takes(step.getRecipe(), pWafer) || takes(step.getRecipe(), nWafer)),
+				bjt + " should take no whole wafer");
+		}
+		var solar = ((SequencedAssemblyRecipe) recipe(h, "sequenced_assembly/solar_panel")).getSequence();
+		h.assertTrue(solar.stream().anyMatch(step -> takes(step.getRecipe(), pWafer))
+				&& solar.stream().anyMatch(step -> takes(step.getRecipe(), nWafer))
+				&& solar.stream().noneMatch(step -> takes(step.getRecipe(), p) || takes(step.getRecipe(), n)),
+			"a solar cell should be whole wafers, a P one and an N one, as real ones are");
 		h.assertTrue(takes(ours(h, "magnetization/magnet"), ModItems.STEEL_INGOT.asStack())
 			&& gone(h, "magnetization/andesite_alloy"), "a magnet should be magnetised steel, not andesite alloy");
 		h.assertTrue(takes(ours(h, "coiling/capacitor"), ModItems.ALUMINIUM_SHEET.asStack()) && gone(h, "crafting/capacitor"),
@@ -135,22 +161,20 @@ public class PowerGridRecipeTests {
 	 * Silicon purified the real way (Taran's pick): quartz pressed with coke into a briquette is reduced in the Arc
 	 * Furnace to crude silicon, which, lying in a Steel Furnace at Hot, turns hydrogen chloride into crude
 	 * trichlorosilane and hydrogen, wearing away an item a batch. Distilled clean of its iron, the trichlorosilane and
-	 * hydrogen piped in beside it lay polysilicon down in the tray at Blazing, giving the hydrogen chloride back; it is
-	 * melted into an ingot in the Arc Furnace and sawn into eight wafers.
+	 * hydrogen piped in beside it lay polysilicon down in the tray at Blazing, giving the hydrogen chloride back. Since
+	 * 0.116.0 a Crystal Puller grows it into a boule, not the Arc Furnace into an ingot (SiliconTests).
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 600)
 	public static void siliconIsPurifiedThroughTrichlorosilane(GameTestHelper h) {
 		h.assertTrue(ours(h, "compacting/quartz_briquette") instanceof ProcessingRecipe<?> briquette
 			&& takes(briquette, new ItemStack(Items.QUARTZ)) && takes(briquette, ModItems.COAL_COKE.asStack()),
 			"a quartz briquette should be pressed from quartz and coke");
-		h.assertTrue(takes(ours(h, "arc_furnace/crude_silicon"), ModPowerGrid.QUARTZ_BRIQUETTE.asStack())
-			&& takes(ours(h, "arc_furnace/silicon_ingot"), ModPowerGrid.POLYSILICON.asStack()),
-			"the Arc Furnace should reduce the briquette and melt polysilicon into an ingot");
+		h.assertTrue(takes(ours(h, "arc_furnace/crude_silicon"), ModPowerGrid.QUARTZ_BRIQUETTE.asStack()),
+			"the Arc Furnace should reduce the briquette");
+		h.assertTrue(h.getLevel().getRecipeManager().byKey(McRemix.asResource("arc_furnace/silicon_ingot")).isEmpty(),
+			"polysilicon should no longer be cast into an ingot");
 		h.assertTrue(DistillingRecipe.find(h.getLevel(), Chemical.CRUDE_TRICHLOROSILANE.stack(1000)).isPresent(),
 			"crude trichlorosilane should distil");
-		h.assertTrue(ours(h, "cutting/silicon_wafer").getResultItem(h.getLevel().registryAccess())
-			.is(ModPowerGrid.SILICON_WAFER.get()) && ours(h, "cutting/silicon_wafer").getResultItem(
-				h.getLevel().registryAccess()).getCount() == 8, "an ingot should saw into eight wafers");
 
 		SteelFurnaceBlockEntity crude = SteelFurnaceTests.fed(h, p(3, 2, 4), Chemical.WOOD_SPIRIT.stack(2),
 			Chemical.HYDROGEN_CHLORIDE.stack(600));

@@ -11244,3 +11244,218 @@ before and after and the soot at each heat.
 
 **Known gaps** (not to fix unless asked): the soot card and cards 10 to 12 are unanswered, so those choices are
 Claude's picks and can change. The hearth's smudges are mostly under the charge.
+
+## 156. Silicon wafers grown as real ones are: a Crystal Puller, P-type and N-type doping, and rainbow etched wafers (0.116.0)
+
+Taran (2026-12-10, 02:09 UTC): "Can you make a more realistic recipe chain for silicon wafers and add p and n type
+doping? Give etched wafers a shiny rainbow texture." Nine design cards went up at about 02:30 UTC (memory:
+silicon-wafer-cards); this was built on Claude's pick on each while they wait. 0.40.0's purification (crude silicon,
+trichlorosilane, the Siemens tray's polysilicon) is kept; the Arc Furnace's cast silicon ingot and the eight wafers
+sawn from it are gone. Built on dev 604881ee (0.115.0, #112 and #113).
+
+- **The Crystal Puller** (card 1, the Czochralski process; `com.mcremix.silicon`: `CrystalPullerBlock`,
+  `CrystalPullerHeadBlock`, their block entities and `CrystalPullingRecipe`; `registry/ModSilicon`): a furnace block,
+  placed with its pull chamber on top (breaking either breaks both and drops the one item). Its charge, two
+  Polysilicon, a dopant and a **Quartz Crucible** (a quartz block fused in the Arc Furnace, 16 kJ), goes in by hand,
+  funnel, chute or hopper at the furnace or the chamber's sides, and drops into the crucible once all of it is there.
+  Over **Blazing** heat it melts in ten seconds (`MELT_TICKS`), glowing through the viewport; then the chamber's shaft
+  draws the crystal up on its seed, 1,200 ticks at 16 RPM and proportionally longer slower
+  (`CrystalPullingRecipe.progressAt`), using 250 mB of **argon** piped into the furnace's side as it grows. The chamber
+  takes 4 su an RPM. Too cold, the melt freezes back a little at a time and waits; with no argon or the shaft still,
+  the crystal waits. The finished **boule** waits in the chamber for an empty hand or a funnel; the crucible is spent.
+  Broken before the charge melts, it gives the charge back, but not the crucible. The recipe type
+  `esoterra_core:crystal_pulling` names the heat, the top speed (`max_speed`) and the processing time.
+- **Too fast** (card 8): past the recipe's top speed, 16 RPM, the crystal is melted back and the pull starts over, with
+  smoke and a hiss at the viewport. Nothing else is lost.
+- **Doping** (card 2, into the melt): **Boron Oxide** grows a **P-Type Boule**, **Red Phosphorus** an **N-Type Boule**.
+- **Dopants** (card 3). **Borax** comes out of rock salt (`gen_ores.GANGUE`: mined, 8% a block, 15% at Fortune III,
+  never with Silk Touch; crushed, 12%); with 100 mB of sulfuric acid in a heated basin it gives two **Boric Acid**,
+  fired Hot into Boron Oxide. Three bone meal, a quartz, a coke and 50 mB of pitch compacted make a **Phosphate
+  Briquette**, which the Arc Furnace (24 kJ) turns into two Red Phosphorus, the electric furnace's way since 1888.
+- **Wafers** (card 4): a saw slices a boule into 16 **sawn wafers**; on one assembly line a deployer laps each with
+  alumina, a spout etches the saw damage off with 25 mB of caustic soda and a deployer polishes it with sandpaper, which
+  wears: a **P-Type** or **N-Type Wafer**.
+- **The etched wafer** (card 5, the photolithography loop): a polished wafer of either type fires Searing into an
+  **Oxidized Wafer**; then three loops of 25 mB of **Photoresist** from a spout, a deployer holding a **Photomask**
+  (glass pane, paper and an iron nugget, shapeless; kept), 25 mB of caustic soda to develop and 25 mB of **Hydrofluoric
+  Acid** to etch give an **Etched Wafer**. Photoresist: a naphthol, 100 mB of phenol and 100 mB of formaldehyde in a
+  heated basin, 250 mB (a novolac with its light-sensitive diazo part, as Kalle's first positive resists were).
+- **Hydrofluoric acid** (card 6). **Fluorite** comes out of galena and sphalerite veins as their gangue (mined, 6% a
+  block, 12% at Fortune III, never with Silk Touch; crushed, 15%, galena's in Create's lead ore recipe, which the mod
+  took over in 0.45.0); with 250 mB of sulfuric acid in a heated basin it gives 250 mB of hydrofluoric acid, water-clear,
+  poured as the other acids are. It eats glass (`fluids/Etching`, the fluid tag `esoterra_core:etches_glass`): flowing
+  through a windowed pipe (Create's glass pipe or any of this mod's), it fizzes, the fume thickening and the glass
+  creaking, for two to three seconds (`Etching.GIVES_AFTER`, staggered by position), then the pipe gives way, dropping
+  the pipe it was made from, and what flows spills from the gap (in `FluidTransportBehaviourMixin`). Lab glass holding
+  it cracks at once, cold or hot, and shatters as cracked glass does (`LabGlass.etched`); a hand flask, or a flask in a
+  bench, won't take it (`FlaskItem.takes`). Tanks, steel and plastic hold it.
+- **Power Grid's parts** (card 7, by junction): a **diode** is a P-type and an N-type wafer with solder and a copper
+  plate; an **NPN transistor** gets N, P and N wafers deployed onto its can, a **PNP** P, N and P; a **solar panel** a
+  P-type wafer then an N-type; the **integrated circuit** and the **static induction transistor** take an etched wafer.
+- **Looks** (card 9, the flats and a faint tint; `tools/art_silicon.py`, hand-drawn): wafers are discs 14 pixels across
+  with SEMI's flats for <100> wafers, a long primary flat at the bottom and a short secondary one at the left of a
+  P-type wafer and the top of an N-type, P a shade warm and N a shade cool; polished, a mirror in diagonal bands of
+  light; sawn, matte with the saw's lines; oxidized, the royal blue of a thermal oxide. The etched wafer is a grid of
+  dies throwing the light back as a rainbow that runs across it (eight frames, blended, two seconds round), its streets
+  silver and a fixed glint on the light's streak; two other rainbow looks are kept in `art_silicon.OPTIONS` for a look
+  card. Boules have their seed cone and tail. The puller is the steel casing's plate with a round viewport, lit when
+  it melts; inside, `client/CrystalPullerRenderer` draws the glowing crucible, the melt sinking as the crystal grows and
+  the boule turning on its seed rod, P warm and N cool.
+- **Text and teaching**: tooltips on everything new; goggles on the puller and its chamber (what it waits for, the melt,
+  the pull, the argon); a JEI page (`CrystalPullingCategory`: the puller over a superheated burner, its crystal rising
+  and turning, the heat and top speed on its bar); a Ponder scene (`SiliconScenes`, `silicon/crystal_puller`: the
+  charge, the heat, the argon, the pull, melting back past 16 RPM, the boule); structural formulas for borax, boric
+  acid, boron oxide, fluorite, hydrogen fluoride and photoresist (a unit of novolac and the diazonaphthoquinone; red
+  phosphorus shows P); and the quest book's Electricity chapter: the Crystal Puller (a milestone), Boron, Red
+  Phosphorus, Silicon Wafers (P and N; the old quest's key kept), Hydrofluoric Acid, Photoresist and Etched Wafers (a
+  milestone), which the Rocket Nose's quest now waits on.
+
+**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.116.0.jar`, 11,281,949 bytes, SHA-256
+`8659d492…d23498b9`, its `mods.toml` 0.116.0, holding the puller's models, its Ponder schematic and the new formulas.
+GameTests 793 of 793 plain, 801 of 801 with `-Pcompanions` and 793 of 793 with `-Pquests` after the last change to code
+the tests read (then only the JEI page's heat tooltip changed). `SiliconTests`, nine: a charge melted and drawn into a
+P-type boule by a funnel's charge; red phosphorus growing an N-type one; melting back past 16 RPM; waiting for Blazing
+heat, argon and a turning shaft; a broken puller giving its unmelted charge back but the crucible; every step of the
+wafer chain as the real process (saw, lap, etch, polish, oxide, three loops, the parts by junction); fluorite and borax
+from veins and rock salt, never with Silk Touch; hydrofluoric acid eating Create's and a steel windowed pipe but not
+plain steel ones; lab glass cracking and spilling it. `PowerGridRecipeTests`, `FormulaTests`, `OreTests` and
+`TinLeadTests` follow the new wafers, formulas and gangue. The first whole run failed three: photoresist showed no
+formula (now drawn: a unit of novolac and the diazonaphthoquinone), the windowed-pipe test looked for the dropped pipe
+after the spilled acid had washed it off (now watched for as it falls), and a test looked for galena's crushing under
+the mod's id (it is Create's lead ore recipe). The generators write the same bytes run again (`gen_assets.py`;
+`gen_quests.py`, 15 chapters and 176 quests). The Ponder audit passes the puller's scene, eight keyframes: no missing
+blocks or keys, no text over the buttons or under the title. In a dev client on a dev server (no shaders): two pullers
+over superheated Blaze Burners charged by commands, each melting in ten seconds and drawing its boule in a minute at
+16 RPM, by day and by night; the crystal rising in the chamber's window and the finished boule hanging in it; every
+new item in frames; JEI's Crystal Pulling page and its tooltips. Found there and put right: the page's heat tooltip
+ended "at least" without naming the heat. One review round, its fixes put right with a GameTest each where one can see
+it: a furnace whose chamber a drill or an explosion took vanished without dropping itself (now it comes down a tick
+later and drops once, `losingItsChamberDropsThePullerOnce`); a pack's recipe with a top speed of 0 could never be
+pulled (read as 1 RPM, `aTopSpeedOfNothingIsReadAsOneRpm`); argon is checked for a whole step before it is taken; and a
+click on a puller whose charge slots are full is answered alike on the client and the server. `SiliconTests` 11 of 11
+after them, and the jar built again. Pictures in `builds/screenshots/0.116.0`, with the three etched wafer looks
+moving.
+
+**Known gaps** (not to fix unless asked): the nine cards are unanswered, so every choice above is Claude's pick and can
+change. A puller moved by a Create contraption, Esoterra: Depths loaded with it, and the jar on a real Forge server
+were not tried. Create's fluid tanks have windows, and hydrofluoric acid leaves them alone. A charge already in the
+crucible is lost if a datapack takes its recipe away before it is pulled. Worlds from before 0.116.0 lose their Silicon
+Ingots and Silicon Wafers (no old-world work, Taran 2026-11-28).
+
+## 157. The Beehive Oven's slanted roof two blocks high again (0.117.0)
+
+Taran (2026-12-10, 11:13 UTC): "Can you change the model back to a two block high slanted roof?" 0.113.0 had put the
+cone in the top block alone (Taran, 2026-12-09 20:29 UTC); this puts 0.112.0's shape back, in 0.115.0's fire bricks with
+the soot inside. Built on dev 6708c071 (0.116.0).
+
+- **The shape** (`tools/gen_oven.py`): the walls run straight up to 36 pixels (`WALL_TOP`, part way up the third block,
+  the chamber's roof), the cone narrows from there across the rest of the third block and most of the fourth to 57
+  (`CONE_TOP`, radius 7), and the chimney collar sits on it to the top of the fourth block, as in 0.112.0. The cone
+  passes through 48 at the radius that keeps it straight (`R48`), so each course's body model ends where the next one
+  starts. The separate upper-wall texture of 0.113.0 is gone (`upper_wall.png`); the cone wraps the fire bricks as
+  before, and the front's arch and door tunnel stop at `WALL_TOP`.
+- **Collision** (`BeehiveOven.WALL_TOP` 36, `CONE_TOP` 57): the cone's boxes step in three pixels at a time from the
+  walls' top, as in 0.112.0.
+- Unchanged: the Fire Bricks, their soot (burning off as the brick glows), the oven's chamber, vault, crown and flue
+  inside, its heat and recipes.
+
+
+## 158. Elements on their own show their Bohr models (0.118.0)
+
+Taran (2026-12-10, 11:07 UTC): "Can you make the tooltips of elements on their own show a stylized Bohr model?" Seven
+cards went up at about 11:15 UTC (what counts, the paired gases, when it shows, motion, look, caption, outer
+electrons); this was built on Claude's pick on each while they wait (memory: bohr-model-cards). It takes the place of
+0.26.0's lone symbol. Built on dev 9d07bff0 (0.117.0); 0.117.0 was claimed twice at 11:20, and this took 0.118.0.
+
+- **The table** (`com.mcremix.element`: `Element`, `PeriodicTable`): all 118 elements in order, each with its symbol,
+  its name as the mod spells it (aluminium, sulfur, caesium), its colour, its state at room temperature, its family,
+  its group (0 for the two rows under the table, lanthanum to lutetium and actinium to lawrencium) and its electrons
+  shell by shell. The shells are each ground state's configuration from PubChem's periodic table, summed by shell,
+  with lawrencium's last electron in 7p (2 8 18 32 32 8 3). Palladium (2 8 18 18) is the one element whose shells are
+  one fewer than its period. Colours: the 25 the formulas already drew, and Jmol's CPK colours for the rest, lightened
+  to at least 64% lightness and at most 80% saturation; `StructuralFormula.COLOURS` is now this table's.
+- **What is each element on its own** (`Elements`): the item and fluid tags `esoterra_core:elements/<name>`, and
+  `esoterra_core:elements` holding them all, written by `tools/gen_elements.py` from `tools/elements.py`'s `WHAT`
+  (buckets and flowing forms included). `Elements.Index` is rebuilt from the tags on `TagsUpdatedEvent`, on both
+  sides: items, fluids by type, fluids by name (JEI's fluid tooltips), every bucket of a tagged fluid, and a filled
+  flask as what it holds. An item in two tags counts as the lighter element's.
+- **The drawing** (`BohrModel`, common, so the GameTests check it; `client/BohrTooltipRenderer` draws it):
+  everything on whole GUI pixels. The nucleus is a midpoint-circle disc, radius 6 or what the symbol needs, filled at
+  28% of the element's colour over the tooltip's ground (`0x100010`) with an 85% rim; shells every 4 pixels
+  (`STEP`), rings in `0x4A4060`; electrons 3x3 dots, solid cross and faint (`0x59`) corners, inner shells
+  `0x96AACD`, the outer one `0xEBFAFF`. Shell k turns once in 3(k+1) s, from `k * 0.37` rad round, so each comes
+  round whole in 1,260 s (`CYCLE`). The caption is `tooltip.esoterra_core.element`, "%s · %s". The layout is cached
+  per element and laid out again when resources reload or the font's widths change.
+- **Pairs** (hydrogen, nitrogen, oxygen and the halogens): each atom's inner shells as above, its outer ring
+  `BOND_STEP` 9 beyond them, the two rings overlapping by `OVERLAP` 8; the shared electrons, two a bond, side by side
+  two pixels either side of the middle, rows four pixels apart; the rest of each outer shell in pairs on the far side.
+  Iodine's pair, the widest, is 119 pixels; oganesson, the widest single atom, 75.
+- **Formulas**: the 21 element formula files are gone, and so are 0.25.0's molecules of chlorine, hydrogen, nitrogen
+  and oxygen; `FormulaTooltips` draws a formula if there is one, else the element's model, by item, by fluid or by
+  JEI's fluid name. A pack's formula of one element still draws its symbol alone (`isElement`).
+- **Tests**: `ElementTests` (5): the table (order, shells summing to the number, no shell past 2n², groups, the f-block,
+  spot checks), colours light enough for a tooltip and the same as the formulas', every name in the lang file, the
+  tags and index (items, buckets, flowing fluids, JEI names, flasks; alloys, compounds and ores are none), and every
+  model's geometry: inside its bounds, its symbol inside its nucleus, every electron there (twice for a pair, the
+  shared ones inside both outer rings), and no two electrons' solid pixels ever on one pixel over a minute of turning
+  (on neighbouring shells their faint corners may touch). `FormulaTests` now expects the element chemicals to show
+  their models, not formulas.
+- **For later elements**: the "Map every element to a source" thread's periodic-table chapter reads `tools/elements.py`
+  (`grid` lays out the table, `WHAT` the tags); Taran chose that any pure form counts for an element's quest (11:36 UTC),
+  which is these tags.
+
+## 159. Parts built on dies sawn from the wafers (0.119.0)
+
+Taran (2026-12-10, 12:05 UTC): "Can you make components crafted with dies cut from wafers instead of using the whole
+wafer?" Seven cards went up from about 12:12 UTC (which dies, dies a wafer, what dices, solar panels, the edge, the
+blade, the etched die's look; memory: silicon-dies-cards); this was built on Claude's pick on each while they wait.
+Built on dev e68f0562 (0.118.0).
+
+- **Dicing** (cards 2, 3 and 5): a saw cuts a polished P-type or N-type wafer, or an etched wafer, into the four whole
+  dies inside its rim, as many as the etched wafer's picture shows (`gen_silicon.DIES_PER_WAFER`, `dice()`; Create's
+  `cutting` recipes `cutting/p_type_wafer`, `cutting/n_type_wafer` and `cutting/etched_wafer`, 200 ticks at Create's
+  speed, divided by the blade's). The part-dies round the rim are lost, as real fabs throw their edge dies away. New
+  items in `registry/ModSilicon`: **P-Type Die**, **N-Type Die** and **Etched Die**, all three in the item tag
+  `esoterra_core:dies`.
+- **The parts** (cards 1 and 4; `gen_powergrid`, `gen_assets`' integrated circuit): a **diode** is a P die and an N
+  die with solder and a copper plate; an **NPN transistor** gets N, P and N dies deployed onto its can, a **PNP** P, N
+  and P, a failed can giving back an outer die now and then where it gave a wafer; the **integrated circuit** and the
+  **static induction transistor** take an etched die. The **solar panel** keeps its P-type and N-type wafers, a whole
+  wafer each, as a real cell is.
+- **Blades** (card 6, any blade but gold): silicon is as hard as stone, and a gold blade, too soft for stone, sawed it
+  until now. The item tag `esoterra_core:sawn_as_stone` holds both boules and the three wafers a saw cuts, and
+  `SawBlades.canUse(recipe, item)` keeps a gold blade from any recipe for an item in it, as from stonecutting:
+  `SawBlockEntityMixin` passes the item on the blade, and it skates off uncut, throwing sparks. The gold blade's tooltip
+  and goggle line say silicon too.
+- **Looks** (card 7; `tools/art_silicon.py`, hand-drawn): a die is its wafer cut square and seen face on, ten pixels
+  across (`DIE_AT`, `DIE`), the saw's cut edge a pixel thick along its bottom and right (`DIE_EDGE`), outlined as the
+  wafers are. P and N dies are their wafer's mirror in the same diagonal bands, tinted by type more strongly than the
+  wafers (`DIE_TINT`), since a square has no flats to tell them by. The etched die is the etched wafer's rainbow
+  (eight frames, blended, `ETCHED_FRAMETIME`) inside a margin of bare silver silicon, two bond pads on each side
+  (`DIE_PADS`); the rainbow alone and pads all round are kept in `art_silicon.OPTIONS['etched_die']` for the card.
+- **Text and teaching**: tooltips on the three dies; the wafers' tooltips now say a saw dices them into four dies for
+  diodes and transistors, and that whole they are a solar cell's back and face; the etched wafer's that a saw cuts out
+  its four whole dies. P and N dies are silicon on their own (`tools/elements.py`), so their tooltips draw silicon's
+  Bohr model; an etched wafer or die is not. The quest book's Electricity chapter has a **Dies** quest after Silicon
+  Wafers (P and N dies; a real dicing saw's diamond blade is thinner than a hair).
+
+**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.119.0.jar`, 11,319,777 bytes, SHA-256
+`f91d4d73…29b2bed6`, its `mods.toml` 0.119.0, holding the dies' models and textures, the dicing recipes and both tags.
+GameTests 801 of 801 plain, 809 of 809 with `-Pcompanions` and 801 of 801 with `-Pquests`. `SiliconTests`: each wafer's
+cutting gives four of its own die and nothing else, and `aSawDicesWafersButAGoldBladeIsTooSoft` runs three saws at 64
+RPM: an iron blade dices a P wafer and a diamond one an etched wafer into four dies each, an N wafer skates off a gold
+blade whole with no die, and a gold blade refuses the boule's slicing that an iron one takes. `PowerGridRecipeTests`:
+the diode, the transistors, the integrated circuit and the static induction transistor take dies and no wafers, the
+solar panel's sequence its wafers and no die. `ElementTests`: P and N dies are silicon, etched wafers and dies are no
+element. The generators write the same bytes run again (`gen_assets.py`; `gen_quests.py`, 15 chapters and 177 quests).
+In a dev client on a dev server (no shaders): iron saws dicing a P wafer and an etched wafer into four dies each and a
+gold one letting an N wafer through whole with sparks; the six silicon items in frames; JEI's sawing page, the P die's
+uses (the diode), the NPN transistor's sequence, and the P die's tooltip drawing silicon's Bohr model. One review round,
+two small findings fixed: JEI shows the gold blade on Create's sawing tab, where it does cut logs, so the boules'
+tooltips now say a gold blade won't cut them; and `ElementTests` checks the N die as well as the P. Pictures in
+`builds/screenshots/0.119.0`, with the three etched die looks moving.
+
+**Known gaps** (not to fix unless asked): the seven cards are unanswered, so every choice above is Claude's pick and
+can change. A saw on a moving contraption, Esoterra: Depths loaded with it, and the jar on a real Forge server were not
+tried. Worlds from before 0.119.0 keep any diodes and transistors already made; wafers held for them now want dicing
+first (no old-world work, Taran 2026-11-28).

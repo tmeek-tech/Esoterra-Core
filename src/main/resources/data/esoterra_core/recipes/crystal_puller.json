@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "PGP",
+    "ECE"
+  ],
+  "key": {
+    "S": {
+      "item": "esoterra_core:steel_shaft"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "E": {
+      "item": "esoterra_core:carbon_electrode"
+    },
+    "C": {
+      "item": "esoterra_core:steel_casing"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:crystal_puller"
+  }
+}

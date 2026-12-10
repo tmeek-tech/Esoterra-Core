@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:crude_silicon",
+    "esoterra_core:polysilicon",
+    "esoterra_core:p_type_boule",
+    "esoterra_core:n_type_boule",
+    "esoterra_core:sawn_p_type_wafer",
+    "esoterra_core:sawn_n_type_wafer",
+    "esoterra_core:p_type_wafer",
+    "esoterra_core:n_type_wafer",
+    "esoterra_core:p_type_die",
+    "esoterra_core:n_type_die"
+  ]
+}

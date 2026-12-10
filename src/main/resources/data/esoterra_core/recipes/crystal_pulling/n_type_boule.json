@@ -1,0 +1,29 @@
+{
+  "type": "esoterra_core:crystal_pulling",
+  "heat": "blazing",
+  "max_speed": 16,
+  "processingTime": 1200,
+  "ingredients": [
+    {
+      "item": "esoterra_core:polysilicon"
+    },
+    {
+      "item": "esoterra_core:polysilicon"
+    },
+    {
+      "item": "esoterra_core:red_phosphorus"
+    },
+    {
+      "item": "esoterra_core:quartz_crucible"
+    },
+    {
+      "fluid": "esoterra_core:argon",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:n_type_boule"
+    }
+  ]
+}

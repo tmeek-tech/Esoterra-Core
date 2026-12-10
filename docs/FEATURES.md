@@ -305,8 +305,17 @@ oxide and insulators glass, and the battery is copper and zinc in salt water. Re
 multimeter, diodes, transistors and chips are soldered: two parts tin to one of lead, alloyed in the crucible, cast
 into bars and drawn into **Solder Wire** on the Coil Winder. Chips, transistors, diodes and solar
 panels are made on **silicon wafers**: quartz reduced with coke in the Arc Furnace, worked into trichlorosilane with
-hydrogen chloride in a Steel Furnace, distilled, laid down as polysilicon by hydrogen at Blazing, melted into an ingot
-and sawn. The **Sodium-Sulfur Battery** holds four times what Power Grid's Battery does at a steadier voltage, and comes
+hydrogen chloride in a Steel Furnace, distilled and laid down as polysilicon by hydrogen at Blazing. A **Crystal
+Puller** melts polysilicon with a dopant in a quartz crucible over Blazing heat and, under argon, draws one crystal up
+out of the melt as its shaft turns, at 16 RPM at most (faster, the crystal melts back): boron oxide, from the borax in
+rock salt, grows **P-type** silicon, and red phosphorus, from bone meal in the Arc Furnace, **N-type**. Sawn, lapped,
+etched and polished on the belt, the wafers are diced by a saw into the four whole **dies** inside each one's rim, and
+Power Grid's parts are built of dies by junction: a diode is a P die and an N die, transistors N-P-N or P-N-P; a solar
+panel takes whole wafers, N on P, as real cells do. Fired with an oxide and taken three times through photoresist, a
+photomask, caustic developer and **hydrofluoric acid** (fluorite from lead and zinc veins, in sulfuric acid), a wafer
+becomes an **Etched Wafer**, drawn in a drifting rainbow sheen, which a saw dices into the **etched dies** chips and
+static induction transistors are built on. A gold saw blade, too soft for stone, is too soft for silicon.
+Hydrofluoric acid eats glass: it etches through windowed pipes and cracks lab glass. The **Sodium-Sulfur Battery** holds four times what Power Grid's Battery does at a steadier voltage, and comes
 full, but works only hot: it needs Warm heat or hotter under every block of its bottom, and cold it keeps its charge but
 gives and takes none. It is built on the assembly line from a Steel Casing, beta-alumina tubes (alumina and soda ash
 fired at Blazing) and spouted molten sodium and molten sulfur; the crucible melts sulfur. The **Lead-Acid Battery**,
@@ -664,9 +673,14 @@ alone. Delete the folder to get the mod's book back; quest progress is kept.
 (carbon grey, hydrogen white, oxygen red, chlorine green, sodium violet, and so on) and the formula written out
 underneath: this mod's chemicals and their buckets, Create's limestone, and Minecraft's water, ice, snow, sugar,
 quartz, clay, calcite, dripstone and bone meal. Polymers show their repeat unit, salts their ions, sugars their rings.
-A material of one element (a metal's ingots, nuggets, sheets, blocks and melt, molten sodium, diamond) shows just its
-symbol in its colour.
 A resource pack can change them or add more under `assets/<namespace>/formulas`.
+
+**Bohr models.** An element on its own (a metal's ingots, nuggets, sheets, wires, blocks and melt, diamond, silicon,
+sulfur, red phosphorus, molten sodium, and gases such as hydrogen, oxygen and argon) draws its Bohr model in the same
+place: its nucleus in the element's colour with the symbol on it, its shells as rings, and its electrons going round,
+the outer shell's brightest, with its name and atomic number under it. Hydrogen, nitrogen, oxygen and the halogens
+are drawn as the pairs they go about in, two atoms sharing electrons between them. What counts as each element is the
+item and fluid tag `esoterra_core:elements/<name>`, which a pack can add to; the table behind it holds all 118.
 
 **Looks.** Brass parts are clean polished clockwork with no red: smooth bevelled plates with one fine inset line,
 plain bushings where shafts come out, a slender 3 px arbor with no collars, a hoop across the large cog's spokes, a

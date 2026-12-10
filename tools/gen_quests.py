@@ -631,10 +631,61 @@ c.q('polysilicon', 3, 2, 'Polysilicon', 'As pure as anything gets', [
 	"chloride back for another round. Chip-grade silicon is 99.9999999% pure: nine nines, or one stray atom in a "
 	"billion.",
 ], [item('esoterra_core:polysilicon')], deps=['crude_silicon', 'acids:hydrochloric', 'steel_furnace:blazing'])
-c.q('wafers', 4, 2, 'Silicon Wafers', 'What chips are made on', [
-	"Melt polysilicon into an ingot in the Arc Furnace and saw it into wafers. Power Grid's diodes, transistors, chips "
-	"and solar panels are all built on them.",
-], [item('esoterra_core:silicon_wafer')], deps=['polysilicon'])
+# 0.116.0 (Taran, 2026-12-10: "a more realistic recipe chain for silicon wafers", P and N doping and shiny rainbow
+# etched wafers): the crystal is pulled, not cast, its dopant deciding P or N, and chips are etched in loops of light
+# and acid. The dopants and the etch's two chemicals each feed the step that takes them, no more
+c.q('crystal_puller', 4, 2, 'The Crystal Puller', 'One crystal, every atom in line', [
+	"A chip wants its silicon as one single crystal. A Crystal Puller melts polysilicon in a quartz crucible over "
+	"{Blazing} heat, under argon so the melt doesn't burn, and draws the crystal up out of it on a slowly turning "
+	"seed. That trick was found in 1916, by a chemist who dipped his pen in molten tin instead of his inkwell.",
+	"Turn it past 16 RPM and the crystal tears off and melts back.",
+	"@Ponder: the Crystal Puller. Goggles show how far along the crystal is.",
+], [item('esoterra_core:crystal_puller')], deps=['polysilicon', 'steel_furnace:blazing', 'liquid_air:argon'],
+	**MILESTONE)
+c.q('boron', 4, 3, 'Boron', 'For P-type silicon', [
+	"Rock salt from dried-up desert seas holds borax, as the salt flats of Death Valley did when twenty-mule teams "
+	"hauled it out in the 1880s. Mining rock salt turns some up now and then, and crushing it more often.",
+	"Hot sulfuric acid turns borax into boric acid, which fires {Hot} into boron oxide.",
+], [item('esoterra_core:boron_oxide')], deps=['acids:sulfuric'])
+c.q('phosphorus', 5, 3, 'Red Phosphorus', 'For N-type silicon', [
+	"Bone meal is mostly calcium phosphate, where phosphorus came from once chemists stopped boiling it out of urine "
+	"in the 1770s. Pressed with quartz and coke, it gives its phosphorus up in the Arc Furnace, as phosphate rock "
+	"still does in real electric furnaces.",
+], [item('esoterra_core:red_phosphorus')], deps=['titanium:arc'])
+c.q('wafers', 5, 2, 'Silicon Wafers', 'P-type and N-type', [
+	"A crystal grown with boron oxide is P-type, with red phosphorus N-type: a boron atom in a few million leaves the "
+	"silicon an electron short, a phosphorus atom one over. Where P meets N, current flows only one way, and every "
+	"diode, transistor and solar cell is built on that.",
+	"Saw the crystal into wafers, then lap, etch and polish them on one line. Chip makers told the two kinds apart by "
+	"the flats ground into their edges, as here: P-type's second flat is a quarter-turn from the first, N-type's "
+	"straight across.",
+], [item('esoterra_core:p_type_wafer'), item('esoterra_core:n_type_wafer')],
+	deps=['crystal_puller', 'boron', 'phosphorus', 'aluminium:alumina', 'glass_lab:caustic'])
+c.q('hydrofluoric', 5, 1, 'Hydrofluoric Acid', 'The acid that eats glass', [
+	"Lead and zinc veins hold fluorite: mining galena or sphalerite turns some up now and then, and crushing their "
+	"ores more often. Hot sulfuric acid turns it into hydrofluoric acid, which glassmakers have frosted glass with "
+	"since the 1670s.",
+	"It etches through glass just as happily: keep it out of windowed pipes and lab glass.",
+], [item('esoterra_core:hydrofluoric_acid_bucket')], deps=['acids:sulfuric', 'hearth:tin_lead'])
+c.q('photoresist', 6, 1, 'Photoresist', 'Undone by light', [
+	"Naphthol stirred into phenol and formaldehyde gives photoresist: Bakelite's resin, with something from the "
+	"naphthol that light breaks down. Wherever light falls on it, caustic soda washes it off. It was made for "
+	"printing plates first.",
+], [item('esoterra_core:photoresist_bucket')], deps=['glass_lab:phenol', 'glass_lab:formaldehyde', 'acids:sulfuric'])
+c.q('etched', 6, 2, 'Etched Wafers', 'Circuits drawn in light', [
+	"Fired {Searing}, a polished wafer grows a skin of oxide thin enough to look blue. Then three loops on one line: "
+	"coat it in photoresist, light it through a photomask, wash the lit resist off and etch the oxide under it with "
+	"hydrofluoric acid. The photomask is never used up.",
+	"Each loop draws another layer of circuit, its lines so fine they split light into a rainbow, as a CD does. "
+	"Power Grid's chips and static induction transistors are cut from it.",
+], [item('esoterra_core:etched_wafer')], deps=['wafers', 'hydrofluoric', 'photoresist'], **MILESTONE)
+# 0.119.0 (Taran, 2026-12-10: "make components crafted with dies cut from wafers instead of using the whole wafer")
+c.q('dies', 6, 3, 'Dies', 'Cut along the streets', [
+	"A saw cuts a polished or etched wafer into square dies along the bare streets between them, as real dicing saws "
+	"do with a diamond blade thinner than a hair. The curved bits round the rim are too small to use.",
+	"Diodes, transistors and chips are built on dies, but a solar cell takes whole wafers: in a real panel, each cell "
+	"is one wafer.",
+], [item('esoterra_core:p_type_die'), item('esoterra_core:n_type_die')], deps=['wafers'])
 
 # ---------------------------------------------------------------- 6. Electrolysis
 # 0.98.0: the Electrolyser and what it pulls out of the sea, from the Electricity and Titanium chapters
@@ -1046,7 +1097,7 @@ c.q('nose', 1, 1, 'Rocket Nose', 'It does the sums', [
 	"century before anyone flew a plane.",
 	"Reaching the moon takes 4,500 m/s, coming home 1,200, so a rocket that comes back is mostly fuel. Cargo weighs "
 	"too: 10 kg an item.",
-], [item('esoterra_core:rocket_nose')], deps=['titanium:titanium', 'electricity:wafers', 'electricity:vacuum'])
+], [item('esoterra_core:rocket_nose')], deps=['titanium:titanium', 'electricity:etched', 'electricity:vacuum'])
 c.q('pad', 2, -1, 'Launch Pad', 'Fuelled from below', [
 	"Steel casing round andesite bars, for the rocket to stand on. Pipe kerosene and liquid oxygen into its sides and "
 	"each goes up to its own tanks, lowest first.",

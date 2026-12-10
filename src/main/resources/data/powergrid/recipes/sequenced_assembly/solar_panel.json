@@ -10,7 +10,7 @@
       "chance": 100.0
     },
     {
-      "item": "esoterra_core:silicon_wafer",
+      "item": "esoterra_core:p_type_wafer",
       "chance": 3.0
     },
     {
@@ -46,7 +46,23 @@
           "item": "powergrid:incomplete_solar_panel"
         },
         {
-          "item": "esoterra_core:silicon_wafer"
+          "item": "esoterra_core:p_type_wafer"
+        }
+      ],
+      "results": [
+        {
+          "item": "powergrid:incomplete_solar_panel"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "powergrid:incomplete_solar_panel"
+        },
+        {
+          "item": "esoterra_core:n_type_wafer"
         }
       ],
       "results": [

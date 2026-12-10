@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:p_type_wafer",
+    "esoterra_core:n_type_wafer"
+  ]
+}

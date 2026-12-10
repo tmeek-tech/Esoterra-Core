@@ -348,7 +348,19 @@ public enum Chemical {
 	 * twice as heavy as air. Squeezed with a touch of molten sodium it sets into polybutadiene, a synthetic rubber. Let
 	 * loose, it sinks and flashes at a flame ({@link ButadieneCloud}).
 	 */
-	BUTADIENE("butadiene", 0xFFEEEAE0, MapColor.NONE, 2, 10, 300, true, true);
+	BUTADIENE("butadiene", 0xFFEEEAE0, MapColor.NONE, 2, 10, 300, true, true),
+	// silicon wafers (0.116.0)
+	/**
+	 * Fluorite worked with sulfuric acid in a heated basin, the hydrogen fluoride taken up in water: water-clear, and it
+	 * eats glass, so it is kept in steel and plastic. It etches the windows an etched wafer's oxide is opened in. A
+	 * windowed pipe or lab glass holding it is etched through in seconds ({@link Etching}).
+	 */
+	HYDROFLUORIC_ACID("hydrofluoric_acid", 0xFFE8F0EC, MapColor.SNOW, 1150, 1000, 300, true),
+	/**
+	 * A wafer's light-sensitive coat: phenol and formaldehyde stirred into a novolac resin with a naphthyl diazo salt
+	 * for the part light changes, thinned with acetone, as the first positive resists were. A clear amber varnish.
+	 */
+	PHOTORESIST("photoresist", 0xFFC8822E, MapColor.COLOR_ORANGE, 1050, 2200, 300, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */
@@ -419,7 +431,8 @@ public enum Chemical {
 
 	/** An acid that strips rust and patina where it is poured, and soaks away ({@link AcidBlock}). */
 	public boolean acid() {
-		return this == HYDROCHLORIC_ACID || this == NITRIC_ACID || this == SULFURIC_ACID || this == MIXED_ACID;
+		return this == HYDROCHLORIC_ACID || this == NITRIC_ACID || this == SULFURIC_ACID || this == MIXED_ACID
+			|| this == HYDROFLUORIC_ACID;
 	}
 
 	/**

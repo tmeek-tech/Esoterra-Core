@@ -1,0 +1,145 @@
+{
+  "textures": {
+    "susceptor": "esoterra_core:block/crystal_puller_susceptor",
+    "quartz": "esoterra_core:block/crystal_puller_quartz",
+    "particle": "esoterra_core:block/crystal_puller_quartz"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        7,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#susceptor"
+        },
+        "east": {
+          "texture": "#susceptor"
+        },
+        "west": {
+          "texture": "#susceptor"
+        },
+        "down": {
+          "texture": "#susceptor"
+        },
+        "south": {
+          "texture": "#quartz"
+        },
+        "up": {
+          "texture": "#quartz"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        2,
+        11
+      ],
+      "to": [
+        12,
+        7,
+        12
+      ],
+      "faces": {
+        "south": {
+          "texture": "#susceptor"
+        },
+        "east": {
+          "texture": "#susceptor"
+        },
+        "west": {
+          "texture": "#susceptor"
+        },
+        "down": {
+          "texture": "#susceptor"
+        },
+        "north": {
+          "texture": "#quartz"
+        },
+        "up": {
+          "texture": "#quartz"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        2,
+        5
+      ],
+      "to": [
+        5,
+        7,
+        11
+      ],
+      "faces": {
+        "west": {
+          "texture": "#susceptor"
+        },
+        "down": {
+          "texture": "#susceptor"
+        },
+        "east": {
+          "texture": "#quartz"
+        },
+        "up": {
+          "texture": "#quartz"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        2,
+        5
+      ],
+      "to": [
+        12,
+        7,
+        11
+      ],
+      "faces": {
+        "east": {
+          "texture": "#susceptor"
+        },
+        "down": {
+          "texture": "#susceptor"
+        },
+        "west": {
+          "texture": "#quartz"
+        },
+        "up": {
+          "texture": "#quartz"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        2,
+        5
+      ],
+      "to": [
+        11,
+        2.5,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#quartz"
+        },
+        "down": {
+          "texture": "#susceptor"
+        }
+      }
+    }
+  ]
+}

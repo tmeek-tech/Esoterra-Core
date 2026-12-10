@@ -318,23 +318,209 @@
 		{
 			dependencies: [
 				"0E6220A88C8912E0"
+				"5AF40633E36AE46C"
+				"3EEC4B6E68B06CB6"
 			]
 			description: [
-				"Melt polysilicon into an ingot in the Arc Furnace and saw it into wafers. Power Grid's diodes, transistors, chips and solar panels are all built on them."
+				"A chip wants its silicon as one single crystal. A Crystal Puller melts polysilicon in a quartz crucible over &bBlazing&r heat, under argon so the melt doesn't burn, and draws the crystal up out of it on a slowly turning seed. That trick was found in 1916, by a chemist who dipped his pen in molten tin instead of his inkwell."
+				""
+				"Turn it past 16 RPM and the crystal tears off and melts back."
+				""
+				"&7Ponder: the Crystal Puller. Goggles show how far along the crystal is.&r"
+			]
+			id: "055BE7A91018AE6A"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "One crystal, every atom in line"
+			tasks: [
+				{
+					id: "608A88D5242F6F70"
+					item: "esoterra_core:crystal_puller"
+					type: "item"
+				}
+			]
+			title: "The Crystal Puller"
+			x: 7.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"1507D5C8C34759E1"
+			]
+			description: [
+				"Rock salt from dried-up desert seas holds borax, as the salt flats of Death Valley did when twenty-mule teams hauled it out in the 1880s. Mining rock salt turns some up now and then, and crushing it more often."
+				""
+				"Hot sulfuric acid turns borax into boric acid, which fires &6Hot&r into boron oxide."
+			]
+			id: "067C4836D8B19052"
+			rewards: [ ]
+			subtitle: "For P-type silicon"
+			tasks: [
+				{
+					id: "05283D206190DD84"
+					item: "esoterra_core:boron_oxide"
+					type: "item"
+				}
+			]
+			title: "Boron"
+			x: 7.0d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"488876A9C1DE16B0"
+			]
+			description: [
+				"Bone meal is mostly calcium phosphate, where phosphorus came from once chemists stopped boiling it out of urine in the 1770s. Pressed with quartz and coke, it gives its phosphorus up in the Arc Furnace, as phosphate rock still does in real electric furnaces."
+			]
+			id: "7C90E12CC204F582"
+			rewards: [ ]
+			subtitle: "For N-type silicon"
+			tasks: [
+				{
+					id: "3831110C5D5AF4DF"
+					item: "esoterra_core:red_phosphorus"
+					type: "item"
+				}
+			]
+			title: "Red Phosphorus"
+			x: 8.75d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"055BE7A91018AE6A"
+				"067C4836D8B19052"
+				"7C90E12CC204F582"
+				"008AD6AA8A865A86"
+				"2F5032893F65C980"
+			]
+			description: [
+				"A crystal grown with boron oxide is P-type, with red phosphorus N-type: a boron atom in a few million leaves the silicon an electron short, a phosphorus atom one over. Where P meets N, current flows only one way, and every diode, transistor and solar cell is built on that."
+				""
+				"Saw the crystal into wafers, then lap, etch and polish them on one line. Chip makers told the two kinds apart by the flats ground into their edges, as here: P-type's second flat is a quarter-turn from the first, N-type's straight across."
 			]
 			id: "67665856049CE00D"
 			rewards: [ ]
-			subtitle: "What chips are made on"
+			subtitle: "P-type and N-type"
 			tasks: [
 				{
 					id: "3B294160577C220A"
-					item: "esoterra_core:silicon_wafer"
+					item: "esoterra_core:p_type_wafer"
+					type: "item"
+				}
+				{
+					id: "2AEA4DAB4205FFC9"
+					item: "esoterra_core:n_type_wafer"
 					type: "item"
 				}
 			]
 			title: "Silicon Wafers"
-			x: 7.0d
+			x: 8.75d
 			y: 3.5d
+		}
+		{
+			dependencies: [
+				"1507D5C8C34759E1"
+				"417852A32B92B847"
+			]
+			description: [
+				"Lead and zinc veins hold fluorite: mining galena or sphalerite turns some up now and then, and crushing their ores more often. Hot sulfuric acid turns it into hydrofluoric acid, which glassmakers have frosted glass with since the 1670s."
+				""
+				"It etches through glass just as happily: keep it out of windowed pipes and lab glass."
+			]
+			id: "1B81ED06F8F94D10"
+			rewards: [ ]
+			subtitle: "The acid that eats glass"
+			tasks: [
+				{
+					id: "1E83400D4178016B"
+					item: "esoterra_core:hydrofluoric_acid_bucket"
+					type: "item"
+				}
+			]
+			title: "Hydrofluoric Acid"
+			x: 8.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"4C4C483FDFE2E0E1"
+				"5A80D4145EDA62A2"
+				"1507D5C8C34759E1"
+			]
+			description: [
+				"Naphthol stirred into phenol and formaldehyde gives photoresist: Bakelite's resin, with something from the naphthol that light breaks down. Wherever light falls on it, caustic soda washes it off. It was made for printing plates first."
+			]
+			id: "714B97E1243F94AE"
+			rewards: [ ]
+			subtitle: "Undone by light"
+			tasks: [
+				{
+					id: "197A7D68B6C5A63D"
+					item: "esoterra_core:photoresist_bucket"
+					type: "item"
+				}
+			]
+			title: "Photoresist"
+			x: 10.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"67665856049CE00D"
+				"1B81ED06F8F94D10"
+				"714B97E1243F94AE"
+			]
+			description: [
+				"Fired &cSearing&r, a polished wafer grows a skin of oxide thin enough to look blue. Then three loops on one line: coat it in photoresist, light it through a photomask, wash the lit resist off and etch the oxide under it with hydrofluoric acid. The photomask is never used up."
+				""
+				"Each loop draws another layer of circuit, its lines so fine they split light into a rainbow, as a CD does. Power Grid's chips and static induction transistors are cut from it."
+			]
+			id: "1C8E70E897579EBD"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Circuits drawn in light"
+			tasks: [
+				{
+					id: "303E10ECC572A0C5"
+					item: "esoterra_core:etched_wafer"
+					type: "item"
+				}
+			]
+			title: "Etched Wafers"
+			x: 10.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"67665856049CE00D"
+			]
+			description: [
+				"A saw cuts a polished or etched wafer into square dies along the bare streets between them, as real dicing saws do with a diamond blade thinner than a hair. The curved bits round the rim are too small to use."
+				""
+				"Diodes, transistors and chips are built on dies, but a solar cell takes whole wafers: in a real panel, each cell is one wafer."
+			]
+			id: "5B49BA5A0FC25368"
+			rewards: [ ]
+			subtitle: "Cut along the streets"
+			tasks: [
+				{
+					id: "7965E651E9CF8C08"
+					item: "esoterra_core:p_type_die"
+					type: "item"
+				}
+				{
+					id: "27738338036BD6E3"
+					item: "esoterra_core:n_type_die"
+					type: "item"
+				}
+			]
+			title: "Dies"
+			x: 10.5d
+			y: 5.25d
 		}
 	]
 	subtitle: [

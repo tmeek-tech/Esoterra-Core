@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:boric_acid"
+  },
+  "result": {
+    "item": "esoterra_core:boron_oxide"
+  },
+  "heat": "hot",
+  "time": 200
+}

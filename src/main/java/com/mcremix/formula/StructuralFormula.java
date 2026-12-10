@@ -13,6 +13,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import com.mcremix.element.PeriodicTable;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
@@ -32,17 +33,12 @@ public record StructuralFormula(String formula, List<ResourceLocation> items, Li
 	 * red, chlorine green, sodium violet, iron orange, titanium silver, aluminium pink, silicon tan, calcium pale green
 	 * and phosphorus orange, then (0.26.0, for metals shown on their own) copper's copper, gold's gold and zinc's
 	 * lavender, lightened where they would vanish on a tooltip's dark ground; (0.34.0, the liquid air plant)
-	 * nitrogen blue, argon cyan and platinum's pale grey; (0.40.0) neon's paler blue; and (0.46.1) tin's grey-green and
-	 * lead's slate, as chemists draw them, lightened.
+	 * nitrogen blue, argon cyan and platinum's pale grey; (0.40.0) neon's paler blue; (0.46.1) tin's grey-green and
+	 * lead's slate, as chemists draw them, lightened; (0.116.0, the silicon wafers' chemicals) boron's salmon and
+	 * fluorine's yellow-green; and since 0.118.0 every other element too, kept with the rest in the periodic table
+	 * ({@link PeriodicTable}), which the Bohr models draw from.
 	 */
-	public static final Map<String, Integer> COLOURS = Map.ofEntries(Map.entry("H", 0xFFFFFFFF),
-		Map.entry("C", 0xFF909090), Map.entry("O", 0xFFFF4A4A), Map.entry("Cl", 0xFF3FE03F), Map.entry("Na", 0xFFAB5CF2),
-		Map.entry("Fe", 0xFFE06633), Map.entry("Ti", 0xFFC8CCD2), Map.entry("Al", 0xFFF0A8C0), Map.entry("Si", 0xFFF0C8A0),
-		Map.entry("Ca", 0xFFA8E6A0), Map.entry("P", 0xFFFF8000), Map.entry("Cu", 0xFFE08A48),
-		Map.entry("Au", 0xFFFFD123), Map.entry("Zn", 0xFFA8ACD8), Map.entry("S", 0xFFE8D838),
-		Map.entry("N", 0xFF6F8CFF), Map.entry("Ar", 0xFF80D1E3), Map.entry("Pt", 0xFFD8D8E4),
-		Map.entry("Ne", 0xFFB3E3F5), Map.entry("Sn", 0xFF9FB8B8), Map.entry("Pb", 0xFF9497AE),
-		Map.entry("He", 0xFFD9FFFF), Map.entry("Mg", 0xFFA0E060));
+	public static final Map<String, Integer> COLOURS = PeriodicTable.colours();
 
 	/**
 	 * An atom or group written as its label ("" for a point a bond runs out of the drawing to), centred on its first
@@ -74,8 +70,9 @@ public record StructuralFormula(String formula, List<ResourceLocation> items, Li
 	public record Sign(String text, float x, float y) {}
 
 	/**
-	 * Whether this is an element on its own (Taran, 0.26.0): a metal's ingots, nuggets, sheets and blocks, its melt,
-	 * or diamond's carbon, shown as the element's symbol alone in its colour, with nothing written out under it.
+	 * Whether this is an element on its own (Taran, 0.26.0), shown as the element's symbol alone in its colour, with
+	 * nothing written out under it. Since 0.118.0 the mod's elements show their Bohr models instead and ship no such
+	 * drawing, but a resource pack may still add one.
 	 */
 	public boolean isElement() {
 		if (atoms.size() != 1 || !bonds.isEmpty() || !brackets.isEmpty() || !signs.isEmpty())

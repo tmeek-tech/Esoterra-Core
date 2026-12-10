@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_nugget",
+    "minecraft:iron_block",
+    "create:iron_sheet",
+    "powergrid:iron_wire",
+    "esoterra_core:molten_iron_bucket"
+  ]
+}

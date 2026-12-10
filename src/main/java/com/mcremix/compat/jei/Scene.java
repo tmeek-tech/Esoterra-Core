@@ -140,6 +140,24 @@ final class Scene {
 		ms.popPose();
 	}
 
+	/** As {@link #part(PartialModel, Matrix4f, double)}, tinted {@code colour} (0xRRGGBB): a P-type or N-type crystal. */
+	void part(PartialModel part, Matrix4f pose, double y, int colour) {
+		PoseStack ms = graphics.pose();
+		ms.pushPose();
+		intoBlock(ms, y);
+		ms.last().pose().mul(pose);
+		ms.last().normal().mul(new Matrix3f(pose));
+		RenderSystem.enableDepthTest();
+		AnimatedKinetics.DEFAULT_LIGHTING.applyLighting();
+		Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(ms.last(),
+			graphics.bufferSource().getBuffer(Sheets.cutoutBlockSheet()), null, part.get(), (colour >> 16 & 255) / 255f,
+			(colour >> 8 & 255) / 255f, (colour & 255) / 255f, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
+			ModelData.EMPTY, null);
+		graphics.flush();
+		Lighting.setupFor3DItems();
+		ms.popPose();
+	}
+
 	/** A part tinted {@code colour} (0xRRGGBB), as a winder's wire is in the colour of what it winds. */
 	void part(PartialModel part, double y, double xRot, double yRot, double zRot, int colour) {
 		AnimatedKinetics.defaultBlockElement(part).rotateBlock(xRot, yRot, zRot).atLocal(0, y, 0).scale(SCALE)

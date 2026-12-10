@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:argon",
+    "esoterra_core:flowing_argon"
+  ]
+}

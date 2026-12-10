@@ -1,0 +1,274 @@
+package com.mcremix.gametest;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import com.mcremix.McRemix;
+import com.mcremix.element.BohrModel;
+import com.mcremix.element.Element;
+import com.mcremix.element.Element.Category;
+import com.mcremix.element.Elements;
+import com.mcremix.element.PeriodicTable;
+import com.mcremix.fluids.Chemical;
+import com.mcremix.fluids.MoltenMetal;
+import com.mcremix.formula.StructuralFormula;
+import com.mcremix.lab.FlaskItem;
+import com.mcremix.registry.ModFluids;
+import com.mcremix.registry.ModItems;
+import com.mcremix.registry.ModSilicon;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.locale.Language;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
+
+/**
+ * Elements on their own and their Bohr models (Taran, 0.118.0): the table holds all 118 in order, each with the
+ * electrons its number brings, shell by shell; the tags say which items and fluids are each one, and the index the
+ * tooltips read follows them, buckets and filled flasks included; and every model fits its tooltip, holds every
+ * electron and never draws two over each other as they go round.
+ */
+@GameTestHolder(McRemix.ID)
+@PrefixGameTestTemplate(false)
+public class ElementTests {
+	@GameTest(template = GT.PLATFORM)
+	public static void theTableHoldsEveryElementInOrder(GameTestHelper h) {
+		List<Element> all = PeriodicTable.all();
+		h.assertTrue(all.size() == 118, "the table should hold 118 elements, it holds " + all.size());
+		Set<String> symbols = new HashSet<>(), ids = new HashSet<>();
+		for (int i = 0; i < all.size(); i++) {
+			Element e = all.get(i);
+			h.assertTrue(e.number() == i + 1, e.symbol() + " should be number " + (i + 1));
+			h.assertTrue(symbols.add(e.symbol()) && ids.add(e.id()), e.symbol() + " is in the table twice");
+			h.assertTrue(PeriodicTable.bySymbol(e.symbol()) == e && PeriodicTable.byId(e.id()) == e && PeriodicTable.get(
+				e.number()) == e, e.symbol() + " should be found by its symbol, name and number");
+			int electrons = e.shells().stream().mapToInt(Integer::intValue).sum();
+			h.assertTrue(electrons == e.number(), e.symbol() + "'s shells hold " + electrons + " electrons, not " + e.number());
+			h.assertTrue(e.shells().stream().allMatch(n -> n > 0), e.symbol() + " has an empty shell: " + e.shells());
+			// no shell holds more than 2n² electrons, and the outermost never more than eight, but for palladium
+			// (2 8 18 18), the one element that leaves its row's shell empty: its shells are one fewer than its row
+			boolean palladium = e.symbol().equals("Pd");
+			for (int k = 0; k < e.shells().size(); k++)
+				h.assertTrue(e.shells().get(k) <= 2 * (k + 1) * (k + 1), e.symbol() + "'s shell " + (k + 1) + " is overfull");
+			h.assertTrue(e.valence() <= 8 || palladium, e.symbol() + " has " + e.valence() + " electrons in its outer shell");
+			h.assertTrue(e.shells().size() == e.period() - (palladium ? 1 : 0),
+				e.symbol() + " has " + e.shells().size() + " shells in period " + e.period());
+			h.assertTrue((e.colour() >>> 24) == 0xFF, e.symbol() + "'s colour should be opaque");
+			h.assertTrue(e.group() >= 0 && e.group() <= 18, e.symbol() + " is in group " + e.group());
+			boolean fBlock = e.number() >= 57 && e.number() <= 71 || e.number() >= 89 && e.number() <= 103;
+			h.assertTrue((e.group() == 0) == fBlock, e.symbol() + " should sit " + (fBlock ? "under the table" : "in it"));
+			h.assertTrue((e.category() == Category.LANTHANIDE || e.category() == Category.ACTINIDE) == fBlock,
+				e.symbol() + " is a " + e.category());
+		}
+		Map<String, String> shells = Map.of("H", "[1]", "C", "[2, 4]", "Fe", "[2, 8, 14, 2]", "Cu", "[2, 8, 18, 1]", "Pd",
+			"[2, 8, 18, 18]", "Au", "[2, 8, 18, 32, 18, 1]", "U", "[2, 8, 18, 32, 21, 9, 2]", "Lr",
+			"[2, 8, 18, 32, 32, 8, 3]", "Og", "[2, 8, 18, 32, 32, 18, 8]");
+		shells.forEach((symbol, expected) -> h.assertTrue(PeriodicTable.bySymbol(symbol).shells().toString().equals(expected),
+			symbol + "'s shells should be " + expected + ", not " + PeriodicTable.bySymbol(symbol).shells()));
+		Map<String, Integer> groups = Map.of("H", 1, "Na", 1, "Fe", 8, "Cu", 11, "Au", 11, "Hf", 4, "Rn", 18, "Rf", 4,
+			"Og", 18, "Al", 13);
+		groups.forEach((symbol, group) -> h.assertTrue(PeriodicTable.bySymbol(symbol).group() == group,
+			symbol + " should be in group " + group + ", not " + PeriodicTable.bySymbol(symbol).group()));
+		h.assertTrue(PeriodicTable.byId("aluminium") != null && PeriodicTable.byId("sulfur") != null
+			&& PeriodicTable.byId("caesium") != null, "the mod spells aluminium, sulfur and caesium as it always has");
+		Set<String> pairs = all.stream().filter(Element::diatomic).map(Element::symbol).collect(Collectors.toSet());
+		h.assertTrue(pairs.equals(Set.of("H", "N", "O", "F", "Cl", "Br", "I")), "the diatomic elements are " + pairs);
+		Map.of("H", 1, "N", 3, "O", 2, "F", 1, "Cl", 1, "Br", 1, "I", 1).forEach((symbol, bonds) -> h.assertTrue(
+			PeriodicTable.bySymbol(symbol).bondOrder() == bonds, symbol + "₂ should share " + bonds + " pairs"));
+		h.succeed();
+	}
+
+	/** Every colour stands out on a tooltip's dark ground, and the formulas draw each element in the same one. */
+	@GameTest(template = GT.PLATFORM)
+	public static void elementColoursStandOutOnATooltip(GameTestHelper h) {
+		for (Element e : PeriodicTable.all()) {
+			int c = e.colour();
+			double r = (c >> 16 & 0xFF) / 255.0, g = (c >> 8 & 0xFF) / 255.0, b = (c & 0xFF) / 255.0;
+			double lightness = (Math.max(r, Math.max(g, b)) + Math.min(r, Math.min(g, b))) / 2;
+			double luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+			h.assertTrue(lightness >= 0.5 && luminance >= 0.4,
+				e.symbol() + "'s colour " + Integer.toHexString(c) + " is too dark for a tooltip");
+			h.assertTrue(StructuralFormula.COLOURS.get(e.symbol()) == c, e.symbol() + " should be drawn alike everywhere");
+		}
+		// the colours the formulas drew before every element had one
+		Map.of("C", 0xFF909090, "O", 0xFFFF4A4A, "Cu", 0xFFE08A48, "Au", 0xFFFFD123, "H", 0xFFFFFFFF).forEach(
+			(symbol, colour) -> h.assertTrue(PeriodicTable.bySymbol(symbol).colour() == colour, symbol + " changed colour"));
+		h.succeed();
+	}
+
+	@GameTest(template = GT.PLATFORM)
+	public static void everyElementHasAName(GameTestHelper h) {
+		Language lang = Language.getInstance();
+		for (Element e : PeriodicTable.all()) {
+			h.assertTrue(lang.has(e.descriptionId()), "the lang file should name " + e.id());
+			String name = lang.getOrDefault(e.descriptionId());
+			h.assertTrue(name.equalsIgnoreCase(e.id()) && Character.isUpperCase(name.charAt(0)),
+				e.id() + " is named " + name);
+		}
+		h.assertTrue(lang.getOrDefault("tooltip." + McRemix.ID + ".element").equals("%s · %s"),
+			"the caption under a model should be the name and the atomic number");
+		h.succeed();
+	}
+
+	/** What the tags make each thing, as the tooltips read it. */
+	@GameTest(template = GT.PLATFORM)
+	public static void elementsOnTheirOwnAreTagged(GameTestHelper h) {
+		Elements.Index index = Elements.index();
+		Map<Item, String> items = new java.util.LinkedHashMap<>();
+		items.put(Items.IRON_INGOT, "Fe");
+		items.put(Items.IRON_BLOCK, "Fe");
+		items.put(Items.GOLD_NUGGET, "Au");
+		items.put(Items.DIAMOND, "C");
+		items.put(Items.COPPER_INGOT, "Cu");
+		items.put(Items.OXIDIZED_COPPER, "Cu");
+		items.put(Items.WAXED_WEATHERED_COPPER, "Cu");
+		items.put(ModSilicon.N_TYPE_WAFER.get(), "Si");
+		items.put(ModSilicon.P_TYPE_DIE.get(), "Si");
+		items.put(ModSilicon.N_TYPE_DIE.get(), "Si");
+		items.put(ModSilicon.P_TYPE_BOULE.get(), "Si");
+		items.put(ModSilicon.RED_PHOSPHORUS.get(), "P");
+		items.put(ModFluids.chemical(Chemical.MOLTEN_SODIUM).bucket().get(), "Na");
+		items.put(ModFluids.chemical(Chemical.LIQUID_HYDROGEN).bucket().get(), "H");
+		items.put(ModFluids.chemical(Chemical.MOLTEN_SULFUR).bucket().get(), "S");
+		items.put(ModFluids.molten(MoltenMetal.IRON).bucket().get(), "Fe");
+		items.put(ModFluids.molten(MoltenMetal.ALUMINIUM).bucket().get(), "Al");
+		Map.of("aluminium_sheet", "Al", "titanium_ingot", "Ti", "titanium_sponge", "Ti", "tin_ingot", "Sn", "tin_block",
+			"Sn", "lead_sheet", "Pb", "lead_nugget", "Pb", "native_copper", "Cu", "platinum_gauze", "Pt", "sulfur", "S")
+			.forEach((id, symbol) -> items.put(item(McRemix.ID, id), symbol));
+		Map.of("zinc_nugget", "Zn", "copper_sheet", "Cu", "golden_sheet", "Au", "iron_sheet", "Fe")
+			.forEach((id, symbol) -> items.put(item("create", id), symbol));
+		items.forEach((item, symbol) -> {
+			Element e = index.of(new ItemStack(item));
+			h.assertTrue(e != null && e.symbol().equals(symbol),
+				item + " should be " + symbol + " on its own, not " + (e == null ? "nothing" : e.symbol()));
+		});
+		// fluids, as a pipe or tank shows them, and by name, as JEI does; their flowing forms are the same fluid
+		Map<Chemical, String> chemicals = Map.of(Chemical.HYDROGEN, "H", Chemical.LIQUID_OXYGEN, "O",
+			Chemical.COMPRESSED_NITROGEN, "N", Chemical.ARGON, "Ar", Chemical.NEON, "Ne", Chemical.HELIUM_3, "He",
+			Chemical.CHLORINE, "Cl", Chemical.MOLTEN_SULFUR, "S", Chemical.MOLTEN_SODIUM, "Na");
+		chemicals.forEach((chemical, symbol) -> {
+			ModFluids.Liquid liquid = ModFluids.chemical(chemical);
+			for (var fluid : List.of(liquid.source().get(), liquid.flowing().get())) {
+				Element e = index.of(fluid);
+				h.assertTrue(e != null && e.symbol().equals(symbol), fluid + " should be " + symbol);
+			}
+			Element named = index.ofName(liquid.type().get().getDescriptionId());
+			h.assertTrue(named != null && named.symbol().equals(symbol), chemical.id + " should be " + symbol + " by name");
+		});
+		h.assertTrue(index.of(ModFluids.molten(MoltenMetal.COPPER).flowing().get()) == PeriodicTable.bySymbol("Cu"),
+			"flowing molten copper is copper");
+		// a flask is what it holds, as a bucket is
+		Element flask = index.of(FlaskItem.of(new FluidStack(ModFluids.chemical(Chemical.LIQUID_NITROGEN).source().get(),
+			250)));
+		h.assertTrue(flask != null && flask.symbol().equals("N"), "a flask of liquid nitrogen is nitrogen, not " + flask);
+		h.assertTrue(index.of(FlaskItem.of(new FluidStack(Fluids.WATER, 250))) == null, "a flask of water is no element");
+		h.assertTrue(index.of(FlaskItem.of(FluidStack.EMPTY)) == null, "an empty flask is no element");
+		h.assertTrue(index.of(ItemStack.EMPTY) == null, "nothing is no element");
+		// alloys, compounds, mixtures and ores are not elements on their own
+		for (Item item : List.of(ModItems.STEEL_INGOT.get(), ModItems.PIG_IRON.get(), ModItems.SALT.get(),
+			ModItems.SLAG.get(), item("create", "brass_ingot"), item(McRemix.ID, "bronze_ingot"), Items.RAW_IRON,
+			Items.QUARTZ, Items.LAVA_BUCKET, Items.WATER_BUCKET, Items.MILK_BUCKET, Items.COAL, Items.NETHERITE_INGOT,
+			ModSilicon.ETCHED_WAFER.get(), ModSilicon.ETCHED_DIE.get(),
+			ModFluids.molten(MoltenMetal.STEEL).bucket().get(), ModFluids.molten(MoltenMetal.BRASS).bucket().get()))
+			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is no element on its own");
+		for (Chemical chemical : List.of(Chemical.AIR, Chemical.LIQUID_AIR, Chemical.HYDROGEN_CHLORIDE, Chemical.AMMONIA,
+			Chemical.CARBON_DIOXIDE, Chemical.BLAST_FURNACE_GAS))
+			h.assertTrue(index.of(ModFluids.chemical(chemical).source().get()) == null, chemical.id + " is no element");
+		// everything the index finds is in esoterra_core:elements, as the generator wrote it, buckets included
+		var tag = ForgeRegistries.ITEMS.tags().getTag(TagKey.create(Registries.ITEM, McRemix.asResource("elements")));
+		for (Item item : index.items().keySet())
+			h.assertTrue(tag.contains(item), item + " is an element but not in esoterra_core:elements");
+		h.assertTrue(index.items().size() >= 70, "only " + index.items().size() + " items are elements on their own");
+		h.succeed();
+	}
+
+	private static Item item(String namespace, String id) {
+		Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(namespace, id));
+		if (item == null || item == Items.AIR)
+			throw new IllegalStateException("no item " + namespace + ":" + id);
+		return item;
+	}
+
+	/** The symbol's and caption's widths in the game's font, near enough: five pixels a letter and one between. */
+	static BohrModel model(Element e) {
+		String caption = e.id() + " · " + e.number();
+		return new BohrModel(e, 6 * e.symbol().length() - 1, 6 * caption.length() - 1);
+	}
+
+	/**
+	 * Every model fits its tooltip, its symbol fits its nucleus, it holds every electron (two atoms' worth for a pair,
+	 * the shared ones inside both outer shells), and no electron is ever drawn over another as they go round: sampled
+	 * through a minute of turning, and the cycle comes round whole.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
+	public static void bohrModelsFitAndKeepTheirElectronsApart(GameTestHelper h) {
+		for (int k = 0; k < 7; k++)
+			h.assertTrue(BohrModel.CYCLE % Math.round(BohrModel.TURN * 1000 * (k + 1)) == 0,
+				"shell " + (k + 1) + " should come round whole in a cycle");
+		h.assertTrue(BohrModel.seconds(BohrModel.CYCLE + 1500) == 1.5 && BohrModel.seconds(-500) >= 0,
+			"the clock should wrap round the cycle");
+		for (Element e : PeriodicTable.all()) {
+			int symbolWidth = 6 * e.symbol().length() - 1;
+			BohrModel m = model(e);
+			String name = e.symbol() + "'s model";
+			boolean pair = BohrModel.PAIRS && e.diatomic();
+			// oganesson's seven shells, and iodine's two atoms of five, as wide as a tooltip should get
+			h.assertTrue(m.modelWidth <= (pair ? 120 : 80) && m.modelHeight <= 80 && m.width >= m.modelWidth,
+				name + " is " + m.modelWidth + " by " + m.modelHeight + " pixels, too big for a tooltip");
+			for (int[] span : m.spans)
+				h.assertTrue(span[0] >= 0 && span[0] + span[2] <= m.width && span[1] >= 0 && span[1] < m.modelHeight,
+					name + " paints outside itself at " + span[0] + ", " + span[1]);
+			h.assertTrue(m.captionX >= 0 && m.captionY >= m.modelHeight && m.height == m.captionY + BohrModel.LINE,
+				name + "'s caption should sit under it");
+			h.assertTrue(m.nuclei.size() == (pair ? 2 : 1) && m.symbols.size() == m.nuclei.size(), name + "'s nuclei");
+			for (int i = 0; i < m.nuclei.size(); i++) {
+				int[] n = m.nuclei.get(i), s = m.symbols.get(i);
+				// the symbol's corners, seven pixels high, inside the rim
+				for (int[] corner : new int[][] { { s[0], s[1] }, { s[0] + symbolWidth, s[1] },
+					{ s[0], s[1] + 7 }, { s[0] + symbolWidth, s[1] + 7 } })
+					h.assertTrue(Math.hypot(corner[0] - n[0] - 0.5, corner[1] - n[1] - 0.5) < n[2],
+						name + "'s symbol overflows its nucleus");
+			}
+			int expected = pair ? 2 * e.number() : e.number();
+			int count = m.orbits.stream().mapToInt(BohrModel.Orbit::count).sum() + m.electrons.size();
+			h.assertTrue(count == expected, name + " holds " + count + " electrons, not " + expected);
+			h.assertTrue(m.orbits.size() == (pair ? 2 * (e.shells().size() - 1) : e.shells().size()),
+				name + " has " + m.orbits.size() + " shells going round");
+			if (pair) {
+				// the shared pairs sit in the overlap, clear of both outer rings
+				int outer = m.rings.stream().mapToInt(r -> r[2]).max().orElseThrow();
+				long shared = m.electrons.stream().filter(at -> m.nuclei.stream()
+					.allMatch(n -> Math.hypot(at[0] - n[0], at[1] - n[1]) < outer - 1.5)).count();
+				h.assertTrue(shared == 2 * e.bondOrder(), name + " shares " + shared + " electrons, not " + 2 * e.bondOrder());
+				long lone = m.electrons.stream().filter(at -> m.nuclei.stream()
+					.anyMatch(n -> Math.abs(Math.hypot(at[0] - n[0], at[1] - n[1]) - outer) <= 1)).count();
+				h.assertTrue(lone == 2 * (e.valence() - e.bondOrder()), name + " has " + lone + " lone electrons");
+			}
+			for (int t = 0; t < 120; t++) {
+				Set<Long> solid = new HashSet<>();
+				for (int[] at : m.electronsAt(t * 0.5))
+					for (int[] p : BohrModel.dot(at[0], at[1])) {
+						h.assertTrue(p[0] >= 0 && p[0] < m.width && p[1] >= 0 && p[1] < m.modelHeight,
+							name + " draws an electron outside itself at " + t * 0.5 + " s");
+						if (p[2] == 0xFF)
+							h.assertTrue(solid.add((long) p[0] << 32 | p[1] & 0xFFFFFFFFL),
+								name + " draws two electrons over each other at " + p[0] + ", " + p[1] + ", " + t * 0.5 + " s");
+					}
+			}
+		}
+		h.succeed();
+	}
+}

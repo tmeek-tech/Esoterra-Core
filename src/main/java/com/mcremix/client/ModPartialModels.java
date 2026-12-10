@@ -70,6 +70,20 @@ public class ModPartialModels {
 
 	/** The needle of a Pressurizer's dial, on a dial facing south, pointing straight up from the middle of the face. */
 	public static final PartialModel PRESSURIZER_NEEDLE = PartialModel.of(McRemix.asResource("block/pressurizer/needle"));
+
+	/**
+	 * What the Crystal Puller's renderer draws inside it (0.116.0): its quartz crucible, cold and glowing, the melt's
+	 * surface, a boule's body (16 pixels tall, stretched to its length), its crown and tail, and the seed rod (a block
+	 * long, stretched down to the crystal).
+	 */
+	public static final PartialModel CRYSTAL_PULLER_CRUCIBLE = PartialModel.of(McRemix.asResource("block/crystal_puller/crucible"));
+	public static final PartialModel CRYSTAL_PULLER_CRUCIBLE_HOT =
+		PartialModel.of(McRemix.asResource("block/crystal_puller/crucible_hot"));
+	public static final PartialModel CRYSTAL_PULLER_MELT = PartialModel.of(McRemix.asResource("block/crystal_puller/melt"));
+	public static final PartialModel CRYSTAL_PULLER_BOULE = PartialModel.of(McRemix.asResource("block/crystal_puller/boule"));
+	public static final PartialModel CRYSTAL_PULLER_CROWN = PartialModel.of(McRemix.asResource("block/crystal_puller/crown"));
+	public static final PartialModel CRYSTAL_PULLER_TAIL = PartialModel.of(McRemix.asResource("block/crystal_puller/tail"));
+	public static final PartialModel CRYSTAL_PULLER_SEED = PartialModel.of(McRemix.asResource("block/crystal_puller/seed"));
 	/**
 	 * A coil winder's bobbin (its two flanges; the shaft is its core) and the wire on it at each step of a coil, a
 	 * quarter of a pixel thicker each (CoilWinderRenderer.WIRE_STEPS), all modelled upright as Create's shaft is; and

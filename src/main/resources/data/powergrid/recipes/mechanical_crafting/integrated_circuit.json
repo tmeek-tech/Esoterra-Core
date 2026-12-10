@@ -15,7 +15,7 @@
       "tag": "forge:wires/solder"
     },
     "W": {
-      "item": "esoterra_core:silicon_wafer"
+      "item": "esoterra_core:etched_die"
     }
   },
   "pattern": [

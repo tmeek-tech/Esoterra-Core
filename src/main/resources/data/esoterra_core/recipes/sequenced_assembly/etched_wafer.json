@@ -1,0 +1,86 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "esoterra_core:oxidized_wafer"
+  },
+  "transitionalItem": {
+    "item": "esoterra_core:incomplete_etched_wafer"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "item": "esoterra_core:etched_wafer",
+      "chance": 1.0
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_etched_wafer"
+        },
+        {
+          "fluid": "esoterra_core:photoresist",
+          "amount": 25
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_etched_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_etched_wafer"
+        },
+        {
+          "item": "esoterra_core:photomask"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_etched_wafer"
+        }
+      ],
+      "keepHeldItem": true
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_etched_wafer"
+        },
+        {
+          "fluid": "esoterra_core:caustic_soda",
+          "amount": 25
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_etched_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_etched_wafer"
+        },
+        {
+          "fluid": "esoterra_core:hydrofluoric_acid",
+          "amount": 25
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_etched_wafer"
+        }
+      ]
+    }
+  ]
+}

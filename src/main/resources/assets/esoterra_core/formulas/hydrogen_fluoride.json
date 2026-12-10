@@ -1,0 +1,25 @@
+{
+  "formula": "HF",
+  "fluids": [
+    "esoterra_core:hydrofluoric_acid"
+  ],
+  "atoms": [
+    {
+      "l": "H",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "l": "F",
+      "x": 1.0,
+      "y": 0.0
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      1
+    ]
+  ]
+}
