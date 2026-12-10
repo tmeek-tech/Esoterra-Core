@@ -1,0 +1,25 @@
+{
+  "textures": {
+    "melt": "esoterra_core:block/crystal_puller_melt",
+    "particle": "esoterra_core:block/crystal_puller_melt"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        0.1,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#melt"
+        }
+      }
+    }
+  ]
+}

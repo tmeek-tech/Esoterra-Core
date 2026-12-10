@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.mcremix.fluids.Etching;
 import com.mcremix.fluids.FluidHeat;
 import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.fluids.FluidPartMaterial.Failure;
@@ -30,12 +31,15 @@ import net.minecraft.world.level.block.state.BlockState;
  * aluminium pipe beside anything Hot melts the same way (an aluminium pump melts as aluminium parts do,
  * {@link AluminiumMelting}). Checked before Create's own tick, which returns early on some ticks. On the client, a
  * rusted-through iron pipe or pump drips what goes through it ({@link Leaks}). A pipe that loads joined to a pipe of
- * another metal, as worlds from before 0.23.0 can have them, comes apart from it ({@link PipeMetal}).
+ * another metal, as worlds from before 0.23.0 can have them, comes apart from it ({@link PipeMetal}). A windowed pipe
+ * with hydrofluoric acid flowing through has its window eaten through and comes apart ({@link Etching}, 0.116.0).
  */
 @Mixin(value = FluidTransportBehaviour.class, remap = false)
 public abstract class FluidTransportBehaviourMixin {
 	@Unique
 	private int esoterra_core$overheat;
+	@Unique
+	private int esoterra_core$etch;
 
 	@Inject(method = "tick", at = @At("HEAD"))
 	private void esoterra_core$overheat(CallbackInfo ci) {
@@ -51,10 +55,26 @@ public abstract class FluidTransportBehaviourMixin {
 			return;
 		HeatLevel ceiling = FluidHeat.ceiling(state);
 		boolean cracks = FluidHeat.cracksInCold(state);
-		if (ceiling == null && !cracks) {
+		boolean windowed = Etching.windowed(state);
+		if (ceiling == null && !cracks && !windowed) {
 			esoterra_core$overheat = 0;
 			return;
 		}
+		if (windowed) {
+			boolean etching = false;
+			for (Direction side : Direction.values()) {
+				PipeConnection.Flow flow = self.getFlow(side);
+				if (flow != null && Etching.etchesGlass(flow.fluid)) {
+					etching = true;
+					break;
+				}
+			}
+			esoterra_core$etch = Etching.check((ServerLevel) level, pos, state, etching, esoterra_core$etch);
+			if (esoterra_core$etch < 0)
+				return; // the window gave way, and the pipe with it
+		}
+		if (ceiling == null && !cracks)
+			return;
 		boolean tooHot = false, tooCold = false;
 		for (Direction side : Direction.values()) {
 			PipeConnection.Flow flow = self.getFlow(side);

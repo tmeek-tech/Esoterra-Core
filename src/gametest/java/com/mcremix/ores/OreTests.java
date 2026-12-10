@@ -23,6 +23,7 @@ import com.mcremix.registry.ModDyes;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModOven;
+import com.mcremix.registry.ModSilicon;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -154,7 +155,9 @@ public class OreTests {
 				1),
 			new Dig(ModOres.KIMBERLITE.get(), flint, ModOres.KIMBERLITE.get().asItem(), 1, 1))) {
 			h.setBlock(pos, dig.ore());
-			List<ItemStack> drops = GT.breakWith(h, pos, dig.tool().copy());
+			// the fluorite or borax a vein now and then gives beside its ore (0.116.0, SiliconTests) is left out here
+			List<ItemStack> drops = GT.breakWith(h, pos, dig.tool().copy()).stream()
+				.filter(drop -> !drop.is(ModSilicon.FLUORITE.get()) && !drop.is(ModSilicon.BORAX.get())).toList();
 			String what = dig.ore() + " mined with " + dig.tool();
 			if (dig.drop() == null) {
 				h.assertTrue(drops.isEmpty(), what + " should drop nothing, drops " + drops);

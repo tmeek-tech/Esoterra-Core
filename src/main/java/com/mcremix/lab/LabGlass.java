@@ -7,6 +7,7 @@ import javax.annotation.Nonnull;
 
 import com.mcremix.electrolysis.Gases;
 import com.mcremix.fluids.Chemical;
+import com.mcremix.fluids.Etching;
 import com.mcremix.fluids.Spills;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.heat.HeatSources;
@@ -42,6 +43,7 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
  * where it would put out a fire: on the top of its stack of glassware, under open sky, so a roof of glass keeps it
  * off as well as one of stone. A piece is hot over any heat from Warm up, and the column and still head above a flask
  * are hot while it boils. Cool glass is safe.</li>
+ * <li>A piece holding hydrofluoric acid cracks, hot or cold: the acid eats glass ({@link Etching}, 0.116.0).</li>
  * <li>A cracked piece hisses and shows its cracks, and {@link #SHATTERS_AFTER} ticks later it shatters, leaving
  * nothing, and what it held spills.</li>
  * </ul>
@@ -90,19 +92,33 @@ public final class LabGlass {
 	}
 
 	/**
-	 * Cracks a piece if it is hot and water meets it, or if it is past Hot, and says whether it cracked. Call it every
-	 * {@link #CHECK_EVERY} ticks.
+	 * Cracks a piece if it is hot and water meets it, if it is past Hot, or if it holds something that eats glass, and
+	 * says whether it cracked. Call it every {@link #CHECK_EVERY} ticks.
 	 */
 	public static boolean check(Level level, BlockPos pos, boolean hot, boolean tooHot) {
-		if (!hot && !tooHot)
-			return false;
 		BlockState state = level.getBlockState(pos);
 		if (!state.hasProperty(CRACKED) || state.getValue(CRACKED))
+			return false;
+		if (etched(level, pos, state)) {
+			crack(level, pos, state);
+			return true;
+		}
+		if (!hot && !tooHot)
 			return false;
 		if (!tooHot && !wet(level, pos))
 			return false;
 		crack(level, pos, state);
 		return true;
+	}
+
+	/** Whether the piece at {@code pos} holds something that eats glass, hydrofluoric acid (0.116.0). */
+	public static boolean etched(Level level, BlockPos pos, BlockState state) {
+		if (!(state.getBlock() instanceof LabGlassBlock piece))
+			return false;
+		for (FluidStack fluid : piece.held(level, pos))
+			if (Etching.etchesGlass(fluid))
+				return true;
+		return false;
 	}
 
 	/** Whether the piece at {@code pos} has cracked and is about to give way. */

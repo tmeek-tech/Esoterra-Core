@@ -98,6 +98,8 @@ public class ModTags {
 		public static final TagKey<Fluid> HEAT_BLAZING = tag("heat/blazing");
 		/** So cold it cracks steel, iron and PVC: liquid air and liquid nitrogen (stage 4). */
 		public static final TagKey<Fluid> CRYOGENIC = tag("cryogenic");
+		/** Eats glass (0.116.0): hydrofluoric acid. See {@link com.mcremix.fluids.Etching}. */
+		public static final TagKey<Fluid> ETCHES_GLASS = tag("etches_glass");
 
 		private static TagKey<Fluid> tag(String path) {
 			return TagKey.create(Registries.FLUID, McRemix.asResource(path));

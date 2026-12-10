@@ -11244,3 +11244,93 @@ before and after and the soot at each heat.
 
 **Known gaps** (not to fix unless asked): the soot card and cards 10 to 12 are unanswered, so those choices are
 Claude's picks and can change. The hearth's smudges are mostly under the charge.
+
+## 156. Silicon wafers grown as real ones are: a Crystal Puller, P-type and N-type doping, and rainbow etched wafers (0.116.0)
+
+Taran (2026-12-10, 02:09 UTC): "Can you make a more realistic recipe chain for silicon wafers and add p and n type
+doping? Give etched wafers a shiny rainbow texture." Nine design cards went up at about 02:30 UTC (memory:
+silicon-wafer-cards); this was built on Claude's pick on each while they wait. 0.40.0's purification (crude silicon,
+trichlorosilane, the Siemens tray's polysilicon) is kept; the Arc Furnace's cast silicon ingot and the eight wafers
+sawn from it are gone. Built on dev 604881ee (0.115.0, #112 and #113).
+
+- **The Crystal Puller** (card 1, the Czochralski process; `com.mcremix.silicon`: `CrystalPullerBlock`,
+  `CrystalPullerHeadBlock`, their block entities and `CrystalPullingRecipe`; `registry/ModSilicon`): a furnace block,
+  placed with its pull chamber on top (breaking either breaks both and drops the one item). Its charge, two
+  Polysilicon, a dopant and a **Quartz Crucible** (a quartz block fused in the Arc Furnace, 16 kJ), goes in by hand,
+  funnel, chute or hopper at the furnace or the chamber's sides, and drops into the crucible once all of it is there.
+  Over **Blazing** heat it melts in ten seconds (`MELT_TICKS`), glowing through the viewport; then the chamber's shaft
+  draws the crystal up on its seed, 1,200 ticks at 16 RPM and proportionally longer slower
+  (`CrystalPullingRecipe.progressAt`), using 250 mB of **argon** piped into the furnace's side as it grows. The chamber
+  takes 4 su an RPM. Too cold, the melt freezes back a little at a time and waits; with no argon or the shaft still,
+  the crystal waits. The finished **boule** waits in the chamber for an empty hand or a funnel; the crucible is spent.
+  Broken before the charge melts, it gives the charge back, but not the crucible. The recipe type
+  `esoterra_core:crystal_pulling` names the heat, the top speed (`max_speed`) and the processing time.
+- **Too fast** (card 8): past the recipe's top speed, 16 RPM, the crystal is melted back and the pull starts over, with
+  smoke and a hiss at the viewport. Nothing else is lost.
+- **Doping** (card 2, into the melt): **Boron Oxide** grows a **P-Type Boule**, **Red Phosphorus** an **N-Type Boule**.
+- **Dopants** (card 3). **Borax** comes out of rock salt (`gen_ores.GANGUE`: mined, 8% a block, 15% at Fortune III,
+  never with Silk Touch; crushed, 12%); with 100 mB of sulfuric acid in a heated basin it gives two **Boric Acid**,
+  fired Hot into Boron Oxide. Three bone meal, a quartz, a coke and 50 mB of pitch compacted make a **Phosphate
+  Briquette**, which the Arc Furnace (24 kJ) turns into two Red Phosphorus, the electric furnace's way since 1888.
+- **Wafers** (card 4): a saw slices a boule into 16 **sawn wafers**; on one assembly line a deployer laps each with
+  alumina, a spout etches the saw damage off with 25 mB of caustic soda and a deployer polishes it with sandpaper, which
+  wears: a **P-Type** or **N-Type Wafer**.
+- **The etched wafer** (card 5, the photolithography loop): a polished wafer of either type fires Searing into an
+  **Oxidized Wafer**; then three loops of 25 mB of **Photoresist** from a spout, a deployer holding a **Photomask**
+  (glass pane, paper and an iron nugget, shapeless; kept), 25 mB of caustic soda to develop and 25 mB of **Hydrofluoric
+  Acid** to etch give an **Etched Wafer**. Photoresist: a naphthol, 100 mB of phenol and 100 mB of formaldehyde in a
+  heated basin, 250 mB (a novolac with its light-sensitive diazo part, as Kalle's first positive resists were).
+- **Hydrofluoric acid** (card 6). **Fluorite** comes out of galena and sphalerite veins as their gangue (mined, 6% a
+  block, 12% at Fortune III, never with Silk Touch; crushed, 15%, galena's in Create's lead ore recipe, which the mod
+  took over in 0.45.0); with 250 mB of sulfuric acid in a heated basin it gives 250 mB of hydrofluoric acid, water-clear,
+  poured as the other acids are. It eats glass (`fluids/Etching`, the fluid tag `esoterra_core:etches_glass`): flowing
+  through a windowed pipe (Create's glass pipe or any of this mod's), it fizzes, the fume thickening and the glass
+  creaking, for two to three seconds (`Etching.GIVES_AFTER`, staggered by position), then the pipe gives way, dropping
+  the pipe it was made from, and what flows spills from the gap (in `FluidTransportBehaviourMixin`). Lab glass holding
+  it cracks at once, cold or hot, and shatters as cracked glass does (`LabGlass.etched`); a hand flask, or a flask in a
+  bench, won't take it (`FlaskItem.takes`). Tanks, steel and plastic hold it.
+- **Power Grid's parts** (card 7, by junction): a **diode** is a P-type and an N-type wafer with solder and a copper
+  plate; an **NPN transistor** gets N, P and N wafers deployed onto its can, a **PNP** P, N and P; a **solar panel** a
+  P-type wafer then an N-type; the **integrated circuit** and the **static induction transistor** take an etched wafer.
+- **Looks** (card 9, the flats and a faint tint; `tools/art_silicon.py`, hand-drawn): wafers are discs 14 pixels across
+  with SEMI's flats for <100> wafers, a long primary flat at the bottom and a short secondary one at the left of a
+  P-type wafer and the top of an N-type, P a shade warm and N a shade cool; polished, a mirror in diagonal bands of
+  light; sawn, matte with the saw's lines; oxidized, the royal blue of a thermal oxide. The etched wafer is a grid of
+  dies throwing the light back as a rainbow that runs across it (eight frames, blended, two seconds round), its streets
+  silver and a fixed glint on the light's streak; two other rainbow looks are kept in `art_silicon.OPTIONS` for a look
+  card. Boules have their seed cone and tail. The puller is the steel casing's plate with a round viewport, lit when
+  it melts; inside, `client/CrystalPullerRenderer` draws the glowing crucible, the melt sinking as the crystal grows and
+  the boule turning on its seed rod, P warm and N cool.
+- **Text and teaching**: tooltips on everything new; goggles on the puller and its chamber (what it waits for, the melt,
+  the pull, the argon); a JEI page (`CrystalPullingCategory`: the puller over a superheated burner, its crystal rising
+  and turning, the heat and top speed on its bar); a Ponder scene (`SiliconScenes`, `silicon/crystal_puller`: the
+  charge, the heat, the argon, the pull, melting back past 16 RPM, the boule); structural formulas for borax, boric
+  acid, boron oxide, fluorite, hydrogen fluoride and photoresist (a unit of novolac and the diazonaphthoquinone; red
+  phosphorus shows P); and the quest book's Electricity chapter: the Crystal Puller (a milestone), Boron, Red
+  Phosphorus, Silicon Wafers (P and N; the old quest's key kept), Hydrofluoric Acid, Photoresist and Etched Wafers (a
+  milestone), which the Rocket Nose's quest now waits on.
+
+**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.116.0.jar`, 11,281,784 bytes, SHA-256
+`27fd54e2…c109cd8e`, its `mods.toml` 0.116.0, holding the puller's models, its Ponder schematic and the new formulas.
+GameTests 793 of 793 plain, 801 of 801 with `-Pcompanions` and 793 of 793 with `-Pquests` after the last change to code
+the tests read (then only the JEI page's heat tooltip changed). `SiliconTests`, nine: a charge melted and drawn into a
+P-type boule by a funnel's charge; red phosphorus growing an N-type one; melting back past 16 RPM; waiting for Blazing
+heat, argon and a turning shaft; a broken puller giving its unmelted charge back but the crucible; every step of the
+wafer chain as the real process (saw, lap, etch, polish, oxide, three loops, the parts by junction); fluorite and borax
+from veins and rock salt, never with Silk Touch; hydrofluoric acid eating Create's and a steel windowed pipe but not
+plain steel ones; lab glass cracking and spilling it. `PowerGridRecipeTests`, `FormulaTests`, `OreTests` and
+`TinLeadTests` follow the new wafers, formulas and gangue. The first whole run failed three: photoresist showed no
+formula (now drawn: a unit of novolac and the diazonaphthoquinone), the windowed-pipe test looked for the dropped pipe
+after the spilled acid had washed it off (now watched for as it falls), and a test looked for galena's crushing under
+the mod's id (it is Create's lead ore recipe). The generators write the same bytes run again (`gen_assets.py`;
+`gen_quests.py`, 15 chapters and 176 quests). The Ponder audit passes the puller's scene, eight keyframes: no missing
+blocks or keys, no text over the buttons or under the title. In a dev client on a dev server (no shaders): two pullers
+over superheated Blaze Burners charged by commands, each melting in ten seconds and drawing its boule in a minute at
+16 RPM, by day and by night; the crystal rising in the chamber's window and the finished boule hanging in it; every
+new item in frames; JEI's Crystal Pulling page and its tooltips. Found there and put right: the page's heat tooltip
+ended "at least" without naming the heat. Pictures in `builds/screenshots/0.116.0`, with the three etched wafer looks
+moving.
+
+**Known gaps** (not to fix unless asked): the nine cards are unanswered, so every choice above is Claude's pick and can
+change. A puller moved by a Create contraption, Esoterra: Depths loaded with it, and the jar on a real Forge server
+were not tried. Create's fluid tanks have windows, and hydrofluoric acid leaves them alone.

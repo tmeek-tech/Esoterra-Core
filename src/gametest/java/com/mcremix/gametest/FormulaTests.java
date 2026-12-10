@@ -23,6 +23,7 @@ import com.mcremix.formula.StructuralFormula.Kind;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModPowerGrid;
+import com.mcremix.registry.ModSilicon;
 
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -149,7 +150,8 @@ public class FormulaTests {
 			ForgeRegistries.ITEMS.getValue(McRemix.asResource("aluminium_sheet")), "Al",
 			ForgeRegistries.ITEMS.getValue(McRemix.asResource("titanium_ingot")), "Ti",
 			ForgeRegistries.ITEMS.getValue(new ResourceLocation("create", "zinc_nugget")), "Zn",
-			ModFluids.chemical(Chemical.MOLTEN_SODIUM).bucket().get(), "Na", ModPowerGrid.SILICON_WAFER.get(), "Si");
+			ModFluids.chemical(Chemical.MOLTEN_SODIUM).bucket().get(), "Na", ModSilicon.N_TYPE_WAFER.get(), "Si",
+			ModSilicon.RED_PHOSPHORUS.get(), "P");
 		elements.forEach((item, symbol) -> {
 			StructuralFormula formula = index.of(new ItemStack(item));
 			h.assertTrue(formula != null && formula.isElement() && formula.formula().equals(symbol),

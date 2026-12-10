@@ -5,8 +5,8 @@
     "C": {
       "tag": "forge:plates/copper"
     },
-    "W": {
-      "item": "esoterra_core:silicon_wafer"
+    "E": {
+      "item": "esoterra_core:etched_wafer"
     },
     "S": {
       "tag": "forge:wires/solder"
@@ -17,7 +17,7 @@
   },
   "pattern": [
     "C ",
-    "WS",
+    "ES",
     "I "
   ],
   "result": {

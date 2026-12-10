@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:naphthol"
+    },
+    {
+      "fluid": "esoterra_core:phenol",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:formaldehyde",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:photoresist",
+      "amount": 250
+    }
+  ]
+}

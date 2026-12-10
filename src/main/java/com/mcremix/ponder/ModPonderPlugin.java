@@ -27,6 +27,7 @@ import com.mcremix.registry.ModMachines;
 import com.mcremix.registry.ModMovers;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModPowerGrid;
+import com.mcremix.registry.ModSilicon;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
@@ -218,6 +219,13 @@ public class ModPonderPlugin implements PonderPlugin {
 			.addStoryBoard("vat/mixer", VatMixerScenes::intro);
 		entries.forComponents(ModBlocks.PRESSURIZER, ModBlocks.TITANIUM_PRESSURIZER)
 			.addStoryBoard("pressurizer/intro", PressurizerScenes::intro, AllCreatePonderTags.KINETIC_APPLIANCES);
+		// the Crystal Puller (0.116.0), and what goes into it and comes out
+		entries.forComponents(ModSilicon.CRYSTAL_PULLER)
+			.addStoryBoard("silicon/crystal_puller", SiliconScenes::crystalPuller, HEAT,
+				AllCreatePonderTags.KINETIC_APPLIANCES);
+		entries.forComponents(ModSilicon.P_TYPE_BOULE, ModSilicon.N_TYPE_BOULE, ModSilicon.QUARTZ_CRUCIBLE,
+			ModSilicon.BORON_OXIDE, ModSilicon.RED_PHOSPHORUS)
+			.addStoryBoard("silicon/crystal_puller", SiliconScenes::crystalPuller);
 		entries.forComponents(ModItems.POLYETHYLENE_PELLETS, ModItems.PVC_RESIN)
 			.addStoryBoard("pressurizer/intro", PressurizerScenes::intro);
 		// turned the other way it seals Power Grid's bulbs and tubes in a vacuum, on the same stage (0.37.0)
@@ -441,7 +449,8 @@ public class ModPonderPlugin implements PonderPlugin {
 			.add(ModBlocks.ARC_FURNACE_ITEM)
 			.add(ModBlastFurnace.HEARTH_ITEM)
 			.add(ModBlastFurnace.STOVE_ITEM)
-			.add(ModBlastFurnace.CONVERTER);
+			.add(ModBlastFurnace.CONVERTER)
+			.add(ModSilicon.CRYSTAL_PULLER);
 		var materials = entries.addToTag(MATERIALS);
 		for (var entry : KineticFamilies.byName().values())
 			materials.add(entry);

@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:borax"
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:boric_acid",
+      "count": 2
+    }
+  ]
+}
