@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "esoterra_core:hydrogen_ampoule",
     "esoterra_core:liquid_hydrogen_bucket"
   ]
 }

@@ -60,10 +60,16 @@ date or what actually happened (the Vikings' ironworks in Newfoundland, Congress
 the cutlers who refused crucible steel, the Washington Monument's aluminium tip, neon lights from an air plant's
 leftovers), still inside the sentence about what it explains, checked against a source first, and with no names
 players won't know. A quest with no real-world note still has none: a note is only added where one was.
+
+0.120.0 (Taran, 2026-12-10: the modpack's goal is to collect every element on the periodic table): the last chapter is
+the Periodic Table, a square per element laid out as the table from tools/elements.py, ticked off by holding any pure
+form of the element (a hidden advancement per element, gen_elements). Only elements some road in the game reaches are
+quests; the rest are faint pictures of their squares until a version adds their source.
 """
 
 import hashlib
 import os
+import re
 import sys
 
 OUT = os.path.join('src', 'main', 'resources', 'esoterra_core_questbook')
@@ -78,6 +84,14 @@ HEAT = {
 }
 
 
+def legacy(s):
+	"""
+	Text with the game's own formatting codes for a picture's hover text, which FTB Quests shows as it is (each line
+	as a translation key that falls back to itself) where quest text has its &-codes read.
+	"""
+	return re.sub('&([0-9a-fk-or])', '\u00a7\\1', s)
+
+
 def make_id(*parts):
 	# salted with the mod's id before 0.95.0, mcremix, so quest ids (and the progress saved against them) stay put
 	h = int(hashlib.sha1(':'.join(('mcremix',) + parts).encode()).hexdigest()[:16], 16) & 0x7FFFFFFFFFFFFFFF
@@ -85,6 +99,10 @@ def make_id(*parts):
 
 
 class Long(int):
+	pass
+
+
+class Byte(int):
 	pass
 
 
@@ -143,16 +161,29 @@ CHAPTERS = []
 
 
 class Chapter:
-	def __init__(self, key, title, subtitle, icon, side=False):
+	def __init__(self, key, title, subtitle, icon, side=False, spacing=SPACING):
 		self.key, self.title, self.subtitle, self.icon, self.side = key, title, subtitle, icon, side
+		self.spacing = spacing
 		self.quests = []
+		self.images = []
 		CHAPTERS.append(self)
 
 	def q(self, key, x, y, title, subtitle, desc, tasks, deps=(), icon=None, shape=None, size=None, optional=False,
-			any_dep=False):
+			any_dep=False, icon_scale=None):
 		"""A quest; with any_dep, any one of its dependencies done opens it (two ways to the same thing, 0.71.0)."""
 		self.quests.append(dict(key=key, x=x, y=y, title=title, subtitle=subtitle, desc=desc, tasks=tasks,
-			deps=list(deps), icon=icon, shape=shape, size=size, optional=optional, any_dep=any_dep))
+			deps=list(deps), icon=icon, shape=shape, size=size, optional=optional, any_dep=any_dep,
+			icon_scale=icon_scale))
+
+	def image(self, x, y, size, image, alpha=255, hover=(), click=None):
+		"""
+		A picture drawn in the chapter, centred on (x, y) in the chapter's grid, not a quest (0.120.0). FTB Quests shows
+		a picture's hover text only if clicking it does something, so a picture with hover text opens a quest of the
+		chapter, click, when clicked.
+		"""
+		if hover and not click:
+			raise SystemExit('%s: a picture with hover text needs a quest to open, or its text never shows' % self.key)
+		self.images.append(dict(x=x, y=y, size=size, image=image, alpha=alpha, hover=list(hover), click=click))
 
 
 MILESTONE = dict(shape='hexagon', size=1.5)
@@ -166,6 +197,8 @@ c = Chapter('hearth', 'The Hearth', 'Everything starts with fire', 'esoterra_cor
 c.q('welcome', 0, 0, 'Welcome to Esoterra', 'How this book works', [
 	"This book runs from your first fire to the moon. A quest opens once the ones it needs are done, and says what to "
 	"make and why it works, never how to build it. That part's yours.",
+	"The goal is every element on the periodic table. Hold any element in a pure form and its square in the last "
+	"chapter, the Periodic Table, ticks itself off.",
 	"Ponder has the details: hover over an item and hold W. Engineer's Goggles show what a placed block is doing.",
 ], [check()], icon='minecraft:writable_book', **MILESTONE)
 c.q('flint', 1, 0, 'Flint Tools', 'Wood and stone are out', [
@@ -1280,6 +1313,144 @@ c.q('drive', 9, 0.5, 'Off-Roader', 'Built where it stands', [
 	deps=['wheel', 'chassis', 'engine', 'body'], **MILESTONE)
 
 
+# ---------------------------------------------------------------- 16. The Periodic Table
+# (0.120.0, Taran, 2026-12-10: the modpack's goal is to collect every element on the periodic table) one square per
+# element, laid out as the table from tools/elements.py, with lanthanum to lutetium and actinium to lawrencium in two
+# rows under it (card 1: a quest book chapter). Holding any pure form of an element ticks its square (card 2: any pure
+# form counts), by its hidden advancement (gen_elements, element.HoldsElementTrigger). No square waits on another: an
+# element's own item proves the chain behind it. Each square is the element's symbol on a tile in its family's colour
+# (art_elements; the squares card's pick), and only the elements some road in the game reaches are quests (card 12:
+# only what you can get): the rest are faint tiles, pictures and not quests, until a version adds their source. The
+# space over the transition metals holds the chapter's opening quest; Every Element goes there with the last build.
+import elements as E  # noqa: E402
+
+TABLE_SPACING = 1.08  # a cell, and a sliver between cells
+TILE = 'esoterra_core:textures/gui/periodic_table/%s.png'
+
+
+def tile(name):
+	"""A square as a quest's or chapter's icon. FTB Quests reads those as items, so a picture goes on its custom icon
+	item; a chapter image takes the picture itself."""
+	return {'id': 'ftbquests:custom_icon', 'Count': Byte(1), 'tag': {'Icon': TILE % name}}
+
+
+# how faint a square out of reach is drawn, of 255
+OUT_OF_REACH_ALPHA = 70
+# each element in reach: the item its task shows, and its square's text (the idea, where it comes from, not how; a
+# real-world note inside the sentence it explains)
+ELEMENT_QUESTS = {
+	'hydrogen': ('esoterra_core:hydrogen_ampoule', [
+		"Split salt water with a current and hydrogen bubbles off one electrode. Its name means water-maker: burn it "
+		"and water is all you get.",
+	]),
+	'helium': ('esoterra_core:helium_3_ampoule', [
+		"Moon dust fired {Blazing} gives off helium-3, laid down on the Moon by the solar wind. Helium is named for the "
+		"Sun: its yellow line turned up in sunlight in 1868, 27 years before anyone found the gas on Earth.",
+	]),
+	'carbon': ('minecraft:diamond', [
+		"Coal and coke are mostly carbon, but not pure. A diamond is: in 1796 one was burned and gave off the same gas "
+		"as charcoal, weight for weight. So is the graphite a carbon electrode is baked into.",
+	]),
+	'nitrogen': ('esoterra_core:nitrogen_ampoule', [
+		"Nearly four fifths of the air is nitrogen, the part that, when it was found in 1772, kept neither a candle "
+		"burning nor a mouse alive. The air column splits it out of liquid air.",
+	]),
+	'oxygen': ('esoterra_core:oxygen_ampoule', [
+		"The air column splits oxygen out of liquid air: the fifth of the air every fire burns on. One of the two "
+		"chemists who found it in the 1770s called it fire air.",
+	]),
+	'neon': ('esoterra_core:neon_ampoule', [
+		"A trace of neon gathers at the very top of the air column. It was found the same way, boiling off liquid air "
+		"in 1898, and the first current put through it lit the tube crimson.",
+	]),
+	'sodium': ('esoterra_core:molten_sodium_bucket', [
+		"The Electrolyser splits molten salt into chlorine and molten sodium, much as sodium was first freed in 1807: "
+		"by a current through molten caustic soda. Keep a bucket of it molten.",
+	]),
+	'aluminium': ('esoterra_core:aluminium_ingot', [
+		"The commonest metal in the ground, and one of the last people learned to free: alumina from bauxite, split by "
+		"the Electrolyser.",
+	]),
+	'silicon': ('esoterra_core:polysilicon', [
+		"After oxygen, silicon is the commonest element in the ground, nearly all of it locked up with oxygen as quartz "
+		"and sand. The Arc Furnace pulls it free with coke, and a wafer is silicon too.",
+	]),
+	'phosphorus': ('esoterra_core:red_phosphorus', [
+		"The Arc Furnace drives phosphorus out of bone meal. It was first boiled down from urine in 1669, and the white "
+		"kind glowed in the dark, which is all its name means: light-bearer. The red kind you make is calmer.",
+	]),
+	'sulfur': ('esoterra_core:sulfur', [
+		"Brimstone, the burning stone: yellow sulfur crusts the rock round deep lava, and sour gas gives up more when "
+		"it's cleaned.",
+	]),
+	'chlorine': ('esoterra_core:chlorine_ampoule', [
+		"Split salt water and chlorine comes off the other electrode, yellow-green and choking. It was first made in "
+		"1774 but taken for a compound for 36 years, until it was shown to be an element and named for its colour.",
+	]),
+	'argon': ('esoterra_core:argon_ampoule', [
+		"The air column splits argon out of liquid air. It's the third gas of the air, after nitrogen and oxygen, with "
+		"more than twenty times as much of it as carbon dioxide.",
+	]),
+	'titanium': ('esoterra_core:titanium_ingot', [
+		"Melted down from sponge, deep in the titanium chain. It was named in 1795 for the Titans of Greek myth, by the "
+		"same chemist who had named uranium six years before.",
+	]),
+	'iron': ('minecraft:iron_ingot', [
+		"The first iron people worked fell from the sky: before anyone could smelt it, beads and blades were hammered "
+		"out of meteorites.",
+	]),
+	'copper': ('minecraft:copper_ingot', [
+		"People have worked copper for some 10,000 years, and Rome got so much of it from Cyprus that the island gave "
+		"the metal its name.",
+	]),
+	'zinc': ('create:zinc_ingot', [
+		"Freed from its ore in a furnace, zinc boils away as vapour unless something catches it, which kept it a "
+		"mystery in Europe until the 1700s. India had been distilling it since the 800s.",
+	]),
+	'tin': ('esoterra_core:tin_ingot', [
+		"Melted out of cassiterite. Tin turned copper into bronze, and gave a whole age of history its name.",
+	]),
+	'platinum': ('esoterra_core:platinum_nugget', [
+		"Washing red sand turns up crude platinum. Spanish miners found it in Colombian gold and called it platina, "
+		"little silver: a nuisance that wouldn't melt, which they threw back into the rivers.",
+	]),
+	'gold': ('minecraft:gold_ingot', [
+		"Crush gold quartz and the gold comes free. All the gold ever mined would fit in a cube about 22 metres on a "
+		"side.",
+	]),
+	'lead': ('esoterra_core:lead_ingot', [
+		"Romans piped their water through lead, plumbum, which gave us both plumbing and lead's symbol.",
+	]),
+}
+
+c = Chapter('periodic_table', 'The Periodic Table', 'Collect every element', tile('table'), spacing=TABLE_SPACING)
+c.q('table', 6.5, 1, 'The Periodic Table', 'Collect every element', [
+	"Everything in this book is on the way to one goal: every element on the periodic table. Hold any pure form of "
+	"one, an ingot, a crystal, a bucket of its melt, a flask of it, and its square ticks itself off. Compounds don't "
+	"count: salt isn't sodium.",
+	"Gases slip through your fingers, so seal them. A Pressurizer turned to seal, over {Hot} heat, draws a glass "
+	"bottle shut round a millibucket of any gas piped into its vessel: an ampoule to keep.",
+	"Faint squares are elements nothing here reaches yet.",
+	"@An element's tooltip draws its atom.",
+], [check()], icon=tile('table'), **MILESTONE)
+assert set(ELEMENT_QUESTS) == set(E.WHAT), 'every element in reach needs a square, and only those: ' + str(
+	set(ELEMENT_QUESTS) ^ set(E.WHAT))
+_families = E.families()
+for _number, _symbol, _name in E.ELEMENTS:
+	_col, _row = E.grid(_number)
+	_y = _row + (0.5 if _row >= 7 else 0)  # the two rows under the table, a half square below it
+	_title = _name.capitalize()
+	_family = E.FAMILY_NAMES[_families[_name]]
+	if _name in ELEMENT_QUESTS:
+		_icon, _desc = ELEMENT_QUESTS[_name]
+		c.q(_name, _col, _y, _title, '%d · %s' % (_number, _family), _desc, [{
+			'type': 'advancement', 'advancement': 'esoterra_core:elements/' + _name, 'criterion': '',
+			'title': 'Hold any pure ' + _name, 'icon': _icon,
+		}], icon=tile(_name), shape='rsquare', size=1, icon_scale=1.5)
+	else:
+		c.image(_col, _y, 1.0, TILE % _name, alpha=OUT_OF_REACH_ALPHA,
+			hover=[_title, '&7%d · %s' % (_number, _family), '&8Out of reach, for now'], click='table')
+
 # ---------------------------------------------------------------- SNBT
 
 def snbt(v, indent=0):
@@ -1288,6 +1459,8 @@ def snbt(v, indent=0):
 		return 'true' if v else 'false'
 	if isinstance(v, Long):
 		return '%dL' % v
+	if isinstance(v, Byte):
+		return '%db' % v
 	if isinstance(v, int):
 		return str(v)
 	if isinstance(v, float):
@@ -1386,7 +1559,7 @@ def build():
 				tasks.append(t)
 			out = {
 				'id': quest_ids[key], 'title': text(q['title']), 'subtitle': text(q['subtitle']),
-				'description': paragraphs(q['desc']), 'x': q['x'] * SPACING, 'y': q['y'] * SPACING,
+				'description': paragraphs(q['desc']), 'x': round(q['x'] * ch.spacing, 4), 'y': round(q['y'] * ch.spacing, 4),
 				'tasks': tasks, 'dependencies': deps, 'rewards': [],
 			}
 			if q['icon']:
@@ -1399,11 +1572,20 @@ def build():
 				out['optional'] = True
 			if q['any_dep']:
 				out['dependency_requirement'] = 'one_completed'
+			if q['icon_scale']:
+				out['icon_scale'] = float(q['icon_scale'])
 			quests.append(out)
 		chapter = {
 			'id': make_id('chapter', ch.key), 'filename': ch.key, 'title': ch.title, 'subtitle': [ch.subtitle],
 			'icon': ch.icon, 'group': side_group if ch.side else '', 'order_index': order[ch.side],
-			'default_quest_shape': '', 'default_hide_dependency_lines': False, 'quest_links': [], 'images': [],
+			'default_quest_shape': '', 'default_hide_dependency_lines': False, 'quest_links': [],
+			'images': [{
+				'x': round(i['x'] * ch.spacing, 4), 'y': round(i['y'] * ch.spacing, 4), 'width': float(i['size']),
+				'height': float(i['size']), 'rotation': 0.0, 'image': i['image'], 'color': 0xFFFFFF,
+				'alpha': i['alpha'], 'order': 0, 'hover': [legacy(text(h)) for h in i['hover']], 'dev': False,
+				'click': '#' + quest_ids[ch.key + ':' + i['click']] if i['click'] else '',
+				'corner': False,
+			} for i in ch.images],
 			'quests': quests,
 		}
 		order[ch.side] += 1

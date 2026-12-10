@@ -48,9 +48,22 @@ public class QuestBookTests {
 	private static final Pattern STRUCTURE = Pattern.compile("^\\s*structure: \"#([^\"]+)\"$", Pattern.MULTILINE);
 	private static final Pattern STAT = Pattern.compile("^\\s*stat: \"([^\"]+)\"$", Pattern.MULTILINE);
 	private static final Pattern DIMENSION = Pattern.compile("^\\s*dimension: \"([^\"]+)\"$", Pattern.MULTILINE);
+	private static final Pattern IMAGE = Pattern.compile("^\\s*image: \"([^\"]+)\"$", Pattern.MULTILINE);
+	/** The picture on FTB Quests' custom icon item, which is how a quest or chapter shows a picture as its icon. */
+	private static final Pattern CUSTOM_ICON = Pattern.compile("^\\s*Icon: \"([^\"]+)\"$", Pattern.MULTILINE);
+	private static final Pattern ADVANCEMENT = Pattern.compile("^\\s*advancement: \"([^\"]+)\"$", Pattern.MULTILINE);
+	/** A chapter picture that opens a quest when clicked (which is what lets its hover text show). */
+	private static final Pattern CLICK = Pattern.compile("^\\s*click: \"#([0-9A-F]{16})\"$", Pattern.MULTILINE);
 	private static final Pattern ID = Pattern.compile("^\\s*id: \"([0-9A-F]{16})\"$", Pattern.MULTILINE);
 	private static final Pattern DEPENDENCIES = Pattern.compile("dependencies: \\[([^\\]]*)\\]");
 	private static final Pattern QUOTED = Pattern.compile("\"([0-9A-F]{16})\"");
+
+	/** Whether a picture a book names ({@code namespace:textures/....png}) is among the mod's assets. */
+	private static boolean picture(String location) {
+		ResourceLocation id = ResourceLocation.tryParse(location);
+		return id != null && id.getPath().endsWith(".png")
+			&& QuestBook.class.getResource("/assets/" + id.getNamespace() + "/" + id.getPath()) != null;
+	}
 
 	private static List<String> all(Pattern pattern, String text) {
 		List<String> found = new ArrayList<>();
@@ -64,8 +77,9 @@ public class QuestBookTests {
 	 * Every item a quest asks for or shows exists, every block state a quest looks for parses against its block, every
 	 * block tag it looks for has blocks in it, every stat it counts is one the game keeps (the off-roader's distance),
 	 * any structure tag a quest wants has structures in it (none since the ruins chapter went, 0.94.0), every dimension a
- * quest sends you to is in the game (the moon's),
-	 * and every quest a quest waits on is in the book.
+	 * quest sends you to is in the game (the moon's), every picture a chapter or quest shows is in the mod (0.120.0's
+	 * Periodic Table squares), every advancement a quest waits on is loaded (an element's, earned by holding it), and
+	 * every quest a quest waits on, or a picture opens, is in the book.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void questBookNamesThingsThatExist(GameTestHelper h) throws IOException {
@@ -73,10 +87,13 @@ public class QuestBookTests {
 		h.assertTrue(book.files().keySet().stream().filter(n -> n.startsWith("chapters/")).count() >= 10,
 			"the book should have its chapters");
 		Set<String> ids = new HashSet<>(), wanted = new HashSet<>();
-		int observations = 0, dimensions = 0;
+		int observations = 0, dimensions = 0, pictures = 0, advancements = 0;
 		for (Map.Entry<String, byte[]> file : book.files().entrySet()) {
 			String name = file.getKey(), text = new String(file.getValue(), StandardCharsets.UTF_8);
 			for (String item : all(ITEM, text)) {
+				// FTB Quests reads an icon as an item: a picture named there shows as a missing item, a purple "?"
+				h.assertTrue(!item.contains(":textures/"),
+					name + " names a picture as an item (it goes on a ftbquests:custom_icon): " + item);
 				ResourceLocation id = ResourceLocation.tryParse(item);
 				h.assertTrue(id != null && ForgeRegistries.ITEMS.containsKey(id)
 					&& ForgeRegistries.ITEMS.getValue(id) != Items.AIR, name + " names an item that doesn't exist: " + item);
@@ -115,13 +132,30 @@ public class QuestBookTests {
 					name + " sends you to a dimension that isn't there: " + dimension);
 				dimensions++;
 			}
+			for (String icon : all(CUSTOM_ICON, text)) {
+				h.assertTrue(picture(icon), name + " shows a picture that isn't in the mod: " + icon);
+				pictures++;
+			}
+			for (String image : all(IMAGE, text)) {
+				h.assertTrue(picture(image), name + " draws a picture that isn't in the mod: " + image);
+				pictures++;
+			}
+			for (String advancement : all(ADVANCEMENT, text)) {
+				ResourceLocation id = ResourceLocation.tryParse(advancement);
+				h.assertTrue(id != null && h.getLevel().getServer().getAdvancements().getAdvancement(id) != null,
+					name + " waits on an advancement that isn't loaded: " + advancement);
+				advancements++;
+			}
 			for (String id : all(ID, text))
 				h.assertTrue(ids.add(id), name + " repeats the id " + id);
 			for (String list : all(DEPENDENCIES, text))
 				wanted.addAll(all(QUOTED, list));
+			wanted.addAll(all(CLICK, text));
 		}
 		h.assertTrue(observations > 0, "the book should have quests that look at a working block");
 		h.assertTrue(dimensions > 0, "the book should have a quest for reaching the moon");
+		h.assertTrue(pictures >= 118, "the Periodic Table should show a square for every element, not " + pictures);
+		h.assertTrue(advancements >= 21, "the Periodic Table should tick off every element in reach, not " + advancements);
 		wanted.removeAll(ids);
 		h.assertTrue(wanted.isEmpty(), "quests wait on quests that aren't in the book: " + wanted);
 		h.succeed();

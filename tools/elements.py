@@ -100,14 +100,17 @@ def mr(*ids):
 # sodium); an isotope is its element (helium-3 is helium). Buckets of the fluids join their element's item tag
 # (gen_elements), and the periodic table's quests take any of these (Taran, 2026-12-10: "Any pure form counts").
 WHAT = {
-    'hydrogen': ([], mr('hydrogen', 'hot_compressed_hydrogen', 'compressed_hydrogen', 'liquid_hydrogen')),
+    # (0.120.0) every gas sealed in a glass ampoule, a millibucket in each (gen_elements), counts as its element
+    'hydrogen': (mr('hydrogen_ampoule'),
+                 mr('hydrogen', 'hot_compressed_hydrogen', 'compressed_hydrogen', 'liquid_hydrogen')),
     # helium-3 from the moon's dust (0.54.0): helium, a neutron short
-    'helium': ([], mr('helium_3')),
+    'helium': (mr('helium_3_ampoule'), mr('helium_3')),
     # diamond, and the graphite a carbon electrode is baked to
     'carbon': (mc('diamond', 'diamond_block') + mr('carbon_electrode'), []),
-    'nitrogen': ([], mr('nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'liquid_nitrogen')),
-    'oxygen': ([], mr('oxygen', 'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen')),
-    'neon': ([], mr('neon')),
+    'nitrogen': (mr('nitrogen_ampoule'),
+                 mr('nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'liquid_nitrogen')),
+    'oxygen': (mr('oxygen_ampoule'), mr('oxygen', 'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen')),
+    'neon': (mr('neon_ampoule'), mr('neon')),
     'sodium': ([], mr('molten_sodium')),
     'aluminium': (mr('aluminium_ingot', 'aluminium_nugget', 'aluminium_sheet', 'aluminium_block'),
                   mr('molten_aluminium')),
@@ -117,8 +120,8 @@ WHAT = {
                    'sawn_n_type_wafer', 'p_type_wafer', 'n_type_wafer', 'p_type_die', 'n_type_die'), []),
     'phosphorus': (mr('red_phosphorus'), []),
     'sulfur': (mr('sulfur', 'sulfur_block'), mr('molten_sulfur')),
-    'chlorine': ([], mr('chlorine')),
-    'argon': ([], mr('argon')),
+    'chlorine': (mr('chlorine_ampoule'), mr('chlorine')),
+    'argon': (mr('argon_ampoule'), mr('argon')),
     # a heat-tinted block is titanium under a film of its oxide a few hundred atoms thick
     'titanium': (mr('titanium_ingot', 'titanium_nugget', 'titanium_sheet', 'titanium_block', 'titanium_sponge',
                     'gold_tinted_titanium_block', 'purple_tinted_titanium_block', 'blue_tinted_titanium_block'), []),
@@ -137,3 +140,31 @@ WHAT = {
     'lead': (mr('lead_ingot', 'lead_nugget', 'lead_sheet', 'lead_block'), mr('molten_lead')),
 }
 
+
+# (0.120.0) the gases sealed in ampoules, by their fluids' names, each with its element: an ampoule is a millibucket of
+# its gas sealed in glass by the Pressurizer (gen_elements, registry/ModElements), drawn in art_elements
+AMPOULES = {'hydrogen': 'hydrogen', 'helium_3': 'helium', 'nitrogen': 'nitrogen', 'oxygen': 'oxygen', 'neon': 'neon',
+            'chlorine': 'chlorine', 'argon': 'argon'}
+
+
+# The families of the periodic table, as Java's PeriodicTable files each element (Element.Category), with the names the
+# quest book's Periodic Table chapter gives them
+FAMILY_NAMES = {
+    'ALKALI_METAL': 'Alkali metal', 'ALKALINE_EARTH_METAL': 'Alkaline earth metal',
+    'TRANSITION_METAL': 'Transition metal', 'POST_TRANSITION_METAL': 'Post-transition metal', 'METALLOID': 'Metalloid',
+    'NONMETAL': 'Nonmetal', 'HALOGEN': 'Halogen', 'NOBLE_GAS': 'Noble gas', 'LANTHANIDE': 'Lanthanide',
+    'ACTINIDE': 'Actinide',
+}
+
+
+def families():
+    """Each element's family by its name, read from Java's PeriodicTable (the one table of the physics)."""
+    import os
+    import re
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    path = os.path.join(root, 'src', 'main', 'java', 'com', 'mcremix', 'element', 'PeriodicTable.java')
+    with open(path) as f:
+        found = re.findall(r'e\(\d+, "\w+", "(\w+)", 0x[0-9A-F]{6}, \w+, (\w+), ', f.read())
+    assert len(found) == 118, f'PeriodicTable.java gives {len(found)} families, not 118'
+    assert {f for _, f in found} == set(FAMILY_NAMES), 'a family has no name here'
+    return dict(found)

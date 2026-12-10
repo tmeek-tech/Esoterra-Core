@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "holds": {
+      "trigger": "esoterra_core:holds_element",
+      "conditions": {
+        "element": "vanadium"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "holds"
+    ]
+  ]
+}

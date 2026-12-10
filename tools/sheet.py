@@ -21,8 +21,9 @@ import art_kinetic  # noqa: E402,F401  (registers its textures)
 import art_metals  # noqa: E402,F401
 import art_workshop  # noqa: E402,F401
 import art_silicon  # noqa: E402,F401
+import art_elements  # noqa: E402,F401
 
-ART = [art_workshop, art_kinetic, art_metals, art_silicon]
+ART = [art_workshop, art_kinetic, art_metals, art_silicon, art_elements]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXTURES = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'esoterra_core', 'textures')
 BACK = (46, 48, 52)

@@ -11459,3 +11459,70 @@ tooltips now say a gold blade won't cut them; and `ElementTests` checks the N di
 can change. A saw on a moving contraption, Esoterra: Depths loaded with it, and the jar on a real Forge server were not
 tried. Worlds from before 0.119.0 keep any diodes and transistors already made; wafers held for them now want dicing
 first (no old-world work, Taran 2026-11-28).
+
+## 160. Every element as the goal: the Periodic Table chapter and sealed gas ampoules (0.120.0)
+
+Taran (2026-12-10, 10:58 UTC): "I'm thinking about making the goal of the modpack be to collect every element on the
+periodic table, but would that be possible?" A design pass mapped all 118 to a source in eleven stages (the project
+folder's `design/periodic-table.md`; memory: periodic-table-cards, atom-trap-cards), and Taran started its first build
+at 15:20 UTC. That build comes in two versions: this one is the goal itself, the next adds stages 1 to 3. Card 12 (what
+the chapter shows) was answered "Only what you can get"; four build cards (13 to 16: the squares, elements out of
+reach, the ampoule's look, placing ampoules) went up at about 15:45 UTC and this is built on Claude's pick of each
+while they wait. Built on dev cad7b8af (0.119.0).
+
+- **Holding an element** (card 2, any pure form counts): every element has a hidden advancement,
+  `esoterra_core:elements/<name>` (`gen_elements.advancements()`), with no display, so no toast and no place on the
+  advancements screen. Its one criterion is the new trigger `esoterra_core:holds_element`
+  (`element.HoldsElementTrigger`, registered in common setup), which `InventoryChangeTriggerMixin` fires wherever
+  vanilla's own inventory trigger fires: on every slot of the player's inventory that changes, by picking up,
+  crafting or taking from a machine, and on every filled slot as the player joins. A stack counts as the element `Elements.index()` calls it, so the element tags
+  of 0.118.0 decide: ingots, nuggets, sheets, blocks, crystals, a bucket of melt, a flask of it. Compounds don't count:
+  salt is neither sodium nor chlorine.
+- **The Periodic Table** (cards 1, 12, 13 and 14; `gen_quests.py`): the book's last chapter lays all 118 squares out as
+  the table, the lanthanides and actinides in two rows half a square below it. The 21 elements some road reaches today
+  (hydrogen, helium, carbon, nitrogen, oxygen, neon, sodium, aluminium, silicon, phosphorus, sulfur, chlorine, argon,
+  titanium, iron, copper, zinc, tin, platinum, gold, lead) are quests: one advancement task each, "Hold any pure
+  copper", showing the thing to hold; the element's number and family under its name; a paragraph on where it comes
+  from with a real-world note. No square waits on another. The other 97 are faint pictures (alpha 70 of 255) whose
+  hover text gives the name, number and family and "Out of reach, for now"; FTB Quests shows a picture's hover text
+  only if clicking it does something, so a faint square opens the chapter's first quest, which says what faint means.
+  That quest, a hexagon in the gap over the transition metals, names the goal and how gases are kept. The Hearth's
+  welcome quest says the goal is every element. Every Element, the quest that needs all 118, comes with the last build.
+- **Squares** (card 13; `tools/art_elements.py`, hand-drawn): each element's symbol in the game's own font, read from
+  the client jar, dark on a tile in its family's colour (ten families, `art_elements.FAMILY`), its top and left edges
+  lit, bottom and right in shade, corners cut. A quest shows a picture as its icon through FTB Quests' custom icon item
+  (`gen_quests.tile()`), and sits on FTB's rounded-square shape, hidden under the tile, so the hover glow and the pulse
+  of the open quest are square like the tile (shape `none` glows round). The chapter's icon is the table in miniature,
+  a pixel an element, each row lit along its top.
+- **Sealed ampoules** (cards 15 and 16): gases slip through the fingers, so a Pressurizer turned to seal, over Hot
+  heat, draws a glass bottle shut round a millibucket of gas: **Hydrogen**, **Helium-3**, **Nitrogen**, **Oxygen**,
+  **Neon**, **Chlorine** and **Argon Ampoules** (`registry/ModElements`; recipes `vacuum_sealing/<gas>_ampoule` from
+  `gen_elements.ampoules()`, the bulb speed and 100 ticks of `gen_vacuum`). Each is in its element's tag (helium-3's
+  counts as helium), so its tooltip draws the atom. The glass is tinted the colour the gas glows in a discharge tube
+  (hydrogen pink, helium peach, nitrogen rose, oxygen lilac, neon red-orange, argon lavender), chlorine its own
+  yellow-green; items only, not placed. A glass bottle and not a pane, since the gas-filled tubes are sealed from
+  panes and a pane recipe would have taken their glass. The Pressurizer's text says so.
+
+**Checked** on 2026-12-10: `./gradlew build`: `esoterra-core-1.20.1-0.120.0.jar`, 11,425,195 bytes, SHA-256
+`3350fcc6…073932fc`, its `mods.toml` 0.120.0, holding the 118 advancements, 119 square textures, the ampoules' models,
+textures and recipes, the chapter, and the mixin's mapping in its refmap. GameTests 804 of 804 plain, 812 of 812 with
+`-Pcompanions` and 804 of 804 with `-Pquests`. `ElementTests`: each ampoule is its element and has one sealing recipe, a
+glass bottle and a millibucket of its own gas, which a Pressurizer's vessel finds while a pane with iron wire and
+hydrogen finds nothing; every element's advancement is there, hidden, its criterion matching its element (copper ingots
+and waxed oxidized copper are copper, an iron ingot isn't, a flask of liquid nitrogen is nitrogen, a bucket of molten
+sodium sodium, salt neither); and a player given salt earns nothing, given a copper ingot earns copper's. `QuestBookTests`
+also checks every picture the book shows is in the mod, no icon names a picture where FTB Quests wants an item, every
+advancement a quest waits on is loaded, and every quest a picture opens is in the book. The generators write the same
+bytes run again (`gen_assets.py`; `gen_quests.py`, 16 chapters and 199 quests). In a dev client on a dev server: the
+chapter drawn with the 21 squares in colour and the rest faint, ticks appearing on what the player was given (copper,
+gold, iron, tin and the seven ampoules) with FTB's "Quest completed!" toast showing the square, coal leaving carbon
+unticked, a faint square's hover text and its click, the neon quest's task and text, the ampoules in the inventory and
+the neon ampoule's tooltip with its atom and summary. That check found five display bugs, fixed before release: the
+squares showed as FTB's missing item (a picture is not an item), faint squares showed no hover text, then showed their
+colour codes raw (a picture's hover text is not read for &-codes, so it carries the game's own), the chapter's icon read
+as a beaker of blue, and the hover glow was round. Pictures in `builds/screenshots/0.120.0`.
+
+**Known gaps** (not to fix unless asked): cards 13 to 16 are unanswered, so the squares, the faint squares, the tints
+and item-only ampoules are Claude's picks and can change. Only the player's own inventory counts, not a chest or a
+machine they own. The Nickel Cylinder for fluorine waits for build 2, as nickel arrives in stage 6. Esoterra: Depths
+loaded with it and the jar on a real Forge server were not tried.

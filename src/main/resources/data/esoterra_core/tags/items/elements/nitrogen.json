@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "esoterra_core:nitrogen_ampoule",
     "esoterra_core:liquid_nitrogen_bucket"
   ]
 }
