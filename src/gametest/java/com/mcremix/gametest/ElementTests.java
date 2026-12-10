@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 import com.mcremix.McRemix;
@@ -11,35 +12,49 @@ import com.mcremix.element.BohrModel;
 import com.mcremix.element.Element;
 import com.mcremix.element.Element.Category;
 import com.mcremix.element.Elements;
+import com.mcremix.element.HoldsElementTrigger;
 import com.mcremix.element.PeriodicTable;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.formula.StructuralFormula;
 import com.mcremix.lab.FlaskItem;
+import com.mcremix.pressurizer.VacuumSealingRecipe;
+import com.mcremix.registry.ModElements;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModSilicon;
 
+import com.mojang.authlib.GameProfile;
+
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.locale.Language;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Elements on their own and their Bohr models (Taran, 0.118.0): the table holds all 118 in order, each with the
  * electrons its number brings, shell by shell; the tags say which items and fluids are each one, and the index the
  * tooltips read follows them, buckets and filled flasks included; and every model fits its tooltip, holds every
- * electron and never draws two over each other as they go round.
+ * electron and never draws two over each other as they go round. Since 0.120.0 every gas is sealed in an ampoule, and
+ * every element has a hidden advancement earned by holding it, which the quest book's Periodic Table waits on.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -192,6 +207,112 @@ public class ElementTests {
 		for (Item item : index.items().keySet())
 			h.assertTrue(tag.contains(item), item + " is an element but not in esoterra_core:elements");
 		h.assertTrue(index.items().size() >= 70, "only " + index.items().size() + " items are elements on their own");
+		h.succeed();
+	}
+
+	/**
+	 * Every gas has its Sealed Ampoule (0.120.0), in its element's tag, so it counts as the element and draws its Bohr
+	 * model. A Pressurizer turned to seal draws a glass bottle shut round a millibucket of the gas, a bottle alone in its
+	 * vessel; and a glass pane still waits for the rest of a barretter with hydrogen in the tank, rather than being
+	 * sealed into an ampoule on its own.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void everyGasIsSealedInAnAmpoule(GameTestHelper h) {
+		Elements.Index index = Elements.index();
+		Map<String, String> elementOf = Map.of("hydrogen", "hydrogen", "helium_3", "helium", "nitrogen", "nitrogen",
+			"oxygen", "oxygen", "neon", "neon", "chlorine", "chlorine", "argon", "argon");
+		h.assertTrue(ModElements.ampoules().keySet().equals(elementOf.keySet()),
+			"every gas in the game should have an ampoule: " + ModElements.ampoules().keySet());
+		List<VacuumSealingRecipe> seals = VacuumSealingRecipe.all(h.getLevel());
+		ModElements.ampoules().forEach((gas, entry) -> {
+			Item ampoule = entry.get();
+			Element element = PeriodicTable.byId(elementOf.get(gas));
+			h.assertTrue(index.of(new ItemStack(ampoule)) == element, gas + "'s ampoule should be " + element.id());
+			Fluid fluid = ForgeRegistries.FLUIDS.getValue(McRemix.asResource(gas));
+			h.assertTrue(fluid != null && fluid != Fluids.EMPTY, "no gas " + gas);
+			List<VacuumSealingRecipe> found = seals.stream().filter(r -> r.sealed().is(ampoule)).toList();
+			h.assertTrue(found.size() == 1, gas + "'s ampoule should be sealed by one recipe, not " + found.size());
+			VacuumSealingRecipe seal = found.get(0);
+			h.assertTrue(seal.getIngredients().size() == 1
+				&& seal.getIngredients().get(0).test(new ItemStack(Items.GLASS_BOTTLE)),
+				gas + "'s ampoule should be a glass bottle sealed");
+			h.assertTrue(seal.gas() != null && seal.gas().test(new FluidStack(fluid, 1))
+				&& seal.gas().getRequiredAmount() == 1, gas + "'s ampoule should hold a millibucket of it");
+			ItemStackHandler vessel = new ItemStackHandler(4);
+			vessel.setStackInSlot(0, new ItemStack(Items.GLASS_BOTTLE, 3));
+			h.assertTrue(VacuumSealingRecipe.find(h.getLevel(), vessel, new FluidStack(fluid, 10))
+				.filter(r -> r.sealed().is(ampoule)).isPresent(), "a bottle with " + gas + " waiting should seal its ampoule");
+		});
+		Fluid hydrogen = ModFluids.chemical(Chemical.HYDROGEN).source().get();
+		ItemStackHandler barretter = new ItemStackHandler(4);
+		barretter.setStackInSlot(0, new ItemStack(Items.GLASS_PANE));
+		barretter.setStackInSlot(1, new ItemStack(item("powergrid", "iron_wire")));
+		h.assertTrue(VacuumSealingRecipe.find(h.getLevel(), barretter, new FluidStack(hydrogen, 100)).isEmpty(),
+			"a pane and wire in hydrogen should wait for a barretter's plate, not be sealed as they are");
+		h.succeed();
+	}
+
+	/**
+	 * Every element has its hidden advancement (0.120.0), which the quest book's Periodic Table waits on: it has no
+	 * display, so earning it pops up nothing, and it is met by holding anything the element is on its own, a flask of
+	 * it as much as an ingot, and never a compound.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void everyElementHasAHiddenAdvancement(GameTestHelper h) {
+		var advancements = h.getLevel().getServer().getAdvancements();
+		Map<String, HoldsElementTrigger.Instance> holds = new java.util.HashMap<>();
+		for (Element e : PeriodicTable.all()) {
+			Advancement a = advancements.getAdvancement(McRemix.asResource("elements/" + e.id()));
+			h.assertTrue(a != null, e.id() + " has no advancement");
+			h.assertTrue(a.getDisplay() == null, e.id() + "'s advancement should show nothing when earned");
+			h.assertTrue(a.getCriteria().size() == 1 && a.getCriteria().get("holds") != null
+				&& a.getCriteria().get("holds").getTrigger() instanceof HoldsElementTrigger.Instance i && i.element() == e,
+				e.id() + "'s advancement should be earned by holding " + e.id());
+			holds.put(e.id(), (HoldsElementTrigger.Instance) a.getCriteria().get("holds").getTrigger());
+		}
+		h.assertTrue(holds.get("copper").matches(new ItemStack(Items.COPPER_INGOT)), "a copper ingot is copper");
+		h.assertTrue(holds.get("copper").matches(new ItemStack(Items.WAXED_OXIDIZED_COPPER)), "patina is still copper");
+		h.assertTrue(!holds.get("copper").matches(new ItemStack(Items.IRON_INGOT)), "an iron ingot is no copper");
+		h.assertTrue(holds.get("nitrogen").matches(FlaskItem.of(new FluidStack(
+			ModFluids.chemical(Chemical.LIQUID_NITROGEN).source().get(), 250))), "a flask of liquid nitrogen is nitrogen");
+		h.assertTrue(holds.get("sodium").matches(new ItemStack(ModFluids.chemical(Chemical.MOLTEN_SODIUM).bucket().get())),
+			"a bucket of molten sodium is sodium");
+		h.assertTrue(holds.get("helium").matches(new ItemStack(ModElements.ampoules().get("helium_3").get())),
+			"an ampoule of helium-3 is helium");
+		h.assertTrue(!holds.get("sodium").matches(new ItemStack(ModItems.SALT.get())), "salt is no sodium");
+		h.assertTrue(!holds.get("chlorine").matches(new ItemStack(ModItems.SALT.get())), "salt is no chlorine");
+		h.succeed();
+	}
+
+	/**
+	 * Holding an element earns its advancement the moment it comes into a real player's inventory (0.120.0), told by
+	 * the call that tells vanilla's inventory_changed criterion, which the game makes for every slot that changes: a
+	 * copper ingot earns copper's, a lump of salt nothing. (Forge's mock player can't join a GameTest server, and a fake
+	 * player never earns advancements, so the player here is a plain one that never joins, on a connection to nowhere.)
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void holdingAnElementEarnsItsAdvancement(GameTestHelper h) {
+		var server = h.getLevel().getServer();
+		Advancement copper = server.getAdvancements().getAdvancement(McRemix.asResource("elements/copper"));
+		Advancement sodium = server.getAdvancements().getAdvancement(McRemix.asResource("elements/sodium"));
+		ServerPlayer player = new ServerPlayer(server, h.getLevel(), new GameProfile(UUID.randomUUID(), "element_test"));
+		// a connection to nowhere, which holds on to what is sent to it
+		new ServerGamePacketListenerImpl(server, new Connection(PacketFlow.SERVERBOUND), player);
+		try {
+			h.assertTrue(!player.getAdvancements().getOrStartProgress(copper).isDone(), "a new player holds no copper");
+			// the game tells the criterion the stack now in the slot: Inventory.add empties the one it is given
+			ItemStack salt = new ItemStack(ModItems.SALT.get());
+			player.getInventory().add(salt.copy());
+			CriteriaTriggers.INVENTORY_CHANGED.trigger(player, player.getInventory(), salt);
+			h.assertTrue(!player.getAdvancements().getOrStartProgress(sodium).isDone(), "holding salt is no sodium");
+			ItemStack ingot = new ItemStack(Items.COPPER_INGOT);
+			player.getInventory().add(ingot.copy());
+			CriteriaTriggers.INVENTORY_CHANGED.trigger(player, player.getInventory(), ingot);
+			h.assertTrue(player.getAdvancements().getOrStartProgress(copper).isDone(),
+				"picking up a copper ingot should tick copper off");
+		} finally {
+			player.getAdvancements().stopListening();
+		}
 		h.succeed();
 	}
 

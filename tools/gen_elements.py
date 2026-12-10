@@ -10,6 +10,16 @@ reads beside them:
          WHAT, and its tooltip then draws the element's Bohr model (Elements, BohrTooltipRenderer).
   text   every element's name (element.esoterra_core.<name>) and the caption under a model, "Copper · 29".
 
+Since 0.120.0 (Taran, 2026-12-10: the modpack's goal is to collect every element, ticked off in the quest book's
+Periodic Table chapter by holding any pure form of each) it writes as well:
+
+  advancements  data/esoterra_core/advancements/elements/<name>.json for all 118: hidden, earned by holding anything
+                that is the element (the criterion esoterra_core:holds_element, element.HoldsElementTrigger), which the
+                chapter's quests (gen_quests) wait on
+  ampoules      a Sealed Ampoule for each gas in elements.AMPOULES: its model, its vacuum sealing recipe (a glass
+                bottle drawn shut round a millibucket of the gas, as a neon bulb is filled) and its text; its picture
+                is art_elements'
+
 Until 0.118.0 these things showed their element's symbol alone (Taran, 0.26.0), from formula files gen_assets wrote;
 gen_formulas no longer writes those. gen_assets.py calls run() near the end, passing itself.
 """
@@ -28,6 +38,8 @@ def run(gen):
     G = gen
     check_java()
     tags()
+    advancements()
+    ampoules()
     lang()
 
 
@@ -76,8 +88,68 @@ def tags():
     G.write_json(G.data('esoterra_core', 'tags', 'fluids', 'elements.json'), G.tag(fluids_all))
 
 
+def advancements():
+    """
+    One advancement per element, earned the moment its player holds anything that is the element: what draws the
+    element's Bohr model on a tooltip (Elements.index), so a flask of a liquid counts as its bucket does. It has no
+    display, so earning it pops up nothing and it sits in no tab of the advancements screen (Taran wants no pop-ups):
+    the quest book's Periodic Table chapter is where it shows. Every element has one, in reach or not yet, so a later
+    version adds an element by adding its items to WHAT.
+    """
+    for _, _, name in E.ELEMENTS:
+        G.write_json(G.data('esoterra_core', 'advancements', 'elements', name + '.json'), {
+            'criteria': {'holds': {'trigger': 'esoterra_core:holds_element', 'conditions': {'element': name}}},
+            'requirements': [['holds']],
+        })
+
+
+# what each gas's ampoule says beside its Bohr model: the colour of its tint, and why
+AMPOULE_TEXT = {
+    'hydrogen': 'tinted the _pink_ it glows in a discharge tube',
+    'helium_3': 'tinted the _peach_ helium glows in a discharge tube',
+    'nitrogen': 'tinted the _rose_ it glows in a discharge tube',
+    'oxygen': 'tinted the _lilac_ it glows in a discharge tube',
+    'neon': 'tinted the _red-orange_ it glows in a sign',
+    'chlorine': 'needing no tint: its name is Greek for _pale green_',
+    'argon': 'tinted the _lavender_ it glows in a discharge tube',
+}
+
+
+def ampoules():
+    """
+    Gases are the one thing nothing could hold, so each is sealed a millibucket at a time in a glass ampoule: a glass
+    bottle in a Pressurizer turned to seal, over Hot heat, its neck drawn and melted shut round the gas piped into the
+    vessel, as a neon bulb is filled (gen_vacuum). A bottle, which nothing else sealed takes: a glass pane would be
+    sealed into an ampoule the moment one went into a vessel with a gas waiting, before the rest of a barretter or a
+    growth lamp could join it. The ampoule is in its element's tag (elements.WHAT).
+    """
+    import gen_vacuum as V
+    assert set(E.AMPOULES) == set(AMPOULE_TEXT), 'every ampoule needs its text'
+    for gas, element in E.AMPOULES.items():
+        name = gas + '_ampoule'
+        assert 'esoterra_core:' + name in E.WHAT[element][0], f'{name} is not in {element}\'s tag'
+        D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
+        G.recipe('vacuum_sealing/' + name, {
+            'type': 'esoterra_core:vacuum_sealing',
+            'ingredients': [G.item('minecraft:glass_bottle'), {'fluid': 'esoterra_core:' + gas, 'amount': 1}],
+            'results': [G.item('esoterra_core:' + name)], 'min_speed': V.BULB, 'heat': 'hot',
+            'processingTime': V.SEAL_TICKS})
+
+
+def ampoule_lang():
+    text = {}
+    for gas in E.AMPOULES:
+        gas_name = 'Helium-3' if gas == 'helium_3' else gas.capitalize()
+        key = f'item.esoterra_core.{gas}_ampoule'
+        text[key] = gas_name + ' Ampoule'
+        text[key + '.tooltip.summary'] = (
+            f'A millibucket of _{gas_name.lower()}_ sealed in glass by a _Pressurizer_, {AMPOULE_TEXT[gas]}.')
+    return text
+
+
 def lang():
     text = {'element.esoterra_core.' + name: name.capitalize() for _, _, name in E.ELEMENTS}
+    text.update(ampoule_lang())
     # under a Bohr model: the element's name in its colour, then its atomic number
     text['tooltip.esoterra_core.element'] = '%s · %s'
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

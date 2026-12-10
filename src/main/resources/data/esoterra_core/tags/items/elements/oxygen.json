@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "esoterra_core:oxygen_ampoule",
     "esoterra_core:liquid_oxygen_bucket"
   ]
 }

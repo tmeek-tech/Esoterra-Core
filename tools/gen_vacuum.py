@@ -74,7 +74,8 @@ def lang():
             'it _seals_ what lies in the vessel over a _Hot_ fire that melts the glass shut: Power Grid\'s _bulbs_ from '
             '_128 RPM_, its _tubes_ from _256_ and the _cathode ray tube_ from _512_, twice as fast at twice the speed. '
             'Put the parts in by _hand_ or _funnel_, a kind of thing to each of its _four slots_. A tube filled with a '
-            '_gas_ takes it piped into the vessel: _hydrogen_, _neon_ or _argon_.')
+            '_gas_ takes it piped into the vessel: _hydrogen_, _neon_ or _argon_. A _glass bottle_ is drawn shut '
+            'round a _millibucket_ of any gas as an _ampoule_.')
     g = 'esoterra_core.goggles.pressurizer.'
     text.update({
         g + 'sealing': 'Sealing %s in a vacuum',

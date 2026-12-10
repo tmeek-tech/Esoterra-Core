@@ -998,6 +998,7 @@ def gen_textures():
     import art_metals  # noqa: F401
     import art_workshop  # noqa: F401
     import art_silicon  # noqa: F401  (the silicon wafers' items and the Crystal Puller, 0.116.0)
+    import art_elements  # noqa: F401  (the gas ampoules and the Periodic Table chapter's squares, 0.120.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since

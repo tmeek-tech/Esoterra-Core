@@ -1,0 +1,2573 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "periodic_table"
+	group: ""
+	icon: {
+		Count: 1b
+		id: "ftbquests:custom_icon"
+		tag: {
+			Icon: "esoterra_core:textures/gui/periodic_table/table.png"
+		}
+	}
+	id: "79B8545F6888D8C5"
+	images: [
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Lithium"
+				"§73 · Alkali metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/lithium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 0.0d
+			y: 1.08d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Beryllium"
+				"§74 · Alkaline earth metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/beryllium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 1.08d
+			y: 1.08d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Boron"
+				"§75 · Metalloid"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/boron.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 12.96d
+			y: 1.08d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Fluorine"
+				"§79 · Halogen"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/fluorine.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 17.28d
+			y: 1.08d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Magnesium"
+				"§712 · Alkaline earth metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/magnesium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 1.08d
+			y: 2.16d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Potassium"
+				"§719 · Alkali metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/potassium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 0.0d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Calcium"
+				"§720 · Alkaline earth metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/calcium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 1.08d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Scandium"
+				"§721 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/scandium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 2.16d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Vanadium"
+				"§723 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/vanadium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 4.32d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Chromium"
+				"§724 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/chromium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 5.4d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Manganese"
+				"§725 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/manganese.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 6.48d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Cobalt"
+				"§727 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/cobalt.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 8.64d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Nickel"
+				"§728 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/nickel.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 9.72d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Gallium"
+				"§731 · Post-transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/gallium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 12.96d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Germanium"
+				"§732 · Metalloid"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/germanium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 14.04d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Arsenic"
+				"§733 · Metalloid"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/arsenic.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 15.12d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Selenium"
+				"§734 · Nonmetal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/selenium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 16.2d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Bromine"
+				"§735 · Halogen"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/bromine.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 17.28d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Krypton"
+				"§736 · Noble gas"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/krypton.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 18.36d
+			y: 3.24d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Rubidium"
+				"§737 · Alkali metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/rubidium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 0.0d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Strontium"
+				"§738 · Alkaline earth metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/strontium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 1.08d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Yttrium"
+				"§739 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/yttrium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 2.16d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Zirconium"
+				"§740 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/zirconium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 3.24d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Niobium"
+				"§741 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/niobium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 4.32d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Molybdenum"
+				"§742 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/molybdenum.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 5.4d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Technetium"
+				"§743 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/technetium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 6.48d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Ruthenium"
+				"§744 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/ruthenium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 7.56d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Rhodium"
+				"§745 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/rhodium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 8.64d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Palladium"
+				"§746 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/palladium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 9.72d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Silver"
+				"§747 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/silver.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 10.8d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Cadmium"
+				"§748 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/cadmium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 11.88d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Indium"
+				"§749 · Post-transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/indium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 12.96d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Antimony"
+				"§751 · Metalloid"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/antimony.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 15.12d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Tellurium"
+				"§752 · Metalloid"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/tellurium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 16.2d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Iodine"
+				"§753 · Halogen"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/iodine.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 17.28d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Xenon"
+				"§754 · Noble gas"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/xenon.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 18.36d
+			y: 4.32d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Caesium"
+				"§755 · Alkali metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/caesium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 0.0d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Barium"
+				"§756 · Alkaline earth metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/barium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 1.08d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Lanthanum"
+				"§757 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/lanthanum.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 2.16d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Cerium"
+				"§758 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/cerium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 3.24d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Praseodymium"
+				"§759 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/praseodymium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 4.32d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Neodymium"
+				"§760 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/neodymium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 5.4d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Promethium"
+				"§761 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/promethium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 6.48d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Samarium"
+				"§762 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/samarium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 7.56d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Europium"
+				"§763 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/europium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 8.64d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Gadolinium"
+				"§764 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/gadolinium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 9.72d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Terbium"
+				"§765 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/terbium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 10.8d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Dysprosium"
+				"§766 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/dysprosium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 11.88d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Holmium"
+				"§767 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/holmium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 12.96d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Erbium"
+				"§768 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/erbium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 14.04d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Thulium"
+				"§769 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/thulium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 15.12d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Ytterbium"
+				"§770 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/ytterbium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 16.2d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Lutetium"
+				"§771 · Lanthanide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/lutetium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 17.28d
+			y: 8.1d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Hafnium"
+				"§772 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/hafnium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 3.24d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Tantalum"
+				"§773 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/tantalum.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 4.32d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Tungsten"
+				"§774 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/tungsten.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 5.4d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Rhenium"
+				"§775 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/rhenium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 6.48d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Osmium"
+				"§776 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/osmium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 7.56d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Iridium"
+				"§777 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/iridium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 8.64d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Mercury"
+				"§780 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/mercury.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 11.88d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Thallium"
+				"§781 · Post-transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/thallium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 12.96d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Bismuth"
+				"§783 · Post-transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/bismuth.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 15.12d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Polonium"
+				"§784 · Metalloid"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/polonium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 16.2d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Astatine"
+				"§785 · Halogen"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/astatine.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 17.28d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Radon"
+				"§786 · Noble gas"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/radon.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 18.36d
+			y: 5.4d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Francium"
+				"§787 · Alkali metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/francium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 0.0d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Radium"
+				"§788 · Alkaline earth metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/radium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 1.08d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Actinium"
+				"§789 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/actinium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 2.16d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Thorium"
+				"§790 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/thorium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 3.24d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Protactinium"
+				"§791 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/protactinium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 4.32d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Uranium"
+				"§792 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/uranium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 5.4d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Neptunium"
+				"§793 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/neptunium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 6.48d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Plutonium"
+				"§794 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/plutonium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 7.56d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Americium"
+				"§795 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/americium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 8.64d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Curium"
+				"§796 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/curium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 9.72d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Berkelium"
+				"§797 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/berkelium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 10.8d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Californium"
+				"§798 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/californium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 11.88d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Einsteinium"
+				"§799 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/einsteinium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 12.96d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Fermium"
+				"§7100 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/fermium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 14.04d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Mendelevium"
+				"§7101 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/mendelevium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 15.12d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Nobelium"
+				"§7102 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/nobelium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 16.2d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Lawrencium"
+				"§7103 · Actinide"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/lawrencium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 17.28d
+			y: 9.18d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Rutherfordium"
+				"§7104 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/rutherfordium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 3.24d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Dubnium"
+				"§7105 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/dubnium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 4.32d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Seaborgium"
+				"§7106 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/seaborgium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 5.4d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Bohrium"
+				"§7107 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/bohrium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 6.48d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Hassium"
+				"§7108 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/hassium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 7.56d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Meitnerium"
+				"§7109 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/meitnerium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 8.64d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Darmstadtium"
+				"§7110 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/darmstadtium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 9.72d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Roentgenium"
+				"§7111 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/roentgenium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 10.8d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Copernicium"
+				"§7112 · Transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/copernicium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 11.88d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Nihonium"
+				"§7113 · Post-transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/nihonium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 12.96d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Flerovium"
+				"§7114 · Post-transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/flerovium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 14.04d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Moscovium"
+				"§7115 · Post-transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/moscovium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 15.12d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Livermorium"
+				"§7116 · Post-transition metal"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/livermorium.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 16.2d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Tennessine"
+				"§7117 · Halogen"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/tennessine.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 17.28d
+			y: 6.48d
+		}
+		{
+			alpha: 70
+			click: "#4EC7D1BB5EE07E70"
+			color: 16777215
+			corner: false
+			dev: false
+			height: 1.0d
+			hover: [
+				"Oganesson"
+				"§7118 · Noble gas"
+				"§8Out of reach, for now"
+			]
+			image: "esoterra_core:textures/gui/periodic_table/oganesson.png"
+			order: 0
+			rotation: 0.0d
+			width: 1.0d
+			x: 18.36d
+			y: 6.48d
+		}
+	]
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [ ]
+			description: [
+				"Everything in this book is on the way to one goal: every element on the periodic table. Hold any pure form of one, an ingot, a crystal, a bucket of its melt, a flask of it, and its square ticks itself off. Compounds don't count: salt isn't sodium."
+				""
+				"Gases slip through your fingers, so seal them. A Pressurizer turned to seal, over &6Hot&r heat, draws a glass bottle shut round a millibucket of any gas piped into its vessel: an ampoule to keep."
+				""
+				"Faint squares are elements nothing here reaches yet."
+				""
+				"&7An element's tooltip draws its atom.&r"
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/table.png"
+				}
+			}
+			id: "4EC7D1BB5EE07E70"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Collect every element"
+			tasks: [
+				{
+					id: "35515E4FC71AC192"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "The Periodic Table"
+			x: 7.02d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Split salt water with a current and hydrogen bubbles off one electrode. Its name means water-maker: burn it and water is all you get."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/hydrogen.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0E8B61190666619F"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "1 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/hydrogen"
+					criterion: ""
+					icon: "esoterra_core:hydrogen_ampoule"
+					id: "063D978866C97C50"
+					title: "Hold any pure hydrogen"
+					type: "advancement"
+				}
+			]
+			title: "Hydrogen"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Moon dust fired &bBlazing&r gives off helium-3, laid down on the Moon by the solar wind. Helium is named for the Sun: its yellow line turned up in sunlight in 1868, 27 years before anyone found the gas on Earth."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/helium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6853C23B7CF0DF75"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "2 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/helium"
+					criterion: ""
+					icon: "esoterra_core:helium_3_ampoule"
+					id: "2FA87F84C7F1FF3A"
+					title: "Hold any pure helium"
+					type: "advancement"
+				}
+			]
+			title: "Helium"
+			x: 18.36d
+			y: 0.0d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Coal and coke are mostly carbon, but not pure. A diamond is: in 1796 one was burned and gave off the same gas as charcoal, weight for weight. So is the graphite a carbon electrode is baked into."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/carbon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0F3D9B56D861A0CF"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "6 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/carbon"
+					criterion: ""
+					icon: "minecraft:diamond"
+					id: "08C380FAFDDAE289"
+					title: "Hold any pure carbon"
+					type: "advancement"
+				}
+			]
+			title: "Carbon"
+			x: 14.04d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Nearly four fifths of the air is nitrogen, the part that, when it was found in 1772, kept neither a candle burning nor a mouse alive. The air column splits it out of liquid air."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/nitrogen.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "283E0704C6AA2533"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "7 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/nitrogen"
+					criterion: ""
+					icon: "esoterra_core:nitrogen_ampoule"
+					id: "31521F8DD576E8A6"
+					title: "Hold any pure nitrogen"
+					type: "advancement"
+				}
+			]
+			title: "Nitrogen"
+			x: 15.12d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The air column splits oxygen out of liquid air: the fifth of the air every fire burns on. One of the two chemists who found it in the 1770s called it fire air."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/oxygen.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7D2058A35FFF5ABA"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "8 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/oxygen"
+					criterion: ""
+					icon: "esoterra_core:oxygen_ampoule"
+					id: "71696856F8725CBF"
+					title: "Hold any pure oxygen"
+					type: "advancement"
+				}
+			]
+			title: "Oxygen"
+			x: 16.2d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A trace of neon gathers at the very top of the air column. It was found the same way, boiling off liquid air in 1898, and the first current put through it lit the tube crimson."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/neon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "49C8E5FBD6E64DD1"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "10 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/neon"
+					criterion: ""
+					icon: "esoterra_core:neon_ampoule"
+					id: "579ABF9484492A4F"
+					title: "Hold any pure neon"
+					type: "advancement"
+				}
+			]
+			title: "Neon"
+			x: 18.36d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The Electrolyser splits molten salt into chlorine and molten sodium, much as sodium was first freed in 1807: by a current through molten caustic soda. Keep a bucket of it molten."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/sodium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6AB30AACC277DE34"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "11 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/sodium"
+					criterion: ""
+					icon: "esoterra_core:molten_sodium_bucket"
+					id: "74B21A451D66B02B"
+					title: "Hold any pure sodium"
+					type: "advancement"
+				}
+			]
+			title: "Sodium"
+			x: 0.0d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The commonest metal in the ground, and one of the last people learned to free: alumina from bauxite, split by the Electrolyser."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/aluminium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2FB97849942AA639"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "13 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/aluminium"
+					criterion: ""
+					icon: "esoterra_core:aluminium_ingot"
+					id: "722F8D40FC1F5B29"
+					title: "Hold any pure aluminium"
+					type: "advancement"
+				}
+			]
+			title: "Aluminium"
+			x: 12.96d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"After oxygen, silicon is the commonest element in the ground, nearly all of it locked up with oxygen as quartz and sand. The Arc Furnace pulls it free with coke, and a wafer is silicon too."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/silicon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "5A2953D8C5EF1E47"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "14 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/silicon"
+					criterion: ""
+					icon: "esoterra_core:polysilicon"
+					id: "53D84F949FEDA7CA"
+					title: "Hold any pure silicon"
+					type: "advancement"
+				}
+			]
+			title: "Silicon"
+			x: 14.04d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The Arc Furnace drives phosphorus out of bone meal. It was first boiled down from urine in 1669, and the white kind glowed in the dark, which is all its name means: light-bearer. The red kind you make is calmer."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/phosphorus.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "271C5495EC639FF1"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "15 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/phosphorus"
+					criterion: ""
+					icon: "esoterra_core:red_phosphorus"
+					id: "0CCE087EA3D4C0C3"
+					title: "Hold any pure phosphorus"
+					type: "advancement"
+				}
+			]
+			title: "Phosphorus"
+			x: 15.12d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Brimstone, the burning stone: yellow sulfur crusts the rock round deep lava, and sour gas gives up more when it's cleaned."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/sulfur.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "60C82DE27552988F"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "16 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/sulfur"
+					criterion: ""
+					icon: "esoterra_core:sulfur"
+					id: "4639349DF5F9AB0B"
+					title: "Hold any pure sulfur"
+					type: "advancement"
+				}
+			]
+			title: "Sulfur"
+			x: 16.2d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Split salt water and chlorine comes off the other electrode, yellow-green and choking. It was first made in 1774 but taken for a compound for 36 years, until it was shown to be an element and named for its colour."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/chlorine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7C3D3CF881280057"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "17 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/chlorine"
+					criterion: ""
+					icon: "esoterra_core:chlorine_ampoule"
+					id: "60390B11127B1991"
+					title: "Hold any pure chlorine"
+					type: "advancement"
+				}
+			]
+			title: "Chlorine"
+			x: 17.28d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The air column splits argon out of liquid air. It's the third gas of the air, after nitrogen and oxygen, with more than twenty times as much of it as carbon dioxide."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/argon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "52853E1EF94EDA07"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "18 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/argon"
+					criterion: ""
+					icon: "esoterra_core:argon_ampoule"
+					id: "1F395BE6F30AE407"
+					title: "Hold any pure argon"
+					type: "advancement"
+				}
+			]
+			title: "Argon"
+			x: 18.36d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Melted down from sponge, deep in the titanium chain. It was named in 1795 for the Titans of Greek myth, by the same chemist who had named uranium six years before."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/titanium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "75F1A5EFE12569D0"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "22 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/titanium"
+					criterion: ""
+					icon: "esoterra_core:titanium_ingot"
+					id: "75C8C9EDB4C4C178"
+					title: "Hold any pure titanium"
+					type: "advancement"
+				}
+			]
+			title: "Titanium"
+			x: 3.24d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The first iron people worked fell from the sky: before anyone could smelt it, beads and blades were hammered out of meteorites."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/iron.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1EF2CE6D805CFD07"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "26 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/iron"
+					criterion: ""
+					icon: "minecraft:iron_ingot"
+					id: "63A0DAEC9613999C"
+					title: "Hold any pure iron"
+					type: "advancement"
+				}
+			]
+			title: "Iron"
+			x: 7.56d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"People have worked copper for some 10,000 years, and Rome got so much of it from Cyprus that the island gave the metal its name."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/copper.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "52A98F3F17E635F0"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "29 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/copper"
+					criterion: ""
+					icon: "minecraft:copper_ingot"
+					id: "787882D1E9EC044E"
+					title: "Hold any pure copper"
+					type: "advancement"
+				}
+			]
+			title: "Copper"
+			x: 10.8d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Freed from its ore in a furnace, zinc boils away as vapour unless something catches it, which kept it a mystery in Europe until the 1700s. India had been distilling it since the 1100s."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/zinc.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "578EF27955291A44"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "30 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/zinc"
+					criterion: ""
+					icon: "create:zinc_ingot"
+					id: "7BD7944467724215"
+					title: "Hold any pure zinc"
+					type: "advancement"
+				}
+			]
+			title: "Zinc"
+			x: 11.88d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Melted out of cassiterite. Tin turned copper into bronze, the metal a whole age of history is named for."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/tin.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1682D83F60BB290F"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "50 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/tin"
+					criterion: ""
+					icon: "esoterra_core:tin_ingot"
+					id: "4B8CBE25191D92A9"
+					title: "Hold any pure tin"
+					type: "advancement"
+				}
+			]
+			title: "Tin"
+			x: 14.04d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Washing red sand turns up crude platinum. Spanish miners found it in Colombian gold and called it platina, little silver: a nuisance that wouldn't melt, which they threw back into the rivers."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/platinum.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4D444B42B5E4AD4D"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "78 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/platinum"
+					criterion: ""
+					icon: "esoterra_core:platinum_nugget"
+					id: "729AF4F04FC361F3"
+					title: "Hold any pure platinum"
+					type: "advancement"
+				}
+			]
+			title: "Platinum"
+			x: 9.72d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Crush gold quartz and the gold comes free. All the gold ever mined would fit in a cube about 22 metres on a side."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/gold.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7D0825B5BDAFC5F7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "79 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/gold"
+					criterion: ""
+					icon: "minecraft:gold_ingot"
+					id: "058F603E79ECA479"
+					title: "Hold any pure gold"
+					type: "advancement"
+				}
+			]
+			title: "Gold"
+			x: 10.8d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Romans piped their water through lead, plumbum, which gave us both plumbing and lead's symbol."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/lead.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3B4AD50B1080ACDE"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "82 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/lead"
+					criterion: ""
+					icon: "esoterra_core:lead_ingot"
+					id: "70BBD792C855D2A1"
+					title: "Hold any pure lead"
+					type: "advancement"
+				}
+			]
+			title: "Lead"
+			x: 14.04d
+			y: 5.4d
+		}
+	]
+	subtitle: [
+		"Collect every element"
+	]
+	title: "The Periodic Table"
+}

@@ -51,6 +51,7 @@
     "GlassFluidPipeBlockMixin",
     "HoneycombItemMixin",
     "HosePulleyFluidHandlerMixin",
+    "InventoryChangeTriggerMixin",
     "ItemEntityMixin",
     "ItemMixin",
     "ItemProviderEntryMixin",

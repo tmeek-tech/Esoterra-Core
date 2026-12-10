@@ -1,0 +1,20 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:hydrogen_ampoule"
+    }
+  ],
+  "min_speed": 128,
+  "heat": "hot",
+  "processingTime": 100
+}
