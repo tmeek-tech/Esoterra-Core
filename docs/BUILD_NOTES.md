@@ -11359,3 +11359,47 @@ the soot inside. Built on dev 6708c071 (0.116.0).
 - Unchanged: the Fire Bricks, their soot (burning off as the brick glows), the oven's chamber, vault, crown and flue
   inside, its heat and recipes.
 
+
+## 158. Elements on their own show their Bohr models (0.118.0)
+
+Taran (2026-12-10, 11:07 UTC): "Can you make the tooltips of elements on their own show a stylized Bohr model?" Seven
+cards went up at about 11:15 UTC (what counts, the paired gases, when it shows, motion, look, caption, outer
+electrons); this was built on Claude's pick on each while they wait (memory: bohr-model-cards). It takes the place of
+0.26.0's lone symbol. Built on dev 9d07bff0 (0.117.0); 0.117.0 was claimed twice at 11:20, and this took 0.118.0.
+
+- **The table** (`com.mcremix.element`: `Element`, `PeriodicTable`): all 118 elements in order, each with its symbol,
+  its name as the mod spells it (aluminium, sulfur, caesium), its colour, its state at room temperature, its family,
+  its group (0 for the two rows under the table, lanthanum to lutetium and actinium to lawrencium) and its electrons
+  shell by shell. The shells are each ground state's configuration from PubChem's periodic table, summed by shell,
+  with lawrencium's last electron in 7p (2 8 18 32 32 8 3). Palladium (2 8 18 18) is the one element whose shells are
+  one fewer than its period. Colours: the 25 the formulas already drew, and Jmol's CPK colours for the rest, lightened
+  to at least 64% lightness and at most 80% saturation; `StructuralFormula.COLOURS` is now this table's.
+- **What is each element on its own** (`Elements`): the item and fluid tags `esoterra_core:elements/<name>`, and
+  `esoterra_core:elements` holding them all, written by `tools/gen_elements.py` from `tools/elements.py`'s `WHAT`
+  (buckets and flowing forms included). `Elements.Index` is rebuilt from the tags on `TagsUpdatedEvent`, on both
+  sides: items, fluids by type, fluids by name (JEI's fluid tooltips), every bucket of a tagged fluid, and a filled
+  flask as what it holds. An item in two tags counts as the lighter element's.
+- **The drawing** (`BohrModel`, common, so the GameTests check it; `client/BohrTooltipRenderer` draws it):
+  everything on whole GUI pixels. The nucleus is a midpoint-circle disc, radius 6 or what the symbol needs, filled at
+  28% of the element's colour over the tooltip's ground (`0x100010`) with an 85% rim; shells every 4 pixels
+  (`STEP`), rings in `0x4A4060`; electrons 3x3 dots, solid cross and faint (`0x59`) corners, inner shells
+  `0x96AACD`, the outer one `0xEBFAFF`. Shell k turns once in 3(k+1) s, from `k * 0.37` rad round, so each comes
+  round whole in 1,260 s (`CYCLE`). The caption is `tooltip.esoterra_core.element`, "%s · %s". The layout is cached
+  per element and laid out again when resources reload or the font's widths change.
+- **Pairs** (hydrogen, nitrogen, oxygen and the halogens): each atom's inner shells as above, its outer ring
+  `BOND_STEP` 9 beyond them, the two rings overlapping by `OVERLAP` 8; the shared electrons, two a bond, side by side
+  two pixels either side of the middle, rows four pixels apart; the rest of each outer shell in pairs on the far side.
+  Iodine's pair, the widest, is 119 pixels; oganesson, the widest single atom, 75.
+- **Formulas**: the 21 element formula files are gone, and so are 0.25.0's molecules of chlorine, hydrogen, nitrogen
+  and oxygen; `FormulaTooltips` draws a formula if there is one, else the element's model, by item, by fluid or by
+  JEI's fluid name. A pack's formula of one element still draws its symbol alone (`isElement`).
+- **Tests**: `ElementTests` (5): the table (order, shells summing to the number, no shell past 2n², groups, the f-block,
+  spot checks), colours light enough for a tooltip and the same as the formulas', every name in the lang file, the
+  tags and index (items, buckets, flowing fluids, JEI names, flasks; alloys, compounds and ores are none), and every
+  model's geometry: inside its bounds, its symbol inside its nucleus, every electron there (twice for a pair, the
+  shared ones inside both outer rings), and no two electrons' solid pixels ever on one pixel over a minute of turning
+  (on neighbouring shells their faint corners may touch). `FormulaTests` now expects the element chemicals to show
+  their models, not formulas.
+- **For later elements**: the "Map every element to a source" thread's periodic-table chapter reads `tools/elements.py`
+  (`grid` lays out the table, `WHAT` the tags); Taran chose that any pure form counts for an element's quest (11:36 UTC),
+  which is these tags.

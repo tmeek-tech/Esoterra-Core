@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "#esoterra_core:elements/hydrogen",
+    "#esoterra_core:elements/helium",
+    "#esoterra_core:elements/nitrogen",
+    "#esoterra_core:elements/oxygen",
+    "#esoterra_core:elements/neon",
+    "#esoterra_core:elements/sodium",
+    "#esoterra_core:elements/aluminium",
+    "#esoterra_core:elements/sulfur",
+    "#esoterra_core:elements/chlorine",
+    "#esoterra_core:elements/argon",
+    "#esoterra_core:elements/iron",
+    "#esoterra_core:elements/copper",
+    "#esoterra_core:elements/zinc",
+    "#esoterra_core:elements/tin",
+    "#esoterra_core:elements/gold",
+    "#esoterra_core:elements/lead"
+  ]
+}

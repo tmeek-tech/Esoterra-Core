@@ -8076,12 +8076,8 @@ def gen_formulas():
                 mc('water') + mr('pressurized_steam', 'warm_water', 'cold_water'))
     water_molecule(f, 0, 0)
 
-    f = formula('hydrogen', 'H2', fluids=mr('hydrogen', 'hot_compressed_hydrogen', 'compressed_hydrogen',
-                                            'liquid_hydrogen'))
-    f.branch(f.atom('H', 0, 0), 'H', 0)
-
-    f = formula('chlorine', 'Cl2', fluids=mr('chlorine'))
-    f.branch(f.atom('Cl', 0, 0), 'Cl', 0, 1.5)
+    # hydrogen and chlorine (H2 and Cl2 until 0.118.0) are elements on their own: their tooltips draw two atoms sharing
+    # a pair of electrons (gen_elements, BohrTooltipRenderer), and so do nitrogen's and oxygen's
 
     f = formula('hydrogen_chloride', 'HCl', fluids=mr('hydrogen_chloride'))
     f.branch(f.atom('H', 0, 0), 'Cl', 0, 1.3)
@@ -8486,13 +8482,6 @@ def gen_formulas():
     f.sign('+', 2.2, 0)
     f.branch(f.atom('N', 3.4, 0), 'N', 0, 1.2, order=3)
 
-    f = formula('nitrogen', 'N2', fluids=mr('nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen',
-                                            'liquid_nitrogen'))
-    f.branch(f.atom('N', 0, 0), 'N', 0, 1.2, order=3)
-
-    f = formula('oxygen', 'O2', fluids=mr('oxygen', 'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen'))
-    f.branch(f.atom('O', 0, 0), 'O', 0, 1.2, order=2)
-
     f = formula('ammonia', 'NH3', fluids=mr('ammonia'))
     n = f.atom('N', 0, 0)
     for angle in (90, 210, 330):
@@ -8877,36 +8866,8 @@ def gen_formulas():
     f = formula('litharge', 'PbO', mr('litharge'))
     f.bond(f.atom('Pb', 0, 0, charge='2+'), f.atom('O', 1.8, 0, charge='2-'), 0)
 
-    # materials of one element (Taran, 0.26.0): the symbol alone, in its colour, on the metal's ingots, nuggets, sheets
-    # and blocks, on its melt and that melt's bucket; and carbon on diamond and on a baked carbon electrode's graphite
-    elements = {
-        'Fe': ('iron', mc('iron_ingot', 'iron_nugget', 'iron_block') + cr('iron_sheet'), mr('molten_iron')),
-        'Cu': ('copper', mc('copper_ingot', 'copper_block') + cr('copper_nugget', 'copper_sheet')
-               + mr('copper_mesh', 'native_copper'), mr('molten_copper')),
-        'Au': ('gold', mc('gold_ingot', 'gold_nugget', 'gold_block') + cr('golden_sheet'), mr('molten_gold')),
-        'Zn': ('zinc', cr('zinc_ingot', 'zinc_nugget', 'zinc_block'), mr('molten_zinc')),
-        'Al': ('aluminium', mr('aluminium_ingot', 'aluminium_nugget', 'aluminium_sheet', 'aluminium_block'),
-               mr('molten_aluminium')),
-        'Ti': ('titanium', mr('titanium_ingot', 'titanium_nugget', 'titanium_sheet', 'titanium_block',
-                              'titanium_sponge'), []),
-        'Na': ('sodium', [], mr('molten_sodium')),
-        'C': ('carbon', mc('diamond', 'diamond_block') + mr('carbon_electrode'), []),
-        'Pt': ('platinum', mr('platinum_nugget', 'platinum_gauze'), []),
-        'S': ('sulfur', mr('sulfur', 'sulfur_block'), mr('molten_sulfur')),
-        'Ar': ('argon', [], mr('argon')),
-        # (0.116.0) a boule and its wafers are silicon with a few parts per million of boron or phosphorus in it
-        'Si': ('silicon', mr('crude_silicon', 'polysilicon', 'p_type_boule', 'n_type_boule', 'sawn_p_type_wafer',
-                             'sawn_n_type_wafer', 'p_type_wafer', 'n_type_wafer'), []),
-        'P': ('phosphorus', mr('red_phosphorus'), []),
-        'Ne': ('neon', [], mr('neon')),
-        # tin and lead (0.45.0), given their symbols in 0.46.1
-        'Sn': ('tin', mr('tin_ingot', 'tin_nugget', 'tin_block'), mr('molten_tin')),
-        'Pb': ('lead', mr('lead_ingot', 'lead_nugget', 'lead_sheet', 'lead_block'), mr('molten_lead')),
-        # helium-3 from the moon's dust (0.54.0): helium, a neutron short
-        'He': ('helium_3', [], mr('helium_3')),
-    }
-    for symbol, (name, items, fluids) in elements.items():
-        formula(name, symbol, items, fluids).atom(symbol, 0, 0)
+    # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
+    # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
 
     for name, f in formulas.items():
         write_json(asset('formulas', name + '.json'), f.json())
@@ -10108,6 +10069,10 @@ if __name__ == '__main__':
     # borax and the fluorite
     import gen_silicon
     gen_silicon.run(sys.modules[__name__])
+    # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
+    # and every element's name
+    import gen_elements
+    gen_elements.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

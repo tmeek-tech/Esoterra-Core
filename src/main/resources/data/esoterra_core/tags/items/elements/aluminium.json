@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:aluminium_ingot",
+    "esoterra_core:aluminium_nugget",
+    "esoterra_core:aluminium_sheet",
+    "esoterra_core:aluminium_block",
+    "esoterra_core:molten_aluminium_bucket"
+  ]
+}

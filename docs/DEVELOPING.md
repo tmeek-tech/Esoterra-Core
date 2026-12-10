@@ -136,6 +136,13 @@ into them (`clay_pack_texture`).
 The decorative blocks (catwalks to argon tubes) are written by `tools/gen_decor.py`, which `gen_assets.py` runs last,
 after `gen_colours.py`, adding its lines to the lang file and tags written before it.
 
+The periodic table, as the tools see it, is `tools/elements.py`: each element's number, symbol and name, its place on
+the table (`grid`, for the quest book) and `WHAT`, what in the game is that element on its own. `tools/gen_elements.py`
+writes from it the element tags (`esoterra_core:elements/<name>`, items and fluids, buckets and flowing fluids
+included, and `esoterra_core:elements` holding them all) and every element's name, and checks that Java's table
+(`com.mcremix.element.PeriodicTable`: shells, colours, families) names the same 118 in the same places. An item shows
+its element's Bohr model by joining its tag: add it to `WHAT` and rerun the generator.
+
 The FTB Quests book is written by `tools/gen_quests.py` into `src/main/resources/esoterra_core_questbook` (outside what
 `gen_assets.py` wipes), with the book as data in the script: change the script and run `python3 tools/gen_quests.py`.
 Quest ids come from each quest's key, so keep keys as they are or players lose that quest's progress.

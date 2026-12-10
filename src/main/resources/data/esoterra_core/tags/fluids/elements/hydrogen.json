@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:hydrogen",
+    "esoterra_core:flowing_hydrogen",
+    "esoterra_core:hot_compressed_hydrogen",
+    "esoterra_core:flowing_hot_compressed_hydrogen",
+    "esoterra_core:compressed_hydrogen",
+    "esoterra_core:flowing_compressed_hydrogen",
+    "esoterra_core:liquid_hydrogen",
+    "esoterra_core:flowing_liquid_hydrogen"
+  ]
+}

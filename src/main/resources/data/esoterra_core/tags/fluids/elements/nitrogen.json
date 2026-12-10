@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:nitrogen",
+    "esoterra_core:flowing_nitrogen",
+    "esoterra_core:hot_compressed_nitrogen",
+    "esoterra_core:flowing_hot_compressed_nitrogen",
+    "esoterra_core:compressed_nitrogen",
+    "esoterra_core:flowing_compressed_nitrogen",
+    "esoterra_core:liquid_nitrogen",
+    "esoterra_core:flowing_liquid_nitrogen"
+  ]
+}

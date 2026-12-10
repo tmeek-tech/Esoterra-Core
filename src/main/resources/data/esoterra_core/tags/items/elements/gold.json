@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:gold_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:gold_block",
+    "create:golden_sheet",
+    "powergrid:golden_wire",
+    "esoterra_core:molten_gold_bucket"
+  ]
+}

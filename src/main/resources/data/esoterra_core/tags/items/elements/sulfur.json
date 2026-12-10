@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:sulfur",
+    "esoterra_core:sulfur_block",
+    "esoterra_core:molten_sulfur_bucket"
+  ]
+}

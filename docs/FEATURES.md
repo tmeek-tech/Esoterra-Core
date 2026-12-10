@@ -671,9 +671,14 @@ alone. Delete the folder to get the mod's book back; quest progress is kept.
 (carbon grey, hydrogen white, oxygen red, chlorine green, sodium violet, and so on) and the formula written out
 underneath: this mod's chemicals and their buckets, Create's limestone, and Minecraft's water, ice, snow, sugar,
 quartz, clay, calcite, dripstone and bone meal. Polymers show their repeat unit, salts their ions, sugars their rings.
-A material of one element (a metal's ingots, nuggets, sheets, blocks and melt, molten sodium, diamond) shows just its
-symbol in its colour.
 A resource pack can change them or add more under `assets/<namespace>/formulas`.
+
+**Bohr models.** An element on its own (a metal's ingots, nuggets, sheets, wires, blocks and melt, diamond, silicon,
+sulfur, red phosphorus, molten sodium, and gases such as hydrogen, oxygen and argon) draws its Bohr model in the same
+place: its nucleus in the element's colour with the symbol on it, its shells as rings, and its electrons going round,
+the outer shell's brightest, with its name and atomic number under it. Hydrogen, nitrogen, oxygen and the halogens
+are drawn as the pairs they go about in, two atoms sharing electrons between them. What counts as each element is the
+item and fluid tag `esoterra_core:elements/<name>`, which a pack can add to; the table behind it holds all 118.
 
 **Looks.** Brass parts are clean polished clockwork with no red: smooth bevelled plates with one fine inset line,
 plain bushings where shafts come out, a slender 3 px arbor with no collars, a hoop across the large cog's spokes, a
