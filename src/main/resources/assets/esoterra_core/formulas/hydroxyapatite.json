@@ -1,7 +1,8 @@
 {
   "formula": "Ca5(PO4)3OH",
   "items": [
-    "minecraft:bone_meal"
+    "minecraft:bone_meal",
+    "esoterra_core:bone_ash"
   ],
   "atoms": [
     {

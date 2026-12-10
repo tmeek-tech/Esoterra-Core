@@ -33,7 +33,6 @@ import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModMetals;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModPowerGrid;
-import com.mcremix.registry.ModSilicon;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.deployer.DeployerApplicationRecipe;
@@ -97,9 +96,10 @@ public class TinLeadTests {
 			new Dig(ModOres.ore(Mineral.GALENA, Host.LIMESTONE), pick, ModOres.GALENA.get()),
 			new Dig(ModOres.ore(Mineral.GALENA, Host.DEEPSLATE), pick, ModOres.GALENA.get()))) {
 			h.setBlock(pos, dig.ore());
-			// galena's veins now and then give a fluorite beside it (0.116.0, SiliconTests), left out here
+			// galena's veins now and then give a fluorite beside it (0.116.0, SiliconTests) and cassiterite's native
+			// bismuth (0.121.0, OldMetalsTests), left out here
 			List<ItemStack> drops = GT.breakWith(h, pos, dig.tool().copy()).stream()
-				.filter(drop -> !drop.is(ModSilicon.FLUORITE.get())).toList();
+				.filter(drop -> !com.mcremix.ores.OreTests.gangue(drop)).toList();
 			h.assertTrue(drops.size() == 1 && drops.get(0).is(dig.drop()) && drops.get(0).getCount() == 1,
 				dig.ore() + " mined with " + dig.tool() + " should drop one " + dig.drop() + ", drops " + drops);
 		}

@@ -189,6 +189,10 @@ ROUGH_METAL = {
     'solder': ('#A6ABB0', '#70757C', '#D0D4D7'),
     # pig iron, a darker and warmer grey than iron, as a cast pig is
     'pig_iron': ('#8C8680', '#5A5550', '#BEB6AE'),
+    # the old metals (0.121.0): silver brighter and warmer than tin, antimony bluer than zinc, bismuth pinkish
+    'silver': ('#D4D2CC', '#929088', '#F6F5F0'),
+    'antimony': ('#A8AEBA', '#6C7280', '#D2D8E2'),
+    'bismuth': ('#C4B4B8', '#84747A', '#E6DADE'),
 }
 
 

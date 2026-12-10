@@ -19,6 +19,14 @@
       "item": "create:experience_nugget",
       "count": 2,
       "chance": 0.75
+    },
+    {
+      "item": "esoterra_core:arsenopyrite",
+      "chance": 0.1
+    },
+    {
+      "item": "esoterra_core:stibnite",
+      "chance": 0.1
     }
   ]
 }

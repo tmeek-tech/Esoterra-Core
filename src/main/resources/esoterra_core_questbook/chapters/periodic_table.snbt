@@ -305,25 +305,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Arsenic"
-				"§733 · Metalloid"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/arsenic.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 15.12d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Selenium"
 				"§734 · Nonmetal"
 				"§8Out of reach, for now"
@@ -571,25 +552,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Silver"
-				"§747 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/silver.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 10.8d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Cadmium"
 				"§748 · Transition metal"
 				"§8Out of reach, for now"
@@ -618,25 +580,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 12.96d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Antimony"
-				"§751 · Metalloid"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/antimony.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 15.12d
 			y: 4.32d
 		}
 		{
@@ -1141,25 +1084,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Mercury"
-				"§780 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/mercury.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 11.88d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Thallium"
 				"§781 · Post-transition metal"
 				"§8Out of reach, for now"
@@ -1169,25 +1093,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 12.96d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Bismuth"
-				"§783 · Post-transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/bismuth.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 15.12d
 			y: 5.4d
 		}
 		{
@@ -2440,6 +2345,70 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Roasted out of arsenopyrite as fumes that settle as white arsenic, fired grey. Grey arsenic won't melt unless it's squeezed: heated, it turns straight to vapour."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/arsenic.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "353889DD891AEE53"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "33 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/arsenic"
+					criterion: ""
+					icon: "esoterra_core:arsenic"
+					id: "0FAE37AB09916576"
+					title: "Hold any pure arsenic"
+					type: "advancement"
+				}
+			]
+			title: "Arsenic"
+			x: 15.12d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Galena's lead carries a little silver, and a cupel of bone ash soaks the lead away from it. Its symbol, Ag, is the Latin argentum, which Argentina is named for."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/silver.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "60EDD689B8E1566C"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "47 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/silver"
+					criterion: ""
+					icon: "esoterra_core:silver_ingot"
+					id: "238BFF62BC913DE9"
+					title: "Hold any pure silver"
+					type: "advancement"
+				}
+			]
+			title: "Silver"
+			x: 10.8d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Melted out of cassiterite. Tin turned copper into bronze, the metal a whole age of history is named for."
 			]
 			icon: {
@@ -2467,6 +2436,38 @@
 			]
 			title: "Tin"
 			x: 14.04d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Melted out of stibnite by iron. Its symbol, Sb, is from stibium, Latin for the stibnite Egyptians ground into black eye paint 5,000 years ago."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/antimony.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0084D5C94E580585"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "51 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/antimony"
+					criterion: ""
+					icon: "esoterra_core:antimony_ingot"
+					id: "0C7DFBAC9D986D3B"
+					title: "Hold any pure antimony"
+					type: "advancement"
+				}
+			]
+			title: "Antimony"
+			x: 15.12d
 			y: 4.32d
 		}
 		{
@@ -2536,6 +2537,38 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Roast cinnabar and its mercury comes off as vapour, to be cooled into the one metal that's liquid at room temperature. Its symbol, Hg, is short for hydrargyrum: water-silver."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/mercury.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7B96425F78B76397"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "80 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/mercury"
+					criterion: ""
+					icon: "esoterra_core:mercury_bucket"
+					id: "7035B85D96ED60CC"
+					title: "Hold any pure mercury"
+					type: "advancement"
+				}
+			]
+			title: "Mercury"
+			x: 11.88d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Romans piped their water through lead, plumbum, which gave us both plumbing and lead's symbol."
 			]
 			icon: {
@@ -2563,6 +2596,38 @@
 			]
 			title: "Lead"
 			x: 14.04d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Native bismuth turns up in tin ore. It was taken for tin or lead until 1753, and only in 2003 was it found to be radioactive, barely: half of it will decay in over a billion times the age of the universe."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/bismuth.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2A5F3A1664007FC5"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "83 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/bismuth"
+					criterion: ""
+					icon: "esoterra_core:bismuth_crystal"
+					id: "762440F62E6E7C93"
+					title: "Hold any pure bismuth"
+					type: "advancement"
+				}
+			]
+			title: "Bismuth"
+			x: 15.12d
 			y: 5.4d
 		}
 	]

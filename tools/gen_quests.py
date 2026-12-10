@@ -382,6 +382,25 @@ c.q('big', 3, 2, 'The Big Crucible', 'Twenty-seven as one', [
 	"nine times as fast. Tipping it takes real muscle.",
 ], [look('esoterra_core:crucible[formed=true]', 'Look at a big crucible', 'esoterra_core:crucible')], deps=['crucible'],
 	optional=True)
+# (0.121.0) the old metals, the element goal's first stage, along the row under the crucible's: antimony cast from what
+# the crucible frees (molds: a sand mold casts it), bismuth from tin ore (tin_lead) poured into a basin to grow
+# (molds: a crucible pours into a basin), and silver out of the lead tin_lead makes
+c.q('antimony', 3, 3, 'Antimony', 'Iron takes the sulfur', [
+	"Stibnite turns up in gold quartz now and then. Melt it {Hot} in a crucible with iron nuggets and the iron takes "
+	"its sulfur, leaving antimony to cast: Isaac Newton made it the same way for his alchemy.",
+], [item('esoterra_core:antimony_ingot')], deps=['molds'])
+c.q('bismuth', 4, 3, 'Bismuth', 'A crystal in steps', [
+	"Mining or crushing cassiterite now and then turns up a grain of native bismuth, which melts {Warm}.",
+	"Pour it into a basin with no heat and nothing working it and it sets slowly, into a stepped crystal coloured like "
+	"a soap bubble by a film of oxide.",
+], [item('esoterra_core:bismuth_crystal')], deps=['tin_lead', 'molds'])
+c.q('silver', 5, 3, 'Silver from Lead', 'Soak the lead away', [
+	"Galena's lead carries a little silver. Fire bones {Hot} into bone ash and press it into a Cupel, set that on "
+	"anything {Searing}, and pour or pipe in molten lead: the lead burns to litharge and soaks into the cupel, leaving "
+	"a bead of silver, as silver has been won for over 5,000 years.",
+	"The bead flashes as the last of the lead goes, as an assayer's bead can. An empty hand or a funnel takes it.",
+	"@Ponder: the Cupel.",
+], [item('esoterra_core:silver_nugget')], deps=['tin_lead'])
 
 # ---------------------------------------------------------------- 2. Bloom Iron
 # the casting went to the Hearth in 0.98.0. Since 0.102.0 what iron and the press open sits here too: drills by the
@@ -907,6 +926,22 @@ c.q('hot_cuts', 3, 1, 'Hot Cuts', 'Some cuts leave hot', [
 	"Mind your furnaces.",
 	"@Ponder: the steel condenser.",
 ], [item('esoterra_core:hot_creosote_bucket')], deps=['draw'], optional=True)
+# (0.121.0) mercury and arsenic, roasted out of their ores in a Furnace and caught by a Steel Condenser cooling inline,
+# as Hot Cuts teaches it
+c.q('mercury', 4, 1, 'Mercury', 'Roasted out of cinnabar', [
+	"Vermilion cinnabar crusts the rock with the sulfur round deep lava. Roast it {Hot} and it burns away, its mercury "
+	"going off as vapour into the Furnace's tank: pipe that through a Steel Condenser, as you would a hot cut, and it "
+	"runs out as mercury.",
+	"Vapour that escapes the chimney sinks as a poison cloud. It's seven times heavier than air.",
+], [item('esoterra_core:mercury_bucket')], deps=['hot_cuts'])
+c.q('arsenic', 4, 2, 'Arsenic', 'Fumes that settle', [
+	"Arsenopyrite turns up in gold quartz. Roast it {Hot} into hematite and its arsenic fumes off into the Furnace's "
+	"tank.",
+	"Piped through a Steel Condenser, the fumes settle on its tubes as white arsenic, for an empty hand or a funnel to "
+	"take, as they settled in the brick flues of a Devon mine that for a while in the 1880s made half the world's "
+	"arsenic. Fired {Hot}, white arsenic leaves grey.",
+	"Fumes that escape poison anyone breathing them, and kill the plants under them.",
+], [item('esoterra_core:arsenic')], deps=['hot_cuts'])
 
 # ---------------------------------------------------------------- 10. Crude Oil
 # sulfur went to Acids in 0.98.0
@@ -1407,8 +1442,20 @@ ELEMENT_QUESTS = {
 		"Freed from its ore in a furnace, zinc boils away as vapour unless something catches it, which kept it a "
 		"mystery in Europe until the 1700s. India had been distilling it since the 1100s.",
 	]),
+	'arsenic': ('esoterra_core:arsenic', [
+		"Roasted out of arsenopyrite as fumes that settle as white arsenic, fired grey. Grey arsenic won't melt unless "
+		"it's squeezed: heated, it turns straight to vapour.",
+	]),
+	'silver': ('esoterra_core:silver_ingot', [
+		"Galena's lead carries a little silver, and a cupel of bone ash soaks the lead away from it. Its symbol, Ag, is "
+		"the Latin argentum, which Argentina is named for.",
+	]),
 	'tin': ('esoterra_core:tin_ingot', [
 		"Melted out of cassiterite. Tin turned copper into bronze, the metal a whole age of history is named for.",
+	]),
+	'antimony': ('esoterra_core:antimony_ingot', [
+		"Melted out of stibnite by iron. Its symbol, Sb, is from stibium, Latin for the stibnite Egyptians ground into "
+		"black eye paint 5,000 years ago.",
 	]),
 	'platinum': ('esoterra_core:platinum_nugget', [
 		"Washing red sand turns up crude platinum. Spanish miners found it in Colombian gold and called it platina, "
@@ -1418,8 +1465,16 @@ ELEMENT_QUESTS = {
 		"Crush gold quartz and the gold comes free. All the gold ever mined would fit in a cube about 22 metres on a "
 		"side.",
 	]),
+	'mercury': ('esoterra_core:mercury_bucket', [
+		"Roast cinnabar and its mercury comes off as vapour, to be cooled into the one metal that's liquid at room "
+		"temperature. Its symbol, Hg, is short for hydrargyrum: water-silver.",
+	]),
 	'lead': ('esoterra_core:lead_ingot', [
 		"Romans piped their water through lead, plumbum, which gave us both plumbing and lead's symbol.",
+	]),
+	'bismuth': ('esoterra_core:bismuth_crystal', [
+		"Native bismuth turns up in tin ore. It was taken for tin or lead until 1753, and only in 2003 was it found to be "
+		"radioactive, barely: half of it will decay in over a billion times the age of the universe.",
 	]),
 }
 

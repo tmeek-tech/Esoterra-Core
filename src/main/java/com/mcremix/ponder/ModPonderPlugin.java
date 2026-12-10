@@ -25,6 +25,7 @@ import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMachines;
 import com.mcremix.registry.ModMovers;
+import com.mcremix.registry.ModOldMetals;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModSilicon;
@@ -121,6 +122,10 @@ public class ModPonderPlugin implements PonderPlugin {
 			.addStoryBoard("kiln/bloom", HeatScenes::ironBloom, HEAT);
 		entries.forComponents(ModBlocks.CRUCIBLE, ModBlocks.SAND_INGOT_MOLD, ModBlocks.SAND_BLOCK_MOLD)
 			.addStoryBoard("crucible/intro", CrucibleScenes::intro, HEAT, AllCreatePonderTags.KINETIC_APPLIANCES);
+		// (0.121.0) the Cupel, for itself, the silver it leaves, its bone ash and what it is once spent
+		entries.forComponents(ModOldMetals.CUPEL, ModOldMetals.SILVER_INGOT, ModOldMetals.SILVER_NUGGET,
+				ModOldMetals.BONE_ASH, ModOldMetals.SPENT_CUPEL)
+			.addStoryBoard("cupel/cupel", CupelScenes::cupel, HEAT);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
 		entries.forComponents(ModBlocks.KILN, tar, spirit)
@@ -450,7 +455,8 @@ public class ModPonderPlugin implements PonderPlugin {
 			.add(ModBlastFurnace.HEARTH_ITEM)
 			.add(ModBlastFurnace.STOVE_ITEM)
 			.add(ModBlastFurnace.CONVERTER)
-			.add(ModSilicon.CRYSTAL_PULLER);
+			.add(ModSilicon.CRYSTAL_PULLER)
+			.add(ModOldMetals.CUPEL);
 		var materials = entries.addToTag(MATERIALS);
 		for (var entry : KineticFamilies.byName().values())
 			materials.add(entry);

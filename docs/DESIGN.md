@@ -341,6 +341,15 @@ Taran, 2026-12-10: "I'm thinking about making the goal of the modpack be to coll
 - **The Periodic Table.** The quest book's last chapter is the table itself, a square an element in its family's colour with its symbol in the game's font. An element some road reaches is a quest with one task, its advancement, so the square ticks itself off; an element no road reaches yet is a faint square that names it on hover. No square waits on another. Every Element, the quest that needs all 118, comes with the last build.
 - **Sealed ampoules.** Gases slip through the fingers, so a Pressurizer turned to seal draws a glass bottle shut round a millibucket of gas, an ampoule tinted the colour the gas glows in a discharge tube (chlorine its own yellow-green). Fluorine, which eats glass, will be kept in a Nickel Cylinder instead.
 
+### The old metals (0.121.0)
+
+The goal's first stage: five elements known since antiquity or the Middle Ages, each won from something the world already holds, built on Claude's picks of cards 17 to 23 while they wait.
+
+- **Silver by the cupel.** Bones fired Hot are bone ash; four make a Cupel, which on anything Searing soaks molten lead away into itself as litharge, an ingot's worth in ten seconds, and leaves a nugget of silver an ingot in a bead that flashes as the last lead goes. A cupel lasts sixteen ingots, then it's spent.
+- **Roasted out.** Cinnabar, now a tenth of the crust round deep lava, and arsenopyrite, from gold quartz veins, roast Hot in a Furnace into mercury vapour and arsenic fumes. A Steel Condenser cools the vapour into mercury and settles the fumes out as white arsenic, which fired Hot leaves grey arsenic. What escapes is a poison cloud; mercury's sinks, arsenic's kills plants.
+- **Freed by iron, grown slowly.** Stibnite, also from gold quartz, melts Hot with three iron nuggets into antimony, the iron taking its sulfur. Native bismuth, from tin lodes, melts Warm, and 360 mB of it set slowly in a basin with no heat grows a placeable stepped crystal under a rainbow film of oxide.
+- **Forms.** Silver, antimony and bismuth come as ingots, nuggets and blocks; arsenic as crystals; mercury as a liquid. The quests that teach them sit in the chapters they fit, the Hearth and the Steel Column.
+
 ### New colours (0.29.0, eight more in 0.58.0)
 
 Taran, 2026-11-14: more colours to play with give another good reason to climb the tech tree. The coal tar dyes add four colours and a pale shade of each (Taran), with names of their own as vanilla calls pale red pink (Taran); the full design is `design/new-colours.md` in the project folder. Taran, 2026-11-30 (0.58.0): eight more ("Can you add 8 more colors?"), from Claude's pick on a card, and mauve and rose replaced by plum and orchid ("Can you build your pick and also replace mauve and rose with plum and orchid?").

@@ -1,0 +1,15 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:spent_cupel"
+    }
+  ],
+  "processingTime": 100,
+  "results": [
+    {
+      "item": "esoterra_core:bone_ash",
+      "count": 2
+    }
+  ]
+}

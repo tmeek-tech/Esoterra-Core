@@ -19,6 +19,8 @@ import com.mcremix.fluids.OxygenCloud;
 import com.mcremix.fluids.SolventVapourCloud;
 import com.mcremix.fluids.SourGasCloud;
 import com.mcremix.fluids.SulfurDioxideCloud;
+import com.mcremix.fluids.MercuryVapourCloud;
+import com.mcremix.fluids.ArsenicFumeCloud;
 import com.mcremix.fluids.SulfurTrioxideFog;
 import com.mcremix.fluids.VinylChlorideHaze;
 import com.tterrag.registrate.util.entry.EntityEntry;
@@ -90,6 +92,13 @@ public class ModEntities {
 
 	// synthetic rubber's butadiene (0.71.0): it sinks, and flashes at a flame
 	public static final EntityEntry<ButadieneCloud> BUTADIENE_CLOUD = cloud("butadiene_cloud", ButadieneCloud::new);
+
+	// the old metals' fumes (0.121.0): roasting cinnabar's mercury vapour poisons and sickens, roasting arsenopyrite's
+	// white arsenic poisons and kills plants
+	public static final EntityEntry<MercuryVapourCloud> MERCURY_VAPOUR_CLOUD = cloud("mercury_vapour_cloud",
+		MercuryVapourCloud::new);
+	public static final EntityEntry<ArsenicFumeCloud> ARSENIC_FUME_CLOUD = cloud("arsenic_fume_cloud",
+		ArsenicFumeCloud::new);
 
 	private static <T extends GasCloud> EntityEntry<T> cloud(String name, EntityType.EntityFactory<T> factory) {
 		return REGISTRATE.<T>entity(name, factory, MobCategory.MISC)

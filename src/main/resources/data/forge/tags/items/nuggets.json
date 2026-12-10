@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "esoterra_core:platinum_nugget"
+    "esoterra_core:platinum_nugget",
+    "esoterra_core:silver_nugget",
+    "esoterra_core:antimony_nugget",
+    "esoterra_core:bismuth_nugget"
   ]
 }

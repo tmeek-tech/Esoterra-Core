@@ -6,6 +6,8 @@
     "esoterra_core:molten_zinc",
     "esoterra_core:flowing_molten_zinc",
     "esoterra_core:molten_aluminium",
-    "esoterra_core:flowing_molten_aluminium"
+    "esoterra_core:flowing_molten_aluminium",
+    "esoterra_core:molten_antimony",
+    "esoterra_core:flowing_molten_antimony"
   ]
 }

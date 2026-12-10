@@ -178,6 +178,20 @@ LOOKS = {
     # molten sodium, the electrolyser's (a chemical: gen_assets' CHEMICALS), soft and bright, crusting white
     'sodium': {'kind': 'mirror', 'ramp': [0x8A9098, 0xA6ACB4, 0xC2C8CE, 0xDCE0E4, 0xF4F6F8], 'tone': 0.56,
                'dross': (0xECEAE4, 0.85, 0.15)},
+    # the old metals (0.121.0): silver melts Searing and glows, a warm orange in its cooler skins but so bright and
+    # glossy that it pours nearly white; antimony, Hot, is a bluish mirror with white flowers of antimony (its oxide)
+    # drifting on it and a dull red glow in its troughs; bismuth, Warm, a pinkish mirror whose oxide film shows every
+    # colour, as lead's does but brighter. Mercury (a chemical: gen_assets' CHEMICALS) is a mirror and nothing else:
+    # no dross, no film, its reflections twice as strong as the others' (at their strength a pool of it read as white
+    # marble in a dev client)
+    'silver': {'kind': 'glow', 'ramp': [0xC07848, 0xE8A876, 0xFFD6B4, 0xFFF0E2, 0xFFFFFC], 'tone': 0.62, 'swing': 0.6,
+               'skins': (0.45, 0.22), 'sheen': (0xFFFFFF, 0.55)},
+    'antimony': {'kind': 'mirror', 'ramp': [0x646C7C, 0x7E8798, 0x9CA5B6, 0xBCC4D2, 0xDCE2EC], 'tone': 0.55,
+                 'dross': (0xE8EAEC, 0.8, 0.12), 'glow': 0xD89068},
+    'bismuth': {'kind': 'mirror', 'ramp': [0x74686E, 0x908288, 0xAEA0A6, 0xCCC0C4, 0xE8E0E2], 'tone': 0.55,
+                'film': [0xD8B456, 0xC46AB4, 0x6C7AD6, 0x5CBCA6]},
+    'mercury': {'kind': 'mirror', 'ramp': [0x7C8088, 0x9CA0A8, 0xBEC2C8, 0xDDE0E4, 0xFAFBFC], 'tone': 0.48,
+                'contrast': 2.0},
 }
 
 
@@ -206,8 +220,10 @@ def colour(look, f):
         return _ramp(ramp, tone + 0.2 * f['v'] + 0.12 * math.tanh(1.5 * f['lit']) + 0.66 * glow)
     # a liquid mirror: broad and smooth, the sky caught crisply along the swells that face the light, the shade along
     # those that face away
-    t = tone + 0.1 * f['v'] + 0.14 * f['slow']
+    t = 0.1 * f['v'] + 0.14 * f['slow']
     t += 0.2 * _smooth(0.25, 0.6, f['lit']) - 0.12 * _smooth(-0.25, -0.6, f['lit'])
+    # a mirror with nothing on it shows its reflections more strongly (mercury's 'contrast')
+    t = tone + look.get('contrast', 1.0) * t
     col = _ramp(ramp, t)
     skin = _smooth(0.05, 0.4, f['skin'])
     if 'dross' in look:

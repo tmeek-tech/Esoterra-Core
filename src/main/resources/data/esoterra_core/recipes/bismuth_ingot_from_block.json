@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:bismuth_block"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:bismuth_ingot",
+    "count": 9
+  }
+}

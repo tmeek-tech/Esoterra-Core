@@ -14,6 +14,7 @@ import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -143,10 +144,19 @@ public class SteelCondenserBlock extends Block implements IBE<SteelCondenserBloc
 		};
 	}
 
-	/** A bucket or tank on it: water into its jacket on a side, what it made out of an end. */
+	/**
+	 * A bucket or tank on it: water into its jacket on a side, what it made out of an end. An empty hand takes the white
+	 * arsenic it settled out of arsenic fumes (0.121.0).
+	 */
 	@Override
 	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
 		BlockHitResult hit) {
+		if (player.getItemInHand(hand).isEmpty() && level.getBlockEntity(pos) instanceof SteelCondenserBlockEntity be
+			&& !be.dust().getStackInSlot(0).isEmpty()) {
+			if (!level.isClientSide)
+				player.getInventory().placeItemBackInInventory(be.takeDust());
+			return InteractionResult.sidedSuccess(level.isClientSide);
+		}
 		if (!FluidUtil.getFluidHandler(player.getItemInHand(hand)).isPresent())
 			return InteractionResult.PASS;
 		if (level.isClientSide)
@@ -155,13 +165,19 @@ public class SteelCondenserBlock extends Block implements IBE<SteelCondenserBloc
 			? InteractionResult.CONSUME : InteractionResult.PASS;
 	}
 
-	/** Taken away, by any means, it takes its vapour line up with it ({@link VapourLine#clear}). */
+	/**
+	 * Taken away, by any means, it takes its vapour line up with it ({@link VapourLine#clear}), and drops the white
+	 * arsenic it holds.
+	 */
 	@Override
 	@SuppressWarnings("deprecation")
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
 		if (!level.isClientSide && !state.is(newState.getBlock())
-			&& level.getBlockEntity(pos) instanceof SteelCondenserBlockEntity condenser)
+			&& level.getBlockEntity(pos) instanceof SteelCondenserBlockEntity condenser) {
 			VapourLine.clear(condenser, level);
+			// and the white arsenic on its tubes falls out
+			Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), condenser.takeDust());
+		}
 		super.onRemove(state, level, pos, newState, moving);
 	}
 

@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "minecraft:bone"
+  },
+  "result": {
+    "item": "esoterra_core:bone_ash"
+  },
+  "heat": "hot",
+  "time": 100
+}

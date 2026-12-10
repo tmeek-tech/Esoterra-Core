@@ -132,12 +132,23 @@ WHAT = {
                + cr('copper_nugget', 'copper_sheet') + pg('wire') + mr('copper_mesh', 'native_copper'),
                mr('molten_copper')),
     'zinc': (cr('zinc_ingot', 'zinc_nugget', 'zinc_block') + pg('zinc_sheet'), mr('molten_zinc')),
+    # (0.121.0) the old metals, the goal's first stage (gen_old_metals): grey arsenic, fired out of white arsenic (the
+    # white is its oxide and doesn't count)
+    'arsenic': (mr('arsenic'), []),
+    'silver': (mr('silver_ingot', 'silver_nugget', 'silver_block'), mr('molten_silver')),
     # tin and lead (0.45.0)
     'tin': (mr('tin_ingot', 'tin_nugget', 'tin_block'), mr('molten_tin')),
+    'antimony': (mr('antimony_ingot', 'antimony_nugget', 'antimony_block'), mr('molten_antimony')),
     'platinum': (mr('platinum_nugget', 'platinum_gauze'), []),
     'gold': (mc('gold_ingot', 'gold_nugget', 'gold_block') + cr('golden_sheet') + pg('golden_wire'),
              mr('molten_gold')),
+    # mercury is a liquid, and its vapour is mercury too
+    'mercury': ([], mr('mercury', 'mercury_vapour')),
     'lead': (mr('lead_ingot', 'lead_nugget', 'lead_sheet', 'lead_block'), mr('molten_lead')),
+    # native bismuth is bismuth as the ground made it, and the crystal is bismuth under a film of its oxide, as a
+    # heat-tinted titanium block is titanium
+    'bismuth': (mr('bismuth_ingot', 'bismuth_nugget', 'bismuth_block', 'bismuth_crystal', 'native_bismuth'),
+                mr('molten_bismuth')),
 }
 
 

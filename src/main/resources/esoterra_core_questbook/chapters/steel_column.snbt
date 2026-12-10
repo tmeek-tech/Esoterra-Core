@@ -128,6 +128,54 @@
 			x: 5.25d
 			y: 1.75d
 		}
+		{
+			dependencies: [
+				"05AB9648C2B564F3"
+			]
+			description: [
+				"Vermilion cinnabar crusts the rock with the sulfur round deep lava. Roast it &6Hot&r and it burns away, its mercury going off as vapour into the Furnace's tank: pipe that through a Steel Condenser, as you would a hot cut, and it runs out as mercury."
+				""
+				"Vapour that escapes the chimney sinks as a poison cloud. It's seven times heavier than air."
+			]
+			id: "7C46F89CFDFCEB48"
+			rewards: [ ]
+			subtitle: "Roasted out of cinnabar"
+			tasks: [
+				{
+					id: "5A4E0014C899F926"
+					item: "esoterra_core:mercury_bucket"
+					type: "item"
+				}
+			]
+			title: "Mercury"
+			x: 7.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"05AB9648C2B564F3"
+			]
+			description: [
+				"Arsenopyrite turns up in gold quartz. Roast it &6Hot&r into hematite and its arsenic fumes off into the Furnace's tank."
+				""
+				"Piped through a Steel Condenser, the fumes settle on its tubes as white arsenic, for an empty hand or a funnel to take, as they settled in the brick flues of a Devon mine that for a while in the 1880s made half the world's arsenic. Fired &6Hot&r, white arsenic leaves grey."
+				""
+				"Fumes that escape poison anyone breathing them, and kill the plants under them."
+			]
+			id: "625452807CB8E6AD"
+			rewards: [ ]
+			subtitle: "Fumes that settle"
+			tasks: [
+				{
+					id: "623970D4D9CF6AEF"
+					item: "esoterra_core:arsenic"
+					type: "item"
+				}
+			]
+			title: "Arsenic"
+			x: 7.0d
+			y: 3.5d
+		}
 	]
 	subtitle: [
 		"Distilling nonstop, every cut at once"

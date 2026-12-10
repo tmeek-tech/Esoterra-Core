@@ -14,8 +14,12 @@
     "#esoterra_core:elements/iron",
     "#esoterra_core:elements/copper",
     "#esoterra_core:elements/zinc",
+    "#esoterra_core:elements/silver",
     "#esoterra_core:elements/tin",
+    "#esoterra_core:elements/antimony",
     "#esoterra_core:elements/gold",
-    "#esoterra_core:elements/lead"
+    "#esoterra_core:elements/mercury",
+    "#esoterra_core:elements/lead",
+    "#esoterra_core:elements/bismuth"
   ]
 }

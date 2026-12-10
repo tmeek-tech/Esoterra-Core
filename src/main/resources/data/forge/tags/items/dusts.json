@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "esoterra_core:sulfur",
-    "esoterra_core:red_phosphorus"
+    "esoterra_core:red_phosphorus",
+    "esoterra_core:bone_ash"
   ]
 }

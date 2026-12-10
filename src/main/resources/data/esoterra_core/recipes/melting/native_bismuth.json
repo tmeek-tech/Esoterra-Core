@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "esoterra_core:native_bismuth"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_bismuth",
+    "amount": 90
+  }
+}

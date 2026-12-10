@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:white_arsenic"
+  },
+  "result": {
+    "item": "esoterra_core:arsenic"
+  },
+  "heat": "hot",
+  "time": 200
+}

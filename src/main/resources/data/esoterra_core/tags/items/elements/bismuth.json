@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:bismuth_ingot",
+    "esoterra_core:bismuth_nugget",
+    "esoterra_core:bismuth_block",
+    "esoterra_core:bismuth_crystal",
+    "esoterra_core:native_bismuth",
+    "esoterra_core:molten_bismuth_bucket"
+  ]
+}

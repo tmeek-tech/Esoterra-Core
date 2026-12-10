@@ -14,6 +14,7 @@ import com.mcremix.fluids.Patina;
 import com.mcremix.fluids.SolventVapourCloud;
 import com.mcremix.fluids.WarmCuts;
 import com.mcremix.lab.CoilCondenserBlockEntity;
+import com.mcremix.registry.ModOldMetals;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -25,6 +26,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,6 +38,8 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemStackHandler;
 
 /**
  * A steel condenser (the distillation design, stage 2): a shell of copper tubes, upright against a column or lying on
@@ -53,7 +57,9 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
  * itself ({@link Gases#escape}), never holding the column up.</li>
  * <li>Anywhere else it is inline: a warm cut piped into either end ({@link WarmCuts}) comes out of either end as its
  * plain form, so a cut drawn hot from a column can go on into a PVC pipe. Hot compressed air and nitrogen off a
- * Pressurizer chill into compressed air and nitrogen the same way, but only with coolant in the jacket. It takes nothing
+ * Pressurizer chill into compressed air and nitrogen the same way, but only with coolant in the jacket. Since 0.121.0
+ * roasting cinnabar's mercury vapour cools into liquid mercury the same way, and roasting arsenopyrite's arsenic fumes
+ * settle out on its tubes as white arsenic, a powder, which a hand or a funnel takes ({@link #dust}). It takes nothing
  * else, pitch least of all, which would set solid in its tubes.</li>
  * </ul>
  * Its jacket takes no liquid nitrogen: steel cracks in that cold ({@link FluidHeat#tooCold}).
@@ -62,10 +68,14 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 	public static final int CAPACITY = 1000;
 	/** mB it condenses or cools a tick with water: cold water twice as much, coolant three times. */
 	public static final int RATE = 10;
+	/** mB of arsenic fumes that settle out as a white arsenic (0.121.0), as roasting an arsenopyrite gives off. */
+	public static final int FUMES_PER_WHITE_ARSENIC = 100;
+	/** How much white arsenic it holds before it takes no more fumes: a stack. */
+	public static final int WHITE_ARSENIC_HELD = 64;
 
 	private final CoolantTanks cooling = new CoolantTanks(SteelCondenserBlockEntity::jacketTakes, this::changed);
-	/** Warm cuts piped in to cool, inline. */
-	private final FluidTank input = new FluidTank(CAPACITY, WarmCuts::coolable) {
+	/** Warm cuts piped in to cool, inline, or arsenic fumes to settle out ({@link #takesInline}). */
+	private final FluidTank input = new FluidTank(CAPACITY, SteelCondenserBlockEntity::takesInline) {
 		@Override
 		protected void onContentsChanged() {
 			changed();
@@ -85,6 +95,19 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 			changed();
 		}
 	};
+	/**
+	 * White arsenic settled out of arsenic fumes inline (0.121.0), for a hand or a funnel to take: a stack at most,
+	 * and full, it takes no more fumes.
+	 */
+	private final ItemStackHandler dust = new ItemStackHandler(1) {
+		@Override
+		protected void onContentsChanged(int slot) {
+			changed();
+		}
+	};
+	/** mB of arsenic fumes settled towards the next white arsenic. */
+	private int settled;
+	private final LazyOptional<IItemHandler> dustOut = LazyOptional.of(DustOut::new);
 	/** Gas it had no room for, let loose every {@link Column#VENT_EVERY} ticks. */
 	private FluidStack gasPending = FluidStack.EMPTY;
 	/** mB of gas let loose, or to be, since it last let gas go, for the goggles. */
@@ -126,6 +149,24 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 	/** What its jacket takes: what the glass coil condenser does, but no liquid nitrogen, which would crack its steel. */
 	public static boolean jacketTakes(FluidStack stack) {
 		return CoilCondenserBlockEntity.takes(stack) && !FluidHeat.cryogenic(stack);
+	}
+
+	/**
+	 * Whether it takes {@code stack} into its ends, inline: a warm cut, a squeezed gas or mercury vapour to cool
+	 * ({@link WarmCuts}), or arsenic fumes, which settle out as white arsenic.
+	 */
+	public static boolean takesInline(FluidStack stack) {
+		return WarmCuts.coolable(stack) || fumes(stack);
+	}
+
+	/** Whether {@code stack} is arsenic fumes, which settle out of it as white arsenic powder. */
+	public static boolean fumes(FluidStack stack) {
+		return !stack.isEmpty() && Chemical.of(stack.getFluid()) == Chemical.ARSENIC_FUMES;
+	}
+
+	/** The white arsenic it has settled out, for a hand or a funnel to take. */
+	public ItemStackHandler dust() {
+		return dust;
 	}
 
 	/** Whether what it cools with now chills what is piped in: a squeezed gas needs coolant ({@link WarmCuts}). */
@@ -377,6 +418,10 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 	private void coolInline() {
 		if (input.isEmpty() || !coldEnough())
 			return;
+		if (fumes(input.getFluid())) {
+			settleFumes();
+			return;
+		}
 		FluidStack cooled = WarmCuts.cool(input.getFluid());
 		int amount = Math.min(input.getFluidAmount(), Math.min(productRoom(cooled), Math.min(budget(), coolable())));
 		if (amount <= 0)
@@ -386,6 +431,34 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 		spend(amount);
 	}
 
+	/**
+	 * Arsenic fumes piped in settle on its cold tubes as white arsenic, a powder, one for every
+	 * {@link #FUMES_PER_WHITE_ARSENIC} mB, as fast as its rate and water allow, until a stack of it waits to be taken.
+	 */
+	private void settleFumes() {
+		ItemStack held = dust.getStackInSlot(0);
+		int room = (WHITE_ARSENIC_HELD - held.getCount()) * FUMES_PER_WHITE_ARSENIC - settled;
+		int amount = Math.min(input.getFluidAmount(), Math.min(room, Math.min(budget(), coolable())));
+		if (amount <= 0)
+			return;
+		input.drain(amount, IFluidHandler.FluidAction.EXECUTE);
+		spend(amount);
+		settled += amount;
+		int made = settled / FUMES_PER_WHITE_ARSENIC;
+		if (made > 0) {
+			settled -= made * FUMES_PER_WHITE_ARSENIC;
+			dust.setStackInSlot(0, new ItemStack(ModOldMetals.WHITE_ARSENIC.get(), held.getCount() + made));
+		}
+		changed();
+	}
+
+	/** Takes out the white arsenic it settled, for a player's hand; empty if there is none. */
+	public ItemStack takeDust() {
+		ItemStack out = dust.getStackInSlot(0);
+		dust.setStackInSlot(0, ItemStack.EMPTY);
+		return out;
+	}
+
 	// ------------------------------------------------------------------------------------------------ pipes
 
 	@Nonnull
@@ -393,6 +466,8 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 	public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
 		if (cap == ForgeCapabilities.FLUID_HANDLER)
 			return (side == null || side.getAxis() == axis() ? ends : jacket).cast();
+		if (cap == ForgeCapabilities.ITEM_HANDLER)
+			return dustOut.cast();
 		return super.getCapability(cap, side);
 	}
 
@@ -401,6 +476,43 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 		super.invalidateCaps();
 		jacket.invalidate();
 		ends.invalidate();
+		dustOut.invalidate();
+	}
+
+	/** The white arsenic it settled, for a funnel or hopper to take out; nothing goes in. */
+	private class DustOut implements IItemHandler {
+		@Override
+		public int getSlots() {
+			return 1;
+		}
+
+		@Nonnull
+		@Override
+		public ItemStack getStackInSlot(int slot) {
+			return dust.getStackInSlot(slot);
+		}
+
+		@Nonnull
+		@Override
+		public ItemStack insertItem(int slot, @Nonnull ItemStack stack, boolean simulate) {
+			return stack;
+		}
+
+		@Nonnull
+		@Override
+		public ItemStack extractItem(int slot, int amount, boolean simulate) {
+			return dust.extractItem(slot, amount, simulate);
+		}
+
+		@Override
+		public int getSlotLimit(int slot) {
+			return WHITE_ARSENIC_HELD;
+		}
+
+		@Override
+		public boolean isItemValid(int slot, @Nonnull ItemStack stack) {
+			return false;
+		}
 	}
 
 	/** Its ends: what it condensed or cooled out; a warm cut in, inline. */
@@ -423,12 +535,12 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 
 		@Override
 		public boolean isFluidValid(int tank, @Nonnull FluidStack stack) {
-			return tank == 0 && WarmCuts.coolable(stack) && column() == null;
+			return tank == 0 && takesInline(stack) && column() == null;
 		}
 
 		@Override
 		public int fill(FluidStack resource, FluidAction action) {
-			if (!WarmCuts.coolable(resource) || column() != null)
+			if (!takesInline(resource) || column() != null)
 				return 0;
 			return input.fill(resource, action);
 		}
@@ -463,6 +575,8 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 		tag.put("Input", input.writeToNBT(new CompoundTag()));
 		tag.put("Product", product.writeToNBT(new CompoundTag()));
 		tag.put("Gas", gas.writeToNBT(new CompoundTag()));
+		tag.put("Dust", dust.serializeNBT());
+		tag.putInt("Settled", settled);
 		tag.put("GasPending", gasPending.writeToNBT(new CompoundTag()));
 		tag.putInt("GasLost", gasLost);
 		tag.putFloat("Owed", owed);
@@ -479,6 +593,8 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 		input.readFromNBT(tag.getCompound("Input"));
 		product.readFromNBT(tag.getCompound("Product"));
 		gas.readFromNBT(tag.getCompound("Gas"));
+		dust.deserializeNBT(tag.getCompound("Dust"));
+		settled = tag.getInt("Settled");
 		gasPending = FluidStack.loadFluidStackFromNBT(tag.getCompound("GasPending"));
 		gasLost = tag.getInt("GasLost");
 		owed = tag.getFloat("Owed");
@@ -525,6 +641,10 @@ public class SteelCondenserBlockEntity extends SmartBlockEntity implements IHave
 			if (!tank.isEmpty())
 				tooltip.add(Column.line(lang("holding", tank.getFluid().getDisplayName(), tank.getFluidAmount(),
 					tank.getCapacity()).withStyle(ChatFormatting.GRAY)));
+		ItemStack white = dust.getStackInSlot(0);
+		if (!white.isEmpty())
+			tooltip.add(Column.line(lang("settled", white.getCount(), white.getHoverName())
+				.withStyle(white.getCount() >= WHITE_ARSENIC_HELD ? ChatFormatting.GOLD : ChatFormatting.GRAY)));
 		return true;
 	}
 }

@@ -170,6 +170,10 @@ LOOKS = {
     # clear amber varnish, thick and glossy, as the first positive resists were
     'hydrofluoric_acid': {'kind': 'clear', 'body': 0xDEE8E2, 'alpha': 150, 'light': 0xFFFFFF},
     'photoresist': {'kind': 'oily', 'body': 0xC07A2C, 'alpha': 200, 'light': 0xF2C27A},
+    # ----- the old metals (0.121.0): mercury vapour can't be seen, so it is the faintest silver shimmer; arsenic fumes
+    # are a thick white smoke (mercury itself is drawn as a molten metal, gen_molten)
+    'mercury_vapour': {'kind': 'gas', 'body': 0xDCE0E6, 'alpha': (90, 130)},
+    'arsenic_fumes': {'kind': 'gas', 'body': 0xF2F0EA, 'alpha': (175, 215)},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

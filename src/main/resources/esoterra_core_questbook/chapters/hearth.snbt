@@ -671,6 +671,76 @@
 			x: 5.25d
 			y: 3.5d
 		}
+		{
+			dependencies: [
+				"4378878CA9F22A01"
+			]
+			description: [
+				"Stibnite turns up in gold quartz now and then. Melt it &6Hot&r in a crucible with iron nuggets and the iron takes its sulfur, leaving antimony to cast: Isaac Newton made it the same way for his alchemy."
+			]
+			id: "3F6D60D5D7AC6A07"
+			rewards: [ ]
+			subtitle: "Iron takes the sulfur"
+			tasks: [
+				{
+					id: "4CEF940DE9163CFA"
+					item: "esoterra_core:antimony_ingot"
+					type: "item"
+				}
+			]
+			title: "Antimony"
+			x: 5.25d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"417852A32B92B847"
+				"4378878CA9F22A01"
+			]
+			description: [
+				"Mining or crushing cassiterite now and then turns up a grain of native bismuth, which melts &eWarm&r."
+				""
+				"Pour it into a basin with no heat and nothing working it and it sets slowly, into a stepped crystal coloured like a soap bubble by a film of oxide."
+			]
+			id: "2211CDF69B0ACA78"
+			rewards: [ ]
+			subtitle: "A crystal in steps"
+			tasks: [
+				{
+					id: "038C107536878F8D"
+					item: "esoterra_core:bismuth_crystal"
+					type: "item"
+				}
+			]
+			title: "Bismuth"
+			x: 7.0d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"417852A32B92B847"
+			]
+			description: [
+				"Galena's lead carries a little silver. Fire bones &6Hot&r into bone ash and press it into a Cupel, set that on anything &cSearing&r, and pour or pipe in molten lead: the lead burns to litharge and soaks into the cupel, leaving a bead of silver, as silver has been won for over 5,000 years."
+				""
+				"The bead flashes as the last of the lead goes, as an assayer's bead can. An empty hand or a funnel takes it."
+				""
+				"&7Ponder: the Cupel.&r"
+			]
+			id: "375D7A237188C0B5"
+			rewards: [ ]
+			subtitle: "Soak the lead away"
+			tasks: [
+				{
+					id: "61A2C7B86D2D2ADD"
+					item: "esoterra_core:silver_nugget"
+					type: "item"
+				}
+			]
+			title: "Silver from Lead"
+			x: 8.75d
+			y: 5.25d
+		}
 	]
 	subtitle: [
 		"Everything starts with fire"
