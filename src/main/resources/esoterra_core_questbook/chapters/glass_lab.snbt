@@ -286,6 +286,28 @@
 		}
 		{
 			dependencies: [
+				"2F5032893F65C980"
+				"044997E51492AF72"
+			]
+			description: [
+				"Gold quartz holds calaverite now and then, a gold telluride. Fuse it with soda ash and charcoal in a heated basin into a frit, and water leaches the tellurium out, leaving the gold as nuggets. Left in an open basin, or a vat fed oxygen, the liquor gives up its tellurium to the air and its caustic soda back."
+			]
+			id: "0E63FC592F5DCD4E"
+			rewards: [ ]
+			subtitle: "Fused out of calaverite"
+			tasks: [
+				{
+					id: "03FE4F2DFB710415"
+					item: "esoterra_core:tellurium"
+					type: "item"
+				}
+			]
+			title: "Tellurium"
+			x: 3.5d
+			y: -3.5d
+		}
+		{
+			dependencies: [
 				"7764484DD0EC790F"
 			]
 			description: [

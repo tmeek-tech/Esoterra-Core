@@ -5,6 +5,7 @@
     "create:zinc_nugget",
     "create:zinc_block",
     "powergrid:zinc_sheet",
+    "esoterra_core:zinc_dust",
     "esoterra_core:molten_zinc_bucket"
   ]
 }

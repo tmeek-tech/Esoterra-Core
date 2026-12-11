@@ -529,6 +529,30 @@ c.q('bessemer', 5, 1, 'The Bessemer Converter', 'Blow the carbon out', [
 	"as fast.",
 	"@Ponder: the Bessemer converter.",
 ], [item('esoterra_core:bessemer_converter')], deps=['pig_iron'])
+# (0.124.0) vanadium, the element goal's fourth stage (gen_refinery): out of the converter's slag, then thermite, which
+# takes aluminium, a magnesium ribbon off the Coil Winder and a crucible of fire brick, as the text says
+c.q('vanadium_slag', 6, 1, 'Vanadium Slag', 'What the blast burns out', [
+	"Iron ore carries a trace of vanadium, and blowing pig iron burns it into the slag. A Bessemer converter tips out "
+	"a Vanadium Slag after its steel for every 9 ingots it blows, into a chest or hopper under its mouth, or on top of "
+	"whatever caught the steel. China and Russia still win vanadium from steelworks slag.",
+], [item('esoterra_core:vanadium_slag')], deps=['bessemer'])
+c.q('vanadium_oxide', 7, 1, 'Vanadium Oxide', 'Brought down by sal ammoniac', [
+	"Roast the slag with soda ash in a heated basin, and water leaches a yellow vanadate liquor out of it. Ammonia "
+	"meeting hydrogen chloride in a vat makes ammonium chloride, the white smoke, and stirred into the liquor that "
+	"brings down ammonium vanadate. Fired {Hot}, it gives its ammonia back and leaves orange vanadium oxide.",
+], [item('esoterra_core:vanadium_oxide')],
+	deps=['vanadium_slag', 'glass_lab:caustic', 'glass_lab:vat', 'liquid_air:ammonia', 'acids:hydrochloric'])
+c.q('thermite', 8, 1, 'Thermite', 'Five seconds of white heat', [
+	"Mill aluminium into powder and stir it with vanadium oxide for thermite. Put up to four charges in a Thermite "
+	"Crucible and stick in a magnesium ribbon, wound on a Coil Winder: a spark or a torch won't set thermite off, but "
+	"burning magnesium will. The aluminium tears the oxide's oxygen away in five seconds of white-hot sparks, and each "
+	"charge leaves a vanadium button under a crust of alumina.",
+	"Keep anything that burns three blocks away. Thermite was found in 1893 as a way to free metals without carbon, "
+	"and by 1899 it was welding tram rails in Essen, as it still welds railway track.",
+	"@Ponder: the Thermite Crucible.",
+], [item('esoterra_core:vanadium_button')],
+	deps=['vanadium_oxide', 'aluminium:aluminium', 'electrolysis:magnesium', 'electricity:power_grid',
+		'hearth:fire_bricks'])
 
 # ---------------------------------------------------------------- 4. Tar, Spirit and Glass
 # the still in the middle, coal tar above it, wood spirit below, their cuts to the right (0.98.0)
@@ -597,6 +621,13 @@ c.q('iodine', 3, -3, 'Iodine', 'A violet vapour', [
 	"collect in the basin. Without one, the iodine drifts off.",
 	"@Ponder: iodine.",
 ], [item('esoterra_core:iodine')], deps=['caustic', 'acids:sulfuric'])
+# (0.124.0) tellurium, the element goal's fourth stage (gen_refinery): fused with soda ash, beside Caustic Soda, whose
+# kelp ash gives it
+c.q('tellurium', 2, -2, 'Tellurium', 'Fused out of calaverite', [
+	"Gold quartz holds calaverite now and then, a gold telluride. Fuse it with soda ash and charcoal in a heated basin "
+	"into a frit, and water leaches the tellurium out, leaving the gold as nuggets. Left in an open basin, or a vat "
+	"fed oxygen, the liquor gives up its tellurium to the air and its caustic soda back.",
+], [item('esoterra_core:tellurium')], deps=['caustic', 'hearth:ores'])
 c.q('vat', 4, -2, 'A Vat', 'Closed tanks on scaffolding', [
 	"Stand tanks on a full layer of Create's andesite scaffolding and they form a vat. It's closed, so it keeps the "
 	"gases a basin would lose, and it holds up to four fluids at once in layers.",
@@ -855,10 +886,18 @@ c.q('liquor', 1, 0, 'Bauxite Liquor', 'Dissolved in caustic soda', [
 	"colours stick.",
 ], [item('esoterra_core:bauxite_liquor_bucket')], deps=['bauxite', 'glass_lab:caustic'])
 c.q('hydroxide', 2, 0, 'Settling', 'Leave it to stand', [
-	"Left to stand cool, the liquor settles out aluminium hydroxide and hands back some caustic soda: a batch at a "
-	"time in a basin with nothing working it, or a batch for every bucket a vat holds.",
+	"Left to stand cool, the liquor settles out aluminium hydroxide and leaves spent liquor, which dissolves bauxite "
+	"as caustic soda does: a batch at a time in a basin with nothing working it, or a batch for every bucket a vat "
+	"holds.",
 	"@Ponder: aluminium hydroxide.",
 ], [item('esoterra_core:aluminium_hydroxide')], deps=['liquor'])
+# (0.124.0) gallium, the element goal's fourth stage (gen_refinery): drawn out of the liquor settling leaves
+c.q('gallium', 2, 1, 'Gallium', 'Drawn out of spent liquor', [
+	"An Electrolyser on a basin or vat of spent liquor draws gallium out of it and gives the caustic soda back, as "
+	"most gallium is still won from the liquor of alumina works.",
+	"It melts at 30 °C, in your hand, and liquid gallium creeps into aluminium and crumbles it: never run it through "
+	"aluminium pipes, pumps or tanks.",
+], [item('esoterra_core:gallium_ingot')], deps=['hydroxide', 'electrolysis:electrolyser'])
 c.q('alumina', 3, 0, 'Alumina', 'Fired white', [
 	"Fire aluminium hydroxide at {Searing} for alumina, the white powder electrolysis turns into metal. Keep a stash: "
 	"it's a catalyst later too.",
@@ -1158,7 +1197,7 @@ c.q('sulfur', 0, 1, 'Sulfur', 'Dug up, or cleaned out of sour gas', [
 	"world's sulfur now comes from cleaning oil and gas, not from mines.",
 	"@Ponder: sulfur.",
 ], [item('esoterra_core:sulfur')], deps=['hearth:flint'])
-c.q('nitric', 1, 0, 'Nitric Acid', 'Ammonia, burnt', [
+c.q('nitric', -1, 0, 'Nitric Acid', 'Ammonia, burnt', [
 	"Burn ammonia and oxygen over platinum gauze in a {Searing} Steel Furnace for nitrogen dioxide, a brown, poisonous "
 	"haze. Stir it with water in a vat for nitric acid, or with caustic soda for sodium nitrite. Patented in 1902, "
 	"burning ammonia over platinum still makes nearly all nitric acid, the gas touching the gauze for about a "
@@ -1172,7 +1211,34 @@ c.q('sulfuric', 1, 1, 'Sulfuric Acid', 'Sulfur, burnt twice', [
 	"nitrates four times as fast.",
 	"@Ponder: sulfuric acid.",
 ], [item('esoterra_core:sulfuric_acid_bucket')], deps=['sulfur', 'platinum', 'steel_furnace:flow'])
-c.q('gunpowder', 2, 2, 'Gunpowder', 'Made, not hunted', [
+# (0.124.0) the element goal's fourth stage (gen_refinery): zinc won wet, whose liquor gives cadmium and whose residue
+# germanium and indium, and the sludge sulfuric acid settles out, which gives selenium and thallium. Nitric acid and gunpowder moved left of
+# platinum and sulfur so that their lines leave the right of the chapter to these
+c.q('cadmium', 2, 1, 'Zinc Won Wet', 'Cadmium first', [
+	"Stir zinc calcine into sulfuric acid under a mixer for zinc liquor, which leaves a leach residue now and then. "
+	"Zinc dust, zinc ground in a millstone, brings cadmium down out of the liquor as a sponge to melt, and an "
+	"Electrolyser splits what's left into zinc and the acid back, as most zinc is made today.",
+], [item('esoterra_core:cadmium_ingot')], deps=['sulfuric', 'hearth:brass', 'electrolysis:electrolyser'])
+c.q('germanium', 3, 1, 'Germanium', 'First out of the still', [
+	"Hydrochloric acid dissolves the leach residue into a liquor whose germanium chloride boils off first in a still "
+	"or the Steel Column, at 86 °C. Water turns the chloride into germanium oxide, and charcoal in a heated basin takes "
+	"its oxygen.",
+], [item('esoterra_core:germanium')], deps=['cadmium', 'hydrochloric', 'glass_lab:still'])
+c.q('indium', 4, 1, 'Indium', 'Left in the flask', [
+	"What the germanium leaves behind is indium liquor. Stir an aluminium nugget into it and indium comes down as a "
+	"sponge to melt. A bent bar of it squeals, as tin does.",
+], [item('esoterra_core:indium_ingot')], deps=['germanium', 'aluminium:aluminium'])
+c.q('selenium', 1, 2, 'Selenium', 'Out of the acid sludge', [
+	"A vat making sulfuric acid settles out acid sludge now and then. Fired {Hot}, the sludge gives off selenium "
+	"dioxide into the Furnace's tank: pipe it into a vat with sulfur dioxide and water and red selenium settles out. "
+	"Warmed, it turns grey.",
+	"Selenium dioxide that escapes up the chimney hangs as a sour yellow-green cloud that poisons and dizzies.",
+], [item('esoterra_core:red_selenium')], deps=['sulfuric', 'glass_lab:vat'])
+c.q('thallium', 2, 2, 'Thallium', 'What the fire leaves', [
+	"The fired sludge still holds thallium. Stir it with zinc dust and sulfuric acid and thallium comes down as a "
+	"sponge to melt, the zinc going into zinc liquor.",
+], [item('esoterra_core:thallium_ingot')], deps=['selenium', 'cadmium'])
+c.q('gunpowder', -1, 1, 'Gunpowder', 'Made, not hunted', [
 	"Soda ash and nitric acid give saltpetre, and saltpetre with sulfur and charcoal gives gunpowder, the mix Chinese "
 	"alchemists stumbled on in the 9th century while looking for an elixir of life. One of their books warns it had "
 	"burnt alchemists' hands and faces, and the house down. The creepers can keep theirs.",
@@ -1554,6 +1620,43 @@ ELEMENT_QUESTS = {
 	'arsenic': ('esoterra_core:arsenic', [
 		"Roasted out of arsenopyrite as fumes that settle as white arsenic, fired grey. Grey arsenic won't melt unless "
 		"it's squeezed: heated, it turns straight to vapour.",
+	]),
+	# (0.124.0) refinery leftovers, the goal's fourth stage (gen_refinery)
+	'vanadium': ('esoterra_core:vanadium_button', [
+		"Iron ore carries a trace of it into the converter's slag, and thermite frees it from its oxide. It was named "
+		"in 1830 for Vanadís, a Norse goddess of beauty, for the many colours of its salts.",
+	]),
+	'gallium': ('esoterra_core:gallium_ingot', [
+		"Drawn out of the Bayer liquor once its aluminium hydroxide has settled. The periodic table's gap under "
+		"aluminium foretold it in 1871, four years before it was found. It melts at 30 °C, in your hand.",
+	]),
+	'germanium': ('esoterra_core:germanium', [
+		"Zinc's leach residue gives it up as a chloride that a still boils off first. It filled another gap the table "
+		"foretold, in 1886, and the first transistor, in 1947, was a sliver of it.",
+	]),
+	'selenium': ('esoterra_core:red_selenium', [
+		"Found in 1817 in the red sludge at the bottom of a sulfuric acid works, and named for the Moon, as tellurium "
+		"had been named for the Earth. Grey selenium conducts better in light than in the dark, which is how "
+		"photocopiers' drums once worked.",
+	]),
+	'cadmium': ('esoterra_core:cadmium_ingot', [
+		"Zinc dust brings it down out of zinc liquor. It was found in 1817 in zinc carbonate that turned yellow when "
+		"heated, as pure zinc carbonate doesn't, and named for cadmia, the old word for zinc ore. Its yellow sulfide is "
+		"the painters' cadmium yellow.",
+	]),
+	'indium': ('esoterra_core:indium_ingot', [
+		"Aluminium brings it down out of the zinc residue's liquor. It was found in 1863 by an indigo line in the light "
+		"of zinc ore, which an assistant had to look for, as the chemist was colour-blind. Most indium now goes into the "
+		"clear film on touchscreens.",
+	]),
+	'tellurium': ('esoterra_core:tellurium', [
+		"Fused out of calaverite, a gold telluride. At Kalgoorlie in Australia miners took calaverite for fool's gold "
+		"and filled potholes with it, until 1896, when it turned out to be gold ore and the town dug it back up. "
+		"Tellurium is named for the Earth.",
+	]),
+	'thallium': ('esoterra_core:thallium_ingot', [
+		"Left in the roasted acid sludge, and brought down by zinc. It was found in 1861 by a bright green line in its "
+		"light, and named for thallos, Greek for a green shoot. Its salts are tasteless, and were sold as rat poison.",
 	]),
 	# (0.123.0) the salts and the air, the goal's third stage (gen_halogens)
 	'bromine': ('esoterra_core:bromine_bucket', [

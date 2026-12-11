@@ -1,0 +1,193 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible"
+      }
+    },
+    {
+      "when": {
+        "fill": "charge",
+        "level": "1"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_charge_1"
+      }
+    },
+    {
+      "when": {
+        "fill": "charge",
+        "level": "2"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_charge_2"
+      }
+    },
+    {
+      "when": {
+        "fill": "charge",
+        "level": "3"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_charge_3"
+      }
+    },
+    {
+      "when": {
+        "fill": "charge",
+        "level": "4"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_charge_4"
+      }
+    },
+    {
+      "when": {
+        "fill": "burning",
+        "level": "1"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_burning_1"
+      }
+    },
+    {
+      "when": {
+        "fill": "burning",
+        "level": "2"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_burning_2"
+      }
+    },
+    {
+      "when": {
+        "fill": "burning",
+        "level": "3"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_burning_3"
+      }
+    },
+    {
+      "when": {
+        "fill": "burning",
+        "level": "4"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_burning_4"
+      }
+    },
+    {
+      "when": {
+        "fill": "glowing",
+        "level": "1"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_glowing_1"
+      }
+    },
+    {
+      "when": {
+        "fill": "glowing",
+        "level": "2"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_glowing_2"
+      }
+    },
+    {
+      "when": {
+        "fill": "glowing",
+        "level": "3"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_glowing_3"
+      }
+    },
+    {
+      "when": {
+        "fill": "glowing",
+        "level": "4"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_glowing_4"
+      }
+    },
+    {
+      "when": {
+        "fill": "slag",
+        "level": "1"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_slag_1"
+      }
+    },
+    {
+      "when": {
+        "fill": "slag",
+        "level": "2"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_slag_2"
+      }
+    },
+    {
+      "when": {
+        "fill": "slag",
+        "level": "3"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_slag_3"
+      }
+    },
+    {
+      "when": {
+        "fill": "slag",
+        "level": "4"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_slag_4"
+      }
+    },
+    {
+      "when": {
+        "fill": "charge",
+        "level": "1",
+        "fused": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_fuse_1"
+      }
+    },
+    {
+      "when": {
+        "fill": "charge",
+        "level": "2",
+        "fused": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_fuse_2"
+      }
+    },
+    {
+      "when": {
+        "fill": "charge",
+        "level": "3",
+        "fused": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_fuse_3"
+      }
+    },
+    {
+      "when": {
+        "fill": "charge",
+        "level": "4",
+        "fused": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/thermite_crucible_fuse_4"
+      }
+    }
+  ]
+}

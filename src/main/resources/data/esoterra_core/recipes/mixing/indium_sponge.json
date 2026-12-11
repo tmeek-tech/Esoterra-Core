@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "forge:nuggets/aluminium"
+    },
+    {
+      "fluid": "esoterra_core:indium_liquor",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:indium_sponge"
+    }
+  ]
+}

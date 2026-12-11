@@ -13,6 +13,7 @@ import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.fluids.Spills;
 import com.mcremix.registry.ModFluids;
+import com.mcremix.registry.ModRefinery;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 
@@ -20,6 +21,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.TickTask;
@@ -29,10 +31,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -46,6 +51,7 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 
 /**
@@ -59,6 +65,9 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * mB of air, or {@link #OXYGEN_PER_INGOT} of oxygen, to become an ingot of steel.</li>
  * <li><b>Pouring</b>: its shaft tips it as a crucible's does, and it pours what rises over its mouth onto what is in
  * front, its steel first: molds, a crucible, a tank, or the ground, where it spills ({@link MetalPour}).</li>
+ * <li><b>Slag</b> (0.124.0, card 35's pick): the blast burns the vanadium the iron ore carried out of the metal and into
+ * its slag, a {@link ModRefinery#VANADIUM_SLAG} for every {@link #SLAG_EVERY} mB blown, which floats on the steel and
+ * is tipped out after it, over the lip into what is in front or onto the ground, or taken out by an empty hand.</li>
  * </ul>
  */
 public class BessemerConverterBlockEntity extends KineticBlockEntity implements MetalPour.Spout {
@@ -74,6 +83,10 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 	public static final float BLOWS_BELOW = 30, FILLS_BELOW = 10;
 	/** RPM of an encased fan for every mB a tick of air it blows in, as the blast furnace takes it. */
 	public static final float AIR_PER_RPM = BlastFurnaceBlockEntity.AIR_PER_RPM;
+	/** mB of pig iron blown into steel for each vanadium slag it leaves: nine ingots' worth, a block's. */
+	public static final int SLAG_EVERY = 9 * MoltenMetal.INGOT;
+	/** Ticks between slags tipped out over the lip. */
+	public static final int SLAG_TIPS_EVERY = 10;
 
 	/** What it blows, for the flame at its mouth. */
 	public enum Blast {
@@ -83,6 +96,8 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 	private int pig, steel;
 	/** Pig iron the blast has turned to steel, short of a whole mB. */
 	private float converted;
+	/** Vanadium slags floating on what it holds, and mB blown since the last one formed. */
+	private int slag, slagBlown;
 	private final FluidTank air = tank(Chemical.AIR);
 	private final FluidTank oxygen = tank(Chemical.OXYGEN);
 
@@ -136,6 +151,11 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 
 	public int stored() {
 		return pig + steel;
+	}
+
+	/** Vanadium slags waiting to be tipped out. */
+	public int slag() {
+		return slag;
 	}
 
 	public Blast blast() {
@@ -208,6 +228,7 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 		Blast was = blast;
 		blow();
 		pour();
+		tipSlag();
 		MetalPour.tendMolds(level, landing());
 		if (was != blast || wasTilting && !tilting || tilting && level.getGameTime() % 20 == 0)
 			syncQueued = true;
@@ -253,6 +274,9 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 		converted -= whole;
 		pig -= whole;
 		steel += whole;
+		slagBlown += whole;
+		slag += slagBlown / SLAG_EVERY;
+		slagBlown %= SLAG_EVERY;
 		if (pig == 0) {
 			// the carbon is gone and the flame drops: the blow is over
 			converted = 0;
@@ -296,6 +320,34 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 			streamBottom = bottom;
 			sendData();
 		}
+	}
+
+	/**
+	 * Its slag floats on the metal, so it comes over the lip once the metal has all gone, tipped far enough to pour: one
+	 * every {@link #SLAG_TIPS_EVERY} ticks, into what takes items under the lip (a depot, a chest, a belt) or, failing
+	 * that, out onto the ground in front.
+	 */
+	private void tipSlag() {
+		if (slag <= 0 || stored() > 0 || tilt < BLOWS_BELOW || level.getGameTime() % SLAG_TIPS_EVERY != 0)
+			return;
+		ItemStack tipped = ModRefinery.VANADIUM_SLAG.asStack();
+		Vec3 lip = Vec3.atLowerCornerOf(worldPosition).add(lipPosition(tilt));
+		BlockPos landing = landing();
+		BlockEntity below = landing == null ? null : level.getBlockEntity(landing);
+		// a chest, hopper or belt under the mouth takes it; what took the steel (a crucible, a mold, a tank) doesn't,
+		// and it lands on top of that to be picked up
+		IItemHandler into = below == null || below.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.UP).isPresent()
+			? null : below.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).resolve().orElse(null);
+		if (into == null || !ItemHandlerHelper.insertItem(into, tipped, false).isEmpty()) {
+			ItemEntity dropped = new ItemEntity(level, lip.x, lip.y - 0.2, lip.z, tipped);
+			dropped.setDeltaMovement(facing().getStepX() * 0.05, 0, facing().getStepZ() * 0.05);
+			level.addFreshEntity(dropped);
+		}
+		slag--;
+		changed();
+		level.playSound(null, lip.x, lip.y, lip.z, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 1.3f);
+		if (level instanceof ServerLevel server)
+			server.sendParticles(ParticleTypes.LAVA, lip.x, lip.y, lip.z, 2, 0.05, 0.02, 0.05, 0);
 	}
 
 	private void stopPouring() {
@@ -352,9 +404,21 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 
 	// ------------------------------------------------------------------------------------------------ hands
 
-	/** A bucket of molten pig iron pours in while it stands upright; an empty bucket takes a bucket of what it holds. */
+	/**
+	 * A bucket of molten pig iron pours in while it stands upright; an empty bucket takes a bucket of what it holds. An
+	 * empty hand takes out its vanadium slag once the metal has gone (0.124.0).
+	 */
 	public InteractionResult use(Player player, InteractionHand hand) {
 		ItemStack held = player.getItemInHand(hand);
+		if (held.isEmpty() && slag > 0 && stored() == 0) {
+			if (!level.isClientSide) {
+				ItemHandlerHelper.giveItemToPlayer(player, ModRefinery.VANADIUM_SLAG.asStack(slag));
+				slag = 0;
+				changed();
+				level.playSound(null, worldPosition, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 0.6f, 1.2f);
+			}
+			return InteractionResult.sidedSuccess(level.isClientSide);
+		}
 		if (held.is(Items.BUCKET)) {
 			MoltenMetal metal = steel >= MoltenMetal.SOURCE ? MoltenMetal.STEEL
 				: pig >= MoltenMetal.SOURCE ? MoltenMetal.PIG_IRON : null;
@@ -388,9 +452,13 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 		return InteractionResult.PASS;
 	}
 
-	/** Broken, what it held runs out where it stood and sets. */
+	/** Broken, what it held runs out where it stood and sets, and its slag drops. */
 	void broken() {
 		spill.flush(level, lipColumn().getY());
+		if (slag > 0 && !level.isClientSide) {
+			Block.popResource(level, worldPosition, ModRefinery.VANADIUM_SLAG.asStack(slag));
+			slag = 0;
+		}
 		if (stored() == 0 || !(level instanceof ServerLevel server))
 			return;
 		List<FluidStack> held = new ArrayList<>();
@@ -421,6 +489,9 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 			tooltip.add(metal(MoltenMetal.PIG_IRON, pig));
 		if (steel > 0)
 			tooltip.add(metal(MoltenMetal.STEEL, steel));
+		if (slag > 0)
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.bessemer_converter.slag", slag)
+				.withStyle(ChatFormatting.GRAY)));
 		if (blast != Blast.NONE)
 			tooltip.add(line(Component.translatable(blast == Blast.OXYGEN ? "esoterra_core.goggles.bessemer_converter.oxygen"
 				: "esoterra_core.goggles.bessemer_converter.air", Math.round(blastRate)).withStyle(ChatFormatting.GOLD)));
@@ -555,6 +626,7 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 		super.write(tag, clientPacket);
 		tag.putInt("Pig", pig);
 		tag.putInt("Steel", steel);
+		tag.putInt("Slag", slag);
 		tag.putFloat("Tilt", tilt);
 		tag.putInt("Blast", blast.ordinal());
 		tag.putFloat("BlastRate", blastRate);
@@ -564,6 +636,7 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 		}
 		if (!clientPacket) {
 			tag.putFloat("Converted", converted);
+			tag.putInt("SlagBlown", slagBlown);
 			tag.put("Air", air.writeToNBT(new CompoundTag()));
 			tag.put("Oxygen", oxygen.writeToNBT(new CompoundTag()));
 			spill.write(tag);
@@ -575,6 +648,7 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 		super.read(tag, clientPacket);
 		pig = tag.getInt("Pig");
 		steel = tag.getInt("Steel");
+		slag = tag.getInt("Slag");
 		// the client tips it along with the shaft between updates, and only takes the server's angle if it is well out
 		float synced = tag.getFloat("Tilt");
 		if (!clientPacket || !tilting || Math.abs(synced - tilt) > 2)
@@ -586,6 +660,7 @@ public class BessemerConverterBlockEntity extends KineticBlockEntity implements 
 		streamBottom = tag.getFloat("StreamBottom");
 		if (!clientPacket) {
 			converted = tag.getFloat("Converted");
+			slagBlown = tag.getInt("SlagBlown");
 			air.readFromNBT(tag.getCompound("Air"));
 			oxygen.readFromNBT(tag.getCompound("Oxygen"));
 			spill.read(tag);

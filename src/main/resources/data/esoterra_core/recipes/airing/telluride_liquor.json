@@ -1,0 +1,19 @@
+{
+  "type": "esoterra_core:airing",
+  "processingTime": 400,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:telluride_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:tellurium"
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 250
+    }
+  ]
+}

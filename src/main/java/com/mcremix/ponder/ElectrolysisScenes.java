@@ -235,7 +235,7 @@ public class ElectrolysisScenes {
 			.placeNearTarget();
 		scene.idle(90);
 		scene.overlay().showText(90)
-			.text("Liquids it makes, like the caustic soda the liquor gives back, wait inside for pipes to draw off")
+			.text("Liquids it makes, like the spent liquor left over, wait inside for pipes to draw off")
 			.pointAt(util.vector().topOf(2, 4, 2))
 			.placeNearTarget();
 		scene.idle(100);

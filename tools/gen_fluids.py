@@ -196,6 +196,20 @@ LOOKS = {
     'crude_krypton': {'kind': 'boiling', 'body': 0xD2CCEA, 'alpha': 165},
     'krypton': {'kind': 'gas', 'body': 0xE4E2EA, 'alpha': (95, 135)},
     'xenon': {'kind': 'gas', 'body': 0xD8E0F2, 'alpha': (100, 140)},
+    # ----- the refinery leftovers (0.124.0): spent liquor a clear amber, browned by the bauxite's humus as the real
+    # thing is; vanadate liquor a clear yellow; zinc liquor a clear, faintly green grey with the calcine's iron, paler
+    # and colourless once purified; the residue's liquor a yellow-brown iron chloride, and what the still leaves of it a
+    # paler straw; germanium chloride a colourless liquid; selenium dioxide a yellow-green vapour; telluride liquor a
+    # clear wine red, as sodium telluride in water is
+    'spent_liquor': {'kind': 'clear', 'body': 0xD6B07A, 'alpha': 180, 'light': 0xFFF0D2},
+    'vanadate_liquor': {'kind': 'clear', 'body': 0xE8C244, 'alpha': 180, 'light': 0xFFF2B4},
+    'zinc_liquor': {'kind': 'clear', 'body': 0xCAD6BA, 'alpha': 165, 'light': 0xFFFFFF},
+    'purified_zinc_liquor': {'kind': 'clear', 'body': 0xE4EAE8, 'alpha': 150, 'light': 0xFFFFFF},
+    'residue_liquor': {'kind': 'clear', 'body': 0xC6942E, 'alpha': 200, 'light': 0xF8D892},
+    'germanium_chloride': {'kind': 'clear', 'body': 0xEEF0F0, 'alpha': 140, 'light': 0xFFFFFF},
+    'indium_liquor': {'kind': 'clear', 'body': 0xE2CE90, 'alpha': 175, 'light': 0xFFF6D8},
+    'selenium_dioxide': {'kind': 'gas', 'body': 0xD6DE9E, 'alpha': (120, 160)},
+    'telluride_liquor': {'kind': 'clear', 'body': 0x8C3C6C, 'alpha': 200, 'light': 0xE2A4CA},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

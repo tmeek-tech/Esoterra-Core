@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "processingTime": 150,
+  "ingredients": [
+    {
+      "tag": "forge:ingots/zinc"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:zinc_dust"
+    }
+  ]
+}

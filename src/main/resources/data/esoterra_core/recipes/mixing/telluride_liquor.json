@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:telluride_frit"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:telluride_liquor",
+      "amount": 250
+    },
+    {
+      "item": "minecraft:gold_nugget",
+      "count": 3
+    }
+  ]
+}

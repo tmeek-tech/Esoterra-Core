@@ -199,6 +199,12 @@ ROUGH_METAL = {
     'calcium': ('#D2D0C8', '#94928A', '#F0EEE8'),
     'strontium': ('#D0CCB8', '#928E7C', '#EEEADA'),
     'barium': ('#A8A69C', '#6E6C64', '#CECCC2'),
+    # the refinery leftovers (0.124.0): gallium a bluish silver, cadmium plainer, indium the whitest, thallium a dull
+    # grey that tarnishes darker still
+    'gallium': ('#C2CAD4', '#848C98', '#E8EEF4'),
+    'cadmium': ('#B8BCC2', '#7C8088', '#E0E2E6'),
+    'indium': ('#D2D6DC', '#949AA2', '#F2F4F6'),
+    'thallium': ('#9CA0A8', '#62666E', '#C4C8CE'),
 }
 
 

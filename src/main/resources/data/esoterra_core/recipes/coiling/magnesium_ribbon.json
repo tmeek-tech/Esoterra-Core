@@ -1,0 +1,16 @@
+{
+  "type": "esoterra_core:coiling",
+  "processingTime": 160,
+  "colour": "#c9cdd3",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/magnesium"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:magnesium_ribbon",
+      "count": 4
+    }
+  ]
+}

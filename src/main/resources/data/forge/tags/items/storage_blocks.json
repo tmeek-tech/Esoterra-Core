@@ -8,6 +8,10 @@
     "esoterra_core:magnesium_block",
     "esoterra_core:calcium_block",
     "esoterra_core:strontium_block",
-    "esoterra_core:barium_block"
+    "esoterra_core:barium_block",
+    "esoterra_core:gallium_block",
+    "esoterra_core:cadmium_block",
+    "esoterra_core:indium_block",
+    "esoterra_core:thallium_block"
   ]
 }

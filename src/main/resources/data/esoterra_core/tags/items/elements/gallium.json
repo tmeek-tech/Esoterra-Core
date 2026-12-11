@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:gallium_ingot",
+    "esoterra_core:gallium_nugget",
+    "esoterra_core:gallium_block",
+    "esoterra_core:molten_gallium_bucket"
+  ]
+}

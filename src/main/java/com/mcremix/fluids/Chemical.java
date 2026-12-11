@@ -432,7 +432,34 @@ public enum Chemical {
 	/** Krypton, about a millionth of the air: a heavy gas that does next to nothing, glowing white in a discharge tube. */
 	KRYPTON("krypton", 0xFFE8E4F2, MapColor.NONE, 4, 10, 290, true, true),
 	/** Xenon, about a ten-millionth of the air: heavier still, glowing blue in a discharge tube. */
-	XENON("xenon", 0xFFE0E6F6, MapColor.NONE, 6, 10, 290, true, true);
+	XENON("xenon", 0xFFE0E6F6, MapColor.NONE, 6, 10, 290, true, true),
+	// the refinery leftovers (0.124.0, the element goal's fourth stage): what the Bayer, zinc and acid works and gold
+	// quartz leave, out of which vanadium, gallium, cadmium, germanium, indium, selenium, thallium and tellurium come
+	/**
+	 * Bauxite liquor once its aluminium hydroxide has settled out: caustic soda again, browned by the bauxite's humus
+	 * and carrying its gallium round and round. It dissolves bauxite as caustic soda does, and an Electrolyser plates
+	 * the gallium out of it.
+	 */
+	SPENT_LIQUOR("spent_liquor", 0xFFD6B07A, MapColor.TERRACOTTA_YELLOW, 1250, 1400, 300, true),
+	/** Water that has leached roasted vanadium slag: sodium vanadate, a clear yellow. */
+	VANADATE_LIQUOR("vanadate_liquor", 0xFFE8C244, MapColor.COLOR_YELLOW, 1100, 1100, 300, true),
+	/** Zinc calcine dissolved in sulfuric acid: zinc sulfate, faintly green with the calcine's iron and cadmium. */
+	ZINC_LIQUOR("zinc_liquor", 0xFFCAD6BA, MapColor.COLOR_LIGHT_GREEN, 1300, 1300, 300, true),
+	/** Zinc liquor with its cadmium cemented out by zinc dust: what an Electrolyser plates zinc out of. */
+	PURIFIED_ZINC_LIQUOR("purified_zinc_liquor", 0xFFE4EAE8, MapColor.SNOW, 1300, 1300, 300, true),
+	/** The zinc leach residue in hydrochloric acid: a yellow-brown iron chloride carrying germanium and indium. */
+	RESIDUE_LIQUOR("residue_liquor", 0xFFC6942E, MapColor.TERRACOTTA_ORANGE, 1250, 1200, 300, true),
+	/** Germanium chloride, the still's first cut of residue liquor (it boils at 86 °C): a colourless liquid that fumes. */
+	GERMANIUM_CHLORIDE("germanium_chloride", 0xFFEEF0F0, MapColor.SNOW, 1880, 800, 300, true),
+	/** What the still leaves of residue liquor: indium chloride, with the iron, in water. */
+	INDIUM_LIQUOR("indium_liquor", 0xFFE2CE90, MapColor.SAND, 1200, 1100, 300, true),
+	/**
+	 * Selenium dioxide, given off by acid sludge fired Hot: a yellow-green vapour with a sour stench. Sulfur dioxide and
+	 * water bring it down as red selenium; let loose, it sinks and poisons ({@link SeleniumDioxideCloud}).
+	 */
+	SELENIUM_DIOXIDE("selenium_dioxide", 0xFFD6DE9E, MapColor.NONE, 5, 12, 600, true, true),
+	/** Telluride frit leached with water: sodium telluride, a clear wine red, which the air turns into tellurium. */
+	TELLURIDE_LIQUOR("telluride_liquor", 0xFF8C3C6C, MapColor.COLOR_PURPLE, 1150, 1100, 300, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

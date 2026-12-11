@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:ingots/thallium"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_thallium",
+    "amount": 90
+  }
+}

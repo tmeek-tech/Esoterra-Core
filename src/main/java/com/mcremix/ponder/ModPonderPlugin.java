@@ -28,6 +28,7 @@ import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMachines;
 import com.mcremix.registry.ModMovers;
 import com.mcremix.registry.ModOldMetals;
+import com.mcremix.registry.ModRefinery;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModSilicon;
@@ -135,6 +136,10 @@ public class ModPonderPlugin implements PonderPlugin {
 		entries.forComponents(ModHalogens.IODINE, ModFluids.chemical(Chemical.KELP_LIQUOR).bucket(),
 				ModBlocks.COIL_CONDENSER)
 			.addStoryBoard("iodine/intro", IodineScenes::intro);
+		// (0.124.0) the Thermite Crucible, for itself, the thermite it burns, the ribbon that lights it and the button left
+		entries.forComponents(ModRefinery.THERMITE_CRUCIBLE, ModRefinery.VANADIUM_THERMITE, ModRefinery.MAGNESIUM_RIBBON,
+				ModRefinery.VANADIUM_BUTTON)
+			.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
 		entries.forComponents(ModBlocks.KILN, tar, spirit)

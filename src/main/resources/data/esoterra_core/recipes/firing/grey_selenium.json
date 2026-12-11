@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:red_selenium"
+  },
+  "result": {
+    "item": "esoterra_core:grey_selenium"
+  },
+  "heat": "warm",
+  "time": 100
+}

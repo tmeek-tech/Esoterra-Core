@@ -4,6 +4,7 @@
     "esoterra_core:magnesium_ingot",
     "esoterra_core:magnesium_nugget",
     "esoterra_core:magnesium_block",
+    "esoterra_core:magnesium_ribbon",
     "esoterra_core:molten_magnesium_bucket"
   ]
 }

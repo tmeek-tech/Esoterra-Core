@@ -18,6 +18,10 @@
     {
       "fluid": "esoterra_core:sulfuric_acid",
       "amount": 750
+    },
+    {
+      "item": "esoterra_core:acid_sludge",
+      "chance": 0.25
     }
   ]
 }

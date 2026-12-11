@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "esoterra_core:cadmium_sponge"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_cadmium",
+    "amount": 30
+  }
+}

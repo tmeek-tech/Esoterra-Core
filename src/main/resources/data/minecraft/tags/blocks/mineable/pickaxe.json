@@ -369,6 +369,10 @@
     "esoterra_core:rough_calcium",
     "esoterra_core:rough_strontium",
     "esoterra_core:rough_barium",
+    "esoterra_core:rough_gallium",
+    "esoterra_core:rough_cadmium",
+    "esoterra_core:rough_indium",
+    "esoterra_core:rough_thallium",
     "esoterra_core:pvc_pipe",
     "esoterra_core:pvc_pipe_corner",
     "esoterra_core:andesite_encased_shaft",
@@ -719,6 +723,11 @@
     "esoterra_core:strontium_block",
     "esoterra_core:barium_block",
     "esoterra_core:magnesium_anode",
-    "esoterra_core:zinc_anode"
+    "esoterra_core:zinc_anode",
+    "esoterra_core:gallium_block",
+    "esoterra_core:cadmium_block",
+    "esoterra_core:indium_block",
+    "esoterra_core:thallium_block",
+    "esoterra_core:thermite_crucible"
   ]
 }

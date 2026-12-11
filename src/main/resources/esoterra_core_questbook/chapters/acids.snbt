@@ -100,7 +100,7 @@
 				}
 			]
 			title: "Nitric Acid"
-			x: 1.75d
+			x: -1.75d
 			y: 0.0d
 		}
 		{
@@ -130,6 +130,120 @@
 		}
 		{
 			dependencies: [
+				"1507D5C8C34759E1"
+				"2468E92E3AA7A9B7"
+				"19C6B7DF3104EC98"
+			]
+			description: [
+				"Stir zinc calcine into sulfuric acid under a mixer for zinc liquor, which leaves a leach residue now and then. Zinc dust, zinc ground in a millstone, brings cadmium down out of the liquor as a sponge to melt, and an Electrolyser splits what's left into zinc and the acid back, as most zinc is made today."
+			]
+			id: "3B89F19BA6E7B4C5"
+			rewards: [ ]
+			subtitle: "Cadmium first"
+			tasks: [
+				{
+					id: "3FB76C1829CFD3DE"
+					item: "esoterra_core:cadmium_ingot"
+					type: "item"
+				}
+			]
+			title: "Zinc Won Wet"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"3B89F19BA6E7B4C5"
+				"235B86F05A44489C"
+				"3120A738668C125F"
+			]
+			description: [
+				"Hydrochloric acid dissolves the leach residue into a liquor whose germanium chloride boils off first in a still or the Steel Column, at 86 °C. Water turns the chloride into germanium oxide, and charcoal in a heated basin takes its oxygen."
+			]
+			id: "6B2E7C3837060DB8"
+			rewards: [ ]
+			subtitle: "First out of the still"
+			tasks: [
+				{
+					id: "438ACFABD20EACFC"
+					item: "esoterra_core:germanium"
+					type: "item"
+				}
+			]
+			title: "Germanium"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"6B2E7C3837060DB8"
+				"028B0660FD4BDF35"
+			]
+			description: [
+				"What the germanium leaves behind is indium liquor. Stir an aluminium nugget into it and indium comes down as a sponge to melt. A bent bar of it squeals, as tin does."
+			]
+			id: "4B0C40BB20C3AD2A"
+			rewards: [ ]
+			subtitle: "Left in the flask"
+			tasks: [
+				{
+					id: "515C4F967B9231EA"
+					item: "esoterra_core:indium_ingot"
+					type: "item"
+				}
+			]
+			title: "Indium"
+			x: 7.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"1507D5C8C34759E1"
+				"764E14D4DF0D32B5"
+			]
+			description: [
+				"A vat making sulfuric acid settles out acid sludge now and then. Fired &6Hot&r, the sludge gives off selenium dioxide into the Furnace's tank: pipe it into a vat with sulfur dioxide and water and red selenium settles out. Warmed, it turns grey."
+				""
+				"Selenium dioxide that escapes up the chimney hangs as a sour yellow-green cloud that poisons and dizzies."
+			]
+			id: "78CF5300EB737FEA"
+			rewards: [ ]
+			subtitle: "Out of the acid sludge"
+			tasks: [
+				{
+					id: "3A574F5273BE496E"
+					item: "esoterra_core:red_selenium"
+					type: "item"
+				}
+			]
+			title: "Selenium"
+			x: 1.75d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"78CF5300EB737FEA"
+				"3B89F19BA6E7B4C5"
+			]
+			description: [
+				"The fired sludge still holds thallium. Stir it with zinc dust and sulfuric acid and thallium comes down as a sponge to melt, the zinc going into zinc liquor."
+			]
+			id: "5BB45096EAF97C40"
+			rewards: [ ]
+			subtitle: "What the fire leaves"
+			tasks: [
+				{
+					id: "7F4C311CEB52BB0D"
+					item: "esoterra_core:thallium_ingot"
+					type: "item"
+				}
+			]
+			title: "Thallium"
+			x: 3.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
 				"33985E4CA0475CF3"
 				"1507C0D6C030E902"
 			]
@@ -148,8 +262,8 @@
 				}
 			]
 			title: "Gunpowder"
-			x: 3.5d
-			y: 3.5d
+			x: -1.75d
+			y: 1.75d
 		}
 	]
 	subtitle: [

@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:ingots/gallium"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_gallium",
+    "amount": 90
+  }
+}

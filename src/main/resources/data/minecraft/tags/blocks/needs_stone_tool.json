@@ -138,6 +138,14 @@
     "esoterra_core:rough_magnesium",
     "esoterra_core:rough_calcium",
     "esoterra_core:rough_strontium",
-    "esoterra_core:rough_barium"
+    "esoterra_core:rough_barium",
+    "esoterra_core:gallium_block",
+    "esoterra_core:cadmium_block",
+    "esoterra_core:indium_block",
+    "esoterra_core:thallium_block",
+    "esoterra_core:rough_gallium",
+    "esoterra_core:rough_cadmium",
+    "esoterra_core:rough_indium",
+    "esoterra_core:rough_thallium"
   ]
 }

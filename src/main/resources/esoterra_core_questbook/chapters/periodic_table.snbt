@@ -77,25 +77,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Vanadium"
-				"§723 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/vanadium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 4.32d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Chromium"
 				"§724 · Transition metal"
 				"§8Out of reach, for now"
@@ -162,63 +143,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 9.72d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Gallium"
-				"§731 · Post-transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/gallium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 12.96d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Germanium"
-				"§732 · Metalloid"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/germanium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 14.04d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Selenium"
-				"§734 · Nonmetal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/selenium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 16.2d
 			y: 3.24d
 		}
 		{
@@ -390,63 +314,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 9.72d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Cadmium"
-				"§748 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/cadmium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 11.88d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Indium"
-				"§749 · Post-transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/indium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 12.96d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Tellurium"
-				"§752 · Metalloid"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/tellurium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 16.2d
 			y: 4.32d
 		}
 		{
@@ -865,25 +732,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 8.64d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Thallium"
-				"§781 · Post-transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/thallium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 12.96d
 			y: 5.4d
 		}
 		{
@@ -2200,6 +2048,38 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Iron ore carries a trace of it into the converter's slag, and thermite frees it from its oxide. It was named in 1830 for Vanadís, a Norse goddess of beauty, for the many colours of its salts."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/vanadium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "782395CFD5868C98"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "23 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/vanadium"
+					criterion: ""
+					icon: "esoterra_core:vanadium_button"
+					id: "234ACF8A00B1147B"
+					title: "Hold any pure vanadium"
+					type: "advancement"
+				}
+			]
+			title: "Vanadium"
+			x: 4.32d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"The first iron people worked fell from the sky: before anyone could smelt it, beads and blades were hammered out of meteorites."
 			]
 			icon: {
@@ -2296,6 +2176,70 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Drawn out of the Bayer liquor once its aluminium hydroxide has settled. The periodic table's gap under aluminium foretold it in 1871, four years before it was found. It melts at 30 °C, in your hand."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/gallium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "46E68316E56D95BC"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "31 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/gallium"
+					criterion: ""
+					icon: "esoterra_core:gallium_ingot"
+					id: "15DAE9C73E7D1376"
+					title: "Hold any pure gallium"
+					type: "advancement"
+				}
+			]
+			title: "Gallium"
+			x: 12.96d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Zinc's leach residue gives it up as a chloride that a still boils off first. It filled another gap the table foretold, in 1886, and the first transistor, in 1947, was a sliver of it."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/germanium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4BC62D1331494220"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "32 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/germanium"
+					criterion: ""
+					icon: "esoterra_core:germanium"
+					id: "442084DF01489804"
+					title: "Hold any pure germanium"
+					type: "advancement"
+				}
+			]
+			title: "Germanium"
+			x: 14.04d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Roasted out of arsenopyrite as fumes that settle as white arsenic, fired grey. Grey arsenic won't melt unless it's squeezed: heated, it turns straight to vapour."
 			]
 			icon: {
@@ -2323,6 +2267,38 @@
 			]
 			title: "Arsenic"
 			x: 15.12d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Found in 1817 in the red sludge at the bottom of a sulfuric acid works, and named for the Moon, as tellurium had been named for the Earth. Grey selenium conducts better in light than in the dark, which is how photocopiers' drums once worked."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/selenium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1BB105586AC148A3"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "34 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/selenium"
+					criterion: ""
+					icon: "esoterra_core:red_selenium"
+					id: "6170AF2832DFE3DE"
+					title: "Hold any pure selenium"
+					type: "advancement"
+				}
+			]
+			title: "Selenium"
+			x: 16.2d
 			y: 3.24d
 		}
 		{
@@ -2456,6 +2432,70 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Zinc dust brings it down out of zinc liquor. It was found in 1817 in zinc carbonate that turned yellow when heated, as pure zinc carbonate doesn't, and named for cadmia, the old word for zinc ore. Its yellow sulfide is the painters' cadmium yellow."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/cadmium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "648656467A80775C"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "48 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/cadmium"
+					criterion: ""
+					icon: "esoterra_core:cadmium_ingot"
+					id: "7E5308DBEE532349"
+					title: "Hold any pure cadmium"
+					type: "advancement"
+				}
+			]
+			title: "Cadmium"
+			x: 11.88d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Aluminium brings it down out of the zinc residue's liquor. It was found in 1863 by an indigo line in the light of zinc ore, which an assistant had to look for, as the chemist was colour-blind. Most indium now goes into the clear film on touchscreens."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/indium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4AAF665B352981F6"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "49 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/indium"
+					criterion: ""
+					icon: "esoterra_core:indium_ingot"
+					id: "2DAB0D4217785160"
+					title: "Hold any pure indium"
+					type: "advancement"
+				}
+			]
+			title: "Indium"
+			x: 12.96d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Melted out of cassiterite. Tin turned copper into bronze, the metal a whole age of history is named for."
 			]
 			icon: {
@@ -2515,6 +2555,38 @@
 			]
 			title: "Antimony"
 			x: 15.12d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Fused out of calaverite, a gold telluride. At Kalgoorlie in Australia miners took calaverite for fool's gold and filled potholes with it, until 1896, when it turned out to be gold ore and the town dug it back up. Tellurium is named for the Earth."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/tellurium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "41B8495DA59E66D4"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "52 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/tellurium"
+					criterion: ""
+					icon: "esoterra_core:tellurium"
+					id: "30F959DCE124A97B"
+					title: "Hold any pure tellurium"
+					type: "advancement"
+				}
+			]
+			title: "Tellurium"
+			x: 16.2d
 			y: 4.32d
 		}
 		{
@@ -2707,6 +2779,38 @@
 			]
 			title: "Mercury"
 			x: 11.88d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Left in the roasted acid sludge, and brought down by zinc. It was found in 1861 by a bright green line in its light, and named for thallos, Greek for a green shoot. Its salts are tasteless, and were sold as rat poison."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/thallium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "52FF5478D183878B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "81 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/thallium"
+					criterion: ""
+					icon: "esoterra_core:thallium_ingot"
+					id: "29123650B58B75DD"
+					title: "Hold any pure thallium"
+					type: "advancement"
+				}
+			]
+			title: "Thallium"
+			x: 12.96d
 			y: 5.4d
 		}
 		{

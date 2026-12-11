@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:vanadium_slag"
+    },
+    {
+      "item": "esoterra_core:soda_ash"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:roasted_vanadium_slag"
+    }
+  ],
+  "heatRequirement": "heated"
+}

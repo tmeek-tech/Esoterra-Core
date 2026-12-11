@@ -1,0 +1,27 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:selenium_dioxide",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:sulfur_dioxide",
+      "amount": 100
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:red_selenium"
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    }
+  ]
+}

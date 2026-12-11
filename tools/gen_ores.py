@@ -1161,7 +1161,8 @@ def ore_loot(name, drop, low, high, gangue=()):
 # gold veins so often do, and cassiterite native bismuth, as Bolivia's tin lodes do. Since 0.122.0 (the light metals)
 # galena and sphalerite hold barite and, more rarely, celestine, as the Pennines' veins hold barite and the lead mines
 # at Strontian held the strontium mineral strontium is named for; and the rock salt sylvite, the potash salt the last
-# of a drying sea leaves on top of its halite
+# of a drying sea leaves on top of its halite. Since 0.124.0 (the refinery leftovers) gold quartz holds calaverite, the
+# gold telluride of Kalgoorlie and Cripple Creek, half as often as its arsenopyrite
 GANGUE_CHANCES = [0.06, 0.08, 0.1, 0.12]
 GANGUE = {'galena': [('esoterra_core:fluorite', GANGUE_CHANCES), ('esoterra_core:barite', GANGUE_CHANCES),
                      ('esoterra_core:celestine', [0.03, 0.04, 0.05, 0.06])],
@@ -1169,7 +1170,8 @@ GANGUE = {'galena': [('esoterra_core:fluorite', GANGUE_CHANCES), ('esoterra_core
                          ('esoterra_core:celestine', [0.03, 0.04, 0.05, 0.06])],
           'rock_salt': [('esoterra_core:borax', [0.08, 0.1, 0.12, 0.15]),
                         ('esoterra_core:sylvite', [0.08, 0.1, 0.12, 0.15])],
-          'gold_quartz': [('esoterra_core:arsenopyrite', GANGUE_CHANCES), ('esoterra_core:stibnite', GANGUE_CHANCES)],
+          'gold_quartz': [('esoterra_core:arsenopyrite', GANGUE_CHANCES), ('esoterra_core:stibnite', GANGUE_CHANCES),
+                          ('esoterra_core:calaverite', [0.03, 0.04, 0.05, 0.06])],
           'cassiterite': [('esoterra_core:native_bismuth', GANGUE_CHANCES)]}
 
 
@@ -1301,7 +1303,9 @@ def recipes():
                     {'item': 'create:experience_nugget', 'count': 2, 'chance': 0.75},
                     # (0.121.0) the vein's arsenopyrite and stibnite, now and then
                     {'item': 'esoterra_core:arsenopyrite', 'chance': 0.1},
-                    {'item': 'esoterra_core:stibnite', 'chance': 0.1}]})
+                    {'item': 'esoterra_core:stibnite', 'chance': 0.1},
+                    # (0.124.0) and its calaverite, half as often
+                    {'item': 'esoterra_core:calaverite', 'chance': 0.05}]})
     # tin: cassiterite melted Hot, as it fired from 0.45.0 to 0.92.0, though tin itself melts Warm
     G.melting('cassiterite', G.item('esoterra_core:cassiterite'), 'tin', 90, heat='hot')
     # lead: galena roasted to litharge, giving off sulfur dioxide, and the litharge melted Hot into lead

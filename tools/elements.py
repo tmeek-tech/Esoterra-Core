@@ -116,8 +116,10 @@ WHAT = {
     'oxygen': (mr('oxygen_ampoule'), mr('oxygen', 'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen')),
     'neon': (mr('neon_ampoule'), mr('neon')),
     'sodium': ([], mr('molten_sodium')),
-    'magnesium': (mr('magnesium_ingot', 'magnesium_nugget', 'magnesium_block'), mr('molten_magnesium')),
-    'aluminium': (mr('aluminium_ingot', 'aluminium_nugget', 'aluminium_sheet', 'aluminium_block'),
+    # (0.124.0) magnesium drawn thin into ribbon, and aluminium ground into powder, are still the metal
+    'magnesium': (mr('magnesium_ingot', 'magnesium_nugget', 'magnesium_block', 'magnesium_ribbon'),
+                  mr('molten_magnesium')),
+    'aluminium': (mr('aluminium_ingot', 'aluminium_nugget', 'aluminium_sheet', 'aluminium_block', 'aluminium_powder'),
                   mr('molten_aluminium')),
     # (0.116.0) a boule and its wafers are silicon with a few parts per million of boron or phosphorus in it, and so
     # (0.119.0) are the P and N dies sawn from them; an etched wafer or die is not, under its oxide and layers
@@ -133,25 +135,36 @@ WHAT = {
     # a heat-tinted block is titanium under a film of its oxide a few hundred atoms thick
     'titanium': (mr('titanium_ingot', 'titanium_nugget', 'titanium_sheet', 'titanium_block', 'titanium_sponge',
                     'gold_tinted_titanium_block', 'purple_tinted_titanium_block', 'blue_tinted_titanium_block'), []),
+    # (0.124.0) the refinery leftovers, the goal's fourth stage (gen_refinery): vanadium as the button thermite leaves
+    'vanadium': (mr('vanadium_button'), []),
     'iron': (mc('iron_ingot', 'iron_nugget', 'iron_block') + cr('iron_sheet') + pg('iron_wire'), mr('molten_iron')),
     # a block of copper under any patina, waxed or not
     'copper': (mc('copper_ingot', 'copper_block', 'exposed_copper', 'weathered_copper', 'oxidized_copper',
                   'waxed_copper_block', 'waxed_exposed_copper', 'waxed_weathered_copper', 'waxed_oxidized_copper')
                + cr('copper_nugget', 'copper_sheet') + pg('wire') + mr('copper_mesh', 'native_copper'),
                mr('molten_copper')),
-    'zinc': (cr('zinc_ingot', 'zinc_nugget', 'zinc_block') + pg('zinc_sheet'), mr('molten_zinc')),
+    'zinc': (cr('zinc_ingot', 'zinc_nugget', 'zinc_block') + pg('zinc_sheet') + mr('zinc_dust'), mr('molten_zinc')),
+    # (0.124.0) gallium, a metal that melts in the hand, and germanium as the lumps charcoal frees from its oxide (the
+    # sponges metals are cemented out of liquors as are not on their own until melted)
+    'gallium': (mr('gallium_ingot', 'gallium_nugget', 'gallium_block'), mr('molten_gallium')),
+    'germanium': (mr('germanium'), []),
     # (0.121.0) the old metals, the goal's first stage (gen_old_metals): grey arsenic, fired out of white arsenic (the
     # white is its oxide and doesn't count)
     'arsenic': (mr('arsenic'), []),
+    # (0.124.0) selenium red as sulfur dioxide brings it down, and grey once warmed: two forms of one element
+    'selenium': (mr('red_selenium', 'grey_selenium'), []),
     # (0.123.0) the salts and the air, the goal's third stage (gen_halogens): bromine a liquid, krypton a gas (crude
     # krypton is krypton and xenon, so neither on its own)
     'bromine': ([], mr('bromine')),
     'krypton': (mr('krypton_ampoule'), mr('krypton')),
     'strontium': (mr('strontium_ingot', 'strontium_nugget', 'strontium_block'), mr('molten_strontium')),
     'silver': (mr('silver_ingot', 'silver_nugget', 'silver_block'), mr('molten_silver')),
+    'cadmium': (mr('cadmium_ingot', 'cadmium_nugget', 'cadmium_block'), mr('molten_cadmium')),
+    'indium': (mr('indium_ingot', 'indium_nugget', 'indium_block'), mr('molten_indium')),
     # tin and lead (0.45.0)
     'tin': (mr('tin_ingot', 'tin_nugget', 'tin_block'), mr('molten_tin')),
     'antimony': (mr('antimony_ingot', 'antimony_nugget', 'antimony_block'), mr('molten_antimony')),
+    'tellurium': (mr('tellurium'), []),
     # iodine as the crystals its vapour sets into, and xenon, krypton's heavier neighbour
     'iodine': (mr('iodine'), []),
     'xenon': (mr('xenon_ampoule'), mr('xenon')),
@@ -161,6 +174,7 @@ WHAT = {
              mr('molten_gold')),
     # mercury is a liquid, and its vapour is mercury too
     'mercury': ([], mr('mercury', 'mercury_vapour')),
+    'thallium': (mr('thallium_ingot', 'thallium_nugget', 'thallium_block'), mr('molten_thallium')),
     'lead': (mr('lead_ingot', 'lead_nugget', 'lead_sheet', 'lead_block'), mr('molten_lead')),
     # native bismuth is bismuth as the ground made it, and the crystal is bismuth under a film of its oxide, as a
     # heat-tinted titanium block is titanium

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:thallium_ingot",
+    "esoterra_core:thallium_nugget",
+    "esoterra_core:thallium_block",
+    "esoterra_core:molten_thallium_bucket"
+  ]
+}

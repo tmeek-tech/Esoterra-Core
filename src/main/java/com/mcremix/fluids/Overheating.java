@@ -32,6 +32,10 @@ import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
  * steel, iron and PVC) holding liquid air or liquid nitrogen ({@link FluidHeat#cryogenic}) frosts white with a creak of
  * cracking ice for about three seconds, then gives way: steel and iron burst as they do when too hot, and drop as items,
  * and PVC, brittle in that cold, shatters into nothing.
+ * <p>
+ * Liquid gallium (0.124.0; card 38's pick) in an aluminium part ({@link FluidHeat#crumbles}) gets in between the
+ * aluminium's grains: the part sheds grey crumbs and creaks for about five seconds, as long as aluminium takes to melt,
+ * then falls to pieces, nothing of it left, and what it held spills out of the gap.
  */
 public class Overheating {
 	/** How often, in ticks, a part checks what is in it, as kinetic limits are checked. */
@@ -41,8 +45,11 @@ public class Overheating {
 
 	private static final DustParticleOptions GLOW = new DustParticleOptions(new Vector3f(1f, .42f, .12f), 1.2f);
 	private static final DustParticleOptions FROST = new DustParticleOptions(new Vector3f(.92f, .96f, 1f), 1.1f);
+	private static final DustParticleOptions GALLIUM = new DustParticleOptions(new Vector3f(.76f, .79f, .82f), .8f);
 	/** Set while a part gives way to the cold rather than the heat, so PVC shatters rather than sags. */
 	private static boolean cracking;
+	/** Set while an aluminium part gives way to gallium rather than the heat, so it falls to pieces rather than melts. */
+	private static boolean crumbling;
 
 	/** Whether to check the part at {@code pos} this tick: on the server, every few ticks, spread over positions. */
 	public static boolean due(Level level, BlockPos pos) {
@@ -90,6 +97,44 @@ public class Overheating {
 			return ticks;
 		giveWay.run();
 		return 0;
+	}
+
+	/**
+	 * As {@link #check(ServerLevel, BlockPos, BlockState, int, int, boolean, boolean, int, Runnable)}, and
+	 * {@code crumbles} when it holds something that crumbles it (0.124.0): with nothing too hot or too cold in it as well,
+	 * it sheds crumbs rather than glowing, and falls to pieces.
+	 */
+	public static int check(ServerLevel level, BlockPos pos, BlockState state, int width, int height, boolean tooHot,
+		boolean tooCold, boolean crumbles, int ticks, Runnable giveWay) {
+		if (!crumbles || tooHot || tooCold)
+			return check(level, pos, state, width, height, tooHot, tooCold, ticks, giveWay);
+		ticks += CHECK_INTERVAL;
+		int limit = AluminiumMelting.MELTS_AFTER + (int) Math.floorMod(pos.asLong() * 31, 20L);
+		crumble(level, pos, width, height, state, ticks / (float) limit);
+		if (ticks < limit)
+			return ticks;
+		crumbling = true;
+		try {
+			giveWay.run();
+		} finally {
+			crumbling = false;
+		}
+		return 0;
+	}
+
+	/** Grey crumbs falling off it, beads of gallium sweating through, and a dry creak that comes faster as it goes. */
+	private static void crumble(ServerLevel level, BlockPos pos, int width, int height, BlockState state,
+		float urgency) {
+		double x = pos.getX() + width / 2d, y = pos.getY() + height / 2d, z = pos.getZ() + width / 2d;
+		double spreadXZ = width * .3, spreadY = height * .3;
+		int count = (int) ((2 + urgency * 5) * Math.min(4, Math.sqrt(width * width * height)));
+		level.sendParticles(new BlockParticleOption(ParticleTypes.FALLING_DUST, state), x, y, z, count, spreadXZ,
+			spreadY, spreadXZ, 0);
+		if (urgency > .5f)
+			level.sendParticles(GALLIUM, x, y, z, 1 + count / 3, spreadXZ, spreadY, spreadXZ, 0);
+		if (level.random.nextFloat() < .3f + urgency * .6f)
+			level.playSound(null, pos, SoundEvents.TUFF_HIT, SoundSource.BLOCKS, .3f + urgency * .5f,
+				1.2f + urgency * .4f);
 	}
 
 	/** Frosting white, and a creak of cracking ice that comes faster as it goes, over a part {@code width} wide. */
@@ -142,6 +187,13 @@ public class Overheating {
 	public static void giveWay(ServerLevel level, BlockPos pos, BlockState state) {
 		double x = pos.getX() + .5, y = pos.getY() + .5, z = pos.getZ() + .5;
 		Failure failure = FluidPartMaterial.failureOf(state);
+		if (crumbling && failure == Failure.MELTS) {
+			// aluminium gallium has got in between the grains of: it falls to pieces
+			level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), x, y, z, 24, .3, .3, .3, .05);
+			level.playSound(null, pos, SoundEvents.TUFF_BREAK, SoundSource.BLOCKS, .9f, 1.1f);
+			level.destroyBlock(pos, false);
+			return;
+		}
 		if (cracking && failure == Failure.SAGS) {
 			// plastic gone brittle in the cold: it shatters
 			level.sendParticles(FROST, x, y, z, 6, .25, .25, .25, 0);
@@ -208,7 +260,7 @@ public class Overheating {
 			BlockState state = level.getBlockState(pos);
 			if (!FluidTankBlock.isTank(state))
 				continue;
-			if (FluidPartMaterial.failureOf(state) == Failure.MELTS) {
+			if (FluidPartMaterial.failureOf(state) == Failure.MELTS && !crumbling) {
 				level.removeBlock(pos, false);
 				metal = AluminiumMelting.metalIn(state);
 				melted.add(pos);

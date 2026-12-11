@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    "B B",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "esoterra_core:fire_brick"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:thermite_crucible"
+  }
+}

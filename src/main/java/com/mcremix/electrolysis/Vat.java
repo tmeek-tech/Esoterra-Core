@@ -571,6 +571,19 @@ public class Vat {
 		return false;
 	}
 
+	/** Whether anything it made crumbles the tanks it is made of: liquid gallium in an aluminium vat (0.124.0). */
+	public boolean crumbles(BlockState tankState) {
+		if (!formed)
+			return false;
+		for (FluidTank product : products)
+			if (FluidHeat.crumbles(tankState, product.getFluid()))
+				return true;
+		for (FluidTank layer : layers)
+			if (FluidHeat.crumbles(tankState, layer.getFluid()))
+				return true;
+		return false;
+	}
+
 	/**
 	 * Whether anything it holds past the tank's own fluid, or made, is so cold it cracks the tanks it is made of (0.46.1:
 	 * only the tank's own fluid was looked at, so liquid nitrogen in a layer over water never cracked a steel vat).
@@ -769,14 +782,27 @@ public class Vat {
 	}
 
 	private boolean canRun(BasinRecipe recipe) {
-		return take(recipe, false) && fits(recipe.getRollableResultsAsItemStacks(), recipe.getFluidResults());
+		return take(recipe, false) && fits(certain(recipe), recipe.getFluidResults());
 	}
 
-	/** One batch: false, and nothing changed, if it lacks what the batch takes or room for what it makes. */
+	/**
+	 * What a batch of {@code recipe} always makes. What it makes only now and then never holds a batch up, and is lost
+	 * when there is no room for it: a sulfuric acid vat's sludge (0.124.0) would otherwise stop the acid once its
+	 * output slots were full.
+	 */
+	private static List<ItemStack> certain(BasinRecipe recipe) {
+		return recipe.getRollableResults().stream().filter(output -> output.getChance() >= 1)
+			.map(output -> output.getStack().copy()).toList();
+	}
+
+	/**
+	 * One batch: false, and nothing changed, if it lacks what the batch takes or room for what it always makes. What it
+	 * makes now and then goes in if there is room for it.
+	 */
 	private boolean run(BasinRecipe recipe) {
-		List<ItemStack> items = recipe.rollResults();
-		if (!take(recipe, false) || !fits(items, recipe.getFluidResults()))
+		if (!take(recipe, false) || !fits(certain(recipe), recipe.getFluidResults()))
 			return false;
+		List<ItemStack> items = recipe.rollResults();
 		take(recipe, true);
 		for (ItemStack item : items)
 			ItemHandlerHelper.insertItemStacked(outputs, item.copy(), false);

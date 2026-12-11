@@ -1,0 +1,25 @@
+{
+  "textures": {
+    "fill": "esoterra_core:block/thermite_charge",
+    "particle": "esoterra_core:block/thermite_charge"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        9.0,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fill"
+        }
+      }
+    }
+  ]
+}

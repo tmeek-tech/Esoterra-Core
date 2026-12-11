@@ -1,0 +1,19 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 60,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:ammonia",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:hydrogen_chloride",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:ammonium_chloride"
+    }
+  ]
+}

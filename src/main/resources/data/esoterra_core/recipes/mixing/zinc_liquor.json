@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:zinc_calcine"
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:zinc_liquor",
+      "amount": 250
+    },
+    {
+      "item": "esoterra_core:zinc_leach_residue",
+      "chance": 0.25
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "textures": {
+    "fill": "esoterra_core:block/thermite_glowing",
+    "particle": "esoterra_core:block/thermite_glowing"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        6.0,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fill"
+        }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    }
+  ]
+}

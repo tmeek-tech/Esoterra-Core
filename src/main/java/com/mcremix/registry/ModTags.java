@@ -102,6 +102,8 @@ public class ModTags {
 		public static final TagKey<Fluid> ETCHES_GLASS = tag("etches_glass");
 		/** Sets aluminium alight (0.123.0): bromine. See {@link com.mcremix.fluids.FluidHeat#attacks}. */
 		public static final TagKey<Fluid> BURNS_ALUMINIUM = tag("burns_aluminium");
+		/** Crumbles aluminium (0.124.0): liquid gallium. See {@link com.mcremix.fluids.FluidHeat#crumbles}. */
+		public static final TagKey<Fluid> CRUMBLES_ALUMINIUM = tag("crumbles_aluminium");
 
 		private static TagKey<Fluid> tag(String path) {
 			return TagKey.create(Registries.FLUID, McRemix.asResource(path));
