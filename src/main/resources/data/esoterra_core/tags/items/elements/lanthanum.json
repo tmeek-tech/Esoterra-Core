@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:lanthanum_ingot",
+    "esoterra_core:lanthanum_nugget",
+    "esoterra_core:lanthanum_block",
+    "esoterra_core:molten_lanthanum_bucket"
+  ]
+}

@@ -1014,6 +1014,7 @@ def gen_textures():
     import art_platinum  # noqa: F401  (the platinum metals' blocks, wires and foil, the thermocouple and the membrane, 0.126.0)
     import art_hard_metals  # noqa: F401  (the hard metals' buttons, pellets, bars and cylinders, the heaters and the clamp, 0.127.0)
     import art_pegmatites  # noqa: F401  (polished pegmatite, the block of lithium, the metal ampoules and the cell's parts, 0.128.0)
+    import art_rare_earths  # noqa: F401  (the separation cell, the rare earth metals' blocks, buttons, crystals and tantalum's bars, 0.129.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -3810,7 +3811,10 @@ MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zin
           # nickel with a quarter of chromium, both melting Blazing
           ('nickel', 'blazing'), ('nichrome', 'blazing'),
           # the pegmatites (0.128.0, gen_pegmatites): lithium, split out of its molten chloride, melting at 180 C
-          ('lithium', 'warm')]
+          ('lithium', 'warm'),
+          # the rare earths (0.129.0, gen_rare_earths): the four cast out of the Electrolyser's melt of their oxides,
+          # melting between 795 and 1,024 C
+          ('lanthanum', 'hot'), ('cerium', 'hot'), ('praseodymium', 'hot'), ('neodymium', 'hot')]
 # Create's blocks that hold or carry fluid: copper, so rated Hot
 CREATE_FLUID_BLOCKS = ['create:fluid_pipe', 'create:encased_fluid_pipe', 'create:glass_fluid_pipe',
                        'create:mechanical_pump', 'create:smart_fluid_pipe', 'create:fluid_valve', 'create:fluid_tank',
@@ -4658,6 +4662,15 @@ CHEMICALS = (
     'lithium_liquor', 'lepidolite_liquor', 'pollucite_liquor', 'alum_liquor', 'rubidium_hydroxide', 'caesium_hydroxide',
     'molten_lithium_chloride', 'rubidium_vapour', 'caesium_vapour', 'molten_rubidium', 'molten_caesium',
     'phosphorus_pentafluoride', 'ethylene_oxide', 'ethylene_carbonate', 'lithium_electrolyte',
+    # the rare earths (0.129.0, gen_rare_earths): the liquors monazite, xenotime, zircon's tetrachloride, columbite and
+    # red mud give, the element liquors the separation bank parts them into, its solvent with what it is made of, and
+    # the Kroll process's two tetrachlorides
+    'monazite_liquor', 'light_rare_earth_liquor', 'heavy_rare_earth_liquor', 'zirconium_liquor', 'columbite_liquor',
+    'red_mud_liquor', 'lanthanum_liquor', 'praseodymium_liquor', 'neodymium_liquor', 'samarium_liquor',
+    'gadolinium_liquor', 'terbium_liquor', 'dysprosium_liquor', 'holmium_liquor', 'erbium_liquor', 'thulium_liquor',
+    'ytterbium_liquor', 'lutetium_liquor', 'yttrium_liquor', 'scandium_liquor', 'hafnium_liquor', 'niobium_liquor',
+    'tantalum_liquor', 'naphthenic_soap', 'naphthenic_acid', 'extractant', 'zirconium_tetrachloride',
+    'hafnium_tetrachloride',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -4668,7 +4681,7 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes', 'potassium_vapour', 'krypton', 'xenon',
          'selenium_dioxide', 'osmium_tetroxide', 'ruthenium_tetroxide', 'methane', 'carbon_monoxide',
          'nickel_carbonyl', 'fluorine', 'molybdenite_fumes', 'rubidium_vapour', 'caesium_vapour',
-         'phosphorus_pentafluoride', 'ethylene_oxide'}
+         'phosphorus_pentafluoride', 'ethylene_oxide', 'zirconium_tetrachloride', 'hafnium_tetrachloride'}
 # the chemicals that are metals, drawn as the molten metals are (gen_molten's LOOKS), by their look
 METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury', 'molten_potassium': 'potassium',
                    'molten_rubidium': 'rubidium', 'molten_caesium': 'caesium'}
@@ -5149,6 +5162,12 @@ METAL_FORMS = {
     'nichrome': {'nugget': False, 'sheet': False, 'raw': False, 'block': False},
     # the pegmatites (0.128.0, gen_pegmatites): lithium is split out of its molten chloride, never mined
     'lithium': {'nugget': True, 'sheet': False, 'raw': False},
+    # the rare earths (0.129.0, gen_rare_earths): the four cast out of the Electrolyser's melt of their oxides, never
+    # mined
+    'lanthanum': {'nugget': True, 'sheet': False, 'raw': False},
+    'cerium': {'nugget': True, 'sheet': False, 'raw': False},
+    'praseodymium': {'nugget': True, 'sheet': False, 'raw': False},
+    'neodymium': {'nugget': True, 'sheet': False, 'raw': False},
 }
 # patterns pressed into sand for a mold: anything ingot-shaped, brick included, or block-shaped
 INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:copper_ingot', 'create:zinc_ingot',
@@ -9431,6 +9450,130 @@ def gen_formulas():
     f.sign('+', 4.4, 0)
     ethylene_carbonate(f, 5.9, 0.1)
 
+    # the rare earths (0.129.0, gen_rare_earths): the heavy sand's minerals, written as their commonest ends (monazite
+    # as cerium's phosphate, xenotime as yttrium's, columbite as iron's niobate); what monazite and xenotime are
+    # cracked and parted into: thorium's and cerium's hydroxides, europium's sulfate and the oxides boiled out of the
+    # element liquors, praseodymium's the mixed-charge Pr6O11 it fires to; the element liquors the bank strips into
+    # hydrochloric acid, so the chlorides in water, and zirconium's and hafnium's the zirconyl ion's; the fluorides
+    # calcium takes to the metal; niobium and tantalum held in hydrofluoric acid as their fluoride acids, and tantalum
+    # brought down as the potassium salt; the Kroll process's two tetrachlorides. Naphthenic acids are many rings
+    # with an acid on, drawn as the simplest, cyclohexanecarboxylic acid; its soap the sodium salt in water, and the
+    # extractant the acid in kerosene, drawn as dodecane
+    def cyclohexane_ring(f, cx, cy, substituted=()):
+        """A cyclohexane ring round (cx, cy), skeletal, its corners from the top clockwise; those in `substituted`
+        bear something else in place of a hydrogen. Gives the corners."""
+        ring = [f.atom('C', cx + math.cos(math.radians(a)), cy - math.sin(math.radians(a)),
+                       h=1 if i in substituted else 2, hide=True) for i, a in enumerate((90, 30, -30, -90, -150, 150))]
+        for i in range(6):
+            f.bond(ring[i], ring[(i + 1) % 6])
+        return ring
+
+    def naphthenic(f, cx, cy, salt=False):
+        """Cyclohexanecarboxylic acid, its ring round (cx, cy) and the acid on top; as the sodium salt's anion if
+        `salt`. Gives the oxygen that would carry the charge."""
+        c = f.branch(cyclohexane_ring(f, cx, cy, substituted=(0,))[0], 'C', 90)
+        f.branch(c, 'O', 150, order=2)
+        return f.branch(c, 'O', 30, charge='-') if salt else f.branch(c, 'OH', 30)
+
+    for name, metal, anion, charge in (('zircon', 'Zr', 'SiO4', '4'), ('monazite', 'Ce', 'PO4', '3'),
+                                       ('xenotime', 'Y', 'PO4', '3')):
+        f = formula(name, metal + anion, mr(name))
+        f.atom(metal, 0, 0, charge=charge + '+')
+        f.atom(anion, 2.0, 0, charge=charge + '-')
+    f = formula('columbite', 'FeNb2O6', mr('columbite'))
+    f.atom('Fe', 0, 0, charge='2+')
+    f.atom('Nb', 1.8, 0, charge='5+', count='2')
+    f.atom('O', 3.9, 0, charge='2-', count='6')
+    for name, symbol in (('thorium_hydroxide', 'Th'), ('ceric_hydroxide', 'Ce')):
+        f = formula(name, symbol + '(OH)4', mr(name))
+        m = f.atom(symbol, 0, 0, charge='4+')
+        for angle in (0, 90, 180, 270):
+            f.atom('OH', *f.off(m, angle, 1.8), charge='-')
+    for name, symbol in (('ceria', 'Ce'), ('hafnia', 'Hf')):
+        f = formula(name, symbol + 'O2', mr(name))
+        m = f.atom(symbol, 0, 0, charge='4+')
+        for x in (-1.7, 1.8):
+            f.bond(m, f.atom('O', x, 0, charge='2-'), 0)
+    f = formula('europium_sulfate', 'EuSO4', mr('europium_sulfate'))
+    f.atom('Eu', 0, 0, charge='2+')
+    f.atom('SO4', 2.0, 0, charge='2-')
+    for metal, symbol in (('lanthanum', 'La'), ('neodymium', 'Nd'), ('samarium', 'Sm'), ('europium', 'Eu'),
+                          ('thulium', 'Tm'), ('ytterbium', 'Yb')):
+        f = formula(f'{metal}_oxide', symbol + '2O3', mr(f'{metal}_oxide'))
+        ms = [f.atom(symbol, 0.85 + 1.7 * i, 0, charge='3+') for i in range(2)]
+        o = [f.atom('O', 1.7 * i, 1.4, charge='2-') for i in range(3)]
+        for i, m in enumerate(ms):
+            f.bond(m, o[i], 0)
+            f.bond(m, o[i + 1], 0)
+    f = formula('praseodymium_oxide', 'Pr6O11', mr('praseodymium_oxide'))
+    f.atom('Pr', 0, 0, charge='3+', count='2')
+    f.atom('Pr', 2.1, 0, charge='4+', count='4')
+    f.atom('O', 4.3, 0, charge='2-', count='11')
+    f = formula('niobium_pentoxide', 'Nb2O5', mr('niobium_oxide'))
+    f.atom('Nb', 0, 0, charge='5+', count='2')
+    f.atom('O', 2.6, 0, charge='2-', count='5')
+    for metal, symbol in (('lanthanum', 'La'), ('praseodymium', 'Pr'), ('neodymium', 'Nd'), ('samarium', 'Sm'),
+                          ('gadolinium', 'Gd'), ('terbium', 'Tb'), ('dysprosium', 'Dy'), ('holmium', 'Ho'),
+                          ('erbium', 'Er'), ('thulium', 'Tm'), ('ytterbium', 'Yb'), ('lutetium', 'Lu'),
+                          ('yttrium', 'Y'), ('scandium', 'Sc')):
+        f = formula(f'{metal}_chloride', symbol + 'Cl3 in H2O', fluids=mr(f'{metal}_liquor'))
+        m = f.atom(symbol, 0, 0, charge='3+')
+        for angle in (90, 210, 330):
+            f.atom('Cl', *f.off(m, angle, 1.7), charge='-')
+        f.sign('+', 2.6, 0)
+        water_molecule(f, 4.1, -0.3)
+    for metal, symbol in (('zirconium', 'Zr'), ('hafnium', 'Hf')):
+        f = formula(f'{metal}yl_chloride', symbol + 'OCl2 in H2O', fluids=mr(f'{metal}_liquor'))
+        m = f.atom(symbol, 0, 0, charge='2+')
+        f.branch(m, 'O', 90, order=2)
+        for angle in (210, 330):
+            f.atom('Cl', *f.off(m, angle, 1.7), charge='-')
+        f.sign('+', 2.6, 0)
+        water_molecule(f, 4.1, -0.3)
+        f = formula(f'{metal}_tetrachloride', symbol + 'Cl4', fluids=mr(f'{metal}_tetrachloride'))
+        m = f.atom(symbol, 0, 0)
+        for angle in (0, 90, 180, 270):
+            f.branch(m, 'Cl', angle, 1.3)
+    for metal, symbol in (('gadolinium', 'Gd'), ('terbium', 'Tb'), ('dysprosium', 'Dy'), ('holmium', 'Ho'),
+                          ('erbium', 'Er'), ('lutetium', 'Lu'), ('yttrium', 'Y'), ('scandium', 'Sc')):
+        f = formula(f'{metal}_fluoride', symbol + 'F3', mr(f'{metal}_fluoride'))
+        m = f.atom(symbol, 0, 0, charge='3+')
+        for angle in (90, 210, 330):
+            f.atom('F', *f.off(m, angle, 1.7), charge='-')
+    f = formula('thorium_fluoride', 'ThF4', mr('thorium_fluoride'))
+    m = f.atom('Th', 0, 0, charge='4+')
+    for angle in (0, 90, 180, 270):
+        f.atom('F', *f.off(m, angle, 1.7), charge='-')
+    f = formula('fluoroniobic_acid', 'H2NbOF5 in H2O', fluids=mr('niobium_liquor'))
+    f.atom('H', 0, 0, charge='+', count='2')
+    nb = f.atom('Nb', 3.0, 0, charge='2-')
+    f.branch(nb, 'O', 90, order=2)
+    for angle in (150, 210, 270, 330, 30):
+        f.branch(nb, 'F', angle)
+    f.sign('+', 4.9, 0)
+    water_molecule(f, 6.4, -0.3)
+    for name, cation, fluids, items in (('fluorotantalic_acid', 'H', mr('tantalum_liquor'), ()),
+                                        ('potassium_heptafluorotantalate', 'K', (), mr('potassium_tantalum_fluoride'))):
+        f = formula(name, cation + '2TaF7' + (' in H2O' if fluids else ''), items, fluids)
+        f.atom(cation, 0, 0, charge='+', count='2')
+        ta = f.atom('Ta', 3.2, 0, charge='2-')
+        for i in range(7):
+            f.branch(ta, 'F', 90 + i * 360 / 7, 1.2)
+        if fluids:
+            f.sign('+', 5.3, 0)
+            water_molecule(f, 6.8, -0.3)
+    f = formula('cyclohexanecarboxylic_acid', 'C6H11COOH', fluids=mr('naphthenic_acid'))
+    naphthenic(f, 0, 0)
+    f = formula('sodium_cyclohexanecarboxylate', 'C6H11COONa in H2O', fluids=mr('naphthenic_soap'))
+    naphthenic(f, 0, 0, salt=True)
+    f.atom('Na', 2.3, -2.5, charge='+')
+    f.sign('+', 2.4, 0)
+    water_molecule(f, 3.9, -0.3)
+    f = formula('extractant', 'C6H11COOH in C12H26', fluids=mr('extractant'))
+    naphthenic(f, 0, 0)
+    f.sign('+', 2.0, 0)
+    alkane_chain(f, 12, 3.0, 0.25)
+
     # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
     # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
 
@@ -10675,6 +10818,8 @@ if __name__ == '__main__':
     # fluorine and nickel sheet it takes, and before gen_elements, whose tags take its items
     import gen_pegmatites
     gen_pegmatites.run(sys.modules[__name__])
+    import gen_rare_earths
+    gen_rare_earths.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

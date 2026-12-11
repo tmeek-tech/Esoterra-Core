@@ -1,0 +1,16 @@
+{
+  "type": "esoterra_core:boiling",
+  "heatRequirement": "heated",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:hafnium_liquor",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:hafnia"
+    }
+  ]
+}

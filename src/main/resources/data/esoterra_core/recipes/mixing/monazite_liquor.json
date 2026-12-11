@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:cracked_monazite"
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:monazite_liquor",
+      "amount": 250
+    },
+    {
+      "item": "esoterra_core:thorium_hydroxide",
+      "chance": 0.25
+    }
+  ]
+}

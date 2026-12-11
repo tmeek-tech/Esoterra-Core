@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:naphthenic_soap",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:naphthenic_acid",
+      "amount": 50
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "esoterra_core:thermite",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:erbium_charge"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:erbium_button"
+    },
+    {
+      "item": "esoterra_core:fluorite"
+    }
+  ]
+}

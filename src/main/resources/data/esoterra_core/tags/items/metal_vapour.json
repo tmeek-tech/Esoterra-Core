@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:samarium_crystal",
+    "esoterra_core:europium_crystal",
+    "esoterra_core:thulium_crystal",
+    "esoterra_core:ytterbium_crystal"
+  ]
+}

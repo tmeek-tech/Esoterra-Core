@@ -16,6 +16,12 @@
     "esoterra_core:palladium_ingot",
     "esoterra_core:nickel_ingot",
     "esoterra_core:nichrome_ingot",
-    "esoterra_core:lithium_ingot"
+    "esoterra_core:lithium_ingot",
+    "esoterra_core:lanthanum_ingot",
+    "esoterra_core:cerium_ingot",
+    "esoterra_core:praseodymium_ingot",
+    "esoterra_core:neodymium_ingot",
+    "esoterra_core:zirconium_ingot",
+    "esoterra_core:hafnium_ingot"
   ]
 }

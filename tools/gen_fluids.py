@@ -254,6 +254,41 @@ LOOKS = {
     'ethylene_oxide': {'kind': 'gas', 'body': 0xF0F0EC, 'alpha': (90, 130)},
     'ethylene_carbonate': {'kind': 'oily', 'body': 0xEEEEE6, 'alpha': 150, 'light': 0xFFFFFF},
     'lithium_electrolyte': {'kind': 'clear', 'body': 0xEEEAD0, 'alpha': 160, 'light': 0xFFFFF4},
+    # ----- the rare earths (0.129.0): monazite's and xenotime's liquors clear, the faint pinkish grey and warm yellow
+    # their mixed chlorides take; zirconium's a plain clear; columbite's yellowed by its iron; red mud's the rusty
+    # orange-brown of ferric chloride. The bank's element liquors are as clear as their chlorides are in water: most
+    # nearly colourless, praseodymium's leek green, neodymium's lilac, samarium's and dysprosium's pale yellows,
+    # holmium's warm yellow, erbium's rose and thulium's pale green, so a running bank shows bands of them. The soap is a
+    # foaming brown water, naphthenic acid a dark oil, the extractant that acid thinned in kerosene, a pale straw oil;
+    # the two tetrachlorides white vapours
+    'monazite_liquor': {'kind': 'clear', 'body': 0xEDE5E2, 'alpha': 160, 'light': 0xFFFAF8},
+    'light_rare_earth_liquor': {'kind': 'clear', 'body': 0xE6E0EA, 'alpha': 160, 'light': 0xFFFAFF},
+    'heavy_rare_earth_liquor': {'kind': 'clear', 'body': 0xF0E8D8, 'alpha': 160, 'light': 0xFFFCF4},
+    'zirconium_liquor': {'kind': 'clear', 'body': 0xEEF0EC, 'alpha': 150, 'light': 0xFFFFFF},
+    'columbite_liquor': {'kind': 'clear', 'body': 0xE6DEC2, 'alpha': 165, 'light': 0xFFF8E6},
+    'red_mud_liquor': {'kind': 'clear', 'body': 0xB8653E, 'alpha': 205, 'light': 0xE89C6C},
+    'lanthanum_liquor': {'kind': 'clear', 'body': 0xEEEEEA, 'alpha': 150, 'light': 0xFFFFFF},
+    'praseodymium_liquor': {'kind': 'clear', 'body': 0xCFE8AA, 'alpha': 175, 'light': 0xFFFFFF},
+    'neodymium_liquor': {'kind': 'clear', 'body': 0xD9C2E2, 'alpha': 175, 'light': 0xFFFFFF},
+    'samarium_liquor': {'kind': 'clear', 'body': 0xF0E8BC, 'alpha': 160, 'light': 0xFFFFFF},
+    'gadolinium_liquor': {'kind': 'clear', 'body': 0xEEEEEE, 'alpha': 145, 'light': 0xFFFFFF},
+    'terbium_liquor': {'kind': 'clear', 'body': 0xF0EBE8, 'alpha': 150, 'light': 0xFFFFFF},
+    'dysprosium_liquor': {'kind': 'clear', 'body': 0xEBEFC6, 'alpha': 160, 'light': 0xFFFFFF},
+    'holmium_liquor': {'kind': 'clear', 'body': 0xF0E2B6, 'alpha': 170, 'light': 0xFFFFFF},
+    'erbium_liquor': {'kind': 'clear', 'body': 0xF2D2DC, 'alpha': 175, 'light': 0xFFFFFF},
+    'thulium_liquor': {'kind': 'clear', 'body': 0xDAEBDA, 'alpha': 165, 'light': 0xFFFFFF},
+    'ytterbium_liquor': {'kind': 'clear', 'body': 0xEEEEE8, 'alpha': 145, 'light': 0xFFFFFF},
+    'lutetium_liquor': {'kind': 'clear', 'body': 0xEDEEF0, 'alpha': 145, 'light': 0xFFFFFF},
+    'yttrium_liquor': {'kind': 'clear', 'body': 0xEFF0F0, 'alpha': 145, 'light': 0xFFFFFF},
+    'scandium_liquor': {'kind': 'clear', 'body': 0xEFEFEC, 'alpha': 145, 'light': 0xFFFFFF},
+    'hafnium_liquor': {'kind': 'clear', 'body': 0xEEEEF0, 'alpha': 145, 'light': 0xFFFFFF},
+    'niobium_liquor': {'kind': 'clear', 'body': 0xEDEFEA, 'alpha': 145, 'light': 0xFFFFFF},
+    'tantalum_liquor': {'kind': 'clear', 'body': 0xEEEDEF, 'alpha': 145, 'light': 0xFFFFFF},
+    'naphthenic_soap': {'kind': 'milky', 'body': 0xC49A5E},
+    'naphthenic_acid': {'kind': 'oily', 'body': 0x8A6632, 'alpha': 225, 'light': 0xB08A4E},
+    'extractant': {'kind': 'oily', 'body': 0xE4D29C, 'alpha': 170, 'light': 0xFFF6D6},
+    'zirconium_tetrachloride': {'kind': 'gas', 'body': 0xF2F0EA, 'alpha': (110, 150)},
+    'hafnium_tetrachloride': {'kind': 'gas', 'body': 0xF0F0EE, 'alpha': (110, 150)},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

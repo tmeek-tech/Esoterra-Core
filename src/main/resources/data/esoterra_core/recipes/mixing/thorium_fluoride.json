@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:thorium_hydroxide"
+    },
+    {
+      "fluid": "esoterra_core:hydrofluoric_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:thorium_fluoride"
+    }
+  ]
+}

@@ -12,6 +12,7 @@ import com.mcremix.registry.ModEarths;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModHardMetals;
 import com.mcremix.registry.ModPegmatites;
+import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMetals;
 import com.mcremix.registry.ModOldMetals;
@@ -152,7 +153,26 @@ public enum MoltenMetal {
 	 */
 	LITHIUM("lithium", HeatLevel.WARM, 480, 0xFFC1C2C5, 0, MapColor.METAL,
 		() -> ModPegmatites.LITHIUM_INGOT.get(), () -> ModPegmatites.LITHIUM_NUGGET.get(),
-		() -> ModPegmatites.LITHIUM_BLOCK.get().asItem());
+		() -> ModPegmatites.LITHIUM_BLOCK.get().asItem()),
+	/**
+	 * Lanthanum (0.129.0) melts at 920 °C, Hot: the Electrolyser's melt of its oxide, a soft silver that tarnishes
+	 * grey in the air. It is also what frees samarium, europium, thulium and ytterbium from their oxides.
+	 */
+	LANTHANUM("lanthanum", HeatLevel.HOT, 1193, 0xFFC2C2C4, 10, MapColor.METAL,
+		() -> ModRareEarths.LANTHANUM_INGOT.get(), () -> ModRareEarths.LANTHANUM_NUGGET.get(),
+		() -> ModRareEarths.LANTHANUM_BLOCK.get().asItem()),
+	/** Cerium (0.129.0) melts at 795 °C, Hot: an iron-grey that sparks when scratched, the flint in a lighter. */
+	CERIUM("cerium", HeatLevel.HOT, 1068, 0xFFC0BBB1, 9, MapColor.METAL,
+		() -> ModRareEarths.CERIUM_INGOT.get(), () -> ModRareEarths.CERIUM_NUGGET.get(),
+		() -> ModRareEarths.CERIUM_BLOCK.get().asItem()),
+	/** Praseodymium (0.129.0) melts at 935 °C, Hot: silvery, and green where its skin of oxide grows. */
+	PRASEODYMIUM("praseodymium", HeatLevel.HOT, 1208, 0xFFC1C3B6, 10, MapColor.METAL,
+		() -> ModRareEarths.PRASEODYMIUM_INGOT.get(), () -> ModRareEarths.PRASEODYMIUM_NUGGET.get(),
+		() -> ModRareEarths.PRASEODYMIUM_BLOCK.get().asItem()),
+	/** Neodymium (0.129.0) melts at 1,024 °C, still just Hot: bright silver going faintly violet-grey in air. */
+	NEODYMIUM("neodymium", HeatLevel.HOT, 1297, 0xFFC5C0C6, 11, MapColor.METAL,
+		() -> ModRareEarths.NEODYMIUM_INGOT.get(), () -> ModRareEarths.NEODYMIUM_NUGGET.get(),
+		() -> ModRareEarths.NEODYMIUM_BLOCK.get().asItem());
 
 	public static final int INGOT = 90;
 	public static final int NUGGET = 10;

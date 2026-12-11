@@ -359,7 +359,52 @@ POWDERS = {
     'lithium_cobalt_blend': ((0x78, 0x7A, 0x86), (-0.002, -0.008), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
                              {'dots': [((0xEE, 0xEE, 0xEA), 9)]}),
     'lithium_cobalt_oxide': ((0x52, 0x56, 0x66), (-0.002, -0.010), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.14, {'glints': 6}),
+    # the rare earths (0.129.0): heavy sand a grey-brown sand peppered with its dark, honey and pale grains; the cracked
+    # minerals the off-whites of their hydroxides; thorium's hydroxide a gelatinous white, cerium's the yellow ceric
+    # hydroxide falls as, europium's sulfate a plain white; the oxides each their own: ceria a pale yellow, lanthanum's
+    # white, praseodymium's the dark brown Pr6O11 is, neodymium's a pale lilac-blue, samarium's a pale yellow,
+    # europium's a white with a pink cast, thulium's faintly green, ytterbium's, niobium's and hafnia white; the
+    # fluorides the whites they precipitate as, holmium's a faint straw and erbium's the pink its salts are; a charge
+    # the fluoride with calcium's grey granules stirred in; niobium's thermite white oxide in aluminium's grey; tantalum
+    # powder a dark blue-grey that glints
+    'heavy_sand': ((0x8E, 0x80, 0x6C), (0.004, -0.006), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.22,
+                   {'dots': [((0x52, 0x4C, 0x48), 7), ((0xC0, 0x84, 0x52), 5), ((0xE6, 0xDC, 0xC8), 6)]}),
+    'cracked_monazite': ((0xDC, 0xD0, 0xBC), (0.002, -0.008), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.12, {'clumps': 3}),
+    'cracked_xenotime': ((0xD8, 0xD2, 0xC4), (0.000, -0.008), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.12, {'clumps': 3}),
+    'thorium_hydroxide': ((0xEC, 0xEC, 0xE6), (-0.002, -0.010), [(8, 5, 9, 13, 7.0, 7.0, 2.0)], 0.08, {'clumps': 4}),
+    'ceric_hydroxide': ((0xE6, 0xD4, 0x82), (0.010, -0.002), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.12, {'clumps': 3}),
+    'europium_sulfate': ((0xF0, 0xF0, 0xEC), (-0.002, -0.010), [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 5, 10, 13, 4.2, 4.2, 1.0)], 0.06, {}),
+    'ceria': ((0xEC, 0xE2, 0xC0), (0.006, -0.006), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.10, {}),
+    'lanthanum_oxide': ((0xF2, 0xF2, 0xEE), (-0.002, -0.010), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.08, {'clumps': 2}),
+    'praseodymium_oxide': ((0x64, 0x52, 0x46), (0.004, -0.004), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.16, {'glints': 3}),
+    'neodymium_oxide': ((0xCC, 0xC4, 0xDA), (0.004, -0.014), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.10, {'clumps': 2}),
+    'samarium_oxide': ((0xEE, 0xE6, 0xC2), (0.006, -0.006), [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 5, 10, 13, 4.2, 4.2, 1.0)], 0.08, {}),
+    'europium_oxide': ((0xF2, 0xE8, 0xEC), (0.006, -0.010), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.08, {}),
+    'thulium_oxide': ((0xE6, 0xEE, 0xE2), (-0.006, -0.006), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.08, {'clumps': 2}),
+    'ytterbium_oxide': ((0xF2, 0xF2, 0xEC), (-0.002, -0.010), [(7, 4, 8, 13, 6.0, 6.0, 1.0), (12.5, 10, 11, 13, 2.4, 2.4, 0.8)], 0.08, {}),
+    'niobium_oxide': ((0xEE, 0xEE, 0xE6), (-0.002, -0.010), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.08, {'clumps': 2}),
+    'hafnia': ((0xEC, 0xEC, 0xEA), (-0.002, -0.012), [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 5, 10, 13, 4.2, 4.2, 1.0)], 0.08, {}),
+    'gadolinium_fluoride': ((0xF0, 0xF0, 0xEE), (-0.002, -0.010), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.08, {'clumps': 2}),
+    'terbium_fluoride': ((0xF0, 0xEE, 0xEA), (0.000, -0.010), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.08, {}),
+    'dysprosium_fluoride': ((0xEE, 0xEE, 0xE2), (-0.002, -0.008), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.08, {}),
+    'holmium_fluoride': ((0xF0, 0xE6, 0xCA), (0.006, -0.004), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.08, {'clumps': 2}),
+    'erbium_fluoride': ((0xF2, 0xDE, 0xE4), (0.008, -0.008), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.08, {'clumps': 2}),
+    'lutetium_fluoride': ((0xEE, 0xF0, 0xF2), (-0.004, -0.012), [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 5, 10, 13, 4.2, 4.2, 1.0)], 0.06, {}),
+    'yttrium_fluoride': ((0xF0, 0xF0, 0xEC), (-0.002, -0.010), [(7, 4, 8, 13, 6.0, 6.0, 1.0), (12.5, 10, 11, 13, 2.4, 2.4, 0.8)], 0.08, {}),
+    'scandium_fluoride': ((0xEE, 0xEE, 0xEA), (-0.002, -0.010), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.08, {'clumps': 2}),
+    'thorium_fluoride': ((0xEC, 0xEC, 0xE8), (-0.002, -0.010), [(8, 5, 9, 13, 7.0, 7.0, 2.0)], 0.08, {}),
+    'niobium_thermite': ((0xB4, 0xB6, 0xBA), (-0.002, -0.010), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.14,
+                         {'dots': [((0xF0, 0xF0, 0xEA), 9)]}),
+    'tantalum_powder': ((0x6C, 0x70, 0x7C), (-0.004, -0.012), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.14, {'glints': 5}),
 }
+
+
+# the calcium charges (0.129.0): each fluoride with calcium's grey granules stirred through it, for the Thermite Crucible
+for _element in ('gadolinium', 'terbium', 'dysprosium', 'holmium', 'erbium', 'lutetium', 'yttrium', 'scandium',
+                 'thorium'):
+    _colour, _lean, _heaps, _grain, _ = POWDERS[_element + '_fluoride']
+    POWDERS[_element + '_charge'] = (tuple(c - 10 for c in _colour), _lean, [(8, 4, 9, 13, 6.6, 6.6, 1.3)], _grain + 0.04,
+                                     {'dots': [((0x9C, 0x9A, 0x94), 10)]})
 
 
 def powder(name):
@@ -636,6 +681,23 @@ CRYSTALS = {
     'caesium_chloride': ((0xEC, 0xEE, 0xF2), (-0.002, -0.012),
                          [('rhomb_small', 3, 3), ('rhomb', 9, 2), ('rhomb_small', 11, 8), ('rhomb', 2, 8),
                           ('rhomb', 7, 8)], 0),
+    # the rare earths (0.129.0): the heavy sand's grains, zircon pale honey prisms with their pointed ends, monazite
+    # honey-brown to red-brown grains, xenotime a duller yellow-brown, columbite stubby black prisms with the bluish
+    # tarnish it takes (drawn a dark grey, not black, and blocky, so it is never taken for wolframite's brown blades,
+    # which come up with the same stream tin); tantalum's salt the white needles it crystallises as
+    'zircon': ((0xD6, 0xB4, 0x8A), (0.006, -0.006),
+               [('pyramid', 1, 3), ('pyramid', 8, 1), ('pyramid', 10, 7), ('pyramid_big', 3, 6)], (0xEE, 0xDC, 0xBE)),
+    'monazite': ((0xB4, 0x70, 0x40), (0.010, -0.002),
+                 [('chunk_small', 3, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8), ('chunk_big', 5, 7)],
+                 (0xD0, 0x92, 0x5C)),
+    'xenotime': ((0xA6, 0x8A, 0x5E), (0.006, -0.004),
+                 [('rhomb_small', 2, 3), ('rhomb', 8, 2), ('rhomb', 2, 8), ('rhomb_small', 11, 8)], 0),
+    'columbite': ((0x4E, 0x52, 0x5A), (-0.004, -0.008),
+                  [('rhomb_small', 2, 3), ('rhomb', 8, 2), ('rhomb', 2, 8), ('rhomb_small', 11, 8)],
+                  (0x5C, 0x66, 0x80)),
+    'potassium_tantalum_fluoride': ((0xF0, 0xF0, 0xEE), (-0.002, -0.010),
+                                    [('leaf_long', 2, 2), ('leaf', 9, 3), ('leaf_long', 4, 7), ('leaf', 1, 11),
+                                     ('leaf', 8, 11)], 0),
 }
 
 

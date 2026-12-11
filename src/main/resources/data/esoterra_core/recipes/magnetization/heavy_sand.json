@@ -1,0 +1,21 @@
+{
+  "type": "powergrid:magnetization",
+  "ingredients": [
+    {
+      "item": "esoterra_core:heavy_sand"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:zircon"
+    },
+    {
+      "item": "esoterra_core:monazite",
+      "chance": 0.5
+    },
+    {
+      "item": "esoterra_core:xenotime",
+      "chance": 0.35
+    }
+  ]
+}

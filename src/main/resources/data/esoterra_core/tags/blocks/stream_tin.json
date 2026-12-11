@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:sand_cassiterite_ore",
+    "esoterra_core:gravel_cassiterite_ore"
+  ]
+}

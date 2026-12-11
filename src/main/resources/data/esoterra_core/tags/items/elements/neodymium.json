@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:neodymium_ingot",
+    "esoterra_core:neodymium_nugget",
+    "esoterra_core:neodymium_block",
+    "esoterra_core:molten_neodymium_bucket"
+  ]
+}

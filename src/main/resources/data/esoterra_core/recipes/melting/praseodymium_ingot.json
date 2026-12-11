@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:ingots/praseodymium"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_praseodymium",
+    "amount": 90
+  }
+}

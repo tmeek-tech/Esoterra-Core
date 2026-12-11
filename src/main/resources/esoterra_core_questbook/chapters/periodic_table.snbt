@@ -20,82 +20,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Scandium"
-				"§721 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/scandium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 2.16d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Yttrium"
-				"§739 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/yttrium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 2.16d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Zirconium"
-				"§740 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/zirconium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 3.24d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Niobium"
-				"§741 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/niobium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 4.32d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Technetium"
 				"§743 · Transition metal"
 				"§8Out of reach, for now"
@@ -115,82 +39,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Lanthanum"
-				"§757 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/lanthanum.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 2.16d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Cerium"
-				"§758 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/cerium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 3.24d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Praseodymium"
-				"§759 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/praseodymium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 4.32d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Neodymium"
-				"§760 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/neodymium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 5.4d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Promethium"
 				"§761 · Lanthanide"
 				"§8Out of reach, for now"
@@ -201,234 +49,6 @@
 			width: 1.0d
 			x: 6.48d
 			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Samarium"
-				"§762 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/samarium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 7.56d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Europium"
-				"§763 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/europium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 8.64d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Gadolinium"
-				"§764 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/gadolinium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 9.72d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Terbium"
-				"§765 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/terbium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 10.8d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Dysprosium"
-				"§766 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/dysprosium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 11.88d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Holmium"
-				"§767 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/holmium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 12.96d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Erbium"
-				"§768 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/erbium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 14.04d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Thulium"
-				"§769 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/thulium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 15.12d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Ytterbium"
-				"§770 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/ytterbium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 16.2d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Lutetium"
-				"§771 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/lutetium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 17.28d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Hafnium"
-				"§772 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/hafnium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 3.24d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Tantalum"
-				"§773 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/tantalum.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 4.32d
-			y: 5.4d
 		}
 		{
 			alpha: 70
@@ -542,25 +162,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 2.16d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Thorium"
-				"§790 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/thorium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 3.24d
 			y: 9.18d
 		}
 		{
@@ -1096,7 +697,7 @@
 			y: 6.48d
 		}
 	]
-	order_index: 17
+	order_index: 18
 	quest_links: [ ]
 	quests: [
 		{
@@ -1776,6 +1377,38 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Red mud, what's left of bauxite once its alumina is out, holds a trace a short bank finds. Mendeleev left a gap for it in 1871 and guessed its weight; found eight years later in Scandinavia, it fit almost exactly."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/scandium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3EBE9E73FD83C6E7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "21 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/scandium"
+					criterion: ""
+					icon: "esoterra_core:scandium_button"
+					id: "0A4AAA15B50E2167"
+					title: "Hold any pure scandium"
+					type: "advancement"
+				}
+			]
+			title: "Scandium"
+			x: 2.16d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Melted down from sponge, deep in the titanium chain. It was named in 1795 for the Titans of Greek myth, by the same chemist who had named uranium six years before."
 			]
 			icon: {
@@ -2320,6 +1953,102 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Last out of xenotime's bank. It's one of four elements named for Ytterby, the Swedish quarry village whose black rock gave up the first rare earth ever found, in 1794."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/yttrium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "02F99A3F34BC485A"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "39 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/yttrium"
+					criterion: ""
+					icon: "esoterra_core:yttrium_button"
+					id: "56BD4CF35D4CBA96"
+					title: "Hold any pure yttrium"
+					type: "advancement"
+				}
+			]
+			title: "Yttrium"
+			x: 2.16d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Zircon goes titanium's way, chlorinated and taken by magnesium. Its name is the Persian for gold-coloured, after the gem, and nuclear fuel is clad in it because neutrons pass it by."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/zirconium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "16D26626ED9C9ECA"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "40 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/zirconium"
+					criterion: ""
+					icon: "esoterra_core:zirconium_ingot"
+					id: "6BDEBEB89FA46067"
+					title: "Hold any pure zirconium"
+					type: "advancement"
+				}
+			]
+			title: "Zirconium"
+			x: 3.24d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Columbite's bank gives up its liquor, and thermite does the rest. It was found in 1801 and named columbium, for America, and in 1949 it officially took the name of Niobe, daughter of Tantalus."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/niobium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "11303E776EAE3469"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "41 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/niobium"
+					criterion: ""
+					icon: "esoterra_core:niobium_button"
+					id: "4BA0A78C7EE47230"
+					title: "Hold any pure niobium"
+					type: "advancement"
+				}
+			]
+			title: "Niobium"
+			x: 4.32d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Molybdenite in copper ore roasts to its oxide, hydrogen takes that to powder, and a current sinters the powder into bars. Its name is the Greek for lead: molybdenite, graphite and lead ore were taken for each other until 1778."
 			]
 			icon: {
@@ -2768,6 +2497,518 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Last out of monazite's bank, and cast from the Electrolyser's melt. Its name means to lie hidden: it hid in cerium's oxide until 1839."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/lanthanum.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "24B36D7CB30CAE3B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "57 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/lanthanum"
+					criterion: ""
+					icon: "esoterra_core:lanthanum_ingot"
+					id: "772C0B6987387329"
+					title: "Hold any pure lanthanum"
+					type: "advancement"
+				}
+			]
+			title: "Lanthanum"
+			x: 2.16d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Bleach lifts it out of monazite's liquor on its own. Named for Ceres, found two years before it in 1801, it sparks when scratched, which is what a lighter's flint does."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/cerium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6E7059E05B1631A3"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "58 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/cerium"
+					criterion: ""
+					icon: "esoterra_core:cerium_ingot"
+					id: "1B76CDB7C1465BFC"
+					title: "Hold any pure cerium"
+					type: "advancement"
+				}
+			]
+			title: "Cerium"
+			x: 3.24d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out four cells past neodymium, its twin. Its name means green twin, for its green salts."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/praseodymium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "50E7E3D370DE0411"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "59 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/praseodymium"
+					criterion: ""
+					icon: "esoterra_core:praseodymium_ingot"
+					id: "3ED94D2E252B1787"
+					title: "Hold any pure praseodymium"
+					type: "advancement"
+				}
+			]
+			title: "Praseodymium"
+			x: 4.32d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out of monazite's bank, its name the Greek for new twin. With iron and boron it makes the strongest magnets there are, in phone speakers, hard drives and electric car motors."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/neodymium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4CE9BFFA8C40A758"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "60 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/neodymium"
+					criterion: ""
+					icon: "esoterra_core:neodymium_ingot"
+					id: "4ED52BE9E4B0F3FA"
+					title: "Hold any pure neodymium"
+					type: "advancement"
+				}
+			]
+			title: "Neodymium"
+			x: 5.4d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Boiled off lanthanum. It's named for the mineral samarskite, itself named for a Russian mining officer: the first element named, if at second hand, for a person."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/samarium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7C9657E86B72A0C5"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "62 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/samarium"
+					criterion: ""
+					icon: "esoterra_core:samarium_crystal"
+					id: "14F6B1923CDCB6AD"
+					title: "Hold any pure samarium"
+					type: "advancement"
+				}
+			]
+			title: "Samarium"
+			x: 7.56d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Zinc brings it out of xenotime's liquor before the bank ever sees it. Named for Europe, its glow is the red of old colour TVs and the marks on euro notes only ultraviolet shows."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/europium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1D68E116E26ED56E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "63 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/europium"
+					criterion: ""
+					icon: "esoterra_core:europium_crystal"
+					id: "25469146661FF850"
+					title: "Hold any pure europium"
+					type: "advancement"
+				}
+			]
+			title: "Europium"
+			x: 8.64d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The first out of both banks. Below about 20 °C it's magnetic, and its compounds sharpen MRI scans."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/gadolinium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "08460A4E4EA36553"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "64 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/gadolinium"
+					criterion: ""
+					icon: "esoterra_core:gadolinium_button"
+					id: "1E621D1AB40CED49"
+					title: "Hold any pure gadolinium"
+					type: "advancement"
+				}
+			]
+			title: "Gadolinium"
+			x: 9.72d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Another of Ytterby's four, out of xenotime's bank. Its glow is the green in fluorescent lamps."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/terbium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "15BB17EAD47842DE"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "65 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/terbium"
+					criterion: ""
+					icon: "esoterra_core:terbium_button"
+					id: "0DC4D4E105427BDB"
+					title: "Hold any pure terbium"
+					type: "advancement"
+				}
+			]
+			title: "Terbium"
+			x: 10.8d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out of xenotime's bank, its name the Greek for hard to get at. A little of it keeps neodymium magnets strong when they run hot, as in electric car motors."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/dysprosium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "5F5BF5BDB5B61A70"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "66 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/dysprosium"
+					criterion: ""
+					icon: "esoterra_core:dysprosium_button"
+					id: "1A02250C4ECC2486"
+					title: "Hold any pure dysprosium"
+					type: "advancement"
+				}
+			]
+			title: "Dysprosium"
+			x: 11.88d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out of xenotime's bank, and named for Stockholm. No element is more strongly magnetic, so it tips the poles of the strongest magnets."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/holmium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "27D606C712CBF115"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "67 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/holmium"
+					criterion: ""
+					icon: "esoterra_core:holmium_button"
+					id: "4681B794E63F9738"
+					title: "Hold any pure holmium"
+					type: "advancement"
+				}
+			]
+			title: "Holmium"
+			x: 12.96d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out of xenotime's bank, and named for Ytterby too. Its salts are rose pink, and erbium in glass fibre boosts the light carrying the internet across oceans."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/erbium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "25472D17266FAEC8"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "68 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/erbium"
+					criterion: ""
+					icon: "esoterra_core:erbium_button"
+					id: "2A6BC9CA378F52AB"
+					title: "Hold any pure erbium"
+					type: "advancement"
+				}
+			]
+			title: "Erbium"
+			x: 14.04d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Boiled off lanthanum. Named for Thule, the ancient name for the far north, it's the scarcest rare earth that isn't radioactive."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/thulium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1E5AB42F4D375787"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "69 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/thulium"
+					criterion: ""
+					icon: "esoterra_core:thulium_crystal"
+					id: "2467CA8BE11C5A7D"
+					title: "Hold any pure thulium"
+					type: "advancement"
+				}
+			]
+			title: "Thulium"
+			x: 15.12d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Boiled off lanthanum, the fourth element named for Ytterby. Lasers made of glass fibre laced with it cut steel."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/ytterbium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2B7DF6EF21B3832B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "70 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/ytterbium"
+					criterion: ""
+					icon: "esoterra_core:ytterbium_crystal"
+					id: "2E705EEF915270B0"
+					title: "Hold any pure ytterbium"
+					type: "advancement"
+				}
+			]
+			title: "Ytterbium"
+			x: 16.2d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"First out of xenotime's bank: the heaviest and hardest rare earth, named for Lutetia, Paris's Roman name."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/lutetium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "04DEC55BB1CF7443"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "71 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/lutetium"
+					criterion: ""
+					icon: "esoterra_core:lutetium_button"
+					id: "62196B6B72023D2D"
+					title: "Hold any pure lutetium"
+					type: "advancement"
+				}
+			]
+			title: "Lutetium"
+			x: 17.28d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A bank of five takes it out of zirconium's liquor. It hid unnoticed in zirconium ores until 1923, and it's named for Copenhagen, where it was found."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/hafnium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "54411AB8B1AF2B50"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "72 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/hafnium"
+					criterion: ""
+					icon: "esoterra_core:hafnium_ingot"
+					id: "41B7141B5C82611C"
+					title: "Hold any pure hafnium"
+					type: "advancement"
+				}
+			]
+			title: "Hafnium"
+			x: 3.24d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"First out of columbite's bank, then pressed and sintered. Named for Tantalus, who stood in water he could never drink, as it sits in acid and takes none up; most of it goes into the tiny capacitors in phones."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/tantalum.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1136E902F75DC652"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "73 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/tantalum"
+					criterion: ""
+					icon: "esoterra_core:tantalum_bar"
+					id: "75F6EE69606D1370"
+					title: "Hold any pure tantalum"
+					type: "advancement"
+				}
+			]
+			title: "Tantalum"
+			x: 4.32d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"At 3,422 °C it melts hotter than any other metal, so a current sinters its powder into bars instead. Tungsten is Swedish for heavy stone, and its symbol, W, is for wolfram, from wolf's froth: tin smelters said the ore ate their tin like a wolf."
 			]
 			icon: {
@@ -3084,6 +3325,38 @@
 			title: "Bismuth"
 			x: 15.12d
 			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Left behind when acid takes monazite up. It's named for Thor, and it's radioactive, slowly: half of it will still be here in 14 billion years."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/thorium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7FD9BE77D9B77800"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "90 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/thorium"
+					criterion: ""
+					icon: "esoterra_core:thorium_button"
+					id: "3DB541B6F668CFF0"
+					title: "Hold any pure thorium"
+					type: "advancement"
+				}
+			]
+			title: "Thorium"
+			x: 3.24d
+			y: 9.18d
 		}
 	]
 	subtitle: [

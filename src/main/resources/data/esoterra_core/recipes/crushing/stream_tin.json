@@ -1,0 +1,38 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:stream_tin"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "esoterra_core:cassiterite"
+    },
+    {
+      "item": "esoterra_core:cassiterite",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "esoterra_core:heavy_sand",
+      "chance": 0.5
+    },
+    {
+      "item": "esoterra_core:native_bismuth",
+      "chance": 0.15
+    },
+    {
+      "item": "esoterra_core:wolframite",
+      "chance": 0.15
+    },
+    {
+      "item": "esoterra_core:columbite",
+      "chance": 0.15
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:hafnium_sponge",
+    "esoterra_core:hafnium_ingot",
+    "esoterra_core:hafnium_nugget",
+    "esoterra_core:hafnium_block"
+  ]
+}

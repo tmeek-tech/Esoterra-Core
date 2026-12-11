@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:potassium_tantalum_fluoride"
+    },
+    {
+      "fluid": "esoterra_core:molten_sodium",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:tantalum_powder"
+    },
+    {
+      "item": "esoterra_core:potassium_fluoride"
+    }
+  ],
+  "heatRequirement": "heated"
+}

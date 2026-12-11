@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "axis=x,negative=false,positive=false": {
+      "model": "esoterra_core:block/separation_cell"
+    },
+    "axis=z,negative=false,positive=false": {
+      "model": "esoterra_core:block/separation_cell",
+      "y": 90
+    },
+    "axis=x,negative=false,positive=true": {
+      "model": "esoterra_core:block/separation_cell_positive"
+    },
+    "axis=z,negative=false,positive=true": {
+      "model": "esoterra_core:block/separation_cell_positive",
+      "y": 90
+    },
+    "axis=x,negative=true,positive=false": {
+      "model": "esoterra_core:block/separation_cell_negative"
+    },
+    "axis=z,negative=true,positive=false": {
+      "model": "esoterra_core:block/separation_cell_negative",
+      "y": 90
+    },
+    "axis=x,negative=true,positive=true": {
+      "model": "esoterra_core:block/separation_cell_negative_positive"
+    },
+    "axis=z,negative=true,positive=true": {
+      "model": "esoterra_core:block/separation_cell_negative_positive",
+      "y": 90
+    }
+  }
+}

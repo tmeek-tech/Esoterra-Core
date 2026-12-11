@@ -1345,14 +1345,32 @@ GANGUE = {'galena': [('esoterra_core:fluorite', GANGUE_CHANCES), ('esoterra_core
           'chalcopyrite': [('esoterra_core:molybdenite', GANGUE_CHANCES)],
           # (0.128.0) beryl, which pegmatites are the world's source of, as emerald (stage 2's beryllium ore)
           'spodumene': [('minecraft:emerald', [0.02, 0.03, 0.04, 0.05])]}
+# (0.129.0, stage 8 of the element goal, card 70) stream tin lies in the sand and gravel with the other grains heavy
+# enough to settle out of a river with it: zircon, monazite and xenotime, the heavy sand the world's zirconium and most
+# of its rare earths are mined as, from Kerala's beaches to Malaysia's old tin tailings. Digging stream tin turns some
+# up, a fifth of the time and more with Fortune, and crushing the block (Silk Touch's) half the time; the lodes in rock
+# have none. Black columbite, niobium's and tantalum's ore, comes up with it as often as its bismuth and wolframite, as
+# it came up with the tin on Nigeria's tin fields, the biggest deposits of it known. (Columbite was a fourth grain of
+# the heavy sand at first, but Power Grid's Electromagnet shows no more than three results.)
+STREAM_TIN_HOSTS = ('sand', 'gravel')
+HEAVY_SAND = ('esoterra_core:heavy_sand', [0.2, 0.25, 0.3, 0.35])
+HEAVY_SAND_CRUSHED = 0.5
+STREAM_COLUMBITE = ('esoterra_core:columbite', GANGUE_CHANCES)
+STREAM_COLUMBITE_CRUSHED = 0.15
+
+
+def stream_tin():
+    """The stream tin ore blocks: cassiterite in sand and gravel."""
+    return [block_id('cassiterite', host) for host in STREAM_TIN_HOSTS]
 
 
 def loot():
     for mineral, (_, drop, low, high, hosts) in MINERALS.items():
         for host in hosts:
             name = block_id(mineral, host)
+            gangue = list(GANGUE.get(mineral, ())) + ([HEAVY_SAND, STREAM_COLUMBITE] if name in stream_tin() else [])
             G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'),
-                         ore_loot(name, drop, low, high, GANGUE.get(mineral, ())))
+                         ore_loot(name, drop, low, high, gangue))
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'bauxite_ore.json'),
                  ore_loot('bauxite_ore', 'esoterra_core:bauxite', 1, 2))
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'rock_salt.json'),
@@ -1387,7 +1405,9 @@ def tags():
             D.add_tag('minecraft', 'blocks', 'needs_iron_tool', m(names))
         for kind in ('blocks', 'items'):
             D.add_tag('esoterra_core', kind, f'ores/{mineral}', m(names))
-            D.add_tag('forge', kind, f'ores/{METAL[mineral]}', m(names))
+            # (0.129.0) stream tin is no forge:ores/tin, so Create's crushing of any tin ore leaves it to its own,
+            # which turns up its heavy sand (recipes): a block matching two crushing recipes could take either
+            D.add_tag('forge', kind, f'ores/{METAL[mineral]}', m([n for n in names if n not in stream_tin()]))
             D.add_tag('forge', kind, 'ores', m(names))
             D.add_tag('forge', kind, 'ores_in_ground/stone', m([block_id(mineral, 'stone')] if 'stone' in hosts else []))
             D.add_tag('forge', kind, 'ores_in_ground/deepslate',
@@ -1427,6 +1447,16 @@ def tags():
             'type': 'create:crushing', 'ingredients': [{'tag': f'forge:ores/{metal}'}], 'processingTime': 250,
             'results': [G.item(f'esoterra_core:{mineral}'), {'item': f'esoterra_core:{mineral}', 'chance': 0.75},
                         {'item': 'create:experience_nugget', 'chance': 0.75}] + EXTRAS.get(mineral, [])})
+    # (0.129.0) stream tin crushes as any tin ore does, and gives up its heavy sand half the time and its columbite as
+    # often as its bismuth and wolframite: seven results, as many as Create's crushing shows
+    for kind in ('blocks', 'items'):
+        D.add_tag('esoterra_core', kind, 'stream_tin', m(stream_tin()))
+    G.recipe('crushing/stream_tin', {
+        'type': 'create:crushing', 'ingredients': [{'tag': 'esoterra_core:stream_tin'}], 'processingTime': 250,
+        'results': [G.item('esoterra_core:cassiterite'), {'item': 'esoterra_core:cassiterite', 'chance': 0.75},
+                    {'item': 'create:experience_nugget', 'chance': 0.75},
+                    {'item': HEAVY_SAND[0], 'chance': HEAVY_SAND_CRUSHED}] + EXTRAS['cassiterite']
+                   + [{'item': STREAM_COLUMBITE[0], 'chance': STREAM_COLUMBITE_CRUSHED}]})
 
 
 # (0.116.0) crushing a galena or sphalerite ore block (any mod's lead ore too) turns up the vein's fluorite more often
@@ -1723,7 +1753,8 @@ SUMMARIES = {
     'pyrite': ('_Fool\'s gold_, scattered through the rock. _Roasted Hot_ it turns to _hematite_, giving off '
                '_sulfur dioxide_.'),
     'cassiterite': ("Tin's ore, dark and heavy: in steep lodes through the _Upper Caves_, most round _granite_, and as "
-                    'pebbles in the sand and gravel under some _rivers_. _Melt_ it _Hot_ in a crucible and cast the tin.'),
+                    'pebbles in the sand and gravel under some _rivers_, with _heavy sand_. _Melt_ it _Hot_ in a '
+                    'crucible and cast the tin.'),
     'galena': ("Lead's ore, in grey cubes: in pods with _zinc_ through _limestone_, and in veins. _Roast_ it _Hot_ into "
                '_litharge_, giving off _sulfur dioxide_.'),
     'litharge': 'Roasted galena. _Melted Hot_ in a crucible, it gives up its oxygen and leaves _lead_.',

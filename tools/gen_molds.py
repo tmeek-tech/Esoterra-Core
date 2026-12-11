@@ -12,7 +12,8 @@ are SandMoldBlock's, which the block's shape, the renderer drawing the metal and
 The sand is vanilla's, packed: a little darker and smoother than loose sand, and darker and smoother still where the
 pattern was pressed into it. A mold with metal in it shows the metal in its hollow: drawn by SandMoldRenderer when set
 down, and as a glowing face in the item's model, in that metal's own molten texture (0.82.0, gen_molten): the item's
-"metal" property (McRemixClient) is the metal's place in MoltenMetal, a 32nd for each, as gen_assets' MOLTEN lists them.
+"metal" property (McRemixClient) is the metal's place in MoltenMetal, a 64th for each (a 32nd until 0.129.0 brought
+the metals to 31), as gen_assets' MOLTEN lists them.
 """
 import gen_colours as C
 import gen_decor as D
@@ -26,8 +27,9 @@ MOLDS = {
                         'runner': (6.5, 12, 0, 9.5, 14, 3)},
 }
 SAND, INSIDE = 'esoterra_core:block/sand_mold', 'esoterra_core:block/sand_mold_inside'
-# one 32nd of the "metal" property for each molten metal, in MoltenMetal's order
-METAL_STEP = 1 / 32
+# one 64th of the "metal" property for each molten metal, in MoltenMetal's order (a 32nd until 0.129.0 brought the
+# metals to 31: a property past 1 is clamped, and every later metal would show the last one's)
+METAL_STEP = 1 / 64
 
 
 def run(gen):

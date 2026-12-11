@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "tag": "forge:nuggets/lanthanum"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:lanthanum_ingot"
+  }
+}

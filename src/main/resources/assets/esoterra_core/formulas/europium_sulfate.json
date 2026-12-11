@@ -1,0 +1,20 @@
+{
+  "formula": "EuSO4",
+  "items": [
+    "esoterra_core:europium_sulfate"
+  ],
+  "atoms": [
+    {
+      "l": "Eu",
+      "x": 0,
+      "y": 0,
+      "q": "2+"
+    },
+    {
+      "l": "SO4",
+      "x": 2.0,
+      "y": 0,
+      "q": "2-"
+    }
+  ]
+}

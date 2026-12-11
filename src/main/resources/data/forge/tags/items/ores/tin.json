@@ -7,8 +7,6 @@
     "esoterra_core:tuff_cassiterite_ore",
     "esoterra_core:diorite_cassiterite_ore",
     "esoterra_core:andesite_cassiterite_ore",
-    "esoterra_core:asurine_cassiterite_ore",
-    "esoterra_core:gravel_cassiterite_ore",
-    "esoterra_core:sand_cassiterite_ore"
+    "esoterra_core:asurine_cassiterite_ore"
   ]
 }

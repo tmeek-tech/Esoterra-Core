@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:electrolysis",
+  "charge": 600,
+  "ingredients": [
+    {
+      "item": "esoterra_core:lanthanum_oxide"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:molten_lanthanum",
+      "amount": 90
+    }
+  ]
+}

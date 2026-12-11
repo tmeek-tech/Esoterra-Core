@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:naphthenic_acid",
+      "amount": 50
+    },
+    {
+      "fluid": "esoterra_core:kerosene",
+      "amount": 450
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:extractant",
+      "amount": 500
+    }
+  ]
+}

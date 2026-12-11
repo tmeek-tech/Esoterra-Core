@@ -21,6 +21,7 @@ import com.mcremix.kiln.SteelFurnaceRecipe;
 import com.mcremix.lab.DistillingRecipe;
 import com.mcremix.pressurizer.PressurizingRecipe;
 import com.mcremix.pressurizer.VacuumSealingRecipe;
+import com.mcremix.rareearths.SeparatingRecipe;
 import com.mcremix.silicon.CrystalPullingRecipe;
 import com.mcremix.thermite.ThermiteRecipe;
 import com.mcremix.wood.MixedPlanksRecipe;
@@ -195,6 +196,16 @@ public class ModRecipes {
 	public static final RegistryObject<ProcessingRecipeSerializer<SinteringRecipe>> SINTERING_SERIALIZER =
 		SERIALIZERS.register("sintering", () -> new ProcessingRecipeSerializer<>(SinteringRecipe::new));
 	public static final IRecipeTypeInfo SINTERING = new TypeInfo("sintering", SINTERING_TYPE, SINTERING_SERIALIZER);
+
+	/**
+	 * What a bank of separation cells parts a liquor into (0.129.0): each result at its own cell, counted from the
+	 * liquor end, a pass at a time while a mixer stirs every cell.
+	 */
+	public static final RegistryObject<RecipeType<SeparatingRecipe>> SEPARATING_TYPE =
+		TYPES.register("separating", () -> RecipeType.simple(McRemix.asResource("separating")));
+	public static final RegistryObject<ProcessingRecipeSerializer<SeparatingRecipe>> SEPARATING_SERIALIZER =
+		SERIALIZERS.register("separating", () -> new ProcessingRecipeSerializer<>(SeparatingRecipe::new));
+	public static final IRecipeTypeInfo SEPARATING = new TypeInfo("separating", SEPARATING_TYPE, SEPARATING_SERIALIZER);
 
 	/** How Create's processing recipes find their type and serializer. */
 	private record TypeInfo(String name, Supplier<? extends RecipeType<?>> type,

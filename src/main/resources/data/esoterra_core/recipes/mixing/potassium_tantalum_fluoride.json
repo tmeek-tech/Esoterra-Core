@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:tantalum_liquor",
+      "amount": 100
+    },
+    {
+      "item": "esoterra_core:sylvite"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:potassium_tantalum_fluoride"
+    }
+  ]
+}

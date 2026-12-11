@@ -1,0 +1,17 @@
+{
+  "type": "esoterra_core:thermite",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:lutetium_charge"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:lutetium_button"
+    },
+    {
+      "item": "esoterra_core:fluorite"
+    }
+  ]
+}

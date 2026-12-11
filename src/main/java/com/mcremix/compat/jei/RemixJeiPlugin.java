@@ -38,6 +38,7 @@ import com.mcremix.platinum.PalladiumMembrane;
 import com.mcremix.registry.ModHardMetals;
 import com.mcremix.registry.ModPlatinum;
 import com.mcremix.registry.ModRefinery;
+import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModSilicon;
 import com.mcremix.registry.ModWoodBlocks;
@@ -119,7 +120,7 @@ public class RemixJeiPlugin implements IModPlugin {
 			new CoilingCategory(gui), new VacuumSealingCategory(gui), new KnappingCategory(gui),
 			new BlastFurnaceCategory(gui), new HotBlastStoveCategory(gui), new BessemerConverterCategory(gui),
 			new CrystalPullingCategory(gui), new CupellationCategory(gui), new ThermiteCategory(gui),
-			new PalladiumMembraneCategory(gui), new SinteringCategory(gui));
+			new PalladiumMembraneCategory(gui), new SinteringCategory(gui), new SeparatingCategory(gui));
 	}
 
 	@Override
@@ -152,6 +153,8 @@ public class RemixJeiPlugin implements IModPlugin {
 				recipes.getAllRecipesFor(ModRecipes.CRYSTAL_PULLING_TYPE.get()));
 			registration.addRecipes(ThermiteCategory.TYPE, recipes.getAllRecipesFor(ModRecipes.THERMITE_TYPE.get()));
 			registration.addRecipes(SinteringCategory.TYPE, recipes.getAllRecipesFor(ModRecipes.SINTERING_TYPE.get()));
+			registration.addRecipes(SeparatingCategory.TYPE,
+				recipes.getAllRecipesFor(ModRecipes.SEPARATING_TYPE.get()));
 		}
 		// the blast furnace (0.53.0): its stoves and converter have no recipes in data
 		registration.addRecipes(HotBlastStoveCategory.TYPE, HotBlastStoveCategory.all());
@@ -288,6 +291,7 @@ public class RemixJeiPlugin implements IModPlugin {
 		registration.addRecipeCatalyst(new ItemStack(ModPlatinum.PALLADIUM_MEMBRANE.get()),
 			PalladiumMembraneCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModHardMetals.SINTERING_CLAMP.get()), SinteringCategory.TYPE);
+		registration.addRecipeCatalyst(new ItemStack(ModRareEarths.SEPARATION_CELL.get()), SeparatingCategory.TYPE);
 		// a Pressurizer squeezes one way and, turned the other, seals in a vacuum
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.PRESSURIZER.get()), PressurizingCategory.TYPE,
 			VacuumSealingCategory.TYPE);

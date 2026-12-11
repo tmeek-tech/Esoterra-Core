@@ -1,5 +1,5 @@
 # The quest book Esoterra: Core installs for FTB Quests, made by tools/gen_quests.py.
-book 93946c3f90524827
+book 8f5c7cd55f753bb9
 chapter_groups.snbt
 chapters/acids.snbt
 chapters/aluminium.snbt
@@ -15,6 +15,7 @@ chapters/liquid_air.snbt
 chapters/moon.snbt
 chapters/pegmatites.snbt
 chapters/periodic_table.snbt
+chapters/rare_earths.snbt
 chapters/steel.snbt
 chapters/steel_column.snbt
 chapters/steel_furnace.snbt
