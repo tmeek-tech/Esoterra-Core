@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:platinum_nugget"
+    },
+    {
+      "fluid": "esoterra_core:aqua_regia",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:platinum_liquor",
+      "amount": 250
+    },
+    {
+      "item": "esoterra_core:black_residue",
+      "chance": 0.25
+    }
+  ],
+  "heatRequirement": "heated"
+}

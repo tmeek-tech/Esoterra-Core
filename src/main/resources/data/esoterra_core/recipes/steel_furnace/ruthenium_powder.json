@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "hot",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:ruthenium_tetroxide",
+      "amount": 25
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:ruthenium_powder"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ]
+}

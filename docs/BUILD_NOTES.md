@@ -12081,3 +12081,132 @@ Charging a Flow Cell through a wired circuit in a world, pulling germanium in a 
 transistors burning out in a hot biome were not played (GameTests drive them). Esoterra: Depths loaded with it and the
 jar on a real Forge server were not tried. Stage 1's bismuth sprinkler plugs, in card 6's table, were never built and
 are still to come.
+
+## 166. The platinum metals: ruthenium, rhodium, palladium, osmium, iridium and pure platinum (0.126.0)
+
+The fifth stage of the element goal (`design/periodic-table.md`, stage 5), with the two uses card 6's table gives it,
+the thermocouple and the palladium membrane, in the same version. Taran asked at 11:04 UTC on 2026-12-11 for stage 5
+and the rest to start by themselves ("Can you start stages 5 and the rest of them automatically?"), each in a fresh
+thread once the one before merges. Cards 46 to 50 (how rich crude platinum is, what escaping osmium tetroxide does, the
+metals' forms, how the membrane fails, how the thermocouple reads; memory: element-goal-stage-5) went up at about 11:30
+UTC, and card 51 (whether the membrane pushes its gases out itself) at about 12:40 UTC. None is answered yet, so this is
+built on Claude's pick of each. Built on dev ec1900a0 (0.125.0); the generator is `tools/gen_platinum.py`, run after
+`gen_refinery_uses`, with the drawings in `tools/art_platinum.py`, and the registry `ModPlatinum`.
+
+- **Crude platinum and aqua regia** (card 46): the platinum nugget washed out of red sand is now the **Crude Platinum
+  Nugget** (still `platinum_nugget`, still four to a platinum gauze, and still platinum for the goal, as Taran's "any
+  pure form counts" had it). **Aqua Regia** is 250 mB of nitric acid stirred with 750 of hydrochloric, an orange acid
+  that strips rust and soaks away as the others do. A nugget in a quarter bucket of it, heated, gives 250 mB of
+  **Platinum Liquor** and, one time in four, a **Black Residue** (`RESIDUE_CHANCE`).
+- **Platinum**: **ammonium chloride** stirred into the liquor brings down a yellow **Platinum Salt** (ammonium
+  chloroplatinate) and leaves **Palladium Liquor**; fired Hot the salt leaves a **Platinum Sponge** and gives off 50 mB
+  of chlorine, for a pipe on the Furnace. Nine sponges hot-pressed in a heated basin weld into a **Platinum Ingot**, as
+  platinum was worked before any furnace could melt it; ingots make a **Block of Platinum** and back.
+- **Palladium**: a bucket of palladium liquor and 100 mB of ammonia in a vat bring down a pale **Palladium Salt** and
+  leave a bucket of **Rhodium Liquor**; fired Hot the salt leaves a **Palladium Sponge** and gives 25 mB of ammonia
+  back. Nine sponges press into a **Palladium Ingot** (and a **Block of Palladium**); one pressed on its own is a
+  **Palladium Foil**.
+- **Rhodium**: a bucket of rhodium liquor boils down in a heated basin to a dark red **Rhodium Salt**. In a Steel
+  Furnace at Hot, 100 mB of hydrogen run over the salt in its chamber (`catalyst_lasts` 100) leaves a **Rhodium Sponge**
+  in the tray and 200 mB of hydrogen chloride. `SteelFurnaceBlockEntity.takesCoFeed` now lets hydrogen into the feed
+  only while a salt or oxide that a recipe runs it over lies in the chamber (`SteelFurnaceRecipe.findAll`, `pick`);
+  otherwise it waits as the second fluid, for trichlorosilane as before or a tetroxide (`takenSecondOverNothing`).
+- **The residue: osmium, ruthenium and iridium** (card 47): the black residue fused with soda ash and saltpetre in a
+  heated basin is a **Fused Residue**; in a vat with 250 mB of water and 50 of chlorine it gives off 25 mB each of
+  **Osmium Tetroxide** and **Ruthenium Tetroxide**, which the vat keeps, and leaves **Iridium Oxide**. In a Steel
+  Furnace at Hot, a tetroxide with 100 mB of hydrogen leaves **Osmium Powder** or **Ruthenium Powder** and 100 mB of
+  water; hydrogen over iridium oxide leaves an **Iridium Sponge** and water. Let loose (`Gases.escape`), osmium
+  tetroxide is a faintly yellow sinking cloud (`fluids/OsmiumTetroxideCloud`, 20 s a bucket) that blinds whatever
+  breathes it for eight seconds, refreshed while it breathes, and poisons it a little; ruthenium tetroxide is a golden
+  one (`RutheniumTetroxideCloud`) that weakens and sickens.
+- **Forms** (card 48): platinum and palladium as sponges, ingots and blocks; rhodium and iridium as sponges, osmium and
+  ruthenium as powders. Four crude nuggets give four platinum sponges, a palladium and a rhodium sponge, and from the
+  one black residue among them an osmium and a ruthenium powder and an iridium sponge. Their element tags take each
+  form, and the platinum tag the crude nugget, gauze, sponge, ingot, block and wire.
+- **The Thermocouple** (card 50; `platinum/ThermocoupleBlock`, `ThermocoupleBlockEntity`, `Thermocouples`): a platinum
+  ingot and a rhodium sponge hot-pressed in a heated basin are a **Platinum-Rhodium Ingot** (a tenth rhodium, as a Type
+  S thermocouple's is); the Coil Winder draws eight **Platinum Wire** or **Platinum-Rhodium Wire** from an ingot; the
+  two wires, an alumina and a redstone dust make a **Thermocouple**. It goes on a floor, wall or ceiling as a lever
+  does, onto any block a lever takes or any block with a block entity, sitting down onto a pipe or shaft as an anode
+  does (`SUNK`). Every half second it reads the block it is bolted to: the fluids a pipe carries and a tank, basin or
+  machine holds, each at its own temperature (or its heat tag's, if that is hotter); a Power Grid heater or part, or a
+  friction point, by its own temperature; a fire, a Furnace's chamber, a beehive oven or anything that heats a basin by
+  its heat (Warm 250 °C, Hot 700, Searing 1200, Blazing 1500); the air reads 20 °C. It gives weak power of 1 for every
+  100 °C, 15 at 1500 °C, to every side but the block it reads. Goggles show what it reads and its signal. Drawn as a
+  small terminal head on a white alumina sheath.
+- **The Palladium Membrane** (cards 49 and 51; `platinum/PalladiumMembrane`, `PalladiumMembraneBlock`,
+  `PalladiumMembraneBlockEntity`): a palladium foil between two steel fluid pipes and two steel sheets, a steel vessel
+  on two saddles with a flanged port at each end and one on top. It lies along the way it was placed and a wrench on
+  its top turns it; its ends turn with it (its ends' handler is made anew, so a pipe holding the old one lets go). Set
+  over heat as glassware is (`LabGlass.heatUnder`), it takes fuel gas, and only fuel gas, in at its ends into a tank of
+  1000 mB; Hot or hotter it parts it half into hydrogen and half into methane, 4 mB a tick at Hot, 8 at Searing and 16
+  at Blazing, as its two outlet tanks have room. The hydrogen's share is rounded down and the methane takes the rest,
+  so an odd mB of fuel gas is parted too. Each tick it pushes the hydrogen up into whatever takes fluid on its top and
+  the methane out of its ends into whatever takes it there (card 51's pick, as the feed's pressure drives a real one);
+  Create's pumps and pipes have no fluid handler, so nothing is pushed into a pump on an end, and a pump can still draw
+  either gas off.
+  Hydrogen in it below Hot, in fuel gas waiting or not yet let out, makes the foil brittle: after five seconds
+  (`CRACK_TICKS`) it cracks with a snap and a hiss and a puff of cloud, and a cracked one (`CRACKED`, drawn with a
+  forked split in its shell) takes nothing in and parts nothing until a palladium foil used on it mends it. Broken, a
+  cracked one comes away cracked (its loot table copies the state) and says so. Goggles show its three tanks and what
+  it is doing: splitting, cold, full, cracking in so many seconds, or cracked.
+- **Methane**: a gas of its own, as clear as fuel gas, burning in a Steel Furnace as fuel gas does (2 mB a tick,
+  Blazing) and in a Hot Blast Stove a little richer (0.7 °C a mB to fuel gas's 0.6); let loose it is a fuel gas cloud
+  that flashes at a flame.
+- **JEI**: a Palladium Membrane tab (`compat/jei/PalladiumMembraneCategory`), the membrane drawn over its fire, fuel gas
+  in and hydrogen and methane out, and its rates, ports and danger over its bar.
+- **Ponder** (`ponder/ThermocoupleScenes`, `MembraneScenes`; structures `thermocouple/intro`, `membrane/intro`): a
+  thermocouple bolted to a Furnace, wired to a lamp, its signal climbing as the fire goes from Warm to Searing and
+  dying with it, drawn closer in (1.25); and a membrane on a Furnace along the plate's north edge, a tank of fuel gas
+  and its pump at one end, a tank against the other end for its methane and one on its top for its hydrogen, the fire
+  going out with gas in it, the foil cracking and a foil mending it.
+- **Quests**: along the top of Acids, Aqua Regia (after nitric and hydrochloric acid), Pure Platinum, Palladium,
+  Rhodium, and Osmium, Iridium and Ruthenium, with The Thermocouple and The Palladium Membrane over them; and squares
+  for ruthenium, rhodium, palladium, osmium and iridium in the Periodic Table, platinum's now showing an ingot (265
+  quests, 50 squares). Every fact in them was checked: aqua regia named for dissolving gold, and the two Nobel medals
+  hidden in it in Copenhagen in 1940; no furnace melted platinum until the 1850s; palladium named for the asteroid
+  Pallas, sold unnamed in a London shop in 1803 and called a fake; rhodium's name from the Greek for rose; osmium the
+  densest element, named for its tetroxide's smell; iridium's layer in the clay that marks the dinosaurs' end;
+  ruthenium found in 1844 in Ural platinum and named for Russia; platinum and platinum-rhodium measuring furnaces since
+  1886; palladium letting only hydrogen through, and pure palladium cracking with hydrogen in it cold.
+- **Fixed on the way**: the membrane first left its gases for pumps to draw off, three pumps a membrane, and its Ponder
+  build of three pumps ran off the top of the screen: it now pushes them (card 51), and the scene needs one pump. A
+  membrane turned by a wrench kept giving pipes on its old ends its handler. An odd mB of fuel gas could stay in a
+  membrane forever (it parted only in steps of 2 mB), and crack it when the fire went out. A cracked membrane looked
+  whole. Temperatures in this stage's text and stage 4's gallium and germanium tooltips were written "C"; they are
+  "°C" as everywhere else, and the platinum ingot no longer says no furnace here could melt it (the Arc Furnace melts
+  titanium, a hundred degrees short of it). The rhodium salt was drawn pink: now a deeper red.
+
+**Checked** on 2026-12-11: `./gradlew build`: `esoterra-core-1.20.1-0.126.0.jar`, 12,532,577 bytes, SHA-256
+`601fe3fc…02f3db1e`, its `mods.toml` 0.126.0, holding the platinum classes, the two Ponder structures, the stage's
+recipes, the cracked membrane's model and the quest book. GameTests 859 plain, 867 of 867 with `-Pcompanions` and 859
+of 859 with `-Pquests`, all passing. Nine new tests, `PlatinumTests`: the routes are in place (aqua regia one to three; a
+crude nugget dissolved heated in a quarter bucket, a residue one time in four; the salts, sponges, foil, liquors,
+fused residue, tetroxides and iridium oxide; nine sponges hot-pressed into an ingot; platinum-rhodium, eight wires an
+ingot, and the thermocouple and membrane crafted); hydrogen in a Hot Steel Furnace goes in first over a rhodium salt or
+iridium oxide in its chamber and leaves their sponges in the tray with hydrogen chloride or water, leaves osmium powder
+beside osmium tetroxide, and with nothing in the chamber waits as the second fluid; the tetroxides blind and weaken
+and methane burns; a thermocouple gives 2 on a magma block, 10 or more on a tank of lava and nothing on water, lights a
+lamp and gives nothing to the block it reads; a membrane over lava parts 1000 mB of fuel gas into 500 of each at 4 mB
+a tick, its ends taking only fuel gas, its top nothing and its sides offering pipes nothing; one over a magma block
+cracks five seconds after fuel gas goes in, then takes nothing, and a foil mends it (one not cracked says so and keeps
+the foil); pumps feed a membrane and draw both gases off; tanks set against it take its hydrogen and methane, 999 mB
+parted to the last, and a tank of fuel gas at its other end takes none; and turned, its old end lets go of what a
+pipe held and its new ends take fuel gas. The generators write the same bytes run again (`gen_assets.py`;
+`gen_quests.py`, 16 chapters and 265 quests). In a dev client on a dev server the Ponder audit played both scenes
+through with no problems, the last time on the final code; the first film of the membrane's had its build of three
+pumps running off the top of the screen, and the second its methane tank standing in front of the membrane, before
+the build along the plate's edge. Every new block, item and fluid, and the membrane in each state, drawn by
+`tools/look_preview.py`. A review of the code then found the turned membrane's ends, the odd mB and the "C"
+temperatures, put right with the two tests above; `PlatinumTests` (9 of 9) and `PonderSchematicTests` passed again
+before the whole runs. Pictures in `builds/screenshots/0.126.0`.
+
+**Known gaps** (not to fix unless asked): cards 46 to 51 are unanswered, so crude platinum's richness, the tetroxides'
+harm, the metals' forms, the membrane's cracking and pushing and the thermocouple's scale are Claude's picks and can
+change. Real crude platinum holds far less of the other five metals, and real osmium tetroxide's harm lasts days, not
+seconds. The membrane pushes only into blocks that take fluid, so a pipe on its top or an end wants a pump to draw it
+off. A cracked membrane's item looks whole (its tooltip says it is cracked). A Create tank reads as its hottest fluid
+whatever block of it the thermocouple is on. The thermocouple on Power Grid's heaters and parts, a membrane in a
+world's pump line, and the platinum route in a world were not played (GameTests drive the rest). Esoterra: Depths
+loaded with it and the jar on a real Forge server were not tried. Stage 1's bismuth sprinkler plugs, in card 6's table,
+were never built and are still to come.

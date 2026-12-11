@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "axis=x,cracked=false": {
+      "model": "esoterra_core:block/palladium_membrane"
+    },
+    "axis=x,cracked=true": {
+      "model": "esoterra_core:block/palladium_membrane_cracked"
+    },
+    "axis=z,cracked=false": {
+      "model": "esoterra_core:block/palladium_membrane",
+      "y": 90
+    },
+    "axis=z,cracked=true": {
+      "model": "esoterra_core:block/palladium_membrane_cracked",
+      "y": 90
+    }
+  }
+}

@@ -267,63 +267,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Ruthenium"
-				"§744 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/ruthenium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 7.56d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Rhodium"
-				"§745 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/rhodium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 8.64d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Palladium"
-				"§746 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/palladium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 9.72d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Caesium"
 				"§755 · Alkali metal"
 				"§8Out of reach, for now"
@@ -694,44 +637,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 6.48d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Osmium"
-				"§776 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/osmium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 7.56d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Iridium"
-				"§777 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/iridium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 8.64d
 			y: 5.4d
 		}
 		{
@@ -2400,6 +2305,102 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Out of the black residue as its tetroxide, which hydrogen turns to powder. It's named for Ruthenia, old Latin for Russia, whose Ural platinum it was found in, in 1844."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/ruthenium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3C4DE0DABDDE805D"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "44 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/ruthenium"
+					criterion: ""
+					icon: "esoterra_core:ruthenium_powder"
+					id: "7E48C1836E565A50"
+					title: "Hold any pure ruthenium"
+					type: "advancement"
+				}
+			]
+			title: "Ruthenium"
+			x: 7.56d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Rhodium's liquor boils down to a dark red salt, and hydrogen leaves the metal. A thin coat of it is what makes white gold rings so bright."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/rhodium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "38B8E3F541C84FFD"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "45 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/rhodium"
+					criterion: ""
+					icon: "esoterra_core:rhodium_sponge"
+					id: "03892A4D50DF84E9"
+					title: "Hold any pure rhodium"
+					type: "advancement"
+				}
+			]
+			title: "Rhodium"
+			x: 8.64d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Ammonia brings it out of the liquor platinum leaves. Cold, palladium soaks up hundreds of times its own volume of hydrogen; hot, it lets it straight through."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/palladium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0DB4BF23F3486806"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "46 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/palladium"
+					criterion: ""
+					icon: "esoterra_core:palladium_sponge"
+					id: "22091BEACC9034A7"
+					title: "Hold any pure palladium"
+					type: "advancement"
+				}
+			]
+			title: "Palladium"
+			x: 9.72d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Galena's lead carries a little silver, and a cupel of bone ash soaks the lead away from it. Its symbol, Ag, is the Latin argentum, which Argentina is named for."
 			]
 			icon: {
@@ -2688,7 +2689,71 @@
 		{
 			dependencies: [ ]
 			description: [
-				"Washing red sand turns up crude platinum. Spanish miners found it in Colombian gold and called it platina, little silver: a nuisance that wouldn't melt, which they threw back into the rivers."
+				"The densest element there is: a litre of it would weigh over 22 kilograms. It's named from the Greek for smell, after the reek of its tetroxide."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/osmium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "06B62E3DCE7AE0BB"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "76 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/osmium"
+					criterion: ""
+					icon: "esoterra_core:osmium_powder"
+					id: "33B136412A3F6936"
+					title: "Hold any pure osmium"
+					type: "advancement"
+				}
+			]
+			title: "Osmium"
+			x: 7.56d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The metal acids touch least, named for the rainbow after its salts' colours. A thin layer of it in clay the world over marks the asteroid that ended the dinosaurs."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/iridium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "50B96F8A8D6F1C36"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "77 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/iridium"
+					criterion: ""
+					icon: "esoterra_core:iridium_sponge"
+					id: "571CDA849A53C4FF"
+					title: "Hold any pure iridium"
+					type: "advancement"
+				}
+			]
+			title: "Iridium"
+			x: 8.64d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Washing red sand turns up crude platinum, and aqua regia parts it pure. Spanish miners found it in Colombian gold and called it platina, little silver: a nuisance that wouldn't melt, which they threw back into the rivers."
 			]
 			icon: {
 				Count: 1b
@@ -2707,7 +2772,7 @@
 				{
 					advancement: "esoterra_core:elements/platinum"
 					criterion: ""
-					icon: "esoterra_core:platinum_nugget"
+					icon: "esoterra_core:platinum_ingot"
 					id: "729AF4F04FC361F3"
 					title: "Hold any pure platinum"
 					type: "advancement"

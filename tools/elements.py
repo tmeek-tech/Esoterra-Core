@@ -161,6 +161,11 @@ WHAT = {
     'bromine': ([], mr('bromine')),
     'krypton': (mr('krypton_ampoule'), mr('krypton')),
     'strontium': (mr('strontium_ingot', 'strontium_nugget', 'strontium_block'), mr('molten_strontium')),
+    # (0.126.0) ruthenium as the powder hydrogen leaves of its tetroxide, rhodium as sponge, palladium as sponge, ingot,
+    # block and foil
+    'ruthenium': (mr('ruthenium_powder'), []),
+    'rhodium': (mr('rhodium_sponge'), []),
+    'palladium': (mr('palladium_sponge', 'palladium_ingot', 'palladium_block', 'palladium_foil'), []),
     'silver': (mr('silver_ingot', 'silver_nugget', 'silver_block'), mr('molten_silver')),
     'cadmium': (mr('cadmium_ingot', 'cadmium_nugget', 'cadmium_block'), mr('molten_cadmium')),
     'indium': (mr('indium_ingot', 'indium_nugget', 'indium_block'), mr('molten_indium')),
@@ -172,7 +177,13 @@ WHAT = {
     'iodine': (mr('iodine'), []),
     'xenon': (mr('xenon_ampoule'), mr('xenon')),
     'barium': (mr('barium_ingot', 'barium_nugget', 'barium_block'), mr('molten_barium')),
-    'platinum': (mr('platinum_nugget', 'platinum_gauze'), []),
+    # (0.126.0) the platinum metals, the goal's fifth stage (gen_platinum): crude platinum counts as platinum, as it
+    # did before stage 5 (mostly platinum; Taran, 2026-12-10: "Any pure form counts"), and so do the sponges the fire or
+    # hydrogen leaves dry, as titanium's does, the ingots and blocks pressed from them, and the wire drawn from them
+    'osmium': (mr('osmium_powder'), []),
+    'iridium': (mr('iridium_sponge'), []),
+    'platinum': (mr('platinum_nugget', 'platinum_gauze', 'platinum_sponge', 'platinum_ingot', 'platinum_block',
+                    'platinum_wire'), []),
     'gold': (mc('gold_ingot', 'gold_nugget', 'gold_block') + cr('golden_sheet') + pg('golden_wire'),
              mr('molten_gold')),
     # mercury is a liquid, and its vapour is mercury too

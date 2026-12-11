@@ -17,6 +17,8 @@ import com.mcremix.fluids.HydrogenSulfideCloud;
 import com.mcremix.fluids.NitrogenCloud;
 import com.mcremix.fluids.NitrogenDioxideCloud;
 import com.mcremix.fluids.OxygenCloud;
+import com.mcremix.fluids.OsmiumTetroxideCloud;
+import com.mcremix.fluids.RutheniumTetroxideCloud;
 import com.mcremix.fluids.SeleniumDioxideCloud;
 import com.mcremix.fluids.SolventVapourCloud;
 import com.mcremix.fluids.SourGasCloud;
@@ -108,6 +110,13 @@ public class ModEntities {
 	// roasting acid sludge's selenium dioxide (0.124.0): a heavy yellow-green vapour that poisons and sickens
 	public static final EntityEntry<SeleniumDioxideCloud> SELENIUM_DIOXIDE_CLOUD = cloud("selenium_dioxide_cloud",
 		SeleniumDioxideCloud::new);
+
+	// the black residue's tetroxides (0.126.0): osmium's a heavy reeking vapour that blinds, ruthenium's a golden one that
+	// stings and breaks down into its black oxide
+	public static final EntityEntry<OsmiumTetroxideCloud> OSMIUM_TETROXIDE_CLOUD = cloud("osmium_tetroxide_cloud",
+		OsmiumTetroxideCloud::new);
+	public static final EntityEntry<RutheniumTetroxideCloud> RUTHENIUM_TETROXIDE_CLOUD = cloud(
+		"ruthenium_tetroxide_cloud", RutheniumTetroxideCloud::new);
 
 	private static <T extends GasCloud> EntityEntry<T> cloud(String name, EntityType.EntityFactory<T> factory) {
 		return REGISTRATE.<T>entity(name, factory, MobCategory.MISC)

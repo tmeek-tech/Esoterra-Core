@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "esoterra_core:platinum_wire"
+    },
+    {
+      "item": "esoterra_core:platinum_rhodium_wire"
+    },
+    {
+      "item": "esoterra_core:alumina"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:thermocouple"
+  }
+}

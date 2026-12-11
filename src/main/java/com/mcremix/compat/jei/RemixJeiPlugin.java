@@ -34,6 +34,8 @@ import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMachines;
 import com.mcremix.registry.ModOldMetals;
+import com.mcremix.platinum.PalladiumMembrane;
+import com.mcremix.registry.ModPlatinum;
 import com.mcremix.registry.ModRefinery;
 import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModSilicon;
@@ -115,7 +117,8 @@ public class RemixJeiPlugin implements IModPlugin {
 			new DistillingCategory(gui), new CoolingCategory(gui), FuelEngineCategory.diesel(gui), FuelEngineCategory.gasoline(gui), new LiquefyingCategory(gui),
 			new CoilingCategory(gui), new VacuumSealingCategory(gui), new KnappingCategory(gui),
 			new BlastFurnaceCategory(gui), new HotBlastStoveCategory(gui), new BessemerConverterCategory(gui),
-			new CrystalPullingCategory(gui), new CupellationCategory(gui), new ThermiteCategory(gui));
+			new CrystalPullingCategory(gui), new CupellationCategory(gui), new ThermiteCategory(gui),
+			new PalladiumMembraneCategory(gui));
 	}
 
 	@Override
@@ -150,6 +153,8 @@ public class RemixJeiPlugin implements IModPlugin {
 		}
 		// the blast furnace (0.53.0): its stoves and converter have no recipes in data
 		registration.addRecipes(HotBlastStoveCategory.TYPE, HotBlastStoveCategory.all());
+		// the palladium membrane (0.126.0): what it parts is its own, not data
+		registration.addRecipes(PalladiumMembraneCategory.TYPE, PalladiumMembrane.splits());
 		registration.addRecipes(BessemerConverterCategory.TYPE, BessemerConverterCategory.Display.all());
 		List<KilnHeatCategory.Display> heat = new ArrayList<>();
 		for (HeatLevel h : HeatLevel.VALUES)
@@ -278,6 +283,8 @@ public class RemixJeiPlugin implements IModPlugin {
 		registration.addRecipeCatalyst(ModSilicon.CRYSTAL_PULLER.asStack(), CrystalPullingCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModOldMetals.CUPEL.get()), CupellationCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModRefinery.THERMITE_CRUCIBLE.get()), ThermiteCategory.TYPE);
+		registration.addRecipeCatalyst(new ItemStack(ModPlatinum.PALLADIUM_MEMBRANE.get()),
+			PalladiumMembraneCategory.TYPE);
 		// a Pressurizer squeezes one way and, turned the other, seals in a vacuum
 		registration.addRecipeCatalyst(new ItemStack(ModBlocks.PRESSURIZER.get()), PressurizingCategory.TYPE,
 			VacuumSealingCategory.TYPE);

@@ -55,6 +55,7 @@ import com.mcremix.registry.ModRocket;
 import com.mcremix.registry.ModAssembly;
 import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModOven;
+import com.mcremix.registry.ModPlatinum;
 import com.mcremix.registry.ModCar;
 import com.mcremix.car.CarNetwork;
 import com.mcremix.fluids.TintNetwork;
@@ -119,6 +120,7 @@ public class McRemix {
 		ModHalogens.register();
 		ModRefinery.register(modBus);
 		ModRefineryUses.register(modBus);
+		ModPlatinum.register();
 		BronzeTools.register();
 		ModMoon.register(modBus);
 		ModRocket.register(modBus);

@@ -43,6 +43,8 @@
     "esoterra_core:rocket_decoupler",
     "esoterra_core:rocket_cargo_hold",
     "esoterra_core:rocket_nose",
-    "esoterra_core:fusion_heater"
+    "esoterra_core:fusion_heater",
+    "esoterra_core:platinum_block",
+    "esoterra_core:palladium_block"
   ]
 }

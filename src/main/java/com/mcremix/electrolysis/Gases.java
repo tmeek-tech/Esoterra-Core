@@ -17,7 +17,9 @@ import com.mcremix.fluids.HydrogenSulfideCloud;
 import com.mcremix.fluids.MercuryVapourCloud;
 import com.mcremix.fluids.NitrogenCloud;
 import com.mcremix.fluids.NitrogenDioxideCloud;
+import com.mcremix.fluids.OsmiumTetroxideCloud;
 import com.mcremix.fluids.OxygenCloud;
+import com.mcremix.fluids.RutheniumTetroxideCloud;
 import com.mcremix.fluids.SeleniumDioxideCloud;
 import com.mcremix.fluids.SourGasCloud;
 import com.mcremix.fluids.SulfurDioxideCloud;
@@ -46,7 +48,9 @@ import org.joml.Vector3f;
  * poisons and flashes at a flame, hydrogen sulfide as a deadly sinking cloud unseen when thick, sulfur dioxide as a
  * choking haze that kills plants, sulfur trioxide as a stinging acid fog that eats into metal, butadiene as a sinking
  * haze that flashes at a flame (0.71.0), potassium vapour burning off in a lilac flash (0.122.0), selenium dioxide as a
- * sinking yellow-green vapour that poisons (0.124.0), and the others (air
+ * sinking yellow-green vapour that poisons (0.124.0), osmium tetroxide as a sinking vapour that blinds and ruthenium
+ * tetroxide as a golden one that stings, and methane as fuel gas, a haze that flashes at a flame (0.126.0), and the
+ * others (air
  * and the compressed gases among them) with a hiss and nothing more. A vat is closed and keeps its gases for pipes to
  * draw off.
  */
@@ -94,6 +98,12 @@ public class Gases {
 				ArsenicFumeCloud.release(level, at, gas.getAmount());
 			else if (chemical == Chemical.SELENIUM_DIOXIDE)
 				SeleniumDioxideCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.OSMIUM_TETROXIDE)
+				OsmiumTetroxideCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.RUTHENIUM_TETROXIDE)
+				RutheniumTetroxideCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.METHANE)
+				FuelGasCloud.release(level, at, gas.getAmount());
 			else if (chemical == Chemical.TITANIUM_TETRACHLORIDE)
 				fume(level, at, gas.getAmount());
 			else if (chemical == Chemical.POTASSIUM_VAPOUR)

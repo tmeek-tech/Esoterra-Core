@@ -77,7 +77,9 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity implements IHaveG
 	/** What burns in it, and the °C each mB gives its bricks. */
 	public enum Gas {
 		BLAST_FURNACE_GAS(Chemical.BLAST_FURNACE_GAS, 0.2f), HYDROGEN(Chemical.HYDROGEN, 0.4f),
-		FUEL_GAS(Chemical.FUEL_GAS, 0.6f), ETHYLENE(Chemical.ETHYLENE, 0.6f);
+		FUEL_GAS(Chemical.FUEL_GAS, 0.6f), ETHYLENE(Chemical.ETHYLENE, 0.6f),
+		// (0.126.0) methane, fuel gas with its hydrogen taken out by a palladium membrane: richer than fuel gas
+		METHANE(Chemical.METHANE, 0.7f);
 
 		public final Chemical chemical;
 		public final float heat;

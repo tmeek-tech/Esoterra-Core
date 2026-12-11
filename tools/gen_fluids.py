@@ -213,6 +213,16 @@ LOOKS = {
     # ----- what stage 4's elements are for (0.125.0): vanadium electrolyte the clear deep blue of vanadyl sulfate, the
     # colour the Flow Cell's sight glasses show of its positive side when flat
     'vanadium_electrolyte': {'kind': 'clear', 'body': 0x2A5FC4, 'alpha': 205, 'light': 0x9CC0F4},
+    # ----- the platinum metals (0.126.0): aqua regia a clear orange, coloured by the nitrosyl chloride and chlorine it
+    # gives off; platinum liquor the orange-red of chloroplatinic acid, palladium liquor a browner red, rhodium liquor
+    # rose; osmium tetroxide a faint yellowish vapour, ruthenium's a stronger golden one; methane colourless
+    'aqua_regia': {'kind': 'clear', 'body': 0xE89A3C, 'alpha': 175, 'light': 0xFFE0A8},
+    'platinum_liquor': {'kind': 'clear', 'body': 0xCC6626, 'alpha': 195, 'light': 0xFFC892},
+    'palladium_liquor': {'kind': 'clear', 'body': 0xA4562E, 'alpha': 200, 'light': 0xF0B48C},
+    'rhodium_liquor': {'kind': 'clear', 'body': 0xC4466A, 'alpha': 195, 'light': 0xF6AEC4},
+    'osmium_tetroxide': {'kind': 'gas', 'body': 0xEEE8B8, 'alpha': (105, 145)},
+    'ruthenium_tetroxide': {'kind': 'gas', 'body': 0xE6B652, 'alpha': (115, 155)},
+    'methane': {'kind': 'gas', 'body': 0xEAEEF0, 'alpha': (95, 135)},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

@@ -117,7 +117,7 @@ public class SacrificialAnodeBlock extends FaceAttachedHorizontalDirectionalBloc
 	 * A floor model's box turned as the block's state turns its model, as vanilla's buttons are turned (x by 90 for a
 	 * wall and 180 for a ceiling, then y by the facing).
 	 */
-	static VoxelShape turned(double[] box, AttachFace face, Direction facing) {
+	public static VoxelShape turned(double[] box, AttachFace face, Direction facing) {
 		double[][] corners = new double[8][];
 		int i = 0;
 		for (int a = 0; a < 2; a++)

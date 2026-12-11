@@ -310,6 +310,16 @@ POWDERS = {
     'roasted_acid_sludge': ((0x96, 0x8A, 0x7E), (0.002, -0.006), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.18,
                             {'clumps': 4}),
     'red_selenium': ((0xB4, 0x36, 0x2A), (0.014, 0.000), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.12, {}),
+    # the platinum metals (0.126.0): the black residue aqua regia leaves, a dark grey grit glinting with the osmium and
+    # iridium grains in it; iridium oxide a blue-black powder; the platinum salt the bright yellow ammonium chloride brings
+    # down, a little crystalline; osmium a blue-grey powder, as the metal is the bluest of the white metals, in two heaps;
+    # ruthenium a plainer steel grey
+    'black_residue': ((0x5C, 0x5A, 0x5E), (0.000, -0.008), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.20, {'glints': 6}),
+    'iridium_oxide': ((0x5A, 0x62, 0x78), (-0.002, -0.012), [(8, 3, 8, 13, 6.2, 6.2, 1.0)], 0.14, {'clumps': 3}),
+    'platinum_salt': ((0xEC, 0xD2, 0x4A), (0.012, -0.002), [(8, 3, 8, 13, 6.2, 6.4, 1.0)], 0.12, {'glints': 3}),
+    'osmium_powder': ((0x80, 0x8C, 0xA2), (-0.004, -0.012),
+                      [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 5, 10, 13, 4.2, 4.2, 1.0)], 0.12, {'glints': 5}),
+    'ruthenium_powder': ((0x88, 0x8A, 0x90), (-0.002, -0.008), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.14, {'glints': 4}),
 }
 
 
@@ -522,6 +532,14 @@ CRYSTALS = {
     'tellurium': ((0xBA, 0xBC, 0xC0), (-0.002, -0.010),
                   [('chunk', 2, 3), ('chunk_small', 9, 3), ('chunk_small', 11, 8), ('chunk', 1, 8), ('chunk_big', 5, 7)],
                   (0xD4, 0xD6, 0xDA)),
+    # the platinum metals (0.126.0): the palladium salt pale buff-yellow chunks, as ammonia brings it down; the rhodium
+    # salt small dark red crystals, some paler, as rhodium chloride sets out of its rose liquor
+    'palladium_salt': ((0xE4, 0xD4, 0x8C), (0.008, -0.006),
+                       [('chunk_small', 2, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8),
+                        ('chunk_big', 5, 7)], (0xF2, 0xEA, 0xC2)),
+    'rhodium_salt': ((0x98, 0x2E, 0x38), (0.014, -0.004),
+                     [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
+                      ('chunk_small', 6, 7), ('chunk_small', 10, 9), ('chunk_small', 4, 11)], (0xB8, 0x50, 0x5A)),
 }
 
 
@@ -645,6 +663,24 @@ BEADS = {
     'telluride_frit': ((0x72, 0x68, 0x74), (0.004, -0.008),
                        [('granule', 4, 2), ('granule_wide', 9, 3), ('granule_small', 1, 7), ('granule', 6, 7),
                         ('granule_wide', 10, 9), ('granule', 3, 11)], (0xD6, 0xB4, 0x52)),
+    # the platinum metals (0.126.0): the fused residue, olive-brown frit flecked with the orange of the ruthenate in it;
+    # the sponges the fire or hydrogen leaves, each laid out its own way: platinum a warm grey, palladium paler,
+    # rhodium a cool bright grey, iridium a darker grey with the faintest yellow in it
+    'fused_residue': ((0x72, 0x6C, 0x54), (0.004, -0.004),
+                      [('granule', 3, 2), ('granule_small', 9, 2), ('granule_wide', 9, 6), ('granule', 1, 7),
+                       ('granule_wide', 5, 8), ('granule_small', 11, 11), ('granule', 3, 11)], (0xD6, 0x8E, 0x3E)),
+    'platinum_sponge': ((0xA8, 0xA6, 0xA4), (0.000, -0.008),
+                        [('granule', 4, 2), ('granule_wide', 9, 3), ('granule_small', 1, 7), ('granule', 6, 7),
+                         ('granule_wide', 10, 9), ('granule', 3, 11)], None),
+    'palladium_sponge': ((0xBE, 0xBE, 0xBA), (-0.002, -0.008),
+                         [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),
+                          ('granule', 5, 7), ('granule_small', 2, 11), ('granule_wide', 6, 11)], None),
+    'rhodium_sponge': ((0xB0, 0xB6, 0xBE), (-0.004, -0.010),
+                       [('granule', 3, 2), ('granule_small', 9, 2), ('granule_wide', 9, 6), ('granule', 1, 7),
+                        ('granule_wide', 5, 8), ('granule_small', 11, 11), ('granule', 3, 11)], None),
+    'iridium_sponge': ((0x9E, 0xA0, 0x9C), (0.002, -0.006),
+                       [('granule_wide', 3, 2), ('granule', 10, 3), ('granule', 2, 7), ('granule_small', 8, 7),
+                        ('granule_wide', 9, 10), ('granule', 4, 11)], None),
     # the iron catalyst: fused magnetite, dark steel-grey granules, some flecked with the alumina in it
     'iron_catalyst': ((0x54, 0x56, 0x5E), (-0.004, -0.010),
                       [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),

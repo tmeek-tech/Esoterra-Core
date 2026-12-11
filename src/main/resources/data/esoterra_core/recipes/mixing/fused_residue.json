@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:black_residue"
+    },
+    {
+      "item": "esoterra_core:soda_ash"
+    },
+    {
+      "item": "esoterra_core:saltpetre"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:fused_residue"
+    }
+  ],
+  "heatRequirement": "heated"
+}

@@ -1,0 +1,38 @@
+{
+  "type": "create:compacting",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:palladium_sponge"
+    },
+    {
+      "item": "esoterra_core:palladium_sponge"
+    },
+    {
+      "item": "esoterra_core:palladium_sponge"
+    },
+    {
+      "item": "esoterra_core:palladium_sponge"
+    },
+    {
+      "item": "esoterra_core:palladium_sponge"
+    },
+    {
+      "item": "esoterra_core:palladium_sponge"
+    },
+    {
+      "item": "esoterra_core:palladium_sponge"
+    },
+    {
+      "item": "esoterra_core:palladium_sponge"
+    },
+    {
+      "item": "esoterra_core:palladium_sponge"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:palladium_ingot"
+    }
+  ]
+}

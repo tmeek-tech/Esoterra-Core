@@ -11,6 +11,8 @@
     "esoterra_core:gallium_ingot",
     "esoterra_core:cadmium_ingot",
     "esoterra_core:indium_ingot",
-    "esoterra_core:thallium_ingot"
+    "esoterra_core:thallium_ingot",
+    "esoterra_core:platinum_ingot",
+    "esoterra_core:palladium_ingot"
   ]
 }

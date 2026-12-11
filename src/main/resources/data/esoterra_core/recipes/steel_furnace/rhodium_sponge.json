@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "hot",
+  "processingTime": 100,
+  "catalyst_lasts": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:rhodium_salt"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:rhodium_sponge"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen_chloride",
+      "amount": 200
+    }
+  ]
+}

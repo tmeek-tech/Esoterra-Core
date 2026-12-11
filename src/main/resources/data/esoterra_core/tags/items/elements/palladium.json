@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:palladium_sponge",
+    "esoterra_core:palladium_ingot",
+    "esoterra_core:palladium_block",
+    "esoterra_core:palladium_foil"
+  ]
+}

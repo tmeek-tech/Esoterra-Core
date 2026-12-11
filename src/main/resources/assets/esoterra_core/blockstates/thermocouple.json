@@ -1,0 +1,110 @@
+{
+  "variants": {
+    "face=floor,facing=north,sunk=false": {
+      "model": "esoterra_core:block/thermocouple"
+    },
+    "face=floor,facing=north,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk"
+    },
+    "face=floor,facing=east,sunk=false": {
+      "model": "esoterra_core:block/thermocouple",
+      "y": 90
+    },
+    "face=floor,facing=east,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk",
+      "y": 90
+    },
+    "face=floor,facing=south,sunk=false": {
+      "model": "esoterra_core:block/thermocouple",
+      "y": 180
+    },
+    "face=floor,facing=south,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk",
+      "y": 180
+    },
+    "face=floor,facing=west,sunk=false": {
+      "model": "esoterra_core:block/thermocouple",
+      "y": 270
+    },
+    "face=floor,facing=west,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk",
+      "y": 270
+    },
+    "face=wall,facing=north,sunk=false": {
+      "model": "esoterra_core:block/thermocouple",
+      "x": 90
+    },
+    "face=wall,facing=north,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk",
+      "x": 90
+    },
+    "face=wall,facing=east,sunk=false": {
+      "model": "esoterra_core:block/thermocouple",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,sunk=false": {
+      "model": "esoterra_core:block/thermocouple",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,sunk=false": {
+      "model": "esoterra_core:block/thermocouple",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,sunk=false": {
+      "model": "esoterra_core:block/thermocouple",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=east,sunk=false": {
+      "model": "esoterra_core:block/thermocouple",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=south,sunk=false": {
+      "model": "esoterra_core:block/thermocouple",
+      "x": 180
+    },
+    "face=ceiling,facing=south,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk",
+      "x": 180
+    },
+    "face=ceiling,facing=west,sunk=false": {
+      "model": "esoterra_core:block/thermocouple",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,sunk=true": {
+      "model": "esoterra_core:block/thermocouple_sunk",
+      "x": 180,
+      "y": 90
+    }
+  }
+}

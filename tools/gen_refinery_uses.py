@@ -353,11 +353,11 @@ def lang():
         'item.esoterra_core.germanium_npn_transistor': 'Germanium NPN Transistor',
         'item.esoterra_core.germanium_npn_transistor.tooltip.summary': (
             'For a _circuit board_, as the first transistors were made. It _switches on at 0.3 V_, half what a '
-            'silicon BJT needs, but _burns out at 90 C_: a warm board wants a fan.'),
+            'silicon BJT needs, but _burns out at 90 °C_: a warm board wants a fan.'),
         'item.esoterra_core.germanium_pnp_transistor': 'Germanium PNP Transistor',
         'item.esoterra_core.germanium_pnp_transistor.tooltip.summary': (
             'For a _circuit board_, as the first transistors were made. It _switches on at 0.3 V_, half what a '
-            'silicon BJT needs, but _burns out at 90 C_: a warm board wants a fan.'),
+            'silicon BJT needs, but _burns out at 90 °C_: a warm board wants a fan.'),
         'esoterra_core.jei.crystal_pulling.crucible_kept': 'Back in for the next charge %s%% of the time: carbon wears thin rather than cracking',
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))

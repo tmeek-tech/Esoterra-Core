@@ -1271,6 +1271,61 @@ c.q('gunpowder', -1, 1, 'Gunpowder', 'Made, not hunted', [
 	"alchemists stumbled on in the 9th century while looking for an elixir of life. One of their books warns it had "
 	"burnt alchemists' hands and faces, and the house down. The creepers can keep theirs.",
 ], [item('esoterra_core:saltpetre')], deps=['sulfur', 'nitric'], optional=True)
+# (0.126.0) the platinum metals, the element goal's fifth stage (gen_platinum), along the top: aqua regia over nitric
+# and hydrochloric acid, the platinum it parts out of crude nuggets, then palladium and rhodium out of what the
+# platinum leaves, and to the left the residue's osmium, ruthenium and iridium; over them, their uses
+c.q('aqua_regia', -1, -1, 'Aqua Regia', 'Royal water', [
+	"Stir one part nitric acid into three of hydrochloric for aqua regia, 'royal water', named for dissolving gold, "
+	"the king of metals. Neither acid can alone: the nitric acid takes the metal and the chloride holds on to it.",
+	"In 1940 a chemist in Copenhagen hid two gold Nobel medals from the invading army by dissolving them in it. The "
+	"bottle sat on a shelf all through the war; afterwards the gold was brought back out and the medals cast again.",
+], [item('esoterra_core:aqua_regia_bucket')], deps=['nitric', 'hydrochloric'])
+c.q('pure_platinum', -1, -2, 'Pure Platinum', 'Brought down yellow', [
+	"Heat a crude platinum nugget in a quarter bucket of aqua regia and it dissolves into orange platinum liquor. One "
+	"nugget in four leaves a black residue behind: keep it.",
+	"Ammonium chloride, ammonia meeting hydrogen chloride in a vat, brings the platinum down as a yellow salt. Fired "
+	"{Hot}, the salt leaves platinum sponge; hot-press nine into an ingot. No furnace could melt platinum until the "
+	"1850s, so it was worked just like this: sponge, pressed and hammered while white hot.",
+], [item('esoterra_core:platinum_ingot')], deps=['aqua_regia', 'liquid_air:ammonia'])
+c.q('palladium', 0, -2, 'Palladium', 'Named for an asteroid', [
+	"The liquor the platinum leaves is palladium's. A bucket of it and a little ammonia in a vat bring the palladium "
+	"down as a pale salt, and leave rhodium's rose-red liquor. Fired {Hot}, the salt leaves palladium sponge: press "
+	"it flat for a foil.",
+	"It's named for the asteroid Pallas, found only months before. Its finder sold the first of it anonymously in a "
+	"London shop, and another chemist declared it a fake, platinum and mercury.",
+], [item('esoterra_core:palladium_sponge')], deps=['pure_platinum', 'glass_lab:vat'])
+c.q('rhodium', 1, -2, 'Rhodium', 'Rose red', [
+	"Boil rhodium's liquor down in a heated basin to a dark red salt. Lay it in a {Hot} Steel Furnace's chamber and "
+	"run hydrogen through: it leaves rhodium sponge, and the hydrogen comes out as hydrogen chloride.",
+	"Rhodium is Greek for rose, after its salts' colour. Most of it goes into cars' exhaust catalysts, and it often "
+	"costs more than any other metal.",
+], [item('esoterra_core:rhodium_sponge')], deps=['palladium', 'steel_furnace:flow', 'electrolysis:chlorine'])
+c.q('residue', -2, -2, 'Osmium, Iridium and Ruthenium', 'What aqua regia leaves', [
+	"The black residue is three metals no acid touches. Fuse it in a heated basin with soda ash and saltpetre, which "
+	"soda ash and nitric acid make, then stir it into water under chlorine in a vat: osmium and ruthenium boil off as "
+	"their tetroxides, and iridium stays behind as its oxide. Hydrogen in a {Hot} Steel Furnace takes the oxygen out "
+	"of all three.",
+	"Osmium is the densest metal there is, named from the Greek for smell after its tetroxide's reek. Keep that in "
+	"pipes: let loose, it blinds for a while.",
+], [item('esoterra_core:osmium_powder'), item('esoterra_core:ruthenium_powder'),
+	item('esoterra_core:iridium_sponge')],
+	deps=['pure_platinum', 'glass_lab:caustic', 'steel_furnace:flow', 'electrolysis:chlorine'])
+c.q('thermocouple', 1, -3, 'The Thermocouple', 'Heat into redstone', [
+	"Press a platinum ingot and a rhodium sponge together over a heated basin for platinum-rhodium, a tenth rhodium, "
+	"and draw both metals into wire on the Coil Winder. Joined in an alumina sheath they make a thermocouple: bolt it "
+	"to anything hot for a redstone signal of 1 for every 100 °C, 15 at 1500 °C.",
+	"Two different metals joined make a tiny voltage that grows with the heat. Platinum against platinum-rhodium has "
+	"been measuring furnaces since 1886.",
+	"@Ponder: the thermocouple.",
+], [item('esoterra_core:thermocouple')], deps=['rhodium', 'aluminium:alumina', 'electricity:power_grid'])
+c.q('membrane', 0, -3, 'The Palladium Membrane', 'Only hydrogen gets through', [
+	"Hot palladium lets hydrogen soak straight through it, and nothing else. Set a Palladium Membrane over a fire "
+	"and pump fuel gas in at an end: it pushes the hydrogen out of its top and the methane out of its ends, into "
+	"tanks set against them. Methane burns as hot as fuel gas, so nothing's wasted.",
+	"Hydrogen in it below {Hot} makes the palladium brittle, and in seconds it cracks. Heat it first, let it run dry "
+	"before the fire dies, and mend a cracked one with a palladium foil.",
+	"@Ponder: the palladium membrane.",
+], [item('esoterra_core:palladium_membrane')], deps=['palladium', 'crude_oil:cracking', 'steel:steel'])
 
 # ---------------------------------------------------------------- 13. Titanium
 # salt and sodium went to Electrolysis and silicon to Electricity in 0.98.0
@@ -1700,6 +1755,19 @@ ELEMENT_QUESTS = {
 		"Fired out of celestine from the lead veins, as the first strontium ore came out of the lead mines at "
 		"Strontian, the Scottish village it's named for. Its salts are what burn red in fireworks.",
 	]),
+	# (0.126.0) the platinum metals, the goal's fifth stage (gen_platinum)
+	'ruthenium': ('esoterra_core:ruthenium_powder', [
+		"Out of the black residue as its tetroxide, which hydrogen turns to powder. It's named for Ruthenia, old Latin "
+		"for Russia, whose Ural platinum it was found in, in 1844.",
+	]),
+	'rhodium': ('esoterra_core:rhodium_sponge', [
+		"Rhodium's liquor boils down to a dark red salt, and hydrogen leaves the metal. A thin coat of it is what makes "
+		"white gold rings so bright.",
+	]),
+	'palladium': ('esoterra_core:palladium_sponge', [
+		"Ammonia brings it out of the liquor platinum leaves. Cold, palladium soaks up hundreds of times its own volume "
+		"of hydrogen; hot, it lets it straight through.",
+	]),
 	'silver': ('esoterra_core:silver_ingot', [
 		"Galena's lead carries a little silver, and a cupel of bone ash soaks the lead away from it. Its symbol, Ag, is "
 		"the Latin argentum, which Argentina is named for.",
@@ -1725,9 +1793,18 @@ ELEMENT_QUESTS = {
 		"Barite is named from the Greek for heavy. In 1603 a shoemaker in Bologna who dabbled in alchemy roasted some "
 		"with charcoal and got barium sulfide, a stone that glowed in the dark.",
 	]),
-	'platinum': ('esoterra_core:platinum_nugget', [
-		"Washing red sand turns up crude platinum. Spanish miners found it in Colombian gold and called it platina, "
-		"little silver: a nuisance that wouldn't melt, which they threw back into the rivers.",
+	'osmium': ('esoterra_core:osmium_powder', [
+		"The densest element there is: a litre of it would weigh over 22 kilograms. It's named from the Greek for "
+		"smell, after the reek of its tetroxide.",
+	]),
+	'iridium': ('esoterra_core:iridium_sponge', [
+		"The metal acids touch least, named for the rainbow after its salts' colours. A thin layer of it in clay the "
+		"world over marks the asteroid that ended the dinosaurs.",
+	]),
+	'platinum': ('esoterra_core:platinum_ingot', [
+		"Washing red sand turns up crude platinum, and aqua regia parts it pure. Spanish miners found it in Colombian "
+		"gold and called it platina, little silver: a nuisance that wouldn't melt, which they threw back into the "
+		"rivers.",
 	]),
 	'gold': ('minecraft:gold_ingot', [
 		"Crush gold quartz and the gold comes free. All the gold ever mined would fit in a cube about 22 metres on a "
