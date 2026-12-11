@@ -1,0 +1,16 @@
+{
+  "type": "esoterra_core:boiling",
+  "heatRequirement": "heated",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:ytterbium_liquor",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:ytterbium_oxide"
+    }
+  ]
+}

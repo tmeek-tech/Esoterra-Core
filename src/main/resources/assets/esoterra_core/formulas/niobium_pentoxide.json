@@ -1,0 +1,22 @@
+{
+  "formula": "Nb2O5",
+  "items": [
+    "esoterra_core:niobium_oxide"
+  ],
+  "atoms": [
+    {
+      "l": "Nb",
+      "x": 0,
+      "y": 0,
+      "q": "5+",
+      "n": "2"
+    },
+    {
+      "l": "O",
+      "x": 2.6,
+      "y": 0,
+      "q": "2-",
+      "n": "5"
+    }
+  ]
+}

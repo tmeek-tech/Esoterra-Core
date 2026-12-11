@@ -35,6 +35,7 @@ import com.mcremix.registry.ModRefineryUses;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModPegmatites;
+import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModSilicon;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -161,8 +162,20 @@ public class ModPonderPlugin implements PonderPlugin {
 				ModHardMetals.TUNGSTEN_FILAMENT, ModdedBlocks.BASIN_HEATER)
 			.addStoryBoard("element_heater/intro", HeaterScenes::intro, HEAT, PowerGridPonderTags.ELECTRIC_DEVICES);
 		entries.forComponents(ModHardMetals.SINTERING_CLAMP, ModHardMetals.PRESSED_MOLYBDENUM_BAR,
-				ModHardMetals.PRESSED_TUNGSTEN_BAR)
+				ModHardMetals.PRESSED_TUNGSTEN_BAR, ModRareEarths.PRESSED_TANTALUM_BAR)
 			.addStoryBoard("sintering_clamp/intro", SinteringScenes::intro, PowerGridPonderTags.ELECTRIC_DEVICES);
+		// (0.129.0) the separation bank, for its cell, its extractant and the two liquors that need the longest banks;
+		// the thermite crucible for the charges that make the rare earths' buttons
+		entries.forComponents(ModRareEarths.SEPARATION_CELL, ModFluids.chemical(Chemical.EXTRACTANT).bucket(),
+				ModFluids.chemical(Chemical.LIGHT_RARE_EARTH_LIQUOR).bucket(),
+				ModFluids.chemical(Chemical.HEAVY_RARE_EARTH_LIQUOR).bucket())
+			.addStoryBoard("separation_cell/intro", SeparationScenes::intro, AllCreatePonderTags.FLUIDS,
+				AllCreatePonderTags.KINETIC_APPLIANCES);
+		entries.forComponents(ModRareEarths.NIOBIUM_THERMITE)
+			.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
+		for (String element : ModRareEarths.CALCIUM_REDUCED)
+			helper.forComponents(McRemix.asResource(element + "_charge"))
+				.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
 		entries.forComponents(ModBlocks.KILN, tar, spirit)

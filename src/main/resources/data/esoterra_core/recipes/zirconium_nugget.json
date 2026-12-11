@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/zirconium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:zirconium_nugget",
+    "count": 9
+  }
+}

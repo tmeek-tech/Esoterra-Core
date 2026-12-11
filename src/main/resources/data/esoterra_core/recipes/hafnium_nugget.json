@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/hafnium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:hafnium_nugget",
+    "count": 9
+  }
+}

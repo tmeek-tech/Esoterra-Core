@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:separating",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:columbite_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:tantalum_liquor",
+      "amount": 60
+    },
+    {
+      "fluid": "esoterra_core:niobium_liquor",
+      "amount": 190
+    }
+  ],
+  "gaps": [
+    0,
+    1
+  ]
+}

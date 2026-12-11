@@ -1,0 +1,20 @@
+{
+  "formula": "YPO4",
+  "items": [
+    "esoterra_core:xenotime"
+  ],
+  "atoms": [
+    {
+      "l": "Y",
+      "x": 0,
+      "y": 0,
+      "q": "3+"
+    },
+    {
+      "l": "PO4",
+      "x": 2.0,
+      "y": 0,
+      "q": "3-"
+    }
+  ]
+}

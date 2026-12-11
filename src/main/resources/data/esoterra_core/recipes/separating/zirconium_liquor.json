@@ -1,0 +1,18 @@
+{
+  "type": "esoterra_core:separating",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:zirconium_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:hafnium_liquor",
+      "amount": 25
+    }
+  ],
+  "gaps": [
+    4
+  ]
+}

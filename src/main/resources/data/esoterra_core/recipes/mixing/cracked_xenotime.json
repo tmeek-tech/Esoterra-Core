@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:xenotime"
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:cracked_xenotime"
+    }
+  ],
+  "heatRequirement": "superheated"
+}

@@ -1445,7 +1445,7 @@ c.q('lithium_carbonate', 1, 0, 'Lithium Carbonate', 'Roasted, leached, brought d
 c.q('lithium', 2, 0, 'Lithium', 'The lightest metal', [
 	"Hydrochloric acid turns the carbonate into lithium chloride, giving off carbon dioxide. Melt the chloride {Hot} "
 	"and an Electrolyser splits it as it splits molten salt: lithium at one electrode, chlorine at the other. That's "
-	"how Bunsen and Matthiessen freed the first real lump of it, in 1855.",
+	"how the first real lump of it was freed, in 1855.",
 	"It floats on water and fizzes away in it, so keep it dry.",
 ], [item('esoterra_core:lithium_ingot')], deps=['lithium_carbonate', 'acids:hydrochloric', 'electrolysis:sodium'])
 c.q('alums', 1, 1, 'Alums', 'Settled out a metal at a time', [
@@ -1471,8 +1471,8 @@ c.q('caesium', 3, 1, 'Caesium', 'Rubidium, only more so', [
 	"Pollucite is named for Pollux: on Elba it turned up beside a mineral named for his twin, Castor.",
 ], [item('esoterra_core:caesium_ampoule')], deps=['rubidium'])
 c.q('plates', 2, -1, 'The Plates', 'Cobalt on aluminium, coke on copper', [
-	"Grind lithium carbonate with cobalt oxide and fire the blend {Searing} for lithium cobalt oxide, found in 1980 in "
-	"John Goodenough's lab at Oxford. A Deployer spreads it on aluminium sheet for the positive plate. Petroleum coke "
+	"Grind lithium carbonate with cobalt oxide and fire the blend {Searing} for lithium cobalt oxide, found at Oxford "
+	"in 1980. A Deployer spreads it on aluminium sheet for the positive plate. Petroleum coke "
 	"on copper sheet makes the negative plate, which soaks the lithium up between its layers as the cell charges.",
 ], [item('esoterra_core:cathode_sheet'), item('esoterra_core:anode_sheet')],
 	deps=['lithium_carbonate', 'hard_metals:cobalt', 'crude_oil:pet_coke', 'aluminium:aluminium'])
@@ -1505,7 +1505,108 @@ c.q('battery', 4, -2, 'The Lithium Battery', 'Eight Batteries in one', [
 	"@Goggles show its charge and its heat.",
 ], [item('esoterra_core:lithium_battery')], deps=['cell', 'aluminium:al_casing', 'hard_metals:nickel'], **MILESTONE)
 
-# ---------------------------------------------------------------- 15. Titanium
+# ---------------------------------------------------------------- 15. The Rare Earths
+# (0.129.0) the element goal's eighth stage (gen_rare_earths; card 77's pick, a chapter of its own after The
+# Pegmatites): the heavy sand and its grains along the middle row into the bank, which the extractant over it fills;
+# the bank opens the three liquors to its right, monazite's light rare earths over xenotime's heavy ones over
+# columbite's pair, and red mud's scandium under them; zirconium under the grains, and hafnium, which needs both it and
+# the bank, between them. Monazite's thorium over it and its cast metals to its right; xenotime's buttons to its right,
+# and the distilled four between the cast metals (their lanthanum) and xenotime (three of their oxides)
+c = Chapter('rare_earths', 'The Rare Earths', 'Too alike to part in one step', 'esoterra_core:separation_cell')
+c.q('heavy_sand', 0, 0, 'Heavy Sand', 'What settles with stream tin', [
+	"Stream tin, the cassiterite pebbles under rivers, lies with every other grain heavy enough to settle out with it: "
+	"heavy sand. Digging stream tin turns some up a fifth of the time, more with Fortune, and crushing the block half "
+	"the time. Black columbite comes up now and then too.",
+	"In the 1880s monazite sand turned up in ships' ballast from Brazil, and the thorium in it, wanted for gas lamps, "
+	"started the whole rare earth industry.",
+], [item('esoterra_core:heavy_sand'), item('esoterra_core:columbite')], deps=['hearth:tin_lead'])
+c.q('grains', 1, 0, 'Three Grains', 'Sorted by a magnet', [
+	"Run heavy sand under Power Grid's Electromagnet, on a depot or belt, and it pulls out the grains that are only "
+	"faintly magnetic: honey-brown monazite and xenotime. What's left is zircon, which no magnet tugs at all.",
+], [item('esoterra_core:monazite'), item('esoterra_core:xenotime'), item('esoterra_core:zircon')],
+	deps=['heavy_sand', 'electricity:generator'])
+c.q('extractant', 2, -1, 'The Extractant', 'Fished out of kerosene', [
+	"Warm kerosene straight off a column, stirred with caustic soda, gives up its naphthenic acids as a soap. Sulfuric "
+	"acid frees the acid, and kerosene thins it into extractant, as Chinese plants have parted yttrium since the "
+	"1970s.",
+], [item('esoterra_core:extractant_bucket')], deps=['steel_column:draw', 'glass_lab:caustic', 'acids:sulfuric'])
+c.q('bank', 2, 0, 'The Separation Bank', 'One step, cell after cell', [
+	"Rare earths are so alike that no single step parts them, so a bank repeats one step cell after cell. Set "
+	"Separation Cells end to end, up to 32, with a turning Mechanical Mixer two blocks over each, and fill them with "
+	"extractant. It stays put, but for a millibucket lost with each bucket of liquor.",
+	"Start on columbite: in hot hydrofluoric acid it gives a liquor a bank of three parts into tantalum and niobium. "
+	"Pour it in at either end, and each element comes out at its own cell, counted from that end.",
+	"@Ponder: the separation bank.",
+	"@Goggles on a cell show what it gives, and what a short bank loses.",
+], [item('esoterra_core:tantalum_liquor_bucket')],
+	deps=['grains', 'extractant', 'steel:steel_parts', 'electricity:hydrofluoric'], **MILESTONE)
+c.q('thorium', 3, -2, 'Thorium', 'What monazite holds back', [
+	"The thorium hydroxide monazite leaves behind turns to the fluoride in hydrofluoric acid, and takes calcium's "
+	"road to a button, like the heavy rare earths.",
+	"It's radioactive, if slowly, and gas lamps once glowed white on a mantle of its oxide.",
+], [item('esoterra_core:thorium_button')],
+	deps=['light', 'steel:thermite', 'electrolysis:calcium', 'electricity:hydrofluoric'])
+c.q('light', 3, -1, 'Monazite', 'The light rare earths', [
+	"Crack monazite in hot caustic soda and take it up in hydrochloric acid, which leaves thorium behind now and "
+	"then. Bleach, chlorine stirred into caustic soda in a vat, lifts out the cerium as yellow ceric hydroxide.",
+	"A bank of 12 parts the rest: gadolinium, samarium, neodymium, then praseodymium four cells on, and lanthanum. "
+	"Neodymium and praseodymium were taken for one element, didymium, for over forty years.",
+], [item('esoterra_core:neodymium_liquor_bucket')],
+	deps=['bank', 'glass_lab:caustic', 'acids:hydrochloric', 'electrolysis:chlorine'])
+c.q('heavy', 3, 0, 'Xenotime', 'The heavy rare earths', [
+	"Xenotime only cracks in caustic soda at {Blazing}. Take it up in sulfuric acid with zinc dust: zinc drops "
+	"europium to a lower charge, and its sulfate falls out.",
+	"A bank of 24 parts the rest, the heaviest first and yttrium last, as naphthenic acid takes yttrium least of all.",
+], [item('esoterra_core:yttrium_liquor_bucket')],
+	deps=['bank', 'steel_furnace:blazing', 'acids:sulfuric', 'acids:cadmium'])
+c.q('niobium_tantalum', 3, 1, 'Niobium and Tantalum', 'A father and his daughter', [
+	"Niobium's liquor boils dry to its oxide. Two of that with aluminium powder make a thermite charge, and the "
+	"crucible leaves a niobium button. Tantalum's liquor with sylvite brings down a salt that molten sodium, heated, "
+	"turns to powder: press it into bars and sinter them, as tungsten is.",
+	"Chemists took the two for one element from 1809 to 1844, then named them for Tantalus and his daughter Niobe.",
+], [item('esoterra_core:niobium_button'), item('esoterra_core:tantalum_bar')],
+	deps=['bank', 'steel:thermite', 'hard_metals:sintering', 'electrolysis:sodium', 'steel_column:potassium'])
+c.q('scandium', 3, 2, 'Scandium', 'A trace in the red mud', [
+	"Take red mud up in hydrochloric acid and a bank of two finds its trace of scandium. Its fluoride takes calcium's "
+	"road to a button.",
+], [item('esoterra_core:scandium_button')],
+	deps=['bank', 'aluminium:liquor', 'acids:hydrochloric', 'steel:thermite', 'electrolysis:calcium'])
+c.q('zirconium', 1, 1, 'Zirconium', "Rutile's road", [
+	"Press zircon with coke and pitch into briquettes and chlorinate them in a {Blazing} Steel Furnace, as rutile is. "
+	"Molten magnesium in a vat takes the tetrachloride to a sponge, and the Arc Furnace melts that into ingots.",
+	"Zircon outlasts the rock it grew in: grains of it 4.4 billion years old are the oldest bits of the Earth ever "
+	"found.",
+], [item('esoterra_core:zirconium_ingot')],
+	deps=['grains', 'steel_furnace:blazing', 'electrolysis:magnesium', 'glass_lab:vat', 'glass_lab:tar_cuts',
+		'titanium:arc'])
+c.q('hafnium', 2, 1, 'Hafnium', "Zirconium's twin", [
+	"Zirconium tetrachloride in water makes a liquor whose few parts of hafnium a bank of five takes out. Boil "
+	"hafnium's liquor dry to hafnia, and it goes zirconium's way to the metal.",
+	"Reactor fuel is clad in zirconium, which neutrons pass straight through, but only once its hafnium is out: "
+	"hafnium soaks them up.",
+], [item('esoterra_core:hafnium_ingot')], deps=['zirconium', 'bank'])
+c.q('cast', 4, -1, 'Cast Rare Earths', 'Split by current', [
+	"An element liquor boils dry to its oxide in a heated basin, and ceric hydroxide fires {Hot} into ceria. An "
+	"Electrolyser splits the oxide into molten metal, to cast as aluminium is: lanthanum, cerium, praseodymium or "
+	"neodymium.",
+	"Neodymium for magnets is still made just so, out of its oxide in a bath of molten salts.",
+], [item('esoterra_core:lanthanum_ingot'), item('esoterra_core:neodymium_ingot')],
+	deps=['light', 'electrolysis:electrolyser', 'hearth:molds'])
+c.q('distilled', 4, 0, 'Boiled Off Lanthanum', 'Samarium, europium, thulium, ytterbium', [
+	"These four boil far below lanthanum. Stir one's oxide with a lanthanum ingot in a {Blazing} basin: the lanthanum "
+	"takes the oxygen, and the metal boils off, to set as crystals only on a coil condenser fitted to the basin.",
+	"Fire europium's sulfate {Searing} for its oxide first.",
+], [item('esoterra_core:samarium_crystal'), item('esoterra_core:europium_crystal')],
+	deps=['cast', 'heavy', 'steel_furnace:blazing', 'glass_lab:iodine'])
+c.q('buttons', 4, 1, 'Calcium Buttons', 'A fluoride and a spark', [
+	"Hydrofluoric acid brings the fluoride down out of an element liquor. Shapeless-craft it with three calcium "
+	"nuggets into a charge, and a Thermite Crucible lights it: calcium takes the fluorine and leaves a button of "
+	"gadolinium, terbium, dysprosium, holmium, erbium, lutetium or yttrium.",
+	"@Ponder: the Thermite Crucible.",
+], [item('esoterra_core:yttrium_button')],
+	deps=['heavy', 'steel:thermite', 'electrolysis:calcium', 'electricity:hydrofluoric'])
+
+# ---------------------------------------------------------------- 16. Titanium
 # salt and sodium went to Electrolysis and silicon to Electricity in 0.98.0
 c = Chapter('titanium', 'Titanium', 'The top tier, if you can keep it cool', 'esoterra_core:titanium_ingot')
 c.q('black_sand', 0, 0, 'Black Sand', 'Crushed ilmenite', [
@@ -1556,7 +1657,7 @@ c.q('ti_pressurizer', 5, 1, 'The Titanium Pressurizer', 'Four times the pace', [
 	"any titanium machine, though, so past about 128 RPM it wants a water cooler.",
 ], [item('esoterra_core:titanium_pressurizer')], deps=['ti_parts'], optional=True)
 
-# ---------------------------------------------------------------- 16. The Moon
+# ---------------------------------------------------------------- 17. The Moon
 c = Chapter('moon', 'The Moon', 'Up, across and down again', 'esoterra_core:rocket_nose')
 c.q('lox', 0, 0, 'Liquid Oxygen', 'Most of a rocket', [
 	"The liquefier takes the air column's oxygen as it takes air: squeezed, chilled and let through the Expansion "
@@ -1643,7 +1744,7 @@ c.q('fusion', 4, -0.5, 'Fusion Heater', 'Moon dust, burning', [
 	"@Ponder: the Fusion Heater.",
 ], [item('esoterra_core:fusion_heater')], deps=['rock'])
 
-# ---------------------------------------------------------------- 17. Decor, Dyes and Off-Roading
+# ---------------------------------------------------------------- 18. Decor, Dyes and Off-Roading
 # Taran, 0.94.0: decor, dyes and off-roaders in one chapter. Decor along the top, the dyes (earth colours, then the
 # coal tar dyes) on the left, the off-roader on the right.
 c = Chapter('decor', 'Decor, Dyes and Off-Roading', 'Colour, decoration and a car to drive', 'esoterra_core:offroader_wheel')
@@ -1763,7 +1864,7 @@ c.q('drive', 9, 0.5, 'Off-Roader', 'Built where it stands', [
 	deps=['wheel', 'chassis', 'engine', 'body'], **MILESTONE)
 
 
-# ---------------------------------------------------------------- 18. The Periodic Table
+# ---------------------------------------------------------------- 19. The Periodic Table
 # (0.120.0, Taran, 2026-12-10: the modpack's goal is to collect every element on the periodic table) one square per
 # element, laid out as the table from tools/elements.py, with lanthanum to lutetium and actinium to lawrencium in two
 # rows under it (card 1: a quest book chapter). Holding any pure form of an element ticks its square (card 2: any pure
@@ -2054,6 +2155,86 @@ ELEMENT_QUESTS = {
 	'bismuth': ('esoterra_core:bismuth_crystal', [
 		"Native bismuth turns up in tin ore. It was taken for tin or lead until 1753, and only in 2003 was it found to be "
 		"radioactive, barely: half of it will decay in over a billion times the age of the universe.",
+	]),
+	# (0.129.0) the rare earths, the goal's eighth stage (gen_rare_earths)
+	'scandium': ('esoterra_core:scandium_button', [
+		"Red mud, what's left of bauxite once its alumina is out, holds a trace a short bank finds. Mendeleev left a gap "
+		"for it in 1871 and guessed its weight; found eight years later in Scandinavia, it fit almost exactly.",
+	]),
+	'yttrium': ('esoterra_core:yttrium_button', [
+		"Last out of xenotime's bank. It's one of four elements named for Ytterby, the Swedish quarry village whose black "
+		"rock gave up the first rare earth ever found, in 1794.",
+	]),
+	'zirconium': ('esoterra_core:zirconium_ingot', [
+		"Zircon goes titanium's way, chlorinated and taken by magnesium. Its name is the Persian for gold-coloured, after "
+		"the gem, and nuclear fuel is clad in it because neutrons pass it by.",
+	]),
+	'niobium': ('esoterra_core:niobium_button', [
+		"Columbite's bank gives up its liquor, and thermite does the rest. It was found in 1801 and named columbium, for "
+		"America, and in 1949 it officially took the name of Niobe, daughter of Tantalus.",
+	]),
+	'lanthanum': ('esoterra_core:lanthanum_ingot', [
+		"Last out of monazite's bank, and cast from the Electrolyser's melt. Its name means to lie hidden: it hid in "
+		"cerium's oxide until 1839.",
+	]),
+	'cerium': ('esoterra_core:cerium_ingot', [
+		"Bleach lifts it out of monazite's liquor on its own. Named for Ceres, found two years before it in 1801, it "
+		"sparks when scratched, which is what a lighter's flint does.",
+	]),
+	'praseodymium': ('esoterra_core:praseodymium_ingot', [
+		"Out four cells past neodymium, its twin. Its name means green twin, for its green salts.",
+	]),
+	'neodymium': ('esoterra_core:neodymium_ingot', [
+		"Out of monazite's bank, its name the Greek for new twin. With iron and boron it makes the strongest magnets "
+		"there are, in phone speakers, hard drives and electric car motors.",
+	]),
+	'samarium': ('esoterra_core:samarium_crystal', [
+		"Boiled off lanthanum. It's named for the mineral samarskite, itself named for a Russian mining officer: the "
+		"first element named, if at second hand, for a person.",
+	]),
+	'europium': ('esoterra_core:europium_crystal', [
+		"Zinc brings it out of xenotime's liquor before the bank ever sees it. Named for Europe, its glow is the red of "
+		"old colour TVs and the marks on euro notes only ultraviolet shows.",
+	]),
+	'gadolinium': ('esoterra_core:gadolinium_button', [
+		"The first out of both banks. Below about 20 °C it's magnetic, and its compounds sharpen MRI scans.",
+	]),
+	'terbium': ('esoterra_core:terbium_button', [
+		"Another of Ytterby's four, out of xenotime's bank. Its glow is the green in fluorescent lamps.",
+	]),
+	'dysprosium': ('esoterra_core:dysprosium_button', [
+		"Out of xenotime's bank, its name the Greek for hard to get at. A little of it keeps neodymium magnets strong "
+		"when they run hot, as in electric car motors.",
+	]),
+	'holmium': ('esoterra_core:holmium_button', [
+		"Out of xenotime's bank, and named for Stockholm. No element is more strongly magnetic, so it tips the poles of "
+		"the strongest magnets.",
+	]),
+	'erbium': ('esoterra_core:erbium_button', [
+		"Out of xenotime's bank, and named for Ytterby too. Its salts are rose pink, and erbium in glass fibre boosts the "
+		"light carrying the internet across oceans.",
+	]),
+	'thulium': ('esoterra_core:thulium_crystal', [
+		"Boiled off lanthanum. Named for Thule, the ancient name for the far north, it's the scarcest rare earth that "
+		"isn't radioactive.",
+	]),
+	'ytterbium': ('esoterra_core:ytterbium_crystal', [
+		"Boiled off lanthanum, the fourth element named for Ytterby. Lasers made of glass fibre laced with it cut steel.",
+	]),
+	'lutetium': ('esoterra_core:lutetium_button', [
+		"First out of xenotime's bank: the heaviest and hardest rare earth, named for Lutetia, Paris's Roman name.",
+	]),
+	'hafnium': ('esoterra_core:hafnium_ingot', [
+		"A bank of five takes it out of zirconium's liquor. It hid unnoticed in zirconium ores until 1923, and it's named "
+		"for Copenhagen, where it was found.",
+	]),
+	'tantalum': ('esoterra_core:tantalum_bar', [
+		"First out of columbite's bank, then pressed and sintered. Named for Tantalus, who stood in water he could never "
+		"drink, as it sits in acid and takes none up; most of it goes into the tiny capacitors in phones.",
+	]),
+	'thorium': ('esoterra_core:thorium_button', [
+		"Left behind when acid takes monazite up. It's named for Thor, and it's radioactive, slowly: half of it will "
+		"still be here in 14 billion years.",
 	]),
 }
 

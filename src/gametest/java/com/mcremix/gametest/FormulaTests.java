@@ -118,7 +118,11 @@ public class FormulaTests {
 	static final Set<Chemical> MIXTURES = EnumSet.of(Chemical.COAL_TAR, Chemical.PITCH, Chemical.CRUDE_OIL,
 		Chemical.HEAVY_OIL, Chemical.HOT_HEAVY_OIL, Chemical.FUEL_OIL, Chemical.BITUMEN,
 		// lepidolite's liquor, and the alum liquor recrystallised from it, hold the alums of three metals (0.128.0)
-		Chemical.LEPIDOLITE_LIQUOR, Chemical.ALUM_LIQUOR);
+		Chemical.LEPIDOLITE_LIQUOR, Chemical.ALUM_LIQUOR,
+		// monazite's and xenotime's liquors hold a dozen rare earths each, columbite's two metals' fluoride acids, and
+		// red mud's iron, aluminium, titanium and a trace of scandium (0.129.0)
+		Chemical.MONAZITE_LIQUOR, Chemical.LIGHT_RARE_EARTH_LIQUOR, Chemical.HEAVY_RARE_EARTH_LIQUOR,
+		Chemical.COLUMBITE_LIQUOR, Chemical.RED_MUD_LIQUOR);
 
 	/**
 	 * The chemicals that are elements on their own, which show their Bohr models (0.118.0; mercury since 0.121.0,
@@ -193,6 +197,11 @@ public class FormulaTests {
 		minerals.put("spodumene", "LiAlSi2O6");
 		minerals.put("lepidolite", "KLi2AlSi4O10F2");
 		minerals.put("pollucite", "CsAlSi2O6");
+		// and the heavy sand's (0.129.0), monazite and xenotime as their commonest ends
+		minerals.put("zircon", "ZrSiO4");
+		minerals.put("monazite", "CePO4");
+		minerals.put("xenotime", "YPO4");
+		minerals.put("columbite", "FeNb2O6");
 		minerals.forEach((id, written) -> {
 			StructuralFormula formula = index.of(new ItemStack(ForgeRegistries.ITEMS.getValue(McRemix.asResource(id))));
 			h.assertTrue(formula != null && formula.formula().equals(written),

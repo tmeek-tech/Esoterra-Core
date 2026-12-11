@@ -1,0 +1,21 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "blazing",
+  "processingTime": 100,
+  "catalyst_lasts": 200,
+  "ingredients": [
+    {
+      "item": "esoterra_core:hafnium_briquette"
+    },
+    {
+      "fluid": "esoterra_core:chlorine",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:hafnium_tetrachloride",
+      "amount": 100
+    }
+  ]
+}

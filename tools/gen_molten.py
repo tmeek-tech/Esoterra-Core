@@ -234,6 +234,18 @@ LOOKS = {
                  'dross': (0xD4B8C8, 0.8, 0.1)},
     'caesium': {'kind': 'mirror', 'ramp': [0x9A8250, 0xBAA068, 0xD6BC86, 0xECD6A6, 0xFAEECC], 'tone': 0.55,
                 'contrast': 1.6},
+    # the rare earths (0.129.0): four metals cast from the Electrolyser's melt between 795 C and 1,024 C, hot enough
+    # that their troughs glow orange under a silver skin, as antimony's do: lanthanum a soft silver under a grey
+    # dross; cerium duller, its dross the pale yellow of ceria; praseodymium with a greenish skin; neodymium a bright
+    # silver with a violet-grey one
+    'lanthanum': {'kind': 'mirror', 'ramp': [0x82848A, 0x9EA0A6, 0xBABCC0, 0xD6D8DA, 0xF0F1F2], 'tone': 0.55,
+                  'dross': (0xC8C6BE, 0.8, 0.08), 'glow': 0xE8925A},
+    'cerium': {'kind': 'mirror', 'ramp': [0x7E7C78, 0x9A9892, 0xB6B4AE, 0xD2D0CA, 0xEEECE6], 'tone': 0.54,
+               'dross': (0xD8CC9E, 0.8, 0.1), 'glow': 0xE08A52},
+    'praseodymium': {'kind': 'mirror', 'ramp': [0x80847C, 0x9CA096, 0xB8BCB2, 0xD4D8CE, 0xEEF0EA], 'tone': 0.55,
+                     'dross': (0xA8B48A, 0.8, 0.1), 'glow': 0xE8945C},
+    'neodymium': {'kind': 'mirror', 'ramp': [0x84828A, 0xA09EA6, 0xBCBAC2, 0xD8D6DC, 0xF0EFF2], 'tone': 0.55,
+                  'dross': (0xB8B0C8, 0.8, 0.08), 'glow': 0xF09C62},
 }
 
 

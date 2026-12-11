@@ -216,6 +216,31 @@ WHAT = {
     # heat-tinted titanium block is titanium
     'bismuth': (mr('bismuth_ingot', 'bismuth_nugget', 'bismuth_block', 'bismuth_crystal', 'native_bismuth'),
                 mr('molten_bismuth')),
+    # (0.129.0) the separation bank, the goal's eighth stage (gen_rare_earths): the four cast metals in every form;
+    # the four distilled off lanthanum as their crystals; the nine calcium frees from their fluorides, and niobium, as
+    # buttons; zirconium and hafnium as the Kroll process leaves them and as ingots; tantalum as molybdenum is
+    'scandium': (mr('scandium_button'), []),
+    'yttrium': (mr('yttrium_button'), []),
+    'zirconium': (mr('zirconium_sponge', 'zirconium_ingot', 'zirconium_nugget', 'zirconium_block'), []),
+    'niobium': (mr('niobium_button'), []),
+    'lanthanum': (mr('lanthanum_ingot', 'lanthanum_nugget', 'lanthanum_block'), mr('molten_lanthanum')),
+    'cerium': (mr('cerium_ingot', 'cerium_nugget', 'cerium_block'), mr('molten_cerium')),
+    'praseodymium': (mr('praseodymium_ingot', 'praseodymium_nugget', 'praseodymium_block'),
+                     mr('molten_praseodymium')),
+    'neodymium': (mr('neodymium_ingot', 'neodymium_nugget', 'neodymium_block'), mr('molten_neodymium')),
+    'samarium': (mr('samarium_crystal'), []),
+    'europium': (mr('europium_crystal'), []),
+    'gadolinium': (mr('gadolinium_button'), []),
+    'terbium': (mr('terbium_button'), []),
+    'dysprosium': (mr('dysprosium_button'), []),
+    'holmium': (mr('holmium_button'), []),
+    'erbium': (mr('erbium_button'), []),
+    'thulium': (mr('thulium_crystal'), []),
+    'ytterbium': (mr('ytterbium_crystal'), []),
+    'lutetium': (mr('lutetium_button'), []),
+    'hafnium': (mr('hafnium_sponge', 'hafnium_ingot', 'hafnium_nugget', 'hafnium_block'), []),
+    'tantalum': (mr('tantalum_powder', 'pressed_tantalum_bar', 'tantalum_bar'), []),
+    'thorium': (mr('thorium_button'), []),
 }
 
 

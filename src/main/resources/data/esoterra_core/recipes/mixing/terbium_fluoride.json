@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:terbium_liquor",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:hydrofluoric_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:terbium_fluoride"
+    }
+  ]
+}

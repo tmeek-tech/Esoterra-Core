@@ -16,6 +16,14 @@
     "esoterra_core:molten_strontium",
     "esoterra_core:flowing_molten_strontium",
     "esoterra_core:molten_barium",
-    "esoterra_core:flowing_molten_barium"
+    "esoterra_core:flowing_molten_barium",
+    "esoterra_core:molten_lanthanum",
+    "esoterra_core:flowing_molten_lanthanum",
+    "esoterra_core:molten_cerium",
+    "esoterra_core:flowing_molten_cerium",
+    "esoterra_core:molten_praseodymium",
+    "esoterra_core:flowing_molten_praseodymium",
+    "esoterra_core:molten_neodymium",
+    "esoterra_core:flowing_molten_neodymium"
   ]
 }

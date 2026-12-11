@@ -14,6 +14,12 @@
     "esoterra_core:indium_nugget",
     "esoterra_core:thallium_nugget",
     "esoterra_core:nickel_nugget",
-    "esoterra_core:lithium_nugget"
+    "esoterra_core:lithium_nugget",
+    "esoterra_core:lanthanum_nugget",
+    "esoterra_core:cerium_nugget",
+    "esoterra_core:praseodymium_nugget",
+    "esoterra_core:neodymium_nugget",
+    "esoterra_core:zirconium_nugget",
+    "esoterra_core:hafnium_nugget"
   ]
 }

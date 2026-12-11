@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:hot_kerosene",
+      "amount": 500
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:kerosene",
+      "amount": 450
+    },
+    {
+      "fluid": "esoterra_core:naphthenic_soap",
+      "amount": 100
+    }
+  ]
+}

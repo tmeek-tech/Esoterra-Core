@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:cracked_xenotime"
+    },
+    {
+      "item": "esoterra_core:zinc_dust"
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:heavy_rare_earth_liquor",
+      "amount": 250
+    },
+    {
+      "item": "esoterra_core:europium_sulfate",
+      "chance": 0.25
+    }
+  ]
+}

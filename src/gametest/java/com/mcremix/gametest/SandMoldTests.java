@@ -137,11 +137,14 @@ public class SandMoldTests {
 
 	/**
 	 * 0.82.0 (Taran: better molten metal textures): every molten metal ships its own still and flowing textures, and a
-	 * full mold's item shows its own metal's. The item's model picks by the metal's place in MoltenMetal, a 32nd for
-	 * each (McRemixClient's "metal" property), so its overrides must list the metals in that order.
+	 * full mold's item shows its own metal's. The item's model picks by the metal's place in MoltenMetal, a 64th for
+	 * each since 0.129.0 (McRemixClient's "metal" property), so its overrides must list the metals in that order, and
+	 * there may be no more than 64: a property past 1 is clamped.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void aFullMoldShowsItsOwnMetal(GameTestHelper h) {
+		h.assertTrue(MoltenMetal.values().length <= 64, "a mold's model tells 64 metals apart, not "
+			+ MoltenMetal.values().length);
 		for (MoltenMetal metal : MoltenMetal.values())
 			for (String file : new String[] { "_still.png", "_flow.png", "_still.png.mcmeta", "_flow.png.mcmeta" })
 				h.assertTrue(Files.exists(resource("textures", "block", "molten_" + metal.id + file)),
@@ -157,7 +160,7 @@ public class SandMoldTests {
 		for (String mold : new String[] { "sand_ingot_mold", "sand_block_mold" }) {
 			JsonArray overrides = json("models", "item", mold + ".json").getAsJsonArray("overrides");
 			for (MoltenMetal metal : MoltenMetal.values()) {
-				float value = (metal.ordinal() + 1) / 32f;
+				float value = (metal.ordinal() + 1) / 64f;
 				// as Minecraft picks: the last override every predicate of which the item meets
 				String drawn = null;
 				for (JsonElement entry : overrides) {

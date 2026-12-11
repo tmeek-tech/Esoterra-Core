@@ -47,6 +47,8 @@
     "esoterra_core:fusion_heater",
     "esoterra_core:platinum_block",
     "esoterra_core:palladium_block",
-    "esoterra_core:nickel_block"
+    "esoterra_core:nickel_block",
+    "esoterra_core:zirconium_block",
+    "esoterra_core:hafnium_block"
   ]
 }

@@ -1,0 +1,406 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "rare_earths"
+	group: ""
+	icon: "esoterra_core:separation_cell"
+	id: "512CCDF2AD4A2135"
+	images: [ ]
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"417852A32B92B847"
+			]
+			description: [
+				"Stream tin, the cassiterite pebbles under rivers, lies with every other grain heavy enough to settle out with it: heavy sand. Digging stream tin turns some up a fifth of the time, more with Fortune, and crushing the block half the time. Black columbite comes up now and then too."
+				""
+				"In the 1880s monazite sand turned up in ships' ballast from Brazil, and the thorium in it, wanted for gas lamps, started the whole rare earth industry."
+			]
+			id: "287893EEAACEF539"
+			rewards: [ ]
+			subtitle: "What settles with stream tin"
+			tasks: [
+				{
+					id: "2FA8813F626EAEC0"
+					item: "esoterra_core:heavy_sand"
+					type: "item"
+				}
+				{
+					id: "6AB524418EAF743D"
+					item: "esoterra_core:columbite"
+					type: "item"
+				}
+			]
+			title: "Heavy Sand"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"287893EEAACEF539"
+				"319C7C5E0FF2477D"
+			]
+			description: [
+				"Run heavy sand under Power Grid's Electromagnet, on a depot or belt, and it pulls out the grains that are only faintly magnetic: honey-brown monazite and xenotime. What's left is zircon, which no magnet tugs at all."
+			]
+			id: "3E28286104A20D91"
+			rewards: [ ]
+			subtitle: "Sorted by a magnet"
+			tasks: [
+				{
+					id: "0323B97234CFC5E6"
+					item: "esoterra_core:monazite"
+					type: "item"
+				}
+				{
+					id: "34C2A058C34353FC"
+					item: "esoterra_core:xenotime"
+					type: "item"
+				}
+				{
+					id: "551CFBDF229FCCE7"
+					item: "esoterra_core:zircon"
+					type: "item"
+				}
+			]
+			title: "Three Grains"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7B195200D9D3485B"
+				"2F5032893F65C980"
+				"1507D5C8C34759E1"
+			]
+			description: [
+				"Warm kerosene straight off a column, stirred with caustic soda, gives up its naphthenic acids as a soap. Sulfuric acid frees the acid, and kerosene thins it into extractant, as Chinese plants have parted yttrium since the 1970s."
+			]
+			id: "4C0009DAABD56663"
+			rewards: [ ]
+			subtitle: "Fished out of kerosene"
+			tasks: [
+				{
+					id: "34683D7D9B1E148D"
+					item: "esoterra_core:extractant_bucket"
+					type: "item"
+				}
+			]
+			title: "The Extractant"
+			x: 3.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"3E28286104A20D91"
+				"4C0009DAABD56663"
+				"6A4065E4125B400F"
+				"1B81ED06F8F94D10"
+			]
+			description: [
+				"Rare earths are so alike that no single step parts them, so a bank repeats one step cell after cell. Set Separation Cells end to end, up to 32, with a turning Mechanical Mixer two blocks over each, and fill them with extractant. It stays put, but for a millibucket lost with each bucket of liquor."
+				""
+				"Start on columbite: in hot hydrofluoric acid it gives a liquor a bank of three parts into tantalum and niobium. Pour it in at either end, and each element comes out at its own cell, counted from that end."
+				""
+				"&7Ponder: the separation bank.&r"
+				""
+				"&7Goggles on a cell show what it gives, and what a short bank loses.&r"
+			]
+			id: "3C2BED1CD629B24F"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "One step, cell after cell"
+			tasks: [
+				{
+					id: "3B3373DDDFC17946"
+					item: "esoterra_core:tantalum_liquor_bucket"
+					type: "item"
+				}
+			]
+			title: "The Separation Bank"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3D66BBF783082FDE"
+				"4573077A5B22F693"
+				"29E9B28C439CF5B5"
+				"1B81ED06F8F94D10"
+			]
+			description: [
+				"The thorium hydroxide monazite leaves behind turns to the fluoride in hydrofluoric acid, and takes calcium's road to a button, like the heavy rare earths."
+				""
+				"It's radioactive, if slowly, and gas lamps once glowed white on a mantle of its oxide."
+			]
+			id: "714F2CD0B369F874"
+			rewards: [ ]
+			subtitle: "What monazite holds back"
+			tasks: [
+				{
+					id: "5C8BFA787036752B"
+					item: "esoterra_core:thorium_button"
+					type: "item"
+				}
+			]
+			title: "Thorium"
+			x: 5.25d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"3C2BED1CD629B24F"
+				"2F5032893F65C980"
+				"235B86F05A44489C"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"Crack monazite in hot caustic soda and take it up in hydrochloric acid, which leaves thorium behind now and then. Bleach, chlorine stirred into caustic soda in a vat, lifts out the cerium as yellow ceric hydroxide."
+				""
+				"A bank of 12 parts the rest: gadolinium, samarium, neodymium, then praseodymium four cells on, and lanthanum. Neodymium and praseodymium were taken for one element, didymium, for over forty years."
+			]
+			id: "3D66BBF783082FDE"
+			rewards: [ ]
+			subtitle: "The light rare earths"
+			tasks: [
+				{
+					id: "6EBA7B1444B86F1B"
+					item: "esoterra_core:neodymium_liquor_bucket"
+					type: "item"
+				}
+			]
+			title: "Monazite"
+			x: 5.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"3C2BED1CD629B24F"
+				"5AF40633E36AE46C"
+				"1507D5C8C34759E1"
+				"3B89F19BA6E7B4C5"
+			]
+			description: [
+				"Xenotime only cracks in caustic soda at &bBlazing&r. Take it up in sulfuric acid with zinc dust: zinc drops europium to a lower charge, and its sulfate falls out."
+				""
+				"A bank of 24 parts the rest, the heaviest first and yttrium last, as naphthenic acid takes yttrium least of all."
+			]
+			id: "45C658B22C5E8891"
+			rewards: [ ]
+			subtitle: "The heavy rare earths"
+			tasks: [
+				{
+					id: "1BD31D5B22649A4F"
+					item: "esoterra_core:yttrium_liquor_bucket"
+					type: "item"
+				}
+			]
+			title: "Xenotime"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3C2BED1CD629B24F"
+				"4573077A5B22F693"
+				"41B74F95F1D9CB60"
+				"4EA5CCF85AF6EEFD"
+				"1575D98197519990"
+			]
+			description: [
+				"Niobium's liquor boils dry to its oxide. Two of that with aluminium powder make a thermite charge, and the crucible leaves a niobium button. Tantalum's liquor with sylvite brings down a salt that molten sodium, heated, turns to powder: press it into bars and sinter them, as tungsten is."
+				""
+				"Chemists took the two for one element from 1809 to 1844, then named them for Tantalus and his daughter Niobe."
+			]
+			id: "3BA5BABF5A56A16C"
+			rewards: [ ]
+			subtitle: "A father and his daughter"
+			tasks: [
+				{
+					id: "5E6944CDB0709A72"
+					item: "esoterra_core:niobium_button"
+					type: "item"
+				}
+				{
+					id: "3A0CA80BF6922FDA"
+					item: "esoterra_core:tantalum_bar"
+					type: "item"
+				}
+			]
+			title: "Niobium and Tantalum"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"3C2BED1CD629B24F"
+				"109BD4CCCD1F5D59"
+				"235B86F05A44489C"
+				"4573077A5B22F693"
+				"29E9B28C439CF5B5"
+			]
+			description: [
+				"Take red mud up in hydrochloric acid and a bank of two finds its trace of scandium. Its fluoride takes calcium's road to a button."
+			]
+			id: "49AD70C9095B4D2D"
+			rewards: [ ]
+			subtitle: "A trace in the red mud"
+			tasks: [
+				{
+					id: "2DA98201BBE5B4E8"
+					item: "esoterra_core:scandium_button"
+					type: "item"
+				}
+			]
+			title: "Scandium"
+			x: 5.25d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"3E28286104A20D91"
+				"5AF40633E36AE46C"
+				"489A50F5A5C7F483"
+				"764E14D4DF0D32B5"
+				"670869AA09CABEE6"
+				"488876A9C1DE16B0"
+			]
+			description: [
+				"Press zircon with coke and pitch into briquettes and chlorinate them in a &bBlazing&r Steel Furnace, as rutile is. Molten magnesium in a vat takes the tetrachloride to a sponge, and the Arc Furnace melts that into ingots."
+				""
+				"Zircon outlasts the rock it grew in: grains of it 4.4 billion years old are the oldest bits of the Earth ever found."
+			]
+			id: "7FA71F4D9B25D8F8"
+			rewards: [ ]
+			subtitle: "Rutile's road"
+			tasks: [
+				{
+					id: "2F60F8D5A4630AFC"
+					item: "esoterra_core:zirconium_ingot"
+					type: "item"
+				}
+			]
+			title: "Zirconium"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"7FA71F4D9B25D8F8"
+				"3C2BED1CD629B24F"
+			]
+			description: [
+				"Zirconium tetrachloride in water makes a liquor whose few parts of hafnium a bank of five takes out. Boil hafnium's liquor dry to hafnia, and it goes zirconium's way to the metal."
+				""
+				"Reactor fuel is clad in zirconium, which neutrons pass straight through, but only once its hafnium is out: hafnium soaks them up."
+			]
+			id: "244F47CB4F197B9B"
+			rewards: [ ]
+			subtitle: "Zirconium's twin"
+			tasks: [
+				{
+					id: "75DDF1E7AC2D0457"
+					item: "esoterra_core:hafnium_ingot"
+					type: "item"
+				}
+			]
+			title: "Hafnium"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"3D66BBF783082FDE"
+				"19C6B7DF3104EC98"
+				"4378878CA9F22A01"
+			]
+			description: [
+				"An element liquor boils dry to its oxide in a heated basin, and ceric hydroxide fires &6Hot&r into ceria. An Electrolyser splits the oxide into molten metal, to cast as aluminium is: lanthanum, cerium, praseodymium or neodymium."
+				""
+				"Neodymium for magnets is still made just so, out of its oxide in a bath of molten salts."
+			]
+			id: "48A4CE0F100D1042"
+			rewards: [ ]
+			subtitle: "Split by current"
+			tasks: [
+				{
+					id: "67C42FC8778D9D8F"
+					item: "esoterra_core:lanthanum_ingot"
+					type: "item"
+				}
+				{
+					id: "1E407DB89DE8C9DA"
+					item: "esoterra_core:neodymium_ingot"
+					type: "item"
+				}
+			]
+			title: "Cast Rare Earths"
+			x: 7.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"48A4CE0F100D1042"
+				"45C658B22C5E8891"
+				"5AF40633E36AE46C"
+				"78B4EF2C53DDFCA2"
+			]
+			description: [
+				"These four boil far below lanthanum. Stir one's oxide with a lanthanum ingot in a &bBlazing&r basin: the lanthanum takes the oxygen, and the metal boils off, to set as crystals only on a coil condenser fitted to the basin."
+				""
+				"Fire europium's sulfate &cSearing&r for its oxide first."
+			]
+			id: "7C79695E501272F2"
+			rewards: [ ]
+			subtitle: "Samarium, europium, thulium, ytterbium"
+			tasks: [
+				{
+					id: "0421CBC5E9F98704"
+					item: "esoterra_core:samarium_crystal"
+					type: "item"
+				}
+				{
+					id: "50E3432A0F9E3030"
+					item: "esoterra_core:europium_crystal"
+					type: "item"
+				}
+			]
+			title: "Boiled Off Lanthanum"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"45C658B22C5E8891"
+				"4573077A5B22F693"
+				"29E9B28C439CF5B5"
+				"1B81ED06F8F94D10"
+			]
+			description: [
+				"Hydrofluoric acid brings the fluoride down out of an element liquor. Shapeless-craft it with three calcium nuggets into a charge, and a Thermite Crucible lights it: calcium takes the fluorine and leaves a button of gadolinium, terbium, dysprosium, holmium, erbium, lutetium or yttrium."
+				""
+				"&7Ponder: the Thermite Crucible.&r"
+			]
+			id: "5674201B7E461366"
+			rewards: [ ]
+			subtitle: "A fluoride and a spark"
+			tasks: [
+				{
+					id: "3990DBCDC18AB16C"
+					item: "esoterra_core:yttrium_button"
+					type: "item"
+				}
+			]
+			title: "Calcium Buttons"
+			x: 7.0d
+			y: 1.75d
+		}
+	]
+	subtitle: [
+		"Too alike to part in one step"
+	]
+	title: "The Rare Earths"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:electrolysis",
+  "charge": 600,
+  "ingredients": [
+    {
+      "item": "esoterra_core:ceria"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:molten_cerium",
+      "amount": 90
+    }
+  ]
+}

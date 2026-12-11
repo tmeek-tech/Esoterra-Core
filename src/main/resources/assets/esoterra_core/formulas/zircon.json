@@ -1,0 +1,20 @@
+{
+  "formula": "ZrSiO4",
+  "items": [
+    "esoterra_core:zircon"
+  ],
+  "atoms": [
+    {
+      "l": "Zr",
+      "x": 0,
+      "y": 0,
+      "q": "4+"
+    },
+    {
+      "l": "SiO4",
+      "x": 2.0,
+      "y": 0,
+      "q": "4-"
+    }
+  ]
+}

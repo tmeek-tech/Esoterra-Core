@@ -1,0 +1,20 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:zirconium_tetrachloride",
+      "amount": 100
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:zirconium_liquor",
+      "amount": 250
+    }
+  ]
+}

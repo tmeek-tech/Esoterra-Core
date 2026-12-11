@@ -200,6 +200,17 @@ public class ElementTests {
 		items.put(ModFluids.molten(MoltenMetal.LITHIUM).bucket().get(), "Li");
 		items.put(ModFluids.chemical(Chemical.MOLTEN_RUBIDIUM).bucket().get(), "Rb");
 		items.put(ModFluids.chemical(Chemical.MOLTEN_CAESIUM).bucket().get(), "Cs");
+		// the rare earths (0.129.0): the cast metals in every form and a bucket of one, the distilled crystals, the
+		// buttons, zirconium and hafnium from sponge to block, and tantalum from powder to bar
+		Map.of("lanthanum_ingot", "La", "cerium_nugget", "Ce", "praseodymium_block", "Pr", "neodymium_ingot", "Nd",
+			"samarium_crystal", "Sm", "europium_crystal", "Eu", "thulium_crystal", "Tm", "ytterbium_crystal", "Yb")
+			.forEach((id, symbol) -> items.put(item(McRemix.ID, id), symbol));
+		Map.of("gadolinium_button", "Gd", "lutetium_button", "Lu", "yttrium_button", "Y", "scandium_button", "Sc",
+			"thorium_button", "Th", "niobium_button", "Nb", "zirconium_sponge", "Zr", "hafnium_block", "Hf",
+			"tantalum_powder", "Ta", "pressed_tantalum_bar", "Ta").forEach((id, symbol) -> items.put(item(McRemix.ID, id),
+				symbol));
+		items.put(item(McRemix.ID, "tantalum_bar"), "Ta");
+		items.put(ModFluids.molten(MoltenMetal.NEODYMIUM).bucket().get(), "Nd");
 		items.forEach((item, symbol) -> {
 			Element e = index.of(new ItemStack(item));
 			h.assertTrue(e != null && e.symbol().equals(symbol),
@@ -256,6 +267,13 @@ public class ElementTests {
 			// the pegmatites' minerals and salts, and a lithium cell, whose lithium is in its cobalt oxide (0.128.0)
 			item(McRemix.ID, "spodumene"), item(McRemix.ID, "pollucite"), item(McRemix.ID, "lithium_carbonate"),
 			item(McRemix.ID, "rubidium_alum"), item(McRemix.ID, "lithium_cell"),
+			// the rare earths' sands, minerals, salts, oxides, fluorides, charges and go-betweens (0.129.0)
+			item(McRemix.ID, "heavy_sand"), item(McRemix.ID, "zircon"), item(McRemix.ID, "monazite"),
+			item(McRemix.ID, "xenotime"), item(McRemix.ID, "columbite"), item(McRemix.ID, "cracked_monazite"),
+			item(McRemix.ID, "thorium_hydroxide"), item(McRemix.ID, "ceria"), item(McRemix.ID, "hafnia"),
+			item(McRemix.ID, "gadolinium_fluoride"), item(McRemix.ID, "yttrium_charge"),
+			item(McRemix.ID, "niobium_thermite"), item(McRemix.ID, "potassium_tantalum_fluoride"),
+			item(McRemix.ID, "zirconium_briquette"),
 			ModFluids.molten(MoltenMetal.STEEL).bucket().get(), ModFluids.molten(MoltenMetal.BRASS).bucket().get()))
 			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is no element on its own");
 		for (Chemical chemical : List.of(Chemical.AIR, Chemical.LIQUID_AIR, Chemical.HYDROGEN_CHLORIDE, Chemical.AMMONIA,
@@ -265,6 +283,10 @@ public class ElementTests {
 			Chemical.BROMINE_LIQUOR, Chemical.SPENT_BITTERN, Chemical.KELP_LIQUOR, Chemical.CRUDE_KRYPTON,
 			// lithium still in its chloride, and the cell's electrolyte (0.128.0)
 			Chemical.MOLTEN_LITHIUM_CHLORIDE, Chemical.LITHIUM_ELECTROLYTE,
+			// the rare earths' liquors, still salts in water, and the bank's solvent and the Kroll process's gases
+			// (0.129.0)
+			Chemical.MONAZITE_LIQUOR, Chemical.NEODYMIUM_LIQUOR, Chemical.YTTRIUM_LIQUOR, Chemical.TANTALUM_LIQUOR,
+			Chemical.EXTRACTANT, Chemical.ZIRCONIUM_TETRACHLORIDE,
 			// and the refinery's liquors and gases (0.124.0)
 			Chemical.SPENT_LIQUOR, Chemical.ZINC_LIQUOR, Chemical.RESIDUE_LIQUOR, Chemical.GERMANIUM_CHLORIDE,
 			Chemical.INDIUM_LIQUOR, Chemical.SELENIUM_DIOXIDE, Chemical.TELLURIDE_LIQUOR))

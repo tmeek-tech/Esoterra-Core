@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:hafnium_tetrachloride",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:molten_magnesium",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:hafnium_sponge"
+    },
+    {
+      "fluid": "esoterra_core:molten_magnesium_chloride",
+      "amount": 100
+    }
+  ]
+}

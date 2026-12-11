@@ -121,6 +121,8 @@ public class ModTags {
 		public static final TagKey<Item> FUEL_SEARING = tag("kiln_fuel/searing");
 		/** What goes off as a vapour when a basin makes it, set into crystals only by a coil condenser (0.123.0): iodine. */
 		public static final TagKey<Item> SUBLIMES = tag("sublimes");
+		/** What sublimes as a metal's grey vapour rather than iodine's violet (0.129.0): the four rare earths that do. */
+		public static final TagKey<Item> METAL_VAPOUR = tag("metal_vapour");
 		/** Polyethylene, which aluminium and titanium friction points are made with: the polyethylene bushing. */
 		public static final TagKey<Item> POLYETHYLENE = tag("polyethylene");
 		/** What lights a Furnace or Steel Furnace by hand or from a deployer: flint and steel, a fire charge. */

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:praseodymium_ingot",
+    "esoterra_core:praseodymium_nugget",
+    "esoterra_core:praseodymium_block",
+    "esoterra_core:molten_praseodymium_bucket"
+  ]
+}

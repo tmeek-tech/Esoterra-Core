@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:tantalum_powder",
+    "esoterra_core:pressed_tantalum_bar",
+    "esoterra_core:tantalum_bar"
+  ]
+}

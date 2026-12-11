@@ -1,0 +1,38 @@
+{
+  "type": "esoterra_core:separating",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:light_rare_earth_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:gadolinium_liquor",
+      "amount": 20
+    },
+    {
+      "fluid": "esoterra_core:samarium_liquor",
+      "amount": 30
+    },
+    {
+      "fluid": "esoterra_core:neodymium_liquor",
+      "amount": 75
+    },
+    {
+      "fluid": "esoterra_core:praseodymium_liquor",
+      "amount": 35
+    },
+    {
+      "fluid": "esoterra_core:lanthanum_liquor",
+      "amount": 90
+    }
+  ],
+  "gaps": [
+    0,
+    1,
+    1,
+    4,
+    1
+  ]
+}

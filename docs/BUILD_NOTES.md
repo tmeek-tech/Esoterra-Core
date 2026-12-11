@@ -12541,3 +12541,166 @@ digging (nothing shows above). The battery charged past full and burnt on a circ
 routes played in a world, were not tried (GameTests drive them on creative sources). Esoterra: Depths loaded with it and
 the jar on a real Forge server were not tried. Stage 1's bismuth sprinkler plugs, in card 6's table, were never built
 and are still to come.
+
+## 169. The rare earths: scandium, yttrium, the lanthanides, zirconium, hafnium, niobium, tantalum and thorium (0.129.0)
+
+The eighth stage of the element goal (`design/periodic-table.md`, stage 8): the separation bank, and through it
+twenty-one elements, scandium, yttrium, every lanthanide but promethium, zirconium, hafnium, niobium, tantalum and
+thorium. It started by itself once stage 7 merged, as Taran asked at 11:04 UTC on 2026-12-11 ("Can you start stages 5
+and the rest of them automatically?"). Cards 70 to 78 (where heavy sand comes from, the bank, its solvent and what it
+is made of, how many cells each liquor needs, the metals' forms, when their uses come, the quests, and thorium's
+radioactivity; memory: element-goal-stage-8) went up at about 19:25 UTC. None is answered yet, so this is built on
+Claude's pick of each. Built on dev 79b6aa45 (0.128.0); the generator is `tools/gen_rare_earths.py`, run after
+`gen_pegmatites`, with the drawings in `tools/art_rare_earths.py`, the code in the `rareearths` package and the registry
+`ModRareEarths`. The uses card 76 picked, neodymium, dysprosium and samarium magnets, an yttrium superconducting cable
+and thorium and cerium gas mantles, are 0.130.0's.
+
+- **Heavy sand** (card 70; `gen_ores`): stream tin (cassiterite in river sand and gravel) lies with every other grain
+  heavy enough to settle out of a river with it, as the world's zirconium and most of its rare earths are mined, from
+  Kerala's beaches to Malaysia's old tin tailings. Digging stream tin turns up **Heavy Sand** a fifth of the time (a
+  quarter, three tenths and 35% with Fortune I to III), and **Columbite**, niobium's and tantalum's black ore, as often as
+  its bismuth and wolframite (6% to 12%), as columbite came up with the tin on Nigeria's tin fields, the biggest deposits
+  of it known. Stream tin is no longer `forge:ores/tin` but `esoterra_core:stream_tin`, crushed by a recipe of its own
+  (`crushing/stream_tin`): the cassiterite, half the time heavy sand and 15% columbite besides the lodes' extras, seven
+  results, as many as Create's crushing shows; a block in two crushing recipes could take either. Tin lodes in rock give
+  neither. Power Grid's Electromagnet, over a depot or belt (`powergrid:magnetization`), parts heavy sand into
+  **Zircon** (which no magnet pulls) and the faintly magnetic **Monazite** (half the time) and **Xenotime** (35%).
+- **The separation bank** (cards 71 to 74; `rareearths/SeparationCellBlock`, `SeparationCellBlockEntity`,
+  `SeparatingRecipe`): **Separation Cells**, open steel troughs (two from seven steel sheets in a U), join end to end
+  along their axis as Create's vaults do, up to 32 in a row; where two meet the end between them is a low weir. A cell
+  placed against another takes its axis. The bank's controller, its west or north end, keeps the liquor waiting (a
+  bucket for each cell); every cell keeps its own solvent (250 mB) and its own outlet (a bucket). A **pass** runs when
+  the bank holds 250 mB of a liquor it can part, a Mechanical Mixer turns two blocks over every cell (a mixer has no
+  shaft but meshes as a cog, so a cogwheel beside the first turns the whole row), every cell holds at least 125 mB of
+  solvent and every outlet the pass fills has room: every mixer dips in at once, and when the slowest has stirred as
+  long as it stirs a basin's recipe (86 ticks at 64 rpm) the 250 mB is gone and each element's liquor is in its outlet.
+  Liquor goes in only at an end cell, and outlets are counted from the end it went in at; an element whose outlet lies
+  past the far end goes on with the spent liquor and is lost. Solvent poured into any cell is shared out over the bank
+  as water finds its level, and stays: a millibucket of it is lost, from the fullest cell, for each bucket of liquor run
+  (card 72). While a liquor is parted each cell shows the band of it it holds under the paler solvent, the elements'
+  colours in turn along the row; once it stops, what each outlet has gathered. Over a liquor the solvent is drawn as
+  clear as the kerosene it mostly is, so the band or the outlet shows through it; over a bare floor it is drawn as it
+  pours. A running bank is brimful to the top of its weirs. Goggles on a cell show the bank's length and what it is doing (idle, waiting for liquor, short of mixers or
+  solvent, an outlet full, running), the liquor waiting, the cell's number, its solvent, the element it gives and what
+  its outlet holds, and on a short bank what it loses and how many cells it wants. Pipes draw each outlet off. JEI
+  shows each liquor as a strip of cells, each coloured by its band, each result over or under the cell it comes out at
+  (`compat/jei/SeparatingCategory`).
+- **The extractant** (card 73): naphthenic acid in kerosene, as Chinese plants have parted yttrium with it since the
+  1970s. 500 mB of warm kerosene straight off a column, stirred with 100 of caustic soda, gives up its naphthenic acids
+  as 100 mB of **Naphthenic Soap** and 450 of kerosene; 50 of sulfuric acid frees 50 of **Naphthenic Acid**, and 450 of
+  kerosene thins it into 500 of **Extractant**.
+- **The liquors and their banks** (card 74; neighbours along the table two cells apart, the hardest pair four, elements
+  two apart one): **Monazite** cracked in a heated basin with 250 mB of caustic soda, then taken up in 250 of
+  hydrochloric acid, is 250 mB of **Monazite Liquor**, leaving **Thorium Hydroxide** a quarter of the time; 100 of
+  bleach raises its cerium to Ce4+, which falls out as **Ceric Hydroxide** (fired Hot into **Ceria**), leaving **Light
+  Rare Earth Liquor**, which a bank of 12 parts into gadolinium at cell 1 (20 mB a pass), samarium at 3 (30), neodymium
+  at 5 (75), praseodymium at 10 (35) and lanthanum at 12 (90). **Xenotime** cracks only Blazing; with zinc dust and 250 of
+  sulfuric acid it is **Heavy Rare Earth Liquor**, the zinc bringing europium down to Eu2+, whose **Europium Sulfate**
+  falls out a quarter of the time (fired Searing into europium oxide, giving off 50 mB of sulfur trioxide); a bank of
+  24 parts it heaviest first, lutetium at 1, ytterbium at 4, thulium at 7, erbium at 10, holmium at 13, dysprosium at 16,
+  terbium at 19, gadolinium at 22 and yttrium last at 24. **Columbite** in 250 of hydrofluoric acid, heated, is
+  **Columbite Liquor**: tantalum at 1 (60) and niobium at 3 (190). **Red mud** in 250 of hydrochloric acid is **Red Mud
+  Liquor**: scandium at 2 (25). **Zirconium Liquor** (below): hafnium at 5 (25). Each element liquor is one of 17 new
+  liquors, drawn in its salt's colour (neodymium's lilac, praseodymium's green, erbium's pink).
+- **Zirconium and hafnium** (the Kroll process, as titanium): zircon pressed into a briquette with coke and 50 mB of
+  pitch, chlorinated Blazing in a Steel Furnace with 200 mB of chlorine into 100 of **Zirconium Tetrachloride**, which
+  100 mB of molten magnesium in a vat takes to a **Zirconium Sponge** (giving 100 of molten magnesium chloride for the
+  Electrolyser); the Arc Furnace melts the sponge into a **Zirconium Ingot**. The tetrachloride in 250 mB of water in a
+  vat is zirconium liquor, out of which a bank takes the hafnium; its liquor boils dry to **Hafnia**, which goes the
+  same way to **Hafnium**. Ingots, nuggets and blocks of both.
+- **The forms** (card 75): an element liquor boils dry (100 mB, heated) into its oxide, or 50 mB of hydrofluoric acid
+  brings down its fluoride. **Lanthanum, cerium, praseodymium and neodymium** are cast: an Electrolyser splits their
+  oxides' melt (ceria for cerium) into 90 mB of the molten metal, as neodymium for magnets still is made, cast into
+  ingots, nuggets and blocks (`MoltenMetal`, Hot). **Samarium, europium, thulium and ytterbium**, the four that boil far
+  below the rest, are freed from their oxide by a lanthanum ingot in a Blazing basin and boil out as a metal's grey
+  vapour: a coil condenser on the basin sets them into **crystals**, as iodine sets (`lab/Sublimation`); without one
+  they drift off. **Gadolinium, terbium, dysprosium, holmium, erbium, lutetium, yttrium, scandium and thorium** are
+  calcium-reduced: a fluoride and three calcium nuggets make a **charge**, which a Thermite Crucible burns into a
+  **button** of the metal under a slag of fluorite (thorium's fluoride is made from its hydroxide). **Niobium**: two
+  niobium oxides and an aluminium powder make a **Niobium Thermite**, burnt into a niobium button and alumina.
+  **Tantalum**: its liquor with sylvite brings down **Potassium Heptafluorotantalate**, which 100 mB of molten sodium,
+  heated, takes to **Tantalum Powder** (and potassium fluoride); four powders pressed make a bar a Sintering Clamp
+  sinters, as tungsten is, since no furnace melts it.
+- **Thorium** (card 78): radioactive in its tooltip only, until stage 9's radiation.
+- **Ponder** (`ponder/SeparationScenes.intro`, structure `separation_cell/intro`, "Parting the rare earths in a
+  separation bank"): five cells in a row running from the plate's near corner away to the right, clear of the title, a
+  mixer over each turned by a cogwheel on a shaft up from a motor at the near end; the extractant poured in, light rare
+  earth liquor poured in at the near end and parted into its bands, the praseodymium and lanthanum a bank of 12 would
+  catch lost off the far end, and what each outlet gathered, drawn off by pipe and read by goggles. The Thermite Crucible's scene is now listed for every new charge and the niobium thermite.
+- **Quests** (card 77): a chapter of its own, **The Rare Earths**, after The Pegmatites and before Titanium: Heavy Sand
+  (and columbite), Three Grains, The Extractant, The Separation Bank (a milestone, pointing at its Ponder and goggles),
+  Thorium, Monazite, Xenotime, Niobium and Tantalum, Scandium, Zirconium, Hafnium, the Cast Metals, the Distilled Metals
+  and the Buttons, each with its true dependencies. 21 squares in the Periodic Table (19 chapters, 334 quests, 82
+  squares). Every fact in them and the tooltips was checked: monazite sand in ships' ballast from Brazil in the 1880s
+  and thorium for gas mantles; the oldest zircons, 4.4 billion years old; yttrium the first rare earth, found in 1794 in
+  a black rock from Ytterby; didymium split into praseodymium and neodymium in 1885; dysprosium named for "hard to get
+  at", parted from holmium only after hundreds of rounds; terbium's green in fluorescent lamps; niobium-titanium in MRI
+  magnets; columbium the name niobium was found under in 1801; tantalum named for Tantalus; naphthenic acid parting
+  yttrium in China since the 1970s; the biggest columbite deposits known on Nigeria's tin fields.
+- **Formulas** (`gen_assets.gen_formulas`): every new chemical's and mineral's drawing, a naphthenic acid as a
+  cyclohexane ring with its acid group (and the soap's sodium salt, and the extractant in a dodecane chain), each
+  element liquor its chloride in water, zirconyl and hafnyl chloride, the fluorides, fluoroniobic and fluorotantalic
+  acid and K2TaF7, praseodymium's mixed-charge Pr6O11. `FormulaTests` hold the minerals' formulas and the mixtures.
+- **Fixed on the way**: Power Grid's Electromagnet takes and its JEI page shows at most three results, so heavy sand's
+  four grains left columbite's slot off the page: columbite comes up with stream tin by itself, and a test holds the
+  magnet to three. The bank's Ponder first put the motor on the first mixer's top, which no Create mixer takes (it has
+  no shaft): a cogwheel beside the first, on a shaft from a motor, turns the row, as in a world. Its last line said a
+  bucket takes an outlet's liquor, which a bucket can only when an outlet is quite full, and most never are (their
+  passes don't divide a bucket): a pipe draws it off. A running cell's liquor stood a pixel over the weirs, with a notch
+  over each weir: a full cell is now brimful to the weirs' top. Sand molds told 32 metals apart by a 32nd of their
+  model's predicate, and this stage brings molten metals to 31: they now step by a 64th, and a test holds the count to
+  64. `OreTests.gangue`, which tests use to leave a vein's by-products out of an ore's drops, missed calaverite (0.124.0),
+  wolframite and molybdenite (0.127.0), so a test digging cassiterite or gold quartz could fail now and then; it holds
+  them, heavy sand and columbite. Two notes of The Pegmatites named a person players won't know: they say what was done
+  without the names. Looking over every new block and item (`tools/look_preview.py`) found the four cast rare earths'
+  spilled metal (rough lanthanum, cerium, praseodymium and neodymium, made for every molten metal) naming a texture
+  nobody had drawn, showing the game's magenta and black squares: they are drawn in their blocks' greys
+  (`art_workshop.ROUGH_METAL`), and a new test (`AssetTests`) reads every model and block state of the mod and fails on
+  any texture or model they name that is not there, which no test could see before (a server never loads a model); it
+  failed with one of the four textures taken out. Columbite was drawn as wolframite's brown blades in nearly its colour,
+  and both come up with the same stream tin: it is now stubby blue-grey prisms, the bluish tarnish columbite takes.
+  Heavy sand was tagged `forge:sand`, which nothing here or in Create takes, but another mod's glass recipe could: the
+  tag is gone. Zirconium's and hafnium's blocks need an iron pickaxe, as titanium's and nickel's do. The Ponder audit
+  found the bank's far end under the title, the lamp post cut off at the top and the red line over the buttons: the row
+  now runs along z, away from the title, the liquor goes in at the near end, and the lamp post stands in the right
+  corner. In a world the bands could not be seen at all, under a solvent drawn as thick as paint: over a liquor it is
+  drawn clear now. A bank that stopped short of liquor, mixers, solvent or outlet room kept showing the bands of its
+  last pass, hiding the full outlet that stopped it: a stopped bank settles, its bands gone and each outlet showing,
+  with a test (`aStoppedBankSettles`) that failed with the fix taken out.
+
+**Checked** on 2026-12-11: `./gradlew build`: `esoterra-core-1.20.1-0.129.0.jar`, 13,714,386 bytes, SHA-256
+`23d640ef…da256dc0`, its `mods.toml` 0.129.0, holding the `rareearths` classes, the bank's Ponder structure, the five
+separating recipes, the four rough metals' textures and the quest book's Rare Earths chapter. GameTests 896 of 896 plain,
+904 of 904 with `-Pcompanions` and 896 of 896 with `-Pquests`, all passing on the final code. Ten new tests: nine
+`RareEarthTests` (cells in a row joining into one bank and parting again where one is broken; a bank of 12 parting the
+light rare earths each at its own cell; a short bank losing what lies past its end, the bands while it runs, liquor
+taken only at an end and nothing it can't part, a pipe drawing an outlet, the goggles; a bank waiting for every mixer
+and its solvent; solvent finding its level across the bank, from a pipe and a bucket; a stopped bank settling; heavy
+sand and columbite coming up with stream tin and not with tin lodes or Silk Touch, crushing and the Electromagnet's
+three grains; every liquor's outlets; every route of the stage in place) and one `AssetTests` (every texture and model
+the mod's models and block states name is in the mod). `OreTests.gangue` holds the by-products 0.124.0 and 0.127.0
+added. The generators write the same bytes run again (`gen_assets.py`; `gen_quests.py`, 19 chapters and 334 quests).
+In a dev client the Ponder audit played the bank's scene through with no problems on the final code (its first run
+found the three problems above) and the Thermite Crucible's scene with the new charges. On a dev server (flat world) a
+bank of 12 cells, a mixer over each turned at 64 rpm by a cogwheel from a creative motor, given extractant and 4,000 mB
+of light rare earth liquor, ran eleven passes and stopped itself when lanthanum's outlet could not take another 90 mB,
+holding gadolinium 220, samarium 330, neodymium 825, praseodymium 385 and lanthanum 990 with 1,250 mB of liquor still
+waiting, and two millibuckets of solvent gone; in the client its bands showed through the solvent in their colours
+along the row, then its outlets once it settled. Every new block, item and fluid was drawn by `tools/look_preview.py`
+and checked by eye. Pictures in `builds/screenshots/0.129.0`.
+
+**Known gaps** (not to fix unless asked): cards 70 to 78 are unanswered, so where heavy sand comes from, the bank, its
+solvent and what it is made of, how many cells each liquor needs, the forms, when the uses come, the chapter and
+thorium's radioactivity are Claude's picks and can change. Monazite's bank is 12 cells, not card 74's 11: the card's own
+rule (neighbours two cells apart, praseodymium and neodymium four) comes to 12. Zirconium itself is not banked: the
+bank takes hafnium out of zirconium liquor, and zirconium comes by the Kroll route from its tetrachloride. Zirconium and
+hafnium tetrachloride are gases here, as the titanium chain's tetrachloride is, though both are white solids that turn
+straight to vapour, hafnium's at about 320 °C and zirconium's at about 330 °C. A bucket takes an outlet's liquor only when it is quite full, which most never are; a pipe
+draws any amount. A bank's outlets stay in their cells when liquor goes in at the other end or the bank is lengthened,
+so they may sit at the wrong cells for the new count until drawn off, and a broken cell loses its outlet and solvent.
+Under the clear solvent, a little gadolinium or samarium liquor in an outlet reads close to the solvent itself;
+neodymium's lilac and praseodymium's green show plainly, and goggles tell each. The routes but the bank itself were
+not played in a world (GameTests drive them on creative sources). Esoterra: Depths loaded with it and the jar on a real
+Forge server were not tried. Stage 1's bismuth sprinkler plugs, in card 6's table, were never built and are still to
+come. The uses card 76 picked (neodymium, dysprosium and samarium magnets, an yttrium superconducting cable, thorium and
+cerium gas mantles) are 0.130.0's.

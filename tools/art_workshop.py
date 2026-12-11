@@ -210,6 +210,13 @@ ROUGH_METAL = {
     'nichrome': ('#A09E99', '#6A6966', '#D8D6D0'),
     # the pegmatites (0.128.0): lithium a soft silver dulled toward grey, as the air tarnishes it
     'lithium': ('#C0C2C0', '#828684', '#E6E8E6'),
+    # the cast rare earths (0.129.0), their blocks' greys (art_rare_earths.GRAIN_COLOURS): lanthanum a soft, faintly
+    # warm silver; cerium the duller iron-grey it tarnishes to; praseodymium going faintly green; neodymium the
+    # faintest violet
+    'lanthanum': ('#BFBEB8', '#82817D', '#E5E4DE'),
+    'cerium': ('#B0ADA5', '#787670', '#D6D3CB'),
+    'praseodymium': ('#B9BDAF', '#7E8177', '#DFE3D5'),
+    'neodymium': ('#C1BFC7', '#838287', '#E7E5ED'),
 }
 
 

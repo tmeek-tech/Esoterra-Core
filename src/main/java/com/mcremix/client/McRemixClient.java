@@ -85,13 +85,13 @@ public class McRemixClient {
 			}
 			TintedWater.install();
 			// a mold with metal in it shows that metal's own molten texture: its model picks by the metal's place, a
-			// 32nd for each (tools/gen_molds.py)
+			// 64th for each since 0.129.0 brought the metals to 31 of the 32 a 32nd left room for (tools/gen_molds.py)
 			for (Item mold : new Item[] { ModBlocks.SAND_INGOT_MOLD.asItem(), ModBlocks.SAND_BLOCK_MOLD.asItem() }) {
 				ItemProperties.register(mold, McRemix.asResource("filled"),
 					(stack, level, entity, seed) -> SandMoldItem.amount(stack) > 0 ? 1 : 0);
 				ItemProperties.register(mold, McRemix.asResource("metal"), (stack, level, entity, seed) -> {
 					MoltenMetal metal = SandMoldItem.metal(stack);
-					return metal == null ? 0 : (metal.ordinal() + 1) / 32f;
+					return metal == null ? 0 : (metal.ordinal() + 1) / 64f;
 				});
 			}
 		});

@@ -380,6 +380,10 @@
     "esoterra_core:rough_nickel",
     "esoterra_core:rough_nichrome",
     "esoterra_core:rough_lithium",
+    "esoterra_core:rough_lanthanum",
+    "esoterra_core:rough_cerium",
+    "esoterra_core:rough_praseodymium",
+    "esoterra_core:rough_neodymium",
     "esoterra_core:pvc_pipe",
     "esoterra_core:pvc_pipe_corner",
     "esoterra_core:andesite_encased_shaft",
@@ -771,6 +775,13 @@
     "esoterra_core:polished_pegmatite_slab",
     "esoterra_core:lithium_block",
     "esoterra_core:lithium_battery",
-    "esoterra_core:burnt_lithium_battery"
+    "esoterra_core:burnt_lithium_battery",
+    "esoterra_core:lanthanum_block",
+    "esoterra_core:cerium_block",
+    "esoterra_core:praseodymium_block",
+    "esoterra_core:neodymium_block",
+    "esoterra_core:zirconium_block",
+    "esoterra_core:hafnium_block",
+    "esoterra_core:separation_cell"
   ]
 }

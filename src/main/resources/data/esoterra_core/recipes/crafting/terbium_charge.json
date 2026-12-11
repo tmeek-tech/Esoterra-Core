@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:terbium_fluoride"
+    },
+    {
+      "tag": "forge:nuggets/calcium"
+    },
+    {
+      "tag": "forge:nuggets/calcium"
+    },
+    {
+      "tag": "forge:nuggets/calcium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:terbium_charge"
+  }
+}

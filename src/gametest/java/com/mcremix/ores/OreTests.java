@@ -133,14 +133,21 @@ public class OreTests {
 	/**
 	 * What a vein now and then gives beside its ore: fluorite with galena and sphalerite and borax with rock salt (0.116.0,
 	 * SiliconTests), arsenopyrite and stibnite with gold quartz and native bismuth with cassiterite (0.121.0,
-	 * OldMetalsTests), and barite and celestine with galena and sphalerite and sylvite with rock salt (0.122.0,
-	 * EarthsTests).
+	 * OldMetalsTests), barite and celestine with galena and sphalerite and sylvite with rock salt (0.122.0,
+	 * EarthsTests), calaverite with gold quartz (0.124.0), wolframite with cassiterite and molybdenite with
+	 * chalcopyrite (0.127.0), and heavy sand and columbite with stream tin (0.129.0, RareEarthTests). Until 0.129.0 the
+	 * three of 0.124.0 and 0.127.0 were missing here, so a dig of cassiterite or gold quartz could fail now and then.
 	 */
 	public static boolean gangue(ItemStack drop) {
 		return drop.is(ModSilicon.FLUORITE.get()) || drop.is(ModSilicon.BORAX.get())
 			|| drop.is(ModOldMetals.ARSENOPYRITE.get()) || drop.is(ModOldMetals.STIBNITE.get())
 			|| drop.is(ModOldMetals.NATIVE_BISMUTH.get()) || drop.is(ModEarths.SYLVITE.get())
-			|| drop.is(ModEarths.BARITE.get()) || drop.is(ModEarths.CELESTINE.get());
+			|| drop.is(ModEarths.BARITE.get()) || drop.is(ModEarths.CELESTINE.get())
+			|| drop.is(com.mcremix.registry.ModRefinery.CALAVERITE.get())
+			|| drop.is(com.mcremix.registry.ModHardMetals.WOLFRAMITE.get())
+			|| drop.is(com.mcremix.registry.ModHardMetals.MOLYBDENITE.get())
+			|| drop.is(com.mcremix.registry.ModRareEarths.HEAVY_SAND.get())
+			|| drop.is(com.mcremix.registry.ModRareEarths.COLUMBITE.get());
 	}
 
 	/**

@@ -67,7 +67,7 @@
 				"4EA5CCF85AF6EEFD"
 			]
 			description: [
-				"Hydrochloric acid turns the carbonate into lithium chloride, giving off carbon dioxide. Melt the chloride &6Hot&r and an Electrolyser splits it as it splits molten salt: lithium at one electrode, chlorine at the other. That's how Bunsen and Matthiessen freed the first real lump of it, in 1855."
+				"Hydrochloric acid turns the carbonate into lithium chloride, giving off carbon dioxide. Melt the chloride &6Hot&r and an Electrolyser splits it as it splits molten salt: lithium at one electrode, chlorine at the other. That's how the first real lump of it was freed, in 1855."
 				""
 				"It floats on water and fizzes away in it, so keep it dry."
 			]
@@ -169,7 +169,7 @@
 				"028B0660FD4BDF35"
 			]
 			description: [
-				"Grind lithium carbonate with cobalt oxide and fire the blend &cSearing&r for lithium cobalt oxide, found in 1980 in John Goodenough's lab at Oxford. A Deployer spreads it on aluminium sheet for the positive plate. Petroleum coke on copper sheet makes the negative plate, which soaks the lithium up between its layers as the cell charges."
+				"Grind lithium carbonate with cobalt oxide and fire the blend &cSearing&r for lithium cobalt oxide, found at Oxford in 1980. A Deployer spreads it on aluminium sheet for the positive plate. Petroleum coke on copper sheet makes the negative plate, which soaks the lithium up between its layers as the cell charges."
 			]
 			id: "5C8922A2FD3F6490"
 			rewards: [ ]

@@ -1,0 +1,58 @@
+{
+  "type": "esoterra_core:separating",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:heavy_rare_earth_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:lutetium_liquor",
+      "amount": 11
+    },
+    {
+      "fluid": "esoterra_core:ytterbium_liquor",
+      "amount": 25
+    },
+    {
+      "fluid": "esoterra_core:thulium_liquor",
+      "amount": 12
+    },
+    {
+      "fluid": "esoterra_core:erbium_liquor",
+      "amount": 25
+    },
+    {
+      "fluid": "esoterra_core:holmium_liquor",
+      "amount": 15
+    },
+    {
+      "fluid": "esoterra_core:dysprosium_liquor",
+      "amount": 30
+    },
+    {
+      "fluid": "esoterra_core:terbium_liquor",
+      "amount": 12
+    },
+    {
+      "fluid": "esoterra_core:gadolinium_liquor",
+      "amount": 20
+    },
+    {
+      "fluid": "esoterra_core:yttrium_liquor",
+      "amount": 100
+    }
+  ],
+  "gaps": [
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+  ]
+}

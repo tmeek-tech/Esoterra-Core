@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:columbite"
+    },
+    {
+      "fluid": "esoterra_core:hydrofluoric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:columbite_liquor",
+      "amount": 250
+    }
+  ],
+  "heatRequirement": "heated"
+}

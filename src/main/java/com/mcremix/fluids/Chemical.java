@@ -594,7 +594,77 @@ public enum Chemical {
 	 * Lithium hexafluorophosphate dissolved in ethylene carbonate: the electrolyte of a lithium cell, which carries
 	 * lithium between its plates and nothing else.
 	 */
-	LITHIUM_ELECTROLYTE("lithium_electrolyte", 0xFFEDEEDC, MapColor.SNOW, 1300, 2000, 300, true);
+	LITHIUM_ELECTROLYTE("lithium_electrolyte", 0xFFEDEEDC, MapColor.SNOW, 1300, 2000, 300, true),
+
+	// ------------------------------------------------------------------------------------------------ the rare earths (0.129.0)
+
+	/**
+	 * Cracked monazite taken up in hydrochloric acid: the light rare earths' chlorides, cerium's among them, a faint
+	 * pinkish grey.
+	 */
+	MONAZITE_LIQUOR("monazite_liquor", 0xFFEDE5E2, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Monazite's liquor once bleach has taken its cerium out: lanthanum, praseodymium, neodymium, samarium, gadolinium. */
+	LIGHT_RARE_EARTH_LIQUOR("light_rare_earth_liquor", 0xFFE6E0EA, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Cracked xenotime taken up in sulfuric acid: yttrium and the heavy rare earths, a faint warm yellow. */
+	HEAVY_RARE_EARTH_LIQUOR("heavy_rare_earth_liquor", 0xFFF0E8D8, MapColor.SAND, 1150, 1100, 300, true),
+	/** Zirconium tetrachloride in water, hafnium's few parts in fifty with it. */
+	ZIRCONIUM_LIQUOR("zirconium_liquor", 0xFFEEF0EC, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Columbite taken up in hydrofluoric acid: niobium and tantalum fluorides, yellowed by the iron. */
+	COLUMBITE_LIQUOR("columbite_liquor", 0xFFE6DEC2, MapColor.SAND, 1200, 1150, 300, true),
+	/** Red mud taken up in hydrochloric acid: rusty with its iron, and carrying a trace of scandium. */
+	RED_MUD_LIQUOR("red_mud_liquor", 0xFFB8653E, MapColor.TERRACOTTA_ORANGE, 1200, 1200, 300, true),
+	/** Lanthanum's chloride in water, as the separation bank parts it out. */
+	LANTHANUM_LIQUOR("lanthanum_liquor", 0xFFEEEEEA, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Praseodymium's chloride in water, as the separation bank parts it out: praseodymium's chloride is leek green. */
+	PRASEODYMIUM_LIQUOR("praseodymium_liquor", 0xFFCFE8AA, MapColor.COLOR_LIGHT_GREEN, 1150, 1100, 300, true),
+	/**
+	 * Neodymium's chloride in water, as the separation bank parts it out: neodymium's is lilac, and pinker in daylight than in lamplight.
+	 */
+	NEODYMIUM_LIQUOR("neodymium_liquor", 0xFFD9C2E2, MapColor.COLOR_PINK, 1150, 1100, 300, true),
+	/** Samarium's chloride in water, as the separation bank parts it out. */
+	SAMARIUM_LIQUOR("samarium_liquor", 0xFFF0E8BC, MapColor.SAND, 1150, 1100, 300, true),
+	/** Gadolinium's chloride in water, as the separation bank parts it out. */
+	GADOLINIUM_LIQUOR("gadolinium_liquor", 0xFFEEEEEE, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Terbium's chloride in water, as the separation bank parts it out. */
+	TERBIUM_LIQUOR("terbium_liquor", 0xFFF0EBE8, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Dysprosium's chloride in water, as the separation bank parts it out. */
+	DYSPROSIUM_LIQUOR("dysprosium_liquor", 0xFFEBEFC6, MapColor.SAND, 1150, 1100, 300, true),
+	/** Holmium's chloride in water, as the separation bank parts it out: holmium's is a warm yellow. */
+	HOLMIUM_LIQUOR("holmium_liquor", 0xFFF0E2B6, MapColor.SAND, 1150, 1100, 300, true),
+	/** Erbium's chloride in water, as the separation bank parts it out: erbium's is rose pink. */
+	ERBIUM_LIQUOR("erbium_liquor", 0xFFF2D2DC, MapColor.COLOR_PINK, 1150, 1100, 300, true),
+	/** Thulium's chloride in water, as the separation bank parts it out. */
+	THULIUM_LIQUOR("thulium_liquor", 0xFFDAEBDA, MapColor.COLOR_LIGHT_GREEN, 1150, 1100, 300, true),
+	/** Ytterbium's chloride in water, as the separation bank parts it out. */
+	YTTERBIUM_LIQUOR("ytterbium_liquor", 0xFFEEEEE8, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Lutetium's chloride in water, as the separation bank parts it out. */
+	LUTETIUM_LIQUOR("lutetium_liquor", 0xFFEDEEF0, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Yttrium's chloride in water, as the separation bank parts it out. */
+	YTTRIUM_LIQUOR("yttrium_liquor", 0xFFEFF0F0, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Scandium's chloride in water, as the separation bank parts it out. */
+	SCANDIUM_LIQUOR("scandium_liquor", 0xFFEFEFEC, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Hafnium's chloride in water, as the separation bank parts it out. */
+	HAFNIUM_LIQUOR("hafnium_liquor", 0xFFEEEEF0, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Niobium's fluoride in water, as the separation bank parts it out of columbite's liquor. */
+	NIOBIUM_LIQUOR("niobium_liquor", 0xFFEDEFEA, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Tantalum's fluoride in water, as the separation bank parts it out of columbite's liquor. */
+	TANTALUM_LIQUOR("tantalum_liquor", 0xFFEEEDEF, MapColor.SNOW, 1150, 1100, 300, true),
+	/**
+	 * The column's warm kerosene washed with caustic soda: the naphthenic acids in it come out as their sodium soap, a
+	 * brown, foaming water.
+	 */
+	NAPHTHENIC_SOAP("naphthenic_soap", 0xFFC49A5E, MapColor.TERRACOTTA_BROWN, 1050, 1800, 300, false),
+	/** The soap soured with sulfuric acid: naphthenic acid, a dark, oily, rank-smelling liquid. */
+	NAPHTHENIC_ACID("naphthenic_acid", 0xFF8A6632, MapColor.COLOR_BROWN, 960, 2600, 300, false),
+	/**
+	 * Naphthenic acid thinned in kerosene (card 73's pick): the separation bank's solvent, a pale straw oil that floats
+	 * on the liquor and takes the rare earths over into itself, each as readily as its size lets it.
+	 */
+	EXTRACTANT("extractant", 0xFFE4D29C, MapColor.SAND, 820, 1600, 300, true),
+	/** Zircon's briquettes chlorinated Blazing: zirconium tetrachloride, a white vapour that fumes in damp air. */
+	ZIRCONIUM_TETRACHLORIDE("zirconium_tetrachloride", 0xFFF2F0EA, MapColor.NONE, 8, 12, 300, true, true),
+	/** Hafnia's briquettes chlorinated the same way. */
+	HAFNIUM_TETRACHLORIDE("hafnium_tetrachloride", 0xFFF0F0EE, MapColor.NONE, 11, 12, 300, true, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

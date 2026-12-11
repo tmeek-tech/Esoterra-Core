@@ -1,0 +1,14 @@
+{
+  "type": "esoterra_core:arc_furnace",
+  "energy": 16000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:hafnium_sponge"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:hafnium_ingot"
+    }
+  ]
+}
