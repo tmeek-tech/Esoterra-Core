@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:caesium_alum"
+    },
+    {
+      "item": "esoterra_core:slaked_lime"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:caesium_hydroxide",
+      "amount": 250
+    },
+    {
+      "item": "esoterra_core:aluminium_hydroxide"
+    }
+  ]
+}

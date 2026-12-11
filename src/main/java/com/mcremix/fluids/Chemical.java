@@ -531,7 +531,70 @@ public enum Chemical {
 	 * Potassium fluoride melted into hydrofluoric acid: potassium bifluoride, a clear melt at about 85 °C that fluorine
 	 * is split out of, eating glass as the acid does.
 	 */
-	POTASSIUM_BIFLUORIDE("potassium_bifluoride", 0xFFE6EEE6, MapColor.SNOW, 2000, 1400, 360, true);
+	POTASSIUM_BIFLUORIDE("potassium_bifluoride", 0xFFE6EEE6, MapColor.SNOW, 2000, 1400, 360, true),
+	// the pegmatites (0.128.0, the element goal's seventh stage): lithium out of spodumene, rubidium and caesium out of
+	// lepidolite and pollucite, and the lithium cell's electrolyte
+	/**
+	 * Roasted spodumene stirred into hot sulfuric acid: lithium sulfate, clear, the rock left behind. Soda ash brings
+	 * its lithium down as the carbonate; what lepidolite's liquor leaves when its alum is out is the same.
+	 */
+	LITHIUM_LIQUOR("lithium_liquor", 0xFFE8EEF0, MapColor.SNOW, 1100, 1050, 300, true),
+	/**
+	 * Lepidolite in hot sulfuric acid: the sulfates of its lithium, potassium, rubidium and caesium, and its aluminium,
+	 * a faint lilac. Let stand, the alum of the heavy alkalis crystallises out of it as it cools.
+	 */
+	LEPIDOLITE_LIQUOR("lepidolite_liquor", 0xFFE8DEEC, MapColor.COLOR_PINK, 1150, 1050, 300, true),
+	/** Pollucite in hot sulfuric acid: caesium alum, the least soluble alum there is, so the first out as it cools. */
+	POLLUCITE_LIQUOR("pollucite_liquor", 0xFFECEAE2, MapColor.SNOW, 1150, 1050, 300, true),
+	/**
+	 * Mixed alum dissolved again in hot water. Let stand, rubidium alum crystallises out ahead of potassium's, the less
+	 * soluble of the two, as rubidium was won from lepidolite's alums by crystallising them over and over.
+	 */
+	ALUM_LIQUOR("alum_liquor", 0xFFEEEEEA, MapColor.SNOW, 1080, 1000, 300, true),
+	/** Rubidium alum and slaked lime in water: rubidium hydroxide, its aluminium and sulfate left as solids. */
+	RUBIDIUM_HYDROXIDE("rubidium_hydroxide", 0xFFEDEFEF, MapColor.SNOW, 1150, 1000, 300, true),
+	/** Caesium alum and slaked lime in water: caesium hydroxide, the strongest of the alkalis. */
+	CAESIUM_HYDROXIDE("caesium_hydroxide", 0xFFEFEFEC, MapColor.SNOW, 1200, 1000, 300, true),
+	/**
+	 * Lithium chloride melted: it melts at 605 °C, so pipes need to stand Hot, and the Electrolyser splits it into
+	 * molten lithium and chlorine as it splits molten salt.
+	 */
+	MOLTEN_LITHIUM_CHLORIDE("molten_lithium_chloride", 0xFFF08A3C, MapColor.COLOR_ORANGE, 1500, 1400, 900, false),
+	/**
+	 * Rubidium boiled out of its chloride by molten calcium in a Steel Furnace (it boils at 688 °C, under the furnace's
+	 * Searing heat): a steel condenser turns it into molten rubidium. Let loose, it burns off at once in a red-violet
+	 * flash.
+	 */
+	RUBIDIUM_VAPOUR("rubidium_vapour", 0xFFE2C8E6, MapColor.NONE, 3, 12, 1000, true, true),
+	/** Caesium boiled out the same way (it boils at 671 °C): let loose, it burns off in a blue-violet flash. */
+	CAESIUM_VAPOUR("caesium_vapour", 0xFFD2D0F0, MapColor.NONE, 5, 12, 1000, true, true),
+	/**
+	 * Rubidium, condensed out of its vapour: it melts at 39 °C, so it runs in any pipe. Poured out it catches fire in
+	 * the air, and in water it goes off harder than potassium, in a red-violet flame ({@link AlkaliMetalBlock}).
+	 */
+	MOLTEN_RUBIDIUM("molten_rubidium", 0xFFC9C7CF, MapColor.METAL, 1460, 600, 320, false),
+	/**
+	 * Caesium, condensed out of its vapour: the softest metal, pale gold, melting at 28 °C. Poured out it catches fire
+	 * in the air, and in water it goes off hard enough to break blocks ({@link AlkaliMetalBlock}).
+	 */
+	MOLTEN_CAESIUM("molten_caesium", 0xFFDAC28E, MapColor.GOLD, 1840, 650, 310, false),
+	/**
+	 * Red phosphorus burned in fluorine in a nickel vat: a heavy colourless gas that fumes white in damp air as it
+	 * breaks down into hydrogen fluoride ({@link PhosphorusPentafluorideCloud}).
+	 */
+	PHOSPHORUS_PENTAFLUORIDE("phosphorus_pentafluoride", 0xFFEEF0EE, MapColor.NONE, 4, 10, 300, true, true),
+	/**
+	 * Ethylene and oxygen run over silver in a Steel Furnace at Warm: a sweet-smelling gas, half again as heavy as air,
+	 * that burns as readily as ethylene and makes whoever breathes it sick ({@link EthyleneOxideCloud}).
+	 */
+	ETHYLENE_OXIDE("ethylene_oxide", 0xFFF0F0EC, MapColor.NONE, 2, 10, 300, true, true),
+	/** Ethylene oxide and carbon dioxide in a vat: a clear, oily solvent that melts at 36 °C. */
+	ETHYLENE_CARBONATE("ethylene_carbonate", 0xFFF2F2EE, MapColor.SNOW, 1320, 1900, 320, true),
+	/**
+	 * Lithium hexafluorophosphate dissolved in ethylene carbonate: the electrolyte of a lithium cell, which carries
+	 * lithium between its plates and nothing else.
+	 */
+	LITHIUM_ELECTROLYTE("lithium_electrolyte", 0xFFEDEEDC, MapColor.SNOW, 1300, 2000, 300, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

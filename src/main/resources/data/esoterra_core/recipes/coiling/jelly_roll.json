@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:coiling",
+  "processingTime": 240,
+  "colour": "#5c6070",
+  "ingredients": [
+    {
+      "item": "esoterra_core:cathode_sheet"
+    },
+    {
+      "item": "esoterra_core:separator_film"
+    },
+    {
+      "item": "esoterra_core:anode_sheet"
+    },
+    {
+      "item": "esoterra_core:separator_film"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:jelly_roll"
+    }
+  ]
+}

@@ -125,7 +125,7 @@ def read_minerals():
 
 HOSTS = read_hosts()
 MINERALS = read_minerals()
-assert len(HOSTS) == 33 and len(MINERALS) == 21, (len(HOSTS), len(MINERALS))
+assert len(HOSTS) == 34 and len(MINERALS) == 24, (len(HOSTS), len(MINERALS))
 
 
 def block_id(mineral, host):
@@ -140,7 +140,7 @@ def ore_blocks(mineral=None):
 ITEMS = ['bog_iron', 'hematite', 'magnetite', 'malachite', 'chalcopyrite', 'copper_matte', 'native_copper',
          'sphalerite', 'zinc_calcine', 'gold_quartz', 'ilmenite', 'pyrite', 'cassiterite', 'galena', 'litharge',
          'armalcolite']
-OWN_ROCKS = ['bauxite_ore', 'rock_salt', 'kimberlite']
+OWN_ROCKS = ['bauxite_ore', 'rock_salt', 'kimberlite', 'pegmatite']
 # how many looks each ore block and own rock has, one picked at random for each block
 VARIANTS = 4
 # rocks whose vanilla blockstate shows them mirrored on half their blocks
@@ -171,6 +171,8 @@ def host_faces(host, k=0):
     look = HOSTS[host][1]
     if host == 'kimberlite':
         return {'all': kimberlite_texture(k)}
+    if host == 'pegmatite':
+        return {'all': pegmatite_texture(k)}
     if host in CREATE_TEX:
         path = CREATE_TEX[host]
         if path.endswith('_0'):
@@ -230,6 +232,14 @@ PAL = {
     # pentlandite (0.127.0): bronze-yellow, as bright as brass where fresh, grown through bronze-brown pyrrhotite
     'pentlandite': [(112, 90, 46), (160, 134, 72), (204, 178, 106), (236, 218, 156)],
     'pyrrhotite': [(98, 74, 48), (132, 102, 64)],
+    # the pegmatites (0.128.0): the rock's cream feldspar, smoky grey quartz and silvery mica; spodumene in sage-green
+    # laths, lepidolite in lilac flakes, pollucite in glassy white masses with a faint pink cast
+    'pegmatite': [(178, 166, 152), (198, 188, 174), (216, 208, 196), (232, 226, 216)],
+    'pegmatite_quartz': [(124, 124, 130), (146, 146, 152), (166, 166, 172), (198, 198, 204)],
+    'pegmatite_mica': [(146, 142, 128), (182, 178, 162), (218, 216, 204), (244, 242, 234)],
+    'spodumene': [(112, 134, 114), (142, 164, 142), (170, 190, 166), (212, 226, 204)],
+    'lepidolite': [(118, 84, 130), (148, 110, 160), (178, 140, 188), (214, 186, 222)],
+    'pollucite': [(162, 150, 164), (190, 182, 192), (216, 210, 218), (246, 244, 248)],
 }
 
 
@@ -934,13 +944,82 @@ def draw_pentlandite(face, rng, host):
                     face.put(n[0], n[1], rim[(n[0] + n[1]) % 2])
 
 
+def draw_spodumene(face, rng, host):
+    """Spodumene (0.128.0): pale sage-green laths, the long flat crystals it grows in through a dike, lying along the
+    rock or across it, lit along their upper or left edge with a glint at one end, their shade cast into the rock."""
+    pal = PAL['spodumene']
+    for _ in range(rng.randint(2, 3)):
+        length, upright = rng.randint(5, 7), rng.random() < 0.4
+        cells = place(face, rng, lambda x, y: {(x + (i if not upright else j), y + (j if not upright else i))
+                                               for i in range(length) for j in range(2)})
+        if not cells:
+            continue
+        x0, y0 = min(c[0] for c in cells), min(c[1] for c in cells)
+        for (x, y) in cells:
+            edge = (y == y0) if not upright else (x == x0)
+            face.put(x, y, pal[2] if edge else pal[1])
+        end = (x0, y0)
+        face.put(end[0], end[1], pal[3])
+        far = max(cells, key=lambda c: (c[0] + c[1]))
+        face.put(far[0], far[1], pal[0])
+        for (x, y) in cells:
+            for d in ((1, 0), (0, 1)):
+                if (x + d[0], y + d[1]) not in cells:
+                    face.shade_rock(x + d[0], y + d[1], 0.8)
+
+
+def draw_lepidolite(face, rng, host):
+    """Lepidolite (0.128.0): lilac mica in small scaly flakes, a few to a cluster as it grows along a dike's walls, each
+    lit on its top edge with a pearly glint."""
+    pal = PAL['lepidolite']
+    cx, cy = rng.randint(4, 11), rng.randint(4, 11)
+    for _ in range(rng.randint(4, 5)):
+        w, h = rng.choice(((3, 2), (2, 2), (3, 2), (2, 3)))
+        cells = None
+        for _ in range(30):
+            x, y = cx + rng.randint(-4, 3), cy + rng.randint(-4, 3)
+            cand = {(x + i, y + j) for i in range(w) for j in range(h)}
+            if face.free(cand, 1):
+                cells = cand
+                break
+        if not cells:
+            continue
+        y0 = min(c[1] for c in cells)
+        for (x, y) in cells:
+            face.put(x, y, pal[2] if y == y0 else pal[1])
+        face.put(min(cells)[0], y0, pal[3])
+        for (x, y) in cells:
+            if (x + 1, y + 1) not in cells:
+                face.shade_rock(x + 1, y + 1, 0.8)
+
+
+def draw_pollucite(face, rng, host):
+    """Pollucite (0.128.0): glassy white masses with a faint pink cast, as a dike's heart holds them, cracked across by
+    a curved fracture as quartz is, lit on the upper left with a glassy glint."""
+    pal = PAL['pollucite']
+    for _ in range(rng.randint(1, 2)):
+        r = rng.choice((1.9, 2.3, 2.6))
+        cells = place(face, rng, lambda x, y: disc(x + 0.5, y + 0.5, r) | disc(x + 1.4, y + 1.1, r * 0.8))
+        if not cells:
+            continue
+        face.grain(cells, pal, base=1, glint=min(cells, key=lambda c: (c[0] + c[1], c[1])), shadow=0.78)
+        # a curved fracture across it, in the mass's own shade
+        x0, x1 = min(c[0] for c in cells), max(c[0] for c in cells)
+        ymid = sum(c[1] for c in cells) / len(cells)
+        for x in range(x0 + 1, x1):
+            y = round(ymid + 0.9 * math.sin((x - x0) / max(1, x1 - x0) * math.pi) - 0.5)
+            if (x, y) in cells and (x, y - 1) in cells:
+                face.put(x, y, pal[0])
+
+
 DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_magnetite,
         'malachite': draw_malachite, 'chalcopyrite': draw_chalcopyrite, 'native_copper': draw_native_copper,
         'sphalerite': draw_sphalerite, 'gold_quartz': draw_gold_quartz, 'ilmenite': draw_ilmenite,
         'pyrite': draw_pyrite, 'sulfur': draw_sulfur, 'lapis': draw_lapis, 'diamond': draw_diamond,
         'cassiterite': draw_cassiterite, 'galena': draw_galena, 'armalcolite': draw_armalcolite,
         'nether_quartz': draw_nether_quartz, 'cinnabar': draw_cinnabar, 'chromite': draw_chromite,
-        'pentlandite': draw_pentlandite}
+        'pentlandite': draw_pentlandite, 'spodumene': draw_spodumene, 'lepidolite': draw_lepidolite,
+        'pollucite': draw_pollucite}
 
 
 def ore_faces(mineral, host, k=0):
@@ -1045,6 +1124,43 @@ def kimberlite_texture(k=0):
     return face.img
 
 
+def pegmatite_texture(k=0):
+    """Pegmatite (0.128.0): the coarsest granite, its crystals a finger long and more. Calcite's grain recoloured the
+    cream of its feldspar, broken by two big blocky patches of smoky grey quartz, each lit along its top edge and shaded
+    along its foot, and a small silvery book of mica, striped and glinting. Few marks, as its crystals are few and
+    big."""
+    rng = random.Random(4205 + 101 * k)
+    face = Face(recolour(own_rock('calcite', k), PAL['pegmatite']))
+    quartz, mica = PAL['pegmatite_quartz'], PAL['pegmatite_mica']
+
+    def patch(x, y):
+        w, h, slant = rng.randint(3, 5), rng.randint(3, 4), rng.choice((0, 1))
+        return {(x + i + (j * slant) // 2, y + j) for j in range(h) for i in range(w)}
+
+    for _ in range(2):
+        cells = place(face, rng, patch, margin=0)
+        if not cells:
+            continue
+        for (x, y) in cells:
+            i = 1
+            if (x, y - 1) not in cells:
+                i = 2
+            elif (x + 1, y) not in cells or (x, y + 1) not in cells:
+                i = 0
+            face.put(x, y, quartz[i])
+        top = min(cells, key=lambda c: (c[1], c[0]))
+        face.put(top[0], top[1], quartz[3])
+    cells = place(face, rng, lambda x, y: {(x + i, y + j) for i in range(3) for j in range(2)}, margin=1)
+    if cells:
+        for (x, y) in cells:
+            face.put(x, y, mica[2] if (x + y) % 2 == 0 else mica[1])
+        face.put(min(cells)[0], min(c[1] for c in cells), mica[3])
+        for (x, y) in cells:
+            if (x + 1, y + 1) not in cells:
+                face.shade_rock(x + 1, y + 1, 0.85)
+    return face.img
+
+
 # ------------------------------------------------------------------------------------------------ items
 
 def lump_mask(rng, cx=7.5, cy=8.0, r=4.6, lobes=3):
@@ -1132,7 +1248,7 @@ def textures():
                     G.save_png(ore_face(mineral, host, face_name, img, k),
                                G.asset('textures', 'block', 'ore', variant(block_id(mineral, host), k) + suffix + '.png'))
         for name, draw in (('bauxite_ore', bauxite_texture), ('rock_salt', rock_salt_texture),
-                           ('kimberlite', kimberlite_texture)):
+                           ('kimberlite', kimberlite_texture), ('pegmatite', pegmatite_texture)):
             G.save_png(draw(k), G.asset('textures', 'block', variant(name, k) + '.png'))
     for name in ITEMS:
         G.save_png(item_texture(name), G.asset('textures', 'item', name + '.png'))
@@ -1226,7 +1342,9 @@ GANGUE = {'galena': [('esoterra_core:fluorite', GANGUE_CHANCES), ('esoterra_core
                           # (0.127.0) wolframite, the tungsten ore of the same granite lodes, as in Cornwall (card 59)
                           ('esoterra_core:wolframite', GANGUE_CHANCES)],
           # (0.127.0) molybdenite, which porphyry copper holds as a byproduct the world's molybdenum mostly comes from
-          'chalcopyrite': [('esoterra_core:molybdenite', GANGUE_CHANCES)]}
+          'chalcopyrite': [('esoterra_core:molybdenite', GANGUE_CHANCES)],
+          # (0.128.0) beryl, which pegmatites are the world's source of, as emerald (stage 2's beryllium ore)
+          'spodumene': [('minecraft:emerald', [0.02, 0.03, 0.04, 0.05])]}
 
 
 def loot():
@@ -1240,6 +1358,7 @@ def loot():
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'rock_salt.json'),
                  ore_loot('rock_salt', 'esoterra_core:salt', 2, 4, GANGUE['rock_salt']))
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'kimberlite.json'), G.loot_self('kimberlite'))
+    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'pegmatite.json'), G.loot_self('pegmatite'))
 
 
 # the metal each mineral is an ore of, for forge:ores/<metal>
@@ -1247,7 +1366,8 @@ METAL = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite
          'chalcopyrite': 'copper', 'native_copper': 'copper', 'sphalerite': 'zinc', 'gold_quartz': 'gold',
          'ilmenite': 'titanium', 'pyrite': 'sulfur', 'sulfur': 'sulfur', 'coal': 'coal', 'lapis': 'lapis',
          'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead', 'armalcolite': 'titanium',
-         'nether_quartz': 'quartz', 'cinnabar': 'cinnabar', 'chromite': 'chromium', 'pentlandite': 'nickel'}
+         'nether_quartz': 'quartz', 'cinnabar': 'cinnabar', 'chromite': 'chromium', 'pentlandite': 'nickel',
+         'spodumene': 'lithium', 'lepidolite': 'rubidium', 'pollucite': 'caesium'}
 # the minerals that are raw ore as vanilla's raw iron, copper and gold are: Create crushes them, the crucible melts them.
 # Not cassiterite: tin melts Warm, but its ore gives it up only Hot, so it has a melting of its own (recipes)
 RAW = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper', 'native_copper': 'copper',
@@ -1280,9 +1400,11 @@ def tags():
         # would hand the ores to vanilla's and Create's recipes for raw ore)
         if METAL[mineral] in ('iron', 'copper', 'gold'):
             D.add_tag('minecraft', 'blocks', f'{METAL[mineral]}_ores', m(names))
-    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', m(hard + ['bauxite_ore', 'rock_salt', 'kimberlite']))
-    # kimberlite is the overworld's rock as stone and deepslate are: moss, sculk and dripstone grow over it
-    D.add_tag('minecraft', 'blocks', 'base_stone_overworld', m(['kimberlite']))
+    D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', m(hard + ['bauxite_ore', 'rock_salt', 'kimberlite',
+                                                                   'pegmatite']))
+    # kimberlite and pegmatite are the overworld's rock as stone and deepslate are: moss, sculk and dripstone grow
+    # over them
+    D.add_tag('minecraft', 'blocks', 'base_stone_overworld', m(['kimberlite', 'pegmatite']))
     D.add_tag('minecraft', 'blocks', 'mineable/shovel', m(soft))
     D.add_tag('minecraft', 'blocks', 'needs_stone_tool', m(['bauxite_ore']))
     for kind in ('blocks', 'items'):
@@ -1313,7 +1435,7 @@ def tags():
 # but a mineral rarer than the vein's others when mined (celestine, at half barite's chances) as much rarer crushed
 EXTRAS = {mineral: [{'item': extra, 'chance': round(0.15 * min(1, chances[0] / GANGUE_CHANCES[0]), 3)}
                     for extra, chances in GANGUE[mineral]]
-          for mineral in ('galena', 'sphalerite', 'gold_quartz', 'cassiterite', 'chalcopyrite')}
+          for mineral in ('galena', 'sphalerite', 'gold_quartz', 'cassiterite', 'chalcopyrite', 'spodumene')}
 
 
 def firing(path, ingredient, result, heat, time, byproduct=None, bonus=None):
@@ -1517,6 +1639,10 @@ BODY_BIOMES = {
             {'id': '#forge:is_peak', 'required': False}, {'id': '#forge:is_slope', 'required': False}],
     # stream tin: under rivers, every column of it
     'stream_tin': ['#minecraft:is_river'],
+    # (0.128.0) pegmatite dikes, the last of a granite's melt, under the same uplands as tin's granite
+    'pegmatite': ['#minecraft:is_mountain', '#minecraft:is_hill', '#minecraft:is_taiga', 'minecraft:birch_forest',
+                  'minecraft:old_growth_birch_forest', {'id': '#forge:is_mountain', 'required': False},
+                  {'id': '#forge:is_peak', 'required': False}, {'id': '#forge:is_slope', 'required': False}],
 }
 
 # vanilla's iron, copper and gold ores in the overworld, and Create's zinc: the real minerals replace them (Taran's card)
@@ -1568,7 +1694,8 @@ MINERAL_NAMES = {'bog_iron': 'Bog Iron', 'hematite': 'Hematite', 'magnetite': 'M
                  'gold_quartz': 'Gold Quartz', 'ilmenite': 'Ilmenite', 'pyrite': 'Pyrite', 'sulfur': 'Sulfur',
                  'coal': 'Coal', 'lapis': 'Lapis Lazuli', 'diamond': 'Diamond', 'cassiterite': 'Cassiterite',
                  'galena': 'Galena', 'armalcolite': 'Armalcolite', 'nether_quartz': 'Nether Quartz',
-                 'cinnabar': 'Cinnabar', 'chromite': 'Chromite', 'pentlandite': 'Pentlandite'}
+                 'cinnabar': 'Cinnabar', 'chromite': 'Chromite', 'pentlandite': 'Pentlandite',
+                 'spodumene': 'Spodumene', 'lepidolite': 'Lepidolite', 'pollucite': 'Pollucite'}
 # what an ore block of a mineral is called after the rock's name: a block of a coal seam is a coal seam
 ORE_NOUN = {'coal': 'Coal Seam'}
 
@@ -1631,6 +1758,10 @@ def lang():
         'block.esoterra_core.crimsite_nether_quartz_ore.tooltip.summary': (
             "The Nether's _quartz_, set in Create's _crimsite_: in long winding _veins_ of crimsite through the "
             '_netherrack_, from the Nether\'s floor to its roof. Any pickaxe mines it.'),
+        'block.esoterra_core.pegmatite': 'Pegmatite',
+        'block.esoterra_core.pegmatite.tooltip.summary': (
+            'The coarsest granite, its crystals a finger long: the last of a granite\'s melt, forced up through the rock '
+            'in steep _dikes_ under _hills_, _mountains_ and _taiga_. _Lithium_, _rubidium_ and _caesium_ gather in it.'),
         'block.esoterra_core.kimberlite': 'Kimberlite',
         'block.esoterra_core.kimberlite.tooltip.summary': (
             'Dark rock risen from far down in carrot-shaped _pipes_, the only place _diamonds_ are found. _Crushed_, '

@@ -12382,3 +12382,162 @@ and anything with no heat rating, a basin among them, holds it unharmed, as it h
 on a circuit wired by hand in a world, and the routes played in a world, were not tried (GameTests drive them on
 creative sources). Esoterra: Depths loaded with it and the jar on a real Forge server were not tried. Stage 1's bismuth
 sprinkler plugs, in card 6's table, were never built and are still to come.
+
+## 168. The pegmatites: lithium, rubidium and caesium, and the lithium battery (0.128.0)
+
+The seventh stage of the element goal (`design/periodic-table.md`, stage 7), with the use card 6's table gives it in
+the same version: the lithium battery, lithium and cobalt (cobalt came with stage 6). It started by itself once stage 6
+merged, as Taran asked at 11:04 UTC on 2026-12-11 ("Can you start stages 5 and the rest of them automatically?").
+Cards 61 to 69 (pegmatite as a building stone, the metals' forms, what they do in water, how much the battery holds,
+how it runs away, what stops an overcharge, how real the cell's recipe is, how the battery looks, and where the quests
+go; memory: element-goal-stage-7) went up at about 16:45 UTC. None is answered yet, so this is built on Claude's pick
+of each. Built on dev 18bb5af8 (0.127.0); the generator is `tools/gen_pegmatites.py`, run after `gen_hard_metals`,
+with the drawings in `tools/art_pegmatites.py`, the code in the `pegmatites` package and the registry `ModPegmatites`.
+
+- **Pegmatite** (card 61; `ores/Formation.PEGMATITE`, `OwnRock.PEGMATITE`, `Host.PEGMATITE`): the coarsest granite,
+  the last of a granite's melt set in steep dikes (dipping 70 to 90 degrees), two to five blocks thick, swelling and
+  pinching, from y -32 up to 64, under hills, mountains, taiga and birch forests most (biome tag
+  `esoterra_core:ore_bodies/pegmatite`, three chances in five there and one in four elsewhere, a cell of 224 blocks)
+  and stopping a block under the ground, so nothing shows of them on the surface. A dike is a rock of its own: any hard
+  rock it cuts through is pegmatite, drawn in four looks as the other rocks are, pale feldspar, grey quartz and silvery
+  mica in crystals a finger long. It is a building stone with granite's set: polished pegmatite (four from four), and
+  stairs, a slab and a wall of the rough rock and stairs and a slab of the polished, crafted or cut on a stonecutter.
+  **Spodumene**, lithium's ore, grows through a whole dike as pale green laths; lilac **lepidolite** takes three tenths
+  of the ore; and at the heart of a dike, along the middle of the sheet and the inner half of its length, half the ore
+  is white **pollucite**, caesium's one ore, as the zoned dikes of Tanco and Bikita hold it (`Body.CORE`, a new part a
+  body can have). Spodumene and lepidolite take a flint pickaxe, pollucite an iron one.
+- **Lithium** (cards 62 and 63): spodumene fired Searing is **Roasted Spodumene** (its crystals open into a looser
+  form acid can take, as real spodumene does near 1,050 °C); in a heated basin with 250 mB of sulfuric acid it is 250
+  mB of **Lithium Liquor**; soda ash stirred in, heated, brings down **Lithium Carbonate**, and 250 mB of hydrochloric
+  acid turns that into two **Lithium Chloride**, giving off 50 mB of carbon dioxide. A chloride melts Hot into 100 mB of
+  **Molten Lithium Chloride**, which an Electrolyser splits into 45 mB of **Molten Lithium** and 50 of chlorine, as
+  Bunsen and Matthiessen first freed it in 1855. Molten lithium (180 °C, `MoltenMetal.LITHIUM`) casts into **Lithium
+  Ingots**, nuggets and a **Block of Lithium**, and melts back as every metal does. In water (card 63) lithium is the
+  mildest of the alkali metals: an ingot or nugget dropped in floats and fizzes away, a piece of the stack a second
+  (`LithiumItem`); a block with water against it is eaten away in a few minutes (`LithiumBlock`); and molten lithium
+  touching water fizzes away, the whole spill (up to 64 blocks) in crimson sparks and hydrogen, never setting and never
+  going off (`LithiumFizz`).
+- **Rubidium and caesium** (cards 62 and 63): crystallised as alums, as they are still parted from potassium. Lepidolite
+  in a heated basin with 250 mB of sulfuric acid is 250 mB of **Lepidolite Liquor**; left still in a basin or vat
+  (`esoterra_core:settling`) it settles a **Mixed Alum** of potassium and rubidium and gives back 100 mB of lithium
+  liquor, which goes on as spodumene's does. The mixed alum in 250 mB of hot water is **Alum Liquor**, which settles
+  **Rubidium Alum**, the less soluble, and **Potash Alum** (fired Searing into alumina, with 100 mB of sulfur trioxide
+  for a pipe on the Furnace). Pollucite leached the same way gives **Pollucite Liquor**, which settles **Caesium Alum**
+  at once, the least soluble of all. An alum stirred with slaked lime and 250 mB of water is 250 mB of **Rubidium** or
+  **Caesium Hydroxide**, leaving aluminium hydroxide; heated with 250 mB of hydrochloric acid, a **Rubidium** or
+  **Caesium Chloride**. A chloride in a Steel Furnace at Searing with 50 mB of molten calcium pumped in gives 50 mB of
+  **Rubidium** or **Caesium Vapour**, as the calcium takes the chlorine (leaving molten calcium chloride), and a steel
+  condenser cools the vapour into **Molten Rubidium** (39 °C) or **Molten Caesium** (28 °C) (`WarmCuts`). A Pressurizer
+  seals 10 mB of either into a glass bottle with nothing round it at Hot: the **Rubidium Ampoule** and **Caesium
+  Ampoule**, the forms both are sold in (card 62). Poured out (`fluids/AlkaliMetalBlock`) both catch fire in the air,
+  set alight what stands in them and burn away a pool in about five seconds; in water rubidium goes off harder than
+  potassium (3.5 against its 3, short of caesium's 4) in a red-violet flash, breaking nothing, and caesium as hard as
+  TNT, breaking blocks as TNT does. Their vapours let loose burn off as potassium's does, in their own flames' colours
+  (`Gases`).
+- **The lithium cell** (card 67): the real one, Sony's first of 1991. Lithium carbonate ground with cobalt oxide is a
+  **Lithium Cobalt Blend**, fired Searing into **Lithium Cobalt Oxide** (giving off 50 mB of carbon dioxide); a
+  Deployer spreads it on an aluminium sheet for a **Cathode Sheet**, and petroleum coke on a copper sheet for an
+  **Anode Sheet**, each drawn with its bare foil showing along the edge where a real electrode's tab is left. A press
+  flattens polyethylene pellets into **Separator Film**, and the Coil Winder rolls a cathode, a film, an anode and a
+  film into a **Jelly Roll**. The electrolyte: lithium carbonate in 250 mB of hydrofluoric acid is two **Lithium
+  Fluoride**; red phosphorus in a Pressurizer with 250 mB of fluorine burns into 100 mB of **Phosphorus
+  Pentafluoride** (the Pressurizer is the one vessel that takes a solid and holds fluorine; the gas made does not eat
+  pipes); lithium fluoride takes it up in a vat as **Lithium Hexafluorophosphate**. Ethylene and oxygen run over a
+  silver ingot in a Steel Furnace at Warm make **Ethylene Oxide** (250 and 125 mB into 250, the silver lasting 64
+  buckets), which takes up carbon dioxide in a vat as **Ethylene Carbonate**; the salt stirred into 250 mB of it is
+  **Lithium Electrolyte**. On a sequenced assembly line a jelly roll is canned in an aluminium sheet, filled with 50 mB
+  of electrolyte and pressed shut into a **Lithium Cell**; an aluminium casing taking two cells and a nickel sheet three
+  times over is a **Lithium Battery**.
+- **The lithium battery** (cards 64, 66 and 68; `pegmatites/LithiumBatteryBlock`, `LithiumBatteryBlockEntity`):
+  Power Grid's Battery in all but its cells. A block holds eight times what Power Grid's does (960 Wh at its default),
+  twice the sodium-sulfur battery, at any heat, and comes 30% charged, the most a lithium battery may hold to fly as
+  cargo on its own. Its voltage is three cells': 12.6 V full, 11.8 at nine tenths, nearly flat to 10.8 at a tenth and
+  9 V empty, so it serves the same circuits as Power Grid's 11.5 to 12.7 V, and its resistance, a fiftieth of an ohm,
+  is the lowest of the batteries. Blocks join up to three across and five high, Display Links and the Threshold Switch
+  read it, and an emptied one still takes a charge, as the lead-acid battery does. Nothing in it stops a charge (card
+  66): what is pushed in past full, which Power Grid's Battery throws away, turns to heat watt for watt; a kilowatt
+  past full runs a block away in about eight seconds. A Threshold Switch on it stops the generator through a Clutch
+  before it fills. It looks like Power Grid's Battery recoloured (card 68): its frame aluminium, its copper ribs and the
+  bars of its top cobalt blue, its panels a blue-grey wrap, and its faces join across a battery of several blocks
+  (`ModSpriteShifts.LITHIUM_BATTERY`). Goggles show its charge, its temperature, and whether it is charged past full,
+  hot, venting or burning.
+- **Thermal runaway** (card 65): fire, lava, magma or a lit campfire against a face gives it 150 W, enough to run a
+  block away in a minute and a half, and drawing hard warms it as Power Grid's batteries warm. From 90 °C it hisses
+  with a wisp of smoke; at 150 °C (in place of Power Grid's explosion at 175) it runs away and nothing stops it. It
+  vents thick smoke for three seconds, giving and taking no current, then burns for ten seconds and up to thirty more
+  the fuller it was, its charge burning down with it, flames out of its top and sides, fires set round it, anything
+  within a block and a half set alight and burnt, and 400 W pushed into each lithium battery against it, which may run
+  away in turn. Burnt out, every block of it is a **Burnt Lithium Battery**, sooted and split; one broken while it runs
+  away drops a shell, not a battery. A shell crushed gives back two cobalt oxide (a half chance of a third), four
+  aluminium nuggets and, three times in four, three copper nuggets.
+- **Escaping gases**: ethylene oxide (`fluids/EthyleneOxideCloud`) sinks round where it came out as a faint sweetish
+  haze, fifteen seconds a bucket, sickening and weakening whatever breathes it, and flashes at a flame as ethylene does;
+  phosphorus pentafluoride (`PhosphorusPentafluorideCloud`) sinks and fumes white as the damp breaks it down into
+  hydrogen fluoride, which poisons and weakens.
+- **Ponder** (`ponder/BatteryScenes.lithium`, structure `lithium_battery/intro`, "Keeping a Lithium Battery Cool"): a
+  lithium battery two blocks high on the plant's plate with a Threshold Switch on it and a lit campfire against it; how
+  much it holds and how charged it comes, a charge past full turning to heat, the switch stopping the generator
+  through a clutch, the campfire heating it as goggles show, and the runaway at 150 °C, venting, burning and leaving
+  its shell.
+- **Quests** (card 69): a chapter of its own, **The Pegmatites**, after The Hard Metals and before Titanium:
+  Pegmatite, Lithium Carbonate, Lithium, Alums, Rubidium, Caesium, the Plates, the Jelly Roll, the Electrolyte, the
+  Lithium Cell and the Lithium Battery, each with its true dependencies (the battery a milestone, pointing at its
+  Ponder and at goggles). Three squares in the Periodic Table (18 chapters, 299 quests, 61 squares); the elements tool
+  (`tools/elements.py`) counts lithium's ingots, nuggets, block and melt, and rubidium's and caesium's ampoules, melts
+  and vapours. Every fact in them and the tooltips was checked: Greenbushes mined for tin from 1888 and now the world's
+  largest hard-rock lithium mine; the Etta mine's spodumene over twelve metres long; lithium named in 1817 for lithos,
+  stone; lithium salts calming mania since 1949; Bunsen and Matthiessen's molten chloride of 1855; rubidium found in
+  1861 by its two deep red lines, caesium in 1860 by its sky-blue ones, and the second defined since 1967 by caesium's
+  9,192,631,770 ticks; pollucite named for Pollux, found on Elba with the castorite now called petalite; Goodenough's
+  lithium cobalt oxide of 1980 at Oxford; Sony's first cells for camcorders in 1991; and the 30% a lithium battery may
+  fly at alone.
+- **Fixed on the way**: the separator film was first pressed from the `esoterra_core:polyethylene` tag, which holds
+  only the polyethylene bushing: it is pressed from polyethylene pellets. Two notes in the code credited Bunsen with
+  parting rubidium and caesium as alums; he parted them as chloroplatinates, and alums are how they are parted now.
+  Card 66's pick named Power Grid's Contactor to cut a charge, but a Contactor switches on a voltage, not on redstone:
+  the tooltip, the Ponder scene and the quest say a Threshold Switch stops the generator through a Clutch. The review
+  found a runaway kept only on the battery's controller, so a block set under a burning battery (or its controller
+  broken) re-formed it round a controller that had not run away and put the fire out: every block now keeps a copy and
+  hands it to a new controller. It found the goggles' "charged past full" counted down on the client from the one
+  time the server sent it, so the warning went after two seconds while the charge went on: the server now keeps the
+  flag and sends it when it changes. It found water reaching a pool of rubidium or caesium already burning held back
+  up to half a second by the tick the burning keeps waiting, which the game will not double: water meeting it clears
+  that tick first. And it found rubidium going off as hard as caesium: 3.5, between potassium and caesium. The Ponder
+  audit found the scene's first line showing "Format error", as the game reads Ponder text and Create reads tooltips
+  through String.format, where a lone "%" breaks the line: the battery's tooltip says "30%%", the scene "three
+  tenths", and two tooltips from before had the same fault, the rocket's liquid hydrogen tank ("38%") and pig iron
+  ("4%"), put right with them; a test now formats every tooltip and Ponder line. The audit also found the campfire
+  standing behind the battery, hidden by the switch, with its line pointing at the battery: it stands on the near side
+  and the line points at it, and the scene now ends on the burnt shell.
+
+**Checked** on 2026-12-11: `./gradlew build`: `esoterra-core-1.20.1-0.128.0.jar`, 13,217,547 bytes, SHA-256
+`73efb66a…777a594d`, its `mods.toml` 0.128.0, holding the pegmatites classes, the battery's Ponder structure, the
+stage's recipes, the burnt battery's model and the quest book. GameTests 886 plain, 894 of 894 with `-Pcompanions` and
+886 of 886 with `-Pquests`, all passing after the review's and the audit's fixes. Fifteen new tests: thirteen
+`PegmatiteTests` (the routes and the stone; lithium fizzing in water; rubidium hurting a pig five blocks off more than
+potassium does and breaking no glass, caesium breaking it, and water reaching caesium already burning setting it off at
+once; rubidium burning away in air; the vapours condensing and the gases sickening; the battery's size and shipping
+charge; a charge past full turned to heat, the goggles and what a client is sent saying so a hundred ticks on, and the
+warning coming down once the supply is off; a runaway venting, burning, heating its neighbour and leaving a shell, and a
+broken one dropping a shell; a block set under a burning battery joining it and burning with it; a campfire warming
+one), one `OreTests` (a dike's ore mostly spodumene, then lepidolite, with pollucite nearer its middle, and each placed
+in pegmatite) and one `PonderSchematicTests` (every tooltip and Ponder line formats cleanly). The generators write the
+same bytes run again (`gen_assets.py`; `gen_quests.py`, 18 chapters and 299 quests). On a dev server (seed 20261211)
+seven squares of 16 chunks a side under mountains, hills and taiga were counted from y -48 to 79: two held a dike under
+jagged peaks (1,789 and 3,841 pegmatite blocks, with 296 and 466 spodumene, 111 and 220 lepidolite and 45 and 65
+pollucite, each in six chunks) and five none, as granite's tin lodes lie. In a dev client on it the Ponder audit played
+the battery's scene through with no problems on the final code; its first run found the first line showing "Format
+error" and the campfire hidden behind the battery. Every new block, item and fluid was drawn by `tools/look_preview.py`.
+The review's four findings were each put right with a test that failed with the fix taken out (`PegmatiteTests`, 13 of
+13, before the whole runs). Pictures in `builds/screenshots/0.128.0`.
+
+**Known gaps** (not to fix unless asked): cards 61 to 69 are unanswered, so the stone, the forms, what each metal does
+in water, the battery's size, its runaway, its overcharge, the cell's recipe, its look and the chapter are Claude's
+picks and can change. Card 66's pick named Power Grid's Contactor, which cannot be worked by redstone: the clutch stands
+in for it. Phosphorus pentafluoride is made in a Pressurizer, not a vat, the one vessel that holds fluorine and takes a
+solid. A battery's heat counts only on its controller, as Power Grid counts it, so fire against any block of a tall
+battery warms it as one. Dikes are found under about two in seven mountain squares, as tin lodes are, and only by
+digging (nothing shows above). The battery charged past full and burnt on a circuit wired by hand in a world, and the
+routes played in a world, were not tried (GameTests drive them on creative sources). Esoterra: Depths loaded with it and
+the jar on a real Forge server were not tried. Stage 1's bismuth sprinkler plugs, in card 6's table, were never built
+and are still to come.

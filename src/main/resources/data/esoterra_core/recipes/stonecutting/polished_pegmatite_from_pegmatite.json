@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "esoterra_core:pegmatite"
+  },
+  "result": "esoterra_core:polished_pegmatite",
+  "count": 1
+}

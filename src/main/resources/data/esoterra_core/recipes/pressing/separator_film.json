@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:polyethylene_pellets"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:separator_film"
+    }
+  ]
+}

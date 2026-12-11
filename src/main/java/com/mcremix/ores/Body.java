@@ -18,15 +18,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * porphyry copper) or its weathered top ({@code cap}: malachite over it). {@link #place} turns that into the ore of the
  * rock the block is. A body that is a rock of its own with its mineral in it (lapis in marble, diamonds in kimberlite)
  * also has {@code ROCK}, its own rock with no ore in it, and coal's seams have {@code UNDERCLAY}, the bed of fire clay a
- * block thick under each of them (0.113.0).
+ * block thick under each of them (0.113.0). A pegmatite dike's heart is {@code CORE} (0.128.0): pollucite, along the
+ * middle of the sheet where it is thickest.
  */
 final class Body {
-	static final int NONE = 0, MAIN = 1, ACCESSORY = 2, HALO = 3, CAP = 4, ROCK = 5, UNDERCLAY = 6;
+	static final int NONE = 0, MAIN = 1, ACCESSORY = 2, HALO = 3, CAP = 4, ROCK = 5, UNDERCLAY = 6, CORE = 7;
 	/** A depth not looked up: the body does not need to know how far under the ground a block is. */
 	static final int NO_DEPTH = Integer.MIN_VALUE;
 
 	private static final long EDGE = 0x5ED6E1L, WAVE = 0xA7E5L, PINCH = 0x91C4L, WEB = 0x3EBL, CLUMP = 0xC1B9L,
-		WITH = 0xACCE55L, CAP_LINE = 0xCA9L, XENO = 0x8E9011L, FRAY = 0xF4A7L;
+		WITH = 0xACCE55L, CAP_LINE = 0xCA9L, XENO = 0x8E9011L, FRAY = 0xF4A7L, HEART = 0xC0E3L;
 	/** How far a vein's middle wanders off its plane, in blocks. */
 	private static final double WANDER = 1.5;
 	/** How far a pipe's middle wanders off its line as it rises, in blocks. */
@@ -188,6 +189,7 @@ final class Body {
 		double u = dx * cos + dz * sin, w = -dx * sin + dz * cos;
 		double d; // 0 at its heart, 1 at its edge
 		double layer = 0; // a bed's height inside it, for its bands; how far down a pipe it is, 0 at its top
+		double inner = -1; // how far from a vein's middle to its wall a block is, 0 to 1; elsewhere d
 		switch (s.shape) {
 			case LENS, STOCK -> {
 				double q = sq(u / a) + sq(dv / b) + sq(w / c);
@@ -215,8 +217,10 @@ final class Body {
 				d = q / edge;
 				double middle = WANDER * Hash.noise(seed ^ WAVE, x, y, z, 14);
 				double swell = 0.4 + 0.6 * (1 + Hash.noise(seed ^ PINCH, x, y, z, 10));
-				if (Math.abs(across - middle) > c * swell * (1 - 0.5 * d))
+				double half = c * swell * (1 - 0.5 * d);
+				if (Math.abs(across - middle) > half)
 					return NONE;
+				inner = Math.abs(across - middle) / Math.max(half, 1e-6);
 			}
 			case PODS -> {
 				double best = Double.MAX_VALUE;
@@ -322,6 +326,10 @@ final class Body {
 		}
 		if (s.accessory != null && Hash.unit(Hash.mix(seed ^ WITH, x, y, z)) < s.accessoryShare)
 			what = ACCESSORY;
+		// a dike's heart, along its middle and the inner half of it: half its ore there is the core's mineral
+		if (s.core != null && (inner < 0 ? d : inner) < s.coreShare && d < 0.5
+			&& Hash.unit(Hash.mix(seed ^ HEART, x, y, z)) < 0.5)
+			what = CORE;
 		if (s.cap != null && depth != NO_DEPTH) {
 			// leached bare in its last few blocks, weathered green above the cap line
 			if (depth <= 3)
@@ -339,7 +347,10 @@ final class Body {
 			BlockState rock = s.matrix.place(old);
 			if (rock == null || what == ROCK)
 				return rock;
-			BlockState ore = Rocks.ore(s.mineral, rock);
+			// a pegmatite's lepidolite through it and pollucite at its heart (0.128.0), in its own rock as its spodumene
+			Mineral mineral = what == ACCESSORY && s.accessory != null ? s.accessory
+				: what == CORE && s.core != null ? s.core : s.mineral;
+			BlockState ore = Rocks.ore(mineral, rock);
 			return ore != null ? ore : rock;
 		}
 		if (s.rock != null)

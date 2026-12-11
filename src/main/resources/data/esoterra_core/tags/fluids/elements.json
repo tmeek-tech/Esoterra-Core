@@ -3,6 +3,7 @@
   "values": [
     "#esoterra_core:elements/hydrogen",
     "#esoterra_core:elements/helium",
+    "#esoterra_core:elements/lithium",
     "#esoterra_core:elements/nitrogen",
     "#esoterra_core:elements/oxygen",
     "#esoterra_core:elements/fluorine",
@@ -22,6 +23,7 @@
     "#esoterra_core:elements/gallium",
     "#esoterra_core:elements/bromine",
     "#esoterra_core:elements/krypton",
+    "#esoterra_core:elements/rubidium",
     "#esoterra_core:elements/strontium",
     "#esoterra_core:elements/silver",
     "#esoterra_core:elements/cadmium",
@@ -29,6 +31,7 @@
     "#esoterra_core:elements/tin",
     "#esoterra_core:elements/antimony",
     "#esoterra_core:elements/xenon",
+    "#esoterra_core:elements/caesium",
     "#esoterra_core:elements/barium",
     "#esoterra_core:elements/gold",
     "#esoterra_core:elements/mercury",

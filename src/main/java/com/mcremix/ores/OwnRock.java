@@ -41,6 +41,16 @@ enum OwnRock {
 		BlockState place(BlockState old) {
 			return hard(old) ? ModOres.KIMBERLITE.getDefaultState() : null;
 		}
+	},
+	/**
+	 * Pegmatite (0.128.0), the last of a granite's melt, set in steep dikes through whatever hard rock it forced its
+	 * way into, its crystals grown huge in the water the melt still held.
+	 */
+	PEGMATITE {
+		@Override
+		BlockState place(BlockState old) {
+			return hard(old) ? ModOres.PEGMATITE.getDefaultState() : null;
+		}
 	};
 
 	/** What this rock makes of a block in its body, or null to leave it. */

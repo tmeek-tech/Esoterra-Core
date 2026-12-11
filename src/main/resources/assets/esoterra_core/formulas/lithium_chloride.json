@@ -1,0 +1,30 @@
+{
+  "formula": "LiCl",
+  "items": [
+    "esoterra_core:lithium_chloride"
+  ],
+  "fluids": [
+    "esoterra_core:molten_lithium_chloride"
+  ],
+  "atoms": [
+    {
+      "l": "Li",
+      "x": 0,
+      "y": 0,
+      "q": "+"
+    },
+    {
+      "l": "Cl",
+      "x": 1.6,
+      "y": 0,
+      "q": "-"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      0
+    ]
+  ]
+}

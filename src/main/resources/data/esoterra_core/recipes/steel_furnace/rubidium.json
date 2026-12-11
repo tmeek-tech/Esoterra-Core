@@ -1,0 +1,25 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "searing",
+  "processingTime": 100,
+  "catalyst_lasts": 50,
+  "ingredients": [
+    {
+      "item": "esoterra_core:rubidium_chloride"
+    },
+    {
+      "fluid": "esoterra_core:molten_calcium",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:rubidium_vapour",
+      "amount": 50
+    },
+    {
+      "fluid": "esoterra_core:molten_calcium_chloride",
+      "amount": 50
+    }
+  ]
+}

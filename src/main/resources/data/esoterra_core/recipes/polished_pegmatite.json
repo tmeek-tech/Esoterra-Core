@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "esoterra_core:pegmatite"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:polished_pegmatite",
+    "count": 4
+  }
+}

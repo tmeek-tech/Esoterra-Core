@@ -165,6 +165,27 @@ Let loose, nickel carbonyl only tires whatever breathes it, but a long Wither fo
 monoxide shows nothing and slows, weakens and poisons; fluorine burns whatever breathes it and sets fire to anything
 that burns under it.
 
+**The pegmatites.** **Pegmatite**, the coarsest pale granite, cuts the rock in steep dikes two to five blocks thick
+from y -32 up to 64, most under hills, mountains and cold uplands, and stops a block under the ground. It polishes and
+cuts as granite does (stairs, slab and wall; polished, stairs and slab). **Spodumene**, pale green laths, grows all
+through a dike, lilac **lepidolite** with it, and white **pollucite** only along its heart. Spodumene fired Searing is
+**roasted spodumene**, which leaches in sulfuric acid in a heated basin into **lithium liquor**; soda ash, heated,
+brings down **lithium carbonate**, and hydrochloric acid turns that into two **lithium chloride** (giving off carbon
+dioxide), which melts Hot into **molten lithium chloride**. An Electrolyser splits it, 100 mB into 45 of **molten
+lithium** and 50 of chlorine, cast into **lithium** ingots, nuggets and blocks. Lithium floats in water and fizzes away,
+a piece of a stack a second; a block of it with water against it is eaten away, and molten lithium meeting water fizzes
+away rather than setting. Lepidolite leached heated in sulfuric acid gives **lepidolite liquor**, which left still in a
+basin or vat settles a **mixed alum** and gives back 100 mB of lithium liquor; the mixed alum in hot water is **alum
+liquor**, which settles **rubidium alum** and **potash alum** (fired Searing into alumina, giving off sulfur trioxide).
+Pollucite leached the same way gives **pollucite liquor**, which settles **caesium alum** at once. Each alum stirred
+with slaked lime and water is **rubidium** or **caesium hydroxide** (leaving aluminium hydroxide), and with hydrochloric
+acid, heated, **rubidium** or **caesium chloride**. A chloride in a Steel Furnace at Searing with 50 mB of molten
+calcium pumped in boils off 50 mB of **rubidium** or **caesium vapour**, leaving molten calcium chloride, and a steel
+condenser cools the vapour into **molten rubidium** or **molten caesium**. A Pressurizer seals 10 mB of either in a
+glass bottle at Hot as a **rubidium** or **caesium ampoule**. Poured out, both catch fire in the air and burn away in a
+few seconds, setting alight what stands in them; in water rubidium goes off harder than potassium, breaking nothing,
+and caesium as hard as TNT, breaking blocks as TNT does. Let loose, their vapours burn off in their flames' colours.
+
 **No ore from plain stone.** Create's crushing wheels and millstone get nothing out of tuff, diorite, andesite, granite
 or calcite, nor out of Create's ore stones (asurine, crimsite, ochrum and veridium) or the cut and polished blocks made
 from them: no nuggets, crushed ore, quartz, red sand or bone meal.
@@ -444,6 +465,29 @@ fired at Blazing) and spouted molten sodium and molten sulfur; the crucible melt
 lead sheet pasted with litharge in sulfuric acid on a Conductive Casing, holds twice what Power Grid's Battery does at
 any heat and comes empty, but charged past full it gasses acid fog over its top that stings and rusts what is near, so
 cut the charge once it is full.
+
+**The lithium battery.** The pegmatites put to use, as the real cell is made. Lithium carbonate ground with cobalt oxide
+is a **lithium cobalt blend**, fired Searing into **lithium cobalt oxide** (giving off carbon dioxide); a Deployer
+spreads it on aluminium sheet for a **cathode sheet**, and petroleum coke on copper sheet for an **anode sheet**. A
+press flattens polyethylene pellets into **separator film**, and a Coil Winder rolls a cathode, an anode and two films
+into a **jelly roll**. Hydrofluoric acid takes lithium carbonate to two **lithium fluoride**; fluorine piped into a
+Pressurizer over red phosphorus makes **phosphorus pentafluoride**, which lithium fluoride takes up in a vat as
+**lithium hexafluorophosphate**. Ethylene and oxygen over a silver ingot in a Steel Furnace at Warm make **ethylene
+oxide**, which takes up carbon dioxide in a vat as **ethylene carbonate**, and the salt mixed into that is **lithium
+electrolyte**. On the assembly line a jelly roll is canned in aluminium sheet, filled with 50 mB of electrolyte and
+pressed into a **Lithium Cell**, and an aluminium casing taking two cells and a nickel sheet three times over is a
+**Lithium Battery**. A block holds eight times what Power Grid's Battery does at any heat, its voltage nearly flat from
+a tenth to nine tenths full, and comes 30% charged, the most a lithium battery may hold to fly as cargo on its own. It
+is Power Grid's battery in all else: blocks join up to three across and five high, and Display Links and the Threshold
+Switch read it. Nothing in it stops a charge: whatever is pushed in past full turns to heat, so let a Threshold Switch
+stop the generator through a clutch. Fire, lava, magma or a lit campfire against it heats it too (150 W a face). From
+90 °C it hisses, and at 150 °C it runs away: it vents smoke for three seconds, then burns for ten, and up to thirty more
+the fuller it was, setting fires round it, burning what stands close and pushing 400 W into each lithium battery
+against it, which may run away in turn. Burnt out, every block of it is a **Burnt Lithium Battery**, and one broken
+while it runs away drops one; crushed, a shell gives back some cobalt oxide, aluminium and copper. Goggles show its
+charge, its temperature, and when it is charged past full, hot, venting or burning. Let loose, ethylene oxide sinks as a
+faint haze that sickens and weakens whatever breathes it and flashes at a flame, and phosphorus pentafluoride fumes as
+it sinks, poisoning and weakening.
 
 **Germanium transistors and the vanadium flow battery.** The refinery leftovers put to use. Germanium is pulled in the
 same Crystal Puller at only Hot, out of a **Carbon Crucible** (an unbaked carbon electrode pressed into a pot and fired
@@ -813,7 +857,7 @@ supports, speed controllers as supports, brackets, casings in every material, wo
 every wood, gearbox materials, clutch and gearshift materials, chain drive materials, machine materials, drill bits, saw blades, the crucible, drawing off tar and wood spirit, the glass lab still and bench, the steel column, reflux and the inline condenser, oil pockets, the diesel engine, the gasoline engine, cracking and reforming naphtha,
 pressing Bakelite, the heat sink, the Electrolyser on a basin and on a vat, lighting a furnace with a Spark Plug, the
 Steel Furnace, mixing in a vat, the Pressurizer, steam engines in every boiler metal, friction heat in aluminium, cooling with water and coolant, titanium's
-heat, colours and burning, the Arc Furnace, flying to the moon, rockets in stages, landing a rocket, boiling with helium-3, building an off-roader, tapping jungle trees, making rubber from ethanol, heaters by their wire, and sintering tungsten. Every metal's machines and every wood's movers also get Create's
+heat, colours and burning, the Arc Furnace, flying to the moon, rockets in stages, landing a rocket, boiling with helium-3, building an off-roader, tapping jungle trees, making rubber from ethanol, heaters by their wire, sintering tungsten, and keeping a lithium battery cool. Every metal's machines and every wood's movers also get Create's
 own scenes for them. Each scene is a small build on a floor that fits it (mud bricks by the Furnace, dark oak in the
 lab, concrete in the plant, grass in the field), with a few props at its back and pipes in the metal that suits what
 they carry. Any scene can be paused, with the button beside Replay or the forward key (W), and a scene
@@ -835,7 +879,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 285 quests in 17 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 299 quests in 18 chapters, each about one thing (the Hearth, Steel,
 Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
@@ -855,10 +899,11 @@ quartz, clay, calcite, dripstone and bone meal. Polymers show their repeat unit,
 A resource pack can change them or add more under `assets/<namespace>/formulas`.
 
 **Every element.** Holding any pure form of an element (anything in its tag `esoterra_core:elements/<name>`) earns its
-hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 58 elements can be
+hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 61 elements can be
 reached so far; the rest are faint squares. Gases are held as glass ampoules a Pressurizer seals round a millibucket of
 hydrogen, helium-3, nitrogen, oxygen, neon, chlorine, argon, krypton or xenon, and fluorine, which would eat the glass,
-in a nickel cylinder.
+in a nickel cylinder. Rubidium and caesium, which catch fire in air, are sealed in glass ampoules too, 10 mB of the
+molten metal in each.
 
 **Bohr models.** An element on its own (a metal's ingots, nuggets, sheets, wires, blocks and melt, diamond, silicon,
 sulfur, red phosphorus, molten sodium, and gases such as hydrogen, oxygen and argon) draws its Bohr model in the same

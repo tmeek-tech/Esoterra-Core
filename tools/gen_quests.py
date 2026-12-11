@@ -1423,7 +1423,89 @@ c.q('cobalt', 1, 2, 'Cobalt', 'What the leaching leaves', [
 	"{Hot} Steel Furnace leaves cobalt powder.",
 ], [item('esoterra_core:cobalt_powder')], deps=['manganese', 'steel_furnace:flow', 'electrolysis:chlorine'])
 
-# ---------------------------------------------------------------- 14. Titanium
+# ---------------------------------------------------------------- 14. The Pegmatites
+# (0.128.0) the element goal's seventh stage (gen_pegmatites; card 69's pick, a chapter of its own after The Hard
+# Metals): lithium along the middle row from the dike, rubidium and caesium crystallised as alums under it, and the
+# lithium battery's cell over it, its plates and roll on one row and its electrolyte, cell and battery on the top one
+c = Chapter('pegmatites', 'The Pegmatites', 'Lithium, rubidium and caesium', 'esoterra_core:lithium_battery')
+c.q('pegmatite', 0, 0, 'Pegmatite', 'Granite with giant crystals', [
+	"Pegmatite cuts the rock in steep pale dikes a few blocks thick, from y -32 up to 64, most often under hills, "
+	"mountains and cold uplands. It's granite's last melt, so wet and slow to cool that its crystals grew huge.",
+	"Pale green spodumene grows all through a dike, lilac lepidolite here and there, and white pollucite along its "
+	"middle where it's thickest. The rock itself polishes and cuts like granite.",
+	"Australia's Greenbushes pegmatite, dug for tin from 1888, is now the biggest lithium mine in hard rock anywhere.",
+], [item('esoterra_core:spodumene')], deps=['hearth:ores'])
+c.q('lithium_carbonate', 1, 0, 'Lithium Carbonate', 'Roasted, leached, brought down', [
+	"Fire spodumene {Searing} and its crystals swell open, loose enough for hot sulfuric acid in a heated basin to "
+	"leach the lithium out. Stir soda ash into that liquor, heated, and lithium carbonate comes down: the white powder "
+	"lithium is sold as.",
+	"In 1949 an Australian doctor found that lithium salts calm mania, and the carbonate is still prescribed for it.",
+], [item('esoterra_core:lithium_carbonate')],
+	deps=['pegmatite', 'hearth:searing', 'acids:sulfuric', 'glass_lab:caustic'])
+c.q('lithium', 2, 0, 'Lithium', 'The lightest metal', [
+	"Hydrochloric acid turns the carbonate into lithium chloride, giving off carbon dioxide. Melt the chloride {Hot} "
+	"and an Electrolyser splits it as it splits molten salt: lithium at one electrode, chlorine at the other. That's "
+	"how Bunsen and Matthiessen freed the first real lump of it, in 1855.",
+	"It floats on water and fizzes away in it, so keep it dry.",
+], [item('esoterra_core:lithium_ingot')], deps=['lithium_carbonate', 'acids:hydrochloric', 'electrolysis:sodium'])
+c.q('alums', 1, 1, 'Alums', 'Settled out a metal at a time', [
+	"Leach lepidolite in hot sulfuric acid and leave the liquor still in a basin or vat: an alum of potassium and "
+	"rubidium settles out, and what's left is lithium liquor. Dissolve that alum in hot water and let it settle again, "
+	"and rubidium alum comes out ahead of potash alum, being the less soluble. Potash alum fired {Searing} leaves "
+	"alumina.",
+	"Pollucite leached the same way settles caesium alum at once, the least soluble alum of all.",
+], [item('esoterra_core:rubidium_alum')], deps=['pegmatite', 'acids:sulfuric', 'aluminium:hydroxide'])
+c.q('rubidium', 2, 1, 'Rubidium', 'Boiled out by calcium', [
+	"Stir rubidium alum with slaked lime and water: the lime takes its sulfate and aluminium and leaves rubidium "
+	"hydroxide, which hydrochloric acid, heated, turns into rubidium chloride. Lay the chloride in a {Searing} Steel "
+	"Furnace and pump in molten calcium: it takes the chlorine, and rubidium boils off for a Steel Condenser to catch, "
+	"as sodium boils potassium off.",
+	"A Pressurizer seals it in a glass ampoule, as it's sold. Poured out, it catches fire in the air, and in water it "
+	"goes off harder than potassium.",
+], [item('esoterra_core:rubidium_ampoule')],
+	deps=['alums', 'glass_lab:caustic', 'acids:hydrochloric', 'electrolysis:calcium', 'steel_column:potassium',
+		'electricity:vacuum'])
+c.q('caesium', 3, 1, 'Caesium', 'Rubidium, only more so', [
+	"Caesium alum takes rubidium's road, from lime to calcium to the ampoule. Caesium melts at 28 °C, a hot summer's "
+	"day, and in water it goes off as hard as TNT.",
+	"Pollucite is named for Pollux: on Elba it turned up beside a mineral named for his twin, Castor.",
+], [item('esoterra_core:caesium_ampoule')], deps=['rubidium'])
+c.q('plates', 2, -1, 'The Plates', 'Cobalt on aluminium, coke on copper', [
+	"Grind lithium carbonate with cobalt oxide and fire the blend {Searing} for lithium cobalt oxide, found in 1980 in "
+	"John Goodenough's lab at Oxford. A Deployer spreads it on aluminium sheet for the positive plate. Petroleum coke "
+	"on copper sheet makes the negative plate, which soaks the lithium up between its layers as the cell charges.",
+], [item('esoterra_core:cathode_sheet'), item('esoterra_core:anode_sheet')],
+	deps=['lithium_carbonate', 'hard_metals:cobalt', 'crude_oil:pet_coke', 'aluminium:aluminium'])
+c.q('jelly_roll', 3, -1, 'The Jelly Roll', 'Wound up tight', [
+	"Press polyethylene into separator film, thin and full of pores: it keeps the plates apart and lets the lithium "
+	"through. The Coil Winder rolls a positive plate, a negative one and two films up tight, into what cell makers "
+	"really do call a jelly roll.",
+], [item('esoterra_core:jelly_roll')], deps=['plates', 'steel_furnace:polyethylene', 'electricity:coils'])
+c.q('electrolyte', 1, -2, 'The Electrolyte', 'A salt in a solvent', [
+	"Hydrofluoric acid turns lithium carbonate into lithium fluoride. Pipe fluorine into a Pressurizer over red "
+	"phosphorus for phosphorus pentafluoride, and the fluoride takes that up in a vat as the cell's salt.",
+	"Ethylene and oxygen over silver in a {Warm} Steel Furnace make ethylene oxide, and carbon dioxide stirred into "
+	"that in a vat gives ethylene carbonate. Mix the salt into it for the electrolyte.",
+	"Both gases sicken whoever breathes them, and ethylene oxide flashes at a flame: keep them in their pipes.",
+], [item('esoterra_core:lithium_electrolyte_bucket')],
+	deps=['lithium_carbonate', 'hard_metals:fluorine', 'electricity:phosphorus', 'electricity:hydrofluoric',
+		'steel_furnace:polyethylene', 'liquid_air:oxygen', 'hearth:silver', 'glass_lab:vat'])
+c.q('cell', 3, -2, 'The Lithium Cell', 'Canned, filled and pressed', [
+	"Can a jelly roll in aluminium sheet, fill it with electrolyte and press it shut, all on one belt. Charging drives "
+	"the lithium out of the cobalt oxide and into the coke; using it lets the lithium run back.",
+	"Sony sold the first in 1991, in a camcorder, built just this way.",
+], [item('esoterra_core:lithium_cell')], deps=['jelly_roll', 'electrolyte'])
+c.q('battery', 4, -2, 'The Lithium Battery', 'Eight Batteries in one', [
+	"Six cells in an aluminium casing, strapped together with nickel sheet: a Lithium Battery, holding eight times "
+	"what Power Grid's Battery does, at any heat. It comes 30% charged, as lithium batteries are shipped.",
+	"Nothing in it stops the charge: whatever goes in past full turns to heat, so let a Threshold Switch on it stop "
+	"the generator through a clutch. At 150 °C it runs away, venting smoke and then burning for up to forty seconds, "
+	"setting fires and heating any battery against it. Crush the burnt shell for some of its cobalt back.",
+	"@Ponder: the lithium battery.",
+	"@Goggles show its charge and its heat.",
+], [item('esoterra_core:lithium_battery')], deps=['cell', 'aluminium:al_casing', 'hard_metals:nickel'], **MILESTONE)
+
+# ---------------------------------------------------------------- 15. Titanium
 # salt and sodium went to Electrolysis and silicon to Electricity in 0.98.0
 c = Chapter('titanium', 'Titanium', 'The top tier, if you can keep it cool', 'esoterra_core:titanium_ingot')
 c.q('black_sand', 0, 0, 'Black Sand', 'Crushed ilmenite', [
@@ -1474,7 +1556,7 @@ c.q('ti_pressurizer', 5, 1, 'The Titanium Pressurizer', 'Four times the pace', [
 	"any titanium machine, though, so past about 128 RPM it wants a water cooler.",
 ], [item('esoterra_core:titanium_pressurizer')], deps=['ti_parts'], optional=True)
 
-# ---------------------------------------------------------------- 15. The Moon
+# ---------------------------------------------------------------- 16. The Moon
 c = Chapter('moon', 'The Moon', 'Up, across and down again', 'esoterra_core:rocket_nose')
 c.q('lox', 0, 0, 'Liquid Oxygen', 'Most of a rocket', [
 	"The liquefier takes the air column's oxygen as it takes air: squeezed, chilled and let through the Expansion "
@@ -1561,7 +1643,7 @@ c.q('fusion', 4, -0.5, 'Fusion Heater', 'Moon dust, burning', [
 	"@Ponder: the Fusion Heater.",
 ], [item('esoterra_core:fusion_heater')], deps=['rock'])
 
-# ---------------------------------------------------------------- 16. Decor, Dyes and Off-Roading
+# ---------------------------------------------------------------- 17. Decor, Dyes and Off-Roading
 # Taran, 0.94.0: decor, dyes and off-roaders in one chapter. Decor along the top, the dyes (earth colours, then the
 # coal tar dyes) on the left, the off-roader on the right.
 c = Chapter('decor', 'Decor, Dyes and Off-Roading', 'Colour, decoration and a car to drive', 'esoterra_core:offroader_wheel')
@@ -1681,7 +1763,7 @@ c.q('drive', 9, 0.5, 'Off-Roader', 'Built where it stands', [
 	deps=['wheel', 'chassis', 'engine', 'body'], **MILESTONE)
 
 
-# ---------------------------------------------------------------- 17. The Periodic Table
+# ---------------------------------------------------------------- 18. The Periodic Table
 # (0.120.0, Taran, 2026-12-10: the modpack's goal is to collect every element on the periodic table) one square per
 # element, laid out as the table from tools/elements.py, with lanthanum to lutetium and actinium to lawrencium in two
 # rows under it (card 1: a quest book chapter). Holding any pure form of an element ticks its square (card 2: any pure
@@ -1714,6 +1796,11 @@ ELEMENT_QUESTS = {
 	'helium': ('esoterra_core:helium_3_ampoule', [
 		"Moon dust fired {Blazing} gives off helium-3, laid down on the Moon by the solar wind. Helium is named for the "
 		"Sun: its yellow line turned up in sunlight in 1868, 27 years before anyone found the gas on Earth.",
+	]),
+	# (0.128.0) the pegmatites, the goal's seventh stage (gen_pegmatites)
+	'lithium': ('esoterra_core:lithium_ingot', [
+		"The pegmatites' spodumene gives it up, split out of its molten chloride. The lightest metal of all, it floats "
+		"even on the oil that sodium and potassium are kept under.",
 	]),
 	# (0.122.0) the light metals, the goal's second stage (gen_earths)
 	'beryllium': ('esoterra_core:beryllium_pebbles', [
@@ -1872,6 +1959,11 @@ ELEMENT_QUESTS = {
 		"Found in 1898 in the last drops of liquid air left to boil away, and named for the Greek for hidden. From 1960 "
 		"to 1983 the metre itself was set by the wavelength of krypton's orange-red light.",
 	]),
+	# (0.128.0) the pegmatites, the goal's seventh stage (gen_pegmatites)
+	'rubidium': ('esoterra_core:rubidium_ampoule', [
+		"Crystallised out of lepidolite as its alum, and boiled out of its chloride by calcium. It was found in 1861 as "
+		"two deep red lines in the light of lepidolite's salts in a flame, and it's named for the Latin for deep red.",
+	]),
 	'strontium': ('esoterra_core:strontium_ingot', [
 		"Fired out of celestine from the lead veins, as the first strontium ore came out of the lead mines at "
 		"Strontian, the Scottish village it's named for. Its salts are what burn red in fireworks.",
@@ -1915,6 +2007,11 @@ ELEMENT_QUESTS = {
 		"About a ten-millionth of the air, split from krypton in a second column, as it was first split from krypton "
 		"six weeks after krypton was found, in 1898. Its name is the Greek for stranger, and its arc lights cinema "
 		"projectors.",
+	]),
+	# (0.128.0) the pegmatites, the goal's seventh stage (gen_pegmatites)
+	'caesium': ('esoterra_core:caesium_ampoule', [
+		"Pollucite's alum gives it up as lepidolite's gives up rubidium. Two sky-blue lines in a flame gave it away in "
+		"1860, hence its name, and since 1967 the second has been set by caesium atoms: 9,192,631,770 of their ticks.",
 	]),
 	'barium': ('esoterra_core:barium_ingot', [
 		"Barite is named from the Greek for heavy. In 1603 a shoemaker in Bologna who dabbled in alchemy roasted some "

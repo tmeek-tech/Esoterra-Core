@@ -10,6 +10,8 @@ import com.mcremix.fluids.ButadieneCloud;
 import com.mcremix.fluids.CarbonDioxideCloud;
 import com.mcremix.fluids.CarbonMonoxideCloud;
 import com.mcremix.fluids.FluorineCloud;
+import com.mcremix.fluids.EthyleneOxideCloud;
+import com.mcremix.fluids.PhosphorusPentafluorideCloud;
 import com.mcremix.fluids.NickelCarbonylCloud;
 import com.mcremix.fluids.ChlorineCloud;
 import com.mcremix.fluids.EthyleneCloud;
@@ -126,6 +128,12 @@ public class ModEntities {
 	public static final EntityEntry<NickelCarbonylCloud> NICKEL_CARBONYL_CLOUD = cloud("nickel_carbonyl_cloud",
 		NickelCarbonylCloud::new);
 	public static final EntityEntry<FluorineCloud> FLUORINE_CLOUD = cloud("fluorine_cloud", FluorineCloud::new);
+	// the pegmatites (0.128.0): the lithium cell's electrolyte's makings, ethylene oxide that sickens and flashes at a
+	// flame, and phosphorus pentafluoride that fumes into hydrogen fluoride
+	public static final EntityEntry<EthyleneOxideCloud> ETHYLENE_OXIDE_CLOUD = cloud("ethylene_oxide_cloud",
+		EthyleneOxideCloud::new);
+	public static final EntityEntry<PhosphorusPentafluorideCloud> PHOSPHORUS_PENTAFLUORIDE_CLOUD = cloud(
+		"phosphorus_pentafluoride_cloud", PhosphorusPentafluorideCloud::new);
 
 	private static <T extends GasCloud> EntityEntry<T> cloud(String name, EntityType.EntityFactory<T> factory) {
 		return REGISTRATE.<T>entity(name, factory, MobCategory.MISC)

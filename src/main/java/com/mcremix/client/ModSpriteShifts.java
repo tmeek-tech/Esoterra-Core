@@ -52,6 +52,13 @@ public class ModSpriteShifts {
 		CTSpriteShifter.getCT(AllCTTypes.RECTANGLE, McRemix.asResource("block/lead_acid_battery_top"),
 			McRemix.asResource("block/lead_acid_battery_top_connected")));
 
+	/** The lithium battery's side and top (0.128.0), joined up the same way (tools/art_pegmatites.py). */
+	public static final List<CTSpriteShiftEntry> LITHIUM_BATTERY = List.of(
+		CTSpriteShifter.getCT(AllCTTypes.RECTANGLE, McRemix.asResource("block/lithium_battery_side"),
+			McRemix.asResource("block/lithium_battery_side_connected")),
+		CTSpriteShifter.getCT(AllCTTypes.RECTANGLE, McRemix.asResource("block/lithium_battery_top"),
+			McRemix.asResource("block/lithium_battery_top_connected")));
+
 	/** A column section's side and top in each of its looks, the first look's side first. */
 	private static List<CTSpriteShiftEntry> column(String metal, String... looks) {
 		List<CTSpriteShiftEntry> shifts = new ArrayList<>();

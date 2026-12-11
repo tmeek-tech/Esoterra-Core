@@ -379,6 +379,7 @@
     "esoterra_core:rough_thallium",
     "esoterra_core:rough_nickel",
     "esoterra_core:rough_nichrome",
+    "esoterra_core:rough_lithium",
     "esoterra_core:pvc_pipe",
     "esoterra_core:pvc_pipe_corner",
     "esoterra_core:andesite_encased_shaft",
@@ -689,9 +690,13 @@
     "esoterra_core:blackstone_pentlandite_ore",
     "esoterra_core:scorchia_pentlandite_ore",
     "esoterra_core:scoria_pentlandite_ore",
+    "esoterra_core:pegmatite_spodumene_ore",
+    "esoterra_core:pegmatite_lepidolite_ore",
+    "esoterra_core:pegmatite_pollucite_ore",
     "esoterra_core:bauxite_ore",
     "esoterra_core:rock_salt",
     "esoterra_core:kimberlite",
+    "esoterra_core:pegmatite",
     "esoterra_core:tin_block",
     "esoterra_core:lead_block",
     "esoterra_core:bronze_block",
@@ -757,6 +762,15 @@
     "esoterra_core:nickel_block",
     "esoterra_core:nichrome_heater",
     "esoterra_core:tungsten_heater",
-    "esoterra_core:sintering_clamp"
+    "esoterra_core:sintering_clamp",
+    "esoterra_core:polished_pegmatite",
+    "esoterra_core:pegmatite_stairs",
+    "esoterra_core:pegmatite_slab",
+    "esoterra_core:pegmatite_wall",
+    "esoterra_core:polished_pegmatite_stairs",
+    "esoterra_core:polished_pegmatite_slab",
+    "esoterra_core:lithium_block",
+    "esoterra_core:lithium_battery",
+    "esoterra_core:burnt_lithium_battery"
   ]
 }

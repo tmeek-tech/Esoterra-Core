@@ -346,6 +346,19 @@ POWDERS = {
     'rhenium_powder': ((0x7E, 0x82, 0x8A), (-0.002, -0.010), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.14, {'glints': 4}),
     'tungsten_oxide': ((0xD8, 0xD0, 0x48), (0.010, -0.002), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.12, {}),
     'tungsten_powder': ((0x6E, 0x72, 0x7A), (-0.004, -0.010), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.14, {'glints': 5}),
+    # the pegmatites (0.128.0): roasted spodumene a crumbly off-white, swollen open by the fire; lithium carbonate a fine
+    # white in two heaps; lithium fluoride a plain white; the salt of the electrolyte a bright white, a little
+    # crystalline; the cathode's blend grey flecked white with its carbonate, and what the fire makes of it, lithium
+    # cobalt oxide, a dark blue-grey with a metallic glint
+    'roasted_spodumene': ((0xE0, 0xDC, 0xCC), (0.002, -0.008), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14, {'clumps': 4}),
+    'lithium_carbonate': ((0xF2, 0xF2, 0xEE), (-0.002, -0.010),
+                          [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 5, 10, 13, 4.2, 4.2, 1.0)], 0.06, {}),
+    'lithium_fluoride': ((0xEC, 0xEE, 0xEE), (-0.002, -0.010), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.08, {'clumps': 2}),
+    'lithium_hexafluorophosphate': ((0xF4, 0xF4, 0xF2), (-0.002, -0.012), [(8, 3, 8, 13, 6.2, 6.2, 1.0)], 0.06,
+                                    {'glints': 3}),
+    'lithium_cobalt_blend': ((0x78, 0x7A, 0x86), (-0.002, -0.008), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
+                             {'dots': [((0xEE, 0xEE, 0xEA), 9)]}),
+    'lithium_cobalt_oxide': ((0x52, 0x56, 0x66), (-0.002, -0.010), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.14, {'glints': 6}),
 }
 
 
@@ -591,6 +604,38 @@ CRYSTALS = {
     'potassium_fluoride': ((0xEE, 0xEE, 0xEC), (-0.002, -0.010),
                            [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
                             ('chunk_small', 6, 7), ('chunk_small', 10, 9), ('chunk_small', 4, 11)], 0),
+    # the pegmatites (0.128.0): their minerals, spodumene pale sage laths, lepidolite lilac mica flakes with a pearly
+    # glint, pollucite glassy white chunks with a faint pink cast; the alums the clear double pyramids alums grow as,
+    # potash alum's plain, the mixed alum's some faintly pink with rubidium, rubidium alum's a faint rose and caesium
+    # alum's a faint blue (each the colour of its metal's flame, faint enough to read as white); the chlorides white
+    # chunks and cubes
+    'spodumene': ((0xB6, 0xC6, 0xAA), (-0.004, -0.008),
+                  [('leaf_long', 2, 2), ('leaf', 9, 3), ('leaf_long', 4, 7), ('leaf', 1, 11), ('leaf', 8, 11)],
+                  (0xD4, 0xDE, 0xC6)),
+    'lepidolite': ((0xB0, 0x8C, 0xC0), (0.004, -0.010),
+                   [('flake', 2, 3), ('flake_long', 7, 2), ('flake', 9, 7), ('flake_long', 1, 8), ('flake', 5, 11)],
+                   (0xC8, 0xAC, 0xD4)),
+    'pollucite': ((0xEA, 0xE2, 0xE4), (-0.002, -0.010),
+                  [('chunk', 2, 3), ('chunk_small', 9, 3), ('chunk_small', 11, 8), ('chunk', 1, 8),
+                   ('chunk_big', 5, 7)], (0xF2, 0xDA, 0xE0)),
+    'lithium_chloride': ((0xF0, 0xF0, 0xEE), (-0.002, -0.010),
+                         [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
+                          ('chunk_small', 6, 7), ('chunk_small', 10, 9), ('chunk_small', 4, 11)], 0),
+    'mixed_alum': ((0xEA, 0xE8, 0xE4), (0.002, -0.010),
+                   [('pyramid', 1, 1), ('pyramid', 8, 0), ('pyramid', 4, 5), ('pyramid', 9, 7), ('pyramid', 1, 8)],
+                   (0xEE, 0xDE, 0xE8)),
+    'potash_alum': ((0xF0, 0xF0, 0xEC), (0.002, -0.010),
+                    [('pyramid', 1, 2), ('pyramid', 8, 1), ('pyramid_big', 4, 6)], 0),
+    'rubidium_alum': ((0xF0, 0xE2, 0xEA), (0.004, -0.010),
+                      [('pyramid', 2, 1), ('pyramid', 9, 3), ('pyramid', 1, 8), ('pyramid', 7, 8)], 0),
+    'caesium_alum': ((0xE2, 0xE6, 0xF2), (-0.004, -0.012),
+                     [('pyramid', 8, 0), ('pyramid_big', 1, 3), ('pyramid', 8, 8)], 0),
+    'rubidium_chloride': ((0xF0, 0xEC, 0xEE), (-0.002, -0.010),
+                          [('chunk_small', 2, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8),
+                           ('chunk_big', 5, 7)], 0),
+    'caesium_chloride': ((0xEC, 0xEE, 0xF2), (-0.002, -0.012),
+                         [('rhomb_small', 3, 3), ('rhomb', 9, 2), ('rhomb_small', 11, 8), ('rhomb', 2, 8),
+                          ('rhomb', 7, 8)], 0),
 }
 
 

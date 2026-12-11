@@ -208,6 +208,8 @@ ROUGH_METAL = {
     # the hard metals (0.127.0): nickel a faintly warm silver, as its ingots are; nichrome a plainer, darker grey
     'nickel': ('#BAB5A9', '#747066', '#E6E2D8'),
     'nichrome': ('#A09E99', '#6A6966', '#D8D6D0'),
+    # the pegmatites (0.128.0): lithium a soft silver dulled toward grey, as the air tarnishes it
+    'lithium': ('#C0C2C0', '#828684', '#E6E8E6'),
 }
 
 

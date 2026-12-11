@@ -5,6 +5,8 @@
     "esoterra_core:cobbled_anorthosite_slab",
     "esoterra_core:polished_anorthosite_slab",
     "esoterra_core:anorthosite_brick_slab",
-    "esoterra_core:fire_brick_slab"
+    "esoterra_core:fire_brick_slab",
+    "esoterra_core:pegmatite_slab",
+    "esoterra_core:polished_pegmatite_slab"
   ]
 }

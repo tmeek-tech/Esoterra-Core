@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:spodumene"
+  },
+  "result": {
+    "item": "esoterra_core:roasted_spodumene"
+  },
+  "heat": "searing",
+  "time": 200
+}

@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:pressurizing",
+  "heat": "cold",
+  "min_speed": 64,
+  "processingTime": 40,
+  "catalyst_lasts": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:red_phosphorus"
+    },
+    {
+      "fluid": "esoterra_core:fluorine",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:phosphorus_pentafluoride",
+      "amount": 100
+    }
+  ]
+}

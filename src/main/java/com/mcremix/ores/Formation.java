@@ -207,7 +207,19 @@ enum Formation {
 		.pods(3, 5, 4, 8).fill(0.6)),
 	/** The Basalt Galleries' nickel pods, at their very base. */
 	PENTLANDITE_DEEP(new Spec(Shape.PODS, Pattern.SPECKS, Mineral.PENTLANDITE).accessory(Mineral.CHALCOPYRITE, 0.2)
-		.cell(176).chance(0.65).y(-778, -752).size(14, 24, 0, 0, 0, 0).pods(4, 6, 5, 10).fill(0.65));
+		.cell(176).chance(0.65).y(-778, -752).size(14, 24, 0, 0, 0, 0).pods(4, 6, 5, 10).fill(0.65)),
+
+	// ---------------------------- lithium, rubidium and caesium (0.128.0, the element goal's seventh stage)
+	/**
+	 * Pegmatite dikes: steep sheets of the coarsest pale granite, two to five blocks thick, swelling and pinching,
+	 * cutting the rock from y -32 to 64 under hills, mountains and the cold uplands most, as granite's tin lodes do, and
+	 * stopping a block under the ground (no hints). Spodumene's pale laths grow through them, lilac lepidolite with
+	 * it, and in the heart of the dike, along its middle where it is thickest, white pollucite, as the zoned dikes of
+	 * Tanco and Bikita hold it. The dike is a rock of its own, so whatever it cuts through, it is pegmatite.
+	 */
+	PEGMATITE(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.SPODUMENE).in(OwnRock.PEGMATITE)
+		.accessory(Mineral.LEPIDOLITE, 0.3).core(Mineral.POLLUCITE, 0.25).cell(224).biomes("pegmatite", 0.6, 0.25)
+		.y(-32, 64).below(1).size(16, 28, 12, 22, 1.2, 2.4).dip(70, 90).fill(0.32));
 
 	/**
 	 * The order bodies are drawn in: the kimberlite pipes first, then the marble lenses, then the rest. A body only
@@ -309,8 +321,8 @@ enum Formation {
 		final OwnRock rock;
 		/** The rock of its own a body is made of, its mineral in it (lapis in marble, diamonds in kimberlite), or null. */
 		OwnRock matrix;
-		Mineral accessory, halo, cap;
-		double accessoryShare, capDepth;
+		Mineral accessory, halo, cap, core;
+		double accessoryShare, capDepth, coreShare;
 		int cell = 192;
 		TagKey<Biome> biomes;
 		double chanceIn, chanceOut;
@@ -478,6 +490,17 @@ enum Formation {
 		Spec accessory(Mineral mineral, double share) {
 			accessory = mineral;
 			accessoryShare = share;
+			return this;
+		}
+
+		/**
+		 * The mineral that takes the main one's place at a body's heart (0.128.0): pollucite along the middle of a
+		 * pegmatite dike. Within {@code share} of the way from a vein's middle to its wall, and the inner half of its
+		 * extent, half the ore is this.
+		 */
+		Spec core(Mineral mineral, double share) {
+			core = mineral;
+			coreShare = share;
 			return this;
 		}
 

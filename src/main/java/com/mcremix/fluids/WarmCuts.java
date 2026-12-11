@@ -53,6 +53,9 @@ public final class WarmCuts {
 		// the potassium a Steel Furnace boils out of sylvite with molten sodium (0.122.0), which the same condenser
 		// turns into molten potassium, as the vapour from the real process is condensed
 		PLAIN.put(Chemical.POTASSIUM_VAPOUR, Chemical.MOLTEN_POTASSIUM);
+		// the pegmatites (0.128.0): rubidium and caesium boiled out of their chlorides by calcium
+		PLAIN.put(Chemical.RUBIDIUM_VAPOUR, Chemical.MOLTEN_RUBIDIUM);
+		PLAIN.put(Chemical.CAESIUM_VAPOUR, Chemical.MOLTEN_CAESIUM);
 	}
 
 	private static void squeezed(Chemical plain, Chemical warm) {

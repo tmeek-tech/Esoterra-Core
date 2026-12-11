@@ -1,0 +1,26 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:ores/spodumene"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "esoterra_core:spodumene"
+    },
+    {
+      "item": "esoterra_core:spodumene",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:emerald",
+      "chance": 0.05
+    }
+  ]
+}

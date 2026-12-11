@@ -271,7 +271,8 @@ public class OreTests {
 									where + " is further from its centre than a chunk looks");
 								h.assertTrue(what == Body.MAIN || (what == Body.ACCESSORY && s.accessory != null)
 									|| (what == Body.HALO && s.halo != null) || (what == Body.ROCK && s.matrix != null)
-									|| (what == Body.UNDERCLAY && s.underclay), where + " is " + what);
+									|| (what == Body.UNDERCLAY && s.underclay) || (what == Body.CORE && s.core != null),
+									where + " is " + what);
 								if (s.cap != null && !byDepth) {
 									h.assertTrue(body.at(x, y, z, v, 2) == Body.NONE,
 										where + " should be leached bare just under the ground");
@@ -524,6 +525,68 @@ public class OreTests {
 			}
 		h.assertTrue(pipes == 4, "pipes should be planned in some of 30 cells, found " + pipes);
 		h.succeed();
+	}
+
+	/**
+	 * A pegmatite dike (0.128.0) is a sheet of its own pale rock, whatever it cuts through: spodumene all through it,
+	 * lilac lepidolite with it, and white pollucite only at its heart, so nearer its middle than the rest of its ore.
+	 * Each places as its ore in pegmatite, and the bare rock as pegmatite, in any hard rock.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void pegmatiteDikesKeepPolluciteAtTheirHeart(GameTestHelper h) {
+		long seed = 0x5EED0F0AEL;
+		Body.Climate anywhere = (x, z) -> true;
+		int dikes = 0, rock = 0, spodumene = 0, lepidolite = 0, pollucite = 0;
+		double fromMiddleCore = 0, fromMiddleRest = 0;
+		for (int i = 0; i < 40 && dikes < 3; i++) {
+			Body dike = Body.plan(Formation.PEGMATITE, seed, i, 0, 3, anywhere);
+			if (dike == null)
+				continue;
+			dikes++;
+			for (int x = dike.minX; x <= dike.maxX; x++)
+				for (int z = dike.minZ; z <= dike.maxZ; z++)
+					for (int v = dike.minV; v <= dike.maxV; v++) {
+						int what = dike.at(x, v, z, v, Body.NO_DEPTH);
+						double away = Math.sqrt(sq(x + .5 - dike.cx) + sq(v + .5 - dike.cv) + sq(z + .5 - dike.cz));
+						switch (what) {
+							case Body.ROCK -> rock++;
+							case Body.MAIN -> spodumene++;
+							case Body.ACCESSORY -> lepidolite++;
+							case Body.CORE -> pollucite++;
+							default -> {
+							}
+						}
+						if (what == Body.CORE)
+							fromMiddleCore += away;
+						else if (what == Body.MAIN || what == Body.ACCESSORY)
+							fromMiddleRest += away;
+					}
+		}
+		h.assertTrue(dikes == 3, "pegmatite dikes should be planned in some of 40 cells, found " + dikes);
+		int ore = spodumene + lepidolite + pollucite;
+		h.assertTrue(rock > ore && spodumene > lepidolite && lepidolite > 0 && pollucite > 0 && pollucite < spodumene,
+			"a dike should be mostly bare pegmatite, its ore mostly spodumene, with lepidolite and some pollucite: "
+				+ rock + " rock, " + spodumene + " spodumene, " + lepidolite + " lepidolite, " + pollucite + " pollucite");
+		double core = fromMiddleCore / pollucite, rest = fromMiddleRest / (spodumene + lepidolite);
+		h.assertTrue(core < rest * .8, "pollucite should lie at a dike's heart, on average " + core
+			+ " blocks from its middle against " + rest + " for the rest of its ore");
+		Body dike = null;
+		for (int i = 0; dike == null; i++)
+			dike = Body.plan(Formation.PEGMATITE, seed, i, 0, 3, anywhere);
+		BlockState stone = Blocks.STONE.defaultBlockState(), deepslate = Blocks.DEEPSLATE.defaultBlockState();
+		h.assertTrue(dike.place(Body.ROCK, stone).is(ModOres.PEGMATITE.get())
+			&& dike.place(Body.ROCK, deepslate).is(ModOres.PEGMATITE.get()), "the bare dike should be pegmatite in any rock");
+		h.assertTrue(dike.place(Body.MAIN, stone) == Rocks.ore(Mineral.SPODUMENE, ModOres.PEGMATITE.getDefaultState())
+			&& dike.place(Body.ACCESSORY, stone) == Rocks.ore(Mineral.LEPIDOLITE, ModOres.PEGMATITE.getDefaultState())
+			&& dike.place(Body.CORE, deepslate) == Rocks.ore(Mineral.POLLUCITE, ModOres.PEGMATITE.getDefaultState())
+			&& Rocks.ore(Mineral.POLLUCITE, ModOres.PEGMATITE.getDefaultState()) != null,
+			"its three minerals should place as their ores in pegmatite");
+		h.assertTrue(dike.place(Body.ROCK, Blocks.DIRT.defaultBlockState()) == null, "a dike should cut only rock");
+		h.succeed();
+	}
+
+	private static double sq(double d) {
+		return d * d;
 	}
 
 	/** A block in the test area whose six neighbours are all in its own chunk. */

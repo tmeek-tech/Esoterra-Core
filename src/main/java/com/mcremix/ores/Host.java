@@ -59,7 +59,12 @@ public enum Host {
 	/** Kimberlite, the dark rock of the pipes diamonds come up in: a rock of this mod's own ({@link OwnRock}). */
 	KIMBERLITE("kimberlite", "esoterra_core:kimberlite", () -> Blocks.STONE, Look.CUBE, MapColor.TERRACOTTA_CYAN),
 	/** Sand, soft ground (0.45.0): stream tin lies in the sand and gravel under rivers, dug with a shovel. */
-	SAND("sand", "minecraft:sand", () -> Blocks.SAND, Look.CUBE, true);
+	SAND("sand", "minecraft:sand", () -> Blocks.SAND, Look.CUBE, true),
+	/**
+	 * Pegmatite (0.128.0), the coarsest granite, in steep dikes through the rock: the rock spodumene, lepidolite and
+	 * pollucite grow in, lithium's, rubidium's and caesium's ores. A rock of this mod's own ({@link OwnRock}).
+	 */
+	PEGMATITE("pegmatite", "esoterra_core:pegmatite", () -> Blocks.GRANITE, Look.CUBE, MapColor.TERRACOTTA_WHITE);
 
 	/** How the rock's texture covers a block: one texture, sides and ends, or sandstone's top, side and bottom. */
 	public enum Look { CUBE, COLUMN, PILLAR, SANDSTONE }

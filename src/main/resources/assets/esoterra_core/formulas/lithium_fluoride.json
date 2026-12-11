@@ -1,0 +1,27 @@
+{
+  "formula": "LiF",
+  "items": [
+    "esoterra_core:lithium_fluoride"
+  ],
+  "atoms": [
+    {
+      "l": "Li",
+      "x": 0,
+      "y": 0,
+      "q": "+"
+    },
+    {
+      "l": "F",
+      "x": 1.8,
+      "y": 0,
+      "q": "-"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      0
+    ]
+  ]
+}

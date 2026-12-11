@@ -1,0 +1,65 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "esoterra_core:aluminium_casing"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "item": "esoterra_core:lithium_battery"
+    }
+  ],
+  "transitionalItem": {
+    "item": "esoterra_core:incomplete_lithium_battery"
+  },
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_lithium_battery"
+        },
+        {
+          "item": "esoterra_core:lithium_cell"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_lithium_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_lithium_battery"
+        },
+        {
+          "item": "esoterra_core:lithium_cell"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_lithium_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_lithium_battery"
+        },
+        {
+          "tag": "forge:plates/nickel"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_lithium_battery"
+        }
+      ]
+    }
+  ]
+}

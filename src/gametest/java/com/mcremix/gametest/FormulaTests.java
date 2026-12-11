@@ -116,11 +116,14 @@ public class FormulaTests {
 
 	/** What is too many things at once to show a formula for. */
 	static final Set<Chemical> MIXTURES = EnumSet.of(Chemical.COAL_TAR, Chemical.PITCH, Chemical.CRUDE_OIL,
-		Chemical.HEAVY_OIL, Chemical.HOT_HEAVY_OIL, Chemical.FUEL_OIL, Chemical.BITUMEN);
+		Chemical.HEAVY_OIL, Chemical.HOT_HEAVY_OIL, Chemical.FUEL_OIL, Chemical.BITUMEN,
+		// lepidolite's liquor, and the alum liquor recrystallised from it, hold the alums of three metals (0.128.0)
+		Chemical.LEPIDOLITE_LIQUOR, Chemical.ALUM_LIQUOR);
 
 	/**
 	 * The chemicals that are elements on their own, which show their Bohr models (0.118.0; mercury since 0.121.0,
-	 * potassium since 0.122.0, bromine, krypton and xenon since 0.123.0, fluorine since 0.127.0).
+	 * potassium since 0.122.0, bromine, krypton and xenon since 0.123.0, fluorine since 0.127.0, rubidium and caesium
+	 * since 0.128.0).
 	 */
 	static final Set<Chemical> ELEMENTS = EnumSet.of(Chemical.HYDROGEN, Chemical.HOT_COMPRESSED_HYDROGEN,
 		Chemical.COMPRESSED_HYDROGEN, Chemical.LIQUID_HYDROGEN, Chemical.HELIUM_3, Chemical.NITROGEN,
@@ -128,7 +131,8 @@ public class FormulaTests {
 		Chemical.HOT_COMPRESSED_OXYGEN, Chemical.COMPRESSED_OXYGEN, Chemical.LIQUID_OXYGEN, Chemical.NEON,
 		Chemical.MOLTEN_SODIUM, Chemical.MOLTEN_SULFUR, Chemical.CHLORINE, Chemical.ARGON, Chemical.MERCURY,
 		Chemical.MERCURY_VAPOUR, Chemical.MOLTEN_POTASSIUM, Chemical.POTASSIUM_VAPOUR, Chemical.BROMINE, Chemical.KRYPTON,
-		Chemical.XENON, Chemical.FLUORINE);
+		Chemical.XENON, Chemical.FLUORINE, Chemical.MOLTEN_RUBIDIUM, Chemical.RUBIDIUM_VAPOUR, Chemical.MOLTEN_CAESIUM,
+		Chemical.CAESIUM_VAPOUR);
 
 	@GameTest(template = GT.PLATFORM)
 	public static void compoundsShowTheirFormulas(GameTestHelper h) {
@@ -185,6 +189,10 @@ public class FormulaTests {
 		minerals.put("sylvite", "KCl");
 		minerals.put("barite", "BaSO4");
 		minerals.put("celestine", "SrSO4");
+		// and the pegmatites' (0.128.0)
+		minerals.put("spodumene", "LiAlSi2O6");
+		minerals.put("lepidolite", "KLi2AlSi4O10F2");
+		minerals.put("pollucite", "CsAlSi2O6");
 		minerals.forEach((id, written) -> {
 			StructuralFormula formula = index.of(new ItemStack(ForgeRegistries.ITEMS.getValue(McRemix.asResource(id))));
 			h.assertTrue(formula != null && formula.formula().equals(written),
