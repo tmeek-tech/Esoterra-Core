@@ -147,7 +147,10 @@ WHAT = {
     # (0.124.0) gallium, a metal that melts in the hand, and germanium as the lumps charcoal frees from its oxide (the
     # sponges metals are cemented out of liquors as are not on their own until melted)
     'gallium': (mr('gallium_ingot', 'gallium_nugget', 'gallium_block'), mr('molten_gallium')),
-    'germanium': (mr('germanium'), []),
+    # (0.125.0) and its crystals and the dies sawn from them, a few parts per million of antimony or gallium in them,
+    # as silicon's are silicon; a die alloyed with its dots is not
+    'germanium': (mr('germanium', 'n_type_germanium_boule', 'p_type_germanium_boule', 'n_type_germanium_die',
+                     'p_type_germanium_die'), []),
     # (0.121.0) the old metals, the goal's first stage (gen_old_metals): grey arsenic, fired out of white arsenic (the
     # white is its oxide and doesn't count)
     'arsenic': (mr('arsenic'), []),

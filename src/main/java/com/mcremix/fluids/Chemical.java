@@ -459,7 +459,14 @@ public enum Chemical {
 	 */
 	SELENIUM_DIOXIDE("selenium_dioxide", 0xFFD6DE9E, MapColor.NONE, 5, 12, 600, true, true),
 	/** Telluride frit leached with water: sodium telluride, a clear wine red, which the air turns into tellurium. */
-	TELLURIDE_LIQUOR("telluride_liquor", 0xFF8C3C6C, MapColor.COLOR_PURPLE, 1150, 1100, 300, true);
+	TELLURIDE_LIQUOR("telluride_liquor", 0xFF8C3C6C, MapColor.COLOR_PURPLE, 1150, 1100, 300, true),
+	// the refinery leftovers' uses (0.125.0): the vanadium flow battery's electrolyte
+	/**
+	 * Vanadium oxide dissolved in sulfuric acid, sulfur dioxide bringing it down to vanadyl sulfate: a clear blue acid,
+	 * vanadium(IV). A Flow Cell between two tanks of it charges it, the negative side's going green and then violet,
+	 * the positive side's yellow, and gives the power back ({@link com.mcremix.flow.FlowCellBlock}).
+	 */
+	VANADIUM_ELECTROLYTE("vanadium_electrolyte", 0xFF2A5FC4, MapColor.COLOR_BLUE, 1350, 2400, 300, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */
@@ -531,7 +538,7 @@ public enum Chemical {
 	/** An acid that strips rust and patina where it is poured, and soaks away ({@link AcidBlock}). */
 	public boolean acid() {
 		return this == HYDROCHLORIC_ACID || this == NITRIC_ACID || this == SULFURIC_ACID || this == MIXED_ACID
-			|| this == HYDROFLUORIC_ACID;
+			|| this == HYDROFLUORIC_ACID || this == VANADIUM_ELECTROLYTE;
 	}
 
 	/**

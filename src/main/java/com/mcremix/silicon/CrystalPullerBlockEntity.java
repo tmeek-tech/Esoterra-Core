@@ -13,6 +13,7 @@ import com.mcremix.machines.KindSlots;
 import com.mcremix.registry.ModSilicon;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.item.ItemHelper;
@@ -29,12 +30,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
@@ -53,7 +56,8 @@ import net.minecraftforge.items.ItemStackHandler;
  * single structure, and the puller melts it back into the crucible to start the pull again (the melt-back card's pick):
  * time lost, nothing else. With too little heat the melt freezes, a little at a time, and waits; without argon or with
  * the shaft still, the crystal waits where it is. The finished boule is lifted clear and waits in the pull chamber, to
- * be taken out by hand or funnel, and the crucible, cracked as it cools as fused quartz does, is spent.
+ * be taken out by hand or funnel, and the crucible, cracked as it cools as fused quartz does, is spent. Germanium's
+ * carbon crucible (0.125.0) mostly goes back in with the charge waiting, for the next pull.
  */
 public class CrystalPullerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
 	/** Ticks a charge takes to melt at its heat. */
@@ -242,16 +246,47 @@ public class CrystalPullerBlockEntity extends SmartBlockEntity implements IHaveG
 		sync();
 	}
 
-	/** The boule lifted clear and set aside; the crucible spent. False if there is no room for it yet. */
+	/**
+	 * The boule lifted clear and set aside; a quartz crucible spent, cracking as it cools, and a carbon one mostly put
+	 * back for the next charge ({@link CrystalPullingRecipe#kept()}). False if there is no room for the boule yet.
+	 */
 	private boolean finish(CrystalPullingRecipe recipe) {
 		ItemStack boule = recipe.boule();
 		if (!made.insertItem(0, boule, true).isEmpty())
 			return false;
 		made.insertItem(0, boule, false);
 		level.playSound(null, worldPosition.above(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1f, 1.2f);
-		level.playSound(null, worldPosition, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, .3f, 1.6f);
+		boolean kept = keep(recipe);
+		if (!recipe.inCarbon())
+			level.playSound(null, worldPosition, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, .3f, 1.6f);
+		else if (!kept)
+			// worn through at last: it crumbles
+			level.playSound(null, worldPosition, SoundEvents.DEEPSLATE_BREAK, SoundSource.BLOCKS, .5f, 1.3f);
 		unload();
 		return true;
+	}
+
+	/**
+	 * Puts what the pull gives back in with the charge waiting, as if fed in: a carbon crucible ready for the next
+	 * charge. What has no room there is set down in front of the viewport. Whether anything came back.
+	 */
+	private boolean keep(CrystalPullingRecipe recipe) {
+		boolean any = false;
+		for (ProcessingOutput output : recipe.kept()) {
+			ItemStack back = output.rollOutput();
+			if (back.isEmpty())
+				continue;
+			any = true;
+			ItemStack left = KindSlots.insert(charge, back, false);
+			if (!left.isEmpty()) {
+				Direction front = getBlockState().getValue(CrystalPullerBlock.FACING);
+				Vec3 at = Vec3.atCenterOf(worldPosition).add(front.getStepX() * .7, -.2, front.getStepZ() * .7);
+				ItemEntity drop = new ItemEntity(level, at.x, at.y, at.z, left);
+				drop.setDeltaMovement(front.getStepX() * .1, .1, front.getStepZ() * .1);
+				level.addFreshEntity(drop);
+			}
+		}
+		return any;
 	}
 
 	/** Turned too fast, the crystal loses its structure: the puller lowers it back into the melt and starts again. */

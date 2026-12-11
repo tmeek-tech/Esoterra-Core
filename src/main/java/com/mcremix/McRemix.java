@@ -41,6 +41,7 @@ import com.mcremix.registry.ModOldMetals;
 import com.mcremix.registry.ModEarths;
 import com.mcremix.registry.ModHalogens;
 import com.mcremix.registry.ModRefinery;
+import com.mcremix.registry.ModRefineryUses;
 import com.mcremix.registry.ModMoon;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModFluids;
@@ -116,7 +117,8 @@ public class McRemix {
 		ModOldMetals.register();
 		ModEarths.register();
 		ModHalogens.register();
-		ModRefinery.register();
+		ModRefinery.register(modBus);
+		ModRefineryUses.register(modBus);
 		BronzeTools.register();
 		ModMoon.register(modBus);
 		ModRocket.register(modBus);

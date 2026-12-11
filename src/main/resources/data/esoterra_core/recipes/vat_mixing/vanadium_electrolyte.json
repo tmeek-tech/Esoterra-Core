@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "item": "esoterra_core:vanadium_oxide"
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 1000
+    },
+    {
+      "fluid": "esoterra_core:sulfur_dioxide",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:vanadium_electrolyte",
+      "amount": 1000
+    }
+  ]
+}

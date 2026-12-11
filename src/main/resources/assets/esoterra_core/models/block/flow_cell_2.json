@@ -1,0 +1,6 @@
+{
+  "parent": "esoterra_core:block/flow_cell",
+  "textures": {
+    "window": "esoterra_core:block/flow_cell_window_2"
+  }
+}

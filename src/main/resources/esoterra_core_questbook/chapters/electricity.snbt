@@ -271,6 +271,34 @@
 		}
 		{
 			dependencies: [
+				"3E301F4C9CC824B9"
+				"1507D5C8C34759E1"
+				"764E14D4DF0D32B5"
+			]
+			description: [
+				"Stir vanadium oxide into sulfuric acid in a vat, with a little sulfur dioxide, for Vanadium Electrolyte. Set a Flow Cell between two tanks of it and the electrolyte is the charge: 120 Wh a bucket on each side, so the bigger the tanks, the more it stores. More cells on the same tanks give more power at once."
+				""
+				"Vanadium can give up two, three, four or five electrons and wears a different colour for each, so one metal does for both sides: the sight glasses go from green and blue to violet and yellow as it charges. Flow batteries like this were worked out in Australia in the 1980s."
+				""
+				"&7Ponder: the Flow Cell. Goggles show its charge.&r"
+			]
+			id: "0A94F6B6DF9F030B"
+			optional: true
+			rewards: [ ]
+			subtitle: "The charge is in the tanks"
+			tasks: [
+				{
+					id: "4CB51AE87F239371"
+					item: "esoterra_core:flow_cell"
+					type: "item"
+				}
+			]
+			title: "Vanadium Flow Battery"
+			x: 8.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
 				"488876A9C1DE16B0"
 			]
 			description: [
@@ -521,6 +549,68 @@
 			title: "Dies"
 			x: 10.5d
 			y: 5.25d
+		}
+		{
+			dependencies: [
+				"055BE7A91018AE6A"
+				"6B2E7C3837060DB8"
+				"3DB996EEAF7AC215"
+				"3F6D60D5D7AC6A07"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"The first transistors were germanium. A Crystal Puller pulls it at only &6Hot&r, as germanium melts at 938 °C, out of a carbon crucible under hydrogen: antimony in the melt makes it N-type, gallium P-type. Molten germanium leaves carbon alone, so the crucible goes back in for the next pull four times in five."
+				""
+				"A saw cuts a crystal straight into dies."
+			]
+			id: "027F20C515A491FE"
+			rewards: [ ]
+			subtitle: "Pulled at Hot"
+			tasks: [
+				{
+					id: "3572B7644F17FA6B"
+					item: "esoterra_core:n_type_germanium_boule"
+					type: "item"
+				}
+				{
+					id: "7E0CB802803253D3"
+					item: "esoterra_core:p_type_germanium_boule"
+					type: "item"
+				}
+			]
+			title: "Germanium Crystals"
+			x: 5.25d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"027F20C515A491FE"
+				"4B0C40BB20C3AD2A"
+				"417852A32B92B847"
+			]
+			description: [
+				"Dot an N-type die with indium and fire it &6Hot&r: each bead dissolves a little germanium and freezes back out of it P-type, leaving P, N, P. Lead with a little antimony in it does the same on a P-type die, for N, P, N. Can the junction on copper legs and it's a transistor, the everyday kind of the 1950s."
+				""
+				"On a circuit board it switches on at 0.3 V, half what a silicon BJT needs, but it burns out at 90 °C, where silicon lasts to 175. Give a warm board a fan."
+			]
+			id: "336A305E27F2E767"
+			rewards: [ ]
+			subtitle: "The 1950s, in a can"
+			tasks: [
+				{
+					id: "7EF2736AB14418E4"
+					item: "esoterra_core:germanium_npn_transistor"
+					type: "item"
+				}
+				{
+					id: "1B1CB278B0A3054A"
+					item: "esoterra_core:germanium_pnp_transistor"
+					type: "item"
+				}
+			]
+			title: "Germanium Transistors"
+			x: 5.25d
+			y: 7.0d
 		}
 	]
 	subtitle: [

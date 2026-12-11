@@ -210,6 +210,9 @@ LOOKS = {
     'indium_liquor': {'kind': 'clear', 'body': 0xE2CE90, 'alpha': 175, 'light': 0xFFF6D8},
     'selenium_dioxide': {'kind': 'gas', 'body': 0xD6DE9E, 'alpha': (120, 160)},
     'telluride_liquor': {'kind': 'clear', 'body': 0x8C3C6C, 'alpha': 200, 'light': 0xE2A4CA},
+    # ----- what stage 4's elements are for (0.125.0): vanadium electrolyte the clear deep blue of vanadyl sulfate, the
+    # colour the Flow Cell's sight glasses show of its positive side when flat
+    'vanadium_electrolyte': {'kind': 'clear', 'body': 0x2A5FC4, 'alpha': 205, 'light': 0x9CC0F4},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

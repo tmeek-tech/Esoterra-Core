@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:unbaked_carbon_crucible"
+  },
+  "result": {
+    "item": "esoterra_core:carbon_crucible"
+  },
+  "heat": "hot",
+  "time": 300
+}

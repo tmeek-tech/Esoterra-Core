@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:unbaked_carbon_electrode"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:unbaked_carbon_crucible"
+    }
+  ]
+}

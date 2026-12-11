@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:n_type_germanium_die"
+    },
+    {
+      "tag": "forge:nuggets/indium"
+    },
+    {
+      "tag": "forge:nuggets/indium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:indium_dotted_germanium_die"
+  }
+}

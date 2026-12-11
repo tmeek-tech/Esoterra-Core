@@ -437,8 +437,7 @@ public class ThermiteCrucibleBlockEntity extends SmartBlockEntity implements IHa
 	/**
 	 * What shows, each tick on the client: the ribbon burning down with a blinding white point and the white smoke of
 	 * its oxide; then the burn, white-hot sparks shooting out of the mouth with drops of melt and a column of the white
-	 * smoke of alumina; then
-	 * the melt smoking as it cools.
+	 * smoke of alumina; then the crust fuming white as it cools.
 	 */
 	private void effects(RandomSource random) {
 		Phase phase = phase();
@@ -464,8 +463,10 @@ public class ThermiteCrucibleBlockEntity extends SmartBlockEntity implements IHa
 				}
 				level.addParticle(ParticleTypes.FLAME, x + (random.nextFloat() - 0.5f) * 0.4, top,
 					z + (random.nextFloat() - 0.5f) * 0.4, 0, 0.06, 0);
-				if (random.nextInt(4) == 0)
-					level.addParticle(ParticleTypes.LAVA, x, top, z, 0, 0, 0);
+				// drops of melt spat out over the rim: until 0.125.0 the game's lava drops, whose soot flecked the
+				// burn with black specks
+				if (random.nextInt(3) == 0)
+					meltDrop(x, top, z);
 				// the smoke of burning aluminium is its oxide, white: until the first look in the game it was
 				// Minecraft's large smoke, black as soot
 				if (random.nextInt(3) == 0)
@@ -473,15 +474,22 @@ public class ThermiteCrucibleBlockEntity extends SmartBlockEntity implements IHa
 						top + 0.4, z + (random.nextFloat() - 0.5f) * 0.3, 0, 0.07, 0);
 			}
 			case GLOWING -> {
-				if (random.nextInt(4) == 0)
-					level.addParticle(ParticleTypes.SMOKE, x + (random.nextFloat() - 0.5f) * 0.4, top,
-						z + (random.nextFloat() - 0.5f) * 0.4, 0, 0.04, 0);
+				// the crust's last white fume, thinning as it cools, and now and then a spit of melt
+				if (random.nextInt(8) == 0)
+					level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, x + (random.nextFloat() - 0.5f) * 0.3, top,
+						z + (random.nextFloat() - 0.5f) * 0.3, 0, 0.03, 0);
 				if (random.nextInt(20) == 0)
-					level.addParticle(ParticleTypes.LAVA, x, top, z, 0, 0, 0);
+					meltDrop(x, top, z);
 			}
 			default -> {
 			}
 		}
+	}
+
+	/** A drop of melt leaping out of the mouth (MeltDropParticle). */
+	private void meltDrop(double x, double y, double z) {
+		if (ModRefinery.MELT_DROP.isPresent())
+			level.addParticle(ModRefinery.MELT_DROP.get(), x, y, z, 0, 0, 0);
 	}
 
 	// ------------------------------------------------------------------------------------------------ goggles

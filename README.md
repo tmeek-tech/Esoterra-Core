@@ -6,7 +6,7 @@ Esoterra: Core rebuilds vanilla's progression for Forge 1.20.1 on top of Create.
 stone and a fire rubbed from sticks, dig real ore bodies out of the rock they formed in, and work your way through
 bronze, bloom iron and steel, chemistry and electricity, to titanium, a gasoline off-roader and a rocket that flies to
 the moon. Every machine has a Ponder scene, JEI shows every recipe with the heat it needs, and with FTB Quests a
-250-quest book walks the whole road, toward one goal: every element on the periodic table.
+253-quest book walks the whole road, toward one goal: every element on the periodic table.
 
 | | |
 |---|---|
@@ -116,7 +116,7 @@ The full guide, with every block, rule and number, is in
 
 - **Ponder** scenes for every new machine and rule: hold W over an item.
 - **JEI** tabs for every new kind of recipe, with the heat and time each needs.
-- **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 250 quests in
+- **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 253 quests in
   16 chapters, each saying what to make and why it works, never how to build it.
 - **Every element.** The book's last chapter is the periodic table: hold any pure form of an element and its square
   ticks itself off. Gases are sealed in glass ampoules by a Pressurizer. Elements no road reaches yet are faint squares,

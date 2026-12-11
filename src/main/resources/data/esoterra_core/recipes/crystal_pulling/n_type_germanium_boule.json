@@ -1,0 +1,33 @@
+{
+  "type": "esoterra_core:crystal_pulling",
+  "heat": "hot",
+  "max_speed": 16,
+  "processingTime": 1200,
+  "ingredients": [
+    {
+      "item": "esoterra_core:germanium"
+    },
+    {
+      "item": "esoterra_core:germanium"
+    },
+    {
+      "item": "esoterra_core:antimony_nugget"
+    },
+    {
+      "item": "esoterra_core:carbon_crucible"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:n_type_germanium_boule"
+    },
+    {
+      "item": "esoterra_core:carbon_crucible",
+      "chance": 0.8
+    }
+  ]
+}

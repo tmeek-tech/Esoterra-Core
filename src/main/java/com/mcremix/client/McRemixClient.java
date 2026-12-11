@@ -49,6 +49,7 @@ public class McRemixClient {
 		modBus.addListener(MoonAirOverlay::register);
 		modBus.addListener(RocketClient::registerOverlays);
 		modBus.addListener(RocketParticles::registerProviders);
+		modBus.addListener(MeltDropParticle::registerProviders);
 		MinecraftForge.EVENT_BUS.addListener(PonderTextures::onClientTick);
 		modBus.addListener((TextureStitchEvent.Post event) -> FluidColours.forget());
 		CarClient.init(modBus);

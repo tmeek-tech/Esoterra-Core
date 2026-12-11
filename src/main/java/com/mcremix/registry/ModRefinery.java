@@ -2,17 +2,24 @@ package com.mcremix.registry;
 
 import static com.mcremix.McRemix.REGISTRATE;
 
+import com.mcremix.McRemix;
 import com.mcremix.thermite.ThermiteCrucibleBlock;
 import com.mcremix.thermite.ThermiteCrucibleBlockEntity;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Refinery leftovers (0.124.0), the fourth stage of the goal of collecting every element (design/periodic-table.md,
@@ -139,6 +146,18 @@ public class ModRefinery {
 			.register();
 	}
 
-	public static void register() {
+	// ------------------------------------------------------------------------------------------------ particles
+
+	private static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES =
+		DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, McRemix.ID);
+	/**
+	 * A drop of molten metal spat out of burning thermite (0.125.0): the game's lava drop, without the soot a lava drop
+	 * trails, which showed burning thermite flecked with black specks (MeltDropParticle).
+	 */
+	public static final RegistryObject<SimpleParticleType> MELT_DROP =
+		PARTICLE_TYPES.register("melt_drop", () -> new SimpleParticleType(false));
+
+	public static void register(IEventBus modBus) {
+		PARTICLE_TYPES.register(modBus);
 	}
 }
