@@ -120,6 +120,24 @@ crushed; fused with soda ash and charcoal in a heated basin it gives a **telluri
 three gold nuggets, and air blown through the liquor brings down **tellurium**. Sponges melt in a crucible a third of an
 ingot each; gallium, cadmium, indium and thallium cast as ingots, nuggets and blocks.
 
+**The platinum metals.** The platinum nugget washed out of red sand is now a **Crude Platinum Nugget**: platinum with a
+little of five other metals in it, which **aqua regia** (250 mB of nitric acid stirred with 750 of hydrochloric) parts
+into all six. A nugget stirred into a quarter bucket of aqua regia in a heated basin gives **platinum liquor**, and one
+nugget in four a **black residue** besides. **Ammonium chloride** stirred into the liquor brings down a yellow
+**platinum salt** and leaves **palladium liquor**; fired Hot, with a pipe on the Furnace for its chlorine, the salt
+leaves a **platinum sponge**. A bucket of palladium liquor and 100 mB of ammonia in a vat bring down a **palladium
+salt**, which fired Hot leaves a **palladium sponge** and gives 25 mB of its ammonia back, and leave **rhodium liquor**,
+which boiled down in a heated basin gives a dark red **rhodium salt**. The residue fused with soda ash and saltpetre in
+a heated basin is a **fused residue**; stirred in a vat with 250 mB of water and 50 of chlorine it gives off 25 mB each
+of **osmium tetroxide** and **ruthenium tetroxide**, which the vat keeps, and leaves **iridium oxide**. In a Steel
+Furnace at Hot, 100 mB of hydrogen run over a rhodium salt or an iridium oxide in its chamber leaves a **rhodium** or
+**iridium sponge** (and hydrogen chloride or water), and run with a tetroxide it leaves **osmium** or **ruthenium
+powder**: hydrogen piped in goes to work on a salt or oxide lying in the chamber, and otherwise waits for trichlorosilane
+or a tetroxide. Nine platinum or palladium sponges hot-pressed in a heated basin weld into an ingot; both come as ingots
+and blocks, and a palladium sponge pressed flat is a **palladium foil**. Let loose, osmium tetroxide is a sinking vapour
+that blinds whatever breathes it for eight seconds and poisons it a little, and ruthenium tetroxide weakens and sickens:
+pipe the vat's gases off.
+
 **No ore from plain stone.** Create's crushing wheels and millstone get nothing out of tuff, diorite, andesite, granite
 or calcite, nor out of Create's ore stones (asurine, crimsite, ochrum and veridium) or the cut and polished blocks made
 from them: no nuggets, crushed ore, quartz, red sand or bone meal.
@@ -417,6 +435,24 @@ V full, its resistance rising toward either end; with no tank, no electrolyte or
 nothing and next to nothing flows through it. Its sight glasses show the vanadium's colour, green and blue empty to
 violet and yellow full, a comparator reads the charge, and goggles show each side's electrolyte, the charge in Wh and how
 many cells share it.
+
+**The thermocouple and the palladium membrane.** The platinum metals put to use. A platinum ingot and a rhodium sponge
+hot-pressed in a heated basin make a **platinum-rhodium ingot**, and a Coil Winder draws eight **platinum wire** or
+**platinum-rhodium wire** from an ingot. The two wires, an alumina and a redstone dust make a **Thermocouple**, which goes
+on a floor, wall or ceiling as a lever does (on a pipe or shaft it sits down onto it, as an anode does, and it bolts onto
+anything with something in it to read, whatever its shape) and every half second reads what it is bolted to: a tank,
+basin or pipe by the fluid in it, at that fluid's own temperature; a Power Grid heater or part, or a friction point, by
+its own temperature; and a fire, a Furnace or anything else that heats a basin by its heat (Warm 250 °C, Hot 700,
+Searing 1200, Blazing 1500). It gives a redstone signal of 1 for every 100 °C, 15 at 1500 °C, to every side but the
+block it reads, and goggles show what it reads. A **Palladium Membrane** (a palladium foil between two steel fluid pipes
+and two steel sheets) lies along the way it was placed, a wrench on its top turns it, and it is set over heat as
+glassware is. Fed **fuel gas** at an end, Hot or hotter, it parts it into **hydrogen** and **methane**, half and half, 4
+mB a tick at Hot, 8 at Searing and 16 at Blazing, and pushes the hydrogen up into whatever takes it on its top and the
+methane out of its ends into whatever takes it there, so tanks set against it need no pumps; pumps can still draw
+either off. Hydrogen in it below Hot, waiting in the fuel gas or not yet let out, cracks it within five seconds with a
+snap: a cracked membrane shows a split in its shell, takes nothing in and parts nothing until a **palladium foil** used
+on it mends it, and broken, it comes away cracked. **Methane** burns in a Steel Furnace as fuel gas does and in a Hot
+Blast Stove a little richer, and let loose it flashes at a flame as fuel gas does.
 
 **The glass lab.** Glassware on iron retort stands, early enough for a campfire: lab glass takes its heat from what is
 under it, as a basin does, but cracks over Searing heat, and hot glass cracks in rain or beside water, so a lab needs a
@@ -751,7 +787,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 253 quests in 16 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 265 quests in 16 chapters, each about one thing (the Hearth, Steel,
 Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
@@ -771,7 +807,7 @@ quartz, clay, calcite, dripstone and bone meal. Polymers show their repeat unit,
 A resource pack can change them or add more under `assets/<namespace>/formulas`.
 
 **Every element.** Holding any pure form of an element (anything in its tag `esoterra_core:elements/<name>`) earns its
-hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 45 elements can be
+hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 50 elements can be
 reached so far; the rest are faint squares. Gases are held as glass ampoules a Pressurizer seals round a millibucket of
 hydrogen, helium-3, nitrogen, oxygen, neon, chlorine, argon, krypton or xenon.
 

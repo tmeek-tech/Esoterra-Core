@@ -729,6 +729,10 @@
     "esoterra_core:indium_block",
     "esoterra_core:thallium_block",
     "esoterra_core:thermite_crucible",
-    "esoterra_core:flow_cell"
+    "esoterra_core:flow_cell",
+    "esoterra_core:platinum_block",
+    "esoterra_core:palladium_block",
+    "esoterra_core:thermocouple",
+    "esoterra_core:palladium_membrane"
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "PFP",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "P": {
+      "item": "esoterra_core:steel_fluid_pipe"
+    },
+    "F": {
+      "item": "esoterra_core:palladium_foil"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:palladium_membrane"
+  }
+}

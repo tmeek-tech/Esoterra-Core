@@ -1553,8 +1553,9 @@ def lang():
         'block.esoterra_core.blast_furnace_top.tooltip.behaviour1': (
             'Use _flint and steel_ on any block once it holds coke. Out of coke, it goes out; a _shovel_ puts it out.'),
         'block.esoterra_core.hot_blast_stove.tooltip.summary': (
-            'Two across, seven tall. Burns _top gas_, _hydrogen_, _fuel gas_ or _ethylene_ piped into its plinth to '
-            'heat its bricks, up to _1,300 °C_, and blows _air_ through them as _hot blast_ once they pass _900 °C_.'),
+            'Two across, seven tall. Burns _top gas_, _hydrogen_, _fuel gas_, _methane_ or _ethylene_ piped into its '
+            'plinth to heat its bricks, up to _1,300 °C_, and blows _air_ through them as _hot blast_ once they pass '
+            '_900 °C_.'),
         'block.esoterra_core.hot_blast_stove.tooltip.condition1': 'Hot blast',
         'block.esoterra_core.hot_blast_stove.tooltip.behaviour1': (
             'Pipe it into a bosh with _steel_ pipes: it smelts _twice as fast_ on the same coke. A stove takes a mB of '

@@ -265,6 +265,193 @@
 			x: -1.75d
 			y: 1.75d
 		}
+		{
+			dependencies: [
+				"1507C0D6C030E902"
+				"235B86F05A44489C"
+			]
+			description: [
+				"Stir one part nitric acid into three of hydrochloric for aqua regia, 'royal water', named for dissolving gold, the king of metals. Neither acid can alone: the nitric acid takes the metal and the chloride holds on to it."
+				""
+				"In 1940 a chemist in Copenhagen hid two gold Nobel medals from the invading army by dissolving them in it. The bottle sat on a shelf all through the war; afterwards the gold was brought back out and the medals cast again."
+			]
+			id: "4CA2A7BA0664B49C"
+			rewards: [ ]
+			subtitle: "Royal water"
+			tasks: [
+				{
+					id: "740880F234AA7455"
+					item: "esoterra_core:aqua_regia_bucket"
+					type: "item"
+				}
+			]
+			title: "Aqua Regia"
+			x: -1.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"4CA2A7BA0664B49C"
+				"5242ADDF56F91A4D"
+			]
+			description: [
+				"Heat a crude platinum nugget in a quarter bucket of aqua regia and it dissolves into orange platinum liquor. One nugget in four leaves a black residue behind: keep it."
+				""
+				"Ammonium chloride, ammonia meeting hydrogen chloride in a vat, brings the platinum down as a yellow salt. Fired &6Hot&r, the salt leaves platinum sponge; hot-press nine into an ingot. No furnace could melt platinum until the 1850s, so it was worked just like this: sponge, pressed and hammered while white hot."
+			]
+			id: "2A222AEE168AC995"
+			rewards: [ ]
+			subtitle: "Brought down yellow"
+			tasks: [
+				{
+					id: "03F43D7E4A57667F"
+					item: "esoterra_core:platinum_ingot"
+					type: "item"
+				}
+			]
+			title: "Pure Platinum"
+			x: -1.75d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"2A222AEE168AC995"
+				"764E14D4DF0D32B5"
+			]
+			description: [
+				"The liquor the platinum leaves is palladium's. A bucket of it and a little ammonia in a vat bring the palladium down as a pale salt, and leave rhodium's rose-red liquor. Fired &6Hot&r, the salt leaves palladium sponge: press it flat for a foil."
+				""
+				"It's named for the asteroid Pallas, found only months before. Its finder sold the first of it anonymously in a London shop, and another chemist declared it a fake, platinum and mercury."
+			]
+			id: "2D1D666E979DF3B8"
+			rewards: [ ]
+			subtitle: "Named for an asteroid"
+			tasks: [
+				{
+					id: "563490A11BF9CA12"
+					item: "esoterra_core:palladium_sponge"
+					type: "item"
+				}
+			]
+			title: "Palladium"
+			x: 0.0d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"2D1D666E979DF3B8"
+				"66503F11B0F24374"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"Boil rhodium's liquor down in a heated basin to a dark red salt. Lay it in a &6Hot&r Steel Furnace's chamber and run hydrogen through: it leaves rhodium sponge, and the hydrogen comes out as hydrogen chloride."
+				""
+				"Rhodium is Greek for rose, after its salts' colour. Most of it goes into cars' exhaust catalysts, and it often costs more than any other metal."
+			]
+			id: "1AF08B6C71D9EE65"
+			rewards: [ ]
+			subtitle: "Rose red"
+			tasks: [
+				{
+					id: "12EE3A4C2DBE7265"
+					item: "esoterra_core:rhodium_sponge"
+					type: "item"
+				}
+			]
+			title: "Rhodium"
+			x: 1.75d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"2A222AEE168AC995"
+				"2F5032893F65C980"
+				"66503F11B0F24374"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"The black residue is three metals no acid touches. Fuse it in a heated basin with soda ash and saltpetre, which soda ash and nitric acid make, then stir it into water under chlorine in a vat: osmium and ruthenium boil off as their tetroxides, and iridium stays behind as its oxide. Hydrogen in a &6Hot&r Steel Furnace takes the oxygen out of all three."
+				""
+				"Osmium is the densest metal there is, named from the Greek for smell after its tetroxide's reek. Keep that in pipes: let loose, it blinds for a while."
+			]
+			id: "6A03E75692A92ED8"
+			rewards: [ ]
+			subtitle: "What aqua regia leaves"
+			tasks: [
+				{
+					id: "6800A12A8BEB0968"
+					item: "esoterra_core:osmium_powder"
+					type: "item"
+				}
+				{
+					id: "5CCC924987D9CBBE"
+					item: "esoterra_core:ruthenium_powder"
+					type: "item"
+				}
+				{
+					id: "2B2AFC31BD8B1285"
+					item: "esoterra_core:iridium_sponge"
+					type: "item"
+				}
+			]
+			title: "Osmium, Iridium and Ruthenium"
+			x: -3.5d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"1AF08B6C71D9EE65"
+				"008AD6AA8A865A86"
+				"79D3C636DD73D69C"
+			]
+			description: [
+				"Press a platinum ingot and a rhodium sponge together over a heated basin for platinum-rhodium, a tenth rhodium, and draw both metals into wire on the Coil Winder. Joined in an alumina sheath they make a thermocouple: bolt it to anything hot for a redstone signal of 1 for every 100 °C, 15 at 1500 °C."
+				""
+				"Two different metals joined make a tiny voltage that grows with the heat. Platinum against platinum-rhodium has been measuring furnaces since 1886."
+				""
+				"&7Ponder: the thermocouple.&r"
+			]
+			id: "1FEF475E5B41DDD0"
+			rewards: [ ]
+			subtitle: "Heat into redstone"
+			tasks: [
+				{
+					id: "0A3EA755F40B160A"
+					item: "esoterra_core:thermocouple"
+					type: "item"
+				}
+			]
+			title: "The Thermocouple"
+			x: 1.75d
+			y: -5.25d
+		}
+		{
+			dependencies: [
+				"2D1D666E979DF3B8"
+				"0DC65B29A0E81B0B"
+				"77A54992179DB0AA"
+			]
+			description: [
+				"Hot palladium lets hydrogen soak straight through it, and nothing else. Set a Palladium Membrane over a fire and pump fuel gas in at an end: it pushes the hydrogen out of its top and the methane out of its ends, into tanks set against them. Methane burns as hot as fuel gas, so nothing's wasted."
+				""
+				"Hydrogen in it below &6Hot&r makes the palladium brittle, and in seconds it cracks. Heat it first, let it run dry before the fire dies, and mend a cracked one with a palladium foil."
+				""
+				"&7Ponder: the palladium membrane.&r"
+			]
+			id: "24DB6481CA25036C"
+			rewards: [ ]
+			subtitle: "Only hydrogen gets through"
+			tasks: [
+				{
+					id: "6ED82C53F72527C1"
+					item: "esoterra_core:palladium_membrane"
+					type: "item"
+				}
+			]
+			title: "The Palladium Membrane"
+			x: 0.0d
+			y: -5.25d
+		}
 	]
 	subtitle: [
 		"Hydrochloric, nitric and sulfuric"

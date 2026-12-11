@@ -1008,6 +1008,7 @@ def gen_textures():
     import art_earths  # noqa: F401  (the light metals' blocks and the sacrificial anodes, 0.122.0)
     import art_refinery  # noqa: F401  (the refinery metals' blocks, the vanadium button, the ribbon and the crucible, 0.124.0)
     import art_refinery_uses  # noqa: F401  (the Flow Cell and the germanium transistor, 0.125.0)
+    import art_platinum  # noqa: F401  (the platinum metals' blocks, wires and foil, the thermocouple and the membrane, 0.126.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -4628,6 +4629,10 @@ CHEMICALS = (
     'indium_liquor', 'selenium_dioxide', 'telluride_liquor',
     # what stage 4's elements are for (0.125.0, gen_refinery_uses): the flow battery's vanadium in sulfuric acid
     'vanadium_electrolyte',
+    # the platinum metals (0.126.0, gen_platinum): aqua regia and the liquors crude platinum gives in it, the black
+    # residue's two tetroxides, and the methane the palladium membrane parts from fuel gas
+    'aqua_regia', 'platinum_liquor', 'palladium_liquor', 'rhodium_liquor', 'osmium_tetroxide', 'ruthenium_tetroxide',
+    'methane',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -4636,7 +4641,7 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon', 'hot_compressed_oxygen',
          'compressed_oxygen', 'blast_furnace_gas', 'hot_blast', 'hot_compressed_hydrogen', 'compressed_hydrogen',
          'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes', 'potassium_vapour', 'krypton', 'xenon',
-         'selenium_dioxide'}
+         'selenium_dioxide', 'osmium_tetroxide', 'ruthenium_tetroxide', 'methane'}
 # the chemicals that are metals, drawn as the molten metals are (gen_molten's LOOKS), by their look
 METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury', 'molten_potassium': 'potassium'}
 
@@ -9112,6 +9117,66 @@ def gen_formulas():
     f.branch(au, 'Te', 30, 1.4)
     f.branch(au, 'Te', 330, 1.4)
 
+    # the platinum metals (0.126.0, gen_platinum): aqua regia is nitric acid with hydrochloric, a part to three;
+    # platinum liquor chloroplatinic acid, platinum held in six chlorides, and palladium liquor palladium's acid, held in
+    # four, both in water; what ammonia leaves of them, rhodium chloride in water; the tetroxides a metal at the middle
+    # of four oxygens, each double bonded; methane written out in full
+    f = formula('aqua_regia', 'HNO3 + HCl', fluids=mr('aqua_regia'))
+    n = f.atom('N', 0, 0, charge='+')
+    f.branch(n, 'O', 90, order=2)
+    f.branch(n, 'O', 330, charge='-')
+    f.branch(f.branch(n, 'O', 210), 'H', 150)
+    f.sign('+', 2.0, 0)
+    f.branch(f.atom('H', 3.3, 0), 'Cl', 0)
+    f = formula('chloroplatinic_acid', 'H2PtCl6 in H2O', fluids=mr('platinum_liquor'))
+    f.atom('H', 0, 0, charge='+', count='2')
+    pt = f.atom('Pt', 3.4, 0, charge='2-')
+    for angle in (0, 60, 120, 180, 240, 300):
+        f.branch(pt, 'Cl', angle, 1.3)
+    f.sign('+', 5.8, 0)
+    water_molecule(f, 7.3, -0.3)
+    f = formula('chloropalladic_acid', 'H2PdCl4 in H2O', fluids=mr('palladium_liquor'))
+    f.atom('H', 0, 0, charge='+', count='2')
+    pd = f.atom('Pd', 3.4, 0, charge='2-')
+    for angle in (0, 90, 180, 270):
+        f.branch(pd, 'Cl', angle, 1.3)
+    f.sign('+', 5.8, 0)
+    water_molecule(f, 7.3, -0.3)
+    f = formula('rhodium_chloride', 'RhCl3 in H2O', fluids=mr('rhodium_liquor'))
+    rh = f.atom('Rh', 0, 0, charge='3+')
+    for angle in (90, 210, 330):
+        f.atom('Cl', *f.off(rh, angle, 1.7), charge='-')
+    f.sign('+', 2.6, 0)
+    water_molecule(f, 4.1, -0.3)
+    for name, symbol in (('osmium_tetroxide', 'Os'), ('ruthenium_tetroxide', 'Ru')):
+        f = formula(name, symbol + 'O4', fluids=mr(name))
+        metal = f.atom(symbol, 0, 0)
+        for angle in (45, 135, 225, 315):
+            f.branch(metal, 'O', angle, order=2)
+    f = formula('methane', 'CH4', fluids=mr('methane'))
+    methane_molecule(f, 0, 0)
+    # and their solids: the yellow salt ammonium chloride brings platinum down as, the pale one ammonia brings
+    # palladium down as, rhodium chloride boiled dry, and iridium's oxide
+    f = formula('ammonium_chloroplatinate', '(NH4)2PtCl6', mr('platinum_salt'))
+    f.atom('NH4', 0, 0, charge='+', count='2')
+    pt = f.atom('Pt', 3.4, 0, charge='2-')
+    for angle in (0, 60, 120, 180, 240, 300):
+        f.branch(pt, 'Cl', angle, 1.3)
+    f = formula('palladium_diammine_chloride', 'Pd(NH3)2Cl2', mr('palladium_salt'))
+    pd = f.atom('Pd', 0, 0)
+    for angle in (90, 270):
+        f.branch(pd, 'NH3', angle, 1.3)
+    for angle in (0, 180):
+        f.branch(pd, 'Cl', angle, 1.3)
+    f = formula('rhodium_trichloride', 'RhCl3', mr('rhodium_salt'))
+    rh = f.atom('Rh', 0, 0, charge='3+')
+    for angle in (90, 210, 330):
+        f.atom('Cl', *f.off(rh, angle, 1.7), charge='-')
+    f = formula('iridium_dioxide', 'IrO2', mr('iridium_oxide'))
+    ir = f.atom('Ir', 0, 0, charge='4+')
+    for x in (-1.7, 1.8):
+        f.bond(ir, f.atom('O', x, 0, charge='2-'), 0)
+
     # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
     # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
 
@@ -10341,6 +10406,10 @@ if __name__ == '__main__':
     # gen_refinery, whose vanadium oxide, germanium and indium it takes, and gen_silicon, whose crucible it redraws
     import gen_refinery_uses
     gen_refinery_uses.run(sys.modules[__name__])
+    # the platinum metals (0.126.0): aqua regia parting crude platinum into the six, the thermocouple and the palladium
+    # membrane; after gen_refinery, whose ammonium chloride it takes, and before gen_elements, whose tags take its items
+    import gen_platinum
+    gen_platinum.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

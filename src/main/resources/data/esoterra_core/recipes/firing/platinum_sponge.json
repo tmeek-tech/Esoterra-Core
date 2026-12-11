@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:platinum_salt"
+  },
+  "result": {
+    "item": "esoterra_core:platinum_sponge"
+  },
+  "heat": "hot",
+  "time": 200,
+  "byproduct": {
+    "fluid": "esoterra_core:chlorine",
+    "amount": 50
+  }
+}

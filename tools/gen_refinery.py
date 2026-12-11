@@ -446,7 +446,7 @@ def lang():
         # gallium
         'item.esoterra_core.gallium_ingot': 'Gallium Ingot',
         'item.esoterra_core.gallium_ingot.tooltip.summary': (
-            'It _melts in your hand_, at 30 C, and as a liquid it _crumbles aluminium_: never run molten gallium '
+            'It _melts in your hand_, at 30 °C, and as a liquid it _crumbles aluminium_: never run molten gallium '
             'through aluminium pipes, pumps or tanks.'),
         'item.esoterra_core.gallium_nugget': 'Gallium Nugget',
         'block.esoterra_core.gallium_block': 'Block of Gallium',

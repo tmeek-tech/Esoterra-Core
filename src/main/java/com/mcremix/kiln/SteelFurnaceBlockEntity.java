@@ -629,7 +629,9 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 	 * recipe takes first: methanol is formaldehyde's feed and dimethylaniline's second fluid (0.46.1; it was refused, so
 	 * no dimethylaniline could be made). While the feed tank is empty, a fluid some recipe takes second and none first,
 	 * or one a recipe takes second whose catalyst lies in the chamber, when the catalyst of the recipe that takes it first
-	 * does not (methanol with alumina there), to wait for the fluid its recipe takes first.
+	 * does not (methanol with alumina there), to wait for the fluid its recipe takes first. Since 0.126.0, also one a
+	 * recipe takes second over nothing, when what the recipes that take it first run over doesn't lie in the chamber:
+	 * hydrogen waits for trichlorosilane, unless a rhodium salt or iridium oxide lies there for it to run over.
 	 */
 	private boolean takesCoFeed(FluidStack stack) {
 		SteelFurnaceRecipe r = recipe();
@@ -637,8 +639,19 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 			return r.coFeed() != null && r.coFeed().test(stack);
 		if (!SteelFurnaceRecipe.anyCoFeed(level, stack))
 			return false;
-		SteelFurnaceRecipe first = SteelFurnaceRecipe.find(level, stack).orElse(null);
-		return first == null || !catalystIn(first) && takenSecondOverCatalystIn(stack);
+		List<SteelFurnaceRecipe> taking = SteelFurnaceRecipe.findAll(level, stack);
+		SteelFurnaceRecipe first = taking.isEmpty() ? null
+			: SteelFurnaceRecipe.pick(taking, c -> catalystSlot(c) >= 0);
+		return first == null
+			|| !catalystIn(first) && (takenSecondOverCatalystIn(stack) || takenSecondOverNothing(stack));
+	}
+
+	/** Whether a recipe that runs over nothing takes {@code stack} as its second fluid: hydrogen, for polysilicon. */
+	private boolean takenSecondOverNothing(FluidStack stack) {
+		for (SteelFurnaceRecipe r : level.getRecipeManager().getAllRecipesFor(ModRecipes.STEEL_FURNACE_TYPE.get()))
+			if (r.coFeed() != null && r.coFeed().test(stack) && r.catalyst() == null)
+				return true;
+		return false;
 	}
 
 	/** Whether what {@code r} runs over lies in the chamber, or it runs over nothing. */

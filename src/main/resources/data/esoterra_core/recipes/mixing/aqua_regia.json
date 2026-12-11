@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:nitric_acid",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 750
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:aqua_regia",
+      "amount": 1000
+    }
+  ]
+}

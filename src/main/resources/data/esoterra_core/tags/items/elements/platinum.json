@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "esoterra_core:platinum_nugget",
-    "esoterra_core:platinum_gauze"
+    "esoterra_core:platinum_gauze",
+    "esoterra_core:platinum_sponge",
+    "esoterra_core:platinum_ingot",
+    "esoterra_core:platinum_block",
+    "esoterra_core:platinum_wire"
   ]
 }

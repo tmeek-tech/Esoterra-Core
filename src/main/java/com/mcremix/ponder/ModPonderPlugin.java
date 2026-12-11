@@ -29,6 +29,7 @@ import com.mcremix.registry.ModMachines;
 import com.mcremix.registry.ModMovers;
 import com.mcremix.registry.ModOldMetals;
 import com.mcremix.registry.ModRefinery;
+import com.mcremix.registry.ModPlatinum;
 import com.mcremix.registry.ModRefineryUses;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModPowerGrid;
@@ -145,6 +146,12 @@ public class ModPonderPlugin implements PonderPlugin {
 		ItemProviderEntry<?> electrolyte = ModFluids.chemical(Chemical.VANADIUM_ELECTROLYTE).bucket();
 		entries.forComponents(ModRefineryUses.FLOW_CELL, electrolyte)
 			.addStoryBoard("flow_battery/intro", FlowBatteryScenes::intro, PowerGridPonderTags.ELECTRIC_DEVICES);
+		// (0.126.0) the platinum metals' uses: the thermocouple, for itself and its wires, and the palladium membrane,
+		// for itself and the foil that makes and mends it
+		entries.forComponents(ModPlatinum.THERMOCOUPLE, ModPlatinum.PLATINUM_WIRE, ModPlatinum.PLATINUM_RHODIUM_WIRE)
+			.addStoryBoard("thermocouple/intro", ThermocoupleScenes::intro, HEAT, AllCreatePonderTags.REDSTONE);
+		entries.forComponents(ModPlatinum.PALLADIUM_MEMBRANE, ModPlatinum.PALLADIUM_FOIL)
+			.addStoryBoard("membrane/intro", MembraneScenes::intro, HEAT, AllCreatePonderTags.FLUIDS);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
 		entries.forComponents(ModBlocks.KILN, tar, spirit)

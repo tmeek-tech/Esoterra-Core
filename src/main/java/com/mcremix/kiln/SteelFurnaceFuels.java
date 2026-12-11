@@ -89,7 +89,9 @@ public final class SteelFurnaceFuels {
 		new Fuel(Chemical.SOUR_GAS::fluid, 1, HeatLevel.SEARING),
 		// the sulfur works' (stage 5): hydrogen sulfide burns as sour gas does, but puffs out a mB of sulfur dioxide for
 		// every mB of it
-		new Fuel(Chemical.HYDROGEN_SULFIDE::fluid, 1, HeatLevel.SEARING));
+		new Fuel(Chemical.HYDROGEN_SULFIDE::fluid, 1, HeatLevel.SEARING),
+		// the palladium membrane's (0.126.0): methane, fuel gas with its hydrogen taken out, burns as hot as fuel gas
+		new Fuel(Chemical.METHANE::fluid, 2, HeatLevel.BLAZING));
 
 	/** mB of sour gas burnt for each mB of sulfur dioxide it gives off. */
 	public static final int SULFUR_PER_SOUR_GAS = 2;

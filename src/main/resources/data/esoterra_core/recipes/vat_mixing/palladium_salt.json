@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:palladium_liquor",
+      "amount": 1000
+    },
+    {
+      "fluid": "esoterra_core:ammonia",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:palladium_salt"
+    },
+    {
+      "fluid": "esoterra_core:rhodium_liquor",
+      "amount": 1000
+    }
+  ]
+}

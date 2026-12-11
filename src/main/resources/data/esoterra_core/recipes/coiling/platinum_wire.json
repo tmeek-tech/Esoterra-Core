@@ -1,0 +1,16 @@
+{
+  "type": "esoterra_core:coiling",
+  "processingTime": 160,
+  "colour": "#d8d8d6",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/platinum"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:platinum_wire",
+      "count": 8
+    }
+  ]
+}

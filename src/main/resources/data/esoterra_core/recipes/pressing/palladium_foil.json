@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:palladium_sponge"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:palladium_foil"
+    }
+  ]
+}

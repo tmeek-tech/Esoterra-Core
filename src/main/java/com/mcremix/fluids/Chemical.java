@@ -466,7 +466,36 @@ public enum Chemical {
 	 * vanadium(IV). A Flow Cell between two tanks of it charges it, the negative side's going green and then violet,
 	 * the positive side's yellow, and gives the power back ({@link com.mcremix.flow.FlowCellBlock}).
 	 */
-	VANADIUM_ELECTROLYTE("vanadium_electrolyte", 0xFF2A5FC4, MapColor.COLOR_BLUE, 1350, 2400, 300, true);
+	VANADIUM_ELECTROLYTE("vanadium_electrolyte", 0xFF2A5FC4, MapColor.COLOR_BLUE, 1350, 2400, 300, true),
+	// the platinum metals (0.126.0, the element goal's fifth stage): aqua regia, the liquors crude platinum gives in it,
+	// the black residue's tetroxides, and the methane a palladium membrane parts from fuel gas
+	/**
+	 * Aqua regia: one part nitric acid to three of hydrochloric, a clear orange that fumes. It dissolves gold and
+	 * platinum, which neither acid can alone: the nitric acid takes the metal and the chloride holds it.
+	 */
+	AQUA_REGIA("aqua_regia", 0xFFE89A3C, MapColor.COLOR_ORANGE, 1200, 1100, 300, true),
+	/** Crude platinum dissolved in aqua regia: chloroplatinic acid, orange-red, with the palladium and rhodium in it. */
+	PLATINUM_LIQUOR("platinum_liquor", 0xFFCC6626, MapColor.COLOR_ORANGE, 1300, 1200, 300, true),
+	/** Platinum liquor once ammonium chloride has brought its platinum down: palladium's, a browner red. */
+	PALLADIUM_LIQUOR("palladium_liquor", 0xFFA4562E, MapColor.COLOR_BROWN, 1250, 1150, 300, true),
+	/** What ammonia leaves of palladium liquor: rhodium chloride, rose-red, the colour rhodium is named for. */
+	RHODIUM_LIQUOR("rhodium_liquor", 0xFFC4466A, MapColor.COLOR_PINK, 1200, 1100, 300, true),
+	/**
+	 * Osmium tetroxide, which chlorine drives out of the fused black residue: a faintly yellow vapour nine times as
+	 * heavy as air that reeks sharply, as chlorine does. Let loose, it sinks, and what breathes it is blinded a while,
+	 * as it clouds the eye ({@link OsmiumTetroxideCloud}). Hydrogen in a Steel Furnace leaves osmium of it.
+	 */
+	OSMIUM_TETROXIDE("osmium_tetroxide", 0xFFEEE8B8, MapColor.NONE, 9, 12, 300, true, true),
+	/**
+	 * Ruthenium tetroxide, which comes off with osmium's: a golden vapour that stings, and breaks down into black
+	 * ruthenium oxide on what it meets ({@link RutheniumTetroxideCloud}). Hydrogen in a Steel Furnace leaves ruthenium.
+	 */
+	RUTHENIUM_TETROXIDE("ruthenium_tetroxide", 0xFFE6B652, MapColor.NONE, 6, 12, 300, true, true),
+	/**
+	 * Methane: what a palladium membrane leaves of fuel gas once the hydrogen has gone through. A clean gas that burns
+	 * in a Steel Furnace as hot as fuel gas; let loose, it flashes at a flame as fuel gas does ({@link FuelGasCloud}).
+	 */
+	METHANE("methane", 0xFFEAEEF0, MapColor.NONE, 0, 10, 300, true, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */
@@ -538,7 +567,7 @@ public enum Chemical {
 	/** An acid that strips rust and patina where it is poured, and soaks away ({@link AcidBlock}). */
 	public boolean acid() {
 		return this == HYDROCHLORIC_ACID || this == NITRIC_ACID || this == SULFURIC_ACID || this == MIXED_ACID
-			|| this == HYDROFLUORIC_ACID || this == VANADIUM_ELECTROLYTE;
+			|| this == HYDROFLUORIC_ACID || this == VANADIUM_ELECTROLYTE || this == AQUA_REGIA;
 	}
 
 	/**

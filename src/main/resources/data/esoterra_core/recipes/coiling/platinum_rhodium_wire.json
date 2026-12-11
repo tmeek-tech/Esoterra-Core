@@ -1,0 +1,16 @@
+{
+  "type": "esoterra_core:coiling",
+  "processingTime": 160,
+  "colour": "#d8d8d6",
+  "ingredients": [
+    {
+      "item": "esoterra_core:platinum_rhodium_ingot"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:platinum_rhodium_wire",
+      "count": 8
+    }
+  ]
+}

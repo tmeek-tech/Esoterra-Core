@@ -1,0 +1,30 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "item": "esoterra_core:fused_residue"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:chlorine",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:iridium_oxide"
+    },
+    {
+      "fluid": "esoterra_core:osmium_tetroxide",
+      "amount": 25
+    },
+    {
+      "fluid": "esoterra_core:ruthenium_tetroxide",
+      "amount": 25
+    }
+  ]
+}
