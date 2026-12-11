@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "blaze=none,burnt=false": {
+      "model": "esoterra_core:block/nichrome_heater"
+    },
+    "blaze=none,burnt=true": {
+      "model": "esoterra_core:block/nichrome_heater"
+    },
+    "blaze=smouldering,burnt=false": {
+      "model": "esoterra_core:block/nichrome_heater"
+    },
+    "blaze=smouldering,burnt=true": {
+      "model": "esoterra_core:block/nichrome_heater"
+    },
+    "blaze=fading,burnt=false": {
+      "model": "esoterra_core:block/nichrome_heater_on"
+    },
+    "blaze=fading,burnt=true": {
+      "model": "esoterra_core:block/nichrome_heater"
+    },
+    "blaze=kindled,burnt=false": {
+      "model": "esoterra_core:block/nichrome_heater_on"
+    },
+    "blaze=kindled,burnt=true": {
+      "model": "esoterra_core:block/nichrome_heater"
+    },
+    "blaze=seething,burnt=false": {
+      "model": "esoterra_core:block/nichrome_heater_seething"
+    },
+    "blaze=seething,burnt=true": {
+      "model": "esoterra_core:block/nichrome_heater"
+    }
+  }
+}

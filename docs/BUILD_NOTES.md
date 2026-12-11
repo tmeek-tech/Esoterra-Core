@@ -12210,3 +12210,175 @@ whatever block of it the thermocouple is on. The thermocouple on Power Grid's he
 world's pump line, and the platinum route in a world were not played (GameTests drive the rest). Esoterra: Depths
 loaded with it and the jar on a real Forge server were not tried. Stage 1's bismuth sprinkler plugs, in card 6's table,
 were never built and are still to come.
+
+## 167. The hard metals: fluorine, chromium, manganese, cobalt, nickel, molybdenum, tungsten and rhenium (0.127.0)
+
+The sixth stage of the element goal (`design/periodic-table.md`, stage 6), with the uses card 6's table gives it in the
+same version: heaters that go hotter than iron wire, of nichrome and of tungsten, and the nickel vessels that hold
+fluorine. It started by itself once stage 5 merged, as Taran asked at 11:04 UTC on 2026-12-11 ("Can you start stages 5
+and the rest of them automatically?"). Cards 52 to 59 (how the heaters sit beside Power Grid's, the Mond process, what
+escaping nickel carbonyl does, what fluorine eats, how tungsten is sintered, the metals' forms, where the nodules lie,
+how wolframite comes out of the tin lodes; memory: element-goal-stage-6) went up at 13:43 UTC, and card 60 (a quest
+chapter of its own) at 15:06 UTC. None is answered yet, so this is built on Claude's pick of each. Built on dev
+6b3c3f5b (0.126.0); the generator is `tools/gen_hard_metals.py`, run after `gen_platinum`, with the drawings in
+`tools/art_hard_metals.py`, and the registry `ModHardMetals`.
+
+- **The heat ladder** (card 52; `hardmetals/HeaterWire`): an electric heater gives no more heat than its element holds
+  out at, as real heating elements do. Power Grid's Basin Heater and heating coil are wound of iron wire, which scales
+  and sags past a dull red: however hard they are driven they now give no more than **Hot**, and a basin over one is
+  heated but never superheated (`BasinHeaterBlockEntityMixin` holds its state at kindled; `HeatSources.heatAt` holds
+  what this mod's Furnaces, kilns and glassware read). Read by temperature as before: 200 °C Warm, 400 Hot, 600
+  Searing, 1,200 Blazing.
+- **The Nichrome Heater**: the Coil Winder draws four **Nichrome Wire** from a nichrome ingot and winds four wires on a
+  fire brick into a **Nichrome Coil**; five coils, four copper sheets and a conductive casing in a Mechanical Crafter,
+  laid out as Power Grid's basin heater is, make the heater. It holds **Searing** in plain air (a basin over it is
+  still only heated) and melts past 1,400 °C.
+- **The Tungsten Heater**: five **Tungsten Filaments**, two molybdenum bars and two nickel sheets round a conductive
+  casing. It goes on to **Blazing** and superheats a basin from 1,200 °C, but from 400 °C up tungsten burns in air:
+  argon piped into any side but its top (it holds a bucket) goes out at 1 mB a second while it is hot, so a bucket lasts
+  about 17 minutes of heating. Hot and dry, it smokes for two seconds and burns out (`BURNT`): it takes no current and
+  gives no heat, to a basin or anything else, until a tungsten filament used on it mends it. Both heaters are Power
+  Grid's basin heater in all else (`hardmetals/ElementHeaterBlock`, `ElementHeaterBlockEntity`): its shape and
+  terminals, its resistance and the same heat for the same power, burning out past their wire's melting point
+  (tungsten's 3,400 °C). Goggles show the wire, the heat and temperature, and the argon or that it is burnt out. JEI's
+  heat page lists each electric heater only under the heats its element reaches.
+- **Nickel** (cards 53, 54 and 57): **Pentlandite**, a bronze nickel iron sulfide, lies in pods with chalcopyrite
+  through them at the base of the deep layered rock (`Formation.PENTLANDITE`, y -62 to -44; at the very bottom of the
+  Basalt Galleries with Esoterra: Depths, `PENTLANDITE_DEEP`, y -778 to -752), drawn into its seven host rocks as bronze
+  blebs rimmed by duller pyrrhotite. Fired Hot it is a green-black **Nickel Calcine** (with 100 mB of sulfur dioxide
+  for a pipe on the Furnace); hydrogen run over that in a Steel Furnace at Hot leaves **Crude Nickel** and water.
+  **Carbon Monoxide** is carbon dioxide run over coke in a Steel Furnace at Searing (100 mB in, 200 out, a coke lasting
+  a bucket). The Mond process: crude nickel in a vat with 400 mB of carbon monoxide gives 100 mB of **Nickel
+  Carbonyl**, leaving the iron and copper behind and, one time in four, a **Cobalt Residue**. Piped into a Steel
+  Furnace at Warm over a **Nickel Pellet** in its chamber (an iron nugget seeds the first), the carbonyl lays its nickel
+  down as another pellet and gives its 400 mB of carbon monoxide back to go round again. Pellets melt Blazing, an
+  ingot's worth each, and molten nickel casts as any metal does into **Nickel Ingots**, nuggets, sheets and a **Block of
+  Nickel**; spilled, it sets as **Rough Nickel**.
+- **Escaping gases**: nickel carbonyl (`fluids/NickelCarbonylCloud`) is a faint, sinking haze that only tires whatever
+  breathes it, but twenty seconds after its last breath a Wither sets in, fifteen seconds of it for every second it
+  breathed, up to three minutes (card 54's pick, as the real gas strikes hours later). Carbon monoxide
+  (`CarbonMonoxideCloud`) shows nothing at all and slows, weakens and poisons. Fluorine (`FluorineCloud`) is pale
+  yellow: it burns whatever breathes it and sets it alight, and sets fire to anything that burns under it, at most
+  three blocks a second. Roasting molybdenite's fumes go up a Furnace's chimney as sulfur dioxide does.
+- **Fluorine** (card 55): molten potassium stirred into hydrofluoric acid leaves **Potassium Fluoride** (and 50 mB of
+  hydrogen); in a vat with 500 mB more acid it is the **Potassium Bifluoride** melt. An Electrolyser on a vat of
+  nickel tanks splits the acid in the melt, as Moissan first freed fluorine in 1886: each 100 mB of acid gives 50 mB of
+  **Fluorine** at one electrode and 50 of hydrogen at the other, both kept in the vat, and wears 5 mB of the melt away
+  (`MELT_WEAR`). The melt stays in the vat for the next batch, as a real cell's does while acid is fed in, so topping
+  it up with acid keeps it going. Fluorine eats every pipe, pump and tank but
+  nickel's (`FluidHeat.attacks`, tag `esoterra_core:eats_metal`): copper, brass, iron and steel burst, aluminium melts
+  and PVC sags, as they do with anything too hot for them. **Nickel pipes, windowed pipes, mechanical pumps and fluid
+  tanks** (`FluidPartMaterial.NICKEL`, `PipeMetal.NICKEL`) hold it, and anything else up to Searing; they never
+  weather. A nickel pump's works are iron, so it turns up to 256 RPM and is made with an iron cog; there is no
+  electric nickel pump, nickel tanks make no boiler, and a nickel vat takes no mixer (the melt is stirred up in another
+  vat and piped across). A Pressurizer seals 100 mB of fluorine into a **Nickel Cylinder** (a nickel nugget over two
+  nickel sheets): the **Fluorine Cylinder**.
+- **Chromium**: **Chromite** lies in thin black seams one over another in the same deep rock (`Formation.CHROMITE`, y
+  -60 to -24; in the Basalt Galleries' bottom two thirds with Esoterra: Depths, `CHROMITE_DEEP`), drawn as small black
+  grains with a brown glint. Roasted with soda ash in a heated basin it is yellow **Sodium Chromate**; heated with
+  sulfur, green **Chromium Oxide**; two oxides and an aluminium powder make **Chromium Thermite**, which the Thermite
+  Crucible burns into a **Chromium Button** and alumina.
+- **Manganese and cobalt** (card 58): **Manganese Nodules** lie loose on the floors of the deep oceans alone
+  (`hardmetals/ManganeseNoduleFeature`, the `#minecraft:is_deep_ocean` biomes), only under twelve blocks of still water
+  or more, in patches round a first one, six tries a chunk. One to three lie on a block (`ManganeseNoduleBlock`), each its
+  own item, picked up by hand at once and set back down, a nodule on a block of them adding one, as loose flint does.
+  A nodule in a quarter bucket of sulfuric acid, heated, gives 250 mB of **Manganese Liquor** and, one time in four, a
+  cobalt residue. Soda ash brings down pink **Manganese Carbonate**, fired Hot to **Manganese Oxide** (giving off
+  carbon dioxide), burnt as **Manganese Thermite** to a **Manganese Button**. The cobalt residue goes the same way
+  through rose **Cobalt Liquor** and **Cobalt Carbonate** to **Cobalt Oxide**, which hydrogen in a Steel Furnace at Hot
+  takes down to **Cobalt Powder**.
+- **Molybdenum and rhenium**: **Molybdenite**, soft grey flakes, comes out of crushed copper ore (chalcopyrite), as
+  porphyry copper gives most of the world's molybdenum: 15% when crushed, and now and then when an ore block is mined.
+  Fired Hot it leaves pale **Molybdenum Oxide** and gives off 100 mB of **Molybdenite Fumes**, sulfur dioxide carrying
+  the rhenium; a vat scrubs a bucket of fumes with 250 mB of water into 250 of **Rhenium Liquor** (and the sulfur
+  dioxide), and ammonium chloride brings down **Ammonium Perrhenate**. Hydrogen in a Steel Furnace reduces the oxide to
+  **Molybdenum Powder** at Blazing and the perrhenate to **Rhenium Powder** at Searing.
+- **Tungsten** (card 59): **Wolframite**, black blades, comes out of tin ore as native bismuth does: 15% when crushed,
+  and now and then when an ore block is mined. Fused with soda ash in a heated basin it is **Sodium Tungstate**;
+  hydrochloric acid brings down lemon-yellow **Tungsten Oxide** (and salt water), and hydrogen at Blazing leaves
+  **Tungsten Powder**.
+- **The Sintering Clamp** (card 56; `hardmetals/SinteringClampBlock`, `SinteringClampBlockEntity`, recipe type
+  `esoterra_core:sintering`): tungsten melts at 3,422 °C, past any furnace, so four powders are pressed by a Mechanical
+  Press in a basin into a **Pressed Tungsten Bar** (or molybdenum's) and the bar is heated from within by a heavy
+  current until its grains weld, as Coolidge did in 1910. Two water-cooled copper jaws on a steel bed (four copper
+  ingots, a copper wire and three steel sheets) grip a pressed bar put in by hand or by funnel, chute or hopper; with a
+  bar in, it is a Power Grid device with a basin heater's resistance between its two terminals. While at least 2 kW
+  runs through a tungsten bar (1 kW for molybdenum, which melts a thousand degrees lower) the bar takes the power as
+  heat and sinters once it has taken 120 kJ (60 kJ): a minute at 2 kW. Short of that, it only glows (from 500 W). An
+  empty hand takes out whatever is clamped; funnels and hoppers take out only finished bars, and a bar taken out half
+  done starts again. Its jaws shed up to 16 kW before they overheat as Power Grid's parts do. The Coil Winder draws four
+  filaments from a tungsten bar. JEI has a Sintering tab (`compat/jei/SinteringCategory`) with each bar's energy and
+  least power.
+- **Forms** (card 57): chromium and manganese as thermite buttons; nickel as pellets, ingots, nuggets, sheets and
+  blocks; cobalt and rhenium as powders; molybdenum and tungsten as powders and pressed and sintered bars (tungsten's
+  filament too); fluorine sealed in a nickel cylinder. Nichrome, four parts nickel to one of chromium, is 360 mB of
+  molten nickel and a chromium button alloyed Blazing into 450 mB of molten nichrome, cast as ingots.
+- **Ponder** (`ponder/HeaterScenes`, `SinteringScenes`; structures `element_heater/intro`, `sintering_clamp/intro`):
+  Power Grid's basin heater, a Nichrome Heater and a Tungsten Heater side by side under basins, reading left to right
+  from iron to tungsten and glowing as far as each goes, argon pumped into the tungsten one by a nickel pump from a
+  tank at its far side, the tank run dry and the heater burning out, and a filament mending it; and a clamp on a plate
+  three blocks across, drawn close in (1.5), taking a pressed bar, glowing quietly short of power, sparking as it
+  sinters with enough (as the block itself shows the two), and giving the bar up. The kiln heat scene's electric line
+  and the Crystal Puller's Blazing line say what heats how far.
+- **Quests** (card 60): a chapter of its own, **The Hard Metals**, before Titanium: Molybdenum, Rhenium, Sintering,
+  Tungsten, the Mond Process, Nickel, the Tungsten Heater, Chromium, Nichrome, Fluorine, Manganese and Cobalt, each
+  with its true dependencies; Electric Heat's text now says iron wire stops at Hot. Eight squares in the Periodic
+  Table (17 chapters, 285 quests, 58 squares). Every fact in them and the tooltips was checked: nickel named for
+  kupfernickel, the devil's copper; Mond tracing his wasting nickel valves to the carbonyl in 1890, and his process
+  still run at Clydach; nichrome patented in 1906; chromium named for its salts' colours; manganese in nearly every
+  tonne of steel for the sulfur it ties up; cobalt named for the kobolds blamed for arsenic-laden ore; molybdenite
+  long taken for graphite; tungsten wolfram's "wolf's froth" eating tin, its filament drawn in 1910; rhenium the last
+  stable element found, in 1925, named for the Rhine; fluorine sought for seventy years, poisoning many of its hunters,
+  until Moissan in 1886.
+- **Fixed on the way**: the Crystal Puller's Ponder text named Power Grid's basin heater at 1,200 °C as a way to melt
+  silicon, which it no longer reaches: it names the Tungsten Heater. A burnt-out tungsten heater still showed a basin its
+  heat while it cooled: it shows none. The companion test of Power Grid's heater under a kiln expected Blazing from it:
+  it now expects Hot. The review found the fluorine cell taking the melt in and giving it back into the vat's product
+  tanks, so a vat stopped once its first melt was used and its outlet drew the melt off with the gases: the melt now
+  stays and only wears. A burnt-out tungsten heater, broken, came away burnt out but looked new: it says so. The Ponder
+  audit found the clamp's scene running its lamp post off the top of the screen and telling of the glow after the
+  sintering had begun, and the heater scene reading right to left with its argon tank hidden behind the basins.
+
+**Checked** on 2026-12-11: `./gradlew build`: `esoterra-core-1.20.1-0.127.0.jar`, 12,917,234 bytes, SHA-256
+`c2d97096…b59fae71`, its `mods.toml` 0.127.0, holding the hard metals classes, the two Ponder structures, the stage's recipes, the
+burnt heater's model and the quest book. GameTests 871 plain, 879 of 879 with `-Pcompanions` and 871 of 871 with
+`-Pquests`, all passing after the review's fixes. Twelve new tests, `HardMetalsTests`: the routes are in place (chromite
+to its button; nodules to manganese and cobalt; pentlandite to crude nickel, carbon monoxide and the Mond process;
+molybdenite, its fumes and rhenium; wolframite; the bars, filaments, nichrome, heaters, clamp, fluorine cell and
+cylinder); held at about 1,400 °C, Power Grid's basin heater gives a Furnace on it no more than Hot and a basin heated,
+a Nichrome Heater at 1,300 °C Searing and heated, and a Tungsten Heater in argon Blazing and superheated; a hot, dry
+Tungsten Heater smokes for two seconds and burns out, giving no heat and showing a basin none, breaks into an item that
+is burnt out and says so, and a filament mends it, while one in argon breathes a mB a second and holds out, a cold one
+none, and argon goes in only at its sides and underneath; on a real circuit, a creative source putting two and a half
+times a basin heater's power through one runs it past 1,200 °C and superheats a basin in argon, and a dry one burns out,
+passes no current and cools; a clamp sinters a molybdenum bar fed as a funnel feeds it at 4 kW in 15 seconds, holding
+it till then, and a funnel takes it out, and a tungsten bar at 1.5 kW only glows; by hand a bar clamps, an empty hand
+takes it out and a bar taken out half done starts over; fluorine eats Create's copper parts, spout and drain and PVC
+too, and etches glass, a copper tank of it giving way where a nickel one stands; an Electrolyser on a vat of nickel
+tanks wired across a source frees fluorine and hydrogen, 50 mB each a batch, the melt wearing 5 mB and the acid 100 a
+batch, the tank standing and no cloud let out; carbon dioxide over coke in a Searing Steel Furnace gives twice as much
+carbon monoxide, the coke staying; carbonyl over an iron nugget at Warm lays a pellet down and gives its carbon monoxide
+back; let loose, fluorine burns what breathes it and sets fire to what burns under it, carbon monoxide slows, weakens and
+poisons, and carbonyl only tires until a Wither twenty seconds after the last breath; and nodules lie only under twelve
+blocks of still water or more, not under kelp or running water, and stack to three by hand. `CompanionTests`' Power Grid
+heater under a kiln now expects Hot. The generators write the same bytes run again (`gen_assets.py`; `gen_quests.py`,
+17 chapters and 285 quests). On a dev server (seed 20261211): 174 manganese nodule blocks in 25 chunks round a deep
+ocean, and chromite and pentlandite counted in four squares of 15 to 17 chunks a side at y -64 to -1, chromite 0,
+2,036, 1,798 and 0 blocks and pentlandite 770, 0, 0 and 3,213, so each lies in some places and not others. In a dev
+client on it the Ponder audit played both new scenes through with no problems, the last time on the final code, with
+the kiln heat and Crystal Puller scenes whose text changed; the clamp's first film had its lamp post running off the top
+of the screen and told of the glow after the sparks, the heaters' read right to left with the argon tank behind the
+basins, and the heaters' second film still had a lamp post off the top. Every new block, item and fluid, the heaters in
+each state beside Power Grid's own and the clamp with each bar drawn by `tools/look_preview.py`. A review of the code
+then found the fluorine cell giving its melt back into the vat's product tanks and a burnt-out heater's item looking
+new, put right with two tests (the cell in a vat, and the burnt heater's drop), and the carbon monoxide test was added;
+`HardMetalsTests` (12 of 12) passed again before the whole runs. Pictures in `builds/screenshots/0.127.0`.
+
+**Known gaps** (not to fix unless asked): cards 52 to 60 are unanswered, so the heat ladder, the Mond process, the
+carbonyl's harm, what fluorine eats, the clamp, the forms, the nodules, wolframite's source and the chapter are Claude's
+picks and can change. Card 53 laid the carbonyl down in a heated basin; it is a Steel Furnace at Warm, as a basin lets
+gases out. Real nickel carbonyl strikes hours after, not twenty seconds. A bucket holds fluorine as it holds any gas,
+and anything with no heat rating, a basin among them, holds it unharmed, as it holds any heat. The heaters and the clamp
+on a circuit wired by hand in a world, and the routes played in a world, were not tried (GameTests drive them on
+creative sources). Esoterra: Depths loaded with it and the jar on a real Forge server were not tried. Stage 1's bismuth
+sprinkler plugs, in card 6's table, were never built and are still to come.

@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:crude_nickel"
+    },
+    {
+      "fluid": "esoterra_core:carbon_monoxide",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:nickel_carbonyl",
+      "amount": 100
+    },
+    {
+      "item": "esoterra_core:cobalt_residue",
+      "chance": 0.25
+    }
+  ]
+}

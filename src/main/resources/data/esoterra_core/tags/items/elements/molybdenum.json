@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:molybdenum_powder",
+    "esoterra_core:pressed_molybdenum_bar",
+    "esoterra_core:molybdenum_bar"
+  ]
+}

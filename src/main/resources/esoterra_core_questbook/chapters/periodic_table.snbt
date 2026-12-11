@@ -39,25 +39,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Fluorine"
-				"§79 · Halogen"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/fluorine.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 17.28d
-			y: 1.08d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Scandium"
 				"§721 · Transition metal"
 				"§8Out of reach, for now"
@@ -67,82 +48,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 2.16d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Chromium"
-				"§724 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/chromium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 5.4d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Manganese"
-				"§725 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/manganese.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 6.48d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Cobalt"
-				"§727 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/cobalt.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 8.64d
-			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Nickel"
-				"§728 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/nickel.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 9.72d
 			y: 3.24d
 		}
 		{
@@ -219,25 +124,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 4.32d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Molybdenum"
-				"§742 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/molybdenum.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 5.4d
 			y: 4.32d
 		}
 		{
@@ -599,44 +485,6 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: 4.32d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Tungsten"
-				"§774 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/tungsten.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 5.4d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Rhenium"
-				"§775 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/rhenium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 6.48d
 			y: 5.4d
 		}
 		{
@@ -1305,7 +1153,7 @@
 			y: 6.48d
 		}
 	]
-	order_index: 15
+	order_index: 16
 	quest_links: [ ]
 	quests: [
 		{
@@ -1564,6 +1412,38 @@
 			]
 			title: "Oxygen"
 			x: 16.2d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A current splits it out of potassium bifluoride, as it was first isolated in 1886, after seventy years of tries that poisoned many of the chemists making them. It's named for fluorite, from the Latin for flow: smelters added the stone to help ores melt."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/fluorine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "58C39524663BA2E3"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "9 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/fluorine"
+					criterion: ""
+					icon: "esoterra_core:fluorine_cylinder"
+					id: "7F068288078509AB"
+					title: "Hold any pure fluorine"
+					type: "advancement"
+				}
+			]
+			title: "Fluorine"
+			x: 17.28d
 			y: 1.08d
 		}
 		{
@@ -1985,6 +1865,70 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Thermite frees it from chrome green oxide. It's named from the Greek for colour, after its bright salts, and a trace of it is what makes a ruby red and an emerald green."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/chromium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "41D2E5BD30809FB5"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "24 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/chromium"
+					criterion: ""
+					icon: "esoterra_core:chromium_button"
+					id: "7DB913E28F984633"
+					title: "Hold any pure chromium"
+					type: "advancement"
+				}
+			]
+			title: "Chromium"
+			x: 5.4d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Leached out of nodules off the deep sea floor, and nearly all of it goes into steel. Its name and magnesium's both come from magnesia, an old name for a black stone and a white one."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/manganese.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6ACA615FACF1CB38"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "25 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/manganese"
+					criterion: ""
+					icon: "esoterra_core:manganese_button"
+					id: "1B88744F38F07BC0"
+					title: "Hold any pure manganese"
+					type: "advancement"
+				}
+			]
+			title: "Manganese"
+			x: 6.48d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"The first iron people worked fell from the sky: before anyone could smelt it, beads and blades were hammered out of meteorites."
 			]
 			icon: {
@@ -2012,6 +1956,70 @@
 			]
 			title: "Iron"
 			x: 7.56d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Hydrogen frees it from the residue nodules and crude nickel leave. Its blue coloured glass for thousands of years before a chemist showed, in the 1730s, that the blue came from a metal, named for the kobold, a goblin of the mines."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/cobalt.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "176FFC91EE03DEF5"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "27 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/cobalt"
+					criterion: ""
+					icon: "esoterra_core:cobalt_powder"
+					id: "5A33F11D9FA43958"
+					title: "Hold any pure cobalt"
+					type: "advancement"
+				}
+			]
+			title: "Cobalt"
+			x: 8.64d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Carbon monoxide carries it out of crude nickel as a gas and lays it down pure, by the process Mond found in 1890, still used at his refinery in Wales. Its name is the miners' kupfernickel, Old Nick's copper: an ore that looked like copper and gave none."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/nickel.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "72B7020D55FC2759"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "28 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/nickel"
+					criterion: ""
+					icon: "esoterra_core:nickel_ingot"
+					id: "07B1346CEB30709F"
+					title: "Hold any pure nickel"
+					type: "advancement"
+				}
+			]
+			title: "Nickel"
+			x: 9.72d
 			y: 3.24d
 		}
 		{
@@ -2300,6 +2308,38 @@
 			]
 			title: "Strontium"
 			x: 1.08d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Molybdenite in copper ore roasts to its oxide, hydrogen takes that to powder, and a current sinters the powder into bars. Its name is the Greek for lead: molybdenite, graphite and lead ore were taken for each other until 1778."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/molybdenum.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "538DE30A34FD3663"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "42 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/molybdenum"
+					criterion: ""
+					icon: "esoterra_core:molybdenum_bar"
+					id: "5EDEDD6A14FE4A83"
+					title: "Hold any pure molybdenum"
+					type: "advancement"
+				}
+			]
+			title: "Molybdenum"
+			x: 5.4d
 			y: 4.32d
 		}
 		{
@@ -2684,6 +2724,70 @@
 			]
 			title: "Barium"
 			x: 1.08d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"At 3,422 °C it melts hotter than any other metal, so a current sinters its powder into bars instead. Tungsten is Swedish for heavy stone, and its symbol, W, is for wolfram, from wolf's froth: tin smelters said the ore ate their tin like a wolf."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/tungsten.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6F540DF705537852"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "74 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/tungsten"
+					criterion: ""
+					icon: "esoterra_core:tungsten_bar"
+					id: "3A7CF32615B5ADE7"
+					title: "Hold any pure tungsten"
+					type: "advancement"
+				}
+			]
+			title: "Tungsten"
+			x: 5.4d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Molybdenite's roasting fumes carry it off, still where most rhenium comes from. Found in 1925 and named for the Rhine, it was the last stable element discovered, and it's among the rarest in the Earth's crust."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/rhenium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "41B22E11321297B2"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "75 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/rhenium"
+					criterion: ""
+					icon: "esoterra_core:rhenium_powder"
+					id: "5443A25EB368C04D"
+					title: "Hold any pure rhenium"
+					type: "advancement"
+				}
+			]
+			title: "Rhenium"
+			x: 6.48d
 			y: 5.4d
 		}
 		{

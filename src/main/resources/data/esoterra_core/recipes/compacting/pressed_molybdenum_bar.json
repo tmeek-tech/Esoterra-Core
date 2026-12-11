@@ -1,0 +1,22 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:molybdenum_powder"
+    },
+    {
+      "item": "esoterra_core:molybdenum_powder"
+    },
+    {
+      "item": "esoterra_core:molybdenum_powder"
+    },
+    {
+      "item": "esoterra_core:molybdenum_powder"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:pressed_molybdenum_bar"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "formula": "MoO3",
+  "items": [
+    "esoterra_core:molybdenum_oxide"
+  ],
+  "atoms": [
+    {
+      "l": "Mo",
+      "x": 0,
+      "y": 0,
+      "q": "6+"
+    },
+    {
+      "l": "O",
+      "x": 2.4,
+      "y": 0,
+      "q": "2-",
+      "n": "3"
+    }
+  ]
+}

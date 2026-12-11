@@ -1,0 +1,22 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:tungsten_powder"
+    },
+    {
+      "item": "esoterra_core:tungsten_powder"
+    },
+    {
+      "item": "esoterra_core:tungsten_powder"
+    },
+    {
+      "item": "esoterra_core:tungsten_powder"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:pressed_tungsten_bar"
+    }
+  ]
+}

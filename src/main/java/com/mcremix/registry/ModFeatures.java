@@ -2,6 +2,7 @@ package com.mcremix.registry;
 
 import com.mcremix.McRemix;
 import com.mcremix.flint.LooseFlintFeature;
+import com.mcremix.hardmetals.ManganeseNoduleFeature;
 import com.mcremix.oil.OilPocketFeature;
 import com.mcremix.ores.NetherQuartzVeinsFeature;
 import com.mcremix.ores.OreBodiesFeature;
@@ -32,6 +33,9 @@ public class ModFeatures {
 
 	public static final RegistryObject<Feature<NoneFeatureConfiguration>> LOOSE_FLINT = FEATURES.register("loose_flint",
 		LooseFlintFeature::new);
+	/** Manganese nodules on the deep ocean floors (0.127.0). */
+	public static final RegistryObject<Feature<NoneFeatureConfiguration>> MANGANESE_NODULES = FEATURES.register(
+		"manganese_nodules", ManganeseNoduleFeature::new);
 
 	public static void register(IEventBus modBus) {
 		FEATURES.register(modBus);

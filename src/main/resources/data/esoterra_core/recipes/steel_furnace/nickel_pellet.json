@@ -1,0 +1,29 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "warm",
+  "processingTime": 100,
+  "catalyst_lasts": 64000,
+  "ingredients": [
+    [
+      {
+        "item": "esoterra_core:nickel_pellet"
+      },
+      {
+        "tag": "forge:nuggets/iron"
+      }
+    ],
+    {
+      "fluid": "esoterra_core:nickel_carbonyl",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:nickel_pellet"
+    },
+    {
+      "fluid": "esoterra_core:carbon_monoxide",
+      "amount": 400
+    }
+  ]
+}

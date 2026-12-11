@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "skin": "esoterra_core:block/manganese_nodule",
+    "particle": "esoterra_core:block/manganese_nodule"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        4,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skin",
+          "uv": [
+            5,
+            12,
+            11,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#skin",
+          "uv": [
+            5,
+            12,
+            11,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#skin",
+          "uv": [
+            5,
+            12,
+            11,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#skin",
+          "uv": [
+            5,
+            12,
+            11,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#skin",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#skin",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        10,
+        5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skin",
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#skin",
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#skin",
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#skin",
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#skin",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        }
+      }
+    }
+  ]
+}

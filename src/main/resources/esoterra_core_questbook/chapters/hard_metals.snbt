@@ -1,0 +1,328 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "hard_metals"
+	group: ""
+	icon: "esoterra_core:tungsten_heater"
+	id: "107A8A9288F13E58"
+	images: [ ]
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"72D10DA6E05DEDBB"
+				"5AF40633E36AE46C"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"Mining or crushing chalcopyrite now and then turns up molybdenite, soft grey flakes. Fire it &6Hot&r and the oxide stays behind, while fumes carrying its rhenium go into the Furnace's tank: pipe them off and keep them."
+				""
+				"Lay the oxide in a &bBlazing&r Steel Furnace's chamber and run hydrogen through for molybdenum powder. It melts at 2,623 °C, past any fire here, so the powder never gets cast."
+			]
+			id: "0C2DEC22B11C4275"
+			rewards: [ ]
+			subtitle: "Hiding in copper ore"
+			tasks: [
+				{
+					id: "358380CC5B19E5B3"
+					item: "esoterra_core:molybdenum_powder"
+					type: "item"
+				}
+			]
+			title: "Molybdenum"
+			x: 0.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"0C2DEC22B11C4275"
+				"764E14D4DF0D32B5"
+				"5242ADDF56F91A4D"
+				"235B86F05A44489C"
+			]
+			description: [
+				"Scrub the molybdenite fumes with water in a vat and their rhenium stays in the water as rhenium liquor. Ammonium chloride, ammonia meeting hydrogen chloride in a vat, brings it down as a white salt, and hydrogen in a &cSearing&r Steel Furnace leaves the metal."
+			]
+			id: "049CA42CA3F48623"
+			rewards: [ ]
+			subtitle: "Caught in the fumes"
+			tasks: [
+				{
+					id: "5C2988F15B299970"
+					item: "esoterra_core:rhenium_powder"
+					type: "item"
+				}
+			]
+			title: "Rhenium"
+			x: 0.0d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"0C2DEC22B11C4275"
+				"319C7C5E0FF2477D"
+			]
+			description: [
+				"Compact molybdenum powder into a bar, clamp it in a Sintering Clamp and wire the clamp's two terminals across a supply. The current heats the bar from inside until its grains weld into one."
+				""
+				"It takes 1 kW or more. Short of that, the bar only glows, losing its heat as fast as it gets it."
+				""
+				"&7Ponder: the Sintering Clamp.&r"
+			]
+			id: "41B74F95F1D9CB60"
+			rewards: [ ]
+			subtitle: "Welded by a current"
+			tasks: [
+				{
+					id: "3F3971B2B0A9495F"
+					item: "esoterra_core:molybdenum_bar"
+					type: "item"
+				}
+			]
+			title: "The Sintering Clamp"
+			x: 1.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"41B74F95F1D9CB60"
+				"417852A32B92B847"
+				"2F5032893F65C980"
+				"235B86F05A44489C"
+			]
+			description: [
+				"Mining or crushing cassiterite now and then turns up black wolframite. Fuse it with soda ash in a heated basin, stir that with hydrochloric acid for yellow tungsten oxide, and hydrogen in a &bBlazing&r Steel Furnace leaves the powder."
+				""
+				"Tungsten melts at 3,422 °C, hotter than any other metal, so its bars come out of the Sintering Clamp too, at 2 kW. Lamp filaments began just so, around 1910: powder pressed into bars, sintered by a current through them, then drawn into wire."
+			]
+			id: "0010A99EFA194E6D"
+			rewards: [ ]
+			subtitle: "Too hot to melt"
+			tasks: [
+				{
+					id: "452258A796BF29E3"
+					item: "esoterra_core:tungsten_bar"
+					type: "item"
+				}
+			]
+			title: "Tungsten"
+			x: 3.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"66503F11B0F24374"
+				"281D3C0BF60C95A1"
+				"764E14D4DF0D32B5"
+				"2F5032893F65C980"
+				"35D075A91FFA3F0D"
+			]
+			description: [
+				"Pentlandite lies in bronze pods at the very bottom of the Basalt Galleries, or of the deepslate in a world without them. Fire it &6Hot&r, with a pipe on the Furnace for the sulfur dioxide, and hydrogen in a &6Hot&r Steel Furnace turns the calcine into crude nickel, still full of iron and copper."
+				""
+				"Carbon dioxide, off burning lime, comes out of a &cSearing&r Steel Furnace with coke in it as carbon monoxide. In a vat, that carries the crude nickel's nickel off as a gas, nickel carbonyl. Pipe the carbonyl over an iron nugget in a &eWarm&r Steel Furnace and it lays its nickel down in layers, a pellet at a time, giving the carbon monoxide back to go round again."
+				""
+				"Mond found the carbonyl in 1890, tracing why nickel valves at his works kept wasting away, and his refinery in Wales still makes nickel this way. Keep it in its pipes: breathed in, it barely bothers you until later."
+			]
+			id: "0BBDB949343F5429"
+			rewards: [ ]
+			subtitle: "Nickel that leaves as a gas"
+			tasks: [
+				{
+					id: "0159A7310D4231E3"
+					item: "esoterra_core:nickel_pellet"
+					type: "item"
+				}
+			]
+			title: "The Mond Process"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0BBDB949343F5429"
+				"5AF40633E36AE46C"
+				"6E7BF491CDFA83F6"
+			]
+			description: [
+				"Nickel pellets melt &bBlazing&r, an ingot's worth each, and the metal casts like any other."
+				""
+				"Its pipes, pump and tank hold fluids to &cSearing&r, and they're the only ones fluorine can't eat: a skin of nickel fluoride seals them."
+			]
+			id: "4729FBD287EEDB34"
+			rewards: [ ]
+			subtitle: "Cast Blazing"
+			tasks: [
+				{
+					id: "3796B2CA10AA722E"
+					item: "esoterra_core:nickel_ingot"
+					type: "item"
+				}
+			]
+			title: "Nickel"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0010A99EFA194E6D"
+				"4729FBD287EEDB34"
+				"4A92C81CCC100231"
+				"6AEF9F7DC91405D5"
+			]
+			description: [
+				"The Coil Winder draws a tungsten bar into filaments. Strung on molybdenum over a heater's casing, with nickel under them, they make a Tungsten Heater, which heats a basin &bBlazing&r, from 1,200 °C."
+				""
+				"Hot tungsten burns in air, so pipe argon into the heater's side, about a bucket for every 17 minutes it's hot. Run dry while hot, it smokes and burns out, and a filament mends it. A lamp's filament glows in argon for the same reason."
+				""
+				"&7Ponder: the nichrome and tungsten heaters.&r"
+			]
+			id: "31DE82C4EFFC4D83"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "White hot, in argon"
+			tasks: [
+				{
+					id: "7EA5C0F180108556"
+					item: "esoterra_core:tungsten_heater"
+					type: "item"
+				}
+			]
+			title: "The Tungsten Heater"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4573077A5B22F693"
+				"2F5032893F65C980"
+				"33985E4CA0475CF3"
+			]
+			description: [
+				"Chromite lies in thin black seams low in the Basalt Galleries, or deep in the deepslate in a world without them. Roast it with soda ash in a heated basin for yellow sodium chromate, and heat that with sulfur for chrome green, chromium oxide."
+				""
+				"Two of the oxide and aluminium powder make a thermite charge, and the crucible leaves a chromium button, as much of the world's pure chromium is still made."
+			]
+			id: "0C5063CF62ED1354"
+			rewards: [ ]
+			subtitle: "Chrome green, then thermite"
+			tasks: [
+				{
+					id: "5CCC9BE3F38D62E0"
+					item: "esoterra_core:chromium_button"
+					type: "item"
+				}
+			]
+			title: "Chromium"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"4729FBD287EEDB34"
+				"0C5063CF62ED1354"
+				"6AEF9F7DC91405D5"
+				"63A7D35F56891579"
+			]
+			description: [
+				"Melt four parts nickel with a chromium button at &bBlazing&r for nichrome. The Coil Winder draws it into wire and winds the wire on a fire brick into a coil, and coils make a Nichrome Heater."
+				""
+				"Where iron wire scales away in air, nichrome grows a thin skin of oxide that keeps the air off, so its heater reaches &cSearing&r. Patented in 1906, it's what made the electric toaster possible."
+				""
+				"&7Ponder: the nichrome and tungsten heaters.&r"
+			]
+			id: "51334E4675678869"
+			rewards: [ ]
+			subtitle: "Wire that glows and lasts"
+			tasks: [
+				{
+					id: "1C729DCE85851796"
+					item: "esoterra_core:nichrome_heater"
+					type: "item"
+				}
+			]
+			title: "Nichrome"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"4729FBD287EEDB34"
+				"1575D98197519990"
+				"1B81ED06F8F94D10"
+				"19C6B7DF3104EC98"
+				"3DF657EDB3006F1C"
+			]
+			description: [
+				"Molten potassium in hydrofluoric acid gives potassium fluoride, and stirred into more acid in a vat, a bifluoride melt. An Electrolyser on a vat of nickel tanks splits the acid in it into fluorine and hydrogen: keep it topped up with acid and the melt goes on. A Pressurizer seals the fluorine in a nickel cylinder to keep."
+				""
+				"Fluorine eats glass and every pipe, pump and tank but nickel's. Let loose, it burns whoever breathes it and sets fires."
+			]
+			id: "22EB05065EB4F1B6"
+			rewards: [ ]
+			subtitle: "Split in nickel"
+			tasks: [
+				{
+					id: "5AF60E2190711BC2"
+					item: "esoterra_core:fluorine_cylinder"
+					type: "item"
+				}
+			]
+			title: "Fluorine"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"4573077A5B22F693"
+				"1507D5C8C34759E1"
+				"2F5032893F65C980"
+			]
+			description: [
+				"Manganese nodules lie loose on the floors of deep oceans. Leach them in sulfuric acid in a heated basin, and soda ash brings the manganese down out of the liquor. Fired &6Hot&r, that leaves the oxide, and thermite does the rest."
+			]
+			id: "1F33DE5D4A2C658E"
+			rewards: [ ]
+			subtitle: "Off the deep sea floor"
+			tasks: [
+				{
+					id: "6107CB96AE30C122"
+					item: "esoterra_core:manganese_button"
+					type: "item"
+				}
+			]
+			title: "Manganese"
+			x: 0.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"1F33DE5D4A2C658E"
+				"66503F11B0F24374"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"One nodule in four leaves a cobalt residue behind, and so does one crude nickel in four in the Mond process's vat. Leach it in sulfuric acid as the nodules were and bring it down with soda ash, fire that &6Hot&r, and hydrogen in a &6Hot&r Steel Furnace leaves cobalt powder."
+			]
+			id: "2E286238D7178CF4"
+			rewards: [ ]
+			subtitle: "What the leaching leaves"
+			tasks: [
+				{
+					id: "6A2E6CF13A4718A8"
+					item: "esoterra_core:cobalt_powder"
+					type: "item"
+				}
+			]
+			title: "Cobalt"
+			x: 1.75d
+			y: 3.5d
+		}
+	]
+	subtitle: [
+		"Metals that harden steel and stand the heat"
+	]
+	title: "The Hard Metals"
+}

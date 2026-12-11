@@ -8,6 +8,9 @@ import com.mcremix.fluids.ArsenicFumeCloud;
 import com.mcremix.fluids.BlastFurnaceGasCloud;
 import com.mcremix.fluids.ButadieneCloud;
 import com.mcremix.fluids.CarbonDioxideCloud;
+import com.mcremix.fluids.CarbonMonoxideCloud;
+import com.mcremix.fluids.FluorineCloud;
+import com.mcremix.fluids.NickelCarbonylCloud;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.ChlorineCloud;
 import com.mcremix.fluids.EthyleneCloud;
@@ -104,6 +107,14 @@ public class Gases {
 				RutheniumTetroxideCloud.release(level, at, gas.getAmount());
 			else if (chemical == Chemical.METHANE)
 				FuelGasCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.CARBON_MONOXIDE)
+				CarbonMonoxideCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.NICKEL_CARBONYL)
+				NickelCarbonylCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.FLUORINE)
+				FluorineCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.MOLYBDENITE_FUMES)
+				SulfurDioxideCloud.release(level, at, gas.getAmount());
 			else if (chemical == Chemical.TITANIUM_TETRACHLORIDE)
 				fume(level, at, gas.getAmount());
 			else if (chemical == Chemical.POTASSIUM_VAPOUR)

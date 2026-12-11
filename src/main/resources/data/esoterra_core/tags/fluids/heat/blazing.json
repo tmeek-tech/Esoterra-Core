@@ -6,6 +6,10 @@
     "esoterra_core:molten_steel",
     "esoterra_core:flowing_molten_steel",
     "esoterra_core:molten_netherite",
-    "esoterra_core:flowing_molten_netherite"
+    "esoterra_core:flowing_molten_netherite",
+    "esoterra_core:molten_nickel",
+    "esoterra_core:flowing_molten_nickel",
+    "esoterra_core:molten_nichrome",
+    "esoterra_core:flowing_molten_nichrome"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "type": "esoterra_core:thermite",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:chromium_thermite"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:chromium_button"
+    },
+    {
+      "item": "esoterra_core:alumina"
+    }
+  ]
+}

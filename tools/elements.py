@@ -114,6 +114,9 @@ WHAT = {
     'nitrogen': (mr('nitrogen_ampoule'),
                  mr('nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'liquid_nitrogen')),
     'oxygen': (mr('oxygen_ampoule'), mr('oxygen', 'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen')),
+    # (0.127.0) the hard metals, the goal's sixth stage (gen_hard_metals): fluorine sealed in a nickel cylinder, as the
+    # gases are sealed in glass ampoules, since it eats glass
+    'fluorine': (mr('fluorine_cylinder'), mr('fluorine')),
     'neon': (mr('neon_ampoule'), mr('neon')),
     'sodium': ([], mr('molten_sodium')),
     # (0.124.0) magnesium drawn thin into ribbon, and aluminium ground into powder, are still the metal
@@ -137,7 +140,15 @@ WHAT = {
                     'gold_tinted_titanium_block', 'purple_tinted_titanium_block', 'blue_tinted_titanium_block'), []),
     # (0.124.0) the refinery leftovers, the goal's fourth stage (gen_refinery): vanadium as the button thermite leaves
     'vanadium': (mr('vanadium_button'), []),
+    # (0.127.0) chromium and manganese as the buttons thermite leaves, as vanadium's
+    'chromium': (mr('chromium_button'), []),
+    'manganese': (mr('manganese_button'), []),
     'iron': (mc('iron_ingot', 'iron_nugget', 'iron_block') + cr('iron_sheet') + pg('iron_wire'), mr('molten_iron')),
+    # (0.127.0) cobalt as the powder hydrogen leaves of its oxide; nickel as the pellets its carbonyl lays down, and
+    # all that is cast from them (nichrome is an alloy, and doesn't count)
+    'cobalt': (mr('cobalt_powder'), []),
+    'nickel': (mr('nickel_pellet', 'nickel_nugget', 'nickel_ingot', 'nickel_sheet', 'nickel_block'),
+               mr('molten_nickel')),
     # a block of copper under any patina, waxed or not
     'copper': (mc('copper_ingot', 'copper_block', 'exposed_copper', 'weathered_copper', 'oxidized_copper',
                   'waxed_copper_block', 'waxed_exposed_copper', 'waxed_weathered_copper', 'waxed_oxidized_copper')
@@ -161,6 +172,8 @@ WHAT = {
     'bromine': ([], mr('bromine')),
     'krypton': (mr('krypton_ampoule'), mr('krypton')),
     'strontium': (mr('strontium_ingot', 'strontium_nugget', 'strontium_block'), mr('molten_strontium')),
+    # (0.127.0) molybdenum as its powder, the bar pressed of it and the bar that bar sinters into
+    'molybdenum': (mr('molybdenum_powder', 'pressed_molybdenum_bar', 'molybdenum_bar'), []),
     # (0.126.0) ruthenium as the powder hydrogen leaves of its tetroxide, rhodium as sponge, palladium as sponge, ingot,
     # block and foil
     'ruthenium': (mr('ruthenium_powder'), []),
@@ -177,6 +190,9 @@ WHAT = {
     'iodine': (mr('iodine'), []),
     'xenon': (mr('xenon_ampoule'), mr('xenon')),
     'barium': (mr('barium_ingot', 'barium_nugget', 'barium_block'), mr('molten_barium')),
+    # (0.127.0) tungsten as molybdenum is, and the filament drawn from its bar; rhenium as its powder
+    'tungsten': (mr('tungsten_powder', 'pressed_tungsten_bar', 'tungsten_bar', 'tungsten_filament'), []),
+    'rhenium': (mr('rhenium_powder'), []),
     # (0.126.0) the platinum metals, the goal's fifth stage (gen_platinum): crude platinum counts as platinum, as it
     # did before stage 5 (mostly platinum; Taran, 2026-12-10: "Any pure form counts"), and so do the sponges the fire or
     # hydrogen leaves dry, as titanium's does, the ingots and blocks pressed from them, and the wire drawn from them

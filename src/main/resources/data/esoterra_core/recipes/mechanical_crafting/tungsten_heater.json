@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "pattern": [
+    "FFFFF",
+    " M M ",
+    " NEN "
+  ],
+  "key": {
+    "F": {
+      "item": "esoterra_core:tungsten_filament"
+    },
+    "M": {
+      "tag": "forge:rods/molybdenum"
+    },
+    "N": {
+      "tag": "forge:plates/nickel"
+    },
+    "E": {
+      "item": "powergrid:conductive_casing"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:tungsten_heater"
+  }
+}

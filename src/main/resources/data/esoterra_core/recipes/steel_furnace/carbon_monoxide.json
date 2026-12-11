@@ -1,0 +1,21 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "searing",
+  "processingTime": 100,
+  "catalyst_lasts": 1000,
+  "ingredients": [
+    {
+      "tag": "esoterra_core:coke"
+    },
+    {
+      "fluid": "esoterra_core:carbon_dioxide",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:carbon_monoxide",
+      "amount": 200
+    }
+  ]
+}

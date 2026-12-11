@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:wolframite"
+    },
+    {
+      "item": "esoterra_core:soda_ash"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:sodium_tungstate"
+    }
+  ],
+  "heatRequirement": "heated"
+}

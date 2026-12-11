@@ -12,6 +12,7 @@
     "BacktankBlockEntityMixin",
     "BasinBlockEntityAccessor",
     "BasinBlockEntityMixin",
+    "BasinHeaterBlockEntityMixin",
     "BasinRecipeMixin",
     "BlockBreakingKineticBlockEntityMixin",
     "BlockBreakingMovementBehaviourMixin",

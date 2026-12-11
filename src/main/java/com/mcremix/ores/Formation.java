@@ -182,7 +182,32 @@ enum Formation {
 	 */
 	TIN_LODES_UPPER(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.CASSITERITE).cell(144).biomes("tin", 0.75, 0.5)
 		.y(-48, 40).onlyWhereBottomBelow(UpperCaves.FLOOR).below(1).size(14, 26, 12, 22, 0.8, 1.6).dip(65, 90)
-		.fill(0.7));
+		.fill(0.7)),
+
+	// ------------------------------------------- chromium and nickel (0.127.0, the element goal's sixth stage)
+	/**
+	 * Chromite in thin black seams one over another, as in a layered intrusion (the Bushveld's chromitite seams, under a
+	 * metre thick, run for hundreds of kilometres), deep in the deepslate of a world without Esoterra: Depths' deep
+	 * layers, where ilmenite's {@link #ILMENITE} seams are; in one with them, in the Basalt Galleries
+	 * ({@link #CHROMITE_DEEP}).
+	 */
+	CHROMITE(new Spec(Shape.SEAMS, Pattern.SPECKS, Mineral.CHROMITE).cell(224).chance(0.4).y(-60, -24)
+		.onlyWhereBottomAbove(Galleries.ILMENITE_TOP).size(16, 28, 0.5, 1, 12, 22).seams(2, 4, 2, 5).undulate(2)
+		.fill(0.8)),
+	/** The Basalt Galleries' chromite seams, in their bottom two thirds, where their ilmenite lies. */
+	CHROMITE_DEEP(new Spec(Shape.SEAMS, Pattern.SPECKS, Mineral.CHROMITE).cell(192).chance(0.6).y(-776, -707)
+		.ceiling(Galleries.ILMENITE_TOP).size(20, 34, 0.6, 1.2, 14, 26).seams(3, 5, 2, 5).undulate(3).fill(0.8)),
+	/**
+	 * Nickel sulfide: pods of bronze pentlandite with chalcopyrite through them, at the base of the layered rock, where
+	 * the molten sulfide sank as heavy drops before the rock set, as at Sudbury and Norilsk: down by the bottom of a world
+	 * without the deep layers, and at the very base of the Basalt Galleries in one with them ({@link #PENTLANDITE_DEEP}).
+	 */
+	PENTLANDITE(new Spec(Shape.PODS, Pattern.SPECKS, Mineral.PENTLANDITE).accessory(Mineral.CHALCOPYRITE, 0.2)
+		.cell(208).chance(0.45).y(-62, -44).onlyWhereBottomAbove(Galleries.ILMENITE_TOP).size(10, 18, 0, 0, 0, 0)
+		.pods(3, 5, 4, 8).fill(0.6)),
+	/** The Basalt Galleries' nickel pods, at their very base. */
+	PENTLANDITE_DEEP(new Spec(Shape.PODS, Pattern.SPECKS, Mineral.PENTLANDITE).accessory(Mineral.CHALCOPYRITE, 0.2)
+		.cell(176).chance(0.65).y(-778, -752).size(14, 24, 0, 0, 0, 0).pods(4, 6, 5, 10).fill(0.65));
 
 	/**
 	 * The order bodies are drawn in: the kimberlite pipes first, then the marble lenses, then the rest. A body only

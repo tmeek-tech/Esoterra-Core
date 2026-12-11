@@ -181,7 +181,7 @@ public class FluidPartModels {
 		return switch (material) {
 			case IRON -> new ResourceLocation("block/iron_block");
 			case BRASS -> Create.asResource("block/brass_block");
-			case STEEL, ALUMINIUM -> McRemix.asResource("block/" + material.id + "_block");
+			case STEEL, ALUMINIUM, NICKEL -> McRemix.asResource("block/" + material.id + "_block");
 		};
 	}
 }

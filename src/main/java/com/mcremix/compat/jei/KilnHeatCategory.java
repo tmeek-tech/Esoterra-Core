@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.mcremix.McRemix;
+import com.mcremix.hardmetals.HeaterWire;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnBlock;
 import com.mcremix.kiln.KilnFuels;
@@ -139,6 +140,10 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 		};
 		for (Holder<Block> holder : BuiltInRegistries.BLOCK.getTagOrEmpty(ModTags.Blocks.HEAT_ELECTRIC)) {
 			Item item = holder.value().asItem();
+			// each no hotter than its element holds out at (0.127.0): Power Grid's iron Hot, nichrome Searing
+			HeaterWire wire = HeaterWire.of(holder.value().defaultBlockState());
+			if (wire != null && !wire.most.isAtLeast(heat))
+				continue;
 			if (item != Items.AIR) {
 				below.add(new ItemStack(item));
 				notes.put(item, Component.translatable("esoterra_core.jei.below.electric", celsius));

@@ -320,6 +320,32 @@ POWDERS = {
     'osmium_powder': ((0x80, 0x8C, 0xA2), (-0.004, -0.012),
                       [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 5, 10, 13, 4.2, 4.2, 1.0)], 0.12, {'glints': 5}),
     'ruthenium_powder': ((0x88, 0x8A, 0x90), (-0.002, -0.008), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.14, {'glints': 4}),
+    # the hard metals (0.127.0): sodium chromate the bright yellow chromite roasts to; chromium oxide the green of the
+    # pigment named for it; the two thermites grey, flecked with their oxides' green and brown; manganese carbonate a
+    # soft pink, its oxide brown-black; the cobalt residue a dark grey grit, cobalt carbonate rose-violet, its oxide
+    # nearly black, cobalt itself a grey with a faint blue; nickel calcine green-black; molybdenum oxide pale cream,
+    # its metal a light grey in two heaps; rhenium a darker grey; tungsten oxide lemon yellow, tungsten itself a
+    # dark steel grey
+    'sodium_chromate': ((0xF0, 0xC8, 0x2C), (0.012, -0.002), [(8, 3, 8, 13, 6.2, 6.2, 1.0)], 0.12, {'glints': 3}),
+    'chromium_oxide': ((0x5E, 0x84, 0x48), (-0.004, -0.004), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.14, {'clumps': 3}),
+    'chromium_thermite': ((0xA8, 0xAA, 0xA4), (0.000, -0.006), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
+                          {'glints': 4, 'dots': [((0x5E, 0x84, 0x48), 9)]}),
+    'manganese_carbonate': ((0xE8, 0xBC, 0xB8), (0.008, -0.008), [(7.5, 4, 9, 13, 6.4, 6.6, 1.3)], 0.10,
+                            {'clumps': 2}),
+    'manganese_oxide': ((0x68, 0x54, 0x48), (0.004, -0.004), [(8, 3, 8, 13, 6.2, 6.2, 1.0)], 0.16, {'clumps': 3}),
+    'manganese_thermite': ((0xA6, 0xA2, 0x9C), (0.002, -0.006), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
+                           {'glints': 4, 'dots': [((0x6A, 0x54, 0x46), 9)]}),
+    'cobalt_residue': ((0x66, 0x62, 0x68), (0.002, -0.008), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.20, {'glints': 5}),
+    'cobalt_carbonate': ((0xCC, 0x7E, 0xA4), (0.010, -0.010), [(8, 3, 8, 13, 6.2, 6.4, 1.0)], 0.10, {'clumps': 2}),
+    'cobalt_oxide': ((0x56, 0x58, 0x64), (-0.002, -0.010), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.14, {'clumps': 3}),
+    'cobalt_powder': ((0x96, 0x9A, 0xA6), (-0.004, -0.012), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.12, {'glints': 5}),
+    'nickel_calcine': ((0x50, 0x56, 0x48), (-0.002, -0.004), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.18, {'clumps': 4}),
+    'molybdenum_oxide': ((0xEC, 0xE8, 0xCC), (0.004, -0.010), [(8, 4, 9, 13, 6.6, 6.6, 1.4)], 0.10, {'clumps': 2}),
+    'molybdenum_powder': ((0x90, 0x94, 0x9C), (-0.004, -0.010),
+                          [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 5, 10, 13, 4.2, 4.2, 1.0)], 0.12, {'glints': 4}),
+    'rhenium_powder': ((0x7E, 0x82, 0x8A), (-0.002, -0.010), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.14, {'glints': 4}),
+    'tungsten_oxide': ((0xD8, 0xD0, 0x48), (0.010, -0.002), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.12, {}),
+    'tungsten_powder': ((0x6E, 0x72, 0x7A), (-0.004, -0.010), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.14, {'glints': 5}),
 }
 
 
@@ -540,6 +566,31 @@ CRYSTALS = {
     'rhodium_salt': ((0x98, 0x2E, 0x38), (0.014, -0.004),
                      [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
                       ('chunk_small', 6, 7), ('chunk_small', 10, 9), ('chunk_small', 4, 11)], (0xB8, 0x50, 0x5A)),
+    # the hard metals (0.127.0): their ores, chromite black chunks with a brown cast and a metallic shine; pentlandite
+    # bronze-yellow chunks; molybdenite soft lead-grey flakes, faintly blue, as greasy as graphite; wolframite black-
+    # brown blades with a metallic shine. Ammonium perrhenate white rhombs; sodium tungstate white chunks; potassium
+    # fluoride small white chunks
+    'chromite': ((0x4C, 0x46, 0x46), (0.002, -0.006),
+                 [('chunk', 2, 3), ('chunk_small', 9, 3), ('chunk_small', 11, 8), ('chunk', 1, 8), ('chunk_big', 5, 7)],
+                 (0x6E, 0x64, 0x60)),
+    'pentlandite': ((0xC0, 0xA2, 0x5E), (0.010, -0.004),
+                    [('chunk_small', 3, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8),
+                     ('chunk_big', 5, 7)], (0xA0, 0x7C, 0x4E)),
+    'molybdenite': ((0x8C, 0x90, 0x9A), (-0.004, -0.010),
+                    [('flake', 2, 3), ('flake_long', 7, 2), ('flake', 9, 7), ('flake_long', 1, 8), ('flake', 5, 11)],
+                    (0xA4, 0xAA, 0xB6)),
+    'wolframite': ((0x5A, 0x52, 0x4E), (0.002, -0.006),
+                   [('leaf_long', 2, 2), ('leaf', 9, 3), ('leaf_long', 4, 7), ('leaf', 1, 11), ('leaf', 8, 11)],
+                   (0x7A, 0x70, 0x68)),
+    'ammonium_perrhenate': ((0xEE, 0xEE, 0xEA), (-0.002, -0.012),
+                            [('rhomb_small', 3, 3), ('rhomb', 9, 2), ('rhomb_small', 11, 8), ('rhomb', 2, 8),
+                             ('rhomb', 7, 8)], 0),
+    'sodium_tungstate': ((0xEC, 0xEC, 0xE6), (-0.002, -0.012),
+                         [('chunk', 2, 3), ('chunk_small', 9, 3), ('chunk_small', 11, 8), ('chunk', 1, 8),
+                          ('chunk_big', 5, 7)], 0),
+    'potassium_fluoride': ((0xEE, 0xEE, 0xEC), (-0.002, -0.010),
+                           [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
+                            ('chunk_small', 6, 7), ('chunk_small', 10, 9), ('chunk_small', 4, 11)], 0),
 }
 
 
@@ -681,6 +732,10 @@ BEADS = {
     'iridium_sponge': ((0x9E, 0xA0, 0x9C), (0.002, -0.006),
                        [('granule_wide', 3, 2), ('granule', 10, 3), ('granule', 2, 7), ('granule_small', 8, 7),
                         ('granule_wide', 9, 10), ('granule', 4, 11)], None),
+    # (0.127.0) crude nickel, grey granules as hydrogen leaves the calcine, flecked rust where its iron shows
+    'crude_nickel': ((0x8E, 0x8A, 0x84), (-0.002, -0.008),
+                     [('granule', 3, 2), ('granule_small', 9, 2), ('granule_wide', 9, 6), ('granule', 1, 7),
+                      ('granule_wide', 5, 8), ('granule_small', 11, 11), ('granule', 3, 11)], (0xA8, 0x6A, 0x3E)),
     # the iron catalyst: fused magnetite, dark steel-grey granules, some flecked with the alumina in it
     'iron_catalyst': ((0x54, 0x56, 0x5E), (-0.004, -0.010),
                       [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),

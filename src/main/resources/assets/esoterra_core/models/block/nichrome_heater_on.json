@@ -1,0 +1,7 @@
+{
+  "parent": "powergrid:block/basin_heater_on",
+  "textures": {
+    "1": "esoterra_core:block/nichrome_heater",
+    "2": "esoterra_core:block/nichrome_heater_on"
+  }
+}

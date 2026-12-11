@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:molten_potassium",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:hydrofluoric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:potassium_fluoride"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 50
+    }
+  ]
+}

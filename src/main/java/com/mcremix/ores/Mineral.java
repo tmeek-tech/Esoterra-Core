@@ -39,6 +39,10 @@ import java.util.List;
  * <p>Since 0.121.0 (the old metals, the first stage of collecting every element) cinnabar, mercury's ore: vermilion
  * crystals in blocks among the sulfur crusts round deep lava ({@link OreBodies}), as at California's Sulphur Bank, dug
  * for its sulfur and then, from 1873, for its mercury. Roasted, it gives off mercury vapour.
+ *
+ * <p>Since 0.127.0 (the hard metals, the element goal's sixth stage) the deep layered rock ilmenite lies in holds two
+ * more, as the Bushveld and Sudbury do: chromite, chromium's black ore, in thin seams, and pentlandite, nickel's bronze
+ * sulfide, in pods at the rock's base with chalcopyrite through them, sunk there as heavy drops of molten sulfide.
  */
 public enum Mineral {
 	BOG_IRON("bog_iron", Tier.SHOVEL, "esoterra_core:bog_iron", 1, 1, MUD, CLAY, DIRT, GRAVEL),
@@ -77,6 +81,10 @@ public enum Mineral {
 	ARMALCOLITE("armalcolite", Tier.IRON, "esoterra_core:armalcolite", 1, 1, SMOOTH_BASALT),
 	NETHER_QUARTZ("nether_quartz", Tier.NONE, "minecraft:quartz", 1, 1, CRIMSITE),
 	CINNABAR("cinnabar", Tier.NONE, "esoterra_core:cinnabar", 1, 2, STONE, DEEPSLATE, TUFF, BASALT, SMOOTH_BASALT,
+		BLACKSTONE, SCORCHIA, SCORIA),
+	CHROMITE("chromite", Tier.STONE, "esoterra_core:chromite", 1, 1, DEEPSLATE, TUFF, BASALT, SMOOTH_BASALT, BLACKSTONE,
+		SCORCHIA, SCORIA),
+	PENTLANDITE("pentlandite", Tier.STONE, "esoterra_core:pentlandite", 1, 1, DEEPSLATE, TUFF, BASALT, SMOOTH_BASALT,
 		BLACKSTONE, SCORCHIA, SCORIA);
 
 	/** What it takes to mine one for its drops: a shovel, a flint (stone-tier) pickaxe, an iron one, or any pickaxe. */

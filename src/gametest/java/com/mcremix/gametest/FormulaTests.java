@@ -120,7 +120,7 @@ public class FormulaTests {
 
 	/**
 	 * The chemicals that are elements on their own, which show their Bohr models (0.118.0; mercury since 0.121.0,
-	 * potassium since 0.122.0, bromine, krypton and xenon since 0.123.0).
+	 * potassium since 0.122.0, bromine, krypton and xenon since 0.123.0, fluorine since 0.127.0).
 	 */
 	static final Set<Chemical> ELEMENTS = EnumSet.of(Chemical.HYDROGEN, Chemical.HOT_COMPRESSED_HYDROGEN,
 		Chemical.COMPRESSED_HYDROGEN, Chemical.LIQUID_HYDROGEN, Chemical.HELIUM_3, Chemical.NITROGEN,
@@ -128,7 +128,7 @@ public class FormulaTests {
 		Chemical.HOT_COMPRESSED_OXYGEN, Chemical.COMPRESSED_OXYGEN, Chemical.LIQUID_OXYGEN, Chemical.NEON,
 		Chemical.MOLTEN_SODIUM, Chemical.MOLTEN_SULFUR, Chemical.CHLORINE, Chemical.ARGON, Chemical.MERCURY,
 		Chemical.MERCURY_VAPOUR, Chemical.MOLTEN_POTASSIUM, Chemical.POTASSIUM_VAPOUR, Chemical.BROMINE, Chemical.KRYPTON,
-		Chemical.XENON);
+		Chemical.XENON, Chemical.FLUORINE);
 
 	@GameTest(template = GT.PLATFORM)
 	public static void compoundsShowTheirFormulas(GameTestHelper h) {

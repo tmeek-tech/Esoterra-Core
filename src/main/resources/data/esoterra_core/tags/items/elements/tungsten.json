@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:tungsten_powder",
+    "esoterra_core:pressed_tungsten_bar",
+    "esoterra_core:tungsten_bar",
+    "esoterra_core:tungsten_filament"
+  ]
+}

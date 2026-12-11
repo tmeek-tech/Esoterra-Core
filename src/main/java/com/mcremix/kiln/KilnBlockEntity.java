@@ -602,15 +602,17 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 			return;
 		// nor does sulfur dioxide, burnt already: it goes up the chimney and sinks round the Furnace, choking; nor do
 		// roasting cinnabar's mercury vapour and arsenopyrite's white arsenic (0.121.0), which sink round it, poisoning,
-		// nor acid sludge's selenium dioxide (0.124.0)
+		// nor acid sludge's selenium dioxide (0.124.0), nor roasting molybdenite's fumes (0.127.0), sulfur dioxide with
+		// a little rhenium oxide in it
 		Chemical chemical = Chemical.of(given.getFluid());
 		if (chemical == Chemical.SULFUR_DIOXIDE || chemical == Chemical.MERCURY_VAPOUR
-			|| chemical == Chemical.ARSENIC_FUMES || chemical == Chemical.SELENIUM_DIOXIDE) {
+			|| chemical == Chemical.ARSENIC_FUMES || chemical == Chemical.SELENIUM_DIOXIDE
+			|| chemical == Chemical.MOLYBDENITE_FUMES) {
 			if (level instanceof ServerLevel server) {
 				Vec3 chimney = chimney(Vec3.atCenterOf(worldPosition),
 					Vec3.atLowerCornerOf(getBlockState().getValue(KilnBlock.FACING).getNormal()));
 				int lost = given.getAmount() - kept;
-				if (chemical == Chemical.SULFUR_DIOXIDE)
+				if (chemical == Chemical.SULFUR_DIOXIDE || chemical == Chemical.MOLYBDENITE_FUMES)
 					SulfurDioxideCloud.release(server, chimney, lost);
 				else if (chemical == Chemical.MERCURY_VAPOUR)
 					MercuryVapourCloud.release(server, chimney, lost);

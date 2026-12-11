@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "pattern": [
+    "RRRRR",
+    " C C ",
+    " CEC "
+  ],
+  "key": {
+    "R": {
+      "item": "esoterra_core:nichrome_coil"
+    },
+    "C": {
+      "tag": "forge:plates/copper"
+    },
+    "E": {
+      "item": "powergrid:conductive_casing"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:nichrome_heater"
+  }
+}

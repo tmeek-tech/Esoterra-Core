@@ -680,8 +680,10 @@ c.q('spark_plug', 4, 0, 'The Spark Plug', 'Light a fire from a circuit', [
 	"@Ponder: the Spark Plug.",
 ], [item('esoterra_core:spark_plug')], deps=['transformer'], optional=True)
 c.q('electric_heat', 1, -1, 'Electric Heat', 'Heat with no fire', [
-	"Power Grid's heating coil and basin heater count by their real temperature: 200 °C is {Warm}, 400 {Hot}, 600 "
-	"{Searing} and 1,200 {Blazing}. Under a Furnace they heat it with no fuel at all.",
+	"Power Grid's heating coil and basin heater count by their real temperature: 200 °C is {Warm} and 400 {Hot}. Under "
+	"a Furnace they heat it with no fuel at all.",
+	"Their iron wire scales away in air past {Hot}, so they stop there. Wound with nichrome a heater reaches {Searing}, "
+	"at 600 °C, and with tungsten {Blazing}, at 1,200.",
 	"Skip the Bellows: moving air only cools an electric heater.",
 ], [item('powergrid:heating_coil')], deps=['coils'], optional=True)
 c.q('solder', 1, 1, 'Solder', 'Tin and lead, in every joint', [
@@ -1327,7 +1329,101 @@ c.q('membrane', 0, -3, 'The Palladium Membrane', 'Only hydrogen gets through', [
 	"@Ponder: the palladium membrane.",
 ], [item('esoterra_core:palladium_membrane')], deps=['palladium', 'crude_oil:cracking', 'steel:steel'])
 
-# ---------------------------------------------------------------- 13. Titanium
+# ---------------------------------------------------------------- 13. The Hard Metals
+# (0.127.0) the element goal's sixth stage (gen_hard_metals): the metals that harden steel and stand the heat, and what
+# they make, in a chapter of their own. Molybdenum along the top with its rhenium over it, sintered into the bars that
+# open tungsten and, with the Mond process's nickel beside it, the Tungsten Heater; nickel opens nichrome (with
+# chromium under the Mond process) and fluorine, split in nickel; manganese and the cobalt its leaching leaves along the
+# bottom
+c = Chapter('hard_metals', 'The Hard Metals', 'Metals that harden steel and stand the heat',
+	'esoterra_core:tungsten_heater')
+c.q('molybdenum', 0, -1, 'Molybdenum', 'Hiding in copper ore', [
+	"Mining or crushing chalcopyrite now and then turns up molybdenite, soft grey flakes. Fire it {Hot} and the oxide "
+	"stays behind, while fumes carrying its rhenium go into the Furnace's tank: pipe them off and keep them.",
+	"Lay the oxide in a {Blazing} Steel Furnace's chamber and run hydrogen through for molybdenum powder. It melts at "
+	"2,623 °C, past any fire here, so the powder never gets cast.",
+], [item('esoterra_core:molybdenum_powder')], deps=['hearth:copper', 'steel_furnace:blazing', 'electrolysis:chlorine'])
+c.q('rhenium', 0, -2, 'Rhenium', 'Caught in the fumes', [
+	"Scrub the molybdenite fumes with water in a vat and their rhenium stays in the water as rhenium liquor. Ammonium "
+	"chloride, ammonia meeting hydrogen chloride in a vat, brings it down as a white salt, and hydrogen in a {Searing} "
+	"Steel Furnace leaves the metal.",
+], [item('esoterra_core:rhenium_powder')],
+	deps=['molybdenum', 'glass_lab:vat', 'liquid_air:ammonia', 'acids:hydrochloric'])
+c.q('sintering', 1, -1, 'The Sintering Clamp', 'Welded by a current', [
+	"Compact molybdenum powder into a bar, clamp it in a Sintering Clamp and wire the clamp's two terminals across a "
+	"supply. The current heats the bar from inside until its grains weld into one.",
+	"It takes 1 kW or more. Short of that, the bar only glows, losing its heat as fast as it gets it.",
+	"@Ponder: the Sintering Clamp.",
+], [item('esoterra_core:molybdenum_bar')], deps=['molybdenum', 'electricity:generator'])
+c.q('tungsten', 2, -1, 'Tungsten', 'Too hot to melt', [
+	"Mining or crushing cassiterite now and then turns up black wolframite. Fuse it with soda ash in a heated basin, "
+	"stir that with hydrochloric acid for yellow tungsten oxide, and hydrogen in a {Blazing} Steel Furnace leaves the "
+	"powder.",
+	"Tungsten melts at 3,422 °C, hotter than any other metal, so its bars come out of the Sintering Clamp too, at 2 kW. "
+	"Lamp filaments began just so, around 1910: powder pressed into bars, sintered by a current through them, then "
+	"drawn into wire.",
+], [item('esoterra_core:tungsten_bar')],
+	deps=['sintering', 'hearth:tin_lead', 'glass_lab:caustic', 'acids:hydrochloric'])
+c.q('mond', 0, 0, 'The Mond Process', 'Nickel that leaves as a gas', [
+	"Pentlandite lies in bronze pods at the very bottom of the Basalt Galleries, or of the deepslate in a world without "
+	"them. Fire it {Hot}, with a pipe on the Furnace for the sulfur dioxide, and hydrogen in a {Hot} Steel Furnace turns "
+	"the calcine into crude nickel, still full of iron and copper.",
+	"Carbon dioxide, off burning lime, comes out of a {Searing} Steel Furnace with coke in it as carbon monoxide. In a "
+	"vat, that carries the crude nickel's nickel off as a gas, nickel carbonyl. Pipe the carbonyl over an iron nugget in "
+	"a {Warm} Steel Furnace and it lays its nickel down in layers, a pellet at a time, giving the carbon monoxide back to "
+	"go round again.",
+	"Mond found the carbonyl in 1890, tracing why nickel valves at his works kept wasting away, and his refinery in "
+	"Wales still makes nickel this way. Keep it in its pipes: breathed in, it barely bothers you until later.",
+], [item('esoterra_core:nickel_pellet')],
+	deps=['steel_furnace:flow', 'electrolysis:chlorine', 'glass_lab:vat', 'glass_lab:caustic', 'hearth:coke'])
+c.q('nickel', 1, 0, 'Nickel', 'Cast Blazing', [
+	"Nickel pellets melt {Blazing}, an ingot's worth each, and the metal casts like any other.",
+	"Its pipes, pump and tank hold fluids to {Searing}, and they're the only ones fluorine can't eat: a skin of nickel "
+	"fluoride seals them.",
+], [item('esoterra_core:nickel_ingot')], deps=['mond', 'steel_furnace:blazing', 'hearth:crucible'])
+c.q('tungsten_heater', 2, 0, 'The Tungsten Heater', 'White hot, in argon', [
+	"The Coil Winder draws a tungsten bar into filaments. Strung on molybdenum over a heater's casing, with nickel "
+	"under them, they make a Tungsten Heater, which heats a basin {Blazing}, from 1,200 °C.",
+	"Hot tungsten burns in air, so pipe argon into the heater's side, about a bucket for every 17 minutes it's hot. Run "
+	"dry while hot, it smokes and burns out, and a filament mends it. A lamp's filament glows in argon for the same "
+	"reason.",
+	"@Ponder: the nichrome and tungsten heaters.",
+], [item('esoterra_core:tungsten_heater')],
+	deps=['tungsten', 'nickel', 'liquid_air:air_column', 'electricity:coils'], **MILESTONE)
+c.q('chromium', 0, 1, 'Chromium', 'Chrome green, then thermite', [
+	"Chromite lies in thin black seams low in the Basalt Galleries, or deep in the deepslate in a world without them. "
+	"Roast it with soda ash in a heated basin for yellow sodium chromate, and heat that with sulfur for chrome green, "
+	"chromium oxide.",
+	"Two of the oxide and aluminium powder make a thermite charge, and the crucible leaves a chromium button, as much "
+	"of the world's pure chromium is still made.",
+], [item('esoterra_core:chromium_button')], deps=['steel:thermite', 'glass_lab:caustic', 'acids:sulfur'])
+c.q('nichrome', 1, 1, 'Nichrome', 'Wire that glows and lasts', [
+	"Melt four parts nickel with a chromium button at {Blazing} for nichrome. The Coil Winder draws it into wire and "
+	"winds the wire on a fire brick into a coil, and coils make a Nichrome Heater.",
+	"Where iron wire scales away in air, nichrome grows a thin skin of oxide that keeps the air off, so its heater "
+	"reaches {Searing}. Patented in 1906, it's what made the electric toaster possible.",
+	"@Ponder: the nichrome and tungsten heaters.",
+], [item('esoterra_core:nichrome_heater')], deps=['nickel', 'chromium', 'electricity:coils', 'hearth:fire_bricks'])
+c.q('fluorine', 2, 1, 'Fluorine', 'Split in nickel', [
+	"Molten potassium in hydrofluoric acid gives potassium fluoride, and stirred into more acid in a vat, a bifluoride "
+	"melt. An Electrolyser on a vat of nickel tanks splits the acid in it into fluorine and hydrogen: keep it topped up "
+	"with acid and the melt goes on. A Pressurizer seals the fluorine in a nickel cylinder to keep.",
+	"Fluorine eats glass and every pipe, pump and tank but nickel's. Let loose, it burns whoever breathes it and sets "
+	"fires.",
+], [item('esoterra_core:fluorine_cylinder')],
+	deps=['nickel', 'steel_column:potassium', 'electricity:hydrofluoric', 'electrolysis:electrolyser',
+		'electricity:vacuum'])
+c.q('manganese', 0, 2, 'Manganese', 'Off the deep sea floor', [
+	"Manganese nodules lie loose on the floors of deep oceans. Leach them in sulfuric acid in a heated basin, and soda "
+	"ash brings the manganese down out of the liquor. Fired {Hot}, that leaves the oxide, and thermite does the rest.",
+], [item('esoterra_core:manganese_button')], deps=['steel:thermite', 'acids:sulfuric', 'glass_lab:caustic'])
+c.q('cobalt', 1, 2, 'Cobalt', 'What the leaching leaves', [
+	"One nodule in four leaves a cobalt residue behind, and so does one crude nickel in four in the Mond process's vat. "
+	"Leach it in sulfuric acid as the nodules were and bring it down with soda ash, fire that {Hot}, and hydrogen in a "
+	"{Hot} Steel Furnace leaves cobalt powder.",
+], [item('esoterra_core:cobalt_powder')], deps=['manganese', 'steel_furnace:flow', 'electrolysis:chlorine'])
+
+# ---------------------------------------------------------------- 14. Titanium
 # salt and sodium went to Electrolysis and silicon to Electricity in 0.98.0
 c = Chapter('titanium', 'Titanium', 'The top tier, if you can keep it cool', 'esoterra_core:titanium_ingot')
 c.q('black_sand', 0, 0, 'Black Sand', 'Crushed ilmenite', [
@@ -1378,7 +1474,7 @@ c.q('ti_pressurizer', 5, 1, 'The Titanium Pressurizer', 'Four times the pace', [
 	"any titanium machine, though, so past about 128 RPM it wants a water cooler.",
 ], [item('esoterra_core:titanium_pressurizer')], deps=['ti_parts'], optional=True)
 
-# ---------------------------------------------------------------- 14. The Moon
+# ---------------------------------------------------------------- 15. The Moon
 c = Chapter('moon', 'The Moon', 'Up, across and down again', 'esoterra_core:rocket_nose')
 c.q('lox', 0, 0, 'Liquid Oxygen', 'Most of a rocket', [
 	"The liquefier takes the air column's oxygen as it takes air: squeezed, chilled and let through the Expansion "
@@ -1465,7 +1561,7 @@ c.q('fusion', 4, -0.5, 'Fusion Heater', 'Moon dust, burning', [
 	"@Ponder: the Fusion Heater.",
 ], [item('esoterra_core:fusion_heater')], deps=['rock'])
 
-# ---------------------------------------------------------------- 15. Decor, Dyes and Off-Roading
+# ---------------------------------------------------------------- 16. Decor, Dyes and Off-Roading
 # Taran, 0.94.0: decor, dyes and off-roaders in one chapter. Decor along the top, the dyes (earth colours, then the
 # coal tar dyes) on the left, the off-roader on the right.
 c = Chapter('decor', 'Decor, Dyes and Off-Roading', 'Colour, decoration and a car to drive', 'esoterra_core:offroader_wheel')
@@ -1585,7 +1681,7 @@ c.q('drive', 9, 0.5, 'Off-Roader', 'Built where it stands', [
 	deps=['wheel', 'chassis', 'engine', 'body'], **MILESTONE)
 
 
-# ---------------------------------------------------------------- 16. The Periodic Table
+# ---------------------------------------------------------------- 17. The Periodic Table
 # (0.120.0, Taran, 2026-12-10: the modpack's goal is to collect every element on the periodic table) one square per
 # element, laid out as the table from tools/elements.py, with lanthanum to lutetium and actinium to lawrencium in two
 # rows under it (card 1: a quest book chapter). Holding any pure form of an element ticks its square (card 2: any pure
@@ -1640,6 +1736,12 @@ ELEMENT_QUESTS = {
 		"The air column splits oxygen out of liquid air: the fifth of the air every fire burns on. One of the two "
 		"chemists who found it in the 1770s called it fire air.",
 	]),
+	# (0.127.0) the hard metals, the goal's sixth stage (gen_hard_metals)
+	'fluorine': ('esoterra_core:fluorine_cylinder', [
+		"A current splits it out of potassium bifluoride, as it was first isolated in 1886, after seventy years of tries "
+		"that poisoned many of the chemists making them. It's named for fluorite, from the Latin for flow: smelters "
+		"added the stone to help ores melt.",
+	]),
 	'neon': ('esoterra_core:neon_ampoule', [
 		"A trace of neon gathers at the very top of the air column. It was found the same way, boiling off liquid air "
 		"in 1898, and the first current put through it lit the tube crimson.",
@@ -1688,9 +1790,28 @@ ELEMENT_QUESTS = {
 		"Melted down from sponge, deep in the titanium chain. It was named in 1795 for the Titans of Greek myth, by the "
 		"same chemist who had named uranium six years before.",
 	]),
+	# (0.127.0) the hard metals, the goal's sixth stage (gen_hard_metals)
+	'chromium': ('esoterra_core:chromium_button', [
+		"Thermite frees it from chrome green oxide. It's named from the Greek for colour, after its bright salts, and a "
+		"trace of it is what makes a ruby red and an emerald green.",
+	]),
+	'manganese': ('esoterra_core:manganese_button', [
+		"Leached out of nodules off the deep sea floor, and nearly all of it goes into steel. Its name and magnesium's "
+		"both come from magnesia, an old name for a black stone and a white one.",
+	]),
 	'iron': ('minecraft:iron_ingot', [
 		"The first iron people worked fell from the sky: before anyone could smelt it, beads and blades were hammered "
 		"out of meteorites.",
+	]),
+	'cobalt': ('esoterra_core:cobalt_powder', [
+		"Hydrogen frees it from the residue nodules and crude nickel leave. Its blue coloured glass for thousands of "
+		"years before a chemist showed, in the 1730s, that the blue came from a metal, named for the kobold, a goblin of "
+		"the mines.",
+	]),
+	'nickel': ('esoterra_core:nickel_ingot', [
+		"Carbon monoxide carries it out of crude nickel as a gas and lays it down pure, by the process Mond found in "
+		"1890, still used at his refinery in Wales. Its name is the miners' kupfernickel, Old Nick's copper: an ore that "
+		"looked like copper and gave none.",
 	]),
 	'copper': ('minecraft:copper_ingot', [
 		"People have worked copper for some 10,000 years, and Rome got so much of it from Cyprus that the island gave "
@@ -1755,6 +1876,12 @@ ELEMENT_QUESTS = {
 		"Fired out of celestine from the lead veins, as the first strontium ore came out of the lead mines at "
 		"Strontian, the Scottish village it's named for. Its salts are what burn red in fireworks.",
 	]),
+	# (0.127.0) the hard metals, the goal's sixth stage (gen_hard_metals)
+	'molybdenum': ('esoterra_core:molybdenum_bar', [
+		"Molybdenite in copper ore roasts to its oxide, hydrogen takes that to powder, and a current sinters the powder "
+		"into bars. Its name is the Greek for lead: molybdenite, graphite and lead ore were taken for each other until "
+		"1778.",
+	]),
 	# (0.126.0) the platinum metals, the goal's fifth stage (gen_platinum)
 	'ruthenium': ('esoterra_core:ruthenium_powder', [
 		"Out of the black residue as its tetroxide, which hydrogen turns to powder. It's named for Ruthenia, old Latin "
@@ -1792,6 +1919,16 @@ ELEMENT_QUESTS = {
 	'barium': ('esoterra_core:barium_ingot', [
 		"Barite is named from the Greek for heavy. In 1603 a shoemaker in Bologna who dabbled in alchemy roasted some "
 		"with charcoal and got barium sulfide, a stone that glowed in the dark.",
+	]),
+	# (0.127.0) the hard metals, the goal's sixth stage (gen_hard_metals)
+	'tungsten': ('esoterra_core:tungsten_bar', [
+		"At 3,422 °C it melts hotter than any other metal, so a current sinters its powder into bars instead. Tungsten "
+		"is Swedish for heavy stone, and its symbol, W, is for wolfram, from wolf's froth: tin smelters said the ore ate "
+		"their tin like a wolf.",
+	]),
+	'rhenium': ('esoterra_core:rhenium_powder', [
+		"Molybdenite's roasting fumes carry it off, still where most rhenium comes from. Found in 1925 and named for the "
+		"Rhine, it was the last stable element discovered, and it's among the rarest in the Earth's crust.",
 	]),
 	'osmium': ('esoterra_core:osmium_powder', [
 		"The densest element there is: a litre of it would weigh over 22 kilograms. It's named from the Greek for "

@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:sintering",
+  "energy": 60000,
+  "min_power": 1000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:pressed_molybdenum_bar"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:molybdenum_bar"
+    }
+  ]
+}

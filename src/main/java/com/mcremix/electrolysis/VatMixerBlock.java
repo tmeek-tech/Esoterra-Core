@@ -65,7 +65,9 @@ public class VatMixerBlock extends HorizontalKineticBlock implements IBE<VatMixe
 		STEEL(KineticMaterial.STEEL),
 		ALUMINIUM(KineticMaterial.ALUMINIUM),
 		/** Brass tanks make vats as any tank does, but no mixer fits them (Taran). */
-		BRASS(null);
+		BRASS(null),
+		/** Nickel tanks (0.127.0) make the vat fluorine is split in, which wants no stirring: no mixer fits them. */
+		NICKEL(null);
 
 		/** The material of the mixers that fit it, or null if none does. */
 		@Nullable
@@ -87,6 +89,7 @@ public class VatMixerBlock extends HorizontalKineticBlock implements IBE<VatMixe
 				case IRON -> IRON;
 				case STEEL -> STEEL;
 				case ALUMINIUM -> ALUMINIUM;
+				case NICKEL -> NICKEL;
 			};
 		}
 

@@ -1,0 +1,16 @@
+{
+  "type": "esoterra_core:coiling",
+  "processingTime": 160,
+  "colour": "#bcb8b0",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/nichrome"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:nichrome_wire",
+      "count": 4
+    }
+  ]
+}

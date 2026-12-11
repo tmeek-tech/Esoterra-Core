@@ -175,6 +175,9 @@ PALETTES = {
     'rusted_steel': ((0x76, 0x3E, 0x22), (0x4A, 0x24, 0x12), (0x9A, 0x58, 0x32), (0xB0, 0x60, 0x2A)),
     # aluminium is paler than iron and a little blue, and never weathers
     'aluminium': ((0xCC, 0xD3, 0xDA), (0x92, 0x9B, 0xA6), (0xEE, 0xF2, 0xF6), None),
+    # nickel (0.127.0) a warm silver, a touch yellower than iron's grey, and never weathers: the metal fluorine's
+    # pipes, pumps, tanks and vats are made of
+    'nickel': ((0xC9, 0xC3, 0xB5), (0x8E, 0x88, 0x7C), (0xEB, 0xE7, 0xDC), None),
     # brass, polished like a clock's works, never tarnishes
     'brass': ((0xD9, 0xA9, 0x4C), (0x9C, 0x6B, 0x26), (0xF6, 0xD8, 0x7C), None),
     # titanium is a paler, warmer grey than steel, polished bright (Taran, 0.23.0: shinier), and heat tints what holds
@@ -1009,6 +1012,7 @@ def gen_textures():
     import art_refinery  # noqa: F401  (the refinery metals' blocks, the vanadium button, the ribbon and the crucible, 0.124.0)
     import art_refinery_uses  # noqa: F401  (the Flow Cell and the germanium transistor, 0.125.0)
     import art_platinum  # noqa: F401  (the platinum metals' blocks, wires and foil, the thermocouple and the membrane, 0.126.0)
+    import art_hard_metals  # noqa: F401  (the hard metals' buttons, pellets, bars and cylinders, the heaters and the clamp, 0.127.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -3772,14 +3776,17 @@ def gen_cooling_ponder():
 
 # ------------------------------------------------------------------------------------------------ fluids (stage 2)
 
-# pipes, pumps and tanks come in brass, iron, steel and aluminium. Copper ones are Create's own. Brass pipes are thin,
-# and iron rusts (FluidPartMaterial). Glass pipes went in 0.51.0 (Taran)
-FLUID_MATERIALS = ['brass', 'iron', 'steel', 'aluminium']
-PUMP_MATERIALS = ['brass', 'iron', 'steel', 'aluminium']
+# pipes, pumps and tanks come in brass, iron, steel and aluminium, and since 0.127.0 nickel, the only metal fluorine
+# leaves be (FluidHeat.attacks). Copper ones are Create's own. Brass pipes are thin, and iron rusts
+# (FluidPartMaterial). Glass pipes went in 0.51.0 (Taran)
+FLUID_MATERIALS = ['brass', 'iron', 'steel', 'aluminium', 'nickel']
+PUMP_MATERIALS = ['brass', 'iron', 'steel', 'aluminium', 'nickel']
 # Power Grid's electric pump in each metal with a pump but brass, whose went in 0.26.0: the Brass Mechanical Pump sets its
-# own flow instead (Taran)
-ELECTRIC_PUMP_MATERIALS = [m for m in PUMP_MATERIALS if m != 'brass']
-TANK_MATERIALS = ['brass', 'iron', 'steel', 'aluminium']
+# own flow instead (Taran); nor nickel, whose pump is turned by an iron cog
+ELECTRIC_PUMP_MATERIALS = [m for m in PUMP_MATERIALS if m not in ('brass', 'nickel')]
+TANK_MATERIALS = ['brass', 'iron', 'steel', 'aluminium', 'nickel']
+# the cog that turns each metal's pump: its own, but nickel's, which has none (FluidPartMaterial.kinetic)
+PUMP_COGS = {'nickel': 'iron'}
 # iron's rust, a stage at a time, as its pipes, pumps and tanks are drawn (FluidPartModels.rust)
 RUST_STAGES = ['exposed', 'weathered', 'rusted']
 # the molten metals and how hot each is (FluidHeat), in MoltenMetal's order: a sand mold's item model picks each metal's
@@ -3797,7 +3804,10 @@ MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zin
           ('magnesium', 'hot'), ('calcium', 'hot'), ('strontium', 'hot'), ('barium', 'hot'),
           # the refinery leftovers (0.124.0, gen_refinery): gallium melts in the hand, and cadmium, indium and thallium
           # well under lead
-          ('gallium', 'warm'), ('cadmium', 'warm'), ('indium', 'warm'), ('thallium', 'warm')]
+          ('gallium', 'warm'), ('cadmium', 'warm'), ('indium', 'warm'), ('thallium', 'warm'),
+          # the hard metals (0.127.0, gen_hard_metals): nickel, laid down as pellets out of its carbonyl, and nichrome,
+          # nickel with a quarter of chromium, both melting Blazing
+          ('nickel', 'blazing'), ('nichrome', 'blazing')]
 # Create's blocks that hold or carry fluid: copper, so rated Hot
 CREATE_FLUID_BLOCKS = ['create:fluid_pipe', 'create:encased_fluid_pipe', 'create:glass_fluid_pipe',
                        'create:mechanical_pump', 'create:smart_fluid_pipe', 'create:fluid_valve', 'create:fluid_tank',
@@ -4633,6 +4643,11 @@ CHEMICALS = (
     # residue's two tetroxides, and the methane the palladium membrane parts from fuel gas
     'aqua_regia', 'platinum_liquor', 'palladium_liquor', 'rhodium_liquor', 'osmium_tetroxide', 'ruthenium_tetroxide',
     'methane',
+    # the hard metals (0.127.0, gen_hard_metals): carbon monoxide and the nickel carbonyl it carries nickel off as,
+    # fluorine, the fumes of roasting molybdenite, the liquors manganese, cobalt and rhenium come out of, and molten
+    # potassium bifluoride, which the Electrolyser splits fluorine from
+    'carbon_monoxide', 'nickel_carbonyl', 'fluorine', 'molybdenite_fumes', 'manganese_liquor', 'cobalt_liquor',
+    'rhenium_liquor', 'potassium_bifluoride',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -4641,7 +4656,8 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon', 'hot_compressed_oxygen',
          'compressed_oxygen', 'blast_furnace_gas', 'hot_blast', 'hot_compressed_hydrogen', 'compressed_hydrogen',
          'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes', 'potassium_vapour', 'krypton', 'xenon',
-         'selenium_dioxide', 'osmium_tetroxide', 'ruthenium_tetroxide', 'methane'}
+         'selenium_dioxide', 'osmium_tetroxide', 'ruthenium_tetroxide', 'methane', 'carbon_monoxide',
+         'nickel_carbonyl', 'fluorine', 'molybdenite_fumes'}
 # the chemicals that are metals, drawn as the molten metals are (gen_molten's LOOKS), by their look
 METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury', 'molten_potassium': 'potassium'}
 
@@ -5115,6 +5131,10 @@ METAL_FORMS = {
     'cadmium': {'nugget': True, 'sheet': False, 'raw': False},
     'indium': {'nugget': True, 'sheet': False, 'raw': False},
     'thallium': {'nugget': True, 'sheet': False, 'raw': False},
+    # the hard metals (0.127.0, gen_hard_metals): nickel is cast from carbonyl pellets, never mined; nichrome is an
+    # alloy, cast into ingots for the coil winder
+    'nickel': {'nugget': True, 'sheet': True, 'raw': False},
+    'nichrome': {'nugget': False, 'sheet': False, 'raw': False, 'block': False},
 }
 # patterns pressed into sand for a mold: anything ingot-shaped, brick included, or block-shaped
 INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:copper_ingot', 'create:zinc_ingot',
@@ -5412,7 +5432,7 @@ def gen_fluid_part_recipes():
             recipe(name, {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': pattern, 'key': keys,
                           'result': item(pipe, 4)})
         if m in PUMP_MATERIALS:
-            ingredients = [item(f'esoterra_core:{m}_cogwheel'), item(pipe)]
+            ingredients = [item(f'esoterra_core:{PUMP_COGS.get(m, m)}_cogwheel'), item(pipe)]
             if m == 'aluminium':
                 ingredients.append({'tag': 'esoterra_core:polyethylene'})
             recipe(pump_name(m), {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
@@ -5448,7 +5468,7 @@ def gen_fluid_data():
     write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'hot.json'),
                tag(CREATE_FLUID_BLOCKS + rated_fluid_blocks('brass') + rated_fluid_blocks('iron')))
     write_json(data('esoterra_core', 'tags', 'blocks', 'fluid_ceiling', 'searing.json'),
-               tag(rated_fluid_blocks('steel')))
+               tag(rated_fluid_blocks('steel') + rated_fluid_blocks('nickel')))
     gen_fluid_part_recipes()
     # how hot each fluid is (FluidHeat.of); fluids with no tag go by their temperature
     for heat in ('warm', 'hot', 'searing', 'blazing'):
@@ -9177,6 +9197,116 @@ def gen_formulas():
     for x in (-1.7, 1.8):
         f.bond(ir, f.atom('O', x, 0, charge='2-'), 0)
 
+    # the hard metals (0.127.0, gen_hard_metals): carbon monoxide's triple bond, and nickel carbonyl, a nickel held in
+    # four of them; the fumes off roasting molybdenite, sulfur dioxide with rhenium's oxide in it; the two sulfate
+    # liquors the nodules give, and perrhenic acid, each in water; the bifluoride melt, the hydrogen difluoride ion
+    # beside a potassium, in hydrofluoric acid
+    f = formula('carbon_monoxide', 'CO', fluids=mr('carbon_monoxide'))
+    f.branch(f.atom('C', 0, 0), 'O', 0, 1.2, order=3)
+    f = formula('nickel_carbonyl', 'Ni(CO)4', fluids=mr('nickel_carbonyl'))
+    ni = f.atom('Ni', 0, 0)
+    for angle in (45, 135, 225, 315):
+        f.branch(ni, 'CO', angle, 1.3)
+    f = formula('molybdenite_fumes', 'SO2 + Re2O7', fluids=mr('molybdenite_fumes'))
+    s = f.atom('S', 0, 0)
+    for angle in (210, 330):
+        f.branch(s, 'O', angle, order=2)
+    f.sign('+', 1.9, 0)
+    f.atom('Re2O7', 3.6, 0)
+    for name, symbol, fluid in (('manganese_sulfate', 'Mn', 'manganese_liquor'),
+                                ('cobalt_sulfate', 'Co', 'cobalt_liquor')):
+        f = formula(name, symbol + 'SO4 in H2O', fluids=mr(fluid))
+        f.atom(symbol, 0, 0, charge='2+')
+        s = f.atom('S', 3.3, 0)
+        f.branch(s, 'O', 90, order=2)
+        f.branch(s, 'O', 270, order=2)
+        f.branch(s, 'O', 0, charge='-')
+        f.branch(s, 'O', 180, charge='-')
+        f.sign('+', 5.6, 0)
+        water_molecule(f, 7.1, -0.3)
+    f = formula('perrhenic_acid', 'HReO4 in H2O', fluids=mr('rhenium_liquor'))
+    f.atom('H', 0, 0, charge='+')
+    re = f.atom('Re', 3.3, 0)
+    f.branch(re, 'O', 90, order=2)
+    f.branch(re, 'O', 270, order=2)
+    f.branch(re, 'O', 0, order=2)
+    f.branch(re, 'O', 180, charge='-')
+    f.sign('+', 5.6, 0)
+    water_molecule(f, 7.1, -0.3)
+    f = formula('potassium_bifluoride', 'KHF2 in HF', fluids=mr('potassium_bifluoride'))
+    f.atom('K', 0, 0, charge='+')
+    fl = f.atom('F', 1.9, 0)
+    h = f.branch(fl, 'H', 0)
+    f.bracket([fl, h, f.branch(h, 'F', 0)], sup='-')
+    f.sign('+', 5.6, 0)
+    f.branch(f.atom('H', 6.9, 0), 'F', 0)
+    # and their solids: the ores, chromite a spinel as magnetite is, and wolframite and pentlandite each written
+    # doubled so their counts stay whole, as armalcolite is, iron and manganese, or iron and nickel, in equal parts
+    f = formula('chromite', 'FeCr2O4', mr('chromite'))
+    f.atom('Fe', 0, 0, charge='2+')
+    f.atom('Cr', 2.2, 0, charge='3+', count='2')
+    f.atom('O', 4.4, 0, charge='2-', count='4')
+    f = formula('pentlandite', 'Fe9Ni9S16', mr('pentlandite'))
+    f.atom('Fe', 0, 0, count='9')
+    f.atom('Ni', 2.4, 0, count='9')
+    f.atom('S', 4.6, 0, count='16')
+    f = formula('molybdenite', 'MoS2', mr('molybdenite'))
+    mo = f.atom('Mo', 0, 0, charge='4+')
+    for x in (-1.7, 1.8):
+        f.bond(mo, f.atom('S', x, 0, charge='2-'), 0)
+    f = formula('wolframite', 'FeMnW2O8', mr('wolframite'))
+    f.atom('Fe', 0, 0, charge='2+')
+    f.atom('Mn', 1.8, 0, charge='2+')
+    f.atom('W', 3.9, 0, charge='6+', count='2')
+    f.atom('O', 6.2, 0, charge='2-', count='8')
+    # the salts the metals are won through: the chromate and tungstate, each a metal amid four oxygens, two of them
+    # double bonded, as a sulfate's sulfur is; the carbonates; the oxides the fire leaves, manganese's and cobalt's
+    # spinels as magnetite is; ammonium perrhenate, and the fluoride
+    for name, symbol, item in (('sodium_chromate', 'Cr', 'sodium_chromate'),
+                               ('sodium_tungstate', 'W', 'sodium_tungstate')):
+        f = formula(name, f'Na2{symbol}O4', mr(item))
+        f.atom('Na', 0, 0, charge='+', count='2')
+        metal = f.atom(symbol, 3.3, 0)
+        f.branch(metal, 'O', 90, order=2)
+        f.branch(metal, 'O', 270, order=2)
+        f.branch(metal, 'O', 0, charge='-')
+        f.branch(metal, 'O', 180, charge='-')
+    f = formula('chromium_oxide', 'Cr2O3', mr('chromium_oxide'))
+    cr_ = [f.atom('Cr', 0.85 + 1.7 * i, 0, charge='3+') for i in range(2)]
+    o = [f.atom('O', 1.7 * i, 1.4, charge='2-') for i in range(3)]
+    for i, a in enumerate(cr_):
+        f.bond(a, o[i], 0)
+        f.bond(a, o[i + 1], 0)
+    for name, symbol in (('manganese_carbonate', 'Mn'), ('cobalt_carbonate', 'Co')):
+        f = formula(name, symbol + 'CO3', mr(name))
+        f.atom(symbol, 0, 0, charge='2+')
+        c = f.atom('C', 2.8, 0.2)
+        f.branch(c, 'O', 90, order=2)
+        for angle in (210, 330):
+            f.branch(c, 'O', angle, charge='-')
+    for name, symbol in (('manganese_oxide', 'Mn'), ('cobalt_oxide', 'Co')):
+        f = formula(name, symbol + '3O4', mr(name))
+        f.atom(symbol, 0, 0, charge='2+')
+        f.atom(symbol, 2.2, 0, charge='3+', count='2')
+        f.atom('O', 4.4, 0, charge='2-', count='4')
+    f = formula('nickel_oxide', 'NiO', mr('nickel_calcine'))
+    f.bond(f.atom('Ni', 0, 0, charge='2+'), f.atom('O', 1.8, 0, charge='2-'), 0)
+    for name, symbol in (('molybdenum_trioxide', 'Mo'), ('tungsten_trioxide', 'W')):
+        f = formula(name, symbol + 'O3', mr(name.split('_')[0] + '_oxide'))
+        f.atom(symbol, 0, 0, charge='6+')
+        f.atom('O', 2.4, 0, charge='2-', count='3')
+    f = formula('ammonium_perrhenate', 'NH4ReO4', mr('ammonium_perrhenate'))
+    n = f.atom('N', 0, 0, charge='+')
+    for angle in (0, 90, 180, 270):
+        f.branch(n, 'H', angle)
+    re = f.atom('Re', 3.6, 0)
+    f.branch(re, 'O', 90, order=2)
+    f.branch(re, 'O', 270, order=2)
+    f.branch(re, 'O', 0, order=2)
+    f.branch(re, 'O', 180, charge='-')
+    f = formula('potassium_fluoride', 'KF', mr('potassium_fluoride'))
+    f.bond(f.atom('K', 0, 0, charge='+'), f.atom('F', 1.8, 0, charge='-'), 0)
+
     # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
     # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
 
@@ -10410,6 +10540,12 @@ if __name__ == '__main__':
     # membrane; after gen_refinery, whose ammonium chloride it takes, and before gen_elements, whose tags take its items
     import gen_platinum
     gen_platinum.run(sys.modules[__name__])
+    # the hard metals (0.127.0): chromium and manganese by thermite, cobalt, molybdenum, tungsten and rhenium by
+    # hydrogen, nickel by its carbonyl, fluorine by the Electrolyser in a nickel vat, and the Nichrome and Tungsten
+    # Heaters and the Sintering Clamp; after gen_platinum and gen_ores, whose chalcopyrite and cassiterite give its
+    # molybdenite and wolframite, and before gen_elements, whose tags take its items
+    import gen_hard_metals
+    gen_hard_metals.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

@@ -111,6 +111,7 @@ public class ModFluidBlocks {
 			case IRON -> MapColor.METAL;
 			case STEEL -> MapColor.COLOR_GRAY;
 			case ALUMINIUM -> MapColor.CLAY;
+			case NICKEL -> MapColor.COLOR_LIGHT_GRAY;
 		};
 	}
 
@@ -118,7 +119,7 @@ public class ModFluidBlocks {
 	private static float hardness(FluidPartMaterial material) {
 		return switch (material) {
 			case BRASS, ALUMINIUM -> 1.5f;
-			case IRON -> 2f;
+			case IRON, NICKEL -> 2f;
 			case STEEL -> 3f;
 		};
 	}

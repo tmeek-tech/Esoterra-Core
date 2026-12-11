@@ -1,0 +1,20 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:nickel_cylinder"
+    },
+    {
+      "fluid": "esoterra_core:fluorine",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:fluorine_cylinder"
+    }
+  ],
+  "min_speed": 128,
+  "heat": "cold",
+  "processingTime": 100
+}

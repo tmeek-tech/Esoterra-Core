@@ -104,6 +104,11 @@ public class ModTags {
 		public static final TagKey<Fluid> BURNS_ALUMINIUM = tag("burns_aluminium");
 		/** Crumbles aluminium (0.124.0): liquid gallium. See {@link com.mcremix.fluids.FluidHeat#crumbles}. */
 		public static final TagKey<Fluid> CRUMBLES_ALUMINIUM = tag("crumbles_aluminium");
+		/**
+		 * Eats every pipe, pump and tank but nickel's (0.127.0, card 55's pick): fluorine. See
+		 * {@link com.mcremix.fluids.FluidHeat#attacks}.
+		 */
+		public static final TagKey<Fluid> EATS_METAL = tag("eats_metal");
 
 		private static TagKey<Fluid> tag(String path) {
 			return TagKey.create(Registries.FLUID, McRemix.asResource(path));

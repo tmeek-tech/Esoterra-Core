@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "esoterra_core:hydrofluoric_acid",
-    "esoterra_core:flowing_hydrofluoric_acid"
+    "esoterra_core:flowing_hydrofluoric_acid",
+    "esoterra_core:fluorine",
+    "esoterra_core:flowing_fluorine",
+    "esoterra_core:potassium_bifluoride",
+    "esoterra_core:flowing_potassium_bifluoride"
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "type": "esoterra_core:coiling",
+  "processingTime": 300,
+  "colour": "#bcb8b0",
+  "ingredients": [
+    {
+      "tag": "forge:wires/nichrome"
+    },
+    {
+      "tag": "forge:wires/nichrome"
+    },
+    {
+      "tag": "forge:wires/nichrome"
+    },
+    {
+      "tag": "forge:wires/nichrome"
+    },
+    {
+      "item": "esoterra_core:fire_brick"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:nichrome_coil"
+    }
+  ]
+}
