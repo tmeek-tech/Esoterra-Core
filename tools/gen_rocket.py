@@ -701,7 +701,7 @@ def lang():
         # the rocket's upgrades (0.54.0): a second fuel and stages
         'block.esoterra_core.rocket_hydrogen_tank': 'Rocket Hydrogen Tank',
         'block.esoterra_core.rocket_hydrogen_tank.tooltip.summary': (
-            'Holds _12,000 mB_ of _liquid hydrogen_ under quilted blankets. Kilo for kilo it is worth _38%_ more than '
+            'Holds _12,000 mB_ of _liquid hydrogen_ under quilted blankets. Kilo for kilo it is worth _38%%_ more than '
             "kerosene, but takes nearly _three times_ the room, and it _boils off_ while it waits: _4 mB_ a second."),
         'block.esoterra_core.rocket_decoupler': 'Rocket Decoupler',
         'block.esoterra_core.rocket_decoupler.tooltip.summary': (

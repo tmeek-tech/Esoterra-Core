@@ -1,0 +1,20 @@
+{
+  "type": "esoterra_core:electrolysis",
+  "charge": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:molten_lithium_chloride",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:molten_lithium",
+      "amount": 45
+    },
+    {
+      "fluid": "esoterra_core:chlorine",
+      "amount": 50
+    }
+  ]
+}

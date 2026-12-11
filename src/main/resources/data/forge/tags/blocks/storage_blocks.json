@@ -15,6 +15,7 @@
     "esoterra_core:thallium_block",
     "esoterra_core:platinum_block",
     "esoterra_core:palladium_block",
-    "esoterra_core:nickel_block"
+    "esoterra_core:nickel_block",
+    "esoterra_core:lithium_block"
   ]
 }

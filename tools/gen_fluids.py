@@ -235,6 +235,25 @@ LOOKS = {
     'cobalt_liquor': {'kind': 'clear', 'body': 0xC8506E, 'alpha': 195, 'light': 0xF6B4C6},
     'rhenium_liquor': {'kind': 'clear', 'body': 0xECE8D0, 'alpha': 150, 'light': 0xFFFFFF},
     'potassium_bifluoride': {'kind': 'clear', 'body': 0xE4ECE6, 'alpha': 170, 'light': 0xFFFFFF},
+    # ----- the pegmatites (0.128.0): the sulfate liquors clear and nearly colourless, lepidolite's with the faintest
+    # pink of its mica, pollucite's a faint warm grey; the hydroxides clear; molten lithium chloride a melt glowing a
+    # little cooler than magnesium chloride's, as it melts lower, at 605 C; rubidium's and caesium's vapours thin hazes
+    # the colours their flames burn, red-violet and blue-violet, as potassium's is; phosphorus pentafluoride and
+    # ethylene oxide colourless gases; ethylene carbonate a clear, oily liquid; the electrolyte the faint straw it
+    # takes in a cell
+    'lithium_liquor': {'kind': 'clear', 'body': 0xE8EEF0, 'alpha': 150, 'light': 0xFFFFFF},
+    'lepidolite_liquor': {'kind': 'clear', 'body': 0xEEDCE8, 'alpha': 160, 'light': 0xFFF6FA},
+    'pollucite_liquor': {'kind': 'clear', 'body': 0xE8E4DA, 'alpha': 160, 'light': 0xFFFFFF},
+    'alum_liquor': {'kind': 'clear', 'body': 0xECECE6, 'alpha': 150, 'light': 0xFFFFFF},
+    'rubidium_hydroxide': {'kind': 'clear', 'body': 0xEAEEEE, 'alpha': 145, 'light': 0xFFFFFF},
+    'caesium_hydroxide': {'kind': 'clear', 'body': 0xEEEEEA, 'alpha': 145, 'light': 0xFFFFFF},
+    'molten_lithium_chloride': {'kind': 'melt', 'body': 0xE87C34, 'light': 0xFFECBA, 'deep': 0xBE5016},
+    'rubidium_vapour': {'kind': 'gas', 'body': 0xE2C2E2, 'alpha': (80, 120)},
+    'caesium_vapour': {'kind': 'gas', 'body': 0xCCCCF0, 'alpha': (80, 120)},
+    'phosphorus_pentafluoride': {'kind': 'gas', 'body': 0xEEF0EE, 'alpha': (100, 140)},
+    'ethylene_oxide': {'kind': 'gas', 'body': 0xF0F0EC, 'alpha': (90, 130)},
+    'ethylene_carbonate': {'kind': 'oily', 'body': 0xEEEEE6, 'alpha': 150, 'light': 0xFFFFFF},
+    'lithium_electrolyte': {'kind': 'clear', 'body': 0xEEEAD0, 'alpha': 160, 'light': 0xFFFFF4},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

@@ -1,0 +1,27 @@
+{
+  "formula": "RbCl",
+  "items": [
+    "esoterra_core:rubidium_chloride"
+  ],
+  "atoms": [
+    {
+      "l": "Rb",
+      "x": 0,
+      "y": 0,
+      "q": "+"
+    },
+    {
+      "l": "Cl",
+      "x": 1.6,
+      "y": 0,
+      "q": "-"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      0
+    ]
+  ]
+}

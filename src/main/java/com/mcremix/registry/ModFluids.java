@@ -21,6 +21,8 @@ import com.mcremix.fluids.MoltenMetalType;
 import com.mcremix.fluids.MoltenSulfurBlock;
 import com.mcremix.fluids.RoughMetalBlock;
 import com.mcremix.fluids.SodiumBlock;
+import com.mcremix.fluids.AlkaliMetalBlock;
+import com.mcremix.pegmatites.LithiumFizz;
 import com.mcremix.fluids.VinegarBlock;
 import com.mcremix.fluids.Spills;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -100,6 +102,9 @@ public class ModFluids {
 					// potassium (0.122.0) goes off harder, in a lilac flame
 					: chemical == Chemical.MOLTEN_POTASSIUM
 						? new SodiumBlock(source, p, SodiumBlock.POTASSIUM_BANG, true)
+					// rubidium and caesium (0.128.0) burn in air, and go off harder still in water
+					: chemical == Chemical.MOLTEN_RUBIDIUM ? AlkaliMetalBlock.rubidium(source, p)
+					: chemical == Chemical.MOLTEN_CAESIUM ? AlkaliMetalBlock.caesium(source, p)
 					: chemical == Chemical.CRUDE_OIL ? new CrudeOilBlock(source, p)
 					// bromine (0.123.0) fumes away into a heavy red-brown cloud
 					: chemical == Chemical.BROMINE ? new BromineBlock(source, p)
@@ -196,7 +201,12 @@ public class ModFluids {
 					(level, pos, relative, fluid) -> level.getFluidState(relative).getFluidType() == ForgeMod.WATER_TYPE.get()
 						|| level.getFluidState(pos.below()).getFluidType() == ForgeMod.WATER_TYPE.get(),
 					(level, pos, relative, fluid) -> {
-						if (level instanceof ServerLevel server)
+						if (!(level instanceof ServerLevel server))
+							return;
+						// lithium (0.128.0) doesn't set in water: it fizzes away into lithium hydroxide
+						if (metal == MoltenMetal.LITHIUM)
+							LithiumFizz.fizzAway(server, pos);
+						else
 							Spills.quench(server, pos, metal);
 					}));
 	}

@@ -1,0 +1,308 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "pegmatites"
+	group: ""
+	icon: "esoterra_core:lithium_battery"
+	id: "4B16665EFEF2C094"
+	images: [ ]
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"044997E51492AF72"
+			]
+			description: [
+				"Pegmatite cuts the rock in steep pale dikes a few blocks thick, from y -32 up to 64, most often under hills, mountains and cold uplands. It's granite's last melt, so wet and slow to cool that its crystals grew huge."
+				""
+				"Pale green spodumene grows all through a dike, lilac lepidolite here and there, and white pollucite along its middle where it's thickest. The rock itself polishes and cuts like granite."
+				""
+				"Australia's Greenbushes pegmatite, dug for tin from 1888, is now the biggest lithium mine in hard rock anywhere."
+			]
+			id: "4BAA6D9CEE47462E"
+			rewards: [ ]
+			subtitle: "Granite with giant crystals"
+			tasks: [
+				{
+					id: "129EA0040BFA33BD"
+					item: "esoterra_core:spodumene"
+					type: "item"
+				}
+			]
+			title: "Pegmatite"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4BAA6D9CEE47462E"
+				"5CF0F2FE999D2187"
+				"1507D5C8C34759E1"
+				"2F5032893F65C980"
+			]
+			description: [
+				"Fire spodumene &cSearing&r and its crystals swell open, loose enough for hot sulfuric acid in a heated basin to leach the lithium out. Stir soda ash into that liquor, heated, and lithium carbonate comes down: the white powder lithium is sold as."
+				""
+				"In 1949 an Australian doctor found that lithium salts calm mania, and the carbonate is still prescribed for it."
+			]
+			id: "2250617A38F61AA3"
+			rewards: [ ]
+			subtitle: "Roasted, leached, brought down"
+			tasks: [
+				{
+					id: "665253BC57B8F532"
+					item: "esoterra_core:lithium_carbonate"
+					type: "item"
+				}
+			]
+			title: "Lithium Carbonate"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2250617A38F61AA3"
+				"235B86F05A44489C"
+				"4EA5CCF85AF6EEFD"
+			]
+			description: [
+				"Hydrochloric acid turns the carbonate into lithium chloride, giving off carbon dioxide. Melt the chloride &6Hot&r and an Electrolyser splits it as it splits molten salt: lithium at one electrode, chlorine at the other. That's how Bunsen and Matthiessen freed the first real lump of it, in 1855."
+				""
+				"It floats on water and fizzes away in it, so keep it dry."
+			]
+			id: "68AB5AD33FF2D56C"
+			rewards: [ ]
+			subtitle: "The lightest metal"
+			tasks: [
+				{
+					id: "14B8AB18A2D854C2"
+					item: "esoterra_core:lithium_ingot"
+					type: "item"
+				}
+			]
+			title: "Lithium"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4BAA6D9CEE47462E"
+				"1507D5C8C34759E1"
+				"42115E5A5C8D65E6"
+			]
+			description: [
+				"Leach lepidolite in hot sulfuric acid and leave the liquor still in a basin or vat: an alum of potassium and rubidium settles out, and what's left is lithium liquor. Dissolve that alum in hot water and let it settle again, and rubidium alum comes out ahead of potash alum, being the less soluble. Potash alum fired &cSearing&r leaves alumina."
+				""
+				"Pollucite leached the same way settles caesium alum at once, the least soluble alum of all."
+			]
+			id: "02DFE658392E2673"
+			rewards: [ ]
+			subtitle: "Settled out a metal at a time"
+			tasks: [
+				{
+					id: "2DB1D66612440532"
+					item: "esoterra_core:rubidium_alum"
+					type: "item"
+				}
+			]
+			title: "Alums"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"02DFE658392E2673"
+				"2F5032893F65C980"
+				"235B86F05A44489C"
+				"29E9B28C439CF5B5"
+				"1575D98197519990"
+				"3DF657EDB3006F1C"
+			]
+			description: [
+				"Stir rubidium alum with slaked lime and water: the lime takes its sulfate and aluminium and leaves rubidium hydroxide, which hydrochloric acid, heated, turns into rubidium chloride. Lay the chloride in a &cSearing&r Steel Furnace and pump in molten calcium: it takes the chlorine, and rubidium boils off for a Steel Condenser to catch, as sodium boils potassium off."
+				""
+				"A Pressurizer seals it in a glass ampoule, as it's sold. Poured out, it catches fire in the air, and in water it goes off harder than potassium."
+			]
+			id: "403011AD07F34805"
+			rewards: [ ]
+			subtitle: "Boiled out by calcium"
+			tasks: [
+				{
+					id: "691525B8E317D1F6"
+					item: "esoterra_core:rubidium_ampoule"
+					type: "item"
+				}
+			]
+			title: "Rubidium"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"403011AD07F34805"
+			]
+			description: [
+				"Caesium alum takes rubidium's road, from lime to calcium to the ampoule. Caesium melts at 28 °C, a hot summer's day, and in water it goes off as hard as TNT."
+				""
+				"Pollucite is named for Pollux: on Elba it turned up beside a mineral named for his twin, Castor."
+			]
+			id: "6FB41CA3E2D762B7"
+			rewards: [ ]
+			subtitle: "Rubidium, only more so"
+			tasks: [
+				{
+					id: "1F97D048848320AA"
+					item: "esoterra_core:caesium_ampoule"
+					type: "item"
+				}
+			]
+			title: "Caesium"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"2250617A38F61AA3"
+				"2E286238D7178CF4"
+				"20CA7C2F0C25119A"
+				"028B0660FD4BDF35"
+			]
+			description: [
+				"Grind lithium carbonate with cobalt oxide and fire the blend &cSearing&r for lithium cobalt oxide, found in 1980 in John Goodenough's lab at Oxford. A Deployer spreads it on aluminium sheet for the positive plate. Petroleum coke on copper sheet makes the negative plate, which soaks the lithium up between its layers as the cell charges."
+			]
+			id: "5C8922A2FD3F6490"
+			rewards: [ ]
+			subtitle: "Cobalt on aluminium, coke on copper"
+			tasks: [
+				{
+					id: "1C12968DC95DD2EC"
+					item: "esoterra_core:cathode_sheet"
+					type: "item"
+				}
+				{
+					id: "4149A9DB8A605661"
+					item: "esoterra_core:anode_sheet"
+					type: "item"
+				}
+			]
+			title: "The Plates"
+			x: 3.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"5C8922A2FD3F6490"
+				"50BDB9AB61AE564C"
+				"6AEF9F7DC91405D5"
+			]
+			description: [
+				"Press polyethylene into separator film, thin and full of pores: it keeps the plates apart and lets the lithium through. The Coil Winder rolls a positive plate, a negative one and two films up tight, into what cell makers really do call a jelly roll."
+			]
+			id: "35130E8FA2611D7D"
+			rewards: [ ]
+			subtitle: "Wound up tight"
+			tasks: [
+				{
+					id: "70EE0EDA61BE7B82"
+					item: "esoterra_core:jelly_roll"
+					type: "item"
+				}
+			]
+			title: "The Jelly Roll"
+			x: 5.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"2250617A38F61AA3"
+				"22EB05065EB4F1B6"
+				"7C90E12CC204F582"
+				"1B81ED06F8F94D10"
+				"50BDB9AB61AE564C"
+				"4E069455AC7A5FE8"
+				"375D7A237188C0B5"
+				"764E14D4DF0D32B5"
+			]
+			description: [
+				"Hydrofluoric acid turns lithium carbonate into lithium fluoride. Pipe fluorine into a Pressurizer over red phosphorus for phosphorus pentafluoride, and the fluoride takes that up in a vat as the cell's salt."
+				""
+				"Ethylene and oxygen over silver in a &eWarm&r Steel Furnace make ethylene oxide, and carbon dioxide stirred into that in a vat gives ethylene carbonate. Mix the salt into it for the electrolyte."
+				""
+				"Both gases sicken whoever breathes them, and ethylene oxide flashes at a flame: keep them in their pipes."
+			]
+			id: "6D7AAEE7A9F25507"
+			rewards: [ ]
+			subtitle: "A salt in a solvent"
+			tasks: [
+				{
+					id: "6FE0A6B36B217409"
+					item: "esoterra_core:lithium_electrolyte_bucket"
+					type: "item"
+				}
+			]
+			title: "The Electrolyte"
+			x: 1.75d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"35130E8FA2611D7D"
+				"6D7AAEE7A9F25507"
+			]
+			description: [
+				"Can a jelly roll in aluminium sheet, fill it with electrolyte and press it shut, all on one belt. Charging drives the lithium out of the cobalt oxide and into the coke; using it lets the lithium run back."
+				""
+				"Sony sold the first in 1991, in a camcorder, built just this way."
+			]
+			id: "25717381333AB68D"
+			rewards: [ ]
+			subtitle: "Canned, filled and pressed"
+			tasks: [
+				{
+					id: "6E6C13947B4890FE"
+					item: "esoterra_core:lithium_cell"
+					type: "item"
+				}
+			]
+			title: "The Lithium Cell"
+			x: 5.25d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"25717381333AB68D"
+				"2EDD577252068B26"
+				"4729FBD287EEDB34"
+			]
+			description: [
+				"Six cells in an aluminium casing, strapped together with nickel sheet: a Lithium Battery, holding eight times what Power Grid's Battery does, at any heat. It comes 30% charged, as lithium batteries are shipped."
+				""
+				"Nothing in it stops the charge: whatever goes in past full turns to heat, so let a Threshold Switch on it stop the generator through a clutch. At 150 °C it runs away, venting smoke and then burning for up to forty seconds, setting fires and heating any battery against it. Crush the burnt shell for some of its cobalt back."
+				""
+				"&7Ponder: the lithium battery.&r"
+				""
+				"&7Goggles show its charge and its heat.&r"
+			]
+			id: "55AA84F142903CFC"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Eight Batteries in one"
+			tasks: [
+				{
+					id: "7D48B0CEA7F302D9"
+					item: "esoterra_core:lithium_battery"
+					type: "item"
+				}
+			]
+			title: "The Lithium Battery"
+			x: 7.0d
+			y: -3.5d
+		}
+	]
+	subtitle: [
+		"Lithium, rubidium and caesium"
+	]
+	title: "The Pegmatites"
+}

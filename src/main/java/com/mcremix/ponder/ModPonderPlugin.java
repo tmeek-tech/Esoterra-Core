@@ -34,6 +34,7 @@ import com.mcremix.registry.ModPlatinum;
 import com.mcremix.registry.ModRefineryUses;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModPowerGrid;
+import com.mcremix.registry.ModPegmatites;
 import com.mcremix.registry.ModSilicon;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -221,6 +222,9 @@ public class ModPonderPlugin implements PonderPlugin {
 		entries.forComponents(ModPowerGrid.SODIUM_SULFUR_BATTERY, ModPowerGrid.BETA_ALUMINA_TUBE)
 			.addStoryBoard("sodium_sulfur_battery/intro", BatteryScenes::sodiumSulfur, HEAT,
 				PowerGridPonderTags.ELECTRIC_DEVICES);
+		// the lithium battery (0.128.0): its overcharge and runaway
+		entries.forComponents(ModPegmatites.LITHIUM_BATTERY)
+			.addStoryBoard("lithium_battery/intro", BatteryScenes::lithium, HEAT, PowerGridPonderTags.ELECTRIC_DEVICES);
 		ItemProviderEntry<?> saltWater = ModFluids.chemical(Chemical.SALT_WATER).bucket();
 		ItemProviderEntry<?> liquor = ModFluids.chemical(Chemical.BAUXITE_LIQUOR).bucket();
 		entries.forComponents(saltWater, ModItems.ALUMINA)

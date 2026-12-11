@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "esoterra_core:block/polished_pegmatite",
+    "top": "esoterra_core:block/polished_pegmatite",
+    "side": "esoterra_core:block/polished_pegmatite"
+  }
+}

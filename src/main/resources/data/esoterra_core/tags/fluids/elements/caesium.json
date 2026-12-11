@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:molten_caesium",
+    "esoterra_core:flowing_molten_caesium",
+    "esoterra_core:caesium_vapour",
+    "esoterra_core:flowing_caesium_vapour"
+  ]
+}

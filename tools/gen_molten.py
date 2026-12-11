@@ -225,6 +225,15 @@ LOOKS = {
                'skins': (0.7, 0.25), 'sheen': (0xFFF6E2, 0.35)},
     'nichrome': {'kind': 'glow', 'ramp': [0xE8863C, 0xFFAE5E, 0xFFCE8E, 0xFFE6BE, 0xFFF8EA], 'tone': 0.58,
                  'swing': 0.8, 'skins': (0.85, 0.3), 'sheen': (0xFFF0D6, 0.3)},
+    # the pegmatites (0.128.0): three alkali metals, none near a glow. Lithium melts at 180 C, a soft silver mirror
+    # skinning over with the dull mauve-grey of its nitride; rubidium (a chemical: gen_assets' CHEMICALS) at 39 C, a
+    # mirror like potassium's tarnishing a faint rose; caesium at 28 C, the one pale gold mirror
+    'lithium': {'kind': 'mirror', 'ramp': [0x86888C, 0xA2A4A8, 0xBEC0C4, 0xD8DADC, 0xF0F1F2], 'tone': 0.56,
+                'dross': (0x8E8286, 0.85, 0.12)},
+    'rubidium': {'kind': 'mirror', 'ramp': [0x8A8A94, 0xA6A6B0, 0xC2C2CA, 0xDCDCE2, 0xF2F2F6], 'tone': 0.55,
+                 'dross': (0xD4B8C8, 0.8, 0.1)},
+    'caesium': {'kind': 'mirror', 'ramp': [0x9A8250, 0xBAA068, 0xD6BC86, 0xECD6A6, 0xFAEECC], 'tone': 0.55,
+                'contrast': 1.6},
 }
 
 

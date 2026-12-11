@@ -1,0 +1,28 @@
+{
+  "type": "create:crushing",
+  "processingTime": 250,
+  "ingredients": [
+    {
+      "item": "esoterra_core:burnt_lithium_battery"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:cobalt_oxide",
+      "count": 2
+    },
+    {
+      "item": "esoterra_core:cobalt_oxide",
+      "chance": 0.5
+    },
+    {
+      "item": "esoterra_core:aluminium_nugget",
+      "count": 4
+    },
+    {
+      "item": "create:copper_nugget",
+      "count": 3,
+      "chance": 0.75
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:molten_rubidium",
+    "esoterra_core:flowing_molten_rubidium",
+    "esoterra_core:rubidium_vapour",
+    "esoterra_core:flowing_rubidium_vapour"
+  ]
+}

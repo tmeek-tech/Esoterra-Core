@@ -43,6 +43,11 @@ import java.util.List;
  * <p>Since 0.127.0 (the hard metals, the element goal's sixth stage) the deep layered rock ilmenite lies in holds two
  * more, as the Bushveld and Sudbury do: chromite, chromium's black ore, in thin seams, and pentlandite, nickel's bronze
  * sulfide, in pods at the rock's base with chalcopyrite through them, sunk there as heavy drops of molten sulfide.
+ *
+ * <p>Since 0.128.0 (the pegmatites, the element goal's seventh stage) three grow in pegmatite alone, the coarse pale
+ * rock of the dikes the last of a granite's melt set in: spodumene, lithium's ore, in pale laths; lepidolite, the lilac
+ * mica that holds lithium and rubidium; and in the heart of a dike, pollucite, white and glassy, the one ore of
+ * caesium, as at Tanco in Manitoba and Bikita in Zimbabwe.
  */
 public enum Mineral {
 	BOG_IRON("bog_iron", Tier.SHOVEL, "esoterra_core:bog_iron", 1, 1, MUD, CLAY, DIRT, GRAVEL),
@@ -85,7 +90,10 @@ public enum Mineral {
 	CHROMITE("chromite", Tier.STONE, "esoterra_core:chromite", 1, 1, DEEPSLATE, TUFF, BASALT, SMOOTH_BASALT, BLACKSTONE,
 		SCORCHIA, SCORIA),
 	PENTLANDITE("pentlandite", Tier.STONE, "esoterra_core:pentlandite", 1, 1, DEEPSLATE, TUFF, BASALT, SMOOTH_BASALT,
-		BLACKSTONE, SCORCHIA, SCORIA);
+		BLACKSTONE, SCORCHIA, SCORIA),
+	SPODUMENE("spodumene", Tier.STONE, "esoterra_core:spodumene", 1, 1, PEGMATITE),
+	LEPIDOLITE("lepidolite", Tier.STONE, "esoterra_core:lepidolite", 1, 1, PEGMATITE),
+	POLLUCITE("pollucite", Tier.IRON, "esoterra_core:pollucite", 1, 1, PEGMATITE);
 
 	/** What it takes to mine one for its drops: a shovel, a flint (stone-tier) pickaxe, an iron one, or any pickaxe. */
 	public enum Tier { NONE, SHOVEL, STONE, IRON }

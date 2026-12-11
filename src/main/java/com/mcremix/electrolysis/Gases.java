@@ -6,9 +6,11 @@ import com.mcremix.fluids.AmmoniaCloud;
 import com.mcremix.fluids.ArgonCloud;
 import com.mcremix.fluids.ArsenicFumeCloud;
 import com.mcremix.fluids.BlastFurnaceGasCloud;
+import com.mcremix.fluids.AlkaliMetalBlock;
 import com.mcremix.fluids.ButadieneCloud;
 import com.mcremix.fluids.CarbonDioxideCloud;
 import com.mcremix.fluids.CarbonMonoxideCloud;
+import com.mcremix.fluids.EthyleneOxideCloud;
 import com.mcremix.fluids.FluorineCloud;
 import com.mcremix.fluids.NickelCarbonylCloud;
 import com.mcremix.fluids.Chemical;
@@ -22,6 +24,7 @@ import com.mcremix.fluids.NitrogenCloud;
 import com.mcremix.fluids.NitrogenDioxideCloud;
 import com.mcremix.fluids.OsmiumTetroxideCloud;
 import com.mcremix.fluids.OxygenCloud;
+import com.mcremix.fluids.PhosphorusPentafluorideCloud;
 import com.mcremix.fluids.RutheniumTetroxideCloud;
 import com.mcremix.fluids.SeleniumDioxideCloud;
 import com.mcremix.fluids.SourGasCloud;
@@ -58,6 +61,9 @@ import org.joml.Vector3f;
  * draw off.
  */
 public class Gases {
+	/** Potassium's flame, lilac, as red, green and blue. */
+	private static final Vector3f LILAC = new Vector3f(0.78f, 0.6f, 1f);
+
 	public static void escape(ServerLevel level, Vec3 at, List<FluidStack> gases) {
 		for (FluidStack gas : gases) {
 			Chemical chemical = Chemical.of(gas.getFluid());
@@ -118,7 +124,17 @@ public class Gases {
 			else if (chemical == Chemical.TITANIUM_TETRACHLORIDE)
 				fume(level, at, gas.getAmount());
 			else if (chemical == Chemical.POTASSIUM_VAPOUR)
-				flare(level, at, gas.getAmount());
+				flare(level, at, gas.getAmount(), LILAC);
+			// the pegmatites (0.128.0): rubidium and caesium burn off as potassium does, in their own flames' colours;
+			// ethylene oxide sinks and flashes at a flame; phosphorus pentafluoride fumes into hydrogen fluoride
+			else if (chemical == Chemical.RUBIDIUM_VAPOUR)
+				flare(level, at, gas.getAmount(), AlkaliMetalBlock.RUBIDIUM_FLAME);
+			else if (chemical == Chemical.CAESIUM_VAPOUR)
+				flare(level, at, gas.getAmount(), AlkaliMetalBlock.CAESIUM_FLAME);
+			else if (chemical == Chemical.ETHYLENE_OXIDE)
+				EthyleneOxideCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.PHOSPHORUS_PENTAFLUORIDE)
+				PhosphorusPentafluorideCloud.release(level, at, gas.getAmount());
 			else if (chemical != null && chemical.gas)
 				hiss(level, at);
 		}
@@ -138,13 +154,13 @@ public class Gases {
 
 	/**
 	 * Potassium vapour meets the air (0.122.0): it burns off at once in a lilac flash, potassium's flame colour, with a
-	 * puff of white smoke, its oxide, and sets alight anything standing in it.
+	 * puff of white smoke, its oxide, and sets alight anything standing in it. Rubidium's and caesium's (0.128.0) do the
+	 * same in theirs.
 	 */
-	private static void flare(ServerLevel level, Vec3 at, int amount) {
+	private static void flare(ServerLevel level, Vec3 at, int amount, Vector3f flame) {
 		level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.5f, 1.4f);
 		int puffs = Math.max(6, Math.min(48, amount / 10));
-		level.sendParticles(new DustParticleOptions(new Vector3f(0.78f, 0.6f, 1f), 1.6f), at.x, at.y + 0.3, at.z, puffs,
-			0.35, 0.25, 0.35, 0);
+		level.sendParticles(new DustParticleOptions(flame, 1.6f), at.x, at.y + 0.3, at.z, puffs, 0.35, 0.25, 0.35, 0);
 		level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.3, at.z, puffs / 3, 0.25, 0.2, 0.25, 0.01);
 		level.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 0.5, at.z, puffs / 4, 0.3, 0.2, 0.3, 0.02);
 		AABB flash = new AABB(at.x - 1, at.y - 0.5, at.z - 1, at.x + 1, at.y + 1.5, at.z + 1);

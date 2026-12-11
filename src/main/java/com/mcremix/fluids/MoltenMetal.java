@@ -11,6 +11,7 @@ import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModEarths;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModHardMetals;
+import com.mcremix.registry.ModPegmatites;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMetals;
 import com.mcremix.registry.ModOldMetals;
@@ -143,7 +144,15 @@ public enum MoltenMetal {
 	 * wire, so it has no nugget or block.
 	 */
 	NICHROME("nichrome", HeatLevel.BLAZING, 1700, 0xFFFFD39B, 15, MapColor.METAL,
-		() -> ModHardMetals.NICHROME_INGOT.get(), null, null);
+		() -> ModHardMetals.NICHROME_INGOT.get(), null, null),
+	/**
+	 * Lithium (0.128.0) melts at 181 °C, Warm: the lightest metal, a bright silver that skins over grey as the air
+	 * takes it. Meeting water it fizzes away into lithium hydroxide rather than setting
+	 * ({@link com.mcremix.pegmatites.LithiumFizz}).
+	 */
+	LITHIUM("lithium", HeatLevel.WARM, 480, 0xFFC1C2C5, 0, MapColor.METAL,
+		() -> ModPegmatites.LITHIUM_INGOT.get(), () -> ModPegmatites.LITHIUM_NUGGET.get(),
+		() -> ModPegmatites.LITHIUM_BLOCK.get().asItem());
 
 	public static final int INGOT = 90;
 	public static final int NUGGET = 10;

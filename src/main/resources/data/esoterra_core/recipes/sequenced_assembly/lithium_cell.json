@@ -1,0 +1,63 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "esoterra_core:jelly_roll"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "item": "esoterra_core:lithium_cell"
+    }
+  ],
+  "transitionalItem": {
+    "item": "esoterra_core:incomplete_lithium_cell"
+  },
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_lithium_cell"
+        },
+        {
+          "tag": "forge:plates/aluminium"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_lithium_cell"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_lithium_cell"
+        },
+        {
+          "fluid": "esoterra_core:lithium_electrolyte",
+          "amount": 50
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_lithium_cell"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_lithium_cell"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_lithium_cell"
+        }
+      ]
+    }
+  ]
+}

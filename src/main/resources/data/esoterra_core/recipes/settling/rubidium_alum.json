@@ -1,0 +1,18 @@
+{
+  "type": "esoterra_core:settling",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:alum_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:rubidium_alum"
+    },
+    {
+      "item": "esoterra_core:potash_alum"
+    }
+  ]
+}

@@ -193,6 +193,13 @@ public class ElementTests {
 			.forEach((id, symbol) -> items.put(item(McRemix.ID, id), symbol));
 		items.put(ModFluids.molten(MoltenMetal.GALLIUM).bucket().get(), "Ga");
 		items.put(ModFluids.molten(MoltenMetal.CADMIUM).bucket().get(), "Cd");
+		// the pegmatites (0.128.0): lithium in every form and its bucket, rubidium and caesium in their ampoules and
+		// buckets
+		Map.of("lithium_ingot", "Li", "lithium_nugget", "Li", "lithium_block", "Li", "rubidium_ampoule", "Rb",
+			"caesium_ampoule", "Cs").forEach((id, symbol) -> items.put(item(McRemix.ID, id), symbol));
+		items.put(ModFluids.molten(MoltenMetal.LITHIUM).bucket().get(), "Li");
+		items.put(ModFluids.chemical(Chemical.MOLTEN_RUBIDIUM).bucket().get(), "Rb");
+		items.put(ModFluids.chemical(Chemical.MOLTEN_CAESIUM).bucket().get(), "Cs");
 		items.forEach((item, symbol) -> {
 			Element e = index.of(new ItemStack(item));
 			h.assertTrue(e != null && e.symbol().equals(symbol),
@@ -206,7 +213,9 @@ public class ElementTests {
 			Map.entry(Chemical.MOLTEN_SODIUM, "Na"), Map.entry(Chemical.MERCURY, "Hg"),
 			Map.entry(Chemical.MERCURY_VAPOUR, "Hg"), Map.entry(Chemical.MOLTEN_POTASSIUM, "K"),
 			Map.entry(Chemical.POTASSIUM_VAPOUR, "K"), Map.entry(Chemical.BROMINE, "Br"), Map.entry(Chemical.KRYPTON, "Kr"),
-			Map.entry(Chemical.XENON, "Xe"));
+			Map.entry(Chemical.XENON, "Xe"), Map.entry(Chemical.MOLTEN_RUBIDIUM, "Rb"),
+			Map.entry(Chemical.RUBIDIUM_VAPOUR, "Rb"), Map.entry(Chemical.MOLTEN_CAESIUM, "Cs"),
+			Map.entry(Chemical.CAESIUM_VAPOUR, "Cs"));
 		chemicals.forEach((chemical, symbol) -> {
 			ModFluids.Liquid liquid = ModFluids.chemical(chemical);
 			for (var fluid : List.of(liquid.source().get(), liquid.flowing().get())) {
@@ -244,6 +253,9 @@ public class ElementTests {
 			item(McRemix.ID, "vanadium_slag"), item(McRemix.ID, "vanadium_oxide"), item(McRemix.ID, "vanadium_thermite"),
 			item(McRemix.ID, "germanium_oxide"), item(McRemix.ID, "acid_sludge"), item(McRemix.ID, "cadmium_sponge"),
 			item(McRemix.ID, "thallium_sponge"), item(McRemix.ID, "calaverite"), item(McRemix.ID, "telluride_frit"),
+			// the pegmatites' minerals and salts, and a lithium cell, whose lithium is in its cobalt oxide (0.128.0)
+			item(McRemix.ID, "spodumene"), item(McRemix.ID, "pollucite"), item(McRemix.ID, "lithium_carbonate"),
+			item(McRemix.ID, "rubidium_alum"), item(McRemix.ID, "lithium_cell"),
 			ModFluids.molten(MoltenMetal.STEEL).bucket().get(), ModFluids.molten(MoltenMetal.BRASS).bucket().get()))
 			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is no element on its own");
 		for (Chemical chemical : List.of(Chemical.AIR, Chemical.LIQUID_AIR, Chemical.HYDROGEN_CHLORIDE, Chemical.AMMONIA,
@@ -251,6 +263,8 @@ public class ElementTests {
 			Chemical.MOLTEN_MAGNESIUM_CHLORIDE,
 			// bromine still in its liquor, iodine still in its kelp's, and krypton with xenon in it (0.123.0)
 			Chemical.BROMINE_LIQUOR, Chemical.SPENT_BITTERN, Chemical.KELP_LIQUOR, Chemical.CRUDE_KRYPTON,
+			// lithium still in its chloride, and the cell's electrolyte (0.128.0)
+			Chemical.MOLTEN_LITHIUM_CHLORIDE, Chemical.LITHIUM_ELECTROLYTE,
 			// and the refinery's liquors and gases (0.124.0)
 			Chemical.SPENT_LIQUOR, Chemical.ZINC_LIQUOR, Chemical.RESIDUE_LIQUOR, Chemical.GERMANIUM_CHLORIDE,
 			Chemical.INDIUM_LIQUOR, Chemical.SELENIUM_DIOXIDE, Chemical.TELLURIDE_LIQUOR))

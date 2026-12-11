@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:caesium_hydroxide",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:caesium_chloride"
+    }
+  ],
+  "heatRequirement": "heated"
+}

@@ -1013,6 +1013,7 @@ def gen_textures():
     import art_refinery_uses  # noqa: F401  (the Flow Cell and the germanium transistor, 0.125.0)
     import art_platinum  # noqa: F401  (the platinum metals' blocks, wires and foil, the thermocouple and the membrane, 0.126.0)
     import art_hard_metals  # noqa: F401  (the hard metals' buttons, pellets, bars and cylinders, the heaters and the clamp, 0.127.0)
+    import art_pegmatites  # noqa: F401  (polished pegmatite, the block of lithium, the metal ampoules and the cell's parts, 0.128.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -3807,7 +3808,9 @@ MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zin
           ('gallium', 'warm'), ('cadmium', 'warm'), ('indium', 'warm'), ('thallium', 'warm'),
           # the hard metals (0.127.0, gen_hard_metals): nickel, laid down as pellets out of its carbonyl, and nichrome,
           # nickel with a quarter of chromium, both melting Blazing
-          ('nickel', 'blazing'), ('nichrome', 'blazing')]
+          ('nickel', 'blazing'), ('nichrome', 'blazing'),
+          # the pegmatites (0.128.0, gen_pegmatites): lithium, split out of its molten chloride, melting at 180 C
+          ('lithium', 'warm')]
 # Create's blocks that hold or carry fluid: copper, so rated Hot
 CREATE_FLUID_BLOCKS = ['create:fluid_pipe', 'create:encased_fluid_pipe', 'create:glass_fluid_pipe',
                        'create:mechanical_pump', 'create:smart_fluid_pipe', 'create:fluid_valve', 'create:fluid_tank',
@@ -4648,6 +4651,13 @@ CHEMICALS = (
     # potassium bifluoride, which the Electrolyser splits fluorine from
     'carbon_monoxide', 'nickel_carbonyl', 'fluorine', 'molybdenite_fumes', 'manganese_liquor', 'cobalt_liquor',
     'rhenium_liquor', 'potassium_bifluoride',
+    # the pegmatites (0.128.0, gen_pegmatites): the liquors spodumene, lepidolite, pollucite and the mixed alum give in
+    # acid or water, the hydroxides slaked lime turns the alums to, molten lithium chloride for the Electrolyser,
+    # rubidium and caesium as vapour and metals drawn as the molten metals are, and the lithium cell's electrolyte with
+    # what it is made of
+    'lithium_liquor', 'lepidolite_liquor', 'pollucite_liquor', 'alum_liquor', 'rubidium_hydroxide', 'caesium_hydroxide',
+    'molten_lithium_chloride', 'rubidium_vapour', 'caesium_vapour', 'molten_rubidium', 'molten_caesium',
+    'phosphorus_pentafluoride', 'ethylene_oxide', 'ethylene_carbonate', 'lithium_electrolyte',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -4657,9 +4667,11 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'compressed_oxygen', 'blast_furnace_gas', 'hot_blast', 'hot_compressed_hydrogen', 'compressed_hydrogen',
          'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes', 'potassium_vapour', 'krypton', 'xenon',
          'selenium_dioxide', 'osmium_tetroxide', 'ruthenium_tetroxide', 'methane', 'carbon_monoxide',
-         'nickel_carbonyl', 'fluorine', 'molybdenite_fumes'}
+         'nickel_carbonyl', 'fluorine', 'molybdenite_fumes', 'rubidium_vapour', 'caesium_vapour',
+         'phosphorus_pentafluoride', 'ethylene_oxide'}
 # the chemicals that are metals, drawn as the molten metals are (gen_molten's LOOKS), by their look
-METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury', 'molten_potassium': 'potassium'}
+METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury', 'molten_potassium': 'potassium',
+                   'molten_rubidium': 'rubidium', 'molten_caesium': 'caesium'}
 
 
 def gen_chemicals():
@@ -5135,6 +5147,8 @@ METAL_FORMS = {
     # alloy, cast into ingots for the coil winder
     'nickel': {'nugget': True, 'sheet': True, 'raw': False},
     'nichrome': {'nugget': False, 'sheet': False, 'raw': False, 'block': False},
+    # the pegmatites (0.128.0, gen_pegmatites): lithium is split out of its molten chloride, never mined
+    'lithium': {'nugget': True, 'sheet': False, 'raw': False},
 }
 # patterns pressed into sand for a mold: anything ingot-shaped, brick included, or block-shaped
 INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:copper_ingot', 'create:zinc_ingot',
@@ -9307,6 +9321,116 @@ def gen_formulas():
     f = formula('potassium_fluoride', 'KF', mr('potassium_fluoride'))
     f.bond(f.atom('K', 0, 0, charge='+'), f.atom('F', 1.8, 0, charge='-'), 0)
 
+    # the pegmatites (0.128.0, gen_pegmatites): spodumene and pollucite are one frame, lithium's and caesium's aluminium
+    # silicate (fired spodumene is the same, its crystals only opened), and lepidolite a lithium mica, written as its
+    # lithium-rich end member; lithium liquor lithium sulfate in water, and pollucite's liquor caesium alum's ions in it;
+    # the hydroxides in water and the chlorides as salt's ions are, molten lithium chloride with the crystals; the
+    # alums, written without the twelve waters they crystallise with; the carbonate and fluoride; the cathode's layered
+    # oxide; and the electrolyte, its salt the hexafluorophosphate ion beside a lithium, its solvent ethylene carbonate,
+    # which ethylene oxide's three-membered ring opens into with carbon dioxide
+    for name, symbol, items in (('spodumene', 'Li', mr('spodumene', 'roasted_spodumene')),
+                                ('pollucite', 'Cs', mr('pollucite'))):
+        f = formula(name, symbol + 'AlSi2O6', items)
+        f.atom(symbol, 0, 0, charge='+')
+        f.atom('Al', 1.8, 0, charge='3+')
+        f.atom('Si', 3.8, 0, charge='4+', count='2')
+        f.atom('O', 6.0, 0, charge='2-', count='6')
+    f = formula('lepidolite', 'KLi2AlSi4O10F2', mr('lepidolite'))
+    f.atom('K', 0, 0, charge='+')
+    f.atom('Li', 1.8, 0, charge='+', count='2')
+    f.atom('Al', 3.8, 0, charge='3+')
+    f.atom('Si', 5.8, 0, charge='4+', count='4')
+    f.atom('O', 8.0, 0, charge='2-', count='10')
+    f.atom('F', 10.2, 0, charge='-', count='2')
+    f = formula('lithium_sulfate', 'Li2SO4 in H2O', fluids=mr('lithium_liquor'))
+    f.atom('Li', 0, 0, charge='+', count='2')
+    s = f.atom('S', 3.3, 0)
+    f.branch(s, 'O', 90, order=2)
+    f.branch(s, 'O', 270, order=2)
+    f.branch(s, 'O', 0, charge='-')
+    f.branch(s, 'O', 180, charge='-')
+    f.sign('+', 5.6, 0)
+    water_molecule(f, 7.1, -0.3)
+    f = formula('caesium_alum_liquor', 'CsAl(SO4)2 in H2O', fluids=mr('pollucite_liquor'))
+    f.atom('Cs', 0, 0, charge='+')
+    f.atom('Al', 1.8, 0, charge='3+')
+    f.atom('SO4', 4.0, 0, charge='2-', count='2')
+    f.sign('+', 6.2, 0)
+    water_molecule(f, 7.7, -0.3)
+    for name, symbol in (('rubidium_hydroxide', 'Rb'), ('caesium_hydroxide', 'Cs')):
+        f = formula(name, symbol + 'OH in H2O', fluids=mr(name))
+        f.atom(symbol, 0, 0, charge='+')
+        f.atom('OH', 1.8, 0, charge='-')
+        f.sign('+', 3.2, 0)
+        water_molecule(f, 4.7, -0.3)
+    for name, symbol, fluids in (('lithium_chloride', 'Li', mr('molten_lithium_chloride')),
+                                 ('rubidium_chloride', 'Rb', ()), ('caesium_chloride', 'Cs', ())):
+        f = formula(name, symbol + 'Cl', mr(name), fluids)
+        f.bond(f.atom(symbol, 0, 0, charge='+'), f.atom('Cl', 1.6, 0, charge='-'), 0)
+    for name, symbol in (('potash_alum', 'K'), ('rubidium_alum', 'Rb'), ('caesium_alum', 'Cs')):
+        f = formula(name, symbol + 'Al(SO4)2', mr(name))
+        f.atom(symbol, 0, 0, charge='+')
+        f.atom('Al', 1.8, 0, charge='3+')
+        f.atom('SO4', 4.0, 0, charge='2-', count='2')
+    f = formula('lithium_carbonate', 'Li2CO3', mr('lithium_carbonate'))
+    f.atom('Li', 0, 0, charge='+', count='2')
+    c = f.atom('C', 2.8, 0.2)
+    f.branch(c, 'O', 90, order=2)
+    for angle in (210, 330):
+        f.branch(c, 'O', angle, charge='-')
+    f = formula('lithium_fluoride', 'LiF', mr('lithium_fluoride'))
+    f.bond(f.atom('Li', 0, 0, charge='+'), f.atom('F', 1.8, 0, charge='-'), 0)
+    f = formula('lithium_cobalt_oxide', 'LiCoO2', mr('lithium_cobalt_oxide'))
+    f.atom('Li', 0, 0, charge='+')
+    f.atom('Co', 1.8, 0, charge='3+')
+    f.atom('O', 3.8, 0, charge='2-', count='2')
+
+    def hexafluorophosphate(f, x, y):
+        """The PF6 ion, its phosphorus at (x, y) amid six fluorines, carrying the charge."""
+        p = f.atom('P', x, y, charge='-')
+        for angle in range(0, 360, 60):
+            f.branch(p, 'F', angle)
+
+    def ethylene_carbonate(f, cx, cy):
+        """Ethylene carbonate's five-membered ring round (cx, cy): its carbonyl carbon on top, its oxygen double
+        bonded over it, an oxygen either side, and the two CH2 of the ethylene below."""
+        at = lambda a: (cx + 0.85 * math.cos(math.radians(a)), cy - 0.85 * math.sin(math.radians(a)))
+        c = f.atom('C', *at(90))
+        left, right = f.atom('O', *at(162)), f.atom('O', *at(18))
+        c1, c2 = f.atom('C', *at(234)), f.atom('C', *at(306))
+        for a, b in ((c, left), (c, right), (left, c1), (c1, c2), (c2, right)):
+            f.bond(a, b)
+        f.branch(c, 'O', 90, order=2)
+        for angle in (200, 260):
+            f.branch(c1, 'H', angle)
+        for angle in (280, 340):
+            f.branch(c2, 'H', angle)
+
+    f = formula('lithium_hexafluorophosphate', 'LiPF6', mr('lithium_hexafluorophosphate'))
+    f.atom('Li', 0, 0, charge='+')
+    hexafluorophosphate(f, 2.6, 0)
+    f = formula('phosphorus_pentafluoride', 'PF5', fluids=mr('phosphorus_pentafluoride'))
+    p = f.atom('P', 0, 0)
+    for angle in (90, 270, 0, 135, 225):
+        f.branch(p, 'F', angle)
+    f = formula('ethylene_oxide', 'C2H4O', fluids=mr('ethylene_oxide'))
+    c1 = f.atom('C', 0, 0)
+    c2 = f.branch(c1, 'C', 0, 1.2)
+    o = f.atom('O', 0.6, -1.0)
+    f.bond(c1, o)
+    f.bond(c2, o)
+    for angle in (200, 250):
+        f.branch(c1, 'H', angle)
+    for angle in (290, 340):
+        f.branch(c2, 'H', angle)
+    f = formula('ethylene_carbonate', 'C3H4O3', fluids=mr('ethylene_carbonate'))
+    ethylene_carbonate(f, 0.6, 0)
+    f = formula('lithium_electrolyte', 'LiPF6 in C3H4O3', fluids=mr('lithium_electrolyte'))
+    f.atom('Li', 0, 0, charge='+')
+    hexafluorophosphate(f, 2.6, 0)
+    f.sign('+', 4.4, 0)
+    ethylene_carbonate(f, 5.9, 0.1)
+
     # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
     # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
 
@@ -10546,6 +10670,11 @@ if __name__ == '__main__':
     # molybdenite and wolframite, and before gen_elements, whose tags take its items
     import gen_hard_metals
     gen_hard_metals.run(sys.modules[__name__])
+    # the pegmatites (0.128.0): lithium from spodumene by the Electrolyser, rubidium and caesium crystallised as alums
+    # and boiled out of their chlorides by calcium, and the lithium battery; after gen_hard_metals, whose cobalt oxide,
+    # fluorine and nickel sheet it takes, and before gen_elements, whose tags take its items
+    import gen_pegmatites
+    gen_pegmatites.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

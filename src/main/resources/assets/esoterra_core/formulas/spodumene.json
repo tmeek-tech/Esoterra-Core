@@ -1,0 +1,35 @@
+{
+  "formula": "LiAlSi2O6",
+  "items": [
+    "esoterra_core:spodumene",
+    "esoterra_core:roasted_spodumene"
+  ],
+  "atoms": [
+    {
+      "l": "Li",
+      "x": 0,
+      "y": 0,
+      "q": "+"
+    },
+    {
+      "l": "Al",
+      "x": 1.8,
+      "y": 0,
+      "q": "3+"
+    },
+    {
+      "l": "Si",
+      "x": 3.8,
+      "y": 0,
+      "q": "4+",
+      "n": "2"
+    },
+    {
+      "l": "O",
+      "x": 6.0,
+      "y": 0,
+      "q": "2-",
+      "n": "6"
+    }
+  ]
+}

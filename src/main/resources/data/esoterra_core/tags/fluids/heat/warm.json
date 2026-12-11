@@ -16,6 +16,8 @@
     "esoterra_core:molten_indium",
     "esoterra_core:flowing_molten_indium",
     "esoterra_core:molten_thallium",
-    "esoterra_core:flowing_molten_thallium"
+    "esoterra_core:flowing_molten_thallium",
+    "esoterra_core:molten_lithium",
+    "esoterra_core:flowing_molten_lithium"
   ]
 }

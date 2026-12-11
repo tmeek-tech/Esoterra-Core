@@ -1,0 +1,27 @@
+{
+  "formula": "CsCl",
+  "items": [
+    "esoterra_core:caesium_chloride"
+  ],
+  "atoms": [
+    {
+      "l": "Cs",
+      "x": 0,
+      "y": 0,
+      "q": "+"
+    },
+    {
+      "l": "Cl",
+      "x": 1.6,
+      "y": 0,
+      "q": "-"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      0
+    ]
+  ]
+}

@@ -1523,7 +1523,7 @@ def lang():
         'block.esoterra_core.bessemer_converter': 'Bessemer Converter',
         'item.esoterra_core.pig_iron': 'Pig Iron',
         'item.esoterra_core.pig_iron.tooltip.summary': (
-            'What a _blast furnace_ makes: iron with _4%_ carbon in it, brittle and quick to melt (_Searing_). A '
+            'What a _blast furnace_ makes: iron with _4%%_ carbon in it, brittle and quick to melt (_Searing_). A '
             '_Bessemer Converter_ blows it into _steel_.'),
         'block.esoterra_core.rough_pig_iron.tooltip.summary': (
             'Molten pig iron that _set where it spilled_. Mine it for the pig iron back: an ingot for every _90 mB_ in '

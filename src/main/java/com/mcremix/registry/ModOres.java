@@ -84,6 +84,17 @@ public class ModOres {
 		.simpleItem()
 		.register();
 
+	/**
+	 * Pegmatite (0.128.0), the coarsest granite, in steep dikes through the rock: pale feldspar and grey quartz in
+	 * crystals as big as a fist, flecked with mica. Spodumene, lepidolite and pollucite grow in it, and polished it is a
+	 * building stone, as granite is ({@link ModPegmatites}).
+	 */
+	public static final BlockEntry<Block> PEGMATITE = REGISTRATE.block("pegmatite", Block::new)
+		.initialProperties(() -> Blocks.GRANITE)
+		.properties(p -> p.mapColor(MapColor.TERRACOTTA_WHITE))
+		.simpleItem()
+		.register();
+
 	// ---------------------------------------------------------------------------------------------- the minerals
 
 	/** Rusty nodules of limonite dug out of swamp mud: the first iron, fired into a bloom as raw iron is. */

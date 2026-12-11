@@ -1,0 +1,25 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "warm",
+  "processingTime": 100,
+  "catalyst_lasts": 64000,
+  "ingredients": [
+    {
+      "tag": "forge:ingots/silver"
+    },
+    {
+      "fluid": "esoterra_core:ethylene",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:oxygen",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:ethylene_oxide",
+      "amount": 250
+    }
+  ]
+}

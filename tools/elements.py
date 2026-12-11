@@ -105,6 +105,9 @@ WHAT = {
                  mr('hydrogen', 'hot_compressed_hydrogen', 'compressed_hydrogen', 'liquid_hydrogen')),
     # helium-3 from the moon's dust (0.54.0): helium, a neutron short
     'helium': (mr('helium_3_ampoule'), mr('helium_3')),
+    # (0.128.0) the pegmatites, the goal's seventh stage (gen_pegmatites): lithium, the lightest metal, as ingots,
+    # nuggets and blocks, and its melt
+    'lithium': (mr('lithium_ingot', 'lithium_nugget', 'lithium_block'), mr('molten_lithium')),
     # (0.122.0) the light metals, the goal's second stage (gen_earths): beryllium as the pebbles molten magnesium frees
     # from its fluoride, boron as the brown powder acid washes out of crude boron (crude boron still holds magnesium)
     'beryllium': (mr('beryllium_pebbles'), []),
@@ -171,6 +174,8 @@ WHAT = {
     # krypton is krypton and xenon, so neither on its own)
     'bromine': ([], mr('bromine')),
     'krypton': (mr('krypton_ampoule'), mr('krypton')),
+    # (0.128.0) rubidium sealed in glass, as it is sold, since air sets it alight; its melt and its vapour
+    'rubidium': (mr('rubidium_ampoule'), mr('molten_rubidium', 'rubidium_vapour')),
     'strontium': (mr('strontium_ingot', 'strontium_nugget', 'strontium_block'), mr('molten_strontium')),
     # (0.127.0) molybdenum as its powder, the bar pressed of it and the bar that bar sinters into
     'molybdenum': (mr('molybdenum_powder', 'pressed_molybdenum_bar', 'molybdenum_bar'), []),
@@ -189,6 +194,7 @@ WHAT = {
     # iodine as the crystals its vapour sets into, and xenon, krypton's heavier neighbour
     'iodine': (mr('iodine'), []),
     'xenon': (mr('xenon_ampoule'), mr('xenon')),
+    'caesium': (mr('caesium_ampoule'), mr('molten_caesium', 'caesium_vapour')),
     'barium': (mr('barium_ingot', 'barium_nugget', 'barium_block'), mr('molten_barium')),
     # (0.127.0) tungsten as molybdenum is, and the filament drawn from its bar; rhenium as its powder
     'tungsten': (mr('tungsten_powder', 'pressed_tungsten_bar', 'tungsten_bar', 'tungsten_filament'), []),

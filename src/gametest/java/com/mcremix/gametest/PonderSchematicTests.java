@@ -134,4 +134,36 @@ public class PonderSchematicTests {
 		h.assertTrue(wrong.isEmpty(), "Ponder props missing from their schematics: " + wrong);
 		h.succeed();
 	}
+
+	/**
+	 * Create reads a tooltip's text, and the game a Ponder scene's, through String.format, so a lone percent sign
+	 * ("30% charged") shows the whole line as "Format error: ...": it has to be written "%%". Every tooltip and Ponder
+	 * line in the lang file formats cleanly (a rocket tank's and pig iron's tooltips did not, before 0.128.0).
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void tooltipAndPonderTextFormatsCleanly(GameTestHelper h) throws IOException {
+		JsonObject lang;
+		Path file = ModList.get().getModFileById(McRemix.ID).getFile().findResource("assets", McRemix.ID, "lang",
+			"en_us.json");
+		try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+			lang = JsonParser.parseReader(reader).getAsJsonObject();
+		}
+		Object[] args = { "a", "b", "c", "d", "e", "f", "g", "h" };
+		List<String> wrong = new ArrayList<>();
+		int checked = 0;
+		for (Map.Entry<String, JsonElement> entry : lang.entrySet()) {
+			String key = entry.getKey();
+			if (!key.contains(".tooltip.") && !key.contains(".ponder."))
+				continue;
+			checked++;
+			try {
+				String.format(entry.getValue().getAsString(), args);
+			} catch (java.util.IllegalFormatException e) {
+				wrong.add(key);
+			}
+		}
+		h.assertTrue(checked > 500, "the lang file should hold the tooltips and Ponder text, found " + checked);
+		h.assertTrue(wrong.isEmpty(), "these would show as a format error (write % as %%): " + wrong);
+		h.succeed();
+	}
 }

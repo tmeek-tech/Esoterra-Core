@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "esoterra_core:block/pegmatite_spodumene_ore"
+      },
+      {
+        "model": "esoterra_core:block/pegmatite_spodumene_ore_1"
+      },
+      {
+        "model": "esoterra_core:block/pegmatite_spodumene_ore_2"
+      },
+      {
+        "model": "esoterra_core:block/pegmatite_spodumene_ore_3"
+      }
+    ]
+  }
+}

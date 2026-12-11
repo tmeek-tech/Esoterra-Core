@@ -20,25 +20,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Lithium"
-				"§73 · Alkali metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/lithium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 0.0d
-			y: 1.08d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Scandium"
 				"§721 · Transition metal"
 				"§8Out of reach, for now"
@@ -49,25 +30,6 @@
 			width: 1.0d
 			x: 2.16d
 			y: 3.24d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Rubidium"
-				"§737 · Alkali metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/rubidium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 0.0d
-			y: 4.32d
 		}
 		{
 			alpha: 70
@@ -144,25 +106,6 @@
 			width: 1.0d
 			x: 6.48d
 			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Caesium"
-				"§755 · Alkali metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/caesium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 0.0d
-			y: 5.4d
 		}
 		{
 			alpha: 70
@@ -1153,7 +1096,7 @@
 			y: 6.48d
 		}
 	]
-	order_index: 16
+	order_index: 17
 	quest_links: [ ]
 	quests: [
 		{
@@ -1253,6 +1196,38 @@
 			title: "Helium"
 			x: 18.36d
 			y: 0.0d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The pegmatites' spodumene gives it up, split out of its molten chloride. The lightest metal of all, it floats even on the oil that sodium and potassium are kept under."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/lithium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2EAA21BF62D8EF61"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "3 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/lithium"
+					criterion: ""
+					icon: "esoterra_core:lithium_ingot"
+					id: "7D21EEF84D94871E"
+					title: "Hold any pure lithium"
+					type: "advancement"
+				}
+			]
+			title: "Lithium"
+			x: 0.0d
+			y: 1.08d
 		}
 		{
 			dependencies: [ ]
@@ -2281,6 +2256,38 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Crystallised out of lepidolite as its alum, and boiled out of its chloride by calcium. It was found in 1861 as two deep red lines in the light of lepidolite's salts in a flame, and it's named for the Latin for deep red."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/rubidium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "07129E0CFCF2A86E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "37 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/rubidium"
+					criterion: ""
+					icon: "esoterra_core:rubidium_ampoule"
+					id: "372A13555CE4279F"
+					title: "Hold any pure rubidium"
+					type: "advancement"
+				}
+			]
+			title: "Rubidium"
+			x: 0.0d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Fired out of celestine from the lead veins, as the first strontium ore came out of the lead mines at Strontian, the Scottish village it's named for. Its salts are what burn red in fireworks."
 			]
 			icon: {
@@ -2693,6 +2700,38 @@
 			title: "Xenon"
 			x: 18.36d
 			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Pollucite's alum gives it up as lepidolite's gives up rubidium. Two sky-blue lines in a flame gave it away in 1860, hence its name, and since 1967 the second has been set by caesium atoms: 9,192,631,770 of their ticks."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/caesium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1C5789366D83A6A8"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "55 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/caesium"
+					criterion: ""
+					icon: "esoterra_core:caesium_ampoule"
+					id: "2F5F53876736E7B4"
+					title: "Hold any pure caesium"
+					type: "advancement"
+				}
+			]
+			title: "Caesium"
+			x: 0.0d
+			y: 5.4d
 		}
 		{
 			dependencies: [ ]

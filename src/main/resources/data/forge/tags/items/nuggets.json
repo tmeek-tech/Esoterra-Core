@@ -13,6 +13,7 @@
     "esoterra_core:cadmium_nugget",
     "esoterra_core:indium_nugget",
     "esoterra_core:thallium_nugget",
-    "esoterra_core:nickel_nugget"
+    "esoterra_core:nickel_nugget",
+    "esoterra_core:lithium_nugget"
   ]
 }

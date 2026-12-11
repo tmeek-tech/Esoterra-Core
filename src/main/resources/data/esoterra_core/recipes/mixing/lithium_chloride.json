@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:lithium_carbonate"
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:lithium_chloride",
+      "count": 2
+    },
+    {
+      "fluid": "esoterra_core:carbon_dioxide",
+      "amount": 50
+    }
+  ]
+}

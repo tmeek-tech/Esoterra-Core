@@ -1,0 +1,27 @@
+{
+  "formula": "LiCoO2",
+  "items": [
+    "esoterra_core:lithium_cobalt_oxide"
+  ],
+  "atoms": [
+    {
+      "l": "Li",
+      "x": 0,
+      "y": 0,
+      "q": "+"
+    },
+    {
+      "l": "Co",
+      "x": 1.8,
+      "y": 0,
+      "q": "3+"
+    },
+    {
+      "l": "O",
+      "x": 3.8,
+      "y": 0,
+      "q": "2-",
+      "n": "2"
+    }
+  ]
+}

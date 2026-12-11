@@ -1,0 +1,16 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "tag": "forge:plates/copper"
+    },
+    {
+      "item": "esoterra_core:petroleum_coke"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:anode_sheet"
+    }
+  ]
+}

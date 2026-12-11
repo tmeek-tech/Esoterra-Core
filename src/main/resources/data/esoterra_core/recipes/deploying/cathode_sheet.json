@@ -1,0 +1,16 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "tag": "forge:plates/aluminium"
+    },
+    {
+      "item": "esoterra_core:lithium_cobalt_oxide"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:cathode_sheet"
+    }
+  ]
+}

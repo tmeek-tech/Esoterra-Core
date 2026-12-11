@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "esoterra_core:kimberlite"
+    "esoterra_core:kimberlite",
+    "esoterra_core:pegmatite"
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:ores/lepidolite"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "esoterra_core:lepidolite"
+    },
+    {
+      "item": "esoterra_core:lepidolite",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    }
+  ]
+}

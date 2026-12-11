@@ -1,0 +1,18 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:lithium_fluoride"
+    },
+    {
+      "fluid": "esoterra_core:phosphorus_pentafluoride",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:lithium_hexafluorophosphate"
+    }
+  ]
+}
