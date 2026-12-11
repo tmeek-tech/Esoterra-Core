@@ -1007,6 +1007,7 @@ def gen_textures():
     import art_old_metals  # noqa: F401  (the Cupel, the old metals' blocks and the bismuth crystal, 0.121.0)
     import art_earths  # noqa: F401  (the light metals' blocks and the sacrificial anodes, 0.122.0)
     import art_refinery  # noqa: F401  (the refinery metals' blocks, the vanadium button, the ribbon and the crucible, 0.124.0)
+    import art_refinery_uses  # noqa: F401  (the Flow Cell and the germanium transistor, 0.125.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -4625,6 +4626,8 @@ CHEMICALS = (
     # and calaverite's telluride
     'spent_liquor', 'vanadate_liquor', 'zinc_liquor', 'purified_zinc_liquor', 'residue_liquor', 'germanium_chloride',
     'indium_liquor', 'selenium_dioxide', 'telluride_liquor',
+    # what stage 4's elements are for (0.125.0, gen_refinery_uses): the flow battery's vanadium in sulfuric acid
+    'vanadium_electrolyte',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -9070,6 +9073,18 @@ def gen_formulas():
     f.atom('Te', 2.4, 0, charge='2-')
     f.sign('+', 3.8, 0)
     water_molecule(f, 5.3, -0.3)
+    # the flow battery's electrolyte (0.125.0, gen_refinery_uses): vanadyl sulfate, the vanadyl ion a vanadium held to
+    # one oxygen by a double bond, beside a sulfate, in sulfuric acid
+    f = formula('vanadyl_sulfate', 'VOSO4 in H2SO4', fluids=mr('vanadium_electrolyte'))
+    v = f.atom('V', 0, 0, charge='2+')
+    f.branch(v, 'O', 90, order=2)
+    s = f.atom('S', 3.3, 0)
+    f.branch(s, 'O', 90, order=2)
+    f.branch(s, 'O', 270, order=2)
+    f.branch(s, 'O', 0, charge='-')
+    f.branch(s, 'O', 180, charge='-')
+    f.sign('+', 5.6, 0)
+    sulfuric(7.9, 0)
     # and their solids: sal ammoniac, the vanadate it brings down, the oxide that leaves fired, germanium's oxide, and
     # calaverite, gold with two telluriums
     f = formula('ammonium_chloride', 'NH4Cl', mr('ammonium_chloride'))
@@ -10322,6 +10337,10 @@ if __name__ == '__main__':
     # and gold quartz's tellurium; after gen_halogens, and before gen_elements, whose tags take its items
     import gen_refinery
     gen_refinery.run(sys.modules[__name__])
+    # what stage 4's elements are for (0.125.0): the vanadium flow battery and the germanium transistor; after
+    # gen_refinery, whose vanadium oxide, germanium and indium it takes, and gen_silicon, whose crucible it redraws
+    import gen_refinery_uses
+    gen_refinery_uses.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

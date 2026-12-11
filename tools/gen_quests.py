@@ -711,6 +711,17 @@ c.q('sodium_sulfur', 4, -1, 'Sodium-Sulfur Battery', 'Four Batteries in one, kep
 	"@Ponder: the Sodium-Sulfur Battery.",
 ], [item('esoterra_core:sodium_sulfur_battery')],
 	deps=['acids:sulfur', 'electrolysis:sodium', 'aluminium:alumina', 'steel_furnace:blazing'], optional=True)
+# (0.125.0) the element goal's stage 4 put to use (gen_refinery_uses): vanadium's flow battery, whose electrolyte
+# wants a vat for the sulfur dioxide
+c.q('flow_battery', 5, -1, 'Vanadium Flow Battery', 'The charge is in the tanks', [
+	"Stir vanadium oxide into sulfuric acid in a vat, with a little sulfur dioxide, for Vanadium Electrolyte. Set a "
+	"Flow Cell between two tanks of it and the electrolyte is the charge: 120 Wh a bucket on each side, so the bigger "
+	"the tanks, the more it stores. More cells on the same tanks give more power at once.",
+	"Vanadium can give up two, three, four or five electrons and wears a different colour for each, so one metal does "
+	"for both sides: the sight glasses go from green and blue to violet and yellow as it charges. Flow batteries like "
+	"this were worked out in Australia in the 1980s.",
+	"@Ponder: the Flow Cell. Goggles show its charge.",
+], [item('esoterra_core:flow_cell')], deps=['steel:vanadium_oxide', 'acids:sulfuric', 'glass_lab:vat'], optional=True)
 # silicon (0.98.0 moved it here from Titanium: it's what Power Grid's chips are made on)
 c.q('crude_silicon', 2, 2, 'Crude Silicon', 'Quartz, robbed of its oxygen', [
 	"A press binds quartz and coke with pitch into a briquette, and in the Arc Furnace the coke takes the quartz's "
@@ -778,6 +789,23 @@ c.q('dies', 6, 3, 'Dies', 'Cut along the streets', [
 	"Diodes, transistors and chips are built on dies, but a solar cell takes whole wafers: in a real panel, each cell "
 	"is one wafer.",
 ], [item('esoterra_core:p_type_die'), item('esoterra_core:n_type_die')], deps=['wafers'])
+# (0.125.0) germanium, the element goal's stage 4, as the first transistors were made (gen_refinery_uses): pulled in
+# the same Crystal Puller, under the hydrogen salt water gives, then dotted, fired and canned
+c.q('germanium_crystals', 3, 3, 'Germanium Crystals', 'Pulled at Hot', [
+	"The first transistors were germanium. A Crystal Puller pulls it at only {Hot}, as germanium melts at 938 °C, out "
+	"of a carbon crucible under hydrogen: antimony in the melt makes it N-type, gallium P-type. Molten germanium leaves "
+	"carbon alone, so the crucible goes back in for the next pull four times in five.",
+	"A saw cuts a crystal straight into dies.",
+], [item('esoterra_core:n_type_germanium_boule'), item('esoterra_core:p_type_germanium_boule')],
+	deps=['crystal_puller', 'acids:germanium', 'aluminium:gallium', 'hearth:antimony', 'electrolysis:chlorine'])
+c.q('germanium_transistors', 3, 4, 'Germanium Transistors', 'The 1950s, in a can', [
+	"Dot an N-type die with indium and fire it {Hot}: each bead dissolves a little germanium and freezes back out of it "
+	"P-type, leaving P, N, P. Lead with a little antimony in it does the same on a P-type die, for N, P, N. Can the "
+	"junction on copper legs and it's a transistor, the everyday kind of the 1950s.",
+	"On a circuit board it switches on at 0.3 V, half what a silicon BJT needs, but it burns out at 90 °C, where "
+	"silicon lasts to 175. Give a warm board a fan.",
+], [item('esoterra_core:germanium_npn_transistor'), item('esoterra_core:germanium_pnp_transistor')],
+	deps=['germanium_crystals', 'acids:indium', 'hearth:tin_lead'])
 
 # ---------------------------------------------------------------- 6. Electrolysis
 # 0.98.0: the Electrolyser and what it pulls out of the sea, from the Electricity and Titanium chapters

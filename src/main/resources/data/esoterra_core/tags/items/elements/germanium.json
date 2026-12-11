@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "esoterra_core:germanium"
+    "esoterra_core:germanium",
+    "esoterra_core:n_type_germanium_boule",
+    "esoterra_core:p_type_germanium_boule",
+    "esoterra_core:n_type_germanium_die",
+    "esoterra_core:p_type_germanium_die"
   ]
 }

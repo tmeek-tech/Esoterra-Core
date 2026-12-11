@@ -396,6 +396,28 @@ lead sheet pasted with litharge in sulfuric acid on a Conductive Casing, holds t
 any heat and comes empty, but charged past full it gasses acid fog over its top that stings and rusts what is near, so
 cut the charge once it is full.
 
+**Germanium transistors and the vanadium flow battery.** The refinery leftovers put to use. Germanium is pulled in the
+same Crystal Puller at only Hot, out of a **Carbon Crucible** (an unbaked carbon electrode pressed into a pot and fired
+Hot) under 250 mB of hydrogen: two germanium and an antimony nugget grow an **N-type germanium crystal**, two germanium
+and a gallium nugget a **P-type** one. Molten germanium neither wets carbon nor eats it, so four pulls in five the
+crucible goes back in for the next charge (with no room, it is set down in front of the viewport), and the fifth it
+crumbles. A saw cuts a crystal into 32 dies. Two indium nuggets on an N-type die, or two lead nuggets and an antimony
+nugget on a P-type one, fired Hot, make a PNP or an NPN **junction**, which with a copper wire and an iron nugget for its
+can makes a **Germanium Transistor**: a Power Grid circuit part with the legs of Power Grid's own BJT, so a schematic
+drawn for one takes the other. It switches on at about 0.2 V for a milliamp and 0.33 V for a hundred, where silicon
+wants about 0.5 and 0.6, but burns out at 90 °C, where Power Grid's parts last to 175: it sheds about 13 W in a
+temperate place before it gets there, so a board of them wants a fan sooner. A **Flow Cell** (four steel sheets, a
+copper wire, two PVC sheets, a carbon electrode and rubber) is a vanadium flow battery's stack, wired as Power Grid's
+Battery is. Set between two tanks of **Vanadium Electrolyte** (vanadium oxide stirred into a bucket of sulfuric acid
+with 100 mB of sulfur dioxide, in a vat), its negative side on the left as you face it, it holds 120 Wh for each bucket
+of electrolyte on the smaller side: the electrolyte is the charge, kept with the tanks, so every cell on the same two
+tanks draws on one charge (more cells, more power at once, no more stored), a cell broken and set back finds it there,
+and draining a tank drains it. A tank two pairs of tanks share is split between them. A cell gives 11.4 V empty to 13.6
+V full, its resistance rising toward either end; with no tank, no electrolyte or the same tank on both sides it holds
+nothing and next to nothing flows through it. Its sight glasses show the vanadium's colour, green and blue empty to
+violet and yellow full, a comparator reads the charge, and goggles show each side's electrolyte, the charge in Wh and how
+many cells share it.
+
 **The glass lab.** Glassware on iron retort stands, early enough for a campfire: lab glass takes its heat from what is
 under it, as a basin does, but cracks over Searing heat, and hot glass cracks in rain or beside water, so a lab needs a
 roof (glass will do); cracked glass shatters five seconds later and spills what it held. A **still** is a **round
@@ -729,7 +751,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 250 quests in 16 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 253 quests in 16 chapters, each about one thing (the Hearth, Steel,
 Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,

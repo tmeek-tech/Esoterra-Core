@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:p_type_germanium_die"
+    },
+    {
+      "item": "esoterra_core:lead_nugget"
+    },
+    {
+      "item": "esoterra_core:lead_nugget"
+    },
+    {
+      "item": "esoterra_core:antimony_nugget"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:lead_antimony_dotted_germanium_die"
+  }
+}

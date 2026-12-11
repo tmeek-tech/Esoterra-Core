@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SWS",
+    "PEP",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "W": {
+      "tag": "forge:wires/copper"
+    },
+    "P": {
+      "item": "esoterra_core:pvc_sheet"
+    },
+    "E": {
+      "item": "esoterra_core:carbon_electrode"
+    },
+    "R": {
+      "item": "esoterra_core:rubber"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:flow_cell"
+  }
+}

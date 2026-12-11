@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:n_type_germanium_boule"
+    }
+  ],
+  "processingTime": 400,
+  "results": [
+    {
+      "item": "esoterra_core:n_type_germanium_die",
+      "count": 32
+    }
+  ]
+}

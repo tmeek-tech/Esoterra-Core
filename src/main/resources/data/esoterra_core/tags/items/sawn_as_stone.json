@@ -5,6 +5,8 @@
     "esoterra_core:n_type_boule",
     "esoterra_core:p_type_wafer",
     "esoterra_core:n_type_wafer",
-    "esoterra_core:etched_wafer"
+    "esoterra_core:etched_wafer",
+    "esoterra_core:n_type_germanium_boule",
+    "esoterra_core:p_type_germanium_boule"
   ]
 }

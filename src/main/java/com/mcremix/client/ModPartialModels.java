@@ -79,6 +79,11 @@ public class ModPartialModels {
 	public static final PartialModel CRYSTAL_PULLER_CRUCIBLE = PartialModel.of(McRemix.asResource("block/crystal_puller/crucible"));
 	public static final PartialModel CRYSTAL_PULLER_CRUCIBLE_HOT =
 		PartialModel.of(McRemix.asResource("block/crystal_puller/crucible_hot"));
+	/** Germanium's carbon crucible (0.125.0), cold and glowing the dull orange of a Hot pull. */
+	public static final PartialModel CRYSTAL_PULLER_CARBON_CRUCIBLE =
+		PartialModel.of(McRemix.asResource("block/crystal_puller/carbon_crucible"));
+	public static final PartialModel CRYSTAL_PULLER_CARBON_CRUCIBLE_HOT =
+		PartialModel.of(McRemix.asResource("block/crystal_puller/carbon_crucible_hot"));
 	public static final PartialModel CRYSTAL_PULLER_MELT = PartialModel.of(McRemix.asResource("block/crystal_puller/melt"));
 	public static final PartialModel CRYSTAL_PULLER_BOULE = PartialModel.of(McRemix.asResource("block/crystal_puller/boule"));
 	public static final PartialModel CRYSTAL_PULLER_CROWN = PartialModel.of(McRemix.asResource("block/crystal_puller/crown"));

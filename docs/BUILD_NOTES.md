@@ -11971,3 +11971,113 @@ were not tried in a world (GameTests drive a hand and a release), and a whole ru
 from bauxite to gallium, was not played through in one. Esoterra: Depths loaded with it and the jar on a real Forge
 server were not tried. A recipe leaving more than two kinds of thing in the crucible would lose the rest: the vanadium
 one leaves two.
+
+## 165. The refinery leftovers put to use: a vanadium flow battery and germanium transistors (0.125.0)
+
+Stage 4's uses from card 6's table (`design/periodic-table.md`), built straight after the stage in the same thread, as
+card 40's pick has it. Cards 41 to 45 (how the flow battery is built, how much its electrolyte holds, its look, how
+germanium transistors are made, and how they fail; memory: element-goal-stage-4) went up at about 01:05 UTC on
+2026-12-11. None is answered yet, so this is built on Claude's pick of each. Built on dev 0d385e06 (0.124.0); the
+generator is `tools/gen_refinery_uses.py`, run after `gen_refinery`, with the drawings in `tools/art_refinery_uses.py`,
+and the registry `ModRefineryUses`.
+
+- **The Flow Cell** (cards 41 and 42; `flow/FlowCellBlock`, `FlowCellBlockEntity`, `FlowCharges`): Power Grid's
+  Battery, wired the same way (red terminal +, blue -), but what it holds is the vanadium electrolyte's in the two tanks
+  it touches. Set down facing whoever sets it, its negative side is on its left and its positive on its right. Every
+  half second it looks at both sides: any block holding **Vanadium Electrolyte** counts, a Create tank as a whole
+  through any of its blocks. A pair of tanks (by their controllers, negative first) holds 120 Wh for each bucket of
+  electrolyte on its smaller side (`JOULES_PER_MB`, card 42's pick), so a bucket a side holds what one Power Grid
+  Battery does. The charge is kept in `FlowCharges`, the level's saved data, not in the cell: every cell on the same two
+  tanks draws on one charge (each its own path for current, so more cells give more power at once, and store no more),
+  a cell broken and set back finds the charge there, and a pair that drains loses what no longer fits. A tank two pairs
+  draw on (cells set the other way round, or a row of cells and tanks) is split evenly between them. With no tank, no
+  electrolyte or the same tank on both sides it holds nothing, gives no voltage and next to nothing flows through it
+  (10 kΩ). A cell is a stack of ten: 13.63 V full to 11.37 V flat (`10 × (1.25 + 0.0514 ln(c / (1 - c)))`, the
+  charge c held between a tenth and nine tenths), its resistance 0.08 Ω half charged and rising toward either end. An
+  empty cell still takes charge, as the sodium-sulfur battery's does. Its sight glasses show a fifth of the charge at a
+  time (`CHARGE` 1 to 5, 0 with nothing to hold), a comparator reads it (1 to 15, 0 flat) and goggles show each side's
+  electrolyte, the charge in Wh and how many cells share it. Made of four steel sheets, a copper wire, two PVC sheets,
+  a carbon electrode and rubber; mined with a pickaxe.
+- **Vanadium Electrolyte**: vanadium oxide stirred into a bucket of sulfuric acid with 100 mB of sulfur dioxide in a vat
+  (the gas wants a vat), as vanadium oxide is dissolved and reduced to vanadyl sulfate for real flow batteries; a blue
+  fluid, acid where it spills, its formula vanadyl sulfate in sulfuric acid.
+- **Its look** (card 43): a clamped stack, the end plates bolted by four rods along the top and bottom, a sight glass
+  each side front and back, and copper studs in red and blue collars on top. The glasses show vanadium's colours: green
+  (V3+) and blue (V4+) flat, through teal and blue-green, to violet (V2+) and yellow (V5+) full. `CHARGE` picks one of
+  six models, each its own window texture.
+- **Germanium crystals** (card 44; `CrystalPullingRecipe`, `CrystalPullerBlockEntity`, `CrystalPullerRenderer`): an
+  unbaked carbon electrode pressed into a pot is an **Unbaked Carbon Crucible**, fired Hot a **Carbon Crucible**. The
+  Crystal Puller pulls germanium at Hot (it melts at 938 °C), out of a carbon crucible, under 250 mB of hydrogen: two
+  germanium and an antimony nugget grow an **N-Type Germanium Crystal**, a gallium nugget a **P-Type** one, at 16 RPM
+  at most, a minute a pull. A crystal-pulling recipe's results after its boule are now what goes back in for the next
+  charge, each at its chance (`kept()`; at most two results): molten germanium neither wets carbon nor takes anything
+  from it, so four pulls in five the carbon crucible goes back in with the charge waiting (set down in front of the
+  viewport with no room there), and the fifth it crumbles with a dull crack; quartz still cracks every time. The puller
+  draws a carbon crucible grey, glowing a duller orange than quartz's, and germanium a plainer grey than silicon. A saw
+  cuts a crystal into 32 dies; the crystals count as stone to be sawn.
+- **Germanium transistors** (cards 44 and 45; `germanium/GermaniumTransistorComponent`): two indium nuggets on an
+  N-type germanium die make an **Indium-Dotted** die, two lead nuggets and an antimony nugget on a P-type one a
+  **Lead-Antimony-Dotted** die; fired Hot, each bead dissolves a little germanium and freezes back out of it, P-type in
+  N or N-type in P, making a **PNP** or **NPN Germanium Junction**, as alloy-junction transistors were made through the
+  1950s. With a copper wire and an iron nugget for its can, a junction is a **Germanium NPN** or **PNP Transistor**, a
+  Power Grid circuit part (registered in Power Grid's `powergrid:components` registry, its item mapped in
+  `data/esoterra_core/powergrid/component_items`, its model in `models/component`) with the pads of Power Grid's BJT,
+  so a schematic drawn for one takes the other, and Power Grid's gain setting. It is Power Grid's `BJTWire` with
+  germanium's saturation current, 2e-7 A against silicon's 5.47e-12, so it switches on at about 0.21 V for a milliamp
+  and 0.33 V for a hundred (silicon 0.48 and 0.59), and with germanium's heat: rated 10 W at 75 °C and burning out at
+  90 °C, against Power Grid's 20 W at 125 °C and 175 °C, which on Power Grid's circuit heat (a board's air follows its
+  biome) is about 13 W in a temperate place and 10 in a desert, against silicon's 30. Drawn as a metal can on a flange,
+  a band and a dot on its lid in blue for NPN and red for PNP, as Power Grid colours its own.
+- **Ponder** (`ponder/FlowBatteryScenes`, structure `flow_battery/intro`): two tanks of electrolyte, a Flow Cell set
+  between them whose sight glasses go from green and blue to violet and yellow as it charges, and a second cell on the
+  same tanks; the scene sets the charge, as a Ponder level's cells never look for their tanks. The germanium crystals
+  and the carbon crucible open the Crystal Puller's scene.
+- **Quests**: Vanadium Flow Battery (optional) beside the other batteries in Electricity, after vanadium oxide,
+  sulfuric acid and the vat; Germanium Crystals and Germanium Transistors under the Crystal Puller, after germanium,
+  gallium, antimony, chlorine (for the hydrogen), indium and lead (253 quests). Every fact in them was checked: the
+  vanadium flow battery was worked out by Maria Skyllas-Kazacos's group at the University of New South Wales in the
+  1980s; vanadium's four colours; germanium melts at 938 °C; the first transistors were germanium, alloy junctions of
+  indium on N-type, the everyday transistor of the 1950s, switching on near 0.3 V and good to about 90 °C.
+- **Fixed on the way**: the burning Thermite Crucible threw vanilla's lava particles, which trail black smoke specks as
+  they fall: now drops of melt of their own (`client/MeltDropParticle`, registered in `ModRefinery`), glowing and
+  shrinking with no smoke, and the cooling melt's smoke is the light campfire smoke. The electrolyte's formula drawing
+  left out its sulfuric acid (`FormulaTests` caught it). The JEI page's note on the crucible that goes back read
+  "carbon only wears" (now "carbon wears thin rather than cracking"). The puller's renderer asked every frame whether
+  its crucible is carbon (now worked out once a recipe).
+
+**Checked** on 2026-12-11: `./gradlew build`: `esoterra-core-1.20.1-0.125.0.jar`, 12,387,469 bytes, SHA-256
+`99c15dc5…7baae85f`, its `mods.toml` 0.125.0, holding the flow cell and germanium classes, the flow battery's Ponder
+structure, the component models and item mappings, the new recipes and the quest book. GameTests 850 plain (the first
+run 849: the electrolyte's formula drawing, fixed, and `FormulaTests` passed again), 858 of 858 with `-Pcompanions` and
+850 of 850 with `-Pquests`, both after the fix. Ten new tests. `FlowBatteryTests`: the electrolyte is stirred up in a
+vat and the cell crafted; between a tank of two buckets and one of one a cell holds 120 Wh, shows flat, and set full
+shows full at about 13.6 V as a comparator reads it; drained to half, the charge halves; with a tank missing, or
+holding water, it holds nothing, shows none and is open; two cells stacked between the same two tanks draw on one
+charge, each holding what the tanks hold, and charging one charges the other, while a tank between two pairs halves its
+electrolyte between them; wired to a source at 14 V a cell takes charge, at 11 V it gives it back; and its negative
+side is on the left seen from its front. `GermaniumTests`: the recipes are in place (germanium at Hot from a carbon
+crucible kept four pulls in five, under hydrogen, 32 dies a crystal; silicon still quartz at Blazing); a germanium
+charge fed by funnel over a plain fire melts; ten pulls in a row each finish a crystal, the carbon crucible going back
+in with the charge most times; dotted dies fire into junctions and junctions can into transistors; and both transistors
+are Power Grid parts both ways, switching on at about 0.2 V for a milliamp and 0.3 V for a hundred, burning out at
+90 °C. The generators write the same bytes run again (`gen_assets.py`; `gen_quests.py`, 16 chapters and 253 quests).
+In a dev client on a dev server: two Flow Cells stacked between two Create tanks of sixteen buckets each, their goggles
+reading 16,000 mB a side and 0 of 1,920 Wh shared by 2 cells, their sight glasses green and blue; germanium NPN and PNP
+transistors on a circuit board beside Power Grid's own; JEI's Crystal Pulling page for the N-type germanium crystal,
+the carbon crucible glowing in the puller and its note on going back; a Thermite Crucible of three charges burning, no
+black specks; and the Flow Cell in every state and facing and every new item drawn by `tools/look_preview.py`. The
+Ponder audit played the flow battery scene through with no problems; drawn closer in after (1.3), it was audited again,
+clean. A review of the code then found only the renderer's per-frame crucible check, put right; the tests it touches
+passed again (`GermaniumTests`, `SiliconTests`, `FlowBatteryTests`, `PonderSchematicTests`). Pictures in
+`builds/screenshots/0.125.0`.
+
+**Known gaps** (not to fix unless asked): cards 41 to 45 are unanswered, so the cell between two tanks, 120 Wh a
+bucket, the stack's look, the alloy-junction route and germanium's 90 °C are Claude's picks and can change. Power
+Grid's BJT keeps its saturation current fixed as it warms, so germanium has no thermal runaway. A pair's charge is kept
+by where its tanks' controllers are: a Create tank rebuilt so its controller moves (made wider or taller), or broken,
+loses it; and a tank newly shared by a second pair loses the first pair's charge over its new share. Real vanadium
+electrolyte only works between about 10 and 40 °C; here it works anywhere. The Flow Cell has no Display Link source.
+Charging a Flow Cell through a wired circuit in a world, pulling germanium in a world, and a board of germanium
+transistors burning out in a hot biome were not played (GameTests drive them). Esoterra: Depths loaded with it and the
+jar on a real Forge server were not tried. Stage 1's bismuth sprinkler plugs, in card 6's table, were never built and
+are still to come.

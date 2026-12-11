@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:pnp_germanium_junction"
+    },
+    {
+      "tag": "forge:wires/copper"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:germanium_pnp_transistor"
+  }
+}

@@ -13,6 +13,7 @@ import com.mcremix.registry.ModSilicon;
 import com.mcremix.silicon.CrystalPullerBlock;
 import com.mcremix.silicon.CrystalPullerHeadBlock;
 import com.mcremix.silicon.CrystalPullingRecipe;
+import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
 import com.simibubi.create.foundation.item.ItemHelper;
 
@@ -40,7 +41,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * and the puller in the middle over a superheated blaze burner, the crucible glowing through its viewport and the
  * crystal rising up the pull chamber's window on its turning seed, over and over, the melt sinking as it goes. The bar
  * says how fast it may turn at most, the heat and how long a pull takes at that speed; the crucible's slot says it is
- * used up, and the gas's that it flows over the melt.
+ * used up, and the gas's that it flows over the melt. A carbon crucible (0.125.0) glows the duller orange of a Hot
+ * pull, and comes out again beside the boule at the chance it goes back in for the next charge.
  */
 public class CrystalPullingCategory extends AbstractRecipeCategory<CrystalPullingRecipe> {
 	public static final RecipeType<CrystalPullingRecipe> TYPE =
@@ -60,6 +62,7 @@ public class CrystalPullingCategory extends AbstractRecipeCategory<CrystalPullin
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, CrystalPullingRecipe recipe, IFocusGroup focuses) {
 		Component used = Component.translatable("esoterra_core.jei.crystal_pulling.crucible");
+		List<ProcessingOutput> kept = recipe.kept();
 		List<Pair<Ingredient, MutableInt>> items = ItemHelper.condenseIngredients(recipe.getIngredients());
 		int n = Page.inputCount(recipe), i = 0;
 		for (Pair<Ingredient, MutableInt> item : items) {
@@ -75,14 +78,23 @@ public class CrystalPullingCategory extends AbstractRecipeCategory<CrystalPullin
 			Component flows = Component.translatable("esoterra_core.jei.crystal_pulling.gas");
 			Page.fluid(Page.input(builder, i, n), gas).addRichTooltipCallback((view, tooltip) -> tooltip.add(flows));
 		}
-		Page.output(builder, 0, 1, 1).addItemStack(recipe.boule());
+		int outputs = 1 + kept.size();
+		Page.output(builder, 0, outputs, 1).addItemStack(recipe.boule());
+		// what goes back in for the next charge, at its chance: a carbon crucible
+		for (int k = 0; k < kept.size(); k++) {
+			ProcessingOutput back = kept.get(k);
+			Component again = Component.translatable("esoterra_core.jei.crystal_pulling.crucible_kept",
+				Math.round(back.getChance() * 100));
+			Page.output(builder, 1 + k, outputs, back.getChance()).addItemStack(back.getStack())
+				.addRichTooltipCallback((view, tooltip) -> tooltip.add(again));
+		}
 		Page.heatSources(builder, recipe.heat());
 	}
 
 	@Override
 	public void draw(CrystalPullingRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX,
 		double mouseY) {
-		Page.arrow(graphics, 1);
+		Page.arrow(graphics, 1 + recipe.kept().size());
 		Page.raisedGlow(graphics);
 		float time = AnimationTickHolder.getRenderTime();
 		float pull = Mth.clamp(time % CYCLE / (CYCLE - HOLD), 0, 1);
@@ -96,7 +108,7 @@ public class CrystalPullingCategory extends AbstractRecipeCategory<CrystalPullin
 		scene.block(furnace, y);
 		scene.block(head, y - 1);
 		// inside, as the puller's renderer draws it: the glowing crucible, its melt sinking as the crystal takes it
-		scene.part(ModPartialModels.CRYSTAL_PULLER_CRUCIBLE_HOT, new Matrix4f(), y);
+		scene.part(CrystalPullerRenderer.crucible(recipe, true), new Matrix4f(), y);
 		float top = CrystalPullerRenderer.MELT_FULL
 			- (CrystalPullerRenderer.MELT_FULL - CrystalPullerRenderer.MELT_LOW) * pull;
 		scene.part(ModPartialModels.CRYSTAL_PULLER_MELT, new Matrix4f().translate(0, top, 0), y);

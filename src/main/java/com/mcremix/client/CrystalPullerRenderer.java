@@ -1,5 +1,6 @@
 package com.mcremix.client;
 
+import com.mcremix.registry.ModRefineryUses;
 import com.mcremix.registry.ModSilicon;
 import com.mcremix.silicon.CrystalPullerBlockEntity;
 import com.mcremix.silicon.CrystalPullingRecipe;
@@ -9,6 +10,8 @@ import com.mojang.math.Axis;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
+
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 
 import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBuffer;
@@ -31,7 +34,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * floor, glowing over Blazing heat, the polysilicon in it slumping into a pool of melt, and the boule drawn up out of
  * the pool under its seed rod, turning with the pull head's shaft, the pool sinking as the crystal takes it. A finished
  * boule hangs in the pull chamber until it is taken out. Drawn here even with Flywheel on: the furnace has no visual.
- * P-type crystal is drawn a shade warm and N-type a shade cool, as their wafers are.
+ * P-type crystal is drawn a shade warm and N-type a shade cool, as their wafers are; germanium (0.125.0) in its carbon
+ * crucible, glowing a duller orange at Hot, a plainer, darker grey.
  */
 public class CrystalPullerRenderer extends SafeBlockEntityRenderer<CrystalPullerBlockEntity> {
 	private static final float PX = 1 / 16f;
@@ -42,6 +46,7 @@ public class CrystalPullerRenderer extends SafeBlockEntityRenderer<CrystalPuller
 	/** A whole boule, crown to tail: its body grows under its crown, a 3-pixel cone to the seed. */
 	public static final float LENGTH = 18 * PX, CROWN = 3 * PX;
 	private static final int P_TINT = 0xF4EAE4, N_TINT = 0xE6EAF8;
+	private static final int GERMANIUM_P_TINT = 0xE8DECE, GERMANIUM_N_TINT = 0xDADBD6;
 
 	public CrystalPullerRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -68,8 +73,8 @@ public class CrystalPullerRenderer extends SafeBlockEntityRenderer<CrystalPuller
 		}
 		boolean hot = be.hot();
 		float melt = be.melt(partialTicks), pull = be.pull(partialTicks);
-		CachedBuffers.partial(hot ? ModPartialModels.CRYSTAL_PULLER_CRUCIBLE_HOT : ModPartialModels.CRYSTAL_PULLER_CRUCIBLE,
-			state).light(hot ? LightTexture.FULL_BRIGHT : light).renderInto(ms, solid);
+		CachedBuffers.partial(crucible(recipe, hot), state).light(hot ? LightTexture.FULL_BRIGHT : light)
+			.renderInto(ms, solid);
 		// the pool rises as the charge melts, and sinks as the crystal draws it up
 		float top = melt < 1 ? FLOOR + (MELT_FULL - FLOOR) * melt : MELT_FULL - (MELT_FULL - MELT_LOW) * pull;
 		if (melt > 0)
@@ -84,9 +89,23 @@ public class CrystalPullerRenderer extends SafeBlockEntityRenderer<CrystalPuller
 			boule(state, tint, top, LENGTH * pull, false, angle, headLight, ms, solid);
 	}
 
-	/** A crystal's tint, a shade warm for P-type and cool for N-type, as their wafers are. */
+	/**
+	 * A crystal's tint, a shade warm for P-type and cool for N-type, as their wafers are; germanium's a plainer, darker
+	 * grey than silicon's, without the sky's blue in it.
+	 */
 	public static int tint(ItemStack boule) {
+		if (boule.is(ModRefineryUses.N_TYPE_GERMANIUM_BOULE.get()))
+			return GERMANIUM_N_TINT;
+		if (boule.is(ModRefineryUses.P_TYPE_GERMANIUM_BOULE.get()))
+			return GERMANIUM_P_TINT;
 		return boule.is(ModSilicon.N_TYPE_BOULE.get()) ? N_TINT : P_TINT;
+	}
+
+	/** The crucible its charge melts in, cold or glowing: silicon's quartz, or germanium's carbon. */
+	public static PartialModel crucible(CrystalPullingRecipe recipe, boolean hot) {
+		if (recipe.inCarbon())
+			return hot ? ModPartialModels.CRYSTAL_PULLER_CARBON_CRUCIBLE_HOT : ModPartialModels.CRYSTAL_PULLER_CARBON_CRUCIBLE;
+		return hot ? ModPartialModels.CRYSTAL_PULLER_CRUCIBLE_HOT : ModPartialModels.CRYSTAL_PULLER_CRUCIBLE;
 	}
 
 	/**

@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:lead_antimony_dotted_germanium_die"
+  },
+  "result": {
+    "item": "esoterra_core:npn_germanium_junction"
+  },
+  "heat": "hot",
+  "time": 100
+}

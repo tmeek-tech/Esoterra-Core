@@ -29,6 +29,7 @@ import com.mcremix.registry.ModMachines;
 import com.mcremix.registry.ModMovers;
 import com.mcremix.registry.ModOldMetals;
 import com.mcremix.registry.ModRefinery;
+import com.mcremix.registry.ModRefineryUses;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModSilicon;
@@ -140,6 +141,10 @@ public class ModPonderPlugin implements PonderPlugin {
 		entries.forComponents(ModRefinery.THERMITE_CRUCIBLE, ModRefinery.VANADIUM_THERMITE, ModRefinery.MAGNESIUM_RIBBON,
 				ModRefinery.VANADIUM_BUTTON)
 			.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
+		// (0.125.0) the vanadium flow battery: the Flow Cell, and the electrolyte its tanks hold
+		ItemProviderEntry<?> electrolyte = ModFluids.chemical(Chemical.VANADIUM_ELECTROLYTE).bucket();
+		entries.forComponents(ModRefineryUses.FLOW_CELL, electrolyte)
+			.addStoryBoard("flow_battery/intro", FlowBatteryScenes::intro, PowerGridPonderTags.ELECTRIC_DEVICES);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
 		entries.forComponents(ModBlocks.KILN, tar, spirit)
@@ -244,6 +249,10 @@ public class ModPonderPlugin implements PonderPlugin {
 				AllCreatePonderTags.KINETIC_APPLIANCES);
 		entries.forComponents(ModSilicon.P_TYPE_BOULE, ModSilicon.N_TYPE_BOULE, ModSilicon.QUARTZ_CRUCIBLE,
 			ModSilicon.BORON_OXIDE, ModSilicon.RED_PHOSPHORUS)
+			.addStoryBoard("silicon/crystal_puller", SiliconScenes::crystalPuller);
+		// germanium is pulled in the same machine (0.125.0), at Hot, out of a carbon crucible under hydrogen
+		entries.forComponents(ModRefineryUses.P_TYPE_GERMANIUM_BOULE, ModRefineryUses.N_TYPE_GERMANIUM_BOULE,
+			ModRefineryUses.CARBON_CRUCIBLE)
 			.addStoryBoard("silicon/crystal_puller", SiliconScenes::crystalPuller);
 		entries.forComponents(ModItems.POLYETHYLENE_PELLETS, ModItems.PVC_RESIN)
 			.addStoryBoard("pressurizer/intro", PressurizerScenes::intro);
