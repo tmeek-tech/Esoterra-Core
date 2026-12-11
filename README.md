@@ -6,7 +6,7 @@ Esoterra: Core rebuilds vanilla's progression for Forge 1.20.1 on top of Create.
 stone and a fire rubbed from sticks, dig real ore bodies out of the rock they formed in, and work your way through
 bronze, bloom iron and steel, chemistry and electricity, to titanium, a gasoline off-roader and a rocket that flies to
 the moon. Every machine has a Ponder scene, JEI shows every recipe with the heat it needs, and with FTB Quests a
-265-quest book walks the whole road, toward one goal: every element on the periodic table.
+285-quest book walks the whole road, toward one goal: every element on the periodic table.
 
 | | |
 |---|---|
@@ -63,9 +63,11 @@ The full guide, with every block, rule and number, is in
   on its own gas, and its top heats a crucible, basin or boiler. A Furnace's own fire stops at Hot.
 - **Bellows and boilers.** Bellows blow a furnace one heat level hotter, and a Furnace or Beehive Oven heats a Create
   steam boiler or basin standing on it.
+- **Electric heat as hot as its wire.** Power Grid's heaters are wound of iron wire and stop at Hot. A nichrome heater
+  holds Searing in plain air, and a tungsten heater reaches Blazing, but only with argon piped in: run dry, it burns out.
 - **Fluids have a temperature.** Every pipe, pump and tank is rated for heat by its metal, so molten metal and hot
-  chemicals need the right plumbing. A wrench puts a window in a brass, iron, steel or aluminium pipe, as it does in
-  Create's copper one.
+  chemicals need the right plumbing. A wrench puts a window in a brass, iron, steel, aluminium or nickel pipe, as it does in
+  Create's copper one. Fluorine eats every pipe, pump and tank but nickel's.
 
 ### Kinetics
 
@@ -116,8 +118,8 @@ The full guide, with every block, rule and number, is in
 
 - **Ponder** scenes for every new machine and rule: hold W over an item.
 - **JEI** tabs for every new kind of recipe, with the heat and time each needs.
-- **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 265 quests in
-  16 chapters, each saying what to make and why it works, never how to build it.
+- **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 285 quests in
+  17 chapters, each saying what to make and why it works, never how to build it.
 - **Every element.** The book's last chapter is the periodic table: hold any pure form of an element and its square
   ticks itself off. Gases are sealed in glass ampoules by a Pressurizer. Elements no road reaches yet are faint squares,
   filled in version by version.

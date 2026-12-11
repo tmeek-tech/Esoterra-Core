@@ -56,6 +56,8 @@ import com.mcremix.registry.ModAssembly;
 import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModPlatinum;
+import com.mcremix.registry.ModHardMetals;
+import com.mcremix.hardmetals.ElementHeaterBlock;
 import com.mcremix.registry.ModCar;
 import com.mcremix.car.CarNetwork;
 import com.mcremix.fluids.TintNetwork;
@@ -121,6 +123,7 @@ public class McRemix {
 		ModRefinery.register(modBus);
 		ModRefineryUses.register(modBus);
 		ModPlatinum.register();
+		ModHardMetals.register();
 		BronzeTools.register();
 		ModMoon.register(modBus);
 		ModRocket.register(modBus);
@@ -152,6 +155,7 @@ public class McRemix {
 			BeehiveOvenBlock.registerMovementChecks();
 			VapourLineBlock.registerMovementChecks();
 			MetalElectricPumpBlock.registerResistance();
+			ElementHeaterBlock.registerResistance();
 			ModFluids.registerInteractions();
 			Colours.setup();
 			ModWoodBlocks.setup();

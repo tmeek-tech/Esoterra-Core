@@ -1,0 +1,6 @@
+{
+  "parent": "powergrid:block/basin_heater",
+  "textures": {
+    "1": "esoterra_core:block/tungsten_heater_burnt"
+  }
+}

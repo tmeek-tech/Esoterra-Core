@@ -10,17 +10,21 @@ import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * What this mod's pipes, pumps and tanks are made of: brass, iron, steel or aluminium. Copper ones are Create's own.
+ * What this mod's pipes, pumps and tanks are made of: brass, iron, steel, aluminium or nickel. Copper ones are Create's own.
  * How hot a fluid each can hold is data, in the {@code esoterra_core:fluid_ceiling/*} block tags; this decides what the part
  * looks like, how it fails when something too hot goes through it, and what else its metal does: brass pipes are thin
  * and slow a line to half; iron rusts and, rusted through, leaks ({@link Leaks}); steel rusts too, but never past its
- * first stage; aluminium melts beside anything Hot. Glass pipes went in 0.51.0 (Taran).
+ * first stage; aluminium melts beside anything Hot. Glass pipes went in 0.51.0 (Taran). Nickel (0.127.0, the element
+ * goal's sixth stage, card 55's pick) is the one metal fluorine doesn't eat ({@link FluidHeat#attacks}): its pipes,
+ * pumps and tanks hold it, and it never rusts. Its pumps' works are iron, so they keep to iron's speed; it has no
+ * electric pump, and its tanks make no boiler.
  */
 public enum FluidPartMaterial {
 	BRASS,
 	IRON,
 	STEEL,
-	ALUMINIUM;
+	ALUMINIUM,
+	NICKEL;
 
 	/** How a part gives way when it holds something too hot for it. */
 	public enum Failure {
@@ -62,7 +66,7 @@ public enum FluidPartMaterial {
 	 * sets its own flow instead.
 	 */
 	public boolean hasElectricPump() {
-		return this != BRASS;
+		return this != BRASS && this != NICKEL;
 	}
 
 	/** {@code iron_fluid_tank}: the block's name, and the start of its textures' names. */
@@ -75,7 +79,7 @@ public enum FluidPartMaterial {
 	 * 0.24.0): brass, iron and steel. Aluminium tanks make no boiler, so there is no aluminium engine.
 	 */
 	public boolean hasEngine() {
-		return this != ALUMINIUM;
+		return this == BRASS || this == IRON || this == STEEL;
 	}
 
 	/** {@code brass_steam_engine}. */
@@ -92,10 +96,10 @@ public enum FluidPartMaterial {
 
 	/**
 	 * The kinetic material of the same metal, whose top speed its pumps keep to, mechanical or electric: 96 RPM for
-	 * brass, 256 for iron, as for Create's copper pump, 512 for steel and aluminium.
+	 * brass, 256 for iron, as for Create's copper pump, 512 for steel and aluminium. A nickel pump's works are iron.
 	 */
 	public KineticMaterial kinetic() {
-		return KineticMaterial.valueOf(name());
+		return this == NICKEL ? KineticMaterial.IRON : KineticMaterial.valueOf(name());
 	}
 
 	/**

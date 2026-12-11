@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "bar=none,facing=north,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp"
+    },
+    "bar=none,facing=north,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp"
+    },
+    "bar=pressed,facing=north,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp_pressed"
+    },
+    "bar=pressed,facing=north,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp_glowing"
+    },
+    "bar=sintered,facing=north,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp_sintered"
+    },
+    "bar=sintered,facing=north,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp_glowing"
+    },
+    "bar=none,facing=east,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp",
+      "y": 90
+    },
+    "bar=none,facing=east,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp",
+      "y": 90
+    },
+    "bar=pressed,facing=east,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp_pressed",
+      "y": 90
+    },
+    "bar=pressed,facing=east,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp_glowing",
+      "y": 90
+    },
+    "bar=sintered,facing=east,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp_sintered",
+      "y": 90
+    },
+    "bar=sintered,facing=east,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp_glowing",
+      "y": 90
+    },
+    "bar=none,facing=south,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp",
+      "y": 180
+    },
+    "bar=none,facing=south,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp",
+      "y": 180
+    },
+    "bar=pressed,facing=south,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp_pressed",
+      "y": 180
+    },
+    "bar=pressed,facing=south,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp_glowing",
+      "y": 180
+    },
+    "bar=sintered,facing=south,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp_sintered",
+      "y": 180
+    },
+    "bar=sintered,facing=south,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp_glowing",
+      "y": 180
+    },
+    "bar=none,facing=west,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp",
+      "y": 270
+    },
+    "bar=none,facing=west,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp",
+      "y": 270
+    },
+    "bar=pressed,facing=west,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp_pressed",
+      "y": 270
+    },
+    "bar=pressed,facing=west,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp_glowing",
+      "y": 270
+    },
+    "bar=sintered,facing=west,lit=false": {
+      "model": "esoterra_core:block/sintering_clamp_sintered",
+      "y": 270
+    },
+    "bar=sintered,facing=west,lit=true": {
+      "model": "esoterra_core:block/sintering_clamp_glowing",
+      "y": 270
+    }
+  }
+}

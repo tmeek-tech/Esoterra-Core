@@ -4,6 +4,10 @@
     "esoterra_core:sulfur",
     "esoterra_core:red_phosphorus",
     "esoterra_core:bone_ash",
-    "esoterra_core:boron"
+    "esoterra_core:boron",
+    "esoterra_core:cobalt_powder",
+    "esoterra_core:molybdenum_powder",
+    "esoterra_core:tungsten_powder",
+    "esoterra_core:rhenium_powder"
   ]
 }

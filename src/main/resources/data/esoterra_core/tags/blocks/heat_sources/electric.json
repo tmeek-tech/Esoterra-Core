@@ -8,6 +8,8 @@
     {
       "id": "powergrid:heating_coil",
       "required": false
-    }
+    },
+    "esoterra_core:nichrome_heater",
+    "esoterra_core:tungsten_heater"
   ]
 }

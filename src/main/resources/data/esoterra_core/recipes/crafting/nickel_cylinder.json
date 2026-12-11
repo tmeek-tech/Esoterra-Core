@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N",
+    "S",
+    "S"
+  ],
+  "key": {
+    "N": {
+      "tag": "forge:nuggets/nickel"
+    },
+    "S": {
+      "tag": "forge:plates/nickel"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:nickel_cylinder"
+  }
+}

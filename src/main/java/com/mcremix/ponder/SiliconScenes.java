@@ -96,7 +96,7 @@ public class SiliconScenes {
 		});
 		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("It takes Blazing heat to melt it: a Blaze Burner fed a Blaze Cake, or an electric heater at 1,200 °C")
+			.text("It takes Blazing heat to melt it: a Blaze Burner fed a Blaze Cake, or a Tungsten Heater at 1,200 °C")
 			.pointAt(util.vector().blockSurface(burner, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(110);

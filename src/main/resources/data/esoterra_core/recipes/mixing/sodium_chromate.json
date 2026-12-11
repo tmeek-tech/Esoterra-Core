@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:chromite"
+    },
+    {
+      "item": "esoterra_core:soda_ash"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:sodium_chromate"
+    }
+  ],
+  "heatRequirement": "heated"
+}

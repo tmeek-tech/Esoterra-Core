@@ -1,6 +1,8 @@
 package com.mcremix.heat;
 
 import com.mcremix.compat.PowerGridCompat;
+import com.mcremix.hardmetals.ElementHeaterBlock;
+import com.mcremix.hardmetals.HeaterWire;
 import com.mcremix.oven.BeehiveOvenBlock;
 import com.mcremix.registry.ModTags;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -23,14 +25,20 @@ public class HeatSources {
 
 	/**
 	 * Like {@link #heatOf}, but electric heaters (Power Grid's) are read by their real temperature, and the top of a
-	 * beehive oven is as hot as its chamber (0.112.0).
+	 * beehive oven is as hot as its chamber (0.112.0). Since 0.127.0 (card 52's pick) a heater gives no more than its
+	 * element holds out at ({@link HeaterWire}): Power Grid's iron-wound heaters Hot, a Nichrome Heater Searing, a
+	 * Tungsten Heater Blazing; a burnt-out one nothing.
 	 */
 	public static HeatLevel heatAt(BlockGetter level, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
 		if (state.is(ModTags.Blocks.HEAT_ELECTRIC)) {
 			float celsius = PowerGridCompat.temperature(level.getBlockEntity(pos));
-			if (!Float.isNaN(celsius))
-				return fromCelsius(celsius);
+			if (!Float.isNaN(celsius)) {
+				if (state.hasProperty(ElementHeaterBlock.BURNT) && state.getValue(ElementHeaterBlock.BURNT))
+					return HeatLevel.COLD;
+				HeaterWire wire = HeaterWire.of(state);
+				return wire == null ? fromCelsius(celsius) : wire.cap(fromCelsius(celsius));
+			}
 		}
 		if (state.getBlock() instanceof BeehiveOvenBlock) {
 			HeatLevel top = BeehiveOvenBlock.topHeat(level, pos, state);

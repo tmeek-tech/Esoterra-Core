@@ -26,7 +26,9 @@ public enum PipeMetal {
 	IRON,
 	STEEL,
 	ALUMINIUM,
-	PVC;
+	PVC,
+	/** Nickel (0.127.0), the pipes that hold fluorine. */
+	NICKEL;
 
 	/** The metal of a plain pipe, or null for a fitting, anything else, or another mod's pipe, which joins any. */
 	@Nullable

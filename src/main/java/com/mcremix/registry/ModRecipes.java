@@ -15,6 +15,7 @@ import com.mcremix.electrolysis.FermentingRecipe;
 import com.mcremix.electrolysis.SettlingRecipe;
 import com.mcremix.electrolysis.VatMixingRecipe;
 import com.mcremix.food.KeepBottleRecipe;
+import com.mcremix.hardmetals.SinteringRecipe;
 import com.mcremix.kiln.FiringRecipe;
 import com.mcremix.kiln.SteelFurnaceRecipe;
 import com.mcremix.lab.DistillingRecipe;
@@ -184,6 +185,16 @@ public class ModRecipes {
 	public static final RegistryObject<ProcessingRecipeSerializer<ThermiteRecipe>> THERMITE_SERIALIZER =
 		SERIALIZERS.register("thermite", () -> new ProcessingRecipeSerializer<>(ThermiteRecipe::new));
 	public static final IRecipeTypeInfo THERMITE = new TypeInfo("thermite", THERMITE_TYPE, THERMITE_SERIALIZER);
+
+	/**
+	 * What a Sintering Clamp makes of a bar of pressed metal powder (0.127.0): a heavy current through the bar heats it
+	 * from within until its grains weld, given so many joules at so many watts at least.
+	 */
+	public static final RegistryObject<RecipeType<SinteringRecipe>> SINTERING_TYPE =
+		TYPES.register("sintering", () -> RecipeType.simple(McRemix.asResource("sintering")));
+	public static final RegistryObject<ProcessingRecipeSerializer<SinteringRecipe>> SINTERING_SERIALIZER =
+		SERIALIZERS.register("sintering", () -> new ProcessingRecipeSerializer<>(SinteringRecipe::new));
+	public static final IRecipeTypeInfo SINTERING = new TypeInfo("sintering", SINTERING_TYPE, SINTERING_SERIALIZER);
 
 	/** How Create's processing recipes find their type and serializer. */
 	private record TypeInfo(String name, Supplier<? extends RecipeType<?>> type,

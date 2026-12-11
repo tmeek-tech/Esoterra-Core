@@ -1,0 +1,6 @@
+{
+  "parent": "esoterra_core:item/sand_block_mold_filled",
+  "textures": {
+    "metal": "esoterra_core:block/molten_nichrome_still"
+  }
+}

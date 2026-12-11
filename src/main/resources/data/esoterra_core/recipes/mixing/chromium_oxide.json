@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:sodium_chromate"
+    },
+    {
+      "item": "esoterra_core:sulfur"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:chromium_oxide"
+    }
+  ],
+  "heatRequirement": "heated"
+}

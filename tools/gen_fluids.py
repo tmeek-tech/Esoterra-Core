@@ -223,6 +223,18 @@ LOOKS = {
     'osmium_tetroxide': {'kind': 'gas', 'body': 0xEEE8B8, 'alpha': (105, 145)},
     'ruthenium_tetroxide': {'kind': 'gas', 'body': 0xE6B652, 'alpha': (115, 155)},
     'methane': {'kind': 'gas', 'body': 0xEAEEF0, 'alpha': (95, 135)},
+    # ----- the hard metals (0.127.0): carbon monoxide colourless; nickel carbonyl a colourless vapour with the faint
+    # straw of the liquid; fluorine the pale yellow it was named for seeing; molybdenite's fumes a white smoke of
+    # sulfur dioxide and rhenium oxide; manganese liquor the palest pink of manganese sulfate, cobalt liquor the rose red
+    # of cobalt's, rhenium liquor nearly colourless; potassium bifluoride a clear melt barely above water's boiling point
+    'carbon_monoxide': {'kind': 'gas', 'body': 0xECEEF0, 'alpha': (95, 135)},
+    'nickel_carbonyl': {'kind': 'gas', 'body': 0xEEEAD2, 'alpha': (105, 145)},
+    'fluorine': {'kind': 'gas', 'body': 0xEEE8A0, 'alpha': (120, 160)},
+    'molybdenite_fumes': {'kind': 'gas', 'body': 0xE2DED0, 'alpha': (120, 160)},
+    'manganese_liquor': {'kind': 'clear', 'body': 0xF0CCD6, 'alpha': 160, 'light': 0xFFF4F6},
+    'cobalt_liquor': {'kind': 'clear', 'body': 0xC8506E, 'alpha': 195, 'light': 0xF6B4C6},
+    'rhenium_liquor': {'kind': 'clear', 'body': 0xECE8D0, 'alpha': 150, 'light': 0xFFFFFF},
+    'potassium_bifluoride': {'kind': 'clear', 'body': 0xE4ECE6, 'alpha': 170, 'light': 0xFFFFFF},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_deep_ocean",
+  "features": "esoterra_core:manganese_nodules",
+  "step": "vegetal_decoration"
+}

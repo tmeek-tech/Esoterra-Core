@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:chromium_oxide"
+    },
+    {
+      "item": "esoterra_core:chromium_oxide"
+    },
+    {
+      "item": "esoterra_core:aluminium_powder"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:chromium_thermite"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:deepslate_chromite_ore",
+    "esoterra_core:tuff_chromite_ore",
+    "esoterra_core:basalt_chromite_ore",
+    "esoterra_core:smooth_basalt_chromite_ore",
+    "esoterra_core:blackstone_chromite_ore",
+    "esoterra_core:scorchia_chromite_ore",
+    "esoterra_core:scoria_chromite_ore"
+  ]
+}

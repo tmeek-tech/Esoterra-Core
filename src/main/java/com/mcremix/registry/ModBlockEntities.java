@@ -440,12 +440,12 @@ public class ModBlockEntities {
 	private static final Map<FluidPartMaterial, BlockEntityEntry<? extends FluidTankBlockEntity>> TANKS =
 		new EnumMap<>(FluidPartMaterial.class);
 
-	/** Brass and iron tanks are boilers as Create's are, steel ones pressure boilers, aluminium ones none. */
+	/** Brass and iron tanks are boilers as Create's are, steel ones pressure boilers, aluminium and nickel ones none. */
 	static {
 		for (FluidPartMaterial material : FluidPartMaterial.values()) {
 			TANKS.put(material, switch (material) {
 				case STEEL -> tank(material, SteelTankBlockEntity::new);
-				case ALUMINIUM -> tank(material, AluminiumTankBlockEntity::new);
+				case ALUMINIUM, NICKEL -> tank(material, AluminiumTankBlockEntity::new);
 				default -> tank(material, FluidTankBlockEntity::new);
 			});
 		}

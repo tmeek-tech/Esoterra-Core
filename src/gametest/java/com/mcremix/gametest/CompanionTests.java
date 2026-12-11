@@ -144,15 +144,16 @@ public class CompanionTests {
 	}
 
 	/**
-	 * Power Grid's heaters are read by their temperature: Warm from 200 °C, Hot 400, Searing 600, Blazing 1200. Air
-	 * only cools a heater, so a bellows aimed at one has no fire to fan, and a bellows aimed at a kiln warmed only by
+	 * Power Grid's heaters are read by their temperature: Warm from 200 °C, Hot 400. They are wound of iron wire, which
+	 * scales away past that, so since 0.127.0 (card 52's pick) they stop at Hot however hot they run: Searing takes a
+	 * Nichrome Heater and Blazing a Tungsten Heater (HardMetalsTests). Air only cools a heater, so a bellows aimed at one has no fire to fan, and a bellows aimed at a kiln warmed only by
 	 * one does not make it hotter; fuel burning in that kiln is still a fire it fans, to Hot, as hot as a Furnace's fire
 	 * goes (0.112.0).
 	 */
 	static void powerGridHeaterHeatsAKiln(GameTestHelper h) {
 		float[] celsius = { -1000, 22, 199, 200, 399, 400, 599, 600, 1199, 1200, 1500 };
 		HeatLevel[] expected = { HeatLevel.COLD, HeatLevel.COLD, HeatLevel.COLD, HeatLevel.WARM, HeatLevel.WARM, HeatLevel.HOT,
-			HeatLevel.HOT, HeatLevel.SEARING, HeatLevel.SEARING, HeatLevel.BLAZING, HeatLevel.BLAZING };
+			HeatLevel.HOT, HeatLevel.HOT, HeatLevel.HOT, HeatLevel.HOT, HeatLevel.HOT };
 		String[] heaters = { "basin_heater", "heating_coil" };
 		BlockPos[] kilns = { p(4, 3, 4), p(10, 3, 4) };
 		Object[] thermals = new Object[heaters.length];
@@ -218,7 +219,8 @@ public class CompanionTests {
 		h.runAtTickTime(20, () -> {
 			McRemix.LOGGER.info("[gametest] between top-ups the basin heater fell to {} C and the coil to {} C", seen[0], seen[1]);
 			KilnBlockEntity onBasin = KilnTests.kiln(h, kilns[0]), onCoil = KilnTests.kiln(h, kilns[1]);
-			h.assertTrue(onBasin.getHeat() == HeatLevel.SEARING, "a kiln on a basin heater at " + seen[0] + " C or more should be Searing, is " + onBasin.getHeat());
+			h.assertTrue(onBasin.getHeat() == HeatLevel.HOT, "a kiln on a basin heater at " + seen[0] + " C or more should be Hot, as "
+				+ "hot as iron wire goes, is " + onBasin.getHeat());
 			h.assertTrue(onCoil.getHeat() == HeatLevel.HOT, "a kiln on a coil at " + seen[1] + " C or more should be Hot, is " + onCoil.getHeat());
 			h.assertFalse(onCoil.isBoostedByBellows(), "a bellows aimed at a heater must not fan the kiln above it");
 			BellowsTests.expectEffect(h, bellows, "no_fire");

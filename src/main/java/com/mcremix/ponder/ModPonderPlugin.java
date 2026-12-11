@@ -22,6 +22,7 @@ import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModEarths;
 import com.mcremix.registry.ModHalogens;
+import com.mcremix.registry.ModHardMetals;
 import com.mcremix.registry.ModFluidBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
@@ -152,6 +153,15 @@ public class ModPonderPlugin implements PonderPlugin {
 			.addStoryBoard("thermocouple/intro", ThermocoupleScenes::intro, HEAT, AllCreatePonderTags.REDSTONE);
 		entries.forComponents(ModPlatinum.PALLADIUM_MEMBRANE, ModPlatinum.PALLADIUM_FOIL)
 			.addStoryBoard("membrane/intro", MembraneScenes::intro, HEAT, AllCreatePonderTags.FLUIDS);
+		// (0.127.0) the hard metals' uses: the heat ladder of electric heaters, shown on the nichrome and tungsten ones
+		// and their elements, and on Power Grid's own heater, which this mod holds to Hot; and the Sintering Clamp, for
+		// itself and the pressed bars it sinters
+		entries.forComponents(ModHardMetals.NICHROME_HEATER, ModHardMetals.TUNGSTEN_HEATER, ModHardMetals.NICHROME_COIL,
+				ModHardMetals.TUNGSTEN_FILAMENT, ModdedBlocks.BASIN_HEATER)
+			.addStoryBoard("element_heater/intro", HeaterScenes::intro, HEAT, PowerGridPonderTags.ELECTRIC_DEVICES);
+		entries.forComponents(ModHardMetals.SINTERING_CLAMP, ModHardMetals.PRESSED_MOLYBDENUM_BAR,
+				ModHardMetals.PRESSED_TUNGSTEN_BAR)
+			.addStoryBoard("sintering_clamp/intro", SinteringScenes::intro, PowerGridPonderTags.ELECTRIC_DEVICES);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
 		entries.forComponents(ModBlocks.KILN, tar, spirit)
@@ -486,7 +496,11 @@ public class ModPonderPlugin implements PonderPlugin {
 			.add(ModBlastFurnace.STOVE_ITEM)
 			.add(ModBlastFurnace.CONVERTER)
 			.add(ModSilicon.CRYSTAL_PULLER)
-			.add(ModOldMetals.CUPEL);
+			.add(ModOldMetals.CUPEL)
+			.add(ModRefinery.THERMITE_CRUCIBLE)
+			.add(ModPlatinum.THERMOCOUPLE)
+			.add(ModHardMetals.NICHROME_HEATER)
+			.add(ModHardMetals.TUNGSTEN_HEATER);
 		var materials = entries.addToTag(MATERIALS);
 		for (var entry : KineticFamilies.byName().values())
 			materials.add(entry);
@@ -509,7 +523,11 @@ public class ModPonderPlugin implements PonderPlugin {
 			.add(AllBlocks.ADJUSTABLE_CHAIN_GEARSHIFT.getId());
 		entries.addToTag(PowerGridPonderTags.ELECTRIC_DEVICES)
 			.add(ModBlocks.ELECTROLYSER)
-			.add(ModBlocks.SPARK_PLUG);
+			.add(ModBlocks.SPARK_PLUG)
+			.add(ModRefineryUses.FLOW_CELL)
+			.add(ModHardMetals.NICHROME_HEATER)
+			.add(ModHardMetals.TUNGSTEN_HEATER)
+			.add(ModHardMetals.SINTERING_CLAMP);
 		entries.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)
 			.add(ModBlocks.BELLOWS)
 			.add(ModBlocks.CRUCIBLE)

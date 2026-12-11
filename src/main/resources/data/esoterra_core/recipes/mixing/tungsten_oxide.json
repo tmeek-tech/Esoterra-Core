@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:sodium_tungstate"
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:tungsten_oxide"
+    },
+    {
+      "fluid": "esoterra_core:salt_water",
+      "amount": 250
+    }
+  ]
+}

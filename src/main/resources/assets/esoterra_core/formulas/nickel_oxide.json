@@ -1,0 +1,27 @@
+{
+  "formula": "NiO",
+  "items": [
+    "esoterra_core:nickel_calcine"
+  ],
+  "atoms": [
+    {
+      "l": "Ni",
+      "x": 0,
+      "y": 0,
+      "q": "2+"
+    },
+    {
+      "l": "O",
+      "x": 1.8,
+      "y": 0,
+      "q": "2-"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      0
+    ]
+  ]
+}

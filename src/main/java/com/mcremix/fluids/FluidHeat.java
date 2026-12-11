@@ -90,9 +90,13 @@ public class FluidHeat {
 
 	/**
 	 * Whether a fluid sets the part holding it alight: bromine, or anything tagged {@code esoterra_core:burns_aluminium},
-	 * in a part that melts as aluminium does ({@link FluidPartMaterial.Failure#MELTS}).
+	 * in a part that melts as aluminium does ({@link FluidPartMaterial.Failure#MELTS}); or fluorine, or anything tagged
+	 * {@code esoterra_core:eats_metal}, in any pipe, pump or tank but a nickel one (0.127.0, card 55's pick), each giving
+	 * way in its own way: copper, brass, iron and steel burst, aluminium melts and PVC sags.
 	 */
 	public static boolean attacks(BlockState holder, Fluid fluid) {
+		if (fluid.is(ModTags.Fluids.EATS_METAL))
+			return FluidPartMaterial.of(holder) != FluidPartMaterial.NICKEL;
 		return fluid.is(ModTags.Fluids.BURNS_ALUMINIUM)
 			&& FluidPartMaterial.failureOf(holder) == FluidPartMaterial.Failure.MELTS;
 	}

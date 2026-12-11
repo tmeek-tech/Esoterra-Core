@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:sintering",
+  "energy": 120000,
+  "min_power": 2000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:pressed_tungsten_bar"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:tungsten_bar"
+    }
+  ]
+}

@@ -8,6 +8,9 @@ import com.mcremix.fluids.ArgonCloud;
 import com.mcremix.fluids.BromineCloud;
 import com.mcremix.fluids.ButadieneCloud;
 import com.mcremix.fluids.CarbonDioxideCloud;
+import com.mcremix.fluids.CarbonMonoxideCloud;
+import com.mcremix.fluids.FluorineCloud;
+import com.mcremix.fluids.NickelCarbonylCloud;
 import com.mcremix.fluids.ChlorineCloud;
 import com.mcremix.fluids.EthyleneCloud;
 import com.mcremix.fluids.FuelGasCloud;
@@ -117,6 +120,12 @@ public class ModEntities {
 		OsmiumTetroxideCloud::new);
 	public static final EntityEntry<RutheniumTetroxideCloud> RUTHENIUM_TETROXIDE_CLOUD = cloud(
 		"ruthenium_tetroxide_cloud", RutheniumTetroxideCloud::new);
+	// the hard metals (0.127.0): carbon monoxide shows nothing, nickel carbonyl withers later, fluorine burns
+	public static final EntityEntry<CarbonMonoxideCloud> CARBON_MONOXIDE_CLOUD = cloud("carbon_monoxide_cloud",
+		CarbonMonoxideCloud::new);
+	public static final EntityEntry<NickelCarbonylCloud> NICKEL_CARBONYL_CLOUD = cloud("nickel_carbonyl_cloud",
+		NickelCarbonylCloud::new);
+	public static final EntityEntry<FluorineCloud> FLUORINE_CLOUD = cloud("fluorine_cloud", FluorineCloud::new);
 
 	private static <T extends GasCloud> EntityEntry<T> cloud(String name, EntityType.EntityFactory<T> factory) {
 		return REGISTRATE.<T>entity(name, factory, MobCategory.MISC)

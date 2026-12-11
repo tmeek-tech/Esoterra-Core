@@ -147,7 +147,9 @@
 				"6AEF9F7DC91405D5"
 			]
 			description: [
-				"Power Grid's heating coil and basin heater count by their real temperature: 200 °C is &eWarm&r, 400 &6Hot&r, 600 &cSearing&r and 1,200 &bBlazing&r. Under a Furnace they heat it with no fuel at all."
+				"Power Grid's heating coil and basin heater count by their real temperature: 200 °C is &eWarm&r and 400 &6Hot&r. Under a Furnace they heat it with no fuel at all."
+				""
+				"Their iron wire scales away in air past &6Hot&r, so they stop there. Wound with nichrome a heater reaches &cSearing&r, at 600 °C, and with tungsten &bBlazing&r, at 1,200."
 				""
 				"Skip the Bellows: moving air only cools an electric heater."
 			]

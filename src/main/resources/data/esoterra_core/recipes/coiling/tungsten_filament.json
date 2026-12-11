@@ -1,0 +1,16 @@
+{
+  "type": "esoterra_core:coiling",
+  "processingTime": 200,
+  "colour": "#a8acb2",
+  "ingredients": [
+    {
+      "tag": "forge:rods/tungsten"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:tungsten_filament",
+      "count": 4
+    }
+  ]
+}

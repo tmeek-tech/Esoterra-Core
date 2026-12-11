@@ -193,6 +193,20 @@
         "esoterra_core:metal": 0.75
       },
       "model": "esoterra_core:item/sand_block_mold_filled_thallium"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.78125
+      },
+      "model": "esoterra_core:item/sand_block_mold_filled_nickel"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.8125
+      },
+      "model": "esoterra_core:item/sand_block_mold_filled_nichrome"
     }
   ]
 }

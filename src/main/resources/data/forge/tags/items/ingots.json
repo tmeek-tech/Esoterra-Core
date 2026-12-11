@@ -13,6 +13,8 @@
     "esoterra_core:indium_ingot",
     "esoterra_core:thallium_ingot",
     "esoterra_core:platinum_ingot",
-    "esoterra_core:palladium_ingot"
+    "esoterra_core:palladium_ingot",
+    "esoterra_core:nickel_ingot",
+    "esoterra_core:nichrome_ingot"
   ]
 }

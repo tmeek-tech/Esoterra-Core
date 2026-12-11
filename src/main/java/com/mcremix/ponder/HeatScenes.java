@@ -232,16 +232,17 @@ public class HeatScenes {
 			.placeNearTarget();
 		scene.idle(100);
 
-		// the burner swapped for one of Power Grid's Basin Heaters, run hot
+		// the burner swapped for one of Power Grid's Basin Heaters, run as hot as its iron wire goes (0.127.0: Hot)
 		scene.world().setBlock(burner, ModdedBlocks.BASIN_HEATER.getDefaultState()
-			.setValue(BasinHeaterBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.SEETHING), true);
+			.setValue(BasinHeaterBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.KINDLED), true);
+		setKiln(scene, util, burnerKiln, ironLoad, ItemStack.EMPTY, ItemStack.EMPTY, HeatLevel.HOT, true);
 		scene.idle(10);
-		scene.overlay().showText(90)
+		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("Power Grid's electric heaters work too, by temperature: 200 °C is Warm, 400 Hot, 600 Searing and 1,200 Blazing")
+			.text("Power Grid's electric heaters work too, by temperature: 200 °C is Warm and 400 Hot. Their iron wire stops there; nichrome reaches Searing at 600, tungsten Blazing at 1,200")
 			.pointAt(util.vector().blockSurface(burner, Direction.WEST))
 			.placeNearTarget();
-		scene.idle(100);
+		scene.idle(110);
 		scene.markAsFinished();
 	}
 

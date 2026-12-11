@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "C",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/nickel"
+    },
+    "C": {
+      "tag": "forge:ingots/nickel"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:nickel_fluid_pipe",
+    "count": 4
+  }
+}

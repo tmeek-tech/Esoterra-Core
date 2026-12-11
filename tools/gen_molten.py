@@ -219,6 +219,12 @@ LOOKS = {
                'film': [0xD8CCA2, 0xB8A6C4, 0xA4B4D2, 0xA8CCC4]},
     'thallium': {'kind': 'mirror', 'ramp': [0x5E626A, 0x787C84, 0x93979F, 0xAEB2B9, 0xCACDD3], 'tone': 0.5,
                  'dross': (0x4C4A4E, 0.9, 0.18)},
+    # the hard metals (0.127.0): nickel melts at 1,455 C, a little under iron, so a white heat a shade paler and
+    # cooler than steel's; nichrome at about 1,400 C, the same white with a touch more orange in its skins
+    'nickel': {'kind': 'glow', 'ramp': [0xF09A4A, 0xFFBE70, 0xFFDAA2, 0xFFEED0, 0xFFFCF2], 'tone': 0.6, 'swing': 0.8,
+               'skins': (0.7, 0.25), 'sheen': (0xFFF6E2, 0.35)},
+    'nichrome': {'kind': 'glow', 'ramp': [0xE8863C, 0xFFAE5E, 0xFFCE8E, 0xFFE6BE, 0xFFF8EA], 'tone': 0.58,
+                 'swing': 0.8, 'skins': (0.85, 0.3), 'sheen': (0xFFF0D6, 0.3)},
 }
 
 

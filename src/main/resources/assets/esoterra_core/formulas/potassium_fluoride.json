@@ -1,0 +1,27 @@
+{
+  "formula": "KF",
+  "items": [
+    "esoterra_core:potassium_fluoride"
+  ],
+  "atoms": [
+    {
+      "l": "K",
+      "x": 0,
+      "y": 0,
+      "q": "+"
+    },
+    {
+      "l": "F",
+      "x": 1.8,
+      "y": 0,
+      "q": "-"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      0
+    ]
+  ]
+}

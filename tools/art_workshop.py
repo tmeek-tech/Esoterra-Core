@@ -205,6 +205,9 @@ ROUGH_METAL = {
     'cadmium': ('#B8BCC2', '#7C8088', '#E0E2E6'),
     'indium': ('#D2D6DC', '#949AA2', '#F2F4F6'),
     'thallium': ('#9CA0A8', '#62666E', '#C4C8CE'),
+    # the hard metals (0.127.0): nickel a faintly warm silver, as its ingots are; nichrome a plainer, darker grey
+    'nickel': ('#BAB5A9', '#747066', '#E6E2D8'),
+    'nichrome': ('#A09E99', '#6A6966', '#D8D6D0'),
 }
 
 

@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:molybdenite_fumes",
+      "amount": 1000
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:rhenium_liquor",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:sulfur_dioxide",
+      "amount": 1000
+    }
+  ]
+}

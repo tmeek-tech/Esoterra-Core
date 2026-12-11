@@ -138,6 +138,33 @@ and blocks, and a palladium sponge pressed flat is a **palladium foil**. Let loo
 that blinds whatever breathes it for eight seconds and poisons it a little, and ruthenium tetroxide weakens and sickens:
 pipe the vat's gases off.
 
+**The hard metals.** **Pentlandite**, a bronze nickel ore, lies in pods at the base of the deep layered rock (y -62 to
+-44), and **chromite** in thin black seams over it (y -60 to -24); with Esoterra: Depths both lie low in its Basalt
+Galleries instead. Pentlandite fired Hot is **nickel calcine**, which hydrogen in a Steel Furnace at Hot takes down to
+**crude nickel**. **Carbon monoxide** is carbon dioxide run over coke in a Steel Furnace at Searing, and crude nickel
+stirred in a vat with 400 mB of it gives 100 mB of **nickel carbonyl** (and one time in four a **cobalt residue**),
+leaving the iron and copper behind. Piped into a Steel Furnace at Warm over a **nickel pellet** in its chamber (an iron
+nugget seeds the first), the carbonyl lays its nickel down as another pellet and gives its carbon monoxide back.
+Pellets melt Blazing and cast as **nickel** ingots, nuggets, sheets and blocks; 360 mB of molten nickel and a chromium
+button alloy Blazing into 450 mB of **nichrome**. **Manganese nodules** lie loose on the floors of deep oceans, under
+twelve blocks of water or more, one to three to a block and picked up by hand. A nodule in a quarter bucket of sulfuric
+acid in a heated basin gives **manganese liquor** (and one time in four a cobalt residue); soda ash brings down
+**manganese carbonate**, fired Hot to **manganese oxide**, and the cobalt residue goes the same way to **cobalt oxide**,
+which hydrogen at Hot takes down to **cobalt powder**. Chromite roasted with soda ash is **sodium chromate**, and heated
+with sulfur, **chromium oxide**. Two chromium or manganese oxides and an aluminium powder are a **thermite** the
+Thermite Crucible burns into a **chromium** or **manganese button**. Crushed copper ore gives **molybdenite** now and
+then, and crushed tin ore **wolframite**. Molybdenite fired Hot leaves **molybdenum oxide** and gives off **molybdenite
+fumes**, which a vat scrubs with water into **rhenium liquor**, and ammonium chloride brings down **ammonium
+perrhenate**; wolframite fused with soda ash is **sodium tungstate**, and hydrochloric acid brings down **tungsten
+oxide**. Hydrogen in a Steel Furnace takes the two oxides down to **molybdenum** and **tungsten powder** at Blazing and
+the perrhenate to **rhenium powder** at Searing. Molten potassium stirred into hydrofluoric acid leaves **potassium
+fluoride**, and in a vat with more acid it is the **potassium bifluoride** melt; an Electrolyser on a vat of nickel tanks
+splits the acid in it into **fluorine** and hydrogen, 50 mB of each for 100 of acid, the melt wearing slowly, and a
+Pressurizer seals 100 mB of fluorine into a **Nickel Cylinder**. Fluorine eats every pipe, pump and tank but nickel's.
+Let loose, nickel carbonyl only tires whatever breathes it, but a long Wither follows twenty seconds later; carbon
+monoxide shows nothing and slows, weakens and poisons; fluorine burns whatever breathes it and sets fire to anything
+that burns under it.
+
 **No ore from plain stone.** Create's crushing wheels and millstone get nothing out of tuff, diorite, andesite, granite
 or calcite, nor out of Create's ore stones (asurine, crimsite, ochrum and veridium) or the cut and polished blocks made
 from them: no nuggets, crushed ore, quartz, red sand or bone meal.
@@ -185,8 +212,9 @@ by the smoke of what it fires, thickest up the chimney, and glows through the so
 fire only keeps a boiler simmering, as a campfire would, and is too cool for heated recipes, and a Furnace's own fire
 goes no hotter; a Searing oven (Coal Coke, or charcoal fanned by a Bellows) heats either like a fed blaze burner, so
 steam engines and heated recipes no longer wait for blazes. Heat from under a furnace passes up unchanged, and a lit furnace burns its fuel whether or not the boiler or basin has
-work, firing its chamber at the same time. Superheating takes a blaze burner, or a Steel Furnace burning hydrogen or
-ethylene at Blazing.
+work, firing its chamber at the same time. Superheating takes a blaze burner, a Steel Furnace burning hydrogen or
+ethylene at Blazing, or a Tungsten Heater fed argon. Power Grid's Basin Heater and heating coil are wound of iron wire
+and stop at Hot, however hard they are driven, so a basin over one is heated but never superheated.
 
 **Bellows.** A Create-powered Bellows blows into the block its nozzle faces. A furnace there, or a furnace standing on
 a fire there, burns one heat level hotter (a Furnace's fire up to Hot, a Beehive Oven's, blown into its footing, up to
@@ -333,17 +361,19 @@ across, and a line with one in it carries half as much. **Iron** pipes, pumps an
 what runs inside, and rusted through they drip until scraped, cleaned with acid or waxed. With `rustedIronLeaks` on in
 the server config (off by default) they also leak: every rusted block loses 1 mB a tick, liquids dripping away and gases
 getting out as clouds. **Steel** pipes, pumps and tanks rust as iron does, but only to their first stage, and never
-leak. **Aluminium** ones never weather. Pumps run to
-96 RPM in brass, 256 in iron and Create's copper, and 512 in steel and aluminium (aluminium's heating with friction, as
+leak. **Aluminium** ones never weather. **Nickel** ones never weather either, hold up to Searing, and are the only
+ones fluorine leaves alone: it bursts, melts or sags every other pipe, pump and tank as heat past its limit does.
+Pumps run to
+96 RPM in brass, 256 in iron, nickel (its works are iron) and Create's copper, and 512 in steel and aluminium (aluminium's heating with friction, as
 its supports do). The **Brass Mechanical Pump** has a handwheel: hold right-click on it to set the most it lets
 through, from 1 to 24 mB a tick, which is all it moves at 96 RPM. Every pipe, pump and tank is crafted as Create's copper ones are, in its own metal, but
 iron's upright grids are Create's chute and item vault, so iron pipes are made across only and an iron tank has its
 sheets either side of the barrel. Create's copper pipes, pumps and tanks weather like copper blocks, for looks only. A pipe joins only pipes of its
-own metal (copper, brass, iron, steel, aluminium or PVC), while pumps, valves and smart pipes join any, so one
-of them goes between two metals. As on Create's copper pipes, a wrench on a brass, iron, steel or aluminium pipe makes
+own metal (copper, brass, iron, steel, aluminium, nickel or PVC), while pumps, valves and smart pipes join any, so one
+of them goes between two metals. As on Create's copper pipes, a wrench on a brass, iron, steel, aluminium or nickel pipe makes
 it a straight, windowed length of the same metal, showing what flows through, and a wrench turns it back; it is still
 that pipe in every way, rust and heat included, and breaks back into a plain pipe. Iron and brass tanks make Create's ordinary
-boilers, aluminium ones none. A boiler of **steel tanks** is compact, a level for every two tanks, and runs only on
+boilers, aluminium and nickel ones none. A boiler of **steel tanks** is compact, a level for every two tanks, and runs only on
 pressurised steam piped in from a Pressurizer, not on water and fire (its goggles show its size and steam). Steam its
 engines do not use builds pressure: a steam whistle vents it, screaming, and without one the boiler bursts and scalds
 whoever is near.
@@ -365,11 +395,12 @@ drawn in its tanks' metal. Aluminium tanks make no boiler, so there is no alumin
 pump** is the copper one, and iron, steel and aluminium have their own, each a Power Grid electric motor on a pipe of
 its metal. They go faster the more power they take, up to their metal's pump speed (256 RPM in iron, 512 in steel and
 aluminium), draw what Power Grid's draws, and hold, rust or melt as their metal's pipes do. There is no brass one: the
-Brass Mechanical Pump's handwheel does its job, and one from an older world is Power Grid's pump.
+Brass Mechanical Pump's handwheel does its job, and one from an older world is Power Grid's pump. There is no nickel
+one either: a fluorine line is pumped mechanically.
 
 **The Crucible.** A fired clay pot hung on a shaft, its clay a dark fired brown. It melts ingots, nuggets, sheets,
 blocks and ore (90 mB an ingot) with the heat under it, a lit Furnace or a Beehive Oven's top it stands on as hot as that burns: tin, lead and solder at Warm; zinc and aluminium at Hot; copper, gold, brass
-and bronze at Searing; iron, steel and netherite over a superheated Blaze Burner. Metal tools and armour, Create's
+and bronze at Searing; iron, steel and netherite over a superheated Blaze Burner or a Tungsten Heater fed argon. Metal tools and armour, Create's
 diving gear among them, melt into half the metal they were made of. Metals that meet in it join as brass, bronze
 (copper and tin), solder (tin and lead), steel (iron and a Coal Coke) or netherite (gold and netherite scrap). Turning its shaft tips it over to pour whatever rises over its lip into what is in front: a **Sand
 Mold** set down in front of it or on a depot or belt (pressed from sand round an ingot or a block; set down, it turns
@@ -453,6 +484,23 @@ either off. Hydrogen in it below Hot, waiting in the fuel gas or not yet let out
 snap: a cracked membrane shows a split in its shell, takes nothing in and parts nothing until a **palladium foil** used
 on it mends it, and broken, it comes away cracked. **Methane** burns in a Steel Furnace as fuel gas does and in a Hot
 Blast Stove a little richer, and let loose it flashes at a flame as fuel gas does.
+
+**Hotter heaters and the Sintering Clamp.** The hard metals put to use. A heater is as hot as its wire lets it be:
+Power Grid's Basin Heater and heating coil are wound of iron and stop at Hot. A Coil Winder draws four **nichrome
+wire** from a nichrome ingot and winds four onto a fire brick as a **nichrome coil**; five coils, four copper sheets and
+a conductive casing make a **Nichrome Heater**, which holds Searing in plain air. Five **tungsten filaments**, two
+molybdenum bars and two nickel sheets round a conductive casing make a **Tungsten Heater**, which goes on to Blazing and
+superheats a basin from 1,200 °C, but from 400 °C up its tungsten burns in air: argon piped into any side but its top
+goes out at 1 mB a second while it is hot (it holds a bucket, about 17 minutes of heating), and hot and dry it smokes
+for two seconds and burns out. Burnt out, it takes no current and gives no heat until a tungsten filament used on it
+mends it, and broken, it comes away burnt out. In all else both are Power Grid's basin heater: its shape, its terminals,
+its resistance, and the same heat for the same power. Tungsten melts far past any furnace, so four of its powders pressed
+in a basin make a **pressed tungsten bar** (or a molybdenum one), and a **Sintering Clamp** (four copper ingots, a
+copper wire and three steel sheets) welds its grains with a heavy current. It takes a bar by hand, funnel, chute or
+hopper, and with a bar in it is a Power Grid device between its two terminals: at least 2 kW through a tungsten bar,
+or 1 kW through a molybdenum one, sinters it once it has taken 120 kJ (60 kJ), a minute at 2 kW. Short of that it only
+glows. An empty hand takes out whatever is clamped, funnels and hoppers only finished bars, and a bar taken out half
+done starts again. A Coil Winder draws four tungsten filaments from a sintered bar.
 
 **The glass lab.** Glassware on iron retort stands, early enough for a campfire: lab glass takes its heat from what is
 under it, as a basin does, but cracks over Searing heat, and hot glass cracks in rain or beside water, so a lab needs a
@@ -765,7 +813,7 @@ supports, speed controllers as supports, brackets, casings in every material, wo
 every wood, gearbox materials, clutch and gearshift materials, chain drive materials, machine materials, drill bits, saw blades, the crucible, drawing off tar and wood spirit, the glass lab still and bench, the steel column, reflux and the inline condenser, oil pockets, the diesel engine, the gasoline engine, cracking and reforming naphtha,
 pressing Bakelite, the heat sink, the Electrolyser on a basin and on a vat, lighting a furnace with a Spark Plug, the
 Steel Furnace, mixing in a vat, the Pressurizer, steam engines in every boiler metal, friction heat in aluminium, cooling with water and coolant, titanium's
-heat, colours and burning, the Arc Furnace, flying to the moon, rockets in stages, landing a rocket, boiling with helium-3, building an off-roader, tapping jungle trees, and making rubber from ethanol. Every metal's machines and every wood's movers also get Create's
+heat, colours and burning, the Arc Furnace, flying to the moon, rockets in stages, landing a rocket, boiling with helium-3, building an off-roader, tapping jungle trees, making rubber from ethanol, heaters by their wire, and sintering tungsten. Every metal's machines and every wood's movers also get Create's
 own scenes for them. Each scene is a small build on a floor that fits it (mud bricks by the Furnace, dark oak in the
 lab, concrete in the plant, grass in the field), with a few props at its back and pipes in the metal that suits what
 they carry. Any scene can be paused, with the button beside Replay or the forward key (W), and a scene
@@ -779,7 +827,7 @@ and what an Electrolyser splits, with the charge each takes and its time at a gi
 Furnace, Steel Furnace Fuel, Diesel Engine, Gasoline Engine, Vat Mixing and Pressurizing tabs show what a still splits into which cuts (and how many sections a steel column needs for them), what ferments, what the Steel Furnace works and how
 many mB a tick of each fuel give each heat, what the diesel and gasoline engines run on and how strongly, what stirs together in a vat, and what the Pressurizer squeezes at what
 speed and heat. Boiling and Arc Furnace tabs show what a heated basin boils down and what the Arc Furnace melts,
-with the energy it takes, a Casting tab every molten metal poured into a sand mold, and a Cooling Hot Cuts tab what a steel condenser cools at what rate. Every one of these tabs is laid out like Create's basin pages, with the machine drawn at
+with the energy it takes, a Casting tab every molten metal poured into a sand mold, a Cooling Hot Cuts tab what a steel condenser cools at what rate, and a Sintering tab what the Sintering Clamp sinters, with the energy and the least power each bar takes. Every one of these tabs is laid out like Create's basin pages, with the machine drawn at
 work in the middle, over a campfire, lava or a blaze burner when it needs heat, and a bar giving the heat, time, speed,
 charge or energy, with a slot on its end cycling through what heats it that hot. Every metal's machines join Create's tabs for their machine. Information pages explain the Water
 Cooler, the Radiator and warm water, cold water, coolant, hot coolant and liquid oxygen. Vanilla's furnace, smoker, blast furnace and fuel tabs are hidden while they are
@@ -787,7 +835,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 265 quests in 16 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 285 quests in 17 chapters, each about one thing (the Hearth, Steel,
 Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
@@ -807,9 +855,10 @@ quartz, clay, calcite, dripstone and bone meal. Polymers show their repeat unit,
 A resource pack can change them or add more under `assets/<namespace>/formulas`.
 
 **Every element.** Holding any pure form of an element (anything in its tag `esoterra_core:elements/<name>`) earns its
-hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 50 elements can be
+hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 58 elements can be
 reached so far; the rest are faint squares. Gases are held as glass ampoules a Pressurizer seals round a millibucket of
-hydrogen, helium-3, nitrogen, oxygen, neon, chlorine, argon, krypton or xenon.
+hydrogen, helium-3, nitrogen, oxygen, neon, chlorine, argon, krypton or xenon, and fluorine, which would eat the glass,
+in a nickel cylinder.
 
 **Bohr models.** An element on its own (a metal's ingots, nuggets, sheets, wires, blocks and melt, diamond, silicon,
 sulfur, red phosphorus, molten sodium, and gases such as hydrogen, oxygen and argon) draws its Bohr model in the same

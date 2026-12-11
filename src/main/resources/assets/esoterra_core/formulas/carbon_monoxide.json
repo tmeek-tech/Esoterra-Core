@@ -1,0 +1,25 @@
+{
+  "formula": "CO",
+  "fluids": [
+    "esoterra_core:carbon_monoxide"
+  ],
+  "atoms": [
+    {
+      "l": "C",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "l": "O",
+      "x": 1.2,
+      "y": 0.0
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      3
+    ]
+  ]
+}

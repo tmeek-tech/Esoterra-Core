@@ -125,7 +125,7 @@ def read_minerals():
 
 HOSTS = read_hosts()
 MINERALS = read_minerals()
-assert len(HOSTS) == 33 and len(MINERALS) == 19, (len(HOSTS), len(MINERALS))
+assert len(HOSTS) == 33 and len(MINERALS) == 21, (len(HOSTS), len(MINERALS))
 
 
 def block_id(mineral, host):
@@ -225,6 +225,11 @@ PAL = {
     # cinnabar (0.121.0): vermilion, from the deep red of its shadowed grains to the scarlet of its streak, with a
     # bright adamantine glint; warmer than redstone ore's pure red, which it was mistaken for in a dev client
     'cinnabar': [(112, 30, 16), (166, 48, 22), (214, 74, 34), (240, 116, 64), (252, 186, 138)],
+    # chromite (0.127.0): black with a brown cast and a sub-metallic glint, in grains settled out of the cooling melt
+    'chromite': [(32, 28, 28), (48, 42, 40), (70, 62, 58), (150, 140, 132)],
+    # pentlandite (0.127.0): bronze-yellow, as bright as brass where fresh, grown through bronze-brown pyrrhotite
+    'pentlandite': [(112, 90, 46), (160, 134, 72), (204, 178, 106), (236, 218, 156)],
+    'pyrrhotite': [(98, 74, 48), (132, 102, 64)],
 }
 
 
@@ -885,12 +890,57 @@ def draw_nether_quartz(face, rng, host):
             face.shade_rock(x + 1, y + 1, 0.72)
 
 
+def draw_chromite(face, rng, host):
+    """Chromite (0.127.0): small black grains, close-set in a band as they settled out of the melt, each a squat
+    octahedron lit on the faces turned to the light, a sub-metallic glint on its top corner."""
+    pal = PAL['chromite']
+    band = rng.randint(4, 10)
+    for _ in range(rng.randint(9, 12)):
+        r = rng.choice((1, 1, 1, 0))
+        cells = None
+        for _ in range(30):
+            x, y = rng.randint(1, 14), band + rng.randint(-4, 4)
+            cand = diamond(x, y, r) if r else {(x, y), (x + 1, y)}
+            if face.free(cand, 1):
+                cells = cand
+                break
+        if not cells:
+            continue
+        cx = sum(c[0] for c in cells) / len(cells)
+        cy = sum(c[1] for c in cells) / len(cells)
+        for (x, y) in cells:
+            d = x - cx + y - cy
+            face.put(x, y, pal[2] if d < 0 else pal[0] if d > 0 else pal[1])
+        top = min(cells, key=lambda c: (c[1], c[0]))
+        face.put(top[0], top[1], pal[3])
+        for (x, y) in cells:
+            face.shade_rock(x + 1, y + 1, 0.74)
+
+
+def draw_pentlandite(face, rng, host):
+    """Pentlandite (0.127.0): blebs of bronze-yellow sulfide, lit where they turn to the light, each rimmed on its
+    lower right by the duller bronze-brown pyrrhotite it grew through, as the Sudbury ores show it."""
+    pal, rim = PAL['pentlandite'], PAL['pyrrhotite']
+    for _ in range(rng.randint(3, 4)):
+        r = rng.choice((1.3, 1.6, 1.9))
+        cells = place(face, rng, lambda x, y: disc(x + 0.5, y + 0.5, r) | disc(x + 1.2, y + 0.9, r * 0.75))
+        if not cells:
+            continue
+        face.grain(cells, pal, base=1, glint=min(cells, key=lambda c: (c[0] + c[1], c[1])), shadow=0.74)
+        for (x, y) in cells:
+            for dx, dy in ((1, 0), (0, 1)):
+                n = (x + dx, y + dy)
+                if n not in cells and 0 <= n[0] < 16 and 0 <= n[1] < 16 and n not in face.taken:
+                    face.put(n[0], n[1], rim[(n[0] + n[1]) % 2])
+
+
 DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_magnetite,
         'malachite': draw_malachite, 'chalcopyrite': draw_chalcopyrite, 'native_copper': draw_native_copper,
         'sphalerite': draw_sphalerite, 'gold_quartz': draw_gold_quartz, 'ilmenite': draw_ilmenite,
         'pyrite': draw_pyrite, 'sulfur': draw_sulfur, 'lapis': draw_lapis, 'diamond': draw_diamond,
         'cassiterite': draw_cassiterite, 'galena': draw_galena, 'armalcolite': draw_armalcolite,
-        'nether_quartz': draw_nether_quartz, 'cinnabar': draw_cinnabar}
+        'nether_quartz': draw_nether_quartz, 'cinnabar': draw_cinnabar, 'chromite': draw_chromite,
+        'pentlandite': draw_pentlandite}
 
 
 def ore_faces(mineral, host, k=0):
@@ -1172,7 +1222,11 @@ GANGUE = {'galena': [('esoterra_core:fluorite', GANGUE_CHANCES), ('esoterra_core
                         ('esoterra_core:sylvite', [0.08, 0.1, 0.12, 0.15])],
           'gold_quartz': [('esoterra_core:arsenopyrite', GANGUE_CHANCES), ('esoterra_core:stibnite', GANGUE_CHANCES),
                           ('esoterra_core:calaverite', [0.03, 0.04, 0.05, 0.06])],
-          'cassiterite': [('esoterra_core:native_bismuth', GANGUE_CHANCES)]}
+          'cassiterite': [('esoterra_core:native_bismuth', GANGUE_CHANCES),
+                          # (0.127.0) wolframite, the tungsten ore of the same granite lodes, as in Cornwall (card 59)
+                          ('esoterra_core:wolframite', GANGUE_CHANCES)],
+          # (0.127.0) molybdenite, which porphyry copper holds as a byproduct the world's molybdenum mostly comes from
+          'chalcopyrite': [('esoterra_core:molybdenite', GANGUE_CHANCES)]}
 
 
 def loot():
@@ -1193,7 +1247,7 @@ METAL = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite
          'chalcopyrite': 'copper', 'native_copper': 'copper', 'sphalerite': 'zinc', 'gold_quartz': 'gold',
          'ilmenite': 'titanium', 'pyrite': 'sulfur', 'sulfur': 'sulfur', 'coal': 'coal', 'lapis': 'lapis',
          'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead', 'armalcolite': 'titanium',
-         'nether_quartz': 'quartz', 'cinnabar': 'cinnabar'}
+         'nether_quartz': 'quartz', 'cinnabar': 'cinnabar', 'chromite': 'chromium', 'pentlandite': 'nickel'}
 # the minerals that are raw ore as vanilla's raw iron, copper and gold are: Create crushes them, the crucible melts them.
 # Not cassiterite: tin melts Warm, but its ore gives it up only Hot, so it has a melting of its own (recipes)
 RAW = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper', 'native_copper': 'copper',
@@ -1259,7 +1313,7 @@ def tags():
 # but a mineral rarer than the vein's others when mined (celestine, at half barite's chances) as much rarer crushed
 EXTRAS = {mineral: [{'item': extra, 'chance': round(0.15 * min(1, chances[0] / GANGUE_CHANCES[0]), 3)}
                     for extra, chances in GANGUE[mineral]]
-          for mineral in ('galena', 'sphalerite', 'gold_quartz', 'cassiterite')}
+          for mineral in ('galena', 'sphalerite', 'gold_quartz', 'cassiterite', 'chalcopyrite')}
 
 
 def firing(path, ingredient, result, heat, time, byproduct=None, bonus=None):
@@ -1514,7 +1568,7 @@ MINERAL_NAMES = {'bog_iron': 'Bog Iron', 'hematite': 'Hematite', 'magnetite': 'M
                  'gold_quartz': 'Gold Quartz', 'ilmenite': 'Ilmenite', 'pyrite': 'Pyrite', 'sulfur': 'Sulfur',
                  'coal': 'Coal', 'lapis': 'Lapis Lazuli', 'diamond': 'Diamond', 'cassiterite': 'Cassiterite',
                  'galena': 'Galena', 'armalcolite': 'Armalcolite', 'nether_quartz': 'Nether Quartz',
-                 'cinnabar': 'Cinnabar'}
+                 'cinnabar': 'Cinnabar', 'chromite': 'Chromite', 'pentlandite': 'Pentlandite'}
 # what an ore block of a mineral is called after the rock's name: a block of a coal seam is a coal seam
 ORE_NOUN = {'coal': 'Coal Seam'}
 

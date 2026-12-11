@@ -10,6 +10,7 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModEarths;
 import com.mcremix.registry.ModFluids;
+import com.mcremix.registry.ModHardMetals;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMetals;
 import com.mcremix.registry.ModOldMetals;
@@ -129,7 +130,20 @@ public enum MoltenMetal {
 	/** Thallium melts at 304 °C, Warm: a dull grey melt that skins over dark at once. */
 	THALLIUM("thallium", HeatLevel.WARM, 600, 0xFF8E9198, 2, MapColor.COLOR_GRAY,
 		() -> ModRefinery.THALLIUM_INGOT.get(), () -> ModRefinery.THALLIUM_NUGGET.get(),
-		() -> ModRefinery.THALLIUM_BLOCK.get().asItem());
+		() -> ModRefinery.THALLIUM_BLOCK.get().asItem()),
+	/**
+	 * Nickel melts at 1,455 °C, Blazing like iron (0.127.0): pellets laid down out of nickel carbonyl, cast into ingots
+	 * and blocks. A pale, warm white-hot.
+	 */
+	NICKEL("nickel", HeatLevel.BLAZING, 1750, 0xFFFFDFB2, 15, MapColor.METAL,
+		() -> ModHardMetals.NICKEL_INGOT.get(), () -> ModHardMetals.NICKEL_NUGGET.get(),
+		() -> ModHardMetals.NICKEL_BLOCK.get().asItem()),
+	/**
+	 * Nichrome, four parts nickel to one of chromium (0.127.0), melts at about 1,400 °C: cast into ingots for heater
+	 * wire, so it has no nugget or block.
+	 */
+	NICHROME("nichrome", HeatLevel.BLAZING, 1700, 0xFFFFD39B, 15, MapColor.METAL,
+		() -> ModHardMetals.NICHROME_INGOT.get(), null, null);
 
 	public static final int INGOT = 90;
 	public static final int NUGGET = 10;

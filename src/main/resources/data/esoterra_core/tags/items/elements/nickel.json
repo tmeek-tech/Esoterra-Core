@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:nickel_pellet",
+    "esoterra_core:nickel_nugget",
+    "esoterra_core:nickel_ingot",
+    "esoterra_core:nickel_sheet",
+    "esoterra_core:nickel_block",
+    "esoterra_core:molten_nickel_bucket"
+  ]
+}

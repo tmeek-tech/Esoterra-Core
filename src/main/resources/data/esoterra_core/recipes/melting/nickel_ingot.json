@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:ingots/nickel"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_nickel",
+    "amount": 90
+  }
+}

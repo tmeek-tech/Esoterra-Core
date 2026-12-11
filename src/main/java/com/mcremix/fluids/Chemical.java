@@ -495,7 +495,43 @@ public enum Chemical {
 	 * Methane: what a palladium membrane leaves of fuel gas once the hydrogen has gone through. A clean gas that burns
 	 * in a Steel Furnace as hot as fuel gas; let loose, it flashes at a flame as fuel gas does ({@link FuelGasCloud}).
 	 */
-	METHANE("methane", 0xFFEAEEF0, MapColor.NONE, 0, 10, 300, true, true);
+	METHANE("methane", 0xFFEAEEF0, MapColor.NONE, 0, 10, 300, true, true),
+	// ---------------------------------------------------------------- the hard metals (0.127.0, gen_hard_metals)
+	/**
+	 * Carbon monoxide: carbon dioxide run over Blazing coke in a Steel Furnace gives twice its volume of it. A gas with
+	 * no colour and no smell that takes nickel up, cold, as nickel carbonyl, and gives it back over heat. Let loose, it
+	 * slows and weakens what breathes it, with nothing to warn of it ({@link CarbonMonoxideCloud}).
+	 */
+	CARBON_MONOXIDE("carbon_monoxide", 0xFFECEEF0, MapColor.NONE, 1, 10, 300, true, true),
+	/**
+	 * Nickel carbonyl: crude nickel stirred with carbon monoxide in a vat goes off as this, a colourless vapour that
+	 * lays its nickel down on anything Warm and gives the carbon monoxide back. Six times as heavy as air, with a musty
+	 * smell, and one of the deadliest gases there is: it does little at first and a great deal later
+	 * ({@link NickelCarbonylCloud}).
+	 */
+	NICKEL_CARBONYL("nickel_carbonyl", 0xFFF2EFE0, MapColor.NONE, 6, 10, 300, true, true),
+	/**
+	 * Fluorine: split out of potassium bifluoride in a nickel vat. A pale yellow gas, the most reactive element there
+	 * is: it eats every pipe, pump and tank but nickel's ({@link FluidHeat#attacks}) and glass ({@link Etching}), and
+	 * let loose it burns what breathes it and sets alight what burns ({@link FluorineCloud}).
+	 */
+	FLUORINE("fluorine", 0xFFF2EEA6, MapColor.NONE, 1, 10, 300, true, true),
+	/**
+	 * What roasting molybdenite gives off: sulfur dioxide carrying a little rhenium oxide, which water in a vat takes
+	 * up. Let loose, it chokes as sulfur dioxide does.
+	 */
+	MOLYBDENITE_FUMES("molybdenite_fumes", 0xFFE6E2CC, MapColor.NONE, 3, 12, 300, true, true),
+	/** A manganese nodule leached in hot sulfuric acid: manganese sulfate, the palest pink. */
+	MANGANESE_LIQUOR("manganese_liquor", 0xFFF0D2D8, MapColor.COLOR_PINK, 1150, 1050, 300, true),
+	/** Cobalt residue leached in hot sulfuric acid: cobalt sulfate, a clear rose red. */
+	COBALT_LIQUOR("cobalt_liquor", 0xFFD0506E, MapColor.COLOR_PINK, 1150, 1050, 300, true),
+	/** Molybdenite's fumes taken up in water: perrhenic acid, all but colourless, with the rhenium in it. */
+	RHENIUM_LIQUOR("rhenium_liquor", 0xFFEDE9D2, MapColor.SNOW, 1050, 1000, 300, true),
+	/**
+	 * Potassium fluoride melted into hydrofluoric acid: potassium bifluoride, a clear melt at about 85 °C that fluorine
+	 * is split out of, eating glass as the acid does.
+	 */
+	POTASSIUM_BIFLUORIDE("potassium_bifluoride", 0xFFE6EEE6, MapColor.SNOW, 2000, 1400, 360, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */
