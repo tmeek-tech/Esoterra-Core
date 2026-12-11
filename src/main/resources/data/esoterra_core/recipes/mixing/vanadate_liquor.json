@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:roasted_vanadium_slag"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:vanadate_liquor",
+      "amount": 250
+    },
+    {
+      "item": "esoterra_core:slag"
+    }
+  ]
+}

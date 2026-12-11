@@ -9,7 +9,7 @@
       "item": "esoterra_core:bauxite"
     },
     {
-      "fluid": "esoterra_core:caustic_soda",
+      "fluidTag": "esoterra_core:bayer_caustic",
       "amount": 250
     }
   ],

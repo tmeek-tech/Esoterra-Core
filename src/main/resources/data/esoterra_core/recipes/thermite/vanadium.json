@@ -1,0 +1,17 @@
+{
+  "type": "esoterra_core:thermite",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:vanadium_thermite"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:vanadium_button"
+    },
+    {
+      "item": "esoterra_core:alumina"
+    }
+  ]
+}

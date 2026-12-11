@@ -13,6 +13,7 @@ import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMetals;
 import com.mcremix.registry.ModOldMetals;
+import com.mcremix.registry.ModRefinery;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 
@@ -107,7 +108,28 @@ public enum MoltenMetal {
 	/** Barium melts at 727 °C, Hot: a silver melt with a faint gold cast, skinning over a dull grey. */
 	BARIUM("barium", HeatLevel.HOT, 1020, 0xFFBEBAAE, 9, MapColor.COLOR_LIGHT_GRAY,
 		() -> ModEarths.BARIUM_INGOT.get(), () -> ModEarths.BARIUM_NUGGET.get(),
-		() -> ModEarths.BARIUM_BLOCK.get().asItem());
+		() -> ModEarths.BARIUM_BLOCK.get().asItem()),
+	// the refinery leftovers (0.124.0, the element goal's fourth stage): four metals won out of other metals' liquors,
+	// all melting Warm, none near a glow
+	/**
+	 * Gallium melts at 30 °C, in the hand: a bright bluish mirror, plated out of the Bayer process's spent liquor by an
+	 * Electrolyser. Running through aluminium, it crumbles it ({@link FluidHeat#crumbles}).
+	 */
+	GALLIUM("gallium", HeatLevel.WARM, 320, 0xFFC2C9D2, 0, MapColor.METAL,
+		() -> ModRefinery.GALLIUM_INGOT.get(), () -> ModRefinery.GALLIUM_NUGGET.get(),
+		() -> ModRefinery.GALLIUM_BLOCK.get().asItem()),
+	/** Cadmium melts at 321 °C, Warm: a plain bluish silver under a little brown oxide. */
+	CADMIUM("cadmium", HeatLevel.WARM, 620, 0xFFB6B9BD, 2, MapColor.COLOR_LIGHT_GRAY,
+		() -> ModRefinery.CADMIUM_INGOT.get(), () -> ModRefinery.CADMIUM_NUGGET.get(),
+		() -> ModRefinery.CADMIUM_BLOCK.get().asItem()),
+	/** Indium melts at 157 °C, Warm: the whitest of them, under a film that only just colours. */
+	INDIUM("indium", HeatLevel.WARM, 450, 0xFFCCCFD6, 0, MapColor.QUARTZ,
+		() -> ModRefinery.INDIUM_INGOT.get(), () -> ModRefinery.INDIUM_NUGGET.get(),
+		() -> ModRefinery.INDIUM_BLOCK.get().asItem()),
+	/** Thallium melts at 304 °C, Warm: a dull grey melt that skins over dark at once. */
+	THALLIUM("thallium", HeatLevel.WARM, 600, 0xFF8E9198, 2, MapColor.COLOR_GRAY,
+		() -> ModRefinery.THALLIUM_INGOT.get(), () -> ModRefinery.THALLIUM_NUGGET.get(),
+		() -> ModRefinery.THALLIUM_BLOCK.get().asItem());
 
 	public static final int INGOT = 90;
 	public static final int NUGGET = 10;

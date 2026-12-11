@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:calaverite"
+    },
+    {
+      "item": "esoterra_core:soda_ash"
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:telluride_frit"
+    }
+  ],
+  "heatRequirement": "heated"
+}

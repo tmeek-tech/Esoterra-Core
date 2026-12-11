@@ -294,6 +294,22 @@ POWDERS = {
                            [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 6, 10, 13, 4.0, 4.0, 1.0)], 0.06, {}),
     'crude_boron': ((0x66, 0x5A, 0x50), (0.002, -0.004), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.18, {'glints': 8}),
     'boron': ((0x74, 0x56, 0x3E), (0.004, -0.004), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.14, {}),
+    # the refinery leftovers (0.124.0): ammonium vanadate a white powder with the faint straw cast it settles with;
+    # vanadium oxide the orange powder fired out of it, caked in a few clumps; aluminium powder a fine silver grey that
+    # glints; thermite the two stirred together, grey flecked with the oxide's orange; zinc dust a blue-grey; germanium
+    # oxide a fine white in two heaps; roasted acid sludge a grey-brown calcine; red selenium the brick-red powder sulfur
+    # dioxide drops out of its acid
+    'ammonium_vanadate': ((0xF0, 0xEC, 0xD8), (0.002, -0.010), [(8, 4, 9, 13, 6.6, 6.6, 1.4)], 0.10, {'clumps': 2}),
+    'vanadium_oxide': ((0xD2, 0x82, 0x2E), (0.012, -0.002), [(8, 3, 8, 13, 6.2, 6.2, 1.0)], 0.16, {'clumps': 3}),
+    'aluminium_powder': ((0xC6, 0xCA, 0xCE), (-0.004, -0.010), [(8, 4, 9, 13, 6.8, 6.8, 1.4)], 0.12, {'glints': 9}),
+    'vanadium_thermite': ((0xAE, 0xA4, 0x9A), (0.002, -0.006), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
+                          {'glints': 4, 'dots': [((0xD8, 0x86, 0x32), 9)]}),
+    'zinc_dust': ((0x9C, 0xA4, 0xAE), (-0.004, -0.010), [(7.5, 4, 9, 13, 6.4, 6.6, 1.2)], 0.12, {'glints': 3}),
+    'germanium_oxide': ((0xEE, 0xEE, 0xEA), (-0.002, -0.010),
+                        [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 5, 10, 13, 4.2, 4.2, 1.0)], 0.06, {}),
+    'roasted_acid_sludge': ((0x96, 0x8A, 0x7E), (0.002, -0.006), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.18,
+                            {'clumps': 4}),
+    'red_selenium': ((0xB4, 0x36, 0x2A), (0.014, 0.000), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.12, {}),
 }
 
 
@@ -317,6 +333,10 @@ def powder(name):
         spots = rng.sample(sorted(p for p in area if pic.k.get(p, -9) <= 0), extra['flecks'])
         for i, p in enumerate(spots):
             pic.put(p, tone(colour, -2) if i % 2 else tone(colour, 3))
+    for rgb, n in extra.get('dots', ()):  # grains of another powder stirred in: thermite's orange oxide
+        inner = sorted(p for p in area if all((p[0] + dx, p[1] + dy) in area for dx, dy in N4))
+        for p in rng.sample(inner, min(n, len(inner))):
+            pic.put(p, tone(rgb, pic.k.get(p, 0)))
     return pic.render()
 
 
@@ -483,6 +503,25 @@ CRYSTALS = {
     'sodium_nitrite': ((0xEC, 0xEA, 0xE0), (0.002, -0.010),
                        [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
                         ('chunk_small', 5, 7), ('chunk_small', 10, 9), ('chunk_small', 5, 11)], (0xF2, 0xE2, 0x9C)),
+    # the refinery leftovers (0.124.0): sal ammoniac, white feathery plates, as it sets out of the white smoke where
+    # ammonia meets hydrogen chloride; germanium, lustrous grey-white lumps, as zone-refined bars break; grey selenium,
+    # steel-grey plates with a metallic face; calaverite, brassy blades, some paler, as it grows in Kalgoorlie's gold
+    # quartz; tellurium, brittle silver-white lumps
+    'ammonium_chloride': ((0xEE, 0xEE, 0xEA), (-0.002, -0.012),
+                          [('leaf', 2, 3), ('leaf_long', 7, 2), ('leaf', 9, 7), ('leaf_long', 1, 8), ('leaf', 5, 11)],
+                          0),
+    'germanium': ((0x9E, 0xA4, 0xAC), (-0.004, -0.010),
+                  [('chunk_small', 3, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8), ('chunk_big', 5, 7)],
+                  (0xBE, 0xC4, 0xCC)),
+    'grey_selenium': ((0x7C, 0x80, 0x88), (-0.002, -0.010),
+                      [('flake', 2, 3), ('flake_long', 7, 2), ('flake', 9, 7), ('flake_long', 1, 8), ('flake', 5, 11)],
+                      (0x8E, 0x8C, 0x92)),
+    'calaverite': ((0xCE, 0xC4, 0x92), (0.008, -0.006),
+                   [('leaf_long', 2, 2), ('leaf', 9, 3), ('leaf_long', 4, 7), ('leaf', 1, 11), ('leaf', 8, 11)],
+                   (0xE2, 0xDE, 0xCC)),
+    'tellurium': ((0xBA, 0xBC, 0xC0), (-0.002, -0.010),
+                  [('chunk', 2, 3), ('chunk_small', 9, 3), ('chunk_small', 11, 8), ('chunk', 1, 8), ('chunk_big', 5, 7)],
+                  (0xD4, 0xD6, 0xDA)),
 }
 
 
@@ -584,6 +623,28 @@ BEADS = {
     'beryllium_pebbles': ((0xA0, 0xA6, 0xAC), (-0.004, -0.010),
                           [('granule', 4, 2), ('granule_wide', 9, 3), ('granule_small', 1, 7), ('granule', 6, 7),
                            ('granule_wide', 10, 9), ('granule', 3, 11)], None),
+    # the refinery leftovers (0.124.0): vanadium slag, glassy grey-brown granules flecked rust where its iron shows;
+    # roasted, a tan clinker flecked with the yellow of the vanadate in it; the sponges metal cemented out of a liquor,
+    # spongy grains: cadmium a blue-grey, indium a bright silver, thallium a duller grey; telluride frit, the dark cake
+    # fused out of calaverite, flecked with the gold it still holds
+    'vanadium_slag': ((0x6A, 0x5E, 0x56), (0.004, -0.006),
+                      [('granule', 3, 2), ('granule_small', 9, 2), ('granule_wide', 9, 6), ('granule', 1, 7),
+                       ('granule_wide', 5, 8), ('granule_small', 11, 11), ('granule', 3, 11)], (0xB8, 0x6E, 0x3A)),
+    'roasted_vanadium_slag': ((0x9E, 0x7E, 0x58), (0.006, -0.006),
+                              [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),
+                               ('granule', 5, 7), ('granule_small', 2, 11), ('granule_wide', 6, 11)], (0xE2, 0xBC, 0x4E)),
+    'cadmium_sponge': ((0x9A, 0xA0, 0xA8), (-0.004, -0.010),
+                       [('granule', 4, 2), ('granule_wide', 9, 3), ('granule_small', 1, 7), ('granule', 6, 7),
+                        ('granule_wide', 10, 9), ('granule', 3, 11)], None),
+    'indium_sponge': ((0xBC, 0xC0, 0xC8), (-0.004, -0.010),
+                      [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),
+                       ('granule', 5, 7), ('granule_small', 2, 11), ('granule_wide', 6, 11)], None),
+    'thallium_sponge': ((0x92, 0x96, 0x9E), (-0.002, -0.008),
+                        [('granule', 3, 2), ('granule_small', 9, 2), ('granule_wide', 9, 6), ('granule', 1, 7),
+                         ('granule_wide', 5, 8), ('granule_small', 11, 11), ('granule', 3, 11)], None),
+    'telluride_frit': ((0x72, 0x68, 0x74), (0.004, -0.008),
+                       [('granule', 4, 2), ('granule_wide', 9, 3), ('granule_small', 1, 7), ('granule', 6, 7),
+                        ('granule_wide', 10, 9), ('granule', 3, 11)], (0xD6, 0xB4, 0x52)),
     # the iron catalyst: fused magnetite, dark steel-grey granules, some flecked with the alumina in it
     'iron_catalyst': ((0x54, 0x56, 0x5E), (-0.004, -0.010),
                       [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),
@@ -610,6 +671,10 @@ MUD = {
     # with sulfide, a dull sheen on it
     'red_mud': ((0xA4, 0x46, 0x2A), (0.010, -0.004)),
     'foul_red_mud': ((0x48, 0x40, 0x3E), (0.000, -0.006)),
+    # the refinery leftovers (0.124.0): zinc leach residue, the ochre-brown iron sludge sulfuric acid leaves of zinc
+    # calcine; acid sludge, a brick-red sludge, red with selenium, out of the bottom of a sulfuric acid vat
+    'zinc_leach_residue': ((0x9E, 0x7A, 0x42), (0.008, -0.004)),
+    'acid_sludge': ((0x86, 0x48, 0x38), (0.010, -0.004)),
 }
 
 

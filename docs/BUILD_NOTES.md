@@ -11836,3 +11836,138 @@ bromine, aluminium burning, the spill's cloud, iodine lost without a condenser a
 Claude's picks and can change. Bromine eating aluminium and iodine caught on a condenser were checked by GameTests and
 the Ponder scene, not seen in a world, and a whole run from liquid air to a xenon ampoule was not played through in one
 (GameTests drive each step). Esoterra: Depths loaded with it and the jar on a real Forge server were not tried.
+
+## 164. The refinery leftovers: vanadium, gallium, germanium, selenium, cadmium, indium, tellurium and thallium (0.124.0)
+
+The fourth stage of the element goal (`design/periodic-table.md`, stage 4), in a thread of its own as Taran asked at
+18:02 UTC on 2026-12-10. Cards 35 to 40 (vanadium slag, the thermite crucible, acid sludge, gallium and aluminium, the
+forms, and when this stage's uses come; memory: element-goal-stage-4) went up at 22:47 UTC. None is answered yet, so
+this is built on Claude's pick of each. Eight elements nobody mines for, found in what the big works throw away, and
+thermite, which frees vanadium from its oxide. The Periodic Table goes from 37 squares in colour to 45. Built on dev
+ae234781 (0.123.0); the generator is `tools/gen_refinery.py`, run after `gen_halogens`, with the metal blocks', the
+button's, the ribbon's and the crucible's textures in `tools/art_refinery.py`.
+
+- **Vanadium slag** (card 35; `BessemerConverterBlockEntity`): the iron ore carried a little vanadium into the pig iron,
+  and the Bessemer blow burns it out of the metal into the slag, as most of the world's vanadium is still won, out of
+  the slag of steelworks in China and Russia. Every 810 mB of pig iron blown into steel (nine ingots, a block) leaves a
+  **Vanadium Slag** floating on the metal, shown on the goggles. Once the steel has all gone, tipped far enough to pour,
+  the converter tips the slag out over its lip, one every half second, into what takes items under the lip (a depot, a
+  chest, a belt) or onto the ground in front; what caught the steel (a crucible, a mold, a tank) doesn't take it, and it
+  lands on top to be picked up. An empty hand on the converter takes the slag out too, and breaking it drops it.
+- **Vanadium oxide**: vanadium slag roasted with soda ash in a heated basin gives **Roasted Vanadium Slag**, which
+  soaked in 250 mB of water gives 250 mB of yellow **Vanadate Liquor** and a slag; **Ammonium Chloride**, ammonia and
+  hydrogen chloride meeting in a vat (100 mB each) as the white smoke they make in the air, brings **Ammonium Vanadate**
+  down out of the liquor, leaving salt water; fired Hot, that leaves orange **Vanadium Oxide** and gives 25 mB of its
+  ammonia back. Two vanadium oxide and an **Aluminium Powder** (an aluminium ingot milled) make **Vanadium Thermite**.
+- **The Thermite Crucible** (card 36; `thermite/ThermiteCrucibleBlock`, `ThermiteCrucibleBlockEntity`,
+  `ThermiteRecipe`): a pot of fire brick, seven of them laid as a cauldron is, drawn as the Fire Bricks block's bricks
+  laid small. It takes up to four charges of one thermite (anything a `esoterra_core:thermite` recipe takes), by hand,
+  hopper or funnel, and a **Magnesium Ribbon** stuck in them for a fuse (coiled, four from a magnesium ingot); an empty
+  hand takes them back, the ribbon first. Flint and steel or a fire charge, a hand's or a deployer's, lights the ribbon,
+  which burns down with a white light in a second and lights the charges; with no ribbon the spark only fizzles, as it
+  does on real thermite, which nothing cooler than burning magnesium sets going. The charges burn five seconds (the
+  recipe's time) in a roar of white-hot sparks, flames, drops of melt and a column of the white smoke of alumina; three
+  sparks a tick land up to three blocks out, and one landing beside anything that burns sets it alight, as spreading
+  fire does (only while `doFireTick` is on), and anything over the crucible or right beside it catches fire. The melt
+  glows red three seconds, then has set: each charge leaves what its recipe lists, a **Vanadium Button** under a crust
+  of alumina, taken out by any hand, a hopper or a funnel, and the crucible takes the next charges. Its fill is drawn by
+  level (charge, burning, glowing, crust), it lights the space round it while it burns and glows, a comparator reads it
+  (1 to 4 charges, 5 burning, 15 ready), and the goggles say how far it has got. Broken, it gives back unlit charges and
+  their ribbon, or what burnt ones left; charges alight are lost. JEI shows it as a page of its own: the charge and the
+  ribbon in, the crucible burning, the button and alumina out, how long it burns, and on the bar's end what lights it.
+- **Gallium** (card 38; `FluidHeat.crumbles`, `Overheating`, the pipe, pump, tank and vat mixins): Bayer liquor that has
+  settled out its aluminium hydroxide no longer comes back as caustic soda but as **Spent Liquor**, browned by the
+  bauxite, which still dissolves bauxite as caustic soda does (the fluid tag `esoterra_core:bayer_caustic`) and carries
+  the bauxite's gallium round and round, as in the real Bayer circuit; an Electrolyser plates 15 mB of **Molten
+  Gallium** out of 250 mB, giving the caustic soda back, as most gallium is made. Liquid gallium gets in between
+  aluminium's grains: an aluminium pipe, pump, tank or vat holding it, or with it running through, sheds grey crumbs,
+  beads of gallium sweating through and a dry creak for about five seconds, as long as aluminium takes to melt, then
+  falls to pieces, nothing of it left, and what it held spills out of the gap. Every other metal holds it. What does
+  this is the fluid tag `esoterra_core:crumbles_aluminium`, which holds molten gallium.
+- **Cadmium**: zinc calcine dissolved in 250 mB of sulfuric acid under a mixer gives 250 mB of **Zinc Liquor**, the wet
+  road to zinc most zinc takes, and a quarter of the time a **Zinc Leach Residue**; a **Zinc Dust** (a zinc ingot
+  milled) stirred through a bucket of the liquor brings the cadmium down as a **Cadmium Sponge**, leaving **Purified
+  Zinc Liquor**, which an Electrolyser splits into a zinc ingot and the sulfuric acid back for each 250 mB.
+- **Germanium and indium**: the leach residue in 250 mB of hydrochloric acid gives **Residue Liquor**; the glass still
+  or the Steel Column boils it at Warm, **Germanium Chloride** coming over first, at 86 °C, 50 mB from each bucket, and
+  950 mB of **Indium Liquor** left. Water turns germanium chloride into **Germanium Oxide**, giving the hydrochloric
+  acid back, and charcoal or coal in a heated basin reduces that to **Germanium**, as grey lumps, giving off carbon
+  dioxide; an aluminium nugget stirred through 500 mB of indium liquor brings down an **Indium Sponge**.
+- **Selenium and thallium** (card 37): a vat making sulfuric acid settles out an **Acid Sludge** a quarter of its
+  batches, as Berzelius found selenium in the sludge of a sulfuric acid works in 1817. What a vat makes only now and
+  then never holds a batch up: with no room for it, it is lost (`Vat.certain`), or the sludge would stop the acid once
+  the vat's outputs filled. Fired Hot, the sludge gives off 100 mB of **Selenium Dioxide** and leaves **Roasted Acid
+  Sludge**; what the Furnace's tank has no room for goes up its chimney and sinks round it as a yellow-green vapour four
+  times as heavy as air, lingering twenty seconds a bucket, that poisons and sickens whatever breathes it
+  (`fluids/SeleniumDioxideCloud`); a basin lets it go so too. Selenium dioxide, sulfur dioxide and water in a vat bring
+  down **Red Selenium**, giving sulfuric acid, and fired Warm it turns **Grey Selenium**, the metallic form; the roasted
+  sludge, a zinc dust and 250 mB of sulfuric acid bring down a **Thallium Sponge**, leaving zinc liquor.
+- **Tellurium**: crushing gold quartz now gives a **Calaverite**, a gold telluride, one time in twenty; fused with soda
+  ash and charcoal in a heated basin it gives a **Telluride Frit**, which 250 mB of water leaches into wine-red
+  **Telluride Liquor**, leaving three gold nuggets, and air blown through the liquor in an open basin brings down
+  **Tellurium**, giving caustic soda.
+- **Forms** (card 39): gallium, cadmium, indium and thallium come as ingots, nuggets and blocks, each in its own shade
+  (gallium a bluish silver, cadmium a plainer one, indium the whitest, thallium a dull grey), melt Warm in a crucible
+  and cast in sand molds; a sponge melts into a third of an ingot. Vanadium comes as the buttons thermite leaves,
+  germanium and tellurium as lumps, selenium as a red powder that turns grey. Each is in its element's tag, so each
+  ticks its square and shows its Bohr model, and so do a magnesium ribbon, an aluminium powder and a zinc dust, still
+  their metals. The new compounds and liquors show their formulas.
+- **Ponder** (`ponder/ThermiteScenes`, structure `thermite/intro`): four charges of vanadium thermite go into a crucible
+  on a hearth, a ribbon is stuck in and lit, the charges burn in a shower of sparks that sets a hay bale alight, glow as
+  they cool, and leave four buttons and four alumina, taken out by hand.
+- **Quests**: Vanadium Slag, Vanadium Oxide and Thermite in Steel, after the Bessemer converter; Gallium in Aluminium,
+  after the settling of aluminium hydroxide and the Electrolyser; Zinc Won Wet (cadmium), Germanium, Indium, Selenium
+  and Thallium in Acids; Tellurium in Tar, Spirit and Glass, after caustic soda and gold ore. The table's eight new
+  squares are quests, each with a note. Every fact in them was checked: Sefström named vanadium in 1830 for Vanadís, a
+  name of the Norse goddess Freyja, for its beautiful colours; Mendeleev foretold gallium's gap in 1871 and Lecoq de
+  Boisbaudran found it four years later, a metal that melts at 30 °C; germanium, Winkler 1886, made the first transistor
+  in 1947; Berzelius found selenium in 1817 in a sulfuric acid works' sludge and named it for the Moon, as tellurium was
+  for the Earth, and it once coated photocopier drums; Stromeyer found cadmium in 1817 in a zinc carbonate that turned
+  yellow when heated, naming it for cadmia, and cadmium yellow is its sulfide; Reich and Richter found indium in 1863 by
+  an indigo line in its spectrum, seen by Richter as Reich was colour-blind, and it coats touchscreens as indium tin
+  oxide; Kalgoorlie's miners filled potholes with calaverite until 1896, when it was found to be gold telluride; Crookes
+  found thallium in 1861 by its bright green line, naming it for the Greek for a green shoot, and its tasteless salts
+  were sold as rat poison; Goldschmidt found thermite in 1893, and by 1899 it welded tram rails in Essen.
+- **Fixed on the way**: the converter at first slipped its slag into whatever caught the steel, a crucible's or a mold's
+  items; what takes the steel now never takes the slag. The thermite crucible's block once called a client method its
+  block entity didn't have. The Acids chapter's new lines crossed: nitric acid and gunpowder moved to its left, selenium
+  and thallium under cadmium.
+
+**Checked** on 2026-12-10 and 11: `./gradlew build`: `esoterra-core-1.20.1-0.124.0.jar`, 12,318,720 bytes, SHA-256
+`27f9e2fd…6258f9d4`, its `mods.toml` 0.124.0, holding the thermite classes, the thermite Ponder structure, the new
+recipes and the quest book. GameTests 840 of 840 plain, 848 of 848 with `-Pcompanions` and 840 of 840 with `-Pquests`.
+Nine new tests, `RefineryTests`: the stage's recipes are in place, as the routes above need them; blowing nine ingots of
+pig iron leaves a vanadium slag, which the converter tips out after its steel onto the crucible that caught the steel
+rather than into it, and a converter blowing five ingots and five more counts across its charges; a crucible takes four
+charges by hand and no fifth, a spark on them only fizzles, a ribbon lit by flint and steel burns down in a second, the
+charges burn five seconds and glow three, too hot to touch, and an empty hand then takes out four buttons and four
+alumina, while a second crucible charged and fused as a hopper would gives what its charges left to a hopper below once
+cooled and not before; burning thermite sets the hay bales round it alight and a pig beside it on fire, and unlit
+charges set nothing alight; an aluminium tank of liquid gallium crumbles in about five seconds, setting no rough
+aluminium and spilling its gallium, while steel and copper tanks hold it, and aluminium pipes and pumps crumble too, no
+other metal's; an Electrolyser draws 15 mB of gallium out of a batch of spent liquor and gives the caustic soda back;
+selenium dioxide let loose poisons and dizzies a pig; mined gold quartz gives calaverite now and then, never with Silk
+Touch; and the four metals melt and cast. `ElementTests` counts the new forms as their elements and the new compounds
+and liquors as not, and `ElectrolysisTests` now draws spent liquor off a settling vat and basin. The first run of the
+new tests found three slips in the tests themselves, put right. The generators write the same bytes run again
+(`gen_assets.py`; `gen_quests.py`, 16 chapters and 250 quests, no crossing lines). In a dev client on a dev server: the
+crucible in each of its states side by side, burning, the four metal blocks beside aluminium and iron, pools of the four
+molten metals beside molten aluminium and zinc, and the JEI thermite page with its tooltips, with every new item and
+block drawn by `tools/look_preview.py`; then the Ponder audit, which played the thermite scene through with no problems
+found. That check found five things, put right before release: the crucible's walls, all one tone, read as oak planks
+(now the Fire Bricks block's three tones, laid small); the burn's smoke was Minecraft's black smoke, where burning
+aluminium gives off white (now white, with fewer sparks and drops of melt so the crucible shows through them); the JEI
+page drew the crucible half full, its burning charges hidden behind the near wall (now full); in the Ponder scene the
+lighting text and the burn's stood one over the other for a second (now apart, the burn's text clear of the crucible,
+the scene drawn closer in), and the hay bale's fire never showed, set where no section was shown (now shown). A review
+of the code then found only the converter's comment still naming a basin among what takes the slag, which a basin no
+longer does. The tests those fixes touch passed again (`RefineryTests`, `PonderSchematicTests`, `ElementTests`), and a
+last plain run with every fix in passed 840 of 840. Pictures in `builds/screenshots/0.124.0`.
+
+**Known gaps** (not to fix unless asked): cards 35 to 40 are unanswered, so the slag from every pig iron, the crucible
+lit by a ribbon, the sludge from every acid vat, gallium crumbling aluminium, the forms, and this stage's uses coming
+next as 0.125.0 are Claude's picks and can change. Lighting by a deployer, and selenium dioxide sinking round a Furnace,
+were not tried in a world (GameTests drive a hand and a release), and a whole run from pig iron to a vanadium button, or
+from bauxite to gallium, was not played through in one. Esoterra: Depths loaded with it and the jar on a real Forge
+server were not tried. A recipe leaving more than two kinds of thing in the crucible would lose the rest: the vanadium
+one leaves two.

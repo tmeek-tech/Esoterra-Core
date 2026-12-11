@@ -17,6 +17,7 @@ import com.mcremix.fluids.HydrogenSulfideCloud;
 import com.mcremix.fluids.NitrogenCloud;
 import com.mcremix.fluids.NitrogenDioxideCloud;
 import com.mcremix.fluids.OxygenCloud;
+import com.mcremix.fluids.SeleniumDioxideCloud;
 import com.mcremix.fluids.SolventVapourCloud;
 import com.mcremix.fluids.SourGasCloud;
 import com.mcremix.fluids.SulfurDioxideCloud;
@@ -103,6 +104,10 @@ public class ModEntities {
 
 	// bromine's vapour (0.123.0): a heavy red-brown cloud off spilt bromine, choking as chlorine's
 	public static final EntityEntry<BromineCloud> BROMINE_CLOUD = cloud("bromine_cloud", BromineCloud::new);
+
+	// roasting acid sludge's selenium dioxide (0.124.0): a heavy yellow-green vapour that poisons and sickens
+	public static final EntityEntry<SeleniumDioxideCloud> SELENIUM_DIOXIDE_CLOUD = cloud("selenium_dioxide_cloud",
+		SeleniumDioxideCloud::new);
 
 	private static <T extends GasCloud> EntityEntry<T> cloud(String name, EntityType.EntityFactory<T> factory) {
 		return REGISTRATE.<T>entity(name, factory, MobCategory.MISC)

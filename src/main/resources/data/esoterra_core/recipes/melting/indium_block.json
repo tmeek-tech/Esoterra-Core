@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:storage_blocks/indium"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_indium",
+    "amount": 810
+  }
+}

@@ -92,6 +92,34 @@ bottom, a mB for every 81.5 buckets of liquid air (ten times the air's real shar
 bottom face of its bottom section; a second air column splits it into **krypton** and **xenon**, 929 to 71, each sealed
 into ampoules.
 
+**The refinery leftovers.** Eight elements nobody mines for, out of what the big works throw away. Every 810 mB of pig
+iron the Bessemer converter blows leaves a **vanadium slag**, which floats on the steel and is tipped out after it, over
+the lip into a chest, hopper or belt below, or onto the ground (an empty hand also takes it out). Roasted with soda ash
+in a heated basin and soaked in water, it gives a yellow **vanadate liquor**; **ammonium chloride** (ammonia and
+hydrogen chloride meeting in a vat) brings **ammonium vanadate** down out of it, which fired Hot leaves orange
+**vanadium oxide** and gives its ammonia back. Two vanadium oxide and an **aluminium powder** (milled from an ingot)
+make **vanadium thermite**. A **Thermite Crucible**, a pot of seven fire bricks, takes up to four charges of one
+thermite and a **magnesium ribbon** (coiled four from a magnesium ingot) stuck in them for a fuse; flint and steel or a
+fire charge lights the ribbon (thermite with none only fizzles), which burns down in a second, and the charges burn for
+five seconds in a shower of white-hot sparks that set alight anything that burns within three blocks, and anyone
+standing over the crucible. They glow three seconds, then leave a **vanadium button** and an alumina each, taken out by
+hand, hopper or funnel; the crucible is used again. Bayer liquor that has settled out its aluminium hydroxide is now
+**spent liquor**, which still dissolves bauxite as caustic soda does and gives an Electrolyser 15 mB of **molten
+gallium** a 250 mB batch, and the caustic soda back. Liquid gallium crumbles aluminium: an aluminium pipe, pump or tank
+holding it sheds grey crumbs for about five seconds and falls to pieces, spilling what it held. Zinc calcine dissolved
+in sulfuric acid gives **zinc liquor** and now and then a **leach residue**; **zinc dust** stirred through a bucket of
+the liquor brings down a **cadmium sponge**, and the purified liquor splits in an Electrolyser into zinc ingots and the
+sulfuric acid back. The residue in hydrochloric acid, boiled in a still at Warm, gives off **germanium chloride** first
+(86 °C), which water turns to **germanium oxide** and charcoal in a heated basin to **germanium**, and leaves **indium
+liquor**, out of which an aluminium nugget brings down an **indium sponge**. A sulfuric acid vat settles out an **acid
+sludge** a quarter of its batches, which fired Hot gives off **selenium dioxide** (a sinking yellow-green vapour that
+poisons and sickens whatever breathes it, where the Furnace can't hold it) and leaves a calcine out of which zinc dust
+and sulfuric acid bring down a **thallium sponge**; selenium dioxide, sulfur dioxide and water in a vat bring down **red
+selenium**, which turns **grey** fired Warm. Gold quartz now and then gives **calaverite**, a gold telluride, mined or
+crushed; fused with soda ash and charcoal in a heated basin it gives a **telluride frit** that water leaches, leaving
+three gold nuggets, and air blown through the liquor brings down **tellurium**. Sponges melt in a crucible a third of an
+ingot each; gallium, cadmium, indium and thallium cast as ingots, nuggets and blocks.
+
 **No ore from plain stone.** Create's crushing wheels and millstone get nothing out of tuff, diorite, andesite, granite
 or calcite, nor out of Create's ore stones (asurine, crimsite, ochrum and veridium) or the cut and polished blocks made
 from them: no nuggets, crushed ore, quartz, red sand or bone meal.
@@ -701,7 +729,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 232 quests in 16 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 250 quests in 16 chapters, each about one thing (the Hearth, Steel,
 Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
@@ -721,7 +749,7 @@ quartz, clay, calcite, dripstone and bone meal. Polymers show their repeat unit,
 A resource pack can change them or add more under `assets/<namespace>/formulas`.
 
 **Every element.** Holding any pure form of an element (anything in its tag `esoterra_core:elements/<name>`) earns its
-hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 37 elements can be
+hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 45 elements can be
 reached so far; the rest are faint squares. Gases are held as glass ampoules a Pressurizer seals round a millibucket of
 hydrogen, helium-3, nitrogen, oxygen, neon, chlorine, argon, krypton or xenon.
 

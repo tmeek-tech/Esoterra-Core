@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:caustic_soda",
+    "esoterra_core:flowing_caustic_soda",
+    "esoterra_core:spent_liquor",
+    "esoterra_core:flowing_spent_liquor"
+  ]
+}

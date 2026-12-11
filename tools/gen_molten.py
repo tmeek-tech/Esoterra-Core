@@ -208,6 +208,17 @@ LOOKS = {
                'dross': (0xD8D4C8, 0.4, 0.05), 'contrast': 2.0},
     'potassium': {'kind': 'mirror', 'ramp': [0x888C98, 0xA4A8B4, 0xC0C4CE, 0xDADCE4, 0xF2F3F8], 'tone': 0.55,
                   'dross': (0xC8C0D8, 0.8, 0.1)},
+    # the refinery leftovers (0.124.0): four metals that melt Warm, none of them near a glow. Gallium, liquid at 30 C,
+    # a bright bluish mirror as clean as mercury's; cadmium a plainer bluish one under a little brown oxide; indium the
+    # whitest, with a thin film that only just colours; thallium a dull grey one skinning over fast with its dark oxide
+    'gallium': {'kind': 'mirror', 'ramp': [0x7E8692, 0x9CA4B0, 0xBCC4CE, 0xDAE0E8, 0xF6F8FB], 'tone': 0.52,
+                'contrast': 2.0},
+    'cadmium': {'kind': 'mirror', 'ramp': [0x7C8088, 0x969AA2, 0xB2B6BE, 0xCED2D8, 0xEAECF0], 'tone': 0.54,
+                'dross': (0xA89A84, 0.85, 0.06)},
+    'indium': {'kind': 'mirror', 'ramp': [0x8E929A, 0xAAAEB6, 0xC6CAD0, 0xE0E2E6, 0xF8F9FB], 'tone': 0.58,
+               'film': [0xD8CCA2, 0xB8A6C4, 0xA4B4D2, 0xA8CCC4]},
+    'thallium': {'kind': 'mirror', 'ramp': [0x5E626A, 0x787C84, 0x93979F, 0xAEB2B9, 0xCACDD3], 'tone': 0.5,
+                 'dross': (0x4C4A4E, 0.9, 0.18)},
 }
 
 

@@ -1,0 +1,126 @@
+{
+  "textures": {
+    "ribbon": "esoterra_core:block/magnesium_block",
+    "particle": "esoterra_core:block/magnesium_block"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        3.5,
+        7.75
+      ],
+      "to": [
+        8.5,
+        8.5,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ribbon",
+          "uv": [
+            4,
+            4,
+            5,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#ribbon",
+          "uv": [
+            4,
+            4,
+            5,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#ribbon",
+          "uv": [
+            4,
+            4,
+            5,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#ribbon",
+          "uv": [
+            4,
+            4,
+            5,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#ribbon",
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.5,
+        7.5,
+        7.75
+      ],
+      "to": [
+        10,
+        8.5,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ribbon",
+          "uv": [
+            5,
+            4,
+            6.5,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#ribbon",
+          "uv": [
+            5,
+            4,
+            6.5,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#ribbon",
+          "uv": [
+            5,
+            4,
+            6.5,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#ribbon",
+          "uv": [
+            5,
+            4,
+            6.5,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#ribbon",
+          "uv": [
+            6,
+            4,
+            6.5,
+            5
+          ]
+        }
+      }
+    }
+  ]
+}

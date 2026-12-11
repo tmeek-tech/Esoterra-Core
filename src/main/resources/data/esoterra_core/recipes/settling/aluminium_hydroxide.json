@@ -12,7 +12,7 @@
       "item": "esoterra_core:aluminium_hydroxide"
     },
     {
-      "fluid": "esoterra_core:caustic_soda",
+      "fluid": "esoterra_core:spent_liquor",
       "amount": 100
     }
   ]

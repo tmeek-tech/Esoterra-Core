@@ -184,6 +184,15 @@ public class ElementTests {
 		items.put(ModFluids.chemical(Chemical.BROMINE).bucket().get(), "Br");
 		items.put(ModElements.ampoules().get("krypton").get(), "Kr");
 		items.put(ModElements.ampoules().get("xenon").get(), "Xe");
+		// refinery leftovers (0.124.0): the vanadium button, gallium, cadmium, indium and thallium in every form, the
+		// germanium and tellurium lumps, selenium red and grey, and magnesium, aluminium and zinc in their new forms
+		Map.of("vanadium_button", "V", "gallium_nugget", "Ga", "germanium", "Ge", "red_selenium", "Se", "grey_selenium",
+			"Se", "cadmium_ingot", "Cd", "indium_block", "In", "tellurium", "Te", "thallium_nugget", "Tl",
+			"magnesium_ribbon", "Mg").forEach((id, symbol) -> items.put(item(McRemix.ID, id), symbol));
+		Map.of("aluminium_powder", "Al", "zinc_dust", "Zn", "gallium_block", "Ga", "thallium_ingot", "Tl")
+			.forEach((id, symbol) -> items.put(item(McRemix.ID, id), symbol));
+		items.put(ModFluids.molten(MoltenMetal.GALLIUM).bucket().get(), "Ga");
+		items.put(ModFluids.molten(MoltenMetal.CADMIUM).bucket().get(), "Cd");
 		items.forEach((item, symbol) -> {
 			Element e = index.of(new ItemStack(item));
 			h.assertTrue(e != null && e.symbol().equals(symbol),
@@ -231,13 +240,20 @@ public class ElementTests {
 			item(McRemix.ID, "beryllium_fluoride"), item(McRemix.ID, "magnesium_anode"), item(McRemix.ID, "zinc_anode"),
 			// kelp ash holds iodine as a salt (0.123.0)
 			item(McRemix.ID, "kelp_ash"),
+			// the refinery's slags, oxides, sludges, sponges still full of liquor, thermite and calaverite (0.124.0)
+			item(McRemix.ID, "vanadium_slag"), item(McRemix.ID, "vanadium_oxide"), item(McRemix.ID, "vanadium_thermite"),
+			item(McRemix.ID, "germanium_oxide"), item(McRemix.ID, "acid_sludge"), item(McRemix.ID, "cadmium_sponge"),
+			item(McRemix.ID, "thallium_sponge"), item(McRemix.ID, "calaverite"), item(McRemix.ID, "telluride_frit"),
 			ModFluids.molten(MoltenMetal.STEEL).bucket().get(), ModFluids.molten(MoltenMetal.BRASS).bucket().get()))
 			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is no element on its own");
 		for (Chemical chemical : List.of(Chemical.AIR, Chemical.LIQUID_AIR, Chemical.HYDROGEN_CHLORIDE, Chemical.AMMONIA,
 			Chemical.CARBON_DIOXIDE, Chemical.BLAST_FURNACE_GAS, Chemical.ARSENIC_FUMES, Chemical.BITTERN,
 			Chemical.MOLTEN_MAGNESIUM_CHLORIDE,
 			// bromine still in its liquor, iodine still in its kelp's, and krypton with xenon in it (0.123.0)
-			Chemical.BROMINE_LIQUOR, Chemical.SPENT_BITTERN, Chemical.KELP_LIQUOR, Chemical.CRUDE_KRYPTON))
+			Chemical.BROMINE_LIQUOR, Chemical.SPENT_BITTERN, Chemical.KELP_LIQUOR, Chemical.CRUDE_KRYPTON,
+			// and the refinery's liquors and gases (0.124.0)
+			Chemical.SPENT_LIQUOR, Chemical.ZINC_LIQUOR, Chemical.RESIDUE_LIQUOR, Chemical.GERMANIUM_CHLORIDE,
+			Chemical.INDIUM_LIQUOR, Chemical.SELENIUM_DIOXIDE, Chemical.TELLURIDE_LIQUOR))
 			h.assertTrue(index.of(ModFluids.chemical(chemical).source().get()) == null, chemical.id + " is no element");
 		// everything the index finds is in esoterra_core:elements, as the generator wrote it, buckets included
 		var tag = ForgeRegistries.ITEMS.tags().getTag(TagKey.create(Registries.ITEM, McRemix.asResource("elements")));

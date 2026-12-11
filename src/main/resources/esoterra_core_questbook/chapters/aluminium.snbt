@@ -59,7 +59,7 @@
 				"109BD4CCCD1F5D59"
 			]
 			description: [
-				"Left to stand cool, the liquor settles out aluminium hydroxide and hands back some caustic soda: a batch at a time in a basin with nothing working it, or a batch for every bucket a vat holds."
+				"Left to stand cool, the liquor settles out aluminium hydroxide and leaves spent liquor, which dissolves bauxite as caustic soda does: a batch at a time in a basin with nothing working it, or a batch for every bucket a vat holds."
 				""
 				"&7Ponder: aluminium hydroxide.&r"
 			]
@@ -76,6 +76,30 @@
 			title: "Settling"
 			x: 3.5d
 			y: 0.0d
+		}
+		{
+			dependencies: [
+				"42115E5A5C8D65E6"
+				"19C6B7DF3104EC98"
+			]
+			description: [
+				"An Electrolyser on a basin or vat of spent liquor draws gallium out of it and gives the caustic soda back, as most gallium is still won from the liquor of alumina works."
+				""
+				"It melts at 30 °C, in your hand, and liquid gallium creeps into aluminium and crumbles it: never run it through aluminium pipes, pumps or tanks."
+			]
+			id: "3DB996EEAF7AC215"
+			rewards: [ ]
+			subtitle: "Drawn out of spent liquor"
+			tasks: [
+				{
+					id: "617D24E113C56355"
+					item: "esoterra_core:gallium_ingot"
+					type: "item"
+				}
+			]
+			title: "Gallium"
+			x: 3.5d
+			y: 1.75d
 		}
 		{
 			dependencies: [

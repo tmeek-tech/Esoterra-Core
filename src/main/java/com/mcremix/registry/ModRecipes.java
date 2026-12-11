@@ -21,6 +21,7 @@ import com.mcremix.lab.DistillingRecipe;
 import com.mcremix.pressurizer.PressurizingRecipe;
 import com.mcremix.pressurizer.VacuumSealingRecipe;
 import com.mcremix.silicon.CrystalPullingRecipe;
+import com.mcremix.thermite.ThermiteRecipe;
 import com.mcremix.wood.MixedPlanksRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeSerializer;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
@@ -173,6 +174,16 @@ public class ModRecipes {
 		SERIALIZERS.register("crystal_pulling", () -> new ProcessingRecipeSerializer<>(CrystalPullingRecipe::new));
 	public static final IRecipeTypeInfo CRYSTAL_PULLING =
 		new TypeInfo("crystal_pulling", CRYSTAL_PULLING_TYPE, CRYSTAL_PULLING_SERIALIZER);
+
+	/**
+	 * What burns in a Thermite Crucible (0.124.0): a metal's oxide stirred with aluminium powder, lit by a magnesium
+	 * ribbon, burning down into a button of the metal and a crust of alumina.
+	 */
+	public static final RegistryObject<RecipeType<ThermiteRecipe>> THERMITE_TYPE =
+		TYPES.register("thermite", () -> RecipeType.simple(McRemix.asResource("thermite")));
+	public static final RegistryObject<ProcessingRecipeSerializer<ThermiteRecipe>> THERMITE_SERIALIZER =
+		SERIALIZERS.register("thermite", () -> new ProcessingRecipeSerializer<>(ThermiteRecipe::new));
+	public static final IRecipeTypeInfo THERMITE = new TypeInfo("thermite", THERMITE_TYPE, THERMITE_SERIALIZER);
 
 	/** How Create's processing recipes find their type and serializer. */
 	private record TypeInfo(String name, Supplier<? extends RecipeType<?>> type,

@@ -3,6 +3,7 @@ package com.mcremix.kiln;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.ArsenicFumeCloud;
 import com.mcremix.fluids.MercuryVapourCloud;
+import com.mcremix.fluids.SeleniumDioxideCloud;
 import com.mcremix.fluids.SulfurDioxideCloud;
 import java.util.List;
 import java.util.Optional;
@@ -600,10 +601,11 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		if (Chemical.of(given.getFluid()) == Chemical.CARBON_DIOXIDE)
 			return;
 		// nor does sulfur dioxide, burnt already: it goes up the chimney and sinks round the Furnace, choking; nor do
-		// roasting cinnabar's mercury vapour and arsenopyrite's white arsenic (0.121.0), which sink round it, poisoning
+		// roasting cinnabar's mercury vapour and arsenopyrite's white arsenic (0.121.0), which sink round it, poisoning,
+		// nor acid sludge's selenium dioxide (0.124.0)
 		Chemical chemical = Chemical.of(given.getFluid());
 		if (chemical == Chemical.SULFUR_DIOXIDE || chemical == Chemical.MERCURY_VAPOUR
-			|| chemical == Chemical.ARSENIC_FUMES) {
+			|| chemical == Chemical.ARSENIC_FUMES || chemical == Chemical.SELENIUM_DIOXIDE) {
 			if (level instanceof ServerLevel server) {
 				Vec3 chimney = chimney(Vec3.atCenterOf(worldPosition),
 					Vec3.atLowerCornerOf(getBlockState().getValue(KilnBlock.FACING).getNormal()));
@@ -612,6 +614,8 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 					SulfurDioxideCloud.release(server, chimney, lost);
 				else if (chemical == Chemical.MERCURY_VAPOUR)
 					MercuryVapourCloud.release(server, chimney, lost);
+				else if (chemical == Chemical.SELENIUM_DIOXIDE)
+					SeleniumDioxideCloud.release(server, chimney, lost);
 				else
 					ArsenicFumeCloud.release(server, chimney, lost);
 			}

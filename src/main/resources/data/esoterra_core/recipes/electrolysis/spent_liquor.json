@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:electrolysis",
+  "charge": 100,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:spent_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:molten_gallium",
+      "amount": 15
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:oxygen",
+      "amount": 25
+    }
+  ]
+}

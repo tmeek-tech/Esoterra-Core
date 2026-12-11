@@ -8,6 +8,14 @@
     "esoterra_core:molten_solder",
     "esoterra_core:flowing_molten_solder",
     "esoterra_core:molten_bismuth",
-    "esoterra_core:flowing_molten_bismuth"
+    "esoterra_core:flowing_molten_bismuth",
+    "esoterra_core:molten_gallium",
+    "esoterra_core:flowing_molten_gallium",
+    "esoterra_core:molten_cadmium",
+    "esoterra_core:flowing_molten_cadmium",
+    "esoterra_core:molten_indium",
+    "esoterra_core:flowing_molten_indium",
+    "esoterra_core:molten_thallium",
+    "esoterra_core:flowing_molten_thallium"
   ]
 }

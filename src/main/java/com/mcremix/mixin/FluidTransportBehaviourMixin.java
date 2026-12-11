@@ -75,7 +75,7 @@ public abstract class FluidTransportBehaviourMixin {
 		}
 		if (ceiling == null && !cracks)
 			return;
-		boolean tooHot = false, tooCold = false;
+		boolean tooHot = false, tooCold = false, crumbles = false;
 		for (Direction side : Direction.values()) {
 			PipeConnection.Flow flow = self.getFlow(side);
 			if (flow == null)
@@ -86,13 +86,16 @@ public abstract class FluidTransportBehaviourMixin {
 			}
 			if (cracks && FluidHeat.cryogenic(flow.fluid))
 				tooCold = true;
+			// (0.124.0) gallium running through aluminium
+			if (FluidHeat.crumbles(state, flow.fluid))
+				crumbles = true;
 		}
 		if (!tooHot && FluidPartMaterial.failureOf(state) == Failure.MELTS
 			&& !(self.blockEntity instanceof KineticBlockEntity))
 			tooHot = AluminiumMelting.besideHeat(level, pos);
 		ServerLevel server = (ServerLevel) level;
-		esoterra_core$overheat = Overheating.check(server, pos, state, 1, 1, tooHot, tooCold, esoterra_core$overheat,
-			() -> Overheating.giveWay(server, pos, state));
+		esoterra_core$overheat = Overheating.check(server, pos, state, 1, 1, tooHot, tooCold, crumbles,
+			esoterra_core$overheat, () -> Overheating.giveWay(server, pos, state));
 	}
 
 	@Inject(method = "initialize", at = @At("TAIL"))

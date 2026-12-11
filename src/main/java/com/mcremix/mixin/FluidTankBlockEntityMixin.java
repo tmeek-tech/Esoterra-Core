@@ -91,9 +91,12 @@ public abstract class FluidTankBlockEntityMixin implements VatHolder {
 			|| FluidPartMaterial.failureOf(state) == Failure.MELTS
 				&& AluminiumMelting.besideHeat(level, pos, self.getWidth(), self.getHeight());
 		boolean tooCold = FluidHeat.tooCold(state, self.getTankInventory().getFluid()) || esoterra_core$vat().tooCold(state);
+		// (0.124.0) gallium in an aluminium tank
+		boolean crumbles = FluidHeat.crumbles(state, self.getTankInventory().getFluid())
+			|| esoterra_core$vat().crumbles(state);
 		ServerLevel server = (ServerLevel) level;
 		esoterra_core$overheat = Overheating.check(server, pos, state, self.getWidth(), self.getHeight(), tooHot, tooCold,
-			esoterra_core$overheat, () -> Overheating.giveWay(server, self));
+			crumbles, esoterra_core$overheat, () -> Overheating.giveWay(server, self));
 	}
 
 	/** An iron tank's rusted-through blocks, looked over now and then, each losing its share of what it holds. */

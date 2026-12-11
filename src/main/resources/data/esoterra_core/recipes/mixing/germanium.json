@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:germanium_oxide"
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:germanium"
+    },
+    {
+      "fluid": "esoterra_core:carbon_dioxide",
+      "amount": 50
+    }
+  ],
+  "heatRequirement": "heated"
+}

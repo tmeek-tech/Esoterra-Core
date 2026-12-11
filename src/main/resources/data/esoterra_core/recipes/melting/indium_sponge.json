@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "item": "esoterra_core:indium_sponge"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_indium",
+    "amount": 30
+  }
+}

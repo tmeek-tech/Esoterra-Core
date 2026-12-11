@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:indium_ingot",
+    "esoterra_core:indium_nugget",
+    "esoterra_core:indium_block",
+    "esoterra_core:molten_indium_bucket"
+  ]
+}

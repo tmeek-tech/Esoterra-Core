@@ -1,0 +1,28 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "esoterra_core:cadmium_block"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:sand_block_mold"
+    },
+    {
+      "item": "esoterra_core:cadmium_block"
+    }
+  ]
+}

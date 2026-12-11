@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:zinc_dust"
+    },
+    {
+      "fluid": "esoterra_core:zinc_liquor",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:purified_zinc_liquor",
+      "amount": 1000
+    },
+    {
+      "item": "esoterra_core:cadmium_sponge"
+    }
+  ]
+}

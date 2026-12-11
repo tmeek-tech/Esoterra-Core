@@ -231,6 +231,81 @@
 			x: 8.75d
 			y: 1.75d
 		}
+		{
+			dependencies: [
+				"6AFEE409E4643E0F"
+			]
+			description: [
+				"Iron ore carries a trace of vanadium, and blowing pig iron burns it into the slag. A Bessemer converter tips out a Vanadium Slag after its steel for every 9 ingots it blows, into a chest or hopper under its mouth, or on top of whatever caught the steel. China and Russia still win vanadium from steelworks slag."
+			]
+			id: "14F2FDC41BA68CCE"
+			rewards: [ ]
+			subtitle: "What the blast burns out"
+			tasks: [
+				{
+					id: "75E4E9A2BB1AF30A"
+					item: "esoterra_core:vanadium_slag"
+					type: "item"
+				}
+			]
+			title: "Vanadium Slag"
+			x: 10.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"14F2FDC41BA68CCE"
+				"2F5032893F65C980"
+				"764E14D4DF0D32B5"
+				"5242ADDF56F91A4D"
+				"235B86F05A44489C"
+			]
+			description: [
+				"Roast the slag with soda ash in a heated basin, and water leaches a yellow vanadate liquor out of it. Ammonia meeting hydrogen chloride in a vat makes ammonium chloride, the white smoke, and stirred into the liquor that brings down ammonium vanadate. Fired &6Hot&r, it gives its ammonia back and leaves orange vanadium oxide."
+			]
+			id: "3E301F4C9CC824B9"
+			rewards: [ ]
+			subtitle: "Brought down by sal ammoniac"
+			tasks: [
+				{
+					id: "5FD68C46E226C4C5"
+					item: "esoterra_core:vanadium_oxide"
+					type: "item"
+				}
+			]
+			title: "Vanadium Oxide"
+			x: 12.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"3E301F4C9CC824B9"
+				"028B0660FD4BDF35"
+				"489A50F5A5C7F483"
+				"79D3C636DD73D69C"
+				"63A7D35F56891579"
+			]
+			description: [
+				"Mill aluminium into powder and stir it with vanadium oxide for thermite. Put up to four charges in a Thermite Crucible and stick in a magnesium ribbon, wound on a Coil Winder: a spark or a torch won't set thermite off, but burning magnesium will. The aluminium tears the oxide's oxygen away in five seconds of white-hot sparks, and each charge leaves a vanadium button under a crust of alumina."
+				""
+				"Keep anything that burns three blocks away. Thermite was found in 1893 as a way to free metals without carbon, and by 1899 it was welding tram rails in Essen, as it still welds railway track."
+				""
+				"&7Ponder: the Thermite Crucible.&r"
+			]
+			id: "4573077A5B22F693"
+			rewards: [ ]
+			subtitle: "Five seconds of white heat"
+			tasks: [
+				{
+					id: "6004FD8E529869F5"
+					item: "esoterra_core:vanadium_button"
+					type: "item"
+				}
+			]
+			title: "Thermite"
+			x: 14.0d
+			y: 1.75d
+		}
 	]
 	subtitle: [
 		"Iron that soaked up carbon"

@@ -381,8 +381,8 @@ public class ElectrolysisTests {
 
 	/**
 	 * Four buckets of bauxite liquor piped into a vat settle as four batches at once: four aluminium hydroxide come out
-	 * of its scaffolding into a chest beside it, and the caustic soda they give back waits in the vat. Its pipes can
-	 * draw the soda off, but not the liquor it is still working on.
+	 * of its scaffolding into a chest beside it, and the spent liquor they leave (0.124.0; caustic soda before) waits in
+	 * the vat. Its pipes can draw that off, but not the liquor it is still working on.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 320)
 	public static void aVatSettlesABatchForEveryBucket(GameTestHelper h) {
@@ -402,10 +402,10 @@ public class ElectrolysisTests {
 			.thenExecute(() -> {
 				IFluidHandler pipes = fluids(h.getBlockEntity(tank));
 				h.assertTrue(amount(pipes, Chemical.BAUXITE_LIQUOR) == 3000, "the four batches should take 1000 mB of liquor");
-				FluidStack soda = pipes.drain(1000, FluidAction.EXECUTE);
-				h.assertTrue(soda.isFluidEqual(Chemical.CAUSTIC_SODA.stack(1)) && soda.getAmount() == 400,
-					"the pipes should draw off the 400 mB of caustic soda given back, drew " + soda.getAmount() + " mB of "
-						+ soda.getDisplayName().getString());
+				FluidStack spent = pipes.drain(1000, FluidAction.EXECUTE);
+				h.assertTrue(spent.isFluidEqual(Chemical.SPENT_LIQUOR.stack(1)) && spent.getAmount() == 400,
+					"the pipes should draw off the 400 mB of spent liquor left, drew " + spent.getAmount() + " mB of "
+						+ spent.getDisplayName().getString());
 				h.assertTrue(pipes.drain(1000, FluidAction.EXECUTE).isEmpty(),
 					"the pipes should not draw off the liquor the vat is still working on");
 			})
@@ -426,7 +426,7 @@ public class ElectrolysisTests {
 		h.runAtTickTime(260, () -> {
 			h.assertTrue(KilnBasinTests.count(alone.getOutputInventory(), ModItems.ALUMINIUM_HYDROXIDE.get()) == 1,
 				"a basin left alone should settle a batch in 200 ticks");
-			h.assertTrue(amount(fluids(alone), Chemical.CAUSTIC_SODA) == 100, "the batch should give back 100 mB of caustic soda");
+			h.assertTrue(amount(fluids(alone), Chemical.SPENT_LIQUOR) == 100, "the batch should leave 100 mB of spent liquor");
 			for (BasinBlockEntity worked : new BasinBlockEntity[] { heated, stirred }) {
 				h.assertTrue(amount(fluids(worked), Chemical.BAUXITE_LIQUOR) == 250,
 					"a heated or stirred basin should keep its liquor");

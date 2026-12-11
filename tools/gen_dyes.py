@@ -121,11 +121,14 @@ def acids():
         'type': 'esoterra_core:steel_furnace', 'heat': 'hot', 'processingTime': 100, 'catalyst_lasts': 64000,
         'ingredients': [item('platinum_gauze'), fluid('sulfur_dioxide', 100)],
         'results': [fluid('sulfur_trioxide', 100)]})
-    # into water, half of it goes up as an acid fog; soaked up in sulfuric acid, none does (Taran's pick)
+    # into water, half of it goes up as an acid fog; soaked up in sulfuric acid, none does (Taran's pick). Since 0.124.0
+    # a batch in four settles out acid sludge, red with the selenium and thallium the sulfur carried, as the lead
+    # chambers of the vitriol works did (card 37; gen_refinery)
+    sludge = {'item': 'esoterra_core:acid_sludge', 'chance': 0.25}
     vat_mixing('sulfuric_acid', [fluid('sulfur_trioxide', 250), fluid('minecraft:water', 250)],
-        [fluid('sulfuric_acid', 250)], fumes=fluid('sulfur_trioxide', 125))
+        [fluid('sulfuric_acid', 250), sludge], fumes=fluid('sulfur_trioxide', 125))
     vat_mixing('sulfuric_acid_soaked', [fluid('sulfur_trioxide', 250), fluid('minecraft:water', 250),
-                                 fluid('sulfuric_acid', 250)], [fluid('sulfuric_acid', 750)])
+                                 fluid('sulfuric_acid', 250)], [fluid('sulfuric_acid', 750), sludge])
     mixing('mixed_acid', [fluid('nitric_acid', 250), fluid('sulfuric_acid', 250)], [fluid('mixed_acid', 500)])
 
 

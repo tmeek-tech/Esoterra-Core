@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:electrolysis",
+  "charge": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:purified_zinc_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "create:zinc_ingot"
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:oxygen",
+      "amount": 25
+    }
+  ]
+}

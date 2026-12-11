@@ -23,6 +23,12 @@ import net.minecraftforge.fluids.FluidStack;
  * Bromine (0.123.0; card 32's pick) sets aluminium alight, as the two really do: an aluminium pipe, pump or tank holding
  * a fluid tagged {@code esoterra_core:burns_aluminium} goes as it would holding something too hot for it, glowing,
  * smoking and running molten ({@link #attacks}). Every other metal holds it.
+ * <p>
+ * Liquid gallium (0.124.0; card 38's pick) crumbles aluminium, as it really does, getting in between its grains: an
+ * aluminium pipe, pump or tank holding a fluid tagged {@code esoterra_core:crumbles_aluminium} sheds grey crumbs for
+ * about five seconds and falls to pieces, with no glow and no metal to run ({@link #crumbles},
+ * {@link Overheating#check(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos, BlockState, int, int,
+ * boolean, boolean, boolean, int, Runnable)}).
  */
 public class FluidHeat {
 	/** Kelvin below which a fluid is cryogenic, whatever its tags. */
@@ -89,6 +95,19 @@ public class FluidHeat {
 	public static boolean attacks(BlockState holder, Fluid fluid) {
 		return fluid.is(ModTags.Fluids.BURNS_ALUMINIUM)
 			&& FluidPartMaterial.failureOf(holder) == FluidPartMaterial.Failure.MELTS;
+	}
+
+	/**
+	 * Whether a fluid crumbles the part holding it: liquid gallium, or anything tagged
+	 * {@code esoterra_core:crumbles_aluminium}, in a part made of aluminium ({@link FluidPartMaterial.Failure#MELTS}).
+	 */
+	public static boolean crumbles(BlockState holder, Fluid fluid) {
+		return fluid.is(ModTags.Fluids.CRUMBLES_ALUMINIUM)
+			&& FluidPartMaterial.failureOf(holder) == FluidPartMaterial.Failure.MELTS;
+	}
+
+	public static boolean crumbles(BlockState holder, FluidStack fluid) {
+		return !fluid.isEmpty() && crumbles(holder, fluid.getFluid());
 	}
 
 	/** Whether a fluid is so cold it cracks steel, iron and PVC: its {@code esoterra_core:cryogenic} tag, or its temperature. */

@@ -165,6 +165,34 @@
         "esoterra_core:metal": 0.625
       },
       "model": "esoterra_core:item/sand_ingot_mold_filled_barium"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.65625
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_gallium"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.6875
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_cadmium"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.71875
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_indium"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.75
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_thallium"
     }
   ]
 }

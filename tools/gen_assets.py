@@ -1006,6 +1006,7 @@ def gen_textures():
     import art_elements  # noqa: F401  (the gas ampoules and the Periodic Table chapter's squares, 0.120.0)
     import art_old_metals  # noqa: F401  (the Cupel, the old metals' blocks and the bismuth crystal, 0.121.0)
     import art_earths  # noqa: F401  (the light metals' blocks and the sacrificial anodes, 0.122.0)
+    import art_refinery  # noqa: F401  (the refinery metals' blocks, the vanadium button, the ribbon and the crucible, 0.124.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -2906,11 +2907,12 @@ def gen_recipes():
                         {'fluid': 'minecraft:water', 'amount': 250}],
         'results': [{'fluid': 'esoterra_core:ferric_chloride', 'amount': 250}]})
     # the Bayer process: bauxite dissolved in hot caustic soda, leaving red mud; the liquor settles out aluminium
-    # hydroxide as it cools, which is fired into alumina
+    # hydroxide as it cools, which is fired into alumina. Since 0.124.0 the spent liquor the hydroxide leaves dissolves
+    # bauxite as caustic soda does (gen_refinery's esoterra_core:bayer_caustic), as the real process runs it round
     recipe('mixing/bauxite_liquor', {
         'type': 'create:mixing', 'heatRequirement': 'heated',
         'ingredients': [item('esoterra_core:bauxite'), item('esoterra_core:bauxite'),
-                        {'fluid': 'esoterra_core:caustic_soda', 'amount': 250}],
+                        {'fluidTag': 'esoterra_core:bayer_caustic', 'amount': 250}],
         'results': [{'fluid': 'esoterra_core:bauxite_liquor', 'amount': 250}, item('esoterra_core:red_mud')]})
     # Create's red sand washing, with bauxite beside its gold nuggets and dead bushes
     write_json(data('create', 'recipes', 'splashing', 'red_sand.json'), {
@@ -3790,7 +3792,10 @@ MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zin
           # by iron; bismuth, native in the tin lodes
           ('silver', 'searing'), ('antimony', 'hot'), ('bismuth', 'warm'),
           # the light metals (0.122.0, gen_earths): split out of their molten chlorides by the Electrolyser
-          ('magnesium', 'hot'), ('calcium', 'hot'), ('strontium', 'hot'), ('barium', 'hot')]
+          ('magnesium', 'hot'), ('calcium', 'hot'), ('strontium', 'hot'), ('barium', 'hot'),
+          # the refinery leftovers (0.124.0, gen_refinery): gallium melts in the hand, and cadmium, indium and thallium
+          # well under lead
+          ('gallium', 'warm'), ('cadmium', 'warm'), ('indium', 'warm'), ('thallium', 'warm')]
 # Create's blocks that hold or carry fluid: copper, so rated Hot
 CREATE_FLUID_BLOCKS = ['create:fluid_pipe', 'create:encased_fluid_pipe', 'create:glass_fluid_pipe',
                        'create:mechanical_pump', 'create:smart_fluid_pipe', 'create:fluid_valve', 'create:fluid_tank',
@@ -4615,6 +4620,11 @@ CHEMICALS = (
     # the salts and the air (0.123.0, gen_halogens): bittern with its bromine freed, bromine, and bittern without it;
     # kelp ash soaked in water; the air column's heavy cut and the two gases it splits into
     'bromine_liquor', 'bromine', 'spent_bittern', 'kelp_liquor', 'crude_krypton', 'krypton', 'xenon',
+    # the refinery leftovers (0.124.0, gen_refinery): the Bayer liquor once its hydroxide has settled; the converter
+    # slag's vanadate; the wet zinc liquors and what the leach residue gives; selenium dioxide off roasting acid sludge;
+    # and calaverite's telluride
+    'spent_liquor', 'vanadate_liquor', 'zinc_liquor', 'purified_zinc_liquor', 'residue_liquor', 'germanium_chloride',
+    'indium_liquor', 'selenium_dioxide', 'telluride_liquor',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -4622,7 +4632,8 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'compressed_air', 'nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'oxygen', 'argon', 'ammonia',
          'nitrogen_dioxide', 'sulfur_dioxide', 'sulfur_trioxide', 'hydrogen_sulfide', 'neon', 'hot_compressed_oxygen',
          'compressed_oxygen', 'blast_furnace_gas', 'hot_blast', 'hot_compressed_hydrogen', 'compressed_hydrogen',
-         'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes', 'potassium_vapour', 'krypton', 'xenon'}
+         'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes', 'potassium_vapour', 'krypton', 'xenon',
+         'selenium_dioxide'}
 # the chemicals that are metals, drawn as the molten metals are (gen_molten's LOOKS), by their look
 METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury', 'molten_potassium': 'potassium'}
 
@@ -5091,6 +5102,11 @@ METAL_FORMS = {
     'calcium': {'nugget': True, 'sheet': False, 'raw': False},
     'strontium': {'nugget': True, 'sheet': False, 'raw': False},
     'barium': {'nugget': True, 'sheet': False, 'raw': False},
+    # the refinery leftovers (0.124.0, gen_refinery): plated, cemented or electrolysed out of liquors, never mined
+    'gallium': {'nugget': True, 'sheet': False, 'raw': False},
+    'cadmium': {'nugget': True, 'sheet': False, 'raw': False},
+    'indium': {'nugget': True, 'sheet': False, 'raw': False},
+    'thallium': {'nugget': True, 'sheet': False, 'raw': False},
 }
 # patterns pressed into sand for a mold: anything ingot-shaped, brick included, or block-shaped
 INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:copper_ingot', 'create:zinc_ingot',
@@ -5098,13 +5114,16 @@ INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:cop
                   'esoterra_core:aluminium_ingot', 'esoterra_core:tin_ingot', 'esoterra_core:lead_ingot', 'esoterra_core:bronze_ingot',
                   'esoterra_core:solder_bar', 'esoterra_core:pig_iron', 'esoterra_core:silver_ingot',
                   'esoterra_core:antimony_ingot', 'esoterra_core:bismuth_ingot', 'esoterra_core:magnesium_ingot',
-                  'esoterra_core:calcium_ingot', 'esoterra_core:strontium_ingot', 'esoterra_core:barium_ingot']
+                  'esoterra_core:calcium_ingot', 'esoterra_core:strontium_ingot', 'esoterra_core:barium_ingot',
+                  'esoterra_core:gallium_ingot', 'esoterra_core:cadmium_ingot', 'esoterra_core:indium_ingot',
+                  'esoterra_core:thallium_ingot']
 BLOCK_PATTERNS = ['minecraft:iron_block', 'minecraft:gold_block', 'minecraft:copper_block', 'create:zinc_block',
                   'create:brass_block', 'esoterra_core:steel_block', 'minecraft:netherite_block', 'minecraft:bricks',
                   'esoterra_core:aluminium_block', 'esoterra_core:tin_block', 'esoterra_core:lead_block', 'esoterra_core:bronze_block',
                   'esoterra_core:silver_block', 'esoterra_core:antimony_block', 'esoterra_core:bismuth_block',
                   'esoterra_core:magnesium_block', 'esoterra_core:calcium_block', 'esoterra_core:strontium_block',
-                  'esoterra_core:barium_block']
+                  'esoterra_core:barium_block', 'esoterra_core:gallium_block', 'esoterra_core:cadmium_block',
+                  'esoterra_core:indium_block', 'esoterra_core:thallium_block']
 
 
 # Immersive Weathering's stages of iron, each with an item tag of what it smelted back into an ingot until 0.92.0
@@ -5918,11 +5937,12 @@ def gen_electrolysis():
                 'S': {'tag': 'forge:plates/steel'}},
         'result': item('esoterra_core:electrolyser')})
     # bauxite liquor left to cool, in a basin nothing is working or in a vat, settles out aluminium hydroxide and
-    # gives back some of the caustic soda that dissolved it
+    # leaves spent liquor (since 0.124.0; caustic soda before), which goes round to dissolve more bauxite or through an
+    # Electrolyser for its gallium (gen_refinery)
     recipe('settling/aluminium_hydroxide', {
         'type': 'esoterra_core:settling', 'processingTime': 200,
         'ingredients': [{'fluid': 'esoterra_core:bauxite_liquor', 'amount': 250}],
-        'results': [item('esoterra_core:aluminium_hydroxide'), {'fluid': 'esoterra_core:caustic_soda', 'amount': 100}]})
+        'results': [item('esoterra_core:aluminium_hydroxide'), {'fluid': 'esoterra_core:spent_liquor', 'amount': 100}]})
     # salt water split by a current: chlorine at the anode, hydrogen at the cathode, caustic soda left in the water
     recipe('electrolysis/salt_water', {
         'type': 'esoterra_core:electrolysis', 'charge': 100,
@@ -8996,6 +9016,87 @@ def gen_formulas():
     f.sign('+', 1.4, 0)
     f.atom('Xe', 2.8, 0)
 
+    # the refinery leftovers (0.124.0, gen_refinery): the Bayer liquor once its hydroxide has settled is caustic soda
+    # again, but for the aluminate and gallate still in it; the converter slag's vanadate leached into water, as
+    # metavanadate ions; the zinc liquors zinc sulfate in water, before and after cadmium is cemented out of them; the
+    # residue's liquor the two chlorides worth boiling and cementing out of its iron; indium chloride left in water;
+    # selenium dioxide a bent molecule, as sulfur dioxide is; calaverite's tellurium as sodium telluride in water
+    f = formula('spent_liquor', 'NaOH in H2O', fluids=mr('spent_liquor'))
+    f.atom('Na', 0, 0, charge='+')
+    f.atom('OH', 1.6, 0, charge='-')
+    f.sign('+', 2.9, 0)
+    water_molecule(f, 4.4, -0.3)
+    f = formula('sodium_vanadate', 'NaVO3 in H2O', fluids=mr('vanadate_liquor'))
+    f.atom('Na', 0, 0, charge='+')
+    v = f.atom('V', 2.2, 0.2)
+    f.branch(v, 'O', 90, order=2)
+    f.branch(v, 'O', 210, order=2)
+    f.branch(v, 'O', 330, charge='-')
+    f.sign('+', 3.8, 0)
+    water_molecule(f, 5.3, -0.3)
+    f = formula('zinc_sulfate', 'ZnSO4 in H2O', fluids=mr('zinc_liquor', 'purified_zinc_liquor'))
+    f.atom('Zn', 0, 0, charge='2+')
+    s = f.atom('S', 3.3, 0)
+    f.branch(s, 'O', 90, order=2)
+    f.branch(s, 'O', 270, order=2)
+    f.branch(s, 'O', 0, charge='-')
+    f.branch(s, 'O', 180, charge='-')
+    f.sign('+', 5.6, 0)
+    water_molecule(f, 7.1, -0.3)
+    f = formula('residue_liquor', 'GeCl4 + InCl3', fluids=mr('residue_liquor'))
+    ge = f.atom('Ge', 0, 0)
+    for angle in (0, 90, 180, 270):
+        f.branch(ge, 'Cl', angle, 1.3)
+    f.sign('+', 2.5, 0)
+    ind = f.atom('In', 5.2, 0, charge='3+')
+    for angle in (90, 210, 330):
+        f.atom('Cl', *f.off(ind, angle, 1.7), charge='-')
+    f = formula('germanium_chloride', 'GeCl4', fluids=mr('germanium_chloride'))
+    ge = f.atom('Ge', 0, 0)
+    for angle in (0, 90, 180, 270):
+        f.branch(ge, 'Cl', angle, 1.3)
+    f = formula('indium_chloride', 'InCl3 in H2O', fluids=mr('indium_liquor'))
+    ind = f.atom('In', 0, 0, charge='3+')
+    for angle in (90, 210, 330):
+        f.atom('Cl', *f.off(ind, angle, 1.7), charge='-')
+    f.sign('+', 2.6, 0)
+    water_molecule(f, 4.1, -0.3)
+    f = formula('selenium_dioxide', 'SeO2', fluids=mr('selenium_dioxide'))
+    se = f.atom('Se', 0, 0)
+    for angle in (210, 330):
+        f.branch(se, 'O', angle, order=2)
+    f = formula('sodium_telluride', 'Na2Te in H2O', fluids=mr('telluride_liquor'))
+    f.atom('Na', 0, 0, charge='+', count='2')
+    f.atom('Te', 2.4, 0, charge='2-')
+    f.sign('+', 3.8, 0)
+    water_molecule(f, 5.3, -0.3)
+    # and their solids: sal ammoniac, the vanadate it brings down, the oxide that leaves fired, germanium's oxide, and
+    # calaverite, gold with two telluriums
+    f = formula('ammonium_chloride', 'NH4Cl', mr('ammonium_chloride'))
+    n = f.atom('N', 0, 0, charge='+')
+    for angle in (0, 90, 180, 270):
+        f.branch(n, 'H', angle)
+    f.atom('Cl', 2.4, 0, charge='-')
+    f = formula('ammonium_vanadate', 'NH4VO3', mr('ammonium_vanadate'))
+    n = f.atom('N', 0, 0, charge='+')
+    for angle in (0, 90, 180, 270):
+        f.branch(n, 'H', angle)
+    v = f.atom('V', 3.0, 0.2)
+    f.branch(v, 'O', 90, order=2)
+    f.branch(v, 'O', 330, order=2)
+    f.branch(v, 'O', 210, charge='-')
+    f = formula('vanadium_pentoxide', 'V2O5', mr('vanadium_oxide'))
+    f.atom('V', 0, 0, charge='5+', count='2')
+    f.atom('O', 2.6, 0, charge='2-', count='5')
+    f = formula('germanium_dioxide', 'GeO2', mr('germanium_oxide'))
+    ge = f.atom('Ge', 0, 0, charge='4+')
+    for x in (-1.7, 1.8):
+        f.bond(ge, f.atom('O', x, 0, charge='2-'), 0)
+    f = formula('calaverite', 'AuTe2', mr('calaverite'))
+    au = f.atom('Au', 0, 0)
+    f.branch(au, 'Te', 30, 1.4)
+    f.branch(au, 'Te', 330, 1.4)
+
     # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
     # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
 
@@ -10216,6 +10317,11 @@ if __name__ == '__main__':
     # and before gen_elements, whose tags take its items
     import gen_halogens
     gen_halogens.run(sys.modules[__name__])
+    # refinery leftovers (0.124.0), the element goal's fourth stage: the converter's vanadium slag and thermite, the
+    # Bayer liquor's gallium, the zinc leach's cadmium, germanium and indium, the acid plant's selenium and thallium,
+    # and gold quartz's tellurium; after gen_halogens, and before gen_elements, whose tags take its items
+    import gen_refinery
+    gen_refinery.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

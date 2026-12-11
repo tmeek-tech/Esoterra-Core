@@ -43,7 +43,7 @@ public abstract class SmartFluidTankBehaviourMixin {
 			esoterra_core$overheat = 0;
 			return;
 		}
-		FluidStack tooHot = FluidStack.EMPTY, tooCold = FluidStack.EMPTY;
+		FluidStack tooHot = FluidStack.EMPTY, tooCold = FluidStack.EMPTY, crumbles = FluidStack.EMPTY;
 		for (int tank = 0; tank < handler.getTanks(); tank++) {
 			FluidStack fluid = handler.getFluidInTank(tank);
 			if (fluid.isEmpty())
@@ -54,10 +54,13 @@ public abstract class SmartFluidTankBehaviourMixin {
 			}
 			if (cracks && FluidHeat.cryogenic(fluid) && tooCold.isEmpty())
 				tooCold = fluid.copy();
+			// (0.124.0) gallium in aluminium
+			if (FluidHeat.crumbles(state, fluid) && crumbles.isEmpty())
+				crumbles = fluid.copy();
 		}
 		ServerLevel server = (ServerLevel) level;
-		FluidStack held = tooHot.isEmpty() ? tooCold : tooHot;
+		FluidStack held = !tooHot.isEmpty() ? tooHot : !tooCold.isEmpty() ? tooCold : crumbles;
 		esoterra_core$overheat = Overheating.check(server, pos, state, 1, 1, !tooHot.isEmpty(), !tooCold.isEmpty(),
-			esoterra_core$overheat, () -> Overheating.giveWay(server, pos, state, held));
+			!crumbles.isEmpty(), esoterra_core$overheat, () -> Overheating.giveWay(server, pos, state, held));
 	}
 }

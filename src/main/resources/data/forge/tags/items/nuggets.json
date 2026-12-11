@@ -8,6 +8,10 @@
     "esoterra_core:magnesium_nugget",
     "esoterra_core:calcium_nugget",
     "esoterra_core:strontium_nugget",
-    "esoterra_core:barium_nugget"
+    "esoterra_core:barium_nugget",
+    "esoterra_core:gallium_nugget",
+    "esoterra_core:cadmium_nugget",
+    "esoterra_core:indium_nugget",
+    "esoterra_core:thallium_nugget"
   ]
 }
