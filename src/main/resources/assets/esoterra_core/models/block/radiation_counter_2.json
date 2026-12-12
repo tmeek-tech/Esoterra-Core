@@ -1,0 +1,285 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "esoterra_core:block/radiation_counter_side",
+    "top": "esoterra_core:block/radiation_counter_top",
+    "dial": "esoterra_core:block/radiation_counter_dial_2",
+    "handle": "esoterra_core:block/radiation_counter_handle",
+    "particle": "esoterra_core:block/radiation_counter_side"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        5
+      ],
+      "to": [
+        14,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dial",
+          "uv": [
+            2,
+            8,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            2,
+            8,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            5,
+            8,
+            11,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            5,
+            8,
+            11,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            2,
+            5,
+            14,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            2,
+            0,
+            14,
+            6
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        8,
+        7.5
+      ],
+      "to": [
+        5,
+        9.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#handle",
+          "uv": [
+            11,
+            6.5,
+            12,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#handle",
+          "uv": [
+            4,
+            6.5,
+            5,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#handle",
+          "uv": [
+            7.5,
+            6.5,
+            8.5,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#handle",
+          "uv": [
+            7.5,
+            6.5,
+            8.5,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#handle",
+          "uv": [
+            4,
+            7.5,
+            5,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#handle",
+          "uv": [
+            4,
+            7.5,
+            5,
+            8.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        8,
+        7.5
+      ],
+      "to": [
+        12,
+        9.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#handle",
+          "uv": [
+            4,
+            6.5,
+            5,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#handle",
+          "uv": [
+            11,
+            6.5,
+            12,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#handle",
+          "uv": [
+            7.5,
+            6.5,
+            8.5,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#handle",
+          "uv": [
+            7.5,
+            6.5,
+            8.5,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#handle",
+          "uv": [
+            11,
+            7.5,
+            12,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#handle",
+          "uv": [
+            11,
+            7.5,
+            12,
+            8.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        9.5,
+        7.5
+      ],
+      "to": [
+        12,
+        10.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#handle",
+          "uv": [
+            4,
+            5.5,
+            12,
+            6.5
+          ]
+        },
+        "south": {
+          "texture": "#handle",
+          "uv": [
+            4,
+            5.5,
+            12,
+            6.5
+          ]
+        },
+        "west": {
+          "texture": "#handle",
+          "uv": [
+            7.5,
+            5.5,
+            8.5,
+            6.5
+          ]
+        },
+        "east": {
+          "texture": "#handle",
+          "uv": [
+            7.5,
+            5.5,
+            8.5,
+            6.5
+          ]
+        },
+        "up": {
+          "texture": "#handle",
+          "uv": [
+            4,
+            7.5,
+            12,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#handle",
+          "uv": [
+            4,
+            7.5,
+            12,
+            8.5
+          ]
+        }
+      }
+    }
+  ]
+}

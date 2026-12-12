@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "esoterra_core:item/radiation_counter_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.0333
+      },
+      "model": "esoterra_core:item/radiation_counter_1"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.1
+      },
+      "model": "esoterra_core:item/radiation_counter_2"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.1667
+      },
+      "model": "esoterra_core:item/radiation_counter_3"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.2333
+      },
+      "model": "esoterra_core:item/radiation_counter_4"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.3
+      },
+      "model": "esoterra_core:item/radiation_counter_5"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.3667
+      },
+      "model": "esoterra_core:item/radiation_counter_6"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.4333
+      },
+      "model": "esoterra_core:item/radiation_counter_7"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.5
+      },
+      "model": "esoterra_core:item/radiation_counter_8"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.5667
+      },
+      "model": "esoterra_core:item/radiation_counter_9"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.6333
+      },
+      "model": "esoterra_core:item/radiation_counter_10"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.7
+      },
+      "model": "esoterra_core:item/radiation_counter_11"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.7667
+      },
+      "model": "esoterra_core:item/radiation_counter_12"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.8333
+      },
+      "model": "esoterra_core:item/radiation_counter_13"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.9
+      },
+      "model": "esoterra_core:item/radiation_counter_14"
+    },
+    {
+      "predicate": {
+        "esoterra_core:reading": 0.9667
+      },
+      "model": "esoterra_core:item/radiation_counter_15"
+    }
+  ]
+}

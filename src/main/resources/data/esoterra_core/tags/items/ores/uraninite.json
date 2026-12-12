@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:uraninite_ore",
+    "esoterra_core:deepslate_uraninite_ore",
+    "esoterra_core:tuff_uraninite_ore",
+    "esoterra_core:granite_uraninite_ore",
+    "esoterra_core:asurine_uraninite_ore"
+  ]
+}

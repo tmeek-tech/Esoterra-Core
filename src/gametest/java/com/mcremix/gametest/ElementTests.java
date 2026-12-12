@@ -211,6 +211,12 @@ public class ElementTests {
 				symbol));
 		items.put(item(McRemix.ID, "tantalum_bar"), "Ta");
 		items.put(ModFluids.molten(MoltenMetal.NEODYMIUM).bucket().get(), "Nd");
+		// uranium and what decays out of it (0.131.0): uranium from derby to block and its bucket, the radium bead, the
+		// buttons of actinium and protactinium, and the ampoules of radon and of the helium uraninite gives off
+		Map.of("uranium_derby", "U", "uranium_ingot", "U", "uranium_nugget", "U", "uranium_block", "U", "radium_bead",
+			"Ra", "actinium_button", "Ac", "protactinium_button", "Pa", "radon_ampoule", "Rn", "helium_ampoule", "He")
+			.forEach((id, symbol) -> items.put(item(McRemix.ID, id), symbol));
+		items.put(ModFluids.molten(MoltenMetal.URANIUM).bucket().get(), "U");
 		items.forEach((item, symbol) -> {
 			Element e = index.of(new ItemStack(item));
 			h.assertTrue(e != null && e.symbol().equals(symbol),
@@ -226,7 +232,7 @@ public class ElementTests {
 			Map.entry(Chemical.POTASSIUM_VAPOUR, "K"), Map.entry(Chemical.BROMINE, "Br"), Map.entry(Chemical.KRYPTON, "Kr"),
 			Map.entry(Chemical.XENON, "Xe"), Map.entry(Chemical.MOLTEN_RUBIDIUM, "Rb"),
 			Map.entry(Chemical.RUBIDIUM_VAPOUR, "Rb"), Map.entry(Chemical.MOLTEN_CAESIUM, "Cs"),
-			Map.entry(Chemical.CAESIUM_VAPOUR, "Cs"));
+			Map.entry(Chemical.CAESIUM_VAPOUR, "Cs"), Map.entry(Chemical.RADON, "Rn"), Map.entry(Chemical.HELIUM, "He"));
 		chemicals.forEach((chemical, symbol) -> {
 			ModFluids.Liquid liquid = ModFluids.chemical(chemical);
 			for (var fluid : List.of(liquid.source().get(), liquid.flowing().get())) {
@@ -274,6 +280,13 @@ public class ElementTests {
 			item(McRemix.ID, "gadolinium_fluoride"), item(McRemix.ID, "yttrium_charge"),
 			item(McRemix.ID, "niobium_thermite"), item(McRemix.ID, "potassium_tantalum_fluoride"),
 			item(McRemix.ID, "zirconium_briquette"),
+			// uranium's minerals and salts, the sealed can before it is fired, the radium-barium crystals and the
+			// fluorides and charges of actinium and protactinium (0.131.0)
+			item(McRemix.ID, "uraninite"), item(McRemix.ID, "carnotite"), item(McRemix.ID, "uranium_leach_residue"),
+			item(McRemix.ID, "yellowcake"), item(McRemix.ID, "uranium_dioxide"), item(McRemix.ID, "green_salt"),
+			item(McRemix.ID, "reduction_can"), item(McRemix.ID, "radium_barium_chloride"),
+			item(McRemix.ID, "radium_chloride"), item(McRemix.ID, "actinium_fluoride"),
+			item(McRemix.ID, "protactinium_charge"), item(McRemix.ID, "sodium_iodide"),
 			ModFluids.molten(MoltenMetal.STEEL).bucket().get(), ModFluids.molten(MoltenMetal.BRASS).bucket().get()))
 			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is no element on its own");
 		for (Chemical chemical : List.of(Chemical.AIR, Chemical.LIQUID_AIR, Chemical.HYDROGEN_CHLORIDE, Chemical.AMMONIA,
@@ -289,7 +302,10 @@ public class ElementTests {
 			Chemical.EXTRACTANT, Chemical.ZIRCONIUM_TETRACHLORIDE,
 			// and the refinery's liquors and gases (0.124.0)
 			Chemical.SPENT_LIQUOR, Chemical.ZINC_LIQUOR, Chemical.RESIDUE_LIQUOR, Chemical.GERMANIUM_CHLORIDE,
-			Chemical.INDIUM_LIQUOR, Chemical.SELENIUM_DIOXIDE, Chemical.TELLURIDE_LIQUOR))
+			Chemical.INDIUM_LIQUOR, Chemical.SELENIUM_DIOXIDE, Chemical.TELLURIDE_LIQUOR,
+			// uranium's liquors, radium still in water or in mercury, and radon still in its emanation (0.131.0)
+			Chemical.URANIUM_LIQUOR, Chemical.TAILINGS_LIQUOR, Chemical.ACTINIUM_LIQUOR, Chemical.PROTACTINIUM_LIQUOR,
+			Chemical.RADIUM_SOLUTION, Chemical.RADIUM_AMALGAM, Chemical.RADIUM_EMANATION))
 			h.assertTrue(index.of(ModFluids.chemical(chemical).source().get()) == null, chemical.id + " is no element");
 		// everything the index finds is in esoterra_core:elements, as the generator wrote it, buckets included
 		var tag = ForgeRegistries.ITEMS.tags().getTag(TagKey.create(Registries.ITEM, McRemix.asResource("elements")));
@@ -308,9 +324,12 @@ public class ElementTests {
 	@GameTest(template = GT.PLATFORM)
 	public static void everyGasIsSealedInAnAmpoule(GameTestHelper h) {
 		Elements.Index index = Elements.index();
-		Map<String, String> elementOf = Map.of("hydrogen", "hydrogen", "helium_3", "helium", "nitrogen", "nitrogen",
-			"oxygen", "oxygen", "neon", "neon", "chlorine", "chlorine", "argon", "argon", "krypton", "krypton", "xenon",
-			"xenon");
+		Map<String, String> elementOf = new java.util.HashMap<>(Map.of("hydrogen", "hydrogen", "helium_3", "helium",
+			"nitrogen", "nitrogen", "oxygen", "oxygen", "neon", "neon", "chlorine", "chlorine", "argon", "argon",
+			"krypton", "krypton", "xenon", "xenon"));
+		// the helium uraninite gives off, and radon frozen out of radium's emanation (0.131.0)
+		elementOf.put("helium", "helium");
+		elementOf.put("radon", "radon");
 		h.assertTrue(ModElements.ampoules().keySet().equals(elementOf.keySet()),
 			"every gas in the game should have an ampoule: " + ModElements.ampoules().keySet());
 		List<VacuumSealingRecipe> seals = VacuumSealingRecipe.all(h.getLevel());

@@ -1,0 +1,26 @@
+{
+  "formula": "RaCl2",
+  "items": [
+    "esoterra_core:radium_chloride"
+  ],
+  "atoms": [
+    {
+      "l": "Ra",
+      "x": 0,
+      "y": 0,
+      "q": "2+"
+    },
+    {
+      "l": "Cl",
+      "x": 1.7,
+      "y": 0.0,
+      "q": "-"
+    },
+    {
+      "l": "Cl",
+      "x": -1.7,
+      "y": -0.0,
+      "q": "-"
+    }
+  ]
+}

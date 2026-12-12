@@ -34,15 +34,31 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class RadiationCounterBlock extends HorizontalDirectionalBlock implements EntityBlock {
 	public static final IntegerProperty READING = IntegerProperty.create("reading", 0, CounterDial.READINGS - 1);
 
-	/** The case, as it stands facing north: its face toward the player who set it down. */
+	/**
+	 * The case and its handle, as tools/gen_uranium.py models them facing north, its face toward the player who set it
+	 * down: twelve pixels across, eight high and six deep, the handle across its top.
+	 */
+	private static final double[][] NORTH = { { 2, 0, 5, 14, 8, 11 }, { 4, 8, 7.5, 12, 10.5, 8.5 } };
 	private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
 
 	static {
-		VoxelShape north = Shapes.or(box(3, 0, 5, 13, 7, 12), box(6, 7, 8, 10, 9, 9));
-		SHAPES.put(Direction.NORTH, north);
-		SHAPES.put(Direction.SOUTH, Shapes.or(box(3, 0, 4, 13, 7, 11), box(6, 7, 7, 10, 9, 8)));
-		SHAPES.put(Direction.WEST, Shapes.or(box(5, 0, 3, 12, 7, 13), box(8, 7, 6, 9, 9, 10)));
-		SHAPES.put(Direction.EAST, Shapes.or(box(4, 0, 3, 11, 7, 13), box(7, 7, 6, 8, 9, 10)));
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			VoxelShape shape = Shapes.empty();
+			for (double[] b : NORTH)
+				shape = Shapes.or(shape, turned(b, facing));
+			SHAPES.put(facing, shape);
+		}
+	}
+
+	/** A box of the north-facing case turned to face {@code facing}, about the block's upright middle. */
+	private static VoxelShape turned(double[] b, Direction facing) {
+		double x0 = b[0], z0 = b[2], x1 = b[3], z1 = b[5];
+		return switch (facing) {
+			case SOUTH -> box(16 - x1, b[1], 16 - z1, 16 - x0, b[4], 16 - z0);
+			case EAST -> box(16 - z1, b[1], x0, 16 - z0, b[4], x1);
+			case WEST -> box(z0, b[1], 16 - x1, z1, b[4], 16 - x0);
+			default -> box(x0, b[1], z0, x1, b[4], z1);
+		};
 	}
 
 	public RadiationCounterBlock(Properties properties) {

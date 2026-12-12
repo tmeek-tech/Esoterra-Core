@@ -125,7 +125,7 @@ def read_minerals():
 
 HOSTS = read_hosts()
 MINERALS = read_minerals()
-assert len(HOSTS) == 34 and len(MINERALS) == 24, (len(HOSTS), len(MINERALS))
+assert len(HOSTS) == 34 and len(MINERALS) == 26, (len(HOSTS), len(MINERALS))
 
 
 def block_id(mineral, host):
@@ -240,6 +240,12 @@ PAL = {
     'spodumene': [(112, 134, 114), (142, 164, 142), (170, 190, 166), (212, 226, 204)],
     'lepidolite': [(118, 84, 130), (148, 110, 160), (178, 140, 188), (214, 186, 222)],
     'pollucite': [(162, 150, 164), (190, 182, 192), (216, 210, 218), (246, 244, 248)],
+    # uranium's ores (0.131.0): uraninite, pitchblende, in grape-like lumps, black with a greasy shine (drawn a dark
+    # grey, never black), rimmed in places with the orange-yellow gummite it weathers to; carnotite a canary-yellow
+    # earthy crust filling the rock's pores
+    'uraninite': [(50, 49, 54), (66, 65, 72), (88, 88, 96), (132, 132, 140)],
+    'gummite': [(198, 140, 46), (228, 178, 66)],
+    'carnotite': [(180, 150, 40), (214, 186, 54), (236, 214, 88), (248, 236, 150)],
 }
 
 
@@ -1012,6 +1018,51 @@ def draw_pollucite(face, rng, host):
                 face.put(x, y, pal[0])
 
 
+def draw_uraninite(face, rng, host):
+    """Uraninite (0.131.0): pitchblende in lumps of a few grapes run together, as it grows in its veins, dark grey with
+    a soft greasy sheen along their upper left rather than a glint, and here and there along their lower edge the
+    orange-yellow gummite it weathers to."""
+    pal, rind = PAL['uraninite'], PAL['gummite']
+    for _ in range(rng.randint(1, 2)):
+        r = rng.choice((1.4, 1.7, 2.0))
+        grapes = [(0.5, 0.5, r)] + [(0.5 + rng.choice((-1.6, 1.6)), 0.5 + rng.choice((-1.2, 1.3)), r * 0.75)
+                                    for _ in range(rng.randint(1, 2))]
+        cells = place(face, rng, lambda x, y: set().union(*(disc(x + dx, y + dy, rr) for dx, dy, rr in grapes)),
+                      margin=2)
+        if not cells:
+            continue
+        face.grain(cells, pal, base=1, shadow=0.74)
+        # the sheen: a soft streak along the lump's upper left, lightest at its end
+        lit = sorted(cells, key=lambda c: (c[0] + c[1], c[1]))[:max(2, len(cells) // 7)]
+        for (x, y) in lit:
+            face.put(x, y, pal[2])
+        face.put(lit[0][0], lit[0][1], pal[3])
+        # gummite along part of its lower edge
+        rim = [(x, y + 1) for (x, y) in cells if (x, y + 1) not in cells and 0 <= y + 1 < 16]
+        rim.sort(key=lambda c: c[0])
+        if rim:
+            start = rng.randrange(len(rim))
+            for i, (x, y) in enumerate(rim[start:start + rng.randint(2, 3)]):
+                face.put(x, y, rind[i % 2])
+
+
+def draw_carnotite(face, rng, host):
+    """Carnotite (0.131.0): a canary-yellow earthy crust soaked into the sandstone's pores, in soft patches with no shine
+    at all, a little lighter where they face the light."""
+    pal = PAL['carnotite']
+    for _ in range(rng.randint(2, 3)):
+        r = rng.choice((1.1, 1.4, 1.7))
+        cells = place(face, rng, lambda x, y: disc(x + 0.5, y + 0.5, r) | disc(x + 1.6, y + 0.4, r * 0.7)
+                      | disc(x - 0.4, y + 1.4, r * 0.6))
+        if not cells:
+            continue
+        face.grain(cells, pal, base=1, shadow=0.84)
+        # earthy: a few pixels inside a tone lighter, never a glint
+        inner = sorted(c for c in cells if all((c[0] + dx, c[1] + dy) in cells for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1))))
+        for (x, y) in rng.sample(inner, min(len(inner), 2)):
+            face.put(x, y, pal[2])
+
+
 DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_magnetite,
         'malachite': draw_malachite, 'chalcopyrite': draw_chalcopyrite, 'native_copper': draw_native_copper,
         'sphalerite': draw_sphalerite, 'gold_quartz': draw_gold_quartz, 'ilmenite': draw_ilmenite,
@@ -1019,7 +1070,7 @@ DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_
         'cassiterite': draw_cassiterite, 'galena': draw_galena, 'armalcolite': draw_armalcolite,
         'nether_quartz': draw_nether_quartz, 'cinnabar': draw_cinnabar, 'chromite': draw_chromite,
         'pentlandite': draw_pentlandite, 'spodumene': draw_spodumene, 'lepidolite': draw_lepidolite,
-        'pollucite': draw_pollucite}
+        'pollucite': draw_pollucite, 'uraninite': draw_uraninite, 'carnotite': draw_carnotite}
 
 
 def ore_faces(mineral, host, k=0):
@@ -1385,7 +1436,8 @@ METAL = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite
          'ilmenite': 'titanium', 'pyrite': 'sulfur', 'sulfur': 'sulfur', 'coal': 'coal', 'lapis': 'lapis',
          'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead', 'armalcolite': 'titanium',
          'nether_quartz': 'quartz', 'cinnabar': 'cinnabar', 'chromite': 'chromium', 'pentlandite': 'nickel',
-         'spodumene': 'lithium', 'lepidolite': 'rubidium', 'pollucite': 'caesium'}
+         'spodumene': 'lithium', 'lepidolite': 'rubidium', 'pollucite': 'caesium', 'uraninite': 'uranium',
+         'carnotite': 'uranium'}
 # the minerals that are raw ore as vanilla's raw iron, copper and gold are: Create crushes them, the crucible melts them.
 # Not cassiterite: tin melts Warm, but its ore gives it up only Hot, so it has a melting of its own (recipes)
 RAW = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper', 'native_copper': 'copper',
@@ -1673,6 +1725,8 @@ BODY_BIOMES = {
     'pegmatite': ['#minecraft:is_mountain', '#minecraft:is_hill', '#minecraft:is_taiga', 'minecraft:birch_forest',
                   'minecraft:old_growth_birch_forest', {'id': '#forge:is_mountain', 'required': False},
                   {'id': '#forge:is_peak', 'required': False}, {'id': '#forge:is_slope', 'required': False}],
+    # (0.131.0) carnotite's beds, as on the Colorado Plateau's red canyon country: under badlands
+    'carnotite': ['#minecraft:is_badlands'],
 }
 
 # vanilla's iron, copper and gold ores in the overworld, and Create's zinc: the real minerals replace them (Taran's card)
@@ -1725,7 +1779,8 @@ MINERAL_NAMES = {'bog_iron': 'Bog Iron', 'hematite': 'Hematite', 'magnetite': 'M
                  'coal': 'Coal', 'lapis': 'Lapis Lazuli', 'diamond': 'Diamond', 'cassiterite': 'Cassiterite',
                  'galena': 'Galena', 'armalcolite': 'Armalcolite', 'nether_quartz': 'Nether Quartz',
                  'cinnabar': 'Cinnabar', 'chromite': 'Chromite', 'pentlandite': 'Pentlandite',
-                 'spodumene': 'Spodumene', 'lepidolite': 'Lepidolite', 'pollucite': 'Pollucite'}
+                 'spodumene': 'Spodumene', 'lepidolite': 'Lepidolite', 'pollucite': 'Pollucite',
+                 'uraninite': 'Uraninite', 'carnotite': 'Carnotite'}
 # what an ore block of a mineral is called after the rock's name: a block of a coal seam is a coal seam
 ORE_NOUN = {'coal': 'Coal Seam'}
 

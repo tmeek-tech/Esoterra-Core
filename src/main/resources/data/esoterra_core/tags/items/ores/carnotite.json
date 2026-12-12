@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:sandstone_carnotite_ore",
+    "esoterra_core:red_sandstone_carnotite_ore",
+    "esoterra_core:terracotta_carnotite_ore",
+    "esoterra_core:white_terracotta_carnotite_ore",
+    "esoterra_core:orange_terracotta_carnotite_ore",
+    "esoterra_core:yellow_terracotta_carnotite_ore",
+    "esoterra_core:red_terracotta_carnotite_ore",
+    "esoterra_core:brown_terracotta_carnotite_ore",
+    "esoterra_core:light_gray_terracotta_carnotite_ore"
+  ]
+}

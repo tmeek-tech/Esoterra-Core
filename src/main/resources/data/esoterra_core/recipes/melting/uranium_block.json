@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:storage_blocks/uranium"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_uranium",
+    "amount": 810
+  }
+}

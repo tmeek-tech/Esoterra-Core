@@ -44,7 +44,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * <pre>
  * {
  *   "items":  { "esoterra_core:radium_bead": 1.0, "#forge:ingots/uranium": 0.0006 },
- *   "blocks": { "#esoterra_core:uraninite_ores": 0.002 },
+ *   "blocks": { "#esoterra_core:ores/uraninite": 0.002 },
  *   "fluids": { "esoterra_core:radium_solution": 3.2 }      // a bucket's worth
  * }
  * </pre>

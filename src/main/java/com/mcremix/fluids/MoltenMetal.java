@@ -175,10 +175,10 @@ public enum MoltenMetal {
 		() -> ModRareEarths.NEODYMIUM_INGOT.get(), () -> ModRareEarths.NEODYMIUM_NUGGET.get(),
 		() -> ModRareEarths.NEODYMIUM_BLOCK.get().asItem()),
 	/**
-	 * Uranium (0.131.0) melts at 1,132 °C, Searing: it glows as copper does, under a dark skin of the oxide it burns to
-	 * in air, and casts into ingots, nuggets and blocks of the densest metal most players will ever hold.
+	 * Uranium (0.131.0) melts at 1,132 °C, Searing: it glows as copper does, under a dark skin of the oxide it takes on
+	 * so readily in air, and casts into ingots, nuggets and blocks.
 	 */
-	URANIUM("uranium", HeatLevel.SEARING, 1440, 0xFFE8925C, 13, MapColor.COLOR_GRAY,
+	URANIUM("uranium", HeatLevel.SEARING, 1405, 0xFFED964E, 13, MapColor.COLOR_GRAY,
 		() -> ModUranium.URANIUM_INGOT.get(), () -> ModUranium.URANIUM_NUGGET.get(),
 		() -> ModUranium.URANIUM_BLOCK.get().asItem());
 

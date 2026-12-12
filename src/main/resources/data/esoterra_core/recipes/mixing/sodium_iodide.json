@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:iodine"
+    },
+    {
+      "tag": "forge:nuggets/iron"
+    },
+    {
+      "item": "esoterra_core:soda_ash"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:sodium_iodide"
+    },
+    {
+      "fluid": "esoterra_core:carbon_dioxide",
+      "amount": 25
+    }
+  ],
+  "heatRequirement": "heated"
+}

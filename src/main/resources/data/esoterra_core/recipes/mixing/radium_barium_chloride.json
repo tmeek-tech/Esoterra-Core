@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:uranium_leach_residue"
+    },
+    {
+      "item": "esoterra_core:barium_chloride"
+    },
+    {
+      "fluid": "esoterra_core:hydrochloric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:radium_barium_chloride"
+    },
+    {
+      "fluid": "esoterra_core:tailings_liquor",
+      "amount": 250
+    }
+  ],
+  "heatRequirement": "heated"
+}

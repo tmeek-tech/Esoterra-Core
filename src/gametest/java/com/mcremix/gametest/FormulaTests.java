@@ -122,12 +122,15 @@ public class FormulaTests {
 		// monazite's and xenotime's liquors hold a dozen rare earths each, columbite's two metals' fluoride acids, and
 		// red mud's iron, aluminium, titanium and a trace of scandium (0.129.0)
 		Chemical.MONAZITE_LIQUOR, Chemical.LIGHT_RARE_EARTH_LIQUOR, Chemical.HEAVY_RARE_EARTH_LIQUOR,
-		Chemical.COLUMBITE_LIQUOR, Chemical.RED_MUD_LIQUOR);
+		Chemical.COLUMBITE_LIQUOR, Chemical.RED_MUD_LIQUOR,
+		// the tailings liquor holds all the uranium ore's leftovers, the amalgam radium in mercury, and the emanation
+		// radon in the hydrogen and oxygen radium's rays split out of water (0.131.0)
+		Chemical.TAILINGS_LIQUOR, Chemical.RADIUM_AMALGAM, Chemical.RADIUM_EMANATION);
 
 	/**
 	 * The chemicals that are elements on their own, which show their Bohr models (0.118.0; mercury since 0.121.0,
 	 * potassium since 0.122.0, bromine, krypton and xenon since 0.123.0, fluorine since 0.127.0, rubidium and caesium
-	 * since 0.128.0).
+	 * since 0.128.0, radon and helium-4 since 0.131.0).
 	 */
 	static final Set<Chemical> ELEMENTS = EnumSet.of(Chemical.HYDROGEN, Chemical.HOT_COMPRESSED_HYDROGEN,
 		Chemical.COMPRESSED_HYDROGEN, Chemical.LIQUID_HYDROGEN, Chemical.HELIUM_3, Chemical.NITROGEN,
@@ -136,7 +139,7 @@ public class FormulaTests {
 		Chemical.MOLTEN_SODIUM, Chemical.MOLTEN_SULFUR, Chemical.CHLORINE, Chemical.ARGON, Chemical.MERCURY,
 		Chemical.MERCURY_VAPOUR, Chemical.MOLTEN_POTASSIUM, Chemical.POTASSIUM_VAPOUR, Chemical.BROMINE, Chemical.KRYPTON,
 		Chemical.XENON, Chemical.FLUORINE, Chemical.MOLTEN_RUBIDIUM, Chemical.RUBIDIUM_VAPOUR, Chemical.MOLTEN_CAESIUM,
-		Chemical.CAESIUM_VAPOUR);
+		Chemical.CAESIUM_VAPOUR, Chemical.RADON, Chemical.HELIUM);
 
 	@GameTest(template = GT.PLATFORM)
 	public static void compoundsShowTheirFormulas(GameTestHelper h) {
@@ -202,6 +205,13 @@ public class FormulaTests {
 		minerals.put("monazite", "CePO4");
 		minerals.put("xenotime", "YPO4");
 		minerals.put("columbite", "FeNb2O6");
+		// and uranium's (0.131.0), and the salts its road goes through
+		minerals.put("uraninite", "UO2");
+		minerals.put("carnotite", "K2(UO2)2(VO4)2");
+		minerals.put("yellowcake", "Na2U2O7");
+		minerals.put("green_salt", "UF4");
+		minerals.put("radium_chloride", "RaCl2");
+		minerals.put("scintillation_crystal", "NaI");
 		minerals.forEach((id, written) -> {
 			StructuralFormula formula = index.of(new ItemStack(ForgeRegistries.ITEMS.getValue(McRemix.asResource(id))));
 			h.assertTrue(formula != null && formula.formula().equals(written),

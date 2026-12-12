@@ -8,7 +8,7 @@ import net.minecraft.util.Mth;
  * A Radiation Counter's dial (0.131.0, card 94's pick): how fast it clicks for a dose a second, and where its needle
  * stands for that. The dial runs over four tens on a log scale, from the background's third of a click a second at
  * its left stop to 3,000 at its right: by a bare vein of uraninite it clicks a few dozen times a second, a little short
- * of the middle, and past about 800, near the right stop (13 of 15), radiation fills whoever stays. Placed, it gives a
+ * of the middle, and past about 770, near the right stop (13 of 15), radiation fills whoever stays. Placed, it gives a
  * redstone signal of where its needle stands, 0 to 15.
  */
 public final class CounterDial {

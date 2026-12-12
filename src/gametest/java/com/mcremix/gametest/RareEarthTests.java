@@ -410,7 +410,8 @@ public class RareEarthTests {
 		for (SeparatingRecipe recipe : SeparatingRecipe.all(h.getLevel()))
 			h.assertTrue(recipe.amount() == 250 && recipe.cells() <= SeparationCellBlockEntity.MAX_LENGTH,
 				recipe.getId() + " should take 250 mB a pass and fit a bank of 32");
-		h.assertTrue(SeparatingRecipe.all(h.getLevel()).size() == 5, "five liquors should go through a bank");
+		// the five liquors of the rare earths, and since 0.131.0 uranium's tailings liquor
+		h.assertTrue(SeparatingRecipe.all(h.getLevel()).size() == 6, "six liquors should go through a bank");
 		h.succeed();
 	}
 

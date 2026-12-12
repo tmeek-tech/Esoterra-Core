@@ -204,6 +204,8 @@ public final class PonderAudit {
 					if (shootIndex >= toShoot.size()) {
 						toShoot = null;
 						mc.setScreen(null);
+						// the hotbar and overlays back, for a client kept open after the audit
+						mc.options.hideGui = false;
 					} else
 						shooter = new Shooter(this, toShoot.get(shootIndex), mc);
 				}

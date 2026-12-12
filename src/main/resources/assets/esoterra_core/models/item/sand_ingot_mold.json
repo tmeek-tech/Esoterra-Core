@@ -242,6 +242,13 @@
         "esoterra_core:metal": 0.484375
       },
       "model": "esoterra_core:item/sand_ingot_mold_filled_neodymium"
+    },
+    {
+      "predicate": {
+        "esoterra_core:filled": 1,
+        "esoterra_core:metal": 0.5
+      },
+      "model": "esoterra_core:item/sand_ingot_mold_filled_uranium"
     }
   ]
 }

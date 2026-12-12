@@ -1,0 +1,33 @@
+{
+  "type": "esoterra_core:crystal_pulling",
+  "heat": "hot",
+  "max_speed": 16,
+  "processingTime": 1200,
+  "ingredients": [
+    {
+      "item": "esoterra_core:sodium_iodide"
+    },
+    {
+      "item": "esoterra_core:sodium_iodide"
+    },
+    {
+      "item": "esoterra_core:thallium_nugget"
+    },
+    {
+      "item": "esoterra_core:quartz_crucible"
+    },
+    {
+      "fluid": "esoterra_core:argon",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:scintillation_crystal"
+    },
+    {
+      "item": "esoterra_core:quartz_crucible",
+      "chance": 0.8
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "facing=north,reading=0": {
+      "model": "esoterra_core:block/radiation_counter_0"
+    },
+    "facing=north,reading=1": {
+      "model": "esoterra_core:block/radiation_counter_1"
+    },
+    "facing=north,reading=2": {
+      "model": "esoterra_core:block/radiation_counter_2"
+    },
+    "facing=north,reading=3": {
+      "model": "esoterra_core:block/radiation_counter_3"
+    },
+    "facing=north,reading=4": {
+      "model": "esoterra_core:block/radiation_counter_4"
+    },
+    "facing=north,reading=5": {
+      "model": "esoterra_core:block/radiation_counter_5"
+    },
+    "facing=north,reading=6": {
+      "model": "esoterra_core:block/radiation_counter_6"
+    },
+    "facing=north,reading=7": {
+      "model": "esoterra_core:block/radiation_counter_7"
+    },
+    "facing=north,reading=8": {
+      "model": "esoterra_core:block/radiation_counter_8"
+    },
+    "facing=north,reading=9": {
+      "model": "esoterra_core:block/radiation_counter_9"
+    },
+    "facing=north,reading=10": {
+      "model": "esoterra_core:block/radiation_counter_10"
+    },
+    "facing=north,reading=11": {
+      "model": "esoterra_core:block/radiation_counter_11"
+    },
+    "facing=north,reading=12": {
+      "model": "esoterra_core:block/radiation_counter_12"
+    },
+    "facing=north,reading=13": {
+      "model": "esoterra_core:block/radiation_counter_13"
+    },
+    "facing=north,reading=14": {
+      "model": "esoterra_core:block/radiation_counter_14"
+    },
+    "facing=north,reading=15": {
+      "model": "esoterra_core:block/radiation_counter_15"
+    },
+    "facing=south,reading=0": {
+      "model": "esoterra_core:block/radiation_counter_0",
+      "y": 180
+    },
+    "facing=south,reading=1": {
+      "model": "esoterra_core:block/radiation_counter_1",
+      "y": 180
+    },
+    "facing=south,reading=2": {
+      "model": "esoterra_core:block/radiation_counter_2",
+      "y": 180
+    },
+    "facing=south,reading=3": {
+      "model": "esoterra_core:block/radiation_counter_3",
+      "y": 180
+    },
+    "facing=south,reading=4": {
+      "model": "esoterra_core:block/radiation_counter_4",
+      "y": 180
+    },
+    "facing=south,reading=5": {
+      "model": "esoterra_core:block/radiation_counter_5",
+      "y": 180
+    },
+    "facing=south,reading=6": {
+      "model": "esoterra_core:block/radiation_counter_6",
+      "y": 180
+    },
+    "facing=south,reading=7": {
+      "model": "esoterra_core:block/radiation_counter_7",
+      "y": 180
+    },
+    "facing=south,reading=8": {
+      "model": "esoterra_core:block/radiation_counter_8",
+      "y": 180
+    },
+    "facing=south,reading=9": {
+      "model": "esoterra_core:block/radiation_counter_9",
+      "y": 180
+    },
+    "facing=south,reading=10": {
+      "model": "esoterra_core:block/radiation_counter_10",
+      "y": 180
+    },
+    "facing=south,reading=11": {
+      "model": "esoterra_core:block/radiation_counter_11",
+      "y": 180
+    },
+    "facing=south,reading=12": {
+      "model": "esoterra_core:block/radiation_counter_12",
+      "y": 180
+    },
+    "facing=south,reading=13": {
+      "model": "esoterra_core:block/radiation_counter_13",
+      "y": 180
+    },
+    "facing=south,reading=14": {
+      "model": "esoterra_core:block/radiation_counter_14",
+      "y": 180
+    },
+    "facing=south,reading=15": {
+      "model": "esoterra_core:block/radiation_counter_15",
+      "y": 180
+    },
+    "facing=east,reading=0": {
+      "model": "esoterra_core:block/radiation_counter_0",
+      "y": 90
+    },
+    "facing=east,reading=1": {
+      "model": "esoterra_core:block/radiation_counter_1",
+      "y": 90
+    },
+    "facing=east,reading=2": {
+      "model": "esoterra_core:block/radiation_counter_2",
+      "y": 90
+    },
+    "facing=east,reading=3": {
+      "model": "esoterra_core:block/radiation_counter_3",
+      "y": 90
+    },
+    "facing=east,reading=4": {
+      "model": "esoterra_core:block/radiation_counter_4",
+      "y": 90
+    },
+    "facing=east,reading=5": {
+      "model": "esoterra_core:block/radiation_counter_5",
+      "y": 90
+    },
+    "facing=east,reading=6": {
+      "model": "esoterra_core:block/radiation_counter_6",
+      "y": 90
+    },
+    "facing=east,reading=7": {
+      "model": "esoterra_core:block/radiation_counter_7",
+      "y": 90
+    },
+    "facing=east,reading=8": {
+      "model": "esoterra_core:block/radiation_counter_8",
+      "y": 90
+    },
+    "facing=east,reading=9": {
+      "model": "esoterra_core:block/radiation_counter_9",
+      "y": 90
+    },
+    "facing=east,reading=10": {
+      "model": "esoterra_core:block/radiation_counter_10",
+      "y": 90
+    },
+    "facing=east,reading=11": {
+      "model": "esoterra_core:block/radiation_counter_11",
+      "y": 90
+    },
+    "facing=east,reading=12": {
+      "model": "esoterra_core:block/radiation_counter_12",
+      "y": 90
+    },
+    "facing=east,reading=13": {
+      "model": "esoterra_core:block/radiation_counter_13",
+      "y": 90
+    },
+    "facing=east,reading=14": {
+      "model": "esoterra_core:block/radiation_counter_14",
+      "y": 90
+    },
+    "facing=east,reading=15": {
+      "model": "esoterra_core:block/radiation_counter_15",
+      "y": 90
+    },
+    "facing=west,reading=0": {
+      "model": "esoterra_core:block/radiation_counter_0",
+      "y": 270
+    },
+    "facing=west,reading=1": {
+      "model": "esoterra_core:block/radiation_counter_1",
+      "y": 270
+    },
+    "facing=west,reading=2": {
+      "model": "esoterra_core:block/radiation_counter_2",
+      "y": 270
+    },
+    "facing=west,reading=3": {
+      "model": "esoterra_core:block/radiation_counter_3",
+      "y": 270
+    },
+    "facing=west,reading=4": {
+      "model": "esoterra_core:block/radiation_counter_4",
+      "y": 270
+    },
+    "facing=west,reading=5": {
+      "model": "esoterra_core:block/radiation_counter_5",
+      "y": 270
+    },
+    "facing=west,reading=6": {
+      "model": "esoterra_core:block/radiation_counter_6",
+      "y": 270
+    },
+    "facing=west,reading=7": {
+      "model": "esoterra_core:block/radiation_counter_7",
+      "y": 270
+    },
+    "facing=west,reading=8": {
+      "model": "esoterra_core:block/radiation_counter_8",
+      "y": 270
+    },
+    "facing=west,reading=9": {
+      "model": "esoterra_core:block/radiation_counter_9",
+      "y": 270
+    },
+    "facing=west,reading=10": {
+      "model": "esoterra_core:block/radiation_counter_10",
+      "y": 270
+    },
+    "facing=west,reading=11": {
+      "model": "esoterra_core:block/radiation_counter_11",
+      "y": 270
+    },
+    "facing=west,reading=12": {
+      "model": "esoterra_core:block/radiation_counter_12",
+      "y": 270
+    },
+    "facing=west,reading=13": {
+      "model": "esoterra_core:block/radiation_counter_13",
+      "y": 270
+    },
+    "facing=west,reading=14": {
+      "model": "esoterra_core:block/radiation_counter_14",
+      "y": 270
+    },
+    "facing=west,reading=15": {
+      "model": "esoterra_core:block/radiation_counter_15",
+      "y": 270
+    }
+  }
+}

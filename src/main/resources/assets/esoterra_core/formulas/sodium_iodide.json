@@ -1,0 +1,28 @@
+{
+  "formula": "NaI",
+  "items": [
+    "esoterra_core:sodium_iodide",
+    "esoterra_core:scintillation_crystal"
+  ],
+  "atoms": [
+    {
+      "l": "Na",
+      "x": 0,
+      "y": 0,
+      "q": "+"
+    },
+    {
+      "l": "I",
+      "x": 1.8,
+      "y": 0,
+      "q": "-"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      0
+    ]
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "esoterra_core:block/lead_pig_side",
+    "lid": "esoterra_core:block/lead_pig_lid",
+    "top": "esoterra_core:block/lead_pig_top",
+    "bottom": "esoterra_core:block/lead_pig_bottom",
+    "particle": "esoterra_core:block/lead_pig_side"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        9,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            4,
+            7,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            4,
+            7,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            4,
+            7,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            4,
+            7,
+            12,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#bottom",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        9,
+        3.5
+      ],
+      "to": [
+        12.5,
+        11,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lid",
+          "uv": [
+            3.5,
+            0,
+            12.5,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#lid",
+          "uv": [
+            3.5,
+            0,
+            12.5,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#lid",
+          "uv": [
+            3.5,
+            0,
+            12.5,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#lid",
+          "uv": [
+            3.5,
+            0,
+            12.5,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#bottom",
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        11,
+        7
+      ],
+      "to": [
+        9,
+        12.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lid",
+          "uv": [
+            7,
+            0,
+            9,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#lid",
+          "uv": [
+            7,
+            0,
+            9,
+            1.5
+          ]
+        },
+        "west": {
+          "texture": "#lid",
+          "uv": [
+            7,
+            0,
+            9,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#lid",
+          "uv": [
+            7,
+            0,
+            9,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#lid",
+          "uv": [
+            7,
+            2,
+            9,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -413,12 +413,27 @@ POWDERS = {
     'ybco_blend': ((0x9C, 0x9A, 0x96), (0.000, -0.008), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
                    {'dots': [((0xF0, 0xF0, 0xEC), 8), ((0x54, 0x50, 0x4E), 8)]}),
     'ybco': ((0x4C, 0x4E, 0x54), (-0.002, -0.008), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.14, {'glints': 4}),
+    # uranium and what decays out of it (0.131.0): carnotite the canary-yellow earthy crust of the Colorado Plateau's
+    # sandstone, in two soft heaps; the residue the acid leaves of uraninite, a grey-brown mud dried to a powder, flecked
+    # darker; yellowcake the orange-yellow of sodium diuranate; uranium dioxide the brown-black hydrogen leaves (a
+    # dark brown here, never black); green salt, uranium tetrafluoride, the green it is named for; protactinium's
+    # fluoride the dark brown needles PaF4 grows as (a heap here); actinium's a plain white
+    'carnotite': ((0xEC, 0xD2, 0x4A), (0.010, -0.002), [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 5, 10, 13, 4.2, 4.2, 1.0)],
+                  0.12, {'clumps': 3}),
+    'uranium_leach_residue': ((0x8E, 0x84, 0x78), (0.004, -0.006), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
+                              {'dots': [((0x6A, 0x62, 0x5A), 8)]}),
+    'yellowcake': ((0xEE, 0xBC, 0x36), (0.014, -0.002), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.10, {'clumps': 3}),
+    'uranium_dioxide': ((0x64, 0x58, 0x4E), (0.004, -0.006), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.14, {'clumps': 2}),
+    'green_salt': ((0x74, 0xAC, 0x5E), (-0.006, -0.004), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.10, {'clumps': 2}),
+    'protactinium_fluoride': ((0x8A, 0x64, 0x50), (0.006, -0.004), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.10,
+                              {'clumps': 2}),
+    'actinium_fluoride': ((0xF0, 0xF0, 0xEC), (-0.002, -0.010), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.08, {}),
 }
 
 
 # the calcium charges (0.129.0): each fluoride with calcium's grey granules stirred through it, for the Thermite Crucible
 for _element in ('gadolinium', 'terbium', 'dysprosium', 'holmium', 'erbium', 'lutetium', 'yttrium', 'scandium',
-                 'thorium'):
+                 'thorium', 'protactinium', 'actinium'):
     _colour, _lean, _heaps, _grain, _ = POWDERS[_element + '_fluoride']
     POWDERS[_element + '_charge'] = (tuple(c - 10 for c in _colour), _lean, [(8, 4, 9, 13, 6.6, 6.6, 1.3)], _grain + 0.04,
                                      {'dots': [((0x9C, 0x9A, 0x94), 10)]})
@@ -715,6 +730,22 @@ CRYSTALS = {
     'potassium_tantalum_fluoride': ((0xF0, 0xF0, 0xEE), (-0.002, -0.010),
                                     [('leaf_long', 2, 2), ('leaf', 9, 3), ('leaf_long', 4, 7), ('leaf', 1, 11),
                                      ('leaf', 8, 11)], 0),
+    # radium (0.131.0): the barium chloride crystallised out of the residue, white rhombs a little grey with what else
+    # came down with it, a little cleaner each round; radium chloride itself white, faintly blue-green where it catches
+    # the light, as it glows; sodium iodide, the counter's crystal's makings, white cubes
+    'radium_barium_chloride': ((0xE0, 0xDE, 0xD8), (-0.002, -0.010),
+                               [('rhomb_small', 3, 3), ('rhomb', 9, 2), ('rhomb_small', 11, 8), ('rhomb', 2, 8),
+                                ('rhomb', 7, 8)], (0xC8, 0xC4, 0xBA)),
+    'enriched_radium_barium_chloride': ((0xEA, 0xE8, 0xE4), (-0.002, -0.010),
+                                        [('rhomb', 2, 3), ('rhomb_small', 9, 3), ('rhomb', 8, 8), ('rhomb_small', 2, 9)],
+                                        0),
+    'concentrated_radium_barium_chloride': ((0xF0, 0xF0, 0xEC), (-0.002, -0.012),
+                                            [('rhomb_small', 4, 3), ('rhomb', 8, 4), ('rhomb', 3, 8)], 0),
+    'radium_chloride': ((0xF2, 0xF4, 0xF0), (-0.006, -0.008), [('rhomb', 5, 3), ('rhomb_small', 4, 9)],
+                        (0xD2, 0xF0, 0xE6)),
+    'sodium_iodide': ((0xF0, 0xF0, 0xEC), (-0.002, -0.010),
+                      [('chunk_small', 2, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8),
+                       ('chunk_big', 5, 7)], 0),
 }
 
 
@@ -864,6 +895,11 @@ BEADS = {
     'iron_catalyst': ((0x54, 0x56, 0x5E), (-0.004, -0.010),
                       [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),
                        ('granule', 5, 7), ('granule_small', 2, 11), ('granule_wide', 6, 11)], (0xEE, 0xEC, 0xE6)),
+    # (0.131.0) uraninite, pitchblende: heavy pitch-dark lumps with a greasy shine (a dark grey here, never black),
+    # flecked with the orange-yellow gummite it weathers to
+    'uraninite': ((0x5E, 0x5E, 0x66), (-0.002, -0.008),
+                  [('granule', 3, 2), ('granule_wide', 9, 3), ('granule_small', 1, 7), ('granule', 6, 7),
+                   ('granule_wide', 10, 9), ('granule', 3, 11)], (0xD8, 0x9E, 0x42)),
 }
 
 

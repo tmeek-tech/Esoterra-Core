@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:uranium_dioxide"
+    },
+    {
+      "fluid": "esoterra_core:hydrofluoric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:green_salt"
+    }
+  ],
+  "heatRequirement": "heated"
+}

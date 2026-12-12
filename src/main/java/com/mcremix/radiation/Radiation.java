@@ -52,8 +52,8 @@ import net.minecraftforge.items.IItemHandler;
  * Radiation (0.131.0, the element goal's ninth stage). Everything radioactive near a player gives them a dose a second
  * ({@link Radioactivity}): what they carry in full, and everything else falling off with the square of its distance in
  * blocks and cut by each block between (card 91), lead to a fiftieth, water to a quarter, stone, brick and metal
- * (whatever a pickaxe mines) by half, and earth, wood and the rest by a fifth. Glass, leaves, air and whatever is not a
- * full block let it by. Radon breathed in a cloud of it adds its own ({@link #inhale}), and so does the still air of
+ * (whatever a pickaxe mines) by half, and earth, wood, glass and the rest by a fifth. Air and whatever is not a full
+ * block let it by. Radon breathed in a cloud of it adds its own ({@link #inhale}), and so does the still air of
  * a cave within a few blocks of bare uranium ore, which nothing clears (card 93, Taran's pick, {@link #RADON}).
  *
  * <p>It builds up in them as powder snow's cold does, only slower (Taran, 2026-12-12): a haze creeping in from the edges
@@ -63,7 +63,7 @@ import net.minecraftforge.items.IItemHandler;
  * until they get away. Death clears it.
  *
  * <p>A Radiation Counter clicks a thousand times a second for each dose a second where it is, on top of a third of a
- * click a second from the rock and the sky (ten times that on the moon): a counter clicking past about 800 times a
+ * click a second from the rock and the sky (ten times that on the moon): a counter clicking past about 770 times a
  * second, near the right of its dial, means whoever stays there fills up.
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID)

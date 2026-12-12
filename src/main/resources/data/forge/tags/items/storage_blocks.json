@@ -22,6 +22,7 @@
     "esoterra_core:praseodymium_block",
     "esoterra_core:neodymium_block",
     "esoterra_core:zirconium_block",
-    "esoterra_core:hafnium_block"
+    "esoterra_core:hafnium_block",
+    "esoterra_core:uranium_block"
   ]
 }

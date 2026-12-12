@@ -246,6 +246,14 @@ LOOKS = {
                      'dross': (0xA8B48A, 0.8, 0.1), 'glow': 0xE8945C},
     'neodymium': {'kind': 'mirror', 'ramp': [0x84828A, 0xA09EA6, 0xBCBAC2, 0xD8D6DC, 0xF0EFF2], 'tone': 0.55,
                   'dross': (0xB8B0C8, 0.8, 0.08), 'glow': 0xF09C62},
+    # the uranium ores (0.131.0): uranium melts at 1,132 C, near copper's heat, so an orange glow without copper's own
+    # red, skinning over thickly and darkly with the oxide it takes on so readily. Radium amalgam (a chemical: gen_assets'
+    # CHEMICALS) is mercury with radium in it, as bright a mirror, with a few drifts of the dark film radium blackens to
+    # in air
+    'uranium': {'kind': 'glow', 'ramp': [0xA8481E, 0xD26C2C, 0xF2903E, 0xFFB262, 0xFFD39A], 'tone': 0.55,
+                'swing': 0.65, 'skins': (1.1, 0.34), 'sheen': (0xFFE2BE, 0.28)},
+    'radium_amalgam': {'kind': 'mirror', 'ramp': [0x7A7E86, 0x9A9EA6, 0xBCC0C6, 0xDBDEE2, 0xF6F7F9], 'tone': 0.48,
+                       'contrast': 1.8, 'dross': (0x6C6E74, 0.45, -0.06)},
 }
 
 

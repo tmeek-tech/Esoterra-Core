@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "esoterra_core:helium_3_ampoule"
+    "esoterra_core:helium_3_ampoule",
+    "esoterra_core:helium_ampoule"
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:carnotite"
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:uranium_liquor",
+      "amount": 125
+    },
+    {
+      "item": "esoterra_core:vanadium_oxide",
+      "chance": 0.25
+    }
+  ]
+}

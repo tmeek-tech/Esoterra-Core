@@ -78,6 +78,9 @@ GLOW = {
     # (0.123.0) krypton a smoky grey-white; xenon a clear blue
     'krypton': '#B7B7C2',
     'xenon': '#7C9CFF',
+    # (0.131.0) helium the peach of helium-3, the same gas; radon the yellow it glows frozen
+    'helium': '#F6B98E',
+    'radon': '#F2CF4E',
 }
 
 

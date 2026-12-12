@@ -1,0 +1,21 @@
+{
+  "formula": "Na2U2O7",
+  "items": [
+    "esoterra_core:yellowcake"
+  ],
+  "atoms": [
+    {
+      "l": "Na",
+      "x": 0,
+      "y": 0,
+      "q": "+",
+      "n": "2"
+    },
+    {
+      "l": "U2O7",
+      "x": 2.6,
+      "y": 0,
+      "q": "2-"
+    }
+  ]
+}

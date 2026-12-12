@@ -114,6 +114,10 @@ AMPOULE_TEXT = {
     'argon': 'tinted the _lavender_ it glows in a discharge tube',
     'krypton': 'tinted the _smoky white_ it glows in a discharge tube',
     'xenon': 'tinted the _blue_ it glows in a discharge tube',
+    # (0.131.0) radon, colourless as a gas, glows by itself once frozen, lit by its own radiation, blue to yellow to red
+    # as it is cooled further
+    'helium': 'tinted the _peach_ it glows in a discharge tube',
+    'radon': 'tinted the _yellow_ it glows frozen solid, lit by its own radiation',
 }
 
 

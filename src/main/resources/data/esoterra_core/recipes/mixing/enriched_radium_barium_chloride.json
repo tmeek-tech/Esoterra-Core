@@ -1,0 +1,31 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:radium_barium_chloride"
+    },
+    {
+      "item": "esoterra_core:radium_barium_chloride"
+    },
+    {
+      "item": "esoterra_core:radium_barium_chloride"
+    },
+    {
+      "item": "esoterra_core:radium_barium_chloride"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:enriched_radium_barium_chloride"
+    },
+    {
+      "item": "esoterra_core:barium_chloride",
+      "count": 3
+    }
+  ],
+  "heatRequirement": "heated"
+}

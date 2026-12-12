@@ -677,9 +677,9 @@ public enum Chemical {
 	 * liquor holding the last traces of protactinium and actinium, which the separation bank finds.
 	 */
 	TAILINGS_LIQUOR("tailings_liquor", 0xFFB6B0A4, MapColor.TERRACOTTA_WHITE, 1150, 1100, 300, true),
-	/** Protactinium's fluoride in water, as the separation bank parts it out of the tailings liquor. */
+	/** Protactinium's chloride in water, as the separation bank parts it out of the tailings liquor. */
 	PROTACTINIUM_LIQUOR("protactinium_liquor", 0xFFEEEEE8, MapColor.SNOW, 1150, 1100, 300, true),
-	/** Actinium's chloride in water, parted out the same way: so radioactive it glows a faint blue. */
+	/** Actinium's chloride in water, parted out the same way: so radioactive it glows a faint blue in the dark. */
 	ACTINIUM_LIQUOR("actinium_liquor", 0xFFE4ECF8, MapColor.SNOW, 1150, 1100, 300, true),
 	/**
 	 * Radium chloride in water: clear, with the faint blue glow the Curies saw in their shed at night. Left in a vat it
@@ -695,8 +695,9 @@ public enum Chemical {
 	 */
 	RADIUM_EMANATION("radium_emanation", 0xFFEEF0F6, MapColor.NONE, 1, 10, 290, true, true),
 	/**
-	 * Radon, the heaviest gas there is, and radioactive: half of it is gone in four days. Let loose it is an unseen
-	 * cloud that sinks and lingers, as it gathers in still cave air over uranium ore ({@link RadonCloud}).
+	 * Radon, the heaviest of the noble gases, eight times as dense as air, and radioactive. Let loose from a vat or a
+	 * pipe it is an unseen cloud that sinks and lingers ({@link RadonCloud}); in still cave air by bare uranium ore it is
+	 * simply there ({@link com.mcremix.radiation.Radiation}).
 	 */
 	RADON("radon", 0xFFF2ECEE, MapColor.NONE, 10, 10, 290, true, true),
 	/**

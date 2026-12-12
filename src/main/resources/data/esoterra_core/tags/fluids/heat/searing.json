@@ -12,6 +12,8 @@
     "esoterra_core:molten_pig_iron",
     "esoterra_core:flowing_molten_pig_iron",
     "esoterra_core:molten_silver",
-    "esoterra_core:flowing_molten_silver"
+    "esoterra_core:flowing_molten_silver",
+    "esoterra_core:molten_uranium",
+    "esoterra_core:flowing_molten_uranium"
   ]
 }
