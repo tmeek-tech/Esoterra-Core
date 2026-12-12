@@ -1,0 +1,28 @@
+{
+  "type": "esoterra_core:separating",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:neptunium_target_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:plutonium_238_liquor",
+      "amount": 40
+    },
+    {
+      "fluid": "esoterra_core:neptunium_liquor",
+      "amount": 60
+    },
+    {
+      "fluid": "esoterra_core:fission_waste_liquor",
+      "amount": 15
+    }
+  ],
+  "gaps": [
+    0,
+    1,
+    0
+  ]
+}

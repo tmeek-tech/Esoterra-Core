@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:lead_telluride"
+    },
+    {
+      "fluid": "esoterra_core:molten_sodium",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:p_type_lead_telluride_leg",
+      "count": 2
+    }
+  ]
+}

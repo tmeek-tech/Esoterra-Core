@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:n_type_lead_telluride_leg"
+    },
+    {
+      "item": "esoterra_core:p_type_lead_telluride_leg"
+    },
+    {
+      "tag": "forge:plates/copper"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:thermoelectric_couple"
+  }
+}

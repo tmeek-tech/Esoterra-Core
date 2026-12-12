@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:neptunium_button"
+    },
+    {
+      "tag": "forge:plates/aluminium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:neptunium_target"
+  }
+}

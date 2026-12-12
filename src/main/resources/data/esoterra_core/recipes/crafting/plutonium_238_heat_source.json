@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:plutonium_238_pellet"
+    },
+    {
+      "item": "esoterra_core:iridium_sponge"
+    },
+    {
+      "item": "esoterra_core:graphite_block"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:plutonium_238_heat_source"
+  }
+}

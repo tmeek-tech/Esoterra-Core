@@ -1,0 +1,14 @@
+{
+  "items": {
+    "esoterra_core:neptunium_target": 0.01,
+    "esoterra_core:irradiated_neptunium_target": 3.0,
+    "esoterra_core:plutonium_238_oxide": 0.4,
+    "esoterra_core:pressed_plutonium_238_pellet": 0.4,
+    "esoterra_core:plutonium_238_pellet": 0.5,
+    "esoterra_core:plutonium_238_heat_source": 0.25
+  },
+  "fluids": {
+    "esoterra_core:neptunium_target_liquor": 12.0,
+    "esoterra_core:plutonium_238_liquor": 4.0
+  }
+}

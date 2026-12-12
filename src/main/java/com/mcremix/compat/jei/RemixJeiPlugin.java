@@ -40,6 +40,7 @@ import com.mcremix.platinum.PalladiumMembrane;
 import com.mcremix.registry.ModHardMetals;
 import com.mcremix.registry.ModPlatinum;
 import com.mcremix.registry.ModPile;
+import com.mcremix.registry.ModPileUses;
 import com.mcremix.registry.ModRefinery;
 import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModRecipes;
@@ -247,6 +248,11 @@ public class RemixJeiPlugin implements IModPlugin {
 			Component.translatable("esoterra_core.jei.info.control_rods"));
 		registration.addItemStackInfo(List.of(ModPile.BURNT_FUEL_SLUG.asStack()),
 			Component.translatable("esoterra_core.jei.info.pile_fire"));
+		// the pile's uses (0.133.0): what the generator and the heater do, which no recipe shows
+		registration.addItemStackInfo(List.of(ModPileUses.RADIOISOTOPE_GENERATOR.asStack(),
+			ModPileUses.PLUTONIUM_238_HEAT_SOURCE.asStack()), Component.translatable("esoterra_core.jei.info.rtg"));
+		registration.addItemStackInfo(List.of(ModPileUses.POLONIUM_HEATER.asStack()),
+			Component.translatable("esoterra_core.jei.info.polonium_heater"));
 		// multiblocks built a block at a time (0.63.0), of ordinary blocks (0.70.0): what each is built from
 		for (Blueprint blueprint : ModAssembly.blueprints())
 			registration.addItemStackInfo(List.of(blueprint.icon()),

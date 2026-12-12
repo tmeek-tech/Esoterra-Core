@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "heat=cold": {
+      "model": "esoterra_core:block/polonium_heater_cold"
+    },
+    "heat=warm": {
+      "model": "esoterra_core:block/polonium_heater_warm"
+    },
+    "heat=hot": {
+      "model": "esoterra_core:block/polonium_heater_hot"
+    },
+    "heat=searing": {
+      "model": "esoterra_core:block/polonium_heater_searing"
+    }
+  }
+}

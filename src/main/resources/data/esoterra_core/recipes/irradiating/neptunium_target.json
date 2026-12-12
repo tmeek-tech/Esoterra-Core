@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:irradiating",
+  "ingredients": [
+    {
+      "item": "esoterra_core:neptunium_target"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:irradiated_neptunium_target"
+    }
+  ],
+  "fluence": 100,
+  "min_flux": 0
+}

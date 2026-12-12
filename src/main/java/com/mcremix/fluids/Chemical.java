@@ -745,7 +745,17 @@ public enum Chemical {
 	 * An irradiated bismuth target dissolved in hydrochloric acid: bismuth chloride with polonium's in it, pale yellow.
 	 * Polonium plates itself onto silver put in it, as it did for the Curies' successors.
 	 */
-	POLONIUM_LIQUOR("polonium_liquor", 0xFFF2EAB8, MapColor.COLOR_YELLOW, 1200, 1100, 300, true);
+	POLONIUM_LIQUOR("polonium_liquor", 0xFFF2EAB8, MapColor.COLOR_YELLOW, 1200, 1100, 300, true),
+	/**
+	 * An irradiated neptunium target dissolved in nitric acid (0.133.0): the neptunyl ion's green, browned by the
+	 * plutonium-238 the neutrons made in it.
+	 */
+	NEPTUNIUM_TARGET_LIQUOR("neptunium_target_liquor", 0xFF6E8A5A, MapColor.COLOR_GREEN, 1250, 1100, 310, true),
+	/**
+	 * Plutonium-238's nitrate, parted out by the bank (0.133.0): plutonium's olive brown, and warm by its own heat, as
+	 * plutonium-238 is three hundred times hotter than the pile's own plutonium.
+	 */
+	PLUTONIUM_238_LIQUOR("plutonium_238_liquor", 0xFF8A6E3C, MapColor.COLOR_BROWN, 1200, 1100, 340, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

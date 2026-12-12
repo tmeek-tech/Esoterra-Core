@@ -1,0 +1,13 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:plutonium_238_oxide"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:pressed_plutonium_238_pellet"
+    }
+  ]
+}

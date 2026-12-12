@@ -5,6 +5,7 @@ import com.mcremix.hardmetals.ElementHeaterBlock;
 import com.mcremix.hardmetals.HeaterWire;
 import com.mcremix.oven.BeehiveOvenBlock;
 import com.mcremix.registry.ModTags;
+import com.mcremix.rtg.PoloniumHeaterBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
 import net.minecraft.core.BlockPos;
@@ -48,10 +49,14 @@ public class HeatSources {
 		return heatOf(state);
 	}
 
-	/** A fire a bellows can fan. Air only cools an electric heater, so those never count. */
+	/**
+	 * A fire a bellows can fan. Air only cools an electric heater, so those never count, nor a polonium heater
+	 * (0.133.0), whose heat is its polonium's and no fire's.
+	 */
 	public static HeatLevel fireAt(BlockGetter level, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
-		return state.is(ModTags.Blocks.HEAT_ELECTRIC) ? HeatLevel.COLD : heatOf(state);
+		return state.is(ModTags.Blocks.HEAT_ELECTRIC) || state.getBlock() instanceof PoloniumHeaterBlock ? HeatLevel.COLD
+			: heatOf(state);
 	}
 
 	/** Power Grid's own thresholds: its fan heaters smoke from 200 and blast from 400, its basin heater kindles at 600 and seethes at 1200. */
@@ -68,6 +73,9 @@ public class HeatSources {
 	}
 
 	public static HeatLevel heatOf(BlockState state) {
+		// a polonium heater as hot as its polonium keeps it (0.133.0)
+		if (state.getBlock() instanceof PoloniumHeaterBlock)
+			return state.getValue(PoloniumHeaterBlock.HEAT);
 		// Create blaze burners and anything else exposing the same property (e.g. Power Grid's basin heater)
 		if (state.hasProperty(BlazeBurnerBlock.HEAT_LEVEL))
 			return HeatLevel.fromCreate(state.getValue(BlazeBurnerBlock.HEAT_LEVEL));

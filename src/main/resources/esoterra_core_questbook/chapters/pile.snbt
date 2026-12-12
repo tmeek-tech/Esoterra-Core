@@ -545,6 +545,139 @@
 			x: 10.5d
 			y: 3.5d
 		}
+		{
+			dependencies: [
+				"1D38F1BEFEEB3EC4"
+				"77A54992179DB0AA"
+			]
+			description: [
+				"Polonium beads set into a steel drum give off heat with no fuel and no power, and whatever stands on it takes it as from a fire: &cSearing&r past two beads' worth, &6Hot&r past one, &eWarm&r past half a bead."
+				""
+				"Polonium halves every 138 days, so a heater cools a step at a time: top it up as it fades. Lunokhod 1 kept warm through the moon's nights on one, in 1970."
+				""
+				"&7Ponder: the Polonium Heater.&r"
+			]
+			id: "28BBE988D3668BC6"
+			rewards: [ ]
+			subtitle: "Warm for a few months"
+			tasks: [
+				{
+					id: "544FED3BF8BC78E9"
+					item: "esoterra_core:polonium_heater"
+					type: "item"
+				}
+			]
+			title: "Polonium Heater"
+			x: 1.75d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"7B89A193F5F929F4"
+				"1507C0D6C030E902"
+				"3C2BED1CD629B24F"
+				"41B74F95F1D9CB60"
+				"5CF0F2FE999D2187"
+			]
+			description: [
+				"A neptunium button sealed in a can is a target too, and each neutron it takes makes it plutonium-238, three hundred times hotter than the plutonium-239 from spent fuel. Hot nitric acid takes it up, and a bank of three cells parts it from the neptunium the neutrons missed, to go round again."
+				""
+				"Boil its liquor dry to the oxide, then press and sinter it: the pellet glows by its own heat. Oak Ridge makes NASA's the same way, from neptunium targets in its reactor."
+			]
+			id: "045CB5499281C70E"
+			rewards: [ ]
+			subtitle: "Neptunium, one step up"
+			tasks: [
+				{
+					id: "18856BF6DEF2ED21"
+					item: "esoterra_core:plutonium_238_pellet"
+					type: "item"
+				}
+			]
+			title: "Plutonium-238"
+			x: 8.75d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"045CB5499281C70E"
+				"6A03E75692A92ED8"
+			]
+			description: [
+				"Seal a pellet in iridium and pack it in graphite, as NASA's are: the iridium holds it in, and the graphite takes the knocks. Apollo 13 never landed, and its generator's fuel cask fell back through the air with the lander. It lies in the Tonga Trench, and no plutonium has ever been found leaking from it."
+			]
+			id: "3E8196175066ABFC"
+			rewards: [ ]
+			subtitle: "Iridium, then graphite"
+			tasks: [
+				{
+					id: "038C9E5E303C3938"
+					item: "esoterra_core:plutonium_238_heat_source"
+					type: "item"
+				}
+			]
+			title: "A Heat Source"
+			x: 10.5d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"0E63FC592F5DCD4E"
+				"417852A32B92B847"
+				"78B4EF2C53DDFCA2"
+				"4EA5CCF85AF6EEFD"
+				"3DF657EDB3006F1C"
+				"5CF0F2FE999D2187"
+			]
+			description: [
+				"Lead and tellurium sealed in a vacuum over a &6Hot&r fire melt together into lead telluride. Hot-pressed with a pinch of iodine it carries current by spare electrons, N-type; with a little molten sodium, by holes, P-type."
+				""
+				"An N leg and a P leg joined by a copper strap make a couple: heat the strap and a current flows, as Seebeck found in 1821. Curiosity's generator carries 768 of them."
+			]
+			id: "79370945FF49D35B"
+			rewards: [ ]
+			subtitle: "Heat in, current out"
+			tasks: [
+				{
+					id: "78F336D14850168F"
+					item: "esoterra_core:thermoelectric_couple"
+					type: "item"
+				}
+			]
+			title: "Thermocouples"
+			x: 10.5d
+			y: 7.0d
+		}
+		{
+			dependencies: [
+				"3E8196175066ABFC"
+				"79370945FF49D35B"
+				"028B0660FD4BDF35"
+				"77A54992179DB0AA"
+			]
+			description: [
+				"Four couples round a steel core with aluminium fins make a Radioisotope Generator. Set a heat source into it by hand and it gives about 124 W, for good: plutonium-238 takes 88 years to halve."
+				""
+				"Its fins shed the heat, so keep its sides clear: each one against something solid costs a quarter. Apollo's crews set theirs going by hand on the moon, and they ran the experiments left there for years."
+				""
+				"&7Ponder: the Radioisotope Generator.&r"
+			]
+			id: "3B891DE745DC2412"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Power with no fuel"
+			tasks: [
+				{
+					id: "0A2395F68577624B"
+					item: "esoterra_core:radioisotope_generator"
+					type: "item"
+				}
+			]
+			title: "Nuclear Battery"
+			x: 12.25d
+			y: 6.125d
+		}
 	]
 	subtitle: [
 		"Neutrons, slowed down and put to work"

@@ -879,7 +879,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 299 quests in 18 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 396 quests in 21 chapters, each about one thing (the Hearth, Steel,
 Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
@@ -899,7 +899,7 @@ quartz, clay, calcite, dripstone and bone meal. Polymers show their repeat unit,
 A resource pack can change them or add more under `assets/<namespace>/formulas`.
 
 **Every element.** Holding any pure form of an element (anything in its tag `esoterra_core:elements/<name>`) earns its
-hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 61 elements can be
+hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 98 elements can be
 reached so far; the rest are faint squares. Gases are held as glass ampoules a Pressurizer seals round a millibucket of
 hydrogen, helium-3, nitrogen, oxygen, neon, chlorine, argon, krypton or xenon, and fluorine, which would eat the glass,
 in a nickel cylinder. Rubidium and caesium, which catch fire in air, are sealed in glass ampoules too, 10 mB of the

@@ -39,6 +39,7 @@ import com.mcremix.registry.ModRareEarthUses;
 import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModSilicon;
 import com.mcremix.registry.ModPile;
+import com.mcremix.registry.ModPileUses;
 import com.mcremix.registry.ModUranium;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -212,6 +213,13 @@ public class ModPonderPlugin implements PonderPlugin {
 		entries.forComponents(ModPile.NEPTUNIUM_CHARGE, ModPile.PLUTONIUM_CHARGE, ModPile.AMERICIUM_CHARGE,
 				ModPile.CURIUM_CHARGE, ModPile.PROMETHIUM_CHARGE, ModPile.BERKELIUM_CHARGE, ModPile.CALIFORNIUM_CHARGE)
 			.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
+		// (0.133.0) the pile's uses: the Radioisotope Generator, for itself, its heat source and its couples, and the
+		// polonium heater
+		entries.forComponents(ModPileUses.RADIOISOTOPE_GENERATOR, ModPileUses.PLUTONIUM_238_HEAT_SOURCE,
+				ModPileUses.THERMOELECTRIC_COUPLE)
+			.addStoryBoard("radioisotope_generator/intro", RtgScenes::intro, PowerGridPonderTags.ELECTRIC_DEVICES);
+		entries.forComponents(ModPileUses.POLONIUM_HEATER)
+			.addStoryBoard("polonium_heater/intro", RtgScenes::heater, HEAT);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
 		entries.forComponents(ModBlocks.KILN, tar, spirit)

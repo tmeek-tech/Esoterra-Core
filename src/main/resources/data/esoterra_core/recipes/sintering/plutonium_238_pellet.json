@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:sintering",
+  "energy": 100000,
+  "min_power": 2000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:pressed_plutonium_238_pellet"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:plutonium_238_pellet"
+    }
+  ]
+}

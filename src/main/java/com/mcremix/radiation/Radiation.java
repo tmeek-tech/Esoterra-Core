@@ -276,6 +276,8 @@ public final class Radiation {
 		// a fuel channel by what it holds as burnt as it is, and a running pile's own radiation where it is (0.132.0)
 		if (be instanceof FuelChannelBlockEntity channel)
 			return channel.radioactivity();
+		if (be instanceof Radiating radiating)
+			return radiating.radioactivity();
 		double activity = 0;
 		if (be instanceof Container container) {
 			if (seen.add(container))
