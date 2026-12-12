@@ -4,6 +4,7 @@
     "esoterra_core:zirconium_sponge",
     "esoterra_core:zirconium_ingot",
     "esoterra_core:zirconium_nugget",
-    "esoterra_core:zirconium_block"
+    "esoterra_core:zirconium_block",
+    "esoterra_core:zirconium_sheet"
   ]
 }

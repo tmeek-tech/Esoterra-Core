@@ -1,0 +1,14 @@
+{
+  "type": "esoterra_core:arc_furnace",
+  "energy": 16000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:baked_carbon_blank"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:graphite_block"
+    }
+  ]
+}

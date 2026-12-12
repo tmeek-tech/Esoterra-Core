@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "esoterra_core:block/graphite_block"
+    },
+    "axis=z": {
+      "model": "esoterra_core:block/graphite_block",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "esoterra_core:block/graphite_block",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

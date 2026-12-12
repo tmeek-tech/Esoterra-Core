@@ -38,6 +38,7 @@ import com.mcremix.registry.ModPegmatites;
 import com.mcremix.registry.ModRareEarthUses;
 import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModSilicon;
+import com.mcremix.registry.ModPile;
 import com.mcremix.registry.ModUranium;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -197,6 +198,19 @@ public class ModPonderPlugin implements PonderPlugin {
 		entries.forComponents(ModUranium.RADIATION_COUNTER, ModUranium.LEAD_PIG)
 			.addStoryBoard("radiation_counter/intro", RadiationScenes::intro, AllCreatePonderTags.REDSTONE);
 		entries.forComponents(ModUranium.PROTACTINIUM_CHARGE, ModUranium.ACTINIUM_CHARGE)
+			.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
+		// (0.132.0) the graphite pile: built, fed, started, held back and boiling, and a fire put out; and the charges of
+		// stage 10's metals, fired in the Thermite Crucible as the rare earths' are
+		entries.forComponents(ModPile.FUEL_CHANNEL, ModPile.GRAPHITE_BLOCK, ModPile.FUEL_SLUG, ModPile.ZIRCONIUM_FUEL_SLUG,
+				ModPile.RADIUM_BERYLLIUM_SOURCE, ModPile.AMERICIUM_BERYLLIUM_SOURCE, ModPile.CALIFORNIUM_SOURCE,
+				ModPile.BORON_CARBIDE_CONTROL_ROD, ModPile.CADMIUM_CONTROL_ROD, ModPile.SILVER_INDIUM_CADMIUM_CONTROL_ROD,
+				ModPile.HAFNIUM_CONTROL_ROD)
+			.addStoryBoard("fuel_channel/intro", PileScenes::intro, HEAT)
+			.addStoryBoard("fuel_channel/fire", PileScenes::fire, HEAT);
+		entries.forComponents(ModPile.BURNT_FUEL_SLUG)
+			.addStoryBoard("fuel_channel/fire", PileScenes::fire, HEAT);
+		entries.forComponents(ModPile.NEPTUNIUM_CHARGE, ModPile.PLUTONIUM_CHARGE, ModPile.AMERICIUM_CHARGE,
+				ModPile.CURIUM_CHARGE, ModPile.PROMETHIUM_CHARGE, ModPile.BERKELIUM_CHARGE, ModPile.CALIFORNIUM_CHARGE)
 			.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
@@ -539,7 +553,8 @@ public class ModPonderPlugin implements PonderPlugin {
 			.add(ModRefinery.THERMITE_CRUCIBLE)
 			.add(ModPlatinum.THERMOCOUPLE)
 			.add(ModHardMetals.NICHROME_HEATER)
-			.add(ModHardMetals.TUNGSTEN_HEATER);
+			.add(ModHardMetals.TUNGSTEN_HEATER)
+			.add(ModPile.FUEL_CHANNEL);
 		var materials = entries.addToTag(MATERIALS);
 		for (var entry : KineticFamilies.byName().values())
 			materials.add(entry);

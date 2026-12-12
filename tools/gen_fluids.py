@@ -301,6 +301,27 @@ LOOKS = {
     'radium_emanation': {'kind': 'gas', 'body': 0xEEF0F6, 'alpha': (95, 135)},
     'radon': {'kind': 'gas', 'body': 0xF2ECEE, 'alpha': (95, 135)},
     'helium': {'kind': 'gas', 'body': 0xF6F0EC, 'alpha': (90, 130)},
+    # ----- the graphite pile (0.132.0): spent fuel's liquor a murky green-brown, the uranyl's yellow under the fission
+    # products' brown; the waste darker still and nearly opaque; plutonium's an olive brown, neptunium's the neptunyl's
+    # green, technetium's clear; promethium's and americium's pinks, the one rose and the other paler; curium's,
+    # einsteinium's and fermium's almost colourless, einsteinium's with a faint rose; berkelium's a yellow-green,
+    # californium's emerald; the target liquors murky as spent fuel's, the plutonium one browner, the curium one paler;
+    # polonium's a pale yellow, its bismuth chloride's
+    'spent_fuel_liquor': {'kind': 'clear', 'body': 0x7E7A4C, 'alpha': 215, 'light': 0xB8B47C},
+    'fission_waste_liquor': {'kind': 'clear', 'body': 0x5A4630, 'alpha': 232, 'light': 0x8C7454},
+    'plutonium_liquor': {'kind': 'clear', 'body': 0x7C6A3A, 'alpha': 200, 'light': 0xB49E64},
+    'neptunium_liquor': {'kind': 'clear', 'body': 0x7FB07A, 'alpha': 175, 'light': 0xC2E6B6},
+    'technetium_liquor': {'kind': 'clear', 'body': 0xF0EEF2, 'alpha': 140, 'light': 0xFFFFFF},
+    'promethium_liquor': {'kind': 'clear', 'body': 0xF2C6D2, 'alpha': 165, 'light': 0xFFE8EE},
+    'americium_liquor': {'kind': 'clear', 'body': 0xF2D0D0, 'alpha': 160, 'light': 0xFFF0EE},
+    'curium_liquor': {'kind': 'clear', 'body': 0xF2F0E2, 'alpha': 150, 'light': 0xFFFFF6},
+    'berkelium_liquor': {'kind': 'clear', 'body': 0xD8E2A0, 'alpha': 170, 'light': 0xF4FAD2},
+    'californium_liquor': {'kind': 'clear', 'body': 0x66C48C, 'alpha': 180, 'light': 0xB4ECC8},
+    'einsteinium_liquor': {'kind': 'clear', 'body': 0xF0DCE4, 'alpha': 155, 'light': 0xFFF4F8},
+    'fermium_liquor': {'kind': 'clear', 'body': 0xEEEEF0, 'alpha': 145, 'light': 0xFFFFFF},
+    'plutonium_target_liquor': {'kind': 'clear', 'body': 0x8C7444, 'alpha': 210, 'light': 0xC4AC78},
+    'curium_target_liquor': {'kind': 'clear', 'body': 0xB4B094, 'alpha': 200, 'light': 0xE2DECA},
+    'polonium_liquor': {'kind': 'clear', 'body': 0xF2EAB8, 'alpha': 165, 'light': 0xFFFAE0},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

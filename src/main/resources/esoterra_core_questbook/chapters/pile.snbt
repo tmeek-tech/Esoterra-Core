@@ -1,0 +1,553 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "pile"
+	group: ""
+	icon: "esoterra_core:fuel_channel"
+	id: "68BB45EA79212B6F"
+	images: [ ]
+	order_index: 16
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"20CA7C2F0C25119A"
+				"670869AA09CABEE6"
+				"690A67A6D21199B1"
+				"488876A9C1DE16B0"
+			]
+			description: [
+				"Petroleum coke kneaded hot with pitch makes green carbon blanks. Bake them &6Hot&r and the Arc Furnace turns them to graphite: coke this pure, since a trace of boron would swallow the neutrons a pile runs on."
+				""
+				"Graphite slows neutrons without catching them, and a slow neutron is the kind uranium catches best."
+			]
+			id: "67A6E7F8D962AEB8"
+			rewards: [ ]
+			subtitle: "Baked, then arced"
+			tasks: [
+				{
+					id: "4248F322B7BC057F"
+					item: "esoterra_core:graphite_block"
+					type: "item"
+				}
+			]
+			title: "Graphite"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"67A6E7F8D962AEB8"
+				"028B0660FD4BDF35"
+			]
+			description: [
+				"A block of graphite lined with an aluminium tube is a fuel channel. Channels laid end to end make a line, and each wants graphite on all four sides to slow its neutrons. Hanford's first pile ran 2,004 tubes like these from its front face to its back."
+			]
+			id: "266994A9019F637B"
+			rewards: [ ]
+			subtitle: "Bored and lined"
+			tasks: [
+				{
+					id: "0E148E25E488C66D"
+					item: "esoterra_core:fuel_channel"
+					type: "item"
+				}
+			]
+			title: "Fuel Channels"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"266994A9019F637B"
+				"4A169E0F7506A89C"
+			]
+			description: [
+				"A uranium ingot and an aluminium sheet make two slugs. Push one into the open end of a line and it shoves the rest along, the last dropping out of the far end into whatever's there to catch it, as fresh slugs pushed spent ones out of Hanford's piles into a pool."
+				""
+				"A full line takes a push only once something in it is done. Sneak to push anyway."
+			]
+			id: "17FD9ACDCCCC1CAA"
+			rewards: [ ]
+			subtitle: "Uranium in a can"
+			tasks: [
+				{
+					id: "4204B4A882A159C6"
+					item: "esoterra_core:fuel_slug"
+					type: "item"
+				}
+			]
+			title: "Fuel Slugs"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"266994A9019F637B"
+				"6112F5656314F969"
+				"234DAE85673DE7A0"
+				"77A54992179DB0AA"
+			]
+			description: [
+				"A running pile makes its own neutrons, but a cold one can wait a long while for the first. Radium sealed in steel with beryllium gives a steady trickle, its rays knocking neutrons out of the beryllium, which is how the neutron was found, in 1932. Push one into a channel."
+			]
+			id: "755C7F9EB3D475DE"
+			rewards: [ ]
+			subtitle: "Something to start it"
+			tasks: [
+				{
+					id: "0A4E7A6AAEC7C66A"
+					item: "esoterra_core:radium_beryllium_source"
+					type: "item"
+				}
+			]
+			title: "A Neutron Source"
+			x: 1.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"17FD9ACDCCCC1CAA"
+				"755C7F9EB3D475DE"
+			]
+			description: [
+				"Each uranium atom that splits sets two or three neutrons loose, and slowed by the graphite, enough of them split more uranium that a pile big enough keeps itself going. A cube of graphite about eight blocks a side, with lines two blocks apart across its face, will do. The goggles say what it multiplies its neutrons by: past 1, its power climbs until its own heat holds it back."
+				""
+				"A running pile is as radioactive as it is powerful, so wall it in. The first went critical under the stands of a Chicago football field on 2 December 1942, and made half a watt."
+				""
+				"&7Ponder: the Fuel Channel.&r"
+			]
+			id: "042D3584F4C10C8D"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "A chain that keeps itself going"
+			tasks: [
+				{
+					advancement: "esoterra_core:pile/critical"
+					criterion: ""
+					icon: "esoterra_core:fuel_channel"
+					id: "093D94E72EB358E5"
+					title: "Be there when a pile goes critical"
+					type: "advancement"
+				}
+			]
+			title: "Critical"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"042D3584F4C10C8D"
+				"3B89F19BA6E7B4C5"
+				"77A54992179DB0AA"
+			]
+			description: [
+				"A control rod is an absorber in a steel sheath. In a shaft left through a pile it drinks neutrons where they're thickest, so it's worth most near the middle, and a piston or contraption moving rods in and out counts them as they go."
+				""
+				"Every rod wears as it drinks: cadmium soonest, then boron carbide and silver-indium-cadmium, and hafnium lasts so long that submarines' reactors are held back by it."
+			]
+			id: "593C47BD0DE6031D"
+			rewards: [ ]
+			subtitle: "Something to drink the neutrons"
+			tasks: [
+				{
+					id: "2C1F998CF26DED1F"
+					item: "esoterra_core:cadmium_control_rod"
+					type: "item"
+				}
+			]
+			title: "Control Rods"
+			x: 5.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"593C47BD0DE6031D"
+				"3D66BBF783082FDE"
+			]
+			description: [
+				"Nothing stable drinks neutrons like gadolinium. A bucket of its liquor poured into a rod shaft is worth two and a half rods a block, enough to stop a pile dead: Canada's reactors keep tanks of gadolinium solution ready to shoot into their cores for the same job."
+			]
+			id: "517DA68AEB2A6561"
+			rewards: [ ]
+			subtitle: "Gadolinium in the shaft"
+			tasks: [
+				{
+					id: "092D5BAFB4E2C02B"
+					item: "esoterra_core:gadolinium_liquor_bucket"
+					type: "item"
+				}
+			]
+			title: "The Emergency Stop"
+			x: 7.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"042D3584F4C10C8D"
+				"725B92E4A0AFD45D"
+			]
+			description: [
+				"Boilers built on a pile's top take its graphite's heat: passively from 100 °C, each block under one like a fed Blaze Burner from 200 °C, and like a superheated one from 400 °C. The more steam they draw, the harder a pile can run."
+			]
+			icon: "create:steam_engine"
+			id: "2794821DF2DCCEA2"
+			rewards: [ ]
+			subtitle: "Its heat, put to work"
+			tasks: [
+				{
+					id: "027540F94FF67842"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Steam on Top"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2794821DF2DCCEA2"
+				"7FA71F4D9B25D8F8"
+				"211EDAB3AE1ED6F2"
+				"2EA7D0DC0FB655A2"
+			]
+			description: [
+				"Aluminium cans give way at 400 °C, so a pile hot enough to superheat its boilers needs zirconium's, which hold to 1,200 °C and let neutrons through as freely. A Pressurizer seals them round the uranium in helium."
+			]
+			id: "2BECF672E243B5FA"
+			rewards: [ ]
+			subtitle: "For a pile run hot"
+			tasks: [
+				{
+					id: "2ABEE1922CF6B173"
+					item: "esoterra_core:zirconium_fuel_slug"
+					type: "item"
+				}
+			]
+			title: "Zirconium Cans"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"042D3584F4C10C8D"
+			]
+			description: [
+				"A can kept past its limit fails, and its uranium catches fire. The line smokes radioactive fallout out of its open ends, and once the graphite's past 250 °C the fire creeps along the line and into its neighbours. Water at either end puts the whole line out, leaving burnt slugs to push through."
+				""
+				"Windscale's pile burned like this for three days in October 1957, until they turned water on it."
+			]
+			icon: "esoterra_core:burnt_fuel_slug"
+			id: "120BBA4529353E9F"
+			rewards: [ ]
+			subtitle: "Mind the cans"
+			tasks: [
+				{
+					id: "763CA2E70C58FB2A"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Fire!"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"042D3584F4C10C8D"
+				"1507C0D6C030E902"
+			]
+			description: [
+				"A slug that's given all it has comes out spent, full of what its uranium split into and far more radioactive than it went in. Carry it in a Lead Pig. Hot nitric acid dissolves it into spent fuel liquor, the xenon it bred bubbling off."
+			]
+			id: "2675755ADB7222B1"
+			rewards: [ ]
+			subtitle: "Hotter out than in"
+			tasks: [
+				{
+					id: "787BE9752774D20D"
+					item: "esoterra_core:spent_fuel_liquor_bucket"
+					type: "item"
+				}
+			]
+			title: "Spent Fuel"
+			x: 3.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"2675755ADB7222B1"
+				"3C2BED1CD629B24F"
+			]
+			description: [
+				"A separation bank parts spent fuel liquor into uranium to go round again, plutonium, neptunium, technetium, promethium and the fission waste."
+			]
+			id: "4DD1CB784DADD590"
+			rewards: [ ]
+			subtitle: "What the uranium became"
+			tasks: [
+				{
+					id: "67960B4CA4AE486C"
+					item: "esoterra_core:plutonium_liquor_bucket"
+					type: "item"
+				}
+			]
+			title: "Reprocessing"
+			x: 5.25d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"4DD1CB784DADD590"
+				"1B81ED06F8F94D10"
+				"4573077A5B22F693"
+				"29E9B28C439CF5B5"
+			]
+			description: [
+				"Hydrofluoric acid brings each down out of its liquor as a fluoride, and calcium takes it to a button in the Thermite Crucible, the way Los Alamos made its plutonium metal from 1944."
+				""
+				"Neptunium was the first element past uranium, found in 1940, and plutonium followed within months: named, like uranium, for the planets, the next two out."
+			]
+			id: "7B89A193F5F929F4"
+			rewards: [ ]
+			subtitle: "Past uranium"
+			tasks: [
+				{
+					id: "01FA015E08E8A112"
+					item: "esoterra_core:neptunium_button"
+					type: "item"
+				}
+				{
+					id: "78BA07D665F47421"
+					item: "esoterra_core:plutonium_button"
+					type: "item"
+				}
+			]
+			title: "Neptunium and Plutonium"
+			x: 7.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"4DD1CB784DADD590"
+				"5242ADDF56F91A4D"
+				"281D3C0BF60C95A1"
+				"48D6B6311A24539C"
+				"41B74F95F1D9CB60"
+			]
+			description: [
+				"Ammonia brings technetium out of its liquor as ammonium pertechnetate, which hydrogen in a &cSearing&r Steel Furnace takes to a powder to press and sinter into a bar."
+				""
+				"It was the first element made rather than found, in 1937, out of a strip of molybdenum from an early cyclotron, and its name is Greek for artificial."
+			]
+			id: "740410EB99C641A4"
+			rewards: [ ]
+			subtitle: "The first made element"
+			tasks: [
+				{
+					id: "53E0D81A679C355D"
+					item: "esoterra_core:technetium_bar"
+					type: "item"
+				}
+			]
+			title: "Technetium"
+			x: 5.25d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"4DD1CB784DADD590"
+				"1B81ED06F8F94D10"
+				"4573077A5B22F693"
+				"68AB5AD33FF2D56C"
+			]
+			description: [
+				"The one rare earth with no stable form, so there's none to mine: it was found in 1945 among uranium's fission products, and named for Prometheus, who stole fire from the gods. Hydrofluoric acid and lithium take it to a button."
+			]
+			id: "6F7363124A80EC0F"
+			rewards: [ ]
+			subtitle: "The missing rare earth"
+			tasks: [
+				{
+					id: "3C33547E753DE550"
+					item: "esoterra_core:promethium_button"
+					type: "item"
+				}
+			]
+			title: "Promethium"
+			x: 7.0d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"4DD1CB784DADD590"
+				"067C4836D8B19052"
+				"5CF0F2FE999D2187"
+			]
+			description: [
+				"Fission waste liquor boils down in a basin to a dry calcine. Mixed with boron oxide and sand and fired &cSearing&r, it melts into a block of dark glass that can't leak or spill, as France has kept its waste since 1978."
+			]
+			id: "59C5D97F4635C1F4"
+			rewards: [ ]
+			subtitle: "Locked away"
+			tasks: [
+				{
+					id: "74C696FE266F58F3"
+					item: "esoterra_core:vitrified_waste"
+					type: "item"
+				}
+			]
+			title: "Waste into Glass"
+			x: 3.5d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"042D3584F4C10C8D"
+				"2211CDF69B0ACA78"
+				"235B86F05A44489C"
+				"375D7A237188C0B5"
+				"48D6B6311A24539C"
+				"3EEC4B6E68B06CB6"
+			]
+			description: [
+				"Bismuth sealed in an aluminium can is a target: push it through a pile like a slug and the neutrons turn it to polonium. Hot hydrochloric acid takes the polonium up, and it plates itself onto silver dropped in, leaving the bismuth behind. In a &6Hot&r Steel Furnace a stream of argon carries it off the silver, and it comes down as a bead."
+				""
+				"The Curies found it in 1898 and named it for Marie's Poland. It's so radioactive it glows blue."
+			]
+			id: "1D38F1BEFEEB3EC4"
+			rewards: [ ]
+			subtitle: "Bismuth, one step up"
+			tasks: [
+				{
+					id: "5C91735C7E38AADC"
+					item: "esoterra_core:polonium_bead"
+					type: "item"
+				}
+			]
+			title: "Polonium"
+			x: 1.75d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"7B89A193F5F929F4"
+				"1507C0D6C030E902"
+				"3C2BED1CD629B24F"
+				"5BDA0566C0331515"
+			]
+			description: [
+				"A plutonium button sealed in a can as a target builds up in a pile into americium and curium. The bank parts them out of nitric acid, and barium takes each to a button, as it did for both in 1951."
+				""
+				"Americium, named for the Americas as europium above it is for Europe, sits in smoke alarms; curium, named for the Curies, is so radioactive it warms itself."
+			]
+			id: "061DBDF00D9C2E11"
+			rewards: [ ]
+			subtitle: "Plutonium, built up"
+			tasks: [
+				{
+					id: "799D962428135B24"
+					item: "esoterra_core:americium_button"
+					type: "item"
+				}
+				{
+					id: "60BF82D4B285652D"
+					item: "esoterra_core:curium_button"
+					type: "item"
+				}
+			]
+			title: "Americium and Curium"
+			x: 8.75d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"061DBDF00D9C2E11"
+				"2794821DF2DCCEA2"
+			]
+			description: [
+				"Curium takes up neutrons only where they're thickest, past 100 kW at its channel: a pile run hard, its heat drawn off by boilers. There it builds up into the elements past it, as curium targets do in Oak Ridge's reactor today."
+			]
+			id: "42029747ED9334F6"
+			rewards: [ ]
+			subtitle: "Only where it's thickest"
+			tasks: [
+				{
+					id: "3D89F8195938635E"
+					item: "esoterra_core:irradiated_curium_target"
+					type: "item"
+				}
+			]
+			title: "Curium Targets"
+			x: 8.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"42029747ED9334F6"
+				"1B81ED06F8F94D10"
+				"4573077A5B22F693"
+				"68AB5AD33FF2D56C"
+			]
+			description: [
+				"Dissolved in nitric acid, a curium target gives the bank berkelium and californium, and lithium takes each to a button. Both were first made at Berkeley, in 1949 and 1950."
+				""
+				"Californium splits all by itself, so a speck sealed in steel makes the strongest of the neutron sources, and real reactors are started on one."
+			]
+			id: "2DC318688B002BAC"
+			rewards: [ ]
+			subtitle: "Named for where they were made"
+			tasks: [
+				{
+					id: "4D65710B974373D0"
+					item: "esoterra_core:berkelium_button"
+					type: "item"
+				}
+				{
+					id: "44C9ECBFE369AC56"
+					item: "esoterra_core:californium_button"
+					type: "item"
+				}
+			]
+			title: "Berkelium and Californium"
+			x: 10.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"42029747ED9334F6"
+				"19C6B7DF3104EC98"
+				"2A222AEE168AC995"
+			]
+			description: [
+				"A curium target's liquor holds the merest traces of einsteinium and fermium, too little ever to make a lump of. The Electrolyser plates each onto a platinum disc as a film."
+				""
+				"Both turned up in the fallout of the first hydrogen bomb, in 1952, and stayed secret until 1955. Einsteinium glows blue in the dark by its own radioactivity."
+			]
+			id: "19F05784C7B96951"
+			rewards: [ ]
+			subtitle: "Too little for a button"
+			tasks: [
+				{
+					id: "420F83944BBEEB14"
+					item: "esoterra_core:einsteinium_film"
+					type: "item"
+				}
+				{
+					id: "40B3F51491FD6977"
+					item: "esoterra_core:fermium_film"
+					type: "item"
+				}
+			]
+			title: "Einsteinium and Fermium"
+			x: 10.5d
+			y: 3.5d
+		}
+	]
+	subtitle: [
+		"Neutrons, slowed down and put to work"
+	]
+	title: "The Pile"
+}

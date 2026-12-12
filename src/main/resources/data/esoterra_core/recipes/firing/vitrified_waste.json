@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:waste_glass_batch"
+  },
+  "result": {
+    "item": "esoterra_core:vitrified_waste"
+  },
+  "heat": "searing",
+  "time": 400
+}

@@ -1,0 +1,43 @@
+{
+  "type": "esoterra_core:separating",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:curium_target_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:berkelium_liquor",
+      "amount": 15
+    },
+    {
+      "fluid": "esoterra_core:californium_liquor",
+      "amount": 15
+    },
+    {
+      "fluid": "esoterra_core:einsteinium_liquor",
+      "amount": 6
+    },
+    {
+      "fluid": "esoterra_core:fermium_liquor",
+      "amount": 4
+    },
+    {
+      "fluid": "esoterra_core:curium_liquor",
+      "amount": 60
+    },
+    {
+      "fluid": "esoterra_core:fission_waste_liquor",
+      "amount": 25
+    }
+  ],
+  "gaps": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0
+  ]
+}

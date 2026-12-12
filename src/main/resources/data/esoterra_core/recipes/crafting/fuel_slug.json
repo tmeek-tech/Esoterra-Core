@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/uranium"
+    },
+    {
+      "tag": "forge:plates/aluminium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:fuel_slug",
+    "count": 2
+  }
+}

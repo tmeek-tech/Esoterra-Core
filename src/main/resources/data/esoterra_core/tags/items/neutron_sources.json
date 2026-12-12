@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:radium_beryllium_source",
+    "esoterra_core:americium_beryllium_source",
+    "esoterra_core:californium_source"
+  ]
+}

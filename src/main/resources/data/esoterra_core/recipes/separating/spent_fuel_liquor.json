@@ -1,0 +1,43 @@
+{
+  "type": "esoterra_core:separating",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:spent_fuel_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:uranium_liquor",
+      "amount": 150
+    },
+    {
+      "fluid": "esoterra_core:plutonium_liquor",
+      "amount": 8
+    },
+    {
+      "fluid": "esoterra_core:neptunium_liquor",
+      "amount": 4
+    },
+    {
+      "fluid": "esoterra_core:technetium_liquor",
+      "amount": 6
+    },
+    {
+      "fluid": "esoterra_core:promethium_liquor",
+      "amount": 4
+    },
+    {
+      "fluid": "esoterra_core:fission_waste_liquor",
+      "amount": 50
+    }
+  ],
+  "gaps": [
+    0,
+    1,
+    1,
+    0,
+    2,
+    0
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "hot",
+  "processingTime": 200,
+  "catalyst_lasts": 10,
+  "ingredients": [
+    {
+      "item": "esoterra_core:polonium_plated_silver"
+    },
+    {
+      "fluid": "esoterra_core:argon",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:polonium_bead"
+    },
+    {
+      "fluid": "esoterra_core:argon",
+      "amount": 10
+    }
+  ]
+}

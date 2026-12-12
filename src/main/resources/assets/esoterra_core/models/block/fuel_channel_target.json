@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "esoterra_core:block/fuel_channel_end_target",
+    "side": "esoterra_core:block/graphite_block"
+  }
+}

@@ -21,6 +21,7 @@ import com.mcremix.kiln.SteelFurnaceRecipe;
 import com.mcremix.lab.DistillingRecipe;
 import com.mcremix.pressurizer.PressurizingRecipe;
 import com.mcremix.pressurizer.VacuumSealingRecipe;
+import com.mcremix.pile.IrradiatingRecipe;
 import com.mcremix.rareearths.SeparatingRecipe;
 import com.mcremix.silicon.CrystalPullingRecipe;
 import com.mcremix.thermite.ThermiteRecipe;
@@ -206,6 +207,17 @@ public class ModRecipes {
 	public static final RegistryObject<ProcessingRecipeSerializer<SeparatingRecipe>> SEPARATING_SERIALIZER =
 		SERIALIZERS.register("separating", () -> new ProcessingRecipeSerializer<>(SeparatingRecipe::new));
 	public static final IRecipeTypeInfo SEPARATING = new TypeInfo("separating", SEPARATING_TYPE, SEPARATING_SERIALIZER);
+
+	/**
+	 * What a graphite pile's neutrons make of a target pushed through one of its channels (0.132.0): so many MJ of them,
+	 * counted as a fresh slug's power where it lies, and none where that is under a least power.
+	 */
+	public static final RegistryObject<RecipeType<IrradiatingRecipe>> IRRADIATING_TYPE =
+		TYPES.register("irradiating", () -> RecipeType.simple(McRemix.asResource("irradiating")));
+	public static final RegistryObject<ProcessingRecipeSerializer<IrradiatingRecipe>> IRRADIATING_SERIALIZER =
+		SERIALIZERS.register("irradiating", () -> new ProcessingRecipeSerializer<>(IrradiatingRecipe::new));
+	public static final IRecipeTypeInfo IRRADIATING = new TypeInfo("irradiating", IRRADIATING_TYPE,
+		IRRADIATING_SERIALIZER);
 
 	/** How Create's processing recipes find their type and serializer. */
 	private record TypeInfo(String name, Supplier<? extends RecipeType<?>> type,

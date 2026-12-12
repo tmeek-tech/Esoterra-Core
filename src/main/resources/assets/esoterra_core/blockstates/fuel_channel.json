@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "axis=y,burning=false,load=empty": {
+      "model": "esoterra_core:block/fuel_channel_empty"
+    },
+    "axis=y,burning=true,load=empty": {
+      "model": "esoterra_core:block/fuel_channel_burning"
+    },
+    "axis=y,burning=false,load=slug": {
+      "model": "esoterra_core:block/fuel_channel_slug"
+    },
+    "axis=y,burning=true,load=slug": {
+      "model": "esoterra_core:block/fuel_channel_burning"
+    },
+    "axis=y,burning=false,load=spent": {
+      "model": "esoterra_core:block/fuel_channel_spent"
+    },
+    "axis=y,burning=true,load=spent": {
+      "model": "esoterra_core:block/fuel_channel_burning"
+    },
+    "axis=y,burning=false,load=target": {
+      "model": "esoterra_core:block/fuel_channel_target"
+    },
+    "axis=y,burning=true,load=target": {
+      "model": "esoterra_core:block/fuel_channel_burning"
+    },
+    "axis=y,burning=false,load=source": {
+      "model": "esoterra_core:block/fuel_channel_source"
+    },
+    "axis=y,burning=true,load=source": {
+      "model": "esoterra_core:block/fuel_channel_burning"
+    },
+    "axis=z,burning=false,load=empty": {
+      "model": "esoterra_core:block/fuel_channel_empty",
+      "x": 90
+    },
+    "axis=z,burning=true,load=empty": {
+      "model": "esoterra_core:block/fuel_channel_burning",
+      "x": 90
+    },
+    "axis=z,burning=false,load=slug": {
+      "model": "esoterra_core:block/fuel_channel_slug",
+      "x": 90
+    },
+    "axis=z,burning=true,load=slug": {
+      "model": "esoterra_core:block/fuel_channel_burning",
+      "x": 90
+    },
+    "axis=z,burning=false,load=spent": {
+      "model": "esoterra_core:block/fuel_channel_spent",
+      "x": 90
+    },
+    "axis=z,burning=true,load=spent": {
+      "model": "esoterra_core:block/fuel_channel_burning",
+      "x": 90
+    },
+    "axis=z,burning=false,load=target": {
+      "model": "esoterra_core:block/fuel_channel_target",
+      "x": 90
+    },
+    "axis=z,burning=true,load=target": {
+      "model": "esoterra_core:block/fuel_channel_burning",
+      "x": 90
+    },
+    "axis=z,burning=false,load=source": {
+      "model": "esoterra_core:block/fuel_channel_source",
+      "x": 90
+    },
+    "axis=z,burning=true,load=source": {
+      "model": "esoterra_core:block/fuel_channel_burning",
+      "x": 90
+    },
+    "axis=x,burning=false,load=empty": {
+      "model": "esoterra_core:block/fuel_channel_empty",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,burning=true,load=empty": {
+      "model": "esoterra_core:block/fuel_channel_burning",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,burning=false,load=slug": {
+      "model": "esoterra_core:block/fuel_channel_slug",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,burning=true,load=slug": {
+      "model": "esoterra_core:block/fuel_channel_burning",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,burning=false,load=spent": {
+      "model": "esoterra_core:block/fuel_channel_spent",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,burning=true,load=spent": {
+      "model": "esoterra_core:block/fuel_channel_burning",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,burning=false,load=target": {
+      "model": "esoterra_core:block/fuel_channel_target",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,burning=true,load=target": {
+      "model": "esoterra_core:block/fuel_channel_burning",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,burning=false,load=source": {
+      "model": "esoterra_core:block/fuel_channel_source",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,burning=true,load=source": {
+      "model": "esoterra_core:block/fuel_channel_burning",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

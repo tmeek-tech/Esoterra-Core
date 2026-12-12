@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:polonium_liquor",
+      "amount": 250
+    },
+    {
+      "tag": "forge:nuggets/silver"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:polonium_plated_silver"
+    },
+    {
+      "item": "esoterra_core:bismuth_nugget",
+      "count": 4
+    }
+  ]
+}

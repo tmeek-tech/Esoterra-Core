@@ -20,63 +20,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Technetium"
-				"§743 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/technetium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 6.48d
-			y: 4.32d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Promethium"
-				"§761 · Lanthanide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/promethium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 6.48d
-			y: 8.1d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Polonium"
-				"§784 · Metalloid"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/polonium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 16.2d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Astatine"
 				"§785 · Halogen"
 				"§8Out of reach, for now"
@@ -106,158 +49,6 @@
 			width: 1.0d
 			x: 0.0d
 			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Neptunium"
-				"§793 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/neptunium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 6.48d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Plutonium"
-				"§794 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/plutonium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 7.56d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Americium"
-				"§795 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/americium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 8.64d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Curium"
-				"§796 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/curium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 9.72d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Berkelium"
-				"§797 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/berkelium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 10.8d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Californium"
-				"§798 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/californium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 11.88d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Einsteinium"
-				"§799 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/einsteinium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 12.96d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Fermium"
-				"§7100 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/fermium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 14.04d
-			y: 9.18d
 		}
 		{
 			alpha: 70
@@ -602,7 +393,7 @@
 			y: 6.48d
 		}
 	]
-	order_index: 19
+	order_index: 20
 	quest_links: [ ]
 	quests: [
 		{
@@ -1986,6 +1777,38 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Parted out of spent fuel. It was the first element made rather than found, in 1937, and its name is Greek for artificial."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/technetium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4951FAC101745133"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "43 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/technetium"
+					criterion: ""
+					icon: "esoterra_core:technetium_bar"
+					id: "3A0FDE6A89389866"
+					title: "Hold any pure technetium"
+					type: "advancement"
+				}
+			]
+			title: "Technetium"
+			x: 6.48d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Out of the black residue as its tetroxide, which hydrogen turns to powder. It's named for Ruthenia, old Latin for Russia, whose Ural platinum it was found in, in 1844."
 			]
 			icon: {
@@ -2525,6 +2348,38 @@
 			]
 			title: "Neodymium"
 			x: 5.4d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Parted out of spent fuel, where it was first found, in 1945: the one rare earth with nothing stable to it, named for Prometheus, who stole fire from the gods."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/promethium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6FAC84B0722647F6"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "61 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/promethium"
+					criterion: ""
+					icon: "esoterra_core:promethium_button"
+					id: "056DCD5A09D87A64"
+					title: "Hold any pure promethium"
+					type: "advancement"
+				}
+			]
+			title: "Promethium"
+			x: 6.48d
 			y: 8.1d
 		}
 		{
@@ -3234,6 +3089,38 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Bismuth taken a step up in a pile. The Curies found it in 1898 and named it for Marie's Poland, and it's so radioactive it glows blue."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/polonium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1E41FC2318A65B5A"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "84 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/polonium"
+					criterion: ""
+					icon: "esoterra_core:polonium_bead"
+					id: "3F0CE131285AED4E"
+					title: "Hold any pure polonium"
+					type: "advancement"
+				}
+			]
+			title: "Polonium"
+			x: 16.2d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Liquid nitrogen freezes it out of the air over radium in water. It seeps out of uranium-bearing rock into cellars and caves, and after smoking it's the commonest cause of lung cancer."
 			]
 			icon: {
@@ -3421,6 +3308,262 @@
 			]
 			title: "Uranium"
 			x: 5.4d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Parted out of spent fuel. The first element past uranium, found in 1940, it's named for the next planet out."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/neptunium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "06E8701778E39863"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "93 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/neptunium"
+					criterion: ""
+					icon: "esoterra_core:neptunium_button"
+					id: "23E1612200BDC611"
+					title: "Hold any pure neptunium"
+					type: "advancement"
+				}
+			]
+			title: "Neptunium"
+			x: 6.48d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Bred out of uranium in a pile, and parted out of its spent fuel. Named for Pluto, the planet past Neptune, as it was then."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/plutonium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "07555904AD508D36"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "94 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/plutonium"
+					criterion: ""
+					icon: "esoterra_core:plutonium_button"
+					id: "57E682615EE6A906"
+					title: "Hold any pure plutonium"
+					type: "advancement"
+				}
+			]
+			title: "Plutonium"
+			x: 7.56d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Plutonium built up in a pile. Named for the Americas, as europium above it is for Europe, and smoke alarms hold a speck of it."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/americium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6A534D4C061BE15F"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "95 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/americium"
+					criterion: ""
+					icon: "esoterra_core:americium_button"
+					id: "3C2D67368537443D"
+					title: "Hold any pure americium"
+					type: "advancement"
+				}
+			]
+			title: "Americium"
+			x: 8.64d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Built up beside americium in a pile. Named for the Curies, it's so radioactive that it warms itself."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/curium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "212E3F7D5C648E80"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "96 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/curium"
+					criterion: ""
+					icon: "esoterra_core:curium_button"
+					id: "325E086231FA08DE"
+					title: "Hold any pure curium"
+					type: "advancement"
+				}
+			]
+			title: "Curium"
+			x: 9.72d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Curium built up further, where a pile's neutrons are thickest. Named for Berkeley, where it was first made, in 1949."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/berkelium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "37083E0FA20F433A"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "97 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/berkelium"
+					criterion: ""
+					icon: "esoterra_core:berkelium_button"
+					id: "7BA4D0A4AF39C127"
+					title: "Hold any pure berkelium"
+					type: "advancement"
+				}
+			]
+			title: "Berkelium"
+			x: 10.8d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Curium built up further still. Named for California, it splits all by itself, and real reactors are started on it."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/californium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7CE6FEF0F126485B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "98 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/californium"
+					criterion: ""
+					icon: "esoterra_core:californium_button"
+					id: "6DF07609147B5374"
+					title: "Hold any pure californium"
+					type: "advancement"
+				}
+			]
+			title: "Californium"
+			x: 11.88d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A trace in curium targets, too little ever for a lump. It turned up in the fallout of the first hydrogen bomb, in 1952, and is named for Einstein."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/einsteinium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "499ED5376FE8D13B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "99 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/einsteinium"
+					criterion: ""
+					icon: "esoterra_core:einsteinium_film"
+					id: "7B3117E24C09E435"
+					title: "Hold any pure einsteinium"
+					type: "advancement"
+				}
+			]
+			title: "Einsteinium"
+			x: 12.96d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Found beside einsteinium in the same fallout, and named for Fermi, who built the first pile. Nobody has ever made enough of it to see."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/fermium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "43ADC53686A0D43E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "100 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/fermium"
+					criterion: ""
+					icon: "esoterra_core:fermium_film"
+					id: "70AC1ED880B2A3C4"
+					title: "Hold any pure fermium"
+					type: "advancement"
+				}
+			]
+			title: "Fermium"
+			x: 14.04d
 			y: 9.18d
 		}
 	]

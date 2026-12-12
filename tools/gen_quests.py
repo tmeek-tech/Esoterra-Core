@@ -1755,7 +1755,145 @@ c.q('traces', 1, 2, 'Actinium and Protactinium', 'Traces in the tailings', [
 ], [item('esoterra_core:protactinium_button'), item('esoterra_core:actinium_button')],
 	deps=['radium_barium', 'rare_earths:bank', 'electricity:hydrofluoric', 'steel:thermite', 'electrolysis:calcium'])
 
-# ---------------------------------------------------------------- 17. Titanium
+# ---------------------------------------------------------------- 17. The Pile
+# (0.132.0) the element goal's tenth stage (gen_pile; card 116's pick, a chapter of its own after Radioactivity): the
+# pile along the top two rows, from graphite through the channel, its slugs and its source to going critical, then
+# its rods, the gadolinium stop, its boilers, the zirconium cans and the fire; spent fuel down the middle into the bank
+# and out to neptunium, plutonium, technetium, promethium and the glass; polonium under the slugs, and the targets
+# climbing to the right, plutonium's to americium and curium, curium's to berkelium, californium, einsteinium and
+# fermium
+c = Chapter('pile', 'The Pile', 'Neutrons, slowed down and put to work', 'esoterra_core:fuel_channel')
+c.q('graphite', 0, 0, 'Graphite', 'Baked, then arced', [
+	"Petroleum coke kneaded hot with pitch makes green carbon blanks. Bake them {Hot} and the Arc Furnace turns them to "
+	"graphite: coke this pure, since a trace of boron would swallow the neutrons a pile runs on.",
+	"Graphite slows neutrons without catching them, and a slow neutron is the kind uranium catches best.",
+], [item('esoterra_core:graphite_block')], deps=['crude_oil:pet_coke', 'glass_lab:tar_cuts', 'hearth:hot', 'titanium:arc'])
+c.q('channel', 1, 0, 'Fuel Channels', 'Bored and lined', [
+	"A block of graphite lined with an aluminium tube is a fuel channel. Channels laid end to end make a line, and each "
+	"wants graphite on all four sides to slow its neutrons. Hanford's first pile ran 2,004 tubes like these from its "
+	"front face to its back.",
+], [item('esoterra_core:fuel_channel')], deps=['graphite', 'aluminium:aluminium'])
+c.q('slugs', 1, 1, 'Fuel Slugs', 'Uranium in a can', [
+	"A uranium ingot and an aluminium sheet make two slugs. Push one into the open end of a line and it shoves the rest "
+	"along, the last dropping out of the far end into whatever's there to catch it, as fresh slugs pushed spent ones "
+	"out of Hanford's piles into a pool.",
+	"A full line takes a push only once something in it is done. Sneak to push anyway.",
+], [item('esoterra_core:fuel_slug')], deps=['channel', 'radioactivity:uranium'])
+c.q('source', 1, -1, 'A Neutron Source', 'Something to start it', [
+	"A running pile makes its own neutrons, but a cold one can wait a long while for the first. Radium sealed in steel "
+	"with beryllium gives a steady trickle, its rays knocking neutrons out of the beryllium, which is how the neutron "
+	"was found, in 1932. Push one into a channel.",
+], [item('esoterra_core:radium_beryllium_source')],
+	deps=['channel', 'radioactivity:radium', 'electrolysis:beryllium', 'steel:steel'])
+c.q('critical', 2, 0, 'Critical', 'A chain that keeps itself going', [
+	"Each uranium atom that splits sets two or three neutrons loose, and slowed by the graphite, enough of them split "
+	"more uranium that a pile big enough keeps itself going. A cube of graphite about eight blocks a side, with lines "
+	"two blocks apart across its face, will do. The goggles say what it multiplies its neutrons by: past 1, its power "
+	"climbs until its own heat holds it back.",
+	"A running pile is as radioactive as it is powerful, so wall it in. The first went critical under the stands of a "
+	"Chicago football field on 2 December 1942, and made half a watt.",
+	"@Ponder: the Fuel Channel.",
+], [{'type': 'advancement', 'advancement': 'esoterra_core:pile/critical', 'criterion': '',
+	'title': 'Be there when a pile goes critical', 'icon': 'esoterra_core:fuel_channel'}],
+	deps=['slugs', 'source'], **MILESTONE)
+c.q('rods', 3, -1, 'Control Rods', 'Something to drink the neutrons', [
+	"A control rod is an absorber in a steel sheath. In a shaft left through a pile it drinks neutrons where they're "
+	"thickest, so it's worth most near the middle, and a piston or contraption moving rods in and out counts them as "
+	"they go.",
+	"Every rod wears as it drinks: cadmium soonest, then boron carbide and silver-indium-cadmium, and hafnium lasts so "
+	"long that submarines' reactors are held back by it.",
+], [item('esoterra_core:cadmium_control_rod')], deps=['critical', 'acids:cadmium', 'steel:steel'])
+c.q('gadolinium', 4, -1, 'The Emergency Stop', 'Gadolinium in the shaft', [
+	"Nothing stable drinks neutrons like gadolinium. A bucket of its liquor poured into a rod shaft is worth two and a "
+	"half rods a block, enough to stop a pile dead: Canada's reactors keep tanks of gadolinium solution ready to shoot "
+	"into their cores for the same job.",
+], [item('esoterra_core:gadolinium_liquor_bucket')], deps=['rods', 'rare_earths:light'])
+c.q('boilers', 3, 0, 'Steam on Top', 'Its heat, put to work', [
+	"Boilers built on a pile's top take its graphite's heat: passively from 100 °C, each block under one like a fed "
+	"Blaze Burner from 200 °C, and like a superheated one from 400 °C. The more steam they draw, the harder a pile can "
+	"run.",
+], [check()], deps=['critical', 'bloom_iron:boiler'], icon='create:steam_engine')
+c.q('zirconium', 4, 0, 'Zirconium Cans', 'For a pile run hot', [
+	"Aluminium cans give way at 400 °C, so a pile hot enough to superheat its boilers needs zirconium's, which hold to "
+	"1,200 °C and let neutrons through as freely. A Pressurizer seals them round the uranium in helium.",
+], [item('esoterra_core:zirconium_fuel_slug')],
+	deps=['boilers', 'rare_earths:zirconium', 'steel_furnace:pressurizer', 'radioactivity:leaching'])
+c.q('fire', 3, 1, 'Fire!', 'Mind the cans', [
+	"A can kept past its limit fails, and its uranium catches fire. The line smokes radioactive fallout out of its open "
+	"ends, and once the graphite's past 250 °C the fire creeps along the line and into its neighbours. Water at either "
+	"end puts the whole line out, leaving burnt slugs to push through.",
+	"Windscale's pile burned like this for three days in October 1957, until they turned water on it.",
+], [check()], deps=['critical'], icon='esoterra_core:burnt_fuel_slug')
+c.q('spent', 2, 2, 'Spent Fuel', 'Hotter out than in', [
+	"A slug that's given all it has comes out spent, full of what its uranium split into and far more radioactive than "
+	"it went in. Carry it in a Lead Pig. Hot nitric acid dissolves it into spent fuel liquor, the xenon it bred "
+	"bubbling off.",
+], [item('esoterra_core:spent_fuel_liquor_bucket')], deps=['critical', 'acids:nitric'])
+c.q('reprocessing', 3, 2, 'Reprocessing', 'What the uranium became', [
+	"A separation bank parts spent fuel liquor into uranium to go round again, plutonium, neptunium, technetium, "
+	"promethium and the fission waste.",
+], [item('esoterra_core:plutonium_liquor_bucket')], deps=['spent', 'rare_earths:bank'])
+c.q('np_pu', 4, 2, 'Neptunium and Plutonium', 'Past uranium', [
+	"Hydrofluoric acid brings each down out of its liquor as a fluoride, and calcium takes it to a button in the "
+	"Thermite Crucible, the way Los Alamos made its plutonium metal from 1944.",
+	"Neptunium was the first element past uranium, found in 1940, and plutonium followed within months: named, like "
+	"uranium, for the planets, the next two out.",
+], [item('esoterra_core:neptunium_button'), item('esoterra_core:plutonium_button')],
+	deps=['reprocessing', 'electricity:hydrofluoric', 'steel:thermite', 'electrolysis:calcium'])
+c.q('technetium', 3, 3, 'Technetium', 'The first made element', [
+	"Ammonia brings technetium out of its liquor as ammonium pertechnetate, which hydrogen in a {Searing} Steel "
+	"Furnace takes to a powder to press and sinter into a bar.",
+	"It was the first element made rather than found, in 1937, out of a strip of molybdenum from an early cyclotron, "
+	"and its name is Greek for artificial.",
+], [item('esoterra_core:technetium_bar')],
+	deps=['reprocessing', 'liquid_air:ammonia', 'electrolysis:chlorine', 'steel_furnace:steel_furnace',
+		'hard_metals:sintering'])
+c.q('promethium', 4, 3, 'Promethium', 'The missing rare earth', [
+	"The one rare earth with no stable form, so there's none to mine: it was found in 1945 among uranium's fission "
+	"products, and named for Prometheus, who stole fire from the gods. Hydrofluoric acid and lithium take it to a "
+	"button.",
+], [item('esoterra_core:promethium_button')],
+	deps=['reprocessing', 'electricity:hydrofluoric', 'steel:thermite', 'pegmatites:lithium'])
+c.q('glass', 2, 3, 'Waste into Glass', 'Locked away', [
+	"Fission waste liquor boils down in a basin to a dry calcine. Mixed with boron oxide and sand and fired {Searing}, "
+	"it melts into a block of dark glass that can't leak or spill, as France has kept its waste since 1978.",
+], [item('esoterra_core:vitrified_waste')], deps=['reprocessing', 'electricity:boron', 'hearth:searing'])
+c.q('polonium', 1, 2, 'Polonium', 'Bismuth, one step up', [
+	"Bismuth sealed in an aluminium can is a target: push it through a pile like a slug and the neutrons turn it to "
+	"polonium. Hot hydrochloric acid takes the polonium up, and it plates itself onto silver dropped in, leaving the "
+	"bismuth behind. In a {Hot} Steel Furnace a stream of argon carries it off the silver, and it comes down as a bead.",
+	"The Curies found it in 1898 and named it for Marie's Poland. It's so radioactive it glows blue.",
+], [item('esoterra_core:polonium_bead')],
+	deps=['critical', 'hearth:bismuth', 'acids:hydrochloric', 'hearth:silver', 'steel_furnace:steel_furnace',
+	     'liquid_air:argon'])
+c.q('am_cm', 5, 2, 'Americium and Curium', 'Plutonium, built up', [
+	"A plutonium button sealed in a can as a target builds up in a pile into americium and curium. The bank parts them "
+	"out of nitric acid, and barium takes each to a button, as it did for both in 1951.",
+	"Americium, named for the Americas as europium above it is for Europe, sits in smoke alarms; curium, named for the "
+	"Curies, is so radioactive it warms itself.",
+], [item('esoterra_core:americium_button'), item('esoterra_core:curium_button')],
+	deps=['np_pu', 'acids:nitric', 'rare_earths:bank', 'electrolysis:barium'])
+c.q('curium_targets', 5, 1, 'Curium Targets', 'Only where it\'s thickest', [
+	"Curium takes up neutrons only where they're thickest, past 100 kW at its channel: a pile run hard, its heat "
+	"drawn off by boilers. There it builds up into the elements past it, as curium targets do in Oak Ridge's reactor "
+	"today.",
+], [item('esoterra_core:irradiated_curium_target')], deps=['am_cm', 'boilers'])
+c.q('bk_cf', 6, 1, 'Berkelium and Californium', 'Named for where they were made', [
+	"Dissolved in nitric acid, a curium target gives the bank berkelium and californium, and lithium takes each to a "
+	"button. Both were first made at Berkeley, in 1949 and 1950.",
+	"Californium splits all by itself, so a speck sealed in steel makes the strongest of the neutron sources, and real "
+	"reactors are started on one.",
+], [item('esoterra_core:berkelium_button'), item('esoterra_core:californium_button')],
+	deps=['curium_targets', 'electricity:hydrofluoric', 'steel:thermite', 'pegmatites:lithium'])
+c.q('es_fm', 6, 2, 'Einsteinium and Fermium', 'Too little for a button', [
+	"A curium target's liquor holds the merest traces of einsteinium and fermium, too little ever to make a lump of. "
+	"The Electrolyser plates each onto a platinum disc as a film.",
+	"Both turned up in the fallout of the first hydrogen bomb, in 1952, and stayed secret until 1955. Einsteinium "
+	"glows blue in the dark by its own radioactivity.",
+], [item('esoterra_core:einsteinium_film'), item('esoterra_core:fermium_film')],
+	deps=['curium_targets', 'electrolysis:electrolyser', 'acids:pure_platinum'])
+
+# ---------------------------------------------------------------- 18. Titanium
 # salt and sodium went to Electrolysis and silicon to Electricity in 0.98.0
 c = Chapter('titanium', 'Titanium', 'The top tier, if you can keep it cool', 'esoterra_core:titanium_ingot')
 c.q('black_sand', 0, 0, 'Black Sand', 'Crushed ilmenite', [
@@ -1806,7 +1944,7 @@ c.q('ti_pressurizer', 5, 1, 'The Titanium Pressurizer', 'Four times the pace', [
 	"any titanium machine, though, so past about 128 RPM it wants a water cooler.",
 ], [item('esoterra_core:titanium_pressurizer')], deps=['ti_parts'], optional=True)
 
-# ---------------------------------------------------------------- 18. The Moon
+# ---------------------------------------------------------------- 19. The Moon
 c = Chapter('moon', 'The Moon', 'Up, across and down again', 'esoterra_core:rocket_nose')
 c.q('lox', 0, 0, 'Liquid Oxygen', 'Most of a rocket', [
 	"The liquefier takes the air column's oxygen as it takes air: squeezed, chilled and let through the Expansion "
@@ -1893,7 +2031,7 @@ c.q('fusion', 4, -0.5, 'Fusion Heater', 'Moon dust, burning', [
 	"@Ponder: the Fusion Heater.",
 ], [item('esoterra_core:fusion_heater')], deps=['rock'])
 
-# ---------------------------------------------------------------- 19. Decor, Dyes and Off-Roading
+# ---------------------------------------------------------------- 20. Decor, Dyes and Off-Roading
 # Taran, 0.94.0: decor, dyes and off-roaders in one chapter. Decor along the top, the dyes (earth colours, then the
 # coal tar dyes) on the left, the off-roader on the right.
 c = Chapter('decor', 'Decor, Dyes and Off-Roading', 'Colour, decoration and a car to drive', 'esoterra_core:offroader_wheel')
@@ -2013,7 +2151,7 @@ c.q('drive', 9, 0.5, 'Off-Roader', 'Built where it stands', [
 	deps=['wheel', 'chassis', 'engine', 'body'], **MILESTONE)
 
 
-# ---------------------------------------------------------------- 20. The Periodic Table
+# ---------------------------------------------------------------- 21. The Periodic Table
 # (0.120.0, Taran, 2026-12-10: the modpack's goal is to collect every element on the periodic table) one square per
 # element, laid out as the table from tools/elements.py, with lanthanum to lutetium and actinium to lawrencium in two
 # rows under it (card 1: a quest book chapter). Holding any pure form of an element ticks its square (card 2: any pure
@@ -2406,6 +2544,49 @@ ELEMENT_QUESTS = {
 	'uranium': ('esoterra_core:uranium_ingot', [
 		"Leached out of uraninite and freed by magnesium in a sealed can. It's named for Uranus, found eight years "
 		"before it, and its commonest kind takes about the age of the Earth to halve.",
+	]),
+	# (0.132.0) the graphite pile, the goal's tenth stage (gen_pile): what no ore holds and a pile makes
+	'technetium': ('esoterra_core:technetium_bar', [
+		"Parted out of spent fuel. It was the first element made rather than found, in 1937, and its name is Greek for "
+		"artificial.",
+	]),
+	'promethium': ('esoterra_core:promethium_button', [
+		"Parted out of spent fuel, where it was first found, in 1945: the one rare earth with nothing stable to it, "
+		"named for Prometheus, who stole fire from the gods.",
+	]),
+	'polonium': ('esoterra_core:polonium_bead', [
+		"Bismuth taken a step up in a pile. The Curies found it in 1898 and named it for Marie's Poland, and it's so "
+		"radioactive it glows blue.",
+	]),
+	'neptunium': ('esoterra_core:neptunium_button', [
+		"Parted out of spent fuel. The first element past uranium, found in 1940, it's named for the next planet out.",
+	]),
+	'plutonium': ('esoterra_core:plutonium_button', [
+		"Bred out of uranium in a pile, and parted out of its spent fuel. Named for Pluto, the planet past Neptune, as it "
+		"was then.",
+	]),
+	'americium': ('esoterra_core:americium_button', [
+		"Plutonium built up in a pile. Named for the Americas, as europium above it is for Europe, and smoke alarms "
+		"hold a speck of it.",
+	]),
+	'curium': ('esoterra_core:curium_button', [
+		"Built up beside americium in a pile. Named for the Curies, it's so radioactive that it warms itself.",
+	]),
+	'berkelium': ('esoterra_core:berkelium_button', [
+		"Curium built up further, where a pile's neutrons are thickest. Named for Berkeley, where it was first made, in "
+		"1949.",
+	]),
+	'californium': ('esoterra_core:californium_button', [
+		"Curium built up further still. Named for California, it splits all by itself, and real reactors are started "
+		"on it.",
+	]),
+	'einsteinium': ('esoterra_core:einsteinium_film', [
+		"A trace in curium targets, too little ever for a lump. It turned up in the fallout of the first hydrogen bomb, "
+		"in 1952, and is named for Einstein.",
+	]),
+	'fermium': ('esoterra_core:fermium_film', [
+		"Found beside einsteinium in the same fallout, and named for Fermi, who built the first pile. Nobody has ever "
+		"made enough of it to see.",
 	]),
 }
 

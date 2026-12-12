@@ -1,0 +1,14 @@
+{
+  "type": "esoterra_core:thermite",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:curium_charge"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:curium_button"
+    }
+  ]
+}

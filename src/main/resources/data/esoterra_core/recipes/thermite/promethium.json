@@ -1,0 +1,17 @@
+{
+  "type": "esoterra_core:thermite",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:promethium_charge"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:promethium_button"
+    },
+    {
+      "item": "esoterra_core:lithium_fluoride"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "esoterra_core:thermite",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:plutonium_charge"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:plutonium_button"
+    },
+    {
+      "item": "esoterra_core:fluorite"
+    }
+  ]
+}

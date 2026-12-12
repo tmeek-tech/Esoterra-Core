@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "X",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "X": {
+      "item": "esoterra_core:boron_carbide"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:boron_carbide_control_rod",
+    "count": 2
+  }
+}

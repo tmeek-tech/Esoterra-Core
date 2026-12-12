@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/uranium"
+    },
+    {
+      "tag": "forge:plates/zirconium"
+    },
+    {
+      "fluid": "esoterra_core:helium",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:zirconium_fuel_slug",
+      "count": 2
+    }
+  ],
+  "min_speed": 256,
+  "heat": "hot",
+  "processingTime": 100
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:americium_button"
+    },
+    {
+      "item": "esoterra_core:beryllium_pebbles"
+    },
+    {
+      "item": "esoterra_core:beryllium_pebbles"
+    },
+    {
+      "tag": "forge:plates/steel"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:americium_beryllium_source",
+    "count": 2
+  }
+}

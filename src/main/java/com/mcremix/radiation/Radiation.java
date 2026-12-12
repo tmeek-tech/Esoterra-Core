@@ -11,6 +11,7 @@ import javax.annotation.Nullable;
 import com.mcremix.McRemix;
 import com.mcremix.registry.ModUranium;
 import com.mcremix.uranium.LeadPigBlockEntity;
+import com.mcremix.pile.FuelChannelBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -272,6 +273,9 @@ public final class Radiation {
 	public static double holds(BlockEntity be, Set<Object> seen) {
 		if (be instanceof LeadPigBlockEntity pig)
 			return Radioactivity.of(pig.held()) * LEAD_PIG;
+		// a fuel channel by what it holds as burnt as it is, and a running pile's own radiation where it is (0.132.0)
+		if (be instanceof FuelChannelBlockEntity channel)
+			return channel.radioactivity();
 		double activity = 0;
 		if (be instanceof Container container) {
 			if (seen.add(container))

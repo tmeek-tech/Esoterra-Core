@@ -114,7 +114,8 @@ WHAT = {
     'beryllium': (mr('beryllium_pebbles'), []),
     'boron': (mr('boron'), []),
     # diamond, and the graphite a carbon electrode is baked to
-    'carbon': (mc('diamond', 'diamond_block') + mr('carbon_electrode'), []),
+    # (0.132.0) and the graphite a pile is built of
+    'carbon': (mc('diamond', 'diamond_block') + mr('carbon_electrode', 'graphite_block'), []),
     'nitrogen': (mr('nitrogen_ampoule'),
                  mr('nitrogen', 'hot_compressed_nitrogen', 'compressed_nitrogen', 'liquid_nitrogen')),
     'oxygen': (mr('oxygen_ampoule'), mr('oxygen', 'hot_compressed_oxygen', 'compressed_oxygen', 'liquid_oxygen')),
@@ -206,7 +207,7 @@ WHAT = {
     'osmium': (mr('osmium_powder'), []),
     'iridium': (mr('iridium_sponge'), []),
     'platinum': (mr('platinum_nugget', 'platinum_gauze', 'platinum_sponge', 'platinum_ingot', 'platinum_block',
-                    'platinum_wire'), []),
+                    'platinum_wire', 'platinum_disc'), []),
     'gold': (mc('gold_ingot', 'gold_nugget', 'gold_block') + cr('golden_sheet') + pg('golden_wire'),
              mr('molten_gold')),
     # mercury is a liquid, and its vapour is mercury too
@@ -222,7 +223,8 @@ WHAT = {
     # buttons; zirconium and hafnium as the Kroll process leaves them and as ingots; tantalum as molybdenum is
     'scandium': (mr('scandium_button'), []),
     'yttrium': (mr('yttrium_button'), []),
-    'zirconium': (mr('zirconium_sponge', 'zirconium_ingot', 'zirconium_nugget', 'zirconium_block'), []),
+    'zirconium': (mr('zirconium_sponge', 'zirconium_ingot', 'zirconium_nugget', 'zirconium_block', 'zirconium_sheet'),
+                  []),
     'niobium': (mr('niobium_button'), []),
     'lanthanum': (mr('lanthanum_ingot', 'lanthanum_nugget', 'lanthanum_block'), mr('molten_lanthanum')),
     'cerium': (mr('cerium_ingot', 'cerium_nugget', 'cerium_block'), mr('molten_cerium')),
@@ -250,6 +252,21 @@ WHAT = {
     'actinium': (mr('actinium_button'), []),
     'protactinium': (mr('protactinium_button'), []),
     'uranium': (mr('uranium_derby', 'uranium_ingot', 'uranium_nugget', 'uranium_block'), mr('molten_uranium')),
+    # (0.132.0) the graphite pile, the goal's tenth stage (gen_pile): technetium out of spent fuel as the powder
+    # hydrogen leaves of its salt, pressed and sintered into a bar; polonium as the bead silver gives up hot; neptunium,
+    # plutonium, americium, curium, promethium, berkelium and californium as the buttons calcium, barium or lithium leave
+    # of their fluorides; einsteinium and fermium, too scarce for a button, as a film on a platinum disc
+    'technetium': (mr('technetium_powder', 'pressed_technetium_bar', 'technetium_bar'), []),
+    'polonium': (mr('polonium_bead'), []),
+    'neptunium': (mr('neptunium_button'), []),
+    'plutonium': (mr('plutonium_button'), []),
+    'americium': (mr('americium_button'), []),
+    'curium': (mr('curium_button'), []),
+    'promethium': (mr('promethium_button'), []),
+    'berkelium': (mr('berkelium_button'), []),
+    'californium': (mr('californium_button'), []),
+    'einsteinium': (mr('einsteinium_film'), []),
+    'fermium': (mr('fermium_film'), []),
 }
 
 

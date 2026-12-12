@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "esoterra_core:silver_indium_cadmium_control_rod",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "esoterra_core:silver_indium_cadmium_control_rod",
+              "properties": [
+                "wear"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "esoterra_core:blocks/silver_indium_cadmium_control_rod"
+}
