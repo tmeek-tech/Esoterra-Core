@@ -131,6 +131,7 @@ public class ModFluids {
 			case LIQUID_NITROGEN -> Chemical.NITROGEN;
 			case LIQUID_OXYGEN -> Chemical.OXYGEN;
 			case LIQUID_HYDROGEN -> Chemical.HYDROGEN;
+			case LIQUID_HELIUM -> Chemical.HELIUM;
 			// the air column's heavy cut (0.123.0), nearly all krypton
 			case CRUDE_KRYPTON -> Chemical.KRYPTON;
 			default -> Chemical.AIR;

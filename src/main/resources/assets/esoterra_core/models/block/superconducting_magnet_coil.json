@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "esoterra_core:block/superconducting_magnet_coil",
+    "end": "esoterra_core:block/superconducting_magnet_coil_top"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "items": {
+    "esoterra_core:plutonium_target_wheel": 0.05,
+    "esoterra_core:americium_target_wheel": 0.3,
+    "esoterra_core:curium_target_wheel": 2.0,
+    "esoterra_core:berkelium_target_wheel": 0.3,
+    "esoterra_core:californium_target_wheel": 6.0,
+    "esoterra_core:einsteinium_target_wheel": 3.0
+  },
+  "fluids": {}
+}

@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "every_element": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "every_element"
+    ]
+  ]
+}

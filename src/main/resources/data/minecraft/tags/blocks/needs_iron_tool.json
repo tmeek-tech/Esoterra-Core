@@ -58,6 +58,14 @@
     "esoterra_core:boron_carbide_control_rod",
     "esoterra_core:cadmium_control_rod",
     "esoterra_core:silver_indium_cadmium_control_rod",
-    "esoterra_core:hafnium_control_rod"
+    "esoterra_core:hafnium_control_rod",
+    "esoterra_core:copper_magnet_coil",
+    "esoterra_core:superconducting_magnet_coil",
+    "esoterra_core:dee_chamber",
+    "esoterra_core:rf_resonator",
+    "esoterra_core:ion_source",
+    "esoterra_core:target_chamber",
+    "esoterra_core:cyclotron",
+    "esoterra_core:cyclotron_part"
   ]
 }

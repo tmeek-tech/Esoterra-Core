@@ -1,0 +1,16 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "esoterra_core:target_wheel"
+    },
+    {
+      "item": "esoterra_core:californium_button"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:californium_target_wheel"
+    }
+  ]
+}

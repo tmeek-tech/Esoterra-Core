@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "esoterra_core:block/rf_resonator",
+    "end": "esoterra_core:block/rf_resonator_top"
+  }
+}

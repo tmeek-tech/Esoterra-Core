@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:accelerating",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:elements/calcium"
+    },
+    {
+      "item": "esoterra_core:plutonium_target_wheel"
+    },
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:flerovium_atom_trap"
+    }
+  ],
+  "beam": "calcium",
+  "minutes": 24,
+  "superconducting": true
+}

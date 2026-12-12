@@ -38,6 +38,7 @@ import com.mcremix.registry.ModPegmatites;
 import com.mcremix.registry.ModRareEarthUses;
 import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModSilicon;
+import com.mcremix.registry.ModAccelerator;
 import com.mcremix.registry.ModPile;
 import com.mcremix.registry.ModPileUses;
 import com.mcremix.registry.ModUranium;
@@ -220,6 +221,21 @@ public class ModPonderPlugin implements PonderPlugin {
 			.addStoryBoard("radioisotope_generator/intro", RtgScenes::intro, PowerGridPonderTags.ELECTRIC_DEVICES);
 		entries.forComponents(ModPileUses.POLONIUM_HEATER)
 			.addStoryBoard("polonium_heater/intro", RtgScenes::heater, HEAT);
+		// (0.134.0) the accelerator: a cyclotron built and run, a superconducting one kept cold by liquid helium, and the
+		// Atom Trap, for the machines, the coils, the wheels and the traps
+		entries.forComponents(ModAccelerator.CYCLOTRON_ITEM, ModAccelerator.RF_RESONATOR, ModAccelerator.ION_SOURCE,
+				ModAccelerator.DEE_CHAMBER, ModAccelerator.TARGET_CHAMBER, ModAccelerator.COPPER_MAGNET_COIL,
+				ModAccelerator.TARGET_WHEEL)
+			.addStoryBoard("cyclotron/intro", AcceleratorScenes::cyclotron, PowerGridPonderTags.ELECTRIC_DEVICES)
+			.addStoryBoard("cyclotron/helium", AcceleratorScenes::helium, PowerGridPonderTags.ELECTRIC_DEVICES);
+		entries.forComponents(ModAccelerator.SUPERCONDUCTING_CYCLOTRON_ITEM, ModAccelerator.SUPERCONDUCTING_MAGNET_COIL,
+				ModFluids.chemical(Chemical.LIQUID_HELIUM).bucket())
+			.addStoryBoard("cyclotron/helium", AcceleratorScenes::helium, PowerGridPonderTags.ELECTRIC_DEVICES)
+			.addStoryBoard("cyclotron/intro", AcceleratorScenes::cyclotron, PowerGridPonderTags.ELECTRIC_DEVICES);
+		entries.forComponents(ModAccelerator.ATOM_TRAP)
+			.addStoryBoard("atom_trap/intro", AcceleratorScenes::trap);
+		entries.forComponents(ModAccelerator.TRAPS.values().toArray(ItemProviderEntry[]::new))
+			.addStoryBoard("atom_trap/intro", AcceleratorScenes::trap);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
 		entries.forComponents(ModBlocks.KILN, tar, spirit)

@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:accelerating",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:elements/calcium"
+    },
+    {
+      "item": "esoterra_core:californium_target_wheel"
+    },
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:oganesson_atom_trap"
+    }
+  ],
+  "beam": "calcium",
+  "minutes": 40,
+  "superconducting": true
+}

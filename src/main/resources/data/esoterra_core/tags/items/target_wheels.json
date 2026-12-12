@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:gold_target_wheel",
+    "esoterra_core:lead_target_wheel",
+    "esoterra_core:bismuth_target_wheel",
+    "esoterra_core:plutonium_target_wheel",
+    "esoterra_core:americium_target_wheel",
+    "esoterra_core:curium_target_wheel",
+    "esoterra_core:berkelium_target_wheel",
+    "esoterra_core:californium_target_wheel",
+    "esoterra_core:einsteinium_target_wheel"
+  ]
+}

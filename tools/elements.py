@@ -105,7 +105,9 @@ WHAT = {
                  mr('hydrogen', 'hot_compressed_hydrogen', 'compressed_hydrogen', 'liquid_hydrogen')),
     # helium-3 from the moon's dust (0.54.0): helium, a neutron short
     # (0.131.0) and helium itself, which uraninite gives off dissolving in acid (gen_uranium)
-    'helium': (mr('helium_3_ampoule', 'helium_ampoule'), mr('helium_3', 'helium')),
+    # (0.134.0) and helium squeezed and liquefied to keep a superconducting cyclotron's coils cold (gen_accelerator)
+    'helium': (mr('helium_3_ampoule', 'helium_ampoule'),
+               mr('helium_3', 'helium', 'hot_compressed_helium', 'compressed_helium', 'liquid_helium')),
     # (0.128.0) the pegmatites, the goal's seventh stage (gen_pegmatites): lithium, the lightest metal, as ingots,
     # nuggets and blocks, and its melt
     'lithium': (mr('lithium_ingot', 'lithium_nugget', 'lithium_block'), mr('molten_lithium')),
@@ -267,6 +269,12 @@ WHAT = {
     'californium': (mr('californium_button'), []),
     'einsteinium': (mr('einsteinium_film'), []),
     'fermium': (mr('fermium_film'), []),
+    # (0.134.0) the accelerator, the goal's last stage (gen_accelerator): astatine, francium and every element past
+    # fermium, made an atom at a time where a cyclotron's beam strikes a target wheel, each kept in an Atom Trap
+    **{name: (mr(name + '_atom_trap'), []) for name in (
+        'astatine', 'francium', 'mendelevium', 'nobelium', 'lawrencium', 'rutherfordium', 'dubnium', 'seaborgium',
+        'bohrium', 'hassium', 'meitnerium', 'darmstadtium', 'roentgenium', 'copernicium', 'nihonium', 'flerovium',
+        'moscovium', 'livermorium', 'tennessine', 'oganesson')},
 }
 
 

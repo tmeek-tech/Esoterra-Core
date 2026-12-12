@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:accelerating",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:elements/iron"
+    },
+    {
+      "item": "esoterra_core:lead_target_wheel"
+    },
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:hassium_atom_trap"
+    }
+  ],
+  "beam": "iron",
+  "minutes": 18,
+  "superconducting": true
+}

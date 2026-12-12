@@ -1,5 +1,6 @@
 package com.mcremix.client;
 
+import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -70,11 +71,12 @@ public class ArcFurnaceEffects {
 
 	/** A sound that keeps playing where it was started while its furnace's arc burns. */
 	private static class Sound extends AbstractTickableSoundInstance {
-		private final ArcFurnaceBlockEntity be;
+		/** Held weakly, as the map holds it, or the map could never let a furnace go, nor its world (0.134.0). */
+		private final WeakReference<ArcFurnaceBlockEntity> be;
 
 		private Sound(ArcFurnaceBlockEntity be, SoundEvent event, Vec3 at, float volume) {
 			super(event, SoundSource.BLOCKS, be.getLevel().random);
-			this.be = be;
+			this.be = new WeakReference<>(be);
 			x = at.x;
 			y = at.y;
 			z = at.z;
@@ -96,7 +98,8 @@ public class ArcFurnaceEffects {
 
 		@Override
 		public void tick() {
-			if (be.isRemoved() || be.status() != Status.WORKING)
+			ArcFurnaceBlockEntity furnace = be.get();
+			if (furnace == null || furnace.isRemoved() || furnace.status() != Status.WORKING)
 				stop();
 		}
 	}

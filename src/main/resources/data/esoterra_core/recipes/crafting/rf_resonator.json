@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CTC",
+    "WKW",
+    "CTC"
+  ],
+  "key": {
+    "C": {
+      "tag": "forge:plates/copper"
+    },
+    "T": {
+      "item": "powergrid:triode"
+    },
+    "W": {
+      "item": "powergrid:copper_coil"
+    },
+    "K": {
+      "item": "powergrid:conductive_casing"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:rf_resonator"
+  }
+}

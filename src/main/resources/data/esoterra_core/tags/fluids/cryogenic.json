@@ -4,6 +4,7 @@
     "esoterra_core:liquid_air",
     "esoterra_core:liquid_nitrogen",
     "esoterra_core:liquid_oxygen",
-    "esoterra_core:liquid_hydrogen"
+    "esoterra_core:liquid_hydrogen",
+    "esoterra_core:liquid_helium"
   ]
 }

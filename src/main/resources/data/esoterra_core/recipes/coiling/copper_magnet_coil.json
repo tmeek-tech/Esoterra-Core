@@ -1,0 +1,30 @@
+{
+  "type": "esoterra_core:coiling",
+  "processingTime": 240,
+  "colour": "#c8794a",
+  "ingredients": [
+    {
+      "tag": "forge:wires/copper"
+    },
+    {
+      "tag": "forge:wires/copper"
+    },
+    {
+      "tag": "forge:wires/copper"
+    },
+    {
+      "tag": "forge:wires/copper"
+    },
+    {
+      "tag": "forge:plates/iron"
+    },
+    {
+      "tag": "forge:plates/iron"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:copper_magnet_coil"
+    }
+  ]
+}

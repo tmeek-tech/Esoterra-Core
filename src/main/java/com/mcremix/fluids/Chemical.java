@@ -705,6 +705,22 @@ public enum Chemical {
 	 * out of a uranium mineral dissolving in acid, as it bubbles out of uraninite here.
 	 */
 	HELIUM("helium", 0xFFF6F0EC, MapColor.NONE, 0, 9, 290, true, true),
+	// the accelerator (0.134.0, the element goal's last stage, card 131's pick): helium liquefied to keep superconducting
+	// coils cold, squeezed, chilled and let through the expansion valve as hydrogen is, but chilled first with liquid
+	// hydrogen, as Kamerlingh Onnes did at Leiden in 1908
+	/** Helium squeezed hot in a Pressurizer, for the liquefier. */
+	HOT_COMPRESSED_HELIUM("hot_compressed_helium", 0xFFF4EEEA, MapColor.NONE, 1, 9, 420, true, true),
+	/**
+	 * Squeezed helium chilled on coolant. Let through an expansion valve it warms rather than cools, as helium does above
+	 * about 40 K, so the valve takes it only with liquid hydrogen chilling it first.
+	 */
+	COMPRESSED_HELIUM("compressed_helium", 0xFFF2EEEC, MapColor.NONE, 1, 9, 290, true, true),
+	/**
+	 * Helium liquefied at 4 K, the coldest liquid there is: so thin and clear it barely shows in its tank, and a tank
+	 * of it weighs an eighth of one of water. Superconducting coils sit in it, and with none left they warm and stop.
+	 * Spilt, it boils away at once.
+	 */
+	LIQUID_HELIUM("liquid_helium", 0xFFF2F4FA, MapColor.SNOW, 125, 3, 4, true),
 	// the graphite pile (0.132.0, the element goal's tenth stage): spent fuel and irradiated targets taken up in nitric
 	// acid, the element liquors the separation bank parts out of them, the waste left, and polonium in hydrochloric acid
 	/**

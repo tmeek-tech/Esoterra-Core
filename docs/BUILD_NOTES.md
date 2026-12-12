@@ -13181,3 +13181,114 @@ are Claude's picks and can change. A generator's power never falls (plutonium-23
 days, to halve). A carried heater item gives off what it held when broken, not what it holds now. Stages 8 to 10 are
 not in `docs/FEATURES.md` yet. Esoterra: Depths loaded with it and the jar on a real Forge server were not tried.
 Stage 11, the accelerator and the Atom Trap, is next.
+
+## 174. The accelerator and the Atom Trap: astatine, francium and mendelevium to oganesson (0.134.0)
+
+The element goal's eleventh and last stage (`design/periodic-table.md`, "The accelerator"), on dev e7b37401 (0.133.0).
+With it every one of the 118 elements can be held. Cards 129 to 142 (memory: element-goal-stage-11) went up at about
+07:35 UTC on 2026-12-12; none is answered yet, so all of this is built on Claude's pick of each and can change. The
+generator is `tools/gen_accelerator.py`, run after `gen_pile_uses`, with the drawings in `tools/art_accelerator.py`;
+the code is in the `accelerator` package and the registry `ModAccelerator`.
+
+- **The Cyclotron** (cards 129 and 138): a magnet five blocks square and three high, built of ordinary blocks and
+  formed when the last goes in, as the Arc Furnace is (`CyclotronLayout`, a `Blueprint`): two plates of Create's
+  industrial iron on four corner pillars, a ring of eight Magnet Coils round the pole of each, and in the middle layer
+  the Dee Chamber between the poles, the RF Resonator in the west side with the machine's two terminals, the Ion Source
+  at the back, the Target Chamber in front with the trap port in its face, and an iron viewport east: 39 industrial
+  iron, 16 coils and the four machines. The Dee Chamber is copper and steel vacuum-sealed Hot, sealed when it is made,
+  so a cyclotron needs no pump, on the moon or off it. Broken, it comes apart into what it was built of, and its core
+  drops the wheel, the traps and the feed it held.
+- **Power** (card 132): wired across a supply as a battery is, it takes what it needs at any voltage, up to 50 A: the
+  resonator 2 kW for a light beam and 6 kW for a heavy one, and copper coils 6 kW more. A copper cyclotron draws 8 kW,
+  so it needs 160 V or more; on less than 95% of its need it waits, "Supply too weak".
+- **The coils** (cards 130 and 131): Copper Magnet Coils, four of Power Grid's copper wires coiled round two iron
+  sheets, bend the light beams, helium to oxygen. Superconducting Magnet Coils bend the heavy ones too, calcium to
+  zinc, and draw nothing, but only cold: niobium and titanium pressed into a billet and melted into one metal in the Arc
+  Furnace, drawn in a copper jacket into four Niobium-Titanium Wire, and four wires vacuum-sealed in a cryostat of two
+  steel and two aluminium sheets. The cyclotron's cryostat holds 1,000 mB of Liquid Helium, piped or poured in by the
+  bucket; on 100 mB or more its coils are cold. It boils a millibucket every 5 seconds, beam or not, and gives the
+  helium back for a pump to take away and liquefy again; what it has no room for (1,000 mB) goes into the air.
+- **Liquid helium** (card 131): helium squeezed in a Pressurizer at 256 RPM or more, cooled in a condenser, and let
+  through an Expansion Valve chilled by liquid hydrogen piped into a side, a millibucket boiling off for each made, as
+  Kamerlingh Onnes first liquefied helium at Leiden in 1908 with liquid hydrogen. A valve left holding the other chill
+  (liquid nitrogen, from making hydrogen) boils it away, 5 mB a tick, while it waits for its own.
+- **The beam** (card 135): the Ion Source takes the beam's element in any pure form its element tag holds, a nugget's
+  worth (an ingot nine, a block 81, a wire two) or a millibucket of its gas making two minutes of beam, from up to
+  1,000 mB in its tank; nothing that holds a fluid, a flask or a bucket, is taken as feed.
+- **Targets** (card 136): a Target Wheel is four titanium sheets round a shaft, two a craft, coated on a Deployer with a
+  gold, lead or bismuth ingot or with the pile's plutonium, americium, curium, berkelium or californium buttons or
+  einsteinium film. The beam wears it a point a minute, and after six hours of beam it is a bare wheel again, to be
+  coated anew; a worn one can't be mended two to one in a grid. The actinide wheels give off what their buttons do.
+- **The pairs** (cards 133 and 134, the design's twenty, beam on target, minutes of beam an atom by the real odds):
+  helium on bismuth makes astatine (1), oxygen on gold francium (2), helium on einsteinium mendelevium (4), carbon on
+  curium nobelium (5), boron on californium lawrencium (6), carbon, nitrogen and oxygen on californium rutherfordium,
+  dubnium and seaborgium (8, 10, 14); with superconducting coils, chromium on bismuth bohrium (16), iron on lead and on
+  bismuth hassium and meitnerium (18, 24), nickel darmstadtium and roentgenium (28, 30), zinc copernicium and nihonium
+  (40, 60, the slowest), and calcium on plutonium, americium, curium, berkelium and californium flerovium, moscovium,
+  livermorium, tennessine and oganesson (24, 22, 30, 34, 40): about seven hours of beam for one of each. The atoms
+  come steadily, and the goggles say how far the next one is and how soon it comes.
+- **The Atom Trap** (cards 139 and 140): a glass cell vacuum-sealed round two gold-plated Ring Electrodes (a gold
+  nugget deployed onto a copper sheet makes two) between two Samarium-Cobalt Discs (stage 8's samarium-cobalt field
+  magnet sawn into eight), on an etched die. A cyclotron takes up to 16 empty ones at its front, by hand or funnel, and
+  puts each filled one out of its port into a chest, funnel or belt in front, or keeps up to 16 waiting for a hand. A
+  filled trap is its element to the goal, the element tags and the quests; it stands or hangs like a lantern, gives
+  light 4, and its atom loops round inside in its element's colour, set down or as an item (`AtomGlow`). Its tooltip
+  names the isotope and how long it would last outside. Broken, it drops as it was.
+- **Radiation** (card 137): while the beam runs the target chamber gives off 3 a block away, on top of its wheel's own
+  (a californium wheel's 6).
+- **Every Element and the credits** (card 141): holding the 118th element earns Every Element, the book's last quest,
+  and the credits roll on that player's screen (`FinaleNetwork`, `FinaleScreen`): the title over the periodic table
+  lighting a square at a time in the order of the elements' numbers, to the game's own end music, a chime on the last;
+  then the table rolls up and away, and a line for each stage, the mod and its author, what it is built on and "Thanks
+  for playing." roll after it, about a minute in all; space rolls them faster and Esc leaves. A player who held the last
+  element before this was in the game gets it on joining.
+- **Goggles**: the coils (copper: "beams of helium to oxygen"; superconducting: "any beam", and whether cold, on how
+  much helium), what it is making and how far along, when the next atom comes, the beam's element and the minutes of
+  feed in, the wheel and its hours of beam left, its power of its need at what voltage, and the traps empty and filled.
+- **JEI**: an Accelerating category, a page for each pair: the beam's element in every form the source takes, the
+  wheel, an empty trap, the minutes an atom and the coils it needs. **Ponder**: `cyclotron/intro` ("Making new elements
+  in a Cyclotron"): built a layer at a time, wired, loaded at the front and the back, run, an atom out into a chest,
+  goggles and radiation; `cyclotron/helium` ("Superconducting coils and liquid helium"): its lower coils shown before the
+  rest goes over them, liquid helium in, boiling off; `atom_trap/intro` ("Keeping one atom: the Atom Trap"): an empty
+  trap, a filled one and one hanging from a post.
+- **Quests** (card 142): The Accelerator, a chapter of 13 after The Pile (Magnet Coils, The Machines, The Cyclotron,
+  Target Wheels, The Atom Trap, One Atom, Light Beams, Niobium-Titanium, Superconducting Coils, Liquid Helium,
+  Superconducting Cyclotron, Lead and Bismuth, Calcium on the Pile's Metals); the periodic table's last twenty squares;
+  and Every Element (22 chapters, 430 quests).
+- **Fixed on the way** (one review round): a flask of liquid helium in the ion source's slot was taken as feed; an
+  Expansion Valve left holding liquid nitrogen never took liquid hydrogen for helium; the helium boiled off past the
+  cyclotron's 1,000 mB was lost without a trace (vented as gas now); the goggles counted feed of another element as
+  beam; a recipe with a misspelt beam element crashed the recipe load (a JSON error now); worn wheels could be mended
+  two to one in a crafting grid; the cyclotron's, the Arc Furnace's and the car's looping sounds kept their block
+  entity or car alive after it was gone (they hold it weakly now); and a field nothing read. The Ponder audit found the
+  trap scene cut off at the top, two texts of the helium scene over its buttons and the intro's chest never shown.
+  The README's and FEATURES.md's counts: 430 quests in 22 chapters, and all 118 elements in reach.
+
+**Checked** on 2026-12-12: `./gradlew build`: `esoterra-core-1.20.1-0.134.0.jar`, 14,905,446 bytes, SHA-256
+`77a2d427…ef54f363`, its `mods.toml` 0.134.0, holding the `accelerator` classes, `radioactivity/accelerator.json` and
+the three Ponder structures, and no test code. GameTests 950 of 950 plain, 950 of 950 with `-Pquests` and 958 of 958
+with `-Pcompanions`, after the review's fixes and the Ponder changes; the first plain run's one failure,
+`everyMultiblockComesApartIntoWhatItWasBuiltOf` counting eight multiblocks where there are ten now, fixed. Eleven new
+tests in `AcceleratorTests`: both cyclotrons form when the last block goes in and come apart into their blocks and what
+they held; a copper one at 400 V runs at 8 kW making astatine, lit and radioactive as it should be, and puts a filled
+trap into the chest in front; at 100 V it is too weak and unwired it has no power; copper coils refuse liquid helium
+and heavy beams, and superconducting ones wait warm until liquid helium is in, then run at 6 kW making oganesson, boil
+2 mB in 200 ticks and give the helium up to a pump; a wheel wears bare in six hours and can't be mended in a grid; hands
+load and empty it, a flask and a copper ingot refused; traps keep their atom standing, hanging and broken, and count as
+their element; the twenty pairs add up and a misspelt beam is a JSON error; the 118th element earns Every Element once;
+and helium liquefies through a valve chilled by liquid hydrogen, one left with liquid nitrogen boiling it off first. The
+generators write the same bytes run again (`gen_assets.py`; `gen_quests.py`, 22 chapters and 430 quests). In a dev
+client a copper and a superconducting cyclotron built block by block formed; wired by hand with copper wire to sources
+at 400 V the copper one read "Making: Trapped Astatine Atom, 38% ... Next atom in 36 s ... Power: 8.0 kW of 8.0 kW, at
+400 V" through goggles and put an astatine trap into the chest in front, and the superconducting one "Making: Trapped
+Oganesson Atom, 6% ... Next atom in 37 min ... Coils cold: 695 mB of liquid helium (100 to stay cold) ... Power: 6.0 kW
+of 6.0 kW", frost on its coils. Earning the 118th element's advancement rolled the credits, back to the world after
+about a minute, and twenty filled traps on a shelf glowed by night. The Ponder audit played the three scenes through,
+every text keyframed, with no problems on the final scenes. Pictures in `builds/screenshots/0.134.0`.
+
+**Known gaps** (not to fix unless asked): cards 129 to 142 are unanswered, so the cyclotron's form, the coils, the
+helium loop, the power, the rate, the atoms' arrival, the feed, the wheels, the radiation, the vacuum, the trap's look
+and recipe, the finale and the quests' place are Claude's picks and can change. A Ponder level runs no circuit and no
+beam, so the scenes set what a cyclotron shows themselves. A trapped atom never decays, as the trap's text says. Stages
+8 to 10 are not in `docs/FEATURES.md` yet. Esoterra: Depths loaded with it and the jar on a real Forge server were not
+tried. This was the last stage: the goal is whole.

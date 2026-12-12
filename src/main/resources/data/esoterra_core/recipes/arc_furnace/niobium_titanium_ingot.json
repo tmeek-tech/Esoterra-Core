@@ -1,0 +1,14 @@
+{
+  "type": "esoterra_core:arc_furnace",
+  "energy": 48000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:niobium_titanium_billet"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:niobium_titanium_ingot"
+    }
+  ]
+}

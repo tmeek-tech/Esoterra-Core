@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:accelerating",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:elements/zinc"
+    },
+    {
+      "item": "esoterra_core:bismuth_target_wheel"
+    },
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:nihonium_atom_trap"
+    }
+  ],
+  "beam": "zinc",
+  "minutes": 60,
+  "superconducting": true
+}

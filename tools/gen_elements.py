@@ -101,6 +101,12 @@ def advancements():
             'criteria': {'holds': {'trigger': 'esoterra_core:holds_element', 'conditions': {'element': name}}},
             'requirements': [['holds']],
         })
+    # (0.134.0) the goal itself: given by element.EveryElement once every element's own is earned, when the credits
+    # roll (card 141's pick); the quest book's Every Element reads it. No display either.
+    G.write_json(G.data('esoterra_core', 'advancements', 'every_element.json'), {
+        'criteria': {'every_element': {'trigger': 'minecraft:impossible'}},
+        'requirements': [['every_element']],
+    })
 
 
 # what each gas's ampoule says beside its Bohr model: the colour of its tint, and why

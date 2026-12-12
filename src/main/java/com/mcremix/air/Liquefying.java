@@ -36,9 +36,12 @@ public final class Liquefying {
 		// its second fuel (0.54.0): hydrogen only cools as it expands once it is colder than about 200 K, so liquid
 		// nitrogen chills it first, as real hydrogen liquefiers do
 		new Liquefied(Chemical.COMPRESSED_HYDROGEN, Chemical.LIQUID_HYDROGEN, Chemical.HYDROGEN,
-			Chemical.LIQUID_NITROGEN));
+			Chemical.LIQUID_NITROGEN),
+		// the accelerator's coolant (0.134.0): helium only cools as it expands once it is colder than about 40 K, so liquid
+		// hydrogen chills it first, as at Leiden in 1908
+		new Liquefied(Chemical.COMPRESSED_HELIUM, Chemical.LIQUID_HELIUM, Chemical.HELIUM, Chemical.LIQUID_HYDROGEN));
 
-	/** Whether the valve keeps this to chill what it liquefies: liquid nitrogen. */
+	/** Whether the valve keeps this to chill what it liquefies: liquid nitrogen, or liquid hydrogen. */
 	public static boolean chills(FluidStack stack) {
 		if (stack.isEmpty())
 			return false;
@@ -47,6 +50,14 @@ public final class Liquefying {
 	}
 
 	private Liquefying() {}
+
+	/** The gas a chill boils into as it chills: the gas it was liquefied from. */
+	public static Chemical boilsInto(Chemical chill) {
+		for (Liquefied each : ALL)
+			if (each.liquid() == chill)
+				return each.gas();
+		return Chemical.NITROGEN;
+	}
 
 	/** What {@code fluid} liquefies into, or null if the valve does not take it. */
 	@Nullable

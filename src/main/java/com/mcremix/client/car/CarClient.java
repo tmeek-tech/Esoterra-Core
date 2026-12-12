@@ -1,5 +1,6 @@
 package com.mcremix.client.car;
 
+import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -189,13 +190,14 @@ public final class CarClient {
 	static class EngineSound extends AbstractTickableSoundInstance {
 		/** The engine speed each loop was recorded at, and where the crossfade starts and ends. */
 		private static final float LOW_RPM = 1000, HIGH_RPM = 4400, FADE_FROM = 1800, FADE_TO = 4400;
-		private final OffRoader car;
+		/** Held weakly, as the map holds it, or the map could never let a car go, nor its world (0.134.0). */
+		private final WeakReference<OffRoader> car;
 		private final boolean high;
 		private final float lowRpm = LOW_RPM, highRpm = HIGH_RPM, fadeFrom = FADE_FROM, fadeTo = FADE_TO;
 
 		EngineSound(OffRoader car, SoundEvent sound, boolean high) {
 			super(sound, SoundSource.NEUTRAL, SoundInstance.createUnseededRandom());
-			this.car = car;
+			this.car = new WeakReference<>(car);
 			this.high = high;
 			looping = true;
 			delay = 0;
@@ -209,11 +211,12 @@ public final class CarClient {
 
 		@Override
 		public void tick() {
-			float rpm = (float) car.engineRpm();
-			if (car.isRemoved() || rpm <= 0) {
+			OffRoader car = this.car.get();
+			if (car == null || car.isRemoved() || car.engineRpm() <= 0) {
 				stop();
 				return;
 			}
+			float rpm = (float) car.engineRpm();
 			x = car.getX();
 			y = car.getY();
 			z = car.getZ();
