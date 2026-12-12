@@ -129,7 +129,9 @@ public class FormulaTests {
 		// spent fuel's liquor and its waste hold every fission product, the target liquors three to five actinides, and
 		// polonium's liquor bismuth's chloride with polonium's in it (0.132.0)
 		Chemical.SPENT_FUEL_LIQUOR, Chemical.FISSION_WASTE_LIQUOR, Chemical.PLUTONIUM_TARGET_LIQUOR,
-		Chemical.CURIUM_TARGET_LIQUOR, Chemical.POLONIUM_LIQUOR);
+		Chemical.CURIUM_TARGET_LIQUOR, Chemical.POLONIUM_LIQUOR,
+		// a neptunium target's liquor holds its neptunium, the plutonium-238 made in it and fission products (0.133.0)
+		Chemical.NEPTUNIUM_TARGET_LIQUOR);
 
 	/**
 	 * The chemicals that are elements on their own, which show their Bohr models (0.118.0; mercury since 0.121.0,

@@ -13095,3 +13095,89 @@ waste, the stop, the quests' place and when the uses come are Claude's picks and
 chunks runs as the part that is loaded. Rods count only in the pile's own box. The RTG and polonium heater are
 card 117's next build (0.133.0). Esoterra: Depths loaded with it and the jar on a real Forge server were not tried.
 Stage 1's bismuth sprinkler plugs, in card 6's table, are still to come.
+
+## 173. The pile put to use: the radioisotope generator and the polonium heater (0.133.0)
+
+Stage 10's uses (`design/periodic-table.md`: "Nuclear battery | Pu, Te | power with no fuel, for the moon" and
+"Polonium heater | Po | heat with no fuel, for a few months"), built on card 117's pick right after 0.132.0, on dev
+5be6ffa5. Cards 118 to 128 (memory: element-goal-stage-10-uses) went up at about 05:50 UTC on 2026-12-12; none is
+answered yet, so all of this is built on Claude's pick of each and can change. The generator is
+`tools/gen_pile_uses.py`, run after `gen_pile`, with the drawings in `tools/art_pile_uses.py` and the oxide and lead
+telluride in `gen_chem_items`; the code is in the `rtg` package and the registry `ModPileUses`.
+
+- **Plutonium-238** (card 118): a neptunium button and an aluminium sheet make a **Neptunium Target**, pushed through a
+  pile in place of a slug like the other targets, its 100 MJ of neutrons making it an **Irradiated Neptunium
+  Target**. In 250 mB of nitric acid, mixed heated, it gives 250 mB of **Neptunium Target Liquor**, which the separation
+  bank parts into 40 mB of **Plutonium-238 Liquor** at its first cell and 60 mB of neptunium liquor at its third, to go
+  round again (its fission waste, at a fourth, is lost from a bank of three). 100 mB of the liquor boiled down heated is
+  **Plutonium-238 Oxide**, pressed into a pellet and sintered in a Sintering Clamp (100 kJ at 2 kW or more) into a
+  **Plutonium-238 Pellet** that glows by its own heat. A heat source takes two and a half targets, about one neptunium
+  button once the neptunium has come back. Oak Ridge makes NASA's plutonium-238 the same way, from neptunium oxide
+  targets in its reactor.
+- **The heat source** (card 123): a pellet, an iridium sponge and a graphite block make a **Plutonium-238 Heat
+  Source**, the pellet clad in iridium and packed in graphite, as NASA's General Purpose Heat Source modules are: 2 kW of
+  heat.
+- **Thermocouples** (card 122): a lead ingot and tellurium vacuum-sealed at Hot (from 128 RPM) make two **Lead
+  Telluride**; hot-pressed (heated) with iodine it makes two **N-Type Lead Telluride Legs**, with 10 mB of molten sodium
+  two **P-Type**; an N leg, a P leg and a copper sheet make a **Thermoelectric Couple**.
+- **The Radioisotope Generator** (cards 119 to 121 and 124): four couples round a steel sheet in four aluminium
+  sheets. A heat source in hand goes in, one only, and the sight port on its top glows; a wrench takes it out into the
+  pockets, and broken, it drops it. Its + and - terminals on top are wired as a battery's: it is a 56 V source behind
+  6.3 ohms, so it gives the most, 124 W, to whatever takes 28 V, as Curiosity's MMRTG gave about 110 W at 28 V when new.
+  It sheds its heat through its four finned sides, and each against anything solid (anything a player would bump into:
+  air, the moon's vacuum, water, plants and wires leave a side open) costs a quarter of its power, its voltage falling
+  as the square root of its open fins; all four blocked, it makes nothing. Its heat source gives off 0.25 a block away,
+  so living beside one fills about a third of the haze (`Radiating`, read by `Radiation.holds`). It never runs down:
+  plutonium-238 takes 88 years to halve.
+- **The Polonium Heater** (cards 125 to 127): six steel sheets round two glass panes. Polonium beads in hand go in, up
+  to four beads' worth: over two it is Searing, over one Hot, over half a bead Warm, and then cold. Polonium-210 halves
+  every 138 game days by the world's clock, loaded or not, set down or carried, so four fresh beads keep it Searing for
+  138 days, Hot for the next 138 and Warm for 138 more; more go in as it fades, while there is room, and a bead that
+  will not fit tells the player how many days until it will. Whatever stands on it takes its heat as from a fire of that
+  heat (`HeatSources`): a basin heated as on a fed blaze burner when Searing, a boiler as one heat, a Furnace, a crucible
+  or any heated device; but it is no fire, and a bellows fans nothing on it. Through its four round windows the air
+  round its capsule glows blue, as polonium's rays light the air, and the capsule red to yellow with its heat; it gives
+  light 3, 5 and 7. Its casing lets out a hundredth of its beads' rays, 0.16 on four. Broken, it keeps its polonium and
+  when it was fed, its item saying how much it holds and how hot that is; set down again it is that hot at once. A
+  spent one comes away bare and stacks with new ones.
+- **Goggles**: the generator's heat source, its fins clear, the most it can give and at what voltage, and what it gives
+  now ("Nothing drawing on it" with nothing wired); the heater's polonium in beads' worth, its heat, the days until it
+  falls a step, and the half-life.
+- **JEI**: a page each. **Ponder**: `radioisotope_generator/intro` ("Power with no fuel"): the heat source set in by
+  hand, the terminals, the radiation, two blocks of bricks against its fins, and the wrench; `polonium_heater/intro`
+  ("Heat with no fuel"): four beads fed in, a basin set on it, and the heater fading Hot, Warm and cold.
+- **Quests** (card 128): five in The Pile after their elements: Polonium Heater, Plutonium-238, A Heat Source,
+  Thermocouples and Nuclear Battery, a milestone (21 chapters, 396 quests). Checked: Lunokhod 1 kept warm through the
+  lunar nights by a polonium-210 heater in 1970; Seebeck's effect, 1821; the 768 thermocouples of Curiosity's MMRTG;
+  Apollo 13's SNAP-27 fuel cask fell back with the lander into the Tonga Trench, with no release ever found; Apollo's
+  crews loaded their SNAP-27s by hand on the moon; plutonium-238 gives about 0.57 W a gram, near 300 times
+  plutonium-239's 1.9 mW; lead telluride made in sealed evacuated quartz, doped N by iodine and P by sodium.
+- **Fixed on the way**: a polonium heater counted as a fire a bellows could fan (`HeatSources.fireAt`); the generator's
+  goggles said "Giving 0 W at 56.0 V" with nothing wired; the Ponder audit found both scenes' lamp cut off at the top
+  (drawn at 1.2 now). The README's and FEATURES.md's counts of quests and reachable elements were three stages behind:
+  396 quests in 21 chapters and 98 elements now.
+
+**Checked** on 2026-12-12: `./gradlew build`: `esoterra-core-1.20.1-0.133.0.jar`, 14,599,385 bytes, SHA-256
+`431794f7…45f4e93c`, its `mods.toml` 0.133.0, holding the `rtg` classes, `radioactivity/pile_uses.json` and the two
+Ponder structures, and no test code. GameTests 939 of 939 with `-Pquests` and 947 of 947 with `-Pcompanions`; plain 936
+of 939, its failures a formula missing for the two new liquors (plutonium-238's is plutonium nitrate, the target's a
+mixture), stage 8's count of the bank's recipes (ten now) and stage 7's rubidium test (a flake: it passed run again with
+the other two, 13 of 13). Ten new tests in `PileUseTests`: wired to a source at 28 V a generator gives 124 W at 28 V,
+with two sides against stone 62 W at 19.8 V, and empty nothing; it takes one heat source by hand, refuses a second and
+gives it up to a wrench; broken, it drops its heat source; it radiates 0.25 a block off; a heater on four beads is
+Searing, a basin on it heated as on a blaze burner and a boiler at one heat, and Hot, Warm and cold a half-life apart;
+it fades by the clock (2.83 beads half a half-life on); it takes four beads and two more a half-life on; broken, it
+keeps its polonium, set down Searing at once, and a spent one stacks; it lets out 0.16 on four beads and a Furnace on
+it is Searing with no fire to fan; and the routes to the heat source, the couples, the generator and the heater. The
+generators write the same bytes run again (`gen_assets.py`; `gen_quests.py`, 21 chapters and 396 quests). In a dev
+client a loaded generator wired by hand to a source at 28 V read "Giving 124 W at 28.0 V" through goggles, and with
+stone bricks against two sides "Fins clear: 2 of 4 ... Giving 62 W at 20.0 V"; heaters set at 0.8, 1.6 and 3.6 beads'
+worth showed Warm, Hot and Searing, the last "Down to Hot in 117 days". The Ponder audit played both scenes through,
+every text keyframed, with no problems. Pictures in `builds/screenshots/0.133.0`.
+
+**Known gaps** (not to fix unless asked): cards 118 to 128 are unanswered, so the fuel, the power, the fins, the
+radiation, the couples, the heat source, the loading, the heater's heat, its fading, the beads and the quests' place
+are Claude's picks and can change. A generator's power never falls (plutonium-238 would take 88 years, 32,000 game
+days, to halve). A carried heater item gives off what it held when broken, not what it holds now. Stages 8 to 10 are
+not in `docs/FEATURES.md` yet. Esoterra: Depths loaded with it and the jar on a real Forge server were not tried.
+Stage 11, the accelerator and the Atom Trap, is next.

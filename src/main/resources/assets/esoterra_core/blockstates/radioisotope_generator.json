@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "loaded=false": {
+      "model": "esoterra_core:block/radioisotope_generator"
+    },
+    "loaded=true": {
+      "model": "esoterra_core:block/radioisotope_generator_loaded"
+    }
+  }
+}

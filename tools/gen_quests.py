@@ -1892,6 +1892,45 @@ c.q('es_fm', 6, 2, 'Einsteinium and Fermium', 'Too little for a button', [
 	"glows blue in the dark by its own radioactivity.",
 ], [item('esoterra_core:einsteinium_film'), item('esoterra_core:fermium_film')],
 	deps=['curium_targets', 'electrolysis:electrolyser', 'acids:pure_platinum'])
+# (0.133.0) the pile's uses (gen_pile_uses; card 128's pick, after their elements): the polonium heater under polonium,
+# and along the bottom right plutonium-238 out of neptunium targets, its heat source, and the thermocouples, meeting in
+# the Radioisotope Generator
+c.q('heater', 1, 3, 'Polonium Heater', 'Warm for a few months', [
+	"Polonium beads set into a steel drum give off heat with no fuel and no power, and whatever stands on it takes it "
+	"as from a fire: {Searing} past two beads' worth, {Hot} past one, {Warm} past half a bead.",
+	"Polonium halves every 138 days, so a heater cools a step at a time: top it up as it fades. Lunokhod 1 kept warm "
+	"through the moon's nights on one, in 1970.",
+	"@Ponder: the Polonium Heater.",
+], [item('esoterra_core:polonium_heater')], deps=['polonium', 'steel:steel'])
+c.q('pu238', 5, 3, 'Plutonium-238', 'Neptunium, one step up', [
+	"A neptunium button sealed in a can is a target too, and each neutron it takes makes it plutonium-238, three "
+	"hundred times hotter than the plutonium-239 from spent fuel. Hot nitric acid takes it up, and a bank of three cells "
+	"parts it from the neptunium the neutrons missed, to go round again.",
+	"Boil its liquor dry to the oxide, then press and sinter it: the pellet glows by its own heat. Oak Ridge makes "
+	"NASA's the same way, from neptunium targets in its reactor.",
+], [item('esoterra_core:plutonium_238_pellet')],
+	deps=['np_pu', 'acids:nitric', 'rare_earths:bank', 'hard_metals:sintering', 'hearth:searing'])
+c.q('heat_source', 6, 3, 'A Heat Source', 'Iridium, then graphite', [
+	"Seal a pellet in iridium and pack it in graphite, as NASA's are: the iridium holds it in, and the graphite takes "
+	"the knocks. Apollo 13 never landed, and its generator's fuel cask fell back through the air with the lander. It "
+	"lies in the Tonga Trench, and no plutonium has ever been found leaking from it.",
+], [item('esoterra_core:plutonium_238_heat_source')], deps=['pu238', 'acids:residue'])
+c.q('couples', 6, 4, 'Thermocouples', 'Heat in, current out', [
+	"Lead and tellurium sealed in a vacuum over a {Hot} fire melt together into lead telluride. Hot-pressed with a "
+	"pinch of iodine it carries current by spare electrons, N-type; with a little molten sodium, by holes, P-type.",
+	"An N leg and a P leg joined by a copper strap make a couple: heat the strap and a current flows, as Seebeck found "
+	"in 1821. Curiosity's generator carries 768 of them.",
+], [item('esoterra_core:thermoelectric_couple')],
+	deps=['glass_lab:tellurium', 'hearth:tin_lead', 'glass_lab:iodine', 'electrolysis:sodium', 'electricity:vacuum',
+		'hearth:searing'])
+c.q('rtg', 7, 3.5, 'Nuclear Battery', 'Power with no fuel', [
+	"Four couples round a steel core with aluminium fins make a Radioisotope Generator. Set a heat source into it by "
+	"hand and it gives about 124 W, for good: plutonium-238 takes 88 years to halve.",
+	"Its fins shed the heat, so keep its sides clear: each one against something solid costs a quarter. Apollo's crews "
+	"set theirs going by hand on the moon, and they ran the experiments left there for years.",
+	"@Ponder: the Radioisotope Generator.",
+], [item('esoterra_core:radioisotope_generator')],
+	deps=['heat_source', 'couples', 'aluminium:aluminium', 'steel:steel'], **MILESTONE)
 
 # ---------------------------------------------------------------- 18. Titanium
 # salt and sodium went to Electrolysis and silicon to Electricity in 0.98.0

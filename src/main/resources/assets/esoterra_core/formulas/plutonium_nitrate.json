@@ -1,7 +1,8 @@
 {
   "formula": "Pu(NO3)4 in H2O",
   "fluids": [
-    "esoterra_core:plutonium_liquor"
+    "esoterra_core:plutonium_liquor",
+    "esoterra_core:plutonium_238_liquor"
   ],
   "atoms": [
     {

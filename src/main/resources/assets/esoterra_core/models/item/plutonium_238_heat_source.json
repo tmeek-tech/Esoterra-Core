@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "esoterra_core:item/plutonium_238_heat_source"
+  }
+}

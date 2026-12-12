@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "esoterra_core:irradiated_neptunium_target"
+    },
+    {
+      "fluid": "esoterra_core:nitric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:neptunium_target_liquor",
+      "amount": 250
+    }
+  ]
+}

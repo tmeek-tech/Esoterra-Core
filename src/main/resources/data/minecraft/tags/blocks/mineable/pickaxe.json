@@ -813,6 +813,8 @@
     "esoterra_core:boron_carbide_control_rod",
     "esoterra_core:cadmium_control_rod",
     "esoterra_core:silver_indium_cadmium_control_rod",
-    "esoterra_core:hafnium_control_rod"
+    "esoterra_core:hafnium_control_rod",
+    "esoterra_core:radioisotope_generator",
+    "esoterra_core:polonium_heater"
   ]
 }

@@ -16,6 +16,8 @@ import com.mcremix.fluids.DiazoSalts;
 import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.oven.BeehiveOven;
 import com.mcremix.oven.BeehiveOvenBlockEntity;
+import com.mcremix.rtg.PoloniumHeaterBlock;
+import com.mcremix.rtg.PoloniumHeaterBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -67,6 +69,10 @@ public abstract class BasinBlockEntityMixin {
 			BeehiveOvenBlockEntity oven = part.core();
 			cir.setReturnValue(oven == null ? BlazeBurnerBlock.HeatLevel.NONE : oven.basinHeat());
 		}
+		// a polonium heater heats a basin as a fire of its heat would (0.133.0): Searing as a fed blaze burner
+		else if (below instanceof PoloniumHeaterBlockEntity heater
+			&& heater.getBlockState().hasProperty(PoloniumHeaterBlock.HEAT))
+			cir.setReturnValue(KilnBlockEntity.basinHeatOf(heater.getBlockState().getValue(PoloniumHeaterBlock.HEAT)));
 	}
 
 	// called from the constructor, before the basin's own fields are set, so the vent finds its tanks only when used

@@ -448,6 +448,10 @@ POWDERS = {
                        {'clumps': 3, 'dots': [((0x5E, 0x4E, 0x3E), 8)]}),
     'waste_glass_batch': ((0xD6, 0xCA, 0xB2), (0.004, -0.006), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.12,
                           {'dots': [((0x7C, 0x68, 0x52), 10), ((0xF4, 0xF4, 0xF0), 6)]}),
+    # the pile's uses (0.133.0): plutonium-238's oxide a dark olive, as plutonium dioxide is, a few grains in it glowing
+    # orange from their own heat
+    'plutonium_238_oxide': ((0x6E, 0x6A, 0x48), (0.006, -0.004), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.14,
+                            {'clumps': 2, 'dots': [((0xE8, 0x8A, 0x40), 5)]}),
 }
 
 
@@ -616,6 +620,11 @@ CRYSTALS = {
                               [('chunk', 7, 2), ('chunk_small', 2, 4), ('chunk', 9, 7), ('chunk_big', 1, 7)], 0),
     # the old metals (0.121.0): grey arsenic, brittle steel-grey crystals with a bright metallic face; arsenopyrite,
     # silver-white prisms, rhombic in section, as it grows in gold quartz; cinnabar, vermilion rhombs
+    # (0.133.0) lead telluride, fused under vacuum: cubic grains with a metal's shine, the faintly warm white of
+    # altaite, the mineral it is
+    'lead_telluride': ((0x96, 0x96, 0x90), (-0.002, -0.010),
+                       [('chunk_small', 3, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8),
+                        ('chunk_big', 5, 7)], 0),
     'arsenic': ((0x8C, 0x90, 0x98), (-0.004, -0.010),
                 [('chunk_small', 3, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8), ('chunk_big', 5, 7)],
                 0),

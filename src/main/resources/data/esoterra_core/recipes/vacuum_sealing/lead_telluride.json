@@ -1,0 +1,20 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/lead"
+    },
+    {
+      "item": "esoterra_core:tellurium"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:lead_telluride",
+      "count": 2
+    }
+  ],
+  "min_speed": 128,
+  "heat": "hot",
+  "processingTime": 100
+}
