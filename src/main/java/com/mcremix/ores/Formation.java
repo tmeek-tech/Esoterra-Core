@@ -219,7 +219,26 @@ enum Formation {
 	 */
 	PEGMATITE(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.SPODUMENE).in(OwnRock.PEGMATITE)
 		.accessory(Mineral.LEPIDOLITE, 0.3).core(Mineral.POLLUCITE, 0.25).cell(224).biomes("pegmatite", 0.6, 0.25)
-		.y(-32, 64).below(1).size(16, 28, 12, 22, 1.2, 2.4).dip(70, 90).fill(0.32));
+		.y(-32, 64).below(1).size(16, 28, 12, 22, 1.2, 2.4).dip(70, 90).fill(0.32)),
+
+	// -------------------------------------------------- uranium (0.131.0, the element goal's ninth stage)
+	/**
+	 * Pitchblende veins: steep thin sheets of black uraninite deep in the deepslate and granite, as the veins of
+	 * Jáchymov and Shinkolobwe run, in a world without Esoterra: Depths' deep layers; in one with them, in the Blue
+	 * Reaches ({@link #URANINITE_DEEP}). Mostly too deep to reach the Upper Caves.
+	 */
+	URANINITE(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.URANINITE).cell(240).chance(0.45).y(-60, -12)
+		.onlyWhereBottomAbove(UpperCaves.FLOOR - 1).size(12, 22, 10, 18, 0.8, 1.4).dip(60, 90).fill(0.6)),
+	/** The Blue Reaches' pitchblende, in longer veins, two to a cell, through their deepslate, tuff and asurine. */
+	URANINITE_DEEP(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.URANINITE).cell(208).chance(0.6).y(-264, -96)
+		.stack(2).size(16, 28, 12, 24, 0.9, 1.6).dip(55, 90).fill(0.65)),
+	/**
+	 * Carnotite: canary-yellow crusts in a bed through the sandstone and terracotta a few blocks under badlands, as the
+	 * Colorado Plateau's roll fronts lie, where America's radium was mined from 1910. Wide and thin, and never at the
+	 * surface (no hints).
+	 */
+	CARNOTITE(new Spec(Shape.BED, Pattern.SPECKS, Mineral.CARNOTITE).cell(176).biomes("carnotite", 0.7, 0)
+		.depth(4, 22).size(14, 24, 1, 2, 10, 18).undulate(2).dip(6).fill(0.45));
 
 	/**
 	 * The order bodies are drawn in: the kimberlite pipes first, then the marble lenses, then the rest. A body only

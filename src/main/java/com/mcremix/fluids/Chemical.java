@@ -664,7 +664,46 @@ public enum Chemical {
 	/** Zircon's briquettes chlorinated Blazing: zirconium tetrachloride, a white vapour that fumes in damp air. */
 	ZIRCONIUM_TETRACHLORIDE("zirconium_tetrachloride", 0xFFF2F0EA, MapColor.NONE, 8, 12, 300, true, true),
 	/** Hafnia's briquettes chlorinated the same way. */
-	HAFNIUM_TETRACHLORIDE("hafnium_tetrachloride", 0xFFF0F0EE, MapColor.NONE, 11, 12, 300, true, true);
+	HAFNIUM_TETRACHLORIDE("hafnium_tetrachloride", 0xFFF0F0EE, MapColor.NONE, 11, 12, 300, true, true),
+	// the uranium ores (0.131.0, the element goal's ninth stage): what uraninite and carnotite give in acid, what the
+	// residue left of them gives, radium in water and in mercury, the gases radium gives off, and helium
+	/**
+	 * Uraninite or carnotite taken up in sulfuric acid: uranyl sulfate in water, a clear yellow-green. Caustic soda
+	 * brings its uranium down as yellowcake.
+	 */
+	URANIUM_LIQUOR("uranium_liquor", 0xFFD6E07A, MapColor.COLOR_YELLOW, 1150, 1100, 300, true),
+	/**
+	 * Uraninite's leach residue taken up in hydrochloric acid, once its radium has gone out with barium: a murky grey
+	 * liquor holding the last traces of protactinium and actinium, which the separation bank finds.
+	 */
+	TAILINGS_LIQUOR("tailings_liquor", 0xFFB6B0A4, MapColor.TERRACOTTA_WHITE, 1150, 1100, 300, true),
+	/** Protactinium's fluoride in water, as the separation bank parts it out of the tailings liquor. */
+	PROTACTINIUM_LIQUOR("protactinium_liquor", 0xFFEEEEE8, MapColor.SNOW, 1150, 1100, 300, true),
+	/** Actinium's chloride in water, parted out the same way: so radioactive it glows a faint blue. */
+	ACTINIUM_LIQUOR("actinium_liquor", 0xFFE4ECF8, MapColor.SNOW, 1150, 1100, 300, true),
+	/**
+	 * Radium chloride in water: clear, with the faint blue glow the Curies saw in their shed at night. Left in a vat it
+	 * fills the vat's top with radon-laden gas ({@link com.mcremix.uranium.Emanation}), and the Electrolyser takes its
+	 * radium into mercury.
+	 */
+	RADIUM_SOLUTION("radium_solution", 0xFFE2ECF8, MapColor.SNOW, 1050, 1000, 300, true),
+	/** Radium taken up in the mercury of the Electrolyser's cathode, as Curie and Debierne took it in 1910. */
+	RADIUM_AMALGAM("radium_amalgam", 0xFFBEC0C4, MapColor.METAL, 13000, 1700, 300, false),
+	/**
+	 * What gathers over radium solution in a vat: the hydrogen and oxygen its rays split from the water, laden with
+	 * radon, the "emanation" Rutherford named. Liquid nitrogen freezes the radon out of it.
+	 */
+	RADIUM_EMANATION("radium_emanation", 0xFFEEF0F6, MapColor.NONE, 1, 10, 290, true, true),
+	/**
+	 * Radon, the heaviest gas there is, and radioactive: half of it is gone in four days. Let loose it is an unseen
+	 * cloud that sinks and lingers, as it gathers in still cave air over uranium ore ({@link RadonCloud}).
+	 */
+	RADON("radon", 0xFFF2ECEE, MapColor.NONE, 10, 10, 290, true, true),
+	/**
+	 * Helium, the light gas the sun was found to hold before anything on Earth did: in 1895 Ramsay found it bubbling
+	 * out of a uranium mineral dissolving in acid, as it bubbles out of uraninite here.
+	 */
+	HELIUM("helium", 0xFFF6F0EC, MapColor.NONE, 0, 9, 290, true, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */
@@ -730,6 +769,9 @@ public enum Chemical {
 	public int light() {
 		if (this == MOLTEN_SULFUR || this == INDIGO_MELT)
 			return 6;
+		// (0.131.0) radium's and actinium's solutions glow a faint blue
+		if (this == RADIUM_SOLUTION || this == ACTINIUM_LIQUOR)
+			return 3;
 		return FluidHeat.fromKelvin(temperature).ordinal() >= HeatLevel.HOT.ordinal() ? 12 : 0;
 	}
 
