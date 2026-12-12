@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:ybco_blend"
+    },
+    {
+      "fluid": "esoterra_core:oxygen",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:ybco"
+    }
+  ],
+  "heatRequirement": "heated"
+}

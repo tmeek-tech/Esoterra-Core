@@ -1605,6 +1605,54 @@ c.q('buttons', 4, 1, 'Calcium Buttons', 'A fluoride and a spark', [
 	"@Ponder: the Thermite Crucible.",
 ], [item('esoterra_core:yttrium_button')],
 	deps=['heavy', 'steel:thermite', 'electrolysis:calcium', 'electricity:hydrofluoric'])
+# (0.130.0) the stage's uses (gen_rare_earth_uses; card 89's pick, in this chapter after each use's elements): the
+# field magnets right of the cast metals that give their neodymium, the hot-running ones under them, by the buttons'
+# dysprosium; YBCO under the buttons, out of xenotime's yttrium (its line passing between the buttons and niobium), and
+# the cable right of it; the gas lamp over the cast metals, beside thorium, out of monazite's thorium and cerium
+c.q('magnets', 5, -1, 'Field Magnets', 'A field for nothing', [
+	"Melt neodymium with iron and boron at {Blazing}, and hydrogen bursts the alloy to powder. Pressed onto a steel "
+	"plate and sintered in the Sintering Clamp, it's a field magnet with no field yet: an Electromagnet drawing 5 A or "
+	"more gives it one.",
+	"Set round a generator's rotors in place of windings, magnets give a stronger field for no current at all, which "
+	"is why most electric cars' motors are built round them. The voltage then follows the speed alone.",
+	"Heat weakens them, and past 80 °C what they lose stays lost till an Electromagnet tops them up. The generator's "
+	"own current warms them, and so does anything hot beside them.",
+	"@Ponder: field magnets.",
+	"@Goggles on a magnet show its field and heat.",
+], [item('esoterra_core:neodymium_field_magnet')],
+	deps=['cast', 'electrolysis:boron', 'steel_furnace:blazing', 'hard_metals:sintering'])
+c.q('hot_magnets', 5, 0, 'Magnets That Take the Heat', 'Dysprosium in the melt', [
+	"A dysprosium button in the melt makes a magnet a touch weaker but good to 180 °C, which is why the hot-running "
+	"motors of electric cars carry dysprosium. Samarium and cobalt, with iron, copper and zirconium, hold to 300 °C, if "
+	"weaker still.",
+], [item('esoterra_core:neodymium_dysprosium_field_magnet')], deps=['magnets', 'buttons'], optional=True)
+c.q('ybco', 4, 2, 'YBCO', 'One, two, three', [
+	"Boil yttrium liquor dry for yttria, stir barium sulfide with soda ash and water for barium carbonate, and fire "
+	"copper {Hot} to its black oxide. One, two and three of them make a blend that, heated in oxygen, turns to YBCO: "
+	"short of that oxygen it never superconducts.",
+	"Found in 1987, it was the first thing to superconduct in a bath of liquid nitrogen, which is all the cold its "
+	"cable needs.",
+], [item('esoterra_core:ybco')], deps=['heavy', 'electrolysis:barium', 'glass_lab:caustic', 'liquid_air:oxygen'])
+c.q('cable', 5, 2, 'Superconducting Cable', 'No resistance, no limit', [
+	"Lay YBCO and a silver cap on nickel plate for tape, wind two round copper on the Coil Winder, and vacuum-seal the "
+	"core in aluminium for cable. Lay it as you would pipe, with a Cable Termination on each end to take Power Grid's "
+	"wires.",
+	"Pump liquid nitrogen into any termination. Cold, every termination on the cable is one with the rest, with no "
+	"resistance and no current limit, which let a kilometre of it under a German city do a 110,000-volt line's work at "
+	"10,000 volts from 2014. Run dry, it quenches, and the terminations part till it's cold again.",
+	"@Ponder: superconducting cable.",
+	"@Goggles on a termination show its nitrogen.",
+], [item('esoterra_core:superconducting_cable'), item('esoterra_core:cable_termination')],
+	deps=['ybco', 'hard_metals:nickel', 'hearth:silver', 'electricity:vacuum', 'aluminium:aluminium',
+		'liquid_air:nitrogen'], **MILESTONE)
+c.q('gas_lamp', 4, -2, 'The Gas Lamp', 'Light from an ash', [
+	"Stir cotton stockings into thorium and ceric hydroxides in nitric acid for gas mantles. Fit one to a Gas Lamp and "
+	"pipe it fuel gas, methane, hydrogen or ethylene.",
+	"Lit, the stocking burns away to an ash of thoria with a pinch of ceria. Pure thoria barely glows, but the pinch "
+	"makes it shine white, light 15 to a bare flame's 8, and lit streets so from the 1890s into the 1930s. The ash "
+	"crumbles if the lamp is broken, and a redstone signal shuts the gas off.",
+	"@Ponder: the Gas Lamp.",
+], [item('esoterra_core:gas_mantle'), item('esoterra_core:gas_lamp')], deps=['light', 'acids:nitric'])
 
 # ---------------------------------------------------------------- 16. Titanium
 # salt and sodium went to Electrolysis and silicon to Electricity in 0.98.0

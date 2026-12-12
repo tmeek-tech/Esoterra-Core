@@ -1,0 +1,29 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:yttria"
+    },
+    {
+      "item": "esoterra_core:barium_carbonate"
+    },
+    {
+      "item": "esoterra_core:barium_carbonate"
+    },
+    {
+      "item": "esoterra_core:copper_oxide"
+    },
+    {
+      "item": "esoterra_core:copper_oxide"
+    },
+    {
+      "item": "esoterra_core:copper_oxide"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:ybco_blend",
+      "count": 2
+    }
+  ]
+}

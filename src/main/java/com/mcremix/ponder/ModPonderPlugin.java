@@ -35,6 +35,7 @@ import com.mcremix.registry.ModRefineryUses;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModPegmatites;
+import com.mcremix.registry.ModRareEarthUses;
 import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModSilicon;
 import com.simibubi.create.AllBlocks;
@@ -173,6 +174,20 @@ public class ModPonderPlugin implements PonderPlugin {
 				AllCreatePonderTags.KINETIC_APPLIANCES);
 		entries.forComponents(ModRareEarths.NIOBIUM_THERMITE)
 			.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
+		// (0.130.0) what the rare earths are for: field magnets round a generator's rotors, and the pressed magnets the
+		// Sintering Clamp makes them of; superconducting cable and its terminations; the Gas Lamp and its mantle
+		entries.forComponents(ModRareEarthUses.NEODYMIUM_FIELD_MAGNET, ModRareEarthUses.NEODYMIUM_DYSPROSIUM_FIELD_MAGNET,
+				ModRareEarthUses.SAMARIUM_COBALT_FIELD_MAGNET)
+			.addStoryBoard("field_magnet/intro", FieldMagnetScenes::intro, PowerGridPonderTags.GENERATOR_ASSEMBLY);
+		entries.forComponents(ModRareEarthUses.PRESSED_NEODYMIUM_MAGNET, ModRareEarthUses.PRESSED_NEODYMIUM_DYSPROSIUM_MAGNET,
+				ModRareEarthUses.PRESSED_SAMARIUM_COBALT_MAGNET)
+			.addStoryBoard("sintering_clamp/intro", SinteringScenes::intro, PowerGridPonderTags.ELECTRIC_DEVICES);
+		entries.forComponents(ModRareEarthUses.SUPERCONDUCTING_CABLE, ModRareEarthUses.CABLE_TERMINATION)
+			.addStoryBoard("superconducting_cable/intro", SuperconductorScenes::intro,
+				PowerGridPonderTags.ELECTRIC_DEVICES);
+		entries.forComponents(ModRareEarthUses.GAS_LAMP, ModRareEarthUses.GAS_MANTLE)
+			.addStoryBoard("gas_lamp/intro", GasLampScenes::intro, AllCreatePonderTags.DECORATION,
+				AllCreatePonderTags.FLUIDS);
 		for (String element : ModRareEarths.CALCIUM_REDUCED)
 			helper.forComponents(McRemix.asResource(element + "_charge"))
 				.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
@@ -544,7 +559,15 @@ public class ModPonderPlugin implements PonderPlugin {
 			.add(ModRefineryUses.FLOW_CELL)
 			.add(ModHardMetals.NICHROME_HEATER)
 			.add(ModHardMetals.TUNGSTEN_HEATER)
-			.add(ModHardMetals.SINTERING_CLAMP);
+			.add(ModHardMetals.SINTERING_CLAMP)
+			.add(ModRareEarthUses.CABLE_TERMINATION)
+			.add(ModRareEarthUses.SUPERCONDUCTING_CABLE);
+		entries.addToTag(PowerGridPonderTags.GENERATOR_ASSEMBLY)
+			.add(ModRareEarthUses.NEODYMIUM_FIELD_MAGNET)
+			.add(ModRareEarthUses.NEODYMIUM_DYSPROSIUM_FIELD_MAGNET)
+			.add(ModRareEarthUses.SAMARIUM_COBALT_FIELD_MAGNET);
+		entries.addToTag(AllCreatePonderTags.DECORATION)
+			.add(ModRareEarthUses.GAS_LAMP);
 		entries.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)
 			.add(ModBlocks.BELLOWS)
 			.add(ModBlocks.CRUCIBLE)

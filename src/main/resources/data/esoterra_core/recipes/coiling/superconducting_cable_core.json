@@ -1,0 +1,21 @@
+{
+  "type": "esoterra_core:coiling",
+  "processingTime": 200,
+  "colour": "#d6dadf",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/copper"
+    },
+    {
+      "item": "esoterra_core:superconducting_tape"
+    },
+    {
+      "item": "esoterra_core:superconducting_tape"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:superconducting_cable_core"
+    }
+  ]
+}

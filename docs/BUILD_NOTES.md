@@ -12704,3 +12704,127 @@ not played in a world (GameTests drive them on creative sources). Esoterra: Dept
 Forge server were not tried. Stage 1's bismuth sprinkler plugs, in card 6's table, were never built and are still to
 come. The uses card 76 picked (neodymium, dysprosium and samarium magnets, an yttrium superconducting cable, thorium and
 cerium gas mantles) are 0.130.0's.
+
+## 170. The rare earths put to use: field magnets, superconducting cable and the gas lamp (0.130.0)
+
+Stage 8's uses, as card 76's pick has them: built right after the stage (0.129.0), in the same thread, on dev 74568fc3.
+Cards 79 to 89 (what magnets go into, how heat harms them, how they are made, how the cable joins its ends, what a warm
+cable does, how much nitrogen it boils off, how the cable is made, the gas lamp, its mantle, what the mantle is made of
+and where the quests go; memory: element-goal-stage-8-uses) went up at about 22:15 UTC on 2026-12-11. None is answered
+yet, so this is built on Claude's pick of each. The generator is `tools/gen_rare_earth_uses.py`, run after
+`gen_rare_earths`, with the drawings in `tools/art_rare_earth_uses.py` and the powders in `gen_chem_items`; the code is
+in the `magnets`, `superconductor` and `gaslamp` packages, three mixins into Power Grid and the registry
+`ModRareEarthUses`.
+
+- **Field magnets** (card 79; `magnets/FieldMagnetBlock`, `FieldMagnetBlockEntity`, `MagnetKind`): a rare-earth magnet on
+  a steel yoke, set beside a Power Grid rotor in place of a winding, its face toward the rotor. A rotor reads it as it
+  reads a winding (`mixin/InductionRotorBlockEntityMixin`; the large rotor's twelve places two blocks out through
+  `LargeRotorWindingSupplierMixin`), each side a quarter of the rotor's field, but with no current spent on it, and
+  stronger than a winding's 10.5 at saturation: **neodymium** 14, **neodymium-dysprosium** 13.5, **samarium-cobalt**
+  11.5. So a generator on magnets gives volts the moment it turns, field times its speed in radians a second (four
+  neodymium magnets at 32 rpm, about 47 V), and its voltage follows its speed alone, as nothing turns a magnet's field
+  down: a permanent-magnet generator, the kind in most electric cars' motors.
+- **Heat** (card 80): warm, a magnet gives up a share of its field a degree (neodymium 0.12%, with dysprosium 0.11%,
+  samarium-cobalt 0.03%) and gets it back as it cools; past its kind's limit (80 °C, 180 °C, 300 °C) it loses
+  magnetization for good, all of it at its Curie point (310 °C, 350 °C, 820 °C). Its temperature is Power Grid's own
+  thermal behaviour, so fans, heat sinks and water coolers cool it as any device; the rotor it faces warms it by an
+  eighth of the rotor's copper loss, and anything hot beside it by half a watt for each degree it is hotter, read as the
+  Thermocouple reads a block. Broken, a magnet keeps what it has left on the item. Goggles on one show its field, how
+  magnetized it is and how hot, with the temperature past which it is harmed.
+- **Making them** (card 81): neodymium, three iron and a boron melted together Blazing into four flakes of **Neodymium
+  Magnet Alloy** (with a dysprosium button besides, the dysprosium alloy; samarium, three cobalt powders, an iron ingot
+  and nuggets of copper and zirconium, samarium-cobalt's); 50 mB of hydrogen bursts a flake into **Magnet Powder**, as
+  magnet makers crumble theirs; four powders compacted onto a steel plate make a **Pressed Magnet**, which the
+  Sintering Clamp sinters (40 kJ at 1 kW or more, samarium-cobalt 50 kJ) into a field magnet with no field yet. Power
+  Grid's Electromagnet magnetizes it only drawing 5 A or more, twice what it needs for anything else
+  (`magnets/StrongField`, `mixin/ElectromagnetBlockEntityMixin`), as rare-earth magnets hold their field so hard that
+  factories magnetize them with a pulse from a bank of capacitors; a magnet heat has spent goes back under it the same
+  way, and one with all its magnetization is left be.
+- **Superconducting cable** (cards 82 and 85; `superconductor/SuperconductingCableBlock`): yttria boiled out of the
+  bank's yttrium liquor, **Barium Carbonate** (witherite) from barium sulfide, soda ash and water, and black **Copper
+  Oxide** fired Hot from copper: one, two and three of them, the 1-2-3 that names it, make **YBCO Blend**, stirred in a
+  heated basin with 100 mB of oxygen into **YBCO**, which needs its seventh oxygen to superconduct. A nickel plate given YBCO and a silver
+  nugget and pressed is two **Superconducting Tapes**; two coiled round a copper ingot make a **Cable Core**, vacuum
+  sealed Hot in two aluminium plates into four blocks of **Superconducting Cable**, laid like a pipe, joining any cable
+  or termination beside it. A **Cable Termination** (two of Power Grid's heavy connectors, five aluminium plates and a
+  cable) is where a cable meets Power Grid's wires: an aluminium cryostat with a bushing on top for each terminal,
+  positive west, negative east, cable joining its sides and foot, a port drawn on each side a cable joins.
+- **Cold, the terminations are one** (cards 82 to 84; `CableNetwork`, `CableTerminationBlockEntity`): each termination
+  holds a bucket of liquid nitrogen, piped into any side but its top, and nothing draws it out. Once a second the
+  cable's leader (its lowest termination, then furthest north, then west) traces the cable and boils off a millibucket
+  for each block of cable every 30 seconds and one a second at each termination, from all its terminations' tanks, the
+  fullest first. Five seconds after the nitrogen starts holding out, the cable is cold: the leader links each of its
+  terminals to the same terminal of every other termination, so they are all the same two points of the circuit, with
+  no limit to the current. Run dry, the cable quenches at once and the links go (card 83): each termination is two
+  terminals of its own until the cable is cold again. Frost shows on a cold termination, and goggles show whether it is
+  cold, how many others it is one with over how many blocks of cable, its nitrogen and the boil-off.
+- **The gas lamp** (cards 86 to 88; `gaslamp/GasLampBlock`, `GasLampBlockEntity`): a square brass lantern on a burner
+  (a brass plate, two glass panes, two brass nuggets and a fluid pipe), standing on a block or pipe or hanging under
+  one. It burns any gas that burns clean (`esoterra_core:lamp_gases`: fuel gas, methane, hydrogen and ethylene), piped
+  in through its stem only, a millibucket every 20 seconds, lighting itself whenever it has gas and shutting at a
+  redstone signal. Bare, its flame gives light 8. A **Gas Mantle** (four cotton stockings, each of two strings, soaked
+  in thorium hydroxide and ceric hydroxide in 100 mB of nitric acid: thoria with a pinch of ceria, as Welsbach's
+  mantles were) goes over the burner by hand; the first time it lights the cloth burns away in two seconds, smoking,
+  and leaves a mesh of thoria ash glowing white, light 15. The ash is too fragile to keep: breaking the lamp loses it,
+  while a mantle not yet lit comes back.
+- **Ponder**: `field_magnet/intro` ("Building a generator on rare-earth magnets", under Power Grid's generator tag): a
+  generator whose rotors have magnets round them in place of windings, heat taking their field, and an Electromagnet
+  magnetizing a new one on a depot; `superconducting_cable/intro` ("Carrying power with no loss in superconducting
+  cable"): a cable between two terminations, a source on one and a motor on the other, nitrogen pumped in, the frost,
+  the motor running, and the quench; `gas_lamp/intro` ("Lighting the streets with gas"): a post of brass pipe with a
+  lamp standing on it and one hanging off its arm, lit bare, then a mantle burning to the ash that outshines the bare
+  flame beside it.
+- **Quests** (card 89): five in The Rare Earths after the elements each use takes: Field Magnets, Magnets That Take the
+  Heat (optional), YBCO, Superconducting Cable (a milestone) and The Gas Lamp (19 chapters, 339 quests). Every fact in
+  them, the tooltips and the Ponder was checked: most electric cars' motors built round neodymium-iron-boron magnets, and
+  their hot-running ones carrying dysprosium; hydrogen bursting the alloy into powder, as magnet makers do; YBCO found
+  in 1987, superconducting at 93 K, the first thing to in a bath of liquid nitrogen; a kilometre of superconducting
+  cable in Essen doing a 110,000-volt line's work at 10,000 volts from 2014; pure thoria barely glowing and a pinch of
+  ceria making it shine; gas mantles lighting streets from the 1890s into the 1930s.
+- **Fixed on the way**: the new GameTests found that a quenched cable left its far termination joined, 46 A still
+  reaching an Electrolyser through it. The terminations first joined as Power Grid's commutators do, all sharing the
+  leader's two terminals, and parted by taking terminals of their own again; but Power Grid moves every wire on a shared
+  terminal together, so a parted termination took the others' wires with it, or left its own behind. The leader now
+  links the terminations with Power Grid's plain wires of a ten-thousandth of an ohm (a fifteenth of one copper wire's,
+  a hundredth of a volt lost at a hundred amps), made and taken away by it alone and never saved: it makes them again
+  after a restart, and takes them away when it or a termination it links is broken or unloaded, before Power Grid takes
+  that termination's terminals away. A test with the fix in breaks a linked termination and finds the others still
+  linked and cold. The large rotor first took a magnet two blocks out whichever way it faced: it now reads one only
+  facing it, as the small rotor does. A magnet generator with nothing wired to it read 0 V in a test: Power Grid works a circuit out
+  only once there is something in it, so the test drives an Electromagnet. The Ponder audit found the gas lamp's scene
+  cut off at the top, a hand over the lamp off the screen and its arm running behind the title: the arm now reaches
+  toward the viewer, the scene sits half a block lower at a smaller scale, and the last line, a redstone signal shutting
+  the gas, now shows the lever under the hanging lamp that does it.
+
+**Checked** on 2026-12-11: `./gradlew build`: `esoterra-core-1.20.1-0.130.0.jar`, 13,846,815 bytes, SHA-256
+`501e11b1…b79874d0`, its `mods.toml` 0.130.0, holding the `magnets`, `superconductor` and `gaslamp` classes, the three
+mixins, the three Ponder structures, the sintering and magnetizing recipes and the Rare Earths chapter with its five new
+quests. GameTests 906 of 906 plain, 914 of 914 with `-Pcompanions` and 906 of 906 with `-Pquests`, all passing on the
+final code (the gas lamp's Ponder structure changed after, and `PonderSchematicTests`, `AssetTests` and the new tests
+passed again on it). Ten new tests in `RareEarthUseTests`: magnets give a rotor its field facing it and none facing away,
+the large rotor's ring too; a magnet generator gives about 47 V at 32 rpm and a bare one none; heat takes a magnet's field
+for good past its kind's limit and gives back the rest on cooling; a magnet beside lava warms and neodymium loses
+magnetism while samarium-cobalt keeps it; a broken magnet keeps what it has left; only an Electromagnet drawing 5 A
+magnetizes a magnet, on a depot or by hand, and none with all its magnetization; a cold cable joins its terminations, an
+Electrolyser on the far one running off a source on the near one, boiling 2.1 mB a second, and parts them once dry;
+breaking a termination on a cold cable leaves the rest linked; a mantle burns to its glowing ash; and every route of the
+stage's uses is in place. The generators write the same bytes run again (`gen_assets.py`; `gen_quests.py`, 19 chapters
+and 339 quests). In a dev client the Ponder audit played the three new scenes through with no problems on the final code
+(its first run found the gas lamp's). On a dev server (flat world) a generator with four neodymium, a dysprosium and a
+samarium-cobalt magnet round its rotors, a cable of seven blocks branching between two terminations, which a bucket of
+liquid nitrogen in one cooled in five seconds (goggles: "one with 1 more, over 7 blocks of cable", boiling off 2.2 mB a
+second) and which quenched when drained, and three gas lamps given methane at midnight, one whose new mantle smoked
+and burnt to its glowing ash, one bare and hanging, one with its ash, beside a lantern. Every new block and item was
+drawn by `tools/look_preview.py` and checked by eye. Pictures in `builds/screenshots/0.130.0`.
+
+**Known gaps** (not to fix unless asked): cards 79 to 89 are unanswered, so what magnets go into, how heat harms them,
+how they and the cable are made, how the cable joins its ends, what it does warm, its boil-off, the lamp, its mantle and
+the quests' place are Claude's picks and can change. Magnets go only round generators' rotors: no rare-earth motor (card
+79's second option). A link between terminations has a ten-thousandth of an ohm, as Power Grid's wires need some; a
+cable can carry any current. If its leading termination is broken or unloaded, the rest go warm for up to five seconds
+while the next one cools the cable down. A warm cable carries nothing at all, not a little through its silver. Thorium is
+radioactive in its tooltip only, until stage 9. The circuits were not wired by hand in a world: the GameTests drive a
+creative source, an Electrolyser and Electromagnets on wires they string themselves. A Ponder level runs no circuit and
+burns no gas, so the scenes show the generator, the cable and the lamps by setting their states. Esoterra: Depths loaded
+with it and the jar on a real Forge server were not tried. Stage 1's bismuth sprinkler plugs, in card 6's table, are
+still to come.

@@ -1,0 +1,33 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:samarium_crystal"
+    },
+    {
+      "item": "esoterra_core:cobalt_powder"
+    },
+    {
+      "item": "esoterra_core:cobalt_powder"
+    },
+    {
+      "item": "esoterra_core:cobalt_powder"
+    },
+    {
+      "tag": "forge:ingots/iron"
+    },
+    {
+      "tag": "forge:nuggets/copper"
+    },
+    {
+      "tag": "forge:nuggets/zirconium"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:samarium_cobalt_magnet_alloy",
+      "count": 4
+    }
+  ],
+  "heatRequirement": "superheated"
+}

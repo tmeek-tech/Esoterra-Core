@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "H H",
+    "ACA",
+    "AAA"
+  ],
+  "key": {
+    "H": {
+      "item": "powergrid:heavy_wire_connector"
+    },
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "C": {
+      "item": "esoterra_core:superconducting_cable"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:cable_termination"
+  }
+}

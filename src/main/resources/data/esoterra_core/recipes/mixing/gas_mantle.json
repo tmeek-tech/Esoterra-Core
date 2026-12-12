@@ -1,0 +1,33 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:mantle_stocking"
+    },
+    {
+      "item": "esoterra_core:mantle_stocking"
+    },
+    {
+      "item": "esoterra_core:mantle_stocking"
+    },
+    {
+      "item": "esoterra_core:mantle_stocking"
+    },
+    {
+      "item": "esoterra_core:thorium_hydroxide"
+    },
+    {
+      "item": "esoterra_core:ceric_hydroxide"
+    },
+    {
+      "fluid": "esoterra_core:nitric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:gas_mantle",
+      "count": 4
+    }
+  ]
+}

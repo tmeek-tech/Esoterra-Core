@@ -1,0 +1,25 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:samarium_cobalt_magnet_powder"
+    },
+    {
+      "item": "esoterra_core:samarium_cobalt_magnet_powder"
+    },
+    {
+      "item": "esoterra_core:samarium_cobalt_magnet_powder"
+    },
+    {
+      "item": "esoterra_core:samarium_cobalt_magnet_powder"
+    },
+    {
+      "tag": "forge:plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:pressed_samarium_cobalt_magnet"
+    }
+  ]
+}

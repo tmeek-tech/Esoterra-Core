@@ -1,0 +1,98 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "hanging": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/gas_lamp"
+      }
+    },
+    {
+      "when": {
+        "hanging": "false",
+        "mantle": "new"
+      },
+      "apply": {
+        "model": "esoterra_core:block/gas_lamp_mantle_cloth"
+      }
+    },
+    {
+      "when": {
+        "hanging": "false",
+        "mantle": "ash",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/gas_lamp_mantle_ash"
+      }
+    },
+    {
+      "when": {
+        "hanging": "false",
+        "mantle": "ash",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/gas_lamp_mantle_glow"
+      }
+    },
+    {
+      "when": {
+        "hanging": "false",
+        "mantle": "none|new",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/gas_lamp_flame"
+      }
+    },
+    {
+      "when": {
+        "hanging": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/gas_lamp_hanging"
+      }
+    },
+    {
+      "when": {
+        "hanging": "true",
+        "mantle": "new"
+      },
+      "apply": {
+        "model": "esoterra_core:block/gas_lamp_mantle_cloth_hanging"
+      }
+    },
+    {
+      "when": {
+        "hanging": "true",
+        "mantle": "ash",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/gas_lamp_mantle_ash_hanging"
+      }
+    },
+    {
+      "when": {
+        "hanging": "true",
+        "mantle": "ash",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/gas_lamp_mantle_glow_hanging"
+      }
+    },
+    {
+      "when": {
+        "hanging": "true",
+        "mantle": "none|new",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/gas_lamp_flame_hanging"
+      }
+    }
+  ]
+}

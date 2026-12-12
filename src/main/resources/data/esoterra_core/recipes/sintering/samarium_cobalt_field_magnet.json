@@ -1,0 +1,16 @@
+{
+  "type": "esoterra_core:sintering",
+  "energy": 50000,
+  "min_power": 1000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:pressed_samarium_cobalt_magnet"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:samarium_cobalt_field_magnet",
+      "nbt": "{BlockEntityTag:{Magnetization:0.0f}}"
+    }
+  ]
+}

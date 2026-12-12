@@ -1,0 +1,55 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "cold": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cable_termination"
+      }
+    },
+    {
+      "when": {
+        "cold": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cable_termination_cold"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cable_termination_port"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cable_termination_port",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cable_termination_port",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cable_termination_port",
+        "y": 270
+      }
+    }
+  ]
+}

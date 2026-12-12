@@ -1015,6 +1015,7 @@ def gen_textures():
     import art_hard_metals  # noqa: F401  (the hard metals' buttons, pellets, bars and cylinders, the heaters and the clamp, 0.127.0)
     import art_pegmatites  # noqa: F401  (polished pegmatite, the block of lithium, the metal ampoules and the cell's parts, 0.128.0)
     import art_rare_earths  # noqa: F401  (the separation cell, the rare earth metals' blocks, buttons, crystals and tantalum's bars, 0.129.0)
+    import art_rare_earth_uses  # noqa: F401  (the field magnets, the superconducting cable and its terminations, the Gas Lamp, 0.130.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -9574,6 +9575,37 @@ def gen_formulas():
     f.sign('+', 2.0, 0)
     alkane_chain(f, 12, 3.0, 0.25)
 
+    # what the rare earths are for (0.130.0, gen_rare_earth_uses): the magnets' alloys as their main phases, Nd2Fe14B
+    # (its dysprosium grade is the same with some Dy in, so has none written) and Sm2Co17, the alloy, its powder and
+    # the pressed magnet alike; yttria; witherite and tenorite; and YBCO, a third of whose copper is Cu3+, so its seven
+    # oxygens balance
+    for name, text, parts in (('neodymium_iron_boron', 'Nd2Fe14B', (('Nd', '2'), ('Fe', '14'), ('B', None))),
+                              ('samarium_cobalt', 'Sm2Co17', (('Sm', '2'), ('Co', '17')))):
+        kind = 'neodymium' if name.startswith('neodymium') else 'samarium_cobalt'
+        f = formula(name, text, mr(f'{kind}_magnet_alloy', f'{kind}_magnet_powder', f'pressed_{kind}_magnet'))
+        for i, (symbol, count) in enumerate(parts):
+            f.atom(symbol, 2.2 * i, 0, count=count)
+    f = formula('yttria', 'Y2O3', mr('yttria'))
+    ys = [f.atom('Y', 0.85 + 1.7 * i, 0, charge='3+') for i in range(2)]
+    o = [f.atom('O', 1.7 * i, 1.4, charge='2-') for i in range(3)]
+    for i, y in enumerate(ys):
+        f.bond(y, o[i], 0)
+        f.bond(y, o[i + 1], 0)
+    f = formula('barium_carbonate', 'BaCO3', mr('barium_carbonate'))
+    f.atom('Ba', 0, 0, charge='2+')
+    c = f.atom('C', 2.8, 0.2)
+    f.branch(c, 'O', 90, order=2)
+    for angle in (210, 330):
+        f.branch(c, 'O', angle, charge='-')
+    f = formula('copper_oxide', 'CuO', mr('copper_oxide'))
+    f.bond(f.atom('Cu', 0, 0, charge='2+'), f.atom('O', 1.8, 0, charge='2-'), 0)
+    f = formula('ybco', 'YBa2Cu3O7', mr('ybco'))
+    f.atom('Y', 0, 0, charge='3+')
+    f.atom('Ba', 1.9, 0, charge='2+', count='2')
+    f.atom('Cu', 4.0, 0, charge='2+', count='2')
+    f.atom('Cu', 6.1, 0, charge='3+')
+    f.atom('O', 8.0, 0, charge='2-', count='7')
+
     # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
     # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
 
@@ -10820,6 +10852,11 @@ if __name__ == '__main__':
     gen_pegmatites.run(sys.modules[__name__])
     import gen_rare_earths
     gen_rare_earths.run(sys.modules[__name__])
+    # what stage 8's rare earths are for (0.130.0): field magnets for Power Grid's generators, superconducting cable
+    # and the Gas Lamp's mantle; after gen_rare_earths, whose metals, liquors and hydroxides it takes, and before
+    # gen_elements, whose tags take its items
+    import gen_rare_earth_uses
+    gen_rare_earth_uses.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

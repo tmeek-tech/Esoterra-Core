@@ -1,0 +1,22 @@
+{
+  "formula": "Sm2Co17",
+  "items": [
+    "esoterra_core:samarium_cobalt_magnet_alloy",
+    "esoterra_core:samarium_cobalt_magnet_powder",
+    "esoterra_core:pressed_samarium_cobalt_magnet"
+  ],
+  "atoms": [
+    {
+      "l": "Sm",
+      "x": 0.0,
+      "y": 0,
+      "n": "2"
+    },
+    {
+      "l": "Co",
+      "x": 2.2,
+      "y": 0,
+      "n": "17"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "esoterra_core:block/neodymium_field_magnet"
+    },
+    "facing=south": {
+      "model": "esoterra_core:block/neodymium_field_magnet",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "esoterra_core:block/neodymium_field_magnet",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "esoterra_core:block/neodymium_field_magnet",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "esoterra_core:block/neodymium_field_magnet",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "esoterra_core:block/neodymium_field_magnet",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:superconducting_cable_core"
+    },
+    {
+      "tag": "forge:plates/aluminium"
+    },
+    {
+      "tag": "forge:plates/aluminium"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:superconducting_cable",
+      "count": 4
+    }
+  ],
+  "min_speed": 128,
+  "heat": "hot",
+  "processingTime": 100
+}

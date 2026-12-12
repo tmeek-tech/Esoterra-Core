@@ -396,6 +396,23 @@ POWDERS = {
     'niobium_thermite': ((0xB4, 0xB6, 0xBA), (-0.002, -0.010), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.14,
                          {'dots': [((0xF0, 0xF0, 0xEA), 9)]}),
     'tantalum_powder': ((0x6C, 0x70, 0x7C), (-0.004, -0.012), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.14, {'glints': 5}),
+    # the rare earths' uses (0.130.0): the magnet alloys burst by hydrogen into a fine dark metal powder that glints,
+    # neodymium's grey, its dysprosium grade's a shade warmer, samarium-cobalt's with a bronze cast; and YBCO's
+    # makings: yttria a plain white, barium carbonate a fine white in two heaps, copper oxide the black it is (a dark
+    # grey here), the three ground together a grey flecked with white and black, and YBCO itself a black ceramic
+    'neodymium_magnet_powder': ((0x7C, 0x7E, 0x84), (-0.004, -0.010), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
+                                {'glints': 5}),
+    'neodymium_dysprosium_magnet_powder': ((0x80, 0x7E, 0x7A), (0.000, -0.008), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
+                                           {'glints': 5}),
+    'samarium_cobalt_magnet_powder': ((0x78, 0x72, 0x6A), (0.004, -0.006), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.14,
+                                      {'glints': 5}),
+    'yttria': ((0xF2, 0xF2, 0xEE), (-0.002, -0.010), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.08, {'clumps': 2}),
+    'barium_carbonate': ((0xF0, 0xF0, 0xEC), (-0.002, -0.010),
+                         [(5.5, 4, 9, 13, 4.5, 4.5, 1.0), (10.5, 5, 10, 13, 4.2, 4.2, 1.0)], 0.06, {}),
+    'copper_oxide': ((0x54, 0x50, 0x4E), (0.002, -0.004), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.16, {'glints': 3}),
+    'ybco_blend': ((0x9C, 0x9A, 0x96), (0.000, -0.008), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
+                   {'dots': [((0xF0, 0xF0, 0xEC), 8), ((0x54, 0x50, 0x4E), 8)]}),
+    'ybco': ((0x4C, 0x4E, 0x54), (-0.002, -0.008), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.14, {'glints': 4}),
 }
 
 
