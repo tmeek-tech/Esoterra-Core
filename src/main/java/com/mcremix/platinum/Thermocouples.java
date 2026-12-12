@@ -6,6 +6,7 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.heat.HeatSources;
 import com.mcremix.kiln.KilnBlock;
 import com.mcremix.oven.BeehiveOvenBlock;
+import com.mcremix.pile.Piles;
 import com.simibubi.create.content.fluids.FluidTransportBehaviour;
 import com.simibubi.create.content.fluids.PipeConnection;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -77,6 +78,11 @@ public final class Thermocouples {
 		float thermal = PowerGridCompat.temperature(be);
 		if (!Float.isNaN(thermal))
 			best = Math.max(best, thermal);
+
+		// a graphite pile by its graphite, a fuel channel by its slug if that is hotter (0.132.0)
+		float pile = Piles.celsius(level, pos);
+		if (!Float.isNaN(pile))
+			best = Math.max(best, pile);
 
 		// a pipe by what flows through it
 		FluidTransportBehaviour pipe = BlockEntityBehaviour.get(level, pos, FluidTransportBehaviour.TYPE);

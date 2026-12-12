@@ -1,0 +1,22 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:technetium_powder"
+    },
+    {
+      "item": "esoterra_core:technetium_powder"
+    },
+    {
+      "item": "esoterra_core:technetium_powder"
+    },
+    {
+      "item": "esoterra_core:technetium_powder"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:pressed_technetium_bar"
+    }
+  ]
+}

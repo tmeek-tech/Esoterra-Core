@@ -59,6 +59,7 @@ import com.mcremix.registry.ModPlatinum;
 import com.mcremix.registry.ModHardMetals;
 import com.mcremix.registry.ModPegmatites;
 import com.mcremix.registry.ModRareEarthUses;
+import com.mcremix.registry.ModPile;
 import com.mcremix.registry.ModUranium;
 import com.mcremix.registry.ModRareEarths;
 import com.mcremix.hardmetals.ElementHeaterBlock;
@@ -133,6 +134,7 @@ public class McRemix {
 		ModRareEarths.register();
 		ModRareEarthUses.register();
 		ModUranium.register(modBus);
+		ModPile.register();
 		BronzeTools.register();
 		ModMoon.register(modBus);
 		ModRocket.register(modBus);

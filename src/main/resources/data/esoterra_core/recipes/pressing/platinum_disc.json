@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "forge:nuggets/platinum"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:platinum_disc"
+    }
+  ]
+}

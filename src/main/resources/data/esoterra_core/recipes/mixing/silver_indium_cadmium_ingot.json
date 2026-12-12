@@ -1,0 +1,36 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/silver"
+    },
+    {
+      "tag": "forge:ingots/silver"
+    },
+    {
+      "tag": "forge:ingots/silver"
+    },
+    {
+      "tag": "forge:ingots/silver"
+    },
+    {
+      "tag": "forge:ingots/indium"
+    },
+    {
+      "tag": "forge:nuggets/cadmium"
+    },
+    {
+      "tag": "forge:nuggets/cadmium"
+    },
+    {
+      "tag": "forge:nuggets/cadmium"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:silver_indium_cadmium_ingot",
+      "count": 5
+    }
+  ],
+  "heatRequirement": "heated"
+}

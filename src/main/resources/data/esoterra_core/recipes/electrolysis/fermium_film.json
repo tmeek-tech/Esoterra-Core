@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:electrolysis",
+  "charge": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:fermium_liquor",
+      "amount": 100
+    },
+    {
+      "item": "esoterra_core:platinum_disc"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:fermium_film"
+    },
+    {
+      "fluid": "esoterra_core:oxygen",
+      "amount": 10
+    }
+  ]
+}

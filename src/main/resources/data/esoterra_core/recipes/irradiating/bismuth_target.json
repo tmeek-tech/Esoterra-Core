@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:irradiating",
+  "ingredients": [
+    {
+      "item": "esoterra_core:bismuth_target"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:irradiated_bismuth_target"
+    }
+  ],
+  "fluence": 40,
+  "min_flux": 0
+}

@@ -1,0 +1,14 @@
+{
+  "type": "esoterra_core:thermite",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:americium_charge"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:americium_button"
+    }
+  ]
+}

@@ -217,6 +217,14 @@ public class ElementTests {
 			"Ra", "actinium_button", "Ac", "protactinium_button", "Pa", "radon_ampoule", "Rn", "helium_ampoule", "He")
 			.forEach((id, symbol) -> items.put(item(McRemix.ID, id), symbol));
 		items.put(ModFluids.molten(MoltenMetal.URANIUM).bucket().get(), "U");
+		// the graphite pile (0.132.0): its graphite, technetium from powder to bar, the polonium bead, the buttons, the
+		// films on their platinum discs, a disc on its own and the zirconium sheet the later slugs are canned in
+		Map.of("graphite_block", "C", "technetium_powder", "Tc", "technetium_bar", "Tc", "polonium_bead", "Po",
+			"neptunium_button", "Np", "plutonium_button", "Pu", "americium_button", "Am", "curium_button", "Cm",
+			"promethium_button", "Pm", "berkelium_button", "Bk").forEach((id, symbol) -> items.put(item(McRemix.ID, id),
+				symbol));
+		Map.of("californium_button", "Cf", "einsteinium_film", "Es", "fermium_film", "Fm", "platinum_disc", "Pt",
+			"zirconium_sheet", "Zr").forEach((id, symbol) -> items.put(item(McRemix.ID, id), symbol));
 		items.forEach((item, symbol) -> {
 			Element e = index.of(new ItemStack(item));
 			h.assertTrue(e != null && e.symbol().equals(symbol),
@@ -287,6 +295,14 @@ public class ElementTests {
 			item(McRemix.ID, "reduction_can"), item(McRemix.ID, "radium_barium_chloride"),
 			item(McRemix.ID, "radium_chloride"), item(McRemix.ID, "actinium_fluoride"),
 			item(McRemix.ID, "protactinium_charge"), item(McRemix.ID, "sodium_iodide"),
+			// the pile's slugs, canned uranium, fresh and spent, the targets, sealed in aluminium, a neutron source, the
+			// fluorides, charges and salts, silver plated with polonium, and the waste, raw and in glass (0.132.0)
+			item(McRemix.ID, "fuel_slug"), item(McRemix.ID, "spent_fuel_slug"), item(McRemix.ID, "bismuth_target"),
+			item(McRemix.ID, "irradiated_curium_target"), item(McRemix.ID, "radium_beryllium_source"),
+			item(McRemix.ID, "plutonium_fluoride"), item(McRemix.ID, "californium_charge"),
+			item(McRemix.ID, "ammonium_pertechnetate"), item(McRemix.ID, "polonium_plated_silver"),
+			item(McRemix.ID, "silver_indium_cadmium_ingot"), item(McRemix.ID, "boron_carbide"),
+			item(McRemix.ID, "calcined_waste"), item(McRemix.ID, "vitrified_waste"),
 			ModFluids.molten(MoltenMetal.STEEL).bucket().get(), ModFluids.molten(MoltenMetal.BRASS).bucket().get()))
 			h.assertTrue(index.of(new ItemStack(item)) == null, item + " is no element on its own");
 		for (Chemical chemical : List.of(Chemical.AIR, Chemical.LIQUID_AIR, Chemical.HYDROGEN_CHLORIDE, Chemical.AMMONIA,
@@ -305,7 +321,10 @@ public class ElementTests {
 			Chemical.INDIUM_LIQUOR, Chemical.SELENIUM_DIOXIDE, Chemical.TELLURIDE_LIQUOR,
 			// uranium's liquors, radium still in water or in mercury, and radon still in its emanation (0.131.0)
 			Chemical.URANIUM_LIQUOR, Chemical.TAILINGS_LIQUOR, Chemical.ACTINIUM_LIQUOR, Chemical.PROTACTINIUM_LIQUOR,
-			Chemical.RADIUM_SOLUTION, Chemical.RADIUM_AMALGAM, Chemical.RADIUM_EMANATION))
+			Chemical.RADIUM_SOLUTION, Chemical.RADIUM_AMALGAM, Chemical.RADIUM_EMANATION,
+			// spent fuel's liquor, the element liquors the bank parts out of it and the targets', and the waste (0.132.0)
+			Chemical.SPENT_FUEL_LIQUOR, Chemical.PLUTONIUM_LIQUOR, Chemical.TECHNETIUM_LIQUOR, Chemical.FERMIUM_LIQUOR,
+			Chemical.FISSION_WASTE_LIQUOR, Chemical.POLONIUM_LIQUOR))
 			h.assertTrue(index.of(ModFluids.chemical(chemical).source().get()) == null, chemical.id + " is no element");
 		// everything the index finds is in esoterra_core:elements, as the generator wrote it, buckets included
 		var tag = ForgeRegistries.ITEMS.tags().getTag(TagKey.create(Registries.ITEM, McRemix.asResource("elements")));

@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:green_carbon_blank"
+  },
+  "result": {
+    "item": "esoterra_core:baked_carbon_blank"
+  },
+  "heat": "hot",
+  "time": 300
+}

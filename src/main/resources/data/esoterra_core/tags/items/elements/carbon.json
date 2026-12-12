@@ -3,6 +3,7 @@
   "values": [
     "minecraft:diamond",
     "minecraft:diamond_block",
-    "esoterra_core:carbon_electrode"
+    "esoterra_core:carbon_electrode",
+    "esoterra_core:graphite_block"
   ]
 }

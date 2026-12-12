@@ -1017,6 +1017,7 @@ def gen_textures():
     import art_rare_earths  # noqa: F401  (the separation cell, the rare earth metals' blocks, buttons, crystals and tantalum's bars, 0.129.0)
     import art_rare_earth_uses  # noqa: F401  (the field magnets, the superconducting cable and its terminations, the Gas Lamp, 0.130.0)
     import art_uranium  # noqa: F401  (uranium's block and derby, radium's bead, the buttons, the Radiation Counter and the Lead Pig, 0.131.0)
+    import art_pile  # noqa: F401  (graphite, the fuel channel's bores, the control rods, the slugs, targets and sources, stage 10's metals, 0.132.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -4682,6 +4683,11 @@ CHEMICALS = (
     # uraninite gives off in acid
     'uranium_liquor', 'tailings_liquor', 'protactinium_liquor', 'actinium_liquor', 'radium_solution',
     'radium_amalgam', 'radium_emanation', 'radon', 'helium',
+    # the graphite pile (0.132.0, gen_pile): spent fuel and the irradiated targets in nitric acid, the element liquors
+    # the separation bank parts out of them, the waste left, and an irradiated bismuth target in hydrochloric acid
+    'spent_fuel_liquor', 'plutonium_liquor', 'neptunium_liquor', 'technetium_liquor', 'promethium_liquor',
+    'fission_waste_liquor', 'plutonium_target_liquor', 'curium_target_liquor', 'americium_liquor', 'curium_liquor',
+    'berkelium_liquor', 'californium_liquor', 'einsteinium_liquor', 'fermium_liquor', 'polonium_liquor',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -9679,6 +9685,49 @@ def gen_formulas():
     f = formula('sodium_iodide', 'NaI', mr('sodium_iodide', 'scintillation_crystal'))
     f.bond(f.atom('Na', 0, 0, charge='+'), f.atom('I', 1.8, 0, charge='-'), 0)
 
+    # the graphite pile (0.132.0, gen_pile): boron carbide; the fluorides calcium, barium and lithium take to the
+    # metals, neptunium's and plutonium's the tetrafluorides, the rest trifluorides; ammonium pertechnetate; the element
+    # liquors the bank parts out, as nitrates in nitric acid (neptunium as the neptunyl ion), technetium as pertechnetic
+    # acid
+    f = formula('boron_carbide', 'B4C', mr('boron_carbide'))
+    f.atom('B4C', 0, 0)
+    for name, symbol in (('neptunium_fluoride', 'Np'), ('plutonium_fluoride', 'Pu')):
+        f = formula(name, symbol + 'F4', mr(name))
+        m = f.atom(symbol, 0, 0, charge='4+')
+        for angle in (0, 90, 180, 270):
+            f.atom('F', *f.off(m, angle, 1.7), charge='-')
+    for name, symbol in (('americium_fluoride', 'Am'), ('curium_fluoride', 'Cm'), ('promethium_fluoride', 'Pm'),
+                         ('berkelium_fluoride', 'Bk'), ('californium_fluoride', 'Cf')):
+        f = formula(name, symbol + 'F3', mr(name))
+        m = f.atom(symbol, 0, 0, charge='3+')
+        for angle in (90, 210, 330):
+            f.atom('F', *f.off(m, angle, 1.7), charge='-')
+    f = formula('ammonium_pertechnetate', 'NH4TcO4', mr('ammonium_pertechnetate'))
+    f.atom('NH4', 0, 0, charge='+')
+    f.atom('TcO4', 2.4, 0, charge='-')
+    f = formula('pertechnetic_acid', 'HTcO4 in H2O', fluids=mr('technetium_liquor'))
+    f.atom('H', 0, 0, charge='+')
+    f.atom('TcO4', 1.8, 0, charge='-')
+    f.sign('+', 3.4, 0)
+    water_molecule(f, 4.9, -0.3)
+    f = formula('plutonium_nitrate', 'Pu(NO3)4 in H2O', fluids=mr('plutonium_liquor'))
+    f.atom('Pu', 0, 0, charge='4+')
+    f.atom('NO3', 2.0, 0, charge='-', count='4')
+    f.sign('+', 3.8, 0)
+    water_molecule(f, 5.3, -0.3)
+    f = formula('neptunyl_nitrate', 'NpO2NO3 in H2O', fluids=mr('neptunium_liquor'))
+    f.atom('NpO2', 0, 0, charge='+')
+    f.atom('NO3', 2.6, 0, charge='-')
+    f.sign('+', 4.0, 0)
+    water_molecule(f, 5.5, -0.3)
+    for e, symbol in (('promethium', 'Pm'), ('americium', 'Am'), ('curium', 'Cm'), ('berkelium', 'Bk'),
+                      ('californium', 'Cf'), ('einsteinium', 'Es'), ('fermium', 'Fm')):
+        f = formula(f'{e}_nitrate', f'{symbol}(NO3)3 in H2O', fluids=mr(f'{e}_liquor'))
+        f.atom(symbol, 0, 0, charge='3+')
+        f.atom('NO3', 2.0, 0, charge='-', count='3')
+        f.sign('+', 3.8, 0)
+        water_molecule(f, 5.3, -0.3)
+
     # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
     # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
 
@@ -10936,6 +10985,13 @@ if __name__ == '__main__':
     # gen_elements, whose tags take its items
     import gen_uranium
     gen_uranium.run(sys.modules[__name__])
+    # the graphite pile (0.132.0): graphite blocks, fuel channels pushed through with slugs, control rods, boilers on top,
+    # spent fuel through the separation bank into neptunium, plutonium, technetium and promethium, targets climbing to
+    # americium, curium, berkelium, californium, einsteinium and fermium, polonium from bismuth, waste fired into
+    # glass; after gen_uranium, whose uranium, radium bead and radioactivity it takes, and before gen_elements,
+    # whose tags take its items
+    import gen_pile
+    gen_pile.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

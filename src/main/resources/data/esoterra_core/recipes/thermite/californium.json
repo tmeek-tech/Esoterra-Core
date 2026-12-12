@@ -1,0 +1,17 @@
+{
+  "type": "esoterra_core:thermite",
+  "processingTime": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:californium_charge"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:californium_button"
+    },
+    {
+      "item": "esoterra_core:lithium_fluoride"
+    }
+  ]
+}

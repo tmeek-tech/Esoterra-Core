@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "esoterra_core:nickel_sheet"
+    "esoterra_core:nickel_sheet",
+    "esoterra_core:zirconium_sheet"
   ]
 }

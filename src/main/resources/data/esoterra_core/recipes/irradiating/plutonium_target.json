@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:irradiating",
+  "ingredients": [
+    {
+      "item": "esoterra_core:plutonium_target"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:irradiated_plutonium_target"
+    }
+  ],
+  "fluence": 150,
+  "min_flux": 0
+}

@@ -43,6 +43,7 @@
     "#esoterra_core:elements/zirconium",
     "#esoterra_core:elements/niobium",
     "#esoterra_core:elements/molybdenum",
+    "#esoterra_core:elements/technetium",
     "#esoterra_core:elements/ruthenium",
     "#esoterra_core:elements/rhodium",
     "#esoterra_core:elements/palladium",
@@ -60,6 +61,7 @@
     "#esoterra_core:elements/cerium",
     "#esoterra_core:elements/praseodymium",
     "#esoterra_core:elements/neodymium",
+    "#esoterra_core:elements/promethium",
     "#esoterra_core:elements/samarium",
     "#esoterra_core:elements/europium",
     "#esoterra_core:elements/gadolinium",
@@ -82,11 +84,20 @@
     "#esoterra_core:elements/thallium",
     "#esoterra_core:elements/lead",
     "#esoterra_core:elements/bismuth",
+    "#esoterra_core:elements/polonium",
     "#esoterra_core:elements/radon",
     "#esoterra_core:elements/radium",
     "#esoterra_core:elements/actinium",
     "#esoterra_core:elements/thorium",
     "#esoterra_core:elements/protactinium",
-    "#esoterra_core:elements/uranium"
+    "#esoterra_core:elements/uranium",
+    "#esoterra_core:elements/neptunium",
+    "#esoterra_core:elements/plutonium",
+    "#esoterra_core:elements/americium",
+    "#esoterra_core:elements/curium",
+    "#esoterra_core:elements/berkelium",
+    "#esoterra_core:elements/californium",
+    "#esoterra_core:elements/einsteinium",
+    "#esoterra_core:elements/fermium"
   ]
 }

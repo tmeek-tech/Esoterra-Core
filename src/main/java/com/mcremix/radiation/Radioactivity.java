@@ -194,6 +194,9 @@ public final class Radioactivity extends SimpleJsonResourceReloadListener {
 		if (stack.isEmpty())
 			return 0;
 		double each = item(stack.getItem());
+		// (0.132.0) what a pile has made of it: a slug part burnt, a target part irradiated
+		if (stack.getItem() instanceof Varies varies)
+			each += varies.radioactivity(stack);
 		if (depth < 2) {
 			CompoundTag held = BlockItem.getBlockEntityData(stack);
 			if (held != null) {
@@ -212,6 +215,16 @@ public final class Radioactivity extends SimpleJsonResourceReloadListener {
 				each += FluidUtil.getFluidContained(stack).map(Radioactivity::of).orElse(0.0);
 		}
 		return each * stack.getCount();
+	}
+
+	/**
+	 * An item whose radioactivity depends on what has been done to it (0.132.0): a fuel slug grows more radioactive as it
+	 * burns in a pile, its fission products building up, and a target as it is irradiated. Added to what the data gives
+	 * the item.
+	 */
+	public interface Varies {
+		/** The dose a second one of these gives at a block away, beyond what the data gives the item. */
+		double radioactivity(ItemStack stack);
 	}
 
 	private static boolean holdsFluid(Item item) {

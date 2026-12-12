@@ -1,0 +1,305 @@
+package com.mcremix.pile;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import javax.annotation.Nullable;
+
+import com.mcremix.registry.ModPile;
+import com.simibubi.create.foundation.block.IBE;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemHandlerHelper;
+
+/**
+ * A fuel channel (0.132.0, card 103's pick): a block of graphite bored through along its axis and lined with an
+ * aluminium tube, as Hanford's piles were. Channels in a row along one axis make a line, and a line holds one slug,
+ * target or source to a block. Whatever is pushed in at one end shoves the rest along: into the first gap if there is
+ * one, or, a line full, out of its far end, into whatever stands there to take it (a chest, a belt, a chute, a Lead Pig)
+ * or onto the ground. A full line takes a push only once something in it is done (a spent slug, a finished target), so
+ * a funnel feeding fresh slugs in at one end refuels it by itself as they burn; sneaking with a slug in hand shoves one
+ * through regardless, and sneaking with an empty hand draws out the one at that end. Nothing goes in or out of a line
+ * on fire.
+ * <p>
+ * Every channel in a pile reports to the one that leads it ({@link FuelChannelBlockEntity}), which works the pile out.
+ */
+public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChannelBlockEntity> {
+	public static final EnumProperty<Load> LOAD = EnumProperty.create("load", Load.class);
+	public static final BooleanProperty BURNING = BooleanProperty.create("burning");
+	/** The longest line a push moves. */
+	public static final int LONGEST = 64;
+
+	/** What a channel shows at its ends. */
+	public enum Load implements StringRepresentable {
+		EMPTY, SLUG, SPENT, TARGET, SOURCE;
+
+		@Override
+		public String getSerializedName() {
+			return name().toLowerCase(java.util.Locale.ROOT);
+		}
+	}
+
+	/** How a push went, and what a player is told when it doesn't. */
+	public enum Push {
+		DONE(null), FULL("full"), BLOCKED("blocked"), BURNING("burning"), NOT_AN_END("not_an_end"), WONT_FIT("wont_fit");
+
+		@Nullable
+		public final String key;
+
+		Push(@Nullable String key) {
+			this.key = key;
+		}
+
+		public Component message() {
+			return Component.translatable("esoterra_core.fuel_channel." + key);
+		}
+	}
+
+	public FuelChannelBlock(Properties properties) {
+		super(properties);
+		registerDefaultState(defaultBlockState().setValue(LOAD, Load.EMPTY).setValue(BURNING, false));
+	}
+
+	@Override
+	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+		super.createBlockStateDefinition(builder.add(LOAD, BURNING));
+	}
+
+	public static int lightLevel(BlockState state) {
+		return state.getValue(BURNING) ? 12 : 0;
+	}
+
+	// ------------------------------------------------------------------------------------------------ lines
+
+	/** Whether {@code state} is a channel along {@code axis}. */
+	public static boolean along(BlockState state, Direction.Axis axis) {
+		return state.getBlock() instanceof FuelChannelBlock && state.getValue(AXIS) == axis;
+	}
+
+	/** Whether the channel at {@code pos} ends its line on its {@code side}: no channel along it beyond. */
+	public static boolean endsAt(BlockGetter level, BlockPos pos, Direction side) {
+		BlockState state = level.getBlockState(pos);
+		if (!(state.getBlock() instanceof FuelChannelBlock) || side.getAxis() != state.getValue(AXIS))
+			return false;
+		return !along(level.getBlockState(pos.relative(side)), side.getAxis());
+	}
+
+	/**
+	 * The line through {@code pos}, from its end on {@code from}'s side to its far end: every channel along the same
+	 * axis joined to it, up to {@link #LONGEST}.
+	 */
+	public static List<BlockPos> line(BlockGetter level, BlockPos pos, Direction from) {
+		BlockState state = level.getBlockState(pos);
+		List<BlockPos> line = new ArrayList<>();
+		if (!(state.getBlock() instanceof FuelChannelBlock))
+			return line;
+		Direction.Axis axis = state.getValue(AXIS);
+		BlockPos start = pos;
+		for (int i = 0; i < LONGEST && along(level.getBlockState(start.relative(from)), axis); i++)
+			start = start.relative(from);
+		BlockPos at = start;
+		for (int i = 0; i < LONGEST && along(level.getBlockState(at), axis); i++) {
+			line.add(at);
+			at = at.relative(from.getOpposite());
+		}
+		return line;
+	}
+
+	/** The same, from its end at the lower coordinate. */
+	public static List<BlockPos> line(BlockGetter level, BlockPos pos) {
+		BlockState state = level.getBlockState(pos);
+		if (!(state.getBlock() instanceof FuelChannelBlock))
+			return List.of();
+		return line(level, pos, Direction.fromAxisAndDirection(state.getValue(AXIS), Direction.AxisDirection.NEGATIVE));
+	}
+
+	/**
+	 * Pushes one of {@code stack} into the line whose end is {@code end}, in through its {@code side} face: into the
+	 * first gap, or, the line full, shoving the far one out, which only goes if something in the line is done or
+	 * {@code force}, and only if what lies beyond the far end takes it or is open.
+	 */
+	public static Push push(Level level, BlockPos end, Direction side, ItemStack stack, boolean force, boolean simulate) {
+		if (stack.isEmpty() || !PileLoads.fits(level, stack))
+			return Push.WONT_FIT;
+		if (!endsAt(level, end, side))
+			return Push.NOT_AN_END;
+		List<BlockPos> line = line(level, end, side);
+		List<FuelChannelBlockEntity> channels = new ArrayList<>();
+		for (BlockPos pos : line) {
+			if (!(level.getBlockEntity(pos) instanceof FuelChannelBlockEntity channel))
+				return Push.BLOCKED;
+			if (channel.getBlockState().getValue(BURNING))
+				return Push.BURNING;
+			channels.add(channel);
+		}
+		int gap = -1;
+		boolean done = force;
+		for (int i = 0; i < channels.size(); i++) {
+			FuelChannelBlockEntity channel = channels.get(i);
+			if (channel.load().isEmpty()) {
+				gap = i;
+				break;
+			}
+			done |= PileLoads.finished(level, channel.load());
+		}
+		if (gap < 0) {
+			if (!done)
+				return Push.FULL;
+			FuelChannelBlockEntity last = channels.get(channels.size() - 1);
+			if (!eject(level, line.get(line.size() - 1), side.getOpposite(), last.out(), simulate))
+				return Push.BLOCKED;
+			gap = channels.size() - 1;
+		}
+		if (simulate)
+			return Push.DONE;
+		for (int i = gap; i > 0; i--)
+			channels.get(i).takeFrom(channels.get(i - 1));
+		channels.get(0).put(stack.copyWithCount(1));
+		level.playSound(null, end, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.35f, 1.4f);
+		return Push.DONE;
+	}
+
+	/**
+	 * Puts what leaves a line at {@code last}, going {@code way}, into what stands beyond: its inventory on that face,
+	 * or the open ground. False if neither takes it.
+	 */
+	static boolean eject(Level level, BlockPos last, Direction way, ItemStack out, boolean simulate) {
+		if (out.isEmpty())
+			return true;
+		BlockPos beyond = last.relative(way);
+		BlockEntity be = level.getBlockEntity(beyond);
+		if (be != null) {
+			IItemHandler handler = be.getCapability(ForgeCapabilities.ITEM_HANDLER, way.getOpposite()).orElse(null);
+			if (handler != null)
+				return ItemHandlerHelper.insertItemStacked(handler, out, simulate).isEmpty();
+		}
+		BlockState there = level.getBlockState(beyond);
+		if (!there.getCollisionShape(level, beyond).isEmpty())
+			return false;
+		if (!simulate) {
+			Vec3 at = Vec3.atCenterOf(last).add(Vec3.atLowerCornerOf(way.getNormal()).scale(0.75));
+			ItemEntity item = new ItemEntity(level, at.x, at.y - 0.1, at.z, out);
+			item.setDeltaMovement(Vec3.atLowerCornerOf(way.getNormal()).scale(0.12));
+			level.addFreshEntity(item);
+		}
+		return true;
+	}
+
+	// ------------------------------------------------------------------------------------------------ by hand
+
+	@Override
+	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+		BlockHitResult hit) {
+		Direction side = hit.getDirection();
+		if (side.getAxis() != state.getValue(AXIS) || !endsAt(level, pos, side))
+			return InteractionResult.PASS;
+		ItemStack held = player.getItemInHand(hand);
+		if (!held.isEmpty()) {
+			if (!PileLoads.fits(level, held))
+				return InteractionResult.PASS;
+			if (level.isClientSide)
+				return InteractionResult.SUCCESS;
+			Push push = push(level, pos, side, held, player.isShiftKeyDown(), false);
+			if (push == Push.DONE) {
+				if (!player.getAbilities().instabuild)
+					held.shrink(1);
+			} else if (push.key != null)
+				player.displayClientMessage(push.message(), true);
+			return InteractionResult.CONSUME;
+		}
+		if (!player.isShiftKeyDown() || hand != InteractionHand.MAIN_HAND
+			|| !(level.getBlockEntity(pos) instanceof FuelChannelBlockEntity channel) || channel.load().isEmpty())
+			return InteractionResult.PASS;
+		if (level.isClientSide)
+			return InteractionResult.SUCCESS;
+		if (state.getValue(BURNING)) {
+			player.displayClientMessage(Push.BURNING.message(), true);
+			return InteractionResult.CONSUME;
+		}
+		player.setItemInHand(hand, channel.out());
+		channel.put(ItemStack.EMPTY);
+		level.playSound(null, pos, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.35f, 1.4f);
+		return InteractionResult.CONSUME;
+	}
+
+	// ------------------------------------------------------------------------------------------------ looks
+
+	/** A line on fire smokes and flickers out of its open ends. */
+	@Override
+	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+		if (!state.getValue(BURNING))
+			return;
+		Direction.Axis axis = state.getValue(AXIS);
+		for (Direction side : new Direction[] { Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE),
+			Direction.fromAxisAndDirection(axis, Direction.AxisDirection.NEGATIVE) }) {
+			BlockPos beyond = pos.relative(side);
+			if (!level.getBlockState(beyond).getCollisionShape(level, beyond).isEmpty())
+				continue;
+			Vec3 at = Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(side.getNormal()).scale(0.55));
+			double jitter = 0.18;
+			level.addParticle(ParticleTypes.FLAME, at.x + (random.nextDouble() - 0.5) * jitter,
+				at.y + (random.nextDouble() - 0.5) * jitter, at.z + (random.nextDouble() - 0.5) * jitter, 0, 0.01, 0);
+			if (random.nextInt(2) == 0)
+				level.addParticle(ParticleTypes.LARGE_SMOKE, at.x, at.y + 0.2, at.z, 0, 0.04, 0);
+			if (random.nextInt(8) == 0)
+				level.playLocalSound(at.x, at.y, at.z, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6f,
+					0.8f + random.nextFloat() * 0.3f, false);
+		}
+	}
+
+	// ------------------------------------------------------------------------------------------------ its block entity
+
+	@Override
+	@SuppressWarnings("deprecation")
+	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+		IBE.onRemove(state, level, pos, newState);
+	}
+
+	@Override
+	public Class<FuelChannelBlockEntity> getBlockEntityClass() {
+		return FuelChannelBlockEntity.class;
+	}
+
+	@Override
+	public BlockEntityType<? extends FuelChannelBlockEntity> getBlockEntityType() {
+		return ModPile.FUEL_CHANNEL_BE.get();
+	}
+
+	/** The channels of a list, in its order, those that are. */
+	static List<FuelChannelBlockEntity> entities(Level level, List<BlockPos> positions) {
+		if (positions.isEmpty())
+			return Collections.emptyList();
+		List<FuelChannelBlockEntity> out = new ArrayList<>();
+		for (BlockPos pos : positions)
+			if (level.getBlockEntity(pos) instanceof FuelChannelBlockEntity channel)
+				out.add(channel);
+		return out;
+	}
+}

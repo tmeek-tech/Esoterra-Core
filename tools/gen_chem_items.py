@@ -428,15 +428,41 @@ POWDERS = {
     'protactinium_fluoride': ((0x8A, 0x64, 0x50), (0.006, -0.004), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.10,
                               {'clumps': 2}),
     'actinium_fluoride': ((0xF0, 0xF0, 0xEC), (-0.002, -0.010), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.08, {}),
+    # the graphite pile (0.132.0): the fluorides in their own colours, neptunium's tetrafluoride green, plutonium's
+    # brown, americium's and promethium's pinks, curium's off-white, berkelium's yellow-green and californium's a pale
+    # green; technetium's metal a silver-grey powder; boron carbide a dark grey grit, glinting; the waste roasted dry a
+    # crumbly brown cake, and mixed with boron oxide and sand a pale batch flecked with it
+    'neptunium_fluoride': ((0x6E, 0x94, 0x66), (-0.006, -0.004), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.10, {'clumps': 2}),
+    'plutonium_fluoride': ((0x9A, 0x6C, 0x5A), (0.006, -0.004), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.10,
+                           {'clumps': 2}),
+    'americium_fluoride': ((0xE4, 0xBC, 0xBC), (0.006, -0.006), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.08, {}),
+    'curium_fluoride': ((0xEE, 0xEC, 0xDE), (-0.002, -0.010), [(8.5, 4, 9, 13, 6.2, 6.2, 1.1)], 0.08, {}),
+    'promethium_fluoride': ((0xEC, 0xC6, 0xD2), (0.008, -0.008), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.08,
+                            {'clumps': 2}),
+    'berkelium_fluoride': ((0xCC, 0xD6, 0x8E), (-0.004, 0.000), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.10, {}),
+    'californium_fluoride': ((0x9C, 0xD0, 0xA6), (-0.008, -0.004), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.10,
+                             {'clumps': 2}),
+    'technetium_powder': ((0x8E, 0x92, 0x98), (-0.004, -0.010), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14, {'glints': 5}),
+    'boron_carbide': ((0x5E, 0x62, 0x6A), (-0.002, -0.010), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.16, {'glints': 6}),
+    'calcined_waste': ((0x7C, 0x68, 0x52), (0.006, -0.004), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
+                       {'clumps': 3, 'dots': [((0x5E, 0x4E, 0x3E), 8)]}),
+    'waste_glass_batch': ((0xD6, 0xCA, 0xB2), (0.004, -0.006), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.12,
+                          {'dots': [((0x7C, 0x68, 0x52), 10), ((0xF4, 0xF4, 0xF0), 6)]}),
 }
 
 
-# the calcium charges (0.129.0): each fluoride with calcium's grey granules stirred through it, for the Thermite Crucible
-for _element in ('gadolinium', 'terbium', 'dysprosium', 'holmium', 'erbium', 'lutetium', 'yttrium', 'scandium',
-                 'thorium', 'protactinium', 'actinium'):
+# the calcium charges (0.129.0): each fluoride with calcium's grey granules stirred through it, for the Thermite Crucible;
+# (0.132.0) and the pile's, with calcium's, barium's paler or lithium's silvery granules
+_CALCIUM, _BARIUM, _LITHIUM = (0x9C, 0x9A, 0x94), (0xB4, 0xB0, 0xA4), (0xC8, 0xCA, 0xCE)
+for _element, _metal in (('gadolinium', _CALCIUM), ('terbium', _CALCIUM), ('dysprosium', _CALCIUM),
+                         ('holmium', _CALCIUM), ('erbium', _CALCIUM), ('lutetium', _CALCIUM), ('yttrium', _CALCIUM),
+                         ('scandium', _CALCIUM), ('thorium', _CALCIUM), ('protactinium', _CALCIUM),
+                         ('actinium', _CALCIUM), ('neptunium', _CALCIUM), ('plutonium', _CALCIUM),
+                         ('americium', _BARIUM), ('curium', _BARIUM), ('promethium', _LITHIUM),
+                         ('berkelium', _LITHIUM), ('californium', _LITHIUM)):
     _colour, _lean, _heaps, _grain, _ = POWDERS[_element + '_fluoride']
     POWDERS[_element + '_charge'] = (tuple(c - 10 for c in _colour), _lean, [(8, 4, 9, 13, 6.6, 6.6, 1.3)], _grain + 0.04,
-                                     {'dots': [((0x9C, 0x9A, 0x94), 10)]})
+                                     {'dots': [(_metal, 10)]})
 
 
 def powder(name):
@@ -746,6 +772,10 @@ CRYSTALS = {
     'sodium_iodide': ((0xF0, 0xF0, 0xEC), (-0.002, -0.010),
                       [('chunk_small', 2, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8),
                        ('chunk_big', 5, 7)], 0),
+    # (0.132.0) ammonium pertechnetate: colourless crystals, as technetium is sold
+    'ammonium_pertechnetate': ((0xEE, 0xEC, 0xF0), (-0.004, -0.012),
+                               [('rhomb', 3, 3), ('rhomb_small', 10, 3), ('rhomb', 8, 8), ('rhomb_small', 2, 9),
+                                ('rhomb_small', 12, 9)], 0),
 }
 
 

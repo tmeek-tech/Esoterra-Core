@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "esoterra_core:block/cadmium_control_rod"
+    },
+    "axis=z": {
+      "model": "esoterra_core:block/cadmium_control_rod",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "esoterra_core:block/cadmium_control_rod",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -125,7 +125,11 @@ public class FormulaTests {
 		Chemical.COLUMBITE_LIQUOR, Chemical.RED_MUD_LIQUOR,
 		// the tailings liquor holds all the uranium ore's leftovers, the amalgam radium in mercury, and the emanation
 		// radon in the hydrogen and oxygen radium's rays split out of water (0.131.0)
-		Chemical.TAILINGS_LIQUOR, Chemical.RADIUM_AMALGAM, Chemical.RADIUM_EMANATION);
+		Chemical.TAILINGS_LIQUOR, Chemical.RADIUM_AMALGAM, Chemical.RADIUM_EMANATION,
+		// spent fuel's liquor and its waste hold every fission product, the target liquors three to five actinides, and
+		// polonium's liquor bismuth's chloride with polonium's in it (0.132.0)
+		Chemical.SPENT_FUEL_LIQUOR, Chemical.FISSION_WASTE_LIQUOR, Chemical.PLUTONIUM_TARGET_LIQUOR,
+		Chemical.CURIUM_TARGET_LIQUOR, Chemical.POLONIUM_LIQUOR);
 
 	/**
 	 * The chemicals that are elements on their own, which show their Bohr models (0.118.0; mercury since 0.121.0,

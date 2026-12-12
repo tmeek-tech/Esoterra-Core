@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:petroleum_coke"
+    },
+    {
+      "item": "esoterra_core:petroleum_coke"
+    },
+    {
+      "fluid": "esoterra_core:pitch",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:green_carbon_blank",
+      "count": 2
+    }
+  ],
+  "heatRequirement": "heated"
+}

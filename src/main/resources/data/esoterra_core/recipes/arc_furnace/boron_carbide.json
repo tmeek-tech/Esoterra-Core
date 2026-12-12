@@ -1,0 +1,14 @@
+{
+  "type": "esoterra_core:arc_furnace",
+  "energy": 24000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:boron_carbide_briquette"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:boron_carbide"
+    }
+  ]
+}

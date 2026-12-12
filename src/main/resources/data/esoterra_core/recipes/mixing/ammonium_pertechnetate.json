@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:technetium_liquor",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:ammonia",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:ammonium_pertechnetate"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:californium_fluoride"
+    },
+    {
+      "tag": "forge:nuggets/lithium"
+    },
+    {
+      "tag": "forge:nuggets/lithium"
+    },
+    {
+      "tag": "forge:nuggets/lithium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:californium_charge"
+  }
+}

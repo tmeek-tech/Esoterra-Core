@@ -806,6 +806,13 @@
     "esoterra_core:gas_lamp",
     "esoterra_core:uranium_block",
     "esoterra_core:radiation_counter",
-    "esoterra_core:lead_pig"
+    "esoterra_core:lead_pig",
+    "esoterra_core:graphite_block",
+    "esoterra_core:fuel_channel",
+    "esoterra_core:vitrified_waste",
+    "esoterra_core:boron_carbide_control_rod",
+    "esoterra_core:cadmium_control_rod",
+    "esoterra_core:silver_indium_cadmium_control_rod",
+    "esoterra_core:hafnium_control_rod"
   ]
 }

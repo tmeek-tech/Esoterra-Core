@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:fuel_slug",
+    "esoterra_core:zirconium_fuel_slug"
+  ]
+}

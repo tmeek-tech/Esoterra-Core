@@ -1,0 +1,20 @@
+{
+  "formula": "NH4TcO4",
+  "items": [
+    "esoterra_core:ammonium_pertechnetate"
+  ],
+  "atoms": [
+    {
+      "l": "NH4",
+      "x": 0,
+      "y": 0,
+      "q": "+"
+    },
+    {
+      "l": "TcO4",
+      "x": 2.4,
+      "y": 0,
+      "q": "-"
+    }
+  ]
+}

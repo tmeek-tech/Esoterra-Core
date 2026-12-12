@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/bismuth"
+    },
+    {
+      "tag": "forge:plates/aluminium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:bismuth_target",
+    "count": 2
+  }
+}

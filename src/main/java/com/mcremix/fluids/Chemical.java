@@ -704,7 +704,48 @@ public enum Chemical {
 	 * Helium, the light gas the sun was found to hold before anything on Earth did: in 1895 Ramsay found it bubbling
 	 * out of a uranium mineral dissolving in acid, as it bubbles out of uraninite here.
 	 */
-	HELIUM("helium", 0xFFF6F0EC, MapColor.NONE, 0, 9, 290, true, true);
+	HELIUM("helium", 0xFFF6F0EC, MapColor.NONE, 0, 9, 290, true, true),
+	// the graphite pile (0.132.0, the element goal's tenth stage): spent fuel and irradiated targets taken up in nitric
+	// acid, the element liquors the separation bank parts out of them, the waste left, and polonium in hydrochloric acid
+	/**
+	 * Spent slugs dissolved in hot nitric acid, as at Hanford's B Plant: uranyl nitrate with the plutonium, the
+	 * neptunium and every fission product in it, a murky green-brown, warm with its own radioactivity.
+	 */
+	SPENT_FUEL_LIQUOR("spent_fuel_liquor", 0xFF7E7A4C, MapColor.COLOR_BROWN, 1300, 1100, 310, true),
+	/** Plutonium's nitrate in nitric acid, parted out by the bank: plutonium in this state is a deep olive brown. */
+	PLUTONIUM_LIQUOR("plutonium_liquor", 0xFF7C6A3A, MapColor.COLOR_BROWN, 1200, 1100, 300, true),
+	/** Neptunium as the neptunyl ion, green, the bank's second find. */
+	NEPTUNIUM_LIQUOR("neptunium_liquor", 0xFF7FB07A, MapColor.COLOR_GREEN, 1200, 1100, 300, true),
+	/** Pertechnetic acid in water: clear, though no element so light had ever been found without a stable form. */
+	TECHNETIUM_LIQUOR("technetium_liquor", 0xFFF0EEF2, MapColor.SNOW, 1100, 1100, 300, true),
+	/** Promethium's nitrate: rose pink, and glowing a faint blue-green in the dark by its own rays. */
+	PROMETHIUM_LIQUOR("promethium_liquor", 0xFFF2C6D2, MapColor.COLOR_PINK, 1150, 1100, 300, true),
+	/**
+	 * What the bank leaves when everything worth having is out of spent fuel: the fission products in nitric acid, dark,
+	 * hot and deadly. Roasted dry it is calcined waste, to be fired into glass.
+	 */
+	FISSION_WASTE_LIQUOR("fission_waste_liquor", 0xFF5A4630, MapColor.TERRACOTTA_BROWN, 1300, 1100, 320, true),
+	/** An irradiated plutonium target dissolved in nitric acid: plutonium, americium and curium together. */
+	PLUTONIUM_TARGET_LIQUOR("plutonium_target_liquor", 0xFF8C7444, MapColor.COLOR_BROWN, 1250, 1100, 310, true),
+	/** An irradiated curium target dissolved: curium with the elements past it, a pinch each. */
+	CURIUM_TARGET_LIQUOR("curium_target_liquor", 0xFFB4B094, MapColor.TERRACOTTA_WHITE, 1250, 1100, 310, true),
+	/** Americium's nitrate: a pale pink. */
+	AMERICIUM_LIQUOR("americium_liquor", 0xFFF2D0D0, MapColor.COLOR_PINK, 1150, 1100, 300, true),
+	/** Curium's nitrate: almost colourless, and warm, so fiercely radioactive is it. */
+	CURIUM_LIQUOR("curium_liquor", 0xFFF2F0E2, MapColor.SNOW, 1150, 1100, 310, true),
+	/** Berkelium's nitrate: a yellow-green. */
+	BERKELIUM_LIQUOR("berkelium_liquor", 0xFFD8E2A0, MapColor.COLOR_LIGHT_GREEN, 1150, 1100, 300, true),
+	/** Californium's nitrate: emerald green. */
+	CALIFORNIUM_LIQUOR("californium_liquor", 0xFF66C48C, MapColor.EMERALD, 1150, 1100, 300, true),
+	/** Einsteinium's nitrate: a pale rose, glowing blue in the dark. */
+	EINSTEINIUM_LIQUOR("einsteinium_liquor", 0xFFF0DCE4, MapColor.COLOR_PINK, 1150, 1100, 310, true),
+	/** Fermium's nitrate: no one has made enough to see its colour, so it is shown clear. */
+	FERMIUM_LIQUOR("fermium_liquor", 0xFFEEEEF0, MapColor.SNOW, 1150, 1100, 300, true),
+	/**
+	 * An irradiated bismuth target dissolved in hydrochloric acid: bismuth chloride with polonium's in it, pale yellow.
+	 * Polonium plates itself onto silver put in it, as it did for the Curies' successors.
+	 */
+	POLONIUM_LIQUOR("polonium_liquor", 0xFFF2EAB8, MapColor.COLOR_YELLOW, 1200, 1100, 300, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */
@@ -770,8 +811,8 @@ public enum Chemical {
 	public int light() {
 		if (this == MOLTEN_SULFUR || this == INDIGO_MELT)
 			return 6;
-		// (0.131.0) radium's and actinium's solutions glow a faint blue
-		if (this == RADIUM_SOLUTION || this == ACTINIUM_LIQUOR)
+		// (0.131.0) radium's and actinium's solutions glow a faint blue; (0.132.0) promethium's and einsteinium's too
+		if (this == RADIUM_SOLUTION || this == ACTINIUM_LIQUOR || this == PROMETHIUM_LIQUOR || this == EINSTEINIUM_LIQUOR)
 			return 3;
 		return FluidHeat.fromKelvin(temperature).ordinal() >= HeatLevel.HOT.ordinal() ? 12 : 0;
 	}

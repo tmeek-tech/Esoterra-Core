@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "X",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "X": {
+      "tag": "forge:ingots/cadmium"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:cadmium_control_rod",
+    "count": 2
+  }
+}

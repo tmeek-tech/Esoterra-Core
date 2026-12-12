@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:burnt_fuel_slug"
+    },
+    {
+      "fluid": "esoterra_core:nitric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:spent_fuel_liquor",
+      "amount": 125
+    }
+  ],
+  "heatRequirement": "heated"
+}

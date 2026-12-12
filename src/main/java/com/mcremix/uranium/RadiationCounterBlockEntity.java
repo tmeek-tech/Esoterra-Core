@@ -1,6 +1,7 @@
 package com.mcremix.uranium;
 
 import com.mcremix.fluids.RadonCloud;
+import com.mcremix.pile.FalloutCloud;
 import com.mcremix.moon.Moon;
 import com.mcremix.radiation.Radiation;
 
@@ -37,7 +38,7 @@ public class RadiationCounterBlockEntity extends BlockEntity {
 	/** Reads where it stands now, and shows it. */
 	public void read(ServerLevel server) {
 		Vec3 at = Vec3.atCenterOf(worldPosition);
-		rate = Radiation.rateAt(server, at, null) + RadonCloud.around(server, at);
+		rate = Radiation.rateAt(server, at, null) + RadonCloud.around(server, at) + FalloutCloud.around(server, at);
 		int reading = CounterDial.reading(CounterDial.clicks(rate, Moon.is(server)));
 		BlockState state = getBlockState();
 		if (state.hasProperty(RadiationCounterBlock.READING) && state.getValue(RadiationCounterBlock.READING) != reading)

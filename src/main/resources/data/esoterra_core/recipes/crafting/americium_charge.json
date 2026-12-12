@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:americium_fluoride"
+    },
+    {
+      "tag": "forge:nuggets/barium"
+    },
+    {
+      "tag": "forge:nuggets/barium"
+    },
+    {
+      "tag": "forge:nuggets/barium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:americium_charge"
+  }
+}

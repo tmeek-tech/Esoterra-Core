@@ -1,0 +1,23 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:boron_oxide"
+    },
+    {
+      "item": "esoterra_core:boron_oxide"
+    },
+    {
+      "tag": "esoterra_core:coke"
+    },
+    {
+      "fluid": "esoterra_core:pitch",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:boron_carbide_briquette"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "formula": "B4C",
+  "items": [
+    "esoterra_core:boron_carbide"
+  ],
+  "atoms": [
+    {
+      "l": "B4C",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

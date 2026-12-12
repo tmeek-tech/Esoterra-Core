@@ -39,6 +39,7 @@ import com.mcremix.registry.ModOldMetals;
 import com.mcremix.platinum.PalladiumMembrane;
 import com.mcremix.registry.ModHardMetals;
 import com.mcremix.registry.ModPlatinum;
+import com.mcremix.registry.ModPile;
 import com.mcremix.registry.ModRefinery;
 import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModRecipes;
@@ -123,7 +124,8 @@ public class RemixJeiPlugin implements IModPlugin {
 			new CoilingCategory(gui), new VacuumSealingCategory(gui), new KnappingCategory(gui),
 			new BlastFurnaceCategory(gui), new HotBlastStoveCategory(gui), new BessemerConverterCategory(gui),
 			new CrystalPullingCategory(gui), new CupellationCategory(gui), new ThermiteCategory(gui),
-			new PalladiumMembraneCategory(gui), new SinteringCategory(gui), new SeparatingCategory(gui));
+			new PalladiumMembraneCategory(gui), new SinteringCategory(gui), new SeparatingCategory(gui),
+			new IrradiatingCategory(gui));
 	}
 
 	@Override
@@ -158,6 +160,8 @@ public class RemixJeiPlugin implements IModPlugin {
 			registration.addRecipes(SinteringCategory.TYPE, recipes.getAllRecipesFor(ModRecipes.SINTERING_TYPE.get()));
 			registration.addRecipes(SeparatingCategory.TYPE,
 				recipes.getAllRecipesFor(ModRecipes.SEPARATING_TYPE.get()));
+			registration.addRecipes(IrradiatingCategory.TYPE,
+				recipes.getAllRecipesFor(ModRecipes.IRRADIATING_TYPE.get()));
 		}
 		// the blast furnace (0.53.0): its stoves and converter have no recipes in data
 		registration.addRecipes(HotBlastStoveCategory.TYPE, HotBlastStoveCategory.all());
@@ -231,6 +235,18 @@ public class RemixJeiPlugin implements IModPlugin {
 			Component.translatable("esoterra_core.jei.info.radium_solution"));
 		registration.addIngredientInfo(List.of(Chemical.RADIUM_SOLUTION.stack(1000)), ForgeTypes.FLUID_STACK,
 			Component.translatable("esoterra_core.jei.info.radium_solution"));
+		// the graphite pile (0.132.0): how one is built and run, what holds and stops it, and its fire, none of which a
+		// recipe shows
+		registration.addItemStackInfo(List.of(ModPile.GRAPHITE_BLOCK.asStack(), ModPile.FUEL_CHANNEL.asStack(),
+			ModPile.FUEL_SLUG.asStack(), ModPile.ZIRCONIUM_FUEL_SLUG.asStack(), ModPile.RADIUM_BERYLLIUM_SOURCE.asStack(),
+			ModPile.AMERICIUM_BERYLLIUM_SOURCE.asStack(), ModPile.CALIFORNIUM_SOURCE.asStack()),
+			Component.translatable("esoterra_core.jei.info.pile"));
+		registration.addItemStackInfo(List.of(ModPile.BORON_CARBIDE_CONTROL_ROD.asStack(),
+			ModPile.CADMIUM_CONTROL_ROD.asStack(), ModPile.SILVER_INDIUM_CADMIUM_CONTROL_ROD.asStack(),
+			ModPile.HAFNIUM_CONTROL_ROD.asStack(), ModFluids.chemical(Chemical.GADOLINIUM_LIQUOR).bucket().asStack()),
+			Component.translatable("esoterra_core.jei.info.control_rods"));
+		registration.addItemStackInfo(List.of(ModPile.BURNT_FUEL_SLUG.asStack()),
+			Component.translatable("esoterra_core.jei.info.pile_fire"));
 		// multiblocks built a block at a time (0.63.0), of ordinary blocks (0.70.0): what each is built from
 		for (Blueprint blueprint : ModAssembly.blueprints())
 			registration.addItemStackInfo(List.of(blueprint.icon()),
@@ -308,6 +324,7 @@ public class RemixJeiPlugin implements IModPlugin {
 		registration.addRecipeCatalyst(ModSilicon.CRYSTAL_PULLER.asStack(), CrystalPullingCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModOldMetals.CUPEL.get()), CupellationCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModRefinery.THERMITE_CRUCIBLE.get()), ThermiteCategory.TYPE);
+		registration.addRecipeCatalyst(new ItemStack(ModPile.FUEL_CHANNEL.get()), IrradiatingCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModPlatinum.PALLADIUM_MEMBRANE.get()),
 			PalladiumMembraneCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModHardMetals.SINTERING_CLAMP.get()), SinteringCategory.TYPE);

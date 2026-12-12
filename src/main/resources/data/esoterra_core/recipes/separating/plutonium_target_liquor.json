@@ -1,0 +1,33 @@
+{
+  "type": "esoterra_core:separating",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:plutonium_target_liquor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:plutonium_liquor",
+      "amount": 50
+    },
+    {
+      "fluid": "esoterra_core:americium_liquor",
+      "amount": 30
+    },
+    {
+      "fluid": "esoterra_core:curium_liquor",
+      "amount": 20
+    },
+    {
+      "fluid": "esoterra_core:fission_waste_liquor",
+      "amount": 25
+    }
+  ],
+  "gaps": [
+    0,
+    1,
+    1,
+    0
+  ]
+}
