@@ -662,6 +662,7 @@ def lang():
         'esoterra_core.goggles.pile.title': 'Graphite Pile:',
         'esoterra_core.goggles.pile.size': '%s × %s × %s, %s slugs',
         'esoterra_core.goggles.pile.shut_down': 'Shut down',
+        'esoterra_core.goggles.pile.starting': 'Starting up',
         'esoterra_core.goggles.pile.power': 'Making %s',
         'esoterra_core.goggles.pile.graphite': 'Graphite %s C: %s',
         'esoterra_core.goggles.pile.heat.0': 'too cold for a boiler',

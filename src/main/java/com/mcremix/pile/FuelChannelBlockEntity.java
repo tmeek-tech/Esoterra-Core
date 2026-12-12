@@ -352,9 +352,11 @@ public class FuelChannelBlockEntity extends SmartBlockEntity implements IHaveGog
 		if (sizeX > 0) {
 			tooltip.add(line(Component.translatable("esoterra_core.goggles.pile.size", sizeX, sizeY, sizeZ, slugs)
 				.withStyle(ChatFormatting.GRAY)));
-			tooltip.add(line(power < 1 ? Component.translatable("esoterra_core.goggles.pile.shut_down")
-				.withStyle(ChatFormatting.DARK_GRAY)
-				: Component.translatable("esoterra_core.goggles.pile.power", kilowatts(power)).withStyle(ChatFormatting.GOLD)));
+			// under a kilowatt a pile is shut down, or starting up if its neutrons are multiplying
+			tooltip.add(line(power >= 1
+				? Component.translatable("esoterra_core.goggles.pile.power", kilowatts(power)).withStyle(ChatFormatting.GOLD)
+				: k > 1.0002 ? Component.translatable("esoterra_core.goggles.pile.starting").withStyle(ChatFormatting.GOLD)
+				: Component.translatable("esoterra_core.goggles.pile.shut_down").withStyle(ChatFormatting.DARK_GRAY)));
 			tooltip.add(line(Component.translatable("esoterra_core.goggles.pile.graphite", Math.round(graphite),
 				Component.translatable("esoterra_core.goggles.pile.heat." + (heat + 1))).withStyle(ChatFormatting.GRAY)));
 			String key = k > 1.0002 ? "rising" : k < 0.9998 && power >= 1 ? "falling" : "steady";

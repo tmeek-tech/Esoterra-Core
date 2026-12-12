@@ -75,7 +75,17 @@ public class FalloutCloud extends GasCloud {
 		BlockPos above = BlockPos.containing(getX(), getY() + 2.1, getZ());
 		boolean open = level().getBlockState(above).getCollisionShape(level(), above).isEmpty();
 		double dy = open && getY() < from + RISES ? CLIMB : 0;
-		setPos(getX() + windX * DRIFT, getY() + dy, getZ() + windZ * DRIFT);
+		// smoke doesn't drift through walls: meeting one, the wind turns it along it
+		double x = getX() + windX * DRIFT, z = getZ() + windZ * DRIFT;
+		BlockPos ahead = BlockPos.containing(x, getY() + 0.5, z);
+		if (!level().getBlockState(ahead).getCollisionShape(level(), ahead).isEmpty()) {
+			float turned = windX;
+			windX = -windZ;
+			windZ = turned;
+			x = getX();
+			z = getZ();
+		}
+		setPos(x, getY() + dy, z);
 	}
 
 	/** How many buckets' worth it holds now. */

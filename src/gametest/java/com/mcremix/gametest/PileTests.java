@@ -35,6 +35,7 @@ import com.mcremix.pile.TargetItem;
 import com.mcremix.pressurizer.VacuumSealingRecipe;
 import com.mcremix.radiation.Radioactivity;
 import com.mcremix.rareearths.SeparatingRecipe;
+import com.mcremix.registry.ModEntities;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModPile;
@@ -48,6 +49,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -58,6 +61,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -365,6 +369,38 @@ public class PileTests {
 				h.getLevel().getEntitiesOfClass(ItemEntity.class, area(h)).forEach(Entity::discard);
 			})
 			.thenSucceed();
+	}
+
+	/**
+	 * Fallout smoke drifting into a wall turns along it rather than through it: in a dev client a pile's smoke first
+	 * drifted into the pile itself and hung there.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void falloutSmokeTurnsAlongAWallInsteadOfThroughIt(GameTestHelper h) {
+		for (int y = 2; y <= 7; y++)
+			for (int z = 1; z <= 14; z++)
+				h.setBlock(p(9, y, z), Blocks.STONE);
+		ServerLevel level = h.getLevel();
+		FalloutCloud cloud = ModEntities.FALLOUT_CLOUD.get().create(level);
+		Vec3 at = h.absoluteVec(new Vec3(8.7, 2, 8.5));
+		cloud.setPos(at);
+		// the wind blowing it straight at the wall
+		CompoundTag tag = cloud.saveWithoutId(new CompoundTag());
+		tag.putFloat("WindX", 1);
+		tag.putFloat("WindZ", 0);
+		cloud.load(tag);
+		level.addFreshEntity(cloud);
+		cloud.feed(1000);
+		double wall = h.absolutePos(p(9, 2, 8)).getX();
+		h.runAfterDelay(80, () -> {
+			h.assertTrue(cloud.isAlive(), "the cloud should last");
+			h.assertTrue(cloud.getX() < wall, "the smoke should stay out of the wall: at x " + cloud.getX()
+				+ ", the wall from " + wall);
+			h.assertTrue(Math.abs(cloud.getZ() - at.z) > 0.3, "it should turn along the wall: z " + cloud.getZ()
+				+ " from " + at.z);
+			cloud.discard();
+			h.succeed();
+		});
 	}
 
 	// ---------------------------------------------------------------- loads

@@ -12959,3 +12959,139 @@ rest of the screen's overlays when the GUI is hidden (F1), as powder snow's fros
 heard: the cloud has no sound device. Uranium, radium and radon have no use yet beyond the table, until the power pile.
 Esoterra: Depths loaded with it and the jar on a real Forge server were not tried. Stage 1's bismuth sprinkler plugs,
 in card 6's table, are still to come.
+
+## 172. The graphite pile: technetium, promethium, polonium and neptunium to fermium (0.132.0)
+
+The tenth stage of the element goal (`design/periodic-table.md`, stage 10), built on dev 79158b8b (0.131.0). Cards 103
+to 117 (memory: element-goal-stage-10) went up at about 03:20 UTC on 2026-12-12; none is answered yet, so all of this is
+built on Claude's pick of each and can change. The generator is `tools/gen_pile.py`, run after `gen_uranium`, with the
+drawings in `tools/art_pile.py` and the fluorides, charges, salts and powders in `gen_chem_items`; the code is in the
+`pile` package (`Pile` traces one, `PileCore` runs it, `PileModel` holds its numbers, `Piles` keeps them,
+`FuelChannelBlock` and its block entity, `ControlRodBlock`, the slug and target items, `IrradiatingRecipe`,
+`FalloutCloud`, `SneakPush`) and the registry `ModPile`.
+
+- **Graphite** (card 103): two petroleum coke and 100 mB of pitch mixed heated make two **Green Carbon Blanks**, baked
+  Hot into **Baked Carbon Blanks**, which the Arc Furnace turns into **Graphite Blocks**, laid like logs: petroleum coke,
+  since a trace of boron would eat the neutrons. A graphite block and an aluminium sheet make a **Fuel Channel**, the
+  block bored through and lined with a tube, as Hanford's process tubes were.
+- **The pile**: graphite blocks and channels all touching, up to 8,000 blocks in a 32-block box, are traced as one pile
+  (`Pile`). What it multiplies its neutrons by is 1.26 at best for a lattice of natural uranium in graphite, less as its
+  slugs are spread thin (half that at 0.0216 moderated slugs to the block of its box, a channel counting in full only
+  with graphite on all four sides), less again for the neutrons that leak out of a small one (eight blocks a side keeps
+  nine tenths), less for holes in its box, and less for what its rods, spent slugs and targets take, each by the
+  square of the flux where it sits (`PileModel`). Eight blocks a side with lines two apart across its face is just
+  enough: 127 slugs and a source made 1.027. Past 1 its power doubles every few seconds (eight at 1.027) until its own
+  heat holds it back, the graphite taking a ten-thousandth off for each degree over 20 °C and the slugs three for each
+  degree they run over it; a slug gives its graphite 1.5 kW for each degree it is hotter. Its graphite takes 3 kJ a
+  block for each degree, loses a little at each open face, and goes on getting 6% of the power from the fission products'
+  decay for a minute after.
+- **Fuel** (card 103): a uranium ingot and an aluminium sheet make two **Fuel Slugs**; a uranium ingot, a **Zirconium
+  Sheet** (pressed from an ingot) and 10 mB of helium vacuum-sealed at Hot make two **Zirconium Fuel Slugs**. Pushed
+  into the open end of a line, a slug shoves the rest along, and the last drops out of the far end into whatever stands
+  there to take it (a chest, a chute) or onto the ground; a full line takes a push only once something in it is done (a
+  spent or burnt slug, a target done), and sneaking pushes anyway. Sneaking with an empty hand pulls out what is at the
+  end; a channel's end face takes slugs from hoppers and funnels too. Each slug makes 300 MJ before it is a **Spent Fuel
+  Slug**, about an hour and a half at an eight-block pile's average, making half as much by the end.
+- **Boilers** (card 106): Create's boilers on its top draw its heat, half a kilowatt for each degree over 100 °C at each
+  block under them, warming them passively from 100 °C, as a fed Blaze Burner from 200 °C and as a superheated one from
+  400 °C (`PileCore.boilers`, Create's `BoilerHeater`).
+- **Fire** (card 107): an aluminium can gives way kept over 400 °C for two seconds, a zirconium one over 1,200 °C, so a
+  pile run hot enough for a superheated boiler wants zirconium. Its uranium burns as a **Burnt Fuel Slug**, adding 30
+  kW, and the line pours **Radioactive Smoke** out of its open ends (up through the top if both are shut), which rises a
+  dozen blocks and drifts downwind, a dose for whoever breathes it, as Windscale's plume did in October 1957. With the
+  graphite past 250 °C the fire creeps along the line and across to the lines beside it. Water touching any block of a
+  line puts the whole line out in a burst of steam; a burnt slug pushes through as a spent one does and dissolves to half
+  as much liquor.
+- **Control** (cards 105, 109 and 115): **Control Rods** of boron carbide (boron oxide and coke pressed with pitch into
+  a briquette, then the Arc Furnace), cadmium, silver-indium-cadmium (four silver, an indium and three cadmium nuggets
+  mixed hot into five ingots) or hafnium, each between two steel plates, two a craft. In a shaft through a pile, or
+  carried through its box on a piston or contraption, a rod drinks neutrons by the square of the flux where it is, worth
+  most near the middle; seven cadmium rods in an eight-block pile's shaft took 1.027 to 0.982. They wear as they drink,
+  in sixteen steps on the block: cadmium soonest, boron carbide lasting 1.6 times as long, silver-indium-cadmium (a
+  tenth less hungry) twice as long again, and hafnium (15% less hungry) twice as long as that. **Gadolinium solution** poured into a shaft stops a pile dead, worth two
+  and a half rods a block, as CANDU's second shutdown system injects gadolinium nitrate.
+- **Starting** (card 108): a **Radium-Beryllium Source** (a radium bead, two beryllium pebbles and a steel plate),
+  **Americium-Beryllium Sources**, or **Californium Sources** in a channel give the first neutrons; slugs' own
+  spontaneous fissions get a pile going alone, slowly.
+- **Spent fuel** (card 110): a spent slug in 250 mB of hot nitric acid gives 250 mB of **Spent Fuel Liquor** and 8 mB
+  of xenon; the separation bank parts it into uranium liquor (150 mB), plutonium (8), neptunium (4), technetium (6) and
+  promethium (4) liquors and **Fission Waste Liquor** (50).
+- **Targets** (card 111): a **Bismuth Target**, **Plutonium Target** or **Curium Target**, sealed in aluminium, pushed
+  through a line in place of a slug, takes 40, 150 or 200 MJ of the neutrons where it sits, curium only where a fresh
+  slug would make 100 kW. Bismuth in hot hydrochloric acid gives **Polonium Liquor**; a silver nugget in it takes the
+  polonium onto itself as **Polonium-Plated Silver**, giving back the bismuth as nuggets, and argon run over it in a
+  Steel Furnace at Hot carries the polonium off to come down as a **Polonium Bead**. Plutonium's dissolved target parts
+  into plutonium, americium and curium liquors; curium's into berkelium, californium, einsteinium, fermium and curium.
+- **The metals** (card 112): each element's liquor with hydrofluoric acid brings down its fluoride; three nuggets of
+  calcium (neptunium, plutonium, as at Los Alamos), barium (americium, curium, as in 1951) or lithium (promethium,
+  berkelium, californium) make it a charge the Thermite Crucible turns into a **button**. Einsteinium and fermium are
+  too scarce for that: the Electrolyser plates 100 mB of their liquor onto a **Platinum Disc** as a **film**.
+  Technetium's liquor with ammonia gives **Ammonium Pertechnetate**, hydrogen at Searing a powder, pressed and sintered
+  into a **Technetium Bar**.
+- **Waste** (card 114): fission waste liquor boiled dry is **Calcined Waste**; with boron oxide and two sand it is a
+  **Waste Glass Batch**, fired Searing into a block of **Vitrified Waste**, as France's Marcoule line has since 1978.
+- **Radiation** (card 113): every slug, target and source and every new metal, liquor and waste is radioactive
+  (`data/esoterra_core/radioactivity/pile.json`); a spent slug carried fills you in a quarter of a minute. A running
+  pile's channels give 0.06 a second a block away for each kilowatt they make, about 0.74 a second a block off an eight-
+  block pile's face for each megawatt, so a pile at 3 MW fills you in under a minute and at 8 MW in a quarter of one: wall
+  it in. A channel on fire gives 3 more.
+- **Goggles** on any channel: the pile's size and slugs, its power (or "Starting up" or "Shut down"), its graphite's heat
+  and what that gives a boiler, what it multiplies its neutrons by and how fast it doubles, and the channel's load, how
+  burnt it is and how hot its can, red within 50 °C of failing, or a target's progress.
+- **Elements**: technetium, promethium, polonium, neptunium, plutonium, americium, curium, berkelium, californium,
+  einsteinium and fermium count for the Periodic Table. Formulas for nineteen new chemicals, from boron carbide's B4C to
+  neptunyl nitrate.
+- **JEI**: an Irradiating category for the targets, and pages on the pile, the control rods and a pile fire.
+- **Ponder**: `fuel_channel/intro` ("Building a graphite pile"): the pile built up a layer at a time, a line outlined as
+  its channels go down, a slug pushed in and, the camera turned round, the spent one dropping into a windowed chute down
+  to a chest at the far end, a source pushed in, the goggles and the radiation, cadmium rods lowered into its shaft and a
+  boiler on its top; `fuel_channel/fire` ("Putting out a pile fire"): a line's cans failing, the fire smoking out of
+  both ends and creeping along, and water at one end putting it out.
+- **Quests** (card 116): The Pile, a chapter after Radioactivity, 21 quests from Graphite and Fuel Channels through the
+  slugs, a source and Critical (a hidden advancement given to everyone within 48 blocks of a pile gone critical), the
+  rods, gadolinium, boilers, zirconium cans and the fire, spent fuel into the bank and out to its elements and the glass,
+  polonium, and the targets climbing to fermium (21 chapters, 391 quests). Every fact in them, the tooltips and the
+  Ponder was checked: Chicago Pile-1 going critical under the stands of Stagg Field on 2 December 1942 at half a watt,
+  held by cadmium; Hanford's B Reactor's 2,004 process tubes, its spent slugs pushed out of the back face into a pool;
+  Windscale's fire of October 1957, put out with water; CANDU's gadolinium nitrate; neptunium (1940) and plutonium
+  (1941) made at Berkeley, plutonium metal at Los Alamos by calcium in 1944; americium and curium metal by barium in
+  1951; berkelium (1949) from americium struck by helium nuclei in a cyclotron, californium (1950); einsteinium and
+  fermium found in the debris of the Ivy Mike test of 1952 and kept secret until 1955; technetium (1937) in a
+  molybdenum foil from a cyclotron, the first element made; promethium found among uranium's fission products in 1945;
+  a smoke alarm's 0.29 micrograms of americium; californium-252 splitting by itself; the neutron found in 1932 by
+  alphas striking beryllium.
+- **Fixed on the way**: the polonium bead's Steel Furnace recipe had no gas, which a Steel Furnace needs: argon sweeps
+  it now, and comes out again. Forge skips a block's own use when a player sneaks with something in hand, so sneaking
+  to force a push never reached the channel: `SneakPush` lets it through for a slug or target at a line's end. A rod's
+  tooltip had the wear order wrong, the graphite's laid its purity to coal, berkelium's named the wrong start, and the
+  waste liquor's bucket asked for more heat than its recipe: all follow the code and the record now. The Ponder audit
+  found the fire scene's lamp and slab cut off at the top (the lamp moved, the scene drawn at 0.9), three texts over the
+  buttons and the goggles over the title (pointed higher), and the spent slug flying off the plate into the void (the
+  plate is ten across now, with a chute and chest at the far end). In a dev client the goggles said "Shut down" while
+  a pile started up under a kilowatt, and the fire's smoke drifted into the pile and hung inside it: it turns along
+  walls now. Stage 8's test counting the bank's recipes now expects nine.
+
+**Checked** on 2026-12-12: `./gradlew build`: `esoterra-core-1.20.1-0.132.0.jar`, 14,526,173 bytes, SHA-256
+`67741e33…445999fa`, its `mods.toml` 0.132.0, holding the `pile` classes, the radioactivity data, the Ponder structures and The
+Pile chapter. GameTests 928 of 928 with `-Pquests` and 936 of 936 with `-Pcompanions`; plain 927 of 928, the one
+failure stage 8's count of the bank's recipes (fixed, and passing alone). The Ponder's chute, the goggles' "Starting
+up" and the smoke's turning came after: `PileTests`, `PonderSchematicTests` and `AssetTests` passed again on them, 17
+of 17. Twelve new tests in `PileTests`: the model gives the worked-out numbers; a pile is traced with its channels,
+graphite and holes; slugs are pushed through a line and the spent one out, by hand and forced; a pile goes critical,
+boils and is shut down by rods or gadolinium; hot cans fail and water puts the fire out; smoke turns along a wall;
+slugs, targets and sources are what they should be; spent fuel and what comes of it radiate; graphite, slugs, rods,
+sources and targets are made; the bank parts spent fuel and the targets; the metals come out as buttons and films; and
+technetium, polonium and the waste glass have their routes. The generators write the same bytes run again
+(`gen_assets.py`; `gen_quests.py`, 21 chapters and 391 quests). In a dev client an eight-block pile of 127 slugs with a
+radium-beryllium source went critical at 1.027, reached 7.7 MW in about a minute and a half and settled with its
+graphite near 350 °C and its cans 40 °C short of failing; a channel set alight spread to four more lines, smoked, and
+went out under water poured over the face; seven cadmium rods took it to 0.982; and standing by it at 7 MW in survival
+the haze crept in within half a minute. The Ponder audit played both scenes through with no problems. Every new block
+and item was drawn by `tools/look_preview.py` and checked by eye. Pictures in `builds/screenshots/0.132.0`.
+
+**Known gaps** (not to fix unless asked): cards 103 to 117 are unanswered, so the fuel's road, the pile's size, the
+rods, the boilers, the fire, the start, the rod kinds, spent fuel, the targets, the metals' forms, the radiation, the
+waste, the stop, the quests' place and when the uses come are Claude's picks and can change. A pile half in unloaded
+chunks runs as the part that is loaded. Rods count only in the pile's own box. The RTG and polonium heater are
+card 117's next build (0.133.0). Esoterra: Depths loaded with it and the jar on a real Forge server were not tried.
+Stage 1's bismuth sprinkler plugs, in card 6's table, are still to come.
