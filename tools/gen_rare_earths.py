@@ -36,7 +36,7 @@ promethium, zirconium, hafnium, niobium, tantalum and thorium, parted by a bank 
               salt, which molten sodium takes to a powder, pressed and sintered into a bar as tungsten is
   scandium    red mud, the Bayer process's leftover, taken up in hydrochloric acid: the bank finds its trace of
               scandium at the second cell
-  thorium     (card 78) radioactive in its tooltip only, until stage 9's radiation
+  thorium     (card 78) radioactive, weakly: stage 9's radiation (gen_uranium) says how much it gives
 
 The uses card 76 picked (magnets, superconducting cable, gas mantles) are 0.130.0's. This file writes the models,
 recipes, tags, loot, Ponder structure and text, and draws the ingots, nuggets, briquettes and sponges; the cell's steel,
@@ -547,9 +547,7 @@ def lang():
         'Mendeleev left a gap for it, ekaboron, in 1871. Found eight years later, it fit his guess almost exactly.'))
     tip('thorium_button', (
         'Thorium is _radioactive_, slowly: half of it is still here after 14 billion years. It may yet fuel reactors.'))
-    text['item.esoterra_core.thorium_button.tooltip.condition1'] = 'Radioactive'
-    text['item.esoterra_core.thorium_button.tooltip.behaviour1'] = (
-        'Harmless in a pocket for now. Stage 9\'s _Geiger counter_ will hear it.')
+    # how radioactive thorium is, carried, is gen_uranium's line (0.131.0), as for everything radioactive
     tip('niobium_button', (
         'Named for Niobe, daughter of Tantalus, as it was found beside tantalum. Alloyed with titanium, it makes the '
         'superconducting magnets in MRI scanners.'))

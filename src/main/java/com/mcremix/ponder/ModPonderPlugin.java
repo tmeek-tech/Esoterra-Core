@@ -38,6 +38,7 @@ import com.mcremix.registry.ModPegmatites;
 import com.mcremix.registry.ModRareEarthUses;
 import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModSilicon;
+import com.mcremix.registry.ModUranium;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
@@ -191,6 +192,12 @@ public class ModPonderPlugin implements PonderPlugin {
 		for (String element : ModRareEarths.CALCIUM_REDUCED)
 			helper.forComponents(McRemix.asResource(element + "_charge"))
 				.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
+		// (0.131.0) radiation: the Radiation Counter reading it, lead stopping it, the Lead Pig holding it; and the
+		// calcium-reduced buttons of protactinium and actinium, fired in the Thermite Crucible like the rare earths'
+		entries.forComponents(ModUranium.RADIATION_COUNTER, ModUranium.LEAD_PIG)
+			.addStoryBoard("radiation_counter/intro", RadiationScenes::intro, AllCreatePonderTags.REDSTONE);
+		entries.forComponents(ModUranium.PROTACTINIUM_CHARGE, ModUranium.ACTINIUM_CHARGE)
+			.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
 		ItemProviderEntry<?> tar = ModFluids.chemical(Chemical.COAL_TAR).bucket();
 		ItemProviderEntry<?> spirit = ModFluids.chemical(Chemical.WOOD_SPIRIT).bucket();
 		entries.forComponents(ModBlocks.KILN, tar, spirit)
@@ -568,6 +575,8 @@ public class ModPonderPlugin implements PonderPlugin {
 			.add(ModRareEarthUses.SAMARIUM_COBALT_FIELD_MAGNET);
 		entries.addToTag(AllCreatePonderTags.DECORATION)
 			.add(ModRareEarthUses.GAS_LAMP);
+		entries.addToTag(AllCreatePonderTags.REDSTONE)
+			.add(ModUranium.RADIATION_COUNTER);
 		entries.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)
 			.add(ModBlocks.BELLOWS)
 			.add(ModBlocks.CRUCIBLE)

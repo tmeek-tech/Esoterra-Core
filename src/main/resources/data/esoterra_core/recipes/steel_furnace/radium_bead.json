@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "hot",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:radium_amalgam",
+      "amount": 100
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:radium_bead"
+    },
+    {
+      "fluid": "esoterra_core:mercury_vapour",
+      "amount": 100
+    }
+  ]
+}

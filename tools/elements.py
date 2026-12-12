@@ -104,7 +104,8 @@ WHAT = {
     'hydrogen': (mr('hydrogen_ampoule'),
                  mr('hydrogen', 'hot_compressed_hydrogen', 'compressed_hydrogen', 'liquid_hydrogen')),
     # helium-3 from the moon's dust (0.54.0): helium, a neutron short
-    'helium': (mr('helium_3_ampoule'), mr('helium_3')),
+    # (0.131.0) and helium itself, which uraninite gives off dissolving in acid (gen_uranium)
+    'helium': (mr('helium_3_ampoule', 'helium_ampoule'), mr('helium_3', 'helium')),
     # (0.128.0) the pegmatites, the goal's seventh stage (gen_pegmatites): lithium, the lightest metal, as ingots,
     # nuggets and blocks, and its melt
     'lithium': (mr('lithium_ingot', 'lithium_nugget', 'lithium_block'), mr('molten_lithium')),
@@ -241,13 +242,23 @@ WHAT = {
     'hafnium': (mr('hafnium_sponge', 'hafnium_ingot', 'hafnium_nugget', 'hafnium_block'), []),
     'tantalum': (mr('tantalum_powder', 'pressed_tantalum_bar', 'tantalum_bar'), []),
     'thorium': (mr('thorium_button'), []),
+    # (0.131.0) uranium ore, the goal's ninth stage (gen_uranium): uranium, cast from the derby a reduction can leaves,
+    # as ingots, nuggets and blocks, and its melt; radium as the bead its amalgam leaves; radon frozen out of radium's
+    # emanation, sealed in an ampoule; actinium and protactinium as the buttons calcium leaves of their fluorides
+    'radon': (mr('radon_ampoule'), mr('radon')),
+    'radium': (mr('radium_bead'), []),
+    'actinium': (mr('actinium_button'), []),
+    'protactinium': (mr('protactinium_button'), []),
+    'uranium': (mr('uranium_derby', 'uranium_ingot', 'uranium_nugget', 'uranium_block'), mr('molten_uranium')),
 }
 
 
 # (0.120.0) the gases sealed in ampoules, by their fluids' names, each with its element: an ampoule is a millibucket of
 # its gas sealed in glass by the Pressurizer (gen_elements, registry/ModElements), drawn in art_elements
 AMPOULES = {'hydrogen': 'hydrogen', 'helium_3': 'helium', 'nitrogen': 'nitrogen', 'oxygen': 'oxygen', 'neon': 'neon',
-            'chlorine': 'chlorine', 'argon': 'argon', 'krypton': 'krypton', 'xenon': 'xenon'}
+            'chlorine': 'chlorine', 'argon': 'argon', 'krypton': 'krypton', 'xenon': 'xenon',
+            # (0.131.0) helium out of uraninite, and radon frozen out of radium's emanation
+            'helium': 'helium', 'radon': 'radon'}
 
 
 # The families of the periodic table, as Java's PeriodicTable files each element (Element.Category), with the names the

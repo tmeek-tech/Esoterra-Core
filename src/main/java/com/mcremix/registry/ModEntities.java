@@ -29,6 +29,7 @@ import com.mcremix.fluids.SolventVapourCloud;
 import com.mcremix.fluids.SourGasCloud;
 import com.mcremix.fluids.SulfurDioxideCloud;
 import com.mcremix.fluids.MercuryVapourCloud;
+import com.mcremix.fluids.RadonCloud;
 import com.mcremix.fluids.ArsenicFumeCloud;
 import com.mcremix.fluids.SulfurTrioxideFog;
 import com.mcremix.fluids.VinylChlorideHaze;
@@ -134,6 +135,9 @@ public class ModEntities {
 		EthyleneOxideCloud::new);
 	public static final EntityEntry<PhosphorusPentafluorideCloud> PHOSPHORUS_PENTAFLUORIDE_CLOUD = cloud(
 		"phosphorus_pentafluoride_cloud", PhosphorusPentafluorideCloud::new);
+
+	// the uranium ores (0.131.0): radon, unseen, sinking into still cave air over uranium ore
+	public static final EntityEntry<RadonCloud> RADON_CLOUD = cloud("radon_cloud", RadonCloud::new);
 
 	private static <T extends GasCloud> EntityEntry<T> cloud(String name, EntityType.EntityFactory<T> factory) {
 		return REGISTRATE.<T>entity(name, factory, MobCategory.MISC)

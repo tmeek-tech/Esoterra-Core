@@ -12828,3 +12828,134 @@ creative source, an Electrolyser and Electromagnets on wires they string themsel
 burns no gas, so the scenes show the generator, the cable and the lamps by setting their states. Esoterra: Depths loaded
 with it and the jar on a real Forge server were not tried. Stage 1's bismuth sprinkler plugs, in card 6's table, are
 still to come.
+
+## 171. Uranium and what it decays into: uranium, radium, radon, actinium, protactinium and radiation (0.131.0)
+
+The ninth stage of the element goal (`design/periodic-table.md`, stage 9), built on dev 30f87ad3 (0.130.0). Cards 90 to
+101 (memory: element-goal-stage-9) went up at about 00:45 UTC on 2026-12-12. Taran answered three ways: at 00:48 UTC
+asked for radiation to build up over the screen like powder snow's frost, slower to build and to settle, and to hurt
+steadily once full, in place of card 90's sickness (card 90 withdrawn; card 102 asks how slowly it settles); at 00:54
+"Never decays" on card 99 (a radon ampoule keeps its radon); and at 00:57 "Near the ore, nothing clears it" on card 93
+(cave radon). The rest is built on Claude's pick of each. The generator is `tools/gen_uranium.py`, run after
+`gen_rare_earth_uses`, with the drawings in `tools/art_uranium.py`, the powders and salts in `gen_chem_items` and the
+counter's clicks made by `tools/gen_uranium_sounds.py`; the code is in the `radiation` package (`Radiation`,
+`Radioactivity`, `RadiationNetwork`), the `uranium` package (the counter, the pig, the emanation), `fluids/RadonCloud`,
+`client/RadiationClient` and `RadiationOverlay`, and the registry `ModUranium`.
+
+- **The ores** (`ores/Formation`, `Mineral`): uraninite, pitchblende, in steep thin veins of black through deep granite,
+  deepslate and tuff between y -60 and -12 in a world without Esoterra: Depths, and with it in two veins a cell through
+  the Blue Reaches' deepslate, tuff and asurine between y -264 and -96, as at Jáchymov, where the Curies' pitchblende came
+  from; an iron pickaxe takes it. Carnotite lies in wide thin canary-yellow beds 4 to 22 blocks under badlands, through
+  sandstone, red sandstone and terracotta of every colour, as on the Colorado Plateau, and drops one or two to a stone
+  pickaxe. Four looks each, as every ore.
+- **Radiation** (Taran's ask; card 102's pick): whoever is near something radioactive takes a dose a second, and it builds
+  up in them, settling by half every 90 seconds, to a full 100 (`Radiation.expose`). Full, it hurts half a heart a
+  second through any armour, until "Dev took a lethal dose of radiation". The screen shows it as a pale green haze
+  closing in from the edges as powder snow's frost does, clear over the middle, thicker the more has built up, eased
+  between the server's readings, with white specks flashing in it a tick or two at a time as radiation struck the film
+  of the cameras at Chernobyl, a few by a vein of ore and a flurry when full (`RadiationOverlay`, `textures/misc`). A
+  steady dose of 0.767 a second is what fills you in the end; a radium bead carried does it in about three minutes.
+  Creative and spectator players take none, and dying clears it.
+- **How radioactive things are** (card 91's pick): `data/<namespace>/radioactivity/*.json` gives the dose a second, a
+  block away, of one item, one block or a bucket of a fluid, by id or tag, so packs can add their own
+  (`Radioactivity`). What a player carries counts in full, with what it holds: a shulker box's items, a bucket's fluid,
+  a Lead Pig's at a hundredth. Everything else within 16 blocks (radioactive blocks within 10) falls off with the square
+  of its distance, and every block between cuts it: lead to a fiftieth, water to a quarter, full blocks a pickaxe mines
+  (stone, brick, metal) by half, other full blocks (earth, wood, glass, leaves) by a fifth; air and anything less than a
+  full block let it by. Stage 8's thorium, monazite, heavy sand and the gas mantle are radioactive now too, faintly.
+  Every radioactive thing's tooltip says how strongly: how long it takes to fill you carried, or how many of it would,
+  or that a counter hears it and no pocketful could hurt.
+- **Cave radon** (card 93, Taran's answer): out of the sky and within four blocks of uraninite or carnotite ore with a
+  face bare to the air, you breathe the radon seeping out of it, two and a half times the ore's own dose on top of it.
+  Nothing clears it: mine the ore out or wall it off. Radon let loose from a vat or pipe is an unseen cloud that sinks
+  and lingers, a bucket's worth for twenty minutes, dosing whoever breathes it (`RadonCloud`).
+- **Uranium** (cards 95 and 96): uraninite stirred into 250 mB of sulfuric acid with 50 mB of bleach, which raises its
+  uranium to the uranyl ion that dissolves, gives 250 mB of **Uranium Liquor**, half the time a **Uranium Leach
+  Residue**, and 5 mB of helium, the helium-4 its decay left in it, kept in a vat (as cleveite gave Ramsay helium in
+  1895). Carnotite goes into plain sulfuric acid for half as much, with a quarter of a vanadium oxide. Caustic soda
+  brings **Yellowcake** down out of the liquor; hydrogen over it in a Steel Furnace at Hot leaves **Uranium Dioxide**,
+  and hot hydrofluoric acid **Green Salt**. Two green salt and a magnesium ingot sealed in a steel plate are a
+  **Reduction Can**, fired Hot into a **Uranium Derby** (the Ames process, 1942), melted to two ingots' worth and cast
+  into ingots, nuggets and the block.
+- **Radium** (card 97): the residue with a barium chloride in 250 mB of hot hydrochloric acid crystallises out its
+  radium with the barium as **Radium-Barium Chloride**, leaving the tailings liquor. Dissolving four in hot water lets
+  one crystallise with all their radium and gives back the other three's barium chloride: three rounds, through
+  enriched and concentrated crystals, make **Radium Chloride** from 64 crude crystals, about 128 uraninite. In water it is
+  **Radium Solution**; the Electrolyser takes its radium into 100 mB of mercury as **Radium Amalgam** (Curie and Debierne,
+  1910), and hydrogen over that in a Steel Furnace at Hot boils the mercury off and leaves a **Radium Bead**.
+- **Radon** (cards 98 and 99): radium solution in a vat fills the vat's top with **Radium Emanation**, a third of a
+  millibucket a second for each bucket of solution, up to a tenth of a bucket (`uranium/Emanation`); the vat keeps the
+  solution. Piped into a second vat with liquid nitrogen, 20 mB of emanation and 25 mB of liquid nitrogen settle out a
+  millibucket of radon, sealed into a **Radon Ampoule** tinted the yellow radon glows frozen solid. It keeps its radon
+  for good (Taran's answer).
+- **Actinium and protactinium** (card 100): the separation bank takes the tailings liquor 250 mB a pass and finds 2 mB
+  of protactinium liquor at its first cell and 2 mB of actinium liquor at its fifth. A hundred millibuckets of either
+  with 50 mB of hydrofluoric acid bring down its fluoride; with three calcium nuggets it is a charge, which the Thermite
+  Crucible turns into a **Protactinium Button** or **Actinium Button** and a fluorite: about 100 uraninite a button.
+- **The Radiation Counter** (card 94): **Sodium Iodide** (iodine, an iron nugget, soda ash and water, heated) pulled at
+  Hot in argon with a thallium nugget in the Crystal Puller into a **Scintillation Crystal**, thallium-doped sodium iodide
+  as Hofstadter found it in 1948; a **Photomultiplier Tube** vacuum-sealed at Hot from two glass panes, an antimony
+  nugget, a nickel plate, iron wire and caesium vapour; and a germanium transistor, in a brass case. In the hotbar or
+  off hand it clicks at random, a click for each decay its crystal catches, faster the more radiation where its player
+  stands (0.3 a second of background, 3 on the moon), its needle swinging over sixteen readings on a dial that counts
+  in tenfolds and turns red past about 770 clicks a second, where a steady dose fills you (`CounterClicks`,
+  `CounterDial`). Set down, it reads where it stands, clicks by that, and gives its reading as a redstone signal.
+- **The Lead Pig** (card 92): a squat pot of lead (a lead plate and five ingots) holding one stack and letting out a
+  hundredth of its radiation, set down or carried; broken, it comes away with what it holds. Lead blocks and the pig
+  count as lead in the way.
+- **Elements**: uranium, radium, radon, actinium and protactinium count for the Periodic Table, and helium now by an
+  ampoule of the helium-4 from uraninite. Formulas for fourteen new chemicals and minerals, from uraninite's UO2 and
+  carnotite's K2(UO2)2(VO4)2 to sodium iodide.
+- **JEI**: pages on radiation (the counter, the pig, the bead), on cave radon (both ores and every block of them) and
+  on radium solution's emanation.
+- **Ponder**: `radiation_counter/intro` ("Reading radiation", under Create's redstone tag): a counter beside a lamp its
+  signal lights, a radium bead set on a depot three blocks off, its reading falling as a block of lead comes between,
+  and the Lead Pig; the protactinium and actinium charges join the thermite scene.
+- **Quests** (card 101): a Radioactivity chapter after The Rare Earths, fifteen quests from Uraninite and Radiation
+  through the counter's parts, the uranium row to the metal, the radium row and radon to Actinium and Protactinium, and
+  the five new elements in the Periodic Table (20 chapters, 359 quests). Every fact in them, the tooltips and the Ponder
+  was checked: Klaproth naming uranium for the new planet Uranus in 1789 and Péligot freeing the metal in 1841; Ramsay
+  finding helium in cleveite dissolved in acid in 1895; the Curies finding radium in 1898 and Marie Curie having about
+  a tenth of a gram of radium chloride by 1902, from tonnes of pitchblende by thousands of crystallisations, and the
+  metal with Debierne in 1910; two tons of uranium made in Iowa in 1942 for the first reactor; Saxony's miners' mountain
+  sickness found in 1879 to be lung cancer and laid to the radon in the shafts by the 1930s; Hofstadter's crystal of
+  1948 still in detectors; solid radon glowing yellow, then orange-red as it is cooled; uranium-238's half-life about the
+  Earth's age, radium-226's 1,600 years; actinium's pale blue glow and protactinium's name, before actinium.
+- **Fixed on the way**: the Ponder's texts were first written as joined strings, which the lang extractor skips, so
+  every later text would have shown the wrong line: each is one string now. The texts said glass and leaves let
+  radiation by while the code cut them by a fifth: they follow the code. The counter's dial turned red at 646 clicks a
+  second though a steady dose fills you only from 767: it turns red at 12.8 now, and the texts say about 770, not 800.
+  The radioactivity tooltip called anything filling you in under 90 seconds "about a minute", so a bucket of actinium
+  liquor, seven seconds, read as a minute: it gives seconds now, and the buckets of the radioactive liquors carry the
+  line too, counted one to a stack as buckets stack, with tooltips for protactinium's and actinium's liquor. The reduction
+  can's tooltip named the Ames lab, a name players won't know: a college in Iowa now. Protactinium liquor was called
+  the fluoride in water, which the hydrofluoric acid brings down: it is the chloride. Stage 8's test counting the bank's
+  recipes now expects six. The counter's test first read the redstone signal from the air beside it; it reads the
+  lamp's neighbour signal now. The Ponder audit found the lantern on the scene's post above the top of the screen: the
+  scene is drawn at 0.85. And the audit left the hotbar hidden after its shots, so a client kept open after it now gets
+  it back (dev only).
+
+**Checked** on 2026-12-12: `./gradlew build`: `esoterra-core-1.20.1-0.131.0.jar`, 14,233,357 bytes, SHA-256
+`8545eac8…f4f3ee2f`, its `mods.toml` 0.131.0, holding the `radiation` and `uranium` classes, the radioactivity data,
+the haze, the counter's clicks, the Ponder structure and the Radioactivity chapter. GameTests 916 of 916 plain, 924 of
+924 with `-Pcompanions` and 916 of 916 with `-Pquests`; the plain run first failed the counter's signal test, which read
+the air (fixed, and passing again alone). The tooltips' seconds and buckets and the Ponder's scale came after, and
+`AssetTests`, `PonderSchematicTests` and `UraniumTests` passed again on them. Ten new tests in `UraniumTests`: uraninite goes from ore to metal; radium crystallises four into one three times over; radon, actinium,
+protactinium and the counter's parts have their routes; radium solution in a vat gives off emanation (2 to 4 mB in ten
+seconds), keeping the solution; radioactive things give what their tooltips say; radiation builds up full in three
+minutes by one bead, settles by half in 90 seconds, hurts when full and never fills by less than the threshold; blocks
+between cut it as they should; cave air by bare ore holds radon, walled ore none; a counter reads what is near and
+gives it as a signal; and a lead pig holds a stack and lets out a hundredth, broken too. The generators write the same
+bytes run again (`gen_assets.py`; `gen_quests.py`, 20 chapters and 359 quests). In a dev client the haze crept
+in as four radium beads were carried in survival, with specks flashing, full in about half a minute, then hurt until
+death; the Ponder audit played the new scene through with no problems. Every new block and item was drawn by
+`tools/look_preview.py` and checked by eye. Pictures in `builds/screenshots/0.131.0`.
+
+**Known gaps** (not to fix unless asked): cards 91, 92, 94 to 98, 100, 101 and 102 are unanswered, so shielding, the
+pig, the counter, uranium's route and forms, radium's rounds, radon's route, the traces, the quests' place and how
+slowly radiation settles are Claude's picks and can change. Cave radon is reckoned by whether the sky is out of sight, so
+the bottom of an open pit is free of it. Radiation reaches 16 blocks, radioactive blocks 10. The haze hides with the
+rest of the screen's overlays when the GUI is hidden (F1), as powder snow's frost does. The counter's clicks were not
+heard: the cloud has no sound device. Uranium, radium and radon have no use yet beyond the table, until the power pile.
+Esoterra: Depths loaded with it and the jar on a real Forge server were not tried. Stage 1's bismuth sprinkler plugs,
+in card 6's table, are still to come.

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:radon",
+    "esoterra_core:flowing_radon"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#esoterra_core:ores/uraninite",
+    "#esoterra_core:ores/carnotite"
+  ]
+}

@@ -82,6 +82,11 @@
     "#esoterra_core:elements/thallium",
     "#esoterra_core:elements/lead",
     "#esoterra_core:elements/bismuth",
-    "#esoterra_core:elements/thorium"
+    "#esoterra_core:elements/radon",
+    "#esoterra_core:elements/radium",
+    "#esoterra_core:elements/actinium",
+    "#esoterra_core:elements/thorium",
+    "#esoterra_core:elements/protactinium",
+    "#esoterra_core:elements/uranium"
   ]
 }

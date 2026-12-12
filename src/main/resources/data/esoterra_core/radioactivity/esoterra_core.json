@@ -1,0 +1,53 @@
+{
+  "items": {
+    "esoterra_core:uraninite": 0.0008,
+    "esoterra_core:carnotite": 0.0004,
+    "#esoterra_core:ores/uraninite": 0.002,
+    "#esoterra_core:ores/carnotite": 0.001,
+    "esoterra_core:uranium_leach_residue": 0.0015,
+    "esoterra_core:yellowcake": 0.0006,
+    "esoterra_core:uranium_dioxide": 0.0006,
+    "esoterra_core:green_salt": 0.0006,
+    "esoterra_core:reduction_can": 0.0012,
+    "esoterra_core:uranium_derby": 0.0012,
+    "#forge:ingots/uranium": 0.0006,
+    "#forge:nuggets/uranium": 7e-05,
+    "#forge:storage_blocks/uranium": 0.0054,
+    "esoterra_core:radium_barium_chloride": 0.006,
+    "esoterra_core:enriched_radium_barium_chloride": 0.03,
+    "esoterra_core:concentrated_radium_barium_chloride": 0.15,
+    "esoterra_core:radium_chloride": 0.8,
+    "esoterra_core:radium_bead": 1.0,
+    "esoterra_core:radon_ampoule": 0.5,
+    "esoterra_core:protactinium_fluoride": 0.2,
+    "esoterra_core:protactinium_charge": 0.2,
+    "esoterra_core:protactinium_button": 0.25,
+    "esoterra_core:actinium_fluoride": 1.5,
+    "esoterra_core:actinium_charge": 1.5,
+    "esoterra_core:actinium_button": 2.0,
+    "esoterra_core:thorium_button": 0.0004,
+    "esoterra_core:thorium_fluoride": 0.0004,
+    "esoterra_core:thorium_charge": 0.0004,
+    "esoterra_core:thorium_hydroxide": 0.0003,
+    "esoterra_core:monazite": 0.0002,
+    "esoterra_core:cracked_monazite": 0.0002,
+    "esoterra_core:heavy_sand": 0.0001,
+    "esoterra_core:gas_mantle": 0.0002
+  },
+  "blocks": {
+    "#esoterra_core:ores/uraninite": 0.002,
+    "#esoterra_core:ores/carnotite": 0.001,
+    "#forge:storage_blocks/uranium": 0.0054
+  },
+  "fluids": {
+    "esoterra_core:uranium_liquor": 0.002,
+    "esoterra_core:tailings_liquor": 0.004,
+    "esoterra_core:protactinium_liquor": 2.0,
+    "esoterra_core:actinium_liquor": 15.0,
+    "esoterra_core:radium_solution": 3.2,
+    "esoterra_core:radium_amalgam": 10.0,
+    "esoterra_core:radium_emanation": 25.0,
+    "esoterra_core:radon": 500.0,
+    "esoterra_core:molten_uranium": 0.0067
+  }
+}

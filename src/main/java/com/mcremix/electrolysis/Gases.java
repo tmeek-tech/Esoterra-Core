@@ -25,6 +25,7 @@ import com.mcremix.fluids.NitrogenDioxideCloud;
 import com.mcremix.fluids.OsmiumTetroxideCloud;
 import com.mcremix.fluids.OxygenCloud;
 import com.mcremix.fluids.PhosphorusPentafluorideCloud;
+import com.mcremix.fluids.RadonCloud;
 import com.mcremix.fluids.RutheniumTetroxideCloud;
 import com.mcremix.fluids.SeleniumDioxideCloud;
 import com.mcremix.fluids.SourGasCloud;
@@ -55,7 +56,8 @@ import org.joml.Vector3f;
  * choking haze that kills plants, sulfur trioxide as a stinging acid fog that eats into metal, butadiene as a sinking
  * haze that flashes at a flame (0.71.0), potassium vapour burning off in a lilac flash (0.122.0), selenium dioxide as a
  * sinking yellow-green vapour that poisons (0.124.0), osmium tetroxide as a sinking vapour that blinds and ruthenium
- * tetroxide as a golden one that stings, and methane as fuel gas, a haze that flashes at a flame (0.126.0), and the
+ * tetroxide as a golden one that stings, and methane as fuel gas, a haze that flashes at a flame (0.126.0), radon
+ * and radium's emanation as an unseen cloud that sinks and gives a dose to whoever breathes it (0.131.0), and the
  * others (air
  * and the compressed gases among them) with a hiss and nothing more. A vat is closed and keeps its gases for pipes to
  * draw off.
@@ -135,6 +137,11 @@ public class Gases {
 				EthyleneOxideCloud.release(level, at, gas.getAmount());
 			else if (chemical == Chemical.PHOSPHORUS_PENTAFLUORIDE)
 				PhosphorusPentafluorideCloud.release(level, at, gas.getAmount());
+			// the uranium ores (0.131.0): radon an unseen sinking cloud, and radium's emanation the radon in it
+			else if (chemical == Chemical.RADON)
+				RadonCloud.release(level, at, gas.getAmount());
+			else if (chemical == Chemical.RADIUM_EMANATION)
+				RadonCloud.release(level, at, Math.max(1, gas.getAmount() / 20));
 			else if (chemical != null && chemical.gas)
 				hiss(level, at);
 		}

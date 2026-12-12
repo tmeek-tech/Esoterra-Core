@@ -1,0 +1,10 @@
+{
+  "type": "esoterra_core:melting",
+  "ingredient": {
+    "tag": "forge:nuggets/uranium"
+  },
+  "result": {
+    "fluid": "esoterra_core:molten_uranium",
+    "amount": 10
+  }
+}

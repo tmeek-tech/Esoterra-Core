@@ -96,25 +96,6 @@
 			dev: false
 			height: 1.0d
 			hover: [
-				"Radon"
-				"§786 · Noble gas"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/radon.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 18.36d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
 				"Francium"
 				"§787 · Alkali metal"
 				"§8Out of reach, for now"
@@ -125,82 +106,6 @@
 			width: 1.0d
 			x: 0.0d
 			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Radium"
-				"§788 · Alkaline earth metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/radium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 1.08d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Actinium"
-				"§789 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/actinium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 2.16d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Protactinium"
-				"§791 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/protactinium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 4.32d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Uranium"
-				"§792 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/uranium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 5.4d
-			y: 9.18d
 		}
 		{
 			alpha: 70
@@ -697,7 +602,7 @@
 			y: 6.48d
 		}
 	]
-	order_index: 18
+	order_index: 19
 	quest_links: [ ]
 	quests: [
 		{
@@ -769,7 +674,7 @@
 		{
 			dependencies: [ ]
 			description: [
-				"Moon dust fired &bBlazing&r gives off helium-3, laid down on the Moon by the solar wind. Helium is named for the Sun: its yellow line turned up in sunlight in 1868, 27 years before anyone found the gas on Earth."
+				"Uraninite leached in a vat lets a little out, as a uranium mineral did for the first helium found on Earth, in 1895, and moon dust fired &bBlazing&r gives off helium-3. It's named for the Sun, where its yellow line turned up 27 years before."
 			]
 			icon: {
 				Count: 1b
@@ -788,7 +693,7 @@
 				{
 					advancement: "esoterra_core:elements/helium"
 					criterion: ""
-					icon: "esoterra_core:helium_3_ampoule"
+					icon: "esoterra_core:helium_ampoule"
 					id: "2FA87F84C7F1FF3A"
 					title: "Hold any pure helium"
 					type: "advancement"
@@ -3329,6 +3234,102 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Liquid nitrogen freezes it out of the air over radium in water. It seeps out of uranium-bearing rock into cellars and caves, and after smoking it's the commonest cause of lung cancer."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/radon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "26A308195E8D820B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "86 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/radon"
+					criterion: ""
+					icon: "esoterra_core:radon_ampoule"
+					id: "37149AF9B70AE3E1"
+					title: "Hold any pure radon"
+					type: "advancement"
+				}
+			]
+			title: "Radon"
+			x: 18.36d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Crystallised out of what acid leaves of uraninite, then taken into mercury and boiled clean. The Curies found it in 1898 and named it for its rays, which in the 1920s lit the glowing dials of watches."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/radium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4F0FC9594B17A025"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "88 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/radium"
+					criterion: ""
+					icon: "esoterra_core:radium_bead"
+					id: "7DF628483DCB7444"
+					title: "Hold any pure radium"
+					type: "advancement"
+				}
+			]
+			title: "Radium"
+			x: 1.08d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A trace that a separation bank finds in uraninite's leftovers, a fifth of a milligram to a tonne. It's named from the Greek for a ray, and it glows a faint blue in the dark."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/actinium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "581F0D05242D4C22"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "89 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/actinium"
+					criterion: ""
+					icon: "esoterra_core:actinium_button"
+					id: "27533F4B144C5549"
+					title: "Hold any pure actinium"
+					type: "advancement"
+				}
+			]
+			title: "Actinium"
+			x: 2.16d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Left behind when acid takes monazite up. It's named for Thor, and it's radioactive, slowly: half of it will still be here in 14 billion years."
 			]
 			icon: {
@@ -3356,6 +3357,70 @@
 			]
 			title: "Thorium"
 			x: 3.24d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A trace beside actinium in uraninite's leftovers. Its name means before actinium, which it decays into."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/protactinium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3B3B03D041D2D6FD"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "91 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/protactinium"
+					criterion: ""
+					icon: "esoterra_core:protactinium_button"
+					id: "2D8E5E7562A6E33F"
+					title: "Hold any pure protactinium"
+					type: "advancement"
+				}
+			]
+			title: "Protactinium"
+			x: 4.32d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Leached out of uraninite and freed by magnesium in a sealed can. It's named for Uranus, found eight years before it, and its commonest kind takes about the age of the Earth to halve."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/uranium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "65D6113D0AEC02EE"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "92 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/uranium"
+					criterion: ""
+					icon: "esoterra_core:uranium_ingot"
+					id: "28F65C6D738D9799"
+					title: "Hold any pure uranium"
+					type: "advancement"
+				}
+			]
+			title: "Uranium"
+			x: 5.4d
 			y: 9.18d
 		}
 	]

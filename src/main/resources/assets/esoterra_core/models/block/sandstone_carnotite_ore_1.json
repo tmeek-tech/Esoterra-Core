@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "esoterra_core:block/ore/sandstone_carnotite_ore_1_top",
+    "side": "esoterra_core:block/ore/sandstone_carnotite_ore_1_side",
+    "bottom": "esoterra_core:block/ore/sandstone_carnotite_ore_1_bottom"
+  }
+}

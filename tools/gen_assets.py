@@ -1016,6 +1016,7 @@ def gen_textures():
     import art_pegmatites  # noqa: F401  (polished pegmatite, the block of lithium, the metal ampoules and the cell's parts, 0.128.0)
     import art_rare_earths  # noqa: F401  (the separation cell, the rare earth metals' blocks, buttons, crystals and tantalum's bars, 0.129.0)
     import art_rare_earth_uses  # noqa: F401  (the field magnets, the superconducting cable and its terminations, the Gas Lamp, 0.130.0)
+    import art_uranium  # noqa: F401  (uranium's block and derby, radium's bead, the buttons, the Radiation Counter and the Lead Pig, 0.131.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -3815,7 +3816,10 @@ MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zin
           ('lithium', 'warm'),
           # the rare earths (0.129.0, gen_rare_earths): the four cast out of the Electrolyser's melt of their oxides,
           # melting between 795 and 1,024 C
-          ('lanthanum', 'hot'), ('cerium', 'hot'), ('praseodymium', 'hot'), ('neodymium', 'hot')]
+          ('lanthanum', 'hot'), ('cerium', 'hot'), ('praseodymium', 'hot'), ('neodymium', 'hot'),
+          # the uranium ores (0.131.0, gen_uranium): uranium, cast from the derby the reduction can leaves, melting at
+          # 1,132 C
+          ('uranium', 'searing')]
 # Create's blocks that hold or carry fluid: copper, so rated Hot
 CREATE_FLUID_BLOCKS = ['create:fluid_pipe', 'create:encased_fluid_pipe', 'create:glass_fluid_pipe',
                        'create:mechanical_pump', 'create:smart_fluid_pipe', 'create:fluid_valve', 'create:fluid_tank',
@@ -4672,6 +4676,12 @@ CHEMICALS = (
     'ytterbium_liquor', 'lutetium_liquor', 'yttrium_liquor', 'scandium_liquor', 'hafnium_liquor', 'niobium_liquor',
     'tantalum_liquor', 'naphthenic_soap', 'naphthenic_acid', 'extractant', 'zirconium_tetrachloride',
     'hafnium_tetrachloride',
+    # the uranium ores (0.131.0, gen_uranium): uraninite's and carnotite's liquor, what the leach residue gives once its
+    # radium has gone, the two liquors the separation bank parts out of that, radium in water and in mercury, a metal
+    # drawn as the molten metals are, the gas that gathers over radium in a vat, radon frozen out of it, and the helium
+    # uraninite gives off in acid
+    'uranium_liquor', 'tailings_liquor', 'protactinium_liquor', 'actinium_liquor', 'radium_solution',
+    'radium_amalgam', 'radium_emanation', 'radon', 'helium',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -4682,10 +4692,11 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'helium_3', 'butadiene', 'mercury_vapour', 'arsenic_fumes', 'potassium_vapour', 'krypton', 'xenon',
          'selenium_dioxide', 'osmium_tetroxide', 'ruthenium_tetroxide', 'methane', 'carbon_monoxide',
          'nickel_carbonyl', 'fluorine', 'molybdenite_fumes', 'rubidium_vapour', 'caesium_vapour',
-         'phosphorus_pentafluoride', 'ethylene_oxide', 'zirconium_tetrachloride', 'hafnium_tetrachloride'}
+         'phosphorus_pentafluoride', 'ethylene_oxide', 'zirconium_tetrachloride', 'hafnium_tetrachloride',
+         'radium_emanation', 'radon', 'helium'}
 # the chemicals that are metals, drawn as the molten metals are (gen_molten's LOOKS), by their look
 METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury', 'molten_potassium': 'potassium',
-                   'molten_rubidium': 'rubidium', 'molten_caesium': 'caesium'}
+                   'molten_rubidium': 'rubidium', 'molten_caesium': 'caesium', 'radium_amalgam': 'radium_amalgam'}
 
 
 def gen_chemicals():
@@ -5169,6 +5180,8 @@ METAL_FORMS = {
     'cerium': {'nugget': True, 'sheet': False, 'raw': False},
     'praseodymium': {'nugget': True, 'sheet': False, 'raw': False},
     'neodymium': {'nugget': True, 'sheet': False, 'raw': False},
+    # the uranium ores (0.131.0, gen_uranium): uranium is reduced out of its fluoride in a sealed can, never mined
+    'uranium': {'nugget': True, 'sheet': False, 'raw': False},
 }
 # patterns pressed into sand for a mold: anything ingot-shaped, brick included, or block-shaped
 INGOT_PATTERNS = ['minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:copper_ingot', 'create:zinc_ingot',
@@ -9606,6 +9619,66 @@ def gen_formulas():
     f.atom('Cu', 6.1, 0, charge='3+')
     f.atom('O', 8.0, 0, charge='2-', count='7')
 
+    # uranium and what decays out of it (0.131.0, gen_uranium): uraninite as the dioxide it is, which hydrogen takes
+    # yellowcake to too; carnotite with its uranium as the uranyl ion; yellowcake as sodium diuranate; green salt; the
+    # uranium liquor as uranyl sulfate in water, O=U=O drawn straight as the ion is; the radium-barium chlorides as the
+    # two chlorides they hold, radium chloride, and in water; the liquors the bank finds as the chlorides in water, and
+    # the fluorides calcium takes to the metal; sodium iodide, the scintillation crystal too (its thallium a trace)
+    f = formula('uranium_dioxide', 'UO2', mr('uraninite', 'uranium_dioxide'))
+    u = f.atom('U', 0, 0, charge='4+')
+    for x in (-1.7, 1.8):
+        f.bond(u, f.atom('O', x, 0, charge='2-'), 0)
+    f = formula('carnotite', 'K2(UO2)2(VO4)2', mr('carnotite'))
+    f.atom('K', 0, 0, charge='+', count='2')
+    f.atom('UO2', 2.4, 0, charge='2+', count='2')
+    f.atom('VO4', 5.4, 0, charge='3-', count='2')
+    f = formula('sodium_diuranate', 'Na2U2O7', mr('yellowcake'))
+    f.atom('Na', 0, 0, charge='+', count='2')
+    f.atom('U2O7', 2.6, 0, charge='2-')
+    for name, symbol, items in (('green_salt', 'U', mr('green_salt')),
+                                ('protactinium_fluoride', 'Pa', mr('protactinium_fluoride'))):
+        f = formula(name, symbol + 'F4', items)
+        m = f.atom(symbol, 0, 0, charge='4+')
+        for angle in (0, 90, 180, 270):
+            f.atom('F', *f.off(m, angle, 1.7), charge='-')
+    f = formula('actinium_fluoride', 'AcF3', mr('actinium_fluoride'))
+    m = f.atom('Ac', 0, 0, charge='3+')
+    for angle in (90, 210, 330):
+        f.atom('F', *f.off(m, angle, 1.7), charge='-')
+    f = formula('uranyl_sulfate', 'UO2SO4 in H2O', fluids=mr('uranium_liquor'))
+    u = f.atom('U', 0, 0, charge='2+')
+    for angle in (90, 270):
+        f.branch(u, 'O', angle, order=2)
+    f.atom('SO4', 1.9, 0, charge='2-')
+    f.sign('+', 3.5, 0)
+    water_molecule(f, 5.0, -0.3)
+    f = formula('radium_barium_chloride', 'BaCl2 + RaCl2', mr(
+        'radium_barium_chloride', 'enriched_radium_barium_chloride', 'concentrated_radium_barium_chloride'))
+    for x, symbol in ((0, 'Ba'), (3.0, 'Ra')):
+        m = f.atom(symbol, x, 0, charge='2+')
+        for angle in (90, 270):
+            f.atom('Cl', *f.off(m, angle, 1.7), charge='-')
+    f.sign('+', 1.5, 0)
+    f = formula('radium_chloride', 'RaCl2', mr('radium_chloride'))
+    m = f.atom('Ra', 0, 0, charge='2+')
+    for angle in (0, 180):
+        f.atom('Cl', *f.off(m, angle, 1.7), charge='-')
+    f = formula('radium_chloride_solution', 'RaCl2 in H2O', fluids=mr('radium_solution'))
+    m = f.atom('Ra', 0, 0, charge='2+')
+    for angle in (90, 270):
+        f.atom('Cl', *f.off(m, angle, 1.7), charge='-')
+    f.sign('+', 1.6, 0)
+    water_molecule(f, 3.1, -0.3)
+    for name, symbol, n in (('protactinium_chloride', 'Pa', 5), ('actinium_chloride', 'Ac', 3)):
+        f = formula(name, f'{symbol}Cl{n} in H2O', fluids=mr(f'{name.split("_")[0]}_liquor'))
+        m = f.atom(symbol, 0, 0, charge=f'{n}+')
+        for i in range(n):
+            f.atom('Cl', *f.off(m, 90 + i * 360 / n, 1.7), charge='-')
+        f.sign('+', 2.6, 0)
+        water_molecule(f, 4.1, -0.3)
+    f = formula('sodium_iodide', 'NaI', mr('sodium_iodide', 'scintillation_crystal'))
+    f.bond(f.atom('Na', 0, 0, charge='+'), f.atom('I', 1.8, 0, charge='-'), 0)
+
     # materials of one element showed the symbol alone, in its colour (Taran, 0.26.0), until 0.118.0 drew their Bohr
     # models instead: what is each element on its own is elements.WHAT now, written as tags by gen_elements
 
@@ -10857,6 +10930,12 @@ if __name__ == '__main__':
     # gen_elements, whose tags take its items
     import gen_rare_earth_uses
     gen_rare_earth_uses.run(sys.modules[__name__])
+    # uranium ore and what decays out of it (0.131.0): uranium, radium, radon, actinium and protactinium, radiation, the
+    # Radiation Counter and the Lead Pig; after gen_rare_earth_uses, whose thorium and gas mantle it says the
+    # radioactivity of, and gen_pegmatites, whose caesium vapour seals its photomultiplier tube, and before
+    # gen_elements, whose tags take its items
+    import gen_uranium
+    gen_uranium.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

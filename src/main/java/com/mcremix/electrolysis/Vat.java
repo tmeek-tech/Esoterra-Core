@@ -15,6 +15,7 @@ import com.mcremix.fluids.FluidHeat;
 import com.mcremix.fluids.Leaks;
 import com.mcremix.mixin.FluidTankBlockEntityAccessor;
 import com.mcremix.registry.ModRecipes;
+import com.mcremix.uranium.Emanation;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.fluids.tank.CreativeFluidTankBlockEntity;
@@ -138,6 +139,8 @@ public class Vat {
 	private boolean hadWindows;
 	/** On a client, how it was drawn into its blocks when they were last built: 0 while it was no vat. */
 	private int drawn;
+	/** Radium's emanation building toward its next whole millibucket ({@link #emanate}). */
+	private double emanating;
 
 	public Vat(FluidTankBlockEntity tank) {
 		this.tank = tank;
@@ -632,6 +635,7 @@ public class Vat {
 		if (level.getGameTime() % 4 == 0)
 			pushOutputs();
 		warmSalts((ServerLevel) level);
+		emanate((ServerLevel) level);
 		if (dirty && level.getGameTime() % 10 == 0) {
 			dirty = false;
 			tank.sendData();
@@ -661,6 +665,34 @@ public class Vat {
 			changed();
 			DiazoSalts.fizz(level, DiazoSalts.topOf(tank));
 		}
+	}
+
+	/**
+	 * Radium solution in it fills its top with radon-laden gas, once a second, until there is a tenth of a bucket of it
+	 * for each bucket of solution (0.131.0, {@link Emanation}).
+	 */
+	private void emanate(ServerLevel level) {
+		if (level.getGameTime() % 20 != 0)
+			return;
+		int solution = 0;
+		for (FluidTank layer : contents())
+			if (Emanation.isSolution(layer.getFluid()))
+				solution += layer.getFluidAmount();
+		if (solution <= 0)
+			return;
+		int held = 0;
+		for (FluidTank product : products)
+			if (Emanation.isEmanation(product.getFluid()))
+				held += product.getFluidAmount();
+		if (held >= Emanation.most(solution))
+			return;
+		emanating += Emanation.perSecond(solution);
+		int whole = (int) emanating;
+		if (whole <= 0)
+			return;
+		emanating -= whole;
+		if (fill(products, Emanation.stack(Math.min(whole, Emanation.most(solution) - held)), true))
+			changed();
 	}
 
 	private boolean electrolysersFitted() {
@@ -973,6 +1005,9 @@ public class Vat {
 		Level level = level();
 		if (fluid.isEmpty() || level == null)
 			return false;
+		// radium solution stays, giving off its emanation (0.131.0)
+		if (Emanation.isSolution(fluid))
+			return true;
 		RecipeManager recipes = level.getRecipeManager();
 		// a gas waits for what works on it only while that is in: sour gas piped through red mud that is all foul goes
 		// on out unchanged

@@ -22,5 +22,19 @@
       }
     ],
     "subtitle": "subtitles.esoterra_core.offroader.engine_start"
+  },
+  "radiation_counter.click": {
+    "sounds": [
+      {
+        "name": "esoterra_core:radiation_counter/click_1"
+      },
+      {
+        "name": "esoterra_core:radiation_counter/click_2"
+      },
+      {
+        "name": "esoterra_core:radiation_counter/click_3"
+      }
+    ],
+    "subtitle": "subtitles.esoterra_core.radiation_counter.click"
   }
 }

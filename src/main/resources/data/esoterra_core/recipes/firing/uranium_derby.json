@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_core:reduction_can"
+  },
+  "result": {
+    "item": "esoterra_core:uranium_derby"
+  },
+  "heat": "hot",
+  "time": 400
+}

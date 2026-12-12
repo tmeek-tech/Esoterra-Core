@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "I I",
+    "III"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/lead"
+    },
+    "I": {
+      "tag": "forge:ingots/lead"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:lead_pig"
+  }
+}

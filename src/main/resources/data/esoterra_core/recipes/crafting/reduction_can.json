@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:plates/steel"
+    },
+    {
+      "item": "esoterra_core:green_salt"
+    },
+    {
+      "item": "esoterra_core:green_salt"
+    },
+    {
+      "tag": "forge:ingots/magnesium"
+    }
+  ],
+  "result": {
+    "item": "esoterra_core:reduction_can"
+  }
+}

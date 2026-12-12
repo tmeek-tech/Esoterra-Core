@@ -17,6 +17,7 @@ import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMetals;
 import com.mcremix.registry.ModOldMetals;
 import com.mcremix.registry.ModRefinery;
+import com.mcremix.registry.ModUranium;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 
@@ -172,7 +173,14 @@ public enum MoltenMetal {
 	/** Neodymium (0.129.0) melts at 1,024 °C, still just Hot: bright silver going faintly violet-grey in air. */
 	NEODYMIUM("neodymium", HeatLevel.HOT, 1297, 0xFFC5C0C6, 11, MapColor.METAL,
 		() -> ModRareEarths.NEODYMIUM_INGOT.get(), () -> ModRareEarths.NEODYMIUM_NUGGET.get(),
-		() -> ModRareEarths.NEODYMIUM_BLOCK.get().asItem());
+		() -> ModRareEarths.NEODYMIUM_BLOCK.get().asItem()),
+	/**
+	 * Uranium (0.131.0) melts at 1,132 °C, Searing: it glows as copper does, under a dark skin of the oxide it takes on
+	 * so readily in air, and casts into ingots, nuggets and blocks.
+	 */
+	URANIUM("uranium", HeatLevel.SEARING, 1405, 0xFFED964E, 13, MapColor.COLOR_GRAY,
+		() -> ModUranium.URANIUM_INGOT.get(), () -> ModUranium.URANIUM_NUGGET.get(),
+		() -> ModUranium.URANIUM_BLOCK.get().asItem());
 
 	public static final int INGOT = 90;
 	public static final int NUGGET = 10;

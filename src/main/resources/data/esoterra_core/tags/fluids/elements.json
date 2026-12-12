@@ -41,6 +41,8 @@
     "#esoterra_core:elements/mercury",
     "#esoterra_core:elements/thallium",
     "#esoterra_core:elements/lead",
-    "#esoterra_core:elements/bismuth"
+    "#esoterra_core:elements/bismuth",
+    "#esoterra_core:elements/radon",
+    "#esoterra_core:elements/uranium"
   ]
 }

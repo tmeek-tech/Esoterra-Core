@@ -1654,7 +1654,108 @@ c.q('gas_lamp', 4, -2, 'The Gas Lamp', 'Light from an ash', [
 	"@Ponder: the Gas Lamp.",
 ], [item('esoterra_core:gas_mantle'), item('esoterra_core:gas_lamp')], deps=['light', 'acids:nitric'])
 
-# ---------------------------------------------------------------- 16. Titanium
+# ---------------------------------------------------------------- 16. Radioactivity
+# (0.131.0) the element goal's ninth stage (gen_uranium; card 101's pick, a chapter of its own after The Rare Earths):
+# the ore first, radiation over it and the Lead Pig left of that, the counter's line above; uranium along the middle
+# row from the leach to the metal; the leach residue under the leach and the radium row to its right, radon under
+# radium out of the same chloride, and the bank's traces of actinium and protactinium under the residue
+c = Chapter('radioactivity', 'Radioactivity', 'Uranium and what it decays into', 'esoterra_core:radiation_counter')
+c.q('uraninite', 0, 0, 'Uraninite', 'Pitchblende', [
+	"Uraninite runs in steep black veins through the Blue Reaches, or deep in the deepslate and granite in a world "
+	"without them, and takes an iron pickaxe. Carnotite lies in canary-yellow beds a few blocks under badlands.",
+	"Both are radioactive, and so is nearly everything made from them.",
+], [item('esoterra_core:uraninite')], deps=['hearth:ores'])
+c.q('radiation', 0, -1, 'Radiation', 'It builds up', [
+	"Radiation builds up in whoever is near it, slowly, as a green haze closing in over your sight, and settles again "
+	"by half every minute and a half. Once the haze is full it hurts, through any armour, until you get away.",
+	"What you carry counts in full. Anything else falls off with the square of the distance, and every block between "
+	"cuts it: lead to a fiftieth, water to a quarter, stone, brick and metal by half, the rest by a fifth.",
+	"The still air of a cave within four blocks of bare uranium ore holds radon, which nothing clears: mine the ore "
+	"out or wall it off. Miners in Saxony's Ore Mountains long died of a mountain sickness that doctors found in 1879 "
+	"to be lung cancer, and by the 1930s laid to the radon in the shafts.",
+	"@Tooltips say how radioactive a thing is.",
+], [check()], deps=['uraninite'], icon='esoterra_core:deepslate_uraninite_ore')
+c.q('lead_pig', -1, -1, 'The Lead Pig', 'Lead all round', [
+	"Hospitals still carry radioactive medicines in lead pots called pigs. This one holds a stack and lets out a "
+	"hundredth of its radiation, set down or carried.",
+], [item('esoterra_core:lead_pig')], deps=['radiation', 'hearth:tin_lead', 'bloom_iron:press'])
+c.q('scintillator', 1, -2, 'The Scintillator', 'A crystal that flashes', [
+	"Sodium iodide pulled in the Crystal Puller with a trace of thallium makes a crystal that flashes, too faintly to "
+	"see, wherever a ray strikes it. Found in 1948, it's still in radiation detectors today.",
+], [item('esoterra_core:scintillation_crystal')],
+	deps=['glass_lab:iodine', 'glass_lab:caustic', 'acids:thallium', 'electricity:crystal_puller', 'liquid_air:argon'])
+c.q('photomultiplier', 2, -2, 'The Photomultiplier Tube', 'A flash into a pulse', [
+	"Caesium and antimony on the window of a vacuum-sealed tube knock out an electron for each flash, and every nickel "
+	"plate down the tube knocks out several more for each one that strikes it: a good tube turns one electron into a "
+	"million, and a flash too faint to see into a pulse of current.",
+], [item('esoterra_core:photomultiplier_tube')],
+	deps=['electricity:vacuum', 'hearth:antimony', 'hard_metals:nickel', 'pegmatites:caesium', 'electricity:power_grid'])
+c.q('counter', 1, -1, 'The Radiation Counter', 'Hear what you can\'t see', [
+	"The scintillator, its tube and a germanium transistor to turn each pulse into a click, in a brass case. Keep it in "
+	"your hotbar and it clicks faster the more radiation there is where you stand, its needle swinging to match. Past "
+	"about 770 clicks a second the dial turns red, and whoever stays there fills up.",
+	"Set down, it gives its reading as a redstone signal.",
+	"@Ponder: the Radiation Counter.",
+], [item('esoterra_core:radiation_counter')],
+	deps=['radiation', 'scintillator', 'photomultiplier', 'electricity:germanium_transistors', 'hearth:brass'],
+	**MILESTONE)
+c.q('leaching', 1, 0, 'Leaching', 'Acid and a little bleach', [
+	"Stir uraninite into sulfuric acid with a little bleach, which raises its uranium to the charge that dissolves, "
+	"for uranium liquor. Half the time it leaves a residue with the radium in it. Carnotite needs no bleach, and gives "
+	"some of its vanadium too.",
+	"In a vat you keep the helium uraninite gives off: uranium's rays are helium nuclei, caught in the rock, and acid "
+	"on a uranium mineral gave up the first helium ever found on Earth, in 1895.",
+], [item('esoterra_core:uranium_liquor_bucket')], deps=['uraninite', 'acids:sulfuric', 'electrolysis:chlorine'])
+c.q('yellowcake', 2, 0, 'Yellowcake', 'Brought down by caustic soda', [
+	"Caustic soda brings the uranium down out of the liquor as yellowcake, which uranium mills still ship by the drum.",
+], [item('esoterra_core:yellowcake')], deps=['leaching', 'glass_lab:caustic'])
+c.q('green_salt', 3, 0, 'Green Salt', 'Two steps from the metal', [
+	"Hydrogen over yellowcake in a {Hot} Steel Furnace takes it to brown uranium dioxide, what reactor fuel pellets are "
+	"pressed from. Hot hydrofluoric acid turns the dioxide into uranium tetrafluoride, better known as green salt.",
+], [item('esoterra_core:green_salt')],
+	deps=['yellowcake', 'steel_furnace:steel_furnace', 'electrolysis:chlorine', 'electricity:hydrofluoric'])
+c.q('uranium', 4, 0, 'Uranium', 'Fired in a can', [
+	"Seal two green salt and a magnesium ingot in a steel can and fire it {Hot}: the magnesium takes the fluorine, and "
+	"the uranium runs together at the bottom as a derby, to melt {Searing} and cast. Sealed steel cans like it made "
+	"two tons of uranium in 1942, at a college in Iowa, for the first nuclear reactor.",
+], [item('esoterra_core:uranium_ingot')],
+	deps=['green_salt', 'electrolysis:magnesium', 'steel:steel', 'hearth:searing', 'hearth:molds'], **MILESTONE)
+c.q('radium_barium', 1, 1, 'Radium Hides in Barium', 'Crystallised out together', [
+	"Stir the leach residue into hot hydrochloric acid with barium chloride. Radium is so like barium that it "
+	"crystallises out with it, and the liquor left over keeps the last traces of actinium and protactinium.",
+], [item('esoterra_core:radium_barium_chloride')],
+	deps=['leaching', 'acids:hydrochloric', 'electrolysis:barium'])
+c.q('radium_chloride', 2, 1, 'Four Into One', 'Crystallised three times over', [
+	"Each round dissolves four in hot water and lets one crystallise again with all their radium, giving back the "
+	"barium chloride: three rounds take 64 crude crystals to one of radium chloride. Marie Curie did this thousands of "
+	"times in a leaky shed, and by 1902 had a tenth of a gram of radium chloride out of tons of pitchblende.",
+], [item('esoterra_core:radium_chloride')], deps=['radium_barium'])
+c.q('radium', 3, 1, 'Radium', 'Into mercury, and out again', [
+	"Radium chloride in water is radium solution. An Electrolyser takes its radium into mercury, and hydrogen over that "
+	"in a {Hot} Steel Furnace boils the mercury off and leaves a bead, the way Marie Curie first freed the metal, in "
+	"1910.",
+	"It's strongly radioactive: carry it in a Lead Pig.",
+], [item('esoterra_core:radium_bead')],
+	deps=['radium_chloride', 'electrolysis:electrolyser', 'steel_column:mercury', 'steel_furnace:steel_furnace',
+		'electrolysis:chlorine'])
+c.q('radon', 3, 2, 'Radon', 'Frozen out of radium\'s breath', [
+	"Radium solution left in a vat fills its top with emanation: the radon its radium decays into, in the hydrogen and "
+	"oxygen its rays split out of the water. The vat keeps the solution, and since radium takes 1,600 years to halve, "
+	"it never runs dry.",
+	"Pipe the emanation into a second vat of liquid nitrogen and the radon freezes out, a millibucket from every "
+	"twenty, to seal in an ampoule. Frozen, it glows yellow by its own radiation, going orange-red as it's chilled "
+	"further.",
+], [item('esoterra_core:radon_ampoule')],
+	deps=['radium_chloride', 'glass_lab:vat', 'liquid_air:nitrogen', 'steel_furnace:pressurizer'])
+c.q('traces', 1, 2, 'Actinium and Protactinium', 'Traces in the tailings', [
+	"A bank of five separation cells finds the traces left in the tailings liquor: protactinium at its first cell, "
+	"actinium at its fifth, a couple of millibuckets a pass. Hydrofluoric acid brings each down as its fluoride, which "
+	"calcium takes to a button in the Thermite Crucible.",
+	"A tonne of uraninite holds about a third of a gram of protactinium, and a fifth of a milligram of actinium.",
+], [item('esoterra_core:protactinium_button'), item('esoterra_core:actinium_button')],
+	deps=['radium_barium', 'rare_earths:bank', 'electricity:hydrofluoric', 'steel:thermite', 'electrolysis:calcium'])
+
+# ---------------------------------------------------------------- 17. Titanium
 # salt and sodium went to Electrolysis and silicon to Electricity in 0.98.0
 c = Chapter('titanium', 'Titanium', 'The top tier, if you can keep it cool', 'esoterra_core:titanium_ingot')
 c.q('black_sand', 0, 0, 'Black Sand', 'Crushed ilmenite', [
@@ -1705,7 +1806,7 @@ c.q('ti_pressurizer', 5, 1, 'The Titanium Pressurizer', 'Four times the pace', [
 	"any titanium machine, though, so past about 128 RPM it wants a water cooler.",
 ], [item('esoterra_core:titanium_pressurizer')], deps=['ti_parts'], optional=True)
 
-# ---------------------------------------------------------------- 17. The Moon
+# ---------------------------------------------------------------- 18. The Moon
 c = Chapter('moon', 'The Moon', 'Up, across and down again', 'esoterra_core:rocket_nose')
 c.q('lox', 0, 0, 'Liquid Oxygen', 'Most of a rocket', [
 	"The liquefier takes the air column's oxygen as it takes air: squeezed, chilled and let through the Expansion "
@@ -1792,7 +1893,7 @@ c.q('fusion', 4, -0.5, 'Fusion Heater', 'Moon dust, burning', [
 	"@Ponder: the Fusion Heater.",
 ], [item('esoterra_core:fusion_heater')], deps=['rock'])
 
-# ---------------------------------------------------------------- 18. Decor, Dyes and Off-Roading
+# ---------------------------------------------------------------- 19. Decor, Dyes and Off-Roading
 # Taran, 0.94.0: decor, dyes and off-roaders in one chapter. Decor along the top, the dyes (earth colours, then the
 # coal tar dyes) on the left, the off-roader on the right.
 c = Chapter('decor', 'Decor, Dyes and Off-Roading', 'Colour, decoration and a car to drive', 'esoterra_core:offroader_wheel')
@@ -1912,7 +2013,7 @@ c.q('drive', 9, 0.5, 'Off-Roader', 'Built where it stands', [
 	deps=['wheel', 'chassis', 'engine', 'body'], **MILESTONE)
 
 
-# ---------------------------------------------------------------- 19. The Periodic Table
+# ---------------------------------------------------------------- 20. The Periodic Table
 # (0.120.0, Taran, 2026-12-10: the modpack's goal is to collect every element on the periodic table) one square per
 # element, laid out as the table from tools/elements.py, with lanthanum to lutetium and actinium to lawrencium in two
 # rows under it (card 1: a quest book chapter). Holding any pure form of an element ticks its square (card 2: any pure
@@ -1942,9 +2043,11 @@ ELEMENT_QUESTS = {
 		"Split salt water with a current and hydrogen bubbles off one electrode. Its name means water-maker: burn it "
 		"and water is all you get.",
 	]),
-	'helium': ('esoterra_core:helium_3_ampoule', [
-		"Moon dust fired {Blazing} gives off helium-3, laid down on the Moon by the solar wind. Helium is named for the "
-		"Sun: its yellow line turned up in sunlight in 1868, 27 years before anyone found the gas on Earth.",
+	# since 0.131.0 out of uraninite too (gen_uranium)
+	'helium': ('esoterra_core:helium_ampoule', [
+		"Uraninite leached in a vat lets a little out, as a uranium mineral did for the first helium found on Earth, in "
+		"1895, and moon dust fired {Blazing} gives off helium-3. It's named for the Sun, where its yellow line turned "
+		"up 27 years before.",
 	]),
 	# (0.128.0) the pegmatites, the goal's seventh stage (gen_pegmatites)
 	'lithium': ('esoterra_core:lithium_ingot', [
@@ -2283,6 +2386,26 @@ ELEMENT_QUESTS = {
 	'thorium': ('esoterra_core:thorium_button', [
 		"Left behind when acid takes monazite up. It's named for Thor, and it's radioactive, slowly: half of it will "
 		"still be here in 14 billion years.",
+	]),
+	# (0.131.0) uranium and what decays out of it, the goal's ninth stage (gen_uranium)
+	'radon': ('esoterra_core:radon_ampoule', [
+		"Liquid nitrogen freezes it out of the air over radium in water. It seeps out of uranium-bearing rock into "
+		"cellars and caves, and after smoking it's the commonest cause of lung cancer.",
+	]),
+	'radium': ('esoterra_core:radium_bead', [
+		"Crystallised out of what acid leaves of uraninite, then taken into mercury and boiled clean. The Curies found it "
+		"in 1898 and named it for its rays, which in the 1920s lit the glowing dials of watches.",
+	]),
+	'actinium': ('esoterra_core:actinium_button', [
+		"A trace that a separation bank finds in uraninite's leftovers, a fifth of a milligram to a tonne. It's named "
+		"from the Greek for a ray, and it glows a faint blue in the dark.",
+	]),
+	'protactinium': ('esoterra_core:protactinium_button', [
+		"A trace beside actinium in uraninite's leftovers. Its name means before actinium, which it decays into.",
+	]),
+	'uranium': ('esoterra_core:uranium_ingot', [
+		"Leached out of uraninite and freed by magnesium in a sealed can. It's named for Uranus, found eight years "
+		"before it, and its commonest kind takes about the age of the Earth to halve.",
 	]),
 }
 

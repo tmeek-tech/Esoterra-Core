@@ -289,6 +289,18 @@ LOOKS = {
     'extractant': {'kind': 'oily', 'body': 0xE4D29C, 'alpha': 170, 'light': 0xFFF6D6},
     'zirconium_tetrachloride': {'kind': 'gas', 'body': 0xF2F0EA, 'alpha': (110, 150)},
     'hafnium_tetrachloride': {'kind': 'gas', 'body': 0xF0F0EE, 'alpha': (110, 150)},
+    # ----- the uranium ores (0.131.0): uranium liquor the clear lemon yellow of uranyl sulfate, with its faint green;
+    # the tailings liquor a murky grey-tan, the leach residue's fine silt still in it; protactinium's, actinium's and
+    # radium's liquors clear and nearly colourless, radium's and actinium's with the faintest blue; the emanation,
+    # radon and helium colourless gases, drawn as the faintest hazes
+    'uranium_liquor': {'kind': 'clear', 'body': 0xDCE07A, 'alpha': 180, 'light': 0xFFFCC8},
+    'tailings_liquor': {'kind': 'clear', 'body': 0xB6B0A4, 'alpha': 205, 'light': 0xE2DCCE},
+    'protactinium_liquor': {'kind': 'clear', 'body': 0xEEEEE8, 'alpha': 150, 'light': 0xFFFFFF},
+    'actinium_liquor': {'kind': 'clear', 'body': 0xE4ECF8, 'alpha': 155, 'light': 0xFFFFFF},
+    'radium_solution': {'kind': 'clear', 'body': 0xE2ECF8, 'alpha': 155, 'light': 0xFFFFFF},
+    'radium_emanation': {'kind': 'gas', 'body': 0xEEF0F6, 'alpha': (95, 135)},
+    'radon': {'kind': 'gas', 'body': 0xF2ECEE, 'alpha': (95, 135)},
+    'helium': {'kind': 'gas', 'body': 0xF6F0EC, 'alpha': (90, 130)},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

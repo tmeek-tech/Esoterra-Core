@@ -1,0 +1,32 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "esoterra_core:antimony_nugget"
+    },
+    {
+      "tag": "forge:plates/nickel"
+    },
+    {
+      "tag": "forge:wires/iron"
+    },
+    {
+      "fluid": "esoterra_core:caesium_vapour",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:photomultiplier_tube"
+    }
+  ],
+  "min_speed": 256,
+  "heat": "hot",
+  "processingTime": 100
+}

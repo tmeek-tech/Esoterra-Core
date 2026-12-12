@@ -1,0 +1,30 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:uraninite"
+    },
+    {
+      "fluid": "esoterra_core:sulfuric_acid",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:bleach",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "fluid": "esoterra_core:uranium_liquor",
+      "amount": 250
+    },
+    {
+      "item": "esoterra_core:uranium_leach_residue",
+      "chance": 0.5
+    },
+    {
+      "fluid": "esoterra_core:helium",
+      "amount": 5
+    }
+  ]
+}

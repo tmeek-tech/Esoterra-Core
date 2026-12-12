@@ -217,6 +217,8 @@ ROUGH_METAL = {
     'cerium': ('#B0ADA5', '#787670', '#D6D3CB'),
     'praseodymium': ('#B9BDAF', '#7E8177', '#DFE3D5'),
     'neodymium': ('#C1BFC7', '#838287', '#E7E5ED'),
+    # the uranium ores (0.131.0): uranium a darker grey than iron, the faint olive of the oxide it tarnishes with
+    'uranium': ('#8A8C86', '#545650', '#B6B8B0'),
 }
 
 

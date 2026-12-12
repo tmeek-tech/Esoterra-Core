@@ -13,6 +13,7 @@
     "esoterra_core:acid_fog",
     "esoterra_core:vacuum",
     "esoterra_core:blast_furnace_gas",
-    "esoterra_core:bromine"
+    "esoterra_core:bromine",
+    "esoterra_core:radiation"
   ]
 }

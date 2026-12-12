@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "esoterra_core:uranium_liquor",
+      "amount": 250
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:yellowcake"
+    }
+  ]
+}

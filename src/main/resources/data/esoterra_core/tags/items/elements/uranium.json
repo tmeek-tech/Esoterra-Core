@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:uranium_derby",
+    "esoterra_core:uranium_ingot",
+    "esoterra_core:uranium_nugget",
+    "esoterra_core:uranium_block",
+    "esoterra_core:molten_uranium_bucket"
+  ]
+}

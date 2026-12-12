@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "CPT",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/brass"
+    },
+    "D": {
+      "item": "minecraft:glass_pane"
+    },
+    "C": {
+      "item": "esoterra_core:scintillation_crystal"
+    },
+    "P": {
+      "item": "esoterra_core:photomultiplier_tube"
+    },
+    "T": {
+      "item": "esoterra_core:germanium_npn_transistor"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:radiation_counter"
+  }
+}

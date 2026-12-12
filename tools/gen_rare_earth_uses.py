@@ -646,9 +646,7 @@ def lang():
     tip('gas_mantle', (
         'A stocking soaked in thorium with a pinch of cerium, as Carl Auer von Welsbach made them in 1891. Right-click '
         'it onto a _Gas Lamp\'s_ burner.'))
-    put('item.esoterra_core.gas_mantle.tooltip.condition1', 'Radioactive')
-    put('item.esoterra_core.gas_mantle.tooltip.behaviour1', (
-        'Harmless in a pocket for now. Stage 9\'s _Geiger counter_ will hear it.'))
+    # its thoria is radioactive, faintly: gen_uranium's line (0.131.0), as for everything radioactive
     tip('gas_lamp', (
         'A brass lantern on a gas burner, as streets were lit in the 1800s. Pipe it _fuel gas_, _methane_, _hydrogen_ '
         f'or _ethylene_ from below, or from above if it hangs: _1 mB_ every _{LAMP_SECONDS_PER_MB} s_.'), 'block')

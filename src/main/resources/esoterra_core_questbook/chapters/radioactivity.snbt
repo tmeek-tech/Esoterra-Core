@@ -1,0 +1,399 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "radioactivity"
+	group: ""
+	icon: "esoterra_core:radiation_counter"
+	id: "16BEB5772B697B47"
+	images: [ ]
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"044997E51492AF72"
+			]
+			description: [
+				"Uraninite runs in steep black veins through the Blue Reaches, or deep in the deepslate and granite in a world without them, and takes an iron pickaxe. Carnotite lies in canary-yellow beds a few blocks under badlands."
+				""
+				"Both are radioactive, and so is nearly everything made from them."
+			]
+			id: "70CBA879DFF9AAAD"
+			rewards: [ ]
+			subtitle: "Pitchblende"
+			tasks: [
+				{
+					id: "15405BD8845AFE71"
+					item: "esoterra_core:uraninite"
+					type: "item"
+				}
+			]
+			title: "Uraninite"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"70CBA879DFF9AAAD"
+			]
+			description: [
+				"Radiation builds up in whoever is near it, slowly, as a green haze closing in over your sight, and settles again by half every minute and a half. Once the haze is full it hurts, through any armour, until you get away."
+				""
+				"What you carry counts in full. Anything else falls off with the square of the distance, and every block between cuts it: lead to a fiftieth, water to a quarter, stone, brick and metal by half, the rest by a fifth."
+				""
+				"The still air of a cave within four blocks of bare uranium ore holds radon, which nothing clears: mine the ore out or wall it off. Miners in Saxony's Ore Mountains long died of a mountain sickness that doctors found in 1879 to be lung cancer, and by the 1930s laid to the radon in the shafts."
+				""
+				"&7Tooltips say how radioactive a thing is.&r"
+			]
+			icon: "esoterra_core:deepslate_uraninite_ore"
+			id: "28E31F2FED82B80C"
+			rewards: [ ]
+			subtitle: "It builds up"
+			tasks: [
+				{
+					id: "058F91185C238323"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Radiation"
+			x: 0.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"28E31F2FED82B80C"
+				"417852A32B92B847"
+				"3AC9A7994C4F9DC0"
+			]
+			description: [
+				"Hospitals still carry radioactive medicines in lead pots called pigs. This one holds a stack and lets out a hundredth of its radiation, set down or carried."
+			]
+			id: "7B34D1BB61193EAA"
+			rewards: [ ]
+			subtitle: "Lead all round"
+			tasks: [
+				{
+					id: "6D828857C421C95A"
+					item: "esoterra_core:lead_pig"
+					type: "item"
+				}
+			]
+			title: "The Lead Pig"
+			x: -1.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"78B4EF2C53DDFCA2"
+				"2F5032893F65C980"
+				"5BB45096EAF97C40"
+				"055BE7A91018AE6A"
+				"3EEC4B6E68B06CB6"
+			]
+			description: [
+				"Sodium iodide pulled in the Crystal Puller with a trace of thallium makes a crystal that flashes, too faintly to see, wherever a ray strikes it. Found in 1948, it's still in radiation detectors today."
+			]
+			id: "329B70EFD2BD99A6"
+			rewards: [ ]
+			subtitle: "A crystal that flashes"
+			tasks: [
+				{
+					id: "51E9769D2087F16E"
+					item: "esoterra_core:scintillation_crystal"
+					type: "item"
+				}
+			]
+			title: "The Scintillator"
+			x: 1.75d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"3DF657EDB3006F1C"
+				"3F6D60D5D7AC6A07"
+				"4729FBD287EEDB34"
+				"6FB41CA3E2D762B7"
+				"79D3C636DD73D69C"
+			]
+			description: [
+				"Caesium and antimony on the window of a vacuum-sealed tube knock out an electron for each flash, and every nickel plate down the tube knocks out several more for each one that strikes it: a good tube turns one electron into a million, and a flash too faint to see into a pulse of current."
+			]
+			id: "7234F25FB53C2A22"
+			rewards: [ ]
+			subtitle: "A flash into a pulse"
+			tasks: [
+				{
+					id: "57980ACF6186D82B"
+					item: "esoterra_core:photomultiplier_tube"
+					type: "item"
+				}
+			]
+			title: "The Photomultiplier Tube"
+			x: 3.5d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"28E31F2FED82B80C"
+				"329B70EFD2BD99A6"
+				"7234F25FB53C2A22"
+				"336A305E27F2E767"
+				"2468E92E3AA7A9B7"
+			]
+			description: [
+				"The scintillator, its tube and a germanium transistor to turn each pulse into a click, in a brass case. Keep it in your hotbar and it clicks faster the more radiation there is where you stand, its needle swinging to match. Past about 770 clicks a second the dial turns red, and whoever stays there fills up."
+				""
+				"Set down, it gives its reading as a redstone signal."
+				""
+				"&7Ponder: the Radiation Counter.&r"
+			]
+			id: "4F52BC2AD64579DC"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Hear what you can't see"
+			tasks: [
+				{
+					id: "6B2B5C64F8103972"
+					item: "esoterra_core:radiation_counter"
+					type: "item"
+				}
+			]
+			title: "The Radiation Counter"
+			x: 1.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"70CBA879DFF9AAAD"
+				"1507D5C8C34759E1"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"Stir uraninite into sulfuric acid with a little bleach, which raises its uranium to the charge that dissolves, for uranium liquor. Half the time it leaves a residue with the radium in it. Carnotite needs no bleach, and gives some of its vanadium too."
+				""
+				"In a vat you keep the helium uraninite gives off: uranium's rays are helium nuclei, caught in the rock, and acid on a uranium mineral gave up the first helium ever found on Earth, in 1895."
+			]
+			id: "2EA7D0DC0FB655A2"
+			rewards: [ ]
+			subtitle: "Acid and a little bleach"
+			tasks: [
+				{
+					id: "3087789FD7FBF556"
+					item: "esoterra_core:uranium_liquor_bucket"
+					type: "item"
+				}
+			]
+			title: "Leaching"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2EA7D0DC0FB655A2"
+				"2F5032893F65C980"
+			]
+			description: [
+				"Caustic soda brings the uranium down out of the liquor as yellowcake, which uranium mills still ship by the drum."
+			]
+			id: "1408B5B52CB7D20F"
+			rewards: [ ]
+			subtitle: "Brought down by caustic soda"
+			tasks: [
+				{
+					id: "0EBC2B6001A3CB60"
+					item: "esoterra_core:yellowcake"
+					type: "item"
+				}
+			]
+			title: "Yellowcake"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1408B5B52CB7D20F"
+				"48D6B6311A24539C"
+				"281D3C0BF60C95A1"
+				"1B81ED06F8F94D10"
+			]
+			description: [
+				"Hydrogen over yellowcake in a &6Hot&r Steel Furnace takes it to brown uranium dioxide, what reactor fuel pellets are pressed from. Hot hydrofluoric acid turns the dioxide into uranium tetrafluoride, better known as green salt."
+			]
+			id: "201A021711431D60"
+			rewards: [ ]
+			subtitle: "Two steps from the metal"
+			tasks: [
+				{
+					id: "498BE3674D2B56B6"
+					item: "esoterra_core:green_salt"
+					type: "item"
+				}
+			]
+			title: "Green Salt"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"201A021711431D60"
+				"489A50F5A5C7F483"
+				"77A54992179DB0AA"
+				"5CF0F2FE999D2187"
+				"4378878CA9F22A01"
+			]
+			description: [
+				"Seal two green salt and a magnesium ingot in a steel can and fire it &6Hot&r: the magnesium takes the fluorine, and the uranium runs together at the bottom as a derby, to melt &cSearing&r and cast. Sealed steel cans like it made two tons of uranium in 1942, at a college in Iowa, for the first nuclear reactor."
+			]
+			id: "4A169E0F7506A89C"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Fired in a can"
+			tasks: [
+				{
+					id: "55D423F47414B53E"
+					item: "esoterra_core:uranium_ingot"
+					type: "item"
+				}
+			]
+			title: "Uranium"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2EA7D0DC0FB655A2"
+				"235B86F05A44489C"
+				"5BDA0566C0331515"
+			]
+			description: [
+				"Stir the leach residue into hot hydrochloric acid with barium chloride. Radium is so like barium that it crystallises out with it, and the liquor left over keeps the last traces of actinium and protactinium."
+			]
+			id: "20F369B8B200EDCF"
+			rewards: [ ]
+			subtitle: "Crystallised out together"
+			tasks: [
+				{
+					id: "53EFC67C26CAEAFC"
+					item: "esoterra_core:radium_barium_chloride"
+					type: "item"
+				}
+			]
+			title: "Radium Hides in Barium"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"20F369B8B200EDCF"
+			]
+			description: [
+				"Each round dissolves four in hot water and lets one crystallise again with all their radium, giving back the barium chloride: three rounds take 64 crude crystals to one of radium chloride. Marie Curie did this thousands of times in a leaky shed, and by 1902 had a tenth of a gram of radium chloride out of tons of pitchblende."
+			]
+			id: "567D8ADB38832C41"
+			rewards: [ ]
+			subtitle: "Crystallised three times over"
+			tasks: [
+				{
+					id: "7C9210EFC75B5CA2"
+					item: "esoterra_core:radium_chloride"
+					type: "item"
+				}
+			]
+			title: "Four Into One"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"567D8ADB38832C41"
+				"19C6B7DF3104EC98"
+				"7C46F89CFDFCEB48"
+				"48D6B6311A24539C"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"Radium chloride in water is radium solution. An Electrolyser takes its radium into mercury, and hydrogen over that in a &6Hot&r Steel Furnace boils the mercury off and leaves a bead, the way Marie Curie first freed the metal, in 1910."
+				""
+				"It's strongly radioactive: carry it in a Lead Pig."
+			]
+			id: "6112F5656314F969"
+			rewards: [ ]
+			subtitle: "Into mercury, and out again"
+			tasks: [
+				{
+					id: "54FB9BAAA96EE1FA"
+					item: "esoterra_core:radium_bead"
+					type: "item"
+				}
+			]
+			title: "Radium"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"567D8ADB38832C41"
+				"764E14D4DF0D32B5"
+				"18CA0D2DD68D0D5E"
+				"211EDAB3AE1ED6F2"
+			]
+			description: [
+				"Radium solution left in a vat fills its top with emanation: the radon its radium decays into, in the hydrogen and oxygen its rays split out of the water. The vat keeps the solution, and since radium takes 1,600 years to halve, it never runs dry."
+				""
+				"Pipe the emanation into a second vat of liquid nitrogen and the radon freezes out, a millibucket from every twenty, to seal in an ampoule. Frozen, it glows yellow by its own radiation, going orange-red as it's chilled further."
+			]
+			id: "4B3076E9C10C8140"
+			rewards: [ ]
+			subtitle: "Frozen out of radium's breath"
+			tasks: [
+				{
+					id: "4BAA05B2A1A75FC9"
+					item: "esoterra_core:radon_ampoule"
+					type: "item"
+				}
+			]
+			title: "Radon"
+			x: 5.25d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"20F369B8B200EDCF"
+				"3C2BED1CD629B24F"
+				"1B81ED06F8F94D10"
+				"4573077A5B22F693"
+				"29E9B28C439CF5B5"
+			]
+			description: [
+				"A bank of five separation cells finds the traces left in the tailings liquor: protactinium at its first cell, actinium at its fifth, a couple of millibuckets a pass. Hydrofluoric acid brings each down as its fluoride, which calcium takes to a button in the Thermite Crucible."
+				""
+				"A tonne of uraninite holds about a third of a gram of protactinium, and a fifth of a milligram of actinium."
+			]
+			id: "04EA820613FB8F5D"
+			rewards: [ ]
+			subtitle: "Traces in the tailings"
+			tasks: [
+				{
+					id: "41BD44C241FC9AD4"
+					item: "esoterra_core:protactinium_button"
+					type: "item"
+				}
+				{
+					id: "6B663F9D494E1BDD"
+					item: "esoterra_core:actinium_button"
+					type: "item"
+				}
+			]
+			title: "Actinium and Protactinium"
+			x: 1.75d
+			y: 3.5d
+		}
+	]
+	subtitle: [
+		"Uranium and what it decays into"
+	]
+	title: "Radioactivity"
+}

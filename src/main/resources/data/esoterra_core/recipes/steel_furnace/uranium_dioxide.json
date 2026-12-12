@@ -1,0 +1,24 @@
+{
+  "type": "esoterra_core:steel_furnace",
+  "heat": "hot",
+  "processingTime": 100,
+  "catalyst_lasts": 100,
+  "ingredients": [
+    {
+      "item": "esoterra_core:yellowcake"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:uranium_dioxide"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ]
+}

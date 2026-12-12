@@ -12,6 +12,7 @@
     "esoterra_core:coal_ore",
     "esoterra_core:cassiterite_ore",
     "esoterra_core:galena_ore",
-    "esoterra_core:cinnabar_ore"
+    "esoterra_core:cinnabar_ore",
+    "esoterra_core:uraninite_ore"
   ]
 }

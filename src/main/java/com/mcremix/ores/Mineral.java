@@ -48,6 +48,12 @@ import java.util.List;
  * rock of the dikes the last of a granite's melt set in: spodumene, lithium's ore, in pale laths; lepidolite, the lilac
  * mica that holds lithium and rubidium; and in the heart of a dike, pollucite, white and glassy, the one ore of
  * caesium, as at Tanco in Manitoba and Bikita in Zimbabwe.
+ *
+ * <p>Since 0.131.0 (the uranium ores, the element goal's ninth stage) uraninite, pitchblende, in black veins with a
+ * pitchy shine through deep granite and deepslate, as at Jáchymov, where the Curies' pitchblende came from, and in the
+ * Blue Reaches with Esoterra: Depths; and carnotite, the canary-yellow crust of the Colorado Plateau, in beds through
+ * the sandstone and terracotta under badlands. Both are radioactive, and bare in a cave they fill its still air with
+ * radon ({@link com.mcremix.radiation.Radiation#SEEPS_RADON}).
  */
 public enum Mineral {
 	BOG_IRON("bog_iron", Tier.SHOVEL, "esoterra_core:bog_iron", 1, 1, MUD, CLAY, DIRT, GRAVEL),
@@ -93,7 +99,10 @@ public enum Mineral {
 		BLACKSTONE, SCORCHIA, SCORIA),
 	SPODUMENE("spodumene", Tier.STONE, "esoterra_core:spodumene", 1, 1, PEGMATITE),
 	LEPIDOLITE("lepidolite", Tier.STONE, "esoterra_core:lepidolite", 1, 1, PEGMATITE),
-	POLLUCITE("pollucite", Tier.IRON, "esoterra_core:pollucite", 1, 1, PEGMATITE);
+	POLLUCITE("pollucite", Tier.IRON, "esoterra_core:pollucite", 1, 1, PEGMATITE),
+	URANINITE("uraninite", Tier.IRON, "esoterra_core:uraninite", 1, 1, STONE, DEEPSLATE, TUFF, GRANITE, ASURINE),
+	CARNOTITE("carnotite", Tier.STONE, "esoterra_core:carnotite", 1, 2, SANDSTONE, RED_SANDSTONE, TERRACOTTA,
+		WHITE_TERRACOTTA, ORANGE_TERRACOTTA, YELLOW_TERRACOTTA, RED_TERRACOTTA, BROWN_TERRACOTTA, LIGHT_GRAY_TERRACOTTA);
 
 	/** What it takes to mine one for its drops: a shovel, a flint (stone-tier) pickaxe, an iron one, or any pickaxe. */
 	public enum Tier { NONE, SHOVEL, STONE, IRON }

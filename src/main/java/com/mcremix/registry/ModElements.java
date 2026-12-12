@@ -21,9 +21,12 @@ import net.minecraft.world.item.Item;
  * from tools/gen_elements.py and tools/art_elements.py.
  */
 public class ModElements {
-	/** The gases sealed in ampoules, by their fluids' names: helium's is the helium-3 the moon's dust gives off. */
+	/**
+	 * The gases sealed in ampoules, by their fluids' names: helium's are the helium-3 the moon's dust gives off and,
+	 * since 0.131.0, the helium bubbling out of uraninite as acid eats it; radon's keeps its radon (card 99).
+	 */
 	public static final List<String> GASES = List.of("hydrogen", "helium_3", "nitrogen", "oxygen", "neon", "chlorine",
-		"argon", "krypton", "xenon");
+		"argon", "krypton", "xenon", "helium", "radon");
 
 	private static final Map<String, ItemEntry<Item>> AMPOULES = new LinkedHashMap<>();
 

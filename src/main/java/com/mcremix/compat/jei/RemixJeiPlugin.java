@@ -19,6 +19,8 @@ import com.mcremix.kiln.SteelFurnaceFuels;
 import com.mcremix.kiln.FiringRecipe;
 import com.mcremix.kinetics.WoodSpecies;
 import com.mcremix.machines.MachineKind;
+import com.mcremix.ores.Host;
+import com.mcremix.ores.Mineral;
 import com.mcremix.assembly.Blueprint;
 import com.mcremix.assembly.BlueprintIcon;
 import com.mcremix.registry.ModAir;
@@ -41,6 +43,7 @@ import com.mcremix.registry.ModRefinery;
 import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModSilicon;
+import com.mcremix.registry.ModUranium;
 import com.mcremix.registry.ModWoodBlocks;
 import com.mcremix.sawing.SawBlades;
 import com.simibubi.create.AllBlocks;
@@ -211,6 +214,23 @@ public class RemixJeiPlugin implements IModPlugin {
 			Component.translatable("esoterra_core.jei.info.latex"));
 		registration.addItemStackInfo(List.of(ModFluids.chemical(Chemical.LATEX).bucket().asStack(),
 			ModCar.TREE_TAP.asStack()), Component.translatable("esoterra_core.jei.info.latex"));
+		// radiation (0.131.0): how it builds up and what stops it, the radon in the caves round uranium ore, and the
+		// emanation radium solution fills a vat's top with, none of which a recipe shows
+		registration.addItemStackInfo(List.of(ModUranium.RADIATION_COUNTER.asStack(), ModUranium.LEAD_PIG.asStack(),
+			ModUranium.RADIUM_BEAD.asStack()), Component.translatable("esoterra_core.jei.info.radiation"));
+		List<ItemStack> uraniumOres = new ArrayList<>(List.of(ModUranium.URANINITE.asStack(),
+			ModUranium.CARNOTITE.asStack()));
+		for (Mineral mineral : new Mineral[] { Mineral.URANINITE, Mineral.CARNOTITE })
+			for (Host host : mineral.hosts) {
+				Item ore = ForgeRegistries.ITEMS.getValue(McRemix.asResource(mineral.blockId(host)));
+				if (ore != null && ore != Items.AIR)
+					uraniumOres.add(new ItemStack(ore));
+			}
+		registration.addItemStackInfo(uraniumOres, Component.translatable("esoterra_core.jei.info.cave_radon"));
+		registration.addItemStackInfo(List.of(ModFluids.chemical(Chemical.RADIUM_SOLUTION).bucket().asStack()),
+			Component.translatable("esoterra_core.jei.info.radium_solution"));
+		registration.addIngredientInfo(List.of(Chemical.RADIUM_SOLUTION.stack(1000)), ForgeTypes.FLUID_STACK,
+			Component.translatable("esoterra_core.jei.info.radium_solution"));
 		// multiblocks built a block at a time (0.63.0), of ordinary blocks (0.70.0): what each is built from
 		for (Blueprint blueprint : ModAssembly.blueprints())
 			registration.addItemStackInfo(List.of(blueprint.icon()),

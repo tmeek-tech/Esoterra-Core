@@ -125,6 +125,15 @@
     "esoterra_core:scoria_pentlandite_ore",
     "esoterra_core:pegmatite_spodumene_ore",
     "esoterra_core:pegmatite_lepidolite_ore",
+    "esoterra_core:sandstone_carnotite_ore",
+    "esoterra_core:red_sandstone_carnotite_ore",
+    "esoterra_core:terracotta_carnotite_ore",
+    "esoterra_core:white_terracotta_carnotite_ore",
+    "esoterra_core:orange_terracotta_carnotite_ore",
+    "esoterra_core:yellow_terracotta_carnotite_ore",
+    "esoterra_core:red_terracotta_carnotite_ore",
+    "esoterra_core:brown_terracotta_carnotite_ore",
+    "esoterra_core:light_gray_terracotta_carnotite_ore",
     "esoterra_core:bauxite_ore",
     "esoterra_core:tin_block",
     "esoterra_core:lead_block",
@@ -162,6 +171,7 @@
     "esoterra_core:rough_gallium",
     "esoterra_core:rough_cadmium",
     "esoterra_core:rough_indium",
-    "esoterra_core:rough_thallium"
+    "esoterra_core:rough_thallium",
+    "esoterra_core:uranium_block"
   ]
 }
