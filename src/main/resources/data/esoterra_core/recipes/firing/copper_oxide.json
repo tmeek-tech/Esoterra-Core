@@ -1,0 +1,11 @@
+{
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "tag": "forge:ingots/copper"
+  },
+  "result": {
+    "item": "esoterra_core:copper_oxide"
+  },
+  "heat": "hot",
+  "time": 200
+}

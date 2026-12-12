@@ -1,0 +1,13 @@
+{
+  "type": "powergrid:magnetization",
+  "ingredients": [
+    {
+      "item": "esoterra_core:neodymium_field_magnet"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:neodymium_field_magnet"
+    }
+  ]
+}

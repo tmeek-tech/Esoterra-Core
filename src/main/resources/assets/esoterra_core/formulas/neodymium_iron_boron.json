@@ -1,0 +1,27 @@
+{
+  "formula": "Nd2Fe14B",
+  "items": [
+    "esoterra_core:neodymium_magnet_alloy",
+    "esoterra_core:neodymium_magnet_powder",
+    "esoterra_core:pressed_neodymium_magnet"
+  ],
+  "atoms": [
+    {
+      "l": "Nd",
+      "x": 0.0,
+      "y": 0,
+      "n": "2"
+    },
+    {
+      "l": "Fe",
+      "x": 2.2,
+      "y": 0,
+      "n": "14"
+    },
+    {
+      "l": "B",
+      "x": 4.4,
+      "y": 0
+    }
+  ]
+}

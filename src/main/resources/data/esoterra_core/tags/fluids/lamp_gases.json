@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:fuel_gas",
+    "esoterra_core:methane",
+    "esoterra_core:hydrogen",
+    "esoterra_core:ethylene"
+  ]
+}

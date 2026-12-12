@@ -1,0 +1,16 @@
+{
+  "type": "esoterra_core:sintering",
+  "energy": 40000,
+  "min_power": 1000,
+  "ingredients": [
+    {
+      "item": "esoterra_core:pressed_neodymium_magnet"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:neodymium_field_magnet",
+      "nbt": "{BlockEntityTag:{Magnetization:0.0f}}"
+    }
+  ]
+}

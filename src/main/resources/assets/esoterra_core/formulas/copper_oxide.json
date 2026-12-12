@@ -1,0 +1,27 @@
+{
+  "formula": "CuO",
+  "items": [
+    "esoterra_core:copper_oxide"
+  ],
+  "atoms": [
+    {
+      "l": "Cu",
+      "x": 0,
+      "y": 0,
+      "q": "2+"
+    },
+    {
+      "l": "O",
+      "x": 1.8,
+      "y": 0,
+      "q": "2-"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1,
+      0
+    ]
+  ]
+}

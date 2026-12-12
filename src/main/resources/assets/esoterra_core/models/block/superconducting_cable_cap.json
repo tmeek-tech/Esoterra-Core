@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cable": "esoterra_core:block/superconducting_cable",
+    "end": "esoterra_core:block/superconducting_cable_end",
+    "particle": "esoterra_core:block/superconducting_cable"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        13,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#end",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#end",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#end",
+          "uv": [
+            3,
+            3,
+            4,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#end",
+          "uv": [
+            12,
+            3,
+            13,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#end",
+          "uv": [
+            3,
+            3,
+            13,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#end",
+          "uv": [
+            3,
+            12,
+            13,
+            13
+          ]
+        }
+      }
+    }
+  ]
+}

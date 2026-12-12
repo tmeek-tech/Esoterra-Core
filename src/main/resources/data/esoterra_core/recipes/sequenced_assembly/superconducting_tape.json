@@ -1,0 +1,64 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "forge:plates/nickel"
+  },
+  "transitionalItem": {
+    "item": "esoterra_core:incomplete_superconducting_tape"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "item": "esoterra_core:superconducting_tape",
+      "count": 2,
+      "chance": 1.0
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_superconducting_tape"
+        },
+        {
+          "item": "esoterra_core:ybco"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_superconducting_tape"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_superconducting_tape"
+        },
+        {
+          "tag": "forge:nuggets/silver"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_superconducting_tape"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_superconducting_tape"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_superconducting_tape"
+        }
+      ]
+    }
+  ]
+}

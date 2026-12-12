@@ -1,0 +1,25 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:neodymium_magnet_powder"
+    },
+    {
+      "item": "esoterra_core:neodymium_magnet_powder"
+    },
+    {
+      "item": "esoterra_core:neodymium_magnet_powder"
+    },
+    {
+      "item": "esoterra_core:neodymium_magnet_powder"
+    },
+    {
+      "tag": "forge:plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:pressed_neodymium_magnet"
+    }
+  ]
+}

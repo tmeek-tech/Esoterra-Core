@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "G G",
+    "NPN"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/brass"
+    },
+    "G": {
+      "tag": "forge:glass_panes"
+    },
+    "N": {
+      "tag": "forge:nuggets/brass"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:gas_lamp"
+  }
+}

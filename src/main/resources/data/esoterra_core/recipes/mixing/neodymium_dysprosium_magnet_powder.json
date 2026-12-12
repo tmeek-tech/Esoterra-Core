@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:neodymium_dysprosium_magnet_alloy"
+    },
+    {
+      "fluid": "esoterra_core:hydrogen",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:neodymium_dysprosium_magnet_powder"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/neodymium"
+    },
+    {
+      "item": "esoterra_core:dysprosium_button"
+    },
+    {
+      "tag": "forge:ingots/iron"
+    },
+    {
+      "tag": "forge:ingots/iron"
+    },
+    {
+      "tag": "forge:ingots/iron"
+    },
+    {
+      "item": "esoterra_core:boron"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:neodymium_dysprosium_magnet_alloy",
+      "count": 4
+    }
+  ],
+  "heatRequirement": "superheated"
+}
