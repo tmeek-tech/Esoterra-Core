@@ -1,0 +1,31 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "esoterra_core:ring_electrode"
+    },
+    {
+      "item": "esoterra_core:ring_electrode"
+    },
+    {
+      "item": "esoterra_core:samarium_cobalt_disc"
+    },
+    {
+      "item": "esoterra_core:samarium_cobalt_disc"
+    },
+    {
+      "item": "esoterra_core:etched_die"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "min_speed": 256,
+  "heat": "hot",
+  "processingTime": 100
+}

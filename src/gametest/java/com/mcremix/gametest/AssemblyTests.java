@@ -183,10 +183,11 @@ public class AssemblyTests {
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
 	public static void everyMultiblockComesApartIntoWhatItWasBuiltOf(GameTestHelper h) {
 		List<Blueprint> blueprints = ModAssembly.blueprints();
-		h.assertTrue(blueprints.size() == 8, "there should be eight multiblocks, not " + blueprints.size());
+		h.assertTrue(blueprints.size() == 10, "there should be ten multiblocks, not " + blueprints.size());
 		BlockPos[] origins = new BlockPos[blueprints.size()], broken = new BlockPos[blueprints.size()];
 		for (int i = 0; i < blueprints.size(); i++) {
-			origins[i] = p(i % 4 * 4, 2, i / 4 * 5);
+			// four to a row, the two cyclotrons (0.134.0), five blocks square, in a row of their own
+			origins[i] = i < 8 ? p(i % 4 * 4, 2, i / 4 * 5) : p((i - 8) * 6, 2, 10);
 			blueprints.get(i).build(h.getLevel(), h.absolutePos(origins[i]), Direction.NORTH);
 		}
 		for (int i = 0; i < blueprints.size(); i++) {

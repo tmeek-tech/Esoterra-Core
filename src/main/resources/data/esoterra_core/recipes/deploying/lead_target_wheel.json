@@ -1,0 +1,16 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "esoterra_core:target_wheel"
+    },
+    {
+      "tag": "forge:ingots/lead"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:lead_target_wheel"
+    }
+  ]
+}

@@ -815,6 +815,15 @@
     "esoterra_core:silver_indium_cadmium_control_rod",
     "esoterra_core:hafnium_control_rod",
     "esoterra_core:radioisotope_generator",
-    "esoterra_core:polonium_heater"
+    "esoterra_core:polonium_heater",
+    "esoterra_core:copper_magnet_coil",
+    "esoterra_core:superconducting_magnet_coil",
+    "esoterra_core:dee_chamber",
+    "esoterra_core:rf_resonator",
+    "esoterra_core:ion_source",
+    "esoterra_core:target_chamber",
+    "esoterra_core:cyclotron",
+    "esoterra_core:cyclotron_part",
+    "esoterra_core:atom_trap"
   ]
 }

@@ -121,8 +121,8 @@ The full guide, with every block, rule and number, is in
 
 - **Ponder** scenes for every new machine and rule: hold W over an item.
 - **JEI** tabs for every new kind of recipe, with the heat and time each needs.
-- **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 396 quests in
-  21 chapters, each saying what to make and why it works, never how to build it.
+- **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 430 quests in
+  22 chapters, each saying what to make and why it works, never how to build it.
 - **Every element.** The book's last chapter is the periodic table: hold any pure form of an element and its square
   ticks itself off. Gases are sealed in glass ampoules by a Pressurizer. Elements no road reaches yet are faint squares,
   filled in version by version.

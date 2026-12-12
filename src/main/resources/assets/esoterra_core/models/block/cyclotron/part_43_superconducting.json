@@ -1,0 +1,7 @@
+{
+  "parent": "esoterra_core:block/cyclotron/part_43",
+  "textures": {
+    "coil": "esoterra_core:block/cyclotron/cryostat",
+    "coil_top": "esoterra_core:block/cyclotron/cryostat_top"
+  }
+}

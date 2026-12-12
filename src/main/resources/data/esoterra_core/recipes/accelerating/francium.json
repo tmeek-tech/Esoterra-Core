@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:accelerating",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:elements/oxygen"
+    },
+    {
+      "item": "esoterra_core:gold_target_wheel"
+    },
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:francium_atom_trap"
+    }
+  ],
+  "beam": "oxygen",
+  "minutes": 2,
+  "superconducting": false
+}

@@ -301,6 +301,11 @@ LOOKS = {
     'radium_emanation': {'kind': 'gas', 'body': 0xEEF0F6, 'alpha': (95, 135)},
     'radon': {'kind': 'gas', 'body': 0xF2ECEE, 'alpha': (95, 135)},
     'helium': {'kind': 'gas', 'body': 0xF6F0EC, 'alpha': (90, 130)},
+    # ----- the accelerator (0.134.0): helium squeezed, warm and then cooled, as the other gases are; and liquid helium,
+    # the coldest liquid there is, clear with the faintest blue, boiling
+    'hot_compressed_helium': {'kind': 'gas', 'body': 0xF4EEEA, 'alpha': (110, 150)},
+    'compressed_helium': {'kind': 'gas', 'body': 0xF2EEEC, 'alpha': (110, 150)},
+    'liquid_helium': {'kind': 'boiling', 'body': 0xF2F4FA, 'alpha': 125},
     # ----- the graphite pile (0.132.0): spent fuel's liquor a murky green-brown, the uranyl's yellow under the fission
     # products' brown; the waste darker still and nearly opaque; plutonium's an olive brown, neptunium's the neptunyl's
     # green, technetium's clear; promethium's and americium's pinks, the one rose and the other paler; curium's,

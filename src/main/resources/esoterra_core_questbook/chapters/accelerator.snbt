@@ -1,0 +1,448 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "accelerator"
+	group: ""
+	icon: "esoterra_core:cyclotron"
+	id: "001C9147C7EE8765"
+	images: [ ]
+	order_index: 17
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"6AEF9F7DC91405D5"
+			]
+			description: [
+				"Copper wire wound round iron plates on the Coil Winder makes a magnet coil. Sixteen of them, eight round each of a cyclotron's poles, bend its beam into a circle."
+			]
+			id: "7365A758BA2AD98F"
+			rewards: [ ]
+			subtitle: "Copper round iron"
+			tasks: [
+				{
+					id: "453A72FD37457800"
+					item: "esoterra_core:copper_magnet_coil"
+					type: "item"
+				}
+			]
+			title: "Magnet Coils"
+			x: 0.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"3DF657EDB3006F1C"
+				"6AEF9F7DC91405D5"
+				"31DE82C4EFFC4D83"
+				"26629077D11A6817"
+				"77A54992179DB0AA"
+			]
+			description: [
+				"Inside the Dee Chamber, sealed under vacuum when it's made, two hollow electrodes shaped like a D sit back to back. The RF Resonator flips the voltage between them millions of times a second, and the beam gets a kick each time it crosses the gap. The Ion Source makes the beam, and the Target Chamber holds what it hits."
+				""
+				"A faster beam swings wider, so every lap takes just as long and one steady rhythm keeps up with it. That was the whole trick of the first cyclotron, in 1931, and it was 11 cm across."
+			]
+			id: "1664EBEB9FD1C2DD"
+			rewards: [ ]
+			subtitle: "A kick every lap"
+			tasks: [
+				{
+					id: "51700D9113A8D98F"
+					item: "esoterra_core:rf_resonator"
+					type: "item"
+				}
+				{
+					id: "14F7AD632013E1DF"
+					item: "esoterra_core:ion_source"
+					type: "item"
+				}
+				{
+					id: "21C964EF544C7F2F"
+					item: "esoterra_core:dee_chamber"
+					type: "item"
+				}
+				{
+					id: "7A0745C82FC81D5E"
+					item: "esoterra_core:target_chamber"
+					type: "item"
+				}
+			]
+			title: "The Machines"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7365A758BA2AD98F"
+				"1664EBEB9FD1C2DD"
+				"319C7C5E0FF2477D"
+			]
+			description: [
+				"A cyclotron is a magnet five blocks square and three high, with its four machines in the middle layer, and it forms as the last block goes in. Copper coils draw 6 kW on top of the resonator's 2, so give it a strong supply."
+				""
+				"&7Ponder: the Cyclotron.&r"
+			]
+			id: "1ABB544AA8CC386A"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Round and round"
+			tasks: [
+				{
+					icon: "esoterra_core:cyclotron"
+					id: "50E6584C946F5F67"
+					observe_type: 1
+					timer: 10L
+					title: "Build a cyclotron"
+					to_observe: "#esoterra_core:cyclotron"
+					type: "observation"
+				}
+			]
+			title: "The Cyclotron"
+			x: 1.75d
+			y: -0.875d
+		}
+		{
+			dependencies: [
+				"26629077D11A6817"
+				"2211CDF69B0ACA78"
+			]
+			description: [
+				"A Deployer coats a titanium wheel with the target: an ingot of bismuth, lead or gold, a button from the pile, or einsteinium's film. Real targets are laid just as thin on titanium foil and spun, so the beam never sits on one spot long enough to burn through."
+			]
+			id: "1FC50203DB389DD3"
+			rewards: [ ]
+			subtitle: "Spun so it lasts"
+			tasks: [
+				{
+					id: "3C630FCC00B5208A"
+					item: "esoterra_core:bismuth_target_wheel"
+					type: "item"
+				}
+			]
+			title: "Target Wheels"
+			x: 1.75d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"5E44A1B538F53937"
+				"5B49BA5A0FC25368"
+				"3DF657EDB3006F1C"
+			]
+			description: [
+				"Gold-plated rings, two discs sawn from a samarium-cobalt magnet and an etched die, sealed in a glass bottle under vacuum, make a trap whose fields hold a single atom. A cyclotron fills the empty ones put into it."
+				""
+				"Atoms of nobelium straight out of an accelerator have been caught in traps like this one at a time, and weighed there, since 2010."
+				""
+				"&7Ponder: the Atom Trap.&r"
+			]
+			id: "5D40F768B78AB98F"
+			rewards: [ ]
+			subtitle: "Room for one"
+			tasks: [
+				{
+					id: "0C5FE977DF3D7730"
+					item: "esoterra_core:atom_trap"
+					type: "item"
+				}
+			]
+			title: "The Atom Trap"
+			x: 3.5d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"1ABB544AA8CC386A"
+				"1FC50203DB389DD3"
+				"5D40F768B78AB98F"
+				"2EA7D0DC0FB655A2"
+			]
+			description: [
+				"Feed the cyclotron helium and give it a bismuth wheel and an empty trap. Helium's 2 protons and bismuth's 83 make 85, astatine, about one atom a minute, and every pair works the same way: beam plus target."
+				""
+				"The rarest element found in nature was first made just like this, in 1940, by a cyclotron at Berkeley."
+			]
+			id: "50438D3A160644FF"
+			rewards: [ ]
+			subtitle: "Helium on bismuth"
+			tasks: [
+				{
+					id: "21AECADC5CAB4AB4"
+					item: "esoterra_core:astatine_atom_trap"
+					type: "item"
+				}
+			]
+			title: "One Atom"
+			x: 3.5d
+			y: -0.875d
+		}
+		{
+			dependencies: [
+				"50438D3A160644FF"
+				"4E069455AC7A5FE8"
+				"18CA0D2DD68D0D5E"
+				"48F2B23CA76151A2"
+				"19F05784C7B96951"
+				"061DBDF00D9C2E11"
+				"2DC318688B002BAC"
+			]
+			description: [
+				"The same cyclotron makes seven more: francium from oxygen on gold, and the six elements past fermium from helium, boron, carbon, nitrogen and oxygen on the pile's targets. The heavier the atom, the longer it takes, from two minutes to a quarter of an hour."
+			]
+			id: "759E3EC9CC00FC25"
+			rewards: [ ]
+			subtitle: "Helium to oxygen"
+			tasks: [
+				{
+					id: "5334DD47A57BA358"
+					item: "esoterra_core:francium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "014509A16793CAB0"
+					item: "esoterra_core:mendelevium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "12FF9A66131E8889"
+					item: "esoterra_core:nobelium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "400BEC176684D998"
+					item: "esoterra_core:lawrencium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "0676B9115D009C24"
+					item: "esoterra_core:rutherfordium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "04541BA0EFE7B281"
+					item: "esoterra_core:dubnium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "40DFEFD6EFBDD3A4"
+					item: "esoterra_core:seaborgium_atom_trap"
+					type: "item"
+				}
+			]
+			title: "Light Beams"
+			x: 5.25d
+			y: -0.875d
+		}
+		{
+			dependencies: [
+				"3BA5BABF5A56A16C"
+				"26629077D11A6817"
+				"488876A9C1DE16B0"
+				"6AEF9F7DC91405D5"
+			]
+			description: [
+				"A niobium button pressed onto a titanium ingot and melted into one in the Arc Furnace is niobium-titanium, and the Coil Winder draws it into wire inside copper. Below about -264 °C it carries current with no resistance at all, so a magnet wound of it, like those in most MRI scanners, takes no power to run as long as it's kept that cold."
+			]
+			id: "22807A6A9E6136D5"
+			rewards: [ ]
+			subtitle: "Wire with no resistance"
+			tasks: [
+				{
+					id: "2DEDEE04B1EC55D7"
+					item: "esoterra_core:niobium_titanium_wire"
+					type: "item"
+				}
+			]
+			title: "Niobium-Titanium"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"22807A6A9E6136D5"
+				"3DF657EDB3006F1C"
+				"77A54992179DB0AA"
+				"028B0660FD4BDF35"
+			]
+			description: [
+				"Niobium-titanium wire sealed under vacuum in a cryostat of steel and aluminium is a superconducting coil. It bends beams too stiff for copper, calcium's to zinc's, and draws no power at all while liquid helium keeps it cold."
+			]
+			id: "122D8FE22B2572B7"
+			rewards: [ ]
+			subtitle: "Wire in a cryostat"
+			tasks: [
+				{
+					id: "343AAFB1876A5D50"
+					item: "esoterra_core:superconducting_magnet_coil"
+					type: "item"
+				}
+			]
+			title: "Superconducting Coils"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"2EA7D0DC0FB655A2"
+				"0DFADFACAA94180D"
+				"6E06FDD802380DCB"
+				"211EDAB3AE1ED6F2"
+			]
+			description: [
+				"Helium liquefies in the Expansion Valve as hydrogen does, but only with liquid hydrogen piped in to chill it first: above about -233 °C, letting helium expand warms it. It boils at -269 °C."
+				""
+				"It was first liquefied in 1908, in Leiden, and three years later the same lab found mercury cooled in it carrying current with no resistance at all."
+			]
+			id: "1574CC6249D99B99"
+			rewards: [ ]
+			subtitle: "The coldest liquid"
+			tasks: [
+				{
+					id: "0C242C5370CF3B4D"
+					item: "esoterra_core:liquid_helium_bucket"
+					type: "item"
+				}
+			]
+			title: "Liquid Helium"
+			x: 1.75d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"1ABB544AA8CC386A"
+				"122D8FE22B2572B7"
+				"1574CC6249D99B99"
+			]
+			description: [
+				"Built with superconducting coils, a cyclotron bends beams of calcium, chromium, iron, nickel and zinc, and its coils draw nothing. Pipe liquid helium in to keep them cold: it boils away slowly, and the helium it gives off comes back out to be liquefied again."
+				""
+				"&7Goggles on a cyclotron show its helium.&r"
+			]
+			id: "7D9A4529E7DBEF2E"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Stiff beams bent"
+			tasks: [
+				{
+					icon: "esoterra_core:superconducting_cyclotron"
+					id: "761BA98F9A0CCC04"
+					observe_type: 2
+					timer: 10L
+					title: "Build a superconducting cyclotron"
+					to_observe: "esoterra_core:cyclotron_part[superconducting=true]"
+					type: "observation"
+				}
+			]
+			title: "Superconducting Cyclotron"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"7D9A4529E7DBEF2E"
+				"0C5063CF62ED1354"
+				"4729FBD287EEDB34"
+				"417852A32B92B847"
+				"2211CDF69B0ACA78"
+			]
+			description: [
+				"Chromium, iron, nickel and zinc fired at lead and bismuth just hard enough to fuse make the seven elements from bohrium to nihonium, each new atom cool enough to hold together. The slowest, nihonium, takes an hour."
+			]
+			id: "164891A6F9A55DD2"
+			rewards: [ ]
+			subtitle: "Just hard enough"
+			tasks: [
+				{
+					id: "55D59F804AEB34B6"
+					item: "esoterra_core:bohrium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "79A07F0595ACE81E"
+					item: "esoterra_core:hassium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "4C1DC2D5E7D00403"
+					item: "esoterra_core:meitnerium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "17EA0613B3003663"
+					item: "esoterra_core:darmstadtium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "281AF3B7DFDD4A1B"
+					item: "esoterra_core:roentgenium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "7C0204B5724BE13A"
+					item: "esoterra_core:copernicium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "60734608488B9BE0"
+					item: "esoterra_core:nihonium_atom_trap"
+					type: "item"
+				}
+			]
+			title: "Lead and Bismuth"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"7D9A4529E7DBEF2E"
+				"29E9B28C439CF5B5"
+				"7B89A193F5F929F4"
+				"061DBDF00D9C2E11"
+				"2DC318688B002BAC"
+			]
+			description: [
+				"Calcium fired at plutonium, americium, curium, berkelium and californium makes the last five, flerovium to oganesson, which ends the table's seventh row."
+			]
+			id: "60EA295CD52D84AC"
+			rewards: [ ]
+			subtitle: "The end of the row"
+			tasks: [
+				{
+					id: "0A9FB973F8134806"
+					item: "esoterra_core:flerovium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "14F51849EA55FC5A"
+					item: "esoterra_core:moscovium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "488C5FE9CF0B9CDF"
+					item: "esoterra_core:livermorium_atom_trap"
+					type: "item"
+				}
+				{
+					id: "4D2A4D167B81BA41"
+					item: "esoterra_core:tennessine_atom_trap"
+					type: "item"
+				}
+				{
+					id: "57D0C498660B109E"
+					item: "esoterra_core:oganesson_atom_trap"
+					type: "item"
+				}
+			]
+			title: "Calcium on the Pile's Metals"
+			x: 5.25d
+			y: 3.5d
+		}
+	]
+	subtitle: [
+		"One atom at a time"
+	]
+	title: "The Accelerator"
+}

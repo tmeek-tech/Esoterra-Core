@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:accelerating",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:elements/carbon"
+    },
+    {
+      "item": "esoterra_core:curium_target_wheel"
+    },
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:nobelium_atom_trap"
+    }
+  ],
+  "beam": "carbon",
+  "minutes": 5,
+  "superconducting": false
+}

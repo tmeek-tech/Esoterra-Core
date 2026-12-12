@@ -45,7 +45,8 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
  * <li>With nowhere for the liquid to go it holds {@link #CAPACITY} mB of it and then stops taking more.</li>
  * <li>Aluminium, it melts with anything Hot beside it.</li>
  * <li>Hydrogen goes through only chilled by liquid nitrogen, piped into a side too: a mB of it boils off for each mB
- * of liquid hydrogen made.</li>
+ * of liquid hydrogen made. Helium the same, chilled by liquid hydrogen (0.134.0); a chill left from the other boils
+ * away while it waits for its own.</li>
  * </ul>
  */
 public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
@@ -54,6 +55,8 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 	public static final int RATE = 100;
 	/** How often gas it lets go goes, and the goggles' figure for it is kept. */
 	static final int VENT_EVERY = 20;
+	/** mB a tick of a chill left from another gas that boils away (0.134.0). */
+	public static final int WRONG_CHILL_BOILS = 5;
 
 	private final FluidTank inlet = new FluidTank(CAPACITY, Liquefying::takes) {
 		@Override
@@ -73,7 +76,10 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 			changed();
 		}
 	};
-	/** Liquid nitrogen, piped into a side, that chills hydrogen before it goes through (0.54.0). */
+	/**
+	 * Liquid nitrogen, piped into a side, that chills hydrogen before it goes through (0.54.0); or liquid hydrogen, that
+	 * chills helium (0.134.0).
+	 */
 	private final FluidTank chill = new FluidTank(CAPACITY, Liquefying::chills) {
 		@Override
 		protected void onContentsChanged() {
@@ -161,6 +167,7 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 		Liquefying.Liquefied into = inlet.isEmpty() ? null : Liquefying.of(inlet.getFluid().getFluid());
 		if (into == null)
 			return;
+		boilWrongChill(server, into);
 		FluidStack made = into.liquid().stack(1);
 		if (!liquid.isEmpty() && !liquid.getFluid().isFluidEqual(made))
 			return;
@@ -181,9 +188,10 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 			liquid.fill(into.liquid().stack(liquefied), IFluidHandler.FluidAction.EXECUTE);
 		if (into.chill() != null && liquefied > 0) {
 			chill.drain(liquefied, IFluidHandler.FluidAction.EXECUTE);
-			// the liquid nitrogen boils off as it chills, out of the top with the rest
+			// the chill boils off as it chills, out of the top with the rest: liquid nitrogen as nitrogen, liquid hydrogen
+			// (chilling helium, since 0.134.0) as hydrogen
 			Gases.escape(server, Vec3.atCenterOf(worldPosition).add(0, 0.6, 0),
-				List.of(Chemical.NITROGEN.stack(liquefied)));
+				List.of(Liquefying.boilsInto(into.chill()).stack(liquefied)));
 		}
 		FluidStack left = into.gas().stack(take - liquefied);
 		int kept = drawnFromTop() ? gas.fill(left, IFluidHandler.FluidAction.EXECUTE) : 0;
@@ -195,12 +203,29 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 		}
 	}
 
+	/**
+	 * A chill left from another gas (liquid nitrogen from hydrogen, with helium in the inlet now, or liquid hydrogen the
+	 * other way round) chills nothing this gas wants, and boils away out of the top, {@link #WRONG_CHILL_BOILS} mB a
+	 * tick, to make room for the right one (0.134.0).
+	 */
+	private void boilWrongChill(ServerLevel server, Liquefying.Liquefied into) {
+		if (into.chill() == null || chill.isEmpty())
+			return;
+		Chemical there = Chemical.of(chill.getFluid().getFluid());
+		if (there == into.chill() || there == null)
+			return;
+		FluidStack boiled = chill.drain(WRONG_CHILL_BOILS, IFluidHandler.FluidAction.EXECUTE);
+		if (!boiled.isEmpty())
+			Gases.escape(server, Vec3.atCenterOf(worldPosition).add(0, 0.6, 0),
+				List.of(Liquefying.boilsInto(there).stack(boiled.getAmount())));
+	}
+
 	/** mB of the chill it needs in hand, or none if what's in it isn't that. */
 	private int chilled(Liquefying.Liquefied into) {
 		return chill.isEmpty() || Chemical.of(chill.getFluid().getFluid()) != into.chill() ? 0 : chill.getFluidAmount();
 	}
 
-	/** Whether it would take this compressed gas but is waiting on liquid nitrogen to chill it. */
+	/** Whether it would take this compressed gas but is waiting on liquid nitrogen or hydrogen to chill it. */
 	public boolean wantsChill() {
 		Liquefying.Liquefied into = inlet.isEmpty() ? null : Liquefying.of(inlet.getFluid().getFluid());
 		return into != null && into.chill() != null && chilled(into) == 0;
@@ -443,7 +468,12 @@ public class ExpansionValveBlockEntity extends SmartBlockEntity implements IHave
 		else
 			state = "ready";
 		boolean fine = !state.equals("full") && !state.equals("needs_chill");
-		tooltip.add(line(lang(state).withStyle(fine ? ChatFormatting.GREEN : ChatFormatting.GOLD)));
+		// which gas wants which chill: hydrogen liquid nitrogen, helium liquid hydrogen (0.134.0)
+		Liquefying.Liquefied into = inlet.isEmpty() ? null : Liquefying.of(inlet.getFluid().getFluid());
+		MutableComponent says = state.equals("needs_chill") && into != null && into.chill() != null
+			? lang(state, into.gas().stack(1).getDisplayName(), into.chill().stack(1).getDisplayName())
+			: lang(state);
+		tooltip.add(line(says.withStyle(fine ? ChatFormatting.GREEN : ChatFormatting.GOLD)));
 		if (vented > 0)
 			tooltip.add(line(lang(drawnFromTop() ? "gas_full" : "gas_lost", vented).withStyle(ChatFormatting.GOLD)));
 		for (FluidTank tank : new FluidTank[] { inlet, chill, liquid, gas })

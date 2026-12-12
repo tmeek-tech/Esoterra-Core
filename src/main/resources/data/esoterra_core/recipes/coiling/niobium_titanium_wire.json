@@ -1,0 +1,19 @@
+{
+  "type": "esoterra_core:coiling",
+  "processingTime": 200,
+  "colour": "#d08a5c",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/niobium_titanium"
+    },
+    {
+      "tag": "forge:ingots/copper"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:niobium_titanium_wire",
+      "count": 4
+    }
+  ]
+}

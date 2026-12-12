@@ -4692,6 +4692,9 @@ CHEMICALS = (
     # the pile's uses (0.133.0, gen_pile_uses): an irradiated neptunium target in nitric acid, and the plutonium-238 the
     # separation bank parts out of it
     'neptunium_target_liquor', 'plutonium_238_liquor',
+    # the accelerator (0.134.0, gen_accelerator): helium squeezed and chilled by liquid hydrogen through the expansion
+    # valve into liquid helium, which keeps the superconducting cyclotron's coils cold
+    'hot_compressed_helium', 'compressed_helium', 'liquid_helium',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -4703,7 +4706,7 @@ GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chlorid
          'selenium_dioxide', 'osmium_tetroxide', 'ruthenium_tetroxide', 'methane', 'carbon_monoxide',
          'nickel_carbonyl', 'fluorine', 'molybdenite_fumes', 'rubidium_vapour', 'caesium_vapour',
          'phosphorus_pentafluoride', 'ethylene_oxide', 'zirconium_tetrachloride', 'hafnium_tetrachloride',
-         'radium_emanation', 'radon', 'helium'}
+         'radium_emanation', 'radon', 'helium', 'hot_compressed_helium', 'compressed_helium'}
 # the chemicals that are metals, drawn as the molten metals are (gen_molten's LOOKS), by their look
 METAL_CHEMICALS = {'molten_sodium': 'sodium', 'mercury': 'mercury', 'molten_potassium': 'potassium',
                    'molten_rubidium': 'rubidium', 'molten_caesium': 'caesium', 'radium_amalgam': 'radium_amalgam'}
@@ -11002,6 +11005,12 @@ if __name__ == '__main__':
     # and before gen_elements, whose tags take its items
     import gen_pile_uses
     gen_pile_uses.run(sys.modules[__name__])
+    # the accelerator (0.134.0), the element goal's last stage: the cyclotron, copper or superconducting, firing beams
+    # of light atoms into target wheels for astatine, francium and the elements past fermium, each caught in an Atom
+    # Trap; liquid helium for its coils; after gen_pile_uses and gen_pile, whose targets' elements it coats wheels
+    # with, and before gen_elements, whose tags take its traps
+    import gen_accelerator
+    gen_accelerator.run(sys.modules[__name__])
     # elements on their own (0.118.0): a tag for each element's items and fluids, whose tooltips draw its Bohr model,
     # and every element's name
     import gen_elements

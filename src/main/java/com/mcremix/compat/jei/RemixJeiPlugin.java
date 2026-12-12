@@ -23,6 +23,7 @@ import com.mcremix.ores.Host;
 import com.mcremix.ores.Mineral;
 import com.mcremix.assembly.Blueprint;
 import com.mcremix.assembly.BlueprintIcon;
+import com.mcremix.registry.ModAccelerator;
 import com.mcremix.registry.ModAir;
 import com.mcremix.registry.ModAssembly;
 import com.mcremix.registry.ModBlastFurnace;
@@ -126,7 +127,7 @@ public class RemixJeiPlugin implements IModPlugin {
 			new BlastFurnaceCategory(gui), new HotBlastStoveCategory(gui), new BessemerConverterCategory(gui),
 			new CrystalPullingCategory(gui), new CupellationCategory(gui), new ThermiteCategory(gui),
 			new PalladiumMembraneCategory(gui), new SinteringCategory(gui), new SeparatingCategory(gui),
-			new IrradiatingCategory(gui));
+			new IrradiatingCategory(gui), new AcceleratingCategory(gui));
 	}
 
 	@Override
@@ -163,6 +164,8 @@ public class RemixJeiPlugin implements IModPlugin {
 				recipes.getAllRecipesFor(ModRecipes.SEPARATING_TYPE.get()));
 			registration.addRecipes(IrradiatingCategory.TYPE,
 				recipes.getAllRecipesFor(ModRecipes.IRRADIATING_TYPE.get()));
+			registration.addRecipes(AcceleratingCategory.TYPE,
+				recipes.getAllRecipesFor(ModRecipes.ACCELERATING_TYPE.get()));
 		}
 		// the blast furnace (0.53.0): its stoves and converter have no recipes in data
 		registration.addRecipes(HotBlastStoveCategory.TYPE, HotBlastStoveCategory.all());
@@ -200,7 +203,7 @@ public class RemixJeiPlugin implements IModPlugin {
 			Component.translatable("esoterra_core.jei.info.radiator"));
 		for (Chemical chemical : new Chemical[] { Chemical.WARM_WATER, Chemical.COLD_WATER, Chemical.COOLANT,
 			Chemical.HOT_COOLANT, Chemical.LIQUID_NITROGEN, Chemical.LIQUID_AIR, Chemical.LIQUID_OXYGEN,
-			Chemical.LIQUID_HYDROGEN })
+			Chemical.LIQUID_HYDROGEN, Chemical.LIQUID_HELIUM })
 			registration.addItemStackInfo(List.of(ModFluids.chemical(chemical).bucket().asStack()),
 				Component.translatable("esoterra_core.jei.info." + chemical.id));
 		// the sulfur works and dye works (stage 5): the diazo salts keep only cold, and two gases that no recipe shows
@@ -253,6 +256,16 @@ public class RemixJeiPlugin implements IModPlugin {
 			ModPileUses.PLUTONIUM_238_HEAT_SOURCE.asStack()), Component.translatable("esoterra_core.jei.info.rtg"));
 		registration.addItemStackInfo(List.of(ModPileUses.POLONIUM_HEATER.asStack()),
 			Component.translatable("esoterra_core.jei.info.polonium_heater"));
+		// the accelerator (0.134.0): how a cyclotron runs and what an Atom Trap is, which no recipe shows
+		registration.addItemStackInfo(List.of(ModAccelerator.CYCLOTRON_ITEM.asStack(),
+			ModAccelerator.SUPERCONDUCTING_CYCLOTRON_ITEM.asStack(), ModAccelerator.RF_RESONATOR.asStack(),
+			ModAccelerator.ION_SOURCE.asStack(), ModAccelerator.DEE_CHAMBER.asStack(),
+			ModAccelerator.TARGET_CHAMBER.asStack(), ModAccelerator.COPPER_MAGNET_COIL.asStack(),
+			ModAccelerator.SUPERCONDUCTING_MAGNET_COIL.asStack()),
+			Component.translatable("esoterra_core.jei.info.cyclotron"));
+		List<ItemStack> traps = new ArrayList<>(List.of(ModAccelerator.ATOM_TRAP.asStack()));
+		ModAccelerator.TRAPS.values().forEach(trap -> traps.add(trap.asStack()));
+		registration.addItemStackInfo(traps, Component.translatable("esoterra_core.jei.info.atom_trap"));
 		// multiblocks built a block at a time (0.63.0), of ordinary blocks (0.70.0): what each is built from
 		for (Blueprint blueprint : ModAssembly.blueprints())
 			registration.addItemStackInfo(List.of(blueprint.icon()),
@@ -331,6 +344,11 @@ public class RemixJeiPlugin implements IModPlugin {
 		registration.addRecipeCatalyst(new ItemStack(ModOldMetals.CUPEL.get()), CupellationCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModRefinery.THERMITE_CRUCIBLE.get()), ThermiteCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModPile.FUEL_CHANNEL.get()), IrradiatingCategory.TYPE);
+		// the cyclotron (0.134.0), either kind, and the target chamber where its beam does its work
+		registration.addRecipeCatalyst(ModAccelerator.CYCLOTRON_ITEM.asStack(), AcceleratingCategory.TYPE);
+		registration.addRecipeCatalyst(ModAccelerator.SUPERCONDUCTING_CYCLOTRON_ITEM.asStack(),
+			AcceleratingCategory.TYPE);
+		registration.addRecipeCatalyst(ModAccelerator.TARGET_CHAMBER.asStack(), AcceleratingCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModPlatinum.PALLADIUM_MEMBRANE.get()),
 			PalladiumMembraneCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModHardMetals.SINTERING_CLAMP.get()), SinteringCategory.TYPE);

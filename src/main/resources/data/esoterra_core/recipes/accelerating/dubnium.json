@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:accelerating",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:elements/nitrogen"
+    },
+    {
+      "item": "esoterra_core:californium_target_wheel"
+    },
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:dubnium_atom_trap"
+    }
+  ],
+  "beam": "nitrogen",
+  "minutes": 10,
+  "superconducting": false
+}

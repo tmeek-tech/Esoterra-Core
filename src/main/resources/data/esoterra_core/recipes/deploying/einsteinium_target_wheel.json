@@ -1,0 +1,16 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "esoterra_core:target_wheel"
+    },
+    {
+      "item": "esoterra_core:einsteinium_film"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:einsteinium_target_wheel"
+    }
+  ]
+}

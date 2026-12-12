@@ -879,7 +879,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 396 quests in 21 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 430 quests in 22 chapters, each about one thing (the Hearth, Steel,
 Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
@@ -899,11 +899,30 @@ quartz, clay, calcite, dripstone and bone meal. Polymers show their repeat unit,
 A resource pack can change them or add more under `assets/<namespace>/formulas`.
 
 **Every element.** Holding any pure form of an element (anything in its tag `esoterra_core:elements/<name>`) earns its
-hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. 98 elements can be
-reached so far; the rest are faint squares. Gases are held as glass ampoules a Pressurizer seals round a millibucket of
+hidden advancement, and the quest book's last chapter, the Periodic Table, ticks its square off. All 118 can be
+reached, the last twenty only an atom at a time from a cyclotron. Holding every one earns **Every Element**, the book's
+last quest, and the credits roll. Gases are held as glass ampoules a Pressurizer seals round a millibucket of
 hydrogen, helium-3, nitrogen, oxygen, neon, chlorine, argon, krypton or xenon, and fluorine, which would eat the glass,
 in a nickel cylinder. Rubidium and caesium, which catch fire in air, are sealed in glass ampoules too, 10 mB of the
 molten metal in each.
+
+**The accelerator.** Astatine, francium and mendelevium to oganesson are made in a **Cyclotron**, a magnet five blocks
+square and three high: 39 blocks of Create's industrial iron, sixteen magnet coils, and in its middle layer a Dee
+Chamber with a Target Chamber in front, an Ion Source behind and an RF Resonator on one side, forming when its last
+block goes in and turning back into its blocks when one is broken. The resonator's two terminals take Power Grid wire:
+2 kW for a light beam (helium to oxygen) and 6 kW for a heavy one (calcium to zinc), and copper coils 6 kW more, drawn
+as a power supply draws it, up to 50 A. Copper coils bend only light beams; **superconducting coils** of
+niobium-titanium wire bend any, but only cold, in liquid helium (squeezed and let through the Expansion Valve chilled
+by liquid hydrogen): the cryostat boils a millibucket every five seconds and gives the helium back to be pumped away.
+The ion source burns any pure form of the beam's element, a nugget's worth or a millibucket of gas making two minutes
+of beam. The target is a titanium **Target Wheel** coated on a Deployer with gold, lead, bismuth or one of the pile's
+actinides, worn bare in about six hours of beam. Beam and target add up (helium's 2 protons and bismuth's 83 make
+astatine's 85), an atom every one to sixty minutes of beam as the real odds were long, coming steadily as the goggles
+show, each caught in an empty **Atom Trap** and pushed out of the port in front of the target chamber into a chest,
+funnel or belt. While the beam runs the target chamber gives off a strong radiation. An Atom Trap is a sealed glass cell
+between two samarium-cobalt discs, with gold-plated ring electrodes round it and an etched die under it; it stands or
+hangs like a lantern, a filled one glowing faintly with its atom tracing loops in its element's colour, in the hand
+too, and broken it drops as it was.
 
 **Bohr models.** An element on its own (a metal's ingots, nuggets, sheets, wires, blocks and melt, diamond, silicon,
 sulfur, red phosphorus, molten sodium, and gases such as hydrogen, oxygen and argon) draws its Bohr model in the same

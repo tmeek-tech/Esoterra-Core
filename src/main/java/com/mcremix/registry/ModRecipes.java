@@ -219,6 +219,18 @@ public class ModRecipes {
 	public static final IRecipeTypeInfo IRRADIATING = new TypeInfo("irradiating", IRRADIATING_TYPE,
 		IRRADIATING_SERIALIZER);
 
+	/**
+	 * What a cyclotron's beam makes of a target (0.134.0, the element goal's last stage): a beam element fired at a
+	 * target wheel's element fuses into one atom of the element their numbers add up to, after so long a run of beam.
+	 */
+	public static final RegistryObject<RecipeType<com.mcremix.accelerator.AcceleratingRecipe>> ACCELERATING_TYPE =
+		TYPES.register("accelerating", () -> RecipeType.simple(McRemix.asResource("accelerating")));
+	public static final RegistryObject<ProcessingRecipeSerializer<com.mcremix.accelerator.AcceleratingRecipe>>
+		ACCELERATING_SERIALIZER = SERIALIZERS.register("accelerating",
+			() -> new ProcessingRecipeSerializer<>(com.mcremix.accelerator.AcceleratingRecipe::new));
+	public static final IRecipeTypeInfo ACCELERATING = new TypeInfo("accelerating", ACCELERATING_TYPE,
+		ACCELERATING_SERIALIZER);
+
 	/** How Create's processing recipes find their type and serializer. */
 	private record TypeInfo(String name, Supplier<? extends RecipeType<?>> type,
 		Supplier<? extends RecipeSerializer<?>> serializer) implements IRecipeTypeInfo {

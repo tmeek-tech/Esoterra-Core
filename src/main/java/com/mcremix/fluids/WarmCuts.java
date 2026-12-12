@@ -47,6 +47,7 @@ public final class WarmCuts {
 		squeezed(Chemical.COMPRESSED_NITROGEN, Chemical.HOT_COMPRESSED_NITROGEN);
 		squeezed(Chemical.COMPRESSED_OXYGEN, Chemical.HOT_COMPRESSED_OXYGEN);
 		squeezed(Chemical.COMPRESSED_HYDROGEN, Chemical.HOT_COMPRESSED_HYDROGEN);
+		squeezed(Chemical.COMPRESSED_HELIUM, Chemical.HOT_COMPRESSED_HELIUM);
 		// roasting cinnabar's mercury vapour (0.121.0), which water cools back into mercury, as a retort's condenser
 		// does; a column never draws it, so it has no warm form, only the plain one it cools into
 		PLAIN.put(Chemical.MERCURY_VAPOUR, Chemical.MERCURY);

@@ -1,0 +1,16 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:niobium_button"
+    },
+    {
+      "tag": "forge:ingots/titanium"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:niobium_titanium_billet"
+    }
+  ]
+}

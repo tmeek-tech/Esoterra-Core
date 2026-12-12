@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "item": "esoterra_core:samarium_cobalt_field_magnet"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:samarium_cobalt_disc",
+      "count": 8
+    }
+  ]
+}

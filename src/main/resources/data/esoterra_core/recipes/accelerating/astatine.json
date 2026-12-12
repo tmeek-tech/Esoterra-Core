@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:accelerating",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:elements/helium"
+    },
+    {
+      "item": "esoterra_core:bismuth_target_wheel"
+    },
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:astatine_atom_trap"
+    }
+  ],
+  "beam": "helium",
+  "minutes": 1,
+  "superconducting": false
+}

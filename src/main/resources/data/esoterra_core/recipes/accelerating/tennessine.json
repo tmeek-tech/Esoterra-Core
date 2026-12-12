@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:accelerating",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:elements/calcium"
+    },
+    {
+      "item": "esoterra_core:berkelium_target_wheel"
+    },
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:tennessine_atom_trap"
+    }
+  ],
+  "beam": "calcium",
+  "minutes": 34,
+  "superconducting": true
+}

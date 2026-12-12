@@ -1,0 +1,37 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:niobium_titanium_wire"
+    },
+    {
+      "item": "esoterra_core:niobium_titanium_wire"
+    },
+    {
+      "item": "esoterra_core:niobium_titanium_wire"
+    },
+    {
+      "item": "esoterra_core:niobium_titanium_wire"
+    },
+    {
+      "tag": "forge:plates/steel"
+    },
+    {
+      "tag": "forge:plates/steel"
+    },
+    {
+      "tag": "forge:plates/aluminium"
+    },
+    {
+      "tag": "forge:plates/aluminium"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:superconducting_magnet_coil"
+    }
+  ],
+  "min_speed": 256,
+  "heat": "hot",
+  "processingTime": 100
+}

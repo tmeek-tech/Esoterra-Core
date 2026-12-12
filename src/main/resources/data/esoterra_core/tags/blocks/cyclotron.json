@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:cyclotron",
+    "esoterra_core:cyclotron_part"
+  ]
+}

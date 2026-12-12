@@ -61,11 +61,13 @@ import com.mcremix.registry.ModPegmatites;
 import com.mcremix.registry.ModRareEarthUses;
 import com.mcremix.registry.ModPile;
 import com.mcremix.registry.ModPileUses;
+import com.mcremix.registry.ModAccelerator;
 import com.mcremix.registry.ModUranium;
 import com.mcremix.registry.ModRareEarths;
 import com.mcremix.hardmetals.ElementHeaterBlock;
 import com.mcremix.registry.ModCar;
 import com.mcremix.car.CarNetwork;
+import com.mcremix.element.FinaleNetwork;
 import com.mcremix.fluids.TintNetwork;
 import com.mcremix.radiation.RadiationNetwork;
 import com.mcremix.rocket.RocketSectionBlock;
@@ -137,6 +139,7 @@ public class McRemix {
 		ModUranium.register(modBus);
 		ModPile.register();
 		ModPileUses.register();
+		ModAccelerator.register();
 		BronzeTools.register();
 		ModMoon.register(modBus);
 		ModRocket.register(modBus);
@@ -147,6 +150,7 @@ public class McRemix {
 		CarNetwork.register();
 		TintNetwork.register();
 		RadiationNetwork.register();
+		FinaleNetwork.register();
 		ColourBlocks.register();
 		ModWoodBlocks.register();
 		ModBlockEntities.register();
@@ -164,6 +168,7 @@ public class McRemix {
 			CrystalPullerHeadBlock.registerMovementChecks();
 			RocketSectionBlock.registerMovementChecks();
 			ArcFurnacePartBlock.registerMovementChecks();
+			com.mcremix.accelerator.CyclotronPartBlock.registerMovementChecks();
 			BlastFurnaceSectionBlock.registerMovementChecks();
 			HotBlastStoveBlock.registerMovementChecks();
 			BeehiveOvenBlock.registerMovementChecks();

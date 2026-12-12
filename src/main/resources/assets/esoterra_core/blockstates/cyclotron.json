@@ -1,0 +1,82 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "superconducting": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cyclotron/part_35"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "superconducting": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cyclotron/part_35_superconducting"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "superconducting": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cyclotron/part_35",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "superconducting": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cyclotron/part_35_superconducting",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "superconducting": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cyclotron/part_35",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "superconducting": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cyclotron/part_35_superconducting",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "superconducting": "false"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cyclotron/part_35",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "superconducting": "true"
+      },
+      "apply": {
+        "model": "esoterra_core:block/cyclotron/part_35_superconducting",
+        "y": 270
+      }
+    }
+  ]
+}

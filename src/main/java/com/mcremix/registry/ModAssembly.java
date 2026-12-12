@@ -5,6 +5,7 @@ import static com.mcremix.McRemix.REGISTRATE;
 import java.util.List;
 import java.util.function.Supplier;
 
+import com.mcremix.accelerator.CyclotronLayout;
 import com.mcremix.arcfurnace.ArcFurnaceLayout;
 import com.mcremix.assembly.Blueprint;
 import com.mcremix.assembly.BlueprintIcon;
@@ -38,7 +39,7 @@ public final class ModAssembly {
 				BlastFurnaceSection.blueprint(BlastFurnaceSection.Kind.BOSH),
 				BlastFurnaceSection.blueprint(BlastFurnaceSection.Kind.STACK),
 				BlastFurnaceSection.blueprint(BlastFurnaceSection.Kind.TOP), HotBlastStove.BLUEPRINT,
-				RocketSection.PAD, BeehiveOven.BLUEPRINT);
+				RocketSection.PAD, BeehiveOven.BLUEPRINT, CyclotronLayout.COPPER, CyclotronLayout.SUPERCONDUCTING);
 		return blueprints;
 	}
 

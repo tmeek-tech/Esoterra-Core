@@ -11,389 +11,8 @@
 		}
 	}
 	id: "79B8545F6888D8C5"
-	images: [
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Astatine"
-				"§785 · Halogen"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/astatine.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 17.28d
-			y: 5.4d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Francium"
-				"§787 · Alkali metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/francium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 0.0d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Mendelevium"
-				"§7101 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/mendelevium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 15.12d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Nobelium"
-				"§7102 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/nobelium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 16.2d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Lawrencium"
-				"§7103 · Actinide"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/lawrencium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 17.28d
-			y: 9.18d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Rutherfordium"
-				"§7104 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/rutherfordium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 3.24d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Dubnium"
-				"§7105 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/dubnium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 4.32d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Seaborgium"
-				"§7106 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/seaborgium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 5.4d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Bohrium"
-				"§7107 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/bohrium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 6.48d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Hassium"
-				"§7108 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/hassium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 7.56d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Meitnerium"
-				"§7109 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/meitnerium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 8.64d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Darmstadtium"
-				"§7110 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/darmstadtium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 9.72d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Roentgenium"
-				"§7111 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/roentgenium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 10.8d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Copernicium"
-				"§7112 · Transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/copernicium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 11.88d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Nihonium"
-				"§7113 · Post-transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/nihonium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 12.96d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Flerovium"
-				"§7114 · Post-transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/flerovium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 14.04d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Moscovium"
-				"§7115 · Post-transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/moscovium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 15.12d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Livermorium"
-				"§7116 · Post-transition metal"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/livermorium.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 16.2d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Tennessine"
-				"§7117 · Halogen"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/tennessine.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 17.28d
-			y: 6.48d
-		}
-		{
-			alpha: 70
-			click: "#4EC7D1BB5EE07E70"
-			color: 16777215
-			corner: false
-			dev: false
-			height: 1.0d
-			hover: [
-				"Oganesson"
-				"§7118 · Noble gas"
-				"§8Out of reach, for now"
-			]
-			image: "esoterra_core:textures/gui/periodic_table/oganesson.png"
-			order: 0
-			rotation: 0.0d
-			width: 1.0d
-			x: 18.36d
-			y: 6.48d
-		}
-	]
-	order_index: 20
+	images: [ ]
+	order_index: 21
 	quest_links: [ ]
 	quests: [
 		{
@@ -402,8 +21,6 @@
 				"Everything in this book is on the way to one goal: every element on the periodic table. Hold any pure form of one, an ingot, a crystal, a bucket of its melt, a flask of it, and its square ticks itself off. Compounds don't count: salt isn't sodium."
 				""
 				"Gases slip through your fingers, so seal them. A Pressurizer turned to seal, over &6Hot&r heat, draws a glass bottle shut round a millibucket of any gas piped into its vessel: an ampoule to keep."
-				""
-				"Faint squares are elements nothing here reaches yet."
 				""
 				"&7An element's tooltip draws its atom.&r"
 			]
@@ -427,7 +44,46 @@
 				}
 			]
 			title: "The Periodic Table"
-			x: 7.02d
+			x: 5.4d
+			y: 1.08d
+		}
+		{
+			dependencies: [
+				"4EC7D1BB5EE07E70"
+			]
+			description: [
+				"Hydrogen to oganesson, every square on the table ticked. When the last one ticks, the credits roll."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/every.png"
+				}
+			}
+			id: "2088082EFC6C9BB2"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "All 118"
+			tasks: [
+				{
+					advancement: "esoterra_core:every_element"
+					criterion: ""
+					icon: {
+						Count: 1b
+						id: "ftbquests:custom_icon"
+						tag: {
+							Icon: "esoterra_core:textures/gui/periodic_table/every.png"
+						}
+					}
+					id: "79214A736701547B"
+					title: "Hold every element"
+					type: "advancement"
+				}
+			]
+			title: "Every Element"
+			x: 8.64d
 			y: 1.08d
 		}
 		{
@@ -3121,6 +2777,38 @@
 		{
 			dependencies: [ ]
 			description: [
+				"Helium on bismuth, in a cyclotron. The rarest element found in nature, it's named from the Greek for unstable."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/astatine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2C4ED7F7EAEEB5C7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "85 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/astatine"
+					criterion: ""
+					icon: "esoterra_core:astatine_atom_trap"
+					id: "531AF57FE5268025"
+					title: "Hold any pure astatine"
+					type: "advancement"
+				}
+			]
+			title: "Astatine"
+			x: 17.28d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
 				"Liquid nitrogen freezes it out of the air over radium in water. It seeps out of uranium-bearing rock into cellars and caves, and after smoking it's the commonest cause of lung cancer."
 			]
 			icon: {
@@ -3149,6 +2837,38 @@
 			title: "Radon"
 			x: 18.36d
 			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Oxygen on gold. Named for France, it was the last element found in nature, in 1939, and the most of it anyone has gathered, a quarter of a million atoms glowing in a trap of light, was made this very way."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/francium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "15FF766E5999FDA9"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "87 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/francium"
+					criterion: ""
+					icon: "esoterra_core:francium_atom_trap"
+					id: "4FCF1D6F7B5F6233"
+					title: "Hold any pure francium"
+					type: "advancement"
+				}
+			]
+			title: "Francium"
+			x: 0.0d
+			y: 6.48d
 		}
 		{
 			dependencies: [ ]
@@ -3565,6 +3285,582 @@
 			title: "Fermium"
 			x: 14.04d
 			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Helium on einsteinium. Named for Mendeleev, who drew up the periodic table, it was the first element made one atom at a time: seventeen of them, in 1955."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/mendelevium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2AC2B10DDD26596B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "101 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/mendelevium"
+					criterion: ""
+					icon: "esoterra_core:mendelevium_atom_trap"
+					id: "2FC96ED2FA898418"
+					title: "Hold any pure mendelevium"
+					type: "advancement"
+				}
+			]
+			title: "Mendelevium"
+			x: 15.12d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Carbon on curium. Named for Alfred Nobel, of the prizes."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/nobelium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3A50CCF9CDC5A52E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "102 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/nobelium"
+					criterion: ""
+					icon: "esoterra_core:nobelium_atom_trap"
+					id: "350E4AEF265DB73E"
+					title: "Hold any pure nobelium"
+					type: "advancement"
+				}
+			]
+			title: "Nobelium"
+			x: 16.2d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Boron on californium. Named for Ernest Lawrence, who invented the cyclotron."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/lawrencium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "62D344EEE92D3CC7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "103 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/lawrencium"
+					criterion: ""
+					icon: "esoterra_core:lawrencium_atom_trap"
+					id: "730660E4B6600DB6"
+					title: "Hold any pure lawrencium"
+					type: "advancement"
+				}
+			]
+			title: "Lawrencium"
+			x: 17.28d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Carbon on californium. Named for Ernest Rutherford, who found that every atom has a nucleus."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/rutherfordium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2802B5D5F9FDD8FB"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "104 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/rutherfordium"
+					criterion: ""
+					icon: "esoterra_core:rutherfordium_atom_trap"
+					id: "367CA92B3A77AA7A"
+					title: "Hold any pure rutherfordium"
+					type: "advancement"
+				}
+			]
+			title: "Rutherfordium"
+			x: 3.24d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Nitrogen on californium. Named for Dubna, the Russian town whose lab went on to make the table's last five."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/dubnium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4F96C57B391EDCED"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "105 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/dubnium"
+					criterion: ""
+					icon: "esoterra_core:dubnium_atom_trap"
+					id: "7DE9D6CC80455BEE"
+					title: "Hold any pure dubnium"
+					type: "advancement"
+				}
+			]
+			title: "Dubnium"
+			x: 4.32d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Oxygen on californium. Named for Glenn Seaborg, who had a hand in ten elements, while he was still alive to hear it."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/seaborgium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "24CB326896507042"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "106 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/seaborgium"
+					criterion: ""
+					icon: "esoterra_core:seaborgium_atom_trap"
+					id: "44ABC4D55F4AA558"
+					title: "Hold any pure seaborgium"
+					type: "advancement"
+				}
+			]
+			title: "Seaborgium"
+			x: 5.4d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Chromium on bismuth. Named for Niels Bohr, whose model of the atom every element's tooltip draws."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/bohrium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "03F4C4DA058B2419"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "107 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/bohrium"
+					criterion: ""
+					icon: "esoterra_core:bohrium_atom_trap"
+					id: "66548060660EA655"
+					title: "Hold any pure bohrium"
+					type: "advancement"
+				}
+			]
+			title: "Bohrium"
+			x: 6.48d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Iron on lead. Named for Hesse, the German state where it was first made, in 1984."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/hassium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4C270E38B3B3A3FD"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "108 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/hassium"
+					criterion: ""
+					icon: "esoterra_core:hassium_atom_trap"
+					id: "0C7977201C0E7848"
+					title: "Hold any pure hassium"
+					type: "advancement"
+				}
+			]
+			title: "Hassium"
+			x: 7.56d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Iron on bismuth. Named for Lise Meitner, who first worked out that a uranium atom can split in two, the thing a pile runs on."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/meitnerium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "59A7EF2021EEDD21"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "109 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/meitnerium"
+					criterion: ""
+					icon: "esoterra_core:meitnerium_atom_trap"
+					id: "0AAD251F4039C0A6"
+					title: "Hold any pure meitnerium"
+					type: "advancement"
+				}
+			]
+			title: "Meitnerium"
+			x: 8.64d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Nickel on lead. Named for Darmstadt, the German city whose lab made six of the elements in this row."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/darmstadtium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "60D6BB9037A4616B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "110 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/darmstadtium"
+					criterion: ""
+					icon: "esoterra_core:darmstadtium_atom_trap"
+					id: "4C2526D83CCB1F12"
+					title: "Hold any pure darmstadtium"
+					type: "advancement"
+				}
+			]
+			title: "Darmstadtium"
+			x: 9.72d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Nickel on bismuth. Named for Wilhelm Röntgen, who found X-rays."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/roentgenium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3EF8E8DFE56345BC"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "111 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/roentgenium"
+					criterion: ""
+					icon: "esoterra_core:roentgenium_atom_trap"
+					id: "46D8885E0B51B1D7"
+					title: "Hold any pure roentgenium"
+					type: "advancement"
+				}
+			]
+			title: "Roentgenium"
+			x: 10.8d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Zinc on lead. Named for Copernicus, who set the planets circling the Sun, as electrons circle a nucleus."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/copernicium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "5605F81B6FED3DE6"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "112 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/copernicium"
+					criterion: ""
+					icon: "esoterra_core:copernicium_atom_trap"
+					id: "53D32AE9505DA13E"
+					title: "Hold any pure copernicium"
+					type: "advancement"
+				}
+			]
+			title: "Copernicium"
+			x: 11.88d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Zinc on bismuth, the slowest pair. A lab in Japan ran it for 553 days of beam over nine years and caught three atoms, and Nihon is Japanese for Japan."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/nihonium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "5EEBD4FDD91F4DE7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "113 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/nihonium"
+					criterion: ""
+					icon: "esoterra_core:nihonium_atom_trap"
+					id: "3454B6F0E6F48FAE"
+					title: "Hold any pure nihonium"
+					type: "advancement"
+				}
+			]
+			title: "Nihonium"
+			x: 12.96d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Calcium on plutonium. Named for Georgy Flerov, who founded the Dubna lab that made it."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/flerovium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7D996601DFC4EB92"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "114 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/flerovium"
+					criterion: ""
+					icon: "esoterra_core:flerovium_atom_trap"
+					id: "0DEFFA231D5E704B"
+					title: "Hold any pure flerovium"
+					type: "advancement"
+				}
+			]
+			title: "Flerovium"
+			x: 14.04d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Calcium on americium. Named for the Moscow region, where Dubna is."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/moscovium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1B41138B5643059E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "115 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/moscovium"
+					criterion: ""
+					icon: "esoterra_core:moscovium_atom_trap"
+					id: "25A2A6BA3FBDD416"
+					title: "Hold any pure moscovium"
+					type: "advancement"
+				}
+			]
+			title: "Moscovium"
+			x: 15.12d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Calcium on curium. Named for Livermore, the American lab that hunted the last five with Dubna's."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/livermorium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1F93D691169C73AD"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "116 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/livermorium"
+					criterion: ""
+					icon: "esoterra_core:livermorium_atom_trap"
+					id: "77E59E7743D5CB25"
+					title: "Hold any pure livermorium"
+					type: "advancement"
+				}
+			]
+			title: "Livermorium"
+			x: 16.2d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Calcium on berkelium. A reactor in Tennessee ran 250 days for the first target's 22 milligrams of berkelium, flown to Russia before it could decay, and five months of beam on it caught six atoms."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/tennessine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "5D25CD5E5A8A926D"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "117 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/tennessine"
+					criterion: ""
+					icon: "esoterra_core:tennessine_atom_trap"
+					id: "6C0EEDAA0EF9C1DE"
+					title: "Hold any pure tennessine"
+					type: "advancement"
+				}
+			]
+			title: "Tennessine"
+			x: 17.28d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Calcium on californium, the table's last square. Named for Yuri Oganessian, who led the hunt for the last five, while he was alive to hear it, and only a handful of its atoms have ever been made."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/oganesson.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "10050C771363C547"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "118 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/oganesson"
+					criterion: ""
+					icon: "esoterra_core:oganesson_atom_trap"
+					id: "065BAAF7CD90AF9A"
+					title: "Hold any pure oganesson"
+					type: "advancement"
+				}
+			]
+			title: "Oganesson"
+			x: 18.36d
+			y: 6.48d
 		}
 	]
 	subtitle: [

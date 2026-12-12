@@ -1932,7 +1932,97 @@ c.q('rtg', 7, 3.5, 'Nuclear Battery', 'Power with no fuel', [
 ], [item('esoterra_core:radioisotope_generator')],
 	deps=['heat_source', 'couples', 'aluminium:aluminium', 'steel:steel'], **MILESTONE)
 
-# ---------------------------------------------------------------- 18. Titanium
+# ---------------------------------------------------------------- 18. The Accelerator
+# (0.134.0) the element goal's last stage (gen_accelerator; card 142's pick, a chapter of its own after The Pile): along
+# the top, the copper cyclotron from its coils and machines, with the wheels and the trap over it meeting at the first
+# atom and the light beams after it; along the bottom, niobium-titanium and liquid helium to the superconducting
+# cyclotron and its heavy beams
+c = Chapter('accelerator', 'The Accelerator', 'One atom at a time', 'esoterra_core:cyclotron')
+c.q('copper_coil', 0, -1, 'Magnet Coils', 'Copper round iron', [
+	"Copper wire wound round iron plates on the Coil Winder makes a magnet coil. Sixteen of them, eight round each of "
+	"a cyclotron's poles, bend its beam into a circle.",
+], [item('esoterra_core:copper_magnet_coil')], deps=['electricity:coils'])
+c.q('parts', 0, 0, 'The Machines', 'A kick every lap', [
+	"Inside the Dee Chamber, sealed under vacuum when it's made, two hollow electrodes shaped like a D sit back to "
+	"back. The RF Resonator flips the voltage between them millions of times a second, and the beam gets a kick each "
+	"time it crosses the gap. The Ion Source makes the beam, and the Target Chamber holds what it hits.",
+	"A faster beam swings wider, so every lap takes just as long and one steady rhythm keeps up with it. That was the "
+	"whole trick of the first cyclotron, in 1931, and it was 11 cm across.",
+], [item('esoterra_core:rf_resonator'), item('esoterra_core:ion_source'), item('esoterra_core:dee_chamber'),
+	item('esoterra_core:target_chamber')],
+	deps=['electricity:vacuum', 'electricity:coils', 'hard_metals:tungsten_heater', 'titanium:titanium',
+		'steel:steel'])
+c.q('cyclotron', 1, -0.5, 'The Cyclotron', 'Round and round', [
+	"A cyclotron is a magnet five blocks square and three high, with its four machines in the middle layer, and it "
+	"forms as the last block goes in. Copper coils draw 6 kW on top of the resonator's 2, so give it a strong supply.",
+	"@Ponder: the Cyclotron.",
+], [look_tag('#esoterra_core:cyclotron', 'Build a cyclotron', 'esoterra_core:cyclotron')],
+	deps=['copper_coil', 'parts', 'electricity:generator'], **MILESTONE)
+c.q('wheels', 1, -2, 'Target Wheels', 'Spun so it lasts', [
+	"A Deployer coats a titanium wheel with the target: an ingot of bismuth, lead or gold, a button from the pile, or "
+	"einsteinium's film. Real targets are laid just as thin on titanium foil and spun, so the beam never sits on one "
+	"spot long enough to burn through.",
+], [item('esoterra_core:bismuth_target_wheel')], deps=['titanium:titanium', 'hearth:bismuth'])
+c.q('trap', 2, -2, 'The Atom Trap', 'Room for one', [
+	"Gold-plated rings, two discs sawn from a samarium-cobalt magnet and an etched die, sealed in a glass bottle under "
+	"vacuum, make a trap whose fields hold a single atom. A cyclotron fills the empty ones put into it.",
+	"Atoms of nobelium straight out of an accelerator have been caught in traps like this one at a time, and weighed "
+	"there, since 2010.",
+	"@Ponder: the Atom Trap.",
+], [item('esoterra_core:atom_trap')], deps=['rare_earths:hot_magnets', 'electricity:dies', 'electricity:vacuum'])
+c.q('astatine', 2, -0.5, 'One Atom', 'Helium on bismuth', [
+	"Feed the cyclotron helium and give it a bismuth wheel and an empty trap. Helium's 2 protons and bismuth's 83 make "
+	"85, astatine, about one atom a minute, and every pair works the same way: beam plus target.",
+	"The rarest element found in nature was first made just like this, in 1940, by a cyclotron at Berkeley.",
+], [item('esoterra_core:astatine_atom_trap')], deps=['cyclotron', 'wheels', 'trap', 'radioactivity:leaching'])
+c.q('light', 3, -0.5, 'Light Beams', 'Helium to oxygen', [
+	"The same cyclotron makes seven more: francium from oxygen on gold, and the six elements past fermium from helium, "
+	"boron, carbon, nitrogen and oxygen on the pile's targets. The heavier the atom, the longer it takes, from two "
+	"minutes to a quarter of an hour.",
+], [item('esoterra_core:%s_atom_trap' % e) for e in ('francium', 'mendelevium', 'nobelium', 'lawrencium',
+	'rutherfordium', 'dubnium', 'seaborgium')],
+	deps=['astatine', 'liquid_air:oxygen', 'liquid_air:nitrogen', 'electrolysis:boron', 'pile:es_fm', 'pile:am_cm',
+		'pile:bk_cf'])
+c.q('nbti', 0, 1, 'Niobium-Titanium', 'Wire with no resistance', [
+	"A niobium button pressed onto a titanium ingot and melted into one in the Arc Furnace is niobium-titanium, and "
+	"the Coil Winder draws it into wire inside copper. Below about -264 °C it carries current with no resistance at "
+	"all, so a magnet wound of it, like those in most MRI scanners, takes no power to run as long as it's kept that "
+	"cold.",
+], [item('esoterra_core:niobium_titanium_wire')],
+	deps=['rare_earths:niobium_tantalum', 'titanium:titanium', 'titanium:arc', 'electricity:coils'])
+c.q('sc_coil', 1, 1, 'Superconducting Coils', 'Wire in a cryostat', [
+	"Niobium-titanium wire sealed under vacuum in a cryostat of steel and aluminium is a superconducting coil. It bends "
+	"beams too stiff for copper, calcium's to zinc's, and draws no power at all while liquid helium keeps it cold.",
+], [item('esoterra_core:superconducting_magnet_coil')],
+	deps=['nbti', 'electricity:vacuum', 'steel:steel', 'aluminium:aluminium'])
+c.q('liquid_helium', 1, 2, 'Liquid Helium', 'The coldest liquid', [
+	"Helium liquefies in the Expansion Valve as hydrogen does, but only with liquid hydrogen piped in to chill it "
+	"first: above about -233 °C, letting helium expand warms it. It boils at -269 °C.",
+	"It was first liquefied in 1908, in Leiden, and three years later the same lab found mercury cooled in it "
+	"carrying current with no resistance at all.",
+], [item('esoterra_core:liquid_helium_bucket')],
+	deps=['radioactivity:leaching', 'moon:hydrogen', 'liquid_air:valve', 'steel_furnace:pressurizer'])
+c.q('sc_cyclotron', 2, 1, 'Superconducting Cyclotron', 'Stiff beams bent', [
+	"Built with superconducting coils, a cyclotron bends beams of calcium, chromium, iron, nickel and zinc, and its "
+	"coils draw nothing. Pipe liquid helium in to keep them cold: it boils away slowly, and the helium it gives off "
+	"comes back out to be liquefied again.",
+	"@Goggles on a cyclotron show its helium.",
+], [look('esoterra_core:cyclotron_part[superconducting=true]', 'Build a superconducting cyclotron',
+	'esoterra_core:superconducting_cyclotron')], deps=['cyclotron', 'sc_coil', 'liquid_helium'], **MILESTONE)
+c.q('heavy', 3, 1, 'Lead and Bismuth', 'Just hard enough', [
+	"Chromium, iron, nickel and zinc fired at lead and bismuth just hard enough to fuse make the seven elements from "
+	"bohrium to nihonium, each new atom cool enough to hold together. The slowest, nihonium, takes an hour.",
+], [item('esoterra_core:%s_atom_trap' % e) for e in ('bohrium', 'hassium', 'meitnerium', 'darmstadtium',
+	'roentgenium', 'copernicium', 'nihonium')],
+	deps=['sc_cyclotron', 'hard_metals:chromium', 'hard_metals:nickel', 'hearth:tin_lead', 'hearth:bismuth'])
+c.q('calcium', 3, 2, 'Calcium on the Pile\'s Metals', 'The end of the row', [
+	"Calcium fired at plutonium, americium, curium, berkelium and californium makes the last five, flerovium to "
+	"oganesson, which ends the table's seventh row.",
+], [item('esoterra_core:%s_atom_trap' % e) for e in ('flerovium', 'moscovium', 'livermorium', 'tennessine',
+	'oganesson')],
+	deps=['sc_cyclotron', 'electrolysis:calcium', 'pile:np_pu', 'pile:am_cm', 'pile:bk_cf'])
+
+# ---------------------------------------------------------------- 19. Titanium
 # salt and sodium went to Electrolysis and silicon to Electricity in 0.98.0
 c = Chapter('titanium', 'Titanium', 'The top tier, if you can keep it cool', 'esoterra_core:titanium_ingot')
 c.q('black_sand', 0, 0, 'Black Sand', 'Crushed ilmenite', [
@@ -1983,7 +2073,7 @@ c.q('ti_pressurizer', 5, 1, 'The Titanium Pressurizer', 'Four times the pace', [
 	"any titanium machine, though, so past about 128 RPM it wants a water cooler.",
 ], [item('esoterra_core:titanium_pressurizer')], deps=['ti_parts'], optional=True)
 
-# ---------------------------------------------------------------- 19. The Moon
+# ---------------------------------------------------------------- 20. The Moon
 c = Chapter('moon', 'The Moon', 'Up, across and down again', 'esoterra_core:rocket_nose')
 c.q('lox', 0, 0, 'Liquid Oxygen', 'Most of a rocket', [
 	"The liquefier takes the air column's oxygen as it takes air: squeezed, chilled and let through the Expansion "
@@ -2070,7 +2160,7 @@ c.q('fusion', 4, -0.5, 'Fusion Heater', 'Moon dust, burning', [
 	"@Ponder: the Fusion Heater.",
 ], [item('esoterra_core:fusion_heater')], deps=['rock'])
 
-# ---------------------------------------------------------------- 20. Decor, Dyes and Off-Roading
+# ---------------------------------------------------------------- 21. Decor, Dyes and Off-Roading
 # Taran, 0.94.0: decor, dyes and off-roaders in one chapter. Decor along the top, the dyes (earth colours, then the
 # coal tar dyes) on the left, the off-roader on the right.
 c = Chapter('decor', 'Decor, Dyes and Off-Roading', 'Colour, decoration and a car to drive', 'esoterra_core:offroader_wheel')
@@ -2190,7 +2280,7 @@ c.q('drive', 9, 0.5, 'Off-Roader', 'Built where it stands', [
 	deps=['wheel', 'chassis', 'engine', 'body'], **MILESTONE)
 
 
-# ---------------------------------------------------------------- 21. The Periodic Table
+# ---------------------------------------------------------------- 22. The Periodic Table
 # (0.120.0, Taran, 2026-12-10: the modpack's goal is to collect every element on the periodic table) one square per
 # element, laid out as the table from tools/elements.py, with lanthanum to lutetium and actinium to lawrencium in two
 # rows under it (card 1: a quest book chapter). Holding any pure form of an element ticks its square (card 2: any pure
@@ -2198,7 +2288,8 @@ c.q('drive', 9, 0.5, 'Off-Roader', 'Built where it stands', [
 # element's own item proves the chain behind it. Each square is the element's symbol on a tile in its family's colour
 # (art_elements; the squares card's pick), and only the elements some road in the game reaches are quests (card 12:
 # only what you can get): the rest are faint tiles, pictures and not quests, until a version adds their source. The
-# space over the transition metals holds the chapter's opening quest; Every Element goes there with the last build.
+# space over the transition metals holds the chapter's opening quest and, since 0.134.0 put all 118 in reach, Every
+# Element beside it.
 import elements as E  # noqa: E402
 
 TABLE_SPACING = 1.08  # a cell, and a sliver between cells
@@ -2627,18 +2718,93 @@ ELEMENT_QUESTS = {
 		"Found beside einsteinium in the same fallout, and named for Fermi, who built the first pile. Nobody has ever "
 		"made enough of it to see.",
 	]),
+	# (0.134.0) the accelerator, the goal's last stage (gen_accelerator): each one atom, kept in an Atom Trap
+	'astatine': ('esoterra_core:astatine_atom_trap', [
+		"Helium on bismuth, in a cyclotron. The rarest element found in nature, it's named from the Greek for "
+		"unstable.",
+	]),
+	'francium': ('esoterra_core:francium_atom_trap', [
+		"Oxygen on gold. Named for France, it was the last element found in nature, in 1939, and the most of it anyone "
+		"has gathered, a quarter of a million atoms glowing in a trap of light, was made this very way.",
+	]),
+	'mendelevium': ('esoterra_core:mendelevium_atom_trap', [
+		"Helium on einsteinium. Named for Mendeleev, who drew up the periodic table, it was the first element made one "
+		"atom at a time: seventeen of them, in 1955.",
+	]),
+	'nobelium': ('esoterra_core:nobelium_atom_trap', [
+		"Carbon on curium. Named for Alfred Nobel, of the prizes.",
+	]),
+	'lawrencium': ('esoterra_core:lawrencium_atom_trap', [
+		"Boron on californium. Named for Ernest Lawrence, who invented the cyclotron.",
+	]),
+	'rutherfordium': ('esoterra_core:rutherfordium_atom_trap', [
+		"Carbon on californium. Named for Ernest Rutherford, who found that every atom has a nucleus.",
+	]),
+	'dubnium': ('esoterra_core:dubnium_atom_trap', [
+		"Nitrogen on californium. Named for Dubna, the Russian town whose lab went on to make the table's last five.",
+	]),
+	'seaborgium': ('esoterra_core:seaborgium_atom_trap', [
+		"Oxygen on californium. Named for Glenn Seaborg, who had a hand in ten elements, while he was still alive to "
+		"hear it.",
+	]),
+	'bohrium': ('esoterra_core:bohrium_atom_trap', [
+		"Chromium on bismuth. Named for Niels Bohr, whose model of the atom every element's tooltip draws.",
+	]),
+	'hassium': ('esoterra_core:hassium_atom_trap', [
+		"Iron on lead. Named for Hesse, the German state where it was first made, in 1984.",
+	]),
+	'meitnerium': ('esoterra_core:meitnerium_atom_trap', [
+		"Iron on bismuth. Named for Lise Meitner, who first worked out that a uranium atom can split in two, the thing "
+		"a pile runs on.",
+	]),
+	'darmstadtium': ('esoterra_core:darmstadtium_atom_trap', [
+		"Nickel on lead. Named for Darmstadt, the German city whose lab made six of the elements in this row.",
+	]),
+	'roentgenium': ('esoterra_core:roentgenium_atom_trap', [
+		"Nickel on bismuth. Named for Wilhelm Röntgen, who found X-rays.",
+	]),
+	'copernicium': ('esoterra_core:copernicium_atom_trap', [
+		"Zinc on lead. Named for Copernicus, who set the planets circling the Sun, as electrons circle a nucleus.",
+	]),
+	'nihonium': ('esoterra_core:nihonium_atom_trap', [
+		"Zinc on bismuth, the slowest pair. A lab in Japan ran it for 553 days of beam over nine years and caught three "
+		"atoms, and Nihon is Japanese for Japan.",
+	]),
+	'flerovium': ('esoterra_core:flerovium_atom_trap', [
+		"Calcium on plutonium. Named for Georgy Flerov, who founded the Dubna lab that made it.",
+	]),
+	'moscovium': ('esoterra_core:moscovium_atom_trap', [
+		"Calcium on americium. Named for the Moscow region, where Dubna is.",
+	]),
+	'livermorium': ('esoterra_core:livermorium_atom_trap', [
+		"Calcium on curium. Named for Livermore, the American lab that hunted the last five with Dubna's.",
+	]),
+	'tennessine': ('esoterra_core:tennessine_atom_trap', [
+		"Calcium on berkelium. A reactor in Tennessee ran 250 days for the first target's 22 milligrams of berkelium, "
+		"flown to Russia before it could decay, and five months of beam on it caught six atoms.",
+	]),
+	'oganesson': ('esoterra_core:oganesson_atom_trap', [
+		"Calcium on californium, the table's last square. Named for Yuri Oganessian, who led the hunt for the last "
+		"five, while he was alive to hear it, and only a handful of its atoms have ever been made.",
+	]),
 }
 
 c = Chapter('periodic_table', 'The Periodic Table', 'Collect every element', tile('table'), spacing=TABLE_SPACING)
-c.q('table', 6.5, 1, 'The Periodic Table', 'Collect every element', [
+c.q('table', 5, 1, 'The Periodic Table', 'Collect every element', [
 	"Everything in this book is on the way to one goal: every element on the periodic table. Hold any pure form of "
 	"one, an ingot, a crystal, a bucket of its melt, a flask of it, and its square ticks itself off. Compounds don't "
 	"count: salt isn't sodium.",
 	"Gases slip through your fingers, so seal them. A Pressurizer turned to seal, over {Hot} heat, draws a glass "
 	"bottle shut round a millibucket of any gas piped into its vessel: an ampoule to keep.",
-	"Faint squares are elements nothing here reaches yet.",
 	"@An element's tooltip draws its atom.",
 ], [check()], icon=tile('table'), **MILESTONE)
+# (0.134.0) the goal itself, in the gap beside the opening quest (card 1's answer: an Every Element quest in the gap
+# needing all 118): ticked by the advancement element.EveryElement gives once every element's own is earned, when the
+# credits roll (card 141's pick)
+c.q('every', 8, 1, 'Every Element', 'All 118', [
+	"Hydrogen to oganesson, every square on the table ticked. When the last one ticks, the credits roll.",
+], [{'type': 'advancement', 'advancement': 'esoterra_core:every_element', 'criterion': '',
+	'title': 'Hold every element', 'icon': tile('every')}], deps=['table'], icon=tile('every'), **MILESTONE)
 assert set(ELEMENT_QUESTS) == set(E.WHAT), 'every element in reach needs a square, and only those: ' + str(
 	set(ELEMENT_QUESTS) ^ set(E.WHAT))
 _families = E.families()

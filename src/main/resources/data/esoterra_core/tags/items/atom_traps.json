@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:astatine_atom_trap",
+    "esoterra_core:francium_atom_trap",
+    "esoterra_core:mendelevium_atom_trap",
+    "esoterra_core:nobelium_atom_trap",
+    "esoterra_core:lawrencium_atom_trap",
+    "esoterra_core:rutherfordium_atom_trap",
+    "esoterra_core:dubnium_atom_trap",
+    "esoterra_core:seaborgium_atom_trap",
+    "esoterra_core:bohrium_atom_trap",
+    "esoterra_core:hassium_atom_trap",
+    "esoterra_core:meitnerium_atom_trap",
+    "esoterra_core:darmstadtium_atom_trap",
+    "esoterra_core:roentgenium_atom_trap",
+    "esoterra_core:copernicium_atom_trap",
+    "esoterra_core:nihonium_atom_trap",
+    "esoterra_core:flerovium_atom_trap",
+    "esoterra_core:moscovium_atom_trap",
+    "esoterra_core:livermorium_atom_trap",
+    "esoterra_core:tennessine_atom_trap",
+    "esoterra_core:oganesson_atom_trap"
+  ]
+}

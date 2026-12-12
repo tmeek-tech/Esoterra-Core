@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:accelerating",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:elements/chromium"
+    },
+    {
+      "item": "esoterra_core:bismuth_target_wheel"
+    },
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:bohrium_atom_trap"
+    }
+  ],
+  "beam": "chromium",
+  "minutes": 16,
+  "superconducting": true
+}

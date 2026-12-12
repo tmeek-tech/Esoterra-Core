@@ -195,3 +195,39 @@ def table_icon():
 
 
 texture('gui/periodic_table/table', table_icon, colours=20, lone=1.0, wrap=False)
+
+
+GOLD = '#E8B84A'
+
+
+def every_icon():
+    """
+    Every Element's icon (0.134.0): the chapter's table in miniature, every square gone gold, each family's hue still
+    showing through a little, as the table looks with every square ticked.
+    """
+    fam = E.families()
+    cells = {}
+    for number, _, name in E.ELEMENTS:
+        if E.f_block(number):
+            continue
+        col, row = E.grid(number)
+        if 2 <= col <= 11:
+            col = 2 + (col - 2) * 8 // 10
+        elif col > 11:
+            col -= 2
+        cells.setdefault((col, row), fam[name])
+    letters, palette = {}, {}
+    for f in FAMILY:
+        k = 'abcdefghij'[list(FAMILY).index(f)]
+        base = mix(FAMILY[f], GOLD, 0.7)
+        palette[k] = base
+        palette[k.upper()] = mix(base, '#FFF6D8', 0.45)
+        letters[f] = k
+    rows = [['.'] * 16 for _ in range(16)]
+    for (col, row), f in cells.items():
+        y = 1 + row * 2
+        rows[y][col], rows[y + 1][col] = letters[f].upper(), letters[f]
+    return H.draw([''.join(r) for r in rows], palette)
+
+
+texture('gui/periodic_table/every', every_icon, colours=20, lone=1.0, wrap=False)

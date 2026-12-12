@@ -1,0 +1,22 @@
+{
+  "type": "esoterra_core:accelerating",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:elements/oxygen"
+    },
+    {
+      "item": "esoterra_core:californium_target_wheel"
+    },
+    {
+      "item": "esoterra_core:atom_trap"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:seaborgium_atom_trap"
+    }
+  ],
+  "beam": "oxygen",
+  "minutes": 14,
+  "superconducting": false
+}

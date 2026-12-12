@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "esoterra_core:block/atom_trap"
+    },
+    "hanging=true": {
+      "model": "esoterra_core:block/atom_trap_hanging"
+    }
+  }
+}

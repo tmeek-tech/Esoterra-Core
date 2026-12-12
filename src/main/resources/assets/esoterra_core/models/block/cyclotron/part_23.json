@@ -1,0 +1,134 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "create:block/industrial_iron_block",
+    "iron_top": "create:block/industrial_iron_block_top",
+    "yoke_low": "esoterra_core:block/cyclotron/yoke_low",
+    "yoke_high": "esoterra_core:block/cyclotron/yoke_high",
+    "pillar": "esoterra_core:block/cyclotron/pillar",
+    "coil": "esoterra_core:block/cyclotron/coil",
+    "coil_top": "esoterra_core:block/cyclotron/coil_top",
+    "chamber": "esoterra_core:block/cyclotron/chamber",
+    "steel": "esoterra_core:block/cyclotron/steel",
+    "target": "esoterra_core:block/cyclotron/target_face",
+    "inside": "esoterra_core:block/cyclotron/target_inside",
+    "source": "esoterra_core:block/cyclotron/source_face",
+    "viewport": "esoterra_core:block/cyclotron/viewport",
+    "resonator": "esoterra_core:block/cyclotron/resonator",
+    "resonator_top": "esoterra_core:block/cyclotron/resonator_top",
+    "copper": "minecraft:block/copper_block",
+    "insulator": "esoterra_core:block/arc_furnace/insulator",
+    "brass": "create:block/brass_block"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        10,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#yoke_low",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            16.0
+          ],
+          "cullface": "south"
+        },
+        "up": {
+          "texture": "#iron_top",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#iron_top",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        10,
+        0
+      ],
+      "to": [
+        10,
+        16,
+        8
+      ],
+      "faces": {
+        "south": {
+          "texture": "#coil",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            6.0
+          ]
+        },
+        "east": {
+          "texture": "#coil",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        10,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#coil",
+          "uv": [
+            10.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#coil",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            6.0
+          ]
+        }
+      }
+    }
+  ]
+}

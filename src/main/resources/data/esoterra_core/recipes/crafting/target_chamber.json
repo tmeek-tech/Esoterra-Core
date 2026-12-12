@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "T T",
+    "SHS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "T": {
+      "tag": "forge:plates/titanium"
+    },
+    "H": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:target_chamber"
+  }
+}
