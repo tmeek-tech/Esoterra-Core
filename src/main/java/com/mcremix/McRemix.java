@@ -168,7 +168,7 @@ public class McRemix {
 			CrystalPullerHeadBlock.registerMovementChecks();
 			RocketSectionBlock.registerMovementChecks();
 			ArcFurnacePartBlock.registerMovementChecks();
-			com.mcremix.accelerator.CyclotronPartBlock.registerMovementChecks();
+			com.mcremix.accelerator.FormedPartBlock.registerMovementChecks();
 			BlastFurnaceSectionBlock.registerMovementChecks();
 			HotBlastStoveBlock.registerMovementChecks();
 			BeehiveOvenBlock.registerMovementChecks();

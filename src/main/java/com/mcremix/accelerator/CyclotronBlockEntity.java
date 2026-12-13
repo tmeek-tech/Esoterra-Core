@@ -9,17 +9,17 @@ import javax.annotation.Nullable;
 
 import org.patryk3211.powergrid.electricity.base.ElectricBlockEntity;
 import org.patryk3211.powergrid.electricity.base.IElectricEntity;
+import org.patryk3211.powergrid.electricity.base.ThermalBehaviour;
 import org.patryk3211.powergrid.electricity.sim.SwitchedWire;
-import org.patryk3211.powergrid.electricity.sim.node.OwnedFloatingNode;
 
+import com.mcremix.cooling.CoolantTanks;
+import com.mcremix.cooling.Coolants;
 import com.mcremix.element.Element;
 import com.mcremix.element.Elements;
 import com.mcremix.element.PeriodicTable;
 import com.mcremix.electrolysis.Gases;
 import com.mcremix.fluids.Chemical;
-import com.mcremix.radiation.Radiating;
-import com.mcremix.radiation.Radioactivity;
-import com.mcremix.registry.ModAccelerator;
+import com.mcremix.moon.Moon;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
 import net.minecraft.ChatFormatting;
@@ -30,11 +30,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -42,7 +39,6 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -52,68 +48,69 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * A cyclotron at work (0.134.0, the element goal's last stage): the core of the multiblock ({@link CyclotronLayout}),
- * holding everything the cyclotron holds and doing its sums.
+ * A cyclotron at work (0.134.0, the element goal's last stage; since 0.135.0 built of separate multiblocks round its
+ * magnet, Taran: "make the cyclotron composed of several multiblock components instead of being one closed box"): the
+ * magnet's heart, holding what the magnet holds and doing the whole machine's sums.
  * <p>
- * Its ion source burns whatever is fed it of the beam's element, as a furnace burns fuel: any pure form of it, a nugget's
- * worth or a millibucket of its gas making {@link #BEAM_PER_UNIT} ticks of beam (card 135's pick). The beam, sped up
- * round the dees by the RF resonator and bent round by the coils, hits the target wheel in the target chamber, and a
- * pair of the design's table ({@link AcceleratingRecipe}) makes an atom every so many minutes of beam, shown coming
- * steadily in the goggles (cards 133 and 134). Each atom goes into an empty Atom Trap waiting in the port, and the filled
- * trap out into whatever stands in front of the target chamber, a chest, a funnel or a belt, or waits in the port until
- * a hand takes it. The wheel wears a little each minute of beam, and spent after about six hours it is bare again, to
- * be coated anew (card 136).
+ * Every second it looks round its magnet for the rest ({@link CyclotronLayout}): the ion injector on its top, an RF
+ * cavity against each side, a turbomolecular pump turning at {@link #PUMP_SPEED} RPM on each back port (none on the
+ * moon, already a vacuum), and a beamline from its front port to a target station ({@link Beamline}). The ion injector
+ * burns its feed into ions; the RF cavities speed them up round the dees, and the coils bend them round; the beam goes
+ * down the beamline onto the target station's wheel, and a pair of the design's table ({@link AcceleratingRecipe})
+ * makes an atom every so many minutes of beam, shown coming steadily in the goggles (cards 133 and 134), caught in an
+ * empty Atom Trap in the station's port. The wheel wears a little each minute of beam, and spent after about six hours
+ * it is bare again (card 136).
  * <p>
- * Its power (card 132): the resonator draws 2 kW to speed up a light beam and 6 kW a heavy one, and copper coils 6 kW
- * more; superconducting coils draw nothing, but only while liquid helium keeps them cold (card 131): its cryostat boils
- * a millibucket every {@link #BOIL_EVERY} ticks whether the beam runs or not, and gives back the helium it boiled, to be
- * pumped away, squeezed and liquefied again. It draws its power as a power supply does, taking what it needs whatever
- * the voltage, up to {@link #MOST_AMPS} amps.
- * <p>
- * While the beam runs the target chamber gives off a strong radiation, a dose of {@link #BEAM_DOSE} a second a block
- * away, on top of its wheel's own (card 137).
+ * Its power (card 148's pick: each part wired on its own): each RF cavity draws 1 kW to drive a light beam and 3 kW a
+ * heavy one; copper coils draw 6 kW through the magnet's own terminals, and heat up as they do: water, cold water or
+ * coolant piped through them carries the heat away, coming back warm (card 149's pick), and with nothing to carry it
+ * they trip at {@link #HOT_AT} °C until they cool. Superconducting coils draw nothing, but only while liquid helium keeps
+ * them cold (card 131): the cryostat boils a millibucket every {@link #BOIL_EVERY} ticks whether the beam runs or not,
+ * and gives back the helium it boiled.
  */
-public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGoggleInformation, Radiating {
-	/** Watts the resonator draws for a light beam (helium to oxygen) and a heavy one (calcium to zinc). */
-	public static final float RF_LIGHT = 2000, RF_HEAVY = 6000;
-	/** Watts copper coils draw on top. */
+public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGoggleInformation, FormedHeart {
+	/** Watts copper coils draw while the beam runs, through the magnet's own terminals. */
 	public static final float COPPER_COILS = 6000;
-	/** The most current it draws, so a weak supply leaves it short rather than melts its wires. */
+	/** Watts both RF cavities draw together, for a light beam and a heavy one. */
+	public static final float RF_LIGHT = 2 * RfCavityBlockEntity.LIGHT, RF_HEAVY = 2 * RfCavityBlockEntity.HEAVY;
+	/** The most current the magnet draws, so a weak supply leaves it short rather than melts its wires. */
 	public static final double MOST_AMPS = 50;
-	/** It runs on this share of what it needs or more. */
+	/** A part runs on this share of what it needs or more. */
 	public static final double ENOUGH = 0.95;
-	/** Ohms it starts from, and the bounds it keeps to. */
-	static final double START_OHMS = 20, LEAST_OHMS = 0.25, MOST_OHMS = 100_000;
 	/** Ticks of beam a unit of feed makes: a nugget's worth, or a millibucket of gas. */
 	public static final int BEAM_PER_UNIT = 2400;
-	/** mB of a beam's fluid the ion source holds. */
-	public static final int FEED_TANK = 1000;
 	/** mB of liquid helium the cryostat holds, and how much keeps the coils cold. */
 	public static final int CRYOSTAT = 1000, COLD_FROM = 100;
 	/** Ticks between each mB of liquid helium boiling off. */
 	public static final int BOIL_EVERY = 100;
 	/** mB of boiled-off helium it keeps for a pump before it vents it. */
 	public static final int BOIL_OFF_TANK = 1000;
-	/** Empty traps it holds, and filled ones that can wait in the port. */
-	public static final int TRAPS = 16, WAITING = 16;
 	/** Ticks of beam that wear a wheel a point. */
 	public static final int WEAR_EVERY = 1200;
-	/** The beam's own radiation at a block from the target chamber, a dose a second. */
-	public static final double BEAM_DOSE = 3;
-	static final int SYNC_EVERY = 10;
+	/** The speed its turbomolecular pumps have to turn at, RPM. */
+	public static final float PUMP_SPEED = 256;
+	/**
+	 * Copper coils' heat: joules to warm them a degree, watts a degree they shed to the air, and how many times better
+	 * than a Water Cooler's their jacket passes heat to what it cools with (the coils are wound of hollow conductor,
+	 * the water running through the copper itself). They trip at {@link #HOT_AT} °C and run again under
+	 * {@link #COOLED_AT} °C.
+	 */
+	public static final float COIL_MASS = 20_000, COIL_SHEDS = 10, JACKET = 10, HOT_AT = 120, COOLED_AT = 80;
+	static final int SYNC_EVERY = 10, SCAN_EVERY = 20;
 	/** Wire of any metal, worth two nuggets of beam. */
 	private static final TagKey<Item> WIRES = ItemTags.create(new ResourceLocation("forge", "wires"));
 
 	public enum Status {
-		WORKING, NO_TARGET, NO_FEED, NO_PAIR, NO_TRAP, COILS_TOO_WEAK, COILS_WARM, PORT_FULL, NO_POWER, TOO_WEAK;
+		WORKING, NO_INJECTOR, NO_RF, NO_VACUUM, NO_BEAMLINE, BEAM_STOPPED, BEAM_UNFOCUSED, BEAM_TOO_LONG, NO_TARGET,
+		NO_FEED, NO_PAIR, NO_TRAP, COILS_TOO_WEAK, COILS_WARM, COILS_HOT, PORT_FULL, NO_POWER, TOO_WEAK, RF_NO_POWER,
+		RF_TOO_WEAK;
 
 		public String key() {
 			return name().toLowerCase(Locale.ROOT);
@@ -122,18 +119,8 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 
 	// set while the circuit is built, during construction, so it has no initial value here
 	private SwitchedWire load;
-	private double ohms = START_OHMS;
+	private final PowerDraw draw = new PowerDraw();
 
-	private ItemStack wheel = ItemStack.EMPTY;
-	private ItemStack feed = ItemStack.EMPTY;
-	private ItemStack traps = ItemStack.EMPTY;
-	private ItemStack waiting = ItemStack.EMPTY;
-	private final FluidTank feedTank = new FluidTank(FEED_TANK, this::feeds) {
-		@Override
-		protected void onContentsChanged() {
-			changed();
-		}
-	};
 	private final FluidTank cryostat = new FluidTank(CRYOSTAT, s -> isLiquidHelium(s) && superconducting()) {
 		@Override
 		protected void onContentsChanged() {
@@ -146,10 +133,25 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 			changed();
 		}
 	};
-	/** The element burning in the ion source, and ticks of beam left of it. */
+	/** Copper coils' water jacket: what cools them piped in, and what it gives back warm. */
+	private final CoolantTanks jacket = new CoolantTanks(s -> Coolants.cooling(s) != null && !superconducting(),
+		this::changed);
+	/** What the jacket cools with already warmed this far towards the next whole millibucket. */
+	private float warmed;
+	/** Copper coils' temperature, °C, NaN until first worked out; whether they have tripped, too hot. */
+	private float coilTemperature = Float.NaN;
+	private boolean coilsHot;
+	private float ambient = Float.NaN;
+
+	/** What it found round it, looked for again every {@link #SCAN_EVERY} ticks. */
 	@Nullable
-	private Element burning;
-	private int beamLeft;
+	private BlockPos injectorPos, stationPos;
+	private final BlockPos[] cavityPos = new BlockPos[2];
+	private int pumpsAtSpeed;
+	private boolean airless;
+	private Beamline.Walk beamline = new Beamline.Walk(Beamline.Problem.NOTHING, null, null, 0, 0);
+	private int scanIn;
+
 	/** Ticks of beam put into the next atom, and the pair they were for. */
 	private int progress;
 	@Nullable
@@ -159,19 +161,18 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 	private int boilIn = BOIL_EVERY;
 	@Nullable
 	private AcceleratingRecipe recipe;
-	private Status status = Status.NO_TARGET;
-	private float watts, need, volts;
+	private Status status = Status.NO_INJECTOR;
+	private float need;
 	private int syncIn;
 	private boolean contentsChanged;
-	/** What a client shows: the pair's atom, how far it is, and the beam's element. */
-	private ItemStack shownResult = ItemStack.EMPTY;
-	private float shownProgress;
-	private int shownBeam;
-	private int shownAtomTicks;
-	/** How far round the wheel has turned, on a client. */
-	public float spin, lastSpin;
 
-	private final LazyOptional<IItemHandler> items = LazyOptional.of(Slots::new);
+	/** What a client is told, for goggles, Display Links and its glow. */
+	private ItemStack shownResult = ItemStack.EMPTY, shownWheel = ItemStack.EMPTY;
+	private float shownProgress;
+	private int shownBeam, shownAtomTicks, shownTraps, shownWaiting, shownCavities;
+	private long shownBeamTicks;
+	private final float[] shownRf = new float[4];
+
 	private final LazyOptional<IFluidHandler> fluids = LazyOptional.of(Fluids::new);
 
 	public CyclotronBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -181,58 +182,33 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 	@Override
 	public void buildCircuit(IElectricEntity.CircuitBuilder builder) {
 		builder.setTerminalCount(2);
-		load = builder.connectSwitch((float) START_OHMS, builder.terminalNode(0), builder.terminalNode(1), false);
+		load = builder.connectSwitch((float) PowerDraw.START_OHMS, builder.terminalNode(0), builder.terminalNode(1),
+			false);
 	}
 
 	// ------------------------------------------------------------------------------------------------ what it is
 
 	public boolean superconducting() {
-		return CyclotronParts.superconducting(getBlockState());
+		return CyclotronLayout.superconducting(getBlockState());
 	}
 
 	public Direction facing() {
-		return CyclotronBlock.facing(getBlockState());
+		return getBlockState().getValue(CyclotronBlock.HORIZONTAL_FACING);
 	}
 
-	/** The cyclotron's square's lowest north-west corner. */
+	/** The magnet's lowest north-west corner. */
 	public BlockPos origin() {
-		return CyclotronBlock.origin(worldPosition, getBlockState());
+		return CyclotronLayout.MAGNET.origin(worldPosition, CyclotronLayout.HEART, facing());
 	}
 
-	/** Where something a local offset from the lowest north-west corner (as drawn facing north) is. */
+	/** Where something a local offset from the magnet's lowest north-west corner (as drawn facing north) is. */
 	public BlockPos at(BlockPos local) {
-		return origin().offset(CyclotronLayout.turn(local, facing()));
+		return CyclotronLayout.MAGNET.at(origin(), local, facing());
 	}
 
-	/** Where a point {@code (x, y, z)} pixels across the cyclotron, as drawn facing north, is in the world. */
+	/** Where a point {@code (x, y, z)} pixels across the magnet, as drawn facing north, is in the world. */
 	public Vec3 world(double x, double y, double z) {
-		return Vec3.atLowerCornerOf(origin()).add(CyclotronLayout.turn(x, y, z, facing()));
-	}
-
-	/** The block in front of the target chamber, which filled traps go out into. */
-	public BlockPos port() {
-		return at(CyclotronLayout.PORT);
-	}
-
-	public ItemStack wheel() {
-		return wheel;
-	}
-
-	public ItemStack feed() {
-		return feed;
-	}
-
-	public ItemStack traps() {
-		return traps;
-	}
-
-	/** Filled traps waiting in the port. */
-	public ItemStack waiting() {
-		return waiting;
-	}
-
-	public FluidStack feedFluid() {
-		return feedTank.getFluid();
+		return Vec3.atLowerCornerOf(origin()).add(CyclotronLayout.MAGNET.turn(x, y, z, facing()));
 	}
 
 	public FluidStack liquidHelium() {
@@ -243,6 +219,10 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 		return boilOff.getFluid();
 	}
 
+	public CoolantTanks jacket() {
+		return jacket;
+	}
+
 	public Status status() {
 		return status;
 	}
@@ -251,8 +231,9 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 		return status == Status.WORKING;
 	}
 
+	/** Watts the magnet's own coils draw, and need. */
 	public float watts() {
-		return watts;
+		return draw.watts();
 	}
 
 	public float need() {
@@ -260,7 +241,7 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 	}
 
 	public float volts() {
-		return volts;
+		return draw.volts();
 	}
 
 	/** Whether superconducting coils are cold enough to carry their current. */
@@ -268,21 +249,55 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 		return superconducting() && cryostat.getFluidAmount() >= COLD_FROM;
 	}
 
-	/** The element of the beam it would run now: what is burning, or else what it is fed. */
+	/** Copper coils' temperature, °C. */
+	public float coilTemperature() {
+		return Float.isNaN(coilTemperature) ? 20 : coilTemperature;
+	}
+
+	/** For tests: copper coils set to a temperature. */
+	public void coilTemperature(float celsius) {
+		coilTemperature = celsius;
+		coilsHot = celsius >= HOT_AT || coilsHot && celsius > COOLED_AT;
+	}
+
+	public boolean coilsHot() {
+		return coilsHot;
+	}
+
+	public Beamline.Walk beamline() {
+		return beamline;
+	}
+
+	/** How many of its two turbomolecular pumps turn fast enough. */
+	public int pumpsAtSpeed() {
+		return pumpsAtSpeed;
+	}
+
+	@Nullable
+	public IonInjectorBlockEntity injector() {
+		return level != null && injectorPos != null
+			&& level.getBlockEntity(injectorPos) instanceof IonInjectorBlockEntity be ? be : null;
+	}
+
+	@Nullable
+	public TargetStationBlockEntity station() {
+		return level != null && stationPos != null
+			&& level.getBlockEntity(stationPos) instanceof TargetStationBlockEntity be ? be : null;
+	}
+
+	@Nullable
+	public RfCavityBlockEntity cavity(int side) {
+		return level != null && cavityPos[side] != null
+			&& level.getBlockEntity(cavityPos[side]) instanceof RfCavityBlockEntity be ? be : null;
+	}
+
+	/** The element of the beam it would run now. */
 	@Nullable
 	public Element beam() {
 		if (level != null && level.isClientSide)
 			return shownBeam <= 0 ? null : PeriodicTable.get(shownBeam);
-		return beamLeft > 0 && burning != null ? burning : fedElement();
-	}
-
-	/** The element of what is in the ion source, its slot first, then its tank. */
-	@Nullable
-	public Element fedElement() {
-		Element element = itemElement(feed);
-		if (element != null)
-			return element;
-		return feedTank.isEmpty() ? null : Elements.index().of(feedTank.getFluid().getFluid());
+		IonInjectorBlockEntity injector = injector();
+		return injector == null ? null : injector.beam();
 	}
 
 	/** How far through the next atom it is, from 0 to 1. */
@@ -293,38 +308,30 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 			: Math.min(1, progress / (float) recipe.ticks());
 	}
 
-	/** The trap the next atom fills, as a client is told. */
+	/** The trap the next atom fills. */
 	public ItemStack making() {
 		if (level != null && level.isClientSide)
 			return shownResult;
 		return recipe == null ? ItemStack.EMPTY : recipe.result();
 	}
 
-	/** Watts it needs to run the pair it has: the resonator's, and copper coils' on top. */
-	public float needFor(AcceleratingRecipe recipe) {
-		float rf = recipe.superconducting() ? RF_HEAVY : RF_LIGHT;
-		return superconducting() ? rf : rf + COPPER_COILS;
+	/** Ticks of beam an atom of what it makes takes, 0 if it makes nothing. */
+	public int atomTicks() {
+		if (level != null && level.isClientSide)
+			return shownAtomTicks;
+		return recipe == null ? 0 : recipe.ticks();
 	}
 
-	/** Ticks of beam its feed makes, what is burning with it. */
-	public long beamTicks() {
-		long ticks = beamLeft;
-		Element fed = fedElement();
-		if (fed != null && (burning == null || beamLeft <= 0 || fed.equals(burning))) {
-			if (fed.equals(itemElement(feed)))
-				ticks += (long) units(feed) * feed.getCount() * BEAM_PER_UNIT;
-			// the tank only while it holds the same element: another waits until the slot's runs out, for its own pair
-			if (!feedTank.isEmpty() && fed.equals(Elements.index().of(feedTank.getFluid().getFluid())))
-				ticks += (long) (feedTank.getFluidAmount() / mbPerUnit(feedTank.getFluid())) * BEAM_PER_UNIT;
-		}
-		return ticks;
+	/** Watts it needs from its RF cavities, each, to run a pair. */
+	public static float rfFor(AcceleratingRecipe recipe) {
+		return recipe.superconducting() ? RfCavityBlockEntity.HEAVY : RfCavityBlockEntity.LIGHT;
 	}
 
 	// ------------------------------------------------------------------------------------------------ what it takes
 
 	/**
 	 * The element an item fed to the ion source is, if it is one on its own and not a bucket, flask or other container
-	 * of one, which pours in as a fluid instead (liquid helium into the cryostat).
+	 * of one, which pours in as a fluid instead.
 	 */
 	@Nullable
 	public static Element itemElement(ItemStack stack) {
@@ -358,49 +365,88 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 		return !stack.isEmpty() && stack.getFluid().isSame(Chemical.LIQUID_HELIUM.fluid());
 	}
 
-	/** Whether the ion source takes this fluid: any beam's element as a fluid, but liquid helium, which cools. */
-	private boolean feeds(FluidStack stack) {
-		if (stack.isEmpty() || isLiquidHelium(stack))
-			return false;
-		return AcceleratingRecipe.isBeam(level, Elements.index().of(stack.getFluid()));
+	// ------------------------------------------------------------------------------------------------ looking round
+
+	/** Finds the rest of the cyclotron round the magnet, and claims what it finds. */
+	private void scan() {
+		Direction facing = facing();
+		// the ion injector, standing on the middle of the top
+		BlockPos foot = at(CyclotronLayout.INJECTOR);
+		BlockState footState = level.getBlockState(foot);
+		injectorPos = footState.is(com.mcremix.registry.ModAccelerator.ION_INJECTOR_PART.get())
+			&& IonInjectorLayout.BLUEPRINT.part(footState) == 0 ? foot.above() : null;
+		if (injector() == null)
+			injectorPos = null;
+		// an RF cavity against each side, its stem in the side's port
+		for (int side = 0; side < 2; side++) {
+			cavityPos[side] = null;
+			BlockPos stem = at(CyclotronLayout.STEMS[side]);
+			BlockState there = level.getBlockState(stem);
+			Direction toward = side == 0 ? facing.getClockWise() : facing.getCounterClockWise();
+			if (there.is(com.mcremix.registry.ModAccelerator.RF_CAVITY_PART.get())
+				&& RfCavityLayout.BLUEPRINT.part(there) == RfCavityLayout.STEM
+				&& there.getValue(FormedPartBlock.FACING) == toward)
+				cavityPos[side] = RfCavityLayout.CAVITY.origin(stem, RfCavityLayout.STEM, toward)
+					.offset(RfCavityLayout.CAVITY.offset(RfCavityLayout.HEART, toward));
+			if (cavity(side) == null)
+				cavityPos[side] = null;
+		}
+		// a pump turning fast enough on each back port, inlet first
+		airless = Moon.isAirless(level);
+		pumpsAtSpeed = 0;
+		for (BlockPos local : CyclotronLayout.PUMPS) {
+			BlockPos at = at(local);
+			BlockState there = level.getBlockState(at);
+			if (there.getBlock() instanceof TurbomolecularPumpBlock
+				&& there.getValue(TurbomolecularPumpBlock.HORIZONTAL_FACING) == facing
+				&& level.getBlockEntity(at) instanceof TurbomolecularPumpBlockEntity pump && pump.atSpeed())
+				pumpsAtSpeed++;
+		}
+		// the beamline, out of the front port
+		beamline = Beamline.walk(level, at(CyclotronLayout.EXTRACTION), facing);
+		stationPos = beamline.station();
 	}
 
-	/** Whether an item goes into it by hand or funnel: a target wheel, an empty trap, or a beam's element. */
-	public boolean takesItem(ItemStack stack) {
-		return isWheel(stack) || isEmptyTrap(stack) || isFeed(stack);
+	/** Tells what it found that it drives it, and the glow its beam gives them ({@code colour}; 0, none). */
+	private void claim(int colour) {
+		IonInjectorBlockEntity injector = injector();
+		if (injector != null)
+			injector.claim(worldPosition, colour);
+		TargetStationBlockEntity station = station();
+		if (station != null)
+			station.claim(worldPosition, colour);
 	}
 
-	public boolean isWheel(ItemStack stack) {
-		return stack.getItem() instanceof TargetWheelItem;
-	}
-
-	public static boolean isEmptyTrap(ItemStack stack) {
-		return stack.is(ModAccelerator.ATOM_TRAP.get().asItem());
-	}
-
-	public boolean isFeed(ItemStack stack) {
-		return AcceleratingRecipe.isBeam(level, itemElement(stack));
+	public boolean vacuum() {
+		return airless || pumpsAtSpeed >= CyclotronLayout.PUMPS.length;
 	}
 
 	// ------------------------------------------------------------------------------------------------ working
 
 	@Override
 	public void electricalTick() {
-		if (level == null || load == null)
-			return;
-		if (level.isClientSide)
+		if (level == null || load == null || level.isClientSide)
 			return;
 		Status was = status;
+		if (--scanIn <= 0) {
+			scanIn = SCAN_EVERY;
+			scan();
+		}
 		boilHelium();
-		Element fed = fedElement();
-		Element beam = beamLeft > 0 && burning != null ? burning : fed;
+		IonInjectorBlockEntity injector = injector();
+		TargetStationBlockEntity station = station();
+		RfCavityBlockEntity west = cavity(0), east = cavity(1);
+		ItemStack wheel = station == null ? ItemStack.EMPTY : station.wheel();
+
+		Element fed = injector == null ? null : injector.fedElement();
+		Element burning = injector == null ? null : injector.burning();
+		Element beam = burning != null ? burning : fed;
 		Optional<AcceleratingRecipe> found = AcceleratingRecipe.of(level, beam, wheel);
 		// what is burning pairs with nothing here, but what it is fed does: the rest of the old beam goes to waste
-		if (found.isEmpty() && beamLeft > 0 && fed != null && !fed.equals(burning)) {
+		if (found.isEmpty() && burning != null && fed != null && !fed.equals(burning)) {
 			Optional<AcceleratingRecipe> fedPair = AcceleratingRecipe.of(level, fed, wheel);
 			if (fedPair.isPresent()) {
-				beamLeft = 0;
-				burning = null;
+				injector.quench();
 				beam = fed;
 				found = fedPair;
 			}
@@ -411,133 +457,107 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 			progress = 0;
 			progressFor = null;
 		}
-		Status blocked = wheel.isEmpty() || !AcceleratingRecipe.isTarget(level, wheel) ? Status.NO_TARGET
-			: beam == null ? Status.NO_FEED
-			: recipe == null ? Status.NO_PAIR
-			: traps.isEmpty() ? Status.NO_TRAP
-			: recipe.superconducting() && !superconducting() ? Status.COILS_TOO_WEAK
-			: superconducting() && !cold() ? Status.COILS_WARM
-			: !fits(recipe.result()) ? Status.PORT_FULL
-			: null;
+		Status blocked = injector == null ? Status.NO_INJECTOR
+			: west == null || east == null ? Status.NO_RF
+			: !vacuum() ? Status.NO_VACUUM
+			: switch (beamline.problem()) {
+				case NOTHING -> Status.NO_BEAMLINE;
+				case STOPPED -> Status.BEAM_STOPPED;
+				case UNFOCUSED -> Status.BEAM_UNFOCUSED;
+				case TOO_LONG -> Status.BEAM_TOO_LONG;
+				default -> station == null ? Status.BEAM_STOPPED
+					: wheel.isEmpty() || !AcceleratingRecipe.isTarget(level, wheel) ? Status.NO_TARGET
+					: beam == null ? Status.NO_FEED
+					: recipe == null ? Status.NO_PAIR
+					: station.traps().isEmpty() ? Status.NO_TRAP
+					: recipe.superconducting() && !superconducting() ? Status.COILS_TOO_WEAK
+					: superconducting() && !cold() ? Status.COILS_WARM
+					: !superconducting() && coilsHot ? Status.COILS_HOT
+					: !station.fits(recipe.result()) ? Status.PORT_FULL
+					: null;
+			};
 		boolean wanted = blocked == null;
-		need = wanted ? needFor(recipe) : 0;
-		if (wanted) {
-			// a power supply's way: whatever the voltage, take what it needs, up to its most current
-			double v = Math.max(volts, 0);
-			double target = v < 1 ? MOST_OHMS : Math.max(v * v / need, v / MOST_AMPS);
-			ohms = Math.max(LEAST_OHMS, Math.min(MOST_OHMS, ohms + (target - ohms) * 0.5));
-			load.setResistance(ohms);
-		}
-		if (load.getState() != wanted)
-			load.setState(wanted);
+		float rf = wanted ? rfFor(recipe) : 0;
+		for (RfCavityBlockEntity cavity : new RfCavityBlockEntity[] { west, east })
+			if (cavity != null)
+				cavity.ask(worldPosition, rf);
+		need = wanted && !superconducting() ? COPPER_COILS : 0;
+		draw.set(load, need, MOST_AMPS);
 		applyPower(load);
-		double power = wanted ? load.power() : 0;
-		watts = Double.isFinite(power) && power > 0 ? (float) power : 0;
-		OwnedFloatingNode a = electricBehaviour.getTerminal(0), b = electricBehaviour.getTerminal(1);
-		volts = a == null || b == null ? 0 : (float) Math.abs(a.getVoltage() - b.getVoltage());
+		draw.measure(load, electricBehaviour.getTerminal(0), electricBehaviour.getTerminal(1));
 		status = blocked != null ? blocked
-			: watts < 1 ? Status.NO_POWER
-			: watts < need * ENOUGH ? Status.TOO_WEAK
+			: need > 0 && draw.watts() < 1 ? Status.NO_POWER
+			: need > 0 && draw.watts() < need * ENOUGH ? Status.TOO_WEAK
+			: west.watts() < 1 || east.watts() < 1 ? Status.RF_NO_POWER
+			: !west.enough() || !east.enough() ? Status.RF_TOO_WEAK
 			: Status.WORKING;
-		if (status == Status.WORKING && !burn(beam))
+		if (status == Status.WORKING && !injector.burn(beam))
 			status = Status.NO_FEED;
 		if (status == Status.WORKING)
-			run();
-		pushOut();
+			run(injector, station);
+		heatCoils(status == Status.WORKING);
+		int colour = status == Status.WORKING && beam != null ? beam.colour() | 0xFF000000 : 0;
+		claim(colour);
 		showLit();
-		if (status != was || contentsChanged || (status == Status.WORKING || volts != 0) && --syncIn <= 0) {
+		remember(injector, station, west, east, beam);
+		if (status != was || contentsChanged || (status == Status.WORKING || draw.volts() != 0) && --syncIn <= 0) {
 			syncIn = SYNC_EVERY;
 			contentsChanged = false;
 			sendData();
 		}
 	}
 
-	/** Takes a unit of feed when the beam has run out of the last; false if there is none. */
-	private boolean burn(Element beam) {
-		if (beamLeft > 0 && beam.equals(burning))
-			return true;
-		if (beam.equals(itemElement(feed))) {
-			beamLeft = units(feed) * BEAM_PER_UNIT;
-			feed.shrink(1);
-			if (feed.isEmpty())
-				feed = ItemStack.EMPTY;
-		} else if (!feedTank.isEmpty() && beam.equals(Elements.index().of(feedTank.getFluid().getFluid()))) {
-			int mb = mbPerUnit(feedTank.getFluid());
-			if (feedTank.getFluidAmount() < mb)
-				return false;
-			feedTank.drain(mb, IFluidHandler.FluidAction.EXECUTE);
-			beamLeft = BEAM_PER_UNIT;
-		} else
-			return false;
-		burning = beam;
-		changed();
-		return true;
-	}
-
 	/** A tick of beam on the wheel. */
-	private void run() {
-		beamLeft--;
+	private void run(IonInjectorBlockEntity injector, TargetStationBlockEntity station) {
+		injector.spend();
 		progressFor = recipe.getId();
 		progress++;
 		if (++wear >= WEAR_EVERY) {
 			wear = 0;
-			wearWheel();
+			station.wearWheel();
 		}
 		if (progress >= recipe.ticks()) {
 			progress = 0;
 			progressFor = null;
-			caught(recipe.result());
+			station.caught(recipe.result());
 		}
 		setChanged();
 	}
 
-	/** The wheel wears a point; worn through, it is bare again. */
-	private void wearWheel() {
-		if (wheel.isEmpty() || !wheel.isDamageableItem())
+	/**
+	 * Copper coils warm by what they draw, shed a little to the air and the rest into their jacket's water, which comes
+	 * back warm; past {@link #HOT_AT} °C they trip until they cool under {@link #COOLED_AT} °C.
+	 */
+	private void heatCoils(boolean working) {
+		if (superconducting())
 			return;
-		wheel.setDamageValue(wheel.getDamageValue() + 1);
-		if (wheel.getDamageValue() >= wheel.getMaxDamage()) {
-			wheel = new ItemStack(ModAccelerator.TARGET_WHEEL.get());
-			level.playSound(null, world(40, 24, 4).x, world(40, 24, 4).y, world(40, 24, 4).z, SoundEvents.ITEM_BREAK,
-				SoundSource.BLOCKS, 0.5f, 0.7f);
+		if (Float.isNaN(ambient))
+			ambient = ThermalBehaviour.getAmbientTemperature(level, worldPosition);
+		if (Float.isNaN(coilTemperature))
+			coilTemperature = ambient;
+		double joules = working ? draw.watts() / 20.0 : 0;
+		float over = coilTemperature - ambient;
+		joules -= COIL_SHEDS * over / 20.0;
+		Coolants.Cooling with = Coolants.cooling(jacket.feed.getFluid());
+		if (with != null && over > 0) {
+			FluidStack spent = with.spent().stack(1);
+			float room = jacket.workable(spent) - warmed;
+			if (room > 0) {
+				double taken = Math.min(with.conductance() * JACKET * over / 20.0, room * with.joules());
+				joules -= taken;
+				warmed += (float) (taken / with.joules());
+				int whole = (int) warmed;
+				if (whole > 0) {
+					jacket.turn(whole, spent);
+					warmed -= whole;
+				}
+			}
 		}
-		changed();
-	}
-
-	/** An atom is caught: an empty trap is filled, to wait in the port or go out of it. */
-	private void caught(ItemStack trap) {
-		traps.shrink(1);
-		if (traps.isEmpty())
-			traps = ItemStack.EMPTY;
-		if (waiting.isEmpty())
-			waiting = trap;
-		else
-			waiting.grow(trap.getCount());
-		Vec3 at = world(40, 20, 1);
-		level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1f, 0.6f);
-		level.playSound(null, at.x, at.y, at.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.4f, 1.8f);
-		changed();
-	}
-
-	/** Whether the port has room for another filled trap of this kind. */
-	private boolean fits(ItemStack trap) {
-		return waiting.isEmpty() || ItemStack.isSameItemSameTags(waiting, trap) && waiting.getCount() < WAITING;
-	}
-
-	/** Filled traps go out into whatever stands in front of the target chamber and takes them. */
-	private void pushOut() {
-		if (waiting.isEmpty() || level.getGameTime() % 10 != 0)
-			return;
-		BlockEntity be = level.getBlockEntity(port());
-		if (be == null)
-			return;
-		IItemHandler into = be.getCapability(ForgeCapabilities.ITEM_HANDLER, facing().getOpposite()).resolve()
-			.orElse(null);
-		if (into == null)
-			return;
-		ItemStack rest = ItemHandlerHelper.insertItemStacked(into, waiting.copy(), false);
-		if (rest.getCount() != waiting.getCount()) {
-			waiting = rest;
+		float was = coilTemperature;
+		coilTemperature = (float) Math.max(Math.min(ambient, coilTemperature), coilTemperature + joules / COIL_MASS);
+		boolean hot = coilTemperature >= HOT_AT || coilsHot && coilTemperature > COOLED_AT;
+		if (hot != coilsHot || Math.round(was) != Math.round(coilTemperature)) {
+			coilsHot = hot;
 			changed();
 		}
 	}
@@ -558,18 +578,44 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 			Gases.escape(server, world(40, 48, 40), List.of(boiled));
 	}
 
-	/** The target chamber, ion source and viewport glow while the beam runs. */
+	/** The dee chamber's viewports glow while the beam runs. */
 	private void showLit() {
 		boolean lit = status == Status.WORKING;
 		if (getBlockState().getValue(CyclotronBlock.LIT) == lit)
 			return;
 		level.setBlock(worldPosition, getBlockState().setValue(CyclotronBlock.LIT, lit), Block.UPDATE_CLIENTS);
-		for (int part : new int[] { CyclotronLayout.TARGET, CyclotronLayout.SOURCE, CyclotronLayout.VIEWPORT }) {
-			BlockPos at = CyclotronLayout.parts(origin(), facing()).get(part);
+		for (int part = 0; part < CyclotronLayout.PARTS; part++) {
+			if (!CyclotronLayout.glows(part))
+				continue;
+			BlockPos at = CyclotronLayout.MAGNET.at(origin(), CyclotronLayout.MAGNET.local(part), facing());
 			BlockState there = level.getBlockState(at);
-			if (there.is(ModAccelerator.CYCLOTRON_PART.get()) && CyclotronPartBlock.part(there) == part
-				&& there.getValue(CyclotronPartBlock.LIT) != lit)
-				level.setBlock(at, there.setValue(CyclotronPartBlock.LIT, lit), Block.UPDATE_CLIENTS);
+			if (there.is(com.mcremix.registry.ModAccelerator.CYCLOTRON_PART.get())
+				&& CyclotronLayout.part(there) == part && there.getValue(FormedPartBlock.LIT) != lit)
+				level.setBlock(at, there.setValue(FormedPartBlock.LIT, lit), Block.UPDATE_CLIENTS);
+		}
+	}
+
+	/** What a client is told about the rest, kept for goggles and Display Links. */
+	private void remember(@Nullable IonInjectorBlockEntity injector, @Nullable TargetStationBlockEntity station,
+		@Nullable RfCavityBlockEntity west, @Nullable RfCavityBlockEntity east, @Nullable Element beam) {
+		int cavities = (west != null ? 1 : 0) + (east != null ? 1 : 0);
+		ItemStack wheel = station == null ? ItemStack.EMPTY : station.wheel();
+		int traps = station == null ? 0 : station.traps().getCount();
+		int waiting = station == null ? 0 : station.waiting().getCount();
+		int beamNumber = beam == null ? 0 : beam.number();
+		if (cavities != shownCavities || traps != shownTraps || waiting != shownWaiting || beamNumber != shownBeam
+			|| !ItemStack.matches(wheel, shownWheel))
+			contentsChanged = true;
+		shownCavities = cavities;
+		shownWheel = wheel.copy();
+		shownTraps = traps;
+		shownWaiting = waiting;
+		shownBeam = beamNumber;
+		shownBeamTicks = injector == null ? 0 : injector.beamTicks();
+		RfCavityBlockEntity[] both = { west, east };
+		for (int i = 0; i < 2; i++) {
+			shownRf[2 * i] = both[i] == null ? 0 : both[i].watts();
+			shownRf[2 * i + 1] = both[i] == null ? 0 : both[i].demand();
 		}
 	}
 
@@ -581,108 +627,23 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 	@Override
 	public void tick() {
 		super.tick();
-		if (level != null && level.isClientSide) {
-			lastSpin = spin;
-			if (status == Status.WORKING)
-				spin += 9;
+		if (level != null && level.isClientSide)
 			DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.mcremix.client.CyclotronEffects.tick(this));
-		}
-	}
-
-	// ------------------------------------------------------------------------------------------------ radiation
-
-	/** Counted at the target chamber instead ({@link #radiationAtTarget}), so nothing it holds counts twice. */
-	@Override
-	public double radioactivity() {
-		return 0;
-	}
-
-	/** What the target chamber gives off: its wheel's own, and while the beam runs, the beam's. */
-	public double radiationAtTarget() {
-		return Radioactivity.of(wheel) + (status == Status.WORKING ? BEAM_DOSE : 0);
 	}
 
 	// ------------------------------------------------------------------------------------------------ hands
 
-	/** A hand puts in a target wheel (swapping the one there), empty traps, or the beam's feed. */
-	public InteractionResult putIn(Player player, InteractionHand hand, ItemStack held) {
+	/** A bucket or other container pours liquid helium into a superconducting magnet, or water into a copper one. */
+	@Override
+	public InteractionResult use(Player player, InteractionHand hand) {
 		if (level == null)
 			return InteractionResult.PASS;
-		if (isWheel(held)) {
-			if (!level.isClientSide) {
-				ItemStack old = wheel;
-				wheel = held.split(1);
-				if (!old.isEmpty())
-					give(player, old);
-				level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.8f, 0.8f);
-				changed();
-			}
-			return InteractionResult.sidedSuccess(level.isClientSide);
-		}
-		if (isEmptyTrap(held)) {
-			int room = TRAPS - traps.getCount();
-			if (room <= 0)
-				return InteractionResult.PASS;
-			if (!level.isClientSide) {
-				ItemStack moved = held.split(room);
-				if (traps.isEmpty())
-					traps = moved;
-				else
-					traps.grow(moved.getCount());
-				level.playSound(null, worldPosition, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7f, 1.2f);
-				changed();
-			}
-			return InteractionResult.sidedSuccess(level.isClientSide);
-		}
-		if (isFeed(held)) {
-			if (!feed.isEmpty() && !ItemStack.isSameItemSameTags(feed, held))
-				return InteractionResult.PASS;
-			int room = Math.min(held.getMaxStackSize(), 64) - feed.getCount();
-			if (room <= 0)
-				return InteractionResult.PASS;
-			if (!level.isClientSide) {
-				ItemStack moved = held.split(room);
-				if (feed.isEmpty())
-					feed = moved;
-				else
-					feed.grow(moved.getCount());
-				level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, 0.8f);
-				changed();
-			}
-			return InteractionResult.sidedSuccess(level.isClientSide);
-		}
-		return InteractionResult.PASS;
-	}
-
-	/** An empty hand takes out the atoms caught, then the wheel, then the empty traps, then the feed. */
-	public InteractionResult takeOut(Player player) {
-		if (level == null)
+		ItemStack held = player.getItemInHand(hand);
+		if (held.isEmpty() || !FluidUtil.getFluidHandler(held).isPresent())
 			return InteractionResult.PASS;
-		if (waiting.isEmpty() && wheel.isEmpty() && traps.isEmpty() && feed.isEmpty())
-			return InteractionResult.PASS;
-		if (!level.isClientSide) {
-			if (!waiting.isEmpty()) {
-				give(player, waiting);
-				waiting = ItemStack.EMPTY;
-			} else if (!wheel.isEmpty()) {
-				give(player, wheel);
-				wheel = ItemStack.EMPTY;
-			} else if (!traps.isEmpty()) {
-				give(player, traps);
-				traps = ItemStack.EMPTY;
-			} else {
-				give(player, feed);
-				feed = ItemStack.EMPTY;
-			}
-			level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, 1f);
-			changed();
-		}
+		if (!level.isClientSide)
+			FluidUtil.interactWithFluidHandler(player, hand, fluids());
 		return InteractionResult.sidedSuccess(level.isClientSide);
-	}
-
-	private static void give(Player player, ItemStack stack) {
-		if (!player.getInventory().add(stack))
-			player.drop(stack, false);
 	}
 
 	// ------------------------------------------------------------------------------------------------ handlers
@@ -691,205 +652,157 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 		return fluids.orElseThrow(IllegalStateException::new);
 	}
 
-	/** What its blocks hand on: its items and its fluids. */
-	public <T> LazyOptional<T> cyclotronCapability(Capability<T> cap, @Nullable Direction side) {
-		if (cap == ForgeCapabilities.ITEM_HANDLER)
-			return items.cast();
-		if (cap == ForgeCapabilities.FLUID_HANDLER)
-			return fluids.cast();
-		return LazyOptional.empty();
+	@Override
+	public <T> LazyOptional<T> formedCapability(Capability<T> cap, @Nullable Direction side) {
+		return cap == ForgeCapabilities.FLUID_HANDLER ? fluids.cast() : LazyOptional.empty();
 	}
 
 	@Nonnull
 	@Override
 	public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
-		LazyOptional<T> found = cyclotronCapability(cap, side);
+		LazyOptional<T> found = formedCapability(cap, side);
 		return found.isPresent() ? found : super.getCapability(cap, side);
 	}
 
 	@Override
 	public void invalidateCaps() {
 		super.invalidateCaps();
-		items.invalidate();
 		fluids.invalidate();
 	}
 
 	/**
-	 * Its slots: the target wheel (a coated one in, a bare one out), the ion source's feed (in only), the empty traps (in
-	 * only) and the filled traps waiting in the port (out only).
+	 * Its tanks: a superconducting magnet's cryostat takes liquid helium in and gives the helium boiled off out; a
+	 * copper one's jacket takes water, cold water or coolant in and gives it back warm.
 	 */
-	private class Slots implements IItemHandler {
-		@Override
-		public int getSlots() {
-			return 4;
-		}
-
-		@Override
-		public ItemStack getStackInSlot(int slot) {
-			return switch (slot) {
-				case 0 -> wheel;
-				case 1 -> feed;
-				case 2 -> traps;
-				case 3 -> waiting;
-				default -> ItemStack.EMPTY;
-			};
-		}
-
-		@Override
-		public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-			if (stack.isEmpty() || !isItemValid(slot, stack))
-				return stack;
-			ItemStack there = getStackInSlot(slot);
-			if (!there.isEmpty() && !ItemStack.isSameItemSameTags(there, stack))
-				return stack;
-			int room = getSlotLimit(slot) - there.getCount();
-			if (room <= 0)
-				return stack;
-			int moved = Math.min(room, stack.getCount());
-			if (!simulate) {
-				ItemStack now = there.isEmpty() ? stack.copyWithCount(moved) : there.copyWithCount(there.getCount() + moved);
-				switch (slot) {
-					case 0 -> wheel = now;
-					case 1 -> feed = now;
-					case 2 -> traps = now;
-					default -> {
-					}
-				}
-				changed();
-			}
-			return moved == stack.getCount() ? ItemStack.EMPTY : stack.copyWithCount(stack.getCount() - moved);
-		}
-
-		@Override
-		public ItemStack extractItem(int slot, int amount, boolean simulate) {
-			ItemStack there = getStackInSlot(slot);
-			boolean out = slot == 3 || slot == 0 && !there.isEmpty() && !AcceleratingRecipe.isTarget(level, there);
-			if (!out || there.isEmpty() || amount <= 0)
-				return ItemStack.EMPTY;
-			int moved = Math.min(amount, there.getCount());
-			ItemStack taken = there.copyWithCount(moved);
-			if (!simulate) {
-				ItemStack rest = there.getCount() == moved ? ItemStack.EMPTY : there.copyWithCount(there.getCount() - moved);
-				if (slot == 3)
-					waiting = rest;
-				else
-					wheel = rest;
-				changed();
-			}
-			return taken;
-		}
-
-		@Override
-		public int getSlotLimit(int slot) {
-			return switch (slot) {
-				case 0 -> 1;
-				case 2 -> TRAPS;
-				case 3 -> WAITING;
-				default -> 64;
-			};
-		}
-
-		@Override
-		public boolean isItemValid(int slot, ItemStack stack) {
-			return switch (slot) {
-				case 0 -> AcceleratingRecipe.isTarget(level, stack);
-				case 1 -> isFeed(stack);
-				case 2 -> isEmptyTrap(stack);
-				default -> false;
-			};
-		}
-	}
-
-	/** Its tanks: the cryostat and the ion source's take in, and the helium boiled off comes out. */
 	private class Fluids implements IFluidHandler {
 		@Override
 		public int getTanks() {
-			return 3;
+			return 2;
 		}
 
+		@Nonnull
 		@Override
 		public FluidStack getFluidInTank(int tank) {
-			return switch (tank) {
-				case 0 -> cryostat.getFluid();
-				case 1 -> feedTank.getFluid();
-				default -> boilOff.getFluid();
-			};
+			if (superconducting())
+				return tank == 0 ? cryostat.getFluid() : boilOff.getFluid();
+			return jacket.getFluidInTank(tank);
 		}
 
 		@Override
 		public int getTankCapacity(int tank) {
-			return switch (tank) {
-				case 0 -> CRYOSTAT;
-				case 1 -> FEED_TANK;
-				default -> BOIL_OFF_TANK;
-			};
+			if (superconducting())
+				return tank == 0 ? CRYOSTAT : BOIL_OFF_TANK;
+			return jacket.getTankCapacity(tank);
 		}
 
 		@Override
-		public boolean isFluidValid(int tank, FluidStack stack) {
-			return switch (tank) {
-				case 0 -> cryostat.isFluidValid(stack);
-				case 1 -> feedTank.isFluidValid(stack);
-				default -> false;
-			};
+		public boolean isFluidValid(int tank, @Nonnull FluidStack stack) {
+			if (superconducting())
+				return tank == 0 && cryostat.isFluidValid(stack);
+			return jacket.isFluidValid(tank, stack);
 		}
 
 		@Override
 		public int fill(FluidStack resource, FluidAction action) {
-			if (isLiquidHelium(resource))
-				return cryostat.fill(resource, action);
-			return feedTank.fill(resource, action);
+			return superconducting() ? cryostat.fill(resource, action) : jacket.fill(resource, action);
 		}
 
+		@Nonnull
 		@Override
 		public FluidStack drain(FluidStack resource, FluidAction action) {
-			return boilOff.drain(resource, action);
+			return superconducting() ? boilOff.drain(resource, action) : jacket.drain(resource, action);
 		}
 
+		@Nonnull
 		@Override
 		public FluidStack drain(int maxDrain, FluidAction action) {
-			return boilOff.drain(maxDrain, action);
+			return superconducting() ? boilOff.drain(maxDrain, action) : jacket.drain(maxDrain, action);
 		}
 	}
 
 	// ------------------------------------------------------------------------------------------------ goggles
 
+	/** The line every part of it shows: how the whole cyclotron stands. */
+	public void addStatusLine(List<Component> tooltip) {
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.status." + status.key())
+			.withStyle(status == Status.WORKING ? ChatFormatting.GREEN : ChatFormatting.GOLD)));
+	}
+
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		tooltip.add(line(Component.translatable(superconducting() ? "esoterra_core.goggles.cyclotron.superconducting"
 			: "esoterra_core.goggles.cyclotron.copper")));
-		ChatFormatting colour = status == Status.WORKING ? ChatFormatting.GREEN : ChatFormatting.GOLD;
 		ItemStack making = making();
 		if (!making.isEmpty() && (status == Status.WORKING || shownProgress > 0)) {
 			tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.making", making.getHoverName(),
 				String.format(Locale.ROOT, "%.0f%%", progress() * 100)).withStyle(ChatFormatting.GRAY)));
-			if (status == Status.WORKING && shownAtomTicks > 0)
+			if (status == Status.WORKING && atomTicks() > 0)
 				tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.next",
-					time((long) Math.ceil(shownAtomTicks * (1 - progress())))).withStyle(ChatFormatting.DARK_GRAY)));
+					time((long) Math.ceil(atomTicks() * (1 - progress())))).withStyle(ChatFormatting.DARK_GRAY)));
 		}
-		tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.status." + status.key())
-			.withStyle(colour)));
+		addStatusLine(tooltip);
+		// the parts, a line each
+		float rfDemand = shownRf[1] + shownRf[3];
+		tooltip.add(line((rfDemand > 0 ? Component.translatable("esoterra_core.goggles.cyclotron.cavities",
+			shownCavities, kw(shownRf[0] + shownRf[2]), kw(rfDemand))
+			: Component.translatable("esoterra_core.goggles.cyclotron.cavities_idle", shownCavities))
+			.withStyle(shownCavities < 2 ? ChatFormatting.GOLD : ChatFormatting.GRAY)));
 		Element beam = beam();
 		if (beam != null)
 			tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.beam", beam.displayName(),
-				time(beamTicks())).withStyle(ChatFormatting.GRAY)));
-		if (!wheel.isEmpty())
-			tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.wheel", wheel.getHoverName(),
-				time((long) (wheel.getMaxDamage() - wheel.getDamageValue()) * WEAR_EVERY))
+				time(shownBeamTicks)).withStyle(ChatFormatting.GRAY)));
+		tooltip.add(line((airless ? Component.translatable("esoterra_core.goggles.cyclotron.vacuum_airless")
+			: Component.translatable("esoterra_core.goggles.cyclotron.vacuum", pumpsAtSpeed,
+				CyclotronLayout.PUMPS.length, (int) PUMP_SPEED))
+			.withStyle(vacuum() ? ChatFormatting.GRAY : ChatFormatting.GOLD)));
+		tooltip.add(line((beamline.reaches()
+			? Component.translatable("esoterra_core.goggles.cyclotron.beamline", count("block", beamline.length()),
+				count("quadrupole", beamline.quadrupoles()))
+			: Component.translatable("esoterra_core.goggles.cyclotron.beamline_broken",
+				count("block", beamline.length())))
+			.withStyle(beamline.reaches() ? ChatFormatting.GRAY : ChatFormatting.GOLD)));
+		if (!shownWheel.isEmpty())
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.wheel", shownWheel.getHoverName(),
+				time((long) (shownWheel.getMaxDamage() - shownWheel.getDamageValue()) * WEAR_EVERY))
 				.withStyle(ChatFormatting.GRAY)));
 		if (superconducting())
 			tooltip.add(line(Component.translatable(cold() ? "esoterra_core.goggles.cyclotron.cold"
 				: "esoterra_core.goggles.cyclotron.warm", cryostat.getFluidAmount(), COLD_FROM)
 				.withStyle(cold() ? ChatFormatting.AQUA : ChatFormatting.GOLD)));
-		if (need > 0 || watts > 0)
-			tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.power", kw(watts), kw(need),
-				String.format(Locale.ROOT, "%.0f", volts)).withStyle(ChatFormatting.GRAY)));
-		tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.traps", traps.getCount(),
-			waiting.getCount()).withStyle(ChatFormatting.DARK_GRAY)));
+		else {
+			tooltip.add(line(Component.translatable(coilsHot ? "esoterra_core.goggles.cyclotron.coils_hot"
+				: "esoterra_core.goggles.cyclotron.coils_temperature", Math.round(coilTemperature()),
+				(int) (coilsHot ? COOLED_AT : HOT_AT))
+				.withStyle(coilsHot ? ChatFormatting.RED : ChatFormatting.GRAY)));
+			if (jacket.feed.isEmpty() && jacket.output.isEmpty())
+				tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.jacket_dry")
+					.withStyle(ChatFormatting.DARK_GRAY)));
+			else
+				jacket.addGoggleLines(tooltip);
+			if (need > 0 || draw.watts() > 0)
+				tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.power", kw(draw.watts()),
+					kw(need), String.format(Locale.ROOT, "%.0f", draw.volts())).withStyle(ChatFormatting.GRAY)));
+		}
+		tooltip.add(line(Component.translatable("esoterra_core.goggles.cyclotron.traps", shownTraps, shownWaiting)
+			.withStyle(ChatFormatting.DARK_GRAY)));
 		return true;
 	}
 
-	private static String kw(double w) {
+	/** For Display Links: what it makes and how far it is, or else how it stands. */
+	public List<MutableComponent> displayLines() {
+		ItemStack making = making();
+		MutableComponent state = Component.translatable("esoterra_core.goggles.cyclotron.status." + status.key());
+		if (making.isEmpty())
+			return List.of(state);
+		MutableComponent what = Component.translatable("esoterra_core.goggles.cyclotron.making",
+			making.getHoverName(), String.format(Locale.ROOT, "%.0f%%", progress() * 100));
+		if (status != Status.WORKING || atomTicks() <= 0)
+			return List.of(what, state);
+		return List.of(what, Component.translatable("esoterra_core.goggles.cyclotron.next",
+			time((long) Math.ceil(atomTicks() * (1 - progress())))));
+	}
+
+	static String kw(double w) {
 		return String.format(Locale.ROOT, "%.1f kW", w / 1000);
 	}
 
@@ -904,7 +817,12 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 		return minutes / 60 + " h " + minutes % 60 + " min";
 	}
 
-	private static MutableComponent line(Component text) {
+	/** A count of things, one or many: "1 block", "2 blocks". */
+	private static MutableComponent count(String thing, int n) {
+		return Component.translatable("esoterra_core.goggles.cyclotron." + thing + (n == 1 ? "" : "s"), n);
+	}
+
+	static MutableComponent line(Component text) {
 		return Component.literal("    ").append(text);
 	}
 
@@ -913,80 +831,88 @@ public class CyclotronBlockEntity extends ElectricBlockEntity implements IHaveGo
 	@Override
 	protected void write(CompoundTag tag, boolean clientPacket) {
 		super.write(tag, clientPacket);
-		tag.put("Wheel", wheel.save(new CompoundTag()));
-		tag.put("Feed", feed.save(new CompoundTag()));
-		tag.put("Traps", traps.save(new CompoundTag()));
-		tag.put("Waiting", waiting.save(new CompoundTag()));
-		tag.put("FeedTank", feedTank.writeToNBT(new CompoundTag()));
 		tag.put("Cryostat", cryostat.writeToNBT(new CompoundTag()));
 		tag.put("BoilOff", boilOff.writeToNBT(new CompoundTag()));
-		tag.putInt("Burning", burning == null ? 0 : burning.number());
-		tag.putInt("BeamLeft", beamLeft);
+		CompoundTag jacketTag = new CompoundTag();
+		jacket.write(jacketTag);
+		tag.put("Jacket", jacketTag);
+		tag.putFloat("Warmed", warmed);
+		if (!Float.isNaN(coilTemperature))
+			tag.putFloat("CoilTemperature", coilTemperature);
+		tag.putBoolean("CoilsHot", coilsHot);
 		tag.putInt("Progress", progress);
 		if (progressFor != null)
 			tag.putString("ProgressFor", progressFor.toString());
 		tag.putInt("Wear", wear);
 		tag.putInt("BoilIn", boilIn);
-		tag.putDouble("Ohms", ohms);
+		draw.write(tag);
 		tag.putString("Status", status.name());
 		if (clientPacket) {
-			tag.putFloat("Watts", watts);
+			tag.putFloat("Watts", draw.watts());
 			tag.putFloat("Need", need);
-			tag.putFloat("Volts", volts);
+			tag.putFloat("Volts", draw.volts());
 			tag.putFloat("ShownProgress", progress());
-			ItemStack making = making();
-			tag.put("Making", making.save(new CompoundTag()));
-			Element beam = beam();
-			tag.putInt("Beam", beam == null ? 0 : beam.number());
-			tag.putInt("AtomTicks", recipe == null ? 0 : recipe.ticks());
+			tag.put("Making", making().save(new CompoundTag()));
+			tag.putInt("Beam", shownBeam);
+			tag.putInt("AtomTicks", atomTicks());
+			tag.putLong("BeamTicks", shownBeamTicks);
+			tag.put("Wheel", shownWheel.save(new CompoundTag()));
+			tag.putInt("Traps", shownTraps);
+			tag.putInt("Waiting", shownWaiting);
+			tag.putInt("Cavities", shownCavities);
+			for (int i = 0; i < 4; i++)
+				tag.putFloat("Rf" + i, shownRf[i]);
+			tag.putInt("Pumps", pumpsAtSpeed);
+			tag.putBoolean("Airless", airless);
+			tag.putString("Line", beamline.problem().name());
+			tag.putInt("LineLength", beamline.length());
+			tag.putInt("Quadrupoles", beamline.quadrupoles());
 		}
 	}
 
 	@Override
 	protected void read(CompoundTag tag, boolean clientPacket) {
 		super.read(tag, clientPacket);
-		wheel = ItemStack.of(tag.getCompound("Wheel"));
-		feed = ItemStack.of(tag.getCompound("Feed"));
-		traps = ItemStack.of(tag.getCompound("Traps"));
-		waiting = ItemStack.of(tag.getCompound("Waiting"));
-		feedTank.readFromNBT(tag.getCompound("FeedTank"));
 		cryostat.readFromNBT(tag.getCompound("Cryostat"));
 		boilOff.readFromNBT(tag.getCompound("BoilOff"));
-		int number = tag.getInt("Burning");
-		burning = number <= 0 ? null : PeriodicTable.get(number);
-		beamLeft = tag.getInt("BeamLeft");
+		jacket.read(tag.getCompound("Jacket"));
+		warmed = tag.getFloat("Warmed");
+		coilTemperature = tag.contains("CoilTemperature") ? tag.getFloat("CoilTemperature") : Float.NaN;
+		coilsHot = tag.getBoolean("CoilsHot");
 		progress = tag.getInt("Progress");
 		progressFor = tag.contains("ProgressFor") ? ResourceLocation.tryParse(tag.getString("ProgressFor")) : null;
 		wear = tag.getInt("Wear");
 		boilIn = tag.contains("BoilIn") ? tag.getInt("BoilIn") : BOIL_EVERY;
-		ohms = tag.contains("Ohms") ? tag.getDouble("Ohms") : START_OHMS;
+		draw.read(tag);
 		try {
 			status = Status.valueOf(tag.getString("Status"));
 		} catch (IllegalArgumentException e) {
-			status = Status.NO_TARGET;
+			status = Status.NO_INJECTOR;
 		}
 		// what a client is told, or a Ponder scene setting what it shows (its beam marks one)
 		if (clientPacket || tag.contains("Beam")) {
-			watts = tag.getFloat("Watts");
+			draw.shown(tag.getFloat("Watts"), tag.getFloat("Volts"));
 			need = tag.getFloat("Need");
-			volts = tag.getFloat("Volts");
 			shownProgress = tag.getFloat("ShownProgress");
 			shownResult = ItemStack.of(tag.getCompound("Making"));
 			shownBeam = tag.getInt("Beam");
 			shownAtomTicks = tag.getInt("AtomTicks");
+			shownBeamTicks = tag.getLong("BeamTicks");
+			shownWheel = ItemStack.of(tag.getCompound("Wheel"));
+			shownTraps = tag.getInt("Traps");
+			shownWaiting = tag.getInt("Waiting");
+			shownCavities = tag.getInt("Cavities");
+			for (int i = 0; i < 4; i++)
+				shownRf[i] = tag.getFloat("Rf" + i);
+			pumpsAtSpeed = tag.getInt("Pumps");
+			airless = tag.getBoolean("Airless");
+			Beamline.Problem problem;
+			try {
+				problem = Beamline.Problem.valueOf(tag.getString("Line"));
+			} catch (IllegalArgumentException e) {
+				problem = Beamline.Problem.NOTHING;
+			}
+			beamline = new Beamline.Walk(problem, null, null, tag.getInt("LineLength"), tag.getInt("Quadrupoles"));
 		}
-	}
-
-	/** What it holds goes when it does: the wheel, the feed, the traps empty and filled. */
-	@Override
-	public void destroy() {
-		super.destroy();
-		if (level == null || level.isClientSide)
-			return;
-		for (ItemStack stack : new ItemStack[] { wheel, feed, traps, waiting })
-			if (!stack.isEmpty())
-				Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
-					worldPosition.getZ() + 0.5, stack.copy());
-		wheel = feed = traps = waiting = ItemStack.EMPTY;
 	}
 }

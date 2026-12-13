@@ -1,0 +1,135 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "cavity": "esoterra_core:block/cyclotron/cavity",
+    "cavity_cap": "esoterra_core:block/cyclotron/cavity_cap",
+    "cavity_back": "esoterra_core:block/cyclotron/cavity_back",
+    "amplifier": "esoterra_core:block/cyclotron/amplifier",
+    "chamber": "esoterra_core:block/cyclotron/chamber",
+    "particle": "minecraft:block/copper_block"
+  },
+  "elements": [
+    {
+      "from": [
+        0.5442,
+        6,
+        6
+      ],
+      "to": [
+        15.4558,
+        6,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            4.5,
+            3.7279,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.1299,
+        5,
+        4
+      ],
+      "to": [
+        15.8701,
+        5,
+        6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            7.25,
+            3.935,
+            7.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        5,
+        4
+      ],
+      "to": [
+        16,
+        16,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cavity_cap",
+          "uv": [
+            5.3333,
+            10.6667,
+            10.6667,
+            14.3333
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        9
+      ],
+      "to": [
+        16,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cavity",
+          "uv": [
+            1.75,
+            8.0,
+            5.75,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#cavity",
+          "uv": [
+            1.75,
+            8.0,
+            5.75,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#cavity",
+          "uv": [
+            1.75,
+            10.0,
+            5.75,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#cavity",
+          "uv": [
+            1.75,
+            10.0,
+            5.75,
+            11.0
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

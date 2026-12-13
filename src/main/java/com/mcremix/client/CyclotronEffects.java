@@ -2,6 +2,7 @@ package com.mcremix.client;
 
 import com.mcremix.accelerator.CyclotronBlockEntity;
 import com.mcremix.accelerator.CyclotronLayout;
+import com.mcremix.accelerator.IonInjectorBlockEntity;
 
 import java.lang.ref.WeakReference;
 import java.util.Map;
@@ -23,8 +24,9 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 /**
- * What a cyclotron shows and sounds like on a client, a tick at a time: the resonator's hum while the beam runs, the
- * ion source's sparks in the beam's colour, and on a superconducting one kept cold, wisps of frost falling from the
+ * What a cyclotron shows and sounds like on a client, a tick at a time (0.134.0; since 0.135.0 round its separate
+ * parts): the RF cavities' hum from the magnet while the beam runs, sparks of the beam's colour at the dee chamber's
+ * viewports and the ion source's window, and on a superconducting magnet kept cold, wisps of frost falling from the
  * coils' cryostat.
  */
 public final class CyclotronEffects {
@@ -38,22 +40,15 @@ public final class CyclotronEffects {
 		boolean running = be.running();
 		if (running && !be.isVirtual())
 			Hum.start(be, ModdedSoundEvents.TRANSFORMER_HUM.getMainEvent(), Vec3.atCenterOf(be.getBlockPos()), 0.5f);
-		if (running) {
-			Element beam = be.beam();
-			if (beam != null && r.nextInt(6) == 0) {
-				int c = beam.colour();
-				Vec3 at = be.world(CyclotronLayout.SOURCE_X + (r.nextDouble() - .5) * 5,
-					CyclotronLayout.SOURCE_Y + (r.nextDouble() - .5) * 5, CyclotronLayout.SOURCE_Z + 0.6);
-				level.addParticle(new DustParticleOptions(new Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f,
-					(c & 255) / 255f), 0.6f), at.x, at.y, at.z, 0, 0, 0);
-			}
-			if (r.nextInt(20) == 0) {
-				Vec3 at = be.world(CyclotronLayout.WHEEL_X, CyclotronLayout.WHEEL_Y - 7, 0.4);
-				level.addParticle(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 0, 0.01, 0);
-			}
+		Element beam = be.beam();
+		if (running && beam != null && r.nextInt(8) == 0) {
+			float x = CyclotronLayout.VIEWPORT_X[r.nextInt(CyclotronLayout.VIEWPORT_X.length)];
+			Vec3 at = be.world(x + (r.nextDouble() - .5) * 3, CyclotronLayout.VIEWPORT_Y + (r.nextDouble() - .5) * 3,
+				CyclotronLayout.VIEWPORT_Z - 0.6);
+			level.addParticle(dust(beam.colour()), at.x, at.y, at.z, 0, 0, 0);
 		}
-		// the cryostat's cold: frost falling off the ring's four straight sides, by its two bands of coils, clear of
-		// what sits in the middle of each side (the target chamber, the ion source, the resonator and the viewport)
+		// the cryostat's cold: frost falling off the rings' four straight sides, by their two bands of coils, clear of
+		// the ports in the middle of each side
 		if (be.cold() && r.nextInt(4) == 0) {
 			int side = r.nextInt(4);
 			double along = r.nextBoolean()
@@ -69,6 +64,23 @@ public final class CyclotronEffects {
 			Vec3 away = (xSide ? be.world(across + out, y, along) : be.world(along, y, across + out)).subtract(at);
 			level.addParticle(ParticleTypes.SNOWFLAKE, at.x, at.y, at.z, away.x * 0.02, -0.02, away.z * 0.02);
 		}
+	}
+
+	/** The ion source's sparks, at its window, while the beam runs. */
+	public static void tickInjector(IonInjectorBlockEntity be) {
+		Level level = be.getLevel();
+		if (level == null || be.glow() == 0)
+			return;
+		RandomSource r = level.random;
+		if (r.nextInt(6) != 0)
+			return;
+		Vec3 at = be.window().add((r.nextDouble() - .5) * 0.2, (r.nextDouble() - .5) * 0.2, (r.nextDouble() - .5) * 0.2);
+		level.addParticle(dust(be.glow()), at.x, at.y, at.z, 0, 0, 0);
+	}
+
+	private static DustParticleOptions dust(int c) {
+		return new DustParticleOptions(new Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f),
+			0.6f);
 	}
 
 	/** The hum each cyclotron has playing, so it doesn't start twice. */

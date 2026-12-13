@@ -3,26 +3,63 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "particle": "create:block/industrial_iron_block",
-    "iron_top": "create:block/industrial_iron_block_top",
-    "yoke_low": "esoterra_core:block/cyclotron/yoke_low",
-    "yoke_high": "esoterra_core:block/cyclotron/yoke_high",
-    "pillar": "esoterra_core:block/cyclotron/pillar",
+    "yoke": "esoterra_core:block/cyclotron/yoke",
+    "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
+    "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
     "coil": "esoterra_core:block/cyclotron/coil",
     "coil_top": "esoterra_core:block/cyclotron/coil_top",
     "chamber": "esoterra_core:block/cyclotron/chamber",
-    "steel": "esoterra_core:block/cyclotron/steel",
-    "target": "esoterra_core:block/cyclotron/target_face",
-    "inside": "esoterra_core:block/cyclotron/target_inside",
-    "source": "esoterra_core:block/cyclotron/source_face",
-    "viewport": "esoterra_core:block/cyclotron/viewport",
-    "resonator": "esoterra_core:block/cyclotron/resonator",
-    "resonator_top": "esoterra_core:block/cyclotron/resonator_top",
-    "copper": "minecraft:block/copper_block",
-    "insulator": "esoterra_core:block/arc_furnace/insulator",
-    "brass": "create:block/brass_block"
+    "particle": "esoterra_core:block/cyclotron/yoke"
   },
   "elements": [
+    {
+      "from": [
+        0.0,
+        6,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#yoke",
+          "uv": [
+            8.0,
+            5.0,
+            12.0,
+            7.0
+          ],
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "from": [
+        4.0,
+        0,
+        6
+      ],
+      "to": [
+        16,
+        6,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#coil",
+          "uv": [
+            7.0,
+            0.0,
+            10.0,
+            1.5
+          ]
+        }
+      }
+    },
     {
       "from": [
         0,
@@ -31,101 +68,40 @@
       ],
       "to": [
         16,
-        16,
+        6,
         16
       ],
       "faces": {
-        "north": {
-          "texture": "#yoke_high",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            10.0
-          ],
-          "cullface": "north"
-        },
-        "up": {
-          "texture": "#iron_top",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ],
-          "cullface": "up"
-        },
         "down": {
-          "texture": "#iron_top",
+          "texture": "#yoke_under",
           "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
+            3.2,
+            3.2,
+            6.4,
+            0.0
           ]
         }
       }
     },
     {
       "from": [
-        6,
         0,
-        8
+        14,
+        0
       ],
       "to": [
         16,
-        6,
+        14,
         16
       ],
       "faces": {
-        "north": {
-          "texture": "#coil",
+        "up": {
+          "texture": "#yoke_rim",
           "uv": [
+            3.2,
             0.0,
-            10.0,
-            10.0,
-            16.0
-          ]
-        },
-        "west": {
-          "texture": "#coil",
-          "uv": [
-            8.0,
-            10.0,
-            16.0,
-            16.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        0,
-        15
-      ],
-      "to": [
-        6,
-        6,
-        16
-      ],
-      "faces": {
-        "north": {
-          "texture": "#coil",
-          "uv": [
-            10.0,
-            10.0,
-            16.0,
-            16.0
-          ]
-        },
-        "east": {
-          "texture": "#coil",
-          "uv": [
-            0.0,
-            10.0,
-            1.0,
-            16.0
+            6.4,
+            3.2
           ]
         }
       }

@@ -1,0 +1,71 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "station": "esoterra_core:block/cyclotron/station",
+    "station_parts": "esoterra_core:block/cyclotron/station_parts",
+    "particle": "esoterra_core:block/steel_casing"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        10,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#station_parts",
+          "uv": [
+            11.0,
+            8.0,
+            14.5,
+            10.5
+          ]
+        },
+        "west": {
+          "texture": "#station_parts",
+          "uv": [
+            11.0,
+            10.5,
+            14.5,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#station_parts",
+          "uv": [
+            11.0,
+            10.5,
+            14.5,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#station_parts",
+          "uv": [
+            0.0,
+            12.0,
+            3.5,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#station_parts",
+          "uv": [
+            11.0,
+            10.5,
+            14.5,
+            13.0
+          ]
+        }
+      }
+    }
+  ]
+}

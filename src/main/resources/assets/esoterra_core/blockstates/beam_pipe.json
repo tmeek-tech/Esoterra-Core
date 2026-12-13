@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "esoterra_core:block/beam_pipe"
+    },
+    "axis=x": {
+      "model": "esoterra_core:block/beam_pipe",
+      "y": 90
+    }
+  }
+}

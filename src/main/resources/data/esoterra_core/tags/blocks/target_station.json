@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:target_station",
+    "esoterra_core:target_station_part"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "part": "0",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/ion_injector/part_0"
+      }
+    },
+    {
+      "when": {
+        "part": "0",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/ion_injector/part_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "0",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/ion_injector/part_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "0",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/ion_injector/part_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "esoterra_core:block/ion_injector/part_1"
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "esoterra_core:block/ion_injector/part_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "esoterra_core:block/ion_injector/part_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "part": "1",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "esoterra_core:block/ion_injector/part_1",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "cavity": "esoterra_core:block/cyclotron/cavity",
+    "cavity_cap": "esoterra_core:block/cyclotron/cavity_cap",
+    "cavity_back": "esoterra_core:block/cyclotron/cavity_back",
+    "amplifier": "esoterra_core:block/cyclotron/amplifier",
+    "chamber": "esoterra_core:block/cyclotron/chamber",
+    "particle": "minecraft:block/copper_block"
+  },
+  "elements": [
+    {
+      "from": [
+        -2.7279,
+        11.2721,
+        0
+      ],
+      "to": [
+        12.1838,
+        11.2721,
+        2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            0.0,
+            3.7279,
+            0.5
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          4.7279,
+          11.2721,
+          1.0
+        ]
+      },
+      "forge_data": {
+        "color": "FF8C8C8C"
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -2.435,
+        10.565,
+        2
+      ],
+      "to": [
+        13.3051,
+        10.565,
+        4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            7.25,
+            3.935,
+            7.75
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          5.435,
+          10.565,
+          3.0
+        ]
+      },
+      "forge_data": {
+        "color": "FF8C8C8C"
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        0,
+        5,
+        4
+      ],
+      "to": [
+        11,
+        16,
+        4
+      ],
+      "faces": {
+        "south": {
+          "texture": "#cavity_back",
+          "uv": [
+            10.6667,
+            10.6667,
+            14.3333,
+            14.3333
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        4
+      ],
+      "to": [
+        6,
+        16,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#amplifier",
+          "uv": [
+            5.5,
+            3.5,
+            7.0,
+            7.5
+          ],
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#amplifier",
+          "uv": [
+            7.0,
+            3.5,
+            10.0,
+            7.5
+          ]
+        },
+        "north": {
+          "texture": "#amplifier",
+          "uv": [
+            7.0,
+            11.0,
+            8.5,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#amplifier",
+          "uv": [
+            5.5,
+            7.5,
+            7.0,
+            10.5
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

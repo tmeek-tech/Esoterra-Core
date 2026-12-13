@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "corner=north_east": {
+      "model": "esoterra_core:block/bending_magnet"
+    },
+    "corner=east_south": {
+      "model": "esoterra_core:block/bending_magnet",
+      "y": 90
+    },
+    "corner=south_west": {
+      "model": "esoterra_core:block/bending_magnet",
+      "y": 180
+    },
+    "corner=west_north": {
+      "model": "esoterra_core:block/bending_magnet",
+      "y": 270
+    }
+  }
+}
