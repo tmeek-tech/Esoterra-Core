@@ -154,11 +154,13 @@ public class IonInjectorBlockEntity extends SmartBlockEntity implements IHaveGog
 		return true;
 	}
 
-	/** A tick of beam spent. */
+	/** A tick of beam spent; a second's worth sent to clients, for the goggles' beam left to count down. */
 	void spend() {
 		if (beamLeft > 0)
 			beamLeft--;
 		setChanged();
+		if (beamLeft % 20 == 0)
+			contentsChanged = true;
 	}
 
 	/** Whether the ion source takes this fluid: any beam's element as a fluid, but liquid helium, which cools. */
@@ -179,6 +181,9 @@ public class IonInjectorBlockEntity extends SmartBlockEntity implements IHaveGog
 		if (level == null)
 			return;
 		long now = level.getGameTime();
+		// a new claim is sent to clients at once, for goggles on the part to read its magnet, glowing or not
+		if (!from.equals(cyclotron))
+			changed();
 		cyclotron = from.immutable();
 		claimedUntil = now + RfCavityBlockEntity.CLAIM_HOLDS;
 		if (colour != 0)

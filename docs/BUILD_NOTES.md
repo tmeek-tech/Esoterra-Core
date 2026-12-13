@@ -13292,3 +13292,118 @@ and recipe, the finale and the quests' place are Claude's picks and can change. 
 beam, so the scenes set what a cyclotron shows themselves. A trapped atom never decays, as the trap's text says. Stages
 8 to 10 are not in `docs/FEATURES.md` yet. Esoterra: Depths loaded with it and the jar on a real Forge server were not
 tried. This was the last stage: the goal is whole.
+
+## 175. The cyclotron in separate parts: the magnet, RF cavities, ion injector, turbo pumps, beamline and target station (0.135.0)
+
+Taran's ask on 2026-12-13: "Can you make the cyclotron composed of several multiblock components instead of being one
+closed box? Use high quality textures and models that make it look like a late game feature." On dev d42c4484
+(0.134.0). Cards 143 to 153 (memory: cyclotron-components-cards) went up at about 18:30 UTC; none is answered yet, so
+all of this is built on Claude's pick of each and can change. It takes the place of section 174's closed box (card
+129's pick) and re-asks its vacuum (card 138); the pairs, the wheels, the traps, the helium loop and the rates stay as
+0.134.0 made them. The generator is still `tools/gen_accelerator.py`; the parts' models are shaped in
+`tools/shape_cyclotron.py` and their textures drawn in `tools/art_cyclotron.py`.
+
+- **The parts** (card 143): a cyclotron is a facility now, five multiblocks and the blocks between them: the magnet in
+  the middle, an RF cavity against each side, the ion injector on top, a turbomolecular pump on each back port, a
+  beamline out of the front and the target station at its end. Each multiblock is built of ordinary blocks and forms
+  when its last goes in (a `Blueprint`, as the Arc Furnace is); the magnet's heart does the whole cyclotron's sums and
+  finds the rest at its ports. A part's other blocks hand on to its heart whatever is asked of them, so funnels,
+  chutes, arms and pipes reach it from any side of any block, and goggles read the whole cyclotron from any of them.
+  Broken, a part comes apart into what it was built of, its heart dropping what it held. The shared code is
+  `Footprint`, `FormedBlock`, `FormedHeart`, `FormedPartBlock` and `FormedPartBlockEntity`; 0.134.0's
+  `CyclotronParts` and the RF Resonator are gone.
+- **The magnet** (card 147): eight-sided, five across and three tall: two plates of industrial iron cut at the corners
+  on four return posts, a ring of eight Copper or Superconducting Magnet Coils round each pole, and the Dee Chamber
+  between them, 38 industrial iron, 16 coils and the chamber. Its ports run out to the yoke's edge: the beam's in the
+  middle of its front, an RF cavity's in each side, two pumps' at the back and the injector's in the middle of its top.
+  Its heart, the middle of the upper plate's back, has its two terminals.
+- **RF cavities** (card 148): 13 Copper Casings round an open middle with an RF Amplifier at the foot (four copper
+  sheets, two Power Grid triodes, two Power Grid copper coils and a conductive casing): an eight-sided copper tank on
+  saddles with its tuning drive on top and the amplifier's cabinet at the back, whose valve window glows while it
+  drives. One goes against each side port, its terminals on the amplifier's back.
+- **The ion injector** (card 146): an Ion Source (four steel sheets, a tungsten filament, two glass panes, a fluid pipe
+  and a Power Grid copper coil) on a Copper Magnet Coil, standing on the middle of the magnet's top, the coil focusing
+  its ions down into the dees. It takes the feed as 0.134.0's source did, a nugget's worth or a millibucket of gas for
+  two minutes of beam, up to 1,000 mB in its tank, and its window glows and sparks in the beam's colour while it runs.
+- **The vacuum** (card 145): a Turbomolecular Pump (four steel and three titanium sheets, a shaft and a precision
+  mechanism) on each back port, turned at 256 RPM or faster, its blades spinning; on the moon none is needed. The dee
+  chamber is still vacuum-sealed when made, but no longer holds its vacuum alone.
+- **The beamline** (card 144): Beam Pipes (four from four steel sheets) carry the beam level from the magnet's front to
+  the target station's back, up to 64 blocks; a beam spreads, so more than 4 blocks on end without a Quadrupole Magnet
+  (iron, four copper wires and a beam pipe, painted red) and it is lost against the pipe. A Bending Magnet (iron, two
+  wires and a beam pipe, painted blue) turns it round a corner: placed at a beamline's end it turns right, sneaking
+  left, and between two beamlines it joins them (`Beamline`).
+- **The target station** (card 150): the Target Chamber (steel, a glass pane, titanium and a shaft) on 9 Steel
+  Casings, 4 Blocks of Lead at its corners and two Copper Magnet Coils as the separator magnet before it, the trap port
+  in front. It holds the wheel, up to 16 empty traps and 16 filled ones waiting, takes them by hand or funnel, and puts
+  each filled trap out of its port into a chest, funnel or belt there. Its wheel lies under the chamber's window,
+  turning while the beam runs, and while it runs it gives off 3 a block away on top of its wheel's own.
+- **Power** (card 148): each part is wired on its own: each RF cavity at its amplifier, 1 kW for a light beam or 3 kW
+  for a heavy one, up to 25 A; the magnet at its heart for its copper coils' 6 kW, up to 50 A, superconducting coils
+  drawing nothing. A part on less than 95% of what it is asked waits, and the magnet says which ("Not enough power for
+  the RF cavities"). The totals are 0.134.0's: 8 kW for a light beam on copper coils, 6 kW for a heavy one.
+- **Cooling** (card 149): copper coils warm as they run and want water, cold water or coolant piped through any block
+  of the magnet, coming back out warm, as the Arc Furnace's jacket does; running, they warm about 40 mB of water a
+  second and hold some 38 °C above the air. With nothing to carry their heat away they stop at 120 °C and run again
+  under 80 °C. Superconducting coils are cooled by liquid helium as before.
+- **The look** (card 151): bare metal, the beamline's magnets painted, red quadrupoles and blue bending magnets and
+  separator: the yoke in industrial iron's own palette with a lit edge where a face turns and domed bolts, copper coils
+  banded by steel clamps, a superconducting coil's welded stainless cryostat, stainless ports and chamber. Big faces are
+  drawn whole across their blocks, so a design runs across a part unbroken. **The glow** (card 153): while the beam
+  runs the dee chamber's viewports glow and spark in the beam's colour, and so do the ion source's window and the
+  target's spot and port; the RF amplifiers' valves glow and the pumps' blades spin.
+- **Screens** (card 152): a Display Link on any block of the magnet shows what it makes, how far through the next atom
+  and when it comes, or how it stands, a line each (`CyclotronDisplaySource`). Goggles on any block of any part show
+  the whole cyclotron: the coils, what it makes and when the next atom comes, how it stands, the RF cavities and their
+  draw, the beam and its feed, the pumps at speed, the beamline's length and quadrupoles or where it stops, the wheel
+  and its hours, the coils' heat and water or the helium, the power and the traps.
+- **JEI**: the Accelerating category's catalysts are both magnets and the target station; information pages for the
+  parts and the beamline's blocks. **Ponder**: `cyclotron/intro` ("Building a Cyclotron"): the magnet, the RF cavities,
+  the injector, the pumps, the wiring, the beamline and station, fed, run and an atom out into a chest;
+  `cyclotron/beamline` ("Taking a Cyclotron's beam to its Target Station"): pipes, a beam lost past 4 blocks, a
+  quadrupole, a bending magnet and the station at the end; `cyclotron/helium` ("Keeping a Cyclotron's coils cool"):
+  water pumped from a tank through copper coils and back warm, then superconducting coils on liquid helium in aluminium
+  pipe. `atom_trap/intro` as before.
+- **Quests**: The Accelerator rewritten round the parts, 18 quests (13 before): Magnet Coils, The Dee Chamber, The
+  Cyclotron Magnet, The Ion Injector, The Target Station, RF Cavities, Turbomolecular Pumps, The Beamline, Target
+  Wheels, The Atom Trap, One Atom, Light Beams, Niobium-Titanium, Superconducting Coils, Liquid Helium, Superconducting
+  Cyclotron, Lead and Bismuth, Calcium on the Pile's Metals (22 chapters, 435 quests). The pumps' quest says real ones
+  turn tens of thousands of times a minute (checked: Pfeiffer, Wikipedia).
+- **Fixed on the way** (one review round and the dev client): a target station's wheel was counted twice by radiation,
+  through the heart and again through the slots its other blocks hand on (parts give off nothing of their own now,
+  with a test); goggles on an injector, station or RF cavity said "not part of a cyclotron" when their magnet claimed
+  them waiting, as the claim was never sent to clients; the injector's goggles showed its beam time not counting down;
+  the station's port glow went out with the target chamber out of sight; a stopped pump on the moon read in warning
+  colours; the injector's window glow and sparks were drawn a block above it; the goggles said "1 quadrupoles"; the hot
+  coils' line repeated the status; and the target wheels' tooltips said "A americium target". The Ponder audit found
+  texts over the buttons in all three cyclotron scenes and the cooling scene's pipes ending in the air, all moved. The README's and
+  FEATURES.md's counts: 435 quests, and FEATURES.md's accelerator paragraph rewritten for the parts.
+
+**Checked** on 2026-12-13: `./gradlew build`: `esoterra-core-1.20.1-0.135.0.jar`, 15,052,761 bytes, SHA-256
+`dc68d82d…cc966b689e`, its `mods.toml` 0.135.0, holding the `accelerator` classes and the four Ponder structures, and
+no test code or RF Resonator. GameTests 954 of 954 plain, 954 of 954 with `-Pquests` and 962 of 962 with
+`-Pcompanions`, after the review's fixes; the first plain run of the rebuilt parts failed only where tests still named
+the RF Resonator in the quest book and set a bending magnet on air, both fixed. `AcceleratorTests` has fifteen tests,
+eleven before: each part forms when its last block goes in and comes apart into its blocks and what it held; a whole
+copper cyclotron wired at 400 V runs with its coils at 6 kW and each RF cavity at 1 kW, every glow lit, and puts an
+astatine trap into the chest at its port; built a part at a time the magnet says what it waits on in turn; unwired it
+has no power and at 100 V its coils get 5 of their 6 kW; superconducting coils wait on liquid helium and then on the
+cavities' 3 kW each; copper coils give their heat to water, which comes out warm, and stop past 120 °C; a wheel wears
+bare; hands load and empty the parts; a beamline stops at stone or a crosswise pipe, loses the beam past 4 blocks
+without a quadrupole and reaches a station round a bending magnet; a station's wheel is counted once by radiation; and
+the traps, the pairs, Every Element and helium as before. `AssemblyTests` counts thirteen multiblocks. The generators
+write the same bytes run again (`gen_assets.py`; `gen_quests.py`, 22 chapters and 435 quests). In a dev client the
+Ponder facility set down whole and wired by hand at 400 V ran: "Beam running ... RF cavities: 2 of 2, drawing 2.0 kW of
+2.0 kW ... Pumps at speed: 2 of 2 (256 RPM) ... Beamline: 2 blocks, 1 quadrupole ... Coils: 6.0 kW of 6.0 kW, at 400
+V", astatine traps going out into the chest; dry, its coils reached 120 °C and it stopped, and with water in its jacket
+they held 43 °C. By night its viewports, the injector's window and the target's spot glowed. The Ponder audit played
+the four scenes through, every text keyframed for one run, with no problems on the final scenes. Pictures in
+`builds/screenshots/0.135.0`.
+
+**Known gaps** (not to fix unless asked): cards 143 to 153 are unanswered, so the parts, the beamline's rules, the
+pumps, the injector's place, the magnet's shape, the power, the cooling, the station, the finish, the screens and the
+glow are Claude's picks and can change. A 0.134.0 cyclotron in a world is not carried over (test worlds only). In the
+dev client the facility was set down whole from the Ponder structure and wired by hand, not built block by block (the
+GameTests build each part that way), and the superconducting magnet ran only in the GameTests and Ponder this time.
+GameTests can't see what a client is sent, so the goggles' fixes were checked by reading the code. Esoterra: Depths
+loaded with it and the jar on a real Forge server were not tried.

@@ -27,11 +27,13 @@ public class TurbomolecularPumpBlockEntity extends KineticBlockEntity {
 		boolean added = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		if (!added)
 			tooltip.add(CyclotronBlockEntity.line(Component.translatable("esoterra_core.goggles.turbomolecular_pump")));
-		String key = level != null && Moon.isAirless(level) ? "esoterra_core.goggles.turbomolecular_pump.airless"
+		boolean airless = level != null && Moon.isAirless(level);
+		String key = airless ? "esoterra_core.goggles.turbomolecular_pump.airless"
 			: atSpeed() ? "esoterra_core.goggles.turbomolecular_pump.pumping"
 			: "esoterra_core.goggles.turbomolecular_pump.slow";
+		// on the moon there is nothing to pump, so a stopped pump is fine there too
 		tooltip.add(CyclotronBlockEntity.line(Component.translatable(key, (int) CyclotronBlockEntity.PUMP_SPEED)
-			.withStyle(atSpeed() ? ChatFormatting.GREEN : ChatFormatting.GOLD)));
+			.withStyle(airless || atSpeed() ? ChatFormatting.GREEN : ChatFormatting.GOLD)));
 		return true;
 	}
 }

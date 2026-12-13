@@ -33,6 +33,12 @@ public class TargetStationRenderer extends SafeBlockEntityRenderer<TargetStation
 
 	public TargetStationRenderer(BlockEntityRendererProvider.Context context) {}
 
+	/** Its port window is two blocks in front of the target chamber, so it is drawn with the chamber out of sight. */
+	@Override
+	public boolean shouldRenderOffScreen(TargetStationBlockEntity be) {
+		return true;
+	}
+
 	@Override
 	protected void renderSafe(TargetStationBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer,
 		int light, int overlay) {

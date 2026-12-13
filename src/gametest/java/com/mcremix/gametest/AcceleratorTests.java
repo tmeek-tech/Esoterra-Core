@@ -5,7 +5,9 @@ import static com.mcremix.gametest.ColumnTests.of;
 import static com.mcremix.gametest.GT.p;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -42,6 +44,7 @@ import com.mcremix.element.EveryElement;
 import com.mcremix.element.PeriodicTable;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.lab.FlaskItem;
+import com.mcremix.radiation.Radiation;
 import com.mcremix.radiation.Radioactivity;
 import com.mcremix.registry.ModAccelerator;
 import com.mcremix.registry.ModFluids;
@@ -524,6 +527,31 @@ public class AcceleratorTests {
 			h.assertTrue(!dry.coilsHot(), "cooled under 80 °C, they run again");
 			h.succeed();
 		});
+	}
+
+	/**
+	 * A station gives off its wheel's radiation once, from its target chamber: none of its other blocks, which hand on
+	 * the chamber's slots to funnels, counts the wheel again through them. A californium wheel's 6, not 12.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aStationGivesOffItsWheelOnce(GameTestHelper h) {
+		TargetStationLayout.BLUEPRINT.build(h.getLevel(), h.absolutePos(STATION), Direction.NORTH);
+		load(h, CHAMBER, wheel("californium"));
+		TargetStationBlockEntity station = (TargetStationBlockEntity) h.getBlockEntity(CHAMBER);
+		double own = Radioactivity.of(station.wheel());
+		h.assertTrue(own > 0 && station.radioactivity() == own, "a californium wheel should give off its own: "
+			+ station.radioactivity() + " of " + own);
+		// as radiation counts what the blocks round a player hold: each block entity, each inventory once
+		Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+		double counted = 0;
+		for (int part = 0; part < TargetStationLayout.PARTS; part++) {
+			BlockEntity be = h.getLevel().getBlockEntity(
+				TargetStationLayout.BLUEPRINT.at(h.absolutePos(STATION), part, Direction.NORTH));
+			if (be != null)
+				counted += Radiation.holds(be, seen);
+		}
+		h.assertTrue(Math.abs(counted - own) < 1e-9, "the whole station should give off " + own + ", gives " + counted);
+		h.succeed();
 	}
 
 	/**

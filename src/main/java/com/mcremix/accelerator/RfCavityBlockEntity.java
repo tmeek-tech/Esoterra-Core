@@ -48,6 +48,9 @@ public class RfCavityBlockEntity extends ElectricBlockEntity implements IHaveGog
 	private long claimedUntil;
 	private int syncIn;
 	private boolean wasLit;
+	/** The magnet clients were last told of. */
+	@Nullable
+	private BlockPos sentCyclotron;
 
 	public RfCavityBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -112,8 +115,10 @@ public class RfCavityBlockEntity extends ElectricBlockEntity implements IHaveGog
 		boolean lit = enough();
 		if (getBlockState().getValue(RfCavityBlock.LIT) != lit)
 			level.setBlock(worldPosition, getBlockState().setValue(RfCavityBlock.LIT, lit), Block.UPDATE_CLIENTS);
-		if (lit != wasLit || (demand > 0 || draw.volts() != 0) && --syncIn <= 0) {
+		if (lit != wasLit || !java.util.Objects.equals(cyclotron, sentCyclotron)
+			|| (demand > 0 || draw.volts() != 0) && --syncIn <= 0) {
 			wasLit = lit;
+			sentCyclotron = cyclotron;
 			syncIn = CyclotronBlockEntity.SYNC_EVERY;
 			sendData();
 		}

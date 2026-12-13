@@ -130,6 +130,9 @@ public class TargetStationBlockEntity extends SmartBlockEntity implements IHaveG
 		if (level == null)
 			return;
 		long now = level.getGameTime();
+		// a new claim is sent to clients at once, for goggles on the part to read its magnet, glowing or not
+		if (!from.equals(cyclotron))
+			changed();
 		cyclotron = from.immutable();
 		claimedUntil = now + RfCavityBlockEntity.CLAIM_HOLDS;
 		if (colour != 0)
