@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "cavity": "esoterra_core:block/cyclotron/cavity",
+    "cavity_cap": "esoterra_core:block/cyclotron/cavity_cap",
+    "cavity_back": "esoterra_core:block/cyclotron/cavity_back",
+    "amplifier": "esoterra_core:block/cyclotron/amplifier",
+    "chamber": "esoterra_core:block/cyclotron/chamber",
+    "particle": "minecraft:block/copper_block"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0.5442,
+        0
+      ],
+      "to": [
+        6,
+        15.4558,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#cavity",
+          "uv": [
+            6.5,
+            0.0,
+            10.5,
+            3.7279
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -3,24 +3,14 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "particle": "create:block/industrial_iron_block",
-    "iron_top": "create:block/industrial_iron_block_top",
-    "yoke_low": "esoterra_core:block/cyclotron/yoke_low",
-    "yoke_high": "esoterra_core:block/cyclotron/yoke_high",
-    "pillar": "esoterra_core:block/cyclotron/pillar",
+    "yoke": "esoterra_core:block/cyclotron/yoke",
+    "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
+    "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
     "coil": "esoterra_core:block/cyclotron/coil",
     "coil_top": "esoterra_core:block/cyclotron/coil_top",
     "chamber": "esoterra_core:block/cyclotron/chamber",
-    "steel": "esoterra_core:block/cyclotron/steel",
-    "target": "esoterra_core:block/cyclotron/target_face",
-    "inside": "esoterra_core:block/cyclotron/target_inside",
-    "source": "esoterra_core:block/cyclotron/source_face",
-    "viewport": "esoterra_core:block/cyclotron/viewport",
-    "resonator": "esoterra_core:block/cyclotron/resonator",
-    "resonator_top": "esoterra_core:block/cyclotron/resonator_top",
-    "copper": "minecraft:block/copper_block",
-    "insulator": "esoterra_core:block/arc_furnace/insulator",
-    "brass": "create:block/brass_block"
+    "particle": "esoterra_core:block/cyclotron/yoke"
   },
   "elements": [
     {
@@ -31,74 +21,65 @@
       ],
       "to": [
         16,
+        6,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#yoke_under",
+          "uv": [
+            6.4,
+            12.8,
+            9.6,
+            9.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#yoke_rim",
+          "uv": [
+            6.4,
+            9.6,
+            9.6,
+            12.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        16,
+        0
+      ],
+      "to": [
+        16,
         16,
         16
       ],
       "faces": {
         "up": {
-          "texture": "#iron_top",
+          "texture": "#yoke_top",
           "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
+            6.4,
+            9.6,
+            9.6,
+            12.8
           ],
           "cullface": "up"
-        },
-        "down": {
-          "texture": "#iron_top",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        6,
-        10
-      ],
-      "faces": {
-        "south": {
-          "texture": "#coil",
-          "uv": [
-            0.0,
-            10.0,
-            16.0,
-            16.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        0,
-        10
-      ],
-      "to": [
-        16,
-        6,
-        16
-      ],
-      "faces": {
-        "north": {
-          "texture": "#coil",
-          "uv": [
-            0.0,
-            10.0,
-            16.0,
-            16.0
-          ]
         }
       }
     }

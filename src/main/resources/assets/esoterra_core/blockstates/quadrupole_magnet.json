@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "esoterra_core:block/quadrupole_magnet"
+    },
+    "axis=x": {
+      "model": "esoterra_core:block/quadrupole_magnet",
+      "y": 90
+    }
+  }
+}

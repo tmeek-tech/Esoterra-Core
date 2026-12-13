@@ -1,11 +1,11 @@
-"""The pictures of the accelerator (0.134.0, the element goal's last stage): the cyclotron's blocks, built and formed,
-the target wheels, the niobium-titanium wire and the Atom Trap's parts. gen_accelerator.py writes their models,
-recipes and text and saves these, each a function of the palettes below returning a PIL image.
+"""The pictures of the accelerator (0.134.0, the element goal's last stage): the blocks the cyclotron's parts are
+built of, the target wheels, the niobium-titanium wire and the Atom Trap's parts. gen_accelerator.py writes their
+models, recipes and text and saves these, each a function of the palettes below returning a PIL image; the formed
+parts' pictures, since 0.135.0, are art_cyclotron.py's.
 
-The cyclotron is drawn as what it is built of: its yoke is Create's industrial iron, which it is built from, so the
-formed magnet still reads as those blocks; its coils copper turns banded by steel straps, or a superconducting coil's
-stainless cryostat, welded and bolted; its chamber, pipes and machines steel plate with Create's depth, a lit frame
-round a sunken panel and domed bolts that cast a shadow; the resonator a copper tank, riveted.
+The built blocks are drawn as what they are: a magnet coil copper turns banded by steel straps, or a superconducting
+coil's stainless cryostat, welded and bolted; the dee chamber, ion source and target chamber steel plate with
+Create's depth, a lit frame round a sunken panel and domed bolts that cast a shadow.
 
 A target wheel is a titanium disc seen face on: a hub, a groove, and round its rim the element deposited on it, in
 the colour that element's tooltips draw it in, so a shelf of wheels reads at a glance. The Atom Trap's glass is clear
@@ -95,13 +95,6 @@ def coil_side():
     return painted(16, 16, at)
 
 
-def coil_top():
-    """The turns seen end on from above: fine copper lines in varnish."""
-    def at(x, y):
-        return pick(COPPER, 2 if (x + y) % 3 == 0 else 3)
-    return painted(16, 16, at)
-
-
 def cryostat_side():
     """A superconducting coil's stainless cryostat: brushed plate in a lit frame, a weld seam down one side and a domed
     bolt in each top corner."""
@@ -116,208 +109,6 @@ def cryostat_side():
         px[13, y] = pick(STAINLESS, 6) + (255,)
     bolt(img, 3, 2, STAINLESS, 4)
     bolt(img, 9, 2, STAINLESS, 4)
-    return img
-
-
-def cryostat_top():
-    def at(x, y):
-        return pick(STAINLESS, 5 if (x + 2 * y) % 7 == 0 else 4)
-    return painted(16, 16, at)
-
-
-def chamber_side():
-    """The vacuum chamber's rim, steel, its two halves meeting at a seam along the middle with bolts along it."""
-    img = painted(16, 16, lambda x, y: pick(STEEL, 7 if y == 4 else 3 if y == 8 else 6 if y == 9
-                                             else 2 if y == 11 else 5))
-    for x in (3, 11):
-        bolt(img, x, 6, STEEL, 5)
-    return img
-
-
-def chamber_top():
-    return painted(16, 16, lambda x, y: pick(STEEL, 6 if (x * 3 + y) % 11 == 0 else 5))
-
-
-def target_face():
-    """
-    The target chamber's front, 14 pixels square (texture columns and rows 1 to 14, as the box's face maps them): Create's
-    depth, a lit frame round a dark lip, and in the middle a window ten pixels square, open (clear), through which the
-    wheel is seen turning inside; a rivet in each corner of the frame.
-    """
-    def at(x, y):
-        if not (1 <= x <= 14 and 1 <= y <= 14):
-            return pick(STEEL, 5)
-        if 3 <= x <= 12 and 3 <= y <= 12:
-            return None
-        if (x, y) in ((1, 1), (14, 1), (1, 14), (14, 14)):
-            return pick(STEEL, 9)
-        if y == 1 or x == 1:
-            return pick(STEEL, 8)
-        if y == 14 or x == 14:
-            return pick(STEEL, 3)
-        # the lip round the window: shaded along its top and left, where the frame overhangs it, lit along the others
-        if y == 2 or x == 2:
-            return pick(STEEL, 2)
-        return pick(STEEL, 7)
-    return painted(16, 16, at)
-
-
-def target_inside():
-    """The inside of the target chamber, seen through its window: dull steel, darker deeper in."""
-    return painted(16, 16, lambda x, y: pick(STEEL, 2 if (x + y) % 5 else 1))
-
-
-def source_face():
-    """
-    The ion source's back, 12 pixels square (columns and rows 2 to 13): a lit frame, a plate with a rivet in each corner,
-    and a little window of violet glass (columns and rows 5 to 10) in a dark lip, where the arc glows while it runs.
-    """
-    def at(x, y):
-        if not (2 <= x <= 13 and 2 <= y <= 13):
-            return pick(STEEL, 5)
-        if y == 2 or x == 2:
-            return pick(STEEL, 8)
-        if y == 13 or x == 13:
-            return pick(STEEL, 3)
-        if (x, y) in ((3, 3), (12, 3), (3, 12), (12, 12)):
-            return pick(STEEL, 9)
-        if 5 <= x <= 10 and 5 <= y <= 10:
-            return pick(VIOLET_GLASS, 0 if x == 5 or y == 5 else 2 if (x, y) in ((7, 6), (6, 7)) else 1)
-        if 4 <= x <= 11 and 4 <= y <= 11:
-            return pick(STEEL, 2 if y == 4 or x == 4 else 7)
-        return pick(STEEL, 5)
-    return painted(16, 16, at)
-
-
-def viewport():
-    """
-    The viewport's flange, 8 pixels square (columns and rows 4 to 11): a lit frame, a rivet at each corner, and a round
-    port of glass in a steel ring.
-    """
-    def at(x, y):
-        if not (4 <= x <= 11 and 4 <= y <= 11):
-            return pick(STEEL, 5)
-        if (x, y) in ((5, 5), (10, 5), (5, 10), (10, 10)):
-            return pick(STEEL, 9)
-        if y == 4 or x == 4:
-            return pick(STEEL, 8)
-        if y == 11 or x == 11:
-            return pick(STEEL, 3)
-        d = math.hypot(x + 0.5 - 8, y + 0.5 - 8)
-        if d < 1.6:
-            return pick(GLASS_DARK, 3 if (x, y) == (7, 7) else 2)
-        if d < 2.3:
-            return pick(GLASS_DARK, 1)
-        if d < 3.0:
-            return pick(STEEL, 3 if x + y < 15 else 8)
-        return pick(STEEL, 5)
-    return painted(16, 16, at)
-
-
-def resonator_side():
-    """The RF resonator's copper tank: riveted panels a block tall, lit along their tops."""
-    def at(x, y):
-        if y == 0:
-            return pick(COPPER, 6)
-        if y == 15:
-            return pick(COPPER, 2)
-        if x == 0:
-            return pick(COPPER, 5)
-        if x == 15:
-            return pick(COPPER, 3)
-        if (x in (2, 13)) and y % 4 == 2:
-            return pick(COPPER, 7)
-        if (x in (2, 13)) and y % 4 == 3:
-            return pick(COPPER, 2)
-        return pick(COPPER, 4)
-    return painted(16, 16, at)
-
-
-def yoke(top):
-    """
-    The side of one of the yoke's plates, ten pixels thick, in the colours and depth of Create's industrial iron, which it
-    is built of: a border, a lit frame with a rivet at each end, a dark gap and a mottled panel, a block long. The lower
-    plate's side takes texture rows 6 to 15, the upper's rows 0 to 9, as a face maps rows by height.
-    """
-    first = 0 if top else 6
-    mottle = [5, 6, 5, 7, 6, 5, 6, 7, 5, 6, 6, 5, 7, 6]
-
-    def at(x, y):
-        r = y - first
-        if not 0 <= r <= 9:
-            r = 4
-        if r == 9 or x == 15:
-            return pick(IRON, 1)
-        if r == 0 or x == 0:
-            return pick(IRON, 2)
-        if (x in (1, 14)) and r in (1, 8):
-            return pick(IRON, 9 if r == 1 else 8)
-        if r == 1 or x == 1:
-            return pick(IRON, 6)
-        if r == 8 or x == 14:
-            return pick(IRON, 5)
-        if r in (2, 7) or x in (2, 13):
-            return pick(IRON, 2)
-        return pick(IRON, mottle[(x * 3 + r * 5) % len(mottle)] - (1 if (x + r) % 4 == 0 else 0))
-    return painted(16, 16, at)
-
-
-def pillar():
-    """
-    A corner pillar of the yoke, twelve pixels across (columns 2 to 13), industrial iron running its height: a border down
-    each side, a lit frame with a rivet every half block, a dark gap and a mottled panel; it tiles up and down unbroken.
-    """
-    mottle = [5, 6, 5, 7, 6, 5, 6, 7]
-
-    def at(x, y):
-        if x <= 2:
-            return pick(IRON, 2)
-        if x >= 13:
-            return pick(IRON, 1)
-        if x in (3, 12) and y % 8 == 3:
-            return pick(IRON, 9)
-        if x == 3:
-            return pick(IRON, 6)
-        if x == 12:
-            return pick(IRON, 5)
-        if x in (4, 11):
-            return pick(IRON, 2)
-        return pick(IRON, mottle[(x * 5 + y * 3) % len(mottle)])
-    return painted(16, 16, at)
-
-
-def cryostat():
-    """
-    A superconducting coil's cryostat, round its ring: brushed stainless, welded where each block's plate meets the next
-    (a dark line and a lit one), a pair of domed bolts every half block along the weld; it tiles up and down unbroken,
-    as the coils' sides cross the blocks' edges.
-    """
-    img = painted(16, 16, lambda x, y: pick(STAINLESS, 0 if x == 15 else 6 if x == 0 else
-                                             5 if x in (4, 11) else 4))
-    for y0 in (2, 10):
-        bolt(img, 2, y0, STAINLESS, 4)
-    return img
-
-
-def steel():
-    """Plain steel plate, for the boxes' sides and the pipes: a few faint brush lines, no frame, so any part of it can be
-    cut for a face of any size."""
-    return painted(16, 16, lambda x, y: pick(STEEL, 6 if (x * 7 + y * 3) % 13 == 0 else 5))
-
-
-def resonator():
-    """
-    The RF resonator's copper tank, its west face a block square: Create's depth in copper, a lit frame, a dark gap, the
-    panel, and a domed bolt in each corner; the two terminals are set in its face below its middle.
-    """
-    img = framed(COPPER, 4)
-    for bx, by in ((2, 2), (12, 2), (2, 12), (12, 12)):
-        bolt(img, bx, by, COPPER, 4)
-    return img
-
-
-def resonator_top():
-    img = framed(COPPER, 4)
     return img
 
 
@@ -422,36 +213,6 @@ def dee_block_top():
     img = framed(STEEL, 5)
     for bx, by in ((3, 3), (11, 3), (3, 11), (11, 11), (7, 3), (7, 11), (3, 7), (11, 7)):
         bolt(img, bx, by, STEEL, 5)
-    return img
-
-
-def resonator_block():
-    """The resonator as built: its riveted copper tank, a black Bakelite tuning knob in its face, its pointer lit, and
-    the dial's marks in an arc above it."""
-    img = resonator_side()
-    px = img.load()
-    cx, cy = 8, 9
-    for y in range(4, 14):
-        for x in range(3, 13):
-            d = math.hypot(x + 0.5 - cx, y + 0.5 - cy)
-            if d < 2.9:
-                px[x, y] = pick(BAKELITE, 3 if d > 2.2 and x + y < cx + cy else 2 if d > 2.2 else 1) + (255,)
-    # the pointer, toward the upper left
-    px[7, 8] = (226, 216, 196, 255)
-    px[6, 7] = (226, 216, 196, 255)
-    # the scale: five marks on an arc above the knob
-    for a in (-150, -120, -90, -60, -30):
-        t = math.radians(a)
-        mx, my = int(round(cx - 0.5 + 4.6 * math.cos(t))), int(round(cy - 0.5 + 4.6 * math.sin(t)))
-        px[mx, my] = pick(COPPER, 7) + (255,)
-    return img
-
-
-def resonator_block_top():
-    """Its lid: framed copper, bolted at its corners."""
-    img = framed(COPPER, 4)
-    for bx, by in ((2, 2), (12, 2), (2, 12), (12, 12)):
-        bolt(img, bx, by, COPPER, 4)
     return img
 
 

@@ -350,7 +350,12 @@ def element_quads(el, model, ns, bx=0, by=0):
             normal = rot_axis(rot_axis(normal, "x", -bx), "y", -by)
         tex = model.texture(spec.get("texture"), ns)
         face_light = (spec.get("forge_data") or {}).get("block_light", light)
-        out.append((corners, uvs, tex, normal, "tintindex" in spec, el.get("shade", True), face_light))
+        shade = el.get("shade", True)
+        colour = (spec.get("forge_data") or {}).get("color") or (el.get("forge_data") or {}).get("color")
+        if colour and not shade:                         # Forge's tint, as faces turned 45 degrees are shaded by hand
+            c = int(str(colour), 16) if isinstance(colour, str) else int(colour)
+            shade = ((c >> 16 & 255) + (c >> 8 & 255) + (c & 255)) / 3 / 255
+        out.append((corners, uvs, tex, normal, "tintindex" in spec, shade, face_light))
     return out
 
 
@@ -389,28 +394,41 @@ def camera(view):
     return right, up, fwd
 
 
-def render(quads, textures, view, scale, dark=False, render_type=None):
+def render(quads, textures, view, scale, dark=False, render_type=None, fit=False, cam=None):
     """The quads drawn as the game draws them, cropped round what was drawn: back faces culled, a depth buffer where a
     later face wins at the same depth (so a coplanar glow overlay shows over its base), and transparency by the model's
     render type: cutout drops pixels under alpha 0.1 (cutout_mipped under 0.5) and draws the rest solid, translucent
-    blends (faces far first), solid ignores alpha."""
-    right, up, fwd = camera(view)
-    size = int(34 * scale)
-    img = np.zeros((size, size, 4), np.float32)
-    zbuf = np.full((size, size), np.inf, np.float32)
+    blends (faces far first), solid ignores alpha. A quad may carry its own render type as an eighth item (a scene's
+    blocks each have their model's). Fit sizes the picture to what is drawn, however large (a scene of many blocks);
+    otherwise it is a block and a little more across. cam is (right, up, forward) in place of a named view's."""
+    right, up, fwd = cam or camera(view)
     centre = np.array([8.0, 8.0, 8.0])
     proj = []
     for q in quads:
-        corners, uvs, tex, normal, tint, shade, light = q
-        pts = np.array(corners, np.float64) - centre
-        sx = pts @ right * scale + size / 2
-        sy = -(pts @ up) * scale + size / 2
-        d = pts @ fwd
-        proj.append((float(np.mean(d)), sx, sy, d, q))
+        pts = np.array(q[0], np.float64) - centre
+        proj.append([None, pts @ right * scale, -(pts @ up) * scale, pts @ fwd, q])
+    if fit and proj:
+        lo_x = min(float(p[1].min()) for p in proj) - 2
+        lo_y = min(float(p[2].min()) for p in proj) - 2
+        w = int(math.ceil(max(float(p[1].max()) for p in proj) - lo_x)) + 3
+        h = int(math.ceil(max(float(p[2].max()) for p in proj) - lo_y)) + 3
+        ox, oy = -lo_x, -lo_y
+    else:
+        w = h = int(34 * scale)
+        ox = oy = w / 2
+    img = np.zeros((h, w, 4), np.float32)
+    zbuf = np.full((h, w), np.inf, np.float32)
+    for p in proj:
+        p[1] = p[1] + ox
+        p[2] = p[2] + oy
+        p[0] = float(np.mean(p[3]))
     proj.sort(key=lambda p: -p[0])                       # far first, so blending over what is behind works
-    rt = (render_type or "minecraft:cutout").split(":")[-1]
-    cut = {"cutout": 0.1, "cutout_mipped": 0.5, "translucent": 0.004, "solid": -1.0}.get(rt, 0.1)
-    for _, sx, sy, d, (corners, uvs, tex, normal, tint, shade, light) in proj:
+    rt0 = (render_type or "minecraft:cutout").split(":")[-1]
+    cuts = {"cutout": 0.1, "cutout_mipped": 0.5, "translucent": 0.004, "solid": -1.0}
+    for _, sx, sy, d, q in proj:
+        corners, uvs, tex, normal, tint, shade, light = q[:7]
+        rt = (q[7] or "minecraft:cutout").split(":")[-1] if len(q) > 7 else rt0
+        cut = cuts.get(rt, 0.1)
         if float(np.dot(normal, fwd)) > 1e-6:
             continue                                     # a back face: the game culls it
         e1 = np.array([sx[1] - sx[0], sy[1] - sy[0]])
@@ -418,8 +436,8 @@ def render(quads, textures, view, scale, dark=False, render_type=None):
         det = e1[0] * e2[1] - e1[1] * e2[0]
         if abs(det) < 1e-6:
             continue                                     # seen edge on
-        x0, x1 = int(max(0, math.floor(min(sx)))), int(min(size - 1, math.ceil(max(sx))))
-        y0, y1 = int(max(0, math.floor(min(sy)))), int(min(size - 1, math.ceil(max(sy))))
+        x0, x1 = int(max(0, math.floor(min(sx)))), int(min(w - 1, math.ceil(max(sx))))
+        y0, y1 = int(max(0, math.floor(min(sy)))), int(min(h - 1, math.ceil(max(sy))))
         if x1 < x0 or y1 < y0:
             continue
         gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
@@ -439,7 +457,7 @@ def render(quads, textures, view, scale, dark=False, render_type=None):
         tj = np.clip(np.floor(v / 16 * th - 1e-4 * np.sign(uvs[2][1] - uvs[0][1] + 1e-9)), 0, th - 1).astype(int)
         col = arr[tj, ti].copy()
         depth = d[0] + a * (d[1] - d[0]) + b * (d[3] - d[0])
-        mult = (shade_of(normal) if shade else 1.0)
+        mult = shade_of(normal) if shade is True else 1.0 if shade is False else float(shade)
         if dark:
             mult = GLOW if light else DARK * mult
         col[..., :3] *= mult

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IWI",
+    "WPW",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:plates/iron"
+    },
+    "W": {
+      "tag": "forge:wires/copper"
+    },
+    "P": {
+      "item": "esoterra_core:beam_pipe"
+    },
+    "R": {
+      "tag": "forge:dyes/red"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:quadrupole_magnet"
+  }
+}

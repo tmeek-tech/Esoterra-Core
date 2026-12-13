@@ -14,7 +14,7 @@
 				"6AEF9F7DC91405D5"
 			]
 			description: [
-				"Copper wire wound round iron plates on the Coil Winder makes a magnet coil. Sixteen of them, eight round each of a cyclotron's poles, bend its beam into a circle."
+				"Copper wire wound round iron plates on the Coil Winder makes a magnet coil. Sixteen of them, eight round each of the magnet's poles, bend a cyclotron's beam into a circle, and three more go into its ion injector and target station."
 			]
 			id: "7365A758BA2AD98F"
 			rewards: [ ]
@@ -27,81 +27,207 @@
 				}
 			]
 			title: "Magnet Coils"
-			x: 0.0d
-			y: -1.75d
+			x: 0.875d
+			y: -5.25d
 		}
 		{
 			dependencies: [
 				"3DF657EDB3006F1C"
-				"6AEF9F7DC91405D5"
-				"31DE82C4EFFC4D83"
-				"26629077D11A6817"
 				"77A54992179DB0AA"
 			]
 			description: [
-				"Inside the Dee Chamber, sealed under vacuum when it's made, two hollow electrodes shaped like a D sit back to back. The RF Resonator flips the voltage between them millions of times a second, and the beam gets a kick each time it crosses the gap. The Ion Source makes the beam, and the Target Chamber holds what it hits."
+				"Inside the Dee Chamber, a tank its pumps keep empty of air, two hollow electrodes shaped like a D sit back to back. The voltage between them flips millions of times a second, and the beam gets a kick each time it crosses the gap."
 				""
 				"A faster beam swings wider, so every lap takes just as long and one steady rhythm keeps up with it. That was the whole trick of the first cyclotron, in 1931, and it was 11 cm across."
 			]
-			id: "1664EBEB9FD1C2DD"
+			id: "0714D312793D130E"
 			rewards: [ ]
 			subtitle: "A kick every lap"
 			tasks: [
 				{
-					id: "51700D9113A8D98F"
-					item: "esoterra_core:rf_resonator"
-					type: "item"
-				}
-				{
-					id: "14F7AD632013E1DF"
-					item: "esoterra_core:ion_source"
-					type: "item"
-				}
-				{
-					id: "21C964EF544C7F2F"
+					id: "5DCE1EF9256854F2"
 					item: "esoterra_core:dee_chamber"
 					type: "item"
 				}
-				{
-					id: "7A0745C82FC81D5E"
-					item: "esoterra_core:target_chamber"
-					type: "item"
-				}
 			]
-			title: "The Machines"
-			x: 0.0d
-			y: 0.0d
+			title: "The Dee Chamber"
+			x: 0.875d
+			y: -3.5d
 		}
 		{
 			dependencies: [
 				"7365A758BA2AD98F"
-				"1664EBEB9FD1C2DD"
-				"319C7C5E0FF2477D"
+				"0714D312793D130E"
 			]
 			description: [
-				"A cyclotron is a magnet five blocks square and three high, with its four machines in the middle layer, and it forms as the last block goes in. Copper coils draw 6 kW on top of the resonator's 2, so give it a strong supply."
+				"Industrial Iron round the 16 coils, with the Dee Chamber in their middle, makes a cyclotron's magnet, five blocks square and three high. It forms as the last block goes in, and the rest of the cyclotron stands round it."
+				""
+				"Copper coils draw 6 kW through the two terminals on its back, and warm as they work: pipe water through them and it comes back out warm. Left hot, they stop at 120 °C."
 				""
 				"&7Ponder: the Cyclotron.&r"
 			]
 			id: "1ABB544AA8CC386A"
 			rewards: [ ]
-			shape: "hexagon"
-			size: 1.5d
-			subtitle: "Round and round"
+			subtitle: "Five across, three high"
 			tasks: [
 				{
 					icon: "esoterra_core:cyclotron"
 					id: "50E6584C946F5F67"
 					observe_type: 1
 					timer: 10L
-					title: "Build a cyclotron"
+					title: "Build a cyclotron magnet"
 					to_observe: "#esoterra_core:cyclotron"
 					type: "observation"
 				}
 			]
-			title: "The Cyclotron"
-			x: 1.75d
-			y: -0.875d
+			title: "The Cyclotron Magnet"
+			x: 3.5d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"7365A758BA2AD98F"
+				"31DE82C4EFFC4D83"
+				"77A54992179DB0AA"
+			]
+			description: [
+				"An Ion Source on a magnet coil, standing on the middle of the magnet's top, makes the beam: its hot tungsten filament strips atoms of their electrons, and the coil focuses the ions down into the dees."
+				""
+				"Feed it the beam's element in any pure form, by hand, pipe or funnel. A nugget's worth, or a millibucket of a gas, makes two minutes of beam."
+			]
+			id: "739D1C2082160140"
+			rewards: [ ]
+			subtitle: "Atoms stripped bare"
+			tasks: [
+				{
+					icon: "esoterra_core:ion_injector"
+					id: "59838DE07C68AE6E"
+					observe_type: 1
+					timer: 10L
+					title: "Build an ion injector"
+					to_observe: "#esoterra_core:ion_injector"
+					type: "observation"
+				}
+			]
+			title: "The Ion Injector"
+			x: 3.5d
+			y: -7.0d
+		}
+		{
+			dependencies: [
+				"7365A758BA2AD98F"
+				"76805D734AD34BD5"
+				"417852A32B92B847"
+				"26629077D11A6817"
+			]
+			description: [
+				"A Target Chamber between lead and two magnet coils, on Steel Casings, makes the station at the beamline's end. The beam strikes a target wheel turning in the chamber, and the coils bend what it makes aside into an Atom Trap."
+				""
+				"Filled traps come out of its front, into a chest, a funnel or onto a belt."
+			]
+			id: "46E2880378C16215"
+			rewards: [ ]
+			subtitle: "Where the beam ends"
+			tasks: [
+				{
+					icon: "esoterra_core:target_station"
+					id: "317C473C747F2B6B"
+					observe_type: 1
+					timer: 10L
+					title: "Build a target station"
+					to_observe: "#esoterra_core:target_station"
+					type: "observation"
+				}
+			]
+			title: "The Target Station"
+			x: 3.5d
+			y: -5.25d
+		}
+		{
+			dependencies: [
+				"3DF657EDB3006F1C"
+				"6AEF9F7DC91405D5"
+				"7764484DD0EC790F"
+			]
+			description: [
+				"An RF Amplifier behind 13 copper casings makes an RF cavity, where the voltage that flips the dees rings like a note in a bell. Lay one against each side of the magnet, and wire each amplifier's two terminals across a supply: 1 kW for a light beam, 3 kW for a heavy one."
+			]
+			id: "415C046D7CD845E9"
+			rewards: [ ]
+			subtitle: "Ringing like a bell"
+			tasks: [
+				{
+					icon: "esoterra_core:rf_cavity"
+					id: "3561BD9EE064F07E"
+					observe_type: 1
+					timer: 10L
+					title: "Build an RF cavity"
+					to_observe: "#esoterra_core:rf_cavity"
+					type: "observation"
+				}
+			]
+			title: "RF Cavities"
+			x: 3.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"26629077D11A6817"
+				"77A54992179DB0AA"
+			]
+			description: [
+				"A turbomolecular pump on each of the magnet's back ports knocks the last air out of the dee chamber with spinning titanium blades. Real ones turn tens of thousands of times a minute; these make do with 256 RPM or faster."
+				""
+				"On the moon there's no air left to knock out, so a magnet there needs none."
+			]
+			id: "03153DDAF0148F9D"
+			rewards: [ ]
+			subtitle: "The last of the air"
+			tasks: [
+				{
+					count: 2L
+					id: "718171CEBC634880"
+					item: "esoterra_core:turbomolecular_pump"
+					type: "item"
+				}
+			]
+			title: "Turbomolecular Pumps"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"77A54992179DB0AA"
+				"79D3C636DD73D69C"
+			]
+			description: [
+				"Beam Pipe carries the beam level from the magnet's front port to the target station, up to 64 blocks. A beam's ions all push each other apart, so it spreads as it goes: put a Quadrupole Magnet in it at least every 4 blocks to squeeze it back into a line, and a Bending Magnet at each corner."
+				""
+				"&7Ponder: the Beamline.&r"
+			]
+			id: "142FDE499AE54117"
+			rewards: [ ]
+			subtitle: "Straight and narrow"
+			tasks: [
+				{
+					id: "67A95411A59F8217"
+					item: "esoterra_core:beam_pipe"
+					type: "item"
+				}
+				{
+					id: "545BAF60BC436B52"
+					item: "esoterra_core:quadrupole_magnet"
+					type: "item"
+				}
+				{
+					id: "22EC34831A1A47E2"
+					item: "esoterra_core:bending_magnet"
+					type: "item"
+				}
+			]
+			title: "The Beamline"
+			x: 3.5d
+			y: 1.75d
 		}
 		{
 			dependencies: [
@@ -122,8 +248,8 @@
 				}
 			]
 			title: "Target Wheels"
-			x: 1.75d
-			y: -3.5d
+			x: 6.125d
+			y: -7.0d
 		}
 		{
 			dependencies: [
@@ -132,7 +258,7 @@
 				"3DF657EDB3006F1C"
 			]
 			description: [
-				"Gold-plated rings, two discs sawn from a samarium-cobalt magnet and an etched die, sealed in a glass bottle under vacuum, make a trap whose fields hold a single atom. A cyclotron fills the empty ones put into it."
+				"Gold-plated rings, two discs sawn from a samarium-cobalt magnet and an etched die, sealed in a glass bottle under vacuum, make a trap whose fields hold a single atom. A target station fills the empty ones put into it."
 				""
 				"Atoms of nobelium straight out of an accelerator have been caught in traps like this one at a time, and weighed there, since 2010."
 				""
@@ -149,23 +275,33 @@
 				}
 			]
 			title: "The Atom Trap"
-			x: 3.5d
-			y: -3.5d
+			x: 7.875d
+			y: -7.0d
 		}
 		{
 			dependencies: [
 				"1ABB544AA8CC386A"
+				"739D1C2082160140"
+				"46E2880378C16215"
+				"415C046D7CD845E9"
+				"03153DDAF0148F9D"
+				"142FDE499AE54117"
 				"1FC50203DB389DD3"
 				"5D40F768B78AB98F"
 				"2EA7D0DC0FB655A2"
+				"319C7C5E0FF2477D"
 			]
 			description: [
-				"Feed the cyclotron helium and give it a bismuth wheel and an empty trap. Helium's 2 protons and bismuth's 83 make 85, astatine, about one atom a minute, and every pair works the same way: beam plus target."
+				"Feed the ion injector helium, give the target station a bismuth wheel and empty traps, and power the RF cavities and the coils. Helium's 2 protons and bismuth's 83 make 85, astatine, about one atom a minute, and every pair works the same way: beam plus target."
 				""
 				"The rarest element found in nature was first made just like this, in 1940, by a cyclotron at Berkeley."
+				""
+				"&7Goggles on the magnet say what it's waiting for.&r"
 			]
 			id: "50438D3A160644FF"
 			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
 			subtitle: "Helium on bismuth"
 			tasks: [
 				{
@@ -175,8 +311,8 @@
 				}
 			]
 			title: "One Atom"
-			x: 3.5d
-			y: -0.875d
+			x: 7.0d
+			y: -2.625d
 		}
 		{
 			dependencies: [
@@ -232,8 +368,8 @@
 				}
 			]
 			title: "Light Beams"
-			x: 5.25d
-			y: -0.875d
+			x: 9.625d
+			y: -2.625d
 		}
 		{
 			dependencies: [
@@ -256,8 +392,8 @@
 				}
 			]
 			title: "Niobium-Titanium"
-			x: 0.0d
-			y: 1.75d
+			x: 1.75d
+			y: 5.25d
 		}
 		{
 			dependencies: [
@@ -280,8 +416,8 @@
 				}
 			]
 			title: "Superconducting Coils"
-			x: 1.75d
-			y: 1.75d
+			x: 3.5d
+			y: 5.25d
 		}
 		{
 			dependencies: [
@@ -306,19 +442,21 @@
 				}
 			]
 			title: "Liquid Helium"
-			x: 1.75d
-			y: 3.5d
+			x: 3.5d
+			y: 7.0d
 		}
 		{
 			dependencies: [
-				"1ABB544AA8CC386A"
+				"50438D3A160644FF"
 				"122D8FE22B2572B7"
 				"1574CC6249D99B99"
 			]
 			description: [
-				"Built with superconducting coils, a cyclotron bends beams of calcium, chromium, iron, nickel and zinc, and its coils draw nothing. Pipe liquid helium in to keep them cold: it boils away slowly, and the helium it gives off comes back out to be liquefied again."
+				"Wind the magnet with superconducting coils instead and the same cyclotron bends beams of calcium, chromium, iron, nickel and zinc, while its coils draw nothing. Pipe liquid helium in to keep them cold: it boils away slowly, and the helium it gives off comes back out to be liquefied again."
 				""
-				"&7Goggles on a cyclotron show its helium.&r"
+				"Pipe it in aluminium, nickel, brass or copper: like liquid nitrogen, it cracks steel, iron and PVC."
+				""
+				"&7Goggles on the magnet show its helium.&r"
 			]
 			id: "7D9A4529E7DBEF2E"
 			rewards: [ ]
@@ -331,14 +469,14 @@
 					id: "761BA98F9A0CCC04"
 					observe_type: 2
 					timer: 10L
-					title: "Build a superconducting cyclotron"
+					title: "Build a superconducting cyclotron magnet"
 					to_observe: "esoterra_core:cyclotron_part[superconducting=true]"
 					type: "observation"
 				}
 			]
 			title: "Superconducting Cyclotron"
-			x: 3.5d
-			y: 1.75d
+			x: 7.0d
+			y: 5.25d
 		}
 		{
 			dependencies: [
@@ -392,8 +530,8 @@
 				}
 			]
 			title: "Lead and Bismuth"
-			x: 5.25d
-			y: 1.75d
+			x: 9.625d
+			y: 4.375d
 		}
 		{
 			dependencies: [
@@ -437,8 +575,8 @@
 				}
 			]
 			title: "Calcium on the Pile's Metals"
-			x: 5.25d
-			y: 3.5d
+			x: 9.625d
+			y: 6.125d
 		}
 	]
 	subtitle: [

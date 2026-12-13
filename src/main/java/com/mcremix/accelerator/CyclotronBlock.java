@@ -6,6 +6,7 @@ import org.patryk3211.powergrid.electricity.base.HorizontalElectricBlock;
 import org.patryk3211.powergrid.electricity.base.IDecoratedTerminal;
 import org.patryk3211.powergrid.electricity.base.TerminalBoundingBox;
 
+import com.mcremix.assembly.Blueprint;
 import com.mcremix.registry.ModAccelerator;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -31,28 +32,28 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A cyclotron's core (0.134.0): the RF resonator on its west side, with the cyclotron's two terminals on its outer face,
- * where Power Grid's wires go. It is the cyclotron's Power Grid device and holds everything the cyclotron holds
- * ({@link CyclotronBlockEntity}); its other blocks are {@link CyclotronPartBlock}s. It forms when the last block of a
- * cyclotron goes in ({@link CyclotronLayout}), and taking any block of it away turns the rest back into what they were
- * built from.
+ * A cyclotron magnet's heart (0.135.0): the middle of its upper plate's back, with the magnet's two terminals on its
+ * back face, where Power Grid's wires go to feed copper coils. It is the magnet's Power Grid device and the whole
+ * cyclotron's controller ({@link CyclotronBlockEntity}); the magnet's other blocks are {@link CyclotronPartBlock}s. It
+ * forms when the last block of a magnet goes in ({@link CyclotronLayout}), and taking any block of it away turns the
+ * rest back into what they were built from.
  */
-public class CyclotronBlock extends HorizontalElectricBlock implements IBE<CyclotronBlockEntity> {
+public class CyclotronBlock extends HorizontalElectricBlock implements IBE<CyclotronBlockEntity>, FormedBlock {
 	/** Whether its coils are superconducting ones, which bend any beam but need liquid helium. */
 	public static final BooleanProperty SUPERCONDUCTING = BooleanProperty.create("superconducting");
-	/** Set while the beam runs: the target chamber, the ion source and the viewport glow. */
-	public static final BooleanProperty LIT = BooleanProperty.create("lit");
+	/** Set while the beam runs. */
+	public static final BooleanProperty LIT = FormedPartBlock.LIT;
 
-	/** The terminals on the resonator's outer face, one in front of the other, as drawn facing north. */
+	/** The terminals on the back of the upper plate, side by side, as drawn facing north. */
 	private static final TerminalBoundingBox[] TERMINALS = {
-		new TerminalBoundingBox(IDecoratedTerminal.CONNECTOR, 0, 7, 3, 1, 11, 7),
-		new TerminalBoundingBox(IDecoratedTerminal.CONNECTOR, 0, 7, 9, 1, 11, 13) };
+		new TerminalBoundingBox(IDecoratedTerminal.CONNECTOR, 3, 8, 15, 7, 12, 16),
+		new TerminalBoundingBox(IDecoratedTerminal.CONNECTOR, 9, 8, 15, 13, 12, 16) };
 
 	public CyclotronBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(defaultBlockState().setValue(SUPERCONDUCTING, false).setValue(LIT, false));
 		setTerminalCollection(horizontalNorthTerminals(this, TERMINALS,
-			CyclotronLayout.shape(CyclotronLayout.CORE, Direction.NORTH)));
+			CyclotronLayout.MAGNET.shape(CyclotronLayout.HEART, Direction.NORTH)));
 	}
 
 	@Override
@@ -61,46 +62,63 @@ public class CyclotronBlock extends HorizontalElectricBlock implements IBE<Cyclo
 		builder.add(SUPERCONDUCTING, LIT);
 	}
 
-	/** It takes any of Power Grid's wires: it draws up to 50 A. */
+	/** It takes any of Power Grid's wires: copper coils draw 6 kW. */
 	@Override
 	public boolean accepts(ItemStack wireStack) {
 		return true;
 	}
 
-	public static Direction facing(BlockState state) {
+	@Override
+	public Footprint footprint() {
+		return CyclotronLayout.MAGNET;
+	}
+
+	@Override
+	public int heart() {
+		return CyclotronLayout.HEART;
+	}
+
+	@Override
+	public int part(BlockState state) {
+		return CyclotronLayout.HEART;
+	}
+
+	@Override
+	public Direction facing(BlockState state) {
 		return state.getValue(HORIZONTAL_FACING);
 	}
 
-	/** The cyclotron's square's lowest north-west corner. */
-	public static BlockPos origin(BlockPos core, BlockState state) {
-		return CyclotronLayout.origin(core, CyclotronLayout.CORE, facing(state));
+	@Override
+	public Blueprint blueprint(BlockState state) {
+		return CyclotronLayout.blueprint(state);
 	}
 
 	@Override
 	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
 		BlockHitResult hit) {
-		return CyclotronParts.use(level, pos, player, hand, hit);
+		return level.getBlockEntity(pos) instanceof CyclotronBlockEntity be ? be.use(player, hand)
+			: InteractionResult.PASS;
 	}
 
 	/**
-	 * Taking it away turns the rest of the cyclotron back into what it was built from, and it drops the resonator built
-	 * into its place. Not while moving, when Create lifts a contraption's blocks one at a time.
+	 * Taking it away turns the rest of the magnet back into what it was built from. Not while moving, when Create lifts
+	 * a contraption's blocks one at a time.
 	 */
 	@Override
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-		CyclotronLayout.blueprint(state).removed(state, level, pos, newState, moving);
-		// Power Grid's block hands this on to the block entity, which drops what the cyclotron holds
+		blueprint(state).removed(state, level, pos, newState, moving);
+		// Power Grid's block hands this on to the block entity, which lets go of its liquids
 		super.onRemove(state, level, pos, newState, moving);
 	}
 
 	@Override
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-		return CyclotronLayout.blueprint(state).drops(state, params);
+		return blueprint(state).drops(state, params);
 	}
 
 	@Override
 	public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return CyclotronLayout.shape(CyclotronLayout.CORE, facing(state));
+		return CyclotronLayout.MAGNET.shape(CyclotronLayout.HEART, facing(state));
 	}
 
 	@Override
@@ -111,7 +129,7 @@ public class CyclotronBlock extends HorizontalElectricBlock implements IBE<Cyclo
 	@Override
 	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
 		Player player) {
-		return CyclotronLayout.blueprint(state).pick(state);
+		return blueprint(state).pick(state);
 	}
 
 	@Override

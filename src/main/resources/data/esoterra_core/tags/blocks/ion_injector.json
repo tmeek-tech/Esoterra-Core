@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:ion_injector",
+    "esoterra_core:ion_injector_part"
+  ]
+}

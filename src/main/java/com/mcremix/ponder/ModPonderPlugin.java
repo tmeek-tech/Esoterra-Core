@@ -221,13 +221,19 @@ public class ModPonderPlugin implements PonderPlugin {
 			.addStoryBoard("radioisotope_generator/intro", RtgScenes::intro, PowerGridPonderTags.ELECTRIC_DEVICES);
 		entries.forComponents(ModPileUses.POLONIUM_HEATER)
 			.addStoryBoard("polonium_heater/intro", RtgScenes::heater, HEAT);
-		// (0.134.0) the accelerator: a cyclotron built and run, a superconducting one kept cold by liquid helium, and the
-		// Atom Trap, for the machines, the coils, the wheels and the traps
-		entries.forComponents(ModAccelerator.CYCLOTRON_ITEM, ModAccelerator.RF_RESONATOR, ModAccelerator.ION_SOURCE,
-				ModAccelerator.DEE_CHAMBER, ModAccelerator.TARGET_CHAMBER, ModAccelerator.COPPER_MAGNET_COIL,
-				ModAccelerator.TARGET_WHEEL)
+		// (0.134.0; its parts since 0.135.0) the accelerator: a cyclotron's parts built round its magnet, its beamline
+		// to the target station, a superconducting one kept cold by liquid helium, and the Atom Trap
+		entries.forComponents(ModAccelerator.CYCLOTRON_ITEM, ModAccelerator.RF_CAVITY_ITEM,
+				ModAccelerator.ION_INJECTOR_ITEM, ModAccelerator.RF_AMPLIFIER, ModAccelerator.ION_SOURCE,
+				ModAccelerator.DEE_CHAMBER, ModAccelerator.COPPER_MAGNET_COIL, ModAccelerator.TURBOMOLECULAR_PUMP)
 			.addStoryBoard("cyclotron/intro", AcceleratorScenes::cyclotron, PowerGridPonderTags.ELECTRIC_DEVICES)
+			.addStoryBoard("cyclotron/beamline", AcceleratorScenes::beamline)
 			.addStoryBoard("cyclotron/helium", AcceleratorScenes::helium, PowerGridPonderTags.ELECTRIC_DEVICES);
+		entries.forComponents(ModAccelerator.TARGET_STATION_ITEM, ModAccelerator.TARGET_CHAMBER,
+				ModAccelerator.BEAM_PIPE, ModAccelerator.QUADRUPOLE_MAGNET, ModAccelerator.BENDING_MAGNET,
+				ModAccelerator.TARGET_WHEEL)
+			.addStoryBoard("cyclotron/beamline", AcceleratorScenes::beamline)
+			.addStoryBoard("cyclotron/intro", AcceleratorScenes::cyclotron, PowerGridPonderTags.ELECTRIC_DEVICES);
 		entries.forComponents(ModAccelerator.SUPERCONDUCTING_CYCLOTRON_ITEM, ModAccelerator.SUPERCONDUCTING_MAGNET_COIL,
 				ModFluids.chemical(Chemical.LIQUID_HELIUM).bucket())
 			.addStoryBoard("cyclotron/helium", AcceleratorScenes::helium, PowerGridPonderTags.ELECTRIC_DEVICES)

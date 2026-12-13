@@ -1,0 +1,110 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "cavity": "esoterra_core:block/cyclotron/cavity",
+    "cavity_cap": "esoterra_core:block/cyclotron/cavity_cap",
+    "cavity_back": "esoterra_core:block/cyclotron/cavity_back",
+    "amplifier": "esoterra_core:block/cyclotron/amplifier",
+    "chamber": "esoterra_core:block/cyclotron/chamber",
+    "particle": "minecraft:block/copper_block"
+  },
+  "elements": [
+    {
+      "from": [
+        -2.7279,
+        4.7279,
+        0
+      ],
+      "to": [
+        12.1838,
+        4.7279,
+        2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            6.5,
+            3.7279,
+            7.0
+          ]
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          4.7279,
+          4.7279,
+          1.0
+        ]
+      },
+      "forge_data": {
+        "color": "FFCCCCCC"
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -2.435,
+        5.435,
+        2
+      ],
+      "to": [
+        13.3051,
+        5.435,
+        4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            7.25,
+            3.935,
+            7.75
+          ]
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          5.435,
+          5.435,
+          3.0
+        ]
+      },
+      "forge_data": {
+        "color": "FFCCCCCC"
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        0,
+        0,
+        4
+      ],
+      "to": [
+        11,
+        11,
+        4
+      ],
+      "faces": {
+        "south": {
+          "texture": "#cavity_back",
+          "uv": [
+            10.6667,
+            1.6667,
+            14.3333,
+            5.3333
+          ]
+        }
+      }
+    }
+  ]
+}

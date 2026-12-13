@@ -1,0 +1,170 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "cavity": "esoterra_core:block/cyclotron/cavity",
+    "cavity_cap": "esoterra_core:block/cyclotron/cavity_cap",
+    "cavity_back": "esoterra_core:block/cyclotron/cavity_back",
+    "amplifier": "esoterra_core:block/cyclotron/amplifier",
+    "chamber": "esoterra_core:block/cyclotron/chamber",
+    "particle": "minecraft:block/copper_block"
+  },
+  "elements": [
+    {
+      "from": [
+        3.8162,
+        11.2721,
+        6
+      ],
+      "to": [
+        18.7279,
+        11.2721,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            4.5,
+            3.7279,
+            7.0
+          ]
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          11.2721,
+          11.2721,
+          11.0
+        ]
+      },
+      "forge_data": {
+        "color": "FF8C8C8C"
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        2.6949,
+        10.565,
+        4
+      ],
+      "to": [
+        18.435,
+        10.565,
+        6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            7.25,
+            3.935,
+            7.75
+          ]
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          10.565,
+          10.565,
+          5.0
+        ]
+      },
+      "forge_data": {
+        "color": "FF8C8C8C"
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        5,
+        5,
+        4
+      ],
+      "to": [
+        16,
+        16,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cavity_cap",
+          "uv": [
+            10.6667,
+            10.6667,
+            14.3333,
+            14.3333
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        0,
+        9
+      ],
+      "to": [
+        16,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cavity",
+          "uv": [
+            5.75,
+            8.0,
+            7.5,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            8.0,
+            1.75,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            10.0,
+            1.75,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#cavity",
+          "uv": [
+            7.5,
+            8.0,
+            8.5,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            10.0,
+            1.75,
+            11.0
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

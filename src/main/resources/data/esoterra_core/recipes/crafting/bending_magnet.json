@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "WPW",
+    "IBI"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:plates/iron"
+    },
+    "W": {
+      "tag": "forge:wires/copper"
+    },
+    "P": {
+      "item": "esoterra_core:beam_pipe"
+    },
+    "B": {
+      "tag": "forge:dyes/blue"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:bending_magnet"
+  }
+}

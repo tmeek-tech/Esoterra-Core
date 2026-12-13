@@ -879,7 +879,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 430 quests in 22 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 435 quests in 22 chapters, each about one thing (the Hearth, Steel,
 Electricity, Electrolysis, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
@@ -906,20 +906,27 @@ hydrogen, helium-3, nitrogen, oxygen, neon, chlorine, argon, krypton or xenon, a
 in a nickel cylinder. Rubidium and caesium, which catch fire in air, are sealed in glass ampoules too, 10 mB of the
 molten metal in each.
 
-**The accelerator.** Astatine, francium and mendelevium to oganesson are made in a **Cyclotron**, a magnet five blocks
-square and three high: 39 blocks of Create's industrial iron, sixteen magnet coils, and in its middle layer a Dee
-Chamber with a Target Chamber in front, an Ion Source behind and an RF Resonator on one side, forming when its last
-block goes in and turning back into its blocks when one is broken. The resonator's two terminals take Power Grid wire:
-2 kW for a light beam (helium to oxygen) and 6 kW for a heavy one (calcium to zinc), and copper coils 6 kW more, drawn
-as a power supply draws it, up to 50 A. Copper coils bend only light beams; **superconducting coils** of
-niobium-titanium wire bend any, but only cold, in liquid helium (squeezed and let through the Expansion Valve chilled
-by liquid hydrogen): the cryostat boils a millibucket every five seconds and gives the helium back to be pumped away.
-The ion source burns any pure form of the beam's element, a nugget's worth or a millibucket of gas making two minutes
-of beam. The target is a titanium **Target Wheel** coated on a Deployer with gold, lead, bismuth or one of the pile's
-actinides, worn bare in about six hours of beam. Beam and target add up (helium's 2 protons and bismuth's 83 make
-astatine's 85), an atom every one to sixty minutes of beam as the real odds were long, coming steadily as the goggles
-show, each caught in an empty **Atom Trap** and pushed out of the port in front of the target chamber into a chest,
-funnel or belt. While the beam runs the target chamber gives off a strong radiation. An Atom Trap is a sealed glass cell
+**The accelerator.** Astatine, francium and mendelevium to oganesson are made in a **Cyclotron**, five multiblocks
+that each form when their last block goes in and turn back into their blocks when one is broken. Its **Magnet**,
+eight-sided, five across and three tall, is 38 blocks of Create's industrial iron round sixteen magnet coils and a Dee
+Chamber. Against each side lies an **RF Cavity**, thirteen copper casings with an RF Amplifier at its foot; on top
+stands the **Ion Injector**, an Ion Source on a magnet coil; on each back port a **Turbomolecular Pump** turns at 256
+RPM or faster (none is needed on the moon); and out of its front a **beamline** of Beam Pipes, red Quadrupole Magnets
+at least every four blocks and blue Bending Magnets at its corners, level and up to 64 blocks long, takes the beam to
+a **Target Station**, a Target Chamber between lead and two magnet coils on steel casings. Each part takes Power Grid
+wire on its own: each RF cavity 1 kW for a light beam (helium to oxygen) and 3 kW for a heavy one (calcium to zinc),
+and copper coils 6 kW through the magnet's two terminals, drawn as a power supply draws it. Copper coils bend only
+light beams, and warm as they run: water, cold water or coolant piped through the magnet comes back warm, and left hot
+they stop at 120 °C until they cool. **Superconducting coils** of niobium-titanium wire bend any beam and draw
+nothing, but only cold, in liquid helium (squeezed and let through the Expansion Valve chilled by liquid hydrogen):
+the cryostat boils a millibucket every five seconds and gives the helium back to be pumped away. The ion injector
+burns any pure form of the beam's element, a nugget's worth or a millibucket of gas making two minutes of beam. The
+target is a titanium **Target Wheel** coated on a Deployer with gold, lead, bismuth or one of the pile's actinides,
+worn bare in about six hours of beam. Beam and target add up (helium's 2 protons and bismuth's 83 make astatine's 85),
+an atom every one to sixty minutes of beam as the real odds were long, coming steadily as the goggles or a Display
+Link show, each caught in an empty **Atom Trap** and pushed out of the station's front into a chest, funnel or belt.
+While the beam runs the station gives off a strong radiation and the magnet's viewports, the injector's and the
+station's windows glow in the beam's colour. An Atom Trap is a sealed glass cell
 between two samarium-cobalt discs, with gold-plated ring electrodes round it and an etched die under it; it stands or
 hangs like a lantern, a filled one glowing faintly with its atom tracing loops in its element's colour, in the hand
 too, and broken it drops as it was.

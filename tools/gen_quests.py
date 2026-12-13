@@ -1933,49 +1933,85 @@ c.q('rtg', 7, 3.5, 'Nuclear Battery', 'Power with no fuel', [
 	deps=['heat_source', 'couples', 'aluminium:aluminium', 'steel:steel'], **MILESTONE)
 
 # ---------------------------------------------------------------- 18. The Accelerator
-# (0.134.0) the element goal's last stage (gen_accelerator; card 142's pick, a chapter of its own after The Pile): along
-# the top, the copper cyclotron from its coils and machines, with the wheels and the trap over it meeting at the first
-# atom and the light beams after it; along the bottom, niobium-titanium and liquid helium to the superconducting
-# cyclotron and its heavy beams
+# (0.134.0) the element goal's last stage (gen_accelerator; card 142's pick, a chapter of its own after The Pile).
+# (0.135.0) the cyclotron is five multiblocks standing round its magnet (cards 143-153): down the middle, the magnet and
+# the parts round it, the magnet from its coils and dee chamber on the left, meeting with the wheels and the trap at the
+# first atom and the light beams after it; along the bottom, niobium-titanium and liquid helium to the superconducting
+# magnet and its heavy beams
 c = Chapter('accelerator', 'The Accelerator', 'One atom at a time', 'esoterra_core:cyclotron')
-c.q('copper_coil', 0, -1, 'Magnet Coils', 'Copper round iron', [
+c.q('copper_coil', 0.5, -3, 'Magnet Coils', 'Copper round iron', [
 	"Copper wire wound round iron plates on the Coil Winder makes a magnet coil. Sixteen of them, eight round each of "
-	"a cyclotron's poles, bend its beam into a circle.",
+	"the magnet's poles, bend a cyclotron's beam into a circle, and three more go into its ion injector and target "
+	"station.",
 ], [item('esoterra_core:copper_magnet_coil')], deps=['electricity:coils'])
-c.q('parts', 0, 0, 'The Machines', 'A kick every lap', [
-	"Inside the Dee Chamber, sealed under vacuum when it's made, two hollow electrodes shaped like a D sit back to "
-	"back. The RF Resonator flips the voltage between them millions of times a second, and the beam gets a kick each "
-	"time it crosses the gap. The Ion Source makes the beam, and the Target Chamber holds what it hits.",
+c.q('dee', 0.5, -2, 'The Dee Chamber', 'A kick every lap', [
+	"Inside the Dee Chamber, a tank its pumps keep empty of air, two hollow electrodes shaped like a D sit back to "
+	"back. The voltage between them flips millions of times a second, and the beam gets a kick each time it crosses "
+	"the gap.",
 	"A faster beam swings wider, so every lap takes just as long and one steady rhythm keeps up with it. That was the "
 	"whole trick of the first cyclotron, in 1931, and it was 11 cm across.",
-], [item('esoterra_core:rf_resonator'), item('esoterra_core:ion_source'), item('esoterra_core:dee_chamber'),
-	item('esoterra_core:target_chamber')],
-	deps=['electricity:vacuum', 'electricity:coils', 'hard_metals:tungsten_heater', 'titanium:titanium',
-		'steel:steel'])
-c.q('cyclotron', 1, -0.5, 'The Cyclotron', 'Round and round', [
-	"A cyclotron is a magnet five blocks square and three high, with its four machines in the middle layer, and it "
-	"forms as the last block goes in. Copper coils draw 6 kW on top of the resonator's 2, so give it a strong supply.",
+], [item('esoterra_core:dee_chamber')], deps=['electricity:vacuum', 'steel:steel'])
+c.q('cyclotron', 2, -2, 'The Cyclotron Magnet', 'Five across, three high', [
+	"Industrial Iron round the 16 coils, with the Dee Chamber in their middle, makes a cyclotron's magnet, five blocks "
+	"square and three high. It forms as the last block goes in, and the rest of the cyclotron stands round it.",
+	"Copper coils draw 6 kW through the two terminals on its back, and warm as they work: pipe water through them and "
+	"it comes back out warm. Left hot, they stop at 120 °C.",
 	"@Ponder: the Cyclotron.",
-], [look_tag('#esoterra_core:cyclotron', 'Build a cyclotron', 'esoterra_core:cyclotron')],
-	deps=['copper_coil', 'parts', 'electricity:generator'], **MILESTONE)
-c.q('wheels', 1, -2, 'Target Wheels', 'Spun so it lasts', [
+], [look_tag('#esoterra_core:cyclotron', 'Build a cyclotron magnet', 'esoterra_core:cyclotron')],
+	deps=['copper_coil', 'dee'])
+c.q('injector', 2, -4, 'The Ion Injector', 'Atoms stripped bare', [
+	"An Ion Source on a magnet coil, standing on the middle of the magnet's top, makes the beam: its hot tungsten "
+	"filament strips atoms of their electrons, and the coil focuses the ions down into the dees.",
+	"Feed it the beam's element in any pure form, by hand, pipe or funnel. A nugget's worth, or a millibucket of a "
+	"gas, makes two minutes of beam.",
+], [look_tag('#esoterra_core:ion_injector', 'Build an ion injector', 'esoterra_core:ion_injector')],
+	deps=['copper_coil', 'hard_metals:tungsten_heater', 'steel:steel'])
+c.q('station', 2, -3, 'The Target Station', 'Where the beam ends', [
+	"A Target Chamber between lead and two magnet coils, on Steel Casings, makes the station at the beamline's end. "
+	"The beam strikes a target wheel turning in the chamber, and the coils bend what it makes aside into an Atom Trap.",
+	"Filled traps come out of its front, into a chest, a funnel or onto a belt.",
+], [look_tag('#esoterra_core:target_station', 'Build a target station', 'esoterra_core:target_station')],
+	deps=['copper_coil', 'steel:steel_casing', 'hearth:tin_lead', 'titanium:titanium'])
+c.q('rf', 2, -1, 'RF Cavities', 'Ringing like a bell', [
+	"An RF Amplifier behind 13 copper casings makes an RF cavity, where the voltage that flips the dees rings like a "
+	"note in a bell. Lay one against each side of the magnet, and wire each amplifier's two terminals across a supply: "
+	"1 kW for a light beam, 3 kW for a heavy one.",
+], [look_tag('#esoterra_core:rf_cavity', 'Build an RF cavity', 'esoterra_core:rf_cavity')],
+	deps=['electricity:vacuum', 'electricity:coils', 'bloom_iron:machines'])
+c.q('pumps', 2, 0, 'Turbomolecular Pumps', 'The last of the air', [
+	"A turbomolecular pump on each of the magnet's back ports knocks the last air out of the dee chamber with spinning "
+	"titanium blades. Real ones turn tens of thousands of times a minute; these make do with 256 RPM or faster.",
+	"On the moon there's no air left to knock out, so a magnet there needs none.",
+], [item('esoterra_core:turbomolecular_pump', 2)], deps=['titanium:titanium', 'steel:steel'])
+c.q('beamline', 2, 1, 'The Beamline', 'Straight and narrow', [
+	"Beam Pipe carries the beam level from the magnet's front port to the target station, up to 64 blocks. A beam's "
+	"ions all push each other apart, so it spreads as it goes: put a Quadrupole Magnet in it at least every 4 blocks "
+	"to squeeze it back into a line, and a Bending Magnet at each corner.",
+	"@Ponder: the Beamline.",
+], [item('esoterra_core:beam_pipe'), item('esoterra_core:quadrupole_magnet'), item('esoterra_core:bending_magnet')],
+	deps=['steel:steel', 'electricity:power_grid'])
+c.q('wheels', 3.5, -4, 'Target Wheels', 'Spun so it lasts', [
 	"A Deployer coats a titanium wheel with the target: an ingot of bismuth, lead or gold, a button from the pile, or "
 	"einsteinium's film. Real targets are laid just as thin on titanium foil and spun, so the beam never sits on one "
 	"spot long enough to burn through.",
 ], [item('esoterra_core:bismuth_target_wheel')], deps=['titanium:titanium', 'hearth:bismuth'])
-c.q('trap', 2, -2, 'The Atom Trap', 'Room for one', [
+c.q('trap', 4.5, -4, 'The Atom Trap', 'Room for one', [
 	"Gold-plated rings, two discs sawn from a samarium-cobalt magnet and an etched die, sealed in a glass bottle under "
-	"vacuum, make a trap whose fields hold a single atom. A cyclotron fills the empty ones put into it.",
+	"vacuum, make a trap whose fields hold a single atom. A target station fills the empty ones put into it.",
 	"Atoms of nobelium straight out of an accelerator have been caught in traps like this one at a time, and weighed "
 	"there, since 2010.",
 	"@Ponder: the Atom Trap.",
 ], [item('esoterra_core:atom_trap')], deps=['rare_earths:hot_magnets', 'electricity:dies', 'electricity:vacuum'])
-c.q('astatine', 2, -0.5, 'One Atom', 'Helium on bismuth', [
-	"Feed the cyclotron helium and give it a bismuth wheel and an empty trap. Helium's 2 protons and bismuth's 83 make "
-	"85, astatine, about one atom a minute, and every pair works the same way: beam plus target.",
+c.q('astatine', 4, -1.5, 'One Atom', 'Helium on bismuth', [
+	"Feed the ion injector helium, give the target station a bismuth wheel and empty traps, and power the RF cavities "
+	"and the coils. Helium's 2 protons and bismuth's 83 make 85, astatine, about one atom a minute, and every pair "
+	"works the same way: beam plus target.",
 	"The rarest element found in nature was first made just like this, in 1940, by a cyclotron at Berkeley.",
-], [item('esoterra_core:astatine_atom_trap')], deps=['cyclotron', 'wheels', 'trap', 'radioactivity:leaching'])
-c.q('light', 3, -0.5, 'Light Beams', 'Helium to oxygen', [
+	"@Goggles on the magnet say what it's waiting for.",
+], [item('esoterra_core:astatine_atom_trap')],
+	deps=['cyclotron', 'injector', 'station', 'rf', 'pumps', 'beamline', 'wheels', 'trap', 'radioactivity:leaching',
+		'electricity:generator'], **MILESTONE)
+c.q('light', 5.5, -1.5, 'Light Beams', 'Helium to oxygen', [
 	"The same cyclotron makes seven more: francium from oxygen on gold, and the six elements past fermium from helium, "
 	"boron, carbon, nitrogen and oxygen on the pile's targets. The heavier the atom, the longer it takes, from two "
 	"minutes to a quarter of an hour.",
@@ -1983,39 +2019,40 @@ c.q('light', 3, -0.5, 'Light Beams', 'Helium to oxygen', [
 	'rutherfordium', 'dubnium', 'seaborgium')],
 	deps=['astatine', 'liquid_air:oxygen', 'liquid_air:nitrogen', 'electrolysis:boron', 'pile:es_fm', 'pile:am_cm',
 		'pile:bk_cf'])
-c.q('nbti', 0, 1, 'Niobium-Titanium', 'Wire with no resistance', [
+c.q('nbti', 1, 3, 'Niobium-Titanium', 'Wire with no resistance', [
 	"A niobium button pressed onto a titanium ingot and melted into one in the Arc Furnace is niobium-titanium, and "
 	"the Coil Winder draws it into wire inside copper. Below about -264 °C it carries current with no resistance at "
 	"all, so a magnet wound of it, like those in most MRI scanners, takes no power to run as long as it's kept that "
 	"cold.",
 ], [item('esoterra_core:niobium_titanium_wire')],
 	deps=['rare_earths:niobium_tantalum', 'titanium:titanium', 'titanium:arc', 'electricity:coils'])
-c.q('sc_coil', 1, 1, 'Superconducting Coils', 'Wire in a cryostat', [
+c.q('sc_coil', 2, 3, 'Superconducting Coils', 'Wire in a cryostat', [
 	"Niobium-titanium wire sealed under vacuum in a cryostat of steel and aluminium is a superconducting coil. It bends "
 	"beams too stiff for copper, calcium's to zinc's, and draws no power at all while liquid helium keeps it cold.",
 ], [item('esoterra_core:superconducting_magnet_coil')],
 	deps=['nbti', 'electricity:vacuum', 'steel:steel', 'aluminium:aluminium'])
-c.q('liquid_helium', 1, 2, 'Liquid Helium', 'The coldest liquid', [
+c.q('liquid_helium', 2, 4, 'Liquid Helium', 'The coldest liquid', [
 	"Helium liquefies in the Expansion Valve as hydrogen does, but only with liquid hydrogen piped in to chill it "
 	"first: above about -233 °C, letting helium expand warms it. It boils at -269 °C.",
 	"It was first liquefied in 1908, in Leiden, and three years later the same lab found mercury cooled in it "
 	"carrying current with no resistance at all.",
 ], [item('esoterra_core:liquid_helium_bucket')],
 	deps=['radioactivity:leaching', 'moon:hydrogen', 'liquid_air:valve', 'steel_furnace:pressurizer'])
-c.q('sc_cyclotron', 2, 1, 'Superconducting Cyclotron', 'Stiff beams bent', [
-	"Built with superconducting coils, a cyclotron bends beams of calcium, chromium, iron, nickel and zinc, and its "
-	"coils draw nothing. Pipe liquid helium in to keep them cold: it boils away slowly, and the helium it gives off "
-	"comes back out to be liquefied again.",
-	"@Goggles on a cyclotron show its helium.",
-], [look('esoterra_core:cyclotron_part[superconducting=true]', 'Build a superconducting cyclotron',
-	'esoterra_core:superconducting_cyclotron')], deps=['cyclotron', 'sc_coil', 'liquid_helium'], **MILESTONE)
-c.q('heavy', 3, 1, 'Lead and Bismuth', 'Just hard enough', [
+c.q('sc_cyclotron', 4, 3, 'Superconducting Cyclotron', 'Stiff beams bent', [
+	"Wind the magnet with superconducting coils instead and the same cyclotron bends beams of calcium, chromium, iron, "
+	"nickel and zinc, while its coils draw nothing. Pipe liquid helium in to keep them cold: it boils away slowly, and "
+	"the helium it gives off comes back out to be liquefied again.",
+	"Pipe it in aluminium, nickel, brass or copper: like liquid nitrogen, it cracks steel, iron and PVC.",
+	"@Goggles on the magnet show its helium.",
+], [look('esoterra_core:cyclotron_part[superconducting=true]', 'Build a superconducting cyclotron magnet',
+	'esoterra_core:superconducting_cyclotron')], deps=['astatine', 'sc_coil', 'liquid_helium'], **MILESTONE)
+c.q('heavy', 5.5, 2.5, 'Lead and Bismuth', 'Just hard enough', [
 	"Chromium, iron, nickel and zinc fired at lead and bismuth just hard enough to fuse make the seven elements from "
 	"bohrium to nihonium, each new atom cool enough to hold together. The slowest, nihonium, takes an hour.",
 ], [item('esoterra_core:%s_atom_trap' % e) for e in ('bohrium', 'hassium', 'meitnerium', 'darmstadtium',
 	'roentgenium', 'copernicium', 'nihonium')],
 	deps=['sc_cyclotron', 'hard_metals:chromium', 'hard_metals:nickel', 'hearth:tin_lead', 'hearth:bismuth'])
-c.q('calcium', 3, 2, 'Calcium on the Pile\'s Metals', 'The end of the row', [
+c.q('calcium', 5.5, 3.5, 'Calcium on the Pile\'s Metals', 'The end of the row', [
 	"Calcium fired at plutonium, americium, curium, berkelium and californium makes the last five, flerovium to "
 	"oganesson, which ends the table's seventh row.",
 ], [item('esoterra_core:%s_atom_trap' % e) for e in ('flerovium', 'moscovium', 'livermorium', 'tennessine',
