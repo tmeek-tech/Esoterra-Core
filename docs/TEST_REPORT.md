@@ -10,20 +10,26 @@ This covers section 179 of [BUILD_NOTES.md](BUILD_NOTES.md). Taran asked for the
 pile to be more visual and fun. The generator, its plutonium-238 and its lead telluride couples are gone, with their
 four quests (431 now); the Polonium Heater stays. A pile's fuel channels have open bores now, which glow blue by the
 flux in them while it runs, red to orange where a can is past 525 °C, send out motes of their glow and light the face
-round them, and the pile sounds a note starting and stopping and hums while it runs. Made on dev de820ca1 (0.138.0).
+round them, and the pile sounds a note starting and stopping and hums while it runs. Taran found that still a grey box
+and said the mechanics could change too, so a second round followed: graphite in four looks, flanged nozzles on every
+open end, a hot pile's graphite glowing from the middle of each face, five a side as the pile that runs itself, bigger
+piles held back by rods worth three times what they were, a slower climb, ten seconds' grace and an alarm bell before a
+can fails, and the Ponder scenes redrawn round a five-block pile with a new one on rods. Made on dev de820ca1 (0.138.0).
 
 **Result:** not built or run. Code changed, so it needs a build and the GameTests before it is trusted, but the session
-that made it could not reach the Forge, NeoForge and Create mavens. Expected: 951 plain (954, less the generator's four,
-plus the glow's one).
+that made it could not reach the Forge, NeoForge and Create mavens. Expected: 952 plain (954, less the generator's four,
+plus the glow's one and the nozzles' one).
 
 | Check | Result | How |
 | --- | --- | --- |
 | Build | Not run | No access to the mavens. Every changed Java file parses (`javac` with no classpath stops only at Minecraft's and Forge's names) |
-| GameTests | Not run | To run: `PileTests` (with the new `aChannelGlowsByItsFluxAndItsCanByItsHeat`), `PileUseTests`, `FormulaTests`, `RareEarthTests`, `AssetTests`, `PonderSchematicTests` and `QuestBookTests` first, then all with `-Pquests` |
+| GameTests | Not run | To run: `PileTests` (with the new `aChannelGlowsByItsFluxAndItsCanByItsHeat` and `openEndsWearNozzlesAndHotGraphiteGlows`, and `theModelGivesTheWorkedOutNumbers`, `aPileGoesCriticalBoilsAndRodsOrGadoliniumShutItDown` and `hotCansFailAndWaterPutsTheFireOut` changed for the new numbers), `PileUseTests`, `FormulaTests`, `RareEarthTests`, `AssetTests`, `PonderSchematicTests` and `QuestBookTests` first, then all with `-Pquests` |
+| Numbers | Pass, worked out only | A copy of `PileModel` in Python gives the numbers the tests ask for: five a side 1.042, four a side 0.855, eight a side 1.114, the critical test's pile 1.106, with rods in 0.974, with gadolinium 0.826 |
 | Generators | Pass | `gen_assets.py` and `gen_quests.py` (18 chapters, 431 quests) run against stand-ins of vanilla's models: every file they write that this change doesn't touch is byte for byte as dev's run gives, and they write the same bytes run again |
-| Textures | Pass | The 98 fuel channel textures (16 ends, 80 insides and the burning pair) pass the art checks: 16 colours or fewer, a quarter or fewer lone pixels |
+| Textures | Pass | All 270 textures `art_pile.py` draws, the 106 fuel channel ones (ends, insides, nozzles and the burning pair) and the 32 graphite ones (four looks, side and end, cold and at three heats) among them, pass the art checks: 16 colours or fewer, a quarter or fewer lone pixels |
+| Ponder | Pass, generated only | `fuel_channel/intro` (a five-block pile, 7 by 7 by 7) and the new `fuel_channel/rods` (an eight-block pile, 10 by 13 by 10) are written and their text read from `PileScenes`; not played in a client |
 | Leftovers | Pass | No code, data, model, text or quest names the generator, its items or its liquors, but comments saying they went |
-| Look | Pass, drawn only | `look_preview` against stand-in vanilla models: a pile on dev, then after: cold, running and with hot cans; not seen in a dev client |
+| Look | Pass, drawn only | `look_preview` against stand-in vanilla models: a pile on dev, then after: cold, running and hot, and a hot eight-block pile with a Thermocouple; not seen in a dev client |
 
 ## 0.138.0: The quest book's short chapters folded into others
 

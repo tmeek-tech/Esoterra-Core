@@ -23,10 +23,14 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -56,6 +60,11 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * channel glows blue by the flux in it ({@link #GLOW}), the blue the polonium heater's rays light the air with, and
  * motes of it drift out of a line's open ends; its can glows red, then orange, past 525 C ({@link #HEAT}); both light
  * the face of the pile round its open ends.
+ * <p>
+ * A line's open end wears a flanged nozzle (0.139.0, for Taran's "the pile is still just a big grey box"): a steel
+ * flange bolted to the face, an aluminium tube and a steel ring at its mouth, standing six pixels proud of the
+ * pile, so a pile's face reads as rows of tube ends ({@link #NOZZLE_LOW}, {@link #NOZZLE_HIGH}). It is only for show:
+ * the block is still a whole block to walk into and to push through.
  */
 public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChannelBlockEntity> {
 	public static final EnumProperty<Load> LOAD = EnumProperty.create("load", Load.class);
@@ -64,6 +73,12 @@ public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChan
 	public static final IntegerProperty GLOW = IntegerProperty.create("glow", 0, 3);
 	/** How its can glows, 0 to 3: past 525 C dull red, past 700 cherry, past 900 orange (VISUAL_STYLE's heat). */
 	public static final IntegerProperty HEAT = IntegerProperty.create("heat", 0, 3);
+	/**
+	 * Whether a nozzle stands on its end at the lower coordinate along its axis, and at the higher: the end of a line,
+	 * open to the air (0.139.0, {@link #open}).
+	 */
+	public static final BooleanProperty NOZZLE_LOW = BooleanProperty.create("nozzle_low"),
+		NOZZLE_HIGH = BooleanProperty.create("nozzle_high");
 	/**
 	 * kW of flux each glow starts at: a pile the quest book's size glows faintly through at a megawatt and fills its
 	 * middle at a few. Falling, a glow holds until the flux is under {@link #GLOW_FADES} of where it starts, so it
@@ -108,12 +123,77 @@ public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChan
 	public FuelChannelBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(defaultBlockState().setValue(LOAD, Load.EMPTY).setValue(BURNING, false).setValue(GLOW, 0)
-			.setValue(HEAT, 0));
+			.setValue(HEAT, 0).setValue(NOZZLE_LOW, false).setValue(NOZZLE_HIGH, false));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		super.createBlockStateDefinition(builder.add(LOAD, BURNING, GLOW, HEAT));
+		super.createBlockStateDefinition(builder.add(LOAD, BURNING, GLOW, HEAT, NOZZLE_LOW, NOZZLE_HIGH));
+	}
+
+	// ------------------------------------------------------------------------------------------------ nozzles
+
+	/** The property of the nozzle on a channel's {@code side}: its lower end's or its higher's. */
+	public static BooleanProperty nozzle(Direction side) {
+		return side.getAxisDirection() == Direction.AxisDirection.NEGATIVE ? NOZZLE_LOW : NOZZLE_HIGH;
+	}
+
+	/**
+	 * Whether the end of a channel along {@code axis} at {@code pos} on its {@code side} is open: no channel along it
+	 * beyond, and nothing there to stand in the way (air, water, a torch).
+	 */
+	public static boolean open(BlockGetter level, BlockPos pos, Direction.Axis axis, Direction side) {
+		BlockPos beyond = pos.relative(side);
+		BlockState there = level.getBlockState(beyond);
+		return !along(there, axis) && there.getCollisionShape(level, beyond).isEmpty();
+	}
+
+	/** {@code state} at {@code pos} with a nozzle on each of its ends that is open, and none on the others. */
+	public static BlockState nozzles(BlockState state, BlockGetter level, BlockPos pos) {
+		Direction.Axis axis = state.getValue(AXIS);
+		for (Direction.AxisDirection way : Direction.AxisDirection.values()) {
+			Direction side = Direction.fromAxisAndDirection(axis, way);
+			state = state.setValue(nozzle(side), open(level, pos, axis, side));
+		}
+		return state;
+	}
+
+	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		BlockState state = super.getStateForPlacement(context);
+		return state == null ? null : nozzles(state, context.getLevel(), context.getClickedPos());
+	}
+
+	@Override
+	@SuppressWarnings("deprecation")
+	public BlockState updateShape(BlockState state, Direction side, BlockState there, LevelAccessor level, BlockPos pos,
+		BlockPos beyond) {
+		if (side.getAxis() != state.getValue(AXIS))
+			return state;
+		return state.setValue(nozzle(side),
+			!along(there, side.getAxis()) && there.getCollisionShape(level, beyond).isEmpty());
+	}
+
+	/** Turned, the axis turns with it, and its ends swap when the end that was lower comes out higher. */
+	@Override
+	@SuppressWarnings("deprecation")
+	public BlockState rotate(BlockState state, Rotation rotation) {
+		Direction low = Direction.fromAxisAndDirection(state.getValue(AXIS), Direction.AxisDirection.NEGATIVE);
+		return swapped(super.rotate(state, rotation), rotation.rotate(low));
+	}
+
+	@Override
+	@SuppressWarnings("deprecation")
+	public BlockState mirror(BlockState state, Mirror mirror) {
+		Direction low = Direction.fromAxisAndDirection(state.getValue(AXIS), Direction.AxisDirection.NEGATIVE);
+		return swapped(state, mirror.mirror(low));
+	}
+
+	/** {@code state} with its nozzles swapped if its lower end now faces {@code low}, the higher way. */
+	private static BlockState swapped(BlockState state, Direction low) {
+		if (low.getAxisDirection() == Direction.AxisDirection.NEGATIVE)
+			return state;
+		return state.setValue(NOZZLE_LOW, state.getValue(NOZZLE_HIGH)).setValue(NOZZLE_HIGH, state.getValue(NOZZLE_LOW));
 	}
 
 	public static int lightLevel(BlockState state) {
@@ -256,7 +336,7 @@ public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChan
 		if (!there.getCollisionShape(level, beyond).isEmpty())
 			return false;
 		if (!simulate) {
-			Vec3 at = Vec3.atCenterOf(last).add(Vec3.atLowerCornerOf(way.getNormal()).scale(0.75));
+			Vec3 at = Vec3.atCenterOf(last).add(Vec3.atLowerCornerOf(way.getNormal()).scale(MOUTH));
 			ItemEntity item = new ItemEntity(level, at.x, at.y - 0.1, at.z, out);
 			item.setDeltaMovement(Vec3.atLowerCornerOf(way.getNormal()).scale(0.12));
 			level.addFreshEntity(item);
@@ -317,14 +397,13 @@ public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChan
 		Direction.Axis axis = state.getValue(AXIS);
 		for (Direction side : new Direction[] { Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE),
 			Direction.fromAxisAndDirection(axis, Direction.AxisDirection.NEGATIVE) }) {
-			BlockPos beyond = pos.relative(side);
-			if (!level.getBlockState(beyond).getCollisionShape(level, beyond).isEmpty())
+			if (!state.getValue(nozzle(side)))
 				continue;
 			if (!burning) {
 				motes(level, pos, side, glow, random);
 				continue;
 			}
-			Vec3 at = Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(side.getNormal()).scale(0.55));
+			Vec3 at = Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(side.getNormal()).scale(MOUTH + 0.05));
 			double jitter = 0.18;
 			level.addParticle(ParticleTypes.FLAME, at.x + (random.nextDouble() - 0.5) * jitter,
 				at.y + (random.nextDouble() - 0.5) * jitter, at.z + (random.nextDouble() - 0.5) * jitter, 0, 0.01, 0);
@@ -336,6 +415,9 @@ public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChan
 		}
 	}
 
+	/** How far out of a channel's middle its nozzle's mouth stands: half a block and the nozzle's six pixels. */
+	static final double MOUTH = 0.875;
+
 	/** Motes of a running line's glow, out of its open end on {@code side}: from across its bore, drifting out and up. */
 	private static void motes(Level level, BlockPos pos, Direction side, int glow, RandomSource random) {
 		int motes = glow == 3 ? 2 + random.nextInt(2) : glow == 2 ? 1 + random.nextInt(2) : random.nextInt(2);
@@ -343,7 +425,7 @@ public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChan
 		for (int i = 0; i < motes; i++) {
 			// the bore is six pixels across
 			double across = 0.3;
-			Vec3 at = Vec3.atCenterOf(pos).add(normal.scale(0.45)).add(
+			Vec3 at = Vec3.atCenterOf(pos).add(normal.scale(MOUTH - 0.05)).add(
 				side.getAxis() == Direction.Axis.X ? 0 : (random.nextDouble() - 0.5) * across,
 				side.getAxis() == Direction.Axis.Y ? 0 : (random.nextDouble() - 0.5) * across,
 				side.getAxis() == Direction.Axis.Z ? 0 : (random.nextDouble() - 0.5) * across);

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
   "textures": {
     "particle": "esoterra_core:block/graphite_block",
     "side": "esoterra_core:block/graphite_block",

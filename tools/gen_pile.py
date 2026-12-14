@@ -200,6 +200,8 @@ def rod_model(kind):
 
 # A channel's glow (FuelChannelBlock.GLOW: the flux in it) and its can's heat (HEAT: dull red, cherry, orange), 0 to 3
 GLOWS = HEATS = range(4)
+# the block light hot graphite shines by at each heat, as bright as it looks (its light on the world is GraphiteBlock's)
+GRAPHITE_SHINES = {1: 8, 2: 11, 3: 14}
 # the bore's opening at each end, columns and rows 5 to 10 of the end (art_pile.BORE), and how deep it goes
 BORE_FROM, BORE_TO, BORE_DEEP = 5, 11, 3
 
@@ -238,10 +240,122 @@ def channel_model(end, inside, lit):
                 element['shade'] = False
                 element['forge_data'] = {'block_light': 15, 'sky_light': 15}
             elements.append(element)
-    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout',
+    # lit flat (0.139.0): a nozzle standing out of its end takes its light from the air in front of it (nozzle_model),
+    # and a block's parts are lit one way
+    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'ambientocclusion': False,
             'textures': {'particle': 'esoterra_core:block/graphite_block', 'side': 'esoterra_core:block/graphite_block',
                          'end': end, 'inside': inside},
             'elements': elements}
+
+
+# The nozzle on a line's open end, drawn pointing up from the top of the block, from the face out to its mouth six
+# pixels proud: (from, to, what it is, faces), each face 'front' (drawn where it lies, seen from in front), 'side'
+# (from its strip, by how deep it is) or 'back' (the ring's, in its shadow). A steel flange 2 to 14 across bolted to
+# the face, the hole through it the bore's (5 to 11); an aluminium tube round the bore, its corners cut; a steel ring
+# round its mouth, its corners cut. Faces that only meet another piece or the face are left out
+NOZZLE_PIECES = [
+    # the flange
+    ((2, 16, 2), (14, 17, 5), 'flange', {'up': 'front', 'north': 'side', 'west': 'side', 'east': 'side'}),
+    ((2, 16, 11), (14, 17, 14), 'flange', {'up': 'front', 'south': 'side', 'west': 'side', 'east': 'side'}),
+    ((2, 16, 5), (5, 17, 11), 'flange', {'up': 'front', 'west': 'side'}),
+    ((11, 16, 5), (14, 17, 11), 'flange', {'up': 'front', 'east': 'side'}),
+    # the tube
+    ((5, 17, 4), (11, 21, 5), 'tube', {'north': 'side', 'west': 'side', 'east': 'side'}),
+    ((5, 17, 11), (11, 21, 12), 'tube', {'south': 'side', 'west': 'side', 'east': 'side'}),
+    ((4, 17, 5), (5, 21, 11), 'tube', {'west': 'side', 'north': 'side', 'south': 'side'}),
+    ((11, 17, 5), (12, 21, 11), 'tube', {'east': 'side', 'north': 'side', 'south': 'side'}),
+    # the ring
+    ((4, 21, 3), (12, 22, 5), 'ring', {'up': 'front', 'down': 'back', 'north': 'side', 'west': 'side', 'east': 'side'}),
+    ((4, 21, 11), (12, 22, 13), 'ring', {'up': 'front', 'down': 'back', 'south': 'side', 'west': 'side',
+                                         'east': 'side'}),
+    ((3, 21, 5), (5, 22, 11), 'ring', {'up': 'front', 'down': 'back', 'west': 'side', 'north': 'side',
+                                       'south': 'side'}),
+    ((11, 21, 5), (13, 22, 11), 'ring', {'up': 'front', 'down': 'back', 'east': 'side', 'north': 'side',
+                                         'south': 'side'}),
+    # the bore down it, from its mouth to the face: a plane on each side
+    ((4, 16, 5), (5, 22, 11), 'lining', {'east': 'side'}),
+    ((11, 16, 5), (12, 22, 11), 'lining', {'west': 'side'}),
+    ((5, 16, 4), (11, 22, 5), 'lining', {'south': 'side'}),
+    ((5, 16, 11), (11, 22, 12), 'lining', {'north': 'side'}),
+]
+# how far out its mouth stands, pixels
+NOZZLE_OUT = 6
+# each piece's texture, and where its strip lies: the row (or column) a depth from the mouth is drawn at, less the depth
+NOZZLE_STRIPS = {'flange': ('#flange', -5, -5), 'tube': ('#tube', -1, -1), 'ring': ('#nozzle', 15, 0),
+                 'lining': ('#lining', 0, 0)}
+# the nozzle turned to point each way: a point drawn pointing up, and a face direction drawn pointing up, where they go
+_TURNS = {
+    'up': (lambda x, y, z: (x, y, z), lambda x, y, z: (x, y, z)),
+    'down': (lambda x, y, z: (x, 16 - y, z), lambda x, y, z: (x, -y, z)),
+    'north': (lambda x, y, z: (x, z, 16 - y), lambda x, y, z: (x, z, -y)),
+    'south': (lambda x, y, z: (x, z, y), lambda x, y, z: (x, z, y)),
+    'east': (lambda x, y, z: (y, z, x), lambda x, y, z: (y, z, x)),
+    'west': (lambda x, y, z: (16 - y, z, x), lambda x, y, z: (-y, z, x)),
+}
+_NORMALS = {(0, 1, 0): 'up', (0, -1, 0): 'down', (0, 0, -1): 'north', (0, 0, 1): 'south', (1, 0, 0): 'east',
+            (-1, 0, 0): 'west'}
+_FACE_NORMALS = {name: n for n, name in _NORMALS.items()}
+# The game's own way of taking a face's texture from its place, as seen from in front of it, upright: for each face, the
+# axis and end its left edge (u0), right (u1), top (v0) and bottom (v1) lie at, and the value there
+_UV = {'north': (('x', 1), ('x', 0), ('y', 1), ('y', 0)), 'south': (('x', 0), ('x', 1), ('y', 1), ('y', 0)),
+       'west': (('z', 0), ('z', 1), ('y', 1), ('y', 0)), 'east': (('z', 1), ('z', 0), ('y', 1), ('y', 0)),
+       'up': (('x', 0), ('x', 1), ('z', 0), ('z', 1)), 'down': (('x', 0), ('x', 1), ('z', 1), ('z', 0))}
+_FLIP = {'north': {'x': True, 'y': True}, 'south': {'y': True}, 'west': {'y': True}, 'east': {'z': True, 'y': True},
+         'up': {}, 'down': {'z': True}}
+
+
+def _depth(point, at):
+    """How deep under the mouth of a nozzle pointing {point} a place on its axis is, pixels."""
+    up = {'up': at, 'down': 16 - at, 'north': 16 - at, 'south': at, 'east': at, 'west': 16 - at}[point]
+    return 16 + NOZZLE_OUT - up
+
+
+def nozzle_model(point, lining, lit):
+    """
+    The nozzle on an open end, pointing {point} (NOZZLE_PIECES, turned in place rather than by the block state, so its
+    fronts are drawn upright and lit from the upper left whichever way it points), its bore lined with lining (by the
+    line's glow, or the fire); lit, the lining shines by its own light. Every face goes with the end's face, so the
+    nozzle is drawn only where nothing solid stands in front of it, and takes its light from the air there.
+    """
+    place, normal = _TURNS[point]
+    axis_out = 'xyz'[[abs(v) for v in _FACE_NORMALS[point]].index(1)]
+    elements = []
+    for frm, to, what, faces in NOZZLE_PIECES:
+        a, b = place(*frm), place(*to)
+        lo, hi = [min(p, q) for p, q in zip(a, b)], [max(p, q) for p, q in zip(a, b)]
+        box = {k: (lo[i], hi[i]) for i, k in enumerate('xyz')}
+        tex, row_at, col_at = NOZZLE_STRIPS[what]
+        out = {}
+        for face, kind in faces.items():
+            side = _NORMALS[normal(*_FACE_NORMALS[face])]
+            edges = _UV[side]
+            uv = []
+            for i, (axis, end) in enumerate(edges):
+                at = box[axis][end]
+                along = axis == axis_out
+                if kind == 'side' and along:
+                    uv.append(_depth(point, at) + (col_at if i < 2 else row_at))
+                elif kind == 'back' and i >= 2:
+                    uv.append(14 if i == 2 else 15)
+                else:
+                    uv.append(16 - at if _FLIP[side].get(axis) else at)
+            out[side] = {'texture': tex, 'uv': [uv[0], uv[2], uv[1], uv[3]], 'cullface': point}
+        element = {'from': lo, 'to': hi, 'faces': out}
+        if what == 'lining' and lit:
+            element['shade'] = False
+            element['forge_data'] = {'block_light': 15, 'sky_light': 15}
+        elements.append(element)
+    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'ambientocclusion': False,
+            'textures': {'particle': 'esoterra_core:block/fuel_channel_flange',
+                         'flange': 'esoterra_core:block/fuel_channel_flange',
+                         'tube': 'esoterra_core:block/fuel_channel_tube',
+                         'nozzle': 'esoterra_core:block/fuel_channel_nozzle',
+                         'lining': f'esoterra_core:block/{lining}'},
+            'elements': elements}
+
+
+# the end of a channel along each axis a nozzle stands on: its lower, its higher
+ENDS = {'y': ('down', 'up'), 'z': ('north', 'south'), 'x': ('west', 'east')}
 
 
 def models():
@@ -251,11 +365,28 @@ def models():
                                 'textures': {'all': 'esoterra_core:block/vitrified_waste'}})
     D.states('vitrified_waste', {'variants': {'': {'model': 'esoterra_core:block/vitrified_waste'}}})
     D.item_model('vitrified_waste', {'parent': 'esoterra_core:block/vitrified_waste'})
-    # graphite: machined bars, laid like logs, their ends showing at the block's ends
-    D.model('graphite_block', {'parent': 'minecraft:block/cube_column', 'textures': {
-        'end': 'esoterra_core:block/graphite_block_end', 'side': 'esoterra_core:block/graphite_block'}})
-    D.states('graphite_block', {'variants': {f'axis={axis}': dict(model='esoterra_core:block/graphite_block', **turn)
-                                             for axis, turn in AXES.items()}})
+    # graphite: machined bars, laid like logs, their ends showing at the block's ends; four looks the game picks among
+    # block by block (0.139.0), so a pile's face doesn't read as a grid
+    looks = ['graphite_block'] + [f'graphite_block_{n}' for n in (2, 3, 4)]
+    for look in looks:
+        D.model(look, {'parent': 'minecraft:block/cube_column', 'textures': {
+            'end': 'esoterra_core:block/' + look.replace('graphite_block', 'graphite_block_end'),
+            'side': 'esoterra_core:block/' + look}})
+        # run hot, its outside glows (GraphiteBlock.HEAT), by its own light as well as the world's
+        for heat in (1, 2, 3):
+            end = 'esoterra_core:block/' + look.replace('graphite_block', 'graphite_block_end') + f'_heat{heat}'
+            side = f'esoterra_core:block/{look}_heat{heat}'
+            D.model(f'{look}_heat{heat}', {
+                'parent': 'minecraft:block/block', 'textures': {'particle': side, 'end': end, 'side': side},
+                'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16],
+                              'forge_data': {'block_light': GRAPHITE_SHINES[heat], 'sky_light': 0},
+                              'faces': {face: {'texture': '#end' if face in ('up', 'down') else '#side',
+                                               'cullface': face}
+                                        for face in ('north', 'south', 'east', 'west', 'up', 'down')}}]})
+    D.states('graphite_block', {'variants': {
+        f'axis={axis},heat={heat}': [dict(model='esoterra_core:block/' + look + (f'_heat{heat}' if heat else ''),
+                                          **turn) for look in looks]
+        for axis, turn in AXES.items() for heat in HEATS}})
     D.item_model('graphite_block', {'parent': 'esoterra_core:block/graphite_block'})
 
     # the channel: graphite along its sides, its bore open at each end (0.139.0), three pixels deep, its far end showing
@@ -267,16 +398,31 @@ def models():
                     f'fuel_channel_end_glow{glow}_heat{heat}', f'fuel_channel_inside_{load}_glow{glow}_heat{heat}',
                     glow or heat))
     D.model('fuel_channel_burning', channel_model('fuel_channel_end_burning', 'fuel_channel_inside_burning', True))
-    variants = {}
+    for point in _TURNS:
+        for glow in GLOWS:
+            D.model(f'fuel_channel_nozzle_{point}_glow{glow}',
+                    nozzle_model(point, f'fuel_channel_nozzle_glow{glow}', glow))
+        D.model(f'fuel_channel_nozzle_{point}_burning', nozzle_model(point, 'fuel_channel_nozzle_burning', True))
+    # the block, then a nozzle on each open end (0.139.0), lit by the line's glow or its fire
+    parts = []
     for axis, turn in AXES.items():
+        parts.append({'when': {'axis': axis, 'burning': 'true'},
+                      'apply': dict(model='esoterra_core:block/fuel_channel_burning', **turn)})
         for load in LOADS:
-            for burning in ('false', 'true'):
-                for glow in GLOWS:
-                    for heat in HEATS:
-                        look = 'burning' if burning == 'true' else f'{load}_glow{glow}_heat{heat}'
-                        variants[f'axis={axis},burning={burning},glow={glow},heat={heat},load={load}'] = dict(
-                            model=f'esoterra_core:block/fuel_channel_{look}', **turn)
-    D.states('fuel_channel', {'variants': variants})
+            for glow in GLOWS:
+                for heat in HEATS:
+                    parts.append({'when': {'axis': axis, 'burning': 'false', 'load': load, 'glow': str(glow),
+                                           'heat': str(heat)},
+                                  'apply': dict(model=f'esoterra_core:block/fuel_channel_{load}_glow{glow}_heat{heat}',
+                                                **turn)})
+    for axis, (low, high) in ENDS.items():
+        for end, point in (('nozzle_low', low), ('nozzle_high', high)):
+            parts.append({'when': {'axis': axis, end: 'true', 'burning': 'true'},
+                          'apply': {'model': f'esoterra_core:block/fuel_channel_nozzle_{point}_burning'}})
+            for glow in GLOWS:
+                parts.append({'when': {'axis': axis, end: 'true', 'burning': 'false', 'glow': str(glow)},
+                              'apply': {'model': f'esoterra_core:block/fuel_channel_nozzle_{point}_glow{glow}'}})
+    D.states('fuel_channel', {'multipart': parts})
     D.item_model('fuel_channel', {'parent': 'esoterra_core:block/fuel_channel_empty_glow0_heat0'})
 
     for kind in RODS:
@@ -479,47 +625,54 @@ def recipes():
 
 def ponder_schematics():
     """
-    fuel_channel/intro (PileScenes.intro): the pile the quest book points to, eight blocks a side from (1,1,1) to
-    (8,8,8) in the middle of a plate ten across, its channels running along z two blocks apart (x and y even: 128 slugs,
-    enough to go critical), each holding a slug but the line at x 4, y 8, empty for the scene's source, and the middle
-    line's last, spent, for its push to shove out; against that line's far end a chute, windowed but for its foot, down
-    into a chest on the plate, to catch what's shoved out; a shaft down through it at (5, y, 5) from the top to y 2,
-    with three cadmium control rods standing over it to be lowered in; and a boiler three across on its top at the back
-    (x 1 to 3, z 6 to 8), a steam engine on its north side and the engine's shaft two blocks out. The scene builds the
-    pile up layer by layer and shows the rods and the boiler later.
+    fuel_channel/intro (PileScenes.intro): the pile the quest book points to, five blocks a side from (1,1,1) to
+    (5,5,5) in the middle of a plate seven across (0.139.0; eight a side before), its four lines running along z a block
+    in from its faces (x and y 2 and 4), each holding a slug but the first of the line at x 2, y 4, empty for the
+    scene's source, and the last of the line at x 4, y 4, spent, for its push to shove out; against that line's far end
+    a chute, windowed but for its foot, down into a chest on the plate, to catch what's shoved out; and a boiler three
+    across on its top at the back (x 1 to 3, z 3 to 5), a steam engine on its north side and the engine's shaft two
+    blocks out. Each line's open ends wear their nozzles. The scene builds the pile up layer by layer and shows the
+    boiler later.
+
+    fuel_channel/rods (PileScenes.rods, 0.139.0): a bigger pile, eight blocks a side from (1,1,1) to (8,8,8) on a plate
+    ten across, its sixteen lines along z two blocks apart (x and y even), every channel holding a slug; a shaft down
+    through it at (5, y, 5) from the top to y 2, with four cadmium control rods standing over it (y 9 to 12) to be
+    lowered in; and a thermocouple on the middle of its north face, at (5, 5, 0) on the graphite at (5, 5, 1).
 
     fuel_channel/fire (PileScenes.fire): one line of channels, five long, through a slab of graphite three high and
     three wide, open at both ends, and a lamp post.
     """
+    def channel(load, n, z, open_low=True, open_high=True):
+        return ('esoterra_core:fuel_channel', {'axis': 'z', 'burning': 'false', 'load': load,
+                                               'nozzle_low': str(z == 1 and open_low).lower(),
+                                               'nozzle_high': str(z == n and open_high).lower()},
+                {'id': ('string', 'esoterra_core:fuel_channel')})
+
     b = {}
-    G.plate(b, 10, 'plant')
-    n = 8
+    G.plate(b, 7, 'plant')
+    n = 5
     for x in range(1, n + 1):
         for y in range(1, n + 1):
             for z in range(1, n + 1):
                 if x % 2 == 0 and y % 2 == 0:
-                    # the line a source is pushed into empty, and the middle line's last slug spent, to be shoved out
-                    load = 'empty' if (x, y) == (4, 8) else 'spent' if (x, y, z) == (4, 4, 8) else 'slug'
-                    b[(x, y, z)] = ('esoterra_core:fuel_channel', {'axis': 'z', 'burning': 'false', 'load': load},
-                                    {'id': ('string', 'esoterra_core:fuel_channel')})
-                elif (x, z) == (5, 5) and y > 1:
-                    continue  # the rods' shaft, from the top down
+                    # the source line's first channel empty, and the pushed line's last slug spent, to be shoved out
+                    load = 'empty' if (x, y, z) == (2, 4, 1) else 'spent' if (x, y, z) == (4, 4, n) else 'slug'
+                    # the pushed line's far end stands against the chute: no nozzle there
+                    b[(x, y, z)] = channel(load, n, z, open_high=(x, y) != (4, 4))
                 else:
-                    b[(x, y, z)] = ('esoterra_core:graphite_block', {'axis': 'z'})
-    # the catch at the middle line's far end: a chute from its bore down into a chest, windowed so the slug is seen
-    # falling, but for its foot
+                    b[(x, y, z)] = ('esoterra_core:graphite_block', {'axis': 'z', 'heat': '0'})
+    # the catch at that line's far end: a chute from its bore down into a chest, windowed so the slug is seen falling,
+    # but for its foot
     for y, shape in ((4, 'window'), (3, 'window'), (2, 'normal')):
-        b[(4, y, 9)] = ('create:chute', {'facing': 'down', 'shape': shape, 'waterlogged': 'false'},
+        b[(4, y, 6)] = ('create:chute', {'facing': 'down', 'shape': shape, 'waterlogged': 'false'},
                         {'id': ('string', 'create:chute')})
-    b[(4, 1, 9)] = ('minecraft:chest', {'facing': 'south', 'type': 'single', 'waterlogged': 'false'},
+    b[(4, 1, 6)] = ('minecraft:chest', {'facing': 'south', 'type': 'single', 'waterlogged': 'false'},
                     {'id': ('string', 'minecraft:chest')})
-    for y in (9, 10, 11):
-        b[(5, y, 5)] = ('esoterra_core:cadmium_control_rod', {'axis': 'y', 'wear': '0'})
     # the boiler, joined as Create's own steam engine scene joins one (gen_assets.gen_boiler_ponder)
-    controller = (1, 9, 6)
+    controller = (1, 6, 3)
     for x in (1, 2, 3):
-        for z in (6, 7, 8):
-            pos = (x, 9, z)
+        for z in (3, 4, 5):
+            pos = (x, 6, z)
             nbt = {'id': ('string', 'create:fluid_tank'), 'LastKnownPos': G.block_pos_nbt(pos), 'Luminosity': ('int', 0),
                    'Boiler': ('compound', {'Supply': ('float', 0.0), 'ActiveHeat': ('int', 0), 'PassiveHeat': ('byte', 0),
                                            'Engines': ('int', 1 if pos == controller else 0), 'Whistles': ('int', 0),
@@ -531,13 +684,31 @@ def ponder_schematics():
             else:
                 nbt['Controller'] = G.block_pos_nbt(controller)
             b[pos] = ('create:fluid_tank', {'top': 'true', 'bottom': 'true', 'shape': 'plain'}, nbt)
-    b[(2, 9, 5)] = ('create:steam_engine', {'face': 'wall', 'facing': 'north', 'waterlogged': 'false'},
+    b[(2, 6, 2)] = ('create:steam_engine', {'face': 'wall', 'facing': 'north', 'waterlogged': 'false'},
                     {'id': ('string', 'create:steam_engine'), 'ScrollValue': ('int', 0)})
-    b[(2, 9, 3)] = ('create:powered_shaft', {'axis': 'x', 'waterlogged': 'false'},
+    b[(2, 6, 0)] = ('create:powered_shaft', {'axis': 'x', 'waterlogged': 'false'},
                     {'id': ('string', 'create:powered_shaft'), 'Direction': ('int', 1),
                      'EnginePos': G.block_pos_nbt((0, 0, -2)), 'EnginePower': ('float', 0.0),
                      'EngineType': ('string', 'create:steam_engine')})
-    G.save_structure('fuel_channel/intro', (10, 12, 10), b)
+    G.save_structure('fuel_channel/intro', (7, 7, 7), b)
+
+    b = {}
+    G.plate(b, 10, 'plant')
+    n = 8
+    for x in range(1, n + 1):
+        for y in range(1, n + 1):
+            for z in range(1, n + 1):
+                if x % 2 == 0 and y % 2 == 0:
+                    b[(x, y, z)] = channel('slug', n, z)
+                elif (x, z) == (5, 5) and y > 1:
+                    continue  # the rods' shaft, from the top down
+                else:
+                    b[(x, y, z)] = ('esoterra_core:graphite_block', {'axis': 'z', 'heat': '0'})
+    for y in (9, 10, 11, 12):
+        b[(5, y, 5)] = ('esoterra_core:cadmium_control_rod', {'axis': 'y', 'wear': '0'})
+    b[(5, 5, 0)] = ('esoterra_core:thermocouple', {'face': 'wall', 'facing': 'north', 'power': '0', 'sunk': 'false'},
+                    {'id': ('string', 'esoterra_core:thermocouple')})
+    G.save_structure('fuel_channel/rods', (10, 13, 10), b)
 
     b = {}
     G.plate(b, 7, 'plant')
@@ -545,10 +716,9 @@ def ponder_schematics():
         for y in range(1, 4):
             for z in range(1, 6):
                 if (x, y) == (3, 2):
-                    b[(x, y, z)] = ('esoterra_core:fuel_channel', {'axis': 'z', 'burning': 'false', 'load': 'slug'},
-                                    {'id': ('string', 'esoterra_core:fuel_channel')})
+                    b[(x, y, z)] = channel('slug', 5, z)
                 else:
-                    b[(x, y, z)] = ('esoterra_core:graphite_block', {'axis': 'z'})
+                    b[(x, y, z)] = ('esoterra_core:graphite_block', {'axis': 'z', 'heat': '0'})
     # the lamp at the plate's south-west corner, off to the right of the view: at the far corner it stood above the top
     G.lamp_post(b, 0, 6)
     G.save_structure('fuel_channel/fire', (7, 5, 7), b)
@@ -612,12 +782,16 @@ def lang():
         'Hard, but not graphite yet. An _Arc Furnace_ turns it to graphite, a block of it from each blank.'))
     tip('graphite_block', (
         'Graphite pure enough for a pile, made from _petroleum coke_: the least trace of boron in it would eat the '
-        'neutrons. It slows them so uranium can catch them. Stack it with _fuel channels_ about _8_ blocks a side.'),
+        'neutrons. It slows them so uranium can catch them. Stack it with _fuel channels_ _5_ or more blocks a side.'),
         'block')
     text['block.esoterra_core.graphite_block.tooltip.condition1'] = 'Under a boiler'
     text['block.esoterra_core.graphite_block.tooltip.behaviour1'] = (
         'A running pile\'s graphite heats a _boiler_ on its top: _1_ a block once it is _200 C_, _2_ once it is '
         '_400 C_.')
+    text['block.esoterra_core.graphite_block.tooltip.condition2'] = 'Run hot'
+    text['block.esoterra_core.graphite_block.tooltip.behaviour2'] = (
+        'Past _525 C_ a pile\'s graphite glows on its outside, brightest in the middle of its faces: dull red, then '
+        'cherry past _700 C_, orange past _900 C_.')
     tip('fuel_channel', (
         'A block of graphite bored through and lined with aluminium, for a line of _slugs_. Channels end to end make a '
         'line; run them through the pile every other row.'), 'block')
@@ -632,8 +806,8 @@ def lang():
         'Zirconium holds to _1,200 C_ and lets neutrons pass, once its _hafnium_ is parted out: the two are always '
         'found together, and hafnium eats neutrons.'))
     tip('fuel_slug', (
-        'Uranium canned in aluminium. Push it through a _fuel channel_. The can fails if the slug passes _400 C_, '
-        'and then the slug burns.'))
+        'Uranium canned in aluminium. Push it through a _fuel channel_. The can fails if the slug stays past _400 C_ '
+        'for _10_ seconds, and then the slug burns.'))
     tip('zirconium_fuel_slug', (
         'Uranium canned in zirconium, sealed in helium. It holds to _1,200 C_, so a pile can run far hotter on it.'))
     tip('spent_fuel_slug', (
@@ -744,20 +918,24 @@ def lang():
             'counted as the power a fresh slug would make where it lies: a thick flux does it sooner'),
         'esoterra_core.jei.irradiating.thin': 'It takes none where a fresh slug would make less than %s',
         'esoterra_core.jei.info.pile': (
-            'A graphite pile is blocks of graphite stacked with fuel channels, all touching, about eight blocks a '
+            'A graphite pile is blocks of graphite stacked with fuel channels, all touching, five or more blocks a '
             'side, a line of channels every other row and column with graphite on all four sides of each. Fuel slugs '
             'pushed through the channels give off neutrons, which the graphite slows so the uranium catches them and '
             'splits, giving more: a pile big enough, with enough slugs spread through it, makes more than it loses, '
-            'and its power climbs until its own heat holds it steady. A neutron source in a channel starts it. Create\'s '
-            'boilers on its top draw its heat. Engineer\'s goggles on any channel show how it stands.'),
+            'and its power climbs until its own heat holds it steady. Five blocks a side with four lines runs itself '
+            'at about 300 C; a bigger pile runs far hotter, past what aluminium cans stand, unless rods hold it back. '
+            'A neutron source in a channel starts it. Create\'s boilers on its top draw its heat. A Thermocouple '
+            'bolted to it reads its heat, and Engineer\'s goggles on any channel show how it stands. Run hot, its '
+            'graphite glows red on the outside, brighter the hotter it gets.'),
         'esoterra_core.jei.info.control_rods': (
             'Anything in a gap inside a pile\'s box that eats neutrons holds it back, the more the nearer the middle: '
             'control rods, and gadolinium solution, worth two and a half rods a block. A rod carried by a piston, '
             'gantry or rope pulley counts while it moves, so a pile is run by sliding rods in and out of a shaft '
-            'through it. Flood a shaft with gadolinium solution to stop a pile dead.'),
+            'through it: in, it runs cooler; out, hotter. A shaft of rods down its middle stops a pile up to eight '
+            'blocks a side. Flood a shaft with gadolinium solution to stop a pile dead.'),
         'esoterra_core.jei.info.pile_fire': (
-            'A slug hotter than its can holds, aluminium 400 C or zirconium 1,200 C, for more than two seconds bursts '
-            'its can and burns. The fire pours radioactive smoke out of the line\'s open ends, and once the graphite '
+            'A pile with a can within 50 C of its limit rings an alarm. A slug hotter than its can holds, aluminium '
+            '400 C or zirconium 1,200 C, for more than ten seconds bursts its can and burns. The fire pours radioactive smoke out of the line\'s open ends, and once the graphite '
             'is 250 C it spreads along the line and to the lines beside it. Water touching any block of a burning '
             'line puts the whole line out, as water put out Windscale\'s pile in 1957.'),
         'entity.esoterra_core.fallout_cloud': 'Radioactive Smoke',

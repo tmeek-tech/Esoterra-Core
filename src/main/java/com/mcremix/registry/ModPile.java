@@ -9,6 +9,7 @@ import com.mcremix.pile.ControlRodBlock;
 import com.mcremix.pile.FuelChannelBlock;
 import com.mcremix.pile.FuelChannelBlockEntity;
 import com.mcremix.pile.FuelSlugItem;
+import com.mcremix.pile.GraphiteBlock;
 import com.mcremix.pile.Piles;
 import com.mcremix.pile.TargetItem;
 import com.simibubi.create.api.boiler.BoilerHeater;
@@ -20,7 +21,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 
@@ -29,7 +29,8 @@ import net.minecraft.world.level.material.MapColor;
  * of cards 103 to 117.
  * <ul>
  * <li><b>The pile</b>: blocks of graphite, baked from petroleum coke and pitch and turned to graphite in the Arc Furnace,
- * stacked about eight a side, with fuel channels through it every other row (card 104). Slugs of uranium canned in
+ * stacked five or more a side, with fuel channels through it every other row (card 104; five rather than eight since
+ * 0.139.0). Slugs of uranium canned in
  * aluminium, or later zirconium, are pushed through the channels, a fresh one in at one end shoving a spent one out of
  * the other (card 103); control rods carried in and out by Create's contraptions hold it (cards 105, 109), gadolinium
  * solution let into a shaft stops it (card 115), and Create's boilers on its top draw its heat (card 106). Too hot, a
@@ -59,13 +60,13 @@ public class ModPile {
 	/**
 	 * Graphite pure enough for a pile: a block of it slows neutrons without taking them. Machined bars, laid like logs,
 	 * so the bars of a pile run the way its channels do. Under a boiler, a running pile's graphite heats it
-	 * ({@link Piles#boilerHeat}).
+	 * ({@link Piles#boilerHeat}). A pile run hot glows red on its outside (0.139.0, {@link GraphiteBlock}).
 	 */
-	public static final BlockEntry<RotatedPillarBlock> GRAPHITE_BLOCK = REGISTRATE
-		.block("graphite_block", RotatedPillarBlock::new)
+	public static final BlockEntry<GraphiteBlock> GRAPHITE_BLOCK = REGISTRATE
+		.block("graphite_block", GraphiteBlock::new)
 		.initialProperties(() -> Blocks.STONE)
 		.properties(p -> p.mapColor(MapColor.COLOR_GRAY).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()
-			.strength(2.5f, 6f))
+			.strength(2.5f, 6f).lightLevel(GraphiteBlock::lightLevel))
 		.onRegister(block -> BoilerHeater.REGISTRY.register(block, Piles::boilerHeat))
 		.simpleItem()
 		.register();

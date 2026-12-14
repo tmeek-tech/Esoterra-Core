@@ -201,13 +201,15 @@ public class ModPonderPlugin implements PonderPlugin {
 			.addStoryBoard("radiation_counter/intro", RadiationScenes::intro, AllCreatePonderTags.REDSTONE);
 		entries.forComponents(ModUranium.PROTACTINIUM_CHARGE, ModUranium.ACTINIUM_CHARGE)
 			.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
-		// (0.132.0) the graphite pile: built, fed, started, held back and boiling, and a fire put out; and the charges of
+		// (0.132.0) the graphite pile: built, fed, started, held back and boiling, and a fire put out (0.139.0: built five
+		// a side, and a bigger one held back by its rods, a scene of its own); and the charges of
 		// stage 10's metals, fired in the Thermite Crucible as the rare earths' are
 		entries.forComponents(ModPile.FUEL_CHANNEL, ModPile.GRAPHITE_BLOCK, ModPile.FUEL_SLUG, ModPile.ZIRCONIUM_FUEL_SLUG,
 				ModPile.RADIUM_BERYLLIUM_SOURCE, ModPile.AMERICIUM_BERYLLIUM_SOURCE, ModPile.CALIFORNIUM_SOURCE,
 				ModPile.BORON_CARBIDE_CONTROL_ROD, ModPile.CADMIUM_CONTROL_ROD, ModPile.SILVER_INDIUM_CADMIUM_CONTROL_ROD,
 				ModPile.HAFNIUM_CONTROL_ROD)
 			.addStoryBoard("fuel_channel/intro", PileScenes::intro, HEAT)
+			.addStoryBoard("fuel_channel/rods", PileScenes::rods, HEAT)
 			.addStoryBoard("fuel_channel/fire", PileScenes::fire, HEAT);
 		entries.forComponents(ModPile.BURNT_FUEL_SLUG)
 			.addStoryBoard("fuel_channel/fire", PileScenes::fire, HEAT);

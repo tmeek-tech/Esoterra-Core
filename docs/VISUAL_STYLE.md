@@ -213,7 +213,14 @@ from heat, and keeps it: gold at Hot, purple at Searing, blue at Blazing, its te
 Radiation glows blue, the one light here that isn't heat: the air round the polonium heater's rays, and a running
 pile's open channels (0.139.0), each lit by the flux in it, brightest at the pile's middle. A channel's can past
 525 °C takes heat's colours over the blue, and both light the graphite just round the bore, as firelight does a
-casing.
+casing. Each open end wears a flanged nozzle six pixels proud (steel flange bolted at its corners, an aluminium tube, a
+steel ring at its mouth), so a pile's face reads as machinery and not a wall.
+
+A pile run past 525 °C glows on its outside too, the one place heat shows on a surface rather than through an opening,
+because a pile's graphite is the hot thing itself. It glows as embers: one shade of bar toward heat's bright colour,
+the joints toward its dull one, the other bars barely, so the glow is patchy. And it glows from the middle of each face
+out, a whole block a step dimmer toward the edges and two at the corners, as the flux inside does: steps of blocks
+across a face, not rings drawn inside a texture.
 
 ## Wear with a cause
 
@@ -291,7 +298,8 @@ What read wrong at 16 px, found the hard way:
 - dark patches: stains; lone dark specks: holes; lumpy bricks: bread;
 - crossed needles: a cancel X; a grid of prills: a waffle;
 - an edge line on a tapered OBJ flat: a staircase;
-- a white crust on top: snow; firelight painted brown: a stain.
+- a white crust on top: snow; firelight painted brown: a stain;
+- every joint of a hot graphite face glowing alike: a waffle, or red brick (0.139.0).
 
 ## How to draw one
 

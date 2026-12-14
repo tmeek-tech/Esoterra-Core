@@ -1852,9 +1852,9 @@ c.q('source', 1, -1, 'A Neutron Source', 'Something to start it', [
 	deps=['channel', 'radioactivity:radium', 'electrolysis:beryllium', 'steel:steel'])
 c.q('critical', 2, 0, 'Critical', 'A chain that keeps itself going', [
 	"Each uranium atom that splits sets two or three neutrons loose, and slowed by the graphite, enough of them split "
-	"more uranium that a pile big enough keeps itself going. A cube of graphite about eight blocks a side, with lines "
-	"two blocks apart across its face, will do. The goggles say what it multiplies its neutrons by: past 1, its power "
-	"climbs until its own heat holds it back.",
+	"more uranium that a pile big enough keeps itself going. A cube of graphite five blocks a side, with four lines "
+	"through it a block in from its faces, will do. The goggles say what it multiplies its neutrons by: past 1, its "
+	"power climbs until its own heat holds it back.",
 	"A running pile is as radioactive as it is powerful, so wall it in. The first went critical under the stands of a "
 	"Chicago football field on 2 December 1942, and made half a watt.",
 	"@Ponder: the Fuel Channel.",
@@ -1864,7 +1864,9 @@ c.q('critical', 2, 0, 'Critical', 'A chain that keeps itself going', [
 c.q('rods', 3, -1, 'Control Rods', 'Something to drink the neutrons', [
 	"A control rod is an absorber in a steel sheath. In a shaft left through a pile it drinks neutrons where they're "
 	"thickest, so it's worth most near the middle, and a piston or contraption moving rods in and out counts them as "
-	"they go.",
+	"they go. In, a pile runs cooler; out, hotter. Five blocks a side runs itself, but a bigger pile runs hot enough "
+	"to burst aluminium cans unless its rods hold it back: a thermocouple bolted to it reads its heat, and gives it "
+	"as a redstone signal for a piston to answer.",
 	"Every rod wears as it drinks: cadmium soonest, then boron carbide and silver-indium-cadmium, and hafnium lasts so "
 	"long that submarines' reactors are held back by it.",
 ], [item('esoterra_core:cadmium_control_rod')], deps=['critical', 'acids:cadmium', 'steel:steel'])
@@ -1884,8 +1886,8 @@ c.q('zirconium', 4, 0, 'Zirconium Cans', 'For a pile run hot', [
 ], [item('esoterra_core:zirconium_fuel_slug')],
 	deps=['boilers', 'rare_earths:zirconium', 'steel:pressurizer', 'radioactivity:leaching'])
 c.q('fire', 3, 1, 'Fire!', 'Mind the cans', [
-	"A can kept past its limit fails, and its uranium catches fire. The line smokes radioactive fallout out of its open "
-	"ends, and once the graphite's past 250 °C the fire creeps along the line and into its neighbours. Water at either "
+	"A can nearing its limit rings the pile's alarm, and one kept past it for ten seconds fails, its uranium catching "
+	"fire. The line smokes radioactive fallout out of its open ends, and once the graphite's past 250 °C the fire creeps along the line and into its neighbours. Water at either "
 	"end puts the whole line out, leaving burnt slugs to push through.",
 	"Windscale's pile burned like this for three days in October 1957, until they turned water on it.",
 ], [check()], deps=['critical'], icon='esoterra_core:burnt_fuel_slug')

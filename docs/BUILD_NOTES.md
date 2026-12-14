@@ -13532,8 +13532,65 @@ the generators ran against stand-ins of vanilla's models and the Java was only p
   beacon's stop.
 - **Ponder:** `fuel_channel/intro` shows the glow spread from the middle as the pile starts and fade as the rods go in,
   with a new line: "Running, its lines glow blue, brightest at its middle where the neutrons are thickest. A can hotter
-  than 525 °C glows red, then orange". Its later lines move up one key (text_9 to text_12).
+  than 525 °C glows red, then orange". Its later lines move up one key (text_9 to text_12). (Reworked in the second
+  round below: the intro is five a side and the rods have a scene of their own.)
 - **Test:** `PileTests.aChannelGlowsByItsFluxAndItsCanByItsHeat` checks each step, the holding back, and the light.
 - The 98 channel textures pass the art checks (16 colours or fewer, a quarter or fewer lone pixels). Pictures before
   and after were drawn with `look_preview` against stand-in vanilla models.
+
+**Second round** (same day, not yet pushed). Taran, on the first pictures: "That's too small of a change. The pile is
+still just a big grey box." Then: "You can change the game mechanics too. I'm not sure but I think this might be a case
+of realism getting in the way of it being fun." So the pile plays differently as well as looks different. All Claude's
+picks:
+
+- **Five blocks a side runs itself** (`PileModel`): MIGRATION 0.304 to 0.08, so a cube five a side with four lines
+  through it, a block in from each face, goes critical (k 1.042, 1.035 with a source in one channel), where it took
+  eight. It settles about 310 °C on its own, 230 °C under a boiler three across: safe for aluminium cans.
+- **Bigger piles need their rods**: six or more a side with a line every other row makes 1.09 to 1.11, and left alone
+  runs to 750 °C or more, past aluminium's 400. ROD_WORTH 3 makes a rod worth three times what it was: a shaft of seven
+  through an eight-block pile takes it from 1.11 to 0.97, four in from the top to about 1.04, where it settles near a
+  five-block pile's heat. So rods are the throttle, not just the off switch.
+- **Calmer to run**: GENERATION 0.3 to 0.6 s (a five-block pile runs up past a kilowatt in about half a minute, and
+  climbs slowly enough to watch), FUEL_COEFF 3e-4 to 1e-3 and SLUG_CONDUCTANCE 1.5 to 3 (a pile running up checks itself
+  as its slugs warm, before its graphite has, and settles in two or three minutes rather than swinging for ten),
+  HEAT_CAPACITY 3 to 1.5 (it warms twice as fast).
+- **A warning before a fire** (`PileCore`): a can over its limit holds 10 seconds (FAILS_AFTER, 2 before), and while any
+  can is within 50 °C of failing (WARNS_WITHIN) the pile rings a bell every 2 seconds.
+- **No new gauge**: the platinum stage's Thermocouple already reads a pile's graphite (`Piles.celsius`) as redstone, 1
+  for every 100 °C, so the JEI page and the rods quest point to it.
+- **The graphite has four looks** (`art_pile.GRAPHITE_SIDES`, `GRAPHITE_ENDS`): each its own bar shades, joints and
+  sheen, picked at random per block, so a face doesn't read as a grid.
+- **Flanged nozzles** on every open end of a line (`FuelChannelBlock.NOZZLE_LOW` and `NOZZLE_HIGH`, set by whether the
+  block beyond the end is air or anything with no collision; `gen_pile.nozzle_model`): a steel flange bolted at its
+  corners, an aluminium tube and a steel ring at its mouth, six pixels proud of the face, lined inside with the bore's
+  glow. They are models of their own for each of the six directions, drawn upright in world space, lit by the air in
+  front of them and culled when it's blocked; the channel's models turn off ambient occlusion so the overhang doesn't
+  go dark. The fuel channel's blockstate is multipart now (its body, then a nozzle part for each end). Motes, flames and
+  items shoved out leave from the nozzle's mouth. A channel set rather than placed (a pile from before, a structure)
+  puts its nozzles right the next time its pile measures it.
+- **Hot graphite glows** (`GraphiteBlock`, a new class for the graphite block, with HEAT 0 to 3): past 525, 700 and
+  900 °C the graphite on a pile's outside glows dull red, cherry and orange, giving light 3, 6 or 9, by the same steps
+  as a can. It glows from the middle of each face out (`glowAt`): full where the flux is 0.7 or more of the brightest
+  face's middle, a step less from 0.4, two less under it, so a five-block pile's face glows in its middle nine, a step
+  less round them and two at the corners. Its textures glow patchy, as embers: a first draft with every joint glowing
+  alike read as a waffle, then as red brick. The pile sets the glow each second it changes; a glowing block whose pile
+  has gone or cooled cools by itself on a random tick.
+- **Text**: the graphite tooltip (five a side, and a line for the glow), the aluminium slug's (its ten seconds), the
+  JEI pages (the pile, control rods, pile fire) and the quests (Critical, Control Rods, the fire) say five a side runs
+  itself, bigger piles need rods, the alarm, the ten seconds' grace, the Thermocouple and the glow.
+- **Ponder**: `fuel_channel/intro` is a five-block pile on a plate seven across, its nozzles on, with the boiler on top
+  and no rods ("Five blocks a side, with four lines two blocks apart, it keeps a chain reaction going"; "...Five blocks
+  a side settles at about 300 °C"). A new scene, `fuel_channel/rods` ("Holding back a bigger pile", on the channel's,
+  graphite's, slugs', sources' and rods' Ponder): an eight-block pile runs up and glows red from the middle of its
+  faces, a Thermocouple on its face reads 7, four cadmium rods go down the shaft and it cools back to blue, then
+  gadolinium. The fire scene's smoke and flames leave from the nozzles.
+- **Tests**: `theModelGivesTheWorkedOutNumbers` checks five a side at 1.042, four a side with one line at 0.855, eight
+  a side at 1.114, doubling at 1.04 every 10.4 s, and the graphite and slug feedback; the critical pile is 1.106 cold,
+  0.974 with seven rods, 0.826 with gadolinium; the fire test heats its graphite to 500 °C (it cools faster now) and
+  waits 800 ticks for the ten seconds' grace; a new test, `openEndsWearNozzlesAndHotGraphiteGlows`, checks the nozzles,
+  a block set against an end, and the glow at 750 °C (cherry in a face's middle, dull red at a corner, light 6), cooling
+  back to none.
+- **Not rebalanced**: what a slug makes (SLUG_ENERGY), the irradiation targets' times and the radiation dose a kilowatt
+  gives were left as they were, so a five-block pile at about 250 kW irradiates more slowly than the eight-block one the
+  targets were tuned on. Worth a look once it has been played.
 

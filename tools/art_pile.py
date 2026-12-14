@@ -28,53 +28,70 @@ from art_hard_metals import PRESSED_BAR, SINTERED_BAR
 
 # ================================================================================================ graphite
 
-GRAPHITE = {'H': '#8E9298', 'h': '#7C8086', 'g': '#80848A', 'b': '#6C7076', 'c': '#666A70', 'm': '#5A5E64',
-            'd': '#4E5258'}
+# Dark and satin, as reactor graphite is (0.139.0, for Taran's "the pile is still just a big grey box"): a dark grey
+# with lit edges and a sheen, never near-black (VISUAL_STYLE's black materials)
+GRAPHITE = {'H': '#767A80', 'e': '#6C7076', 'h': '#62666C', 'g': '#686C72', 'b': '#515559', 'c': '#4C5054',
+            'm': '#414448', 'd': '#36393D'}
 
 # Along the block: four bars side by side (each lit down its left, shaded down its right), alternately a shade apart,
 # each joined end to end once in the block's length (d the joint's shadow, H h the next bar's lit end), the joints
-# staggered; a faint sheen (g) down three of them. The texture's up is the block's axis
-GRAPHITE_SIDE = rows_of('''
-    hbbmhccmhbbmhccm
-    hbbmhccmhbbmhccm
-    hbbmhccmhbbmhccm
-    hbbmddddhbbmhccm
-    hbbmHhhchbbmhccm
-    hgbmhccmhbbmhccm
-    hgbmhccmhbbmhccm
-    hgbmhccmhbbmdddd
-    hbbmhccmhbbmHhhc
-    hbbmhccmhgbmhccm
-    hbbmhccmhgbmhccm
-    ddddhccmhgbmhccm
-    Hhhbhgcmhbbmhccm
-    hbbmhgcmhbbmhccm
-    hbbmhccmddddhccm
-    hbbmhccmHhhbhccm
-''')
-texture('block/graphite_block', lambda: H.draw(GRAPHITE_SIDE, GRAPHITE))
+# staggered; a faint sheen (g) down some of them. The texture's up is the block's axis. Four looks, so a pile's face
+# doesn't read as a grid (VISUAL_STYLE's surfaces): each look its bars' shades, joints and sheen of its own
+
+
+def _bars(bodies, joints, sheen):
+    """A side of four bars: their bodies (b or c), the row each is joined at, and (bar, first row, last row) of
+    sheen."""
+    rows = []
+    for y in range(16):
+        row = ''
+        for i, body in enumerate(bodies):
+            if y == joints[i]:
+                row += 'dddd'
+            elif y == (joints[i] + 1) % 16:
+                row += 'Hhh' + body
+            else:
+                lit = any(bar == i and a <= y <= b for bar, a, b in sheen)
+                row += 'h' + ('g' if lit else body) + body + 'm'
+        rows.append(row)
+    return rows
+
+
+GRAPHITE_SIDES = [
+    _bars('bcbc', (11, 3, 14, 7), ((1, 5, 7), (2, 9, 13))),
+    _bars('cbcb', (6, 13, 1, 9), ((3, 2, 6),)),
+    _bars('bccb', (4, 9, 15, 2), ((0, 8, 11), (2, 4, 7))),
+    _bars('cbbc', (14, 5, 10, 0), ((1, 9, 12),)),
+]
+GRAPHITE_SIDE = GRAPHITE_SIDES[0]
 
 # At its ends: the bars' square ends, four by four, each lit along its top and left and shaded along its bottom and
-# right, alternately a shade apart
-GRAPHITE_END = rows_of('''
-    hhhmhhhmhhhmhhhm
-    hbbmhccmhbbmhccm
-    hbbmhccmhbbmhccm
-    mmmdmmmdmmmdmmmd
-    hhhmhhhmhhhmhhhm
-    hccmhbbmhccmhbbm
-    hccmhbbmhccmhbbm
-    mmmdmmmdmmmdmmmd
-    hhhmhhhmhhhmhhhm
-    hbbmhccmhbbmhccm
-    hbbmhccmhbbmhccm
-    mmmdmmmdmmmdmmmd
-    hhhmhhhmhhhmhhhm
-    hccmhbbmhccmhbbm
-    hccmhbbmhccmhbbm
-    mmmdmmmdmmmdmmmd
-''')
-texture('block/graphite_block_end', lambda: H.draw(GRAPHITE_END, GRAPHITE))
+# right (e its lit corner, d where four meet), each a shade or the other with no pattern to it, so a face of them
+# doesn't read as a chequerboard; in each look one or two ends catch the light (g) where the saw left them smoother
+
+
+def _ends(bodies, smooth):
+    """The ends of sixteen bars: their bodies, b or c, row by row, and the ends that catch the light."""
+    rows = []
+    for y in range(16):
+        row = ''
+        for x in range(4):
+            j = y % 4
+            body = bodies[(y // 4) * 4 + x]
+            if (x, y // 4) in smooth and j in (1, 2):
+                body = 'g'
+            row += ('ehhm', 'h' + body + body + 'm', 'h' + body + body + 'm', 'mmm' + ('d' if x % 2 == y // 4 % 2 else 'm'))[j]
+        rows.append(row)
+    return rows
+
+
+GRAPHITE_ENDS = [_ends('bbcbcbbccbcbbccb', ((1, 2),)), _ends('cbbcbccbbcbcbbcc', ((2, 1),)),
+                 _ends('bcbbccbcbbccbcbb', ((0, 3), (3, 0))), _ends('cbcbbbccbccbcbbc', ((2, 3),))]
+GRAPHITE_END = GRAPHITE_ENDS[0]
+for _look in range(4):
+    _tail = '' if _look == 0 else f'_{_look + 1}'
+    texture(f'block/graphite_block{_tail}', lambda look=_look: H.draw(GRAPHITE_SIDES[look], GRAPHITE))
+    texture(f'block/graphite_block_end{_tail}', lambda look=_look: H.draw(GRAPHITE_ENDS[look], GRAPHITE))
 
 # ================================================================================================ the fuel channel
 
@@ -193,8 +210,9 @@ def inside_colours(load, glow, heat):
 
 
 def end_colours(glow, heat):
-    """The end's palette: the lip and the graphite round it lit by the bore."""
-    out = dict(GRAPHITE, **LINING, G=GRAPHITE['h'], F=GRAPHITE['m'])
+    """The end's palette: the lip and the graphite round it lit by the bore; a hot can's graphite glows as the pile's
+    does (its can is never much hotter than the graphite round it)."""
+    out = dict(graphite_colours(heat) if heat else GRAPHITE, **LINING, G=GRAPHITE['h'], F=GRAPHITE['m'])
     for letter in 'RrqGF':
         c = out[letter]
         lip = letter in 'Rrq'
@@ -222,6 +240,127 @@ texture('block/fuel_channel_inside_burning', lambda: H.draw(inside(FAR_END), {
 texture('block/fuel_channel_end_burning', lambda: H.draw(channel_end(True), dict(
     GRAPHITE, R='#E8864A', r='#D06A38', q='#B2522E', G=mix(GRAPHITE['h'], '#FF963C', 0.33),
     F=mix(GRAPHITE['m'], '#FF963C', 0.25))))
+
+# ================================================================================================ hot graphite
+
+# A pile run hot glows on its outside (0.139.0, GraphiteBlock): past 525 C dull red, past 700 cherry, past 900 orange,
+# the colours of heat as a can's. One shade of bar (b) glows brightest, toward the heat's bright colour, and the
+# joints as much toward its dull one; the other shade (c) and the bars' lit edges only a little, so the glow comes out
+# patchy, as embers, and not as a grid of bright joints (which read as a waffle, or brick, across a whole face). The
+# block (GraphiteBlock.glowAt) glows a step less toward a face's edges, so a face glows from its middle out
+GRAPHITE_GLOWS = {1: 0.35, 2: 0.5, 3: 0.7}  # the b bars, toward the heat's bright colour, and the joints (m d)
+GRAPHITE_WARMS = {1: 0.08, 2: 0.15, 3: 0.25}  # the c bars
+GRAPHITE_EDGES = {1: 0.12, 2: 0.2, 3: 0.32}  # the bars' lit edges and ends (H e h g)
+
+
+def graphite_colours(heat):
+    glow, warm, edge = GRAPHITE_GLOWS[heat], GRAPHITE_WARMS[heat], GRAPHITE_EDGES[heat]
+    dull, bright = HEAT_RED[heat]
+    return {k: mix(c, dull, glow) if k in 'md' else mix(c, bright, glow) if k == 'b' else
+            mix(c, dull, warm) if k == 'c' else mix(c, dull, edge) for k, c in GRAPHITE.items()}
+
+
+for _look in range(4):
+    _tail = '' if _look == 0 else f'_{_look + 1}'
+    for _heat in (1, 2, 3):
+        texture(f'block/graphite_block{_tail}_heat{_heat}',
+                lambda look=_look, h=_heat: H.draw(GRAPHITE_SIDES[look], graphite_colours(h)))
+        texture(f'block/graphite_block_end{_tail}_heat{_heat}',
+                lambda look=_look, h=_heat: H.draw(GRAPHITE_ENDS[look], graphite_colours(h)))
+
+# ================================================================================================ the nozzles
+
+# A line's open end wears a flanged nozzle (0.139.0, for Taran's "the pile is still just a big grey box"), drawn as
+# VISUAL_STYLE's heavy simple hardware: a steel plate twelve pixels across bolted to the face at its four corners, an
+# aluminium tube four pixels long, and a steel ring round its mouth. The model (gen_pile.nozzle_model) takes each
+# piece's front where it lies, drawn as seen from in front of it, and its sides from a strip by how deep they are,
+# along a row where the strip runs across the face and down a column where it runs up it. Steel is dark and cool, as
+# Create's girder; its bolts are domed heads lit at the upper left, their shadows down and to the right
+STEEL_PLATE = {'L': '#8E8C8E', 'l': '#7C7A7B', 'S': '#626367', 's': '#55565A', 'd': '#46474B', 'D': '#38383D',
+               'B': '#B0AEAE', 'k': '#2F2F34'}
+# the flange: its front (2 to 13), its edge along row 0 and down column 0
+FLANGE = rows_of('''
+    ssssssssssssssss
+    ................
+    s.BlLLLLLLLLBl..
+    s.lkdlllllllld..
+    s.LdSSSSSSSSSd..
+    s.LS........Sd..
+    s.LS........Sd..
+    s.LS........Sd..
+    s.LS........Sd..
+    s.LS........Sd..
+    s.LS........Sd..
+    s.LSSSSSSSSSSd..
+    s.BlssssssssBl..
+    s.lkDdddddddlk..
+    ................
+    ................
+''')
+# the ring round the mouth: its front where it lies (rows 3 and 4, 11 and 12; columns 3 and 4, 11 and 12), its
+# corners cut, lit at its outer edge above and to the left and at its inner edge below and to the right; its edge
+# along row 15 and down column 0, its back (in the shadow of itself) along row 14
+RING = rows_of('''
+    ................
+    ................
+    ................
+    s...LLLLLLLL....
+    s...SSSSSSSS....
+    s..LS......ld...
+    s..LS......ld...
+    s..LS......ld...
+    s..LS......ld...
+    s..LS......ld...
+    s..LS......ld...
+    s...llllllll....
+    s...dddddddd....
+    s...............
+    DDDDDDDDDDDDDDDD
+    ssssssssssssssss
+''')
+# the tube, bright aluminium in bands across it, lit left of its middle, the band just under the ring in its shadow:
+# rows 0 to 3 from the ring to the flange, and the same down columns 0 to 3 (its width down rows 4 to 11)
+TUBE = {'A': '#EEF2F6', 'a': '#CCD3DA', 'm': '#AEB6C0', 'n': '#929BA6', 'o': '#7E8792'}
+_TUBE_ACROSS = 'oooonmaAamnnoooo'
+_TUBE_SHADE = {'A': 'a', 'a': 'm', 'm': 'n', 'n': 'o', 'o': 'o'}
+
+
+def _tube():
+    rows = [[_TUBE_SHADE[c] if depth == 0 else c for c in _TUBE_ACROSS] for depth in range(4)]
+    rows += [['.'] * 16 for _ in range(12)]
+    for depth in range(4):
+        for across in range(4, 12):
+            c = _TUBE_ACROSS[across]
+            rows[across][depth] = _TUBE_SHADE[c] if depth == 0 else c
+    return [''.join(r) for r in rows]
+
+
+texture('block/fuel_channel_flange', lambda: H.draw(FLANGE, STEEL_PLATE), wrap=False)
+texture('block/fuel_channel_nozzle', lambda: H.draw(RING, STEEL_PLATE), wrap=False)
+texture('block/fuel_channel_tube', lambda: H.draw(_tube(), TUBE), wrap=False)
+
+# Down the nozzle's bore, the mouth to the face (rows 0 to 5 across columns 5 to 10, and the same down columns 0 to 5):
+# the ring, the tube, the flange; in the shade of the tube when the line is cold, and lit by the bore's blue when it
+# runs, the more the deeper, though less than the bore itself, or by the fire
+_LINED = 'RTTttF'
+
+
+def _lining():
+    rows = [['.'] * 16 for _ in range(16)]
+    for depth, c in enumerate(_LINED):
+        for across in range(5, 11):
+            rows[depth][across] = rows[across][depth] = c
+    return [''.join(r) for r in rows]
+
+
+NOZZLE_LINING = {'R': '#4E4F53', 'T': '#7A818A', 't': '#69707A', 'F': '#45464A'}
+NOZZLE_DEPTH = {'R': 0.3, 'T': 0.4, 't': 0.48, 'F': 0.56}
+for _glow in range(4):
+    texture(f'block/fuel_channel_nozzle_glow{_glow}', lambda g=_glow: H.draw(_lining(), {
+        k: mix(c, GLOW_BLUE[g], GLOW_SHARE[g] * NOZZLE_DEPTH[k]) if g else c for k, c in NOZZLE_LINING.items()}),
+        wrap=False)
+texture('block/fuel_channel_nozzle_burning', lambda: H.draw(_lining(), {
+    'R': '#8E4A30', 'T': '#B45A34', 't': '#C2643A', 'F': '#CC6E3C'}), wrap=False)
 
 # ================================================================================================ control rods
 

@@ -25,6 +25,7 @@ import com.mcremix.pile.FuelChannelBlock;
 import com.mcremix.pile.FuelChannelBlock.Push;
 import com.mcremix.pile.FuelChannelBlockEntity;
 import com.mcremix.pile.FuelSlugItem;
+import com.mcremix.pile.GraphiteBlock;
 import com.mcremix.pile.IrradiatingRecipe;
 import com.mcremix.pile.Pile;
 import com.mcremix.pile.PileCore;
@@ -83,28 +84,33 @@ public class PileTests {
 	// ---------------------------------------------------------------- the model
 
 	/**
-	 * The numbers the pile was worked out with (card 104's pick): a cube eight blocks a side with a line every other row
-	 * each way runs, k 1.03, where seven blocks a side falls short; it doubles every six and a half seconds; a source
-	 * under a pile that falls short holds it at a steady power; hot graphite takes k down; Create's boilers get 0, 1 and 2
-	 * from 100, 200 and 400 C, and stay a little under each line on the way down.
+	 * The numbers the pile was worked out with (card 104's pick, changed in 0.139.0 for a pile more fun to run): a cube
+	 * five blocks a side with four lines through it, a block in from its faces, runs, k 1.04, where four a side with its
+	 * one line inside falls short, and eight a side with a line every other row has power to spare; it doubles every ten
+	 * seconds; a source under a pile that falls short holds it at a steady power; hot graphite and hot slugs take k down;
+	 * Create's boilers get 0, 1 and 2 from 100, 200 and 400 C, and stay a little under each line on the way down.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void theModelGivesTheWorkedOutNumbers(GameTestHelper h) {
+		// four lines of five, each with graphite all round
+		double five = PileModel.kInfinity(4 * 5 / 125.0) * PileModel.nonLeakage(5, 5, 5);
+		h.assertTrue(near(five, 1.042, 0.002), "five a side with four lines should run at k 1.042, not " + five);
+		double four = PileModel.kInfinity(4 / 64.0) * PileModel.nonLeakage(4, 4, 4);
+		h.assertTrue(near(four, 0.855, 0.002), "four a side with its one line should fall short, k " + four);
 		// sixteen lines of eight: nine inside with graphite all round, six on a face with three sides, one on an edge
 		double eight = PileModel.kInfinity((9 * 8 + 6 * 8 * 0.75 + 8 * 0.5) / 512) * PileModel.nonLeakage(8, 8, 8);
-		h.assertTrue(near(eight, 1.032, 0.002), "eight a side, a line every other row, should run at k 1.032, not "
-			+ eight);
-		double seven = PileModel.kInfinity(9 * 7 / 343.0) * PileModel.nonLeakage(7, 7, 7);
-		h.assertTrue(near(seven, 0.988, 0.002), "seven a side with nine lines should fall just short, k " + seven);
-		h.assertTrue(near(PileModel.doubling(1.032), 6.5, 0.1) && PileModel.doubling(1) == Double.POSITIVE_INFINITY,
-			"at k 1.032 it should double every 6.5 s, not " + PileModel.doubling(1.032));
-		h.assertTrue(near(PileModel.step(1, 1.032, 0, PileModel.doubling(1.032)), 2, 1e-6),
+		h.assertTrue(near(eight, 1.114, 0.002), "eight a side, a line every other row, should have power to spare, k "
+			+ "1.114, not " + eight);
+		h.assertTrue(near(PileModel.doubling(1.04), 10.4, 0.1) && PileModel.doubling(1) == Double.POSITIVE_INFINITY,
+			"at k 1.04 it should double every 10.4 s, not " + PileModel.doubling(1.04));
+		h.assertTrue(near(PileModel.step(1, 1.04, 0, PileModel.doubling(1.04)), 2, 1e-6),
 			"a doubling time on, a kilowatt should be two");
 		h.assertTrue(near(PileModel.step(0, 0.95, 0.01, 1000), 0.2, 1e-6),
 			"a 10 W source under k 0.95 should hold it at 0.2 kW, ten times what it gives twenty times over");
 		h.assertTrue(PileModel.step(PileModel.MOST_POWER, 1.1, 0, 60) == PileModel.MOST_POWER, "power should top out");
-		h.assertTrue(near(PileModel.hot(1.032, 20, 0), 1.032, 1e-9) && PileModel.hot(1.032, 340, 0) < 1,
-			"cold graphite should take nothing off; at 340 C the eight-block pile should fall short");
+		h.assertTrue(near(PileModel.hot(five, 20, 0), five, 1e-9) && PileModel.hot(five, 450, 0) < 1
+			&& near(PileModel.hot(1, 20, 40), 0.96, 1e-9), "cold graphite should take nothing off; at 450 C the "
+				+ "five-block pile should fall short on its graphite alone; slugs 40 C over it should take 4 percent off");
 		int[][] heats = { { 99, -1, -1 }, { 100, -1, 0 }, { 250, 0, 1 }, { 450, 1, 2 }, { 397, 2, 2 }, { 394, 2, 1 },
 			{ 196, 1, 1 }, { 194, 1, 0 }, { 50, 2, -1 } };
 		for (int[] c : heats)
@@ -248,10 +254,10 @@ public class PileTests {
 
 	/**
 	 * A cube of graphite eight a side, a line along z every other row each way and a shaft down its middle: 126 slugs, a
-	 * radium-beryllium source and a bismuth target in it, it runs up past a kilowatt, k 1.025, the target taking the
-	 * neutrons. Hot, it boils a boiler on top at 2 a block, its slugs canned in zirconium so as not to catch fire; seven
-	 * cadmium rods down the shaft take it to k 0.980, and gadolinium solution there instead to 0.921 (cards 104, 105,
-	 * 106, 115).
+	 * radium-beryllium source and a bismuth target in it, it runs up past a kilowatt, k 1.106 (1.025 before 0.139.0), the
+	 * target taking the neutrons. Hot, it boils a boiler on top at 2 a block, its slugs canned in zirconium so as not to
+	 * catch fire; seven cadmium rods down the shaft take it to k 0.974, and gadolinium solution there instead to 0.826
+	 * (cards 104, 105, 106, 115).
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 1600)
 	public static void aPileGoesCriticalBoilsAndRodsOrGadoliniumShutItDown(GameTestHelper h) {
@@ -282,7 +288,7 @@ public class PileTests {
 				Pile pile = core.pile();
 				h.assertTrue(pile.channels.size() == 128 && pile.holes.size() == 7 && pile.volume() == 512
 					&& core.slugs == 126, "the pile should be 128 channels round a 7-block shaft, 126 slugs");
-				h.assertTrue(near(core.kCold, 1.0247, 0.002), "k cold should be 1.025, is " + core.kCold);
+				h.assertTrue(near(core.kCold, 1.1062, 0.002), "k cold should be 1.106, is " + core.kCold);
 				h.assertTrue(near(core.source, PileLoads.RADIUM_BERYLLIUM + 126 * PileModel.SPONTANEOUS, 1e-9),
 					"the source should give 10 W");
 				h.assertTrue(channel(h, TARGET).exposure() > 0, "the target should be taking the neutrons");
@@ -302,7 +308,7 @@ public class PileTests {
 			})
 			.thenWaitUntil(() -> h.assertTrue(core(h).kCold < 1, "rods down the shaft should take k under 1"))
 			.thenExecute(() -> {
-				h.assertTrue(near(core(h).kCold, 0.9804, 0.002), "seven cadmium rods should take k to 0.980, not "
+				h.assertTrue(near(core(h).kCold, 0.9742, 0.002), "seven cadmium rods should take k to 0.974, not "
 					+ core(h).kCold);
 				BlockState gadolinium = ModFluids.chemical(Chemical.GADOLINIUM_LIQUOR).block().get().defaultBlockState();
 				for (BlockPos at : shaft)
@@ -310,8 +316,8 @@ public class PileTests {
 			})
 			.thenWaitUntil(() -> h.assertTrue(core(h).kCold < 0.95, "gadolinium solution should take k down further"))
 			.thenExecute(() -> {
-				h.assertTrue(near(core(h).kCold, 0.9207, 0.002), "the shaft full of gadolinium solution should take k "
-					+ "to 0.921, not " + core(h).kCold);
+				h.assertTrue(near(core(h).kCold, 0.8263, 0.002), "the shaft full of gadolinium solution should take k "
+					+ "to 0.826, not " + core(h).kCold);
 				// nothing left hot or radiating for the tests round about
 				for (BlockPos at : shaft)
 					h.setBlock(at, Blocks.AIR);
@@ -347,14 +353,67 @@ public class PileTests {
 		h.succeed();
 	}
 
+	/**
+	 * A line's open ends wear nozzles and its closed ones don't, and a block set against an end takes its nozzle off; hot,
+	 * a pile's graphite glows on its outside from the middle of each face out, and cools back when the pile does
+	 * (0.139.0, for Taran's "the pile is still just a big grey box").
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
+	public static void openEndsWearNozzlesAndHotGraphiteGlows(GameTestHelper h) {
+		for (int x = 3; x <= 5; x++)
+			for (int y = 2; y <= 4; y++)
+				for (int z = 3; z <= 5; z++)
+					h.setBlock(p(x, y, z), x == 4 && y == 3 ? channelAlongZ() : ModPile.GRAPHITE_BLOCK.getDefaultState());
+		BlockPos front = p(4, 3, 3), middle = p(4, 3, 4), back = p(4, 3, 5), top = p(4, 4, 4), corner = p(3, 2, 3);
+		for (BlockPos at : List.of(front, middle, back))
+			channel(h, at).put(ModPile.ZIRCONIUM_FUEL_SLUG.asStack());
+		// set rather than placed, the channels put their nozzles right once their pile measures them
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(core(h, front) != null && nozzle(h, front, Direction.NORTH),
+				"the line should be traced as a pile, and its north end wear a nozzle"))
+			.thenExecute(() -> {
+				h.assertTrue(!nozzle(h, front, Direction.SOUTH) && !nozzle(h, middle, Direction.NORTH)
+					&& !nozzle(h, middle, Direction.SOUTH) && nozzle(h, back, Direction.SOUTH)
+					&& !nozzle(h, back, Direction.NORTH), "the line's two open ends should wear nozzles, and nothing "
+						+ "between them");
+				h.setBlock(p(4, 3, 2), Blocks.STONE);
+				h.assertTrue(!nozzle(h, front, Direction.NORTH), "stone against the open end should take its nozzle off");
+				h.setBlock(p(4, 3, 2), Blocks.AIR);
+				h.assertTrue(nozzle(h, front, Direction.NORTH), "cleared, the open end should wear its nozzle again");
+				core(h, front).graphite = 750;
+			})
+			.thenWaitUntil(() -> h.assertTrue(heat(h, top) == 2, "at 750 C the middle of the top should glow cherry, "
+				+ "glows " + heat(h, top)))
+			.thenExecute(() -> {
+				h.assertTrue(heat(h, corner) == 1, "a corner should glow a step less, glows " + heat(h, corner));
+				h.assertTrue(h.getBlockState(top).getLightEmission() == 6, "glowing cherry, graphite should give light 6");
+				core(h, front).graphite = 20;
+			})
+			.thenWaitUntil(() -> h.assertTrue(heat(h, top) == 0 && heat(h, corner) == 0,
+				"cooled, the graphite should stop glowing"))
+			.thenExecute(() -> {
+				for (BlockPos at : List.of(front, middle, back))
+					channel(h, at).put(ItemStack.EMPTY);
+			})
+			.thenSucceed();
+	}
+
+	static boolean nozzle(GameTestHelper h, BlockPos rel, Direction side) {
+		return h.getBlockState(rel).getValue(FuelChannelBlock.nozzle(side));
+	}
+
+	static int heat(GameTestHelper h, BlockPos rel) {
+		return h.getBlockState(rel).getValue(GraphiteBlock.HEAT);
+	}
+
 	// ---------------------------------------------------------------- fire
 
 	/**
-	 * Graphite at 450 C: the aluminium cans fail two seconds on and their slugs burn, the zirconium one holding; the line
-	 * smokes out of both ends; water at one end puts the whole line out, the burnt slugs pushing out like spent ones
-	 * (card 107's pick).
+	 * Graphite at 500 C: the aluminium cans fail ten seconds on (two before 0.139.0) and their slugs burn, the zirconium
+	 * one holding; the line smokes out of both ends; water at one end puts the whole line out, the burnt slugs pushing out
+	 * like spent ones (card 107's pick). 500 C, as the slab cools while the cans hold on, still past 400 C at ten seconds.
 	 */
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 600)
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 800)
 	public static void hotCansFailAndWaterPutsTheFireOut(GameTestHelper h) {
 		for (int x = 3; x <= 5; x++)
 			for (int y = 2; y <= 4; y++)
@@ -366,11 +425,11 @@ public class PileTests {
 		channel(h, back).put(ModPile.FUEL_SLUG.asStack());
 		h.startSequence()
 			.thenWaitUntil(() -> h.assertTrue(core(h, front) != null, "the line should be traced as a pile"))
-			.thenExecute(() -> core(h, front).graphite = 450)
+			.thenExecute(() -> core(h, front).graphite = 500)
 			.thenWaitUntil(() -> h.assertTrue(burning(h, front) && burning(h, back), "the aluminium cans should fail"))
 			.thenExecute(() -> {
 				h.assertTrue(!burning(h, middle) && channel(h, middle).load().is(ModPile.ZIRCONIUM_FUEL_SLUG.get()),
-					"the zirconium can should hold at 450 C");
+					"the zirconium can should hold at 500 C");
 				h.assertTrue(channel(h, front).load().is(ModPile.BURNT_FUEL_SLUG.get())
 					&& channel(h, back).load().is(ModPile.BURNT_FUEL_SLUG.get()), "the failed slugs should be burnt");
 				h.assertTrue(channel(h, front).radioactivity() >= PileCore.BURNING_DOSE, "a channel on fire should "
