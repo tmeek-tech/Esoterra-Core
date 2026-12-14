@@ -13451,3 +13451,35 @@ not built or run: a texture change only, which Taran said needs no test.
   other two?" Xenotime's and columbite's quartz grains now sit against the crystals.
 - The style guide's "What most needs redoing" marks number 1 done, with a before and after picture
   (`docs/visual-style/minerals-specimens.png`).
+
+
+## 178. The quest book's short chapters folded into others (0.138.0)
+
+Taran (2026-12-14, 15:55 UTC): "Can you move the quests in some of the shorter quest chapters into other chapters?"
+Built on dev 1384b649 (0.137.0, built here for the first time).
+
+- **Which:** the five chapters under ten quests, The Steel Furnace (7), The Steel Column (8), Titanium (8), Crude Oil
+  (9) and Liquid Air (9). The book goes from 22 chapters to 18 and keeps its 435 quests. The next shortest, Bloom Iron
+  and The Pegmatites (11 each), stay chapters: each is one subject, and no chapter they fit could take them without
+  crowding.
+- **Where** (`tools/gen_quests.py`, on Claude's picks of four cards):
+  - **The Steel Furnace into Steel**, right of the Steel Casing both its machines open from: the furnace, Flow Is Heat
+    and Blazing along the casing's row, the Pressurizer, Polyethylene and PVC Pipes over them, Pressurised Steam over
+    the Pressurizer. Steel has 19 quests, subtitled "Iron that soaked up carbon, and the machines built of it".
+  - **The Steel Column into Tar, Spirit and Glass**, a row clear under the wood spirit: the still's nonstop twin,
+    splitting the same tar and spirit, its condenser catching mercury, arsenic and potassium as the coil condenser
+    catches iodine. 23 quests, subtitled "The first chemistry, a bucket at a time, then nonstop".
+  - **Crude Oil and Liquid Air as Oil and Air** (key `oil_and_air`), the two mixtures split by boiling point: the oil
+    on the left and the air on the right, each laid out as its chapter was. 18 quests.
+  - **Titanium into Aluminium**, as Aluminium and Titanium: the two late metals, titanium's row a row clear under
+    aluminium's and the Arc Furnace under the sponge it melts. 22 quests, subtitled "The everyday late metal and the top
+    tier, if you can cool it". Titanium now comes before the Accelerator and the Moon that need it.
+- Every moved quest keeps its key, title, text, tasks, icon and dependencies: compared with dev's book quest by quest,
+  434 of 435 are the same but for where they sit. The one line changed is Light and Soft's: the bushing comes "from the
+  Steel chapter".
+- **Ids kept** (`Chapter.q(..., was=)`): a quest's id comes from its chapter's key and its own, so a moved quest names
+  the chapter it left, and its id and its tasks' still come from there. Every quest and task id in the book is the
+  same as on dev, so progress made before the move carries over; only Oil and Air's chapter id is new. (The moves of
+  0.98.0 and 0.102.0 gave moved quests new ids.)
+- No dependency line crosses another or runs through a quest (the generator's check).
+- README and FEATURES say 18 chapters; DESIGN's quest book history and its stage 1 and 2 notes name the new homes.

@@ -6,7 +6,7 @@
 	icon: "esoterra_core:lithium_battery"
 	id: "4B16665EFEF2C094"
 	images: [ ]
-	order_index: 13
+	order_index: 10
 	quest_links: [ ]
 	quests: [
 		{

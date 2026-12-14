@@ -385,9 +385,201 @@
 			x: 8.75d
 			y: 0.0d
 		}
+		{
+			dependencies: [
+				"77A54992179DB0AA"
+			]
+			description: [
+				"Steel Column Sections join like Create's tanks, up to three across and sixteen high, each layer a section. Heat under the column boils the feed in its bottom section, and each cut condenses in its own section above, in boiling order, as in the columns every oil refinery runs on."
+				""
+				"&7Ponder: the column section.&r"
+			]
+			id: "0CEBDB8A282691E9"
+			rewards: [ ]
+			subtitle: "Split nonstop"
+			tasks: [
+				{
+					id: "2DD71CA539244965"
+					item: "esoterra_core:steel_column_section"
+					type: "item"
+				}
+			]
+			title: "Column Sections"
+			x: 1.75d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"0CEBDB8A282691E9"
+			]
+			description: [
+				"A Steel Condenser beside the bottom section takes the vapour from the top one. No condenser, no column. Water, cold water or coolant through its jacket sets how much it condenses, each better than the last."
+			]
+			id: "5CD85503C7FA27AB"
+			rewards: [ ]
+			subtitle: "Without one, nothing moves"
+			tasks: [
+				{
+					id: "67EA7965A66C8443"
+					item: "esoterra_core:steel_condenser"
+					type: "item"
+				}
+			]
+			title: "The Steel Condenser"
+			x: 3.5d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"5CD85503C7FA27AB"
+			]
+			description: [
+				"A pipe on a section's side draws that section's cut. Leave one undrawn and it fills its section and stalls the whole column."
+				""
+				"Each mixture needs a section for every cut, with empty sections between close ones. Goggles say how much taller to build."
+			]
+			icon: "esoterra_core:steel_fluid_pipe"
+			id: "7B195200D9D3485B"
+			rewards: [ ]
+			subtitle: "A cut nobody draws holds everything up"
+			tasks: [
+				{
+					id: "3A95DD6950665E4C"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Draw Every Cut"
+			x: 5.25d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"7B195200D9D3485B"
+			]
+			description: [
+				"Pipe some of the top cut back into the top section and it stands in for the empty sections close cuts need, at the cost of pace."
+				""
+				"&7Ponder: the column section.&r"
+			]
+			icon: "create:mechanical_pump"
+			id: "57C79F579F0F6029"
+			optional: true
+			rewards: [ ]
+			subtitle: "Trade pace for height"
+			tasks: [
+				{
+					id: "163FCA21620CCA7A"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Reflux"
+			x: 7.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"7B195200D9D3485B"
+			]
+			description: [
+				"Cuts leave as hot as their section: carbolic oil, creosote and vinegar come out too hot for PVC, and pitch is always warm. A Steel Condenser away from a column cools hot cuts inline."
+				""
+				"Whatever escapes over the top hangs low as solvent vapour and flashes into flame at anything &eWarm&r or hotter. Mind your furnaces."
+				""
+				"&7Ponder: the steel condenser.&r"
+			]
+			id: "05AB9648C2B564F3"
+			optional: true
+			rewards: [ ]
+			subtitle: "Some cuts leave hot"
+			tasks: [
+				{
+					id: "6E57EAD1D90C22DE"
+					item: "esoterra_core:hot_creosote_bucket"
+					type: "item"
+				}
+			]
+			title: "Hot Cuts"
+			x: 7.0d
+			y: 7.0d
+		}
+		{
+			dependencies: [
+				"05AB9648C2B564F3"
+			]
+			description: [
+				"Vermilion cinnabar crusts the rock with the sulfur round deep lava. Roast it &6Hot&r and it burns away, its mercury going off as vapour into the Furnace's tank: pipe that through a Steel Condenser, as you would a hot cut, and it runs out as mercury."
+				""
+				"Vapour that escapes the chimney sinks as a poison cloud. It's seven times heavier than air."
+			]
+			id: "7C46F89CFDFCEB48"
+			rewards: [ ]
+			subtitle: "Roasted out of cinnabar"
+			tasks: [
+				{
+					id: "5A4E0014C899F926"
+					item: "esoterra_core:mercury_bucket"
+					type: "item"
+				}
+			]
+			title: "Mercury"
+			x: 8.75d
+			y: 7.0d
+		}
+		{
+			dependencies: [
+				"05AB9648C2B564F3"
+			]
+			description: [
+				"Arsenopyrite turns up in gold quartz. Roast it &6Hot&r into hematite and its arsenic fumes off into the Furnace's tank."
+				""
+				"Piped through a Steel Condenser, the fumes settle on its tubes as white arsenic, for an empty hand or a funnel to take, as they settled in the brick flues of a Devon mine that for a while in the 1880s made half the world's arsenic. Fired &6Hot&r, white arsenic leaves grey."
+				""
+				"Fumes that escape poison anyone breathing them, and kill the plants under them."
+			]
+			id: "625452807CB8E6AD"
+			rewards: [ ]
+			subtitle: "Fumes that settle"
+			tasks: [
+				{
+					id: "623970D4D9CF6AEF"
+					item: "esoterra_core:arsenic"
+					type: "item"
+				}
+			]
+			title: "Arsenic"
+			x: 8.75d
+			y: 8.75d
+		}
+		{
+			dependencies: [
+				"05AB9648C2B564F3"
+				"66503F11B0F24374"
+				"4EA5CCF85AF6EEFD"
+			]
+			description: [
+				"Rock salt holds red sylvite now and then, and crushing it turns up more. Lay sylvite in a Steel Furnace at &cSearing&r and pump in molten sodium: the sodium takes its chlorine as molten salt, and potassium boils off into the Furnace's tank. Pipe that vapour through a Steel Condenser and it runs out as molten potassium, which is how most potassium is still made."
+				""
+				"Keep it out of water. It goes off harder than sodium, in a lilac flame."
+			]
+			id: "1575D98197519990"
+			rewards: [ ]
+			subtitle: "Boiled out by sodium"
+			tasks: [
+				{
+					id: "3C54145E18436280"
+					item: "esoterra_core:molten_potassium_bucket"
+					type: "item"
+				}
+			]
+			title: "Potassium"
+			x: 8.75d
+			y: 5.25d
+		}
 	]
 	subtitle: [
-		"The first chemistry, a bucket at a time"
+		"The first chemistry, a bucket at a time, then nonstop"
 	]
 	title: "Tar, Spirit and Glass"
 }
