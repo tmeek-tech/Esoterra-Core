@@ -1018,7 +1018,7 @@ def gen_textures():
     import art_rare_earth_uses  # noqa: F401  (the field magnets, the superconducting cable and its terminations, the Gas Lamp, 0.130.0)
     import art_uranium  # noqa: F401  (uranium's block and derby, radium's bead, the buttons, the Radiation Counter and the Lead Pig, 0.131.0)
     import art_pile  # noqa: F401  (graphite, the fuel channel's bores, the control rods, the slugs, targets and sources, stage 10's metals, 0.132.0)
-    import art_pile_uses  # noqa: F401  (the neptunium target, plutonium-238's pellets and heat source, the thermocouples, the RTG and the polonium heater, 0.133.0)
+    import art_pile_uses  # noqa: F401  (the polonium heater, 0.133.0; the RTG and its parts went in 0.139.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -4689,9 +4689,6 @@ CHEMICALS = (
     'spent_fuel_liquor', 'plutonium_liquor', 'neptunium_liquor', 'technetium_liquor', 'promethium_liquor',
     'fission_waste_liquor', 'plutonium_target_liquor', 'curium_target_liquor', 'americium_liquor', 'curium_liquor',
     'berkelium_liquor', 'californium_liquor', 'einsteinium_liquor', 'fermium_liquor', 'polonium_liquor',
-    # the pile's uses (0.133.0, gen_pile_uses): an irradiated neptunium target in nitric acid, and the plutonium-238 the
-    # separation bank parts out of it
-    'neptunium_target_liquor', 'plutonium_238_liquor',
     # the accelerator (0.134.0, gen_accelerator): helium squeezed and chilled by liquid hydrogen through the expansion
     # valve into liquid helium, which keeps the superconducting cyclotron's coils cold
     'hot_compressed_helium', 'compressed_helium', 'liquid_helium',
@@ -9717,8 +9714,7 @@ def gen_formulas():
     f.atom('TcO4', 1.8, 0, charge='-')
     f.sign('+', 3.4, 0)
     water_molecule(f, 4.9, -0.3)
-    # plutonium-238's liquor, parted from neptunium targets (0.133.0, gen_pile_uses), is the same nitrate
-    f = formula('plutonium_nitrate', 'Pu(NO3)4 in H2O', fluids=mr('plutonium_liquor', 'plutonium_238_liquor'))
+    f = formula('plutonium_nitrate', 'Pu(NO3)4 in H2O', fluids=mr('plutonium_liquor'))
     f.atom('Pu', 0, 0, charge='4+')
     f.atom('NO3', 2.0, 0, charge='-', count='4')
     f.sign('+', 3.8, 0)
@@ -11000,9 +10996,8 @@ if __name__ == '__main__':
     # whose tags take its items
     import gen_pile
     gen_pile.run(sys.modules[__name__])
-    # the pile's uses (0.133.0): neptunium targets bred into plutonium-238 heat sources, lead telluride thermocouples,
-    # the Radioisotope Generator and the polonium heater; after gen_pile, whose bank, liquors and polonium bead it takes,
-    # and before gen_elements, whose tags take its items
+    # the pile's use (0.133.0): the polonium heater (the Radioisotope Generator and its parts went in 0.139.0); after
+    # gen_pile, whose polonium bead it takes, and before gen_elements
     import gen_pile_uses
     gen_pile_uses.run(sys.modules[__name__])
     # the accelerator (0.134.0), the element goal's last stage: the cyclotron, copper or superconducting, firing beams

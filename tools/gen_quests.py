@@ -1852,9 +1852,9 @@ c.q('source', 1, -1, 'A Neutron Source', 'Something to start it', [
 	deps=['channel', 'radioactivity:radium', 'electrolysis:beryllium', 'steel:steel'])
 c.q('critical', 2, 0, 'Critical', 'A chain that keeps itself going', [
 	"Each uranium atom that splits sets two or three neutrons loose, and slowed by the graphite, enough of them split "
-	"more uranium that a pile big enough keeps itself going. A cube of graphite about eight blocks a side, with lines "
-	"two blocks apart across its face, will do. The goggles say what it multiplies its neutrons by: past 1, its power "
-	"climbs until its own heat holds it back.",
+	"more uranium that a pile big enough keeps itself going. A cube of graphite five blocks a side, with four lines "
+	"through it a block in from its faces, will do. The goggles say what it multiplies its neutrons by: past 1, its "
+	"power climbs until its own heat holds it back.",
 	"A running pile is as radioactive as it is powerful, so wall it in. The first went critical under the stands of a "
 	"Chicago football field on 2 December 1942, and made half a watt.",
 	"@Ponder: the Fuel Channel.",
@@ -1864,7 +1864,9 @@ c.q('critical', 2, 0, 'Critical', 'A chain that keeps itself going', [
 c.q('rods', 3, -1, 'Control Rods', 'Something to drink the neutrons', [
 	"A control rod is an absorber in a steel sheath. In a shaft left through a pile it drinks neutrons where they're "
 	"thickest, so it's worth most near the middle, and a piston or contraption moving rods in and out counts them as "
-	"they go.",
+	"they go. In, a pile runs cooler; out, hotter. Five blocks a side runs itself, but a bigger pile runs hot enough "
+	"to burst aluminium cans unless its rods hold it back: a thermocouple bolted to it reads its heat, and gives it "
+	"as a redstone signal for a piston to answer.",
 	"Every rod wears as it drinks: cadmium soonest, then boron carbide and silver-indium-cadmium, and hafnium lasts so "
 	"long that submarines' reactors are held back by it.",
 ], [item('esoterra_core:cadmium_control_rod')], deps=['critical', 'acids:cadmium', 'steel:steel'])
@@ -1884,8 +1886,8 @@ c.q('zirconium', 4, 0, 'Zirconium Cans', 'For a pile run hot', [
 ], [item('esoterra_core:zirconium_fuel_slug')],
 	deps=['boilers', 'rare_earths:zirconium', 'steel:pressurizer', 'radioactivity:leaching'])
 c.q('fire', 3, 1, 'Fire!', 'Mind the cans', [
-	"A can kept past its limit fails, and its uranium catches fire. The line smokes radioactive fallout out of its open "
-	"ends, and once the graphite's past 250 °C the fire creeps along the line and into its neighbours. Water at either "
+	"A can nearing its limit rings the pile's alarm, and one kept past it for ten seconds fails, its uranium catching "
+	"fire. The line smokes radioactive fallout out of its open ends, and once the graphite's past 250 °C the fire creeps along the line and into its neighbours. Water at either "
 	"end puts the whole line out, leaving burnt slugs to push through.",
 	"Windscale's pile burned like this for three days in October 1957, until they turned water on it.",
 ], [check()], deps=['critical'], icon='esoterra_core:burnt_fuel_slug')
@@ -1957,9 +1959,8 @@ c.q('es_fm', 6, 2, 'Einsteinium and Fermium', 'Too little for a button', [
 	"glows blue in the dark by its own radioactivity.",
 ], [item('esoterra_core:einsteinium_film'), item('esoterra_core:fermium_film')],
 	deps=['curium_targets', 'electrolysis:electrolyser', 'acids:pure_platinum'])
-# (0.133.0) the pile's uses (gen_pile_uses; card 128's pick, after their elements): the polonium heater under polonium,
-# and along the bottom right plutonium-238 out of neptunium targets, its heat source, and the thermocouples, meeting in
-# the Radioisotope Generator
+# (0.133.0) the pile's use (gen_pile_uses; card 128's pick, after their elements): the polonium heater under polonium.
+# (0.139.0) plutonium-238, its heat source, the thermocouples and the Radioisotope Generator they met in were taken out
 c.q('heater', 1, 3, 'Polonium Heater', 'Warm for a few months', [
 	"Polonium beads set into a steel drum give off heat with no fuel and no power, and whatever stands on it takes it "
 	"as from a fire: {Searing} past two beads' worth, {Hot} past one, {Warm} past half a bead.",
@@ -1967,35 +1968,6 @@ c.q('heater', 1, 3, 'Polonium Heater', 'Warm for a few months', [
 	"through the moon's nights on one, in 1970.",
 	"@Ponder: the Polonium Heater.",
 ], [item('esoterra_core:polonium_heater')], deps=['polonium', 'steel:steel'])
-c.q('pu238', 5, 3, 'Plutonium-238', 'Neptunium, one step up', [
-	"A neptunium button sealed in a can is a target too, and each neutron it takes makes it plutonium-238, three "
-	"hundred times hotter than the plutonium-239 from spent fuel. Hot nitric acid takes it up, and a bank of three cells "
-	"parts it from the neptunium the neutrons missed, to go round again.",
-	"Boil its liquor dry to the oxide, then press and sinter it: the pellet glows by its own heat. Oak Ridge makes "
-	"NASA's the same way, from neptunium targets in its reactor.",
-], [item('esoterra_core:plutonium_238_pellet')],
-	deps=['np_pu', 'acids:nitric', 'rare_earths:bank', 'hard_metals:sintering', 'hearth:searing'])
-c.q('heat_source', 6, 3, 'A Heat Source', 'Iridium, then graphite', [
-	"Seal a pellet in iridium and pack it in graphite, as NASA's are: the iridium holds it in, and the graphite takes "
-	"the knocks. Apollo 13 never landed, and its generator's fuel cask fell back through the air with the lander. It "
-	"lies in the Tonga Trench, and no plutonium has ever been found leaking from it.",
-], [item('esoterra_core:plutonium_238_heat_source')], deps=['pu238', 'acids:residue'])
-c.q('couples', 6, 4, 'Thermocouples', 'Heat in, current out', [
-	"Lead and tellurium sealed in a vacuum over a {Hot} fire melt together into lead telluride. Hot-pressed with a "
-	"pinch of iodine it carries current by spare electrons, N-type; with a little molten sodium, by holes, P-type.",
-	"An N leg and a P leg joined by a copper strap make a couple: heat the strap and a current flows, as Seebeck found "
-	"in 1821. Curiosity's generator carries 768 of them.",
-], [item('esoterra_core:thermoelectric_couple')],
-	deps=['glass_lab:tellurium', 'hearth:tin_lead', 'glass_lab:iodine', 'electrolysis:sodium', 'electricity:vacuum',
-		'hearth:searing'])
-c.q('rtg', 7, 3.5, 'Nuclear Battery', 'Power with no fuel', [
-	"Four couples round a steel core with aluminium fins make a Radioisotope Generator. Set a heat source into it by "
-	"hand and it gives about 124 W, for good: plutonium-238 takes 88 years to halve.",
-	"Its fins shed the heat, so keep its sides clear: each one against something solid costs a quarter. Apollo's crews "
-	"set theirs going by hand on the moon, and they ran the experiments left there for years.",
-	"@Ponder: the Radioisotope Generator.",
-], [item('esoterra_core:radioisotope_generator')],
-	deps=['heat_source', 'couples', 'aluminium:aluminium', 'steel:steel'], **MILESTONE)
 
 # ---------------------------------------------------------------- 15. The Accelerator
 # (0.134.0) the element goal's last stage (gen_accelerator; card 142's pick, a chapter of its own after The Pile).

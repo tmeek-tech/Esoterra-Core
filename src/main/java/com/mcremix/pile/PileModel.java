@@ -2,30 +2,37 @@ package com.mcremix.pile;
 
 /**
  * The physics of a graphite pile (0.132.0, the element goal's tenth stage), in one place, its numbers worked out by
- * simulation before any block was placed (project memory, element-goal-stage-10).
+ * simulation before any block was placed (project memory, element-goal-stage-10), and changed in 0.139.0 for a pile
+ * more fun to run (Taran: "this might be a case of realism getting in the way of it being fun"): a pile goes critical
+ * five blocks a side rather than eight, bigger ones have power to spare that rods hold back, it runs up in half a minute
+ * and settles in two or three rather than swinging for ten, and a rod is worth three times what it was.
  * <p>
  * <b>How many neutrons each one makes.</b> Natural uranium in graphite multiplies neutrons by at most
  * {@link #K_MAX}, and only if the slugs are spread out in the graphite: each slug counts by how much graphite lies on
  * the four sides of its channel ({@link Pile#moderation}), and how many such slugs there are to the volume of the pile's
  * box, {@code s}, gives the multiplication of a pile too big to lose any, k-infinity = K_MAX s / (s + {@link #HALF}).
  * Neutrons leak out of a pile's faces, more the smaller it is: by 1 / (1 + {@link #MIGRATION} B²), B² the box's
- * buckling, pi² over each side plus one, squared, summed. A pile has to be about eight blocks a side, fuel every other
- * row, before it makes more neutrons than it loses (card 104's pick).
+ * buckling, pi² over each side plus one, squared, summed. Five blocks a side with four lines through it (two each way,
+ * a block in from each face) is enough, 1.035; six or more a side with a line every other row makes 1.09 to 1.11, more
+ * than its heat alone can hold back, so a bigger pile needs its rods.
  * <p>
  * <b>Where they are.</b> The flux is thickest in the middle and falls away to the faces as a cosine along each axis
  * ({@link Pile#flux}). A control rod or a block of gadolinium solution takes neutrons by the square of the flux where
- * it is: a block of rod in the middle of an eight-block pile takes about a percent of its multiplication, a whole line
- * of them through the middle nearly five.
+ * it is, a block of rod {@link #ROD_WORTH} times that (a spent slug a tenth, a target a fifth): a shaft of rods down
+ * through the middle takes an eight-block pile from 1.11 to 0.98, a five-block one from 1.035 to 0.79.
  * <p>
  * <b>How fast.</b> Power multiplies by k a generation, {@link #GENERATION} seconds counting the delayed neutrons, so a
- * pile one percent over grows about three percent a second. A neutron source, or the slugs' own few spontaneous
+ * pile one percent over grows about one and a half percent a second, and a five-block pile runs up past a kilowatt in
+ * half a minute. A neutron source, or the slugs' own few spontaneous
  * fissions, keeps a pile below critical at a power its multiplication holds it up to, S / (1 - k).
  * <p>
  * <b>How hot.</b> All the power heats the graphite, {@link #HEAT_CAPACITY} kJ a degree a block; boilers on top draw
  * {@link #BOILER_DRAW} kW for each degree over 100 C under them, and its faces lose a little to the air. Hotter graphite
  * slows the neutrons less well: k falls by {@link #GRAPHITE_COEFF} a degree, so a pile left alone settles where its
- * heat holds it at k = 1, an eight-block pile about 330 C. Each slug is hotter than the graphite round it by its power
- * over {@link #SLUG_CONDUCTANCE}, which takes off a little more ({@link #FUEL_COEFF}) at once, steadying it.
+ * heat holds it at k = 1: a five-block pile about 310 C, or 230 C with a boiler three across drawing on it, safe for
+ * aluminium cans; a bigger one, its rods out, 750 C or more, past what aluminium stands. Each slug is hotter than the
+ * graphite round it by its power over {@link #SLUG_CONDUCTANCE}, which takes off more ({@link #FUEL_COEFF}) at once,
+ * so a pile running up checks itself before its graphite has warmed and settles without swinging.
  */
 public final class PileModel {
 	// ------------------------------------------------------------------------------------------------ criticality
@@ -35,23 +42,25 @@ public final class PileModel {
 	/** Moderated slugs to the block of the box at which k-infinity is half its best. */
 	public static final double HALF = 0.0216;
 	/** How far neutrons wander before they are taken, squared, in blocks: the further, the more leak out. */
-	public static final double MIGRATION = 0.304;
+	public static final double MIGRATION = 0.08;
 	/** What a box with holes in it (shafts, missing blocks) keeps: 1 - HOLE_LOSS for one all holes. */
 	public static final double HOLE_LOSS = 0.2;
+	/** What a fresh block of control rod takes for the flux squared where it is: three times what it took before 0.139.0. */
+	public static final double ROD_WORTH = 3.0;
 
 	// ------------------------------------------------------------------------------------------------ feedback
 
 	/** What each degree of the graphite over 20 C takes off k. */
 	public static final double GRAPHITE_COEFF = 1e-4;
 	/** What each degree of the slugs over the graphite takes off k. */
-	public static final double FUEL_COEFF = 3e-4;
+	public static final double FUEL_COEFF = 1e-3;
 	/** kW a slug gives the graphite round it for each degree it is hotter. */
-	public static final double SLUG_CONDUCTANCE = 1.5;
+	public static final double SLUG_CONDUCTANCE = 3.0;
 
 	// ------------------------------------------------------------------------------------------------ kinetics
 
-	/** Seconds a generation of neutrons takes, the delayed ones counted. */
-	public static final double GENERATION = 0.3;
+	/** Seconds a generation of neutrons takes, the delayed ones counted: slow enough to watch it climb. */
+	public static final double GENERATION = 0.6;
 	/** kW each slug's own spontaneous fissions give as a source. */
 	public static final double SPONTANEOUS = 1e-7;
 	/** The most power the sums are let run to, in kW, so a pile run away can't overflow them. */
@@ -59,8 +68,8 @@ public final class PileModel {
 
 	// ------------------------------------------------------------------------------------------------ heat
 
-	/** kJ to heat a block of the pile a degree. */
-	public static final double HEAT_CAPACITY = 3.0;
+	/** kJ to heat a block of the pile a degree: little enough that it warms in a few minutes. */
+	public static final double HEAT_CAPACITY = 1.5;
 	/** kW lost to the air for each degree over 20 C, at each face of the pile open to anything not its own. */
 	public static final double AIR_LOSS = 0.005;
 	/** kW a boiler draws for each degree over {@link #BOILS_FROM} C, at each block of the pile under it. */
@@ -82,7 +91,7 @@ public final class PileModel {
 
 	// ------------------------------------------------------------------------------------------------ fuel
 
-	/** kJ a slug makes before it is spent: 300 MJ, about an hour and a half at an eight-block pile's average. */
+	/** kJ a slug makes before it is spent: 300 MJ, about two hours in a five-block pile heating a boiler. */
 	public static final double SLUG_ENERGY = 300_000;
 	/** How much a slug's fissions fall off as it burns: a slug nearly spent makes half what a fresh one does. */
 	public static final double BURN_LOSS = 0.5;

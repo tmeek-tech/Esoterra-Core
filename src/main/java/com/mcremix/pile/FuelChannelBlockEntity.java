@@ -171,6 +171,11 @@ public class FuelChannelBlockEntity extends SmartBlockEntity implements IHaveGog
 		over = 0;
 	}
 
+	/**
+	 * Its leader's measure of it this second: the flux, what its slug makes and how hot its can is, which also set how its
+	 * bore glows and how its can glows (0.139.0, {@link FuelChannelBlock#GLOW} and {@link FuelChannelBlock#HEAT}). It
+	 * also puts its nozzles right, for a pile built before they were (0.139.0).
+	 */
 	void measured(double flux, double made, double can) {
 		if (Math.abs(this.made - made) > Math.max(0.5, 0.05 * this.made) || Math.abs(this.can - can) > 2
 			|| Math.abs(this.flux - flux) > Math.max(0.5, 0.05 * this.flux))
@@ -178,6 +183,15 @@ public class FuelChannelBlockEntity extends SmartBlockEntity implements IHaveGog
 		this.flux = (float) flux;
 		this.made = (float) made;
 		this.can = (float) can;
+		BlockState state = getBlockState();
+		if (level == null || level.isClientSide || !(state.getBlock() instanceof FuelChannelBlock))
+			return;
+		int glow = FuelChannelBlock.glow(flux, state.getValue(FuelChannelBlock.GLOW));
+		int heat = FuelChannelBlock.heat(can, state.getValue(FuelChannelBlock.HEAT));
+		BlockState now = FuelChannelBlock.nozzles(state, level, worldPosition).setValue(FuelChannelBlock.GLOW, glow)
+			.setValue(FuelChannelBlock.HEAT, heat);
+		if (now != state)
+			level.setBlock(worldPosition, now, Block.UPDATE_CLIENTS);
 	}
 
 	/** How hot its slug is, C, as last measured. */

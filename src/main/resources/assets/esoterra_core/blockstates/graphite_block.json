@@ -1,16 +1,220 @@
 {
   "variants": {
-    "axis=y": {
-      "model": "esoterra_core:block/graphite_block"
-    },
-    "axis=z": {
-      "model": "esoterra_core:block/graphite_block",
-      "x": 90
-    },
-    "axis=x": {
-      "model": "esoterra_core:block/graphite_block",
-      "x": 90,
-      "y": 90
-    }
+    "axis=y,heat=0": [
+      {
+        "model": "esoterra_core:block/graphite_block"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4"
+      }
+    ],
+    "axis=y,heat=1": [
+      {
+        "model": "esoterra_core:block/graphite_block_heat1"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2_heat1"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3_heat1"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4_heat1"
+      }
+    ],
+    "axis=y,heat=2": [
+      {
+        "model": "esoterra_core:block/graphite_block_heat2"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2_heat2"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3_heat2"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4_heat2"
+      }
+    ],
+    "axis=y,heat=3": [
+      {
+        "model": "esoterra_core:block/graphite_block_heat3"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2_heat3"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3_heat3"
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4_heat3"
+      }
+    ],
+    "axis=z,heat=0": [
+      {
+        "model": "esoterra_core:block/graphite_block",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4",
+        "x": 90
+      }
+    ],
+    "axis=z,heat=1": [
+      {
+        "model": "esoterra_core:block/graphite_block_heat1",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2_heat1",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3_heat1",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4_heat1",
+        "x": 90
+      }
+    ],
+    "axis=z,heat=2": [
+      {
+        "model": "esoterra_core:block/graphite_block_heat2",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2_heat2",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3_heat2",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4_heat2",
+        "x": 90
+      }
+    ],
+    "axis=z,heat=3": [
+      {
+        "model": "esoterra_core:block/graphite_block_heat3",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2_heat3",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3_heat3",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4_heat3",
+        "x": 90
+      }
+    ],
+    "axis=x,heat=0": [
+      {
+        "model": "esoterra_core:block/graphite_block",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=x,heat=1": [
+      {
+        "model": "esoterra_core:block/graphite_block_heat1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2_heat1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3_heat1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4_heat1",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=x,heat=2": [
+      {
+        "model": "esoterra_core:block/graphite_block_heat2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2_heat2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3_heat2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4_heat2",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=x,heat=3": [
+      {
+        "model": "esoterra_core:block/graphite_block_heat3",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_2_heat3",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_3_heat3",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/graphite_block_4_heat3",
+        "x": 90,
+        "y": 90
+      }
+    ]
   }
 }

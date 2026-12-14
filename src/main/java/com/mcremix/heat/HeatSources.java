@@ -4,8 +4,8 @@ import com.mcremix.compat.PowerGridCompat;
 import com.mcremix.hardmetals.ElementHeaterBlock;
 import com.mcremix.hardmetals.HeaterWire;
 import com.mcremix.oven.BeehiveOvenBlock;
+import com.mcremix.polonium.PoloniumHeaterBlock;
 import com.mcremix.registry.ModTags;
-import com.mcremix.rtg.PoloniumHeaterBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
 import net.minecraft.core.BlockPos;

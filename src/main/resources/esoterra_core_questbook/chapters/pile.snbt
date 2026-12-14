@@ -111,7 +111,7 @@
 				"755C7F9EB3D475DE"
 			]
 			description: [
-				"Each uranium atom that splits sets two or three neutrons loose, and slowed by the graphite, enough of them split more uranium that a pile big enough keeps itself going. A cube of graphite about eight blocks a side, with lines two blocks apart across its face, will do. The goggles say what it multiplies its neutrons by: past 1, its power climbs until its own heat holds it back."
+				"Each uranium atom that splits sets two or three neutrons loose, and slowed by the graphite, enough of them split more uranium that a pile big enough keeps itself going. A cube of graphite five blocks a side, with four lines through it a block in from its faces, will do. The goggles say what it multiplies its neutrons by: past 1, its power climbs until its own heat holds it back."
 				""
 				"A running pile is as radioactive as it is powerful, so wall it in. The first went critical under the stands of a Chicago football field on 2 December 1942, and made half a watt."
 				""
@@ -143,7 +143,7 @@
 				"77A54992179DB0AA"
 			]
 			description: [
-				"A control rod is an absorber in a steel sheath. In a shaft left through a pile it drinks neutrons where they're thickest, so it's worth most near the middle, and a piston or contraption moving rods in and out counts them as they go."
+				"A control rod is an absorber in a steel sheath. In a shaft left through a pile it drinks neutrons where they're thickest, so it's worth most near the middle, and a piston or contraption moving rods in and out counts them as they go. In, a pile runs cooler; out, hotter. Five blocks a side runs itself, but a bigger pile runs hot enough to burst aluminium cans unless its rods hold it back: a thermocouple bolted to it reads its heat, and gives it as a redstone signal for a piston to answer."
 				""
 				"Every rod wears as it drinks: cadmium soonest, then boron carbide and silver-indium-cadmium, and hafnium lasts so long that submarines' reactors are held back by it."
 			]
@@ -235,7 +235,7 @@
 				"042D3584F4C10C8D"
 			]
 			description: [
-				"A can kept past its limit fails, and its uranium catches fire. The line smokes radioactive fallout out of its open ends, and once the graphite's past 250 °C the fire creeps along the line and into its neighbours. Water at either end puts the whole line out, leaving burnt slugs to push through."
+				"A can nearing its limit rings the pile's alarm, and one kept past it for ten seconds fails, its uranium catching fire. The line smokes radioactive fallout out of its open ends, and once the graphite's past 250 °C the fire creeps along the line and into its neighbours. Water at either end puts the whole line out, leaving burnt slugs to push through."
 				""
 				"Windscale's pile burned like this for three days in October 1957, until they turned water on it."
 			]
@@ -570,113 +570,6 @@
 			title: "Polonium Heater"
 			x: 1.75d
 			y: 5.25d
-		}
-		{
-			dependencies: [
-				"7B89A193F5F929F4"
-				"1507C0D6C030E902"
-				"3C2BED1CD629B24F"
-				"41B74F95F1D9CB60"
-				"5CF0F2FE999D2187"
-			]
-			description: [
-				"A neptunium button sealed in a can is a target too, and each neutron it takes makes it plutonium-238, three hundred times hotter than the plutonium-239 from spent fuel. Hot nitric acid takes it up, and a bank of three cells parts it from the neptunium the neutrons missed, to go round again."
-				""
-				"Boil its liquor dry to the oxide, then press and sinter it: the pellet glows by its own heat. Oak Ridge makes NASA's the same way, from neptunium targets in its reactor."
-			]
-			id: "045CB5499281C70E"
-			rewards: [ ]
-			subtitle: "Neptunium, one step up"
-			tasks: [
-				{
-					id: "18856BF6DEF2ED21"
-					item: "esoterra_core:plutonium_238_pellet"
-					type: "item"
-				}
-			]
-			title: "Plutonium-238"
-			x: 8.75d
-			y: 5.25d
-		}
-		{
-			dependencies: [
-				"045CB5499281C70E"
-				"6A03E75692A92ED8"
-			]
-			description: [
-				"Seal a pellet in iridium and pack it in graphite, as NASA's are: the iridium holds it in, and the graphite takes the knocks. Apollo 13 never landed, and its generator's fuel cask fell back through the air with the lander. It lies in the Tonga Trench, and no plutonium has ever been found leaking from it."
-			]
-			id: "3E8196175066ABFC"
-			rewards: [ ]
-			subtitle: "Iridium, then graphite"
-			tasks: [
-				{
-					id: "038C9E5E303C3938"
-					item: "esoterra_core:plutonium_238_heat_source"
-					type: "item"
-				}
-			]
-			title: "A Heat Source"
-			x: 10.5d
-			y: 5.25d
-		}
-		{
-			dependencies: [
-				"0E63FC592F5DCD4E"
-				"417852A32B92B847"
-				"78B4EF2C53DDFCA2"
-				"4EA5CCF85AF6EEFD"
-				"3DF657EDB3006F1C"
-				"5CF0F2FE999D2187"
-			]
-			description: [
-				"Lead and tellurium sealed in a vacuum over a &6Hot&r fire melt together into lead telluride. Hot-pressed with a pinch of iodine it carries current by spare electrons, N-type; with a little molten sodium, by holes, P-type."
-				""
-				"An N leg and a P leg joined by a copper strap make a couple: heat the strap and a current flows, as Seebeck found in 1821. Curiosity's generator carries 768 of them."
-			]
-			id: "79370945FF49D35B"
-			rewards: [ ]
-			subtitle: "Heat in, current out"
-			tasks: [
-				{
-					id: "78F336D14850168F"
-					item: "esoterra_core:thermoelectric_couple"
-					type: "item"
-				}
-			]
-			title: "Thermocouples"
-			x: 10.5d
-			y: 7.0d
-		}
-		{
-			dependencies: [
-				"3E8196175066ABFC"
-				"79370945FF49D35B"
-				"028B0660FD4BDF35"
-				"77A54992179DB0AA"
-			]
-			description: [
-				"Four couples round a steel core with aluminium fins make a Radioisotope Generator. Set a heat source into it by hand and it gives about 124 W, for good: plutonium-238 takes 88 years to halve."
-				""
-				"Its fins shed the heat, so keep its sides clear: each one against something solid costs a quarter. Apollo's crews set theirs going by hand on the moon, and they ran the experiments left there for years."
-				""
-				"&7Ponder: the Radioisotope Generator.&r"
-			]
-			id: "3B891DE745DC2412"
-			rewards: [ ]
-			shape: "hexagon"
-			size: 1.5d
-			subtitle: "Power with no fuel"
-			tasks: [
-				{
-					id: "0A2395F68577624B"
-					item: "esoterra_core:radioisotope_generator"
-					type: "item"
-				}
-			]
-			title: "Nuclear Battery"
-			x: 12.25d
-			y: 6.125d
 		}
 	]
 	subtitle: [

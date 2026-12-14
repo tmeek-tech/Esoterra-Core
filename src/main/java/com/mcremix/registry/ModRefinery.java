@@ -156,6 +156,12 @@ public class ModRefinery {
 	 */
 	public static final RegistryObject<SimpleParticleType> MELT_DROP =
 		PARTICLE_TYPES.register("melt_drop", () -> new SimpleParticleType(false));
+	/**
+	 * A mote of a running graphite pile's blue glow, drifting out of a line's open end (0.139.0, FuelChannelBlock's
+	 * motes; PileGlowParticle). The mod's particles are all registered here.
+	 */
+	public static final RegistryObject<SimpleParticleType> PILE_GLOW =
+		PARTICLE_TYPES.register("pile_glow", () -> new SimpleParticleType(false));
 
 	public static void register(IEventBus modBus) {
 		PARTICLE_TYPES.register(modBus);

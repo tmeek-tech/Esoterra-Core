@@ -36,11 +36,18 @@ import net.minecraft.world.phys.Vec3;
  * Each tick its power and its graphite's heat move on; each second it reads its channels, rods and solution, works out
  * its multiplication, and burns its slugs, irradiates its targets, wears its rods, fails cans too hot to hold
  * (card 107's pick: a fire, smoking radioactive smoke out of the line's open ends until water reaches the line, as
- * Windscale burned in 1957), and tells the boilers on its top how hot it is (card 106's pick).
+ * Windscale burned in 1957), and tells the boilers on its top how hot it is (card 106's pick). Going critical it sounds
+ * a deep note, hums while it runs and sounds another as it shuts down (0.139.0), as a beacon does, pitched low; and with
+ * a can within {@link #WARNS_WITHIN} degrees of failing it rings an alarm, and the can holds {@link #FAILS_AFTER}
+ * seconds past its limit, time to get rods in (0.139.0, for a pile more fun to run).
  */
 public final class PileCore {
-	/** Seconds a slug may be over its can's limit before the can fails. */
-	public static final int FAILS_AFTER = 2;
+	/** Seconds a slug may be over its can's limit before the can fails: ten since 0.139.0, two before. */
+	public static final int FAILS_AFTER = 10;
+	/** A can this close to its limit, C, or past it, rings the alarm, as the goggles show it red. */
+	public static final double WARNS_WITHIN = 50;
+	/** Seconds between the alarm's rings. */
+	public static final int RINGS_EVERY = 2;
 	/**
 	 * Dose a second a block away for each kW a fresh slug would make in a channel: a running pile's own (card 113). A
 	 * block off the face of an eight-block pile that comes to 0.74 a second for each MW it runs at, about what fills
@@ -49,7 +56,8 @@ public final class PileCore {
 	public static final double DOSE_PER_KW = 0.06;
 	/** And a channel on fire, its burning fuel's fission products let loose. */
 	public static final double BURNING_DOSE = 3.0;
-	/** What a block of gadolinium solution is worth to a pile, as a rod block is 1 (card 115). */
+	/** What a block of gadolinium solution is worth to a pile, as a rod block is 1 (card 115), both times
+	 * {@link PileModel#ROD_WORTH}. */
 	public static final double GADOLINIUM_WORTH = 2.5;
 	/** Chances a second a burning channel sets the next along its line alight, and one across from it. */
 	public static final double SPREADS_ALONG = 0.05, SPREADS_ACROSS = 0.01;
@@ -63,6 +71,8 @@ public final class PileCore {
 	 */
 	public static final double CRITICAL_POWER = 1;
 	public static final int WITNESSES = 48;
+	/** Running, it hums every this many seconds; once running, it counts as shut down under half a kilowatt. */
+	public static final int HUMS_EVERY = 4;
 	public static final ResourceLocation CRITICAL = new ResourceLocation(McRemix.ID, "pile/critical");
 
 	private Pile pile;
@@ -72,7 +82,13 @@ public final class PileCore {
 	/** Worked out each second. */
 	public double kCold, k, source, absorbed, weighted, heated, hottest = 20, draw;
 	public int slugs, burning;
+	/** Whether a can is within {@link #WARNS_WITHIN} degrees of failing, or past it, this second: the alarm rings. */
+	public boolean alarm;
 	private int seconds;
+	/** How its graphite's outside glows (0.139.0, {@link GraphiteBlock}): -1 until it has set it once. */
+	private int glowing = -1;
+	/** Whether it was running last second, past {@link #CRITICAL_POWER}: for the notes it sounds starting and stopping. */
+	private boolean running;
 
 	PileCore(Pile pile, double power, double graphite, double decay, int heat) {
 		this.pile = pile;
@@ -80,14 +96,23 @@ public final class PileCore {
 		this.graphite = Math.max(20, graphite);
 		this.decay = decay;
 		this.heat = heat;
+		// a pile loaded back in running sounds no note
+		this.running = power >= CRITICAL_POWER;
 	}
 
 	public Pile pile() {
 		return pile;
 	}
 
+	/** How its graphite glows, 0 to 3, as a can's heat would at its graphite's temperature ({@link GraphiteBlock}). */
+	public int glowing() {
+		return glowing >= 0 ? glowing : FuelChannelBlock.heat(graphite, 0);
+	}
+
 	void retrace(Pile pile) {
 		this.pile = pile;
+		// the graphite it has now may not glow as it should
+		glowing = -1;
 	}
 
 	// ------------------------------------------------------------------------------------------------ each tick
@@ -151,6 +176,7 @@ public final class PileCore {
 
 		// what each channel's slug makes and what its target takes, and the cans
 		hottest = graphite;
+		alarm = false;
 		for (int i = 0; i < n; i++) {
 			FuelChannelBlockEntity channel = channels[i];
 			if (channel == null)
@@ -163,7 +189,10 @@ public final class PileCore {
 				case SLUG -> {
 					hottest = Math.max(hottest, can);
 					channel.burn(made);
-					if (channel.load().getItem() instanceof FuelSlugItem slug && can > slug.can().fails) {
+					double fails = channel.load().getItem() instanceof FuelSlugItem slug ? slug.can().fails
+						: Double.POSITIVE_INFINITY;
+					alarm |= can > fails - WARNS_WITHIN;
+					if (can > fails) {
 						if (channel.overheated() >= FAILS_AFTER)
 							ignite(level, channel);
 					} else
@@ -178,9 +207,40 @@ public final class PileCore {
 		}
 		if (burning > 0)
 			fire(level);
+		if (alarm && seconds % RINGS_EVERY == 0)
+			level.playSound(null, BlockPos.containing(middle()), SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2f, 1.4f);
+		int glow = FuelChannelBlock.heat(graphite, Math.max(0, glowing));
+		if (glow != glowing) {
+			GraphiteBlock.glow(level, pile, glow);
+			glowing = glow;
+		}
 		boilers(level);
 		if (kCold >= 1 && power >= CRITICAL_POWER && seconds % 5 == 0)
 			witnessed(level);
+		sound(level);
+	}
+
+	/**
+	 * A deep note as it goes critical and runs up past a kilowatt, a hum while it runs, louder the harder, and a falling
+	 * note as it shuts down (0.139.0): the beacon's, pitched low, from its middle.
+	 */
+	private void sound(ServerLevel level) {
+		boolean now = running ? power >= CRITICAL_POWER / 2 : power >= CRITICAL_POWER;
+		BlockPos middle = BlockPos.containing(middle());
+		if (now != running) {
+			running = now;
+			level.playSound(null, middle, now ? SoundEvents.BEACON_ACTIVATE : SoundEvents.BEACON_DEACTIVATE,
+				SoundSource.BLOCKS, 1f, 0.6f);
+		} else if (running && seconds % HUMS_EVERY == 0)
+			// a megawatt hums at half its loudest, ten at its loudest
+			level.playSound(null, middle, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS,
+				(float) Math.max(0.25, Math.min(1, 0.5 + 0.5 * Math.log10(Math.max(1, power) / 1000))), 0.5f);
+	}
+
+	/** The middle of its box. */
+	private Vec3 middle() {
+		return new Vec3((pile.minX + pile.maxX + 1) / 2.0, (pile.minY + pile.maxY + 1) / 2.0,
+			(pile.minZ + pile.maxZ + 1) / 2.0);
 	}
 
 	/** Gives everyone near a pile gone critical {@link #CRITICAL}. */
@@ -188,8 +248,7 @@ public final class PileCore {
 		Advancement advancement = level.getServer().getAdvancements().getAdvancement(CRITICAL);
 		if (advancement == null)
 			return;
-		Vec3 middle = new Vec3((pile.minX + pile.maxX + 1) / 2.0, (pile.minY + pile.maxY + 1) / 2.0,
-			(pile.minZ + pile.maxZ + 1) / 2.0);
+		Vec3 middle = middle();
 		for (ServerPlayer player : level.players())
 			if (player.position().distanceToSqr(middle) <= WITNESSES * WITNESSES)
 				player.getAdvancements().award(advancement, "critical");
@@ -208,7 +267,7 @@ public final class PileCore {
 			BlockState state = level.getBlockState(hole);
 			double phi = pile.fluxAt(hole);
 			if (state.getBlock() instanceof ControlRodBlock rod) {
-				absorbed += rod.worth(state) * phi * phi;
+				absorbed += PileModel.ROD_WORTH * rod.worth(state) * phi * phi;
 				// the rod wears as it takes neutrons
 				double chance = flux(phi) / rod.kind.wearsEvery;
 				int wear = state.getValue(ControlRodBlock.WEAR);
@@ -218,7 +277,7 @@ public final class PileCore {
 			}
 			FluidState fluid = state.getFluidState();
 			if (!fluid.isEmpty() && fluid.getType().isSame(Chemical.GADOLINIUM_LIQUOR.fluid()))
-				absorbed += GADOLINIUM_WORTH * fluid.getAmount() / 8.0 * phi * phi;
+				absorbed += PileModel.ROD_WORTH * GADOLINIUM_WORTH * fluid.getAmount() / 8.0 * phi * phi;
 		}
 		AABB box = new AABB(pile.minX, pile.minY, pile.minZ, pile.maxX + 1, pile.maxY + 1, pile.maxZ + 1);
 		for (AbstractContraptionEntity entity : level.getEntitiesOfClass(AbstractContraptionEntity.class, box.inflate(1))) {
@@ -231,7 +290,7 @@ public final class PileCore {
 				BlockPos at = BlockPos.containing(entity.toGlobalVector(Vec3.atCenterOf(info.pos()), 1));
 				if (pile.inBox(at) && !pile.contains(at)) {
 					double phi = pile.fluxAt(at);
-					absorbed += rod.worth(info.state()) * phi * phi;
+					absorbed += PileModel.ROD_WORTH * rod.worth(info.state()) * phi * phi;
 				}
 			}
 		}
