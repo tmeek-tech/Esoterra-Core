@@ -6,7 +6,7 @@
 	icon: "esoterra_core:radiation_counter"
 	id: "16BEB5772B697B47"
 	images: [ ]
-	order_index: 15
+	order_index: 12
 	quest_links: [ ]
 	quests: [
 		{
