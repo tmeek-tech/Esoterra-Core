@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The cyclotron's magnet (0.135.0, Taran: "make the cyclotron composed of several multiblock components instead of
- * being one closed box"; since 0.138.0 bigger and open, Taran's pick of "a bigger, open magnet", seven across and four
+ * being one closed box"; since 0.140.0 bigger and open, Taran's pick of "a bigger, open magnet", seven across and four
  * tall). Drawn facing north, the way its beam leaves: an iron yoke, a plate below and a plate above, cut at the corners,
  * held apart by four return posts on the cut corners, the upper plate stepped up in a tier and a cap over the pole;
  * round each plate's pole a ring of coils, set in from the plates' edge so they show whole; and between the rings, in

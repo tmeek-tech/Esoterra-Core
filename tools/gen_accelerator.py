@@ -4,7 +4,7 @@ the picks of cards 129 to 142 (project memory, element-goal-stage-11), and since
 (Taran: "make the cyclotron composed of several multiblock components instead of being one closed box"; cards 143 to
 153, project memory cyclotron-components-cards):
 
-  the magnet      (card 147; CyclotronLayout, CyclotronBlockEntity) eight-sided, seven across and four tall since 0.138.0
+  the magnet      (card 147; CyclotronLayout, CyclotronBlockEntity) eight-sided, seven across and four tall since 0.140.0
                   (Taran's pick, "a bigger, open magnet"): two plates of Create's industrial iron cut at the corners
                   on four return posts, the upper one stepped up to a cap over the pole, a ring of copper or
                   superconducting coils round each pole, and between them the dee chamber, its ports out to the yoke's
