@@ -13692,3 +13692,36 @@ yet in dev, and 0.141.0 was this work's number until 0.142.0 merged first.
   dependencies finds every chapter but Decor and the Periodic Table in one piece.
 - One card asks about the three moves (all three, the pick; coolant and the Arc Furnace only; none). DESIGN's quest
   book history and FEATURES say each chapter is one chain.
+
+## 184. Village Furnaces, unlit lanterns and no village cats (0.144.0)
+
+Taran (2026-12-14, 22:15 UTC): "Villages should have this mod's furnaces instead of vanilla furnaces. Lanterns should be
+placed unlit and need be lit with a stick or a flint and steel. Villages and Tectonic's river caves should generate with
+unlit lanterns instead of lit lanterns. Have cats not spawn in villages." Built on dev b58358e8 (0.143.0). Six cards;
+five answered (all three furnace kinds become Furnaces, not the pick; a little charcoal left, not the pick; rub a stick;
+never burn out; a shovel puts out), one open (every generated lantern unlit, the pick, or only villages and river caves).
+
+- **Village Furnaces** (`village/VillageFurnishing`, run first in `RuinProcessor.process`, ruined or not): a furnace,
+  smoker or blast furnace in a village piece is the Furnace (`esoterra_core:kiln`), facing the same way, cold, with no
+  block entity data but a third of them (seeded by position) one to three charcoal in the firebox, as `Firebox` NBT.
+  The Furnace is in `esoterra_core:ruin_salvage`, so about half go as the furnaces did. `finalizeProcessing` sets each
+  Furnace's `chimney` by what is left on top of it once the piece is worked, reading facings as the piece will be
+  turned (`fitChimneys`). Smokers and blast furnaces are still crafted from a Furnace, for cured villagers' jobs.
+- **Unlit lanterns** (`lantern/UnlitLanternBlock`, `lantern/Lanterns`): two blocks without items, `unlit_lantern` and
+  `unlit_soul_lantern`, vanilla's `LanternBlock` with light 0, vanilla's lantern models on textures drawn in
+  `tools/gen_lanterns.py` from the soul lantern's first frame (iron frame, dull glass sooted at the top, a burnt wick).
+  `LanternBlockMixin` makes vanilla's two lanterns place as these; `UnlitLanternBlock.use` lights one with flint and steel
+  (wears 1) or a fire charge (used up), or by `FireByFriction.rub` with a stick (players only, three seconds), unless it
+  is waterlogged or airless; `Lanterns.onRightClickBlock` puts a lit one out with any shovel (wears 1). Loot tables give
+  the vanilla item, pick-block too. `WorldGenRegionMixin` sets every lantern a chunk's features and structures place
+  unlit, which covers Tectonic's `tectonic:river_lanterns` (chains with a hanging `minecraft:lantern`, under y 64 in its
+  underground rivers) and any other mod's, and `VillageFurnishing` does the same for village pieces placed by command.
+  `MoonRules.flame` no longer counts an unlit lantern or an Atom Trap (a `LanternBlock` too) as a flame, so both can be
+  set down on the moon (the Atom Trap couldn't be: a bug found here).
+- **No cats**: `RuinProcessor.processEntity` drops a `minecraft:cat` from village pieces (`village/common/animals/cat_*`),
+  and `CatSpawnerMixin` skips vanilla's `spawnInVillage`; swamp huts keep theirs.
+- Config (server, villages): `villageFurnaces`, `noVillageCats`, `unlitLanterns`, all on.
+- Dev: Tectonic 3.0.17 (with Lithostitched 1.4.12, as `modRuntimeOnly` from Modrinth) fails to start in a dev run: its
+  mixins carry SRG names and no refmap, as Exploration Remix's release jar did. So the river lanterns were checked with
+  a datapack placing Tectonic's own configured feature, copied from its jar, in every overworld cave.
+

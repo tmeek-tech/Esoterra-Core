@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "esoterra_core:block/unlit_soul_lantern"
+    },
+    "hanging=true": {
+      "model": "esoterra_core:block/unlit_soul_lantern_hanging"
+    }
+  }
+}

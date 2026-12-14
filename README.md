@@ -32,7 +32,8 @@ The full guide, with every block, rule and number, is in
   inventory, then a pickaxe, shovel, hoe and a knife that stabs rather than sweeps. Flint sets down too, one or two
   little dark grey cubes to a block.
 - **Fire from sticks.** A campfire is two sticks on two logs, and it goes down unlit. Rub a stick on it, or on a
-  Furnace's fuel, until it catches.
+  Furnace's fuel, until it catches. Lanterns go down unlit too, and the world makes them unlit: light one with a stick,
+  flint and steel or a fire charge, and put it out with a shovel.
 - **Bread from the mill.** Wheat goes through Create's Millstone into flour, and dough bakes on a campfire or in fan
   smoke.
 - **Bronze before iron.** Tin and copper packed in clay fire into bronze, for tools that last three times as long as
@@ -110,8 +111,8 @@ The full guide, with every block, rule and number, is in
 
 ### The world
 
-- **Abandoned villages.** Villages are ruins: rotted timber, fallen roofs and weedy fields, with no villagers to trade
-  with and a few zombie villagers about to cure.
+- **Abandoned villages.** Villages are ruins: rotted timber, fallen roofs and weedy fields, cold Furnaces and dark
+  lanterns, with no villagers to trade with, no cats, and a few zombie villagers about to cure.
 - **Rot and ruin.** Shipwrecks, mineshafts and strongholds rot as well.
 - **Nether quartz** runs in long veins of crimsite through the netherrack.
 - **Decor.** Chests, crafting tables and barrels in every wood, each with a look of its own, steel catwalks and caged

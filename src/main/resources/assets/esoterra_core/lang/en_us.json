@@ -5454,6 +5454,8 @@
   "item.esoterra_core.flint_knife": "Flint Knife",
   "item.esoterra_core.flint_knife.tooltip.summary": "In place of the sword: it _stabs_ rather than sweeps, a little softer than a stone sword but quicker. _Brittle_: lasts _half as long_ as stone.",
   "block.esoterra_core.loose_flint": "Flint",
+  "block.esoterra_core.unlit_lantern": "Lantern",
+  "block.esoterra_core.unlit_soul_lantern": "Soul Lantern",
   "block.esoterra_core.mud_bog_iron_ore": "Mud Bog Iron Ore",
   "block.esoterra_core.clay_bog_iron_ore": "Clay Bog Iron Ore",
   "block.esoterra_core.dirt_bog_iron_ore": "Dirt Bog Iron Ore",

@@ -28,6 +28,9 @@ public class RemixConfig {
 	public static final ForgeConfigSpec.BooleanValue RUINED_VILLAGES;
 	public static final ForgeConfigSpec.BooleanValue ZOMBIE_VILLAGERS_IN_RUINS;
 	public static final ForgeConfigSpec.IntValue ZOMBIE_VILLAGERS_PER_RUIN;
+	public static final ForgeConfigSpec.BooleanValue VILLAGE_FURNACES;
+	public static final ForgeConfigSpec.BooleanValue NO_VILLAGE_CATS;
+	public static final ForgeConfigSpec.BooleanValue UNLIT_LANTERNS;
 	public static final ForgeConfigSpec.BooleanValue PIPE_STREAMS;
 	public static final ForgeConfigSpec.BooleanValue WATER_TINTS;
 
@@ -112,6 +115,14 @@ public class RemixConfig {
 		ZOMBIE_VILLAGERS_PER_RUIN = b.comment("The most zombie villagers a village has about at once, in it or near it. With that many about, its zombies",
 				"and husks come as plain ones and no zombie villager spawns in it, until one of them is gone.")
 			.defineInRange("zombieVillagersPerRuin", 3, 1, 64);
+		VILLAGE_FURNACES = b.comment("Villages generate with this mod's Furnace where they had a furnace, smoker or blast furnace, cold, about a",
+				"third with a little charcoal left in the firebox.")
+			.define("villageFurnaces", true);
+		NO_VILLAGE_CATS = b.comment("No cats come with a new village or spawn in one later. Swamp huts keep their black cat.")
+			.define("noVillageCats", true);
+		UNLIT_LANTERNS = b.comment("Lanterns and soul lanterns go down unlit, and every one the world generates is unlit: a stick rubbed on it,",
+				"flint and steel or a fire charge lights it, and a shovel puts it out.")
+			.define("unlitLanterns", true);
 		b.pop();
 
 		b.push("fluids");
