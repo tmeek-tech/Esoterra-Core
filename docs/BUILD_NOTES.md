@@ -13433,10 +13433,11 @@ share", and Taran's earlier word for the ore items, "never a recoloured copy" (0
   - **Blades and plates:** barite (cream blades in a fan), celestine (pale blue pointed crystals on grey matrix), calaverite (brassy
     striated blades on quartz), wolframite (dark bladed plates on quartz), molybdenite (a grey-blue leaf on matrix), iodine (violet-black scales in a dish).
   - **Prisms:** arsenopyrite (silver prisms on quartz), spodumene (a long pale green lath on pegmatite), xenotime
-    (tan bipyramids beside a quartz grain).
+    (tan bipyramids with a quartz grain against them).
   - **Cubes and grains:** sylvite (a pink cube block with a clear cube), cinnabar (red crystals on white dolomite),
     pollucite (a white glassy lump with a pink cast), pentlandite (a bronze lump), monazite (red-brown grains of heavy
-    sand beside quartz), columbite (dark blue-grey prisms beside a quartz grain).
+    sand beside quartz), columbite (dark blue-grey prisms with a quartz
+    grain against them).
   - **Others:** native bismuth (a silver-pink lump with its rainbow tarnish), lepidolite (a lilac mica book), chromite
     (a black lump in green serpentine).
 - `gen_chem_items.texture(name)` hands those eighteen to `gen_ore_items.texture`, so every generator that draws them
@@ -13445,5 +13446,7 @@ share", and Taran's earlier word for the ore items, "never a recoloured copy" (0
   before.
 - Numbers, by the guide's item checks: sd/mean 0.32 to 0.63 (guide 0.26 to 0.88), darkest 2 % over mean 0.16 to 0.42
   (0.13 to 0.55), 12 to 25 colours (7 to 32).
+- Taran (2026-12-14, 12:17 UTC), on the first drafts: "Monazite is good but can you move the grains closer for the
+  other two?" Xenotime's and columbite's quartz grains now sit against the crystals.
 - The style guide's "What most needs redoing" marks number 1 done, with a before and after picture
   (`docs/visual-style/minerals-specimens.png`).
