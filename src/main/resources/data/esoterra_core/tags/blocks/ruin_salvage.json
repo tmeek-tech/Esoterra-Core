@@ -21,6 +21,7 @@
     "minecraft:brewing_stand",
     "minecraft:furnace",
     "minecraft:smoker",
-    "minecraft:blast_furnace"
+    "minecraft:blast_furnace",
+    "esoterra_core:kiln"
   ]
 }

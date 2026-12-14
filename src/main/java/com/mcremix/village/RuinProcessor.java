@@ -42,6 +42,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureEntityInfo;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -54,10 +55,11 @@ import net.minecraftforge.registries.ForgeRegistries;
  * ({@link Rot}, {@link RottedWood}), more the longer the house has stood empty.
  * <p>
  * Everywhere, stone has gone mossy and cracked, windows are broken (more of them in a worse house), every torch has burnt
- * out and campfires are cold, lanterns have been taken, potted flowers have died, cobwebs hang in the corners of rooms
- * still roofed, about half the doors are gone and the rest hang open, and about half the beds, chests and workstations
- * are gone. With Immersive Weathering installed, about one house in six burned down instead: its timber is charred, most
- * of its roof has fallen in, and its glass, hay and wool are gone. Added to every jigsaw piece whose template lives
+ * out and campfires are cold, lanterns have been taken (the rest unlit, as every village's are), potted flowers have
+ * died, cobwebs hang in the corners of rooms still roofed, about half the doors are gone and the rest hang open, and
+ * about half the beds, chests, workstations and Furnaces are gone. With Immersive Weathering installed, about one house
+ * in six burned down instead: its timber is charred, most of its roof has fallen in, and its glass, hay and wool are
+ * gone. Added to every jigsaw piece whose template lives
  * under {@code village/} (see {@link com.mcremix.mixin.SinglePoolElementMixin}), after the village's own processors.
  * <p>
  * Every choice is seeded by a world position (a block's; for a house's decay, the house's and its village's first
@@ -198,6 +200,7 @@ public class RuinProcessor extends StructureProcessor {
 	@Override
 	public StructureBlockInfo process(LevelReader level, BlockPos piece, BlockPos pivot, StructureBlockInfo rawInfo,
 		StructureBlockInfo info, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
+		info = VillageFurnishing.process(info);
 		if (!RemixConfig.get(RemixConfig.RUINED_VILLAGES))
 			return info;
 		BlockState state = info.state();
@@ -283,6 +286,7 @@ public class RuinProcessor extends StructureProcessor {
 		if (block == Blocks.TORCH || block == Blocks.WALL_TORCH || block == Blocks.SOUL_TORCH
 			|| block == Blocks.SOUL_WALL_TORCH)
 			return GONE;
+		// the ones left were already put out (VillageFurnishing), when lanterns go down unlit
 		if (block instanceof LanternBlock)
 			return random.nextFloat() < TAKEN_LANTERN ? GONE : state;
 		if (block instanceof CampfireBlock && state.getValue(CampfireBlock.LIT))
@@ -306,6 +310,13 @@ public class RuinProcessor extends StructureProcessor {
 	 */
 	@Override
 	public List<StructureBlockInfo> finalizeProcessing(ServerLevelAccessor level, BlockPos piece, BlockPos pivot,
+		List<StructureBlockInfo> originalInfos, List<StructureBlockInfo> processedInfos,
+		StructurePlaceSettings settings) {
+		return VillageFurnishing.fitChimneys(ruin(level, piece, pivot, originalInfos, processedInfos, settings),
+			settings);
+	}
+
+	private List<StructureBlockInfo> ruin(ServerLevelAccessor level, BlockPos piece, BlockPos pivot,
 		List<StructureBlockInfo> originalInfos, List<StructureBlockInfo> processedInfos,
 		StructurePlaceSettings settings) {
 		if (!RemixConfig.get(RemixConfig.RUINED_VILLAGES))
@@ -414,6 +425,16 @@ public class RuinProcessor extends StructureProcessor {
 
 	private static boolean solid(BlockState state) {
 		return !state.isAir() && state.canOcclude();
+	}
+
+	/** No cats come with a village (Taran, 2026-12-14): its pieces' cats are left out. */
+	@Nullable
+	@Override
+	public StructureEntityInfo processEntity(LevelReader level, BlockPos seed, StructureEntityInfo rawInfo,
+		StructureEntityInfo info, StructurePlaceSettings settings, StructureTemplate template) {
+		if (info != null && RemixConfig.get(RemixConfig.NO_VILLAGE_CATS) && "minecraft:cat".equals(info.nbt.getString("id")))
+			return null;
+		return info;
 	}
 
 	@Override

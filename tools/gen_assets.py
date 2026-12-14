@@ -2629,7 +2629,7 @@ def gen_data():
             'chest', 'trapped_chest', 'barrel', 'crafting_table', 'smithing_table', 'fletching_table',
             'cartography_table', 'loom', 'stonecutter', 'grindstone', 'lectern', 'composter', 'cauldron',
             'water_cauldron', 'lava_cauldron', 'powder_snow_cauldron', 'brewing_stand', 'furnace', 'smoker',
-            'blast_furnace')]))
+            'blast_furnace')] + ['esoterra_core:kiln']))
     # as Create's own: Contraption Controls switch drills, saws and deployers, and every machine but the millstone
     # (a pickaxe's) takes either tool
     write_json(data('create', 'tags', 'items', 'contraption_controlled.json'),
@@ -10888,6 +10888,9 @@ if __name__ == '__main__':
     # bread from the mill and flint tools (0.41.0) add to the text, tags and loot modifiers written above
     import gen_early
     gen_early.run(sys.modules[__name__])
+
+    import gen_lanterns
+    gen_lanterns.run(sys.modules[__name__])
     # realistic ores (0.42.0) add to the text and tags written above, and take bauxite out of washed red sand
     import gen_ores
     gen_ores.run(sys.modules[__name__])

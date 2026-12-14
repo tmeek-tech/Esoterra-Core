@@ -530,6 +530,8 @@
     "esoterra_core:aluminium_coil_winder",
     "esoterra_core:titanium_coil_winder",
     "esoterra_core:sodium_sulfur_battery",
+    "esoterra_core:unlit_lantern",
+    "esoterra_core:unlit_soul_lantern",
     "esoterra_core:hematite_ore",
     "esoterra_core:deepslate_hematite_ore",
     "esoterra_core:granite_hematite_ore",

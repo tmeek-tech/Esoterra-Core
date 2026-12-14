@@ -30,6 +30,7 @@ import com.mcremix.cooling.RadiatorBlock;
 import com.mcremix.cooling.WaterCoolerBlock;
 import com.mcremix.heatsink.HeatSinkBlock;
 import com.mcremix.kiln.KilnBlock;
+import com.mcremix.lantern.UnlitLanternBlock;
 import com.mcremix.kiln.SparkPlugBlock;
 import com.mcremix.kiln.SteelFurnaceBlock;
 import com.mcremix.kinetics.EncasedParts;
@@ -80,6 +81,22 @@ public class ModBlocks {
 		// a boiler on top reads the kiln's fire as Create's boilers read a blaze burner
 		.onRegister(block -> BoilerHeater.REGISTRY.register(block, KilnBlock::boilerHeat))
 		.simpleItem()
+		.register();
+
+	/** A lantern not yet lit (Taran, 2026-12-14): what a lantern goes down as; see {@link UnlitLanternBlock}. No item. */
+	public static final BlockEntry<UnlitLanternBlock> UNLIT_LANTERN = REGISTRATE
+		.block("unlit_lantern", p -> new UnlitLanternBlock(p, () -> Blocks.LANTERN))
+		.initialProperties(() -> Blocks.LANTERN)
+		.properties(p -> p.lightLevel(state -> 0))
+		.addLayer(() -> RenderType::cutout)
+		.register();
+
+	/** A soul lantern not yet lit. */
+	public static final BlockEntry<UnlitLanternBlock> UNLIT_SOUL_LANTERN = REGISTRATE
+		.block("unlit_soul_lantern", p -> new UnlitLanternBlock(p, () -> Blocks.SOUL_LANTERN))
+		.initialProperties(() -> Blocks.SOUL_LANTERN)
+		.properties(p -> p.lightLevel(state -> 0))
+		.addLayer(() -> RenderType::cutout)
 		.register();
 
 	/** The Furnace cased in steel: all a Furnace does, and fluid jobs too. Steel casing used on a Furnace makes one. */

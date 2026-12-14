@@ -20,7 +20,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.ZombieVillager;
 import net.minecraft.world.entity.npc.Villager;
@@ -113,11 +112,11 @@ public class VillageTests {
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
 	public static void villagePiecesPlaceWithoutVillagersOrGolems(GameTestHelper h) {
 		ServerLevel level = h.getLevel();
-		// the jigsaw pieces villages place their villagers, zombie villagers, golems and cats with
+		// the jigsaw pieces villages place their villagers, zombie villagers and golems with (cats, which only the ruin
+		// processor keeps out: DarkVillageTests)
 		String[] pieces = { "village/plains/villagers/unemployed", "village/plains/villagers/nitwit",
 			"village/plains/villagers/baby", "village/plains/zombie/villagers/unemployed",
-			"village/plains/zombie/villagers/nitwit", "village/common/iron_golem", "village/common/animals/cat_tabby",
-			"village/common/animals/cat_black" };
+			"village/plains/zombie/villagers/nitwit", "village/common/iron_golem" };
 		for (int i = 0; i < pieces.length; i++) {
 			StructureTemplate piece = level.getStructureManager().get(new ResourceLocation(pieces[i])).orElse(null);
 			h.assertTrue(piece != null, "missing village piece " + pieces[i]);
@@ -130,7 +129,6 @@ public class VillageTests {
 			h.assertTrue(count(h, Villager.class) == 0, "village pieces should place no villagers");
 			h.assertTrue(count(h, ZombieVillager.class) == 0, "village pieces should place no zombie villagers");
 			h.assertTrue(count(h, IronGolem.class) == 0, "village pieces should place no iron golems");
-			h.assertTrue(count(h, Cat.class) == 2, "village cats should still come, found " + count(h, Cat.class));
 			h.succeed();
 		});
 	}

@@ -5,7 +5,9 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 
 import com.mcremix.McRemix;
+import com.mcremix.accelerator.AtomTrapBlock;
 import com.mcremix.kiln.SteelFurnaceBlockEntity;
+import com.mcremix.lantern.UnlitLanternBlock;
 
 import it.unimi.dsi.fastutil.longs.LongLinkedOpenHashSet;
 import net.minecraft.core.BlockPos;
@@ -138,9 +140,13 @@ public class MoonRules {
 			event.setDistance(event.getDistance() * (float) Moon.GRAVITY);
 	}
 
-	/** Whether this burns with a flame, which won't on the moon. Redstone torches don't burn. */
+	/**
+	 * Whether this burns with a flame, which won't on the moon. Redstone torches don't burn, nor do an unlit lantern
+	 * (0.144.0) or an Atom Trap, lanterns only in shape.
+	 */
 	public static boolean flame(BlockState state) {
-		if (state.getBlock() instanceof RedstoneTorchBlock || state.getBlock() instanceof RedstoneWallTorchBlock)
+		if (state.getBlock() instanceof RedstoneTorchBlock || state.getBlock() instanceof RedstoneWallTorchBlock
+			|| state.getBlock() instanceof UnlitLanternBlock || state.getBlock() instanceof AtomTrapBlock)
 			return false;
 		return state.getBlock() instanceof TorchBlock || state.getBlock() instanceof LanternBlock
 			|| state.getBlock() instanceof BaseFireBlock || state.is(Blocks.JACK_O_LANTERN);

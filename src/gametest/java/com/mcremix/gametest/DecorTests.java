@@ -16,6 +16,7 @@ import com.mcremix.decor.RailingBlock;
 import com.mcremix.decor.TubeColour;
 import com.mcremix.fluids.Patina;
 import com.mcremix.kinetics.Brackets;
+import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModDecor;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 
@@ -548,7 +549,9 @@ public class DecorTests {
 			"a bracket can't bolt to the crossarm's underside");
 
 		GT.click(h, player, arm, Direction.DOWN, 0, new ItemStack(Blocks.LANTERN));
-		h.assertTrue(h.getBlockState(lantern).is(Blocks.LANTERN) && h.getBlockState(lantern).getValue(LanternBlock.HANGING),
+		// unlit, as every lantern goes down (0.144.0)
+		h.assertTrue(h.getBlockState(lantern).is(ModBlocks.UNLIT_LANTERN.get())
+			&& h.getBlockState(lantern).getValue(LanternBlock.HANGING),
 			"a lantern should hang under the crossarm: " + h.getBlockState(lantern));
 		h.assertTrue(h.getBlockState(arm).getValue(CreosoteBlocks.Post.CHAIN), "the crossarm should hold it on a chain");
 		h.destroyBlock(lantern);
