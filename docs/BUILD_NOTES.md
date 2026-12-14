@@ -13657,3 +13657,38 @@ wait. Built on dev de820ca1 (0.138.0).
   16 RPM): one copper or iron fan at full speed, or two of Create's own (andesite, 128 RPM at most); an andesite fan
   driven at 256 RPM breaks, as every machine does past its material's speed.
 - **Not built:** card 6, a heat battery (electric heaters warming the bricks), and card 7, a cupola.
+
+## 183. Each quest chapter one chain (0.143.0)
+
+Taran (2026-12-14, 18:18 UTC), after 0.138.0: "It's better to have quests in a chapter chained together and match
+thematically if you can." Built on dev 0aea1067 (0.142.0). Section 180 is 0.140.0, on `claude/bigger-open-magnet`, not
+yet in dev, and 0.141.0 was this work's number until 0.142.0 merged first.
+
+- **What sat apart:** 0.138.0's moved blocks sat beside their new chapters with no line between them: Tar, Spirit and
+  Glass was two groups (the lab and the column), Aluminium and Titanium three (aluminium, coolant and titanium) and Oil
+  and Air two (the oil and the air). Older chapters had loose quests too: Electricity's three batteries and its silicon
+  line, the Hard Metals' manganese and cobalt, and the Moon's Liquid Hydrogen. Decor, Dyes and Off-Roading and the
+  Periodic Table are loose by design and stay so.
+- **How they're joined** (`tools/gen_quests.py`), each by a real need, as every dependency in the book is:
+  - **Tar, Spirit and Glass:** Hot Cuts needs Coal Tar, as hot creosote is coal tar's creosote drawn off a column; its
+    line now says so ("coal tar's carbolic oil and creosote, and wood spirit's vinegar"), and it's no longer optional,
+    as Mercury, Arsenic and Potassium need it. The column sits over the coal tar, the three metals over Hot Cuts.
+  - **Aluminium and Titanium:** Rock-solid needs the Water Cooler, as its text already said fast titanium does.
+    Titanium's row moved one right, so the supports sit under the cooler.
+  - **Oil and Air**, one line: the oil pocket, its cuts, Cracking Naphtha (no longer optional), Coolant, the Liquefier,
+    liquid air and the air column. Coolant moved here from Aluminium: its ethylene comes off the cracking (it needed
+    Polyethylene before, for the ethylene made from ethanol there), and the Liquefier's Steel Condenser needs it.
+    Liquid Hydrogen moved here from the Moon, over the Liquid Nitrogen that chills it, optional like the air column's
+    other side products; its line says the valve liquefies it "as air does". The air column's products sit as they
+    come off it: nitrogen and neon over it, oxygen and krypton under it, argon beside it.
+  - **Electricity:** the Arc Furnace moved here, on Stepping Volts, whose transformer core sits on its gantry, with
+    Crude Silicon and Red Phosphorus off it, so the silicon line chains to the circuits. The three batteries hang off
+    the generator that charges them; the flow battery's line now says it comes empty, as the lead-acid one did.
+  - **The Hard Metals:** Cobalt opens off either residue it comes from, the Mond process's or the manganese nodules'
+    (either one, as its text says), beside the Mond process and over Manganese.
+- **Ids kept:** the three moved quests name the chapters they came from (`was=`), so all 928 ids in the book, quests,
+  tasks and chapters, are dev's, and progress carries over. 431 quests in 18 chapters still.
+- No dependency line crosses another or runs through a quest (the generator's check), and a script over the book's
+  dependencies finds every chapter but Decor and the Periodic Table in one piece.
+- One card asks about the three moves (all three, the pick; coolant and the Arc Furnace only; none). DESIGN's quest
+  book history and FEATURES say each chapter is one chain.

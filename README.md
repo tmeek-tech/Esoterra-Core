@@ -6,7 +6,7 @@ Esoterra: Core rebuilds vanilla's progression for Forge 1.20.1 on top of Create.
 stone and a fire rubbed from sticks, dig real ore bodies out of the rock they formed in, and work your way through
 bronze, bloom iron and steel, chemistry and electricity, to titanium, a gasoline off-roader and a rocket that flies to
 the moon. Every machine has a Ponder scene, JEI shows every recipe with the heat it needs, and with FTB Quests a
-396-quest book walks the whole road, toward one goal: every element on the periodic table.
+433-quest book walks the whole road, toward one goal: every element on the periodic table.
 
 | | |
 |---|---|

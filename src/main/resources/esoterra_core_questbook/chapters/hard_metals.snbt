@@ -294,15 +294,15 @@
 				}
 			]
 			title: "Manganese"
-			x: 0.0d
-			y: 3.5d
+			x: -1.75d
+			y: 1.75d
 		}
 		{
 			dependencies: [
+				"0BBDB949343F5429"
 				"1F33DE5D4A2C658E"
-				"66503F11B0F24374"
-				"281D3C0BF60C95A1"
 			]
+			dependency_requirement: "one_completed"
 			description: [
 				"One nodule in four leaves a cobalt residue behind, and so does one crude nickel in four in the Mond process's vat. Leach it in sulfuric acid as the nodules were and bring it down with soda ash, fire that &6Hot&r, and hydrogen in a &6Hot&r Steel Furnace leaves cobalt powder."
 			]
@@ -317,8 +317,8 @@
 				}
 			]
 			title: "Cobalt"
-			x: 1.75d
-			y: 3.5d
+			x: -1.75d
+			y: 0.0d
 		}
 	]
 	subtitle: [

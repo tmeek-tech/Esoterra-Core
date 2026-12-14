@@ -165,7 +165,7 @@
 				}
 			]
 			title: "Electric Heat"
-			x: 1.75d
+			x: 0.0d
 			y: -1.75d
 		}
 		{
@@ -219,6 +219,7 @@
 		}
 		{
 			dependencies: [
+				"319C7C5E0FF2477D"
 				"1507D5C8C34759E1"
 				"417852A32B92B847"
 			]
@@ -241,11 +242,12 @@
 				}
 			]
 			title: "Lead-Acid Battery"
-			x: 5.25d
+			x: 1.75d
 			y: -1.75d
 		}
 		{
 			dependencies: [
+				"319C7C5E0FF2477D"
 				"33985E4CA0475CF3"
 				"4EA5CCF85AF6EEFD"
 				"008AD6AA8A865A86"
@@ -268,17 +270,18 @@
 				}
 			]
 			title: "Sodium-Sulfur Battery"
-			x: 7.0d
+			x: 3.5d
 			y: -1.75d
 		}
 		{
 			dependencies: [
+				"319C7C5E0FF2477D"
 				"3E301F4C9CC824B9"
 				"1507D5C8C34759E1"
 				"764E14D4DF0D32B5"
 			]
 			description: [
-				"Stir vanadium oxide into sulfuric acid in a vat, with a little sulfur dioxide, for Vanadium Electrolyte. Set a Flow Cell between two tanks of it and the electrolyte is the charge: 120 Wh a bucket on each side, so the bigger the tanks, the more it stores. More cells on the same tanks give more power at once."
+				"Stir vanadium oxide into sulfuric acid in a vat, with a little sulfur dioxide, for Vanadium Electrolyte. Set a Flow Cell between two tanks of it and the electrolyte is the charge: 120 Wh a bucket on each side, so the bigger the tanks, the more it stores. More cells on the same tanks give more power at once. It comes empty."
 				""
 				"Vanadium can give up two, three, four or five electrons and wears a different colour for each, so one metal does for both sides: the sight glasses go from green and blue to violet and yellow as it charges. Flow batteries like this were worked out in Australia in the 1980s."
 				""
@@ -296,8 +299,38 @@
 				}
 			]
 			title: "Vanadium Flow Battery"
-			x: 8.75d
+			x: 5.25d
 			y: -1.75d
+		}
+		{
+			dependencies: [
+				"4B4A1C9CC8E643DD"
+				"19C6B7DF3104EC98"
+			]
+			description: [
+				"One of the two chemists behind aluminium's process built the first successful arc furnace for steel, in 1900, and arcs now make over a quarter of the world's steel and most of America's. This one is a Power Grid multiblock, built a block at a time, with a transformer core on its gantry and three Carbon Electrodes hanging from it."
+				""
+				"It melts nothing until enough power runs through it, and run dry it overheats fast, so pipe water into its jacket."
+				""
+				"&7Ponder: the Arc Furnace.&r"
+			]
+			id: "488876A9C1DE16B0"
+			rewards: [ ]
+			subtitle: "An arc over a cooled hearth"
+			tasks: [
+				{
+					icon: "esoterra_core:arc_furnace"
+					id: "2EE4A59255E1351A"
+					observe_type: 1
+					timer: 10L
+					title: "Build an Arc Furnace"
+					to_observe: "#esoterra_core:arc_furnace"
+					type: "observation"
+				}
+			]
+			title: "The Arc Furnace"
+			x: 5.25d
+			y: 1.75d
 		}
 		{
 			dependencies: [
@@ -342,8 +375,8 @@
 				}
 			]
 			title: "Polysilicon"
-			x: 5.25d
-			y: 3.5d
+			x: 3.5d
+			y: 5.25d
 		}
 		{
 			dependencies: [
@@ -371,8 +404,8 @@
 				}
 			]
 			title: "The Crystal Puller"
-			x: 7.0d
-			y: 3.5d
+			x: 5.25d
+			y: 5.25d
 		}
 		{
 			dependencies: [
@@ -394,7 +427,7 @@
 				}
 			]
 			title: "Boron"
-			x: 7.0d
+			x: 8.75d
 			y: 5.25d
 		}
 		{
@@ -415,8 +448,8 @@
 				}
 			]
 			title: "Red Phosphorus"
-			x: 8.75d
-			y: 5.25d
+			x: 7.0d
+			y: 3.5d
 		}
 		{
 			dependencies: [
@@ -447,8 +480,8 @@
 				}
 			]
 			title: "Silicon Wafers"
-			x: 8.75d
-			y: 3.5d
+			x: 7.0d
+			y: 5.25d
 		}
 		{
 			dependencies: [
@@ -471,8 +504,8 @@
 				}
 			]
 			title: "Hydrofluoric Acid"
-			x: 8.75d
-			y: 1.75d
+			x: 10.5d
+			y: 7.0d
 		}
 		{
 			dependencies: [
@@ -494,8 +527,8 @@
 				}
 			]
 			title: "Photoresist"
-			x: 10.5d
-			y: 1.75d
+			x: 8.75d
+			y: 8.75d
 		}
 		{
 			dependencies: [
@@ -521,8 +554,8 @@
 				}
 			]
 			title: "Etched Wafers"
-			x: 10.5d
-			y: 3.5d
+			x: 8.75d
+			y: 7.0d
 		}
 		{
 			dependencies: [
@@ -549,8 +582,8 @@
 				}
 			]
 			title: "Dies"
-			x: 10.5d
-			y: 5.25d
+			x: 7.0d
+			y: 7.0d
 		}
 		{
 			dependencies: [
@@ -582,7 +615,7 @@
 			]
 			title: "Germanium Crystals"
 			x: 5.25d
-			y: 5.25d
+			y: 7.0d
 		}
 		{
 			dependencies: [
@@ -612,7 +645,7 @@
 			]
 			title: "Germanium Transistors"
 			x: 5.25d
-			y: 7.0d
+			y: 8.75d
 		}
 	]
 	subtitle: [
