@@ -214,13 +214,9 @@ public class ModPonderPlugin implements PonderPlugin {
 		entries.forComponents(ModPile.NEPTUNIUM_CHARGE, ModPile.PLUTONIUM_CHARGE, ModPile.AMERICIUM_CHARGE,
 				ModPile.CURIUM_CHARGE, ModPile.PROMETHIUM_CHARGE, ModPile.BERKELIUM_CHARGE, ModPile.CALIFORNIUM_CHARGE)
 			.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
-		// (0.133.0) the pile's uses: the Radioisotope Generator, for itself, its heat source and its couples, and the
-		// polonium heater
-		entries.forComponents(ModPileUses.RADIOISOTOPE_GENERATOR, ModPileUses.PLUTONIUM_238_HEAT_SOURCE,
-				ModPileUses.THERMOELECTRIC_COUPLE)
-			.addStoryBoard("radioisotope_generator/intro", RtgScenes::intro, PowerGridPonderTags.ELECTRIC_DEVICES);
+		// (0.133.0) the pile's use: the polonium heater (the Radioisotope Generator's scene went with it in 0.139.0)
 		entries.forComponents(ModPileUses.POLONIUM_HEATER)
-			.addStoryBoard("polonium_heater/intro", RtgScenes::heater, HEAT);
+			.addStoryBoard("polonium_heater/intro", PoloniumHeaterScenes::heater, HEAT);
 		// (0.134.0; its parts since 0.135.0) the accelerator: a cyclotron's parts built round its magnet, its beamline
 		// to the target station, a superconducting one kept cold by liquid helium, and the Atom Trap
 		entries.forComponents(ModAccelerator.CYCLOTRON_ITEM, ModAccelerator.RF_CAVITY_ITEM,

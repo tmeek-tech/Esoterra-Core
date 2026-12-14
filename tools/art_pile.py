@@ -78,31 +78,69 @@ texture('block/graphite_block_end', lambda: H.draw(GRAPHITE_END, GRAPHITE))
 
 # ================================================================================================ the fuel channel
 
-# The bore through the middle four bars: its aluminium lining's lip (R lit, r, q shaded), and inside it (1 upper left,
-# 2, 3 lower right, 4 the middle) what the line holds there. Its corners keep the bars' ends
+# The bore through the middle four bars: its aluminium lining's lip (R lit, r, q shaded) round the opening (o), which
+# is open (0.139.0): the model sets the bore three pixels deep behind it, its far end showing what the line holds there
+# and its lining down its sides. Its corners keep the bars' ends
 BORE = rows_of('''
     ..RRrr..
-    .R1112q.
-    R111222q
-    R114423q
-    r124433q
-    r222333q
-    .q2233q.
+    .Rooooq.
+    Rooooooq
+    Rooooooq
+    rooooooq
+    rooooooq
+    .qooooq.
     ..qqqq..
 ''')
-CHANNEL_END = H.lay(GRAPHITE_END, BORE, 4, 4)
 LINING = {'R': '#C8CCD0', 'r': '#A8ACB0', 'q': '#8A8E92'}
-# a target's can has a blue band round its end
-TARGET_BORE = rows_of('''
-    ..RRrr..
-    .R1kk2q.
-    R1k22k2q
-    Rk2442kq
-    rk2443kq
-    r2k33k3q
-    .q2kk3q.
-    ..qqqq..
+
+
+def _halo():
+    """The graphite just round the lip, beside it and not diagonally: (x, y) on the end."""
+    lip = {(x + 4, y + 4) for y, row in enumerate(BORE) for x, ch in enumerate(row) if ch != '.'}
+    out = set()
+    for x, y in lip:
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if (x + dx, y + dy) not in lip:
+                out.add((x + dx, y + dy))
+    return out
+
+
+def channel_end(lit):
+    """The end of a channel, its bore open: lit, the graphite round the lip catches the bore's light (G its lit
+    tones, F its shaded ones)."""
+    rows = [list(r) for r in H.swap(H.lay(GRAPHITE_END, BORE, 4, 4), {'o': '.'})]
+    if lit:
+        for x, y in _halo():
+            rows[y][x] = 'G' if rows[y][x] in 'Hhgb' else 'F'
+    return [''.join(r) for r in rows]
+
+
+# Inside the bore (the model takes the far end from columns and rows 5 to 10, the walls from rows 0 to 2 of the same
+# columns): the far end (1 upper left, 2, 3 lower right, 4 the middle) shows what the line holds there; the lining
+# down the walls is lit at the lip (A) and shaded deeper in (a, z). A target's can has a blue band (k) round its end
+FAR_END = rows_of('''
+    111122
+    111222
+    114423
+    124433
+    222333
+    223333
 ''')
+TARGET_END = rows_of('''
+    1kkkk2
+    1k22k2
+    k2442k
+    k2443k
+    2k33k3
+    2kkkk3
+''')
+WALLS = ['AAAAAA', 'aaaaaa', 'zzzzzz']
+
+
+def inside(far):
+    return H.lay(H.lay(['.' * 16] * 16, WALLS, 5, 0), far, 5, 5)
+
+
 INSIDE = {
     # a deep hole: its far wall (lower right) catches the light
     'empty': {'1': '#3E4145', '2': '#45484C', '3': '#55585D', '4': '#45484C'},
@@ -114,13 +152,76 @@ INSIDE = {
     'target': {'1': '#C2C6CA', '2': '#ADB1B5', '3': '#989CA0', '4': '#8A8E92', 'k': '#6A8CB4'},
     # a source's steel capsule, its yellow mark in the middle
     'source': {'1': '#A6A8AA', '2': '#929496', '3': '#7E8082', '4': '#E2C04A'},
-    # the fire: the slug burning white-yellow at its heart, orange to red at its edge, the lining glowing
-    'burning': {'1': '#FFD46A', '2': '#FFA040', '3': '#E2662C', '4': '#FFF0B8',
-                'R': '#E8864A', 'r': '#D06A38', 'q': '#B2522E'},
 }
-for _load, _inside in INSIDE.items():
-    _rows = H.lay(GRAPHITE_END, TARGET_BORE, 4, 4) if _load == 'target' else CHANNEL_END
-    texture(f'block/fuel_channel_end_{_load}', lambda r=_rows, i=_inside: H.draw(r, dict(GRAPHITE, **dict(LINING, **i))))
+# the lining down the bore, in its shade
+WALL = {'A': '#7E8286', 'a': '#62666A', 'z': '#4E5256'}
+
+# A running pile lights its bores (0.139.0, as Taran asked for a pile more fun to watch): blue, the blue the polonium
+# heater's rays light the air with, faint where the flux is low and filling the bore where it is high, brightest deep
+# in; and a can past 525 C glows in the colours of heat, dull red, cherry, then orange (VISUAL_STYLE's Heat and light),
+# hottest at its middle. A pile's graphite runs a few hundred degrees, so only a hot zirconium can, or a pile running
+# away, glows. The heat glow is the can's own and outshines the blue on it; the walls take both
+GLOW_BLUE = {1: '#4C6AAE', 2: '#5C84D6', 3: '#7AA6F2'}
+GLOW_SHARE = {1: 0.5, 2: 0.68, 3: 0.82}
+HEAT_RED = {1: ('#8A3A28', '#A4503A'), 2: ('#B8482E', '#D8643A'), 3: ('#E2803E', '#FFC266')}
+HEAT_SHARE = {1: 0.7, 2: 0.82, 3: 0.92}
+# the walls, by depth: the lip, then deeper in
+DEPTH = {'A': 0.6, 'a': 0.8, 'z': 1.0}
+
+
+def mix(a, b, t):
+    ca, cb = H.colour(a), H.colour(b)
+    return '#%02X%02X%02X' % tuple(round(x + (y - x) * t) for x, y in zip(ca[:3], cb[:3]))
+
+
+def inside_colours(load, glow, heat):
+    """The bore's palette with the line holding load, its flux at glow (0 to 3) and its can at heat (0 to 3)."""
+    out = {}
+    for letter, c in INSIDE[load].items():
+        if heat:
+            c = mix(c, HEAT_RED[heat][1 if letter == '4' else 0], HEAT_SHARE[heat])
+        if glow:
+            c = mix(c, GLOW_BLUE[glow], GLOW_SHARE[glow] * (0.1 if heat else 1))
+        out[letter] = c
+    for letter, c in WALL.items():
+        if heat:
+            c = mix(c, HEAT_RED[heat][0], 0.35 * HEAT_SHARE[heat] * DEPTH[letter])
+        if glow:
+            c = mix(c, GLOW_BLUE[glow], GLOW_SHARE[glow] * DEPTH[letter])
+        out[letter] = c
+    return out
+
+
+def end_colours(glow, heat):
+    """The end's palette: the lip and the graphite round it lit by the bore."""
+    out = dict(GRAPHITE, **LINING, G=GRAPHITE['h'], F=GRAPHITE['m'])
+    for letter in 'RrqGF':
+        c = out[letter]
+        lip = letter in 'Rrq'
+        if heat:
+            c = mix(c, HEAT_RED[heat][0], (0.3 if lip else 0.18) * HEAT_SHARE[heat])
+        if glow:
+            c = mix(c, GLOW_BLUE[glow], (0.55 if lip else 0.35) * GLOW_SHARE[glow])
+        out[letter] = c
+    return out
+
+
+for _glow in range(4):
+    for _heat in range(4):
+        texture(f'block/fuel_channel_end_glow{_glow}_heat{_heat}',
+                lambda g=_glow, h=_heat: H.draw(channel_end(g or h), end_colours(g, h)))
+        for _load in INSIDE:
+            texture(f'block/fuel_channel_inside_{_load}_glow{_glow}_heat{_heat}',
+                    lambda l=_load, g=_glow, h=_heat: H.draw(inside(TARGET_END if l == 'target' else FAR_END),
+                                                             inside_colours(l, g, h)), wrap=False)
+# the fire: the slug burning white-yellow at its heart, orange to red at its edge, the lining glowing, hottest deep in,
+# and the graphite round the lip lit orange
+texture('block/fuel_channel_inside_burning', lambda: H.draw(inside(FAR_END), {
+    '1': '#FFD46A', '2': '#FFA040', '3': '#E2662C', '4': '#FFF0B8', 'A': '#B2522E', 'a': '#D06A38', 'z': '#E8864A'}),
+        wrap=False)
+texture('block/fuel_channel_end_burning', lambda: H.draw(channel_end(True), dict(
+    GRAPHITE, R='#E8864A', r='#D06A38', q='#B2522E', G=mix(GRAPHITE['h'], '#FF963C', 0.33),
+    F=mix(GRAPHITE['m'], '#FF963C', 0.25))))
 
 # ================================================================================================ control rods
 

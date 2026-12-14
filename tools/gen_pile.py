@@ -198,6 +198,52 @@ def rod_model(kind):
                 'down': {'texture': end, 'uv': [2, 2, 14, 14], 'cullface': 'down'}}}]}
 
 
+# A channel's glow (FuelChannelBlock.GLOW: the flux in it) and its can's heat (HEAT: dull red, cherry, orange), 0 to 3
+GLOWS = HEATS = range(4)
+# the bore's opening at each end, columns and rows 5 to 10 of the end (art_pile.BORE), and how deep it goes
+BORE_FROM, BORE_TO, BORE_DEEP = 5, 11, 3
+
+
+def channel_model(end, inside, lit):
+    """
+    A fuel channel along y (the block states turn it): a block of graphite whose ends are open in the middle (end, its
+    bore see-through, so the model is cut out), and at each end the bore going three pixels in, its far end and its
+    four walls drawn from inside (rows 5 to 10 and 0 to 2 of its columns). Each piece of the bore goes with its end's
+    face when something solid stands against that end, as a line's channels do against each other. Lit (the line
+    running or its can hot, or on fire), the bore shines by its own light, unshaded, as the glow is its own.
+    """
+    end, inside = f'esoterra_core:block/{end}', f'esoterra_core:block/{inside}'
+    a, b, d = BORE_FROM, BORE_TO, BORE_DEEP
+    side = {'texture': '#side', 'uv': [0, 0, 16, 16]}
+    elements = [{'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': dict(
+        {face: dict(side, cullface=face) for face in ('north', 'south', 'east', 'west')},
+        up={'texture': '#end', 'uv': [0, 0, 16, 16], 'cullface': 'up'},
+        down={'texture': '#end', 'uv': [0, 0, 16, 16], 'cullface': 'down'})}]
+    for top in (True, False):
+        cull = 'up' if top else 'down'
+        y0, y1 = (16 - d, 16) if top else (0, d)
+        # the walls run from the lip (row 0) in: at the top end that is down the face, at the bottom end up it
+        wall_uv = [a, 0, b, d] if top else [a, d, b, 0]
+        pieces = [
+            ([a, y0 - 1, a] if top else [a, y1, a], [b, y0, b] if top else [b, y1 + 1, b],
+             'up' if top else 'down', [a, a, b, b]),
+            ([a - 1, y0, a], [a, y1, b], 'east', wall_uv),
+            ([b, y0, a], [b + 1, y1, b], 'west', wall_uv),
+            ([a, y0, a - 1], [b, y1, a], 'south', wall_uv),
+            ([a, y0, b], [b, y1, b + 1], 'north', wall_uv),
+        ]
+        for frm, to, face, uv in pieces:
+            element = {'from': frm, 'to': to, 'faces': {face: {'texture': '#inside', 'uv': uv, 'cullface': cull}}}
+            if lit:
+                element['shade'] = False
+                element['forge_data'] = {'block_light': 15, 'sky_light': 15}
+            elements.append(element)
+    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout',
+            'textures': {'particle': 'esoterra_core:block/graphite_block', 'side': 'esoterra_core:block/graphite_block',
+                         'end': end, 'inside': inside},
+            'elements': elements}
+
+
 def models():
     for name in items():
         D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
@@ -212,19 +258,26 @@ def models():
                                              for axis, turn in AXES.items()}})
     D.item_model('graphite_block', {'parent': 'esoterra_core:block/graphite_block'})
 
-    # the channel: graphite along its sides, its bore at each end showing what the line holds there, or the fire
-    for look in LOADS + ['burning']:
-        D.model(f'fuel_channel_{look}', {'parent': 'minecraft:block/cube_column', 'textures': {
-            'end': f'esoterra_core:block/fuel_channel_end_{look}', 'side': 'esoterra_core:block/graphite_block'}})
+    # the channel: graphite along its sides, its bore open at each end (0.139.0), three pixels deep, its far end showing
+    # what the line holds there, or the fire; running, it glows (channel_model)
+    for load in LOADS:
+        for glow in GLOWS:
+            for heat in HEATS:
+                D.model(f'fuel_channel_{load}_glow{glow}_heat{heat}', channel_model(
+                    f'fuel_channel_end_glow{glow}_heat{heat}', f'fuel_channel_inside_{load}_glow{glow}_heat{heat}',
+                    glow or heat))
+    D.model('fuel_channel_burning', channel_model('fuel_channel_end_burning', 'fuel_channel_inside_burning', True))
     variants = {}
     for axis, turn in AXES.items():
         for load in LOADS:
             for burning in ('false', 'true'):
-                look = 'burning' if burning == 'true' else load
-                variants[f'axis={axis},burning={burning},load={load}'] = dict(
-                    model=f'esoterra_core:block/fuel_channel_{look}', **turn)
+                for glow in GLOWS:
+                    for heat in HEATS:
+                        look = 'burning' if burning == 'true' else f'{load}_glow{glow}_heat{heat}'
+                        variants[f'axis={axis},burning={burning},glow={glow},heat={heat},load={load}'] = dict(
+                            model=f'esoterra_core:block/fuel_channel_{look}', **turn)
     D.states('fuel_channel', {'variants': variants})
-    D.item_model('fuel_channel', {'parent': 'esoterra_core:block/fuel_channel_empty'})
+    D.item_model('fuel_channel', {'parent': 'esoterra_core:block/fuel_channel_empty_glow0_heat0'})
 
     for kind in RODS:
         name = f'{kind}_control_rod'

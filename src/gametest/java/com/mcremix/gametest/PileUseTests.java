@@ -6,30 +6,19 @@ import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.List;
 
-import org.patryk3211.powergrid.electricity.creative.CreativeSourceBlockEntity;
-
 import com.mcremix.McRemix;
-import com.mcremix.fluids.Chemical;
-import com.mcremix.hardmetals.SinteringRecipe;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.heat.HeatSources;
 import com.mcremix.kiln.KilnBlockEntity;
-import com.mcremix.pile.IrradiatingRecipe;
-import com.mcremix.pile.PileLoads;
+import com.mcremix.polonium.PoloniumHeaterBlock;
+import com.mcremix.polonium.PoloniumHeaterBlockEntity;
 import com.mcremix.radiation.Radiation;
 import com.mcremix.radiation.Radioactivity;
-import com.mcremix.rareearths.SeparatingRecipe;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModPile;
 import com.mcremix.registry.ModPileUses;
-import com.mcremix.registry.ModPlatinum;
-import com.mcremix.rtg.PoloniumHeaterBlock;
-import com.mcremix.rtg.PoloniumHeaterBlockEntity;
-import com.mcremix.rtg.RtgBlock;
-import com.mcremix.rtg.RtgBlockEntity;
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.AllItems;
 import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -42,142 +31,18 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The pile's uses (0.133.0, cards 118 to 127). The Radioisotope Generator: a plutonium-238 heat source among lead
- * telluride couples, about 120 W at 28 V with no fuel and nothing turning, a quarter of that lost for each side against
- * a solid block, radiating as its heat source does, loaded by hand and emptied by a wrench. The Polonium Heater: over
- * two beads' worth Searing, falling a step each 138 days as its polonium turns to lead, heating whatever is set on it
- * as a fire of its heat (but no fire a bellows can fan), up to four beads, and keeping its polonium when broken.
+ * The pile's use (0.133.0, cards 125 to 127; the Radioisotope Generator's tests went with it in 0.139.0). The Polonium
+ * Heater: over two beads' worth Searing, falling a step each 138 days as its polonium turns to lead, heating whatever
+ * is set on it as a fire of its heat (but no fire a bellows can fan), up to four beads, and keeping its polonium when
+ * broken.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
 public class PileUseTests {
-	// ---------------------------------------------------------------- the generator
-
-	static RtgBlockEntity rtg(GameTestHelper h, BlockPos at) {
-		if (h.getBlockEntity(at) instanceof RtgBlockEntity rtg)
-			return rtg;
-		throw new GameTestAssertException("no generator at " + at);
-	}
-
-	static ItemStack heatSource() {
-		return ModPileUses.PLUTONIUM_238_HEAT_SOURCE.asStack();
-	}
-
-	/**
-	 * Loaded, and wired + to + and - to - to a source held at 28 V, half its 56 V, it gives the most it can: about
-	 * 124 W, as Curiosity's generator gave at first. Two sides against stone, it can give half that, and gives it at
-	 * 19.8 V. Its heat source taken out, it gives nothing.
-	 */
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 400)
-	public static void aGeneratorGivesAbout120WattsAt28Volts(GameTestHelper h) {
-		BlockPos at = p(4, 2, 2), source = p(4, 2, 6);
-		h.setBlock(at, ModPileUses.RADIOISOTOPE_GENERATOR.getDefaultState());
-		rtg(h, at).setHeatSource(heatSource());
-		ElectrolysisTests.source(h, source, 28);
-		ElectrolysisTests.wireUp(h, source, at);
-		h.startSequence()
-			.thenIdle(60)
-			.thenExecute(() -> {
-				RtgBlockEntity rtg = rtg(h, at);
-				h.assertTrue(rtg.openFins() == 4, "with nothing beside it all four fins should be open, " + rtg.openFins());
-				h.assertTrue(near(RtgBlockEntity.MOST_WATTS, 124.4, 0.2), "at best it should give about 124 W, "
-					+ RtgBlockEntity.MOST_WATTS);
-				h.assertTrue(near(rtg.volts(), 28, 0.6) && near(rtg.watts(), RtgBlockEntity.MOST_WATTS, 4),
-					"into 28 V it should give about " + RtgBlockEntity.watts(RtgBlockEntity.MOST_WATTS) + " at 28 V, gives "
-						+ RtgBlockEntity.watts(rtg.watts()) + " at " + rtg.volts() + " V");
-				h.setBlock(at.east(), Blocks.STONE);
-				h.setBlock(at.west(), Blocks.STONE);
-				((CreativeSourceBlockEntity) h.getBlockEntity(source)).setValue(19.8f);
-			})
-			.thenIdle(60)
-			.thenExecute(() -> {
-				RtgBlockEntity rtg = rtg(h, at);
-				double half = RtgBlockEntity.MOST_WATTS / 2;
-				h.assertTrue(rtg.openFins() == 2 && near(rtg.mostWatts(), half, 0.5), "two sides against stone, it "
-					+ "should have two fins open and half its power, has " + rtg.openFins() + " and " + rtg.mostWatts());
-				h.assertTrue(near(rtg.volts(), 19.8, 0.6) && near(rtg.watts(), half, 3), "into 19.8 V it should give "
-					+ "about " + RtgBlockEntity.watts(half) + ", gives " + RtgBlockEntity.watts(rtg.watts()) + " at "
-					+ rtg.volts() + " V");
-				rtg.setHeatSource(ItemStack.EMPTY);
-			})
-			.thenIdle(30)
-			.thenExecute(() -> {
-				RtgBlockEntity rtg = rtg(h, at);
-				h.assertTrue(rtg.watts() == 0 && !rtg.loaded() && !h.getBlockState(at).getValue(RtgBlock.LOADED),
-					"empty, it should give nothing and its plug go dark, gives " + rtg.watts());
-			})
-			.thenSucceed();
-	}
-
-	/**
-	 * A heat source in hand goes in, one only: the next stays in hand, and the player is told it is full. A wrench takes
-	 * it out into the player's pockets, and the plug on top goes dark.
-	 */
-	@GameTest(template = GT.PLATFORM)
-	public static void aGeneratorTakesOneHeatSourceAndAWrenchTakesItOut(GameTestHelper h) {
-		BlockPos at = p(4, 2, 4);
-		h.setBlock(at, ModPileUses.RADIOISOTOPE_GENERATOR.getDefaultState());
-		TestPlayer player = GT.player(h, p(4, 2, 6));
-		ItemStack held = new ItemStack(ModPileUses.PLUTONIUM_238_HEAT_SOURCE.get(), 2);
-		GT.click(h, player, at, Direction.SOUTH, 0.5, held);
-		h.assertTrue(rtg(h, at).loaded() && h.getBlockState(at).getValue(RtgBlock.LOADED) && held.getCount() == 1,
-			"a heat source in hand should go in and light its plug, " + held.getCount() + " left in hand");
-		GT.click(h, player, at, Direction.SOUTH, 0.5, held);
-		h.assertTrue(held.getCount() == 1 && Keys.of(player.actionBar).contains("[esoterra_core.rtg.full]"),
-			"a second should stay in hand, the player told it is full: " + held.getCount() + " in hand, told "
-				+ Keys.of(player.actionBar));
-		player.getInventory().clearContent();
-		GT.click(h, player, at, Direction.SOUTH, 0.5, AllItems.WRENCH.asStack());
-		h.assertTrue(!rtg(h, at).loaded() && !h.getBlockState(at).getValue(RtgBlock.LOADED)
-			&& GT.count(player, ModPileUses.PLUTONIUM_238_HEAT_SOURCE.get()) == 1,
-			"a wrench should take the heat source out into the player's pockets, has "
-				+ GT.count(player, ModPileUses.PLUTONIUM_238_HEAT_SOURCE.get()));
-		h.assertTrue(h.getBlockState(at).is(ModPileUses.RADIOISOTOPE_GENERATOR.get()),
-			"the wrench should leave the generator where it stands");
-		h.succeed();
-	}
-
-	/** Broken, a loaded generator comes away as itself, and its heat source with it. */
-	@GameTest(template = GT.PLATFORM)
-	public static void aBrokenGeneratorGivesBackItsHeatSource(GameTestHelper h) {
-		BlockPos at = p(4, 2, 4);
-		h.setBlock(at, ModPileUses.RADIOISOTOPE_GENERATOR.getDefaultState());
-		rtg(h, at).setHeatSource(heatSource());
-		List<ItemStack> drops = GT.breakWith(h, at, new ItemStack(Items.IRON_PICKAXE));
-		h.assertTrue(drops.stream().anyMatch(s -> s.is(ModPileUses.RADIOISOTOPE_GENERATOR.asItem()))
-			&& drops.stream().anyMatch(s -> s.is(ModPileUses.PLUTONIUM_238_HEAT_SOURCE.get())),
-			"broken, it should drop itself and its heat source: " + drops);
-		h.succeed();
-	}
-
-	/**
-	 * Loaded, it gives off what its heat source does, 0.25 a block away: living beside one fills a third of the
-	 * haze. Its iridium and graphite stop plutonium's alphas, as the real ones' do, so that is all it gives off.
-	 */
-	@GameTest(template = GT.PLATFORM)
-	public static void aGeneratorRadiatesAsItsHeatSource(GameTestHelper h) {
-		BlockPos at = p(4, 2, 4);
-		h.setBlock(at, ModPileUses.RADIOISOTOPE_GENERATOR.getDefaultState());
-		Vec3 beside = h.absoluteVec(Vec3.atCenterOf(at.south()));
-		double empty = Radiation.rateAt(h.getLevel(), beside, null);
-		rtg(h, at).setHeatSource(heatSource());
-		double loaded = Radiation.rateAt(h.getLevel(), beside, null);
-		double one = Radioactivity.of(heatSource());
-		h.assertTrue(near(one, 0.25, 1e-9) && near(loaded - empty, one, 1e-6), "a block off it should add its heat "
-			+ "source's 0.25, adds " + (loaded - empty));
-		double settles = one * Radiation.GAIN / (1 - Radiation.FADE) / Radiation.FULL;
-		h.assertTrue(settles > 0.28 && settles < 0.4, "living beside one should fill about a third of the haze, fills "
-			+ settles);
-		h.succeed();
-	}
-
 	// ---------------------------------------------------------------- the heater
 
 	static PoloniumHeaterBlockEntity heater(GameTestHelper h, BlockPos at) {
@@ -348,44 +213,10 @@ public class PileUseTests {
 
 	// ---------------------------------------------------------------- the roads to them
 
-	/**
-	 * The road to a heat source: a neptunium button sealed in aluminium goes into a pile as a target, comes out
-	 * irradiated, dissolves in nitric acid, and parts in a bank of four cells into plutonium-238, neptunium to go round
-	 * again, and waste; boiled to an oxide, pressed, sintered, it is set in iridium in graphite. And the couples: lead
-	 * telluride sealed hot, a leg doped N by iodine and one P by sodium, under a copper strap; four of them round a
-	 * steel sheet in aluminium make the generator, and steel round two windows the heater.
-	 */
+	/** The road to the heater: steel round two windows. */
 	@GameTest(template = GT.PLATFORM)
-	public static void theRoadsToAHeatSourceAndItsCouples(GameTestHelper h) {
-		Level level = h.getLevel();
-		ItemStack target = ModPileUses.NEPTUNIUM_TARGET.asStack();
-		h.assertTrue(PileLoads.kind(level, target) == PileLoads.Kind.TARGET, "a neptunium target should go in as a "
-			+ "target, goes in as " + PileLoads.kind(level, target));
-		IrradiatingRecipe irradiated = IrradiatingRecipe.of(level, target).orElse(null);
-		h.assertTrue(irradiated != null && irradiated.result().is(ModPileUses.IRRADIATED_NEPTUNIUM_TARGET.get()),
-			"a neptunium target should come out of a pile irradiated");
-		SeparatingRecipe bank = SeparatingRecipe.of(level, Chemical.NEPTUNIUM_TARGET_LIQUOR.stack(1)).orElse(null);
-		h.assertTrue(bank != null && bank.cells() == 4 && bank.results() == 3
-			&& bank.result(0).getFluid().isSame(Chemical.PLUTONIUM_238_LIQUOR.fluid())
-			&& bank.result(1).getFluid().isSame(Chemical.NEPTUNIUM_LIQUOR.fluid())
-			&& bank.result(2).getFluid().isSame(Chemical.FISSION_WASTE_LIQUOR.fluid()),
-			"target liquor should part into plutonium-238, neptunium and waste in a bank of four cells");
-		SinteringRecipe sintered = SinteringRecipe.of(level, ModPileUses.PRESSED_PLUTONIUM_238_PELLET.asStack())
-			.orElse(null);
-		h.assertTrue(sintered != null && sintered.result().is(ModPileUses.PLUTONIUM_238_PELLET.get()),
-			"a pressed pellet should sinter into a pellet");
-		ItemStack source = GT.craftInInventory(h, ModPileUses.PLUTONIUM_238_PELLET.get(), ModPlatinum.IRIDIUM_SPONGE.get(),
-			ModPile.GRAPHITE_BLOCK.get(), null);
-		h.assertTrue(source.is(ModPileUses.PLUTONIUM_238_HEAT_SOURCE.get()), "a pellet, iridium and graphite should "
-			+ "make a heat source, make " + source);
-		ItemStack couple = GT.craftInInventory(h, ModPileUses.N_TYPE_LEAD_TELLURIDE_LEG.get(),
-			ModPileUses.P_TYPE_LEAD_TELLURIDE_LEG.get(), AllItems.COPPER_SHEET.get(), null);
-		h.assertTrue(couple.is(ModPileUses.THERMOELECTRIC_COUPLE.get()), "an N leg, a P leg and a copper sheet should "
-			+ "make a couple, make " + couple);
-		Item a = ModItems.ALUMINIUM_SHEET.get(), t = ModPileUses.THERMOELECTRIC_COUPLE.get(), s = ModItems.STEEL_SHEET.get();
-		ItemStack generator = GT.craft(h, a, t, a, t, s, t, a, t, a);
-		h.assertTrue(generator.is(ModPileUses.RADIOISOTOPE_GENERATOR.asItem()), "four couples round a steel sheet in "
-			+ "aluminium should make a generator, make " + generator);
+	public static void theRoadToAHeater(GameTestHelper h) {
+		Item s = ModItems.STEEL_SHEET.get();
 		ItemStack heater = GT.craft(h, s, s, s, Items.GLASS_PANE, null, Items.GLASS_PANE, s, s, s);
 		h.assertTrue(heater.is(ModPileUses.POLONIUM_HEATER.asItem()), "steel round two windows should make a polonium "
 			+ "heater, make " + heater);

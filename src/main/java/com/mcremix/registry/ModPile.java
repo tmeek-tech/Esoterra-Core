@@ -70,11 +70,15 @@ public class ModPile {
 		.simpleItem()
 		.register();
 
-	/** A block of graphite bored through and lined with an aluminium tube, for a line of slugs. */
+	/**
+	 * A block of graphite bored through and lined with an aluminium tube, for a line of slugs. Its bore is open at its
+	 * ends (0.139.0), so it is cut out; running, it lights by its glow (FuelChannelBlock#lightLevel).
+	 */
 	public static final BlockEntry<FuelChannelBlock> FUEL_CHANNEL = REGISTRATE.block("fuel_channel", FuelChannelBlock::new)
 		.initialProperties(() -> Blocks.STONE)
 		.properties(p -> p.mapColor(MapColor.COLOR_GRAY).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()
 			.strength(2.5f, 6f).lightLevel(FuelChannelBlock::lightLevel))
+		.addLayer(() -> RenderType::cutout)
 		.onRegister(block -> BoilerHeater.REGISTRY.register(block, Piles::boilerHeat))
 		.simpleItem()
 		.register();

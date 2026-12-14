@@ -321,6 +321,32 @@ public class PileTests {
 			.thenSucceed();
 	}
 
+	/**
+	 * A running channel's bore glows by the flux in it and its can by its heat (0.139.0): a level up as each step is
+	 * reached, held a little below it so it doesn't flicker, and the channel lit by the brighter of the two, or on fire by
+	 * its fire.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void aChannelGlowsByItsFluxAndItsCanByItsHeat(GameTestHelper h) {
+		h.assertTrue(FuelChannelBlock.glow(0.5, 0) == 0 && FuelChannelBlock.glow(1, 0) == 1
+			&& FuelChannelBlock.glow(12, 0) == 2 && FuelChannelBlock.glow(40, 0) == 3,
+			"the glow should step up at 1, 10 and 40 kW");
+		h.assertTrue(FuelChannelBlock.glow(30, 3) == 3 && FuelChannelBlock.glow(27, 3) == 2
+			&& FuelChannelBlock.glow(0.6, 1) == 0, "falling, a glow should hold to 70 % of where it starts");
+		h.assertTrue(FuelChannelBlock.heat(500, 0) == 0 && FuelChannelBlock.heat(525, 0) == 1
+			&& FuelChannelBlock.heat(800, 0) == 2 && FuelChannelBlock.heat(950, 0) == 3,
+			"a can should glow from 525 C, cherry from 700 and orange from 900");
+		h.assertTrue(FuelChannelBlock.heat(880, 3) == 3 && FuelChannelBlock.heat(870, 3) == 2,
+			"cooling, a can should hold its glow to 25 C under where it starts");
+		BlockState state = channelAlongZ();
+		h.assertTrue(state.getLightEmission() == 0, "a cold channel should give no light");
+		h.assertTrue(state.setValue(FuelChannelBlock.GLOW, 3).getLightEmission() == 13
+			&& state.setValue(FuelChannelBlock.GLOW, 1).setValue(FuelChannelBlock.HEAT, 2).getLightEmission() == 8
+			&& state.setValue(FuelChannelBlock.GLOW, 3).setValue(FuelChannelBlock.BURNING, true).getLightEmission() == 12,
+			"a channel should light by the brighter of its glow and its can's heat, or by its fire");
+		h.succeed();
+	}
+
 	// ---------------------------------------------------------------- fire
 
 	/**

@@ -28,8 +28,9 @@ import net.minecraft.world.phys.Vec3;
  * a middle line, which
  * shoves along, a spent slug dropping out of its south end into the chute there, down to a chest (the camera turned
  * round to see it); a neutron source
- * pushed into an empty line; what the goggles read, and the radiation; cadmium rods lowered into the shaft through its
- * middle; the boiler on its top. fuel_channel/fire: one line through a slab of graphite, the slug at its north end
+ * pushed into an empty line; what the goggles read; the pile running, its lines glowing blue from its middle out
+ * (0.139.0), and the radiation; cadmium rods lowered into the shaft through its middle, the glow fading as it shuts
+ * down; the boiler on its top. fuel_channel/fire: one line through a slab of graphite, the slug at its north end
  * catching fire and smoking out of the line's open ends, the fire creeping along it, then water at that end putting
  * the whole line out. The schematics are tools/gen_pile.py's; the camera looks from the north-west, so a line's north end faces it.
  */
@@ -131,6 +132,19 @@ public class PileScenes {
 			.pointAt(top)
 			.placeNearTarget();
 		scene.idle(110);
+		// it runs up: its lines glow, brightest at its middle
+		for (double strength : new double[] { 0.25, 0.5, 1 }) {
+			glow(scene, util, strength);
+			scene.idle(12);
+		}
+		Vec3 middle = util.vector().blockSurface(util.grid().at(4, 4, 1), Direction.NORTH);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("Running, its lines glow blue, brightest at its middle where the neutrons are thickest. A can hotter than 525 °C glows red, then orange")
+			.pointAt(middle)
+			.placeNearTarget();
+		scene.idle(110);
 		scene.overlay().showText(90)
 			.colored(PonderPalette.RED)
 			.text("A running pile is as radioactive as it is powerful, so wall it in")
@@ -149,7 +163,12 @@ public class PileScenes {
 			.placeNearTarget();
 		scene.idle(100);
 		scene.world().moveSection(lowered, new Vec3(0, -3, 0), 40);
-		scene.idle(50);
+		scene.idle(20);
+		// it shuts down, its glow fading
+		for (double strength : new double[] { 0.5, 0.2, 0 }) {
+			glow(scene, util, strength);
+			scene.idle(10);
+		}
 		scene.overlay().showText(100)
 			.text("Moved by a piston or a contraption, they count as they go. Gadolinium liquor poured into a shaft stops a pile dead")
 			.pointAt(util.vector().topOf(util.grid().at(5, 8, 5)))
@@ -168,6 +187,26 @@ public class PileScenes {
 			.placeNearTarget();
 		scene.idle(120);
 		scene.markAsFinished();
+	}
+
+	/**
+	 * The intro pile's lines (x and y even, z 1 to 8) glowing as a pile running at {@code strength} of full power would:
+	 * by its flux, a cosine across each way from its middle, so its middle glows brightest and its corners faintest.
+	 */
+	private static void glow(CreateSceneBuilder scene, SceneBuildingUtil util, double strength) {
+		for (int x = 2; x <= 8; x += 2)
+			for (int y = 2; y <= 8; y += 2)
+				for (int z = 1; z <= 8; z++) {
+					double flux = strength * across(x) * across(y) * across(z);
+					int glow = flux >= 0.4 ? 3 : flux >= 0.2 ? 2 : flux >= 0.05 ? 1 : 0;
+					scene.world().modifyBlock(util.grid().at(x, y, z),
+						s -> s.hasProperty(FuelChannelBlock.GLOW) ? s.setValue(FuelChannelBlock.GLOW, glow) : s, false);
+				}
+	}
+
+	/** The flux's shape across the eight-block pile: 1 at its middle, falling off toward its faces. */
+	private static double across(int at) {
+		return Math.cos(Math.PI * (at - 4.5) / 10);
 	}
 
 	public static void fire(SceneBuilder builder, SceneBuildingUtil util) {

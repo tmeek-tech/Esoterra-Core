@@ -210,6 +210,11 @@ thresholds):
 Flames at Blazing are blue, as Create's superheated blaze burner's are. Titanium is the one shell that takes a colour
 from heat, and keeps it: gold at Hot, purple at Searing, blue at Blazing, its temper colours.
 
+Radiation glows blue, the one light here that isn't heat: the air round the polonium heater's rays, and a running
+pile's open channels (0.139.0), each lit by the flux in it, brightest at the pile's middle. A channel's can past
+525 °C takes heat's colours over the blue, and both light the graphite just round the bore, as firelight does a
+casing.
+
 ## Wear with a cause
 
 Wear goes only where something caused it:
@@ -332,9 +337,9 @@ right).
 
 **2. Machines since the element goal.** Clean, but flat: 2 to 12 colours, up to nine tenths of a face one colour,
 most under 0.2 sd/mean, and parts drawn as icons (a diagonal for glass, a target for a window, dots for bolts). Redraw
-each with a frame, a dark gap, a panel in bands and its working part: the Crystal Puller, the Radioisotope Generator,
-the Polonium Heater, the Separation Cell, the Lead Pig, the Radiation Counter, the Flow Cell, the Gas Lamp, the
-Sintering Clamp, the Thermite Crucible, the field magnets and the gasoline engine's block.
+each with a frame, a dark gap, a panel in bands and its working part: the Crystal Puller, the Polonium Heater, the
+Separation Cell, the Lead Pig, the Radiation Counter, the Flow Cell, the Gas Lamp, the Sintering Clamp, the Thermite
+Crucible, the field magnets and the gasoline engine's block.
 
 ![Machines with big flat faces](visual-style/redo-flat-machines.png)
 

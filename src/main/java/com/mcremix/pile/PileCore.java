@@ -36,7 +36,8 @@ import net.minecraft.world.phys.Vec3;
  * Each tick its power and its graphite's heat move on; each second it reads its channels, rods and solution, works out
  * its multiplication, and burns its slugs, irradiates its targets, wears its rods, fails cans too hot to hold
  * (card 107's pick: a fire, smoking radioactive smoke out of the line's open ends until water reaches the line, as
- * Windscale burned in 1957), and tells the boilers on its top how hot it is (card 106's pick).
+ * Windscale burned in 1957), and tells the boilers on its top how hot it is (card 106's pick). Going critical it sounds
+ * a deep note, hums while it runs and sounds another as it shuts down (0.139.0), as a beacon does, pitched low.
  */
 public final class PileCore {
 	/** Seconds a slug may be over its can's limit before the can fails. */
@@ -63,6 +64,8 @@ public final class PileCore {
 	 */
 	public static final double CRITICAL_POWER = 1;
 	public static final int WITNESSES = 48;
+	/** Running, it hums every this many seconds; once running, it counts as shut down under half a kilowatt. */
+	public static final int HUMS_EVERY = 4;
 	public static final ResourceLocation CRITICAL = new ResourceLocation(McRemix.ID, "pile/critical");
 
 	private Pile pile;
@@ -73,6 +76,8 @@ public final class PileCore {
 	public double kCold, k, source, absorbed, weighted, heated, hottest = 20, draw;
 	public int slugs, burning;
 	private int seconds;
+	/** Whether it was running last second, past {@link #CRITICAL_POWER}: for the notes it sounds starting and stopping. */
+	private boolean running;
 
 	PileCore(Pile pile, double power, double graphite, double decay, int heat) {
 		this.pile = pile;
@@ -80,6 +85,8 @@ public final class PileCore {
 		this.graphite = Math.max(20, graphite);
 		this.decay = decay;
 		this.heat = heat;
+		// a pile loaded back in running sounds no note
+		this.running = power >= CRITICAL_POWER;
 	}
 
 	public Pile pile() {
@@ -181,6 +188,30 @@ public final class PileCore {
 		boilers(level);
 		if (kCold >= 1 && power >= CRITICAL_POWER && seconds % 5 == 0)
 			witnessed(level);
+		sound(level);
+	}
+
+	/**
+	 * A deep note as it goes critical and runs up past a kilowatt, a hum while it runs, louder the harder, and a falling
+	 * note as it shuts down (0.139.0): the beacon's, pitched low, from its middle.
+	 */
+	private void sound(ServerLevel level) {
+		boolean now = running ? power >= CRITICAL_POWER / 2 : power >= CRITICAL_POWER;
+		BlockPos middle = BlockPos.containing(middle());
+		if (now != running) {
+			running = now;
+			level.playSound(null, middle, now ? SoundEvents.BEACON_ACTIVATE : SoundEvents.BEACON_DEACTIVATE,
+				SoundSource.BLOCKS, 1f, 0.6f);
+		} else if (running && seconds % HUMS_EVERY == 0)
+			// a megawatt hums at half its loudest, ten at its loudest
+			level.playSound(null, middle, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS,
+				(float) Math.max(0.25, Math.min(1, 0.5 + 0.5 * Math.log10(Math.max(1, power) / 1000))), 0.5f);
+	}
+
+	/** The middle of its box. */
+	private Vec3 middle() {
+		return new Vec3((pile.minX + pile.maxX + 1) / 2.0, (pile.minY + pile.maxY + 1) / 2.0,
+			(pile.minZ + pile.maxZ + 1) / 2.0);
 	}
 
 	/** Gives everyone near a pile gone critical {@link #CRITICAL}. */
@@ -188,8 +219,7 @@ public final class PileCore {
 		Advancement advancement = level.getServer().getAdvancements().getAdvancement(CRITICAL);
 		if (advancement == null)
 			return;
-		Vec3 middle = new Vec3((pile.minX + pile.maxX + 1) / 2.0, (pile.minY + pile.maxY + 1) / 2.0,
-			(pile.minZ + pile.maxZ + 1) / 2.0);
+		Vec3 middle = middle();
 		for (ServerPlayer player : level.players())
 			if (player.position().distanceToSqr(middle) <= WITNESSES * WITNESSES)
 				player.getAdvancements().award(advancement, "critical");

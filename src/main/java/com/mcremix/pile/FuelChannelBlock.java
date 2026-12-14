@@ -7,6 +7,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import com.mcremix.registry.ModPile;
+import com.mcremix.registry.ModRefinery;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -32,6 +33,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -49,10 +51,31 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * on fire.
  * <p>
  * Every channel in a pile reports to the one that leads it ({@link FuelChannelBlockEntity}), which works the pile out.
+ * <p>
+ * Its bore is open at each end, three pixels deep (0.139.0, as Taran asked for a pile more fun to watch). Running, a
+ * channel glows blue by the flux in it ({@link #GLOW}), the blue the polonium heater's rays light the air with, and
+ * motes of it drift out of a line's open ends; its can glows red, then orange, past 525 C ({@link #HEAT}); both light
+ * the face of the pile round its open ends.
  */
 public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChannelBlockEntity> {
 	public static final EnumProperty<Load> LOAD = EnumProperty.create("load", Load.class);
 	public static final BooleanProperty BURNING = BooleanProperty.create("burning");
+	/** How brightly its bore glows, 0 to 3: by the flux in it, what a fresh slug would make there (0.139.0). */
+	public static final IntegerProperty GLOW = IntegerProperty.create("glow", 0, 3);
+	/** How its can glows, 0 to 3: past 525 C dull red, past 700 cherry, past 900 orange (VISUAL_STYLE's heat). */
+	public static final IntegerProperty HEAT = IntegerProperty.create("heat", 0, 3);
+	/**
+	 * kW of flux each glow starts at: a pile the quest book's size glows faintly through at a megawatt and fills its
+	 * middle at a few. Falling, a glow holds until the flux is under {@link #GLOW_FADES} of where it starts, so it
+	 * doesn't flicker as the power wanders.
+	 */
+	public static final double[] GLOWS_FROM = { 1, 10, 40 };
+	public static final double GLOW_FADES = 0.7;
+	/** C each heat starts at, and how far under it the can has to cool to fall back. */
+	public static final double[] HEATS_FROM = { 525, 700, 900 };
+	public static final double HEAT_FADES = 25;
+	/** The light a glow or a heat gives; a channel gives the brighter of its two. */
+	private static final int[] GLOW_LIGHT = { 0, 6, 10, 13 }, HEAT_LIGHT = { 0, 5, 8, 11 };
 	/** The longest line a push moves. */
 	public static final int LONGEST = 64;
 
@@ -84,16 +107,45 @@ public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChan
 
 	public FuelChannelBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(defaultBlockState().setValue(LOAD, Load.EMPTY).setValue(BURNING, false));
+		registerDefaultState(defaultBlockState().setValue(LOAD, Load.EMPTY).setValue(BURNING, false).setValue(GLOW, 0)
+			.setValue(HEAT, 0));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		super.createBlockStateDefinition(builder.add(LOAD, BURNING));
+		super.createBlockStateDefinition(builder.add(LOAD, BURNING, GLOW, HEAT));
 	}
 
 	public static int lightLevel(BlockState state) {
-		return state.getValue(BURNING) ? 12 : 0;
+		if (state.getValue(BURNING))
+			return 12;
+		return Math.max(GLOW_LIGHT[state.getValue(GLOW)], HEAT_LIGHT[state.getValue(HEAT)]);
+	}
+
+	/** The glow of a channel with {@code flux} kW in it whose glow was {@code was}. */
+	public static int glow(double flux, int was) {
+		return level(flux, was, GLOWS_FROM, GLOW_FADES, 0);
+	}
+
+	/** The heat of a channel whose can is at {@code can} C and whose heat was {@code was}. */
+	public static int heat(double can, int was) {
+		return level(can, was, HEATS_FROM, 1, HEAT_FADES);
+	}
+
+	/**
+	 * The level {@code value} is at on the steps {@code from}, rising as it reaches each; falling, a level holds until
+	 * the value is under {@code share} of where it starts less {@code less}.
+	 */
+	private static int level(double value, int was, double[] from, double share, double less) {
+		int now = 0;
+		while (now < from.length && value >= from[now])
+			now++;
+		int held = Math.min(was, from.length);
+		if (now >= held)
+			return now;
+		while (held > now && value < from[held - 1] * share - less)
+			held--;
+		return held;
 	}
 
 	// ------------------------------------------------------------------------------------------------ lines
@@ -251,10 +303,16 @@ public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChan
 
 	// ------------------------------------------------------------------------------------------------ looks
 
-	/** A line on fire smokes and flickers out of its open ends. */
+	/**
+	 * A line on fire smokes and flickers out of its open ends; a running one sends motes of its blue glow drifting out of
+	 * them, more the brighter it glows (0.139.0).
+	 */
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-		if (!state.getValue(BURNING))
+		boolean burning = state.getValue(BURNING);
+		int glow = state.getValue(GLOW);
+		// joined to a server older than 0.139.0, the client has no motes to show
+		if (!burning && (glow == 0 || !ModRefinery.PILE_GLOW.isPresent()))
 			return;
 		Direction.Axis axis = state.getValue(AXIS);
 		for (Direction side : new Direction[] { Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE),
@@ -262,6 +320,10 @@ public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChan
 			BlockPos beyond = pos.relative(side);
 			if (!level.getBlockState(beyond).getCollisionShape(level, beyond).isEmpty())
 				continue;
+			if (!burning) {
+				motes(level, pos, side, glow, random);
+				continue;
+			}
 			Vec3 at = Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(side.getNormal()).scale(0.55));
 			double jitter = 0.18;
 			level.addParticle(ParticleTypes.FLAME, at.x + (random.nextDouble() - 0.5) * jitter,
@@ -271,6 +333,22 @@ public class FuelChannelBlock extends RotatedPillarBlock implements IBE<FuelChan
 			if (random.nextInt(8) == 0)
 				level.playLocalSound(at.x, at.y, at.z, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6f,
 					0.8f + random.nextFloat() * 0.3f, false);
+		}
+	}
+
+	/** Motes of a running line's glow, out of its open end on {@code side}: from across its bore, drifting out and up. */
+	private static void motes(Level level, BlockPos pos, Direction side, int glow, RandomSource random) {
+		int motes = glow == 3 ? 2 + random.nextInt(2) : glow == 2 ? 1 + random.nextInt(2) : random.nextInt(2);
+		Vec3 normal = Vec3.atLowerCornerOf(side.getNormal());
+		for (int i = 0; i < motes; i++) {
+			// the bore is six pixels across
+			double across = 0.3;
+			Vec3 at = Vec3.atCenterOf(pos).add(normal.scale(0.45)).add(
+				side.getAxis() == Direction.Axis.X ? 0 : (random.nextDouble() - 0.5) * across,
+				side.getAxis() == Direction.Axis.Y ? 0 : (random.nextDouble() - 0.5) * across,
+				side.getAxis() == Direction.Axis.Z ? 0 : (random.nextDouble() - 0.5) * across);
+			Vec3 drift = normal.scale(0.01 + random.nextDouble() * 0.02).add(0, 0.004 + random.nextDouble() * 0.006, 0);
+			level.addParticle(ModRefinery.PILE_GLOW.get(), at.x, at.y, at.z, drift.x, drift.y, drift.z);
 		}
 	}
 

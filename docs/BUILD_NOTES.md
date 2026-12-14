@@ -13483,3 +13483,57 @@ Built on dev 1384b649 (0.137.0, built here for the first time).
   0.98.0 and 0.102.0 gave moved quests new ids.)
 - No dependency line crosses another or runs through a quest (the generator's check).
 - README and FEATURES say 18 chapters; DESIGN's quest book history and its stage 1 and 2 notes name the new homes.
+
+
+## 179. The radioisotope generator taken out, and the pile made fun to watch (0.139.0)
+
+Taran (2026-12-14, 17:12 UTC): "Can you remove the radioisotope generator and make the pile more visual and fun?" Made
+on dev de820ca1 (0.138.0) and not built or run: the session could not reach the Forge, NeoForge and Create mavens, so
+the generators ran against stand-ins of vanilla's models and the Java was only parsed.
+
+**The Radioisotope Generator taken out**, with everything only it used (0.133.0's cards 118 to 124):
+
+- **Gone:** the Radioisotope Generator block; the Neptunium Target, its Irradiated Neptunium Target, Neptunium Target
+  Liquor, Plutonium-238 Liquor, Plutonium-238 Oxide, the Pressed and sintered Plutonium-238 Pellet and the Plutonium-238
+  Heat Source; Lead Telluride, its N-type and P-type legs and the Thermoelectric Couple; their recipes, models,
+  textures, loot, text, JEI pages and the `radioisotope_generator/intro` Ponder scene; and `radioactivity/pile_uses.json`,
+  which only rated the heat source.
+- **What it fed:** nothing. No recipe, machine or quest past it needed its power, plutonium-238 or couples, and
+  neptunium, plutonium and tellurium all still come from their own roads for the element goal. The gap it leaves: it
+  was the moon's one electric source with no fuel (`design/periodic-table.md`'s "Nuclear battery"). Batteries carried
+  up still serve there, and heat with no fuel still comes from the Polonium Heater and the fusion heater.
+- **Kept:** the Polonium Heater, moved from the `rtg` package to `polonium`, its Ponder scene in a class of its own
+  (`PoloniumHeaterScenes`). `ModPileUses` registers only it.
+- **Quests:** Plutonium-238, A Heat Source, Thermocouples and Nuclear Battery went; the book has 431 quests in 18
+  chapters (README and FEATURES say so). No other quest depended on them.
+- **Tests:** `PileUseTests` loses the generator's four (its 120 W at 28 V, its heat source and wrench, its drop, its
+  radiation) and walks the road to a heater instead; `FormulaTests` and `RareEarthTests` stop counting the two liquors.
+
+**The pile made fun to watch** (Claude's picks; Taran liked the cyclotron's lights and visible parts while it ran):
+
+- **Open bores** (`gen_pile.channel_model`): a fuel channel's ends are no longer painted circles but a six-pixel hole
+  three pixels deep, lined in graphite, its slug, spent slug, target or source showing at the bottom. The channel
+  renders cutout. A burning line keeps its own model.
+- **A blue glow** (`FuelChannelBlock.GLOW`, 0 to 3): each second the pile tells each channel the flux in it, and the
+  channel glows from 1, 10 and 40 kW, holding each step down to seven tenths of it so it doesn't flicker. A pile the
+  quest book's size glows faintly at a megawatt and fills its middle at a few, brightest where the neutrons are
+  thickest. The bore's floor, walls and lip take the blue (#4C6AAE to #7AA6F2, `art_pile.GLOW_BLUE`) and the graphite
+  round the lip a little of it; the bore's floor and walls are drawn full bright, and the channel gives light 6, 10
+  or 13. It is
+  the blue the polonium heater's rays light the air with: a real pile doesn't glow, but the mod already shows
+  radiation that way.
+- **Hot cans** (`FuelChannelBlock.HEAT`, 0 to 3): past 525, 700 and 900 °C a channel's can glows dull red, cherry, then
+  orange over the blue (VISUAL_STYLE's heat), falling back 25 °C under each, with light 5, 8 or 11. Aluminium cans fail
+  at 400 °C, before any glow, so it shows on zirconium cans.
+- **Motes**: a glowing line's open ends send motes of its blue drifting out and up, up to three at a time, more the
+  brighter it glows (`PileGlowParticle`, the `pile_glow` particle on vanilla's glow sprite, full bright).
+- **Sound** (`PileCore.sound`): going critical past 1 kW the pile sounds the beacon's start, pitched low; running it
+  hums every 4 seconds, at half its loudest at a megawatt and its loudest at ten; under half a kilowatt it sounds the
+  beacon's stop.
+- **Ponder:** `fuel_channel/intro` shows the glow spread from the middle as the pile starts and fade as the rods go in,
+  with a new line: "Running, its lines glow blue, brightest at its middle where the neutrons are thickest. A can hotter
+  than 525 °C glows red, then orange". Its later lines move up one key (text_9 to text_12).
+- **Test:** `PileTests.aChannelGlowsByItsFluxAndItsCanByItsHeat` checks each step, the holding back, and the light.
+- The 98 channel textures pass the art checks (16 colours or fewer, a quarter or fewer lone pixels). Pictures before
+  and after were drawn with `look_preview` against stand-in vanilla models.
+
