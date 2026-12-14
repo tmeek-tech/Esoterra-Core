@@ -419,7 +419,8 @@ public class OreTests {
 	}
 
 	/**
-	 * Fire clay lies a block thick under every coal seam (0.113.0, Taran's card: Fire Bricks, a new block), all along it
+	 * Fire clay lies a block thick under every coal seam above y -64 (0.113.0, Taran's card: Fire Bricks, a new block;
+	 * none lower since 0.136.0, Taran 2026-12-14), all along it
 	 * and under its patches past its edge, as underclay lies under real coal: the block under each seam's lowest coal is
 	 * fire clay, every block of fire clay has coal on it, no other formation lies on any, and it is laid only in the rock
 	 * its coal lies in, never in a cave's air or water or in dirt.
@@ -429,9 +430,9 @@ public class OreTests {
 		long seed = 0x5EED0F0AEL;
 		Body.Climate anywhere = (x, z) -> true;
 		for (Formation formation : Formation.values())
-			h.assertTrue(formation.spec.underclay == (formation == Formation.COAL || formation == Formation.COAL_DEEP),
+			h.assertTrue(formation.spec.underclay == (formation == Formation.COAL),
 				formation + (formation.spec.underclay ? " should not" : " should") + " lie on fire clay");
-		for (Formation formation : List.of(Formation.COAL, Formation.COAL_DEEP)) {
+		for (Formation formation : List.of(Formation.COAL)) {
 			int bodies = 0;
 			for (int i = 0; i < 40 && bodies < 2; i++) {
 				Body body = Body.plan(formation, seed, i, 0, 3, anywhere);
@@ -451,6 +452,9 @@ public class OreTests {
 							String where = formation + " at " + x + ", " + v + ", " + z;
 							if (what == Body.UNDERCLAY) {
 								clay++;
+								// the same seam's bed under y -64 is no fire clay (Taran, 2026-12-14)
+								h.assertTrue(body.at(x, Body.FIRE_CLAY_FLOOR - 1, z, v, Body.NO_DEPTH) == Body.NONE,
+									where + " would be fire clay under y -64");
 								h.assertTrue(v >= body.minV, where + " is fire clay under the body's bounds");
 								h.assertTrue(body.at(x, v + 1, z, v + 1, Body.NO_DEPTH) == Body.MAIN,
 									where + " is fire clay with no coal on it");
@@ -470,6 +474,18 @@ public class OreTests {
 				h.assertTrue(frayed > 0, formation + " should lie on fire clay out in its fray too");
 			}
 			h.assertTrue(bodies == 2, formation + " should have bodies in some of 40 cells");
+		}
+		// none under the Deep Gardens' coal, all of it below y -64
+		for (int i = 0, deep = 0; i < 40 && deep < 2; i++) {
+			Body body = Body.plan(Formation.COAL_DEEP, seed, i, 0, 3, anywhere);
+			if (body == null)
+				continue;
+			deep++;
+			for (int x = body.minX; x <= body.maxX; x += 3)
+				for (int z = body.minZ; z <= body.maxZ; z += 3)
+					for (int v = body.minV; v <= body.maxV; v++)
+						h.assertTrue(body.at(x, v, z, v, Body.NO_DEPTH) != Body.UNDERCLAY,
+							"COAL_DEEP at " + x + ", " + v + ", " + z + " is fire clay under y -64");
 		}
 		Body coal = null;
 		for (int i = 0; coal == null; i++)

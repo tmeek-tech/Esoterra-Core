@@ -227,7 +227,7 @@ top is as hot as its chamber, and a boiler or basin on its chimney mouth boils o
 hearth passes up through it, so only a superheated blaze burner there makes it Blazing. Inside, its brick is sooted
 by the smoke of what it fires, thickest up the chimney, and glows through the soot as it heats, the soot burning off.
 
-**Fire Bricks.** **Fire Clay** lies a block thick under every coal seam: the soil the coal swamps grew in, which fires into brick that takes the heat. Dug with a shovel it breaks into four **Fire Clay Balls** (Silk Touch keeps the block), and a ball fired Hot is a **Fire Brick**. Four make a block of **Fire Bricks**, pale buff, with stairs, a slab and a wall.
+**Fire Bricks.** **Fire Clay** lies a block thick under every coal seam above y -64 (none under the Deep Gardens' coal): the soil the coal swamps grew in, which fires into brick that takes the heat. Dug with a shovel it breaks into four **Fire Clay Balls** (Silk Touch keeps the block), and a ball fired Hot is a **Fire Brick**. Four make a block of **Fire Bricks**, pale buff, with stairs, a slab and a wall.
 
 **Steam and mixing.** A Furnace or a Beehive Oven heats a Create steam boiler or basin standing on it. A Warm or Hot
 fire only keeps a boiler simmering, as a campfire would, and is too cool for heated recipes, and a Furnace's own fire

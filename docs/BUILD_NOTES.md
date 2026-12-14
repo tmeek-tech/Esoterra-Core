@@ -13407,3 +13407,17 @@ dev client the facility was set down whole from the Ponder structure and wired b
 GameTests build each part that way), and the superconducting magnet ran only in the GameTests and Ponder this time.
 GameTests can't see what a client is sent, so the goggles' fixes were checked by reading the code. Esoterra: Depths
 loaded with it and the jar on a real Forge server were not tried.
+
+## 176. No fire clay below y -64 (0.136.0)
+
+Taran (2026-12-14, 10:27 UTC): "Can you make it so that fire clay doesn't generate below y -64?" Built on dev 084e75f1
+(0.135.0 and the visual style docs).
+
+- **The floor** (`ores/Body.FIRE_CLAY_FLOOR`, -64): a coal seam's bed of fire clay is laid only at y -64 and above, the
+  vanilla world's floor; below it the block under a seam is left as the rock it was.
+- **The Deep Gardens' coal** (`Formation.COAL_DEEP`, y -470 to -300 in Esoterra: Depths) lies wholly below that, so it
+  no longer asks for fire clay at all. The surface coal (`COAL`, y 0 to 112) keeps it under every seam as before.
+- Fire Clay's tooltip and FEATURES say "above y -64".
+- Test: `OreTests.fireClayLiesUnderEveryCoalSeam` now checks that only `COAL` lies on fire clay, that the same seam's
+  bed asked for under y -64 is no fire clay, and that two Deep Gardens coal bodies hold none.
+

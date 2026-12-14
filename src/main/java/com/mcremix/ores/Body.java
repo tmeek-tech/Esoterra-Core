@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * middle of the sheet where it is thickest.
  */
 final class Body {
+	/** The lowest height fire clay lies at: none under the vanilla world's floor, y -64 (Taran, 2026-12-14). */
+	static final int FIRE_CLAY_FLOOR = -64;
 	static final int NONE = 0, MAIN = 1, ACCESSORY = 2, HALO = 3, CAP = 4, ROCK = 5, UNDERCLAY = 6, CORE = 7;
 	/** A depth not looked up: the body does not need to know how far under the ground a block is. */
 	static final int NO_DEPTH = Integer.MIN_VALUE;
@@ -268,7 +270,7 @@ final class Body {
 					double off = h - seams[n];
 					in = Math.abs(off) <= half;
 					// the block under a seam's lowest, all along it: the soil its swamp grew in
-					under |= s.underclay && off < -half && off >= -half - 1;
+					under |= s.underclay && y >= FIRE_CLAY_FLOOR && off < -half && off >= -half - 1;
 				}
 				if (!in)
 					return under ? UNDERCLAY : NONE;

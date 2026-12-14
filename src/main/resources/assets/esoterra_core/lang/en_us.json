@@ -6195,7 +6195,7 @@
   "esoterra_core.jei.oven_heat": "%s in a Beehive Oven",
   "esoterra_core.jei.fuel.lit_oven": "Brings a lit oven's brickwork up to this heat, about a level every half minute",
   "block.esoterra_core.fire_clay": "Fire Clay",
-  "block.esoterra_core.fire_clay.tooltip.summary": "Lies a block thick under every _coal seam_: the soil the coal swamps grew in, the traces of their roots still in it. Breaks into _Fire Clay Balls_.",
+  "block.esoterra_core.fire_clay.tooltip.summary": "Lies a block thick under every _coal seam_ above y -64: the soil the coal swamps grew in, the traces of their roots still in it. Breaks into _Fire Clay Balls_.",
   "item.esoterra_core.fire_clay_ball": "Fire Clay Ball",
   "item.esoterra_core.fire_clay_ball.tooltip.summary": "Clay that takes a fire's heat without slumping. Fire it _Hot_ into a _Fire Brick_.",
   "item.esoterra_core.fire_brick": "Fire Brick",
