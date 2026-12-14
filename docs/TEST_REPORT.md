@@ -9,16 +9,16 @@ Newest first: [0.137.0](#01370-the-element-goals-minerals-drawn-as-specimens), [
 This covers section 177 of [BUILD_NOTES.md](BUILD_NOTES.md): the eighteen minerals of the element goal, drawn as one
 specimen each of their real habit in `gen_ore_items` instead of heaps of shared sprites. Built on dev 43c70fb1 (0.136.0).
 
-**Result:** not built yet. The session that drew them could not reach the Forge, NeoForge and Create mavens, so
-`./gradlew build`, the GameTests and a full `gen_assets.py` run are still to do before this merges. Only item textures
-and the generator scripts changed: no code, recipe, model or lang file.
+**Result:** not built or run. Only item textures, the generator scripts and docs changed (no code, recipe, model or
+lang file), and Taran (2026-12-14, 12:21 UTC): "It's just texture changes so it doesn't need to be tested." The
+session that drew them could not reach the Forge, NeoForge and Create mavens in any case.
 
 | Check | Result | How |
 | --- | --- | --- |
 | Textures | Pass | The eighteen PNGs written by `gen_chem_items.texture`; every other chemical item and every ore item byte for byte as on dev |
 | Style numbers | Pass | sd/mean 0.32 to 0.63, darkest 2 % over mean 0.16 to 0.42, 12 to 25 colours, all inside the guide's item ranges |
-| Build | Not run | Mavens out of reach in that session |
-| GameTests | Not run | Mavens out of reach in that session |
+| Build | Not run | Texture change only; Taran said it needs no test |
+| GameTests | Not run | Texture change only; Taran said it needs no test |
 
 ## 0.136.0: No fire clay below y -64
 

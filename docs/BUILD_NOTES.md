@@ -13425,7 +13425,8 @@ Taran (2026-12-14, 10:27 UTC): "Can you make it so that fire clay doesn't genera
 ## 177. The element goal's minerals drawn as specimens (0.137.0)
 
 A task from the style guide's "What most needs redoing" (number 1), on the pick of card 8, "Specimens, families
-share", and Taran's earlier word for the ore items, "never a recoloured copy" (0.61.1). Built on dev 43c70fb1 (0.136.0).
+share", and Taran's earlier word for the ore items, "never a recoloured copy" (0.61.1). Built on dev 43c70fb1 (0.136.0); not built or
+run: a texture change only, which Taran said needs no test.
 
 - **Specimens** (`gen_ore_items.SPECIMENS`): the eighteen minerals moved out of `gen_chem_items.CRYSTALS` (seventeen
   heaps of four shared sprites) and `BEADS` (native bismuth's grains) into `gen_ore_items.ART`, each a hand-typed grid of
