@@ -767,7 +767,7 @@ def fire_bricks_lang():
     return {
         'block.esoterra_core.fire_clay': 'Fire Clay',
         'block.esoterra_core.fire_clay.tooltip.summary': (
-            'Lies a block thick under every _coal seam_: the soil the coal swamps grew in, the traces of their roots '
+            'Lies a block thick under every _coal seam_ above y -64: the soil the coal swamps grew in, the traces of their roots '
             'still in it. Breaks into _Fire Clay Balls_.'),
         'item.esoterra_core.fire_clay_ball': 'Fire Clay Ball',
         'item.esoterra_core.fire_clay_ball.tooltip.summary': (

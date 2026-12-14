@@ -117,9 +117,12 @@ enum Formation {
 	 */
 	COAL(new Spec(Shape.SEAMS, Pattern.SOLID, Mineral.COAL).cell(160).biomes("coal", 0.7, 0.4).y(0, 112).stack(2).below(1)
 		.size(24, 40, 0.6, 1.4, 18, 30).seams(2, 4, 5, 10).undulate(2).fray(0.5).underclay()),
-	/** The Deep Gardens' coal, in thick seams through the limestone and deepslate under its oil, fraying as coal's do. */
+	/**
+	 * The Deep Gardens' coal, in thick seams through the limestone and deepslate under its oil, fraying as coal's do; with
+	 * no fire clay under it since 0.136.0, as none lies under y -64 (Taran, 2026-12-14).
+	 */
 	COAL_DEEP(new Spec(Shape.SEAMS, Pattern.SOLID, Mineral.COAL).cell(160).chance(0.7).y(-470, -300).stack(3)
-		.size(28, 44, 1, 2, 20, 34).seams(3, 5, 6, 10).undulate(3).fray(0.5).underclay()),
+		.size(28, 44, 1, 2, 20, 34).seams(3, 5, 6, 10).undulate(3).fray(0.5)),
 	/**
 	 * Lapis lazuli in a lens of white marble, limestone the heat of the rock round it baked: blue patches through it,
 	 * richest at its heart. Under mountains and hills most.
