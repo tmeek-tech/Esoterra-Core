@@ -1,6 +1,8 @@
 package com.mcremix.ponder;
 
 import com.mcremix.assembly.Blueprint;
+import com.mcremix.blastfurnace.HotBlastStoveBlock;
+import com.mcremix.blastfurnace.HotBlastStoveBlockEntity;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.oven.BeehiveOven;
@@ -33,8 +35,8 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.items.ItemStackHandler;
 
 /**
- * Ponder scenes for the beehive oven (0.112.0): building and firing one, coking coal in it, and a basin on its chimney
- * mouth. Each oven is faced west, its door and firebox to the front left, from its lowest north-west corner
+ * Ponder scenes for the beehive oven (0.112.0): building and firing one, coking coal in it, a basin on its chimney
+ * mouth, and a hot blast stove's blast fanning it to Blazing (0.142.0). Each oven is faced west, its door and firebox to the front left, from its lowest north-west corner
  * (tools/gen_oven.py, ponder()). Ponder runs no server, so the scenes set its heart's brickwork, fire, gas and load as
  * the game would have them; the oven's own client side makes its smoke, flames and embers from those.
  */
@@ -348,6 +350,96 @@ public class OvenScenes {
 		scene.markAsFinished();
 	}
 
+	/**
+	 * Hot blast fanning an oven's fire (0.142.0): coke alone brings it to Searing, past which no Bellows fans it; a
+	 * stove's hot blast piped into its footing takes it to Blazing on no more fuel. The stove stands built and burning,
+	 * as blast_furnace/stove builds it; its fan blows north into its plinth and its fuel gas comes from a tank behind.
+	 */
+	public static void hotBlast(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("beehive_oven_hot_blast", "Fanning a Beehive Oven with hot blast");
+		scene.configureBasePlate(0, 0, 9);
+		scene.scaleSceneView(0.6f);
+		scene.setSceneOffsetY(-0.5f);
+		Scenery.showPlate(scene, util, "beehive_oven/hot_blast");
+		scene.idle(5);
+
+		// the oven faced north, its door to the front left, so the pipe joins its west side, to the front right
+		Oven oven = new Oven(scene, util, util.grid().at(4, 1, 1), Direction.NORTH);
+		Vec3 firebox = oven.at(BeehiveOven.FIREBOX_MOUTH);
+		Vec3 walls = util.vector().of(5.5, 3.05, 1.15);
+		// the stove faced west from (1, 1, 5), its core at (1, 1, 6); its fan, its gas pump and tank behind it
+		Selection stove = util.select().fromTo(1, 1, 5, 2, 7, 6);
+		Selection stoveBase = util.select().fromTo(1, 1, 5, 2, 1, 6);
+		Selection stoveCore = util.select().position(1, 1, 6);
+		Selection supply = util.select().fromTo(1, 1, 7, 2, 2, 8);
+		Selection fan = util.select().fromTo(1, 1, 7, 1, 1, 8);
+		Selection gasPump = util.select().position(2, 1, 7);
+		Selection blast = util.select().fromTo(3, 1, 2, 3, 1, 5);
+		Selection blastPump = util.select().position(3, 1, 4);
+		Vec3 footing = util.vector().blockSurface(util.grid().at(4, 1, 2), Direction.WEST);
+
+		scene.world().showSection(oven.whole, Direction.DOWN);
+		scene.idle(15);
+		scene.overlay().showControls(firebox, Pointing.DOWN, 25).rightClick()
+			.withItem(ModItems.COAL_COKE.asStack());
+		scene.idle(10);
+		oven.fuel = ModItems.COAL_COKE.asStack(16);
+		oven.light(HeatLevel.SEARING);
+		oven.warm(HeatLevel.SEARING, 1150);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("Coal Coke burns a Beehive Oven up to Searing, and no Bellows fans it past that")
+			.pointAt(firebox)
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.world().showSection(stove, Direction.DOWN);
+		scene.idle(10);
+		scene.world().showSection(supply, Direction.NORTH);
+		scene.idle(15);
+		scene.world().setKineticSpeed(fan, -64);
+		scene.world().setKineticSpeed(gasPump, 32);
+		scene.world().modifyBlockEntityNBT(stoveCore, HotBlastStoveBlockEntity.class, nbt -> {
+			nbt.putBoolean("Lit", true);
+			nbt.putFloat("Bricks", 1250);
+			nbt.putInt("Burnt", HotBlastStoveBlockEntity.BURN_RATE);
+			nbt.putInt("Blown", HotBlastStoveBlockEntity.BLOW_RATE);
+		});
+		scene.world().modifyBlocks(stoveBase, s -> s.setValue(HotBlastStoveBlock.LIT, true), false);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("A Hot Blast Stove's blast is hotter than any fire's draught: air blown through bricks past 900 °C")
+			.pointAt(util.vector().of(0.8, 4, 6))
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.world().showSection(blast, Direction.DOWN);
+		scene.idle(15);
+		scene.world().setKineticSpeed(blastPump, 32);
+		oven.hotBlasted = true;
+		oven.update();
+		scene.idle(10);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Piped into the oven's footing, it fans the fire a level hotter, so coke reaches Blazing")
+			.pointAt(footing)
+			.placeNearTarget();
+		scene.idle(50);
+		oven.warm(HeatLevel.BLAZING, 1330);
+		scene.idle(60);
+
+		scene.overlay().showControls(walls.add(0, 0.6, 0), Pointing.DOWN, 50).withItem(AllItems.GOGGLES.asStack());
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("It takes 16 mB a tick and burns no more fuel, where a Bellows burns it twice as fast")
+			.pointAt(walls)
+			.placeNearTarget();
+		scene.idle(110);
+		scene.markAsFinished();
+	}
+
 	// ---------------------------------------------------------------- the oven in a scene
 
 	/**
@@ -361,27 +453,33 @@ public class OvenScenes {
 		final Selection whole, heart;
 		final BlockPos firebox;
 
+		final Direction facing;
 		HeatLevel heat = HeatLevel.COLD, fuelHeat = HeatLevel.COLD, gas = HeatLevel.COLD;
 		float bricks = BeehiveOvenBlockEntity.ROOM;
-		boolean lit, fanned;
+		boolean lit, fanned, hotBlasted;
 		ItemStack fuel = ItemStack.EMPTY, output = ItemStack.EMPTY, piece = ItemStack.EMPTY;
 		SlotState state = SlotState.IDLE;
 		HeatLevel needed = HeatLevel.COLD;
 		BlazeBurnerBlock.HeatLevel basin = BlazeBurnerBlock.HeatLevel.NONE;
 
 		Oven(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos origin) {
+			this(scene, util, origin, FACING);
+		}
+
+		Oven(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos origin, Direction facing) {
 			this.scene = scene;
 			this.util = util;
 			this.origin = origin;
+			this.facing = facing;
 			this.whole = util.select().fromTo(origin, origin.offset(BeehiveOven.WIDTH - 1, BeehiveOven.HEIGHT - 1,
 				BeehiveOven.WIDTH - 1));
-			this.heart = util.select().position(origin.offset(BeehiveOven.offset(BeehiveOven.CORE, FACING)));
-			this.firebox = origin.offset(BeehiveOven.offset(BeehiveOven.FIREBOX, FACING));
+			this.heart = util.select().position(origin.offset(BeehiveOven.offset(BeehiveOven.CORE, facing)));
+			this.firebox = origin.offset(BeehiveOven.offset(BeehiveOven.FIREBOX, facing));
 		}
 
 		/** A point in the oven, in its own pixels as drawn facing north. */
 		Vec3 at(double[] point) {
-			return BeehiveOven.world(origin, FACING, point);
+			return BeehiveOven.world(origin, facing, point);
 		}
 
 		/** Lit, burning its fuel at {@code burns}. */
@@ -428,7 +526,7 @@ public class OvenScenes {
 
 			HeatLevel heat = this.heat, fuelHeat = this.fuelHeat, gas = this.gas;
 			float bricks = this.bricks;
-			boolean lit = this.lit, fanned = this.fanned;
+			boolean lit = this.lit, fanned = this.fanned, hotBlasted = this.hotBlasted;
 			BlazeBurnerBlock.HeatLevel basin = this.basin;
 			scene.world().modifyBlocks(whole, s -> s.hasProperty(BeehiveOvenBlock.HEAT)
 				? s.setValue(BeehiveOvenBlock.HEAT, heat.ordinal()) : s, false);
@@ -451,6 +549,7 @@ public class OvenScenes {
 				nbt.putFloat("Target", bricks);
 				nbt.putInt("Gas", gas.ordinal());
 				nbt.putBoolean("Boosted", fanned);
+				nbt.putBoolean("HotBlasted", hotBlasted);
 				nbt.putInt("BasinHeat", basin.ordinal());
 			});
 		}

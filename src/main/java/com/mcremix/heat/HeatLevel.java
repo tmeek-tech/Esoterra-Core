@@ -62,6 +62,14 @@ public enum HeatLevel implements StringRepresentable {
 		return this == COLD || isAtLeast(SEARING) ? this : hotter();
 	}
 
+	/**
+	 * Hot blast, air blown in already hotter than 900 °C, fans a fire a level hotter as bellows do, but on up to Blazing
+	 * (0.142.0): the fire no longer spends its own heat warming the air it burns in.
+	 */
+	public HeatLevel boostedByHotBlast() {
+		return this == COLD ? this : hotter();
+	}
+
 	public static HeatLevel max(HeatLevel a, HeatLevel b) {
 		return a.ordinal() >= b.ordinal() ? a : b;
 	}

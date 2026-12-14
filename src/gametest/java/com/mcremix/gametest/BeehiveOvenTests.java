@@ -8,6 +8,7 @@ import java.util.List;
 import com.mcremix.McRemix;
 import com.mcremix.assembly.Blueprint;
 import com.mcremix.crucible.CrucibleBlockEntity;
+import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnBlockEntity;
@@ -49,6 +50,8 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.items.IItemHandler;
@@ -337,6 +340,79 @@ public class BeehiveOvenTests {
 			.thenSucceed();
 	}
 
+	/**
+	 * Hot blast piped into its footing (0.142.0) fans its Coal Coke fire a level hotter, to Blazing, which a bellows never
+	 * does: its brickwork warms twice as fast toward 1,400 °C on no more coke than it burns unfanned. It takes 16 mB a
+	 * tick, no more over a second however much a pump pushes, and none while its fire is out, so a stove's pipe backs
+	 * up. Once the hot blast stops it is Searing's fire again.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void hotBlastInItsFootingFansItsCokeFireToBlazing(GameTestHelper h) {
+		BlockPos at = p(4, 2, 5), coldAt = p(10, 2, 5);
+		BeehiveOvenBlockEntity oven = fired(h, at, Direction.NORTH, 1170);
+		BeehiveOvenBlockEntity cold = oven(h, coldAt, Direction.NORTH);
+		h.assertTrue(cold.insertFuel(new ItemStack(ModItems.COAL_COKE.get(), 4)).isEmpty(), "coke should go in");
+		BlockPos footing = part(at, BeehiveOven.part(2, 0, 1), Direction.NORTH);
+		IFluidHandler tuyere = h.getBlockEntity(footing).getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.EAST)
+			.orElseThrow(() -> new IllegalStateException("a pipe should reach its fire at its footing"));
+		IFluidHandler coldTuyere = h.getBlockEntity(part(coldAt, BeehiveOven.part(2, 0, 1), Direction.NORTH))
+			.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.EAST).orElseThrow(IllegalStateException::new);
+		h.assertTrue(coldTuyere.fill(Chemical.HOT_BLAST.stack(16), FluidAction.EXECUTE) == 0,
+			"an oven not lit should take no hot blast");
+		h.assertTrue(tuyere.fill(CoolingTests.water(100), FluidAction.EXECUTE) == 0, "nor anything but hot blast");
+		h.assertTrue(h.getBlockEntity(part(at, BeehiveOven.part(2, 1, 1), Direction.NORTH))
+				.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.EAST).resolve().isEmpty(),
+			"a pipe should not join its wall above the footing");
+		// a pump pushing 64 mB a tick, as one at 128 RPM does
+		boolean[] blowing = { false };
+		int[] taken = new int[1];
+		h.onEachTick(() -> {
+			if (!blowing[0])
+				return;
+			int took = tuyere.fill(Chemical.HOT_BLAST.stack(64), FluidAction.EXECUTE);
+			if (h.getTick() > 25 && h.getTick() <= 65)
+				taken[0] += took;
+		});
+		float[] before = new float[1];
+		int[] burnt = new int[1];
+		h.startSequence()
+			// its fire takes its first coke on its first tick
+			.thenExecuteAfter(1, () -> {
+				h.assertTrue(tuyere.fill(Chemical.HOT_BLAST.stack(1000), FluidAction.SIMULATE) == 16 * 20,
+					"offered a bucket at once, it should take a second's worth, 320 mB");
+				blowing[0] = true;
+			})
+			.thenExecuteAfter(25, () -> {
+				before[0] = oven.bricks();
+				burnt[0] = oven.saveWithoutMetadata().getInt("BurnTime");
+			})
+			.thenExecuteAfter(20, () -> {
+				h.assertTrue(oven.isHotBlasted() && !oven.isBoostedByBellows(), "hot blast should fan its fire");
+				float rise = oven.bricks() - before[0];
+				h.assertTrue(rise > 13 && rise < 15, "fanned, its brickwork should warm 0.7 °C a tick, 14 °C in a second;"
+					+ " warmed " + rise);
+				int used = burnt[0] - oven.saveWithoutMetadata().getInt("BurnTime");
+				h.assertTrue(used == BeehiveOvenBlockEntity.BURN_RATE * 20, "on no more coke than unfanned: "
+					+ BeehiveOvenBlockEntity.BURN_RATE * 20 + " of its burn time a second, used " + used);
+				String keys = goggles(oven);
+				h.assertTrue(keys.contains("[esoterra_core.goggles.beehive_oven.hot_blast][esoterra_core.heat.blazing]"),
+					"goggles should say hot blast fans it to Blazing: " + keys);
+			})
+			.thenExecuteAfter(20, () -> h.assertTrue(Math.abs(taken[0] - 40 * 16) <= 64, "pushed 64 mB a tick, it should "
+				+ "take only 16, about 640 mB in 40 ticks; took " + taken[0]))
+			.thenWaitUntil(() -> h.assertTrue(oven.getHeat() == HeatLevel.BLAZING,
+				"waiting for its brickwork to pass 1,200 °C: " + oven.bricks()))
+			.thenExecute(() -> blowing[0] = false)
+			.thenExecuteAfter(25, () -> {
+				h.assertFalse(oven.isHotBlasted(), "a second after the hot blast stops it should be Searing's fire again");
+				float was = oven.bricks();
+				h.runAfterDelay(5, () -> h.assertTrue(oven.bricks() < was, "and its brickwork should cool: "
+					+ oven.bricks() + " after " + was));
+			})
+			.thenExecuteAfter(6, () -> {})
+			.thenSucceed();
+	}
+
 	// ------------------------------------------------------------------------------------------------ work
 
 	/** Twenty raw iron go in spread over its floor, sixteen side by side, and the sixteen fire into blooms at once. */
@@ -430,10 +506,18 @@ public class BeehiveOvenTests {
 			.thenExecute(() -> {
 				h.assertTrue(coolest[0] > 555, "its gas should keep the brickwork Hot, at 560 °C: it fell to "
 					+ coolest[0] + " °C");
+				// its footing takes hot blast (0.142.0), but holds none of it, and no part holds anything else
 				for (int part = 0; part < BeehiveOven.PARTS; part++) {
 					BlockEntity be = h.getLevel().getBlockEntity(h.absolutePos(part(at, part, Direction.NORTH)));
-					h.assertFalse(be != null && be.getCapability(ForgeCapabilities.FLUID_HANDLER).isPresent(),
-						"an oven keeps none of the tar: part " + part + " holds fluid");
+					IFluidHandler fluids = be == null ? null
+						: be.getCapability(ForgeCapabilities.FLUID_HANDLER).resolve().orElse(null);
+					if (fluids == null)
+						continue;
+					for (int tank = 0; tank < fluids.getTanks(); tank++)
+						h.assertTrue(fluids.getFluidInTank(tank).isEmpty(),
+							"an oven keeps none of the tar: part " + part + " holds " + fluids.getFluidInTank(tank));
+					h.assertTrue(fluids.drain(1000, FluidAction.SIMULATE).isEmpty(),
+						"an oven keeps none of the tar: part " + part + " gives up fluid");
 				}
 			})
 			.thenExecuteAfter(2, () -> h.assertTrue(oven.gas() == HeatLevel.COLD,

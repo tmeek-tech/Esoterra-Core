@@ -8,6 +8,7 @@ import com.mcremix.blastfurnace.BlastFurnaceSectionBlock;
 import com.mcremix.blastfurnace.HotBlastStove;
 import com.mcremix.blastfurnace.HotBlastStoveBlock;
 import com.mcremix.blastfurnace.HotBlastStoveBlockEntity;
+import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.registry.ModBlastFurnace;
@@ -16,6 +17,7 @@ import com.mcremix.registry.ModFluidBlocks;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModOres;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
@@ -29,10 +31,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.fluids.FluidStack;
 
 /**
  * Ponder scenes for the blast furnace (0.53.0): stacking and running one on cold blast from a fan, heating its blast in
- * a hot blast stove, and blowing its pig iron into steel in a Bessemer converter; since 0.63.0 the furnace and the
+ * a hot blast stove, cracking gas in one shut stove (0.142.0), and blowing its pig iron into steel in a Bessemer
+ * converter; since 0.63.0 the furnace and the
  * stove go up a block at a time, of (stone) bricks, steel casing, steel pipes and the like since 0.70.0
  * ({@link Assembling}). Only the server smelts, burns and blows, so each scene sets what the blocks hold and show; a
  * converter tips by itself as its shaft turns.
@@ -316,6 +320,124 @@ public class BlastFurnaceScenes {
 		scene.markAsFinished();
 	}
 
+	/**
+	 * A stove's second trade (0.142.0), the thermal black process: shut by a redstone signal, its hot checker bricks
+	 * crack methane or fuel gas into hydrogen, drawn off under its plinth, and carbon black, which a hopper under it
+	 * takes; cracking cools the bricks, and with the signal gone the hot bricks light its burner again. The stove stands
+	 * a block up (blast_furnace/thermal_black), so its plinth can be drawn from below.
+	 */
+	public static void thermalBlack(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("hot_blast_stove_thermal_black", "Cracking gas in a Hot Blast Stove");
+		scene.configureBasePlate(0, 0, 7);
+		// small and low enough that the stove, a block up, clears the top
+		scene.scaleSceneView(0.57f);
+		scene.setSceneOffsetY(-1.25f);
+		Scenery.showPlate(scene, util, "blast_furnace/thermal_black");
+		scene.idle(5);
+
+		// the stove faced west from (1, 2, 4), its core at (1, 2, 5) and its burner in the middle of its west side
+		Selection stove = util.select().fromTo(1, 2, 4, 2, 8, 5);
+		Selection base = util.select().fromTo(1, 2, 4, 2, 2, 5);
+		Selection core = util.select().position(1, 2, 5);
+		Selection supports = util.select().position(1, 1, 4).add(util.select().position(2, 1, 5));
+		Selection methane = util.select().fromTo(3, 1, 5, 5, 2, 5);
+		Selection methanePump = util.select().position(4, 1, 5);
+		BlockPos leverAt = util.grid().at(0, 2, 4);
+		Selection lever = util.select().position(leverAt);
+		Selection hydrogen = util.select().fromTo(2, 1, 2, 2, 1, 4).add(util.select().position(2, 2, 2));
+		Selection hydrogenPump = util.select().position(2, 1, 3);
+		BlockPos hydrogenTank = util.grid().at(2, 1, 2);
+		Selection hopper = util.select().fromTo(0, 1, 5, 1, 1, 5);
+		Vec3 burner = util.vector().of(0.8, 2.4, 5);
+		Vec3 side = util.vector().of(0.8, 5, 5);
+
+		scene.world().showSection(supports, Direction.DOWN);
+		scene.world().showSection(stove, Direction.DOWN);
+		scene.idle(10);
+		scene.world().showSection(methane, Direction.WEST);
+		scene.idle(15);
+		scene.world().setKineticSpeed(methanePump, 32);
+		stoveAt(scene, core, base, true, false, 1300, 0);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("A Hot Blast Stove has a second trade: its hot bricks crack methane or fuel gas into hydrogen and carbon black")
+			.pointAt(side)
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.world().showSection(lever, Direction.EAST);
+		scene.idle(15);
+		scene.overlay().showControls(util.vector().blockSurface(leverAt, Direction.WEST), Pointing.LEFT, 20)
+			.rightClick();
+		scene.idle(5);
+		scene.world().toggleRedstonePower(lever);
+		scene.effects().indicateRedstone(leverAt);
+		stoveAt(scene, core, base, false, true, 1300, HotBlastStoveBlockEntity.CRACK_RATE);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("A redstone signal shuts its burner and air. Bricks over 900 °C then crack the gas instead of burning it")
+			.pointAt(burner)
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.world().showSection(hydrogen, Direction.DOWN);
+		scene.idle(15);
+		scene.world().setKineticSpeed(hydrogenPump, 32);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.text("Each mB cracked gives 2 mB of hydrogen, drawn off only from under the plinth")
+			.pointAt(util.vector().blockSurface(util.grid().at(2, 1, 4), Direction.WEST))
+			.placeNearTarget();
+		for (int step = 1; step <= 5; step++) {
+			setTank(scene, util, hydrogenTank, Chemical.HYDROGEN.stack(step * 2000));
+			scene.idle(20);
+		}
+
+		scene.world().showSection(hopper, Direction.DOWN);
+		scene.idle(15);
+		scene.overlay().showControls(util.vector().topOf(util.grid().at(0, 1, 5)), Pointing.DOWN, 50)
+			.withItem(ModItems.CARBON_BLACK.asStack());
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("Every 250 mB leaves a Carbon Black. A hopper under the plinth takes it, or an empty hand does")
+			.pointAt(util.vector().blockSurface(util.grid().at(1, 1, 5), Direction.WEST))
+			.placeNearTarget();
+		scene.idle(60);
+		setTank(scene, util, hydrogenTank, Chemical.HYDROGEN.stack(12000));
+		scene.idle(50);
+
+		stoveAt(scene, core, base, false, true, 900, 0);
+		scene.overlay().showText(80)
+			.attachKeyFrame()
+			.text("Cracking cools the bricks. Under 900 °C it stops")
+			.pointAt(side)
+			.placeNearTarget();
+		scene.idle(90);
+
+		scene.overlay().showControls(util.vector().blockSurface(leverAt, Direction.WEST), Pointing.LEFT, 20)
+			.rightClick();
+		scene.idle(5);
+		scene.world().toggleRedstonePower(lever);
+		scene.effects().indicateRedstone(leverAt);
+		stoveAt(scene, core, base, true, false, 900, 0);
+		scene.overlay().showText(90)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Cut the signal and the hot bricks light the burner again, to heat back up")
+			.pointAt(burner)
+			.placeNearTarget();
+		scene.idle(100);
+		scene.overlay().showText(100)
+			.attachKeyFrame()
+			.text("A comparator against the stove reads how hot its bricks are, so redstone can switch it back and forth")
+			.pointAt(side)
+			.placeNearTarget();
+		scene.idle(110);
+		scene.markAsFinished();
+	}
+
 	public static void converter(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("bessemer_converter", "Blowing steel in a Bessemer Converter");
@@ -423,6 +545,26 @@ public class BlastFurnaceScenes {
 	}
 
 	/** The hearth's core and the bosh's middle lit or not, so the taphole's plug and the tuyeres glow. */
+	/** A stove's core as it burns ({@code lit}), or shut and cracking {@code cracked} mB a tick, its bricks at
+	 * {@code bricks} °C; its plinth lit to match. */
+	private static void stoveAt(CreateSceneBuilder scene, Selection core, Selection base, boolean lit, boolean shut,
+		float bricks, int cracked) {
+		scene.world().modifyBlockEntityNBT(core, HotBlastStoveBlockEntity.class, nbt -> {
+			nbt.putBoolean("Lit", lit);
+			nbt.putBoolean("Shut", shut);
+			nbt.putFloat("Bricks", bricks);
+			nbt.putInt("Burnt", lit ? HotBlastStoveBlockEntity.BURN_RATE : 0);
+			nbt.putInt("Blown", 0);
+			nbt.putInt("Cracked", cracked);
+		});
+		scene.world().modifyBlocks(base, s -> s.setValue(HotBlastStoveBlock.LIT, lit), false);
+	}
+
+	private static void setTank(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos tank, FluidStack fluid) {
+		scene.world().modifyBlockEntityNBT(util.select().position(tank), FluidTankBlockEntity.class,
+			nbt -> nbt.put("TankContent", fluid.writeToNBT(new CompoundTag())));
+	}
+
 	private static void lit(CreateSceneBuilder scene, BlockPos core, BlockPos boshMiddle, boolean lit) {
 		scene.world().modifyBlock(core, s -> s.setValue(BlastFurnaceSectionBlock.LIT, lit), false);
 		scene.world().modifyBlock(boshMiddle, s -> s.setValue(BlastFurnaceSectionBlock.LIT, lit), false);

@@ -12,6 +12,7 @@ import com.mcremix.kiln.KilnBlock;
 import com.mcremix.kiln.KilnFuels;
 import com.mcremix.oven.BeehiveOven;
 import com.mcremix.oven.BeehiveOvenBlock;
+import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModTags;
@@ -46,7 +47,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * One page per heat level: the Furnace burning over what heats it that hot from below, the fuels that burn that hot in
  * its firebox, the blocks that heat it that much from below, and (for Hot and Searing) a Bellows fanning the level
- * beneath.
+ * beneath; on a beehive oven's pages from Hot up, a Hot Blast Stove too (0.142.0), whose hot blast fans its fire a level
+ * hotter on up to Blazing.
  */
 public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Display> {
 	public static final RecipeType<Display> TYPE = RecipeType.create(McRemix.ID, "kiln_heat", Display.class);
@@ -57,10 +59,11 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 
 	/**
 	 * {@code notes} explain the less obvious things under a kiln (lava as its bucket, a burner's state); {@code oven}
-	 * pages are the beehive oven's (0.112.0), whose fire goes a level hotter than a Furnace's.
+	 * pages are the beehive oven's (0.112.0), whose fire goes a level hotter than a Furnace's; {@code hotBlast} says hot
+	 * blast piped into its footing fans the level beneath to this one (0.142.0).
 	 */
 	public record Display(HeatLevel heat, List<ItemStack> fuels, List<ItemStack> below, Map<Item, Component> notes,
-		boolean fanned, boolean oven) {
+		boolean fanned, boolean oven, boolean hotBlast) {
 
 		/** A Furnace's: its own fire, fanned or not, goes no hotter than Hot. */
 		static Display of(HeatLevel heat) {
@@ -91,7 +94,9 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 			List<ItemStack> below = KilnHeatCategory.below(heat, notes);
 			// a Bellows fans a fire a level hotter, up to its cap: from Warm to Hot in a Furnace, Searing in an oven
 			boolean fanned = heat.isAtLeast(HeatLevel.HOT) && !heat.isAtLeast(cap.hotter());
-			return new Display(heat, fuels, below, notes, fanned, oven);
+			// hot blast fans an oven's fire a level hotter on up to Blazing (0.142.0)
+			boolean hotBlast = oven && heat.isAtLeast(HeatLevel.HOT);
+			return new Display(heat, fuels, below, notes, fanned, oven, hotBlast);
 		}
 	}
 
@@ -180,12 +185,20 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 				.addRichTooltipCallback((view, tooltip) -> view.getDisplayedItemStack()
 					.map(stack -> recipe.notes().get(stack.getItem()))
 					.ifPresent(tooltip::add));
-		if (recipe.fanned()) {
-			Component note = Component.translatable("esoterra_core.jei.fanned.note", JeiText.heat(HeatLevel.byId(recipe.heat().ordinal() - 1)));
+		if (recipe.fanned() || recipe.hotBlast()) {
+			HeatLevel beneath = HeatLevel.byId(recipe.heat().ordinal() - 1);
+			Component bellows = Component.translatable("esoterra_core.jei.fanned.note", JeiText.heat(beneath));
+			Component hotBlast = Component.translatable("esoterra_core.jei.fanned.hot_blast", JeiText.heat(beneath));
+			List<ItemStack> fans = new ArrayList<>();
+			if (recipe.fanned())
+				fans.add(new ItemStack(ModBlocks.BELLOWS.get()));
+			if (recipe.hotBlast())
+				fans.add(ModBlastFurnace.STOVE_ITEM.asStack());
 			builder.addSlot(RecipeIngredientRole.CATALYST, BELOW_X, FANNED_Y)
 				.setBackground(CreateRecipeCategory.getRenderedSlot(), -1, -1)
-				.addItemStack(new ItemStack(ModBlocks.BELLOWS.get()))
-				.addRichTooltipCallback((view, tooltip) -> tooltip.add(note));
+				.addItemStacks(fans)
+				.addRichTooltipCallback((view, tooltip) -> tooltip.add(view.getDisplayedItemStack()
+					.filter(stack -> stack.is(ModBlocks.BELLOWS.get().asItem())).isPresent() ? bellows : hotBlast));
 		}
 	}
 
@@ -209,7 +222,7 @@ public class KilnHeatCategory extends AbstractRecipeCategory<KilnHeatCategory.Di
 			caption(graphics, "esoterra_core.jei.fuel", FUEL_X, SLOT_Y);
 		if (!recipe.below().isEmpty())
 			caption(graphics, "esoterra_core.jei.below", BELOW_X, SLOT_Y);
-		if (recipe.fanned())
+		if (recipe.fanned() || recipe.hotBlast())
 			caption(graphics, "esoterra_core.jei.fanned", BELOW_X, FANNED_Y);
 	}
 

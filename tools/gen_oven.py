@@ -661,7 +661,8 @@ def lang():
         'block.esoterra_core.beehive_oven.tooltip.behaviour1': (
             'Fuel goes in its _firebox_, low in its front. Wood brings its brickwork to _Warm_, coal and charcoal to '
             '_Hot_, _Coal Coke_ to _Searing_, about a level every _half a minute_, and it cools as slowly. A _Bellows_ '
-            'at its footing fans the fire a level hotter. A _Blaze Burner_ under its middle heats it through.'),
+            'at its footing fans the fire a level hotter; _hot blast_ piped into its footing does too, up to '
+            '_Blazing_, on no more fuel. A _Blaze Burner_ under its middle heats it through.'),
         'block.esoterra_core.beehive_oven.tooltip.condition2': 'Firing',
         'block.esoterra_core.beehive_oven.tooltip.behaviour2': (
             'In at its _door_, its _walls_ or down its _chimney_, by hand, funnel or chute: pieces spread over its '
@@ -811,6 +812,14 @@ def ponder():
     at (2, 5, 2) and a mixer over that at (2, 7, 2); a cogwheel beside the mixer at (3, 7, 2) turns it, driven up out of
     a gearbox at (3, 6, 2) by a creative motor at (4, 6, 2) on a mud brick pillar standing beside the oven from
     (4, 1, 2), clear of its body; logs along the south edge.
+
+    beehive_oven/hot_blast (0.142.0), 9 by 9, on the steel plant's floor: an oven faced north (its door to the front
+    left, so its west side, front right, takes the pipe) from (4, 1, 1), its firebox at (5, 1, 1); a hot blast stove
+    faced west from (1, 1, 5) to (2, 7, 6), as blast_furnace/stove has it, its fan at (1, 1, 7) blowing north into its
+    plinth with a creative motor at (1, 1, 8) behind, and fuel gas pumped north into the plinth at (2, 1, 7) out of a
+    steel tank two high at (2, 1, 8); hot blast out of the plinth's east side at (3, 1, 5), north through a steel pump
+    at (3, 1, 4), and east into the middle of the oven's west footing from (3, 1, 2); a lamp post at (0, 1, 1), front
+    right, as the back corner shows over the low oven.
     """
     b = {}
     G.plate(b, 7, 'field')
@@ -843,6 +852,25 @@ def ponder():
         b[(4, y, 2)] = ('minecraft:mud_bricks', {})
     G.woodpile(b, [(1, 4), (2, 4), (3, 4)], 'x')
     G.save_structure('beehive_oven/basin', (5, 8, 5), b)
+
+    b = {}
+    G.plate(b, 9, 'plant')
+    oven_blocks(b, (4, 1, 1), facing='north')
+    BF.stove_blocks(b, (1, 1, 5), 'west')
+    b[(1, 1, 7)] = BF.fan('north')
+    b[(1, 1, 8)] = ('create:creative_motor', {'facing': 'north'})
+    b[(2, 1, 7)] = BF.pump('north')
+    for y in (1, 2):
+        b[(2, y, 8)] = ('esoterra_core:steel_fluid_tank',
+                        {'top': 'true' if y == 2 else 'false', 'bottom': 'true' if y == 1 else 'false', 'shape': 'plain'},
+                        G.tank_nbt((2, y, 8), (2, 1, 8), 1, 2, 'esoterra_core:fuel_gas', 12000,
+                                   be='esoterra_core:steel_fluid_tank', window=False))
+    b[(3, 1, 5)] = BF.pipe('west', 'north')
+    b[(3, 1, 4)] = BF.pump('north')
+    b[(3, 1, 3)] = BF.pipe('south', 'north')
+    b[(3, 1, 2)] = BF.pipe('south', 'east')
+    G.lamp_post(b, 0, 1)
+    G.save_structure('beehive_oven/hot_blast', (9, 9, 9), b)
 
 
 def run(gen):
