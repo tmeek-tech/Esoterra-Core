@@ -31,14 +31,18 @@ import com.mcremix.kiln.SteelFurnaceBlockEntity;
 import com.mcremix.moon.Moon;
 import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModBlocks;
+import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
+import com.simibubi.create.content.processing.basin.BasinRecipe;
+import com.simibubi.create.content.processing.recipe.HeatCondition;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -53,6 +57,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -1121,6 +1127,79 @@ public class BlastFurnaceTests {
 			.thenSucceed();
 	}
 
+	static String goggles(HotBlastStoveBlockEntity stove) {
+		List<Component> lines = new ArrayList<>();
+		stove.addToGoggleTooltip(lines, false);
+		return Keys.of(lines);
+	}
+
+	/**
+	 * A redstone signal into its plinth (0.142.0) shuts a lit stove's burner and air: shut and over 900 °C, it cracks
+	 * methane, 8 mB a tick, into twice that of hydrogen, drawn off its plinth's underside and never its sides, and a
+	 * Carbon Black for every 250 mB, taken out of its plinth by a hopper or an empty hand; it blows no hot blast, and will
+	 * not light. Hydrogen doesn't crack, nor methane in bricks under 900 °C, and goggles say so. With the signal gone,
+	 * its hot bricks light it again.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aShutStoveCracksMethaneIntoHydrogenAndCarbonBlack(GameTestHelper h) {
+		BlockPos origin = p(2, 2, 4), plainAt = p(6, 2, 4), coolAt = p(10, 2, 4);
+		HotBlastStoveBlockEntity stove = stove(h, origin, Direction.NORTH), plain = stove(h, plainAt, Direction.NORTH),
+			cool = stove(h, coolAt, Direction.NORTH);
+		plinth(stove, Direction.WEST).fill(Chemical.METHANE.stack(1000), FluidAction.EXECUTE);
+		plinth(stove, Direction.WEST).fill(Chemical.AIR.stack(1000), FluidAction.EXECUTE);
+		plinth(plain, Direction.WEST).fill(Chemical.HYDROGEN.stack(1000), FluidAction.EXECUTE);
+		plinth(cool, Direction.WEST).fill(Chemical.METHANE.stack(1000), FluidAction.EXECUTE);
+		bricks(stove, 1300);
+		bricks(plain, 1300);
+		bricks(cool, 850);
+		h.assertTrue(stove.light() == null, "it should light on methane");
+		for (BlockPos at : new BlockPos[] { origin, plainAt, coolAt })
+			h.setBlock(at.west(), Blocks.REDSTONE_BLOCK);
+		TestPlayer player = GT.player(h, p(2, 2, 1));
+		int[] cracked = new int[1];
+		h.startSequence()
+			.thenExecuteAfter(2, () -> {
+				h.assertTrue(stove.isShut() && !stove.isLit(), "a signal should shut it, putting its flame out");
+				h.assertTrue(Keys.of(stove.light()).equals("[esoterra_core.hot_blast_stove.shut]"),
+					"shut, it should not light");
+				h.assertTrue(stove.cracked() == HotBlastStoveBlockEntity.CRACK_RATE,
+					"shut over 900 °C it should crack 8 mB of methane a tick, cracked " + stove.cracked());
+				h.assertTrue(stove.blown() == 0 && stove.hotBlast().isEmpty(), "shut, it should blow no hot blast");
+				h.assertTrue(goggles(stove).contains("[esoterra_core.goggles.hot_blast_stove.cracking]"),
+					"goggles should say it is cracking: " + goggles(stove));
+				h.assertTrue(plain.cracked() == 0
+					&& goggles(plain).contains("[esoterra_core.goggles.hot_blast_stove.cracks_only]"),
+					"hydrogen shouldn't crack, and goggles should say what does: " + goggles(plain));
+				h.assertTrue(cool.cracked() == 0
+					&& goggles(cool).contains("[esoterra_core.goggles.hot_blast_stove.cracks_from]"),
+					"bricks at 850 °C shouldn't crack, and goggles should say so: " + goggles(cool));
+				h.assertTrue(plinth(stove, Direction.WEST).drain(1000, FluidAction.SIMULATE).isEmpty()
+					&& plinth(stove, Direction.WEST).drain(Chemical.HYDROGEN.stack(100), FluidAction.SIMULATE).isEmpty(),
+					"its sides should never give its hydrogen, so a hot blast pipe can't fill with it");
+			})
+			.thenExecuteAfter(60, () -> {
+				cracked[0] = 1000 - stove.gas().getAmount();
+				h.assertTrue(cracked[0] >= 480 && cracked[0] <= 520, "it should have cracked about 8 mB a tick, "
+					+ cracked[0] + " mB in 62 ticks");
+				FluidStack hydrogen = plinth(stove, Direction.DOWN).drain(10000, FluidAction.EXECUTE);
+				h.assertTrue(hydrogen.getFluid().isSame(Chemical.HYDROGEN.fluid())
+					&& hydrogen.getAmount() == cracked[0] * HotBlastStoveBlockEntity.HYDROGEN_PER_GAS,
+					"a pipe under its plinth should draw off twice as much hydrogen as it cracked methane, drew "
+						+ hydrogen.getAmount() + " mB of " + hydrogen.getDisplayName().getString());
+				int black = cracked[0] / HotBlastStoveBlockEntity.GAS_PER_CARBON_BLACK;
+				h.assertTrue(items(h, origin, Direction.DOWN).extractItem(0, 64, true).getCount() == black,
+					"a hopper under it should find a Carbon Black for every 250 mB, " + black);
+				GT.click(h, player, origin, Direction.NORTH, .5, ItemStack.EMPTY);
+				h.assertTrue(GT.count(player, ModItems.CARBON_BLACK.get()) == black && stove.carbonBlack().isEmpty(),
+					"an empty hand should take them out: " + GT.count(player, ModItems.CARBON_BLACK.get()));
+				h.assertTrue(stove.bricks() < 1300 - 40, "cracking should cool its bricks, 0.1 °C a mB: " + stove.bricks());
+				h.setBlock(origin.west(), Blocks.AIR);
+			})
+			.thenExecuteAfter(3, () -> h.assertTrue(stove.isLit() && !stove.isShut() && stove.burning(),
+				"with the signal gone, its hot bricks should light it again"))
+			.thenSucceed();
+	}
+
 	// ------------------------------------------------------------------------------------------------ the converter
 
 	/**
@@ -1231,6 +1310,77 @@ public class BlastFurnaceTests {
 				+ furnace.getHeat() + " at " + furnace.flow());
 			h.succeed();
 		});
+	}
+
+	/**
+	 * Hot blast piped into a Steel Furnace (0.142.0), 4 mB for every mB of fuel, lifts its fuel's best a level but gives
+	 * no more heat: coal tar at 4 mB a tick, Searing at most alone, burns Blazing on it, and blast furnace gas, Hot at
+	 * most, Searing. Short of it, it burns as it would without; offered more, it takes only what its fuel needs; unlit,
+	 * none.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void hotBlastLiftsASteelFurnacesFuelALevel(GameTestHelper h) {
+		BlockPos[] at = { p(2, 2, 3), p(6, 2, 3), p(10, 2, 3), p(2, 2, 8), p(6, 2, 8) };
+		SteelFurnaceBlockEntity[] f = new SteelFurnaceBlockEntity[at.length];
+		for (int i = 0; i < at.length; i++) {
+			h.setBlock(at[i], ModBlocks.STEEL_FURNACE.getDefaultState());
+			f[i] = SteelFurnaceTests.furnace(h, at[i]);
+		}
+		h.assertTrue(SteelFurnaceTests.pipes(f[4]).fill(Chemical.HOT_BLAST.stack(16), FluidAction.EXECUTE) == 0,
+			"an unlit Steel Furnace should take no hot blast");
+		int[] taken = new int[1];
+		h.onEachTick(() -> {
+			SteelFurnaceTests.burner(f[0]).fill(Chemical.COAL_TAR.stack(4), FluidAction.EXECUTE);
+			SteelFurnaceTests.burner(f[1]).fill(Chemical.COAL_TAR.stack(4), FluidAction.EXECUTE);
+			SteelFurnaceTests.burner(f[2]).fill(Chemical.BLAST_FURNACE_GAS.stack(4), FluidAction.EXECUTE);
+			SteelFurnaceTests.burner(f[3]).fill(Chemical.COAL_TAR.stack(4), FluidAction.EXECUTE);
+			for (int i = 0; i < 4; i++)
+				SteelFurnaceTests.keepLit(f[i]);
+			if (h.getTick() > 5) {
+				int took = SteelFurnaceTests.pipes(f[1]).fill(Chemical.HOT_BLAST.stack(100), FluidAction.EXECUTE);
+				if (h.getTick() > 40 && h.getTick() <= 80)
+					taken[0] += took;
+				SteelFurnaceTests.pipes(f[2]).fill(Chemical.HOT_BLAST.stack(16), FluidAction.EXECUTE);
+				SteelFurnaceTests.pipes(f[3]).fill(Chemical.HOT_BLAST.stack(8), FluidAction.EXECUTE);
+			}
+		});
+		h.succeedWhen(() -> {
+			h.assertTrue(h.getTick() > 80, "waiting");
+			h.assertTrue(f[0].getHeat() == HeatLevel.SEARING && !f[0].preheated(),
+				"coal tar alone at 4 mB a tick should burn Searing, burns " + f[0].getHeat());
+			h.assertTrue(f[1].getHeat() == HeatLevel.BLAZING && f[1].preheated() && !f[1].enriched(),
+				"on hot blast it should burn Blazing, burns " + f[1].getHeat());
+			h.assertTrue(f[2].getHeat() == HeatLevel.SEARING && f[2].preheated(),
+				"blast furnace gas on hot blast should burn Searing, past its best, burns " + f[2].getHeat());
+			h.assertTrue(f[3].getHeat() == HeatLevel.SEARING && !f[3].preheated(),
+				"short of hot blast it should burn as it would without, burns " + f[3].getHeat());
+			h.assertTrue(Math.abs(taken[0] - 40 * 16) <= 100, "offered 100 mB a tick, it should take only the 16 its "
+				+ "fuel needs, about 640 mB in 40 ticks; took " + taken[0]);
+		});
+	}
+
+	/** Carbon black (0.142.0) crafts into black dye, and a tyre pressed hot takes two in place of two of its six rubber. */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void carbonBlackMakesTyresAndBlackDye(GameTestHelper h) {
+		h.assertTrue(GT.craft(h, ModItems.CARBON_BLACK.get()).is(Items.BLACK_DYE), "carbon black should craft into black dye");
+		Recipe<?> pressing = h.getLevel().getRecipeManager()
+			.byKey(McRemix.asResource("compacting/tyre_from_carbon_black")).orElse(null);
+		h.assertTrue(pressing instanceof BasinRecipe basin && basin.getType() == AllRecipeTypes.COMPACTING.getType()
+			&& basin.getRequiredHeat() == HeatCondition.HEATED, "a tyre should be pressed hot with carbon black");
+		BasinRecipe recipe = (BasinRecipe) pressing;
+		int rubber = 0, black = 0, nuggets = 0;
+		for (Ingredient ingredient : recipe.getIngredients()) {
+			if (ingredient.test(ModCar.RUBBER.asStack()))
+				rubber++;
+			if (ingredient.test(ModItems.CARBON_BLACK.asStack()))
+				black++;
+			if (ingredient.test(ModItems.STEEL_NUGGET.asStack()))
+				nuggets++;
+		}
+		h.assertTrue(rubber == 4 && black == 2 && nuggets == 2,
+			"four rubber, two carbon black and two steel nuggets: " + rubber + ", " + black + ", " + nuggets);
+		h.assertTrue(recipe.getResultItem(h.getLevel().registryAccess()).is(ModCar.TYRE.get()), "it should make a tyre");
+		h.succeed();
 	}
 
 	// ------------------------------------------------------------------------------------------------ the moon

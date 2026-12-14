@@ -124,7 +124,8 @@ public class RemixJeiPlugin implements IModPlugin {
 			new PressurizingCategory(gui), new VatMixingCategory(gui), new ArcFurnaceCategory(gui), new CastingCategory(gui),
 			new DistillingCategory(gui), new CoolingCategory(gui), FuelEngineCategory.diesel(gui), FuelEngineCategory.gasoline(gui), new LiquefyingCategory(gui),
 			new CoilingCategory(gui), new VacuumSealingCategory(gui), new KnappingCategory(gui),
-			new BlastFurnaceCategory(gui), new HotBlastStoveCategory(gui), new BessemerConverterCategory(gui),
+			new BlastFurnaceCategory(gui), new HotBlastStoveCategory(gui), new ThermalBlackCategory(gui),
+			new BessemerConverterCategory(gui),
 			new CrystalPullingCategory(gui), new CupellationCategory(gui), new ThermiteCategory(gui),
 			new PalladiumMembraneCategory(gui), new SinteringCategory(gui), new SeparatingCategory(gui),
 			new IrradiatingCategory(gui), new AcceleratingCategory(gui));
@@ -169,6 +170,8 @@ public class RemixJeiPlugin implements IModPlugin {
 		}
 		// the blast furnace (0.53.0): its stoves and converter have no recipes in data
 		registration.addRecipes(HotBlastStoveCategory.TYPE, HotBlastStoveCategory.all());
+		// what a shut stove cracks (0.142.0)
+		registration.addRecipes(ThermalBlackCategory.TYPE, ThermalBlackCategory.all());
 		// the palladium membrane (0.126.0): what it parts is its own, not data
 		registration.addRecipes(PalladiumMembraneCategory.TYPE, PalladiumMembrane.splits());
 		registration.addRecipes(BessemerConverterCategory.TYPE, BessemerConverterCategory.Display.all());
@@ -332,7 +335,8 @@ public class RemixJeiPlugin implements IModPlugin {
 		for (var section : List.of(ModBlastFurnace.HEARTH_ITEM, ModBlastFurnace.BOSH_ITEM, ModBlastFurnace.STACK_ITEM,
 			ModBlastFurnace.TOP_ITEM))
 			registration.addRecipeCatalyst(section.asStack(), BlastFurnaceCategory.TYPE);
-		registration.addRecipeCatalyst(ModBlastFurnace.STOVE_ITEM.asStack(), HotBlastStoveCategory.TYPE);
+		registration.addRecipeCatalyst(ModBlastFurnace.STOVE_ITEM.asStack(), HotBlastStoveCategory.TYPE,
+			ThermalBlackCategory.TYPE);
 		registration.addRecipeCatalyst(ModBlastFurnace.CONVERTER.asStack(),
 			BessemerConverterCategory.TYPE);
 		registration.addRecipeCatalyst(AllBlocks.BASIN.asStack(), SettlingCategory.TYPE, FermentingCategory.TYPE,

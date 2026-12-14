@@ -44,7 +44,8 @@ import net.minecraftforge.common.ToolActions;
  * steel casing and a steel pipe since 0.70.0 ({@link HotBlastStove#BLUEPRINT}); taking one away turns the rest back
  * into what they were built from, as a blast furnace's sections do. Each layer's north-west part draws it; every part
  * has the same block entity, which hands on to the core in the plinth whatever is asked of it
- * ({@link HotBlastStoveBlockEntity}). Flint and steel or a fire charge lights it, a shovel puts it out.
+ * ({@link HotBlastStoveBlockEntity}). Flint and steel or a fire charge lights it, a shovel puts it out, an empty hand
+ * takes out the carbon black it cracks, and a redstone signal into its plinth shuts its burner and its air (0.142.0).
  */
 public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockEntity>, IWrenchable {
 	public static final IntegerProperty PART = IntegerProperty.create("part", 0, HotBlastStove.PARTS - 1);
@@ -154,7 +155,7 @@ public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockE
 
 	// ------------------------------------------------------------------------------------------------ hands
 
-	/** Flint and steel or a fire charge lights it, a shovel puts it out. */
+	/** Flint and steel or a fire charge lights it, a shovel puts it out, an empty hand takes out its carbon black. */
 	@Override
 	@SuppressWarnings("deprecation")
 	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
@@ -162,6 +163,13 @@ public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockE
 		ItemStack held = player.getItemInHand(hand);
 		if (!(level.getBlockEntity(corePos(pos, state)) instanceof HotBlastStoveBlockEntity stove))
 			return InteractionResult.PASS;
+		if (held.isEmpty() && !stove.carbonBlack().isEmpty()) {
+			if (!level.isClientSide) {
+				player.getInventory().placeItemBackInInventory(stove.takeCarbonBlack());
+				level.playSound(null, pos, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.4f, 1.4f);
+			}
+			return InteractionResult.sidedSuccess(level.isClientSide);
+		}
 		if (held.is(ModTags.Items.FURNACE_LIGHTERS)) {
 			if (level.isClientSide)
 				return InteractionResult.SUCCESS;
@@ -185,6 +193,16 @@ public class HotBlastStoveBlock extends Block implements IBE<HotBlastStoveBlockE
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
 		return InteractionResult.PASS;
+	}
+
+	/** A redstone signal coming or going at its plinth is looked for at once. */
+	@Override
+	@SuppressWarnings("deprecation")
+	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
+		super.neighborChanged(state, level, pos, block, from, moving);
+		if (!level.isClientSide && HotBlastStove.base(part(state))
+			&& level.getBlockEntity(corePos(pos, state)) instanceof HotBlastStoveBlockEntity stove)
+			stove.rescanSoon();
 	}
 
 	// ------------------------------------------------------------------------------------------------ looks

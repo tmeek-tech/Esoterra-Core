@@ -13594,11 +13594,75 @@ picks:
   gives were left as they were, so a five-block pile at about 250 kW irradiates more slowly than the eight-block one the
   targets were tuned on. Worth a look once it has been played.
 
-## 181. Each quest chapter one chain (0.141.0)
+## 182. The hot blast stove's other uses: hot blast for an oven or a Steel Furnace, and thermal black (0.142.0)
+
+Taran (2026-12-14, 16:44 UTC): "Could the hot blast stove be reused somewhere else so it's not just a single purpose
+machine?" Seven cards went up with Claude's picks (memory: hot-blast-uses-cards); this is built on the picks while they
+wait. Built on dev de820ca1 (0.138.0).
+
+- **Hot blast in a Beehive Oven** (card 1, `BeehiveOvenBlockEntity`). Hot blast piped into any block of the oven's
+  footing (course 0, any horizontal side; the core's `Tuyeres` handler takes only hot blast, only while fuel burns, and
+  holds none) fans the fire a level hotter, `HeatLevel.boostedByHotBlast()`, up to Blazing (fire target 1,400 °C), on
+  no more fuel; the brickwork rises twice as fast, as fanned by a Bellows. It wants 16 mB a tick, reckoned as the
+  Steel Furnace reckons oxygen: it takes up to 320 mB less what came in the last 19 ticks, and counts as fanning while
+  the last 20 ticks brought at least 16 x 19. The Bellows still burns the fuel twice as fast and stops at Searing; with
+  both, hot blast wins and the fuel burns at its own rate. Goggles: "Hot blast: fanned to Blazing, heating twice as
+  fast"; saved as `HotBlasted`.
+- **Hot blast in a Steel Furnace** (card 2, `SteelFurnaceBlockEntity`). Piped into its front, sides or top it goes to
+  the fire: 4 mB for every mB of fuel (`HOT_BLAST_PER_FUEL`) over the last second lifts the fuel's ceiling a level
+  without doubling its heat a mB (oxygen does both); with oxygen, oxygen counts and the two don't add up. Unlit, it
+  takes none. Goggles say "Fed hot blast: up to ..."; JEI's fuel page says how much it takes; saved as `Preheated`.
+- **The stove shut and cracking** (cards 3 and 4, `HotBlastStoveBlockEntity`, `HotBlastStoveBlock`). A redstone signal
+  at any block of the plinth (read every 10 ticks, or at once on a neighbour change) shuts it: burner and air stop, a
+  lit stove goes out (an iron trapdoor's clank), and lighting it says it's shut. Fuel gas or methane (`Gas.cracks`) then
+  cracks on bricks of 900 °C or more (`CRACKS_FROM`): up to 8 mB a tick (`CRACK_RATE`), each taking 0.1 °C from the
+  bricks (`CRACK_COOLING`) and giving 2 mB of hydrogen (`HYDROGEN_PER_GAS`, a 4,000 mB tank) and, every 250 mB
+  (`GAS_PER_CARBON_BLACK`), a Carbon Black into a one-slot store. Hydrogen comes out only at the plinth's underside
+  (`Underneath`): Create's pipes pick an empty line's fluid from what a side offers, so hydrogen offered at the sides
+  could fill a hot blast line and jam it. Carbon black comes out of any face of the plinth (`CarbonBlackOut`), to an
+  empty hand (`use`) or a hopper. With the signal gone, bricks over 600 °C relight the gas; a comparator reads the bricks
+  as before. Breaking the stove releases the hydrogen and drops the carbon black. Goggles show shut, cracking (or why
+  not: too cool, a gas that doesn't crack, a full tank or store) and what it holds; shut and cracking, a little smoke
+  seeps from the burner (`HotBlastStoveEffects`).
+- **Carbon Black** (card 5): `ModItems.CARBON_BLACK`, drawn in `gen_chem_items.py` (POWDERS) as a soft heap of fine
+  powder, (76, 76, 80) with faint clumps, its darkest pixel at OKLab L 0.201 (the guide's floor). Recipes in
+  `gen_blast_furnace.py`: `compacting/tyre_from_carbon_black` (heated: 4 rubber, 2 carbon black, 2 steel nuggets, where
+  the tyre takes 6 rubber) and `black_dye_from_carbon_black` (shapeless, in black dye's group).
+- **JEI.** `ThermalBlackCategory`: a page for each gas that cracks (1,000 mB and a redstone torch in, 2,000 mB of
+  hydrogen and 4 Carbon Black out, the stove drawn unlit; the bar says "Shut, with bricks over 900 °C"), the stove its
+  catalyst. `KilnHeatCategory`: on the oven's
+  pages from Hot up, the stove beside the Bellows in the fanned slot, with its own note. `SteelFurnaceFuelCategory`: a
+  line on hot blast.
+- **Ponder** (`OvenScenes.hotBlast`, schematic `beehive_oven/hot_blast` in `gen_oven.py`; `BlastFurnaceScenes.thermalBlack`,
+  `blast_furnace/thermal_black` in `gen_blast_furnace.py`): coke takes an oven to Searing, a stove beside it pipes hot
+  blast into its west footing and it goes Blazing; a stove a block up on industrial iron, its methane in at the side,
+  shut by a lever, its hydrogen pumped out from under the plinth into a tank and a hopper under it filling a chest, then
+  cooling, relit by the lever. On the stove, the oven and carbon black. The oven scenes' helper takes a facing now (this
+  oven faces north so the pipe joins the side nearest the camera). Both checked with the Ponder audit: no findings.
+- **Quests** (Steel, under Hot Blast): Hot Blast to Spare (4,2; a Blazing Beehive Oven; deps Hot Blast and the Beehive
+  Oven) and Thermal Black (3,3; Carbon Black; deps Hot Blast and Cracking Naphtha, for the fuel gas). 433 quests.
+- **Tooltips and docs.** The stove's tooltip names its three trades; the oven's says hot blast takes it to Blazing; the
+  Steel Furnace's gains "Oxygen and hot blast" (oxygen was undocumented there). DESIGN (heat table, the oven's hot
+  blast note, a section on the stove's other uses), FEATURES (oven, stove, Steel Furnace, which now says what oxygen
+  does), README's quest count.
+- **Tests** (GameTests): `BeehiveOvenTests.hotBlastInItsFootingFansItsCokeFireToBlazing`, and in `BlastFurnaceTests`
+  `aShutStoveCracksMethaneIntoHydrogenAndCarbonBlack`, `hotBlastLiftsASteelFurnacesFuelALevel` and
+  `carbonBlackMakesTyresAndBlackDye`.
+- **Fixed: the stove drawn whole in JEI.** Since 0.105.0 its JEI pages drew only the plinth: they drew the blocks of
+  the stove's own north-west column, but each layer's round shell is drawn by the block at the world's north-west
+  corner (`STOVE_NORTH_WEST` in `gen_blast_furnace.py`), the other column for a stove faced south as JEI draws it.
+  `HotBlastStoveCategory.drawStove` draws every block, and both stove pages use it; `HotBlastStove.draws`, unused and
+  saying the old thing, is gone.
+- **In a world:** an oven needs 16 mB of hot blast a tick, so 256 RPM of fans into the stove (1 mB a tick for every
+  16 RPM): one copper or iron fan at full speed, or two of Create's own (andesite, 128 RPM at most); an andesite fan
+  driven at 256 RPM breaks, as every machine does past its material's speed.
+- **Not built:** card 6, a heat battery (electric heaters warming the bricks), and card 7, a cupola.
+
+## 183. Each quest chapter one chain (0.143.0)
 
 Taran (2026-12-14, 18:18 UTC), after 0.138.0: "It's better to have quests in a chapter chained together and match
-thematically if you can." Built on dev e7527854 (0.139.0, built here for the first time). Section 180 is 0.140.0, on
-`claude/bigger-open-magnet`, not yet in dev.
+thematically if you can." Built on dev 0aea1067 (0.142.0). Section 180 is 0.140.0, on `claude/bigger-open-magnet`, not
+yet in dev, and 0.141.0 was this work's number until 0.142.0 merged first.
 
 - **What sat apart:** 0.138.0's moved blocks sat beside their new chapters with no line between them: Tar, Spirit and
   Glass was two groups (the lab and the column), Aluminium and Titanium three (aluminium, coolant and titanium) and Oil

@@ -136,11 +136,6 @@ public final class HotBlastStove {
 		return new BlockPos(part % 2, part / 4, part / 2 % 2);
 	}
 
-	/** The part that draws a layer: its north-west one. */
-	public static boolean draws(int part) {
-		return part % 4 == 0;
-	}
-
 	/** Whether a part is in the plinth, where pipes and fans meet it. */
 	public static boolean base(int part) {
 		return part < 4;

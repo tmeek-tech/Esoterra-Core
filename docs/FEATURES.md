@@ -224,7 +224,10 @@ on its floor, put in at its door, its walls or down its chimney, by hand, hopper
 inside, for an empty hand or a hopper or chest under its footing. Coal charged into a Hot oven cokes on its own gas,
 which keeps the oven Hot with no fuel at all; its tar burns away, and nothing it gives off is kept. A crucible on its
 top is as hot as its chamber, and a boiler or basin on its chimney mouth boils or heats at Searing. Heat under its
-hearth passes up through it, so only a superheated blaze burner there makes it Blazing. Inside, its brick is sooted
+hearth passes up through it, so a superheated blaze burner there makes it Blazing. So does **hot blast** from a Hot
+Blast Stove piped into its footing, 16 mB a tick (256 RPM of fans blowing into the stove: a copper or iron fan at
+full speed, or two of Create's own): it fans the fire a level hotter, Coal Coke to Blazing, on no more
+fuel, and the brickwork warms twice as fast (a Bellows, which stops at Searing, burns the fuel twice as fast). Inside, its brick is sooted
 by the smoke of what it fires, thickest up the chimney, and glows through the soot as it heats, the soot burning off.
 
 **Fire Bricks.** **Fire Clay** lies a block thick under every coal seam above y -64 (none under the Deep Gardens' coal): the soil the coal swamps grew in, which fires into brick that takes the heat. Dug with a shovel it breaks into four **Fire Clay Balls** (Silk Touch keeps the block), and a ball fired Hot is a **Fire Brick**. Four make a block of **Fire Bricks**, pale buff, with stairs, a slab and a wall.
@@ -267,7 +270,13 @@ converter. Each ring past the first gets half an ore more out of a coke. Its top
 of the top (a square duct stands out to meet the pipe), feeds **Hot Blast Stoves**, two across and seven tall (a stone
 brick plinth with a steel pipe at one corner and five courses of steel casing), which burn it to heat their checker
 bricks and blow air through them as Searing hot blast: piped into the bosh through steel, it smelts twice as fast on the
-same coke. Top gas nothing draws burns off at the hopper. A **Bessemer Converter** on a shaft takes the pig iron and
+same coke. The same hot blast fans a Beehive Oven to Blazing and lifts a Steel Furnace's fuel a level. Shut by a
+redstone signal, a stove's burner and air stop, and **fuel gas** or **methane** piped in cracks on bricks over 900 °C
+(the **thermal black** process, 8 mB a tick, cooling them 0.1 °C a mB) into 2 mB of hydrogen a mB, drawn off only from
+under the plinth so a hot blast pipe never fills with it, and a **Carbon Black** for every 250 mB, which a hopper or
+chute under the plinth or an empty hand takes; with the signal gone, bricks still over 600 °C light the gas again, and
+a comparator reading the bricks can run the round. Carbon black stands in for two of a tyre's rubber and makes black
+dye. Top gas nothing draws burns off at the hopper. A **Bessemer Converter** on a shaft takes the pig iron and
 blows air through it, or oxygen five times as fast; the carbon burning keeps it molten, and tipped, it pours steel.
 
 **Supports.** Shafts and cogs no longer hang in the air. Each is held by a **support**: a machine,
@@ -653,7 +662,9 @@ only fuel pumped up into it from underneath (wood spirit, ethanol, coal tar, lig
 heat from below, no bellows. Lit, it burns the fuel as it comes, hotter the faster it comes, so the pump's speed sets
 its heat (a pump moves 1 mB a tick for every 2 RPM), up to each fuel's own ceiling: wood spirit Hot, ethanol, coal
 tar, light oil, acetone and creosote Searing, hydrogen and ethylene Blazing. Fuel that comes faster than burns at the ceiling is lost up the chimney in
-black smoke, and a second after the fuel stops the fire goes out. Fuel pumped into it unlit escapes out of the front:
+black smoke, and a second after the fuel stops the fire goes out. Oxygen piped in with the fuel, a mB for every 2 of
+fuel, makes it burn twice as hot with a ceiling a level higher; hot blast, 4 mB for every mB of fuel, lifts the
+ceiling a level without the extra heat (the two don't add up). Fuel pumped into it unlit escapes out of the front:
 liquids pour out as puddles to clean up, gases vent. It works fluids too, piped or poured in at its front, sides or
 top: ethanol run over alumina in its chamber at Hot becomes ethylene (an alumina lasts 16 buckets), and at Searing it
 cracks ethylene dichloride into vinyl chloride and hydrogen chloride.
@@ -879,7 +890,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 431 quests in 18 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 433 quests in 18 chapters, each about one thing (the Hearth, Steel,
 Electricity, Oil and Air, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium), and each chapter one connected chain, every quest in it reached from another in it. Each quest names a goal, an item in hand or a block seen working,

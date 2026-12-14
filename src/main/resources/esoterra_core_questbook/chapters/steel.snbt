@@ -210,6 +210,62 @@
 		}
 		{
 			dependencies: [
+				"4CF7E97B376F9B61"
+				"5CF0F2FE999D2187"
+			]
+			description: [
+				"Pipe hot blast into a Beehive Oven's footing and its fire burns a level hotter, so coke reaches &bBlazing&r on no more fuel. A Steel Furnace fed 4 mB of it for every mB of fuel burns a level hotter too, as with oxygen, though the two don't add up."
+				""
+				"Preheated air is how open-hearth furnaces got hot enough to melt steel, from 1865 into the 1990s: their flue heated a chamber of brick, then the air came in through it."
+				""
+				"&7Ponder: the hot blast stove.&r"
+			]
+			id: "7A96CFDB47213B8B"
+			rewards: [ ]
+			subtitle: "Blazing on coke"
+			tasks: [
+				{
+					icon: "esoterra_core:beehive_oven"
+					id: "009556B364985B60"
+					observe_type: 2
+					timer: 10L
+					title: "Look at a Blazing Beehive Oven"
+					to_observe: "esoterra_core:beehive_oven[heat=4]"
+					type: "observation"
+				}
+			]
+			title: "Hot Blast to Spare"
+			x: 7.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"4CF7E97B376F9B61"
+				"0DC65B29A0E81B0B"
+			]
+			description: [
+				"Shut a Hot Blast Stove with a redstone signal and its burner and air stop. Fuel gas or methane piped in then cracks on bricks over 900 °C into hydrogen, drawn off under the plinth, and Carbon Black, which a hopper under it collects. Once the bricks cool, cut the signal and they light the gas again."
+				""
+				"A patent of 1916 made it just so, in brick heated by burning gas and then fed gas alone. Rubber filled with carbon black wears far longer, which is why tyres are black. It makes black dye too."
+				""
+				"&7Ponder: the hot blast stove.&r"
+			]
+			id: "4B276327FEA966A0"
+			rewards: [ ]
+			subtitle: "The stove's second trade"
+			tasks: [
+				{
+					id: "62BA2AB34D9A3A94"
+					item: "esoterra_core:carbon_black"
+					type: "item"
+				}
+			]
+			title: "Thermal Black"
+			x: 5.25d
+			y: 5.25d
+		}
+		{
+			dependencies: [
 				"3A428122E3316CCD"
 			]
 			description: [

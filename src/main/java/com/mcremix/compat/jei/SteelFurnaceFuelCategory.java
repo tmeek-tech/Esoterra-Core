@@ -51,6 +51,8 @@ public class SteelFurnaceFuelCategory extends AbstractRecipeCategory<SteelFurnac
 				tooltip.add(note);
 				tooltip.add(Component.translatable("esoterra_core.jei.steel_furnace_fuel.oxygen",
 					com.mcremix.kiln.SteelFurnaceBlockEntity.FUEL_PER_OXYGEN));
+				tooltip.add(Component.translatable("esoterra_core.jei.steel_furnace_fuel.hot_blast",
+					com.mcremix.kiln.SteelFurnaceBlockEntity.HOT_BLAST_PER_FUEL));
 				if (fuel.sulfurUnits() == 1)
 					tooltip.add(Component.translatable("esoterra_core.jei.steel_furnace_fuel.sour",
 						SteelFurnaceFuels.SULFUR_PER_SOUR_GAS));

@@ -96,7 +96,8 @@ public class ModPonderPlugin implements PonderPlugin {
 		entries.forComponents(ModOven.OVEN_ITEM)
 			.addStoryBoard("beehive_oven/intro", OvenScenes::intro, HEAT)
 			.addStoryBoard("beehive_oven/coking", OvenScenes::coking, HEAT)
-			.addStoryBoard("beehive_oven/basin", OvenScenes::basin, HEAT);
+			.addStoryBoard("beehive_oven/basin", OvenScenes::basin, HEAT)
+			.addStoryBoard("beehive_oven/hot_blast", OvenScenes::hotBlast, HEAT);
 		// its Fire Bricks (0.113.0) show what they build
 		entries.forComponents(ModOven.FIRE_BRICKS, ModOven.FIRE_BRICK)
 			.addStoryBoard("beehive_oven/intro", OvenScenes::intro, HEAT);
@@ -318,8 +319,13 @@ public class ModPonderPlugin implements PonderPlugin {
 			.addStoryBoard("blast_furnace/intro", BlastFurnaceScenes::intro, HEAT)
 			.addStoryBoard("blast_furnace/stove", BlastFurnaceScenes::stove, HEAT)
 			.addStoryBoard("blast_furnace/converter", BlastFurnaceScenes::converter, HEAT);
+		// the stove's other trades (0.142.0): hot blast for a Beehive Oven, and cracking gas into carbon black
 		entries.forComponents(ModBlastFurnace.STOVE_ITEM)
-			.addStoryBoard("blast_furnace/stove", BlastFurnaceScenes::stove, HEAT);
+			.addStoryBoard("blast_furnace/stove", BlastFurnaceScenes::stove, HEAT)
+			.addStoryBoard("beehive_oven/hot_blast", OvenScenes::hotBlast, HEAT)
+			.addStoryBoard("blast_furnace/thermal_black", BlastFurnaceScenes::thermalBlack, HEAT);
+		entries.forComponents(ModItems.CARBON_BLACK)
+			.addStoryBoard("blast_furnace/thermal_black", BlastFurnaceScenes::thermalBlack, HEAT);
 		entries.forComponents(ModBlastFurnace.CONVERTER)
 			.addStoryBoard("blast_furnace/converter", BlastFurnaceScenes::converter, HEAT,
 				AllCreatePonderTags.KINETIC_APPLIANCES);
