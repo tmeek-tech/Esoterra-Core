@@ -316,7 +316,7 @@ static. Vanilla's furnace mouth goes down to luma 17; this mod's greys stop at 2
 
 ## What most needs redoing
 
-Measured on 0.135.0 (14 Dec 2026). None is redone yet: each is a thread's work, when Taran asks.
+Measured on 0.135.0 (14 Dec 2026). Number 1 is redone in 0.137.0; the rest are each a thread's work, when Taran asks.
 
 **1. The element goal's minerals.** Seventeen of them are heaps of four sprites (leaf, flake, chunk and rhomb, in
 `gen_chem_items.CRYSTALS`) in nine layouts, four minerals sharing one (calaverite, celestine, spodumene, wolframite),
@@ -324,6 +324,11 @@ and native bismuth is a heap of grains: the recoloured copies Taran turned down 
 specimen, per the table under [Items](#items).
 
 ![The element goal's minerals](visual-style/redo-minerals.png)
+
+Done in 0.137.0: each is now one specimen of its habit, drawn in `gen_ore_items` (before on the left, after on the
+right).
+
+![The element goal's minerals as specimens](visual-style/minerals-specimens.png)
 
 **2. Machines since the element goal.** Clean, but flat: 2 to 12 colours, up to nine tenths of a face one colour,
 most under 0.2 sd/mean, and parts drawn as icons (a diagonal for glass, a target for a window, dots for bolts). Redraw

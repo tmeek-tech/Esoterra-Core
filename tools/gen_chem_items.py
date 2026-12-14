@@ -618,8 +618,8 @@ CRYSTALS = {
                       ('chunk_big', 5, 7)], 0),
     'leuco_malachite_green': ((0xD8, 0xE8, 0xDC), (-0.008, -0.006),
                               [('chunk', 7, 2), ('chunk_small', 2, 4), ('chunk', 9, 7), ('chunk_big', 1, 7)], 0),
-    # the old metals (0.121.0): grey arsenic, brittle steel-grey crystals with a bright metallic face; arsenopyrite,
-    # silver-white prisms, rhombic in section, as it grows in gold quartz; cinnabar, vermilion rhombs
+    # the old metals (0.121.0): grey arsenic, brittle steel-grey crystals with a bright metallic face (arsenopyrite and
+    # cinnabar are gen_ore_items' specimens since 0.137.0)
     # (0.133.0) lead telluride, fused under vacuum: cubic grains with a metal's shine, the faintly warm white of
     # altaite, the mineral it is
     'lead_telluride': ((0x96, 0x96, 0x90), (-0.002, -0.010),
@@ -628,23 +628,9 @@ CRYSTALS = {
     'arsenic': ((0x8C, 0x90, 0x98), (-0.004, -0.010),
                 [('chunk_small', 3, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8), ('chunk_big', 5, 7)],
                 0),
-    'arsenopyrite': ((0xB4, 0xB6, 0xB4), (0.000, -0.012),
-                     [('rhomb_small', 2, 3), ('rhomb', 8, 2), ('rhomb', 2, 8), ('rhomb_small', 11, 8)], 0),
-    'cinnabar': ((0xD2, 0x48, 0x22), (0.014, 0.000),
-                 [('rhomb_small', 3, 3), ('rhomb', 9, 2), ('rhomb_small', 11, 8), ('rhomb', 2, 8), ('rhomb', 7, 8)],
-                 (0xF0, 0x74, 0x40)),
-    # the earths (0.122.0): sylvite, salmon-red cubes, some clear; barite, heavy white blades with a honey cast in some;
-    # celestine, pale sky-blue blades; magnesium chloride, white flakes; barium chloride, white rhombs; beryl frit,
-    # glassy green chunks quenched from the melt; beryllium fluoride, clear glassy lumps
-    'sylvite': ((0xD8, 0x7C, 0x5E), (0.010, -0.004),
-                [('chunk_small', 2, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8), ('chunk_big', 5, 7)],
-                (0xF0, 0xD8, 0xCC)),
-    'barite': ((0xEC, 0xE8, 0xDE), (0.002, -0.010),
-               [('leaf', 2, 3), ('leaf_long', 7, 2), ('leaf', 9, 7), ('leaf_long', 1, 8), ('leaf', 5, 11)],
-               (0xE8, 0xD2, 0xA8)),
-    'celestine': ((0xB4, 0xCC, 0xE4), (-0.004, -0.012),
-                  [('leaf_long', 2, 2), ('leaf', 9, 3), ('leaf_long', 4, 7), ('leaf', 1, 11), ('leaf', 8, 11)],
-                  (0xDC, 0xE8, 0xF4)),
+    # the earths (0.122.0): magnesium chloride, white flakes; barium chloride, white rhombs; beryl frit, glassy green
+    # chunks quenched from the melt; beryllium fluoride, clear glassy lumps (sylvite, barite and celestine are
+    # gen_ore_items' specimens since 0.137.0)
     'magnesium_chloride': ((0xEE, 0xEE, 0xE8), (-0.002, -0.010),
                            [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
                             ('chunk_small', 6, 7), ('chunk_small', 10, 9), ('chunk_small', 4, 11)], 0),
@@ -655,19 +641,15 @@ CRYSTALS = {
                     ('chunk_big', 5, 7)], (0xC4, 0xE0, 0xC8)),
     'beryllium_fluoride': ((0xE2, 0xE8, 0xEA), (-0.004, -0.012),
                            [('chunk', 7, 2), ('chunk_small', 2, 4), ('chunk', 9, 7), ('chunk_big', 1, 7)], 0),
-    # the salts and the air (0.123.0): iodine, flat grey-violet plates with a metallic shine, each a little more violet
-    # or steelier than the next, as the crystals set from its vapour on a coil condenser
-    'iodine': ((0x52, 0x50, 0x60), (0.010, -0.010),
-               [('flake', 2, 3), ('leaf_long', 7, 2), ('flake', 9, 7), ('flake_long', 1, 8), ('leaf', 5, 11)],
-               (0x66, 0x52, 0x84)),
-    # white to pale yellow, each crystal its own
+    # the salts and the air (0.123.0): sodium nitrite, white to pale yellow, each crystal its own (iodine is a
+    # gen_ore_items specimen since 0.137.0)
     'sodium_nitrite': ((0xEC, 0xEA, 0xE0), (0.002, -0.010),
                        [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
                         ('chunk_small', 5, 7), ('chunk_small', 10, 9), ('chunk_small', 5, 11)], (0xF2, 0xE2, 0x9C)),
     # the refinery leftovers (0.124.0): sal ammoniac, white feathery plates, as it sets out of the white smoke where
     # ammonia meets hydrogen chloride; germanium, lustrous grey-white lumps, as zone-refined bars break; grey selenium,
-    # steel-grey plates with a metallic face; calaverite, brassy blades, some paler, as it grows in Kalgoorlie's gold
-    # quartz; tellurium, brittle silver-white lumps
+    # steel-grey plates with a metallic face; tellurium, brittle silver-white lumps (calaverite is a gen_ore_items
+    # specimen since 0.137.0)
     'ammonium_chloride': ((0xEE, 0xEE, 0xEA), (-0.002, -0.012),
                           [('leaf', 2, 3), ('leaf_long', 7, 2), ('leaf', 9, 7), ('leaf_long', 1, 8), ('leaf', 5, 11)],
                           0),
@@ -677,9 +659,6 @@ CRYSTALS = {
     'grey_selenium': ((0x7C, 0x80, 0x88), (-0.002, -0.010),
                       [('flake', 2, 3), ('flake_long', 7, 2), ('flake', 9, 7), ('flake_long', 1, 8), ('flake', 5, 11)],
                       (0x8E, 0x8C, 0x92)),
-    'calaverite': ((0xCE, 0xC4, 0x92), (0.008, -0.006),
-                   [('leaf_long', 2, 2), ('leaf', 9, 3), ('leaf_long', 4, 7), ('leaf', 1, 11), ('leaf', 8, 11)],
-                   (0xE2, 0xDE, 0xCC)),
     'tellurium': ((0xBA, 0xBC, 0xC0), (-0.002, -0.010),
                   [('chunk', 2, 3), ('chunk_small', 9, 3), ('chunk_small', 11, 8), ('chunk', 1, 8), ('chunk_big', 5, 7)],
                   (0xD4, 0xD6, 0xDA)),
@@ -691,22 +670,8 @@ CRYSTALS = {
     'rhodium_salt': ((0x98, 0x2E, 0x38), (0.014, -0.004),
                      [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
                       ('chunk_small', 6, 7), ('chunk_small', 10, 9), ('chunk_small', 4, 11)], (0xB8, 0x50, 0x5A)),
-    # the hard metals (0.127.0): their ores, chromite black chunks with a brown cast and a metallic shine; pentlandite
-    # bronze-yellow chunks; molybdenite soft lead-grey flakes, faintly blue, as greasy as graphite; wolframite black-
-    # brown blades with a metallic shine. Ammonium perrhenate white rhombs; sodium tungstate white chunks; potassium
-    # fluoride small white chunks
-    'chromite': ((0x4C, 0x46, 0x46), (0.002, -0.006),
-                 [('chunk', 2, 3), ('chunk_small', 9, 3), ('chunk_small', 11, 8), ('chunk', 1, 8), ('chunk_big', 5, 7)],
-                 (0x6E, 0x64, 0x60)),
-    'pentlandite': ((0xC0, 0xA2, 0x5E), (0.010, -0.004),
-                    [('chunk_small', 3, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8),
-                     ('chunk_big', 5, 7)], (0xA0, 0x7C, 0x4E)),
-    'molybdenite': ((0x8C, 0x90, 0x9A), (-0.004, -0.010),
-                    [('flake', 2, 3), ('flake_long', 7, 2), ('flake', 9, 7), ('flake_long', 1, 8), ('flake', 5, 11)],
-                    (0xA4, 0xAA, 0xB6)),
-    'wolframite': ((0x5A, 0x52, 0x4E), (0.002, -0.006),
-                   [('leaf_long', 2, 2), ('leaf', 9, 3), ('leaf_long', 4, 7), ('leaf', 1, 11), ('leaf', 8, 11)],
-                   (0x7A, 0x70, 0x68)),
+    # the hard metals (0.127.0): ammonium perrhenate white rhombs; sodium tungstate white chunks; potassium fluoride
+    # small white chunks (their ores are gen_ore_items' specimens since 0.137.0)
     'ammonium_perrhenate': ((0xEE, 0xEE, 0xEA), (-0.002, -0.012),
                             [('rhomb_small', 3, 3), ('rhomb', 9, 2), ('rhomb_small', 11, 8), ('rhomb', 2, 8),
                              ('rhomb', 7, 8)], 0),
@@ -716,20 +681,10 @@ CRYSTALS = {
     'potassium_fluoride': ((0xEE, 0xEE, 0xEC), (-0.002, -0.010),
                            [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
                             ('chunk_small', 6, 7), ('chunk_small', 10, 9), ('chunk_small', 4, 11)], 0),
-    # the pegmatites (0.128.0): their minerals, spodumene pale sage laths, lepidolite lilac mica flakes with a pearly
-    # glint, pollucite glassy white chunks with a faint pink cast; the alums the clear double pyramids alums grow as,
+    # the pegmatites (0.128.0): the alums the clear double pyramids alums grow as,
     # potash alum's plain, the mixed alum's some faintly pink with rubidium, rubidium alum's a faint rose and caesium
     # alum's a faint blue (each the colour of its metal's flame, faint enough to read as white); the chlorides white
-    # chunks and cubes
-    'spodumene': ((0xB6, 0xC6, 0xAA), (-0.004, -0.008),
-                  [('leaf_long', 2, 2), ('leaf', 9, 3), ('leaf_long', 4, 7), ('leaf', 1, 11), ('leaf', 8, 11)],
-                  (0xD4, 0xDE, 0xC6)),
-    'lepidolite': ((0xB0, 0x8C, 0xC0), (0.004, -0.010),
-                   [('flake', 2, 3), ('flake_long', 7, 2), ('flake', 9, 7), ('flake_long', 1, 8), ('flake', 5, 11)],
-                   (0xC8, 0xAC, 0xD4)),
-    'pollucite': ((0xEA, 0xE2, 0xE4), (-0.002, -0.010),
-                  [('chunk', 2, 3), ('chunk_small', 9, 3), ('chunk_small', 11, 8), ('chunk', 1, 8),
-                   ('chunk_big', 5, 7)], (0xF2, 0xDA, 0xE0)),
+    # chunks and cubes (the minerals are gen_ore_items' specimens since 0.137.0)
     'lithium_chloride': ((0xF0, 0xF0, 0xEE), (-0.002, -0.010),
                          [('chunk_small', 2, 3), ('chunk_small', 7, 2), ('chunk_small', 11, 4), ('chunk_small', 1, 8),
                           ('chunk_small', 6, 7), ('chunk_small', 10, 9), ('chunk_small', 4, 11)], 0),
@@ -748,20 +703,10 @@ CRYSTALS = {
     'caesium_chloride': ((0xEC, 0xEE, 0xF2), (-0.002, -0.012),
                          [('rhomb_small', 3, 3), ('rhomb', 9, 2), ('rhomb_small', 11, 8), ('rhomb', 2, 8),
                           ('rhomb', 7, 8)], 0),
-    # the rare earths (0.129.0): the heavy sand's grains, zircon pale honey prisms with their pointed ends, monazite
-    # honey-brown to red-brown grains, xenotime a duller yellow-brown, columbite stubby black prisms with the bluish
-    # tarnish it takes (drawn a dark grey, not black, and blocky, so it is never taken for wolframite's brown blades,
-    # which come up with the same stream tin); tantalum's salt the white needles it crystallises as
+    # the rare earths (0.129.0): the heavy sand's zircon, pale honey prisms with their pointed ends (monazite, xenotime
+    # and columbite are gen_ore_items' specimens since 0.137.0); tantalum's salt the white needles it crystallises as
     'zircon': ((0xD6, 0xB4, 0x8A), (0.006, -0.006),
                [('pyramid', 1, 3), ('pyramid', 8, 1), ('pyramid', 10, 7), ('pyramid_big', 3, 6)], (0xEE, 0xDC, 0xBE)),
-    'monazite': ((0xB4, 0x70, 0x40), (0.010, -0.002),
-                 [('chunk_small', 3, 3), ('chunk', 8, 2), ('chunk', 1, 7), ('chunk_small', 11, 8), ('chunk_big', 5, 7)],
-                 (0xD0, 0x92, 0x5C)),
-    'xenotime': ((0xA6, 0x8A, 0x5E), (0.006, -0.004),
-                 [('rhomb_small', 2, 3), ('rhomb', 8, 2), ('rhomb', 2, 8), ('rhomb_small', 11, 8)], 0),
-    'columbite': ((0x4E, 0x52, 0x5A), (-0.004, -0.008),
-                  [('rhomb_small', 2, 3), ('rhomb', 8, 2), ('rhomb', 2, 8), ('rhomb_small', 11, 8)],
-                  (0x5C, 0x66, 0x80)),
     'potassium_tantalum_fluoride': ((0xF0, 0xF0, 0xEE), (-0.002, -0.010),
                                     [('leaf_long', 2, 2), ('leaf', 9, 3), ('leaf_long', 4, 7), ('leaf', 1, 11),
                                      ('leaf', 8, 11)], 0),
@@ -867,10 +812,6 @@ BEADS = {
     'sodamide': ((0xB8, 0xBA, 0xBE), (-0.004, -0.010),
                  [('granule', 3, 2), ('granule_small', 9, 2), ('granule_wide', 9, 6), ('granule', 1, 7),
                   ('granule_wide', 5, 8), ('granule_small', 11, 11), ('granule', 3, 11)], None),
-    # native bismuth (0.121.0): pinkish silver grains as they come out of the tin lode, some tarnished blue and gold
-    'native_bismuth': ((0xC8, 0xBA, 0xBE), (0.006, -0.010),
-                       [('granule', 4, 2), ('granule_wide', 9, 3), ('granule_small', 1, 7), ('granule', 6, 7),
-                        ('granule_wide', 10, 9), ('granule', 3, 11)], (0x86, 0x98, 0xD8)),
     # the earths (0.122.0): calcium chloride, white pellets as it's sold to dry the air; barium sulfide, the grey lumps
     # firing barite with the fire's carbon leaves (black ash, as the trade calls it), flecked white; strontium sulfide
     # the same, a little browner; beryllium pebbles, grey and metallic, as the magnesium reduction leaves them
@@ -1071,7 +1012,11 @@ _DRAWN = {}
 
 
 def texture(name):
-    """The item texture of the chemical `name`, drawn here."""
+    """The item texture of the chemical `name`, drawn here; the element goal's minerals are specimens drawn in
+    gen_ore_items (0.137.0)."""
+    import gen_ore_items
+    if name in gen_ore_items.SPECIMENS:
+        return gen_ore_items.texture(name)
     if not _DRAWN:
         _DRAWN.update(items())
     return _DRAWN[name]
