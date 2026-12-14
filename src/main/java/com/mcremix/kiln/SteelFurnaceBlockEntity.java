@@ -67,6 +67,11 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * fuel burns twice as hot and its ceiling is a level higher. Short of oxygen, the fire burns as it would without, and
  * unlit, oxygen piped in escapes out of the front. A job that takes oxygen as its second fluid, the ammonia burner,
  * fills its tank first.
+ * <p>
+ * Hot blast (0.142.0) piped into its front, sides or top goes to its fire too, as much as its fuel needs:
+ * {@link #HOT_BLAST_PER_FUEL} mB for every mB of fuel, reckoned as oxygen is, lifts its fuel's ceiling a level, as
+ * Siemens's regenerators lifted the open hearth's, but gives no more heat for each mB of fuel; with oxygen it adds
+ * nothing. Unlit, it takes none, so a stove's pipe backs up.
  */
 public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 	public static final int FEED_CAPACITY = 4000, PRODUCT_CAPACITY = 4000;
@@ -74,6 +79,8 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 	public static final int FLOW_WINDOW = 20;
 	/** mB of fuel a mB of oxygen piped in enriches. */
 	public static final int FUEL_PER_OXYGEN = 2;
+	/** mB of hot blast a mB of fuel takes to burn a level hotter (0.142.0). */
+	public static final int HOT_BLAST_PER_FUEL = 4;
 	/** Liquid fuel piped in unlit pools inside until there is a bucket's worth to pour out of the front. */
 	public static final int POOL_CAPACITY = 1000;
 	/** The most fuel counted in a tick, so the sums cannot overflow however much a pipe pushes in to be lost. */
@@ -115,6 +122,10 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 	private final int[] oxygenArrived = new int[FLOW_WINDOW + 1];
 	/** Whether its fire had oxygen enough, over the last second, to burn twice as hot. */
 	private boolean enriched;
+	/** mB of hot blast piped in for its fire each of the last ticks, by game time (0.142.0). */
+	private final int[] hotBlastArrived = new int[FLOW_WINDOW + 1];
+	/** Whether its fire had hot blast enough, over the last second, to burn a level hotter. */
+	private boolean preheated;
 	private long arrivedTo = Long.MIN_VALUE / 2;
 	/** mB a tick piped in while lit over the last second, as of its last tick, and the heat a tick it gave. */
 	private float flow, heatFlow;
@@ -175,13 +186,17 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 			mb += arrived[slot(arrivedTo - t)];
 			heatIn += heatArrived[slot(arrivedTo - t)];
 		}
-		float oxygen = 0;
-		for (int t = 1; t <= FLOW_WINDOW; t++)
+		float oxygen = 0, hotBlast = 0;
+		for (int t = 1; t <= FLOW_WINDOW; t++) {
 			oxygen += oxygenArrived[slot(arrivedTo - t)];
+			hotBlast += hotBlastArrived[slot(arrivedTo - t)];
+		}
 		// a twentieth short still counts, so a mB rounded away, or fuel coming a tick late, never puts it out
 		boolean rich = mb > 0 && oxygen * FUEL_PER_OXYGEN >= mb * (1 - 1f / FLOW_WINDOW) - 1e-3f;
-		if (rich != enriched) {
+		boolean warm = mb > 0 && hotBlast >= mb * HOT_BLAST_PER_FUEL * (1 - 1f / FLOW_WINDOW) - 1e-3f;
+		if (rich != enriched || warm != preheated) {
 			enriched = rich;
+			preheated = warm;
 			queueSync();
 		}
 		mb /= FLOW_WINDOW;
@@ -208,16 +223,47 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 		return enriched ? heatFlow * 2 : heatFlow;
 	}
 
-	/** The hottest its fuel burns: a level higher with oxygen enough. */
+	/** The hottest its fuel burns: a level higher with oxygen or hot blast enough, the two never adding up. */
 	private HeatLevel ceiling() {
 		if (burning == null)
 			return HeatLevel.COLD;
-		return enriched ? burning.ceiling().hotter() : burning.ceiling();
+		return enriched || preheated ? burning.ceiling().hotter() : burning.ceiling();
 	}
 
 	/** Whether its fire has oxygen enough to burn twice as hot. */
 	public boolean enriched() {
 		return isLit() && enriched;
+	}
+
+	/** Whether its fire has hot blast enough to burn a level hotter (0.142.0). */
+	public boolean preheated() {
+		return isLit() && preheated;
+	}
+
+	/**
+	 * Hot blast piped in at its front, sides or top (0.142.0): lit, it takes only what its fuel needs,
+	 * {@link #HOT_BLAST_PER_FUEL} mB for every mB of fuel over the last second; unlit, none.
+	 */
+	private int takeHotBlast(FluidStack resource, FluidAction action) {
+		if (resource.isEmpty() || !isLit())
+			return 0;
+		catchUp();
+		long fuel = 0, blast = 0;
+		for (int t = 0; t < FLOW_WINDOW; t++) {
+			fuel += arrived[slot(arrivedTo - t)];
+			blast += hotBlastArrived[slot(arrivedTo - t)];
+		}
+		// hot blast can come before this tick's fuel: until that fuel is in, the tick before the window stands in for it
+		if (arrived[slot(arrivedTo)] == 0)
+			fuel += arrived[slot(arrivedTo - FLOW_WINDOW)];
+		int wanted = (int) Math.max(0, Math.min(resource.getAmount(), fuel * HOT_BLAST_PER_FUEL - blast));
+		if (wanted > 0 && action.execute())
+			hotBlastArrived[slot(arrivedTo)] += wanted;
+		return wanted;
+	}
+
+	private static boolean hotBlast(FluidStack stack) {
+		return !stack.isEmpty() && stack.getFluid().isSame(Chemical.HOT_BLAST.fluid());
 	}
 
 	/**
@@ -306,6 +352,7 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 			arrived[slot(t)] = 0;
 			heatArrived[slot(t)] = 0;
 			oxygenArrived[slot(t)] = 0;
+			hotBlastArrived[slot(t)] = 0;
 		}
 		arrivedTo = now;
 	}
@@ -486,7 +533,8 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 			Arrays.fill(arrived, 0);
 			Arrays.fill(heatArrived, 0);
 			Arrays.fill(oxygenArrived, 0);
-			enriched = false;
+			Arrays.fill(hotBlastArrived, 0);
+			enriched = preheated = false;
 			flow = heatFlow = 0;
 			if (!value)
 				burning = null;
@@ -779,6 +827,9 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 		if (enriched())
 			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace.oxygen",
 				ceiling().displayName()).withStyle(ChatFormatting.AQUA)));
+		else if (preheated())
+			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace.hot_blast",
+				ceiling().displayName()).withStyle(ChatFormatting.GOLD)));
 		if (isRich()) {
 			tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.steel_furnace.rich",
 				burning.maxFlow()).withStyle(ChatFormatting.GOLD)));
@@ -892,6 +943,7 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 		tag.putFloat("Flow", flow);
 		tag.putFloat("HeatFlow", heatFlow);
 		tag.putBoolean("Enriched", enriched);
+		tag.putBoolean("Preheated", preheated);
 		tag.put("Pool", pool.writeToNBT(new CompoundTag()));
 		if (escaping != null)
 			tag.putInt("Escaping", SteelFurnaceFuels.FUELS.indexOf(escaping));
@@ -915,6 +967,7 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 		flow = tag.getFloat("Flow");
 		heatFlow = tag.getFloat("HeatFlow");
 		enriched = tag.getBoolean("Enriched");
+		preheated = tag.getBoolean("Preheated");
 		pool.readFromNBT(tag.getCompound("Pool"));
 		escaping = fuel(tag, "Escaping");
 		blocked = tag.getBoolean("Blocked");
@@ -1068,10 +1121,12 @@ public class SteelFurnaceBlockEntity extends KilnBlockEntity {
 		 * What a recipe takes first goes into the feed tank, and what one takes second into the second feed tank; what
 		 * the job in hand, or the catalyst in the chamber, takes second goes there though another recipe takes it first
 		 * ({@link SteelFurnaceBlockEntity#takesCoFeed}). Oxygen goes to the fire, but for what the job in hand takes
-		 * second.
+		 * second, and hot blast goes only to the fire (0.142.0).
 		 */
 		@Override
 		public int fill(FluidStack resource, FluidAction action) {
+			if (hotBlast(resource))
+				return takeHotBlast(resource, action);
 			if (oxygen(resource)) {
 				int job = !feed.isEmpty() && coFeed.isFluidValid(resource) ? coFeed.fill(resource, action) : 0;
 				return job + takeOxygen(new FluidStack(resource, resource.getAmount() - job), action);

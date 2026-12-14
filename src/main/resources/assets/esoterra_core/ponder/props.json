@@ -119,6 +119,23 @@
       6
     ]
   ],
+  "beehive_oven/hot_blast": [
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      1
+    ]
+  ],
   "beehive_oven/intro": [
     [
       6,
@@ -222,6 +239,23 @@
       8,
       3,
       8
+    ]
+  ],
+  "blast_furnace/thermal_black": [
+    [
+      6,
+      1,
+      1
+    ],
+    [
+      6,
+      2,
+      1
+    ],
+    [
+      6,
+      3,
+      1
     ]
   ],
   "coil_winder/intro": [

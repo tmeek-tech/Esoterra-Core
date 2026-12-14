@@ -53,6 +53,8 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.ItemStackHandler;
@@ -64,11 +66,14 @@ import net.minecraftforge.items.ItemStackHandler;
  * what is done comes out of the rest of the footing.
  * <p>
  * Its fire burns in the firebox once lit, as a Furnace's does: coal and charcoal Hot, Coal Coke Searing, and a Bellows
- * blowing into its footing fans it a level hotter, up to Searing, and makes it heat twice as fast on twice the fuel. Its
- * brickwork takes its heat slowly, about a level every half minute ({@link #RISE}), and gives it up slowly once the fire
- * is out ({@link #LOSS}), firing on as it cools (Taran's seventh card). Its own heat never passes Searing; a superheated
- * blaze burner or a hot electric heater under its hearth makes it Blazing (the second card), as heat from underneath
- * passes up through a Furnace.
+ * blowing into its footing fans it a level hotter, up to Searing, and makes it heat twice as fast on twice the fuel. Hot
+ * blast piped into its footing (0.142.0, Taran: "Could the hot blast stove be reused somewhere else so it's not just a
+ * single purpose machine?") fans it a level hotter on up to Blazing, heating twice as fast on no more fuel than it
+ * burns unfanned, as Neilson's hot blast saved a furnace's fuel: {@link #HOT_BLAST_TAKES} mB a tick, reckoned over the
+ * last second. Its brickwork takes its heat slowly, about a level every half minute ({@link #RISE}), and gives it up
+ * slowly once the fire is out ({@link #LOSS}), firing on as it cools (Taran's seventh card). Without hot blast its own
+ * heat never passes Searing; a superheated blaze burner or a hot electric heater under its hearth makes it Blazing (the
+ * second card), as heat from underneath passes up through a Furnace.
  * <p>
  * Sixteen places on its chamber floor take four pieces each, sixty-four in all (the fifth card), and every place fires
  * its piece alongside the rest, as they come (the eighth): pieces put in spread out over the floor before they stack.
@@ -84,8 +89,11 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 	public static final int CHAMBER_SLOTS = 16, PER_SLOT = 4, TRAY_SLOTS = 9;
 	/** °C: the air about it. */
 	public static final float ROOM = 20;
-	/** °C its brickwork is drawn to by a fire this hot: each short of the next level, so a level's fire keeps that level. */
-	public static final float WARM_FIRE = 350, HOT_FIRE = 560, SEARING_FIRE = 1000;
+	/**
+	 * °C its brickwork is drawn to by a fire this hot: each short of the next level, so a level's fire keeps that level.
+	 * Only hot blast makes its own fire Blazing (0.142.0).
+	 */
+	public static final float WARM_FIRE = 350, HOT_FIRE = 560, SEARING_FIRE = 1000, BLAZING_FIRE = 1400;
 	/** °C a tick its brickwork warms while its fire is hotter than it: 200 °C, a level, in about half a minute. */
 	public static final float RISE = 0.35f;
 	/**
@@ -95,6 +103,11 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 	public static final float LOSS = 0.0004f;
 	/** How much faster than a Furnace a big oven's fire eats its fuel. */
 	public static final int BURN_RATE = 2;
+	/**
+	 * mB of hot blast a tick its fire takes through its footing (0.142.0), reckoned over the last {@link #HOT_BLAST_WINDOW}
+	 * ticks: what one hot blast stove makes of an encased fan at 256 RPM.
+	 */
+	public static final int HOT_BLAST_TAKES = 16, HOT_BLAST_WINDOW = 20;
 
 	public enum SlotState {
 		IDLE, FIRING, TOO_COLD, BLOCKED
@@ -145,6 +158,7 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 	private final LazyOptional<IItemHandler> chamberCap = LazyOptional.of(Charging::new);
 	private final LazyOptional<IItemHandler> fuelCap = LazyOptional.of(() -> new Restricted(firebox, true, false));
 	private final LazyOptional<IItemHandler> trayCap = LazyOptional.of(() -> new Restricted(tray, false, true));
+	private final LazyOptional<IFluidHandler> tuyereCap = LazyOptional.of(Tuyeres::new);
 
 	private final KilnProcessing[] cached = new KilnProcessing[CHAMBER_SLOTS];
 	private final Item[] cachedFor = new Item[CHAMBER_SLOTS];
@@ -164,8 +178,13 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 	protected float bricks = ROOM, target = ROOM;
 	/** How hot the gas its charge gives off keeps it, burning inside: Cold when nothing gives off a gas that burns. */
 	protected HeatLevel gas = HeatLevel.COLD;
-	/** A bellows is blowing into its burning fire. */
+	/** A bellows is blowing into its burning fire, and no hot blast. */
 	protected boolean boosted;
+	/** Hot blast is blowing into its burning fire (0.142.0): a level hotter, on up to Blazing. */
+	protected boolean hotBlasted;
+	/** mB of hot blast piped into its footing each of the last ticks, this one included, by game time. */
+	private final int[] hotBlastArrived = new int[HOT_BLAST_WINDOW + 1];
+	private long hotBlastTo = Long.MIN_VALUE / 2;
 	/** What a boiler on its chimney mouth gets, in Create's boiler heat; NaN until the first server tick works it out. */
 	protected float boilerHeat = Float.NaN;
 	/** What a basin on its chimney mouth gets, as a blaze burner's heat. */
@@ -289,10 +308,12 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 	/**
 	 * Burns the fuel in the firebox while it is lit, whatever there is to fire, and warms or cools the brickwork toward
 	 * what burns in it: the fire, fanned or not, or the gas its charge gives off, whichever is hotter. Once the last of
-	 * its fuel has burnt the fire goes out, and the brickwork cools.
+	 * its fuel has burnt the fire goes out, and the brickwork cools. Hot blast fans it in place of a bellows: the two
+	 * never add up.
 	 */
 	private void tickFire() {
-		boolean blown = level.getGameTime() - lastBlown <= 2;
+		boolean hot = hotBlastFull();
+		boolean blown = !hot && level.getGameTime() - lastBlown <= 2;
 		if (lit && !hasAir())
 			goOut();
 		if (lit) {
@@ -302,12 +323,15 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 				goOut();
 		}
 		boolean burning = isBurningFuel();
-		HeatLevel fire = burning ? (blown ? fuelHeat.boostedByBellows() : fuelHeat) : HeatLevel.COLD;
-		if (fire.isAtLeast(HeatLevel.BLAZING))
+		HeatLevel fire = !burning ? HeatLevel.COLD
+			: hot ? fuelHeat.boostedByHotBlast() : blown ? fuelHeat.boostedByBellows() : fuelHeat;
+		// only hot blast takes its own fire past Searing
+		if (!hot && fire.isAtLeast(HeatLevel.BLAZING))
 			fire = HeatLevel.SEARING;
-		boolean nowBoosted = burning && blown;
-		if (nowBoosted != boosted) {
+		boolean nowBoosted = burning && blown, nowHot = burning && hot;
+		if (nowBoosted != boosted || nowHot != hotBlasted) {
 			boosted = nowBoosted;
+			hotBlasted = nowHot;
 			syncQueued = true;
 		}
 		float newTarget = targetOf(HeatLevel.max(fire, gas));
@@ -316,7 +340,7 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 			syncQueued = true;
 		}
 		if (bricks < target)
-			bricks = Math.min(target, bricks + RISE * (nowBoosted ? 2 : 1));
+			bricks = Math.min(target, bricks + RISE * (nowBoosted || nowHot ? 2 : 1));
 		else
 			bricks = target + (bricks - target) * (1 - LOSS);
 	}
@@ -327,8 +351,60 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 			case COLD -> ROOM;
 			case WARM -> WARM_FIRE;
 			case HOT -> HOT_FIRE;
-			case SEARING, BLAZING -> SEARING_FIRE;
+			case SEARING -> SEARING_FIRE;
+			case BLAZING -> BLAZING_FIRE;
 		};
+	}
+
+	// ------------------------------------------------------------------------------------------------ hot blast
+
+	private static int hotBlastSlot(long tick) {
+		return (int) Math.floorMod(tick, HOT_BLAST_WINDOW + 1);
+	}
+
+	/** Brings the record of hot blast piped in up to this tick: every tick since the last one starts with none. */
+	private void catchUpHotBlast() {
+		long now = level == null ? 0 : level.getGameTime();
+		if (now <= hotBlastTo)
+			return;
+		for (long t = Math.max(hotBlastTo + 1, now - HOT_BLAST_WINDOW); t <= now; t++)
+			hotBlastArrived[hotBlastSlot(t)] = 0;
+		hotBlastTo = now;
+	}
+
+	/**
+	 * Whether the last whole second brought its fire all the hot blast it takes; a twentieth short still counts, so a pump
+	 * pushing it a tick late never cools it.
+	 */
+	private boolean hotBlastFull() {
+		catchUpHotBlast();
+		long mb = 0;
+		for (int t = 1; t <= HOT_BLAST_WINDOW; t++)
+			mb += hotBlastArrived[hotBlastSlot(hotBlastTo - t)];
+		return mb >= (long) HOT_BLAST_TAKES * (HOT_BLAST_WINDOW - 1);
+	}
+
+	/**
+	 * Hot blast piped into its footing: only while its fire burns fuel, and only as much as its fire takes, so a stove's
+	 * pipe backs up rather than blowing its hot blast through a cold oven.
+	 */
+	private int takeHotBlast(FluidStack resource, FluidAction action) {
+		if (resource.isEmpty() || !resource.getFluid().isSame(Chemical.HOT_BLAST.fluid()) || level == null
+			|| !isBurningFuel())
+			return 0;
+		catchUpHotBlast();
+		long mb = 0;
+		for (int t = 0; t < HOT_BLAST_WINDOW; t++)
+			mb += hotBlastArrived[hotBlastSlot(hotBlastTo - t)];
+		int wanted = (int) Math.max(0, Math.min(resource.getAmount(), (long) HOT_BLAST_TAKES * HOT_BLAST_WINDOW - mb));
+		if (wanted > 0 && action.execute())
+			hotBlastArrived[hotBlastSlot(hotBlastTo)] += wanted;
+		return wanted;
+	}
+
+	/** Whether hot blast fans its burning fire. */
+	public boolean isHotBlasted() {
+		return hotBlasted;
 	}
 
 	/** The heat under its hearth, which passes up through it as through a Furnace. */
@@ -936,7 +1012,10 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 		if (heat != own)
 			tooltip.add(line(Component.translatable("esoterra_core.goggles.beehive_oven.below", heat.displayName())
 				.withStyle(ChatFormatting.GRAY)));
-		if (boosted)
+		if (hotBlasted)
+			tooltip.add(line(Component.translatable("esoterra_core.goggles.beehive_oven.hot_blast",
+				fuelHeat.boostedByHotBlast().displayName()).withStyle(ChatFormatting.GOLD)));
+		else if (boosted)
 			tooltip.add(line(Component.translatable(fuelHeat.boostedByBellows() != fuelHeat
 				? "esoterra_core.goggles.beehive_oven.fanned_hotter" : "esoterra_core.goggles.beehive_oven.fanned")
 				.withStyle(ChatFormatting.GOLD)));
@@ -1006,7 +1085,7 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 		if (bricks < target - 1) {
 			float next = HeatLevel.byId(own.ordinal() + 1) == own ? Float.NaN : threshold(own.hotter());
 			if (!Float.isNaN(next) && next <= target) {
-				int seconds = Math.max(1, Math.round((next - bricks) / (RISE * (boosted ? 2 : 1)) / 20));
+				int seconds = Math.max(1, Math.round((next - bricks) / (RISE * (boosted || hotBlasted ? 2 : 1)) / 20));
 				return Component.translatable("esoterra_core.goggles.beehive_oven.heating", celsius,
 					own.hotter().displayName(), seconds);
 			}
@@ -1082,6 +1161,7 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 		tag.putFloat("Target", target);
 		tag.putInt("Gas", gas.ordinal());
 		tag.putBoolean("Boosted", boosted);
+		tag.putBoolean("HotBlasted", hotBlasted);
 		if (!Float.isNaN(boilerHeat))
 			tag.putFloat("BoilerHeat", boilerHeat);
 		tag.putInt("BasinHeat", basinHeat.ordinal());
@@ -1115,6 +1195,7 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 		target = tag.contains("Target") ? tag.getFloat("Target") : ROOM;
 		gas = HeatLevel.byId(tag.getInt("Gas"));
 		boosted = tag.getBoolean("Boosted");
+		hotBlasted = tag.getBoolean("HotBlasted");
 		boilerHeat = tag.contains("BoilerHeat") ? tag.getFloat("BoilerHeat") : Float.NaN;
 		basinHeat = BlazeBurnerBlock.HeatLevel.byIndex(
 			Math.min(tag.getInt("BasinHeat"), BlazeBurnerBlock.HeatLevel.values().length - 1));
@@ -1129,9 +1210,12 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 
 	/**
 	 * What a funnel, chute, hopper or arm at one of its parts reaches: fuel at the firebox, what is done at the rest of
-	 * the footing, and the chamber everywhere above the footing, the door and the chimney mouth among it.
+	 * the footing, and the chamber everywhere above the footing, the door and the chimney mouth among it. A pipe reaches
+	 * its fire at any of its footing (0.142.0), for hot blast.
 	 */
 	public <T> LazyOptional<T> partCapability(Capability<T> cap, int part) {
+		if (cap == ForgeCapabilities.FLUID_HANDLER)
+			return part >= 0 && BeehiveOven.course(part) == 0 ? tuyereCap.cast() : LazyOptional.empty();
 		if (cap != ForgeCapabilities.ITEM_HANDLER || part < 0)
 			return LazyOptional.empty();
 		if (part == BeehiveOven.FIREBOX)
@@ -1144,7 +1228,8 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 	@Nonnull
 	@Override
 	public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
-		if (cap == ForgeCapabilities.ITEM_HANDLER) {
+		if (cap == ForgeCapabilities.ITEM_HANDLER
+			|| cap == ForgeCapabilities.FLUID_HANDLER && (side == null || side.getAxis().isHorizontal())) {
 			BeehiveOvenBlockEntity core = core();
 			if (core != null && !core.isRemoved()) {
 				LazyOptional<T> found = core.partCapability(cap, part());
@@ -1161,6 +1246,48 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 		chamberCap.invalidate();
 		fuelCap.invalidate();
 		trayCap.invalidate();
+		tuyereCap.invalidate();
+	}
+
+	/** Its footing as pipes see it: hot blast goes in to its fire ({@link #takeHotBlast}); it keeps none, and gives none. */
+	private class Tuyeres implements IFluidHandler {
+		@Override
+		public int getTanks() {
+			return 1;
+		}
+
+		@Nonnull
+		@Override
+		public FluidStack getFluidInTank(int tank) {
+			return FluidStack.EMPTY;
+		}
+
+		@Override
+		public int getTankCapacity(int tank) {
+			return HOT_BLAST_TAKES * HOT_BLAST_WINDOW;
+		}
+
+		@Override
+		public boolean isFluidValid(int tank, @Nonnull FluidStack stack) {
+			return stack.getFluid().isSame(Chemical.HOT_BLAST.fluid());
+		}
+
+		@Override
+		public int fill(FluidStack resource, FluidAction action) {
+			return takeHotBlast(resource, action);
+		}
+
+		@Nonnull
+		@Override
+		public FluidStack drain(FluidStack resource, FluidAction action) {
+			return FluidStack.EMPTY;
+		}
+
+		@Nonnull
+		@Override
+		public FluidStack drain(int maxDrain, FluidAction action) {
+			return FluidStack.EMPTY;
+		}
 	}
 
 	/** The chamber as automation sees it: pieces put in spread over the floor ({@link #spread}); nothing comes out. */

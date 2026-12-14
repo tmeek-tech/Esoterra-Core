@@ -534,6 +534,25 @@ c.q('hot_blast', 3, 2, 'Hot Blast', 'Twice the iron on the same coke', [
 	"@Ponder: the hot blast stove.",
 ], [look('esoterra_core:hot_blast_stove[lit=true]', 'Look at a lit Hot Blast Stove', 'esoterra_core:hot_blast_stove')],
 	deps=['blast_furnace'])
+# (0.142.0) the stove's other uses, Taran's "so it's not just a single purpose machine": its blast for an oven or a
+# Steel Furnace, and cracking gas while shut
+c.q('hot_blast_oven', 4, 2, 'Hot Blast to Spare', 'Blazing on coke', [
+	"Pipe hot blast into a Beehive Oven's footing and its fire burns a level hotter, so coke reaches {Blazing} on no "
+	"more fuel. A Steel Furnace fed 4 mB of it for every mB of fuel burns a level hotter too, as with oxygen, though "
+	"the two don't add up.",
+	"Preheated air is how open-hearth furnaces got hot enough to melt steel, from 1865 into the 1990s: their flue "
+	"heated a chamber of brick, then the air came in through it.",
+	"@Ponder: the hot blast stove.",
+], [look('esoterra_core:beehive_oven[heat=4]', 'Look at a Blazing Beehive Oven', 'esoterra_core:beehive_oven')],
+	deps=['hot_blast', 'hearth:searing'])
+c.q('thermal_black', 3, 3, 'Thermal Black', "The stove's second trade", [
+	"Shut a Hot Blast Stove with a redstone signal and its burner and air stop. Fuel gas or methane piped in then "
+	"cracks on bricks over 900 °C into hydrogen, drawn off under the plinth, and Carbon Black, which a hopper under "
+	"it collects. Once the bricks cool, cut the signal and they light the gas again.",
+	"A patent of 1916 made it just so, in brick heated by burning gas and then fed gas alone. Rubber filled with "
+	"carbon black wears far longer, which is why tyres are black. It makes black dye too.",
+	"@Ponder: the hot blast stove.",
+], [item('esoterra_core:carbon_black')], deps=['hot_blast', 'oil_and_air:cracking'])
 c.q('bessemer', 5, 1, 'The Bessemer Converter', 'Blow the carbon out', [
 	"Bessemer's converter, patented in 1856, made steel cheap, blowing a charge in about twenty minutes where "
 	"cementation took a week, and it needs no fire. Fill it with molten pig iron and blow air through it: the carbon "

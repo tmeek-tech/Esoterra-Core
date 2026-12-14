@@ -315,6 +315,9 @@ POWDERS = {
     # down, a little crystalline; osmium a blue-grey powder, as the metal is the bluest of the white metals, in two heaps;
     # ruthenium a plainer steel grey
     'black_residue': ((0x5C, 0x5A, 0x5E), (0.000, -0.008), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.20, {'glints': 6}),
+    # the hot blast stove's (0.142.0): carbon black, the soot it cracks out of methane, a soft dark grey heaped round
+    # and fluffy, matte with no glint, a clump or two caked in it
+    'carbon_black': ((0x4C, 0x4C, 0x50), (0.000, -0.010), [(8, 4, 9, 13, 6.8, 6.8, 1.8)], 0.08, {'clumps': 2}),
     'iridium_oxide': ((0x5A, 0x62, 0x78), (-0.002, -0.012), [(8, 3, 8, 13, 6.2, 6.2, 1.0)], 0.14, {'clumps': 3}),
     'platinum_salt': ((0xEC, 0xD2, 0x4A), (0.012, -0.002), [(8, 3, 8, 13, 6.2, 6.4, 1.0)], 0.12, {'glints': 3}),
     'osmium_powder': ((0x80, 0x8C, 0xA2), (-0.004, -0.012),

@@ -50,6 +50,13 @@ public class ModItems {
 	public static final ItemEntry<Item> PIG_IRON = REGISTRATE.item("pig_iron", Item::new)
 		.register();
 
+	/**
+	 * Carbon black (0.142.0): the soft grey soot a hot blast stove cracks out of methane or fuel gas, shut, as the
+	 * thermal black process made it. Tyres take it to wear longer, and it is a black dye.
+	 */
+	public static final ItemEntry<Item> CARBON_BLACK = REGISTRATE.item("carbon_black", Item::new)
+		.register();
+
 	public static final ItemEntry<Item> STEEL_NUGGET = REGISTRATE.item("steel_nugget", Item::new)
 		.register();
 

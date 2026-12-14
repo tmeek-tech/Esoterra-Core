@@ -809,6 +809,8 @@ def textures():
     save(lining(), 'lining')
     save(mouth_floor(), 'mouth_floor')
     G.save_png(G.create_item_texture('ingot', PIG_IRON_SHADES), G.asset('textures', 'item', 'pig_iron.png'))
+    import gen_chem_items  # the carbon black a shut stove cracks out of methane (0.142.0), a heap of powder
+    G.save_png(gen_chem_items.texture('carbon_black'), G.asset('textures', 'item', 'carbon_black.png'))
 
 
 # ------------------------------------------------------------------------------------------------ geometry
@@ -1244,6 +1246,8 @@ def models():
         'display': R.display(1, 8, 0.625, 225)})
     G.write_json(G.asset('models', 'item', 'pig_iron.json'),
                  {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'esoterra_core:item/pig_iron'}})
+    G.write_json(G.asset('models', 'item', 'carbon_black.json'),
+                 {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'esoterra_core:item/carbon_black'}})
 
 
 # A blockstate turns a model's faces but not the shading an OBJ model bakes into its colours, so a smooth model turned a
@@ -1359,6 +1363,18 @@ def data():
             'type': 'esoterra_core:blast_furnace', 'ingredients': [ingredient],
             'results': [{'fluid': 'esoterra_core:molten_pig_iron', 'amount': iron}]})
 
+    # carbon black (0.142.0), cracked out of methane by a shut stove: a tyre takes two in place of two of its six
+    # rubber, as Goodrich's tyres took it from about 1912 to wear several times longer, and it is a black dye, as
+    # lampblack was
+    G.recipe('compacting/tyre_from_carbon_black', {
+        'type': 'create:compacting', 'heatRequirement': 'heated',
+        'ingredients': [G.item('esoterra_core:rubber')] * 4 + [G.item('esoterra_core:carbon_black')] * 2
+        + [G.item('esoterra_core:steel_nugget')] * 2,
+        'results': [G.item('esoterra_core:tyre')]})
+    G.recipe('black_dye_from_carbon_black', {
+        'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'group': 'black_dye',
+        'ingredients': [G.item('esoterra_core:carbon_black')], 'result': G.item('minecraft:black_dye')})
+
     # top gas poisons and slows whoever breathes it (BlastFurnaceGasCloud); armour does nothing for it
     G.write_json(G.data('esoterra_core', 'damage_type', 'blast_furnace_gas.json'),
                  {'message_id': 'esoterra_core.blast_furnace_gas', 'scaling': 'when_caused_by_living_non_player',
@@ -1456,6 +1472,14 @@ def ponder():
     to (5, 1, 3); its shaft into its west side from (2, 2, 3), turned by a creative motor at (1, 2, 3); an encased fan
     against its east side, its wind box, at (4, 2, 3), blowing west, a creative motor at (5, 2, 3) behind it; and a depot
     under its lip at (3, 1, 2).
+
+    blast_furnace/thermal_black (0.142.0), 7 by 7: a stove faced west from (1, 2, 4) to (2, 8, 5), at the back right so
+    its top clears the title, and up a block so its plinth can be drawn from below: industrial iron under two of its
+    plinth's corners at (1, 1, 4) and (2, 1, 5); under the others a hopper at (1, 1, 5), into a chest at (0, 1, 5), and
+    a steel pipe at (2, 1, 4) out of the plinth's underside, north through a steel pump at (2, 1, 3) into a steel tank
+    two high at (2, 1, 2) for the hydrogen; a lever on the plinth's west side at (0, 2, 4), beside the burner; and
+    methane out of a steel tank two high at (5, 1, 5), west through a steel pump at (4, 1, 5) and up a steel pipe at
+    (3, 1, 5) into the plinth's east side from (3, 2, 5).
     """
     b = {}
     G.plate(b, 9, 'plant')
@@ -1509,6 +1533,29 @@ def ponder():
     G.lamp_post(b, 6, 6)
     G.save_structure('blast_furnace/converter', (7, 5, 7), b)
 
+    b = {}
+    G.plate(b, 7, 'plant')
+    stove_blocks(b, (1, 2, 4), 'west')
+    b[(1, 1, 4)] = SUPPORT
+    b[(2, 1, 5)] = SUPPORT
+    b[(1, 1, 5)] = ('minecraft:hopper', {'facing': 'west', 'enabled': 'true'})
+    b[(0, 1, 5)] = ('minecraft:chest', {'facing': 'west', 'type': 'single', 'waterlogged': 'false'})
+    b[(2, 1, 4)] = pipe('up', 'north')
+    b[(2, 1, 3)] = pump('north')
+    b[(0, 2, 4)] = ('minecraft:lever', {'face': 'wall', 'facing': 'west', 'powered': 'false'})
+    b[(4, 1, 5)] = pump('west')
+    b[(3, 1, 5)] = pipe('east', 'up')
+    b[(3, 2, 5)] = pipe('down', 'west')
+    for x, z, fluid, amount in ((2, 2, None, 0), (5, 5, 'esoterra_core:methane', 12000)):
+        for y in (1, 2):
+            b[(x, y, z)] = ('esoterra_core:steel_fluid_tank',
+                            {'top': 'true' if y == 2 else 'false', 'bottom': 'true' if y == 1 else 'false',
+                             'shape': 'plain'},
+                            G.tank_nbt((x, y, z), (x, 1, z), 1, 2, fluid, amount, be='esoterra_core:steel_fluid_tank',
+                                       window=False))
+    G.lamp_post(b, 6, 1)
+    G.save_structure('blast_furnace/thermal_black', (7, 10, 7), b)
+
 
 # ------------------------------------------------------------------------------------------------ text
 
@@ -1558,12 +1605,22 @@ def lang():
             '_900 °C_.'),
         'block.esoterra_core.hot_blast_stove.tooltip.condition1': 'Hot blast',
         'block.esoterra_core.hot_blast_stove.tooltip.behaviour1': (
-            'Pipe it into a bosh with _steel_ pipes: it smelts _twice as fast_ on the same coke. A stove takes a mB of '
-            'top gas for every _4_ of hot blast it gives.'),
+            'Pipe it with _steel_ pipes into a _bosh_, which smelts _twice as fast_ on the same coke; a _Beehive '
+            'Oven\'s footing_, whose fire it fans a level hotter, up to _Blazing_; or a _Steel Furnace_, whose fuel '
+            'burns a level hotter. A stove takes a mB of top gas for every _4_ of hot blast it gives.'),
         'block.esoterra_core.hot_blast_stove.tooltip.condition2': 'Lighting',
         'block.esoterra_core.hot_blast_stove.tooltip.behaviour2': (
             'Light it with _flint and steel_. Out of gas the flame goes out, but bricks still over _600 °C_ light the '
             'next gas themselves. A _shovel_ puts it out for good.'),
+        'block.esoterra_core.hot_blast_stove.tooltip.condition3': 'Cracking',
+        'block.esoterra_core.hot_blast_stove.tooltip.behaviour3': (
+            'A _redstone_ signal into its plinth shuts its burner and air. Shut and over _900 °C_, it cracks _methane_ '
+            'or _fuel gas_ into _hydrogen_, drawn off _under_ its plinth, and _carbon black_, taken out of its plinth. '
+            'With the signal off, hot bricks light it again.'),
+        'item.esoterra_core.carbon_black': 'Carbon Black',
+        'item.esoterra_core.carbon_black.tooltip.summary': (
+            'Soot cracked out of _methane_ or _fuel gas_ by a shut _hot blast stove_. Tyres take it in place of some '
+            'rubber, and it makes _black dye_.'),
         'block.esoterra_core.bessemer_converter.tooltip.summary': (
             'Blows molten _pig iron_ into _steel_, 18 ingots at a time. Fill it _upright_ from the taphole, a crucible '
             'or a bucket.'),
@@ -1578,6 +1635,7 @@ def lang():
         'esoterra_core.blast_furnace.no_air': 'Nothing burns without air',
         'esoterra_core.blast_furnace.no_coke': 'Charge some coke first',
         'esoterra_core.hot_blast_stove.no_gas': 'Pipe in some gas to burn first',
+        'esoterra_core.hot_blast_stove.shut': 'Shut by redstone: it will not light',
         'esoterra_core.goggles.blast_furnace': 'Blast Furnace',
         'esoterra_core.goggles.blast_furnace.no_hearth': 'Not on a hearth',
         'esoterra_core.goggles.blast_furnace.no_bosh': 'Needs a bosh on the hearth',
@@ -1614,6 +1672,24 @@ def lang():
         'esoterra_core.goggles.hot_blast_stove.blowing': 'Blowing %s mB of hot blast a tick',
         'esoterra_core.goggles.hot_blast_stove.too_cool': 'Blows only over %s °C',
         'esoterra_core.goggles.hot_blast_stove.holds': 'Air %s, gas %s, hot blast %s mB',
+        'esoterra_core.goggles.hot_blast_stove.shut': 'Shut by redstone: no flame, no air',
+        'esoterra_core.goggles.hot_blast_stove.cracking': 'Cracking %s, %s mB a tick',
+        'esoterra_core.goggles.hot_blast_stove.cracks_only': 'Only methane or fuel gas cracks',
+        'esoterra_core.goggles.hot_blast_stove.cracks_from': 'Cracks only over %s °C',
+        'esoterra_core.goggles.hot_blast_stove.hydrogen_full': 'Hydrogen full: draw it off under the plinth',
+        'esoterra_core.goggles.hot_blast_stove.carbon_black_full': 'Carbon black full: take it out',
+        'esoterra_core.goggles.hot_blast_stove.cracked': 'Hydrogen %s mB, carbon black %s',
+        # what hot blast does elsewhere (0.142.0)
+        'block.esoterra_core.steel_furnace.tooltip.condition4': 'Oxygen and hot blast',
+        'block.esoterra_core.steel_furnace.tooltip.behaviour4': (
+            'Pipe _oxygen_ into its front, sides or top, a mB for every _2_ of fuel, and its fire burns _twice as hot_, '
+            'a level past its fuel\'s best. _Hot blast_ from a stove, _4 mB_ for every mB of fuel, lifts its fuel\'s '
+            'best a level too, on no more heat. The two never add up.'),
+        'esoterra_core.goggles.beehive_oven.hot_blast': 'Hot blast: fanned to %s, heating twice as fast',
+        'esoterra_core.goggles.steel_furnace.hot_blast': 'Fed hot blast: up to %s',
+        'esoterra_core.jei.fanned.hot_blast': 'Hot blast piped into its footing, fanning a %s fire',
+        'esoterra_core.jei.steel_furnace_fuel.hot_blast': (
+            'With %s mB of hot blast piped in for every mB of it, it burns a level hotter at most'),
         'esoterra_core.goggles.bessemer_converter.air': 'Blowing air, %s mB a tick',
         'esoterra_core.goggles.bessemer_converter.oxygen': 'Blowing oxygen, %s mB a tick',
         'esoterra_core.goggles.bessemer_converter.no_blast': 'No blast: a fan into its wind box, or air piped in',
@@ -1636,5 +1712,10 @@ def lang():
         'esoterra_core.jei.hot_blast_stove.heat': 'Each mB heats its bricks %s °C',
         'esoterra_core.jei.hot_blast_stove.hottest': 'Its bricks heat up to %s °C',
         'esoterra_core.jei.hot_blast_stove.blast': 'It blows hot blast once they pass %s °C, %s mB a tick',
+        'esoterra_core.jei.thermal_black': 'Thermal Black',
+        'esoterra_core.jei.thermal_black.shut': 'Shut by a redstone signal into its plinth: no flame, no air',
+        'esoterra_core.jei.thermal_black.bar': 'Shut, with bricks over %s °C',
+        'esoterra_core.jei.thermal_black.rate': 'Up to %s mB a tick, each taking %s °C from its bricks',
+        'esoterra_core.jei.thermal_black.hydrogen': 'Drawn off under its plinth',
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))
